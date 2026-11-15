@@ -78,6 +78,8 @@
 | `accentPolicy` | strict / soft / contextual | нет |
 | `accentContrasts` | массив [accentContrast] | нет |
 | `referenceTable` | referenceTable | нет |
+| `comicPreview` | объект | нет |
+| `comicVerbs` | массив [строка] | нет |
 
 ## question
 
@@ -123,6 +125,8 @@
 | `normalize` | phrase | нет |
 | `gapAnswers` | массив [массив [строка]] | нет |
 | `tableGroup` | строка | нет |
+| `comicScene` | see / eat / emergency / hat / drink / headwear | нет |
+| `comicAlt` | строка | нет |
 
 ## wordGroup
 
