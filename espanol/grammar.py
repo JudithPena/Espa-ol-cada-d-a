@@ -228,6 +228,10 @@ def load_grammar(directory: Path = GRAMMAR, *, schema_check: bool | None = None)
                         raise ValueError(f"{path}: clock requires a valid hour and minute")
                 if "distance" in q and q["distance"] not in {"near", "listener", "far"}:
                     raise ValueError(f"{path}: invalid demonstrative distance")
+                if q.get("comicScene"):
+                    comic_file = directory / "art" / "048" / f"comic-{q['comicScene']}.svg"
+                    if not q.get("comicAlt") or not comic_file.is_file():
+                        raise ValueError(f"{path}: comic question requires a real illustration and alt text")
                 if q.get("image"):
                     q["image"] = _image_uri(directory, q["image"])
                 if "pictureCount" in q and (type(q["pictureCount"]) is not int or not 1 <= q["pictureCount"] <= 12 or not q.get("image")):

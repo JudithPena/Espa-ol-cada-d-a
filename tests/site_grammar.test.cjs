@@ -1052,7 +1052,7 @@ test('all typing screens show a persistent format and example without changing g
   })())`));
   typed+=result.typed;legacy+=result.legacy;
  }
- assert.equal(typed,1772);assert.equal(legacy,224); // Unit 48.1 textbook table + 4 numbered gap items (typed 1777→1772, legacy 225→224)
+ assert.equal(typed,1773);assert.equal(legacy,224); // Unit 48.1 textbook table + 4 numbered gap items (typed 1777→1772, legacy 225→224)
 });
 
 test('quantity answers accept digits or words while the field explains the quantity format', () => {
@@ -2047,7 +2047,7 @@ test('all grammar choice sets receive valid, balanced attempt orders without cha
    assert.deepEqual(result,{},`${u.number}/${g.id}: ${JSON.stringify(result)}`);
   }
  }
- assert.equal(standard,1220);assert.equal(guided,9); // Unit 48.1 textbook table + 4 numbered gap items (1223→1220)
+ assert.equal(standard,1219);assert.equal(guided,9); // Unit 48.1 textbook table + 4 numbered gap items (1223→1220)
  assert.equal(run('JSON.stringify(COURSE.grammar)'),before);
 });
 
@@ -2998,4 +2998,25 @@ test('unit 48.1 pinpoints only erroneous slots across 3-gap and 4-gap sentences'
  const html4=r('gPlayerView()');
  assert.ok(html4.includes('Пропуск 3: «trabaja» → «no trabaja»'));
  assert.equal((html4.match(/ggap-incorrect/g)||[]).length,1);
+});
+
+test('48.3 presents real scenes with character speech bubbles rather than narrated scene descriptions', () => {
+ const u=JSON.parse(fs.readFileSync('content/grammar/048_trabajo_como_vivo.json','utf8'));
+ const run=context([u]);
+ const intro=run('gIntro(COURSE.grammar[0].exercises.find(g => g.id === "48.3"))');
+ assert.match(intro,/g\/comic-see\.svg/);
+ assert.match(intro,/¿Ves algo\?/);
+ assert.match(intro,/class="gcomic-bubble"/);
+ assert.match(intro,/beber/);assert.match(intro,/pasar/);
+ unlockUntil(run,'exercise:48.3');
+ run('gStart(COURSE.grammar[0].id,"exercise:48.3");gMove(1);');
+ const html=run('gPlayerView()');
+ assert.match(html,/g\/comic-eat\.svg/);
+ assert.match(html,/gcomic-bubble/);
+ assert.match(html,/¿Qué/);
+ assert.match(html,/g-answer/);
+ assert.ok(!html.includes('Пабло что-то ест. Подруга спрашивает'), 'the visible prompt must be the comic bubble');
+ assert.equal(run('gQuestionMode(gUnit().exercises[2].questions[0],gResponse(G.steps[G.at]))'),'input');
+ assert.equal(run('grammarResult(gUnit().exercises[2].questions[0],"comes",gUnit().exercises[2]).good'),true);
+ assert.equal(run('grammarResult(gUnit().exercises[2].questions[0],"bebes",gUnit().exercises[2]).good'),false);
 });

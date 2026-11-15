@@ -343,6 +343,46 @@
         },
         "referenceTable": {
           "$ref": "#/$defs/referenceTable"
+        },
+        "comicPreview": {
+          "type": "object",
+          "properties": {
+            "scene": {
+              "type": "string",
+              "enum": [
+                "see",
+                "eat",
+                "emergency",
+                "hat",
+                "drink",
+                "headwear"
+              ]
+            },
+            "speech": {
+              "type": "string",
+              "minLength": 1
+            },
+            "alt": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "scene",
+            "speech",
+            "alt"
+          ],
+          "additionalProperties": false,
+          "description": "Образец реплики внутри книжного комикса на вступительном экране."
+        },
+        "comicVerbs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "description": "Слова из рамки оригинального упражнения (с сохранением повторов)."
         }
       },
       "additionalProperties": false,
@@ -595,6 +635,23 @@
           "type": "string",
           "minLength": 1,
           "description": "Идентификатор столбца/группы в referenceTable группы, относящейся к текущему вопросу."
+        },
+        "comicScene": {
+          "type": "string",
+          "enum": [
+            "see",
+            "eat",
+            "emergency",
+            "hat",
+            "drink",
+            "headwear"
+          ],
+          "description": "Идентификатор SVG-сцены для книжного комикса с репликой в облачке."
+        },
+        "comicAlt": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Словесное описание рисунка для доступности, не отображается вместо иллюстрации."
         }
       },
       "additionalProperties": false,
