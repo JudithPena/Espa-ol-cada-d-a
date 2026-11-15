@@ -50,9 +50,14 @@ def test_unit_contract():
     u = unit()
     assert u["id"] == next(GRAMMAR.glob(f"{NUMBER:03d}_*.json")).stem
     assert u["learningOrder"][-1] == "summary"
-    for section in u["sections"]:
+    for index, section in enumerate(u["sections"]):
         check = section["check"]
-        assert check["title"] == "Мини-проверка" and check["instruction"].strip()
+        assert check["title"] == "Мини-проверка"
+        assert isinstance(check["instruction"], str)
+        if index:
+            assert check["instruction"].strip()
+        else:
+            assert check["instruction"] == "", "в первой мини-проверке убрали дублирующую инструкцию"
         assert len(check["questions"]) == 3 and "inputFormat" not in check
         for q in check["questions"]:
             assert len(q.get("options", [])) >= 2 and set(q["options"]) - set(q["answers"]), q["prompt"]
@@ -82,6 +87,18 @@ def test_verb_forms_are_strict_and_full_paradigms_are_shown():
     rows = u["sections"][1]["table"]["rows"]
     assert {r[1] for r in rows} == {"como", "comes", "come", "comemos", "coméis", "comen"}
     assert {r[2] for r in rows} == {"vivo", "vives", "vive", "vivimos", "vivís", "viven"}
+    # В формулах и итоговой памятке показываем полные формы, а не «com + o / es / ...».
+    paradigms = [
+        ("trabajar", 0, ["trabajo", "trabajas", "trabaja", "trabajamos", "trabajáis", "trabajan"]),
+        ("comer", 1, ["como", "comes", "come", "comemos", "coméis", "comen"]),
+        ("vivir", 1, ["vivo", "vives", "vive", "vivimos", "vivís", "viven"]),
+    ]
+    for verb, section_index, full_forms in paradigms:
+        formula = next(f for f in u["sections"][section_index]["formulas"] if verb[:3] in f)
+        rendered_forms = formula.split("→", 1)[1].replace("**", "").strip().split(" · ")
+        assert rendered_forms == full_forms, verb
+        recap = next(row[1] for row in u["summary"]["rows"] if row[0] == f"Глагол на -{verb[-2:]}")
+        assert recap.split(", ") == full_forms, verb
     notes = " ".join(u["sections"][1]["notes"])
     assert "veo" in notes and "veis" in notes and "véis" not in json.dumps(u, ensure_ascii=False)
 
