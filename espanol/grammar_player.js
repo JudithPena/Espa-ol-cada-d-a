@@ -378,7 +378,7 @@ function gRouteDone(unit, route) {
 function gRouteOpen(unit, route) {
   if (route === "all") return true;
   const routes = gRoutes(unit), index = routes.indexOf(route);
-  return index >= 0 && routes.slice(0,index).every(r => gRouteDone(unit,r));
+  return index >= 0 && (ownerAccess || routes.slice(0,index).every(r => gRouteDone(unit,r)));
 }
 function gStepRoute(unit, step) {
   if (step.type === "theory") return `section:${step.section}`;
