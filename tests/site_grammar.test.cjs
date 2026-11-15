@@ -2928,3 +2928,17 @@ test('grammar list is split into Murphy-style sections with locked «скоро�
  run(`COURSE.grammarSections=[COURSE.grammarSections[1]];`);
  assert.ok(run('grammarView()').includes(`data-grammar="${unit.id}"`)&&run('grammarView()').includes('Другое'));
 });
+
+test('verified owner may open any existing grammar section and exercise, students cannot', () => {
+  const run = context([unit]);
+  const route = run('gRoutes(COURSE.grammar[0]).at(-1)');
+  assert.equal(run(`gRouteOpen(COURSE.grammar[0], ${JSON.stringify(route)})`), false);
+  run('P.openAll = true');
+  assert.equal(run(`gRouteOpen(COURSE.grammar[0], ${JSON.stringify(route)})`), false);
+  run('ownerAccess = true');
+  assert.equal(run(`gRouteOpen(COURSE.grammar[0], ${JSON.stringify(route)})`), true);
+  run(`gStart(COURSE.grammar[0].id, ${JSON.stringify(route)})`);
+  assert.equal(run('G.route'), route);
+  run('logout()');
+  assert.equal(run(`gRouteOpen(COURSE.grammar[0], ${JSON.stringify(route)})`), false);
+});
