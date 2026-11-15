@@ -77,6 +77,8 @@
 | `optionOrderReason` | строка | нет |
 | `accentPolicy` | strict / soft / contextual | нет |
 | `accentContrasts` | массив [accentContrast] | нет |
+| `comicPreview` | объект | нет |
+| `comicVerbs` | массив [строка] | нет |
 
 ## question
 
@@ -121,6 +123,8 @@
 | `accentContrasts` | массив [accentContrast] | нет |
 | `normalize` | phrase | нет |
 | `gapAnswers` | массив [массив [строка]] | нет |
+| `comicScene` | see / eat / emergency / hat / drink / headwear | нет |
+| `comicAlt` | строка | нет |
 
 ## wordGroup
 
@@ -170,6 +174,7 @@
 | `examples` | массив [массив [строка]] | да |
 | `captionExamples` | логическое | нет |
 | `captionDialogue` | логическое | нет |
+| `placement` | default / dialogues / examples | нет |
 
 ## dialogue
 
