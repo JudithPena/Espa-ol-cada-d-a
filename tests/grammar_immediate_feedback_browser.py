@@ -46,7 +46,7 @@ CASES = (
     (45, "exercise:45.2", "gaps"),
     (48, "section:0", "choice"), (48, "section:1", "choice"),
     (48, "section:2", "choice"), (48, "section:3", "choice"),
-    (48, "exercise:48.1", "choice"), (48, "exercise:48.1", "gaps", 10),
+    (48, "exercise:48.1", "gaps", 0), (48, "exercise:48.1", "gaps", 1),
     (48, "exercise:48.2", "input"),
     (48, "exercise:48.2", "gaps", 1), (48, "exercise:48.3", "choice"),
     (49, "section:0", "choice"), (49, "section:1", "choice"),

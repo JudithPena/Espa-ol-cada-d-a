@@ -77,6 +77,7 @@
 | `optionOrderReason` | строка | нет |
 | `accentPolicy` | strict / soft / contextual | нет |
 | `accentContrasts` | массив [accentContrast] | нет |
+| `referenceTable` | referenceTable | нет |
 
 ## question
 
@@ -121,6 +122,7 @@
 | `accentContrasts` | массив [accentContrast] | нет |
 | `normalize` | phrase | нет |
 | `gapAnswers` | массив [массив [строка]] | нет |
+| `tableGroup` | строка | нет |
 
 ## wordGroup
 
@@ -170,6 +172,7 @@
 | `examples` | массив [массив [строка]] | да |
 | `captionExamples` | логическое | нет |
 | `captionDialogue` | логическое | нет |
+| `placement` | default / dialogues / examples | нет |
 
 ## dialogue
 
@@ -302,6 +305,37 @@
 | `illustrationSection` | целое число | нет |
 | `note` | строка | нет |
 | `pairStyle` | columns / stacked | нет |
+
+## referenceTable
+
+Справочная таблица группы для вступительного экрана и всех слайдов вопросов (включая объединённые ячейки).
+
+| Поле | Тип | Обязательно |
+|---|---|---|
+| `caption` | строка | нет |
+| `rows` | массив [referenceTableRow] | да |
+
+## referenceTableRow
+
+
+
+| Поле | Тип | Обязательно |
+|---|---|---|
+| `header` | логическое | нет |
+| `label` | referenceTableCell | да |
+| `cells` | массив [referenceTableCell] | да |
+
+## referenceTableCell
+
+
+
+| Поле | Тип | Обязательно |
+|---|---|---|
+| `es` | строка | да |
+| `ru` | строка | нет |
+| `who` | строка | нет |
+| `colspan` | целое число | нет |
+| `group` | строка | нет |
 
 ## Реально поддерживаемые вопросы
 

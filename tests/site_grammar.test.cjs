@@ -1052,7 +1052,7 @@ test('all typing screens show a persistent format and example without changing g
   })())`));
   typed+=result.typed;legacy+=result.legacy;
  }
- assert.equal(typed,1777);assert.equal(legacy,225); // Fable 8: unit 2 now has 26 typed instead of 38
+ assert.equal(typed,1772);assert.equal(legacy,224); // Unit 48.1 textbook table + 4 numbered gap items (typed 1777→1772, legacy 225→224)
 });
 
 test('quantity answers accept digits or words while the field explains the quantity format', () => {
@@ -1803,7 +1803,7 @@ test('multi-answer audit keeps regional, contextual and equally valid choices gr
    }
   }
  }
- assert.equal(questions,3225);assert.equal(alternatives,453);assert.equal(warnings,25); // Fable 8: unit 2 73→57, one additional gorila alternative
+ assert.equal(questions,3216);assert.equal(alternatives,452);assert.equal(warnings,25); // Unit 48.1 textbook table + 4 numbered gap items (13→4, -1 build alt)
 });
 
 test('yellow mini-check choices preserve all three lives and complete normally',()=>{
@@ -2047,7 +2047,7 @@ test('all grammar choice sets receive valid, balanced attempt orders without cha
    assert.deepEqual(result,{},`${u.number}/${g.id}: ${JSON.stringify(result)}`);
   }
  }
- assert.equal(standard,1223);assert.equal(guided,9); // Fable 8: unit 2 has four fewer multiple-choice tasks
+ assert.equal(standard,1220);assert.equal(guided,9); // Unit 48.1 textbook table + 4 numbered gap items (1223→1220)
  assert.equal(run('JSON.stringify(COURSE.grammar)'),before);
 });
 
@@ -2785,7 +2785,7 @@ test('Fable stage 8 unit 2 revised groups preserve earned XP, best scores and in
 test('unit 48 grades regular present forms strictly and keeps veis without an accent',()=>{
  const u=JSON.parse(fs.readFileSync('content/grammar/048_trabajo_como_vivo.json','utf8'));const run=context([u]);
  const find=ref=>`COURSE.grammar[0].exercises.flatMap(g=>g.questions.map(q=>[q,g])).find(([q])=>q.sourceRef===${JSON.stringify(ref)}||q.answers[0]===${JSON.stringify(ref)})`;
- for(const [ref,a,status] of [['48.2.7','vivís Vivimos','correct'],['48.2.7','vivis Vivimos','wrong'],['Veis','veis','correct'],['Veis','véis','wrong'],['48.1.3b','no trabajo','correct'],['48.1.3b','trabajo','wrong'],['48.1.4c','No trabaja estudia','correct'],['48.2.2','pasas paso','correct'],['48.2.2','pasa paso','wrong'],['48.2.8','no viajamos','correct'],['48.2.8','viajamos','wrong']])
+ for(const [ref,a,status] of [['48.2.7','vivís Vivimos','correct'],['48.2.7','vivis Vivimos','wrong'],['Veis','veis','correct'],['Veis','véis','wrong'],['48.1.1','trabajo','correct'],['48.1.2','vivimos trabaja trabajo','correct'],['48.1.3','vivo no trabajo estudio','correct'],['48.1.3','vivo trabajo estudio','wrong'],['48.1.4','vivimos trabajo No trabaja estudia','correct'],['48.1.4','vivimos trabaja no trabaja estudia','wrong'],['48.2.2','pasas paso','correct'],['48.2.2','pasa paso','wrong'],['48.2.8','no viajamos','correct'],['48.2.8','viajamos','wrong']])
   assert.equal(run(`(()=>{const [q,g]=${find(ref)};return grammarResult(q,${JSON.stringify(a)},g).status})()`),status,ref+'/'+a);
  const all=fs.readdirSync('content/grammar').filter(f=>/^04[78]_.*\.json$/.test(f)).map(f=>JSON.parse(fs.readFileSync('content/grammar/'+f,'utf8')));const r=context(all);
  assert.equal(r('gNextUnit(COURSE.grammar[0]).number'),48);
@@ -2941,4 +2941,61 @@ test('verified owner may open any existing grammar section and exercise, student
   assert.equal(run('G.route'), route);
   run('logout()');
   assert.equal(run(`gRouteOpen(COURSE.grammar[0], ${JSON.stringify(route)})`), false);
+});
+
+test('unit 48.1 shows the full textbook referenceTable on intro and all 4 gap-input slides with active highlighting',()=>{
+ const u=JSON.parse(fs.readFileSync('content/grammar/048_trabajo_como_vivo.json','utf8'));
+ const r=context([u]);unlockUntil(r,'exercise:48.1');r('gStart(COURSE.grammar[0].id,"exercise:48.1");');
+ const intro=r('gPlayerView()');
+ for(const label of ['Arturo','José y Pilar','María y Ana','Pedro','Segovia','Lima','Cali','Buenos Aires','fábrica','tienda','guardería','hospital','estudiante de Historia','estudiante de Economía'])
+  assert.ok(intro.includes(label),'intro table missing '+label);
+ assert.ok(intro.includes('class="gref-wide"')&&intro.includes('class="gref-mobile"'));
+ const expected=[
+  {num:'1. Arturo:',gaps:1,ans:'trabajo'},
+  {num:'2. Pilar:',gaps:3,ans:'vivimos trabaja trabajo'},
+  {num:'3. Pedro:',gaps:3,ans:'Vivo No trabajo estudio'},
+  {num:'4. María:',gaps:4,ans:'vivimos trabajo no trabaja estudia'},
+ ];
+ r('gMove(1);');
+ for(let i=0;i<expected.length;i++){
+  const item=expected[i];
+  const html=r('gPlayerView()');
+  assert.ok(html.includes(item.num),'missing numbered sentence '+item.num);
+  assert.equal((html.match(/data-ggap="/g)||[]).length,item.gaps,'wrong gap count for '+item.num);
+  for(const label of ['Arturo','José y Pilar','María y Ana','Pedro','fábrica','guardería','estudiante de Economía'])
+   assert.ok(html.includes(label),'question slide missing table cell '+label);
+  assert.ok(html.includes('class="is-active"'),'missing active highlight for '+item.num);
+  if(i<expected.length-1) r(`gResponse(G.steps[G.at]).value=${JSON.stringify(item.ans)};gCheck();gMove(1);`);
+ }
+});
+
+test('referenceTable escapes HTML in caption, labels, glosses and speaker tags',()=>{
+ const u=JSON.parse(fs.readFileSync('content/grammar/048_trabajo_como_vivo.json','utf8'));
+ const table=structuredClone(u.exercises[0].referenceTable);
+ table.caption='<script>alert(1)</script>';
+ table.rows[0].cells[0].es='<img src=x onerror=alert(1)>';
+ table.rows[2].cells[1].ru='<b>магазин</b>';
+ table.rows[2].cells[1].who='<u>José</u>';
+ const html=context([u])(`gReferenceTable(${JSON.stringify(table)},'arturo')`);
+ assert.ok(html.includes('&lt;script&gt;alert(1)&lt;/script&gt;'));
+ assert.ok(html.includes('&lt;img src=x onerror=alert(1)&gt;'));
+ assert.ok(html.includes('&lt;b&gt;магазин&lt;/b&gt;'));
+ assert.ok(html.includes('&lt;u&gt;José&lt;/u&gt;'));
+ assert.ok(!html.includes('<script>'));
+});
+
+test('unit 48.1 pinpoints only erroneous slots across 3-gap and 4-gap sentences',()=>{
+ const u=JSON.parse(fs.readFileSync('content/grammar/048_trabajo_como_vivo.json','utf8'));
+ const r=context([u]);unlockUntil(r,'exercise:48.1');r('gStart(COURSE.grammar[0].id,"exercise:48.1");gMove(1);');
+ r(`gResponse(G.steps[G.at]).value='trabajo';gCheck();gMove(1);`);
+ r(`(()=>{const res=gResponse(G.steps[G.at]);res.gapValues=['vivimos','trabajas','trabajo'];res.value=res.gapValues.join(' ');gCheck();})()`);
+ const html2=r('gPlayerView()');
+ assert.ok(html2.includes('Пропуск 2: «trabajas» → «trabaja»'));
+ assert.ok(!html2.includes('Пропуск 1:'));assert.ok(!html2.includes('Пропуск 3:'));
+ assert.equal((html2.match(/ggap-incorrect/g)||[]).length,1);
+ r(`gMove(1);gResponse(G.steps[G.at]).value='Vivo No trabajo estudio';gCheck();gMove(1);`);
+ r(`(()=>{const res=gResponse(G.steps[G.at]);res.gapValues=['vivimos','trabajo','trabaja','estudia'];res.value=res.gapValues.join(' ');gCheck();})()`);
+ const html4=r('gPlayerView()');
+ assert.ok(html4.includes('Пропуск 3: «trabaja» → «no trabaja»'));
+ assert.equal((html4.match(/ggap-incorrect/g)||[]).length,1);
 });

@@ -968,13 +968,56 @@ function gGapSentence(q,response,group={}) {
   const wrong=response.checked&&!response.good?gGapMistakes(q,response,group)?.wrong:null;
   return `<div class="gfill-sentence"><p class="ggap-line" lang="es">${q.gapParts.map((part,i)=>`${esc(part)}${i<q.gapParts.length-1?`<span class="ggap-control"><input class="ginput ggap-input ${wrong?.[i]?'ggap-incorrect':''}" id="${i?'g-answer-'+i:'g-answer'}" data-ggap="${i}" data-gwords="${q.gapWordCounts?.[i] || 1}" aria-describedby="g-answer-format" aria-label="Пропуск ${i+1}${wrong?.[i]?', неверно':''}" ${wrong?.[i]?'aria-invalid="true"':''} lang="es" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="…" value="${esc(values[i] || '')}" ${response.checked?'disabled':''}></span>`:''}`).join('')}</p>${response.checked?'':gCharsPanel(q,'g-answer')}</div>`;
 }
+function gRefCell(cell) {
+  if (!cell || (!cell.es && !cell.ru)) return "";
+  return `<span class="gref-cell-main" lang="es">${esc(cell.es)}</span>${cell.ru ? `<small class="gref-cell-ru">${esc(cell.ru)}</small>` : ""}`;
+}
+function gReferenceTable(table, activeGroup = null) {
+  if (!table?.rows?.length) return "";
+  const headRows = table.rows.filter(r => r.header);
+  const bodyRows = table.rows.filter(r => !r.header);
+  const caption = table.caption ? `<figcaption class="gref-caption">${esc(table.caption)}</figcaption>` : "";
+  const wide = `<div class="gref-wide"><table class="gref-table">${headRows.length ? `<thead>${headRows.map(r => `<tr><th scope="col">${gRefCell(r.label)}</th>${r.cells.map(c => `<th scope="col"${c.colspan > 1 ? ` colspan="${c.colspan}"` : ""}${c.group && c.group === activeGroup ? ' class="is-active"' : ""}>${gRefCell(c)}</th>`).join("")}</tr>`).join("")}</thead>` : ""}<tbody>${bodyRows.map(r => `<tr><th scope="row">${gRefCell(r.label)}</th>${r.cells.map(c => `<td${c.colspan > 1 ? ` colspan="${c.colspan}"` : ""}${c.group && c.group === activeGroup ? ' class="is-active"' : ""}>${gRefCell(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  let mobile = "";
+  const headRow = headRows[0];
+  if (headRow) {
+    let cursor = 0;
+    const groups = headRow.cells.map((hCell, index) => {
+      const span = hCell.colspan || 1;
+      const entry = { head: hCell, start: cursor, end: cursor + span };
+      cursor += span;
+      return entry;
+    });
+    const corner = gRefCell(headRow.label) || '<span class="gref-cell-ru">Кто</span>';
+    const mobileHead = `<thead><tr><th scope="col">${corner}</th>${bodyRows.map(r => `<th scope="col">${gRefCell(r.label)}</th>`).join("")}</tr></thead>`;
+    const mobileBody = `<tbody>${groups.map(g => {
+      const active = g.head.group && g.head.group === activeGroup;
+      const tds = bodyRows.map(r => {
+        let col = 0;
+        const matched = [];
+        for (const c of r.cells) {
+          const span = c.colspan || 1;
+          const cStart = col, cEnd = col + span;
+          col = cEnd;
+          if ((c.group && g.head.group && c.group === g.head.group) || (cStart < g.end && cEnd > g.start)) matched.push(c);
+        }
+        if (!matched.length) return "<td></td>";
+        if (matched.length === 1) return `<td>${gRefCell(matched[0])}</td>`;
+        return `<td><div class="gref-split">${matched.map(c => `<div class="gref-split-item">${c.who ? `<span class="gref-who" lang="es">${esc(c.who)}:</span> ` : ""}${gRefCell(c)}</div>`).join("")}</div></td>`;
+      }).join("");
+      return `<tr${active ? ' class="is-active"' : ""}><th scope="row">${gRefCell(g.head)}</th>${tds}</tr>`;
+    }).join("")}</tbody>`;
+    mobile = `<div class="gref-mobile"><table class="gref-table">${mobileHead}${mobileBody}</table></div>`;
+  }
+  return `<figure class="gref" aria-label="${esc(table.caption || 'Справочная таблица')}">${caption}${wide}${mobile}</figure>`;
+}
 function gIntro(group) {
   const pictures = group.questions.filter(q => q.image).slice(0,3);
   const preview = group.preview;
   const visual = pictures.length ? `<div class="gintro-art" aria-hidden="true">${pictures.map(q => `<img src="${esc(q.image)}" alt="" width="384" height="384">`).join("")}</div>` : preview ? `<div class="gintro-demo"><span class="kicker">Образец</span><div class="gintro-source" lang="es">${gWorkedPreview(preview)}${preview.targetPrefix === "" ? "" : ` <span aria-hidden="true">→</span> ${esc(preview.targetPrefix ?? "la")}`}</div><div class="gintro-answer" lang="es">${esc(preview.answer)}<span aria-hidden="true">✓</span></div><span class="muted">${esc(preview.translation)}</span></div>` : group.introGroups ? grammarWordGroups(group.introGroups) : "";
   const choice = group.questions.every(q => q.options), modes=new Set(group.questions.map(q=>q.guidedGaps?'Выбор слов в пропусках':q.tiles?'Сборка фразы':q.options?'Выбор ответа':'Короткий ввод')), mixed=modes.size>1;
   const tip = preview?.tip || '';
-  return `<div class="gintro ${visual ? "has-visual" : ""}">${visual}<div class="gintro-copy"><div class="gintro-tags"><span>${group.questions.length} ${plural(group.questions.length,"задание","задания","заданий")}</span><span>${esc([...modes].join(' · '))}</span></div><p>${esc(group.instruction)}</p><p class="muted gintro-tip">У тебя три жизни. После каждой ошибки сразу увидишь правильный ответ и объяснение. После третьей ошибки останешься на вопросе и сам выберешь: повторить правило или упражнение.</p>${modes.has('Сборка фразы') ? '<p class="muted gintro-tip">Нажимай на слова по порядку. Выбранное слово можно убрать нажатием.</p>' : mixed ? '<p class="muted gintro-tip">Часть ответов выбирай из вариантов, остальные вписывай самостоятельно.</p>' : tip ? `<p class="muted gintro-tip">${esc(tip)}</p>` : ""}</div>${group.family ? `<div class="gintro-family">${grammarFamily(group.family)}</div>` : ""}${group.example ? `<div class="gworked-example gintro-family"><small>${esc(group.example.label)}</small><b>${esc(group.example.es)}</b><small>${esc(group.example.ru)}</small></div>` : ""}</div>`;
+  return `<div class="gintro ${visual ? "has-visual" : ""}">${visual}<div class="gintro-copy"><div class="gintro-tags"><span>${group.questions.length} ${plural(group.questions.length,"задание","задания","заданий")}</span><span>${esc([...modes].join(' · '))}</span></div><p>${esc(group.instruction)}</p><p class="muted gintro-tip">У тебя три жизни. После каждой ошибки сразу увидишь правильный ответ и объяснение. После третьей ошибки останешься на вопросе и сам выберешь: повторить правило или упражнение.</p>${modes.has('Сборка фразы') ? '<p class="muted gintro-tip">Нажимай на слова по порядку. Выбранное слово можно убрать нажатием.</p>' : mixed ? '<p class="muted gintro-tip">Часть ответов выбирай из вариантов, остальные вписывай самостоятельно.</p>' : tip ? `<p class="muted gintro-tip">${esc(tip)}</p>` : ""}</div>${group.referenceTable ? `<div class="gintro-table">${gReferenceTable(group.referenceTable)}</div>` : ""}${group.family ? `<div class="gintro-family">${grammarFamily(group.family)}</div>` : ""}${group.example ? `<div class="gworked-example gintro-family"><small>${esc(group.example.label)}</small><b>${esc(group.example.es)}</b><small>${esc(group.example.ru)}</small></div>` : ""}</div>`;
 }
 function gRatings(ratings) {
   if (!ratings) return "";
@@ -1060,7 +1103,8 @@ function gPlayerView(failure=null) {
     const clues = q.clues ? `<div class="gclues" aria-label="Слова для ответа">${q.clues.map(([es,ru])=>`<span><b lang="es">${esc(es)}</b><small>${esc(ru)}</small></span>`).join("")}</div>` : "";
     const inline = group.inlineAnswer && mode==='input' && !q.options && q.prompt.includes("___");
     const sentence = mode==='gaps' ? options : q.gapParts ? grammarInputHelp(q,group,"g-answer-format")+gGapSentence(q,response,group) : inline ? `<div class="gfill-sentence"><p lang="es">${esc(q.prompt.split("___")[0])}</p>${options}<p lang="es">${esc(q.prompt.split("___").slice(1).join("___"))}</p></div>` : `${q.context ? `<p class="gquestion-sentence" lang="es">${gBlank(q.prompt)}</p>` : ""}${options}`;
-    const question = `${who}${source}${clues}${gRatings(q.ratings)}${gFacts(q.facts)}${gClock(q.clock)}${gDistance(q.distance, gUnit()?.number === 12)}${q.translation ? `<p class="muted gquestion-translation">${esc(q.translation)}</p>` : ""}${['build','gaps'].includes(mode)?'':gAnswerHint(q)}${sentence}`;
+    const refTable = group.referenceTable ? gReferenceTable(group.referenceTable, q.tableGroup || null) : "";
+    const question = `${who}${refTable}${source}${clues}${gRatings(q.ratings)}${gFacts(q.facts)}${gClock(q.clock)}${gDistance(q.distance, gUnit()?.number === 12)}${q.translation ? `<p class="muted gquestion-translation">${esc(q.translation)}</p>` : ""}${['build','gaps'].includes(mode)?'':gAnswerHint(q)}${sentence}`;
     content = group.family ? `<div class="gfamily-work"><details class="gplay-family" ${G.treeOpen === false ? "" : "open"}><summary>Семейное дерево</summary>${grammarFamily({...group.family, activeName:block?.person})}</details><div class="ganswer-area">${question}${group.vocabulary ? `<details class="gvocab"><summary>Слова родства</summary>${grammarTable(group.vocabulary)}</details>` : ""}</div></div>`
       : `<div class="gquestion-work ${q.image ? "has-image" : ""}">${gPicture(q)}<div class="ganswer-area">${question}${group.vocabulary ? `<details class="gvocab"><summary>Слова для упражнения</summary>${grammarTable(group.vocabulary)}</details>` : ""}</div></div>`;
     if (group.title === "Мини-проверка" && group.instruction) content = `<p class="muted ginstruction">${esc(group.instruction.replace(/ Затем нажми.*$/, ""))}</p>` + content;

@@ -340,6 +340,9 @@
             "$ref": "#/$defs/accentContrast"
           },
           "minItems": 1
+        },
+        "referenceTable": {
+          "$ref": "#/$defs/referenceTable"
         }
       },
       "additionalProperties": false,
@@ -587,6 +590,11 @@
           },
           "minItems": 1,
           "description": "Допустимые слова по каждому пропуску для адресного объяснения; итоговый ответ всё равно проверяется по answers."
+        },
+        "tableGroup": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Идентификатор столбца/группы в referenceTable группы, относящейся к текущему вопросу."
         }
       },
       "additionalProperties": false,
@@ -1266,6 +1274,78 @@
             "columns",
             "stacked"
           ]
+        }
+      }
+    },
+    "referenceTable": {
+      "type": "object",
+      "description": "Справочная таблица группы для вступительного экрана и всех слайдов вопросов (включая объединённые ячейки).",
+      "additionalProperties": false,
+      "required": [
+        "rows"
+      ],
+      "properties": {
+        "caption": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/referenceTableRow"
+          }
+        }
+      }
+    },
+    "referenceTableRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "cells"
+      ],
+      "properties": {
+        "header": {
+          "type": "boolean"
+        },
+        "label": {
+          "$ref": "#/$defs/referenceTableCell"
+        },
+        "cells": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/referenceTableCell"
+          }
+        }
+      }
+    },
+    "referenceTableCell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "es"
+      ],
+      "properties": {
+        "es": {
+          "type": "string"
+        },
+        "ru": {
+          "type": "string",
+          "minLength": 1
+        },
+        "who": {
+          "type": "string",
+          "minLength": 1
+        },
+        "colspan": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "group": {
+          "type": "string",
+          "minLength": 1
         }
       }
     }

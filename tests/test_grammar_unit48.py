@@ -91,12 +91,27 @@ def test_verb_forms_are_strict_and_full_paradigms_are_shown():
 
 
 def test_negative_forms_and_all_four_uses_are_practised():
-    assert by_ref("48.1.3b")["answers"] == ["No trabajo"]
+    assert by_ref("48.1.3")["answers"] == ["Vivo No trabajo estudio"]
+    assert by_ref("48.1.3")["gapWordCounts"] == [1, 2, 1]
     assert by_ref("48.2.8")["answers"] == ["no viajamos"]
-    assert by_ref("48.1.4c")["answers"] == ["no trabaja estudia"]
+    assert by_ref("48.1.4")["answers"] == ["vivimos trabajo no trabaja estudia"]
+    assert by_ref("48.1.4")["gapWordCounts"] == [1, 1, 2, 1]
     titles = [s["title"] for s in unit()["sections"]]
     assert "привычк" in titles[2] and "верно всегда" in titles[3] and "сейчас" in titles[3]
     assert {g["id"] for g in unit()["exercises"] if 3 in g["theorySections"]} == {"48.3"}
+
+
+def test_exercise_48_1_keeps_full_textbook_table_and_four_numbered_sentences():
+    ex1 = unit()["exercises"][0]
+    assert ex1["id"] == "48.1" and ex1["revision"] >= 2
+    table = ex1["referenceTable"]
+    assert len(table["rows"]) == 3
+    assert table["rows"][0]["header"] is True
+    assert [c["es"] for c in table["rows"][0]["cells"]] == ["Arturo", "José y Pilar", "María y Ana", "Pedro"]
+    assert [c["group"] for c in table["rows"][0]["cells"]] == ["arturo", "jose_pilar", "maria_ana", "pedro"]
+    assert [q["sourceRef"] for q in ex1["questions"]] == ["48.1.1", "48.1.2", "48.1.3", "48.1.4"]
+    assert [q["tableGroup"] for q in ex1["questions"]] == ["arturo", "jose_pilar", "pedro", "maria_ana"]
+    assert all(q.get("gapParts") and q.get("gapWordCounts") and not q.get("translation") for q in ex1["questions"])
 
 
 def test_report_exists():

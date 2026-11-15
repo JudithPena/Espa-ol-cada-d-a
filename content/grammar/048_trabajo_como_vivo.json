@@ -579,8 +579,9 @@
   "exercises": [
     {
       "id": "48.1",
+      "revision": 2,
       "title": "48.1 · Расскажи, где люди живут, работают и учатся",
-      "instruction": "Посмотри на карточку с данными и поставь vivir, trabajar или estudiar в нужную форму. Если человек не работает, поставь no перед глаголом. Сначала выбираешь форму, потом вписываешь её сам, в конце собираешь фразу.",
+      "instruction": "Посмотри на таблицу и дополни предложения глаголами estudiar, trabajar или vivir в утвердительной или отрицательной форме (с no перед глаголом).",
       "theorySections": [
         0,
         1
@@ -589,7 +590,7 @@
       "accentPolicy": "strict",
       "inputLabel": "Форма глагола",
       "inputFormat": {
-        "instruction": "Впиши форму глагола. Если нужно отрицание, напиши no перед ней. Знак ударения обязателен.",
+        "instruction": "Впиши форму глагола в каждый пропуск. Если по таблице человек не работает, напиши перед глаголом no (два слова). Знак ударения обязателен.",
         "placeholder": "Форма глагола"
       },
       "preview": {
@@ -602,451 +603,136 @@
         "targetPrefix": "",
         "translation": "Елена, ты живёшь в Гранаде?"
       },
-      "questions": [
-        {
-          "context": "Артуро рассказывает о себе.",
-          "prompt": "Vivo en Segovia y ___ en una fábrica.",
-          "answers": [
-            "trabajo"
-          ],
-          "explain": "Артуро говорит о себе — это yo, окончание -o: trabajo. Trabaja — форма для él, ella и usted.",
-          "sourceRef": "48.1.1",
-          "learningAction": "выбор по контексту",
-          "options": [
-            "trabaja",
-            "trabajo",
-            "trabajas"
-          ],
-          "interaction": "gap-choice",
-          "facts": {
-            "label": "Артуро",
-            "items": [
-              [
-                "Где живёт",
-                "Segovia"
-              ],
-              [
-                "Где работает",
-                "fábrica — фабрика"
-              ]
+      "referenceTable": {
+        "rows": [
+          {
+            "header": true,
+            "label": {
+              "es": ""
+            },
+            "cells": [
+              {
+                "es": "Arturo",
+                "group": "arturo"
+              },
+              {
+                "es": "José y Pilar",
+                "colspan": 2,
+                "group": "jose_pilar"
+              },
+              {
+                "es": "María y Ana",
+                "colspan": 2,
+                "group": "maria_ana"
+              },
+              {
+                "es": "Pedro",
+                "group": "pedro"
+              }
             ]
           },
-          "translation": "Я живу в Сеговии и работаю на фабрике."
-        },
-        {
-          "context": "Пилар рассказывает о себе и Хосе.",
-          "prompt": "José y yo ___ en Lima.",
-          "answers": [
-            "vivimos"
-          ],
-          "explain": "«Хосе и я» — это мы, nosotros. У глагола, который заканчивается на -ir, окончание -imos: vivimos.",
-          "sourceRef": "48.1.2a",
-          "learningAction": "выбор по контексту",
-          "options": [
-            "viven",
-            "vivís",
-            "vivimos"
-          ],
-          "interaction": "gap-choice",
-          "facts": {
-            "label": "Хосе и Пилар",
-            "items": [
-              [
-                "Где живут",
-                "Lima"
-              ],
-              [
-                "Хосе работает",
-                "tienda — магазин"
-              ],
-              [
-                "Пилар работает",
-                "guardería — детский сад"
-              ]
+          {
+            "label": {
+              "es": "Lugar de residencia",
+              "ru": "Где живут"
+            },
+            "cells": [
+              {
+                "es": "Segovia",
+                "group": "arturo"
+              },
+              {
+                "es": "Lima",
+                "colspan": 2,
+                "group": "jose_pilar"
+              },
+              {
+                "es": "Cali",
+                "colspan": 2,
+                "group": "maria_ana"
+              },
+              {
+                "es": "Buenos Aires",
+                "group": "pedro"
+              }
             ]
           },
-          "translation": "Мы с Хосе живём в Лиме."
-        },
-        {
-          "context": "Пилар говорит о Хосе.",
-          "prompt": "José ___ en una tienda.",
-          "answers": [
-            "trabaja"
-          ],
-          "explain": "Хосе — он, él: у глагола, который заканчивается на -ar, окончание -a, trabaja.",
-          "sourceRef": "48.1.2b",
-          "learningAction": "воспроизведение",
-          "facts": {
-            "label": "Хосе и Пилар",
-            "items": [
-              [
-                "Где живут",
-                "Lima"
-              ],
-              [
-                "Хосе работает",
-                "tienda — магазин"
-              ],
-              [
-                "Пилар работает",
-                "guardería — детский сад"
-              ]
-            ]
-          },
-          "clues": [
-            [
-              "trabajar",
-              "работать"
-            ]
-          ],
-          "translation": "Хосе работает в магазине.",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "Пилар говорит о себе.",
-          "prompt": "José trabaja en una tienda y yo ___ en una guardería.",
-          "answers": [
-            "trabajo"
-          ],
-          "explain": "Пилар говорит о себе, перед пропуском стоит yo: окончание -o, trabajo.",
-          "sourceRef": "48.1.2c",
-          "learningAction": "воспроизведение",
-          "facts": {
-            "label": "Хосе и Пилар",
-            "items": [
-              [
-                "Где живут",
-                "Lima"
-              ],
-              [
-                "Хосе работает",
-                "tienda — магазин"
-              ],
-              [
-                "Пилар работает",
-                "guardería — детский сад"
-              ]
-            ]
-          },
-          "clues": [
-            [
-              "trabajar",
-              "работать"
-            ]
-          ],
-          "translation": "Хосе работает в магазине, а я работаю в детском саду.",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "Педро рассказывает, где он живёт.",
-          "prompt": "___ en Buenos Aires.",
-          "answers": [
-            "Vivo"
-          ],
-          "explain": "Педро говорит о себе — yo. Окончание -o одинаково у глаголов, которые заканчиваются на -ar, -er и -ir: vivo.",
-          "sourceRef": "48.1.3a",
-          "learningAction": "воспроизведение",
-          "facts": {
-            "label": "Педро",
-            "items": [
-              [
-                "Где живёт",
-                "Buenos Aires"
-              ],
-              [
-                "Работа",
-                "не работает"
-              ],
-              [
-                "Учёба",
-                "Economía — экономика"
-              ]
-            ]
-          },
-          "clues": [
-            [
-              "vivir",
-              "жить"
-            ]
-          ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "Педро говорит, работает ли он.",
-          "prompt": "Vivo en Buenos Aires. ___.",
-          "answers": [
-            "No trabajo"
-          ],
-          "explain": "По карточке Педро не работает, поэтому no ставим перед глаголом: no trabajo. Говорит он о себе — окончание -o.",
-          "sourceRef": "48.1.3b",
-          "learningAction": "воспроизведение",
-          "facts": {
-            "label": "Педро",
-            "items": [
-              [
-                "Где живёт",
-                "Buenos Aires"
-              ],
-              [
-                "Работа",
-                "не работает"
-              ],
-              [
-                "Учёба",
-                "Economía — экономика"
-              ]
-            ]
-          },
-          "clues": [
-            [
-              "trabajar",
-              "работать"
-            ]
-          ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "Педро говорит, чем занимается.",
-          "prompt": "No trabajo; ___ Economía.",
-          "answers": [
-            "estudio"
-          ],
-          "explain": "Педро говорит о себе: estudiar → estudio, «я изучаю».",
-          "sourceRef": "48.1.3c",
-          "learningAction": "воспроизведение",
-          "facts": {
-            "label": "Педро",
-            "items": [
-              [
-                "Где живёт",
-                "Buenos Aires"
-              ],
-              [
-                "Работа",
-                "не работает"
-              ],
-              [
-                "Учёба",
-                "Economía — экономика"
-              ]
-            ]
-          },
-          "clues": [
-            [
-              "estudiar",
-              "учиться, изучать"
-            ]
-          ],
-          "translation": "Я не работаю, я изучаю экономику.",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "Ты рассказываешь другу о Хосе и Пилар.",
-          "prompt": "José y Pilar ___ en Lima.",
-          "answers": [
-            "viven"
-          ],
-          "explain": "Хосе и Пилар — это они, ellos: viven. Vivimos сказала бы о себе и Хосе сама Пилар, а vive — форма для одного человека.",
-          "sourceRef": "extra",
-          "learningAction": "смена говорящего",
-          "options": [
-            "vive",
-            "viven",
-            "vivimos"
-          ],
-          "interaction": "gap-choice",
-          "facts": {
-            "label": "Хосе и Пилар",
-            "items": [
-              [
-                "Где живут",
-                "Lima"
-              ],
-              [
-                "Хосе работает",
-                "tienda — магазин"
-              ],
-              [
-                "Пилар работает",
-                "guardería — детский сад"
-              ]
+          {
+            "label": {
+              "es": "Lugar de trabajo",
+              "ru": "Работа / учёба"
+            },
+            "cells": [
+              {
+                "es": "fábrica",
+                "ru": "фабрика",
+                "group": "arturo"
+              },
+              {
+                "es": "tienda",
+                "ru": "магазин",
+                "who": "José",
+                "group": "jose_pilar"
+              },
+              {
+                "es": "guardería",
+                "ru": "детский сад",
+                "who": "Pilar",
+                "group": "jose_pilar"
+              },
+              {
+                "es": "hospital",
+                "ru": "больница",
+                "who": "María",
+                "group": "maria_ana"
+              },
+              {
+                "es": "estudiante de Historia",
+                "ru": "изучает историю",
+                "who": "Ana",
+                "group": "maria_ana"
+              },
+              {
+                "es": "estudiante de Economía",
+                "ru": "изучает экономику",
+                "group": "pedro"
+              }
             ]
           }
-        },
+        ]
+      },
+      "questions": [
         {
-          "context": "Ты спрашиваешь Педро об учёбе.",
-          "prompt": "Pedro, ¿qué ___?",
+          "context": "1. Артуро рассказывает о себе.",
+          "prompt": "1. Arturo: Vivo en Segovia y ___ en una fábrica.",
           "answers": [
-            "estudias"
+            "trabajo"
           ],
-          "explain": "Ты обращаешься к Педро на «ты» — окончание -as: estudias.",
-          "sourceRef": "extra",
-          "learningAction": "смена говорящего",
+          "explain": "Артуро говорит о себе — это yo, окончание -o: trabajo. Работать на фабрике — trabajar en una fábrica.",
+          "sourceRef": "48.1.1",
+          "learningAction": "воспроизведение",
+          "tableGroup": "arturo",
+          "gapParts": [
+            "1. Arturo: Vivo en Segovia y ",
+            " en una fábrica."
+          ],
+          "gapWordCounts": [
+            1
+          ],
           "clues": [
             [
               "estudiar",
               "учиться, изучать"
-            ]
-          ],
-          "facts": {
-            "label": "Педро",
-            "items": [
-              [
-                "Где живёт",
-                "Buenos Aires"
-              ],
-              [
-                "Работа",
-                "не работает"
-              ],
-              [
-                "Учёба",
-                "Economía — экономика"
-              ]
-            ]
-          },
-          "translation": "Педро, что ты изучаешь?",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "Мария рассказывает о себе и Ане.",
-          "prompt": "Ana y yo ___ en Cali.",
-          "answers": [
-            "vivimos"
-          ],
-          "explain": "«Ана и я» — это мы: у vivir окончание -imos, vivimos.",
-          "sourceRef": "48.1.4a",
-          "learningAction": "воспроизведение",
-          "facts": {
-            "label": "Мария и Ана",
-            "items": [
-              [
-                "Где живут",
-                "Cali"
-              ],
-              [
-                "Мария работает",
-                "hospital — больница"
-              ],
-              [
-                "Ана",
-                "не работает, изучает Historia — историю"
-              ]
-            ]
-          },
-          "clues": [
-            [
-              "vivir",
-              "жить"
-            ]
-          ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "Мария говорит об Ане.",
-          "prompt": "Yo trabajo en un hospital. Ana ___; ___ Historia.",
-          "answers": [
-            "no trabaja estudia"
-          ],
-          "explain": "Ана не работает, поэтому no стоит перед глаголом: no trabaja. Изучает она историю — она, ella: estudia.",
-          "sourceRef": "48.1.4c",
-          "learningAction": "применение данных",
-          "gapParts": [
-            "Yo trabajo en un hospital. Ana ",
-            "; ",
-            " Historia."
-          ],
-          "gapWordCounts": [
-            2,
-            1
-          ],
-          "facts": {
-            "label": "Мария и Ана",
-            "items": [
-              [
-                "Где живут",
-                "Cali"
-              ],
-              [
-                "Мария работает",
-                "hospital — больница"
-              ],
-              [
-                "Ана",
-                "не работает, изучает Historia — историю"
-              ]
-            ]
-          },
-          "clues": [
+            ],
             [
               "trabajar",
               "работать"
             ],
             [
-              "estudiar",
-              "изучать"
+              "vivir",
+              "жить"
             ]
           ],
-          "inputFormat": {
-            "instruction": "В первый пропуск впиши no и форму глагола, во второй — одну форму. Знак ударения обязателен.",
-            "placeholder": "Форма глагола"
-          },
           "inputChars": [
             "á",
             "é",
@@ -1058,15 +744,35 @@
           ]
         },
         {
-          "context": "Ты спрашиваешь Марию и Ану на vosotros, где они живут.",
-          "prompt": "¿Dónde ___?",
+          "context": "2. Пилар рассказывает о себе и Хосе.",
+          "prompt": "2. Pilar: José y yo ___ en Lima. José ___ en una tienda y yo ___ en una guardería.",
           "answers": [
-            "vivís"
+            "vivimos trabaja trabajo"
           ],
-          "explain": "Две подруги на «вы» — vosotras: у vivir окончание -ís со знаком ударения, vivís.",
-          "sourceRef": "extra",
-          "learningAction": "смена говорящего",
+          "explain": "«Хосе и я» — это мы (nosotros): у vivir окончание -imos, поэтому vivimos. Хосе — он (él): trabaja. «А я» — yo: trabajo.",
+          "sourceRef": "48.1.2",
+          "learningAction": "применение данных",
+          "tableGroup": "jose_pilar",
+          "gapParts": [
+            "2. Pilar: José y yo ",
+            " en Lima. José ",
+            " en una tienda y yo ",
+            " en una guardería."
+          ],
+          "gapWordCounts": [
+            1,
+            1,
+            1
+          ],
           "clues": [
+            [
+              "estudiar",
+              "учиться, изучать"
+            ],
+            [
+              "trabajar",
+              "работать"
+            ],
             [
               "vivir",
               "жить"
@@ -1083,25 +789,95 @@
           ]
         },
         {
-          "context": "Скажи, что Мария и Ана живут в Кали.",
-          "prompt": "Собери фразу из слов. Два слова лишние.",
+          "context": "3. Педро рассказывает о себе.",
+          "prompt": "3. Pedro: ___ en Buenos Aires. ___; ___ Economía.",
           "answers": [
-            "María y Ana viven en Cali",
-            "Ana y María viven en Cali"
+            "Vivo No trabajo estudio"
           ],
-          "explain": "Мария и Ана — они, ellas: viven. Vivimos сказали бы они сами о себе, а vive — форма для одного человека.",
-          "sourceRef": "extra",
-          "learningAction": "построение фразы",
-          "interaction": "build",
-          "tiles": [
-            "viven",
-            "Cali",
-            "María",
-            "vivimos",
-            "en",
-            "Ana",
-            "y",
-            "vive"
+          "explain": "Педро говорит о себе (yo): vivo — «я живу». По таблице он студент и не работает, поэтому перед глаголом ставим no: No trabajo. «Изучаю экономику» — yo: estudio.",
+          "sourceRef": "48.1.3",
+          "learningAction": "применение данных",
+          "tableGroup": "pedro",
+          "gapParts": [
+            "3. Pedro: ",
+            " en Buenos Aires. ",
+            "; ",
+            " Economía."
+          ],
+          "gapWordCounts": [
+            1,
+            2,
+            1
+          ],
+          "clues": [
+            [
+              "estudiar",
+              "учиться, изучать"
+            ],
+            [
+              "trabajar",
+              "работать"
+            ],
+            [
+              "vivir",
+              "жить"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "4. Мария рассказывает о себе и Ане.",
+          "prompt": "4. María: Ana y yo ___ en Cali. Yo ___ en un hospital. Ana ___; ___ Historia.",
+          "answers": [
+            "vivimos trabajo no trabaja estudia"
+          ],
+          "explain": "«Ана и я» — мы (nosotros): vivimos. О себе (yo): trabajo. По таблице Ана не работает, она студентка: для ella ставим no trabaja и estudia.",
+          "sourceRef": "48.1.4",
+          "learningAction": "применение данных",
+          "tableGroup": "maria_ana",
+          "gapParts": [
+            "4. María: Ana y yo ",
+            " en Cali. Yo ",
+            " en un hospital. Ana ",
+            "; ",
+            " Historia."
+          ],
+          "gapWordCounts": [
+            1,
+            1,
+            2,
+            1
+          ],
+          "clues": [
+            [
+              "estudiar",
+              "учиться, изучать"
+            ],
+            [
+              "trabajar",
+              "работать"
+            ],
+            [
+              "vivir",
+              "жить"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
           ]
         }
       ]
