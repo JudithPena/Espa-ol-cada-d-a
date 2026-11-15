@@ -1177,3 +1177,18 @@ test('A2: the first lesson of the level is open without A1, the rest go in order
   assert.equal(run(`isOpen(${a1})`), false);
   assert.equal(run('levelStats("A2").n > 0'), true);
 });
+
+test('owner-only unlock bypasses release gates while legacy openAll does not', () => {
+  const run = context({...site, openUnits: [], preview: false});
+  assert.equal(run('unitClosed(0)'), true);
+  assert.equal(run('isOpen(0)'), false);
+  run('P.openAll = true');
+  assert.equal(run('isOpen(0)'), false, 'progress flags never grant owner access');
+  run('ownerAccess = true');
+  assert.equal(run('unitClosed(0)'), false);
+  assert.equal(run('isOpen(0)'), true);
+  assert.equal(run('isOpen(LESSONS.length - 1)'), true);
+  run('logout()');
+  assert.equal(run('ownerAccess'), false);
+  assert.equal(run('isOpen(LESSONS.length - 1)'), false);
+});
