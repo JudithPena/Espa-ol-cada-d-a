@@ -635,7 +635,10 @@ function gMove(delta) {
   gSave(); render();
   // A new comic frame must start with its speech bubble visible, not an inherited scroll position.
   const nextStep=G.steps[G.at], nextGroup=nextStep?.group && gGroups(gUnit()).find(g=>g.id===nextStep.group);
-  if(nextGroup?.questions[nextStep.qi]?.comicScene) document.querySelector('.gplayer .pbody')?.scrollTo?.(0,0);
+  if(nextGroup?.questions[nextStep.qi]?.comicScene) {
+    document.querySelector('.gplayer .pbody')?.scrollTo?.(0,0);
+    window.scrollTo?.(0,0); // The mobile browser may scroll the document rather than the player body.
+  }
 }
 function gExit() { gSave(); G = null; view.tab = "grammar"; render(); }
 function gRetry() {
