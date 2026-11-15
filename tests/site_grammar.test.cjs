@@ -2942,3 +2942,24 @@ test('verified owner may open any existing grammar section and exercise, student
   run('logout()');
   assert.equal(run(`gRouteOpen(COURSE.grammar[0], ${JSON.stringify(route)})`), false);
 });
+
+test('48.3 presents real scenes with character speech bubbles rather than narrated scene descriptions', () => {
+ const u=JSON.parse(fs.readFileSync('content/grammar/048_trabajo_como_vivo.json','utf8'));
+ const run=context([u]);
+ const intro=run('gIntro(COURSE.grammar[0].exercises.find(g => g.id === "48.3"))');
+ assert.match(intro,/g\/comic-see\.svg/);
+ assert.match(intro,/¿Ves algo\?/);
+ assert.match(intro,/class="gcomic-bubble"/);
+ assert.match(intro,/beber/);assert.match(intro,/pasar/);
+ unlockUntil(run,'exercise:48.3');
+ run('gStart(COURSE.grammar[0].id,"exercise:48.3");gMove(1);');
+ const html=run('gPlayerView()');
+ assert.match(html,/g\/comic-eat\.svg/);
+ assert.match(html,/gcomic-bubble/);
+ assert.match(html,/¿Qué/);
+ assert.match(html,/g-answer/);
+ assert.ok(!html.includes('Пабло что-то ест. Подруга спрашивает'), 'the visible prompt must be the comic bubble');
+ assert.equal(run('gQuestionMode(gUnit().exercises[2].questions[0],gResponse(G.steps[G.at]))'),'input');
+ assert.equal(run('grammarResult(gUnit().exercises[2].questions[0],"comes",gUnit().exercises[2]).good'),true);
+ assert.equal(run('grammarResult(gUnit().exercises[2].questions[0],"bebes",gUnit().exercises[2]).good'),false);
+});
