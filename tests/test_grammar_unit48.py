@@ -124,3 +124,32 @@ def test_present_tense_says_which_endings_verbs_have():
     data = json.loads(s48.read_text(encoding="utf-8"))
     assert "которые заканчиваются на **-er** и **-ir**" in data["sections"][1]["paragraphs"][0]
     assert "com + **o / es / e / emos / éis / en**" in data["sections"][1]["formulas"][0]
+
+def test_exercise_48_3_recreates_the_book_comic_with_six_real_scenes():
+    u = unit()
+    g = next(group for group in u["exercises"] if group["id"] == "48.3")
+    assert g["revision"] >= 2
+    assert g["comicVerbs"] == ["beber", "comer", "llevar", "llevar", "pasar"]
+    assert g["comicPreview"]["speech"] == "¿Ves algo?"
+    assert g["comicPreview"]["scene"] == "see"
+    scenes = {
+        "48.3.2": ("eat", "comes"),
+        "48.3.3": ("emergency", "pasa"),
+        "48.3.4": ("hat", "Lleva"),
+        "48.3.5": ("drink", "bebes"),
+        "48.3.6": ("headwear", "llevas"),
+    }
+    for source, (scene, answer) in scenes.items():
+        q = next(q for q in g["questions"] if q.get("sourceRef") == source)
+        assert q["comicScene"] == scene
+        assert q["comicAlt"] and q["answers"] == [answer]
+        assert not q.get("options"), "в комиксе нужен самостоятельный ввод формы"
+        assert not q.get("clues"), "смысл ученик определяет по рисунку и рамке глаголов"
+    art = GRAMMAR / "art" / "048"
+    for scene in ["see", *(x[0] for x in scenes.values())]:
+        source = (art / f"comic-{scene}.svg").read_text(encoding="utf-8")
+        assert source.startswith("<svg ")
+        assert len(source) > 2000
+        assert "<script" not in source and "<foreignObject" not in source
+
+
