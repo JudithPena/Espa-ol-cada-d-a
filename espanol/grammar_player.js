@@ -846,13 +846,16 @@ function gDemonstrativesDistance(section) {
   </section>`;
 }
 function gTheory(section) {
-  const art=section.distanceMap ? gDemonstrativesDistance(section) : gArtFigure(section.illustration), formsFirst=section.presentation==='paradigm' && section.table;
+  const art=section.distanceMap ? gDemonstrativesDistance(section) : gArtFigure(section.illustration);
+  const place=section.distanceMap ? 'default' : (section.illustration?.placement || 'default');
+  const formsFirst=place==='default' && section.presentation==='paradigm' && section.table;
   const copy=section.paragraphs.map((p,i)=>`<p class="gtheory-paragraph${i?'':' is-lead'}">${gTheoryText(p)}</p>`);
-  return `<article class="gtheory gtheory-${esc(section.presentation || 'examples')}"><div class="gtheory-copy">${copy[0] || ''}${section.formulas ? `<div class="gformulas" aria-label="Модель правила">${section.formulas.map(f=>`<div>${gTheoryText(f)}</div>`).join('')}</div>`:''}</div>${formsFirst?'':art}
+  return `<article class="gtheory gtheory-${esc(section.presentation || 'examples')}"><div class="gtheory-copy">${copy[0] || ''}${section.formulas ? `<div class="gformulas" aria-label="Модель правила">${section.formulas.map(f=>`<div>${gTheoryText(f)}</div>`).join('')}</div>`:''}</div>${place==='default' && !formsFirst?art:''}
+    ${place==='dialogues' && section.dialogues ? art : ''}
     ${section.dialogues ? gTheoryDialogues(section.dialogues) : ''}
     ${section.wordGroups && !section.distanceMap ? grammarWordGroups(section.wordGroups) : ""}${section.schemes ? `<div${section.schemeGrid ? ' class="gsummary-cards"' : ""}>${grammarSchemes(section.schemes)}</div>` : ""}${section.table && !section.distanceMap ? gTheoryTable(section.table) : ""}${formsFirst?art:''}
     ${section.agreement ? `<div class="gagreement">${section.agreement.map(w => `<div><small>${esc(w.label)}</small><b>${esc(w.from)}</b><span>↓</span><b>${esc(w.to)}</b></div>`).join("")}</div>` : ""}
-    <div class="gtheory-copy">${copy.slice(1).join('')}</div><div class="gtheory-examples">${(section.examples || []).map(([es,ru]) => `<div class="gexample">${playBtn(es)} <b lang="es">${esc(es)}</b><small>${esc(ru)}</small></div>`).join("")}</div>
+    <div class="gtheory-copy">${copy.slice(1).join('')}</div>${place==='examples' ? art : ''}<div class="gtheory-examples">${(section.examples || []).map(([es,ru]) => `<div class="gexample">${playBtn(es)} <b lang="es">${esc(es)}</b><small>${esc(ru)}</small></div>`).join("")}</div>
     ${section.notes?.length ? `<aside class="gnotes"><b>Обрати внимание</b>${section.notes.map(n => `<p>${esc(n)}</p>`).join("")}</aside>` : ""}</article>`;
 }
 function gTheoryTable(table) {
