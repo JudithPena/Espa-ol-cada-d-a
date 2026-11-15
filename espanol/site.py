@@ -13,6 +13,8 @@
 from __future__ import annotations
 
 import base64
+import copy
+from functools import lru_cache
 import json
 import re
 import shutil
@@ -25,8 +27,9 @@ from .site_audio import cast
 from .tokens import spanish_words
 from .wordcards import WordCard
 from .grammar import load_grammar, load_grammar_sections, write_theory_illustrations
+from .site_template import ensure_site_template
 
-TEMPLATE = Path(__file__).with_name("site_template.html")
+TEMPLATE = ensure_site_template()
 
 # Вводный урок рассказывает о канале: как выходят посты, где комментировать. На сайте он не нужен.
 SKIP_KINDS = {"intro"}
@@ -103,14 +106,20 @@ ROW_ART = {
 AVATARS = ART / "avatars"
 
 
-def avatars() -> dict[str, str]:
-    """Аватары персонажей диалогов (content/art/avatars/<slug>.webp) — один раз на страницу, диалоги ссылаются по slug."""
+@lru_cache(maxsize=1)
+def _cached_avatars() -> dict[str, str]:
     if not AVATARS.is_dir():
         return {}
     return {f.stem: "data:image/webp;base64," + base64.b64encode(f.read_bytes()).decode()
             for f in sorted(AVATARS.glob("*.webp"))}
 
 
+def avatars() -> dict[str, str]:
+    """Аватары персонажей диалогов (content/art/avatars/<slug>.webp) — один раз на страницу, диалоги ссылаются по slug."""
+    return dict(_cached_avatars())
+
+
+@lru_cache(maxsize=256)
 def _art_file(slug: str) -> str:
     return "data:image/webp;base64," + base64.b64encode((ART / f"{slug}.webp").read_bytes()).decode()
 
@@ -121,7 +130,7 @@ def art_uri(es: str) -> str | None:
     path = ART / f"{slug}.webp" if slug else None
     if not path or not path.exists():
         return None
-    return "data:image/webp;base64," + base64.b64encode(path.read_bytes()).decode()
+    return _art_file(slug)
 
 
 # «На заметку» на сайте: только фразы без непройденных слов и без отступлений про Латинскую Америку.
@@ -921,9 +930,32 @@ def _embed_book_images(text: dict, folder: Path, path: Path) -> None:
             del image["file"]
 
 
+_BOOKS_CACHE: dict[tuple, list[dict]] = {}
+
+
+def _books_dir_signature(directory: Path) -> tuple | None:
+    try:
+        resolved = directory.resolve()
+        if not resolved.is_dir():
+            return None
+        files = sorted([
+            *resolved.glob("*/book.json"),
+            *resolved.glob("*/story.json"),
+            *resolved.glob("*/chapters/*.json"),
+        ])
+        sig = [(str(p.relative_to(resolved)), p.stat().st_mtime_ns, p.stat().st_size) for p in files]
+        return (str(resolved), tuple(sig))
+    except OSError:
+        return None
+
+
 def load_books(directory: Path | None = None) -> list[dict]:
     """Отдельные файлы глав; в оглавлении черновика видны только метаданные."""
-    directory = Path(directory) if directory is not None else Path(__file__).resolve().parent.parent / "content" / "books"
+    default_dir = Path(__file__).resolve().parent.parent / "content" / "books"
+    directory = Path(directory) if directory is not None else default_dir
+    cache_key = _books_dir_signature(directory) if directory.resolve() == default_dir.resolve() else None
+    if cache_key is not None and cache_key in _BOOKS_CACHE:
+        return copy.deepcopy(_BOOKS_CACHE[cache_key])
     books, ids, series_numbers = [], set(), set()
     for path in sorted(directory.glob("*/book.json")):
         meta = json.loads(path.read_text(encoding="utf-8"))
@@ -1042,12 +1074,16 @@ def load_books(directory: Path | None = None) -> list[dict]:
                 member = by_id.get(member_id)
                 if not member or member.get("collection") != book["id"]:
                     raise ValueError(f"{book['id']}: произведение {member_id} не принадлежит сборнику")
-    return sorted(books, key=lambda book: ((book.get("series") or {}).get("id", book["id"]),
-                                          (book.get("series") or {}).get("number", 0)))
+    result = sorted(books, key=lambda book: ((book.get("series") or {}).get("id", book["id"]),
+                                             (book.get("series") or {}).get("number", 0)))
+    if cache_key is not None:
+        _BOOKS_CACHE[cache_key] = result
+        return copy.deepcopy(result)
+    return result
 
 
 def site_data(course: Course, cards: dict[str, WordCard], units: set[int] | None = None,
-              videos: list | None = None, preview: bool = False) -> dict:
+              videos: list | None = None, preview: bool = False, *, include_library: bool = True) -> dict:
     """preview — тестовая версия сайта: в шапке метка «тест»."""
     from .lexicon import Lexicon
 
@@ -1063,6 +1099,7 @@ def site_data(course: Course, cards: dict[str, WordCard], units: set[int] | None
         data["words"] = carried + data["words"]
         carried = []
         lessons.append(data)
+    grammar = load_grammar() if include_library else []
     return {
         "title": course.title,
         "preview": preview,
@@ -1074,12 +1111,12 @@ def site_data(course: Course, cards: dict[str, WordCard], units: set[int] | None
                   for u in course.units if units is None or u.number in units],
         "lessons": lessons,
         "videos": [video_data(v) for v in videos or []],
-        "books": load_books(),
-        "grammar": (grammar := load_grammar()),
-        "grammarSections": load_grammar_sections(grammar),
+        "books": load_books() if include_library else [],
+        "grammar": grammar,
+        "grammarSections": load_grammar_sections(grammar) if include_library else [],
         "forms": word_forms(course),
         "phrases": word_phrases(course),
-        "avatars": avatars(),
+        "avatars": avatars() if include_library else {},
         # Навыки-конструкции (content/site/skills.yaml): повторение по интервалам и сильные/слабые темы итогов.
         "skills": {tag: {"title": plain(sk["title"]), "lesson": sk["lesson"]} for tag, sk in course.skills.items()},
     }
@@ -1146,6 +1183,7 @@ def build_site(course: Course, cards: dict[str, WordCard], out: str | Path, unit
             "/d/*\n  Cache-Control: public, max-age=31536000, immutable\n"
             "/i/*\n  Cache-Control: public, max-age=31536000, immutable\n"
             "/g/*\n  Cache-Control: public, max-age=31536000, immutable\n", encoding="utf-8")
+    ensure_site_template()
     data = json.dumps(site, ensure_ascii=False).replace("</", "<\\/")
     page = TEMPLATE.read_text(encoding="utf-8").replace("/*__DATA__*/{}", data)
     page = page.replace("/*__GRAMMAR_PLAYER__*/", TEMPLATE.with_name("grammar_player.js").read_text(encoding="utf-8"))

@@ -5,10 +5,16 @@ const path = require('node:path');
 const vm = require('node:vm');
 const {execFileSync} = require('node:child_process');
 
+const {loadSiteTemplate} = require('./site_template.cjs');
+
 const ROOT = path.resolve(__dirname, '..');
-const template = fs.readFileSync(path.join(ROOT, 'espanol/site_template.html'), 'utf8');
+const template = loadSiteTemplate();
 const script = template.match(/<script>([\s\S]*?)<\/script>/)[1]
   .replace('/*__GRAMMAR_PLAYER__*/', fs.readFileSync(path.join(ROOT, 'espanol/grammar_player.js'), 'utf8'));
+const compiledScript = new vm.Script(
+  script.replace('/*__DATA__*/{}', 'globalThis.__INIT_DATA__').replace(/render\(\);\s*$/, ''),
+  {filename: 'site_template.html'}
+);
 
 function siteData(units = null) {
   const spec = units ? `{${[...units].join(', ')}}` : 'None';
@@ -17,7 +23,7 @@ import json
 from espanol.course import load_course
 from espanol.site import site_data
 from espanol.wordcards import load_cards
-d = site_data(load_course("content/site"), load_cards("content"), units=${spec})
+d = site_data(load_course("content/site"), load_cards("content"), units=${spec}, include_library=False)
 for L in d["lessons"]:
     for w in L["words"]:
         w.pop("img", None)
@@ -37,7 +43,7 @@ function siteDataFrom(units, skills = {}) {
 import json, sys
 from espanol.course import load_course
 from espanol.site import site_data
-d = site_data(load_course(sys.argv[1]), {})
+d = site_data(load_course(sys.argv[1]), {}, include_library=False)
 print(json.dumps({k: d[k] for k in ("lessons", "units", "intervals", "skills")}, ensure_ascii=False))
 `, dir], {cwd: ROOT, maxBuffer: 64 * 1024 * 1024}).toString();
   fs.rmSync(dir, {recursive: true, force: true});
@@ -51,7 +57,8 @@ function context(data, storage = new Map(), opts = {}) {
   const node = new Proxy(function () {}, {get: (t, k) => k === 'isConnected' ? false : typeof k === 'string' ? node : undefined, apply: () => node});
   const voices = opts.speech ? [{lang: 'es-ES', name: 'test'}] : [];
   const appNode = {innerHTML: ''};
-  const sandbox = {console, AbortController, ...(opts.fetch ? {fetch: opts.fetch} : {}), ...(opts.caches ? {caches: opts.caches} : {}), setTimeout: noop, clearTimeout: noop, addEventListener: noop,
+  const course = {grammar: [], ...structuredClone(data), ...(opts.audio ? {audio: opts.audio} : {})};
+  const sandbox = {console, AbortController, __INIT_DATA__: course, ...(opts.fetch ? {fetch: opts.fetch} : {}), ...(opts.caches ? {caches: opts.caches} : {}), setTimeout: noop, clearTimeout: noop, addEventListener: noop,
     localStorage: {getItem: k => storage.get(k) || null, setItem: (k, v) => storage.set(k, v), removeItem: k => storage.delete(k)},
     window: {addEventListener: noop, scrollTo: noop}, document: {documentElement: {classList: {toggle: noop}}, addEventListener: noop,
       getElementById: () => null, querySelector: sel => sel === '#app' ? appNode : node, querySelectorAll: () => [], body: {appendChild: noop}},
@@ -73,8 +80,7 @@ function context(data, storage = new Map(), opts = {}) {
     this.pause = () => { this.paused = true; };
   };
   const ctx = vm.createContext(sandbox);
-  const course = {grammar: [], ...data, ...(opts.audio ? {audio: opts.audio} : {})};
-  vm.runInContext(script.replace('/*__DATA__*/{}', JSON.stringify(course)).replace(/render\(\);\s*$/, ''), ctx);
+  compiledScript.runInContext(ctx);
   const run = code => vm.runInContext(code, ctx);
   // Отрисовка без DOM: только playerView (он заводит состояние шага), как render() в браузере.
   // opts.audio — проверяем и сам звук, иначе say отключён.

@@ -128,8 +128,11 @@ Telegram-курс испанского с нуля до A1: канал **@espano
 ## Сайт курса (прототип)
 
 - `python -m espanol site` собирает `site/index.html` (в `.gitignore`): курс в духе Busuu — уроки по порядку,
-  карточки слов, упражнения, опыт, серия дней, повторение по интервалам. Код — `espanol/site.py`,
-  страница — `espanol/site_template.html`; прогресс хранится в браузере ученика.
+  карточки слов, упражнения, опыт, серия дней, повторение по интервалам. Код сборки — `espanol/site.py`,
+  клиентский интерфейс разбит на модули по доменам в `espanol/site_src/` (`styles/*.css` и `js/*.js`,
+  автоматически собирается в `espanol/site_template.html` через `espanol/site_template.py` или команду
+  `python -m espanol build-template`); прогресс хранится в браузере ученика. Правки стилей и клиентского JS
+  вноси в профильный модуль в `espanol/site_src/`, а не в собранный `espanol/site_template.html`.
 - **С 4 ноября 2026 сайт — самостоятельный курс, отвязанный от канала** (решение автора): уроки сайта лежат в своей копии
   `content/site/` (`course.yaml` + `units/`, сделана из уроков канала, `python -m espanol site` собирает из неё). Правки сайта
   вносим только туда — и тексты, и порядок, и упражнения можно менять свободно, на посты канала это не влияет; `content/units`
@@ -238,15 +241,23 @@ Telegram-курс испанского с нуля до A1: канал **@espano
 - Уроки 0–1 вышли в канал до правки стиля и нумерации; вышедшие посты меняются только вручную
   в Telegram. В аудио урока 1 осталось название «Урок 2» — его там не исправить.
 
-## Перед коммитом
+## Перед коммитом (выборочные проверки по изменённому разделу)
 
-```bash
-python -m espanol validate
-python -m pytest -q
-```
+Локально запускай **только проверки затронутой подсистемы** (2–15 секунд вместо полного прогона; полный набор `pytest` и всех Node-тестов автоматически запускает GitHub Actions при пуше в `tests.yml`):
 
-- Исключение — правка только текста теории грамматики: вместо полного `pytest` короткий набор из раздела 21.1 `docs/grammar/GRAMMAR_UNIT_GUIDE.md` (полный прогон делает GitHub при пуше).
+| Что менялось | Обязательные локальные проверки перед коммитом |
+|---|---|
+| Точечная правка текста/вопроса в `content/grammar/NNN_*.json` | `python tools/grammar_unit_snapshots.py NN --write --rework` + `python -m espanol grammar-lint NN` + `python -m pytest -q tests/test_grammar_unitNN.py tests/test_grammar_redesign.py tests/test_grammar_theory_dedup.py` |
+| Новый юнит грамматики `content/grammar/NNN_*.json` | `python tools/grammar_unit_snapshots.py NN --write` + `python -m espanol grammar-lint NN --strict-warnings` + `python -m pytest -q tests/test_grammar_unitNN.py tests/test_grammar_redesign.py tests/test_grammar_theory_dedup.py` + `node --test tests/site_grammar.test.cjs` |
+| Плеер и стили грамматики (`espanol/grammar_player.js`, `espanol/site_src/styles/grammar.css`, `espanol/site_src/js/grammar_core.js`, `espanol/grammar*.py`) | `node --test tests/site_grammar.test.cjs tests/site_grammar_policy.test.cjs` + `python -m pytest -q tests/test_grammar_redesign.py tests/test_grammar_error_limit.py tests/test_grammar_input_formats.py` |
+| Уроки, сценарии и движок курса (`content/site/**`, `espanol/site_src/styles/lesson.css`, `espanol/site_src/js/course_engine.js`, `espanol/site_src/js/course_views.js`) | `python -m espanol validate --site` + `node --test tests/site_course.test.cjs` (для правок A2 также `python -m pytest -q tests/test_site_a2.py`) |
+| Разбор книг и интерфейс чтения (`content/books/**`, `espanol/site_src/styles/books_videos.css`, `espanol/site_src/js/books_videos.js`) | `node --test tests/site_books.test.cjs` + `python -m pytest -q tests/test_books.py` |
+| Личные колоды и карточки слов (`content/mis_palabras/**`, `content/repaso/**`) | `python -m espanol validate --decks` |
+| Разборы видео (`content/videos/**`) | `python -m espanol validate --videos` |
+| Уроки канала (`content/units/**`) | `python -m espanol validate --channel` |
+| Общие модули сайта или загрузчики (`espanol/site.py`, `espanol/site_src/js/core.js`, `espanol/site_src/js/app.js`, `espanol/course.py`) | `python -m espanol validate --site` + `python -m pytest -q tests/test_site.py` + `node --test tests/site_course.test.cjs` |
 
+- Общие счётчики состава курса грамматики (число юнитов, упражнений, вопросов) в тестах вычисляются динамически — вручную править числа в чужих тестовых файлах при добавлении или редактировании юнита не нужно.
 - Обновление грамматики 3 ноября 2026: все 17 юнитов используют `learningOrder`, 81 раздел отредактирован, теория короче примерно на 32%. В длинных ответах 15–17 добавлена сборка из слов (`tiles`, `interaction: build`), в выборе артиклей — компактные кнопки `gap-choice`. Самостоятельный короткий ввод сохранён. Старые текстовые ответы остаются редактируемыми; при смене порядка попытка переносится без удаления ответов. Все ключи, индексы вопросов и допустимые ответы проверяет снимок `tests/data/grammar_question_signatures.json`. Формы mejor/peor представлены таблицей. Не возвращать универсальные белые карточки с синей полосой к каждому абзацу; выбирать оформление по содержанию. Подробности — `docs/grammar_redesign_report.md` и руководство грамматики.
 - Аудит выбора 4 ноября 2026: проверены все 17 юнитов, содержательно переработан 191 вопрос, ещё в 306 убрана систематическая последняя позиция верной кнопки. Не возвращать слабые пары hotel/hoteles и несколько верных кнопок в одном выборе. В 9.1 `optionLabels` показывает Es la/Son las при прежних сохраняемых la/las; отсутствие артикля — ∅ (ввод принимает и дефис/тире). Все ключи и прежние допустимые ответы сохранены; добавлены нормативные la gorila и menúes. Номера, причины и проверки — `docs/grammar_choice_audit_report.md`, журнал — `tests/data/grammar_choice_audit.json`.
 - Мини-проверки без повторов (13 ноября 2026, просьба автора): вопросы мини-проверок не повторяют примеры теории и задания упражнений своего юнита — ни дословно, ни с одним заменённым словом; общей может быть только сама изучаемая конструкция. Переписано 246 вопросов в 58 юнитах (упражнения и теория не менялись, верная кнопка на прежнем месте). Следит `tests/test_grammar_check_dedup.py` (неизбежные совпадения — в `ALLOWED` с причиной).

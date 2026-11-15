@@ -2,13 +2,16 @@
 
 import json
 import base64
+import copy
 import hashlib
 from collections import Counter
+from functools import lru_cache
 from itertools import product
 from pathlib import Path
 
 
 GRAMMAR = Path(__file__).resolve().parent.parent / "content" / "grammar"
+_GRAMMAR_CACHE: dict[tuple, list[dict]] = {}
 
 
 def apply_accent_policies(unit: dict, unit_policies: dict, path: Path) -> None:
@@ -28,12 +31,17 @@ def apply_accent_policies(unit: dict, unit_policies: dict, path: Path) -> None:
                              if key in settings})
 
 
+@lru_cache(maxsize=512)
+def _cached_image_uri(resolved_image: str, mtime_ns: int, mime: str) -> str:
+    return f"data:{mime};base64," + base64.b64encode(Path(resolved_image).read_bytes()).decode()
+
+
 def _image_uri(directory: Path, relative: str) -> str:
     image = (directory / relative).resolve()
     if not image.is_relative_to(directory.resolve()) or image.suffix.lower() not in {".webp", ".svg"}:
         raise ValueError("invalid grammar image path")
     mime = "image/svg+xml" if image.suffix.lower() == ".svg" else "image/webp"
-    return f"data:{mime};base64," + base64.b64encode(image.read_bytes()).decode()
+    return _cached_image_uri(str(image), image.stat().st_mtime_ns, mime)
 
 
 def write_theory_illustrations(units: list[dict], output: Path) -> None:
@@ -53,6 +61,22 @@ def write_theory_illustrations(units: list[dict], output: Path) -> None:
             art["image"] = relative
 
 
+def _grammar_dir_signature(directory: Path, schema_check: bool) -> tuple | None:
+    try:
+        resolved = directory.resolve()
+        files = sorted(resolved.glob("[0-9]*.json"))
+        policy = resolved / "accent_policies.json"
+        schema = resolved / "schema.json"
+        sig = [(p.name, p.stat().st_mtime_ns, p.stat().st_size) for p in files]
+        if policy.is_file():
+            sig.append(("accent_policies.json", policy.stat().st_mtime_ns, policy.stat().st_size))
+        if schema.is_file():
+            sig.append(("schema.json", schema.stat().st_mtime_ns, schema.stat().st_size))
+        return (str(resolved), schema_check, tuple(sig))
+    except OSError:
+        return None
+
+
 def load_grammar(directory: Path = GRAMMAR, *, schema_check: bool | None = None) -> list[dict]:
     """Load grammar. Official course is always schema checked before publication.
 
@@ -64,7 +88,10 @@ def load_grammar(directory: Path = GRAMMAR, *, schema_check: bool | None = None)
     directory = Path(directory)
     if schema_check is None:
         schema_check = directory.resolve() == GRAMMAR.resolve()
-    validator = schema_validator() if schema_check else None
+    cache_key = _grammar_dir_signature(directory, bool(schema_check))
+    if cache_key is not None and cache_key in _GRAMMAR_CACHE:
+        return copy.deepcopy(_GRAMMAR_CACHE[cache_key])
+    validator = schema_validator(directory) if schema_check else None
     # Standalone policy annotations must not change frozen lesson JSON bytes,
     # question indices or progress keys. Apply only while loading the official course.
     policies = {}
@@ -252,6 +279,9 @@ def load_grammar(directory: Path = GRAMMAR, *, schema_check: bool | None = None)
         units.append(unit)
     if set(policies) != applied_policy_units:
         raise ValueError(f'accent policy references unknown units: {sorted(set(policies) - applied_policy_units)}')
+    if cache_key is not None:
+        _GRAMMAR_CACHE[cache_key] = units
+        return copy.deepcopy(units)
     return units
 
 

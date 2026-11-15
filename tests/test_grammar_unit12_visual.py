@@ -2,6 +2,9 @@
 from pathlib import Path
 
 from espanol.grammar import load_grammar
+from espanol.site_template import ensure_site_template
+
+ensure_site_template()
 
 
 def test_unit12_theory_distance_map_has_complete_forms_and_context():

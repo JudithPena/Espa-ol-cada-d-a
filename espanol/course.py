@@ -974,8 +974,31 @@ def load_skills(content_dir: Path) -> dict[str, dict]:
     return out
 
 
+import copy
+
+_COURSE_CACHE: dict[tuple, Course] = {}
+
+
+def _course_dir_signature(content_dir: Path) -> tuple | None:
+    try:
+        resolved = content_dir.resolve()
+        if not resolved.is_dir():
+            return None
+        files = sorted([
+            *(p for p in (resolved / "course.yaml", resolved / "skills.yaml", resolved / "clues.yaml") if p.is_file()),
+            *resolved.glob("units/*.yaml"),
+        ])
+        sig = [(str(p.relative_to(resolved)), p.stat().st_mtime_ns, p.stat().st_size) for p in files]
+        return (str(resolved), tuple(sig))
+    except OSError:
+        return None
+
+
 def load_course(content_dir: str | Path) -> Course:
     content_dir = Path(content_dir)
+    cache_key = _course_dir_signature(content_dir)
+    if cache_key is not None and cache_key in _COURSE_CACHE:
+        return copy.deepcopy(_COURSE_CACHE[cache_key])
     meta = yaml.safe_load((content_dir / "course.yaml").read_text(encoding="utf-8")) or {}
     settings = {**DEFAULT_SETTINGS, **(meta.get("settings") or {})}
     settings["srs"] = {**DEFAULT_SETTINGS["srs"], **(settings.get("srs") or {})}
@@ -1024,7 +1047,7 @@ def load_course(content_dir: str | Path) -> Course:
             raise ContentError(f"clues.yaml: нет такого слова в курсе: {es}")
         by_es[es].clue = _text(clue)
 
-    return Course(
+    course = Course(
         title=str(meta.get("title", "Español")),
         channel=str(meta.get("channel", "")),
         units=units,
@@ -1035,3 +1058,7 @@ def load_course(content_dir: str | Path) -> Course:
         bot=str(meta.get("bot", "") or "").lstrip("@"),
         skills=load_skills(content_dir),
     )
+    if cache_key is not None:
+        _COURSE_CACHE[cache_key] = course
+        return copy.deepcopy(course)
+    return course

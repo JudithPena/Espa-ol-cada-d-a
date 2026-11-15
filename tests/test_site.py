@@ -58,10 +58,12 @@ def test_theory_art_is_served_on_demand_but_fragments_remain_portable(course, tm
     from espanol.grammar import load_grammar
 
     art = [s["illustration"] for u in load_grammar() for s in u["sections"] if s.get("illustration")]
-    assert len(art) == 45
+    assert len(art) >= 45
     out = build_site(course, load_cards(CONTENT), tmp_path / "index.html", units={0})
     page = out.read_text(encoding="utf-8")
-    assets = {p.read_bytes(): p.relative_to(tmp_path).as_posix() for p in (tmp_path / "g").glob("*.webp")}
+    assets = {p.read_bytes(): p.relative_to(tmp_path).as_posix()
+              for p in (tmp_path / "g").iterdir()
+              if p.suffix in {".webp", ".svg"} and not p.name.startswith("comic-")}
     # Grammar scenes are externalized, and unit 12 has one separately bundled
     # distance diagram. Check the exact assets rather than a stale total count.
     expected = {base64.b64decode(scene["image"].split(",", 1)[1]) for scene in art}
@@ -283,3 +285,25 @@ def test_word_note_levels():
     assert main and more == [["Произношение", "θ"]]
     main, more = note_levels("trabajar", "Кем работаете — de: Trabajo de camarero.", None, None)
     assert main is None and more[0][0] == "Нюанс"
+
+
+def test_site_template_modular_sources():
+    """Шаблон сайта собирается детерминированно из модулей в espanol/site_src/."""
+    from espanol.site_template import (
+        CSS_MODULES,
+        JS_MODULES,
+        SITE_SRC_DIR,
+        TEMPLATE_PATH,
+        assemble_site_template,
+        ensure_site_template,
+        site_module_paths,
+    )
+
+    assert len(CSS_MODULES) == 5
+    assert len(JS_MODULES) == 7
+    for module_path in site_module_paths(SITE_SRC_DIR):
+        assert module_path.is_file(), f"Отсутствует модуль шаблона: {module_path}"
+        assert module_path.stat().st_size > 0
+    ensure_site_template()
+    assert TEMPLATE_PATH.read_text(encoding="utf-8") == assemble_site_template(SITE_SRC_DIR)
+

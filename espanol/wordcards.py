@@ -50,10 +50,31 @@ def _pair(text: str) -> tuple[str, str] | None:
     return left.strip(), right.strip()
 
 
+import copy
+
+_CARDS_CACHE: dict[tuple, dict[str, WordCard]] = {}
+
+
+def _cards_dir_signature(content_dir: Path) -> tuple | None:
+    try:
+        resolved = (content_dir / FOLDER).resolve()
+        if not resolved.is_dir():
+            return None
+        files = sorted(resolved.glob("*.yaml"))
+        sig = [(p.name, p.stat().st_mtime_ns, p.stat().st_size) for p in files]
+        return (str(resolved), tuple(sig))
+    except OSError:
+        return None
+
+
 def load_cards(content_dir: str | Path) -> dict[str, WordCard]:
     """Разборы по ключу слова (es в нижнем регистре)."""
+    content_dir = Path(content_dir)
+    cache_key = _cards_dir_signature(content_dir)
+    if cache_key is not None and cache_key in _CARDS_CACHE:
+        return copy.deepcopy(_CARDS_CACHE[cache_key])
     cards: dict[str, WordCard] = {}
-    for path in sorted((Path(content_dir) / FOLDER).glob("*.yaml")):
+    for path in sorted((content_dir / FOLDER).glob("*.yaml")):
         where = f"{FOLDER}/{path.name}"
         try:
             raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
@@ -77,6 +98,9 @@ def load_cards(content_dir: str | Path) -> dict[str, WordCard]:
             if card.es.lower() in cards:
                 card.problems.append(f"слово уже разобрано: {cards[card.es.lower()].source}")
             cards[card.es.lower()] = card
+    if cache_key is not None:
+        _CARDS_CACHE[cache_key] = cards
+        return copy.deepcopy(cards)
     return cards
 
 

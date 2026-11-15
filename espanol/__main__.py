@@ -28,10 +28,8 @@ from .config import load_settings
 from .course import load_course
 from .lexicon import Lexicon
 from .markup import check_html, visible_len
-from .publisher import Publisher, describe
 from .render import PollMessage, Renderer, TextMessage, poll_problems
 from .srs import Schedule
-from .telegram import TelegramError
 
 
 def build(settings):
@@ -41,7 +39,9 @@ def build(settings):
     return course, lexicon, renderer
 
 
-def make_publisher(settings, course, renderer, need_api: bool = True) -> Publisher:
+def make_publisher(settings, course, renderer, need_api: bool = True):
+    from .publisher import Publisher
+
     api = None
     if need_api:
         from .telegram import TelegramAPI
@@ -66,37 +66,44 @@ def render_video(video, lexicon, renderer):
     return VideoRenderer(renderer, lexicon).render_video(video)
 
 
-def validate(course, lexicon, renderer, content_dir=None) -> list[str]:
-    problems = [str(issue) for issue in lexicon.check()]
-    for lesson in course.lessons:
-        for message in renderer.render(lesson):
-            where = f"Урок {lesson.number} ({lesson.id})"
-            if isinstance(message, TextMessage):
-                if visible_len(message.html) > 4096:
-                    problems.append(f"{where}: сообщение длиннее 4096 символов")
-                problems += [f"{where}: {p}" for p in check_html(message.html)]
-            elif isinstance(message, PollMessage):
-                problems += [f"{where}: {p}" for p in poll_problems(message)]
-        if course.is_rich(lesson):
-            from .rich import RichRenderer, rich_problems
+def validate(course, lexicon, renderer, content_dir=None, *, scopes: set[str] | None = None) -> list[str]:
+    run_channel = scopes is None or "channel" in scopes
+    run_videos = scopes is None or "videos" in scopes
+    run_decks = scopes is None or "decks" in scopes
+    problems: list[str] = []
+    if run_channel:
+        problems += [str(issue) for issue in lexicon.check()]
+        for lesson in course.lessons:
+            for message in renderer.render(lesson):
+                where = f"Урок {lesson.number} ({lesson.id})"
+                if isinstance(message, TextMessage):
+                    if visible_len(message.html) > 4096:
+                        problems.append(f"{where}: сообщение длиннее 4096 символов")
+                    problems += [f"{where}: {p}" for p in check_html(message.html)]
+                elif isinstance(message, PollMessage):
+                    problems += [f"{where}: {p}" for p in poll_problems(message)]
+            if course.is_rich(lesson):
+                from .rich import RichRenderer, rich_problems
 
-            article = RichRenderer(renderer).render(lesson)[0]
-            problems += [f"Урок {lesson.number} ({lesson.id}), статья: {p}" for p in rich_problems(article)]
-    rich = course.settings.get("rich_posts") or []
-    if isinstance(rich, list):
-        ids = {lesson.id for lesson in course.lessons}
-        problems += [f"rich_posts: нет урока «{r}»" for r in rich if r not in ids]
+                article = RichRenderer(renderer).render(lesson)[0]
+                problems += [f"Урок {lesson.number} ({lesson.id}), статья: {p}" for p in rich_problems(article)]
+        rich = course.settings.get("rich_posts") or []
+        if isinstance(rich, list):
+            ids = {lesson.id for lesson in course.lessons}
+            problems += [f"rich_posts: нет урока «{r}»" for r in rich if r not in ids]
     if content_dir is not None:
-        from .videos import load_videos, video_problems
+        if run_videos:
+            from .videos import load_videos, video_problems
 
-        problems += video_problems(load_videos(content_dir, course), lexicon, renderer)
-        from .mywords import GALYA_FOLDER, PAPA_FOLDER, deck_problems, load_deck
-        from .wordcards import card_problems, load_cards
+            problems += video_problems(load_videos(content_dir, course), lexicon, renderer)
+        if run_decks:
+            from .mywords import GALYA_FOLDER, PAPA_FOLDER, deck_problems, load_deck
+            from .wordcards import card_problems, load_cards
 
-        problems += deck_problems(load_deck(content_dir))
-        problems += deck_problems(load_deck(content_dir, GALYA_FOLDER))
-        problems += deck_problems(load_deck(content_dir, PAPA_FOLDER))
-        problems += card_problems(course, lexicon, load_cards(content_dir))
+            problems += deck_problems(load_deck(content_dir))
+            problems += deck_problems(load_deck(content_dir, GALYA_FOLDER))
+            problems += deck_problems(load_deck(content_dir, PAPA_FOLDER))
+            problems += card_problems(course, lexicon, load_cards(content_dir))
     return problems
 
 
@@ -106,36 +113,64 @@ def site_course(settings):
     return load_course(site_dir) if (site_dir / "course.yaml").exists() else load_course(settings.content_dir)
 
 
+def _selected_scopes(args) -> set[str] | None:
+    scopes: set[str] = set(getattr(args, "only", None) or [])
+    for name in ("site", "channel", "decks", "videos"):
+        if getattr(args, name, False):
+            scopes.add(name)
+    return scopes or None
+
+
 def cmd_validate(args, settings) -> int:
-    course, lexicon, renderer = build(settings)
-    problems = validate(course, lexicon, renderer, settings.content_dir)
-    # Сайт: то же правило «только пройденные слова», но по своим урокам.
-    site = site_course(settings)
-    site_lexicon = Lexicon(site)
-    problems += [f"Сайт: {issue}" for issue in site_lexicon.check()]
-    # Сценарии уроков сайта: порции слов, задания не раньше карточек (espanol/scenario.py).
-    from .scenario import channel_issues, check as check_scenarios
-    problems += [f"Сайт: {issue}" for issue in check_scenarios(site, site_lexicon)]
-    problems += [str(issue) for issue in channel_issues(course)]
-    from .scenario import screen_warnings
-    for w in screen_warnings(site):
-        print("⚠️ Сайт:", w)
-    # Содержание заданий (аудит MYTHOS, этап 4): цитата evidence — ошибка; остальное — предупреждения, известные
-    # у прежних уроков записаны в content/site/lint_baseline.json и снимаются по мере правок.
-    from .content_lint import BASELINE, baseline, evidence_issues, warnings as content_warnings
-    from .lexicon import Issue
-    problems += [f"Сайт: {Issue(lesson, msg)}" for lesson in site.lessons for msg in evidence_issues(lesson)]
-    known, found = baseline(), content_warnings(site, site_lexicon)
-    for key, issue in found:
-        if key not in known:
-            print("⚠️ Сайт:", issue)
-    left = sum(1 for key, _ in found if key in known)
-    if left:
-        print(f"ℹ️ Известных предупреждений о содержании заданий: {left} ({BASELINE.relative_to(Path.cwd()) if BASELINE.is_relative_to(Path.cwd()) else BASELINE})")
+    scopes = _selected_scopes(args)
+    run_site = scopes is None or "site" in scopes
+    run_channel = scopes is None or "channel" in scopes
+    need_channel_course = scopes is None or bool(scopes & {"channel", "decks", "videos"})
+
+    problems: list[str] = []
+    course = None
+    if need_channel_course:
+        course, lexicon, renderer = build(settings)
+        problems += validate(course, lexicon, renderer, settings.content_dir, scopes=scopes)
+        if run_channel:
+            from .scenario import channel_issues
+            problems += [str(issue) for issue in channel_issues(course)]
+
+    if run_site:
+        from .site_template import TEMPLATE_PATH, assemble_site_template, ensure_site_template
+        ensure_site_template()
+        if TEMPLATE_PATH.read_text(encoding="utf-8") != assemble_site_template():
+            problems.append(
+                "Сайт: espanol/site_template.html отличается от модулей в espanol/site_src/. "
+                "Вносите правки в espanol/site_src/ и запускайте python -m espanol build-template"
+            )
+        # Сайт: то же правило «только пройденные слова», но по своим урокам.
+        site = site_course(settings)
+        site_lexicon = Lexicon(site)
+        problems += [f"Сайт: {issue}" for issue in site_lexicon.check()]
+        # Сценарии уроков сайта: порции слов, задания не раньше карточек (espanol/scenario.py).
+        from .scenario import check as check_scenarios, screen_warnings
+        problems += [f"Сайт: {issue}" for issue in check_scenarios(site, site_lexicon)]
+        for w in screen_warnings(site):
+            print("⚠️ Сайт:", w)
+        # Содержание заданий (аудит MYTHOS, этап 4): цитата evidence — ошибка; остальное — предупреждения, известные
+        # у прежних уроков записаны в content/site/lint_baseline.json и снимаются по мере правок.
+        from .content_lint import BASELINE, baseline, evidence_issues, warnings as content_warnings
+        from .lexicon import Issue
+        problems += [f"Сайт: {Issue(lesson, msg)}" for lesson in site.lessons for msg in evidence_issues(lesson)]
+        known, found = baseline(), content_warnings(site, site_lexicon)
+        for key, issue in found:
+            if key not in known:
+                print("⚠️ Сайт:", issue)
+        left = sum(1 for key, _ in found if key in known)
+        if left:
+            print(f"ℹ️ Известных предупреждений о содержании заданий: {left} ({BASELINE.relative_to(Path.cwd()) if BASELINE.is_relative_to(Path.cwd()) else BASELINE})")
+
     for p in problems:
         print("❌", p)
-    words = len(course.items)
-    print(f"\nУроков: {len(course.lessons)}, тем: {len(course.units)}, слов и выражений: {words}")
+    summary_course = course if course is not None else site
+    words = len(summary_course.items)
+    print(f"\nУроков: {len(summary_course.lessons)}, тем: {len(summary_course.units)}, слов и выражений: {words}")
     print("✅ Ошибок нет" if not problems else f"Найдено проблем: {len(problems)}")
     return 1 if problems else 0
 
@@ -157,6 +192,7 @@ def cmd_stats(args, settings) -> int:
 
 
 def cmd_preview(args, settings) -> int:
+    from .publisher import describe
     from .videos import is_video_ref
 
     course, lexicon, renderer = build(settings)
@@ -252,6 +288,7 @@ def cmd_publish(args, settings) -> int:
 
 
 def cmd_send(args, settings) -> int:
+    from .telegram import TelegramError
     from .videos import is_video_ref
 
     course, lexicon, renderer = build(settings)
@@ -386,6 +423,14 @@ def cmd_grammar_lint(args, settings) -> int:
     return 1 if breaking_findings(findings) or args.strict_warnings and any(f.severity=='WARNING' and not f.baseline for f in findings) else 0
 
 
+def cmd_build_template(args, settings) -> int:
+    from .site_template import ensure_site_template
+
+    path = ensure_site_template(force=True)
+    print(f"Шаблон собран из модулей espanol/site_src/: {path}")
+    return 0
+
+
 def cmd_run(args, settings) -> int:
     from .scheduler import parse_times, run_forever
 
@@ -400,8 +445,15 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m espanol", description="Español cada día — бот курса испанского")
     parser.add_argument("-v", "--verbose", action="store_true")
     sub = parser.add_subparsers(dest="command", required=True)
-    sub.add_parser("validate", help="проверить курс")
+    p = sub.add_parser("validate", help="проверить курс (без флагов — всё сразу)")
+    p.add_argument("--only", action="append", choices=["site", "channel", "decks", "videos"],
+                   help="проверить только выбранную подсистему (site, channel, decks, videos)")
+    p.add_argument("--site", action="store_true", help="проверить только уроки и сценарии сайта (content/site)")
+    p.add_argument("--channel", action="store_true", help="проверить только уроки и статьи канала (content/units)")
+    p.add_argument("--decks", action="store_true", help="проверить только колоды слов (mis_palabras и repaso)")
+    p.add_argument("--videos", action="store_true", help="проверить только разборы видео (content/videos)")
     sub.add_parser("stats", help="статистика курса")
+    sub.add_parser("build-template", help="собрать espanol/site_template.html из модулей espanol/site_src/")
     p = sub.add_parser("grammar-lint", help="проверить структуру и методическое качество грамматических юнитов")
     p.add_argument("unit", nargs="?", help="номер одного юнита (по умолчанию все)")
     p.add_argument("--directory", help="каталог грамматических JSON для независимой проверки")

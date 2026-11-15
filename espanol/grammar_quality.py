@@ -43,11 +43,20 @@ class Finding:
         return dict(**asdict(self), fingerprint=self.fingerprint)
 
 
-def schema_validator(directory: Path = DIRECTORY) -> Draft202012Validator:
-    source = directory / 'schema.json' if (directory / 'schema.json').exists() else SCHEMA_FILE
-    schema = json.loads(source.read_text(encoding='utf-8'))
+from functools import lru_cache
+
+
+@lru_cache(maxsize=8)
+def _cached_schema_validator(resolved_source: str, mtime_ns: int) -> Draft202012Validator:
+    schema = json.loads(Path(resolved_source).read_text(encoding='utf-8'))
     Draft202012Validator.check_schema(schema)
     return Draft202012Validator(schema)
+
+
+def schema_validator(directory: Path = DIRECTORY) -> Draft202012Validator:
+    source = directory / 'schema.json' if (directory / 'schema.json').exists() else SCHEMA_FILE
+    resolved = source.resolve()
+    return _cached_schema_validator(str(resolved), resolved.stat().st_mtime_ns)
 
 
 def _issue(severity: str, rule: str, unit: dict | None, file: str,

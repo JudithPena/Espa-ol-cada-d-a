@@ -4,7 +4,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 
-const template = fs.readFileSync('espanol/site_template.html','utf8');
+const {loadSiteTemplate} = require('../tools/site_template.cjs');
+const template = loadSiteTemplate();
 const bundle = template.match(/<script>([\s\S]*?)<\/script>/)[1]
   .replace('/*__GRAMMAR_PLAYER__*/',fs.readFileSync('espanol/grammar_player.js','utf8'));
 const catalog = JSON.parse(fs.readFileSync('content/grammar/accent_policies.json','utf8'));
