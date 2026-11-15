@@ -50,9 +50,13 @@ def test_unit_contract():
     u = unit()
     assert u["id"] == next(GRAMMAR.glob(f"{NUMBER:03d}_*.json")).stem
     assert u["learningOrder"][-1] == "summary"
-    for section in u["sections"]:
+    for index, section in enumerate(u["sections"]):
         check = section["check"]
-        assert check["title"] == "Мини-проверка" and check["instruction"].strip()
+        assert check["title"] == "Мини-проверка"
+        if index == 0:
+            assert check["instruction"] == ""
+        else:
+            assert check["instruction"].strip()
         assert len(check["questions"]) == 3 and "inputFormat" not in check
         for q in check["questions"]:
             assert len(q.get("options", [])) >= 2 and set(q["options"]) - set(q["answers"]), q["prompt"]
@@ -97,3 +101,26 @@ def test_negative_forms_and_all_four_uses_are_practised():
 
 def test_report_exists():
     assert Path(f"docs/grammar_units/{NUMBER:02d}.md").exists()
+
+
+def test_present_tense_says_which_endings_verbs_have():
+    """В темах 48–52 не оставляем сокращений «глагол на -ir» без объяснения."""
+    for number in range(48, 53):
+        path = next(GRAMMAR.glob(f"{number:03d}_*.json"))
+        data = json.loads(path.read_text(encoding="utf-8"))
+        def strings(value):
+            if isinstance(value, str):
+                yield value
+            elif isinstance(value, dict):
+                for item in value.values():
+                    yield from strings(item)
+            elif isinstance(value, list):
+                for item in value:
+                    yield from strings(item)
+        for phrase in strings(data):
+            assert not re.search(r"глагол[а-яё]*\s+на\s+-(?:ar|er|ir)\b", phrase, re.I), (number, phrase)
+            assert not re.fullmatch(r"На\s+-(?:ar|er|ir)", phrase), (number, phrase)
+    s48 = next(GRAMMAR.glob("048_*.json"))
+    data = json.loads(s48.read_text(encoding="utf-8"))
+    assert "которые заканчиваются на **-er** и **-ir**" in data["sections"][1]["paragraphs"][0]
+    assert "com + **o / es / e / emos / éis / en**" in data["sections"][1]["formulas"][0]
