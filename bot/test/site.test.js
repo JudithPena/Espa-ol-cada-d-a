@@ -54,7 +54,7 @@ test("вход → прогресс сохраняется и читается; 
   const { token } = await resp.json();
   const auth = { Authorization: `Bearer ${token}`, Origin: ORIGIN };
 
-  assert.deepEqual(await (await call("/site/progress", { headers: auth })).json(), { progress: null });
+  assert.deepEqual(await (await call("/site/progress", { headers: auth })).json(), { progress: null, owner: false });
   const put = await call("/site/progress", { method: "PUT", headers: auth, body: JSON.stringify({ xp: 5, done: { a: { stars: 3 } } }) });
   assert.equal(put.status, 200);
   assert.ok(kv.has("site:42") && kv.size === 1);
@@ -114,4 +114,24 @@ test("остальные адреса бота работают как рань�
   assert.equal(await (await call("/")).text(), "Español cada día bot");
   assert.equal((await call("/telegram", { method: "POST", body: "{}" })).status, 403);
   assert.equal((await call("/site/что-то", { headers: { Origin: ORIGIN } })).status, 404);
+});
+
+test("owner role follows authenticated Telegram ID, not client progress or user-supplied fields", async () => {
+  env.ADMIN_CHAT_ID = "42";
+  const { token } = await (await call("/site/login", asJson(login()))).json();
+  const auth = { Authorization: `Bearer ${token}`, Origin: ORIGIN };
+  assert.equal((await (await call("/site/progress", { headers: auth })).json()).owner, true);
+
+  await call("/site/progress", { method: "PUT", headers: auth, body: JSON.stringify({openAll: true, owner: true, xp: 1}) });
+  env.ADMIN_CHAT_ID = "99";
+  const ordinary = await (await call("/site/progress", { headers: auth })).json();
+  assert.equal(ordinary.owner, false);
+  assert.equal(ordinary.progress.openAll, true, "stored progress remains backwards compatible");
+  assert.equal(ordinary.progress.owner, true, "the stored field must not affect verified permissions");
+
+  const other = signed({ id: 43, first_name: "Мария", auth_date: Math.floor(Date.now() / 1000) });
+  const {token: otherToken} = await (await call("/site/login", asJson(other))).json();
+  env.ADMIN_CHAT_ID = "42";
+  assert.equal((await (await call("/site/progress", { headers: { Authorization: `Bearer ${otherToken}`, Origin: ORIGIN } })).json()).owner, false);
+  assert.equal((await call("/site/progress", { headers: { Origin: ORIGIN } })).status, 401);
 });

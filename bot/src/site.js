@@ -91,7 +91,11 @@ export async function handleSite(request, env) {
       const id = await readToken((request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, ""), env.TELEGRAM_BOT_TOKEN);
       if (!id) return json(request, { error: "unauthorized" }, 401);
       const key = `site:${id}`;
-      if (request.method === "GET") return json(request, { progress: await env.SRS.get(key, "json") });
+      if (request.method === "GET") return json(request, {
+        progress: await env.SRS.get(key, "json"),
+        // Verified Telegram identity and server-side owner ID; progress cannot grant privileges.
+        owner: Boolean(env.ADMIN_CHAT_ID) && id === String(env.ADMIN_CHAT_ID),
+      });
       if (request.method === "PUT") {
         const text = await request.text();
         if (text.length > MAX_BODY) return json(request, { error: "too large" }, 413);
