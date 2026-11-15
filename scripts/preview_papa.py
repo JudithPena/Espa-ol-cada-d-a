@@ -7,18 +7,28 @@ from espanol.mywords import PAPA_FOLDER, load_deck, render_card
 from espanol.telegram import TelegramAPI
 
 
+SAMPLES = ()
+
+
 def main():
     settings = load_settings()
     chat = os.environ.get('TELEGRAM_REVIEW_CHAT_ID', '').strip()
     if not chat or int(chat) <= 0:
         raise RuntimeError('Нужен TELEGRAM_REVIEW_CHAT_ID личного чата автора')
     api = TelegramAPI(settings.token)
-    word = load_deck(settings.content_dir, PAPA_FOLDER)[0]
-    with Path(word.image).open('rb') as image:
-        api.call('sendPhoto', {'chat_id': chat},
-                 files={'photo': ('card.png', image, 'image/png')})
-    api.send_message(chat, render_card(word))
-    print('Карточка папы отправлена в личный чат автора.')
+    words = load_deck(settings.content_dir, PAPA_FOLDER)
+    if SAMPLES:
+        deck = {w.word: w for w in words}
+        selected = [deck[name] for name in SAMPLES]
+    else:
+        selected = [words[0]]
+    for word in selected:
+        if word.image:
+            with Path(word.image).open('rb') as image:
+                api.call('sendPhoto', {'chat_id': chat},
+                         files={'photo': ('card.png', image, 'image/png')})
+        api.send_message(chat, render_card(word))
+    print(f'Карточки папы отправлены в личный чат автора ({len(selected)} шт.).')
 
 
 if __name__ == '__main__':

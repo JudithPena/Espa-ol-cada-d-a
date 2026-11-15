@@ -19,8 +19,19 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - name: Отправить одну карточку автору
+      - name: Отправить новые карточки автору
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_REVIEW_CHAT_ID: ${{ secrets.TELEGRAM_REVIEW_CHAT_ID }}
-        run: python -m scripts.preview_papa
+        run: |
+          python - <<'PY'
+          from scripts import preview_papa
+
+          preview_papa.SAMPLES = (
+              'alojarse', 'vaqueros', 'llevar', 'girar',
+              'alrededor', 'rotonda', 'sol', 'asistir a',
+              'gritar', 'reírse', 'permiso', 'pedir',
+          )
+          print('На проверку автору: ' + ', '.join(preview_papa.SAMPLES))
+          preview_papa.main()
+          PY
