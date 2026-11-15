@@ -170,3 +170,13 @@ def test_exercise_48_3_recreates_the_book_comic_with_six_real_scenes():
         assert "<script" not in source and "<foreignObject" not in source
 
 
+def test_summary_has_adaptive_topic_map_covering_unit_content():
+    u = unit()
+    summary = u["summary"]
+    assert summary["heads"] and summary["rows"]
+    topic_map = summary["topicMap"]
+    assert len(topic_map["cards"]) == 6
+    text = json.dumps(topic_map, ensure_ascii=False)
+    for token in ("trabajáis", "coméis", "vivís", "veo", "veis", "todos los días", "una vez a la semana", "nunca", "La Tierra gira", "Lleva una gorra"):
+        assert token in text, token
+
