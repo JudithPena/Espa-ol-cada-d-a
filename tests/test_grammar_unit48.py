@@ -53,7 +53,10 @@ def test_unit_contract():
     for index, section in enumerate(u["sections"]):
         check = section["check"]
         assert check["title"] == "Мини-проверка"
-        assert check["instruction"] == "" if index == 0 else check["instruction"].strip()
+        if index == 0:
+            assert check["instruction"] == ""
+        else:
+            assert check["instruction"].strip()
         assert len(check["questions"]) == 3 and "inputFormat" not in check
         for q in check["questions"]:
             assert len(q.get("options", [])) >= 2 and set(q["options"]) - set(q["answers"]), q["prompt"]
@@ -115,8 +118,8 @@ def test_present_tense_says_which_endings_verbs_have():
                 for item in value:
                     yield from strings(item)
         for phrase in strings(data):
-            assert not re.search(r"глагол[а-яё]*\\s+на\\s+-(?:ar|er|ir)\\b", phrase, re.I), (number, phrase)
-            assert not re.fullmatch(r"На\\s+-(?:ar|er|ir)", phrase), (number, phrase)
+            assert not re.search(r"глагол[а-яё]*\s+на\s+-(?:ar|er|ir)\b", phrase, re.I), (number, phrase)
+            assert not re.fullmatch(r"На\s+-(?:ar|er|ir)", phrase), (number, phrase)
     s48 = next(GRAMMAR.glob("048_*.json"))
     data = json.loads(s48.read_text(encoding="utf-8"))
     assert "которые заканчиваются на **-er** и **-ir**" in data["sections"][1]["paragraphs"][0]
