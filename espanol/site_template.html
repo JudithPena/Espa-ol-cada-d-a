@@ -865,11 +865,21 @@ main { padding-block: 16px 110px; }
 }
 .gblank { display: inline-block; min-width: 8ch; padding: 0 12px; margin: 0 4px; border: 2px dashed var(--accent); border-radius: 7px; background: var(--accent-soft); color: var(--accent); text-align: center; vertical-align: baseline; }
 .gpreview-insert { color: var(--accent); background: var(--surface); border-bottom: 3px solid var(--accent); border-radius: 4px; padding: 1px 4px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-.gclues { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
-.gclues > span { display: grid; gap: 3px; padding: 10px 16px; border-radius: 12px; background: var(--accent-soft); }
+.gclues { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.gclues > span { display: inline-flex; align-items: baseline; gap: 7px; padding: 7px 13px; border-radius: 10px; background: var(--accent-soft); }
 .gclues small { color: var(--muted); }
-.gfill-sentence { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
+.gfill-sentence { display: grid; gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
 .gfill-sentence > p { font-size: 21px; font-weight: 700; line-height: 1.5; margin: 0; }
+.gfill-meta { display: grid; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.gfill-meta .gclues { margin-bottom: 0; }
+.gfill-meta .gquestion-translation { margin: 0; font-size: 14px; }
+.gdlg-turns { display: grid; gap: 12px; }
+.gdlg-turn { display: flex; align-items: baseline; gap: 10px; }
+.gdlg-turn .gdialogue-speaker { flex: none; margin-top: 4px; }
+.gdlg-turn .ggap-line { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.85; }
+.gfill-sentence .gaccents { margin: 0; }
+.gfill-sentence .ginput-format { margin: 0; font-size: 13px; color: var(--muted); }
+.gfill-sentence .ginput-format p { margin: 0; }
 .gfill-label { display: block; margin: 12px 0 6px; color: var(--muted); font-size: 13px; }
 .ginput-format { margin: 12px 0 8px; font-size: 14px; line-height: 1.5; }
 .ginput-format p { margin: 4px 0; }
@@ -897,6 +907,7 @@ main { padding-block: 16px 110px; }
 @media(max-width:600px) { .gguided-sentence { padding: 14px; font-size: 19px; } .gguided-slot { min-width: 60px; padding: 0 10px; } }
 .ggap-line { line-height: 2.8 !important; }
 .ggap-input { display: inline-block; width: 9ch; max-width: 100%; min-height: 42px; line-height: 1.4; padding: 4px 8px; margin: 0 4px; text-align: center; vertical-align: baseline; border-style: dashed; }
+.ggap-input.ggap-inline { width: auto; min-width: 15ch; max-width: 100%; padding: 4px 12px; }
 .ggap-input[data-gwords="2"] { width: 13ch; max-width: 100%; }
 .gref { margin: 0; }
 .gref-caption { margin: 0 0 8px; font-size: 13px; font-weight: 700; color: var(--muted); }

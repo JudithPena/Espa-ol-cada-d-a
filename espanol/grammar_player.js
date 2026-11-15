@@ -961,12 +961,36 @@ function gMistakeAnalysis(q,response,group={}) {
     +(accentNotes?'<ul class="gaccent-notes">'+accentNotes+'</ul>':'')
     +'<p>Почему: '+esc(grammarFeedbackExplanation(q,response)||'Сравни свою форму с правилом.')+'</p>';
 }
-function gGapSentence(q,response,group={}) {
+function gFormatGapTurns(htmlParts) {
+  const joined = htmlParts.join('');
+  if (!joined.startsWith('—')) return `<p class="ggap-line" lang="es">${joined}</p>`;
+  const splitAt = joined.indexOf(' —', 1);
+  if (splitAt < 0) return `<p class="ggap-line" lang="es">${joined}</p>`;
+  const first = joined.slice(1, splitAt).trim();
+  const second = joined.slice(splitAt + 2).trim();
+  return `<div class="gdlg-turns" lang="es"><div class="gdlg-turn"><span class="gdialogue-speaker" aria-label="Говорящий 1">А</span><p class="ggap-line">${first}</p></div><div class="gdlg-turn"><span class="gdialogue-speaker" aria-label="Говорящий 2">Б</span><p class="ggap-line">${second}</p></div></div>`;
+}
+function gFillMeta(q) {
+  if (!q.clues?.length && !q.translation) return '';
+  const clues = q.clues ? `<div class="gclues" aria-label="Слова для ответа">${q.clues.map(([es,ru])=>`<span><b lang="es">${esc(es)}</b><small>${esc(ru)}</small></span>`).join("")}</div>` : '';
+  const tr = q.translation ? `<p class="muted gquestion-translation">${esc(q.translation)}</p>` : '';
+  return `<div class="gfill-meta">${clues}${tr}</div>`;
+}
+function gGapSentence(q,response,group={},metaHtml='') {
   const words=response.value ? response.value.split(" ") : [];
   let offset=0;
   const values=response.gapValues || (q.gapWordCounts ? q.gapWordCounts.map(n=>{const value=words.slice(offset,offset+n).join(' ');offset+=n;return value;}) : words);
   const wrong=response.checked&&!response.good?gGapMistakes(q,response,group)?.wrong:null;
-  return `<div class="gfill-sentence"><p class="ggap-line" lang="es">${q.gapParts.map((part,i)=>`${esc(part)}${i<q.gapParts.length-1?`<span class="ggap-control"><input class="ginput ggap-input ${wrong?.[i]?'ggap-incorrect':''}" id="${i?'g-answer-'+i:'g-answer'}" data-ggap="${i}" data-gwords="${q.gapWordCounts?.[i] || 1}" aria-describedby="g-answer-format" aria-label="Пропуск ${i+1}${wrong?.[i]?', неверно':''}" ${wrong?.[i]?'aria-invalid="true"':''} lang="es" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="…" value="${esc(values[i] || '')}" ${response.checked?'disabled':''}></span>`:''}`).join('')}</p>${response.checked?'':gCharsPanel(q,'g-answer')}</div>`;
+  const parts=q.gapParts.map((part,i)=>`${esc(part)}${i<q.gapParts.length-1?`<span class="ggap-control"><input class="ginput ggap-input ${wrong?.[i]?'ggap-incorrect':''}" id="${i?'g-answer-'+i:'g-answer'}" data-ggap="${i}" data-gwords="${q.gapWordCounts?.[i] || 1}" aria-describedby="g-answer-format" aria-label="Пропуск ${i+1}${wrong?.[i]?', неверно':''}" ${wrong?.[i]?'aria-invalid="true"':''} lang="es" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="…" value="${esc(values[i] || '')}" ${response.checked?'disabled':''}></span>`:''}`);
+  const help=grammarInputHelp(q,group,"g-answer-format");
+  return `<div class="gfill-sentence">${metaHtml}${gFormatGapTurns(parts)}${response.checked?'':gCharsPanel(q,'g-answer')}${help}</div>`;
+}
+function gInlineGapSentence(q,response,group={},metaHtml='') {
+  const pieces=q.prompt.split("___");
+  const control=`<span class="ggap-control"><input class="ginput ggap-input ggap-inline" id="g-answer" enterkeyhint="done" autocorrect="off" aria-label="Ответ на испанском" aria-describedby="g-answer-format" lang="es" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="${esc(grammarInputPlaceholder(q,group))}" value="${esc(response.value)}" ${response.checked?'disabled':''}></span>`;
+  const parts=pieces.map((p,i)=>esc(p)+(i<pieces.length-1?control:''));
+  const help=grammarInputHelp(q,group,"g-answer-format");
+  return `<div class="gfill-sentence">${metaHtml}${gFormatGapTurns(parts)}${response.checked?'':gCharsPanel(q,'g-answer')}${gNoArticleControl(group,response)}${help}</div>`;
 }
 function gRefCell(cell) {
   if (!cell || (!cell.es && !cell.ru)) return "";
@@ -1113,11 +1137,13 @@ function gPlayerView(failure=null) {
     const options = mode==='gaps' ? gGuided(q,response,group,step.qi) : mode==='build' ? gBuilder(q,response) : q.options ? `<div class="${q.interaction==='gap-choice'?'gchoices':'opts'}${q.answerWarnings?' has-warnings':''}" role="group" aria-label="Варианты ответа">${gOrderedChoices(group,step.qi,null,attempt).map((o,position) => `<button class="opt ${grammarChoiceClass(q,o,response.value,showChoices,group)}" data-gpick="${q.options.indexOf(o)}" data-gvalue="${esc(o)}" data-gposition="${position}" aria-label="${esc(o === 'Без артикля' ? 'Ничего не вставлять' : gOptionLabel(q,o))}" aria-pressed="${response.value === o}" ${response.checked ? "disabled" : ""}><span class="k">${position + 1}</span><span class="goption-label"><span lang="es">${esc(gOptionLabel(q,o))}</span>${grammarChoiceNote(q,o,showChoices)}</span></button>`).join("")}</div>`
       : `<div>${grammarInputHelp(q,group,"g-answer-format")}<label class="sr-only" for="g-answer">Ответ на испанском</label>${group.phraseInput && q.answers[0].split(' ').length>2 ? `<textarea class="ginput gphrase-input" id="g-answer" aria-label="Ответ на испанском" aria-describedby="g-answer-format" lang="es" autocomplete="off" autocapitalize="none" spellcheck="false" rows="2" placeholder="${esc(grammarInputPlaceholder(q,group))}" ${response.checked ? "disabled" : ""}>${esc(response.value)}</textarea>` : `<input class="ginput" id="g-answer" enterkeyhint="done" autocorrect="off" aria-label="Ответ на испанском" aria-describedby="g-answer-format" lang="es" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="${esc(grammarInputPlaceholder(q,group))}" value="${esc(response.value)}" ${response.checked ? "disabled" : ""}>`}${response.checked ? "" : gCharsPanel(q)}${gNoArticleControl(group,response)}</div>`;
     const source = q.sourceParts ? `<div class="gsource" lang="es"><span class="kicker">${esc(q.sourceLabel || 'Исходная фраза')}</span><p>${esc(q.sourceParts[0])}<strong>${esc(q.sourceParts[1])}</strong>${esc(q.sourceParts[2])}</p></div>` : "";
-    const clues = q.clues ? `<div class="gclues" aria-label="Слова для ответа">${q.clues.map(([es,ru])=>`<span><b lang="es">${esc(es)}</b><small>${esc(ru)}</small></span>`).join("")}</div>` : "";
-    const inline = group.inlineAnswer && mode==='input' && !q.options && q.prompt.includes("___");
-    const sentence = mode==='gaps' ? options : q.gapParts ? grammarInputHelp(q,group,"g-answer-format")+gGapSentence(q,response,group) : inline ? `<div class="gfill-sentence"><p lang="es">${esc(q.prompt.split("___")[0])}</p>${options}<p lang="es">${esc(q.prompt.split("___").slice(1).join("___"))}</p></div>` : `${q.context && !q.comicScene ? `<p class="gquestion-sentence" lang="es">${gBlank(q.prompt)}</p>` : ""}${options}`;
+    const inline = group.inlineAnswer && mode==='input' && !q.options && q.prompt.includes("___") && !(group.phraseInput && q.answers[0].split(' ').length>2);
+    const fillCard = mode!=='gaps' && (Boolean(q.gapParts) || inline);
+    const clues = !fillCard && q.clues ? `<div class="gclues" aria-label="Слова для ответа">${q.clues.map(([es,ru])=>`<span><b lang="es">${esc(es)}</b><small>${esc(ru)}</small></span>`).join("")}</div>` : "";
+    const metaHtml = fillCard ? gFillMeta(q) : "";
+    const sentence = mode==='gaps' ? options : q.gapParts ? gGapSentence(q,response,group,metaHtml) : inline ? gInlineGapSentence(q,response,group,metaHtml) : `${q.context && !q.comicScene ? `<p class="gquestion-sentence" lang="es">${gBlank(q.prompt)}</p>` : ""}${options}`;
     const refTable = group.referenceTable ? gReferenceTable(group.referenceTable, q.tableGroup || null) : "";
-    const question = `${who}${refTable}${source}${clues}${gRatings(q.ratings)}${gFacts(q.facts)}${gClock(q.clock)}${gDistance(q.distance, gUnit()?.number === 12)}${q.translation ? `<p class="muted gquestion-translation">${esc(q.translation)}</p>` : ""}${['build','gaps'].includes(mode) || q.comicScene ? '' : gAnswerHint(q)}${sentence}`;
+    const question = `${who}${refTable}${source}${clues}${gRatings(q.ratings)}${gFacts(q.facts)}${gClock(q.clock)}${gDistance(q.distance, gUnit()?.number === 12)}${!fillCard && q.translation ? `<p class="muted gquestion-translation">${esc(q.translation)}</p>` : ""}${['build','gaps'].includes(mode) || q.comicScene ? '' : gAnswerHint(q)}${sentence}`;
     content = group.family ? `<div class="gfamily-work"><details class="gplay-family" ${G.treeOpen === false ? "" : "open"}><summary>Семейное дерево</summary>${grammarFamily({...group.family, activeName:block?.person})}</details><div class="ganswer-area">${question}${group.vocabulary ? `<details class="gvocab"><summary>Слова родства</summary>${grammarTable(group.vocabulary)}</details>` : ""}</div></div>`
       : `<div class="gquestion-work ${q.image || q.comicScene ? "has-image" : ""}${q.comicScene ? " has-comic" : ""}">${q.comicScene ? gComic(q.comicScene,q.prompt,q.comicAlt || q.context) : gPicture(q)}<div class="ganswer-area">${q.comicScene ? gComicVerbs(group) : ""}${question}${group.vocabulary ? `<details class="gvocab"><summary>Слова для упражнения</summary>${grammarTable(group.vocabulary)}</details>` : ""}</div></div>`;
     if (group.title === "Мини-проверка" && group.instruction) content = `<p class="muted ginstruction">${esc(group.instruction.replace(/ Затем нажми.*$/, ""))}</p>` + content;
