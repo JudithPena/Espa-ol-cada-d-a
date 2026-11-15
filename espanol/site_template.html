@@ -1327,6 +1327,8 @@ const API = COURSE.api || "", MAIN_HOST = "espanolcadadia.pages.dev", SYNC_EVERY
 const store = { get: k => { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } },
   set: (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} } };
 let token = store.get(TOKEN_KEY);
+// Owner access is granted only by the server for a verified Telegram session, not by browser progress.
+let ownerAccess = false;
 const sync = { dirty: false, timer: 0, last: 0, sent: "", busy: false };
 
 // Объединение двух копий: только «объединить» и «взять большее», поэтому повторная синхронизация ничего не раздувает.
@@ -1369,7 +1371,7 @@ function mergeProgress(a, b) {
   return out;
 }
 
-function logout(msg) { token = ""; store.set(TOKEN_KEY, ""); store.set(NAME_KEY, ""); if (msg) toast(msg); }
+function logout(msg) { token = ""; ownerAccess = false; store.set(TOKEN_KEY, ""); store.set(NAME_KEY, ""); if (msg) toast(msg); }
 // Сброс: новая пустая запись с отметкой времени и сразу на сервер — не через 5 минут, иначе синхронизация вернёт старое.
 function resetProgress() {
   const keep = { goal: P.goal, sound: P.sound, autoDlg: P.autoDlg, dlgRate: P.dlgRate };
@@ -1393,7 +1395,8 @@ async function syncNow(render_ = true) {
   if (!token || sync.busy) return;
   sync.busy = true;
   try {
-    const { progress } = await api("/site/progress");
+    const { progress, owner } = await api("/site/progress");
+    ownerAccess = owner === true;
     P = Object.assign(fresh(), mergeProgress(P, unpack(progress)));
     saveLocal();
     const mine = JSON.stringify(pack(P));
@@ -1426,7 +1429,7 @@ window.onTelegramAuth = async user => {
   try {
     const r = await fetch(API + "/site/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(user) });
     if (!r.ok) throw new Error("login");
-    token = (await r.json()).token; store.set(TOKEN_KEY, token); store.set(NAME_KEY, user.first_name || user.username || "");
+    token = (await r.json()).token; ownerAccess = false; store.set(TOKEN_KEY, token); store.set(NAME_KEY, user.first_name || user.username || "");
     await syncNow(); render(); toast("Вы вошли: прогресс сохраняется");
   } catch (e) { toast("Не удалось войти, попробуйте ещё раз"); }
 };
@@ -1441,7 +1444,7 @@ function mountLogin() {
 function accountPanel() {
   if (!API) return "";
   const name = store.get(NAME_KEY);
-  if (token) return `<section class="panel"><h2>Аккаунт</h2><span>✅ Прогресс сохраняется в Telegram${name ? `: ${esc(name)}` : ""}</span>
+  if (token) return `<section class="panel"><h2>Аккаунт</h2><span>✅ Прогресс сохраняется в Telegram${name ? `: ${esc(name)}` : ""}</span>${ownerAccess ? '<p class="muted">🔓 Режим автора: все существующие уроки и упражнения открыты.</p>' : ""}
     <div class="two"><button class="btn ghost" data-sync>Сохранить сейчас</button><button class="btn ghost" data-logout>Выйти</button></div></section>`;
   if (location.hostname !== MAIN_HOST) return `<section class="panel"><h2>Аккаунт</h2><span class="muted">Вход через Telegram работает на основном сайте.</span></section>`;
   return `<section class="panel"><h2>Сохранить прогресс</h2><span>Войдите через Telegram: прогресс не пропадёт, даже если очистить данные браузера.</span><div id="tglogin"></div></section>`;
@@ -1468,10 +1471,10 @@ const verOf = i => { const L = LESSONS[i], d = P.done[L.id]; return P.ver?.[L.id
 const isCurrent = i => isDone(i) && verOf(i) >= (LESSONS[i].version || 1);
 const isOutdated = i => isDone(i) && !P.done[LESSONS[i].id].joined && !isCurrent(i);
 // Темы, которые ещё прорабатываются, на основном сайте закрыты для всех (site_open_units в course.yaml).
-const unitClosed = i => !COURSE.preview && Array.isArray(COURSE.openUnits) && !COURSE.openUnits.includes(LESSONS[i]?.unit);
+const unitClosed = i => !ownerAccess && !COURSE.preview && Array.isArray(COURSE.openUnits) && !COURSE.openUnits.includes(LESSONS[i]?.unit);
 // Уровни после A1 открыты независимо: первый урок уровня доступен и тому, кто пришёл с готовым A1 (внутри уровня — по порядку).
 const levelStart = i => i > 0 && levelOf(i) !== levelOf(i - 1) && !["A0", "A1"].includes(levelOf(i));
-const isOpen = i => !unitClosed(i) && (COURSE.preview || P.openAll || i === 0 || isDone(i - 1) || isDone(i) || levelStart(i));
+const isOpen = i => !unitClosed(i) && (ownerAccess || COURSE.preview || i === 0 || isDone(i - 1) || isDone(i) || levelStart(i));
 const currentIndex = () => { const i = LESSONS.findIndex((_, k) => !isDone(k)); return i < 0 ? LESSONS.length - 1 : i; };
 const knownPool = upto => [...WORDS.values()].filter(w => w.li <= upto);
 const dueWords = () => { const t = dayNum(); return Object.entries(P.words).filter(([es, s]) => s.due <= t && WORDS.has(es)).map(([es]) => WORDS.get(es)); };
@@ -4277,7 +4280,6 @@ document.addEventListener("click", e => {
   if ("logout" in d) { logout("Вы вышли, прогресс остался в этом браузере"); render(); return; }
   if ("autoDlg" in d) { P.autoDlg = P.autoDlg === false; save(); render(); return; }
   if ("sound" in d) { P.sound = P.sound === false; save(); render(); if (P.sound) sfx(true); return; }
-  if ("openall" in d) { P.openAll = !P.openAll; save(); render(); return; }
   if ("reportsClear" in d) { P.reports = []; save(); render(); return; }
   if (d.reset) {
     if (d.reset === "ask") view.confirmReset = true;
