@@ -579,9 +579,9 @@
   "exercises": [
     {
       "id": "48.1",
-      "revision": 2,
+      "revision": 3,
       "title": "48.1 · Расскажи, где люди живут, работают и учатся",
-      "instruction": "Посмотри на таблицу и дополни предложения глаголами estudiar, trabajar или vivir в утвердительной или отрицательной форме (с no перед глаголом).",
+      "instruction": "Посмотри на таблицу и впиши в каждый пропуск нужную форму глагола estudiar, trabajar или vivir.",
       "theorySections": [
         0,
         1
@@ -590,7 +590,7 @@
       "accentPolicy": "strict",
       "inputLabel": "Форма глагола",
       "inputFormat": {
-        "instruction": "Впиши форму глагола в каждый пропуск. Если по таблице человек не работает, напиши перед глаголом no (два слова). Знак ударения обязателен.",
+        "instruction": "Впиши в каждый пропуск форму глагола.",
         "placeholder": "Форма глагола"
       },
       "preview": {
@@ -688,13 +688,13 @@
               },
               {
                 "es": "estudiante de Historia",
-                "ru": "изучает историю",
+                "ru": "не работает · изучает историю",
                 "who": "Ana",
                 "group": "maria_ana"
               },
               {
                 "es": "estudiante de Economía",
-                "ru": "изучает экономику",
+                "ru": "не работает · изучает экономику",
                 "group": "pedro"
               }
             ]
@@ -790,23 +790,23 @@
         },
         {
           "context": "3. Педро рассказывает о себе.",
-          "prompt": "3. Pedro: ___ en Buenos Aires. ___; ___ Economía.",
+          "prompt": "3. Pedro: ___ en Buenos Aires. No ___; ___ Economía.",
           "answers": [
-            "Vivo No trabajo estudio"
+            "Vivo trabajo estudio"
           ],
-          "explain": "Педро говорит о себе (yo): vivo — «я живу». По таблице он студент и не работает, поэтому перед глаголом ставим no: No trabajo. «Изучаю экономику» — yo: estudio.",
+          "explain": "Педро говорит о себе (yo): vivo — «я живу». По таблице он не работает (No trabajo) и изучает экономику (estudio Economía).",
           "sourceRef": "48.1.3",
           "learningAction": "применение данных",
           "tableGroup": "pedro",
           "gapParts": [
             "3. Pedro: ",
-            " en Buenos Aires. ",
+            " en Buenos Aires. No ",
             "; ",
             " Economía."
           ],
           "gapWordCounts": [
             1,
-            2,
+            1,
             1
           ],
           "clues": [
@@ -835,25 +835,25 @@
         },
         {
           "context": "4. Мария рассказывает о себе и Ане.",
-          "prompt": "4. María: Ana y yo ___ en Cali. Yo ___ en un hospital. Ana ___; ___ Historia.",
+          "prompt": "4. María: Ana y yo ___ en Cali. Yo ___ en un hospital. Ana no ___; ___ Historia.",
           "answers": [
-            "vivimos trabajo no trabaja estudia"
+            "vivimos trabajo trabaja estudia"
           ],
-          "explain": "«Ана и я» — мы (nosotros): vivimos. О себе (yo): trabajo. По таблице Ана не работает, она студентка: для ella ставим no trabaja и estudia.",
+          "explain": "«Ана и я» — мы (nosotros): vivimos. О себе (yo): trabajo. По таблице Ана не работает (Ana no trabaja) и изучает историю (estudia Historia).",
           "sourceRef": "48.1.4",
           "learningAction": "применение данных",
           "tableGroup": "maria_ana",
           "gapParts": [
             "4. María: Ana y yo ",
             " en Cali. Yo ",
-            " en un hospital. Ana ",
+            " en un hospital. Ana no ",
             "; ",
             " Historia."
           ],
           "gapWordCounts": [
             1,
             1,
-            2,
+            1,
             1
           ],
           "clues": [

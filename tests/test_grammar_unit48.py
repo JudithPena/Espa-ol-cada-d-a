@@ -91,11 +91,13 @@ def test_verb_forms_are_strict_and_full_paradigms_are_shown():
 
 
 def test_negative_forms_and_all_four_uses_are_practised():
-    assert by_ref("48.1.3")["answers"] == ["Vivo No trabajo estudio"]
-    assert by_ref("48.1.3")["gapWordCounts"] == [1, 2, 1]
+    assert by_ref("48.1.3")["answers"] == ["Vivo trabajo estudio"]
+    assert by_ref("48.1.3")["gapWordCounts"] == [1, 1, 1]
+    assert "No " in by_ref("48.1.3")["prompt"]
     assert by_ref("48.2.8")["answers"] == ["no viajamos"]
-    assert by_ref("48.1.4")["answers"] == ["vivimos trabajo no trabaja estudia"]
-    assert by_ref("48.1.4")["gapWordCounts"] == [1, 1, 2, 1]
+    assert by_ref("48.1.4")["answers"] == ["vivimos trabajo trabaja estudia"]
+    assert by_ref("48.1.4")["gapWordCounts"] == [1, 1, 1, 1]
+    assert "Ana no " in by_ref("48.1.4")["prompt"]
     titles = [s["title"] for s in unit()["sections"]]
     assert "привычк" in titles[2] and "верно всегда" in titles[3] and "сейчас" in titles[3]
     assert {g["id"] for g in unit()["exercises"] if 3 in g["theorySections"]} == {"48.3"}
@@ -103,7 +105,7 @@ def test_negative_forms_and_all_four_uses_are_practised():
 
 def test_exercise_48_1_keeps_full_textbook_table_and_four_numbered_sentences():
     ex1 = unit()["exercises"][0]
-    assert ex1["id"] == "48.1" and ex1["revision"] >= 2
+    assert ex1["id"] == "48.1" and ex1["revision"] >= 3
     table = ex1["referenceTable"]
     assert len(table["rows"]) == 3
     assert table["rows"][0]["header"] is True

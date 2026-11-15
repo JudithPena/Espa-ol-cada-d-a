@@ -2785,7 +2785,7 @@ test('Fable stage 8 unit 2 revised groups preserve earned XP, best scores and in
 test('unit 48 grades regular present forms strictly and keeps veis without an accent',()=>{
  const u=JSON.parse(fs.readFileSync('content/grammar/048_trabajo_como_vivo.json','utf8'));const run=context([u]);
  const find=ref=>`COURSE.grammar[0].exercises.flatMap(g=>g.questions.map(q=>[q,g])).find(([q])=>q.sourceRef===${JSON.stringify(ref)}||q.answers[0]===${JSON.stringify(ref)})`;
- for(const [ref,a,status] of [['48.2.7','vivís Vivimos','correct'],['48.2.7','vivis Vivimos','wrong'],['Veis','veis','correct'],['Veis','véis','wrong'],['48.1.1','trabajo','correct'],['48.1.2','vivimos trabaja trabajo','correct'],['48.1.3','vivo no trabajo estudio','correct'],['48.1.3','vivo trabajo estudio','wrong'],['48.1.4','vivimos trabajo No trabaja estudia','correct'],['48.1.4','vivimos trabaja no trabaja estudia','wrong'],['48.2.2','pasas paso','correct'],['48.2.2','pasa paso','wrong'],['48.2.8','no viajamos','correct'],['48.2.8','viajamos','wrong']])
+ for(const [ref,a,status] of [['48.2.7','vivís Vivimos','correct'],['48.2.7','vivis Vivimos','wrong'],['Veis','veis','correct'],['Veis','véis','wrong'],['48.1.1','trabajo','correct'],['48.1.2','vivimos trabaja trabajo','correct'],['48.1.3','vivo trabajo estudio','correct'],['48.1.3','vivo no trabajo estudio','wrong'],['48.1.4','vivimos trabajo trabaja estudia','correct'],['48.1.4','vivimos trabaja trabaja estudia','wrong'],['48.2.2','pasas paso','correct'],['48.2.2','pasa paso','wrong'],['48.2.8','no viajamos','correct'],['48.2.8','viajamos','wrong']])
   assert.equal(run(`(()=>{const [q,g]=${find(ref)};return grammarResult(q,${JSON.stringify(a)},g).status})()`),status,ref+'/'+a);
  const all=fs.readdirSync('content/grammar').filter(f=>/^04[78]_.*\.json$/.test(f)).map(f=>JSON.parse(fs.readFileSync('content/grammar/'+f,'utf8')));const r=context(all);
  assert.equal(r('gNextUnit(COURSE.grammar[0]).number'),48);
@@ -2953,8 +2953,8 @@ test('unit 48.1 shows the full textbook referenceTable on intro and all 4 gap-in
  const expected=[
   {num:'1. Arturo:',gaps:1,ans:'trabajo'},
   {num:'2. Pilar:',gaps:3,ans:'vivimos trabaja trabajo'},
-  {num:'3. Pedro:',gaps:3,ans:'Vivo No trabajo estudio'},
-  {num:'4. María:',gaps:4,ans:'vivimos trabajo no trabaja estudia'},
+  {num:'3. Pedro:',gaps:3,ans:'Vivo trabajo estudio'},
+  {num:'4. María:',gaps:4,ans:'vivimos trabajo trabaja estudia'},
  ];
  r('gMove(1);');
  for(let i=0;i<expected.length;i++){
@@ -2962,7 +2962,7 @@ test('unit 48.1 shows the full textbook referenceTable on intro and all 4 gap-in
   const html=r('gPlayerView()');
   assert.ok(html.includes(item.num),'missing numbered sentence '+item.num);
   assert.equal((html.match(/data-ggap="/g)||[]).length,item.gaps,'wrong gap count for '+item.num);
-  for(const label of ['Arturo','José y Pilar','María y Ana','Pedro','fábrica','guardería','estudiante de Economía'])
+  for(const label of ['Arturo','José y Pilar','María y Ana','Pedro','fábrica','guardería','не работает · изучает экономику'])
    assert.ok(html.includes(label),'question slide missing table cell '+label);
   assert.ok(html.includes('class="is-active"'),'missing active highlight for '+item.num);
   if(i<expected.length-1) r(`gResponse(G.steps[G.at]).value=${JSON.stringify(item.ans)};gCheck();gMove(1);`);
@@ -2993,10 +2993,10 @@ test('unit 48.1 pinpoints only erroneous slots across 3-gap and 4-gap sentences'
  assert.ok(html2.includes('Пропуск 2: «trabajas» → «trabaja»'));
  assert.ok(!html2.includes('Пропуск 1:'));assert.ok(!html2.includes('Пропуск 3:'));
  assert.equal((html2.match(/ggap-incorrect/g)||[]).length,1);
- r(`gMove(1);gResponse(G.steps[G.at]).value='Vivo No trabajo estudio';gCheck();gMove(1);`);
- r(`(()=>{const res=gResponse(G.steps[G.at]);res.gapValues=['vivimos','trabajo','trabaja','estudia'];res.value=res.gapValues.join(' ');gCheck();})()`);
+ r(`gMove(1);gResponse(G.steps[G.at]).value='Vivo trabajo estudio';gCheck();gMove(1);`);
+ r(`(()=>{const res=gResponse(G.steps[G.at]);res.gapValues=['vivimos','trabajo','trabajo','estudia'];res.value=res.gapValues.join(' ');gCheck();})()`);
  const html4=r('gPlayerView()');
- assert.ok(html4.includes('Пропуск 3: «trabaja» → «no trabaja»'));
+ assert.ok(html4.includes('Пропуск 3: «trabajo» → «trabaja»'));
  assert.equal((html4.match(/ggap-incorrect/g)||[]).length,1);
 });
 
