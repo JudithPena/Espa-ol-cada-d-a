@@ -109,9 +109,26 @@ def _emoji(img, emoji: str, center: tuple[int, int], size: int) -> bool:
     return True
 
 
+# Для слов урока «Мебель» используем предметные иллюстрации из каталога сайта,
+# а не условные эмодзи (дверь, книги и кубик льда).
+TELEGRAM_ART = {
+    "el armario": "armario.webp",
+    "la estantería": "estanteria.webp",
+    "la nevera": "nevera.webp",
+}
+
+
 def picture(es: str) -> Path | None:
-    path = PICTURES / (es.lower().replace(" ", "_") + ".png")
-    return path if path.exists() else None
+    name = es.strip().lower()
+    path = PICTURES / (name.replace(" ", "_") + ".png")
+    if path.is_file():
+        return path
+    art_filename = TELEGRAM_ART.get(name)
+    if art_filename:
+        art_path = Path(__file__).resolve().parent.parent / "content" / "art" / art_filename
+        if art_path.is_file():
+            return art_path
+    return None
 
 
 def _paste_picture(img, path: Path, center: tuple[int, int], size: int) -> None:
