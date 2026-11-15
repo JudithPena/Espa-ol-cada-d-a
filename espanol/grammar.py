@@ -30,9 +30,10 @@ def apply_accent_policies(unit: dict, unit_policies: dict, path: Path) -> None:
 
 def _image_uri(directory: Path, relative: str) -> str:
     image = (directory / relative).resolve()
-    if not image.is_relative_to(directory.resolve()) or image.suffix != ".webp":
+    if not image.is_relative_to(directory.resolve()) or image.suffix.lower() not in {".webp", ".svg"}:
         raise ValueError("invalid grammar image path")
-    return "data:image/webp;base64," + base64.b64encode(image.read_bytes()).decode()
+    mime = "image/svg+xml" if image.suffix.lower() == ".svg" else "image/webp"
+    return f"data:{mime};base64," + base64.b64encode(image.read_bytes()).decode()
 
 
 def write_theory_illustrations(units: list[dict], output: Path) -> None:
@@ -42,8 +43,10 @@ def write_theory_illustrations(units: list[dict], output: Path) -> None:
             art = section.get("illustration")
             if not art:
                 continue
-            data = base64.b64decode(art["image"].split(",", 1)[1], validate=True)
-            relative = f"g/{hashlib.sha256(data).hexdigest()[:20]}.webp"
+            data_uri, encoded = art["image"].split(",", 1)
+            data = base64.b64decode(encoded, validate=True)
+            extension = ".svg" if data_uri == "data:image/svg+xml;base64" else ".webp"
+            relative = f"g/{hashlib.sha256(data).hexdigest()[:20]}{extension}"
             path = output / relative
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(data)
