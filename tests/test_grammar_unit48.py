@@ -165,10 +165,15 @@ def test_exercise_48_3_recreates_the_book_comic_with_six_real_scenes():
         assert not q.get("options"), "в комиксе нужен самостоятельный ввод формы"
         assert not q.get("clues"), "смысл ученик определяет по рисунку и рамке глаголов"
     art = GRAMMAR / "art" / "048"
-    image = art / "comic48-generated.avif"
-    binary = image.read_bytes()
-    assert binary[4:12] == b"ftypavif", "the published artwork is a real generated AVIF image"
-    assert 5000 < len(binary) < 200_000, "the atlas stays compact without being a placeholder"
+    from PIL import Image
+    for scene in ("see", "eat", "emergency", "hat", "drink", "headwear"):
+        image = art / f"comic-{scene}.webp"
+        binary = image.read_bytes()
+        assert binary[:4] == b"RIFF" and binary[8:12] == b"WEBP", scene
+        assert 40_000 < len(binary) < 400_000, (scene, len(binary))
+        with Image.open(image) as im:
+            assert im.size == (1200, 800), (scene, im.size)
     assert len({q["comicVerb"] for q in g["questions"] if q.get("comicVerb")}) == 4
     assert sum(q.get("comicVerb") == "llevar" for q in g["questions"]) == 2
+
 

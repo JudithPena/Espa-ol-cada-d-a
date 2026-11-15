@@ -1021,9 +1021,9 @@ const G_COMIC_SCENES = new Set(["see", "eat", "emergency", "hat", "drink", "head
 function gComic(scene, speech, alt, example = false) {
   if (!G_COMIC_SCENES.has(scene)) return "";
   const side = ["eat", "emergency", "drink"].includes(scene) ? "right" : "left";
-  const image = "g/comic48-generated.avif";
+  const image = `g/comic-${scene}.webp`;
   return `<figure class="gcomic gcomic-${esc(scene)} gcomic-bubble-${side}${example ? " gcomic-example" : ""}">
-    <img src="${esc(image)}" alt="${esc(alt)}" width="640" height="640" loading="lazy" decoding="async">
+    <img src="${esc(image)}" alt="${esc(alt)}" width="1200" height="800" loading="lazy" decoding="async">
     <blockquote class="gcomic-bubble" lang="es">${example ? esc(speech) : gBlank(speech)}</blockquote>
   </figure>`;
 }

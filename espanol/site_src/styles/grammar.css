@@ -619,13 +619,7 @@ html.grammar-playing, html.grammar-playing body { overflow: hidden; }
 .gmap-pairs-stacked dd { text-align:left; }
 /* Unidad 48.3: book-style illustrated dialogue cards. The text is real HTML, not baked into artwork. */
 .gcomic { position:relative; display:block; width:100%; max-width:640px; aspect-ratio:3/2; margin:0; isolation:isolate; overflow:hidden; border:1px solid #c7b9a5; border-radius:20px; background:#efe7d9; box-shadow:0 10px 25px rgba(56,68,72,.09); }
-/* Each scene crops its cell out of one real generated 2x3 illustration atlas. */
-.gcomic > img { position:absolute; display:block; max-width:none; width:200%; height:300%; left:0; top:0; object-fit:fill; }
-.gcomic-eat > img { left:-100%; }
-.gcomic-emergency > img { top:-100%; }
-.gcomic-hat > img { left:-100%; top:-100%; }
-.gcomic-drink > img { top:-200%; }
-.gcomic-headwear > img { left:-100%; top:-200%; }
+.gcomic > img { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; }
 .gcomic-bubble { position:absolute; z-index:1; top:6%; left:5%; max-width:66%; min-width:30%; box-sizing:border-box; margin:0; padding:11px 15px; border:2px solid #455158; border-radius:24px 24px 24px 9px; background:#fffefa; color:#263943; font-size:clamp(14px,2.2vw,21px); line-height:1.35; font-weight:700; box-shadow:2px 4px 0 rgba(54,64,67,.15); overflow-wrap:anywhere; }
 .gcomic-bubble::after { content:""; position:absolute; left:19px; bottom:-12px; width:17px; height:17px; background:#fffefa; border-right:2px solid #455158; border-bottom:2px solid #455158; transform:skewY(17deg) rotate(31deg); }
 .gcomic-bubble-right .gcomic-bubble { left:auto; right:5%; border-radius:24px 24px 9px 24px; }

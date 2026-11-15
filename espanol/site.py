@@ -1155,16 +1155,16 @@ def build_site(course: Course, cards: dict[str, WordCard], out: str | Path, unit
     out = Path(out)
     if not fragment:
         write_theory_illustrations(site["grammar"], out.parent)
-        # Source-based comics in 48.3: standalone lightweight vector scenes; the speech text stays in HTML.
+        # Source-based comics in 48.3: standalone high-resolution 1200x800 WebP scenes; the speech text stays in HTML.
         if any(unit.get("number") == 48 for unit in site["grammar"]):
             comic_dir = Path(__file__).resolve().parent.parent / "content" / "grammar" / "art" / "048"
             comic_output = out.parent / "g"
             comic_output.mkdir(parents=True, exist_ok=True)
-            # A generated atlas powers all six scenes; speech remains selectable HTML text.
-            artwork = comic_dir / "comic48-generated.avif"
-            if not artwork.is_file():
-                raise FileNotFoundError(f"Missing generated comic asset: {artwork}")
-            shutil.copyfile(artwork, comic_output / artwork.name)
+            for scene in ("see", "eat", "emergency", "hat", "drink", "headwear"):
+                artwork = comic_dir / f"comic-{scene}.webp"
+                if not artwork.is_file():
+                    raise FileNotFoundError(f"Missing generated comic asset: {artwork}")
+                shutil.copyfile(artwork, comic_output / artwork.name)
         # Compact, approved artwork for the three distance clues in unit 12.
         # Stored as a separate static resource instead of bloating the HTML.
         if any(unit.get("number") == 12 for unit in site["grammar"]):

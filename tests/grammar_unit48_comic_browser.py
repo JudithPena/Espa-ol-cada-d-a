@@ -42,7 +42,7 @@ def fit(page, label):
         viewport,
         document: document.documentElement.scrollWidth,
         player: document.querySelector('.gplayer')?.scrollWidth,
-        imageLoaded: !!img && img.complete && img.naturalWidth === 480,
+        imageLoaded: !!img && img.complete && img.naturalWidth === 1200 && img.naturalHeight === 800,
         bubbleInside: !!a && !!b && b.left >= a.left - 1 && b.right <= a.right + 1
             && b.top >= a.top - 1 && b.bottom <= a.bottom + 1,
         answer: !!document.querySelector('#g-answer'),
@@ -81,7 +81,7 @@ def main():
                 page.wait_for_function("typeof gStart === 'function' && COURSE.grammar.length > 0")
                 page.evaluate(PREPARE)
                 page.locator(".gcomic-example img").wait_for()
-                page.wait_for_function("document.querySelector('.gcomic-example img')?.naturalWidth === 480")
+                page.wait_for_function("document.querySelector('.gcomic-example img')?.naturalWidth === 1200")
                 intro=fit(page, f"{width}:sample")
                 assert "¿Ves algo?" in intro["bubbleText"], intro
                 assert page.locator(".gcomic-bank strong").count() == 5
@@ -90,9 +90,9 @@ def main():
                 for qi,scene,answer in scenes:
                     page.evaluate("gMove(1)")  # Navigate normally so the player resets scroll for the next speech bubble.
                     assert page.evaluate("G.steps[G.at].qi") == qi
-                    page.wait_for_function("document.querySelector('.gcomic img')?.naturalWidth === 480")
+                    page.wait_for_function("document.querySelector('.gcomic img')?.naturalWidth === 1200")
                     info=fit(page,f"{width}:48.3:{qi}")
-                    assert info["scene"].endswith("comic48-generated.avif"), (qi,info)
+                    assert info["scene"].endswith(f"comic-{scene}.webp"), (qi,info)
                     assert page.locator(".gcomic-"+scene).count() == 1, (qi,scene)
                     assert info["answer"],(qi,info)
                     assert page.locator(".gfill-sentence").count() == 0, "speech must not repeat under the picture"

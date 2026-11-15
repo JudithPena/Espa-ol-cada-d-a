@@ -3020,14 +3020,14 @@ test('48.3 presents real scenes with character speech bubbles rather than narrat
  const u=JSON.parse(fs.readFileSync('content/grammar/048_trabajo_como_vivo.json','utf8'));
  const run=context([u]);
  const intro=run('gIntro(COURSE.grammar[0].exercises.find(g => g.id === "48.3"))');
- assert.match(intro,/g\/comic48-generated\.avif/);
+ assert.match(intro,/g\/comic-see\.webp/);
  assert.match(intro,/¿Ves algo\?/);
  assert.match(intro,/class="gcomic-bubble"/);
  assert.match(intro,/beber/);assert.match(intro,/pasar/);
  unlockUntil(run,'exercise:48.3');
  run('gStart(COURSE.grammar[0].id,"exercise:48.3");gMove(1);');
  const html=run('gPlayerView()');
- assert.match(html,/g\/comic48-generated\.avif/);
+ assert.match(html,/g\/comic-eat\.webp/);
  assert.match(html,/gcomic-eat/);
  assert.match(html,/gcomic-bubble/);
  assert.match(html,/¿Qué/);
