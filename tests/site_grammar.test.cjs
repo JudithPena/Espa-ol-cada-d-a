@@ -3004,19 +3004,56 @@ test('48.3 presents real scenes with character speech bubbles rather than narrat
  const u=JSON.parse(fs.readFileSync('content/grammar/048_trabajo_como_vivo.json','utf8'));
  const run=context([u]);
  const intro=run('gIntro(COURSE.grammar[0].exercises.find(g => g.id === "48.3"))');
- assert.match(intro,/g\/comic-see\.svg/);
+ assert.match(intro,/g\/comic48-generated\.avif/);
  assert.match(intro,/¿Ves algo\?/);
  assert.match(intro,/class="gcomic-bubble"/);
  assert.match(intro,/beber/);assert.match(intro,/pasar/);
  unlockUntil(run,'exercise:48.3');
  run('gStart(COURSE.grammar[0].id,"exercise:48.3");gMove(1);');
  const html=run('gPlayerView()');
- assert.match(html,/g\/comic-eat\.svg/);
+ assert.match(html,/g\/comic48-generated\.avif/);
+ assert.match(html,/gcomic-eat/);
  assert.match(html,/gcomic-bubble/);
  assert.match(html,/¿Qué/);
+ assert.ok(!html.includes('class="gfill-sentence"'), 'comic phrase must appear only in the speech bubble');
  assert.match(html,/g-answer/);
  assert.ok(!html.includes('Пабло что-то ест. Подруга спрашивает'), 'the visible prompt must be the comic bubble');
  assert.equal(run('gQuestionMode(gUnit().exercises[2].questions[0],gResponse(G.steps[G.at]))'),'input');
  assert.equal(run('grammarResult(gUnit().exercises[2].questions[0],"comes",gUnit().exercises[2]).good'),true);
  assert.equal(run('grammarResult(gUnit().exercises[2].questions[0],"bebes",gUnit().exercises[2]).good'),false);
+});
+
+test('48.3 verb bank consumes individual copies only after correct answers and survives back/reload', () => {
+ const u=JSON.parse(fs.readFileSync('content/grammar/048_trabajo_como_vivo.json','utf8'));
+ const run=context([u]);unlockUntil(run,'exercise:48.3');
+ run('gStart(COURSE.grammar[0].id,"exercise:48.3");gMove(1);');
+ const bank=()=>run('gComicVerbs(gUnit().exercises.find(g=>g.id==="48.3"))');
+ const used=(v)=>(bank().match(new RegExp('<s>'+v+'</s>','g'))||[]).length;
+ assert.equal((bank().match(/data-comic-verb="llevar"/g)||[]).length,2);
+ assert.equal((bank().match(/class="gcomic-word is-used"/g)||[]).length,0);
+ for(const [i,answer,infinitive] of [[0,'comes','comer'],[1,'pasa','pasar'],[2,'Lleva','llevar'],[3,'bebes','beber'],[4,'llevas','llevar']]){
+   assert.equal(run('G.steps[G.at].qi'),i);
+   run('gResponse(G.steps[G.at]).value='+JSON.stringify(answer)+';gCheck();');
+   assert.equal(used(infinitive),infinitive==='llevar'&&i===4?2:1);
+   assert.equal((bank().match(/class="gcomic-word is-used"/g)||[]).length,i+1);
+   if(i===2){
+     run('gMove(-1);');assert.equal(used('llevar'),1,'back must not undo a confirmed word');
+     run('gMove(1);');assert.equal(used('llevar'),1);
+     run('gSave();G=null;gStart(COURSE.grammar[0].id,"exercise:48.3",true);');
+     assert.equal(used('llevar'),1,'reloading keeps checked state');
+   }
+   run('gMove(1);');
+ }
+ assert.equal(used('llevar'),2,'both copies must be crossed off separately');
+ run("(()=>{let g=gUnit().exercises.find(g=>g.id==='48.3'),a=gAttempt(gUnit(),g);a.status='failed';a.errors=3;gStoreAttempt(gUnit(),g,a);G.at=G.steps.findIndex(s=>s.group===g.id);gRepeatExercise();})()");
+ assert.equal((bank().match(/class="gcomic-word is-used"/g)||[]).length,0,'restart resets all five tickets');
+});
+test('48.3 incorrect answer does not consume the matching or a different infinitive', () => {
+ const u=JSON.parse(fs.readFileSync('content/grammar/048_trabajo_como_vivo.json','utf8'));
+ const run=context([u]);unlockUntil(run,'exercise:48.3');
+ run('gStart(COURSE.grammar[0].id,"exercise:48.3");gMove(1);');
+ run('gResponse(G.steps[G.at]).value="bebes";gCheck();');
+ const bank=run('gComicVerbs(gUnit().exercises.find(g=>g.id==="48.3"))');
+ assert.equal((bank.match(/class="gcomic-word is-used"/g)||[]).length,0);
+ assert.equal(run('gAttempt(gUnit(),gUnit().exercises.find(g=>g.id==="48.3")).errors'),1);
 });

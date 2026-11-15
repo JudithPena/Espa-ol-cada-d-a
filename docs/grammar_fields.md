@@ -127,6 +127,7 @@
 | `tableGroup` | строка | нет |
 | `comicScene` | see / eat / emergency / hat / drink / headwear | нет |
 | `comicAlt` | строка | нет |
+| `comicVerb` | beber / comer / llevar / pasar | нет |
 
 ## wordGroup
 

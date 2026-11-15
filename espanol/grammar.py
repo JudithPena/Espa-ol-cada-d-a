@@ -30,10 +30,9 @@ def apply_accent_policies(unit: dict, unit_policies: dict, path: Path) -> None:
 
 def _image_uri(directory: Path, relative: str) -> str:
     image = (directory / relative).resolve()
-    if not image.is_relative_to(directory.resolve()) or image.suffix.lower() not in {".webp", ".svg"}:
+    if not image.is_relative_to(directory.resolve()) or image.suffix != ".webp":
         raise ValueError("invalid grammar image path")
-    mime = "image/svg+xml" if image.suffix.lower() == ".svg" else "image/webp"
-    return f"data:{mime};base64," + base64.b64encode(image.read_bytes()).decode()
+    return "data:image/webp;base64," + base64.b64encode(image.read_bytes()).decode()
 
 
 def write_theory_illustrations(units: list[dict], output: Path) -> None:
@@ -43,10 +42,8 @@ def write_theory_illustrations(units: list[dict], output: Path) -> None:
             art = section.get("illustration")
             if not art:
                 continue
-            data_uri, encoded = art["image"].split(",", 1)
-            data = base64.b64decode(encoded, validate=True)
-            extension = ".svg" if data_uri == "data:image/svg+xml;base64" else ".webp"
-            relative = f"g/{hashlib.sha256(data).hexdigest()[:20]}{extension}"
+            data = base64.b64decode(art["image"].split(",", 1)[1], validate=True)
+            relative = f"g/{hashlib.sha256(data).hexdigest()[:20]}.webp"
             path = output / relative
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(data)
@@ -232,9 +229,9 @@ def load_grammar(directory: Path = GRAMMAR, *, schema_check: bool | None = None)
                 if "distance" in q and q["distance"] not in {"near", "listener", "far"}:
                     raise ValueError(f"{path}: invalid demonstrative distance")
                 if q.get("comicScene"):
-                    comic_file = directory / "art" / "048" / f"comic-{q['comicScene']}.svg"
-                    if not q.get("comicAlt") or not comic_file.is_file():
-                        raise ValueError(f"{path}: comic question requires a real illustration and alt text")
+                    comic_file = directory / "art" / "048" / "comic48-generated.avif"
+                    if not q.get("comicAlt") or not q.get("comicVerb") or not comic_file.is_file():
+                        raise ValueError(f"{path}: comic question requires a generated image, verb and alt text")
                 if q.get("image"):
                     q["image"] = _image_uri(directory, q["image"])
                 if "pictureCount" in q and (type(q["pictureCount"]) is not int or not 1 <= q["pictureCount"] <= 12 or not q.get("image")):
