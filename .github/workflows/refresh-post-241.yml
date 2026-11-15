@@ -5,14 +5,14 @@ name: Исправить изображения в Telegram-посте 241
 on:
   push:
     paths:
-      - espanol/cards.py
+      - .github/workflows/refresh-post-241.yml
 
 permissions:
   contents: read
 
 jobs:
   refresh-post-241:
-    if: github.event.head_commit.message == 'fix: telegram-post-241-illustrations'
+    if: github.event.head_commit.message == 'fix-telegram-post-241-retry'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
