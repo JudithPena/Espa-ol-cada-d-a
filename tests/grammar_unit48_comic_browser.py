@@ -88,13 +88,9 @@ def main():
                 page.screenshot(path=str(shots/f"unit48-{width}-example.png"), animations="disabled")
                 scenes=[(0,"eat","comes"),(1,"emergency","pasa"),(2,"hat","Lleva"),(3,"drink","bebes"),(4,"headwear","llevas")]
                 for qi,scene,answer in scenes:
-                    page.evaluate("""qi => {
-                      const g = gUnit().exercises.find(g => g.id === '48.3');
-                      G.at = G.steps.findIndex(s => s.type === 'question' && s.group === g.id && s.qi === qi);
-                      gSave(); render();
-                    }""", qi)
+                    page.evaluate("gMove(1)")  # Navigate normally so the player resets scroll for the next speech bubble.
+                    assert page.evaluate("G.steps[G.at].qi") == qi
                     page.wait_for_function("document.querySelector('.gcomic img')?.naturalWidth === 480")
-                    page.evaluate("document.querySelector('.gplayer .pbody')?.scrollTo(0,0)")
                     info=fit(page,f"{width}:48.3:{qi}")
                     assert info["scene"].endswith("comic48-generated.avif"), (qi,info)
                     assert page.locator(".gcomic-"+scene).count() == 1, (qi,scene)
