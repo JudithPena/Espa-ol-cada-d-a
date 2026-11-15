@@ -1052,7 +1052,7 @@ test('all typing screens show a persistent format and example without changing g
   })())`));
   typed+=result.typed;legacy+=result.legacy;
  }
- assert.equal(typed,1777);assert.equal(legacy,225); // Fable 8: unit 2 now has 26 typed instead of 38
+ assert.equal(typed,1778);assert.equal(legacy,225); // Unit 48.3.2: illustrated task changes choice to typed input.
 });
 
 test('quantity answers accept digits or words while the field explains the quantity format', () => {
@@ -2047,7 +2047,7 @@ test('all grammar choice sets receive valid, balanced attempt orders without cha
    assert.deepEqual(result,{},`${u.number}/${g.id}: ${JSON.stringify(result)}`);
   }
  }
- assert.equal(standard,1223);assert.equal(guided,9); // Fable 8: unit 2 has four fewer multiple-choice tasks
+ assert.equal(standard,1222);assert.equal(guided,9); // Unit 48.3.2: source comic uses typed answer.
  assert.equal(run('JSON.stringify(COURSE.grammar)'),before);
 });
 
