@@ -165,3 +165,21 @@ jobs:
             /tmp/grammar58-screenshots/*.png
             /tmp/grammar57-screenshots/*.png
             /tmp/grammar56-screenshots/*.png
+
+  owner-access-regression:
+    # Independent from the content linter, so authentication and lock tests run even when unrelated grammar checks fail.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: Verified owner access and locked student routes
+        run: |
+          node --test tests/site_course.test.cjs tests/site_grammar.test.cjs
+          (cd bot && npm ci --no-audit --no-fund && node --test test/site.test.js)
