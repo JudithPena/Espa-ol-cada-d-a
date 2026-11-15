@@ -42,18 +42,19 @@ def fit(page, label):
         viewport,
         document: document.documentElement.scrollWidth,
         player: document.querySelector('.gplayer')?.scrollWidth,
-        imageLoaded: !!img && img.complete && img.naturalWidth === 720,
+        imageLoaded: !!img && img.complete && img.naturalWidth === 480,
         bubbleInside: !!a && !!b && b.left >= a.left - 1 && b.right <= a.right + 1
             && b.top >= a.top - 1 && b.bottom <= a.bottom + 1,
         answer: !!document.querySelector('#g-answer'),
         bubbleText: bubble?.textContent,
+        bubbleVisible: !!b && b.top >= (document.querySelector('.gplayer .ptop')?.getBoundingClientRect().bottom || 0)-2,
         scene: img?.getAttribute('src'),
       };
     }""")
     assert info["document"] <= info["viewport"] + 2, (label, info)
     assert (info["player"] or 0) <= info["viewport"] + 2, (label, info)
     assert info["imageLoaded"], (label, info)
-    assert info["bubbleInside"], (label, info)
+    assert info["bubbleInside"] and info["bubbleVisible"], (label, info)
     return info
 
 def main():
@@ -80,29 +81,37 @@ def main():
                 page.wait_for_function("typeof gStart === 'function' && COURSE.grammar.length > 0")
                 page.evaluate(PREPARE)
                 page.locator(".gcomic-example img").wait_for()
-                page.wait_for_function("document.querySelector('.gcomic-example img')?.naturalWidth === 720")
+                page.wait_for_function("document.querySelector('.gcomic-example img')?.naturalWidth === 480")
                 intro=fit(page, f"{width}:sample")
                 assert "¿Ves algo?" in intro["bubbleText"], intro
                 assert page.locator(".gcomic-bank strong").count() == 5
                 page.screenshot(path=str(shots/f"unit48-{width}-example.png"), animations="disabled")
-                scenes=[(0,"eat","comes"),(1,"emergency","pasa"),(3,"hat","Lleva"),(5,"drink","bebes"),(7,"headwear","llevas")]
+                scenes=[(0,"eat","comes"),(1,"emergency","pasa"),(2,"hat","Lleva"),(3,"drink","bebes"),(4,"headwear","llevas")]
                 for qi,scene,answer in scenes:
-                    page.evaluate("""qi => {
-                      const g = gUnit().exercises.find(g => g.id === '48.3');
-                      G.at = G.steps.findIndex(s => s.type === 'question' && s.group === g.id && s.qi === qi);
-                      gSave(); render();
-                    }""", qi)
-                    page.wait_for_function("document.querySelector('.gcomic img')?.naturalWidth === 720")
+                    page.evaluate("gMove(1)")  # Navigate normally so the player resets scroll for the next speech bubble.
+                    assert page.evaluate("G.steps[G.at].qi") == qi
+                    page.wait_for_function("document.querySelector('.gcomic img')?.naturalWidth === 480")
                     info=fit(page,f"{width}:48.3:{qi}")
-                    assert info["scene"].endswith("comic-"+scene+".svg"), (qi,info)
+                    assert info["scene"].endswith("comic48-generated.avif"), (qi,info)
+                    assert page.locator(".gcomic-"+scene).count() == 1, (qi,scene)
                     assert info["answer"],(qi,info)
+                    assert page.locator(".gfill-sentence").count() == 0, "speech must not repeat under the picture"
                     assert page.locator(".gcomic-bubble").count() == 1
                     assert page.locator(".gcomic-bank strong").count() == 5
-                    if qi in (0,3,7):
+                    assert page.locator(".gcomic-bank strong.is-used").count() == qi
+                    if qi in (0,2,4):
                         page.screenshot(path=str(shots/f"unit48-{width}-scene-{scene}.png"), animations="disabled")
                     page.locator("#g-answer").fill(answer)
                     page.locator("[data-gcheck]").click()
                     assert page.evaluate("gResponse(G.steps[G.at]).good"),(width,qi,answer)
+                    assert page.locator(".gcomic-bank strong.is-used").count() == qi + 1
+                    if qi == 2: assert page.locator(".gcomic-bank strong.is-used[data-comic-verb=llevar]").count() == 1
+                    if qi == 4: assert page.locator(".gcomic-bank strong.is-used[data-comic-verb=llevar]").count() == 2
+                page.evaluate(PREPARE)
+                page.evaluate("gMove(1)")
+                page.locator("#g-answer").fill("bebes")
+                page.locator("[data-gcheck]").click()
+                assert page.locator(".gcomic-bank strong.is-used").count() == 0, "wrong answer must not consume any ticket"
                 assert not errors, (width,errors)
                 results.append({"width":width,"panels":6,"checked":5,"horizontalOverflow":False,"pageErrors":errors})
                 context.close()

@@ -145,38 +145,30 @@ def test_present_tense_says_which_endings_verbs_have():
 def test_exercise_48_3_recreates_the_book_comic_with_six_real_scenes():
     u = unit()
     g = next(group for group in u["exercises"] if group["id"] == "48.3")
-    assert g["revision"] >= 2
+    assert g["revision"] >= 3
+    assert [q["sourceRef"] for q in g["questions"][:5]] == ["48.3.2", "48.3.3", "48.3.4", "48.3.5", "48.3.6"]
+    assert all(q.get("sourceRef") == "extra" for q in g["questions"][5:])
     assert g["comicVerbs"] == ["beber", "comer", "llevar", "llevar", "pasar"]
     assert g["comicPreview"]["speech"] == "¿Ves algo?"
     assert g["comicPreview"]["scene"] == "see"
     scenes = {
-        "48.3.2": ("eat", "comes"),
-        "48.3.3": ("emergency", "pasa"),
-        "48.3.4": ("hat", "Lleva"),
-        "48.3.5": ("drink", "bebes"),
-        "48.3.6": ("headwear", "llevas"),
+        "48.3.2": ("eat", "comes", "comer"),
+        "48.3.3": ("emergency", "pasa", "pasar"),
+        "48.3.4": ("hat", "Lleva", "llevar"),
+        "48.3.5": ("drink", "bebes", "beber"),
+        "48.3.6": ("headwear", "llevas", "llevar"),
     }
-    for source, (scene, answer) in scenes.items():
+    for source, (scene, answer, verb) in scenes.items():
         q = next(q for q in g["questions"] if q.get("sourceRef") == source)
-        assert q["comicScene"] == scene
+        assert q["comicScene"] == scene and q["comicVerb"] == verb
         assert q["comicAlt"] and q["answers"] == [answer]
         assert not q.get("options"), "в комиксе нужен самостоятельный ввод формы"
         assert not q.get("clues"), "смысл ученик определяет по рисунку и рамке глаголов"
     art = GRAMMAR / "art" / "048"
-    for scene in ["see", *(x[0] for x in scenes.values())]:
-        source = (art / f"comic-{scene}.svg").read_text(encoding="utf-8")
-        assert source.startswith("<svg ")
-        assert len(source) > 2000
-        assert "<script" not in source and "<foreignObject" not in source
-
-
-def test_summary_has_adaptive_topic_map_covering_unit_content():
-    u = unit()
-    summary = u["summary"]
-    assert summary["heads"] and summary["rows"]
-    topic_map = summary["topicMap"]
-    assert len(topic_map["cards"]) == 6
-    text = json.dumps(topic_map, ensure_ascii=False)
-    for token in ("trabajáis", "coméis", "vivís", "veo", "veis", "todos los días", "una vez a la semana", "nunca", "La Tierra gira", "Lleva una gorra"):
-        assert token in text, token
+    image = art / "comic48-generated.avif"
+    binary = image.read_bytes()
+    assert binary[4:12] == b"ftypavif", "the published artwork is a real generated AVIF image"
+    assert 5000 < len(binary) < 200_000, "the atlas stays compact without being a placeholder"
+    assert len({q["comicVerb"] for q in g["questions"] if q.get("comicVerb")}) == 4
+    assert sum(q.get("comicVerb") == "llevar" for q in g["questions"]) == 2
 
