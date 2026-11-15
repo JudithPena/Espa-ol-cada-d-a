@@ -182,4 +182,5 @@ jobs:
       - name: Verified owner access and locked student routes
         run: |
           node --test tests/site_course.test.cjs tests/site_grammar.test.cjs
+          python -m espanol bot-data --no-audio
           (cd bot && npm ci --no-audit --no-fund && node --test test/site.test.js)
