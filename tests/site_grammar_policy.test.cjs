@@ -143,3 +143,18 @@ test('PR #34: outdated hardcoded unit counts are absent from both agent instruct
     assert.doesNotMatch(text,/\\b(?:17|45)\\s+юнит/i,name);
   }
 });
+
+test('inline sentence inputs render as one continuous sentence without verbose format instruction',()=>{
+  const u=JSON.parse(fs.readFileSync('content/grammar/049_quiero_mido_sueno.json','utf8'));
+  const g=u.exercises.find(e=>e.inlineAnswer && e.questions.some(q=>!q.options && !q.gapParts && q.prompt.includes('___')));
+  assert.ok(g,'unit 49 should have an inlineAnswer input exercise');
+  const qi=g.questions.findIndex(q=>!q.options && !q.gapParts && q.prompt.includes('___'));
+  const run=context([u]);
+  unlockUntil(run,'exercise:'+g.id);
+  run(`gStart(COURSE.grammar[0].id,${JSON.stringify('exercise:'+g.id)});gMove(${qi+1});`);
+  const html=run('gPlayerView()');
+  assert.ok(!html.includes('ginput-format'),'verbose input format block must not clutter question view');
+  assert.ok(!html.includes('Знак ударения обязателен'),'accent boilerplate must not appear in question view');
+  assert.match(html,/<p class="ggap-line" lang="es">[^]*<span class="ggap-control">[^]*<input class="ginput ggap-input ginline-input" id="g-answer"[^]*<\/span>[^]*<\/p>/);
+});
+

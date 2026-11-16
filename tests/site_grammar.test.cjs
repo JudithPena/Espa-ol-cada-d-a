@@ -509,7 +509,7 @@ test('new unit renders noun groups and typed pictures with matching instructions
  unlockUntil(run,'exercise:2.3');
  run('gStart(COURSE.grammar[0].id,"exercise:2.3");gMove(1);');
  const picture=run('gPlayerView()');
- assert.ok(picture.includes('Впиши два слова: определённый артикль'));
+ assert.ok(!picture.includes('ginput-format'));
  assert.ok(picture.includes('id="g-answer"') && picture.includes('Слова для упражнения'));
  assert.ok(!picture.includes('профессии'));
  const intro=run('gIntro(COURSE.grammar[0].exercises[2])');
@@ -850,7 +850,7 @@ test('all group-name answers use a single noun input and keep manual checking an
  for(const q of unit3.exercises[2].questions){
   const html=run('gPlayerView()');
   assert.ok(html.includes('id="g-answer"') && html.includes('Одно слово без артикля'));
-  assert.ok(html.includes('Впиши одно существительное во множественном числе'));
+  assert.ok(!html.includes('ginput-format'));
   assert.ok(html.includes('<strong>') && !html.includes('data-gpick') && !html.includes('data-gadd'));
   const at=run('G.at');
   run(`gResponse(G.steps[G.at]).value=${JSON.stringify(q.answers[0])};gMove(1);`);
@@ -1037,13 +1037,13 @@ test('all typing screens show a persistent format and example without changing g
     // A saved typed answer in a bank/guided task must retain an editable typing screen.
     if(q.tiles||q.guidedGaps) {r.value='saved answer';legacy++;} else typed++;
     let html=gPlayerView(),format=grammarInputFormat(q,group);
-    if(!html.includes(esc(format.instruction))||(format.example && !html.includes(esc(format.example)))||!html.includes('aria-describedby="g-answer-format"')) throw Error(group.id+': missing guidance');
-    if(!q.gapParts&&!html.includes('placeholder="'+esc(format.placeholder)+'"')) throw Error(group.id+': missing placeholder');
+    if(html.includes('ginput-format')) throw Error(group.id+': verbose input format should not be shown');
+    if(!q.gapParts && !group.inlineAnswer && !html.includes('placeholder="'+esc(format.placeholder)+'"')) throw Error(group.id+': missing placeholder');
     r.value=q.answers[0];
     if(!grammarCorrect(q,r.value))throw Error(group.id+': changed answer');
     r.checked=true;r.good=true;
     html=gPlayerView();
-    if((gQuestionMode(q,r)==='input'&&(format.example && !html.includes(esc(format.example))))||!html.includes('data-gnext'))throw Error(group.id+': guidance or manual Next disappeared');
+    if(!html.includes('data-gnext'))throw Error(group.id+': manual Next disappeared');
    }
    return {typed,legacy};
   })())`));
@@ -1052,22 +1052,21 @@ test('all typing screens show a persistent format and example without changing g
  assert.equal(typed,expectedTyped);assert.equal(legacy,expectedLegacy);
 });
 
-test('quantity answers accept digits or words while the field explains the quantity format', () => {
+test('quantity answers accept digits or words while the field keeps a concise placeholder', () => {
  const run=context([unit3]);
  unlockUntil(run,'exercise:3.2');
  run('gStart(COURSE.grammar[0].id,"exercise:3.2");gMove(1);');
  const html=run('gPlayerView()');
- assert.ok(html.includes('Напиши количество и название предметов'));
- assert.ok(html.includes('Вместо un/una можно написать 1'));
+ assert.ok(!html.includes('ginput-format'));
  assert.ok(html.includes('placeholder="Количество и название"'));
  for(const answer of ['una mesa','1 mesa'])assert.equal(run(`grammarCorrect(COURSE.grammar[0].exercises[1].questions[0],${JSON.stringify(answer)})`),true);
  for(const answer of ['mesa','la mesa','dos mesas'])assert.equal(run(`grammarCorrect(COURSE.grammar[0].exercises[1].questions[0],${JSON.stringify(answer)})`),false);
  run('gResponse(G.steps[G.at]).value="1 mesa";gCheck();');
  assert.equal(run('G.at'),1);
- assert.ok(run('gPlayerView()').includes('Пример формата:'));
+ assert.ok(run('grammarInputHelp(COURSE.grammar[0].exercises[1].questions[0],COURSE.grammar[0].exercises[1],"f")').includes('Пример формата:'));
  run('gMove(1);');
  assert.equal(run('G.at'),2);
- assert.ok(run('gPlayerView()').includes('dos coches / 2 coches'));
+ assert.ok(run('gPlayerView()').includes('placeholder="Количество и название"'));
 });
 
 test('format overrides work in textareas, and article-free answers stay article-free', () => {
