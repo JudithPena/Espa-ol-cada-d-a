@@ -3992,6 +3992,11 @@ function render() {
   if (!BOOK_TABS.includes(view.tab)) pendingBookRoute = null;
   if (pendingBookRoute && dataLoaded.has(COURSE.resources.books.url)) bookRoute(pendingBookRoute);
   if (dataWait(dataRefs(), render)) { if (!pendingBookRoute) navSync(); return; }
+  if (pendingGrammarResume) {
+    const unitId = pendingGrammarResume; pendingGrammarResume = null;
+    const saved = typeof gSaved === "function" && gSaved();
+    if (saved?.unit === unitId && !G) { gStart(unitId, "all", true); return; }
+  }
   renderView();
   navSync();
   if (DLG.box && !DLG.box.isConnected) stopSpeech();
@@ -4000,8 +4005,9 @@ function render() {
 /* ---------------- «Назад» браузера: сайт одностраничный, переходы между разделами пишем в history.
    Адрес экрана — вкладка, уровень, юнит грамматики, видео и режим (урок / плеер грамматики); слайды урока
    адрес не меняют. В уроке и в плеере «Назад» — предыдущий слайд, с первого слайда — туда, откуда урок открыли.
-   URL меняется только в разделе книг (#books/уровень/книга/глава), остальное — в history.state. */
-let navCur = null, navRestoring = false, navSkipPop = false;
+   URL меняется только в разделе книг (#books/уровень/книга/глава), остальное — в history.state и sessionStorage. */
+const NAV_STATE_KEY = "espanol_nav_state";
+let navCur = null, navRestoring = false, navSkipPop = false, pendingGrammarResume = null;
 function navKey() {
   return { tab: view.tab, level: view.level || null, grammar: view.grammar || null, video: view.video || null,
     bookLevel: view.bookLevel || null, book: view.book || null, bookChapter: view.bookChapter || null, mode: G ? "grammar" : S ? "lesson" : "" };
@@ -4009,8 +4015,31 @@ function navKey() {
 const NAV_KEYS = ["tab", "level", "grammar", "video", "bookLevel", "book", "bookChapter", "mode"];
 const navSame = (a, b) => !!a && !!b && NAV_KEYS.every(k => (a[k] || null) === (b[k] || null));
 const navUrl = () => location.pathname + location.search + bookHash();
+function navSave(key) {
+  if (pendingGrammarResume) return;
+  try { if (typeof sessionStorage !== "undefined") sessionStorage.setItem(NAV_STATE_KEY, JSON.stringify(key)); } catch (_) {}
+}
+function navSaved() {
+  try {
+    const st = (typeof history !== "undefined" && history.state?.tab) ? history.state
+      : JSON.parse((typeof sessionStorage !== "undefined" && sessionStorage.getItem(NAV_STATE_KEY)) || "null");
+    return st && typeof st === "object" ? st : null;
+  } catch (_) { return null; }
+}
+function navRestore() {
+  const st = navSaved();
+  if (!st || BOOK_TABS.includes(st.tab)) return;
+  const validTabs = ["home", "course", "grammar", "videos", "video", "review", "words", "stats"];
+  view.tab = validTabs.includes(st.tab) ? st.tab : "home";
+  view.level = st.level || null;
+  view.grammar = st.grammar && COURSE.grammar?.some(u => u.id === st.grammar) ? st.grammar : null;
+  view.video = st.video && COURSE.videos?.some(v => v.id === st.video) ? st.video : null;
+  if (view.tab === "video" && !view.video) view.tab = "videos";
+  if (view.tab === "grammar" && view.grammar && st.mode === "grammar") pendingGrammarResume = view.grammar;
+}
 function navSync() {
   const key = navKey();
+  navSave(key);
   try {
     if (!navCur || navRestoring) { navCur = { ...key, back: navRestoring ? navCur?.back || null : null }; history.replaceState(navCur, "", navUrl()); return; }
     if (navSame(key, navCur)) return;
@@ -4436,6 +4465,6 @@ document.addEventListener("toggle", e => {
   if (G && e.target.classList?.contains("gplay-family")) { G.treeOpen = e.target.open; gSave(); }
   if (S?.state && e.target.matches?.("details[data-src]")) S.state.srcOpen = e.target.open;   // источник открыт — так и останется после ответа
 }, true);
-bookSync();
+if (!bookSync()) navRestore();
 render();
 </script>

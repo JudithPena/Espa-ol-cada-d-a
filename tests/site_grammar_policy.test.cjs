@@ -168,4 +168,29 @@ test('intro slides keep exercise instructions concise without UI boilerplate',()
   assert.ok(!html.includes('напиши no перед глаголом'));
 });
 
+test('navigation state persists in sessionStorage and restores on reload without overriding books',()=>{
+  const sStore=new Map();
+  const noop=()=>{};
+  const ctx=vm.createContext({console,setTimeout:noop,clearTimeout:noop,addEventListener:noop,
+    localStorage:{getItem:()=>null,setItem:noop,removeItem:noop},
+    sessionStorage:{getItem:k=>sStore.get(k)??null,setItem:(k,v)=>sStore.set(k,v),removeItem:k=>sStore.delete(k)},
+    window:{addEventListener:noop},document:{documentElement:{classList:{toggle:noop}},addEventListener:noop,getElementById:()=>null,querySelector:()=>({focus:noop})},
+    matchMedia:()=>({matches:false,addEventListener:noop}),
+    navigator:{},speechSynthesis:{getVoices:()=>[],addEventListener:noop},
+    location:{pathname:'/',search:'',hash:''},
+    history:{state:null,replaceState:noop,pushState:noop}
+  });
+  const u=JSON.parse(fs.readFileSync('content/grammar/001_genero.json','utf8'));
+  vm.runInContext(script.replace('/*__DATA__*/{}',JSON.stringify({lessons:[],units:[],intervals:[1],grammar:[u]})).replace(/render\(\);\s*$/, ''),ctx);
+  vm.runInContext(`view.tab="grammar"; view.grammar="${u.id}"; G={unit:"${u.id}"}; navSave(navKey()); G=null; view.tab="home"; view.grammar=null; navRestore();`,ctx);
+  assert.equal(vm.runInContext('view.tab',ctx),'grammar');
+  assert.equal(vm.runInContext('view.grammar',ctx),u.id);
+  assert.equal(vm.runInContext('pendingGrammarResume',ctx),u.id);
+  // Book tabs stored in sessionStorage must not override hash-based book routing
+  sStore.set('espanol_nav_state',JSON.stringify({tab:'book',book:'b1'}));
+  vm.runInContext('view.tab="home"; pendingGrammarResume=null; navRestore();',ctx);
+  assert.equal(vm.runInContext('view.tab',ctx),'home');
+});
+
+
 
