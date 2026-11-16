@@ -192,5 +192,18 @@ test('navigation state persists in sessionStorage and restores on reload without
   assert.equal(vm.runInContext('view.tab',ctx),'home');
 });
 
+test('question context lead renders with subtle gquestion-context class',()=>{
+  const u=JSON.parse(fs.readFileSync('content/grammar/049_quiero_mido_sueno.json','utf8'));
+  const g=u.exercises.find(e=>e.questions.some(q=>q.context && !q.comicScene));
+  assert.ok(g,'unit 49 should have a question with context');
+  const qi=g.questions.findIndex(q=>q.context && !q.comicScene);
+  const run=context([u]);
+  unlockUntil(run,'exercise:'+g.id);
+  run(`gStart(COURSE.grammar[0].id,${JSON.stringify('exercise:'+g.id)});gMove(${qi+1});`);
+  const html=run('gPlayerView()');
+  assert.match(html,/<h2 id="g-title" class="gquestion-context" tabindex="-1">/);
+});
+
+
 
 
