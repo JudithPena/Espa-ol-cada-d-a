@@ -1044,12 +1044,21 @@ function gComicVerbs(group) {
   });
   return `<div class="gcomic-bank" aria-label="Глаголы для комикса, использованные зачёркнуты"><span>Verbos</span>${words.join('')}</div>`;
 }
+function gShortInstruction(text) {
+  const parts = String(text || "").trim().match(/[^.!?]+[.!?]+(?=\s|$)|[^.!?]+$/g);
+  if (!parts || parts.length <= 1) return String(text || "").trim();
+  const first = parts[0].trim(), second = parts[1].trim();
+  if (first.length < 24 && !/^(?:В (?:первом|одном|двух|последнем) вопросе|Первый вопрос|Есть вопросы|Где |Если |После |Словарь|В конце)/i.test(second)) {
+    return `${first} ${second}`;
+  }
+  return first;
+}
 function gIntro(group) {
   const pictures = group.questions.filter(q => q.image).slice(0,3);
   const preview = group.preview;
   const visual = group.comicPreview ? `<div class="gcomic-preview"><span class="kicker">Образец из книги</span>${gComic(group.comicPreview.scene, group.comicPreview.speech, group.comicPreview.alt, true)}</div>` : pictures.length ? `<div class="gintro-art" aria-hidden="true">${pictures.map(q => `<img src="${esc(q.image)}" alt="" width="384" height="384">`).join("")}</div>` : preview ? `<div class="gintro-demo"><span class="kicker">Образец</span><div class="gintro-source" lang="es">${gWorkedPreview(preview)}${preview.targetPrefix === "" ? "" : ` <span aria-hidden="true">→</span> ${esc(preview.targetPrefix ?? "la")}`}</div><div class="gintro-answer" lang="es">${esc(preview.answer)}<span aria-hidden="true">✓</span></div><span class="muted">${esc(preview.translation)}</span></div>` : group.introGroups ? grammarWordGroups(group.introGroups) : "";
   const tip = preview?.tip || '';
-  return `<div class="gintro ${visual ? "has-visual" : ""}">${visual}<div class="gintro-copy"><div class="gintro-tags"><span>${group.questions.length} ${plural(group.questions.length,"задание","задания","заданий")}</span></div><p>${esc(group.instruction)}</p>${gComicVerbs(group)}${tip ? `<p class="muted gintro-tip">${esc(tip)}</p>` : ""}</div>${group.referenceTable ? `<div class="gintro-table">${gReferenceTable(group.referenceTable)}</div>` : ""}${group.family ? `<div class="gintro-family">${grammarFamily(group.family)}</div>` : ""}${group.example ? `<div class="gworked-example gintro-family"><small>${esc(group.example.label)}</small><b>${esc(group.example.es)}</b><small>${esc(group.example.ru)}</small></div>` : ""}</div>`;
+  return `<div class="gintro ${visual ? "has-visual" : ""}">${visual}<div class="gintro-copy"><div class="gintro-tags"><span>${group.questions.length} ${plural(group.questions.length,"задание","задания","заданий")}</span></div><p>${esc(gShortInstruction(group.instruction))}</p>${gComicVerbs(group)}${tip ? `<p class="muted gintro-tip">${esc(tip)}</p>` : ""}</div>${group.referenceTable ? `<div class="gintro-table">${gReferenceTable(group.referenceTable)}</div>` : ""}${group.family ? `<div class="gintro-family">${grammarFamily(group.family)}</div>` : ""}${group.example ? `<div class="gworked-example gintro-family"><small>${esc(group.example.label)}</small><b>${esc(group.example.es)}</b><small>${esc(group.example.ru)}</small></div>` : ""}</div>`;
 }
 function gRatings(ratings) {
   if (!ratings) return "";

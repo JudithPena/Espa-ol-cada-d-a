@@ -158,3 +158,14 @@ test('inline sentence inputs render as one continuous sentence without verbose f
   assert.match(html,/<p class="ggap-line" lang="es">[^]*<span class="ggap-control">[^]*<input class="ginput ggap-input ginline-input" id="g-answer"[^]*<\/span>[^]*<\/p>/);
 });
 
+test('intro slides keep exercise instructions concise without UI boilerplate',()=>{
+  const u=JSON.parse(fs.readFileSync('content/grammar/049_quiero_mido_sueno.json','utf8'));
+  const run=context([u]);
+  const html=run('gIntro(COURSE.grammar[0].exercises[0])');
+  assert.ok(html.includes('Поставь глагол с карточки в нужную форму.'));
+  assert.ok(!html.includes('Первый вопрос — с вариантами'));
+  assert.ok(!html.includes('Где пропусков два'));
+  assert.ok(!html.includes('напиши no перед глаголом'));
+});
+
+
