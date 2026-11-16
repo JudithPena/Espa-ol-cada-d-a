@@ -304,11 +304,11 @@ def run_case(browser, width, number, route, expected_mode, qi=0):
             enter_wrong(page,q)
             state=page.evaluate("""() => {
               const s=G.steps[G.at],g=gGroups(gUnit()).find(g=>g.id===s.group),a=gAttempt(gUnit(),g);
-              return {errors:a.errors,lives:gErrorLimit(g)-a.errors,status:a.status,
+              return {errors:a.errors,hasLives:gHasLives(g),status:a.status,
                       recovery:G.recovery||null,at:G.at,feedback:gPlayerView()};
             }""")
-            assert_true(state["errors"]==n and state["lives"]==3-n,
-                        f"{label}: wrong hearts at {n}: {state['lives']}/{state['errors']}")
+            assert_true(state["errors"]==n and not state["hasLives"],
+                        f"{label}: wrong error state at {n}: {state['hasLives']}/{state['errors']}")
             assert_true("Верный ответ:" in state["feedback"],
                         f"{label}: correct answer must appear immediately after error {n}")
             footer=page.locator(".pfoot .fb").inner_text()
@@ -317,37 +317,18 @@ def run_case(browser, width, number, route, expected_mode, qi=0):
                 assert_true(accepted in footer,
                             f"{label}: missing accepted alternative {accepted!r} after error {n}")
             assert_true(not state["recovery"],f"{label}: involuntary theory navigation")
+            assert_true(state["status"]!="failed",label+": must not fail in soft mode")
             if n==3:
-                assert_true(state["status"]=="failed",label+": not failed on third error")
                 assert_true(q["explain"] in page.locator(".fb").inner_text(),
                             label+": question-specific explanation absent")
-                assert_true(page.locator("[data-greview-theory]").count()>0,
-                            label+": voluntary theory button absent")
-                assert_true(page.locator("[data-grepeat-exercise]").count()>0,
-                            label+": retry button absent")
-            else:
-                assert_true(state["status"]=="active",label+": failed too early")
             item["layouts"][f"error_{n}"]=check_layout(page,label+f" error {n}")
             if number==1 or n==3:
                 item["screenshots"].append(picture(page,width,number,f"{label_id}_error_{n}"))
+            next_button=page.locator("[data-gnext]")
+            assert_true(next_button.count()>0,label+": next unavailable")
             if n<3:
-                next_button=page.locator("[data-gnext]")
-                assert_true(next_button.count()>0,label+": next unavailable")
                 next_button.click()
-        last=page.evaluate("G.steps[G.at].qi")
-        page.locator("[data-greview-theory]").click()
-        assert_true(page.evaluate("Boolean(G.recovery)"),label+": theory didn't open")
-        item["layouts"]["theory"]=check_layout(page,label+" theory")
-        if number==1 or width==390:
-            item["screenshots"].append(picture(page,width,number,label_id+"_theory"))
-        page.locator("[data-greview-mistake]").click()
-        assert_true(page.evaluate("!G.recovery && G.steps[G.at].qi") == last,
-                    label+": did not return to same failed question")
-        assert_true(page.locator(".fb").inner_text().find("Верный ответ:")>=0,
-                    label+": lost mistake analysis")
-        if number==1 or width==390:
-            item["screenshots"].append(picture(page,width,number,label_id+"_returned_to_error"))
-        page.locator("[data-grepeat-exercise]").click()
+        page.evaluate("gRepeatExercise()")
         remaining=page.evaluate("""() => {
           const u=gUnit(),g=gGroups(u).find(x=>x.id===G.steps[G.at].group);
           const a=gAttempt(u,g);

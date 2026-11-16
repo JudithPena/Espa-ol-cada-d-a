@@ -94,12 +94,11 @@ def main():
                 page.locator('[data-gnext]').click()
                 page.locator('#g-answer').fill('doy')
                 page.locator('[data-gcheck]').click()
-                assert page.evaluate('gAttempt(gUnit(),gUnit().exercises[0]).status')=='failed'
-                assert page.locator('[data-greview-theory]').count()==1
-                page.locator('[data-greview-theory]').click()
-                assert page.evaluate('Boolean(G.recovery)')
-                page.locator('[data-greview-mistake]').click()
-                page.locator('[data-grepeat-exercise]').click()
+                assert page.evaluate('gAttempt(gUnit(),gUnit().exercises[0]).errors')==3
+                assert page.evaluate('gAttempt(gUnit(),gUnit().exercises[0]).status')!='failed'
+                assert not page.evaluate('Boolean(G.recovery)')
+                assert page.locator('[data-gnext]').count()==1
+                page.evaluate('gRepeatExercise()')
                 assert page.evaluate('gAttempt(gUnit(),gUnit().exercises[0]).errors')==0
                 # Both normative answers to «¿Qué ___? — Un concurso» are accepted.
                 for ans in ('ves','estás viendo'):
