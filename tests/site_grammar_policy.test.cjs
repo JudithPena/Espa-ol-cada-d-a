@@ -204,6 +204,38 @@ test('question context lead renders with subtle gquestion-context class',()=>{
   assert.match(html,/<h2 id="g-title" class="gquestion-context" tabindex="-1">/);
 });
 
+test('grammar reload waits for syncNow before resuming so owner exercise slide is not reset to section 0',async()=>{
+  const lStore=new Map(), sStore=new Map();
+  const noop=()=>{};
+  const appEl={innerHTML:''};
+  const ctx=vm.createContext({console,setTimeout:noop,clearTimeout:noop,addEventListener:noop,Promise,
+    localStorage:{getItem:k=>lStore.get(k)??null,setItem:(k,v)=>lStore.set(k,v),removeItem:k=>lStore.delete(k)},
+    sessionStorage:{getItem:k=>sStore.get(k)??null,setItem:(k,v)=>sStore.set(k,v),removeItem:k=>sStore.delete(k)},
+    window:{addEventListener:noop},document:{documentElement:{classList:{toggle:noop}},addEventListener:noop,getElementById:()=>null,querySelector:sel=>sel==='#app'?appEl:({focus:noop,scrollTo:noop,isConnected:false}),querySelectorAll:()=>[],body:{appendChild:noop}},
+    matchMedia:()=>({matches:false,addEventListener:noop}),
+    navigator:{},speechSynthesis:{getVoices:()=>[],addEventListener:noop},
+    location:{hostname:'localhost',pathname:'/',search:'',hash:''},
+    history:{state:null,replaceState:noop,pushState:noop}
+  });
+  const u=JSON.parse(fs.readFileSync('content/grammar/001_genero.json','utf8'));
+  vm.runInContext(script.replace('/*__DATA__*/{}',JSON.stringify({lessons:[],units:[],intervals:[1],grammar:[u]})).replace(/render\(\);\s*$/, ''),ctx);
+  vm.runInContext(`
+    ownerAccess=true;
+    gStart("${u.id}","exercise:1.1");
+    gMove(2);
+    navSave(navKey());
+    G=null; ownerAccess=false; token="tok"; sync.done=false;
+    let resolveSync;
+    syncNow=()=>{ ownerAccess=true; sync.done=true; return Promise.resolve(); };
+    navRestore();
+    render();
+  `,ctx);
+  await new Promise(r=>setImmediate(r));
+  assert.equal(vm.runInContext('G?.route',ctx),'exercise:1.1');
+  assert.equal(vm.runInContext('G?.at',ctx),2);
+});
+
+
 
 
 

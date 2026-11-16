@@ -68,7 +68,7 @@ const store = { get: k => { try { return localStorage.getItem(k) || ""; } catch 
 let token = store.get(TOKEN_KEY);
 // Owner access is granted only by the server for a verified Telegram session, not by browser progress.
 let ownerAccess = false;
-const sync = { dirty: false, timer: 0, last: 0, sent: "", busy: false };
+const sync = { dirty: false, timer: 0, last: 0, sent: "", busy: false, done: !token, promise: null };
 
 // Объединение двух копий: только «объединить» и «взять большее», поэтому повторная синхронизация ничего не раздувает.
 // Сброс прогресса — исключение: если копии сброшены в разное время, побеждает целиком та, что сброшена позже, —
@@ -130,20 +130,25 @@ async function api(path, init = {}) {
   return r.json();
 }
 // Забрать копию с сервера, объединить с этим браузером, при изменении записать обратно.
-async function syncNow(render_ = true) {
-  if (!token || sync.busy) return;
+function syncNow(render_ = true) {
+  if (!token) { sync.done = true; return Promise.resolve(); }
+  if (sync.busy && sync.promise) return sync.promise;
   sync.busy = true;
-  try {
-    const { progress, owner } = await api("/site/progress");
-    ownerAccess = owner === true;
-    P = Object.assign(fresh(), mergeProgress(P, unpack(progress)));
-    saveLocal();
-    const mine = JSON.stringify(pack(P));
-    sync.sent = JSON.stringify(progress || null) === mine ? mine : sync.sent;
-    sync.busy = false;
-    await push(true);
-    if (render_ && !S) render();
-  } catch (e) { /* нет сети или вход закончился: прогресс останется в браузере */ } finally { sync.busy = false; }
+  sync.promise = (async () => {
+    try {
+      const { progress, owner } = await api("/site/progress");
+      ownerAccess = owner === true;
+      P = Object.assign(fresh(), mergeProgress(P, unpack(progress)));
+      saveLocal();
+      const mine = JSON.stringify(pack(P));
+      sync.sent = JSON.stringify(progress || null) === mine ? mine : sync.sent;
+      sync.busy = false;
+      sync.done = true;
+      await push(true);
+      if (render_ && !S) render();
+    } catch (e) { /* нет сети или вход закончился: прогресс останется в браузере */ } finally { sync.busy = false; sync.done = true; }
+  })();
+  return sync.promise;
 }
 async function push(force = false, keepalive = false) {
   if (!token || (!force && !sync.dirty)) return;

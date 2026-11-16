@@ -1384,7 +1384,7 @@ const store = { get: k => { try { return localStorage.getItem(k) || ""; } catch 
 let token = store.get(TOKEN_KEY);
 // Owner access is granted only by the server for a verified Telegram session, not by browser progress.
 let ownerAccess = false;
-const sync = { dirty: false, timer: 0, last: 0, sent: "", busy: false };
+const sync = { dirty: false, timer: 0, last: 0, sent: "", busy: false, done: !token, promise: null };
 
 // Объединение двух копий: только «объединить» и «взять большее», поэтому повторная синхронизация ничего не раздувает.
 // Сброс прогресса — исключение: если копии сброшены в разное время, побеждает целиком та, что сброшена позже, —
@@ -1446,20 +1446,25 @@ async function api(path, init = {}) {
   return r.json();
 }
 // Забрать копию с сервера, объединить с этим браузером, при изменении записать обратно.
-async function syncNow(render_ = true) {
-  if (!token || sync.busy) return;
+function syncNow(render_ = true) {
+  if (!token) { sync.done = true; return Promise.resolve(); }
+  if (sync.busy && sync.promise) return sync.promise;
   sync.busy = true;
-  try {
-    const { progress, owner } = await api("/site/progress");
-    ownerAccess = owner === true;
-    P = Object.assign(fresh(), mergeProgress(P, unpack(progress)));
-    saveLocal();
-    const mine = JSON.stringify(pack(P));
-    sync.sent = JSON.stringify(progress || null) === mine ? mine : sync.sent;
-    sync.busy = false;
-    await push(true);
-    if (render_ && !S) render();
-  } catch (e) { /* нет сети или вход закончился: прогресс останется в браузере */ } finally { sync.busy = false; }
+  sync.promise = (async () => {
+    try {
+      const { progress, owner } = await api("/site/progress");
+      ownerAccess = owner === true;
+      P = Object.assign(fresh(), mergeProgress(P, unpack(progress)));
+      saveLocal();
+      const mine = JSON.stringify(pack(P));
+      sync.sent = JSON.stringify(progress || null) === mine ? mine : sync.sent;
+      sync.busy = false;
+      sync.done = true;
+      await push(true);
+      if (render_ && !S) render();
+    } catch (e) { /* нет сети или вход закончился: прогресс останется в браузере */ } finally { sync.busy = false; sync.done = true; }
+  })();
+  return sync.promise;
 }
 async function push(force = false, keepalive = false) {
   if (!token || (!force && !sync.dirty)) return;
@@ -3991,12 +3996,23 @@ function dataWait(refs, resume) {
 // Перерисовка убрала диалог с экрана (следующий слайд, другая вкладка) — его озвучка останавливается.
 function render() {
   if (!BOOK_TABS.includes(view.tab)) pendingBookRoute = null;
+  if (view.tab !== "grammar") pendingGrammarResume = null;
   if (pendingBookRoute && dataLoaded.has(COURSE.resources.books.url)) bookRoute(pendingBookRoute);
   if (dataWait(dataRefs(), render)) { if (!pendingBookRoute) navSync(); return; }
   if (pendingGrammarResume) {
-    const unitId = pendingGrammarResume; pendingGrammarResume = null;
+    const unitId = pendingGrammarResume;
     const saved = typeof gSaved === "function" && gSaved();
-    if (saved?.unit === unitId && !G) { gStart(unitId, "all", true); return; }
+    if (saved?.unit === unitId && !G) {
+      if (token && !sync.done) {
+        app.innerHTML = `${topBar()}<main><div class="wrap"><section class="panel" role="status"><h2>Загружаем материал…</h2><p>Это может занять несколько секунд.</p><button class="btn ghost" data-tab="home">На главную</button></section></div></main>${tabsBar()}`;
+        syncNow(false).then(render);
+        return;
+      }
+      pendingGrammarResume = null;
+      gStart(unitId, "all", true);
+      return;
+    }
+    pendingGrammarResume = null;
   }
   renderView();
   navSync();

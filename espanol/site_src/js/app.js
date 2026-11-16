@@ -127,12 +127,23 @@ function dataWait(refs, resume) {
 // Перерисовка убрала диалог с экрана (следующий слайд, другая вкладка) — его озвучка останавливается.
 function render() {
   if (!BOOK_TABS.includes(view.tab)) pendingBookRoute = null;
+  if (view.tab !== "grammar") pendingGrammarResume = null;
   if (pendingBookRoute && dataLoaded.has(COURSE.resources.books.url)) bookRoute(pendingBookRoute);
   if (dataWait(dataRefs(), render)) { if (!pendingBookRoute) navSync(); return; }
   if (pendingGrammarResume) {
-    const unitId = pendingGrammarResume; pendingGrammarResume = null;
+    const unitId = pendingGrammarResume;
     const saved = typeof gSaved === "function" && gSaved();
-    if (saved?.unit === unitId && !G) { gStart(unitId, "all", true); return; }
+    if (saved?.unit === unitId && !G) {
+      if (token && !sync.done) {
+        app.innerHTML = `${topBar()}<main><div class="wrap"><section class="panel" role="status"><h2>Загружаем материал…</h2><p>Это может занять несколько секунд.</p><button class="btn ghost" data-tab="home">На главную</button></section></div></main>${tabsBar()}`;
+        syncNow(false).then(render);
+        return;
+      }
+      pendingGrammarResume = null;
+      gStart(unitId, "all", true);
+      return;
+    }
+    pendingGrammarResume = null;
   }
   renderView();
   navSync();
