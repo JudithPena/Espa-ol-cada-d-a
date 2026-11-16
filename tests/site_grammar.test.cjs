@@ -36,7 +36,7 @@ function unlockUntil(run, route) {
  run(`(() => { const u=COURSE.grammar[0]; for(const r of gRoutes(u).slice(0,gRoutes(u).indexOf(${JSON.stringify(route)}))) { const g=r.startsWith('section:')?u.sections[+r.split(':')[1]].check:u.exercises.find(g=>r==='exercise:'+g.id); if(g)P.grammar[grammarKey(u,g)]={correct:0,total:g.questions.length}; else P.grammarRead[u.id+'/'+r]=true; } })()`);
 }
 
-test('all practice groups keep the last failed question and its individual analysis until explicit theory review',()=>{
+test('all practice groups reveal answers immediately, allow finishing without lives, and keep error history',()=>{
  const units=allUnits;
  let checked=0;
  for(const u of units)for(const g of u.exercises){
@@ -45,28 +45,19 @@ test('all practice groups keep the last failed question and its individual analy
   for(let i=0;i<3;i++){
    r(`var s=G.steps[G.at];gResponse(s).value=${JSON.stringify('ошибка '+i)};gCheck();`);
    const html=r('gPlayerView()');
-   if(i<2){
-    assert.ok(html.includes('Верный ответ:'));assert.ok(!html.includes('gerror-analysis'));
-    assert.equal(r(`gAttempt(gUnit(),gUnit().exercises.find(g=>g.id===${JSON.stringify(g.id)})).status`),'active');
-    r('gMove(1);');
-   }
+   assert.ok(html.includes('Верный ответ:'));assert.ok(!html.includes('gerror-analysis'));
+   assert.ok(!html.includes('Осталось попыток:'));
+   if(i<2) r('gMove(1);');
   }
   r(`var g=gGroups(gUnit()).find(g=>g.id===G.steps[G.at].group),a=gAttempt(gUnit(),g),q=g.questions[a.lastError.qi];`);
-  assert.equal(r('a.status'),'failed');assert.equal(r('a.lastError.value'),'ошибка 2');
-  const html=r('gPlayerView()');assert.ok(html.includes('ошибка 2'));
-  for(let i=0;i<3;i++)assert.ok(html.includes('ошибка '+i));
-  assert.ok(!html.includes('Можно спокойно прочитать'));
-  assert.ok(html.includes(r('esc(q.explain)')));assert.ok(html.includes('data-greview-theory>Повторить правило'));
-  assert.ok(!html.includes('data-gnext'));assert.ok(!html.includes('data-gcheck'));
+  assert.notEqual(r('a.status'),'failed');assert.equal(r('a.lastError.value'),'ошибка 2');
+  const html=r('gPlayerView()');
+  assert.ok(html.includes(r('esc(q.explain)')));
+  assert.ok(html.includes('data-gnext'));
   for(const answer of r('(q.feedbackAnswers||q.answers).map(a=>esc(gOptionLabel(q,a)))'))assert.ok(html.includes(answer));
-  const at=r('G.at');r('gMove(1);gMove(-1);gCheck();');assert.equal(r('G.at'),at);
-  assert.equal(r('a.status'),'failed');
   r=context([u],storage);r(`gStart(COURSE.grammar[0].id,'all',true);`);
-  for(let i=0;i<3;i++)assert.ok(r('gPlayerView()').includes('ошибка '+i));
-  assert.equal(r(`gAttempt(gUnit(),gGroups(gUnit()).find(g=>g.id===G.steps[G.at].group)).status`),'failed');
-  r('gReviewTheory();');assert.ok(r('gPlayerView()').includes(u.sections[g.theorySections[0]].title));
-  for(let i=1;i<g.theorySections.length;i++)r('gReviewMove(1);');
-  r('gRepeatExercise();');assert.equal(r(`gAttempt(gUnit(),gGroups(gUnit()).find(g=>g.id===${JSON.stringify(g.id)})).errors`),0);
+  assert.ok(r('gPlayerView()').includes('Верный ответ:'));
+  assert.notEqual(r(`gAttempt(gUnit(),gGroups(gUnit()).find(g=>g.id===G.steps[G.at].group)).status`),'failed');
   checked++;
  }
  assert.equal(checked,allUnits.reduce((n,u)=>n+u.exercises.length,0));
@@ -112,7 +103,7 @@ test('15.3 compares boys with two speaking women and builds both natural age com
   assert.equal(r(`grammarResult(${JSON.stringify(q)},${JSON.stringify(a)}).status`),'wrong');
 });
 
-test('15.3 reveals correct answers immediately, retains history on reload and three lives',()=>{
+test('15.3 reveals correct answers immediately, retains history on reload and finishes without lives',()=>{
  const storage=new Map();let r=context([unit15],storage);unlockUntil(r,'exercise:15.3');
  r(`save();gStart(COURSE.grammar[0].id,'exercise:15.3');gMove(1);gResponse(G.steps[G.at]).value='wrong';gCheck();`);
  for(let error=1;error<=2;error++){
@@ -127,15 +118,17 @@ test('15.3 reveals correct answers immediately, retains history on reload and th
  }
  r(`gMove(1);gResponse(G.steps[G.at]).value='más jóvenes que nosotros';gCheck();`);
  assert.equal(r(`gAttempt(gUnit(),gUnit().exercises[2]).errors`),3);
- assert.ok(!r('G.recovery'));assert.ok(r('gPlayerView()').includes('Повторить правило'));
- r('gReviewTheory();');assert.ok(r('gPlayerView()').includes('Чем я, чем ты: que yo, que tú'));
- r('gRepeatExercise();');assert.equal(r(`gAttempt(gUnit(),gUnit().exercises[2]).errors`),0);
+ assert.ok(r('gPlayerView()').includes('data-gnext'));
+ r(`gMove(1);gResponse(G.steps[G.at]).value='más alto que tú';gCheck();gMove(1);`);
+ assert.equal(r('G.ended'),true);
+ assert.ok(r('gPlayerView()').includes('Разбор ошибок'));
+ assert.ok(r('gPlayerView()').includes('data-gretry-mistakes'));
  const other=context([unit15]);unlockUntil(other,'exercise:15.1');
  other(`gStart(COURSE.grammar[0].id,'exercise:15.1');gMove(1);gResponse(G.steps[G.at]).value='wrong';gCheck();`);
  assert.ok(other('gPlayerView()').includes('Верный ответ:'));
 });
 
-test('unit 36 completes every answer, resumes drafts and reviews its own theory after three errors',()=>{
+test('unit 36 completes every answer, resumes drafts and preserves best score on errors',()=>{
  const u=JSON.parse(fs.readFileSync('content/grammar/036_me_han_regalado.json','utf8'));
  const run=context([u]);run(`gStart(COURSE.grammar[0].id,'all');`);let turns=0;
  while(!run('G.ended')&&turns++<150)run(`var s=G.steps[G.at];if(s.type==='question'){var g=gGroups(gUnit()).find(g=>g.id===s.group);gResponse(s).value=g.questions[s.qi].answers[0];gCheck();}gMove(1);`);
@@ -155,10 +148,8 @@ test('unit 36 completes every answer, resumes drafts and reviews its own theory 
    if(i<3)r('gMove(1);');
   }
   assert.equal(r('JSON.stringify(P.grammar)'),r('best'));
-  r=context([u],storage);r(`gStart(COURSE.grammar[0].id,'all',true);`);assert.equal(r('gAttempt(gUnit(),gGroups(gUnit()).find(g=>g.id===G.steps[G.at].group)).status'),'failed');r('gReviewTheory();');
-  assert.ok(r('gPlayerView()').includes(u.sections[g.theorySections[0]].title));
-  for(let i=1;i<g.theorySections.length;i++)r('gMove(1);');r('gRepeatExercise();');
-  assert.equal(r(`gAttempt(gUnit(),gUnit().exercises.find(g=>g.id==='${g.id}')).errors`),0);
+  r=context([u],storage);r(`gStart(COURSE.grammar[0].id,'all',true);`);
+  assert.notEqual(r('gAttempt(gUnit(),gGroups(gUnit()).find(g=>g.id===G.steps[G.at].group)).status'),'failed');
  }
 });
 
@@ -176,7 +167,7 @@ test('unit 36 rejects recipient and order errors and preserves meaningful accent
  assert.equal(run(`grammarResult(${JSON.stringify(emphasis)},'mi\u0301 me').status`),'correct');
 });
 
-test('personal-pronoun units finish every question and preserve failed attempts at the related theory',()=>{
+test('personal-pronoun units finish every question and preserve attempts on reload',()=>{
  const files=fs.readdirSync('content/grammar').filter(f=>/^03[45]_.*\.json$/.test(f));
  for(const file of files){
   const u=JSON.parse(fs.readFileSync('content/grammar/'+file,'utf8'));const run=context([u]);
@@ -189,12 +180,10 @@ test('personal-pronoun units finish every question and preserve failed attempts 
    const storage=new Map();let r=context([u],storage);unlockUntil(r,'exercise:'+g.id);
    r(`save();gStart(COURSE.grammar[0].id,'exercise:${g.id}');gMove(1);gResponse(G.steps[G.at]).value='borrador';gSave();`);
    r=context([u],storage);r(`gStart(COURSE.grammar[0].id,'all',true);`);assert.equal(r('gResponse(G.steps[G.at]).value'),'borrador');
-   r(`var best=JSON.stringify(P.grammar);for(let i=0;i<3;i++){gResponse(G.steps[G.at]).value='incorrecto';gCheck();if(!G.recovery)gMove(1);}`);
+   r(`P.grammar[grammarKey(gUnit(),gUnit().exercises.find(g=>g.id==='${g.id}'))]={correct:2,total:${g.questions.length}};save();var best=JSON.stringify(P.grammar);for(let i=0;i<3;i++){gResponse(G.steps[G.at]).value='incorrecto';gCheck();if(i<2)gMove(1);}`);
    assert.equal(r('JSON.stringify(P.grammar)'),r('best'));
-   r=context([u],storage);r(`gStart(COURSE.grammar[0].id,'all',true);`);assert.equal(r('gAttempt(gUnit(),gGroups(gUnit()).find(g=>g.id===G.steps[G.at].group)).status'),'failed');r('gReviewTheory();');
-   assert.ok(r('gPlayerView()').includes(u.sections[g.theorySections[0]].title));
-   for(let i=1;i<g.theorySections.length;i++)r('gMove(1);');r('gRepeatExercise();');
-   assert.equal(r(`gAttempt(gUnit(),gUnit().exercises.find(g=>g.id==='${g.id}')).errors`),0);
+   r=context([u],storage);r(`gStart(COURSE.grammar[0].id,'all',true);`);
+   assert.notEqual(r('gAttempt(gUnit(),gGroups(gUnit()).find(g=>g.id===G.steps[G.at].group)).status'),'failed');
   }
  }
 });
@@ -222,7 +211,7 @@ test('unit 28 accepts normative relatives and rejects pronoun duplication and se
   assert.equal(run(`grammarResult(COURSE.grammar[0].exercises.flatMap(g=>g.questions).find(q=>q.sourceRef===${JSON.stringify(ref)}),${JSON.stringify(a)},{},true).status`),status,ref+'/'+a);
 });
 
-test('relative units complete all questions and restore failed attempts at the exact theory',()=>{
+test('relative units complete all questions and preserve attempts on reload',()=>{
  for(const filename of ['028_relativos_que.json','029_cuyo_donde_cuando.json']){
  const u=JSON.parse(fs.readFileSync('content/grammar/'+filename,'utf8'));const run=context([u]);
  run(`gStart(COURSE.grammar[0].id,'all');`);let turns=0;
@@ -232,12 +221,10 @@ test('relative units complete all questions and restore failed attempts at the e
   const storage=new Map();let r=context([u],storage);unlockUntil(r,'exercise:'+g.id);
   r(`save();gStart(COURSE.grammar[0].id,'exercise:${g.id}');gMove(1);gResponse(G.steps[G.at]).value='parcial';gSave();`);
   r=context([u],storage);r(`gStart(COURSE.grammar[0].id,'all',true);`);assert.equal(r('gResponse(G.steps[G.at]).value'),'parcial');
-  r(`var previous=JSON.stringify(P.grammar);for(let i=0;i<3;i++){gResponse(G.steps[G.at]).value='incorrecto';gCheck();if(!G.recovery)gMove(1);}`);
+  r(`P.grammar[grammarKey(gUnit(),gUnit().exercises.find(g=>g.id==='${g.id}'))]={correct:2,total:${g.questions.length}};save();var previous=JSON.stringify(P.grammar);for(let i=0;i<3;i++){gResponse(G.steps[G.at]).value='incorrecto';gCheck();if(i<2)gMove(1);}`);
   assert.equal(r('JSON.stringify(P.grammar)'),r('previous'));
-  r=context([u],storage);r(`gStart(COURSE.grammar[0].id,'all',true);`);assert.equal(r('gAttempt(gUnit(),gGroups(gUnit()).find(g=>g.id===G.steps[G.at].group)).status'),'failed');r('gReviewTheory();');
-  assert.ok(r('gPlayerView()').includes(u.sections[g.theorySections[0]].title));
-  for(let i=1;i<g.theorySections.length;i++)r('gMove(1);');r('gRepeatExercise();');
-  assert.equal(r(`gAttempt(gUnit(),gUnit().exercises.find(g=>g.id==='${g.id}')).errors`),0);
+  r=context([u],storage);r(`gStart(COURSE.grammar[0].id,'all',true);`);
+  assert.notEqual(r('gAttempt(gUnit(),gGroups(gUnit()).find(g=>g.id===G.steps[G.at].group)).status'),'failed');
  }
  }
 });
@@ -261,7 +248,7 @@ test('relative unit 29 accepts every listed alternative and next cards connect 2
  assert.equal(run('gNextUnit(COURSE.grammar[2])'),undefined);
 });
 
-test('new interrogative lessons complete all formats and preserve attempts, alternatives and exact review routes',()=>{
+test('new interrogative lessons complete all formats and preserve attempts and alternatives',()=>{
  const units=fs.readdirSync('content/grammar').filter(f=>/^03[0-3]_.*\.json$/.test(f)).sort().map(f=>JSON.parse(fs.readFileSync('content/grammar/'+f,'utf8')));
  assert.ok(units.length);
  for(const u of units){
@@ -274,12 +261,10 @@ test('new interrogative lessons complete all formats and preserve attempts, alte
    const storage=new Map();let r=context([u],storage);unlockUntil(r,'exercise:'+g.id);
    r(`save();gStart(COURSE.grammar[0].id,'exercise:${g.id}');gMove(1);gResponse(G.steps[G.at]).value='borrador';gSave();`);
    r=context([u],storage);r(`gStart(COURSE.grammar[0].id,'all',true);`);assert.equal(r('gResponse(G.steps[G.at]).value'),'borrador');
-   r(`var best=JSON.stringify(P.grammar);for(let i=0;i<3;i++){gResponse(G.steps[G.at]).value='incorrecto';gCheck();if(!G.recovery)gMove(1);}`);
+   r(`P.grammar[grammarKey(gUnit(),gUnit().exercises.find(g=>g.id==='${g.id}'))]={correct:2,total:${g.questions.length}};save();var best=JSON.stringify(P.grammar);for(let i=0;i<3;i++){gResponse(G.steps[G.at]).value='incorrecto';gCheck();if(i<2)gMove(1);}`);
    assert.equal(r('JSON.stringify(P.grammar)'),r('best'));
-   r=context([u],storage);r(`gStart(COURSE.grammar[0].id,'all',true);`);assert.equal(r('gAttempt(gUnit(),gGroups(gUnit()).find(g=>g.id===G.steps[G.at].group)).status'),'failed');r('gReviewTheory();');
-   assert.ok(r('gPlayerView()').includes(u.sections[g.theorySections[0]].title));
-   for(let i=1;i<g.theorySections.length;i++)r('gMove(1);');r('gRepeatExercise();');
-   assert.equal(r(`gAttempt(gUnit(),gUnit().exercises.find(g=>g.id==='${g.id}')).errors`),0);
+   r=context([u],storage);r(`gStart(COURSE.grammar[0].id,'all',true);`);
+   assert.notEqual(r('gAttempt(gUnit(),gGroups(gUnit()).find(g=>g.id===G.steps[G.at].group)).status'),'failed');
   }
  }
 });
@@ -884,7 +869,7 @@ test('all group-name answers use a single noun input and keep manual checking an
  assert.equal(run(`grammarCorrect(gUnit().exercises[2].questions[1],' ABUELOS ')`),true);
 });
 
-test('the group-name mini-check keeps errors and repeats them without losing lives',()=>{
+test('the group-name mini-check keeps errors and completes without losing lives',()=>{
  const storage=new Map();let run=context([unit3],storage);unlockUntil(run,'section:8');
  run(`gStart(COURSE.grammar[0].id,'section:8');gMove(1);
   gPick(0);gMove(1);gExit();`);
@@ -900,13 +885,10 @@ test('the group-name mini-check keeps errors and repeats them without losing liv
   run(`gPick(gUnit().sections[8].check.questions[G.steps[G.at].qi].options.indexOf(${JSON.stringify(wrong)}));gMove(1);`);
  }
  assert.ok(!run('G.recovery'));
- assert.equal(run('G.steps[G.at].type'),'question');
- assert.equal(run('gAttempt(gUnit(),gUnit().sections[8].check).status'),'failed');
+ assert.equal(run('G.ended'),true);
+ assert.equal(run('gAttempt(gUnit(),gUnit().sections[8].check).status'),'passed');
  assert.equal(run('gAttempt(gUnit(),gUnit().sections[8].check).errors'),3);
- assert.equal(run('!!P.grammar[grammarKey(gUnit(),gUnit().sections[8].check)]'),false);
- assert.ok(run('gPlayerView()').includes('data-greview-theory'));
- run('gReviewTheory();');
- assert.equal(run('gAttempt(gUnit(),gUnit().sections[8].check).status'),'review');
+ assert.ok(run('gPlayerView()').includes('data-gretry-mistakes'));
 });
 
 test('every mini-check in all 17 units renders choices and completes by clicking',()=>{
@@ -1021,7 +1003,9 @@ test('17.3 fills words in a fixed sentence, keeps partial choices on resume and 
  html=run('gPlayerView()');
  assert.ok(html.includes('data-gnext'));
  assert.ok(html.includes(' / la bebida')); // Every accepted alternative is disclosed after the incorrect submission.
- run(`gMove(1);for(let __grammarGuard=0;!G.steps[G.at].correction&&__grammarGuard++<300;){const s=G.steps[G.at];gResponse(s).value=gUnit().exercises[2].questions[s.qi].answers[0];gCheck();gMove(1);}gSelectGap(0,1);gSelectGap(1,0);gSelectGap(2,1);gSelectGap(3,0);gCheck();`);
+ run(`gMove(1);for(let __grammarGuard=0;!G.ended&&__grammarGuard++<300;){const s=G.steps[G.at];gResponse(s).value=gUnit().exercises[2].questions[s.qi].answers[0];gCheck();gMove(1);}`);
+ assert.equal(run('G.ended'),true);
+ run('gRetry();gSelectGap(0,1);gSelectGap(1,0);gSelectGap(2,1);gSelectGap(3,0);gCheck();');
  assert.equal(run('gResponse(G.steps[G.at]).good'),true);
  assert.equal(run('G.ended'),false);
  run('var checkedAt=G.at;gMove(1);');
@@ -1097,13 +1081,13 @@ test('format overrides work in textareas, and article-free answers stay article-
  assert.ok(gender('grammarForm(COURSE.grammar[0],COURSE.grammar[0].exercises[1])').includes('без артикля: la уже написано'));
 });
 
-test('all exercises reveal each wrong answer, stop at three errors and never award free credit',()=>{
+test('all exercises reveal each wrong answer, allow three or more errors, and show no hearts',()=>{
  const units=allUnits;
  let count=0;
  for(const u of units)for(const group of u.exercises){
   const run=context([u]);unlockUntil(run,'exercise:'+group.id);
   run(`gStart(COURSE.grammar[0].id,${JSON.stringify('exercise:'+group.id)});gMove(1);`);
-  assert.ok(run('gPlayerView()').includes('Осталось попыток: 3 из 3'));
+  assert.ok(!run('gPlayerView()').includes('Осталось попыток:'));
   for(let error=1;error<=3;error++){
    run(`var step=G.steps[G.at],q=gGroups(gUnit()).find(g=>g.id===step.group).questions[step.qi];
     if(q.options)gPick(q.options.findIndex(v=>!grammarCorrect(q,v)));
@@ -1113,17 +1097,14 @@ test('all exercises reveal each wrong answer, stop at three errors and never awa
    if(error<3)run('gMove(1)');
   }
   assert.ok(!run('G.recovery'));
-  assert.equal(run(`gAttempt(gUnit(),gUnit().exercises.find(g=>g.id===${JSON.stringify(group.id)})).status`),'failed');
-  assert.equal(run(`!!P.grammar[${JSON.stringify(u.id+'/'+group.id)}]`),false);
-  assert.ok(run('gPlayerView()').includes('data-greview-theory'));
-  assert.ok(!run('gPlayerView()').includes('data-gnext'));
-  const at=run('G.at');run('gMove(1)');assert.equal(run('G.at'),at);
+  assert.notEqual(run(`gAttempt(gUnit(),gUnit().exercises.find(g=>g.id===${JSON.stringify(group.id)})).status`),'failed');
+  assert.ok(run('gPlayerView()').includes('data-gnext'));
   count++;
  }
  assert.equal(count,units.reduce((n,u)=>n+u.exercises.length,0));
 });
 
-test('exit, route restart, whole-unit restart and reload preserve the failed or active attempt', () => {
+test('exit, route restart, whole-unit restart and reload preserve the active attempt', () => {
  const run=context([unit3]);unlockUntil(run,'exercise:3.2');
  run('gStart(COURSE.grammar[0].id,"exercise:3.2");gMove(1);gResponse(G.steps[G.at]).value="wrong";gCheck();gMove(1);gResponse(G.steps[G.at]).value="wrong";gCheck();');
  const id=run('gAttempt(gUnit(),gUnit().exercises[1]).id');
@@ -1133,79 +1114,54 @@ test('exit, route restart, whole-unit restart and reload preserve the failed or 
  assert.equal(run('gResponse(G.steps[G.at]).checked'),true);
  run('gMove(1);gMove(1);gResponse(G.steps[G.at]).value="wrong";gCheck();gExit();G=null;gStart(COURSE.grammar[0].id,"all",true);');
  assert.ok(!run('G.recovery'));
- assert.ok(run('gPlayerView()').includes('Повторить правило'));
- run('gExit();gStart(COURSE.grammar[0].id,"all");G.at=G.steps.findIndex(s=>s.group==="3.2");gPlayerView();');
- assert.ok(!run('G.recovery'));
  assert.equal(run('gAttempt(gUnit(),gUnit().exercises[1]).errors'),3);
- assert.equal(run('gAttempt(gUnit(),gUnit().exercises[1]).status'),'failed');
+ assert.notEqual(run('gAttempt(gUnit(),gUnit().exercises[1]).status'),'failed');
 });
 
-test('failed 3.2 reviews its own rule, preserves review position and resets only after reading it', () => {
+test('3.2 voluntary mistake practice lets students retry only missed questions', () => {
  const run=context([unit3]);unlockUntil(run,'exercise:3.2');
- run('gStart(COURSE.grammar[0].id,"exercise:3.2");gMove(1);for(let i=0;i<3;i++){gResponse(G.steps[G.at]).value="wrong";gCheck();if(i<2)gMove(1);}');
- const oldId=run('gAttempt(gUnit(),gUnit().exercises[1]).id');
- run('gReviewTheory();');
- assert.ok(run('gPlayerView()').includes(unit3.sections[7].title));
- assert.ok(run('gPlayerView()').includes('Попробовать ещё раз'));
- run('gExit();gStart(COURSE.grammar[0].id,"all",true);');
- assert.equal(run('gAttempt(gUnit(),gUnit().exercises[1]).status'),'review');
- run('gRepeatExercise();');
- assert.equal(run('G.steps[G.at].type'),'intro');
- assert.equal(run('G.recovery'),null);
- assert.equal(run('gAttempt(gUnit(),gUnit().exercises[1]).errors'),0);
- assert.notEqual(run('gAttempt(gUnit(),gUnit().exercises[1]).id'),oldId);
- assert.equal(run('Object.keys(G.responses["3.2"]).length'),0);
- run('gMove(1);for(let __grammarGuard=0;!G.ended&&__grammarGuard++<300;){const s=G.steps[G.at];gResponse(s).value=gUnit().exercises[1].questions[s.qi].answers[0];gCheck();gMove(1);}');
- assert.equal(run('P.grammar[gUnit().id+"/3.2"].correct'),10);
+ run('gStart(COURSE.grammar[0].id,"exercise:3.2");gMove(1);for(let i=0;i<10;i++){gResponse(G.steps[G.at]).value=i<3?"wrong":gUnit().exercises[1].questions[i].answers[0];gCheck();gMove(1);}');
+ assert.equal(run('G.ended'),true);
+ assert.equal(run('P.grammar[gUnit().id+"/3.2"].correct'),7);
+ run('gRetry();');
+ assert.equal(run('G.ended'),false);
+ assert.equal(run('G.steps.length'),3);
+ assert.equal(run('G.steps[G.at].correction'),true);
+ for(let i=0;i<3;i++){const s=run('G.steps[G.at]');run(`gResponse(G.steps[G.at]).value=${JSON.stringify(unit3.exercises[1].questions[s.qi].answers[0])};gCheck();gMove(1);`);}
+ assert.equal(run('G.ended'),true);
+ assert.ok(run('gPlayerView()').includes('Работа над ошибками завершена'));
+ assert.equal(run('P.grammar[gUnit().id+"/3.2"].correct'),7);
 });
 
-test('multi-part theory starts at the right block and cannot reset hearts before its last screen', () => {
- const run=context([unit17]);unlockUntil(run,'exercise:17.3');
- run('gStart(COURSE.grammar[0].id,"exercise:17.3");gMove(1);for(let i=0;i<3;i++){gResponse(G.steps[G.at]).value="wrong";gCheck();if(i<2)gMove(1);}gReviewTheory();');
- assert.ok(run('gPlayerView()').includes(unit17.sections[3].title));
- assert.ok(!run('gPlayerView()').includes('data-grepeat-exercise'));
- run('gRepeatExercise();');
- assert.equal(run('gAttempt(gUnit(),gUnit().exercises[2]).errors'),3);
- run('gReviewMove(1);gExit();gStart(COURSE.grammar[0].id,"all",true);');
- assert.ok(run('gPlayerView()').includes(unit17.sections[4].title));
- run('gRepeatExercise();');
- assert.equal(run('gAttempt(gUnit(),gUnit().exercises[2]).errors'),0);
-});
-
-test('third mistake on the last question fails, and previous successful results remain intact', () => {
+test('repeat run with errors preserves previous higher best score and XP', () => {
  const run=context([unit]);unlockUntil(run,'exercise:1.1');
  run('gStart(COURSE.grammar[0].id,"exercise:1.1");gMove(1);for(let __grammarGuard=0;!G.ended&&__grammarGuard++<300;){const s=G.steps[G.at];gResponse(s).value=gUnit().exercises[0].questions[s.qi].answers[0];gCheck();gMove(1);}');
  const xp=run('P.xp'),best=run('P.grammar[gUnit().id+"/1.1"].correct');
- run('gStart(COURSE.grammar[0].id,"exercise:1.1");gMove(1);for(let i=0;i<10;i++){const s=G.steps[G.at];gResponse(s).value=i>=7?"wrong":gUnit().exercises[0].questions[i].answers[0];gCheck();if(i<9)gMove(1);}');
- assert.ok(!run('G.recovery'));
- assert.equal(run('G.steps[G.at].type'),'question');
+ run('gStart(COURSE.grammar[0].id,"exercise:1.1");gMove(1);for(let i=0;i<10;i++){const s=G.steps[G.at];gResponse(s).value=i>=7?"wrong":gUnit().exercises[0].questions[i].answers[0];gCheck();gMove(1);}');
  assert.equal(run('P.xp'),xp);assert.equal(run('P.grammar[gUnit().id+"/1.1"].correct'),best);
- assert.equal(run('gAttempt(gUnit(),gUnit().exercises[0]).status'),'failed');
 });
 
-test('duplicate submission and back navigation never refund or double-charge hearts', () => {
+test('duplicate submission and back navigation never double-count errors', () => {
  const run=context([unit]);unlockUntil(run,'exercise:1.2');
  run('gStart(COURSE.grammar[0].id,"exercise:1.2");gMove(1);gResponse(G.steps[G.at]).value="wrong";gCheck();gCheck();gMove(-1);gMove(1);gCheck();');
  assert.equal(run('gAttempt(gUnit(),gUnit().exercises[1]).errors'),1);
  run('gMove(1);gResponse(G.steps[G.at]).value="jefa";gCheck();');
  assert.equal(run('gAttempt(gUnit(),gUnit().exercises[1]).errors'),1);
- assert.ok(run('gPlayerView()').includes('Осталось попыток: 2 из 3'));
+ assert.ok(!run('gPlayerView()').includes('Осталось попыток:'));
 });
 
-test('errors during correction consume a life but preserve a previous best score', () => {
+test('errors during voluntary retry preserve a previous best score without failing', () => {
  const run=context([unit]);unlockUntil(run,'exercise:1.1');
- run('gStart(COURSE.grammar[0].id,"exercise:1.1");gMove(1);for(let __grammarGuard=0;!G.ended&&__grammarGuard++<300;){const s=G.steps[G.at];gResponse(s).value=!s.correction && s.qi<2?"wrong":gUnit().exercises[0].questions[s.qi].answers[0];gCheck();gMove(1);}gRetry();gResponse(G.steps[G.at]).value="wrong";gCheck();');
+ run('gStart(COURSE.grammar[0].id,"exercise:1.1");gMove(1);for(let __grammarGuard=0;!G.ended&&__grammarGuard++<300;){const s=G.steps[G.at];gResponse(s).value=s.qi<2?"wrong":gUnit().exercises[0].questions[s.qi].answers[0];gCheck();gMove(1);}gRetry();gResponse(G.steps[G.at]).value="wrong";gCheck();');
  assert.ok(!run('G.recovery'));
  assert.equal(run('gAttempt(gUnit(),gUnit().exercises[0]).errors'),3);
- assert.equal(run('gAttempt(gUnit(),gUnit().exercises[0]).status'),'failed');
+ assert.notEqual(run('gAttempt(gUnit(),gUnit().exercises[0]).status'),'failed');
  assert.equal(run('P.grammar[gUnit().id+"/1.1"].correct'),8);
 });
 
 test('mini checks use their own theory, and partial legacy attempts retain existing errors', () => {
- const run=context([unit]);run('gStart(COURSE.grammar[0].id,"section:0");gMove(1);');
- run('for(let i=0;i<3;i++){gResponse(G.steps[G.at]).value="wrong";gCheck();if(i<2)gMove(1);}gReviewTheory();');
- assert.deepEqual(JSON.parse(run('JSON.stringify(gTheorySections(gUnit(),gUnit().sections[0].check))')),[0]);
- assert.equal(run('!!P.grammar[gUnit().id+"/check-a"]'),false);
+ const run=context([unit]);
+ assert.deepEqual(JSON.parse(run('JSON.stringify(gTheorySections(COURSE.grammar[0],COURSE.grammar[0].sections[0].check))')),[0]);
  const legacy=context([unit3]);unlockUntil(legacy,'exercise:3.1');
  legacy('gStart(COURSE.grammar[0].id,"exercise:3.1");G.at=3;G.responses["3.1"]={0:{value:"wrong",checked:true,good:false},1:{value:"wrong",checked:true,good:false}};store.set(G_SESSION_KEY,JSON.stringify(G));store.set(G_ATTEMPTS_KEY,"");G=null;gStart(COURSE.grammar[0].id,"all",true);');
  assert.equal(legacy('gAttempt(gUnit(),gUnit().exercises[0]).errors'),2);
@@ -1224,7 +1180,7 @@ test('a fresh JavaScript context and another tab cannot reset errors or overwrit
  assert.ok(!run('G.recovery'));
  reload('gMove(1);gPlayerView();');
  assert.ok(!reload('G.recovery'));
- assert.equal(reload('gAttempt(gUnit(),gUnit().exercises[1]).status'),'failed');
+ assert.notEqual(reload('gAttempt(gUnit(),gUnit().exercises[1]).status'),'failed');
 });
 
 test('actual bank and guided-gap submissions use the same error counter; incomplete answers cost nothing', () => {
@@ -1239,112 +1195,94 @@ test('actual bank and guided-gap submissions use the same error counter; incompl
  assert.equal(gaps('gAttempt(gUnit(),gUnit().exercises[2]).errors'),1);
 });
 
-test('the older form path also stops at three errors without granting progress', () => {
+test('the older form path completes with zero score when all answers are wrong', () => {
  const run=context([unit3]);unlockUntil(run,'exercise:3.1');
  run('gSubmitGrammarForm(COURSE.grammar[0],COURSE.grammar[0].exercises[0],COURSE.grammar[0].exercises[0].questions.map(()=>"wrong"));');
- assert.equal(run('gAttempt(gUnit(),gUnit().exercises[0]).status'),'failed');
- assert.equal(run('gAttempt(gUnit(),gUnit().exercises[0]).errors'),3);
- assert.equal(run('!!P.grammar[gUnit().id+"/3.1"]'),false);
+ assert.equal(run('gAttempt(gUnit(),gUnit().exercises[0]).status'),'passed');
+ assert.equal(run('gAttempt(gUnit(),gUnit().exercises[0]).errors'),unit3.exercises[0].questions.length);
+ assert.equal(run('P.grammar[gUnit().id+"/3.1"].correct'),0);
 });
 
-test('review and retry in a full-unit run return to the exercise and then its next theory block', () => {
- const run=context([unit3]);unlockUntil(run,'exercise:3.2');
- run('gStart(COURSE.grammar[0].id,"all");G.at=G.steps.findIndex(s=>s.type==="intro"&&s.group==="3.2");gMove(1);for(let i=0;i<3;i++){gResponse(G.steps[G.at]).value="wrong";gCheck();if(i<2)gMove(1);}gReviewTheory();gRepeatExercise();');
- assert.equal(run('G.route'),'all');
- assert.equal(run('G.steps[G.at].group'),'3.2');
- assert.equal(run('G.steps[G.at].type'),'intro');
- run('gMove(1);for(let i=0;i<10;i++){const s=G.steps[G.at];gResponse(s).value=gUnit().exercises[1].questions[s.qi].answers[0];gCheck();gMove(1);}');
- assert.equal(run('G.steps[G.at].type'),'theory');
- assert.equal(run('G.steps[G.at].section'),8);
- assert.equal(run('G.ended'),false);
-});
-
-
-test('fixed three lives across short and long groups and migration remains monotonic',()=>{
+test('no lives limit across short and long groups',()=>{
  for(const size of [3,15,16,20,21,25,26,40]){
   const u=structuredClone(unit3),g=u.exercises[0];g.questions=Array.from({length:size},()=>structuredClone(g.questions[0]));
   const run=context([u]);unlockUntil(run,'exercise:'+g.id);
   run(`gStart(COURSE.grammar[0].id,'exercise:3.1');gMove(1);`);
-  assert.equal(run('gErrorLimit(gUnit().exercises[0])'),3);
-  assert.ok(run('gPlayerView()').includes('Осталось попыток: 3 из 3'));
+  assert.equal(run('gHasLives(gUnit().exercises[0])'),false);
+  assert.ok(!run('gPlayerView()').includes('Осталось попыток:'));
   for(let i=0;i<3;i++){
    run('gResponse(G.steps[G.at]).value="wrong";gCheck();');
    if(i<2)run('gMove(1)');
   }
   assert.equal(run('gAttempt(gUnit(),gUnit().exercises[0]).errors'),3);
-  assert.equal(run('gAttempt(gUnit(),gUnit().exercises[0]).status'),'failed');
+  assert.notEqual(run('gAttempt(gUnit(),gUnit().exercises[0]).status'),'failed');
   assert.ok(!run('G.recovery'));
  }
 });
 
-test('an old failed long exercise does not gain extra lives after reload',()=>{
+test('a legacy failed long exercise migrates to active after reload without blocking',()=>{
  const storage=new Map();let run=context([unit3],storage);unlockUntil(run,'exercise:3.1');
  run(`gStart(COURSE.grammar[0].id,'exercise:3.1');gMove(1);
   for(let i=0;i<3;i++){gResponse(G.steps[G.at]).value='wrong';gCheck();if(i<2)gMove(1);}
-  var old=gAttempt(gUnit(),gUnit().exercises[0]);old.limit=8;old.status='failed';
+  var old=gAttempt(gUnit(),gUnit().exercises[0]);old.limit=3;old.status='failed';
   gStoreAttempt(gUnit(),gUnit().exercises[0],old);G.recovery='3.1';
   store.set(G_SESSION_KEY,JSON.stringify(G));G=null;`);
  run=context([unit3],storage);unlockUntil(run,'exercise:3.1');
  run(`gStart(COURSE.grammar[0].id,'all',true);`);
  assert.ok(!run('G.recovery'));
- assert.equal(run('gAttempt(gUnit(),gUnit().exercises[0]).limit'),3);
- assert.equal(run('gAttempt(gUnit(),gUnit().exercises[0]).errors'),3);
- assert.equal(run('gAttempt(gUnit(),gUnit().exercises[0]).status'),'failed');
+ assert.equal(run('gAttempt(gUnit(),gUnit().exercises[0]).status'),'active');
  assert.equal(run('G.steps[G.at].type'),'question');
- assert.ok(run('gPlayerView()').includes('Осталось попыток: 0 из 3'));
+ assert.ok(run('gPlayerView()').includes('data-gnext'));
 });
 
-test('171 grammar exercises require real corrections that spend remaining lives',()=>{
+test('all grammar exercises finish with errors, record first-try score, and support voluntary retry',()=>{
  const units=allUnits;
  let count=0;
  for(const u of units)for(const group of u.exercises){
-  if(group.limitedAttempt)continue; // New limited groups have dedicated cumulative-error regressions.
+  if(group.limitedAttempt)continue;
   const run=context([u]);unlockUntil(run,'exercise:'+group.id);
   run(`gStart(COURSE.grammar[0].id,${JSON.stringify('exercise:'+group.id)});gMove(1);`);
   for(let i=0;i<group.questions.length;i++){
    run(`gResponse(G.steps[G.at]).value=${JSON.stringify(i===0?'wrong':group.questions[i].answers[0])};gCheck();gMove(1);`);
   }
+  if(run('G.steps[G.at]?.type')==='summary')run('gMove(1);');
+  assert.equal(run('G.ended'),true);
+  assert.equal(run(`P.grammar[${JSON.stringify(u.id+'/'+group.id)}].correct`),group.questions.length-1);
+  assert.equal(run(`gAttempt(gUnit(),gUnit().exercises.find(g=>g.id===${JSON.stringify(group.id)})).errors`),1);
+  run('gRetry();');
   assert.equal(run('G.steps[G.at].correction'),true);
   assert.equal(run('G.steps[G.at].qi'),0);
-  assert.equal(run('gAttempt(gUnit(),gUnit().exercises.find(g=>g.id===G.steps[G.at].group)).errors'),1);
-  assert.ok(!run('gPlayerView()').includes('Верный ответ:'));
   run('gResponse(G.steps[G.at]).value="wrong";gCheck();');
   assert.equal(run('gAttempt(gUnit(),gUnit().exercises.find(g=>g.id===G.steps[G.at].group)).errors'),2);
   run('gMove(1)');
   run('gResponse(G.steps[G.at]).value=gGroups(gUnit()).find(g=>g.id===G.steps[G.at].group).questions[0].answers[0];gCheck();gMove(1);');
+  assert.equal(run('G.ended'),true);
   assert.equal(run(`P.grammar[${JSON.stringify(u.id+'/'+group.id)}].correct`),group.questions.length-1);
-  assert.equal(run(`gAttempt(gUnit(),gUnit().exercises.find(g=>g.id===${JSON.stringify(group.id)})).errors`),2);
   count++;
  }
  assert.equal(count,units.reduce((n,u)=>n+u.exercises.filter(g=>!g.limitedAttempt).length,0));
 });
 
-test('correction queue and drafts survive reload and keep the next section locked',()=>{
+test('voluntary retry drafts survive reload and preserve score and XP',()=>{
  const storage=new Map();let run=context([unit],storage);unlockUntil(run,'exercise:1.1');
  run(`save();gStart(COURSE.grammar[0].id,'exercise:1.1');gMove(1);
  for(let i=0;i<10;i++){gResponse(G.steps[G.at]).value=i<2?'wrong':gUnit().exercises[0].questions[i].answers[0];gCheck();gMove(1);}
- gResponse(G.steps[G.at]).value='draft';gExit();`);
+ gRetry();gResponse(G.steps[G.at]).value='draft';gExit();`);
  run=context([unit],storage);unlockUntil(run,'exercise:1.1');
  run(`gStart(COURSE.grammar[0].id,'all',true);`);
  assert.equal(run('G.steps[G.at].correction'),true);
  assert.equal(run('gResponse(G.steps[G.at]).value'),'draft');
- assert.equal(run(`gRouteOpen(gUnit(),'exercise:1.2')`),false);
  run(`gResponse(G.steps[G.at]).value=gUnit().exercises[0].questions[G.steps[G.at].qi].answers[0];gCheck();gMove(1);`);
- // Complete whichever of the two mistakes remains after the earlier click.
  for(let __grammarGuard=0;!run('G.ended')&&__grammarGuard++<300;)run(`gResponse(G.steps[G.at]).value=gUnit().exercises[0].questions[G.steps[G.at].qi].answers[0];gCheck();gMove(1);`);
  assert.equal(run(`gRouteOpen(gUnit(),'exercise:1.2')`),true);
  assert.equal(run('P.grammar[gUnit().id+"/1.1"].correct'),8);
  assert.equal(run('P.xp'),16);
 });
 
-test('a whole-unit run corrects mistakes before moving to the next exercise',()=>{
+test('a whole-unit run moves to the next exercise after finishing with an error',()=>{
  const run=context([unit]);unlockUntil(run,'exercise:1.1');
  run(`gStart(COURSE.grammar[0].id,'all');G.at=G.steps.findIndex(s=>s.type==='intro'&&s.group==='1.1');gMove(1);
  for(let i=0;i<10;i++){gResponse(G.steps[G.at]).value=i===9?'wrong':gUnit().exercises[0].questions[i].answers[0];gCheck();gMove(1);}`);
- assert.equal(run('G.steps[G.at].correction'),true);
- assert.equal(run('G.steps[G.at].group'),'1.1');
- assert.equal(run('G.steps[G.at].qi'),9);
- run(`gPick(gUnit().exercises[0].questions[9].options.findIndex(o=>grammarCorrect(gUnit().exercises[0].questions[9],o)));gMove(1);`);
  assert.equal(run('G.steps[G.at].type'),'intro');
  assert.equal(run('G.steps[G.at].group'),'1.2');
  assert.equal(run('P.grammar[gUnit().id+"/1.1"].correct'),9);
@@ -1388,30 +1326,30 @@ test('grammar viewport follows the visible keyboard area and the keyboard can be
  assert.equal(run('viewportPlayer.style.top'),'0px');
 });
 
-test('all grammar mini-checks disclose immediately, keep three lives and never auto-navigate',()=>{
+test('all grammar mini-checks disclose immediately, show no hearts, and never auto-navigate',()=>{
  const units=allUnits;
  let total=0;
  for(const u of units)for(const [i,section] of u.sections.entries()){
   if(!section.check || section.check.limitedAttempt)continue;
   const run=context([u]);unlockUntil(run,'section:'+i);
   run(`gStart(COURSE.grammar[0].id,'section:${i}');gMove(1);`);
-  assert.ok(run('gPlayerView()').includes('Осталось попыток: 3 из 3'));
-  for(let n=1;n<=3;n++){
+  assert.ok(!run('gPlayerView()').includes('Осталось попыток:'));
+  const qCount=Math.min(3,section.check.questions.length);
+  for(let n=1;n<=qCount;n++){
    run('gResponse(G.steps[G.at]).value="wrong";gCheck();');
    assert.equal(run(`gAttempt(gUnit(),gUnit().sections[${i}].check).errors`),n);
    assert.ok(run('gPlayerView()').includes('Верный ответ:'));
-   if(n<3)run('gMove(1)');
+   if(n<qCount)run('gMove(1)');
   }
-  assert.equal(run(`gAttempt(gUnit(),gUnit().sections[${i}].check).status`),'failed');
+  assert.notEqual(run(`gAttempt(gUnit(),gUnit().sections[${i}].check).status`),'failed');
   assert.ok(!run('G.recovery'));
-  assert.ok(!run(`P.grammar[grammarKey(gUnit(),gUnit().sections[${i}].check)]`));
-  assert.ok(run('gPlayerView()').includes('data-greview-theory'));
+  assert.ok(run('gPlayerView()').includes('data-gnext'));
   total++;
  }
  assert.ok(total>100);
 });
 
-test('a saved failed mini-check resumes at its last wrong question with no refunded hearts',()=>{
+test('a legacy saved failed mini-check migrates to passed on reload when all questions were checked',()=>{
  const storage=new Map();let run=context([unit3],storage);unlockUntil(run,'section:8');
  run(`gStart(COURSE.grammar[0].id,'section:8');gMove(1);
   for(let i=0;i<3;i++){gResponse(G.steps[G.at]).value='wrong';gCheck();if(i<2)gMove(1);}
@@ -1421,8 +1359,8 @@ test('a saved failed mini-check resumes at its last wrong question with no refun
  run(`gStart(COURSE.grammar[0].id,'all',true);`);
  assert.ok(!run('G.recovery'));
  assert.equal(run('G.steps[G.at].type'),'question');
- assert.equal(run('gAttempt(gUnit(),gUnit().sections[8].check).errors'),3);
- assert.ok(run('gPlayerView()').includes('Осталось попыток: 0 из 3'));
+ assert.equal(run('gAttempt(gUnit(),gUnit().sections[8].check).status'),'passed');
+ assert.ok(run('gPlayerView()').includes('data-gnext'));
 });
 
 test('every accepted alternative in mini-checks is offered and any one correct choice suffices',()=>{
@@ -1489,10 +1427,6 @@ test('all 17 final exercises open the recap automatically, including after corre
   run(`save();gStart(COURSE.grammar[0].id,${JSON.stringify(route)});gMove(1);`);
   for(let qi=0;qi<group.questions.length;qi++){
    run(`gResponse(G.steps[G.at]).value=${JSON.stringify(makeError&&qi===0?'wrong':group.questions[qi].answers[0])};gCheck();gMove(1);`);
-  }
-  if(makeError){
-   assert.equal(run('G.steps[G.at].correction'),true);
-   run(`gResponse(G.steps[G.at]).value=${JSON.stringify(group.questions[0].answers[0])};gCheck();gMove(1);`);
   }
   assert.equal(run('G.steps[G.at].type'),'summary',u.id);
   assert.equal(run('G.ended'),false);
@@ -1574,7 +1508,7 @@ test('accent assessment forgives only missing acute accents and keeps meaning, �
  assert.equal(unit3.sections[6].check.accentSensitive,true);
 });
 
-test('yellow answers survive reload, cost no lives and do not enter the correction queue',()=>{
+test('yellow answers survive reload, cost no errors and complete smoothly',()=>{
  const u=structuredClone(unit3),storage=new Map();
  u.exercises[0].questions=[{prompt:'1',answers:['casas'],explain:'casas'}, {prompt:'2',answers:['libros'],explain:'libros'}, {prompt:'Дядя и тётя',answers:['tíos'],explain:'Дядя и тётя — tíos.'}];
  let run=context([u],storage);unlockUntil(run,'exercise:3.1');
@@ -1587,16 +1521,17 @@ test('yellow answers survive reload, cost no lives and do not enter the correcti
  assert.equal(run('gAttempt(gUnit(),gUnit().exercises[0]).errors'),2);
  assert.ok(!run('G.recovery'));
  let html=run('gPlayerView()');assert.ok(html.includes('pfoot almost')&&html.includes('Почти правильно!')&&html.includes('gmissing-accent'));
- assert.ok(!html.includes('Осталась последняя попытка'));
+ assert.ok(!html.includes('Осталась последняя жизнь'));
  run('gExit();');run=context([u],storage);unlockUntil(run,'exercise:3.1');run(`gStart(COURSE.grammar[0].id,'all',true);gCheck();`);
  assert.equal(run('gResponse(G.steps[G.at]).status'),'almost');
  assert.equal(run('gResponse(G.steps[G.at]).value'),'tios');
  assert.equal(run('gUnit().exercises[0].questions[2].answers[0]'),'tíos');
  run(`gMove(1);`);
- assert.deepEqual(JSON.parse(run('JSON.stringify(G.steps.filter(s=>s.correction).map(s=>s.qi))')),[0,1]);
- run(`for(let __grammarGuard=0;!G.ended&&__grammarGuard++<300;){const s=G.steps[G.at];gResponse(s).value=gUnit().exercises[0].questions[s.qi].answers[0];gCheck();gMove(1);}`);
+ assert.equal(run('G.ended'),true);
  assert.equal(run('P.grammar[gUnit().id+"/3.1"].correct'),1);
  assert.equal(run('P.xp'),2);
+ run('gRetry();');
+ assert.deepEqual(JSON.parse(run('JSON.stringify(G.steps.filter(s=>s.correction).map(s=>s.qi))')),[0,1]);
 });
 
 test('yellow feedback also completes a correction without changing first-answer score',()=>{
@@ -1754,7 +1689,7 @@ test('choice feedback distinguishes green and yellow buttons and gives a reason-
  run('gMove(1);');assert.equal(run('G.steps.some(s=>s.correction)'),false);
 });
 
-test('rare variants retain the last life, survive reload, and never enter the error queue',()=>{
+test('rare variants cost no error, survive reload, and are excluded from voluntary retry',()=>{
  const u=JSON.parse(fs.readFileSync('content/grammar/004_articulo_indefinido.json','utf8'));
  const g=u.exercises.find(g=>g.id==='4.3');
  g.questions=[{prompt:'1',answers:['libros'],explain:'libros'},{prompt:'2',answers:['casas'],explain:'casas'},g.questions[2]];
@@ -1766,11 +1701,13 @@ test('rare variants retain the last life, survive reload, and never enter the er
  assert.equal(run('gAttempt(gUnit(),gUnit().exercises.find(g=>g.id==="4.3")).errors'),2);
  assert.ok(!run('G.recovery'));
  run('gMove(1);');
+ assert.equal(run('G.ended'),true);
+ run('gRetry();');
  assert.equal(run('G.steps.filter(s=>s.correction).length'),2);
  assert.ok(run('G.steps.filter(s=>s.correction).every(s=>s.qi!==2)'));
 });
 
-test('yellow correction is accepted without another retry or error and keeps the original score',()=>{
+test('yellow correction is accepted in voluntary retry and keeps the original score',()=>{
  const u=JSON.parse(fs.readFileSync('content/grammar/004_articulo_indefinido.json','utf8'));
  const g=u.exercises.find(g=>g.id==='4.3');g.questions=[g.questions[2]];
  const run=context([u]);unlockUntil(run,'exercise:4.3');
@@ -1780,7 +1717,9 @@ test('yellow correction is accepted without another retry or error and keeps the
  assert.ok((wrong.match(/class="opt right"/g)||[]).length>=1);
  assert.ok((wrong.match(/class="opt (right|almost)"/g)||[]).length>=1);
  assert.ok(wrong.includes('Верный ответ:'));
- run('gMove(1);gPick(1);');
+ run('gMove(1);');
+ assert.equal(run('G.ended'),true);
+ run('gRetry();gPick(1);');
  assert.equal(run('gResponse(G.steps[G.at]).status'),'almost');
  assert.equal(run('gAttempt(gUnit(),gUnit().exercises.find(g=>g.id==="4.3")).status'),'passed');
  assert.equal(run('gAttempt(gUnit(),gUnit().exercises.find(g=>g.id==="4.3")).errors'),1);
@@ -1821,12 +1760,12 @@ test('multi-answer audit keeps regional, contextual and equally valid choices gr
  assert.equal(questions,expectedQuestions);assert.equal(alternatives,expectedAlternatives);assert.equal(warnings,expectedWarnings);
 });
 
-test('yellow mini-check choices preserve all three lives and complete normally',()=>{
+test('yellow mini-check choices cost no errors and complete normally',()=>{
  const u=JSON.parse(fs.readFileSync('content/grammar/004_articulo_indefinido.json','utf8'));
  u.sections[0].check.questions=[u.exercises.find(g=>g.id==='4.3').questions[2]];
  const run=context([u]);run(`gStart(COURSE.grammar[0].id,'section:0');gMove(1);gPick(1);`);
  const html=run('gPlayerView()');assert.ok(html.includes('pfoot almost'));
- assert.ok(html.includes('Осталось попыток: 3 из 3'));
+ assert.ok(!html.includes('Осталось попыток:'));
  assert.equal(run('gAttempt(gUnit(),gUnit().sections[0].check).errors'),0);
  assert.equal(run('P.grammar[grammarKey(gUnit(),gUnit().sections[0].check)].correct'),1);
  run('gMove(1);');assert.equal(run('G.ended'),true);
@@ -1997,7 +1936,7 @@ test('an updated exercise discards obsolete correction steps while the same revi
  const legacy=structuredClone(updated);delete legacy.exercises[0].revision;
  const storage=new Map();let run=context([legacy],storage);unlockUntil(run,'exercise:9.1');
  run(`render=()=>{};save();gStart(COURSE.grammar[0].id,'exercise:9.1');gMove(1);
-   for(let __grammarGuard=0;!G.steps[G.at].correction&&__grammarGuard++<300;){const s=G.steps[G.at],q=gUnit().exercises[0].questions[s.qi];gResponse(s).value=s.qi===0?'wrong':q.answers[0];gCheck();gMove(1);}gExit();`);
+   for(let __grammarGuard=0;!G.ended&&__grammarGuard++<300;){const s=G.steps[G.at],q=gUnit().exercises[0].questions[s.qi];gResponse(s).value=s.qi===0?'wrong':q.answers[0];gCheck();gMove(1);}gRetry();gExit();`);
  run=context([updated],storage);run(`render=()=>{};gStart(COURSE.grammar[0].id,'all',true);`);
  assert.equal(run('G.steps[G.at].type'),'intro');
  assert.equal(run('G.steps.some(s=>s.correction)'),false);
@@ -2006,9 +1945,9 @@ test('an updated exercise discards obsolete correction steps while the same revi
  run=context([updated],storage);run(`render=()=>{};gStart(COURSE.grammar[0].id,'all',true);`);
  assert.equal(run('gAttempt(gUnit(),gUnit().exercises[0]).errors'),2);
  run(`gResponse(G.steps[G.at]).value='wrong';gCheck();`);
- assert.equal(run('gAttempt(gUnit(),gUnit().exercises[0]).status'),'failed');
+ assert.notEqual(run('gAttempt(gUnit(),gUnit().exercises[0]).status'),'failed');
  assert.ok(!run('G.recovery'));
- assert.ok(run('gPlayerView()').includes('data-greview-theory'))
+ assert.ok(run('gPlayerView()').includes('data-gnext'));
 });
 
 test('all nine revised profession questions pass with their contextual answers and cannot be passed by omission',()=>{
@@ -2018,9 +1957,10 @@ test('all nine revised profession questions pass with their contextual answers a
  assert.equal(run('P.grammar[grammarKey(gUnit(),gUnit().exercises[0])].correct'),9);
  assert.equal(run('P.xp'),18);
  run=context([u]);unlockUntil(run,'exercise:5.1');
- run(`gStart(COURSE.grammar[0].id,'exercise:5.1');gMove(1);for(let __grammarGuard=0;!G.ended&&!G.recovery&&__grammarGuard++<300;){gResponse(G.steps[G.at]).value='Без артикля';gCheck();if(!G.recovery)gMove(1);}`);
- assert.equal(run('gAttempt(gUnit(),gUnit().exercises[0]).status'),'failed');
- assert.equal(run('P.xp'),0);
+ run(`gStart(COURSE.grammar[0].id,'exercise:5.1');gMove(1);for(let __grammarGuard=0;!G.ended&&__grammarGuard++<300;){gResponse(G.steps[G.at]).value='Без артикля';gCheck();gMove(1);}`);
+ assert.equal(run('G.ended'),true);
+ assert.equal(run('P.grammar[grammarKey(gUnit(),gUnit().exercises[0])].correct'),5);
+ assert.equal(run('gAttempt(gUnit(),gUnit().exercises[0]).errors'),4);
 });
 
 test('migrating several revised exercises returns the current exercise to its beginning only once',()=>{
@@ -2156,13 +2096,13 @@ test('ordered pedagogical choices can explicitly opt out with no content reorder
  assert.equal(run('Object.values(gPlanChoiceOrders(fixed)).every(o=>o.join()===\'a,b,c\')'),true);
 });
 
-test('failed exercise recovery creates new orders while preserving the same order throughout the failed attempt',()=>{
+test('restarting an exercise creates new choice orders while preserving the same order within an active attempt',()=>{
  const storage=new Map(),run=context([unit],storage);unlockUntil(run,'exercise:1.1');
  run(`gStart(COURSE.grammar[0].id,'exercise:1.1');gMove(1);var firstId=gAttempt(gUnit(),gUnit().exercises[0]).id,firstOrders=JSON.stringify(gAttempt(gUnit(),gUnit().exercises[0]).optionOrders);
- for(let i=0;i<3;i++){gResponse(G.steps[G.at]).value='wrong';gCheck();if(!G.recovery)gMove(1);}`);
- assert.equal(run('gAttempt(gUnit(),gUnit().exercises[0]).status'),'failed');
+ for(let i=0;i<3;i++){gResponse(G.steps[G.at]).value='wrong';gCheck();gMove(1);}`);
+ assert.notEqual(run('gAttempt(gUnit(),gUnit().exercises[0]).status'),'failed');
  assert.equal(run('JSON.stringify(gAttempt(gUnit(),gUnit().exercises[0]).optionOrders)'),run('firstOrders'));
- run(`gReviewTheory();while(gAttempt(gUnit(),gUnit().exercises[0]).reviewAt<gTheorySections(gUnit(),gUnit().exercises[0]).length-1)gReviewMove(1);gRepeatExercise();`);
+ run(`for(let __grammarGuard=0;!G.ended&&__grammarGuard++<300;){gResponse(G.steps[G.at]).value='wrong';gCheck();gMove(1);}gStart(gUnit().id,'exercise:1.1');gMove(1);`);
  assert.notEqual(run('gAttempt(gUnit(),gUnit().exercises[0]).id'),run('firstId'));
  assert.equal(run('gAttempt(gUnit(),gUnit().exercises[0]).errors'),0);
  assert.equal(run('gChoiceOrderIssues(gUnit().exercises[0],gAttempt(gUnit(),gUnit().exercises[0]).optionOrders).length'),0);
@@ -2228,16 +2168,16 @@ test('changing article choices to typing preserves saved answers, drafts, lives 
  assert.equal(run('gAttempt(gUnit(),gUnit().exercises[1]).errors'),1);
 });
 
-test('family article recall stops on the third mistake and offers voluntary theory',()=>{
+test('family article recall continues past the third mistake without failing',()=>{
  const u=JSON.parse(fs.readFileSync('content/grammar/006_articulo_definido.json','utf8'));
  const run=context([u]);unlockUntil(run,'exercise:6.2');
  run(`gStart(COURSE.grammar[0].id,'exercise:6.2');gMove(1);for(let i=0;i<3;i++){gResponse(G.steps[G.at]).value='unos';gCheck();if(i<2)gMove(1);}`);
  assert.ok(!run('G.recovery'));
  assert.equal(run('G.steps[G.at].type'),'question');
  assert.equal(run('gAttempt(gUnit(),gUnit().exercises[1]).errors'),3);
- assert.equal(run('gAttempt(gUnit(),gUnit().exercises[1]).status'),'failed');
+ assert.notEqual(run('gAttempt(gUnit(),gUnit().exercises[1]).status'),'failed');
  assert.equal(run('P.xp'),0);
- assert.ok(run('gPlayerView()').includes('data-greview-theory'));
+ assert.ok(run('gPlayerView()').includes('data-gnext'));
 });
 
 test('six-choice short exercises balance positions instead of leaving seven questions unbalanced',()=>{
@@ -2359,15 +2299,17 @@ test('multiword dialogue gaps restore one complete possessive phrase per field',
  assert.ok(!html.includes('value="tuyo"'));
 });
 
-test('new possessive units fail at three errors, preserve failure on reload, and review their own theory',()=>{
+test('new possessive units retain errors on reload without failing',()=>{
  for(const name of ['018_posesivos_cortos.json','019_posesivos_largos.json']){
   const u=JSON.parse(fs.readFileSync('content/grammar/'+name,'utf8'));
   for(const g of u.exercises){
    const storage=new Map();let run=context([u],storage);unlockUntil(run,'exercise:'+g.id);
-   run(`save();gStart(COURSE.grammar[0].id,'exercise:${g.id}');gMove(1);for(let i=0;i<3;i++){gResponse(G.steps[G.at]).value='incorrecto';gCheck();if(!G.recovery)gMove(1);}gSave();`);
+   run(`save();gStart(COURSE.grammar[0].id,'exercise:${g.id}');gMove(1);for(let i=0;i<3;i++){gResponse(G.steps[G.at]).value='incorrecto';gCheck();if(i<2)gMove(1);}gSave();`);
    assert.equal(run('gAttempt(gUnit(),gGroups(gUnit()).find(group=>group.id===G.steps[G.at].group)).errors'),3);
-   run=context([u],storage);run(`gStart(COURSE.grammar[0].id,'all',true);gReviewTheory();`);
-   assert.ok(run('gPlayerView()').includes(u.sections[g.theorySections[0]].title));
+   run=context([u],storage);run(`gStart(COURSE.grammar[0].id,'all',true);`);
+   assert.equal(run('gAttempt(gUnit(),gGroups(gUnit()).find(group=>group.id===G.steps[G.at].group)).errors'),3);
+   assert.notEqual(run('gAttempt(gUnit(),gGroups(gUnit()).find(group=>group.id===G.steps[G.at].group)).status'),'failed');
+   assert.ok(!run('G.recovery'));
    assert.equal(run('P.xp'),0);
   }
  }
@@ -2386,15 +2328,16 @@ test('unit 20 accepts omitted acute accent with a warning but rejects wrong inde
  assert.equal(run(`grammarResult(gUnit().exercises[0].questions[0],'  TODAS   LAS CAJAS  ').good`),true);
 });
 
-test('unit 20 stops every exercise at three errors and returns to its own theory after reload',()=>{
+test('unit 20 retains three errors across reload without failing',()=>{
  const u=JSON.parse(fs.readFileSync('content/grammar/020_indefinidos.json','utf8'));
  for(const g of u.exercises){
   const storage=new Map();let run=context([u],storage);unlockUntil(run,'exercise:'+g.id);
-  run(`save();gStart(COURSE.grammar[0].id,'exercise:${g.id}');gMove(1);for(let i=0;i<3;i++){gResponse(G.steps[G.at]).value='incorrecto';gCheck();if(!G.recovery)gMove(1);}`);
-  assert.equal(run(`gAttempt(gUnit(),gUnit().exercises.find(g=>g.id==='${g.id}')).status`),'failed');
+  run(`save();gStart(COURSE.grammar[0].id,'exercise:${g.id}');gMove(1);for(let i=0;i<3;i++){gResponse(G.steps[G.at]).value='incorrecto';gCheck();if(i<2)gMove(1);}`);
+  assert.notEqual(run(`gAttempt(gUnit(),gUnit().exercises.find(g=>g.id==='${g.id}')).status`),'failed');
   assert.equal(run(`gAttempt(gUnit(),gUnit().exercises.find(g=>g.id==='${g.id}')).errors`),3);
-  run=context([u],storage);run(`gStart(COURSE.grammar[0].id,'all',true);gReviewTheory();`);
-  assert.ok(run('gPlayerView()').includes(u.sections[g.theorySections[0]].title));
+  run=context([u],storage);run(`gStart(COURSE.grammar[0].id,'all',true);`);
+  assert.equal(run(`gAttempt(gUnit(),gUnit().exercises.find(g=>g.id==='${g.id}')).errors`),3);
+  assert.ok(!run('G.recovery'));
   assert.equal(run('P.xp'),0);
  }
 });
@@ -2429,21 +2372,19 @@ test('unit 21 accepts regional and context-equivalent answers but rejects target
  assert.ok(run('gPlayerView()').includes('обычно перед существительным говорят cualquier'));
 });
 
-test('unit 21 preserves partial input and a failed attempt; retry resets only the current exercise',()=>{
+test('unit 21 preserves partial input and errors; retry resets only the current exercise',()=>{
  const u=JSON.parse(fs.readFileSync('content/grammar/021_uno_otro_cualquiera.json','utf8'));
  for(const g of u.exercises){
   const storage=new Map();let run=context([u],storage);unlockUntil(run,'exercise:'+g.id);
   run(`save();gStart(COURSE.grammar[0].id,'exercise:${g.id}');gMove(1);gResponse(G.steps[G.at]).value='parcial';gSave();`);
   run=context([u],storage);run(`gStart(COURSE.grammar[0].id,'all',true);`);
   assert.equal(run('gResponse(G.steps[G.at]).value'),'parcial');
-  run(`var best=JSON.stringify(P.grammar);for(let i=0;i<3;i++){gResponse(G.steps[G.at]).value='incorrecto';gCheck();if(!G.recovery)gMove(1);}`);
+  run(`P.grammar[grammarKey(gUnit(),gUnit().exercises.find(g=>g.id==='${g.id}'))]={correct:2,total:${g.questions.length}};save();var best=JSON.stringify(P.grammar);for(let i=0;i<3;i++){gResponse(G.steps[G.at]).value='incorrecto';gCheck();if(i<2)gMove(1);}`);
   assert.equal(run(`gAttempt(gUnit(),gUnit().exercises.find(g=>g.id==='${g.id}')).errors`),3);
   assert.equal(run('JSON.stringify(P.grammar)'),run('best'));
   run=context([u],storage);run(`gStart(COURSE.grammar[0].id,'all',true);`);
   assert.ok(!run('G.recovery'));
   assert.equal(run('G.steps[G.at].type'),'question');
-  run('gReviewTheory();');
-  assert.ok(run('gPlayerView()').includes(u.sections[g.theorySections[0]].title));
   run('gRepeatExercise();');
   assert.equal(run(`gAttempt(gUnit(),gUnit().exercises.find(g=>g.id==='${g.id}')).errors`),0);
   assert.equal(run('G.steps[G.at].type'),'intro');
@@ -2468,7 +2409,7 @@ test('unit 22 distinguishes agreement, sufficiency and context-equivalent short 
  }
 });
 
-test('quantity lessons complete every format and retain three-error recovery across reload',()=>{
+test('quantity lessons complete every format and retain errors across reload',()=>{
  const units=fs.readdirSync('content/grammar').filter(f=>/^02[2-4]_.*\.json$/.test(f)).sort().map(f=>JSON.parse(fs.readFileSync('content/grammar/'+f,'utf8')));
  for(const u of units){
   const run=context([u]);run(`gStart(COURSE.grammar[0].id,'all');`);let turns=0;
@@ -2479,13 +2420,13 @@ test('quantity lessons complete every format and retain three-error recovery acr
    retry(`save();gStart(COURSE.grammar[0].id,'exercise:${g.id}');gMove(1);gResponse(G.steps[G.at]).value='parcial';gSave();`);
    retry=context([u],storage);retry(`gStart(COURSE.grammar[0].id,'all',true);`);
    assert.equal(retry('gResponse(G.steps[G.at]).value'),'parcial');
-   retry(`var savedBest=JSON.stringify(P.grammar);for(let i=0;i<3;i++){gResponse(G.steps[G.at]).value='incorrecto';gCheck();if(!G.recovery)gMove(1);}`);
+   retry(`P.grammar[grammarKey(gUnit(),gUnit().exercises.find(g=>g.id==='${g.id}'))]={correct:2,total:${g.questions.length}};save();var savedBest=JSON.stringify(P.grammar);for(let i=0;i<3;i++){gResponse(G.steps[G.at]).value='incorrecto';gCheck();if(i<2)gMove(1);}`);
    assert.equal(retry(`gAttempt(gUnit(),gUnit().exercises.find(g=>g.id==='${g.id}')).errors`),3);
    assert.equal(retry('JSON.stringify(P.grammar)'),retry('savedBest'));
    retry=context([u],storage);retry(`gStart(COURSE.grammar[0].id,'all',true);`);
-   assert.ok(!retry('G.recovery'));retry('gReviewTheory();');
-   assert.ok(retry('gPlayerView()').includes(u.sections[g.theorySections[0]].title));
-   for(let i=1;i<g.theorySections.length;i++)retry('gMove(1);');retry('gRepeatExercise();');
+   assert.ok(!retry('G.recovery'));
+   assert.equal(retry(`gAttempt(gUnit(),gUnit().exercises.find(g=>g.id==='${g.id}')).errors`),3);
+   retry('gRepeatExercise();');
    assert.equal(retry(`gAttempt(gUnit(),gUnit().exercises.find(g=>g.id==='${g.id}')).errors`),0);
   }
  }
@@ -2568,7 +2509,7 @@ test('ordinal unit 27 separates apocope, gender, quantity and alternative high-n
  }
 });
 
-test('numeral lessons fully complete all formats and retain failures across reload and retry',()=>{
+test('numeral lessons fully complete all formats and retain errors across reload and retry',()=>{
  const units=fs.readdirSync('content/grammar').filter(f=>/^02[5-7]_.*\.json$/.test(f)).sort().map(f=>JSON.parse(fs.readFileSync('content/grammar/'+f,'utf8')));
  for(const u of units){
   const run=context([u]);run(`gStart(COURSE.grammar[0].id,'all');`);let turns=0;
@@ -2577,16 +2518,17 @@ test('numeral lessons fully complete all formats and retain failures across relo
   if(u.number===26)assert.ok(run('gPlayerView()').includes('5 упражнений завершено'));
   for(const g of u.exercises){
    const storage=new Map();let retry=context([u],storage);unlockUntil(retry,'exercise:'+g.id);
-   retry(`save();gStart(COURSE.grammar[0].id,'exercise:${g.id}');gMove(1);for(let i=0;i<3;i++){gResponse(G.steps[G.at]).value='incorrecto';gCheck();if(!G.recovery)gMove(1);}`);
-   assert.equal(retry(`gAttempt(gUnit(),gUnit().exercises.find(g=>g.id==='${g.id}')).status`),'failed');
-   retry=context([u],storage);retry(`gStart(COURSE.grammar[0].id,'all',true);gReviewTheory();`);
-   assert.ok(retry('gPlayerView()').includes(u.sections[g.theorySections[0]].title));
-   for(let i=1;i<g.theorySections.length;i++)retry('gMove(1);');retry('gRepeatExercise();');
+   retry(`save();gStart(COURSE.grammar[0].id,'exercise:${g.id}');gMove(1);for(let i=0;i<3;i++){gResponse(G.steps[G.at]).value='incorrecto';gCheck();if(i<2)gMove(1);}`);
+   assert.notEqual(retry(`gAttempt(gUnit(),gUnit().exercises.find(g=>g.id==='${g.id}')).status`),'failed');
+   assert.equal(retry(`gAttempt(gUnit(),gUnit().exercises.find(g=>g.id==='${g.id}')).errors`),3);
+   retry=context([u],storage);retry(`gStart(COURSE.grammar[0].id,'all',true);`);
+   assert.equal(retry(`gAttempt(gUnit(),gUnit().exercises.find(g=>g.id==='${g.id}')).errors`),3);
+   retry('gRepeatExercise();');
    assert.equal(retry(`gAttempt(gUnit(),gUnit().exercises.find(g=>g.id==='${g.id}')).errors`),0);
   }
  }
 });
-test('new pronoun lessons complete every answer and preserve failed attempts across reload',()=>{
+test('new pronoun lessons complete every answer and preserve errors across reload',()=>{
  const files=fs.readdirSync('content/grammar').filter(f=>/^(03[789]|04[0-7])_.*\.json$/.test(f)).sort();
  for(const file of files){
   const u=JSON.parse(fs.readFileSync('content/grammar/'+file,'utf8'));const run=context([u]);
@@ -2606,9 +2548,9 @@ test('new pronoun lessons complete every answer and preserve failed attempts acr
    r(`P.grammar[grammarKey(gUnit(),gUnit().exercises.find(g=>g.id==='${g.id}'))]={correct:2,total:${g.questions.length}};save();var best=JSON.stringify(P.grammar);`);
    for(let i=1;i<=3;i++){r(`gResponse(G.steps[G.at]).value='incorrecto';gCheck();`);assert.equal(r(`gAttempt(gUnit(),gUnit().exercises.find(g=>g.id==='${g.id}')).errors`),i);if(i<3)r('gMove(1);');}
    assert.equal(r('JSON.stringify(P.grammar)'),r('best'));
-   r=context([u],storage);r(`gStart(COURSE.grammar[0].id,'all',true);`);assert.ok(!r('G.recovery'));r('gReviewTheory();');
-   assert.ok(r('gPlayerView()').includes(u.sections[g.theorySections[0]].title));
-   for(let i=1;i<g.theorySections.length;i++)r('gMove(1);');r('gRepeatExercise();');
+   r=context([u],storage);r(`gStart(COURSE.grammar[0].id,'all',true);`);assert.ok(!r('G.recovery'));
+   assert.equal(r(`gAttempt(gUnit(),gUnit().exercises.find(g=>g.id==='${g.id}')).errors`),3);
+   r('gRepeatExercise();');
    assert.equal(r(`gAttempt(gUnit(),gUnit().exercises.find(g=>g.id==='${g.id}')).errors`),0);
   }
  }
@@ -2640,7 +2582,7 @@ test('unit 39 distinguishes joining, two legal positions, accent omissions and t
 test('unit 39 shows meaningful answer alternatives once and retains old feedback when unspecified',()=>{
  const u=JSON.parse(fs.readFileSync('content/grammar/039_amame_damelo.json','utf8'));const run=context([u]);
  unlockUntil(run,'exercise:39.4');run(`gStart(COURSE.grammar[0].id,'exercise:39.4');gMove(1);gResponse(G.steps[G.at]).value='wrong';gCheck();`);
- const html=run('gPlayerView()');assert.ok(html.includes('Верный ответ:'));assert.ok(html.includes('Осталось попыток: 2 из 3'));
+ const html=run('gPlayerView()');assert.ok(html.includes('Верный ответ:'));assert.ok(!html.includes('Осталось попыток:'));assert.ok(html.includes('data-gnext'));
 });
 
 test('unit 40 checks reflexive roles, reciprocal person, omission and semantic accents',()=>{
@@ -2703,27 +2645,31 @@ test('unit 47 tracks known referents, possession, mass nouns and number',()=>{
 
 
 
-test('new hay mini-checks have three cumulative errors and precise recovery without changing earlier mini-checks',()=>{
+test('new hay mini-checks count errors without lives limit and support repeat',()=>{
  for(const n of [46,47]){
   const file=fs.readdirSync('content/grammar').find(f=>f.startsWith('0'+n+'_'));const u=JSON.parse(fs.readFileSync('content/grammar/'+file,'utf8'));
   for(let si=0;si<u.sections.length;si++){
    const g=u.sections[si].check,storage=new Map();let r=context([u],storage);unlockUntil(r,'section:'+si);r(`save();gStart(COURSE.grammar[0].id,'section:${si}');gMove(1);`);
-   for(let i=1;i<=3;i++){r(`gResponse(G.steps[G.at]).value='incorrecto';gCheck();`);assert.equal(r(`gAttempt(gUnit(),gGroups(gUnit()).find(g=>g.id==='${g.id}')).errors`),i);if(i<3)r('gMove(1);');}
-   assert.ok(!r('G.recovery'));r=context([u],storage);r(`gStart(COURSE.grammar[0].id,'all',true);gReviewTheory();`);
-   assert.ok(r('gPlayerView()').includes(u.sections[si].title));r('gRepeatExercise();');
+   const qCount=Math.min(3,g.questions.length);
+   for(let i=1;i<=qCount;i++){r(`gResponse(G.steps[G.at]).value='incorrecto';gCheck();`);assert.equal(r(`gAttempt(gUnit(),gGroups(gUnit()).find(g=>g.id==='${g.id}')).errors`),i);if(i<qCount)r('gMove(1);');}
+   assert.ok(!r('G.recovery'));r=context([u],storage);r(`gStart(COURSE.grammar[0].id,'all',true);`);
+   assert.equal(r(`gAttempt(gUnit(),gGroups(gUnit()).find(g=>g.id==='${g.id}')).errors`),qCount);
+   r('gRepeatExercise();');
    assert.equal(r(`gAttempt(gUnit(),gGroups(gUnit()).find(g=>g.id==='${g.id}')).errors`),0);
   }
  }
- const r=context([unit]);assert.equal(r("gErrorLimit(COURSE.grammar[0].sections[0].check)"),3);
+ const r=context([unit]);assert.equal(r("gErrorLimit(COURSE.grammar[0].sections[0].check)"),0);
 });
 
 
-test('new hay exercises count correction errors toward the same three-error attempt',()=>{
+test('new hay exercises count voluntary retry correction errors toward the same attempt',()=>{
  for(const n of [46,47]){
   const file=fs.readdirSync('content/grammar').find(f=>f.startsWith('0'+n+'_'));const u=JSON.parse(fs.readFileSync('content/grammar/'+file,'utf8'));
   for(const g of u.exercises){
    const r=context([u]);unlockUntil(r,'exercise:'+g.id);r(`gStart(COURSE.grammar[0].id,'exercise:${g.id}');gMove(1);`);
    for(let i=0;i<g.questions.length;i++)r(`gResponse(G.steps[G.at]).value=${JSON.stringify(i<2?'incorrecto':g.questions[i].answers[0])};gCheck();gMove(1);`);
+   if(r('G.steps[G.at]?.type')==='summary')r('gMove(1);');
+   r('gRetry();');
    assert.ok(r('G.steps[G.at].correction'));r(`gResponse(G.steps[G.at]).value='third error';gCheck();`);
    assert.equal(r(`gAttempt(gUnit(),gGroups(gUnit()).find(g=>g.id==='${g.id}')).errors`),3);
    assert.ok(!r('G.recovery'));assert.ok(r('gPlayerView()').includes('third error'));
@@ -2743,17 +2689,17 @@ test('terminal analysis retains the last correction fields rather than the first
 });
 
 
-test('failed review preserves every different correction submitted for the same question',()=>{
- const u=JSON.parse(JSON.stringify(unit17)),g=u.exercises[0];g.limitedAttempt=true;
+test('voluntary retry preserves every different correction submitted for the same question',()=>{
+ const u=JSON.parse(JSON.stringify(unit17)),g=u.exercises[0];
  const storage=new Map();let r=context([u],storage);unlockUntil(r,'exercise:'+g.id);
  r(`save();gStart(COURSE.grammar[0].id,${JSON.stringify('exercise:'+g.id)});gMove(1);`);
  for(let i=0;i<g.questions.length;i++)r(`gResponse(G.steps[G.at]).value=${JSON.stringify(i===0?'first wrong':g.questions[i].answers[0])};gCheck();gMove(1);`);
- r(`gResponse(G.steps[G.at]).value='second wrong';gCheck();gMove(1);gResponse(G.steps[G.at]).value='third wrong';gCheck();`);
- for(const answer of ['first wrong','second wrong','third wrong'])assert.ok(r('gPlayerView()').includes(answer));
- assert.equal(r('gAttemptErrors(gAttempt(gUnit(),gUnit().exercises[0])).length'),3);
+ r(`gRetry();gResponse(G.steps[G.at]).value='second wrong';gCheck();gMove(1);gResponse(G.steps[G.at]).value='third wrong';gCheck();`);
+ const recorded=JSON.parse(r('JSON.stringify(gAttemptErrors(gAttempt(gUnit(),gUnit().exercises[0])).map(e=>e.value))'));
+ assert.deepEqual(recorded,['first wrong','second wrong','third wrong']);
  r=context([u],storage);r(`gStart(COURSE.grammar[0].id,'all',true);`);
- for(const answer of ['first wrong','second wrong','third wrong'])assert.ok(r('gPlayerView()').includes(answer));
- r('gReviewTheory();');for(let i=1;i<g.theorySections.length;i++)r('gReviewMove(1);');r('gRepeatExercise();');
+ assert.deepEqual(JSON.parse(r('JSON.stringify(gAttemptErrors(gAttempt(gUnit(),gUnit().exercises[0])).map(e=>e.value))')),['first wrong','second wrong','third wrong']);
+ r('gRepeatExercise();');
  assert.equal(r('gAttemptErrors(gAttempt(gUnit(),gUnit().exercises[0])).length'),0);
 });
 

@@ -30,39 +30,36 @@ function unlockUntil(run, route) {
 }
 
 
-test('each grammar exercise and mini-check gets exactly three lives regardless of length',()=>{
+test('each grammar exercise and mini-check runs in soft mode without lives or hearts',()=>{
   for(const size of [1,2,3,15,16,40]){
     const g={id:'t',title:size===2?'Мини-проверка':'Упражнение',questions:Array.from({length:size},()=>({prompt:'',answers:['correct']}))};
     const run=context([unit]);
-    assert.equal(run('gErrorLimit('+JSON.stringify(g)+')'),3);
-    assert.equal(run('gOutOfLives('+JSON.stringify(g)+',2)'),false);
-    assert.equal(run('gOutOfLives('+JSON.stringify(g)+',3)'),true);
-    assert.equal(run('gHearts(null,'+JSON.stringify(g)+')').match(/♥/g).length,3);
+    assert.equal(run('gHasLives('+JSON.stringify(g)+')'),false);
+    assert.equal(run('gOutOfLives('+JSON.stringify(g)+',10)'),false);
+    assert.equal(run('gHearts(null,'+JSON.stringify(g)+')'),'');
   }
 });
-test('incorrect answers immediately explain solutions; failed card, theory and retry remain voluntary',()=>{
+test('incorrect answers immediately explain solutions; student finishes exercise and gets breakdown with voluntary retry',()=>{
   const run=context([unit3]);unlockUntil(run,'exercise:3.2');
   run('gStart(COURSE.grammar[0].id,"exercise:3.2");gMove(1);');
-  for(let i=1;i<=3;i++){
+  const count=run('gUnit().exercises[1].questions.length');
+  for(let i=0;i<count;i++){
     run('gResponse(G.steps[G.at]).value="wrong";gCheck();');
     const html=run('gPlayerView()');
-    assert.ok(html.includes('Верный ответ:'),'first and later mistakes must reveal the answer');
-    if(i<3) {
-      assert.ok(html.includes('Осталось попыток: '+(3-i)+' из 3'));
-      run('gMove(1)');
-    }
+    assert.ok(html.includes('Верный ответ:'),'every mistake must reveal the answer');
+    assert.ok(!html.includes('Осталось попыток:'),'hearts/lives counter must not be shown');
+    assert.ok(!html.includes('Жизни закончились'),'no life-loss message');
+    assert.ok(html.includes('data-gnext'),'student can always move forward');
+    run('gMove(1)');
   }
-  assert.ok(!run('G.recovery'));
-  assert.equal(run('gAttempt(gUnit(),gUnit().exercises[1]).status'),'failed');
-  assert.equal(run('G.steps[G.at].type'),'question');
-  assert.ok(run('gPlayerView()').includes('data-greview-theory'));
-  assert.ok(run('gPlayerView()').includes('data-grepeat-exercise'));
-  assert.ok(!run('gPlayerView()').includes('data-gnext'));
-  const position=run('G.at');run('gMove(1)');
-  assert.equal(run('G.at'),position);
-  run('gReviewTheory()');
-  assert.equal(run('gAttempt(gUnit(),gUnit().exercises[1]).status'),'review');
-  assert.equal(run('G.recovery'),'3.2');
+  assert.equal(run('G.ended'),true);
+  assert.equal(run('gAttempt(gUnit(),gUnit().exercises[1]).status'),'passed');
+  const endHtml=run('gPlayerView()');
+  assert.ok(endHtml.includes('Верно: <b>0 из '+count+'</b>'));
+  assert.ok(endHtml.includes('Ошибок: <b>'+count+'</b>'));
+  assert.ok(endHtml.includes('Разбор ошибок'));
+  assert.ok(endHtml.includes('data-gretry-mistakes'));
+  assert.ok(endHtml.includes('data-gstart='));
 });
 test('every incorrect field is identified using the nearest of all accepted solutions',()=>{
   const run=context([unit]);
@@ -82,23 +79,25 @@ test('every incorrect field is identified using the nearest of all accepted solu
   const typedHtml=run('gGapSentence('+JSON.stringify(typed)+',{value:"una niño",gapValues:["una","niño"],checked:true,good:false})');
   assert.equal((typedHtml.match(/aria-invalid="true"/g)||[]).length,1);
 });
-test('wrong correction costs a life instead of permitting unlimited copying',()=>{
+test('voluntary mistake practice runs only on missed questions without blocking',()=>{
  const run=context([unit]);unlockUntil(run,'exercise:1.1');
  run('gStart(COURSE.grammar[0].id,"exercise:1.1");gMove(1);');
  for(let i=0;i<10;i++){
    run('gResponse(G.steps[G.at]).value='+ (i===0?'"wrong"':'gUnit().exercises[0].questions[G.steps[G.at].qi].answers[0]') +';gCheck();gMove(1);');
  }
+ assert.equal(run('G.ended'),true);
+ assert.equal(run('gAttempt(gUnit(),gUnit().exercises[0]).status'),'passed');
+ assert.ok(run('gPlayerView()').includes('data-gretry-mistakes'));
+ run('gRetry();');
+ assert.equal(run('G.ended'),false);
+ assert.equal(run('G.steps.length'),1);
  assert.equal(run('G.steps[G.at].correction'),true);
- assert.equal(run('gAttempt(gUnit(),gUnit().exercises[0]).errors'),1);
- run('gResponse(G.steps[G.at]).value="wrong";gCheck();');
- assert.equal(run('gAttempt(gUnit(),gUnit().exercises[0]).errors'),2);
- assert.ok(run('gPlayerView()').includes('Верный ответ:'));
- run('gMove(1);gResponse(G.steps[G.at]).value="wrong";gCheck();');
- assert.equal(run('gAttempt(gUnit(),gUnit().exercises[0]).status'),'failed');
- assert.ok(run('gPlayerView()').includes('Верный ответ:'));
+ run('gResponse(G.steps[G.at]).value=gUnit().exercises[0].questions[0].answers[0];gCheck();gMove(1);');
+ assert.equal(run('G.ended'),true);
+ assert.ok(run('gPlayerView()').includes('Работа над ошибками завершена'));
 });
 
-test('PR #34: units 1, 7, 15, 38 and 45 retain question-specific explanations after the third error',()=>{
+test('PR #34: units 1, 7, 15, 38 and 45 retain question-specific explanations across mistakes and summary',()=>{
   const cases=[
     ['001_genero.json','exercise:1.2'],
     ['007_un_perro_el_perro.json','exercise:7.3'],
@@ -114,27 +113,13 @@ test('PR #34: units 1, 7, 15, 38 and 45 retain question-specific explanations af
     for(let i=1;i<=3;i++){
       run('gResponse(G.steps[G.at]).value="incorrecto";gCheck();');
       const html=run('gPlayerView()');
-      assert.ok(html.includes('Верный ответ:'),file+' life '+i);
+      assert.ok(html.includes('Верный ответ:'),file+' mistake '+i);
       const question=run('gGroups(gUnit()).find(g=>g.id===G.steps[G.at].group).questions[G.steps[G.at].qi]');
       assert.ok(html.includes('Почему:'),file+' explanation on mistake '+i);
       assert.ok(question.answers.every(a=>html.includes(a.replaceAll('&','&amp;').replaceAll('<','&lt;'))),file+' accepted alternatives');
-      if(i===3){
-        assert.ok(html.includes(question.explain.replaceAll('&','&amp;').replaceAll('<','&lt;')),file+' explanation');
-        assert.equal(run('gAttempt(gUnit(),gGroups(gUnit()).find(g=>g.id===G.steps[G.at].group)).status'),'failed');
-      } else run('gMove(1)');
+      if(i===3) assert.ok(html.includes(question.explain.replaceAll('&','&amp;').replaceAll('<','&lt;')),file+' explanation');
+      run('gMove(1)');
     }
-    const before=run('G.responses[G.steps[G.at].group][G.steps[G.at].qi].value');
-    const progress=run('JSON.stringify(P.grammar)');
-    run('gReviewTheory()');
-    assert.ok(run('gPlayerView()').includes('data-greview-mistake'),file);
-    assert.equal(run('gCanBack()'),true,file);
-    run('gReturnToMistake()');
-    assert.equal(run('G.recovery'),null,file);
-    assert.equal(run('G.responses[G.steps[G.at].group][G.steps[G.at].qi].value'),before,file);
-    assert.ok(run('gPlayerView()').includes('Верный ответ:'),file);
-    run('gRepeatExercise()');
-    assert.equal(run('gAttempt(gUnit(),gGroups(gUnit()).find(g=>g.id===G.steps[G.at].group)).errors'),0,file);
-    assert.equal(run('JSON.stringify(P.grammar)'),progress,file);
   }
 });
 

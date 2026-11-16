@@ -3,10 +3,10 @@ let G = null;
 const G_SESSION_KEY = "espanol-cada-dia.grammar-session.v1";
 const G_ATTEMPTS_KEY = "espanol-cada-dia.grammar-attempts.v1";
 const G_CHOICE_ORDER_VERSION = 2;
-// All grammar groups, including mini-checks, have exactly three lives.
-const gHasLives = _group => true;
-const gErrorLimit = _group => 3;
-const gOutOfLives = (_group, errors) => errors >= 3;
+// Soft mode without lives: students complete every exercise and review mistakes at the end.
+const gHasLives = _group => false;
+const gErrorLimit = _group => 0;
+const gOutOfLives = (_group, _errors) => false;
 function gAttempts() {
   try { const records=JSON.parse(store.get(G_ATTEMPTS_KEY) || '{}'); return records && typeof records==='object' && !Array.isArray(records) ? records : {}; }
   catch (_) { return {}; }
@@ -177,6 +177,7 @@ function gRefreshAttemptVersions(unit) {
       G.responses[group.id]={}; G.attemptIds[group.id]=records[key].id;
       // Old answers and old correction steps belong to different questions.
       G.steps=G.steps.filter(s=>s.group!==group.id || !s.correction);
+      if(!G.steps.length) { G.steps=gSteps(unit,G.route); delete G.retry; }
       if(current?.group===group.id || G.recovery===group.id) {
         restartGroup=group;
         G.ended=false; if(G.recovery===group.id) delete G.recovery;
@@ -199,10 +200,12 @@ function gEnsureAttempt(unit, group) {
   if(attempt && (attempt.revision || 1)!==(group.revision || 1)) {
     gRefreshAttemptVersions(unit); attempt=gAttempt(unit,group);
   }
-  if(attempt && attempt.limit!==gErrorLimit(group)) {
-    // Never resurrect spent lives, discard completed progress, or change question ids.
-    attempt.limit=3;
-    if(!['passed','review'].includes(attempt.status) && gOutOfLives(group,attempt.errors)) attempt.status='failed';
+  if(attempt && (attempt.limit!==gErrorLimit(group) || attempt.status==='failed' || attempt.status==='review')) {
+    attempt.limit=gErrorLimit(group);
+    if(attempt.status==='failed' || attempt.status==='review') {
+      attempt.status=group.questions.every((_,i)=>attempt.responses[i]?.checked)?'passed':'active';
+      delete attempt.reviewAt;
+    }
     gStoreAttempt(unit,group,attempt);
   }
   if(G.attemptIds[group.id] !== attempt?.id || !attempt) {
@@ -274,7 +277,7 @@ function gCanBack() {
 }
 function gRepeatExercise() {
   const unit=gUnit(), group=gGroups(unit).find(g=>g.id===(G.recovery || G.steps[G.at]?.group)), attempt=group && gAttempt(unit,group);
-  if(!attempt || (attempt.status!=='failed' && !(attempt.status==='review' && attempt.reviewAt===gTheorySections(unit,group).length-1))) return;
+  if(!attempt) return;
   const freshAttempt=gNewAttempt(group); gStoreAttempt(unit,group,freshAttempt);
   G.responses[group.id]={}; G.attemptIds[group.id]=freshAttempt.id;
   G.recovery=null; G.retry=false; G.ended=false;
@@ -496,8 +499,7 @@ function gCheck() {
   Object.assign(response,assessment);
   attempt.responses[step.qi]=response;
   if(!response.good) gRecordError(attempt,step.qi,response.value);
-  if(gOutOfLives(group,attempt.errors)) attempt.status='failed';
-  else if(group.questions.every((_,i)=>attempt.responses[i]?.checked)) attempt.status=attempt.errors?'correcting':'passed';
+  if(group.questions.every((_,i)=>attempt.responses[i]?.checked)) attempt.status='passed';
   G.responses[group.id]=attempt.responses;
   gStoreAttempt(unit,group,attempt);
   if (attempt.status==='passed') {
@@ -618,13 +620,9 @@ function gMove(delta) {
       G.responses[group.id]=attempt.responses; gStoreAttempt(gUnit(),group,attempt);
       gSave(); render(); return;
     }
-    if(!step.correction && attempt.status==='correcting' && !G.steps.some(s=>s.group===group.id && s.correction)) {
-      const wrong=group.questions.flatMap((_,qi)=>attempt.responses[qi].good?[]:[{type:'question',group:group.id,qi,correction:true}]);
-      G.steps.splice(G.at+1,0,...wrong); G.retry=true;
-    }
   }
   // A separately opened final exercise must lead into the recap as well.
-  if(delta>0 && G.at===G.steps.length-1 && step.type==='question'
+  if(delta>0 && G.at===G.steps.length-1 && step.type==='question' && !step.correction
       && gNextRoute(gUnit(),G.route)==='summary' && gRouteOpen(gUnit(),'summary')) {
     G.steps.push({type:'summary'}); G.retry=true;
   }
@@ -1089,6 +1087,18 @@ function gFailureAnalysis(attempt,unit,group) {
     return `<article class="gerror-item"><h4>Ошибка ${i+1} · Вопрос ${error.qi+1}</h4>${q.context?`<p>${esc(q.context)}</p>`:''}<p lang="es">${esc(q.prompt)}</p><h4>Твой ответ</h4><p class="gerror-entered" lang="es">${esc(gOptionLabel(q,error.value))}</p><h4>${answers.length>1?'Правильные варианты':'Правильный ответ'}</h4><ul class="gerror-answers">${answers.map(a=>`<li lang="es">${esc(a)}</li>`).join('')}</ul><h4>Почему ответ не подходит</h4><p>${esc(grammarFeedbackExplanation(q,assessment))}</p></article>`;
   }).join('')}</section>`;
 }
+function gEndedErrors(unit, tested) {
+  const groups=gGroups(unit);
+  const wrong=tested.filter(s=>!G.responses[s.group]?.[s.qi]?.good);
+  if(!wrong.length) return '';
+  return `<section class="gerror-analysis" aria-labelledby="g-error-title"><h3 id="g-error-title" role="status">Разбор ошибок</h3>${wrong.map((s,i)=>{
+    const group=groups.find(g=>g.id===s.group), q=group?.questions[s.qi], resp=G.responses[s.group]?.[s.qi];
+    if(!q) return '';
+    const answers=[...new Set(q.answers.map(a=>gOptionLabel(q,a)))];
+    const assessment=grammarResult(q,resp?.value || '',group,gQuestionMode(q,{value:resp?.value || ''})==='input');
+    return `<article class="gerror-item"><h4>Ошибка ${i+1} · Вопрос ${s.qi+1}</h4>${q.context?`<p>${esc(q.context)}</p>`:''}<p lang="es">${esc(q.prompt)}</p><h4>Твой ответ</h4><p class="gerror-entered" lang="es">${esc(gOptionLabel(q,resp?.value || ''))}</p><h4>${answers.length>1?'Правильные варианты':'Правильный ответ'}</h4><ul class="gerror-answers">${answers.map(a=>`<li lang="es">${esc(a)}</li>`).join('')}</ul><h4>Почему ответ не подходит</h4><p>${esc(grammarFeedbackExplanation(q,assessment))}</p></article>`;
+  }).join('')}</section>`;
+}
 
 // Opt-in summary map; all other units keep their existing summary renderer.
 function gTopicMap(unit) {
@@ -1111,8 +1121,8 @@ function gPlayerView(failure=null) {
   if (G.ended && !failure) {
     const tested = G.steps.filter(s => s.type === "question" && !s.correction), good = tested.filter(s => G.responses[s.group]?.[s.qi]?.good).length;
     if (gUnitFinished(unit)) return gFinalView(unit, tested, good);
-    const next = gNextRoute(unit, G.route);
-    return `<div class="player gplayer"><div class="ptop"><div class="wrap"><button class="x" data-gexit aria-label="К разделам урока">×</button><div class="bar"><i style="width:100%"></i></div></div></div><div class="pbody"><div class="wrap gresult"><span class="gresult-icon">${tested.length && good < tested.length ? "🌱" : "✓"}</span><h2 id="g-title" tabindex="-1">${tested.length ? "Практика завершена" : "Раздел прочитан"}</h2>${tested.length ? `<p>С первого раза: <b>${good} из ${tested.length}</b></p>` : ""}<p class="muted">Лучшие результаты сохранены.</p>${next ? `<button class="btn ${good < tested.length ? "ghost" : ""}" data-gstart="${esc(next)}">Следующий раздел →</button>` : ""}<button class="btn ghost" data-gexit>К разделам урока</button></div></div><div></div></div>`;
+    const next = gNextRoute(unit, G.route), errorsCount = tested.length - good;
+    return `<div class="player gplayer"><div class="ptop"><div class="wrap"><button class="x" data-gexit aria-label="К разделам урока">×</button><div class="bar"><i style="width:100%"></i></div></div></div><div class="pbody"><div class="wrap gresult"><span class="gresult-icon">${tested.length && errorsCount ? "🌱" : "✓"}</span><h2 id="g-title" tabindex="-1">${tested.length ? "Практика завершена" : G.retry ? "Работа над ошибками завершена" : "Раздел прочитан"}</h2>${tested.length ? `<p>Верно: <b>${good} из ${tested.length}</b>${errorsCount ? ` · Ошибок: <b>${errorsCount}</b>` : ""}</p>` : ""}<p class="muted">Лучшие результаты сохранены.</p>${next ? `<button class="btn" data-gstart="${esc(next)}">Следующий раздел →</button>` : ""}${tested.length && errorsCount ? `<button class="btn ghost" data-gretry-mistakes>Отработать ошибки</button>` : ""}<button class="btn ghost" data-gexit>К разделам урока</button>${gEndedErrors(unit, tested)}</div></div><div></div></div>`;
   }
   const step = failure ? {type:'question',group:failure.group.id,qi:failure.qi} : G.steps[G.at], group = failure?.group || (step.group && gGroups(unit).find(g => g.id === step.group)), response = failure?.response || gResponse(step);
   // Answers remain hidden until submission; after each checked mistake they are shown immediately.
@@ -1147,8 +1157,8 @@ function gPlayerView(failure=null) {
   const checked = response?.checked;
   const failed=step.type==='question'&&attempt?.status==='failed';
   const question=step.type==='question'?group.questions[step.qi]:null;
-  const feedback=checked ? `<div class="fb"><div class="gfeedback-head"><h3 role="status">${esc(grammarFeedbackTitle(response))}${failed?' · Жизни закончились':''}</h3><button class="btn ghost sm" data-gfeedback-toggle aria-expanded="${!response.feedbackHidden}" aria-controls="g-feedback-details" aria-label="${response.feedbackHidden?'Показать разбор ответа':'Свернуть разбор ответа'}">${response.feedbackHidden?'Показать':'Свернуть ×'}</button></div><div id="g-feedback-details" ${response.feedbackHidden?'hidden':''}>${failed?`<p>Три ошибки. Упражнение не засчитано, ты остаёшься на этом вопросе.</p>`:(!response.good&&attempt?.errors===2?'<p class="glast-chance">Осталась последняя жизнь.</p>':'')}${response.good?`${grammarAccentHint(response)}<span class="ex">${esc(grammarFeedbackExplanation(question,response))}</span>`:gMistakeAnalysis(question,response,group)}</div></div>` : "";
+  const feedback=checked ? `<div class="fb"><div class="gfeedback-head"><h3 role="status">${esc(grammarFeedbackTitle(response))}</h3><button class="btn ghost sm" data-gfeedback-toggle aria-expanded="${!response.feedbackHidden}" aria-controls="g-feedback-details" aria-label="${response.feedbackHidden?'Показать разбор ответа':'Свернуть разбор ответа'}">${response.feedbackHidden?'Показать':'Свернуть ×'}</button></div><div id="g-feedback-details" ${response.feedbackHidden?'hidden':''}>${response.good?`${grammarAccentHint(response)}<span class="ex">${esc(grammarFeedbackExplanation(question,response))}</span>`:gMistakeAnalysis(question,response,group)}</div></div>` : "";
   return `<div class="player gplayer${step.type==='summary' && unit.summary.topicMap?' gplayer-topic-map':''}"><div class="ptop"><div class="wrap"><button class="x" data-gexit aria-label="Выйти из урока">×</button><div class="bar" role="progressbar" aria-label="Прогресс урока" aria-valuemin="0" aria-valuemax="${G.steps.length}" aria-valuenow="${G.at}"><i style="width:${Math.round(G.at / G.steps.length * 100)}%"></i></div>${attempt ? gHearts(attempt, group) : ''}</div>${gContext(unit,step,step.type!=="question")}</div>
     <div class="pbody"><div class="wrap">${step.type==="question"?`<span class="kicker">${esc(kicker)}</span><h2 id="g-title" tabindex="-1">${esc(title)}</h2>`:""}${content}${failed ? gFailureAnalysis(attempt,unit,group) : ""}</div></div>
-    <div class="pfoot ${checked ? response.status==='almost'?'almost':response.good ? "good" : "bad" : ""}"><div class="wrap">${feedback}<div class="gplayer-actions">${failed ? '<button class="btn ghost" data-gexit>К разделам</button><button class="btn ghost" data-greview-theory>Повторить правило</button><button class="btn" data-grepeat-exercise>Попробовать заново</button>' : `${step.type==='question' && !checked ? '<button class="btn ghost ghide-keyboard" data-ghide-keyboard>Скрыть клавиатуру ↓</button>' : ''}<button class="btn ghost" data-gback${G.at ? "" : ' aria-label="Назад к разделам урока"'}>← Назад</button>${step.type === "question" && !checked ? gQuestionMode(group.questions[step.qi],response)==='choice' ? '<span class="muted gpick-hint">Нажми на вариант ответа</span>' : `<button class="btn" data-gcheck ${response.value.trim() ? "" : "disabled"}>Проверить</button>` : `<button class="btn" data-gnext>${step.correction && checked && !response.good ? "Попробовать ещё раз" : !step.correction && attempt?.status==='correcting' ? "К ошибкам →" : G.at===G.steps.length-1 && step.type==='question' && gNextRoute(unit,G.route)==='summary' ? "Что запомнить →" : G.at === G.steps.length - 1 ? "Завершить" : step.type === "intro" ? "Начать" : "Далее →"}</button>`}`}</div></div></div></div>`;
+    <div class="pfoot ${checked ? response.status==='almost'?'almost':response.good ? "good" : "bad" : ""}"><div class="wrap">${feedback}<div class="gplayer-actions">${failed ? '<button class="btn ghost" data-gexit>К разделам</button><button class="btn ghost" data-greview-theory>Повторить правило</button><button class="btn" data-grepeat-exercise>Попробовать заново</button>' : `${step.type==='question' && !checked ? '<button class="btn ghost ghide-keyboard" data-ghide-keyboard>Скрыть клавиатуру ↓</button>' : ''}<button class="btn ghost" data-gback${G.at ? "" : ' aria-label="Назад к разделам урока"'}>← Назад</button>${step.type === "question" && !checked ? gQuestionMode(group.questions[step.qi],response)==='choice' ? '<span class="muted gpick-hint">Нажми на вариант ответа</span>' : `<button class="btn" data-gcheck ${response.value.trim() ? "" : "disabled"}>Проверить</button>` : `<button class="btn" data-gnext>${step.correction && checked && !response.good ? "Попробовать ещё раз" : G.at===G.steps.length-1 && step.type==='question' && gNextRoute(unit,G.route)==='summary' ? "Что запомнить →" : G.at === G.steps.length - 1 ? "Завершить" : step.type === "intro" ? "Начать" : "Далее →"}</button>`}`}</div></div></div></div>`;
 }
