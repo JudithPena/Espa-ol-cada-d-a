@@ -528,7 +528,8 @@ test('new unit renders noun groups and typed pictures with matching instructions
  assert.ok(picture.includes('id="g-answer"') && picture.includes('Слова для упражнения'));
  assert.ok(!picture.includes('профессии'));
  const intro=run('gIntro(COURSE.grammar[0].exercises[2])');
- assert.ok(intro.includes('Короткий ввод') && !intro.includes('Выбор ответа'));
+ assert.ok(intro.includes('10 заданий') && intro.includes('впиши два слова'));
+ assert.ok(!intro.includes('Короткий ввод') && !intro.includes('Выбор ответа') && !intro.includes('У тебя три жизни'));
 });
 
 test('third unit completes all stages and keeps previous units intact', () => {
@@ -615,7 +616,8 @@ test('friend scales show ties, accessible values, escaped names and phrase input
  assert.equal((html.match(/id="g-answer"/g)||[]).length,0);
  assert.ok(html.includes('data-gadd=') && html.includes('Слова для сборки'));
  const intro=run('gIntro(COURSE.grammar[0].exercises[1])');
- assert.ok(intro.includes('Сборка') && intro.includes('Сравни друзей по шкале'));
+ assert.ok(intro.includes('Сравни друзей по шкале'));
+ assert.ok(!intro.includes('Сборка фразы') && !intro.includes('Нажимай на слова по порядку') && !intro.includes('У тебя три жизни'));
  assert.ok(!intro.includes('недостающее слово') && !intro.includes('aria-hidden="true">→'));
  const unsafe=run('gRatings({label:"<img>",people:[{name:"<script>",level:1}]})');
  assert.ok(!unsafe.includes('<script>') && unsafe.includes('&lt;img&gt;'));
