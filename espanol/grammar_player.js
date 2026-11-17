@@ -745,6 +745,7 @@ const G_UNIT_ICONS = {
   '078_damelo_no_me_lo_des': '🤲',
   '079_trabaje_coma_viva': '🌱',
   '080_quiera_juegue': '🌿',
+  '081_conozca_diga_vaya': '🧠',
   '059_durmio_leyo_hizo': '🌀',
   '046_hay': '🥛',
   '045_tengo_tienes_tiene': '👜',
