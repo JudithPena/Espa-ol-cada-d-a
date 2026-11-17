@@ -86,8 +86,8 @@ def test_irregular_vosotros_and_accents():
 
 def test_comic_and_note_support():
     u=unit()
-    assert u['exercises'][0]['referenceTable']
-    assert all(q.get('tableGroup') for q in u['exercises'][0]['questions'])
+    assert 'referenceTable' not in u['exercises'][0]
+    assert all('tableGroup' not in q for q in u['exercises'][0]['questions'])
     g=u['exercises'][1]
     assert len(g['questions'])==7
     assert sorted(g['comicVerbs'])==sorted(q['comicVerb'] for q in g['questions'])

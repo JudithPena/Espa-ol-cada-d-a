@@ -91,9 +91,9 @@ def test_comic_banks_preserve_every_scene_and_word():
 
 def test_energy_bank_and_paired_request():
     u=unit();g=u['exercises'][2]
-    assert g['referenceTable']
+    assert 'referenceTable' not in g
     assert g['comicVerbs'].count('conducir')==2
-    assert all(q.get('tableGroup') for q in g['questions'])
+    assert all('tableGroup' not in q for q in g['questions'])
     q=next(q for g in u['exercises'] for q in g['questions'] if q['sourceRef']=='76.3.5')
     assert q['answers']==['Sé obedece'] and q['gapWordCounts']==[1,1]
     assert all(g['accentPolicy']=='strict' for g in u['exercises'])
