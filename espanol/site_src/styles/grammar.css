@@ -553,7 +553,8 @@ html.grammar-playing, html.grammar-playing body { overflow: hidden; }
 .opt.almost, .gchoice.almost, .gchoice.almost:has(input:checked) { background: var(--sun-soft); border-color: var(--sun); }
 .gchoice.right, .gchoice.right:has(input:checked) { background: var(--good-soft); border-color: var(--good); }
 .gchoice.wrong, .gchoice.wrong:has(input:checked) { background: var(--bad-soft); border-color: var(--bad); }
-.goption-label { min-width: 0; overflow-wrap: anywhere; }
+.goption-label { min-width: 0; overflow-wrap: normal; word-break: normal; hyphens: none; }
+.gchoices .opt { flex-basis: max-content; min-width: min-content; max-width: 100%; }
 .goption-status { display: block; margin-top: 2px; font-size: 12px; line-height: 1.4; }
 .gchoices.has-warnings .opt { flex-basis: 130px; }
 .pfoot.almost .fb h3 { color: var(--ink); }
