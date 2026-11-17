@@ -97,11 +97,12 @@ def test_word_bank_subject_clarity_and_transformations():
     assert all(q.get('sourceParts') for q in u['exercises'][2]['questions'])
     assert all('referenceTable' not in g for g in u['exercises'])
 
-def test_full_paradigms_final_map_and_skipped_unit82():
+def test_full_paradigms_final_map_and_course_order():
     u=unit();rows=u['sections'][0]['table']['rows']
     assert len(rows)==8
     assert rows[4][1:]==['pidiéramos / pidiésemos','durmiéramos / durmiésemos']
     assert len(u['sections'][1]['table']['rows'])==19
     assert len(u['summary']['topicMap']['cards'])==6
-    assert not list(GRAMMAR.glob('082_*.json'))
+    numbers=[u['number'] for u in load_grammar()]
+    assert numbers[numbers.index(81):numbers.index(83)+1]==[81,82,83]
     assert all(g['accentPolicy']=='strict' for g in u['exercises'])
