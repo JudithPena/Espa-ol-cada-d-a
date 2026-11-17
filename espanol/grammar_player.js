@@ -739,6 +739,7 @@ const G_UNIT_ICONS = {
   '072_habria_podria': '🙏',
   '073_abre_la_ventana': '🪟',
   '074_no_abras_la_ventana': '🛑',
+  '075_cierra_la_ventana': '🪁',
   '059_durmio_leyo_hizo': '🌀',
   '046_hay': '🥛',
   '045_tengo_tienes_tiene': '👜',
