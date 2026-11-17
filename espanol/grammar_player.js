@@ -671,6 +671,9 @@ function gSubmitGrammarForm(unit, group, values) {
   gSave(); render();
 }
 const G_UNIT_ICONS = {
+  '090_pidio_que_ayudara': '🙋',
+  '089_pregunto_donde_vivia': '🎙️',
+  '088_dice_que_vive': '📞',
   '001_el_hijo_la_hija': '👥',
   '002_el_libro_la_mesa': '🐾',
   '003_libro_libros': '📚',
