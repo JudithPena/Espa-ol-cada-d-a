@@ -95,11 +95,10 @@ def test_paired_answers_and_personal_leismo():
 
 def test_recipe_keeps_full_sequence_and_valid_optional_clitics():
     u=unit();r=refs();g=u['exercises'][1]
-    assert g['referenceTable']['rows'][0]['header'] is True
-    assert len(g['referenceTable']['rows'][0]['cells'])==12
-    assert len(g['referenceTable']['rows'][1]['cells'])==12
-    assert unit()['exercises'][0]['referenceTable']['rows'][0]['header'] is True
-    assert [q['tableGroup'] for q in g['questions']]==[str(i) for i in range(3,13)]
+    assert all('referenceTable' not in group for group in u['exercises'])
+    assert all('tableGroup' not in q for group in u['exercises'] for q in group['questions'])
+    assert [q['sourceRef'] for q in g['questions']]==[f'78.2.{i}' for i in range(3,13)]
+    assert 'los huevos' in r['78.2.8']['context']
     assert set(r['78.2.3']['answers'])=={'Eche','Écheles'}
     assert set(r['78.2.11']['answers'])=={'Dele','Dé'}
     assert r['78.2.4']['answers']==['Fríalas']
