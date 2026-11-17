@@ -671,6 +671,8 @@ function gSubmitGrammarForm(unit, group, values) {
   gSave(); render();
 }
 const G_UNIT_ICONS = {
+  '092_si_encontrara': '🏝️',
+  '091_si_ganan': '⚽',
   '090_pidio_que_ayudara': '🙋',
   '089_pregunto_donde_vivia': '🎙️',
   '088_dice_que_vive': '📞',
