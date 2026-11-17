@@ -746,6 +746,7 @@ const G_UNIT_ICONS = {
   '079_trabaje_coma_viva': '🌱',
   '080_quiera_juegue': '🌿',
   '081_conozca_diga_vaya': '🧠',
+  '083_fuera_tuviera': '🌠',
   '059_durmio_leyo_hizo': '🌀',
   '046_hay': '🥛',
   '045_tengo_tienes_tiene': '👜',
