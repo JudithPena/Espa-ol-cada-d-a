@@ -671,6 +671,13 @@ function gSubmitGrammarForm(unit, group, values) {
   gSave(); render();
 }
 const G_UNIT_ICONS = {
+  '099_trabajado_comido': '🧱',
+  '098_trabajando_comiendo': '🏃',
+  '097_quiero_ir': '🛤️',
+  '096_suelo_comer': '🔁',
+  '095_tengo_que_puedo': '🛂',
+  '094_puse_a_trabajar': '🏁',
+  '093_viajar_es_estupendo': '🛣️',
   '092_si_encontrara': '🏝️',
   '091_si_ganan': '⚽',
   '090_pidio_que_ayudara': '🙋',
