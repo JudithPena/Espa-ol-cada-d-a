@@ -750,6 +750,7 @@ const G_UNIT_ICONS = {
   '083_fuera_tuviera': '🌠',
   '084_quiero_que_ayudes': '🕯️',
   '085_quizas_lo_haga': '🌥️',
+  '086_me_gusta_que_venga': '💗',
   '059_durmio_leyo_hizo': '🌀',
   '046_hay': '🥛',
   '045_tengo_tienes_tiene': '👜',
