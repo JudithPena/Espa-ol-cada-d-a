@@ -748,6 +748,7 @@ const G_UNIT_ICONS = {
   '081_conozca_diga_vaya': '🧠',
   '082_trabajara_comiera_viviera': '🖌️',
   '083_fuera_tuviera': '🌠',
+  '084_quiero_que_ayudes': '🕯️',
   '059_durmio_leyo_hizo': '🌀',
   '046_hay': '🥛',
   '045_tengo_tienes_tiene': '👜',
