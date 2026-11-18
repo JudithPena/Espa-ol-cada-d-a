@@ -2915,9 +2915,10 @@ const grammarAttempts = new Map();
 const grammarDrafts = new Map();
 const grammarKey = (u, g) => `${u.id}/${g.id}`;
 // Keep ñ and stress significant; ∅ and dashes represent an omitted article only.
-const grammarNormalize = value => {
-  const normalized=String(value).normalize("NFC").trim().toLocaleLowerCase("es").replace(/\s+/g, " ");
-  return ['∅','—','–','-'].includes(normalized) ? 'без артикля' : normalized;
+const grammarNormalize = (value, caseSensitive=false) => {
+  const normalized=String(value).normalize("NFC").trim().replace(/\s+/g, " ");
+  if(['∅','—','–','-'].includes(normalized))return 'без артикля';
+  return caseSensitive ? normalized : normalized.toLocaleLowerCase("es");
 };
 const grammarCorrect = (q, value) => q.answers.some(a => grammarComparisonValue(q,a) === grammarComparisonValue(q,value));
 function grammarAcceptedResult(q, answer) {
@@ -2935,7 +2936,7 @@ function grammarFeedbackExplanation(q, result) {
 function grammarChoiceClass(q, value, selected, checked, group={}) {
   if(!checked) return '';
   const result=grammarResult(q,value,group,false);
-  return result.good ? result.status==='almost'?'almost':'right' : grammarNormalize(value)===grammarNormalize(selected)?'wrong':'';
+  return result.good ? result.status==='almost'?'almost':'right' : grammarComparisonValue(q,value)===grammarComparisonValue(q,selected)?'wrong':'';
 }
 function grammarChoiceNote(q, value, checked) {
   if(!checked || !q.answerWarnings || !grammarCorrect(q,value))return '';
@@ -2958,7 +2959,7 @@ const G_ACCENT_EXPLANATIONS = {
   'más':'«más» выражает количество или сравнение, а «mas» — противительный союз.'
 };
 function grammarComparisonValue(q,value) {
-  const normalized=grammarNormalize(value);
+  const normalized=grammarNormalize(value,q.caseSensitive);
   // Remove only framing punctuation; interior punctuation and all letters stay significant.
   return q.normalize==='phrase'
     ? normalized.replace(/^[¿¡]+/u,'').replace(/[.!?]+$/u,'').trim()
@@ -2973,12 +2974,14 @@ function grammarAccentPolicy(q,group={}) {
   return 'legacy'; // Keep old saved lessons stable unless explicitly annotated.
 }
 function grammarMissingAccents(expected,value) {
-  const reference=[...grammarNormalize(expected)],candidate=[...grammarNormalize(value)];
+  const reference=[...expected],candidate=[...value];
   if(reference.length!==candidate.length)return null;
   const missing=[];
   for(let i=0;i<reference.length;i++) {
     if(reference[i]===candidate[i])continue;
-    if(G_ACCENT_PAIRS[reference[i]]!==candidate[i])return null;
+    const plain=G_ACCENT_PAIRS[reference[i].toLocaleLowerCase('es')];
+    const sameCase=reference[i]===reference[i].toLocaleUpperCase('es') ? plain?.toLocaleUpperCase('es') : plain;
+    if(sameCase!==candidate[i])return null;
     missing.push({index:i,char:reference[i]});
   }
   return missing.length?missing:null;
@@ -3008,6 +3011,8 @@ function grammarResult(q,value,group={},manual=!q.options&&!q.tiles&&!q.guidedGa
   if(accepted!==undefined)return grammarAcceptedResult(q,accepted);
   const wrong={status:'wrong',good:false};
   if(!manual)return wrong;
+  if(q.caseSensitive && q.answers.some(answer=>grammarComparisonValue(q,answer).toLocaleLowerCase('es')===entered.toLocaleLowerCase('es')))
+    return {...wrong,reason:'case',explanation:'Проверь, какие буквы должны быть заглавными, а какие строчными.'};
   const policy=grammarAccentPolicy(q,group);
   // Preserve the original strictness of unannotated lessons that teach written accents.
   if(policy==='legacy' && /ударени|тильд|acento|tilde/i.test([q.prompt,group.title,group.instruction].join(' ')))return wrong;
@@ -3031,7 +3036,7 @@ function grammarResult(q,value,group={},manual=!q.options&&!q.tiles&&!q.guidedGa
   // ñ/n and ü/u are not accent-only typos. Explain these errors without accepting them.
   for(const answer of q.answers) {
     const expected=grammarComparisonValue(q,answer);
-    const skeleton=s=>s.replace(/ñ/g,'n').replace(/ü/g,'u');
+    const skeleton=s=>s.replace(/ñ/g,'n').replace(/Ñ/g,'N').replace(/ü/g,'u').replace(/Ü/g,'U');
     if(expected!==entered&&skeleton(expected)===skeleton(entered))
       return {...wrong,reason:'letter',explanation:'В испанском ñ отличается от n, а ü от u. Правильная форма: «'+answer+'».'};
   }
@@ -3063,7 +3068,10 @@ function grammarInputHelp(q, group, id) {
 }
 const grammarInputPlaceholder = (q, group) => grammarInputFormat(q, group)?.placeholder || q.answerPlaceholder || group.answerPlaceholder || 'Ответ';
 const gOptionLabel = (q, value) => q.optionLabels?.[value] || (value === 'Без артикля' ? '∅' : value);
-const gInputChars = q => q.inputChars || [...['á','é','í','ó','ú','ñ'], ...(/[üÜ]/.test([q.prompt,...q.answers].join(' '))?['ü']:[])];
+function gInputChars(q) {
+  const chars=q.inputChars || [...['á','é','í','ó','ú','ñ'], ...(/[üÜ]/.test([q.prompt,...q.answers].join(' '))?['ü']:[])];
+  return q.caseSensitive ? [...chars,...chars.map(c=>c.toLocaleUpperCase('es'))] : chars;
+}
 function grammarTable(t) {
   return `<div class="tbl" tabindex="0" role="region" aria-label="Таблица примеров"><table><thead><tr>${t.heads.map(h => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 }

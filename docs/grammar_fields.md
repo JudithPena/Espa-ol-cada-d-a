@@ -124,6 +124,7 @@
 | `accentPolicy` | strict / soft / contextual | нет |
 | `accentContrasts` | массив [accentContrast] | нет |
 | `normalize` | phrase | нет |
+| `caseSensitive` | логическое | нет |
 | `gapAnswers` | массив [массив [строка]] | нет |
 | `tableGroup` | строка | нет |
 | `comicScene` | see / eat / emergency / hat / drink / headwear | нет |

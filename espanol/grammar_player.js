@@ -27,7 +27,7 @@ function gChoiceSpecs(group) {
       const visit=values=>{
         if(values.length===choices.length) {
           const answer=gComposeGaps(parts,values);
-          const rank=q.answers.findIndex(a=>grammarNormalize(a)===grammarNormalize(answer));
+          const rank=q.answers.findIndex(a=>grammarComparisonValue(q,a)===grammarComparisonValue(q,answer));
           if(rank>=0)matches.push({rank,values});
         } else choices[values.length].forEach(value=>visit([...values,value]));
       };
@@ -679,6 +679,10 @@ const G_UNIT_ICONS = {
   '120_aunque_a_pesar_de_que': '☔',
   '121_por_eso_asi_que': '➡️',
   '122_aqui_se_trabaja': '🌤️',
+  '123_medico_arbol_ingles': '🖋️',
+  '124_adios_leon_continua': '🔤',
+  '125_arturo_sanchez': '🔠',
+  '126_vos': '🧉',
   '114_para_ti_por': '🎀',
   '113_pedro_elvira_autobus': '🚌',
   '112_encima_dentro_caja': '📦',

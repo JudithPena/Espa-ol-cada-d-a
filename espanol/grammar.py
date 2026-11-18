@@ -192,6 +192,8 @@ def load_grammar(directory: Path = GRAMMAR, *, schema_check: bool | None = None)
                     if item['shuffleOptions'] is False and (not isinstance(item.get('optionOrderReason'), str) or not item['optionOrderReason'].strip()):
                         raise ValueError(f"{path}: fixed option order requires optionOrderReason")
             for q in group["questions"]:
+                if 'caseSensitive' in q and type(q['caseSensitive']) is not bool:
+                    raise ValueError(f"{path}: caseSensitive must be boolean")
                 if group.get('deferAnswerFeedback') and (not isinstance(q.get('retryHint'), str) or not q['retryHint'].strip()):
                     raise ValueError(f"{path}: deferred answer feedback requires a retry hint")
                 if 'feedbackAnswers' in q and (not isinstance(q['feedbackAnswers'], list) or not q['feedbackAnswers']

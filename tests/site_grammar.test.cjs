@@ -1507,6 +1507,19 @@ test('accent assessment forgives only missing acute accents and keeps meaning, �
  assert.equal(unit3.sections[6].check.accentSensitive,true);
 });
 
+test('capitalization is checked only for questions that teach it',()=>{
+ const run=context();
+ assert.equal(run(`grammarResult({answers:['La Paz']},'la paz').status`),'correct');
+ assert.equal(run(`grammarResult({answers:['La Paz'],caseSensitive:true},'la paz').reason`),'case');
+ assert.equal(run(`grammarResult({answers:['África'],caseSensitive:true,accentPolicy:'strict'},'Africa').reason`),'accent-strict');
+ assert.equal(run(`grammarResult({answers:['África'],caseSensitive:true},'A\\u0301frica').status`),'correct');
+ assert.equal(run(`grammarResult({answers:['¿Vienes?'],caseSensitive:true,normalize:'phrase'},'Vienes').status`),'correct');
+ assert.equal(run(`grammarChoiceClass({answers:['ONU'],caseSensitive:true,options:['ONU','onu']},'onu','onu',true)`),'wrong');
+ assert.equal(run(`grammarChoiceClass({answers:['ONU'],caseSensitive:true,options:['ONU','onu']},'ONU','onu',true)`),'right');
+ assert.equal(run(`gInputChars({caseSensitive:true,prompt:'',answers:['África']}).includes('Á')`),true);
+ assert.equal(run(`gInputChars({prompt:'',answers:['África']}).includes('Á')`),false);
+});
+
 test('yellow answers survive reload, cost no errors and complete smoothly',()=>{
  const u=structuredClone(unit3),storage=new Map();
  u.exercises[0].questions=[{prompt:'1',answers:['casas'],explain:'casas'}, {prompt:'2',answers:['libros'],explain:'libros'}, {prompt:'Дядя и тётя',answers:['tíos'],explain:'Дядя и тётя — tíos.'}];
