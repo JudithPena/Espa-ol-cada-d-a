@@ -566,11 +566,15 @@ test('reading position, explicit completion, and unpublished chapters are tracke
   sandbox.bookSavePosition();
   assert.deepEqual(JSON.parse(storage.get('book-reading:novel')), {read:[], position:{chapter:'1', block:1}});
   assert.match(sandbox.bookChaptersView(), /Прочитано 0 из 3 глав/);
+  assert.match(sandbox.bookChaptersView(), /<progress class="book-reading-meter" value="0" max="3"/);
+  assert.match(sandbox.bookChaptersView(), /class="book-complete-badge" hidden>✓ Прочитано/);
   assert.match(sandbox.bookFinishView(book, chapters[0], sandbox.bookReading(book)), /Прочитано · следующая глава/);
   assert.match(sandbox.bookLevelView(), /0 из 3 глав/);
   sandbox.bookSetRead(book, '1', true, sandbox.bookNextChapter(book, chapters[0]));
   assert.match(sandbox.bookChaptersView(), /data-book-toggle-read="1"[^>]*aria-pressed="true"/);
+  assert.match(sandbox.bookChaptersView(), /class="mcard book-chapter-card book-read" data-book-chapter="1".*class="book-complete-badge">✓ Прочитано/);
   assert.match(sandbox.bookChaptersView(), /Прочитано 1 из 3 глав/);
+  assert.match(sandbox.bookLevelView(), /<progress class="book-reading-meter" value="1" max="3"/);
   const reloaded = vm.createContext({...sandbox});
   vm.runInContext(readerSource, reloaded);
   // Opening the contents after a reload only fetches chapter metadata.
@@ -584,7 +588,8 @@ test('reading position, explicit completion, and unpublished chapters are tracke
   assert.doesNotMatch(reloaded.bookChaptersView(), /data-book-toggle-read="3"/);
   book.chapters.push(chapters[2]);
   reloaded.bookSetRead(book, '3', true);
-  assert.match(reloaded.bookLevelView(), /✓ Прочитано/);
+  assert.match(reloaded.bookLevelView(), /class="mcard book-card book-read".*class="book-complete-badge">✓ Прочитано/);
+  assert.doesNotMatch(reloaded.bookLevelView(), /book-reading-meter/);
   reloaded.bookSetRead(book, '1', false);
   assert.match(reloaded.bookLevelView(), /2 из 3 глав/);
 });
