@@ -330,6 +330,33 @@ test("колода Гали: смены приходят и ей, со свои�
   }
 });
 
+test("колода Гали: если позанималась утром, в 16:00 всё равно приходят новые слова", async () => {
+  saved.push(...GALYA.splice(0));
+  GALYA.push(...Array.from({ length: 10 }, (_, i) => sample(`g${i}`)));
+  try {
+    const iso16Madrid = "2026-10-27T15:00:00Z";
+    const today = Math.floor(Date.UTC(2026, 9, 27) / 86400000);
+    kv.set("deck:5", JSON.stringify({
+      cards: Object.fromEntries(GALYA.slice(0, 5).map((w) => [w.id, [1, today + 5]])),
+      session: null,
+      day: today,
+      fresh: 5,
+    }));
+    const waits = [];
+    await bot.scheduled({ scheduledTime: Date.parse(iso16Madrid) },
+      { ...env, GALYA_CHAT_ID: "5" }, { waitUntil: (p) => waits.push(p) });
+    await Promise.all(waits);
+    assert.equal(calls.length, 1);
+    assert.equal(calls[0].body.chat_id, "5");
+    assert.match(calls[0].body.text, /Новых слов: 5/);
+    const deckAfter = JSON.parse(kv.get("deck:5"));
+    assert.equal(deckAfter.fresh, 0);
+  } finally {
+    GALYA.length = 0;
+    GALYA.push(...saved.splice(0));
+  }
+});
+
 test("папа: фото при изучении и открытии разбора, без фото в вопросе повторения", async () => {
   env.PAPA_CHAT_ID = "9";
   try {

@@ -627,10 +627,19 @@ async function sendDeckDailyTo(env, now, chat, book) {
   const words = await book.words(env);
   if (!words.length) return;
   const deck = await book.load(env, chat);
-  const today = dayNumber(new Date(), env.TIMEZONE);
-  const p = deckProgress(deck, words, today, book.intervals);
+  const today = dayNumber(now, env.TIMEZONE);
   const shifts = deckShifts(own, now);
-  const fresh = Math.min(freshLeft(deck, today, perDay(own), shifts), p.fresh);
+  const limit = perDay(own);
+  // Если ученик уже занимался сегодня до планового часа (например, утром доделывал вчерашние слова),
+  // в час рассылки открываем новую смену, чтобы дневная порция всё равно пришла.
+  const floor = limit * (shifts - 1);
+  if ((deck.day === today && deck.fresh > floor) || (deck.session && deck.session.day === today)) {
+    if (deck.day === today && deck.fresh > floor) deck.fresh = floor;
+    deck.session = null;
+    await book.save(env, chat, deck);
+  }
+  const p = deckProgress(deck, words, today, book.intervals);
+  const fresh = Math.min(freshLeft(deck, today, limit, shifts), p.fresh);
   if (!fresh && !p.due) {
     if (p.fresh || deck.toldEmpty === words.length) return;
     deck.toldEmpty = words.length;
