@@ -671,6 +671,12 @@ function gSubmitGrammarForm(unit, group, values) {
   gSave(); render();
 }
 const G_UNIT_ICONS = {
+  '115_pienso_en_ti': '🪢',
+  '114_para_ti_por': '🎀',
+  '113_pedro_elvira_autobus': '🚌',
+  '112_encima_dentro_caja': '📦',
+  '111_tijuana_desde_playa': '🗾',
+  '110_a_las_cinco': '🕓',
   '099_trabajado_comido': '🧱',
   '100_aqui_ahi_alli': '🗺️',
   '101_hoy_ayer_entonces': '🕒',
@@ -1079,7 +1085,9 @@ function gComicVerbs(group) {
     const used = nth <= (counts.get(verb) || 0);
     return `<strong class="gcomic-word${used ? ' is-used' : ''}" data-comic-verb="${esc(verb)}" data-comic-copy="${i}" lang="es" aria-label="${esc(verb)}${used ? ', использовано' : ', доступно'}">${used ? `<s>${esc(verb)}</s>` : esc(verb)}</strong>`;
   });
-  return `<div class="gcomic-bank" aria-label="Глаголы для комикса, использованные зачёркнуты"><span>Verbos</span>${words.join('')}</div>`;
+  const label = group.comicBankLabel || 'Verbos';
+  const description = group.comicBankLabel ? 'Слова упражнения, использованные зачёркнуты' : 'Глаголы для комикса, использованные зачёркнуты';
+  return `<div class="gcomic-bank" aria-label="${description}"><span lang="es">${esc(label)}</span>${words.join('')}</div>`;
 }
 function gShortInstruction(text) {
   const parts = String(text || "").trim().match(/[^.!?]+[.!?]+(?=\s|$)|[^.!?]+$/g);

@@ -79,6 +79,7 @@
 | `accentContrasts` | массив [accentContrast] | нет |
 | `referenceTable` | referenceTable | нет |
 | `comicPreview` | объект | нет |
+| `comicBankLabel` | строка | нет |
 | `comicVerbs` | массив [строка] | нет |
 
 ## question
