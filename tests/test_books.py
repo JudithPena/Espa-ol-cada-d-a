@@ -272,15 +272,15 @@ def test_la_capsula_finishes_anthology_with_full_original_and_study_notes():
                         matches = list(re.finditer(
                             r'(?<!\w)' + re.escape(phrase) + r'(?!\w)',
                             block[lang], re.IGNORECASE))
-                        assert matches, (number, block['title'], lang, note['term'], phrase)
+                        assert matches, (number, block['es'][:60], lang, note['term'], phrase)
                         for m in matches:
                             assert all(m.end() <= a or m.start() >= z for a, z in marked), (
-                                'overlapping highlights', number, block['title'],
+                                'overlapping highlights', number, block['es'][:60],
                                 lang, note['term'], phrase)
                             marked.append((m.start(), m.end()))
             for pronoun in block['pronouns']:
                 assert pronoun['es'] in block['es'], (
-                    number, block['title'], pronoun['es'])
+                    number, block['es'][:60], pronoun['es'])
                 assert all(pronoun.get(k) for k in ('translation', 'base', 'explanation'))
         assert len(chapter['exercises']) == 1
         quiz = chapter['exercises'][0]
@@ -352,13 +352,13 @@ def test_laura_la_mujer_invisible_complete_chapters_full_text_notes_and_quizzes(
                         matches = list(re.finditer(
                             r'(?<!\w)' + re.escape(substring) + r'(?!\w)',
                             block[lang], re.IGNORECASE))
-                        assert matches, (number, block['title'], lang, note['term'], substring)
+                        assert matches, (number, block['es'][:60], lang, note['term'], substring)
                         for match in matches:
                             assert all(match.end() <= i or match.start() >= j for i, j in marked), (
-                                'overlapping vocabulary highlights', number, block['title'], lang, note['term'])
+                                'overlapping vocabulary highlights', number, block['es'][:60], lang, note['term'])
                             marked.append((match.start(), match.end()))
             for pronoun in block['pronouns']:
-                assert pronoun['es'] in block['es'], (number, block['title'], pronoun['es'])
+                assert pronoun['es'] in block['es'], (number, block['es'][:60], pronoun['es'])
                 assert all(pronoun.get(k) for k in ('translation', 'base', 'explanation'))
         assert len(chapter['exercises']) == 1
         exercise = chapter['exercises'][0]
@@ -424,13 +424,13 @@ def test_tierras_desconocidas_completed_source_links_and_publisher_quizzes():
                     assert note['term'] and note['explanation'] and note[lang]
                     for mark in note[lang]:
                         matches = list(re.finditer(r'(?<!\w)' + re.escape(mark) + r'(?!\w)', block[lang], re.I))
-                        assert matches, (number, block['title'], lang, note['term'], mark)
+                        assert matches, (number, block['es'][:60], lang, note['term'], mark)
                         for m in matches:
                             assert all(m.end() <= a or m.start() >= b for a, b in spans), (
-                                'Overlapping notes', number, block['title'], lang, mark)
+                                'Overlapping notes', number, block['es'][:60], lang, mark)
                             spans.append((m.start(), m.end()))
             for pronoun in block['pronouns']:
-                assert pronoun['es'] in block['es'], (number, block['title'], pronoun['es'])
+                assert pronoun['es'] in block['es'], (number, block['es'][:60], pronoun['es'])
                 assert all(pronoun.get(k) for k in ('base', 'translation', 'explanation'))
         assert len(chapter['exercises']) == 1
         ex = chapter['exercises'][0]
@@ -496,7 +496,7 @@ def test_el_cofre_complete_chapters_source_and_publisher_quizzes():
                     for marker in note[lang]:
                         assert re.search(r'(?<!\w)' + re.escape(marker) + r'(?!\w)',
                                          block[lang], re.I), (
-                            number, block['title'], note['term'], lang, marker)
+                            number, block['es'][:60], note['term'], lang, marker)
             for pronoun in block['pronouns']:
                 assert pronoun['es'] and pronoun['translation'] and pronoun['explanation']
                 assert pronoun['base'] and pronoun['es'] in block['es']
@@ -557,9 +557,9 @@ def test_el_reloj_complete_chapters_source_notes_pronouns_and_quizzes():
                 for lang in ('es', 'ru'):
                     for mark in note[lang]:
                         assert re.search(r'(?<!\w)' + re.escape(mark) + r'(?!\w)', block[lang], re.I), (
-                            number, block['title'], lang, note['term'], mark)
+                            number, block['es'][:60], lang, note['term'], mark)
             for pronoun in block['pronouns']:
-                assert pronoun['es'] in block['es'], (number, block['title'], pronoun['es'])
+                assert pronoun['es'] in block['es'], (number, block['es'][:60], pronoun['es'])
                 assert pronoun['translation'] and pronoun['explanation']
         assert len(chapter['exercises']) == 1
         exercise = chapter['exercises'][0]
@@ -770,14 +770,17 @@ def test_remaining_book_vocabulary_respects_cumulative_prior_course_levels():
         assert terms_to_retain.issubset(notes), (book_id, chapter_id)
 
 
-def test_book_chapters_have_complete_readable_blocks():
+def test_book_chapters_have_complete_readable_blocks_without_editorial_titles():
     books = load_books()
     assert books
     for book in books:
         assert book['title'] and book['author'] and book['id']
         assert book['level'] and book['vocabulary_min_level']
+        if 'story' in book:
+            assert all('title' not in block for block in book['story']['blocks'])
         for block in (block for chapter in book['chapters'] for block in chapter['blocks']):
-            assert all(block[key].strip() for key in ('title', 'es', 'ru'))
+            assert 'title' not in block
+            assert all(block[key].strip() for key in ('es', 'ru'))
             pronouns = block.get('pronouns')
             if isinstance(pronouns, str):
                 assert pronouns.strip()
@@ -977,7 +980,7 @@ def test_lola_dialogue_turns_are_compact_in_both_languages():
             for lang in ('es', 'ru'):
                 # An actual change of scene may deserve a paragraph; none of Lola's
                 # reviewed adjacent turns here has one. Narration boundaries remain legal.
-                assert not re.search(r'(?m)^[ \t]*[—–][^\n]*\n[ \t]*\n[ \t]*[—–]', block[lang]), (chapter['number'], block['title'], lang)
+                assert not re.search(r'(?m)^[ \t]*[—–][^\n]*\n[ \t]*\n[ \t]*[—–]', block[lang]), (chapter['number'], block['es'][:60], lang)
     first = lola['chapters'][0]['blocks']
     assert '–¿Y…? –pregunta Lola.\n–Que va a venir' in first[3]['es']
     assert '— И?.. — спрашивает Лола.\n— Говорит, придёт' in first[3]['ru']
@@ -1073,7 +1076,7 @@ def test_tres_cerditos_dialogue_is_compact_and_paragraphs_are_real():
     blocks = _story()['story']['blocks']
     for block in blocks:
         for lang in ('es', 'ru'):
-            assert not re.search(r'(?m)^[ \t]*[-—–][^\n]*\n[ \t]*\n[ \t]*[-—–]', block[lang]), (block['title'], lang)
+            assert not re.search(r'(?m)^[ \t]*[-—–][^\n]*\n[ \t]*\n[ \t]*[-—–]', block[lang]), (block['es'][:60], lang)
     assert '- ¡Cerdito, ábreme la puerta!\n- No, no, no, no te voy a abrir.\n- Pues si no me abres' in blocks[1]['es']
     assert '— Поросёнок, открой мне дверь!\n— Нет, нет, нет, не открою.\n— Ну, раз ты мне не откроешь' in blocks[1]['ru']
     assert blocks[0]['es'].count('\n\n') == 1 and blocks[0]['ru'].count('\n\n') == 1
@@ -1097,7 +1100,7 @@ def test_tres_cerditos_vocabulary_marks_and_pronouns():
             for lang in ('es', 'ru'):
                 assert note[lang], (note['term'], lang)
                 for mark in note[lang]:
-                    assert found(block[lang], mark), (block['title'], lang, mark)
+                    assert found(block[lang], mark), (block['es'][:60], lang, mark)
     assert len(terms) == len(set(terms))
     # A2 threshold: useful words from A2 up are explained, not only rare ones.
     assert {'el cerdito', 'la paja', 'la madera', 'el ladrillo', 'soplar', 'derribar', 'venirse abajo',
@@ -1206,7 +1209,7 @@ def test_pobre_ana_first_chapter_contains_the_complete_source_in_order():
     assert 'Él trabaja en un hospital' in original  # опечатка книги (El) исправлена
     assert len(blocks) == 7 and all(len(b['es'].split()) >= 60 for b in blocks)
     for block in blocks:
-        assert block['es'].count('\n\n') == block['ru'].count('\n\n'), block['title']
+        assert block['es'].count('\n\n') == block['ru'].count('\n\n'), block['es'][:60]
         for lang in ('es', 'ru'):
             assert not re.search(r'(?m)^[ \t]*[—–][^\n]*\n[ \t]*\n[ \t]*[—–]', block[lang])
     assert 'le grita:\n—¡Ana, levanta' in blocks[1]['es'] and 'на неё:\n— Ана, подними' in blocks[1]['ru']
@@ -1229,7 +1232,7 @@ def test_pobre_ana_second_chapter_contains_the_complete_source_in_order():
     assert 'Él le dice:' in original and 'El le dice' not in original  # опечатка книги исправлена
     assert len(blocks) == 5 and all(len(b['es'].split()) >= 60 for b in blocks)
     for block in blocks:
-        assert block['es'].count('\n\n') == block['ru'].count('\n\n'), block['title']
+        assert block['es'].count('\n\n') == block['ru'].count('\n\n'), block['es'][:60]
         for lang in ('es', 'ru'):
             assert not re.search(r'(?m)^[ \t]*[—–][^\n]*\n[ \t]*\n[ \t]*[—–]', block[lang])
     terms = {n['term'] for b in blocks for n in b['notes'] if isinstance(n, dict)}
@@ -1254,7 +1257,7 @@ def test_pobre_ana_third_chapter_contains_the_complete_source_in_order():
     assert 'Los Ángeles' in original and 'Los Angeles' not in original and '¡Oh, no!' in original
     assert len(blocks) == 11 and all(len(b['es'].split()) >= 60 for b in blocks)
     for block in blocks:
-        assert block['es'].count('\n\n') == block['ru'].count('\n\n'), block['title']
+        assert block['es'].count('\n\n') == block['ru'].count('\n\n'), block['es'][:60]
         for lang in ('es', 'ru'):
             assert not re.search(r'(?m)^[ \t]*[—–][^\n]*\n[ \t]*\n[ \t]*[—–]', block[lang])
     terms = {n['term'] for b in blocks for n in b['notes'] if isinstance(n, dict)}
@@ -1279,7 +1282,7 @@ def test_pobre_ana_fourth_chapter_contains_the_complete_source_in_order():
     assert original.endswith('En la noche está muy cansada y duerme muy bien.')
     assert len(blocks) == 4 and all(len(b['es'].split()) >= 60 for b in blocks)
     for block in blocks:
-        assert block['es'].count('\n\n') == block['ru'].count('\n\n'), block['title']
+        assert block['es'].count('\n\n') == block['ru'].count('\n\n'), block['es'][:60]
     terms = {n['term'] for b in blocks for n in b['notes'] if isinstance(n, dict)}
     earlier = {n['term'] for ch in _ana()['chapters'][:3] for b in ch['blocks'] for n in b['notes'] if isinstance(n, dict)}
     assert not terms & earlier
@@ -1304,7 +1307,7 @@ def test_pobre_ana_fifth_chapter_contains_the_complete_source_in_order():
         assert fixed in original
     assert len(blocks) == 5 and all(len(b['es'].split()) >= 60 for b in blocks)
     for block in blocks:
-        assert block['es'].count('\n\n') == block['ru'].count('\n\n'), block['title']
+        assert block['es'].count('\n\n') == block['ru'].count('\n\n'), block['es'][:60]
         for lang in ('es', 'ru'):
             assert not re.search(r'(?m)^[ \t]*[—–][^\n]*\n[ \t]*\n[ \t]*[—–]', block[lang])
     terms = {n['term'] for b in blocks for n in b['notes'] if isinstance(n, dict)}
@@ -1329,7 +1332,7 @@ def test_pobre_ana_sixth_chapter_contains_the_complete_source_in_order():
     assert 'Los tres andan a la casa de Patricia.' in original
     assert len(blocks) == 5 and all(len(b['es'].split()) >= 60 for b in blocks)
     for block in blocks:
-        assert block['es'].count('\n\n') == block['ru'].count('\n\n'), block['title']
+        assert block['es'].count('\n\n') == block['ru'].count('\n\n'), block['es'][:60]
         for lang in ('es', 'ru'):
             assert not re.search(r'(?m)^[ \t]*[—–][^\n]*\n[ \t]*\n[ \t]*[—–]', block[lang])
     terms = {n['term'] for b in blocks for n in b['notes'] if isinstance(n, dict)}
@@ -1364,7 +1367,7 @@ def test_pobre_ana_last_chapters_contain_the_complete_source_in_order():
             assert original.startswith(start) and original.endswith(end)
             assert all(len(b['es'].split()) >= 60 for b in chapter['blocks'])
             for block in chapter['blocks']:
-                assert block['es'].count('\n\n') == block['ru'].count('\n\n'), block['title']
+                assert block['es'].count('\n\n') == block['ru'].count('\n\n'), block['es'][:60]
             assert not terms & earlier, n
         earlier |= terms
     text7 = ' '.join(b['es'] for b in book['chapters'][6]['blocks'])
@@ -1397,9 +1400,9 @@ def test_pobre_ana_highlights_exist_and_never_overlap():
                     if chosen is not None:
                         assert max(chosen) < len(found), (note['term'], mark)
                         found = [found[i] for i in chosen]
-                    assert found, (block['title'], lang, mark)
+                    assert found, (block['es'][:60], lang, mark)
                     for at, end in found:
-                        assert all(end <= a or b <= at for a, b in taken), (block['title'], lang, mark)
+                        assert all(end <= a or b <= at for a, b in taken), (block['es'][:60], lang, mark)
                         taken.append((at, end))
         terms += [n['term'] for n in block['notes'] if isinstance(n, dict)]
         for item in block['pronouns']:

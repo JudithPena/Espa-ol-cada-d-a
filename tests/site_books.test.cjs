@@ -28,7 +28,7 @@ test('chapter vocabulary marks all appear in the rendered source and translation
   for (const block of book.blocks) for (const lang of ['es', 'ru']) {
     const html = ctx.bookText(block[lang], ctx.bookMarks(block, lang));
     for (const note of block.notes) if (typeof note !== 'string') {
-      for (const mark of note[lang]) assert.ok(html.includes(`<strong>${ctx.esc(mark)}</strong>`), `${block.title} ${lang}: ${mark}`);
+      for (const mark of note[lang]) assert.ok(html.includes(`<strong>${ctx.esc(mark)}</strong>`), `${block.es.slice(0,60)} ${lang}: ${mark}`);
     }
   }
 });
@@ -84,7 +84,7 @@ test('published book vocabulary renders every selected form', () => {
       for (const block of chapter.blocks) for (const lang of ['es','ru']) {
         const html = ctx.bookText(block[lang], ctx.bookMarks(block, lang));
         for (const note of block.notes) if (typeof note !== 'string') for (const mark of note[lang])
-          assert.ok(html.includes(`<strong>${ctx.esc(mark)}</strong>`), `${folder.name}/${file}: ${block.title} ${lang}: ${mark}`);
+          assert.ok(html.includes(`<strong>${ctx.esc(mark)}</strong>`), `${folder.name}/${file}: ${block.es.slice(0,60)} ${lang}: ${mark}`);
       }
     }
   }
@@ -127,7 +127,7 @@ test('all published book annotations exist without duplicates or overlapping spa
     const spans = [];
     for (const [unit, note] of block.notes.entries()) {
       if (typeof note === 'string') continue;
-      assert.equal(new Set(note[lang]).size, note[lang].length, `${block.title}: duplicate annotation`);
+      assert.equal(new Set(note[lang]).size, note[lang].length, `${block.es.slice(0,60)}: duplicate annotation`);
       for (const mark of note[lang]) {
         let found = false, occurrence = 0;
         const selected = note.occurrences?.[lang]?.[mark];
@@ -140,13 +140,13 @@ test('all published book annotations exist without duplicates or overlapping spa
           seen.push(index);
           found = true; spans.push({at,end,unit,mark});
         }
-        if (selected) assert.deepEqual([...new Set(selected)].sort((a,b)=>a-b),seen, `${block.title}: invalid occurrence selection`);
-        assert.ok(found, `${block.title}: ${lang} missing ${note.term}: ${mark}`);
+        if (selected) assert.deepEqual([...new Set(selected)].sort((a,b)=>a-b),seen, `${block.es.slice(0,60)}: invalid occurrence selection`);
+        assert.ok(found, `${block.es.slice(0,60)}: ${lang} missing ${note.term}: ${mark}`);
       }
     }
     spans.sort((a,b)=>a.at-b.at || b.end-a.end);
     for (let i=1;i<spans.length;i++) assert.ok(spans[i].at >= spans[i-1].end,
-      `${block.title}: ${lang} conflicting notes ${JSON.stringify(spans.slice(i-1,i+1))}`);
+      `${block.es.slice(0,60)}: ${lang} conflicting notes ${JSON.stringify(spans.slice(i-1,i+1))}`);
   }
 });
 
@@ -214,16 +214,17 @@ test('chapter labels omit missing titles and technical placeholders without inve
   assert.equal(ctx.bookChapterLabel({number:1,title:'El niño que vivió'}),'Глава 1. El niño que vivió');
 });
 
-test('reading parts are numbered in order independently of author chapter numbers', () => {
+test('reading parts show sequential numbers without editorial titles', () => {
   const chapter = JSON.parse(fs.readFileSync('content/books/lola-lago-vacaciones-al-sol/chapters/001.json', 'utf8'));
+  chapter.blocks[0].title = 'Старый подзаголовок';
   const context = {esc:ctx.esc, view:{book:'vacaciones',bookChapter:'1'},
     COURSE:{books:[{id:'vacaciones',title:'Lola Lago - Vacaciones al sol',chapters:[chapter]}]}};
   vm.createContext(context); vm.runInContext(readerSource, context);
   const html = context.bookView();
-  assert.deepEqual([...html.matchAll(/class="book-part">([^<]+)<\/span>/g)].map(m=>m[1]),
+  assert.deepEqual([...html.matchAll(/<h3 class="book-part">([^<]+)<\/h3>/g)].map(m=>m[1]),
     ['Часть 1 из 3', 'Часть 2 из 3', 'Часть 3 из 3']);
   assert.match(html, /Lola Lago - Vacaciones al sol · Глава 1<\/p>/);
-  assert.doesNotMatch(html, /role="tablist"|Sin título|Untitled/);
+  assert.doesNotMatch(html, /role="tablist"|Sin título|Untitled|Старый подзаголовок/);
   assert.equal((html.match(/<summary>Перевод<\/summary>/g) || []).length, 3);
   assert.equal((html.match(/<details class="book-pronouns">/g) || []).length, 1);
   chapter.number = 2;
@@ -306,7 +307,7 @@ test('story vocabulary renders every selected form', () => {
   for (const block of story.blocks) for (const lang of ['es','ru']) {
     const html = ctx.bookText(block[lang], ctx.bookMarks(block, lang));
     for (const note of block.notes) if (typeof note !== 'string') for (const mark of note[lang])
-      assert.ok(html.includes(`<strong>${ctx.esc(mark)}</strong>`), `${block.title} ${lang}: ${mark}`);
+      assert.ok(html.includes(`<strong>${ctx.esc(mark)}</strong>`), `${block.es.slice(0,60)} ${lang}: ${mark}`);
   }
 });
 
