@@ -1,0 +1,17 @@
+# Иллюстрации к упражнениям 100, 104 и 106
+
+Встроенный ImageGen создал три листа с оригинальными сценами. Из клеток подготовлена 21 иллюстрация WebP. В каждом задании есть текстовое описание ситуации. В карточке 100.2.8 положение под балконом передаётся текстом.
+
+| Юнит | Файлы |
+|---|---|
+| 100 | [art/100](../../../content/grammar/art/100) |
+| 104 | [art/104](../../../content/grammar/art/104) |
+| 106 | [art/106](../../../content/grammar/art/106) |
+
+## Запросы к ImageGen
+
+1. Create ONE clean educational picture atlas, an EXACT 3 columns by 3 rows contact sheet, all 9 square tiles same size, split by straight seamless boundaries at exactly thirds, edge-to-edge, no gutters, no text, no letters, no speech balloons. Soft gouache and colored pencil, warm cream, muted terracotta, olive and navy. Each tile an independent simple scene with very readable focal point. Row 1 L to R: a child next to a water fountain with another person pointing at it from a few steps away; two hikers looking at a very distant mountain cabin; a parent holding out a hand toward the open seat immediately next to them. Row 2 L to R: a child sleeping on the lower bed of a bunk bed; a cardboard package clearly resting on TOP of a table; a small country house surrounded on all sides by mountain peaks. Row 3 L to R: two students seated face to face across a table; two people sheltering INSIDE a tent in rain, view through entrance; a girl standing clearly behind an adult, both visible. Art for Spanish spatial adverb practice, geometrically precise staging.
+
+2. ONE educational contact sheet, a precise 3x3 grid of 9 square tiles, independent edge-to-edge scenes with boundaries at thirds, no text, no letters, no speech balloons. Warm cream ground, soft editorial gouache and colored pencil. Row one: an adult swamped by a huge pile of sweets on a plate; shoes clearly far too small for a person's feet; a low shelf and a taller person nearly bumping their head against it. Row two: a person with only a tiny drop of coffee left in a big pot; a child listening carefully to an older adult and leaning in; a singer making an obviously bad sound with two others covering their ears. Row three: a person whispering into a friend's ear in the library; a young adult very slowly and carefully typing one finger at a time; a car heading fast on an empty clear road, seen at a safe distance. Bold clear staging and distinct subjects. Art for Spanish practice on intensity and manner.
+
+3. One precise 3 by 3 sheet of nine independent square editorial educational gouache panels, boundaries at exactly thirds, no gutters. Warm cream, terracotta, muted green and blue. No writing, numbers or speech bubbles. Each panel is self-contained. Row 1: a pair of friends looking across a large open field at a curious tiny dot far away; hikers at the foot of a distant hill looking up at a woman high up on the ridge; person holding two plates directly next to an open empty kitchen cabinet. Row 2: a person standing in the deep shade underneath a broad tree gesturing for a friend in sunlight to join; two teenagers looking down a school hallway with the target door clearly straight AHEAD of them; a girl clearly standing BELOW a short open stairway, surrounded by the visible stair treads above her. Row 3: a woman carefully drawing an unusually lifelike outline of a cat on an easel with the cat beside her; a runner moving very fast on a track, leaving the other runners far behind; a single nice hardcover book in a bookstore display with a prominently visible blank cream price tag.

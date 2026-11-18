@@ -672,6 +672,16 @@ function gSubmitGrammarForm(unit, group, values) {
 }
 const G_UNIT_ICONS = {
   '099_trabajado_comido': '🧱',
+  '100_aqui_ahi_alli': '🗺️',
+  '101_hoy_ayer_entonces': '🕒',
+  '102_ya_todavia_aun': '⌛',
+  '103_siempre_a_veces': '📆',
+  '104_muy_mucho_bastante': '🎚️',
+  '105_muy_mucho_isimo': '🎛️',
+  '106_bien_facilmente': '🎵',
+  '107_mas_rapido_mejor_peor': '📏',
+  '108_no_nunca_jamas': '🚫',
+  '109_yo_si_tambien_tampoco': '💬',
   '098_trabajando_comiendo': '🏃',
   '097_quiero_ir': '🛤️',
   '096_suelo_comer': '🔁',
