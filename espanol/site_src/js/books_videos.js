@@ -24,11 +24,60 @@ const BOOK_LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
 const bookById = id => (COURSE.books || []).find(b => b.id === id);
 // Открытый текст: рассказ целиком или выбранная глава книги.
 const bookCurrentText = () => { const b = bookById(view.book); return b?.story || b?.chapters.find(c => c.id === view.bookChapter); };
+const bookSessionReading = new Map();
+let pendingBookResume = null;
+const bookReadingKey = book => `book-reading:${book.id}`;
+function bookReading(book) {
+  if (bookSessionReading.has(book.id)) return bookSessionReading.get(book.id);
+  try {
+    const state = JSON.parse(localStorage.getItem(bookReadingKey(book)));
+    if (Array.isArray(state?.read)) return state;
+  } catch { /* Хранилище может быть недоступно. */ }
+  return {read: [], position: null};
+}
+function bookSaveReading(book, state) {
+  try { localStorage.setItem(bookReadingKey(book), JSON.stringify(state)); bookSessionReading.delete(book.id); }
+  catch { bookSessionReading.set(book.id, state); }
+}
+const bookTextKey = (book, chapter) => book.story ? "story" : chapter.id;
+function bookReadingStats(book, state = bookReading(book)) {
+  if (book.kind === "collection") {
+    const members = book.books.map(bookById).filter(Boolean).map(b => bookReadingStats(b));
+    return {read: members.filter(s => s.total > 0 && s.read === s.total).length, total: book.books.length, started: members.some(s => s.started)};
+  }
+  const texts = book.story ? [book.story] : book.chapters;
+  const read = texts.filter(c => state.read.includes(bookTextKey(book, c))).length;
+  const started = read > 0 || texts.some(c => bookTextKey(book, c) === state.position?.chapter);
+  return {read, started, total: book.story ? 1 : (book.chapter_catalog || book.chapters).length};
+}
+function bookReadingLabel(book, overview = false, state) {
+  const {read, total, started} = bookReadingStats(book, state);
+  if (!total || (!started && (!overview || book.kind === "collection"))) return "";
+  if (read === total) return "✓ Прочитано";
+  if (book.story) return "Чтение начато";
+  const noun = book.kind === "collection" ? (total === 1 ? "рассказа" : "рассказов") : (total === 1 ? "главы" : "глав");
+  return `${overview ? "Прочитано " : ""}${read} из ${total} ${noun}`;
+}
+function bookResumePosition(book, state = bookReading(book)) {
+  const {chapter, block} = state.position || {};
+  const saved = (book.story ? [book.story] : book.chapters).find(c => bookTextKey(book, c) === chapter && !state.read.includes(chapter));
+  if (saved && Number.isInteger(block) && block >= 0) return {chapter, block};
+  if (!book.story && bookReadingStats(book, state).read > 0) {
+    const next = book.chapters.find(c => !state.read.includes(c.id));
+    if (next) return {chapter: next.id, block: 0};
+  }
+  return null;
+}
+function bookReadingOverview(book, state) {
+  const label = bookReadingLabel(book, true, state);
+  return `<p class="book-reading-label" role="status" data-book-reading-summary ${label ? "" : "hidden"}>${label}</p>${book.kind === "collection" ? "" : `<button class="btn book-resume" type="button" data-book-resume ${bookResumePosition(book, state) ? "" : "hidden"}>Продолжить чтение</button>`}`;
+}
 function bookCardsView(books) {
   return `<div class="menu">${books.map(b => {
     const count = (b.chapter_catalog || b.chapters).length;
     const label = b.kind === "collection" ? `${b.books.length} рассказов` : b.story ? "рассказ" : `${count} ${plural(count, "глава", "главы", "глав")}`;
-    return `<button class="mcard book-card" data-book-id="${esc(b.id)}">${b.cover ? `<img class="book-cover" src="${esc(b.cover)}" alt="">` : `<span class="mi" aria-hidden="true">${esc(b.story?.icon || b.icon || "📖")}</span>`}<span><b>${esc(bookTitle(b))}</b><small>${b.series && !b.collection ? esc(b.series.title) + " · " : ""}${esc(b.author)} · ${label}</small></span><span aria-hidden="true">›</span></button>`;
+    const reading = bookReadingLabel(b);
+    return `<button class="mcard book-card" data-book-id="${esc(b.id)}">${b.cover ? `<img class="book-cover" src="${esc(b.cover)}" alt="">` : `<span class="mi" aria-hidden="true">${esc(b.story?.icon || b.icon || "📖")}</span>`}<span><b>${esc(bookTitle(b))}</b><small>${b.series && !b.collection ? esc(b.series.title) + " · " : ""}${esc(b.author)} · ${label}</small>${reading ? `<small class="book-reading-label">${reading}</small>` : ""}</span><span aria-hidden="true">›</span></button>`;
   }).join("")}</div>`;
 }
 function bookLevelView() {
@@ -37,7 +86,7 @@ function bookLevelView() {
 }
 function bookCollectionView(book) {
   const members = book.books.map(bookById).filter(Boolean);
-  return `<button class="btn ghost sm back" data-book-nav="level">← Книги уровня ${esc(book.level)}</button><section class="book-overview"><div class="book-intro">${book.cover ? `<img class="book-cover-large" src="${esc(book.cover)}" alt="">` : ""}<div class="book-intro-copy"><h2>${esc(book.title)}</h2><p class="muted">${esc(book.author)} · ${esc(book.level)}</p>${book.annotation ? `<p class="book-annotation">${esc(book.annotation)}</p>` : ""}</div></div></section><h3>Рассказы сборника</h3>${bookCardsView(members)}`;
+  return `<button class="btn ghost sm back" data-book-nav="level">← Книги уровня ${esc(book.level)}</button><section class="book-overview"><div class="book-intro">${book.cover ? `<img class="book-cover-large" src="${esc(book.cover)}" alt="">` : ""}<div class="book-intro-copy"><h2>${esc(book.title)}</h2><p class="muted">${esc(book.author)} · ${esc(book.level)}</p>${book.annotation ? `<p class="book-annotation">${esc(book.annotation)}</p>` : ""}${bookReadingOverview(book)}</div></div></section><h3>Рассказы сборника</h3>${bookCardsView(members)}`;
 }
 function bookChapterLabel(chapter) {
   const raw = typeof chapter.title === "string" ? chapter.title.trim() : "";
@@ -63,13 +112,24 @@ function bookChaptersView() {
   if (b.kind === "collection") return bookCollectionView(b);
   const catalog = b.chapter_catalog || b.chapters;
   const available = new Set(b.chapters.map(c => c.id));
-  return `${b.collection ? `<button class="btn ghost sm back" data-book-id="${esc(b.collection)}">← Рассказы сборника</button>` : `<button class="btn ghost sm back" data-book-nav="level">← Книги уровня ${esc(b.level)}</button>`}<section class="book-overview"><div class="book-intro">${b.cover ? `<img class="book-cover-large" src="${esc(b.cover)}" alt="">` : ""}<div class="book-intro-copy"><h2>${esc(bookTitle(b))}</h2><p class="muted">${b.series ? esc(b.series.title) + " · " : ""}${esc(b.author)}</p>${b.annotation ? `<p class="book-annotation">${esc(b.annotation)}</p>` : ""}</div></div></section>${bookSeriesView(b)}<h3>Главы</h3>${catalog.length ? `<div class="menu">${catalog.map(c => { const ready = available.has(c.id); return `<button class="mcard book-chapter-card" ${ready ? `data-book-chapter="${esc(c.id)}"` : 'disabled'}><span class="mi" aria-hidden="true">${esc(c.icon || "📖")}</span><span class="book-chapter-label"><b>${esc(bookChapterLabel(c))}</b>${ready ? "" : '<small class="book-chapter-soon">Скоро</small>'}</span><span class="book-chapter-arrow" aria-hidden="true">${ready ? "›" : ""}</span></button>`; }).join("")}</div>` : '<p class="muted">Опубликованных глав пока нет.</p>'}`;
+  const state = bookReading(b);
+  const cards = catalog.map(c => {
+    const ready = available.has(c.id), label = esc(bookChapterLabel(c));
+    const card = `<button class="mcard book-chapter-card" ${ready ? `data-book-chapter="${esc(c.id)}"` : 'disabled'}><span class="mi" aria-hidden="true">${esc(c.icon || "📖")}</span><span class="book-chapter-label"><b>${label}</b>${ready ? "" : '<small class="book-chapter-soon">Скоро</small>'}</span><span class="book-chapter-arrow" aria-hidden="true">${ready ? "›" : ""}</span></button>`;
+    const read = state.read.includes(c.id);
+    return `<div class="book-chapter-row">${card}${ready ? `<button class="book-read-toggle" type="button" data-book-toggle-read="${esc(c.id)}" aria-label="Отметка о прочтении. ${label}" aria-pressed="${read}" title="${read ? "Снять отметку о прочтении" : "Отметить прочитанной"}"><span aria-hidden="true">✓</span></button>` : ""}</div>`;
+  }).join("");
+  return `${b.collection ? `<button class="btn ghost sm back" data-book-id="${esc(b.collection)}">← Рассказы сборника</button>` : `<button class="btn ghost sm back" data-book-nav="level">← Книги уровня ${esc(b.level)}</button>`}<section class="book-overview"><div class="book-intro">${b.cover ? `<img class="book-cover-large" src="${esc(b.cover)}" alt="">` : ""}<div class="book-intro-copy"><h2>${esc(bookTitle(b))}</h2><p class="muted">${b.series ? esc(b.series.title) + " · " : ""}${esc(b.author)}</p>${b.annotation ? `<p class="book-annotation">${esc(b.annotation)}</p>` : ""}${bookReadingOverview(b, state)}</div></div></section>${bookSeriesView(b)}<h3>Главы</h3>${catalog.length ? `<div class="menu">${cards}</div>` : '<p class="muted">Опубликованных глав пока нет.</p>'}`;
 }
 // Переход по разделу книг: меняет экран, а запись в историю (адрес #books/…) делает navSync() в render().
-function bookGo(level = null, book = null, chapter = null) {
-  bookRoute(["books", level, book, chapter]); render(); window.scrollTo(0, 0);
+function bookGo(level = null, book = null, chapter = null, block = null) {
+  bookRoute(["books", level, book, chapter]);
+  pendingBookResume = block;
+  render();
+  if (block === null) window.scrollTo(0, 0);
 }
 function bookRoute(parts) {
+  pendingBookResume = null;
   pendingBookRoute = COURSE.resources?.books && !dataLoaded.has(COURSE.resources.books.url) ? parts.slice() : null;
   const level = parts[1], b = bookById(parts[2]);
   view.tab = "books"; view.bookLevel = null; view.book = null; view.bookChapter = null;
@@ -97,6 +157,97 @@ function bookSync() {
   try { parts = hash.slice(1).split("/").map(decodeURIComponent); } catch (_) { parts = ["books"]; }
   bookRoute(parts);
   return true;
+}
+function bookNextChapter(book, chapter) {
+  const catalog = book.chapter_catalog || book.chapters;
+  const index = catalog.findIndex(c => c.id === chapter.id);
+  return index < 0 ? undefined : book.chapters.find(c => c.id === catalog[index + 1]?.id);
+}
+function bookSetRead(book, key, read, next) {
+  const state = bookReading(book);
+  const entries = new Set(state.read);
+  if (read) entries.add(key); else entries.delete(key);
+  if (read && state.position?.chapter === key) state.position = null;
+  if (next && !entries.has(next.id)) state.position = {chapter: next.id, block: 0};
+  state.read = [...entries];
+  bookSaveReading(book, state);
+  return state;
+}
+function bookRefreshReadingOverview(book, state) {
+  const summary = document.querySelector("[data-book-reading-summary]");
+  if (summary) {
+    summary.textContent = bookReadingLabel(book, true, state);
+    summary.hidden = !summary.textContent;
+  }
+  const resume = document.querySelector("[data-book-resume]");
+  if (resume) resume.hidden = !bookResumePosition(book, state);
+}
+function bookToggleRead(button) {
+  const book = bookById(view.book), id = button.dataset.bookToggleRead;
+  if (view.tab !== "book-chapters" || !book?.chapters.some(c => c.id === id)) return;
+  const read = button.getAttribute("aria-pressed") !== "true";
+  const state = bookSetRead(book, id, read);
+  button.setAttribute("aria-pressed", String(read));
+  button.title = read ? "Снять отметку о прочтении" : "Отметить прочитанной";
+  bookRefreshReadingOverview(book, state);
+}
+function bookFinishReading(button) {
+  const book = bookById(view.book), chapter = bookCurrentText();
+  if (view.tab !== "book" || !chapter) return;
+  const key = bookTextKey(book, chapter);
+  const read = book.story ? !bookReading(book).read.includes(key) : true;
+  const next = book.story ? undefined : bookNextChapter(book, chapter);
+  const state = bookSetRead(book, key, read, next);
+  if (next) return bookGo(book.level, book.id, next.id);
+  bookRefreshReadingOverview(book, state);
+  const status = document.querySelector("[data-book-finish-status]");
+  status.textContent = read ? (book.story ? "✓ Рассказ прочитан" : "✓ Глава прочитана") : "";
+  if (book.story) {
+    button.textContent = read ? "Снять отметку о прочтении" : "Отметить прочитанным";
+    button.classList.toggle("ghost", read);
+  }
+  else {
+    button.hidden = true;
+    document.querySelector("[data-book-finish] [data-book-nav]")?.focus({preventScroll: true});
+  }
+}
+function bookReadingOffset() {
+  return Math.max(0, document.querySelector(".top")?.getBoundingClientRect().bottom || 0) + 16;
+}
+function bookSavePosition() {
+  if (view.tab !== "book") return;
+  const panel = document.querySelector('[data-book-panel="analysis"]');
+  if (!panel || panel.hidden) return;
+  const book = bookById(view.book), chapter = bookCurrentText();
+  if (!chapter) return;
+  const key = bookTextKey(book, chapter), state = bookReading(book);
+  if (state.read.includes(key)) return;
+  const line = bookReadingOffset() + 1;
+  const blocks = panel.querySelectorAll(".book-block");
+  let block = -1;
+  for (const section of blocks) {
+    if (section.getBoundingClientRect().top > line) break;
+    block++;
+  }
+  if (block < 0 || (state.position?.chapter === key && state.position.block === block)) return;
+  state.position = {chapter: key, block};
+  bookSaveReading(book, state);
+}
+function bookResume() {
+  const book = bookById(view.book), position = book && bookResumePosition(book);
+  if (!position) return;
+  if (!book.story) return bookGo(book.level, book.id, position.chapter, position.block);
+  bookSetPanel("analysis");
+  bookScrollToPart(position.block);
+}
+function bookScrollToPart(block) {
+  const blocks = document.querySelectorAll('[data-book-panel="analysis"] .book-block');
+  const section = blocks[Math.min(block, blocks.length - 1)];
+  if (!section) return;
+  const heading = section.querySelector("h3");
+  heading.tabIndex = -1;
+  heading.focus({preventScroll: true});
+  window.scrollTo(0, Math.max(0, window.scrollY + section.getBoundingClientRect().top - bookReadingOffset()));
 }
 function bookMarkMatches(text, spec) {
   const mark = typeof spec === "string" ? spec : spec?.text;
@@ -239,9 +390,7 @@ function bookJump(targetId) {
   const root = document.querySelector("[data-book-chapter-view]");
   const target = document.getElementById(targetId);
   if (!root || !target || !root.contains(target)) return;
-  const sticky = document.querySelector(".top");
-  const offset = Math.max(0, sticky?.getBoundingClientRect().bottom || 0) + 16;
-  const top = Math.max(0, window.scrollY + target.getBoundingClientRect().top - offset);
+  const top = Math.max(0, window.scrollY + target.getBoundingClientRect().top - bookReadingOffset());
   const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   window.scrollTo({top, behavior: reduced ? "auto" : "smooth"});
   target.focus?.({preventScroll: true});
@@ -251,13 +400,27 @@ function bookJump(targetId) {
   flash.classList.add("book-jump-highlight");
   setTimeout(() => flash.classList.remove("book-jump-highlight"), 1700);
 }
+function bookFinishView(book, chapter, state) {
+  const read = state.read.includes(bookTextKey(book, chapter));
+  const next = book.story ? undefined : bookNextChapter(book, chapter);
+  const status = read ? (book.story ? "✓ Рассказ прочитан" : "✓ Глава прочитана") : "";
+  const action = book.story && read ? "Снять отметку о прочтении" : next ? "Прочитано · следующая глава →" : "Отметить прочитанным";
+  return `<footer class="book-finish" data-book-finish>
+    <p class="book-reading-label" data-book-finish-status role="status">${status}</p>
+    <div class="book-finish-actions">
+      <button type="button" class="btn${book.story && read ? " ghost" : ""}" data-book-mark-read ${read && !book.story ? "hidden" : ""}>${!book.story && !next ? "Отметить прочитанной" : action}</button>
+      ${next && read ? `<button type="button" class="btn" data-book-chapter="${esc(next.id)}">Следующая глава →</button>` : ""}
+      ${!book.story && !next ? '<button type="button" class="btn ghost" data-book-nav="chapters">К главам книги</button>' : ""}
+    </div></footer>`;
+}
 function bookView() {
   const b = bookById(view.book), chapter = b?.story || b?.chapters.find(c => c.id === view.bookChapter);
   if (!chapter) return b ? bookChaptersView() : booksView();
+  const reading = bookReading(b);
   const hasExercises = Boolean(chapter.exercises?.length);
   const total = (chapter.exercises || []).flatMap(ex => ex.questions).filter(q => q.kind !== "reflection").length;
   // Рассказ без глав: назад — к книгам уровня, в шапке только название и автор.
-  const head = b.story ? `<button class="btn ghost sm back" data-book-nav="level">← Книги уровня ${esc(b.level)}</button><section class="book-overview"><div class="book-intro">${b.cover ? `<img class="book-cover-large" src="${esc(b.cover)}" alt="">` : ""}<div class="book-intro-copy"><p>${esc(bookTitle(b))} · ${esc(b.author)}</p>${b.annotation ? `<p class="book-annotation">${esc(b.annotation)}</p>` : ""}</div></div></section>`
+  const head = b.story ? `<button class="btn ghost sm back" data-book-nav="level">← Книги уровня ${esc(b.level)}</button><section class="book-overview"><div class="book-intro">${b.cover ? `<img class="book-cover-large" src="${esc(b.cover)}" alt="">` : ""}<div class="book-intro-copy"><p>${esc(bookTitle(b))} · ${esc(b.author)}</p>${b.annotation ? `<p class="book-annotation">${esc(b.annotation)}</p>` : ""}${bookReadingOverview(b, reading)}</div></div></section>`
     : `<button class="btn ghost sm back" data-book-nav="chapters">← Главы книги</button><p>${esc(bookTitle(b))} · ${esc(bookChapterLabel(chapter))}</p>`;
   return `<div data-book-chapter-view>${head}
     ${hasExercises ? `<div class="book-tabs" role="tablist" aria-label="Содержание главы"><button type="button" class="btn ghost" id="book-tab-analysis" role="tab" aria-controls="book-panel-analysis" aria-selected="true" data-book-panel-tab="analysis">Разбор</button><button type="button" class="btn ghost" id="book-tab-exercises" role="tab" aria-controls="book-panel-exercises" aria-selected="false" tabindex="-1" data-book-panel-tab="exercises">Упражнения</button></div>` : ""}
@@ -265,7 +428,7 @@ function bookView() {
       const links = bookLexicon(block, index);
       const notes = bookNoteOrder(block, links);
       return `<section class="vseg book-block"><h3><span class="book-part">Часть ${index + 1} из ${chapter.blocks.length}</span>${esc(block.title)}</h3>${bookOriginal(block, links)}<details><summary>Перевод</summary><p>${bookText(block.ru, bookMarks(block, "ru"))}</p></details><h4>Разбор</h4><ul>${notes.map(({note, link}) => `<li${link ? ` class="book-note-item" id="book-note-${esc(link.key)}" tabindex="-1"` : ""}>${bookNote(note, link)}</li>`).join("")}</ul>${block.pronouns && (!Array.isArray(block.pronouns) || block.pronouns.length) ? `<details class="book-pronouns"><summary>Мини-разбор местоимений</summary>${bookPronouns(block.pronouns)}</details>` : ""}</section>`;
-    }).join("")}</div>
+    }).join("")}${bookFinishView(b, chapter, reading)}</div>
     ${hasExercises ? `<div class="book-panel" data-book-panel="exercises" id="book-panel-exercises" role="tabpanel" aria-labelledby="book-tab-exercises" tabindex="0" hidden>${total ? `<p data-book-progress role="status" aria-live="polite">Выполнено: 0 из ${total}</p>` : ""}${bookExercises(chapter)}</div>` : ""}</div>`;
 }
 

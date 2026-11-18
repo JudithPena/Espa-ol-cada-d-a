@@ -127,6 +127,7 @@ function dataWait(refs, resume) {
 // Перерисовка убрала диалог с экрана (следующий слайд, другая вкладка) — его озвучка останавливается.
 function render() {
   if (!BOOK_TABS.includes(view.tab)) pendingBookRoute = null;
+  if (view.tab !== "book") pendingBookResume = null;
   if (view.tab !== "grammar") pendingGrammarResume = null;
   if (pendingBookRoute && dataLoaded.has(COURSE.resources.books.url)) bookRoute(pendingBookRoute);
   if (dataWait(dataRefs(), render)) { if (!pendingBookRoute) navSync(); return; }
@@ -146,6 +147,11 @@ function render() {
     pendingGrammarResume = null;
   }
   renderView();
+  if (pendingBookResume !== null) {
+    const block = pendingBookResume;
+    pendingBookResume = null;
+    bookScrollToPart(block);
+  }
   navSync();
   if (DLG.box && !DLG.box.isConnected) stopSpeech();
   dlgAutoplay();
@@ -247,6 +253,14 @@ function renderView() {
   app.innerHTML = `${topBar()}<main><div class="wrap">${body}</div></main>${tabsBar()}`;
   mountLogin();
 }
+let bookScrollFrame = 0;
+window.addEventListener("scroll", () => {
+  if (view.tab !== "book" || bookScrollFrame) return;
+  bookScrollFrame = requestAnimationFrame(() => {
+    bookScrollFrame = 0;
+    bookSavePosition();
+  });
+}, {passive: true});
 function toast(text) {
   document.querySelectorAll(".toast").forEach(t => t.remove());
   const t = document.createElement("div"); t.className = "toast"; t.textContent = text; t.setAttribute("role", "status");
@@ -375,6 +389,9 @@ document.addEventListener("click", e => {
   if ("refreshData" in d) return location.reload();
   if (d.tab) dataLeave();
   if (d.bookJump) return bookJump(d.bookJump);
+  if ("bookMarkRead" in d) return bookFinishReading(el);
+  if ("bookToggleRead" in d) return bookToggleRead(el);
+  if ("bookResume" in d) return bookResume();
   if ("bookSaveReflection" in d) {
     const box = el.closest("[data-book-exercise]");
     const chapter = bookCurrentText();

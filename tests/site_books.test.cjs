@@ -4,10 +4,9 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const { loadSiteTemplate } = require('../tools/site_template.cjs');
 const source = loadSiteTemplate();
-const code = source.slice(source.indexOf('function bookMarkMatches('), source.indexOf('function bookView()'));
+const readerSource = source.slice(source.indexOf('function booksView()'), source.indexOf('function courseView()'));
 const ctx = { esc: s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'})[c]) };
-vm.createContext(ctx); vm.runInContext(code, ctx);
-vm.runInContext(source.slice(source.indexOf("function bookChapterLabel("), source.indexOf("function bookChaptersView(")), ctx);
+vm.createContext(ctx); vm.runInContext(readerSource, ctx);
 test('all whole-word occurrences and multiple marks are highlighted', () => {
   assert.equal(ctx.bookText('gato, gato y gatos; corazón.', ['gato','corazón']), '<strong>gato</strong>, <strong>gato</strong> y gatos; <strong>corazón</strong>.');
   assert.equal(ctx.bookText('vacaciones¹ y casas2', ['vacaciones', 'casas']), '<strong>vacaciones</strong>¹ y casas2');
@@ -47,10 +46,8 @@ test('legacy string pronoun explanations remain safely readable', () => {
 
 
 test('each book block has its own closed pronoun disclosure without an exclusive group', () => {
-  const viewCode = source.slice(source.indexOf('function bookView()'), source.indexOf('function courseView()'));
   const book = JSON.parse(fs.readFileSync('content/books/harry-potter-piedra/chapters/001.json', 'utf8'));
-  ctx.COURSE = {books: [{id: 'hp', title: 'Harry', chapters: [book]}]}; ctx.view = {book: 'hp', bookChapter: book.id}; ctx.bookById = id => ctx.COURSE.books.find(b => b.id === id);
-  vm.runInContext(viewCode, ctx);
+  ctx.COURSE = {books: [{id: 'hp', title: 'Harry', chapters: [book]}]}; ctx.view = {book: 'hp', bookChapter: book.id};
   const html = ctx.bookView();
   const tags = html.match(/<details class="book-pronouns"[^>]*>/g) || [];
   assert.equal(tags.length, book.blocks.length);
@@ -194,12 +191,9 @@ test('a separated preposition belongs only to the selected occurrence', () => {
 });
 
 test('chapters with exercises open on analysis and keep both panels mounted', () => {
-  const viewCode = source.slice(source.indexOf('function bookView()'), source.indexOf('function courseView()'));
   const chapter = JSON.parse(fs.readFileSync('content/books/lola-lago-nota-falsa/chapters/001.json','utf8'));
   ctx.COURSE = {books:[{id:'lola',title:'Book',chapters:[chapter]}]};
   ctx.view = {book:'lola',bookChapter:chapter.id};
-  ctx.bookById = id=>ctx.COURSE.books.find(b=>b.id===id);
-  vm.runInContext(viewCode,ctx);
   const html = ctx.bookView();
   assert.match(html,/role="tablist"/);
   assert.match(html,/aria-selected="true" data-book-panel-tab="analysis"/);
@@ -221,13 +215,10 @@ test('chapter labels omit missing titles and technical placeholders without inve
 });
 
 test('reading parts are numbered in order independently of author chapter numbers', () => {
-  const viewCode = source.slice(source.indexOf('function bookView()'), source.indexOf('function courseView()'));
   const chapter = JSON.parse(fs.readFileSync('content/books/lola-lago-vacaciones-al-sol/chapters/001.json', 'utf8'));
   const context = {esc:ctx.esc, view:{book:'vacaciones',bookChapter:'1'},
-    bookById:() => ({title:'Lola Lago - Vacaciones al sol',chapters:[chapter]}),
-    bookChapterLabel:ctx.bookChapterLabel, bookTitle:ctx.bookTitle, bookOriginal:ctx.bookOriginal, bookText:ctx.bookText,
-    bookMarks:ctx.bookMarks, bookNote:ctx.bookNote, bookLexicon:ctx.bookLexicon, bookNoteOrder:ctx.bookNoteOrder, bookPronouns:ctx.bookPronouns};
-  vm.createContext(context); vm.runInContext(viewCode, context);
+    COURSE:{books:[{id:'vacaciones',title:'Lola Lago - Vacaciones al sol',chapters:[chapter]}]}};
+  vm.createContext(context); vm.runInContext(readerSource, context);
   const html = context.bookView();
   assert.deepEqual([...html.matchAll(/class="book-part">([^<]+)<\/span>/g)].map(m=>m[1]),
     ['Часть 1 из 3', 'Часть 2 из 3', 'Часть 3 из 3']);
@@ -289,14 +280,11 @@ test('book text preserves single dialogue line breaks and real paragraph breaks'
 });
 
 test('story without chapters opens straight from its card and shows no chapter label', () => {
-  const catalogSource = source.slice(source.indexOf('function booksView()'), source.indexOf('function bookText('));
-  const viewCode = source.slice(source.indexOf('function bookView()'), source.indexOf('function courseView()'));
   const story = JSON.parse(fs.readFileSync('content/books/los-tres-cerditos/story.json', 'utf8'));
   const meta = JSON.parse(fs.readFileSync('content/books/los-tres-cerditos/book.json', 'utf8'));
   const cat = {esc:ctx.esc, plural:(n,one,few,many) => n === 1 ? one : n < 5 ? few : many,
-    bookText:ctx.bookText, bookOriginal:ctx.bookOriginal, bookMarks:ctx.bookMarks, bookNote:ctx.bookNote, bookLexicon:ctx.bookLexicon, bookNoteOrder:ctx.bookNoteOrder, bookPronouns:ctx.bookPronouns, bookExercises:() => '',
     view:{bookLevel:'A2'}, COURSE:{books:[{...meta, chapters:[], story}]}};
-  vm.createContext(cat); vm.runInContext(catalogSource + viewCode, cat);
+  vm.createContext(cat); vm.runInContext(readerSource, cat);
   const card = cat.bookLevelView();
   assert.match(card, /data-book-id="los-tres-cerditos"/); assert.match(card, /рассказ/);
   assert.match(card, /class="book-cover"/); assert.ok(card.includes(`src="${meta.cover}"`));
@@ -563,4 +551,40 @@ test('source metadata supports unillustrated chapters without an annotation layo
   const html=sandbox.bookChaptersView();
   assert.match(html,/Короткое описание тестовой книги/);
   assert.doesNotMatch(html,/class="book-cover-large"/);
+});
+
+test('reading position, explicit completion, and unpublished chapters are tracked separately', () => {
+  const chapters = ['1', '2', '3'].map(id => ({id, number: Number(id), blocks: [{}, {}]}));
+  const book = {id:'novel', title:'Libro', level:'A2', chapters:chapters.slice(0, 2), chapter_catalog:chapters};
+  const storage = new Map();
+  const localStorage = {getItem:key => storage.get(key) ?? null, setItem:(key,value) => storage.set(key,value)};
+  const sandbox = {esc:ctx.esc, plural:(_, one, few) => few, COURSE:{books:[book]},
+    view:{tab:'book', book:'novel', bookChapter:'1', bookLevel:'A2'}, localStorage,
+    document:{querySelector:selector => selector === '.top' ? null : {hidden:false,
+      querySelectorAll:() => [-400, -15].map(top => ({getBoundingClientRect:() => ({top})}))}}};
+  vm.createContext(sandbox); vm.runInContext(readerSource, sandbox);
+  sandbox.bookSavePosition();
+  assert.deepEqual(JSON.parse(storage.get('book-reading:novel')), {read:[], position:{chapter:'1', block:1}});
+  assert.match(sandbox.bookChaptersView(), /Прочитано 0 из 3 глав/);
+  assert.match(sandbox.bookFinishView(book, chapters[0], sandbox.bookReading(book)), /Прочитано · следующая глава/);
+  assert.match(sandbox.bookLevelView(), /0 из 3 глав/);
+  sandbox.bookSetRead(book, '1', true, sandbox.bookNextChapter(book, chapters[0]));
+  assert.match(sandbox.bookChaptersView(), /data-book-toggle-read="1"[^>]*aria-pressed="true"/);
+  assert.match(sandbox.bookChaptersView(), /Прочитано 1 из 3 глав/);
+  const reloaded = vm.createContext({...sandbox});
+  vm.runInContext(readerSource, reloaded);
+  // Opening the contents after a reload only fetches chapter metadata.
+  book.chapters = book.chapters.map(({id, number}) => ({id, number, _data:{kind:'text'}}));
+  assert.equal(reloaded.bookResumePosition(book).chapter, '2');
+  assert.equal(reloaded.bookResumePosition(book).block, 0);
+  reloaded.bookSetRead(book, '2', true);
+  assert.equal(reloaded.bookNextChapter(book, chapters[1]), undefined);
+  assert.equal(reloaded.bookResumePosition(book), null);
+  assert.doesNotMatch(reloaded.bookLevelView(), /✓ Прочитано/);
+  assert.doesNotMatch(reloaded.bookChaptersView(), /data-book-toggle-read="3"/);
+  book.chapters.push(chapters[2]);
+  reloaded.bookSetRead(book, '3', true);
+  assert.match(reloaded.bookLevelView(), /✓ Прочитано/);
+  reloaded.bookSetRead(book, '1', false);
+  assert.match(reloaded.bookLevelView(), /2 из 3 глав/);
 });
