@@ -1245,7 +1245,7 @@ html.grammar-playing, html.grammar-playing body { overflow: hidden; }
 .gmap-hero h3 { font-size:clamp(23px,2.5vw,34px); margin:7px 0 9px; }
 .gmap-hero p:last-child { max-width:56ch; color:var(--muted); font-size:15px; }
 .gmap-formula { display:flex; align-items:center; gap:12px; text-align:center; }
-.gmap-formula > div { display:grid; gap:5px; padding:14px 20px; border:1px solid var(--line); border-radius:16px; background:var(--surface); box-shadow:0 4px 14px #593db00a; }
+.gmap-formula > div { display:grid; min-width:0; gap:5px; padding:14px 20px; border:1px solid var(--line); border-radius:16px; background:var(--surface); box-shadow:0 4px 14px #593db00a; overflow-wrap:anywhere; }
 .gmap-formula b { color:var(--accent); font-size:24px; font-weight:800; }
 .gmap-formula span { font-size:12px; color:var(--muted); }
 .gmap-formula .gmap-plus { color:var(--accent); font-size:26px; font-weight:800; }
@@ -1275,7 +1275,7 @@ html.grammar-playing, html.grammar-playing body { overflow: hidden; }
 .gmap-takeaway { display:flex; align-items:center; gap:12px; padding:14px 18px; border:1px solid color-mix(in srgb,var(--good) 30%,var(--line)); border-radius:16px; background:var(--good-soft); font-size:14px; font-weight:700; }
 .gmap-takeaway > span { display:grid; place-items:center; flex:0 0 30px; height:30px; border-radius:50%; background:var(--good); color:var(--surface); font-size:19px; }
 @media(max-width:1020px) { .gmap-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .gmap-hero { gap:18px; padding:18px; } .gmap-formula > div { padding:11px 13px; } .gmap-formula b { font-size:21px; } }
-@media(max-width:700px) { .gmap-hero { grid-template-columns:1fr; gap:15px; } .gmap-formula { justify-content:flex-start; } .gmap-formula > div { flex:1; } }
+@media(max-width:700px) { .gmap-hero { grid-template-columns:minmax(0,1fr); gap:15px; } .gmap-formula { justify-content:flex-start; gap:8px; } .gmap-formula > div { flex:1; padding-inline:5px; } .gmap-formula b { font-size:clamp(16px,4.5vw,21px); } }
 @media(max-width:580px) { .gmap { gap:12px; } .gmap-grid { grid-template-columns:minmax(0,1fr); gap:12px; } .gmap-card { padding:16px; } .gmap-hero { padding:17px; border-radius:18px; } .gmap-hero h3 { font-size:25px; } .gmap-illustrated { grid-template-columns:92px minmax(0,1fr); } .gmap-takeaway { padding:13px; } }
 @media print { .gplayer-topic-map { position:static; height:auto!important; display:block; } .gplayer-topic-map .pbody { overflow:visible; } .gplayer-topic-map .pfoot { position:static; } .gmap-card { break-inside:avoid; } }
 

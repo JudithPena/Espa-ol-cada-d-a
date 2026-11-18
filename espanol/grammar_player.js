@@ -672,6 +672,13 @@ function gSubmitGrammarForm(unit, group, values) {
 }
 const G_UNIT_ICONS = {
   '115_pienso_en_ti': '🪢',
+  '116_y_o_pero': '⛓️',
+  '117_para_para_que': '🏹',
+  '118_cuando_antes_de_que': '🕐',
+  '119_porque_como_puesto_que': '💡',
+  '120_aunque_a_pesar_de_que': '☔',
+  '121_por_eso_asi_que': '➡️',
+  '122_aqui_se_trabaja': '🌤️',
   '114_para_ti_por': '🎀',
   '113_pedro_elvira_autobus': '🚌',
   '112_encima_dentro_caja': '📦',
