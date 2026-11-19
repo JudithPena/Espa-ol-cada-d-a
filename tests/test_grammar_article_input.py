@@ -6,6 +6,28 @@ from espanol.grammar import load_grammar
 
 NO_REPEAT_REPLACED = {('6.4', 5), ('9.2', 5), ('9.2', 7), ('9.2', 9), ('9.2', 10), ('9.2', 15)}
 
+# 19.11.2026: автор утвердил полный учебный перевод. Исторический снимок
+# конвертации артиклей остаётся неизменным; ожидаем именно новые переводы.
+TRANSLATION_REWORK = {
+    ('6.3', 1): 'Сусана находится в саду.',
+    ('6.3', 2): 'Закрой окно.',
+    ('6.3', 3): 'Передай мне воду.',
+    ('6.3', 4): 'Одолжи мне словарь.',
+    ('6.3', 5): 'Включи свет.',
+    ('6.3', 6): 'Передай мне ножницы.',
+    ('6.4', 3): 'Мы хотим увидеть заведующего учебной частью.',
+    ('9.2', 2): 'Я хожу в спортзал по вторникам.',
+    ('10.3', 2): 'Он идёт в тюрьму.',
+    ('11.2', 1): 'Какие очки ты хочешь? Те, что справа.',
+    ('11.2', 2): 'Кто такой Альберто? Тот, у кого короткие волосы.',
+    ('11.2', 3): 'Какую скульптуру ты предпочитаешь? Ту, что слева.',
+    ('11.2', 4): 'Какое печенье ты хочешь? То, что с шоколадом.',
+    ('11.2', 5): 'Кто такая Роси? Та, что в длинной юбке.',
+    ('11.2', 6): 'Какие туфли ты предпочитаешь? Те, что сверху.',
+    ('11.2', 7): 'Какой роман ты читаешь? Тот, что написала Сандра Аренас.',
+    ('11.2', 8): 'Кто твой отец? Тот, у кого усы.',
+}
+
 
 def test_article_input_audit_keeps_a_mixed_progression_and_all_question_answers():
     units = load_grammar()
@@ -27,7 +49,10 @@ def test_article_input_audit_keeps_a_mixed_progression_and_all_question_answers(
             assert q['interaction'] == 'article-input' and q['sourceRef'] == 'extra'
             continue
         for key in ('prompt', 'answers', 'explain', 'translation', 'sourceRef', 'answerWarnings'):
-            assert q.get(key) == change['before'].get(key), (group['id'], key)
+            expected = change['before'].get(key)
+            if key == 'translation':
+                expected = TRANSLATION_REWORK.get((change['group'], change['question']), expected)
+            assert q.get(key) == expected, (group['id'], key)
         assert not q.get('options') and q['interaction'] == 'article-input'
         assert 'example' not in q['inputFormat']
     family = units[5]['exercises'][1]
