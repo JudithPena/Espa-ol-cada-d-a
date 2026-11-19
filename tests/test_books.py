@@ -1140,6 +1140,25 @@ def test_story_loader_requires_story_file_and_rejects_chapters(tmp_path):
         load_books(tmp_path)
 
 
+def test_collection_includes_story_preview_without_unpublished_text(tmp_path):
+    import json
+
+    meta = {'author': 'Autor', 'level': 'B2', 'vocabulary_min_level': 'B1'}
+    for book in [dict(meta, id='collection', title='Colección', kind='collection', books=['cuento']),
+                 dict(meta, id='cuento', title='Cuento', kind='story', collection='collection',
+                      annotation='Краткая аннотация.')]:
+        folder = tmp_path / book['id']
+        folder.mkdir()
+        (folder / 'book.json').write_text(json.dumps(book), encoding='utf-8')
+    draft = tmp_path / 'cuento' / 'story.json'
+    draft.write_text(json.dumps({'status': 'draft', 'blocks': [{'es': 'Texto sin publicar'}]}), encoding='utf-8')
+    collection, preview = load_books(tmp_path)
+    assert collection['books'] == [preview['id']]
+    assert preview['annotation'] == 'Краткая аннотация.' and preview['kind'] == 'story'
+    assert 'story' not in preview and not preview['chapters']
+    assert 'Texto sin publicar' not in json.dumps(preview)
+
+
 def test_tres_cerditos_illustrations_follow_the_plot():
     blocks = _story()['story']['blocks']
     placed = [(i, im.get('before')) for i, b in enumerate(blocks) for im in b.get('images', [])]

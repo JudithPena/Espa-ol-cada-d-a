@@ -372,7 +372,7 @@ test('unavailable titles and large cover attributes remain escaped', () => {
 test('anthology is one B1 card with eight ordered readers and working old links', () => {
   const catalogSource = source.slice(source.indexOf('function booksView()'), source.indexOf('function bookText('));
   const books = fs.readdirSync('content/books').map(id => JSON.parse(fs.readFileSync(`content/books/${id}/book.json`, 'utf8'))).map(b => ({...b,chapters:[],chapter_catalog:[]}));
-  const parent = books.find(b => b.kind === 'collection');
+  const parent = books.find(b => b.id === 'olly-richards-short-stories-beginners');
   const members = parent.books.map(id => books.find(b => b.id === id));
   const cat = {esc:ctx.esc, plural:(_,a)=>a,view:{bookLevel:'B1',book:parent.id},COURSE:{books}};
   vm.createContext(cat);vm.runInContext(catalogSource,cat);
@@ -548,6 +548,23 @@ test('cover and annotation render together in regular book, anthology and standa
   assert.ok(standalone.indexOf('book-annotation') < standalone.indexOf('Había una vez'));
   assert.ok(source.includes('@media (min-width: 530px)'));
   assert.ok(source.includes('book-intro:has(.book-cover-large)'));
+});
+
+test('a forthcoming anthology story opens its cover and annotation with a link back', () => {
+  const preview = {id:'next', kind:'story', collection:'tales', level:'B2', title:'Siguiente', author:'Autor',
+    cover:'next.webp', annotation:'Аннотация сказки.', chapters:[]};
+  const collection = {id:'tales', kind:'collection', books:['next'], level:'B2', title:'Cuentos', author:'Autor', chapters:[]};
+  ctx.COURSE = {books:[collection, preview]};
+  ctx.view = {};
+  ctx.bookRoute(['books', 'B2', 'tales']);
+  assert.match(ctx.bookChaptersView(), /Скоро/);
+  ctx.bookRoute(['books', 'B2', 'next', 'fake-chapter']);
+  assert.equal(ctx.view.tab, 'book-chapters');
+  const html = ctx.bookChaptersView();
+  assert.match(html, /class="book-cover-large" src="next.webp"/);
+  assert.match(html, /Аннотация сказки\./);
+  assert.match(html, /data-book-id="tales"/);
+  assert.doesNotMatch(html, /<h3>Главы|data-book-mark-read|book-block/);
 });
 
 test('source metadata supports unillustrated chapters without an annotation layout regression', () => {

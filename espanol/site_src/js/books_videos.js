@@ -79,7 +79,7 @@ const bookPublisherLevel = book => book.publisher_level ? ` · ${esc(book.publis
 function bookCardsView(books) {
   return `<div class="menu">${books.map(b => {
     const count = (b.chapter_catalog || b.chapters).length;
-    const label = b.kind === "collection" ? `${b.books.length} рассказов` : b.story ? "рассказ" : `${count} ${plural(count, "глава", "главы", "глав")}`;
+    const label = b.kind === "collection" ? `${b.books.length} рассказов` : b.story ? "рассказ" : b.kind === "story" ? "Скоро" : `${count} ${plural(count, "глава", "главы", "глав")}`;
     const stats = bookReadingStats(b), reading = bookReadingLabel(b, stats);
     const complete = reading === BOOK_READ_LABEL;
     const progress = complete ? `<span class="book-complete-badge">${reading}</span>` : reading ? `<small class="book-reading-label">${reading}</small>${b.story ? "" : bookReadingMeter(stats, true)}` : "";
@@ -93,6 +93,13 @@ function bookLevelView() {
 function bookCollectionView(book) {
   const members = book.books.map(bookById).filter(Boolean);
   return `<button class="btn ghost sm back" data-book-nav="level">← Книги уровня ${esc(book.level)}</button><section class="book-overview"><div class="book-intro">${book.cover ? `<img class="book-cover-large" src="${esc(book.cover)}" alt="">` : ""}<div class="book-intro-copy"><h2>${esc(book.title)}</h2><p class="muted">${esc(book.author)} · ${esc(book.level)}</p>${book.annotation ? `<p class="book-annotation">${esc(book.annotation)}</p>` : ""}${bookReadingOverview(book)}</div></div></section><h3>Рассказы сборника</h3>${bookCardsView(members)}`;
+}
+function bookStoryOverview(book, reading) {
+  const back = book.collection ? `<button class="btn ghost sm back" data-book-id="${esc(book.collection)}">← Рассказы сборника</button>` : `<button class="btn ghost sm back" data-book-nav="level">← Книги уровня ${esc(book.level)}</button>`;
+  const title = esc(bookTitle(book)), author = esc(book.author);
+  const heading = book.story ? `<p>${title} · ${author}</p>` : `<h2>${title}</h2><p class="muted">${author}</p>`;
+  const status = book.story ? bookReadingOverview(book, reading) : '<p class="muted">Разбор готовится</p>';
+  return `${back}<section class="book-overview"><div class="book-intro">${book.cover ? `<img class="book-cover-large" src="${esc(book.cover)}" alt="">` : ""}<div class="book-intro-copy">${heading}${book.annotation ? `<p class="book-annotation">${esc(book.annotation)}</p>` : ""}${status}</div></div></section>`;
 }
 function bookChapterLabel(chapter) {
   const raw = typeof chapter.title === "string" ? chapter.title.trim() : "";
@@ -116,6 +123,7 @@ function bookChaptersView() {
   const b = bookById(view.book);
   if (!b) return booksView();
   if (b.kind === "collection") return bookCollectionView(b);
+  if (b.kind === "story") return bookStoryOverview(b);
   const catalog = b.chapter_catalog || b.chapters;
   const available = new Set(b.chapters.map(c => c.id));
   const state = bookReading(b);
@@ -440,8 +448,7 @@ function bookView() {
   const reading = bookReading(b);
   const hasExercises = Boolean(chapter.exercises?.length);
   const total = (chapter.exercises || []).flatMap(ex => ex.questions).filter(q => q.kind !== "reflection").length;
-  // Рассказ без глав: назад — к книгам уровня, в шапке только название и автор.
-  const head = b.story ? `<button class="btn ghost sm back" data-book-nav="level">← Книги уровня ${esc(b.level)}</button><section class="book-overview"><div class="book-intro">${b.cover ? `<img class="book-cover-large" src="${esc(b.cover)}" alt="">` : ""}<div class="book-intro-copy"><p>${esc(bookTitle(b))} · ${esc(b.author)}</p>${b.annotation ? `<p class="book-annotation">${esc(b.annotation)}</p>` : ""}${bookReadingOverview(b, reading)}</div></div></section>`
+  const head = b.story ? bookStoryOverview(b, reading)
     : `<button class="btn ghost sm back" data-book-nav="chapters">← Главы книги</button><p>${esc(bookTitle(b))} · ${esc(bookChapterLabel(chapter))}</p><span class="book-complete-badge book-current-read" data-book-current-read ${reading.read.includes(chapter.id) ? "" : "hidden"}>${BOOK_READ_LABEL}</span>`;
   return `<div data-book-chapter-view>${head}
     ${hasExercises ? `<div class="book-tabs" role="tablist" aria-label="Содержание главы"><button type="button" class="btn ghost" id="book-tab-analysis" role="tab" aria-controls="book-panel-analysis" aria-selected="true" data-book-panel-tab="analysis">Разбор</button><button type="button" class="btn ghost" id="book-tab-exercises" role="tab" aria-controls="book-panel-exercises" aria-selected="false" tabindex="-1" data-book-panel-tab="exercises">Упражнения</button></div>` : ""}

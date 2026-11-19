@@ -1029,6 +1029,9 @@ def load_books(directory: Path | None = None) -> list[dict]:
                 raise ValueError(f"{story_path}: иконка рассказа должна быть коротким символом")
             story["icon"] = icon.strip()
             if story["status"] != "published":
+                # A collection can list an upcoming story by its cover and annotation.
+                if meta.get("collection") is not None:
+                    books.append({**meta, "kind": "story", "cover": cover, "chapters": []})
                 continue
             _check_book_text(story, story_path)
             _embed_book_images(story, path.parent, story_path)
