@@ -451,8 +451,8 @@ def test_tierras_desconocidas_completed_source_links_and_publisher_quizzes():
         ('el padre de Neils', 'el padre de Niels'),
     }
     assert len(ch3['source']['editorial_corrections']) == 3
-    # Important inner-source numerical inconsistency: 14 voyagers, 13 accounted for.
-    assert any('нестыковка' in p['explanation']
+    # The explanation accounts for the voyagers without inventing anyone's fate.
+    assert any('Судьба ещё одного остаётся неясной' in p['explanation']
                for block in ch3['blocks'] for p in block['pronouns'])
 
 
@@ -470,7 +470,7 @@ def test_el_cofre_complete_chapters_source_and_publisher_quizzes():
         (2, 1009, '3071433c393ee24a145840a40c08419cb122026836c0647fad37e28977c938bc',
          57, 43, [0, 0, 1, 0, 0], 108, list(range(108, 115))),
         (3, 1341, 'd43cc9187ec36d8bddc8f5761c77cc3a43a436517b61ed5f59cf9ae10d6308e5',
-         62, 56, [2, 2, 3, 1, 1], 115, list(range(115, 123))),
+         60, 56, [2, 2, 3, 1, 1], 115, list(range(115, 123))),
     ]
     learned = {n['term'].casefold() for b in book['chapters'][0]['blocks']
                for n in b['notes'] if isinstance(n, dict) and n.get('term')}
@@ -574,7 +574,7 @@ def test_el_reloj_complete_chapters_source_notes_pronouns_and_quizzes():
     assert '¿Volver al siglo XVII?' in ch2 and 'al sigo XVII' not in ch2
     assert 'los hombres sí prestaron atención' in ch2
     assert 'Los ingleses se estaban acercando' in ch2
-    assert any('нестыковка' in note['explanation']
+    assert any(note['term'] == 'los ingleses' and 'испанские корабли' in note['explanation']
                for block in book['chapters'][1]['blocks'] for note in block['notes'])
     introduced = {note['term'] for chapter in book['chapters'][1:]
                   for block in chapter['blocks'] for note in block['notes']}
@@ -1326,7 +1326,7 @@ def test_pobre_ana_fifth_chapter_contains_the_complete_source_in_order():
     assert chapter['icon'] == '🏫' and chapter['status'] == 'published'
     blocks = chapter['blocks']
     original = re.sub(r'\s+', ' ', ' '.join(b['es'] for b in blocks)).strip()
-    # «Capítulo cinco» (printed pp. 22–25); опечатки книги исправлены и отмечены в разборе.
+    # «Capítulo cinco» (printed pp. 22–25) с исправленными опечатками.
     assert len(original.split()) == 523
     assert hashlib.sha256(original.encode()).hexdigest() == '65eaba736db88cd2b5f39a600f28dfbcd8c29ff6988c19fe0e64412a9b9e32a0'
     assert original.startswith('Ana se despierta el próximo día y va sola al gimnasio.')
@@ -1352,7 +1352,7 @@ def test_pobre_ana_sixth_chapter_contains_the_complete_source_in_order():
     assert chapter['icon'] == '💃' and chapter['status'] == 'published'
     blocks = chapter['blocks']
     original = re.sub(r'\s+', ' ', ' '.join(b['es'] for b in blocks)).strip()
-    # «Capítulo seis» (printed pp. 26–29); casa de Ricardo → casa de Patricia исправлено и отмечено.
+    # «Capítulo seis» (printed pp. 26–29) с исправленным casa de Patricia.
     assert len(original.split()) == 491
     assert hashlib.sha256(original.encode()).hexdigest() == '8091d9a9e89220f8f230c21956e696cfa3e60d69fb2ad904aa7909777758fcf7'
     assert original.startswith('Una noche hay un baile.')
