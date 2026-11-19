@@ -359,17 +359,19 @@ function bookText(text, marks = []) {
   }
   return html + esc(text.slice(cursor));
 }
+function bookFigure(im) {
+  return `<figure class="book-figure"><img src="${esc(im.src)}" alt="${esc(im.alt || "")}" loading="lazy"></figure>`;
+}
 // Оригинал блока с иллюстрациями: без before — перед текстом, с before — перед этой строкой.
 // Место отмечается служебным символом, чтобы выделения и их номера считались по всему тексту.
 function bookOriginal(block, links = null) {
   const CUT = "\u0001", text = String(block.es ?? ""), images = Array.isArray(block.images) ? block.images : [];
-  const figure = im => `<figure class="book-figure"><img src="${esc(im.src)}" alt="${esc(im.alt || "")}" loading="lazy"></figure>`;
   const placed = images.map(im => ({im, at: im.before ? text.indexOf(im.before) : -1})).filter(x => x.at > 0).sort((a, b) => a.at - b.at);
   let marked = text;
   for (const {at} of [...placed].reverse()) marked = marked.slice(0, at).replace(/\n+$/, "") + CUT + marked.slice(at);
   const parts = (links ? bookNumberedText(marked, block.marks?.es || [], links) : bookText(marked, bookMarks(block, "es"))).split(CUT);
-  return images.filter(im => !(placed.some(x => x.im === im))).map(figure).join("")
-    + parts.map((part, i) => (i ? figure(placed[i - 1].im) : "") + `<p lang="es">${part}</p>`).join("");
+  return images.filter(im => !(placed.some(x => x.im === im))).map(bookFigure).join("")
+    + parts.map((part, i) => (i ? bookFigure(placed[i - 1].im) : "") + `<p lang="es">${part}</p>`).join("");
 }
 function bookMarks(block, lang) {
   return [...(block.marks?.[lang] || []), ...block.notes.flatMap(n => typeof n === "object" && n ? (n[lang] || []).map(text => n.occurrences?.[lang]?.[text] ? {text, occurrences: n.occurrences[lang][text]} : text) : [])];
@@ -392,7 +394,7 @@ function bookReflectionValue(key) {
 }
 function bookExercises(chapter) {
   if (!chapter.exercises?.length) return "";
-  return `<h3>Задания из книги</h3>${chapter.exercises.map(ex => `<section class="book-exercise"><p lang="es">${esc(ex.instruction)}</p>${ex.questions.map((q, i) => q.kind === "reflection" ? `<fieldset class="book-question" data-book-exercise="${esc(ex.id)}" data-book-question="${i}"><legend lang="es">${esc(q.prompt)}</legend><p class="muted">Поделитесь своей версией: здесь нет единственного правильного ответа.</p><textarea class="book-reflection" aria-label="Ваш ответ" lang="es">${esc(bookReflectionValue(bookReflectionKey(chapter, ex, i)))}</textarea><button class="btn ghost" type="button" data-book-save-reflection>Сохранить ответ</button><div class="book-feedback" role="status" aria-live="polite"></div></fieldset>` : `<fieldset class="book-question" data-book-exercise="${esc(ex.id)}" data-book-question="${i}"><legend lang="es">${esc(q.prompt)}</legend><div class="book-choices">${q.options.map((option, j) => `<button class="btn ghost" type="button" data-book-choice="${j}" aria-pressed="false" lang="es"><span>${esc(option)}</span><span class="book-choice-status" data-book-choice-status></span></button>`).join("")}</div><button type="button" class="btn book-check" data-book-check disabled>Проверить</button><div class="book-feedback" role="status" aria-live="polite"></div></fieldset>`).join("")}</section>`).join("")}`;
+  return `<h3>Задания из книги</h3>${chapter.exercises.map(ex => `<section class="book-exercise"><p lang="es">${esc(ex.instruction)}</p>${ex.passage ? `<p class="book-exercise-passage" lang="es">${esc(ex.passage)}</p>` : ""}${(ex.images || []).map(bookFigure).join("")}${ex.questions.map((q, i) => q.kind === "reflection" ? `<fieldset class="book-question" data-book-exercise="${esc(ex.id)}" data-book-question="${i}"><legend lang="es">${esc(q.prompt)}</legend><p class="muted">Поделитесь своей версией: здесь нет единственного правильного ответа.</p><textarea class="book-reflection" aria-label="Ваш ответ" lang="es">${esc(bookReflectionValue(bookReflectionKey(chapter, ex, i)))}</textarea><button class="btn ghost" type="button" data-book-save-reflection>Сохранить ответ</button><div class="book-feedback" role="status" aria-live="polite"></div></fieldset>` : `<fieldset class="book-question" data-book-exercise="${esc(ex.id)}" data-book-question="${i}"><legend lang="es">${esc(q.prompt)}</legend><div class="book-choices">${q.options.map((option, j) => `<button class="btn ghost" type="button" data-book-choice="${j}" aria-pressed="false" lang="es"><span>${esc(option)}</span><span class="book-choice-status" data-book-choice-status></span></button>`).join("")}</div><button type="button" class="btn book-check" data-book-check disabled>Проверить</button><div class="book-feedback" role="status" aria-live="polite"></div></fieldset>`).join("")}</section>`).join("")}`;
 }
 function bookSetPanel(name, focus = false) {
   const root = document.querySelector("[data-book-chapter-view]");

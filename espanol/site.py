@@ -882,6 +882,8 @@ def _check_book_text(text: dict, path: Path) -> None:
                 or not isinstance(exercise.get("instruction"), str) or not exercise["instruction"].strip()):
             raise ValueError(f"{path}: неверный id или инструкция задания")
         exercise_ids.add(ex_id)
+        if "passage" in exercise and (not isinstance(exercise["passage"], str) or not exercise["passage"].strip()):
+            raise ValueError(f"{path}: текст к заданию должен быть непустой строкой")
         if not isinstance(exercise.get("questions"), list) or not exercise["questions"]:
             raise ValueError(f"{path}: в задании нет вопросов")
         for question in exercise["questions"]:
@@ -904,13 +906,14 @@ BOOK_IMAGE_TYPES = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/j
 
 
 def _embed_book_images(text: dict, folder: Path, path: Path) -> None:
-    """Иллюстрации блока: файл из папки книги, подпись alt и место — перед строкой оригинала `before`
-    (без него — перед текстом). Файл встраивается в страницу как data:, на сайт уходит `src`."""
-    for block in text.get("blocks", []):
+    """Подключает локальные иллюстрации разбора и заданий."""
+    for block in [*text.get("blocks", []), *text.get("exercises", [])]:
         images = block.get("images", [])
         if not isinstance(images, list):
             raise ValueError(f"{path}: images должен быть списком")
         for image in images:
+            if not isinstance(image, dict):
+                raise ValueError(f"{path}: неверный формат картинки")
             file, alt, before = image.get("file"), image.get("alt"), image.get("before")
             if not isinstance(file, str) or not isinstance(alt, str) or not alt.strip():
                 raise ValueError(f"{path}: у картинки нужны file и alt")

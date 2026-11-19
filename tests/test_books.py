@@ -1181,6 +1181,34 @@ def test_book_images_are_validated(tmp_path):
             load_books(tmp_path)
 
 
+def test_book_exercise_passage_and_image_are_loaded(tmp_path):
+    import json
+    import pytest
+    folder = tmp_path / 'cuento'
+    folder.mkdir()
+    (folder / 'book.json').write_text(json.dumps({
+        'id': 'cuento', 'kind': 'story', 'title': 'C', 'author': 'A',
+        'level': 'A2', 'vocabulary_min_level': 'A2',
+    }), encoding='utf-8')
+    (folder / 'map.webp').write_bytes(b'RIFF')
+    exercise = {
+        'id': 'mapa', 'instruction': 'Mira el plano.',
+        'passage': 'Uno.\n\nDos.',
+        'images': [{'file': 'map.webp', 'alt': 'Plano'}],
+        'questions': [{'kind': 'reflection', 'prompt': '¿Adónde vas?'}],
+    }
+    story = {'status': 'published', 'blocks': [{'es': 'Hola.'}], 'exercises': [exercise]}
+    path = folder / 'story.json'
+    path.write_text(json.dumps(story), encoding='utf-8')
+    loaded = load_books(tmp_path)[0]['story']['exercises'][0]
+    assert loaded['passage'] == 'Uno.\n\nDos.'
+    assert loaded['images'] == [{'src': 'data:image/webp;base64,UklGRg==', 'alt': 'Plano'}]
+    exercise['images'][0]['file'] = '../map.webp'
+    path.write_text(json.dumps(story), encoding='utf-8')
+    with pytest.raises(ValueError, match='неверный путь к картинке'):
+        load_books(tmp_path)
+
+
 def _ana():
     return next(b for b in load_books() if b['id'] == 'pobre-ana')
 

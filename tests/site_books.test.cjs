@@ -91,9 +91,15 @@ test('published book vocabulary renders every selected form', () => {
 });
 
 test('book exercises render escaped questions and selectable options', () => {
-  const html = ctx.bookExercises({exercises:[{id:'test', instruction:'<instruction>', questions:[{prompt:'¿<qué>?', options:['<uno>','dos'],answer:0}]}]});
+  const html = ctx.bookExercises({exercises:[{
+    id:'test', instruction:'<instruction>', passage:'<pasaje>\nOtro párrafo.',
+    images:[{src:'data:image/webp;base64,AA==',alt:'<plano>'}],
+    questions:[{prompt:'¿<qué>?', options:['<uno>','dos'],answer:0}],
+  }]});
   assert.match(html, /&lt;instruction&gt;/); assert.match(html, /&lt;uno&gt;/);
-  assert.doesNotMatch(html, /<instruction>|<uno>/);
+  assert.match(html, /&lt;pasaje&gt;\nOtro párrafo\./);
+  assert.match(html, /<img src="data:image\/webp;base64,AA==" alt="&lt;plano&gt;"/);
+  assert.doesNotMatch(html, /<instruction>|<uno>|<pasaje>|<plano>/);
   assert.equal((html.match(/data-book-choice=/g) || []).length, 2);
   assert.equal(ctx.bookExercises({}), '');
 });
