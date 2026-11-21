@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import io
 import os
+import unicodedata
 from pathlib import Path
 
 FONTS = Path(__file__).parent / "assets" / "fonts"
@@ -118,11 +119,17 @@ TELEGRAM_ART = {
 }
 
 
+def _ascii_slug(name: str) -> str:
+    decomposed = unicodedata.normalize("NFD", name)
+    return "".join(ch for ch in decomposed if unicodedata.category(ch) != "Mn")
+
+
 def picture(es: str) -> Path | None:
     name = es.strip().lower()
-    path = PICTURES / (name.replace(" ", "_") + ".png")
-    if path.is_file():
-        return path
+    for candidate in (name, _ascii_slug(name)):
+        path = PICTURES / (candidate.replace(" ", "_") + ".png")
+        if path.is_file():
+            return path
     art_filename = TELEGRAM_ART.get(name)
     if art_filename:
         art_path = Path(__file__).resolve().parent.parent / "content" / "art" / art_filename
