@@ -456,3 +456,45 @@ test("/reiniciar: автор сбрасывает счётчик новых сл
     assert.match(textOf(calls.at(-1)), /сброшен/);
   });
 });
+
+test("повторение: на 2-й ступени — «Как это по-испански?», на 3-й — пропуск в примере, при ошибке — откат", async () => {
+  const items = [
+    sample("a", { word: "rocío", ru: "роса", ex: ["Hay rocío en la hierba.", "На траве роса."] }),
+    sample("b", { word: "valla", ru: "забор", ex: ["Saltó la valla blanca.", "Он перепрыгнул белый забор."] }),
+    sample("c", { word: "pasto", ru: "трава", ex: ["La vaca come pasto.", "Корова ест траву."] }),
+    sample("d", { word: "crudo", ru: "сырой", ex: ["No como pescado crudo.", "Я не ем сырую рыбу."] }),
+  ];
+  await withDeck(items, async () => {
+    kv.set("deck:1", JSON.stringify({
+      chain: 2,
+      cards: { a: [2, 1], b: [3, 1], c: [5, 99999], d: [5, 99999] },
+      session: null,
+      day: 99999,
+      fresh: 10,
+    }));
+    await post(owner("/palabras"));
+    // Слово 'a' (коробка 2) — вопрос по-русски «Как это по-испански?», кнопки на испанском
+    const q1 = calls.at(-1);
+    assert.match(q1.body.text, /<b>роса<\/b>[\s\S]*Как это по-испански\?/);
+    const opts1 = q1.body.reply_markup.inline_keyboard.map((row) => row[0]);
+    assert.ok(opts1.some((o) => o.text === "rocío"));
+    // Нажимаем неверный вариант -> откат со 2-й ступени на 1-ю
+    const wrong1 = opts1.find((o) => o.text !== "rocío");
+    await post(ownerPress(wrong1.callback_data));
+    assert.match(calls.at(-1).body.text, /Вы выбрали: <b>/);
+    await post(ownerPress("pf"));
+    // Слово 'b' (коробка 3) — пример с пропуском «___»
+    const q2 = calls.at(-1);
+    assert.match(q2.body.text, /🧩 <i>Saltó la ___ blanca\.<\/i>[\s\S]*Какое слово пропущено\?/);
+    const opts2 = q2.body.reply_markup.inline_keyboard.map((row) => row[0]);
+    await post(ownerPress(opts2.find((o) => o.text === "valla").callback_data));
+    // Возвращается 'a' после ошибки — уже в другом режиме (context с пропуском)
+    const q3 = calls.at(-1);
+    assert.match(q3.body.text, /🧩 <i>Hay ___ en la hierba\.<\/i>/);
+    const opts3 = q3.body.reply_markup.inline_keyboard.map((row) => row[0]);
+    await post(ownerPress(opts3.find((o) => o.text === "rocío").callback_data));
+    const savedDeck = JSON.parse(kv.get("deck:1"));
+    assert.equal(savedDeck.cards.a[0], 1, "слово 'a' после ошибки на 2-й ступени откатилось на 1-ю");
+    assert.equal(savedDeck.cards.b[0], 4, "слово 'b' перешло с 3-й ступени на 4-ю (7 дней)");
+  });
+});

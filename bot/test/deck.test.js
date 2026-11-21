@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  choices, currentItem, stretchChain, studyQueue, deckProgress, deckQueue, freshLeft, learn, newDeck, recall, startDeckSession,
+  choices, clozeExample, currentItem, stretchChain, studyQueue, deckProgress, deckQueue, freshLeft, learn, newDeck,
+  recall, reviewMode, startDeckSession,
 } from "../src/deck.js";
 import { LONG_INTERVALS, learnedBox } from "../src/srs.js";
 
@@ -28,7 +29,7 @@ test("новые слова не копятся: в тот же день бол�
   assert.equal(freshLeft(newDeck(), 100, 10, 2), 10); // утром не занимались — вечером 10, не 20
 });
 
-test("интервалы: новые слова — чаще, старые — реже; ошибка цепочку не сбрасывает", () => {
+test("интервалы: новые слова — чаще, старые — реже; ошибка откатывает на предыдущий этап", () => {
   const deck = newDeck();
   deck.session = { queue: ["r:w0", "r:w0"], pos: 0, retry: [], right: 0, wrong: 0, learned: 0, day: 0 };
   deck.cards.w0 = [0, 0];
@@ -41,53 +42,85 @@ test("интервалы: новые слова — чаще, старые — �
     days.push(day);
   }
   assert.deepEqual(days, [1, 4, 11, 25, 55]); // через 1, 3, 7, 14, 30 дней
-  const kept = [...deck.cards.w0];
   deck.session.pos = 0;
   recall(deck, "w0", false, day);
-  assert.deepEqual(deck.cards.w0, kept, "ошибка ничего не сбрасывает");
+  assert.equal(deck.cards.w0[0], 4, "ошибка на 5-м этапе откатила слово на 4-й этап");
 });
 
-test("ошибка за ошибкой: слово возвращается в том же занятии, пока не ответят верно", () => {
+test("ошибка за ошибкой: слово откатывается на 1 этап назад и возвращается, пока не ответят верно", () => {
   const deck = newDeck();
-  deck.cards.w0 = [4, 0];
-  deck.session = { queue: ["r:w0"], pos: 0, retry: [], right: 0, wrong: 0, learned: 0, day: 0 };
+  deck.cards.w0 = [4, 10]; // в LONG_INTERVALS коробка 4 — этап 7 дней
+  deck.session = { queue: ["r:w0"], pos: 0, retry: [], right: 0, wrong: 0, learned: 0, day: 10 };
   for (let i = 0; i < 3; i++) {
-    const { more, retry } = recall(deck, "w0", false, 1);
+    const { more, retry } = recall(deck, "w0", false, 10, LONG_INTERVALS);
     assert.equal(more, true);
     assert.equal(retry, true);
   }
-  assert.deepEqual(deck.cards.w0, [4, 0], "коробка и срок не тронуты");
-  const last = recall(deck, "w0", true, 1);
+  assert.deepEqual(deck.cards.w0, [3, 10], "откатилось с 7 дней (коробка 4) на 3 дня (коробка 3) один раз");
+  const last = recall(deck, "w0", true, 10, LONG_INTERVALS);
   assert.equal(last.more, false);
-  assert.equal(deck.cards.w0[0], 5);
+  assert.deepEqual(deck.cards.w0, [3, 13], "после верного ответа на повторе — срок через 3 дня");
   assert.equal(deck.session.wrong, 3);
 });
 
-test("растянутая цепочка (колода Гали): каждый шаг по 5 раз", () => {
-  assert.equal(LONG_INTERVALS.length, 35);
-  assert.deepEqual(LONG_INTERVALS.slice(0, 11), [1, 1, 1, 1, 1, 3, 3, 3, 3, 3, 7]);
-  assert.equal(learnedBox(LONG_INTERVALS), 11, "выучено, когда следующий показ — через неделю");
+test("гибкая цепочка личных колод: 2 раза по 1 дню в начале (8 ступеней), откат со 2-го дня на 1-й", () => {
+  assert.equal(LONG_INTERVALS.length, 8);
+  assert.deepEqual(LONG_INTERVALS, [1, 1, 3, 7, 14, 30, 60, 120]);
+  assert.equal(learnedBox(LONG_INTERVALS), 4, "выучено с 4-й коробки (интервал 7 дней)");
   assert.equal(learnedBox(), 3);
   const deck = newDeck();
-  deck.session = { queue: ["r:w0"], pos: 0, retry: [], right: 0, wrong: 0, learned: 0, day: 0 };
-  deck.cards.w0 = [0, 0];
-  for (let i = 0; i < 6; i++) {
-    deck.session.pos = 0;
-    recall(deck, "w0", true, 100, LONG_INTERVALS);
-  }
-  assert.deepEqual(deck.cards.w0, [6, 103], "пять раз через день, потом через 3 дня");
-  const p = deckProgress({ cards: { w0: [10, 1], w1: [11, 1] } }, [{ id: "w0" }, { id: "w1" }], 0, LONG_INTERVALS);
+  deck.session = { queue: ["r:w0"], pos: 0, retry: [], right: 0, wrong: 0, learned: 0, day: 100 };
+  deck.cards.w0 = [0, 100];
+  // 1-й верный ответ -> коробка 1 (через 1 день), 2-й -> коробка 2 (через 1 день), 3-й -> коробка 3 (через 3 дня)
+  recall(deck, "w0", true, 100, LONG_INTERVALS);
+  assert.deepEqual(deck.cards.w0, [1, 101]);
+  deck.session = { queue: ["r:w0"], pos: 0, retry: [], right: 0, wrong: 0, learned: 0, day: 101 };
+  recall(deck, "w0", true, 101, LONG_INTERVALS);
+  assert.deepEqual(deck.cards.w0, [2, 102]);
+  // На втором однодневном повторе (день 102, коробка 2) ошибаемся -> откат на коробку 1 (снова 2 дня подряд)
+  deck.session = { queue: ["r:w0"], pos: 0, retry: [], right: 0, wrong: 0, learned: 0, day: 102 };
+  recall(deck, "w0", false, 102, LONG_INTERVALS);
+  assert.equal(deck.cards.w0[0], 1);
+  recall(deck, "w0", true, 102, LONG_INTERVALS);
+  assert.deepEqual(deck.cards.w0, [1, 103]);
+  const p = deckProgress({ cards: { w0: [3, 1], w1: [4, 1] } }, [{ id: "w0" }, { id: "w1" }], 0, LONG_INTERVALS);
   assert.equal(p.learned, 1);
 });
 
-test("переход на растянутую цепочку: тот же интервал, пересчёт один раз", () => {
+test("переход на гибкую цепочку: из старой (7 коробок) и из растянутой (35 коробок)", () => {
+  const from7 = newDeck();
+  from7.cards = { a: [0, 5], b: [1, 6], c: [3, 9], d: [5, 40] };
+  assert.equal(stretchChain(from7), true);
+  assert.deepEqual(from7.cards, { a: [0, 5], b: [1, 6], c: [4, 9], d: [6, 40] });
+  assert.equal(learnedBox(LONG_INTERVALS), 4, "слово из старой коробки 3 осталось выученным");
+  assert.equal(stretchChain(from7), false);
+
+  const from35 = newDeck();
+  from35.chain = 5;
+  from35.cards = { a: [1, 5], b: [4, 6], c: [7, 8], d: [11, 9], e: [21, 40] };
+  assert.equal(stretchChain(from35), true);
+  assert.deepEqual(from35.cards, { a: [1, 5], b: [2, 6], c: [3, 8], d: [4, 9], e: [6, 40] });
+  assert.equal(stretchChain(from35), false);
+});
+
+test("разнообразие режимов повторения: es-ru, ru-es, context и смена ракурса после ошибки", () => {
+  const w = { id: "w0", word: "rocío", ru: "роса", ex: ["Por la mañana hay rocío en la hierba.", "Утром на траве роса."] };
+  assert.deepEqual(clozeExample(w), ["Por la mañana hay ___ en la hierba.", "Утром на траве роса."]);
   const deck = newDeck();
-  deck.cards = { a: [0, 5], b: [1, 6], c: [3, 9], d: [5, 40] };
-  assert.equal(stretchChain(deck), true);
-  assert.deepEqual(deck.cards, { a: [0, 5], b: [1, 6], c: [11, 9], d: [21, 40] });
-  assert.equal(learnedBox(LONG_INTERVALS), 11, "слово из старой коробки 3 осталось выученным");
-  assert.equal(stretchChain(deck), false);
-  assert.equal(deck.cards.c[0], 11);
+  deck.session = { queue: ["r:w0"], pos: 0, retry: [], modes: {} };
+  deck.cards.w0 = [0, 1];
+  assert.equal(reviewMode(deck, w), "es-ru");
+  deck.cards.w0 = [1, 1];
+  assert.equal(reviewMode(deck, w), "es-ru");
+  deck.cards.w0 = [2, 1];
+  assert.equal(reviewMode(deck, w), "ru-es");
+  deck.cards.w0 = [3, 1];
+  assert.equal(reviewMode(deck, w), "context");
+  // После ошибки на коробке 1 режим при возврате карточки меняется с es-ru на ru-es
+  deck.cards.w0 = [1, 1];
+  deck.session.modes.w0 = "es-ru";
+  deck.session.retry.push("w0");
+  assert.equal(reviewMode(deck, w), "ru-es");
 });
 
 test("забытое слово возвращается через несколько карточек этого же занятия", () => {

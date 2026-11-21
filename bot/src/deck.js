@@ -4,22 +4,29 @@
 // новые чаще, старые реже; забытое — через несколько карточек этого же занятия и снова на следующий день.
 // «Мои слова»: до WORDS_PER_DAY новых в каждую смену (WORDS_HOURS: утро и вечер); слова курса — до NEW_PER_SESSION новых за занятие.
 
-import { INTERVALS, learnedBox, RETRY_GAP } from "./srs.js";
+import { INTERVALS, learnedBox, LONG_INTERVALS, RETRY_GAP } from "./srs.js";
 
 export const NEW_PER_DAY = 10;
 export const CHOICES = 4; // вариантов перевода на карточке повторения
 export const REVIEW_LIMIT = 60; // повторений за одно занятие, не больше
 
-// Колода перешла со старой цепочки (1, 3, 7, … дней) на растянутую (каждый шаг ×5, srs.js LONG_INTERVALS):
-// коробка b старой цепочки («прошли b-й интервал») становится коробкой (b-1)·5+1 — тот же интервал, один раз пройденный.
-// Метка chain не даёт пересчитать колоду второй раз.
-export function stretchChain(deck, times = 5) {
-  if (deck.chain === times) return false;
+// Переход колоды на гибкую цепочку LONG_INTERVALS (1, 1, 3, 7, 14, 30, 60, 120 — 8 ступеней, метка chain = 2):
+// поддерживает и старую цепочку из 7 коробок (без chain), и прежнюю растянутую из 35 коробок (chain = 5).
+export function stretchChain(deck) {
+  if (deck.chain === 2) return false;
+  const from35 = deck.chain === 5;
   for (const id of Object.keys(deck.cards)) {
     const [box, due] = deck.cards[id];
-    if (box > 0) deck.cards[id] = [(box - 1) * times + 1, due];
+    if (box <= 0) continue;
+    let next;
+    if (from35) {
+      next = box === 1 ? 1 : box <= 5 ? 2 : Math.min(LONG_INTERVALS.length, Math.floor((box - 1) / 5) + 2);
+    } else {
+      next = box === 1 ? 1 : Math.min(LONG_INTERVALS.length, box + 1);
+    }
+    deck.cards[id] = [next, due];
   }
-  deck.chain = times;
+  deck.chain = 2;
   return true;
 }
 
@@ -96,6 +103,77 @@ function shuffle(list, random) {
   return a;
 }
 
+const WORD_CHAR = "A-Za-zÁÉÍÓÚÜÑáéíóúüñ";
+const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+function stemPattern(token) {
+  let base = token;
+  if (/(arse|erse|irse)$/i.test(base) && base.length > 4) base = base.slice(0, -4);
+  else if (/(ar|er|ir)$/i.test(base) && base.length > 3) base = base.slice(0, -2);
+  else if (/[oa]$/i.test(base) && base.length > 3) base = base.slice(0, -1);
+  if (base.length < 2) return null;
+  let out = "";
+  for (const ch of base) {
+    const cl = ch.toLowerCase();
+    if (cl === "e") out += "(?:e|ie|i|é)";
+    else if (cl === "o") out += "(?:o|ue|u|ó)";
+    else if (cl === "c") out += "(?:c|qu|z|j)";
+    else if (cl === "g") out += "(?:g|gu|j)";
+    else out += escRe(ch);
+  }
+  return out;
+}
+
+// Пример с пропуском «___» на месте изучаемого слова и переводом предложения: [maskedEs, ru] или null.
+export function clozeExample(word) {
+  if (!word || !Array.isArray(word.ex) || !word.ex[0] || !word.ex[1]) return null;
+  const exEs = String(word.ex[0]).trim();
+  const exRu = String(word.ex[1]).trim();
+  const clean = String(word.word || "").replace(/\s*\([^)]*\)/g, "").replace(/^[¡¿]+|[!?]+$/g, "").trim();
+  if (!clean || !exEs || !exRu) return null;
+  const exact = new RegExp(`(?<![${WORD_CHAR}])${escRe(clean)}(?![${WORD_CHAR}])`, "i");
+  if (exact.test(exEs)) {
+    const masked = exEs.replace(exact, "___");
+    if (masked.replace(/[.¡!¿?\s]/g, "") !== "___") return [masked, exRu];
+  }
+  const parts = clean.split(/\s+/);
+  const stem = stemPattern(parts[0]);
+  if (stem) {
+    const tail = parts.length > 1 ? `(?:\\s+[${WORD_CHAR}]+){0,2}?\\s+${parts.slice(1).map(escRe).join("\\s+")}` : "";
+    const flex = new RegExp(`(?<![${WORD_CHAR}])(?:(?:me|te|se|nos|os)\\s+)?${stem}[${WORD_CHAR}]*${tail}(?![${WORD_CHAR}])`, "i");
+    if (flex.test(exEs)) {
+      const masked = exEs.replace(flex, "___");
+      if (masked.replace(/[.¡!¿?\s]/g, "") !== "___") return [masked, exRu];
+    }
+  }
+  return null;
+}
+
+// Тип вопроса при повторении:
+// - "es-ru": испанское слово (+ звук) → выбрать русский перевод (новые слова сегодня и 1-й день);
+// - "ru-es": русский перевод → выбрать испанское слово (2-й однодневный повтор и чётные ступени);
+// - "context": пример с пропуском «___» и переводом → выбрать испанское слово (3-й день и дальше).
+// Если в этом занятии по слову была ошибка, при возврате карточки меняем режим на другой ракурс.
+export function reviewMode(deck, word) {
+  const id = word && word.id;
+  const box = (deck && deck.cards && deck.cards[id] && deck.cards[id][0]) || 0;
+  if (box <= 0) return "es-ru";
+  const s = deck && deck.session;
+  const retried = Boolean(s && Array.isArray(s.retry) && s.retry.includes(id));
+  const hasCloze = Boolean(clozeExample(word));
+  const prev = s && s.modes && s.modes[id];
+  if (retried && prev) {
+    if (prev === "es-ru") return "ru-es";
+    if (prev === "ru-es") return hasCloze ? "context" : "es-ru";
+    return "es-ru";
+  }
+  if (box === 1) return "es-ru";
+  if (box === 2) return "ru-es";
+  if (box === 3) return hasCloze ? "context" : "ru-es";
+  const cycle = ["es-ru", "ru-es", hasCloze ? "context" : "ru-es"];
+  return cycle[box % 3];
+}
+
 // Текущая карточка: ["l" | "r", id] или null. Занятия старого формата (без «l:»/«r:») не продолжаем.
 export function currentItem(deck) {
   const s = deck.session;
@@ -120,22 +198,27 @@ export function learn(deck, id, today) {
   return s.pos < s.queue.length;
 }
 
-// Ответ «помню / не помню» (ошибка цепочку не сбрасывает). Возвращает { more: есть ли ещё карточки, retry: вернётся ли слово в этом занятии }.
+// Ответ «помню / не помню». При ошибке слово откатывается на предыдущий этап (например, с 7-го дня на 3-й,
+// со второго однодневного повтора — на первый однодневный) и возвращается через RETRY_GAP карточек в этом же занятии.
 export function recall(deck, id, known, today, intervals = INTERVALS) {
   const s = deck.session;
   const [box] = deck.cards[id] || [0, today];
+  const wasRetried = s.retry.includes(id);
   let retry = false;
   if (known) {
-    const next = Math.min(box + 1, intervals.length);
+    const next = wasRetried ? Math.max(1, box) : Math.min(box + 1, intervals.length);
     deck.cards[id] = [next, today + intervals[next - 1]];
     s.right += 1;
   } else {
-    // Ошибка ничего не сбрасывает: коробка и срок остаются прежними, слово попадётся ещё раз в этом же занятии
-    // (через RETRY_GAP карточек или в конце, если карточек мало) — и так каждый раз, пока ответ не будет верным;
-    // верный ответ тогда засчитается как обычное повторение.
-    if (!deck.cards[id]) deck.cards[id] = [0, today];
+    if (!wasRetried) {
+      const prev = box > 0 ? Math.max(1, box - 1) : 0;
+      const due = deck.cards[id] ? deck.cards[id][1] : today;
+      deck.cards[id] = [prev, due];
+      s.retry.push(id);
+    } else if (!deck.cards[id]) {
+      deck.cards[id] = [0, today];
+    }
     s.wrong += 1;
-    if (!s.retry.includes(id)) s.retry.push(id);
     s.queue.splice(Math.min(s.pos + 1 + RETRY_GAP, s.queue.length), 0, `r:${id}`);
     retry = true;
   }

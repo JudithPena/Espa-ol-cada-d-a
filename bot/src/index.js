@@ -21,8 +21,8 @@ import WORDS from "../data/words.json" with { type: "json" };
 import { handleSite } from "./site.js";
 import { motivation } from "./motivation.js";
 import {
-  choices, currentItem, deckProgress, freshLeft, learn, newDeck, NEW_PER_DAY, recall, startDeckSession, startSession,
-  stretchChain, studyQueue,
+  choices, clozeExample, currentItem, deckProgress, freshLeft, learn, newDeck, NEW_PER_DAY, recall, reviewMode,
+  startDeckSession, startSession, stretchChain, studyQueue,
 } from "./deck.js";
 import {
   dayNumber, INTERVALS, localHour, localWeekday, LONG_INTERVALS, NEW_PER_SESSION, newUser, progress, SESSION_SIZE,
@@ -351,16 +351,29 @@ async function sendStudyCard(book, env, chat, userId, state, origin) {
       reply_markup: keyboard([[{ text: "➡️ Дальше", callback_data: `${b}l:${id}` }]]),
     });
   }
-  // Повторение: слово и варианты перевода — бот сам видит, верно ли. Варианты помним до ответа.
+  // Повторение: чередуем режимы (es→ru, ru→es, пропуск в примере) по ступени слова. Варианты помним до ответа.
   s.opts = choices(word, await book.words(env), Number(env.CHOICES) || undefined);
+  const qmode = s.opts.length ? reviewMode(state, word) : "es-ru";
+  s.qmode = qmode;
+  s.modes = { ...(s.modes || {}), [id]: qmode };
   s.waiting = false;
   await book.save(env, userId, state);
-  const text = `${header}\n\n<b>${esc(word.word)}</b>\n\n` +
-    (s.opts.length ? "Выберите перевод:" : "Вспомните значение и откройте карточку.");
+  const pickEs = qmode === "ru-es" || qmode === "context";
+  let text;
+  if (qmode === "ru-es") {
+    const ask = word.lang === "en" ? "Как это по-английски?" : "Как это по-испански?";
+    text = `${header}\n\n<b>${esc(word.ru)}</b>\n\n${ask}`;
+  } else if (qmode === "context") {
+    const [masked, exRu] = clozeExample(word);
+    text = `${header}\n\n🧩 <i>${esc(masked)}</i>\n— ${esc(exRu)}\n\nКакое слово пропущено?`;
+  } else {
+    text = `${header}\n\n<b>${esc(word.word)}</b>\n\n` +
+      (s.opts.length ? "Выберите перевод:" : "Вспомните значение и откройте карточку.");
+  }
   const markup = keyboard(s.opts.length
-    ? s.opts.map((opt, k) => [{ text: book.find(opt).ru, callback_data: `${b}a:${id}:${k}` }])
+    ? s.opts.map((opt, k) => [{ text: pickEs ? book.find(opt).word : book.find(opt).ru, callback_data: `${b}a:${id}:${k}` }])
     : [[{ text: "👀 Показать", callback_data: `${b}s:${id}` }]]);
-  return (word.audio && await sendAudio(env, chat, origin, word.audio, word.word, text, markup)) ||
+  return (!pickEs && word.audio && await sendAudio(env, chat, origin, word.audio, word.word, text, markup)) ||
     tg(env, "sendMessage", { chat_id: chat, text, parse_mode: "HTML", reply_markup: markup });
 }
 
@@ -434,8 +447,12 @@ async function handleStudyCallback(book, cq, env, origin) {
     s.waiting = true;
     await book.save(env, cq.from.id, state);
     await done("❌ Неверно");
-    return editCard(env, cq.message, `${studyBack(word, header)}\n\n❌ Вы выбрали: ${esc(chosen.ru)} — ` +
-      `это <b>${esc(chosen.word)}</b>. ${later}`, keyboard([[{ text: "➡️ Дальше", callback_data: `${b}f` }], full(id)]));
+    const pickEs = s.qmode === "ru-es" || s.qmode === "context";
+    const picked = pickEs
+      ? `<b>${esc(chosen.word)}</b> — это «${esc(chosen.ru)}»`
+      : `${esc(chosen.ru)} — это <b>${esc(chosen.word)}</b>`;
+    return editCard(env, cq.message, `${studyBack(word, header)}\n\n❌ Вы выбрали: ${picked}. ${later}`,
+      keyboard([[{ text: "➡️ Дальше", callback_data: `${b}f` }], full(id)]));
   }
   if (!more) state.session = null;
   await book.save(env, cq.from.id, state);
