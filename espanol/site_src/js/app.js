@@ -229,6 +229,7 @@ window.addEventListener("popstate", e => {
   window.scrollTo(0, 0);
 });
 function renderView() {
+  if (typeof closeBookPopover === "function") closeBookPopover();
   document.documentElement.classList.toggle("grammar-playing", !!G);
   if (G) {
     app.innerHTML = gPlayerView();
@@ -345,7 +346,10 @@ function joinSheet() {
   const sel = $("#joinfrom"); sel.value = String(LESSONS[Math.min(LESSONS.length - 1, currentIndex())].n);
 }
 
-function closeSheet() { document.querySelectorAll(".sheet-wrap").forEach(x => x.remove()); }
+function closeSheet() {
+  document.querySelectorAll(".sheet-wrap").forEach(x => x.remove());
+  if (typeof closeBookPopover === "function") closeBookPopover();
+}
 function lookup(es) {
   const w = WORDS.get(es); if (!w) return;
   closeSheet();
@@ -376,6 +380,8 @@ document.addEventListener('pointerdown', e => {
   if(e.target.closest('[data-gchar], [data-gaccent], [data-gno-article], [data-wchar]') && document.activeElement?.matches?.('input, textarea')) e.preventDefault();
 });
 document.addEventListener("click", e => {
+  if (e.target.closest("[data-book-popover-close]")) return closeBookPopover();
+  if (!e.target.closest(".book-popover, .book-term-link") && typeof closeBookPopover === "function") closeBookPopover();
   const closed = e.target.closest(".spoiler:not(.open)");
   if (closed) return closed.classList.add("open");
   const lw = e.target.closest(".lw");
@@ -388,7 +394,7 @@ document.addEventListener("click", e => {
   if ("retryData" in d) return dataRetry?.();
   if ("refreshData" in d) return location.reload();
   if (d.tab) dataLeave();
-  if (d.bookJump) return bookJump(d.bookJump);
+  if (d.bookJump) return el.classList.contains("book-term-link") ? bookPopover(el, d.bookJump) : bookJump(d.bookJump);
   if ("bookMarkRead" in d) return bookFinishReading(el);
   if ("bookToggleRead" in d) return bookToggleRead(el);
   if ("bookResume" in d) return bookResume();

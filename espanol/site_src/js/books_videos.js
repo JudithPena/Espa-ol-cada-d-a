@@ -324,7 +324,7 @@ function bookNumberedText(text, legacyMarks = [], links = []) {
     if (link) {
       const first = !seen.has(link.key);
       seen.add(link.key);
-      html += `<button type="button" class="book-term-link" data-book-jump="book-note-${esc(link.key)}"${first ? ` id="book-word-${esc(link.key)}"` : ""} aria-label="${phrase}: перейти к разбору №${link.number}"><strong>${phrase}</strong><sup class="book-number" aria-hidden="true">${link.number}</sup></button>`;
+      html += `<button type="button" class="book-term-link" data-book-jump="book-note-${esc(link.key)}"${first ? ` id="book-word-${esc(link.key)}"` : ""} aria-label="${phrase}: показать разбор №${link.number}"><strong>${phrase}</strong><sup class="book-number" aria-hidden="true">${link.number}</sup></button>`;
     } else {
       html += `<strong>${phrase}</strong>`;
     }
@@ -405,6 +405,7 @@ function bookExercises(chapter) {
   return `<h3>Задания из книги</h3>${chapter.exercises.map(ex => `<section class="book-exercise"><p lang="es">${esc(ex.instruction)}</p>${ex.passage ? `<p class="book-exercise-passage" lang="es">${esc(ex.passage)}</p>` : ""}${(ex.images || []).map(bookFigure).join("")}${ex.questions.map((q, i) => q.kind === "reflection" ? `<fieldset class="book-question" data-book-exercise="${esc(ex.id)}" data-book-question="${i}"><legend lang="es">${esc(q.prompt)}</legend><p class="muted">Поделитесь своей версией: здесь нет единственного правильного ответа.</p><textarea class="book-reflection" aria-label="Ваш ответ" lang="es">${esc(bookReflectionValue(bookReflectionKey(chapter, ex, i)))}</textarea><button class="btn ghost" type="button" data-book-save-reflection>Сохранить ответ</button><div class="book-feedback" role="status" aria-live="polite"></div></fieldset>` : `<fieldset class="book-question" data-book-exercise="${esc(ex.id)}" data-book-question="${i}"><legend lang="es">${esc(q.prompt)}</legend><div class="book-choices">${q.options.map((option, j) => `<button class="btn ghost" type="button" data-book-choice="${j}" aria-pressed="false" lang="es"><span>${esc(option)}</span><span class="book-choice-status" data-book-choice-status></span></button>`).join("")}</div><button type="button" class="btn book-check" data-book-check disabled>Проверить</button><div class="book-feedback" role="status" aria-live="polite"></div></fieldset>`).join("")}</section>`).join("")}`;
 }
 function bookSetPanel(name, focus = false) {
+  if (typeof closeBookPopover === "function") closeBookPopover();
   const root = document.querySelector("[data-book-chapter-view]");
   if (!root || !["analysis", "exercises"].includes(name)) return;
   root.querySelectorAll("[data-book-panel]").forEach(panel => { panel.hidden = panel.dataset.bookPanel !== name; });
@@ -414,8 +415,56 @@ function bookSetPanel(name, focus = false) {
     if (active && focus) tab.focus();
   });
 }
+function closeBookPopover() {
+  if (typeof document === "undefined") return;
+  document.querySelectorAll?.(".book-popover").forEach(el => el.remove());
+  document.querySelectorAll?.(".book-term-link.is-open").forEach(btn => {
+    btn.classList.remove("is-open");
+    btn.removeAttribute?.("aria-expanded");
+  });
+}
+function bookPopover(trigger, targetId) {
+  const root = document.querySelector?.("[data-book-chapter-view]");
+  const target = document.getElementById?.(targetId);
+  if (!root || !target || !root.contains(target) || !trigger) return;
+  if (trigger.classList?.contains("is-open")) { closeBookPopover(); return; }
+  closeBookPopover();
+  const key = String(targetId || "").replace(/^book-note-/, "");
+  const [bIdx, nIdx] = key.split("-").map(Number);
+  const chapter = typeof bookCurrentText === "function" ? bookCurrentText() : null;
+  const note = chapter?.blocks?.[bIdx]?.notes?.[nIdx];
+  const num = trigger.querySelector?.(".book-number")?.textContent || target.querySelector?.(".book-note-index")?.textContent || "";
+  const term = note?.term || target.querySelector?.("strong")?.textContent || "";
+  const explanation = note?.explanation || String(target.textContent || "").replace(/^\s*\d+\s*/, "").replace(new RegExp(`^\\s*${term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*[—–-]\\s*`), "").trim();
+  const pop = document.createElement("div");
+  pop.className = "book-popover";
+  pop.setAttribute("role", "dialog");
+  pop.setAttribute("aria-label", term ? `Разбор слова: ${term}` : "Разбор слова");
+  pop.innerHTML = `<div class="book-popover-head">${num ? `<span class="book-popover-num">${esc(num)}</span>` : ""}<strong class="book-popover-term" lang="es">${esc(term)}</strong><button type="button" class="book-popover-close" data-book-popover-close aria-label="Закрыть подсказку">×</button></div><p class="book-popover-body">${esc(explanation)}</p>`;
+  document.body.appendChild(pop);
+  trigger.classList?.add("is-open");
+  trigger.setAttribute?.("aria-expanded", "true");
+  const rects = trigger.getClientRects?.();
+  const rect = (rects && rects.length ? rects[0] : null) || trigger.getBoundingClientRect?.() || {top: 120, bottom: 144, left: 40, width: 80};
+  const popRect = pop.getBoundingClientRect?.() || {width: 260, height: 96};
+  const vw = (typeof window !== "undefined" && window.innerWidth) || document.documentElement?.clientWidth || 390;
+  const stickyBottom = Math.max(0, document.querySelector?.(".top")?.getBoundingClientRect?.().bottom || 0) + 8;
+  const above = rect.top - popRect.height - 12 >= stickyBottom;
+  const scrollY = (typeof window !== "undefined" && window.scrollY) || 0;
+  const top = scrollY + (above ? rect.top - popRect.height - 10 : rect.bottom + 10);
+  const center = rect.left + rect.width / 2;
+  const margin = 12;
+  const maxLeft = Math.max(margin, vw - popRect.width - margin);
+  const left = Math.max(margin, Math.min(maxLeft, Math.round(center - popRect.width / 2)));
+  const arrowX = Math.max(18, Math.min(Math.max(18, popRect.width - 18), Math.round(center - left)));
+  pop.dataset.placement = above ? "top" : "bottom";
+  pop.style.top = `${Math.max(8, Math.round(top))}px`;
+  pop.style.left = `${left}px`;
+  pop.style.setProperty?.("--arrow-x", `${arrowX}px`);
+}
 // Внутренняя навигация сохраняет адрес главы, положение вкладок и открытые спойлеры.
 function bookJump(targetId) {
+  if (typeof closeBookPopover === "function") closeBookPopover();
   const root = document.querySelector("[data-book-chapter-view]");
   const target = document.getElementById(targetId);
   if (!root || !target || !root.contains(target)) return;

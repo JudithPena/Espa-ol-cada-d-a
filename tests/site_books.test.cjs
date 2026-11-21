@@ -617,3 +617,49 @@ test('reading position, explicit completion, and unpublished chapters are tracke
   reloaded.bookSetRead(book, '1', false);
   assert.match(reloaded.bookLevelView(), /2 из 3 глав/);
 });
+
+test('tapping a highlighted book word opens a floating popover bubble without scrolling and toggles closed', () => {
+  const popovers = [];
+  const triggerCls = {open:false, contains(c){return c==='is-open'&&this.open;}, add(c){if(c==='is-open')this.open=true;}, remove(c){if(c==='is-open')this.open=false;}};
+  const trigger = {
+    classList: triggerCls,
+    attrs: {},
+    setAttribute(k,v){this.attrs[k]=v;},
+    removeAttribute(k){delete this.attrs[k];},
+    querySelector: s => s === '.book-number' ? {textContent:'1'} : null,
+    getClientRects: () => [{top:240, bottom:262, left:80, width:90}]
+  };
+  const target = {
+    querySelector: s => s === 'strong' ? {textContent:'corpulento'} : s === '.book-note-index' ? {textContent:'1'} : null,
+    textContent: '1corpulento — крупный, плотный (о телосложении)'
+  };
+  const root = {contains: x => x === target};
+  let scrolled = false;
+  ctx.bookCurrentText = () => ({blocks:[{notes:[null, {term:'corpulento', explanation:'крупный, плотный (о телосложении)'}]}]});
+  ctx.window = {innerWidth: 390, scrollY: 100, scrollTo: () => { scrolled = true; }};
+  ctx.document = {
+    documentElement: {clientWidth: 390},
+    querySelector: s => s === '.top' ? {getBoundingClientRect: () => ({bottom: 56})} : s === '[data-book-chapter-view]' ? root : null,
+    querySelectorAll: s => s === '.book-popover' ? [...popovers] : s === '.book-term-link.is-open' ? (triggerCls.open ? [trigger] : []) : [],
+    getElementById: id => id === 'book-note-0-1' ? target : null,
+    createElement: () => {
+      const el = {className:'', dataset:{}, style:{setProperty(k,v){this[k]=v;}}, attrs:{}, setAttribute(k,v){this.attrs[k]=v;}, getBoundingClientRect:()=>({width:240,height:84}), remove(){const i=popovers.indexOf(el);if(i>=0)popovers.splice(i,1);}};
+      return el;
+    },
+    body: {appendChild: el => popovers.push(el)}
+  };
+  ctx.bookPopover(trigger, 'book-note-0-1');
+  assert.equal(scrolled, false);
+  assert.equal(popovers.length, 1);
+  assert.equal(triggerCls.open, true);
+  assert.equal(trigger.attrs['aria-expanded'], 'true');
+  assert.equal(popovers[0].dataset.placement, 'top');
+  assert.match(popovers[0].innerHTML, /<span class="book-popover-num">1<\/span>/);
+  assert.match(popovers[0].innerHTML, /<strong class="book-popover-term" lang="es">corpulento<\/strong>/);
+  assert.match(popovers[0].innerHTML, /крупный, плотный \(о телосложении\)/);
+  // Second tap on the same word closes the bubble.
+  ctx.bookPopover(trigger, 'book-note-0-1');
+  assert.equal(popovers.length, 0);
+  assert.equal(triggerCls.open, false);
+});
+
