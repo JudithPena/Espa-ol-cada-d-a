@@ -282,13 +282,15 @@ def find_word(words: list[Word], ref: str) -> Word:
 
 def record(w: Word, audio: str = "") -> dict:
     """Слово для бота (bot/data/mywords.json)."""
+    exs = [[plain(es), plain(ru)] for es, ru in w.examples]
     return {
         "id": w.id,
         "word": w.word,
         "lang": w.lang,
         "ru": plain(w.ru),
         "ipa": w.ipa,
-        "ex": [plain(w.examples[0][0]), plain(w.examples[0][1])] if w.examples else None,
+        "ex": exs[0] if exs else None,
+        "exs": exs,
         "card": render_card(w),
         "audio": audio,
     }

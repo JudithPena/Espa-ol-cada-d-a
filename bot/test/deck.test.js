@@ -121,6 +121,25 @@ test("разнообразие режимов повторения: es-ru, ru-es
   deck.session.modes.w0 = "es-ru";
   deck.session.retry.push("w0");
   assert.equal(reviewMode(deck, w), "ru-es");
+
+  // Вольный перевод без словарного значения («поплатился» вместо «последствие») пропускается
+  const idiomaticOnly = {
+    id: "w1", word: "consecuencia", ru: "последствие",
+    ex: ["Pagó las consecuencias de su error.", "Он поплатился за свою ошибку."],
+  };
+  assert.equal(clozeExample(idiomaticOnly), null);
+  // Если среди всех примеров карточки есть буквальный — выбирается он
+  const withLiteral = {
+    ...idiomaticOnly,
+    exs: [
+      ["Pagó las consecuencias de su error.", "Он поплатился за свою ошибку."],
+      ["Asume las consecuencias de lo que has hecho.", "Принимай последствия того, что сделал."],
+    ],
+  };
+  assert.deepEqual(clozeExample(withLiteral), [
+    "Asume las ___ de lo que has hecho.",
+    "Принимай последствия того, что сделал.",
+  ]);
 });
 
 test("забытое слово возвращается через несколько карточек этого же занятия", () => {

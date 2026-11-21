@@ -124,17 +124,37 @@ function stemPattern(token) {
   return out;
 }
 
-// Пример с пропуском «___» на месте изучаемого слова и переводом предложения: [maskedEs, ru] или null.
-export function clozeExample(word) {
-  if (!word || !Array.isArray(word.ex) || !word.ex[0] || !word.ex[1]) return null;
-  const exEs = String(word.ex[0]).trim();
-  const exRu = String(word.ex[1]).trim();
-  const clean = String(word.word || "").replace(/\s*\([^)]*\)/g, "").replace(/^[¡¿]+|[!?]+$/g, "").trim();
-  if (!clean || !exEs || !exRu) return null;
+const RU_STOP = new Set([
+  "в", "на", "с", "к", "о", "у", "из", "за", "по", "от", "до", "не", "ни", "и", "или", "что", "то",
+  "кого", "чего", "кто", "как", "быть", "чтоб", "чтобы", "себя", "свой", "для", "при", "над", "под",
+  "без", "про", "так", "же", "ли", "но", "а", "это", "этот", "эта", "эти", "очень",
+]);
+const RU_END = /(?:иться|аться|яться|еться|ться|ьнять|нять|ами|ями|ому|ему|ого|его|ыми|ими|овать|евать|ием|ьем|ать|ять|ить|еть|уть|ый|ий|ой|ая|яя|ое|ее|ые|ие|ов|ев|ей|ам|ям|ах|ях|ом|ем|ую|юю|ия|ья|ию|ью|ье|ть|ти|ся|а|я|о|е|у|ю|ы|и|ь)$/;
+
+// Проверяет, что в русском переводе примера действительно звучит словарное значение слова,
+// а не вольный фразеологический перевод (как «поплатился» для consecuencia «последствие»).
+function ruMatches(wordRu, exRu, allowPrefix = false) {
+  const cleanRu = String(wordRu || "").toLowerCase().replace(/\([^)]*\)/g, "");
+  const exTokens = (String(exRu || "").toLowerCase().match(/[а-яё]+/g) || []);
+  const all = (cleanRu.match(/[а-яё]+/g) || []);
+  const content = all.filter((t) => !RU_STOP.has(t) && t.length >= 3);
+  const tokens = content.length ? content : all.filter((t) => t.length >= 2);
+  for (const t of tokens) {
+    let stem = t.replace(RU_END, "");
+    if (stem.length < 3) stem = t.length >= 3 ? t.slice(0, 3) : t;
+    for (const et of exTokens) {
+      if (et.startsWith(stem)) return true;
+      if (allowPrefix && stem.length >= 4 && /^(?:по|про|вы|за|на|от|до|пере|при|раз|рас|у|с)/.test(et) && et.includes(stem)) return true;
+    }
+  }
+  return false;
+}
+
+function maskExampleText(clean, exEs) {
   const exact = new RegExp(`(?<![${WORD_CHAR}])${escRe(clean)}(?![${WORD_CHAR}])`, "i");
   if (exact.test(exEs)) {
     const masked = exEs.replace(exact, "___");
-    if (masked.replace(/[.¡!¿?\s]/g, "") !== "___") return [masked, exRu];
+    if (masked.replace(/[.¡!¿?\s]/g, "") !== "___") return masked;
   }
   const parts = clean.split(/\s+/);
   const stem = stemPattern(parts[0]);
@@ -143,7 +163,27 @@ export function clozeExample(word) {
     const flex = new RegExp(`(?<![${WORD_CHAR}])(?:(?:me|te|se|nos|os)\\s+)?${stem}[${WORD_CHAR}]*${tail}(?![${WORD_CHAR}])`, "i");
     if (flex.test(exEs)) {
       const masked = exEs.replace(flex, "___");
-      if (masked.replace(/[.¡!¿?\s]/g, "") !== "___") return [masked, exRu];
+      if (masked.replace(/[.¡!¿?\s]/g, "") !== "___") return masked;
+    }
+  }
+  return null;
+}
+
+// Пример с пропуском «___» на месте изучаемого слова и переводом предложения: [maskedEs, ru] или null.
+// Берём только такой пример, где в русском переводе явно виден словарный перевод слова (а не вольная конструкция).
+export function clozeExample(word) {
+  if (!word) return null;
+  const clean = String(word.word || "").replace(/\s*\([^)]*\)/g, "").replace(/^[¡¿]+|[!?]+$/g, "").trim();
+  if (!clean) return null;
+  const list = Array.isArray(word.exs) && word.exs.length ? word.exs : (Array.isArray(word.ex) ? [word.ex] : []);
+  for (const allowPrefix of [false, true]) {
+    for (const pair of list) {
+      if (!Array.isArray(pair) || !pair[0] || !pair[1]) continue;
+      const exEs = String(pair[0]).trim();
+      const exRu = String(pair[1]).trim();
+      if (!exEs || !exRu || !ruMatches(word.ru, exRu, allowPrefix)) continue;
+      const masked = maskExampleText(clean, exEs);
+      if (masked) return [masked, exRu];
     }
   }
   return null;
