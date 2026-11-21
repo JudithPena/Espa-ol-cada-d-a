@@ -103,24 +103,21 @@ test("переход на гибкую цепочку: из старой (7 ко
   assert.equal(stretchChain(from35), false);
 });
 
-test("разнообразие режимов повторения: es-ru, ru-es, context и смена ракурса после ошибки", () => {
+test("разнообразие режимов повторения: циклы по 5 карточек (ru-es → es-ru → context) и строгий выбор примеров", () => {
   const w = { id: "w0", word: "rocío", ru: "роса", ex: ["Por la mañana hay rocío en la hierba.", "Утром на траве роса."] };
   assert.deepEqual(clozeExample(w), ["Por la mañana hay ___ en la hierba.", "Утром на траве роса."]);
   const deck = newDeck();
-  deck.session = { queue: ["r:w0"], pos: 0, retry: [], modes: {} };
-  deck.cards.w0 = [0, 1];
-  assert.equal(reviewMode(deck, w), "es-ru");
-  deck.cards.w0 = [1, 1];
-  assert.equal(reviewMode(deck, w), "es-ru");
-  deck.cards.w0 = [2, 1];
-  assert.equal(reviewMode(deck, w), "ru-es");
-  deck.cards.w0 = [3, 1];
-  assert.equal(reviewMode(deck, w), "context");
-  // После ошибки на коробке 1 режим при возврате карточки меняется с es-ru на ru-es
-  deck.cards.w0 = [1, 1];
-  deck.session.modes.w0 = "es-ru";
-  deck.session.retry.push("w0");
-  assert.equal(reviewMode(deck, w), "ru-es");
+  // 20 карточек повторения: 0..4 ru-es, 5..9 es-ru, 10..14 context, 15..19 снова ru-es
+  deck.session = { queue: Array.from({ length: 20 }, () => "r:w0"), pos: 0, retry: [] };
+  const modes = [];
+  for (let i = 0; i < 20; i++) {
+    deck.session.pos = i;
+    modes.push(reviewMode(deck, w));
+  }
+  assert.deepEqual(modes.slice(0, 5), ["ru-es", "ru-es", "ru-es", "ru-es", "ru-es"]);
+  assert.deepEqual(modes.slice(5, 10), ["es-ru", "es-ru", "es-ru", "es-ru", "es-ru"]);
+  assert.deepEqual(modes.slice(10, 15), ["context", "context", "context", "context", "context"]);
+  assert.deepEqual(modes.slice(15, 20), ["ru-es", "ru-es", "ru-es", "ru-es", "ru-es"]);
 
   // Вольный перевод без словарного значения («поплатился» вместо «последствие») пропускается
   const idiomaticOnly = {
@@ -128,6 +125,8 @@ test("разнообразие режимов повторения: es-ru, ru-es
     ex: ["Pagó las consecuencias de su error.", "Он поплатился за свою ошибку."],
   };
   assert.equal(clozeExample(idiomaticOnly), null);
+  deck.session.pos = 10; // блок context, но буквального примера нет → ru-es
+  assert.equal(reviewMode(deck, idiomaticOnly), "ru-es");
   // Если среди всех примеров карточки есть буквальный — выбирается он
   const withLiteral = {
     ...idiomaticOnly,

@@ -8,7 +8,8 @@ import { INTERVALS, learnedBox, LONG_INTERVALS, RETRY_GAP } from "./srs.js";
 
 export const NEW_PER_DAY = 10;
 export const CHOICES = 4; // вариантов перевода на карточке повторения
-export const REVIEW_LIMIT = 60; // повторений за одно занятие, не больше
+export const REVIEW_LIMIT = 20; // старых повторений за одно занятие (плюс новые за сегодня)
+export const REVIEW_CYCLE_SIZE = 5; // по сколько карточек длится один режим повторения
 
 // Переход колоды на гибкую цепочку LONG_INTERVALS (1, 1, 3, 7, 14, 30, 60, 120 — 8 ступеней, метка chain = 2):
 // поддерживает и старую цепочку из 7 коробок (без chain), и прежнюю растянутую из 35 коробок (chain = 5).
@@ -60,8 +61,8 @@ export function studyQueue(state, words, today, { first = [], fresh = 0, reviews
   ];
 }
 
-export function deckQueue(deck, words, today, perDay = NEW_PER_DAY, shifts = 1) {
-  return studyQueue(deck, words, today, { fresh: freshLeft(deck, today, perDay, shifts) });
+export function deckQueue(deck, words, today, perDay = NEW_PER_DAY, shifts = 1, reviews = REVIEW_LIMIT) {
+  return studyQueue(deck, words, today, { fresh: freshLeft(deck, today, perDay, shifts), reviews });
 }
 
 export function startSession(state, queue, today) {
@@ -69,8 +70,8 @@ export function startSession(state, queue, today) {
   return state.session;
 }
 
-export function startDeckSession(deck, words, today, perDay = NEW_PER_DAY, shifts = 1) {
-  return startSession(deck, deckQueue(deck, words, today, perDay, shifts), today);
+export function startDeckSession(deck, words, today, perDay = NEW_PER_DAY, shifts = 1, reviews = REVIEW_LIMIT) {
+  return startSession(deck, deckQueue(deck, words, today, perDay, shifts, reviews), today);
 }
 
 // Варианты ответа: перевод слова и CHOICES - 1 переводов других слов того же языка, вперемешку.
@@ -189,29 +190,20 @@ export function clozeExample(word) {
   return null;
 }
 
-// Тип вопроса при повторении:
-// - "es-ru": испанское слово (+ звук) → выбрать русский перевод (новые слова сегодня и 1-й день);
-// - "ru-es": русский перевод → выбрать испанское слово (2-й однодневный повтор и чётные ступени);
-// - "context": пример с пропуском «___» и переводом → выбрать испанское слово (3-й день и дальше).
-// Если в этом занятии по слову была ошибка, при возврате карточки меняем режим на другой ракурс.
+const REVIEW_CYCLE = ["ru-es", "es-ru", "context"];
+
+// Тип вопроса при повторении — циклами по 5 карточек у всех:
+// 1–5: «ru-es» (с русского на испанский), 6–10: «es-ru» (с испанского на русский + звук),
+// 11–15: «context» (вставить слово в пример с пропуском «___»), затем цикл повторяется.
+// Если для слова нет буквального примера для пропуска, вместо context даётся «ru-es».
 export function reviewMode(deck, word) {
-  const id = word && word.id;
-  const box = (deck && deck.cards && deck.cards[id] && deck.cards[id][0]) || 0;
-  if (box <= 0) return "es-ru";
   const s = deck && deck.session;
-  const retried = Boolean(s && Array.isArray(s.retry) && s.retry.includes(id));
-  const hasCloze = Boolean(clozeExample(word));
-  const prev = s && s.modes && s.modes[id];
-  if (retried && prev) {
-    if (prev === "es-ru") return "ru-es";
-    if (prev === "ru-es") return hasCloze ? "context" : "es-ru";
-    return "es-ru";
-  }
-  if (box === 1) return "es-ru";
-  if (box === 2) return "ru-es";
-  if (box === 3) return hasCloze ? "context" : "ru-es";
-  const cycle = ["es-ru", "ru-es", hasCloze ? "context" : "ru-es"];
-  return cycle[box % 3];
+  const idx = s && Array.isArray(s.queue)
+    ? s.queue.slice(0, s.pos).filter((q) => q.startsWith("r:")).length
+    : 0;
+  const mode = REVIEW_CYCLE[Math.floor(idx / REVIEW_CYCLE_SIZE) % REVIEW_CYCLE.length];
+  if (mode === "context" && !clozeExample(word)) return "ru-es";
+  return mode;
 }
 
 // Текущая карточка: ["l" | "r", id] или null. Занятия старого формата (без «l:»/«r:») не продолжаем.

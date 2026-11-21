@@ -21,8 +21,8 @@ import WORDS from "../data/words.json" with { type: "json" };
 import { handleSite } from "./site.js";
 import { motivation } from "./motivation.js";
 import {
-  choices, clozeExample, currentItem, deckProgress, freshLeft, learn, newDeck, NEW_PER_DAY, recall, reviewMode,
-  startDeckSession, startSession, stretchChain, studyQueue,
+  choices, clozeExample, currentItem, deckProgress, freshLeft, learn, newDeck, NEW_PER_DAY, recall, REVIEW_LIMIT,
+  reviewMode, startDeckSession, startSession, stretchChain, studyQueue,
 } from "./deck.js";
 import {
   dayNumber, INTERVALS, localHour, localWeekday, LONG_INTERVALS, NEW_PER_SESSION, newUser, progress, SESSION_SIZE,
@@ -208,14 +208,26 @@ async function handleCallback(cq, env, origin) {
 
 // ---------------------------------------------------------------- колоды
 
-// Колода Гали: одно занятие в день, в GALYA_HOURS по времени GALYA_TIMEZONE (по умолчанию 16:00 в Испании), по GALYA_PER_DAY новых слов (по умолчанию 5).
+// Колода Гали: одно занятие в день, в GALYA_HOURS по времени GALYA_TIMEZONE (по умолчанию 16:00 в Испании), по GALYA_PER_DAY новых слов (5) и до 15 старых повторений (итого до 20).
 function galyaEnv(env) {
-  return { ...env, WORDS_HOURS: env.GALYA_HOURS || "16", TIMEZONE: env.GALYA_TIMEZONE || "Europe/Madrid", WORDS_PER_DAY: env.GALYA_PER_DAY || "5" };
+  return {
+    ...env,
+    WORDS_HOURS: env.GALYA_HOURS || "16",
+    TIMEZONE: env.GALYA_TIMEZONE || "Europe/Madrid",
+    WORDS_PER_DAY: env.GALYA_PER_DAY || "5",
+    REVIEW_LIMIT: env.GALYA_REVIEWS || "15",
+  };
 }
 
-// Колода папы (A0–A1): одно занятие в день, в PAPA_HOURS по времени PAPA_TIMEZONE (по умолчанию 7:00 в Испании), по PAPA_PER_DAY новых слов.
+// Колода папы (A0–A1): одно занятие в день, в PAPA_HOURS по времени PAPA_TIMEZONE (по умолчанию 7:00 в Испании), по PAPA_PER_DAY новых слов (5) и до 15 старых повторений (итого до 20).
 function papaEnv(env) {
-  return { ...env, WORDS_HOURS: env.PAPA_HOURS || "7", TIMEZONE: env.PAPA_TIMEZONE || "Europe/Madrid", WORDS_PER_DAY: env.PAPA_PER_DAY || "5" };
+  return {
+    ...env,
+    WORDS_HOURS: env.PAPA_HOURS || "7",
+    TIMEZONE: env.PAPA_TIMEZONE || "Europe/Madrid",
+    WORDS_PER_DAY: env.PAPA_PER_DAY || "5",
+    REVIEW_LIMIT: env.PAPA_REVIEWS || "15",
+  };
 }
 
 // Две колоды с одним и тем же занятием (deck.js). В кнопках — буква колоды и действие:
@@ -278,7 +290,9 @@ function deckBookOf(id, words, ask, own = (env) => env, intervals = INTERVALS) {
       return deck;
     },
     save: (env, userId, state) => saveDeck(env, userId, state),
-    queue: (env, state, list, today) => startDeckSession(state, list, today, perDay(own(env)), deckShifts(own(env))) ? state.session.queue : [],
+    queue: (env, state, list, today) => startDeckSession(
+      state, list, today, perDay(own(env)), deckShifts(own(env)), reviewLimit(own(env)),
+    ) ? state.session.queue : [],
     empty(env, state, list, today) {
       const p = deckProgress(state, list, today, intervals);
       return !list.length ? `В колоде пока нет слов. ${ask} список слов — к каждому будет написан разбор.`
@@ -610,6 +624,7 @@ async function progressReport(env) {
 }
 
 const perDay = (env) => Number(env.WORDS_PER_DAY) || NEW_PER_DAY;
+const reviewLimit = (env) => Number(env.REVIEW_LIMIT) || REVIEW_LIMIT;
 
 // Час ближайшей следующей смены сегодня (или 0, если смен больше нет).
 function laterShift(env, now = new Date()) {

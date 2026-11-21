@@ -238,25 +238,25 @@ test("«Мои слова»: разбор нового слова → «Даль
       assert.equal(calls.at(-1).body.text, "Эта карточка уже пройдена");
       await post(ownerPress("pl:b"));
       const front = calls.at(-1);
-      assert.match(front.body.text, /🔁 Повторение 1\/2[\s\S]*palabra a[\s\S]*Выберите перевод/);
+      assert.match(front.body.text, /🔁 Повторение 1\/2[\s\S]*слово a[\s\S]*Как это по-испански/);
       const options = front.body.reply_markup.inline_keyboard.map((row) => row[0]);
-      assert.equal(options.length, 4, "4 варианта: перевод и 3 перевода других испанских слов");
-      assert.ok(options.some((o) => o.text === "слово a") && !options.some((o) => o.text === "слово e"));
+      assert.equal(options.length, 4, "4 варианта: слово и 3 других испанских слова");
+      assert.ok(options.some((o) => o.text === "palabra a") && !options.some((o) => o.text === "palabra e"));
 
-      await post(ownerPress(options.find((o) => o.text === "слово a").callback_data)); // верно
+      await post(ownerPress(options.find((o) => o.text === "palabra a").callback_data)); // верно
       assert.match(calls.find((c) => c.method === "editMessageText" && /Верно/.test(c.body.text)).body.text, /слово a/);
-      assert.match(calls.at(-1).body.text, /Повторение 2\/2[\s\S]*palabra b/);
+      assert.match(calls.at(-1).body.text, /Повторение 2\/2[\s\S]*слово b/);
 
-      const wrong = calls.at(-1).body.reply_markup.inline_keyboard.map((row) => row[0]).find((o) => o.text !== "слово b");
+      const wrong = calls.at(-1).body.reply_markup.inline_keyboard.map((row) => row[0]).find((o) => o.text !== "palabra b");
       await post(ownerPress(wrong.callback_data)); // ошибка — правильный ответ и «Дальше»
       assert.match(calls.at(-1).body.text, /Вы выбрали[\s\S]*Слово вернётся через пару карточек/);
       assert.equal(calls.at(-1).body.reply_markup.inline_keyboard[0][0].callback_data, "pf");
       await post(ownerPress("pc:b")); // весь разбор можно открыть и после ответа
       assert.match(calls.at(-1).body.text, /разбор/);
-      await post(ownerPress("pf")); // ошибка ничего не сбросила, слово попадается ещё раз в этом же занятии
-      assert.match(calls.at(-1).body.text, /Повторение 3\/3[\s\S]*palabra b/);
+      await post(ownerPress("pf")); // слово попадается ещё раз в этом же занятии
+      assert.match(calls.at(-1).body.text, /Повторение 3\/3[\s\S]*слово b/);
       const again = calls.at(-1).body.reply_markup.inline_keyboard.map((row) => row[0]);
-      await post(ownerPress(again.find((o) => o.text === "слово b").callback_data)); // теперь верно
+      await post(ownerPress(again.find((o) => o.text === "palabra b").callback_data)); // теперь верно
       const end = calls.at(-1);
       assert.match(end.body.text, /Готово![\s\S]*Новых слов: 2[\s\S]*Верно: 2, ошибок: 1/);
       await post(ownerPress("pf"));
@@ -369,7 +369,7 @@ test("папа: фото при изучении и открытии разбо�
     calls.length = 0;
     await post(press(`dl:${PAPA[4].id}`, false));
     assert.equal(calls.filter((c) => c.method === "sendPhoto").length, 0);
-    assert.match(textOf(calls.at(-1)), /Выберите перевод/);
+    assert.match(textOf(calls.at(-1)), /Как это по-испански\?/);
     await post(press(`dc:${PAPA[0].id}`, false));
     assert.equal(calls.filter((c) => c.method === "sendPhoto").length, 1);
   } finally {
@@ -457,44 +457,57 @@ test("/reiniciar: автор сбрасывает счётчик новых сл
   });
 });
 
-test("повторение: на 2-й ступени — «Как это по-испански?», на 3-й — пропуск в примере, при ошибке — откат", async () => {
-  const items = [
-    sample("a", { word: "rocío", ru: "роса", ex: ["Hay rocío en la hierba.", "На траве роса."] }),
-    sample("b", { word: "valla", ru: "забор", ex: ["Saltó la valla blanca.", "Он перепрыгнул белый забор."] }),
-    sample("c", { word: "pasto", ru: "трава", ex: ["La vaca come pasto.", "Корова ест траву."] }),
-    sample("d", { word: "crudo", ru: "сырой", ex: ["No como pescado crudo.", "Я не ем сырую рыбу."] }),
-  ];
-  await withDeck(items, async () => {
-    kv.set("deck:1", JSON.stringify({
-      chain: 2,
-      cards: { a: [2, 1], b: [3, 1], c: [5, 99999], d: [5, 99999] },
-      session: null,
-      day: 99999,
-      fresh: 10,
-    }));
-    await post(owner("/palabras"));
-    // Слово 'a' (коробка 2) — вопрос по-русски «Как это по-испански?», кнопки на испанском
-    const q1 = calls.at(-1);
-    assert.match(q1.body.text, /<b>роса<\/b>[\s\S]*Как это по-испански\?/);
-    const opts1 = q1.body.reply_markup.inline_keyboard.map((row) => row[0]);
-    assert.ok(opts1.some((o) => o.text === "rocío"));
-    // Нажимаем неверный вариант -> откат со 2-й ступени на 1-ю
-    const wrong1 = opts1.find((o) => o.text !== "rocío");
-    await post(ownerPress(wrong1.callback_data));
-    assert.match(calls.at(-1).body.text, /Вы выбрали: <b>/);
-    await post(ownerPress("pf"));
-    // Слово 'b' (коробка 3) — пример с пропуском «___»
-    const q2 = calls.at(-1);
-    assert.match(q2.body.text, /🧩 <i>Saltó la ___ blanca\.<\/i>[\s\S]*Какое слово пропущено\?/);
-    const opts2 = q2.body.reply_markup.inline_keyboard.map((row) => row[0]);
-    await post(ownerPress(opts2.find((o) => o.text === "valla").callback_data));
-    // Возвращается 'a' после ошибки — уже в другом режиме (context с пропуском)
-    const q3 = calls.at(-1);
-    assert.match(q3.body.text, /🧩 <i>Hay ___ en la hierba\.<\/i>/);
-    const opts3 = q3.body.reply_markup.inline_keyboard.map((row) => row[0]);
-    await post(ownerPress(opts3.find((o) => o.text === "rocío").callback_data));
-    const savedDeck = JSON.parse(kv.get("deck:1"));
-    assert.equal(savedDeck.cards.a[0], 1, "слово 'a' после ошибки на 2-й ступени откатилось на 1-ю");
-    assert.equal(savedDeck.cards.b[0], 4, "слово 'b' перешло с 3-й ступени на 4-ю (7 дней)");
+test("повторение: циклы по 5 карточек (ru→es, es→ru, пропуск) и лимит прохода (30 у автора, 20 у Гали)", async () => {
+  const mk = (i) => sample(`w${i}`, {
+    word: `palabra${i}`,
+    ru: `перевод${i}`,
+    ex: [`Esta palabra${i} es buena.`, `Этот перевод${i} хороший.`],
+    exs: [[`Esta palabra${i} es buena.`, `Этот перевод${i} хороший.`]],
   });
+  const items = Array.from({ length: 45 }, (_, i) => mk(i));
+  await withDeck(items, async () => {
+    // 30 просроченных старых + 15 новых: автор получает 20 старых + 10 новых = 30 повторений
+    const cards = Object.fromEntries(items.slice(0, 30).map((w) => [w.id, [2, 1]]));
+    kv.set("deck:1", JSON.stringify({ chain: 2, cards, session: null, day: 0, fresh: 0 }));
+    await post(owner("/palabras"));
+    const intro = calls.at(-2).body.text;
+    assert.match(intro, /Новых слов: 10/);
+    assert.match(intro, /Повторить: 20/);
+    const deck = JSON.parse(kv.get("deck:1"));
+    assert.equal(deck.session.queue.filter((q) => q.startsWith("r:")).length, 30);
+
+    // Проходим 10 новых слов, затем проверяем 15 повторений (3 блока по 5)
+    for (let i = 0; i < 10; i++) await post(ownerPress(`pl:w${30 + i}`));
+    for (let i = 0; i < 15; i++) {
+      const q = calls.at(-1).body.text;
+      const opts = calls.at(-1).body.reply_markup.inline_keyboard.map((row) => row[0]);
+      if (i < 5) assert.match(q, /Как это по-испански\?/);
+      else if (i < 10) assert.match(q, /Выберите перевод:/);
+      else assert.match(q, /Какое слово пропущено\?/);
+      const id = `w${i}`;
+      const expected = i >= 5 && i < 10 ? `перевод${i}` : `palabra${i}`;
+      await post(ownerPress(opts.find((o) => o.text === expected).callback_data));
+    }
+    // 16-я карточка — цикл начался заново с ru→es
+    assert.match(calls.at(-1).body.text, /Как это по-испански\?/);
+  });
+
+  // У Гали: 25 старых + 10 новых → 15 старых + 5 новых = 20 повторений
+  saved.push(...GALYA.splice(0));
+  GALYA.push(...Array.from({ length: 35 }, (_, i) => mk(i)));
+  env.GALYA_CHAT_ID = "5";
+  try {
+    const cards = Object.fromEntries(GALYA.slice(0, 25).map((w) => [w.id, [2, 1]]));
+    kv.set("deck:5", JSON.stringify({ chain: 2, cards, session: null, day: 0, fresh: 0 }));
+    await post(galya("/palabras"));
+    const intro = calls.at(-2).body.text;
+    assert.match(intro, /Новых слов: 5/);
+    assert.match(intro, /Повторить: 15/);
+    const gDeck = JSON.parse(kv.get("deck:5"));
+    assert.equal(gDeck.session.queue.filter((q) => q.startsWith("r:")).length, 20);
+  } finally {
+    delete env.GALYA_CHAT_ID;
+    GALYA.length = 0;
+    GALYA.push(...saved.splice(0));
+  }
 });
