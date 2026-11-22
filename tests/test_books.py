@@ -1534,3 +1534,28 @@ def test_collection_rejects_broken_links_duplicates_and_nested_collections(tmp_p
         write(p, m)
         with pytest.raises(ValueError):
             load_books(tmp_path)
+
+
+def test_book_audio_is_validated_and_published_as_static_assets(tmp_path):
+    import json
+    from espanol.site_assets import split_site
+
+    books = load_books()
+    vacaciones = next(b for b in books if b['id'] == 'lola-lago-vacaciones-al-sol')
+    ch1 = vacaciones['chapters'][0]
+    assert [b.get('audio') for b in ch1['blocks']] == [
+        'audio/001/01.mp3',
+        'audio/001/02.mp3',
+        'audio/001/03.mp3',
+    ]
+
+    shell = split_site({'books': [vacaciones]}, tmp_path, books_only=True)
+    ref = shell['books'][0]['chapters'][0]['_data']['url']
+    published = json.loads((tmp_path / ref).read_text(encoding='utf-8'))
+    for block in published['blocks']:
+        assert '_audio_source' not in block
+        audio_url = block['audio']
+        assert audio_url.startswith('a/books/') and audio_url.endswith('.mp3')
+        assert (tmp_path / audio_url).is_file()
+        assert (tmp_path / audio_url).stat().st_size > 100000
+

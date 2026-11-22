@@ -278,6 +278,7 @@ function stopSpeech() {
   audioQueue = [];
   dlgReset();
   hush();
+  if (typeof stopBookAudio === "function") stopBookAudio();
 }
 function setRate(rate) {
   player.defaultPlaybackRate = player.playbackRate = rate;   // после src: загрузка сбрасывает скорость

@@ -903,6 +903,27 @@ def _check_book_text(text: dict, path: Path) -> None:
 
 
 BOOK_IMAGE_TYPES = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp"}
+BOOK_AUDIO_TYPES = {".mp3", ".m4a", ".ogg", ".wav"}
+
+
+def _resolve_book_audio(text: dict, folder: Path, path: Path) -> None:
+    """Проверяет локальные аудиозаписи частей книги и запоминает исходный файл для сборки статики."""
+    for block in text.get("blocks", []):
+        audio = block.get("audio")
+        if audio is None:
+            continue
+        if not isinstance(audio, str) or not audio.strip():
+            raise ValueError(f"{path}: audio должен быть непустой строкой")
+        audio = audio.strip()
+        if re.match(r"^https?://", audio, re.I):
+            block["audio"] = audio
+            continue
+        source = (folder / audio).resolve()
+        if (not source.is_relative_to(folder.resolve()) or source.suffix.lower() not in BOOK_AUDIO_TYPES
+                or not source.is_file()):
+            raise ValueError(f"{path}: неверный путь к аудио {audio}")
+        block["audio"] = audio
+        block["_audio_source"] = str(source)
 
 
 def _embed_book_images(text: dict, folder: Path, path: Path) -> None:
@@ -1035,6 +1056,7 @@ def load_books(directory: Path | None = None) -> list[dict]:
                 continue
             _check_book_text(story, story_path)
             _embed_book_images(story, path.parent, story_path)
+            _resolve_book_audio(story, path.parent, story_path)
             books.append({**meta, "kind": "story", "cover": cover, "chapters": [], "story": story})
             continue
         chapters, chapter_catalog, chapter_ids, orders, numbers = [], [], set(), set(), set()
@@ -1063,6 +1085,7 @@ def load_books(directory: Path | None = None) -> list[dict]:
             if chapter["status"] == "published":
                 _check_book_text(chapter, chapter_path)
                 _embed_book_images(chapter, path.parent, chapter_path)
+                _resolve_book_audio(chapter, path.parent, chapter_path)
                 chapters.append(chapter)
         books.append({**meta, "cover": cover, "chapters": sorted(chapters, key=lambda c: c["order"]),
                       "chapter_catalog": sorted(chapter_catalog, key=lambda c: c["order"])})
@@ -1188,7 +1211,13 @@ def build_site(course: Course, cards: dict[str, WordCard], out: str | Path, unit
             "/\n  Cache-Control: no-cache\n/index.html\n  Cache-Control: no-cache\n"
             "/d/*\n  Cache-Control: public, max-age=31536000, immutable\n"
             "/i/*\n  Cache-Control: public, max-age=31536000, immutable\n"
-            "/g/*\n  Cache-Control: public, max-age=31536000, immutable\n", encoding="utf-8")
+            "/g/*\n  Cache-Control: public, max-age=31536000, immutable\n"
+            "/a/books/*\n  Cache-Control: public, max-age=31536000, immutable\n", encoding="utf-8")
+    else:
+        for book in site.get("books", []):
+            for text in [*book.get("chapters", []), *([book["story"]] if book.get("story") else [])]:
+                for block in text.get("blocks", []):
+                    block.pop("_audio_source", None)
     ensure_site_template()
     data = json.dumps(site, ensure_ascii=False).replace("</", "<\\/")
     page = TEMPLATE.read_text(encoding="utf-8").replace("/*__DATA__*/{}", data)

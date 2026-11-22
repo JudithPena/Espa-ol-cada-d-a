@@ -406,6 +406,7 @@ function bookExercises(chapter) {
 }
 function bookSetPanel(name, focus = false) {
   if (typeof closeBookPopover === "function") closeBookPopover();
+  if (typeof stopBookAudio === "function") stopBookAudio();
   const root = document.querySelector("[data-book-chapter-view]");
   if (!root || !["analysis", "exercises"].includes(name)) return;
   root.querySelectorAll("[data-book-panel]").forEach(panel => { panel.hidden = panel.dataset.bookPanel !== name; });
@@ -540,6 +541,28 @@ function bookCopyBlock(button) {
     return ok;
   });
 }
+function bookAudio(block, index) {
+  const src = typeof block?.audio === "string" ? block.audio.trim() : "";
+  if (!src) return "";
+  return `<div class="book-audio" data-book-audio-wrap><audio class="book-audio-el" controls preload="none" src="${esc(src)}" aria-label="Озвучка части ${index + 1}"></audio><div class="book-audio-rates" role="group" aria-label="Скорость воспроизведения"><button type="button" class="book-audio-rate" data-book-rate="0.75" aria-pressed="false">0.75×</button><button type="button" class="book-audio-rate" data-book-rate="1" aria-pressed="true">1×</button><button type="button" class="book-audio-rate" data-book-rate="1.25" aria-pressed="false">1.25×</button></div></div>`;
+}
+function stopBookAudio(except = null) {
+  if (typeof document === "undefined") return;
+  document.querySelectorAll?.(".book-audio-el").forEach(el => {
+    if (el !== except && !el.paused) el.pause();
+  });
+}
+function bookSetAudioRate(button) {
+  const rate = Number(button?.dataset?.bookRate);
+  const wrap = button?.closest?.("[data-book-audio-wrap]");
+  const audio = wrap?.querySelector?.(".book-audio-el");
+  if (!audio || !Number.isFinite(rate) || rate <= 0) return;
+  audio.defaultPlaybackRate = audio.playbackRate = rate;
+  audio.preservesPitch = audio.webkitPreservesPitch = true;
+  wrap.querySelectorAll("[data-book-rate]").forEach(btn => {
+    btn.setAttribute("aria-pressed", String(btn === button));
+  });
+}
 function bookView() {
   const b = bookById(view.book), chapter = b?.story || b?.chapters.find(c => c.id === view.bookChapter);
   if (!chapter) return b ? bookChaptersView() : booksView();
@@ -555,7 +578,7 @@ function bookView() {
       const links = bookLexicon(block, index);
       const notes = bookNoteOrder(block, links);
       const copyBtn = isOwner ? `<button type="button" class="btn ghost sm book-copy-btn" data-book-copy="${index}" aria-label="Скопировать текст части ${index + 1} без номеров" title="Скопировать текст без номеров">📋 Скопировать</button>` : "";
-      return `<section class="vseg book-block"><div class="book-part-head"><h3 class="book-part">Часть ${index + 1} из ${chapter.blocks.length}</h3>${copyBtn}</div>${bookOriginal(block, links)}<details><summary>Перевод</summary><p>${bookText(block.ru, bookMarks(block, "ru"))}</p></details><h4>Разбор</h4><ul>${notes.map(({note, link}) => `<li${link ? ` class="book-note-item" id="book-note-${esc(link.key)}" tabindex="-1"` : ""}>${bookNote(note, link)}</li>`).join("")}</ul>${block.pronouns && (!Array.isArray(block.pronouns) || block.pronouns.length) ? `<details class="book-pronouns"><summary>Мини-разбор местоимений</summary>${bookPronouns(block.pronouns)}</details>` : ""}</section>`;
+      return `<section class="vseg book-block"><div class="book-part-head"><h3 class="book-part">Часть ${index + 1} из ${chapter.blocks.length}</h3>${copyBtn}</div>${bookAudio(block, index)}${bookOriginal(block, links)}<details><summary>Перевод</summary><p>${bookText(block.ru, bookMarks(block, "ru"))}</p></details><h4>Разбор</h4><ul>${notes.map(({note, link}) => `<li${link ? ` class="book-note-item" id="book-note-${esc(link.key)}" tabindex="-1"` : ""}>${bookNote(note, link)}</li>`).join("")}</ul>${block.pronouns && (!Array.isArray(block.pronouns) || block.pronouns.length) ? `<details class="book-pronouns"><summary>Мини-разбор местоимений</summary>${bookPronouns(block.pronouns)}</details>` : ""}</section>`;
     }).join("")}${bookFinishView(b, chapter, reading)}</div>
     ${hasExercises ? `<div class="book-panel" data-book-panel="exercises" id="book-panel-exercises" role="tabpanel" aria-labelledby="book-tab-exercises" tabindex="0" hidden>${total ? `<p data-book-progress role="status" aria-live="polite">Выполнено: 0 из ${total}</p>` : ""}${bookExercises(chapter)}</div>` : ""}</div>`;
 }

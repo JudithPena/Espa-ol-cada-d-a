@@ -757,3 +757,49 @@ test('owner-only copy button appears on every book section and copies clean text
   assert.deepEqual([...sandbox.bookView().matchAll(/data-book-copy="(\d+)"/g)].map(m => m[1]), ['0']);
 });
 
+test('per-section book audio player renders only for blocks with audio and updates playback rate', () => {
+  const book = {
+    id: 'audio-demo',
+    title: 'Audio Libro',
+    author: 'Autor',
+    level: 'A1',
+    chapters: [{
+      id: '1',
+      number: 1,
+      title: '',
+      blocks: [
+        { audio: 'a/books/part1.mp3', es: 'Primera parte.', ru: 'Первая часть.', notes: [] },
+        { es: 'Segunda parte sin audio.', ru: 'Вторая часть.', notes: [] }
+      ]
+    }]
+  };
+  const sandbox = {
+    esc: ctx.esc,
+    COURSE: { books: [book] },
+    view: { tab: 'book', book: 'audio-demo', bookChapter: '1' }
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(readerSource, sandbox);
+
+  const html = sandbox.bookView();
+  assert.equal((html.match(/class="book-audio"/g) || []).length, 1);
+  assert.match(html, /<audio class="book-audio-el" controls preload="none" src="a\/books\/part1\.mp3" aria-label="Озвучка части 1"><\/audio>/);
+
+  const audio = { playbackRate: 1, defaultPlaybackRate: 1, preservesPitch: false, webkitPreservesPitch: false };
+  const buttons = [0.75, 1, 1.25].map(r => ({
+    dataset: { bookRate: String(r) },
+    attrs: { 'aria-pressed': String(r === 1) },
+    setAttribute(k, v) { this.attrs[k] = v; },
+    closest: s => s === '[data-book-audio-wrap]' ? wrap : null
+  }));
+  const wrap = {
+    querySelector: s => s === '.book-audio-el' ? audio : null,
+    querySelectorAll: s => s === '[data-book-rate]' ? buttons : []
+  };
+  sandbox.bookSetAudioRate(buttons[0]);
+  assert.equal(audio.playbackRate, 0.75);
+  assert.equal(audio.defaultPlaybackRate, 0.75);
+  assert.equal(audio.preservesPitch, true);
+  assert.deepEqual(buttons.map(b => b.attrs['aria-pressed']), ['true', 'false', 'false']);
+});
+

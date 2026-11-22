@@ -39,16 +39,26 @@ class Resources:
         return {'url': self.write(folder, data, 'json'), 'kind': kind}
 
 
+def _write_book_audio(text: dict, resources: Resources) -> None:
+    for block in text.get('blocks', []):
+        source_path = block.pop('_audio_source', None)
+        if source_path:
+            src = Path(source_path)
+            block['audio'] = resources.write('a/books', src.read_bytes(), src.suffix.lstrip('.').lower())
+
+
 def split_books(site: dict, resources: Resources) -> None:
     """Retain navigation metadata; each published text has an independent resource."""
     for book in site['books']:
         for chapter in book['chapters']:
+            _write_book_audio(chapter, resources)
             ref = resources.json(f'd/books/{book["id"]}', chapter, 'text')
             meta = {k: v for k, v in chapter.items() if k not in ('blocks', 'exercises')}
             chapter.clear()
             chapter.update(meta, _data=ref)
         if book.get('story'):
             text = book['story']
+            _write_book_audio(text, resources)
             ref = resources.json(f'd/books/{book["id"]}', text, 'text')
             book['story'] = {k: v for k, v in text.items() if k not in ('blocks', 'exercises')}
             book['story']['_data'] = ref

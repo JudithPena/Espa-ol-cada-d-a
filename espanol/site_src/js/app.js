@@ -399,6 +399,7 @@ document.addEventListener("click", e => {
   if (d.tab) dataLeave();
   if (d.bookJump) return el.classList.contains("book-term-link") ? bookPopover(el, d.bookJump) : bookJump(d.bookJump);
   if ("bookCopy" in d) return bookCopyBlock(el);
+  if (d.bookRate != null) return bookSetAudioRate(el);
   if ("bookMarkRead" in d) return bookFinishReading(el);
   if ("bookToggleRead" in d) return bookToggleRead(el);
   if ("bookResume" in d) return bookResume();
@@ -640,6 +641,11 @@ document.addEventListener("keydown", e => {
 document.addEventListener("toggle", e => {
   if (G && e.target.classList?.contains("gplay-family")) { G.treeOpen = e.target.open; gSave(); }
   if (S?.state && e.target.matches?.("details[data-src]")) S.state.srcOpen = e.target.open;   // источник открыт — так и останется после ответа
+}, true);
+document.addEventListener("play", e => {
+  if (!e.target?.classList?.contains("book-audio-el")) return;
+  audioQueue = []; dlgReset(); hush();
+  stopBookAudio(e.target);
 }, true);
 if (!bookSync()) navRestore();
 render();
