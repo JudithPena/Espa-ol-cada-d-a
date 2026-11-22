@@ -151,6 +151,12 @@ test("колода Гали: свои слова и свой прогресс, �
   env.GALYA_CHAT_ID = "5";
   try {
     await post(galya("/palabras"));
+    assert.deepEqual(
+      calls.at(-1).body.reply_markup.inline_keyboard.map((r) => r[0].callback_data),
+      ["wgo:5", "wgo:10"],
+      "у Гали 2 уровня сложности: 5 и 10 слов",
+    );
+    await post({ callback_query: { id: "q", data: "wgo:5", from: { id: 5 }, message: { chat: { id: 5 }, message_id: 7, text: "…" } } });
     assert.match(calls.at(-1).body.text, /🆕 Новое слово 1\/1[\s\S]*palabra g/);
     assert.equal(calls.at(-1).body.reply_markup.inline_keyboard[0][0].callback_data, "wl:g");
     await post({ callback_query: { id: "q", data: "wl:g", from: { id: 5 }, message: { chat: { id: 5 }, message_id: 8, text: "…" } } });
@@ -166,7 +172,7 @@ test("колода Гали: свои слова и свой прогресс, �
   }
 });
 
-test("колода папы: в 7:00 по Испании шлёт занятие, кнопки «d», слов автора и Гали не видит", async () => {
+test("колода папы: в 7:00 по Испании шлёт занятие с 2 уровнями, кнопки «d», слов автора и Гали не видит", async () => {
   const savedPapa = PAPA.splice(0);
   PAPA.push(...["a", "b", "c", "d", "e", "f", "g"].map((x) => sample(x)));
   env.PAPA_CHAT_ID = "7";
@@ -182,9 +188,11 @@ test("колода папы: в 7:00 по Испании шлёт занятие
     await run("2026-10-27T06:00:00Z"); // 7:00 в Испании
     const mine = calls.filter((c) => c.body.chat_id === "7");
     assert.equal(mine.length, 1);
-    assert.equal(mine[0].body.reply_markup.inline_keyboard[0][0].callback_data, "dgo");
+    assert.deepEqual(mine[0].body.reply_markup.inline_keyboard.map((r) => r[0].callback_data), ["dgo:5", "dgo:10"]);
     assert.match(mine[0].body.text, /💌/, "у папы к словам идёт мотивирующая фраза");
     await post({ message: { text: "/palabras", chat: { id: 7, type: "private" }, from: { id: 7 } } });
+    assert.deepEqual(calls.at(-1).body.reply_markup.inline_keyboard.map((r) => r[0].callback_data), ["dgo:5", "dgo:10"]);
+    await post({ callback_query: { id: "q", data: "dgo:5", from: { id: 7 }, message: { chat: { id: 7 }, message_id: 7, text: "…" } } });
     assert.match(calls.at(-2).body.text, /Новых слов: 5/);
     assert.equal(calls.at(-1).body.reply_markup.inline_keyboard[0][0].callback_data.startsWith("dl:"), true);
   } finally {
@@ -194,13 +202,19 @@ test("колода папы: в 7:00 по Испании шлёт занятие
   }
 });
 
-test("колода Гали: по 5 новых слов за занятие", async () => {
+test("колода Гали: стандартный 5 слов и сложный 10 слов", async () => {
   saved.push(...GALYA.splice(0));
-  GALYA.push(...["a", "b", "c", "d", "e", "f", "g"].map((x) => sample(x)));
+  GALYA.push(...Array.from({ length: 12 }, (_, i) => sample(`g${i}`)));
   env.GALYA_CHAT_ID = "5";
   try {
     await post(galya("/palabras"));
+    await post({ callback_query: { id: "q", data: "wgo:5", from: { id: 5 }, message: { chat: { id: 5 }, message_id: 7, text: "…" } } });
     assert.match(calls.at(-2).body.text, /Новых слов: 5/);
+
+    kv.clear();
+    await post(galya("/palabras"));
+    await post({ callback_query: { id: "q", data: "wgo:10", from: { id: 5 }, message: { chat: { id: 5 }, message_id: 7, text: "…" } } });
+    assert.match(calls.at(-2).body.text, /Новых слов: 10/);
   } finally {
     delete env.GALYA_CHAT_ID;
     GALYA.length = 0;
@@ -226,6 +240,12 @@ test("«Мои слова»: разбор нового слова → «Даль
     env.WORDS_PER_DAY = "2";
     try {
       await post(owner("/palabras"));
+      assert.deepEqual(
+        calls.at(-1).body.reply_markup.inline_keyboard.map((r) => r[0].callback_data),
+        ["pgo:5", "pgo:10", "pgo:20"],
+        "у автора 3 уровня сложности: 5, 10 и 20 слов",
+      );
+      await post(ownerPress("pgo")); // старая кнопка без числа использует WORDS_PER_DAY (=2)
       assert.match(calls.at(-2).body.text, /Новых слов: 2/);
       const card = calls.at(-1);
       assert.equal(card.method, "sendMessage");
@@ -274,6 +294,7 @@ test("«Мои слова»: разбор нового слова → «Даль
 test("«Мои слова»: если вариантов нет — карточка «Помню / Не помню»", async () => {
   await withDeck([sample("a")], async () => {
     await post(owner("/palabras"));
+    await post(ownerPress("pgo:5"));
     await post(ownerPress("pl:a"));
     assert.equal(calls.at(-1).body.reply_markup.inline_keyboard[0][0].callback_data, "ps:a");
     await post(ownerPress("ps:a"));
@@ -283,7 +304,7 @@ test("«Мои слова»: если вариантов нет — карточ
   });
 });
 
-test("«Мои слова»: утром и вечером (WORDS_HOURS) бот сам зовёт заниматься", async () => {
+test("«Мои слова»: утром и вечером (WORDS_HOURS) бот сам зовёт заниматься и предлагает уровни", async () => {
   const run = async (iso) => {
     const waits = [];
     await bot.scheduled({ scheduledTime: Date.parse(iso) }, { ...env, WORDS_HOURS: "8,19" }, { waitUntil: (p) => waits.push(p) });
@@ -293,16 +314,15 @@ test("«Мои слова»: утром и вечером (WORDS_HOURS) бот �
     await run("2026-10-27T06:00:00Z"); // 08:00 по Киеву
     assert.equal(calls.length, 1);
     assert.equal(calls[0].body.chat_id, "1");
-    assert.match(calls[0].body.text, /Новых слов: 2[\s\S]*последние новые слова/);
-    assert.equal(calls[0].body.reply_markup.inline_keyboard[0][0].callback_data, "pgo");
-    assert.match(calls[0].body.text, /утренняя смена/);
+    assert.match(calls[0].body.text, /утренняя смена[\s\S]*Выберите уровень сложности[\s\S]*последние новые слова в колоде \(2\)/);
+    assert.deepEqual(calls[0].body.reply_markup.inline_keyboard.map((r) => r[0].callback_data), ["pgo:5", "pgo:10", "pgo:20"]);
     calls = [];
     await run("2026-10-27T07:00:00Z"); // 09:00 — уже не зовёт (только публикация)
     assert.deepEqual(calls.map((c) => c.method), ["dispatch"]);
     calls = [];
-    await run("2026-10-27T17:00:00Z"); // 19:00 — утром не занимались: вечерняя смена, те же 2 слова, а не вдвое больше
+    await run("2026-10-27T17:00:00Z"); // 19:00 — вечерняя смена
     assert.equal(calls.length, 1);
-    assert.match(calls[0].body.text, /вечерняя смена[\s\S]*Новых слов: 2/);
+    assert.match(calls[0].body.text, /вечерняя смена[\s\S]*Выберите уровень сложности/);
   });
 });
 
@@ -322,7 +342,7 @@ test("колода Гали: смены приходят и ей, со свои�
     assert.equal(calls.length, 1);
     assert.match(calls[0].body.text, /занятие на сегодня/);
     assert.equal(calls[0].body.chat_id, "5");
-    assert.equal(calls[0].body.reply_markup.inline_keyboard[0][0].callback_data, "wgo");
+    assert.deepEqual(calls[0].body.reply_markup.inline_keyboard.map((r) => r[0].callback_data), ["wgo:5", "wgo:10"]);
     assert.match(calls[0].body.text, /💌/, "у Гали к словам идёт мотивирующая фраза");
   } finally {
     GALYA.length = 0;
@@ -341,6 +361,7 @@ test("колода Гали: если позанималась утром, в 16
       session: null,
       day: today,
       fresh: 5,
+      goal: 5,
     }));
     const waits = [];
     await bot.scheduled({ scheduledTime: Date.parse(iso16Madrid) },
@@ -348,9 +369,10 @@ test("колода Гали: если позанималась утром, в 16
     await Promise.all(waits);
     assert.equal(calls.length, 1);
     assert.equal(calls[0].body.chat_id, "5");
-    assert.match(calls[0].body.text, /Новых слов: 5/);
+    assert.match(calls[0].body.text, /Выберите уровень сложности/);
     const deckAfter = JSON.parse(kv.get("deck:5"));
     assert.equal(deckAfter.fresh, 0);
+    assert.equal(deckAfter.goal, 0);
   } finally {
     GALYA.length = 0;
     GALYA.push(...saved.splice(0));
@@ -362,6 +384,7 @@ test("папа: фото при изучении и открытии разбо�
   try {
     assert.ok(PAPA[0].image);
     await post(message("/palabras"));
+    await post(press("dgo:5", false));
     const photo = calls.find((c) => c.method === "sendPhoto");
     assert.equal(photo.body.photo, `https://bot.example/${PAPA[0].image}`);
     assert.ok(calls.at(-1).body.text.includes(PAPA[0].card));
@@ -445,31 +468,41 @@ test("кнопка старой колоды курса у папы открыв
 test("/reiniciar: автор сбрасывает счётчик новых слов за сегодня", async () => {
   await withDeck([sample("a"), sample("b"), sample("c")], async () => {
     await post(owner("/palabras"));
+    await post(ownerPress("pgo:5"));
     await post(ownerPress("pl:a", false));
     const before = "deck:1";
     const deck = JSON.parse(kv.get(before));
-    assert.ok(deck.fresh > 0 && deck.session);
+    assert.ok(deck.fresh > 0 && deck.session && deck.goal === 5);
     await post(owner("/reiniciar"));
     const after = JSON.parse(kv.get(before));
     assert.equal(after.fresh, 0);
+    assert.equal(after.goal, 0);
     assert.equal(after.session, null);
     assert.match(textOf(calls.at(-1)), /сброшен/);
   });
 });
 
-test("повторение: циклы по 5 карточек (ru→es, es→ru, пропуск) и лимит прохода (30 у автора, 20 у Гали)", async () => {
+test("повторение: циклы по 5 карточек (ru→es, es→ru, пропуск) и лимиты уровней (5+15, 10+20, 20+20)", async () => {
   const mk = (i) => sample(`w${i}`, {
     word: `palabra${i}`,
     ru: `перевод${i}`,
     ex: [`Esta palabra${i} es buena.`, `Этот перевод${i} хороший.`],
     exs: [[`Esta palabra${i} es buena.`, `Этот перевод${i} хороший.`]],
   });
-  const items = Array.from({ length: 45 }, (_, i) => mk(i));
+  const items = Array.from({ length: 55 }, (_, i) => mk(i));
   await withDeck(items, async () => {
-    // 30 просроченных старых + 15 новых: автор получает 20 старых + 10 новых = 30 повторений
+    // Автор выбирает «Очень сложный» (20 новых + 20 старых = 40 повторений)
     const cards = Object.fromEntries(items.slice(0, 30).map((w) => [w.id, [2, 1]]));
     kv.set("deck:1", JSON.stringify({ chain: 9, cards, session: null, day: 0, fresh: 0 }));
     await post(owner("/palabras"));
+    await post(ownerPress("pgo:20"));
+    assert.match(calls.at(-2).body.text, /Новых слов: 20[\s\S]*Повторить: 20/);
+    assert.equal(JSON.parse(kv.get("deck:1")).session.queue.filter((q) => q.startsWith("r:")).length, 40);
+
+    // Автор выбирает «Сложный» (10 новых + 20 старых = 30 повторений) и проходит 3 цикла по 5 карточек
+    kv.set("deck:1", JSON.stringify({ chain: 9, cards, session: null, day: 0, fresh: 0 }));
+    await post(owner("/palabras"));
+    await post(ownerPress("pgo:10"));
     const intro = calls.at(-2).body.text;
     assert.match(intro, /Новых слов: 10/);
     assert.match(intro, /Повторить: 20/);
@@ -492,7 +525,7 @@ test("повторение: циклы по 5 карточек (ru→es, es→ru
     assert.match(calls.at(-1).body.text, /Как это по-испански\?/);
   });
 
-  // У Гали: 25 старых + 10 новых → 15 старых + 5 новых = 20 повторений
+  // У Гали: 25 старых + 10 новых → «Стандартный» даёт 15 старых + 5 новых = 20 повторений
   saved.push(...GALYA.splice(0));
   GALYA.push(...Array.from({ length: 35 }, (_, i) => mk(i)));
   env.GALYA_CHAT_ID = "5";
@@ -500,6 +533,7 @@ test("повторение: циклы по 5 карточек (ru→es, es→ru
     const cards = Object.fromEntries(GALYA.slice(0, 25).map((w) => [w.id, [2, 1]]));
     kv.set("deck:5", JSON.stringify({ chain: 9, cards, session: null, day: 0, fresh: 0 }));
     await post(galya("/palabras"));
+    await post({ callback_query: { id: "q", data: "wgo:5", from: { id: 5 }, message: { chat: { id: 5 }, message_id: 7, text: "…" } } });
     const intro = calls.at(-2).body.text;
     assert.match(intro, /Новых слов: 5/);
     assert.match(intro, /Повторить: 15/);
@@ -520,10 +554,11 @@ test("очередь уходит постепенно: после дневно�
   env.GALYA_REVIEWS = "2";
   env.GALYA_PER_DAY = "1";
   try {
-    // 5 старых просроченных слов + 15 новых; лимит на день — 2 старых + 1 новое
+    // 5 старых просроченных слов + 15 новых; лимит на день — 2 старых + 1 новое (через wgo без числа)
     const cards = Object.fromEntries(items.slice(0, 5).map((w) => [w.id, [2, 1]]));
     kv.set("deck:5", JSON.stringify({ chain: 9, cards, session: null, day: 0, fresh: 0, reviewed: 0 }));
     await post(galya("/palabras"));
+    await post({ callback_query: { id: "q", data: "wgo", from: { id: 5 }, message: { chat: { id: 5 }, message_id: 7, text: "…" } } });
     // Проходим 1 новое слово
     await post({ callback_query: { id: "q", data: "wl:w5", from: { id: 5 }, message: { chat: { id: 5 }, message_id: 8, text: "…" } } });
     // Проходим 2 старых + 1 новое на проверке

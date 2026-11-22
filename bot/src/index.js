@@ -160,6 +160,7 @@ async function handleUpdate(update, env, origin) {
     const deck = await who[0].load(env, who[1]);
     deck.fresh = 0;
     deck.reviewed = 0;
+    deck.goal = 0;
     deck.session = null;
     await who[0].save(env, who[1], deck);
     return tg(env, "sendMessage", { chat_id: chat, text: "✅ Счётчик на сегодня сброшен: /palabras снова даст новые слова." });
@@ -231,6 +232,19 @@ function papaEnv(env) {
   };
 }
 
+// Уровни сложности личных колод: у Гали и папы — стандартный (5+15) и сложный (10+20);
+// у автора добавлен третий — очень сложный (20+20).
+const STUDENT_MODES = [
+  { fresh: 5, reviews: 15, label: "📒 Стандартный — 5 новых + до 15 повторов" },
+  { fresh: 10, reviews: 20, label: "💪 Сложный — 10 новых + до 20 повторов" },
+];
+const OWNER_MODES = [
+  ...STUDENT_MODES,
+  { fresh: 20, reviews: 20, label: "🔥 Очень сложный — 20 новых + до 20 повторов" },
+];
+
+const modeButtons = (book) => keyboard(book.modes.map((m) => [{ text: m.label, callback_data: `${book.id}go:${m.fresh}` }]));
+
 // Две колоды с одним и тем же занятием (deck.js). В кнопках — буква колоды и действие:
 // l — разбор прочитан, a — выбран вариант, s — показать оборот, y/n — помню / не помню, f — «Дальше» после ошибки,
 // c — карточка целиком, go — начать занятие.
@@ -267,17 +281,23 @@ const BOOKS = {
       };
     },
   },
-  p: deckBookOf("p", () => DECK, "Пришлите Claude", undefined, LONG_INTERVALS), // «Мои слова» автора
-  w: deckBookOf("w", () => GALYA, "Передайте автору бота", galyaEnv, LONG_INTERVALS), // колода Гали
-  d: deckBookOf("d", () => PAPA, "Передайте автору бота", papaEnv, LONG_INTERVALS), // колода папы
+  p: deckBookOf("p", () => DECK, "Пришлите Claude", undefined, LONG_INTERVALS, OWNER_MODES), // «Мои слова» автора
+  w: deckBookOf("w", () => GALYA, "Передайте автору бота", galyaEnv, LONG_INTERVALS, STUDENT_MODES), // колода Гали
+  d: deckBookOf("d", () => PAPA, "Передайте автору бота", papaEnv, LONG_INTERVALS, STUDENT_MODES), // колода папы
 };
 
-// «Мои слова»: личная колода одного ученика (автора или Гали). id — буква кнопок, words — слова колоды,
+// «Мои слова»: личная колода одного ученика (автора, Гали или папы). id — буква кнопок, words — слова колоды,
 // ask — кому писать, когда слова кончились.
-function deckBookOf(id, words, ask, own = (env) => env, intervals = INTERVALS) {
+function deckBookOf(id, words, ask, own = (env) => env, intervals = INTERVALS, modes = null) {
+  const goalOf = (env, state, today) => (state.day === today && state.goal ? state.goal : perDay(own(env)));
+  const rLimitOf = (env, state, today) => {
+    const m = modes && state.day === today && state.goal && modes.find((x) => x.fresh === state.goal);
+    return m ? m.reviews : reviewLimit(own(env));
+  };
   return {
     intervals,
-    own, // настройки смен колоды: у Гали свои часы и свой часовой пояс
+    own, // настройки смен колоды: у Гали и папы свои часы и свой часовой пояс
+    modes,
     id,
     ask,
     command: "/palabras",
@@ -291,9 +311,29 @@ function deckBookOf(id, words, ask, own = (env) => env, intervals = INTERVALS) {
       return deck;
     },
     save: (env, userId, state) => saveDeck(env, userId, state),
-    queue: (env, state, list, today) => startDeckSession(
-      state, list, today, perDay(own(env)), deckShifts(own(env)), reviewLimit(own(env)),
-    ) ? state.session.queue : [],
+    canPickMode(env, state, list, today) {
+      if (!modes) return null;
+      const p = deckProgress(state, list, today, intervals);
+      const shifts = deckShifts(own(env));
+      const canFresh = p.fresh > 0 && freshLeft(state, today, goalOf(env, state, today), shifts) > 0;
+      const dueNow = Math.min(reviewsLeft(state, today, rLimitOf(env, state, today), shifts), p.due);
+      return { canFresh, dueNow, p };
+    },
+    queue(env, state, list, today, _lesson, chosenMode) {
+      const shifts = deckShifts(own(env));
+      const found = modes && modes.find((m) => m.fresh === chosenMode);
+      const limit = chosenMode === 0 ? 0 : found ? found.fresh : goalOf(env, state, today);
+      const rLimit = found ? found.reviews : rLimitOf(env, state, today);
+      if (limit > 0 && found) {
+        if (state.day !== today) {
+          state.day = today;
+          state.fresh = 0;
+          state.reviewed = 0;
+        }
+        state.goal = limit;
+      }
+      return startDeckSession(state, list, today, limit, shifts, rLimit) ? state.session.queue : [];
+    },
     empty(env, state, list, today) {
       const p = deckProgress(state, list, today, intervals);
       const later = laterShift(own(env));
@@ -307,20 +347,35 @@ function deckBookOf(id, words, ask, own = (env) => env, intervals = INTERVALS) {
       const later = laterShift(own(env));
       const next = p.due ? `В очереди ещё ${p.due} — продолжим ${later ? `в ${later}:00. ¡Hasta luego!` : "завтра. ¡Hasta mañana!"}`
         : !p.fresh ? `Новые слова в колоде закончились. ${ask} ещё список.`
-          : freshLeft(state, today, perDay(own(env)), deckShifts(own(env))) ? "" : later ? `Следующие новые слова — в ${later}:00.` : "Новые слова — завтра. ¡Hasta mañana!";
+          : freshLeft(state, today, goalOf(env, state, today), deckShifts(own(env))) ? "" : later ? `Следующие новые слова — в ${later}:00.` : "Новые слова — завтра. ¡Hasta mañana!";
       return { text: deckSummary(p) + (next ? `\n\n${next}` : ""), button: "" };
     },
   };
 }
 
-async function startStudy(book, env, chat, userId, origin, lesson = "") {
+async function startStudy(book, env, chat, userId, origin, lesson = "", chosenMode = undefined) {
   const state = await book.load(env, userId);
   const today = dayNumber(new Date(), env.TIMEZONE);
   if (!lesson && state.session && state.session.day === today && currentItem(state)) { // занятие уже идёт — продолжаем
     return sendStudyCard(book, env, chat, userId, state, origin);
   }
   const words = await book.words(env);
-  const s = startSession(state, await book.queue(env, state, words, today, lesson), today);
+  if (!lesson && chosenMode === undefined && book.canPickMode) {
+    const { canFresh, dueNow, p } = book.canPickMode(env, state, words, today);
+    if (!canFresh && !dueNow) return tg(env, "sendMessage", { chat_id: chat, text: book.empty(env, state, words, today) });
+    if (canFresh) {
+      const note = p.fresh <= 10 ? `\n\n⚠️ В колоде осталось новых слов: ${p.fresh}.` : "";
+      return tg(env, "sendMessage", {
+        chat_id: chat,
+        parse_mode: "HTML",
+        text: `${book.title}\n\n` +
+          (dueNow ? `🔁 В очереди на повторение: ${p.due}\n\n` : "") +
+          `Выберите уровень сложности:${note}`,
+        reply_markup: modeButtons(book),
+      });
+    }
+  }
+  const s = startSession(state, await book.queue(env, state, words, today, lesson, chosenMode), today);
   await book.save(env, userId, state);
   if (!s) return tg(env, "sendMessage", { chat_id: chat, text: book.empty(env, state, words, today) });
   const fresh = s.queue.filter((q) => q.startsWith("l:")).length;
@@ -405,7 +460,11 @@ async function handleStudyCallback(book, cq, env, origin) {
   const full = (wordId) => [{ text: book.fullLabel, callback_data: `${b}c:${wordId}` }];
   if (action === "go") {
     await done();
-    return startStudy(book, env, chat, userId, origin);
+    if (book.modes && cq.message) {
+      await tg(env, "editMessageReplyMarkup", { chat_id: chat, message_id: cq.message.message_id, reply_markup: keyboard([]) });
+    }
+    const mode = id !== undefined ? Number(id) : null;
+    return startStudy(book, env, chat, userId, origin, "", Number.isFinite(mode) ? mode : null);
   }
   const state = await book.load(env, userId);
   const s = state.session;
@@ -671,9 +730,10 @@ async function sendDeckDailyTo(env, now, chat, book) {
   // в час рассылки открываем новую смену, чтобы дневная порция всё равно пришла.
   const floor = limit * (shifts - 1);
   const rFloor = rLimit * (shifts - 1);
-  if ((deck.day === today && (deck.fresh > floor || (deck.reviewed || 0) > rFloor)) || (deck.session && deck.session.day === today)) {
+  if ((deck.day === today && (deck.fresh > floor || (deck.reviewed || 0) > rFloor || deck.goal)) || (deck.session && deck.session.day === today)) {
     if (deck.day === today && deck.fresh > floor) deck.fresh = floor;
     if (deck.day === today && (deck.reviewed || 0) > rFloor) deck.reviewed = rFloor;
+    deck.goal = 0;
     deck.session = null;
     await book.save(env, chat, deck);
   }
@@ -691,16 +751,16 @@ async function sendDeckDailyTo(env, now, chat, book) {
   }
   const once = numbers(own.WORDS_HOURS).length === 1;
   const shift = once ? { icon: "📒", name: "занятие на сегодня" } : shifts > 1 ? { icon: "🌙", name: "вечерняя смена" } : { icon: "☀️", name: "утренняя смена" };
-  const minutes = Math.max(3, Math.round(fresh * 1.5 + due * 0.3));
-  const last = p.fresh && p.fresh === fresh ? `\n\n⚠️ Это последние новые слова в колоде — ${book.ask.toLowerCase()} ещё список.` : "";
+  const last = p.fresh && p.fresh <= limit ? `\n\n⚠️ Это последние новые слова в колоде (${p.fresh}) — ${book.ask.toLowerCase()} ещё список.` : "";
+  const body = fresh && book.modes
+    ? [due && `🔁 В очереди на повторение: ${p.due}`, "Выберите уровень сложности:"].filter(Boolean).join("\n\n") + last
+    : `🔁 Повторить: ${due}\n\nЭто примерно ${Math.max(3, Math.round(due * 0.3))} мин.`;
   return tg(env, "sendMessage", {
     chat_id: chat,
     parse_mode: "HTML",
-    text: `${shift.icon} <b>Мои слова: ${shift.name}</b>\n\n` +
-      [fresh && `🆕 Новых слов: ${fresh}`, due && `🔁 Повторить: ${due}`].filter(Boolean).join("\n") +
-      `\n\nЭто примерно ${minutes} мин.${last}` +
+    text: `${shift.icon} <b>Мои слова: ${shift.name}</b>\n\n${body}` +
       (book.id === "d" || book.id === "w" ? `\n\n💌 <i>${motivation(today)}</i>` : ""), // у папы и Гали к словам идёт тёплая фраза дня
-    reply_markup: keyboard([[{ text: "▶️ Начать", callback_data: `${book.id}go` }]]),
+    reply_markup: fresh && book.modes ? modeButtons(book) : keyboard([[{ text: "▶️ Начать", callback_data: `${book.id}go:0` }]]),
   });
 }
 
