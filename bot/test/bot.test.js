@@ -424,7 +424,7 @@ test("личная грамматика: очередь уходит в 09:00 т
   assert.equal(sent.at(-1).body.rich_message.html, "<p>Следующий юнит</p>");
 });
 
-test("/progreso: сводка по трём колодам только автору", async () => {
+test("/progreso: сводка по трём колодам только автору, со списком слов за сегодня", async () => {
   const savedPapa = PAPA.splice(0);
   PAPA.push(...["a", "b", "c"].map((x) => sample(x)));
   env.PAPA_CHAT_ID = "7";
@@ -433,13 +433,22 @@ test("/progreso: сводка по трём колодам только авто
     calls = [];
     await post({ message: { text: "/progreso", chat: { id: 7, type: "private" }, from: { id: 7 } } });
     assert.doesNotMatch(textOf(calls.at(-1)), /Прогресс/, "папе сводку не показываем");
+
+    // Папа выбирает сложный режим и учит 2 слова сегодня
+    await post({ message: { text: "/palabras", chat: { id: 7, type: "private" }, from: { id: 7 } } });
+    await post({ callback_query: { id: "q", data: "dgo:10", from: { id: 7 }, message: { chat: { id: 7 }, message_id: 7, text: "…" } } });
+    await post({ callback_query: { id: "q", data: "dl:a", from: { id: 7 }, message: { chat: { id: 7 }, message_id: 8, text: "…" } } });
+    await post({ callback_query: { id: "q", data: "dl:b", from: { id: 7 }, message: { chat: { id: 7 }, message_id: 9, text: "…" } } });
+
     calls = [];
     await post({ message: { text: "/progreso", chat: { id: 1, type: "private" }, from: { id: 1 } } });
     const text = textOf(calls.at(-1));
     assert.match(text, /Прогресс/);
     assert.match(text, /Галя/);
     assert.match(text, /Папа.*слов в колоде 3/);
-    assert.match(text, /следующее новое слово/);
+    assert.match(text, /сегодня взято новых: 2 из 10 \(сложный\)/);
+    assert.match(text, /слова сегодня:.*palabra a.*palabra b/);
+    assert.match(text, /следующее новое слово:.*palabra c/);
   } finally {
     delete env.PAPA_CHAT_ID;
     delete env.GALYA_CHAT_ID;

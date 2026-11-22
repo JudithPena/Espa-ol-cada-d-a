@@ -238,7 +238,10 @@ export function learn(deck, id, today) {
       deck.day = today;
       deck.fresh = 0;
       deck.reviewed = 0;
+      deck.todayIds = [];
     }
+    if (!Array.isArray(deck.todayIds)) deck.todayIds = [];
+    if (!deck.todayIds.includes(id)) deck.todayIds.push(id);
     deck.fresh += 1;
     s.learned += 1;
   }
