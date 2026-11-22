@@ -663,3 +663,97 @@ test('tapping a highlighted book word opens a floating popover bubble without sc
   assert.equal(triggerCls.open, false);
 });
 
+test('owner-only copy button appears on every book section and copies clean text without analysis numbers', async () => {
+  const copied = [];
+  const toasts = [];
+  const timers = [];
+  const book = {
+    id: 'demo',
+    title: 'Libro de prueba',
+    author: 'Autor',
+    level: 'A2',
+    chapters: [{
+      id: '1',
+      number: 1,
+      title: 'Uno',
+      blocks: [
+        {
+          es: 'El señor fabricaba taladros con un bigote inmenso.',
+          ru: 'Господин делал дрели с огромными усами.',
+          notes: [
+            { term: 'fabricar', explanation: 'производить', es: ['fabricaba'], ru: ['делал'] },
+            { term: 'el bigote', explanation: 'усы', es: ['bigote'], ru: ['усами'] }
+          ]
+        },
+        {
+          es: 'Segunda parte.\n\nOtro párrafo con misterioso silencio.',
+          ru: 'Вторая часть.',
+          notes: [
+            { term: 'misterioso', explanation: 'загадочный', es: ['misterioso'], ru: [] }
+          ]
+        }
+      ]
+    }]
+  };
+  const storyBook = {
+    id: 'story-demo',
+    title: 'Cuento',
+    author: 'Autor',
+    level: 'A1',
+    chapters: [],
+    story: {
+      id: 'story',
+      blocks: [{ es: 'Había una vez un gato misterioso.', ru: 'Жил-был загадочный кот.', notes: [{ term: 'misterioso', explanation: 'загадочный', es: ['misterioso'], ru: ['загадочный'] }] }]
+    }
+  };
+  const sandbox = {
+    esc: ctx.esc,
+    ownerAccess: false,
+    COURSE: { books: [book, storyBook] },
+    view: { tab: 'book', book: 'demo', bookChapter: '1' },
+    navigator: { clipboard: { writeText: text => { copied.push(text); return Promise.resolve(); } } },
+    toast: msg => toasts.push(msg),
+    setTimeout: fn => { timers.push(fn); return timers.length; },
+    clearTimeout: () => {}
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(readerSource, sandbox);
+
+  // Regular user does not see copy buttons and cannot trigger copying.
+  const regularHtml = sandbox.bookView();
+  assert.doesNotMatch(regularHtml, /data-book-copy=/);
+  assert.equal(sandbox.bookCopyBlock({ dataset: { bookCopy: '0' } }), undefined);
+  assert.deepEqual(copied, []);
+
+  // Owner sees one copy button per section in chapters and stories.
+  sandbox.ownerAccess = true;
+  const ownerHtml = sandbox.bookView();
+  assert.match(ownerHtml, /<sup class="book-number" aria-hidden="true">1<\/sup>/);
+  assert.deepEqual([...ownerHtml.matchAll(/data-book-copy="(\d+)"/g)].map(m => m[1]), ['0', '1']);
+
+  // Clicking copies raw block.es without superscript numbers.
+  const classes = new Set();
+  const btn = {
+    dataset: { bookCopy: '0' },
+    textContent: '📋 Скопировать',
+    classList: { add: c => classes.add(c), remove: c => classes.delete(c) }
+  };
+  const ok = await sandbox.bookCopyBlock(btn);
+  assert.equal(ok, true);
+  assert.deepEqual(copied, ['El señor fabricaba taladros con un bigote inmenso.']);
+  assert.equal(btn.textContent, '✓ Скопировано');
+  assert.ok(classes.has('is-copied'));
+  assert.deepEqual(toasts, ['Текст скопирован без номеров']);
+  timers[0]();
+  assert.equal(btn.textContent, '📋 Скопировать');
+  assert.ok(!classes.has('is-copied'));
+
+  // Multi-paragraph section preserves newlines without numbers.
+  await sandbox.bookCopyBlock({ dataset: { bookCopy: '1' }, textContent: '📋 Скопировать', classList: { add() {}, remove() {} } });
+  assert.equal(copied[1], 'Segunda parte.\n\nOtro párrafo con misterioso silencio.');
+
+  // Story books also render the copy button for owner.
+  sandbox.view = { tab: 'book', book: 'story-demo', bookChapter: null };
+  assert.deepEqual([...sandbox.bookView().matchAll(/data-book-copy="(\d+)"/g)].map(m => m[1]), ['0']);
+});
+

@@ -491,10 +491,60 @@ function bookFinishView(book, chapter, state) {
       ${!book.story && !next ? '<button type="button" class="btn ghost" data-book-nav="chapters">К главам книги</button>' : ""}
     </div></footer>`;
 }
+function bookCopyFallback(text) {
+  if (typeof document === "undefined") return false;
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;left:-9999px;top:0";
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = typeof document.execCommand === "function" && document.execCommand("copy");
+    ta.remove();
+    return Boolean(ok);
+  } catch {
+    return false;
+  }
+}
+function bookCopyText(text) {
+  if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+    return navigator.clipboard.writeText(text).then(() => true, () => bookCopyFallback(text));
+  }
+  return Promise.resolve(bookCopyFallback(text));
+}
+function bookCopyBlock(button) {
+  if (typeof ownerAccess === "undefined" || !ownerAccess) return;
+  const index = Number(button?.dataset?.bookCopy);
+  const chapter = bookCurrentText();
+  const block = Number.isInteger(index) ? chapter?.blocks?.[index] : null;
+  if (!block) return;
+  const text = String(block.es ?? "");
+  return bookCopyText(text).then(ok => {
+    if (ok) {
+      if (button) {
+        const orig = button.dataset.origLabel || button.textContent;
+        button.dataset.origLabel = orig;
+        button.textContent = "✓ Скопировано";
+        button.classList.add("is-copied");
+        clearTimeout(button._copyTimer);
+        button._copyTimer = setTimeout(() => {
+          button.textContent = orig;
+          button.classList.remove("is-copied");
+        }, 1600);
+      }
+      if (typeof toast === "function") toast("Текст скопирован без номеров");
+    } else if (typeof toast === "function") {
+      toast("Не удалось скопировать текст");
+    }
+    return ok;
+  });
+}
 function bookView() {
   const b = bookById(view.book), chapter = b?.story || b?.chapters.find(c => c.id === view.bookChapter);
   if (!chapter) return b ? bookChaptersView() : booksView();
   const reading = bookReading(b);
+  const isOwner = typeof ownerAccess !== "undefined" && ownerAccess;
   const hasExercises = Boolean(chapter.exercises?.length);
   const total = (chapter.exercises || []).flatMap(ex => ex.questions).filter(q => q.kind !== "reflection").length;
   const head = b.story ? bookStoryOverview(b, reading)
@@ -504,7 +554,8 @@ function bookView() {
     <div class="book-panel" data-book-panel="analysis" ${hasExercises ? 'id="book-panel-analysis" role="tabpanel" aria-labelledby="book-tab-analysis" tabindex="0"' : ""}>${chapter.blocks.map((block, index) => {
       const links = bookLexicon(block, index);
       const notes = bookNoteOrder(block, links);
-      return `<section class="vseg book-block"><h3 class="book-part">Часть ${index + 1} из ${chapter.blocks.length}</h3>${bookOriginal(block, links)}<details><summary>Перевод</summary><p>${bookText(block.ru, bookMarks(block, "ru"))}</p></details><h4>Разбор</h4><ul>${notes.map(({note, link}) => `<li${link ? ` class="book-note-item" id="book-note-${esc(link.key)}" tabindex="-1"` : ""}>${bookNote(note, link)}</li>`).join("")}</ul>${block.pronouns && (!Array.isArray(block.pronouns) || block.pronouns.length) ? `<details class="book-pronouns"><summary>Мини-разбор местоимений</summary>${bookPronouns(block.pronouns)}</details>` : ""}</section>`;
+      const copyBtn = isOwner ? `<button type="button" class="btn ghost sm book-copy-btn" data-book-copy="${index}" aria-label="Скопировать текст части ${index + 1} без номеров" title="Скопировать текст без номеров">📋 Скопировать</button>` : "";
+      return `<section class="vseg book-block"><div class="book-part-head"><h3 class="book-part">Часть ${index + 1} из ${chapter.blocks.length}</h3>${copyBtn}</div>${bookOriginal(block, links)}<details><summary>Перевод</summary><p>${bookText(block.ru, bookMarks(block, "ru"))}</p></details><h4>Разбор</h4><ul>${notes.map(({note, link}) => `<li${link ? ` class="book-note-item" id="book-note-${esc(link.key)}" tabindex="-1"` : ""}>${bookNote(note, link)}</li>`).join("")}</ul>${block.pronouns && (!Array.isArray(block.pronouns) || block.pronouns.length) ? `<details class="book-pronouns"><summary>Мини-разбор местоимений</summary>${bookPronouns(block.pronouns)}</details>` : ""}</section>`;
     }).join("")}${bookFinishView(b, chapter, reading)}</div>
     ${hasExercises ? `<div class="book-panel" data-book-panel="exercises" id="book-panel-exercises" role="tabpanel" aria-labelledby="book-tab-exercises" tabindex="0" hidden>${total ? `<p data-book-progress role="status" aria-live="polite">Выполнено: 0 из ${total}</p>` : ""}${bookExercises(chapter)}</div>` : ""}</div>`;
 }

@@ -398,6 +398,7 @@ document.addEventListener("click", e => {
   if ("refreshData" in d) return location.reload();
   if (d.tab) dataLeave();
   if (d.bookJump) return el.classList.contains("book-term-link") ? bookPopover(el, d.bookJump) : bookJump(d.bookJump);
+  if ("bookCopy" in d) return bookCopyBlock(el);
   if ("bookMarkRead" in d) return bookFinishReading(el);
   if ("bookToggleRead" in d) return bookToggleRead(el);
   if ("bookResume" in d) return bookResume();
