@@ -674,12 +674,16 @@ async function progressReport(env) {
     const p = deckProgress(deck, words, today, book.intervals);
     const next = words.find((w) => !deck.cards[w.id]);
     const taken = deck.day === today ? deck.fresh : 0;
+    const goal = deck.day === today && deck.goal ? deck.goal : perDay(own);
+    const modeName = deck.day === today && deck.goal
+      ? ({ 5: "стандартный", 10: "сложный", 20: "очень сложный" }[deck.goal] || "")
+      : "";
     const left = p.fresh ? Math.ceil(p.fresh / perDay(own)) : 0;
     blocks.push(
       `<b>${name}</b> — слов в колоде ${p.total}\n` +
       `• начато: ${p.seen}, ещё не начато: ${p.fresh}${p.fresh ? ` (хватит примерно на ${left} дн.)` : ""}\n` +
       `• выучено полностью: ${p.learned}, пора повторить: ${p.due}\n` +
-      `• сегодня взято новых: ${taken} из ${perDay(own)}` +
+      `• сегодня взято новых: ${taken} из ${goal}${modeName ? ` (${modeName})` : ""}` +
       (next ? `\n• следующее новое слово: <b>${esc(next.word)}</b>` : "")
     );
   }
