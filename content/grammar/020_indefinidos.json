@@ -1286,6 +1286,195 @@
           ]
         ]
       }
-    ]
+    ],
+    "cheatSheet": {
+      "archetype": "Шкала охвата группы + Порядок отрицания",
+      "lead": "Эти слова показывают, какая часть группы участвует: от всех до ни одного — при этом перед мужским существительным alguno и ninguno сокращаются.",
+      "pills": [
+        [
+          "todo el / todos los",
+          "определитель остаётся"
+        ],
+        [
+          "algún / ningún",
+          "усечение перед м.р. ед.ч."
+        ],
+        [
+          "Ninguno ha… / No ha… ninguno",
+          "отрицание перед глаголом"
+        ]
+      ],
+      "blocks": [
+        {
+          "kind": "scale",
+          "title": "Шкала охвата: от всей группы до нуля",
+          "subtitle": "Выбери долю группы и переключи существительное:",
+          "span": 3,
+          "nouns": [
+            "niño / niños (м.р.)",
+            "caja / cajas · pera (ж.р.)",
+            "pan / familia / группа с de"
+          ],
+          "levels": [
+            {
+              "word": "todo / todos",
+              "label": "Вся группа / целиком",
+              "pct": 100,
+              "tone": "violet",
+              "rule": "После todo сохраняется артикль, притяжательное или указательное слово",
+              "note": "С единственным числом — весь объём (todo el pan), со множественным — все участники (todos los niños).",
+              "forms": [
+                [
+                  "Todos los niños están aquí.",
+                  "Все дети здесь (м.р., мн.ч.)."
+                ],
+                [
+                  "Todas las cajas están aquí.",
+                  "Все коробки здесь (ж.р., мн.ч.)."
+                ],
+                [
+                  "todo el pan · toda mi familia",
+                  "Весь хлеб · вся моя семья (с личными местоимениями без артикля: todos nosotros)."
+                ]
+              ]
+            },
+            {
+              "word": "algunos / unos",
+              "label": "Часть группы / несколько",
+              "pct": 55,
+              "tone": "mint",
+              "rule": "Согласуются по роду и числу (-os / -as); перед м.р. ед.ч. — algún (с тильдой!)",
+              "note": "Unos чаще вводит несколько новых вещей, algunos выделяет часть известной группы.",
+              "forms": [
+                [
+                  "Algunos niños están aquí. · algún alumno",
+                  "Некоторые дети здесь · какой-нибудь ученик."
+                ],
+                [
+                  "Algunas cajas están aquí. · alguna pregunta",
+                  "Некоторые коробки здесь · какой-нибудь вопрос."
+                ],
+                [
+                  "¿Es tuyo alguno de estos libros?",
+                  "Перед de форма не сокращается: alguno de…"
+                ]
+              ]
+            },
+            {
+              "word": "un / uno",
+              "label": "Один из группы",
+              "pct": 25,
+              "tone": "blue",
+              "rule": "Перед мужским словом — un; без названия и перед de — uno",
+              "note": "В uno de + группа подлежащее — uno, поэтому глагол стоит в единственном числе.",
+              "forms": [
+                [
+                  "Un niño está aquí.",
+                  "Один мальчик здесь."
+                ],
+                [
+                  "Una manzana · una de mis amigas",
+                  "Одно яблоко · одна из моих подруг."
+                ],
+                [
+                  "Uno de mis tíos vive en Caracas.",
+                  "Один из моих дядей живёт в Каракасе (глагол в ед.ч.)."
+                ]
+              ]
+            },
+            {
+              "word": "ningún / ninguno",
+              "label": "Ни одного (ноль)",
+              "pct": 5,
+              "tone": "rose",
+              "rule": "Перед м.р. ед.ч. — ningún (с тильдой!); без названия и перед de — ninguno",
+              "note": "Для обычных счётных предметов «ни одного» ставим в единственном числе: No tengo ningún libro.",
+              "forms": [
+                [
+                  "Ningún niño está aquí.",
+                  "Ни одного ребёнка здесь нет."
+                ],
+                [
+                  "Ninguna pera está podrida.",
+                  "Ни одна груша не гнилая (отрицание уже внутри ninguna)."
+                ],
+                [
+                  "Ninguno de nosotros ha estado allí.",
+                  "Никто из нас там не был (глагол в ед.ч.)."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "duel",
+          "title": "Отрицание с ninguno: до глагола vs после глагола",
+          "span": 2,
+          "sides": [
+            {
+              "heading": "Ninguno ДО глагола → без no",
+              "badge": "отрицание уже в начале",
+              "tone": "violet",
+              "chips": [
+                "Ninguno ha venido.",
+                "Ninguna de mis amigas ha venido."
+              ],
+              "examples": [
+                [
+                  "Ninguno de mis amigos ha salido.",
+                  "Никто из моих друзей не вышел (no не добавляем)."
+                ],
+                [
+                  "Ninguna pera está podrida.",
+                  "Ни одна груша не гнилая."
+                ]
+              ]
+            },
+            {
+              "heading": "Ninguno ПОСЛЕ глагола → нужно no",
+              "badge": "no обязательно перед глаголом",
+              "tone": "rose",
+              "chips": [
+                "No ha venido ninguno.",
+                "No tengo ningún libro."
+              ],
+              "examples": [
+                [
+                  "No ha salido ninguno de mis amigos.",
+                  "Никто из моих друзей не вышел (смысл тот же)."
+                ],
+                [
+                  "No ha venido ninguna de mis amigas.",
+                  "Ни одна из моих подруг не пришла."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "traps",
+          "title": "Главные ловушки темы",
+          "span": 1,
+          "items": [
+            {
+              "wrong": "todas las mis amigas / todo pan",
+              "right": "todas mis amigas · todo el pan",
+              "why": "После todo нужен ровно один определитель (артикль el/las или притяжательное mis), но не оба сразу."
+            },
+            {
+              "wrong": "algún de estos libros / ningún de los niños",
+              "right": "alguno de estos libros · ninguno de los niños",
+              "why": "Усечение algún / ningún бывает только прямо перед существительным м.р. ед.ч., а перед de и без названия остаётся полная форма."
+            },
+            {
+              "wrong": "Los he comprado todo (о книгах)",
+              "right": "Los he comprado todos · Lo he comprado todo",
+              "why": "Отдельное todo значит «всё»; о нескольких названных книгах нужно todos."
+            }
+          ]
+        }
+      ],
+      "takeaway": "Сохраняй определитель после todo, сокращай algún и ningún (с тильдой) только прямо перед м.р. ед.ч., а если ninguno стоит после глагола — ставь no впереди."
+    }
   }
 }

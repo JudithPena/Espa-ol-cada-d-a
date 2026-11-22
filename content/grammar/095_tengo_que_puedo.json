@@ -1214,6 +1214,236 @@
         }
       ],
       "takeaway": "No tengo que — не требуется; no debo — не следует; no puedo — нельзя или невозможно по ситуации."
+    },
+    "cheatSheet": {
+      "archetype": "Дерево модальности + Арена отрицаний",
+      "lead": "Сначала определи ситуацию — обязанность, общее правило, разрешение или вывод о вероятности — и внимательно различай смысл отрицания с no.",
+      "pills": [
+        [
+          "tener que · deber · hay que",
+          "нужно / обязан"
+        ],
+        [
+          "poder · se puede",
+          "разрешение / запрет"
+        ],
+        [
+          "deber de ≠ no poder",
+          "догадка ≠ невозможность"
+        ]
+      ],
+      "blocks": [
+        {
+          "kind": "tree",
+          "title": "Дерево выбора: какая модальная конструкция нужна?",
+          "subtitle": "Шаг 1: что ты выражаешь?",
+          "span": 3,
+          "nodes": [
+            {
+              "tab": "1. Обязанность и правило",
+              "step": "Нужно или следует выполнить действие",
+              "question": "Назван ли конкретный исполнитель?",
+              "branches": [
+                {
+                  "cond": "Да — необходимость по обстоятельствам",
+                  "verdict": "TENER QUE + инф.",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Este domingo tenemos que trabajar.",
+                      "В это воскресенье нам приходится работать."
+                    ],
+                    [
+                      "Ayer tuve que quedarme en la oficina hasta las diez.",
+                      "Вчера мне пришлось остаться в офисе до десяти."
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Да — обязанность или совет",
+                  "verdict": "DEBER + инф.",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Debes llamar a Rubén. Se lo prometiste.",
+                      "Тебе следует позвонить Рубену. Ты ему обещал."
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Нет — общее правило для всех",
+                  "verdict": "HAY / HABÍA / HUBO / HABRÁ QUE",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Para entrar en esta empresa hay que mostrar la tarjeta.",
+                      "Для входа нужно показать карточку."
+                    ],
+                    [
+                      "Cuando yo era pequeño, había que ser muy respetuoso.",
+                      "Раньше следовало быть очень уважительным."
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "2. Разрешение и запрет",
+              "step": "Обсуждаем, можно ли выполнить действие",
+              "question": "Речь о конкретном человеке или об общем правиле?",
+              "branches": [
+                {
+                  "cond": "Конкретный человек (можно мне / нам)",
+                  "verdict": "PODER / NO PODER + инф.",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "¿Puedo abrir la ventana?",
+                      "Можно мне открыть окно?"
+                    ],
+                    [
+                      "Aquí no podemos aparcar. Está prohibido.",
+                      "Здесь нам нельзя парковаться."
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Общее правило без исполнителя",
+                  "verdict": "SE PUEDE / NO SE PUEDE(N)",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "En este museo no se pueden hacer fotos.",
+                      "В этом музее нельзя фотографировать (согласование с fotos)."
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "3. Вывод и вероятность",
+              "step": "Оцениваем вероятность, а не правило поведения",
+              "question": "Ты предполагаешь или исключаешь вариант?",
+              "branches": [
+                {
+                  "cond": "Предположение («должно быть, наверное»)",
+                  "verdict": "DEBER (DE) + инф.",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Debe de ser extranjero. Casi no habla español.",
+                      "Должно быть, он иностранец."
+                    ],
+                    [
+                      "No deben de ser de aquí. No conocen a nadie.",
+                      "Наверное, они не отсюда."
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Исключаю возможность («не может быть»)",
+                  "verdict": "NO PODER + инф.",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "No puede ser Juan. Se fue ayer a Cali.",
+                      "Это не может быть Хуан. Он вчера уехал в Кали."
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "duel",
+          "title": "Арена отрицаний: как NO меняет смысл",
+          "span": 2,
+          "sides": [
+            {
+              "heading": "no tener que = НЕОБЯЗАТЕЛЬНО",
+              "badge": "не требуется",
+              "tone": "peach",
+              "chips": [
+                "no tengo que",
+                "no tienes que"
+              ],
+              "examples": [
+                [
+                  "Mañana no tengo que madrugar. Es fiesta.",
+                  "Завтра мне не нужно рано вставать."
+                ],
+                [
+                  "No tienes que regalarme nada.",
+                  "Подарок не обязателен."
+                ]
+              ]
+            },
+            {
+              "heading": "no deber / no hay que = НЕ СЛЕДУЕТ",
+              "badge": "совет не делать",
+              "tone": "rose",
+              "chips": [
+                "no debes",
+                "no debemos",
+                "no hay que"
+              ],
+              "examples": [
+                [
+                  "No debemos irnos ahora. Es demasiado pronto.",
+                  "Нам не следует уходить сейчас."
+                ],
+                [
+                  "No hay que hablar alto. Podemos molestar.",
+                  "Не следует говорить громко."
+                ]
+              ]
+            },
+            {
+              "heading": "no debe de ≠ no puede (вывод)",
+              "badge": "догадка ≠ невозможно",
+              "tone": "blue",
+              "chips": [
+                "no debe de trabajar",
+                "no puede trabajar"
+              ],
+              "examples": [
+                [
+                  "No debe de trabajar aquí.",
+                  "Предполагаю, что он здесь не работает."
+                ],
+                [
+                  "No puede trabajar aquí.",
+                  "Считаю его работу здесь невозможной."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "traps",
+          "title": "Ловушки модальных глаголов",
+          "span": 1,
+          "items": [
+            {
+              "wrong": "No tengo que aparcar aquí (запрет)",
+              "right": "Aquí no podemos aparcar / No se puede aparcar",
+              "why": "No tener que означает «необязательно», а не запрет; для запрета используй no poder / no se puede."
+            },
+            {
+              "wrong": "Han que mostrar la tarjeta",
+              "right": "Hay que mostrar la tarjeta",
+              "why": "Безличное haber que всегда стоит в 3-м лице ед. ч.: hay que, había que, hubo que, habrá que."
+            },
+            {
+              "wrong": "¿Puedo de abrir la ventana?",
+              "right": "¿Puedo abrir la ventana?",
+              "why": "У глагола poder перед инфинитивом нет предлога; возвратное местоимение ставится до poder или после инфинитива (nos podemos ir / podemos irnos)."
+            }
+          ]
+        }
+      ],
+      "takeaway": "Различай три отрицания: no tengo que — не требуется, no debo — не следует, no puedo — нельзя или невозможно по ситуации."
     }
   }
 }

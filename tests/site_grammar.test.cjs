@@ -3035,23 +3035,25 @@ test('48.3 incorrect answer does not consume the matching or a different infinit
 });
 
 test('interactive cheatSheet renders archetypes, switches blocks and toggles active recall masks', () => {
- for (const file of ['001_genero.json','015_comparativos.json','018_posesivos_cortos.json','022_cantidad.json','042_soy_eres_es.json','048_trabajo_como_vivo.json','049_quiero_mido_sueno.json','050_voy_hago_conozco.json','063_trabajaba_comia_vivia.json','069_voy_a_salir.json','123_medico_arbol_ingles.json']) {
-  const u=JSON.parse(fs.readFileSync('content/grammar/'+file,'utf8'));
-  const handlers={},run=context([u],new Map(),handlers);
-  unlockUntil(run,'summary');
-  run('gStart(COURSE.grammar[0].id,"summary");');
+ assert.equal(allUnits.length, 126);
+ const handlers={},run=context(allUnits,new Map(),handlers);
+ for (const u of allUnits) {
+  assert.ok(u.summary?.cheatSheet, `${u.id} must have summary.cheatSheet`);
+  run(`(() => { const u=COURSE.grammar.find(x=>x.id===${JSON.stringify(u.id)}); for(const r of gRoutes(u).slice(0,gRoutes(u).indexOf('summary'))) { const g=r.startsWith('section:')?u.sections[+r.split(':')[1]].check:u.exercises.find(g=>r==='exercise:'+g.id); if(g)P.grammar[grammarKey(u,g)]={correct:0,total:g.questions.length}; else P.grammarRead[u.id+'/'+r]=true; } })()`);
+  run(`gStart(${JSON.stringify(u.id)},"summary");`);
   let html=run('gPlayerView()');
-  assert.match(html,/gplayer-topic-map/);
-  assert.match(html,/class="gcheat"/);
-  assert.match(html,/data-gcheat-recall/);
+  assert.match(html,/gplayer-topic-map/, u.id);
+  assert.match(html,/class="gcheat"/, u.id);
+  assert.match(html,/data-gcheat-recall/, u.id);
+  assert.doesNotMatch(html,/>\s*undefined\s*</, u.id);
   handlers.click({target:{closest:s=>s==='button, .spoiler, [data-say], [data-line]'?{dataset:{gcheatRecall:''}}:null,classList:{contains:()=>false}}});
   html=run('gPlayerView()');
-  assert.match(html,/class="gcheat is-recall"/);
+  assert.match(html,/class="gcheat is-recall"/, u.id);
   const firstMask=(html.match(/data-gcheat-mask="([^"]+)"/)||[])[1];
-  assert.ok(firstMask);
+  assert.ok(firstMask, `${u.id} must have at least one recall mask`);
   handlers.click({target:{closest:s=>s==='[data-gcheat-mask]'?{dataset:{gcheatMask:firstMask}}:null,classList:{contains:()=>false}}});
   html=run('gPlayerView()');
-  assert.match(html,/gcheat-mask is-revealed/);
+  assert.match(html,/gcheat-mask is-revealed/, u.id);
  }
 });
 

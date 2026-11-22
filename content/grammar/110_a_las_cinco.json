@@ -1140,6 +1140,240 @@
         }
       ],
       "takeaway": "Если в расписании есть начало и конец, проверь обе границы."
+    },
+    "cheatSheet": {
+      "archetype": "Дерево предлогов времени + Длительность vs Срок",
+      "lead": "Выбирай предлог по временному ориентиру: точка на часах, период, границы отрезка или положение относительно события.",
+      "pills": [
+        [
+          "a las cinco · por la mañana · en octubre",
+          "когда?"
+        ],
+        [
+          "desde … hasta … · de … a …",
+          "границы"
+        ],
+        [
+          "durante ≠ dentro de",
+          "как долго ≠ через сколько"
+        ]
+      ],
+      "blocks": [
+        {
+          "kind": "tree",
+          "title": "Алгоритм выбора предлога времени",
+          "subtitle": "Выбери тип временного ориентира:",
+          "span": 3,
+          "nodes": [
+            {
+              "tab": "1. Часы, части дня, даты",
+              "step": "Называем, когда происходит действие",
+              "question": "Какой именно ориентир времени назван?",
+              "branches": [
+                {
+                  "cond": "Точный час на циферблате",
+                  "verdict": "A",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "La clase empieza a las cinco.",
+                      "a la una, a las cinco, a mediodía, a medianoche"
+                    ],
+                    [
+                      "a las siete de la mañana",
+                      "час + часть дня через de"
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Часть дня как широкий период",
+                  "verdict": "POR (и устойчивые с de)",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "Trabajo por las tardes.",
+                      "por la mañana, por la tarde, por la noche"
+                    ],
+                    [
+                      "de día / de noche / de madrugada",
+                      "запоминаем целиком"
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Месяц, сезон, год, момент (полная дата — el … de …)",
+                  "verdict": "EN / EL … DE …",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "La feria es en octubre.",
+                      "en enero, en invierno, en 2027, en este momento"
+                    ],
+                    [
+                      "Nació el 3 de abril de 1987.",
+                      "число с el, месяц и год через de"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "2. Начало, конец, расписание",
+              "step": "Указываем границы отрезка времени",
+              "question": "Названа одна граница или сразу обе?",
+              "branches": [
+                {
+                  "cond": "Точка отсчёта (начало) или предел (конец)",
+                  "verdict": "DESDE / HASTA",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Vivo aquí desde 2021.",
+                      "с 2021 года (desde el lunes)"
+                    ],
+                    [
+                      "Estaré en casa hasta las ocho.",
+                      "до восьми (hasta el viernes)"
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Обе границы в расписании",
+                  "verdict": "DE … A … / DESDE … HASTA …",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "Abren de diez a seis.",
+                      "короткая рамка: de ocho a dos"
+                    ],
+                    [
+                      "desde las ocho hasta las dos",
+                      "полная рамка с артиклями"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "3. Событие и отсчёт срока",
+              "step": "Определяем положение относительно события или будущего",
+              "question": "До, во время, после или через сколько?",
+              "branches": [
+                {
+                  "cond": "Раньше или позже ориентира",
+                  "verdict": "ANTES DE / DESPUÉS DE",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "Llegamos antes del partido.",
+                      "до матча (de + el = del)"
+                    ],
+                    [
+                      "Salimos después de la cena.",
+                      "после ужина"
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Внутри события или длительность («как долго?»)",
+                  "verdict": "DURANTE",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Guardé silencio durante la reunión.",
+                      "во время встречи"
+                    ],
+                    [
+                      "Estuvo sin voz durante dos días.",
+                      "в течение двух дней"
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Точка в будущем от настоящего («через сколько?»)",
+                  "verdict": "DENTRO DE",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Volveré dentro de veinte minutos.",
+                      "через двадцать минут"
+                    ],
+                    [
+                      "dentro de cinco minutos",
+                      "через пять минут"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "duel",
+          "title": "Арена смысла: durante vs dentro de",
+          "span": 2,
+          "sides": [
+            {
+              "heading": "durante — длительность и процесс",
+              "badge": "во время / как долго?",
+              "tone": "violet",
+              "chips": [
+                "durante la reunión",
+                "durante la cena",
+                "durante dos días",
+                "durante cinco minutos"
+              ],
+              "examples": [
+                [
+                  "Guardé silencio durante la reunión.",
+                  "Помещает действие внутрь события."
+                ],
+                [
+                  "Estuvo sin voz durante dos días.",
+                  "Отвечает на вопрос «как долго?»."
+                ]
+              ]
+            },
+            {
+              "heading": "dentro de — отсчёт в будущее",
+              "badge": "через сколько?",
+              "tone": "mint",
+              "chips": [
+                "dentro de cinco minutos",
+                "dentro de veinte minutos"
+              ],
+              "examples": [
+                [
+                  "Volveré dentro de veinte minutos.",
+                  "Называет будущую точку, отсчитанную от сейчас."
+                ],
+                [
+                  "Empieza dentro de cinco minutos.",
+                  "Событие ещё впереди, до него пять минут."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "traps",
+          "title": "Главные ловушки предлогов времени",
+          "span": 1,
+          "items": [
+            {
+              "wrong": "antes de el partido / después de el concierto",
+              "right": "antes del partido · después del concierto",
+              "why": "Перед определённым артиклем el предлог de обязательно сливается в del."
+            },
+            {
+              "wrong": "en las cinco / volveré durante veinte minutos",
+              "right": "a las cinco · volveré dentro de veinte minutos",
+              "why": "Точный час требует a (месяц и год — en), а для «через сколько» используется dentro de, а не durante."
+            }
+          ]
+        }
+      ],
+      "takeaway": "Проверяй ориентир: час (a), часть дня (por), месяц/год (en), рамку расписания (de…a / desde…hasta) и разницу между durante (как долго) и dentro de (через сколько)."
     }
   }
 }

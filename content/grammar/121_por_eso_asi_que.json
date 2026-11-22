@@ -1087,6 +1087,223 @@
         }
       ],
       "takeaway": "Проверь, к чему относится степень. Рядом с существительным форма согласуется с ним."
+    },
+    "cheatSheet": {
+      "archetype": "Алгоритм следствия: связки + степень tan / tanto",
+      "lead": "От причины к результату ведут готовые связки (así que, por eso, por lo tanto) и степень перед que: смотри, усиливаешь ли ты признак (tan), действие (tanto) или количество предметов (tanto/a/os/as).",
+      "pills": [
+        [
+          "así que · por eso",
+          "следствие"
+        ],
+        [
+          "tan + прил./нар.",
+          "неизменно"
+        ],
+        [
+          "глагол + tanto",
+          "неизменно"
+        ],
+        [
+          "tanto/a/os/as + сущ.",
+          "согласуется"
+        ]
+      ],
+      "blocks": [
+        {
+          "kind": "tree",
+          "title": "Степень + результат (… que): tan, tanto или согласование?",
+          "subtitle": "Посмотри, к какому слову относится степень:",
+          "span": 3,
+          "nodes": [
+            {
+              "tab": "1. Прилагательное / наречие",
+              "step": "Усиливаем признак (какой? как?)",
+              "question": "Что стоит сразу после степени?",
+              "branches": [
+                {
+                  "cond": "Прилагательное (любого рода и числа)",
+                  "verdict": "tan + прилагательное + que",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "La sopa estaba tan caliente que esperamos.",
+                      "tan не меняется по роду и числу."
+                    ],
+                    [
+                      "tan bueno que · tan fácil que",
+                      "Всегда короткая форма tan."
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Наречие",
+                  "verdict": "tan + наречие + que",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "Subió tan alto que no pudo bajar.",
+                      "Перед наречием alto тоже tan."
+                    ],
+                    [
+                      "tan bien que · tan lejos que",
+                      "Всегда неизменное tan."
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "2. Действие (глагол)",
+              "step": "Усиливаем само действие (как много / мало)",
+              "question": "Действия слишком много или слишком мало?",
+              "branches": [
+                {
+                  "cond": "Слишком много действия",
+                  "verdict": "глагол + tanto + que (НЕ меняется!)",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Trabajó tanto que se olvidó de comer.",
+                      "Tanto относится к глаголу."
+                    ],
+                    [
+                      "Las cajas pesan tanto que no podemos levantarlas.",
+                      "Не согласуется с cajas!"
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Слишком мало действия",
+                  "verdict": "глагол + tan poco + que (НЕ меняется!)",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "Come tan poco que luego tiene hambre.",
+                      "Относится к глаголу come."
+                    ],
+                    [
+                      "Duerme tan poco que por la mañana no tiene energía.",
+                      "Форма poco остаётся неизменной."
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "3. Существительное (количество)",
+              "step": "Количество предметов или людей",
+              "question": "Их слишком много или слишком мало?",
+              "branches": [
+                {
+                  "cond": "Много предметов / людей",
+                  "verdict": "tanto / tanta / tantos / tantas + сущ. + que",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Había tanta gente que no entramos.",
+                      "gente (ж.р., ед.ч.) → tanta."
+                    ],
+                    [
+                      "Trajo tantas cajas que llenó la entrada.",
+                      "cajas (ж.р., мн.ч.) → tantas."
+                    ],
+                    [
+                      "Trajeron tantos regalos que no cabían.",
+                      "regalos (м.р., мн.ч.) → tantos."
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Мало предметов / людей",
+                  "verdict": "tan poco / poca / pocos / pocas + сущ. + que",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Había tan poco espacio que tuvimos que salir.",
+                      "espacio (м.р., ед.ч.) → tan poco."
+                    ],
+                    [
+                      "Había tan pocas sillas que quedaron de pie.",
+                      "sillas (ж.р., мн.ч.) → tan pocas."
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "duel",
+          "title": "Готовые связки следствия: разговор vs вывод",
+          "span": 2,
+          "sides": [
+            {
+              "heading": "Разговорная речь",
+              "badge": "от причины к результату",
+              "tone": "mint",
+              "chips": [
+                "así que",
+                "por eso"
+              ],
+              "examples": [
+                [
+                  "Estaba cansada, así que me acosté temprano.",
+                  "Быстрый переход к результату."
+                ],
+                [
+                  "por eso + indicativo",
+                  "Причина уже названа ранее."
+                ]
+              ]
+            },
+            {
+              "heading": "Рассуждение и логический вывод",
+              "badge": "с indicativo = результат",
+              "tone": "blue",
+              "chips": [
+                "por (lo) tanto",
+                "de modo que",
+                "de manera que"
+              ],
+              "examples": [
+                [
+                  "Se agotaron las entradas. Por lo tanto, no podemos entrar.",
+                  "Логический вывод."
+                ],
+                [
+                  "No había trenes, de modo que volvimos en autobús.",
+                  "Фактический результат → indicativo."
+                ]
+              ]
+            }
+          ],
+          "note": "С de modo que и de manera que глагол в subjuntivo меняет смысл с фактического результата на цель!"
+        },
+        {
+          "kind": "traps",
+          "title": "Ловушки tan и tanto",
+          "span": 1,
+          "items": [
+            {
+              "wrong": "Las cajas pesan tantas que…",
+              "right": "Las cajas pesan tanto que…",
+              "why": "После глагола tanto описывает степень действия и никогда не принимает -a/-os/-as."
+            },
+            {
+              "wrong": "Subió tanto alto que…",
+              "right": "Subió tan alto que…",
+              "why": "Перед прилагательным и наречием всегда ставится короткое неизменное tan."
+            },
+            {
+              "wrong": "Había tanto gente / tan poco monedas",
+              "right": "tanta gente · tan pocas monedas",
+              "why": "Рядом с существительным tanto и poco обязательно согласуются с ним в роде и числе."
+            }
+          ]
+        }
+      ],
+      "takeaway": "Проверь опорное слово рядом со степенью: признак → tan, глагол → tanto / tan poco (неизменно), существительное → согласуй tanto/a/os/as и tan poco/a/os/as."
     }
   }
 }

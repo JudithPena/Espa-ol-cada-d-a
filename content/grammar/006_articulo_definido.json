@@ -1123,6 +1123,248 @@
           ]
         ]
       }
-    ]
+    ],
+    "cheatSheet": {
+      "archetype": "Дерево выбора el / la / los / las + Слияния al и del",
+      "lead": "Определённый артикль указывает на знакомый предмет или понятие вообще; перед ударной «а» ставим el, а a/de + el всегда сливаются.",
+      "pills": [
+        [
+          "el · la · los · las",
+          "знакомое или вообще"
+        ],
+        [
+          "el agua fría",
+          "род остаётся женским"
+        ],
+        [
+          "a + el = al",
+          "de + el = del"
+        ]
+      ],
+      "blocks": [
+        {
+          "kind": "tree",
+          "title": "Как выбрать форму определённого артикля",
+          "subtitle": "ШАГ 1: Проверь род, число и начало слова",
+          "span": 3,
+          "nodes": [
+            {
+              "tab": "1. Обычные слова и родственники",
+              "step": "Определяем форму по роду и числу испанского слова",
+              "question": "ШАГ 2: Какого рода и числа главное существительное?",
+              "branches": [
+                {
+                  "cond": "Мужской род (один / несколько)",
+                  "verdict": "EL / LOS",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "el coche · los coches",
+                      "машина · машины"
+                    ],
+                    [
+                      "el padre de Marta",
+                      "отец Марты"
+                    ],
+                    [
+                      "los hermanos de Marta",
+                      "братья Марты"
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Женский род (один / несколько)",
+                  "verdict": "LA / LAS",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "la casa · las casas",
+                      "дом · дома"
+                    ],
+                    [
+                      "la madre de Marta",
+                      "мать Марты"
+                    ],
+                    [
+                      "las hijas de Marta",
+                      "дочери Марты"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "2. Женский род на ударную «а»",
+              "step": "Существительное женского рода начинается на ударный звук «а» (agua, aula, águila, hacha)",
+              "question": "ШАГ 2: Артикль стоит прямо перед этим словом в ед. ч.?",
+              "branches": [
+                {
+                  "cond": "Ед. ч., артикль стоит вплотную к слову",
+                  "verdict": "EL (но слово остаётся ж. р.!)",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "el agua fría",
+                      "холодная вода (прилагательное ж. р.!)"
+                    ],
+                    [
+                      "el águila blanca",
+                      "белый орёл"
+                    ],
+                    [
+                      "el aula · el hacha",
+                      "аудитория · топор"
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Между ними другое слово или множественное число",
+                  "verdict": "ВОЗВРАЩАЮТСЯ la / las",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "la otra aula",
+                      "другая аудитория (стыка нет)"
+                    ],
+                    [
+                      "las aguas · las aulas",
+                      "воды · аудитории"
+                    ],
+                    [
+                      "las águilas",
+                      "орлы"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "3. Конкретное vs обобщение",
+              "step": "Когда ещё обязателен определённый артикль?",
+              "question": "ШАГ 2: Выделяем единственное или говорим обо всём классе?",
+              "branches": [
+                {
+                  "cond": "Единственный объект или уточнение через de",
+                  "verdict": "EL / LA / LOS / LAS",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "la capital de Uruguay",
+                      "столица Уругвая (одна у страны)"
+                    ],
+                    [
+                      "el padre de Marta",
+                      "отец Марты"
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Говорим о чём-то вообще (например, с Me gustan…)",
+                  "verdict": "EL / LA / LOS / LAS",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Me gustan las naranjas.",
+                      "Мне нравятся апельсины (вообще)."
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "transform",
+          "title": "Слияние предлогов a и de с артиклем",
+          "span": 2,
+          "models": [
+            {
+              "badge": "a + el → al",
+              "heading": "Предлог a сливается с el (включая el aula)",
+              "rule": "В речи и на письме a + el всегда превращается в одно слово al.",
+              "pairs": [
+                [
+                  "a + el centro",
+                  "Voy al centro.",
+                  "Иду в центр."
+                ],
+                [
+                  "a + el jardín",
+                  "Voy al jardín.",
+                  "Иду в сад."
+                ],
+                [
+                  "a + el aula",
+                  "Vamos al aula.",
+                  "Идём в аудиторию."
+                ]
+              ]
+            },
+            {
+              "badge": "de + el → del",
+              "heading": "Предлог de сливается с el",
+              "rule": "Сочетание de + el всегда пишем слитно — del.",
+              "pairs": [
+                [
+                  "de + el coche",
+                  "La puerta del coche.",
+                  "Дверца машины."
+                ],
+                [
+                  "de + el jardín",
+                  "La puerta del jardín.",
+                  "Калитка сада."
+                ],
+                [
+                  "de + el profesor",
+                  "El libro del profesor.",
+                  "Книга преподавателя."
+                ]
+              ]
+            },
+            {
+              "badge": "С la / los / las",
+              "heading": "С другими артиклями пишем раздельно",
+              "rule": "Слияния с la, los и las никогда не происходит.",
+              "pairs": [
+                [
+                  "a + la clase",
+                  "Voy a la clase de español.",
+                  "Иду на занятие по испанскому."
+                ],
+                [
+                  "de + los alumnos",
+                  "Los libros de los alumnos.",
+                  "Книги учеников."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "traps",
+          "title": "Главные ловушки",
+          "span": 1,
+          "items": [
+            {
+              "wrong": "a el parque / de el profesor / a el aula",
+              "right": "al parque · del profesor · al aula",
+              "why": "A + el всегда даёт al, а de + el всегда даёт del — правило работает и с el aula."
+            },
+            {
+              "wrong": "el agua frío / los aguas",
+              "right": "el agua fría · las aguas",
+              "why": "El перед ударной «а» не делает слово мужским: прилагательное и множественное число остаются женского рода."
+            },
+            {
+              "wrong": "la padre de Marta",
+              "right": "el padre de Marta",
+              "why": "Артикль согласуется со словом-родственником (padre), а имя после de на выбор не влияет."
+            }
+          ]
+        }
+      ],
+      "takeaway": "Проверяй три точки: род и число главного слова, ударную «а» в начале (el agua fría, но las aguas) и обязательные слияния a + el = al, de + el = del."
+    }
   }
 }

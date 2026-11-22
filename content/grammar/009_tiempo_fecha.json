@@ -1120,6 +1120,305 @@
           ]
         ]
       }
-    ]
+    ],
+    "cheatSheet": {
+      "archetype": "Календарь, часы и меры с артиклем",
+      "lead": "Определённый артикль работает в часах (la / las), днях недели (el / los), датах, частоте (al / a la) и цене за единицу товара.",
+      "pills": [
+        [
+          "Es la una · Son las tres",
+          "часы всегда ж. р."
+        ],
+        [
+          "el lunes ≠ los lunes",
+          "один день vs регулярно"
+        ],
+        [
+          "al día · a la semana",
+          "частота"
+        ],
+        [
+          "el kilo · la docena",
+          "цена за меру"
+        ]
+      ],
+      "blocks": [
+        {
+          "kind": "tree",
+          "title": "Какой артикль нужен для времени, дат и мер?",
+          "subtitle": "ШАГ 1: Выбери ситуацию",
+          "span": 3,
+          "nodes": [
+            {
+              "tab": "1. Время (часы)",
+              "step": "Называем время или отвечаем «во сколько?»",
+              "question": "ШАГ 2: Один час или больше одного (2–12)?",
+              "branches": [
+                {
+                  "cond": "1 час (любые минуты — подразумевается una hora)",
+                  "verdict": "Es la una / a la una",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Es la una y veinte.",
+                      "Сейчас 1:20."
+                    ],
+                    [
+                      "Es la una y media.",
+                      "Сейчас 1:30."
+                    ],
+                    [
+                      "a la una",
+                      "в час"
+                    ]
+                  ]
+                },
+                {
+                  "cond": "2–12 часов",
+                  "verdict": "Son las… / a las…",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Son las tres y media.",
+                      "Сейчас 3:30."
+                    ],
+                    [
+                      "La película empieza a las cinco.",
+                      "Фильм начинается в пять."
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "2. Дни недели",
+              "step": "Называем день недели (всегда с маленькой буквы)",
+              "question": "ШАГ 2: Один раз, регулярно или после Hoy es…?",
+              "branches": [
+                {
+                  "cond": "Один конкретный день («в понедельник»)",
+                  "verdict": "EL + день",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "el lunes",
+                      "в понедельник"
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Регулярно каждую неделю («по понедельникам»)",
+                  "verdict": "LOS + день",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "los lunes",
+                      "по понедельникам"
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Просто называем сегодняшний день (Hoy es…)",
+                  "verdict": "БЕЗ АРТИКЛЯ (Ø)",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "Hoy es lunes.",
+                      "Сегодня понедельник."
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "3. Даты, части дня и месяцы",
+              "step": "Дата, часть суток или месяц",
+              "question": "ШАГ 2: Какая конструкция перед нами?",
+              "branches": [
+                {
+                  "cond": "Дата (но после Hoy es обычно без артикля)",
+                  "verdict": "EL + число + de + месяц",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "el 6 de enero · el 12 de febrero",
+                      "6 января · 12 февраля"
+                    ],
+                    [
+                      "el martes, 13 de julio",
+                      "во вторник, 13 июля (один артикль!)"
+                    ],
+                    [
+                      "Hoy es 6 de enero.",
+                      "Сегодня 6 января (без el)."
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Части дня с por / месяцы с en",
+                  "verdict": "por la… / en + месяц (Ø)",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "por la mañana · por la tarde",
+                      "утром · днём / вечером"
+                    ],
+                    [
+                      "por la noche",
+                      "вечером / ночью"
+                    ],
+                    [
+                      "en agosto",
+                      "в августе (без артикля)"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "4. Частота и цена за меру",
+              "step": "Говорим «в день / в неделю» или «за килограмм / дюжину»",
+              "question": "ШАГ 2: Частота действия или цена товара?",
+              "branches": [
+                {
+                  "cond": "Частота: число + vez / veces + al / a la + период",
+                  "verdict": "AL (м. р.) / A LA (ж. р.)",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "una vez al día",
+                      "раз в день"
+                    ],
+                    [
+                      "dos veces al mes · una vez al año",
+                      "дважды в месяц · раз в год"
+                    ],
+                    [
+                      "dos días a la semana",
+                      "два дня в неделю"
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Цена за единицу измерения",
+                  "verdict": "EL / LA / LOS + мера",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "el kilo · el litro",
+                      "за килограмм · за литр"
+                    ],
+                    [
+                      "la docena",
+                      "за дюжину"
+                    ],
+                    [
+                      "los cien gramos",
+                      "за сто граммов"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "transform",
+          "title": "Точные формулы времени, частоты и цены",
+          "span": 2,
+          "models": [
+            {
+              "badge": "Который час → Во сколько",
+              "heading": "Добавляем предлог a перед la / las",
+              "rule": "Артикль женского рода остаётся тем же: la una → a la una, las cinco → a las cinco.",
+              "pairs": [
+                [
+                  "Es la una.",
+                  "a la una",
+                  "час → в час"
+                ],
+                [
+                  "Son las cinco.",
+                  "a las cinco",
+                  "пять часов → в пять часов"
+                ],
+                [
+                  "Son las tres y media.",
+                  "a las tres y media",
+                  "три тридцать → в три тридцать"
+                ]
+              ]
+            },
+            {
+              "badge": "Период → Частота",
+              "heading": "Сливаем a + el = al, но a la пишем отдельно",
+              "rule": "Так же считаем часы в день: Duermo ocho horas al día.",
+              "pairs": [
+                [
+                  "el día",
+                  "una vez al día",
+                  "раз в день"
+                ],
+                [
+                  "el mes",
+                  "dos veces al mes",
+                  "дважды в месяц"
+                ],
+                [
+                  "la semana",
+                  "una noche a la semana",
+                  "один вечер в неделю"
+                ]
+              ]
+            },
+            {
+              "badge": "Единица → Цена",
+              "heading": "Вместо русского «за» ставим определённый артикль",
+              "rule": "Артикль согласуется с родом и числом меры.",
+              "pairs": [
+                [
+                  "el kilo",
+                  "dos euros el kilo",
+                  "килограмм → два евро за килограмм"
+                ],
+                [
+                  "la docena",
+                  "dos euros la docena",
+                  "дюжина → два евро за дюжину"
+                ],
+                [
+                  "los cien gramos",
+                  "dos euros los cien gramos",
+                  "сто граммов → два евро за сто граммов"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "traps",
+          "title": "Главные ловушки времени и дат",
+          "span": 1,
+          "items": [
+            {
+              "wrong": "Son la una y veinte.",
+              "right": "Es la una y veinte.",
+              "why": "Для 1 часа всегда единственное число Es la una — минуты на выбор глагола и артикля не влияют."
+            },
+            {
+              "wrong": "Hoy es el lunes. / en el agosto",
+              "right": "Hoy es lunes. · en agosto",
+              "why": "После Hoy es день и дата идут без артикля; названия месяцев после en тоже без артикля и с маленькой буквы."
+            },
+            {
+              "wrong": "el martes, el 13 de julio",
+              "right": "el martes, 13 de julio",
+              "why": "Когда день недели и дата стоят рядом, второй артикль перед числом не добавляем."
+            }
+          ]
+        }
+      ],
+      "takeaway": "Время всегда женского рода (la / las), день недели — с el или los (кроме Hoy es), а «в день» и «за килограмм» строятся с al / a la и el / la."
+    }
   }
 }

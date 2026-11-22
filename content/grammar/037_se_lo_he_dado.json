@@ -1594,7 +1594,171 @@
         "a + человек; короткая форма остаётся",
         "A mí no me lo ha dado."
       ]
-    ]
+    ],
+    "cheatSheet": {
+      "archetype": "Конструктор двойных местоимений + Арена ролей",
+      "lead": "Если известны и получатель, и предмет, ставим два местоимения рядом перед глаголом: сначала кому, затем что; le и les перед lo / la / los / las становятся se.",
+      "pills": [
+        [
+          "КОМУ → ЧТО",
+          "me / te / se / nos / os + lo / la / los / las"
+        ],
+        [
+          "le / les → se",
+          "перед lo / la / los / las"
+        ],
+        [
+          "No me lo ha dado",
+          "пару не разрываем"
+        ]
+      ],
+      "blocks": [
+        {
+          "kind": "transform",
+          "title": "Конструктор пар местоимений",
+          "subtitle": "Переключай модели сборки и вынесения слов вперёд:",
+          "span": 3,
+          "models": [
+            {
+              "badge": "кому → что",
+              "heading": "Сначала получатель (me, te, nos, os), затем предмет",
+              "rule": "Род и число второго местоимения выбираем по испанскому слову: el libro → lo, la carta → la, las llaves → las.",
+              "pairs": [
+                [
+                  "Ana me da el libro",
+                  "Ana me lo da",
+                  "Ана даёт мне книгу (el libro — м.р. → lo)"
+                ],
+                [
+                  "Te doy la carta",
+                  "Te la doy",
+                  "Даю тебе письмо (la carta → la)"
+                ],
+                [
+                  "¿Os ha prestado el dinero?",
+                  "Sí, nos lo ha prestado",
+                  "Он одолжил вам деньги? — Да, нам их одолжил (el dinero → lo)"
+                ]
+              ]
+            },
+            {
+              "badge": "le / les → se",
+              "heading": "Перед lo, la, los, las формы le и les превращаются в se",
+              "rule": "Se пишется без тильды и может означать «ему, ей, Вам, им, вам» — при неясности уточняем через a ella, a usted, a ellos.",
+              "pairs": [
+                [
+                  "Le doy el libro a Ana",
+                  "Se lo doy",
+                  "Даю книгу Ане (le + lo → se lo)"
+                ],
+                [
+                  "Les regalo esos libros",
+                  "Se los regalo",
+                  "Дарю им те книги (les + los → se los)"
+                ],
+                [
+                  "Se lo he enseñado",
+                  "Se lo he enseñado a ella",
+                  "Уточняем получателя после глагола"
+                ]
+              ]
+            },
+            {
+              "badge": "вынос вперёд",
+              "heading": "Предмет или человек в начале фразы",
+              "rule": "Предмет в начале повторяем коротким местоимением; при акценте через A mí… оба коротких местоимения остаются.",
+              "pairs": [
+                [
+                  "Andrea me regaló esta corbata",
+                  "Esta corbata me la regaló Andrea",
+                  "Этот галстук мне подарила Андреа (me — мне, la — corbata)"
+                ],
+                [
+                  "Yo te envío esta carta",
+                  "Esta carta te la envío yo",
+                  "Это письмо тебе отправляю я"
+                ],
+                [
+                  "No me las ha dado",
+                  "A mí no me las ha dado",
+                  "Мне он их (билеты) не дал (акцент через A mí)"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "duel",
+          "title": "Два местоимения vs одно местоимение",
+          "span": 2,
+          "sides": [
+            {
+              "heading": "Есть и получатель, и предмет → два",
+              "badge": "кому + что",
+              "tone": "mint",
+              "chips": [
+                "No nos lo ha dado",
+                "Me los ha regalado Anita",
+                "Se lo he enviado a usted"
+              ],
+              "examples": [
+                [
+                  "¿Quién te ha regalado esos bombones? — Me los ha regalado Anita.",
+                  "Меняется говорящий (te → me), а los остаётся для bombones."
+                ],
+                [
+                  "No me lo ha dado.",
+                  "Сначала no, затем оба местоимения слитно перед ha."
+                ]
+              ]
+            },
+            {
+              "heading": "Только один объект → одно",
+              "badge": "без лишнего se",
+              "tone": "peach",
+              "chips": [
+                "La han aprobado a Teresa",
+                "A él no lo han invitado"
+              ],
+              "examples": [
+                [
+                  "A ella la han aprobado.",
+                  "Она сдала экзамен: la заменяет саму Тересу, отдельного предмета нет."
+                ],
+                [
+                  "A él no lo han invitado.",
+                  "Его не пригласили: нет пары «кому + что»."
+                ]
+              ]
+            }
+          ],
+          "note": "В Esos libros se los regalé yo окончание -os у los относится к книгам, а не к получателям: одна книга нескольким людям — всё равно se lo."
+        },
+        {
+          "kind": "traps",
+          "title": "Ловушки двойных местоимений",
+          "span": 1,
+          "items": [
+            {
+              "wrong": "Le lo he dado / Les los regalé",
+              "right": "Se lo he dado / Se los regalé",
+              "why": "Le lo и les los в испанском не бывает: перед lo, la, los, las всегда ставим se (без тильды)."
+            },
+            {
+              "wrong": "Lo me da / Me ha lo dado",
+              "right": "Me lo da / Me lo ha dado",
+              "why": "Порядок строго «кому → что», и пару нельзя разрывать глаголом haber."
+            },
+            {
+              "wrong": "Se los doy (одна книга нескольким людям)",
+              "right": "Se lo doy a ellos",
+              "why": "Lo / la / los / las согласуется с предметом (одна книга → lo), а число получателей уточняют через a ellos."
+            }
+          ]
+        }
+      ],
+      "takeaway": "Держи порядок: (no) + КОМУ (me/te/se/nos/os) + ЧТО (lo/la/los/las) + глагол, всегда меняй le/les на se перед lo/la/los/las и не добавляй второе местоимение без второй роли."
+    }
   },
   "learningOrder": [
     "section:0",

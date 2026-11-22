@@ -1458,6 +1458,215 @@
         }
       ],
       "takeaway": "Местоимение соответствует адресату: te, se, os, se. После присоединения проверь ударение всего слова."
+    },
+    "cheatSheet": {
+      "archetype": "Симулятор позиции возвратного местоимения + Конструктор форм",
+      "lead": "В утвердительной просьбе местоимение (te, se, os) приклеивается к концу глагола, а в запрете переходит вперёд между no и глаголом.",
+      "pills": [
+        [
+          "Просьба: слитно",
+          "lávate · lávese · lavaos"
+        ],
+        [
+          "Запрет: раздельно",
+          "no te laves · no os lavéis"
+        ],
+        [
+          "vosotros: -d + os",
+          "lavad + os → lavaos (но idos!)"
+        ]
+      ],
+      "blocks": [
+        {
+          "kind": "shift",
+          "title": "Симулятор переброски: просьба ⇄ запрет",
+          "subtitle": "Переключи режим, чтобы увидеть движение te / se / os и ударения:",
+          "span": 3,
+          "positions": [
+            "Просьба (слитно после глагола)",
+            "Запрет (раздельно между no и глаголом)"
+          ],
+          "shiftPairs": [
+            {
+              "variants": [
+                "Lávate la cara.",
+                "No te laves con agua fría."
+              ],
+              "ru": "tú (te) · умой лицо / не умывайся"
+            },
+            {
+              "variants": [
+                "Lávese las manos.",
+                "No se lave todavía."
+              ],
+              "ru": "usted (se) · вымойте руки / не мойте"
+            },
+            {
+              "variants": [
+                "Lavaos. / Subíos al autobús.",
+                "No os lavéis. / No os subáis."
+              ],
+              "ru": "vosotros (os): перед os выпадает d"
+            },
+            {
+              "variants": [
+                "Vístete. / Acuéstate pronto.",
+                "No te vistas. / No te acuestes tarde."
+              ],
+              "ru": "чередование основы сохраняется"
+            },
+            {
+              "variants": [
+                "Ponte el abrigo. / Vete ya.",
+                "No te pongas eso. / No te vayas."
+              ],
+              "ru": "короткие формы (без знака ударения)"
+            }
+          ],
+          "note": "В утвердительной просьбе нельзя ставить te/se/os перед глаголом, а в запрете нельзя приклеивать к концу."
+        },
+        {
+          "kind": "morph",
+          "title": "Конструктор возвратных форм по группам",
+          "subtitle": "Выбери группу глаголов и адресата:",
+          "span": 2,
+          "persons": [
+            "tú (te)",
+            "usted (se)",
+            "vosotros (os)",
+            "ustedes (se)"
+          ],
+          "groups": [
+            {
+              "label": "1. Правильные (lavarse, atreverse, subirse)",
+              "stem": "lav- / sub-",
+              "rule": "Перед os исчезает d (lavad + os → lavaos, subid + os → subíos). У subíos пишется í, чтобы ударный закрытый гласный образовал отдельный слог.",
+              "endings": [
+                "-ate / no te -es",
+                "-ese / no se -e",
+                "-aos · -íos / no os -éis",
+                "-ense / no se -en"
+              ],
+              "forms": [
+                "lávate · súbete / no te laves",
+                "lávese · súbase / no se lave",
+                "lavaos · subíos / no os lavéis",
+                "lávense · súbanse / no se laven"
+              ],
+              "examples": [
+                [
+                  "Lávate la cara. · Súbete al tren.",
+                  "Умой лицо. · Садись в поезд."
+                ],
+                [
+                  "Atrévase a probarlo.",
+                  "Отважьтесь попробовать."
+                ],
+                [
+                  "Subíos al autobús. · No os lavéis todavía.",
+                  "Садитесь в автобус. · Пока не умывайтесь."
+                ],
+                [
+                  "Lávense las manos antes de comer.",
+                  "Вымойте руки перед едой."
+                ]
+              ]
+            },
+            {
+              "label": "2. Чередование (vestirse, despertarse, acostarse)",
+              "stem": "víst- / despiért- / acuést-",
+              "rule": "Местоимение не отменяет чередование основы. В утвердительном vosotros сохраняется исходная гласная (vestíos, despertaos, acostaos), а в запрете у vestirse и dormirse появляются i и u (no os vistáis, no os durmáis).",
+              "endings": [
+                "-ete·-ate / no te...",
+                "-ase·-ese / no se...",
+                "-íos·-aos / no os...",
+                "-anse·-ense / no se..."
+              ],
+              "forms": [
+                "vístete · acuéstate / no te vistas",
+                "vístase · acuéstese / no se vista",
+                "vestíos · acostaos / no os vistáis",
+                "vístanse · acuéstense / no se vistan"
+              ],
+              "examples": [
+                [
+                  "Vístete. Hace frío. · Siéntate aquí.",
+                  "Оденься. Холодно. · Садись сюда."
+                ],
+                [
+                  "Despiértese a las siete.",
+                  "Проснитесь в семь."
+                ],
+                [
+                  "Acostaos pronto; no os durmáis tarde.",
+                  "Ложитесь пораньше; не засыпайте поздно."
+                ],
+                [
+                  "Vístanse rápido, por favor.",
+                  "Одевайтесь быстрее, пожалуйста."
+                ]
+              ]
+            },
+            {
+              "label": "3. Особые (ponerse, irse, caerse, estarse)",
+              "stem": "pon- / v- / ca-",
+              "rule": "Короткие ponte, vete и estate пишутся без тильды. У irse для vosotros традиционная форма idos сохраняет d, но разговорное iros тоже нормативно.",
+              "endings": [
+                "ponte · vete · cáete",
+                "póngase · váyase · cáigase",
+                "poneos · idos (iros) · caeos",
+                "pónganse · váyanse · cáiganse"
+              ],
+              "forms": [
+                "ponte · vete · cáete / no te pongas",
+                "póngase · váyase · cáigase / no se vaya",
+                "poneos · idos (iros) / no os vayáis",
+                "pónganse · váyanse / no se vayan"
+              ],
+              "examples": [
+                [
+                  "Ponte el abrigo. · Estate quieto.",
+                  "Надень пальто. · Сиди спокойно."
+                ],
+                [
+                  "No se vaya todavía.",
+                  "Не уходите пока (к одному на usted)."
+                ],
+                [
+                  "Idos ya (или Iros ya). · Poneos el gorro.",
+                  "Идите уже. · Наденьте шапки."
+                ],
+                [
+                  "No se vayan sin despedirse.",
+                  "Не уходите, не попрощавшись (к нескольким на ustedes)."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "traps",
+          "title": "Ловушки буквы d, ударений и числа",
+          "span": 1,
+          "items": [
+            {
+              "wrong": "lavados / subidos / sentados (в значении просьбы)",
+              "right": "lavaos · subíos · sentaos · НО: irse → idos (или iros)",
+              "why": "Перед os буква d обычно исчезает, но у irse традиционная форма idos сохраняет d (вариант iros тоже нормативен)."
+            },
+            {
+              "wrong": "lavate / pónte / véte / estáte",
+              "right": "lávate · súbete · НО: ponte · vete · estate (без тильды)",
+              "why": "Пересчитывай ударение целого слова: в lávate ударный 3-й слог с конца, а в ponte, vete, estate — предпоследний."
+            },
+            {
+              "right": "reírse: ríete · reíos · no os riais (без тильды!) · no se vaya / no se vayan",
+              "why": "По современной норме форма no os riais пишется без знака ударения. У usted и ustedes местоимение se общее — число показывает глагол."
+            }
+          ]
+        }
+      ],
+      "takeaway": "Местоимение выбирай по адресату (te, se, os, se): в просьбе приклеивай к концу (убирая d перед os, кроме idos), в запрете ставь после no и всегда перепроверяй ударение целого слова."
     }
   }
 }

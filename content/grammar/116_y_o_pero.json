@@ -1121,6 +1121,214 @@
         }
       ],
       "takeaway": "Сначала реши, соединяешь ли ты, выбираешь, противопоставляешь или поправляешь."
+    },
+    "cheatSheet": {
+      "archetype": "Дерево союзов + дуэль pero vs sino",
+      "lead": "Определи связь между частями (добавление, выбор, отрицание, контраст или исправление) и проверь первый звук следующего слова.",
+      "pills": [
+        [
+          "y → e",
+          "перед звуком [i]"
+        ],
+        [
+          "o → u",
+          "перед звуком [o]"
+        ],
+        [
+          "ni… ni…",
+          "отрицания"
+        ],
+        [
+          "pero / sino (que)",
+          "контраст vs замена"
+        ]
+      ],
+      "blocks": [
+        {
+          "kind": "tree",
+          "title": "Выбор союза по смыслу и следующему звуку",
+          "subtitle": "Выбери тип связи между словами или частями предложения:",
+          "span": 3,
+          "nodes": [
+            {
+              "tab": "1. Добавление (y / e)",
+              "step": "Соединяем слова или действия («и»)",
+              "question": "С какого звука начинается следующее слово?",
+              "branches": [
+                {
+                  "cond": "Любой звук, кроме [i] (в том числе hie-)",
+                  "verdict": "ПИШЕМ y",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "Compré cuadernos, lápices y papel.",
+                      "Перед последним словом в списке."
+                    ],
+                    [
+                      "agua y hielo",
+                      "В hielo начальное hie- звучит не как [i]!"
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Звук [i]: буквы i- или немая hi- перед согласной",
+                  "verdict": "МЕНЯЕМ НА e",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Estudia francés e italiano.",
+                      "Перед italiano слышится [i]."
+                    ],
+                    [
+                      "geografía e historia",
+                      "Буква h немая — слово начинается со звука [i]."
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "2. Выбор (o / u)",
+              "step": "Варианты или приблизительное число («или»)",
+              "question": "С какого звука начинается следующее слово?",
+              "branches": [
+                {
+                  "cond": "Любой звук, кроме [o]",
+                  "verdict": "ПИШЕМ o",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "¿Lo quieres con limón o con miel?",
+                      "Выбор между двумя вариантами."
+                    ],
+                    [
+                      "lunes o martes",
+                      "Без смены формы."
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Звук [o]: буквы o-, ho- или число ocho (8)",
+                  "verdict": "МЕНЯЕМ НА u",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Había siete u ocho sillas.",
+                      "Перед ocho звук [o] → u (без тильды в числах)."
+                    ],
+                    [
+                      "minutos u horas",
+                      "Немая h не мешает звуку [o]."
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "3. Отрицание (ni)",
+              "step": "Объединяем отрицательные элементы",
+              "question": "Где стоит перечисление относительно глагола?",
+              "branches": [
+                {
+                  "cond": "После глагола с no",
+                  "verdict": "no + глагол + (ni) … ni …",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "No llamó ni escribió.",
+                      "Сохраняем no перед глаголом."
+                    ],
+                    [
+                      "No quiero ni té ni café.",
+                      "Усиление обоих дополнений."
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Перед глаголом (подлежащие)",
+                  "verdict": "Ni … ni … + глагол (БЕЗ no!)",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Ni Eva ni Tomás viven aquí.",
+                      "Ni в начале уже даёт отрицание; глагол во мн. ч."
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "duel",
+          "title": "Контраст или исправление: pero vs sino / sino que",
+          "span": 2,
+          "sides": [
+            {
+              "heading": "PERO — «но» (оба факта совместимы)",
+              "badge": "добавляет контраст",
+              "tone": "violet",
+              "chips": [
+                "largo, pero cómodo",
+                "caro, pero bueno"
+              ],
+              "examples": [
+                [
+                  "El viaje fue largo, pero cómodo.",
+                  "Поездка была и долгой, и удобной."
+                ],
+                [
+                  "Es caro, pero bueno.",
+                  "Оба признака остаются верными."
+                ]
+              ]
+            },
+            {
+              "heading": "SINO / SINO QUE — «а» (замена неверного)",
+              "badge": "после отрицания",
+              "tone": "peach",
+              "chips": [
+                "No …, sino + слово",
+                "No …, sino que + глагол"
+              ],
+              "examples": [
+                [
+                  "No pedí café, sino té.",
+                  "Заменяем отвергнутый вариант верным."
+                ],
+                [
+                  "No perdió la llave, sino que la dejó en casa.",
+                  "Во второй части личный глагол → sino que."
+                ]
+              ]
+            }
+          ],
+          "note": "В связке no solo… sino que también… второй факт не отменяет, а дополняет первый."
+        },
+        {
+          "kind": "traps",
+          "title": "Ловушки союзов",
+          "span": 1,
+          "items": [
+            {
+              "wrong": "e hielo / siete o ocho",
+              "right": "y hielo · siete u ocho",
+              "why": "Ориентируйся на звук: в hielo нет чистого [i], поэтому y; перед ocho слышится [o], поэтому u."
+            },
+            {
+              "wrong": "No pedí café, pero té",
+              "right": "No pedí café, sino té",
+              "why": "Если вторая часть исправляет и заменяет отвергнутое, вместо pero ставится sino."
+            },
+            {
+              "wrong": "No llamó, sino escribió",
+              "right": "No llamó, sino que escribió",
+              "why": "Перед второй частью с личной формой глагола обязательно добавляй que."
+            }
+          ]
+        }
+      ],
+      "takeaway": "Проверяй два шага: 1) по смыслу — добавление (y/e, ni), выбор (o/u), контраст (pero) или исправление (sino / sino que); 2) по звуку — e перед [i], u перед [o]."
     }
   }
 }

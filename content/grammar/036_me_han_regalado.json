@@ -1184,6 +1184,206 @@
         "Уточнение сохраняет короткую форму",
         "A mí no me ha dado nada."
       ]
-    ]
+    ],
+    "cheatSheet": {
+      "archetype": "Паспорт получателя + Арена диалога и удвоения",
+      "lead": "Косвенное дополнение называет получателя («кому?»): le и les не зависят от рода получателя и числа подарков, а меняются только по числу получателей.",
+      "pills": [
+        [
+          "me · te · le",
+          "мне · тебе · ему / ей / Вам"
+        ],
+        [
+          "nos · os · les",
+          "нам · вам · им / вам (ustedes)"
+        ],
+        [
+          "Le regalo un reloj a Ana",
+          "получатель, не подарок"
+        ]
+      ],
+      "blocks": [
+        {
+          "kind": "morph",
+          "title": "Кому дарят, пишут и задают вопросы",
+          "subtitle": "Переключай базовые формы и уточнение через a + человек:",
+          "span": 3,
+          "persons": [
+            "мне (yo)",
+            "тебе (tú)",
+            "ему / ей / Вам",
+            "нам (nosotros)",
+            "вам (vosotros)",
+            "им / вам (ustedes)"
+          ],
+          "groups": [
+            {
+              "label": "1. Короткая форма получателя",
+              "stem": "кому?",
+              "rule": "Le одинаково для мужчины, женщины и usted; les — для нескольких получателей и ustedes. Число подарков не влияет.",
+              "endings": [
+                "me",
+                "te",
+                "le",
+                "nos",
+                "os",
+                "les"
+              ],
+              "forms": [
+                "me",
+                "te",
+                "le",
+                "nos",
+                "os",
+                "les"
+              ],
+              "examples": [
+                [
+                  "Me han regalado un reloj.",
+                  "Мне подарили часы (me стоит перед han)."
+                ],
+                [
+                  "Te escribe. / ¿Qué te han dicho?",
+                  "Он пишет тебе. / Что тебе сказали?"
+                ],
+                [
+                  "Le doy flores a Ana. / Le doy flores a Luis.",
+                  "Дарю цветы Ане / Луису (le не меняется по роду)."
+                ],
+                [
+                  "Nos ha preguntado dónde vivimos.",
+                  "Она спросила нас, где мы живём."
+                ],
+                [
+                  "¿Qué os ha preguntado Leonor?",
+                  "Что Леонор у вас спросила? (vosotros/as)."
+                ],
+                [
+                  "Les he comprado bombones a mis hermanas.",
+                  "Я купил конфеты своим сёстрам (несколько получателей → les)."
+                ]
+              ]
+            },
+            {
+              "label": "2. Уточнение и контраст (a + получатель)",
+              "stem": "a + кому",
+              "rule": "Чтобы уточнить le / les или противопоставить человека, добавляем a mí, a ti, a ella, a usted…, сохраняя короткое местоимение.",
+              "endings": [
+                "a mí … me",
+                "a ti … te",
+                "a él / ella / usted … le",
+                "a nosotros … nos",
+                "a vosotros … os",
+                "a ellos / ellas / ustedes … les"
+              ],
+              "forms": [
+                "A mí … me",
+                "A ti … te",
+                "Le … a ella / usted",
+                "A nosotros … nos",
+                "A vosotros … os",
+                "Les … a ellas"
+              ],
+              "examples": [
+                [
+                  "A mí no me ha dado nada.",
+                  "Мне он ничего не дал (контраст; короткое me остаётся)."
+                ],
+                [
+                  "A ti te escribo.",
+                  "Тебе я пишу (a ti не заменяет te)."
+                ],
+                [
+                  "Le dije a usted que no era verdad.",
+                  "Я сказал Вам, что это неправда (уточняем le)."
+                ],
+                [
+                  "A nosotros no nos dijo nada.",
+                  "Нам он ничего не сказал."
+                ],
+                [
+                  "A vosotros os escribo mañana.",
+                  "Вам я напишу завтра."
+                ],
+                [
+                  "A Juana le regalo un collar.",
+                  "Если получатель вынесен в начало, короткое le сохраняем."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "duel",
+          "title": "Смена лица в диалоге vs порядок слов и удвоение",
+          "span": 2,
+          "sides": [
+            {
+              "heading": "Вопрос → ответ (меняется говорящий)",
+              "badge": "te → me · os → nos",
+              "tone": "violet",
+              "chips": [
+                "¿Qué te…? → me",
+                "¿Qué le (usted)…? → me",
+                "¿Qué os / les…? → nos"
+              ],
+              "examples": [
+                [
+                  "¿Qué te han dicho? — No me han dicho nada.",
+                  "Спрашивают тебя → отвечаешь о себе через me."
+                ],
+                [
+                  "¿Qué os ha preguntado Leonor? — Nos ha preguntado…",
+                  "Спрашивают вашу группу → отвечаете nos; о 3-м лице le/les не меняются."
+                ]
+              ]
+            },
+            {
+              "heading": "Порядок слов и получатели",
+              "badge": "no + le + глагол",
+              "tone": "blue",
+              "chips": [
+                "No me escribe",
+                "Me han regalado",
+                "Le doy comida al gato"
+              ],
+              "examples": [
+                [
+                  "Le he regalado una cartera a Pedro.",
+                  "Короткую форму обычно ставят даже при названном имени получателя."
+                ],
+                [
+                  "Le cambio las ruedas al coche.",
+                  "Получателем бывает и животное, и вещь."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "traps",
+          "title": "Ловушки косвенного дополнения",
+          "span": 1,
+          "items": [
+            {
+              "wrong": "La doy flores a Ana",
+              "right": "Le doy flores a Ana",
+              "why": "Ана — получатель («кому?»); le не меняется по роду, la здесь ошибочно."
+            },
+            {
+              "wrong": "A ti escribo / Han me regalado",
+              "right": "A ti te escribo / Me han regalado",
+              "why": "Длинная форма a ti не заменяет te, а перед сложной формой с haber местоимение стоит до han."
+            },
+            {
+              "wrong": "La pregunto a Ana (по русскому «кого?»)",
+              "right": "Le pregunto a Ana",
+              "why": "В испанском адресат вопроса — получатель («кому задаю вопрос»), поэтому нужно le."
+            }
+          ]
+        }
+      ],
+      "takeaway": "Находи получателя («кому?»): один → le, несколько → les; ставь короткую форму перед глаголом (после no) и сохраняй её при уточнении через a mí / a Ana."
+    }
   }
 }

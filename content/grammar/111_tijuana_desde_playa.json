@@ -1028,6 +1028,244 @@
         }
       ],
       "takeaway": "Перед el проверь слитные формы al и del."
+    },
+    "cheatSheet": {
+      "archetype": "Дерево маршрута и места + Слияния al / del",
+      "lead": "Определи роль ориентира: цель, направление, предел, исходная точка маршрута или местоположение предмета.",
+      "pills": [
+        [
+          "a · hacia · hasta",
+          "цель · курс · предел"
+        ],
+        [
+          "de · desde",
+          "источник · старт / обзор"
+        ],
+        [
+          "a + el = al · de + el = del",
+          "обязательное слияние"
+        ]
+      ],
+      "blocks": [
+        {
+          "kind": "tree",
+          "title": "Алгоритм выбора предлога движения и места",
+          "subtitle": "Выбери задачу в пространстве:",
+          "span": 3,
+          "nodes": [
+            {
+              "tab": "1. Куда? (a / hacia / hasta)",
+              "step": "Описываем движение вперёд",
+              "question": "Что называем: цель, направление или предел?",
+              "branches": [
+                {
+                  "cond": "Пункт назначения (и расстояние до точки)",
+                  "verdict": "A (a + el = al)",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Viajamos a Tijuana. / ir al mercado",
+                      "пункт назначения"
+                    ],
+                    [
+                      "El pueblo está a seis kilómetros.",
+                      "расстояние от ориентира"
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Направление движения или взгляда",
+                  "verdict": "HACIA",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "El sendero va hacia el norte.",
+                      "тропа ведёт на север"
+                    ],
+                    [
+                      "mirar hacia el este",
+                      "смотреть на восток"
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Граница, предел продвижения",
+                  "verdict": "HASTA",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "Corrimos hasta el puente.",
+                      "добежали до моста"
+                    ],
+                    [
+                      "hasta la estación",
+                      "до вокзала"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "2. Откуда и весь маршрут",
+              "step": "Называем исходную точку или обе границы пути",
+              "question": "Просто происхождение или акцент на маршруте / точке обзора?",
+              "branches": [
+                {
+                  "cond": "Простой источник / выход",
+                  "verdict": "DE (de + el = del)",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "Vengo del cine.",
+                      "иду из кинотеатра"
+                    ],
+                    [
+                      "de la plaza al parque",
+                      "рамка маршрута от … до …"
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Старт маршрута или точка наблюдения без движения",
+                  "verdict": "DESDE",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Han venido desde la playa en bici.",
+                      "приехали с пляжа (маршрут)"
+                    ],
+                    [
+                      "Desde el balcón se ve el mar.",
+                      "точка наблюдения без движения"
+                    ],
+                    [
+                      "Vamos desde la plaza hasta la estación.",
+                      "полная рамка desde … hasta …"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "3. Где? (en / sobre / entre / a)",
+              "step": "Называем положение в пространстве",
+              "question": "Насколько точно нужно указать расположение?",
+              "branches": [
+                {
+                  "cond": "Общее место (комната, город, ящик, поверхность)",
+                  "verdict": "EN",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Los sellos están en el cajón.",
+                      "марки в ящике"
+                    ],
+                    [
+                      "en la sala",
+                      "в зале / комнате"
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Именно сверху / над или между двумя",
+                  "verdict": "SOBRE / ENTRE",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "La foto está sobre el piano.",
+                      "на пианино (верхняя сторона / над)"
+                    ],
+                    [
+                      "Hay una farmacia entre el banco y el cine.",
+                      "между банком и кинотеатром"
+                    ]
+                  ]
+                },
+                {
+                  "cond": "У входа, у двери, справа / слева",
+                  "verdict": "A LA ENTRADA / DERECHA",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "Te espero a la entrada del museo.",
+                      "у входа в музей"
+                    ],
+                    [
+                      "a la puerta · a la izquierda · a la derecha",
+                      "ориентир можно опустить, если он ясен"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "duel",
+          "title": "Тонкие пары: цель vs курс vs предел и de vs desde",
+          "span": 2,
+          "sides": [
+            {
+              "heading": "Две рамки всего маршрута",
+              "badge": "смешанные пары тоже возможны",
+              "tone": "peach",
+              "chips": [
+                "de … a …",
+                "desde … hasta …",
+                "a la entrada"
+              ],
+              "examples": [
+                [
+                  "de la plaza al parque",
+                  "Короткая рамка маршрута (a + el = al)."
+                ],
+                [
+                  "Vamos desde la plaza hasta la estación.",
+                  "Подчёркивает старт и предел пути."
+                ]
+              ]
+            },
+            {
+              "heading": "de vs desde: откуда?",
+              "badge": "выход vs обзор и маршрут",
+              "tone": "blue",
+              "chips": [
+                "Vengo del cine",
+                "Desde el balcón",
+                "desde la terraza"
+              ],
+              "examples": [
+                [
+                  "Vengo del cine.",
+                  "Простой ответ об источнике движения."
+                ],
+                [
+                  "Desde el balcón se ve el mar.",
+                  "С глаголами без движения точку наблюдения задаёт desde."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "traps",
+          "title": "Главные ловушки движения и места",
+          "span": 1,
+          "items": [
+            {
+              "wrong": "ir a el mercado / vengo de el cine",
+              "right": "ir al mercado · vengo del cine",
+              "why": "Перед артиклем el предлоги a и de всегда образуют слитные формы al и del."
+            },
+            {
+              "wrong": "De el balcón se ve el mar / está en seis kilómetros",
+              "right": "Desde el balcón se ve el mar. · Está a seis kilómetros.",
+              "why": "Точку наблюдения без движения вводит desde, а расстояние до ориентира — предлог a."
+            }
+          ]
+        }
+      ],
+      "takeaway": "Сверь роль ориентира (a / hacia / hasta, de / desde, en / sobre / entre) и перед артиклем el не забывай слитные формы al и del."
     }
   }
 }

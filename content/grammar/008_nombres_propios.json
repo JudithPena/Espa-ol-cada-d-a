@@ -1321,7 +1321,279 @@
           ]
         ]
       }
-    ]
+    ],
+    "cheatSheet": {
+      "archetype": "Карта-дерево имён, адресов и географии",
+      "lead": "Обычные имена, города и страны идут без артикля, но звания в 3-м лице, улицы в предложении и заглавный артикль в названии имеют строгие правила.",
+      "pills": [
+        [
+          "el doctor Rojo",
+          "но: Buenos días, doctor Rojo"
+        ],
+        [
+          "la calle Mayor",
+          "в адресной строке: Calle Mayor, 5"
+        ],
+        [
+          "a El Salvador",
+          "заглавный El не сливается!"
+        ]
+      ],
+      "blocks": [
+        {
+          "kind": "tree",
+          "title": "Когда перед именем собственным нужен артикль?",
+          "subtitle": "ШАГ 1: Что именно ты называешь?",
+          "span": 3,
+          "nodes": [
+            {
+              "tab": "1. Люди и звания",
+              "step": "Имя человека или звание (señor, señora, doctor, doctora) с фамилией",
+              "question": "ШАГ 2: Говорим о человеке или обращаемся к нему?",
+              "branches": [
+                {
+                  "cond": "Говорим о человеке со званием и фамилией",
+                  "verdict": "С АРТИКЛЕМ (el / la / las)",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "¿Está el doctor Rojo?",
+                      "Доктор Рохо здесь?"
+                    ],
+                    [
+                      "La doctora Vega trabaja aquí.",
+                      "Здесь работает доктор Вега."
+                    ],
+                    [
+                      "el señor Alonso",
+                      "сеньор Алонсо"
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Обращение (с запятой!), личное имя или don / doña",
+                  "verdict": "БЕЗ АРТИКЛЯ (Ø)",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "Buenos días, doctor Rojo.",
+                      "Доброе утро, доктор Рохо."
+                    ],
+                    [
+                      "Elena vive aquí.",
+                      "Элена живёт здесь."
+                    ],
+                    [
+                      "Aquí vive doña Isabel.",
+                      "Здесь живёт донья Исабель."
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "2. Улицы, площади, здания",
+              "step": "Адрес, улица, площадь или здание",
+              "question": "ШАГ 2: В связном предложении или на вывеске / в строке адреса?",
+              "branches": [
+                {
+                  "cond": "В предложении — по роду опорного слова (calle / teatro)",
+                  "verdict": "С АРТИКЛЕМ (la / el / las / los)",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Vivo en la calle Mayor.",
+                      "Живу на улице Майор (calle — ж. р.)."
+                    ],
+                    [
+                      "la plaza Mayor · la avenida de América",
+                      "площадь Майор · проспект Америки"
+                    ],
+                    [
+                      "el teatro Real · el museo Botero",
+                      "театр Реаль · музей Ботеро"
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Адресная строка или табличка",
+                  "verdict": "БЕЗ АРТИКЛЯ (Ø)",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "Calle Mayor, 5",
+                      "улица Майор, дом 5"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "3. Города, страны, континенты",
+              "step": "Название города, страны или континента",
+              "question": "ШАГ 2: Входит ли артикль в само имя?",
+              "branches": [
+                {
+                  "cond": "Большинство городов, стран и континентов",
+                  "verdict": "БЕЗ АРТИКЛЯ (Ø)",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Vivo en Madrid.",
+                      "Живу в Мадриде."
+                    ],
+                    [
+                      "Trabajo en Francia.",
+                      "Работаю во Франции."
+                    ],
+                    [
+                      "Cuba · Europa",
+                      "Куба · Европа"
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Артикль — часть имени (с ПРОПИСНОЙ буквы!)",
+                  "verdict": "ПИШЕМ ВСЕГДА",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "en La Habana · en La Paz",
+                      "в Гаване · в Ла-Пасе"
+                    ],
+                    [
+                      "en El Salvador · en El Cairo",
+                      "в Сальвадоре · в Каире"
+                    ],
+                    [
+                      "en Los Ángeles",
+                      "в Лос-Анджелесе"
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Страны с двумя вариантами (артикль строчный)",
+                  "verdict": "ВОЗМОЖНЫ ОБА",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "Perú / el Perú",
+                      "Перу (оба варианта)"
+                    ],
+                    [
+                      "Argentina / la Argentina",
+                      "Аргентина (оба варианта)"
+                    ],
+                    [
+                      "India / la India",
+                      "Индия (чаще la India)"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "4. Реки, горы, озёра, регионы",
+              "step": "Природный объект (река, озеро, горный хребет)",
+              "question": "ШАГ 2: Какой артикль ставим?",
+              "branches": [
+                {
+                  "cond": "По названному или подразумеваемому слову (el río, los montes)",
+                  "verdict": "ОБЫЧНЫЙ СТРОЧНЫЙ АРТИКЛЬ",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "el lago Titicaca",
+                      "озеро Титикака"
+                    ],
+                    [
+                      "el Amazonas",
+                      "Амазонка (el río)"
+                    ],
+                    [
+                      "los Pirineos",
+                      "Пиренеи (los montes)"
+                    ],
+                    [
+                      "la Mancha",
+                      "регион Ла-Манча (строчный артикль)"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "duel",
+          "title": "Слияние с a и de: обычный el vs заглавный El в имени",
+          "span": 2,
+          "sides": [
+            {
+              "heading": "Обычный строчный el → СЛИВАЕМ",
+              "badge": "al / del",
+              "tone": "mint",
+              "examples": [
+                [
+                  "Voy al museo.",
+                  "Иду в музей."
+                ],
+                [
+                  "Vengo del museo.",
+                  "Возвращаюсь из музея."
+                ],
+                [
+                  "Voy al teatro.",
+                  "Иду в театр."
+                ]
+              ]
+            },
+            {
+              "heading": "Заглавный El в имени → ДВА СЛОВА",
+              "badge": "a El / de El",
+              "tone": "rose",
+              "examples": [
+                [
+                  "Viajo a El Salvador.",
+                  "Еду в Сальвадор (имя не ломаем!)."
+                ],
+                [
+                  "Vengo de El Cairo.",
+                  "Возвращаюсь из Каира."
+                ],
+                [
+                  "Volvemos de La Habana.",
+                  "Возвращаемся из Гаваны."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "traps",
+          "title": "Главные ловушки имён и адресов",
+          "span": 1,
+          "items": [
+            {
+              "wrong": "Buenos días, el doctor Rojo.",
+              "right": "Buenos días, doctor Rojo.",
+              "why": "При прямом обращении артикль перед званием не ставится, а обращение отделяется запятой."
+            },
+            {
+              "wrong": "Viajo al Salvador. / Vengo del Cairo.",
+              "right": "Viajo a El Salvador. · Vengo de El Cairo.",
+              "why": "Когда El — часть собственного имени (с прописной), предлоги a и de с ним не сливаются."
+            },
+            {
+              "wrong": "el calle Mayor / en la Madrid",
+              "right": "la calle Mayor · en Madrid",
+              "why": "Calle — слово женского рода, а обычные города вроде Madrid употребляются без артикля."
+            }
+          ]
+        }
+      ],
+      "takeaway": "Проверяй статус имени: обращение и личное имя — без артикля; улица в фразе — по опорному слову; заглавный El в названии никогда не сливается с a и de."
+    }
   },
   "revision": 2
 }

@@ -1087,6 +1087,180 @@
           "за какой период"
         ]
       ]
+    },
+    "cheatSheet": {
+      "archetype": "Шкала частоты + Переброс nunca",
+      "lead": "Выбери место на шкале частоты или назови точное расписание, а с nunca проверь, стоит ли оно до или после глагола.",
+      "pills": [
+        [
+          "nunca → a veces → siempre",
+          "шкала частоты"
+        ],
+        [
+          "nunca voy ↔ no voy nunca",
+          "позиция отрицания"
+        ],
+        [
+          "dos veces a la semana",
+          "частота по расписанию"
+        ]
+      ],
+      "blocks": [
+        {
+          "kind": "scale",
+          "title": "Шкала частоты от нуля до «всегда»",
+          "subtitle": "Выбери уровень частоты и посмотри пример или расписание:",
+          "span": 3,
+          "nouns": [
+            "пример в речи",
+            "расписание / синоним"
+          ],
+          "levels": [
+            {
+              "word": "nunca / casi nunca",
+              "label": "Никогда / почти никогда",
+              "pct": 5,
+              "tone": "rose",
+              "rule": "Отрицательная частота: перед глаголом без no, после — с no",
+              "note": "Может быть самостоятельным кратким ответом: —¿Vas a ese bar? —Nunca.",
+              "forms": [
+                [
+                  "Nunca desayuno en el coche.",
+                  "Я никогда не завтракаю в машине."
+                ],
+                [
+                  "No hablo casi nunca por teléfono.",
+                  "Я почти никогда не говорю по телефону."
+                ]
+              ]
+            },
+            {
+              "word": "a veces",
+              "label": "Иногда",
+              "pct": 30,
+              "tone": "blue",
+              "rule": "Отдельные случаи: a veces ≈ de vez en cuando",
+              "note": "Свободно ставится в начале фразы или после глагола.",
+              "forms": [
+                [
+                  "Nos llama de vez en cuando.",
+                  "Он звонит нам время от времени."
+                ],
+                [
+                  "Una vez al mes visitamos a mis tíos.",
+                  "Раз в месяц мы навещаем дядю и тётю."
+                ]
+              ]
+            },
+            {
+              "word": "a menudo",
+              "label": "Часто",
+              "pct": 60,
+              "tone": "peach",
+              "rule": "Регулярно и нередко: a menudo ≈ frecuentemente",
+              "note": "В вопросе о частоте также используют mucho: ¿Viajas mucho?",
+              "forms": [
+                [
+                  "Salimos a menudo los fines de semana.",
+                  "Мы часто выходим по выходным."
+                ],
+                [
+                  "—¿Practicas mucho? —Dos veces al día.",
+                  "— Часто тренируешься? — Два раза в день."
+                ]
+              ]
+            },
+            {
+              "word": "normalmente",
+              "label": "Обычно",
+              "pct": 80,
+              "tone": "mint",
+              "rule": "Привычный фон: normalmente часто открывает фразу",
+              "note": "Точное расписание задают los lunes, cada dos días, un día a la semana.",
+              "forms": [
+                [
+                  "Normalmente, paseo antes de cenar.",
+                  "Обычно я гуляю перед ужином."
+                ],
+                [
+                  "Los lunes tengo clase de baile.",
+                  "По понедельникам у меня урок танцев."
+                ]
+              ]
+            },
+            {
+              "word": "siempre / casi siempre",
+              "label": "Всегда / почти всегда",
+              "pct": 100,
+              "tone": "violet",
+              "rule": "Почти без исключений",
+              "note": "Для каждого периода согласуй todos / todas с родом существительного.",
+              "forms": [
+                [
+                  "Siempre trae agua.",
+                  "Она всегда приносит воду."
+                ],
+                [
+                  "Todas las tardes paseo con el perro.",
+                  "Каждый день после обеда я гуляю с собакой."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "shift",
+          "title": "Переброс nunca и casi nunca относительно глагола",
+          "subtitle": "Сравни две равноправные позиции отрицательной частоты:",
+          "span": 2,
+          "positions": [
+            "Перед глаголом (без no)",
+            "После глагола (с no перед глаголом)"
+          ],
+          "shiftPairs": [
+            {
+              "variants": [
+                "Nunca desayuno en el coche.",
+                "No desayuno nunca en el coche."
+              ],
+              "ru": "Я никогда не завтракаю в машине"
+            },
+            {
+              "variants": [
+                "Casi nunca hablo por teléfono.",
+                "No hablo casi nunca por teléfono."
+              ],
+              "ru": "Я почти никогда не разговариваю по телефону"
+            },
+            {
+              "variants": [
+                "Nunca voy a ese bar.",
+                "No voy nunca a ese bar."
+              ],
+              "ru": "Я никогда не хожу в тот бар"
+            }
+          ],
+          "note": "Когда nunca или casi nunca уже стоят перед глаголом, частица no не добавляется (нельзя: Nunca no voy)."
+        },
+        {
+          "kind": "traps",
+          "title": "Главные ловушки частоты",
+          "span": 1,
+          "items": [
+            {
+              "wrong": "dos veces al semana",
+              "right": "al día / al mes / al año · a la semana",
+              "why": "Semana — женского рода, поэтому с ней всегда a la semana, а с мужским родом (día, mes, año) — слитное al."
+            },
+            {
+              "wrong": "todos las noches / todas los días",
+              "right": "todos los días · todas las noches / tardes",
+              "why": "Форма todos / todas согласуется по роду с названием периода: los días / meses / años, но las noches / semanas / tardes."
+            }
+          ]
+        }
+      ],
+      "takeaway": "Перед глаголом nunca само выражает отрицание (nunca voy), после глагола требует no (no voy nunca); в расписании проверяй род периода (al día, но a la semana)."
     }
   }
 }

@@ -1031,6 +1031,208 @@
           ]
         ]
       }
-    ]
+    ],
+    "cheatSheet": {
+      "archetype": "Дерево выбора (qué vs cuál) + Краткий вопрос без повтора",
+      "lead": "Qué просит объяснить понятие или стоит прямо перед существительным, а cuál / cuáles выбирают конкретный вариант или название (и легко обходятся без повтора существительного).",
+      "pills": [
+        [
+          "¿Qué es…?",
+          "объяснение понятия (что такое?)"
+        ],
+        [
+          "¿Cuál es…?",
+          "имя, название, конкретный выбор"
+        ],
+        [
+          "¿Cuál / Cuáles de…?",
+          "выбор 1 или нескольких из группы"
+        ]
+      ],
+      "blocks": [
+        {
+          "kind": "tree",
+          "title": "Алгоритм выбора: ¿Qué? или ¿Cuál?",
+          "subtitle": "ШАГ 1: Как устроен твой вопрос?",
+          "span": 3,
+          "nodes": [
+            {
+              "tab": "1. Вопрос с глаголом SER",
+              "step": "После вопросительного слова идёт es / son",
+              "question": "ШАГ 2: Хочешь узнать определение понятия или конкретное имя / выбор?",
+              "branches": [
+                {
+                  "cond": "Объяснить понятие («что это такое?»)",
+                  "verdict": "¿QUÉ ES…?",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "¿Qué es un OVNI?",
+                      "Что такое НЛО? — Неопознанный летающий объект."
+                    ],
+                    [
+                      "¿Qué es un poncho?",
+                      "Что такое пончо?"
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Узнать название, фамилию или выбор",
+                  "verdict": "¿CUÁL ES…? / ¿CUÁLES SON…?",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "¿Cuál es tu apellido?",
+                      "Какая у тебя фамилия?"
+                    ],
+                    [
+                      "¿Cuál es tu bebida preferida?",
+                      "Какой твой любимый напиток?"
+                    ],
+                    [
+                      "¿Cuáles son tus deportes preferidos?",
+                      "Какие твои любимые виды спорта?"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "2. Сразу перед существительным",
+              "step": "После вопросительного слова сразу идёт название",
+              "question": "ШАГ 2: Какая форма стандартна перед существительным?",
+              "branches": [
+                {
+                  "cond": "Название стоит сразу после вопроса (обычная форма в Испании)",
+                  "verdict": "¿QUÉ + сущ.? (не меняется по числу!)",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "¿Qué libro prefieres?",
+                      "Какую книгу ты предпочитаешь?"
+                    ],
+                    [
+                      "¿Qué libros prefieres?",
+                      "Какие книги ты предпочитаешь?"
+                    ],
+                    [
+                      "¿En qué ciudad vive Ana?",
+                      "В каком городе живёт Ана?"
+                    ],
+                    [
+                      "¿Qué médico te ha visto?",
+                      "Какой врач тебя осмотрел?"
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Вариант в Америке",
+                  "verdict": "¿CUÁL / CUÁLES + сущ.? (тоже нормативно)",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "¿Cuál ciudad? / ¿Cuáles libros?",
+                      "Нормативный вариант, особенно частый в Америке."
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "3. Выбор из группы (с de или без сущ.)",
+              "step": "Выбираем из названных вариантов или из известной группы",
+              "question": "ШАГ 2: Выбираем один вариант или несколько?",
+              "branches": [
+                {
+                  "cond": "Один предмет / один человек",
+                  "verdict": "¿CUÁL…? / ¿CUÁL DE…?",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "¿Cuál de estos libros quieres?",
+                      "Какую из этих книг ты хочешь?"
+                    ],
+                    [
+                      "¿Cuál de vosotros habla ruso?",
+                      "Кто (который) из вас говорит по-русски?"
+                    ],
+                    [
+                      "¿Por cuál de estas ciudades pasa el río?",
+                      "Через какой из этих городов проходит река?"
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Несколько предметов / людей",
+                  "verdict": "¿CUÁLES…? / ¿CUÁLES DE…?",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "¿Cuáles de tus amigos vienen?",
+                      "Кто (какие) из твоих друзей приходят?"
+                    ],
+                    [
+                      "¿Cuáles de estos libros prefieres?",
+                      "Какие из этих книг ты предпочитаешь?"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "ellipsis",
+          "title": "От полного вопроса к краткому выбору",
+          "subtitle": "Сравни: с названием сразу — qué, а с группой через de или без повторения — cuál / cuáles:",
+          "span": 2,
+          "pairs": [
+            [
+              "¿Qué libro prefieres?",
+              "¿Cuál de estos libros prefieres?",
+              "С названием сразу → qué; с группой через de → cuál."
+            ],
+            [
+              "¿Qué libros prefieres?",
+              "¿Cuáles prefieres?",
+              "Без повторения названия число показывает cuál / cuáles."
+            ],
+            [
+              "¿En qué ciudad vive Ana?",
+              "¿En cuál de estas ciudades vive Ana?",
+              "Предлог en один раз в начале; с группой — en cuál de…"
+            ],
+            [
+              "¿Qué quieres estudiar? (открытый)",
+              "¿Cuál prefieres, té o café? (из двух)",
+              "Когда варианты названы, подходят и ¿Qué…?, и ¿Cuál…?"
+            ]
+          ]
+        },
+        {
+          "kind": "traps",
+          "title": "Главные ловушки темы",
+          "span": 1,
+          "items": [
+            {
+              "wrong": "¿Qué es tu apellido? / ¿Qué es tu bebida preferida?",
+              "right": "¿Cuál es tu apellido? · ¿Cuál es tu bebida preferida?",
+              "why": "¿Qué es…? просит объяснить понятие («что такое фамилия вообще?»). Для имени и выбора с ser нужен ¿Cuál es…?"
+            },
+            {
+              "wrong": "¿Cuál son tus deportes preferidos?",
+              "right": "¿Cuáles son tus deportes preferidos?",
+              "why": "Число cuál / cuáles зависит от того, об одном или о нескольких вариантах спрашиваем (deportes → cuáles)."
+            },
+            {
+              "wrong": "¿En cuál de en estas ciudades…?",
+              "right": "¿En cuál de estas ciudades…?",
+              "why": "Предлог en ставится один раз в самом начале вопроса и больше не повторяется."
+            }
+          ]
+        }
+      ],
+      "takeaway": "Запоминай три ключа: объяснение понятия с ser → ¿Qué es…?; имя или выбор с ser → ¿Cuál es…?; сразу перед названием → ¿Qué + сущ.?, а выбор из группы → ¿Cuál / Cuáles de…?"
+    }
   }
 }

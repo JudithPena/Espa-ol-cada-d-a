@@ -1071,6 +1071,198 @@
           ]
         ]
       }
-    ]
+    ],
+    "cheatSheet": {
+      "archetype": "Шкала дистанции в пространстве и времени + esto / eso / aquello",
+      "lead": "Три ступени расстояния и времени (este → ese → aquel) согласуются с существительным; для неназванного предмета или идеи берём esto, eso, aquello.",
+      "pills": [
+        [
+          "este · esta · estos · estas",
+          "у меня · сейчас"
+        ],
+        [
+          "ese · esa · esos · esas",
+          "у тебя · тот момент"
+        ],
+        [
+          "aquel · aquella · aquellos · aquellas",
+          "далеко · давнее прошлое"
+        ],
+        [
+          "esto · eso · aquello",
+          "не названо / ситуация"
+        ]
+      ],
+      "blocks": [
+        {
+          "kind": "scale",
+          "title": "Интерактивная шкала дистанции: выбери зону и слово",
+          "subtitle": "Нажми на дистанцию и переключи существительное:",
+          "span": 3,
+          "nouns": [
+            "libro (м. р., ед. ч.)",
+            "llave (ж. р., ед. ч.)",
+            "libros (м. р., мн. ч.)",
+            "gafas (ж. р., мн. ч.)"
+          ],
+          "levels": [
+            {
+              "word": "este",
+              "label": "Рядом со мной · сейчас",
+              "pct": 20,
+              "tone": "mint",
+              "rule": "este / esta / estos / estas · во времени: este mes, esta semana, esta tarde, esta noche",
+              "note": "Перед ударной «а» ставим обычную женскую форму: esta agua.",
+              "forms": [
+                [
+                  "Este libro es interesante.",
+                  "Эта книга (у меня) интересная."
+                ],
+                [
+                  "Esta llave es mía.",
+                  "Этот ключ (у меня) мой."
+                ],
+                [
+                  "Estos libros son nuevos.",
+                  "Эти книги (у меня) новые."
+                ],
+                [
+                  "Estas gafas son mías.",
+                  "Эти очки (у меня) мои."
+                ]
+              ]
+            },
+            {
+              "word": "ese",
+              "label": "У тебя · названный момент",
+              "pct": 60,
+              "tone": "peach",
+              "rule": "ese / esa / esos / esas · во времени: ese mismo año (уже упомянутый момент)",
+              "note": "Предмет рядом с собеседником или просто на некотором расстоянии.",
+              "forms": [
+                [
+                  "¿Me prestas ese libro?",
+                  "Одолжишь мне ту книгу (у тебя)?"
+                ],
+                [
+                  "Esa llave está en tu mesa.",
+                  "Тот ключ (у тебя) на столе."
+                ],
+                [
+                  "Esos libros son tuyos.",
+                  "Те книги (у тебя) твои."
+                ],
+                [
+                  "Esas gafas son nuevas.",
+                  "Те очки (у тебя) новые."
+                ]
+              ]
+            },
+            {
+              "word": "aquel",
+              "label": "Далеко от обоих · давнее прошлое",
+              "pct": 100,
+              "tone": "violet",
+              "rule": "aquel / aquella / aquellos / aquellas · во времени: en aquella época (давнее прошлое)",
+              "note": "Точные метры не важны — выбор зависит от того, как говорящий видит дистанцию.",
+              "forms": [
+                [
+                  "Aquel libro parece antiguo.",
+                  "Вон та книга кажется старинной."
+                ],
+                [
+                  "Aquella llave está allí.",
+                  "Вон тот ключ там."
+                ],
+                [
+                  "Aquellos libros están arriba.",
+                  "Вон те книги наверху."
+                ],
+                [
+                  "Aquellas gafas son caras.",
+                  "Вон те очки дорогие."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "duel",
+          "title": "Названный предмет (este / ese / aquel) vs неизвестное и идея (esto / eso / aquello)",
+          "span": 2,
+          "sides": [
+            {
+              "heading": "Предмет назван или понятен (можно без слова)",
+              "badge": "меняются по роду и числу",
+              "tone": "mint",
+              "examples": [
+                [
+                  "Este es mi bolso.",
+                  "Это моя сумка (bolso — м. р.)."
+                ],
+                [
+                  "Aquella es la casa de Ramón.",
+                  "Вон тот дом Рамона (casa — ж. р.)."
+                ],
+                [
+                  "Estas son mis llaves.",
+                  "Это мои ключи (llaves — ж. р., мн. ч.)."
+                ],
+                [
+                  "Esta es Julia.",
+                  "Это Хулия (представляем человека)."
+                ]
+              ]
+            },
+            {
+              "heading": "Вещь не названа или целая ситуация",
+              "badge": "неизменяемые esto / eso / aquello",
+              "tone": "blue",
+              "examples": [
+                [
+                  "¿Qué es esto?",
+                  "Что это (у меня)?"
+                ],
+                [
+                  "¿Qué es eso?",
+                  "Что это (у тебя)?"
+                ],
+                [
+                  "¿Qué es aquello?",
+                  "Что это вон там?"
+                ],
+                [
+                  "Eso no me gusta.",
+                  "Мне это (целая идея) не нравится."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "traps",
+          "title": "Главные ловушки указательных слов",
+          "span": 1,
+          "items": [
+            {
+              "wrong": "esto libro / eso caja",
+              "right": "este libro · esa caja",
+              "why": "Esto, eso, aquello никогда не ставятся перед существительным — они нужны, только когда предмет ещё не назван."
+            },
+            {
+              "wrong": "este agua",
+              "right": "esta agua",
+              "why": "Особая форма перед ударной «а» есть только у артикля (el agua), а у указательных слов — обычное esta."
+            },
+            {
+              "wrong": "éste / ése / aquél / ésto",
+              "right": "este · ese · aquel · esto",
+              "why": "Все указательные формы (и перед существительным, и в одиночку) пишутся без знака ударения."
+            }
+          ]
+        }
+      ],
+      "takeaway": "Сначала выбери зону (este — у меня / сейчас, ese — у тебя, aquel — далеко), затем проверь, названо ли слово: если да — согласуй род и число, если нет — бери esto / eso / aquello."
+    }
   }
 }

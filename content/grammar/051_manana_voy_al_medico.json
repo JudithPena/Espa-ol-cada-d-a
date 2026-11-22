@@ -2156,6 +2156,259 @@
         "Попросить об услуге",
         "¿Me prestas cincuenta euros?"
       ]
-    ]
+    ],
+    "cheatSheet": {
+      "archetype": "Дерево ситуаций Presente (будущее, инструкции и диалог)",
+      "lead": "Настоящее время в испанском называет не только привычки: оно передаёт готовые планы, расписания, пошаговые инструкции, а в вопросах помогает предлагать, советовать и просить.",
+      "pills": [
+        [
+          "Mañana voy al médico",
+          "готовый план и расписание"
+        ],
+        [
+          "Primero…, luego…",
+          "инструкция по шагам"
+        ],
+        [
+          "¿Llamamos? · ¿Invito? · ¿Me pasas?",
+          "предложение, совет, просьба"
+        ]
+      ],
+      "blocks": [
+        {
+          "kind": "tree",
+          "title": "Алгоритм: как Presente работает в 5 ситуациях",
+          "subtitle": "Выбери коммуникативную задачу, чтобы увидеть форму лица и готовые фразы:",
+          "span": 3,
+          "nodes": [
+            {
+              "tab": "1. План и расписание",
+              "step": "Когда уже договорено или назначено",
+              "question": "Это личный план или расписание?",
+              "branches": [
+                {
+                  "cond": "Личный план с указанием времени",
+                  "verdict": "Presente + mañana / el domingo / la semana que viene",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Mañana voy al médico.",
+                      "Завтра я иду к врачу."
+                    ],
+                    [
+                      "Luis regresa la semana que viene.",
+                      "Луис возвращается на следующей неделе."
+                    ],
+                    [
+                      "Nos vemos el domingo.",
+                      "Увидимся в воскресенье."
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Расписание и программа",
+                  "verdict": "empezar, terminar, acabar, salir, llegar, abrir, cerrar",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "La película empieza a las diez.",
+                      "Фильм начинается в десять."
+                    ],
+                    [
+                      "El avión sale a las cuatro y treinta y cinco.",
+                      "Самолёт вылетает в 4:35."
+                    ],
+                    [
+                      "El curso termina en diciembre.",
+                      "Курс заканчивается в декабре."
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "2. Инструкции",
+              "step": "Объясняем рецепт или дорогу по шагам",
+              "question": "К кому обращаешься — на «ты» или на «Вы»?",
+              "branches": [
+                {
+                  "cond": "Знакомому (tú)",
+                  "verdict": "primero + форма tú, luego + форма tú",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Primero pelas los tomates y luego los partes.",
+                      "Сначала очищаешь помидоры, а потом режешь их."
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Незнакомому (usted)",
+                  "verdict": "форма usted + primero / luego",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "Baja usted por esta calle y luego tuerce a la izquierda.",
+                      "Спуститесь по этой улице, а потом поверните налево."
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "3. Предложить и посоветоваться",
+              "step": "Вопрос в Presente",
+              "question": "Кто будет выполнять действие?",
+              "branches": [
+                {
+                  "cond": "Сделать вместе (мы)",
+                  "verdict": "Вопрос в форме nosotros",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "¿Llamamos a Nuria? — Sí, ¡venga!",
+                      "Позвоним Нурии? — Да, давай!"
+                    ],
+                    [
+                      "¿Vamos a la sierra el domingo?",
+                      "Поедем в воскресенье в горы?"
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Дать совет собеседнику (ты)",
+                  "verdict": "¿Por qué no + форма tú…?",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "¿Por qué no le pides el coche a Jesús?",
+                      "Почему бы тебе не попросить машину у Хесуса?"
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Спросить совета о себе (я)",
+                  "verdict": "Вопрос в форме yo",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "¿Invito a Julio? — Si tú quieres.",
+                      "Пригласить Хулио? — Если хочешь."
+                    ],
+                    [
+                      "¿Qué hago? ¿Lo compro?",
+                      "Что мне делать? Купить?"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "4. Помощь и просьба",
+              "step": "Вежливый вопрос в диалоге",
+              "question": "Ты предлагаешь помощь или просишь об услуге?",
+              "branches": [
+                {
+                  "cond": "Предложить помощь (сделаю я)",
+                  "verdict": "¿Te / Le + форма yo…?",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "¿Te llevo algún libro?",
+                      "Тебе отнести какую-нибудь книгу?"
+                    ],
+                    [
+                      "¿Le abro la puerta?",
+                      "Вам открыть дверь?"
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Попросить об услуге (сделай ты / Вы)",
+                  "verdict": "¿Me + форма tú / usted…?",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "¿Me prestas cincuenta euros?",
+                      "Одолжишь мне пятьдесят евро?"
+                    ],
+                    [
+                      "¿Me pasas el agua, por favor?",
+                      "Передашь мне воду, пожалуйста?"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "duel",
+          "title": "Дуэль смыслов: el domingo vs los domingos и помощь vs просьба",
+          "span": 2,
+          "sides": [
+            {
+              "heading": "План на один день vs привычка",
+              "badge": "el vs los",
+              "tone": "mint",
+              "chips": [
+                "el domingo (ближайшее)",
+                "los domingos (каждое)",
+                "mañana",
+                "esta noche"
+              ],
+              "examples": [
+                [
+                  "El domingo como con mis padres.",
+                  "В это воскресенье я обедаю у родителей (готовый план)."
+                ],
+                [
+                  "¿Qué haces esta noche?",
+                  "Что ты делаешь сегодня вечером? (план на вечер)."
+                ]
+              ]
+            },
+            {
+              "heading": "Кто действует в вежливых вопросах",
+              "badge": "yo / tú / usted / nosotros",
+              "tone": "violet",
+              "chips": [
+                "¿Te / Le + yo? (помощь)",
+                "¿Me + tú / usted? (просьба)",
+                "¿+ nosotros? (вместе)"
+              ],
+              "examples": [
+                [
+                  "¿Le abro la puerta?",
+                  "Вам открыть дверь? (помогаю я → форма yo)."
+                ],
+                [
+                  "¿Me pasas el agua, por favor?",
+                  "Передашь мне воду, пожалуйста? (прошу тебя → форма tú)."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "traps",
+          "title": "Ловушки Presente в планах и диалоге",
+          "span": 1,
+          "items": [
+            {
+              "wrong": "Los domingos voy al médico (если речь об одном ближайшем воскресенье)",
+              "right": "El domingo como con mis padres.",
+              "why": "Единственное число с el называет ближайшее воскресенье (план), а los domingos означает «по воскресеньям» (регулярная привычка)."
+            },
+            {
+              "wrong": "¿Te abro la puerta? (незнакомому на «Вы»)",
+              "right": "¿Le abro la puerta? (на «Вы») · ¿Te llevo algún libro? (на «ты»)",
+              "why": "Получателя помощи показывает местоимение: te — на «ты», le — на «Вы», а глагол стоит в форме yo."
+            }
+          ]
+        }
+      ],
+      "takeaway": "Presente закрывает 5 живых ситуаций: готовый план (el domingo), расписание (empieza / sale), пошаговую инструкцию (primero…, luego…), совет/предложение (¿Llamamos? / ¿Invito?) и помощь или просьбу (¿Le abro? / ¿Me pasas?)."
+    }
   }
 }

@@ -1236,7 +1236,186 @@
           ]
         ]
       }
-    ]
+    ],
+    "cheatSheet": {
+      "archetype": "Конструктор форм прилагательных + Позиция buen / mal",
+      "lead": "Прилагательное согласуется с испанским существительным по роду и числу; перед м. р. ед. ч. bueno и malo усекаются до buen и mal.",
+      "pills": [
+        [
+          "-o → 4 формы",
+          "rojo / roja / rojos / rojas"
+        ],
+        [
+          "-e / согл. → 2 формы",
+          "alegre / alegres · feliz / felices"
+        ],
+        [
+          "buen / mal",
+          "только перед м. р. ед. ч.!"
+        ]
+      ],
+      "blocks": [
+        {
+          "kind": "transform",
+          "title": "4 модели согласования прилагательных",
+          "span": 3,
+          "models": [
+            {
+              "badge": "На -o → 4 формы",
+              "heading": "Меняются и по роду, и по числу (-o / -a / -os / -as)",
+              "rule": "Ориентируемся на род испанского слова, а не перевода (un coche rojo, una mesa roja).",
+              "pairs": [
+                [
+                  "un coche rojo",
+                  "dos coches rojos",
+                  "красная машина → две красные машины"
+                ],
+                [
+                  "una casa blanca",
+                  "dos casas blancas",
+                  "белый дом → два белых дома"
+                ],
+                [
+                  "el libro nuevo",
+                  "las mesas nuevas",
+                  "новая книга → новые столы"
+                ]
+              ]
+            },
+            {
+              "badge": "На -e → 2 формы",
+              "heading": "Одна форма для обоих родов, меняется только число (+s)",
+              "rule": "Для смешанной группы с такими словами форма та же: Ana y Pablo son inteligentes.",
+              "pairs": [
+                [
+                  "un chico alegre",
+                  "una chica alegre",
+                  "весёлый парень / весёлая девушка (род не меняется)"
+                ],
+                [
+                  "una chica alegre",
+                  "unas chicas alegres",
+                  "весёлая девушка → весёлые девушки"
+                ],
+                [
+                  "un amigo inteligente",
+                  "Ana y Pablo son inteligentes",
+                  "умный друг → Ана и Пабло умные"
+                ]
+              ]
+            },
+            {
+              "badge": "На согласную (общий род)",
+              "heading": "Общая форма рода, но во мн. ч. +es (и проверка ударения!)",
+              "rule": "У feliz буква z меняется на c; у jóvenes тильда появляется, а у marrones пропадает.",
+              "pairs": [
+                [
+                  "un chico joven",
+                  "dos chicos jóvenes",
+                  "молодой парень → два молодых парня"
+                ],
+                [
+                  "una falda marrón",
+                  "dos faldas marrones",
+                  "коричневая юбка → две коричневые юбки"
+                ],
+                [
+                  "un día feliz",
+                  "unos días felices",
+                  "счастливый день → счастливые дни"
+                ]
+              ]
+            },
+            {
+              "badge": "Согласная с ж. р. на -a",
+              "heading": "Прилагательные на -dor, -án добавляют -a в женском роде",
+              "rule": "У этих слов есть все 4 формы; для смешанной группы берём мужской род мн. ч.",
+              "pairs": [
+                [
+                  "trabajador",
+                  "trabajadora · trabajadoras",
+                  "трудолюбивый → трудолюбивая · трудолюбивые женщины"
+                ],
+                [
+                  "charlatán",
+                  "charlatana",
+                  "болтливый → болтливая (тильда исчезает!)"
+                ],
+                [
+                  "encantador",
+                  "una persona encantadora",
+                  "очаровательный → очаровательный человек"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "shift",
+          "title": "Переключатель позиции: bueno / malo vs buen / mal",
+          "subtitle": "Сравни форму после существительного и перед ним:",
+          "span": 2,
+          "positions": [
+            "После существительного (полная)",
+            "Перед существительным (м. р. ед. ч. → buen / mal)"
+          ],
+          "shiftPairs": [
+            {
+              "variants": [
+                "un profesor bueno",
+                "un buen profesor"
+              ],
+              "ru": "хороший преподаватель (м. р., ед. ч.)"
+            },
+            {
+              "variants": [
+                "un ejemplo malo",
+                "un mal ejemplo"
+              ],
+              "ru": "плохой пример (м. р., ед. ч.)"
+            },
+            {
+              "variants": [
+                "una profesora buena",
+                "una buena profesora"
+              ],
+              "ru": "хорошая преподавательница (ж. р. — без сокращения!)"
+            },
+            {
+              "variants": [
+                "una idea mala",
+                "una mala idea"
+              ],
+              "ru": "плохая идея (ж. р. — без сокращения!)"
+            }
+          ],
+          "note": "Нельзя сказать un bueno profesor или un malo ejemplo — перед существительным м. р. ед. ч. всегда buen и mal. После ser — только полная форма: El profesor es bueno."
+        },
+        {
+          "kind": "traps",
+          "title": "Главные ловушки прилагательных",
+          "span": 1,
+          "items": [
+            {
+              "wrong": "Don Santiago es una persona encantador.",
+              "right": "Don Santiago es una persona encantadora.",
+              "why": "Прилагательное согласуется с родом слова persona (ж. р.), а не с полом человека."
+            },
+            {
+              "wrong": "una chica alegra / El profesor es buen.",
+              "right": "una chica alegre · El profesor es bueno.",
+              "why": "Слова на -e не получают -a, а после глагола ser и после существительного всегда стоит полная форма bueno."
+            },
+            {
+              "wrong": "dos chicos jovenes / dos faldas marrónes",
+              "right": "dos chicos jóvenes · dos faldas marrones",
+              "why": "При переходе во множественное число заново проверяй знак ударения."
+            }
+          ]
+        }
+      ],
+      "takeaway": "Согласуй прилагательное с родом испанского существительного (даже persona → ж. р.), проверяй число и ударение, и усекай bueno / malo только перед м. р. ед. ч."
+    }
   },
   "revision": 2
 }

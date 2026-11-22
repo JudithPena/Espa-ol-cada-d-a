@@ -5,12 +5,14 @@ import pytest
 from espanol.grammar import load_grammar, GRAMMAR
 
 def test_summary_maps_keep_fallback_and_resolve_existing_illustrations():
-    for u in load_grammar():
+    units = load_grammar()
+    assert len(units) == 126
+    for u in units:
         m=u['summary'].get('topicMap')
         cs=u['summary'].get('cheatSheet')
-        if cs is not None:
-            assert cs['archetype'] and cs['lead'] and cs['pills'] and cs['blocks']
-            assert u['learningOrder'][-1]=='summary'
+        assert cs is not None, f"unit {u['number']} missing summary.cheatSheet"
+        assert cs['archetype'] and cs['lead'] and cs['pills'] and cs['blocks']
+        assert u['learningOrder'][-1]=='summary'
         if u['number'] not in (22, 48) and u['number'] < 60:
             assert m is None
             continue

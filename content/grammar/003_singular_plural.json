@@ -965,7 +965,240 @@
           ]
         ]
       }
-    ]
+    ],
+    "cheatSheet": {
+      "archetype": "Конструктор множественного числа + Проверка ударения",
+      "lead": "Окончание зависит от последней буквы и ударения; артикль всегда меняется вместе со словом (el → los, la → las).",
+      "pills": [
+        [
+          "гласная → +s",
+          "el libro → los libros"
+        ],
+        [
+          "согласная → +es",
+          "el hotel → los hoteles"
+        ],
+        [
+          "-z → -ces",
+          "el pez → los peces"
+        ],
+        [
+          "-s без удар. конца",
+          "el lunes → los lunes"
+        ]
+      ],
+      "blocks": [
+        {
+          "kind": "transform",
+          "title": "5 моделей образования множественного числа",
+          "span": 3,
+          "models": [
+            {
+              "badge": "Гласная → +s",
+              "heading": "Безударная гласная или ударные -á, -é, -ó",
+              "rule": "Просто добавляем -s, знак ударения над -á, -é, -ó сохраняется.",
+              "pairs": [
+                [
+                  "el libro",
+                  "los libros",
+                  "книга → книги"
+                ],
+                [
+                  "la casa",
+                  "las casas",
+                  "дом → дома"
+                ],
+                [
+                  "el café",
+                  "los cafés",
+                  "кофе → порции кофе"
+                ],
+                [
+                  "el sofá",
+                  "los sofás",
+                  "диван → диваны"
+                ]
+              ]
+            },
+            {
+              "badge": "Согласная → +es",
+              "heading": "После -l, -r, -n, -d, -j (и -y в rey, ley)",
+              "rule": "Добавляем -es. Но многие заимствования берут просто -s (cómic → cómics).",
+              "pairs": [
+                [
+                  "el hotel",
+                  "los hoteles",
+                  "отель → отели"
+                ],
+                [
+                  "la mujer",
+                  "las mujeres",
+                  "женщина → женщины"
+                ],
+                [
+                  "el reloj",
+                  "los relojes",
+                  "часы (одни) → часы (несколько)"
+                ],
+                [
+                  "el rey",
+                  "los reyes",
+                  "король → короли"
+                ]
+              ]
+            },
+            {
+              "badge": "-z → -ces",
+              "heading": "Замена буквы z на c перед e",
+              "rule": "В испанском не пишут -zes: z меняется на c, а затем добавляется -es.",
+              "pairs": [
+                [
+                  "el pez",
+                  "los peces",
+                  "рыба → рыбы"
+                ],
+                [
+                  "la actriz",
+                  "las actrices",
+                  "актриса → актрисы"
+                ],
+                [
+                  "el lápiz",
+                  "los lápices",
+                  "карандаш → карандаши"
+                ]
+              ]
+            },
+            {
+              "badge": "Слова на -s",
+              "heading": "Смотрим на ударение в слове на -s",
+              "rule": "Ударение не на последнем слоге → слово не меняется (меняется только артикль); один слог или ударный конец → +es.",
+              "pairs": [
+                [
+                  "el lunes",
+                  "los lunes",
+                  "понедельник → понедельники (без изменений)"
+                ],
+                [
+                  "el paraguas",
+                  "los paraguas",
+                  "зонт → зонты (число видно по артиклю)"
+                ],
+                [
+                  "el mes",
+                  "los meses",
+                  "месяц → месяцы (односложное → +es)"
+                ],
+                [
+                  "el autobús",
+                  "los autobuses",
+                  "автобус → автобусы (ударный конец → +es)"
+                ]
+              ]
+            },
+            {
+              "badge": "Ударные -í / -ú",
+              "heading": "Две допустимые формы или привычное +s",
+              "rule": "После ударных -í / -ú часто возможны -es и -s, но частые слова menú и champú обычно берут +s.",
+              "pairs": [
+                [
+                  "el rubí",
+                  "los rubíes / los rubís",
+                  "рубин → рубины (оба варианта верны)"
+                ],
+                [
+                  "el bambú",
+                  "los bambúes / los bambús",
+                  "бамбук → растения бамбука"
+                ],
+                [
+                  "el menú",
+                  "los menús",
+                  "меню → меню"
+                ],
+                [
+                  "el champú",
+                  "los champús",
+                  "шампунь → шампуни"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "duel",
+          "title": "Две особые ситуации множественного числа",
+          "span": 2,
+          "sides": [
+            {
+              "heading": "Один предмет — во множественном числе",
+              "badge": "парные вещи",
+              "tone": "violet",
+              "chips": [
+                "unas gafas",
+                "unas tijeras",
+                "unos pantalones",
+                "unos vaqueros"
+              ],
+              "examples": [
+                [
+                  "unas gafas · dos pares de gafas",
+                  "одни очки · две пары очков"
+                ],
+                [
+                  "unos pantalones · dos pares de pantalones",
+                  "одни брюки · две пары брюк"
+                ]
+              ]
+            },
+            {
+              "heading": "Смешанная группа — мужской род мн. ч.",
+              "badge": "мужчины + женщины",
+              "tone": "mint",
+              "chips": [
+                "los padres",
+                "tres hijos",
+                "dos amigos",
+                "los alumnos"
+              ],
+              "examples": [
+                [
+                  "el padre + la madre → los padres",
+                  "отец и мать → родители"
+                ],
+                [
+                  "un amigo + una amiga → dos amigos",
+                  "друг и подруга → двое друзей (las alumnas — только девочки)"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "traps",
+          "title": "Ловушки ударения и написания",
+          "span": 1,
+          "items": [
+            {
+              "wrong": "los leónes / las habitaciónes / los jovenes",
+              "right": "los leones · las habitaciones · los jóvenes",
+              "why": "После добавления -es проверяем знак ударения заново: у leones и habitaciones он пропадает, а у jóvenes появляется."
+            },
+            {
+              "wrong": "los pezes / los luneses",
+              "right": "los peces · los lunes",
+              "why": "Конечная -z меняется на -ces, а слова на -s с безударным концом во множественном числе не меняются."
+            },
+            {
+              "wrong": "el toro + la vaca → los toros",
+              "right": "el toro y la vaca",
+              "why": "В мужскую форму объединяются только парные формы одного названия; los toros значит только быков."
+            }
+          ]
+        }
+      ],
+      "takeaway": "Образуя множественное число, проверь три шага: смени артикль, выбери окончание (-s / -es / -ces / без изменений) и заново проверь знак ударения."
+    }
   },
   "exercises": [
     {

@@ -1507,6 +1507,170 @@
         }
       ],
       "takeaway": "В просьбе местоимения присоединяются; в запрете стоят перед глаголом. Le и les перед lo/la/los/las меняются на se."
+    },
+    "cheatSheet": {
+      "archetype": "Симулятор клитик + Формула двух местоимений",
+      "lead": "Сначала определи адресата глагола, затем получателя (кому) и предмет (что): в просьбе всё пишется слитно, в запрете — раздельно перед глаголом.",
+      "pills": [
+        [
+          "Порядок",
+          "сначала КОМУ, потом ЧТО"
+        ],
+        [
+          "le / les + lo/la",
+          "всегда → se lo / se la"
+        ],
+        [
+          "vosotros + lo/la/me",
+          "d СОХРАНЯЕТСЯ (compradla)"
+        ]
+      ],
+      "blocks": [
+        {
+          "kind": "shift",
+          "title": "Симулятор позиции местоимений: просьба ⇄ запрет",
+          "subtitle": "Переключи режим, чтобы увидеть перенос клитик и изменение ударения:",
+          "span": 3,
+          "positions": [
+            "Просьба (слитно после глагола)",
+            "Запрет (раздельно между no и глаголом)"
+          ],
+          "shiftPairs": [
+            {
+              "variants": [
+                "Cómprala. / Compradla.",
+                "No la compres. / No la compréis."
+              ],
+              "ru": "прямое дополнение (CD): la lámpara → la"
+            },
+            {
+              "variants": [
+                "Préstame tu diccionario.",
+                "No me prestes el tuyo."
+              ],
+              "ru": "косвенное дополнение (CI): мне → me"
+            },
+            {
+              "variants": [
+                "Dámelo. / Démelo.",
+                "No me lo des. / No me lo dé."
+              ],
+              "ru": "два местоимения: me (кому) + lo (что)"
+            },
+            {
+              "variants": [
+                "Regálaselo a Jorge.",
+                "No se lo regales."
+              ],
+              "ru": "le/les + lo → se lo (замена перед lo/la/los/las)"
+            },
+            {
+              "variants": [
+                "Lávatelas. / Póntela.",
+                "No te las laves. / No te la pongas."
+              ],
+              "ru": "возвратное te + предмет las / la"
+            }
+          ],
+          "note": "В запрете клитики никогда не приклеиваются к глаголу, а в утвердительной просьбе никогда не ставятся перед ним."
+        },
+        {
+          "kind": "transform",
+          "title": "Как собрать форму с одним или двумя местоимениями",
+          "span": 2,
+          "models": [
+            {
+              "badge": "1. Что / кого (CD)",
+              "heading": "Заменяем объект на lo, la, los, las (или me, te, nos, os)",
+              "rule": "Род и число местоимения зависят от объекта, а форма глагола — от адресата просьбы.",
+              "pairs": [
+                [
+                  "Compra la lámpara.",
+                  "Cómprala. / No la compres.",
+                  "Купи её (la lámpara → la)."
+                ],
+                [
+                  "Pon la mesa.",
+                  "Ponla. / No la pongas.",
+                  "Накрой его (ponla — без тильды!)."
+                ],
+                [
+                  "Comprad la lámpara.",
+                  "Compradla. / No la compréis.",
+                  "Купите её (d перед la сохраняется!)."
+                ]
+              ]
+            },
+            {
+              "badge": "2. Кому (CI)",
+              "heading": "Называем получателя: me, te, le, nos, os, les",
+              "rule": "Le — одному получателю любого пола, les — нескольким; число получателей не меняет адресата просьбы.",
+              "pairs": [
+                [
+                  "Presta el diccionario a mí.",
+                  "Préstame tu diccionario.",
+                  "Одолжи мне (tú → me)."
+                ],
+                [
+                  "Enseña el mapa a ellos.",
+                  "Enséñales el mapa.",
+                  "Покажи им (tú → les)."
+                ],
+                [
+                  "Dé ese libro a mí.",
+                  "Deme ese libro, por favor.",
+                  "Дайте мне (deme — без знака!)."
+                ]
+              ]
+            },
+            {
+              "badge": "3. Оба: КОМУ + ЧТО",
+              "heading": "Сначала получатель (или возвратное), затем lo/la/los/las",
+              "rule": "Перед lo, la, los, las формы le и les обязательно превращаются в se.",
+              "pairs": [
+                [
+                  "Da el libro a mí.",
+                  "Dámelo. / No me lo des.",
+                  "Дай мне его (me + lo)."
+                ],
+                [
+                  "Da el dibujo a Jorge.",
+                  "Dáselo. / No se lo des.",
+                  "Отдай его ему (le + lo → se lo)."
+                ],
+                [
+                  "Lávate las manos.",
+                  "Lávatelas. / No te las laves.",
+                  "Вымой их себе (te + las)."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "traps",
+          "title": "Ловушки d, se и ударений",
+          "span": 1,
+          "items": [
+            {
+              "wrong": "comprala (vosotros) / decime / dámelo (vosotros)",
+              "right": "compradla · decidme · dádmelo",
+              "why": "Буква d у vosotros исчезает только перед os (lavaos), а перед lo, la, los, las, me, le она всегда остаётся!"
+            },
+            {
+              "wrong": "dálelo / regálalelo / dámelo (в значении «ему»)",
+              "right": "dáselo · regálaselo · dáselos",
+              "why": "Перед lo, la, los, las местоимения le и les всегда заменяются на se; число предметов показывает lo/los."
+            },
+            {
+              "wrong": "pónlo / déme / no me lo de",
+              "right": "ponlo · dame · deme (без знака) · НО: dámelo · no me lo dé",
+              "why": "Проверяй ударение целого слова: в ponlo, dame, deme ударный предпоследний слог, а отдельное dé сохраняет различительный знак."
+            }
+          ]
+        }
+      ],
+      "takeaway": "В просьбе местоимения пишутся слитно после глагола, в запрете — раздельно перед ним. Порядок всегда «кому + что», le/les перед lo/la/los/las меняются на se, а d у vosotros сохраняется перед всеми клитиками, кроме os."
     }
   }
 }

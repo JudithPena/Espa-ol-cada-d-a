@@ -1369,6 +1369,204 @@
           ]
         ]
       }
-    ]
+    ],
+    "cheatSheet": {
+      "archetype": "Шкала сравнения количества + Короткий ответ",
+      "lead": "Сравниваем количество: más и menos неизменны и идут с que, а tanto согласуется с существительным и идёт с como.",
+      "pills": [
+        [
+          "más / menos … que",
+          "не меняются по роду и числу"
+        ],
+        [
+          "tanto / -a / -os / -as … como",
+          "согласуется с существительным"
+        ],
+        [
+          "que yo / como tú",
+          "после связки — личные местоимения"
+        ]
+      ],
+      "blocks": [
+        {
+          "kind": "scale",
+          "title": "Интерактивная шкала: меньше, столько же или больше",
+          "subtitle": "Выбери степень сравнения и переключи существительное:",
+          "span": 3,
+          "nouns": [
+            "dinero (м.р., ед.ч.)",
+            "agua (ж.р., ед.ч.)",
+            "libros (м.р., мн.ч.)",
+            "horas (ж.р., мн.ч.)"
+          ],
+          "levels": [
+            {
+              "word": "menos … que",
+              "label": "Меньше",
+              "pct": 20,
+              "tone": "blue",
+              "rule": "Menos не меняется по роду и числу; связка всегда que",
+              "note": "Меньшее количество можно также передать через отрицание: No tengo tantos libros como Ana.",
+              "forms": [
+                [
+                  "Clara tiene menos dinero que Roberto.",
+                  "У Клары меньше денег, чем у Роберто."
+                ],
+                [
+                  "Hoy hay menos agua que antes.",
+                  "Сегодня воды меньше, чем раньше."
+                ],
+                [
+                  "Tengo menos libros que Ana.",
+                  "У меня меньше книг, чем у Аны."
+                ],
+                [
+                  "Tengo menos horas libres que tú.",
+                  "У меня меньше свободных часов, чем у тебя."
+                ]
+              ]
+            },
+            {
+              "word": "tanto … como",
+              "label": "Столько же",
+              "pct": 55,
+              "tone": "mint",
+              "rule": "Tanto меняется по роду и числу (-o / -a / -os / -as); связка всегда como",
+              "note": "Слова agua, hambre и gente — женского рода ед.ч., поэтому tanta agua, tanta hambre.",
+              "forms": [
+                [
+                  "Tengo tanto dinero como tú.",
+                  "У меня столько же денег, сколько у тебя."
+                ],
+                [
+                  "Tengo tanta agua como tú.",
+                  "У меня столько же воды, сколько у тебя."
+                ],
+                [
+                  "Tengo tantos libros como tú.",
+                  "У меня столько же книг, сколько у тебя."
+                ],
+                [
+                  "Tengo tantas horas como tú.",
+                  "У меня столько же часов, сколько у тебя."
+                ]
+              ]
+            },
+            {
+              "word": "más … que",
+              "label": "Больше",
+              "pct": 95,
+              "tone": "violet",
+              "rule": "Más не меняется по роду и числу; связка всегда que",
+              "note": "Если понятно, с чем сравниваем, вторую часть можно не повторять: Ahora tengo menos hambre.",
+              "forms": [
+                [
+                  "Tengo más dinero que tú.",
+                  "У меня больше денег, чем у тебя."
+                ],
+                [
+                  "Necesito más agua que antes.",
+                  "Мне нужно больше воды, чем раньше."
+                ],
+                [
+                  "Ana tiene más libros que yo.",
+                  "У Аны больше книг, чем у меня."
+                ],
+                [
+                  "Tengo más horas libres que tú.",
+                  "У меня больше свободных часов, чем у тебя."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "transform",
+          "title": "Короткий ответ и сравнение действия",
+          "span": 2,
+          "models": [
+            {
+              "badge": "Без повторения названия",
+              "heading": "Опускаем существительное, сохраняя род и число у tanto",
+              "rule": "Más и menos остаются неизменными, а tanto сохраняет род и число пропущенного слова.",
+              "pairs": [
+                [
+                  "Tengo dos hijos.",
+                  "Yo tengo más.",
+                  "А у меня больше (название понятно из контекста)."
+                ],
+                [
+                  "Tengo veinte días de vacaciones.",
+                  "Yo tengo menos: quince.",
+                  "А у меня меньше: пятнадцать."
+                ],
+                [
+                  "Tengo tres entradas.",
+                  "Yo tengo tantas como tú.",
+                  "Entradas (ж.р., мн.ч.) → tantas como tú."
+                ]
+              ]
+            },
+            {
+              "badge": "Сравнение действия",
+              "heading": "Когда сравниваем глагол, tanto не меняется",
+              "rule": "Без существительного согласовывать не с чем — всегда неизменяемое tanto.",
+              "pairs": [
+                [
+                  "Trabajo tantas horas como tú.",
+                  "Trabajo tanto como tú.",
+                  "С horas — tantas, а с самим действием — tanto."
+                ],
+                [
+                  "Tengo diez libros.",
+                  "Yo no tengo tantos.",
+                  "В отрицательном коротком ответе — «у меня не столько»."
+                ]
+              ]
+            },
+            {
+              "badge": "Существительное vs качество",
+              "heading": "Tanto перед названием vs tan перед качеством",
+              "rule": "Перед существительным всегда полная согласованная форма tanto/a/os/as, перед прилагательным — короткое tan.",
+              "pairs": [
+                [
+                  "fría (прилагательное)",
+                  "tan fría como",
+                  "Такая же холодная (перед качеством — tan)."
+                ],
+                [
+                  "agua (существительное)",
+                  "tanta agua como",
+                  "Столько же воды (перед названием — tanta)."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "traps",
+          "title": "Главные ловушки темы",
+          "span": 1,
+          "items": [
+            {
+              "wrong": "tan agua como / tanto hambre como él",
+              "right": "tanta agua como · tanta hambre como él",
+              "why": "Перед существительным всегда полная форма tanto (не tan), а agua, hambre и gente — женского рода!"
+            },
+            {
+              "wrong": "más libros que mí / tantos como ti",
+              "right": "más libros que yo · tantos como tú",
+              "why": "После que и como ставим личные местоимения yo, tú, él, ella (подразумевается глагол)."
+            },
+            {
+              "wrong": "Yo tengo tantos (в значении «столько же»)",
+              "right": "Yo tengo tantos como tú",
+              "why": "Чтобы ясно сказать «столько же», добавляй como; без como фраза может прозвучать как «у меня так много…»."
+            }
+          ]
+        }
+      ],
+      "takeaway": "Выбери связку (más/menos + que или tanto/a/os/as + como), согласуй tanto с существительным (но оставь tanto при глаголе) и ставь yo / tú после que и como."
+    }
   }
 }

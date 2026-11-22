@@ -1343,7 +1343,211 @@
         "Вежливый вопрос и ответ",
         "¿Cómo está usted? — Estoy bien."
       ]
-    ]
+    ],
+    "cheatSheet": {
+      "archetype": "Паспорт глагола ESTAR + Конструктор состояний",
+      "lead": "Глагол estar отвечает на вопросы «где находится?» и «в каком состоянии сейчас?» — для людей, вещей и даже для городов и зданий.",
+      "pills": [
+        [
+          "estoy · estás · está",
+          "ед. число (тильда на -á)"
+        ],
+        [
+          "estamos · estáis · están",
+          "мн. число (estamos без знака)"
+        ],
+        [
+          "¿Dónde está? · ¿Cómo está?",
+          "место и состояние"
+        ]
+      ],
+      "blocks": [
+        {
+          "kind": "morph",
+          "title": "Интерактивное спряжение ESTAR",
+          "subtitle": "Переключай задачу и лицо, чтобы увидеть форму и пример:",
+          "span": 3,
+          "persons": [
+            "yo",
+            "tú",
+            "él / ella / usted",
+            "nosotros / -as",
+            "vosotros / -as",
+            "ellos / ellas / ustedes"
+          ],
+          "groups": [
+            {
+              "label": "1. Местонахождение (где?)",
+              "stem": "est-",
+              "rule": "В estás, está, estáis и están ставим тильду (ударение на последнем слоге перед гласной, -s или -n). Города, острова и здания — тоже с estar.",
+              "endings": [
+                "-oy",
+                "-ás",
+                "-á",
+                "-amos",
+                "-áis",
+                "-án"
+              ],
+              "forms": [
+                "estoy",
+                "estás",
+                "está",
+                "estamos",
+                "estáis",
+                "están"
+              ],
+              "examples": [
+                [
+                  "Estoy en Sevilla.",
+                  "Я в Севилье."
+                ],
+                [
+                  "¿Dónde estás?",
+                  "Где ты?"
+                ],
+                [
+                  "Monterrey está en el norte de México. / ¿Está Miguel?",
+                  "Монтеррей на севере Мексики. / Мигель дома?"
+                ],
+                [
+                  "Estamos en casa.",
+                  "Мы дома."
+                ],
+                [
+                  "¿Dónde estáis?",
+                  "Где вы? (vosotros/as)."
+                ],
+                [
+                  "Las llaves están encima de la televisión.",
+                  "Ключи лежат на телевизоре."
+                ]
+              ]
+            },
+            {
+              "label": "2. Самочувствие и настроение",
+              "stem": "estar + состояние",
+              "rule": "Прилагательное согласуется с человеком (cansada, resfriados), а наречие bien и оборот de buen / mal humor не меняются.",
+              "endings": [
+                "estoy",
+                "estás",
+                "está",
+                "estamos",
+                "estáis",
+                "están"
+              ],
+              "forms": [
+                "estoy cansada",
+                "estás cansado",
+                "está enfermo",
+                "estamos bien",
+                "estáis contentos",
+                "están tristes"
+              ],
+              "examples": [
+                [
+                  "Estoy cansada. / Estoy aburrido.",
+                  "Я устала. / Мне скучно (сейчас)."
+                ],
+                [
+                  "¿Estás cansado? — No, no estoy cansado.",
+                  "Ты устал? — Нет, я не устал (no перед estar)."
+                ],
+                [
+                  "Luis está enfermo. / Está enfadada.",
+                  "Луис болен. / Она сердится."
+                ],
+                [
+                  "Estamos resfriados. / Estamos de buen humor.",
+                  "Мы простужены. / Мы в хорошем настроении."
+                ],
+                [
+                  "¿Estáis agotados?",
+                  "Вы совсем без сил?"
+                ],
+                [
+                  "Están tristes.",
+                  "Им грустно."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "transform",
+          "title": "Конструктор состояний вещей и ответов в диалоге",
+          "span": 2,
+          "models": [
+            {
+              "badge": "вещи (состояние)",
+              "heading": "В каком виде вещь сейчас: открыто, чисто, выключено",
+              "rule": "Прилагательное согласуем с названием вещи; во множественном числе меняются и глагол, и прилагательное.",
+              "pairs": [
+                [
+                  "La ventana está abierta",
+                  "La ventana está cerrada",
+                  "Окно открыто → окно закрыто (ventana — ж.р.)"
+                ],
+                [
+                  "El plato está limpio",
+                  "Los platos están limpios",
+                  "Тарелка чистая → тарелки чистые (меняются обе формы)"
+                ],
+                [
+                  "La sopa está caliente",
+                  "La televisión está apagada",
+                  "Суп горячий · Телевизор выключен (El cielo está nublado)"
+                ]
+              ]
+            },
+            {
+              "badge": "вопрос → ответ",
+              "heading": "Диалог: смена лица и два главных вопроса",
+              "rule": "¿Dónde está? спрашивает о месте, ¿Cómo está? — о самочувствии. При вопросе на usted отвечаешь estoy.",
+              "pairs": [
+                [
+                  "¿Cómo está usted?",
+                  "Estoy bien, gracias",
+                  "Спрашивают на usted → отвечаешь estoy (bien не меняется)"
+                ],
+                [
+                  "¿Está Miguel?",
+                  "Sí, está en su habitación",
+                  "Спрашивают о присутствии другого → форма 3-го лица сохраняется"
+                ],
+                [
+                  "¿Dónde está Luisa?",
+                  "Está en casa",
+                  "О другом человеке лицо не меняется"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "traps",
+          "title": "Ловушки с глаголом ESTAR",
+          "span": 1,
+          "items": [
+            {
+              "wrong": "estas / esta / estan (как глагол)",
+              "right": "estás · está · estáis · están (но estoy, estamos)",
+              "why": "Без тильды esta значит «эта», а estas — «эти». У четырёх форм глагола estar тильда обязательна."
+            },
+            {
+              "wrong": "Estamos bienes / de buenos humores",
+              "right": "Estamos bien / Estamos de buen humor",
+              "why": "Bien — наречие, а de buen / mal humor — неизменяемое сочетание."
+            },
+            {
+              "wrong": "La casa está sucio / Monterrey es en México",
+              "right": "La casa está sucia / Monterrey está en México",
+              "why": "Прилагательное согласуется с вещью, а местонахождение городов и зданий всегда выражается через estar."
+            }
+          ]
+        }
+      ],
+      "takeaway": "Помни тильды (estás, está, estáis, están), согласуй прилагательные с людьми и вещами (кроме bien и de buen/mal humor) и используй estar для любого местонахождения."
+    }
   },
   "learningOrder": [
     "section:0",

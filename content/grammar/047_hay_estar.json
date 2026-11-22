@@ -1675,7 +1675,150 @@
         "Сменить задачу",
         "Hay unas cartas. Están en el salón."
       ]
-    ]
+    ],
+    "cheatSheet": {
+      "archetype": "Арена HAY vs ESTÁ / ESTÁN + Связка двух шагов",
+      "lead": "Сначала hay вводит новый или любой объект, а затем está / están показывает, где находится уже известный или конкретный объект.",
+      "pills": [
+        [
+          "HAY (наличие)",
+          "un / una · числа · без артикля"
+        ],
+        [
+          "ESTÁ / ESTÁN (место)",
+          "el / la / los / las · mi / tu / su · имена"
+        ],
+        [
+          "Не меняется vs согласуется",
+          "hay всегда hay · está / están по числу"
+        ]
+      ],
+      "blocks": [
+        {
+          "kind": "duel",
+          "title": "Арена выбора: сообщаем о наличии (HAY) или ищем место (ESTÁ / ESTÁN)?",
+          "span": 3,
+          "sides": [
+            {
+              "heading": "HAY — новый, любой объект, количество или вещество",
+              "badge": "не меняется по числу",
+              "tone": "violet",
+              "chips": [
+                "un / una",
+                "dos / tres / muchos",
+                "без артикля",
+                "¿Qué hay…?"
+              ],
+              "examples": [
+                [
+                  "Hay un restaurante nuevo en el barrio.",
+                  "Знакомим собеседника с новым объектом."
+                ],
+                [
+                  "¿Dónde hay una farmacia? / ¿Dónde hay un banco?",
+                  "Ищем любую подходящую аптеку или банк."
+                ],
+                [
+                  "Hay tres bares. / Hay muchos edificios antiguos.",
+                  "Во множественном числе всё равно hay."
+                ],
+                [
+                  "¿Qué hay en esa caja? / ¿Cuántos alumnos hay?",
+                  "Вопросы о содержимом и количестве — всегда hay."
+                ]
+              ]
+            },
+            {
+              "heading": "ESTÁ / ESTÁN — конкретный, известный объект или своя вещь",
+              "badge": "согласуется по числу",
+              "tone": "mint",
+              "chips": [
+                "el / la / los / las",
+                "mi / tu / su",
+                "имя / название",
+                "más próxima"
+              ],
+              "examples": [
+                [
+                  "El cine está en esta calle. / Los bares están en el centro.",
+                  "Конкретный объект — подлежащее, глагол согласуется по числу."
+                ],
+                [
+                  "¿Dónde está la farmacia de tu tía? / ¿Dónde está el Banco de Galicia?",
+                  "Знаем, какую именно аптеку или банк ищем."
+                ],
+                [
+                  "El Museo del Prado está en Madrid. / ¿Dónde está Casa Pepe?",
+                  "Название или уточнение делает объект конкретным с первого упоминания."
+                ],
+                [
+                  "¿Dónde están mis herramientas? / Mis compañeros están en la cafetería.",
+                  "Со словами mi / tu / su всегда está / están."
+                ]
+              ]
+            }
+          ],
+          "note": "Слово о месте само по себе глагол не выбирает: Hay un cine en esta calle (вводим кинотеатр) vs El cine está en esta calle (где конкретный кинотеатр)."
+        },
+        {
+          "kind": "ellipsis",
+          "title": "Два шага в речи: от наличия (hay) к месту (está / están)",
+          "subtitle": "Вводим объект через hay, а во второй фразе опускаем название и согласуем estar по числу:",
+          "span": 2,
+          "pairs": [
+            [
+              "Hay un restaurante nuevo.",
+              "Está en la calle Apodaca.",
+              "1 объект (новый → известный): está"
+            ],
+            [
+              "Hay un señor que quiere hablar con usted.",
+              "Está en la recepción.",
+              "1 человек (представили → где он): está"
+            ],
+            [
+              "Hay dos oficinas.",
+              "Están en el primer piso.",
+              "Несколько объектов (даже без слова oficinas): están"
+            ],
+            [
+              "Hay unas cartas para usted.",
+              "Están en el salón.",
+              "Несколько писем: с hay не менялось, с estar → están"
+            ],
+            [
+              "¿Hay leche? — Sí, hay un litro.",
+              "Está en la nevera.",
+              "Вещество / порция: un litro → está en la nevera"
+            ]
+          ],
+          "note": "О продуктах возможны оба ответа: Sí, está en la despensa (сразу место) или Sí, hay pan en la despensa (снова наличие)."
+        },
+        {
+          "kind": "traps",
+          "title": "Ловушки HAY vs ESTAR",
+          "span": 1,
+          "items": [
+            {
+              "wrong": "¿Dónde hay mis llaves? / ¿Dónde hay el Banco de Galicia?",
+              "right": "¿Dónde están mis llaves? / ¿Dónde está el Banco de Galicia?",
+              "why": "С притяжательными (mis), определённым артиклем (el/la) и названиями используем estar, а не hay."
+            },
+            {
+              "wrong": "¿Dónde hay la parada de autobús más próxima?",
+              "right": "¿Dónde está la parada de autobús más próxima?",
+              "why": "Уточнение «ближайшая» определяет конкретную остановку, поэтому нужен estar."
+            },
+            {
+              "wrong": "Hay dos oficinas. Está en el primer piso.",
+              "right": "Hay dos oficinas. Están en el primer piso.",
+              "why": "Hay одинаково для любого числа, но во второй фразе oficinas — подлежащее во мн. ч., поэтому están."
+            }
+          ]
+        }
+      ],
+      "takeaway": "Проверь задачу реплики: сообщаешь о наличии или ищешь любой объект → hay (с un, числами, без артикля); указываешь место конкретного или своего → está / están."
+    }
   },
   "learningOrder": [
     "section:0",

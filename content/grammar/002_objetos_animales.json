@@ -941,7 +941,323 @@
         "label": "",
         "exception": false
       }
-    ]
+    ],
+    "cheatSheet": {
+      "archetype": "Дерево определения рода + Животные-двойники",
+      "lead": "Окончание часто подсказывает род, но исключения и слова на -e или согласную запоминаем сразу с артиклем el / la.",
+      "pills": [
+        [
+          "-o → обычно el",
+          "но la mano, la foto, la moto"
+        ],
+        [
+          "-a → обычно la",
+          "но el día, el mapa, el problema"
+        ],
+        [
+          "-ción / -sión / -dad / -tad",
+          "всегда la"
+        ],
+        [
+          "macho / hembra",
+          "пол при общем названии"
+        ]
+      ],
+      "blocks": [
+        {
+          "kind": "tree",
+          "title": "Как определить род существительного по окончанию",
+          "subtitle": "ШАГ 1: На что заканчивается слово?",
+          "span": 3,
+          "nodes": [
+            {
+              "tab": "1. На -o",
+              "step": "Слово оканчивается на -o",
+              "question": "ШАГ 2: Обычное слово или важное исключение?",
+              "branches": [
+                {
+                  "cond": "Большинство слов на -o",
+                  "verdict": "МУЖСКОЙ РОД · el",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "el libro",
+                      "книга (не как в русском!)"
+                    ],
+                    [
+                      "el vaso",
+                      "стакан"
+                    ],
+                    [
+                      "el teléfono",
+                      "телефон"
+                    ],
+                    [
+                      "el museo",
+                      "музей"
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Исключения (латинский род или сокращения)",
+                  "verdict": "ЖЕНСКИЙ РОД · la",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "la mano",
+                      "кисть руки"
+                    ],
+                    [
+                      "la foto",
+                      "фотография (la fotografía)"
+                    ],
+                    [
+                      "la moto",
+                      "мотоцикл (la motocicleta)"
+                    ],
+                    [
+                      "la radio",
+                      "радио"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "2. На -a",
+              "step": "Слово оканчивается на -a",
+              "question": "ШАГ 2: Обычное слово или исключение (часто на -ma)?",
+              "branches": [
+                {
+                  "cond": "Большинство слов на -a",
+                  "verdict": "ЖЕНСКИЙ РОД · la",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "la mesa",
+                      "стол"
+                    ],
+                    [
+                      "la casa",
+                      "дом"
+                    ],
+                    [
+                      "la silla",
+                      "стул"
+                    ],
+                    [
+                      "la caja",
+                      "коробка"
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Частые исключения мужского рода",
+                  "verdict": "МУЖСКОЙ РОД · el",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "el día",
+                      "день"
+                    ],
+                    [
+                      "el mapa",
+                      "карта"
+                    ],
+                    [
+                      "el problema",
+                      "проблема"
+                    ],
+                    [
+                      "el idioma",
+                      "язык"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "3. На -ción, -sión, -dad, -tad",
+              "step": "Слово оканчивается на суффикс -ción, -sión, -dad или -tad",
+              "question": "ШАГ 2: Смотрим на окончание целиком",
+              "branches": [
+                {
+                  "cond": "Надёжные окончания женского рода",
+                  "verdict": "ЖЕНСКИЙ РОД · la",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "la canción",
+                      "песня (-ción)"
+                    ],
+                    [
+                      "la televisión",
+                      "телевидение (-sión)"
+                    ],
+                    [
+                      "la ciudad",
+                      "город (-dad)"
+                    ],
+                    [
+                      "la libertad",
+                      "свобода (-tad)"
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Осторожно: просто -ón — это не -ción!",
+                  "verdict": "ПРОВЕРЯЕМ ЦЕЛИКОМ · el",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "el avión",
+                      "самолёт (на -ón, мужской род)"
+                    ],
+                    [
+                      "la habitación",
+                      "комната (на -ción, женский род)"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "4. На -e или согласную",
+              "step": "Слово оканчивается на -e или согласную",
+              "question": "ШАГ 2: Есть ли подсказка (день недели / сложное слово)?",
+              "branches": [
+                {
+                  "cond": "Дни недели и сложные слова (para+aguas, cumple+años)",
+                  "verdict": "МУЖСКОЙ РОД · el",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "el lunes",
+                      "понедельник"
+                    ],
+                    [
+                      "el viernes",
+                      "пятница"
+                    ],
+                    [
+                      "el paraguas",
+                      "зонт"
+                    ],
+                    [
+                      "el cumpleaños",
+                      "день рождения"
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Остальные слова — запоминаем с артиклем",
+                  "verdict": "БЫВАЮТ И el, И la",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "el coche · el hotel",
+                      "машина · отель"
+                    ],
+                    [
+                      "el lápiz · el pan",
+                      "карандаш · хлеб"
+                    ],
+                    [
+                      "la clase · la leche",
+                      "занятие · молоко"
+                    ],
+                    [
+                      "la flor · la luz",
+                      "цветок · свет"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "twins",
+          "title": "Животные: парные названия и один род для обоих полов",
+          "subtitle": "У одних животных для самки есть своя форма или другое слово, у других название не меняется:",
+          "span": 2,
+          "pairs": [
+            [
+              "el gato",
+              "кот",
+              "la gata",
+              "кошка"
+            ],
+            [
+              "el perro",
+              "пёс",
+              "la perra",
+              "собака (самка)"
+            ],
+            [
+              "el león",
+              "лев",
+              "la leona",
+              "львица"
+            ],
+            [
+              "el caballo",
+              "конь",
+              "la yegua",
+              "кобыла"
+            ],
+            [
+              "el toro",
+              "бык",
+              "la vaca",
+              "корова"
+            ],
+            [
+              "el gallo",
+              "петух",
+              "la gallina",
+              "курица"
+            ],
+            [
+              "la jirafa",
+              "жираф (любого пола)",
+              "la jirafa macho",
+              "жираф-самец"
+            ],
+            [
+              "el tiburón",
+              "акула (любого пола)",
+              "el tiburón hembra",
+              "акула-самка"
+            ]
+          ],
+          "note": "У el pez, el tiburón, la jirafa, la serpiente, la rana артикль сохраняется по роду слова, а пол уточняют macho / hembra."
+        },
+        {
+          "kind": "traps",
+          "title": "Главные ловушки рода",
+          "span": 1,
+          "items": [
+            {
+              "wrong": "la libro / el mesa",
+              "right": "el libro · la mesa",
+              "why": "Род предмета — свойство испанского слова, а не русского перевода. Менять -o на -a у предметов нельзя."
+            },
+            {
+              "wrong": "el mano / la problema / la avión",
+              "right": "la mano · el problema · el avión",
+              "why": "La mano и el problema — исключения; в el avión окончание -ón, а не -ción."
+            },
+            {
+              "wrong": "el jirafa macho / la tiburón hembra",
+              "right": "la jirafa macho · el tiburón hembra",
+              "why": "При уточнении пола словами macho / hembra артикль остаётся по роду самого слова."
+            }
+          ]
+        }
+      ],
+      "takeaway": "Запоминай каждое новое слово сразу с артиклем el или la: у предметов род не совпадает с русским, а у животных не всегда зависит от пола."
+    }
   },
   "exercises": [
     {

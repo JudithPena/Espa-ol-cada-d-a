@@ -1600,7 +1600,208 @@
         "уточняем контекстом",
         "Cada uno se lava la cara."
       ]
-    ]
+    ],
+    "cheatSheet": {
+      "archetype": "Паспорт возвратных форм + Арена направления действия",
+      "lead": "Возвратное местоимение показывает, что действие направлено на самого деятеля, его часть тела/одежду или происходит взаимно друг с другом.",
+      "pills": [
+        [
+          "me · te · se · nos · os · se",
+          "по тому, кто действует"
+        ],
+        [
+          "Me lavo el pelo",
+          "с частями тела — артикль"
+        ],
+        [
+          "Nos queremos / Se saludan",
+          "взаимно (мн. ч.)"
+        ]
+      ],
+      "blocks": [
+        {
+          "kind": "morph",
+          "title": "Возвратные и взаимные формы по лицам",
+          "subtitle": "Переключай значение и лицо, чтобы увидеть местоимение и пример:",
+          "span": 3,
+          "persons": [
+            "yo",
+            "tú",
+            "él / ella / usted",
+            "nosotros / -as",
+            "vosotros / -as",
+            "ellos / ellas / ustedes"
+          ],
+          "groups": [
+            {
+              "label": "1. Действие на себя (возвратное)",
+              "stem": "ducharse",
+              "rule": "Местоимение выбираем по тому, кто действует. Для él / ella / usted и ellos / ellas / ustedes одна форма — se. Перед личным глаголом пишем отдельно.",
+              "endings": [
+                "me …-o",
+                "te …-as",
+                "se …-a",
+                "nos …-amos",
+                "os …-áis",
+                "se …-an"
+              ],
+              "forms": [
+                "me ducho",
+                "te duchas",
+                "se ducha",
+                "nos duchamos",
+                "os ducháis",
+                "se duchan"
+              ],
+              "examples": [
+                [
+                  "Me ducho. / Me lavo el pelo.",
+                  "Я принимаю душ. / Я мою себе волосы."
+                ],
+                [
+                  "Te duchas por la mañana.",
+                  "Ты принимаешь душ по утрам."
+                ],
+                [
+                  "Ella se ducha. / Ella no se ducha.",
+                  "Она принимает душ. / Она не принимает душ."
+                ],
+                [
+                  "Nos ponemos una bata.",
+                  "Мы надеваем халат (действие касается своей одежды)."
+                ],
+                [
+                  "Os ducháis después de entrenar.",
+                  "Вы принимаете душ после тренировки."
+                ],
+                [
+                  "Ellos se visten rápido.",
+                  "Они быстро одеваются."
+                ]
+              ]
+            },
+            {
+              "label": "2. Друг друга и нечаянные события",
+              "stem": "взаимное / событие",
+              "rule": "Для взаимного действия («друг друга») берём nos, os или se с глаголом во мн. ч. Возвратные формы также описывают нечаянные события (se cortó, se rompió).",
+              "endings": [
+                "me",
+                "te",
+                "se",
+                "nos (друг друга)",
+                "os (друг друга)",
+                "se (друг друга)"
+              ],
+              "forms": [
+                "me veo",
+                "te conoces",
+                "se cortó",
+                "nos queremos",
+                "os conocéis",
+                "se saludan"
+              ],
+              "examples": [
+                [
+                  "Me veo en el espejo. / Me conozco bien.",
+                  "Вижу себя в зеркале. / Хорошо знаю себя."
+                ],
+                [
+                  "Te conoces muy bien.",
+                  "Ты очень хорошо знаешь себя."
+                ],
+                [
+                  "Rosa se cortó. / Alicia se rompió una pierna.",
+                  "Роса порезалась. / Алисия сломала ногу (не намеренно)."
+                ],
+                [
+                  "Nos queremos. / Ana y yo nos saludamos.",
+                  "Мы любим друг друга. / Мы с Аной приветствуем друг друга."
+                ],
+                [
+                  "¿Os conocéis Marisa y tú?",
+                  "Вы с Марисой знакомы? (ответ: Sí, nos conocemos)."
+                ],
+                [
+                  "Ana y Luis se conocen. / Raúl y Teresa no se hablan.",
+                  "Ана и Луис знают друг друга. / Рауль и Тереса не разговаривают."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "duel",
+          "title": "На себя / друг на друга vs на другого человека",
+          "span": 2,
+          "sides": [
+            {
+              "heading": "На себя или взаимно → с местоимением",
+              "badge": "me / te / se / nos / os",
+              "tone": "mint",
+              "chips": [
+                "Me afeito",
+                "Rosa se viste",
+                "Nos vemos los domingos"
+              ],
+              "examples": [
+                [
+                  "Me lavo las manos.",
+                  "Мою руки себе (местоимение + артикль las)."
+                ],
+                [
+                  "Ana y Luis se saludan.",
+                  "Ана приветствует Луиса, а Луис — Ану (в обе стороны)."
+                ]
+              ]
+            },
+            {
+              "heading": "На другого человека → без возвратного местоимения",
+              "badge": "без me / se",
+              "tone": "peach",
+              "chips": [
+                "Afeito a un cliente",
+                "Rosa viste a los niños",
+                "Veo a mis hijos"
+              ],
+              "examples": [
+                [
+                  "Lavo el pelo al niño.",
+                  "Мою волосы ребёнку — действие направлено на другого."
+                ],
+                [
+                  "Conozco bien a mis hijos.",
+                  "Знаю своих детей (возвратного смысла нет)."
+                ]
+              ]
+            }
+          ],
+          "note": "Если Nos lavamos может значить и «каждый моет себя», и «моем друг друга», уточняем через cada uno, mutuamente или el uno al otro."
+        },
+        {
+          "kind": "traps",
+          "title": "Ловушки возвратных и взаимных форм",
+          "span": 1,
+          "items": [
+            {
+              "wrong": "Me lavo mi pelo / Se pone su sombrero",
+              "right": "Me lavo el pelo / Se pone el sombrero",
+              "why": "С частями тела и одеждой ставим артикль, потому что владельца уже показывает me / se."
+            },
+            {
+              "wrong": "Rosa se viste a los niños",
+              "right": "Rosa viste a los niños (но Rosa se viste)",
+              "why": "Если действие направлено на другого человека, возвратное местоимение не добавляем."
+            },
+            {
+              "wrong": "Ella se no ducha / Ana y yo se conocemos",
+              "right": "Ella no se ducha / Ana y yo nos conocemos",
+              "why": "Отрицание no всегда стоит перед местоимением, а для группы с yo нужна форма nos."
+            }
+          ]
+        }
+      ],
+      "takeaway": "Сначала проверь, кто на кого действует: на себя или свою часть тела — ставь me/te/se/nos/os/se и артикль; на другого — не добавляй возвратное местоимение."
+    }
   },
   "learningOrder": [
     "section:0",

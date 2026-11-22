@@ -1403,6 +1403,215 @@
         }
       ],
       "takeaway": "Инфинитив не меняется по лицам; предлог и отрицание меняют смысл сочетания."
+    },
+    "cheatSheet": {
+      "archetype": "Дерево предлогов + Арена ролей инфинитива",
+      "lead": "Инфинитив не меняется по лицам: он называет действие целиком, требует предлог первого глагола (или обходится без него) и подходит для общих письменных инструкций.",
+      "pills": [
+        [
+          "Viajar es estupendo",
+          "м.р. ед.ч."
+        ],
+        [
+          "∅ · a · de · en · con",
+          "предлог по 1-му глаголу"
+        ],
+        [
+          "No entrar · Lavar",
+          "общая инструкция"
+        ]
+      ],
+      "blocks": [
+        {
+          "kind": "tree",
+          "title": "Навигатор связок: какой предлог нужен перед инфинитивом?",
+          "subtitle": "Выбери группу первого глагола:",
+          "span": 3,
+          "nodes": [
+            {
+              "tab": "1. Без предлога (∅)",
+              "step": "Прямое соединение с инфинитивом",
+              "question": "Какие глаголы не требуют предлога?",
+              "branches": [
+                {
+                  "cond": "conseguir, esperar, necesitar, poder, preferir, querer, saber",
+                  "verdict": "ГЛАГОЛ + ИНФИНИТИВ",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Por fin he conseguido terminar el proyecto.",
+                      "Наконец мне удалось закончить проект."
+                    ],
+                    [
+                      "Necesitamos cambiar dinero.",
+                      "Нам нужно обменять деньги."
+                    ],
+                    [
+                      "Prefiero no discutir.",
+                      "Отрицание перед инфинитивом отрицает второе действие."
+                    ]
+                  ]
+                },
+                {
+                  "cond": "dejar, hacer, ver, oír",
+                  "verdict": "Исполнитель может быть другим",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "No nos dejan usar el móvil.",
+                      "Нам не разрешают пользоваться телефоном."
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "2. Предлоги A и DE",
+              "step": "Устойчивые связки с a или de",
+              "question": "Какой предлог входит в сочетание?",
+              "branches": [
+                {
+                  "cond": "aprender, empezar, enseñar, ir, salir, venir",
+                  "verdict": "A + ИНФИНИТИВ",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Estoy aprendiendo a conducir.",
+                      "Я учусь водить."
+                    ],
+                    [
+                      "¿Salimos a dar una vuelta?",
+                      "Выйдем прогуляться?"
+                    ]
+                  ]
+                },
+                {
+                  "cond": "acordarse, encargarse, olvidarse, tratar",
+                  "verdict": "DE + ИНФИНИТИВ",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Me olvidé de despertarte.",
+                      "Я забыл тебя разбудить."
+                    ],
+                    [
+                      "Ese chico siempre trata de engañarnos.",
+                      "Этот парень всегда пытается нас обмануть."
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "3. Предлоги EN и CON",
+              "step": "Особые предложные связки",
+              "question": "Где нужен en, а где con?",
+              "branches": [
+                {
+                  "cond": "dudar, insistir, interesarse",
+                  "verdict": "EN + ИНФИНИТИВ",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Si tienes algún problema, no dudes en llamarme.",
+                      "Если возникнет проблема, не стесняйся мне звонить."
+                    ],
+                    [
+                      "Insiste en pagar.",
+                      "Он настаивает на том, чтобы заплатить."
+                    ]
+                  ]
+                },
+                {
+                  "cond": "soñar, amenazar",
+                  "verdict": "CON + ИНФИНИТИВ",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "De pequeña, soñaba con ser bailarina.",
+                      "В детстве я мечтала стать балериной."
+                    ],
+                    [
+                      "Nos ha amenazado con contarlo todo a Teresa.",
+                      "Он пригрозил всё рассказать Тересе."
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "duel",
+          "title": "Самостоятельные роли инфинитива",
+          "span": 2,
+          "sides": [
+            {
+              "heading": "Действие как тема высказывания",
+              "badge": "всегда м.р. ед.ч.",
+              "tone": "violet",
+              "chips": [
+                "Viajar es estupendo",
+                "Conducir es fácil",
+                "Fumar es malo"
+              ],
+              "examples": [
+                [
+                  "Las compras son aburridas → Comprar es aburrido.",
+                  "При замене существительного прилагательное переходит в м.р. ед.ч."
+                ],
+                [
+                  "Viajar es estupendo.",
+                  "Артикль из исходного существительного переносить не нужно."
+                ]
+              ]
+            },
+            {
+              "heading": "Общие письменные инструкции",
+              "badge": "таблички, этикетки, рецепты",
+              "tone": "mint",
+              "chips": [
+                "No entrar",
+                "No tocar",
+                "Lavar a mano"
+              ],
+              "examples": [
+                [
+                  "Asar dos pimientos y pelarlos.",
+                  "В рецепте действия перечисляют инфинитивами; местоимение пишется слитно."
+                ],
+                [
+                  "No entrar (табличка) ≠ No entren (лично).",
+                  "Личная просьба требует императива, а общая надпись — инфинитива."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "traps",
+          "title": "Ловушки инфинитива и предлогов",
+          "span": 1,
+          "items": [
+            {
+              "wrong": "Estoy aprendiendo conducir / Soñaba ser bailarina",
+              "right": "Aprendiendo a conducir · Soñaba con ser bailarina",
+              "why": "Русский перевод не подсказывает испанский предлог — учи первый глагол сразу со связкой."
+            },
+            {
+              "wrong": "No dudes en llamarme = не звони мне",
+              "right": "No dudes en llamarme = смело звони",
+              "why": "Отрицание no относится к dudar («не сомневайся»), а не запрещает звонить."
+            },
+            {
+              "wrong": "Comprar es aburrida",
+              "right": "Comprar es aburrido",
+              "why": "Инфинитив в роли подлежащего всегда ведёт себя как мужское единственное число."
+            }
+          ]
+        }
+      ],
+      "takeaway": "Запоминай первый глагол сразу с его предлогом (∅, a, de, en, con); как подлежащее инфинитив всегда мужского рода единственного числа."
     }
   }
 }

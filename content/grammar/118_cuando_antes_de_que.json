@@ -1111,6 +1111,224 @@
         }
       ],
       "takeaway": "После antes de que выбирай subjuntivo, даже если рассказываешь о прошлом."
+    },
+    "cheatSheet": {
+      "archetype": "Дерево временных союзов: факт vs ожидание",
+      "lead": "Временные союзы переключают наклонение по реальности события: факт или привычка → indicativo, ожидаемое будущее (и всегда antes de que) → subjuntivo.",
+      "pills": [
+        [
+          "Indicativo",
+          "факт и привычка"
+        ],
+        [
+          "Subjuntivo",
+          "событие впереди"
+        ],
+        [
+          "antes de + inf.",
+          "один субъект"
+        ],
+        [
+          "antes de que + subj.",
+          "всегда subjuntivo"
+        ]
+      ],
+      "blocks": [
+        {
+          "kind": "tree",
+          "title": "Алгоритм временных союзов: indicativo, subjuntivo или инфинитив?",
+          "subtitle": "Выбери группу союзов и проверь временную ситуацию:",
+          "span": 3,
+          "nodes": [
+            {
+              "tab": "1. Cuando, en cuanto, hasta que",
+              "step": "Точка во времени или предел",
+              "question": "Событие уже случилось / повторяется или ещё впереди?",
+              "branches": [
+                {
+                  "cond": "Факт в прошлом или привычка сейчас",
+                  "verdict": "INDICATIVO",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "Me fui en cuanto terminó la reunión.",
+                      "Завершённый факт в прошлом."
+                    ],
+                    [
+                      "Cuando era pequeña, vivía cerca del mar.",
+                      "Повторяющийся фон в прошлом."
+                    ],
+                    [
+                      "Desde que cambié de trabajo, vuelvo antes.",
+                      "Реальный отсчёт с desde que."
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Событие ещё впереди (ожидание)",
+                  "verdict": "PRESENTE DE SUBJUNTIVO (без futuro!)",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Te avisaré cuando llegue el tren.",
+                      "Поезд ещё не прибыл."
+                    ],
+                    [
+                      "En cuanto termine la reunión, te escribiré.",
+                      "Встреча ещё не закончилась."
+                    ],
+                    [
+                      "Esperaremos hasta que abra la farmacia.",
+                      "Аптека ещё закрыта."
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "2. Mientras и siempre que",
+              "step": "Параллельность действий или условие",
+              "question": "Описываем одновременный факт или будущее условие?",
+              "branches": [
+                {
+                  "cond": "Два привычных / реальных действия одновременно",
+                  "verdict": "INDICATIVO",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "Leo mientras desayuno.",
+                      "Привычка: оба действия идут вместе."
+                    ],
+                    [
+                      "Mientras Julia cocina, su hijo pinta.",
+                      "Регулярная параллельность."
+                    ]
+                  ]
+                },
+                {
+                  "cond": "«Пока будет выполняться» / «при условии что»",
+                  "verdict": "SUBJUNTIVO",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "No saldré mientras esté enfermo.",
+                      "Пока длится состояние."
+                    ],
+                    [
+                      "Me quedo mientras haga falta.",
+                      "Сколько понадобится."
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "3. Antes de / después de",
+              "step": "Порядок действий: до или после",
+              "question": "Исполнитель один или их двое?",
+              "branches": [
+                {
+                  "cond": "Один и тот же исполнитель",
+                  "verdict": "antes de / después de + ИНФИНИТИВ",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "Guardo el móvil antes de entrar.",
+                      "Оба действия делает один человек."
+                    ],
+                    [
+                      "Llamó después de cenar.",
+                      "Один субъект в прошлом."
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Разные исполнители с antes de que",
+                  "verdict": "ВСЕГДА SUBJUNTIVO (даже в прошлом!)",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Lo guardo antes de que empiece la película.",
+                      "Настоящее/будущее → presente de subjuntivo."
+                    ],
+                    [
+                      "Lavé los platos antes de que llegaran los invitados.",
+                      "Прошлое → imperfecto de subjuntivo."
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "duel",
+          "title": "Быстрая сверка: факт vs ожидание",
+          "span": 2,
+          "sides": [
+            {
+              "heading": "Уже было или бывает обычно → Indicativo",
+              "badge": "прошлое / привычка",
+              "tone": "violet",
+              "chips": [
+                "Salí cuando empezó",
+                "Leo mientras cocino",
+                "Desde que cambié"
+              ],
+              "examples": [
+                [
+                  "Salí cuando empezó a llover.",
+                  "Дождь уже пошёл (факт)."
+                ],
+                [
+                  "Leo mientras cocino.",
+                  "Обычная привычка сейчас."
+                ]
+              ]
+            },
+            {
+              "heading": "Ещё впереди или antes de que → Subjuntivo",
+              "badge": "будущее / опережение",
+              "tone": "peach",
+              "chips": [
+                "cuando llegue",
+                "en cuanto termine",
+                "hasta que abra",
+                "antes de que salgas"
+              ],
+              "examples": [
+                [
+                  "Te llamo en cuanto llegue.",
+                  "Момент ещё не наступил."
+                ],
+                [
+                  "Cierro la puerta antes de que salgas.",
+                  "Разные лица + antes de que."
+                ]
+              ]
+            }
+          ],
+          "note": "С después de que выбор зависит от контекста: для открытого будущего нужен subjuntivo, а для завершённого факта возможен и indicativo."
+        },
+        {
+          "kind": "traps",
+          "title": "Ловушки временных придаточных",
+          "span": 1,
+          "items": [
+            {
+              "wrong": "Te avisaré cuando llegará el tren",
+              "right": "Te avisaré cuando llegue el tren",
+              "why": "После cuando, en cuanto и hasta que о будущем никогда не ставят futuro — нужен presente de subjuntivo."
+            },
+            {
+              "wrong": "Lavé los platos antes de que llegaron",
+              "right": "Lavé los platos antes de que llegaran",
+              "why": "После antes de que всегда нужен subjuntivo, даже если речь о прошлом событии."
+            }
+          ]
+        }
+      ],
+      "takeaway": "Для прошлого факта или привычки бери indicativo, для ожидаемого будущего — presente de subjuntivo без futuro, а после antes de que — всегда subjuntivo."
     }
   }
 }

@@ -1282,6 +1282,238 @@
           ]
         ]
       }
-    ]
+    ],
+    "cheatSheet": {
+      "archetype": "Дерево выбора связки + Арена el que vs lo que",
+      "lead": "Связываем две мысли без повтора: без предлога — просто que, с предлогом — предлог + el/la/los/las que (или quien о людях), а о содержании слов — lo que.",
+      "pills": [
+        [
+          "que",
+          "без предлога (любой род и число)"
+        ],
+        [
+          "предлог + el / la que",
+          "или quien / quienes о людях"
+        ],
+        [
+          "lo que",
+          "«то, что» — мысль, слова, факт"
+        ]
+      ],
+      "blocks": [
+        {
+          "kind": "tree",
+          "title": "Алгоритм выбора относительной связки",
+          "subtitle": "ШАГ 1: Как вторая мысль связана с первой?",
+          "span": 3,
+          "nodes": [
+            {
+              "tab": "1. Название есть, без предлога",
+              "step": "Уточняем названный предмет или человека без предлога",
+              "question": "ШАГ 2: Какая связка соединяет две мысли?",
+              "branches": [
+                {
+                  "cond": "О человеке, животном или вещи",
+                  "verdict": "QUE (неизменно, без тильды)",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Tengo un loro que habla.",
+                      "У меня есть попугай, который разговаривает."
+                    ],
+                    [
+                      "el chico que vive aquí",
+                      "парень, который живёт здесь"
+                    ],
+                    [
+                      "Un carnicero es una persona que vende carne.",
+                      "Мясник — человек, который продаёт мясо."
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Добавочные сведения в запятых об известном человеке",
+                  "verdict": "QUIEN (выделяем запятыми)",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "Ana, quien vive aquí, es mi amiga.",
+                      "Ана, которая живёт здесь, — моя подруга."
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "2. Есть предлог (con, en, de…)",
+              "step": "Во второй мысли есть предлог — переносим его перед связкой",
+              "question": "ШАГ 2: О предмете или о человеке идёт речь?",
+              "branches": [
+                {
+                  "cond": "О предмете или о человеке (универсально)",
+                  "verdict": "ПРЕДЛОГ + EL / LA / LOS / LAS QUE",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "la revista en la que escribe Clara",
+                      "журнал, в котором пишет Клара (revista — ж.р.)"
+                    ],
+                    [
+                      "el libro del que te hablé",
+                      "книга, о которой я говорил (de + el = del)"
+                    ],
+                    [
+                      "las chicas con las que vivo",
+                      "девушки, с которыми я живу"
+                    ]
+                  ]
+                },
+                {
+                  "cond": "О человеке (или о нескольких людях)",
+                  "verdict": "ПРЕДЛОГ + QUIEN / QUIENES",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "el chico con quien trabajo",
+                      "парень, с которым я работаю"
+                    ],
+                    [
+                      "las chicas con quienes vivo",
+                      "девушки, с которыми я живу (по роду не меняется)"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "3. Не повторяем название",
+              "step": "Перед связкой нет повторённого существительного",
+              "question": "ШАГ 2: Подразумеваем конкретный предмет или целую мысль / слова?",
+              "branches": [
+                {
+                  "cond": "Конкретный уже названный предмет / человек",
+                  "verdict": "EL / LA / LOS / LAS QUE",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "¿Cuál es tu maleta? — La que tiene ruedas.",
+                      "Та, у которой есть колёса (la maleta → la que)."
+                    ],
+                    [
+                      "El que me prestó Antonio.",
+                      "Та книга, которую мне одолжил Антонио (el libro → el que)."
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Мысль, желание, содержание слов (без сущ.)",
+                  "verdict": "LO QUE (средний род)",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "Lo que tú quieres es imposible.",
+                      "То, что ты хочешь, невозможно."
+                    ],
+                    [
+                      "Recuerdo lo que dijiste ayer.",
+                      "Я помню то, что ты вчера сказал."
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "duel",
+          "title": "Арена смыслов: el / la que vs lo que vs quien",
+          "span": 2,
+          "sides": [
+            {
+              "heading": "el / la / los / las que",
+              "badge": "конкретное существительное",
+              "tone": "violet",
+              "chips": [
+                "el libro → el que",
+                "la maleta → la que",
+                "del que / al que"
+              ],
+              "examples": [
+                [
+                  "Recuerdo el libro que me diste.",
+                  "Речь о конкретной названной книге."
+                ],
+                [
+                  "La que tiene ruedas.",
+                  "Заменяем уже названную la maleta."
+                ]
+              ]
+            },
+            {
+              "heading": "lo que",
+              "badge": "мысль / слова / факт",
+              "tone": "mint",
+              "chips": [
+                "lo que dijiste",
+                "lo que tú quieres"
+              ],
+              "examples": [
+                [
+                  "Recuerdo lo que dijiste.",
+                  "Помню содержание сказанного (не конкретный предмет!)."
+                ],
+                [
+                  "Lo que tú quieres es imposible.",
+                  "Не меняется по роду и числу."
+                ]
+              ]
+            },
+            {
+              "heading": "quien / quienes",
+              "badge": "только о людях",
+              "tone": "peach",
+              "chips": [
+                "con quien",
+                "con quienes",
+                "Ana, quien…"
+              ],
+              "examples": [
+                [
+                  "el chico con quien trabajo",
+                  "О человеке после предлога."
+                ],
+                [
+                  "las chicas con quienes vivo",
+                  "О нескольких людях добавляем -es."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "traps",
+          "title": "Главные ловушки темы",
+          "span": 1,
+          "items": [
+            {
+              "wrong": "El libro que lo estoy leyendo",
+              "right": "El libro que estoy leyendo",
+              "why": "Связка que уже заменяет el libro — лишнее местоимение lo после неё не добавляем!"
+            },
+            {
+              "wrong": "El chico que trabajo con él",
+              "right": "El chico con el que trabajo · con quien trabajo",
+              "why": "Предлог уходит в начало перед связкой, а повтор con él в конце фразы убираем."
+            },
+            {
+              "wrong": "el chico qué vive aquí / de el que",
+              "right": "el chico que vive aquí · del que",
+              "why": "Относительное que пишется без тильды, а de + el и a + el сливаются в del и al."
+            }
+          ]
+        }
+      ],
+      "takeaway": "Не дублируй заменённое слово (без лишнего lo и con él), выноси предлог перед связкой и различай конкретный предмет (el / la que) и содержание слов (lo que)."
+    }
   }
 }

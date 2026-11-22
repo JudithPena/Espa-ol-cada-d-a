@@ -1059,6 +1059,202 @@
           ]
         ]
       }
-    ]
+    ],
+    "cheatSheet": {
+      "archetype": "Дерево выбора (кто / что) + Симулятор порядка отрицания",
+      "lead": "Четыре неизменяемых слова для неизвестного человека или вещи — плюс строгое правило позиции отрицания относительно глагола.",
+      "pills": [
+        [
+          "alguien / nadie",
+          "только о человеке"
+        ],
+        [
+          "algo / nada",
+          "о вещи, событии или количестве"
+        ],
+        [
+          "не меняются",
+          "нет рода и множественного числа"
+        ]
+      ],
+      "blocks": [
+        {
+          "kind": "tree",
+          "title": "Алгоритм выбора: alguien, algo, nadie, nada",
+          "subtitle": "ШАГ 1: О ком или о чём идёт речь?",
+          "span": 3,
+          "nodes": [
+            {
+              "tab": "1. О человеке 👤",
+              "step": "Речь о неизвестном человеке",
+              "question": "ШАГ 2: Человек есть (или спрашиваем) или его нет?",
+              "branches": [
+                {
+                  "cond": "Есть кто-то / вопрос",
+                  "verdict": "ALGUIEN",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Hay alguien en la puerta.",
+                      "У двери кто-то есть."
+                    ],
+                    [
+                      "¿Hay alguien ahí?",
+                      "Там кто-нибудь есть?"
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Никого нет (отрицание)",
+                  "verdict": "NADIE",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "No hay nadie en la habitación.",
+                      "В комнате никого нет."
+                    ],
+                    [
+                      "Nadie ha venido.",
+                      "Никто не пришёл."
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "2. О вещи / событии 📦",
+              "step": "Речь о предмете, событии или действии",
+              "question": "ШАГ 2: Что-то есть (или спрашиваем) или ничего нет?",
+              "branches": [
+                {
+                  "cond": "Есть что-то / вопрос",
+                  "verdict": "ALGO",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Hay algo en la caja.",
+                      "В коробке что-то есть."
+                    ],
+                    [
+                      "¿Hay algo en la caja?",
+                      "В коробке что-нибудь есть?"
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Ничего нет (отрицание)",
+                  "verdict": "NADA",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "No hay nada en la caja.",
+                      "В коробке ничего нет."
+                    ],
+                    [
+                      "No he hecho nada.",
+                      "Я ничего не сделал."
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "3. Небольшое количество 🧀",
+              "step": "Сколько осталось сыра, воды, молока или хлеба",
+              "question": "ШАГ 2: Называем сам предмет или опускаем его?",
+              "branches": [
+                {
+                  "cond": "После слова идёт существительное",
+                  "verdict": "ALGO DE / NADA DE + сущ.",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Queda algo de queso.",
+                      "Осталось немного сыра."
+                    ],
+                    [
+                      "No queda nada de leche.",
+                      "Молока совсем не осталось."
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Предмет уже назван (короткий ответ)",
+                  "verdict": "ALGO / NADA (без de!)",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "¿Queda pan? — Queda algo.",
+                      "Хлеб остался? — Немного."
+                    ],
+                    [
+                      "¿Y leche? — No queda nada.",
+                      "А молоко? — Совсем не осталось."
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "shift",
+          "title": "Симулятор: два места для nadie и nada",
+          "subtitle": "Переключай позицию отрицательного слова относительно глагола:",
+          "span": 2,
+          "positions": [
+            "ДО глагола (без no)",
+            "ПОСЛЕ глагола (с no впереди)"
+          ],
+          "shiftPairs": [
+            {
+              "variants": [
+                "Nadie ha venido.",
+                "No ha venido nadie."
+              ],
+              "ru": "Никто не пришёл."
+            },
+            {
+              "variants": [
+                "Nadie me ha visto.",
+                "No me ha visto nadie."
+              ],
+              "ru": "Меня никто не видел."
+            },
+            {
+              "variants": [
+                "Nada ha cambiado.",
+                "No ha cambiado nada."
+              ],
+              "ru": "Ничего не изменилось."
+            }
+          ],
+          "note": "Не добавляй no после nadie / nada перед глаголом (нельзя: Nadie no ha venido) и не теряй no, если nadie / nada стоит после глагола."
+        },
+        {
+          "kind": "traps",
+          "title": "Главные ловушки темы",
+          "span": 1,
+          "items": [
+            {
+              "wrong": "Ha venido nadie / He hecho nada",
+              "right": "No ha venido nadie · No he hecho nada",
+              "why": "Перед глаголом обязательно должно стоять отрицание: если nadie или nada после глагола, впереди нужно no."
+            },
+            {
+              "wrong": "¿Queda pan? — Queda algo de · No queda nada leche",
+              "right": "Queda algo · No queda nada de leche",
+              "why": "Предлог de нужен только тогда, когда сразу после algo или nada идёт существительное."
+            },
+            {
+              "wrong": "alga de agua / nadies",
+              "right": "algo de agua · nadie",
+              "why": "Все четыре слова (alguien, algo, nadie, nada) никогда не меняются по роду и числу."
+            }
+          ]
+        }
+      ],
+      "takeaway": "Разделяй человека (alguien / nadie) и вещь (algo / nada), следи за no перед глаголом и добавляй de только прямо перед существительным."
+    }
   }
 }

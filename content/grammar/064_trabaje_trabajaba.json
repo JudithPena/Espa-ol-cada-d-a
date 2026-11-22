@@ -1365,6 +1365,218 @@
         }
       ],
       "takeaway": "Спроси себя: это событие (что случилось?) или фон и привычка (как было, что шло, как обычно бывало?)."
+    },
+    "cheatSheet": {
+      "archetype": "Дуэль рассказа: Событие (Indefinido) vs Фон и привычка (Imperfecto)",
+      "lead": "В рассказе о прошлом indefinido двигает сюжет (что случилось?), а imperfecto рисует привычки, процесс и декорации вокруг.",
+      "pills": [
+        [
+          "Сюжет и 1 случай",
+          "trabajé (indefinido)"
+        ],
+        [
+          "Привычка и фон",
+          "trabajaba (imperfecto)"
+        ],
+        [
+          "Фон + событие",
+          "Dormía cuando sonó"
+        ]
+      ],
+      "blocks": [
+        {
+          "kind": "duel",
+          "title": "Арена дуэли: Indefinido (событие) vs Imperfecto (фон и привычка)",
+          "span": 3,
+          "sides": [
+            {
+              "heading": "INDEFINIDO (trabajé) — что случилось",
+              "badge": "один раз · целиком · сюжет",
+              "tone": "peach",
+              "chips": [
+                "ayer",
+                "el domingo",
+                "la semana pasada",
+                "aquella tarde",
+                "hace un mes"
+              ],
+              "examples": [
+                [
+                  "El domingo fuimos al campo.",
+                  "В воскресенье мы ездили за город (один случай)."
+                ],
+                [
+                  "El verano pasado estuvimos en Managua.",
+                  "Прошлым летом мы побывали в Манагуа (завершённая поездка)."
+                ],
+                [
+                  "Los ladrones entraron.",
+                  "Воры вошли (событие сюжета)."
+                ]
+              ]
+            },
+            {
+              "heading": "IMPERFECTO (trabajaba) — как было и что шло",
+              "badge": "обычно · в развитии · декорации",
+              "tone": "violet",
+              "chips": [
+                "normalmente",
+                "siempre",
+                "todos los días",
+                "los domingos",
+                "mientras"
+              ],
+              "examples": [
+                [
+                  "Los domingos íbamos al campo.",
+                  "По воскресеньям мы ездили за город (привычка)."
+                ],
+                [
+                  "Estábamos en Managua cuando comenzó la huelga.",
+                  "Мы были в Манагуа (фон), когда началась забастовка."
+                ],
+                [
+                  "Era alto, tenía los ojos verdes y llevaba una gorra negra.",
+                  "Он был высокий, с зелёными глазами и в чёрной кепке."
+                ]
+              ]
+            }
+          ],
+          "note": "Убери из рассказа фразы в imperfecto — останется сюжет. Убери indefinido — останется картина без действия."
+        },
+        {
+          "kind": "tree",
+          "title": "Алгоритм выбора в рассказе о прошлом",
+          "subtitle": "Проверь три вопроса к действию в предложении:",
+          "span": 2,
+          "nodes": [
+            {
+              "tab": "1. Один раз или обычно?",
+              "step": "Проверяем повторяемость",
+              "question": "Это один конкретный случай или регулярная привычка?",
+              "branches": [
+                {
+                  "cond": "Один раз в конкретный момент (el domingo, aquella tarde)",
+                  "verdict": "Indefinido",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "La semana pasada comí con Luis.",
+                      "На прошлой неделе я пообедал с Луисом."
+                    ],
+                    [
+                      "Aquella tarde dimos un paseo por el centro.",
+                      "Тем вечером мы прогулялись по центру."
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Обычно, повторялось (de pequeña, todas las tardes)",
+                  "verdict": "Imperfecto",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "De pequeña, comía mucho chocolate.",
+                      "В детстве я ела много шоколада."
+                    ],
+                    [
+                      "Dábamos un paseo todas las tardes.",
+                      "Мы гуляли каждый вечер."
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "2. Фон + событие или цепочка?",
+              "step": "Два действия рядом (cuando / mientras)",
+              "question": "Одно действие шло фоном или оба случились по очереди?",
+              "branches": [
+                {
+                  "cond": "Шло фоном, и тут произошло событие",
+                  "verdict": "Imperfecto (фон) + Indefinido (событие)",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Los ladrones entraron mientras dormíamos la siesta.",
+                      "Воры вошли, пока мы спали после обеда."
+                    ],
+                    [
+                      "Dormía cuando sonó el teléfono.",
+                      "Я спал, когда зазвонил телефон."
+                    ]
+                  ]
+                },
+                {
+                  "cond": "События завершились одно за другим",
+                  "verdict": "Indefinido + Indefinido",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "Cuando llegó, cenamos.",
+                      "Когда он пришёл, мы поужинали."
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "3. Закрытый этап или декорации?",
+              "step": "Описание места, погоды или оценка периода",
+              "question": "Показываем обстановку вокруг или закрытый отрезок целиком?",
+              "branches": [
+                {
+                  "cond": "Отрезок с длительностью и концом / итог жизни",
+                  "verdict": "Indefinido",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Estuvimos un mes en Lima.",
+                      "Мы пробыли месяц в Лиме."
+                    ],
+                    [
+                      "Mi bisabuelo fue un gran pintor.",
+                      "Мой прадед был великим художником."
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Погода, внешность, обстоятельства вокруг",
+                  "verdict": "Imperfecto",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "Ayer fuimos a la playa. Hacía mucho calor y había mucha gente.",
+                      "Вчера мы ездили на пляж. Было очень жарко и многолюдно."
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "traps",
+          "title": "Ловушки артикля, mientras и cuando",
+          "span": 1,
+          "items": [
+            {
+              "wrong": "El domingo íbamos al campo · Los domingos fuimos",
+              "right": "El domingo fuimos · Los domingos íbamos",
+              "why": "Единственное число (el domingo) называет один день, а множественное (los domingos) — регулярную привычку."
+            },
+            {
+              "right": "Dormía cuando sonó ≠ Cuando llegó, cenamos",
+              "why": "Само слово cuando не задаёт время: смотри на смысл — фон или последовательность событий."
+            },
+            {
+              "right": "Mientras cenábamos, llamó Ana.",
+              "why": "После mientras («пока») обычно стоит imperfecto: это фоновое действие."
+            }
+          ]
+        }
+      ],
+      "takeaway": "Задай себе вопрос: это событие (что случилось? → trabajé) или привычка, процесс и декорации вокруг (как обычно было / что шло? → trabajaba)."
     }
   }
 }

@@ -1313,6 +1313,221 @@
         }
       ],
       "takeaway": "No не переключает наклонение автоматически. Вопрос, место отрицания и конкретность объекта важнее отдельного слова или артикля."
+    },
+    "cheatSheet": {
+      "archetype": "Дуэль наклонений (Indicativo vs Subjuntivo) + Дерево мнений и описаний",
+      "lead": "Наклонение решает не слово no и не артикль, а смысл: подтверждает ли говорящий мысль и описывает ли он конкретный объект.",
+      "pills": [
+        [
+          "Мнение: ДА",
+          "creo que viene · creo que no viene"
+        ],
+        [
+          "Мнение: НЕТ",
+          "no creo que venga"
+        ],
+        [
+          "Объект (que / donde)",
+          "конкретный (ind.) vs требование (subj.)"
+        ]
+      ],
+      "blocks": [
+        {
+          "kind": "duel",
+          "title": "Арена дуэли: Indicativo vs Subjuntivo",
+          "span": 3,
+          "sides": [
+            {
+              "heading": "INDICATIVO — подтверждаю мысль / описываю конкретный объект",
+              "badge": "принятое мнение или известный объект",
+              "tone": "mint",
+              "chips": [
+                "creo / pienso / parece que",
+                "creo que no…",
+                "es verdad / está claro que",
+                "конкретный объект"
+              ],
+              "examples": [
+                [
+                  "Creo que viene. · Creo que no viene.",
+                  "Думаю, он придёт / не придёт (мнение утверждается!)."
+                ],
+                [
+                  "Es evidente que Felipe no quiere ayudarnos.",
+                  "Очевидно, что Фелипе не хочет нам помогать."
+                ],
+                [
+                  "Conozco a un chico que toca el oboe.",
+                  "Я знаю юношу, который играет на гобое (конкретный человек)."
+                ]
+              ]
+            },
+            {
+              "heading": "SUBJUNTIVO — не принимаю мысль / задаю требование",
+              "badge": "отрицание мнения или поиск кандидата",
+              "tone": "violet",
+              "chips": [
+                "no creo / no pienso que",
+                "no es verdad / es falso / es mentira que",
+                "ещё не выбранный объект",
+                "no conozco a nadie que"
+              ],
+              "examples": [
+                [
+                  "Yo no creo que esté enfermo.",
+                  "Я не думаю, что вы больны."
+                ],
+                [
+                  "Es mentira que Felipe no quiera ayudarnos.",
+                  "Неправда, что Фелипе не хочет нам помогать."
+                ],
+                [
+                  "Necesito una persona que cuide a los niños.",
+                  "Мне нужен человек, который заботился бы о детях (требование)."
+                ]
+              ]
+            }
+          ],
+          "note": "Сохраняй предлог de в estar seguro de que (estoy seguro de que viene / no estoy seguro de que venga); у me parece que предлога нет."
+        },
+        {
+          "kind": "tree",
+          "title": "Дерево решений: мнение, истинность, описание и время",
+          "subtitle": "Выбери тип конструкции:",
+          "span": 2,
+          "nodes": [
+            {
+              "tab": "1. Мнение и вопрос",
+              "step": "Проверяем позицию говорящего, а не наличие слова no",
+              "question": "Говорящий утверждает мнение (или ждёт согласия) либо отвергает его?",
+              "branches": [
+                {
+                  "cond": "Подтверждаю мнение (даже с no после que) или вопрос просит согласиться",
+                  "verdict": "INDICATIVO",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "¿No piensas que es un poco tarde?",
+                      "Тебе не кажется, что уже поздновато?"
+                    ],
+                    [
+                      "Me parece que va a nevar.",
+                      "Мне кажется, пойдёт снег."
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Отрицаю само мнение или воспоминание (no creo / no parece / no recuerdo que)",
+                  "verdict": "SUBJUNTIVO",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "A mí no me parece que vaya a nevar.",
+                      "А мне так не кажется."
+                    ],
+                    [
+                      "No recuerdo que visitáramos el desierto.",
+                      "Я не помню, чтобы мы посетили пустыню."
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "2. Истинность и ложность",
+              "step": "Смотрим на смысл оценки истинности",
+              "question": "Подтверждаем факт или отказываемся признать его верным?",
+              "branches": [
+                {
+                  "cond": "Подтверждаю или проверяю (es verdad / cierto / evidente / está claro que)",
+                  "verdict": "INDICATIVO",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "¿Es verdad que Ángel es actor?",
+                      "Правда, что Анхель — актёр?"
+                    ],
+                    [
+                      "Estaba claro que Julián mentía.",
+                      "Было ясно, что Хулиан лгал."
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Не подтверждаю или отвергаю как ложь (no es verdad / no está claro / es falso / es mentira que)",
+                  "verdict": "SUBJUNTIVO",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "No es verdad que sea actor.",
+                      "Неправда, что он актёр."
+                    ],
+                    [
+                      "¿Es falso que el tren salga a las seis?",
+                      "Разве неверно, что поезд отправляется в шесть?"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "3. Описание (que / donde) и время",
+              "step": "Различаем конкретный объект и требование + выбираем время",
+              "question": "Объект конкретный или это условие поиска (сейчас, в прошлом, в условной ситуации)?",
+              "branches": [
+                {
+                  "cond": "Конкретный объект (артикль un и глагол buscar этому не мешают!)",
+                  "verdict": "INDICATIVO в нужном времени",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "Conocía un lugar que era perfecto para acampar.",
+                      "Я знал место, которое отлично подходило для кемпинга."
+                    ],
+                    [
+                      "Costa Rica es un país de América que no tiene ejército permanente.",
+                      "Коста-Рика — страна Америки, у которой нет постоянной армии."
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Требование к ещё не выбранному / ненайденному (сейчас vs прошлое / condicional)",
+                  "verdict": "Presente или Imperfecto de Subjuntivo",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "No conozco a nadie que toque el oboe. · ¿Hay algún país que no tenga ejército?",
+                      "Не знаю никого, кто играл бы на гобое. · Есть ли страна без армии?"
+                    ],
+                    [
+                      "Necesitaríamos un editor que supiera árabe.",
+                      "Нам понадобился бы редактор, который знал бы арабский (условие)."
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "traps",
+          "title": "Главные ловушки наклонения",
+          "span": 1,
+          "items": [
+            {
+              "wrong": "Creo que no venga · ¿No piensas que sea tarde? (ожидание согласия)",
+              "right": "Creo que no viene · ¿No piensas que es tarde?",
+              "why": "Слово no не включает subjuntivo автоматически: в creo que no viene отрицается факт, а не мнение; вопрос с ¿no crees? обычно просит согласиться."
+            },
+            {
+              "wrong": "Conozco a un chico que toque · Es falso = No es falso",
+              "right": "Conozco a un chico que toca · No es falso que conoce / conozca",
+              "why": "Артикль un не делает объект неизвестным, а при отрицании ложности (no es falso que) возможны оба наклонения по подаче смысла."
+            }
+          ]
+        }
+      ],
+      "takeaway": "No и артикль не решают выбор автоматически: сначала определи позицию говорящего (подтверждает / отвергает) и конкретность объекта, а затем отдельно подбери время."
     }
   }
 }

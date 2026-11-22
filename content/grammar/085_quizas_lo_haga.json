@@ -1416,6 +1416,219 @@
         }
       ],
       "takeaway": "Вероятность не равна факту. Наречие и конструкция с que могут требовать разных форм; в ответе учитывай смену говорящего."
+    },
+    "cheatSheet": {
+      "archetype": "Интерактивная шкала вероятности + Дуэль конструкций",
+      "lead": "Выбери степень вероятности и время события, а затем проверь конструкцию: оборот с que требует subjuntivo, а наречие допускает оба наклонения.",
+      "pills": [
+        [
+          "с que (puede que, es posible que)",
+          "всегда subjuntivo"
+        ],
+        [
+          "наречие (quizá, tal vez, posiblemente)",
+          "indicativo ИЛИ subjuntivo"
+        ],
+        [
+          "без que (es imposible)",
+          "+ инфинитив"
+        ]
+      ],
+      "blocks": [
+        {
+          "kind": "scale",
+          "title": "Интерактивная шкала вероятности",
+          "subtitle": "Выбери степень уверенности и переключи время события:",
+          "span": 3,
+          "nouns": [
+            "Настоящее",
+            "Будущее",
+            "Прошлое"
+          ],
+          "levels": [
+            {
+              "word": "es imposible que",
+              "label": "Невозможно",
+              "pct": 5,
+              "tone": "rose",
+              "rule": "Оборот с que → всегда SUBJUNTIVO",
+              "note": "Не добавляй лишнее no: само выражение уже отрицает возможность.",
+              "forms": [
+                [
+                  "Es imposible que esté ahora en casa.",
+                  "Невозможно, чтобы он сейчас был дома (presente de subj.)."
+                ],
+                [
+                  "Es imposible que ganemos. Jugamos muy mal.",
+                  "Невозможно, чтобы мы выиграли (presente de subj.)."
+                ],
+                [
+                  "Era imposible que llegara a tiempo.",
+                  "Было невозможно, чтобы он пришёл вовремя (imperfecto de subj.)."
+                ]
+              ]
+            },
+            {
+              "word": "es poco probable que",
+              "label": "Маловероятно",
+              "pct": 25,
+              "tone": "peach",
+              "rule": "Оборот с que → всегда SUBJUNTIVO",
+              "note": "Так же строится es improbable que.",
+              "forms": [
+                [
+                  "Es poco probable que tenga tiempo ahora.",
+                  "Маловероятно, что у него сейчас есть время."
+                ],
+                [
+                  "Es improbable que llueva mañana.",
+                  "Маловероятно, что завтра пойдёт дождь."
+                ],
+                [
+                  "Era poco probable que encontrara trabajo.",
+                  "Было маловероятно, что он найдёт работу."
+                ]
+              ]
+            },
+            {
+              "word": "puede que / es posible que",
+              "label": "Возможно (с que)",
+              "pct": 50,
+              "tone": "blue",
+              "rule": "Оборот с que → только SUBJUNTIVO",
+              "note": "Так же работает es probable que; при отрицании no ставится перед глаголом (puede que no salga).",
+              "forms": [
+                [
+                  "Puede que esté cansado.",
+                  "Возможно, он сейчас устал."
+                ],
+                [
+                  "Es posible que me llame esta noche.",
+                  "Возможно, она позвонит мне сегодня вечером."
+                ],
+                [
+                  "Puede que lo hiciera / hiciese anoche.",
+                  "Возможно, он сделал это вчера вечером."
+                ]
+              ]
+            },
+            {
+              "word": "quizá(s) / tal vez",
+              "label": "Возможно (наречие)",
+              "pct": 65,
+              "tone": "violet",
+              "rule": "Наречие без que → допустимы INDICATIVO и SUBJUNTIVO",
+              "note": "Quizá и quizás равноправны; так же работают posiblemente и probablemente.",
+              "forms": [
+                [
+                  "Llama a Ángel. Quizá esté / está en casa.",
+                  "Позвони Анхелю. Возможно, он дома."
+                ],
+                [
+                  "Probablemente cambie / cambiará hoy el tiempo.",
+                  "Вероятно, сегодня изменится погода."
+                ],
+                [
+                  "Quizá se acostaron / se acostaran pronto.",
+                  "Возможно, они рано легли (indefinido или imp. de subj.)."
+                ]
+              ]
+            },
+            {
+              "word": "seguramente",
+              "label": "Наверняка / скорее всего",
+              "pct": 90,
+              "tone": "mint",
+              "rule": "Уверенное предположение (но не 100% гарантия)",
+              "note": "Настоящее: ind./subj.; будущее: futuro simple; прошлое: времена indicativo.",
+              "forms": [
+                [
+                  "Seguramente está / esté en casa.",
+                  "Наверное, он дома."
+                ],
+                [
+                  "Seguramente lo haré esta noche.",
+                  "Наверное, я сделаю это сегодня вечером."
+                ],
+                [
+                  "Seguramente ha salido. / Lo compró en Perú.",
+                  "Наверное, он вышел / купил его в Перу."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "duel",
+          "title": "Общая возможность vs Конкретный исполнитель",
+          "span": 2,
+          "sides": [
+            {
+              "heading": "БЕЗ QUE → ИНФИНИТИВ (в общем)",
+              "badge": "исполнитель не назван",
+              "tone": "mint",
+              "chips": [
+                "es posible + инф.",
+                "es imposible + инф.",
+                "era imposible + инф."
+              ],
+              "examples": [
+                [
+                  "Es imposible descansar en este taller.",
+                  "В этой мастерской невозможно отдохнуть (вообще)."
+                ],
+                [
+                  "Era imposible engañar a Tomás.",
+                  "Томаса невозможно было обмануть."
+                ]
+              ]
+            },
+            {
+              "heading": "С QUE → SUBJUNTIVO (конкретный субъект)",
+              "badge": "личная форма глагола",
+              "tone": "violet",
+              "chips": [
+                "es posible que",
+                "es imposible que",
+                "puede que"
+              ],
+              "examples": [
+                [
+                  "Es imposible que tú descanses aquí.",
+                  "Невозможно, чтобы ты здесь отдохнул."
+                ],
+                [
+                  "Es posible que tengan ustedes razón.",
+                  "Возможно, вы правы."
+                ]
+              ]
+            }
+          ],
+          "note": "Для наличия безличное haber не меняется: puede que haya problemas, tal vez haya elecciones."
+        },
+        {
+          "kind": "traps",
+          "title": "Главные ловушки вероятности",
+          "span": 1,
+          "items": [
+            {
+              "wrong": "es imposible que viene / es posible que descansar",
+              "right": "es imposible que venga · es posible descansar",
+              "why": "После es imposible que нужен subjuntivo (уверенность ≠ indicativo), а перед инфинитивом que не ставится."
+            },
+            {
+              "wrong": "quizás que venga / probablemente que llueva",
+              "right": "quizá(s) venga / viene · tal vez (два слова)",
+              "why": "Наречия quizá(s), tal vez, posiblemente, probablemente ставятся без que и допускают оба наклонения."
+            },
+            {
+              "right": "¿Encontraré la cartera? — Seguramente la encontrarás. · Seguramente le gustas / gustes.",
+              "why": "В ответе меняй говорящего (я → ты), а у gustar согласуй глагол с тем, кто нравится, а не с le."
+            }
+          ]
+        }
+      ],
+      "takeaway": "Сначала распознай конструкцию: с que (puede que, es posible/imposible que) нужен subjuntivo; без que — либо инфинитив для общей возможности, либо наречие с выбором наклонения и времени."
     }
   }
 }

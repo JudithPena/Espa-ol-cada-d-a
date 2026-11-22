@@ -912,6 +912,195 @@
           "признак"
         ]
       ]
+    },
+    "cheatSheet": {
+      "archetype": "Шкала степени + Признак vs Действие",
+      "lead": "Сначала определи, оцениваешь признак или действие, а затем выбери нужный уровень на шкале от «совсем нет» до «слишком».",
+      "pills": [
+        [
+          "muy + признак",
+          "очень (прил. / нареч.)"
+        ],
+        [
+          "глагол + mucho",
+          "много (о действии)"
+        ],
+        [
+          "no … nada",
+          "совсем не"
+        ]
+      ],
+      "blocks": [
+        {
+          "kind": "scale",
+          "title": "Шкала степени и количества действия",
+          "subtitle": "Выбери уровень на шкале и переключи, что оцениваешь:",
+          "span": 3,
+          "nouns": [
+            "признак (прил. / нареч.)",
+            "действие (после глагола)"
+          ],
+          "levels": [
+            {
+              "word": "no … nada",
+              "label": "Нулевая степень",
+              "pct": 5,
+              "tone": "blue",
+              "rule": "No перед глаголом + nada подчёркивают полное отсутствие",
+              "note": "Работает и с признаком (no es nada caro), и с действием (no come nada).",
+              "forms": [
+                [
+                  "No es nada complicado.",
+                  "Это совсем не сложно."
+                ],
+                [
+                  "No he descansado nada.",
+                  "Я совсем не отдохнул."
+                ]
+              ]
+            },
+            {
+              "word": "poco / algo / un poco",
+              "label": "Низкая степень",
+              "pct": 28,
+              "tone": "mint",
+              "rule": "Algo / un poco — немного (признак есть); poco — мало",
+              "note": "Algo и un poco естественнее с нейтральными или нежелательными признаками.",
+              "forms": [
+                [
+                  "El café está algo frío. / Es poco amable.",
+                  "Кофе немного остыл. / Он мало любезен."
+                ],
+                [
+                  "Hoy he dormido poco. / Ha comido algo.",
+                  "Сегодня я мало спал. / Она что-то поела."
+                ]
+              ]
+            },
+            {
+              "word": "bastante",
+              "label": "Заметная / достаточная",
+              "pct": 58,
+              "tone": "peach",
+              "rule": "Довольно / достаточно — одна форма и для признака, и для действия",
+              "note": "Перед признаком и при глаголе bastante не меняется.",
+              "forms": [
+                [
+                  "Marta conduce bastante bien.",
+                  "Марта водит довольно хорошо."
+                ],
+                [
+                  "Mi vecina lee bastante.",
+                  "Моя соседка читает довольно много."
+                ]
+              ]
+            },
+            {
+              "word": "muy / mucho",
+              "label": "Высокая степень",
+              "pct": 82,
+              "tone": "violet",
+              "rule": "Перед признаком — muy; после глагола — mucho",
+              "note": "Главное разграничение темы: muy и mucho не заменяют друг друга.",
+              "forms": [
+                [
+                  "Ese mural es muy grande.",
+                  "Эта фреска очень большая."
+                ],
+                [
+                  "Mi vecina lee mucho.",
+                  "Моя соседка много читает."
+                ]
+              ]
+            },
+            {
+              "word": "demasiado",
+              "label": "Превышение меры",
+              "pct": 100,
+              "tone": "rose",
+              "rule": "Слишком — больше, чем подходит по ситуации",
+              "note": "Неизменяемая форма перед признаком и после глагола.",
+              "forms": [
+                [
+                  "Es demasiado tarde para salir.",
+                  "Выходить уже слишком поздно."
+                ],
+                [
+                  "Gasta demasiado.",
+                  "Тратит слишком много."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "duel",
+          "title": "Куда ставить слово степени: признак vs действие",
+          "span": 2,
+          "sides": [
+            {
+              "heading": "Перед прилагательным или наречием",
+              "badge": "muy · bastante · algo · poco · demasiado",
+              "tone": "violet",
+              "chips": [
+                "muy bien",
+                "bastante alto",
+                "un poco difícil",
+                "demasiado caro"
+              ],
+              "examples": [
+                [
+                  "Ese mural es muy grande.",
+                  "Слово степени стоит перед признаком."
+                ],
+                [
+                  "No es nada caro.",
+                  "Nada усиливает отрицание признака."
+                ]
+              ]
+            },
+            {
+              "heading": "Рядом с глаголом (после глагола)",
+              "badge": "mucho · bastante · algo · poco · demasiado",
+              "tone": "mint",
+              "chips": [
+                "lee mucho",
+                "ha comido algo",
+                "he dormido poco",
+                "no come nada"
+              ],
+              "examples": [
+                [
+                  "Mi vecina lee mucho.",
+                  "После глагола mucho не меняется по роду и числу."
+                ],
+                [
+                  "No he descansado nada.",
+                  "Полное отсутствие действия."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "traps",
+          "title": "Главные ловушки степени",
+          "span": 1,
+          "items": [
+            {
+              "wrong": "mucho grande / lee muy",
+              "right": "muy grande · lee mucho",
+              "why": "Muy усиливает прилагательное или наречие, а mucho оценивает количество действия при глаголе."
+            },
+            {
+              "wrong": "путать un poco и poco",
+              "right": "un poco difícil (немного) · poco cariñoso (мало)",
+              "why": "Algo / un poco говорят, что признак всё-таки присутствует, а poco — что его мало, не хватает."
+            }
+          ]
+        }
+      ],
+      "takeaway": "Сначала проверь часть речи: перед признаком ставь muy, после глагола — неизменяемое mucho; различай немного (algo / un poco) и мало (poco)."
     }
   }
 }

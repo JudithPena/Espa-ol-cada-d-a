@@ -1210,6 +1210,229 @@
         }
       ],
       "takeaway": "Ударение в dónde и cuándo сохраняется. Выбор времени зависит от точки зрения, а не от слова si."
+    },
+    "cheatSheet": {
+      "archetype": "Алгоритм связки + Машина сдвига вопросов",
+      "lead": "В косвенном вопросе убери внешние знаки ¿ ?, выбери связку (si или вопросительное слово с тильдой), перестрой участников и проверь время.",
+      "pills": [
+        [
+          "si (без тильды)",
+          "вопрос «да / нет»"
+        ],
+        [
+          "dónde · cómo · qué",
+          "тильда сохраняется"
+        ],
+        [
+          "usted → yo",
+          "проверь лицо"
+        ]
+      ],
+      "blocks": [
+        {
+          "kind": "tree",
+          "title": "Алгоритм: как ввести косвенный вопрос",
+          "subtitle": "Шаг 1: на какой вопрос нужно ответить?",
+          "span": 3,
+          "nodes": [
+            {
+              "tab": "1. Вопрос «да / нет»",
+              "step": "На исходный вопрос можно ответить «да» или «нет»",
+              "question": "Как присоединить вопрос к главному глаголу?",
+              "branches": [
+                {
+                  "cond": "После preguntar / querer saber / me gustaría saber",
+                  "verdict": "SI (без тильды)",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Me preguntó si tenía novio.",
+                      "Она спросила, есть ли у меня парень."
+                    ],
+                    [
+                      "Sara quiere saber si vas a ayudarla.",
+                      "Сара хочет знать, поможешь ли ты ей."
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Знаки вопроса ¿ ? внутри сообщения",
+                  "verdict": "УБИРАЕМ",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "¿Tienes novio? → Me preguntó si tenía novio.",
+                      "Косвенный вопрос становится частью обычной фразы."
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "2. Уточнение (где, как, когда...)",
+              "step": "В исходном вопросе есть вопросительное слово",
+              "question": "Что делаем с вопросительным словом и союзом que?",
+              "branches": [
+                {
+                  "cond": "dónde, cómo, cuándo, qué, quién, cuánto, adónde",
+                  "verdict": "ОСТАВЛЯЕМ С ТИЛЬДОЙ",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Me preguntó dónde vivía.",
+                      "Он спросил, где я живу."
+                    ],
+                    [
+                      "Le pregunté cómo se llamaba su hermano.",
+                      "Я спросил, как зовут его брата."
+                    ],
+                    [
+                      "Me gustaría saber qué pasó anoche.",
+                      "Я хотел бы знать, что произошло вчера вечером."
+                    ]
+                  ]
+                },
+                {
+                  "cond": "После quiero saber / desear saber",
+                  "verdict": "БЕЗ QUE перед словом",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "Quiere saber cuándo será el examen.",
+                      "Сразу вопросительное слово, без лишнего que."
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "3. Смена лица",
+              "step": "Определяем, кого спрашивали и кто пересказывает",
+              "question": "Как меняются формы глагола и местоимения?",
+              "branches": [
+                {
+                  "cond": "К тебе обращались на usted",
+                  "verdict": "USTED → YO",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "¿Habla algún idioma extranjero? → Me preguntaron si hablaba algún idioma extranjero.",
+                      "Форма hablaba здесь относится к yo."
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Обращались к вашей группе (vosotros)",
+                  "verdict": "VOSOTROS → NOSOTROS",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Me preguntó cuándo íbamos a reunirnos.",
+                      "Она спросила, когда мы собираемся встретиться."
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "transform",
+          "title": "Сдвиг времён в вопросе: из настоящего → из прошлого",
+          "span": 2,
+          "models": [
+            {
+              "badge": "Наст. → Imperfecto",
+              "heading": "Одновременно с вопросом",
+              "rule": "После quería saber / preguntó настоящее обычно переходит в imperfecto; актуальный факт может остаться в presente.",
+              "pairs": [
+                [
+                  "si hablas español",
+                  "si hablabas español",
+                  "говоришь ли ты по-испански"
+                ],
+                [
+                  "qué estás haciendo",
+                  "qué estabas haciendo",
+                  "что ты делаешь"
+                ],
+                [
+                  "¿Dónde vives?",
+                  "Me preguntó dónde vivía.",
+                  "Он спросил, где я живу."
+                ]
+              ]
+            },
+            {
+              "badge": "Прошл. → Pluscuamperfecto",
+              "heading": "Раньше момента вопроса",
+              "rule": "Perfecto и indefinido часто переходят в pluscuamperfecto; imperfecto описания обычно сохраняется.",
+              "pairs": [
+                [
+                  "si he acabado el cuadro",
+                  "si había acabado el cuadro",
+                  "закончил ли я картину"
+                ],
+                [
+                  "adónde fuimos el domingo",
+                  "adónde habíamos ido el domingo",
+                  "куда мы ездили в воскресенье"
+                ],
+                [
+                  "estaba conmigo ayer",
+                  "estaba conmigo el otro día",
+                  "была со мной на днях"
+                ]
+              ]
+            },
+            {
+              "badge": "Будущее и гипотеза",
+              "heading": "Futuro → condicional · ir a → iba a",
+              "rule": "Будущее отсчитывается от прошлого вопроса; уже условный condicional сохраняется.",
+              "pairs": [
+                [
+                  "cuándo será el examen",
+                  "cuándo sería el examen",
+                  "когда будет экзамен"
+                ],
+                [
+                  "si vamos a ir a la sierra",
+                  "si íbamos a ir a la sierra",
+                  "поедем ли мы в горы"
+                ],
+                [
+                  "si sería mejor quedar otro día",
+                  "si sería mejor quedar otro día",
+                  "не лучше ли встретиться в другой день"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "traps",
+          "title": "Ловушки косвенного вопроса",
+          "span": 1,
+          "items": [
+            {
+              "wrong": "Me preguntó sí tenía novio",
+              "right": "Me preguntó si tenía novio",
+              "why": "Связка вопроса si («ли») пишется без ударения; sí с тильдой означает «да»."
+            },
+            {
+              "wrong": "Me preguntó donde vivía",
+              "right": "Me preguntó dónde vivía",
+              "why": "Вопросительные слова dónde, cuándo, cómo, qué, quién, cuánto всегда сохраняют тильду в косвенном вопросе."
+            },
+            {
+              "wrong": "Quiere saber que si vienes",
+              "right": "Quiere saber si vienes",
+              "why": "После querer saber не ставь que перед si или вопросительным словом."
+            }
+          ]
+        }
+      ],
+      "takeaway": "Убери знаки ¿ ?, пиши si без тильды, сохраняй тильду в вопросительных словах (dónde, cómo, cuándo) и выбирай время по точке зрения рассказчика."
     }
   }
 }

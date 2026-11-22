@@ -1206,6 +1206,239 @@
         }
       ],
       "takeaway": "С alguien сравни ¿Has visto a alguien? и ¿Hay alguien?"
+    },
+    "cheatSheet": {
+      "archetype": "Навигатор предлогов a · de · en · sobre",
+      "lead": "Выбирай предлог по роли слова: получатель и конкретный человек берут a, владелец и материал — de, транспорт и язык — en, тема и примерный час — sobre.",
+      "pills": [
+        [
+          "Vi a Elena",
+          "личное a"
+        ],
+        [
+          "de Elvira · de porcelana",
+          "связь и материал"
+        ],
+        [
+          "en autobús · a pie",
+          "транспорт"
+        ],
+        [
+          "sobre las diez",
+          "около десяти"
+        ]
+      ],
+      "blocks": [
+        {
+          "kind": "tree",
+          "title": "Алгоритм выбора предлога: a, de, en или sobre?",
+          "subtitle": "Шаг 1: выбери смысл, который нужно выразить:",
+          "span": 3,
+          "nodes": [
+            {
+              "tab": "1. Человек, цель, способ (a)",
+              "step": "Получатель, человек, цель движения или манера",
+              "question": "Что стоит после глагола?",
+              "branches": [
+                {
+                  "cond": "Получатель (кому?) или конкретный человек / питомец (кого?)",
+                  "verdict": "СТАВИМ a",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Le presté mi portátil a Pedro.",
+                      "Получатель (кому?): a Pedro."
+                    ],
+                    [
+                      "Vi a Elena en la plaza.",
+                      "Конкретный человек (кого?): a Elena."
+                    ],
+                    [
+                      "Tengo que bañar a Lía.",
+                      "Животное с именем / член семьи."
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Цель после глагола движения или устойчивый способ",
+                  "verdict": "a + инфинитив / a mano, a lápiz",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "Vino a arreglar el grifo.",
+                      "Движение + цель (зачем пришёл)."
+                    ],
+                    [
+                      "Estas sandalias están hechas a mano.",
+                      "Способ: a mano, a máquina, a lápiz."
+                    ],
+                    [
+                      "Pedimos calamares a la romana.",
+                      "Способ приготовления: a la romana."
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "2. Владелец и свойства (de)",
+              "step": "Уточнение существительного и происхождение",
+              "question": "Какую связь ты показываешь?",
+              "branches": [
+                {
+                  "cond": "Владелец или происхождение (ser de)",
+                  "verdict": "ПРЕДЛОГ de",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Es el despacho de Elvira.",
+                      "Принадлежность (чей кабинет)."
+                    ],
+                    [
+                      "Somos de Costa Rica.",
+                      "Происхождение (из Коста-Рики)."
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Материал, содержимое, назначение, деталь или возраст",
+                  "verdict": "сущ. + de + уточнение",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "Es un jarrón de porcelana.",
+                      "Материал (фарфоровая ваза)."
+                    ],
+                    [
+                      "Es una tarta de chocolate.",
+                      "Содержимое (шоколадный торт)."
+                    ],
+                    [
+                      "gafas de sol · una niña de diez años",
+                      "Назначение и возраст."
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "3. Транспорт, язык, тема (en / sobre)",
+              "step": "Передвижение, язык, тема и приблизительное время",
+              "question": "Что именно ты называешь?",
+              "branches": [
+                {
+                  "cond": "Транспорт, язык или манера (en silencio)",
+                  "verdict": "ПРЕДЛОГ en (но a pie / a caballo)",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Vamos en autobús.",
+                      "Транспорт: en autobús, en tren."
+                    ],
+                    [
+                      "El folleto está en portugués.",
+                      "Язык: en portugués, en español."
+                    ],
+                    [
+                      "Volvimos a pie.",
+                      "Исключения: a pie, a caballo."
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Тема книги/разговора или примерный час",
+                  "verdict": "ПРЕДЛОГ sobre",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "un libro sobre viajes",
+                      "Тема («книга о путешествиях»)."
+                    ],
+                    [
+                      "Llegaré sobre las diez.",
+                      "Около десяти (а ровно — a las diez)."
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "duel",
+          "title": "Граница личного a: когда ставить, а когда нет?",
+          "span": 2,
+          "sides": [
+            {
+              "heading": "Нужно личное a",
+              "badge": "конкретный человек / питомец",
+              "tone": "mint",
+              "chips": [
+                "Vi a Elena",
+                "¿Has visto a alguien?",
+                "bañar a Lía"
+              ],
+              "examples": [
+                [
+                  "Vi a Elena en la plaza.",
+                  "Конкретный человек — прямое дополнение."
+                ],
+                [
+                  "¿Has visto a alguien?",
+                  "С глаголом ver перед alguien ставим a."
+                ]
+              ]
+            },
+            {
+              "heading": "Предлог a НЕ нужен",
+              "badge": "вещь · hay · любой кандидат",
+              "tone": "blue",
+              "chips": [
+                "Oí la canción",
+                "¿Hay alguien?",
+                "una secretaria"
+              ],
+              "examples": [
+                [
+                  "Oí la canción.",
+                  "Неодушевлённый предмет — без a."
+                ],
+                [
+                  "¿Hay alguien en el aula?",
+                  "После безличного hay предлога a нет."
+                ],
+                [
+                  "Necesitamos una secretaria.",
+                  "Поиск без конкретного лица — без a."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "traps",
+          "title": "Ловушки предлогов",
+          "span": 1,
+          "items": [
+            {
+              "wrong": "Volvimos en pie / en caballo",
+              "right": "Volvimos a pie · a caballo",
+              "why": "Обычный транспорт идёт с en (en autobús, en tren), а пешком и верхом — всегда с a."
+            },
+            {
+              "wrong": "¿Hay a alguien en el aula?",
+              "right": "¿Hay alguien en el aula?",
+              "why": "После hay личное a не ставится, даже если речь о человеке (сравни: ¿Has visto a alguien?)."
+            },
+            {
+              "wrong": "Llegaré a las diez (если «около»)",
+              "right": "a las diez (ровно) · sobre las diez (около)",
+              "why": "Точное время вводится через a, а приблизительное — через sobre."
+            }
+          ]
+        }
+      ],
+      "takeaway": "Проверяй три границы: 1) ¿Has visto a alguien? с личным a, но ¿Hay alguien? без a; 2) en autobús, но a pie и a caballo; 3) a las diez ровно, sobre las diez около."
     }
   }
 }

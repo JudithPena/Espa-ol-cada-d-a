@@ -1314,6 +1314,235 @@
           ]
         ]
       }
-    ]
+    ],
+    "cheatSheet": {
+      "archetype": "Навигатор вопросительных слов + Пары-близнецы",
+      "lead": "Уточняем место, время, количество, способ, причину и цель — всегда с тильдой и предлогом в начале вопроса.",
+      "pills": [
+        [
+          "dónde / adónde / cuándo",
+          "место, направление, время"
+        ],
+        [
+          "cuánto / -a / -os / -as",
+          "согласуется с существительным"
+        ],
+        [
+          "cómo / por qué / para qué",
+          "способ, причина, цель"
+        ]
+      ],
+      "blocks": [
+        {
+          "kind": "tree",
+          "title": "Навигатор по вопросительным словам",
+          "subtitle": "ШАГ 1: Что именно ты хочешь узнать?",
+          "span": 3,
+          "nodes": [
+            {
+              "tab": "1. Место и время 📍⏰",
+              "step": "Уточняем точку на карте или на шкале времени",
+              "question": "ШАГ 2: Нужен ли предлог перед dónde или cuándo?",
+              "branches": [
+                {
+                  "cond": "Где / куда / откуда / каким путём",
+                  "verdict": "DÓNDE · ADÓNDE · DE DÓNDE · POR DÓNDE",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "¿Dónde vive Graciela?",
+                      "Где живёт Грасиела? (о месте — только dónde!)"
+                    ],
+                    [
+                      "¿Adónde vais? / ¿A dónde vais?",
+                      "Куда вы идёте? (направление; можно и ¿Dónde vais?)"
+                    ],
+                    [
+                      "¿De dónde eres? · ¿Por dónde pasa el río?",
+                      "Откуда ты? · Через какие места проходит река?"
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Когда / с каких пор / до каких пор",
+                  "verdict": "CUÁNDO · DESDE CUÁNDO · HASTA CUÁNDO",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "¿Cuándo te casas?",
+                      "Когда ты женишься / выходишь замуж?"
+                    ],
+                    [
+                      "¿Desde cuándo estudias español?",
+                      "С каких пор ты учишь испанский?"
+                    ],
+                    [
+                      "¿Hasta cuándo vas a estar aquí?",
+                      "До какого времени ты здесь пробудешь?"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "2. Количество 🔢",
+              "step": "Спрашиваем «сколько?»",
+              "question": "ШАГ 2: Есть ли существительное (или оно подразумевается)?",
+              "branches": [
+                {
+                  "cond": "С существительным (или без повтора названного)",
+                  "verdict": "CUÁNTO / CUÁNTA / CUÁNTOS / CUÁNTAS",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "¿Cuánto tiempo necesitas?",
+                      "Сколько времени тебе нужно? (м.р., ед.ч.)"
+                    ],
+                    [
+                      "¿Cuánta gente ha venido?",
+                      "Сколько людей пришло? (la gente — ж.р., ед.ч.!)"
+                    ],
+                    [
+                      "¿Cuántos años? · ¿Cuántas horas?",
+                      "Сколько лет? · Сколько часов?"
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Цена, вес, длительность (без существительного)",
+                  "verdict": "CUÁNTO (неизменно)",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "¿Cuánto vale?",
+                      "Сколько это стоит?"
+                    ],
+                    [
+                      "¿Cuánto pesas? · ¿Cuánto se tarda?",
+                      "Сколько ты весишь? · Сколько это занимает?"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "3. Способ, причина, цель 💬🎯",
+              "step": "Как, какой, почему или зачем",
+              "question": "ШАГ 2: О чём именно вопрос?",
+              "branches": [
+                {
+                  "cond": "Способ действия, состояние (estar), характер (ser), имя",
+                  "verdict": "¿CÓMO…?",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "¿Cómo fue Javier a Brasil? — En avión.",
+                      "Как (каким способом) Хавьер добрался?"
+                    ],
+                    [
+                      "¿Cómo están los enfermos? · ¿Cómo es Ana?",
+                      "Как себя чувствуют? · Какая Ана по характеру?"
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Причина («почему?») → ответ «потому что»",
+                  "verdict": "¿POR QUÉ…? → PORQUE",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "¿Por qué no viniste ayer? — Porque estaba cansada.",
+                      "В вопросе раздельно и с тильдой, в ответе слитно."
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Цель или назначение («зачем? для чего?»)",
+                  "verdict": "¿PARA QUÉ…? → PARA",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "¿Para qué necesitas la plancha? — Para planchar.",
+                      "Зачем тебе утюг? — Чтобы погладить."
+                    ],
+                    [
+                      "¿Para qué sirve este botón?",
+                      "Для чего нужна эта кнопка?"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "twins",
+          "title": "Пары-близнецы: тонкая граница смысла",
+          "subtitle": "Сравни пары вопросов, которые чаще всего путают:",
+          "span": 2,
+          "pairs": [
+            [
+              "¿Dónde está?",
+              "где находится (место)",
+              "¿Adónde vais?",
+              "куда идёте (направление)"
+            ],
+            [
+              "¿Por qué?",
+              "почему (вопрос: 2 слова + тильда)",
+              "Porque…",
+              "потому что (ответ: слитно, без тильды)"
+            ],
+            [
+              "¿Por qué estudias?",
+              "почему (причина)",
+              "¿Para qué sirve?",
+              "зачем / для чего (цель, назначение)"
+            ],
+            [
+              "¿Cómo es Ana?",
+              "какая она по характеру (ser)",
+              "¿Cómo están?",
+              "в каком они состоянии (estar)"
+            ],
+            [
+              "¿Cuánta gente?",
+              "ж.р., ед.ч. (la gente)",
+              "¿Cuántas chicas?",
+              "ж.р., мн.ч. (las chicas)"
+            ],
+            [
+              "¿Con cuántos amigos vas?",
+              "предлог в начале вопроса",
+              "¿Dónde trabaja Sebastián?",
+              "имя — после глагола"
+            ]
+          ]
+        },
+        {
+          "kind": "traps",
+          "title": "Главные ловушки темы",
+          "span": 1,
+          "items": [
+            {
+              "wrong": "¿Adónde está tu casa?",
+              "right": "¿Dónde está tu casa?",
+              "why": "Adónde (куда) используется только при движении; о месте нахождения спрашиваем строго ¿Dónde?"
+            },
+            {
+              "wrong": "¿Cuántos gente ha venido?",
+              "right": "¿Cuánta gente ha venido?",
+              "why": "Слово la gente (люди) в испанском женского рода единственного числа, поэтому cuánta."
+            },
+            {
+              "wrong": "¿Porque no vienes? / — Por qué estoy cansado.",
+              "right": "¿Por qué no vienes? — Porque estoy cansado.",
+              "why": "В вопросе por qué пишем раздельно и с тильдой над é, а в ответе porque — слитно и без тильды."
+            }
+          ]
+        }
+      ],
+      "takeaway": "Ставь тильду во всех вопросительных словах, выноси предлог в начало, согласуй cuánto с существительным и чётко различай ¿por qué? (причина) и ¿para qué? (цель)."
+    }
   }
 }

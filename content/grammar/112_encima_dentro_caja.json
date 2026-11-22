@@ -1111,6 +1111,232 @@
         }
       ],
       "takeaway": "Проверяй последнее слово оборота, чтобы получить нужную форму al или del."
+    },
+    "cheatSheet": {
+      "archetype": "Навигатор локаций + Предлог на стыке (del / al)",
+      "lead": "Назови положение предмета относительно ориентира и обязательно проверь последнее слово оборота (de → del, a → al).",
+      "pills": [
+        [
+          "encima de · dentro de",
+          "ориентир через de (del)"
+        ],
+        [
+          "junto a · frente a",
+          "ориентир через a (al)"
+        ],
+        [
+          "detrás de mí · junto a ti",
+          "человек как ориентир"
+        ]
+      ],
+      "blocks": [
+        {
+          "kind": "tree",
+          "title": "Навигатор пространственных оборотов",
+          "subtitle": "Выбери ось расположения предмета:",
+          "span": 3,
+          "nodes": [
+            {
+              "tab": "1. Поверхность и граница",
+              "step": "Относительно верха/низа или стенок",
+              "question": "Где предмет: сверху/снизу или внутри/снаружи?",
+              "branches": [
+                {
+                  "cond": "На поверхности или над ↔ снизу",
+                  "verdict": "ENCIMA DE / DEBAJO DE",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "Los documentos están encima de la mesa.",
+                      "Документы лежат на столе."
+                    ],
+                    [
+                      "Las zapatillas están debajo de la cama.",
+                      "Тапочки под кроватью."
+                    ]
+                  ]
+                },
+                {
+                  "cond": "По эту или по ту сторону границы",
+                  "verdict": "DENTRO DE / FUERA DE",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Las llaves están dentro del cajón.",
+                      "Ключи внутри ящика (de + el = del)."
+                    ],
+                    [
+                      "La leche está fuera de la nevera.",
+                      "Молоко стоит вне холодильника."
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "2. Расстояние, соседство, круг",
+              "step": "Как далеко и с какой стороны находится объект?",
+              "question": "Речь о расстоянии, соседстве, положении напротив или вокруг?",
+              "branches": [
+                {
+                  "cond": "Недалеко ↔ далеко",
+                  "verdict": "CERCA DE / LEJOS DE",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "El metro queda cerca de mi casa.",
+                      "Метро недалеко от моего дома."
+                    ],
+                    [
+                      "El barco está lejos de la costa.",
+                      "Корабль далеко от берега."
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Прямо рядом",
+                  "verdict": "JUNTO A / AL LADO DE",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Hay una panadería junto a la farmacia.",
+                      "Рядом с аптекой есть пекарня."
+                    ],
+                    [
+                      "Hay un banco junto al cine.",
+                      "Рядом с кинотеатром (a + el = al)."
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Напротив / со всех сторон",
+                  "verdict": "FRENTE A · ENFRENTE DE · ALREDEDOR DE",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "frente al cine / enfrente del cine",
+                      "напротив кинотеатра (разные предлоги!)"
+                    ],
+                    [
+                      "Hay bancos alrededor de la plaza.",
+                      "Вокруг площади стоят скамейки."
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "3. Спереди, сзади и люди",
+              "step": "Положение относительно стороны или человека",
+              "question": "Ориентир — предмет или человек (я, ты, мы)?",
+              "branches": [
+                {
+                  "cond": "Перед (передняя сторона) ↔ за",
+                  "verdict": "DELANTE DE / DETRÁS DE",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "Estás delante del televisor.",
+                      "Ты стоишь перед телевизором."
+                    ],
+                    [
+                      "El parque está detrás de la escuela.",
+                      "Парк находится за школой."
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Человек после de или a",
+                  "verdict": "MÍ (´) / TI / ELLA / NOSOTROS",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Ponte detrás de mí.",
+                      "Встань за мной (mí с тильдой!)."
+                    ],
+                    [
+                      "Se sentaron junto a ti.",
+                      "Они сели рядом с тобой (ti без тильды!)."
+                    ],
+                    [
+                      "delante de nosotros · junto a usted",
+                      "остальные лица сохраняют обычную форму"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "duel",
+          "title": "Какой предлог замыкает оборот: de (→ del) vs a (→ al)",
+          "span": 2,
+          "sides": [
+            {
+              "heading": "Заканчиваются на DE (перед el → del)",
+              "badge": "большинство оборотов",
+              "tone": "mint",
+              "chips": [
+                "encima / debajo de",
+                "dentro / fuera de",
+                "cerca / lejos de",
+                "al lado de",
+                "enfrente de",
+                "alrededor de",
+                "delante / detrás de"
+              ],
+              "examples": [
+                [
+                  "dentro del cajón · delante del televisor",
+                  "de + el = del; с la, los, las пишется отдельно."
+                ],
+                [
+                  "enfrente del cine · alrededor del museo",
+                  "Перед el всегда проверяй del."
+                ]
+              ]
+            },
+            {
+              "heading": "Заканчиваются на A (перед el → al)",
+              "badge": "только два оборота темы",
+              "tone": "violet",
+              "chips": [
+                "junto a",
+                "frente a"
+              ],
+              "examples": [
+                [
+                  "Hay un banco junto al cine.",
+                  "junto a + el = junto al."
+                ],
+                [
+                  "frente al cine",
+                  "frente a подчёркивает положение напротив, а delante de — переднюю сторону."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "traps",
+          "title": "Главные ловушки локаций",
+          "span": 1,
+          "items": [
+            {
+              "wrong": "junto del cine / frente del cine",
+              "right": "junto al cine · frente al cine (но enfrente del cine)",
+              "why": "При замене похожих оборотов смотри на конечный предлог: junto a и frente a дают al, а al lado de и enfrente de — del."
+            },
+            {
+              "wrong": "detrás de yo / junto a tí",
+              "right": "detrás de mí · junto a ti",
+              "why": "После предлога для «я» используется mí со знаком ударения, а для «ты» — ti без тильды."
+            }
+          ]
+        }
+      ],
+      "takeaway": "Проверяй последнее слово оборота (de → del или a → al), а если ориентир — человек, ставь mí с тильдой и ti без тильды."
     }
   }
 }

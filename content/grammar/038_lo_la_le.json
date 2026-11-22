@@ -1508,7 +1508,216 @@
         "lo и допустимое le",
         "Lo veo. / Le veo."
       ]
-    ]
+    ],
+    "cheatSheet": {
+      "archetype": "Алгоритм выбора LO / LA / LE + Конструктор ролей",
+      "lead": "Предлог a стоит и с прямым, и с косвенным дополнением, поэтому форму выбираем по смыслу: кого видят, кому дают или целую мысль.",
+      "pills": [
+        [
+          "lo · la · los · las",
+          "прямой объект (кого? что?)"
+        ],
+        [
+          "le · les (→ se)",
+          "получатель (кому?)"
+        ],
+        [
+          "lo (средний род)",
+          "целая мысль или признак"
+        ]
+      ],
+      "blocks": [
+        {
+          "kind": "tree",
+          "title": "Интерактивный алгоритм: lo, la, los, las, le, les или se?",
+          "subtitle": "Шаг 1: что именно ты заменяешь в предложении?",
+          "span": 3,
+          "nodes": [
+            {
+              "tab": "1. Прямой объект (кого? что?)",
+              "step": "На кого или на что прямо направлено действие",
+              "question": "Шаг 2: это вещь, женщина или мужчина?",
+              "branches": [
+                {
+                  "cond": "Вещь или женщина (по испанскому роду и числу)",
+                  "verdict": "LO / LA / LOS / LAS",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Veo a Ana → La veo.",
+                      "Ана — та, кого видят (la)."
+                    ],
+                    [
+                      "El lápiz → Lo necesito. / Las gafas → Las busco.",
+                      "Род и число берём по испанскому слову."
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Мужчина или вежливое usted(es)",
+                  "verdict": "LO / LOS (допустимо LE / LES)",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "A mi padre lo he llamado. / Le he llamado.",
+                      "О мужчине допустимы оба варианта (leísmo)."
+                    ],
+                    [
+                      "Señora, le espero mañana.",
+                      "Вежливое le с usted; но в рассказе о женщине — la."
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "2. Получатель (кому?)",
+              "step": "Кому дают, дарят, говорят, одалживают, у кого болит",
+              "question": "Шаг 2: заменяем только получателя или и предмет тоже?",
+              "branches": [
+                {
+                  "cond": "Только получатель (мужчина или женщина)",
+                  "verdict": "LE (один) / LES (несколько)",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Doy un libro a Ana → Le doy un libro.",
+                      "Получательнице-женщине тоже le, не la."
+                    ],
+                    [
+                      "A Elena le duele la cabeza. / ¿Qué le pasa a Elsa?",
+                      "С doler и pasar всегда le / les."
+                    ]
+                  ]
+                },
+                {
+                  "cond": "И получатель, и сам предмет вместе",
+                  "verdict": "SE + LO / LA / LOS / LAS",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Le presto la chaqueta → Se la presto.",
+                      "Перед lo/la/los/las форма le/les становится se."
+                    ],
+                    [
+                      "Se lo he dicho a Juan.",
+                      "Se — Хуану, lo — сообщение."
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "3. Целая мысль или признак",
+              "step": "Заменяем всё сообщение, ситуацию или признак после ser / parecer",
+              "question": "Шаг 2: меняется ли форма по роду и числу людей?",
+              "branches": [
+                {
+                  "cond": "Сообщение или ситуация целиком",
+                  "verdict": "ВСЕГДА LO (средний род)",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "¿Sabes que Ana se casa? — Sí, lo sé.",
+                      "Lo = вся новость о свадьбе, не сама Ана."
+                    ],
+                    [
+                      "No lo sabía. / ¡Cuánto lo siento!",
+                      "У мысли нет рода, поэтому всегда lo."
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Признак после ser и parecer",
+                  "verdict": "ВСЕГДА LO (неизменяемое)",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "¿Es verdad que Ana es escritora? — Claro que lo es.",
+                      "Lo заменяет признак «писательница» и на la не меняется."
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "transform",
+          "title": "Конструктор контрастов: одна ситуация — разные роли",
+          "span": 2,
+          "models": [
+            {
+              "badge": "вижу vs даю",
+              "heading": "Предлог a есть в обеих фразах — решай по роли",
+              "rule": "Кого видят, любят, зовут → lo/la; кому дают, дарят, одалживают → le/les.",
+              "pairs": [
+                [
+                  "Veo a Ana",
+                  "La veo",
+                  "Вижу Ану (прямой объект)"
+                ],
+                [
+                  "Doy un libro a Ana",
+                  "Le doy un libro",
+                  "Даю книгу Ане (получатель)"
+                ],
+                [
+                  "Le presto la chaqueta",
+                  "Se la presto",
+                  "Одалживаю ей куртку (le + la → se la)"
+                ]
+              ]
+            },
+            {
+              "badge": "слово vs мысль",
+              "heading": "Конкретное существительное vs целое сообщение",
+              "rule": "У существительного есть род (la noticia → la), у целой мысли и признака после ser рода нет (lo).",
+              "pairs": [
+                [
+                  "La noticia",
+                  "No la entiendo",
+                  "Не понимаю эту новость (заменяет слово noticia)"
+                ],
+                [
+                  "Ana se va",
+                  "No lo entiendo",
+                  "Ана уезжает: не понимаю этого (ситуация → lo)"
+                ],
+                [
+                  "¿Ana es escritora?",
+                  "Claro que lo es",
+                  "Конечно, она писательница (признак после ser → lo)"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "traps",
+          "title": "Ловушки выбора lo / la / le",
+          "span": 1,
+          "items": [
+            {
+              "wrong": "A María la he dado un libro",
+              "right": "A María le he dado un libro",
+              "why": "Мария — получатель книги («кому?»), поэтому ставим le, а не la."
+            },
+            {
+              "wrong": "El diccionario le necesito",
+              "right": "El diccionario lo necesito",
+              "why": "Личное leísmo (Le veo о мужчине) на вещи не переносится: для вещей строго lo / la / los / las."
+            },
+            {
+              "wrong": "¿Ana es escritora? — Sí, la es",
+              "right": "Claro que lo es. / Sí, lo sé.",
+              "why": "Признак после ser / parecer и целое сообщение всегда заменяет неизменяемое lo."
+            }
+          ]
+        }
+      ],
+      "takeaway": "Сначала определи роль: прямое действие → lo/la/los/las, получатель → le/les (перед lo/la… → se), целая мысль или признак после ser → всегда lo."
+    }
   },
   "learningOrder": [
     "section:0",

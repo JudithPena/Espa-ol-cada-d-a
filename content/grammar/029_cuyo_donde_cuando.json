@@ -1281,6 +1281,222 @@
           ]
         ]
       }
-    ]
+    ],
+    "cheatSheet": {
+      "archetype": "Дерево выбора связки + Конструктор склейки фраз",
+      "lead": "Cuyo согласуется со словом ПОСЛЕ него, donde и adonde связывают место и направление, а cuando и en que — время. Все эти связки пишутся без тильды.",
+      "pills": [
+        [
+          "cuyo / cuya / cuyos / cuyas",
+          "согласуется со СЛЕДУЮЩИМ словом"
+        ],
+        [
+          "donde / adonde",
+          "место / направление (без тильды)"
+        ],
+        [
+          "cuando / en que",
+          "время (без тильды)"
+        ]
+      ],
+      "blocks": [
+        {
+          "kind": "tree",
+          "title": "Алгоритм выбора: cuyo, donde, adonde, cuando",
+          "subtitle": "ШАГ 1: Что именно мы уточняем во второй части фразы?",
+          "span": 3,
+          "nodes": [
+            {
+              "tab": "1. Чей предмет / родной",
+              "step": "Связываем человека с тем, что к нему относится",
+              "question": "ШАГ 2: Какого рода и числа слово СРАЗУ ПОСЛЕ cuyo?",
+              "branches": [
+                {
+                  "cond": "Единственное число (м.р. / ж.р.)",
+                  "verdict": "CUYO / CUYA (без артикля и su!)",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Tengo un amigo cuyo padre es fotógrafo.",
+                      "Отец — м.р., ед.ч. → cuyo padre."
+                    ],
+                    [
+                      "un chico cuya madre es médica",
+                      "Мать — ж.р., ед.ч. → cuya madre."
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Множественное число (м.р. / ж.р.)",
+                  "verdict": "CUYOS / CUYAS",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "cuyos hijos viven aquí",
+                      "Дети / сыновья — м.р., мн.ч. → cuyos hijos."
+                    ],
+                    [
+                      "para cuyas hijas compré esto",
+                      "Дочери — ж.р., мн.ч. → cuyas hijas."
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "2. Место или направление",
+              "step": "Уточняем место действия или точку движения",
+              "question": "ШАГ 2: Мы находимся в месте или движемся куда-то?",
+              "branches": [
+                {
+                  "cond": "Место, где что-то происходит (где?)",
+                  "verdict": "DONDE (= en el / la que)",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Esta es la casa donde vivo.",
+                      "Это дом, в котором я живу (не adonde!)."
+                    ],
+                    [
+                      "Esta es la cafetería donde nos conocimos.",
+                      "Это кафе, где мы познакомились."
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Направление движения (куда?)",
+                  "verdict": "ADONDE / A DONDE (или donde)",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "Esta es la piscina adonde van los niños.",
+                      "Бассейн, куда ходят дети."
+                    ],
+                    [
+                      "la piscina a donde voy",
+                      "То же в два слова (при движении подходит и donde)."
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "3. Время",
+              "step": "Уточняем момент или период времени",
+              "question": "ШАГ 2: Выделяем момент действия или уточняем слово (día, verano)?",
+              "branches": [
+                {
+                  "cond": "Выделяем сам момент действия",
+                  "verdict": "CUANDO (без тильды)",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Es a las dos cuando comemos.",
+                      "Обедаем именно в два часа."
+                    ]
+                  ]
+                },
+                {
+                  "cond": "После названия времени (verano, día, época)",
+                  "verdict": "EN QUE / EN EL QUE (естественнее всего)",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "El verano en que nos conocimos fue especial.",
+                      "Лето, когда мы познакомились, было особенным."
+                    ],
+                    [
+                      "Recuerdo el día en que nos conocimos.",
+                      "Помню день, когда мы познакомились."
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "transform",
+          "title": "Склейка двух предложений с предлогом",
+          "span": 2,
+          "models": [
+            {
+              "badge": "Предлог + cuyo",
+              "heading": "Предлог переходит перед cuyo, а su исчезает",
+              "rule": "Согласуй cuyo со словом после него, а предлог сохрани в начале связки.",
+              "pairs": [
+                [
+                  "Hicimos una fiesta en su casa.",
+                  "Es el profesor en cuya casa hicimos una fiesta.",
+                  "en su casa → en cuya casa (casa — ж.р.)."
+                ],
+                [
+                  "con su hermana",
+                  "con cuya hermana",
+                  "с его/её сестрой → с чьей сестрой."
+                ],
+                [
+                  "de sus libros",
+                  "de cuyos libros",
+                  "о его/её книгах → о чьих книгах."
+                ]
+              ]
+            },
+            {
+              "badge": "Место vs время",
+              "heading": "Один и тот же глагол — разные связки",
+              "rule": "Выбирай связку по слову, которое уточняешь: место → donde, время → en que.",
+              "pairs": [
+                [
+                  "la cafetería (место)",
+                  "la cafetería donde nos conocimos",
+                  "Кафе, где мы познакомились."
+                ],
+                [
+                  "el día (время)",
+                  "el día en que nos conocimos",
+                  "День, когда мы познакомились."
+                ]
+              ]
+            },
+            {
+              "badge": "Разговорная замена",
+              "heading": "Как сказать проще в живой речи",
+              "rule": "Cuyo чаще звучит в письме; в разговоре ту же мысль передают через que tiene, но никогда через que su.",
+              "pairs": [
+                [
+                  "una chica cuya hermana es pequeña",
+                  "Es una chica que tiene una hermana pequeña.",
+                  "Естественный разговорный вариант без cuyo."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "traps",
+          "title": "Главные ловушки темы",
+          "span": 1,
+          "items": [
+            {
+              "wrong": "el chico que su padre… / cuya la madre",
+              "right": "el chico cuyo padre… · cuya madre",
+              "why": "Сочетание que su — ошибка, а артикль или su после cuyo никогда не ставим."
+            },
+            {
+              "wrong": "una chica cuya padre (смотрят на chica)",
+              "right": "una chica cuyo padre",
+              "why": "Cuyo согласуется НЕ с владельцем, а со словом, которое стоит сразу после него (padre — м.р.)."
+            },
+            {
+              "wrong": "la casa adonde vivo / la casa dónde vivo",
+              "right": "la casa donde vivo · el día en que nos conocimos",
+              "why": "Для проживания (где?) только donde, а в относительных связках donde, adonde и cuando пишутся без тильды."
+            }
+          ]
+        }
+      ],
+      "takeaway": "Согласуй cuyo со следующим словом (перенося предлог в начало и убирая su), для места бери donde, для времени после дня/лета — en que, и не ставь тильду в связках."
+    }
   }
 }

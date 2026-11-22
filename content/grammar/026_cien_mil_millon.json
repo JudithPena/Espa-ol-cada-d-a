@@ -1692,6 +1692,223 @@
           ]
         ]
       }
-    ]
+    ],
+    "cheatSheet": {
+      "archetype": "Шкала разрядов (100 → 1 000 000) + Дуэль de / cien",
+      "lead": "Разбиваем большое число на разряды (миллионы → тысячи → остаток): сотни от 200 согласуются по роду, mil идёт без un, а millón — с un и предлогом de.",
+      "pills": [
+        [
+          "100 = cien",
+          "101–199 = ciento…"
+        ],
+        [
+          "200–900",
+          "-os (м.р.) / -as (ж.р.)"
+        ],
+        [
+          "mil",
+          "всегда без un"
+        ],
+        [
+          "un millón de",
+          "de только прямо перед сущ."
+        ]
+      ],
+      "blocks": [
+        {
+          "kind": "scale",
+          "title": "Интерактивная шкала разрядов: от 100 до миллиона",
+          "subtitle": "Выбери разряд и проверь форму с мужским родом, женским родом и датой:",
+          "span": 3,
+          "nouns": [
+            "euros / kilos (м.р.)",
+            "personas / páginas (ж.р.)",
+            "год / запятая"
+          ],
+          "levels": [
+            {
+              "word": "cien",
+              "label": "Ровно 100",
+              "pct": 15,
+              "tone": "blue",
+              "rule": "Cien не меняется по роду (cien euros, cien páginas)",
+              "note": "Короткая форма cien используется ровно для 100 и перед mil (cien mil).",
+              "forms": [
+                [
+                  "cien euros",
+                  "100 евро (одна форма для обоих родов)."
+                ],
+                [
+                  "cien páginas",
+                  "100 страниц (без окончания -as!)."
+                ],
+                [
+                  "cien mil euros",
+                  "100 000 евро (перед mil остаётся cien)."
+                ]
+              ]
+            },
+            {
+              "word": "ciento…",
+              "label": "101–199",
+              "pct": 35,
+              "tone": "mint",
+              "rule": "Если после 100 есть продолжение, пишем ciento (без y после ciento!)",
+              "note": "Союз y бывает только между десятком и единицами, никогда после ciento.",
+              "forms": [
+                [
+                  "ciento ocho kilos",
+                  "108 килограммов (без y после ciento)."
+                ],
+                [
+                  "ciento treinta y una páginas",
+                  "131 страница (ciento не меняется, una — ж.р.)."
+                ],
+                [
+                  "ciento cinco · 6,10 = seis coma diez",
+                  "105; запятую читаем coma или con (seis con diez)."
+                ]
+              ]
+            },
+            {
+              "word": "200–900",
+              "label": "Сотни от 200",
+              "pct": 55,
+              "tone": "peach",
+              "rule": "Согласуются по роду (-os / -as); особые основы: quinientos, setecientos, novecientos",
+              "note": "Запоминай три нестандартные основы: 500 quinientos, 700 setecientos, 900 novecientos.",
+              "forms": [
+                [
+                  "quinientos un euros",
+                  "501 евро (м.р.: quinientos + un)."
+                ],
+                [
+                  "trescientas mariposas · trescientas páginas",
+                  "300 бабочек · 300 страниц (ж.р.: -as)."
+                ],
+                [
+                  "mil novecientos ochenta y nueve",
+                  "1989 год (читаем целиком как обычное число)."
+                ]
+              ]
+            },
+            {
+              "word": "mil",
+              "label": "Тысячи",
+              "pct": 78,
+              "tone": "violet",
+              "rule": "Тысяча — просто mil (без un!); само слово mil не меняется",
+              "note": "Перед валютой или предметом сотни и окончание uno/una согласуются по роду.",
+              "forms": [
+                [
+                  "mil euros · dos mil seis",
+                  "1 000 евро · 2006 год (без un и без y!)."
+                ],
+                [
+                  "doscientas mil personas",
+                  "200 000 человек (сотни согласуем с personas)."
+                ],
+                [
+                  "doce de marzo de dos mil tres",
+                  "12 марта 2003 года (день + de + месяц + de + год)."
+                ]
+              ]
+            },
+            {
+              "word": "un millón",
+              "label": "Миллионы",
+              "pct": 100,
+              "tone": "rose",
+              "rule": "Millón — существительное: un millón / dos millones + de прямо перед названием",
+              "note": "Если после millones число продолжается (cien mil), предлог de исчезает!",
+              "forms": [
+                [
+                  "un millón de euros",
+                  "1 000 000 евро (сразу перед названием → de)."
+                ],
+                [
+                  "dos millones de personas",
+                  "2 000 000 человек (во мн.ч. millones без тильды)."
+                ],
+                [
+                  "dos millones cien mil euros",
+                  "2 100 000 евро (число продолжается → de не нужен!)."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "duel",
+          "title": "Две главные границы: cien vs ciento и millón de vs millón…",
+          "span": 2,
+          "sides": [
+            {
+              "heading": "Ровно 100 и круглые миллионы",
+              "badge": "cien / millón de",
+              "tone": "violet",
+              "chips": [
+                "cien euros",
+                "cien mil",
+                "dos millones de personas"
+              ],
+              "examples": [
+                [
+                  "Hay dos millones de personas.",
+                  "Сразу после millones идёт название → ставим de."
+                ],
+                [
+                  "Tiene cien páginas.",
+                  "Ровно 100 → короткая форма cien."
+                ]
+              ]
+            },
+            {
+              "heading": "Число продолжается дальше",
+              "badge": "ciento… / без de",
+              "tone": "mint",
+              "chips": [
+                "ciento cinco",
+                "dos millones cien mil euros",
+                "mil novecientos ochenta y nueve"
+              ],
+              "examples": [
+                [
+                  "Hay dos millones cien mil personas.",
+                  "После millones идут тысячи → de не нужен."
+                ],
+                [
+                  "Ciento veinte euros.",
+                  "После 100 есть продолжение → полная форма ciento."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "traps",
+          "title": "Главные ловушки темы",
+          "span": 1,
+          "items": [
+            {
+              "wrong": "un mil euros / dos mil y seis",
+              "right": "mil euros · dos mil seis",
+              "why": "Перед mil не добавляем un, а союз y никогда не ставится между тысячами/сотнями и остатком."
+            },
+            {
+              "wrong": "cincocientos / sietecientos / nuevecientos",
+              "right": "quinientos (500) · setecientos (700) · novecientos (900)",
+              "why": "У 500, 700 и 900 особые основы — запомни их отдельно."
+            },
+            {
+              "wrong": "veinte seis (для 2006) / dos millones de cien mil euros",
+              "right": "dos mil seis · dos millones cien mil euros",
+              "why": "Год читаем целиком как обычное число (не по парам), а de после millones нужен только прямо перед существительным."
+            }
+          ]
+        }
+      ],
+      "takeaway": "Собирай число по разрядам без лишних y: cien ровно для 100, сотни от 200 согласуй по роду, mil — без un, а de после millón ставь только прямо перед существительным."
+    }
   }
 }

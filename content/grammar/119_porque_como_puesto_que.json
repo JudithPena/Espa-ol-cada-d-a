@@ -1108,6 +1108,197 @@
         }
       ],
       "takeaway": "Место связки помогает показать, является ли причина фоном, ответом или новым пояснением."
+    },
+    "cheatSheet": {
+      "archetype": "Дерево причин + перестановка порядка фразы",
+      "lead": "Выбирай связку причины по её месту в предложении и типу дополнения: личная форма (porque / como / ya que), короткое имя или инфинитив (por / a causa de) или живой ответ (es que).",
+      "pills": [
+        [
+          "porque + ind.",
+          "после события"
+        ],
+        [
+          "Como…, …",
+          "только в начале"
+        ],
+        [
+          "por + имя / inf.",
+          "короткая причина"
+        ],
+        [
+          "Es que…",
+          "ответ в диалоге"
+        ]
+      ],
+      "blocks": [
+        {
+          "kind": "tree",
+          "title": "Какую конструкцию причины выбрать?",
+          "subtitle": "Определи, как ты оформляешь объяснение:",
+          "span": 3,
+          "nodes": [
+            {
+              "tab": "1. Личная форма глагола",
+              "step": "Целое придаточное с глаголом в indicativo",
+              "question": "Где стоит причина в предложении?",
+              "branches": [
+                {
+                  "cond": "После события (или до/после с ya que, puesto que)",
+                  "verdict": "porque · ya que · puesto que + INDICATIVO",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Volví porque olvidé la cartera.",
+                      "Новое объяснение после события."
+                    ],
+                    [
+                      "Ya que estás aquí, probemos juntos.",
+                      "Известное основание до главной части."
+                    ],
+                    [
+                      "Me quedo, puesto que todavía hay sitio.",
+                      "Основание после главной части."
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Фон в самом начале фразы (+ запятая)",
+                  "verdict": "Como + INDICATIVO, …",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Como hacía frío, cerramos la ventana.",
+                      "Причинное como стоит ТОЛЬКО в начале!"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "2. Имя или инфинитив",
+              "step": "Короткая причина без личной формы",
+              "question": "Что называет причину?",
+              "branches": [
+                {
+                  "cond": "Существительное (обстоятельство)",
+                  "verdict": "por / a causa de + имя",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Cancelaron el vuelo por la niebla.",
+                      "Коротко: из-за тумана."
+                    ],
+                    [
+                      "La carretera está cerrada a causa de las obras.",
+                      "Официальнее: из-за работ."
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Действие (за что / из-за чего)",
+                  "verdict": "por + ИНФИНИТИВ",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "La felicitaron por ganar la carrera.",
+                      "За победу в гонке."
+                    ],
+                    [
+                      "por llegar tarde",
+                      "Из-за опоздания."
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "3. Ответ в диалоге (Es que)",
+              "step": "Естественное объяснение отказа или задержки",
+              "question": "К какому времени относится объяснение?",
+              "branches": [
+                {
+                  "cond": "Текущая обязанность или ситуация",
+                  "verdict": "Es que + presente",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "—¿Vienes al cine? —Es que tengo que trabajar.",
+                      "Дело в том, что мне надо работать."
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Уже случившееся обстоятельство",
+                  "verdict": "Es que + нужное прошедшее",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "—¿Por qué no llamaste? —Es que no tenía batería.",
+                      "Дело в том, что сел телефон."
+                    ],
+                    [
+                      "—¿Otro café? —Es que ya he tomado dos.",
+                      "Просто я уже выпил две чашки."
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "shift",
+          "title": "Перебрось причину в начало или в конец",
+          "subtitle": "Нажми кнопку и посмотри, как меняется союз при перестановке частей:",
+          "span": 2,
+          "positions": [
+            "Причина в конце",
+            "Причина в начале"
+          ],
+          "shiftPairs": [
+            {
+              "variants": [
+                "No salí porque llovía.",
+                "Como llovía, no salí."
+              ],
+              "ru": "Я не вышел, потому что / так как шёл дождь"
+            },
+            {
+              "variants": [
+                "Cerramos la ventana porque hacía frío.",
+                "Como hacía frío, cerramos la ventana."
+              ],
+              "ru": "Мы закрыли окно, потому что / так как было холодно"
+            },
+            {
+              "variants": [
+                "Me quedo, puesto que todavía hay sitio.",
+                "Puesto que todavía hay sitio, me quedo."
+              ],
+              "ru": "Остаюсь, так как место ещё есть (puesto que подвижно)"
+            }
+          ],
+          "note": "Союз como в значении причины НЕ ставится в середине предложения — только в самом начале перед запятой!"
+        },
+        {
+          "kind": "traps",
+          "title": "Ловушки причины",
+          "span": 1,
+          "items": [
+            {
+              "wrong": "¿Porque no llamaste? / Volví por qué…",
+              "right": "¿Por qué? (вопрос) · porque (союз)",
+              "why": "Вопрос пишется раздельно и с тильдой (¿por qué?), а союз причины — слитно и без тильды (porque)."
+            },
+            {
+              "wrong": "Cerramos la ventana como hacía frío",
+              "right": "Como hacía frío, cerramos la ventana",
+              "why": "Если причина идёт в начале фразы, ставь como + запятую; если после события — porque."
+            }
+          ]
+        }
+      ],
+      "takeaway": "Проверяй позицию и форму: причина в начале → Como…, …; после события → porque; коротко с именем или инфинитивом → por / a causa de; живой ответ → Es que…."
     }
   }
 }

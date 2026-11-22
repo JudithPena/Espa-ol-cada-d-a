@@ -1093,6 +1093,202 @@
           "после встречи"
         ]
       ]
+    },
+    "cheatSheet": {
+      "archetype": "Линия времени от hoy + Порядок событий",
+      "lead": "Дни отсчитываем назад и вперёд от hoy, а события в рассказе связываем через entonces, luego и después.",
+      "pills": [
+        [
+          "anteayer · ayer · hoy · mañana",
+          "шкала дней"
+        ],
+        [
+          "entonces · luego · después de",
+          "связь в рассказе"
+        ],
+        [
+          "pronto · temprano · tarde",
+          "ожидание и часы"
+        ]
+      ],
+      "blocks": [
+        {
+          "kind": "scale",
+          "title": "Линия дней относительно hoy",
+          "subtitle": "Перемещайся по линии времени и переключай ракурс фразы:",
+          "span": 3,
+          "nouns": [
+            "пример в речи",
+            "значение и позиция"
+          ],
+          "levels": [
+            {
+              "word": "anteayer",
+              "label": "За два дня до сегодня",
+              "pct": 15,
+              "tone": "blue",
+              "rule": "Позавчера — на два дня назад от hoy",
+              "note": "Наречие времени свободно стоит в начале или в конце фразы.",
+              "forms": [
+                [
+                  "Anteayer perdí las llaves.",
+                  "Позавчера я потерял ключи."
+                ],
+                [
+                  "Perdí las llaves anteayer.",
+                  "То же самое с наречием в конце фразы."
+                ]
+              ]
+            },
+            {
+              "word": "ayer / anoche",
+              "label": "Вчера / прошлым вечером",
+              "pct": 35,
+              "tone": "violet",
+              "rule": "Ayer — вчерашний день; anoche — минувший вечер или ночь",
+              "note": "Ayer естественно звучит и сразу после глагола.",
+              "forms": [
+                [
+                  "Cerramos ayer un poco antes.",
+                  "Вчера мы закрылись чуть раньше."
+                ],
+                [
+                  "No trabajé anoche.",
+                  "Прошлой ночью я не работал."
+                ]
+              ]
+            },
+            {
+              "word": "hoy / ahora",
+              "label": "Точка отсчёта",
+              "pct": 55,
+              "tone": "mint",
+              "rule": "Hoy — текущий день; ahora — текущий момент",
+              "note": "От hoy выстраиваются все остальные названия дней.",
+              "forms": [
+                [
+                  "Hoy trabajamos hasta las seis.",
+                  "Сегодня мы работаем до шести."
+                ],
+                [
+                  "Ahora no puedo contestar.",
+                  "Сейчас я не могу ответить."
+                ]
+              ]
+            },
+            {
+              "word": "mañana",
+              "label": "На день вперёд",
+              "pct": 78,
+              "tone": "peach",
+              "rule": "Завтра — следующий день после hoy",
+              "note": "Не путай с la mañana (утро): без артикля это наречие «завтра».",
+              "forms": [
+                [
+                  "Mañana salimos temprano.",
+                  "Завтра мы выходим рано."
+                ],
+                [
+                  "Te escribo mañana.",
+                  "Напишу тебе завтра."
+                ]
+              ]
+            },
+            {
+              "word": "pasado mañana",
+              "label": "Через два дня",
+              "pct": 100,
+              "tone": "rose",
+              "rule": "Послезавтра — через два дня от hoy",
+              "note": "Устойчивое сочетание из двух слов без предлога.",
+              "forms": [
+                [
+                  "Pasado mañana llega el tren.",
+                  "Послезавтра прибывает поезд."
+                ],
+                [
+                  "Nos vemos pasado mañana.",
+                  "Увидимся послезавтра."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "duel",
+          "title": "Порядок событий vs Ожидание и часы",
+          "span": 2,
+          "sides": [
+            {
+              "heading": "Связь событий в рассказе",
+              "badge": "тот момент → потом",
+              "tone": "mint",
+              "chips": [
+                "entonces",
+                "luego",
+                "después",
+                "después de + сущ."
+              ],
+              "examples": [
+                [
+                  "Se apagó la pantalla y entonces oí un ruido.",
+                  "Экран погас, и в этот момент я услышал шум."
+                ],
+                [
+                  "Primero guardo los platos y luego limpio la mesa.",
+                  "Сначала уберу посуду, потом вытру стол."
+                ],
+                [
+                  "Te escribo después de la reunión.",
+                  "Напишу тебе после встречи."
+                ]
+              ]
+            },
+            {
+              "heading": "Ожидание и время суток",
+              "badge": "скоро · рано · поздно",
+              "tone": "blue",
+              "chips": [
+                "pronto",
+                "temprano",
+                "tarde"
+              ],
+              "examples": [
+                [
+                  "La tienda abrirá pronto.",
+                  "Магазин скоро откроется (ждать недолго)."
+                ],
+                [
+                  "El sábado salimos temprano.",
+                  "В субботу мы выехали рано (ранний час)."
+                ],
+                [
+                  "Llamó tarde, cuando todos dormían.",
+                  "Он позвонил поздно, когда все спали."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "traps",
+          "title": "Главные ловушки времени",
+          "span": 1,
+          "items": [
+            {
+              "wrong": "después la reunión",
+              "right": "después de la reunión",
+              "why": "Если названо событие, после которого что-то происходит, обязателен предлог de."
+            },
+            {
+              "wrong": "путать pronto и temprano",
+              "right": "abrirá pronto · salimos temprano",
+              "why": "Pronto чаще значит «скоро» (хотя встречается aún es pronto «ещё рано»), а temprano соотносится с ранним часом или началом дня."
+            }
+          ]
+        }
+      ],
+      "takeaway": "Отсчитывай дни от hoy, связывай шаги рассказа через entonces и luego / después de, а для часов и ожидания различай pronto, temprano и tarde."
     }
   }
 }

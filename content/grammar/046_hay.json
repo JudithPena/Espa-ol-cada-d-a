@@ -1899,7 +1899,217 @@
         "Неизвестное место",
         "¿Dónde hay un estanco?"
       ]
-    ]
+    ],
+    "cheatSheet": {
+      "archetype": "Алгоритм HAY + Арена отсутствия и количества",
+      "lead": "Неизменяемая форма hay сообщает, что где-то что-то есть или чего-то нет — одинаково для одного предмета, нескольких и веществ.",
+      "pills": [
+        [
+          "hay (одна форма)",
+          "и для 1, и для многих предметов"
+        ],
+        [
+          "No hay / ningún…",
+          "отсутствие объекта"
+        ],
+        [
+          "¿Cuántos…? / ¿Cuánta…?",
+          "вопрос о количестве"
+        ]
+      ],
+      "blocks": [
+        {
+          "kind": "tree",
+          "title": "Интерактивный алгоритм: что ставить после HAY?",
+          "subtitle": "Шаг 1: выбери, о чём говоришь или спрашиваешь",
+          "span": 3,
+          "nodes": [
+            {
+              "tab": "1. Счётные предметы",
+              "step": "То, что считаем по штукам",
+              "question": "Шаг 2: один предмет или несколько?",
+              "branches": [
+                {
+                  "cond": "Один исчисляемый предмет",
+                  "verdict": "HAY + UN / UNA + сущ.",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Hay un vaso en la mesa.",
+                      "На столе есть стакан."
+                    ],
+                    [
+                      "¿Hay un hotel por aquí? — Hay uno.",
+                      "Без существительного: un → uno, una → una."
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Несколько предметов (мн. ч.)",
+                  "verdict": "HAY + без арт. / число / unos / muchos",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "Hay cinco alumnos en clase.",
+                      "Hay не меняется во множественном числе."
+                    ],
+                    [
+                      "Hay sillas. / Hay unas sillas. / Hay muchos bares.",
+                      "Возможны форма без артикля, число и количественные слова."
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "2. Вещества и продукты",
+              "step": "Несчётные продукты (молоко, вода, хлеб, сыр)",
+              "question": "Шаг 2: называем вещество вообще или считаем порции?",
+              "branches": [
+                {
+                  "cond": "Вещество без счёта",
+                  "verdict": "HAY + без артикля / mucho / poco (ед. ч.)",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "Hay leche. / Hay agua. / No hay queso.",
+                      "Артикль перед веществом не ставим."
+                    ],
+                    [
+                      "Hay poco pan. / No hay mucha mantequilla.",
+                      "Mucho / poco в ед. ч. по роду (mucha agua)."
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Единицы измерения и штучные плоды",
+                  "verdict": "СЧИТАЕМ КАК ПРЕДМЕТЫ",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "Hay un litro de leche.",
+                      "Литры и порции считаем с un / dos."
+                    ],
+                    [
+                      "Hay seis huevos. / Hay pocas naranjas.",
+                      "Яйца, апельсины, бананы, йогурты — счётные."
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "tab": "3. Вопросы: сколько и где есть?",
+              "step": "Узнаём количество или ищем неизвестное место",
+              "question": "Шаг 2: спрашиваем про штуки, вещество или место?",
+              "branches": [
+                {
+                  "cond": "Количество: штуки vs вещество",
+                  "verdict": "¿CUÁNTOS/-AS? vs ¿CUÁNTO/-A?",
+                  "highlight": true,
+                  "examples": [
+                    [
+                      "¿Cuántos huevos hay? — Hay tres.",
+                      "Счётные во мн. ч. (¿Cuántas tiendas hay?)."
+                    ],
+                    [
+                      "¿Cuánta leche hay? — Hay un litro.",
+                      "Вещество в ед. ч.; согласуем с продуктом, не с литром."
+                    ]
+                  ]
+                },
+                {
+                  "cond": "Поиск неизвестного места рядом",
+                  "verdict": "¿HAY…? / ¿DÓNDE HAY…?",
+                  "highlight": false,
+                  "examples": [
+                    [
+                      "¿Hay una frutería por aquí?",
+                      "Есть ли поблизости овощная лавка?"
+                    ],
+                    [
+                      "¿Dónde hay un estanco? — Hay uno en la esquina.",
+                      "Где есть табачный киоск? — Есть один на углу."
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "duel",
+          "title": "Нет совсем vs есть, но немного",
+          "span": 2,
+          "sides": [
+            {
+              "heading": "Полное отсутствие",
+              "badge": "no hay / ningún",
+              "tone": "rose",
+              "chips": [
+                "No hay espejo",
+                "No hay árboles",
+                "No hay ningún hotel",
+                "No hay ninguno"
+              ],
+              "examples": [
+                [
+                  "No hay hospital. / No hay ningún hospital.",
+                  "Больницы нет. / Нет ни одной больницы."
+                ],
+                [
+                  "¿Hay hoteles? — No hay ninguno. / ¿Hay farmacias? — No hay ninguna.",
+                  "Перед сущ. ningún, в коротком ответе — ninguno / ninguna."
+                ]
+              ]
+            },
+            {
+              "heading": "Немного, но есть",
+              "badge": "no hay muchos / hay pocos",
+              "tone": "mint",
+              "chips": [
+                "No hay muchos bares",
+                "Hay poca mantequilla",
+                "No hay mucho"
+              ],
+              "examples": [
+                [
+                  "No hay bares ≠ No hay muchos bares.",
+                  "В первом случае баров нет совсем, во втором — их немного."
+                ],
+                [
+                  "¿Hay pan? — No hay mucho.",
+                  "В коротком ответе название продукта можно опустить."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "traps",
+          "title": "Ловушки с HAY",
+          "span": 1,
+          "items": [
+            {
+              "wrong": "No hay ninguno hotel / Hay un en la esquina",
+              "right": "No hay ningún hotel / Hay uno en la esquina",
+              "why": "Перед мужским существительным — усечённые ningún / un, а в коротком ответе без существительного — полные ninguno / uno."
+            },
+            {
+              "wrong": "Hay mucho agua / Hay una leche",
+              "right": "Hay mucha agua / Hay leche (un litro de leche)",
+              "why": "Agua — женского рода (mucha agua), а перед несчётным веществом артикль un / una не ставится."
+            },
+            {
+              "wrong": "¿Cuántos pan hay? / Hay muchos queso",
+              "right": "¿Cuánto pan hay? / Hay mucho queso",
+              "why": "Вещества (pan, leche, queso, agua) всегда стоят в единственном числе с cuánto / cuánta и mucho / poco."
+            }
+          ]
+        }
+      ],
+      "takeaway": "Hay всегда одинаково; перед одним предметом ставь un/una, перед веществом — без артикля, а в коротких ответах используй полные формы uno и ninguno."
+    }
   },
   "learningOrder": [
     "section:0",

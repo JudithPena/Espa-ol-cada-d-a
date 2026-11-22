@@ -1224,6 +1224,170 @@
         "Вопрос о продолжительности",
         "¿Cuánto tiempo hace que vives aquí?"
       ]
-    ]
+    ],
+    "cheatSheet": {
+      "archetype": "Трансформер конструкций времени + Дуэль «момент vs отрезок»",
+      "lead": "Если действие началось в прошлом и продолжается сейчас, в испанском стоит Presente. Выбор между desde, desde hace и hace … que зависит от того, называешь ли ты точку начала или длину отрезка.",
+      "pills": [
+        [
+          "desde + момент",
+          "Vivo en México desde 1998"
+        ],
+        [
+          "desde hace + отрезок",
+          "Estudio desde hace tres meses"
+        ],
+        [
+          "hace + отрезок + que",
+          "Hace diez años que vivo aquí"
+        ]
+      ],
+      "blocks": [
+        {
+          "kind": "transform",
+          "title": "Конструктор переходов: вопросы, ответы и два порядка слов",
+          "span": 3,
+          "models": [
+            {
+              "badge": "desde + момент",
+              "heading": "Точка начала на календаре: вопрос → ответ с desde",
+              "rule": "После desde называем год, месяц, праздник, событие (или фразу с desde que). Глагол всегда в Presente.",
+              "pairs": [
+                [
+                  "¿Desde cuándo vives aquí?",
+                  "Vivo en México desde 1998.",
+                  "С какого времени ты здесь живёшь? — С 1998 года."
+                ],
+                [
+                  "¿Desde cuándo conoces a Elsa?",
+                  "La conozco desde 2002.",
+                  "С какого времени ты знаешь Эльзу? — С 2002 года."
+                ],
+                [
+                  "¿Desde cuándo no vas al teatro?",
+                  "No voy al teatro desde Navidad.",
+                  "Отрицание: чего-то нет с конкретного момента (с Рождества)."
+                ]
+              ]
+            },
+            {
+              "badge": "desde hace ↔ hace … que",
+              "heading": "Отрезок времени: два равноправных способа сказать одно и то же",
+              "rule": "Можно начать с глагола (presente + desde hace + отрезок) или вынести срок вперёд (hace + отрезок + que + presente).",
+              "pairs": [
+                [
+                  "Estudio español desde hace un año.",
+                  "Hace un año que estudio español.",
+                  "Я уже год учу испанский."
+                ],
+                [
+                  "Vivo aquí desde hace diez años.",
+                  "Hace diez años que vivo aquí.",
+                  "Я живу здесь уже десять лет."
+                ],
+                [
+                  "No veo a Pili desde hace mucho tiempo.",
+                  "Hace mucho tiempo que no veo a Luis.",
+                  "Отрицание no стоит прямо перед глаголом в Presente."
+                ]
+              ]
+            },
+            {
+              "badge": "Вопросы о сроке",
+              "heading": "Сколько времени уже: полный и короткий вопрос",
+              "rule": "О длительности спрашиваем ¿Cuánto tiempo hace que…? или короче ¿Cuánto hace que…?; «давно ли» — ¿Hace mucho que…?",
+              "pairs": [
+                [
+                  "¿Cuánto tiempo hace que trabajas aquí?",
+                  "¿Cuánto hace que trabajas aquí?",
+                  "Сколько времени ты здесь работаешь? (можно опустить tiempo)."
+                ],
+                [
+                  "¿Hace mucho que no miras el correo?",
+                  "Hace dos días que no miro el correo electrónico.",
+                  "Давно не проверяешь почту? — Уже два дня не проверяю."
+                ],
+                [
+                  "¿Desde cuándo trabajas en el banco?",
+                  "Trabajo en un banco desde el año pasado.",
+                  "Если ждёшь дату или момент старта — спрашивай ¿Desde cuándo…?"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "duel",
+          "title": "Дуэль границ: DESDE (точка старта) vs DESDE HACE / HACE … QUE (отрезок)",
+          "span": 2,
+          "sides": [
+            {
+              "heading": "DESDE — момент начала",
+              "badge": "год · месяц · праздник · событие",
+              "tone": "violet",
+              "chips": [
+                "desde 1998",
+                "desde enero",
+                "desde Navidad",
+                "desde que era pequeño"
+              ],
+              "examples": [
+                [
+                  "Vivimos en este piso desde enero.",
+                  "Мы живём в этой квартире с января."
+                ],
+                [
+                  "No como carne desde marzo.",
+                  "Я не ем мясо с марта."
+                ]
+              ]
+            },
+            {
+              "heading": "DESDE HACE / HACE … QUE — длительность",
+              "badge": "сколько времени уже",
+              "tone": "mint",
+              "chips": [
+                "desde hace tres meses",
+                "desde hace dos años",
+                "hace dos días que",
+                "hace mucho tiempo que"
+              ],
+              "examples": [
+                [
+                  "Keiko estudia español desde hace tres meses.",
+                  "Кейко учит испанский уже три месяца."
+                ],
+                [
+                  "Rosana y Alberto viven en Argentina desde hace dos años.",
+                  "Росана и Альберто живут в Аргентине уже два года."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "traps",
+          "title": "Главные ловушки с desde и hace",
+          "span": 1,
+          "items": [
+            {
+              "wrong": "Estudio español desde tres meses.",
+              "right": "Estudio español desde hace tres meses.",
+              "why": "Перед отрезком времени нельзя ставить один desde — обязательно desde hace (или hace tres meses que…)."
+            },
+            {
+              "wrong": "Hace diez años vivo aquí.",
+              "right": "Hace diez años que vivo aquí.",
+              "why": "Если фраза начинается с hace + отрезок времени, перед глаголом в Presente обязательно нужен союз que."
+            },
+            {
+              "right": "Vivo en México desde 1998 (Presente!).",
+              "why": "Действие началось в прошлом, но продолжается прямо сейчас, поэтому глагол стоит в настоящем времени."
+            }
+          ]
+        }
+      ],
+      "takeaway": "Действие началось раньше и длится сейчас → всегда Presente! Точка начала → desde (¿Desde cuándo…?); отрезок времени → desde hace или hace + отрезок + que (¿Cuánto tiempo hace que…?)."
+    }
   }
 }
