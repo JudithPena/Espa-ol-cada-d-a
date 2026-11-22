@@ -1182,6 +1182,9 @@
         },
         "topicMap": {
           "$ref": "#/$defs/topicMap"
+        },
+        "cheatSheet": {
+          "$ref": "#/$defs/cheatSheet"
         }
       },
       "additionalProperties": false,
@@ -1416,6 +1419,313 @@
         "group": {
           "type": "string",
           "minLength": 1
+        }
+      }
+    },
+    "cheatSheet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "archetype",
+        "lead",
+        "pills",
+        "blocks"
+      ],
+      "properties": {
+        "archetype": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lead": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pills": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "blocks": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": {
+            "$ref": "#/$defs/cheatSheetBlock"
+          }
+        },
+        "takeaway": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "description": "Интерактивная модульная шпаргалка с разными визуальными архетипами и режимом активного припоминания."
+    },
+    "cheatSheetBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "title"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "scale",
+            "morph",
+            "tree",
+            "transform",
+            "shift",
+            "duel",
+            "traps",
+            "twins",
+            "ellipsis"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "span": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "nouns": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "levels": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "word",
+              "label",
+              "pct",
+              "tone",
+              "rule",
+              "forms"
+            ],
+            "properties": {
+              "word": { "type": "string", "minLength": 1 },
+              "label": { "type": "string", "minLength": 1 },
+              "pct": { "type": "integer", "minimum": 5, "maximum": 100 },
+              "tone": { "enum": ["violet", "peach", "mint", "blue", "rose"] },
+              "rule": { "type": "string", "minLength": 1 },
+              "note": { "type": "string" },
+              "forms": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": { "type": "string", "minLength": 1 }
+                }
+              }
+            }
+          }
+        },
+        "persons": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "groups": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["label", "stem", "rule", "endings", "forms", "examples"],
+            "properties": {
+              "label": { "type": "string", "minLength": 1 },
+              "stem": { "type": "string", "minLength": 1 },
+              "rule": { "type": "string", "minLength": 1 },
+              "endings": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "type": "string", "minLength": 1 }
+              },
+              "forms": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "type": "string", "minLength": 1 }
+              },
+              "examples": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": { "type": "string", "minLength": 1 }
+                }
+              }
+            }
+          }
+        },
+        "nodes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["tab", "step", "question", "branches"],
+            "properties": {
+              "tab": { "type": "string", "minLength": 1 },
+              "step": { "type": "string", "minLength": 1 },
+              "question": { "type": "string", "minLength": 1 },
+              "branches": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 3,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["cond", "verdict", "examples"],
+                  "properties": {
+                    "cond": { "type": "string", "minLength": 1 },
+                    "verdict": { "type": "string", "minLength": 1 },
+                    "highlight": { "type": "boolean" },
+                    "examples": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "array",
+                        "minItems": 2,
+                        "maxItems": 2,
+                        "items": { "type": "string", "minLength": 1 }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "models": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["badge", "heading", "rule", "pairs"],
+            "properties": {
+              "badge": { "type": "string", "minLength": 1 },
+              "heading": { "type": "string", "minLength": 1 },
+              "rule": { "type": "string", "minLength": 1 },
+              "pairs": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": { "type": "string", "minLength": 1 }
+                }
+              }
+            }
+          }
+        },
+        "positions": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 3,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "shiftPairs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["variants", "ru"],
+            "properties": {
+              "variants": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 3,
+                "items": { "type": "string", "minLength": 1 }
+              },
+              "pronoun": { "type": "string", "minLength": 1 },
+              "ru": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "sides": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["heading", "examples"],
+            "properties": {
+              "heading": { "type": "string", "minLength": 1 },
+              "badge": { "type": "string" },
+              "tone": { "enum": ["violet", "peach", "mint", "blue", "rose"] },
+              "chips": {
+                "type": "array",
+                "items": { "type": "string", "minLength": 1 }
+              },
+              "examples": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": { "type": "string", "minLength": 1 }
+                }
+              }
+            }
+          }
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["right", "why"],
+            "properties": {
+              "wrong": { "type": "string" },
+              "right": { "type": "string", "minLength": 1 },
+              "why": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "pairs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": { "type": "string", "minLength": 1 }
+          }
+        },
+        "note": {
+          "type": "string"
         }
       }
     }

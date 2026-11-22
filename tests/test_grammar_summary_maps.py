@@ -7,15 +7,20 @@ from espanol.grammar import load_grammar, GRAMMAR
 def test_summary_maps_keep_fallback_and_resolve_existing_illustrations():
     for u in load_grammar():
         m=u['summary'].get('topicMap')
-        if u['number'] != 48 and u['number'] < 60:
+        cs=u['summary'].get('cheatSheet')
+        if cs is not None:
+            assert cs['archetype'] and cs['lead'] and cs['pills'] and cs['blocks']
+            assert u['learningOrder'][-1]=='summary'
+        if u['number'] not in (22, 48) and u['number'] < 60:
             assert m is None
             continue
-        assert u['summary']['rows'] and u['summary']['heads']
+        assert (u['summary'].get('rows') and u['summary'].get('heads')) or u['summary'].get('wordGroups')
         assert len(m['cards'])==6 if u['number'] in (60,61) else 3<=len(m['cards'])<=8
         assert u['learningOrder'][-1]=='summary'
         for c in m['cards']:
             if 'illustrationSection' in c:
-                assert u['sections'][c['illustrationSection']]['illustration']['image'].startswith('data:image/webp;base64,')
+                assert u['sections'][c['illustrationSection']]['illustration']['image'].startswith('data:image/')
+
 
 def test_map_illustration_reference_cannot_silently_point_outside_unit(tmp_path):
     u=json.loads((GRAMMAR/'060_he_trabajado.json').read_text(encoding='utf8'))

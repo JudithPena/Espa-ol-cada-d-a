@@ -3033,3 +3033,25 @@ test('48.3 incorrect answer does not consume the matching or a different infinit
  assert.equal((bank.match(/class="gcomic-word is-used"/g)||[]).length,0);
  assert.equal(run('gAttempt(gUnit(),gUnit().exercises.find(g=>g.id==="48.3")).errors'),1);
 });
+
+test('interactive cheatSheet renders archetypes, switches blocks and toggles active recall masks', () => {
+ for (const file of ['001_genero.json','022_cantidad.json','063_trabajaba_comia_vivia.json','069_voy_a_salir.json','123_medico_arbol_ingles.json']) {
+  const u=JSON.parse(fs.readFileSync('content/grammar/'+file,'utf8'));
+  const handlers={},run=context([u],new Map(),handlers);
+  unlockUntil(run,'summary');
+  run('gStart(COURSE.grammar[0].id,"summary");');
+  let html=run('gPlayerView()');
+  assert.match(html,/gplayer-topic-map/);
+  assert.match(html,/class="gcheat"/);
+  assert.match(html,/data-gcheat-recall/);
+  handlers.click({target:{closest:s=>s==='button, .spoiler, [data-say], [data-line]'?{dataset:{gcheatRecall:''}}:null,classList:{contains:()=>false}}});
+  html=run('gPlayerView()');
+  assert.match(html,/class="gcheat is-recall"/);
+  const firstMask=(html.match(/data-gcheat-mask="([^"]+)"/)||[])[1];
+  assert.ok(firstMask);
+  handlers.click({target:{closest:s=>s==='[data-gcheat-mask]'?{dataset:{gcheatMask:firstMask}}:null,classList:{contains:()=>false}}});
+  html=run('gPlayerView()');
+  assert.match(html,/gcheat-mask is-revealed/);
+ }
+});
+

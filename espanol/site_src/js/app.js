@@ -387,9 +387,12 @@ document.addEventListener("click", e => {
   const lw = e.target.closest(".lw");
   if (lw) return lookup(lw.dataset.w);
   if (e.target.classList.contains("sheet-wrap")) return closeSheet();
+  const mask = e.target.closest?.("[data-gcheat-mask]");
+  if (mask) return gCheatAction(mask);
   const el = e.target.closest("button, .spoiler, [data-say], [data-line]");
   if (!el) return;
   const d = el.dataset;
+  if ("gcheatRecall" in d || d.gcheatBlock != null) return gCheatAction(el);
   if ("ctx" in d) { const open = el.closest(".pctx").classList.toggle("full"); return el.setAttribute("aria-expanded", String(open)); }
   if ("retryData" in d) return dataRetry?.();
   if ("refreshData" in d) return location.reload();
@@ -616,7 +619,8 @@ document.addEventListener("keydown", e => {
       const next = $(`[data-ggap="${cur + 1}"]`) || allGaps.find(el => !el.value.trim() && +el.dataset.ggap !== cur);
       if(next) { e.preventDefault(); next.focus(); return; }
     }
-    if (e.key === "Enter" && !e.shiftKey && !e.target.closest("summary,button")) { e.preventDefault(); const s = G.steps[G.at]; return s.type === "question" && !gResponse(s).checked ? gCheck() : gMove(1); }
+    if ((e.key === "Enter" || e.key === " ") && e.target.dataset?.gcheatMask) { e.preventDefault(); gCheatAction(e.target); return; }
+    if (e.key === "Enter" && !e.shiftKey && !e.target.closest("summary,button,[data-gcheat-mask]")) { e.preventDefault(); const s = G.steps[G.at]; return s.type === "question" && !gResponse(s).checked ? gCheck() : gMove(1); }
     if (!["INPUT","TEXTAREA"].includes(e.target.tagName) && /^[1-9]$/.test(e.key)) { const option = $(`[data-gposition="${+e.key - 1}"]`); if (option && !option.disabled) option.click(); }
     return;
   }

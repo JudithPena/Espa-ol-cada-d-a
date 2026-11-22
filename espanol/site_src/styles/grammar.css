@@ -644,3 +644,141 @@ html.grammar-playing, html.grammar-playing body { overflow: hidden; }
 @media(min-width:680px) { .gquestion-work.has-comic { grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr); align-items:center; } }
 @media(max-width:600px) { .gcomic { border-radius:14px; } .gcomic-bubble { font-size:clamp(13px,3.5vw,16px); padding:8px 10px; border-radius:17px 17px 17px 7px; max-width:69%; line-height:1.28; } .gcomic-bubble-right .gcomic-bubble { border-radius:17px 17px 7px 17px; } .gcomic-bubble::after { width:12px; height:12px; bottom:-9px; } .gcomic-bank { gap:5px; padding:8px; } .gcomic-bank strong { font-size:13px; padding:4px 7px; } .gquestion-work.has-comic { gap:10px; } }
 @media(prefers-reduced-motion:reduce) { .gcomic { scroll-behavior:auto; } }
+
+/* Interactive modular cheat sheets (.gcheat) on summary slides */
+.gcheat { display:grid; gap:14px; min-width:0; line-height:1.45; }
+.gcheat p { margin:0; }
+.gcheat-hero { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px 20px; padding:16px 20px; border:1px solid color-mix(in srgb,var(--accent) 25%,var(--line)); border-radius:20px; background:linear-gradient(115deg,color-mix(in srgb,var(--surface) 90%,#c7b5ff),var(--surface)); }
+.gcheat-hero-main { display:grid; gap:3px; min-width:min(260px,100%); flex:1; }
+.gcheat-archetype { color:var(--accent); font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.07em; }
+.gcheat-hero-main h3 { margin:0; font-size:clamp(20px,2.2vw,26px); line-height:1.25; }
+.gcheat-hero-main p { color:var(--muted); font-size:13.5px; }
+.gcheat-hero-controls { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.gcheat-hero-pills { display:flex; flex-wrap:wrap; gap:6px; }
+.gcheat-hero-pill { display:inline-flex; align-items:center; gap:5px; padding:6px 11px; border:1px solid var(--line); border-radius:11px; background:var(--surface); font-size:12.5px; font-weight:700; }
+.gcheat-hero-pill strong { color:var(--accent); }
+.gcheat-hero-pill span { color:var(--muted); font-weight:500; }
+.gcheat-recall-btn { display:inline-flex; align-items:center; gap:6px; border-radius:11px; font-size:13px; font-weight:800; }
+.gcheat.is-recall .gcheat-recall-btn { background:var(--accent); color:#fff; border-color:var(--accent); }
+.gcheat.is-recall .gcheat-mask:not(.is-revealed) { position:relative; display:inline-block; min-width:6.5ch; padding:1px 8px; border-bottom:2px dashed var(--accent); border-radius:6px; background:color-mix(in srgb,var(--accent) 16%,var(--surface)); color:transparent!important; cursor:pointer; user-select:none; vertical-align:baseline; }
+.gcheat.is-recall .gcheat-mask:not(.is-revealed)::after { content:"👁 ?"; position:absolute; inset:0; display:grid; place-items:center; color:var(--accent); font-size:11px; font-weight:800; letter-spacing:.02em; }
+.gcheat.is-recall .gcheat-mask.is-revealed { padding:1px 5px; border-radius:5px; background:var(--good-soft); cursor:pointer; }
+
+.gcheat-grid { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:14px; }
+.gcheat-block { grid-column:span 6; min-width:0; display:flex; flex-direction:column; gap:12px; padding:18px; border:1px solid var(--line); border-radius:18px; background:var(--surface); }
+.gcheat-span-1 { grid-column:span 2; }
+.gcheat-span-2 { grid-column:span 3; }
+.gcheat-span-3 { grid-column:span 6; }
+.gcheat-block-head h4 { display:flex; align-items:center; gap:9px; margin:0; font:800 16px/1.3 var(--body); }
+.gcheat-toolbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+.gcheat-sub { font-size:13px; font-weight:700; color:var(--muted); }
+.gcheat-pills { display:flex; flex-wrap:wrap; gap:6px; }
+.gcheat-pill { padding:6px 12px; border:1px solid var(--line); border-radius:10px; background:var(--sunken); color:var(--ink); font:700 13px/1.3 var(--body); cursor:pointer; transition:border-color .15s,background-color .15s; }
+.gcheat-pill.is-active { border-color:var(--accent); background:var(--accent-soft); color:var(--accent); }
+
+/* 1. Scale archetype */
+.gcheat-scale-track { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; }
+.gcheat-scale-step { display:flex; flex-direction:column; gap:5px; padding:11px; border:1.5px solid var(--line); border-radius:14px; background:var(--sunken); text-align:left; font:inherit; cursor:pointer; min-width:0; }
+.gcheat-scale-step.is-active { border-color:var(--accent); background:color-mix(in srgb,var(--gmap-tint,var(--accent)) 22%,var(--surface)); box-shadow:0 3px 10px #2b3f9814; }
+.gcheat-scale-top { display:flex; justify-content:space-between; font-size:11px; font-weight:800; color:var(--muted); }
+.gcheat-scale-bar { display:block; width:100%; height:7px; border-radius:99px; background:var(--surface); border:1px solid var(--line); overflow:hidden; }
+.gcheat-scale-bar > i { display:block; height:100%; border-radius:99px; background:var(--accent); }
+.gcheat-scale-step strong { font-size:15px; color:var(--accent); overflow-wrap:anywhere; }
+.gcheat-scale-step small { font-size:12px; color:var(--muted); line-height:1.3; }
+.gcheat-stage { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:14px 16px; border:1px solid var(--line); border-radius:14px; background:var(--sunken); }
+.gcheat-stage-main { display:flex; align-items:center; gap:10px; min-width:0; }
+.gcheat-stage-es { font-size:19px; font-weight:800; color:var(--accent); }
+.gcheat-stage-ru { font-size:13px; color:var(--muted); }
+.gcheat-stage-meta { display:grid; gap:4px; text-align:right; max-width:440px; }
+.gcheat-badge { display:inline-block; justify-self:end; padding:4px 10px; border-radius:8px; background:var(--accent-soft); color:var(--accent); font-size:12px; font-weight:800; }
+.gcheat-note { font-size:12.5px; color:var(--muted); line-height:1.45; }
+
+/* 2. Morph constructor archetype */
+.gcheat-persons { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; }
+.gcheat-person { display:flex; flex-direction:column; justify-content:space-between; gap:4px; padding:10px; border:1.5px solid var(--line); border-radius:12px; background:var(--sunken); text-align:left; font:inherit; cursor:pointer; min-width:0; }
+.gcheat-person.is-active { border-color:var(--accent); background:var(--accent-soft); }
+.gcheat-person small { font-size:11.5px; color:var(--muted); }
+.gcheat-person strong { font-size:14.5px; color:var(--accent); overflow-wrap:anywhere; }
+.gcheat-morph-workbench { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:16px; padding:14px 16px; border:1px solid var(--line); border-radius:14px; background:var(--sunken); }
+.gcheat-anatomy { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.gcheat-part { display:grid; gap:2px; padding:8px 13px; border:1px solid var(--line); border-radius:12px; background:var(--surface); text-align:center; }
+.gcheat-part.is-accent { border-color:var(--accent); background:var(--accent-soft); }
+.gcheat-part small { font-size:11px; color:var(--muted); }
+.gcheat-part strong { font-size:17px; color:var(--accent); }
+.gcheat-op { font-size:18px; font-weight:800; color:var(--muted); }
+.gcheat-live-example { display:grid; gap:6px; padding-left:14px; border-left:3px solid var(--accent); min-width:0; }
+.gcheat-example-line { display:flex; align-items:flex-start; gap:9px; padding:8px 10px; border-radius:11px; background:var(--surface); border:1px solid var(--line); }
+.gcheat-example-line small { display:block; font-size:12px; color:var(--muted); margin-top:2px; }
+.gcheat-rule-tip { font-size:12.5px; font-weight:700; color:var(--accent); }
+
+/* 3. Decision Tree archetype */
+.gcheat-tree-node { padding:10px 14px; border:1px solid var(--line); border-radius:12px; background:var(--sunken); text-align:center; font-size:14px; }
+.gcheat-tree-node strong { color:var(--accent); }
+.gcheat-branches { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.gcheat-branch { display:grid; gap:10px; padding:14px; border:1.5px solid var(--line); border-radius:14px; background:var(--sunken); }
+.gcheat-branch.is-highlight { border-color:var(--accent); background:color-mix(in srgb,var(--accent-soft) 55%,var(--surface)); }
+.gcheat-branch-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; font-size:13px; font-weight:700; }
+.gcheat-verdict { padding:4px 9px; border-radius:8px; background:var(--accent); color:#fff; font-size:12px; }
+.gcheat-branch:not(.is-highlight) .gcheat-verdict { background:var(--surface); color:var(--ink); border:1px solid var(--line); }
+.gcheat-branch-examples { display:flex; flex-wrap:wrap; gap:8px; }
+.gcheat-chip-card { display:flex; align-items:center; gap:8px; padding:8px 11px; border:1px solid var(--line); border-radius:11px; background:var(--surface); }
+.gcheat-chip-card strong { display:block; font-size:14px; color:var(--accent); }
+.gcheat-chip-card small { display:block; font-size:11.5px; color:var(--muted); }
+
+/* 4. Transform Wheel archetype */
+.gcheat-models-grid { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; }
+.gcheat-model-tab { display:grid; gap:3px; padding:10px; border:1.5px solid var(--line); border-radius:12px; background:var(--sunken); text-align:left; font:inherit; cursor:pointer; min-width:0; }
+.gcheat-model-tab.is-active { border-color:var(--accent); background:var(--accent-soft); }
+.gcheat-model-tab strong { font-size:12.5px; color:var(--accent); }
+.gcheat-model-tab small { font-size:12px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.gcheat-transform-stage { display:grid; gap:10px; padding:14px; border:1px solid var(--line); border-radius:14px; background:var(--sunken); }
+.gcheat-transform-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px; }
+.gcheat-transform-head strong { font-size:15px; color:var(--accent); }
+.gcheat-transform-head span { font-size:12.5px; color:var(--muted); }
+.gcheat-transform-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.gcheat-transform-pair { display:grid; gap:4px; padding:11px 12px; border:1px solid var(--line); border-radius:12px; background:var(--surface); }
+.gcheat-transform-row { display:flex; flex-wrap:wrap; align-items:center; gap:7px; font-size:14.5px; font-weight:700; }
+.gcheat-transform-row strong { color:var(--accent); }
+.gcheat-arrow { color:var(--accent); font-weight:800; }
+.gcheat-transform-pair small { font-size:12px; color:var(--muted); }
+
+/* 5. Shift, Duel, Traps, Twins, Ellipsis */
+.gcheat-shift-list, .gcheat-traps-list, .gcheat-ellipsis-list, .gcheat-duel-examples { display:grid; gap:8px; }
+.gcheat-shift-row { padding:10px 12px; border:1px solid var(--line); border-radius:12px; background:var(--sunken); }
+.gcheat-shift-main { display:flex; align-items:center; gap:10px; }
+.gcheat-shift-main strong { display:block; font-size:15px; color:var(--accent); }
+.gcheat-shift-main small { display:block; font-size:12px; color:var(--muted); }
+.gcheat-duel-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.gcheat-duel-side { display:grid; gap:10px; padding:14px; border:1px solid color-mix(in srgb,var(--gmap-tint,var(--accent)) 35%,var(--line)); border-radius:14px; background:color-mix(in srgb,var(--surface) 90%,var(--gmap-tint,var(--accent))); }
+.gcheat-duel-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; }
+.gcheat-duel-head strong { font-size:14.5px; color:var(--accent); }
+.gcheat-duel-head span { font-size:12px; color:var(--muted); }
+.gcheat-trap-item { display:grid; gap:4px; padding:10px 12px; border:1px solid var(--line); border-radius:12px; background:var(--sunken); font-size:12.5px; }
+.gcheat-trap-compare { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; }
+.gcheat-wrong { color:var(--muted); text-decoration:line-through; }
+.gcheat-right { font-weight:800; color:var(--good); }
+.gcheat-twins-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+.gcheat-twin-card { display:grid; gap:5px; padding:9px 10px; border:1px solid var(--line); border-radius:11px; background:var(--sunken); font-size:12.5px; }
+.gcheat-twin-row { display:flex; align-items:baseline; justify-content:space-between; gap:6px; }
+.gcheat-twin-row strong { color:var(--accent); font-size:14px; }
+.gcheat-twin-row span { color:var(--muted); font-size:11.5px; text-align:right; }
+.gcheat-twin-row.is-secondary { padding-top:4px; border-top:1px dashed var(--line); }
+.gcheat-twin-row.is-secondary strong { color:var(--ink); }
+
+@media(max-width:960px) {
+  .gcheat-span-1, .gcheat-span-2 { grid-column:span 6; }
+  .gcheat-scale-track { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .gcheat-persons, .gcheat-models-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .gcheat-morph-workbench { grid-template-columns:1fr; }
+  .gcheat-transform-cards { grid-template-columns:1fr; }
+  .gcheat-twins-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:600px) {
+  .gcheat-hero { padding:14px; }
+  .gcheat-block { padding:14px; }
+  .gcheat-scale-track, .gcheat-persons, .gcheat-models-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .gcheat-branches, .gcheat-duel-grid { grid-template-columns:1fr; }
+  .gcheat-stage-meta { text-align:left; }
+  .gcheat-badge { justify-self:start; }
+}
+

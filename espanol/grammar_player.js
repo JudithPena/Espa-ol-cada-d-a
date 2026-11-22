@@ -1178,6 +1178,112 @@ function gTopicMap(unit) {
   return `<section class="gmap" aria-label="Карта темы: ${esc(unit.title)}"><header class="gmap-hero"><div><p class="gmap-eyebrow">Юнит ${unit.number} · Карта темы</p><h3>${esc(unit.title)}</h3><p>${esc(map.lead)}</p></div><div class="gmap-formula" aria-label="Модель: ${esc(map.formula.map(pair=>pair[0]).join(' + '))}">${map.formula.map(([es,ru],i)=>`${i?'<span class="gmap-plus" aria-hidden="true">+</span>':''}<div><b lang="es">${esc(es)}</b><span>${esc(ru)}</span></div>`).join('')}</div></header><div class="gmap-grid">${cards}</div><aside class="gmap-takeaway"><span aria-hidden="true">✓</span><p>${esc(map.takeaway)}</p></aside></section>`;
 }
 
+const gCheatState = {};
+function gUnitCheatState(unit) {
+  return gCheatState[unit.id] ||= {recall: false, revealed: {}, blocks: {}};
+}
+function gCheatMask(unit, key, text, tag = 'strong', cls = '') {
+  const st = gUnitCheatState(unit), rev = !!st.revealed[key];
+  const classes = ['gcheat-mask', cls, rev ? 'is-revealed' : ''].filter(Boolean).join(' ');
+  return `<${tag} class="${classes}" data-gcheat-mask="${esc(key)}" lang="es"${st.recall ? ` role="button" tabindex="0" aria-label="${rev ? esc(text) : 'Скрытая форма: нажми, чтобы проверить себя'}"` : ''}>${esc(text)}</${tag}>`;
+}
+function gCheatBlock(unit, block, bIdx) {
+  const st = gUnitCheatState(unit), bst = st.blocks[bIdx] ||= {};
+  const span = block.span || (['scale','morph','tree','transform','duel'].includes(block.kind) ? 3 : 1);
+  let body = '';
+  if (block.kind === 'scale') {
+    const lIdx = Math.min((block.levels?.length || 1) - 1, bst.level || 0);
+    const nIdx = Math.min((block.nouns?.length || 1) - 1, bst.noun || 0);
+    const lvl = block.levels[lIdx], pair = lvl.forms[Math.min(lvl.forms.length - 1, nIdx)];
+    const nouns = (block.nouns || []).map((n, i) => `<button type="button" class="gcheat-pill${i === nIdx ? ' is-active' : ''}" data-gcheat-block="${bIdx}" data-gcheat-key="noun" data-gcheat-val="${i}" aria-pressed="${i === nIdx}">${esc(n)}</button>`).join('');
+    const steps = block.levels.map((item, i) => `<button type="button" class="gcheat-scale-step gmap-${esc(item.tone || 'violet')}${i === lIdx ? ' is-active' : ''}" data-gcheat-block="${bIdx}" data-gcheat-key="level" data-gcheat-val="${i}" aria-pressed="${i === lIdx}"><span class="gcheat-scale-top"><span>${i + 1}/${block.levels.length}</span><span>${item.pct}%</span></span><span class="gcheat-scale-bar"><i style="width:${item.pct}%"></i></span><strong lang="es">${esc(item.word)}</strong><small>${esc(item.label)}</small></button>`).join('');
+    body = `${nouns ? `<div class="gcheat-toolbar"><span class="gcheat-sub">${esc(block.subtitle || 'Выбери уровень на шкале и существительное:')}</span><div class="gcheat-pills" role="group" aria-label="Выбор существительного">${nouns}</div></div>` : ''}<div class="gcheat-scale-track" role="group" aria-label="Шкала">${steps}</div><div class="gcheat-stage"><div class="gcheat-stage-main">${playBtn(pair[0])}<div class="gcheat-stage-copy"><p class="gcheat-stage-es">${gCheatMask(unit, `${bIdx}-scale-${lIdx}-${nIdx}`, pair[0])}</p><p class="gcheat-stage-ru">${esc(pair[1])}</p></div></div><div class="gcheat-stage-meta"><span class="gcheat-badge">${esc(lvl.rule)}</span>${lvl.note ? `<p class="gcheat-note">${esc(lvl.note)}</p>` : ''}</div></div>`;
+  } else if (block.kind === 'morph') {
+    const gIdx = Math.min((block.groups?.length || 1) - 1, bst.group || 0);
+    const pIdx = Math.min((block.persons?.length || 1) - 1, bst.person || 0);
+    const grp = block.groups[gIdx], person = block.persons[pIdx];
+    const ending = grp.endings[Math.min(grp.endings.length - 1, pIdx)];
+    const fullForm = grp.forms[Math.min(grp.forms.length - 1, pIdx)];
+    const ex = grp.examples[Math.min(grp.examples.length - 1, pIdx)];
+    const groupTabs = block.groups.map((g, i) => `<button type="button" class="gcheat-pill${i === gIdx ? ' is-active' : ''}" data-gcheat-block="${bIdx}" data-gcheat-key="group" data-gcheat-val="${i}" aria-pressed="${i === gIdx}">${esc(g.label)}</button>`).join('');
+    const personGrid = block.persons.map((p, i) => `<button type="button" class="gcheat-person${i === pIdx ? ' is-active' : ''}" data-gcheat-block="${bIdx}" data-gcheat-key="person" data-gcheat-val="${i}" aria-pressed="${i === pIdx}"><small>${esc(p)}</small>${gCheatMask(unit, `${bIdx}-mform-${gIdx}-${i}`, grp.forms[Math.min(grp.forms.length - 1, i)])}</button>`).join('');
+    body = `<div class="gcheat-toolbar"><span class="gcheat-sub">${esc(block.subtitle || 'Выбери группу и лицо:')}</span><div class="gcheat-pills" role="group" aria-label="Группы форм">${groupTabs}</div></div><div class="gcheat-persons" role="group" aria-label="Лица">${personGrid}</div><div class="gcheat-morph-workbench"><div class="gcheat-anatomy"><div class="gcheat-part"><small>Основа</small><strong lang="es">${esc(grp.stem)}</strong></div><span class="gcheat-op" aria-hidden="true">+</span><div class="gcheat-part is-accent"><small>${esc(person)}</small>${gCheatMask(unit, `${bIdx}-mend-${gIdx}-${pIdx}`, ending)}</div><span class="gcheat-op" aria-hidden="true">=</span><div class="gcheat-part"><small>Форма</small>${gCheatMask(unit, `${bIdx}-mres-${gIdx}-${pIdx}`, fullForm)}</div></div><div class="gcheat-live-example"><div class="gcheat-example-line">${playBtn(ex[0])}<div><p class="gcheat-stage-es" lang="es">${esc(ex[0])}</p><p class="gcheat-stage-ru">${esc(ex[1])}</p></div></div><p class="gcheat-rule-tip">💡 ${esc(grp.rule)}</p></div></div>`;
+  } else if (block.kind === 'tree') {
+    const nIdx = Math.min((block.nodes?.length || 1) - 1, bst.node || 0);
+    const node = block.nodes[nIdx];
+    const tabs = block.nodes.map((n, i) => `<button type="button" class="gcheat-pill${i === nIdx ? ' is-active' : ''}" data-gcheat-block="${bIdx}" data-gcheat-key="node" data-gcheat-val="${i}" aria-pressed="${i === nIdx}">${esc(n.tab)}</button>`).join('');
+    const branches = node.branches.map((br, bi) => `<div class="gcheat-branch${br.highlight ? ' is-highlight' : ''}"><div class="gcheat-branch-head"><span>${esc(br.cond)}</span><strong class="gcheat-verdict">${esc(br.verdict)}</strong></div><div class="gcheat-branch-examples">${br.examples.map(([es, ru], ei) => `<div class="gcheat-chip-card">${playBtn(es)}<div>${gCheatMask(unit, `${bIdx}-tree-${nIdx}-${bi}-${ei}`, es)}<small>${esc(ru)}</small></div></div>`).join('')}</div></div>`).join('');
+    body = `<div class="gcheat-toolbar"><span class="gcheat-sub">${esc(block.subtitle || 'Шаг 1: выбери условие')}</span><div class="gcheat-pills" role="group" aria-label="Узлы алгоритма">${tabs}</div></div><div class="gcheat-tree-node"><span>${esc(node.step)} →</span> <strong>${esc(node.question)}</strong></div><div class="gcheat-branches">${branches}</div>`;
+  } else if (block.kind === 'transform') {
+    const mIdx = Math.min((block.models?.length || 1) - 1, bst.model || 0);
+    const model = block.models[mIdx];
+    const tabs = block.models.map((m, i) => `<button type="button" class="gcheat-model-tab${i === mIdx ? ' is-active' : ''}" data-gcheat-block="${bIdx}" data-gcheat-key="model" data-gcheat-val="${i}" aria-pressed="${i === mIdx}"><strong>${i + 1}. ${esc(m.badge)}</strong><small lang="es">${esc(m.pairs[0][0])}</small></button>`).join('');
+    const cards = model.pairs.map(([from, to, ru], pi) => `<div class="gcheat-transform-pair"><div class="gcheat-transform-row"><span lang="es">${esc(from)}</span><span class="gcheat-arrow" aria-hidden="true">→</span>${gCheatMask(unit, `${bIdx}-tr-${mIdx}-${pi}`, to)}${playBtn(`${from}, ${to}`)}</div><small>${esc(ru)}</small></div>`).join('');
+    body = `<div class="gcheat-models-grid" role="group" aria-label="Модели перехода">${tabs}</div><div class="gcheat-transform-stage"><div class="gcheat-transform-head"><strong>${mIdx + 1}. ${esc(model.heading)}</strong><span>${esc(model.rule)}</span></div><div class="gcheat-transform-cards">${cards}</div></div>`;
+  } else if (block.kind === 'shift') {
+    const posIdx = Math.min((block.positions?.length || 2) - 1, bst.pos || 0);
+    const nextPos = (posIdx + 1) % block.positions.length;
+    const rows = block.shiftPairs.map((sp, si) => {
+      const text = sp.variants[Math.min(sp.variants.length - 1, posIdx)];
+      return `<div class="gcheat-shift-row"><div class="gcheat-shift-main">${playBtn(text)}<div>${gCheatMask(unit, `${bIdx}-sh-${si}-${posIdx}`, text)}<small>${esc(sp.ru)} · <b>${esc(block.positions[posIdx])}</b></small></div></div></div>`;
+    }).join('');
+    body = `<div class="gcheat-toolbar"><span class="gcheat-sub">${esc(block.subtitle || 'Сравни позиции в предложении:')}</span><button type="button" class="gcheat-pill is-active" data-gcheat-block="${bIdx}" data-gcheat-key="pos" data-gcheat-val="${nextPos}">⇄ Перебросить (${esc(block.positions[nextPos])})</button></div><div class="gcheat-shift-list">${rows}</div>${block.note ? `<p class="gcheat-note">🚫 ${esc(block.note)}</p>` : ''}`;
+  } else if (block.kind === 'duel') {
+    const cols = block.sides.map((side, si) => `<div class="gcheat-duel-side gmap-${esc(side.tone || (si ? 'mint' : 'violet'))}"><div class="gcheat-duel-head"><strong>${esc(side.heading)}</strong>${side.badge ? `<span>${esc(side.badge)}</span>` : ''}</div>${side.chips?.length ? `<ul class="gmap-chips">${side.chips.map(c => `<li lang="es">${esc(c)}</li>`).join('')}</ul>` : ''}<div class="gcheat-duel-examples">${side.examples.map(([es, ru], ei) => `<div class="gcheat-example-line">${playBtn(es)}<div>${gCheatMask(unit, `${bIdx}-duel-${si}-${ei}`, es)}<small>${esc(ru)}</small></div></div>`).join('')}</div></div>`).join('');
+    body = `<div class="gcheat-duel-grid">${cols}</div>${block.note ? `<p class="gcheat-note">${esc(block.note)}</p>` : ''}`;
+  } else if (block.kind === 'traps') {
+    const items = block.items.map((item, ii) => `<div class="gcheat-trap-item"><div class="gcheat-trap-compare">${item.wrong ? `<span class="gcheat-wrong" lang="es">❌ ${esc(item.wrong)}</span>` : ''}<span class="gcheat-right">✅ ${gCheatMask(unit, `${bIdx}-trap-${ii}`, item.right)}</span></div><p>${esc(item.why)}</p></div>`).join('');
+    body = `<div class="gcheat-traps-list">${items}</div>`;
+  } else if (block.kind === 'twins') {
+    const grid = block.pairs.map((p, pi) => `<div class="gcheat-twin-card"><div class="gcheat-twin-row">${gCheatMask(unit, `${bIdx}-tw-${pi}`, p[0])}<span>${esc(p[1])}</span></div>${p[2] ? `<div class="gcheat-twin-row is-secondary"><strong lang="es">${esc(p[2])}</strong><span>${esc(p[3] || '')}</span></div>` : ''}</div>`).join('');
+    body = `${block.subtitle ? `<p class="gcheat-sub">${esc(block.subtitle)}</p>` : ''}<div class="gcheat-twins-grid">${grid}</div>${block.note ? `<p class="gcheat-note">${esc(block.note)}</p>` : ''}`;
+  } else if (block.kind === 'ellipsis') {
+    const items = block.pairs.map(([es, focus, ru], ei) => `<div class="gcheat-example-line">${playBtn(es)}<div><p class="gcheat-stage-es" lang="es">${esc(es)} → ${gCheatMask(unit, `${bIdx}-el-${ei}`, focus)}</p><p class="gcheat-stage-ru">${esc(ru)}</p></div></div>`).join('');
+    body = `${block.subtitle ? `<p class="gcheat-sub">${esc(block.subtitle)}</p>` : ''}<div class="gcheat-ellipsis-list">${items}</div>${block.note ? `<p class="gcheat-note">${esc(block.note)}</p>` : ''}`;
+  }
+  return `<article class="gcheat-block gcheat-kind-${esc(block.kind)} gcheat-span-${span}" aria-label="${esc(block.title)}"><header class="gcheat-block-head"><h4><span class="gmap-number" aria-hidden="true">${bIdx + 1}</span>${esc(block.title)}</h4></header>${body}</article>`;
+}
+function gCheatSheet(unit) {
+  const cs = unit.summary.cheatSheet, st = gUnitCheatState(unit);
+  const pills = cs.pills.map(([es, ru]) => `<span class="gcheat-hero-pill"><strong lang="es">${esc(es)}</strong><span>· ${esc(ru)}</span></span>`).join('');
+  const blocks = cs.blocks.map((b, i) => gCheatBlock(unit, b, i)).join('');
+  return `<section class="gcheat${st.recall ? ' is-recall' : ''}" aria-label="Интерактивная шпаргалка: ${esc(unit.title)}">
+    <header class="gcheat-hero">
+      <div class="gcheat-hero-main">
+        <span class="gcheat-archetype">Юнит ${unit.number} · ${esc(cs.archetype)}</span>
+        <h3>${esc(unit.title)}</h3>
+        <p>${esc(cs.lead)}</p>
+      </div>
+      <div class="gcheat-hero-controls">
+        <div class="gcheat-hero-pills" aria-label="Ключевые формулы">${pills}</div>
+        <button type="button" class="btn ghost sm gcheat-recall-btn" data-gcheat-recall aria-pressed="${st.recall}">
+          <span aria-hidden="true">${st.recall ? '🙈' : '👁'}</span>
+          <span>${st.recall ? 'Формы скрыты (нажми на слот)' : 'Проверь себя'}</span>
+        </button>
+      </div>
+    </header>
+    <div class="gcheat-grid">${blocks}</div>
+    ${cs.takeaway ? `<aside class="gmap-takeaway"><span aria-hidden="true">✓</span><p>${esc(cs.takeaway)}</p></aside>` : ''}
+  </section>`;
+}
+function gCheatAction(el) {
+  const unit = gUnit();
+  if (!unit?.summary?.cheatSheet) return;
+  const st = gUnitCheatState(unit), d = el.dataset;
+  if ('gcheatRecall' in d) {
+    st.recall = !st.recall;
+    if (!st.recall) st.revealed = {};
+  } else if (d.gcheatMask) {
+    if (!st.recall) return;
+    st.revealed[d.gcheatMask] = !st.revealed[d.gcheatMask];
+  } else if (d.gcheatBlock != null && d.gcheatKey) {
+    const b = st.blocks[+d.gcheatBlock] ||= {};
+    b[d.gcheatKey] = +d.gcheatVal;
+  } else return;
+  const box = document.querySelector('.gcheat');
+  if (box) box.outerHTML = gCheatSheet(unit);
+}
+
 function gPlayerView(failure=null) {
   const unit = gUnit();
   const current=G.steps[G.at], currentGroup=current?.group && gGroups(unit).find(g=>g.id===current.group);
@@ -1193,7 +1299,7 @@ function gPlayerView(failure=null) {
   // Answers remain hidden until submission; after each checked mistake they are shown immediately.
   let title, content, kicker = "Грамматика";
   if (step.type === "theory") { const section = unit.sections[step.section]; title = section.title; content = gTheory(section); kicker = "Правило"; }
-  if (step.type === "summary") { title = "Что запомнить"; content = unit.summary.topicMap ? gTopicMap(unit) : unit.summary.wordGroups ? grammarWordGroups(unit.summary.wordGroups) : unit.summary.schemes ? `<div class="gsummary-cards">${grammarSchemes(unit.summary.schemes)}</div>` : grammarTable(unit.summary); kicker = "Кратко"; }
+  if (step.type === "summary") { title = "Что запомнить"; content = unit.summary.cheatSheet ? gCheatSheet(unit) : unit.summary.topicMap ? gTopicMap(unit) : unit.summary.wordGroups ? grammarWordGroups(unit.summary.wordGroups) : unit.summary.schemes ? `<div class="gsummary-cards">${grammarSchemes(unit.summary.schemes)}</div>` : grammarTable(unit.summary); kicker = "Кратко"; }
   if (step.type === "intro") {
     title = group.title; kicker = "Упражнение";
     content = gIntro(group);
@@ -1227,7 +1333,7 @@ function gPlayerView(failure=null) {
   const question=step.type==='question'?group.questions[step.qi]:null;
   const feedback=checked ? `<div class="fb"><div class="gfeedback-head"><h3 role="status">${esc(grammarFeedbackTitle(response))}</h3><button class="btn ghost sm" data-gfeedback-toggle aria-expanded="${!response.feedbackHidden}" aria-controls="g-feedback-details" aria-label="${response.feedbackHidden?'Показать разбор ответа':'Свернуть разбор ответа'}">${response.feedbackHidden?'Показать':'Свернуть ×'}</button></div><div id="g-feedback-details" ${response.feedbackHidden?'hidden':''}>${response.good?`${grammarAccentHint(response)}<span class="ex">${esc(grammarFeedbackExplanation(question,response))}</span>`:gMistakeAnalysis(question,response,group)}</div></div>` : "";
     const isContextTitle = step.type==="question" && !group.questions[step.qi].comicScene && !!group.questions[step.qi].context;
-    return `<div class="player gplayer${step.type==='summary' && unit.summary.topicMap?' gplayer-topic-map':''}"><div class="ptop"><div class="wrap"><button class="x" data-gexit aria-label="Выйти из урока">×</button><div class="bar" role="progressbar" aria-label="Прогресс урока" aria-valuemin="0" aria-valuemax="${G.steps.length}" aria-valuenow="${G.at}"><i style="width:${Math.round(G.at / G.steps.length * 100)}%"></i></div>${attempt ? gHearts(attempt, group) : ''}</div>${gContext(unit,step,step.type!=="question")}</div>
+    return `<div class="player gplayer${step.type==='summary' && (unit.summary.topicMap || unit.summary.cheatSheet)?' gplayer-topic-map':''}"><div class="ptop"><div class="wrap"><button class="x" data-gexit aria-label="Выйти из урока">×</button><div class="bar" role="progressbar" aria-label="Прогресс урока" aria-valuemin="0" aria-valuemax="${G.steps.length}" aria-valuenow="${G.at}"><i style="width:${Math.round(G.at / G.steps.length * 100)}%"></i></div>${attempt ? gHearts(attempt, group) : ''}</div>${gContext(unit,step,step.type!=="question")}</div>
     <div class="pbody"><div class="wrap">${step.type==="question"?`<span class="kicker">${esc(kicker)}</span><h2 id="g-title"${isContextTitle?' class="gquestion-context"':''} tabindex="-1">${esc(title)}</h2>`:""}${content}${failed ? gFailureAnalysis(attempt,unit,group) : ""}</div></div>
     <div class="pfoot ${checked ? response.status==='almost'?'almost':response.good ? "good" : "bad" : ""}"><div class="wrap">${feedback}<div class="gplayer-actions">${failed ? '<button class="btn ghost" data-gexit>К разделам</button><button class="btn ghost" data-greview-theory>Повторить правило</button><button class="btn" data-grepeat-exercise>Попробовать заново</button>' : `${step.type==='question' && !checked ? '<button class="btn ghost ghide-keyboard" data-ghide-keyboard>Скрыть клавиатуру ↓</button>' : ''}<button class="btn ghost" data-gback${G.at ? "" : ' aria-label="Назад к разделам урока"'}>← Назад</button>${step.type === "question" && !checked ? gQuestionMode(group.questions[step.qi],response)==='choice' ? '<span class="muted gpick-hint">Нажми на вариант ответа</span>' : `<button class="btn" data-gcheck ${response.value.trim() ? "" : "disabled"}>Проверить</button>` : `<button class="btn" data-gnext>${step.correction && checked && !response.good ? "Попробовать ещё раз" : G.at===G.steps.length-1 && step.type==='question' && gNextRoute(unit,G.route)==='summary' ? "Что запомнить →" : G.at === G.steps.length - 1 ? "Завершить" : step.type === "intro" ? "Начать" : "Далее →"}</button>`}`}</div></div></div></div>`;
 }
