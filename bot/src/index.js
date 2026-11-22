@@ -305,7 +305,7 @@ function deckBookOf(id, words, ask, own = (env) => env, intervals = INTERVALS) {
     finish(env, state, list, today) {
       const p = deckProgress(state, list, today, intervals);
       const later = laterShift(own(env));
-      const next = p.due ? `В очереди ещё ${p.due} — продолжим ${later ? `в ${later}:00` : "завтра"}. ¡Hasta mañana!`
+      const next = p.due ? `В очереди ещё ${p.due} — продолжим ${later ? `в ${later}:00. ¡Hasta luego!` : "завтра. ¡Hasta mañana!"}`
         : !p.fresh ? `Новые слова в колоде закончились. ${ask} ещё список.`
           : freshLeft(state, today, perDay(own(env)), deckShifts(own(env))) ? "" : later ? `Следующие новые слова — в ${later}:00.` : "Новые слова — завтра. ¡Hasta mañana!";
       return { text: deckSummary(p) + (next ? `\n\n${next}` : ""), button: "" };
