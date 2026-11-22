@@ -46,11 +46,11 @@ def test_vacaciones_first_chapter_matches_supplied_pdf_and_catalog():
     assert len(book['chapters']) == 23
     chapter = book['chapters'][0]
     assert (chapter['id'], chapter['number'], chapter['order'], chapter['title']) == ('1', 1, 1, '')
-    # Hash of the entire first chapter, independently extracted from PDF page 3.
-    # Only whitespace and the presentation of footnote numerals are normalized.
-    original = ' '.join(b['es'] for b in chapter['blocks']).replace('¹', '1').replace('²', '2')
+    # Hash of the entire first chapter, independently extracted from PDF page 3
+    # with publisher footnote superscripts removed and whitespace normalized.
+    original = ' '.join(b['es'] for b in chapter['blocks'])
     original = re.sub(r'\s+', ' ', original).strip()
-    assert hashlib.sha256(original.encode()).hexdigest() == 'b5ab6727ae69fbdcb8abd4ce82fbe021d942a496ff563cc677351ede8e8a8a2e'
+    assert hashlib.sha256(original.encode()).hexdigest() == 'fc08e40137f5c2076d0f0d042fa758e915e4cd26d0f36bd672bfcbf41bbe8130'
     terms = [n['term'] for b in chapter['blocks'] for n in b['notes']]
     assert len(terms) == len(set(terms))
     # Elementary A0 course words are deliberately not re-taught.
