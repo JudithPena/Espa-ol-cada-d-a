@@ -921,6 +921,7 @@
     {
       "id": "22.3",
       "title": "22.3 · Опиши количество на картинке",
+      "pictureTitle": "2 слова без Hay: mucho / poco / bastante + слово из рамки",
       "theorySections": [
         2
       ],
@@ -938,11 +939,11 @@
       "questions": [
         {
           "prompt": "___",
+          "translation": "Много машин",
           "answers": [
             "muchos coches"
           ],
           "explain": "coches: muchos coches. Согласуем слово количества с названием.",
-          "context": "На узкой дороге пробка: машин много.",
           "image": "art/022/01-coches.webp",
           "imageAlt": "Городская улица, плотно забитая множеством машин в пробке",
           "comicVerb": "coches",
@@ -959,11 +960,11 @@
         },
         {
           "prompt": "___",
+          "translation": "Мало воды",
           "answers": [
             "poca agua"
           ],
           "explain": "agua: poca agua. Согласуем слово количества с названием.",
-          "context": "В русле почти нет воды: воды мало.",
           "image": "art/022/02-agua.webp",
           "imageAlt": "Каменный мостик над почти пересохшим каменистым руслом с тонкой струйкой воды",
           "comicVerb": "agua",
@@ -980,11 +981,11 @@
         },
         {
           "prompt": "___",
+          "translation": "Довольно много еды (bastante)",
           "answers": [
             "bastante comida"
           ],
           "explain": "comida: bastante comida. Согласуем слово количества с названием.",
-          "context": "На столе немало еды. Используй bastante.",
           "image": "art/022/03-comida.webp",
           "imageAlt": "Деревянный стол с несколькими полными блюдами домашней еды, салатом и хлебом",
           "comicVerb": "comida",
@@ -1001,11 +1002,11 @@
         },
         {
           "prompt": "___",
+          "translation": "Довольно много людей (bastante)",
           "answers": [
             "bastante gente"
           ],
           "explain": "gente: bastante gente. Gente — женский род и единственное число.",
-          "context": "На пляже довольно много людей. Используй bastante.",
           "image": "art/022/04-playa-bastante.webp",
           "imageAlt": "Солнечный пляж, где отдыхают несколько компаний под зонтиками и у воды",
           "comicVerb": "gente",
@@ -1022,11 +1023,11 @@
         },
         {
           "prompt": "___",
+          "translation": "Мало людей",
           "answers": [
             "poca gente"
           ],
           "explain": "gente: poca gente. Gente — женский род и единственное число.",
-          "context": "Пляж почти пустой: людей мало.",
           "image": "art/022/05-playa-poca.webp",
           "imageAlt": "Широкий почти пустой пляж, где видны только два человека",
           "comicVerb": "gente",
@@ -1043,11 +1044,11 @@
         },
         {
           "prompt": "___",
+          "translation": "Много деревьев",
           "answers": [
             "muchos árboles"
           ],
           "explain": "árboles: muchos árboles. Согласуем слово количества с названием.",
-          "context": "Дом окружён густым лесом: деревьев много.",
           "image": "art/022/06-bosque.svg",
           "imageAlt": "Уютный домик, окружённый густым лесом из множества деревьев",
           "comicVerb": "árboles",
@@ -1064,11 +1065,11 @@
         },
         {
           "prompt": "___",
+          "translation": "Много людей",
           "answers": [
             "mucha gente"
           ],
           "explain": "gente: mucha gente. Gente — женский род и единственное число.",
-          "context": "Пляж переполнен: людей много.",
           "image": "art/022/07-playa-mucha.svg",
           "imageAlt": "Переполненный летний пляж с плотной толпой отдыхающих и множеством зонтиков",
           "comicVerb": "gente",
@@ -1085,11 +1086,11 @@
         },
         {
           "prompt": "___",
+          "translation": "Мало деревьев",
           "answers": [
             "pocos árboles"
           ],
           "explain": "árboles: pocos árboles. Согласуем слово количества с названием.",
-          "context": "У дома всего два дерева: деревьев мало.",
           "image": "art/022/08-campo.svg",
           "imageAlt": "Домик на открытом поле, рядом с которым растут всего два дерева",
           "comicVerb": "árboles",
@@ -1159,21 +1160,20 @@
         }
       ],
       "preview": {
-        "source": "Hay ___.",
+        "source": "___",
         "sentenceParts": [
-          "Hay ",
-          "."
+          "",
+          ""
         ],
         "answer": "bastantes árboles",
         "targetPrefix": "",
-        "translation": "Здесь довольно много деревьев."
+        "translation": "Довольно много деревьев."
       },
-      "instruction": "Опиши количество на картинке с помощью mucho, poco или bastante и слова из рамки.",
-      "inlineAnswer": true,
+      "instruction": "Опиши количество на картинке двумя словами (без Hay): mucho, poco или bastante + слово из рамки.",
       "inputLabel": "Ввод словами",
       "inputFormat": {
         "instruction": "Впиши слово количества и название, без артикля и без Hay.",
-        "placeholder": "Количество + название",
+        "placeholder": "Например: pocas sillas",
         "example": "pocas sillas"
       }
     },
