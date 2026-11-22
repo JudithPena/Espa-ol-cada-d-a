@@ -32,7 +32,7 @@ export function stretchChain(deck) {
 }
 
 export function newDeck() {
-  return { cards: {}, session: null, day: 0, fresh: 0 };
+  return { cards: {}, session: null, day: 0, fresh: 0, reviewed: 0 };
 }
 
 // Сколько новых слов ещё можно взять сейчас. В день несколько смен (утро, вечер), в каждой до perDay новых:
@@ -41,6 +41,12 @@ export function newDeck() {
 export function freshLeft(deck, today, perDay = NEW_PER_DAY, shifts = 1) {
   const done = deck.day === today ? deck.fresh : 0;
   return Math.max(0, Math.min(perDay, perDay * shifts - done));
+}
+
+// Сколько старых повторений ещё можно взять в текущей смене (чтобы очередь уходила постепенно, без перегрузки).
+export function reviewsLeft(deck, today, limit = REVIEW_LIMIT, shifts = 1) {
+  const done = deck.day === today ? (deck.reviewed || 0) : 0;
+  return Math.max(0, Math.min(limit, limit * shifts - done));
 }
 
 // Очередь занятия. first — слова урока по ссылке: они идут первыми (новые — разбором, знакомые — повторением);
@@ -62,7 +68,10 @@ export function studyQueue(state, words, today, { first = [], fresh = 0, reviews
 }
 
 export function deckQueue(deck, words, today, perDay = NEW_PER_DAY, shifts = 1, reviews = REVIEW_LIMIT) {
-  return studyQueue(deck, words, today, { fresh: freshLeft(deck, today, perDay, shifts), reviews });
+  return studyQueue(deck, words, today, {
+    fresh: freshLeft(deck, today, perDay, shifts),
+    reviews: reviewsLeft(deck, today, reviews, shifts),
+  });
 }
 
 export function startSession(state, queue, today) {
@@ -222,6 +231,7 @@ export function learn(deck, id, today) {
     if (deck.day !== today) {
       deck.day = today;
       deck.fresh = 0;
+      deck.reviewed = 0;
     }
     deck.fresh += 1;
     s.learned += 1;
@@ -238,8 +248,17 @@ export function recall(deck, id, known, today, intervals = INTERVALS) {
   const wasRetried = s.retry.includes(id);
   let retry = false;
   if (known) {
+    const wasOld = box > 0;
     const next = wasRetried ? Math.max(1, box) : Math.min(box + 1, intervals.length);
     deck.cards[id] = [next, today + intervals[next - 1]];
+    if (wasOld) {
+      if (deck.day !== today) {
+        deck.day = today;
+        deck.fresh = 0;
+        deck.reviewed = 0;
+      }
+      deck.reviewed = (deck.reviewed || 0) + 1;
+    }
     s.right += 1;
   } else {
     if (!wasRetried) {

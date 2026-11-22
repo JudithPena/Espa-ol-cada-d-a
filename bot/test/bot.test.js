@@ -511,3 +511,43 @@ test("повторение: циклы по 5 карточек (ru→es, es→ru
     GALYA.push(...saved.splice(0));
   }
 });
+
+test("очередь уходит постепенно: после дневного прохода кнопки «Повторить ещё» нет и /palabras ждёт до завтра", async () => {
+  const items = Array.from({ length: 20 }, (_, i) => sample(`w${i}`, { word: `pal${i}`, ru: `сл${i}` }));
+  saved.push(...GALYA.splice(0));
+  GALYA.push(...items);
+  env.GALYA_CHAT_ID = "5";
+  env.GALYA_REVIEWS = "2";
+  env.GALYA_PER_DAY = "1";
+  try {
+    // 5 старых просроченных слов + 15 новых; лимит на день — 2 старых + 1 новое
+    const cards = Object.fromEntries(items.slice(0, 5).map((w) => [w.id, [2, 1]]));
+    kv.set("deck:5", JSON.stringify({ chain: 2, cards, session: null, day: 0, fresh: 0, reviewed: 0 }));
+    await post(galya("/palabras"));
+    // Проходим 1 новое слово
+    await post({ callback_query: { id: "q", data: "wl:w5", from: { id: 5 }, message: { chat: { id: 5 }, message_id: 8, text: "…" } } });
+    // Проходим 2 старых + 1 новое на проверке
+    for (const id of ["w0", "w1", "w5"]) {
+      const opts = calls.at(-1).body.reply_markup.inline_keyboard.map((row) => row[0]);
+      const expected = items.find((x) => x.id === id).word;
+      await post({
+        callback_query: {
+          id: "q", data: opts.find((o) => o.text === expected).callback_data, from: { id: 5 },
+          message: { chat: { id: 5 }, message_id: 8, text: "…" },
+        },
+      });
+    }
+    const end = calls.at(-1);
+    assert.match(end.body.text, /Готово![\s\S]*В очереди ещё 3/);
+    assert.equal(end.body.reply_markup, undefined, "кнопки «Повторить ещё» нет");
+    // Повторный /palabras в тот же день не даёт новую порцию старых слов
+    await post(galya("/palabras"));
+    assert.match(calls.at(-1).body.text, /На сегодня всё!/);
+  } finally {
+    delete env.GALYA_CHAT_ID;
+    delete env.GALYA_REVIEWS;
+    delete env.GALYA_PER_DAY;
+    GALYA.length = 0;
+    GALYA.push(...saved.splice(0));
+  }
+});

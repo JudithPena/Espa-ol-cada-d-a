@@ -22,7 +22,7 @@ import { handleSite } from "./site.js";
 import { motivation } from "./motivation.js";
 import {
   choices, clozeExample, currentItem, deckProgress, freshLeft, learn, newDeck, NEW_PER_DAY, recall, REVIEW_LIMIT,
-  reviewMode, startDeckSession, startSession, stretchChain, studyQueue,
+  reviewMode, reviewsLeft, startDeckSession, startSession, stretchChain, studyQueue,
 } from "./deck.js";
 import {
   dayNumber, INTERVALS, localHour, localWeekday, LONG_INTERVALS, NEW_PER_SESSION, newUser, progress, SESSION_SIZE,
@@ -159,6 +159,7 @@ async function handleUpdate(update, env, origin) {
     if (!who || !who[1]) return tg(env, "sendMessage", { chat_id: chat, text: "Формат: /reiniciar, /reiniciar galya или /reiniciar papa" });
     const deck = await who[0].load(env, who[1]);
     deck.fresh = 0;
+    deck.reviewed = 0;
     deck.session = null;
     await who[0].save(env, who[1], deck);
     return tg(env, "sendMessage", { chat_id: chat, text: "✅ Счётчик на сегодня сброшен: /palabras снова даст новые слова." });
@@ -295,16 +296,19 @@ function deckBookOf(id, words, ask, own = (env) => env, intervals = INTERVALS) {
     ) ? state.session.queue : [],
     empty(env, state, list, today) {
       const p = deckProgress(state, list, today, intervals);
+      const later = laterShift(own(env));
       return !list.length ? `В колоде пока нет слов. ${ask} список слов — к каждому будет написан разбор.`
-        : p.fresh ? `👏 Пока всё: ${laterShift(own(env)) ? `следующие новые слова — в ${laterShift(own(env))}:00` : "новые слова будут завтра"}, а повторять пока нечего.`
-          : `👏 Всё повторено, а новые слова в колоде закончились. ${ask} ещё список.`;
+        : p.due ? `👏 На сегодня всё! ${later ? `Следующее занятие — в ${later}:00.` : `Остальные слова в очереди (${p.due}) подождут до завтра. ¡Hasta mañana!`}`
+          : p.fresh ? `👏 Пока всё: ${later ? `следующие новые слова — в ${later}:00` : "новые слова будут завтра"}, а повторять пока нечего.`
+            : `👏 Всё повторено, а новые слова в колоде закончились. ${ask} ещё список.`;
     },
     finish(env, state, list, today) {
       const p = deckProgress(state, list, today, intervals);
-      const next = p.due ? `Ещё пора повторить: ${p.due}.`
+      const later = laterShift(own(env));
+      const next = p.due ? `В очереди ещё ${p.due} — продолжим ${later ? `в ${later}:00` : "завтра"}. ¡Hasta mañana!`
         : !p.fresh ? `Новые слова в колоде закончились. ${ask} ещё список.`
-          : freshLeft(state, today, perDay(own(env)), deckShifts(own(env))) ? "" : laterShift(own(env)) ? `Следующие новые слова — в ${laterShift(own(env))}:00.` : "Новые слова — завтра. ¡Hasta mañana!";
-      return { text: deckSummary(p) + (next ? `\n\n${next}` : ""), button: p.due ? "🔁 Повторить ещё" : "" };
+          : freshLeft(state, today, perDay(own(env)), deckShifts(own(env))) ? "" : later ? `Следующие новые слова — в ${later}:00.` : "Новые слова — завтра. ¡Hasta mañana!";
+      return { text: deckSummary(p) + (next ? `\n\n${next}` : ""), button: "" };
     },
   };
 }
@@ -662,18 +666,22 @@ async function sendDeckDailyTo(env, now, chat, book) {
   const today = dayNumber(now, env.TIMEZONE);
   const shifts = deckShifts(own, now);
   const limit = perDay(own);
+  const rLimit = reviewLimit(own);
   // Если ученик уже занимался сегодня до планового часа (например, утром доделывал вчерашние слова),
   // в час рассылки открываем новую смену, чтобы дневная порция всё равно пришла.
   const floor = limit * (shifts - 1);
-  if ((deck.day === today && deck.fresh > floor) || (deck.session && deck.session.day === today)) {
+  const rFloor = rLimit * (shifts - 1);
+  if ((deck.day === today && (deck.fresh > floor || (deck.reviewed || 0) > rFloor)) || (deck.session && deck.session.day === today)) {
     if (deck.day === today && deck.fresh > floor) deck.fresh = floor;
+    if (deck.day === today && (deck.reviewed || 0) > rFloor) deck.reviewed = rFloor;
     deck.session = null;
     await book.save(env, chat, deck);
   }
   const p = deckProgress(deck, words, today, book.intervals);
   const fresh = Math.min(freshLeft(deck, today, limit, shifts), p.fresh);
-  if (!fresh && !p.due) {
-    if (p.fresh || deck.toldEmpty === words.length) return;
+  const due = Math.min(reviewsLeft(deck, today, rLimit, shifts), p.due);
+  if (!fresh && !due) {
+    if (p.fresh || p.due || deck.toldEmpty === words.length) return;
     deck.toldEmpty = words.length;
     await saveDeck(env, chat, deck);
     return tg(env, "sendMessage", {
@@ -683,13 +691,13 @@ async function sendDeckDailyTo(env, now, chat, book) {
   }
   const once = numbers(own.WORDS_HOURS).length === 1;
   const shift = once ? { icon: "📒", name: "занятие на сегодня" } : shifts > 1 ? { icon: "🌙", name: "вечерняя смена" } : { icon: "☀️", name: "утренняя смена" };
-  const minutes = Math.max(3, Math.round(fresh * 1.5 + p.due * 0.3));
+  const minutes = Math.max(3, Math.round(fresh * 1.5 + due * 0.3));
   const last = p.fresh && p.fresh === fresh ? `\n\n⚠️ Это последние новые слова в колоде — ${book.ask.toLowerCase()} ещё список.` : "";
   return tg(env, "sendMessage", {
     chat_id: chat,
     parse_mode: "HTML",
     text: `${shift.icon} <b>Мои слова: ${shift.name}</b>\n\n` +
-      [fresh && `🆕 Новых слов: ${fresh}`, p.due && `🔁 Повторить: ${p.due}`].filter(Boolean).join("\n") +
+      [fresh && `🆕 Новых слов: ${fresh}`, due && `🔁 Повторить: ${due}`].filter(Boolean).join("\n") +
       `\n\nЭто примерно ${minutes} мин.${last}` +
       (book.id === "d" || book.id === "w" ? `\n\n💌 <i>${motivation(today)}</i>` : ""), // у папы и Гали к словам идёт тёплая фраза дня
     reply_markup: keyboard([[{ text: "▶️ Начать", callback_data: `${book.id}go` }]]),
