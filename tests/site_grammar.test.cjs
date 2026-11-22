@@ -3057,3 +3057,19 @@ test('interactive cheatSheet renders archetypes, switches blocks and toggles act
  }
 });
 
+test('unit 22 marks data-gunit="22" and does not shrink exercise pictures when focusing the input', () => {
+ const u22=JSON.parse(fs.readFileSync('content/grammar/022_cantidad.json','utf8'));
+ const run=context([u22]);
+ unlockUntil(run,'exercise:22.3');
+ run('gStart(COURSE.grammar[0].id,"exercise:22.3");gMove(1);');
+ const html=run('gPlayerView()');
+ assert.match(html,/<div class="player gplayer" data-gunit="22">/);
+ assert.match(html,/class="gquestion-work has-image"/);
+ assert.match(html,/class="gquestion-picture"/);
+ const css=fs.readFileSync('espanol/site_src/styles/grammar.css','utf8');
+ assert.match(css,/\.gplayer\.is-short:not\(\[data-gunit="22"\]\)\s+\.gquestion-work\.has-image/);
+ assert.match(css,/\.gplayer\.is-short:not\(\[data-gunit="22"\]\)\s+\.gquestion-picture/);
+ assert.match(css,/\.gplayer\[data-gunit="22"\]\s+\.gquestion-picture\s*\{\s*max-height:\s*260px;/);
+});
+
+

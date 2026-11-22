@@ -544,8 +544,11 @@ html.grammar-playing, html.grammar-playing body { overflow: hidden; }
 .gplayer.is-short .pbody .wrap { padding-block: 8px; gap: 8px; }
 .gplayer.is-short .pfoot .wrap { padding-block: 6px; gap: 6px; }
 .gplayer.is-short h2 { font-size: 22px; }
-.gplayer.is-short .gquestion-work.has-image { grid-template-columns: minmax(72px,110px) minmax(0,1fr); align-items: start; gap: 12px; }
-.gplayer.is-short .gquestion-picture { max-height: 110px; width: 100%; object-fit: contain; }
+.gplayer.is-short:not([data-gunit="22"]) .gquestion-work.has-image { grid-template-columns: minmax(72px,110px) minmax(0,1fr); align-items: start; gap: 12px; }
+.gplayer.is-short:not([data-gunit="22"]) .gquestion-picture { max-height: 110px; width: 100%; object-fit: contain; }
+.gplayer[data-gunit="22"] .gquestion-picture { max-height: 260px; }
+@media (max-width: 600px) { .gplayer[data-gunit="22"] .gquestion-picture { max-height: 165px; } }
+@media (min-width: 680px) { .gplayer[data-gunit="22"] .gquestion-picture { max-height: 350px; } }
 .gplayer.is-short .ginput-format { margin: 0; font-size: 17px; }
 .gplayer.is-short .gaccents { gap: 4px; }
 .gplayer.is-short .pfoot .fb { max-height: 90px; }
