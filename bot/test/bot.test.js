@@ -468,7 +468,7 @@ test("повторение: циклы по 5 карточек (ru→es, es→ru
   await withDeck(items, async () => {
     // 30 просроченных старых + 15 новых: автор получает 20 старых + 10 новых = 30 повторений
     const cards = Object.fromEntries(items.slice(0, 30).map((w) => [w.id, [2, 1]]));
-    kv.set("deck:1", JSON.stringify({ chain: 2, cards, session: null, day: 0, fresh: 0 }));
+    kv.set("deck:1", JSON.stringify({ chain: 9, cards, session: null, day: 0, fresh: 0 }));
     await post(owner("/palabras"));
     const intro = calls.at(-2).body.text;
     assert.match(intro, /Новых слов: 10/);
@@ -498,7 +498,7 @@ test("повторение: циклы по 5 карточек (ru→es, es→ru
   env.GALYA_CHAT_ID = "5";
   try {
     const cards = Object.fromEntries(GALYA.slice(0, 25).map((w) => [w.id, [2, 1]]));
-    kv.set("deck:5", JSON.stringify({ chain: 2, cards, session: null, day: 0, fresh: 0 }));
+    kv.set("deck:5", JSON.stringify({ chain: 9, cards, session: null, day: 0, fresh: 0 }));
     await post(galya("/palabras"));
     const intro = calls.at(-2).body.text;
     assert.match(intro, /Новых слов: 5/);
@@ -522,7 +522,7 @@ test("очередь уходит постепенно: после дневно�
   try {
     // 5 старых просроченных слов + 15 новых; лимит на день — 2 старых + 1 новое
     const cards = Object.fromEntries(items.slice(0, 5).map((w) => [w.id, [2, 1]]));
-    kv.set("deck:5", JSON.stringify({ chain: 2, cards, session: null, day: 0, fresh: 0, reviewed: 0 }));
+    kv.set("deck:5", JSON.stringify({ chain: 9, cards, session: null, day: 0, fresh: 0, reviewed: 0 }));
     await post(galya("/palabras"));
     // Проходим 1 новое слово
     await post({ callback_query: { id: "q", data: "wl:w5", from: { id: 5 }, message: { chat: { id: 5 }, message_id: 8, text: "…" } } });

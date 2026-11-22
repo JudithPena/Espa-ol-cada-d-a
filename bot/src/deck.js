@@ -11,23 +11,29 @@ export const CHOICES = 4; // вариантов перевода на карто
 export const REVIEW_LIMIT = 20; // старых повторений за одно занятие (плюс новые за сегодня)
 export const REVIEW_CYCLE_SIZE = 5; // по сколько карточек длится один режим повторения
 
-// Переход колоды на гибкую цепочку LONG_INTERVALS (1, 1, 3, 7, 14, 30, 60, 120 — 8 ступеней, метка chain = 2):
-// поддерживает и старую цепочку из 7 коробок (без chain), и прежнюю растянутую из 35 коробок (chain = 5).
+// Переход колоды на гибкую цепочку LONG_INTERVALS (1, 2, 4, 7, 13, 21, 35, 60, 120 — 9 ступеней, метка chain = 9):
+// поддерживает миграцию со старых 7 коробок (без chain), с 35 коробок (chain = 5) и с 8 коробок (chain = 2).
+const MAP_FROM_8 = [0, 1, 2, 3, 4, 5, 7, 8, 9];
+const MAP_FROM_7 = [0, 1, 3, 4, 5, 7, 8, 9];
+
 export function stretchChain(deck) {
-  if (deck.chain === 2) return false;
-  const from35 = deck.chain === 5;
+  if (deck.chain === 9) return false;
+  const prev = deck.chain;
   for (const id of Object.keys(deck.cards)) {
     const [box, due] = deck.cards[id];
     if (box <= 0) continue;
     let next;
-    if (from35) {
-      next = box === 1 ? 1 : box <= 5 ? 2 : Math.min(LONG_INTERVALS.length, Math.floor((box - 1) / 5) + 2);
+    if (prev === 2) {
+      next = MAP_FROM_8[Math.min(box, MAP_FROM_8.length - 1)];
+    } else if (prev === 5) {
+      const box8 = box === 1 ? 1 : box <= 5 ? 2 : Math.min(8, Math.floor((box - 1) / 5) + 2);
+      next = MAP_FROM_8[box8];
     } else {
-      next = box === 1 ? 1 : Math.min(LONG_INTERVALS.length, box + 1);
+      next = MAP_FROM_7[Math.min(box, MAP_FROM_7.length - 1)];
     }
     deck.cards[id] = [next, due];
   }
-  deck.chain = 2;
+  deck.chain = 9;
   return true;
 }
 

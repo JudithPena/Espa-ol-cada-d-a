@@ -56,50 +56,60 @@ test("ошибка за ошибкой: слово откатывается на
     assert.equal(more, true);
     assert.equal(retry, true);
   }
-  assert.deepEqual(deck.cards.w0, [3, 10], "откатилось с 7 дней (коробка 4) на 3 дня (коробка 3) один раз");
+  assert.deepEqual(deck.cards.w0, [3, 10], "откатилось с 7 дней (коробка 4) на 4 дня (коробка 3) один раз");
   const last = recall(deck, "w0", true, 10, LONG_INTERVALS);
   assert.equal(last.more, false);
-  assert.deepEqual(deck.cards.w0, [3, 13], "после верного ответа на повторе — срок через 3 дня");
+  assert.deepEqual(deck.cards.w0, [3, 14], "после верного ответа на повторе — срок через 4 дня");
   assert.equal(deck.session.wrong, 3);
 });
 
-test("гибкая цепочка личных колод: 2 раза по 1 дню в начале (8 ступеней), откат со 2-го дня на 1-й", () => {
-  assert.equal(LONG_INTERVALS.length, 8);
-  assert.deepEqual(LONG_INTERVALS, [1, 1, 3, 7, 14, 30, 60, 120]);
+test("гибкая цепочка личных колод: 1, 2, 4, 7, 13, 21, 35, 60, 120 дней (9 ступеней) и откат на шаг", () => {
+  assert.equal(LONG_INTERVALS.length, 9);
+  assert.deepEqual(LONG_INTERVALS, [1, 2, 4, 7, 13, 21, 35, 60, 120]);
   assert.equal(learnedBox(LONG_INTERVALS), 4, "выучено с 4-й коробки (интервал 7 дней)");
   assert.equal(learnedBox(), 3);
   const deck = newDeck();
   deck.session = { queue: ["r:w0"], pos: 0, retry: [], right: 0, wrong: 0, learned: 0, day: 100 };
   deck.cards.w0 = [0, 100];
-  // 1-й верный ответ -> коробка 1 (через 1 день), 2-й -> коробка 2 (через 1 день), 3-й -> коробка 3 (через 3 дня)
+  // 1-й верный ответ -> коробка 1 (1 день), 2-й -> коробка 2 (2 дня), 3-й -> коробка 3 (4 дня)
   recall(deck, "w0", true, 100, LONG_INTERVALS);
   assert.deepEqual(deck.cards.w0, [1, 101]);
   deck.session = { queue: ["r:w0"], pos: 0, retry: [], right: 0, wrong: 0, learned: 0, day: 101 };
   recall(deck, "w0", true, 101, LONG_INTERVALS);
-  assert.deepEqual(deck.cards.w0, [2, 102]);
-  // На втором однодневном повторе (день 102, коробка 2) ошибаемся -> откат на коробку 1 (снова 2 дня подряд)
-  deck.session = { queue: ["r:w0"], pos: 0, retry: [], right: 0, wrong: 0, learned: 0, day: 102 };
-  recall(deck, "w0", false, 102, LONG_INTERVALS);
+  assert.deepEqual(deck.cards.w0, [2, 103]);
+  // На этапе 2 дней (день 103, коробка 2) ошибаемся -> откат на коробку 1 (через 1 день)
+  deck.session = { queue: ["r:w0"], pos: 0, retry: [], right: 0, wrong: 0, learned: 0, day: 103 };
+  recall(deck, "w0", false, 103, LONG_INTERVALS);
   assert.equal(deck.cards.w0[0], 1);
-  recall(deck, "w0", true, 102, LONG_INTERVALS);
-  assert.deepEqual(deck.cards.w0, [1, 103]);
+  recall(deck, "w0", true, 103, LONG_INTERVALS);
+  assert.deepEqual(deck.cards.w0, [1, 104]);
   const p = deckProgress({ cards: { w0: [3, 1], w1: [4, 1] } }, [{ id: "w0" }, { id: "w1" }], 0, LONG_INTERVALS);
   assert.equal(p.learned, 1);
 });
 
-test("переход на гибкую цепочку: из старой (7 коробок) и из растянутой (35 коробок)", () => {
+test("переход на гибкую цепочку (chain=9): из 7, 8 и 35 коробок один раз", () => {
   const from7 = newDeck();
   from7.cards = { a: [0, 5], b: [1, 6], c: [3, 9], d: [5, 40] };
   assert.equal(stretchChain(from7), true);
-  assert.deepEqual(from7.cards, { a: [0, 5], b: [1, 6], c: [4, 9], d: [6, 40] });
+  assert.equal(from7.chain, 9);
+  assert.deepEqual(from7.cards, { a: [0, 5], b: [1, 6], c: [4, 9], d: [7, 40] });
   assert.equal(learnedBox(LONG_INTERVALS), 4, "слово из старой коробки 3 осталось выученным");
   assert.equal(stretchChain(from7), false);
+
+  const from8 = newDeck();
+  from8.chain = 2;
+  from8.cards = { a: [1, 5], b: [2, 6], c: [3, 8], d: [4, 9], e: [6, 40], f: [8, 120] };
+  assert.equal(stretchChain(from8), true);
+  assert.equal(from8.chain, 9);
+  assert.deepEqual(from8.cards, { a: [1, 5], b: [2, 6], c: [3, 8], d: [4, 9], e: [7, 40], f: [9, 120] });
+  assert.equal(stretchChain(from8), false);
 
   const from35 = newDeck();
   from35.chain = 5;
   from35.cards = { a: [1, 5], b: [4, 6], c: [7, 8], d: [11, 9], e: [21, 40] };
   assert.equal(stretchChain(from35), true);
-  assert.deepEqual(from35.cards, { a: [1, 5], b: [2, 6], c: [3, 8], d: [4, 9], e: [6, 40] });
+  assert.equal(from35.chain, 9);
+  assert.deepEqual(from35.cards, { a: [1, 5], b: [2, 6], c: [3, 8], d: [4, 9], e: [7, 40] });
   assert.equal(stretchChain(from35), false);
 });
 
