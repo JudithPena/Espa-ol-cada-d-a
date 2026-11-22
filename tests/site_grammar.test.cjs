@@ -3035,7 +3035,7 @@ test('48.3 incorrect answer does not consume the matching or a different infinit
 });
 
 test('interactive cheatSheet renders archetypes, switches blocks and toggles active recall masks', () => {
- for (const file of ['001_genero.json','022_cantidad.json','063_trabajaba_comia_vivia.json','069_voy_a_salir.json','123_medico_arbol_ingles.json']) {
+ for (const file of ['001_genero.json','015_comparativos.json','018_posesivos_cortos.json','022_cantidad.json','042_soy_eres_es.json','048_trabajo_como_vivo.json','049_quiero_mido_sueno.json','050_voy_hago_conozco.json','063_trabajaba_comia_vivia.json','069_voy_a_salir.json','123_medico_arbol_ingles.json']) {
   const u=JSON.parse(fs.readFileSync('content/grammar/'+file,'utf8'));
   const handlers={},run=context([u],new Map(),handlers);
   unlockUntil(run,'summary');

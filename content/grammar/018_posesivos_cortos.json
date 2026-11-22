@@ -1135,6 +1135,243 @@
           ]
         ]
       }
-    ]
+    ],
+    "cheatSheet": {
+      "archetype": "Матрица владельца и предмета + Дуэль с артиклем",
+      "lead": "Основа зависит от владельца (чей?), а окончание (-s или -o/-a/-os/-as) согласуется с самим предметом!",
+      "pills": [
+        [
+          "mi / tu / su",
+          "меняются ТОЛЬКО по числу (-s)"
+        ],
+        [
+          "nuestro / vuestro",
+          "меняются по роду и числу (-o/-a/-os/-as)"
+        ]
+      ],
+      "blocks": [
+        {
+          "kind": "morph",
+          "title": "Интерактивный конструктор: Владелец + Предмет",
+          "subtitle": "Переключай тип предмета и владельца:",
+          "span": 3,
+          "persons": [
+            "yo (мой)",
+            "tú (твой)",
+            "él / ella / usted",
+            "nosotros/-as (наш)",
+            "vosotros/-as (ваш)",
+            "ellos / ellas / ustedes"
+          ],
+          "groups": [
+            {
+              "label": "1 предмет · муж. род (libro / coche)",
+              "stem": "перед сущ. м.р. ед.ч.",
+              "rule": "У mi, tu, su одна форма для обоих родов; у nuestro и vuestro — окончание -o.",
+              "endings": [
+                "mi",
+                "tu",
+                "su",
+                "nuestro",
+                "vuestro",
+                "su"
+              ],
+              "forms": [
+                "mi coche",
+                "tu coche",
+                "su coche",
+                "nuestro deporte",
+                "vuestro abuelo",
+                "su coche"
+              ],
+              "examples": [
+                [
+                  "Mi padre vive aquí.",
+                  "Мой отец живёт здесь."
+                ],
+                [
+                  "¿Cuál es tu color preferido?",
+                  "Какой твой любимый цвет?"
+                ],
+                [
+                  "¿Dónde está su coche, don Raúl?",
+                  "Где Ваша машина, дон Рауль?"
+                ],
+                [
+                  "El tenis es nuestro deporte preferido.",
+                  "Теннис — наш любимый вид спорта."
+                ],
+                [
+                  "¿Dónde vive vuestro abuelo?",
+                  "Где живёт ваш дедушка?"
+                ],
+                [
+                  "Ellos viajan en su coche.",
+                  "Они путешествуют на своей машине."
+                ]
+              ]
+            },
+            {
+              "label": "1 предмет · жен. род (casa / madre)",
+              "stem": "перед сущ. ж.р. ед.ч.",
+              "rule": "Обрати внимание: mi, tu, su НЕ меняются на -a, а вот nuestra и vuestra берут окончание -a!",
+              "endings": [
+                "mi",
+                "tu",
+                "su",
+                "nuestra",
+                "vuestra",
+                "su"
+              ],
+              "forms": [
+                "mi casa",
+                "tu camisa",
+                "su casa",
+                "nuestra casa",
+                "vuestra madre",
+                "su casa"
+              ],
+              "examples": [
+                [
+                  "Mi hermana vive aquí.",
+                  "Моя сестра живёт здесь."
+                ],
+                [
+                  "Tu camisa es azul.",
+                  "Твоя рубашка синяя."
+                ],
+                [
+                  "Su madre se llama María.",
+                  "Её маму зовут Мария."
+                ],
+                [
+                  "Nuestra casa es pequeña.",
+                  "Наш дом маленький (casa — ж.р.)."
+                ],
+                [
+                  "Blanca, Lucía, ¿cómo se llama vuestra madre?",
+                  "Бланка, Лусия, как зовут вашу маму?"
+                ],
+                [
+                  "Ana y Luis viven en su casa.",
+                  "Ана и Луис живут в своём доме (дом один → su!)."
+                ]
+              ]
+            },
+            {
+              "label": "Несколько предметов (libros / cosas)",
+              "stem": "перед сущ. мн.ч.",
+              "rule": "Число зависит ТОЛЬКО от количества предметов: много вещей → добавляем -s (-os / -as).",
+              "endings": [
+                "mis",
+                "tus",
+                "sus",
+                "nuestros / nuestras",
+                "vuestros / vuestras",
+                "sus"
+              ],
+              "forms": [
+                "mis hermanas",
+                "tus libros",
+                "sus hijos",
+                "nuestros padres",
+                "vuestras cosas",
+                "sus padres"
+              ],
+              "examples": [
+                [
+                  "Mis hermanas se llaman Blanca y Lucía.",
+                  "Моих сестёр зовут Бланка и Лусия."
+                ],
+                [
+                  "¿Dónde están tus libros?",
+                  "Где твои книги?"
+                ],
+                [
+                  "¿Cómo se llaman sus hijos, don Julio?",
+                  "Как зовут Ваших детей, дон Хулио?"
+                ],
+                [
+                  "Nuestros padres se llaman Julio y Rosario.",
+                  "Наших родителей зовут Хулио и Росарио."
+                ],
+                [
+                  "¿Dónde están vuestras cosas?",
+                  "Где ваши вещи?"
+                ],
+                [
+                  "La señora Valverde y sus hijas son muy agradables.",
+                  "Сеньора Вальверде и её дочери очень приятные."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "duel",
+          "title": "Тело и одежда: когда ставим артикль, а когда mi / tu / su?",
+          "span": 2,
+          "sides": [
+            {
+              "heading": "Артикль el / la / los / las (действие над собой)",
+              "badge": "владелец уже ясен из me / te",
+              "tone": "mint",
+              "chips": [
+                "Me lavo las manos",
+                "Me duele la cabeza",
+                "Quítate el abrigo"
+              ],
+              "examples": [
+                [
+                  "Me estoy lavando el pelo.",
+                  "Я мою голову (me уже показывает чью)."
+                ],
+                [
+                  "Me duele la cabeza.",
+                  "У меня болит голова."
+                ]
+              ]
+            },
+            {
+              "heading": "Притяжательное mi / tu / su (важно чей именно)",
+              "badge": "описание или контраст",
+              "tone": "violet",
+              "chips": [
+                "Tu camisa es azul",
+                "Mi abrigo está aquí"
+              ],
+              "examples": [
+                [
+                  "Esta es mi chaqueta, no la de Ana.",
+                  "Это моя куртка, а не Анина."
+                ],
+                [
+                  "Tengo que lavar mi coche.",
+                  "Мне нужно помыть именно свою машину."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "traps",
+          "title": "Три главные ловушки",
+          "span": 1,
+          "items": [
+            {
+              "wrong": "Ana y Luis viven en sus casa",
+              "right": "Ana y Luis viven en su casa",
+              "why": "Владельцев двое, но дом ОДИН: выбор su или sus зависит только от числа предметов!"
+            },
+            {
+              "wrong": "tú libro / el mi coche",
+              "right": "tu libro (твой) ≠ tú (ты) · mi coche (без el!)",
+              "why": "Притяжательное tu пишется без тильды, а артикль перед mi/tu/su никогда не ставится."
+            }
+          ]
+        }
+      ],
+      "takeaway": "Сначала посмотри, КТО владелец (mi, tu, su, nuestro, vuestro), а затем проверь ЧИСЛО (и для nuestro/vuestro — РОД) самого предмета."
+    }
   }
 }
