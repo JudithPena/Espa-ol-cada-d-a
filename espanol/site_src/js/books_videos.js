@@ -1,6 +1,8 @@
 function videosView() {
   return `<button class="btn ghost sm back" data-tab="home">← Главная</button><h2>🎬 Разбор видео</h2>
-    <div class="menu">${COURSE.videos.map(v => {
+    <div class="menu">
+      <button class="mcard" data-tab="local-video"><span class="mi" aria-hidden="true">▶</span><span><b>Открыть своё видео</b><small>Видеофайл и файл с разбором</small></span><span aria-hidden="true">›</span></button>
+      ${COURSE.videos.map(v => {
       const title = v.interactive ? v.title : `№${v.n}. ${v.title}`;
       const detail = v.interactive ? `${v.level} · Интерактивные субтитры` : `${v.segments.length} ${plural(v.segments.length, "фраза", "фразы", "фраз")}`;
       return `<button class="mcard" data-video="${esc(v.id)}"><span class="mi">🎬</span><span><b>${esc(title)}</b><small>${esc(detail)}</small></span><span aria-hidden="true">›</span></button>`;
@@ -21,9 +23,59 @@ function videoView() {
     </section>`).join("")}`;
 }
 
+let localStudyVideo;
+
+function localStudyVideoView() {
+  if (localStudyVideo) return studyVideoView(localStudyVideo);
+  return `<button class="btn ghost sm back" data-tab="videos">← Все видео</button><h2>Открыть своё видео</h2>
+    <form class="vseg study-video-form" data-local-study-video>
+      <p class="muted">Выбери видео и файл разбора для этой серии. Файлы остаются на устройстве.</p>
+      <label>Видеофайл<input name="video" type="file" accept="video/*,.mp4,.webm" required></label>
+      <label>Файл разбора (.json)<input name="lesson" type="file" accept=".json,application/json" required></label>
+      <p role="alert" data-local-video-error hidden></p>
+      <button class="btn" type="submit">Открыть плеер</button>
+    </form>`;
+}
+
+async function openLocalStudyVideo(form) {
+  const {video, lesson} = form.elements;
+  const error = form.querySelector("[data-local-video-error]");
+  const submit = form.querySelector("[type=submit]");
+  submit.disabled = true;
+  error.hidden = true;
+  try {
+    const data = JSON.parse(await lesson.files[0].text());
+    let previousEnd = 0;
+    const isText = text => typeof text === "string" && text.trim();
+    const valid = isText(data.title) && Array.isArray(data.cues) && data.cues.length && data.cues.every(cue => {
+      const {start, end, es, ru, words} = cue;
+      if (!Number.isFinite(start) || !Number.isFinite(end) || start < previousEnd || end <= start ||
+          !isText(es) || !isText(ru) || !words || typeof words !== "object") return false;
+      previousEnd = end;
+      return Array.from(es.matchAll(/[\p{L}][\p{L}\p{M}]*/gu)).every(([word]) => {
+        const entry = words[word.toLowerCase()];
+        return Array.isArray(entry) && entry.length === 3 && entry.every(isText);
+      });
+    });
+    if (!valid) throw new Error("Invalid lesson");
+    if (!form.isConnected) return;
+    localStudyVideo = {title: data.title, player: {file: video.files[0], cues: data.cues,
+      duration: data.duration, automatic: data.automatic === true}};
+    render();
+  } catch (_) {
+    error.textContent = "Не удалось прочитать разбор. Выбери файл .json, подготовленный для этой серии.";
+    error.hidden = false;
+  } finally {
+    submit.disabled = false;
+  }
+}
+
 function studyVideoView(lesson) {
-  const {poster} = lesson.player;
-  return `<button class="btn ghost sm back" data-tab="videos">← Все видео</button><h2 lang="es">${esc(lesson.title)}</h2>
+  const {poster, file, automatic} = lesson.player;
+  return `<button class="btn ghost sm back" data-tab="videos">← Все видео</button>
+    ${file ? '<button class="btn ghost sm back" data-reset-local-video>Выбрать другие файлы</button>' : ""}
+    <h2 lang="es">${esc(lesson.title)}</h2>
+    ${automatic ? '<p class="muted study-video-note">Субтитры, перевод и грамматика подготовлены автоматически.</p>' : ""}
     <section class="study-video" data-study-video aria-label="Учебный видеоплеер">
       <div class="study-video-screen">
         <video controls controlslist="nofullscreen" playsinline disablepictureinpicture preload="metadata"
@@ -55,7 +107,7 @@ function studyCaption(es) {
   return html + esc(es.slice(at));
 }
 
-function mountStudyVideo(root, {cues, src}) {
+function mountStudyVideo(root, {cues, src, file, duration, automatic}) {
   const video = root.querySelector("video");
   const captions = root.querySelector(".study-video-captions");
   const analysis = root.querySelector(".study-video-analysis");
@@ -93,7 +145,7 @@ function mountStudyVideo(root, {cues, src}) {
     selected.setAttribute("aria-pressed", "true");
     const [lemma, translation, grammar] = entry;
     analysis.innerHTML = `<div class="study-video-word-heading">
-        <strong lang="es">${esc(button.textContent)}</strong><span>${esc(translation)}</span>
+        <strong lang="es">${esc(button.textContent)}</strong><span>${automatic ? "Словарный перевод · " : ""}${esc(translation)}</span>
       </div>
       <dl>
         <div><dt>Словарная форма</dt><dd lang="es">${esc(lemma)}</dd></div>
@@ -108,8 +160,9 @@ function mountStudyVideo(root, {cues, src}) {
       if (video.error) showError();
     });
   }
-  function showError() {
-    status.textContent = "Видео не загрузилось. Проверьте соединение и обновите страницу.";
+  function showError(message) {
+    status.textContent = message || (file ? "Не удалось открыть видео с устройства." :
+      "Видео не загрузилось. Проверьте соединение и обновите страницу.");
     status.hidden = false;
     replay.disabled = true;
     resume.disabled = true;
@@ -133,8 +186,16 @@ function mountStudyVideo(root, {cues, src}) {
     resumeFocus = false;
     clearAnalysis();
   });
-  video.addEventListener("loadedmetadata", () => { status.hidden = true; });
-  video.addEventListener("error", showError);
+  video.addEventListener("loadedmetadata", () => {
+    if (file && Number.isFinite(duration) && Math.abs(video.duration - duration) > 2) {
+      video.removeAttribute("src");
+      video.load();
+      showError("Длительность видео отличается от файла разбора. Выбери MP4, для которого подготовлены субтитры.");
+      return;
+    }
+    status.hidden = true;
+  });
+  video.addEventListener("error", () => showError());
   resume.addEventListener("click", () => { resumeFocus = true; play(); });
   replay.addEventListener("click", () => {
     if (!cue || video.error) return;
@@ -144,7 +205,10 @@ function mountStudyVideo(root, {cues, src}) {
   syncCaptions();
   // The static host returns full files for byte-range requests. Buffer bundled
   // clips once so native controls and line replay can seek without range support.
-  if (src.startsWith("v/")) {
+  if (file) {
+    objectUrl = URL.createObjectURL(file);
+    video.src = objectUrl;
+  } else if (src.startsWith("v/")) {
     fetch(src, {signal: controller.signal})
       .then(response => {
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
