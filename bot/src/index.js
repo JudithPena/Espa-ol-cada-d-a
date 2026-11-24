@@ -492,6 +492,7 @@ async function handleStudyCallback(book, cq, env, origin) {
   const header = studyHeader(state, mode);
   if (action === "l") { // карточка нового слова прочитана
     const more = learn(state, id, today);
+    state.lastAt = Date.now();
     if (!more) state.session = null;
     await book.save(env, cq.from.id, state);
     await done();
@@ -519,6 +520,7 @@ async function handleStudyCallback(book, cq, env, origin) {
     return done();
   }
   const { more, retry } = recall(state, id, known, today, book.intervals);
+  state.lastAt = Date.now();
   const later = retry ? "Слово вернётся через пару карточек." : "Повторим в следующий раз.";
   if (!known && chosen) { // ошибка: показываем правильный ответ и ждём «Дальше», чтобы успеть прочитать
     s.waiting = true;
@@ -657,20 +659,53 @@ function deckBook(env, userId) {
   return env.PAPA_CHAT_ID && String(userId) === String(env.PAPA_CHAT_ID) ? BOOKS.d : null;
 }
 
+// Когда ученик последний раз учил слова (по часовому поясу автора): дата и время по lastAt,
+// а для старых записей в KV без lastAt — дата по deck.day.
+export function formatLastStudy(deck, now = new Date(), timeZone = "Europe/Kyiv") {
+  const today = dayNumber(now, timeZone);
+  if (deck && typeof deck.lastAt === "number" && Number.isFinite(deck.lastAt) && deck.lastAt > 0) {
+    const at = new Date(deck.lastAt);
+    const parts = new Intl.DateTimeFormat("en-GB", {
+      timeZone, year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+    }).formatToParts(at);
+    const get = (t) => parts.find((p) => p.type === t).value;
+    const time = `${get("hour")}:${get("minute")}`;
+    const date = `${get("day")}.${get("month")}.${get("year")}`;
+    const diff = today - dayNumber(at, timeZone);
+    if (diff === 0) return `сегодня в ${time}`;
+    if (diff === 1) return `вчера в ${time}`;
+    if (diff > 1) return `${date} в ${time} (${diff} дн. назад)`;
+    return `${date} в ${time}`;
+  }
+  const hasCards = Boolean(deck && deck.cards && Object.keys(deck.cards).length);
+  if (hasCards && typeof deck.day === "number" && deck.day > 0) {
+    const diff = today - deck.day;
+    if (diff === 0) return "сегодня";
+    if (diff === 1) return "вчера";
+    const d = new Date(deck.day * 86400000);
+    const pad = (n) => String(n).padStart(2, "0");
+    const date = `${pad(d.getUTCDate())}.${pad(d.getUTCMonth() + 1)}.${d.getUTCFullYear()}`;
+    return diff > 1 ? `${date} (${diff} дн. назад)` : date;
+  }
+  return "ещё не было";
+}
+
 // Сводка автору: где сейчас автор, Галя и папа. Новые слова берутся по порядку списка, поэтому «следующее» — первое непросмотренное.
-async function progressReport(env) {
+export async function progressReport(env, now = new Date()) {
   const people = [
     { name: "Вы", book: BOOKS.p, id: env.ADMIN_CHAT_ID },
     { name: "Галя", book: BOOKS.w, id: env.GALYA_CHAT_ID },
     { name: "Папа", book: BOOKS.d, id: env.PAPA_CHAT_ID },
   ];
+  const reportTz = env.TIMEZONE || "Europe/Kyiv";
   const blocks = [];
   for (const { name, book, id } of people) {
     if (!id) { blocks.push(`<b>${name}</b>: чат не задан`); continue; }
     const own = book.own(env);
     const words = await book.words(env);
     const deck = await book.load(env, id);
-    const today = dayNumber(new Date(), own.TIMEZONE);
+    const today = dayNumber(now, own.TIMEZONE);
     const p = deckProgress(deck, words, today, book.intervals);
     const next = words.find((w) => !deck.cards[w.id]);
     const taken = deck.day === today ? deck.fresh : 0;
@@ -682,10 +717,12 @@ async function progressReport(env) {
       ? deck.todayIds.map((wid) => words.find((w) => w.id === wid)).filter(Boolean)
       : taken > 0 ? words.filter((w) => deck.cards[w.id]).slice(-taken) : [];
     const left = p.fresh ? Math.ceil(p.fresh / perDay(own)) : 0;
+    const lastStudy = formatLastStudy(deck, now, reportTz);
     blocks.push(
       `<b>${name}</b> — слов в колоде ${p.total}\n` +
       `• начато: ${p.seen}, ещё не начато: ${p.fresh}${p.fresh ? ` (хватит примерно на ${left} дн.)` : ""}\n` +
       `• выучено полностью: ${p.learned}, пора повторить: ${p.due}\n` +
+      `• последнее занятие: ${lastStudy}\n` +
       `• сегодня взято новых: ${taken} из ${goal}${modeName ? ` (${modeName})` : ""}` +
       (todayWords.length ? `\n• слова сегодня: ${todayWords.map((w) => `<b>${esc(w.word)}</b>`).join(", ")}` : "") +
       (next ? `\n• следующее новое слово: <b>${esc(next.word)}</b>` : "")

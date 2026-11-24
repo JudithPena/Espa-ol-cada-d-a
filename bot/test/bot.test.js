@@ -5,7 +5,7 @@ import GALYA from "../data/mywords_galya.json" with { type: "json" };
 import PAPA from "../data/mywords_papa.json" with { type: "json" };
 import WORDS from "../data/words.json" with { type: "json" };
 import GRAMMAR from "../../content/grammar.json" with { type: "json" };
-import bot, { publishVideos } from "../src/index.js";
+import bot, { formatLastStudy, progressReport, publishVideos } from "../src/index.js";
 
 let calls;
 let kv;
@@ -444,14 +444,62 @@ test("/progreso: сводка по трём колодам только авто
     await post({ message: { text: "/progreso", chat: { id: 1, type: "private" }, from: { id: 1 } } });
     const text = textOf(calls.at(-1));
     assert.match(text, /Прогресс/);
-    assert.match(text, /Галя/);
+    assert.match(text, /Галя[\s\S]*последнее занятие: ещё не было/);
     assert.match(text, /Папа.*слов в колоде 3/);
+    assert.match(text, /Папа[\s\S]*последнее занятие: сегодня в \d{2}:\d{2}/);
     assert.match(text, /сегодня взято новых: 2 из 10 \(сложный\)/);
     assert.match(text, /слова сегодня:.*palabra a.*palabra b/);
     assert.match(text, /следующее новое слово:.*palabra c/);
   } finally {
     delete env.PAPA_CHAT_ID;
     delete env.GALYA_CHAT_ID;
+    PAPA.length = 0;
+    PAPA.push(...savedPapa);
+  }
+});
+
+test("/progreso: время последнего занятия (сегодня, вчера, дни назад, старые записи без lastAt и повторение)", async () => {
+  const now = new Date("2026-11-24T12:00:00Z"); // 14:00 по Киеву (зима, UTC+2)
+  assert.equal(formatLastStudy({ cards: {} }, now, "Europe/Kyiv"), "ещё не было");
+  assert.equal(formatLastStudy({ cards: {}, day: 20781 }, now, "Europe/Kyiv"), "ещё не было");
+  assert.equal(formatLastStudy({ cards: { a: [1, 20782] }, lastAt: Date.parse("2026-11-23T22:05:00Z") }, now, "Europe/Kyiv"), "сегодня в 00:05");
+  assert.equal(formatLastStudy({ cards: { a: [1, 20782] }, lastAt: Date.parse("2026-11-23T21:30:00Z") }, now, "Europe/Kyiv"), "вчера в 23:30");
+  assert.equal(formatLastStudy({ cards: { a: [1, 20782] }, lastAt: Date.parse("2026-11-21T06:15:00Z") }, now, "Europe/Kyiv"), "21.11.2026 в 08:15 (3 дн. назад)");
+  // Обратная совместимость со старыми записями в KV, где есть deck.day, но ещё нет lastAt
+  const todayKyiv = Math.floor(Date.UTC(2026, 10, 24) / 86400000);
+  assert.equal(formatLastStudy({ cards: { a: [1, todayKyiv + 1] }, day: todayKyiv }, now, "Europe/Kyiv"), "сегодня");
+  assert.equal(formatLastStudy({ cards: { a: [1, todayKyiv] }, day: todayKyiv - 1 }, now, "Europe/Kyiv"), "вчера");
+  assert.equal(formatLastStudy({ cards: { a: [1, todayKyiv] }, day: todayKyiv - 3 }, now, "Europe/Kyiv"), "21.11.2026 (3 дн. назад)");
+
+  // В progressReport для всех учеников выводится строка «последнее занятие»
+  const savedGalya = GALYA.splice(0);
+  const savedPapa = PAPA.splice(0);
+  GALYA.push(sample("g1"));
+  PAPA.push(sample("p1"));
+  env.GALYA_CHAT_ID = "5";
+  env.PAPA_CHAT_ID = "7";
+  try {
+    kv.set("deck:1", JSON.stringify({ chain: 9, cards: { x: [1, todayKyiv + 1] }, day: todayKyiv - 1, lastAt: Date.parse("2026-11-23T17:10:00Z") }));
+    kv.set("deck:5", JSON.stringify({ chain: 9, cards: { g1: [2, todayKyiv] }, day: todayKyiv - 3 }));
+    kv.set("deck:7", JSON.stringify({ chain: 9, cards: {}, day: 0 }));
+    const report = await progressReport(env, now);
+    assert.match(report, /Вы[\s\S]*последнее занятие: вчера в 19:10/);
+    assert.match(report, /Галя[\s\S]*последнее занятие: 21\.11\.2026 \(3 дн\. назад\)/);
+    assert.match(report, /Папа[\s\S]*последнее занятие: ещё не было/);
+
+    // При повторении старого слова (без новых) lastAt также обновляется
+    const oldAt = Date.parse("2026-11-20T10:00:00Z");
+    kv.set("deck:7", JSON.stringify({ chain: 9, cards: { p1: [1, 1] }, day: 1, lastAt: oldAt }));
+    await post({ message: { text: "/palabras", chat: { id: 7, type: "private" }, from: { id: 7 } } });
+    await post({ callback_query: { id: "q", data: "ds:p1", from: { id: 7 }, message: { chat: { id: 7 }, message_id: 7, text: "…" } } });
+    await post({ callback_query: { id: "q", data: "dy:p1", from: { id: 7 }, message: { chat: { id: 7 }, message_id: 7, text: "…" } } });
+    const updatedPapa = JSON.parse(kv.get("deck:7"));
+    assert.ok(updatedPapa.lastAt > oldAt, "повторение старого слова обновляет lastAt");
+  } finally {
+    delete env.GALYA_CHAT_ID;
+    delete env.PAPA_CHAT_ID;
+    GALYA.length = 0;
+    GALYA.push(...savedGalya);
     PAPA.length = 0;
     PAPA.push(...savedPapa);
   }
@@ -481,12 +529,14 @@ test("/reiniciar: автор сбрасывает счётчик новых сл
     await post(ownerPress("pl:a", false));
     const before = "deck:1";
     const deck = JSON.parse(kv.get(before));
-    assert.ok(deck.fresh > 0 && deck.session && deck.goal === 5);
+    assert.ok(deck.fresh > 0 && deck.session && deck.goal === 5 && deck.lastAt > 0);
+    const savedLastAt = deck.lastAt;
     await post(owner("/reiniciar"));
     const after = JSON.parse(kv.get(before));
     assert.equal(after.fresh, 0);
     assert.equal(after.goal, 0);
     assert.equal(after.session, null);
+    assert.equal(after.lastAt, savedLastAt, "время последнего занятия при сбросе не стирается");
     assert.match(textOf(calls.at(-1)), /сброшен/);
   });
 });
