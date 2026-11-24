@@ -1206,12 +1206,14 @@ def build_site(course: Course, cards: dict[str, WordCard], out: str | Path, unit
         site["audio"] = record(site, out.parent, audio_cache)
     if not fragment:
         from .site_assets import split_site
-        site = split_site(site, out.parent)
+        video_lessons = Path(__file__).resolve().parent.parent / "content" / "video_lessons"
+        site = split_site(site, out.parent, video_lessons=video_lessons)
         (out.parent / "_headers").write_text(
             "/\n  Cache-Control: no-cache\n/index.html\n  Cache-Control: no-cache\n"
             "/d/*\n  Cache-Control: public, max-age=31536000, immutable\n"
             "/i/*\n  Cache-Control: public, max-age=31536000, immutable\n"
             "/g/*\n  Cache-Control: public, max-age=31536000, immutable\n"
+            "/v/*\n  Cache-Control: public, max-age=31536000, immutable\n"
             "/a/books/*\n  Cache-Control: public, max-age=31536000, immutable\n", encoding="utf-8")
     else:
         for book in site.get("books", []):

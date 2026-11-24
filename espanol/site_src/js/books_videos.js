@@ -1,11 +1,16 @@
 function videosView() {
   return `<button class="btn ghost sm back" data-tab="home">← Главная</button><h2>🎬 Разбор видео</h2>
-    <div class="menu">${COURSE.videos.map(v => `<button class="mcard" data-video="${esc(v.id)}"><span class="mi">🎬</span><span><b>№${v.n}. ${esc(v.title)}</b><small>${v.segments.length} ${plural(v.segments.length, "фраза", "фразы", "фраз")}</small></span><span aria-hidden="true">›</span></button>`).join("")}</div>`;
+    <div class="menu">${COURSE.videos.map(v => {
+      const title = v.interactive ? v.title : `№${v.n}. ${v.title}`;
+      const detail = v.interactive ? `${v.level} · Интерактивные субтитры` : `${v.segments.length} ${plural(v.segments.length, "фраза", "фразы", "фраз")}`;
+      return `<button class="mcard" data-video="${esc(v.id)}"><span class="mi">🎬</span><span><b>${esc(title)}</b><small>${esc(detail)}</small></span><span aria-hidden="true">›</span></button>`;
+    }).join("")}</div>`;
 }
 
 function videoView() {
   const v = COURSE.videos.find(x => x.id === view.video);
   if (!v) { view.tab = "videos"; return videosView(); }
+  if (v.interactive) return studyVideoView(v);
   return `<button class="btn ghost sm back" data-tab="videos">← Все разборы</button><h2>№${v.n}. ${esc(v.title)}</h2>
     <a class="btn wide" href="${esc(v.url)}" target="_blank" rel="noopener">▶ Смотреть видео</a>
     ${v.segments.map(s => `<section class="vseg">
@@ -14,6 +19,123 @@ function videoView() {
       ${s.notes.map(n => `<div class="nt">${n}</div>`).join("")}
       <details><summary>Перевод</summary><div>${s.ru}</div></details>
     </section>`).join("")}`;
+}
+
+function studyVideoView(lesson) {
+  const {src, poster} = lesson.player;
+  return `<button class="btn ghost sm back" data-tab="videos">← Все видео</button><h2 lang="es">${esc(lesson.title)}</h2>
+    <section class="study-video" data-study-video aria-label="Учебный видеоплеер">
+      <div class="study-video-screen">
+        <video controls controlslist="nofullscreen" playsinline disablepictureinpicture preload="metadata"
+          aria-label="Учебная сцена" src="${esc(src)}"${poster ? ` poster="${esc(poster)}"` : ""}></video>
+        <div class="study-video-captions" lang="es" aria-label="Испанские субтитры"></div>
+      </div>
+      <p class="study-video-error" role="status" hidden>Видео не загрузилось. Проверьте соединение и обновите страницу.</p>
+      <div class="study-video-card">
+        <div class="study-video-actions">
+          <button type="button" class="btn ghost sm" data-replay-cue>Повторить реплику</button>
+          <button type="button" class="btn sm" data-resume-video hidden>Продолжить</button>
+        </div>
+        <div class="study-video-analysis" aria-live="polite">
+          <p class="muted">Наведите курсор на слово или нажмите на него. Видео встанет на паузу, и здесь появится разбор.</p>
+        </div>
+      </div>
+    </section>`;
+}
+
+function studyCaption(es) {
+  const words = /\p{L}[\p{L}\p{M}]*/gu;
+  let html = "", at = 0;
+  for (const match of es.matchAll(words)) {
+    const word = match[0];
+    html += esc(es.slice(at, match.index));
+    html += `<button type="button" class="study-video-word" aria-pressed="false" data-study-word="${esc(word.toLowerCase())}">${esc(word)}</button>`;
+    at = match.index + word.length;
+  }
+  return html + esc(es.slice(at));
+}
+
+function mountStudyVideo(root, {cues}) {
+  const video = root.querySelector("video");
+  const captions = root.querySelector(".study-video-captions");
+  const analysis = root.querySelector(".study-video-analysis");
+  const hint = analysis.innerHTML;
+  const replay = root.querySelector("[data-replay-cue]");
+  const resume = root.querySelector("[data-resume-video]");
+  let cue = null, selected, hovered, resumeFocus = false;
+
+  function clearAnalysis() {
+    if (!selected) return;
+    selected.setAttribute("aria-pressed", "false");
+    selected = null;
+    analysis.innerHTML = hint;
+    resume.hidden = true;
+  }
+  function syncCaptions() {
+    const time = video.currentTime;
+    const next = video.ended ? undefined : cues.find(line => line.start <= time && time < line.end);
+    if (next === cue) return;
+    cue = next;
+    clearAnalysis();
+    captions.innerHTML = cue ? studyCaption(cue.es) : "";
+    replay.disabled = !cue || !!video.error;
+  }
+  function inspect(button) {
+    const entry = cue?.words[button?.dataset.studyWord];
+    if (!entry) return;
+    video.pause();
+    if (selected === button) return;
+    selected?.setAttribute("aria-pressed", "false");
+    selected = button;
+    selected.setAttribute("aria-pressed", "true");
+    const [lemma, translation, grammar] = entry;
+    analysis.innerHTML = `<div class="study-video-word-heading">
+        <strong lang="es">${esc(button.textContent)}</strong><span>${esc(translation)}</span>
+      </div>
+      <dl>
+        <div><dt>Словарная форма</dt><dd lang="es">${esc(lemma)}</dd></div>
+        <div><dt>Грамматика</dt><dd>${esc(grammar)}</dd></div>
+        <div><dt>Реплика целиком</dt><dd>${esc(cue.ru)}</dd></div>
+      </dl>`;
+    resume.hidden = false;
+  }
+  function play() {
+    video.play().catch(() => {
+      resumeFocus = false;
+      if (video.error) root.querySelector(".study-video-error").hidden = false;
+    });
+  }
+  // Movement avoids pausing when the next subtitle appears under a stationary cursor.
+  captions.addEventListener("pointermove", event => {
+    if (event.pointerType !== "mouse") return;
+    const button = event.target.closest("[data-study-word]");
+    if (button === hovered) return;
+    hovered = button;
+    inspect(button);
+  });
+  captions.addEventListener("pointerleave", () => { hovered = null; });
+  captions.addEventListener("focusin", event => inspect(event.target.closest("[data-study-word]")));
+  captions.addEventListener("click", event => inspect(event.target.closest("[data-study-word]")));
+  for (const event of ["loadedmetadata", "seeking", "seeked", "timeupdate", "ended"]) {
+    video.addEventListener(event, syncCaptions);
+  }
+  video.addEventListener("play", () => {
+    if (resumeFocus) video.focus();
+    resumeFocus = false;
+    clearAnalysis();
+  });
+  video.addEventListener("error", () => {
+    root.querySelector(".study-video-error").hidden = false;
+    replay.disabled = true;
+    resume.disabled = true;
+  });
+  resume.addEventListener("click", () => { resumeFocus = true; play(); });
+  replay.addEventListener("click", () => {
+    if (!cue || video.error) return;
+    video.currentTime = cue.start;
+    play();
+  });
+  syncCaptions();
 }
 
 function booksView() {

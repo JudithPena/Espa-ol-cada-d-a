@@ -7,6 +7,7 @@ import hashlib
 import json
 import re
 from pathlib import Path
+from urllib.parse import urlsplit
 
 IMAGE = re.compile(r'data:image/(webp|png|jpeg|jpg);base64,([A-Za-z0-9+/=]+)')
 LEVELS = ('A0', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2')
@@ -64,7 +65,47 @@ def split_books(site: dict, resources: Resources) -> None:
             book['story']['_data'] = ref
 
 
-def split_site(site: dict, output: Path, *, books_only: bool = False) -> dict:
+def study_videos(directory: Path, resources: Resources) -> list[dict]:
+    """Publish video lessons independently from the Telegram video roundups."""
+    videos = []
+    for path in sorted(directory.glob('*.json')):
+        lesson = json.loads(path.read_text(encoding='utf-8'))
+        if not re.fullmatch(r'[a-z0-9-]+', path.stem) or not lesson['title'].strip() or lesson['level'] not in LEVELS:
+            raise ValueError(f'{path}: неверное имя, заголовок или уровень')
+        cues = lesson['cues']
+        if not cues:
+            raise ValueError(f'{path}: отсутствуют субтитры')
+        previous_end = 0
+        for cue in cues:
+            start, end = cue['start'], cue['end']
+            if not previous_end <= start < end < float('inf'):
+                raise ValueError(f'{path}: неверный интервал субтитров {start}–{end}')
+            previous_end = end
+            terms = set(re.findall(r'[^\W\d_]+', cue['es'].lower()))
+            words = cue['words']
+            if not terms or not cue['ru'].strip() or set(words) != terms or any(
+                not isinstance(info, list) or len(info) != 3 or
+                not all(isinstance(text, str) and text.strip() for text in info)
+                for info in words.values()
+            ):
+                raise ValueError(f'{path}: неполный разбор реплики {cue["es"]!r}')
+        src = lesson.get('source')
+        if src:
+            url = urlsplit(src)
+            if url.scheme != 'https' or not url.hostname:
+                raise ValueError(f'{path}: source должен быть прямой HTTPS-ссылкой на видео')
+        else:
+            src = resources.write('v', path.with_suffix('.mp4').read_bytes(), 'mp4')
+        player = {'src': src, 'cues': cues}
+        poster = path.with_suffix('.webp')
+        if poster.is_file():
+            player['poster'] = resources.write('v', poster.read_bytes(), 'webp')
+        videos.append({'id': f'lesson-{path.stem}', 'title': lesson['title'], 'level': lesson['level'],
+                       'interactive': True, 'segments': [], 'player': player})
+    return videos
+
+
+def split_site(site: dict, output: Path, *, books_only: bool = False, video_lessons: Path | None = None) -> dict:
     """Create deployment resources from the already validated in-memory course.
 
     Level files are discovered from metadata, so A2–C2 require no loader changes.
@@ -103,9 +144,11 @@ def split_site(site: dict, output: Path, *, books_only: bool = False) -> dict:
         meta['exercises'] = [{'id': g['id']} for g in unit['exercises']]
         unit.clear()
         unit.update(meta, _data=ref)
+    if video_lessons is not None:
+        shell['videos'] = study_videos(video_lessons, resources) + shell['videos']
     for video in shell['videos']:
         ref = resources.json(f'd/videos/{video["id"]}', video, 'video')
-        meta = {k: v for k, v in video.items() if k != 'segments'}
+        meta = {k: v for k, v in video.items() if k not in ('segments', 'player')}
         meta['segments'] = [None] * len(video['segments'])
         video.clear()
         video.update(meta, _data=ref)

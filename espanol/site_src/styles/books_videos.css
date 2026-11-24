@@ -3,6 +3,36 @@
 .vseg details { background: var(--sunken); border-radius: 10px; padding: 8px 12px; }
 .vseg summary { cursor: pointer; font-weight: 700; color: var(--accent); }
 .vseg ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 15px; }
+
+.study-video { margin-top: 10px; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+.study-video-screen { position: relative; background: #121721; }
+.study-video-screen video { display: block; width: 100%; aspect-ratio: 16 / 9; }
+.study-video-captions {
+  position: absolute; inset: auto 0 3.5rem; width: max-content; max-width: calc(100% - 1rem);
+  margin-inline: auto; border-radius: 8px; pointer-events: none; text-align: center;
+  color: #fff; font-size: clamp(1rem, 3.5vw, 1.35rem); font-weight: 700; line-height: 1.35;
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.study-video-captions:not(:empty) { background: rgb(14 20 32 / 92%); padding: 3px 8px; }
+.study-video-word {
+  min-height: 34px; padding: 2px 2px; border: 0; border-radius: 5px; background: transparent;
+  color: inherit; font: inherit; cursor: pointer; pointer-events: auto; touch-action: manipulation;
+}
+.study-video-word:hover, .study-video-word[aria-pressed="true"] { color: #1c2639; background: #ffdc93; }
+.study-video-word:focus-visible { outline: 2px solid #ffdc93; outline-offset: 1px; }
+.study-video-card, .study-video-error { padding: 16px; }
+.study-video [hidden] { display: none; }
+.study-video-card p, .study-video-card dl, .study-video-error { margin: 0; }
+.study-video-word-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.study-video-word-heading strong { color: var(--accent); font-size: 1.35rem; }
+.study-video-word-heading span { font-weight: 700; }
+.study-video-card dl { display: grid; gap: 8px; margin-top: 10px; }
+.study-video-card dt { color: var(--muted); font-size: .875rem; font-weight: 700; }
+.study-video-card dd { margin: 0; overflow-wrap: anywhere; }
+.study-video-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.study-video-actions .btn { min-height: 40px; }
+@media (pointer: coarse) { .study-video-word { min-height: 40px; } }
+
 .book-block { line-height: 1.65; }
 .book-block p { white-space: pre-line; }
 .book-term-link { display: inline; border: 0; border-radius: 5px; padding: 3px 2px; margin: -3px -2px; background: transparent; color: inherit; font: inherit; line-height: inherit; text-align: inherit; vertical-align: baseline; touch-action: manipulation; cursor: pointer; }

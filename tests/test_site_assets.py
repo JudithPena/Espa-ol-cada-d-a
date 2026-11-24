@@ -8,7 +8,7 @@ import pytest
 
 from espanol.course import load_course
 from espanol.site import build_site, site_data
-from espanol.site_assets import Resources, split_site
+from espanol.site_assets import Resources, split_site, study_videos
 from espanol.site_budget import check_budget
 from espanol.wordcards import load_cards
 
@@ -29,6 +29,19 @@ def read(out, ref):
     path = out / ref['url']
     assert hashlib.sha256(path.read_bytes()).hexdigest() == path.stem
     return json.loads(path.read_text())
+
+
+def expected_book_audio(books, out):
+    for book in books:
+        for text in book['chapters'] + ([book['story']] if book.get('story') else []):
+            for block in text.get('blocks', []):
+                source = block.pop('_audio_source', None)
+                if source:
+                    audio = Path(source).read_bytes()
+                    digest = hashlib.sha256(audio).hexdigest()
+                    relative = f'a/books/{digest}{Path(source).suffix.lower()}'
+                    assert (out / relative).read_bytes() == audio
+                    block['audio'] = relative
 
 
 def test_deployment_budgets_and_lazy_catalogs(deployed):
@@ -64,9 +77,24 @@ def test_hydration_preserves_every_field_and_answer(deployed):
     from espanol.grammar import write_theory_illustrations
     write_theory_illustrations(full['grammar'], out)
     expected = Resources(out).images(full)
+    expected_book_audio(expected['books'], out)
+    expected['videos'] = study_videos(Path('content/video_lessons'), Resources(out)) + expected['videos']
     expected.setdefault('audio', {})
     assert shell == expected
     assert common['words'] == [L['words'] for L in shell['lessons']]
+
+
+def test_study_video_is_loaded_on_demand_with_context_and_media(deployed):
+    out, shell, _ = deployed
+    video = next(v for v in shell['videos'] if v['id'] == 'lesson-llaves')
+    assert video['interactive'] and 'player' not in video
+    player = read(out, video['_data'])['player']
+    first, _, third, *_ = player['cues']
+    assert first['words']['las'][1] == 'определённый артикль'
+    assert third['words']['las'][1] == 'их'
+    for field in ('src', 'poster'):
+        path = out / player[field]
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == path.stem
 
 
 def test_books_stage_is_lossless(deployed, tmp_path):
@@ -75,7 +103,9 @@ def test_books_stage_is_lossless(deployed, tmp_path):
     for b in shell['books']:
         for text in b['chapters'] + ([b['story']] if b.get('story') else []):
             data = read(tmp_path, text['_data']); text.clear(); text.update(data)
-    assert shell == Resources(tmp_path).images(full)
+    expected = Resources(tmp_path).images(full)
+    expected_book_audio(expected['books'], tmp_path)
+    assert shell == expected
 
 
 def test_hashes_change_only_for_changed_resources(tmp_path):

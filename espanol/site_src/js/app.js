@@ -126,6 +126,7 @@ function dataWait(refs, resume) {
 
 // Перерисовка убрала диалог с экрана (следующий слайд, другая вкладка) — его озвучка останавливается.
 function render() {
+  app.querySelector?.("[data-study-video] video")?.pause?.();
   if (!BOOK_TABS.includes(view.tab)) pendingBookRoute = null;
   if (view.tab !== "book") pendingBookResume = null;
   if (view.tab !== "grammar") pendingGrammarResume = null;
@@ -252,6 +253,10 @@ function renderView() {
   }
   const body = { home: homeView, course: courseView, grammar: grammarView, videos: videosView, video: videoView, books: booksView, "book-level": bookLevelView, "book-chapters": bookChaptersView, book: bookView, review: reviewView, words: wordsView, stats: statsView }[view.tab]();
   app.innerHTML = `${topBar()}<main><div class="wrap">${body}</div></main>${tabsBar()}`;
+  if (view.tab === "video") {
+    const player = app.querySelector("[data-study-video]");
+    if (player) mountStudyVideo(player, COURSE.videos.find(v => v.id === view.video).player);
+  }
   mountLogin();
 }
 let bookScrollFrame = 0;
