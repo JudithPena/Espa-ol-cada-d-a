@@ -161,6 +161,7 @@ async function handleUpdate(update, env, origin) {
     deck.fresh = 0;
     deck.reviewed = 0;
     deck.goal = 0;
+    deck.todayIds = [];
     deck.session = null;
     await who[0].save(env, who[1], deck);
     return tg(env, "sendMessage", { chat_id: chat, text: "✅ Счётчик на сегодня сброшен: /palabras снова даст новые слова." });
@@ -329,6 +330,7 @@ function deckBookOf(id, words, ask, own = (env) => env, intervals = INTERVALS, m
           state.day = today;
           state.fresh = 0;
           state.reviewed = 0;
+          state.todayIds = [];
         }
         state.goal = limit;
       }
@@ -713,9 +715,11 @@ export async function progressReport(env, now = new Date()) {
     const modeName = deck.day === today && deck.goal
       ? ({ 5: "стандартный", 10: "сложный", 20: "очень сложный" }[deck.goal] || "")
       : "";
-    const todayWords = deck.day === today && Array.isArray(deck.todayIds) && deck.todayIds.length
-      ? deck.todayIds.map((wid) => words.find((w) => w.id === wid)).filter(Boolean)
-      : taken > 0 ? words.filter((w) => deck.cards[w.id]).slice(-taken) : [];
+    const todayWords = taken > 0
+      ? (Array.isArray(deck.todayIds) && deck.todayIds.length
+        ? deck.todayIds.slice(-taken).map((wid) => words.find((w) => w.id === wid)).filter(Boolean)
+        : words.filter((w) => deck.cards[w.id]).slice(-taken))
+      : [];
     const left = p.fresh ? Math.ceil(p.fresh / perDay(own)) : 0;
     const lastStudy = formatLastStudy(deck, now, reportTz);
     blocks.push(

@@ -265,6 +265,7 @@ export function recall(deck, id, known, today, intervals = INTERVALS) {
         deck.day = today;
         deck.fresh = 0;
         deck.reviewed = 0;
+        deck.todayIds = [];
       }
       deck.reviewed = (deck.reviewed || 0) + 1;
     }

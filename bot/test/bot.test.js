@@ -505,6 +505,60 @@ test("/progreso: время последнего занятия (сегодня,
   }
 });
 
+test("/progreso: сегодняшние слова не смешиваются со вчерашними при выборе режима в новый день", async () => {
+  const savedDeck = DECK.splice(0);
+  try {
+    await withDeck(["a", "b", "c", "d"].map((x) => sample(x)), async () => {
+      const yesterday = Math.floor(Date.now() / 86400000) - 2;
+      kv.set("deck:1", JSON.stringify({
+        chain: 9,
+        cards: { a: [1, yesterday + 10], b: [1, yesterday + 10] },
+        session: null,
+        day: yesterday,
+        fresh: 2,
+        reviewed: 0,
+        goal: 20,
+        todayIds: ["a", "b"],
+      }));
+
+      // Новый день: выбираем «Очень сложный» (20) и учим только 1 новое слово (c)
+      await post(owner("/palabras"));
+      await post(ownerPress("pgo:20"));
+      await post(ownerPress("pl:c", false));
+
+      const deck = JSON.parse(kv.get("deck:1"));
+      assert.deepEqual(deck.todayIds, ["c"], "вчерашние todayIds очистились при старте нового дня");
+
+      calls = [];
+      await post(owner("/progreso"));
+      const text = textOf(calls.at(-1));
+      assert.match(text, /сегодня взято новых: 1 из 20 \(очень сложный\)/);
+      assert.match(text, /слова сегодня: <b>palabra c<\/b>\n/);
+      assert.doesNotMatch(text, /palabra a|palabra b/);
+
+      // Даже если в KV уже осталась старая запись с лишними вчерашними todayIds — берём не больше fresh
+      deck.todayIds = ["a", "b", "c"];
+      deck.fresh = 1;
+      kv.set("deck:1", JSON.stringify(deck));
+      calls = [];
+      await post(owner("/progreso"));
+      const cleaned = textOf(calls.at(-1));
+      assert.match(cleaned, /слова сегодня: <b>palabra c<\/b>\n/);
+      assert.doesNotMatch(cleaned, /palabra a|palabra b/);
+
+      // Если fresh = 0, строка «слова сегодня» не показывается даже при непустом todayIds
+      deck.fresh = 0;
+      kv.set("deck:1", JSON.stringify(deck));
+      calls = [];
+      await post(owner("/progreso"));
+      assert.doesNotMatch(textOf(calls.at(-1)), /слова сегодня:/);
+    });
+  } finally {
+    DECK.length = 0;
+    DECK.push(...savedDeck);
+  }
+});
+
 test("кнопка старой колоды курса у папы открывает его личную колоду, а не слова курса", async () => {
   const savedPapa = PAPA.splice(0);
   PAPA.push(...["a", "b", "c"].map((x) => sample(x)));
