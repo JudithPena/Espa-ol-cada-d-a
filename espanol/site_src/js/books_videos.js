@@ -22,15 +22,15 @@ function videoView() {
 }
 
 function studyVideoView(lesson) {
-  const {src, poster} = lesson.player;
+  const {poster} = lesson.player;
   return `<button class="btn ghost sm back" data-tab="videos">← Все видео</button><h2 lang="es">${esc(lesson.title)}</h2>
     <section class="study-video" data-study-video aria-label="Учебный видеоплеер">
       <div class="study-video-screen">
         <video controls controlslist="nofullscreen" playsinline disablepictureinpicture preload="metadata"
-          aria-label="Учебная сцена" src="${esc(src)}"${poster ? ` poster="${esc(poster)}"` : ""}></video>
+          aria-label="Учебная сцена"${poster ? ` poster="${esc(poster)}"` : ""}></video>
         <div class="study-video-captions" lang="es" aria-label="Испанские субтитры"></div>
       </div>
-      <p class="study-video-error" role="status" hidden>Видео не загрузилось. Проверьте соединение и обновите страницу.</p>
+      <p class="study-video-status" role="status">Загружаем видео…</p>
       <div class="study-video-card">
         <div class="study-video-actions">
           <button type="button" class="btn ghost sm" data-replay-cue>Повторить реплику</button>
@@ -55,14 +55,17 @@ function studyCaption(es) {
   return html + esc(es.slice(at));
 }
 
-function mountStudyVideo(root, {cues}) {
+function mountStudyVideo(root, {cues, src}) {
   const video = root.querySelector("video");
   const captions = root.querySelector(".study-video-captions");
   const analysis = root.querySelector(".study-video-analysis");
+  const status = root.querySelector(".study-video-status");
   const hint = analysis.innerHTML;
   const replay = root.querySelector("[data-replay-cue]");
   const resume = root.querySelector("[data-resume-video]");
   let cue = null, selected, hovered, resumeFocus = false;
+  let objectUrl;
+  const controller = new AbortController();
 
   function clearAnalysis() {
     if (!selected) return;
@@ -73,7 +76,7 @@ function mountStudyVideo(root, {cues}) {
   }
   function syncCaptions() {
     const time = video.currentTime;
-    const next = video.ended ? undefined : cues.find(line => line.start <= time && time < line.end);
+    const next = video.readyState && !video.ended ? cues.find(line => line.start <= time && time < line.end) : undefined;
     if (next === cue) return;
     cue = next;
     clearAnalysis();
@@ -102,8 +105,14 @@ function mountStudyVideo(root, {cues}) {
   function play() {
     video.play().catch(() => {
       resumeFocus = false;
-      if (video.error) root.querySelector(".study-video-error").hidden = false;
+      if (video.error) showError();
     });
+  }
+  function showError() {
+    status.textContent = "Видео не загрузилось. Проверьте соединение и обновите страницу.";
+    status.hidden = false;
+    replay.disabled = true;
+    resume.disabled = true;
   }
   // Movement avoids pausing when the next subtitle appears under a stationary cursor.
   captions.addEventListener("pointermove", event => {
@@ -124,11 +133,8 @@ function mountStudyVideo(root, {cues}) {
     resumeFocus = false;
     clearAnalysis();
   });
-  video.addEventListener("error", () => {
-    root.querySelector(".study-video-error").hidden = false;
-    replay.disabled = true;
-    resume.disabled = true;
-  });
+  video.addEventListener("loadedmetadata", () => { status.hidden = true; });
+  video.addEventListener("error", showError);
   resume.addEventListener("click", () => { resumeFocus = true; play(); });
   replay.addEventListener("click", () => {
     if (!cue || video.error) return;
@@ -136,6 +142,28 @@ function mountStudyVideo(root, {cues}) {
     play();
   });
   syncCaptions();
+  // The static host returns full files for byte-range requests. Buffer bundled
+  // clips once so native controls and line replay can seek without range support.
+  if (src.startsWith("v/")) {
+    fetch(src, {signal: controller.signal})
+      .then(response => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.blob();
+      })
+      .then(blob => {
+        if (controller.signal.aborted) return;
+        objectUrl = URL.createObjectURL(blob);
+        video.src = objectUrl;
+      })
+      .catch(() => { if (!controller.signal.aborted) showError(); });
+  } else {
+    video.src = src;
+  }
+  return () => {
+    controller.abort();
+    video.pause();
+    if (objectUrl) URL.revokeObjectURL(objectUrl);
+  };
 }
 
 function booksView() {

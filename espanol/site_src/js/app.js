@@ -1,6 +1,7 @@
 /* ================================================================ отрисовка и события */
 /*__GRAMMAR_PLAYER__*/
 const app = $("#app");
+let unmountStudyVideo;
 /* Content-addressed static data. No writes to progress, scores or session keys. */
 const dataRequests = new Map(), dataLoaded = new Set();
 let dataGeneration = 0, dataRetry = null, pendingBookRoute = null, dataPending = false;
@@ -37,7 +38,8 @@ function dataValidate(ref, value) {
     valid &&= array(value.lessons) && value.lessons.length === expected.length && value.lessons.every((L, i) => L.id === expected[i] && array(L.words) && array(L.blocks) && array(L.quiz) && array(L.sentences));
   } else if (ref.kind === "grammar") valid &&= COURSE.grammar.some(u => u.id === value.id && u._data?.url === ref.url) && array(value.sections) && array(value.exercises) && value.exercises.every(g => array(g.questions));
   else if (ref.kind === "text") valid &&= array(value.blocks) && value.blocks.length > 0;
-  else if (ref.kind === "video") valid &&= array(value.segments);
+  else if (ref.kind === "video") valid &&= array(value.segments) && (!value.interactive ||
+    (typeof value.player?.src === "string" && array(value.player.cues)));
   else valid = false;
   if (!valid) throw new Error("Неверный формат материала");
   return value;
@@ -126,7 +128,8 @@ function dataWait(refs, resume) {
 
 // Перерисовка убрала диалог с экрана (следующий слайд, другая вкладка) — его озвучка останавливается.
 function render() {
-  app.querySelector?.("[data-study-video] video")?.pause?.();
+  unmountStudyVideo?.();
+  unmountStudyVideo = null;
   if (!BOOK_TABS.includes(view.tab)) pendingBookRoute = null;
   if (view.tab !== "book") pendingBookResume = null;
   if (view.tab !== "grammar") pendingGrammarResume = null;
@@ -255,7 +258,7 @@ function renderView() {
   app.innerHTML = `${topBar()}<main><div class="wrap">${body}</div></main>${tabsBar()}`;
   if (view.tab === "video") {
     const player = app.querySelector("[data-study-video]");
-    if (player) mountStudyVideo(player, COURSE.videos.find(v => v.id === view.video).player);
+    if (player) unmountStudyVideo = mountStudyVideo(player, COURSE.videos.find(v => v.id === view.video).player);
   }
   mountLogin();
 }
