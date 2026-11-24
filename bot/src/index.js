@@ -235,12 +235,12 @@ function papaEnv(env) {
 // Уровни сложности личных колод: у Гали и папы — стандартный (5+15) и сложный (10+20);
 // у автора добавлен третий — очень сложный (20+20).
 const STUDENT_MODES = [
-  { fresh: 5, reviews: 15, label: "📒 Стандартный — 5 новых + до 15 повторов" },
-  { fresh: 10, reviews: 20, label: "💪 Сложный — 10 новых + до 20 повторов" },
+  { fresh: 5, reviews: 15, label: "📒 Стандартный" },
+  { fresh: 10, reviews: 20, label: "💪 Сложный" },
 ];
 const OWNER_MODES = [
   ...STUDENT_MODES,
-  { fresh: 20, reviews: 20, label: "🔥 Очень сложный — 20 новых + до 20 повторов" },
+  { fresh: 20, reviews: 20, label: "🔥 Очень сложный" },
 ];
 
 const modeButtons = (book) => keyboard(book.modes.map((m) => [{ text: m.label, callback_data: `${book.id}go:${m.fresh}` }]));
