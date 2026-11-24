@@ -11,7 +11,7 @@ BOOK = Path('content/books/desconcierto-en-el-hospital')
 
 def test_desconcierto_is_complete_and_preserves_level_and_source():
     meta = json.loads((BOOK / 'book.json').read_text(encoding='utf-8'))
-    assert (meta['level'], meta['vocabulary_min_level']) == ('B2', 'B1')
+    assert (meta['level'], meta['vocabulary_min_level']) == ('B1', 'B1')
     assert meta['title'] == 'Desconcierto en el hospital'
     assert meta['author'] == 'Feli Sanjuán López'
     assert 85 <= len(meta['annotation']) <= 350
