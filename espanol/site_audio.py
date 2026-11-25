@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import asyncio
 import hashlib
+import json
 import logging
 import shutil
 from pathlib import Path
@@ -108,6 +109,30 @@ def _spanish(text: str) -> bool:
 
 def file_id(text: str, voice: str) -> str:
     return hashlib.sha1(f"{voice}|{RATE}|{text}".encode()).hexdigest()[:16]
+
+
+def copy_recordings(lessons: list[dict], out_dir: Path, recordings: Path) -> None:
+    by_id = {lesson["id"]: lesson for lesson in lessons}
+    target = out_dir / AUDIO_DIR
+    for index in sorted(recordings.glob("*/*/site.json")):
+        folder = index.parent.resolve()
+        for lesson_id, clips in json.loads(index.read_text(encoding="utf-8")).items():
+            if lesson_id not in by_id:
+                continue
+            lesson = by_id[lesson_id]
+            overrides = lesson.setdefault("recordedAudio", {})
+            for key, relative in clips.items():
+                source = (folder / relative).resolve()
+                if not source.is_relative_to(folder) or source.suffix.lower() != ".mp3":
+                    raise ValueError(f"{index}: неверный путь к записи {relative}")
+                data = source.read_bytes()
+                if not data or key != _clean(key):
+                    raise ValueError(f"{index}: неверная запись для {key!r}")
+                name = hashlib.sha256(data).hexdigest()[:24]
+                if overrides.setdefault(key, name) != name:
+                    raise ValueError(f"{index}: повторная запись для {lesson_id} / {key}")
+                target.mkdir(parents=True, exist_ok=True)
+                (target / f"{name}.mp3").write_bytes(data)
 
 
 def audio_texts(data: dict) -> dict[str, tuple[str, str]]:

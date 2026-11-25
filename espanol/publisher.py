@@ -82,7 +82,8 @@ class Publisher:
     def __init__(self, course: Course, renderer: Renderer, api: TelegramAPI | None, chat_id: str,
                  state_path: Path, tz: str = "Europe/Moscow", posts_per_day: int = 1,
                  audio: bool = True, tts_rate: str = "-10%", voices: dict | None = None,
-                 delay: float = 1.5, synth: Callable[..., bytes] | None = None):
+                 delay: float = 1.5, synth: Callable[..., bytes] | None = None,
+                 recordings: Path | None = None):
         self.course = course
         self.renderer = renderer
         self.api = api
@@ -95,6 +96,7 @@ class Publisher:
         self.voices = voices or {}
         self.delay = delay
         self.synth = synth or tts.synthesize
+        self.recordings = recordings
 
     def state(self) -> State:
         return State.load(self.state_path)
@@ -159,7 +161,7 @@ class Publisher:
             elif isinstance(message, AudioMessage):
                 self._send_audio(chat_id, message, lesson)
             elif isinstance(message, RichMessage):
-                self._send_rich(chat_id, message)
+                self._send_rich(chat_id, message, lesson=lesson)
             if on_sent:
                 on_sent(n + 1)
             if n < len(messages) - 1:
@@ -168,10 +170,23 @@ class Publisher:
     def edit_rich(self, chat_id: str, message_id: int, lesson: Lesson) -> None:
         """Переписывает вышедший пост-статью урока (например, чтобы исправить картинку)."""
         article = next(m for m in self.render(lesson, rich=True) if isinstance(m, RichMessage))
-        self._send_rich(chat_id, article, edit=message_id)
+        self._send_rich(chat_id, article, edit=message_id, lesson=lesson)
 
-    def _send_rich(self, chat_id: str, message: RichMessage, edit: int | None = None) -> None:
-        """Рисует картинки и озвучивает аудио статьи; то, что не вышло, убирает из текста."""
+    def _send_rich(self, chat_id: str, message: RichMessage, edit: int | None = None,
+                   lesson: Lesson | None = None) -> None:
+        """Собирает картинки и аудио для отправки или замены статьи."""
+        recorded = {}
+        if self.audio and self.recordings is not None and lesson is not None:
+            folder = self.recordings / lesson.id
+            index = folder / "telegram.json"
+            if index.is_file():
+                scripts = {m.id: [list(segment) for segment in m.segments]
+                           for m in message.media if m.kind == "audio"}
+                if json.loads(index.read_text(encoding="utf-8")) != scripts:
+                    raise ValueError(f"{index}: текст записи не совпадает с текстом урока")
+                recorded = {key: (folder / f"{key}.mp3").read_bytes() for key in scripts}
+                if not all(recorded.values()):
+                    raise ValueError(f"{index}: пустая запись")
         html, media, files = message.html, [], {}
         for m in message.media:
             try:
@@ -181,11 +196,15 @@ class Publisher:
                     continue
                 if not self.audio:
                     raise RuntimeError("озвучка выключена")
-                mp3 = self.synth(m.segments, rate=self.tts_rate, pauses=m.pauses, voices=self.voices)
+                mp3 = recorded.get(m.id)
+                if mp3 is None:
+                    mp3 = self.synth(m.segments, rate=self.tts_rate, pauses=m.pauses, voices=self.voices)
                 files[m.id] = (f"{m.id}.mp3", mp3, "audio/mpeg")
                 media.append((m.id, {"type": "audio", "title": m.title, "performer": self.course.title,
                                      "duration": tts.duration(mp3)}))
-            except Exception as exc:  # картинки и аудио — бонус, статью отправляем и без них
+            except Exception as exc:
+                if edit is not None and recorded:
+                    raise
                 log.warning("медиа %s пропущено: %s", m.id, exc)
                 html = drop_media(html, m.id)
         if edit:

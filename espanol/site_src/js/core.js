@@ -254,7 +254,7 @@ function grade(es, ok) {
 // Голос телефона — только запасной и только если в телефоне есть испанский голос: иначе он читает
 // испанский русским голосом, и лучше промолчать.
 const AUDIO = COURSE.audio || {};
-const HAS_AUDIO = Object.keys(AUDIO).length > 0;
+const HAS_AUDIO = Object.keys(AUDIO).length > 0 || LESSONS.some(lesson => lesson.recordedAudio);
 const SPEECH = "speechSynthesis" in window;
 const TTS = { ok: HAS_AUDIO || SPEECH, voice: null };
 const clean = t => String(t ?? "").replace(/\s+/g, " ").trim();
@@ -264,7 +264,11 @@ function pickVoice() {
   TTS.voice = vs.find(v => /^es[-_]ES/i.test(v.lang)) || vs.find(v => /^es/i.test(v.lang)) || null;
 }
 if (SPEECH) { pickVoice(); speechSynthesis.addEventListener?.("voiceschanged", pickVoice); }
-const audioId = (text, voice) => (voice && AUDIO[`@${voice}|${clean(text)}`]) || AUDIO[clean(text)] || null;
+function audioId(text, voice) {
+  const key = clean(text), spoken = voice ? `@${voice}|${key}` : null;
+  const recorded = LESSONS[S?.li]?.recordedAudio;
+  return (spoken && (recorded?.[spoken] || AUDIO[spoken])) || recorded?.[key] || AUDIO[key] || null;
+}
 const canSay = (text, voice) => !!text && (!!audioId(text, voice) || (SPEECH && (TTS.voice || (pickVoice(), TTS.voice))));
 // Один плеер на всю страницу: новая запись всегда останавливает прежнюю, две дорожки сразу не звучат.
 // clipGen — номер текущей записи: обработчики остановленной записи (onended, onerror) уже ничего не делают.

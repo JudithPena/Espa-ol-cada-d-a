@@ -50,7 +50,7 @@ def make_publisher(settings, course, renderer, need_api: bool = True):
     return Publisher(
         course, renderer, api, settings.chat_id, settings.state_file, tz=settings.timezone,
         posts_per_day=settings.posts_per_day, audio=settings.audio, tts_rate=settings.tts_rate,
-        voices=settings.voices, delay=settings.delay,
+        voices=settings.voices, delay=settings.delay, recordings=settings.content_dir / "audio",
     )
 
 
@@ -226,7 +226,7 @@ def cmd_site(args, settings) -> int:
     cards = load_cards(settings.content_dir)
     videos = load_videos(settings.content_dir, channel)   # разборы видео привязаны к урокам канала
     path = build_site(course, cards, args.out, units=parse_units(args.units), fragment=args.fragment, videos=videos,
-                      preview=args.preview, audio_cache=args.audio_cache)
+                      preview=args.preview, audio_cache=args.audio_cache, recordings=settings.content_dir / "audio")
     print(f"Сайт сохранён: {path}")
     return 0
 

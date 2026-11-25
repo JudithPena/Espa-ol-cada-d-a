@@ -1177,9 +1177,8 @@ MANIFEST = json.dumps({
 
 def build_site(course: Course, cards: dict[str, WordCard], out: str | Path, units: set[int] | None = None,
                fragment: bool = False, videos: list | None = None, preview: bool = False,
-               audio_cache: str | Path | None = None) -> Path:
-    """audio_cache — папка с записями озвучки (espanol/site_audio.py): недостающее записывается, нужное
-    копируется в a/ рядом со страницей. Без неё сайт собирается без записей (так в тестах)."""
+               audio_cache: str | Path | None = None, recordings: Path | None = None) -> Path:
+    """Собирает сайт и копирует записи озвучки в a/ рядом со страницей."""
     site = site_data(course, cards, units, videos, preview)
     out = Path(out)
     if not fragment:
@@ -1205,6 +1204,9 @@ def build_site(course: Course, cards: dict[str, WordCard], out: str | Path, unit
         from .site_audio import record
         site["audio"] = record(site, out.parent, audio_cache)
     if not fragment:
+        if recordings is not None:
+            from .site_audio import copy_recordings
+            copy_recordings(site["lessons"], out.parent, recordings)
         from .site_assets import split_site
         video_lessons = Path(__file__).resolve().parent.parent / "content" / "video_lessons"
         site = split_site(site, out.parent, video_lessons=video_lessons)
