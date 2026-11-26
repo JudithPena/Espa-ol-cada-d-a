@@ -189,12 +189,13 @@ function navSaved() {
   } catch (_) { return null; }
 }
 function navMigrate(state) {
+  if (state?.tab === "local-video") return {...state, tab: "videos"};
   return state?.tab === "online-video" ? {...state, tab: "video", video: "lesson-extra-01"} : state;
 }
 function navRestore() {
   const st = navMigrate(navSaved());
   if (!st || BOOK_TABS.includes(st.tab)) return;
-  const validTabs = ["home", "course", "grammar", ...VIDEO_TABS, "local-video", "review", "words", "stats"];
+  const validTabs = ["home", "course", "grammar", ...VIDEO_TABS, "review", "words", "stats"];
   view.tab = validTabs.includes(st.tab) ? st.tab : "home";
   view.level = st.level || null;
   view.grammar = st.grammar && COURSE.grammar?.some(u => u.id === st.grammar) ? st.grammar : null;
@@ -262,13 +263,12 @@ function renderView() {
     return;
   }
   const body = { home: homeView, course: courseView, grammar: grammarView, videos: videosView,
-    "video-level": videoLevelView, "video-series": videoSeriesView, video: videoView, "local-video": localStudyVideoView,
+    "video-level": videoLevelView, "video-series": videoSeriesView, video: videoView,
     books: booksView, "book-level": bookLevelView, "book-chapters": bookChaptersView, book: bookView, review: reviewView, words: wordsView, stats: statsView }[view.tab]();
   app.innerHTML = `${topBar()}<main><div class="wrap">${body}</div></main>${tabsBar()}`;
-  if (view.tab === "video" || view.tab === "local-video") {
+  if (view.tab === "video") {
     const player = app.querySelector("[data-study-video]");
-    const lesson = view.tab === "local-video" ? localStudyVideo : COURSE.videos.find(v => v.id === view.video);
-    if (player) unmountStudyVideo = mountStudyVideo(player, lesson.player);
+    if (player) unmountStudyVideo = mountStudyVideo(player, videoById(view.video).player);
   }
   mountLogin();
 }
@@ -385,10 +385,6 @@ function lookup(es) {
 }
 
 document.addEventListener("submit", e => {
-  if (e.target.matches("[data-local-study-video]")) {
-    e.preventDefault();
-    return openLocalStudyVideo(e.target);
-  }
   const form = e.target.closest("[data-grammar-form]");
   if (!form) return;
   e.preventDefault();
@@ -414,7 +410,6 @@ document.addEventListener("click", e => {
   const el = e.target.closest("button, .spoiler, [data-say], [data-line]");
   if (!el) return;
   const d = el.dataset;
-  if ("resetLocalVideo" in d) { localStudyVideo = null; render(); return; }
   if ("gcheatRecall" in d || d.gcheatBlock != null) return gCheatAction(el);
   if ("ctx" in d) { const open = el.closest(".pctx").classList.toggle("full"); return el.setAttribute("aria-expanded", String(open)); }
   if ("retryData" in d) return dataRetry?.();

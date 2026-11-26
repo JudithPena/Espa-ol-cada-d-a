@@ -36,10 +36,7 @@ function videosView() {
     return `<button class="lvl" data-video-level="${level}"><b>${level}</b><small>${count} ${plural(count, "материал", "материала", "материалов")}</small></button>`;
   }).join("");
   return `<button class="btn ghost sm back" data-tab="home">← Главная</button><h2>🎬 Разбор видео</h2>
-    <p class="muted">Выберите уровень</p><div class="levels">${cards}</div>
-    <div class="menu">
-      <button class="mcard" data-tab="local-video"><span class="mi" aria-hidden="true">▶</span><span><b>Открыть своё видео</b><small>Видеофайл и файл с разбором</small></span><span aria-hidden="true">›</span></button>
-    </div>`;
+    <p class="muted">Выберите уровень</p><div class="levels">${cards}</div>`;
 }
 
 function videoSeriesAvailability(series) {
@@ -93,63 +90,13 @@ function videoView() {
     </section>`).join("")}`;
 }
 
-let localStudyVideo;
 const studyWordPattern = /\p{L}[\p{L}\p{M}]*/gu;
 
-function localStudyVideoView() {
-  if (localStudyVideo) return studyVideoView(localStudyVideo);
-  return `${allVideosBack}<h2>Открыть своё видео</h2>
-    <form class="vseg study-video-form" data-local-study-video>
-      <p class="muted">Выбери видео и файл разбора для этой серии. Файлы остаются на устройстве.</p>
-      <label>Видеофайл<input name="video" type="file" accept="video/*,.mp4,.webm" required></label>
-      <label>Файл разбора (.json)<input name="lesson" type="file" accept=".json,application/json" required></label>
-      <p role="alert" data-local-video-error hidden></p>
-      <button class="btn" type="submit">Открыть плеер</button>
-    </form>`;
-}
-
-function parseStudyLesson(data) {
-  let previousEnd = 0;
-  const isText = text => typeof text === "string" && text.trim();
-  const valid = isText(data.title) && Array.isArray(data.cues) && data.cues.length && data.cues.every(cue => {
-    const {start, end, es, ru, words} = cue;
-    if (!Number.isFinite(start) || !Number.isFinite(end) || start < previousEnd || end <= start ||
-        !isText(es) || !isText(ru) || !words || typeof words !== "object") return false;
-    previousEnd = end;
-    return Array.from(es.matchAll(studyWordPattern)).every(([word]) => {
-      const entry = words[word.toLowerCase()];
-      return Array.isArray(entry) && entry.length === 3 && entry.every(isText);
-    });
-  });
-  if (!valid) throw new Error("Invalid lesson");
-  return {title: data.title, cues: data.cues, duration: data.duration, automatic: data.automatic === true};
-}
-
-async function openLocalStudyVideo(form) {
-  const {video, lesson} = form.elements;
-  const error = form.querySelector("[data-local-video-error]");
-  const submit = form.querySelector("[type=submit]");
-  submit.disabled = true;
-  error.hidden = true;
-  try {
-    const data = parseStudyLesson(JSON.parse(await lesson.files[0].text()));
-    if (!form.isConnected) return;
-    localStudyVideo = {title: data.title, player: {...data, file: video.files[0]}};
-    render();
-  } catch (_) {
-    error.textContent = "Не удалось прочитать разбор. Выбери файл .json, подготовленный для этой серии.";
-    error.hidden = false;
-  } finally {
-    submit.disabled = false;
-  }
-}
-
-function studyVideoView(lesson, back = allVideosBack) {
-  const {poster, file, automatic, youtube} = lesson.player;
+function studyVideoView(lesson, back) {
+  const {poster, automatic, youtube} = lesson.player;
   const fullscreen = `<button type="button" class="study-video-icon" data-study-fullscreen
     aria-label="Во весь экран с субтитрами" title="Во весь экран с субтитрами"><span aria-hidden="true">⛶</span></button>`;
   return `${back}
-    ${file ? '<button class="btn ghost sm back" data-reset-local-video>Выбрать другие файлы</button>' : ""}
     <h2 lang="es">${esc(lesson.title)}</h2>
     ${automatic ? '<p class="muted study-video-note">Субтитры и перевод подготовлены автоматически.</p>' : ""}
     <section class="study-video${youtube ? " study-video-online" : ""}" data-study-video aria-label="Учебный видеоплеер">
@@ -376,7 +323,7 @@ function mountStudyVideoControls(root, video, play, signal) {
   signal.addEventListener("abort", () => clearTimeout(clickTimer), {once: true});
 }
 
-function mountStudyVideo(root, {cues, src, file, duration, youtube}) {
+function mountStudyVideo(root, {cues, src, duration, youtube}) {
   const video = root.querySelector("video");
   const controls = root.querySelector(".study-video-controls");
   const captions = root.querySelector(".study-video-captions");
@@ -463,8 +410,7 @@ function mountStudyVideo(root, {cues, src, file, duration, youtube}) {
     });
   }
   function showError(message) {
-    status.textContent = message || (file ? "Не удалось открыть видео с устройства." :
-      "Видео не загрузилось. Проверьте соединение и обновите страницу.");
+    status.textContent = message || "Видео не загрузилось. Проверьте соединение и обновите страницу.";
     status.hidden = false;
     replay.disabled = true;
   }
@@ -556,8 +502,7 @@ function mountStudyVideo(root, {cues, src, file, duration, youtube}) {
     if (Number.isFinite(duration) && Math.abs(video.duration - duration) > 2) {
       video.removeAttribute("src");
       video.load();
-      showError(file ? "Длительность видео отличается от файла разбора. Выбери MP4, для которого подготовлены субтитры." :
-        "Таймкоды рассчитаны на другую версию серии.");
+      showError("Таймкоды рассчитаны на другую версию серии.");
       return;
     }
     status.hidden = true;
@@ -565,10 +510,7 @@ function mountStudyVideo(root, {cues, src, file, duration, youtube}) {
   video.addEventListener("error", () => showError());
   // The static host returns full files for byte-range requests. Buffer bundled
   // clips once so playback and line replay can seek without range support.
-  if (file) {
-    objectUrl = URL.createObjectURL(file);
-    video.src = objectUrl;
-  } else if (src.startsWith("v/")) {
+  if (src.startsWith("v/")) {
     fetch(src, {signal: controller.signal})
       .then(response => {
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
