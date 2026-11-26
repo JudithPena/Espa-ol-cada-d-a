@@ -187,7 +187,7 @@ function navSaved() {
 function navRestore() {
   const st = navSaved();
   if (!st || BOOK_TABS.includes(st.tab)) return;
-  const validTabs = ["home", "course", "grammar", "videos", "video", "local-video", "review", "words", "stats"];
+  const validTabs = ["home", "course", "grammar", "videos", "video", "local-video", "online-video", "review", "words", "stats"];
   view.tab = validTabs.includes(st.tab) ? st.tab : "home";
   view.level = st.level || null;
   view.grammar = st.grammar && COURSE.grammar?.some(u => u.id === st.grammar) ? st.grammar : null;
@@ -254,13 +254,14 @@ function renderView() {
     if (S.state?.result) wrapWords($(".pfoot .fb"));
     return;
   }
-  const body = { home: homeView, course: courseView, grammar: grammarView, videos: videosView, video: videoView, "local-video": localStudyVideoView, books: booksView, "book-level": bookLevelView, "book-chapters": bookChaptersView, book: bookView, review: reviewView, words: wordsView, stats: statsView }[view.tab]();
+  const body = { home: homeView, course: courseView, grammar: grammarView, videos: videosView, video: videoView, "local-video": localStudyVideoView, "online-video": onlineStudyVideoView, books: booksView, "book-level": bookLevelView, "book-chapters": bookChaptersView, book: bookView, review: reviewView, words: wordsView, stats: statsView }[view.tab]();
   app.innerHTML = `${topBar()}<main><div class="wrap">${body}</div></main>${tabsBar()}`;
   if (view.tab === "video" || view.tab === "local-video") {
     const player = app.querySelector("[data-study-video]");
     const lesson = view.tab === "local-video" ? localStudyVideo : COURSE.videos.find(v => v.id === view.video);
     if (player) unmountStudyVideo = mountStudyVideo(player, lesson.player);
   }
+  if (view.tab === "online-video") unmountStudyVideo = mountStudyVideo(app.querySelector("[data-study-video]"), onlineStudyPlayer());
   mountLogin();
 }
 let bookScrollFrame = 0;

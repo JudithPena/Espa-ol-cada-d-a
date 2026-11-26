@@ -1,6 +1,7 @@
 function videosView() {
   return `<button class="btn ghost sm back" data-tab="home">← Главная</button><h2>🎬 Разбор видео</h2>
     <div class="menu">
+      <button class="mcard" data-tab="online-video"><span class="mi" aria-hidden="true">🎬</span><span><b>Extra Español · 01. La llegada de Sam</b><small>Смотреть онлайн</small></span><span aria-hidden="true">›</span></button>
       <button class="mcard" data-tab="local-video"><span class="mi" aria-hidden="true">▶</span><span><b>Открыть своё видео</b><small>Видеофайл и файл с разбором</small></span><span aria-hidden="true">›</span></button>
       ${COURSE.videos.map(v => {
       const title = v.interactive ? v.title : `№${v.n}. ${v.title}`;
@@ -24,6 +25,35 @@ function videoView() {
 }
 
 let localStudyVideo;
+const extraOnlineEpisode = {title: "Extra Español · 01. La llegada de Sam", youtube: "2T6_FNm5Kn8", duration: 1461};
+const extraLessonKey = "espanol_extra_01_lesson";
+let extraOnlineLesson;
+const studyWordPattern = /\p{L}[\p{L}\p{M}]*/gu;
+
+function onlineStudyVideoView() {
+  if (extraOnlineLesson === undefined) {
+    try {
+      const stored = localStorage.getItem(extraLessonKey);
+      extraOnlineLesson = stored ? parseStudyLesson(JSON.parse(stored)) : null;
+    } catch (_) { extraOnlineLesson = null; }
+  }
+  const lesson = extraOnlineLesson;
+  return studyVideoView({title: extraOnlineEpisode.title, player: onlineStudyPlayer()}) +
+    `<details class="vseg study-video-import" ${lesson ? "" : "open"}>
+    <summary>${lesson ? "Заменить файл разбора" : "Подключить интерактивные субтитры"}</summary>
+    <form class="study-video-form" data-local-study-video="online">
+      <p class="muted">Выбери файл разбора Extra Español 01. Браузер запомнит его для следующих просмотров.</p>
+      <label>Файл разбора (.json)<input name="lesson" type="file" accept=".json,application/json" required></label>
+      <p role="alert" data-local-video-error hidden></p>
+      <button class="btn" type="submit">Подключить разбор</button>
+    </form>
+  </details>`;
+}
+
+function onlineStudyPlayer() {
+  return {youtube: extraOnlineEpisode.youtube, duration: extraOnlineEpisode.duration,
+    cues: extraOnlineLesson?.cues || [], automatic: extraOnlineLesson?.automatic};
+}
 
 function localStudyVideoView() {
   if (localStudyVideo) return studyVideoView(localStudyVideo);
@@ -37,6 +67,23 @@ function localStudyVideoView() {
     </form>`;
 }
 
+function parseStudyLesson(data) {
+  let previousEnd = 0;
+  const isText = text => typeof text === "string" && text.trim();
+  const valid = isText(data.title) && Array.isArray(data.cues) && data.cues.length && data.cues.every(cue => {
+    const {start, end, es, ru, words} = cue;
+    if (!Number.isFinite(start) || !Number.isFinite(end) || start < previousEnd || end <= start ||
+        !isText(es) || !isText(ru) || !words || typeof words !== "object") return false;
+    previousEnd = end;
+    return Array.from(es.matchAll(studyWordPattern)).every(([word]) => {
+      const entry = words[word.toLowerCase()];
+      return Array.isArray(entry) && entry.length === 3 && entry.every(isText);
+    });
+  });
+  if (!valid) throw new Error("Invalid lesson");
+  return {title: data.title, cues: data.cues, duration: data.duration, automatic: data.automatic === true};
+}
+
 async function openLocalStudyVideo(form) {
   const {video, lesson} = form.elements;
   const error = form.querySelector("[data-local-video-error]");
@@ -44,23 +91,17 @@ async function openLocalStudyVideo(form) {
   submit.disabled = true;
   error.hidden = true;
   try {
-    const data = JSON.parse(await lesson.files[0].text());
-    let previousEnd = 0;
-    const isText = text => typeof text === "string" && text.trim();
-    const valid = isText(data.title) && Array.isArray(data.cues) && data.cues.length && data.cues.every(cue => {
-      const {start, end, es, ru, words} = cue;
-      if (!Number.isFinite(start) || !Number.isFinite(end) || start < previousEnd || end <= start ||
-          !isText(es) || !isText(ru) || !words || typeof words !== "object") return false;
-      previousEnd = end;
-      return Array.from(es.matchAll(/[\p{L}][\p{L}\p{M}]*/gu)).every(([word]) => {
-        const entry = words[word.toLowerCase()];
-        return Array.isArray(entry) && entry.length === 3 && entry.every(isText);
-      });
-    });
-    if (!valid) throw new Error("Invalid lesson");
+    const data = parseStudyLesson(JSON.parse(await lesson.files[0].text()));
     if (!form.isConnected) return;
-    localStudyVideo = {title: data.title, player: {file: video.files[0], cues: data.cues,
-      duration: data.duration, automatic: data.automatic === true}};
+    if (form.dataset.localStudyVideo === "online") {
+      if (data.title !== extraOnlineEpisode.title || !Number.isFinite(data.duration) ||
+          Math.abs(data.duration - extraOnlineEpisode.duration) > 2) throw new Error("Different episode");
+      extraOnlineLesson = data;
+      try { localStorage.setItem(extraLessonKey, JSON.stringify(data)); }
+      catch (_) { toast("Разбор открыт на этот сеанс. Браузер не сохранил файл."); }
+    } else {
+      localStudyVideo = {title: data.title, player: {...data, file: video.files[0]}};
+    }
     render();
   } catch (_) {
     error.textContent = "Не удалось прочитать разбор. Выбери файл .json, подготовленный для этой серии.";
@@ -71,19 +112,21 @@ async function openLocalStudyVideo(form) {
 }
 
 function studyVideoView(lesson) {
-  const {poster, file, automatic} = lesson.player;
+  const {poster, file, automatic, youtube, cues} = lesson.player;
   return `<button class="btn ghost sm back" data-tab="videos">← Все видео</button>
     ${file ? '<button class="btn ghost sm back" data-reset-local-video>Выбрать другие файлы</button>' : ""}
     <h2 lang="es">${esc(lesson.title)}</h2>
     ${automatic ? '<p class="muted study-video-note">Субтитры, перевод и грамматика подготовлены автоматически.</p>' : ""}
-    <section class="study-video" data-study-video aria-label="Учебный видеоплеер">
+    <section class="study-video${youtube ? " study-video-online" : ""}" data-study-video aria-label="Учебный видеоплеер">
       <div class="study-video-screen">
+        ${youtube ? '<div data-study-youtube></div>' : `
         <video controls controlslist="nofullscreen" playsinline disablepictureinpicture preload="metadata"
-          aria-label="Учебная сцена"${poster ? ` poster="${esc(poster)}"` : ""}></video>
+          aria-label="Учебная сцена"${poster ? ` poster="${esc(poster)}"` : ""}></video>`}
         <div class="study-video-captions" lang="es" aria-label="Испанские субтитры"></div>
       </div>
       <p class="study-video-status" role="status">Загружаем видео…</p>
-      <div class="study-video-card">
+      ${youtube ? `<a class="study-video-source" href="https://www.youtube.com/watch?v=${esc(youtube)}" target="_blank" rel="noopener">Открыть на YouTube</a>` : ""}
+      <div class="study-video-card" ${cues.length ? "" : "hidden"}>
         <div class="study-video-actions">
           <button type="button" class="btn ghost sm" data-replay-cue>Повторить реплику</button>
           <button type="button" class="btn sm" data-resume-video hidden>Продолжить</button>
@@ -96,9 +139,8 @@ function studyVideoView(lesson) {
 }
 
 function studyCaption(es) {
-  const words = /\p{L}[\p{L}\p{M}]*/gu;
   let html = "", at = 0;
-  for (const match of es.matchAll(words)) {
+  for (const match of es.matchAll(studyWordPattern)) {
     const word = match[0];
     html += esc(es.slice(at, match.index));
     html += `<button type="button" class="study-video-word" aria-pressed="false" data-study-word="${esc(word.toLowerCase())}">${esc(word)}</button>`;
@@ -107,7 +149,29 @@ function studyCaption(es) {
   return html + esc(es.slice(at));
 }
 
-function mountStudyVideo(root, {cues, src, file, duration, automatic}) {
+let studyYouTubeApi;
+function loadStudyYouTube() {
+  if (window.YT?.Player) return Promise.resolve(window.YT);
+  return studyYouTubeApi ||= new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    const fail = () => {
+      clearTimeout(timeout);
+      script.remove();
+      studyYouTubeApi = undefined;
+      reject(new Error("YouTube iframe API unavailable"));
+    };
+    const timeout = setTimeout(fail, 12000);
+    window.onYouTubeIframeAPIReady = () => {
+      clearTimeout(timeout);
+      resolve(window.YT);
+    };
+    script.src = "https://www.youtube.com/iframe_api";
+    script.addEventListener("error", fail, {once: true});
+    document.head.append(script);
+  });
+}
+
+function mountStudyVideo(root, {cues, src, file, duration, automatic, youtube}) {
   const video = root.querySelector("video");
   const captions = root.querySelector(".study-video-captions");
   const analysis = root.querySelector(".study-video-analysis");
@@ -116,7 +180,7 @@ function mountStudyVideo(root, {cues, src, file, duration, automatic}) {
   const replay = root.querySelector("[data-replay-cue]");
   const resume = root.querySelector("[data-resume-video]");
   let cue = null, selected, hovered, resumeFocus = false;
-  let objectUrl;
+  let objectUrl, youtubePlayer, youtubeTimer, youtubeReadyTimer;
   const controller = new AbortController();
 
   function clearAnalysis() {
@@ -126,19 +190,19 @@ function mountStudyVideo(root, {cues, src, file, duration, automatic}) {
     analysis.innerHTML = hint;
     resume.hidden = true;
   }
-  function syncCaptions() {
-    const time = video.currentTime;
-    const next = video.readyState && !video.ended ? cues.find(line => line.start <= time && time < line.end) : undefined;
+  function syncCaptions(time) {
+    const next = cues.find(line => line.start <= time && time < line.end);
     if (next === cue) return;
     cue = next;
     clearAnalysis();
     captions.innerHTML = cue ? studyCaption(cue.es) : "";
-    replay.disabled = !cue || !!video.error;
+    replay.disabled = !cue || !!video?.error;
   }
   function inspect(button) {
     const entry = cue?.words[button?.dataset.studyWord];
     if (!entry) return;
-    video.pause();
+    if (video) video.pause();
+    else youtubePlayer?.pauseVideo();
     if (selected === button) return;
     selected?.setAttribute("aria-pressed", "false");
     selected = button;
@@ -155,6 +219,10 @@ function mountStudyVideo(root, {cues, src, file, duration, automatic}) {
     resume.hidden = false;
   }
   function play() {
+    if (youtube) {
+      youtubePlayer?.playVideo();
+      return;
+    }
     video.play().catch(() => {
       resumeFocus = false;
       if (video.error) showError();
@@ -167,6 +235,11 @@ function mountStudyVideo(root, {cues, src, file, duration, automatic}) {
     replay.disabled = true;
     resume.disabled = true;
   }
+  function onPlay() {
+    if (resumeFocus) (video || youtubePlayer?.getIframe())?.focus();
+    resumeFocus = false;
+    clearAnalysis();
+  }
   // Movement avoids pausing when the next subtitle appears under a stationary cursor.
   captions.addEventListener("pointermove", event => {
     if (event.pointerType !== "mouse") return;
@@ -178,14 +251,73 @@ function mountStudyVideo(root, {cues, src, file, duration, automatic}) {
   captions.addEventListener("pointerleave", () => { hovered = null; });
   captions.addEventListener("focusin", event => inspect(event.target.closest("[data-study-word]")));
   captions.addEventListener("click", event => inspect(event.target.closest("[data-study-word]")));
-  for (const event of ["loadedmetadata", "seeking", "seeked", "timeupdate", "ended"]) {
-    video.addEventListener(event, syncCaptions);
-  }
-  video.addEventListener("play", () => {
-    if (resumeFocus) video.focus();
-    resumeFocus = false;
-    clearAnalysis();
+  resume.addEventListener("click", () => { resumeFocus = true; play(); });
+  replay.addEventListener("click", () => {
+    if (!cue || video?.error) return;
+    if (video) video.currentTime = cue.start;
+    else youtubePlayer?.seekTo(cue.start, true);
+    play();
   });
+  syncCaptions(NaN);
+
+  if (youtube) {
+    const timeout = () => showError("YouTube не ответил. Можно открыть серию по ссылке ниже.");
+    loadStudyYouTube().then(api => {
+      if (controller.signal.aborted) return;
+      youtubeReadyTimer = setTimeout(timeout, 15000);
+      youtubePlayer = new api.Player(root.querySelector("[data-study-youtube]"), {
+        videoId: youtube, playerVars: {playsinline: 1, origin: location.origin},
+        events: {
+          onReady({target}) {
+            if (controller.signal.aborted) return;
+            clearTimeout(youtubeReadyTimer);
+            status.hidden = true;
+            let mismatched = false;
+            const sync = () => {
+              const length = target.getDuration();
+              if (cues.length && length && Math.abs(length - duration) > 2) {
+                if (!mismatched) {
+                  mismatched = true;
+                  syncCaptions(NaN);
+                  showError("Таймкоды рассчитаны на другую версию серии.");
+                }
+                return;
+              }
+              if (mismatched) {
+                mismatched = false;
+                status.hidden = true;
+                resume.disabled = false;
+              }
+              syncCaptions(length && target.getPlayerState() !== api.PlayerState.ENDED ? target.getCurrentTime() : NaN);
+            };
+            youtubeTimer = setInterval(sync, 150);
+            sync();
+          },
+          onStateChange({data}) {
+            if (!controller.signal.aborted && data === api.PlayerState.PLAYING) onPlay();
+          },
+          onError() {
+            if (controller.signal.aborted) return;
+            clearTimeout(youtubeReadyTimer);
+            clearInterval(youtubeTimer);
+            syncCaptions(NaN);
+            showError("Не удалось воспроизвести видео на YouTube. Можно открыть серию по ссылке ниже.");
+          }
+        }
+      });
+    }).catch(() => { if (!controller.signal.aborted) timeout(); });
+    return () => {
+      controller.abort();
+      clearTimeout(youtubeReadyTimer);
+      clearInterval(youtubeTimer);
+      youtubePlayer?.destroy();
+    };
+  }
+
+  for (const event of ["loadedmetadata", "seeking", "seeked", "timeupdate", "ended"]) {
+    video.addEventListener(event, () => syncCaptions(video.readyState && !video.ended ? video.currentTime : NaN));
+  }
+  video.addEventListener("play", onPlay);
   video.addEventListener("loadedmetadata", () => {
     if (file && Number.isFinite(duration) && Math.abs(video.duration - duration) > 2) {
       video.removeAttribute("src");
@@ -196,13 +328,6 @@ function mountStudyVideo(root, {cues, src, file, duration, automatic}) {
     status.hidden = true;
   });
   video.addEventListener("error", () => showError());
-  resume.addEventListener("click", () => { resumeFocus = true; play(); });
-  replay.addEventListener("click", () => {
-    if (!cue || video.error) return;
-    video.currentTime = cue.start;
-    play();
-  });
-  syncCaptions();
   // The static host returns full files for byte-range requests. Buffer bundled
   // clips once so native controls and line replay can seek without range support.
   if (file) {
