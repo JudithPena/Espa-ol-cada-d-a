@@ -125,6 +125,8 @@ def test_extra_episode_includes_its_study_captions_in_public_site_data(deployed)
     assert player['src'] == '/media/extra-01.mp4?v=2' and 'youtube' not in player
     assert len(player['cues']) == 391
     assert player['cues'][0]['words']['comparten'][0] == 'compartir'
+    spain = [cue['words']['españa'] for cue in player['cues'] if 'españa' in cue['words']]
+    assert spain == [['España', 'Испания', 'nombre propio']] * 3
     assert player['cues'][-1]['end'] <= player['duration']
 
 
