@@ -1179,7 +1179,8 @@ def build_site(course: Course, cards: dict[str, WordCard], out: str | Path, unit
                fragment: bool = False, videos: list | None = None, preview: bool = False,
                audio_cache: str | Path | None = None, recordings: Path | None = None) -> Path:
     """Собирает сайт и копирует записи озвучки в a/ рядом со страницей."""
-    site = site_data(course, cards, units, videos, preview)
+    # Channel roundups can be exported in portable fragments. The site hosts its own video lessons.
+    site = site_data(course, cards, units, videos if fragment else None, preview)
     out = Path(out)
     if not fragment:
         write_theory_illustrations(site["grammar"], out.parent)

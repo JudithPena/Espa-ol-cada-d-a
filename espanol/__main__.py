@@ -221,10 +221,12 @@ def cmd_site(args, settings) -> int:
     from .videos import load_videos
     from .wordcards import load_cards
 
-    channel, _, _ = build(settings)
     course = site_course(settings)   # уроки сайта — своя копия (content/site), канал не трогаем
     cards = load_cards(settings.content_dir)
-    videos = load_videos(settings.content_dir, channel)   # разборы видео привязаны к урокам канала
+    videos = None
+    if args.fragment:
+        channel, _, _ = build(settings)
+        videos = load_videos(settings.content_dir, channel)
     path = build_site(course, cards, args.out, units=parse_units(args.units), fragment=args.fragment, videos=videos,
                       preview=args.preview, audio_cache=args.audio_cache, recordings=settings.content_dir / "audio")
     print(f"Сайт сохранён: {path}")

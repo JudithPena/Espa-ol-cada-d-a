@@ -70,6 +70,8 @@ def study_videos(directory: Path, resources: Resources) -> list[dict]:
     videos = []
     for path in sorted(directory.glob('*.json')):
         lesson = json.loads(path.read_text(encoding='utf-8'))
+        if lesson.get('published') is False:
+            continue
         if not re.fullmatch(r'[a-z0-9-]+', path.stem) or not lesson['title'].strip() or lesson['level'] not in LEVELS:
             raise ValueError(f'{path}: неверное имя, заголовок или уровень')
         cues = lesson['cues']
