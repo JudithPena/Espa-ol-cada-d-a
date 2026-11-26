@@ -317,6 +317,7 @@ function mountStudyVideo(root, {cues, src, file, duration, youtube}) {
   const status = root.querySelector(".study-video-status");
   const replay = root.querySelector("[data-replay-cue]");
   let cue = null, selected, hovered, hoverSelection = false;
+  let resumeAfterHover = false;
   let objectUrl, youtubePlayer, youtubeTimer, youtubeReadyTimer;
   const controller = new AbortController();
   studyVideoFullscreen(root, controller.signal);
@@ -341,7 +342,14 @@ function mountStudyVideo(root, {cues, src, file, duration, youtube}) {
     selected.removeAttribute("aria-describedby");
     selected = null;
     hoverSelection = false;
+    resumeAfterHover = false;
     popup.hidden = true;
+  }
+  function finishHover() {
+    if (!hoverSelection) return;
+    const resume = resumeAfterHover;
+    clearPopup();
+    if (resume) play();
   }
   function syncCaptions(time) {
     const next = cues.find(line => line.start <= time && time < line.end);
@@ -354,15 +362,21 @@ function mountStudyVideo(root, {cues, src, file, duration, youtube}) {
   function inspect(button, fromHover = false) {
     const entry = cue?.words[button?.dataset.studyWord];
     if (!entry) return;
+    const resume = fromHover && (resumeAfterHover || (video ? !video.paused && !video.ended :
+      youtubePlayer && youtubePlayer.getPlayerState() === window.YT.PlayerState.PLAYING));
     if (video) video.pause();
     else youtubePlayer?.pauseVideo();
     if (selected === button) {
-      if (!fromHover) hoverSelection = false;
+      if (!fromHover) {
+        hoverSelection = false;
+        resumeAfterHover = false;
+      }
       return;
     }
     clearPopup();
     selected = button;
     hoverSelection = fromHover;
+    resumeAfterHover = resume;
     selected.setAttribute("aria-pressed", "true");
     selected.setAttribute("aria-describedby", "study-video-definition");
     popup.hidden = false;
@@ -392,11 +406,12 @@ function mountStudyVideo(root, {cues, src, file, duration, youtube}) {
     if (button === hovered) return;
     hovered = button;
     if (button) inspect(button, true);
-    else if (hoverSelection) clearPopup();
+    else finishHover();
   });
-  captions.addEventListener("pointerleave", () => {
+  captions.addEventListener("pointerleave", event => {
+    if (event.pointerType !== "mouse") return;
     hovered = null;
-    if (hoverSelection) clearPopup();
+    finishHover();
   });
   captions.addEventListener("focusin", event => inspect(event.target.closest("[data-study-word]")));
   captions.addEventListener("click", event => inspect(event.target.closest("[data-study-word]")));
@@ -465,7 +480,9 @@ function mountStudyVideo(root, {cues, src, file, duration, youtube}) {
   for (const event of ["loadedmetadata", "seeking", "seeked", "timeupdate", "ended"]) {
     video.addEventListener(event, () => syncCaptions(video.readyState && !video.ended ? video.currentTime : NaN));
   }
-  video.addEventListener("play", clearPopup);
+  video.addEventListener("play", () => {
+    if (!video.paused) clearPopup();
+  });
   video.addEventListener("loadedmetadata", () => {
     if (Number.isFinite(duration) && Math.abs(video.duration - duration) > 2) {
       video.removeAttribute("src");
