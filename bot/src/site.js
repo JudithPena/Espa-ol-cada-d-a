@@ -48,7 +48,7 @@ export async function makeToken(id, botToken, now = Date.now()) {
   return `${b64url(enc.encode(body))}.${b64url(await hmac(await sessionKey(botToken), body))}`;
 }
 
-export async function readToken(token, botToken, now = Date.now()) {
+export async function readToken(token, botToken, now = Date.now(), issuedBefore = Infinity) {
   const [payload, sig] = String(token || "").split(".");
   if (!payload || !sig) return null;
   let body;
@@ -60,7 +60,7 @@ export async function readToken(token, botToken, now = Date.now()) {
   const expected = b64url(await hmac(await sessionKey(botToken), body));
   if (!same(expected, sig)) return null;
   const [id, exp] = body.split(".");
-  return /^\d+$/.test(id) && Number(exp) * 1000 > now ? id : null;
+  return /^\d+$/.test(id) && Number(exp) * 1000 > now && Number(exp) - TOKEN_TTL < issuedBefore ? id : null;
 }
 
 function cors(request) {
@@ -83,6 +83,7 @@ export async function handleSite(request, env) {
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(request) });
   try {
     if (path === "/site/login" && request.method === "POST") {
+      if (Number(env.SITE_ACCESS_LEGACY_BEFORE) > 0) return json(request, { error: "sign in on the site" }, 403);
       const data = await request.json();
       if (!(await verifyLogin(data, env.TELEGRAM_BOT_TOKEN))) return json(request, { error: "bad login" }, 401);
       return json(request, { token: await makeToken(String(data.id), env.TELEGRAM_BOT_TOKEN) });
@@ -90,34 +91,39 @@ export async function handleSite(request, env) {
     if (path === "/site/progress") {
       const id = await readToken((request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, ""), env.TELEGRAM_BOT_TOKEN);
       if (!id) return json(request, { error: "unauthorized" }, 401);
-      const key = `site:${id}`;
-      if (request.method === "GET") return json(request, {
-        progress: await env.SRS.get(key, "json"),
-        // Verified Telegram identity and server-side owner ID; progress cannot grant privileges.
-        owner: Boolean(env.ADMIN_CHAT_ID) && id === String(env.ADMIN_CHAT_ID),
-      });
-      if (request.method === "PUT") {
-        const text = await request.text();
-        if (text.length > MAX_BODY) return json(request, { error: "too large" }, 413);
-        let progress;
-        try {
-          progress = JSON.parse(text);
-        } catch (err) {
-          return json(request, { error: "bad json" }, 400);
-        }
-        if (!progress || typeof progress !== "object" || Array.isArray(progress)) return json(request, { error: "bad progress" }, 400);
-        // Запись, сброшенная позже (resetAt), или записанная новой схемой не затирается копией старой вкладки или
-        // устройства: в ответ — 409 и сохранённая запись, страница её примет. Без полей — как у прежних страниц (0 и 1).
-        const stored = await env.SRS.get(key, "json");
-        if (stored && ((Number(stored.resetAt) || 0) > (Number(progress.resetAt) || 0) || (Number(stored.schema) || 1) > (Number(progress.schema) || 1)))
-          return json(request, { error: "stale", progress: stored }, 409);
-        await env.SRS.put(key, JSON.stringify(progress));
-        return json(request, { ok: true });
-      }
+      return await handleProgress(request, env, id);
     }
     return json(request, { error: "not found" }, 404);
   } catch (err) {
     console.error("site failed", err && err.message ? err.message : err); // тело запроса и токены в лог не пишем
     return json(request, { error: "server error" }, 500);
   }
+}
+
+export async function handleProgress(request, env, id) {
+  const key = `site:${id}`;
+  if (request.method === "GET") return json(request, {
+    progress: await env.SRS.get(key, "json"),
+    // Verified Telegram identity and server-side owner ID; progress cannot grant privileges.
+    owner: Boolean(env.ADMIN_CHAT_ID) && id === String(env.ADMIN_CHAT_ID),
+  });
+  if (request.method === "PUT") {
+    const text = await request.text();
+    if (text.length > MAX_BODY) return json(request, { error: "too large" }, 413);
+    let progress;
+    try {
+      progress = JSON.parse(text);
+    } catch (err) {
+      return json(request, { error: "bad json" }, 400);
+    }
+    if (!progress || typeof progress !== "object" || Array.isArray(progress)) return json(request, { error: "bad progress" }, 400);
+    // Запись, сброшенная позже (resetAt), или записанная новой схемой не затирается копией старой вкладки или
+    // устройства: в ответ — 409 и сохранённая запись, страница её примет. Без полей — как у прежних страниц (0 и 1).
+    const stored = await env.SRS.get(key, "json");
+    if (stored && ((Number(stored.resetAt) || 0) > (Number(progress.resetAt) || 0) || (Number(stored.schema) || 1) > (Number(progress.schema) || 1)))
+      return json(request, { error: "stale", progress: stored }, 409);
+    await env.SRS.put(key, JSON.stringify(progress));
+    return json(request, { ok: true });
+  }
+  return json(request, { error: "not found" }, 404);
 }

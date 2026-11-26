@@ -19,6 +19,8 @@ import GRAMMAR from "../../content/grammar.json" with { type: "json" };
 import { sendGrammarDaily } from "./grammar.js";
 import WORDS from "../data/words.json" with { type: "json" };
 import { handleSite } from "./site.js";
+import { handleAccess, handleAccessDecision } from "./site-access.js";
+export { SiteAccess } from "./site-access.js";
 import { motivation } from "./motivation.js";
 import {
   choices, clozeExample, currentItem, deckProgress, freshLeft, learn, newDeck, NEW_PER_DAY, recall, REVIEW_LIMIT,
@@ -47,6 +49,7 @@ export default {
       }
       return new Response("ok");
     }
+    if (url.pathname.startsWith("/site/access/")) return handleAccess(request, env, tg);
     if (url.pathname.startsWith("/site/")) return handleSite(request, env); // прогресс сайта: вход через Telegram
     return new Response("Español cada día bot");
   },
@@ -180,6 +183,7 @@ async function handleUpdate(update, env, origin) {
 
 async function handleCallback(cq, env, origin) {
   const [action] = String(cq.data || "").split(":");
+  if (action === "site-access") return handleAccessDecision(cq, env, tg);
   const own = deckBook(env, cq.from.id);
   if (own && (action.startsWith("c") || action === "go")) { // кнопки старой колоды курса: у владельцев личных колод ведут в их колоду
     await tg(env, "answerCallbackQuery", { callback_query_id: cq.id });

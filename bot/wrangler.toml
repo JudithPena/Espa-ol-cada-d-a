@@ -36,5 +36,13 @@ VIDEO_WORKFLOW = "video.yml"  # разборы видео по расписан�
 binding = "SRS"
 id = "KV_NAMESPACE_ID"  # workflow подставляет id хранилища «espanol-cada-dia-srs»
 
+[[durable_objects.bindings]]
+name = "SITE_ACCESS"
+class_name = "SiteAccess"
+
+[[migrations]]
+tag = "site-access-v1"
+new_sqlite_classes = ["SiteAccess"]
+
 [assets]
 directory = "./public"  # озвучка слов: public/audio/*.mp3

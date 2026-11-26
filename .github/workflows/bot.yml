@@ -93,9 +93,16 @@ jobs:
       - name: Выложить бота
         id: deploy
         if: steps.check.outputs.ready == 'true'
+        env:
+          SITE_ACCESS_LEGACY_BEFORE: ${{ vars.SITE_ACCESS_LEGACY_BEFORE }}
         run: |
+          set -euo pipefail
           cd bot
-          npx wrangler deploy | tee ../deploy.log
+          args=()
+          if [[ "$SITE_ACCESS_LEGACY_BEFORE" =~ ^[0-9]+$ ]]; then
+            args+=(--var "SITE_ACCESS_LEGACY_BEFORE:$SITE_ACCESS_LEGACY_BEFORE")
+          fi
+          npx wrangler deploy "${args[@]}" | tee ../deploy.log
           url=$(grep -oE 'https://[a-zA-Z0-9.-]+\.workers\.dev' ../deploy.log | head -1)
           if [ -z "$url" ]; then
             echo "::error::Не нашёл адрес бота *.workers.dev в выводе wrangler. Включите workers.dev в Cloudflare (Workers & Pages → бот → Settings → Domains & Routes)."
