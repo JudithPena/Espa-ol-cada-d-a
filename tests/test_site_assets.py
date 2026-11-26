@@ -122,7 +122,7 @@ def test_extra_episode_includes_its_study_captions_in_public_site_data(deployed)
     video = next(v for v in shell['videos'] if v['id'] == 'lesson-extra-01')
     assert video['interactive'] and 'player' not in video
     player = read(out, video['_data'])['player']
-    assert player['youtube'] == '2T6_FNm5Kn8' and 'src' not in player
+    assert player['src'] == '/media/extra-01.mp4' and 'youtube' not in player
     assert len(player['cues']) == 391
     assert player['cues'][0]['words']['comparten'][0] == 'compartir'
     assert player['cues'][-1]['end'] <= player['duration']

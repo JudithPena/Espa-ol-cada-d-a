@@ -165,7 +165,7 @@ function studyVideoFullscreen(root, signal) {
     update();
     button.focus({preventScroll: true});
   }
-  button.addEventListener("click", async () => {
+  async function toggleFullscreen() {
     if (viewport) return leaveViewport();
     if (document.fullscreenElement === root) {
       await document.exitFullscreen().catch(() => {});
@@ -180,6 +180,11 @@ function studyVideoFullscreen(root, signal) {
     if (signal.aborted) return;
     viewport = true;
     update();
+  }
+  button.addEventListener("click", toggleFullscreen, {signal});
+  root.querySelector("video")?.addEventListener("dblclick", event => {
+    event.preventDefault();
+    toggleFullscreen();
   }, {signal});
   document.addEventListener("fullscreenchange", update, {signal});
   document.addEventListener("keydown", event => {
@@ -354,10 +359,11 @@ function mountStudyVideo(root, {cues, src, file, duration, youtube}) {
   }
   video.addEventListener("play", clearPopup);
   video.addEventListener("loadedmetadata", () => {
-    if (file && Number.isFinite(duration) && Math.abs(video.duration - duration) > 2) {
+    if (Number.isFinite(duration) && Math.abs(video.duration - duration) > 2) {
       video.removeAttribute("src");
       video.load();
-      showError("Длительность видео отличается от файла разбора. Выбери MP4, для которого подготовлены субтитры.");
+      showError(file ? "Длительность видео отличается от файла разбора. Выбери MP4, для которого подготовлены субтитры." :
+        "Таймкоды рассчитаны на другую версию серии.");
       return;
     }
     status.hidden = true;
@@ -386,6 +392,8 @@ function mountStudyVideo(root, {cues, src, file, duration, youtube}) {
   return () => {
     controller.abort();
     video.pause();
+    video.removeAttribute("src");
+    video.load();
     if (objectUrl) URL.revokeObjectURL(objectUrl);
   };
 }
