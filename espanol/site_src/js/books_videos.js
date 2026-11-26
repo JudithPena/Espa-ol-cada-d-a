@@ -82,21 +82,26 @@ function studyVideoView(lesson) {
     <h2 lang="es">${esc(lesson.title)}</h2>
     ${automatic ? '<p class="muted study-video-note">Субтитры, перевод и грамматика подготовлены автоматически.</p>' : ""}
     <section class="study-video${youtube ? " study-video-online" : ""}" data-study-video aria-label="Учебный видеоплеер">
+      <div class="study-video-toolbar">
+        <button type="button" class="btn ghost sm" data-study-fullscreen>Во весь экран с субтитрами</button>
+      </div>
       <div class="study-video-screen">
         ${youtube ? '<div data-study-youtube></div>' : `
         <video controls controlslist="nofullscreen" playsinline disablepictureinpicture preload="metadata"
           aria-label="Учебная сцена"${poster ? ` poster="${esc(poster)}"` : ""}></video>`}
         <div class="study-video-captions" lang="es" aria-label="Испанские субтитры"></div>
       </div>
-      <p class="study-video-status" role="status">Загружаем видео…</p>
-      ${youtube ? `<a class="study-video-source" href="https://www.youtube.com/watch?v=${esc(youtube)}" target="_blank" rel="noopener">Открыть на YouTube</a>` : ""}
-      <div class="study-video-card">
-        <div class="study-video-actions">
-          <button type="button" class="btn ghost sm" data-replay-cue>Повторить реплику</button>
-          <button type="button" class="btn sm" data-resume-video hidden>Продолжить</button>
-        </div>
-        <div class="study-video-analysis" aria-live="polite">
-          <p class="muted">Наведите курсор на слово или нажмите на него. Видео встанет на паузу, и здесь появится разбор.</p>
+      <div class="study-video-details">
+        <p class="study-video-status" role="status">Загружаем видео…</p>
+        ${youtube ? `<a class="study-video-source" href="https://www.youtube.com/watch?v=${esc(youtube)}" target="_blank" rel="noopener">Открыть на YouTube</a>` : ""}
+        <div class="study-video-card">
+          <div class="study-video-actions">
+            <button type="button" class="btn ghost sm" data-replay-cue>Повторить реплику</button>
+            <button type="button" class="btn sm" data-resume-video hidden>Продолжить</button>
+          </div>
+          <div class="study-video-analysis" aria-live="polite">
+            <p class="muted">Наведите курсор на слово или нажмите на него. Видео встанет на паузу, и здесь появится разбор.</p>
+          </div>
         </div>
       </div>
     </section>`;
@@ -135,6 +140,53 @@ function loadStudyYouTube() {
   });
 }
 
+function studyVideoFullscreen(root, signal) {
+  const button = root.querySelector("[data-study-fullscreen]");
+  let viewport = false;
+
+  function update() {
+    const expanded = viewport || document.fullscreenElement === root;
+    root.classList.toggle("study-video-expanded", expanded);
+    root.classList.toggle("study-video-viewport", viewport);
+    document.documentElement.classList.toggle("study-video-viewport-open", viewport);
+    button.textContent = expanded ? "Выйти из полного экрана" : "Во весь экран с субтитрами";
+  }
+  function leaveViewport() {
+    if (!viewport) return;
+    viewport = false;
+    update();
+    button.focus({preventScroll: true});
+  }
+  button.addEventListener("click", async () => {
+    if (viewport) return leaveViewport();
+    if (document.fullscreenElement === root) {
+      await document.exitFullscreen().catch(() => {});
+      return;
+    }
+    if (document.fullscreenEnabled && root.requestFullscreen) {
+      try {
+        await root.requestFullscreen();
+        return;
+      } catch (_) { /* Fall back to expanding within the browser viewport. */ }
+    }
+    if (signal.aborted) return;
+    viewport = true;
+    update();
+  }, {signal});
+  document.addEventListener("fullscreenchange", update, {signal});
+  document.addEventListener("keydown", event => {
+    if (!viewport) return;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      leaveViewport();
+    }
+  }, {signal});
+  signal.addEventListener("abort", () => {
+    if (viewport) document.documentElement.classList.remove("study-video-viewport-open");
+    if (document.fullscreenElement === root) document.exitFullscreen().catch(() => {});
+  }, {once: true});
+}
+
 function mountStudyVideo(root, {cues, src, file, duration, automatic, youtube}) {
   const video = root.querySelector("video");
   const captions = root.querySelector(".study-video-captions");
@@ -146,6 +198,7 @@ function mountStudyVideo(root, {cues, src, file, duration, automatic, youtube}) 
   let cue = null, selected, hovered, resumeFocus = false;
   let objectUrl, youtubePlayer, youtubeTimer, youtubeReadyTimer;
   const controller = new AbortController();
+  studyVideoFullscreen(root, controller.signal);
 
   function clearAnalysis() {
     if (!selected) return;

@@ -84,6 +84,8 @@ h2 + .btn.wide, h2 + .muted { margin-top: 10px; display: flex; }
 .vseg ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 15px; }
 
 .study-video { margin-top: 10px; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+.study-video-toolbar { display: flex; justify-content: flex-end; padding: 8px 12px; }
+.study-video-toolbar .btn { min-height: 40px; }
 .study-video-screen { position: relative; background: #121721; }
 .study-video-screen video { display: block; width: 100%; aspect-ratio: 16 / 9; }
 .study-video-captions {
@@ -118,10 +120,27 @@ h2 + .btn.wide, h2 + .muted { margin-top: 10px; display: flex; }
 .study-video-online iframe, .study-video-online [data-study-youtube] {
   display: block; width: 100%; height: auto; min-height: 200px; aspect-ratio: 16 / 9; border: 0;
 }
-.study-video-online .study-video-captions {
+.study-video-online .study-video-captions, .study-video-expanded .study-video-captions {
   position: static; max-width: none; width: auto; margin: 0; border-radius: 0;
 }
 .study-video-source { display: inline-block; margin: 10px 16px; }
+.study-video-expanded {
+  display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; overflow: auto;
+  overscroll-behavior: contain; margin: 0; border: 0; border-radius: 0;
+}
+.study-video-expanded .study-video-screen { align-self: start; }
+.study-video-expanded .study-video-screen > :is(video, iframe, [data-study-youtube]) {
+  width: min(100%, 106dvh); min-height: 0; margin-inline: auto;
+}
+.study-video-viewport { position: fixed; inset: 0; z-index: 100; }
+.study-video-viewport-open { overflow: hidden; }
+@media (min-width: 46rem) {
+  .study-video-expanded { grid-template-columns: minmax(0, 1fr) clamp(14rem, 29vw, 23rem); }
+  .study-video-expanded .study-video-toolbar { grid-column: 1 / -1; }
+  .study-video-expanded .study-video-screen > :is(video, iframe, [data-study-youtube]) {
+    width: min(100%, max(12rem, calc(177.78dvh - 12.45rem)));
+  }
+}
 @media (pointer: coarse) { .study-video-word { min-height: 40px; } }
 
 .book-block { line-height: 1.65; }
@@ -3491,21 +3510,26 @@ function studyVideoView(lesson) {
     <h2 lang="es">${esc(lesson.title)}</h2>
     ${automatic ? '<p class="muted study-video-note">Субтитры, перевод и грамматика подготовлены автоматически.</p>' : ""}
     <section class="study-video${youtube ? " study-video-online" : ""}" data-study-video aria-label="Учебный видеоплеер">
+      <div class="study-video-toolbar">
+        <button type="button" class="btn ghost sm" data-study-fullscreen>Во весь экран с субтитрами</button>
+      </div>
       <div class="study-video-screen">
         ${youtube ? '<div data-study-youtube></div>' : `
         <video controls controlslist="nofullscreen" playsinline disablepictureinpicture preload="metadata"
           aria-label="Учебная сцена"${poster ? ` poster="${esc(poster)}"` : ""}></video>`}
         <div class="study-video-captions" lang="es" aria-label="Испанские субтитры"></div>
       </div>
-      <p class="study-video-status" role="status">Загружаем видео…</p>
-      ${youtube ? `<a class="study-video-source" href="https://www.youtube.com/watch?v=${esc(youtube)}" target="_blank" rel="noopener">Открыть на YouTube</a>` : ""}
-      <div class="study-video-card">
-        <div class="study-video-actions">
-          <button type="button" class="btn ghost sm" data-replay-cue>Повторить реплику</button>
-          <button type="button" class="btn sm" data-resume-video hidden>Продолжить</button>
-        </div>
-        <div class="study-video-analysis" aria-live="polite">
-          <p class="muted">Наведите курсор на слово или нажмите на него. Видео встанет на паузу, и здесь появится разбор.</p>
+      <div class="study-video-details">
+        <p class="study-video-status" role="status">Загружаем видео…</p>
+        ${youtube ? `<a class="study-video-source" href="https://www.youtube.com/watch?v=${esc(youtube)}" target="_blank" rel="noopener">Открыть на YouTube</a>` : ""}
+        <div class="study-video-card">
+          <div class="study-video-actions">
+            <button type="button" class="btn ghost sm" data-replay-cue>Повторить реплику</button>
+            <button type="button" class="btn sm" data-resume-video hidden>Продолжить</button>
+          </div>
+          <div class="study-video-analysis" aria-live="polite">
+            <p class="muted">Наведите курсор на слово или нажмите на него. Видео встанет на паузу, и здесь появится разбор.</p>
+          </div>
         </div>
       </div>
     </section>`;
@@ -3544,6 +3568,53 @@ function loadStudyYouTube() {
   });
 }
 
+function studyVideoFullscreen(root, signal) {
+  const button = root.querySelector("[data-study-fullscreen]");
+  let viewport = false;
+
+  function update() {
+    const expanded = viewport || document.fullscreenElement === root;
+    root.classList.toggle("study-video-expanded", expanded);
+    root.classList.toggle("study-video-viewport", viewport);
+    document.documentElement.classList.toggle("study-video-viewport-open", viewport);
+    button.textContent = expanded ? "Выйти из полного экрана" : "Во весь экран с субтитрами";
+  }
+  function leaveViewport() {
+    if (!viewport) return;
+    viewport = false;
+    update();
+    button.focus({preventScroll: true});
+  }
+  button.addEventListener("click", async () => {
+    if (viewport) return leaveViewport();
+    if (document.fullscreenElement === root) {
+      await document.exitFullscreen().catch(() => {});
+      return;
+    }
+    if (document.fullscreenEnabled && root.requestFullscreen) {
+      try {
+        await root.requestFullscreen();
+        return;
+      } catch (_) { /* Fall back to expanding within the browser viewport. */ }
+    }
+    if (signal.aborted) return;
+    viewport = true;
+    update();
+  }, {signal});
+  document.addEventListener("fullscreenchange", update, {signal});
+  document.addEventListener("keydown", event => {
+    if (!viewport) return;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      leaveViewport();
+    }
+  }, {signal});
+  signal.addEventListener("abort", () => {
+    if (viewport) document.documentElement.classList.remove("study-video-viewport-open");
+    if (document.fullscreenElement === root) document.exitFullscreen().catch(() => {});
+  }, {once: true});
+}
+
 function mountStudyVideo(root, {cues, src, file, duration, automatic, youtube}) {
   const video = root.querySelector("video");
   const captions = root.querySelector(".study-video-captions");
@@ -3555,6 +3626,7 @@ function mountStudyVideo(root, {cues, src, file, duration, automatic, youtube}) 
   let cue = null, selected, hovered, resumeFocus = false;
   let objectUrl, youtubePlayer, youtubeTimer, youtubeReadyTimer;
   const controller = new AbortController();
+  studyVideoFullscreen(root, controller.signal);
 
   function clearAnalysis() {
     if (!selected) return;
