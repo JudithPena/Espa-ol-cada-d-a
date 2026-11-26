@@ -82,16 +82,17 @@ function studyVideoView(lesson) {
     <h2 lang="es">${esc(lesson.title)}</h2>
     ${automatic ? '<p class="muted study-video-note">Субтитры, перевод и грамматика подготовлены автоматически.</p>' : ""}
     <section class="study-video${youtube ? " study-video-online" : ""}" data-study-video aria-label="Учебный видеоплеер">
-      <div class="study-video-toolbar">
-        <button type="button" class="btn ghost sm" data-study-fullscreen>Во весь экран с субтитрами</button>
-      </div>
       <div class="study-video-stage">
         <div class="study-video-screen">
           ${youtube ? '<div data-study-youtube></div>' : `
           <video controls controlslist="nofullscreen" playsinline disablepictureinpicture preload="metadata"
             aria-label="Учебная сцена"${poster ? ` poster="${esc(poster)}"` : ""}></video>`}
         </div>
-        <div class="study-video-captions" lang="es" aria-label="Испанские субтитры"></div>
+        <div class="study-video-controls">
+          <div class="study-video-captions" lang="es" aria-label="Испанские субтитры"></div>
+          <button type="button" class="study-video-fullscreen" data-study-fullscreen
+            aria-label="Во весь экран с субтитрами" title="Во весь экран с субтитрами"><span aria-hidden="true">⛶</span></button>
+        </div>
       </div>
       <div class="study-video-details">
         <p class="study-video-status" role="status">Загружаем видео…</p>
@@ -144,6 +145,7 @@ function loadStudyYouTube() {
 
 function studyVideoFullscreen(root, signal) {
   const button = root.querySelector("[data-study-fullscreen]");
+  const icon = button.querySelector("span");
   let viewport = false;
 
   function update() {
@@ -151,7 +153,10 @@ function studyVideoFullscreen(root, signal) {
     root.classList.toggle("study-video-expanded", expanded);
     root.classList.toggle("study-video-viewport", viewport);
     document.documentElement.classList.toggle("study-video-viewport-open", viewport);
-    button.textContent = expanded ? "Выйти из полного экрана" : "Во весь экран с субтитрами";
+    const label = expanded ? "Выйти из полного экрана" : "Во весь экран с субтитрами";
+    button.setAttribute("aria-label", label);
+    button.title = label;
+    icon.textContent = expanded ? "×" : "⛶";
   }
   function leaveViewport() {
     if (!viewport) return;
@@ -285,7 +290,7 @@ function mountStudyVideo(root, {cues, src, file, duration, automatic, youtube}) 
       if (controller.signal.aborted) return;
       youtubeReadyTimer = setTimeout(timeout, 15000);
       youtubePlayer = new api.Player(root.querySelector("[data-study-youtube]"), {
-        videoId: youtube, playerVars: {playsinline: 1, origin: location.origin},
+        videoId: youtube, playerVars: {playsinline: 1, fs: 0, origin: location.origin},
         events: {
           onReady({target}) {
             if (controller.signal.aborted) return;

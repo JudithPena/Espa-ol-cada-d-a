@@ -84,12 +84,18 @@ h2 + .btn.wide, h2 + .muted { margin-top: 10px; display: flex; }
 .vseg ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 15px; }
 
 .study-video { margin-top: 10px; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
-.study-video-toolbar { display: flex; justify-content: flex-end; padding: 8px 12px; }
-.study-video-toolbar .btn { min-height: 40px; }
-.study-video-stage { position: relative; background: #121721; }
+.study-video-stage { background: #121721; }
 .study-video-screen video { display: block; width: 100%; aspect-ratio: 16 / 9; }
+.study-video-controls { position: relative; min-height: 44px; background: #121721; }
+.study-video-fullscreen {
+  position: absolute; inset-inline-end: 4px; top: 50%; transform: translateY(-50%);
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 8px;
+  background: transparent; color: #fff; font: 26px/1 "Segoe UI Symbol", sans-serif; cursor: pointer;
+}
+.study-video-fullscreen:hover { background: rgb(255 255 255 / 14%); }
+.study-video-fullscreen:focus-visible { outline: 2px solid #ffdc93; outline-offset: -3px; }
 .study-video-captions {
-  position: absolute; inset: auto 0 3.5rem; width: max-content; max-width: calc(100% - 1rem);
+  position: absolute; inset: auto 0 calc(100% + 3.5rem); width: max-content; max-width: calc(100% - 1rem);
   margin-inline: auto; border-radius: 8px; pointer-events: none; text-align: center;
   color: #fff; font-size: clamp(1rem, 3.5vw, 1.35rem); font-weight: 700; line-height: 1.35;
   white-space: pre-wrap; overflow-wrap: anywhere;
@@ -123,6 +129,7 @@ h2 + .btn.wide, h2 + .muted { margin-top: 10px; display: flex; }
 .study-video-online .study-video-captions, .study-video-expanded .study-video-captions {
   position: static; max-width: none; width: auto; margin: 0; border-radius: 0;
 }
+.study-video-online .study-video-captions:not(:empty) { padding-inline: 3.1rem; }
 .study-video-source { display: inline-block; margin: 10px 16px; }
 .study-video-expanded {
   --surface: #0e131b; --sunken: #222b38; --ink: #f2f5fc; --muted: #b8c2d1;
@@ -133,9 +140,10 @@ h2 + .btn.wide, h2 + .muted { margin-top: 10px; display: flex; }
 }
 .study-video-expanded::backdrop { background: #0e131b; }
 .study-video-expanded .study-video-stage { background: var(--surface); }
+.study-video-expanded .study-video-controls { background: #151d2a; }
 .study-video-expanded .study-video-captions {
   background: #151d2a; font-size: clamp(1.35rem, min(3.05vw, 6.4dvh), 3.5rem);
-  line-height: 1.2; min-height: 1.6em; padding: .2em .35em;
+  line-height: 1.2; min-height: 1.6em; padding: .2em 3.1rem;
 }
 .study-video-expanded .study-video-details { background: #171e29; min-width: 0; }
 .study-video-expanded .study-video-screen > :is(video, iframe, [data-study-youtube]) {
@@ -146,15 +154,14 @@ h2 + .btn.wide, h2 + .muted { margin-top: 10px; display: flex; }
 @media (min-width: 46rem) {
   .study-video-expanded {
     grid-template-columns: minmax(0, 1fr) clamp(13.5rem, 18vw, 17rem);
-    grid-template-rows: auto minmax(0, 1fr) auto; align-content: stretch;
+    grid-template-rows: minmax(0, 1fr) auto; align-content: stretch;
   }
   .study-video-expanded .study-video-stage { display: contents; }
   .study-video-expanded .study-video-screen {
-    grid-area: 1 / 1 / 3 / 2; display: grid; place-items: center; min-height: 0; container-type: size;
+    grid-area: 1 / 1; display: grid; place-items: center; min-height: 0; container-type: size;
   }
-  .study-video-expanded .study-video-toolbar { grid-area: 1 / 2; background: #171e29; }
-  .study-video-expanded .study-video-details { grid-area: 2 / 2; overflow: auto; }
-  .study-video-expanded .study-video-captions { grid-area: 3 / 1 / 4 / -1; }
+  .study-video-expanded .study-video-details { grid-area: 1 / 2; overflow: auto; }
+  .study-video-expanded .study-video-controls { grid-area: 2 / 1 / 3 / -1; }
   .study-video-expanded .study-video-screen > :is(video, iframe, [data-study-youtube]) {
     width: min(100%, max(12rem, calc(177.78dvh - 10rem)));
     width: min(100%, 177.78cqh);
@@ -3529,16 +3536,17 @@ function studyVideoView(lesson) {
     <h2 lang="es">${esc(lesson.title)}</h2>
     ${automatic ? '<p class="muted study-video-note">Субтитры, перевод и грамматика подготовлены автоматически.</p>' : ""}
     <section class="study-video${youtube ? " study-video-online" : ""}" data-study-video aria-label="Учебный видеоплеер">
-      <div class="study-video-toolbar">
-        <button type="button" class="btn ghost sm" data-study-fullscreen>Во весь экран с субтитрами</button>
-      </div>
       <div class="study-video-stage">
         <div class="study-video-screen">
           ${youtube ? '<div data-study-youtube></div>' : `
           <video controls controlslist="nofullscreen" playsinline disablepictureinpicture preload="metadata"
             aria-label="Учебная сцена"${poster ? ` poster="${esc(poster)}"` : ""}></video>`}
         </div>
-        <div class="study-video-captions" lang="es" aria-label="Испанские субтитры"></div>
+        <div class="study-video-controls">
+          <div class="study-video-captions" lang="es" aria-label="Испанские субтитры"></div>
+          <button type="button" class="study-video-fullscreen" data-study-fullscreen
+            aria-label="Во весь экран с субтитрами" title="Во весь экран с субтитрами"><span aria-hidden="true">⛶</span></button>
+        </div>
       </div>
       <div class="study-video-details">
         <p class="study-video-status" role="status">Загружаем видео…</p>
@@ -3591,6 +3599,7 @@ function loadStudyYouTube() {
 
 function studyVideoFullscreen(root, signal) {
   const button = root.querySelector("[data-study-fullscreen]");
+  const icon = button.querySelector("span");
   let viewport = false;
 
   function update() {
@@ -3598,7 +3607,10 @@ function studyVideoFullscreen(root, signal) {
     root.classList.toggle("study-video-expanded", expanded);
     root.classList.toggle("study-video-viewport", viewport);
     document.documentElement.classList.toggle("study-video-viewport-open", viewport);
-    button.textContent = expanded ? "Выйти из полного экрана" : "Во весь экран с субтитрами";
+    const label = expanded ? "Выйти из полного экрана" : "Во весь экран с субтитрами";
+    button.setAttribute("aria-label", label);
+    button.title = label;
+    icon.textContent = expanded ? "×" : "⛶";
   }
   function leaveViewport() {
     if (!viewport) return;
@@ -3732,7 +3744,7 @@ function mountStudyVideo(root, {cues, src, file, duration, automatic, youtube}) 
       if (controller.signal.aborted) return;
       youtubeReadyTimer = setTimeout(timeout, 15000);
       youtubePlayer = new api.Player(root.querySelector("[data-study-youtube]"), {
-        videoId: youtube, playerVars: {playsinline: 1, origin: location.origin},
+        videoId: youtube, playerVars: {playsinline: 1, fs: 0, origin: location.origin},
         events: {
           onReady({target}) {
             if (controller.signal.aborted) return;
