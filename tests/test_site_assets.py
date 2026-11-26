@@ -78,6 +78,13 @@ def test_hydration_preserves_every_field_and_answer(deployed):
     write_theory_illustrations(full['grammar'], out)
     expected = Resources(out).images(full)
     expected_book_audio(expected['books'], out)
+    for unit in expected['grammar']:
+        recording = Path('content/grammar/audio') / f'{unit["id"]}.mp3'
+        if recording.is_file():
+            source = recording.read_bytes()
+            digest = hashlib.sha256(source).hexdigest()
+            unit['reviewAudio'] = f'a/grammar/{digest}.mp3'
+            assert (out / unit['reviewAudio']).read_bytes() == source
     expected['videos'] = study_videos(Path('content/video_lessons'), Resources(out)) + expected['videos']
     expected.setdefault('audio', {})
     assert shell == expected

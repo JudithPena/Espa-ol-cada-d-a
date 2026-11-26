@@ -1299,7 +1299,7 @@ function gPlayerView(failure=null) {
   // Answers remain hidden until submission; after each checked mistake they are shown immediately.
   let title, content, kicker = "Грамматика";
   if (step.type === "theory") { const section = unit.sections[step.section]; title = section.title; content = gTheory(section); kicker = "Правило"; }
-  if (step.type === "summary") { title = "Что запомнить"; content = unit.summary.cheatSheet ? gCheatSheet(unit) : unit.summary.topicMap ? gTopicMap(unit) : unit.summary.wordGroups ? grammarWordGroups(unit.summary.wordGroups) : unit.summary.schemes ? `<div class="gsummary-cards">${grammarSchemes(unit.summary.schemes)}</div>` : grammarTable(unit.summary); kicker = "Кратко"; }
+  if (step.type === "summary") { title = "Что запомнить"; content = unit.summary.cheatSheet ? gCheatSheet(unit) : unit.summary.topicMap ? gTopicMap(unit) : unit.summary.wordGroups ? grammarWordGroups(unit.summary.wordGroups) : unit.summary.schemes ? `<div class="gsummary-cards">${grammarSchemes(unit.summary.schemes)}</div>` : grammarTable(unit.summary); if (unit.reviewAudio) content += `<section class="gnotes"><h3>🎧 Все фразы урока</h3><p>Примеры, диалоги и правильные ответы для повторения.</p><audio controls preload="none" style="width:100%" src="${esc(unit.reviewAudio)}" aria-label="Озвучка всех фраз урока"></audio></section>`; kicker = "Кратко"; }
   if (step.type === "intro") {
     title = group.title; kicker = "Упражнение";
     content = gIntro(group);

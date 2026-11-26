@@ -136,7 +136,11 @@ def split_site(site: dict, output: Path, *, books_only: bool = False, video_less
         lesson['words'] = []
         for key in ('blocks', 'quiz', 'sentences'):
             lesson.pop(key)
+    grammar_audio = Path(__file__).resolve().parent.parent / 'content' / 'grammar' / 'audio'
     for unit in shell['grammar']:
+        recording = grammar_audio / f'{unit["id"]}.mp3'
+        if recording.is_file():
+            unit['reviewAudio'] = resources.write('a/grammar', recording.read_bytes(), 'mp3')
         ref = resources.json(f'd/grammar/{unit["id"]}', unit, 'grammar')
         # Completion badges use only routes and group IDs, never question content.
         meta = {k: unit[k] for k in ('id', 'number', 'title', 'subtitle', 'learningOrder', 'revision') if k in unit}
