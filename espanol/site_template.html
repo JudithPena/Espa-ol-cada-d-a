@@ -107,7 +107,7 @@ h2 + .btn.wide, h2 + .muted { margin-top: 10px; display: flex; }
   min-height: 34px; padding: 2px 2px; border: 0; border-radius: 5px; background: transparent;
   color: inherit; font: inherit; cursor: pointer; pointer-events: auto; touch-action: manipulation;
 }
-.study-video-word:hover, .study-video-word[aria-pressed="true"] { color: #1c2639; background: #ffdc93; }
+.study-video-word[aria-pressed="true"] { color: #1c2639; background: #ffdc93; }
 .study-video-word:focus-visible { outline: 2px solid #ffdc93; outline-offset: 1px; }
 .study-video-status { margin: 0; padding: 12px 16px; }
 .study-video [hidden] { display: none; }
@@ -115,7 +115,7 @@ h2 + .btn.wide, h2 + .muted { margin-top: 10px; display: flex; }
   position: relative; display: flex; align-items: center; gap: 8px;
   width: max-content; max-width: min(21rem, calc(100% - 16px));
   margin: 6px 0 10px; padding: 7px 7px 7px 12px; border: 1px solid #46546b;
-  border-radius: 12px; background: #242e3e; color: #fff; box-shadow: 0 3px 10px #0005;
+  border-radius: 12px; background: #242e3e; color: #fff; box-shadow: 0 3px 10px #0005; overflow-anchor: none;
 }
 .study-video-popup::after {
   content: ""; position: absolute; left: var(--study-popup-arrow, 50%); top: -5px;
@@ -148,12 +148,20 @@ h2 + .btn.wide, h2 + .muted { margin-top: 10px; display: flex; }
 .study-video-expanded .study-video-screen {
   display: grid; place-items: center; min-height: 0; container-type: size;
 }
-.study-video-expanded .study-video-controls { background: #151d2a; }
+.study-video-expanded .study-video-controls {
+  --study-popup-space: 3.75rem;
+  position: relative; padding-block-start: var(--study-popup-space); background: #151d2a;
+}
 .study-video-expanded .study-video-captions {
   font-size: clamp(1.35rem, min(3.05vw, 6.4dvh), 3.5rem);
   line-height: 1.2; min-height: 1.6em; padding: .2em 3.1rem;
 }
-.study-video-expanded .study-video-popup { order: -1; margin-block: 8px 4px; }
+.study-video-expanded .study-video-popup {
+  position: absolute; z-index: 1; inset-inline-start: 0; inset-block-start: calc(var(--study-popup-space) - 4px);
+  transform: translateY(-100%); margin-block: 0; padding-block: 5px;
+}
+.study-video-expanded .study-video-popup .study-video-icon { width: 36px; height: 36px; }
+.study-video-expanded .study-video-definition { max-height: 2.65rem; overflow: auto; }
 .study-video-expanded .study-video-popup::after { top: auto; bottom: -5px; transform: translateX(-50%) rotate(225deg); }
 .study-video-expanded .study-video-details:has(.study-video-status[hidden]) { display: none; }
 .study-video-expanded .study-video-screen > :is(video, iframe, [data-study-youtube]) {
@@ -3656,7 +3664,7 @@ function mountStudyVideo(root, {cues, src, file, duration, youtube}) {
   const status = root.querySelector(".study-video-status");
   const replay = root.querySelector("[data-replay-cue]");
   const resume = root.querySelector("[data-resume-video]");
-  let cue = null, selected, hovered, resumeFocus = false;
+  let cue = null, selected, hovered, hoverSelection = false, resumeFocus = false;
   let objectUrl, youtubePlayer, youtubeTimer, youtubeReadyTimer;
   const controller = new AbortController();
   studyVideoFullscreen(root, controller.signal);
@@ -3680,6 +3688,7 @@ function mountStudyVideo(root, {cues, src, file, duration, youtube}) {
     selected.setAttribute("aria-pressed", "false");
     selected.removeAttribute("aria-describedby");
     selected = null;
+    hoverSelection = false;
     popup.hidden = true;
   }
   function syncCaptions(time) {
@@ -3690,14 +3699,18 @@ function mountStudyVideo(root, {cues, src, file, duration, youtube}) {
     captions.innerHTML = cue ? studyCaption(cue.es) : "";
     replay.disabled = !cue || !!video?.error;
   }
-  function inspect(button) {
+  function inspect(button, fromHover = false) {
     const entry = cue?.words[button?.dataset.studyWord];
     if (!entry) return;
     if (video) video.pause();
     else youtubePlayer?.pauseVideo();
-    if (selected === button) return;
+    if (selected === button) {
+      if (!fromHover) hoverSelection = false;
+      return;
+    }
     clearPopup();
     selected = button;
+    hoverSelection = fromHover;
     selected.setAttribute("aria-pressed", "true");
     selected.setAttribute("aria-describedby", "study-video-definition");
     popup.hidden = false;
@@ -3733,9 +3746,13 @@ function mountStudyVideo(root, {cues, src, file, duration, youtube}) {
     const button = event.target.closest("[data-study-word]");
     if (button === hovered) return;
     hovered = button;
-    inspect(button);
+    if (button) inspect(button, true);
+    else if (hoverSelection) clearPopup();
   });
-  captions.addEventListener("pointerleave", () => { hovered = null; });
+  captions.addEventListener("pointerleave", () => {
+    hovered = null;
+    if (hoverSelection) clearPopup();
+  });
   captions.addEventListener("focusin", event => inspect(event.target.closest("[data-study-word]")));
   captions.addEventListener("click", event => inspect(event.target.closest("[data-study-word]")));
   resume.addEventListener("click", () => { resumeFocus = true; play(); });

@@ -207,7 +207,7 @@ function mountStudyVideo(root, {cues, src, file, duration, youtube}) {
   const status = root.querySelector(".study-video-status");
   const replay = root.querySelector("[data-replay-cue]");
   const resume = root.querySelector("[data-resume-video]");
-  let cue = null, selected, hovered, resumeFocus = false;
+  let cue = null, selected, hovered, hoverSelection = false, resumeFocus = false;
   let objectUrl, youtubePlayer, youtubeTimer, youtubeReadyTimer;
   const controller = new AbortController();
   studyVideoFullscreen(root, controller.signal);
@@ -231,6 +231,7 @@ function mountStudyVideo(root, {cues, src, file, duration, youtube}) {
     selected.setAttribute("aria-pressed", "false");
     selected.removeAttribute("aria-describedby");
     selected = null;
+    hoverSelection = false;
     popup.hidden = true;
   }
   function syncCaptions(time) {
@@ -241,14 +242,18 @@ function mountStudyVideo(root, {cues, src, file, duration, youtube}) {
     captions.innerHTML = cue ? studyCaption(cue.es) : "";
     replay.disabled = !cue || !!video?.error;
   }
-  function inspect(button) {
+  function inspect(button, fromHover = false) {
     const entry = cue?.words[button?.dataset.studyWord];
     if (!entry) return;
     if (video) video.pause();
     else youtubePlayer?.pauseVideo();
-    if (selected === button) return;
+    if (selected === button) {
+      if (!fromHover) hoverSelection = false;
+      return;
+    }
     clearPopup();
     selected = button;
+    hoverSelection = fromHover;
     selected.setAttribute("aria-pressed", "true");
     selected.setAttribute("aria-describedby", "study-video-definition");
     popup.hidden = false;
@@ -284,9 +289,13 @@ function mountStudyVideo(root, {cues, src, file, duration, youtube}) {
     const button = event.target.closest("[data-study-word]");
     if (button === hovered) return;
     hovered = button;
-    inspect(button);
+    if (button) inspect(button, true);
+    else if (hoverSelection) clearPopup();
   });
-  captions.addEventListener("pointerleave", () => { hovered = null; });
+  captions.addEventListener("pointerleave", () => {
+    hovered = null;
+    if (hoverSelection) clearPopup();
+  });
   captions.addEventListener("focusin", event => inspect(event.target.closest("[data-study-word]")));
   captions.addEventListener("click", event => inspect(event.target.closest("[data-study-word]")));
   resume.addEventListener("click", () => { resumeFocus = true; play(); });
