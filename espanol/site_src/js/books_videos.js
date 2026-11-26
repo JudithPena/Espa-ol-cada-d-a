@@ -1,13 +1,13 @@
 function videosView() {
   return `<button class="btn ghost sm back" data-tab="home">← Главная</button><h2>🎬 Разбор видео</h2>
     <div class="menu">
-      <button class="mcard" data-tab="online-video"><span class="mi" aria-hidden="true">🎬</span><span><b>Extra Español · 01. La llegada de Sam</b><small>Смотреть онлайн</small></span><span aria-hidden="true">›</span></button>
-      <button class="mcard" data-tab="local-video"><span class="mi" aria-hidden="true">▶</span><span><b>Открыть своё видео</b><small>Видеофайл и файл с разбором</small></span><span aria-hidden="true">›</span></button>
       ${COURSE.videos.map(v => {
-      const title = v.interactive ? v.title : `№${v.n}. ${v.title}`;
-      const detail = v.interactive ? `${v.level} · Интерактивные субтитры` : `${v.segments.length} ${plural(v.segments.length, "фраза", "фразы", "фраз")}`;
-      return `<button class="mcard" data-video="${esc(v.id)}"><span class="mi">🎬</span><span><b>${esc(title)}</b><small>${esc(detail)}</small></span><span aria-hidden="true">›</span></button>`;
-    }).join("")}</div>`;
+        const title = v.interactive ? v.title : `№${v.n}. ${v.title}`;
+        const detail = v.interactive ? `${v.level} · Интерактивные субтитры` : `${v.segments.length} ${plural(v.segments.length, "фраза", "фразы", "фраз")}`;
+        return `<button class="mcard" data-video="${esc(v.id)}"><span class="mi">🎬</span><span><b>${esc(title)}</b><small>${esc(detail)}</small></span><span aria-hidden="true">›</span></button>`;
+      }).join("")}
+      <button class="mcard" data-tab="local-video"><span class="mi" aria-hidden="true">▶</span><span><b>Открыть своё видео</b><small>Видеофайл и файл с разбором</small></span><span aria-hidden="true">›</span></button>
+    </div>`;
 }
 
 function videoView() {
@@ -25,35 +25,7 @@ function videoView() {
 }
 
 let localStudyVideo;
-const extraOnlineEpisode = {title: "Extra Español · 01. La llegada de Sam", youtube: "2T6_FNm5Kn8", duration: 1461};
-const extraLessonKey = "espanol_extra_01_lesson";
-let extraOnlineLesson;
 const studyWordPattern = /\p{L}[\p{L}\p{M}]*/gu;
-
-function onlineStudyVideoView() {
-  if (extraOnlineLesson === undefined) {
-    try {
-      const stored = localStorage.getItem(extraLessonKey);
-      extraOnlineLesson = stored ? parseStudyLesson(JSON.parse(stored)) : null;
-    } catch (_) { extraOnlineLesson = null; }
-  }
-  const lesson = extraOnlineLesson;
-  return studyVideoView({title: extraOnlineEpisode.title, player: onlineStudyPlayer()}) +
-    `<details class="vseg study-video-import" ${lesson ? "" : "open"}>
-    <summary>${lesson ? "Заменить файл разбора" : "Подключить интерактивные субтитры"}</summary>
-    <form class="study-video-form" data-local-study-video="online">
-      <p class="muted">Выбери файл разбора Extra Español 01. Браузер запомнит его для следующих просмотров.</p>
-      <label>Файл разбора (.json)<input name="lesson" type="file" accept=".json,application/json" required></label>
-      <p role="alert" data-local-video-error hidden></p>
-      <button class="btn" type="submit">Подключить разбор</button>
-    </form>
-  </details>`;
-}
-
-function onlineStudyPlayer() {
-  return {youtube: extraOnlineEpisode.youtube, duration: extraOnlineEpisode.duration,
-    cues: extraOnlineLesson?.cues || [], automatic: extraOnlineLesson?.automatic};
-}
 
 function localStudyVideoView() {
   if (localStudyVideo) return studyVideoView(localStudyVideo);
@@ -93,15 +65,7 @@ async function openLocalStudyVideo(form) {
   try {
     const data = parseStudyLesson(JSON.parse(await lesson.files[0].text()));
     if (!form.isConnected) return;
-    if (form.dataset.localStudyVideo === "online") {
-      if (data.title !== extraOnlineEpisode.title || !Number.isFinite(data.duration) ||
-          Math.abs(data.duration - extraOnlineEpisode.duration) > 2) throw new Error("Different episode");
-      extraOnlineLesson = data;
-      try { localStorage.setItem(extraLessonKey, JSON.stringify(data)); }
-      catch (_) { toast("Разбор открыт на этот сеанс. Браузер не сохранил файл."); }
-    } else {
-      localStudyVideo = {title: data.title, player: {...data, file: video.files[0]}};
-    }
+    localStudyVideo = {title: data.title, player: {...data, file: video.files[0]}};
     render();
   } catch (_) {
     error.textContent = "Не удалось прочитать разбор. Выбери файл .json, подготовленный для этой серии.";
@@ -112,7 +76,7 @@ async function openLocalStudyVideo(form) {
 }
 
 function studyVideoView(lesson) {
-  const {poster, file, automatic, youtube, cues} = lesson.player;
+  const {poster, file, automatic, youtube} = lesson.player;
   return `<button class="btn ghost sm back" data-tab="videos">← Все видео</button>
     ${file ? '<button class="btn ghost sm back" data-reset-local-video>Выбрать другие файлы</button>' : ""}
     <h2 lang="es">${esc(lesson.title)}</h2>
@@ -126,7 +90,7 @@ function studyVideoView(lesson) {
       </div>
       <p class="study-video-status" role="status">Загружаем видео…</p>
       ${youtube ? `<a class="study-video-source" href="https://www.youtube.com/watch?v=${esc(youtube)}" target="_blank" rel="noopener">Открыть на YouTube</a>` : ""}
-      <div class="study-video-card" ${cues.length ? "" : "hidden"}>
+      <div class="study-video-card">
         <div class="study-video-actions">
           <button type="button" class="btn ghost sm" data-replay-cue>Повторить реплику</button>
           <button type="button" class="btn sm" data-resume-video hidden>Продолжить</button>
@@ -275,7 +239,7 @@ function mountStudyVideo(root, {cues, src, file, duration, automatic, youtube}) 
             let mismatched = false;
             const sync = () => {
               const length = target.getDuration();
-              if (cues.length && length && Math.abs(length - duration) > 2) {
+              if (length && Math.abs(length - duration) > 2) {
                 if (!mismatched) {
                   mismatched = true;
                   syncCaptions(NaN);

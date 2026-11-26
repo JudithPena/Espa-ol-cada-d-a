@@ -39,7 +39,8 @@ function dataValidate(ref, value) {
   } else if (ref.kind === "grammar") valid &&= COURSE.grammar.some(u => u.id === value.id && u._data?.url === ref.url) && array(value.sections) && array(value.exercises) && value.exercises.every(g => array(g.questions));
   else if (ref.kind === "text") valid &&= array(value.blocks) && value.blocks.length > 0;
   else if (ref.kind === "video") valid &&= array(value.segments) && (!value.interactive ||
-    (typeof value.player?.src === "string" && array(value.player.cues)));
+    (array(value.player?.cues) && (typeof value.player.src === "string" ||
+      (typeof value.player.youtube === "string" && Number.isFinite(value.player.duration)))));
   else valid = false;
   if (!valid) throw new Error("Неверный формат материала");
   return value;
@@ -184,10 +185,13 @@ function navSaved() {
     return st && typeof st === "object" ? st : null;
   } catch (_) { return null; }
 }
+function navMigrate(state) {
+  return state?.tab === "online-video" ? {...state, tab: "video", video: "lesson-extra-01"} : state;
+}
 function navRestore() {
-  const st = navSaved();
+  const st = navMigrate(navSaved());
   if (!st || BOOK_TABS.includes(st.tab)) return;
-  const validTabs = ["home", "course", "grammar", "videos", "video", "local-video", "online-video", "review", "words", "stats"];
+  const validTabs = ["home", "course", "grammar", "videos", "video", "local-video", "review", "words", "stats"];
   view.tab = validTabs.includes(st.tab) ? st.tab : "home";
   view.level = st.level || null;
   view.grammar = st.grammar && COURSE.grammar?.some(u => u.id === st.grammar) ? st.grammar : null;
@@ -214,7 +218,7 @@ function navSync() {
 function navStay(fn) { fn(); try { history.pushState(navCur, ""); } catch (e) {} }
 window.addEventListener("popstate", e => {
   if (navSkipPop) { navSkipPop = false; return; }
-  const st = e.state || { tab: "home" };
+  const st = navMigrate(e.state) || { tab: "home" };
   closeSheet();
   document.querySelector("#g-art-modal[open]")?.close();
   if (S && S.kind !== "result" && prevIndex() >= 0) return navStay(prev);
@@ -254,14 +258,13 @@ function renderView() {
     if (S.state?.result) wrapWords($(".pfoot .fb"));
     return;
   }
-  const body = { home: homeView, course: courseView, grammar: grammarView, videos: videosView, video: videoView, "local-video": localStudyVideoView, "online-video": onlineStudyVideoView, books: booksView, "book-level": bookLevelView, "book-chapters": bookChaptersView, book: bookView, review: reviewView, words: wordsView, stats: statsView }[view.tab]();
+  const body = { home: homeView, course: courseView, grammar: grammarView, videos: videosView, video: videoView, "local-video": localStudyVideoView, books: booksView, "book-level": bookLevelView, "book-chapters": bookChaptersView, book: bookView, review: reviewView, words: wordsView, stats: statsView }[view.tab]();
   app.innerHTML = `${topBar()}<main><div class="wrap">${body}</div></main>${tabsBar()}`;
   if (view.tab === "video" || view.tab === "local-video") {
     const player = app.querySelector("[data-study-video]");
     const lesson = view.tab === "local-video" ? localStudyVideo : COURSE.videos.find(v => v.id === view.video);
     if (player) unmountStudyVideo = mountStudyVideo(player, lesson.player);
   }
-  if (view.tab === "online-video") unmountStudyVideo = mountStudyVideo(app.querySelector("[data-study-video]"), onlineStudyPlayer());
   mountLogin();
 }
 let bookScrollFrame = 0;

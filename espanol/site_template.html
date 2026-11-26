@@ -122,7 +122,6 @@ h2 + .btn.wide, h2 + .muted { margin-top: 10px; display: flex; }
   position: static; max-width: none; width: auto; margin: 0; border-radius: 0;
 }
 .study-video-source { display: inline-block; margin: 10px 16px; }
-.study-video-import .study-video-form { display: grid; margin-top: 8px; }
 @media (pointer: coarse) { .study-video-word { min-height: 40px; } }
 
 .book-block { line-height: 1.65; }
@@ -3131,7 +3130,7 @@ function topBar() {
 function tabsBar() {
   const due = dueWords().length;
   const t = (id, ico, label, badge = "") => `<button class="tab" data-tab="${id}" ${view.tab === id ? 'aria-current="page"' : ""}><span class="ico">${ico}</span>${label}${badge}</button>`;
-  const homeTab = `<button class="tab" data-tab="home" ${["home", "grammar", "videos", "video", "local-video", "online-video", "books", "book-level", "book-chapters", "book"].includes(view.tab) ? 'aria-current="page"' : ""}><span class="ico">🏠</span>Главная</button>`;
+  const homeTab = `<button class="tab" data-tab="home" ${["home", "grammar", "videos", "video", "local-video", "books", "book-level", "book-chapters", "book"].includes(view.tab) ? 'aria-current="page"' : ""}><span class="ico">🏠</span>Главная</button>`;
   return `<nav class="tabs" aria-label="Разделы"><div class="wrap">
     ${homeTab}${t("course", "🗺️", "Курс")}${t("review", "🔁", "Повторить", due ? `<span class="badge">${due > 99 ? "99+" : due}</span>` : "")}
     ${t("words", "📚", "Слова")}${t("stats", "📈", "Прогресс")}
@@ -3411,13 +3410,13 @@ function gradeGrammar(unit, group, values) {
 function videosView() {
   return `<button class="btn ghost sm back" data-tab="home">← Главная</button><h2>🎬 Разбор видео</h2>
     <div class="menu">
-      <button class="mcard" data-tab="online-video"><span class="mi" aria-hidden="true">🎬</span><span><b>Extra Español · 01. La llegada de Sam</b><small>Смотреть онлайн</small></span><span aria-hidden="true">›</span></button>
-      <button class="mcard" data-tab="local-video"><span class="mi" aria-hidden="true">▶</span><span><b>Открыть своё видео</b><small>Видеофайл и файл с разбором</small></span><span aria-hidden="true">›</span></button>
       ${COURSE.videos.map(v => {
-      const title = v.interactive ? v.title : `№${v.n}. ${v.title}`;
-      const detail = v.interactive ? `${v.level} · Интерактивные субтитры` : `${v.segments.length} ${plural(v.segments.length, "фраза", "фразы", "фраз")}`;
-      return `<button class="mcard" data-video="${esc(v.id)}"><span class="mi">🎬</span><span><b>${esc(title)}</b><small>${esc(detail)}</small></span><span aria-hidden="true">›</span></button>`;
-    }).join("")}</div>`;
+        const title = v.interactive ? v.title : `№${v.n}. ${v.title}`;
+        const detail = v.interactive ? `${v.level} · Интерактивные субтитры` : `${v.segments.length} ${plural(v.segments.length, "фраза", "фразы", "фраз")}`;
+        return `<button class="mcard" data-video="${esc(v.id)}"><span class="mi">🎬</span><span><b>${esc(title)}</b><small>${esc(detail)}</small></span><span aria-hidden="true">›</span></button>`;
+      }).join("")}
+      <button class="mcard" data-tab="local-video"><span class="mi" aria-hidden="true">▶</span><span><b>Открыть своё видео</b><small>Видеофайл и файл с разбором</small></span><span aria-hidden="true">›</span></button>
+    </div>`;
 }
 
 function videoView() {
@@ -3435,35 +3434,7 @@ function videoView() {
 }
 
 let localStudyVideo;
-const extraOnlineEpisode = {title: "Extra Español · 01. La llegada de Sam", youtube: "2T6_FNm5Kn8", duration: 1461};
-const extraLessonKey = "espanol_extra_01_lesson";
-let extraOnlineLesson;
 const studyWordPattern = /\p{L}[\p{L}\p{M}]*/gu;
-
-function onlineStudyVideoView() {
-  if (extraOnlineLesson === undefined) {
-    try {
-      const stored = localStorage.getItem(extraLessonKey);
-      extraOnlineLesson = stored ? parseStudyLesson(JSON.parse(stored)) : null;
-    } catch (_) { extraOnlineLesson = null; }
-  }
-  const lesson = extraOnlineLesson;
-  return studyVideoView({title: extraOnlineEpisode.title, player: onlineStudyPlayer()}) +
-    `<details class="vseg study-video-import" ${lesson ? "" : "open"}>
-    <summary>${lesson ? "Заменить файл разбора" : "Подключить интерактивные субтитры"}</summary>
-    <form class="study-video-form" data-local-study-video="online">
-      <p class="muted">Выбери файл разбора Extra Español 01. Браузер запомнит его для следующих просмотров.</p>
-      <label>Файл разбора (.json)<input name="lesson" type="file" accept=".json,application/json" required></label>
-      <p role="alert" data-local-video-error hidden></p>
-      <button class="btn" type="submit">Подключить разбор</button>
-    </form>
-  </details>`;
-}
-
-function onlineStudyPlayer() {
-  return {youtube: extraOnlineEpisode.youtube, duration: extraOnlineEpisode.duration,
-    cues: extraOnlineLesson?.cues || [], automatic: extraOnlineLesson?.automatic};
-}
 
 function localStudyVideoView() {
   if (localStudyVideo) return studyVideoView(localStudyVideo);
@@ -3503,15 +3474,7 @@ async function openLocalStudyVideo(form) {
   try {
     const data = parseStudyLesson(JSON.parse(await lesson.files[0].text()));
     if (!form.isConnected) return;
-    if (form.dataset.localStudyVideo === "online") {
-      if (data.title !== extraOnlineEpisode.title || !Number.isFinite(data.duration) ||
-          Math.abs(data.duration - extraOnlineEpisode.duration) > 2) throw new Error("Different episode");
-      extraOnlineLesson = data;
-      try { localStorage.setItem(extraLessonKey, JSON.stringify(data)); }
-      catch (_) { toast("Разбор открыт на этот сеанс. Браузер не сохранил файл."); }
-    } else {
-      localStudyVideo = {title: data.title, player: {...data, file: video.files[0]}};
-    }
+    localStudyVideo = {title: data.title, player: {...data, file: video.files[0]}};
     render();
   } catch (_) {
     error.textContent = "Не удалось прочитать разбор. Выбери файл .json, подготовленный для этой серии.";
@@ -3522,7 +3485,7 @@ async function openLocalStudyVideo(form) {
 }
 
 function studyVideoView(lesson) {
-  const {poster, file, automatic, youtube, cues} = lesson.player;
+  const {poster, file, automatic, youtube} = lesson.player;
   return `<button class="btn ghost sm back" data-tab="videos">← Все видео</button>
     ${file ? '<button class="btn ghost sm back" data-reset-local-video>Выбрать другие файлы</button>' : ""}
     <h2 lang="es">${esc(lesson.title)}</h2>
@@ -3536,7 +3499,7 @@ function studyVideoView(lesson) {
       </div>
       <p class="study-video-status" role="status">Загружаем видео…</p>
       ${youtube ? `<a class="study-video-source" href="https://www.youtube.com/watch?v=${esc(youtube)}" target="_blank" rel="noopener">Открыть на YouTube</a>` : ""}
-      <div class="study-video-card" ${cues.length ? "" : "hidden"}>
+      <div class="study-video-card">
         <div class="study-video-actions">
           <button type="button" class="btn ghost sm" data-replay-cue>Повторить реплику</button>
           <button type="button" class="btn sm" data-resume-video hidden>Продолжить</button>
@@ -3685,7 +3648,7 @@ function mountStudyVideo(root, {cues, src, file, duration, automatic, youtube}) 
             let mismatched = false;
             const sync = () => {
               const length = target.getDuration();
-              if (cues.length && length && Math.abs(length - duration) > 2) {
+              if (length && Math.abs(length - duration) > 2) {
                 if (!mismatched) {
                   mismatched = true;
                   syncCaptions(NaN);
@@ -4828,7 +4791,8 @@ function dataValidate(ref, value) {
   } else if (ref.kind === "grammar") valid &&= COURSE.grammar.some(u => u.id === value.id && u._data?.url === ref.url) && array(value.sections) && array(value.exercises) && value.exercises.every(g => array(g.questions));
   else if (ref.kind === "text") valid &&= array(value.blocks) && value.blocks.length > 0;
   else if (ref.kind === "video") valid &&= array(value.segments) && (!value.interactive ||
-    (typeof value.player?.src === "string" && array(value.player.cues)));
+    (array(value.player?.cues) && (typeof value.player.src === "string" ||
+      (typeof value.player.youtube === "string" && Number.isFinite(value.player.duration)))));
   else valid = false;
   if (!valid) throw new Error("Неверный формат материала");
   return value;
@@ -4973,10 +4937,13 @@ function navSaved() {
     return st && typeof st === "object" ? st : null;
   } catch (_) { return null; }
 }
+function navMigrate(state) {
+  return state?.tab === "online-video" ? {...state, tab: "video", video: "lesson-extra-01"} : state;
+}
 function navRestore() {
-  const st = navSaved();
+  const st = navMigrate(navSaved());
   if (!st || BOOK_TABS.includes(st.tab)) return;
-  const validTabs = ["home", "course", "grammar", "videos", "video", "local-video", "online-video", "review", "words", "stats"];
+  const validTabs = ["home", "course", "grammar", "videos", "video", "local-video", "review", "words", "stats"];
   view.tab = validTabs.includes(st.tab) ? st.tab : "home";
   view.level = st.level || null;
   view.grammar = st.grammar && COURSE.grammar?.some(u => u.id === st.grammar) ? st.grammar : null;
@@ -5003,7 +4970,7 @@ function navSync() {
 function navStay(fn) { fn(); try { history.pushState(navCur, ""); } catch (e) {} }
 window.addEventListener("popstate", e => {
   if (navSkipPop) { navSkipPop = false; return; }
-  const st = e.state || { tab: "home" };
+  const st = navMigrate(e.state) || { tab: "home" };
   closeSheet();
   document.querySelector("#g-art-modal[open]")?.close();
   if (S && S.kind !== "result" && prevIndex() >= 0) return navStay(prev);
@@ -5043,14 +5010,13 @@ function renderView() {
     if (S.state?.result) wrapWords($(".pfoot .fb"));
     return;
   }
-  const body = { home: homeView, course: courseView, grammar: grammarView, videos: videosView, video: videoView, "local-video": localStudyVideoView, "online-video": onlineStudyVideoView, books: booksView, "book-level": bookLevelView, "book-chapters": bookChaptersView, book: bookView, review: reviewView, words: wordsView, stats: statsView }[view.tab]();
+  const body = { home: homeView, course: courseView, grammar: grammarView, videos: videosView, video: videoView, "local-video": localStudyVideoView, books: booksView, "book-level": bookLevelView, "book-chapters": bookChaptersView, book: bookView, review: reviewView, words: wordsView, stats: statsView }[view.tab]();
   app.innerHTML = `${topBar()}<main><div class="wrap">${body}</div></main>${tabsBar()}`;
   if (view.tab === "video" || view.tab === "local-video") {
     const player = app.querySelector("[data-study-video]");
     const lesson = view.tab === "local-video" ? localStudyVideo : COURSE.videos.find(v => v.id === view.video);
     if (player) unmountStudyVideo = mountStudyVideo(player, lesson.player);
   }
-  if (view.tab === "online-video") unmountStudyVideo = mountStudyVideo(app.querySelector("[data-study-video]"), onlineStudyPlayer());
   mountLogin();
 }
 let bookScrollFrame = 0;
