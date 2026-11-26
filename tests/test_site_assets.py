@@ -140,7 +140,13 @@ def test_extra_episode_includes_its_study_captions_in_public_site_data(deployed)
     assert all(cue['spans'] for cue in cues)
     first = {surface: (lemma, gloss) for surface, lemma, gloss, _ in cues[0]['spans']}
     assert first['de Lola y Ana'][1] == 'Лолы и Аны'
-    assert first['que comparten'][0] == 'compartir'
+    assert first['comparten'] == ('compartir', 'делят')
+    receiving = next(cue for cue in cues if 'Lola recibe una carta' in cue['es'])
+    assert receiving['ru'].endswith('пока Лола не получила письмо из Америки.')
+    assert [span[:3] for span in receiving['spans'] if 'recibe' in span[0] or span[0] == 'una carta'] == [
+        ['recibe', 'recibir', 'получает'],
+        ['una carta', 'la carta', 'письмо'],
+    ]
     spans = [span for cue in cues for span in cue['spans']]
     assert ['España', 'España', 'Испания', 'nombre propio'] in spans
     assert any(span[:3] == ['Está claro', 'estar claro', 'Ясно'] for span in spans)
