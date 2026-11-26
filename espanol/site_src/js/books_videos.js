@@ -85,10 +85,12 @@ function studyVideoView(lesson) {
       <div class="study-video-toolbar">
         <button type="button" class="btn ghost sm" data-study-fullscreen>Во весь экран с субтитрами</button>
       </div>
-      <div class="study-video-screen">
-        ${youtube ? '<div data-study-youtube></div>' : `
-        <video controls controlslist="nofullscreen" playsinline disablepictureinpicture preload="metadata"
-          aria-label="Учебная сцена"${poster ? ` poster="${esc(poster)}"` : ""}></video>`}
+      <div class="study-video-stage">
+        <div class="study-video-screen">
+          ${youtube ? '<div data-study-youtube></div>' : `
+          <video controls controlslist="nofullscreen" playsinline disablepictureinpicture preload="metadata"
+            aria-label="Учебная сцена"${poster ? ` poster="${esc(poster)}"` : ""}></video>`}
+        </div>
         <div class="study-video-captions" lang="es" aria-label="Испанские субтитры"></div>
       </div>
       <div class="study-video-details">
