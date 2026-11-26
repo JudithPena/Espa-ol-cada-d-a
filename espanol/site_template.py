@@ -64,19 +64,16 @@ def ensure_site_template(
     template_path: Path = TEMPLATE_PATH,
     force: bool = False,
 ) -> Path:
-    """Автоматически обновляет `site_template.html`, если любой модуль в `site_src/` новее."""
+    """Синхронизирует `site_template.html` с исходными модулями по содержимому."""
     if not src_dir.is_dir():
         return template_path
     modules = site_module_paths(src_dir)
     if not all(p.is_file() for p in modules):
         return template_path
-    needs_sync = force or not template_path.is_file()
-    if not needs_sync:
-        latest_src = max(p.stat().st_mtime_ns for p in modules)
-        needs_sync = latest_src > template_path.stat().st_mtime_ns
-    if needs_sync:
-        assembled = assemble_site_template(src_dir)
-        current = template_path.read_text(encoding="utf-8") if template_path.is_file() else None
-        if current != assembled:
-            template_path.write_text(assembled, encoding="utf-8")
+    # Git checkouts assign fresh mtimes to both sources and generated files.
+    # Compare the assembled content so an older checked-in template cannot win.
+    assembled = assemble_site_template(src_dir)
+    current = template_path.read_text(encoding="utf-8") if template_path.is_file() else None
+    if current != assembled:
+        template_path.write_text(assembled, encoding="utf-8")
     return template_path
