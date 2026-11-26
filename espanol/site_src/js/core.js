@@ -11,7 +11,8 @@ const plural = (n, one, few, many) => { const m10 = n % 10, m100 = n % 100; retu
 const words = n => `${n} ${plural(n, "слово", "слова", "слов")}`;
 
 /* ================================================================ прогресс (в браузере ученика) */
-const KEY = "espanol-cada-dia.v1";
+const siteAccount = typeof document !== "undefined" ? document.documentElement?.dataset?.siteAccount : "";
+const KEY = siteAccount ? `espanol-cada-dia.v1.${siteAccount}` : "espanol-cada-dia.v1";
 // done — пройденные уроки (любой версии: открывают следующий урок, звёзды, опыт); ver — пройденная версия содержания
 // урока (запись без неё — версия 1); skills — повторение конструкций; ctl — попытки итогов A0 и A1.
 // resetAt — время последнего сброса (мс): запись, сброшенная позже, при синхронизации побеждает целиком.
@@ -65,7 +66,7 @@ const TOKEN_KEY = "espanol-cada-dia.token", NAME_KEY = "espanol-cada-dia.name";
 const API = COURSE.api || "", MAIN_HOST = "espanolcadadia.pages.dev", SYNC_EVERY = 5 * 60e3;
 const store = { get: k => { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } },
   set: (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} } };
-let token = store.get(TOKEN_KEY);
+let token = siteAccount || store.get(TOKEN_KEY);
 // Owner access is granted only by the server for a verified Telegram session, not by browser progress.
 let ownerAccess = false;
 const sync = { dirty: false, timer: 0, last: 0, sent: "", busy: false, done: !token, promise: null };
@@ -111,6 +112,20 @@ function mergeProgress(a, b) {
 }
 
 function logout(msg) { token = ""; ownerAccess = false; store.set(TOKEN_KEY, ""); store.set(NAME_KEY, ""); if (msg) toast(msg); }
+async function signOut() {
+  if (!siteAccount) { logout("Вы вышли, прогресс остался в этом браузере"); render(); return; }
+  try {
+    await push(true);
+    const response = await fetch("/auth/logout", {method: "POST"});
+    if (!response.ok) throw new Error("logout");
+    logout();
+    location.replace("/");
+  } catch (_) { toast("Не удалось выйти. Попробуйте ещё раз."); }
+}
+function expiredLogin() {
+  if (siteAccount) location.reload();
+  else logout("Войдите снова: срок входа закончился");
+}
 // Сброс: новая пустая запись с отметкой времени и сразу на сервер — не через 5 минут, иначе синхронизация вернёт старое.
 function resetProgress() {
   const keep = { goal: P.goal, sound: P.sound, autoDlg: P.autoDlg, dlgRate: P.dlgRate };
@@ -124,8 +139,10 @@ function markDirty() {
   if (!sync.timer) sync.timer = setTimeout(() => { sync.timer = 0; push(); }, SYNC_EVERY);
 }
 async function api(path, init = {}) {
-  const r = await fetch(API + path, { ...init, headers: { "Content-Type": "application/json", Authorization: "Bearer " + token } });
-  if (r.status === 401) { logout("Войдите снова: срок входа закончился"); throw new Error("unauthorized"); }
+  const headers = { "Content-Type": "application/json" };
+  if (!siteAccount) headers.Authorization = "Bearer " + token;
+  const r = await fetch(siteAccount ? "/auth/progress" : API + path, { ...init, headers });
+  if (r.status === 401) { expiredLogin(); throw new Error("unauthorized"); }
   if (!r.ok) throw new Error("http " + r.status);
   return r.json();
 }
@@ -156,8 +173,10 @@ async function push(force = false, keepalive = false) {
   if (body === sync.sent) { sync.dirty = false; return; }
   if (keepalive && body.length > 60000) keepalive = false;
   try {
-    const r = await fetch(API + "/site/progress", { method: "PUT", keepalive, body, headers: { "Content-Type": "application/json", Authorization: "Bearer " + token } });
-    if (r.status === 401) return logout("Войдите снова: срок входа закончился");
+    const headers = { "Content-Type": "application/json" };
+    if (!siteAccount) headers.Authorization = "Bearer " + token;
+    const r = await fetch(siteAccount ? "/auth/progress" : API + "/site/progress", { method: "PUT", keepalive, body, headers });
+    if (r.status === 401) return expiredLogin();
     // На сервере запись сброшена позже, чем эта (сброс на другом устройстве): берём её, а свою не отправляем.
     if (r.status === 409) {
       const { progress } = await r.json();

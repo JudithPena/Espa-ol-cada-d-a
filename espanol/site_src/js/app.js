@@ -48,7 +48,7 @@ function dataValidate(ref, value) {
 async function dataFetch(ref) {
   let cache;
   try {
-    cache = await globalThis.caches?.open(DATA_CACHE);
+    cache = siteAccount ? null : await globalThis.caches?.open(DATA_CACHE);
     const stored = await cache?.match(ref.url);
     if (stored) {
       try { return dataValidate(ref, await stored.json()); }
@@ -563,7 +563,7 @@ document.addEventListener("click", e => {
   if ("quit" in d) { clearTimeout(autoTimer); stopSpeech(); S = null; render(); return; }
   if (d.goal) { P.goal = +d.goal; save(); render(); return; }
   if ("sync" in d) { push(true).then(() => toast("Сохранено")); return; }
-  if ("logout" in d) { logout("Вы вышли, прогресс остался в этом браузере"); render(); return; }
+  if ("logout" in d) return signOut();
   if ("autoDlg" in d) { P.autoDlg = P.autoDlg === false; save(); render(); return; }
   if ("sound" in d) { P.sound = P.sound === false; save(); render(); if (P.sound) sfx(true); return; }
   if ("reportsClear" in d) { P.reports = []; save(); render(); return; }
