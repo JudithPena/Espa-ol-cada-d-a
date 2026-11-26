@@ -139,19 +139,36 @@ def test_extra_episode_includes_its_study_captions_in_public_site_data(deployed)
     assert len(cues) >= 350
     assert all(cue['spans'] for cue in cues)
     first = {surface: (lemma, gloss) for surface, lemma, gloss, _ in cues[0]['spans']}
-    assert first['de Lola y Ana'][1] == 'Лолы и Аны'
+    assert first['Lola'] == ('Lola', 'Лолы')
+    assert first['Ana'] == ('Ana', 'Аны')
     assert first['comparten'] == ('compartir', 'делят')
     receiving = next(cue for cue in cues if 'Lola recibe una carta' in cue['es'])
     assert receiving['ru'].endswith('пока Лола не получила письмо из Америки.')
-    assert [span[:3] for span in receiving['spans'] if 'recibe' in span[0] or span[0] == 'una carta'] == [
+    assert [span[:3] for span in receiving['spans'] if span[0] in {'recibe', 'una', 'carta'}] == [
         ['recibe', 'recibir', 'получает'],
-        ['una carta', 'la carta', 'письмо'],
+        ['una', 'una', 'неопределённый артикль'],
+        ['carta', 'la carta', 'письмо'],
+    ]
+    sleeping = next(cue for cue in cues if 'dormir contigo' in cue['es'])
+    assert [span[:3] for span in sleeping['spans'][-2:]] == [
+        ['dormir', 'dormir', 'спать'],
+        ['contigo', 'contigo', 'с тобой'],
     ]
     spans = [span for cue in cues for span in cue['spans']]
     assert ['España', 'España', 'Испания', 'nombre propio'] in spans
     assert any(span[:3] == ['Está claro', 'estar claro', 'Ясно'] for span in spans)
-    assert any(span[0] == 'mi bebecito' and span[2] == 'малышка моя' for span in spans)
-    assert any(span[0] == 'her flatmate' and span[2] == 'её соседка по квартире' for span in spans)
+    assert any(span[0] == 'bebecito' and span[2] == 'малышка' for span in spans)
+    assert any(span[0] == 'flatmate' and span[2] == 'соседка по квартире' for span in spans)
+    assert {span[0].casefold() for span in spans if len(span[0].split()) > 1} == {
+        'a que sí', 'a ver', 'ahora mismo', 'algo de comer', 'all right', 'así están las cosas',
+        'así que', 'at least', 'ay, dios mío', 'cuarto de baño', 'cómo estás', 'de verdad',
+        'de vuelta', 'el caso es que', 'está claro', 'estás de suerte', 'fuera de moda',
+        'going to', 'hasta que', 'igual que', 'lo que', 'lo siento', 'madre mía', 'me gustaría',
+        'ni hablar', 'no me importa', 'no te lo pierdas', 'no tengo ni idea', 'por favor',
+        'por qué', 'por supuesto', 'quiere decir', 'quieres decir', 'qué os contáis', 'qué tal',
+        'room service', 'se acabó', 'sobre todo', 'tenemos que', 'tienes hambre', 'un poco',
+        'un poco de', 'va de compras', 'van de compras', 'ya está bien',
+    }
     assert not any('flut' in cue['es'].lower() or 'bebé fito' in cue['es'].lower() for cue in cues)
     assert player['cues'][-1]['end'] <= player['duration']
 
