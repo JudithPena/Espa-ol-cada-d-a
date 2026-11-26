@@ -134,10 +134,11 @@ function studyVideoView(lesson, back) {
             <div class="study-video-captions" lang="es" aria-label="Испанские субтитры"></div>
             ${youtube ? fullscreen : ""}
           </div>
-          <div class="study-video-popup" role="group" aria-label="Перевод слова" hidden>
+          <div class="study-video-popup" role="group" aria-label="Перевод и грамматика" hidden>
             <div id="study-video-definition" class="study-video-definition" aria-live="polite">
               <strong data-study-translation></strong>
               <span lang="es" data-study-lemma></span>
+              <span data-study-grammar></span>
             </div>
           </div>
         </div>
@@ -149,13 +150,17 @@ function studyVideoView(lesson, back) {
     </section>`;
 }
 
-function studyCaption(es) {
+function studyCaption(cue) {
+  const {es, spans} = cue;
   let html = "", at = 0;
-  for (const match of es.matchAll(studyWordPattern)) {
-    const word = match[0];
-    html += esc(es.slice(at, match.index));
-    html += `<button type="button" class="study-video-word" aria-pressed="false" data-study-word="${esc(word.toLowerCase())}">${esc(word)}</button>`;
-    at = match.index + word.length;
+  const entries = spans
+    ? spans.map(([surface], index) => [surface, index])
+    : Array.from(es.matchAll(studyWordPattern), ([word]) => [word, word.toLowerCase()]);
+  for (const [surface, key] of entries) {
+    const start = es.indexOf(surface, at);
+    html += esc(es.slice(at, start));
+    html += `<button type="button" class="study-video-word" aria-pressed="false" data-study-word="${esc(key)}">${esc(surface)}</button>`;
+    at = start + surface.length;
   }
   return html + esc(es.slice(at));
 }
@@ -330,6 +335,7 @@ function mountStudyVideo(root, {cues, src, duration, youtube}) {
   const popup = root.querySelector(".study-video-popup");
   const translation = popup.querySelector("[data-study-translation]");
   const lemma = popup.querySelector("[data-study-lemma]");
+  const grammar = popup.querySelector("[data-study-grammar]");
   const status = root.querySelector(".study-video-status");
   const replay = root.querySelector("[data-replay-cue]");
   let cue = null, selected, hovered, hoverSelection = false;
@@ -372,11 +378,13 @@ function mountStudyVideo(root, {cues, src, duration, youtube}) {
     if (next === cue) return;
     cue = next;
     clearPopup();
-    captions.innerHTML = cue ? studyCaption(cue.es) : "";
+    captions.innerHTML = cue ? studyCaption(cue) : "";
     replay.disabled = !cue || !!video?.error;
   }
   function inspect(button, fromHover = false) {
-    const entry = cue?.words[button?.dataset.studyWord];
+    if (!cue || !button) return;
+    const key = button.dataset.studyWord;
+    const entry = cue.spans ? cue.spans[key]?.slice(1) : cue.words[key];
     if (!entry) return;
     const resume = fromHover && (resumeAfterHover || (video ? !video.paused && !video.ended :
       youtubePlayer && youtubePlayer.getPlayerState() === window.YT.PlayerState.PLAYING));
@@ -398,6 +406,7 @@ function mountStudyVideo(root, {cues, src, duration, youtube}) {
     popup.hidden = false;
     lemma.textContent = entry[0];
     translation.textContent = entry[1];
+    grammar.textContent = entry[2];
     positionPopup();
   }
   function play() {

@@ -56,6 +56,7 @@
 .study-video-word {
   min-height: 34px; padding: 2px 2px; border: 0; border-radius: 5px; background: transparent;
   color: inherit; font: inherit; cursor: pointer; pointer-events: auto; touch-action: manipulation;
+  max-inline-size: 100%; overflow-wrap: anywhere;
 }
 .study-video-word[aria-pressed="true"] { color: #1c2639; background: #ffdc93; }
 .study-video-word:focus-visible { outline: 2px solid #ffdc93; outline-offset: 1px; }
@@ -75,6 +76,7 @@
 .study-video-definition { display: grid; gap: 2px; min-width: 0; line-height: 1.2; overflow-wrap: anywhere; }
 .study-video-definition strong { font-size: 1rem; }
 .study-video-definition span { color: #bfcada; font-size: .875rem; }
+.study-video-definition [data-study-grammar] { color: #cbd6e6; font-size: .78rem; }
 .study-video-note { margin: 6px 0; }
 .study-video-online iframe, .study-video-online [data-study-youtube] {
   display: block; width: 100%; height: auto; min-height: 200px; aspect-ratio: 16 / 9; border: 0;

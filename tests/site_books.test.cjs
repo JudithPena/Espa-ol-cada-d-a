@@ -4,9 +4,18 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const { loadSiteTemplate } = require('../tools/site_template.cjs');
 const source = loadSiteTemplate();
-const readerSource = source.slice(source.indexOf('function booksView()'), source.indexOf('function courseView()'));
+const readerSource = source.slice(source.indexOf('const studyWordPattern'), source.indexOf('function courseView()'));
 const ctx = { esc: s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'})[c]) };
 vm.createContext(ctx); vm.runInContext(readerSource, ctx);
+test('video captions keep a phrase in one button and distinguish later occurrences', () => {
+  const html = ctx.studyCaption({
+    es: '¿Está claro? «Está claro».',
+    spans: [['Está claro'], ['Está claro']],
+  });
+  assert.match(html, /^¿<button[^>]+data-study-word="0">Está claro<\/button>\? «<button[^>]+data-study-word="1">Está claro<\/button>»\.$/);
+  const legacy = ctx.studyCaption({es: '¿Está claro?'});
+  assert.match(legacy, /data-study-word="está">Está<\/button> <button[^>]+data-study-word="claro">claro<\/button>\?$/);
+});
 test('all whole-word occurrences and multiple marks are highlighted', () => {
   assert.equal(ctx.bookText('gato, gato y gatos; corazón.', ['gato','corazón']), '<strong>gato</strong>, <strong>gato</strong> y gatos; <strong>corazón</strong>.');
   assert.equal(ctx.bookText('vacaciones¹ y casas2', ['vacaciones', 'casas']), '<strong>vacaciones</strong>¹ y casas2');

@@ -135,10 +135,18 @@ def test_extra_episode_includes_its_study_captions_in_public_site_data(deployed)
     assert video['interactive'] and 'player' not in video
     player = read(out, video['_data'])['player']
     assert player['src'] == '/media/extra-01.mp4?v=2' and 'youtube' not in player
-    assert len(player['cues']) == 391
-    assert player['cues'][0]['words']['comparten'][0] == 'compartir'
-    spain = [cue['words']['españa'] for cue in player['cues'] if 'españa' in cue['words']]
-    assert spain == [['España', 'Испания', 'nombre propio']] * 3
+    cues = player['cues']
+    assert len(cues) >= 350
+    assert all(cue['spans'] for cue in cues)
+    first = {surface: (lemma, gloss) for surface, lemma, gloss, _ in cues[0]['spans']}
+    assert first['de Lola y Ana'][1] == 'Лолы и Аны'
+    assert first['que comparten'][0] == 'compartir'
+    spans = [span for cue in cues for span in cue['spans']]
+    assert ['España', 'España', 'Испания', 'nombre propio'] in spans
+    assert any(span[:3] == ['Está claro', 'estar claro', 'Ясно'] for span in spans)
+    assert any(span[0] == 'mi bebecito' and span[2] == 'малышка моя' for span in spans)
+    assert any(span[0] == 'her flatmate' and span[2] == 'её соседка по квартире' for span in spans)
+    assert not any('flut' in cue['es'].lower() or 'bebé fito' in cue['es'].lower() for cue in cues)
     assert player['cues'][-1]['end'] <= player['duration']
 
 

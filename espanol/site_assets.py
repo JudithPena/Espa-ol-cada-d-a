@@ -65,6 +65,30 @@ def split_books(site: dict, resources: Resources) -> None:
             book['story']['_data'] = ref
 
 
+def _valid_caption_spans(es: str, spans: list) -> bool:
+    """Require ordered, complete coverage of the words and numbers in a cue."""
+    if not isinstance(spans, list) or not spans:
+        return False
+    position = 0
+    for span in spans:
+        if not isinstance(span, list) or len(span) != 4 or not all(
+            isinstance(text, str) and text.strip() for text in span
+        ):
+            return False
+        surface = span[0]
+        start = es.find(surface, position)
+        end = start + len(surface)
+        if (
+            start < 0 or not re.search(r'[^\W_]', surface)
+            or re.search(r'[^\W_]', es[position:start])
+            or (start > 0 and es[start - 1].isalnum())
+            or (end < len(es) and es[end].isalnum())
+        ):
+            return False
+        position = end
+    return not re.search(r'[^\W_]', es[position:])
+
+
 def study_videos(directory: Path, resources: Resources) -> list[dict]:
     """Publish video lessons independently from the Telegram video roundups."""
     videos = []
@@ -83,6 +107,10 @@ def study_videos(directory: Path, resources: Resources) -> list[dict]:
             if not previous_end <= start < end < float('inf'):
                 raise ValueError(f'{path}: неверный интервал субтитров {start}–{end}')
             previous_end = end
+            if 'spans' in cue:
+                if not cue['ru'].strip() or not _valid_caption_spans(cue['es'], cue['spans']):
+                    raise ValueError(f'{path}: неполный разбор реплики {cue["es"]!r}')
+                continue
             terms = set(re.findall(r'[^\W\d_]+', cue['es'].lower()))
             words = cue['words']
             if not terms or not cue['ru'].strip() or set(words) != terms or any(
