@@ -80,7 +80,7 @@ function studyVideoView(lesson) {
   return `<button class="btn ghost sm back" data-tab="videos">← Все видео</button>
     ${file ? '<button class="btn ghost sm back" data-reset-local-video>Выбрать другие файлы</button>' : ""}
     <h2 lang="es">${esc(lesson.title)}</h2>
-    ${automatic ? '<p class="muted study-video-note">Субтитры, перевод и грамматика подготовлены автоматически.</p>' : ""}
+    ${automatic ? '<p class="muted study-video-note">Субтитры и перевод подготовлены автоматически.</p>' : ""}
     <section class="study-video${youtube ? " study-video-online" : ""}" data-study-video aria-label="Учебный видеоплеер">
       <div class="study-video-stage">
         <div class="study-video-screen">
@@ -89,23 +89,26 @@ function studyVideoView(lesson) {
             aria-label="Учебная сцена"${poster ? ` poster="${esc(poster)}"` : ""}></video>`}
         </div>
         <div class="study-video-controls">
-          <div class="study-video-captions" lang="es" aria-label="Испанские субтитры"></div>
-          <button type="button" class="study-video-fullscreen" data-study-fullscreen
-            aria-label="Во весь экран с субтитрами" title="Во весь экран с субтитрами"><span aria-hidden="true">⛶</span></button>
+          <div class="study-video-bar">
+            <button type="button" class="study-video-icon" data-replay-cue disabled
+              aria-label="Повторить реплику" title="Повторить реплику"><span aria-hidden="true">↺</span></button>
+            <div class="study-video-captions" lang="es" aria-label="Испанские субтитры"></div>
+            <button type="button" class="study-video-icon" data-study-fullscreen
+              aria-label="Во весь экран с субтитрами" title="Во весь экран с субтитрами"><span aria-hidden="true">⛶</span></button>
+          </div>
+          <div class="study-video-popup" role="group" aria-label="Перевод слова" hidden>
+            <div id="study-video-definition" class="study-video-definition" aria-live="polite">
+              <strong data-study-translation></strong>
+              <span lang="es" data-study-lemma></span>
+            </div>
+            <button type="button" class="study-video-icon" data-resume-video
+              aria-label="Продолжить" title="Продолжить"><span aria-hidden="true">▶</span></button>
+          </div>
         </div>
       </div>
       <div class="study-video-details">
         <p class="study-video-status" role="status">Загружаем видео…</p>
         ${youtube ? `<a class="study-video-source" href="https://www.youtube.com/watch?v=${esc(youtube)}" target="_blank" rel="noopener">Открыть на YouTube</a>` : ""}
-        <div class="study-video-card">
-          <div class="study-video-actions">
-            <button type="button" class="btn ghost sm" data-replay-cue>Повторить реплику</button>
-            <button type="button" class="btn sm" data-resume-video hidden>Продолжить</button>
-          </div>
-          <div class="study-video-analysis" aria-live="polite">
-            <p class="muted">Наведите курсор на слово или нажмите на него. Видео встанет на паузу, и здесь появится разбор.</p>
-          </div>
-        </div>
       </div>
     </section>`;
 }
@@ -194,12 +197,14 @@ function studyVideoFullscreen(root, signal) {
   }, {once: true});
 }
 
-function mountStudyVideo(root, {cues, src, file, duration, automatic, youtube}) {
+function mountStudyVideo(root, {cues, src, file, duration, youtube}) {
   const video = root.querySelector("video");
+  const controls = root.querySelector(".study-video-controls");
   const captions = root.querySelector(".study-video-captions");
-  const analysis = root.querySelector(".study-video-analysis");
+  const popup = root.querySelector(".study-video-popup");
+  const translation = popup.querySelector("[data-study-translation]");
+  const lemma = popup.querySelector("[data-study-lemma]");
   const status = root.querySelector(".study-video-status");
-  const hint = analysis.innerHTML;
   const replay = root.querySelector("[data-replay-cue]");
   const resume = root.querySelector("[data-resume-video]");
   let cue = null, selected, hovered, resumeFocus = false;
@@ -207,18 +212,32 @@ function mountStudyVideo(root, {cues, src, file, duration, automatic, youtube}) 
   const controller = new AbortController();
   studyVideoFullscreen(root, controller.signal);
 
-  function clearAnalysis() {
+  function positionPopup() {
+    if (!selected) return;
+    const bounds = controls.getBoundingClientRect();
+    const word = selected.getBoundingClientRect();
+    const center = word.left + word.width / 2 - bounds.left;
+    const width = popup.offsetWidth;
+    const start = Math.max(8, Math.min(center - width / 2, bounds.width - width - 8));
+    popup.style.marginLeft = `${start}px`;
+    popup.style.setProperty("--study-popup-arrow", `${Math.max(10, Math.min(center - start, width - 10))}px`);
+  }
+  const resize = new ResizeObserver(positionPopup);
+  resize.observe(controls);
+  controller.signal.addEventListener("abort", () => resize.disconnect(), {once: true});
+
+  function clearPopup() {
     if (!selected) return;
     selected.setAttribute("aria-pressed", "false");
+    selected.removeAttribute("aria-describedby");
     selected = null;
-    analysis.innerHTML = hint;
-    resume.hidden = true;
+    popup.hidden = true;
   }
   function syncCaptions(time) {
     const next = cues.find(line => line.start <= time && time < line.end);
     if (next === cue) return;
     cue = next;
-    clearAnalysis();
+    clearPopup();
     captions.innerHTML = cue ? studyCaption(cue.es) : "";
     replay.disabled = !cue || !!video?.error;
   }
@@ -228,19 +247,14 @@ function mountStudyVideo(root, {cues, src, file, duration, automatic, youtube}) 
     if (video) video.pause();
     else youtubePlayer?.pauseVideo();
     if (selected === button) return;
-    selected?.setAttribute("aria-pressed", "false");
+    clearPopup();
     selected = button;
     selected.setAttribute("aria-pressed", "true");
-    const [lemma, translation, grammar] = entry;
-    analysis.innerHTML = `<div class="study-video-word-heading">
-        <strong lang="es">${esc(button.textContent)}</strong><span>${automatic ? "Словарный перевод · " : ""}${esc(translation)}</span>
-      </div>
-      <dl>
-        <div><dt>Словарная форма</dt><dd lang="es">${esc(lemma)}</dd></div>
-        <div><dt>Грамматика</dt><dd>${esc(grammar)}</dd></div>
-        <div><dt>Реплика целиком</dt><dd>${esc(cue.ru)}</dd></div>
-      </dl>`;
-    resume.hidden = false;
+    selected.setAttribute("aria-describedby", "study-video-definition");
+    popup.hidden = false;
+    lemma.textContent = entry[0];
+    translation.textContent = entry[1];
+    positionPopup();
   }
   function play() {
     if (youtube) {
@@ -262,7 +276,7 @@ function mountStudyVideo(root, {cues, src, file, duration, automatic, youtube}) 
   function onPlay() {
     if (resumeFocus) (video || youtubePlayer?.getIframe())?.focus();
     resumeFocus = false;
-    clearAnalysis();
+    clearPopup();
   }
   // Movement avoids pausing when the next subtitle appears under a stationary cursor.
   captions.addEventListener("pointermove", event => {
