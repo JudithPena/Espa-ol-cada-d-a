@@ -91,17 +91,21 @@ def study_videos(directory: Path, resources: Resources) -> list[dict]:
                 raise ValueError(f'{path}: неполный разбор реплики {cue["es"]!r}')
         player = {'cues': cues}
         youtube, src = lesson.get('youtube'), lesson.get('source')
+        duration = lesson.get('duration')
+        if duration is not None:
+            if not isinstance(duration, (int, float)) or not previous_end <= duration < float('inf'):
+                raise ValueError(f'{path}: длительность должна покрывать все субтитры')
+            player['duration'] = duration
         if youtube is not None:
-            duration = lesson.get('duration')
             if (src or not isinstance(youtube, str) or not re.fullmatch(r'[A-Za-z0-9_-]{11}', youtube)
-                    or not isinstance(duration, (int, float)) or not previous_end <= duration < float('inf')):
+                    or duration is None):
                 raise ValueError(f'{path}: для YouTube укажите ID и длительность, покрывающую все субтитры')
-            player.update(youtube=youtube, duration=duration)
+            player['youtube'] = youtube
         else:
             if src:
                 url = urlsplit(src)
-                if url.scheme != 'https' or not url.hostname:
-                    raise ValueError(f'{path}: source должен быть прямой HTTPS-ссылкой на видео')
+                if not (re.fullmatch(r'/media/[a-z0-9-]+\.mp4', src) or (url.scheme == 'https' and url.hostname)):
+                    raise ValueError(f'{path}: source должен быть прямой HTTPS-ссылкой или маршрутом /media/*.mp4')
             else:
                 src = resources.write('v', path.with_suffix('.mp4').read_bytes(), 'mp4')
             player['src'] = src
