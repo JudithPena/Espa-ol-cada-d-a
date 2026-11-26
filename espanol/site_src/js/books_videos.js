@@ -101,8 +101,6 @@ function studyVideoView(lesson) {
               <strong data-study-translation></strong>
               <span lang="es" data-study-lemma></span>
             </div>
-            <button type="button" class="study-video-icon" data-resume-video
-              aria-label="Продолжить" title="Продолжить"><span aria-hidden="true">▶</span></button>
           </div>
         </div>
       </div>
@@ -206,8 +204,7 @@ function mountStudyVideo(root, {cues, src, file, duration, youtube}) {
   const lemma = popup.querySelector("[data-study-lemma]");
   const status = root.querySelector(".study-video-status");
   const replay = root.querySelector("[data-replay-cue]");
-  const resume = root.querySelector("[data-resume-video]");
-  let cue = null, selected, hovered, hoverSelection = false, resumeFocus = false;
+  let cue = null, selected, hovered, hoverSelection = false;
   let objectUrl, youtubePlayer, youtubeTimer, youtubeReadyTimer;
   const controller = new AbortController();
   studyVideoFullscreen(root, controller.signal);
@@ -267,7 +264,6 @@ function mountStudyVideo(root, {cues, src, file, duration, youtube}) {
       return;
     }
     video.play().catch(() => {
-      resumeFocus = false;
       if (video.error) showError();
     });
   }
@@ -276,12 +272,6 @@ function mountStudyVideo(root, {cues, src, file, duration, youtube}) {
       "Видео не загрузилось. Проверьте соединение и обновите страницу.");
     status.hidden = false;
     replay.disabled = true;
-    resume.disabled = true;
-  }
-  function onPlay() {
-    if (resumeFocus) (video || youtubePlayer?.getIframe())?.focus();
-    resumeFocus = false;
-    clearPopup();
   }
   // Movement avoids pausing when the next subtitle appears under a stationary cursor.
   captions.addEventListener("pointermove", event => {
@@ -298,7 +288,6 @@ function mountStudyVideo(root, {cues, src, file, duration, youtube}) {
   });
   captions.addEventListener("focusin", event => inspect(event.target.closest("[data-study-word]")));
   captions.addEventListener("click", event => inspect(event.target.closest("[data-study-word]")));
-  resume.addEventListener("click", () => { resumeFocus = true; play(); });
   replay.addEventListener("click", () => {
     if (!cue || video?.error) return;
     if (video) video.currentTime = cue.start;
@@ -333,7 +322,6 @@ function mountStudyVideo(root, {cues, src, file, duration, youtube}) {
               if (mismatched) {
                 mismatched = false;
                 status.hidden = true;
-                resume.disabled = false;
               }
               syncCaptions(length && target.getPlayerState() !== api.PlayerState.ENDED ? target.getCurrentTime() : NaN);
             };
@@ -341,7 +329,7 @@ function mountStudyVideo(root, {cues, src, file, duration, youtube}) {
             sync();
           },
           onStateChange({data}) {
-            if (!controller.signal.aborted && data === api.PlayerState.PLAYING) onPlay();
+            if (!controller.signal.aborted && data === api.PlayerState.PLAYING) clearPopup();
           },
           onError() {
             if (controller.signal.aborted) return;
@@ -364,7 +352,7 @@ function mountStudyVideo(root, {cues, src, file, duration, youtube}) {
   for (const event of ["loadedmetadata", "seeking", "seeked", "timeupdate", "ended"]) {
     video.addEventListener(event, () => syncCaptions(video.readyState && !video.ended ? video.currentTime : NaN));
   }
-  video.addEventListener("play", onPlay);
+  video.addEventListener("play", clearPopup);
   video.addEventListener("loadedmetadata", () => {
     if (file && Number.isFinite(duration) && Math.abs(video.duration - duration) > 2) {
       video.removeAttribute("src");
