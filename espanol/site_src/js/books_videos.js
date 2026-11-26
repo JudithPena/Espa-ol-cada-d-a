@@ -77,6 +77,8 @@ async function openLocalStudyVideo(form) {
 
 function studyVideoView(lesson) {
   const {poster, file, automatic, youtube} = lesson.player;
+  const fullscreen = `<button type="button" class="study-video-icon" data-study-fullscreen
+    aria-label="Во весь экран с субтитрами" title="Во весь экран с субтитрами"><span aria-hidden="true">⛶</span></button>`;
   return `<button class="btn ghost sm back" data-tab="videos">← Все видео</button>
     ${file ? '<button class="btn ghost sm back" data-reset-local-video>Выбрать другие файлы</button>' : ""}
     <h2 lang="es">${esc(lesson.title)}</h2>
@@ -85,16 +87,36 @@ function studyVideoView(lesson) {
       <div class="study-video-stage">
         <div class="study-video-screen">
           ${youtube ? '<div data-study-youtube></div>' : `
-          <video controls controlslist="nofullscreen" playsinline disablepictureinpicture preload="metadata"
-            aria-label="Учебная сцена"${poster ? ` poster="${esc(poster)}"` : ""}></video>`}
+          <div class="study-video-frame">
+            <video playsinline disablepictureinpicture preload="metadata"
+              aria-label="Учебная сцена"${poster ? ` poster="${esc(poster)}"` : ""}></video>
+            <div class="study-video-playback" role="group" aria-label="Управление видео">
+              <div class="study-video-playback-actions">
+                <button type="button" class="study-video-icon" data-study-play disabled
+                  aria-label="Воспроизвести" title="Воспроизвести"><span aria-hidden="true">▶</span></button>
+                <span class="study-video-time" data-study-time aria-hidden="true">0:00 / 0:00</span>
+                <button type="button" class="study-video-icon" data-study-mute
+                  aria-label="Выключить звук" title="Выключить звук"><span aria-hidden="true">🔊&#xfe0e;</span></button>
+                <input class="study-video-volume" type="range" min="0" max="1" step="0.01" value="1"
+                  data-study-volume aria-label="Громкость">
+                <select class="study-video-speed" data-study-speed aria-label="Скорость воспроизведения"
+                  title="Скорость воспроизведения">
+                  ${[0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2].map(rate =>
+                    `<option value="${rate}"${rate === 1 ? " selected" : ""}>${rate}×</option>`).join("")}
+                </select>
+                ${fullscreen}
+              </div>
+              <input class="study-video-seek" type="range" min="0" max="0" step="0.01" value="0" disabled
+                data-study-seek aria-label="Перемотка">
+            </div>
+          </div>`}
         </div>
         <div class="study-video-controls">
           <div class="study-video-bar">
             <button type="button" class="study-video-icon" data-replay-cue disabled
               aria-label="Повторить реплику" title="Повторить реплику"><span aria-hidden="true">↺</span></button>
             <div class="study-video-captions" lang="es" aria-label="Испанские субтитры"></div>
-            <button type="button" class="study-video-icon" data-study-fullscreen
-              aria-label="Во весь экран с субтитрами" title="Во весь экран с субтитрами"><span aria-hidden="true">⛶</span></button>
+            ${youtube ? fullscreen : ""}
           </div>
           <div class="study-video-popup" role="group" aria-label="Перевод слова" hidden>
             <div id="study-video-definition" class="study-video-definition" aria-live="polite">
@@ -198,6 +220,91 @@ function studyVideoFullscreen(root, signal) {
     if (viewport) document.documentElement.classList.remove("study-video-viewport-open");
     if (document.fullscreenElement === root) document.exitFullscreen().catch(() => {});
   }, {once: true});
+}
+
+function studyVideoTime(seconds) {
+  const total = Math.floor(seconds);
+  const minutes = Math.floor(total / 60);
+  const remainder = String(total % 60).padStart(2, "0");
+  return minutes < 60 ? `${minutes}:${remainder}` :
+    `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, "0")}:${remainder}`;
+}
+
+function mountStudyVideoControls(root, video, play, signal) {
+  const playButton = root.querySelector("[data-study-play]");
+  const time = root.querySelector("[data-study-time]");
+  const seek = root.querySelector("[data-study-seek]");
+  const mute = root.querySelector("[data-study-mute]");
+  const volume = root.querySelector("[data-study-volume]");
+  const speed = root.querySelector("[data-study-speed]");
+  let clickTimer;
+
+  function updatePlay() {
+    const paused = video.paused || video.ended;
+    const label = paused ? "Воспроизвести" : "Пауза";
+    playButton.disabled = !video.readyState || !!video.error;
+    playButton.setAttribute("aria-label", label);
+    playButton.title = label;
+    playButton.firstElementChild.textContent = paused ? "▶" : "❚❚";
+  }
+  function updateTime(at) {
+    const label = `${studyVideoTime(at)} / ${studyVideoTime(Number(seek.max))}`;
+    time.textContent = label;
+    seek.setAttribute("aria-valuetext", label);
+  }
+  function updateTimeline() {
+    const duration = video.duration;
+    const available = Number.isFinite(duration) && duration > 0 && !video.error;
+    seek.disabled = !available;
+    seek.max = available ? duration : 0;
+    if (!seek.matches(":active")) {
+      seek.value = available ? video.currentTime : 0;
+      updateTime(Number(seek.value));
+    }
+  }
+  function updateVolume() {
+    const silent = video.muted || video.volume === 0;
+    const label = silent ? "Включить звук" : "Выключить звук";
+    mute.setAttribute("aria-label", label);
+    mute.title = label;
+    mute.firstElementChild.textContent = silent ? "🔇\ufe0e" : "🔊\ufe0e";
+    volume.value = video.muted ? 0 : video.volume;
+  }
+  function togglePlay() {
+    if (playButton.disabled) return;
+    if (video.paused || video.ended) play();
+    else video.pause();
+  }
+  for (const event of ["loadedmetadata", "play", "pause", "ended", "emptied", "error"]) {
+    video.addEventListener(event, updatePlay, {signal});
+  }
+  for (const event of ["durationchange", "timeupdate", "emptied", "error"]) {
+    video.addEventListener(event, updateTimeline, {signal});
+  }
+  video.addEventListener("volumechange", updateVolume, {signal});
+  video.addEventListener("ratechange", () => { speed.value = video.playbackRate; }, {signal});
+  playButton.addEventListener("click", togglePlay, {signal});
+  seek.addEventListener("input", () => updateTime(Number(seek.value)), {signal});
+  seek.addEventListener("change", () => { video.currentTime = Number(seek.value); }, {signal});
+  mute.addEventListener("click", () => {
+    if (video.volume === 0) {
+      video.volume = 1;
+      video.muted = false;
+    } else {
+      video.muted = !video.muted;
+    }
+  }, {signal});
+  volume.addEventListener("input", () => {
+    video.volume = Number(volume.value);
+    video.muted = false;
+  }, {signal});
+  speed.addEventListener("change", () => { video.playbackRate = Number(speed.value); }, {signal});
+  video.addEventListener("click", event => {
+    if (event.pointerType === "touch") return togglePlay();
+    clearTimeout(clickTimer);
+    if (event.detail === 1) clickTimer = setTimeout(togglePlay, 300);
+  }, {signal});
+  signal.addEventListener("abort", () => clearTimeout(clickTimer), {once: true});
 }
 
 function mountStudyVideo(root, {cues, src, file, duration, youtube}) {
@@ -354,6 +461,7 @@ function mountStudyVideo(root, {cues, src, file, duration, youtube}) {
     };
   }
 
+  mountStudyVideoControls(root, video, play, controller.signal);
   for (const event of ["loadedmetadata", "seeking", "seeked", "timeupdate", "ended"]) {
     video.addEventListener(event, () => syncCaptions(video.readyState && !video.ended ? video.currentTime : NaN));
   }
@@ -370,7 +478,7 @@ function mountStudyVideo(root, {cues, src, file, duration, youtube}) {
   });
   video.addEventListener("error", () => showError());
   // The static host returns full files for byte-range requests. Buffer bundled
-  // clips once so native controls and line replay can seek without range support.
+  // clips once so playback and line replay can seek without range support.
   if (file) {
     objectUrl = URL.createObjectURL(file);
     video.src = objectUrl;
