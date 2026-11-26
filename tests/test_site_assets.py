@@ -79,12 +79,25 @@ def test_hydration_preserves_every_field_and_answer(deployed):
     expected = Resources(out).images(full)
     expected_book_audio(expected['books'], out)
     for unit in expected['grammar']:
-        recording = Path('content/grammar/audio') / f'{unit["id"]}.mp3'
+        audio_root = Path('content/grammar/audio')
+        recording = audio_root / f'{unit["id"]}.mp3'
         if recording.is_file():
             source = recording.read_bytes()
             digest = hashlib.sha256(source).hexdigest()
             unit['reviewAudio'] = f'a/grammar/{digest}.mp3'
             assert (out / unit['reviewAudio']).read_bytes() == source
+        clips = audio_root / unit['id']
+        index = clips / 'index.json'
+        if index.is_file():
+            manifest = json.loads(index.read_text(encoding='utf-8'))
+            unit['recordedAudio'] = {}
+            for phrase, filename in manifest['phrases'].items():
+                source = (clips / filename).read_bytes()
+                digest = hashlib.sha256(source).hexdigest()
+                unit['recordedAudio'][phrase] = digest
+                assert (out / 'a' / f'{digest}.mp3').read_bytes() == source
+            unit['recordedQuestions'] = manifest['questions']
+            unit['recordedPreviews'] = manifest['previews']
     expected['videos'] = study_videos(Path('content/video_lessons'), Resources(out)) + expected['videos']
     expected.setdefault('audio', {})
     assert shell == expected
@@ -151,3 +164,22 @@ def test_recorded_audio_map_stays_in_common_data(deployed, tmp_path):
     shell = split_site(sample, tmp_path)
     assert shell['audio'] == {}
     assert read(tmp_path, shell['resources']['common'])['audio'] == sample['audio']
+
+def test_unit63_recorded_audio_covers_theory_and_checked_questions(deployed):
+    out, shell, _ = deployed
+    meta = next(u for u in shell['grammar'] if u['number'] == 63)
+    unit = read(out, meta['_data'])
+    recordings = unit['recordedAudio']
+    assert len(recordings) == 86
+    for section in unit['sections']:
+        for phrase, _ in section.get('examples', []):
+            assert phrase in recordings
+        for dialogue in section.get('dialogues', []):
+            for phrase, _ in dialogue['lines']:
+                assert phrase.replace('**', '') in recordings
+    groups = [s['check'] for s in unit['sections']] + unit['exercises']
+    for group in groups:
+        phrases = unit['recordedQuestions'][group['id']]
+        assert len(phrases) == len(group['questions'])
+        assert all(phrase in recordings for phrase in phrases)
+    assert all((out / 'a' / f'{clip}.mp3').stat().st_size > 500 for clip in recordings.values())

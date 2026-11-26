@@ -141,6 +141,25 @@ def split_site(site: dict, output: Path, *, books_only: bool = False, video_less
         recording = grammar_audio / f'{unit["id"]}.mp3'
         if recording.is_file():
             unit['reviewAudio'] = resources.write('a/grammar', recording.read_bytes(), 'mp3')
+        clips_dir = grammar_audio / unit['id']
+        index = clips_dir / 'index.json'
+        if index.is_file():
+            manifest = json.loads(index.read_text(encoding='utf-8'))
+            recordings = {}
+            for phrase, filename in manifest['phrases'].items():
+                source = (clips_dir / filename).resolve()
+                if not source.is_relative_to(clips_dir.resolve()) or source.suffix.lower() != '.mp3':
+                    raise ValueError(f'{index}: неверный путь к записи {filename}')
+                if not source.is_file() or not phrase.strip():
+                    raise ValueError(f'{index}: неполная запись {phrase!r}')
+                relative = resources.write('a', source.read_bytes(), 'mp3')
+                recordings[phrase] = Path(relative).stem
+            for mapping in (manifest['questions'], manifest['previews']):
+                for value in mapping.values():
+                    if any(phrase not in recordings for phrase in (value if isinstance(value, list) else [value])):
+                        raise ValueError(f'{index}: отсутствует запись для задания')
+            unit.update(recordedAudio=recordings, recordedQuestions=manifest['questions'],
+                        recordedPreviews=manifest['previews'])
         ref = resources.json(f'd/grammar/{unit["id"]}', unit, 'grammar')
         # Completion badges use only routes and group IDs, never question content.
         meta = {k: unit[k] for k in ('id', 'number', 'title', 'subtitle', 'learningOrder', 'revision') if k in unit}

@@ -267,7 +267,8 @@ if (SPEECH) { pickVoice(); speechSynthesis.addEventListener?.("voiceschanged", p
 function audioId(text, voice) {
   const key = clean(text), spoken = voice ? `@${voice}|${key}` : null;
   const recorded = LESSONS[S?.li]?.recordedAudio;
-  return (spoken && (recorded?.[spoken] || AUDIO[spoken])) || recorded?.[key] || AUDIO[key] || null;
+  const grammarRecording = typeof gUnit === "function" ? gUnit()?.recordedAudio?.[key] : null;
+  return grammarRecording || (spoken && (recorded?.[spoken] || AUDIO[spoken])) || recorded?.[key] || AUDIO[key] || null;
 }
 const canSay = (text, voice) => !!text && (!!audioId(text, voice) || (SPEECH && (TTS.voice || (pickVoice(), TTS.voice))));
 // Один плеер на всю страницу: новая запись всегда останавливает прежнюю, две дорожки сразу не звучат.
