@@ -113,7 +113,7 @@ h2 + .btn.wide, h2 + .muted { margin-top: 10px; display: flex; }
 .study-video [hidden] { display: none; }
 .study-video-popup {
   position: relative; display: flex; align-items: center; gap: 8px;
-  width: max-content; max-width: min(21rem, calc(100% - 16px));
+  width: max-content; max-width: min(25rem, calc(100% - 16px));
   margin: 6px 0 10px; padding: 7px 7px 7px 12px; border: 1px solid #46546b;
   border-radius: 12px; background: #242e3e; color: #fff; box-shadow: 0 3px 10px #0005; overflow-anchor: none;
 }
@@ -122,7 +122,7 @@ h2 + .btn.wide, h2 + .muted { margin-top: 10px; display: flex; }
   width: 8px; height: 8px; border: solid #46546b; border-width: 1px 0 0 1px;
   background: inherit; transform: translateX(-50%) rotate(45deg); pointer-events: none;
 }
-.study-video-definition { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.study-video-definition { display: grid; gap: 2px; min-width: 0; line-height: 1.2; overflow-wrap: anywhere; }
 .study-video-definition strong { font-size: 1rem; }
 .study-video-definition span { color: #bfcada; font-size: .875rem; }
 .study-video-popup .study-video-icon { flex: 0 0 auto; font-size: 1rem; background: #34435b; }
@@ -161,7 +161,6 @@ h2 + .btn.wide, h2 + .muted { margin-top: 10px; display: flex; }
   transform: translateY(-100%); margin-block: 0; padding-block: 5px;
 }
 .study-video-expanded .study-video-popup .study-video-icon { width: 36px; height: 36px; }
-.study-video-expanded .study-video-definition { max-height: 2.65rem; overflow: auto; }
 .study-video-expanded .study-video-popup::after { top: auto; bottom: -5px; transform: translateX(-50%) rotate(225deg); }
 .study-video-expanded .study-video-details:has(.study-video-status[hidden]) { display: none; }
 .study-video-expanded .study-video-screen > :is(video, iframe, [data-study-youtube]) {
@@ -170,6 +169,9 @@ h2 + .btn.wide, h2 + .muted { margin-top: 10px; display: flex; }
 }
 .study-video-viewport { position: fixed; inset: 0; z-index: 100; }
 .study-video-viewport-open { overflow: hidden; }
+@media (max-width: 26rem) {
+  .study-video-expanded .study-video-controls { --study-popup-space: 4.5rem; }
+}
 @media (pointer: coarse) { .study-video-word { min-height: 40px; } }
 
 .book-block { line-height: 1.65; }
