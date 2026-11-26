@@ -1,20 +1,89 @@
+const VIDEO_TABS = ["videos", "video-level", "video-series", "video"];
+const allVideosBack = '<button class="btn ghost sm back" data-tab="videos">← Все уровни</button>';
+const videoById = id => COURSE.videos.find(video => video.id === id);
+const videoSeries = () => COURSE.videoSeries || [];
+const videoSeriesById = id => videoSeries().find(series => series.id === id);
+const videoSeriesFor = id => videoSeries().find(series => series.episodes.some(episode => episode.video === id));
+const standaloneVideos = level => COURSE.videos.filter(video => video.level === level && !videoSeriesFor(video.id));
+
+function videoRoute(level, seriesId, videoId) {
+  const video = videoById(videoId);
+  const series = video ? videoSeriesFor(video.id) : videoSeriesById(seriesId);
+  view.videoLevel = series?.level || video?.level || (level === "A0" || BOOK_LEVELS.includes(level) ? level : null);
+  view.videoSeries = series?.id || null;
+  view.video = video?.id || null;
+  view.tab = video ? "video" : series ? "video-series" : view.videoLevel ? "video-level" : "videos";
+}
+
+function videoGo(level, series, video) {
+  videoRoute(level, series, video);
+  render();
+  window.scrollTo(0, 0);
+}
+
+function restoreVideoRoute(state) {
+  if (!VIDEO_TABS.includes(state.tab)) return;
+  videoRoute(state.tab === "videos" ? null : state.videoLevel,
+    state.tab === "video-series" || state.tab === "video" ? state.videoSeries : null,
+    state.tab === "video" ? state.video : null);
+}
+
 function videosView() {
+  const series = videoSeries();
+  const levels = [...COURSE.videos, ...series].some(item => item.level === "A0") ? ["A0", ...BOOK_LEVELS] : BOOK_LEVELS;
+  const cards = levels.map(level => {
+    const count = standaloneVideos(level).length + series.filter(item => item.level === level).length;
+    return `<button class="lvl" data-video-level="${level}"><b>${level}</b><small>${count} ${plural(count, "материал", "материала", "материалов")}</small></button>`;
+  }).join("");
   return `<button class="btn ghost sm back" data-tab="home">← Главная</button><h2>🎬 Разбор видео</h2>
+    <p class="muted">Выберите уровень</p><div class="levels">${cards}</div>
     <div class="menu">
-      ${COURSE.videos.map(v => {
-        const title = v.interactive ? v.title : `№${v.n}. ${v.title}`;
-        const detail = v.interactive ? `${v.level} · Интерактивные субтитры` : `${v.segments.length} ${plural(v.segments.length, "фраза", "фразы", "фраз")}`;
-        return `<button class="mcard" data-video="${esc(v.id)}"><span class="mi">🎬</span><span><b>${esc(title)}</b><small>${esc(detail)}</small></span><span aria-hidden="true">›</span></button>`;
-      }).join("")}
       <button class="mcard" data-tab="local-video"><span class="mi" aria-hidden="true">▶</span><span><b>Открыть своё видео</b><small>Видеофайл и файл с разбором</small></span><span aria-hidden="true">›</span></button>
     </div>`;
 }
 
+function videoSeriesAvailability(series) {
+  return `${series.episodes.filter(episode => episode.video).length} из ${series.episodes.length} серий можно посмотреть`;
+}
+
+function videoLevelView() {
+  const level = view.videoLevel;
+  const series = videoSeries().filter(item => item.level === level).map(item =>
+    `<button class="mcard" data-video-series="${esc(item.id)}"><span class="mi" aria-hidden="true">🎬</span><span><b lang="es">${esc(item.title)}</b><small>${videoSeriesAvailability(item)}</small></span><span aria-hidden="true">›</span></button>`);
+  const videos = standaloneVideos(level).map(video => {
+    const title = video.interactive ? video.title : `№${video.n}. ${video.title}`;
+    const count = video.segments.length;
+    const detail = video.interactive ? "Интерактивные субтитры" : `${count} ${plural(count, "фраза", "фразы", "фраз")}`;
+    return `<button class="mcard" data-video="${esc(video.id)}"><span class="mi" aria-hidden="true">🎬</span><span><b>${esc(title)}</b><small>${detail}</small></span><span aria-hidden="true">›</span></button>`;
+  });
+  const cards = series.concat(videos).join("");
+  return `${allVideosBack}<h2>Видео · ${esc(level)}</h2>${cards ? `<div class="menu">${cards}</div>` : '<p class="muted">На этом уровне пока нет видео.</p>'}`;
+}
+
+function videoLevelBack(level) {
+  return level ? `<button class="btn ghost sm back" data-video-level="${esc(level)}">← Видео уровня ${esc(level)}</button>` : allVideosBack;
+}
+
+function videoSeriesView() {
+  const series = videoSeriesById(view.videoSeries);
+  const episodes = series.episodes.map(({title, video}, index) => {
+    const number = String(index + 1).padStart(2, "0");
+    const status = video ? "Смотреть серию" : "Пока недоступна";
+    return `<button type="button" class="mcard video-episode-card" ${video ? `data-video="${esc(video)}"` : "disabled"}>
+      <span class="video-episode-number">${number}</span><span><b lang="es">${esc(title)}</b><small>${status}</small></span>
+      <span aria-hidden="true">${video ? "›" : ""}</span></button>`;
+  }).join("");
+  return `${videoLevelBack(series.level)}<h2 lang="es">${esc(series.title)}</h2>
+    <p class="muted">${esc(series.level)} · ${videoSeriesAvailability(series)}</p><div class="menu">${episodes}</div>`;
+}
+
 function videoView() {
-  const v = COURSE.videos.find(x => x.id === view.video);
-  if (!v) { view.tab = "videos"; return videosView(); }
-  if (v.interactive) return studyVideoView(v);
-  return `<button class="btn ghost sm back" data-tab="videos">← Все разборы</button><h2>№${v.n}. ${esc(v.title)}</h2>
+  const v = videoById(view.video);
+  if (!v) { videoRoute(); return videosView(); }
+  const series = videoSeriesFor(v.id);
+  const back = series ? `<button class="btn ghost sm back" data-video-series="${esc(series.id)}">← Все серии</button>` : videoLevelBack(v.level);
+  if (v.interactive) return studyVideoView(v, back);
+  return `${back}<h2>№${v.n}. ${esc(v.title)}</h2>
     <a class="btn wide" href="${esc(v.url)}" target="_blank" rel="noopener">▶ Смотреть видео</a>
     ${v.segments.map(s => `<section class="vseg">
       <div class="es">${playBtn(s.es)} ${esc(s.es)}</div>
@@ -29,7 +98,7 @@ const studyWordPattern = /\p{L}[\p{L}\p{M}]*/gu;
 
 function localStudyVideoView() {
   if (localStudyVideo) return studyVideoView(localStudyVideo);
-  return `<button class="btn ghost sm back" data-tab="videos">← Все видео</button><h2>Открыть своё видео</h2>
+  return `${allVideosBack}<h2>Открыть своё видео</h2>
     <form class="vseg study-video-form" data-local-study-video>
       <p class="muted">Выбери видео и файл разбора для этой серии. Файлы остаются на устройстве.</p>
       <label>Видеофайл<input name="video" type="file" accept="video/*,.mp4,.webm" required></label>
@@ -75,11 +144,11 @@ async function openLocalStudyVideo(form) {
   }
 }
 
-function studyVideoView(lesson) {
+function studyVideoView(lesson, back = allVideosBack) {
   const {poster, file, automatic, youtube} = lesson.player;
   const fullscreen = `<button type="button" class="study-video-icon" data-study-fullscreen
     aria-label="Во весь экран с субтитрами" title="Во весь экран с субтитрами"><span aria-hidden="true">⛶</span></button>`;
-  return `<button class="btn ghost sm back" data-tab="videos">← Все видео</button>
+  return `${back}
     ${file ? '<button class="btn ghost sm back" data-reset-local-video>Выбрать другие файлы</button>' : ""}
     <h2 lang="es">${esc(lesson.title)}</h2>
     ${automatic ? '<p class="muted study-video-note">Субтитры и перевод подготовлены автоматически.</p>' : ""}

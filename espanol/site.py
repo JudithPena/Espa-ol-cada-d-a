@@ -853,7 +853,7 @@ def word_phrases(course: Course) -> list[list]:
 def video_data(video) -> dict:
     """Разбор видео для сайта: ссылка, текст по фразам, новые слова и пояснения к каждой фразе."""
     return {
-        "id": video.id, "n": video.number, "title": plain(video.title), "url": video.url,
+        "id": video.id, "n": video.number, "title": plain(video.title), "url": video.url, "level": video.lesson.level,
         "segments": [{
             "es": plain(seg.es), "ru": _html(seg.ru),
             "words": [{"es": plain(w.es), "ru": plain(w.ru), "pron": w.pron, "say": w.speech} for w in seg.words],

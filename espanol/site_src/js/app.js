@@ -168,10 +168,13 @@ function render() {
 const NAV_STATE_KEY = "espanol_nav_state";
 let navCur = null, navRestoring = false, navSkipPop = false, pendingGrammarResume = null;
 function navKey() {
-  return { tab: view.tab, level: view.level || null, grammar: view.grammar || null, video: view.video || null,
+  const inVideoCatalog = VIDEO_TABS.includes(view.tab);
+  return { tab: view.tab, level: view.level || null, grammar: view.grammar || null,
+    video: inVideoCatalog ? view.video || null : null, videoLevel: inVideoCatalog ? view.videoLevel || null : null,
+    videoSeries: inVideoCatalog ? view.videoSeries || null : null,
     bookLevel: view.bookLevel || null, book: view.book || null, bookChapter: view.bookChapter || null, mode: G ? "grammar" : S ? "lesson" : "" };
 }
-const NAV_KEYS = ["tab", "level", "grammar", "video", "bookLevel", "book", "bookChapter", "mode"];
+const NAV_KEYS = ["tab", "level", "grammar", "video", "videoLevel", "videoSeries", "bookLevel", "book", "bookChapter", "mode"];
 const navSame = (a, b) => !!a && !!b && NAV_KEYS.every(k => (a[k] || null) === (b[k] || null));
 const navUrl = () => location.pathname + location.search + bookHash();
 function navSave(key) {
@@ -191,12 +194,11 @@ function navMigrate(state) {
 function navRestore() {
   const st = navMigrate(navSaved());
   if (!st || BOOK_TABS.includes(st.tab)) return;
-  const validTabs = ["home", "course", "grammar", "videos", "video", "local-video", "review", "words", "stats"];
+  const validTabs = ["home", "course", "grammar", ...VIDEO_TABS, "local-video", "review", "words", "stats"];
   view.tab = validTabs.includes(st.tab) ? st.tab : "home";
   view.level = st.level || null;
   view.grammar = st.grammar && COURSE.grammar?.some(u => u.id === st.grammar) ? st.grammar : null;
-  view.video = st.video && COURSE.videos?.some(v => v.id === st.video) ? st.video : null;
-  if (view.tab === "video" && !view.video) view.tab = "videos";
+  restoreVideoRoute(st);
   if (view.tab === "grammar" && view.grammar && st.mode === "grammar") pendingGrammarResume = view.grammar;
 }
 function navSync() {
@@ -228,7 +230,8 @@ window.addEventListener("popstate", e => {
   if (st.mode) { navCur = st; history.back(); return; }   // запись урока, в который уже не вернуться (вперёд после выхода)
   if (!bookSync()) {
     view.tab = BOOK_TABS.includes(st.tab) ? "home" : st.tab || "home";
-    view.level = st.level || null; view.grammar = st.grammar || null; view.video = st.video || null;
+    view.level = st.level || null; view.grammar = st.grammar || null;
+    restoreVideoRoute(st);
     view.bookLevel = view.book = view.bookChapter = null;
   }
   view.confirmReset = false;
@@ -258,7 +261,9 @@ function renderView() {
     if (S.state?.result) wrapWords($(".pfoot .fb"));
     return;
   }
-  const body = { home: homeView, course: courseView, grammar: grammarView, videos: videosView, video: videoView, "local-video": localStudyVideoView, books: booksView, "book-level": bookLevelView, "book-chapters": bookChaptersView, book: bookView, review: reviewView, words: wordsView, stats: statsView }[view.tab]();
+  const body = { home: homeView, course: courseView, grammar: grammarView, videos: videosView,
+    "video-level": videoLevelView, "video-series": videoSeriesView, video: videoView, "local-video": localStudyVideoView,
+    books: booksView, "book-level": bookLevelView, "book-chapters": bookChaptersView, book: bookView, review: reviewView, words: wordsView, stats: statsView }[view.tab]();
   app.innerHTML = `${topBar()}<main><div class="wrap">${body}</div></main>${tabsBar()}`;
   if (view.tab === "video" || view.tab === "local-video") {
     const player = app.querySelector("[data-study-video]");
@@ -538,7 +543,10 @@ document.addEventListener("click", e => {
   if (d.bookNav === "levels") return bookGo();
   if (d.bookNav === "level") return bookGo(view.bookLevel);
   if (d.bookNav === "chapters") return bookGo(view.bookLevel, view.book);
-  if (d.video) { view.video = d.video; view.tab = "video"; render(); window.scrollTo(0, 0); return; }
+  if (d.videoLevel) return videoGo(d.videoLevel);
+  if (d.videoSeries) return videoGo(null, d.videoSeries);
+  if (d.video) return videoGo(null, null, d.video);
+  if (d.tab === "videos") return videoGo();
   if (d.tab) { if (d.tab === "books") return bookGo(); if (d.tab === "course") view.level = null; if (d.tab === "grammar") view.grammar = null; view.tab = d.tab; view.confirmReset = false; render(); window.scrollTo(0, 0); return; }
   if (d.lesson != null) {
     const i = +d.lesson;

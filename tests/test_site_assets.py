@@ -8,7 +8,7 @@ import pytest
 
 from espanol.course import load_course
 from espanol.site import build_site, site_data
-from espanol.site_assets import Resources, split_site, study_videos
+from espanol.site_assets import Resources, split_site, study_video_series, study_videos
 from espanol.site_budget import check_budget
 from espanol.wordcards import load_cards
 
@@ -98,7 +98,10 @@ def test_hydration_preserves_every_field_and_answer(deployed):
                 assert (out / 'a' / f'{digest}.mp3').read_bytes() == source
             unit['recordedQuestions'] = manifest['questions']
             unit['recordedPreviews'] = manifest['previews']
-    expected['videos'] = study_videos(Path('content/video_lessons'), Resources(out)) + expected['videos']
+    lessons = Path('content/video_lessons')
+    study = study_videos(lessons, Resources(out))
+    expected['videoSeries'] = study_video_series(lessons / 'series', study)
+    expected['videos'] = study + expected['videos']
     expected.setdefault('audio', {})
     assert shell == expected
     assert common['words'] == [L['words'] for L in shell['lessons']]
@@ -115,6 +118,19 @@ def test_study_video_is_loaded_on_demand_with_context_and_media(deployed):
     for field in ('src', 'poster'):
         path = out / player[field]
         assert hashlib.sha256(path.read_bytes()).hexdigest() == path.stem
+
+
+def test_video_series_publishes_only_the_available_episode(deployed):
+    out, shell, _ = deployed
+    series = next(item for item in shell['videoSeries'] if item['id'] == 'extra-espanol')
+    assert series['level'] == 'A2'
+    assert len(series['episodes']) == 13
+    first, *planned = series['episodes']
+    assert first == {'title': 'La llegada de Sam', 'video': 'lesson-extra-01'}
+    assert all(episode['title'] and episode['video'] is None for episode in planned)
+    assert next(video for video in shell['videos'] if video['id'] == first['video'])['_data']
+    assert not (out / 'd/videos/lesson-extra-02').exists()
+    assert next(video for video in shell['videos'] if video['id'] == 'desayuno')['level'] == 'A1'
 
 
 def test_extra_episode_includes_its_study_captions_in_public_site_data(deployed):

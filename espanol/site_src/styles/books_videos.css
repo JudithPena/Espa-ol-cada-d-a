@@ -4,6 +4,11 @@
 .vseg summary { cursor: pointer; font-weight: 700; color: var(--accent); }
 .vseg ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 15px; }
 
+.mcard.video-episode-card { grid-template-columns: 2.5rem minmax(0, 1fr) 1rem; gap: 12px; min-height: 70px; }
+.video-episode-number { text-align: center; color: var(--accent); font-size: 1.2rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.video-episode-card:disabled { opacity: 1; cursor: default; color: var(--muted); background: var(--sunken); box-shadow: none; }
+.video-episode-card:disabled .video-episode-number { color: inherit; }
+
 .study-video { margin-top: 10px; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
 .study-video-stage { background: #121721; }
 .study-video-frame { position: relative; width: 100%; }

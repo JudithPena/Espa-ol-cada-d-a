@@ -120,6 +120,28 @@ def study_videos(directory: Path, resources: Resources) -> list[dict]:
     return videos
 
 
+def study_video_series(directory: Path, videos: list[dict]) -> list[dict]:
+    """Build the series catalog from published lessons and planned episodes."""
+    available = {video['id'] for video in videos}
+    series = []
+    episode_ids = set()
+    for path in sorted(directory.glob('*.json')):
+        catalog = json.loads(path.read_text(encoding='utf-8'))
+        title, level, entries = catalog['title'].strip(), catalog['level'], catalog['episodes']
+        if not re.fullmatch(r'[a-z0-9-]+', path.stem) or not title or level not in LEVELS or not entries:
+            raise ValueError(f'{path}: неверное имя, заголовок, уровень или список серий')
+        episodes = []
+        for entry in entries:
+            lesson, episode_title = entry['lesson'], entry['title'].strip()
+            if not re.fullmatch(r'[a-z0-9-]+', lesson) or not episode_title or lesson in episode_ids:
+                raise ValueError(f'{path}: неверный или повторяющийся идентификатор серии {lesson!r}')
+            episode_ids.add(lesson)
+            video = f'lesson-{lesson}'
+            episodes.append({'title': episode_title, 'video': video if video in available else None})
+        series.append({'id': path.stem, 'title': title, 'level': level, 'episodes': episodes})
+    return series
+
+
 def split_site(site: dict, output: Path, *, books_only: bool = False, video_lessons: Path | None = None) -> dict:
     """Create deployment resources from the already validated in-memory course.
 
@@ -183,7 +205,9 @@ def split_site(site: dict, output: Path, *, books_only: bool = False, video_less
         unit.clear()
         unit.update(meta, _data=ref)
     if video_lessons is not None:
-        shell['videos'] = study_videos(video_lessons, resources) + shell['videos']
+        interactive_videos = study_videos(video_lessons, resources)
+        shell['videoSeries'] = study_video_series(video_lessons / 'series', interactive_videos)
+        shell['videos'] = interactive_videos + shell['videos']
     for video in shell['videos']:
         ref = resources.json(f'd/videos/{video["id"]}', video, 'video')
         meta = {k: v for k, v in video.items() if k not in ('segments', 'player')}

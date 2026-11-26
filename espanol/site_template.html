@@ -83,6 +83,11 @@ h2 + .btn.wide, h2 + .muted { margin-top: 10px; display: flex; }
 .vseg summary { cursor: pointer; font-weight: 700; color: var(--accent); }
 .vseg ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 15px; }
 
+.mcard.video-episode-card { grid-template-columns: 2.5rem minmax(0, 1fr) 1rem; gap: 12px; min-height: 70px; }
+.video-episode-number { text-align: center; color: var(--accent); font-size: 1.2rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.video-episode-card:disabled { opacity: 1; cursor: default; color: var(--muted); background: var(--sunken); box-shadow: none; }
+.video-episode-card:disabled .video-episode-number { color: inherit; }
+
 .study-video { margin-top: 10px; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
 .study-video-stage { background: #121721; }
 .study-video-frame { position: relative; width: 100%; }
@@ -3202,7 +3207,7 @@ function topBar() {
 function tabsBar() {
   const due = dueWords().length;
   const t = (id, ico, label, badge = "") => `<button class="tab" data-tab="${id}" ${view.tab === id ? 'aria-current="page"' : ""}><span class="ico">${ico}</span>${label}${badge}</button>`;
-  const homeTab = `<button class="tab" data-tab="home" ${["home", "grammar", "videos", "video", "local-video", "books", "book-level", "book-chapters", "book"].includes(view.tab) ? 'aria-current="page"' : ""}><span class="ico">🏠</span>Главная</button>`;
+  const homeTab = `<button class="tab" data-tab="home" ${["home", "grammar", "videos", "video-level", "video-series", "video", "local-video", "books", "book-level", "book-chapters", "book"].includes(view.tab) ? 'aria-current="page"' : ""}><span class="ico">🏠</span>Главная</button>`;
   return `<nav class="tabs" aria-label="Разделы"><div class="wrap">
     ${homeTab}${t("course", "🗺️", "Курс")}${t("review", "🔁", "Повторить", due ? `<span class="badge">${due > 99 ? "99+" : due}</span>` : "")}
     ${t("words", "📚", "Слова")}${t("stats", "📈", "Прогресс")}
@@ -3479,23 +3484,92 @@ function gradeGrammar(unit, group, values) {
   save();
 }
 
+const VIDEO_TABS = ["videos", "video-level", "video-series", "video"];
+const allVideosBack = '<button class="btn ghost sm back" data-tab="videos">← Все уровни</button>';
+const videoById = id => COURSE.videos.find(video => video.id === id);
+const videoSeries = () => COURSE.videoSeries || [];
+const videoSeriesById = id => videoSeries().find(series => series.id === id);
+const videoSeriesFor = id => videoSeries().find(series => series.episodes.some(episode => episode.video === id));
+const standaloneVideos = level => COURSE.videos.filter(video => video.level === level && !videoSeriesFor(video.id));
+
+function videoRoute(level, seriesId, videoId) {
+  const video = videoById(videoId);
+  const series = video ? videoSeriesFor(video.id) : videoSeriesById(seriesId);
+  view.videoLevel = series?.level || video?.level || (level === "A0" || BOOK_LEVELS.includes(level) ? level : null);
+  view.videoSeries = series?.id || null;
+  view.video = video?.id || null;
+  view.tab = video ? "video" : series ? "video-series" : view.videoLevel ? "video-level" : "videos";
+}
+
+function videoGo(level, series, video) {
+  videoRoute(level, series, video);
+  render();
+  window.scrollTo(0, 0);
+}
+
+function restoreVideoRoute(state) {
+  if (!VIDEO_TABS.includes(state.tab)) return;
+  videoRoute(state.tab === "videos" ? null : state.videoLevel,
+    state.tab === "video-series" || state.tab === "video" ? state.videoSeries : null,
+    state.tab === "video" ? state.video : null);
+}
+
 function videosView() {
+  const series = videoSeries();
+  const levels = [...COURSE.videos, ...series].some(item => item.level === "A0") ? ["A0", ...BOOK_LEVELS] : BOOK_LEVELS;
+  const cards = levels.map(level => {
+    const count = standaloneVideos(level).length + series.filter(item => item.level === level).length;
+    return `<button class="lvl" data-video-level="${level}"><b>${level}</b><small>${count} ${plural(count, "материал", "материала", "материалов")}</small></button>`;
+  }).join("");
   return `<button class="btn ghost sm back" data-tab="home">← Главная</button><h2>🎬 Разбор видео</h2>
+    <p class="muted">Выберите уровень</p><div class="levels">${cards}</div>
     <div class="menu">
-      ${COURSE.videos.map(v => {
-        const title = v.interactive ? v.title : `№${v.n}. ${v.title}`;
-        const detail = v.interactive ? `${v.level} · Интерактивные субтитры` : `${v.segments.length} ${plural(v.segments.length, "фраза", "фразы", "фраз")}`;
-        return `<button class="mcard" data-video="${esc(v.id)}"><span class="mi">🎬</span><span><b>${esc(title)}</b><small>${esc(detail)}</small></span><span aria-hidden="true">›</span></button>`;
-      }).join("")}
       <button class="mcard" data-tab="local-video"><span class="mi" aria-hidden="true">▶</span><span><b>Открыть своё видео</b><small>Видеофайл и файл с разбором</small></span><span aria-hidden="true">›</span></button>
     </div>`;
 }
 
+function videoSeriesAvailability(series) {
+  return `${series.episodes.filter(episode => episode.video).length} из ${series.episodes.length} серий можно посмотреть`;
+}
+
+function videoLevelView() {
+  const level = view.videoLevel;
+  const series = videoSeries().filter(item => item.level === level).map(item =>
+    `<button class="mcard" data-video-series="${esc(item.id)}"><span class="mi" aria-hidden="true">🎬</span><span><b lang="es">${esc(item.title)}</b><small>${videoSeriesAvailability(item)}</small></span><span aria-hidden="true">›</span></button>`);
+  const videos = standaloneVideos(level).map(video => {
+    const title = video.interactive ? video.title : `№${video.n}. ${video.title}`;
+    const count = video.segments.length;
+    const detail = video.interactive ? "Интерактивные субтитры" : `${count} ${plural(count, "фраза", "фразы", "фраз")}`;
+    return `<button class="mcard" data-video="${esc(video.id)}"><span class="mi" aria-hidden="true">🎬</span><span><b>${esc(title)}</b><small>${detail}</small></span><span aria-hidden="true">›</span></button>`;
+  });
+  const cards = series.concat(videos).join("");
+  return `${allVideosBack}<h2>Видео · ${esc(level)}</h2>${cards ? `<div class="menu">${cards}</div>` : '<p class="muted">На этом уровне пока нет видео.</p>'}`;
+}
+
+function videoLevelBack(level) {
+  return level ? `<button class="btn ghost sm back" data-video-level="${esc(level)}">← Видео уровня ${esc(level)}</button>` : allVideosBack;
+}
+
+function videoSeriesView() {
+  const series = videoSeriesById(view.videoSeries);
+  const episodes = series.episodes.map(({title, video}, index) => {
+    const number = String(index + 1).padStart(2, "0");
+    const status = video ? "Смотреть серию" : "Пока недоступна";
+    return `<button type="button" class="mcard video-episode-card" ${video ? `data-video="${esc(video)}"` : "disabled"}>
+      <span class="video-episode-number">${number}</span><span><b lang="es">${esc(title)}</b><small>${status}</small></span>
+      <span aria-hidden="true">${video ? "›" : ""}</span></button>`;
+  }).join("");
+  return `${videoLevelBack(series.level)}<h2 lang="es">${esc(series.title)}</h2>
+    <p class="muted">${esc(series.level)} · ${videoSeriesAvailability(series)}</p><div class="menu">${episodes}</div>`;
+}
+
 function videoView() {
-  const v = COURSE.videos.find(x => x.id === view.video);
-  if (!v) { view.tab = "videos"; return videosView(); }
-  if (v.interactive) return studyVideoView(v);
-  return `<button class="btn ghost sm back" data-tab="videos">← Все разборы</button><h2>№${v.n}. ${esc(v.title)}</h2>
+  const v = videoById(view.video);
+  if (!v) { videoRoute(); return videosView(); }
+  const series = videoSeriesFor(v.id);
+  const back = series ? `<button class="btn ghost sm back" data-video-series="${esc(series.id)}">← Все серии</button>` : videoLevelBack(v.level);
+  if (v.interactive) return studyVideoView(v, back);
+  return `${back}<h2>№${v.n}. ${esc(v.title)}</h2>
     <a class="btn wide" href="${esc(v.url)}" target="_blank" rel="noopener">▶ Смотреть видео</a>
     ${v.segments.map(s => `<section class="vseg">
       <div class="es">${playBtn(s.es)} ${esc(s.es)}</div>
@@ -3510,7 +3584,7 @@ const studyWordPattern = /\p{L}[\p{L}\p{M}]*/gu;
 
 function localStudyVideoView() {
   if (localStudyVideo) return studyVideoView(localStudyVideo);
-  return `<button class="btn ghost sm back" data-tab="videos">← Все видео</button><h2>Открыть своё видео</h2>
+  return `${allVideosBack}<h2>Открыть своё видео</h2>
     <form class="vseg study-video-form" data-local-study-video>
       <p class="muted">Выбери видео и файл разбора для этой серии. Файлы остаются на устройстве.</p>
       <label>Видеофайл<input name="video" type="file" accept="video/*,.mp4,.webm" required></label>
@@ -3556,11 +3630,11 @@ async function openLocalStudyVideo(form) {
   }
 }
 
-function studyVideoView(lesson) {
+function studyVideoView(lesson, back = allVideosBack) {
   const {poster, file, automatic, youtube} = lesson.player;
   const fullscreen = `<button type="button" class="study-video-icon" data-study-fullscreen
     aria-label="Во весь экран с субтитрами" title="Во весь экран с субтитрами"><span aria-hidden="true">⛶</span></button>`;
-  return `<button class="btn ghost sm back" data-tab="videos">← Все видео</button>
+  return `${back}
     ${file ? '<button class="btn ghost sm back" data-reset-local-video>Выбрать другие файлы</button>' : ""}
     <h2 lang="es">${esc(lesson.title)}</h2>
     ${automatic ? '<p class="muted study-video-note">Субтитры и перевод подготовлены автоматически.</p>' : ""}
@@ -5196,10 +5270,13 @@ function render() {
 const NAV_STATE_KEY = "espanol_nav_state";
 let navCur = null, navRestoring = false, navSkipPop = false, pendingGrammarResume = null;
 function navKey() {
-  return { tab: view.tab, level: view.level || null, grammar: view.grammar || null, video: view.video || null,
+  const inVideoCatalog = VIDEO_TABS.includes(view.tab);
+  return { tab: view.tab, level: view.level || null, grammar: view.grammar || null,
+    video: inVideoCatalog ? view.video || null : null, videoLevel: inVideoCatalog ? view.videoLevel || null : null,
+    videoSeries: inVideoCatalog ? view.videoSeries || null : null,
     bookLevel: view.bookLevel || null, book: view.book || null, bookChapter: view.bookChapter || null, mode: G ? "grammar" : S ? "lesson" : "" };
 }
-const NAV_KEYS = ["tab", "level", "grammar", "video", "bookLevel", "book", "bookChapter", "mode"];
+const NAV_KEYS = ["tab", "level", "grammar", "video", "videoLevel", "videoSeries", "bookLevel", "book", "bookChapter", "mode"];
 const navSame = (a, b) => !!a && !!b && NAV_KEYS.every(k => (a[k] || null) === (b[k] || null));
 const navUrl = () => location.pathname + location.search + bookHash();
 function navSave(key) {
@@ -5219,12 +5296,11 @@ function navMigrate(state) {
 function navRestore() {
   const st = navMigrate(navSaved());
   if (!st || BOOK_TABS.includes(st.tab)) return;
-  const validTabs = ["home", "course", "grammar", "videos", "video", "local-video", "review", "words", "stats"];
+  const validTabs = ["home", "course", "grammar", ...VIDEO_TABS, "local-video", "review", "words", "stats"];
   view.tab = validTabs.includes(st.tab) ? st.tab : "home";
   view.level = st.level || null;
   view.grammar = st.grammar && COURSE.grammar?.some(u => u.id === st.grammar) ? st.grammar : null;
-  view.video = st.video && COURSE.videos?.some(v => v.id === st.video) ? st.video : null;
-  if (view.tab === "video" && !view.video) view.tab = "videos";
+  restoreVideoRoute(st);
   if (view.tab === "grammar" && view.grammar && st.mode === "grammar") pendingGrammarResume = view.grammar;
 }
 function navSync() {
@@ -5256,7 +5332,8 @@ window.addEventListener("popstate", e => {
   if (st.mode) { navCur = st; history.back(); return; }   // запись урока, в который уже не вернуться (вперёд после выхода)
   if (!bookSync()) {
     view.tab = BOOK_TABS.includes(st.tab) ? "home" : st.tab || "home";
-    view.level = st.level || null; view.grammar = st.grammar || null; view.video = st.video || null;
+    view.level = st.level || null; view.grammar = st.grammar || null;
+    restoreVideoRoute(st);
     view.bookLevel = view.book = view.bookChapter = null;
   }
   view.confirmReset = false;
@@ -5286,7 +5363,9 @@ function renderView() {
     if (S.state?.result) wrapWords($(".pfoot .fb"));
     return;
   }
-  const body = { home: homeView, course: courseView, grammar: grammarView, videos: videosView, video: videoView, "local-video": localStudyVideoView, books: booksView, "book-level": bookLevelView, "book-chapters": bookChaptersView, book: bookView, review: reviewView, words: wordsView, stats: statsView }[view.tab]();
+  const body = { home: homeView, course: courseView, grammar: grammarView, videos: videosView,
+    "video-level": videoLevelView, "video-series": videoSeriesView, video: videoView, "local-video": localStudyVideoView,
+    books: booksView, "book-level": bookLevelView, "book-chapters": bookChaptersView, book: bookView, review: reviewView, words: wordsView, stats: statsView }[view.tab]();
   app.innerHTML = `${topBar()}<main><div class="wrap">${body}</div></main>${tabsBar()}`;
   if (view.tab === "video" || view.tab === "local-video") {
     const player = app.querySelector("[data-study-video]");
@@ -5566,7 +5645,10 @@ document.addEventListener("click", e => {
   if (d.bookNav === "levels") return bookGo();
   if (d.bookNav === "level") return bookGo(view.bookLevel);
   if (d.bookNav === "chapters") return bookGo(view.bookLevel, view.book);
-  if (d.video) { view.video = d.video; view.tab = "video"; render(); window.scrollTo(0, 0); return; }
+  if (d.videoLevel) return videoGo(d.videoLevel);
+  if (d.videoSeries) return videoGo(null, d.videoSeries);
+  if (d.video) return videoGo(null, null, d.video);
+  if (d.tab === "videos") return videoGo();
   if (d.tab) { if (d.tab === "books") return bookGo(); if (d.tab === "course") view.level = null; if (d.tab === "grammar") view.grammar = null; view.tab = d.tab; view.confirmReset = false; render(); window.scrollTo(0, 0); return; }
   if (d.lesson != null) {
     const i = +d.lesson;
