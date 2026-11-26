@@ -104,7 +104,8 @@ def study_videos(directory: Path, resources: Resources) -> list[dict]:
         else:
             if src:
                 url = urlsplit(src)
-                if not (re.fullmatch(r'/media/[a-z0-9-]+\.mp4', src) or (url.scheme == 'https' and url.hostname)):
+                if not (re.fullmatch(r'/media/[a-z0-9-]+\.mp4(?:\?v=[0-9]+)?', src)
+                        or (url.scheme == 'https' and url.hostname)):
                     raise ValueError(f'{path}: source должен быть прямой HTTPS-ссылкой или маршрутом /media/*.mp4')
             else:
                 src = resources.write('v', path.with_suffix('.mp4').read_bytes(), 'mp4')
