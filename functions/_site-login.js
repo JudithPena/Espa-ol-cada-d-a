@@ -125,6 +125,7 @@ export function loginPage(status, head, code = 200) {
 <div id="telegram"></div><div id="actions"><button id="refresh" type="button" hidden>Проверить статус</button>
 <button id="change" type="button" hidden>Войти другим аккаунтом</button></div></main><script>${script}</script></body></html>`, {
     status: code, headers: {"Content-Type": "text/html; charset=utf-8", "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex",
-      "Content-Security-Policy": "default-src 'none'; script-src 'unsafe-inline' https://telegram.org; style-src 'unsafe-inline'; frame-src https://oauth.telegram.org; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"},
+      // The legacy Telegram widget evaluates its fixed data-onauth callback on this login page.
+      "Content-Security-Policy": "default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' https://telegram.org; style-src 'unsafe-inline'; frame-src https://oauth.telegram.org; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"},
   });
 }
