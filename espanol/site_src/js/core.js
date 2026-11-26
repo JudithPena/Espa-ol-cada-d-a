@@ -264,10 +264,13 @@ function pickVoice() {
   TTS.voice = vs.find(v => /^es[-_]ES/i.test(v.lang)) || vs.find(v => /^es/i.test(v.lang)) || null;
 }
 if (SPEECH) { pickVoice(); speechSynthesis.addEventListener?.("voiceschanged", pickVoice); }
+function grammarRecordingId(text) {
+  return typeof gUnit === "function" ? gUnit()?.recordedAudio?.[clean(text)] : null;
+}
 function audioId(text, voice) {
   const key = clean(text), spoken = voice ? `@${voice}|${key}` : null;
   const recorded = LESSONS[S?.li]?.recordedAudio;
-  const grammarRecording = typeof gUnit === "function" ? gUnit()?.recordedAudio?.[key] : null;
+  const grammarRecording = grammarRecordingId(key);
   return grammarRecording || (spoken && (recorded?.[spoken] || AUDIO[spoken])) || recorded?.[key] || AUDIO[key] || null;
 }
 const canSay = (text, voice) => !!text && (!!audioId(text, voice) || (SPEECH && (TTS.voice || (pickVoice(), TTS.voice))));
@@ -276,7 +279,7 @@ const canSay = (text, voice) => !!text && (!!audioId(text, voice) || (SPEECH && 
 let player = null, audioQueue = [], clipGen = 0;
 function hush() {
   clipGen++;
-  if (player) { player.onended = player.onerror = null; try { player.pause(); } catch (e) {} }
+  if (player) { player.onended = player.onerror = null; try { player.pause(); } catch (e) {} if (player.hasAttribute?.("data-grammar-recording")) { player.removeAttribute("data-grammar-recording"); player.remove(); } }
   if (SPEECH) { try { speechSynthesis.cancel(); } catch (e) {} }
 }
 function stopSpeech() {
@@ -293,13 +296,28 @@ function playNext() {
   const next = audioQueue.shift();
   if (!next) return;
   player = player || new Audio();
+  if (next.grammarRecording) {
+    player.hidden = true;
+    player.dataset.grammarRecording = "ElevenLabs";
+    if (!player.isConnected) document.body.append(player);
+  }
   player.onended = playNext;
   // Запись не загрузилась: испанский голос телефона, если он есть; иначе задание на слух покажет «Запись не
   // загрузилась» и «Попробовать снова» (ошибка ученика это не ошибка).
-  player.onerror = () => { player.onerror = null; if (!speakText(next.text, next.slow)) audioTrouble(next.text, "fail"); playNext(); };
+  player.onerror = () => {
+    player.onerror = null;
+    if (next.grammarRecording) toast("Запись ElevenLabs не загрузилась. Попробуй ещё раз.");
+    else if (!speakText(next.text, next.slow)) audioTrouble(next.text, "fail");
+    playNext();
+  };
   player.src = `a/${next.id}.mp3`;
   setRate(next.slow ? 0.7 : 1);
-  player.play()?.catch?.(err => { if (err?.name === "NotAllowedError") audioTrouble(next.text, "blocked"); });
+  player.play()?.catch?.(err => {
+    if (err?.name === "NotAllowedError") {
+      if (next.grammarRecording) toast("Нажми кнопку ещё раз для воспроизведения записи.");
+      else audioTrouble(next.text, "blocked");
+    }
+  });
 }
 // Звук задания на слух не включился: статус на экране задания (только если это его фраза и ответа ещё нет).
 function audioTrouble(text, kind) {
@@ -345,7 +363,7 @@ function say(text, { slow = false, queue = false, pitch = 1, voice = null } = {}
   if (!queue) stopSpeech();
   const id = audioId(text, voice);
   if (id) {
-    audioQueue.push({ id, slow, text });
+    audioQueue.push({ id, slow, text, grammarRecording: !!grammarRecordingId(text) });
     if (!queue || !player || player.paused || player.ended) playNext();
     return;
   }
@@ -357,7 +375,7 @@ function say(text, { slow = false, queue = false, pitch = 1, voice = null } = {}
     speechSynthesis.speak(u);
   } catch (e) {}
 }
-const playBtn = (text, cls = "") => `<button class="play ${cls}" data-say="${esc(text)}" aria-label="Послушать">▶</button>`;
+const playBtn = (text, cls = "") => `<button class="play ${cls}" data-say="${esc(text)}" ${grammarRecordingId(text) ? 'title="ElevenLabs · Daniel"' : ""} aria-label="Послушать">▶</button>`;
 const slowBtn = text => `<button class="play slow" data-slow data-say="${esc(text)}" aria-label="Послушать медленно">🐢</button>`;
 
 /* ================================================================ диалог (общий компонент для всех уровней) */
