@@ -132,7 +132,6 @@ function readChapter(book, chapter, readings) {
     cover: image ? chapterCover(book, image) : "",
     intro: `<p class="book-byline">${esc(book.title)} · ${esc(book.author)}${chapter.day ? ` · ${esc(chapter.day)}` : ""}</p>`,
     html: `${blocks.map((block, index) => passage(block, index, blocks.length)).join("")}
-      ${chapter.summary ? `<details class="panel reader-summary"><summary>Chapter recap</summary><div lang="ru">${paragraphHTML(chapter.summary)}</div></details>` : ""}
       <nav class="reader-pages" aria-label="Chapters">
         ${prev ? `<a class="back" href="${chapterUrl(book, prev.number)}">← ${esc(chapterName(prev))}</a>` : ""}
         <a class="back" href="${contents(book)}">Contents</a>
@@ -189,10 +188,10 @@ export const englishBooksCSS = `
 .reader-part { scroll-margin-top: 12px; overflow-wrap: anywhere; }
 .reader-part h2 { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
 .reader-original { font: 500 clamp(17px, 4vw, 21px)/1.57 Georgia, serif; }
-.reader-original p + p, .reader-translation p + p, .reader-extra p + p, .reader-summary p + p { margin-top: .58em; }
-.reader-part details, .reader-summary { margin-top: 11px; }
-.reader-part summary, .reader-summary summary { cursor: pointer; padding-block: 9px; min-height: 42px; font-weight: 650; color: var(--accent); }
-.reader-translation, .reader-extra > div, .reader-summary > div { padding: 9px 12px; background: var(--bg); border-radius: 8px; }
+.reader-original p + p, .reader-translation p + p, .reader-extra p + p { margin-top: .58em; }
+.reader-part details { margin-top: 11px; }
+.reader-part summary { cursor: pointer; padding-block: 9px; min-height: 42px; font-weight: 650; color: var(--accent); }
+.reader-translation, .reader-extra > div { padding: 9px 12px; background: var(--bg); border-radius: 8px; }
 .reader-subhead { font-size: 15px; margin: 14px 0 0; }
 .reader-notes li { margin-block: 6px; }
 .reader-notes li, .book-term { scroll-margin-block: 22px 86px; }

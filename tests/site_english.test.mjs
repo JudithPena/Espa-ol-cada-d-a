@@ -99,8 +99,10 @@ test("the English edition requires a verified owner and keeps its choice outside
   const prologue = await (await get(killingMoon + "&chapter=0")).text();
   assert.match(prologue, /<h1>Prologue<\/h1>/);
   assert.match(prologue, /<details><summary>Translation<\/summary>/);
+  assert.match(prologue, /<div class="reader-translation" lang="ru">[\s\S]*?<strong>налитым кровью<\/strong>/);
   assert.match(prologue, /id="word-popover"/);
   assert.match(prologue, /&amp;chapter=1">Chapter 1 →/);
+  assert.doesNotMatch(prologue, /Chapter recap/);
   const chapter7 = await (await get(killingMoon + "&chapter=7")).text();
   assert.match(chapter7, /<h1>Chapter 7<\/h1>/);
   assert.match(chapter7, /&amp;chapter=6">← Chapter 6 · Life on Mars/);
@@ -119,6 +121,7 @@ test("the English edition requires a verified owner and keeps its choice outside
     const chapter = await chapterPage.text();
     assert.ok(chapter.includes(`<h1>Chapter ${n}</h1>`), n);
     assert.match(chapter, /<details><summary>Translation<\/summary>/);
+    assert.doesNotMatch(chapter, /Chapter recap/);
     assert.match(chapter, /<h3 class="reader-subhead">Vocabulary<\/h3>/);
     assert.match(chapter, /class="panel english-book-hero english-chapter-hero"/);
     assert.ok(chapter.includes(`chapter-${String(n).padStart(2, "0")}-cover.webp`), n);
@@ -135,6 +138,8 @@ test("the English edition requires a verified owner and keeps its choice outside
       assert.match(firstPart, /data-note-term[^>]*>clutter<\/button>/);
       assert.match(firstPart, /data-note-term[^>]*>dawn<\/button>/);
       assert.doesNotMatch(firstPart, /data-note-term[^>]*>(?:warm|scent|good|tea|flow through|dawn bright and clear)<\/button>/);
+      assert.match(firstPart, /<strong>занялся<\/strong>/);
+      assert.match(firstPart, /<strong>капля<\/strong> варенья/);
     }
   }
 
