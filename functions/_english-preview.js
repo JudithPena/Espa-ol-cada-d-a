@@ -1,3 +1,5 @@
+import {englishBooks, englishBookCount, englishBooksCSS} from "./_english-books.js";
+
 const sections = {
   home: {label: "Home", icon: "🏠", title: "English Every Day"},
   course: {label: "Course", icon: "🗺️", title: "English course", description: "Lessons, dialogues and practice activities are in preparation."},
@@ -18,12 +20,14 @@ const sectionUrl = (section, level) => section === "home" ? "/english/" :
   `/english/?section=${section}${level ? `&amp;level=${level}` : ""}`;
 
 function levelGrid(section) {
-  return `<div class="levels">${levelsBySection[section].map(level => `
-    <a class="level" href="${sectionUrl(section, level)}"><strong>${level}</strong><small>Coming soon</small></a>`).join("")}</div>`;
+  return `<div class="levels">${levelsBySection[section].map(level => {
+    const count = section === "books" ? englishBookCount(level) : 0;
+    return `<a class="level" href="${sectionUrl(section, level)}"><strong>${level}</strong><small>${count ? `${count} book` : "Coming soon"}</small></a>`;
+  }).join("")}</div>`;
 }
 
 function homeContent() {
-  return `<p class="muted">Owner preview. English learning materials are in preparation.</p>
+  return `<p class="muted">Owner preview.</p>
     <h2>Course levels</h2>${levelGrid("course")}
     <h2>More ways to learn</h2><div class="resources">${resources.map(key => {
       const section = sections[key];
@@ -119,21 +123,25 @@ export function englishPage(url, head) {
   const key = Object.hasOwn(sections, requested) ? requested : "home";
   const requestedLevel = url.searchParams.get("level");
   const level = levelsBySection[key]?.includes(requestedLevel) ? requestedLevel : null;
-  const title = sections[key].title + (level ? ` · ${level}` : "");
-  const back = level ? sectionUrl(key) : resources.includes(key) ? sectionUrl("home") : null;
+  const bookPage = key === "books" ? englishBooks(url.searchParams, level) : null;
+  const title = bookPage?.title ?? (sections[key].title + (level ? ` · ${level}` : ""));
+  const back = bookPage?.back ?? (level ? sectionUrl(key) : resources.includes(key) ? sectionUrl("home") : null);
+  const backLabel = bookPage?.backLabel ?? (level ? "All levels" : "Home");
   const active = resources.includes(key) ? "home" : key;
+  const heading = `<h1>${title}</h1>${bookPage?.intro ?? ""}`;
+  const hero = bookPage?.cover ? `<div class="panel english-book-hero">${bookPage.cover}<div>${heading}</div></div>` : heading;
   return new Response(head ? null : `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>${title}</title><style>${css}</style></head><body>
+<title>${title}</title><style>${css}${key === "books" ? englishBooksCSS : ""}</style></head><body>
 <header class="top"><div class="wrap"><a class="brand" href="/english/">English <span>Every Day</span></a></div></header>
-<main class="wrap">${back ? `<a class="back" href="${back}">← ${level ? "All levels" : "Home"}</a>` : ""}
-  <h1>${title}</h1>${content(key, level)}
+<main class="wrap">${back ? `<a class="back" href="${back}">← ${backLabel}</a>` : ""}
+  ${hero}${bookPage?.html ?? content(key, level)}
 </main>${navigation(active)}</body></html>`, {
     headers: {
       "Content-Type": "text/html; charset=utf-8",
       "Cache-Control": "private, no-store",
       "X-Robots-Tag": "noindex",
-      "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+      "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
     },
   });
 }

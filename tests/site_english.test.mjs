@@ -6,6 +6,8 @@ const origin = "https://espanolcadadia.pages.dev";
 const session = "__Host-ecd-session=test";
 const preference = "__Host-ecd-course=english";
 const env = {SITE_ACCESS_REQUIRED: "1"};
+const englishBook = "/english/?section=books&level=B2&book=the-screaming-staircase";
+const coverPath = "/english/assets/the-screaming-staircase/cover-generated.webp";
 
 test("the English edition requires a verified owner and keeps its choice outside learning progress", async t => {
   let owner = true;
@@ -32,10 +34,14 @@ test("the English edition requires a verified owner and keeps its choice outside
 
   assert.equal((await get("/english/", preference)).status, 401);
   assert.equal((await get("/english/", session, {})).status, 404);
+  assert.equal((await get(coverPath, preference)).status, 401);
+  assert.equal((await get(coverPath, session, {})).status, 404);
   assert.equal(requests.length, 0);
 
   owner = false;
   assert.equal((await get("/english/?section=books")).status, 403);
+  assert.equal((await get(englishBook + "&chapter=1")).status, 403);
+  assert.equal((await get(coverPath)).status, 403);
   assert.equal((await select("english")).status, 403);
   assert.equal(await (await get("/", `${session}; ${preference}`)).text(), "Spanish site");
 
@@ -66,6 +72,27 @@ test("the English edition requires a verified owner and keeps its choice outside
     if (query === "progress") assert.match(html, /name="edition" value="spanish"/);
   }
   assert.equal(await (await get("/english/", session, env, "HEAD")).text(), "");
+
+  const library = await (await get("/english/?section=books&level=B2")).text();
+  assert.match(library, /Jonathan Stroud · 26 chapters/);
+  const contents = await (await get(englishBook)).text();
+  assert.match(contents, /<h1>The Screaming Staircase<\/h1>/);
+  assert.equal([...contents.matchAll(/<strong>Chapter \d+<\/strong>/g)].length, 26);
+  assert.equal([...contents.matchAll(/&amp;chapter=\d+/g)].length, 12);
+  assert.equal(await (await get(englishBook + "&chapter=13")).text(), contents);
+  const cover = await get(coverPath);
+  assert.equal(cover.status, 200);
+  assert.equal(cover.headers.get("Cache-Control"), "private, no-store");
+  for (let n = 1; n <= 12; n++) {
+    const chapter = await (await get(englishBook + "&chapter=" + n)).text();
+    assert.ok(chapter.includes(`<h1>Chapter ${n}</h1>`), n);
+    assert.match(chapter, /<details><summary>Translation<\/summary>/);
+    assert.match(chapter, /<h3 class="reader-subhead">Vocabulary<\/h3>/);
+    const ids = Array.from(chapter.matchAll(/\bid="([^"]+)"/g), match => match[1]);
+    const targets = new Set(ids);
+    assert.equal(ids.length, targets.size, n);
+    assert.ok([...chapter.matchAll(/href="#([^"]+)"/g)].every(([, target]) => targets.has(target)), n);
+  }
 
   const exited = await select("spanish");
   assert.equal(exited.status, 303);

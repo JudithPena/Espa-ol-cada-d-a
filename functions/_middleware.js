@@ -1,5 +1,6 @@
 import { loginPage } from "./_site-login.js";
 import { englishPage } from "./_english-preview.js";
+import { englishBookAssets } from "./_english-books.js";
 
 const BOT_API = "https://espanol-cada-dia-bot.zhurnal.workers.dev";
 const SITE_ORIGIN = "https://espanolcadadia.pages.dev";
@@ -44,7 +45,10 @@ export async function onRequest(context) {
   const {request, env} = context;
   const url = new URL(request.url);
   const {pathname} = url;
-  const english = pathname === englishPath || pathname === "/english";
+  const englishPageRequest = pathname === englishPath || pathname === "/english";
+  const assetPath = pathname.replace(/%([a-f\d]{2})/gi, (_, hex) => String.fromCharCode(Number.parseInt(hex, 16)));
+  const englishAssetRequest = assetPath.replaceAll("\\", "/").toLowerCase().startsWith(englishBookAssets);
+  const english = englishPageRequest || englishAssetRequest;
   if (env.SITE_ACCESS_REQUIRED !== "1") return english ? json({status: "not-found"}, 404) : context.next();
   const home = pathname === "/" || pathname === "/index.html";
   const readPage = request.method === "GET" || request.method === "HEAD";
@@ -52,7 +56,7 @@ export async function onRequest(context) {
     .split(";").some(cookie => cookie.trim() === editionCookie);
   try {
     if (english && !readPage) {
-      if (request.method !== "POST") return json({status: "method-not-allowed"}, 405);
+      if (request.method !== "POST" || !englishPageRequest) return json({status: "method-not-allowed"}, 405);
       if (request.headers.get("Origin") !== url.origin) return json({status: "forbidden"}, 403);
     }
     if (pathname.startsWith("/auth/")) {
@@ -84,9 +88,9 @@ export async function onRequest(context) {
         if (progress?.status === 401) return json({status: "sign-in-required"}, 401);
         if (!accessInfo) return json({status: "unavailable"}, 503);
         if (!owner) return json({status: "forbidden"}, 403);
-        return readPage ? englishPage(url, request.method === "HEAD") : await selectEdition(request);
+        if (englishPageRequest) return readPage ? englishPage(url, request.method === "HEAD") : await selectEdition(request);
       }
-      if (owner) return editionRedirect(englishPath, 302);
+      if (englishPreferred && owner) return editionRedirect(englishPath, 302);
     }
     const original = await context.next();
     const response = new Response(original.body, original);

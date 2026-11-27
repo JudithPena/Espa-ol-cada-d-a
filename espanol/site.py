@@ -1183,6 +1183,9 @@ def build_site(course: Course, cards: dict[str, WordCard], out: str | Path, unit
     site = site_data(course, cards, units, videos if fragment else None, preview)
     out = Path(out)
     if not fragment:
+        english_books = Path(__file__).resolve().parent.parent / "content" / "english-books"
+        for assets in english_books.glob("*/assets"):
+            shutil.copytree(assets, out.parent / "english" / "assets" / assets.parent.name, dirs_exist_ok=True)
         write_theory_illustrations(site["grammar"], out.parent)
         # Source-based comics in 48.3: standalone high-resolution 1200x800 WebP scenes; the speech text stays in HTML.
         if any(unit.get("number") == 48 for unit in site["grammar"]):
