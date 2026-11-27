@@ -22,7 +22,8 @@ const sectionUrl = (section, level) => section === "home" ? "/english/" :
 function levelGrid(section) {
   return `<div class="levels">${levelsBySection[section].map(level => {
     const count = section === "books" ? englishBookCount(level) : 0;
-    return `<a class="level" href="${sectionUrl(section, level)}"><strong>${level}</strong><small>${count ? `${count} book` : "Coming soon"}</small></a>`;
+    const availability = count ? `${count} book${count === 1 ? "" : "s"}` : "Coming soon";
+    return `<a class="level" href="${sectionUrl(section, level)}"><strong>${level}</strong><small>${availability}</small></a>`;
   }).join("")}</div>`;
 }
 

@@ -11,6 +11,8 @@ const englishBook = "/english/?section=books&level=B2&book=the-screaming-stairca
 const killingMoon = "/english/?section=books&level=C1&book=killing-moon";
 const coverPath = "/english/assets/the-screaming-staircase/cover-generated.webp";
 const killingMoonCover = "/english/assets/killing-moon/cover-generated.webp";
+const scarlet = "/english/?section=books&level=C1&book=a-study-in-scarlet";
+const scarletCover = "/english/assets/a-study-in-scarlet/cover.webp";
 const readerScript = "/english/assets/book-popover.js";
 
 test("the English edition requires a verified owner and keeps its choice outside learning progress", async t => {
@@ -41,6 +43,7 @@ test("the English edition requires a verified owner and keeps its choice outside
   assert.equal((await get(coverPath, preference)).status, 401);
   assert.equal((await get(killingMoon + "&chapter=0", preference)).status, 401);
   assert.equal((await get(killingMoonCover, preference)).status, 401);
+  assert.equal((await get(scarlet + "&chapter=8", preference)).status, 401);
   assert.equal((await get(coverPath, session, {})).status, 404);
   assert.equal((await get(readerScript, preference)).status, 401);
   assert.equal(requests.length, 0);
@@ -50,6 +53,8 @@ test("the English edition requires a verified owner and keeps its choice outside
   assert.equal((await get(englishBook + "&chapter=1")).status, 403);
   assert.equal((await get(killingMoon + "&chapter=7")).status, 403);
   assert.equal((await get(killingMoonCover)).status, 403);
+  assert.equal((await get(scarlet + "&chapter=1")).status, 403);
+  assert.equal((await get(scarletCover)).status, 403);
   assert.equal((await get(coverPath)).status, 403);
   assert.equal((await get(readerScript)).status, 403);
   assert.equal((await select("english")).status, 403);
@@ -86,8 +91,31 @@ test("the English edition requires a verified owner and keeps its choice outside
   const library = await (await get("/english/?section=books&level=B2")).text();
   assert.match(library, /Jonathan Stroud · 26 chapters/);
   assert.doesNotMatch(library, /Killing Moon/);
+  const levels = await (await get("/english/?section=books")).text();
+  assert.match(levels, /<strong>B2<\/strong><small>1 book<\/small>/);
+  assert.match(levels, /<strong>C1<\/strong><small>2 books<\/small>/);
   const advanced = await (await get("/english/?section=books&level=C1")).text();
   assert.match(advanced, /Jo Nesbø · 54 chapters/);
+  assert.match(advanced, /A Study in Scarlet[\s\S]*Arthur Conan Doyle · 14 chapters/);
+  const scarletContents = await (await get(scarlet)).text();
+  assert.match(scarletContents, /<h1>A Study in Scarlet<\/h1>/);
+  assert.match(scarletContents, /<h2>Part I · From the Reminiscences/);
+  assert.match(scarletContents, /<h2>Part II · The Country of the Saints<\/h2>/);
+  assert.equal([...scarletContents.matchAll(/&amp;chapter=\d+/g)].length, 14);
+  assert.equal((await get(scarletCover)).status, 200);
+  const scarletOpening = await (await get(scarlet + "&chapter=1")).text();
+  assert.match(scarletOpening, /<h1>Chapter I · Mr\. Sherlock Holmes<\/h1>/);
+  assert.match(scarletOpening, /data-note-term[^>]*>Fifth Northumberland Fusiliers<\/button>/);
+  assert.match(scarletOpening, /data-note-term[^>]*>to prescribe<\/button>/);
+  assert.match(scarletOpening, /<strong>Пятый Нортумберлендский фузилёрный полк<\/strong>/);
+  const scarletSecondPart = await (await get(scarlet + "&chapter=8")).text();
+  assert.match(scarletSecondPart, /<h1>Chapter I · On the Great Alkali Plain<\/h1>/);
+  assert.match(scarletSecondPart, /&amp;chapter=7">← Chapter VII · Light in the Darkness/);
+  assert.match(scarletSecondPart, /&amp;chapter=9">Chapter II · The Flower of Utah →/);
+  const scarletEnd = await (await get(scarlet + "&chapter=14")).text();
+  assert.match(scarletEnd, /<h1>Chapter VII · The Conclusion<\/h1>/);
+  assert.match(scarletEnd, /nummos contemplor in arca/);
+  assert.doesNotMatch(scarletEnd, /&amp;chapter=15|Chapter recap/);
   assert.doesNotMatch(advanced, /The Screaming Staircase/);
   const moonContents = await (await get(killingMoon)).text();
   assert.match(moonContents, /<h1>Killing Moon<\/h1>/);
@@ -238,6 +266,39 @@ test("Lockwood annotations use B2+ headwords or reviewed fixed expressions with 
         }
         end = at + note.surface.length;
       }
+    }
+  }
+});
+
+test("A Study in Scarlet contains both parts with paired passages and matching vocabulary anchors", () => {
+  const source = new URL("../content/english-books/a-study-in-scarlet/", import.meta.url);
+  const book = JSON.parse(readFileSync(new URL("book.json", source), "utf8"));
+  const readings = JSON.parse(readFileSync(new URL("readings.json", source), "utf8"));
+
+  assert.equal(book.vocabulary_min_level, "B2");
+  assert.deepEqual(book.parts.map(part => part.first), [1, 8]);
+  assert.deepEqual(readings.map(chapter => chapter.number), Array.from({length: 14}, (_, n) => n + 1));
+  assert.deepEqual(book.chapters.map(({number, displayNumber, title, status}) => ({number, displayNumber, title, status})),
+    readings.map(({number, displayNumber, title}) => ({number, displayNumber, title, status: "published"})));
+  for (const chapter of readings) {
+    assert.ok(chapter.blocks.length > 0);
+    for (const {en, ru, notes, extras} of chapter.blocks) {
+      assert.match(en, /[a-z]/i);
+      assert.match(ru, /[а-яё]/i);
+      assert.equal([...ru.matchAll(/\*\*[^*\n]+\*\*/g)].length, notes.length);
+      const terms = new Set();
+      let end = 0;
+      for (const {term, surface, level, kind} of notes) {
+        const at = en.indexOf(surface);
+        assert.ok(at >= end && surface.length > 0, term);
+        assert.match(level, /^(B2\+?|C[12])$/);
+        assert.ok(!terms.has(term), term);
+        terms.add(term);
+        if (kind === "word") assert.match(term, /^(?:to )?[a-z]+(?:[-'’][a-z]+)*$/i);
+        else assert.equal(kind, "fixed");
+        end = at + surface.length;
+      }
+      assert.ok(extras.every(extra => ["Useful expression", "Grammar note", "Usage note"].includes(extra.title)));
     }
   }
 });

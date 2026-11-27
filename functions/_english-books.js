@@ -27,6 +27,8 @@ import chapter25 from "../content/english-books/the-screaming-staircase/chapter-
 import chapter26 from "../content/english-books/the-screaming-staircase/chapter-26.json" with {type: "json"};
 import killingMoon from "../content/english-books/killing-moon/book.json" with {type: "json"};
 import killingMoonChapters from "../content/english-books/killing-moon/readings.json" with {type: "json"};
+import studyInScarlet from "../content/english-books/a-study-in-scarlet/book.json" with {type: "json"};
+import scarletChapters from "../content/english-books/a-study-in-scarlet/readings.json" with {type: "json"};
 
 const lockwoodChapters = [chapter01, chapter02, chapter03, chapter04, chapter05, chapter06, chapter07, chapter08,
   chapter09, chapter10, chapter11, chapter12, chapter13, chapter14, chapter15, chapter16,
@@ -34,6 +36,7 @@ const lockwoodChapters = [chapter01, chapter02, chapter03, chapter04, chapter05,
 const catalog = [
   {book: lockwood, readings: lockwoodChapters},
   {book: killingMoon, readings: killingMoonChapters},
+  {book: studyInScarlet, readings: scarletChapters},
 ];
 export const englishBookAssets = "/english/assets/";
 export const englishBookCount = level => catalog.filter(({book}) => book.level === level).length;
@@ -43,7 +46,7 @@ const contents = book => `${shelf(book.level)}&amp;book=${book.id}`;
 const chapterUrl = (book, number) => `${contents(book)}&amp;chapter=${number}`;
 const asset = (book, filename) => `${englishBookAssets}${book.id}/${filename}`;
 const esc = input => String(input).replace(/[&<>"']/g, ch => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"}[ch]));
-const chapterName = ({number, title}) => number === 0 ? "Prologue" : `Chapter ${number}${title ? ` · ${title}` : ""}`;
+const chapterName = ({number, displayNumber = number, title}) => number === 0 ? "Prologue" : `Chapter ${displayNumber}${title ? ` · ${title}` : ""}`;
 
 function inline(text) {
   return esc(text).replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>").replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
