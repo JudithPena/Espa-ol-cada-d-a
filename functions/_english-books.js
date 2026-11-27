@@ -30,6 +30,9 @@ import killingMoonChapters from "../content/english-books/killing-moon/readings.
 import studyInScarlet from "../content/english-books/a-study-in-scarlet/book.json" with {type: "json"};
 import scarletChapters from "../content/english-books/a-study-in-scarlet/readings.json" with {type: "json"};
 
+import sherlock from "../content/english-books/sherlock-holmes/catalog.json" with {type: "json"};
+import {sherlockBooksCSS} from "./_sherlock-covers.js";
+
 const lockwoodChapters = [chapter01, chapter02, chapter03, chapter04, chapter05, chapter06, chapter07, chapter08,
   chapter09, chapter10, chapter11, chapter12, chapter13, chapter14, chapter15, chapter16,
   chapter17, chapter18, chapter19, chapter20, chapter21, chapter22, chapter23, chapter24, chapter25, chapter26];
@@ -39,7 +42,16 @@ const catalog = [
   {book: studyInScarlet, readings: scarletChapters},
 ];
 export const englishBookAssets = "/english/assets/";
-export const englishBookCount = level => catalog.filter(({book}) => book.level === level).length;
+const sherlockNovels = sherlock.novels.map(novel => novel.id === studyInScarlet.id ? {...novel, ...studyInScarlet} : novel);
+const sherlockStories = sherlock.collections.flatMap(collection => collection.works.map(work => ({
+  ...work, cover: collection.cover, theme: collection.theme, collection: collection.id,
+})));
+const sherlockWorks = [...sherlockNovels, ...sherlockStories];
+export function englishShelfLabel(level) {
+  const bookCount = catalog.filter(({book}) => book.level === level && book.id !== studyInScarlet.id).length;
+  if (level === sherlock.level) return `${sherlockWorks.length + bookCount} works`;
+  return bookCount ? `${bookCount} book${bookCount === 1 ? "" : "s"}` : "";
+}
 const library = "/english/?section=books";
 const shelf = level => `${library}&amp;level=${level}`;
 const contents = book => `${shelf(book.level)}&amp;book=${book.id}`;
@@ -99,8 +111,62 @@ function passage(block, index, count) {
   </section>`;
 }
 
-function cover(book) {
-  return `<img class="english-book-cover" src="${asset(book, book.cover)}" alt="${esc(book.title)} book cover" width="720" height="1080">`;
+function cover(book, lazy = false) {
+  const sherlockWork = sherlockNovels.find(novel => novel.id === book.id);
+  if (sherlockWork) return sherlockCover(sherlockWork, lazy);
+  return `<img class="english-book-cover" src="${asset(book, book.cover)}" alt="${esc(book.title)} book cover" width="720" height="1080"${lazy ? ' loading="lazy"' : ""}>`;
+}
+
+const sherlockShelf = shelf(sherlock.level);
+const sherlockWorkUrl = id => `${sherlockShelf}&amp;book=${esc(id)}`;
+const sherlockCollectionUrl = id => `${sherlockShelf}&amp;collection=${esc(id)}`;
+
+function sherlockCover(work, lazy = false) {
+  return `<div class="english-book-cover sherlock-cover sherlock-theme-${esc(work.theme)}${work.title.length > 26 ? " is-long" : ""}" aria-hidden="true">
+    <img src="${asset(sherlock, esc(work.cover))}" alt="" width="720" height="${work.theme === "scarlet" ? 1080 : 720}" decoding="async"${lazy ? ' loading="lazy"' : ""}>
+    <span class="sherlock-cover-series">${esc(sherlock.title)}</span>
+    <span class="sherlock-cover-plaque"><span class="sherlock-cover-title">${esc(work.title)}</span><span class="sherlock-cover-author">${esc(sherlock.author)}</span></span>
+  </div>`;
+}
+
+function sherlockCard(work, url, status) {
+  return `<li><a class="resource sherlock-card" href="${url}">${sherlockCover(work, true)}
+    <span><strong>${esc(work.title)}</strong><small>${esc(status)}</small></span></a></li>`;
+}
+
+function sherlockGrid(cards) {
+  return `<ul class="sherlock-grid">${cards.join("")}</ul>`;
+}
+
+function sherlockLibrary() {
+  return `<section class="sherlock-shelf" aria-labelledby="sherlock-title">
+    <h2 id="sherlock-title">${esc(sherlock.title)}</h2><p class="book-byline">${esc(sherlock.author)}</p>
+    <h3>Novels</h3>${sherlockGrid(sherlockNovels.map(work => sherlockCard(work, sherlockWorkUrl(work.id), work.chapters ? `${work.chapters.length} chapters` : "Coming soon")))}
+    <h3>Story collections</h3>${sherlockGrid(sherlock.collections.map(collection => sherlockCard(collection, sherlockCollectionUrl(collection.id), `${collection.works.length} stories`)))}
+  </section>`;
+}
+
+function sherlockIntro(work) {
+  return `<p class="book-byline">${esc(sherlock.author)} · ${esc(sherlock.title)}</p><p lang="ru" class="book-annotation">${esc(work.annotation)}</p>`;
+}
+
+function sherlockPlaceholder(work) {
+  const collection = sherlock.collections.find(entry => entry.id === work.collection);
+  return {
+    title: esc(work.title), cover: sherlockCover(work), intro: sherlockIntro(work),
+    back: collection ? sherlockCollectionUrl(collection.id) : sherlockShelf,
+    backLabel: collection ? "Collection" : `Level ${sherlock.level}`,
+    html: '<section class="panel empty"><h2>Coming soon</h2></section>',
+  };
+}
+
+function sherlockCollection(collection) {
+  return {
+    title: esc(collection.title), cover: sherlockCover(collection), intro: sherlockIntro(collection),
+    back: sherlockShelf, backLabel: `Level ${sherlock.level}`,
+    html: sherlockGrid(sherlockStories.filter(work => work.collection === collection.id)
+      .map(work => sherlockCard(work, sherlockWorkUrl(work.id), "Coming soon"))),
+  };
 }
 
 function chapterCover(book, image, thumbnail = false) {
@@ -150,16 +216,37 @@ export const englishWordPopover = `<div id="word-popover" class="book-popover" r
   <p class="book-popover-body" id="word-popover-definition" lang="ru"></p>
 </div>`;
 
+function regularBookCards(books) {
+  if (!books.length) return "";
+  return `<div class="resources">${books.map(({book}) => `<a href="${contents(book)}" class="resource english-book-card">${cover(book, true)}
+    <span><strong>${esc(book.title)}</strong><small>${esc(book.author)} · ${book.chapters.filter(chapter => chapter.number > 0).length} chapters</small></span><span aria-hidden="true">›</span>
+  </a>`).join("")}</div>`;
+}
+
 export function englishBooks(params, level) {
+  const bookId = params.get("book");
+  if (bookId === studyInScarlet.id && level === "C1") {
+    const canonical = new URLSearchParams(params);
+    canonical.set("level", studyInScarlet.level);
+    return {redirect: `/english/?${canonical}`};
+  }
+
   const books = catalog.filter(({book}) => book.level === level);
-  if (!books.length) return null;
-  const entry = books.find(({book}) => params.get("book") === book.id);
-  if (!entry) return {
-    title: `English books · ${level}`, back: library, backLabel: "All levels",
-    html: `<div class="resources">${books.map(({book}) => `<a href="${contents(book)}" class="resource english-book-card">${cover(book)}
-      <span><strong>${esc(book.title)}</strong><small>${esc(book.author)} · ${book.chapters.filter(chapter => chapter.number > 0).length} chapters</small></span><span aria-hidden="true">›</span>
-    </a>`).join("")}</div>`,
-  };
+  const entry = books.find(({book}) => bookId === book.id);
+  if (!entry) {
+    const isSherlockShelf = level === sherlock.level;
+    if (isSherlockShelf) {
+      const work = sherlockWorks.find(item => item.id === bookId);
+      if (work) return sherlockPlaceholder(work);
+      const collection = sherlock.collections.find(item => item.id === params.get("collection"));
+      if (collection) return sherlockCollection(collection);
+    }
+    if (!books.length && !isSherlockShelf) return null;
+    return {
+      title: `English books · ${level}`, back: library, backLabel: "All levels",
+      html: regularBookCards(books.filter(({book}) => book.id !== studyInScarlet.id)) + (isSherlockShelf ? sherlockLibrary() : ""),
+    };
+  }
   const {book, readings} = entry;
   const number = params.get("chapter");
   const chapter = readings.find(reading => String(reading.number) === number);
@@ -214,4 +301,4 @@ export const englishBooksCSS = `
   .english-chapter-hero { grid-template-areas: "info" "cover"; justify-items: center; text-align: center; }
   .english-chapter-hero .english-book-cover { width: min(100%, 206px); }
 }
-`;
+${sherlockBooksCSS}`;

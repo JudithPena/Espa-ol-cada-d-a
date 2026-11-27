@@ -11,8 +11,10 @@ const englishBook = "/english/?section=books&level=B2&book=the-screaming-stairca
 const killingMoon = "/english/?section=books&level=C1&book=killing-moon";
 const coverPath = "/english/assets/the-screaming-staircase/cover-generated.webp";
 const killingMoonCover = "/english/assets/killing-moon/cover-generated.webp";
-const scarlet = "/english/?section=books&level=C1&book=a-study-in-scarlet";
-const scarletCover = "/english/assets/a-study-in-scarlet/cover.webp";
+const sherlockShelf = "/english/?section=books&level=C2";
+const scarlet = sherlockShelf + "&book=a-study-in-scarlet";
+const legacyScarlet = "/english/?section=books&level=C1&book=a-study-in-scarlet";
+const scarletCover = "/english/assets/sherlock-holmes/scarlet.webp";
 const readerScript = "/english/assets/book-popover.js";
 
 test("the English edition requires a verified owner and keeps its choice outside learning progress", async t => {
@@ -44,6 +46,8 @@ test("the English edition requires a verified owner and keeps its choice outside
   assert.equal((await get(killingMoon + "&chapter=0", preference)).status, 401);
   assert.equal((await get(killingMoonCover, preference)).status, 401);
   assert.equal((await get(scarlet + "&chapter=8", preference)).status, 401);
+  assert.equal((await get(legacyScarlet, preference)).status, 401);
+  assert.equal((await get(scarletCover, preference)).status, 401);
   assert.equal((await get(coverPath, session, {})).status, 404);
   assert.equal((await get(readerScript, preference)).status, 401);
   assert.equal(requests.length, 0);
@@ -93,10 +97,44 @@ test("the English edition requires a verified owner and keeps its choice outside
   assert.doesNotMatch(library, /Killing Moon/);
   const levels = await (await get("/english/?section=books")).text();
   assert.match(levels, /<strong>B2<\/strong><small>1 book<\/small>/);
-  assert.match(levels, /<strong>C1<\/strong><small>2 books<\/small>/);
+  assert.match(levels, /<strong>C1<\/strong><small>1 book<\/small>/);
+  assert.match(levels, /<strong>C2<\/strong><small>60 works<\/small>/);
   const advanced = await (await get("/english/?section=books&level=C1")).text();
   assert.match(advanced, /Jo Nesbø · 54 chapters/);
-  assert.match(advanced, /A Study in Scarlet[\s\S]*Arthur Conan Doyle · 14 chapters/);
+  assert.doesNotMatch(advanced, /A Study in Scarlet|Sherlock Holmes/);
+  const sherlockIndex = await (await get(sherlockShelf)).text();
+  assert.match(sherlockIndex, /<h2 id="sherlock-title">Sherlock Holmes<\/h2>/);
+  assert.match(sherlockIndex, /<h3>Novels<\/h3>/);
+  assert.equal([...sherlockIndex.matchAll(/href="[^"]*&amp;book=/g)].length, 4);
+  assert.equal([...sherlockIndex.matchAll(/href="[^"]*&amp;collection=/g)].length, 5);
+  assert.match(sherlockIndex, /<strong>A Study in Scarlet<\/strong><small>14 chapters<\/small>/);
+  const redirected = await get(legacyScarlet + "&chapter=8");
+  assert.equal(redirected.status, 308);
+  assert.equal(redirected.headers.get("Location"), scarlet + "&chapter=8");
+  const sherlockData = JSON.parse(readFileSync(new URL("../content/english-books/sherlock-holmes/catalog.json", import.meta.url), "utf8"));
+  let placeholders = 0;
+  for (const collection of sherlockData.collections) {
+    const collectionUrl = sherlockShelf + "&collection=" + collection.id;
+    const overview = await (await get(collectionUrl)).text();
+    assert.ok(overview.includes(`<h1>${collection.title}</h1>`));
+    assert.equal([...overview.matchAll(/href="[^"]*&amp;book=/g)].length, collection.works.length);
+    assert.equal((await get(`/english/assets/sherlock-holmes/${collection.cover}`)).status, 200);
+    for (const work of collection.works) {
+      const draft = await (await get(sherlockShelf + "&book=" + work.id + "&chapter=1")).text();
+      assert.ok(draft.includes(`<h1>${work.title}</h1>`), work.id);
+      assert.ok(draft.includes(collectionUrl.replaceAll("&", "&amp;")), work.id);
+      assert.match(draft, /<h2>Coming soon<\/h2>/);
+      assert.doesNotMatch(draft, /<div class="reader-original"/);
+      placeholders++;
+    }
+  }
+  for (const work of sherlockData.novels.filter(work => work.id !== "a-study-in-scarlet")) {
+    const draft = await (await get(sherlockShelf + "&book=" + work.id)).text();
+    assert.ok(draft.includes(`<h1>${work.title}</h1>`), work.id);
+    assert.match(draft, /<h2>Coming soon<\/h2>/);
+    placeholders++;
+  }
+  assert.equal(placeholders, 59);
   const scarletContents = await (await get(scarlet)).text();
   assert.match(scarletContents, /<h1>A Study in Scarlet<\/h1>/);
   assert.match(scarletContents, /<h2>Part I · From the Reminiscences/);
@@ -275,6 +313,7 @@ test("A Study in Scarlet contains both parts with paired passages and matching v
   const book = JSON.parse(readFileSync(new URL("book.json", source), "utf8"));
   const readings = JSON.parse(readFileSync(new URL("readings.json", source), "utf8"));
 
+  assert.equal(book.level, "C2");
   assert.equal(book.vocabulary_min_level, "B2");
   assert.deepEqual(book.parts.map(part => part.first), [1, 8]);
   assert.deepEqual(readings.map(chapter => chapter.number), Array.from({length: 14}, (_, n) => n + 1));

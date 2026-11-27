@@ -1,4 +1,4 @@
-import {englishBooks, englishBookAssets, englishBookCount, englishBooksCSS, englishWordPopover} from "./_english-books.js";
+import {englishBooks, englishBookAssets, englishShelfLabel, englishBooksCSS, englishWordPopover} from "./_english-books.js";
 
 const sections = {
   home: {label: "Home", icon: "🏠", title: "English Every Day"},
@@ -21,8 +21,7 @@ const sectionUrl = (section, level) => section === "home" ? "/english/" :
 
 function levelGrid(section) {
   return `<div class="levels">${levelsBySection[section].map(level => {
-    const count = section === "books" ? englishBookCount(level) : 0;
-    const availability = count ? `${count} book${count === 1 ? "" : "s"}` : "Coming soon";
+    const availability = (section === "books" && englishShelfLabel(level)) || "Coming soon";
     return `<a class="level" href="${sectionUrl(section, level)}"><strong>${level}</strong><small>${availability}</small></a>`;
   }).join("")}</div>`;
 }
@@ -125,6 +124,9 @@ export function englishPage(url, head) {
   const requestedLevel = url.searchParams.get("level");
   const level = levelsBySection[key]?.includes(requestedLevel) ? requestedLevel : null;
   const bookPage = key === "books" ? englishBooks(url.searchParams, level) : null;
+  if (bookPage?.redirect) return new Response(null, {
+    status: 308, headers: {Location: bookPage.redirect, "Cache-Control": "private, no-store"},
+  });
   const title = bookPage?.title ?? (sections[key].title + (level ? ` · ${level}` : ""));
   const back = bookPage?.back ?? (level ? sectionUrl(key) : resources.includes(key) ? sectionUrl("home") : null);
   const backLabel = bookPage?.backLabel ?? (level ? "All levels" : "Home");
