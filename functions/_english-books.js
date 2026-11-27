@@ -18,9 +18,17 @@ import chapter16 from "../content/english-books/the-screaming-staircase/chapter-
 import chapter17 from "../content/english-books/the-screaming-staircase/chapter-17.json" with {type: "json"};
 import chapter18 from "../content/english-books/the-screaming-staircase/chapter-18.json" with {type: "json"};
 import chapter19 from "../content/english-books/the-screaming-staircase/chapter-19.json" with {type: "json"};
+import chapter20 from "../content/english-books/the-screaming-staircase/chapter-20.json" with {type: "json"};
+import chapter21 from "../content/english-books/the-screaming-staircase/chapter-21.json" with {type: "json"};
+import chapter22 from "../content/english-books/the-screaming-staircase/chapter-22.json" with {type: "json"};
+import chapter23 from "../content/english-books/the-screaming-staircase/chapter-23.json" with {type: "json"};
+import chapter24 from "../content/english-books/the-screaming-staircase/chapter-24.json" with {type: "json"};
+import chapter25 from "../content/english-books/the-screaming-staircase/chapter-25.json" with {type: "json"};
+import chapter26 from "../content/english-books/the-screaming-staircase/chapter-26.json" with {type: "json"};
 
 const readables = [chapter01, chapter02, chapter03, chapter04, chapter05, chapter06, chapter07, chapter08,
-  chapter09, chapter10, chapter11, chapter12, chapter13, chapter14, chapter15, chapter16, chapter17, chapter18, chapter19];
+  chapter09, chapter10, chapter11, chapter12, chapter13, chapter14, chapter15, chapter16,
+  chapter17, chapter18, chapter19, chapter20, chapter21, chapter22, chapter23, chapter24, chapter25, chapter26];
 export const englishBookAssets = "/english/assets/";
 export const englishBookCount = level => Number(level === book.level);
 const library = "/english/?section=books";

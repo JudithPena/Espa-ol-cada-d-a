@@ -82,13 +82,13 @@ test("the English edition requires a verified owner and keeps its choice outside
   const contents = await (await get(englishBook)).text();
   assert.match(contents, /<h1>The Screaming Staircase<\/h1>/);
   assert.equal([...contents.matchAll(/<strong>Chapter \d+<\/strong>/g)].length, 26);
-  assert.equal([...contents.matchAll(/&amp;chapter=\d+/g)].length, 19);
-  assert.equal([...contents.matchAll(/class="chapter-thumbnail"/g)].length, 19);
-  assert.equal(await (await get(englishBook + "&chapter=20")).text(), contents);
+  assert.equal([...contents.matchAll(/&amp;chapter=\d+/g)].length, 26);
+  assert.equal([...contents.matchAll(/class="chapter-thumbnail"/g)].length, 26);
+  assert.equal(await (await get(englishBook + "&chapter=27")).text(), contents);
   const cover = await get(coverPath);
   assert.equal(cover.status, 200);
   assert.equal(cover.headers.get("Cache-Control"), "private, no-store");
-  for (let n = 1; n <= 19; n++) {
+  for (let n = 1; n <= 26; n++) {
     const chapterPage = await get(englishBook + "&chapter=" + n);
     const chapter = await chapterPage.text();
     assert.ok(chapter.includes(`<h1>Chapter ${n}</h1>`), n);
