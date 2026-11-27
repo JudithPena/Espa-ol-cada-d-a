@@ -29,6 +29,8 @@ import killingMoon from "../content/english-books/killing-moon/book.json" with {
 import killingMoonChapters from "../content/english-books/killing-moon/readings.json" with {type: "json"};
 import studyInScarlet from "../content/english-books/a-study-in-scarlet/book.json" with {type: "json"};
 import scarletChapters from "../content/english-books/a-study-in-scarlet/readings.json" with {type: "json"};
+import signOfTheFour from "../content/english-books/the-sign-of-the-four/book.json" with {type: "json"};
+import signOfTheFourChapters from "../content/english-books/the-sign-of-the-four/readings.json" with {type: "json"};
 
 import sherlock from "../content/english-books/sherlock-holmes/catalog.json" with {type: "json"};
 import {sherlockBooksCSS} from "./_sherlock-covers.js";
@@ -40,15 +42,23 @@ const catalog = [
   {book: lockwood, readings: lockwoodChapters},
   {book: killingMoon, readings: killingMoonChapters},
   {book: studyInScarlet, readings: scarletChapters},
+  {book: signOfTheFour, readings: signOfTheFourChapters},
 ];
 export const englishBookAssets = "/english/assets/";
-const sherlockNovels = sherlock.novels.map(novel => novel.id === studyInScarlet.id ? {...novel, ...studyInScarlet} : novel);
+const sherlockNovelIds = new Set(sherlock.novels.map(novel => novel.id));
+const sherlockNovels = sherlock.novels.map(novel => {
+  const published = catalog.find(({book}) => book.id === novel.id && book.level === sherlock.level);
+  return published ? {...novel, ...published.book} : novel;
+});
+function onSherlockShelf(book) {
+  return book.level === sherlock.level && sherlockNovelIds.has(book.id);
+}
 const sherlockStories = sherlock.collections.flatMap(collection => collection.works.map(work => ({
   ...work, theme: collection.theme, collection: collection.id,
 })));
 const sherlockWorks = [...sherlockNovels, ...sherlockStories];
 export function englishShelfLabel(level) {
-  const bookCount = catalog.filter(({book}) => book.level === level && book.id !== studyInScarlet.id).length;
+  const bookCount = catalog.filter(({book}) => book.level === level && !onSherlockShelf(book)).length;
   if (level === sherlock.level) return `${sherlockWorks.length + bookCount} works`;
   return bookCount ? `${bookCount} book${bookCount === 1 ? "" : "s"}` : "";
 }
@@ -244,7 +254,7 @@ export function englishBooks(params, level) {
     if (!books.length && !isSherlockShelf) return null;
     return {
       title: `English books · ${level}`, back: library, backLabel: "All levels",
-      html: regularBookCards(books.filter(({book}) => book.id !== studyInScarlet.id)) + (isSherlockShelf ? sherlockLibrary() : ""),
+      html: regularBookCards(books.filter(({book}) => !onSherlockShelf(book))) + (isSherlockShelf ? sherlockLibrary() : ""),
     };
   }
   const {book, readings} = entry;

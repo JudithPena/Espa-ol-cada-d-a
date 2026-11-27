@@ -13,6 +13,7 @@ const coverPath = "/english/assets/the-screaming-staircase/cover-generated.webp"
 const killingMoonCover = "/english/assets/killing-moon/cover-generated.webp";
 const sherlockShelf = "/english/?section=books&level=C2";
 const scarlet = sherlockShelf + "&book=a-study-in-scarlet";
+const signOfFour = sherlockShelf + "&book=the-sign-of-the-four";
 const legacyScarlet = "/english/?section=books&level=C1&book=a-study-in-scarlet";
 const scarletCover = "/english/assets/sherlock-holmes/scarlet.webp";
 const readerScript = "/english/assets/book-popover.js";
@@ -108,6 +109,7 @@ test("the English edition requires a verified owner and keeps its choice outside
   assert.equal([...sherlockIndex.matchAll(/href="[^"]*&amp;book=/g)].length, 4);
   assert.equal([...sherlockIndex.matchAll(/href="[^"]*&amp;collection=/g)].length, 5);
   assert.match(sherlockIndex, /<strong>A Study in Scarlet<\/strong><small>14 chapters<\/small>/);
+  assert.match(sherlockIndex, /<strong>The Sign of the Four<\/strong><small>12 chapters<\/small>/);
   const redirected = await get(legacyScarlet + "&chapter=8");
   assert.equal(redirected.status, 308);
   assert.equal(redirected.headers.get("Location"), scarlet + "&chapter=8");
@@ -136,13 +138,13 @@ test("the English edition requires a verified owner and keeps its choice outside
       placeholders++;
     }
   }
-  for (const work of sherlockData.novels.filter(work => work.id !== "a-study-in-scarlet")) {
+  for (const work of sherlockData.novels.filter(work => !["a-study-in-scarlet", "the-sign-of-the-four"].includes(work.id))) {
     const draft = await (await get(sherlockShelf + "&book=" + work.id)).text();
     assert.ok(draft.includes(`<h1>${work.title}</h1>`), work.id);
     assert.match(draft, /<h2>Coming soon<\/h2>/);
     placeholders++;
   }
-  assert.equal(placeholders, 59);
+  assert.equal(placeholders, 58);
   assert.equal(storyCovers.size, 56);
   const scarletContents = await (await get(scarlet)).text();
   assert.match(scarletContents, /<h1>A Study in Scarlet<\/h1>/);
@@ -163,6 +165,20 @@ test("the English edition requires a verified owner and keeps its choice outside
   assert.match(scarletEnd, /<h1>Chapter VII · The Conclusion<\/h1>/);
   assert.match(scarletEnd, /nummos contemplor in arca/);
   assert.doesNotMatch(scarletEnd, /&amp;chapter=15|Chapter recap/);
+  const signContents = await (await get(signOfFour)).text();
+  assert.match(signContents, /<h1>The Sign of the Four<\/h1>/);
+  assert.doesNotMatch(signContents, /Coming soon/);
+  assert.equal([...signContents.matchAll(/&amp;chapter=\d+/g)].length, 12);
+  assert.equal((await get("/english/assets/sherlock-holmes/thames.webp")).status, 200);
+  const signOpening = await (await get(signOfFour + "&chapter=1")).text();
+  assert.match(signOpening, /<h1>Chapter I · The Science of Deduction<\/h1>/);
+  assert.match(signOpening, /data-note-term[^>]*>hypodermic syringe<\/button>/);
+  assert.match(signOpening, /<strong>шприц для подкожных инъекций<\/strong>/);
+  const signEnd = await (await get(signOfFour + "&chapter=12")).text();
+  assert.match(signEnd, /<h1>Chapter XII · The Strange Story of Jonathan Small<\/h1>/);
+  assert.match(signEnd, /&amp;chapter=11">← Chapter XI · The Great Agra Treasure/);
+  assert.match(signEnd, /cocaine-bottle/);
+  assert.doesNotMatch(signEnd, /&amp;chapter=13|Chapter recap/);
   assert.doesNotMatch(advanced, /The Screaming Staircase/);
   const moonContents = await (await get(killingMoon)).text();
   assert.match(moonContents, /<h1>Killing Moon<\/h1>/);
@@ -317,15 +333,18 @@ test("Lockwood annotations use B2+ headwords or reviewed fixed expressions with 
   }
 });
 
-test("A Study in Scarlet contains both parts with paired passages and matching vocabulary anchors", () => {
-  const source = new URL("../content/english-books/a-study-in-scarlet/", import.meta.url);
+for (const [id, chapterCount, volumeStarts] of [
+  ["a-study-in-scarlet", 14, [1, 8]],
+  ["the-sign-of-the-four", 12, [1]],
+]) test(`${id} has a complete set of chapters with paired passages and matching vocabulary anchors`, () => {
+  const source = new URL(`../content/english-books/${id}/`, import.meta.url);
   const book = JSON.parse(readFileSync(new URL("book.json", source), "utf8"));
   const readings = JSON.parse(readFileSync(new URL("readings.json", source), "utf8"));
 
   assert.equal(book.level, "C2");
   assert.equal(book.vocabulary_min_level, "B2");
-  assert.deepEqual(book.parts.map(part => part.first), [1, 8]);
-  assert.deepEqual(readings.map(chapter => chapter.number), Array.from({length: 14}, (_, n) => n + 1));
+  assert.deepEqual(book.parts.map(part => part.first), volumeStarts);
+  assert.deepEqual(readings.map(chapter => chapter.number), Array.from({length: chapterCount}, (_, n) => n + 1));
   assert.deepEqual(book.chapters.map(({number, displayNumber, title, status}) => ({number, displayNumber, title, status})),
     readings.map(({number, displayNumber, title}) => ({number, displayNumber, title, status: "published"})));
   for (const chapter of readings) {
