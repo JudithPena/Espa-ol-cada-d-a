@@ -107,6 +107,13 @@ test("the English edition requires a verified owner and keeps its choice outside
   assert.match(chapter7, /<h1>Chapter 7<\/h1>/);
   assert.match(chapter7, /&amp;chapter=6">← Chapter 6 · Life on Mars/);
   assert.match(chapter7, /&amp;chapter=8">Chapter 8 · Tetris →/);
+  const chapter8 = await (await get(killingMoon + "&chapter=8")).text();
+  assert.match(chapter8, /<a class="book-term" id="term-part-9-1"[^>]*>Forensic Medical Institute<sup/);
+  assert.match(chapter8, /data-note-term[^>]*>Forensic Medical Institute<\/button>/);
+  assert.match(chapter8, /<strong>Института судебной медицины<\/strong>/);
+  const chapter17 = await (await get(killingMoon + "&chapter=17")).text();
+  assert.match(chapter17, /data-note-term[^>]*>to come up with<\/button>/);
+  assert.match(chapter17, /data-note-term[^>]*>circumstantial evidence<\/button>/);
   const chapter14 = await (await get(killingMoon + "&chapter=14")).text();
   assert.match(chapter14, /<h1>Chapter 14 · Snuff bullet<\/h1>/);
   assert.match(chapter14, /&amp;chapter=13">← Chapter 13 · The Aune group/);
@@ -147,10 +154,14 @@ test("the English edition requires a verified owner and keeps its choice outside
     const targets = new Set(ids);
     assert.equal(ids.length, targets.size, n);
     assert.ok([...chapter.matchAll(/href="#([^"]+)"/g)].every(([, target]) => targets.has(target)), n);
+    if (n === 2) {
+      assert.match(chapter, /data-note-term[^>]*>iron filings<\/button>/);
+      assert.match(chapter, /<strong>железные опилки<\/strong>/);
+    }
     if (n === 12) {
       const firstPart = chapter.split('id="part-2"')[0];
       assert.match(firstPart, /data-note-term[^>]*>clutter<\/button>/);
-      assert.match(firstPart, /data-note-term[^>]*>dawn<\/button>/);
+      assert.match(firstPart, /data-note-term[^>]*>to dawn<\/button>/);
       assert.doesNotMatch(firstPart, /data-note-term[^>]*>(?:warm|scent|good|tea|flow through|dawn bright and clear)<\/button>/);
       assert.match(firstPart, /<strong>занялся<\/strong>/);
       assert.match(firstPart, /<strong>капля<\/strong> варенья/);
@@ -192,7 +203,7 @@ test("Killing Moon contains a continuous B2+ analysis from the prologue through 
         const at = en.indexOf(surface);
         assert.ok(at >= end && surface.length > 0, term);
         assert.match(level, /^(B2\+?|C[12])$/);
-        if (kind === "word") assert.doesNotMatch(term, /\s/);
+        if (kind === "word") assert.match(term, /^(?:to )?[a-z]+(?:[-'][a-z]+)*$/);
         end = at + surface.length;
       }
     }
@@ -219,7 +230,7 @@ test("Lockwood annotations use B2+ headwords or reviewed fixed expressions with 
         assert.ok(!terms.has(note.term), note.term);
         terms.add(note.term);
         if (note.kind === "word") {
-          assert.match(note.term, /^[a-z]+(?:[-'][a-z]+)*$/);
+          assert.match(note.term, /^(?:to )?[a-z]+(?:[-'][a-z]+)*$/);
           assert.match(note.surface, /^[a-z]+(?:[-’'][a-z]+)*$/i);
         } else {
           assert.equal(note.kind, "fixed");
