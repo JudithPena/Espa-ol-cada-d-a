@@ -1,4 +1,4 @@
-import book from "../content/english-books/the-screaming-staircase/book.json" with {type: "json"};
+import lockwood from "../content/english-books/the-screaming-staircase/book.json" with {type: "json"};
 import chapter01 from "../content/english-books/the-screaming-staircase/chapter-01.json" with {type: "json"};
 import chapter02 from "../content/english-books/the-screaming-staircase/chapter-02.json" with {type: "json"};
 import chapter03 from "../content/english-books/the-screaming-staircase/chapter-03.json" with {type: "json"};
@@ -25,18 +25,25 @@ import chapter23 from "../content/english-books/the-screaming-staircase/chapter-
 import chapter24 from "../content/english-books/the-screaming-staircase/chapter-24.json" with {type: "json"};
 import chapter25 from "../content/english-books/the-screaming-staircase/chapter-25.json" with {type: "json"};
 import chapter26 from "../content/english-books/the-screaming-staircase/chapter-26.json" with {type: "json"};
+import killingMoon from "../content/english-books/killing-moon/book.json" with {type: "json"};
+import killingMoonChapters from "../content/english-books/killing-moon/readings.json" with {type: "json"};
 
-const readables = [chapter01, chapter02, chapter03, chapter04, chapter05, chapter06, chapter07, chapter08,
+const lockwoodChapters = [chapter01, chapter02, chapter03, chapter04, chapter05, chapter06, chapter07, chapter08,
   chapter09, chapter10, chapter11, chapter12, chapter13, chapter14, chapter15, chapter16,
   chapter17, chapter18, chapter19, chapter20, chapter21, chapter22, chapter23, chapter24, chapter25, chapter26];
+const catalog = [
+  {book: lockwood, readings: lockwoodChapters},
+  {book: killingMoon, readings: killingMoonChapters},
+];
 export const englishBookAssets = "/english/assets/";
-export const englishBookCount = level => Number(level === book.level);
+export const englishBookCount = level => catalog.filter(({book}) => book.level === level).length;
 const library = "/english/?section=books";
-const shelf = `${library}&amp;level=${book.level}`;
-const contents = `${shelf}&amp;book=${book.id}`;
-const chapterUrl = number => `${contents}&amp;chapter=${number}`;
-const asset = filename => `${englishBookAssets}${book.id}/${filename}`;
+const shelf = level => `${library}&amp;level=${level}`;
+const contents = book => `${shelf(book.level)}&amp;book=${book.id}`;
+const chapterUrl = (book, number) => `${contents(book)}&amp;chapter=${number}`;
+const asset = (book, filename) => `${englishBookAssets}${book.id}/${filename}`;
 const esc = input => String(input).replace(/[&<>"']/g, ch => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"}[ch]));
+const chapterName = ({number, title}) => number === 0 ? "Prologue" : `Chapter ${number}${title ? ` · ${title}` : ""}`;
 
 function inline(text) {
   return esc(text).replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>").replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
@@ -89,46 +96,47 @@ function passage(block, index, count) {
   </section>`;
 }
 
-function cover() {
-  return `<img class="english-book-cover" src="${asset(book.cover)}" alt="${esc(book.title)} book cover" width="720" height="1080">`;
+function cover(book) {
+  return `<img class="english-book-cover" src="${asset(book, book.cover)}" alt="${esc(book.title)} book cover" width="720" height="1080">`;
 }
 
-function chapterCover(image, thumbnail = false) {
-  return `<img class="${thumbnail ? "chapter-thumbnail" : "english-book-cover"}" src="${asset(image.file)}"
+function chapterCover(book, image, thumbnail = false) {
+  return `<img class="${thumbnail ? "chapter-thumbnail" : "english-book-cover"}" src="${asset(book, image.file)}"
     ${thumbnail ? 'alt="" loading="lazy"' : `alt="${esc(image.alt)}" lang="ru" fetchpriority="high"`}
     width="${image.width}" height="${image.height}">`;
 }
 
-function chapterList() {
+function chapterList(book, readings) {
   return book.parts.map((part, index) => {
-    const end = book.parts[index + 1]?.first ?? book.chapters.length + 1;
+    const end = book.parts[index + 1]?.first ?? Infinity;
     return `<section class="chapter-group"><h2>${esc(part.title)}</h2>
-      <ol class="chapter-list" start="${part.first}">${book.chapters.slice(part.first - 1, end - 1).map(entry => {
-        const image = readables.find(chapter => chapter.number === entry.number)?.cover;
-        const label = `${image ? chapterCover(image, true) : `<span aria-hidden="true">${entry.icon}</span>`}<strong>Chapter ${entry.number}</strong>`;
-        return `<li>${entry.status === "published" ? `<a class="resource" href="${chapterUrl(entry.number)}">${label}<span aria-hidden="true">›</span></a>` :
+      <ol class="chapter-list" start="${part.first}">${book.chapters.filter(chapter => chapter.number >= part.first && chapter.number < end).map(entry => {
+        const image = readings.find(chapter => chapter.number === entry.number)?.cover;
+        const label = `${image ? chapterCover(book, image, true) : `<span aria-hidden="true">${esc(entry.icon)}</span>`}<strong>${esc(chapterName(entry))}</strong>`;
+        return `<li>${entry.status === "published" ? `<a class="resource" href="${chapterUrl(book, entry.number)}">${label}<span aria-hidden="true">›</span></a>` :
           `<div class="resource chapter-draft">${label}<small>Coming soon</small></div>`}</li>`;
       }).join("")}</ol></section>`;
   }).join("");
 }
 
-function readChapter(chapter) {
+function readChapter(book, chapter, readings) {
   const {number, blocks, illustration} = chapter;
-  const prev = readables.find(entry => entry.number === number - 1);
-  const next = readables.find(entry => entry.number === number + 1);
+  const prev = readings.find(entry => entry.number === number - 1);
+  const next = readings.find(entry => entry.number === number + 1);
+  const image = chapter.cover ?? illustration;
   return {
-    title: `Chapter ${number}`,
-    back: contents,
+    title: esc(chapterName(chapter)),
+    back: contents(book),
     backLabel: "Contents",
     reader: true,
-    cover: chapterCover(chapter.cover ?? illustration),
-    intro: `<p class="book-byline">${esc(book.title)} · ${esc(book.author)}</p>`,
+    cover: image ? chapterCover(book, image) : "",
+    intro: `<p class="book-byline">${esc(book.title)} · ${esc(book.author)}${chapter.day ? ` · ${esc(chapter.day)}` : ""}</p>`,
     html: `${blocks.map((block, index) => passage(block, index, blocks.length)).join("")}
       ${chapter.summary ? `<details class="panel reader-summary"><summary>Chapter recap</summary><div lang="ru">${paragraphHTML(chapter.summary)}</div></details>` : ""}
       <nav class="reader-pages" aria-label="Chapters">
-        ${prev ? `<a class="back" href="${chapterUrl(prev.number)}">← Chapter ${prev.number}</a>` : ""}
-        <a class="back" href="${contents}">Contents</a>
-        ${next ? `<a class="back" href="${chapterUrl(next.number)}">Chapter ${next.number} →</a>` : ""}
+        ${prev ? `<a class="back" href="${chapterUrl(book, prev.number)}">← ${esc(chapterName(prev))}</a>` : ""}
+        <a class="back" href="${contents(book)}">Contents</a>
+        ${next ? `<a class="back" href="${chapterUrl(book, next.number)}">${esc(chapterName(next))} →</a>` : ""}
       </nav>`,
   };
 }
@@ -141,20 +149,23 @@ export const englishWordPopover = `<div id="word-popover" class="book-popover" r
 </div>`;
 
 export function englishBooks(params, level) {
-  if (level !== book.level) return null;
-  if (params.get("book") !== book.id) return {
+  const books = catalog.filter(({book}) => book.level === level);
+  if (!books.length) return null;
+  const entry = books.find(({book}) => params.get("book") === book.id);
+  if (!entry) return {
     title: `English books · ${level}`, back: library, backLabel: "All levels",
-    html: `<div class="resources"><a href="${contents}" class="resource english-book-card">${cover()}
-      <span><strong>${esc(book.title)}</strong><small>${esc(book.author)} · ${book.chapters.length} chapters</small></span><span aria-hidden="true">›</span>
-    </a></div>`,
+    html: `<div class="resources">${books.map(({book}) => `<a href="${contents(book)}" class="resource english-book-card">${cover(book)}
+      <span><strong>${esc(book.title)}</strong><small>${esc(book.author)} · ${book.chapters.filter(chapter => chapter.number > 0).length} chapters</small></span><span aria-hidden="true">›</span>
+    </a>`).join("")}</div>`,
   };
+  const {book, readings} = entry;
   const number = params.get("chapter");
-  const chapter = readables.find(entry => String(entry.number) === number);
-  if (chapter) return readChapter(chapter);
+  const chapter = readings.find(reading => String(reading.number) === number);
+  if (chapter) return readChapter(book, chapter, readings);
   return {
-    title: book.title, back: shelf, backLabel: `Level ${level}`, cover: cover(),
-    intro: `<p class="book-byline">${esc(book.author)} · ${esc(book.series)}</p><p lang="ru" class="book-annotation">${esc(book.annotation)}</p>`,
-    html: chapterList(),
+    title: esc(book.title), back: shelf(level), backLabel: `Level ${level}`, cover: cover(book),
+    intro: `<p class="book-byline">${esc(book.author)} · ${esc(book.series)}${book.translator ? ` · Translated by ${esc(book.translator)}` : ""}</p><p lang="ru" class="book-annotation">${esc(book.annotation)}</p>`,
+    html: chapterList(book, readings),
   };
 }
 

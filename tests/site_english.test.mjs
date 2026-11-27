@@ -8,7 +8,9 @@ const session = "__Host-ecd-session=test";
 const preference = "__Host-ecd-course=english";
 const env = {SITE_ACCESS_REQUIRED: "1"};
 const englishBook = "/english/?section=books&level=B2&book=the-screaming-staircase";
+const killingMoon = "/english/?section=books&level=C1&book=killing-moon";
 const coverPath = "/english/assets/the-screaming-staircase/cover-generated.webp";
+const killingMoonCover = "/english/assets/killing-moon/cover-generated.webp";
 const readerScript = "/english/assets/book-popover.js";
 
 test("the English edition requires a verified owner and keeps its choice outside learning progress", async t => {
@@ -37,6 +39,8 @@ test("the English edition requires a verified owner and keeps its choice outside
   assert.equal((await get("/english/", preference)).status, 401);
   assert.equal((await get("/english/", session, {})).status, 404);
   assert.equal((await get(coverPath, preference)).status, 401);
+  assert.equal((await get(killingMoon + "&chapter=0", preference)).status, 401);
+  assert.equal((await get(killingMoonCover, preference)).status, 401);
   assert.equal((await get(coverPath, session, {})).status, 404);
   assert.equal((await get(readerScript, preference)).status, 401);
   assert.equal(requests.length, 0);
@@ -44,6 +48,8 @@ test("the English edition requires a verified owner and keeps its choice outside
   owner = false;
   assert.equal((await get("/english/?section=books")).status, 403);
   assert.equal((await get(englishBook + "&chapter=1")).status, 403);
+  assert.equal((await get(killingMoon + "&chapter=7")).status, 403);
+  assert.equal((await get(killingMoonCover)).status, 403);
   assert.equal((await get(coverPath)).status, 403);
   assert.equal((await get(readerScript)).status, 403);
   assert.equal((await select("english")).status, 403);
@@ -79,6 +85,26 @@ test("the English edition requires a verified owner and keeps its choice outside
 
   const library = await (await get("/english/?section=books&level=B2")).text();
   assert.match(library, /Jonathan Stroud · 26 chapters/);
+  assert.doesNotMatch(library, /Killing Moon/);
+  const advanced = await (await get("/english/?section=books&level=C1")).text();
+  assert.match(advanced, /Jo Nesbø · 54 chapters/);
+  assert.doesNotMatch(advanced, /The Screaming Staircase/);
+  const moonContents = await (await get(killingMoon)).text();
+  assert.match(moonContents, /<h1>Killing Moon<\/h1>/);
+  assert.match(moonContents, /<strong>Chapter 5 · Scorpion tail<\/strong>/);
+  assert.equal([...moonContents.matchAll(/&amp;chapter=\d+/g)].length, 8);
+  assert.equal([...moonContents.matchAll(/class="resource chapter-draft"/g)].length, 47);
+  assert.equal(await (await get(killingMoon + "&chapter=8")).text(), moonContents);
+  assert.equal((await get(killingMoonCover)).status, 200);
+  const prologue = await (await get(killingMoon + "&chapter=0")).text();
+  assert.match(prologue, /<h1>Prologue<\/h1>/);
+  assert.match(prologue, /<details><summary>Translation<\/summary>/);
+  assert.match(prologue, /id="word-popover"/);
+  assert.match(prologue, /&amp;chapter=1">Chapter 1 →/);
+  const chapter7 = await (await get(killingMoon + "&chapter=7")).text();
+  assert.match(chapter7, /<h1>Chapter 7<\/h1>/);
+  assert.match(chapter7, /&amp;chapter=6">← Chapter 6 · Life on Mars/);
+  assert.doesNotMatch(chapter7, /&amp;chapter=8/);
   const contents = await (await get(englishBook)).text();
   assert.match(contents, /<h1>The Screaming Staircase<\/h1>/);
   assert.equal([...contents.matchAll(/<strong>Chapter \d+<\/strong>/g)].length, 26);
@@ -121,6 +147,33 @@ test("the English edition requires a verified owner and keeps its choice outside
   assert.equal((await get("/english/")).status, 503);
   assert.equal(await (await get("/", `${session}; ${preference}`)).text(), "Spanish site");
   assert.ok(requests.every(([, method]) => method === "GET"));
+});
+
+test("Killing Moon contains a continuous B2+ analysis from the prologue through chapter seven", () => {
+  const source = new URL("../content/english-books/killing-moon/", import.meta.url);
+  const book = JSON.parse(readFileSync(new URL("book.json", source), "utf8"));
+  const readings = JSON.parse(readFileSync(new URL("readings.json", source), "utf8"));
+  assert.equal(book.level, "C1");
+  assert.equal(book.vocabulary_min_level, "B2");
+  assert.deepEqual(readings.map(chapter => chapter.number), [0, 1, 2, 3, 4, 5, 6, 7]);
+  assert.deepEqual(book.chapters.filter(chapter => chapter.status === "published").map(chapter => chapter.number),
+    readings.map(chapter => chapter.number));
+  assert.match(readings[0].blocks[0].en, /OSLO/);
+  assert.match(readings.at(-1).blocks.at(-1).en, /worm egg in his mind\.$/);
+  for (const {blocks} of readings) {
+    for (const {en, ru, notes} of blocks) {
+      assert.ok(en.trim());
+      assert.match(ru, /[А-Яа-яЁё]/);
+      let end = 0;
+      for (const {term, surface, level, kind} of notes) {
+        const at = en.indexOf(surface);
+        assert.ok(at >= end && surface.length > 0, term);
+        assert.match(level, /^(B2\+?|C[12])$/);
+        if (kind === "word") assert.doesNotMatch(term, /\s/);
+        end = at + surface.length;
+      }
+    }
+  }
 });
 
 test("Lockwood annotations use B2+ headwords or reviewed fixed expressions with exact anchors", () => {
