@@ -1,10 +1,28 @@
 import { loginPage } from "./_site-login.js";
+import { englishPage } from "./_english-preview.js";
 
 const BOT_API = "https://espanol-cada-dia-bot.zhurnal.workers.dev";
 const SITE_ORIGIN = "https://espanolcadadia.pages.dev";
 const endpoints = {login: ["POST"], migrate: ["POST"], status: ["GET"], logout: ["POST"], progress: ["GET", "PUT"]};
 const privateHeaders = {"Cache-Control": "private, no-store", "X-Robots-Tag": "noindex"};
 const json = (data, status) => Response.json(data, {status, headers: privateHeaders});
+const englishPath = "/english/";
+const editionCookie = "__Host-ecd-course=english";
+const editionCookieOptions = "Path=/; Secure; HttpOnly; SameSite=Lax";
+
+function editionRedirect(location, status, cookie) {
+  const headers = {...privateHeaders, Location: location};
+  if (cookie) headers["Set-Cookie"] = cookie;
+  return new Response(null, {status, headers});
+}
+
+async function selectEdition(request) {
+  const form = await request.formData().catch(() => null);
+  const edition = form?.get("edition");
+  if (edition === "english") return editionRedirect(englishPath, 303, `${editionCookie}; ${editionCookieOptions}; Max-Age=31536000`);
+  if (edition === "spanish") return editionRedirect("/", 303, `__Host-ecd-course=; ${editionCookieOptions}; Max-Age=0`);
+  return json({status: "invalid-edition"}, 400);
+}
 
 async function requestAccess(request, env, route, method = request.method) {
   const headers = new Headers({Accept: "application/json"});
@@ -24,11 +42,19 @@ async function requestAccess(request, env, route, method = request.method) {
 
 export async function onRequest(context) {
   const {request, env} = context;
-  if (env.SITE_ACCESS_REQUIRED !== "1") return context.next();
   const url = new URL(request.url);
   const {pathname} = url;
+  const english = pathname === englishPath || pathname === "/english";
+  if (env.SITE_ACCESS_REQUIRED !== "1") return english ? json({status: "not-found"}, 404) : context.next();
   const home = pathname === "/" || pathname === "/index.html";
+  const readPage = request.method === "GET" || request.method === "HEAD";
+  const englishPreferred = home && readPage && (request.headers.get("Cookie") || "")
+    .split(";").some(cookie => cookie.trim() === editionCookie);
   try {
+    if (english && !readPage) {
+      if (request.method !== "POST") return json({status: "method-not-allowed"}, 405);
+      if (request.headers.get("Origin") !== url.origin) return json({status: "forbidden"}, 403);
+    }
     if (pathname.startsWith("/auth/")) {
       const route = pathname.slice(6);
       if (!Object.hasOwn(endpoints, route) || !endpoints[route].includes(request.method)) return json({status: "not-found"}, 404);
@@ -46,8 +72,21 @@ export async function onRequest(context) {
       access = await status.json();
     }
     if (access.status !== "approved" || !/^[1-9]\d{0,15}$/.test(access.id)) {
-      return home && (request.method === "GET" || request.method === "HEAD")
+      return home && readPage
         ? loginPage(access.status, request.method === "HEAD") : json({status: "sign-in-required"}, 401);
+    }
+    if (english || englishPreferred) {
+      // Reuse the verified owner flag from the progress endpoint without sending progress to the preview.
+      const progress = await requestAccess(request, env, "progress", "GET").catch(() => null);
+      const accessInfo = progress?.ok ? await progress.json().catch(() => null) : null;
+      const owner = accessInfo?.owner === true;
+      if (english) {
+        if (progress?.status === 401) return json({status: "sign-in-required"}, 401);
+        if (!accessInfo) return json({status: "unavailable"}, 503);
+        if (!owner) return json({status: "forbidden"}, 403);
+        return readPage ? englishPage(url, request.method === "HEAD") : await selectEdition(request);
+      }
+      if (owner) return editionRedirect(englishPath, 302);
     }
     const original = await context.next();
     const response = new Response(original.body, original);

@@ -443,6 +443,10 @@ main { padding-block: 16px 110px; }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
 .seg button { border: 0; background: var(--surface); padding: 6px 12px; font-weight: 700; font-size: 14px; }
 .seg button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.edition-control > * { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 12px; font-size: 14px; font-weight: 700; }
+.edition-control > [aria-current="true"] { background: var(--accent); color: var(--on-accent); }
+.edition-control button:focus-visible { outline-offset: -4px; }
+.edition-note { width: 100%; }
 .switch { width: 46px; height: 28px; border-radius: 14px; border: 0; background: var(--line); position: relative; flex: none; }
 .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--surface); transition: left .15s; }
 .switch[aria-pressed="true"] { background: var(--accent); }
@@ -4737,6 +4741,13 @@ function statsView() {
   ${reportsPanel()}
   ${accountPanel()}
   <section class="panel settings"><h2>Настройки</h2>
+    ${siteAccount && ownerAccess ? `<form class="row" method="post" action="/english/">
+      <span id="course-edition">Версия курса</span>
+      <span class="seg edition-control" role="group" aria-labelledby="course-edition">
+        <span aria-current="true">Испанский</span><button name="edition" value="english">Английский</button>
+      </span>
+      <small class="edition-note muted">Английская версия пока доступна только вам. Учебные материалы в подготовке.</small>
+    </form>` : ""}
     <div class="row"><span>Звуки ответов</span><button class="switch" data-sound aria-pressed="${P.sound !== false}" aria-label="Звуки ответов"></button></div>
     <div class="row"><span>Автовоспроизведение диалогов</span><button class="switch" data-auto-dlg aria-pressed="${P.autoDlg !== false}" aria-label="Автовоспроизведение диалогов"></button></div>
     <div class="row"><span>Цель на день</span><span class="seg">${[20, 30, 50].map(g => `<button data-goal="${g}" aria-pressed="${P.goal === g}">${g}</button>`).join("")}</span></div>

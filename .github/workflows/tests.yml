@@ -59,6 +59,8 @@ jobs:
           node --test tests/site_static_data.test.cjs
       - name: Уроки основного курса на сайте (сценарии, проверка ответов)
         run: node --test tests/site_course.test.cjs
+      - name: Доступ владельца к английской версии
+        run: node --test tests/site_english.test.mjs
       - name: Тесты бота на Cloudflare
         run: |
           python -m espanol bot-data --no-audio

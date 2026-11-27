@@ -122,6 +122,13 @@ function statsView() {
   ${reportsPanel()}
   ${accountPanel()}
   <section class="panel settings"><h2>Настройки</h2>
+    ${siteAccount && ownerAccess ? `<form class="row" method="post" action="/english/">
+      <span id="course-edition">Версия курса</span>
+      <span class="seg edition-control" role="group" aria-labelledby="course-edition">
+        <span aria-current="true">Испанский</span><button name="edition" value="english">Английский</button>
+      </span>
+      <small class="edition-note muted">Английская версия пока доступна только вам. Учебные материалы в подготовке.</small>
+    </form>` : ""}
     <div class="row"><span>Звуки ответов</span><button class="switch" data-sound aria-pressed="${P.sound !== false}" aria-label="Звуки ответов"></button></div>
     <div class="row"><span>Автовоспроизведение диалогов</span><button class="switch" data-auto-dlg aria-pressed="${P.autoDlg !== false}" aria-label="Автовоспроизведение диалогов"></button></div>
     <div class="row"><span>Цель на день</span><span class="seg">${[20, 30, 50].map(g => `<button data-goal="${g}" aria-pressed="${P.goal === g}">${g}</button>`).join("")}</span></div>
