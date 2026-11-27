@@ -113,6 +113,7 @@ test("the English edition requires a verified owner and keeps its choice outside
   assert.equal(redirected.headers.get("Location"), scarlet + "&chapter=8");
   const sherlockData = JSON.parse(readFileSync(new URL("../content/english-books/sherlock-holmes/catalog.json", import.meta.url), "utf8"));
   let placeholders = 0;
+  const storyCovers = new Set();
   for (const collection of sherlockData.collections) {
     const collectionUrl = sherlockShelf + "&collection=" + collection.id;
     const overview = await (await get(collectionUrl)).text();
@@ -120,9 +121,16 @@ test("the English edition requires a verified owner and keeps its choice outside
     assert.equal([...overview.matchAll(/href="[^"]*&amp;book=/g)].length, collection.works.length);
     assert.equal((await get(`/english/assets/sherlock-holmes/${collection.cover}`)).status, 200);
     for (const work of collection.works) {
+      const artwork = `/english/assets/sherlock-holmes/${work.cover}`;
+      assert.equal(work.cover, `${work.id}.webp`);
+      assert.ok(!storyCovers.has(artwork));
+      storyCovers.add(artwork);
+      assert.ok(overview.includes(`src="${artwork}"`), work.id);
+      assert.equal(readFileSync(new URL(`../content/english-books/sherlock-holmes/assets/${work.cover}`, import.meta.url)).toString("ascii", 8, 12), "WEBP");
       const draft = await (await get(sherlockShelf + "&book=" + work.id + "&chapter=1")).text();
       assert.ok(draft.includes(`<h1>${work.title}</h1>`), work.id);
       assert.ok(draft.includes(collectionUrl.replaceAll("&", "&amp;")), work.id);
+      assert.ok(draft.includes(`src="${artwork}"`), work.id);
       assert.match(draft, /<h2>Coming soon<\/h2>/);
       assert.doesNotMatch(draft, /<div class="reader-original"/);
       placeholders++;
@@ -135,6 +143,7 @@ test("the English edition requires a verified owner and keeps its choice outside
     placeholders++;
   }
   assert.equal(placeholders, 59);
+  assert.equal(storyCovers.size, 56);
   const scarletContents = await (await get(scarlet)).text();
   assert.match(scarletContents, /<h1>A Study in Scarlet<\/h1>/);
   assert.match(scarletContents, /<h2>Part I · From the Reminiscences/);

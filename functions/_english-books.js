@@ -44,7 +44,7 @@ const catalog = [
 export const englishBookAssets = "/english/assets/";
 const sherlockNovels = sherlock.novels.map(novel => novel.id === studyInScarlet.id ? {...novel, ...studyInScarlet} : novel);
 const sherlockStories = sherlock.collections.flatMap(collection => collection.works.map(work => ({
-  ...work, cover: collection.cover, theme: collection.theme, collection: collection.id,
+  ...work, theme: collection.theme, collection: collection.id,
 })));
 const sherlockWorks = [...sherlockNovels, ...sherlockStories];
 export function englishShelfLabel(level) {
