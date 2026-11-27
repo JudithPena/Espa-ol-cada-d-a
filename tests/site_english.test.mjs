@@ -92,9 +92,9 @@ test("the English edition requires a verified owner and keeps its choice outside
   const moonContents = await (await get(killingMoon)).text();
   assert.match(moonContents, /<h1>Killing Moon<\/h1>/);
   assert.match(moonContents, /<strong>Chapter 5 · Scorpion tail<\/strong>/);
-  assert.equal([...moonContents.matchAll(/&amp;chapter=\d+/g)].length, 8);
-  assert.equal([...moonContents.matchAll(/class="resource chapter-draft"/g)].length, 47);
-  assert.equal(await (await get(killingMoon + "&chapter=8")).text(), moonContents);
+  assert.equal([...moonContents.matchAll(/&amp;chapter=\d+/g)].length, 15);
+  assert.equal([...moonContents.matchAll(/class="resource chapter-draft"/g)].length, 40);
+  assert.equal(await (await get(killingMoon + "&chapter=15")).text(), moonContents);
   assert.equal((await get(killingMoonCover)).status, 200);
   const prologue = await (await get(killingMoon + "&chapter=0")).text();
   assert.match(prologue, /<h1>Prologue<\/h1>/);
@@ -106,7 +106,12 @@ test("the English edition requires a verified owner and keeps its choice outside
   const chapter7 = await (await get(killingMoon + "&chapter=7")).text();
   assert.match(chapter7, /<h1>Chapter 7<\/h1>/);
   assert.match(chapter7, /&amp;chapter=6">← Chapter 6 · Life on Mars/);
-  assert.doesNotMatch(chapter7, /&amp;chapter=8/);
+  assert.match(chapter7, /&amp;chapter=8">Chapter 8 · Tetris →/);
+  const chapter14 = await (await get(killingMoon + "&chapter=14")).text();
+  assert.match(chapter14, /<h1>Chapter 14 · Snuff bullet<\/h1>/);
+  assert.match(chapter14, /&amp;chapter=13">← Chapter 13 · The Aune group/);
+  assert.match(chapter14, /<summary>Useful expression<\/summary>/);
+  assert.doesNotMatch(chapter14, /&amp;chapter=15|Chapter recap/);
   const contents = await (await get(englishBook)).text();
   assert.match(contents, /<h1>The Screaming Staircase<\/h1>/);
   assert.equal([...contents.matchAll(/<strong>Chapter \d+<\/strong>/g)].length, 26);
@@ -154,21 +159,23 @@ test("the English edition requires a verified owner and keeps its choice outside
   assert.ok(requests.every(([, method]) => method === "GET"));
 });
 
-test("Killing Moon contains a continuous B2+ analysis from the prologue through chapter seven", () => {
+test("Killing Moon contains a continuous B2+ analysis from the prologue through chapter fourteen", () => {
   const source = new URL("../content/english-books/killing-moon/", import.meta.url);
   const book = JSON.parse(readFileSync(new URL("book.json", source), "utf8"));
   const readings = JSON.parse(readFileSync(new URL("readings.json", source), "utf8"));
   assert.equal(book.level, "C1");
   assert.equal(book.vocabulary_min_level, "B2");
-  assert.deepEqual(readings.map(chapter => chapter.number), [0, 1, 2, 3, 4, 5, 6, 7]);
+  assert.deepEqual(readings.map(chapter => chapter.number), Array.from({length: 15}, (_, n) => n));
   assert.deepEqual(book.chapters.filter(chapter => chapter.status === "published").map(chapter => chapter.number),
     readings.map(chapter => chapter.number));
   assert.match(readings[0].blocks[0].en, /OSLO/);
-  assert.match(readings.at(-1).blocks.at(-1).en, /worm egg in his mind\.$/);
-  for (const {blocks} of readings) {
+  assert.match(readings[7].blocks.at(-1).en, /worm egg in his mind\.$/);
+  assert.match(readings.at(-1).blocks.at(-1).en, /he finally fell asleep\.$/);
+  for (const {number, blocks} of readings) {
     for (const {en, ru, notes} of blocks) {
       assert.ok(en.trim());
       assert.match(ru, /[А-Яа-яЁё]/);
+      if (number >= 8) assert.equal([...ru.matchAll(/\*\*[^*\n]+\*\*/g)].length, notes.length);
       let end = 0;
       for (const {term, surface, level, kind} of notes) {
         const at = en.indexOf(surface);
