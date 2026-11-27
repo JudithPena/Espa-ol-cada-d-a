@@ -1,4 +1,4 @@
-import {englishBooks, englishBookCount, englishBooksCSS} from "./_english-books.js";
+import {englishBooks, englishBookAssets, englishBookCount, englishBooksCSS, englishWordPopover} from "./_english-books.js";
 
 const sections = {
   home: {label: "Home", icon: "🏠", title: "English Every Day"},
@@ -129,19 +129,20 @@ export function englishPage(url, head) {
   const backLabel = bookPage?.backLabel ?? (level ? "All levels" : "Home");
   const active = resources.includes(key) ? "home" : key;
   const heading = `<h1>${title}</h1>${bookPage?.intro ?? ""}`;
-  const hero = bookPage?.cover ? `<div class="panel english-book-hero">${bookPage.cover}<div>${heading}</div></div>` : heading;
+  const hero = bookPage?.cover ? `<div class="panel english-book-hero${bookPage.reader ? " english-chapter-hero" : ""}"><div>${heading}</div>${bookPage.cover}</div>` : heading;
+  const readerAssets = bookPage?.reader ? `<link rel="stylesheet" href="${englishBookAssets}book-popover.css"><script defer src="${englishBookAssets}book-popover.js"></script>` : "";
   return new Response(head ? null : `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>${title}</title><style>${css}${key === "books" ? englishBooksCSS : ""}</style></head><body>
+<title>${title}</title><style>${css}${key === "books" ? englishBooksCSS : ""}</style>${readerAssets}</head><body>
 <header class="top"><div class="wrap"><a class="brand" href="/english/">English <span>Every Day</span></a></div></header>
 <main class="wrap">${back ? `<a class="back" href="${back}">← ${backLabel}</a>` : ""}
   ${hero}${bookPage?.html ?? content(key, level)}
-</main>${navigation(active)}</body></html>`, {
+</main>${navigation(active)}${bookPage?.reader ? englishWordPopover : ""}</body></html>`, {
     headers: {
       "Content-Type": "text/html; charset=utf-8",
       "Cache-Control": "private, no-store",
       "X-Robots-Tag": "noindex",
-      "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+      "Content-Security-Policy": `default-src 'none'; style-src 'unsafe-inline'${bookPage?.reader ? " 'self'; script-src 'self'" : ""}; img-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'`,
     },
   });
 }

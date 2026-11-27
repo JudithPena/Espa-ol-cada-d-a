@@ -3,6 +3,7 @@
 Исходники стилей и клиентского JS разделены по доменам в `espanol/site_src/`:
 - `styles/base.css`         — переменные темы, типографика, базовые карточки
 - `styles/books_videos.css` — стили раздела книг и видеоразборов
+- `styles/book_popover.css` — общая подсказка к слову в книжном разделе
 - `styles/layout.css`       — верхняя панель, нижние вкладки, кнопки, главная, карта курса
 - `styles/lesson.css`       — плеер урока A0–A2, карточка слова, теория, диалог, упражнения
 - `styles/grammar.css`      — самостоятельный раздел грамматики, схемы дистанции, комиксы, карты-памятки
@@ -25,6 +26,7 @@ TEMPLATE_PATH = Path(__file__).with_name("site_template.html")
 CSS_MODULES: tuple[str, ...] = (
     "styles/base.css",
     "styles/books_videos.css",
+    "styles/book_popover.css",
     "styles/layout.css",
     "styles/lesson.css",
     "styles/grammar.css",

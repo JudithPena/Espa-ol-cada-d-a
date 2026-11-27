@@ -299,7 +299,8 @@ def test_site_template_modular_sources():
         site_module_paths,
     )
 
-    assert len(CSS_MODULES) == 5
+    assert len(CSS_MODULES) == 6
+    assert "styles/book_popover.css" in CSS_MODULES
     assert len(JS_MODULES) == 7
     for module_path in site_module_paths(SITE_SRC_DIR):
         assert module_path.is_file(), f"Отсутствует модуль шаблона: {module_path}"

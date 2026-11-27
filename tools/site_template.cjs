@@ -9,6 +9,7 @@ const TEMPLATE_PATH = path.join(ROOT, 'espanol/site_template.html');
 const CSS_MODULES = [
   'styles/base.css',
   'styles/books_videos.css',
+  'styles/book_popover.css',
   'styles/layout.css',
   'styles/lesson.css',
   'styles/grammar.css',

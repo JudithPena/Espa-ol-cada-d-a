@@ -46,7 +46,7 @@ function originalHTML(text, entries) {
   for (const {note, at, linked, id, number} of entries) {
     if (!linked) continue;
     const key = `${id}-${number}`;
-    html += esc(text.slice(end, at)) + `<a class="book-term" id="term-${key}" href="#note-${key}">${esc(note.surface)}<sup>${number}</sup></a>`;
+    html += esc(text.slice(end, at)) + `<a class="book-term" id="term-${key}" href="#note-${key}" role="button" data-reader-lookup aria-haspopup="dialog" aria-controls="word-popover" aria-expanded="false">${esc(note.surface)}<sup aria-hidden="true">${number}</sup></a>`;
     end = at + note.surface.length;
   }
   html += esc(text.slice(end));
@@ -56,9 +56,10 @@ function originalHTML(text, entries) {
 function notesHTML(entries) {
   if (!entries.length) return "";
   return `<h3 class="reader-subhead">Vocabulary</h3><ul class="reader-notes">${entries.map(({note, linked, number, id}) => `
-    <li${linked ? ` id="note-${id}-${number}"` : ""}>
+    <li data-reader-note${linked ? ` id="note-${id}-${number}"` : ""}>
       ${linked ? `<a class="note-back" href="#term-${id}-${number}" aria-label="Back to expression ${number}">${number}</a>` : ""}
-      <strong lang="en">${esc(note.term)}</strong> <span lang="ru">— ${inline(note.explanation)}</span></li>`).join("")}</ul>`;
+      <button type="button" class="reader-note-term" data-note-term data-reader-lookup aria-haspopup="dialog" aria-controls="word-popover" aria-expanded="false">${esc(note.term)}</button>
+      <span lang="ru">— <span data-note-definition>${inline(note.explanation)}</span></span></li>`).join("")}</ul>`;
 }
 
 function passage(block, index, count) {
@@ -76,12 +77,19 @@ function cover() {
   return `<img class="english-book-cover" src="${asset(book.cover)}" alt="${esc(book.title)} book cover" width="720" height="1080">`;
 }
 
+function chapterCover(image, thumbnail = false) {
+  return `<img class="${thumbnail ? "chapter-thumbnail" : "english-book-cover"}" src="${asset(image.file)}"
+    ${thumbnail ? 'alt="" loading="lazy"' : `alt="${esc(image.alt)}" lang="ru" fetchpriority="high"`}
+    width="${image.width}" height="${image.height}">`;
+}
+
 function chapterList() {
   return book.parts.map((part, index) => {
     const end = book.parts[index + 1]?.first ?? book.chapters.length + 1;
     return `<section class="chapter-group"><h2>${esc(part.title)}</h2>
       <ol class="chapter-list" start="${part.first}">${book.chapters.slice(part.first - 1, end - 1).map(entry => {
-        const label = `<span aria-hidden="true">${entry.icon}</span><strong>Chapter ${entry.number}</strong>`;
+        const image = readables.find(chapter => chapter.number === entry.number)?.cover;
+        const label = `${image ? chapterCover(image, true) : `<span aria-hidden="true">${entry.icon}</span>`}<strong>Chapter ${entry.number}</strong>`;
         return `<li>${entry.status === "published" ? `<a class="resource" href="${chapterUrl(entry.number)}">${label}<span aria-hidden="true">›</span></a>` :
           `<div class="resource chapter-draft">${label}<small>Coming soon</small></div>`}</li>`;
       }).join("")}</ol></section>`;
@@ -96,9 +104,10 @@ function readChapter(chapter) {
     title: `Chapter ${number}`,
     back: contents,
     backLabel: "Contents",
-    html: `<p class="muted">${esc(book.title)} · ${esc(book.author)}</p>
-      <figure class="chapter-illustration"><img src="${asset(illustration.file)}" alt="${esc(illustration.alt)}" lang="ru" width="${illustration.width}" height="${illustration.height}"></figure>
-      ${blocks.map((block, index) => passage(block, index, blocks.length)).join("")}
+    reader: true,
+    cover: chapterCover(chapter.cover ?? illustration),
+    intro: `<p class="book-byline">${esc(book.title)} · ${esc(book.author)}</p>`,
+    html: `${blocks.map((block, index) => passage(block, index, blocks.length)).join("")}
       ${chapter.summary ? `<details class="panel reader-summary"><summary>Chapter recap</summary><div lang="ru">${paragraphHTML(chapter.summary)}</div></details>` : ""}
       <nav class="reader-pages" aria-label="Chapters">
         ${prev ? `<a class="back" href="${chapterUrl(prev.number)}">← Chapter ${prev.number}</a>` : ""}
@@ -107,6 +116,13 @@ function readChapter(chapter) {
       </nav>`,
   };
 }
+
+export const englishWordPopover = `<div id="word-popover" class="book-popover" role="dialog" aria-labelledby="word-popover-term" aria-describedby="word-popover-definition" hidden>
+  <div class="book-popover-head"><span class="book-popover-num" aria-hidden="true"></span>
+    <strong class="book-popover-term" id="word-popover-term" lang="en"></strong>
+    <button class="book-popover-close" type="button" aria-label="Close definition">×</button></div>
+  <p class="book-popover-body" id="word-popover-definition" lang="ru"></p>
+</div>`;
 
 export function englishBooks(params, level) {
   if (level !== book.level) return null;
@@ -129,16 +145,20 @@ export function englishBooks(params, level) {
 export const englishBooksCSS = `
 .english-book-card .english-book-cover { width: 60px; }
 .english-book-cover { display: block; height: auto; max-width: 100%; border-radius: 8px; }
-.english-book-hero { display: grid; grid-template-columns: minmax(0, 170px) minmax(0, 1fr); gap: 20px; align-items: center; padding: 16px; margin: 0; }
+.english-book-hero { display: grid; grid-template-columns: minmax(0, 170px) minmax(0, 1fr); grid-template-areas: "cover info"; gap: 20px; align-items: center; padding: 16px; margin: 0; }
+.english-book-hero .english-book-cover { grid-area: cover; }
+.english-book-hero > div { grid-area: info; }
+.english-chapter-hero { grid-template-columns: minmax(0, 216px) minmax(0, 1fr); gap: clamp(18px, 5vw, 34px); }
+.english-chapter-hero h1 { font-family: Georgia, serif; }
+.english-chapter-hero .english-book-cover { box-shadow: 0 5px 18px #03081145; }
 .book-byline { color: var(--muted); margin-top: 9px; font-weight: 650; }
 .book-annotation { margin-top: 12px; }
 .chapter-group { margin-top: 24px; }
 .chapter-list, .reader-notes { list-style: none; margin: 10px 0 0; padding: 0; }
 .chapter-list { display: grid; gap: 7px; }
 .chapter-list .resource { min-height: 47px; padding-block: 8px; }
+.chapter-thumbnail { display: block; width: 30px; height: 45px; border-radius: 4px; object-fit: contain; }
 .chapter-draft { color: var(--muted); background: transparent; }
-.chapter-illustration { margin: 19px 0; text-align: center; }
-.chapter-illustration img { width: auto; max-width: min(100%, 340px); height: auto; border-radius: 8px; }
 .reader-part { scroll-margin-top: 12px; overflow-wrap: anywhere; }
 .reader-part h2 { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
 .reader-original { font: 500 clamp(17px, 4vw, 21px)/1.57 Georgia, serif; }
@@ -149,13 +169,20 @@ export const englishBooksCSS = `
 .reader-subhead { font-size: 15px; margin: 14px 0 0; }
 .reader-notes li { margin-block: 6px; }
 .reader-notes li, .book-term { scroll-margin-block: 22px 86px; }
-.book-term { color: var(--accent); font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+.book-term, .reader-note-term { color: var(--accent); font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; touch-action: manipulation; }
+.reader-note-term { display: inline; background: transparent; border: 0; padding: 0; text-align: start; }
+[data-reader-lookup][aria-expanded="true"] { background: color-mix(in srgb, var(--accent) 12%, var(--card)); border-radius: 4px; }
 .book-term sup { margin-left: .15em; font: 700 .65em/1 system-ui, sans-serif; }
 .note-back { color: var(--accent); display: inline-grid; place-items: center; min-width: 28px; min-height: 26px; font-weight: 800; text-decoration: underline; }
 .reader-notes li:target, .book-term:target { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 .reader-pages { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between; margin-top: 14px; }
+#word-popover { --surface: var(--card); --sunken: var(--bg); --accent-soft: color-mix(in srgb, var(--accent) 14%, var(--card)); position: fixed; }
+#word-popover .book-popover-body { overflow: auto; overscroll-behavior: contain; }
+#word-popover .book-popover-close { width: 34px; height: 34px; }
 @media (max-width: 470px) {
-  .english-book-hero { grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 13px; }
+  .english-book-hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: "cover" "info"; justify-items: start; gap: 13px; }
   .english-book-hero .english-book-cover { width: min(100%, 168px); justify-self: center; }
+  .english-chapter-hero { grid-template-areas: "info" "cover"; justify-items: center; text-align: center; }
+  .english-chapter-hero .english-book-cover { width: min(100%, 206px); }
 }
 `;

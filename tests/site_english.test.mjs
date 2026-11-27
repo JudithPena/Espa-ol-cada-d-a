@@ -8,6 +8,7 @@ const preference = "__Host-ecd-course=english";
 const env = {SITE_ACCESS_REQUIRED: "1"};
 const englishBook = "/english/?section=books&level=B2&book=the-screaming-staircase";
 const coverPath = "/english/assets/the-screaming-staircase/cover-generated.webp";
+const readerScript = "/english/assets/book-popover.js";
 
 test("the English edition requires a verified owner and keeps its choice outside learning progress", async t => {
   let owner = true;
@@ -36,12 +37,14 @@ test("the English edition requires a verified owner and keeps its choice outside
   assert.equal((await get("/english/", session, {})).status, 404);
   assert.equal((await get(coverPath, preference)).status, 401);
   assert.equal((await get(coverPath, session, {})).status, 404);
+  assert.equal((await get(readerScript, preference)).status, 401);
   assert.equal(requests.length, 0);
 
   owner = false;
   assert.equal((await get("/english/?section=books")).status, 403);
   assert.equal((await get(englishBook + "&chapter=1")).status, 403);
   assert.equal((await get(coverPath)).status, 403);
+  assert.equal((await get(readerScript)).status, 403);
   assert.equal((await select("english")).status, 403);
   assert.equal(await (await get("/", `${session}; ${preference}`)).text(), "Spanish site");
 
@@ -79,15 +82,23 @@ test("the English edition requires a verified owner and keeps its choice outside
   assert.match(contents, /<h1>The Screaming Staircase<\/h1>/);
   assert.equal([...contents.matchAll(/<strong>Chapter \d+<\/strong>/g)].length, 26);
   assert.equal([...contents.matchAll(/&amp;chapter=\d+/g)].length, 12);
+  assert.equal([...contents.matchAll(/class="chapter-thumbnail"/g)].length, 12);
   assert.equal(await (await get(englishBook + "&chapter=13")).text(), contents);
   const cover = await get(coverPath);
   assert.equal(cover.status, 200);
   assert.equal(cover.headers.get("Cache-Control"), "private, no-store");
   for (let n = 1; n <= 12; n++) {
-    const chapter = await (await get(englishBook + "&chapter=" + n)).text();
+    const chapterPage = await get(englishBook + "&chapter=" + n);
+    const chapter = await chapterPage.text();
     assert.ok(chapter.includes(`<h1>Chapter ${n}</h1>`), n);
     assert.match(chapter, /<details><summary>Translation<\/summary>/);
     assert.match(chapter, /<h3 class="reader-subhead">Vocabulary<\/h3>/);
+    assert.match(chapter, /class="panel english-book-hero english-chapter-hero"/);
+    assert.ok(chapter.includes(`chapter-${String(n).padStart(2, "0")}-cover.webp`), n);
+    assert.match(chapter, /<script defer src="\/english\/assets\/book-popover\.js"><\/script>/);
+    assert.match(chapterPage.headers.get("Content-Security-Policy"), /script-src 'self'/);
+    assert.match(chapter, /id="word-popover" class="book-popover" role="dialog"/);
+    assert.match(chapter, /data-reader-lookup aria-haspopup="dialog" aria-controls="word-popover"/);
     const ids = Array.from(chapter.matchAll(/\bid="([^"]+)"/g), match => match[1]);
     const targets = new Set(ids);
     assert.equal(ids.length, targets.size, n);
