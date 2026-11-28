@@ -88,7 +88,7 @@ export async function onRequest(context) {
         if (progress?.status === 401) return json({status: "sign-in-required"}, 401);
         if (!accessInfo) return json({status: "unavailable"}, 503);
         if (!owner) return json({status: "forbidden"}, 403);
-        if (englishPageRequest) return readPage ? englishPage(url, request.method === "HEAD") : await selectEdition(request);
+        if (englishPageRequest) return readPage ? await englishPage(url, request.method === "HEAD") : await selectEdition(request);
       }
       if (englishPreferred && owner) return editionRedirect(englishPath, 302);
     }

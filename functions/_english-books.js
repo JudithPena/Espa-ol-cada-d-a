@@ -28,21 +28,13 @@ import chapter26 from "../content/english-books/the-screaming-staircase/chapter-
 import killingMoon from "../content/english-books/killing-moon/book.json" with {type: "json"};
 import killingMoonChapters from "../content/english-books/killing-moon/readings.json" with {type: "json"};
 import studyInScarlet from "../content/english-books/a-study-in-scarlet/book.json" with {type: "json"};
-import scarletChapters from "../content/english-books/a-study-in-scarlet/readings.json" with {type: "json"};
 import signOfTheFour from "../content/english-books/the-sign-of-the-four/book.json" with {type: "json"};
-import signOfTheFourChapters from "../content/english-books/the-sign-of-the-four/readings.json" with {type: "json"};
 
 import baskervilles from "../content/english-books/the-hound-of-the-baskervilles/book.json" with {type: "json"};
-import baskervilleChapters from "../content/english-books/the-hound-of-the-baskervilles/readings.json" with {type: "json"};
 import valleyOfFear from "../content/english-books/the-valley-of-fear/book.json" with {type: "json"};
-import valleyChapters from "../content/english-books/the-valley-of-fear/readings.json" with {type: "json"};
 
 import sherlock from "../content/english-books/sherlock-holmes/catalog.json" with {type: "json"};
-import adventuresReadings from "../content/english-books/the-adventures-of-sherlock-holmes/readings.json" with {type: "json"};
-import memoirsReadings from "../content/english-books/the-memoirs-of-sherlock-holmes/readings.json" with {type: "json"};
-import returnReadings from "../content/english-books/the-return-of-sherlock-holmes/readings.json" with {type: "json"};
-import lastBowReadings from "../content/english-books/his-last-bow/readings.json" with {type: "json"};
-import caseBookReadings from "../content/english-books/the-case-book-of-sherlock-holmes/readings.json" with {type: "json"};
+import sherlockReadings from "../content/english-books/sherlock-holmes/packed-readings.json" with {type: "json"};
 import {sherlockBooksCSS} from "./_sherlock-covers.js";
 
 const lockwoodChapters = [chapter01, chapter02, chapter03, chapter04, chapter05, chapter06, chapter07, chapter08,
@@ -51,10 +43,10 @@ const lockwoodChapters = [chapter01, chapter02, chapter03, chapter04, chapter05,
 const catalog = [
   {book: lockwood, readings: lockwoodChapters},
   {book: killingMoon, readings: killingMoonChapters},
-  {book: studyInScarlet, readings: scarletChapters},
-  {book: signOfTheFour, readings: signOfTheFourChapters},
-  {book: baskervilles, readings: baskervilleChapters},
-  {book: valleyOfFear, readings: valleyChapters},
+  {book: studyInScarlet},
+  {book: signOfTheFour},
+  {book: baskervilles},
+  {book: valleyOfFear},
 ];
 export const englishBookAssets = "/english/assets/";
 const sherlockNovelIds = new Set(sherlock.novels.map(novel => novel.id));
@@ -65,12 +57,8 @@ const sherlockNovels = sherlock.novels.map(novel => {
 function onSherlockShelf(book) {
   return book.level === sherlock.level && sherlockNovelIds.has(book.id);
 }
-const storyReadings = new Map(Object.entries({
-  ...adventuresReadings, ...memoirsReadings, ...returnReadings, ...lastBowReadings, ...caseBookReadings,
-}));
 const sherlockStories = sherlock.collections.flatMap(collection => collection.works.map(work => ({
   ...work, theme: collection.theme, collection: collection.id,
-  blocks: storyReadings.get(work.id) ?? null,
 })));
 const sherlockWorks = [...sherlockNovels, ...sherlockStories];
 export function englishShelfLabel(level) {
@@ -184,10 +172,9 @@ function sherlockIntro(work) {
   return `<p class="book-byline">${esc(sherlock.author)} · ${esc(sherlock.title)}</p><p lang="ru" class="book-annotation">${esc(work.annotation)}</p>`;
 }
 
-function sherlockWorkPage(work) {
+function sherlockWorkPage(work, blocks) {
   const collection = sherlock.collections.find(entry => entry.id === work.collection);
   const back = collection ? sherlockCollectionUrl(collection.id) : sherlockShelf;
-  const {blocks} = work;
   return {
     title: esc(work.title), cover: sherlockCover(work), intro: sherlockIntro(work),
     back,
@@ -200,13 +187,13 @@ function sherlockWorkPage(work) {
   };
 }
 
-function sherlockCollection(collection) {
+function sherlockCollection(collection, sizes) {
   return {
     title: esc(collection.title), cover: sherlockCover(collection), intro: sherlockIntro(collection),
     back: sherlockShelf, backLabel: `Level ${sherlock.level}`,
     html: sherlockGrid(sherlockStories.filter(work => work.collection === collection.id)
       .map(work => sherlockCard(work, sherlockWorkUrl(work.id),
-        work.blocks ? `${work.blocks.length} parts` : "Coming soon"))),
+        sizes[work.id] ? `${sizes[work.id]} parts` : "Coming soon"))),
   };
 }
 
@@ -268,7 +255,16 @@ function regularBookCards(books) {
   </a>`).join("")}</div>`;
 }
 
-export function englishBooks(params, level) {
+async function loadReading(group, part) {
+  const payload = sherlockReadings[group]?.[part];
+  if (!payload) return null;
+  const compressed = atob(payload);
+  const bytes = new Uint8Array(compressed.length);
+  for (let i = 0; i < bytes.length; i++) bytes[i] = compressed.charCodeAt(i);
+  return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).json();
+}
+
+export async function englishBooks(params, level) {
   const bookId = params.get("book");
   if (bookId === studyInScarlet.id && level === "C1") {
     const canonical = new URLSearchParams(params);
@@ -282,9 +278,9 @@ export function englishBooks(params, level) {
     const isSherlockShelf = level === sherlock.level;
     if (isSherlockShelf) {
       const work = sherlockWorks.find(item => item.id === bookId);
-      if (work) return sherlockWorkPage(work);
+      if (work) return sherlockWorkPage(work, work.collection ? await loadReading(work.collection, work.id) : null);
       const collection = sherlock.collections.find(item => item.id === params.get("collection"));
-      if (collection) return sherlockCollection(collection);
+      if (collection) return sherlockCollection(collection, await loadReading(collection.id, "index") ?? {});
     }
     if (!books.length && !isSherlockShelf) return null;
     return {
@@ -294,12 +290,17 @@ export function englishBooks(params, level) {
   }
   const {book, readings} = entry;
   const number = params.get("chapter");
-  const chapter = readings.find(reading => String(reading.number) === number);
-  if (chapter) return readChapter(book, chapter, readings);
+  const published = readings ?? book.chapters.filter(chapter => chapter.status === "published");
+  const selected = published.find(chapter => String(chapter.number) === number);
+  if (selected) {
+    const chapter = readings ? selected : await loadReading(book.id, selected.number);
+    if (!chapter) throw new Error("Missing published English book chapter");
+    return readChapter(book, chapter, published);
+  }
   return {
     title: esc(book.title), back: shelf(level), backLabel: `Level ${level}`, cover: cover(book),
     intro: `<p class="book-byline">${esc(book.author)} · ${esc(book.series)}${book.translator ? ` · Translated by ${esc(book.translator)}` : ""}</p><p lang="ru" class="book-annotation">${esc(book.annotation)}</p>`,
-    html: chapterList(book, readings),
+    html: chapterList(book, readings ?? book.chapters),
   };
 }
 

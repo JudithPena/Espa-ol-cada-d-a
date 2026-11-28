@@ -118,12 +118,12 @@ small { display: block; line-height: 1.35; }
 .tab[aria-current] { color: var(--accent); }
 `;
 
-export function englishPage(url, head) {
+export async function englishPage(url, head) {
   const requested = url.searchParams.get("section");
   const key = Object.hasOwn(sections, requested) ? requested : "home";
   const requestedLevel = url.searchParams.get("level");
   const level = levelsBySection[key]?.includes(requestedLevel) ? requestedLevel : null;
-  const bookPage = key === "books" ? englishBooks(url.searchParams, level) : null;
+  const bookPage = key === "books" ? await englishBooks(url.searchParams, level) : null;
   if (bookPage?.redirect) return new Response(null, {
     status: 308, headers: {Location: bookPage.redirect, "Cache-Control": "private, no-store"},
   });

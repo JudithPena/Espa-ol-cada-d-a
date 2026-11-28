@@ -13,6 +13,7 @@ on:
       - "content/**"
       - "espanol/**"
       - "functions/**"
+      - "tools/pack_sherlock_readings.py"
       - ".github/workflows/site.yml"
   workflow_dispatch:
 
@@ -106,6 +107,7 @@ jobs:
             TITLE="Предпросмотр выложен (основной сайт не изменился)"
           fi
           set -euo pipefail
+          python -m tools.pack_sherlock_readings
           npx --yes wrangler@4 pages deploy _site --project-name "$PROJECT" --branch "$BRANCH" --commit-dirty=true | tee deploy.log
           {
             echo "### $TITLE"
