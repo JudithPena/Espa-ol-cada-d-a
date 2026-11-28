@@ -649,26 +649,26 @@ html.grammar-playing, html.grammar-playing body { overflow: hidden; }
 @media(prefers-reduced-motion:reduce) { .gcomic { scroll-behavior:auto; } }
 
 /* Interactive modular cheat sheets (.gcheat) on summary slides */
-.gcheat { display:grid; gap:14px; min-width:0; line-height:1.45; }
+.gcheat { display:grid; grid-template-columns:minmax(0,1fr); gap:14px; min-width:0; line-height:1.45; container:gcheat / inline-size; overflow-wrap:anywhere; }
 .gcheat p { margin:0; }
 .gcheat-hero { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px 20px; padding:16px 20px; border:1px solid color-mix(in srgb,var(--accent) 25%,var(--line)); border-radius:20px; background:linear-gradient(115deg,color-mix(in srgb,var(--surface) 90%,#c7b5ff),var(--surface)); }
-.gcheat-hero-main { display:grid; gap:3px; min-width:min(260px,100%); flex:1; }
+.gcheat-hero-main { display:grid; grid-template-columns:minmax(0,1fr); gap:3px; min-width:min(260px,100%); flex:1; }
 .gcheat-archetype { color:var(--accent); font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.07em; }
 .gcheat-hero-main h3 { margin:0; font-size:clamp(20px,2.2vw,26px); line-height:1.25; }
 .gcheat-hero-main p { color:var(--muted); font-size:13.5px; }
-.gcheat-hero-controls { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
-.gcheat-hero-pills { display:flex; flex-wrap:wrap; gap:6px; }
-.gcheat-hero-pill { display:inline-flex; align-items:center; gap:5px; padding:6px 11px; border:1px solid var(--line); border-radius:11px; background:var(--surface); font-size:12.5px; font-weight:700; }
+.gcheat-hero-controls { display:flex; flex-wrap:wrap; align-items:center; gap:8px; min-width:0; max-width:100%; }
+.gcheat-hero-pills { display:flex; flex-wrap:wrap; gap:6px; min-width:0; max-width:100%; }
+.gcheat-hero-pill { display:inline-flex; flex-wrap:wrap; align-items:center; gap:5px; padding:6px 11px; border:1px solid var(--line); border-radius:11px; background:var(--surface); font-size:12.5px; font-weight:700; min-width:0; max-width:100%; }
 .gcheat-hero-pill strong { color:var(--accent); }
 .gcheat-hero-pill span { color:var(--muted); font-weight:500; }
 .gcheat-recall-btn { display:inline-flex; align-items:center; gap:6px; border-radius:11px; font-size:13px; font-weight:800; }
 .gcheat.is-recall .gcheat-recall-btn { background:var(--accent); color:#fff; border-color:var(--accent); }
-.gcheat.is-recall .gcheat-mask:not(.is-revealed) { position:relative; display:inline-block; min-width:6.5ch; padding:1px 8px; border-bottom:2px dashed var(--accent); border-radius:6px; background:color-mix(in srgb,var(--accent) 16%,var(--surface)); color:transparent!important; cursor:pointer; user-select:none; vertical-align:baseline; }
+.gcheat.is-recall .gcheat-mask:not(.is-revealed) { position:relative; display:inline-block; min-width:min(6.5ch,100%); max-width:100%; padding:1px 8px; border-bottom:2px dashed var(--accent); border-radius:6px; background:color-mix(in srgb,var(--accent) 16%,var(--surface)); color:transparent!important; cursor:pointer; user-select:none; vertical-align:baseline; }
 .gcheat.is-recall .gcheat-mask:not(.is-revealed)::after { content:"👁 ?"; position:absolute; inset:0; display:grid; place-items:center; color:var(--accent); font-size:11px; font-weight:800; letter-spacing:.02em; }
 .gcheat.is-recall .gcheat-mask.is-revealed { padding:1px 5px; border-radius:5px; background:var(--good-soft); cursor:pointer; }
 
 .gcheat-grid { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:14px; }
-.gcheat-block { grid-column:span 6; min-width:0; display:flex; flex-direction:column; gap:12px; padding:18px; border:1px solid var(--line); border-radius:18px; background:var(--surface); }
+.gcheat-block { grid-column:span 6; min-width:0; display:flex; flex-direction:column; gap:12px; padding:18px; border:1px solid var(--line); border-radius:18px; background:var(--surface); container:gcheat-block / inline-size; }
 .gcheat-span-1 { grid-column:span 2; }
 .gcheat-span-2 { grid-column:span 3; }
 .gcheat-span-3 { grid-column:span 6; }
@@ -702,7 +702,7 @@ html.grammar-playing, html.grammar-playing body { overflow: hidden; }
 .gcheat-person.is-active { border-color:var(--accent); background:var(--accent-soft); }
 .gcheat-person small { font-size:11.5px; color:var(--muted); }
 .gcheat-person strong { font-size:14.5px; color:var(--accent); overflow-wrap:anywhere; }
-.gcheat-morph-workbench { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:16px; padding:14px 16px; border:1px solid var(--line); border-radius:14px; background:var(--sunken); }
+.gcheat-morph-workbench { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:16px; padding:14px 16px; border:1px solid var(--line); border-radius:14px; background:var(--sunken); }
 .gcheat-anatomy { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
 .gcheat-part { display:grid; gap:2px; padding:8px 13px; border:1px solid var(--line); border-radius:12px; background:var(--surface); text-align:center; }
 .gcheat-part.is-accent { border-color:var(--accent); background:var(--accent-soft); }
@@ -733,7 +733,7 @@ html.grammar-playing, html.grammar-playing body { overflow: hidden; }
 .gcheat-model-tab { display:grid; gap:3px; padding:10px; border:1.5px solid var(--line); border-radius:12px; background:var(--sunken); text-align:left; font:inherit; cursor:pointer; min-width:0; }
 .gcheat-model-tab.is-active { border-color:var(--accent); background:var(--accent-soft); }
 .gcheat-model-tab strong { font-size:12.5px; color:var(--accent); }
-.gcheat-model-tab small { font-size:12px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.gcheat-model-tab small { font-size:12px; color:var(--muted); white-space:normal; overflow-wrap:anywhere; }
 .gcheat-transform-stage { display:grid; gap:10px; padding:14px; border:1px solid var(--line); border-radius:14px; background:var(--sunken); }
 .gcheat-transform-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px; }
 .gcheat-transform-head strong { font-size:15px; color:var(--accent); }
@@ -762,27 +762,49 @@ html.grammar-playing, html.grammar-playing body { overflow: hidden; }
 .gcheat-right { font-weight:800; color:var(--good); }
 .gcheat-twins-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
 .gcheat-twin-card { display:grid; gap:5px; padding:9px 10px; border:1px solid var(--line); border-radius:11px; background:var(--sunken); font-size:12.5px; }
-.gcheat-twin-row { display:flex; align-items:baseline; justify-content:space-between; gap:6px; }
+.gcheat-twin-row { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:6px; }
 .gcheat-twin-row strong { color:var(--accent); font-size:14px; }
 .gcheat-twin-row span { color:var(--muted); font-size:11.5px; text-align:right; }
 .gcheat-twin-row.is-secondary { padding-top:4px; border-top:1px dashed var(--line); }
 .gcheat-twin-row.is-secondary strong { color:var(--ink); }
 
-@media(max-width:960px) {
+/* Size the outer grid against the actual learning area, and the nested grids
+   against their own card content widths. The desktop rail takes 232px and
+   compact cards can have very different widths at the same viewport. */
+.gcheat :is(.gcheat-hero-pill,.gcheat-recall-btn,.gcheat-pill,.gcheat-scale-step,.gcheat-model-tab,.gcheat-person,.gcheat-stage-main,.gcheat-stage-meta,.gcheat-part,.gcheat-chip-card,.gcheat-branch,.gcheat-duel-side,.gcheat-twin-card,.gcheat-transform-pair,.gcheat-mask) { min-width:0; max-width:100%; overflow-wrap:anywhere; }
+.gcheat :is(.gcheat-recall-btn,.gcheat-pill,.gcheat-scale-step,.gcheat-model-tab,.gcheat-person) { white-space:normal; }
+.gcheat :is(.gcheat-grid,.gcheat-block,.gcheat-stage,.gcheat-morph-workbench,.gcheat-anatomy,.gcheat-live-example,.gcheat-example-line,.gcheat-stage-main,.gcheat-chip-card,.gcheat-shift-main,.gcheat-transform-row,.gcheat-twin-row,.gcheat-branch-examples,.gcheat-branch-head,.gcheat-duel-head,.gcheat-hero-pill,.gmap-takeaway) > * { min-width:0; }
+.gcheat :is(.gcheat-stage-main,.gcheat-example-line,.gcheat-chip-card,.gcheat-shift-main) > .play { flex:none; }
+.gcheat .play { margin:0; }
+.gcheat :is(.gcheat-toolbar,.gcheat-pills,.gcheat-stage,.gcheat-anatomy,.gcheat-branch-examples,.gcheat-transform-stage,.gcheat-transform-row,.gcheat-trap-compare,.gcheat-twin-row) { min-width:0; max-width:100%; }
+.gcheat :is(.gcheat-part,.gcheat-model-tab,.gcheat-branch,.gcheat-duel-side,.gcheat-transform-stage,.gcheat-transform-pair,.gcheat-trap-item,.gcheat-twin-card,.gcheat-shift-row,.gcheat-tree-node,.gcheat-stage-meta,.gcheat-live-example) { grid-template-columns:minmax(0,1fr); }
+.gcheat .gcheat-stage-meta { max-width:min(440px,100%); }
+.gcheat .gcheat-scale-top { flex-wrap:wrap; gap:2px; }
+.gcheat .gcheat-recall-btn > span:last-child { min-width:0; }
+@container gcheat (max-width:840px) {
   .gcheat-span-1, .gcheat-span-2 { grid-column:span 6; }
-  .gcheat-scale-track { grid-template-columns:repeat(3,minmax(0,1fr)); }
-  .gcheat-persons, .gcheat-models-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
-  .gcheat-morph-workbench { grid-template-columns:1fr; }
-  .gcheat-transform-cards { grid-template-columns:1fr; }
-  .gcheat-twins-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
-@media(max-width:600px) {
+@container gcheat (max-width:568px) {
   .gcheat-hero { padding:14px; }
   .gcheat-block { padding:14px; }
-  .gcheat-scale-track, .gcheat-persons, .gcheat-models-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .gcheat-branches, .gcheat-duel-grid { grid-template-columns:1fr; }
+}
+@container gcheat-block (max-width:740px) {
+  .gcheat-scale-track { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .gcheat-persons, .gcheat-models-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .gcheat-morph-workbench { grid-template-columns:minmax(0,1fr); }
+  .gcheat-transform-cards { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .gcheat-twins-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@container gcheat-block (max-width:510px) {
+  .gcheat-branches, .gcheat-duel-grid, .gcheat-transform-cards { grid-template-columns:minmax(0,1fr); }
   .gcheat-stage-meta { text-align:left; }
   .gcheat-badge { justify-self:start; }
+}
+@container gcheat-block (max-width:400px) {
+  .gcheat-scale-track, .gcheat-persons, .gcheat-models-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@container gcheat-block (max-width:300px) {
+  .gcheat-twins-grid { grid-template-columns:minmax(0,1fr); }
 }
 
 /* ECD Design 2.0 — shared B+C grammar presentation. Tokens stay local to the player.
