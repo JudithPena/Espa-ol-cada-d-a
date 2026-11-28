@@ -6,10 +6,12 @@ No production account, external progress or content is modified.
 """
 import argparse
 import hashlib
+import io
 import json
 import os
 from pathlib import Path
 
+from PIL import Image, ImageChops
 from playwright.sync_api import sync_playwright
 from grammar_unit48_pilot_browser import serve, start, prepare, regression_view
 
@@ -176,6 +178,28 @@ def interactions(page, url):
     return checks
 
 
+def isolated_regression(browser, baseline, candidate, output):
+    """Compare decoded pixels in sequential, independent browser contexts."""
+    results = []
+    for width, height in [(390,844), (768,1024), (1440,900)]:
+        for name in ('home','course','lesson','grammar','books','words','review','stats'):
+            html, images = [], []
+            for label, url in [('baseline',baseline), ('candidate',candidate)]:
+                context = browser.new_context(viewport={'width':width,'height':height}, color_scheme='light', reduced_motion='reduce', device_scale_factor=1)
+                page = context.new_page()
+                markup, _ = regression_view(page,url,name)
+                page.wait_for_timeout(700)
+                png = page.screenshot(animations='disabled')
+                html.append(markup); images.append(Image.open(io.BytesIO(png)).convert('RGB'))
+                (output/f'{width}-{name}-{label}.png').write_bytes(png)
+                context.close()
+            diff = ImageChops.difference(*images)
+            changed = sum(1 for pixel in diff.getdata() if pixel!=(0,0,0))
+            results.append({'width':width,'view':name,'htmlIdentical':html[0]==html[1], 'pixelsIdentical':changed==0, 'differentPixels':changed, 'boundingBox':diff.getbbox()})
+            print(width,name,'different pixels:',changed,flush=True)
+    return results
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--site', type=Path, required=True)
@@ -183,6 +207,7 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--axe', type=Path)
     parser.add_argument('--inventory-only', action='store_true')
+    parser.add_argument('--regression-only', action='store_true')
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     site, url = serve(args.site)
@@ -199,6 +224,13 @@ def main():
             if os.environ.get('ECD_CHROME'):
                 opt['executable_path'] = os.environ['ECD_CHROME']
             browser = pw.chromium.launch(**opt)
+            if args.regression_only:
+                report['regression'] = isolated_regression(browser,baseurl,url,args.output)
+                browser.close()
+                save_report()
+                if report['assets']['changed'] or any(not (r['htmlIdentical'] and r['pixelsIdentical']) for r in report['regression']):
+                    raise SystemExit('Regression differences; see verification.json')
+                return
             page = browser.new_page(viewport={'width': 1440, 'height': 900})
             start(page, url)
             report['units'] = page.evaluate(INVENTORY)
