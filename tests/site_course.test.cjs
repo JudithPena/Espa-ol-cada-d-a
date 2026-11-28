@@ -55,6 +55,27 @@ test('scripted lesson interleaves word portions with tasks', () => {
   }
 });
 
+test('ECD stage 7.2 folio is strictly scoped to A0 saludos/vocab1 and its result', () => {
+  const run = context(site, {speech: true});
+  const i = idx(run, 'saludos/vocab1');
+  run(`startLesson(${i})`);
+  assert.equal(run('S.steps.length'), 22);
+  assert.match(run('playerView()'), /class="player lesson5-pilot"/);
+  run('S.at = S.steps.findIndex(s => s.type === "word"); S.state = null; S.steps[S.at].word.img = "i/test.webp"; S.steps[S.at].word.imgBig = true');
+  assert.match(run('playerView()'), /data-lesson5-art aria-haspopup="dialog"/);
+  assert.match(run('playerView()'), /<dialog class="lesson5-art-dialog"/);
+  assert.equal(run('lesson5Pilot({kind:"review", li:S.li})'), false);
+  assert.equal(run('lesson5Pilot({kind:"result", from:"review", li:S.li})'), false);
+  assert.equal(run('lesson5Pilot({kind:"result", from:"lesson", li:S.li})'), true);
+  assert.equal(run('LESSONS.every((L, li) => lesson5Pilot({kind:"lesson", li}) === (L.id === "saludos/vocab1"))'), true);
+  for (const id of ['saludos/vocab2', 'casa/lectura', 'espanol_y_yo/intercambio']) {
+    const other = idx(run, id);
+    if (other < 0) continue;
+    run(`startLesson(${other})`);
+    assert.doesNotMatch(run('playerView()'), /lesson5-pilot|lesson5-art/);
+  }
+});
+
 test('приёмка 1, 2, 12: a scripted lesson opens with useful content — no title slide, no random recall', () => {
   const run = context(site);
   for (const L of site.lessons.filter(L => L.scripted)) {

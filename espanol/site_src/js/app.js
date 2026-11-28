@@ -410,6 +410,15 @@ document.addEventListener("click", e => {
   const el = e.target.closest("button, .spoiler, [data-say], [data-line]");
   if (!el) return;
   const d = el.dataset;
+  if (lesson5Pilot() && "lesson5Art" in d) {
+    const modal = el.closest(".lesson5-pilot")?.querySelector(".lesson5-art-dialog");
+    if (modal && !modal.open) {
+      modal.addEventListener("close", () => { if (el.isConnected) el.focus({preventScroll: true}); }, {once: true});
+      modal.showModal();
+    }
+    return;
+  }
+  if (lesson5Pilot() && "lesson5ArtClose" in d) return el.closest("dialog")?.close();
   if ("gcheatRecall" in d || d.gcheatBlock != null) return gCheatAction(el);
   if ("ctx" in d) { const open = el.closest(".pctx").classList.toggle("full"); return el.setAttribute("aria-expanded", String(open)); }
   if ("retryData" in d) return dataRetry?.();
@@ -627,6 +636,10 @@ document.addEventListener("focusin", e => {
   if(G) { gSyncViewport(); setTimeout(gSyncViewport,0); }
 });
 document.addEventListener("keydown", e => {
+  // Do not let the lesson's global Enter shortcut advance behind the image modal,
+  // or replace native keyboard activation of controls in the pilot.
+  if (document.querySelector(".lesson5-art-dialog[open]")) return;
+  if (lesson5Pilot() && e.key === "Enter" && e.target.closest?.(".lesson5-pilot button, .lesson5-pilot summary")) return;
   const bookTab = e.target.closest?.("[data-book-panel-tab]");
   if (bookTab && ["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) {
     e.preventDefault();
