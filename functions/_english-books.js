@@ -33,6 +33,7 @@ import signOfTheFour from "../content/english-books/the-sign-of-the-four/book.js
 import signOfTheFourChapters from "../content/english-books/the-sign-of-the-four/readings.json" with {type: "json"};
 
 import sherlock from "../content/english-books/sherlock-holmes/catalog.json" with {type: "json"};
+import adventuresReadings from "../content/english-books/the-adventures-of-sherlock-holmes/readings.json" with {type: "json"};
 import {sherlockBooksCSS} from "./_sherlock-covers.js";
 
 const lockwoodChapters = [chapter01, chapter02, chapter03, chapter04, chapter05, chapter06, chapter07, chapter08,
@@ -55,6 +56,7 @@ function onSherlockShelf(book) {
 }
 const sherlockStories = sherlock.collections.flatMap(collection => collection.works.map(work => ({
   ...work, theme: collection.theme, collection: collection.id,
+  blocks: Object.hasOwn(adventuresReadings, work.id) ? adventuresReadings[work.id] : null,
 })));
 const sherlockWorks = [...sherlockNovels, ...sherlockStories];
 export function englishShelfLabel(level) {
@@ -160,13 +162,19 @@ function sherlockIntro(work) {
   return `<p class="book-byline">${esc(sherlock.author)} · ${esc(sherlock.title)}</p><p lang="ru" class="book-annotation">${esc(work.annotation)}</p>`;
 }
 
-function sherlockPlaceholder(work) {
+function sherlockWorkPage(work) {
   const collection = sherlock.collections.find(entry => entry.id === work.collection);
+  const back = collection ? sherlockCollectionUrl(collection.id) : sherlockShelf;
+  const {blocks} = work;
   return {
     title: esc(work.title), cover: sherlockCover(work), intro: sherlockIntro(work),
-    back: collection ? sherlockCollectionUrl(collection.id) : sherlockShelf,
+    back,
     backLabel: collection ? "Collection" : `Level ${sherlock.level}`,
-    html: '<section class="panel empty"><h2>Coming soon</h2></section>',
+    reader: Boolean(blocks),
+    html: blocks
+      ? `${renderPassages(blocks)}
+        <nav class="reader-pages" aria-label="Story collection"><a class="back" href="${back}">Back to collection</a></nav>`
+      : '<section class="panel empty"><h2>Coming soon</h2></section>',
   };
 }
 
@@ -175,7 +183,8 @@ function sherlockCollection(collection) {
     title: esc(collection.title), cover: sherlockCover(collection), intro: sherlockIntro(collection),
     back: sherlockShelf, backLabel: `Level ${sherlock.level}`,
     html: sherlockGrid(sherlockStories.filter(work => work.collection === collection.id)
-      .map(work => sherlockCard(work, sherlockWorkUrl(work.id), "Coming soon"))),
+      .map(work => sherlockCard(work, sherlockWorkUrl(work.id),
+        work.blocks ? `${work.blocks.length} parts` : "Coming soon"))),
   };
 }
 
@@ -198,6 +207,10 @@ function chapterList(book, readings) {
   }).join("");
 }
 
+function renderPassages(blocks) {
+  return blocks.map((block, index) => passage(block, index, blocks.length)).join("");
+}
+
 function readChapter(book, chapter, readings) {
   const {number, blocks, illustration} = chapter;
   const prev = readings.find(entry => entry.number === number - 1);
@@ -210,7 +223,7 @@ function readChapter(book, chapter, readings) {
     reader: true,
     cover: image ? chapterCover(book, image) : "",
     intro: `<p class="book-byline">${esc(book.title)} · ${esc(book.author)}${chapter.day ? ` · ${esc(chapter.day)}` : ""}</p>`,
-    html: `${blocks.map((block, index) => passage(block, index, blocks.length)).join("")}
+    html: `${renderPassages(blocks)}
       <nav class="reader-pages" aria-label="Chapters">
         ${prev ? `<a class="back" href="${chapterUrl(book, prev.number)}">← ${esc(chapterName(prev))}</a>` : ""}
         <a class="back" href="${contents(book)}">Contents</a>
@@ -247,7 +260,7 @@ export function englishBooks(params, level) {
     const isSherlockShelf = level === sherlock.level;
     if (isSherlockShelf) {
       const work = sherlockWorks.find(item => item.id === bookId);
-      if (work) return sherlockPlaceholder(work);
+      if (work) return sherlockWorkPage(work);
       const collection = sherlock.collections.find(item => item.id === params.get("collection"));
       if (collection) return sherlockCollection(collection);
     }

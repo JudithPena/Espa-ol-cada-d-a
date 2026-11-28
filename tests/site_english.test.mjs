@@ -13,6 +13,7 @@ const coverPath = "/english/assets/the-screaming-staircase/cover-generated.webp"
 const killingMoonCover = "/english/assets/killing-moon/cover-generated.webp";
 const sherlockShelf = "/english/?section=books&level=C2";
 const scarlet = sherlockShelf + "&book=a-study-in-scarlet";
+const adventuresId = "the-adventures-of-sherlock-holmes";
 const signOfFour = sherlockShelf + "&book=the-sign-of-the-four";
 const legacyScarlet = "/english/?section=books&level=C1&book=a-study-in-scarlet";
 const scarletCover = "/english/assets/sherlock-holmes/scarlet.webp";
@@ -122,6 +123,10 @@ test("the English edition requires a verified owner and keeps its choice outside
     assert.ok(overview.includes(`<h1>${collection.title}</h1>`));
     assert.equal([...overview.matchAll(/href="[^"]*&amp;book=/g)].length, collection.works.length);
     assert.equal((await get(`/english/assets/sherlock-holmes/${collection.cover}`)).status, 200);
+    if (collection.id === adventuresId) {
+      assert.equal([...overview.matchAll(/<small>\d+ parts<\/small>/g)].length, 12);
+      assert.doesNotMatch(overview, /Coming soon/);
+    }
     for (const work of collection.works) {
       const artwork = `/english/assets/sherlock-holmes/${work.cover}`;
       assert.equal(work.cover, `${work.id}.webp`);
@@ -129,13 +134,21 @@ test("the English edition requires a verified owner and keeps its choice outside
       storyCovers.add(artwork);
       assert.ok(overview.includes(`src="${artwork}"`), work.id);
       assert.equal(readFileSync(new URL(`../content/english-books/sherlock-holmes/assets/${work.cover}`, import.meta.url)).toString("ascii", 8, 12), "WEBP");
-      const draft = await (await get(sherlockShelf + "&book=" + work.id + "&chapter=1")).text();
-      assert.ok(draft.includes(`<h1>${work.title}</h1>`), work.id);
-      assert.ok(draft.includes(collectionUrl.replaceAll("&", "&amp;")), work.id);
-      assert.ok(draft.includes(`src="${artwork}"`), work.id);
-      assert.match(draft, /<h2>Coming soon<\/h2>/);
-      assert.doesNotMatch(draft, /<div class="reader-original"/);
-      placeholders++;
+      const story = await (await get(sherlockShelf + "&book=" + work.id + "&chapter=1")).text();
+      assert.ok(story.includes(`<h1>${work.title}</h1>`), work.id);
+      assert.ok(story.includes(collectionUrl.replaceAll("&", "&amp;")), work.id);
+      assert.ok(story.includes(`src="${artwork}"`), work.id);
+      if (collection.id === adventuresId) {
+        assert.match(story, /<div class="reader-original"/);
+        assert.match(story, /<summary>Translation<\/summary>/);
+        assert.match(story, /<div id="word-popover"/);
+        assert.match(story, /Back to collection/);
+        assert.doesNotMatch(story, /<h2>Coming soon<\/h2>/);
+      } else {
+        assert.match(story, /<h2>Coming soon<\/h2>/);
+        assert.doesNotMatch(story, /<div class="reader-original"/);
+        placeholders++;
+      }
     }
   }
   for (const work of sherlockData.novels.filter(work => !["a-study-in-scarlet", "the-sign-of-the-four"].includes(work.id))) {
@@ -144,7 +157,7 @@ test("the English edition requires a verified owner and keeps its choice outside
     assert.match(draft, /<h2>Coming soon<\/h2>/);
     placeholders++;
   }
-  assert.equal(placeholders, 58);
+  assert.equal(placeholders, 46);
   assert.equal(storyCovers.size, 56);
   const scarletContents = await (await get(scarlet)).text();
   assert.match(scarletContents, /<h1>A Study in Scarlet<\/h1>/);
@@ -347,25 +360,43 @@ for (const [id, chapterCount, volumeStarts] of [
   assert.deepEqual(readings.map(chapter => chapter.number), Array.from({length: chapterCount}, (_, n) => n + 1));
   assert.deepEqual(book.chapters.map(({number, displayNumber, title, status}) => ({number, displayNumber, title, status})),
     readings.map(({number, displayNumber, title}) => ({number, displayNumber, title, status: "published"})));
-  for (const chapter of readings) {
-    assert.ok(chapter.blocks.length > 0);
-    for (const {en, ru, notes, extras} of chapter.blocks) {
-      assert.match(en, /[a-z]/i);
-      assert.match(ru, /[а-яё]/i);
-      assert.equal([...ru.matchAll(/\*\*[^*\n]+\*\*/g)].length, notes.length);
-      const terms = new Set();
-      let end = 0;
-      for (const {term, surface, level, kind} of notes) {
-        const at = en.indexOf(surface);
-        assert.ok(at >= end && surface.length > 0, term);
-        assert.match(level, /^(B2\+?|C[12])$/);
-        assert.ok(!terms.has(term), term);
-        terms.add(term);
-        if (kind === "word") assert.match(term, /^(?:to )?[a-z]+(?:[-'’][a-z]+)*$/i);
-        else assert.equal(kind, "fixed");
-        end = at + surface.length;
-      }
-      assert.ok(extras.every(extra => ["Useful expression", "Grammar note", "Usage note"].includes(extra.title)));
-    }
-  }
+  for (const chapter of readings) assertPairedPassages(chapter.blocks);
 });
+
+test("The Adventures of Sherlock Holmes contains all twelve stories with matched original and translation", () => {
+  const catalog = JSON.parse(readFileSync(new URL("../content/english-books/sherlock-holmes/catalog.json", import.meta.url), "utf8"));
+  const collection = catalog.collections.find(entry => entry.id === adventuresId);
+  const source = new URL(`../content/english-books/${adventuresId}/readings.json`, import.meta.url);
+  const readings = JSON.parse(readFileSync(source, "utf8"));
+  assert.deepEqual(Object.keys(readings), collection.works.map(work => work.id));
+  for (const blocks of Object.values(readings)) assertPairedPassages(blocks);
+
+  const scandal = readings["a-scandal-in-bohemia"];
+  assert.match(scandal[0].en, /^I\nTo Sherlock Holmes/);
+  assert.match(scandal.at(-1).en, /honourable title of the woman\.$/);
+  assert.match(scandal.at(-1).ru, /та самая женщина/);
+  const twistedLip = readings["the-man-with-the-twisted-lip"].map(block => block.en).join(" ");
+  assert.match(twistedLip, /This is my friend, Dr\. Watson\. He has been of most vital use/);
+});
+
+function assertPairedPassages(blocks) {
+  assert.ok(blocks.length > 0);
+  for (const {en, ru, notes, extras} of blocks) {
+    assert.match(en, /[a-z]/i);
+    assert.match(ru, /[а-яё]/i);
+    assert.equal([...ru.matchAll(/\*\*[^*\n]+\*\*/g)].length, notes.length);
+    const terms = new Set();
+    let end = 0;
+    for (const {term, surface, level, kind} of notes) {
+      const at = en.indexOf(surface);
+      assert.ok(at >= end && surface.length > 0, term);
+      assert.match(level, /^(B2\+?|C[12])$/);
+      assert.ok(!terms.has(term), term);
+      terms.add(term);
+      if (kind === "word") assert.match(term, /^(?:to )?\p{Script=Latin}+(?:[-'’]\p{Script=Latin}+)*$/iu);
+      else assert.equal(kind, "fixed");
+      end = at + surface.length;
+    }
+    assert.ok(extras.every(extra => ["Useful expression", "Grammar note", "Usage note"].includes(extra.title)));
+  }
+}
