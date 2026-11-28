@@ -13,7 +13,6 @@ const coverPath = "/english/assets/the-screaming-staircase/cover-generated.webp"
 const killingMoonCover = "/english/assets/killing-moon/cover-generated.webp";
 const sherlockShelf = "/english/?section=books&level=C2";
 const scarlet = sherlockShelf + "&book=a-study-in-scarlet";
-const adventuresId = "the-adventures-of-sherlock-holmes";
 const signOfFour = sherlockShelf + "&book=the-sign-of-the-four";
 const legacyScarlet = "/english/?section=books&level=C1&book=a-study-in-scarlet";
 const scarletCover = "/english/assets/sherlock-holmes/scarlet.webp";
@@ -115,7 +114,6 @@ test("the English edition requires a verified owner and keeps its choice outside
   assert.equal(redirected.status, 308);
   assert.equal(redirected.headers.get("Location"), scarlet + "&chapter=8");
   const sherlockData = JSON.parse(readFileSync(new URL("../content/english-books/sherlock-holmes/catalog.json", import.meta.url), "utf8"));
-  let placeholders = 0;
   const storyCovers = new Set();
   for (const collection of sherlockData.collections) {
     const collectionUrl = sherlockShelf + "&collection=" + collection.id;
@@ -123,10 +121,8 @@ test("the English edition requires a verified owner and keeps its choice outside
     assert.ok(overview.includes(`<h1>${collection.title}</h1>`));
     assert.equal([...overview.matchAll(/href="[^"]*&amp;book=/g)].length, collection.works.length);
     assert.equal((await get(`/english/assets/sherlock-holmes/${collection.cover}`)).status, 200);
-    if (collection.id === adventuresId) {
-      assert.equal([...overview.matchAll(/<small>\d+ parts<\/small>/g)].length, 12);
-      assert.doesNotMatch(overview, /Coming soon/);
-    }
+    assert.equal([...overview.matchAll(/<small>\d+ parts<\/small>/g)].length, collection.works.length);
+    assert.doesNotMatch(overview, /Coming soon/);
     for (const work of collection.works) {
       const artwork = `/english/assets/sherlock-holmes/${work.cover}`;
       assert.equal(work.cover, `${work.id}.webp`);
@@ -138,27 +134,29 @@ test("the English edition requires a verified owner and keeps its choice outside
       assert.ok(story.includes(`<h1>${work.title}</h1>`), work.id);
       assert.ok(story.includes(collectionUrl.replaceAll("&", "&amp;")), work.id);
       assert.ok(story.includes(`src="${artwork}"`), work.id);
-      if (collection.id === adventuresId) {
-        assert.match(story, /<div class="reader-original"/);
-        assert.match(story, /<summary>Translation<\/summary>/);
-        assert.match(story, /<div id="word-popover"/);
-        assert.match(story, /Back to collection/);
-        assert.doesNotMatch(story, /<h2>Coming soon<\/h2>/);
-      } else {
-        assert.match(story, /<h2>Coming soon<\/h2>/);
-        assert.doesNotMatch(story, /<div class="reader-original"/);
-        placeholders++;
-      }
+      assert.match(story, /<div class="reader-original"/);
+      assert.match(story, /<summary>Translation<\/summary>/);
+      assert.match(story, /<div id="word-popover"/);
+      assert.match(story, /Back to collection/);
+      assert.doesNotMatch(story, /<h2>Coming soon<\/h2>/);
     }
   }
-  for (const work of sherlockData.novels.filter(work => !["a-study-in-scarlet", "the-sign-of-the-four"].includes(work.id))) {
-    const draft = await (await get(sherlockShelf + "&book=" + work.id)).text();
-    assert.ok(draft.includes(`<h1>${work.title}</h1>`), work.id);
-    assert.match(draft, /<h2>Coming soon<\/h2>/);
-    placeholders++;
-  }
-  assert.equal(placeholders, 46);
   assert.equal(storyCovers.size, 56);
+  const hound = sherlockShelf + "&book=the-hound-of-the-baskervilles";
+  const valley = sherlockShelf + "&book=the-valley-of-fear";
+  for (const [url, title] of [[hound, "The Hound of the Baskervilles"], [valley, "The Valley of Fear"]]) {
+    const contents = await (await get(url)).text();
+    assert.ok(contents.includes(`<h1>${title}</h1>`));
+    assert.equal([...contents.matchAll(/&amp;chapter=\d+/g)].length, 15);
+  }
+  const epilogue = await (await get(valley + "&chapter=15")).text();
+  assert.match(epilogue, /<h1>Epilogue<\/h1>/);
+  assert.match(epilogue, /&amp;chapter=14">← Chapter VII/);
+  const drawing = "/english/assets/sherlock-holmes/source-figure-653-1.png";
+  const dancingMen = await (await get(sherlockShelf + "&book=the-dancing-men")).text();
+  assert.ok(dancingMen.includes(`src="${drawing}"`));
+  assert.equal((await get(drawing)).status, 200);
+  assert.equal((await get(drawing, preference)).status, 401);
   const scarletContents = await (await get(scarlet)).text();
   assert.match(scarletContents, /<h1>A Study in Scarlet<\/h1>/);
   assert.match(scarletContents, /<h2>Part I · From the Reminiscences/);
@@ -349,6 +347,8 @@ test("Lockwood annotations use B2+ headwords or reviewed fixed expressions with 
 for (const [id, chapterCount, volumeStarts] of [
   ["a-study-in-scarlet", 14, [1, 8]],
   ["the-sign-of-the-four", 12, [1]],
+  ["the-hound-of-the-baskervilles", 15, [1]],
+  ["the-valley-of-fear", 15, [1, 8]],
 ]) test(`${id} has a complete set of chapters with paired passages and matching vocabulary anchors`, () => {
   const source = new URL(`../content/english-books/${id}/`, import.meta.url);
   const book = JSON.parse(readFileSync(new URL("book.json", source), "utf8"));
@@ -363,14 +363,21 @@ for (const [id, chapterCount, volumeStarts] of [
   for (const chapter of readings) assertPairedPassages(chapter.blocks);
 });
 
-test("The Adventures of Sherlock Holmes contains all twelve stories with matched original and translation", () => {
+test("The five Sherlock Holmes collections contain all 56 stories with matched original and translation", () => {
   const catalog = JSON.parse(readFileSync(new URL("../content/english-books/sherlock-holmes/catalog.json", import.meta.url), "utf8"));
-  const collection = catalog.collections.find(entry => entry.id === adventuresId);
-  const source = new URL(`../content/english-books/${adventuresId}/readings.json`, import.meta.url);
-  const readings = JSON.parse(readFileSync(source, "utf8"));
-  assert.deepEqual(Object.keys(readings), collection.works.map(work => work.id));
-  for (const blocks of Object.values(readings)) assertPairedPassages(blocks);
-
+  const collected = new Map();
+  for (const collection of catalog.collections) {
+    const source = new URL(`../content/english-books/${collection.id}/readings.json`, import.meta.url);
+    const entries = JSON.parse(readFileSync(source, "utf8"));
+    assert.deepEqual(Object.keys(entries), collection.works.map(work => work.id));
+    for (const [id, blocks] of Object.entries(entries)) {
+      assert.ok(!collected.has(id), id);
+      assertPairedPassages(blocks);
+      collected.set(id, blocks);
+    }
+  }
+  assert.equal(collected.size, 56);
+  const readings = Object.fromEntries(collected);
   const scandal = readings["a-scandal-in-bohemia"];
   assert.match(scandal[0].en, /^I\nTo Sherlock Holmes/);
   assert.match(scandal.at(-1).en, /honourable title of the woman\.$/);

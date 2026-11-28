@@ -32,8 +32,17 @@ import scarletChapters from "../content/english-books/a-study-in-scarlet/reading
 import signOfTheFour from "../content/english-books/the-sign-of-the-four/book.json" with {type: "json"};
 import signOfTheFourChapters from "../content/english-books/the-sign-of-the-four/readings.json" with {type: "json"};
 
+import baskervilles from "../content/english-books/the-hound-of-the-baskervilles/book.json" with {type: "json"};
+import baskervilleChapters from "../content/english-books/the-hound-of-the-baskervilles/readings.json" with {type: "json"};
+import valleyOfFear from "../content/english-books/the-valley-of-fear/book.json" with {type: "json"};
+import valleyChapters from "../content/english-books/the-valley-of-fear/readings.json" with {type: "json"};
+
 import sherlock from "../content/english-books/sherlock-holmes/catalog.json" with {type: "json"};
 import adventuresReadings from "../content/english-books/the-adventures-of-sherlock-holmes/readings.json" with {type: "json"};
+import memoirsReadings from "../content/english-books/the-memoirs-of-sherlock-holmes/readings.json" with {type: "json"};
+import returnReadings from "../content/english-books/the-return-of-sherlock-holmes/readings.json" with {type: "json"};
+import lastBowReadings from "../content/english-books/his-last-bow/readings.json" with {type: "json"};
+import caseBookReadings from "../content/english-books/the-case-book-of-sherlock-holmes/readings.json" with {type: "json"};
 import {sherlockBooksCSS} from "./_sherlock-covers.js";
 
 const lockwoodChapters = [chapter01, chapter02, chapter03, chapter04, chapter05, chapter06, chapter07, chapter08,
@@ -44,6 +53,8 @@ const catalog = [
   {book: killingMoon, readings: killingMoonChapters},
   {book: studyInScarlet, readings: scarletChapters},
   {book: signOfTheFour, readings: signOfTheFourChapters},
+  {book: baskervilles, readings: baskervilleChapters},
+  {book: valleyOfFear, readings: valleyChapters},
 ];
 export const englishBookAssets = "/english/assets/";
 const sherlockNovelIds = new Set(sherlock.novels.map(novel => novel.id));
@@ -54,9 +65,12 @@ const sherlockNovels = sherlock.novels.map(novel => {
 function onSherlockShelf(book) {
   return book.level === sherlock.level && sherlockNovelIds.has(book.id);
 }
+const storyReadings = new Map(Object.entries({
+  ...adventuresReadings, ...memoirsReadings, ...returnReadings, ...lastBowReadings, ...caseBookReadings,
+}));
 const sherlockStories = sherlock.collections.flatMap(collection => collection.works.map(work => ({
   ...work, theme: collection.theme, collection: collection.id,
-  blocks: Object.hasOwn(adventuresReadings, work.id) ? adventuresReadings[work.id] : null,
+  blocks: storyReadings.get(work.id) ?? null,
 })));
 const sherlockWorks = [...sherlockNovels, ...sherlockStories];
 export function englishShelfLabel(level) {
@@ -70,7 +84,11 @@ const contents = book => `${shelf(book.level)}&amp;book=${book.id}`;
 const chapterUrl = (book, number) => `${contents(book)}&amp;chapter=${number}`;
 const asset = (book, filename) => `${englishBookAssets}${book.id}/${filename}`;
 const esc = input => String(input).replace(/[&<>"']/g, ch => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"}[ch]));
-const chapterName = ({number, displayNumber = number, title}) => number === 0 ? "Prologue" : `Chapter ${displayNumber}${title ? ` · ${title}` : ""}`;
+function chapterName({number, displayNumber = number, title}) {
+  if (number === 0) return "Prologue";
+  if (displayNumber === null) return title;
+  return `Chapter ${displayNumber}${title ? ` · ${title}` : ""}`;
+}
 
 function inline(text) {
   return esc(text).replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>").replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
@@ -91,7 +109,7 @@ function notesFor(block, id) {
   });
 }
 
-function originalHTML(text, entries) {
+function originalHTML(text, entries, figures = []) {
   let end = 0, html = "";
   for (const {note, at, linked, id, number} of entries) {
     if (!linked) continue;
@@ -100,7 +118,11 @@ function originalHTML(text, entries) {
     end = at + note.surface.length;
   }
   html += esc(text.slice(end));
-  return html.split(/\n+/).map(line => `<p>${line}</p>`).join("");
+  const art = after => figures.filter(figure => figure.after === after).map(figure =>
+    `<figure class="reader-source-figure"><img src="${asset(sherlock, esc(figure.file))}" alt="${esc(figure.alt)}"
+      lang="ru" width="${esc(figure.width)}" height="${esc(figure.height)}" loading="lazy"></figure>`,
+  ).join("");
+  return art(0) + html.split(/\n+/).map((line, index) => `<p>${line}</p>${art(index + 1)}`).join("");
 }
 
 function notesHTML(entries) {
@@ -116,7 +138,7 @@ function passage(block, index, count) {
   const id = `part-${index + 1}`;
   const entries = notesFor(block, id);
   return `<section class="panel reader-part" id="${id}"><h2>Part ${index + 1} of ${count}</h2>
-    <div class="reader-original" lang="en">${originalHTML(block.en, entries)}</div>
+    <div class="reader-original" lang="en">${originalHTML(block.en, entries, block.figures)}</div>
     <details><summary>Translation</summary><div class="reader-translation" lang="ru">${paragraphHTML(block.ru)}</div></details>
     ${notesHTML(entries)}
     ${block.extras.map(extra => `<details class="reader-extra"><summary>${esc(extra.title)}</summary><div lang="ru">${paragraphHTML(extra.text)}</div></details>`).join("")}
@@ -283,6 +305,8 @@ export function englishBooks(params, level) {
 
 export const englishBooksCSS = `
 .english-book-card .english-book-cover { width: 60px; }
+.reader-source-figure { margin: 1em auto; }
+.reader-source-figure img { display: block; max-width: 100%; height: auto; margin-inline: auto; }
 .english-book-cover { display: block; height: auto; max-width: 100%; border-radius: 8px; }
 .english-book-hero { display: grid; grid-template-columns: minmax(0, 170px) minmax(0, 1fr); grid-template-areas: "cover info"; gap: 20px; align-items: center; padding: 16px; margin: 0; }
 .english-book-hero .english-book-cover { grid-area: cover; }
