@@ -2865,20 +2865,42 @@ test('perfecto revisions keep earned XP and best results while replacing stale a
 });
 
 
-test('summary topic maps opt in only on the last slide and preserve saved progress',()=>{
+test('interactive summaries and legacy topic maps opt in only on the last slide and preserve saved progress',()=>{
  for(const number of [60,61]){
   const u=JSON.parse(fs.readFileSync('content/grammar/'+(number===60?'060_he_trabajado':'061_he_viajado_mucho')+'.json','utf8'));
-  const r=context([u]);unlockUntil(r,'summary');r('gStart(COURSE.grammar[0].id,"summary");');
+  const storage=new Map(); const r=context([u],storage);unlockUntil(r,'summary');r('save();gStart(COURSE.grammar[0].id,"summary");');
   const before=r('JSON.stringify(P)');
+  const scores=r('JSON.stringify(P.grammar)');
   const html=r('gPlayerView()');
-  assert.match(html,/gplayer-topic-map/);assert.match(html,/class="gmap"/);
-  assert.equal((html.match(/class="gmap-card /g)||[]).length,6);
+  assert.match(html,/gplayer-topic-map/);assert.match(html,/class="gcheat"/);
+  assert.equal((html.match(/class="gcheat-block gcheat-kind-/g)||[]).length,u.summary.cheatSheet.blocks.length);
+  assert.doesNotMatch(html,/class="gmap"/);
+  r('gCheatAction({dataset:{gcheatRecall:""}})');
+  assert.match(r('gPlayerView()'),/class="gcheat is-recall"/);
+  const mask=r('gPlayerView()').match(/data-gcheat-mask="([^"]+)"/)[1];
+  r(`gCheatAction({dataset:{gcheatMask:${JSON.stringify(mask)}}})`);
+  assert.match(r('gPlayerView()'),/gcheat-mask is-revealed/);
   assert.equal(r('JSON.stringify(P)'),before);
+  r('gMove(1)');
+  assert.equal(r('JSON.stringify(P.grammar)'),scores);
+  assert.equal(r('gRouteDone(gUnit(),"summary")'),true);
+  const restored=context([u],storage);
+  assert.equal(restored('JSON.stringify(P.grammar)'),scores);
+  assert.equal(restored('gRouteDone(COURSE.grammar[0],"summary")'),true);
   r('gStart(COURSE.grammar[0].id,"section:0");');
   assert.ok(!r('gPlayerView()').includes('gplayer-topic-map'));
+  assert.doesNotMatch(r('gPlayerView()'),/class="gcheat/);
+  // Topic maps remain a supported fallback when a unit has no cheatSheet.
+  const legacy=structuredClone(u); delete legacy.summary.cheatSheet;
+  const old=context([legacy]); unlockUntil(old,'summary');old('gStart(COURSE.grammar[0].id,"summary");');
+  const oldProgress=old('JSON.stringify(P)');const legacyHtml=old('gPlayerView()');
+  assert.match(legacyHtml,/class="gmap"/);
+  assert.equal((legacyHtml.match(/class="gmap-card /g)||[]).length,6);
+  assert.equal(old('JSON.stringify(P)'),oldProgress);
  }
  const r=context([unit]);unlockUntil(r,'summary');r('gStart(COURSE.grammar[0].id,"summary");');
  assert.ok(!r('gPlayerView()').includes('class="gmap"'));
+ assert.match(r('gPlayerView()'),/class="gcheat"/);
 });
 
 test('summary map labels, examples and image alternatives are escaped',()=>{
@@ -3063,7 +3085,7 @@ test('unit 22 marks data-gunit="22" and does not shrink exercise pictures when f
  unlockUntil(run,'exercise:22.3');
  run('gStart(COURSE.grammar[0].id,"exercise:22.3");gMove(1);');
  const html=run('gPlayerView()');
- assert.match(html,/<div class="player gplayer" data-gunit="22">/);
+ assert.match(html,/<div class="player gplayer" data-gunit="22" data-gdesign="bc">/);
  assert.match(html,/class="gquestion-work has-image"/);
  assert.match(html,/class="gquestion-picture"/);
  const css=fs.readFileSync('espanol/site_src/styles/grammar.css','utf8');

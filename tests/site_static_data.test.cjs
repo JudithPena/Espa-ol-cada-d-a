@@ -13,13 +13,13 @@ const shell = JSON.parse(html.split('const COURSE = ')[1].split(/;\r?\n/)[0].rep
 const json = ref => JSON.parse(fs.readFileSync(path.join(out,ref.url),'utf8'));
 const catalog = json(shell.resources.books);
 const tick = () => new Promise(resolve=>setImmediate(resolve));
-function harness(storage=new Map(), extra={}) {
+function harness(storage=new Map(), extra={}, initial=shell) {
   const counts = new Map();
   const fetch = async url => {
     counts.set(url,(counts.get(url)||0)+1);
     return new Response(fs.readFileSync(path.join(out,url)),{status:200,headers:{'Content-Type':'application/json'}});
   };
-  return {run:context(structuredClone(shell),storage,{render:true,fetch,...extra}), counts, storage};
+  return {run:context(structuredClone(initial),storage,{render:true,fetch,...extra}), counts, storage};
 }
 async function drain(run) {
   do { await run('Promise.all([...dataRequests.values()])'); await tick(); } while(run('dataRequests.size'));
@@ -152,16 +152,35 @@ test('leaving a loading next lesson clears the previous result and cancels its c
 });
 
 test('late audio metadata enables recorded voices even without browser speech synthesis',async()=> {
-  const {run}=harness(new Map(),{fetch:async url=>{
+  // This scenario is about a previously silent client. Real course builds now
+  // can already carry recordedAudio in lesson catalog metadata, which correctly
+  // enables TTS before the shared audio map is hydrated. Isolate the absence of
+  // both audio sources in this fixture; never remove recordings from the site.
+  const silent=structuredClone(shell);silent.audio={};
+  for(const lesson of silent.lessons)delete lesson.recordedAudio;
+  const fetchAudio=async url=>{
     const value=JSON.parse(fs.readFileSync(path.join(out,url),'utf8'));
     if(url===shell.resources.common.url) value.audio={hola:'word-clip','@speaker|hola':'dialogue-clip'};
     return new Response(JSON.stringify(value),{status:200});
-  }});
-  assert.equal(run('SPEECH'),false);assert.equal(run('TTS.ok'),false);
+  };
+  const {run}=harness(new Map(),{fetch:fetchAudio},silent);
+  assert.equal(run('SPEECH'),false);assert.equal(run('HAS_AUDIO'),false);assert.equal(run('TTS.ok'),false);
+  assert.equal(run('!!canSay("hola")'),false);
   await ready(run);
   assert.equal(run('TTS.ok'),true);assert.equal(run('!!canSay("hola")'),true);
   assert.equal(run('audioId("hola","speaker")'),'dialogue-clip');
   run('say("hola")');assert.equal(run('player.src'),'a/word-clip.mp3');
+
+  // The converse is also required: an already recorded lesson enables TTS
+  // from boot and remains intact after the late shared metadata is loaded.
+  const recorded=structuredClone(silent);
+  recorded.lessons[0].recordedAudio={'fixture phrase':'lesson-clip'};
+  const existing=harness(new Map(),{fetch:fetchAudio},recorded).run;
+  assert.equal(existing('SPEECH'),false);assert.equal(existing('HAS_AUDIO'),true);assert.equal(existing('TTS.ok'),true);
+  await ready(existing);
+  assert.equal(existing('LESSONS[0].recordedAudio["fixture phrase"]'),'lesson-clip');
+  assert.equal(existing('audioId("hola","speaker")'),'dialogue-clip');
+  existing('say("hola")');assert.equal(existing('player.src'),'a/word-clip.mp3');
 });
 
 process.on('exit',()=>fs.rmSync(out,{recursive:true,force:true}));

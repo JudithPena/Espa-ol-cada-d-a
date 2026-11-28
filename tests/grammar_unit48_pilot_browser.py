@@ -59,7 +59,7 @@ def capture(page, output, width, name, results, axe_path=None):
       const r=field?.getBoundingClientRect(), b=body.getBoundingClientRect();
       return {width:innerWidth,docWidth:document.documentElement.scrollWidth,playerWidth:root.scrollWidth,
         bodyWidth:body.clientWidth,bodyScrollWidth:body.scrollWidth,fieldVisible:r? r.top>=b.top-1 && r.bottom<=b.bottom+1:null,
-        header:root.querySelector('.gcontext-title')?.innerText, active:root.querySelector('.g48-rail [aria-current=step]')?.innerText,
+        header:root.querySelector('.gcontext-title')?.innerText, active:root.querySelector('.gdesign-rail [aria-current=step]')?.innerText,
         images:[...root.querySelectorAll('img')].filter(x=>x.complete&&!x.naturalWidth).map(x=>x.src),
         hearts:root.querySelectorAll('.ghearts').length,pilot:root.dataset.gpilot};
     }""")
@@ -89,7 +89,8 @@ def regression_view(page, url, name):
     elif name=='words': page.locator('[data-tab="words"]').first.click()
     elif name=='review': page.locator('[data-tab="review"]').first.click()
     elif name=='stats': page.locator('[data-tab="stats"]').first.click()
-    page.evaluate('document.fonts.ready'); page.wait_for_timeout(100)
+    page.evaluate("""async()=>{await document.fonts.ready; await Promise.all([...document.images].filter(i=>i.getBoundingClientRect().width>0).map(i=>i.decode().catch(()=>{})));}""")
+    page.wait_for_timeout(250)
     assert page.locator('[data-gpilot]').count()==0
     return (page.locator('#app').inner_html(), hashlib.sha256(page.screenshot(animations='disabled')).hexdigest())
 
@@ -138,7 +139,9 @@ def main():
                 check(not errors,f'{width} no JS errors: {errors}');context.close()
                 # Separate pristine contexts avoid carrying localStorage or progress between builds.
                 if baseline:
-                    for name in ('home','course','lesson','grammar','unit3','unit63','books','words','review','stats'):
+                    # Other grammar units now intentionally use the shared design;
+                    # their rollout coverage is in grammar_rollout_browser.py.
+                    for name in ('home','course','lesson','grammar','books','words','review','stats'):
                         a=browser.new_context(viewport={'width':width,'height':height},device_scale_factor=1,color_scheme='light',reduced_motion='reduce'); b=browser.new_context(viewport={'width':width,'height':height},device_scale_factor=1,color_scheme='light',reduced_motion='reduce')
                         old=regression_view(a.new_page(),baseurl,name);new=regression_view(b.new_page(),url,name);a.close();b.close()
                         check(old[0]==new[0],f'{width} {name} exact HTML parity');regression.append({'width':width,'view':name,'htmlIdentical':True,'pixelsIdentical':old[1]==new[1]})

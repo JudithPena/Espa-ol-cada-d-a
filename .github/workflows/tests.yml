@@ -3,6 +3,12 @@ name: Проверка курса
 on:
   push:
   pull_request:
+  workflow_dispatch:
+    inputs:
+      archive_diagnostics:
+        description: 'Archive full diagnostic files/screenshots (uses artifact quota; normal CI reports in summaries)'
+        type: boolean
+        default: false
 
 jobs:
   test:
@@ -27,11 +33,15 @@ jobs:
           python -m espanol grammar-lint 8
           python -m espanol grammar-lint 2 --report /tmp/unit2-lint-summary.md --json-out /tmp/unit2-lint-findings.json
           python -c "from pathlib import Path; print(Path('/tmp/unit2-lint-summary.md').read_text())"
-      - name: Архив диагностик грамматического линтера
+      - name: Диагностика грамматического линтера в отчёте задания
         if: always()
+        run: python tools/ci_evidence.py /tmp/grammar-lint-summary.md /tmp/grammar-lint-findings.json /tmp/unit2-lint-summary.md /tmp/unit2-lint-findings.json
+      - name: Архив диагностик грамматического линтера (по запросу)
+        if: always() && github.event_name == 'workflow_dispatch' && inputs.archive_diagnostics
         uses: actions/upload-artifact@v4
         with:
           name: grammar-linter-diagnostics
+          retention-days: 3
           path: |
             /tmp/grammar-lint-summary.md
             /tmp/grammar-lint-findings.json
@@ -87,6 +97,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: grammar-pr34-chromium-screenshots
+          retention-days: 3
           path: docs/grammar_pr34_browser/
           if-no-files-found: warn
       - name: Save screenshots and results to the current PR branch
@@ -123,6 +134,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: grammar-immediate-feedback-browser
+          retention-days: 3
           path: docs/grammar_immediate_feedback_browser/
           if-no-files-found: warn
 
@@ -151,10 +163,15 @@ jobs:
           python tests/grammar_unit57_browser.py --site site --report /tmp/grammar-unit57-browser.json
           python tests/grammar_unit58_browser.py --site site --report /tmp/grammar-unit58-browser.json
           python tests/grammar_unit59_browser.py --site site --report /tmp/grammar-unit59-browser.json
-      - uses: actions/upload-artifact@v4
+      - name: Browser diagnostics in job summary
         if: always()
+        run: python tools/ci_evidence.py /tmp/site-static-browser.json /tmp/grammar-unit56-browser.json /tmp/grammar-unit57-browser.json /tmp/grammar-unit58-browser.json /tmp/grammar-unit59-browser.json
+      - name: Archive complete browser evidence on request
+        if: always() && github.event_name == 'workflow_dispatch' && inputs.archive_diagnostics
+        uses: actions/upload-artifact@v4
         with:
           name: static-data-browser
+          retention-days: 3
           path: |
             /tmp/site-static-browser.json
             /tmp/grammar-unit56-browser.json
@@ -208,12 +225,46 @@ jobs:
           python -m espanol site
           node --test tests/site_grammar.test.cjs
           python tests/grammar_unit48_comic_browser.py --site site --report /tmp/grammar48-comic-browser.json
-      - name: Keep 320/390/768/1280 screenshots
+      - name: Comic regression report in job summary
         if: always()
+        run: python tools/ci_evidence.py /tmp/grammar48-comic-browser.json
+      - name: Keep 320/390/768/1280 screenshots on request
+        if: always() && github.event_name == 'workflow_dispatch' && inputs.archive_diagnostics
         uses: actions/upload-artifact@v4
         with:
           name: grammar48-comic-screenshots
+          retention-days: 3
           path: |
             /tmp/grammar48-comic-browser.json
             /tmp/grammar48-comic-screenshots/*.png
           if-no-files-found: warn
+
+  grammar-summary-responsive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install real Chromium test dependencies
+        run: |
+          pip install -r requirements.txt playwright
+          python -m playwright install --with-deps chromium
+      - name: Build local site (no deployment)
+        run: python -m espanol site --preview
+      - name: All grammar summaries at 14 widths, both themes and all selector variants
+        run: |
+          python tests/grammar_cheatsheet_responsive_browser.py --site site --output /tmp/grammar-summary-responsive ${{ github.event_name == 'workflow_dispatch' && inputs.archive_diagnostics && '--screenshots' || '' }}
+      - name: Summary regression report
+        if: always()
+        run: python tools/ci_evidence.py /tmp/grammar-summary-responsive/verification.json
+      - name: Archive summary matrix on request
+        if: always() && github.event_name == 'workflow_dispatch' && inputs.archive_diagnostics
+        uses: actions/upload-artifact@v4
+        with:
+          name: grammar-summary-responsive
+          retention-days: 3
+          path: /tmp/grammar-summary-responsive/
+          if-no-files-found: error
