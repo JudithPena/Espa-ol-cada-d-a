@@ -233,3 +233,108 @@ button.book-series-item:focus-visible { outline: 3px solid var(--accent); outlin
 .book-card > span { min-width: 0; }
 .book-card small { display: block; margin-top: 6px; line-height: 1.45; }
 .book-cover { width: 80px; height: 120px; object-fit: contain; border-radius: 6px; flex: none; box-shadow: 0 3px 10px #15244318; }
+
+/* ECD Design 2.0: Spanish library and personal dictionary only. */
+html[data-book-folio] {--folio-paper:#faf9f4;--folio-ink:#18358e;--folio-rule:#d1daed;--folio-kicker:#2346c4;--folio-soft:#e9eefc}
+html[data-book-folio][data-theme=dark] {--folio-paper:#171d35;--folio-ink:#d1dbff;--folio-rule:#3b4669;--folio-kicker:#aebfff;--folio-soft:#242f57}
+@media(prefers-color-scheme:dark){html[data-book-folio]:not([data-theme=light]){--folio-paper:#171d35;--folio-ink:#d1dbff;--folio-rule:#3b4669;--folio-kicker:#aebfff;--folio-soft:#242f57}}
+html[data-book-folio] main>.wrap {max-width:1120px}
+html[data-book-folio=books][data-book-layout=sequential] main>.wrap:has([data-book-chapter-view]) {max-width:820px}
+html[data-book-folio] main>.wrap {container:library / inline-size;min-width:0}
+.book-folio-kicker {color:var(--folio-kicker);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.095em;margin:0 0 8px}
+html[data-book-folio] .book-folio-title {font-family:var(--display,Unbounded);font-size:clamp(22px,3vw,32px);line-height:1.25;color:var(--folio-ink);overflow-wrap:anywhere;margin:0 0 8px}
+html[data-book-folio] :is(.btn,.mcard,.lvl,.book-series-item,.book-read-toggle) {box-shadow:none;border-radius:10px;min-width:0}
+html[data-book-folio] .btn {min-height:44px;font-weight:750}
+html[data-book-folio] :is(button,input,textarea,summary,a):focus-visible {outline:3px solid var(--accent);outline-offset:3px}
+html[data-book-folio] .back {margin-bottom:14px}
+html[data-book-folio] .book-folio-library-head {background:var(--folio-paper);border:1px solid var(--folio-rule);border-top:5px solid var(--accent);border-radius:4px 4px 16px 16px;padding:clamp(16px,4vw,30px);margin-bottom:22px}
+html[data-book-folio] .book-folio-library-head p {margin-block:8px 0;color:var(--muted);line-height:1.5}
+html[data-book-folio] .levels {grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:12px}
+html[data-book-folio] .lvl {border:1px solid var(--folio-rule);border-top:4px solid var(--accent);background:var(--surface);padding:18px 12px;min-height:100px}
+html[data-book-folio] .lvl b {font-size:24px;color:var(--folio-ink)}
+html[data-book-folio] .book-folio-shelf {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:stretch;margin-top:18px}
+html[data-book-folio] .mcard.book-card {border:1px solid var(--folio-rule);background:var(--surface);grid-template-columns:92px minmax(0,1fr) 16px;align-items:start;padding:12px;gap:12px;min-height:158px;text-align:left;overflow-wrap:anywhere}
+html[data-book-folio] .book-card > span:last-child {align-self:center}
+html[data-book-folio] .book-cover {width:92px;height:138px;object-fit:contain;border-radius:6px;box-shadow:0 3px 9px #15244321}
+html[data-book-folio] .book-card b {font-size:17px;line-height:1.38;color:var(--ink);font-weight:800}
+html[data-book-folio] .book-card small {font-size:13px;color:var(--muted);line-height:1.5}
+html[data-book-folio] .book-card.book-read {border-color:var(--good);background:var(--good-soft)}
+.book-folio-filter {display:grid;gap:6px;margin-block:14px;font-weight:700;color:var(--ink)}
+.book-folio-filter input {width:100%;min-width:0;min-height:48px;border:1.5px solid var(--folio-rule);border-radius:10px;background:var(--surface);color:var(--ink);padding:10px 14px;font:inherit}
+.book-folio-filter-status {font-size:13px;color:var(--muted);margin:-4px 0 14px}
+.book-folio-shelf .book-card[hidden]{display:none!important}
+.book-folio-featured{margin-top:32px}.book-folio-featured h3{font-size:19px;color:var(--folio-ink);margin:0}
+html[data-book-folio] .book-overview {background:var(--folio-paper);border:1px solid var(--folio-rule);border-top:5px solid var(--accent);border-radius:4px 4px 16px 16px;padding:clamp(16px,4vw,30px);margin:12px 0 28px;text-align:left}
+html[data-book-folio] .book-intro {grid-template-columns:minmax(0,1fr);justify-items:center;gap:22px}
+html[data-book-folio] .book-intro-copy {width:100%;text-align:left}
+html[data-book-folio] .book-intro-copy :is(h2,p:first-child) {font-size:clamp(21px,3vw,31px);line-height:1.3;color:var(--folio-ink);font-weight:800}
+html[data-book-folio] .book-intro-copy .book-annotation {font-size:16px;line-height:1.65;color:var(--ink);max-width:66ch}
+html[data-book-folio] .book-cover-large {width:min(210px,100%);max-width:100%;box-shadow:0 8px 22px #1524432b;border-radius:6px;object-fit:contain}
+html[data-book-folio] .book-chapter-row {grid-template-columns:minmax(0,1fr) 46px;gap:10px}
+html[data-book-folio] .book-chapter-card {min-height:70px;grid-template-columns:32px minmax(0,1fr) 20px;border:1px solid var(--folio-rule)}
+html[data-book-folio] .book-chapter-label {text-align:left;line-height:1.45}
+html[data-book-folio] .book-chapter-card:disabled {background:var(--bg);border-style:dashed;color:var(--muted)}
+html[data-book-folio] .book-series summary {min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--folio-kicker);font-weight:800}
+html[data-book-folio] .book-series-item {min-height:48px}
+html[data-book-folio] .book-folio-chapter-heading {background:var(--folio-paper);border-left:4px solid var(--accent);padding:14px 18px;border-radius:0 10px 10px 0;color:var(--folio-ink);font-weight:800;line-height:1.4;font-size:clamp(19px,2.5vw,27px)}
+html[data-book-folio] .book-tabs {margin:18px 0;gap:8px}
+html[data-book-folio] .book-tabs .btn {flex:1;min-height:48px;border-radius:8px}
+html[data-book-folio] .book-tabs .btn[aria-selected=true] {background:var(--accent);color:var(--on-accent);text-decoration:none}
+html[data-book-folio] .book-block {display:grid;grid-template-columns:minmax(0,1fr);gap:18px;min-width:0;overflow-wrap:anywhere;background:var(--folio-paper);border:1px solid var(--folio-rule);border-top:4px solid var(--accent);border-radius:4px 4px 14px 14px;padding:clamp(12px,2vw,26px);margin:22px 0;container:book-folio / inline-size;scroll-margin-top:90px}
+html[data-book-folio] .book-part-head {padding-bottom:10px;border-bottom:1px solid var(--folio-rule);gap:10px}
+html[data-book-folio] .book-part {color:var(--folio-kicker);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+html[data-book-folio] .book-copy-btn {min-height:44px}
+.book-folio-spread {display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:start;min-width:0}
+.book-folio-reading,.book-folio-lexicon {min-width:0;overflow-wrap:anywhere}
+html[data-book-folio] .book-folio-reading>p[lang=es] {font-family:Manrope,var(--body);font-size:clamp(17px,1.4vw,20px);line-height:1.8;white-space:pre-line;max-width:68ch;margin:0 0 14px;color:var(--ink)}
+html[data-book-folio] .book-folio-reading>p[lang=es] strong {font-weight:800}
+html[data-book-folio] .book-term-link {text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 55%,transparent);text-underline-offset:.15em;text-decoration-thickness:1px;padding:2px 1px;margin:-2px -1px;border-radius:3px}
+html[data-book-folio] .book-number {color:var(--folio-kicker);font-size:.66em;line-height:0}
+html[data-book-folio] .book-folio-lexicon {border-top:1px solid var(--folio-rule);padding-top:18px}
+html[data-book-folio] .book-folio-lexicon h4 {font-size:15px;font-weight:800;color:var(--folio-ink);text-transform:uppercase;letter-spacing:.055em;margin:0 0 12px}
+html[data-book-folio] .book-folio-lexicon ul {list-style:none;padding:0;display:grid;gap:0;line-height:1.6}
+html[data-book-folio] .book-folio-lexicon li {font-size:15px;border-bottom:1px solid var(--folio-rule);padding:8px 0;margin:0;overflow-wrap:anywhere}
+html[data-book-folio] .book-note-index {min-height:44px;min-width:38px;background:var(--folio-soft);color:var(--folio-kicker);margin:0 6px 0 0;border-radius:8px}
+html[data-book-folio] .book-block details {background:var(--surface);border:1px solid var(--folio-rule);border-radius:9px;padding:8px 12px;margin-block:14px;min-width:0}
+html[data-book-folio] .book-block summary {min-height:44px;line-height:1.5;padding:8px 0;color:var(--folio-kicker);font-weight:800;overflow-wrap:anywhere}
+html[data-book-folio] .book-block details p {white-space:pre-line;font-size:16px;line-height:1.7;margin-block:8px;overflow-wrap:anywhere;max-width:68ch}
+html[data-book-folio] .book-figure {margin-block:14px;min-width:0}
+html[data-book-folio] .book-figure img {max-width:100%;max-height:520px;object-fit:contain;border-radius:8px}
+html[data-book-folio] .book-audio {width:100%;min-width:0;border:1px solid var(--folio-rule);background:var(--surface);border-radius:10px;padding:10px 12px;gap:10px}
+html[data-book-folio] .book-audio-el {height:44px;flex:1 1 260px;min-width:0;max-width:100%}
+html[data-book-folio] .book-audio-rates {display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+html[data-book-folio] .book-audio-rate {min-width:44px;min-height:44px;font-size:13px;color:var(--ink)}
+html[data-book-folio] .book-audio-rate[aria-pressed=true] {color:var(--accent);background:var(--accent-soft)}
+html[data-book-folio] .book-popover {border:2px solid var(--accent);border-radius:10px;max-width:min(340px,calc(100vw - 24px));font-size:15px;line-height:1.55}
+html[data-book-folio] .book-popover-close {width:44px;height:44px;margin:0;border-radius:8px;flex:none;color:var(--ink)}
+html[data-book-folio] .book-exercise {background:var(--folio-paper);border:1px solid var(--folio-rule);border-left:4px solid var(--accent);border-radius:4px 12px 12px 4px;padding:clamp(12px,2vw,24px);min-width:0;overflow-wrap:anywhere}
+html[data-book-folio] .book-question {border:0;border-bottom:1px solid var(--folio-rule);padding:12px 0 20px;margin:12px 0;min-width:0}
+html[data-book-folio] .book-question legend{font-size:17px;line-height:1.45;overflow-wrap:anywhere;max-width:100%}
+html[data-book-folio] .book-choices .btn{min-height:48px;align-items:center;gap:10px;overflow-wrap:anywhere}
+html[data-book-folio] .book-choice-status {flex-shrink:1;overflow-wrap:anywhere}
+html[data-book-folio] .book-reflection {background:var(--surface);color:var(--ink);border:1.5px solid var(--folio-rule);min-height:136px}
+html[data-book-folio] .book-feedback[data-result=correct]{color:color-mix(in srgb,var(--good) 65%,var(--ink))}
+html[data-book-folio] .book-feedback[data-result=incorrect]{color:color-mix(in srgb,var(--bad) 65%,var(--ink))}
+html[data-book-folio] .book-finish {background:var(--surface);border:1px solid var(--folio-rule);border-radius:10px;padding:16px}
+html[data-book-folio] [data-book-progress] {font-weight:800;color:var(--folio-kicker);background:var(--folio-soft);padding:12px 14px;border-radius:8px}
+html[data-book-folio=words] main>.wrap {max-width:840px}
+html[data-book-folio=words] .panel {background:var(--folio-paper);border:1px solid var(--folio-rule);border-top:5px solid var(--accent);border-radius:4px 4px 16px 16px;padding:clamp(14px,3vw,28px);box-shadow:none;min-width:0}
+html[data-book-folio=words] .search {min-height:48px;background:var(--surface);border:1.5px solid var(--folio-rule);width:100%;color:var(--ink)}
+.book-folio-word-label{display:block;color:var(--ink);font-weight:750;font-size:14px;margin:12px 0 6px;line-height:1.4}
+html[data-book-folio=words] .wordlist li {grid-template-columns:44px minmax(0,1fr) auto;gap:12px;padding:14px 0;min-width:0;overflow-wrap:anywhere}
+html[data-book-folio=words] .wordlist .w .es {font-size:18px;font-weight:800;color:var(--folio-ink);margin-bottom:5px;overflow-wrap:anywhere}
+html[data-book-folio=words] .wordlist .w small {font-size:15px;line-height:1.5;color:var(--ink)}
+html[data-book-folio=words] .wordlist button {min-width:44px;min-height:44px;border-radius:8px}
+html[data-book-folio=words] .strength {display:grid;grid-template-columns:repeat(5,6px);gap:3px;align-items:end;justify-content:end}
+.book-folio-strength-number {grid-column:1/-1;font-size:12px;font-weight:700;color:var(--muted);text-align:center;white-space:nowrap}
+@container library (min-width:530px){html[data-book-folio] .book-intro:has(.book-cover-large){grid-template-columns:minmax(0,220px) minmax(0,1fr);align-items:center;justify-items:start;gap:28px}}
+@container book-folio (min-width:700px){html[data-book-folio=books][data-book-layout=folio] .book-folio-spread{grid-template-columns:minmax(0,1.62fr) minmax(240px,1fr);gap:28px}html[data-book-folio=books][data-book-layout=folio] .book-folio-lexicon{border-top:0;border-left:1px solid var(--folio-rule);padding:0 0 0 20px}}
+@media(max-width:460px){html[data-book-folio] .mcard.book-card{grid-template-columns:76px minmax(0,1fr) 14px;gap:10px;min-height:130px}html[data-book-folio] .book-cover{width:76px;height:114px}html[data-book-folio=words] .wordlist li{grid-template-columns:44px minmax(0,1fr);gap:8px}html[data-book-folio=words] .strength{grid-column:2;justify-content:start}}
+@media(prefers-reduced-motion:no-preference){html[data-book-folio] .book-card,html[data-book-folio] .book-read-toggle{transition:background-color .12s ease-out,border-color .12s ease-out}}
+@media(prefers-reduced-motion:reduce){html[data-book-folio] *,html[data-book-folio] *::before,html[data-book-folio] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Layout selection changes only CSS, so playback, focus and open details survive. */
+html[data-book-folio=books] .book-folio-layout {display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 18px}
+html[data-book-folio=books] .book-folio-layout .btn {font-size:13px;padding:8px 12px}
+html[data-book-folio=books] .book-folio-layout .btn[aria-pressed=true] {background:var(--accent);color:var(--on-accent)}
+html[data-book-folio=books] .book-folio-layout-label {font-weight:750;color:var(--muted);font-size:13px}
+html[data-book-folio=words] .empty .btn {margin-top:12px}
