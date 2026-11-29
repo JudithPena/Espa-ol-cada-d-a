@@ -630,13 +630,13 @@ function bookReadingOverview(book, state) {
 }
 const bookPublisherLevel = book => book.publisher_level ? ` · ${esc(book.publisher_level)} по каталогу издателя` : "";
 function bookCardsView(books) {
-  return `<div class="menu${bookFolioActive() ? " book-folio-shelf" : ""}">${books.map(b => {
+  return `<div class="menu${bookFolioActive() ? " book-folio-shelf" : ""}">${books.map((b, index) => {
     const count = (b.chapter_catalog || b.chapters).length;
     const label = b.kind === "collection" ? `${b.books.length} рассказов` : b.story ? "рассказ" : b.kind === "story" ? "Скоро" : `${count} ${plural(count, "глава", "главы", "глав")}`;
     const stats = bookReadingStats(b), reading = bookReadingLabel(b, stats);
     const complete = reading === BOOK_READ_LABEL;
     const progress = complete ? `<span class="book-complete-badge">${reading}</span>` : reading ? `<small class="book-reading-label">${reading}</small>${b.story ? "" : bookReadingMeter(stats, true)}` : "";
-    return `<button class="mcard book-card${complete ? " book-read" : ""}" data-book-id="${esc(b.id)}">${b.cover ? `<img class="book-cover" src="${esc(b.cover)}" alt="">` : `<span class="mi" aria-hidden="true">${esc(b.story?.icon || b.icon || "📖")}</span>`}<span><b>${esc(bookTitle(b))}</b><small>${b.series && !b.collection ? esc(b.series.title) + " · " : ""}${esc(b.author)} · ${label}${bookPublisherLevel(b)}</small>${progress}</span><span aria-hidden="true">›</span></button>`;
+    return `<button class="mcard book-card${complete ? " book-read" : ""}" data-book-id="${esc(b.id)}">${b.cover ? `<img class="book-cover" src="${esc(b.cover)}" alt="" decoding="async"${index >= 2 ? ' loading="lazy"' : ""}>` : `<span class="mi" aria-hidden="true">${esc(b.story?.icon || b.icon || "📖")}</span>`}<span><b>${esc(bookTitle(b))}</b><small>${b.series && !b.collection ? esc(b.series.title) + " · " : ""}${esc(b.author)} · ${label}${bookPublisherLevel(b)}</small>${progress}</span><span aria-hidden="true">›</span></button>`;
   }).join("")}</div>`;
 }
 function bookLevelView() {
@@ -804,6 +804,16 @@ function bookFinishReading(button) {
 function bookReadingOffset() {
   return Math.max(0, document.querySelector(".top")?.getBoundingClientRect().bottom || 0) + 16;
 }
+// Analysis blocks are in document order. Find the last one above the reading line.
+function bookVisiblePartIndex(blocks, line) {
+  let low = 0, high = blocks.length;
+  while (low < high) {
+    const mid = Math.floor((low + high) / 2);
+    if (blocks[mid].getBoundingClientRect().top <= line) low = mid + 1;
+    else high = mid;
+  }
+  return low - 1;
+}
 function bookSavePosition() {
   if (view.tab !== "book") return;
   const panel = document.querySelector('[data-book-panel="analysis"]');
@@ -814,11 +824,7 @@ function bookSavePosition() {
   if (state.read.includes(key)) return;
   const line = bookReadingOffset() + 1;
   const blocks = panel.querySelectorAll(".book-block");
-  let block = -1;
-  for (const section of blocks) {
-    if (section.getBoundingClientRect().top > line) break;
-    block++;
-  }
+  const block = bookVisiblePartIndex(blocks, line);
   if (block < 0 || (state.position?.chapter === key && state.position.block === block)) return;
   state.position = {chapter: key, block};
   bookSaveReading(book, state);
@@ -931,7 +937,7 @@ function bookText(text, marks = []) {
   return html + esc(text.slice(cursor));
 }
 function bookFigure(im) {
-  return `<figure class="book-figure"><img src="${esc(im.src)}" alt="${esc(im.alt || "")}" loading="lazy"></figure>`;
+  return `<figure class="book-figure"><img src="${esc(im.src)}" alt="${esc(im.alt || "")}" loading="lazy" decoding="async"></figure>`;
 }
 // Оригинал блока с иллюстрациями: без before — перед текстом, с before — перед этой строкой.
 // Место отмечается служебным символом, чтобы выделения и их номера считались по всему тексту.

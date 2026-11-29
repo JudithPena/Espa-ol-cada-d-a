@@ -2,7 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Unbounded:wght@500..700&display=swap">
 <style>
 /* Макет: одна колонка для телефона; карта тем — дорожка уроков под плиткой-азулехо;
    урок — экран за экраном с панелью ответа внизу, как в Busuu. */
@@ -51,6 +51,10 @@ body { background: var(--bg); color: var(--ink); font: 500 16px/1.55 var(--body)
 * { box-sizing: border-box; }
 button { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+/* All ECD surfaces respect the same motion preference, including pseudo-elements. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
 h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.2; text-wrap: balance; margin: 0; }
 b, strong { font-weight: 800; }
 code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .9em; background: var(--sunken); padding: 0 .3em; border-radius: 5px; }
@@ -410,7 +414,6 @@ html[data-book-folio=words] .strength {display:grid;grid-template-columns:repeat
 @container book-folio (min-width:700px){html[data-book-folio=books][data-book-layout=folio] .book-folio-spread{grid-template-columns:minmax(0,1.62fr) minmax(240px,1fr);gap:28px}html[data-book-folio=books][data-book-layout=folio] .book-folio-lexicon{border-top:0;border-left:1px solid var(--folio-rule);padding:0 0 0 20px}}
 @media(max-width:460px){html[data-book-folio] .mcard.book-card{grid-template-columns:76px minmax(0,1fr) 14px;gap:10px;min-height:130px}html[data-book-folio] .book-cover{width:76px;height:114px}html[data-book-folio=words] .wordlist li{grid-template-columns:44px minmax(0,1fr);gap:8px}html[data-book-folio=words] .strength{grid-column:2;justify-content:start}}
 @media(prefers-reduced-motion:no-preference){html[data-book-folio] .book-card,html[data-book-folio] .book-read-toggle{transition:background-color .12s ease-out,border-color .12s ease-out}}
-@media(prefers-reduced-motion:reduce){html[data-book-folio] *,html[data-book-folio] *::before,html[data-book-folio] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 /* Layout selection changes only CSS, so playback, focus and open details survive. */
 html[data-book-folio=books] .book-folio-layout {display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 18px}
 html[data-book-folio=books] .book-folio-layout .btn {font-size:13px;padding:8px 12px}
@@ -437,15 +440,16 @@ html[data-book-folio=words] .empty .btn {margin-top:12px}
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
 .top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
 .top .wrap { display: flex; align-items: center; gap: 12px; padding-block: 10px; }
-.brand { background: none; border: 0; padding: 0; margin: 0; color: inherit; text-align: left; cursor: pointer; font-family: var(--display); font-weight: 700; font-size: 15px; letter-spacing: .01em; flex: 1; min-width: 0; line-height: 1.2; }
+.brand { background: none; border: 0; padding: 0; margin: 0; color: inherit; text-align: left; cursor: pointer; font-family: var(--display); font-weight: 700; font-size: 15px; letter-spacing: .01em; flex: 1; min-width: 0; min-height: 44px; line-height: 1.2; overflow-wrap: anywhere; }
 .brand span { color: var(--accent); }
 .chip { display: inline-flex; align-items: center; gap: 5px; font-weight: 800; font-variant-numeric: tabular-nums; font-size: 14px; padding: 4px 10px; border-radius: 99px; background: var(--surface); border: 1px solid var(--line); }
-.chip.fire { color: var(--sun); }
+.chip.fire { color: color-mix(in srgb, var(--sun) 45%, var(--ink)); background: var(--sun-soft); }
 .chip.off { color: var(--muted); }
 .ring { width: 30px; height: 30px; flex: none; }
 .ring circle { fill: none; stroke-width: 4; }
 .ring .bgc { stroke: var(--line); }
-.ring .fg { stroke: var(--sun); stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; transition: stroke-dasharray .4s; }
+.ring .fg { stroke: var(--sun); stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; }
+@media (max-width: 390px) { .top .wrap { gap: 6px; } .chip { padding-inline: 7px; } }
 
 /* ---------- нижние вкладки */
 main { padding-block: 16px 110px; }
@@ -455,7 +459,7 @@ main { padding-block: 16px 110px; }
 .tab .ico { font-size: 20px; line-height: 1.2; filter: grayscale(1); opacity: .7; }
 .tab[aria-current="page"] { color: var(--accent); }
 .tab[aria-current="page"] .ico { filter: none; opacity: 1; }
-.badge { position: absolute; top: 4px; left: calc(50% + 8px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--bad); color: #fff; font-size: 11px; line-height: 18px; text-align: center; }
+.badge { position: absolute; top: 4px; left: calc(50% + 8px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--bad); color: var(--on-accent); font-size: 11px; line-height: 18px; text-align: center; }
 
 /* ---------- кнопки */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 12px; padding: 13px 20px; font-weight: 800; font-size: 16px; background: var(--accent); color: var(--on-accent); box-shadow: 0 3px 0 rgb(0 0 0 / .18); transition: transform .08s; }
@@ -466,12 +470,16 @@ main { padding-block: 16px 110px; }
 .btn.ghost { background: var(--surface); color: var(--ink); border: 1px solid var(--line); box-shadow: none; }
 .reports { margin: 8px 0 12px; padding-left: 18px; display: grid; gap: 8px; font-size: 14px; }
 .fb .btn.report { display: block; width: auto; margin-top: 10px; min-height: 40px; padding: 8px 14px; font-size: 14px; font-weight: 600; }
-.btn.good { background: var(--good); color: var(--on-accent); }
+.btn.good { background: color-mix(in srgb, var(--good) 82%, var(--ink)); color: var(--on-accent); }
 .btn.bad { background: var(--bad); color: var(--on-accent); }
 .play { flex: none; width: 38px; height: 38px; border-radius: 50%; border: 0; background: var(--accent-soft); color: var(--accent); display: inline-grid; place-items: center; font-size: 16px; }
 .play.big { width: 72px; height: 72px; font-size: 28px; }
 .play.slow { width: 38px; height: 38px; font-size: 15px; }
 .no-tts .play { display: none; }
+@media (max-width: 600px) {
+  main > .wrap .btn.sm, main > .wrap .play:not(.big) { min-height: 44px; }
+  main > .wrap .play:not(.big) { min-width: 44px; }
+}
 
 /* ---------- главная: «продолжить» */
 .hero { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px; display: grid; gap: 12px; box-shadow: var(--shadow); }
@@ -481,7 +489,7 @@ main { padding-block: 16px 110px; }
 .level-bar { display: grid; gap: 6px; }
 .level-bar .lb { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--muted); }
 .bar { height: 10px; border-radius: 6px; background: var(--sunken); overflow: hidden; }
-.bar i { display: block; height: 100%; background: var(--accent); border-radius: 6px; transition: width .4s; }
+.bar i { display: block; height: 100%; background: var(--accent); border-radius: 6px; }
 .bar.sun i { background: var(--sun); }
 .notice { margin-top: 12px; display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: var(--r); background: var(--sun-soft); font-weight: 600; font-size: 15px; }
 .notice .btn { padding: 8px 14px; font-size: 14px; margin-left: auto; flex: none; }
@@ -568,7 +576,7 @@ main > .wrap:has(> .course-folio-map) { max-width:872px; }
 .week .col i { width: 100%; max-width: 30px; align-self: end; border-radius: 6px 6px 2px 2px; background: var(--sun); min-height: 3px; }
 .week .col.zero i { background: var(--line); }
 .week .col span { font-size: 11px; color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums; }
-.search { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font: inherit; color: var(--ink); }
+.search { width: 100%; min-height: 48px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font: inherit; color: var(--ink); }
 .wordlist { list-style: none; margin: 0; padding: 0; display: grid; }
 .wordlist li { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .wordlist li:last-child { border-bottom: 0; }
@@ -971,7 +979,6 @@ main > .wrap:has(> .course-folio-map) { max-width:872px; }
 .toast { position: fixed; left: 50%; bottom: calc(90px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 12px; font-weight: 700; font-size: 14px; z-index: 20; max-width: calc(100% - 32px); text-align: center; }
 .confirm { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 @media (min-width: 560px) { .opts.grid2 { grid-template-columns: 1fr 1fr; } }
 
 /* ECD Design 2.0 · Stage 7.3. The approved Stage 7.2 folio, scoped to A0/A1.
@@ -1132,7 +1139,6 @@ html[data-theme=dark] .course-folio { --ecd-paper:#171d35; --ecd-border:#374366;
 }
 @keyframes folio-appear { from { transform:translateY(3px); opacity:.72; } to { transform:translateY(0); opacity:1; } }
 @media (prefers-reduced-motion:reduce) {
-  .course-folio,.course-folio *,.course-folio *::before,.course-folio *::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; }
   .course-folio .btn:active:not(:disabled) { transform:none; }
 }
 /* самостоятельные уроки грамматики */
@@ -2113,7 +2119,6 @@ html.grammar-playing, html.grammar-playing body { overflow: hidden; }
 .gplayer[data-gdesign="bc"].is-short .gcontext-title { font:700 14px/1.3 var(--body); }
 .gplayer[data-gdesign="bc"].is-short .ptop .gcontext { padding-block:4px; }
 .gplayer[data-gdesign="bc"].is-short .pbody .wrap { padding-block:8px; }
-@media (prefers-reduced-motion:reduce) { .gplayer[data-gdesign="bc"] *, .gplayer[data-gdesign="bc"] *::before, .gplayer[data-gdesign="bc"] *::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
 </style>
 
 <div id="app"></div>
@@ -3713,7 +3718,7 @@ function finish() {
 function topBar() {
   const g = Math.min(1, todayXP() / P.goal), c = 2 * Math.PI * 12, st = streakNow();
   return `<header class="top"><div class="wrap">
-    <button class="brand" data-tab="home" aria-label="На главную">${esc(COURSE.title).replace("cada día", "<span>cada día</span>")}${COURSE.preview ? ' <span class="tag">тест</span>' : ""}</button>
+    <button class="brand" data-tab="home" aria-label="${esc(COURSE.title)}${COURSE.preview ? " тест" : ""} — на главную">${esc(COURSE.title).replace("cada día", "<span>cada día</span>")}${COURSE.preview ? ' <span class="tag">тест</span>' : ""}</button>
     <span class="chip ${st ? "fire" : "off"}" title="Дней подряд">🔥 ${st}</span>
     <span class="chip" title="Опыт">⚡ ${P.xp}</span>
     <svg class="ring" viewBox="0 0 30 30" role="img" aria-label="Цель дня: ${todayXP()} из ${P.goal} опыта"><circle class="bgc" cx="15" cy="15" r="12"/><circle class="fg" cx="15" cy="15" r="12" stroke-dasharray="${g * c} ${c}"/></svg>
@@ -4631,13 +4636,13 @@ function bookReadingOverview(book, state) {
 }
 const bookPublisherLevel = book => book.publisher_level ? ` · ${esc(book.publisher_level)} по каталогу издателя` : "";
 function bookCardsView(books) {
-  return `<div class="menu${bookFolioActive() ? " book-folio-shelf" : ""}">${books.map(b => {
+  return `<div class="menu${bookFolioActive() ? " book-folio-shelf" : ""}">${books.map((b, index) => {
     const count = (b.chapter_catalog || b.chapters).length;
     const label = b.kind === "collection" ? `${b.books.length} рассказов` : b.story ? "рассказ" : b.kind === "story" ? "Скоро" : `${count} ${plural(count, "глава", "главы", "глав")}`;
     const stats = bookReadingStats(b), reading = bookReadingLabel(b, stats);
     const complete = reading === BOOK_READ_LABEL;
     const progress = complete ? `<span class="book-complete-badge">${reading}</span>` : reading ? `<small class="book-reading-label">${reading}</small>${b.story ? "" : bookReadingMeter(stats, true)}` : "";
-    return `<button class="mcard book-card${complete ? " book-read" : ""}" data-book-id="${esc(b.id)}">${b.cover ? `<img class="book-cover" src="${esc(b.cover)}" alt="">` : `<span class="mi" aria-hidden="true">${esc(b.story?.icon || b.icon || "📖")}</span>`}<span><b>${esc(bookTitle(b))}</b><small>${b.series && !b.collection ? esc(b.series.title) + " · " : ""}${esc(b.author)} · ${label}${bookPublisherLevel(b)}</small>${progress}</span><span aria-hidden="true">›</span></button>`;
+    return `<button class="mcard book-card${complete ? " book-read" : ""}" data-book-id="${esc(b.id)}">${b.cover ? `<img class="book-cover" src="${esc(b.cover)}" alt="" decoding="async"${index >= 2 ? ' loading="lazy"' : ""}>` : `<span class="mi" aria-hidden="true">${esc(b.story?.icon || b.icon || "📖")}</span>`}<span><b>${esc(bookTitle(b))}</b><small>${b.series && !b.collection ? esc(b.series.title) + " · " : ""}${esc(b.author)} · ${label}${bookPublisherLevel(b)}</small>${progress}</span><span aria-hidden="true">›</span></button>`;
   }).join("")}</div>`;
 }
 function bookLevelView() {
@@ -4805,6 +4810,16 @@ function bookFinishReading(button) {
 function bookReadingOffset() {
   return Math.max(0, document.querySelector(".top")?.getBoundingClientRect().bottom || 0) + 16;
 }
+// Analysis blocks are in document order. Find the last one above the reading line.
+function bookVisiblePartIndex(blocks, line) {
+  let low = 0, high = blocks.length;
+  while (low < high) {
+    const mid = Math.floor((low + high) / 2);
+    if (blocks[mid].getBoundingClientRect().top <= line) low = mid + 1;
+    else high = mid;
+  }
+  return low - 1;
+}
 function bookSavePosition() {
   if (view.tab !== "book") return;
   const panel = document.querySelector('[data-book-panel="analysis"]');
@@ -4815,11 +4830,7 @@ function bookSavePosition() {
   if (state.read.includes(key)) return;
   const line = bookReadingOffset() + 1;
   const blocks = panel.querySelectorAll(".book-block");
-  let block = -1;
-  for (const section of blocks) {
-    if (section.getBoundingClientRect().top > line) break;
-    block++;
-  }
+  const block = bookVisiblePartIndex(blocks, line);
   if (block < 0 || (state.position?.chapter === key && state.position.block === block)) return;
   state.position = {chapter: key, block};
   bookSaveReading(book, state);
@@ -4932,7 +4943,7 @@ function bookText(text, marks = []) {
   return html + esc(text.slice(cursor));
 }
 function bookFigure(im) {
-  return `<figure class="book-figure"><img src="${esc(im.src)}" alt="${esc(im.alt || "")}" loading="lazy"></figure>`;
+  return `<figure class="book-figure"><img src="${esc(im.src)}" alt="${esc(im.alt || "")}" loading="lazy" decoding="async"></figure>`;
 }
 // Оригинал блока с иллюстрациями: без before — перед текстом, с before — перед этой строкой.
 // Место отмечается служебным символом, чтобы выделения и их номера считались по всему тексту.
@@ -5228,18 +5239,22 @@ function phrasePanel() {
       : next ? `Сегодня всё повторено. Следующее: ${new Date(numDay(next)).toLocaleDateString("ru", { day: "numeric", month: "long" })}.` : ""}</span>
     <button class="btn ${due.length ? "" : "ghost "}wide" data-review="phrases">${due.length ? "Повторить конструкции" : "Потренировать трудные"}</button></section>`;
 }
-function wordsView() {
-  const list = [...WORDS.values()].filter(w => P.words[w.es]);
-  if (!list.length) return `<section class="panel"><div class="empty"><span class="e">📚</span><b>Словарь пока пуст</b><span>Слова попадают сюда после урока.</span><button type="button" class="btn" data-tab="course">К урокам курса</button></div></section>`;
-  const q = (view.q || "").toLowerCase();
+const learnedWords = () => [...WORDS.values()].filter(w => P.words[w.es]);
+function wordRows(list, query = "") {
+  const q = query.toLowerCase();
   const shown = list.filter(w => !q || w.es.toLowerCase().includes(q) || w.ru.toLowerCase().includes(q));
-  return `<section class="panel"><h2>Мои слова · ${list.length}</h2>
-    <label class="book-folio-word-label" for="wsearch">Поиск по испанскому или русскому слову</label><input class="search" id="wsearch" type="search" placeholder="Слово или перевод" value="${esc(view.q || "")}" autocomplete="off">
-    <ul class="wordlist">${shown.map(w => {
+  return shown.map(w => {
       const s = Math.min(P.words[w.es].s || 0, 5);
       return `<li>${playBtn(w.say)}<span class="w"><span class="es">${esc(w.emoji)} ${esc(w.es)}</span><small>${esc(w.ru)}</small></span>
         <span class="strength" role="img" aria-label="Закреплено на ${s} из 5">${[0, 1, 2, 3, 4].map(k => `<i class="${k < s ? "on" : ""}"></i>`).join("")}<span class="book-folio-strength-number" aria-hidden="true">${s} / 5</span></span></li>`;
-    }).join("") || `<li><span></span><span class="muted">Ничего не нашлось</span></li>`}</ul></section>`;
+    }).join("") || `<li><span></span><span class="muted">Ничего не нашлось</span></li>`;
+}
+function wordsView() {
+  const list = learnedWords();
+  if (!list.length) return `<section class="panel"><div class="empty"><span class="e">📚</span><b>Словарь пока пуст</b><span>Слова попадают сюда после урока.</span><button type="button" class="btn" data-tab="course">К урокам курса</button></div></section>`;
+  return `<section class="panel"><h2>Мои слова · ${list.length}</h2>
+    <label class="book-folio-word-label" for="wsearch">Поиск по испанскому или русскому слову</label><input class="search" id="wsearch" type="search" placeholder="Слово или перевод" value="${esc(view.q || "")}" autocomplete="off">
+    <ul class="wordlist">${wordRows(list, view.q || "")}</ul></section>`;
 }
 
 // Только цели, подтверждённые прохождением текущей версии урока; уроки старой версии — отдельной строкой.
@@ -5700,7 +5715,8 @@ async function dataFetch(ref) {
   try {
     const response = await fetch(ref.url, {signal: controller.signal});
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const value = dataValidate(ref, await response.clone().json());
+    // The approved account never uses persistent CacheStorage; avoid teeing large JSON streams.
+    const value = dataValidate(ref, await (cache ? response.clone() : response).json());
     if (cache) {
       try {
         await cache.put(ref.url, response);
@@ -5723,7 +5739,8 @@ function dataApply(ref, value) {
     Object.assign(AUDIO, value.audio); Object.assign(AVATARS, value.avatars);
     TTS.ok = HAS_AUDIO || Object.keys(AUDIO).length > 0 || SPEECH;
   } else if (ref.kind === "level") {
-    value.lessons.forEach(L => Object.assign(LESSONS.find(meta => meta.id === L.id), L));
+    const byId = new Map(LESSONS.map(meta => [meta.id, meta]));
+    value.lessons.forEach(L => Object.assign(byId.get(L.id), L));
   } else if (ref.kind === "grammar") {
     Object.assign(COURSE.grammar.find(u => u._data?.url === ref.url), value);
   } else if (ref.kind === "video") {
@@ -6290,8 +6307,10 @@ document.addEventListener("input", e => {
   if ((e.target.id === "wans" || e.target.id === "coans") && S?.state && !S.state.result) { S.state.value = e.target.value; S.state.flash = false; return wSync(); }
   if (e.target.id === "book-shelf-search") return bookFilterShelf(e.target);
   if (e.target.id === "wsearch") {
-    view.q = e.target.value; const pos = e.target.selectionStart; render();
-    const f = $("#wsearch"); f.focus(); f.setSelectionRange(pos, pos);
+    view.q = e.target.value;
+    // Update the result list only: preserve the input, IME, caret, focus and audio.
+    const list = $(".wordlist");
+    if (view.tab === "words" && list) list.innerHTML = wordRows(learnedWords(), view.q);
   }
 });
 document.addEventListener("focusout", () => { if(G) setTimeout(gSyncViewport,0); });

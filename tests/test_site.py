@@ -48,9 +48,13 @@ def test_build_site(course, tmp_path):
     page = out.read_text(encoding="utf-8")
     assert page.startswith("<!doctype html>") and "/*__DATA__*/" not in page
     assert "/*__GRAMMAR_PLAYER__*/" not in page and "function gPlayerView(" in page
-    assert '"title": "Español cada día"' in page
+    shell, _ = json.JSONDecoder().raw_decode(page.split("const COURSE = ", 1)[1])
+    assert shell["title"] == "Español cada día"
+    assert 'if(document.documentElement.dataset.siteAccount)' in page
+    assert f'l.href={json.dumps(shell["resources"]["common"]["url"])}' in page.split("const COURSE = ", 1)[0]
     fragment = build_site(course, load_cards(CONTENT), tmp_path / "f.html", units={0}, fragment=True)
     assert fragment.read_text(encoding="utf-8").startswith("<title>")
+    assert 'l.rel="preload"' not in fragment.read_text(encoding="utf-8")
 
 
 def test_theory_art_is_served_on_demand_but_fragments_remain_portable(course, tmp_path):

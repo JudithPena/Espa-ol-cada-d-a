@@ -75,18 +75,22 @@ function phrasePanel() {
       : next ? `Сегодня всё повторено. Следующее: ${new Date(numDay(next)).toLocaleDateString("ru", { day: "numeric", month: "long" })}.` : ""}</span>
     <button class="btn ${due.length ? "" : "ghost "}wide" data-review="phrases">${due.length ? "Повторить конструкции" : "Потренировать трудные"}</button></section>`;
 }
-function wordsView() {
-  const list = [...WORDS.values()].filter(w => P.words[w.es]);
-  if (!list.length) return `<section class="panel"><div class="empty"><span class="e">📚</span><b>Словарь пока пуст</b><span>Слова попадают сюда после урока.</span><button type="button" class="btn" data-tab="course">К урокам курса</button></div></section>`;
-  const q = (view.q || "").toLowerCase();
+const learnedWords = () => [...WORDS.values()].filter(w => P.words[w.es]);
+function wordRows(list, query = "") {
+  const q = query.toLowerCase();
   const shown = list.filter(w => !q || w.es.toLowerCase().includes(q) || w.ru.toLowerCase().includes(q));
-  return `<section class="panel"><h2>Мои слова · ${list.length}</h2>
-    <label class="book-folio-word-label" for="wsearch">Поиск по испанскому или русскому слову</label><input class="search" id="wsearch" type="search" placeholder="Слово или перевод" value="${esc(view.q || "")}" autocomplete="off">
-    <ul class="wordlist">${shown.map(w => {
+  return shown.map(w => {
       const s = Math.min(P.words[w.es].s || 0, 5);
       return `<li>${playBtn(w.say)}<span class="w"><span class="es">${esc(w.emoji)} ${esc(w.es)}</span><small>${esc(w.ru)}</small></span>
         <span class="strength" role="img" aria-label="Закреплено на ${s} из 5">${[0, 1, 2, 3, 4].map(k => `<i class="${k < s ? "on" : ""}"></i>`).join("")}<span class="book-folio-strength-number" aria-hidden="true">${s} / 5</span></span></li>`;
-    }).join("") || `<li><span></span><span class="muted">Ничего не нашлось</span></li>`}</ul></section>`;
+    }).join("") || `<li><span></span><span class="muted">Ничего не нашлось</span></li>`;
+}
+function wordsView() {
+  const list = learnedWords();
+  if (!list.length) return `<section class="panel"><div class="empty"><span class="e">📚</span><b>Словарь пока пуст</b><span>Слова попадают сюда после урока.</span><button type="button" class="btn" data-tab="course">К урокам курса</button></div></section>`;
+  return `<section class="panel"><h2>Мои слова · ${list.length}</h2>
+    <label class="book-folio-word-label" for="wsearch">Поиск по испанскому или русскому слову</label><input class="search" id="wsearch" type="search" placeholder="Слово или перевод" value="${esc(view.q || "")}" autocomplete="off">
+    <ul class="wordlist">${wordRows(list, view.q || "")}</ul></section>`;
 }
 
 // Только цели, подтверждённые прохождением текущей версии урока; уроки старой версии — отдельной строкой.

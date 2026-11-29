@@ -59,7 +59,8 @@ async function dataFetch(ref) {
   try {
     const response = await fetch(ref.url, {signal: controller.signal});
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const value = dataValidate(ref, await response.clone().json());
+    // The approved account never uses persistent CacheStorage; avoid teeing large JSON streams.
+    const value = dataValidate(ref, await (cache ? response.clone() : response).json());
     if (cache) {
       try {
         await cache.put(ref.url, response);
@@ -82,7 +83,8 @@ function dataApply(ref, value) {
     Object.assign(AUDIO, value.audio); Object.assign(AVATARS, value.avatars);
     TTS.ok = HAS_AUDIO || Object.keys(AUDIO).length > 0 || SPEECH;
   } else if (ref.kind === "level") {
-    value.lessons.forEach(L => Object.assign(LESSONS.find(meta => meta.id === L.id), L));
+    const byId = new Map(LESSONS.map(meta => [meta.id, meta]));
+    value.lessons.forEach(L => Object.assign(byId.get(L.id), L));
   } else if (ref.kind === "grammar") {
     Object.assign(COURSE.grammar.find(u => u._data?.url === ref.url), value);
   } else if (ref.kind === "video") {
@@ -649,8 +651,10 @@ document.addEventListener("input", e => {
   if ((e.target.id === "wans" || e.target.id === "coans") && S?.state && !S.state.result) { S.state.value = e.target.value; S.state.flash = false; return wSync(); }
   if (e.target.id === "book-shelf-search") return bookFilterShelf(e.target);
   if (e.target.id === "wsearch") {
-    view.q = e.target.value; const pos = e.target.selectionStart; render();
-    const f = $("#wsearch"); f.focus(); f.setSelectionRange(pos, pos);
+    view.q = e.target.value;
+    // Update the result list only: preserve the input, IME, caret, focus and audio.
+    const list = $(".wordlist");
+    if (view.tab === "words" && list) list.innerHTML = wordRows(learnedWords(), view.q);
   }
 });
 document.addEventListener("focusout", () => { if(G) setTimeout(gSyncViewport,0); });
