@@ -812,3 +812,27 @@ test('per-section book audio player renders only for blocks with audio and updat
   assert.deepEqual(buttons.map(b => b.attrs['aria-pressed']), ['true', 'false', 'false']);
 });
 
+test('book folio is limited to Spanish book routes and the dictionary', () => {
+  const s = { esc: ctx.esc, view: {}, localStorage: { getItem: () => null } };
+  vm.createContext(s); vm.runInContext(readerSource, s);
+  for (const tab of ['books','book-level','book-chapters','book','words']) {
+    s.view.tab = tab; assert.equal(s.bookFolioActive(), true, tab);
+  }
+  for (const tab of ['home','course','grammar','review','stats','videos','video','video-level','video-series','english']) {
+    s.view.tab = tab; assert.equal(s.bookFolioActive(), false, tab);
+  }
+});
+
+test('book folio switches layout without re-rendering or touching reading progress', () => {
+  const store = new Map(), buttons = ['folio','sequential'].map(mode => ({ dataset:{bookLayout:mode}, setAttribute(k,v){this[k]=v;} }));
+  const s = { esc:ctx.esc, view:{tab:'book'}, localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)},
+    document:{documentElement:{dataset:{}},querySelectorAll:()=>buttons} };
+  vm.createContext(s); vm.runInContext(readerSource,s);
+  assert.match(s.bookLayoutControls(), /data-book-layout="folio" aria-pressed="true"/);
+  s.bookSetLayout('sequential'); assert.equal(s.bookLayout(),'sequential');
+  assert.equal(s.document.documentElement.dataset.bookLayout,'sequential');
+  assert.deepEqual(buttons.map(b=>b['aria-pressed']),['false','true']);
+  assert.deepEqual([...store.keys()],['ecd-book-layout']);
+  s.view.tab='course'; s.bookSetLayout('folio'); assert.equal(s.bookLayout(),'sequential');
+});
+

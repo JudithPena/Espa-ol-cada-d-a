@@ -135,6 +135,17 @@ function render() {
   if (view.tab !== "book") pendingBookResume = null;
   if (view.tab !== "grammar") pendingGrammarResume = null;
   if (pendingBookRoute && dataLoaded.has(COURSE.resources.books.url)) bookRoute(pendingBookRoute);
+  const folio = !S && !G && bookFolioActive();
+  const rootData = document.documentElement.dataset;
+  if (rootData) {
+    if (folio) {
+      rootData.bookFolio = view.tab === "words" ? "words" : "books";
+      rootData.bookLayout = bookLayout();
+    } else {
+      delete rootData.bookFolio;
+      delete rootData.bookLayout;
+    }
+  }
   if (dataWait(dataRefs(), render)) { if (!pendingBookRoute) navSync(); return; }
   if (pendingGrammarResume) {
     const unitId = pendingGrammarResume;
@@ -440,6 +451,7 @@ document.addEventListener("click", e => {
   if (d.bookJump) return el.classList.contains("book-term-link") ? bookPopover(el, d.bookJump) : bookJump(d.bookJump);
   if ("bookCopy" in d) return bookCopyBlock(el);
   if (d.bookRate != null) return bookSetAudioRate(el);
+  if (d.bookLayout) return bookSetLayout(d.bookLayout);
   if ("bookMarkRead" in d) return bookFinishReading(el);
   if ("bookToggleRead" in d) return bookToggleRead(el);
   if ("bookResume" in d) return bookResume();
@@ -635,6 +647,7 @@ document.addEventListener("input", e => {
   }
   if (e.target.id === "letter") { const v = e.target.value; e.target.value = ""; return mfLetter(v.slice(-1)); }
   if ((e.target.id === "wans" || e.target.id === "coans") && S?.state && !S.state.result) { S.state.value = e.target.value; S.state.flash = false; return wSync(); }
+  if (e.target.id === "book-shelf-search") return bookFilterShelf(e.target);
   if (e.target.id === "wsearch") {
     view.q = e.target.value; const pos = e.target.selectionStart; render();
     const f = $("#wsearch"); f.focus(); f.setSelectionRange(pos, pos);

@@ -312,6 +312,111 @@ button.book-series-item:focus-visible { outline: 3px solid var(--accent); outlin
 .book-card > span { min-width: 0; }
 .book-card small { display: block; margin-top: 6px; line-height: 1.45; }
 .book-cover { width: 80px; height: 120px; object-fit: contain; border-radius: 6px; flex: none; box-shadow: 0 3px 10px #15244318; }
+
+/* ECD Design 2.0: Spanish library and personal dictionary only. */
+html[data-book-folio] {--folio-paper:#faf9f4;--folio-ink:#18358e;--folio-rule:#d1daed;--folio-kicker:#2346c4;--folio-soft:#e9eefc}
+html[data-book-folio][data-theme=dark] {--folio-paper:#171d35;--folio-ink:#d1dbff;--folio-rule:#3b4669;--folio-kicker:#aebfff;--folio-soft:#242f57}
+@media(prefers-color-scheme:dark){html[data-book-folio]:not([data-theme=light]){--folio-paper:#171d35;--folio-ink:#d1dbff;--folio-rule:#3b4669;--folio-kicker:#aebfff;--folio-soft:#242f57}}
+html[data-book-folio] main>.wrap {max-width:1120px}
+html[data-book-folio=books][data-book-layout=sequential] main>.wrap:has([data-book-chapter-view]) {max-width:820px}
+html[data-book-folio] main>.wrap {container:library / inline-size;min-width:0}
+.book-folio-kicker {color:var(--folio-kicker);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.095em;margin:0 0 8px}
+html[data-book-folio] .book-folio-title {font-family:var(--display,Unbounded);font-size:clamp(22px,3vw,32px);line-height:1.25;color:var(--folio-ink);overflow-wrap:anywhere;margin:0 0 8px}
+html[data-book-folio] :is(.btn,.mcard,.lvl,.book-series-item,.book-read-toggle) {box-shadow:none;border-radius:10px;min-width:0}
+html[data-book-folio] .btn {min-height:44px;font-weight:750}
+html[data-book-folio] :is(button,input,textarea,summary,a):focus-visible {outline:3px solid var(--accent);outline-offset:3px}
+html[data-book-folio] .back {margin-bottom:14px}
+html[data-book-folio] .book-folio-library-head {background:var(--folio-paper);border:1px solid var(--folio-rule);border-top:5px solid var(--accent);border-radius:4px 4px 16px 16px;padding:clamp(16px,4vw,30px);margin-bottom:22px}
+html[data-book-folio] .book-folio-library-head p {margin-block:8px 0;color:var(--muted);line-height:1.5}
+html[data-book-folio] .levels {grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:12px}
+html[data-book-folio] .lvl {border:1px solid var(--folio-rule);border-top:4px solid var(--accent);background:var(--surface);padding:18px 12px;min-height:100px}
+html[data-book-folio] .lvl b {font-size:24px;color:var(--folio-ink)}
+html[data-book-folio] .book-folio-shelf {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:stretch;margin-top:18px}
+html[data-book-folio] .mcard.book-card {border:1px solid var(--folio-rule);background:var(--surface);grid-template-columns:92px minmax(0,1fr) 16px;align-items:start;padding:12px;gap:12px;min-height:158px;text-align:left;overflow-wrap:anywhere}
+html[data-book-folio] .book-card > span:last-child {align-self:center}
+html[data-book-folio] .book-cover {width:92px;height:138px;object-fit:contain;border-radius:6px;box-shadow:0 3px 9px #15244321}
+html[data-book-folio] .book-card b {font-size:17px;line-height:1.38;color:var(--ink);font-weight:800}
+html[data-book-folio] .book-card small {font-size:13px;color:var(--muted);line-height:1.5}
+html[data-book-folio] .book-card.book-read {border-color:var(--good);background:var(--good-soft)}
+.book-folio-filter {display:grid;gap:6px;margin-block:14px;font-weight:700;color:var(--ink)}
+.book-folio-filter input {width:100%;min-width:0;min-height:48px;border:1.5px solid var(--folio-rule);border-radius:10px;background:var(--surface);color:var(--ink);padding:10px 14px;font:inherit}
+.book-folio-filter-status {font-size:13px;color:var(--muted);margin:-4px 0 14px}
+.book-folio-shelf .book-card[hidden]{display:none!important}
+.book-folio-featured{margin-top:32px}.book-folio-featured h3{font-size:19px;color:var(--folio-ink);margin:0}
+html[data-book-folio] .book-overview {background:var(--folio-paper);border:1px solid var(--folio-rule);border-top:5px solid var(--accent);border-radius:4px 4px 16px 16px;padding:clamp(16px,4vw,30px);margin:12px 0 28px;text-align:left}
+html[data-book-folio] .book-intro {grid-template-columns:minmax(0,1fr);justify-items:center;gap:22px}
+html[data-book-folio] .book-intro-copy {width:100%;text-align:left}
+html[data-book-folio] .book-intro-copy :is(h2,p:first-child) {font-size:clamp(21px,3vw,31px);line-height:1.3;color:var(--folio-ink);font-weight:800}
+html[data-book-folio] .book-intro-copy .book-annotation {font-size:16px;line-height:1.65;color:var(--ink);max-width:66ch}
+html[data-book-folio] .book-cover-large {width:min(210px,100%);max-width:100%;box-shadow:0 8px 22px #1524432b;border-radius:6px;object-fit:contain}
+html[data-book-folio] .book-chapter-row {grid-template-columns:minmax(0,1fr) 46px;gap:10px}
+html[data-book-folio] .book-chapter-card {min-height:70px;grid-template-columns:32px minmax(0,1fr) 20px;border:1px solid var(--folio-rule)}
+html[data-book-folio] .book-chapter-label {text-align:left;line-height:1.45}
+html[data-book-folio] .book-chapter-card:disabled {background:var(--bg);border-style:dashed;color:var(--muted)}
+html[data-book-folio] .book-series summary {min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--folio-kicker);font-weight:800}
+html[data-book-folio] .book-series-item {min-height:48px}
+html[data-book-folio] .book-folio-chapter-heading {background:var(--folio-paper);border-left:4px solid var(--accent);padding:14px 18px;border-radius:0 10px 10px 0;color:var(--folio-ink);font-weight:800;line-height:1.4;font-size:clamp(19px,2.5vw,27px)}
+html[data-book-folio] .book-tabs {margin:18px 0;gap:8px}
+html[data-book-folio] .book-tabs .btn {flex:1;min-height:48px;border-radius:8px}
+html[data-book-folio] .book-tabs .btn[aria-selected=true] {background:var(--accent);color:var(--on-accent);text-decoration:none}
+html[data-book-folio] .book-block {display:grid;grid-template-columns:minmax(0,1fr);gap:18px;min-width:0;overflow-wrap:anywhere;background:var(--folio-paper);border:1px solid var(--folio-rule);border-top:4px solid var(--accent);border-radius:4px 4px 14px 14px;padding:clamp(12px,2vw,26px);margin:22px 0;container:book-folio / inline-size;scroll-margin-top:90px}
+html[data-book-folio] .book-part-head {padding-bottom:10px;border-bottom:1px solid var(--folio-rule);gap:10px}
+html[data-book-folio] .book-part {color:var(--folio-kicker);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+html[data-book-folio] .book-copy-btn {min-height:44px}
+.book-folio-spread {display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:start;min-width:0}
+.book-folio-reading,.book-folio-lexicon {min-width:0;overflow-wrap:anywhere}
+html[data-book-folio] .book-folio-reading>p[lang=es] {font-family:Manrope,var(--body);font-size:clamp(17px,1.4vw,20px);line-height:1.8;white-space:pre-line;max-width:68ch;margin:0 0 14px;color:var(--ink)}
+html[data-book-folio] .book-folio-reading>p[lang=es] strong {font-weight:800}
+html[data-book-folio] .book-term-link {text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 55%,transparent);text-underline-offset:.15em;text-decoration-thickness:1px;padding:2px 1px;margin:-2px -1px;border-radius:3px}
+html[data-book-folio] .book-number {color:var(--folio-kicker);font-size:.66em;line-height:0}
+html[data-book-folio] .book-folio-lexicon {border-top:1px solid var(--folio-rule);padding-top:18px}
+html[data-book-folio] .book-folio-lexicon h4 {font-size:15px;font-weight:800;color:var(--folio-ink);text-transform:uppercase;letter-spacing:.055em;margin:0 0 12px}
+html[data-book-folio] .book-folio-lexicon ul {list-style:none;padding:0;display:grid;gap:0;line-height:1.6}
+html[data-book-folio] .book-folio-lexicon li {font-size:15px;border-bottom:1px solid var(--folio-rule);padding:8px 0;margin:0;overflow-wrap:anywhere}
+html[data-book-folio] .book-note-index {min-height:44px;min-width:38px;background:var(--folio-soft);color:var(--folio-kicker);margin:0 6px 0 0;border-radius:8px}
+html[data-book-folio] .book-block details {background:var(--surface);border:1px solid var(--folio-rule);border-radius:9px;padding:8px 12px;margin-block:14px;min-width:0}
+html[data-book-folio] .book-block summary {min-height:44px;line-height:1.5;padding:8px 0;color:var(--folio-kicker);font-weight:800;overflow-wrap:anywhere}
+html[data-book-folio] .book-block details p {white-space:pre-line;font-size:16px;line-height:1.7;margin-block:8px;overflow-wrap:anywhere;max-width:68ch}
+html[data-book-folio] .book-figure {margin-block:14px;min-width:0}
+html[data-book-folio] .book-figure img {max-width:100%;max-height:520px;object-fit:contain;border-radius:8px}
+html[data-book-folio] .book-audio {width:100%;min-width:0;border:1px solid var(--folio-rule);background:var(--surface);border-radius:10px;padding:10px 12px;gap:10px}
+html[data-book-folio] .book-audio-el {height:44px;flex:1 1 260px;min-width:0;max-width:100%}
+html[data-book-folio] .book-audio-rates {display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+html[data-book-folio] .book-audio-rate {min-width:44px;min-height:44px;font-size:13px;color:var(--ink)}
+html[data-book-folio] .book-audio-rate[aria-pressed=true] {color:var(--accent);background:var(--accent-soft)}
+html[data-book-folio] .book-popover {border:2px solid var(--accent);border-radius:10px;max-width:min(340px,calc(100vw - 24px));font-size:15px;line-height:1.55}
+html[data-book-folio] .book-popover-close {width:44px;height:44px;margin:0;border-radius:8px;flex:none;color:var(--ink)}
+html[data-book-folio] .book-exercise {background:var(--folio-paper);border:1px solid var(--folio-rule);border-left:4px solid var(--accent);border-radius:4px 12px 12px 4px;padding:clamp(12px,2vw,24px);min-width:0;overflow-wrap:anywhere}
+html[data-book-folio] .book-question {border:0;border-bottom:1px solid var(--folio-rule);padding:12px 0 20px;margin:12px 0;min-width:0}
+html[data-book-folio] .book-question legend{font-size:17px;line-height:1.45;overflow-wrap:anywhere;max-width:100%}
+html[data-book-folio] .book-choices .btn{min-height:48px;align-items:center;gap:10px;overflow-wrap:anywhere}
+html[data-book-folio] .book-choice-status {flex-shrink:1;overflow-wrap:anywhere}
+html[data-book-folio] .book-reflection {background:var(--surface);color:var(--ink);border:1.5px solid var(--folio-rule);min-height:136px}
+html[data-book-folio] .book-feedback[data-result=correct]{color:color-mix(in srgb,var(--good) 65%,var(--ink))}
+html[data-book-folio] .book-feedback[data-result=incorrect]{color:color-mix(in srgb,var(--bad) 65%,var(--ink))}
+html[data-book-folio] .book-finish {background:var(--surface);border:1px solid var(--folio-rule);border-radius:10px;padding:16px}
+html[data-book-folio] [data-book-progress] {font-weight:800;color:var(--folio-kicker);background:var(--folio-soft);padding:12px 14px;border-radius:8px}
+html[data-book-folio=words] main>.wrap {max-width:840px}
+html[data-book-folio=words] .panel {background:var(--folio-paper);border:1px solid var(--folio-rule);border-top:5px solid var(--accent);border-radius:4px 4px 16px 16px;padding:clamp(14px,3vw,28px);box-shadow:none;min-width:0}
+html[data-book-folio=words] .search {min-height:48px;background:var(--surface);border:1.5px solid var(--folio-rule);width:100%;color:var(--ink)}
+.book-folio-word-label{display:block;color:var(--ink);font-weight:750;font-size:14px;margin:12px 0 6px;line-height:1.4}
+html[data-book-folio=words] .wordlist li {grid-template-columns:44px minmax(0,1fr) auto;gap:12px;padding:14px 0;min-width:0;overflow-wrap:anywhere}
+html[data-book-folio=words] .wordlist .w .es {font-size:18px;font-weight:800;color:var(--folio-ink);margin-bottom:5px;overflow-wrap:anywhere}
+html[data-book-folio=words] .wordlist .w small {font-size:15px;line-height:1.5;color:var(--ink)}
+html[data-book-folio=words] .wordlist button {min-width:44px;min-height:44px;border-radius:8px}
+html[data-book-folio=words] .strength {display:grid;grid-template-columns:repeat(5,6px);gap:3px;align-items:end;justify-content:end}
+.book-folio-strength-number {grid-column:1/-1;font-size:12px;font-weight:700;color:var(--muted);text-align:center;white-space:nowrap}
+@container library (min-width:530px){html[data-book-folio] .book-intro:has(.book-cover-large){grid-template-columns:minmax(0,220px) minmax(0,1fr);align-items:center;justify-items:start;gap:28px}}
+@container book-folio (min-width:700px){html[data-book-folio=books][data-book-layout=folio] .book-folio-spread{grid-template-columns:minmax(0,1.62fr) minmax(240px,1fr);gap:28px}html[data-book-folio=books][data-book-layout=folio] .book-folio-lexicon{border-top:0;border-left:1px solid var(--folio-rule);padding:0 0 0 20px}}
+@media(max-width:460px){html[data-book-folio] .mcard.book-card{grid-template-columns:76px minmax(0,1fr) 14px;gap:10px;min-height:130px}html[data-book-folio] .book-cover{width:76px;height:114px}html[data-book-folio=words] .wordlist li{grid-template-columns:44px minmax(0,1fr);gap:8px}html[data-book-folio=words] .strength{grid-column:2;justify-content:start}}
+@media(prefers-reduced-motion:no-preference){html[data-book-folio] .book-card,html[data-book-folio] .book-read-toggle{transition:background-color .12s ease-out,border-color .12s ease-out}}
+@media(prefers-reduced-motion:reduce){html[data-book-folio] *,html[data-book-folio] *::before,html[data-book-folio] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Layout selection changes only CSS, so playback, focus and open details survive. */
+html[data-book-folio=books] .book-folio-layout {display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 18px}
+html[data-book-folio=books] .book-folio-layout .btn {font-size:13px;padding:8px 12px}
+html[data-book-folio=books] .book-folio-layout .btn[aria-pressed=true] {background:var(--accent);color:var(--on-accent)}
+html[data-book-folio=books] .book-folio-layout-label {font-weight:750;color:var(--muted);font-size:13px}
+html[data-book-folio=words] .empty .btn {margin-top:12px}
 .book-popover { position: absolute; z-index: 60; box-sizing: border-box; width: max-content; max-width: min(320px, calc(100vw - 24px)); padding: 10px 12px; border: 1.5px solid var(--accent); border-radius: 14px; background: var(--surface); color: var(--ink); box-shadow: 0 12px 28px #15244329, 0 2px 6px #15244314; font-size: 14px; line-height: 1.45; animation: book-popover-in .14s ease-out; }
 .book-popover::after { content: ""; position: absolute; left: var(--arrow-x, 50%); width: 10px; height: 10px; background: var(--surface); border-right: 1.5px solid var(--accent); border-bottom: 1.5px solid var(--accent); transform: translateX(-50%) rotate(45deg); }
 .book-popover[data-placement="top"]::after { bottom: -6.5px; }
@@ -4440,8 +4545,34 @@ function mountStudyVideo(root, {cues, src, duration, youtube}) {
 }
 
 function booksView() {
-  return `<button class="btn ghost sm back" data-tab="home">← Главная</button><h2>📚 Разбор книг</h2><p class="muted">Выберите уровень книги</p>
-    <div class="levels">${BOOK_LEVELS.map(level => { const n = (COURSE.books || []).filter(b => b.level === level && !b.collection).length; return `<button class="lvl" data-book-level="${level}"><b>${level}</b><small>${n} ${plural(n, "книга", "книги", "книг")}</small></button>`; }).join("")}</div>`;
+  const title = '<h2 class="book-folio-title">📚 Разбор книг</h2><p class="muted">Выберите уровень книги</p>';
+  const featured = bookFolioActive() ? BOOK_LEVELS.map(level => (COURSE.books || []).find(b => b.level === level && !b.collection && b.cover && (b.story || b.chapters?.length || b.kind === "collection"))).filter(Boolean) : [];
+  return `<button class="btn ghost sm back" data-tab="home">← Главная</button>${bookFolioActive() ? `<div class="book-folio-library-head"><p class="book-folio-kicker">Библиотека · Español cada día</p>${title}</div>` : title}
+    <div class="levels">${BOOK_LEVELS.map(level => { const n = (COURSE.books || []).filter(b => b.level === level && !b.collection).length; return `<button class="lvl" data-book-level="${level}"><b>${level}</b><small>${n} ${plural(n, "книга", "книги", "книг")}</small></button>`; }).join("")}</div>${featured.length ? `<section class="book-folio-featured"><h3>Книги библиотеки</h3>${bookCardsView(featured)}</section>` : ""}`;
+}
+// Presentation scope: Spanish book routes and the main-course dictionary, never the lesson player.
+function bookFolioActive() {
+  if (typeof view === "undefined") return false;
+  return ["books", "book-level", "book-chapters", "book", "words"].includes(view.tab);
+}
+let bookLayoutPreference = "folio";
+function bookLayout() {
+  try {
+    const saved = localStorage.getItem("ecd-book-layout");
+    if (saved === "folio" || saved === "sequential") bookLayoutPreference = saved;
+  } catch (_) {}
+  return bookLayoutPreference;
+}
+function bookLayoutControls() {
+  const mode = bookLayout();
+  return `<div class="book-folio-layout" role="group" aria-label="Режим чтения"><span class="book-folio-layout-label">Чтение:</span><button type="button" class="btn ghost" data-book-layout="folio" aria-pressed="${mode === "folio"}">Книжное фолио</button><button type="button" class="btn ghost" data-book-layout="sequential" aria-pressed="${mode === "sequential"}">Последовательно</button></div>`;
+}
+function bookSetLayout(mode) {
+  if (!bookFolioActive() || view.tab !== "book" || !["folio", "sequential"].includes(mode)) return;
+  bookLayoutPreference = mode;
+  try { localStorage.setItem("ecd-book-layout", mode); } catch (_) {}
+  document.documentElement.dataset.bookLayout = mode;
+  document.querySelectorAll("button[data-book-layout]").forEach(btn => btn.setAttribute("aria-pressed", String(btn.dataset.bookLayout === mode)));
 }
 const BOOK_LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
 const bookById = id => (COURSE.books || []).find(b => b.id === id);
@@ -4500,7 +4631,7 @@ function bookReadingOverview(book, state) {
 }
 const bookPublisherLevel = book => book.publisher_level ? ` · ${esc(book.publisher_level)} по каталогу издателя` : "";
 function bookCardsView(books) {
-  return `<div class="menu">${books.map(b => {
+  return `<div class="menu${bookFolioActive() ? " book-folio-shelf" : ""}">${books.map(b => {
     const count = (b.chapter_catalog || b.chapters).length;
     const label = b.kind === "collection" ? `${b.books.length} рассказов` : b.story ? "рассказ" : b.kind === "story" ? "Скоро" : `${count} ${plural(count, "глава", "главы", "глав")}`;
     const stats = bookReadingStats(b), reading = bookReadingLabel(b, stats);
@@ -4511,7 +4642,17 @@ function bookCardsView(books) {
 }
 function bookLevelView() {
   const books = (COURSE.books || []).filter(b => b.level === view.bookLevel && !b.collection);
-  return `<button class="btn ghost sm back" data-book-nav="levels">← Все уровни</button><h2>Книги · ${esc(view.bookLevel)}</h2>${books.length ? bookCardsView(books) : '<p class="muted">На этом уровне пока нет книг.</p>'}`;
+  const title = `<h2 class="book-folio-title">Книги · ${esc(view.bookLevel)}</h2>`;
+  const filter = bookFolioActive() && books.length ? `<label class="book-folio-filter" for="book-shelf-search">Найти книгу на этом уровне<input id="book-shelf-search" type="search" placeholder="Название или автор" autocomplete="off"></label><p class="book-folio-filter-status" role="status">Найдено: ${books.length}</p>` : "";
+  return `<button class="btn ghost sm back" data-book-nav="levels">← Все уровни</button>${bookFolioActive() ? `<div class="book-folio-library-head"><p class="book-folio-kicker">Библиотека · ${esc(view.bookLevel)}</p>${title}</div>` : title}${filter}${books.length ? bookCardsView(books) : '<p class="muted">На этом уровне пока нет книг.</p>'}`;
+}
+function bookFilterShelf(input) {
+  const q = input.value.trim().toLocaleLowerCase();
+  const cards = document.querySelectorAll("main .book-folio-shelf .book-card");
+  let n = 0;
+  cards.forEach(card => { card.hidden = Boolean(q && !card.textContent.toLocaleLowerCase().includes(q)); if (!card.hidden) n++; });
+  const status = document.querySelector(".book-folio-filter-status");
+  if (status) status.textContent = `Найдено: ${n}`;
 }
 function bookCollectionView(book) {
   const members = book.books.map(bookById).filter(Boolean);
@@ -4747,7 +4888,7 @@ function bookNumberedText(text, legacyMarks = [], links = []) {
     if (link) {
       const first = !seen.has(link.key);
       seen.add(link.key);
-      html += `<button type="button" class="book-term-link" data-book-jump="book-note-${esc(link.key)}"${first ? ` id="book-word-${esc(link.key)}"` : ""} aria-label="${phrase}: показать разбор №${link.number}"><strong>${phrase}</strong><sup class="book-number" aria-hidden="true">${link.number}</sup></button>`;
+      html += `<button type="button" class="book-term-link" data-book-jump="book-note-${esc(link.key)}"${first ? ` id="book-word-${esc(link.key)}"` : ""} aria-label="${phrase}${link.number} — показать разбор"><strong>${phrase}</strong><sup class="book-number" aria-hidden="true">${link.number}</sup></button>`;
     } else {
       html += `<strong>${phrase}</strong>`;
     }
@@ -4809,7 +4950,7 @@ function bookMarks(block, lang) {
 }
 function bookNote(note, link = null) {
   if (typeof note === "string") return esc(note);
-  const back = link ? `<button type="button" class="book-note-index" data-book-jump="book-word-${esc(link.key)}" aria-label="Вернуться к слову №${link.number}">${link.number}</button>` : "";
+  const back = link ? `<button type="button" class="book-note-index" data-book-jump="book-word-${esc(link.key)}" aria-label="${link.number} — вернуться к слову">${link.number}</button>` : "";
   return `${back}<strong>${esc(note.term)}</strong> — ${esc(note.explanation)}`;
 }
 function bookPronouns(pronouns) {
@@ -4993,15 +5134,19 @@ function bookView() {
   const isOwner = typeof ownerAccess !== "undefined" && ownerAccess;
   const hasExercises = Boolean(chapter.exercises?.length);
   const total = (chapter.exercises || []).flatMap(ex => ex.questions).filter(q => q.kind !== "reflection").length;
+  const folio = bookFolioActive();
   const head = b.story ? bookStoryOverview(b, reading)
-    : `<button class="btn ghost sm back" data-book-nav="chapters">← Главы книги</button><p>${esc(bookTitle(b))} · ${esc(bookChapterLabel(chapter))}</p><span class="book-complete-badge book-current-read" data-book-current-read ${reading.read.includes(chapter.id) ? "" : "hidden"}>${BOOK_READ_LABEL}</span>`;
-  return `<div data-book-chapter-view>${head}
+    : `<button class="btn ghost sm back" data-book-nav="chapters">← Главы книги</button><p${folio ? ' class="book-folio-chapter-heading"' : ""}>${esc(bookTitle(b))} · ${esc(bookChapterLabel(chapter))}</p><span class="book-complete-badge book-current-read" data-book-current-read ${reading.read.includes(chapter.id) ? "" : "hidden"}>${BOOK_READ_LABEL}</span>`;
+  return `<div data-book-chapter-view>${head}${folio ? bookLayoutControls() : ""}
     ${hasExercises ? `<div class="book-tabs" role="tablist" aria-label="Содержание главы"><button type="button" class="btn ghost" id="book-tab-analysis" role="tab" aria-controls="book-panel-analysis" aria-selected="true" data-book-panel-tab="analysis">Разбор</button><button type="button" class="btn ghost" id="book-tab-exercises" role="tab" aria-controls="book-panel-exercises" aria-selected="false" tabindex="-1" data-book-panel-tab="exercises">Упражнения</button></div>` : ""}
     <div class="book-panel" data-book-panel="analysis" ${hasExercises ? 'id="book-panel-analysis" role="tabpanel" aria-labelledby="book-tab-analysis" tabindex="0"' : ""}>${chapter.blocks.map((block, index) => {
       const links = bookLexicon(block, index);
       const notes = bookNoteOrder(block, links);
       const copyBtn = isOwner ? `<button type="button" class="btn ghost sm book-copy-btn" data-book-copy="${index}" aria-label="Скопировать текст части ${index + 1} без номеров" title="Скопировать текст без номеров">📋 Скопировать</button>` : "";
-      return `<section class="vseg book-block"><div class="book-part-head"><h3 class="book-part">Часть ${index + 1} из ${chapter.blocks.length}</h3>${copyBtn}</div>${bookAudio(block, index)}${bookOriginal(block, links)}<details><summary>Перевод</summary><p>${bookText(block.ru, bookMarks(block, "ru"))}</p></details><h4>Разбор</h4><ul>${notes.map(({note, link}) => `<li${link ? ` class="book-note-item" id="book-note-${esc(link.key)}" tabindex="-1"` : ""}>${bookNote(note, link)}</li>`).join("")}</ul>${block.pronouns && (!Array.isArray(block.pronouns) || block.pronouns.length) ? `<details class="book-pronouns"><summary>Мини-разбор местоимений</summary>${bookPronouns(block.pronouns)}</details>` : ""}</section>`;
+      const original = `${bookOriginal(block, links)}<details><summary>Перевод</summary><p>${bookText(block.ru, bookMarks(block, "ru"))}</p></details>`;
+      const lexicon = `<h4>Разбор</h4><ul>${notes.map(({note, link}) => `<li${link ? ` class="book-note-item" id="book-note-${esc(link.key)}" tabindex="-1"` : ""}>${bookNote(note, link)}</li>`).join("")}</ul>${block.pronouns && (!Array.isArray(block.pronouns) || block.pronouns.length) ? `<details class="book-pronouns"><summary>Мини-разбор местоимений</summary>${bookPronouns(block.pronouns)}</details>` : ""}`;
+      const content = folio ? `<div class="book-folio-spread"><div class="book-folio-reading">${original}</div><aside class="book-folio-lexicon" aria-label="Разбор лексики и местоимений">${lexicon}</aside></div>` : original + lexicon;
+      return `<section class="vseg book-block"><div class="book-part-head"><h3 class="book-part">Часть ${index + 1} из ${chapter.blocks.length}</h3>${copyBtn}</div>${bookAudio(block, index)}${content}</section>`;
     }).join("")}${bookFinishView(b, chapter, reading)}</div>
     ${hasExercises ? `<div class="book-panel" data-book-panel="exercises" id="book-panel-exercises" role="tabpanel" aria-labelledby="book-tab-exercises" tabindex="0" hidden>${total ? `<p data-book-progress role="status" aria-live="polite">Выполнено: 0 из ${total}</p>` : ""}${bookExercises(chapter)}</div>` : ""}</div>`;
 }
@@ -5085,15 +5230,15 @@ function phrasePanel() {
 }
 function wordsView() {
   const list = [...WORDS.values()].filter(w => P.words[w.es]);
-  if (!list.length) return `<section class="panel"><div class="empty"><span class="e">📚</span><b>Словарь пока пуст</b><span>Слова попадают сюда после урока.</span></div></section>`;
+  if (!list.length) return `<section class="panel"><div class="empty"><span class="e">📚</span><b>Словарь пока пуст</b><span>Слова попадают сюда после урока.</span><button type="button" class="btn" data-tab="course">К урокам курса</button></div></section>`;
   const q = (view.q || "").toLowerCase();
   const shown = list.filter(w => !q || w.es.toLowerCase().includes(q) || w.ru.toLowerCase().includes(q));
   return `<section class="panel"><h2>Мои слова · ${list.length}</h2>
-    <input class="search" id="wsearch" type="search" placeholder="Найти слово по-испански или по-русски" value="${esc(view.q || "")}" autocomplete="off">
+    <label class="book-folio-word-label" for="wsearch">Поиск по испанскому или русскому слову</label><input class="search" id="wsearch" type="search" placeholder="Слово или перевод" value="${esc(view.q || "")}" autocomplete="off">
     <ul class="wordlist">${shown.map(w => {
       const s = Math.min(P.words[w.es].s || 0, 5);
       return `<li>${playBtn(w.say)}<span class="w"><span class="es">${esc(w.emoji)} ${esc(w.es)}</span><small>${esc(w.ru)}</small></span>
-        <span class="strength" aria-label="Закреплено на ${s} из 5">${[0, 1, 2, 3, 4].map(k => `<i class="${k < s ? "on" : ""}"></i>`).join("")}</span></li>`;
+        <span class="strength" role="img" aria-label="Закреплено на ${s} из 5">${[0, 1, 2, 3, 4].map(k => `<i class="${k < s ? "on" : ""}"></i>`).join("")}<span class="book-folio-strength-number" aria-hidden="true">${s} / 5</span></span></li>`;
     }).join("") || `<li><span></span><span class="muted">Ничего не нашлось</span></li>`}</ul></section>`;
 }
 
@@ -5631,6 +5776,17 @@ function render() {
   if (view.tab !== "book") pendingBookResume = null;
   if (view.tab !== "grammar") pendingGrammarResume = null;
   if (pendingBookRoute && dataLoaded.has(COURSE.resources.books.url)) bookRoute(pendingBookRoute);
+  const folio = !S && !G && bookFolioActive();
+  const rootData = document.documentElement.dataset;
+  if (rootData) {
+    if (folio) {
+      rootData.bookFolio = view.tab === "words" ? "words" : "books";
+      rootData.bookLayout = bookLayout();
+    } else {
+      delete rootData.bookFolio;
+      delete rootData.bookLayout;
+    }
+  }
   if (dataWait(dataRefs(), render)) { if (!pendingBookRoute) navSync(); return; }
   if (pendingGrammarResume) {
     const unitId = pendingGrammarResume;
@@ -5936,6 +6092,7 @@ document.addEventListener("click", e => {
   if (d.bookJump) return el.classList.contains("book-term-link") ? bookPopover(el, d.bookJump) : bookJump(d.bookJump);
   if ("bookCopy" in d) return bookCopyBlock(el);
   if (d.bookRate != null) return bookSetAudioRate(el);
+  if (d.bookLayout) return bookSetLayout(d.bookLayout);
   if ("bookMarkRead" in d) return bookFinishReading(el);
   if ("bookToggleRead" in d) return bookToggleRead(el);
   if ("bookResume" in d) return bookResume();
@@ -6131,6 +6288,7 @@ document.addEventListener("input", e => {
   }
   if (e.target.id === "letter") { const v = e.target.value; e.target.value = ""; return mfLetter(v.slice(-1)); }
   if ((e.target.id === "wans" || e.target.id === "coans") && S?.state && !S.state.result) { S.state.value = e.target.value; S.state.flash = false; return wSync(); }
+  if (e.target.id === "book-shelf-search") return bookFilterShelf(e.target);
   if (e.target.id === "wsearch") {
     view.q = e.target.value; const pos = e.target.selectionStart; render();
     const f = $("#wsearch"); f.focus(); f.setSelectionRange(pos, pos);
