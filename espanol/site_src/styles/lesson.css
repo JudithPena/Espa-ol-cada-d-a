@@ -375,7 +375,6 @@
 .toast { position: fixed; left: 50%; bottom: calc(90px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 12px; font-weight: 700; font-size: 14px; z-index: 20; max-width: calc(100% - 32px); text-align: center; }
 .confirm { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 @media (min-width: 560px) { .opts.grid2 { grid-template-columns: 1fr 1fr; } }
 
 /* ECD Design 2.0 · Stage 7.3. The approved Stage 7.2 folio, scoped to A0/A1.
@@ -536,6 +535,5 @@ html[data-theme=dark] .course-folio { --ecd-paper:#171d35; --ecd-border:#374366;
 }
 @keyframes folio-appear { from { transform:translateY(3px); opacity:.72; } to { transform:translateY(0); opacity:1; } }
 @media (prefers-reduced-motion:reduce) {
-  .course-folio,.course-folio *,.course-folio *::before,.course-folio *::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; }
   .course-folio .btn:active:not(:disabled) { transform:none; }
 }

@@ -331,7 +331,7 @@ test('block illustrations are placed before their line and keep highlights intac
     images: [{src:'data:image/webp;base64,AA', alt:'<top>'}, {src:'data:image/webp;base64,BB', alt:'sopla', before:'Y sopló.'}]};
   const html = ctx.bookOriginal(block);
   assert.ok(html.startsWith('<figure class="book-figure"><img src="data:image/webp;base64,AA" alt="&lt;top&gt;"'));
-  assert.match(html, /Ya <strong>vez<\/strong>\.<\/p><figure class="book-figure"><img src="data:image\/webp;base64,BB" alt="sopla" loading="lazy"><\/figure><p lang="es">Y sopló\.<\/p>$/);
+  assert.match(html, /Ya <strong>vez<\/strong>\.<\/p><figure class="book-figure"><img src="data:image\/webp;base64,BB" alt="sopla" loading="lazy" decoding="async"><\/figure><p lang="es">Y sopló\.<\/p>$/);
   assert.equal((html.match(/<strong>vez<\/strong>/g) || []).length, 2);
   assert.equal(ctx.bookOriginal({es:'Texto', notes:[]}), '<p lang="es">Texto</p>');
 });
@@ -834,5 +834,24 @@ test('book folio switches layout without re-rendering or touching reading progre
   assert.deepEqual(buttons.map(b=>b['aria-pressed']),['false','true']);
   assert.deepEqual([...store.keys()],['ecd-book-layout']);
   s.view.tab='course'; s.bookSetLayout('folio'); assert.equal(s.bookLayout(),'sequential');
+});
+
+test('reading position binary search returns the same part with logarithmic layout reads', () => {
+  let reads=0;
+  const blocks=Array.from({length:128}, (_,i)=>({getBoundingClientRect(){reads++;return {top:i*100-6000};}}));
+  for (const [line,expected] of [[-6001,-1],[-6000,0],[66,60],[100,61],[9000,127]]) {
+    reads=0;assert.equal(ctx.bookVisiblePartIndex(blocks,line),expected);assert.ok(reads<=8);
+  }
+  assert.equal(ctx.bookVisiblePartIndex([],100),-1);
+});
+
+test('only initial shelf covers are eager and all keep their original URLs', () => {
+  const s={esc:ctx.esc,view:{tab:'book-level'},plural:()=> 'глав',COURSE:{books:[]}};
+  vm.createContext(s);vm.runInContext(readerSource,s);
+  const books=Array.from({length:5},(_,i)=>({id:`b${i}`,title:`Book ${i}`,author:'Author',chapters:[],cover:`i/${i}.webp`}));
+  const html=s.bookCardsView(books);
+  for(let i=0;i<5;i++)assert.match(html,new RegExp(`src="i/${i}\\.webp"`));
+  assert.equal((html.match(/loading="lazy"/g)||[]).length,3);
+  assert.equal((html.match(/decoding="async"/g)||[]).length,5);
 });
 

@@ -331,7 +331,6 @@ html[data-book-folio=words] .strength {display:grid;grid-template-columns:repeat
 @container book-folio (min-width:700px){html[data-book-folio=books][data-book-layout=folio] .book-folio-spread{grid-template-columns:minmax(0,1.62fr) minmax(240px,1fr);gap:28px}html[data-book-folio=books][data-book-layout=folio] .book-folio-lexicon{border-top:0;border-left:1px solid var(--folio-rule);padding:0 0 0 20px}}
 @media(max-width:460px){html[data-book-folio] .mcard.book-card{grid-template-columns:76px minmax(0,1fr) 14px;gap:10px;min-height:130px}html[data-book-folio] .book-cover{width:76px;height:114px}html[data-book-folio=words] .wordlist li{grid-template-columns:44px minmax(0,1fr);gap:8px}html[data-book-folio=words] .strength{grid-column:2;justify-content:start}}
 @media(prefers-reduced-motion:no-preference){html[data-book-folio] .book-card,html[data-book-folio] .book-read-toggle{transition:background-color .12s ease-out,border-color .12s ease-out}}
-@media(prefers-reduced-motion:reduce){html[data-book-folio] *,html[data-book-folio] *::before,html[data-book-folio] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 /* Layout selection changes only CSS, so playback, focus and open details survive. */
 html[data-book-folio=books] .book-folio-layout {display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 18px}
 html[data-book-folio=books] .book-folio-layout .btn {font-size:13px;padding:8px 12px}

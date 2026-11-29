@@ -136,6 +136,23 @@ test('persistent content cache serves a fresh page without JSON network access',
   assert.match(second.run('app.innerHTML'),/book-block/);assert.equal(requests,0);
 });
 
+test('network loading without persistent cache parses directly without cloning the response', async()=> {
+  let clones=0;
+  const {run}=harness(new Map(),{fetch:async url=>({ok:true,status:200,json:async()=>JSON.parse(fs.readFileSync(path.join(out,url),'utf8')),clone(){clones++;throw new Error('clone unnecessary')}})});
+  await ready(run);
+  assert.match(run('app.innerHTML'),/Курс по уровням/);
+  assert.equal(clones,0);
+});
+
+test('dictionary filtering shares the same row renderer and does not change stored progress', async()=> {
+  const {run}=harness();await ready(run);
+  run('P.words={}; for(const w of [...WORDS.values()].slice(0,80)) P.words[w.es]={s:2,due:1}; view.tab="words"; view.q="";render()');
+  const before=run('JSON.stringify(P.words)');
+  assert.match(run('wordRows(learnedWords(),"hola")'),/hola/i);
+  assert.match(run('wordRows(learnedWords(),"zzzzzz")'),/Ничего не нашлось/);
+  assert.equal(run('JSON.stringify(P.words)'),before);
+});
+
 test('leaving a loading next lesson clears the previous result and cancels its callback',async()=> {
   let release;
   const {run}=harness(new Map(),{fetch:async url=>{

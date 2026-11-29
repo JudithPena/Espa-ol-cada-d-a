@@ -1232,13 +1232,18 @@ def build_site(course: Course, cards: dict[str, WordCard], out: str | Path, unit
                 for block in text.get("blocks", []):
                     block.pop("_audio_source", None)
     ensure_site_template()
-    data = json.dumps(site, ensure_ascii=False).replace("</", "<\\/")
+    data = json.dumps(site, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     page = TEMPLATE.read_text(encoding="utf-8").replace("/*__DATA__*/{}", data)
     page = page.replace("/*__GRAMMAR_PLAYER__*/", TEMPLATE.with_name("grammar_player.js").read_text(encoding="utf-8"))
     if not fragment:
         # <title>, <meta> и <style> из шаблона браузер сам отнесёт в <head>.
         page = ('<!doctype html>\n<html lang="ru">\n<head>\n<meta charset="utf-8">\n'
                 '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
+                # Protected pages deliberately cannot persist learning JSON. Start only that request
+                # before parsing the large inline bundle; portable/local pages retain CacheStorage.
+                '<script>if(document.documentElement.dataset.siteAccount){const l=document.createElement("link");'
+                'l.rel="preload";l.as="fetch";l.crossOrigin="anonymous";'
+                f'l.href={json.dumps(site["resources"]["common"]["url"])};document.head.append(l);}}</script>\n'
                 '<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">\n'
                 '<link rel="apple-touch-icon" href="apple-touch-icon.png">\n'
                 '<link rel="manifest" href="manifest.webmanifest">\n'
