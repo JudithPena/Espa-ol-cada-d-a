@@ -184,16 +184,25 @@ function blockHTML(b) {
 
 // Карточка слова: картинка (рядом или над словом — по типу слова) или значок, слово, транскрипция, «Слушать» и
 // «Медленно», перевод. «На заметку» — только важное (noteMain), остальное свёрнуто в «Подробнее» (noteMore).
+// ECD 2.0 pilot: use the stable lesson identifier, never the display index alone.
+function lesson5Pilot(session = S) {
+  return !!session && (session.kind === "lesson" || (session.kind === "result" && session.from === "lesson")) &&
+    LESSONS[session.li]?.id === "saludos/vocab1" && levelOf(session.li) === "A0";
+}
+
 function wordCard(w) {
   const compact = w.img && !w.imgBig && ["noun", "adj", "word", "num"].includes(w.pos) && w.es.length <= 20;
   const kind = !w.img ? "emo" : compact ? "compact" : "big";
   const more = w.noteMore || [];
+  const pilot = lesson5Pilot();
+  const picture = cls => `<img class="${cls}" src="${w.img}" alt="">`;
+  const artwork = cls => pilot ? `<button type="button" class="lesson5-art ${cls === "pic" ? "lesson5-art-big" : "lesson5-art-small"}" data-lesson5-art aria-haspopup="dialog" aria-label="Увеличить иллюстрацию: ${esc(w.es)}">${picture(cls)}<span aria-hidden="true">⊕</span></button>` : picture(cls);
   return `<div class="wcard ${kind}">
-    ${kind === "big" ? `<img class="pic" src="${w.img}" alt="">` : ""}
-    <div class="whead">${kind === "compact" ? `<img class="wpic" src="${w.img}" alt="">` : kind === "emo" ? `<span class="emo" aria-hidden="true">${esc(w.emoji)}</span>` : ""}
+    ${kind === "big" ? artwork("pic") : ""}
+    <div class="whead">${kind === "compact" ? artwork("wpic") : kind === "emo" ? `<span class="emo" aria-hidden="true">${esc(w.emoji)}</span>` : ""}
       <div class="wbody"><span class="word${w.es.length > 18 ? " long" : ""}">${esc(w.es).replace(/\//g, "/<wbr>")}</span>${w.pron ? `<span class="pron">[${esc(w.pron)}]</span>` : ""}
       </div></div>
-    ${canSay(w.say) ? `<div class="aud"><button data-say="${esc(w.say)}" aria-label="Послушать">▶ Слушать</button><button data-slow data-say="${esc(w.say)}" aria-label="Послушать медленно">🐢 Медленно</button></div>` : ""}
+    ${canSay(w.say) ? `<div class="aud"><button data-say="${esc(w.say)}" aria-label="${pilot ? "Слушать — послушать" : "Послушать"}">▶ Слушать</button><button data-slow data-say="${esc(w.say)}" aria-label="${pilot ? "Медленно — послушать медленно" : "Послушать медленно"}">🐢 Медленно</button></div>` : ""}
     <div class="tr">${esc(w.ru)}</div>
     ${w.noteMain ? `<div class="sec trap"><b>На заметку</b><div>${w.noteMain}</div></div>` : ""}
     ${more.length ? `<details class="more"><summary>Подробнее</summary>${more.map(([t, x]) => `<p><b>${t}.</b> ${x}</p>`).join("")}</details>` : ""}
@@ -417,11 +426,12 @@ function playerView() {
   // Шапка вместо титульного слайда: уровень, тема, номер и название урока, цель — одной-двумя строками.
   const ctx = L ? `${esc(levelOf(S.li) || "")} · Тема ${L.unit} · Урок ${L.n} · ${esc(L.title)}${L.goal ? `<span class="pgoal">🎯 ${esc(L.goal)}</span>` : ""}` : "Повторение";
   const total = S.steps.length, pct = Math.round(S.at / total * 100);
-  return `<div class="player">
+  const pilot = lesson5Pilot();
+  return `<div class="player${pilot ? " lesson5-pilot" : ""}">
     <div class="ptop"><div class="wrap"><button class="x" data-quit aria-label="Выйти из урока">×</button>${prevIndex() >= 0 ? '<button class="x prev" data-prev aria-label="Назад">←</button>' : ""}<div class="bar"><i style="width:${pct}%"></i></div><span class="pcount">${S.at + 1}/${total}</span></div>
-      <div class="wrap pctx"><button class="pctx-b" data-ctx aria-expanded="false" aria-label="Тема, урок и цель — показать полностью">${ctx}</button></div></div>
+      <div class="wrap pctx"><button class="pctx-b" data-ctx aria-expanded="false"${pilot ? "" : ' aria-label="Тема, урок и цель — показать полностью"'}>${ctx}</button></div></div>
     <div class="pbody"><div class="wrap">${stepBody(st)}</div></div>
-    ${stepFoot(st)}
+    ${stepFoot(st)}${pilot && st.type === "word" && st.word.img ? `\n    <dialog class="lesson5-art-dialog" aria-label="Иллюстрация: ${esc(st.word.es)}"><button type="button" class="btn ghost" data-lesson5-art-close autofocus>Закрыть</button><img src="${st.word.img}" alt="Иллюстрация: ${esc(st.word.es)}"></dialog>` : ""}
   </div>`;
 }
 
@@ -431,8 +441,9 @@ function resultView() {
   const pct = Math.round(r.score * 100);
   const again = lesson ? `<button class="btn ${r.passed ? "ghost " : ""}wide" data-lesson="${r.li}" data-free>Пройти ещё раз</button>` : "";
   const home = `<button class="btn ghost wide" data-home>На карту курса</button>`;
+  const pilotClass = lesson5Pilot() ? " lesson5-pilot" : "";
   // Ничего не оценено (все задания на слух отложены): урок не засчитан, это не ошибка ученика.
-  if (!r.graded) return `<div class="wrap result"><span class="medal">🔇</span><h2>${lesson ? "Урок не засчитан" : "Повторение не засчитано"}</h2>
+  if (!r.graded) return `<div class="wrap result${pilotClass}"><span class="medal">🔇</span><h2>${lesson ? "Урок не засчитан" : "Повторение не засчитано"}</h2>
     <p class="muted">Здесь нечего было проверить без звука: задания на слух отложены. Пройдите урок, когда звук заработает.</p>${again}${home}</div>`;
   const control = r.check && lesson;
   // «По темам» (UX-05): темы с ошибками — сразу, темы без ошибок — свёрнутым списком, если их больше трёх.
@@ -445,7 +456,7 @@ function resultView() {
   const title = !lesson ? "Повторение закончено!" : failed ? "Нужно повторить" : r.check === "control" ? `${esc(L.title)}: сдано!` : `Урок ${L.n} пройден!`;
   const lead = failed ? `<p class="verdict">Результат ${pct}&nbsp;% — нужно ${PASS * 100}&nbsp;%. ${r.check === "control" ? "Следующий урок откроется, когда итог будет сдан." : "Урок засчитан, но эти темы стоит повторить."}</p>`
     : control ? `<p class="verdict">Результат ${pct}&nbsp;% (нужно ${PASS * 100}&nbsp;%).</p>` : "";
-  return `<div class="wrap result${failed ? " retry" : ""}">
+  return `<div class="wrap result${failed ? " retry" : ""}${pilotClass}">
     <span class="medal">${failed ? "💪" : r.stars === 3 ? "🏆" : r.stars === 2 ? "🎉" : "💪"}</span>
     <h2>${title}</h2>${lesson && L.goal && !(r.passed && !failed) ? `<p class="muted rgoal">🎯 ${esc(L.goal)}</p>` : ""}${lead}
     ${failed ? "" : `<span class="stars-big" aria-label="${r.stars} из 3">${"★".repeat(r.stars)}${"☆".repeat(3 - r.stars)}</span>`}
