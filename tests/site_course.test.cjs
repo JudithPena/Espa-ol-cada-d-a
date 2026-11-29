@@ -55,24 +55,37 @@ test('scripted lesson interleaves word portions with tasks', () => {
   }
 });
 
-test('ECD stage 7.2 folio is strictly scoped to A0 saludos/vocab1 and its result', () => {
+test('ECD stage 7.3 folio includes all displayed A0/A1 lessons and results, not A2 or review', () => {
   const run = context(site, {speech: true});
   const i = idx(run, 'saludos/vocab1');
   run(`startLesson(${i})`);
   assert.equal(run('S.steps.length'), 22);
-  assert.match(run('playerView()'), /class="player lesson5-pilot"/);
+  assert.match(run('playerView()'), /class="player course-folio"/);
   run('S.at = S.steps.findIndex(s => s.type === "word"); S.state = null; S.steps[S.at].word.img = "i/test.webp"; S.steps[S.at].word.imgBig = true');
-  assert.match(run('playerView()'), /data-lesson5-art aria-haspopup="dialog"/);
-  assert.match(run('playerView()'), /<dialog class="lesson5-art-dialog"/);
-  assert.equal(run('lesson5Pilot({kind:"review", li:S.li})'), false);
-  assert.equal(run('lesson5Pilot({kind:"result", from:"review", li:S.li})'), false);
-  assert.equal(run('lesson5Pilot({kind:"result", from:"lesson", li:S.li})'), true);
-  assert.equal(run('LESSONS.every((L, li) => lesson5Pilot({kind:"lesson", li}) === (L.id === "saludos/vocab1"))'), true);
-  for (const id of ['saludos/vocab2', 'casa/lectura', 'espanol_y_yo/intercambio']) {
-    const other = idx(run, id);
-    if (other < 0) continue;
-    run(`startLesson(${other})`);
-    assert.doesNotMatch(run('playerView()'), /lesson5-pilot|lesson5-art/);
+  assert.match(run('playerView()'), /data-folio-art aria-haspopup="dialog"/);
+  assert.match(run('playerView()'), /<dialog class="folio-art-dialog"/);
+  assert.equal(run('courseFolio({kind:"review", li:S.li})'), false);
+  assert.equal(run('courseFolio({kind:"result", from:"review", li:S.li})'), false);
+  assert.equal(run('courseFolio({kind:"result", from:"lesson", li:S.li})'), true);
+  assert.equal(run('LESSONS.every((L, li) => courseFolio({kind:"lesson", li}) === ["A0", "A1"].includes(levelOf(li)))'), true);
+  const all = J(run, 'LESSONS.map((L, li) => ({li, id:L.id, level:levelOf(li)}))');
+  assert.equal(all.filter(L => ['A0','A1'].includes(L.level)).length, 155);
+  for (const {li, id, level} of all) {
+    run(`P=fresh(); LESSONS.slice(0,${li}).forEach(L => { P.done[L.id] = {stars:3}; }); startLesson(${li})`);
+    if (['A0','A1'].includes(level)) assert.match(run('playerView()'), /class="player course-folio"/, id);
+    else assert.doesNotMatch(run('playerView()'), /course-folio|folio-art/, id);
+  }
+});
+
+test('ECD course map keeps lesson order, indices, and access, with scoped topic navigation', () => {
+  const run = context(site);
+  for (const level of ['A0','A1','A2']) {
+    run(`view.level = ${JSON.stringify(level)}`);
+    const html = run('courseView()');
+    const rows = [...html.matchAll(/class="step [^"]+" data-lesson="(\d+)"/g)].map(m => +m[1]);
+    assert.deepEqual(rows, J(run, `LESSONS.map((L,i)=>levelOf(i)===${JSON.stringify(level)}?i:-1).filter(i=>i>=0)`));
+    if (level === 'A2') assert.doesNotMatch(html, /course-folio-map|data-topic-jump/);
+    else assert.match(html, /course-folio-map[\s\S]*data-topic-jump/);
   }
 });
 

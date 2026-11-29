@@ -2,14 +2,18 @@ function courseView() {
   const ci = currentIndex(), L = LESSONS[ci], due = dueWords().length;
   const lv = view.level || levelOf(ci);
   const doneN = LESSONS.filter((_, i) => isDone(i)).length;
+  const folio = ["A0", "A1"].includes(lv);
+  const selected = folio && lv !== levelOf(ci) ? LESSONS.findIndex((_, i) => levelOf(i) === lv && !isDone(i) && isOpen(i)) : -1;
+  const next = selected >= 0 ? LESSONS[selected] : L;
   let html = `<button class="btn ghost sm back" data-tab="home">← Уровни</button><section class="hero">
-    <span class="eyebrow">${doneN === LESSONS.length ? "Курс пройден, можно повторять" : doneN ? "Продолжить" : "Начать с нуля"}</span>
-    <h2>Урок ${L.n}. ${esc(L.title)}</h2>
-    <div class="meta"><span>${stepTitle(L)}</span><span>Тема ${L.unit}</span></div>
-    ${unitClosed(ci) ? `<button class="btn wide" disabled>Следующая тема скоро откроется</button>`
+    <span class="eyebrow">${doneN === LESSONS.length ? "Курс пройден, можно повторять" : folio ? selected >= 0 ? `Следующий доступный урок · ${lv}` : `Следующий шаг курса · ${levelOf(ci)}` : doneN ? "Продолжить" : "Начать с нуля"}</span>
+    <h2>Урок ${next.n}. ${esc(next.title)}</h2>
+    <div class="meta"><span>${stepTitle(next)}</span><span>Тема ${next.unit}</span></div>
+    ${selected >= 0 ? `<button class="btn wide" data-lesson="${selected}">Продолжить ${lv}</button><p class="map-note">Следующий незавершённый урок всего курса — ${levelOf(ci)}.</p><button class="btn ghost wide" data-lesson="${ci}" ${unitClosed(ci) ? "disabled" : ""}>К общему шагу · ${levelOf(ci)}: ${esc(L.title)}</button>` : unitClosed(ci) ? `<button class="btn wide" disabled>Следующая тема скоро откроется</button>`
       : `<button class="btn wide" data-lesson="${ci}">${doneN ? "Продолжить" : "Начать"}</button>`}
     <div class="level-bar"><div class="lb"><span>Уровень ${lv}</span><span>${levelStats(lv).done} из ${levelStats(lv).n} уроков</span></div><div class="bar"><i style="width:${Math.round(levelStats(lv).done / levelStats(lv).n * 100)}%"></i></div></div>
   </section>`;
+  if (folio) html = `<header class="map-heading"><span class="eyebrow">Основной курс · Маршрут ${lv}</span><h1>Уровень ${lv}</h1><p class="muted">${levelStats(lv).done} из ${levelStats(lv).n} уроков пройдено</p></header>${html}<details class="map-topics"><summary>Темы уровня ${lv}</summary><nav aria-label="Темы уровня">${COURSE.units.filter(U => U.level === lv && LESSONS.some(L => L.unit === U.number)).map(U => `<button type="button" data-topic-jump="${U.number}"><span>Тема ${U.number}</span>${esc(U.title)}</button>`).join("")}</nav></details>`;
   if (!doneN && !P.joined) html += `<button class="btn ghost wide" style="margin-top:12px" data-join>Я уже учусь в канале</button>`;
   if (due) html += `<div class="notice">🔁 Пора повторить ${words(due)}<button class="btn" data-review="due">Повторить</button></div>`;
   // Обновлённые уроки: старое прохождение сохранено, но новые цели подтверждаются только новой версией.
@@ -26,18 +30,19 @@ function courseView() {
       ${U.goals.length && !locked ? `<ul class="goals">${U.goals.map(g => `<li>${esc(g)}</li>`).join("")}</ul>` : ""}
       <ol class="path">${idx.map(i => {
         const L = LESSONS[i], d = P.done[L.id], open = isOpen(i), cur = i === ci && !d;
-        const cls = d ? "done" : cur ? "current" : open ? "open" : "locked";
-        const right = d ? `<span class="stars" aria-label="${d.stars} из 3">${"★".repeat(d.stars)}${"☆".repeat(3 - d.stars)}</span>` : cur ? `<span class="go">Начать</span>` : open ? "" : "🔒";
+        const recommended = folio && selected >= 0 ? i === selected : cur;
+        const cls = d ? "done" : (folio ? recommended && open : cur) ? "current" : open ? "open" : "locked";
+        const right = d ? `<span class="stars" aria-label="${d.stars} из 3">${"★".repeat(d.stars)}${"☆".repeat(3 - d.stars)}</span>` : (folio ? recommended && open : cur) ? `<span class="go">Начать</span>` : open ? folio ? `<span class="map-state">Доступен</span>` : "" : folio ? `<span class="map-state">🔒 Закрыт</span>` : "🔒";
         const prevL = LESSONS[i - 1], gate = !d && !open && prevL?.check === "control" && !P.done[prevL.id];
         const note = isOutdated(i) ? `<small class="upd">🆕 Урок обновлён — пройти новую версию</small>`
           : d && P.ver[L.id]?.noaudio ? `<small class="upd">🔇 Пройден без звука — аудирование не подтверждено</small>`
           : gate ? `<small class="upd">🔒 Откроется после итога «${esc(prevL.title)}»: нужно ${PASS * 100} %</small>`
           : L.check === "control" && !d && P.ctl[L.id] ? `<small class="upd">Лучший результат ${P.ctl[L.id].best} %, нужно ${PASS * 100} %</small>` : "";
-        return `<li><button class="step ${cls}" data-lesson="${i}"><span class="node">${d ? "✓" : L.emoji}</span>
+        return `<li><button class="step ${cls}" data-lesson="${i}"${folio && recommended && open ? ' aria-current="step"' : ""}><span class="node">${d ? "✓" : L.emoji}</span>
           <span class="t"><b>${L.n}. ${esc(L.title)}</b><small>${rowNote(L)}</small>${note}</span>${right}</button></li>`;
       }).join("")}</ol></section>`;
   }
-  return html;
+  return folio ? `<div class="course-folio course-folio-map">${html}</div>` : html;
 }
 
 function reviewView() {
@@ -169,7 +174,7 @@ function blockHTML(b) {
     case "list": return b.steps ? stepsHTML(b.steps) : `<ul>${b.items.map(x => `<li>${x}</li>`).join("")}</ul>`;
     case "cando": return box("cando-box", "Теперь вы умеете", `<ul class="cando">${b.items.map(x => `<li>${x}</li>`).join("")}</ul>`);
     case "examples": return `<div class="box">${b.title ? `<span class="lbl">${b.title}</span>` : ""}<ul class="exl">${b.items.map(([es, ru, sp]) => `<li>${playBtn(sp)}<span><span class="es">${es}</span><small>${ru}</small></span></li>`).join("")}</ul></div>`;
-    case "table": return `<div class="tbl"><table>${b.title ? `<caption>${b.title}</caption>` : ""}${b.rows.map((r, ri) => `<tr>${r.map((c, ci) => `<td>${ci === 0 && b.rowpics?.[ri] ? `<img class="rowpic" src="${b.rowpics[ri]}" alt="">` : ""}${c}</td>`).join("")}</tr>`).join("")}</table></div>`;
+    case "table": return `<div class="tbl"><table>${b.title ? `<caption>${b.title}</caption>` : ""}${b.rows.map((r, ri) => `<tr>${r.map((c, ci) => `<td>${ci === 0 && b.rowpics?.[ri] ? folioArtwork(b.rowpics[ri], "rowpic") : ""}${c}</td>`).join("")}</tr>`).join("")}</table></div>`;
     case "conjugation": {
       const who = ["yo", "tú", "él / ella / usted", "nosotros", "vosotros", "ellos / ustedes"];
       return `<div class="tbl"><table><caption>${b.title || `${esc(b.verb)}${b.ru ? " — " + b.ru : ""}`}</caption>${b.forms.map((f, k) => `<tr><td class="muted">${who[k]}</td><td class="es">${esc(f)}</td><td style="width:44px">${playBtn(f)}</td></tr>`).join("")}</table></div>`;
@@ -184,19 +189,29 @@ function blockHTML(b) {
 
 // Карточка слова: картинка (рядом или над словом — по типу слова) или значок, слово, транскрипция, «Слушать» и
 // «Медленно», перевод. «На заметку» — только важное (noteMain), остальное свёрнуто в «Подробнее» (noteMore).
-// ECD 2.0 pilot: use the stable lesson identifier, never the display index alone.
-function lesson5Pilot(session = S) {
+// ECD 2.0: only real A0/A1 lessons and their results; other study modes retain their UI.
+function courseFolio(session = S) {
   return !!session && (session.kind === "lesson" || (session.kind === "result" && session.from === "lesson")) &&
-    LESSONS[session.li]?.id === "saludos/vocab1" && levelOf(session.li) === "A0";
+    !!LESSONS[session.li]?.id && ["A0", "A1"].includes(levelOf(session.li));
+}
+
+function folioArtwork(src, cls, label = "") {
+  const picture = `<img class="${cls}" src="${esc(src)}" alt="">`;
+  return courseFolio() ? `<button type="button" class="folio-art ${cls === "pic" ? "folio-art-big" : cls === "wpic" ? "folio-art-small" : `folio-art-${cls}`}" data-folio-art aria-haspopup="dialog" aria-label="Увеличить иллюстрацию${label ? `: ${esc(label)}` : ""}">${picture}<span aria-hidden="true">⊕</span></button>` : picture;
+}
+
+function questionPic(es) {
+  const w = WORDS.get(es);
+  // Do not expose the answer in the name of an exercise illustration.
+  return courseFolio() && w?.img ? folioArtwork(w.img, "qpic") : wordPic(es);
 }
 
 function wordCard(w) {
   const compact = w.img && !w.imgBig && ["noun", "adj", "word", "num"].includes(w.pos) && w.es.length <= 20;
   const kind = !w.img ? "emo" : compact ? "compact" : "big";
   const more = w.noteMore || [];
-  const pilot = lesson5Pilot();
-  const picture = cls => `<img class="${cls}" src="${w.img}" alt="">`;
-  const artwork = cls => pilot ? `<button type="button" class="lesson5-art ${cls === "pic" ? "lesson5-art-big" : "lesson5-art-small"}" data-lesson5-art aria-haspopup="dialog" aria-label="Увеличить иллюстрацию: ${esc(w.es)}">${picture(cls)}<span aria-hidden="true">⊕</span></button>` : picture(cls);
+  const pilot = courseFolio();
+  const artwork = cls => folioArtwork(w.img, cls, w.es);
   return `<div class="wcard ${kind}">
     ${kind === "big" ? artwork("pic") : ""}
     <div class="whead">${kind === "compact" ? artwork("wpic") : kind === "emo" ? `<span class="emo" aria-hidden="true">${esc(w.emoji)}</span>` : ""}
@@ -226,7 +241,7 @@ function stepBody(st) {
       else if (st.mode === "rec") prompt = `<span class="kicker">Что значит</span><div class="q"><span>${esc(st.word.emoji)} ${esc(st.word.es)}</span>${playBtn(st.say)}</div>`;
       else if (st.mode === "prod") prompt = `<span class="kicker">Как по-испански</span><div class="q">${esc(st.word.ru)}</div>`;
       else if (st.mode === "choose") prompt = `${srcPanel(st)}${kickerOf(st, st.say ? "Послушайте и выберите" : st.lines?.length ? "Что ответить?" : "Выберите ответ")}
-        ${st.img ? wordPic(st.img) : ""}${convHTML(st)}${st.q && st.lines?.length ? `<div class="q qtext">${st.q}</div>` : ""}${st.lines?.length ? chatHTML(st) : ""}
+        ${st.img ? questionPic(st.img) : ""}${convHTML(st)}${st.q && st.lines?.length ? `<div class="q qtext">${st.q}</div>` : ""}${st.lines?.length ? chatHTML(st) : ""}
         ${st.say ? listenHTML(st.say) : ""}
         ${st.q && !st.lines?.length ? `<div class="q qtext">${st.q}</div>` : ""}`;
       else prompt = `<span class="kicker">Послушайте и выберите</span><div class="listen"><div class="row2">${playBtn(st.say, "big")}${slowBtn(st.say)}</div></div>`;
@@ -255,7 +270,7 @@ function stepBody(st) {
     case "write": {
       const s = S.state, done = !!s.result, cls = done ? (s.result === "good" ? "right" : s.result === "helped" ? "almost" : "wrong") : s.flash ? "wrong" : "";
       const chars = ["á", "é", "í", "ó", "ú", "ü", "ñ"];
-      const head = `${srcPanel(st)}${kickerOf(st, st.say ? "Послушайте и напишите" : "Напишите")}${st.img ? wordPic(st.img) : ""}${convHTML(st)}
+      const head = `${srcPanel(st)}${kickerOf(st, st.say ? "Послушайте и напишите" : "Напишите")}${st.img ? questionPic(st.img) : ""}${convHTML(st)}
           ${st.say ? listenHTML(st.say) : ""}
           ${st.q ? `<div class="q qtext">${st.q}</div>` : ""}`;
       if (st.say && !audioOK(st) && !done) return `<div class="prompt">${head}</div>`;
@@ -426,12 +441,12 @@ function playerView() {
   // Шапка вместо титульного слайда: уровень, тема, номер и название урока, цель — одной-двумя строками.
   const ctx = L ? `${esc(levelOf(S.li) || "")} · Тема ${L.unit} · Урок ${L.n} · ${esc(L.title)}${L.goal ? `<span class="pgoal">🎯 ${esc(L.goal)}</span>` : ""}` : "Повторение";
   const total = S.steps.length, pct = Math.round(S.at / total * 100);
-  const pilot = lesson5Pilot();
-  return `<div class="player${pilot ? " lesson5-pilot" : ""}">
+  const pilot = courseFolio();
+  return `<div class="player${pilot ? " course-folio" : ""}">
     <div class="ptop"><div class="wrap"><button class="x" data-quit aria-label="Выйти из урока">×</button>${prevIndex() >= 0 ? '<button class="x prev" data-prev aria-label="Назад">←</button>' : ""}<div class="bar"><i style="width:${pct}%"></i></div><span class="pcount">${S.at + 1}/${total}</span></div>
       <div class="wrap pctx"><button class="pctx-b" data-ctx aria-expanded="false"${pilot ? "" : ' aria-label="Тема, урок и цель — показать полностью"'}>${ctx}</button></div></div>
-    <div class="pbody"><div class="wrap">${stepBody(st)}</div></div>
-    ${stepFoot(st)}${pilot && st.type === "word" && st.word.img ? `\n    <dialog class="lesson5-art-dialog" aria-label="Иллюстрация: ${esc(st.word.es)}"><button type="button" class="btn ghost" data-lesson5-art-close autofocus>Закрыть</button><img src="${st.word.img}" alt="Иллюстрация: ${esc(st.word.es)}"></dialog>` : ""}
+    <div class="pbody"${pilot ? ' tabindex="0" role="region" aria-label="Материал урока"' : ""}><div class="wrap">${stepBody(st)}</div></div>
+    ${stepFoot(st)}${pilot ? `\n    <dialog class="folio-art-dialog" aria-label="Иллюстрация"><button type="button" class="btn ghost" data-folio-art-close autofocus>Закрыть</button><img alt="Иллюстрация"></dialog>` : ""}
   </div>`;
 }
 
@@ -441,7 +456,7 @@ function resultView() {
   const pct = Math.round(r.score * 100);
   const again = lesson ? `<button class="btn ${r.passed ? "ghost " : ""}wide" data-lesson="${r.li}" data-free>Пройти ещё раз</button>` : "";
   const home = `<button class="btn ghost wide" data-home>На карту курса</button>`;
-  const pilotClass = lesson5Pilot() ? " lesson5-pilot" : "";
+  const pilotClass = courseFolio() ? " course-folio" : "";
   // Ничего не оценено (все задания на слух отложены): урок не засчитан, это не ошибка ученика.
   if (!r.graded) return `<div class="wrap result${pilotClass}"><span class="medal">🔇</span><h2>${lesson ? "Урок не засчитан" : "Повторение не засчитано"}</h2>
     <p class="muted">Здесь нечего было проверить без звука: задания на слух отложены. Пройдите урок, когда звук заработает.</p>${again}${home}</div>`;
