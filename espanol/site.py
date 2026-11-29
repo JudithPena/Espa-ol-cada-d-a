@@ -27,6 +27,7 @@ from .site_audio import cast
 from .tokens import spanish_words
 from .wordcards import WordCard
 from .grammar import load_grammar, load_grammar_sections, write_theory_illustrations
+from .grammar_reference import load_reference
 from .site_template import ensure_site_template
 
 TEMPLATE = ensure_site_template()
@@ -1143,6 +1144,7 @@ def site_data(course: Course, cards: dict[str, WordCard], units: set[int] | None
         "books": load_books() if include_library else [],
         "grammar": grammar,
         "grammarSections": load_grammar_sections(grammar) if include_library else [],
+        "grammarReference": load_reference() if include_library else None,
         "forms": word_forms(course),
         "phrases": word_phrases(course),
         "avatars": avatars() if include_library else {},

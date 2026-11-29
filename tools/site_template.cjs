@@ -13,6 +13,7 @@ const CSS_MODULES = [
   'styles/layout.css',
   'styles/lesson.css',
   'styles/grammar.css',
+  'styles/grammar_reference.css',
 ];
 
 const JS_MODULES = [
@@ -20,6 +21,7 @@ const JS_MODULES = [
   'js/course_engine.js',
   'js/home.js',
   'js/grammar_core.js',
+  'js/grammar_reference.js',
   'js/books_videos.js',
   'js/course_views.js',
   'js/app.js',

@@ -18,6 +18,7 @@ function dataRefs() {
     const unit = COURSE.grammar.find(u => u.id === view.grammar);
     if (unit?._data) refs.push(unit._data);
   }
+  if (view.tab === "grammar-reference" && COURSE.resources?.reference) refs.push(COURSE.resources.reference);
   if (view.tab === "video") {
     const video = COURSE.videos.find(v => v.id === view.video);
     if (video?._data) refs.push(video._data);
@@ -37,6 +38,7 @@ function dataValidate(ref, value) {
     const expected = LESSONS.filter(L => L._data?.url === ref.url).map(L => L.id);
     valid &&= array(value.lessons) && value.lessons.length === expected.length && value.lessons.every((L, i) => L.id === expected[i] && array(L.words) && array(L.blocks) && array(L.quiz) && array(L.sentences));
   } else if (ref.kind === "grammar") valid &&= COURSE.grammar.some(u => u.id === value.id && u._data?.url === ref.url) && array(value.sections) && array(value.exercises) && value.exercises.every(g => array(g.questions));
+  else if (ref.kind === "reference") valid &&= array(value.cards) && array(value.categories) && array(value.people) && value.people.length === 6 && value.verbs && value.tenseNames && value.cards.every(c=>typeof c.id === "string" && array(c.blocks));
   else if (ref.kind === "text") valid &&= array(value.blocks) && value.blocks.length > 0;
   else if (ref.kind === "video") valid &&= array(value.segments) && (!value.interactive ||
     (array(value.player?.cues) && (typeof value.player.src === "string" ||
@@ -87,6 +89,8 @@ function dataApply(ref, value) {
     value.lessons.forEach(L => Object.assign(byId.get(L.id), L));
   } else if (ref.kind === "grammar") {
     Object.assign(COURSE.grammar.find(u => u._data?.url === ref.url), value);
+  } else if (ref.kind === "reference") {
+    COURSE.grammarReference = value;
   } else if (ref.kind === "video") {
     Object.assign(COURSE.videos.find(v => v._data?.url === ref.url), value);
   } else if (ref.kind === "text") {
@@ -183,13 +187,14 @@ let navCur = null, navRestoring = false, navSkipPop = false, pendingGrammarResum
 function navKey() {
   const inVideoCatalog = VIDEO_TABS.includes(view.tab);
   return { tab: view.tab, level: view.level || null, grammar: view.grammar || null,
+    reference: view.tab === "grammar-reference" ? view.reference || null : null,
     video: inVideoCatalog ? view.video || null : null, videoLevel: inVideoCatalog ? view.videoLevel || null : null,
     videoSeries: inVideoCatalog ? view.videoSeries || null : null,
     bookLevel: view.bookLevel || null, book: view.book || null, bookChapter: view.bookChapter || null, mode: G ? "grammar" : S ? "lesson" : "" };
 }
-const NAV_KEYS = ["tab", "level", "grammar", "video", "videoLevel", "videoSeries", "bookLevel", "book", "bookChapter", "mode"];
+const NAV_KEYS = ["tab", "level", "grammar", "reference", "video", "videoLevel", "videoSeries", "bookLevel", "book", "bookChapter", "mode"];
 const navSame = (a, b) => !!a && !!b && NAV_KEYS.every(k => (a[k] || null) === (b[k] || null));
-const navUrl = () => location.pathname + location.search + bookHash();
+const navUrl = () => location.pathname + location.search + (refHash() || bookHash());
 function navSave(key) {
   if (pendingGrammarResume) return;
   try { if (typeof sessionStorage !== "undefined") sessionStorage.setItem(NAV_STATE_KEY, JSON.stringify(key)); } catch (_) {}
@@ -207,7 +212,7 @@ function navMigrate(state) {
 }
 function navRestore() {
   const st = navMigrate(navSaved());
-  if (!st || BOOK_TABS.includes(st.tab)) return;
+  if (!st || BOOK_TABS.includes(st.tab) || st.tab === "grammar-reference") return;
   const validTabs = ["home", "course", "grammar", ...VIDEO_TABS, "review", "words", "stats"];
   view.tab = validTabs.includes(st.tab) ? st.tab : "home";
   view.level = st.level || null;
@@ -242,8 +247,8 @@ window.addEventListener("popstate", e => {
   if (S) { clearTimeout(autoTimer); stopSpeech(); S = null; }
   if (G) { gSave(); G = null; }
   if (st.mode) { navCur = st; history.back(); return; }   // запись урока, в который уже не вернуться (вперёд после выхода)
-  if (!bookSync()) {
-    view.tab = BOOK_TABS.includes(st.tab) ? "home" : st.tab || "home";
+  if (!refSync() && !bookSync()) {
+    view.tab = BOOK_TABS.includes(st.tab) || st.tab === "grammar-reference" ? "home" : st.tab || "home";
     view.level = st.level || null; view.grammar = st.grammar || null;
     restoreVideoRoute(st);
     view.bookLevel = view.book = view.bookChapter = null;
@@ -275,10 +280,11 @@ function renderView() {
     if (S.state?.result) wrapWords($(".pfoot .fb"));
     return;
   }
-  const body = { home: homeView, course: courseView, grammar: grammarView, videos: videosView,
+  const body = { home: homeView, course: courseView, grammar: grammarView, "grammar-reference":refView, videos: videosView,
     "video-level": videoLevelView, "video-series": videoSeriesView, video: videoView,
     books: booksView, "book-level": bookLevelView, "book-chapters": bookChaptersView, book: bookView, review: reviewView, words: wordsView, stats: statsView }[view.tab]();
   app.innerHTML = `${topBar()}<main><div class="wrap">${body}</div></main>${tabsBar()}`;
+  if (view.tab === "grammar-reference") refFilter();
   if (view.tab === "video") {
     const player = app.querySelector("[data-study-video]");
     if (player) unmountStudyVideo = mountStudyVideo(player, videoById(view.video).player);
@@ -450,6 +456,10 @@ document.addEventListener("click", e => {
   if ("retryData" in d) return dataRetry?.();
   if ("refreshData" in d) return location.reload();
   if (d.tab) dataLeave();
+  if ("refOpen" in d) { dataLeave();return refGo(d.refOpen); }
+  if ("refJump" in d) return refJump(d.refJump);
+  if ("refFull" in d) return refFullScreen(el);
+  if ("refPrint" in d) return window.print();
   if (d.bookJump) return el.classList.contains("book-term-link") ? bookPopover(el, d.bookJump) : bookJump(d.bookJump);
   if ("bookCopy" in d) return bookCopyBlock(el);
   if (d.bookRate != null) return bookSetAudioRate(el);
@@ -626,6 +636,8 @@ document.addEventListener("click", e => {
   if ("primary" in d || "next" in d) return primary();
 });
 document.addEventListener("input", e => {
+  if (e.target.id === "ref-search") { refQuery=e.target.value;return refFilter(); }
+  if (e.target.id === "ref-person") return refChangePerson(e.target.value);
   if (e.target.dataset.ggap != null && G) {
     const response = gResponse(G.steps[G.at]);
     if (!response.checked) {
@@ -711,5 +723,5 @@ document.addEventListener("play", e => {
   audioQueue = []; dlgReset(); hush();
   stopBookAudio(e.target);
 }, true);
-if (!bookSync()) navRestore();
+if (!refSync() && !bookSync()) navRestore();
 render();

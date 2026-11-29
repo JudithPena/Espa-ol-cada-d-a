@@ -61,6 +61,8 @@ jobs:
         run: node --test tests/site_grammar_policy.test.cjs
       - name: Плеер грамматики и распределение вариантов ответа
         run: node --test tests/site_grammar.test.cjs
+      - name: Справочник грамматики (формы, поиск и карты)
+        run: node --test tests/site_grammar_reference.test.cjs
       - name: Этап 3 — контекстные ударения и альтернативные ответы
         run: node --test tests/grammar_stage3.test.cjs
       - name: Статические данные, кеш, ошибки сети и сохранность прогресса
