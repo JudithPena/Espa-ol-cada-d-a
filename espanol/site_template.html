@@ -888,6 +888,7 @@ html[data-theme=dark] .course-folio { --ecd-paper:#171d35; --ecd-border:#374366;
 .course-folio .pgoal { color:#e6edff; font-weight:600; }
 .course-folio .ptop :focus-visible { outline-color:#fff; }
 .course-folio .pbody { min-height:0; scrollbar-gutter:stable; }
+.course-folio .pbody:focus-visible { outline-offset:-3px; }
 .course-folio .pbody .wrap { max-width:800px; gap:clamp(12px,2vw,24px); padding-block:clamp(20px,4vw,44px) 32px; min-width:0; container:course-folio / inline-size; }
 .course-folio .pbody .wrap > * { min-width:0; overflow-wrap:anywhere; }
 .course-folio .pbody .kicker { color:var(--ecd-title); font-size:12px; letter-spacing:.095em; display:block; line-height:1.55; }
@@ -975,6 +976,8 @@ html[data-theme=dark] .course-folio { --ecd-paper:#171d35; --ecd-border:#374366;
 .course-folio :is(.cofield,.field) { width:100%; }
 .course-folio .reading { padding:clamp(12px,2vw,22px); border:1px solid var(--ecd-border); border-radius:10px; box-shadow:none; }
 .course-folio :is(.mission,.cardsbox,.cosample,.scard,.answer-line,.mf) { box-shadow:none; border-radius:10px; }
+.course-folio .mission > .lbl { color:color-mix(in srgb,var(--sun) 36%,var(--ink)); }
+.course-folio .msg.t2:not(.on) .who { color:color-mix(in srgb,var(--good) 66%,var(--ink)); }
 .course-folio .reading > .row { flex-wrap:wrap; }
 .course-folio :is(.cmp-head,.cmp-text,.cmp-label,.pair,.pairs,.cards,.sent,.exw,.tb,.cond,.tbl th,.tbl td) { min-width:0; overflow-wrap:anywhere; }
 .course-folio .tbl { max-width:100%; }
@@ -997,8 +1000,6 @@ html[data-theme=dark] .course-folio { --ecd-paper:#171d35; --ecd-border:#374366;
   .course-folio .cmp.small .cmp-row { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .course-folio .cmp.small .cmp-row.n1 { grid-template-columns:minmax(0,1fr); }
   .course-folio .cmp.big .cmp-row.hasex { grid-template-columns:minmax(0,1fr); }
-  .course-folio .whead { flex-wrap:wrap; }
-  .course-folio .wcard .wbody { flex:1 1 145px; }
   .course-folio .sgroups { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 .course-folio.result { max-width:840px; gap:20px; padding-block:32px; min-width:0; }
@@ -5452,7 +5453,7 @@ function playerView() {
   return `<div class="player${pilot ? " course-folio" : ""}">
     <div class="ptop"><div class="wrap"><button class="x" data-quit aria-label="Выйти из урока">×</button>${prevIndex() >= 0 ? '<button class="x prev" data-prev aria-label="Назад">←</button>' : ""}<div class="bar"><i style="width:${pct}%"></i></div><span class="pcount">${S.at + 1}/${total}</span></div>
       <div class="wrap pctx"><button class="pctx-b" data-ctx aria-expanded="false"${pilot ? "" : ' aria-label="Тема, урок и цель — показать полностью"'}>${ctx}</button></div></div>
-    <div class="pbody"><div class="wrap">${stepBody(st)}</div></div>
+    <div class="pbody"${pilot ? ' tabindex="0" role="region" aria-label="Материал урока"' : ""}><div class="wrap">${stepBody(st)}</div></div>
     ${stepFoot(st)}${pilot ? `\n    <dialog class="folio-art-dialog" aria-label="Иллюстрация"><button type="button" class="btn ghost" data-folio-art-close autofocus>Закрыть</button><img alt="Иллюстрация"></dialog>` : ""}
   </div>`;
 }

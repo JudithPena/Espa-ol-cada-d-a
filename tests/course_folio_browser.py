@@ -65,6 +65,7 @@ def serve(args):
                 super().do_GET()
 
     class Server(ThreadingHTTPServer):
+        request_queue_size = 128
         def handle_error(self, request, address):
             # Closing a browser context cancels outstanding image requests.
             if not isinstance(sys.exc_info()[1], (ConnectionResetError, ConnectionAbortedError, BrokenPipeError)):
@@ -80,11 +81,20 @@ def dump(path, data):
 def asset_check(args):
     def files(root):
         return {p.relative_to(root).as_posix(): sha256(p.read_bytes()).hexdigest()
-                for p in root.rglob('*') if p.is_file() and p.name != 'index.html'}
+                for p in root.rglob('*') if p.is_file() and p.relative_to(root).as_posix() != 'index.html'}
+    def embedded(root):
+        html=(root/'index.html').read_bytes().decode('utf-8')
+        start=html.index('const COURSE = ')+len('const COURSE = ')
+        _,length=json.JSONDecoder().raw_decode(html[start:])
+        return html[start:start+length].encode('utf-8')
     before, after = files(args.baseline), files(args.site)
+    before_data,after_data=embedded(args.baseline),embedded(args.site)
+    data=json.loads(after_data)
     counts = Counter(p.split('/')[0] for p in after)
     delta = sorted(k for k in before.keys() | after.keys() if before.get(k) != after.get(k))
-    result = {'baseline': len(before), 'candidate': len(after), 'counts': dict(counts), 'different': delta}
+    result = {'baseline': len(before), 'candidate': len(after), 'counts': dict(counts), 'different': delta,
+              'embeddedDataEqual':before_data==after_data,'embeddedDataSha256':sha256(after_data).hexdigest(),
+              'embeddedLessons':len(data.get('lessons',[])),'embeddedGrammarUnits':len(data.get('grammar',[]))}
     dump(args.output / 'assets.json', result)
     return result
 
@@ -95,18 +105,26 @@ SETUP = '''async()=>{
 }'''
 
 START = '''i=>{
-  clearTimeout(autoTimer); stopSpeech(); S=null; P=fresh(); P.autoDlg=false; P.sound=false;
+  clearTimeout(autoTimer); stopSpeech(); S=null; ownerAccess=false; COURSE.preview=true; P=fresh(); P.autoDlg=false; P.sound=false;
   LESSONS.slice(0,i).forEach(L=>P.done[L.id]={stars:3,acc:100});
   let seed=71+i; Math.random=()=>((seed=(seed*16807)%2147483647)/2147483647);
   startLesson(i); clearTimeout(autoTimer); stopSpeech();
-  return S.steps.map(st=>({type:st.type,mode:st.mode||'',listen:!!st.say||st.type==='mf',source:st.src!=null,art:!!st.word?.img||!!st.img,blocks:(st.blocks||st.lead||[]).map(b=>b.t),chat:!!st.chat,review:!!st.review}));
+  return S.steps.map(st=>({type:st.type,mode:st.mode||'',listen:!!st.say||st.type==='mf',source:st.src!=null,art:!!st.word?.img||!!st.img,
+    artKind:st.type==='word'?(!st.word.img?'emo':!st.word.imgBig&&['noun','adj','word','num'].includes(st.word.pos)&&st.word.es.length<=20?'compact':'big'):'',
+    tableArt:(st.blocks||st.lead||[]).some(b=>b.t==='table'&&b.rowpics&&Object.keys(b.rowpics).length),
+    details:!!st.word?.noteMore?.length,blocks:(st.blocks||st.lead||[]).map(b=>b.t),chat:!!st.chat,review:!!st.review}));
 }'''
 
 JUMP = '''i=>{clearTimeout(autoTimer);stopSpeech();S.at=i;S.state=null;renderView()}'''
 
 METRIC = '''async()=>{
- const visible=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(e).visibility!=='hidden'&&!e.closest('dialog:not([open])')};
- const imgs=[...document.images].filter(visible); await Promise.all(imgs.map(im=>im.decode().catch(()=>{})));
+ const visible=e=>{const r=e.getBoundingClientRect();return e.isConnected&&r.width>0&&r.height>0&&getComputedStyle(e).visibility!=='hidden'&&!e.closest('dialog:not([open])')};
+ let imgs=[...document.images].filter(visible); await Promise.all(imgs.map(im=>im.decode().catch(()=>{})));
+ // The normal audio hydration callbacks can re-render a slide while images decode.
+ // Measure the current connected images, never stale detached DOM references.
+ const current=[...document.images].filter(visible);
+ if(current.some(im=>!imgs.includes(im)))await Promise.all(current.map(im=>im.decode().catch(()=>{})));
+ imgs=current.filter(visible);
  const outer=[document.documentElement,...document.querySelectorAll('.pbody,.pfoot,.ptop,.wcard,.theory,.prompt,.opts,.match,.bank,.sgroups,.result,.course-folio-map,.hero,.unit-head,.path,.step')].filter(visible);
  const overflow=outer.filter(e=>e.scrollWidth-e.clientWidth>1).map(e=>[typeof e.className==='string'?e.className:e.tagName,e.scrollWidth-e.clientWidth]);
  const outside=[...document.querySelectorAll('.player *, .result *, .course-folio-map *')].filter(visible).filter(e=>{const r=e.getBoundingClientRect();return (r.right>innerWidth+1||r.left< -1)&&!e.closest('.tbl')}).slice(0,10).map(e=>String(e.className||e.tagName));
@@ -176,11 +194,12 @@ MAP = '''({level,state})=>{
   clearTimeout(autoTimer);stopSpeech();S=null;G=null;P=fresh();P.sound=false;P.autoDlg=false;
   COURSE.preview=false;ownerAccess=state==='owner';COURSE.openUnits=COURSE.units.map(u=>u.number);
   const ids=LESSONS.map((L,i)=>levelOf(i)===level?i:-1).filter(i=>i>=0);
-  if(['partial','outdated','noaudio'].includes(state))LESSONS.slice(0,ids[2]).forEach(L=>P.done[L.id]={stars:3,acc:100});
-  if(state==='complete')ids.forEach(i=>P.done[LESSONS[i].id]={stars:3,acc:100});
+  const complete=L=>{P.done[L.id]={stars:3,acc:100};P.ver[L.id]={v:L.version||1,stars:3,acc:100}};
+  if(['partial','outdated','noaudio'].includes(state))LESSONS.slice(0,ids[2]).forEach(complete);
+  if(state==='complete')ids.forEach(i=>complete(LESSONS[i]));
   if(state==='closed')COURSE.openUnits=COURSE.units.filter(u=>u.level!==level).map(u=>u.number);
   if(state==='outdated')P.ver[LESSONS[ids[0]].id]={v:0};
-  if(state==='noaudio')P.ver[LESSONS[ids[0]].id]={v:LESSONS[ids[0]].version,noaudio:true};
+  if(state==='noaudio')P.ver[LESSONS[ids[0]].id]={v:LESSONS[ids[0]].version||1,noaudio:true};
   view.tab='course';view.level=level;renderView();window.scrollTo(0,0);
 }'''
 
@@ -219,6 +238,7 @@ def main():
     parser.add_argument('--widths', nargs='+', type=int, default=WIDTHS)
     parser.add_argument('--themes', nargs='+', choices=THEMES, default=THEMES)
     parser.add_argument('--serve', action='store_true')
+    parser.add_argument('--inventory-only', action='store_true')
     args = parser.parse_args()
     for name in ['site','baseline','output','fonts','chrome','axe']:
         value=getattr(args,name)
@@ -228,6 +248,10 @@ def main():
         print(f'http://127.0.0.1:{args.port}/',flush=True);serve(args).serve_forever();return
     server=serve(args);threading.Thread(target=server.serve_forever,daemon=True).start()
     assets=asset_check(args); inv=inventory(args)
+    if args.inventory_only:
+        server.shutdown()
+        if assets['different'] or not assets['embeddedDataEqual'] or not inv['sameRuntimeInventory']:raise SystemExit(1)
+        return
     verification={'assets':assets,'inventory':inv['counts'],'sameRuntimeInventory':inv['sameRuntimeInventory'],'requested':[[w,t] for w in args.widths for t in args.themes],'matrix':[],'failedJobs':[]}
     try:
         with ThreadPoolExecutor(max_workers=args.workers) as executor:
@@ -238,7 +262,7 @@ def main():
                 dump(args.output/'verification.json',verification)
     finally:
         server.shutdown()
-    if verification['failedJobs'] or any(row['issues'] or row['errors'] or any(m['overflow'] or m['outside'] or m['clipped'] or m['missing'] for m in row['maps']) for row in verification['matrix']) or assets['different'] or not inv['sameRuntimeInventory']:
+    if verification['failedJobs'] or any(row['issues'] or row['errors'] or any(m['overflow'] or m['outside'] or m['clipped'] or m['missing'] for m in row['maps']) for row in verification['matrix']) or assets['different'] or not assets['embeddedDataEqual'] or not inv['sameRuntimeInventory']:
         raise SystemExit(1)
 
 
