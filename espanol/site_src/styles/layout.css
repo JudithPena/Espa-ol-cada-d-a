@@ -88,6 +88,40 @@ main { padding-block: 16px 110px; }
 .step .go { font-size: 13px; font-weight: 800; color: var(--on-accent); background: var(--accent); padding: 6px 12px; border-radius: 99px; }
 .step:hover:not(.locked) { background: var(--surface); }
 
+/* ECD 2.0 · Stage 7.3. The course map wrapper exists only for A0/A1. */
+.course-folio-map { max-width:840px; margin-inline:auto; display:grid; gap:16px; min-width:0; }
+main > .wrap:has(> .course-folio-map) { max-width:872px; }
+.course-folio-map .map-heading { display:grid; gap:5px; padding-top:10px; }
+.course-folio-map .map-heading .eyebrow { color:var(--ecd-title); font-size:12px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; }
+.course-folio-map .map-heading h1 { color:var(--ecd-inkblue); font-size:clamp(24px,4vw,34px); margin:0; }
+.course-folio-map .map-heading p { margin:0; }
+.course-folio-map .back { justify-self:start; margin:0; }
+.course-folio-map .hero { background:var(--ecd-paper); border:1px solid var(--ecd-border); border-top:5px solid var(--accent); box-shadow:none; border-radius:4px 4px 16px 16px; padding:clamp(18px,4vw,32px); gap:16px; min-width:0; }
+.course-folio-map .hero h2 { font-size:clamp(21px,3vw,30px); color:var(--ecd-inkblue); overflow-wrap:anywhere; }
+.course-folio-map .hero .eyebrow { color:var(--ecd-title); }
+.course-folio-map .map-note { font-size:14px; color:var(--muted); margin:0; }
+.course-folio-map .map-topics { border:1px solid var(--ecd-border); background:var(--surface); border-radius:10px; overflow:hidden; }
+.course-folio-map .map-topics summary { padding:14px 16px; min-height:48px; cursor:pointer; font-weight:800; color:var(--ecd-title); }
+.course-folio-map .map-topics nav { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:8px; padding:0 12px 12px; }
+.course-folio-map .map-topics button { display:grid; gap:4px; text-align:left; border:1px solid var(--ecd-border); border-radius:8px; background:var(--bg); color:var(--ink); font-weight:700; min-height:48px; padding:10px; overflow-wrap:anywhere; }
+.course-folio-map .map-topics button span { color:var(--muted); font-size:12px; }
+.course-folio-map .unit { margin-top:20px; scroll-margin-top:90px; min-width:0; }
+.course-folio-map .unit-head { border-radius:10px; min-height:88px; box-shadow:none; padding-left:82px; border-color:var(--ecd-border); grid-template-columns:minmax(0,1fr); }
+.course-folio-map .unit-head .tile { width:64px; background-size:32px 32px; }
+.course-folio-map .unit-head h3 { color:var(--ecd-inkblue); overflow-wrap:anywhere; }
+.course-folio-map .path { margin-top:16px; }
+.course-folio-map .path .step { grid-template-columns:44px minmax(0,1fr) auto; gap:12px; padding:12px 8px; min-height:64px; border-bottom:1px solid var(--line); border-radius:0; overflow-wrap:anywhere; }
+.course-folio-map .path .step.current { background:var(--accent-soft); border-radius:10px; }
+.course-folio-map .path .step .node { width:44px; height:44px; font-size:20px; box-shadow:none; border-width:2px; }
+.course-folio-map .path li:not(:last-child) .step::after { content:""; position:absolute; left:29px; top:56px; bottom:-9px; width:2px; background:var(--line); }
+.course-folio-map .path li:not(:last-child) .step.done::after { background:var(--accent); }
+.course-folio-map .path .stars { color:color-mix(in srgb,var(--sun) 36%,var(--ink)); }
+.course-folio-map .map-state { font-size:12px; color:var(--muted); font-weight:700; }
+@media (max-width:480px) {
+  .course-folio-map .path .step { grid-template-columns:44px minmax(0,1fr); gap:6px 10px; }
+  .course-folio-map .path .step > :last-child:not(.t):not(.node) { grid-column:2; justify-self:start; }
+}
+
 /* ---------- вкладки: повторение, слова, прогресс */
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px; display: grid; gap: 12px; }
 .panel + .panel { margin-top: 14px; }

@@ -415,6 +415,40 @@ main { padding-block: 16px 110px; }
 .step .go { font-size: 13px; font-weight: 800; color: var(--on-accent); background: var(--accent); padding: 6px 12px; border-radius: 99px; }
 .step:hover:not(.locked) { background: var(--surface); }
 
+/* ECD 2.0 · Stage 7.3. The course map wrapper exists only for A0/A1. */
+.course-folio-map { max-width:840px; margin-inline:auto; display:grid; gap:16px; min-width:0; }
+main > .wrap:has(> .course-folio-map) { max-width:872px; }
+.course-folio-map .map-heading { display:grid; gap:5px; padding-top:10px; }
+.course-folio-map .map-heading .eyebrow { color:var(--ecd-title); font-size:12px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; }
+.course-folio-map .map-heading h1 { color:var(--ecd-inkblue); font-size:clamp(24px,4vw,34px); margin:0; }
+.course-folio-map .map-heading p { margin:0; }
+.course-folio-map .back { justify-self:start; margin:0; }
+.course-folio-map .hero { background:var(--ecd-paper); border:1px solid var(--ecd-border); border-top:5px solid var(--accent); box-shadow:none; border-radius:4px 4px 16px 16px; padding:clamp(18px,4vw,32px); gap:16px; min-width:0; }
+.course-folio-map .hero h2 { font-size:clamp(21px,3vw,30px); color:var(--ecd-inkblue); overflow-wrap:anywhere; }
+.course-folio-map .hero .eyebrow { color:var(--ecd-title); }
+.course-folio-map .map-note { font-size:14px; color:var(--muted); margin:0; }
+.course-folio-map .map-topics { border:1px solid var(--ecd-border); background:var(--surface); border-radius:10px; overflow:hidden; }
+.course-folio-map .map-topics summary { padding:14px 16px; min-height:48px; cursor:pointer; font-weight:800; color:var(--ecd-title); }
+.course-folio-map .map-topics nav { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:8px; padding:0 12px 12px; }
+.course-folio-map .map-topics button { display:grid; gap:4px; text-align:left; border:1px solid var(--ecd-border); border-radius:8px; background:var(--bg); color:var(--ink); font-weight:700; min-height:48px; padding:10px; overflow-wrap:anywhere; }
+.course-folio-map .map-topics button span { color:var(--muted); font-size:12px; }
+.course-folio-map .unit { margin-top:20px; scroll-margin-top:90px; min-width:0; }
+.course-folio-map .unit-head { border-radius:10px; min-height:88px; box-shadow:none; padding-left:82px; border-color:var(--ecd-border); grid-template-columns:minmax(0,1fr); }
+.course-folio-map .unit-head .tile { width:64px; background-size:32px 32px; }
+.course-folio-map .unit-head h3 { color:var(--ecd-inkblue); overflow-wrap:anywhere; }
+.course-folio-map .path { margin-top:16px; }
+.course-folio-map .path .step { grid-template-columns:44px minmax(0,1fr) auto; gap:12px; padding:12px 8px; min-height:64px; border-bottom:1px solid var(--line); border-radius:0; overflow-wrap:anywhere; }
+.course-folio-map .path .step.current { background:var(--accent-soft); border-radius:10px; }
+.course-folio-map .path .step .node { width:44px; height:44px; font-size:20px; box-shadow:none; border-width:2px; }
+.course-folio-map .path li:not(:last-child) .step::after { content:""; position:absolute; left:29px; top:56px; bottom:-9px; width:2px; background:var(--line); }
+.course-folio-map .path li:not(:last-child) .step.done::after { background:var(--accent); }
+.course-folio-map .path .stars { color:color-mix(in srgb,var(--sun) 36%,var(--ink)); }
+.course-folio-map .map-state { font-size:12px; color:var(--muted); font-weight:700; }
+@media (max-width:480px) {
+  .course-folio-map .path .step { grid-template-columns:44px minmax(0,1fr); gap:6px 10px; }
+  .course-folio-map .path .step > :last-child:not(.t):not(.node) { grid-column:2; justify-self:start; }
+}
+
 /* ---------- вкладки: повторение, слова, прогресс */
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px; display: grid; gap: 12px; }
 .panel + .panel { margin-top: 14px; }
@@ -835,130 +869,165 @@ main { padding-block: 16px 110px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 @media (min-width: 560px) { .opts.grid2 { grid-template-columns: 1fr 1fr; } }
 
-/* ECD Design 2.0 · Stage 7.2. Only saludos/vocab1 receives this class from course_views.js.
-   Adapted from the approved Stage 7.1 editorial folio, excluding all map/home styles. */
-.lesson5-pilot { --ecd-paper:#faf9f4; --ecd-border:#d1daed; --ecd-title:#2346c4; --ecd-inkblue:#18358e; }
-html[data-theme=dark] .lesson5-pilot { --ecd-paper:#171d35; --ecd-border:#374366; --ecd-title:#b8c8ff; --ecd-inkblue:#c9d5ff; }
+/* ECD Design 2.0 · Stage 7.3. The approved Stage 7.2 folio, scoped to A0/A1.
+   Map additions live in layout.css; review sessions and A2 retain their original UI. */
+.course-folio { --ecd-paper:#faf9f4; --ecd-border:#d1daed; --ecd-title:#2346c4; --ecd-inkblue:#18358e; }
+html[data-theme=dark] .course-folio { --ecd-paper:#171d35; --ecd-border:#374366; --ecd-title:#b8c8ff; --ecd-inkblue:#c9d5ff; }
 @media (prefers-color-scheme:dark) {
-  html:not([data-theme=light]) .lesson5-pilot { --ecd-paper:#171d35; --ecd-border:#374366; --ecd-title:#b8c8ff; --ecd-inkblue:#c9d5ff; }
+  html:not([data-theme=light]) .course-folio { --ecd-paper:#171d35; --ecd-border:#374366; --ecd-title:#b8c8ff; --ecd-inkblue:#c9d5ff; }
 }
-.player.lesson5-pilot { grid-template-rows:auto minmax(0,1fr) auto; background:var(--bg); }
-.lesson5-pilot .ptop { background:#2346c4; color:#f7f9ff; border-bottom:4px solid #18358e; }
-.lesson5-pilot .ptop .wrap { max-width:840px; gap:12px; padding-block:10px; }
-.lesson5-pilot .ptop .wrap.pctx { padding-block:0 7px; }
-.lesson5-pilot .ptop .x { color:#fff; border-radius:8px; margin:0; min-width:44px; min-height:44px; }
-.lesson5-pilot .ptop .bar { height:8px; background:#ffffff42; }
-.lesson5-pilot .ptop .bar i { background:#f4d37b; transition:none; }
-.lesson5-pilot .pcount { color:#fff; font-size:13px; white-space:nowrap; }
-.lesson5-pilot .pctx-b { color:#fff; min-height:44px; font-weight:800; }
-.lesson5-pilot .pgoal { color:#e6edff; font-weight:600; }
-.lesson5-pilot .ptop :focus-visible { outline-color:#fff; }
-.lesson5-pilot .pbody { min-height:0; scrollbar-gutter:stable; }
-.lesson5-pilot .pbody .wrap { max-width:800px; gap:clamp(12px,2vw,24px); padding-block:clamp(20px,4vw,44px) 32px; min-width:0; container:lesson5 / inline-size; }
-.lesson5-pilot .pbody .wrap > * { min-width:0; overflow-wrap:anywhere; }
-.lesson5-pilot .pbody .kicker { color:var(--ecd-title); font-size:12px; letter-spacing:.095em; display:block; line-height:1.55; }
-.lesson5-pilot .pbody h2 { font-size:clamp(22px,3vw,32px); line-height:1.25; text-wrap:pretty; }
-.lesson5-pilot .pfoot { background:var(--surface); border-top:1px solid var(--ecd-border); }
-.lesson5-pilot .pfoot .wrap { max-width:800px; padding-block:12px; gap:12px; }
-.lesson5-pilot .pfoot.good { background:var(--good-soft); }
-.lesson5-pilot .pfoot.bad { background:var(--bad-soft); }
-.lesson5-pilot .pfoot.almost { background:var(--sun-soft); }
-.lesson5-pilot .pfoot.shown { background:var(--sunken); }
-.lesson5-pilot .pfoot .fb { max-height:max(80px,calc(36dvh - 116px)); padding:2px; line-height:1.45; }
-.lesson5-pilot .fb h3 { font-family:var(--body); font-size:19px; font-weight:800; }
-.lesson5-pilot .fb .ex { font-size:15px; color:var(--ink); }
-.lesson5-pilot .btn { min-height:48px; border-radius:10px; box-shadow:none; font-weight:800; line-height:1.3; }
-.lesson5-pilot .btn.good { background:var(--accent); color:var(--on-accent); }
-.lesson5-pilot .btn.ghost { background:transparent; border-color:var(--ecd-border); }
-.lesson5-pilot .btn:active:not(:disabled) { transform:scale(.985); }
-.lesson5-pilot :focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+.player.course-folio { grid-template-rows:auto minmax(0,1fr) auto; background:var(--bg); }
+.course-folio .ptop { background:#2346c4; color:#f7f9ff; border-bottom:4px solid #18358e; }
+.course-folio .ptop .wrap { max-width:840px; gap:12px; padding-block:10px; }
+.course-folio .ptop .wrap.pctx { padding-block:0 7px; }
+.course-folio .ptop .x { color:#fff; border-radius:8px; margin:0; min-width:44px; min-height:44px; }
+.course-folio .ptop .bar { height:8px; background:#ffffff42; }
+.course-folio .ptop .bar i { background:#f4d37b; transition:none; }
+.course-folio .pcount { color:#fff; font-size:13px; white-space:nowrap; }
+.course-folio .pctx-b { color:#fff; min-height:44px; font-weight:800; }
+.course-folio .pgoal { color:#e6edff; font-weight:600; }
+.course-folio .ptop :focus-visible { outline-color:#fff; }
+.course-folio .pbody { min-height:0; scrollbar-gutter:stable; }
+.course-folio .pbody .wrap { max-width:800px; gap:clamp(12px,2vw,24px); padding-block:clamp(20px,4vw,44px) 32px; min-width:0; container:course-folio / inline-size; }
+.course-folio .pbody .wrap > * { min-width:0; overflow-wrap:anywhere; }
+.course-folio .pbody .kicker { color:var(--ecd-title); font-size:12px; letter-spacing:.095em; display:block; line-height:1.55; }
+.course-folio .pbody h2 { font-size:clamp(22px,3vw,32px); line-height:1.25; text-wrap:pretty; }
+.course-folio .pfoot { background:var(--surface); border-top:1px solid var(--ecd-border); }
+.course-folio .pfoot .wrap { max-width:800px; padding-block:12px; gap:12px; }
+.course-folio .pfoot.good { background:var(--good-soft); }
+.course-folio .pfoot.bad { background:var(--bad-soft); }
+.course-folio .pfoot.almost { background:var(--sun-soft); }
+.course-folio .pfoot.shown { background:var(--sunken); }
+.course-folio .pfoot .fb { max-height:max(80px,calc(36dvh - 116px)); padding:2px; line-height:1.45; }
+.course-folio .fb h3 { font-family:var(--body); font-size:19px; font-weight:800; }
+.course-folio .fb .ex { font-size:15px; color:var(--ink); }
+.course-folio .btn { min-height:48px; border-radius:10px; box-shadow:none; font-weight:800; line-height:1.3; }
+.course-folio .btn.good { background:var(--accent); color:var(--on-accent); }
+.course-folio .btn.ghost { background:transparent; border-color:var(--ecd-border); }
+.course-folio .btn:active:not(:disabled) { transform:scale(.985); }
+.course-folio :focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
 
-.lesson5-pilot .wcard { background:var(--ecd-paper); border:1px solid var(--ecd-border); border-top:5px solid var(--accent); border-radius:4px 4px 16px 16px; box-shadow:none; padding:16px; gap:12px; min-width:0; }
-.lesson5-pilot .wcard .word { color:var(--ecd-inkblue); font-size:clamp(25px,4.3vw,42px); line-height:1.18; }
-.lesson5-pilot .wcard .word.long { font-size:clamp(23px,3vw,32px); }
-.lesson5-pilot .wpic { width:clamp(76px,18vw,132px); height:clamp(76px,18vw,132px); object-fit:contain; border-radius:8px; }
-.lesson5-pilot .pic { max-width:min(100%,300px); object-fit:contain; border-radius:12px; }
-.lesson5-pilot .wcard .tr { font-size:clamp(20px,2.4vw,27px); border-top:1px solid var(--ecd-border); line-height:1.35; }
-.lesson5-pilot .wcard .trap { padding:14px 16px; font-size:16px; background:var(--sun-soft); border-radius:8px; }
-.lesson5-pilot .aud button,.lesson5-pilot .wcard summary { min-height:44px; border-radius:8px; font-size:14px; }
-.lesson5-pilot .lesson5-art { position:relative; display:block; padding:0; min-width:0; max-width:100%; border:0; background:transparent; border-radius:12px; cursor:zoom-in; }
-.lesson5-pilot .lesson5-art-big { width:min(100%,190px); justify-self:center; }
-.lesson5-pilot .wcard.big .lesson5-art .pic { width:100%; max-width:100%; }
-.lesson5-pilot .lesson5-art > span { position:absolute; right:6px; bottom:6px; display:grid; place-items:center; width:30px; height:30px; border:1px solid var(--ecd-border); border-radius:8px; background:var(--surface); color:var(--ecd-title); font-size:23px; line-height:1; }
+.course-folio .wcard { background:var(--ecd-paper); border:1px solid var(--ecd-border); border-top:5px solid var(--accent); border-radius:4px 4px 16px 16px; box-shadow:none; padding:16px; gap:12px; min-width:0; }
+.course-folio .wcard .word { color:var(--ecd-inkblue); font-size:clamp(25px,4.3vw,42px); line-height:1.18; }
+.course-folio .wcard .word.long { font-size:clamp(23px,3vw,32px); }
+.course-folio .wpic { width:clamp(76px,18vw,132px); height:clamp(76px,18vw,132px); object-fit:contain; border-radius:8px; }
+.course-folio .pic { max-width:min(100%,300px); object-fit:contain; border-radius:12px; }
+.course-folio .wcard .tr { font-size:clamp(20px,2.4vw,27px); border-top:1px solid var(--ecd-border); line-height:1.35; }
+.course-folio .wcard .trap { padding:14px 16px; font-size:16px; background:var(--sun-soft); border-radius:8px; }
+.course-folio .aud button,.course-folio .wcard summary { min-height:44px; border-radius:8px; font-size:14px; }
+.course-folio .folio-art { position:relative; display:block; padding:0; min-width:0; max-width:100%; border:0; background:transparent; border-radius:12px; cursor:zoom-in; }
+.course-folio .folio-art-big { width:min(100%,190px); justify-self:center; }
+.course-folio .folio-art-qpic { justify-self:center; }
+.course-folio .folio-art-qpic .qpic { max-width:100%; object-fit:contain; }
+.course-folio .folio-art-rowpic { display:inline-block; vertical-align:middle; }
+.course-folio .folio-art-rowpic > span { width:18px; height:18px; right:1px; bottom:1px; font-size:15px; border-radius:5px; }
+.course-folio .wcard.big .folio-art .pic { width:100%; max-width:100%; }
+.course-folio .folio-art > span { position:absolute; right:6px; bottom:6px; display:grid; place-items:center; width:30px; height:30px; border:1px solid var(--ecd-border); border-radius:8px; background:var(--surface); color:var(--ecd-title); font-size:23px; line-height:1; }
 /* The query measures usable content width, not device width. Compact is the safe default. */
-@container lesson5 (min-width:700px) {
-  .lesson5-pilot .wcard { padding:32px; gap:16px; }
-  .lesson5-pilot .wcard.big { grid-template-columns:minmax(0,43%) minmax(0,1fr); column-gap:24px; align-items:start; }
-  .lesson5-pilot .wcard.big > .lesson5-art { grid-column:1; grid-row:1/span 6; align-self:start; width:100%; }
-  .lesson5-pilot .wcard.big > :not(.lesson5-art) { grid-column:2; min-width:0; }
+@container course-folio (min-width:700px) {
+  .course-folio .wcard { padding:32px; gap:16px; }
+  .course-folio .wcard.big { grid-template-columns:minmax(0,43%) minmax(0,1fr); column-gap:24px; align-items:start; }
+  .course-folio .wcard.big > .folio-art { grid-column:1; grid-row:1/span 6; align-self:start; width:100%; }
+  .course-folio .wcard.big > :not(.folio-art) { grid-column:2; min-width:0; }
 }
-.lesson5-pilot .lesson5-art-dialog { margin:auto; padding:16px; width:min(560px,calc(100% - 32px)); max-height:calc(100dvh - 32px); overflow:auto; border:1px solid var(--ecd-border); border-radius:12px; background:var(--surface); color:var(--ink); }
-.lesson5-pilot .lesson5-art-dialog[open] { display:grid; gap:12px; justify-items:center; }
-.lesson5-pilot .lesson5-art-dialog .btn { justify-self:end; }
-.lesson5-pilot .lesson5-art-dialog img { max-width:100%; width:min(100%,480px); max-height:calc(100dvh - 125px); object-fit:contain; border-radius:8px; }
-.lesson5-pilot .lesson5-art-dialog::backdrop { background:#101a37b8; }
+.course-folio .folio-art-dialog { margin:auto; padding:16px; width:min(560px,calc(100% - 32px)); max-height:calc(100dvh - 32px); overflow:auto; border:1px solid var(--ecd-border); border-radius:12px; background:var(--surface); color:var(--ink); }
+.course-folio .folio-art-dialog[open] { display:grid; gap:12px; justify-items:center; }
+.course-folio .folio-art-dialog .btn { justify-self:end; }
+.course-folio .folio-art-dialog img { max-width:100%; width:min(100%,480px); max-height:calc(100dvh - 125px); object-fit:contain; border-radius:8px; }
+.course-folio .folio-art-dialog::backdrop { background:#101a37b8; }
 
-.lesson5-pilot .theory { gap:20px; font-size:clamp(16px,1.5vw,18px); line-height:1.6; }
-.lesson5-pilot .theory h3 { font-size:clamp(18px,2vw,23px); color:var(--ecd-inkblue); padding-top:12px; border-top:1px solid var(--ecd-border); margin-top:0; }
-.lesson5-pilot .theory :is(.box,.cmp-card,.sent,ol.steps li) { box-shadow:none; border-radius:10px; min-width:0; overflow-wrap:anywhere; }
-.lesson5-pilot .theory .box { padding:16px 20px; }
-.lesson5-pilot .theory .cmp-card { border:1px solid var(--ecd-border); }
-.lesson5-pilot .theory :is(.cmp-head,.pair .pw) { font-size:clamp(19px,3vw,26px); overflow-wrap:anywhere; min-height:44px; }
-.lesson5-pilot .theory :is(.exw,summary) { min-height:44px; }
-.lesson5-pilot .tbl table { table-layout:auto; max-width:100%; font-size:15px; overflow-wrap:anywhere; }
-.lesson5-pilot .tbl td { padding:10px 8px; min-width:0; }
-.lesson5-pilot .theory .dlg { gap:12px; min-width:0; }
-.lesson5-pilot .dlg-panel { padding:8px 0; gap:8px; flex-wrap:wrap; }
-.lesson5-pilot .dlg-panel button { min-height:44px; border-radius:8px; }
-.lesson5-pilot .dlg-speed { border-radius:8px; }
-.lesson5-pilot .dlg-speed button { min-width:44px; }
-.lesson5-pilot .msg { max-width:100%; min-width:0; gap:4px 8px; }
-.lesson5-pilot .msg .bubble { background:var(--surface); border:1px solid var(--ecd-border); gap:8px; min-width:0; }
-.lesson5-pilot .msg.r .bubble { background:var(--accent-soft); }
-.lesson5-pilot .msg.t1 .who { color:color-mix(in srgb,var(--sun) 36%,var(--ink)); }
-.lesson5-pilot .msg.on .bubble { outline:2px solid var(--accent); outline-offset:1px; padding:8px 10px; background:var(--accent-soft); }
-.lesson5-pilot .msg.on .who { font-weight:800; color:var(--accent); }
-.lesson5-pilot .lplay { width:44px; height:44px; margin:0; border-radius:8px; }
-.lesson5-pilot .bubble .es { font-size:17px; overflow-wrap:anywhere; }
-.lesson5-pilot .prompt { gap:16px; }
-.lesson5-pilot .prompt .q { font-size:clamp(19px,2.4vw,28px); line-height:1.4; font-family:var(--body); overflow-wrap:anywhere; }
-.lesson5-pilot .opt { border:1.5px solid var(--ecd-border); border-radius:10px; box-shadow:none; min-height:58px; grid-template-columns:32px minmax(0,1fr); font-size:17px; gap:12px; overflow-wrap:anywhere; }
-.lesson5-pilot .opt.right { border-color:var(--good); }
-.lesson5-pilot .opt.wrong { border-color:var(--bad); }
-.lesson5-pilot .field { border:2px solid var(--ecd-border); border-radius:10px; min-height:56px; }
-.lesson5-pilot .chars { display:flex; flex-wrap:wrap; gap:6px; }
-.lesson5-pilot .chars button { min-width:40px; min-height:44px; }
-.lesson5-pilot :is(.mt,.tok,.sg) { box-shadow:none; border-radius:10px; min-height:52px; overflow-wrap:anywhere; }
-.lesson5-pilot .listen.off .two { grid-template-columns:minmax(0,1fr); gap:8px; }
-.lesson5-pilot .srcbox { border-radius:10px; min-width:0; overflow-wrap:anywhere; }
-.lesson5-pilot :is(.srcbox summary,.linkbtn) { min-height:44px; }
-.lesson5-pilot.result { max-width:840px; gap:20px; padding-block:32px; min-width:0; }
-.lesson5-pilot.result .panel { border-radius:10px; box-shadow:none; padding:clamp(14px,3vw,24px); }
-.lesson5-pilot.result .medal { font-size:48px; }
-.lesson5-pilot.result .cells { gap:8px; }
-.lesson5-pilot.result .cell { border-radius:8px; min-width:0; overflow-wrap:anywhere; }
-.lesson5-pilot.result .cell b { font-size:clamp(17px,3vw,24px); }
-.lesson5-pilot.result h2 { text-wrap:pretty; font-size:clamp(22px,3vw,30px); }
+.course-folio .theory { gap:20px; font-size:clamp(16px,1.5vw,18px); line-height:1.6; }
+.course-folio .theory h3 { font-size:clamp(18px,2vw,23px); color:var(--ecd-inkblue); padding-top:12px; border-top:1px solid var(--ecd-border); margin-top:0; }
+.course-folio .theory :is(.box,.cmp-card,.sent,ol.steps li) { box-shadow:none; border-radius:10px; min-width:0; overflow-wrap:anywhere; }
+.course-folio .theory .box { padding:16px 20px; }
+.course-folio .theory .cmp-card { border:1px solid var(--ecd-border); }
+.course-folio .theory :is(.cmp-head,.pair .pw) { font-size:clamp(19px,3vw,26px); overflow-wrap:anywhere; min-height:44px; }
+.course-folio .theory :is(.exw,summary) { min-height:44px; }
+.course-folio .tbl table { table-layout:auto; max-width:100%; font-size:15px; overflow-wrap:anywhere; }
+.course-folio .tbl td { padding:10px 8px; min-width:0; }
+.course-folio .theory .dlg { gap:12px; min-width:0; }
+.course-folio .dlg-panel { padding:8px 0; gap:8px; flex-wrap:wrap; }
+.course-folio .dlg-panel button { min-height:44px; border-radius:8px; }
+.course-folio .dlg-speed { border-radius:8px; }
+.course-folio .dlg-speed button { min-width:44px; }
+.course-folio .msg { max-width:100%; min-width:0; gap:4px 8px; }
+.course-folio .msg .bubble { background:var(--surface); border:1px solid var(--ecd-border); gap:8px; min-width:0; }
+.course-folio .msg.r .bubble { background:var(--accent-soft); }
+.course-folio .msg.t1 .who { color:color-mix(in srgb,var(--sun) 36%,var(--ink)); }
+.course-folio .msg.on .bubble { outline:2px solid var(--accent); outline-offset:1px; padding:8px 10px; background:var(--accent-soft); }
+.course-folio .msg.on .who { font-weight:800; color:var(--accent); }
+.course-folio .lplay { width:44px; height:44px; margin:0; border-radius:8px; }
+.course-folio .bubble .es { font-size:17px; overflow-wrap:anywhere; }
+.course-folio .prompt { gap:16px; }
+.course-folio .prompt .q { font-size:clamp(19px,2.4vw,28px); line-height:1.4; font-family:var(--body); overflow-wrap:anywhere; }
+.course-folio .opt { border:1.5px solid var(--ecd-border); border-radius:10px; box-shadow:none; min-height:58px; grid-template-columns:32px minmax(0,1fr); font-size:17px; gap:12px; overflow-wrap:anywhere; }
+.course-folio .opt.right { border-color:var(--good); }
+.course-folio .opt.wrong { border-color:var(--bad); }
+.course-folio .field { border:2px solid var(--ecd-border); border-radius:10px; min-height:56px; }
+.course-folio .chars { display:flex; flex-wrap:wrap; gap:6px; }
+.course-folio .chars button { min-width:40px; min-height:44px; }
+.course-folio :is(.mt,.tok,.sg) { box-shadow:none; border-radius:10px; min-height:52px; overflow-wrap:anywhere; }
+.course-folio .listen.off .two { grid-template-columns:minmax(0,1fr); gap:8px; }
+.course-folio .srcbox { border-radius:10px; min-width:0; overflow-wrap:anywhere; }
+.course-folio :is(.srcbox summary,.linkbtn) { min-height:44px; }
+.course-folio :is(.prompt,.theory,.dlg,.reading,.conv,.whead,.wbody,.opts,.match,.mcol,.bank,.answer-line,.sgroups,.sg,.scard,.mf,.slot,.wbox,.cofield,.cosample,.cocheck,.two,.row2) { min-width:0; overflow-wrap:anywhere; }
+.course-folio :is(.opt,.mt,.tok,.sg,.scard,.slot,.field,.cofield) { max-width:100%; }
+.course-folio :is(.cofield,.field) { width:100%; }
+.course-folio .reading { padding:clamp(12px,2vw,22px); border:1px solid var(--ecd-border); border-radius:10px; box-shadow:none; }
+.course-folio :is(.mission,.cardsbox,.cosample,.scard,.answer-line,.mf) { box-shadow:none; border-radius:10px; }
+.course-folio .reading > .row { flex-wrap:wrap; }
+.course-folio :is(.cmp-head,.cmp-text,.cmp-label,.pair,.pairs,.cards,.sent,.exw,.tb,.cond,.tbl th,.tbl td) { min-width:0; overflow-wrap:anywhere; }
+.course-folio .tbl { max-width:100%; }
+.course-folio .tbl table { table-layout:fixed; }
+.course-folio .tbl td { overflow-wrap:anywhere; }
+.course-folio .tbl :is(img,button) { max-width:100%; }
+.course-folio .ptop .pctx-b { max-width:100%; }
+/* Source and response form one composition. On narrow containers, retain their
+   original DOM order and stack, regardless of the viewport or surrounding shell. */
+.course-folio .prompt:has(> .srcbox) { display:grid; grid-template-columns:minmax(0,1fr); }
+.course-folio .prompt:has(> .srcbox) > * { grid-column:auto; grid-row:auto; position:static; }
+.course-folio .opts.grid2 { grid-template-columns:minmax(0,1fr); }
+@container course-folio (min-width:700px) {
+  .course-folio .opts.grid2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .course-folio .prompt:has(> .srcbox) { grid-template-columns:minmax(0,1fr) minmax(0,42%); align-items:start; column-gap:20px; }
+  .course-folio .prompt:has(> .srcbox) > .srcbox { grid-column:2; grid-row:1/span 8; }
+  .course-folio .prompt:has(> .srcbox) > :not(.srcbox) { grid-column:1; }
+}
+@container course-folio (max-width:430px) {
+  .course-folio .cmp.small .cmp-row { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .course-folio .cmp.small .cmp-row.n1 { grid-template-columns:minmax(0,1fr); }
+  .course-folio .cmp.big .cmp-row.hasex { grid-template-columns:minmax(0,1fr); }
+  .course-folio .whead { flex-wrap:wrap; }
+  .course-folio .wcard .wbody { flex:1 1 145px; }
+  .course-folio .sgroups { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+.course-folio.result { max-width:840px; gap:20px; padding-block:32px; min-width:0; }
+.course-folio.result .panel { border-radius:10px; box-shadow:none; padding:clamp(14px,3vw,24px); }
+.course-folio.result .medal { font-size:48px; }
+.course-folio.result .cells { gap:8px; }
+.course-folio.result .cell { border-radius:8px; min-width:0; overflow-wrap:anywhere; }
+.course-folio.result .cell b { font-size:clamp(17px,3vw,24px); }
+.course-folio.result h2 { text-wrap:pretty; font-size:clamp(22px,3vw,30px); }
 @media (max-width:420px) {
-  .lesson5-pilot .cmp.small .cmp-row.n3,.lesson5-pilot.result .cells { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .lesson5-pilot.result .cell:last-child { grid-column:1/-1; }
+  .course-folio .cmp.small .cmp-row.n3,.course-folio.result .cells { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .course-folio.result .cell:last-child { grid-column:1/-1; }
 }
 @media (max-height:700px) {
-  .lesson5-pilot .pbody .wrap { padding-block:14px 20px; gap:12px; }
-  .lesson5-pilot .ptop .wrap { padding-block:4px; }
+  .course-folio .pbody .wrap { padding-block:14px 20px; gap:12px; }
+  .course-folio .ptop .wrap { padding-block:4px; }
 }
 @media (hover:hover) {
-  .lesson5-pilot :is(.opt,.mt):not(:disabled):hover { border-color:var(--accent); }
-  .lesson5-pilot .btn:not(:disabled):hover { filter:brightness(.96); }
+  .course-folio :is(.opt,.mt):not(:disabled):hover { border-color:var(--accent); }
+  .course-folio .btn:not(:disabled):hover { filter:brightness(.96); }
 }
 @media (prefers-reduced-motion:no-preference) {
-  .lesson5-pilot .fb h3 { animation:lesson5-appear .16s ease-out both; }
-  .lesson5-pilot :is(.opt,.btn) { transition:transform .12s ease-out; }
+  .course-folio .fb h3 { animation:folio-appear .16s ease-out both; }
+  .course-folio :is(.opt,.btn) { transition:transform .12s ease-out; }
 }
-@keyframes lesson5-appear { from { transform:translateY(3px); opacity:.72; } to { transform:translateY(0); opacity:1; } }
+@keyframes folio-appear { from { transform:translateY(3px); opacity:.72; } to { transform:translateY(0); opacity:1; } }
 @media (prefers-reduced-motion:reduce) {
-  .lesson5-pilot,.lesson5-pilot *,.lesson5-pilot *::before,.lesson5-pilot *::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; }
-  .lesson5-pilot .btn:active:not(:disabled) { transform:none; }
+  .course-folio,.course-folio *,.course-folio *::before,.course-folio *::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; }
+  .course-folio .btn:active:not(:disabled) { transform:none; }
 }
 /* самостоятельные уроки грамматики */
 .grammar-section { margin: 20px 0; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
@@ -4940,14 +5009,18 @@ function courseView() {
   const ci = currentIndex(), L = LESSONS[ci], due = dueWords().length;
   const lv = view.level || levelOf(ci);
   const doneN = LESSONS.filter((_, i) => isDone(i)).length;
+  const folio = ["A0", "A1"].includes(lv);
+  const selected = folio && lv !== levelOf(ci) ? LESSONS.findIndex((_, i) => levelOf(i) === lv && !isDone(i) && isOpen(i)) : -1;
+  const next = selected >= 0 ? LESSONS[selected] : L;
   let html = `<button class="btn ghost sm back" data-tab="home">← Уровни</button><section class="hero">
-    <span class="eyebrow">${doneN === LESSONS.length ? "Курс пройден, можно повторять" : doneN ? "Продолжить" : "Начать с нуля"}</span>
-    <h2>Урок ${L.n}. ${esc(L.title)}</h2>
-    <div class="meta"><span>${stepTitle(L)}</span><span>Тема ${L.unit}</span></div>
-    ${unitClosed(ci) ? `<button class="btn wide" disabled>Следующая тема скоро откроется</button>`
+    <span class="eyebrow">${doneN === LESSONS.length ? "Курс пройден, можно повторять" : folio ? selected >= 0 ? `Следующий доступный урок · ${lv}` : `Следующий шаг курса · ${levelOf(ci)}` : doneN ? "Продолжить" : "Начать с нуля"}</span>
+    <h2>Урок ${next.n}. ${esc(next.title)}</h2>
+    <div class="meta"><span>${stepTitle(next)}</span><span>Тема ${next.unit}</span></div>
+    ${selected >= 0 ? `<button class="btn wide" data-lesson="${selected}">Продолжить ${lv}</button><p class="map-note">Следующий незавершённый урок всего курса — ${levelOf(ci)}.</p><button class="btn ghost wide" data-lesson="${ci}" ${unitClosed(ci) ? "disabled" : ""}>К общему шагу · ${levelOf(ci)}: ${esc(L.title)}</button>` : unitClosed(ci) ? `<button class="btn wide" disabled>Следующая тема скоро откроется</button>`
       : `<button class="btn wide" data-lesson="${ci}">${doneN ? "Продолжить" : "Начать"}</button>`}
     <div class="level-bar"><div class="lb"><span>Уровень ${lv}</span><span>${levelStats(lv).done} из ${levelStats(lv).n} уроков</span></div><div class="bar"><i style="width:${Math.round(levelStats(lv).done / levelStats(lv).n * 100)}%"></i></div></div>
   </section>`;
+  if (folio) html = `<header class="map-heading"><span class="eyebrow">Основной курс · Маршрут ${lv}</span><h1>Уровень ${lv}</h1><p class="muted">${levelStats(lv).done} из ${levelStats(lv).n} уроков пройдено</p></header>${html}<details class="map-topics"><summary>Темы уровня ${lv}</summary><nav aria-label="Темы уровня">${COURSE.units.filter(U => U.level === lv && LESSONS.some(L => L.unit === U.number)).map(U => `<button type="button" data-topic-jump="${U.number}"><span>Тема ${U.number}</span>${esc(U.title)}</button>`).join("")}</nav></details>`;
   if (!doneN && !P.joined) html += `<button class="btn ghost wide" style="margin-top:12px" data-join>Я уже учусь в канале</button>`;
   if (due) html += `<div class="notice">🔁 Пора повторить ${words(due)}<button class="btn" data-review="due">Повторить</button></div>`;
   // Обновлённые уроки: старое прохождение сохранено, но новые цели подтверждаются только новой версией.
@@ -4964,18 +5037,19 @@ function courseView() {
       ${U.goals.length && !locked ? `<ul class="goals">${U.goals.map(g => `<li>${esc(g)}</li>`).join("")}</ul>` : ""}
       <ol class="path">${idx.map(i => {
         const L = LESSONS[i], d = P.done[L.id], open = isOpen(i), cur = i === ci && !d;
-        const cls = d ? "done" : cur ? "current" : open ? "open" : "locked";
-        const right = d ? `<span class="stars" aria-label="${d.stars} из 3">${"★".repeat(d.stars)}${"☆".repeat(3 - d.stars)}</span>` : cur ? `<span class="go">Начать</span>` : open ? "" : "🔒";
+        const recommended = folio && selected >= 0 ? i === selected : cur;
+        const cls = d ? "done" : (folio ? recommended && open : cur) ? "current" : open ? "open" : "locked";
+        const right = d ? `<span class="stars" aria-label="${d.stars} из 3">${"★".repeat(d.stars)}${"☆".repeat(3 - d.stars)}</span>` : (folio ? recommended && open : cur) ? `<span class="go">Начать</span>` : open ? folio ? `<span class="map-state">Доступен</span>` : "" : folio ? `<span class="map-state">🔒 Закрыт</span>` : "🔒";
         const prevL = LESSONS[i - 1], gate = !d && !open && prevL?.check === "control" && !P.done[prevL.id];
         const note = isOutdated(i) ? `<small class="upd">🆕 Урок обновлён — пройти новую версию</small>`
           : d && P.ver[L.id]?.noaudio ? `<small class="upd">🔇 Пройден без звука — аудирование не подтверждено</small>`
           : gate ? `<small class="upd">🔒 Откроется после итога «${esc(prevL.title)}»: нужно ${PASS * 100} %</small>`
           : L.check === "control" && !d && P.ctl[L.id] ? `<small class="upd">Лучший результат ${P.ctl[L.id].best} %, нужно ${PASS * 100} %</small>` : "";
-        return `<li><button class="step ${cls}" data-lesson="${i}"><span class="node">${d ? "✓" : L.emoji}</span>
+        return `<li><button class="step ${cls}" data-lesson="${i}"${folio && recommended && open ? ' aria-current="step"' : ""}><span class="node">${d ? "✓" : L.emoji}</span>
           <span class="t"><b>${L.n}. ${esc(L.title)}</b><small>${rowNote(L)}</small>${note}</span>${right}</button></li>`;
       }).join("")}</ol></section>`;
   }
-  return html;
+  return folio ? `<div class="course-folio course-folio-map">${html}</div>` : html;
 }
 
 function reviewView() {
@@ -5107,7 +5181,7 @@ function blockHTML(b) {
     case "list": return b.steps ? stepsHTML(b.steps) : `<ul>${b.items.map(x => `<li>${x}</li>`).join("")}</ul>`;
     case "cando": return box("cando-box", "Теперь вы умеете", `<ul class="cando">${b.items.map(x => `<li>${x}</li>`).join("")}</ul>`);
     case "examples": return `<div class="box">${b.title ? `<span class="lbl">${b.title}</span>` : ""}<ul class="exl">${b.items.map(([es, ru, sp]) => `<li>${playBtn(sp)}<span><span class="es">${es}</span><small>${ru}</small></span></li>`).join("")}</ul></div>`;
-    case "table": return `<div class="tbl"><table>${b.title ? `<caption>${b.title}</caption>` : ""}${b.rows.map((r, ri) => `<tr>${r.map((c, ci) => `<td>${ci === 0 && b.rowpics?.[ri] ? `<img class="rowpic" src="${b.rowpics[ri]}" alt="">` : ""}${c}</td>`).join("")}</tr>`).join("")}</table></div>`;
+    case "table": return `<div class="tbl"><table>${b.title ? `<caption>${b.title}</caption>` : ""}${b.rows.map((r, ri) => `<tr>${r.map((c, ci) => `<td>${ci === 0 && b.rowpics?.[ri] ? folioArtwork(b.rowpics[ri], "rowpic") : ""}${c}</td>`).join("")}</tr>`).join("")}</table></div>`;
     case "conjugation": {
       const who = ["yo", "tú", "él / ella / usted", "nosotros", "vosotros", "ellos / ustedes"];
       return `<div class="tbl"><table><caption>${b.title || `${esc(b.verb)}${b.ru ? " — " + b.ru : ""}`}</caption>${b.forms.map((f, k) => `<tr><td class="muted">${who[k]}</td><td class="es">${esc(f)}</td><td style="width:44px">${playBtn(f)}</td></tr>`).join("")}</table></div>`;
@@ -5122,19 +5196,29 @@ function blockHTML(b) {
 
 // Карточка слова: картинка (рядом или над словом — по типу слова) или значок, слово, транскрипция, «Слушать» и
 // «Медленно», перевод. «На заметку» — только важное (noteMain), остальное свёрнуто в «Подробнее» (noteMore).
-// ECD 2.0 pilot: use the stable lesson identifier, never the display index alone.
-function lesson5Pilot(session = S) {
+// ECD 2.0: only real A0/A1 lessons and their results; other study modes retain their UI.
+function courseFolio(session = S) {
   return !!session && (session.kind === "lesson" || (session.kind === "result" && session.from === "lesson")) &&
-    LESSONS[session.li]?.id === "saludos/vocab1" && levelOf(session.li) === "A0";
+    !!LESSONS[session.li]?.id && ["A0", "A1"].includes(levelOf(session.li));
+}
+
+function folioArtwork(src, cls, label = "") {
+  const picture = `<img class="${cls}" src="${esc(src)}" alt="">`;
+  return courseFolio() ? `<button type="button" class="folio-art ${cls === "pic" ? "folio-art-big" : cls === "wpic" ? "folio-art-small" : `folio-art-${cls}`}" data-folio-art aria-haspopup="dialog" aria-label="Увеличить иллюстрацию${label ? `: ${esc(label)}` : ""}">${picture}<span aria-hidden="true">⊕</span></button>` : picture;
+}
+
+function questionPic(es) {
+  const w = WORDS.get(es);
+  // Do not expose the answer in the name of an exercise illustration.
+  return courseFolio() && w?.img ? folioArtwork(w.img, "qpic") : wordPic(es);
 }
 
 function wordCard(w) {
   const compact = w.img && !w.imgBig && ["noun", "adj", "word", "num"].includes(w.pos) && w.es.length <= 20;
   const kind = !w.img ? "emo" : compact ? "compact" : "big";
   const more = w.noteMore || [];
-  const pilot = lesson5Pilot();
-  const picture = cls => `<img class="${cls}" src="${w.img}" alt="">`;
-  const artwork = cls => pilot ? `<button type="button" class="lesson5-art ${cls === "pic" ? "lesson5-art-big" : "lesson5-art-small"}" data-lesson5-art aria-haspopup="dialog" aria-label="Увеличить иллюстрацию: ${esc(w.es)}">${picture(cls)}<span aria-hidden="true">⊕</span></button>` : picture(cls);
+  const pilot = courseFolio();
+  const artwork = cls => folioArtwork(w.img, cls, w.es);
   return `<div class="wcard ${kind}">
     ${kind === "big" ? artwork("pic") : ""}
     <div class="whead">${kind === "compact" ? artwork("wpic") : kind === "emo" ? `<span class="emo" aria-hidden="true">${esc(w.emoji)}</span>` : ""}
@@ -5164,7 +5248,7 @@ function stepBody(st) {
       else if (st.mode === "rec") prompt = `<span class="kicker">Что значит</span><div class="q"><span>${esc(st.word.emoji)} ${esc(st.word.es)}</span>${playBtn(st.say)}</div>`;
       else if (st.mode === "prod") prompt = `<span class="kicker">Как по-испански</span><div class="q">${esc(st.word.ru)}</div>`;
       else if (st.mode === "choose") prompt = `${srcPanel(st)}${kickerOf(st, st.say ? "Послушайте и выберите" : st.lines?.length ? "Что ответить?" : "Выберите ответ")}
-        ${st.img ? wordPic(st.img) : ""}${convHTML(st)}${st.q && st.lines?.length ? `<div class="q qtext">${st.q}</div>` : ""}${st.lines?.length ? chatHTML(st) : ""}
+        ${st.img ? questionPic(st.img) : ""}${convHTML(st)}${st.q && st.lines?.length ? `<div class="q qtext">${st.q}</div>` : ""}${st.lines?.length ? chatHTML(st) : ""}
         ${st.say ? listenHTML(st.say) : ""}
         ${st.q && !st.lines?.length ? `<div class="q qtext">${st.q}</div>` : ""}`;
       else prompt = `<span class="kicker">Послушайте и выберите</span><div class="listen"><div class="row2">${playBtn(st.say, "big")}${slowBtn(st.say)}</div></div>`;
@@ -5193,7 +5277,7 @@ function stepBody(st) {
     case "write": {
       const s = S.state, done = !!s.result, cls = done ? (s.result === "good" ? "right" : s.result === "helped" ? "almost" : "wrong") : s.flash ? "wrong" : "";
       const chars = ["á", "é", "í", "ó", "ú", "ü", "ñ"];
-      const head = `${srcPanel(st)}${kickerOf(st, st.say ? "Послушайте и напишите" : "Напишите")}${st.img ? wordPic(st.img) : ""}${convHTML(st)}
+      const head = `${srcPanel(st)}${kickerOf(st, st.say ? "Послушайте и напишите" : "Напишите")}${st.img ? questionPic(st.img) : ""}${convHTML(st)}
           ${st.say ? listenHTML(st.say) : ""}
           ${st.q ? `<div class="q qtext">${st.q}</div>` : ""}`;
       if (st.say && !audioOK(st) && !done) return `<div class="prompt">${head}</div>`;
@@ -5364,12 +5448,12 @@ function playerView() {
   // Шапка вместо титульного слайда: уровень, тема, номер и название урока, цель — одной-двумя строками.
   const ctx = L ? `${esc(levelOf(S.li) || "")} · Тема ${L.unit} · Урок ${L.n} · ${esc(L.title)}${L.goal ? `<span class="pgoal">🎯 ${esc(L.goal)}</span>` : ""}` : "Повторение";
   const total = S.steps.length, pct = Math.round(S.at / total * 100);
-  const pilot = lesson5Pilot();
-  return `<div class="player${pilot ? " lesson5-pilot" : ""}">
+  const pilot = courseFolio();
+  return `<div class="player${pilot ? " course-folio" : ""}">
     <div class="ptop"><div class="wrap"><button class="x" data-quit aria-label="Выйти из урока">×</button>${prevIndex() >= 0 ? '<button class="x prev" data-prev aria-label="Назад">←</button>' : ""}<div class="bar"><i style="width:${pct}%"></i></div><span class="pcount">${S.at + 1}/${total}</span></div>
       <div class="wrap pctx"><button class="pctx-b" data-ctx aria-expanded="false"${pilot ? "" : ' aria-label="Тема, урок и цель — показать полностью"'}>${ctx}</button></div></div>
     <div class="pbody"><div class="wrap">${stepBody(st)}</div></div>
-    ${stepFoot(st)}${pilot && st.type === "word" && st.word.img ? `\n    <dialog class="lesson5-art-dialog" aria-label="Иллюстрация: ${esc(st.word.es)}"><button type="button" class="btn ghost" data-lesson5-art-close autofocus>Закрыть</button><img src="${st.word.img}" alt="Иллюстрация: ${esc(st.word.es)}"></dialog>` : ""}
+    ${stepFoot(st)}${pilot ? `\n    <dialog class="folio-art-dialog" aria-label="Иллюстрация"><button type="button" class="btn ghost" data-folio-art-close autofocus>Закрыть</button><img alt="Иллюстрация"></dialog>` : ""}
   </div>`;
 }
 
@@ -5379,7 +5463,7 @@ function resultView() {
   const pct = Math.round(r.score * 100);
   const again = lesson ? `<button class="btn ${r.passed ? "ghost " : ""}wide" data-lesson="${r.li}" data-free>Пройти ещё раз</button>` : "";
   const home = `<button class="btn ghost wide" data-home>На карту курса</button>`;
-  const pilotClass = lesson5Pilot() ? " lesson5-pilot" : "";
+  const pilotClass = courseFolio() ? " course-folio" : "";
   // Ничего не оценено (все задания на слух отложены): урок не засчитан, это не ошибка ученика.
   if (!r.graded) return `<div class="wrap result${pilotClass}"><span class="medal">🔇</span><h2>${lesson ? "Урок не засчитан" : "Повторение не засчитано"}</h2>
     <p class="muted">Здесь нечего было проверить без звука: задания на слух отложены. Пройдите урок, когда звук заработает.</p>${again}${home}</div>`;
@@ -5821,15 +5905,28 @@ document.addEventListener("click", e => {
   const el = e.target.closest("button, .spoiler, [data-say], [data-line]");
   if (!el) return;
   const d = el.dataset;
-  if (lesson5Pilot() && "lesson5Art" in d) {
-    const modal = el.closest(".lesson5-pilot")?.querySelector(".lesson5-art-dialog");
-    if (modal && !modal.open) {
+  if (courseFolio() && "folioArt" in d) {
+    const modal = el.closest(".course-folio")?.querySelector(".folio-art-dialog");
+    const picture = el.querySelector("img");
+    if (modal && picture && !modal.open) {
+      modal.querySelector("img").src = picture.src;
+      modal.setAttribute("aria-label", el.getAttribute("aria-label").replace("Увеличить иллюстрацию", "Иллюстрация"));
+      modal.querySelector("img").alt = modal.getAttribute("aria-label");
       modal.addEventListener("close", () => { if (el.isConnected) el.focus({preventScroll: true}); }, {once: true});
       modal.showModal();
     }
     return;
   }
-  if (lesson5Pilot() && "lesson5ArtClose" in d) return el.closest("dialog")?.close();
+  if (courseFolio() && "folioArtClose" in d) return el.closest("dialog")?.close();
+  if ("topicJump" in d && el.closest(".course-folio-map")) {
+    const heading = document.getElementById(`unit-${d.topicJump}`);
+    if (heading) {
+      heading.setAttribute("tabindex", "-1");
+      heading.focus({preventScroll: true});
+      heading.scrollIntoView({block: "start", behavior: "instant"});
+    }
+    return;
+  }
   if ("gcheatRecall" in d || d.gcheatBlock != null) return gCheatAction(el);
   if ("ctx" in d) { const open = el.closest(".pctx").classList.toggle("full"); return el.setAttribute("aria-expanded", String(open)); }
   if ("retryData" in d) return dataRetry?.();
@@ -6048,9 +6145,9 @@ document.addEventListener("focusin", e => {
 });
 document.addEventListener("keydown", e => {
   // Do not let the lesson's global Enter shortcut advance behind the image modal,
-  // or replace native keyboard activation of controls in the pilot.
-  if (document.querySelector(".lesson5-art-dialog[open]")) return;
-  if (lesson5Pilot() && e.key === "Enter" && e.target.closest?.(".lesson5-pilot button, .lesson5-pilot summary")) return;
+  // or replace native keyboard activation of controls in the folio.
+  if (document.querySelector(".folio-art-dialog[open]")) return;
+  if (courseFolio() && e.key === "Enter" && e.target.closest?.(".course-folio button, .course-folio summary")) return;
   const bookTab = e.target.closest?.("[data-book-panel-tab]");
   if (bookTab && ["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) {
     e.preventDefault();

@@ -410,15 +410,28 @@ document.addEventListener("click", e => {
   const el = e.target.closest("button, .spoiler, [data-say], [data-line]");
   if (!el) return;
   const d = el.dataset;
-  if (lesson5Pilot() && "lesson5Art" in d) {
-    const modal = el.closest(".lesson5-pilot")?.querySelector(".lesson5-art-dialog");
-    if (modal && !modal.open) {
+  if (courseFolio() && "folioArt" in d) {
+    const modal = el.closest(".course-folio")?.querySelector(".folio-art-dialog");
+    const picture = el.querySelector("img");
+    if (modal && picture && !modal.open) {
+      modal.querySelector("img").src = picture.src;
+      modal.setAttribute("aria-label", el.getAttribute("aria-label").replace("Увеличить иллюстрацию", "Иллюстрация"));
+      modal.querySelector("img").alt = modal.getAttribute("aria-label");
       modal.addEventListener("close", () => { if (el.isConnected) el.focus({preventScroll: true}); }, {once: true});
       modal.showModal();
     }
     return;
   }
-  if (lesson5Pilot() && "lesson5ArtClose" in d) return el.closest("dialog")?.close();
+  if (courseFolio() && "folioArtClose" in d) return el.closest("dialog")?.close();
+  if ("topicJump" in d && el.closest(".course-folio-map")) {
+    const heading = document.getElementById(`unit-${d.topicJump}`);
+    if (heading) {
+      heading.setAttribute("tabindex", "-1");
+      heading.focus({preventScroll: true});
+      heading.scrollIntoView({block: "start", behavior: "instant"});
+    }
+    return;
+  }
   if ("gcheatRecall" in d || d.gcheatBlock != null) return gCheatAction(el);
   if ("ctx" in d) { const open = el.closest(".pctx").classList.toggle("full"); return el.setAttribute("aria-expanded", String(open)); }
   if ("retryData" in d) return dataRetry?.();
@@ -637,9 +650,9 @@ document.addEventListener("focusin", e => {
 });
 document.addEventListener("keydown", e => {
   // Do not let the lesson's global Enter shortcut advance behind the image modal,
-  // or replace native keyboard activation of controls in the pilot.
-  if (document.querySelector(".lesson5-art-dialog[open]")) return;
-  if (lesson5Pilot() && e.key === "Enter" && e.target.closest?.(".lesson5-pilot button, .lesson5-pilot summary")) return;
+  // or replace native keyboard activation of controls in the folio.
+  if (document.querySelector(".folio-art-dialog[open]")) return;
+  if (courseFolio() && e.key === "Enter" && e.target.closest?.(".course-folio button, .course-folio summary")) return;
   const bookTab = e.target.closest?.("[data-book-panel-tab]");
   if (bookTab && ["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) {
     e.preventDefault();
