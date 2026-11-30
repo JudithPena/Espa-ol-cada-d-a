@@ -11,7 +11,7 @@ function topBar() {
 function tabsBar() {
   const due = dueWords().length;
   const t = (id, ico, label, badge = "") => `<button class="tab" data-tab="${id}" ${view.tab === id ? 'aria-current="page"' : ""}><span class="ico">${ico}</span>${label}${badge}</button>`;
-  const homeTab = `<button class="tab" data-tab="home" ${["home", "grammar", "videos", "video-level", "video-series", "video", "books", "book-level", "book-chapters", "book"].includes(view.tab) ? 'aria-current="page"' : ""}><span class="ico">🏠</span>Главная</button>`;
+  const homeTab = `<button class="tab" data-tab="home" ${["home", "grammar", "grammar-reference", "videos", "video-level", "video-series", "video", "books", "book-level", "book-chapters", "book"].includes(view.tab) ? 'aria-current="page"' : ""}><span class="ico">🏠</span>Главная</button>`;
   return `<nav class="tabs" aria-label="Разделы"><div class="wrap">
     ${homeTab}${t("course", "🗺️", "Курс")}${t("review", "🔁", "Повторить", due ? `<span class="badge">${due > 99 ? "99+" : due}</span>` : "")}
     ${t("words", "📚", "Слова")}${t("stats", "📈", "Прогресс")}

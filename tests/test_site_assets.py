@@ -52,6 +52,8 @@ def test_deployment_budgets_and_lazy_catalogs(deployed):
     assert all('blocks' not in L and 'quiz' not in L for L in shell['lessons'])
     assert all('questions' not in g for u in shell['grammar'] for g in u['exercises'])
     assert shell['books'] == []
+    assert shell['grammarReference'] == {'available': True}
+    assert len(read(out, shell['resources']['reference'])['cards']) == 5
     assert all('blocks' not in t for b in read(out, shell['resources']['books']) for t in b['chapters'] + ([b['story']] if b.get('story') else []))
     assert 'data:image' not in (out / 'index.html').read_text()
     assert 'immutable' in (out / '_headers').read_text()
@@ -63,6 +65,7 @@ def test_hydration_preserves_every_field_and_answer(deployed):
     out, original_shell, full = deployed
     shell = copy.deepcopy(original_shell)
     shell['books'] = read(out, shell['resources']['books'])
+    shell['grammarReference'] = read(out, shell['resources']['reference'])
     shell['lessons'] = [L for ref in shell['resources']['levels'].values() for L in read(out, ref)['lessons']]
     for u in shell['grammar']:
         data = read(out, u['_data']); u.clear(); u.update(data)
@@ -78,6 +81,9 @@ def test_hydration_preserves_every_field_and_answer(deployed):
     write_theory_illustrations(full['grammar'], out)
     expected = Resources(out).images(full)
     expected_book_audio(expected['books'], out)
+    reference_audio = {}
+    for lesson in expected['lessons']:
+        reference_audio.update(lesson.get('recordedAudio', {}))
     for unit in expected['grammar']:
         audio_root = Path('content/grammar/audio')
         recording = audio_root / f'{unit["id"]}.mp3'
@@ -98,6 +104,10 @@ def test_hydration_preserves_every_field_and_answer(deployed):
                 assert (out / 'a' / f'{digest}.mp3').read_bytes() == source
             unit['recordedQuestions'] = manifest['questions']
             unit['recordedPreviews'] = manifest['previews']
+            reference_audio.update(unit['recordedAudio'])
+    from espanol.grammar_reference import reference_audio_texts
+    displayed = reference_audio_texts(expected['grammarReference'], include_curated=True)
+    expected['grammarReference']['audio'] = {key: value for key, value in reference_audio.items() if key in displayed}
     lessons = Path('content/video_lessons')
     study = study_videos(lessons, Resources(out))
     expected['videoSeries'] = study_video_series(lessons / 'series', study)

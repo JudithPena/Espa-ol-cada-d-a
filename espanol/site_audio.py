@@ -241,6 +241,10 @@ def audio_texts(data: dict) -> dict[str, tuple[str, str]]:
             add(seg.get("es"))
             for w in seg.get("words", []):
                 add(w.get("say"))
+    from .grammar_reference import reference_audio_texts
+    for text in sorted(reference_audio_texts(data.get("grammarReference"))):
+        if _spanish(text):
+            add(text)
     return out
 
 

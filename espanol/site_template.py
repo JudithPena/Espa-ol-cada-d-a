@@ -30,6 +30,7 @@ CSS_MODULES: tuple[str, ...] = (
     "styles/layout.css",
     "styles/lesson.css",
     "styles/grammar.css",
+    "styles/grammar_reference.css",
 )
 
 JS_MODULES: tuple[str, ...] = (
@@ -37,6 +38,7 @@ JS_MODULES: tuple[str, ...] = (
     "js/course_engine.js",
     "js/home.js",
     "js/grammar_core.js",
+    "js/grammar_reference.js",
     "js/books_videos.js",
     "js/course_views.js",
     "js/app.js",

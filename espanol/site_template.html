@@ -2119,6 +2119,76 @@ html.grammar-playing, html.grammar-playing body { overflow: hidden; }
 .gplayer[data-gdesign="bc"].is-short .gcontext-title { font:700 14px/1.3 var(--body); }
 .gplayer[data-gdesign="bc"].is-short .ptop .gcontext { padding-block:4px; }
 .gplayer[data-gdesign="bc"].is-short .pbody .wrap { padding-block:8px; }
+/* ECD design system: independent reference sheets, intentionally not the lesson player. */
+.ref-directions { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0; }
+.ref-directions .btn { min-height:50px;white-space:normal;line-height:1.3;padding:10px;box-shadow:none; }
+main>.wrap:has(.ref-page) { max-width:1280px;min-width:0; }
+.ref-page { --ref-end:#146a59;--ref-special:#8f4c00;--ref-end-soft:#e3f5ef;--ref-special-soft:#fff0d6;min-width:0; }
+:root[data-theme=dark] .ref-page { --ref-end:#8be2c7;--ref-special:#ffcb7b;--ref-end-soft:#143d36;--ref-special-soft:#3d301b; }
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ref-page { --ref-end:#8be2c7;--ref-special:#ffcb7b;--ref-end-soft:#143d36;--ref-special-soft:#3d301b; }}
+.ref-hero { background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--accent);border-radius:4px 4px 16px 16px;padding:clamp(16px,3vw,32px);margin-bottom:18px; }
+.ref-kicker { color:var(--accent);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.075em;margin-bottom:8px; }
+.ref-hero h2 { font-size:clamp(22px,3vw,34px);overflow-wrap:anywhere; }
+.ref-hero p { margin:8px 0 0;color:var(--muted); }
+.ref-catalog { display:grid;gap:24px;margin-top:16px; }
+.ref-catalog h3 { font-size:18px; }
+.ref-card { min-width:0;min-height:76px;box-shadow:none; }
+.ref-card small { white-space:normal; }
+.ref-card .mi { color:var(--accent); }
+.ref-label { display:block;margin:0 0 6px;font-weight:750;font-size:14px; }
+.ref-status { min-height:1.3em;color:var(--muted);font-size:13px;margin:5px 0 0; }
+.ref-actions { display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;align-items:start; }
+.ref-tools { grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px; }
+.ref-tools .btn,.ref-jumps .btn,.ref-related .btn { min-height:44px;box-shadow:none;white-space:normal; }
+.ref-select { width:100%;min-height:48px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:10px 12px;font:inherit; }
+.ref-legend { display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px;color:var(--muted);margin:14px 0; }
+.ref-legend > span { padding:5px 9px;border:1px solid var(--line);border-radius:8px; }
+.ref-ending { color:var(--ref-end);font-weight:800; }
+.ref-special { color:var(--ref-special);font-weight:800; }
+.ref-accent { text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px; }
+.ref-jumps { display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px; }
+.ref-jumps .btn { justify-content:start;text-align:left; }
+.ref-content { display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start; }
+.ref-block { background:var(--surface);border:1px solid var(--line);border-radius:12px;min-width:0;overflow:hidden;scroll-margin-top:90px; }
+.ref-block h3 { background:var(--accent-soft);border-bottom:1px solid var(--line);color:var(--accent);padding:14px;font-family:var(--body);font-size:18px;font-weight:800;line-height:1.4; }
+.ref-scroll { overflow:auto;max-width:100%;scrollbar-width:auto;scroll-margin-top:90px; }
+.ref-scroll:focus-visible { outline-offset:-3px; }
+.ref-long .ref-scroll { max-height:min(72vh,660px); }
+.ref-table { width:100%;border-collapse:separate;border-spacing:0;text-align:left;font-size:15px;line-height:1.45; }
+.ref-table th,.ref-table td { padding:9px 12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);vertical-align:top;min-width:94px;overflow-wrap:anywhere; }
+.ref-table thead th { position:sticky;top:0;z-index:1;background:var(--sunken);color:var(--ink);font-weight:800;font-size:13px;vertical-align:middle; }
+.ref-table tbody th { background:var(--surface);font-weight:700; }
+.ref-table tbody tr:nth-child(even) td,.ref-table tbody tr:nth-child(even) th { background:color-mix(in srgb,var(--sunken) 35%,var(--surface)); }
+.ref-table .ref-current-person { background:var(--ref-end-soft)!important; }
+.ref-table tr.ref-current-person>th,.ref-table tr.ref-current-person>td { background:var(--ref-end-soft); }
+.ref-table th:first-child { min-width:124px; }
+.ref-table th:last-child,.ref-table td:last-child { border-right:0; }
+.ref-table tr:last-child td,.ref-table tr:last-child th { border-bottom:0; }
+.ref-say,.ref-say-unavailable { display:inline-flex;align-items:baseline;gap:4px;vertical-align:baseline;max-width:100%;overflow-wrap:anywhere;text-align:left;line-height:1.45; }
+.ref-say { border:0;border-radius:6px;background:transparent;color:var(--ink);padding:3px 1px;font:inherit;font-weight:inherit;cursor:pointer; }
+.ref-say:hover { background:var(--accent-soft); }
+.ref-audio { color:var(--muted);font-size:11px;flex-shrink:0; }
+.ref-say .ref-audio { color:var(--accent); }
+.ref-translation { display:block;color:var(--muted);font-size:13px;font-weight:500;line-height:1.45;margin-top:4px; }
+.ref-note { margin:0;padding:12px 14px;border-top:1px solid var(--line);background:var(--bg);font-size:14px;line-height:1.55;color:var(--ink);overflow-wrap:anywhere; }
+.ref-related { margin:24px 0; }.ref-related h3 { font-size:18px;margin-bottom:12px; }.ref-related>div { display:flex;flex-wrap:wrap;gap:8px; }
+.ref-sources { margin:22px 0;overflow-wrap:anywhere; }.ref-sources summary { font-weight:750;cursor:pointer; }
+.ref-page[hidden],.ref-page [hidden] { display:none!important; }
+.ref-page:fullscreen,.ref-page.ref-expanded { width:100vw;height:100dvh;overflow:auto;background:var(--bg);color:var(--ink);padding:16px; }
+.ref-page.ref-expanded { position:fixed;inset:0;z-index:100; }
+@media(min-width:1040px){.ref-content { grid-template-columns:repeat(2,minmax(0,1fr)); }.ref-wide { grid-column:1/-1; }.ref-actions { grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto; }.ref-tools { grid-column:auto;align-self:center; }}
+@media(max-width:600px){.ref-actions,.ref-directions { grid-template-columns:minmax(0,1fr); }.ref-table th,.ref-table td { padding:8px 10px; }.ref-table th:first-child { min-width:110px; }.ref-table .ref-say { min-height:36px; }.ref-long .ref-scroll { max-height:64vh; }}
+@page ref-sheet { size:A4 landscape; margin:12mm; }
+@media print {
+  body:has(.ref-page) { background:#fff;color:#111;height:auto; }
+  body:has(.ref-page) .top,body:has(.ref-page) .tabs, .ref-page .back,.ref-actions,.ref-jumps,.ref-directions,.ref-related,.ref-sources,.ref-audio { display:none!important; }
+  body:has(.ref-page) main { padding:0; } main>.wrap:has(.ref-page) { max-width:none;padding:0; }
+  .ref-page { page:ref-sheet;--ref-end:#0a5f48;--ref-special:#803f00;width:auto!important;height:auto!important;position:static!important;overflow:visible!important;color:#111;background:#fff!important; }
+  .ref-content { display:block; }.ref-block { margin-bottom:10mm;break-inside:auto;overflow:visible; }
+  .ref-block h3 { break-after:avoid; }.ref-scroll,.ref-long .ref-scroll { max-height:none;overflow:visible; }
+  .ref-table { table-layout:auto;font-size:10pt; }.ref-table thead { display:table-header-group; }.ref-table thead th { position:static; }.ref-table tr { break-inside:avoid; }.ref-table th,.ref-table td { min-width:0;padding:4pt; }
+  .ref-table,.ref-note,.ref-hero { background:#fff;color:#111; }.ref-say { color:#111; }.ref-block h3,.ref-table thead th,.ref-table tbody th,.ref-table tbody td { color:#111; }
+}
 </style>
 
 <div id="app"></div>
@@ -2418,7 +2488,8 @@ function audioId(text, voice) {
   const key = clean(text), spoken = voice ? `@${voice}|${key}` : null;
   const recorded = LESSONS[S?.li]?.recordedAudio;
   const grammarRecording = grammarRecordingId(key);
-  return grammarRecording || (spoken && (recorded?.[spoken] || AUDIO[spoken])) || recorded?.[key] || AUDIO[key] || null;
+  const referenceRecording = typeof view !== "undefined" && view.tab === "grammar-reference" ? COURSE.grammarReference?.audio?.[key] : null;
+  return grammarRecording || referenceRecording || (spoken && (recorded?.[spoken] || AUDIO[spoken])) || recorded?.[key] || AUDIO[key] || null;
 }
 const canSay = (text, voice) => !!text && (!!audioId(text, voice) || (SPEECH && (TTS.voice || (pickVoice(), TTS.voice))));
 // Один плеер на всю страницу: новая запись всегда останавливает прежнюю, две дорожки сразу не звучат.
@@ -3727,7 +3798,7 @@ function topBar() {
 function tabsBar() {
   const due = dueWords().length;
   const t = (id, ico, label, badge = "") => `<button class="tab" data-tab="${id}" ${view.tab === id ? 'aria-current="page"' : ""}><span class="ico">${ico}</span>${label}${badge}</button>`;
-  const homeTab = `<button class="tab" data-tab="home" ${["home", "grammar", "videos", "video-level", "video-series", "video", "books", "book-level", "book-chapters", "book"].includes(view.tab) ? 'aria-current="page"' : ""}><span class="ico">🏠</span>Главная</button>`;
+  const homeTab = `<button class="tab" data-tab="home" ${["home", "grammar", "grammar-reference", "videos", "video-level", "video-series", "video", "books", "book-level", "book-chapters", "book"].includes(view.tab) ? 'aria-current="page"' : ""}><span class="ico">🏠</span>Главная</button>`;
   return `<nav class="tabs" aria-label="Разделы"><div class="wrap">
     ${homeTab}${t("course", "🗺️", "Курс")}${t("review", "🔁", "Повторить", due ? `<span class="badge">${due > 99 ? "99+" : due}</span>` : "")}
     ${t("words", "📚", "Слова")}${t("stats", "📈", "Прогресс")}
@@ -4004,6 +4075,135 @@ function gradeGrammar(unit, group, values) {
   save();
 }
 
+/* Read-only reference: the course state/XP/access rules are not part of this module. */
+const refData = () => COURSE.grammarReference || {};
+const refAvailable = () => !!(refData().available || refData().cards?.length);
+let refPerson = 0, refQuery = "";
+try { const n = Number(localStorage.getItem("ecd-reference-person")); if (Number.isInteger(n) && n >= 0 && n < 6) refPerson = n; } catch (_) {}
+const refNormalize = s => String(s ?? "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim();
+const refMatches = (text, query) => refNormalize(text).includes(refNormalize(query));
+const refCard = () => refData().cards?.find(c => c.id === view.reference);
+const REF_PRONOUNS = ["me","te","se","nos","os","se"];
+function refForm(verb, tense, person, allImpersonal = false, data = refData()) {
+  const v = data.verbs?.[verb]; if (!v) return null;
+  if (v.impersonal) {
+    if (!allImpersonal && person !== 2) return null;
+    const es=v[tense]?.[0];return es?{es, parts:[[es,"special"]]}:null;
+  }
+  if (verb === "haber-aux") { const es = v.presente[person]; return {es,parts:[[es,"special"]]}; }
+  const reflexive = verb.endsWith("se"), inf = reflexive ? verb.slice(0,-2) : verb;
+  const ending = inf.slice(-2).replace("ír","ir"), stem = inf.slice(0,-2);
+  const prefix = reflexive ? REF_PRONOUNS[person] + " " : "";
+  if (tense === "perfecto") {
+    const aux = data.verbs["haber-aux"].presente[person];
+    const suffix = ending === "ar" ? "ado" : "ido", part = v.part || stem + suffix;
+    const parts = [[prefix + aux + " ", "plain"]];
+    if (refNormalize(part) === refNormalize(stem + suffix)) parts.push([part.slice(0,-3),"plain"],[part.slice(-3),"ending"]);
+    else parts.push([part,"special"]);
+    return {es:prefix + aux + " " + part,parts};
+  }
+  const suffix = data.regularEndings?.[tense]?.[ending]?.[person];
+  if (!suffix) {const es=v[tense]?.[person];return es?{es,parts:[[es,"special"]]}:null;}
+  const normal = stem + suffix, form = v[tense]?.[person] || normal;
+  const parts = [[prefix,"plain"]];
+  if (form === normal) parts.push([stem,"plain"],[suffix,"ending"]);
+  else if (form.endsWith(suffix)) parts.push([form.slice(0,-suffix.length),"special"],[suffix,"ending"]);
+  else parts.push([form,"special"]);
+  return {es:prefix + form,parts};
+}
+function refTextParts(parts) {
+  return parts.map(([text,kind]) => {
+    const highlighted = esc(text).replace(/[áéíóúÁÉÍÓÚ]/g, c=>`<span class="ref-accent">${c}</span>`);
+    return kind === "plain" ? highlighted : `<span class="ref-${esc(kind)}">${highlighted}</span>`;
+  }).join("");
+}
+function refSpeak(text, markup = null) {
+  const exact = !!audioId(text), possible = exact || canSay(text);
+  const label = exact ? "Запись" : possible ? "Синтез речи (записи нет)" : "Озвучка недоступна";
+  const body = markup ?? esc(text);
+  return possible ? `<button type="button" class="ref-say" data-say="${esc(text)}" aria-label="${esc(text)} — ${label}" title="${label}"><span lang="es">${body}</span><span class="ref-audio" aria-hidden="true">${exact ? "▶" : "♪"}</span></button>` : `<span class="ref-say-unavailable"><span lang="es">${body}</span><span class="ref-audio" role="img" title="${label}" aria-label="${label}">—</span></span>`;
+}
+function refCell(cell) {
+  if (cell == null) return '<span class="muted" role="img" aria-label="Не употребляется">—</span>';
+  if (typeof cell === "string") return esc(cell);
+  let rendered;
+  if (cell.parts) rendered = refSpeak(cell.es,refTextParts(cell.parts));
+  else {
+    const parts = String(cell.es ?? "").split(/( · | \/ | → )/);
+    rendered = parts.map((s,i) => i%2 ? esc(s) : s.includes("+") ? `<span lang="es">${esc(s)}</span>` : refSpeak(s,refTextParts([[s,cell.special?"special":"plain"]]))).join("");
+  }
+  return rendered + (cell.ru ? `<small class="ref-translation">${esc(cell.ru)}</small>` : "");
+}
+function refVerbCell(verb) { const v=refData().verbs[verb]; return {es:v.label || verb,ru:v.ru}; }
+function refTableData(block) {
+  const d = refData(), people = d.people;
+  if (block.type === "table") return {columns:block.columns, rows:block.rows};
+  if (block.type === "paradigm") return {columns:["Лицо",...(block.labels || block.verbs.map(v=>d.verbs[v].label || v))], rows:people.map((p,i)=>[p,...block.verbs.map(v=>refForm(v,block.tense,i))]), rowPeople:true};
+  if (block.type === "verbs") return {columns:["Инфинитив",...people], rows:block.verbs.map(v=>[refVerbCell(v),...people.map((_,i)=>refForm(v,block.tense,i))]), columnPeople:true};
+  return {columns:["Инфинитив",...block.tenses.map(t=>d.tenseNames[t])], rows:block.verbs.map(v=>[refVerbCell(v),...block.tenses.map(t=>refForm(v,t,refPerson,true))])};
+}
+function refRowSearch(row) { return row.map(cell => typeof cell === "string" ? cell : cell ? `${cell.es || ""} ${cell.ru || ""}` : "").join(" "); }
+function refBlockHTML(block, card) {
+  const {columns,rows,rowPeople,columnPeople}=refTableData(block);
+  const personAttr=i=>i===refPerson ? ' class="ref-current-person"' : "";
+  const keywords=block.type === "comparison" ? "" : `${block.title} ${block.note || ""} ${columns.join(" ")}`;
+  return `<section class="ref-block${block.wide ? ' ref-wide' : ''}${rows.length>12?' ref-long':''}" id="ref-block-${esc(block.id)}" data-ref-section data-ref-keywords="${esc(keywords)}"><h3>${esc(block.title)}</h3>
+    <div class="ref-scroll" tabindex="0" role="region" aria-label="${esc(block.title)} — таблица"><table class="ref-table" aria-label="${esc(block.title)}"><thead><tr>${columns.map((c,i)=>`<th scope="col"${columnPeople && i>0?personAttr(i-1):""}>${esc(c)}</th>`).join("")}</tr></thead><tbody>${rows.map((row,i)=>`<tr data-ref-row data-ref-search="${esc(block.type==='comparison'?refRowSearch(row.slice(0,1)):refRowSearch(row))}"${rowPeople?personAttr(i):""}>${row.map((c,j)=>j===0?`<th scope="row">${refCell(c)}</th>`:`<td${columnPeople?personAttr(j-1):""}>${refCell(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${block.note?`<p class="ref-note">${esc(block.note)}</p>`:""}</section>`;
+}
+function grammarDirections(active) {
+  if (!refAvailable()) return "";
+  return `<nav class="ref-directions" aria-label="Разделы грамматики"><button class="btn ${active==='course'?'':'ghost'}" data-tab="grammar"${active==='course'?' aria-current="page"':''}>Грамматический курс</button><button class="btn ${active==='reference'?'':'ghost'}" data-ref-open=""${active==='reference'?' aria-current="page"':''}>Справочник грамматики</button></nav>`;
+}
+function refView() {
+  const d=refData(); if (!Array.isArray(d.cards)) return '<p class="muted">Справочник пока недоступен.</p>';
+  const card=refCard(); if (!card) view.reference=null;
+  const search=`<label for="ref-search" class="ref-label">${card?'Поиск в таблицах':'Поиск по справочнику'}</label><input id="ref-search" type="search" class="search" value="${esc(refQuery)}" placeholder="Глагол, перевод или правило" autocomplete="off"><p class="ref-status" role="status" id="ref-status"></p>`;
+  const person=`<label class="ref-label" for="ref-person">Грамматическое лицо</label><select id="ref-person" class="ref-select">${d.people.map((p,i)=>`<option value="${i}"${i===refPerson?' selected':''}>${esc(p)}</option>`).join("")}</select>`;
+  const head=`<button class="btn ghost sm back" ${card?'data-ref-open=""':'data-tab="grammar"'}>← ${card?'Все карты':'Грамматика'}</button><div class="ref-hero"><div class="ref-kicker">Справочник грамматики</div><h2>${card?esc(card.title):"Таблицы и правила"}</h2><p>${card?esc(card.subtitle):"Быстрое повторение без замков и оценки. Выберите тему."}</p></div>`;
+  if (!card) {
+    return `<article class="ref-page">${head}${grammarDirections('reference')}${search}<div class="ref-catalog">${d.categories.map(c=>{const cards=d.cards.filter(k=>k.category===c.id);if(!cards.length)return "";return `<section data-ref-category><h3>${esc(c.title)}</h3><div class="menu">${cards.map(k=>{const ids=k.blocks.flatMap(b=>b.verbs||[]);const hay=JSON.stringify(k)+ids.map(v=>JSON.stringify(d.verbs[v])).join(" ");return `<button class="mcard ref-card" data-ref-open="${esc(k.id)}" data-ref-card data-ref-search="${esc(hay)}"><span class="mi" aria-hidden="true">${k.category==='comparison'?'⇄':'▤'}</span><span><b>${esc(k.title)}</b><small>${esc(k.subtitle)}</small></span><span aria-hidden="true">›</span></button>`;}).join("")}</div></section>`;}).join("")}</div></article>`;
+  }
+  const unitLinks=card.units.map(n=>COURSE.grammar?.find(u=>u.number===n)).filter(Boolean).map(u=>`<button class="btn ghost sm" data-grammar="${esc(u.id)}">${u.number}. ${esc(u.title)}</button>`).join("");
+  return `<article class="ref-page" data-ref-map="${esc(card.id)}">${head}<div class="ref-actions"><div>${search}</div><div>${person}</div><div class="ref-tools"><button class="btn ghost sm" data-ref-full aria-pressed="false">Во весь экран</button><button class="btn ghost sm" data-ref-print>Печать / PDF</button></div></div><div class="ref-legend"><span class="ref-ending">Обычное окончание</span><span class="ref-special">Особая форма / основа</span><span class="ref-accent">Ти́льда (ударение)</span><span>▶ запись · ♪ синтез · — нет озвучки</span></div><nav class="ref-jumps" aria-label="Блоки карты">${card.blocks.map(b=>`<button class="btn ghost sm" data-ref-jump="${esc(b.id)}">${esc(b.title)}</button>`).join("")}</nav><div class="ref-content">${card.blocks.map(b=>refBlockHTML(b,card)).join("")}</div>${unitLinks?`<section class="ref-related"><h3>Связанные юниты курса</h3><div>${unitLinks}</div></section>`:""}<details class="ref-sources"><summary>Нормативные источники</summary>${d.sources.map(u=>`<p><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u)}</a></p>`).join("")}</details></article>`;
+}
+function refFilter() {
+  if (view.tab !== "grammar-reference") return;
+  const root=document.querySelector(".ref-page"); if (!root) return;
+  let count=0;
+  root.querySelectorAll("[data-ref-card]").forEach(el=>{el.hidden=!refMatches(el.dataset.refSearch,refQuery);if(!el.hidden)count++;});
+  root.querySelectorAll("[data-ref-category]").forEach(el=>{el.hidden=![...el.querySelectorAll("[data-ref-card]")].some(c=>!c.hidden);});
+  root.querySelectorAll("[data-ref-section]").forEach(section=>{
+    const all=!!section.dataset.refKeywords && refMatches(section.dataset.refKeywords,refQuery);let visible=0;
+    section.querySelectorAll("[data-ref-row]").forEach(row=>{row.hidden=!!refQuery&&!all&&!refMatches(row.dataset.refSearch,refQuery);if(!row.hidden)visible++;});
+    section.hidden=visible===0;count+=visible;
+  });
+  const status=root.querySelector("#ref-status"); if(status)status.textContent=refQuery?`Найдено: ${count}`:"";
+}
+function refChangePerson(value) {
+  const n=Number(value);if(!Number.isInteger(n)||n<0||n>=6)return;
+  refPerson=n;try{localStorage.setItem("ecd-reference-person",String(n));}catch(_){}
+  const card=refCard(), content=document.querySelector(".ref-content");if(card&&content){content.innerHTML=card.blocks.map(b=>refBlockHTML(b,card)).join("");refFilter();}
+}
+function refGo(id = null) {
+  refQuery="";view.tab="grammar-reference";view.grammar=null;view.reference=id||null;render();window.scrollTo(0,0);
+}
+function refHash() { return view.tab==="grammar-reference" ? "#grammar-reference"+(view.reference?"/"+encodeURIComponent(view.reference):"") : ""; }
+function refSync() {
+  const hash=typeof location==="undefined"?"":location.hash||"";
+  if(hash!=="#grammar-reference"&&!hash.startsWith("#grammar-reference/"))return false;
+  let id=null;try{id=decodeURIComponent(hash.split("/")[1]||"")||null;}catch(_){}
+  refQuery="";view.tab="grammar-reference";view.grammar=null;view.reference=id;return true;
+}
+function refJump(id) { const section=document.getElementById(`ref-block-${id}`);if(!section)return;if(section.hidden){refQuery="";const input=document.querySelector("#ref-search");if(input)input.value="";refFilter();}section.scrollIntoView({block:"start",behavior:"instant"});const heading=section.querySelector("h3");heading.tabIndex=-1;heading.focus({preventScroll:true}); }
+function refFullScreen(button) {
+  const page=button.closest(".ref-page");if(!page)return;
+  if(document.fullscreenElement===page){document.exitFullscreen?.();return;}
+  if(page.classList.contains("ref-expanded")){page.classList.remove("ref-expanded");button.setAttribute("aria-pressed","false");return;}
+  const fallback=()=>{page.classList.add("ref-expanded");button.setAttribute("aria-pressed","true");};
+  if(page.requestFullscreen)page.requestFullscreen().then(()=>button.setAttribute("aria-pressed","true"),fallback);else fallback();
+}
+document.addEventListener("fullscreenchange",()=>{const button=document.querySelector("[data-ref-full]"); if(button)button.setAttribute("aria-pressed",String(!!document.fullscreenElement));});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const page=document.querySelector(".ref-expanded");if(page){page.classList.remove("ref-expanded");page.querySelector("[data-ref-full]")?.setAttribute("aria-pressed","false");}}});
 const VIDEO_TABS = ["videos", "video-level", "video-series", "video"];
 const allVideosBack = '<button class="btn ghost sm back" data-tab="videos">← Все уровни</button>';
 const videoById = id => COURSE.videos.find(video => video.id === id);
@@ -5674,6 +5874,7 @@ function dataRefs() {
     const unit = COURSE.grammar.find(u => u.id === view.grammar);
     if (unit?._data) refs.push(unit._data);
   }
+  if (view.tab === "grammar-reference" && COURSE.resources?.reference) refs.push(COURSE.resources.reference);
   if (view.tab === "video") {
     const video = COURSE.videos.find(v => v.id === view.video);
     if (video?._data) refs.push(video._data);
@@ -5693,6 +5894,7 @@ function dataValidate(ref, value) {
     const expected = LESSONS.filter(L => L._data?.url === ref.url).map(L => L.id);
     valid &&= array(value.lessons) && value.lessons.length === expected.length && value.lessons.every((L, i) => L.id === expected[i] && array(L.words) && array(L.blocks) && array(L.quiz) && array(L.sentences));
   } else if (ref.kind === "grammar") valid &&= COURSE.grammar.some(u => u.id === value.id && u._data?.url === ref.url) && array(value.sections) && array(value.exercises) && value.exercises.every(g => array(g.questions));
+  else if (ref.kind === "reference") valid &&= array(value.cards) && array(value.categories) && array(value.people) && value.people.length === 6 && value.verbs && value.tenseNames && value.cards.every(c=>typeof c.id === "string" && array(c.blocks));
   else if (ref.kind === "text") valid &&= array(value.blocks) && value.blocks.length > 0;
   else if (ref.kind === "video") valid &&= array(value.segments) && (!value.interactive ||
     (array(value.player?.cues) && (typeof value.player.src === "string" ||
@@ -5743,6 +5945,8 @@ function dataApply(ref, value) {
     value.lessons.forEach(L => Object.assign(byId.get(L.id), L));
   } else if (ref.kind === "grammar") {
     Object.assign(COURSE.grammar.find(u => u._data?.url === ref.url), value);
+  } else if (ref.kind === "reference") {
+    COURSE.grammarReference = value;
   } else if (ref.kind === "video") {
     Object.assign(COURSE.videos.find(v => v._data?.url === ref.url), value);
   } else if (ref.kind === "text") {
@@ -5839,13 +6043,14 @@ let navCur = null, navRestoring = false, navSkipPop = false, pendingGrammarResum
 function navKey() {
   const inVideoCatalog = VIDEO_TABS.includes(view.tab);
   return { tab: view.tab, level: view.level || null, grammar: view.grammar || null,
+    reference: view.tab === "grammar-reference" ? view.reference || null : null,
     video: inVideoCatalog ? view.video || null : null, videoLevel: inVideoCatalog ? view.videoLevel || null : null,
     videoSeries: inVideoCatalog ? view.videoSeries || null : null,
     bookLevel: view.bookLevel || null, book: view.book || null, bookChapter: view.bookChapter || null, mode: G ? "grammar" : S ? "lesson" : "" };
 }
-const NAV_KEYS = ["tab", "level", "grammar", "video", "videoLevel", "videoSeries", "bookLevel", "book", "bookChapter", "mode"];
+const NAV_KEYS = ["tab", "level", "grammar", "reference", "video", "videoLevel", "videoSeries", "bookLevel", "book", "bookChapter", "mode"];
 const navSame = (a, b) => !!a && !!b && NAV_KEYS.every(k => (a[k] || null) === (b[k] || null));
-const navUrl = () => location.pathname + location.search + bookHash();
+const navUrl = () => location.pathname + location.search + (refHash() || bookHash());
 function navSave(key) {
   if (pendingGrammarResume) return;
   try { if (typeof sessionStorage !== "undefined") sessionStorage.setItem(NAV_STATE_KEY, JSON.stringify(key)); } catch (_) {}
@@ -5863,7 +6068,7 @@ function navMigrate(state) {
 }
 function navRestore() {
   const st = navMigrate(navSaved());
-  if (!st || BOOK_TABS.includes(st.tab)) return;
+  if (!st || BOOK_TABS.includes(st.tab) || st.tab === "grammar-reference") return;
   const validTabs = ["home", "course", "grammar", ...VIDEO_TABS, "review", "words", "stats"];
   view.tab = validTabs.includes(st.tab) ? st.tab : "home";
   view.level = st.level || null;
@@ -5898,8 +6103,8 @@ window.addEventListener("popstate", e => {
   if (S) { clearTimeout(autoTimer); stopSpeech(); S = null; }
   if (G) { gSave(); G = null; }
   if (st.mode) { navCur = st; history.back(); return; }   // запись урока, в который уже не вернуться (вперёд после выхода)
-  if (!bookSync()) {
-    view.tab = BOOK_TABS.includes(st.tab) ? "home" : st.tab || "home";
+  if (!refSync() && !bookSync()) {
+    view.tab = BOOK_TABS.includes(st.tab) || st.tab === "grammar-reference" ? "home" : st.tab || "home";
     view.level = st.level || null; view.grammar = st.grammar || null;
     restoreVideoRoute(st);
     view.bookLevel = view.book = view.bookChapter = null;
@@ -5931,10 +6136,11 @@ function renderView() {
     if (S.state?.result) wrapWords($(".pfoot .fb"));
     return;
   }
-  const body = { home: homeView, course: courseView, grammar: grammarView, videos: videosView,
+  const body = { home: homeView, course: courseView, grammar: grammarView, "grammar-reference":refView, videos: videosView,
     "video-level": videoLevelView, "video-series": videoSeriesView, video: videoView,
     books: booksView, "book-level": bookLevelView, "book-chapters": bookChaptersView, book: bookView, review: reviewView, words: wordsView, stats: statsView }[view.tab]();
   app.innerHTML = `${topBar()}<main><div class="wrap">${body}</div></main>${tabsBar()}`;
+  if (view.tab === "grammar-reference") refFilter();
   if (view.tab === "video") {
     const player = app.querySelector("[data-study-video]");
     if (player) unmountStudyVideo = mountStudyVideo(player, videoById(view.video).player);
@@ -6106,6 +6312,10 @@ document.addEventListener("click", e => {
   if ("retryData" in d) return dataRetry?.();
   if ("refreshData" in d) return location.reload();
   if (d.tab) dataLeave();
+  if ("refOpen" in d) { dataLeave();return refGo(d.refOpen); }
+  if ("refJump" in d) return refJump(d.refJump);
+  if ("refFull" in d) return refFullScreen(el);
+  if ("refPrint" in d) return window.print();
   if (d.bookJump) return el.classList.contains("book-term-link") ? bookPopover(el, d.bookJump) : bookJump(d.bookJump);
   if ("bookCopy" in d) return bookCopyBlock(el);
   if (d.bookRate != null) return bookSetAudioRate(el);
@@ -6282,6 +6492,8 @@ document.addEventListener("click", e => {
   if ("primary" in d || "next" in d) return primary();
 });
 document.addEventListener("input", e => {
+  if (e.target.id === "ref-search") { refQuery=e.target.value;return refFilter(); }
+  if (e.target.id === "ref-person") return refChangePerson(e.target.value);
   if (e.target.dataset.ggap != null && G) {
     const response = gResponse(G.steps[G.at]);
     if (!response.checked) {
@@ -6367,6 +6579,6 @@ document.addEventListener("play", e => {
   audioQueue = []; dlgReset(); hush();
   stopBookAudio(e.target);
 }, true);
-if (!bookSync()) navRestore();
+if (!refSync() && !bookSync()) navRestore();
 render();
 </script>

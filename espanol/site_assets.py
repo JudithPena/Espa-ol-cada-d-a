@@ -204,6 +204,9 @@ def split_site(site: dict, output: Path, *, books_only: bool = False, video_less
         for key in ('blocks', 'quiz', 'sentences'):
             lesson.pop(key)
     grammar_audio = Path(__file__).resolve().parent.parent / 'content' / 'grammar' / 'audio'
+    reference_audio = {}
+    for lesson in shell['lessons']:
+        reference_audio.update(lesson.get('recordedAudio', {}))
     for unit in shell['grammar']:
         recording = grammar_audio / f'{unit["id"]}.mp3'
         if recording.is_file():
@@ -227,6 +230,7 @@ def split_site(site: dict, output: Path, *, books_only: bool = False, video_less
                         raise ValueError(f'{index}: отсутствует запись для задания')
             unit.update(recordedAudio=recordings, recordedQuestions=manifest['questions'],
                         recordedPreviews=manifest['previews'])
+            reference_audio.update(recordings)
         ref = resources.json(f'd/grammar/{unit["id"]}', unit, 'grammar')
         # Completion badges use only routes and group IDs, never question content.
         meta = {k: unit[k] for k in ('id', 'number', 'title', 'subtitle', 'learningOrder', 'revision') if k in unit}
@@ -234,6 +238,12 @@ def split_site(site: dict, output: Path, *, books_only: bool = False, video_less
         meta['exercises'] = [{'id': g['id']} for g in unit['exercises']]
         unit.clear()
         unit.update(meta, _data=ref)
+    if shell.get('grammarReference'):
+        from .grammar_reference import reference_audio_texts
+        displayed = reference_audio_texts(shell['grammarReference'], include_curated=True)
+        shell['grammarReference']['audio'] = {key: value for key, value in reference_audio.items() if key in displayed}
+        shell['resources']['reference'] = resources.json('d/reference', shell['grammarReference'], 'reference')
+        shell['grammarReference'] = {'available': True}
     if video_lessons is not None:
         interactive_videos = study_videos(video_lessons, resources)
         shell['videoSeries'] = study_video_series(video_lessons / 'series', interactive_videos)

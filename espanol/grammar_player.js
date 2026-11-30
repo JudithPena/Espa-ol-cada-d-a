@@ -838,7 +838,7 @@ function gSoonCard(p) {
 }
 /* Разделы как у Мёрфи (content/grammar/sections.json): готовые юниты и «скоро» по темам. */
 function gListView(units) {
-  const head = `<button class="btn ghost sm back" data-tab="home">← Главная</button><h2>📐 Грамматика</h2>`;
+  const head = `<button class="btn ghost sm back" data-tab="home">← Главная</button><h2>📐 Грамматика</h2>${typeof grammarDirections === "function" ? grammarDirections("course") : ""}`;
   const sections = COURSE.grammarSections;
   const doneCount = units.filter(gUnitComplete).length;
   if (!sections?.length) return `${head}<p class="muted">Пройдено тем: ${doneCount} из ${units.length}</p><div class="menu">${units.map(gUnitCard).join("")}</div>`;
