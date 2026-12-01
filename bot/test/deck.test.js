@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   choices, clozeExample, currentItem, stretchChain, studyQueue, deckProgress, deckQueue, freshLeft, learn, newDeck,
-  recall, reviewMode, startDeckSession,
+  recall, reviewMode, startDeckSession, wordPos,
 } from "../src/deck.js";
 import { LONG_INTERVALS, learnedBox } from "../src/srs.js";
 
@@ -177,6 +177,43 @@ test("варианты ответа: перевод слова и перевод
   const close = [{ id: "x", lang: "es", ru: "поведение" }, { id: "y", lang: "es", ru: "отношение, поведение" },
     { id: "z", lang: "es", ru: "ревность (к кому-то)" }];
   for (let i = 0; i < 20; i++) assert.deepEqual(choices(close[0], close).sort(), ["x", "z"], "общее значение — не вариант");
+});
+
+test("умный подбор вариантов (испанский): та же часть речи, артикли, похожие слова и исключение синонимов", () => {
+  assert.equal(wordPos({ word: "hablar", ru: "говорить, разговаривать" }), "verb");
+  assert.equal(wordPos({ word: "despertarse", ru: "просыпаться" }), "verb");
+  assert.equal(wordPos({ word: "quedar en", ru: "договориться о" }), "vphrase");
+  assert.equal(wordPos({ word: "el ascensor", ru: "лифт" }), "noun");
+  assert.equal(wordPos({ word: "directamente", ru: "прямо, напрямую" }), "adv");
+  assert.equal(wordPos({ word: "sorprendido", ru: "удивлённый" }), "adj");
+  assert.equal(wordPos({ word: "sin embargo", ru: "однако, тем не менее" }), "phrase");
+
+  const deck = [
+    { id: "v0", lang: "es", word: "empezar", ru: "начинать", syns: ["comenzar"] },
+    { id: "v1", lang: "es", word: "entender", ru: "понимать" },
+    { id: "v2", lang: "es", word: "encontrar", ru: "находить" },
+    { id: "v3", lang: "es", word: "explicar", ru: "объяснять" },
+    { id: "v4", lang: "es", word: "comenzar", ru: "приступать" }, // синоним из syns — не попадает
+    { id: "n1", lang: "es", word: "el ascensor", ru: "лифт" },
+    { id: "n2", lang: "es", word: "el desayuno", ru: "завтрак" },
+    { id: "n3", lang: "es", word: "el trabajo", ru: "работа" },
+    { id: "n4", lang: "es", word: "el viento", ru: "ветер" },
+    { id: "a1", lang: "es", word: "famoso", ru: "знаменитый" },
+    { id: "d1", lang: "es", word: "directamente", ru: "напрямую" },
+    { id: "p1", lang: "es", word: "sin embargo", ru: "однако" },
+  ];
+
+  // К глаголу empezar подбираются только другие глаголы (без синонима comenzar, без существительных/фраз)
+  for (let i = 0; i < 15; i++) {
+    const opts = choices(deck[0], deck, 4);
+    assert.deepEqual([...opts].sort(), ["v0", "v1", "v2", "v3"]);
+  }
+
+  // К существительному с артиклем el ascensor подбираются другие существительные
+  for (let i = 0; i < 15; i++) {
+    const opts = choices(deck[5], deck, 4);
+    assert.deepEqual([...opts].sort(), ["n1", "n2", "n3", "n4"]);
+  }
 });
 
 test("слова курса: по ссылке из урока — слова урока первыми (новые — карточкой, знакомые — повторением)", () => {

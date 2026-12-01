@@ -89,13 +89,135 @@ export function startDeckSession(deck, words, today, perDay = NEW_PER_DAY, shift
   return startSession(deck, deckQueue(deck, words, today, perDay, shifts, reviews), today);
 }
 
-// Варианты ответа: перевод слова и CHOICES - 1 переводов других слов того же языка, вперемешку.
-// Переводы с общим значением не ставим рядом («поведение» и «отношение, поведение»): верным был бы не один.
-// Если похожих слов в колоде меньше двух, вариантов нет — тогда карточка «Помню / Не помню».
+const ES_ARTICLE = /^(?:el|la|los|las|un|una)\s+/i;
+const ES_INF = /(?:arse|erse|irse|írse|ar|er|ir|ír)$/i;
+const ES_REFL = /(?:arse|erse|irse|írse)$/i;
+const EN_PARTICLES = new Set([
+  "up", "down", "out", "in", "off", "on", "away", "back", "over", "through", "with", "onto", "into",
+  "by", "for", "from", "to", "about", "around", "across", "along", "apart", "aside", "forth", "after", "at", "of",
+]);
+const RU_MODIFIERS = new Set([
+  "очень", "крайне", "слегка", "слишком", "едва", "почти", "совершенно", "явно",
+  "немного", "чрезвычайно", "весьма", "довольно", "совсем", "абсолютно", "необычайно",
+]);
+const RU_NOT_VERB = /^(?:суть|путь|сеть|нить|мать|часть|власть|страсть|смерть|кость|гость|весть|честь|месть|лесть|жесть|шерсть|пасть|масть|напасть|пропасть|область|радость|грусть|злость|гордость|слабость|глупость|мудрость|старость|молодость|скорость|новость|крепость|хитрость|щедрость|верность|нежность|важность|сложность|возможность|опасность|безопасность|уверенность|зависимость|ответственность|деятельность|реальность|личность|вечность|точность|прочность|яркость|резкость|мягкость|жёсткость|гибкость|ловкость|чуткость|стойкость|меткость|гадость|сладость|горечь|мелочь|помощь|мощь|ночь|дочь|печь|речь|течь|дичь|вещь|дрожь|ложь|рожь|пыль|боль|роль|соль|моль|цель|щель|кровать|печать|тетрадь|лошадь|площадь|очередь|грудь|медь|нефть|ртуть|жуть|муть|плоть|плеть|клеть|снедь)$/;
+const RU_ADJ_END = /(?:ый|ий|ой|ая|яя|ое|ее|ые|ие|щийся|вшийся|шийся|мый|тый)$/;
+
+function stripDiacritics(s) {
+  return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+
+function isRuInfinitive(tok) {
+  if (tok.length <= 3) {
+    return /^(?:бить|вить|лить|пить|шить|жить|мыть|рыть|выть|ныть|петь|деть|есть|сесть|дать|жать|мять|нять|взять|дуть|быть|идти|жечь|лечь|мочь|печь|сечь|течь)$/.test(tok);
+  }
+  if (/(?:ость|есть)$/.test(tok) && !/(?:поесть|наесть|съесть|проесть|доесть|переесть|уесть|присесть|подсесть|засесть|осесть|усесть|просесть|рассесть)$/.test(tok)) {
+    return false;
+  }
+  if (RU_NOT_VERB.test(tok)) return false;
+  return /(?:ть|ться|ти|тись|чь|чься)$/.test(tok);
+}
+
+// Приблизительная часть речи слова (испанского или английского) для подбора правдоподобных дистракторов:
+// verb, vphrase (глагольное выражение / фразовый глагол), adj, adv, noun, phrase.
+export function wordPos(w) {
+  const raw = String(w && w.word || "").toLowerCase().replace(/\([^)]*\)/g, "").replace(/^[¡¿]+|[!?]+$/g, "").trim();
+  const hasArticle = ES_ARTICLE.test(raw);
+  const core = raw.replace(ES_ARTICLE, "").trim();
+  const toks = core.split(/\s+/).filter(Boolean);
+  const ruClean = String(w && w.ru || "").toLowerCase().replace(/\([^)]*\)/g, "").replace(/[«»"„“]/g, "").trim();
+  const ruFirst = (ruClean.split(/[,;/]/)[0] || "").trim();
+  const ruToks = ruFirst.split(/\s+/).filter(Boolean);
+  const isRuVerb = ruToks.some(isRuInfinitive);
+  const isRuAdj = (ruToks.length === 1 && RU_ADJ_END.test(ruToks[0]) && ruToks[0].length > 3)
+    || (ruToks.length === 2 && RU_MODIFIERS.has(ruToks[0]) && RU_ADJ_END.test(ruToks[1]));
+  const isRuAdv = ruToks.length > 0 && (
+    /(?:ски|цки|ьи)$/.test(ruToks[0])
+    || (toks.length === 1 && /(?:mente|ly)$/.test(toks[0]) && !isRuAdj && !isRuVerb)
+  );
+  if (hasArticle && toks.length === 1) return "noun";
+  if (toks.length >= 2) {
+    if (isRuVerb && toks[0] === "to" && toks.length === 2) return "verb";
+    if (isRuVerb && (ES_INF.test(toks[0]) || toks.some((t, i) => i > 0 && EN_PARTICLES.has(t)))) return "vphrase";
+    return "phrase";
+  }
+  if (isRuVerb) return "verb";
+  if (isRuAdv) return "adv";
+  if (isRuAdj) return "adj";
+  return "noun";
+}
+
+function bigramDice(a, b) {
+  if (a.length < 2 || b.length < 2) return 0;
+  const ba = new Set();
+  for (let i = 0; i < a.length - 1; i++) ba.add(a.slice(i, i + 2));
+  const bb = new Set();
+  for (let i = 0; i < b.length - 1; i++) bb.add(b.slice(i, i + 2));
+  let hit = 0;
+  for (const x of ba) if (bb.has(x)) hit++;
+  return (2 * hit) / (ba.size + bb.size);
+}
+
+function isSynonymPair(a, b) {
+  const wa = String(a && a.word || "").toLowerCase().trim();
+  const wb = String(b && b.word || "").toLowerCase().trim();
+  if (Array.isArray(a.syns) && a.syns.includes(wb)) return true;
+  if (Array.isArray(b.syns) && b.syns.includes(wa)) return true;
+  return false;
+}
+
+function distractorScore(target, targetPos, cand) {
+  const candPos = wordPos(cand);
+  let s = 0;
+  if (targetPos === candPos) s += 50;
+  else if ((targetPos === "vphrase" && candPos === "verb") || (targetPos === "verb" && candPos === "vphrase")) s += 22;
+  else if ((targetPos === "adj" && candPos === "adv") || (targetPos === "adv" && candPos === "adj")) s += 10;
+
+  const rawA = String(target.word || "").toLowerCase().replace(/^[¡¿]+|[!?]+$/g, "").trim();
+  const rawB = String(cand.word || "").toLowerCase().replace(/^[¡¿]+|[!?]+$/g, "").trim();
+  const artA = rawA.match(ES_ARTICLE);
+  const artB = rawB.match(ES_ARTICLE);
+  if (artA && artB) s += artA[0].trim() === artB[0].trim() ? 8 : 4;
+
+  const wa = stripDiacritics(rawA.replace(ES_ARTICLE, "").replace(/^to\s+/, "").trim());
+  const wb = stripDiacritics(rawB.replace(ES_ARTICLE, "").replace(/^to\s+/, "").trim());
+  const ta = wa.split(/\s+/).filter(Boolean);
+  const tb = wb.split(/\s+/).filter(Boolean);
+  if (Math.min(ta.length, 3) === Math.min(tb.length, 3)) s += 12;
+  if (targetPos === "verb" && candPos === "verb" && ES_REFL.test(rawA) === ES_REFL.test(rawB)) s += 8;
+  if (targetPos === "vphrase" && candPos === "vphrase" && ta[ta.length - 1] === tb[tb.length - 1]) s += 12;
+
+  const lenSim = 1 - Math.abs(wa.length - wb.length) / Math.max(wa.length, wb.length, 1);
+  s += lenSim * 8;
+  const ruA = String(target.ru || "");
+  const ruB = String(cand.ru || "");
+  const ruLenSim = 1 - Math.abs(ruA.length - ruB.length) / Math.max(ruA.length, ruB.length, 1);
+  s += ruLenSim * 8;
+
+  if (wa.length >= 4 && wb.length >= 4 && wa.slice(0, 3) === wb.slice(0, 3)) s += 18;
+  else if (wa.length >= 3 && wb.length >= 3 && wa.slice(0, 2) === wb.slice(0, 2)) s += 12;
+  else if (wa[0] && wa[0] === wb[0]) s += 6;
+
+  if (wa.length >= 5 && wb.length >= 5 && wa.slice(-3) === wb.slice(-3)) s += 10;
+  else if (wa.length >= 4 && wb.length >= 4 && wa.slice(-2) === wb.slice(-2)) s += 5;
+
+  s += bigramDice(wa, wb) * 18;
+  return s;
+}
+
+// Умный подбор вариантов ответа (в духе Quizlet): приоритет словам той же части речи,
+// похожей структуры/длины и близкого написания (префикс, суффикс, биграммы, возвратность, артикль),
+// плюс контролируемая случайность, чтобы набор дистракторов не повторялся при каждом показе.
+// Синонимы и переводы с общим значением не ставим рядом, чтобы верный ответ был ровно один.
 export function choices(word, words, n = CHOICES, random = Math.random) {
   const taken = meanings(word.ru);
+  const targetPos = wordPos(word);
+  const ranked = words
+    .filter((x) => x.id !== word.id && x.lang === word.lang && !isSynonymPair(word, x))
+    .map((w) => ({ w, s: distractorScore(word, targetPos, w) + random() * 22 }))
+    .sort((a, b) => b.s - a.s);
   const others = [];
-  for (const w of shuffle(words.filter((x) => x.id !== word.id && x.lang === word.lang), random)) {
+  for (const { w } of ranked) {
     if (others.length >= n - 1) break;
     const m = meanings(w.ru);
     if ([...m].some((x) => taken.has(x))) continue;

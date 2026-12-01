@@ -283,7 +283,7 @@ def find_word(words: list[Word], ref: str) -> Word:
 def record(w: Word, audio: str = "") -> dict:
     """Слово для бота (bot/data/mywords.json)."""
     exs = [[plain(es), plain(ru)] for es, ru in w.examples]
-    return {
+    rec = {
         "id": w.id,
         "word": w.word,
         "lang": w.lang,
@@ -294,3 +294,6 @@ def record(w: Word, audio: str = "") -> dict:
         "card": render_card(w),
         "audio": audio,
     }
+    if w.synonyms:
+        rec["syns"] = [plain(s.word).lower() for s in w.synonyms if s.word]
+    return rec
