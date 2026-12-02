@@ -271,17 +271,144 @@ lessons:
         options: "Está durmiendo. | Está cenando. | Está viendo la tele."
         source: llamada
 
+  - id: drill_ahora
+    kind: practice
+    title: "Тренажёр: estar + герундий и привычки"
+    goal: безошибочно образовывать герундий (включая leyendo, durmiendo, pidiendo) и отличать процесс прямо сейчас от привычки
+    version: 2
+    blocks:
+      - tip:
+          id: gerund_vs_pres
+          text: "**Presente** — регулярное действие (_Normalmente leo por la noche_). **Estar + герундий** — действие прямо в этот момент (_Ahora mismo estoy leyendo_). Особые герундии: **leer → leyendo**, **dormir → durmiendo**, **pedir → pidiendo**."
+      - more:
+          title: "📖 Подробнее в разделе Грамматика"
+          text: "Полную таблицу образования герундия и контраст **Presente / estar + герундий** смотрите в разделе **Грамматика → Юнит 56 и Юнит 57**."
+      - sort:
+          title: "Привычка (Presente) или прямо сейчас (estar + герундий)?"
+          skill: now_habit
+          groups:
+            "Обычно (Presente)": ["siempre desayuno café", "los lunes trabajo", "nunca veo la tele", "normalmente leo"]
+            "Прямо сейчас (estar + герундий)": ["ahora estoy comiendo", "en este momento están durmiendo", "estoy esperando el bus", "está lloviendo"]
+      - choose:
+          title: "Выберите правильную форму"
+          skill: estar_gerund
+          items:
+            - q: "El niño ___ en su dormitorio."
+              options: "está durmiendo | está dormiendo | es durmiendo"
+              explain: "У dormir в герундии `o` переходит в `u`: durmiendo."
+              skill: gerund
+            - q: "En este momento nosotros ___ el periódico."
+              options: "estamos leyendo | estamos leendo | somos leyendo"
+              explain: "У leer в герундии появляется `y`: leyendo."
+              skill: gerund
+            - q: "Normalmente voy en metro, pero hoy ___ a pie."
+              options: "estoy caminando | camino siempre | estoy caminar"
+              explain: "Противопоставление привычки и сегодняшнего процесса: hoy estoy caminando."
+              skill: now_habit
+      - write:
+          title: "Переведите на испанский"
+          format: фраза по-испански
+          skill: estar_gerund
+          items:
+            - q: "Прямо сейчас я жду автобус."
+              a: "Ahora mismo estoy esperando el autobús | Estoy esperando el autobús ahora mismo | Ahora estoy esperando el autobús"
+            - q: "Они сейчас готовят ужин."
+              a: "Están cocinando la cena | Ahora están cocinando la cena | Ellos están cocinando la cena"
+      - build:
+          title: "Соберите фразы"
+          skill: estar_gerund
+          items:
+            - {es: "Ahora mismo estoy estudiando para el examen.", ru: "Прямо сейчас я готовлюсь к экзамену.", extra: [soy]}
+            - {es: "Los niños están jugando en el jardín.", ru: "Дети сейчас играют в саду.", extra: [juegan]}
+
+  - id: reading_ahora
+    kind: practice
+    title: "Чтение и письмо: что происходит прямо сейчас"
+    goal: прочитать сценку из жизни семьи в момент разговора и описать, что вы делаете прямо сейчас
+    version: 2
+    blocks:
+      - reading:
+          id: read_ahora
+          title: "Воскресное утро дома"
+          text: |
+            Son las diez de la mañana de un domingo y en nuestra casa todos están haciendo algo diferente. Mi padre está leyendo el periódico en el sillón y escuchando la radio. Mi madre está preparando un desayuno estupendo en la cocina: café con leche, zumo de naranja y tostadas. Mi hermana está durmiendo ahora porque ayer volvió muy tarde. Y yo estoy estudiando español en mi habitación y escribiendo mensajes a mis amigos.
+          translation: |
+            Десять часов утра воскресенья, и у нас дома все заняты разным. Папа читает газету в кресле и слушает радио. Мама готовит замечательный завтрак на кухне: кофе с молоком, апельсиновый сок и тосты. Сестра сейчас спит, потому что вчера вернулась очень поздно. А я учу испанский в своей комнате и пишу сообщения друзьям.
+      - choose:
+          title: Поняли текст?
+          source: read_ahora
+          skill: estar_gerund
+          items:
+            - q: "Что делает папа прямо сейчас?"
+              options: "читает газету и слушает радио | готовит завтрак | спит"
+              explain: "Mi padre está leyendo el periódico en el sillón y escuchando la radio."
+            - q: "Почему сестра сейчас спит?"
+              options: "потому что вчера вернулась очень поздно | потому что болеет | потому что готовится к экзамену"
+              explain: "Porque ayer volvió muy tarde."
+      - compose:
+          title: "Опишите момент прямо сейчас"
+          free: true
+          skill: estar_gerund
+          items:
+            - q: "Напишите 3 фразы: где вы сейчас находитесь, что вы делаете прямо сейчас (estoy + герундий) и что обычно делаете в это время (normalmente...)."
+              format: "Ahora mismo estoy ... Normalmente ..."
+              words: [10, 34]
+              checks:
+                - label: "есть estoy / está / están"
+                  any: [estoy, está, están, estamos]
+                - label: "есть герундий (-ando / -iendo / -yendo)"
+                  any: [estudiando, trabajando, leyendo, escribiendo, comiendo, descansando, cocinando, hablando, escuchando, viendo, esperando]
+              sample: "Ahora mismo estoy en casa y estoy estudiando español. Estoy leyendo un texto y tomando una taza de té. Normalmente por la tarde trabajo en la oficina."
+              sample_ru: "Прямо сейчас я дома и учу испанский. Я читаю текст и пью чашку чая. Обычно днём я работаю в офисе."
+    allow: [diferente, ayer, volvió, mensajes]
+
+  - id: chat_ahora
+    kind: dialogue
+    title: "Разговор: звонок по телефону"
+    goal: ответить на звонок, рассказать, чем вы заняты прямо сейчас, и пообещать перезвонить
+    version: 2
+    blocks:
+      - mission:
+          id: m_ahora_chat
+          title: "Неожиданный звонок"
+          text: "Вам звонит Пабло, пока вы заняты делами. Ответьте на звонок и объясните, что вы сейчас делаете."
+      - chat:
+          id: pablo_ahora
+          title: "С Пабло"
+          with: Pablo
+          skill: phone_call
+          turns:
+            - say: "¿Diga? ¡Hola! Soy Pablo. ¿Qué estás haciendo ahora mismo? | Алло? Привет! Это Пабло. Что ты делаешь прямо сейчас?"
+              task: "Ответьте, что вы сейчас готовите, учитесь, работаете или читаете (Estoy + герундий)."
+              format: Estoy ...
+              write: "Estoy estudiando | Estoy trabajando | Estoy cocinando | Estoy leyendo | Estoy comiendo | Ahora estoy estudiando | Ahora estoy trabajando | Estoy descansando"
+              skill: estar_gerund
+            - say: "Oye, ¿puedes hablar cinco minutos? | Слушай, можешь поговорить пять минут?"
+              task: "Скажите: «Извини, я сейчас занят, я готовлюсь к экзамену»."
+              build: "Lo siento, estoy ocupado: estoy estudiando para el examen."
+              ru: "Извини, я занят: я готовлюсь к экзамену."
+              extra: [soy]
+              skill: estar_gerund
+            - say: "Vale, ¡mucha suerte! ¿Me llamas luego? | Хорошо, удачи! Позвонишь мне потом?"
+              task: "Ответьте: «Да, потом я тебе перезвоню. До встречи!»."
+              choose: "Sí, luego te llamo. ¡Hasta luego! | Sí, luego te llamando. | No, soy ocupado."
+              explain: "«Потом тебе перезвоню» — Luego te llamo."
+              skill: phone_call
+            - say: "¡Hasta luego! | До встречи!"
+    allow: [vale, suerte, llamas, minutos]
+
   - id: quiz
     kind: quiz
     title: Прямо сейчас
     goal: рассказать, что происходит прямо сейчас, образовать герундий и ответить на звонок
-    version: 3
+    version: 4
     check: soft
     blocks:
       - "Это тест по теме «Прямо сейчас»."
       - cando:
           - "рассказать, что происходит прямо сейчас: _Estoy cocinando_, _Los niños están durmiendo_"
           - "образовывать герундий, в том числе особые формы: hablando, comiendo, leyendo, durmiendo"
+          - "отличать привычку (Presente) от процесса сейчас (estar + герундий)"
           - "ответить на звонок словами **¿Diga?** или **¿Sí?** и пообещать перезвонить: _Luego te llamo_"
       - match:
           title: Соедините пары
@@ -291,7 +418,21 @@ lessons:
             - "esperar — ждать"
             - "el examen — экзамен"
             - "oye — слушай"
-            - "en este momento — в данный момент"
+            - "leyendo — читая"
+            - "durmiendo — спя"
+      - choose:
+          title: "Проверка на слух"
+          items:
+            - say: "En este momento estoy esperando el metro."
+              q: "Что делает говорящий в данный момент?"
+              options: "ждёт метро | готовит ужин | спит"
+              skill: estar_gerund
+              noaudio: {q: "Что делает говорящий: «En este momento estoy esperando el metro.»?", options: "ждёт метро | готовит ужин | спит"}
+            - say: "Normalmente trabajo en la oficina, pero hoy estoy trabajando en casa."
+              q: "Где говорящий работает сегодня?"
+              options: "дома | в офисе | в кофейне"
+              skill: now_habit
+              noaudio: {q: "Где он работает сегодня: «Normalmente trabajo en la oficina, pero hoy estoy trabajando en casa.»?", options: "дома | в офисе | в кофейне"}
       - write:
           title: Скажите по-испански
           format: фраза по-испански
@@ -303,6 +444,13 @@ lessons:
             - q: "Спросите по телефону: «Что ты делаешь?»"
               a: "¿Qué estás haciendo? | ¿Qué haces?"
               skill: estar_gerund
+            - q: "Скажите: «Они сейчас читают газету»."
+              a: "Están leyendo el periódico | Ahora están leyendo el periódico | Ellos están leyendo el periódico"
+              skill: gerund
+      - build:
+          title: "Соберите фразу"
+          items:
+            - {es: "El niño está durmiendo ahora mismo.", ru: "Ребёнок спит прямо сейчас.", extra: [dormiendo], skill: gerund}
     quiz:
       - q: "Ahora mismo ___ un libro. (я читаю)"
         options: "estoy leyendo | estoy leendo | soy leyendo"
@@ -319,3 +467,7 @@ lessons:
       - q: "Normalmente ___ en casa, pero hoy estoy comiendo en un restaurante."
         options: "como | estoy comiendo | comiendo"
         skill: now_habit
+      - q: "Герундий от глагола «leer»:"
+        options: "leyendo | leendo | leiendo"
+        explain: "У глаголов с гласной перед -er/-ir (leer, traer) в герундии пишется -yendo: leyendo."
+        skill: gerund

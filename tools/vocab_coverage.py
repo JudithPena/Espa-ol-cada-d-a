@@ -42,7 +42,7 @@ NOISE_PATTERNS = [
 # Имена собственные и города, не являющиеся словарными леммами.
 PROPER_NAMES = {
     "juan", "maría", "ramón", "lucía", "el señor garcía", "la señora garcía",
-    "madrid", "londres", "parís", "pekín", "washington", "plaza mayor",
+    "madrid", "londres", "parís", "pekín", "tokio", "washington", "plaza mayor",
     "la plaza mayor", "(la) plaza mayor",
 }
 
@@ -90,11 +90,17 @@ def norm_key(s: str) -> str:
     """Ключ дедупликации и сопоставления (нижний регистр, без артиклей и знаков)."""
     s = clean_display(s).lower()
     s = s.replace("¡", "").replace("!", "").replace("¿", "").replace("?", "")
-    s = s.replace("…", "...").replace("“", '"').replace("”", '"')
+    s = s.replace("…", "...").replace("“", '"').replace("”", '"').replace('"', '')
+    # Убираем словарные пометы спряжения и чередований `(ue)`, `(ie)`, `(i)`, `(1)` и пояснения в скобках.
+    s = re.sub(r'\((?:ue|ie|i|u|e|1|2|3|con o sin gas|póngame)\)', '', s).strip()
     # Берём первую форму из пары вроде `este / esta`, `abuelo, abuela`, `(el) niño (la niña)`.
     s = re.sub(r'\((?:el|la|los|las|un|una|unos|unas)\s+[^)]+\)', '', s).strip()
     s = re.sub(r'\((?:el|la|los|las|un|una|unos|unas)\)', '', s).strip()
     s = re.sub(r'\s*\((?:sola|casada|estas|esa|oiga|la\s+\w+|el\s+\w+|de)\)\s*', ' ', s).strip()
+    # Убираем встроенные словарные пометы (`contestar vt a` -> `contestar a`, `agua f mineral` -> `agua mineral`).
+    s = re.sub(r'\s+(?:vt|vi|f|m)(?=\s+[a-záéíóúüñ])', '', s).strip()
+    # Убираем грамматические шаблоны `+ infinitivo`, `+ gerundio`.
+    s = re.sub(r'\s*\+\s*(?:infinitivo|gerundio)\b', '', s).strip()
     if "," in s and not s.startswith("no,"):
         s = s.split(",", 1)[0].strip()
     if " / " in s:

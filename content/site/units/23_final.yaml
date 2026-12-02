@@ -299,6 +299,111 @@ lessons:
         options: "a las diez o a las once | a las siete | a las ocho"
         source: madrid
 
+  - id: drill_final_a1
+    kind: review
+    title: "Разминка перед экзаменом: грамматика A1"
+    goal: повторить главные контрасты A1 (ser/estar, hay/está, gustar, времена) перед итоговым тестом
+    version: 2
+    blocks:
+      - "Перед финальным экзаменом проверим главные грамматические опоры уровня A1."
+      - choose:
+          title: "Главные контрасты A1"
+          skill: ser_estar
+          items:
+            - q: "Mi hermana ___ médica, pero hoy ___ en casa porque ___ enferma."
+              options: "es / está / está | está / es / está | es / es / está"
+              explain: "Профессия — ser (es); место и болезнь — estar (está / está)."
+            - q: "En mi barrio ___ dos farmacias, y la farmacia grande ___ al lado del banco."
+              options: "hay / está | está / hay | son / está"
+              explain: "Наличие — hay; место конкретного объекта — está."
+              skill: hay_esta
+            - q: "Normalmente ___ en casa, pero hoy ___ en un restaurante."
+              options: "como / estoy comiendo | estoy comiendo / como | he comido / como"
+              explain: "Привычка — Presente (como); прямо сейчас/сегодня — estar + герундий (estoy comiendo)."
+              skill: now_habit
+            - q: "Esta semana ___ un museo y mañana ___ visitar el teatro."
+              options: "hemos visitado / vamos a | vamos a / hemos visitado | visitamos / hemos"
+              explain: "На этой неделе (уже) — Pretérito Perfecto; завтра (план) — ir a + инфинитив."
+              skill: perfect
+      - write:
+          title: "Переведите на испанский"
+          format: фраза по-испански
+          skill: gustar
+          items:
+            - q: "Мне очень нравятся испанские фильмы."
+              a: "Me gustan mucho las películas españolas | Me encantan las películas españolas | A mí me gustan mucho las películas españolas"
+            - q: "Я встаю в семь, а завтра собираюсь отдыхать."
+              a: "Me levanto a las siete y mañana voy a descansar | Me levanto a las siete, y mañana voy a descansar"
+              skill: reflexive
+      - build:
+          title: "Соберите фразы"
+          skill: perfect
+          items:
+            - {es: "Este año he aprendido mucho español.", ru: "В этом году я выучил(а) много испанского.", extra: [aprendiendo]}
+            - {es: "Me duele la cabeza y tengo que descansar.", ru: "У меня болит голова, и мне нужно отдохнуть.", extra: [duelen]}
+
+  - id: writing_final_a1
+    kind: review
+    title: "Итоговое письмо A1: всё о себе"
+    goal: написать связный рассказ о себе, своём дне, опыте и планах на уровне A1
+    version: 2
+    blocks:
+      - "Попробуйте соединить всё, чему вы научились на уровне A1, в одном небольшом письме другу из Испании."
+      - compose:
+          title: "Письмо другу из Испании"
+          free: true
+          skill: perfect
+          items:
+            - q: "Напишите 4–5 фраз о себе: кто вы и где живёте, что любите делать (me gusta...), что вы уже сделали на этой неделе (he...) и какие у вас планы на выходные (voy a...)."
+              format: "Hola, soy ... Me gusta ... Esta semana he ... El fin de semana voy a ..."
+              words: [16, 55]
+              checks:
+                - label: "есть представление (soy / me llamo / vivo)"
+                  any: [soy, llamo, vivo]
+                - label: "есть интересы (me gusta / me encanta / me interesa)"
+                  any: [gusta, gustan, encanta, encantan, interesa]
+                - label: "есть Pretérito Perfecto (he / hemos)"
+                  any: [he, hemos]
+                - label: "есть планы (voy a / vamos a)"
+                  any: [voy, vamos]
+              sample: "Hola, me llamo Elena y vivo en Kiev. Me gusta mucho estudiar español y viajar. Esta semana he leído dos textos y he practicado mucho. El fin de semana voy a descansar y voy a ir al cine con mis amigos."
+              sample_ru: "Привет, меня зовут Елена, я живу в Киеве. Мне очень нравится учить испанский и путешествовать. На этой неделе я прочитала два текста и много практиковалась. На выходных я буду отдыхать и пойду в кино с друзьями."
+
+  - id: chat_final_a1
+    kind: dialogue
+    title: "Финальный диалог A1: встреча с другом"
+    goal: свободно поддержать разговор на темы всего уровня A1 (самочувствие, планы, опыт)
+    version: 2
+    blocks:
+      - mission:
+          id: m_final_chat
+          title: "Встреча в кафе"
+          text: "Вы встречаетесь с Аной в кафе в Мадриде. Поговорите о том, как дела, что вы уже видели и куда пойдёте."
+      - chat:
+          id: ana_final
+          title: "С Аной"
+          with: Ana
+          skill: ser_estar
+          turns:
+            - say: "¡Hola! ¡Cuánto tiempo! ¿Cómo estás hoy? | Привет! Сколько лет, сколько зим! Как ты сегодня?"
+              task: "Скажите, что вы очень рады / всё хорошо (Estoy muy bien / Estoy contento/a)."
+              format: ¡Hola! Estoy ...
+              write: "Estoy muy bien | Estoy contento | Estoy contenta | ¡Hola! Estoy muy bien | Muy bien, gracias | Estoy muy contento | Estoy muy contenta"
+              skill: estar_state
+            - say: "¿Qué has hecho esta semana en Madrid? | Что ты делал(а) на этой неделе в Мадриде?"
+              task: "Скажите: «Я посетил(а) музей и попробовал(а) тапас»."
+              build: "He visitado un museo y he probado tapas."
+              ru: "Я посетил(а) музей и попробовал(а) тапас."
+              extra: [has]
+              skill: perfect
+            - say: "¡Qué bien! ¿Y qué vas a hacer mañana? | Как здорово! А что ты будешь делать завтра?"
+              task: "Выберите правильный ответ с планом на завтра."
+              choose: "Mañana voy a ir al parque y luego al teatro. | Mañana voy ir al parque. | Mañana he ido al parque."
+              explain: "План на будущее — ir + a + инфинитив: voy a ir."
+              skill: ir_a_inf
+            - say: "¡Estupendo! ¡Mucha suerte en el examen de A1! | Замечательно! Удачи на экзамене A1!"
+    allow: [suerte]
+
   - id: examen
     kind: final
     title: Итоговый тест A1

@@ -305,11 +305,138 @@ lessons:
         options: "a España | a México | a Argentina"
         source: my_year
 
+  - id: drill_experiencias
+    kind: practice
+    title: "Тренажёр: Pretérito Perfecto и особые причастия"
+    goal: безошибочно спрягать haber и образовывать правильные и неправильные причастия (hecho, visto, escrito, vuelto, abierto)
+    version: 2
+    blocks:
+      - tip:
+          id: perf_markers
+          text: "**Pretérito Perfecto** используется с незавершённым периодом (**hoy, esta semana, este mes, este año**) и для жизненного опыта (**alguna vez, ya, todavía no, nunca**). Запомните неправильные причастия: **hecho, visto, escrito, vuelto, abierto, puesto, dicho**."
+      - more:
+          title: "📖 Подробнее в разделе Грамматика"
+          text: "Полный разбор **Pretérito Perfecto** (формы _haber_, список особых причастий и маркеры времени) смотрите в разделе **Грамматика → Юнит 60**."
+      - sort:
+          title: "Правильное причастие (-ado / -ido) или особое?"
+          skill: participle
+          groups:
+            "Правильное (-ado / -ido)": ["hablado", "comido", "vivido", "trabajado", "estudiado"]
+            "Особое (неправильное)": ["hecho", "visto", "escrito", "vuelto", "abierto"]
+      - choose:
+          title: "Выберите правильную форму"
+          skill: perfect
+          items:
+            - q: "Esta semana nosotros ___ una película española fantástica."
+              options: "hemos visto | hemos veído | somos visto"
+              explain: "nosotros → hemos; причастие от ver → visto."
+              skill: participle
+            - q: "¿___ estado alguna vez en Japón?"
+              options: "Has | Eres | Estás"
+              explain: "Вспомогательный глагол всегда haber: ¿Has estado...?"
+              skill: experience
+            - q: "Todavía no ___ los ejercicios."
+              options: "he hecho | he hacido | hago"
+              explain: "Todavía no (ещё нет) требует Pretérito Perfecto; hacer → hecho."
+      - write:
+          title: "Переведите на испанский"
+          format: фраза по-испански
+          skill: perfect
+          items:
+            - q: "Сегодня я написал(а) письмо."
+              a: "Hoy he escrito una carta | Hoy he escrito un correo | He escrito una carta hoy"
+            - q: "Я никогда не был(а) в Норвегии."
+              a: "Nunca he estado en Noruega | No he estado nunca en Noruega"
+              skill: experience
+      - build:
+          title: "Соберите фразы"
+          skill: perfect
+          items:
+            - {es: "Esta mañana hemos abierto las ventanas.", ru: "Этим утром мы открыли окна.", extra: [abrido]}
+            - {es: "¿Has probado alguna vez la paella?", ru: "Ты когда-нибудь пробовал паэлью?", extra: [eres]}
+    allow: [puesto, dicho, ejercicios, carta, correo]
+
+  - id: reading_experiencias
+    kind: practice
+    title: "Чтение и письмо: мой опыт и эта неделя"
+    goal: прочитать рассказ о путешествиях и событиях недели и написать 3–4 фразы о своём опыте
+    version: 2
+    blocks:
+      - reading:
+          id: read_exp
+          title: "Что я уже успел в этом году"
+          text: |
+            Este año ha sido muy interesante para mí. He viajado a dos países nuevos: he estado en Portugal y en Suiza. He visto montañas fantásticas, he probado comidas diferentes y he conocido a gente muy simpática. Esta semana también ha sido muy buena: he estudiado español todos los días, he escrito muchos textos y he visto dos películas en español sin traducción. ¡Todavía no he visitado Japón, pero el año que viene voy a ir!
+          translation: |
+            Этот год был для меня очень интересным. Я побывал в двух новых странах: я был в Португалии и в Швейцарии. Я видел потрясающие горы, пробовал разную еду и познакомился с очень приятными людьми. Эта неделя тоже была очень хорошей: я учил испанский каждый день, написал много текстов и посмотрел два фильма на испанском без перевода. Я ещё не побывал в Японии, но в следующем году поеду!
+      - choose:
+          title: Поняли текст?
+          source: read_exp
+          skill: experience
+          items:
+            - q: "В каких странах уже побывал автор в этом году?"
+              options: "в Португалии и Швейцарии | в Японии и Норвегии | в Испании и Франции"
+              explain: "He estado en Portugal y en Suiza."
+            - q: "Где он ещё не побывал?"
+              options: "в Японии | в Швейцарии | в Португалии"
+              explain: "Todavía no he visitado Japón."
+      - compose:
+          title: "Расскажите о своём опыте и этой неделе"
+          free: true
+          skill: perfect
+          items:
+            - q: "Напишите 3 фразы в Pretérito Perfecto: что вы уже сделали сегодня или на этой неделе (he + причастие), где вы бывали (he estado en...) и чего ещё не делали (todavía no he... / nunca he...)."
+              format: "Hoy he ... Esta semana he ... Nunca he ..."
+              words: [10, 36]
+              checks:
+                - label: "есть he / hemos"
+                  any: [he, hemos]
+                - label: "есть причастие (-ado / -ido / hecho / visto / escrito / estado)"
+                  any: [estado, estudiado, trabajado, viajado, comido, bebido, leído, visto, hecho, escrito, visitado, comprado, probado]
+              sample: "Hoy he trabajado mucho y he estudiado español. Este año he estado en Valencia y he probado la paella. Nunca he estado en Japón, pero quiero ir."
+              sample_ru: "Сегодня я много работал и учил испанский. В этом году я был в Валенсии и попробовал паэлью. Я никогда не был в Японии, но хочу поехать."
+    allow: [sido, interesante, Portugal, diferentes, conocido, sin, países]
+
+  - id: chat_experiencias
+    kind: dialogue
+    title: "Разговор: ты когда-нибудь был в...?"
+    goal: расспросить друга о жизненном опыте и рассказать, что вы уже успели сделать сегодня
+    version: 2
+    blocks:
+      - mission:
+          id: m_exp_chat
+          title: "Беседа о путешествиях"
+          text: "Лусия спрашивает вас о ваших путешествиях и сегодняшнем дне."
+      - chat:
+          id: lucia_exp
+          title: "С Лусией"
+          with: Lucía
+          skill: experience
+          turns:
+            - say: "¡Hola! ¿Has estado alguna vez en España? | Привет! Ты когда-нибудь был(а) в Испании?"
+              task: "Ответьте «Да, я был(а)...» или «Нет, я никогда не был(а) в Испании» (he estado)."
+              format: Sí, he estado... / No, nunca he estado...
+              write: "Sí, he estado en España | Sí, he estado una vez | Sí, he estado dos veces | No, nunca he estado en España | No, nunca he estado | Todavía no he estado en España"
+              skill: experience
+            - say: "¿Y qué has hecho hoy? ¿Has estudiado español? | А что ты делал(а) сегодня? Учил(а) испанский?"
+              task: "Скажите: «Да, сегодня я учил(а) испанский и прочитал(а) текст»."
+              build: "Sí, hoy he estudiado español y he leído un texto."
+              ru: "Да, сегодня я учил(а) испанский и прочитал(а) текст."
+              extra: [has]
+              skill: perfect
+            - say: "¡Qué bien! ¿Has visto ya la nueva película española? | Как здорово! Ты уже видел(а) новый испанский фильм?"
+              task: "Ответьте: «Ещё нет, но посмотрю на выходных»."
+              choose: "Todavía no la he visto, pero voy a verla el fin de semana. | Todavía no la he veído. | Nunca estoy visto."
+              explain: "Причастие от ver — visto: todavía no la he visto."
+              skill: participle
+            - say: "¡Te va a encantar! Hasta pronto. | Тебе очень понравится! До скорого."
+    allow: [verla, pronto]
+
   - id: quiz
     kind: quiz
     title: Прошедшее время
     goal: рассказать, что вы сделали сегодня, спросить об опыте и образовать причастия
-    version: 3
+    version: 4
     check: soft
     blocks:
       - "Это тест по теме «Что вы сделали сегодня?»."
@@ -323,9 +450,23 @@ lessons:
           pairs:
             - "esta semana — на этой неделе"
             - "ya — уже"
-            - "probar — пробовать"
-            - "el mar — море"
+            - "hecho — сделанный (hacer)"
+            - "visto — увиденный (ver)"
+            - "escrito — написанный (escribir)"
             - "entender — понимать"
+      - choose:
+          title: "Проверка на слух"
+          items:
+            - say: "Esta semana hemos visto una película muy buena y hemos comido tapas."
+              q: "Что они сделали на этой неделе?"
+              options: "посмотрели фильм и поели тапас | съездили в Японию | написали письмо"
+              skill: perfect
+              noaudio: {q: "Что они сделали: «Esta semana hemos visto una película muy buena y hemos comido tapas.»?", options: "посмотрели фильм и поели тапас | съездили в Японию | написали письмо"}
+            - say: "Todavía no he estado en México, pero quiero ir."
+              q: "Был ли говорящий в Мексике?"
+              options: "ещё нет, но хочет поехать | да, два раза | нет и не хочет"
+              skill: experience
+              noaudio: {q: "Был ли говорящий в Мексике: «Todavía no he estado en México, pero quiero ir.»?", options: "ещё нет, но хочет поехать | да, два раза | нет и не хочет"}
       - write:
           title: Скажите по-испански
           format: фраза по-испански
@@ -337,6 +478,13 @@ lessons:
             - q: "Спросите: «Ты когда-нибудь был в Мадриде?»"
               a: "¿Has estado alguna vez en Madrid? | ¿Alguna vez has estado en Madrid? | ¿Has estado en Madrid alguna vez?"
               skill: experience
+            - q: "Скажите: «Мы уже открыли окно»."
+              a: "Ya hemos abierto la ventana | Hemos abierto la ventana ya"
+              skill: participle
+      - build:
+          title: "Соберите фразу"
+          items:
+            - {es: "Este año he aprendido muchas palabras nuevas.", ru: "В этом году я выучил много новых слов.", extra: [aprendiendo], skill: perfect}
     quiz:
       - q: "Hoy ___ mucho. (я работал)"
         options: "he trabajado | ha trabajado | he trabajando"
@@ -353,3 +501,7 @@ lessons:
       - q: "Todavía no ___ (yo, comer)."
         options: "he comido | he comiendo | como"
         skill: perfect
+      - q: "Причастие от «escribir»:"
+        options: "escrito | escribido | escribiendo"
+        explain: "escribir имеет особое причастие: escrito."
+        skill: participle
