@@ -553,18 +553,269 @@ lessons:
               ru: "Irina: ¿Hablas español? — Ответьте: «Я говорю по-итальянски и немного по-испански»."
               extra: [e]
 
+  - id: drill_paises
+    kind: practice
+    title: "Тренажёр: страны и национальности"
+    goal: безошибочно называть страны, национальности в мужском и женском роде и спрашивать «Откуда вы?»
+    version: 2
+    blocks:
+      - tip:
+          id: nac_tip
+          text: "Названия стран всегда пишутся с **большой** буквы (_España, Francia, Italia, Alemania, Ucrania_), а национальности и языки — с **маленькой** (_español, francesa, italiano, alemana, ucraniano_)."
+      - more:
+          title: "📖 Подробнее в разделе Грамматика"
+          text: "Системные правила образования национальностей в мужском и женском роде и множественном числе смотрите в **Грамматика → Юнит 14**, а общие правила рода — в **Юните 1**."
+      - sort:
+          title: "Страна или национальность?"
+          rule: nac_tip
+          skill: nationality
+          groups:
+            "🌍 Страна (с большой)": ["España", "Francia", "Italia", "Alemania", "Ucrania"]
+            "🧑 Национальность (с маленькой)": ["español", "francesa", "italiano", "alemana", "ucraniano"]
+      - choose:
+          title: "Выберите верную форму национальности"
+          skill: nationality
+          items:
+            - q: "Elena es de España. Ella es ___."
+              options: "española | español | España"
+              explain: "Елена — женщина: española (с маленькой буквы)."
+            - q: "Marco es de Italia. Él es ___."
+              options: "italiano | italiana | Italia"
+              explain: "Марко — мужчина: italiano."
+            - q: "Sofía es de Francia. Ella es ___."
+              options: "francesa | francés | Francia"
+              explain: "У francés в женском роде исчезает ударение и добавляется окончание женского рода: francesa."
+            - q: "Tom es de Inglaterra. Él es ___."
+              options: "inglés | inglesa | Inglaterra"
+              explain: "Том — мужчина: inglés."
+      - write:
+          title: "Ответьте о происхождении и национальности"
+          format: фраза по-испански
+          skill: de_donde
+          items:
+            - q: "Спросите у друга: «Откуда ты?»"
+              a: "¿De dónde eres? | ¿De dónde eres tú?"
+              explain: "На «ты» — ¿De dónde eres?"
+            - q: "Спросите вежливо у сеньора: «Откуда вы?»"
+              a: "¿De dónde es usted? | ¿De dónde es?"
+              explain: "На «вы» — ¿De dónde es usted?"
+            - q: "Скажите о себе: «Я из Испании»."
+              a: "Soy de España | Yo soy de España"
+              explain: "«Я из...» — Soy de..."
+            - q: "Мария из Германии. Напишите, кто она по национальности (одним словом)."
+              a: "alemana"
+              skill: nationality
+              explain: "Женский род от alemán — alemana (без знака ударения)."
+      - build:
+          title: "Соберите фразы"
+          skill: de_donde
+          items:
+            - {es: "Yo soy de Ucrania, ¿y tú?", ru: "Я из Украины, а ты?", extra: [en]}
+            - {es: "Pierre es de Francia y es francés.", ru: "Пьер из Франции, и он француз.", extra: [francesa]}
+
+  - id: drill_idiomas
+    kind: practice
+    title: "Тренажёр: языки, vivir en и y → e"
+    goal: свободно говорить о языках (hablo, hablas, habla), городе (vivo en) и применять правило y → e
+    version: 2
+    blocks:
+      - compare:
+          id: y_e_card
+          title: "Когда вместо y ставится e?"
+          cards:
+            - head: y (обычно)
+              label: перед большинством слов
+              tone: blue
+              ex: ["español y francés", "alemán y ucraniano"]
+            - head: e (вместо y)
+              label: перед словами на звук «и»
+              tone: sun
+              ex: ["español e inglés", "francés e italiano"]
+      - sort:
+          title: "Нужно y или e?"
+          rule: y_e_card
+          skill: y_e
+          groups:
+            "y": ["español ___ francés", "alemán ___ español", "ucraniano ___ alemán"]
+            "e": ["español ___ inglés", "francés ___ italiano", "alemán ___ inglés"]
+      - choose:
+          title: "Выберите верную фразу"
+          skill: hablar_lang
+          items:
+            - q: "Как сказать «Я говорю по-испански и по-итальянски»?"
+              options: "Hablo español e italiano. | Hablo español y italiano. | Hablas español e italiano."
+              explain: "Перед italiano ставится e, а форма «я говорю» — hablo."
+              skill: y_e
+            - q: "Как сказать «Я живу в Мадриде»?"
+              options: "Vivo en Madrid. | Soy de Madrid. | Hablo en Madrid."
+              explain: "Где вы живёте — vivo en + город."
+              skill: vivir_en
+            - q: "— Yo hablo inglés. — А вы тоже говорите по-английски:"
+              options: "Yo también. | Yo pero. | Yo un poco."
+              explain: "«Я тоже» — Yo también."
+              skill: tambien
+      - write:
+          title: "Переведите на испанский"
+          format: фраза по-испански
+          skill: hablar_lang
+          items:
+            - q: "Я говорю по-испански и по-английски."
+              a: "Hablo español e inglés | Yo hablo español e inglés"
+              skill: y_e
+              mistakes:
+                "hablo español y inglés": "Перед словом inglés вместо y ставится **e**: español **e** inglés."
+            - q: "Я живу в Барселоне."
+              a: "Vivo en Barcelona | Yo vivo en Barcelona"
+              skill: vivir_en
+            - q: "Я говорю немного по-французски."
+              a: "Hablo un poco de francés | Yo hablo un poco de francés"
+              explain: "«Немного (какого-то языка)» — un poco de + язык."
+      - build:
+          title: "Соберите фразы о языках и жизни"
+          skill: vivir_en
+          items:
+            - {es: "Soy de Italia, pero vivo en Madrid.", ru: "Я из Италии, но живу в Мадриде.", extra: [hablo]}
+            - {es: "Ella habla francés e inglés muy bien.", ru: "Она очень хорошо говорит по-французски и по-английски.", extra: [y, hablo]}
+
+  - id: listening_paises
+    kind: dialogue
+    title: "Аудирование: в языковом клубе"
+    goal: понимать на слух рассказ о стране, городе и языках
+    version: 2
+    blocks:
+      - "Послушайте разговор на встрече языкового клуба в Мадриде."
+      - dialogue:
+          id: club_paises
+          title: "Встреча в Мадриде"
+          hidden: true
+          lines:
+            - "Irina: ¡Hola! Me llamo Irina. ¿De dónde eres? | Привет! Меня зовут Ирина. Откуда ты?"
+            - "Marco: Hola, Irina. Soy Marco. Soy de Italia, pero vivo en Madrid. | Привет, Ирина. Я Марко. Я из Италии, но живу в Мадриде."
+            - "Irina: ¡Qué bien! Yo también vivo en Madrid, pero soy de Ucrania. | Как здорово! Я тоже живу в Мадриде, но я из Украины."
+            - "Marco: ¿Hablas inglés? | Ты говоришь по-английски?"
+            - "Irina: Sí, hablo ucraniano, español e inglés. ¿Y tú? | Да, я говорю по-украински, по-испански и по-английски. А ты?"
+            - "Marco: Hablo italiano, español y un poco de francés. | Я говорю по-итальянски, по-испански и немного по-французски."
+      - choose:
+          title: Что вы услышали?
+          source: club_paises
+          items:
+            - q: "Откуда Марко?"
+              options: "из Италии | из Испании | из Франции"
+              explain: "Marco: Soy de Italia, pero vivo en Madrid."
+              skill: de_donde
+            - q: "Где живут Ирина и Марко?"
+              options: "оба в Мадриде | в Италии | в Украине"
+              explain: "Ирина говорит: Yo también vivo en Madrid."
+              skill: vivir_en
+            - q: "На каком языке Марко говорит только немного?"
+              options: "по-французски | по-английски | по-итальянски"
+              explain: "Marco: Hablo italiano, español y un poco de francés."
+              skill: hablar_lang
+      - write:
+          title: "Диктант фраз"
+          free: true
+          format: фраза по-испански
+          skill: de_donde
+          items:
+            - say: "Soy de España."
+              a: "Soy de España | Yo soy de España"
+              noaudio: {q: "Напишите по-испански: «Я из Испании».", a: "Soy de España | Yo soy de España"}
+            - say: "Vivo en Madrid."
+              a: "Vivo en Madrid | Yo vivo en Madrid"
+              skill: vivir_en
+              noaudio: {q: "Напишите по-испански: «Я живу в Мадриде».", a: "Vivo en Madrid | Yo vivo en Madrid"}
+
+  - id: reading_paises
+    kind: practice
+    title: "Чтение и рассказ о себе: страна и языки"
+    goal: прочитать короткие анкеты и написать небольшой абзац о себе
+    version: 2
+    blocks:
+      - reading:
+          id: read_paises
+          title: "Новые друзья"
+          text: |
+            Hola, me llamo Olga. Tengo veintiséis años. Soy de Ucrania, de Kiev, pero vivo en Valencia. Hablo ucraniano, inglés y un poco de español.
+            Mi amigo Tom es de Inglaterra, de Londres. Él tiene treinta años y vive en Madrid. Habla inglés, español y un poco de alemán.
+          translation: |
+            Привет, меня зовут Ольга. Мне 26 лет. Я из Украины, из Киева, но живу в Валенсии. Я говорю по-украински, по-английски и немного по-испански.
+            Мой друг Том из Англии, из Лондона. Ему 30 лет, и он живёт в Мадриде. Он говорит по-английски, по-испански и немного по-немецки.
+      - choose:
+          title: Поняли анкеты?
+          source: read_paises
+          items:
+            - q: "Где сейчас живёт Ольга?"
+              options: "в Валенсии | в Киеве | в Мадриде"
+              explain: "Ольга пишет: Soy de Ucrania, de Kiev, pero vivo en Valencia."
+              skill: vivir_en
+            - q: "Сколько лет Тому?"
+              options: "30 | 26 | 20"
+              explain: "Él tiene treinta años."
+              skill: tener_age
+      - compose:
+          title: "Расскажите о себе: откуда вы, где живёте и на каких языках говорите"
+          free: true
+          skill: de_donde
+          items:
+            - q: "Напишите 2–3 фразы о себе: откуда вы (soy de...), где живёте (vivo en...) и на каких языках говорите (hablo...)."
+              format: "Soy de ... Vivo en ... Hablo ..."
+              words: [6, 25]
+              checks:
+                - label: "есть происхождение (soy de)"
+                  any: [soy de]
+                - label: "есть город жизни (vivo en)"
+                  any: [vivo en]
+                - label: "есть языки (hablo)"
+                  any: [hablo]
+              sample: "Soy de Ucrania, pero vivo en Madrid. Hablo ucraniano, inglés y un poco de español."
+              sample_ru: "Я из Украины, но живу в Мадриде. Я говорю по-украински, по-английски и немного по-испански."
+
+  - id: chat_paises
+    kind: dialogue
+    title: "Разговор: знакомство на курсе"
+    goal: рассказать новому знакомому, откуда вы, где живёте и какие языки знаете
+    version: 2
+    blocks:
+      - mission:
+          id: m_curso_paises
+          title: "Перерыв в языковой школе"
+          text: "Вы знакомитесь с Диего в языковой школе в Мадриде. Ответьте, откуда вы, где живёте и на каких языках говорите."
+      - chat:
+          id: diego_paises
+          title: "С Диего"
+          with: Diego
+          skill: de_donde
+          turns:
+            - say: "¡Hola! Soy Diego. ¿De dónde eres? | Привет! Я Диего. Откуда ты?"
+              task: "Поздоровайтесь и скажите, что вы из Украины (или Испании / Германии)."
+              format: Soy de ...
+              write: "Hola, soy de Ucrania | Soy de Ucrania | Hola, soy de España | Soy de España | Hola, soy de Alemania | Soy de Alemania"
+              skill: de_donde
+            - say: "¿Y dónde vives? | А где ты живёшь?"
+              task: "Скажите, что вы живёте в Мадриде."
+              write: "Vivo en Madrid | Yo vivo en Madrid"
+              skill: vivir_en
+            - say: "¡Yo también vivo en Madrid! ¿Hablas inglés? | Я тоже живу в Мадриде! Ты говоришь по-английски?"
+              task: "Скажите: «Да, я говорю по-английски и немного по-испански»."
+              build: "Sí, hablo inglés y un poco de español."
+              ru: "Да, я говорю по-английски и немного по-испански."
+              extra: [e]
+              skill: hablar_lang
+            - say: "¡Muy bien! Hasta luego. | Очень хорошо! До встречи."
+
   - id: quiz
     kind: quiz
     title: Страны и языки
     goal: сказать, откуда вы, назвать национальность и рассказать о языках
-    version: 3
+    version: 4
     check: soft
     blocks:
-      - "Это тест по теме «Страны, национальности, языки». Проверьте, что вы запомнили."
+      - "Это итоговый тест по теме «Страны, национальности, языки». Проверьте, что вы запомнили."
       - cando:
           - "сказать, откуда вы: Soy de Ucrania"
           - "назвать национальность: ucraniano / ucraniana, español / española"
           - "рассказать о языках: Hablo ucraniano y un poco de español"
+          - "правильно выбирать y или e перед словами на звук «и»"
           - "сказать, где живёте: Vivo en..."
       - match:
           title: Соедините пары
@@ -575,6 +826,20 @@ lessons:
             - "Italia — Италия"
             - "pero — но"
             - "un poco — немного"
+            - "vivo en — я живу в"
+      - choose:
+          title: "Проверка на слух"
+          items:
+            - say: "Hablo español e inglés."
+              q: "На каких языках говорит человек?"
+              options: "на испанском и английском | на испанском и итальянском | на французском и английском"
+              skill: hablar_lang
+              noaudio: {q: "На каких языках говорит человек: «Hablo español e inglés.»?", options: "на испанском и английском | на испанском и итальянском | на французском и английском"}
+            - say: "Soy de Francia, pero vivo en Barcelona."
+              q: "Где сейчас живёт говорящий?"
+              options: "в Барселоне | во Франции | в Мадриде"
+              skill: vivir_en
+              noaudio: {q: "Где живёт человек: «Soy de Francia, pero vivo en Barcelona.»?", options: "в Барселоне | во Франции | в Мадриде"}
       - write:
           title: Скажите по-испански
           format: фраза по-испански
@@ -587,6 +852,16 @@ lessons:
               a: "¿Hablas inglés? | ¿Tú hablas inglés? | ¿Hablas inglés tú?"
               skill: hablar_lang
               mistakes: {"hablas el ingles": "Сразу после hablar артикль не нужен: **¿Hablas inglés?**"}
+            - q: "Скажите: «Я живу в Мадриде»."
+              a: "Vivo en Madrid | Yo vivo en Madrid"
+              skill: vivir_en
+            - q: "Скажите: «Я говорю по-испански и по-английски»."
+              a: "Hablo español e inglés | Yo hablo español e inglés"
+              skill: y_e
+      - build:
+          title: "Соберите фразы"
+          items:
+            - {es: "Soy de Italia, pero vivo en Sevilla.", ru: "Я из Италии, но живу в Севилье.", extra: [hablo], skill: vivir_en}
     quiz:
       - q: "Olga es de Ucrania. Es ___"
         options: "ucraniana | ucraniano | Ucrania"
@@ -608,6 +883,10 @@ lessons:
         options: "Alemania | alemán | alemana"
         explain: "Названия стран пишутся с большой буквы: Alemania. А национальности и языки пишутся с маленькой: alemán, alemana."
         skill: nationality
+      - q: "Как сказать «Я тоже»?"
+        options: "Yo también. | Yo un poco. | Yo pero."
+        explain: "También значит «тоже»: Yo también."
+        skill: tambien
 
   - id: repaso
     kind: review
