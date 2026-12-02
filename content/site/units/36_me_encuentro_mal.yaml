@@ -646,19 +646,386 @@ lessons:
               sample: "Hola, Marta: hoy no puedo ir a la oficina. Me encuentro muy mal: tengo fiebre y me duele mucho la garganta. He ido al médico y me ha dicho que es la gripe y que debería quedarme en casa tres días. Vuelvo el lunes. Un abrazo, Pablo."
               sample_ru: "Привет, Марта! Сегодня не смогу прийти в офис. Мне очень плохо: температура и сильно болит горло. Я был у врача: он сказал, что это грипп и мне стоило бы побыть дома три дня. Вернусь в понедельник. Обнимаю, Пабло."
 
+  - id: vocab_cuerpo_salud
+    kind: vocab
+    title: "Части тела и организм"
+    goal: выучить 8 слов про части тела и организм для визита к врачу
+    version: 1
+    vocab:
+      - "❤️ el corazón [кораθо́н] — сердце :: Hacer deporte es muy bueno para el corazón. — Заниматься спортом очень полезно для сердца."
+      - "🧣 el cuello [куэ́йо] — шея :: Me duele el cuello porque dormí mal. — У меня болит шея, потому что я плохо спал."
+      - "💪 el hombro [о́мбро] — плечо :: Me duele el hombro derecho desde ayer. — Со вчерашнего дня у меня болит правое плечо."
+      - "🦵 la rodilla [роди́йя] — колено :: Me caí en el parque y me duele la rodilla. — Я упал в парке, и у меня болит колено."
+      - "👄 el labio [ла́бьо] — губа :: En invierno tengo los labios muy secos. — Зимой у меня очень сухие губы."
+      - "🫁 el pecho [пэ́чо] — грудь :: Si te duele el pecho, deberías ir al médico. — Если у тебя болит грудь, тебе стоило бы сходить к врачу."
+      - "🦴 el hueso [уэ́со] — кость :: La leche es buena para los huesos. — Молоко полезно для костей."
+      - "🩸 la sangre [са́нгрэ] — кровь :: Me corté el dedo y salió sangre. — Я порезал палец, и пошла кровь."
+    blocks:
+      - "Расширяем словарь для разговора с врачом: сердце, шея, плечо, колено, грудь, кость и кровь."
+      - learn: [el corazón, el cuello, el hombro, la rodilla, el labio, el pecho, el hueso, la sangre]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "el corazón — сердце"
+            - "el cuello — шея"
+            - "el hombro — плечо"
+            - "la rodilla — колено"
+            - "el labio — губа"
+            - "el pecho — грудь"
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - say: "Me caí de la bici, pero no me rompí ningún hueso."
+              options: "Я упал с велосипеда, но не сломал ни одной кости. | Я сломал ногу на тренировке. | У меня болит шея и плечо."
+              explain: "El hueso — кость."
+              noaudio: {q: "Что значит «Me caí de la bici, pero no me rompí ningún hueso»?", options: "Я упал с велосипеда, но не сломал ни одной кости. | Я сломал ногу на тренировке. | У меня болит шея и плечо."}
+            - say: "Me corté un dedo y salió un poco de sangre."
+              options: "Я порезал палец, и пошло немного крови. | У меня заболело сердце. | У меня высокая температура."
+              explain: "La sangre — кровь."
+              noaudio: {q: "Что значит «Me corté un dedo y salió un poco de sangre»?", options: "Я порезал палец, и пошло немного крови. | У меня заболело сердце. | У меня высокая температура."}
+            - q: "Después de correr diez kilómetros me duelen las ___."
+              options: "rodillas | labios | sangre"
+              explain: "La rodilla → las rodillas (колени)."
+      - write:
+          title: Напишите по-испански
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "кость"
+              a: "el hueso | un hueso | hueso"
+              explain: "El hueso — кость."
+            - q: "кровь"
+              a: "la sangre | sangre"
+              explain: "La sangre — кровь."
+            - q: "У меня болит шея."
+              a: "Me duele el cuello | A mí me duele el cuello"
+              explain: "El cuello — шея."
+
+  - id: vocab_medico_farmacia
+    kind: vocab
+    title: "Приём у врача, лекарства и скорая"
+    goal: выучить 8 слов про приём у врача, лекарства, градусник и скорую помощь
+    version: 1
+    vocab:
+      - "🏥 la consulta [консу́льта] — приём у врача, консультация :: A las diez tengo consulta con el médico. — В десять у меня приём у врача."
+      - "💊 la medicina [мэдиθи́на] — медицина, лекарство :: El médico me dio una medicina para la tos. — Врач дал мне лекарство от кашля."
+      - "🧴 el medicamento [мэдикамэ́нто] — лекарство, медикамент :: ¿Este medicamento se vende sin receta? — Это лекарство продаётся без рецепта?"
+      - "⚪ la aspirina [аспири́на] — аспирин :: Si te duele la cabeza, toma una aspirina. — Если болит голова, выпей аспирин."
+      - "🌡 el termómetro [тэрмо́мэтро] — термометр, градусник :: Pon el termómetro para ver si tienes fiebre. — Поставь градусник, чтобы проверить, есть ли температура."
+      - "🤒 la enfermedad [энфэрмэда́д] — болезнь :: La gripe es una enfermedad muy común en invierno. — Грипп — очень частая болезнь зимой."
+      - "🚑 la ambulancia [амбула́нθья] — скорая помощь :: La ambulancia llegó en cinco minutos. — Скорая помощь приехала за пять минут."
+      - "🩹 la herida [эри́да] — рана :: Limpia bien la herida con agua. — Хорошо промой рану водой."
+    blocks:
+      - "Всё необходимое для поликлиники и аптеки: приём у врача, медикамент, аспирин, градусник, рана и скорая помощь."
+      - learn: [la consulta, la medicina, el medicamento, la aspirina, el termómetro, la enfermedad, la ambulancia, la herida]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "la consulta — приём у врача"
+            - "la medicina — медицина, лекарство"
+            - "el medicamento — лекарство, медикамент"
+            - "la aspirina — аспирин"
+            - "el termómetro — градусник"
+            - "la enfermedad — болезнь"
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - say: "Hubo un accidente y llamaron a la ambulancia."
+              options: "Произошла авария, и вызвали скорую помощь. | В аптеке закончился аспирин. | Врач отменил приём."
+              explain: "La ambulancia — скорая помощь."
+              noaudio: {q: "Что значит «Hubo un accidente y llamaron a la ambulancia»?", options: "Произошла авария, и вызвали скорую помощь. | В аптеке закончился аспирин. | Врач отменил приём."}
+            - say: "Pon una tirita en la herida de la mano."
+              options: "Наклей пластырь на рану на руке. | Поставь градусник под руку. | Выпей лекарство после еды."
+              explain: "La herida — рана; la tirita — пластырь."
+              noaudio: {q: "Что значит «Pon una tirita en la herida de la mano»?", options: "Наклей пластырь на рану на руке. | Поставь градусник под руку. | Выпей лекарство после еды."}
+            - q: "¿Tienes un ___? Creo que tengo fiebre."
+              options: "termómetro | corazón | cuello"
+              explain: "El termómetro — градусник."
+      - write:
+          title: Напишите по-испански
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "скорая помощь"
+              a: "la ambulancia | una ambulancia | ambulancia"
+              explain: "La ambulancia — скорая помощь."
+            - q: "рана"
+              a: "la herida | una herida | herida"
+              explain: "La herida — рана."
+            - q: "приём у врача"
+              a: "la consulta | una consulta | consulta"
+              explain: "La consulta — приём у врача, консультация."
+
+  - id: vocab_lesiones_cuidados
+    kind: vocab
+    title: "Самочувствие, травмы и забота"
+    goal: выучить 8 глаголов и выражений про самочувствие, травмы и уход за здоровьем
+    version: 1
+    vocab:
+      - "🙂 sentirse [сэнти́рсэ] — чувствовать себя {forms: siento sientes siente sentimos sentís sienten sintió sintieron} :: Hoy me siento mucho mejor que ayer. — Сегодня я чувствую себя намного лучше, чем вчера."
+      - "💛 sentir [сэнти́р] — чувствовать, сожалеть :: Lo siento mucho, de verdad. — Мне правда очень жаль."
+      - "🌱 mejorarse [мэхора́рсэ] — выздоравливать, идти на поправку :: Descansa mucho y vas a mejorarte pronto. — Отдыхай больше, и ты скоро поправишься."
+      - "🤱 cuidar de [куида́р дэ] — ухаживать за, заботиться о {forms: cuido cuidas cuida cuidamos cuidan cuidó} :: Mi madre cuidó de mí cuando tuve gripe. — Мама ухаживала за мной, когда у меня был грипп."
+      - "🧣 abrigarse [абрига́рсэ] — тепло одеваться :: Hace mucho frío: deberías abrigarte bien. — Очень холодно: тебе стоило бы тепло одеться."
+      - "🦴 romperse [ромпэ́рсэ] — сломать (себе) :: El invierno pasado mi amigo se rompió un brazo. — Прошлой зимой мой друг сломал руку."
+      - "🤕 hacerse daño [аθэ́рсэ да́ньо] — пораниться, удариться :: Camina despacio en las escaleras, puedes hacerte daño. — Иди осторожно по лестнице, можешь пораниться."
+      - "💥 darse un golpe [да́рсэ ун го́льпэ] — удариться :: Me di un golpe muy fuerte en la rodilla. — Я очень сильно ударился коленом."
+    blocks:
+      - "Как сказать «я чувствую себя лучше», «поправляйся», «оденься теплее», «удариться» и «сломать ногу»."
+      - learn: [sentirse, sentir, mejorarse, cuidar de, abrigarse, romperse, hacerse daño, darse un golpe]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "sentirse — чувствовать себя"
+            - "sentir — чувствовать, сожалеть"
+            - "mejorarse — выздоравливать"
+            - "cuidar de — ухаживать за"
+            - "abrigarse — тепло одеваться"
+            - "romperse — сломать себе"
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - say: "Me caí en el hielo y me hice daño en el hombro."
+              options: "Я упал на льду и повредил плечо. | Я тепло оделся перед прогулкой. | Я чувствую себя отлично."
+              explain: "Hacerse daño — пораниться, повредить себе что-либо."
+              noaudio: {q: "Что значит «Me caí en el hielo y me hice daño en el hombro»?", options: "Я упал на льду и повредил плечо. | Я тепло оделся перед прогулкой. | Я чувствую себя отлично."}
+            - say: "El niño se dio un golpe en la cabeza."
+              options: "Ребёнок ударился головой. | Ребёнок быстро поправился. | Ребёнок выпил лекарство."
+              explain: "Darse un golpe — удариться."
+              noaudio: {q: "Что значит «El niño se dio un golpe en la cabeza»?", options: "Ребёнок ударился головой. | Ребёнок быстро поправился. | Ребёнок выпил лекарство."}
+            - q: "Hace viento y frío hoy: ___ antes de salir."
+              options: "abrígate | mejórate | siéntete"
+              explain: "Abrigarse — тепло одеваться (императив на tú — abrígate)."
+      - write:
+          title: Напишите по-испански
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "пораниться, удариться (инфинитив с hacerse)"
+              a: "hacerse daño | hacerse daño en"
+              explain: "Hacerse daño — пораниться, повредить себе."
+            - q: "Я ударился коленом."
+              a: "Me di un golpe en la rodilla | Yo me di un golpe en la rodilla"
+              explain: "Darse un golpe — удариться."
+            - q: "Я чувствую себя лучше."
+              a: "Me siento mejor | Hoy me siento mejor"
+              explain: "Sentirse → me siento mejor."
+    allow: [abrígate, mejórate, siéntete, hacerte]
+
+  - id: vocab_frases_salud
+    kind: vocab
+    title: "Срочные фразы, температура и рост"
+    goal: выучить 8 важных выражений и слов про здоровье, температуру и измерение роста
+    version: 1
+    vocab:
+      - "🚑 llamar a una ambulancia [йама́р а у́на амбула́нθья] — вызвать скорую помощь :: Es grave, tenemos que llamar a una ambulancia. — Это серьёзно, нужно вызвать скорую помощь."
+      - "💊 tomar medicinas [тома́р мэдиθи́нас] — принимать лекарства :: Durante cinco días tengo que tomar medicinas. — Пять дней мне нужно принимать лекарства."
+      - "🩼 romperse la pierna [ромпэ́рсэ ла пье́рна] — сломать ногу :: Mi primo se rompió la pierna en la montaña. — Мой двоюродный брат сломал ногу в горах."
+      - "⚠️ hacer daño [аθэ́р да́ньо] — причинять вред, делать больно :: Fumar hace mucho daño a la salud. — Курение сильно вредит здоровью."
+      - "🔋 débil [дэ́биль] — слабый :: Después de la fiebre me siento un poco débil. — После температуры я чувствую себя немного слабым."
+      - "😫 fatal [фата́ль] — очень плохо, ужасно :: Hoy me encuentro fatal: no dormí nada. — Сегодня я чувствую себя ужасно: совсем не спал."
+      - "🌡 la temperatura [тэмпэрату́ра] — температура :: El termómetro marca una temperatura alta. — Градусник показывает высокую температуру."
+      - "📏 medir [мэди́р] — иметь рост, измерять {forms: mido mides mide medimos medís miden} :: Mi hermano mide un metro ochenta. — У моего брата рост метр восемьдесят."
+    blocks:
+      - "Учимся говорить о серьёзных ситуациях и точных показателях: вызвать скорую, сломать ногу, температура и рост."
+      - learn: [llamar a una ambulancia, tomar medicinas, romperse la pierna, hacer daño, débil, fatal, la temperatura, medir]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "llamar a una ambulancia — вызвать скорую помощь"
+            - "tomar medicinas — принимать лекарства"
+            - "romperse la pierna — сломать ногу"
+            - "hacer daño — причинять вред"
+            - "débil — слабый"
+            - "fatal — очень плохо"
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - say: "¿Cuánto mide tu hijo ahora?"
+              options: "Какого роста сейчас твой сын? | Сколько лет сейчас твоему сыну? | Сколько весит твой сын?"
+              explain: "Medir — иметь рост: ¿Cuánto mide...?"
+              noaudio: {q: "Что значит «¿Cuánto mide tu hijo ahora?»?", options: "Какого роста сейчас твой сын? | Сколько лет сейчас твоему сыну? | Сколько весит твой сын?"}
+            - say: "Tiene una temperatura muy alta, deberíamos llamar a una ambulancia."
+              options: "У него очень высокая температура, нам стоило бы вызвать скорую помощь. | У него нет температуры, он здоров. | Ему нужно выпить аспирин и пойти на работу."
+              explain: "La temperatura — температура; llamar a una ambulancia — вызвать скорую."
+              noaudio: {q: "Что значит «Tiene una temperatura muy alta, deberíamos llamar a una ambulancia»?", options: "У него очень высокая температура, нам стоило бы вызвать скорую помощь. | У него нет температуры, он здоров. | Ему нужно выпить аспирин и пойти на работу."}
+            - q: "Estos zapatos nuevos me ___ en el pie."
+              options: "hacen daño | toman medicinas | miden"
+              explain: "Hacer daño — делать больно, натирать, вредить."
+      - write:
+          title: Напишите по-испански
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "температура (слово на t-)"
+              a: "la temperatura | temperatura"
+              explain: "La temperatura — температура."
+            - q: "иметь рост, измерять (инфинитив)"
+              a: "medir"
+              explain: "Medir — иметь рост, измерять."
+            - q: "Сегодня мне ужасно плохо (с fatal)."
+              a: "Hoy me encuentro fatal | Hoy me siento fatal | Me encuentro fatal hoy"
+              explain: "Fatal — очень плохо, ужасно."
+    allow: [grave, durante]
+
+  - id: vocab_deportes_a2
+    kind: vocab
+    title: "Спорт, физкультура и активная жизнь"
+    goal: выучить 8 слов про спорт, зарядку, лыжи, коньки и рост
+    version: 1
+    vocab:
+      - "📐 la altura [альту́ра] — высота, рост :: A esta altura hace más frío en la montaña. — На этой высоте в горах холоднее."
+      - "🤸 la gimnasia [химна́сья] — зарядка, гимнастика :: Cada mañana hago diez minutos de gimnasia. — Каждое утро я делаю десятиминутную зарядку."
+      - "🏫 la educación física [эдукаθьо́н фи́сика] — физкультура :: En la escuela mi asignatura favorita era la educación física. — В школе моим любимым предметом была физкультура."
+      - "👟 deportivo/a [дэпорти́бо, дэпорти́ба] — спортивный :: Llevo ropa deportiva para ir al parque. — Я ношу спортивную одежду, когда иду в парк."
+      - "⛷ el esquí [эски́] — лыжи {forms: esquís} :: En invierno hacemos esquí y llevamos nuestros esquís. — Зимой мы катаемся на лыжах и берём свои лыжи."
+      - "⛸ patinar [патина́р] — кататься на коньках (или роликах) :: Me encantaría aprender a patinar sobre hielo. — Я бы с удовольствием научился кататься на коньках по льду."
+      - "🏐 el voleibol [болейбо́ль] — волейбол :: En verano jugamos al voleibol en la playa. — Летом мы играем в волейбол на пляже."
+      - "🎾 el tenista / la tenista [тэни́ста] — теннисист, теннисистка :: Mi hermano es un tenista muy bueno. — Мой брат очень хороший теннисист."
+    blocks:
+      - "Лучший совет для здоровья — движение! Учим слова про зарядку, физкультуру, лыжи, коньки и волейбол."
+      - learn: [la altura, la gimnasia, la educación física, deportivo/a, el esquí, patinar, el voleibol, el tenista / la tenista]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "la altura — высота, рост"
+            - "la gimnasia — зарядка, гимнастика"
+            - "la educación física — физкультура"
+            - "deportivo/a — спортивный"
+            - "el esquí — лыжи"
+            - "patinar — кататься на коньках"
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - say: "Deberías hacer un poco de gimnasia o jugar al voleibol."
+              options: "Тебе стоило бы делать немного зарядки или играть в волейбол. | Тебе стоило бы остаться в постели. | Тебе нельзя заниматься спортом."
+              explain: "La gimnasia — зарядка; el voleibol — волейбол."
+              noaudio: {q: "Что значит «Deberías hacer un poco de gimnasia o jugar al voleibol»?", options: "Тебе стоило бы делать немного зарядки или играть в волейбол. | Тебе стоило бы остаться в постели. | Тебе нельзя заниматься спортом."}
+            - say: "Esa chica juega muy bien: es una tenista excelente."
+              options: "Эта девушка играет очень хорошо: она отличная теннисистка. | Эта девушка катается на лыжах. | Эта девушка врач."
+              explain: "La tenista — теннисистка."
+              noaudio: {q: "Что значит «Esa chica juega muy bien: es una tenista excelente»?", options: "Эта девушка играет очень хорошо: она отличная теннисистка. | Эта девушка катается на лыжах. | Эта девушка врач."}
+            - q: "En invierno me gustaría ir a la montaña para hacer ___."
+              options: "esquí | fiebre | consulta"
+              explain: "Hacer esquí — кататься на лыжах."
+      - write:
+          title: Напишите по-испански
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "волейбол"
+              a: "el voleibol | voleibol"
+              explain: "El voleibol — волейбол."
+            - q: "теннисист"
+              a: "el tenista | un tenista | tenista"
+              explain: "El tenista — теннисист."
+            - q: "кататься на коньках (инфинитив)"
+              a: "patinar"
+              explain: "Patinar — кататься на коньках."
+    allow: [sobre]
+
+  - id: drill_salud
+    kind: practice
+    title: "Практика: здоровье, советы и игра"
+    goal: выучить 4 слова движения в игре и закрепить условное наклонение и советы врача
+    version: 1
+    vocab:
+      - "⚽ el balón [бало́н] — мяч :: Los niños juegan con el balón en el patio. — Дети играют с мячом во дворе."
+      - "🥅 el gol [голь] — гол :: Nuestro equipo marcó un gol excelente. — Наша команда забила отличный гол."
+      - "🦘 saltar [сальта́р] — прыгать :: En la clase de gimnasia hay que correr y saltar. — На уроке гимнастики нужно бегать и прыгать."
+      - "🤾 lanzar [ланθа́р] — бросать :: En voleibol hay que lanzar el balón muy alto. — В волейболе нужно бросать мяч очень высоко."
+    blocks:
+      - "Добавляем 4 спортивных слова (мяч, гол, прыгать, бросать) и тренируем советы врача и вежливое условное наклонение."
+      - learn: [el balón, el gol, saltar, lanzar]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "el balón — мяч"
+            - "el gol — гол"
+            - "saltar — прыгать"
+            - "lanzar — бросать"
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - q: "Si tienes fiebre y te sientes débil, ___ quedarte en casa."
+              options: "deberías | debías | debes ayer"
+              explain: "Мягкий совет в условном наклонении: deberías + инфинитив."
+              skill: consejos_salud
+            - q: "Buenas tardes, me ___ comprar un termómetro y aspirinas."
+              options: "gustaría | gusta | gustó"
+              explain: "Вежливое «мне бы хотелось» — me gustaría."
+              skill: condicional
+            - q: "Si te duele la rodilla, no deberías ___ ni correr hoy."
+              options: "saltar | abrigarte | mejorarte"
+              explain: "Saltar — прыгать."
+              skill: sintomas
+            - say: "Mi amigo se dio un golpe jugando con el balón, pero ya se siente mejor."
+              options: "Мой друг ударился, играя с мячом, но уже чувствует себя лучше. | Мой друг забил гол. | Мой друг сломал руку."
+              explain: "Darse un golpe — удариться; el balón — мяч."
+              noaudio: {q: "Что значит «Mi amigo se dio un golpe jugando con el balón, pero ya se siente mejor»?", options: "Мой друг ударился, играя с мячом, но уже чувствует себя лучше. | Мой друг забил гол. | Мой друг сломал руку."}
+              skill: sintomas
+            - say: "¿Me podría dar algún medicamento para el dolor de cuello?"
+              options: "Не могли бы вы дать мне какое-нибудь лекарство от боли в шее? | У вас есть градусник? | Когда приём у врача?"
+              explain: "¿Me podría dar...? — вежливая просьба; el medicamento — лекарство; el cuello — шея."
+              noaudio: {q: "Что значит «¿Me podría dar algún medicamento para el dolor de cuello?»?", options: "Не могли бы вы дать мне какое-нибудь лекарство от боли в шее? | У вас есть градусник? | Когда приём у врача?"}
+              skill: condicional
+      - write:
+          title: Дополните и переведите
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "(tú, deber) ___ abrigarte bien porque hace frío."
+              a: "Deberías"
+              explain: "Совет в condicional: deberías."
+              skill: consejos_salud
+            - q: "Тебе стоило бы принимать лекарства."
+              a: "Deberías tomar medicinas | Tú deberías tomar medicinas"
+              explain: "Deberías + tomar medicinas."
+              skill: farmacia
+            - q: "Нужно вызвать скорую помощь."
+              a: "Hay que llamar a una ambulancia | Tenemos que llamar a una ambulancia"
+              explain: "Llamar a una ambulancia — вызвать скорую помощь."
+              skill: sintomas
+      - build:
+          title: Соберите фразы
+          rule: none
+          skill: consejos_salud
+          items:
+            - "Deberías hacer gimnasia cada mañana en casa. — Тебе стоило бы делать зарядку каждое утро дома."
+            - "Hoy me siento débil porque tuve fiebre. — Сегодня я чувствую себя слабым, потому что была температура."
+    allow: [ni, equipo, marcó]
+
   - id: quiz
     kind: quiz
     title: "Тест: Me encuentro mal"
-    goal: проверить цели темы — симптомы, советы, вежливое условное, аптека
-    version: 2
+    goal: проверить цели темы — симптомы, части тела, советы, вежливое условное, аптека и спорт
+    version: 3
     check: soft
     blocks:
-      - "Это тест по теме «Me encuentro mal»: двенадцать заданий."
+      - "Это тест по теме «Me encuentro mal»: пятнадцать заданий."
       - cando:
-          - "рассказать, что болит и как вы себя чувствуете"
-          - "понять совет врача и посоветовать самому: deberías, tienes que"
+          - "рассказать, что болит и как вы себя чувствуете (cuello, rodilla, pecho, sentirse)"
+          - "понять совет врача и посоветовать самому: deberías, abrigarse, mejorarse"
           - "вежливо попросить: me gustaría, ¿podría…?"
-          - "купить лекарство: algo para…, cada ocho horas"
+          - "купить лекарство и говорить о спорте: medicamento, termómetro, gimnasia"
       - write:
           title: Диктант
           format: фраза по-испански
@@ -680,6 +1047,10 @@ lessons:
               options: "Принимайте по таблетке каждые восемь часов, после еды. | Принимайте восемь таблеток в день перед едой. | Принимайте таблетку один раз, в восемь часов."
               skill: farmacia
               noaudio: {q: "Что значит «Tome una pastilla cada ocho horas, después de comer»?", options: "Принимайте по таблетке каждые восемь часов, после еды. | Принимайте восемь таблеток в день перед едой. | Принимайте таблетку один раз, в восемь часов."}
+            - say: "Me di un golpe en la rodilla cuando hacía esquí."
+              options: "Я ударился коленом, когда катался на лыжах. | Я сломал руку на футболе. | У меня болит шея."
+              skill: sintomas
+              noaudio: {q: "Что значит «Me di un golpe en la rodilla cuando hacía esquí»?", options: "Я ударился коленом, когда катался на лыжах. | Я сломал руку на футболе. | У меня болит шея."}
       - write:
           title: Вставьте форму
           format: одна форма
@@ -711,6 +1082,9 @@ lessons:
             - q: "Рецепт не нужен."
               a: "No hace falta receta | No hace falta la receta"
               skill: farmacia
+            - q: "Сегодня я чувствую себя лучше."
+              a: "Hoy me siento mejor | Me siento mejor hoy | Hoy me encuentro mejor"
+              skill: sintomas
       - build:
           title: Соберите фразу
           rule: none
@@ -728,3 +1102,7 @@ lessons:
         options: "Deberías | Debías | Deberás"
         explain: "Мягкий совет — deberías."
         skill: consejos_salud
+      - q: "Как сказать «градусник» по-испански?"
+        options: "el termómetro | la herida | el hombro"
+        explain: "El termómetro — градусник, термометр."
+        skill: farmacia

@@ -633,19 +633,254 @@ lessons:
               sample: "Estudios: carrera de Historia, universidad de Kiev (2008–2013). Curso de español en Madrid (2022). Experiencia: profesor de historia en un instituto de Kiev, desde 2013 hasta 2021. Desde 2022: dependiente en una tienda de ropa en Madrid. Idiomas: ucraniano, inglés y español."
               sample_ru: "Образование: исторический факультет, Киевский университет (2008–2013). Курс испанского в Мадриде (2022). Опыт: учитель истории в школе в Киеве, с 2013 по 2021 год. С 2022 года — продавец в магазине одежды в Мадриде. Языки: украинский, английский и испанский."
 
+  - id: vocab_trabajo_oficina
+    kind: vocab
+    title: "Профессии, бизнес и офис"
+    goal: выучить 8 слов про сотрудников, бизнес, аренду и аргументы в работе
+    version: 1
+    vocab:
+      - "🧑‍💼 el empleado / la empleada [эмплэа́до, эмплэа́да] — служащий, сотрудник :: Esta empresa tiene más de cien empleados. — В этой компании больше ста сотрудников."
+      - "📐 el arquitecto / la arquitecta [аркитэ́кто, аркитэ́кта] — архитектор :: Mi hermana estudió para ser arquitecta. — Моя сестра училась на архитектора."
+      - "💼 los negocios [нэго́θьос] — бизнес, дела :: Viaja mucho a Londres por negocios. — Он часто ездит в Лондон по делам бизнеса."
+      - "🏠 el alquiler [алькилэ́р] — аренда, квартплата :: El alquiler de un piso en el centro es altísimo. — Аренда квартиры в центре очень высокая."
+      - "📋 la actividad [актибида́д] — деятельность, занятие :: Mi trabajo tiene mucha actividad todos los días. — В моей работе каждый день много дел и активности."
+      - "📌 la posición [посиθьо́н] — положение, позиция :: Ahora tiene una buena posición en la empresa. — Сейчас он занимает хорошую позицию в компании."
+      - "🧭 la manera [манэ́ра] — способ, манера :: Hay muchas maneras de aprender un idioma. — Есть много способов выучить язык."
+      - "💡 la razón [раθо́н] — причина, правота :: No entiendo la razón de este cambio. — Я не понимаю причину этого изменения."
+    blocks:
+      - "Расширяем деловой и повседневный словарь: сотрудник, архитектор, бизнес, аренда, способ и причина."
+      - learn: [el empleado / la empleada, el arquitecto / la arquitecta, los negocios, el alquiler, la actividad, la posición, la manera, la razón]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "el empleado — сотрудник, служащий"
+            - "el arquitecto — архитектор"
+            - "los negocios — бизнес, дела"
+            - "el alquiler — аренда, квартплата"
+            - "la actividad — деятельность"
+            - "la posición — положение, позиция"
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - say: "Busco una manera más rápida de llegar a la oficina."
+              options: "Я ищу более быстрый способ добраться до офиса. | Я ищу новую квартиру в аренду. | Я работаю архитектором."
+              explain: "La manera — способ, манера."
+              noaudio: {q: "Что значит «Busco una manera más rápida de llegar a la oficina»?", options: "Я ищу более быстрый способ добраться до офиса. | Я ищу новую квартиру в аренду. | Я работаю архитектором."}
+            - say: "Dime la razón por la que dejaste de trabajar allí."
+              options: "Скажи мне причину, по которой ты перестал там работать. | Скажи мне адрес твоей компании. | Скажи мне, сколько стоит аренда."
+              explain: "La razón — причина."
+              noaudio: {q: "Что значит «Dime la razón por la que dejaste de trabajar allí»?", options: "Скажи мне причину, по которой ты перестал там работать. | Скажи мне адрес твоей компании. | Скажи мне, сколько стоит аренда."}
+            - q: "Pago el ___ del piso el primer día de cada mes."
+              options: "alquiler | arquitecto | negocio"
+              explain: "El alquiler — аренда, квартплата."
+      - write:
+          title: Напишите по-испански
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "способ, манера"
+              a: "la manera | una manera | manera"
+              explain: "La manera — способ, манера."
+            - q: "причина, правота"
+              a: "la razón | una razón | razón"
+              explain: "La razón — причина, правота."
+            - q: "аренда, квартплата"
+              a: "el alquiler | alquiler"
+              explain: "El alquiler — аренда, квартплата."
+
+  - id: vocab_verbos_trabajo
+    kind: vocab
+    title: "Глаголы работы, усталости и подготовки"
+    goal: выучить 8 глаголов и выражений для обсуждения работы и учёбы
+    version: 1
+    vocab:
+      - "✔️ tener razón [тэнэ́р раθо́н] — быть правым :: Creo que tienes razón: debemos preparar bien la entrevista. — Думаю, ты прав: мы должны хорошо подготовить собеседование."
+      - "⚖️ depender [дэпэндэ́р] — зависеть (от) :: El sueldo depende de la experiencia. — Зарплата зависит от опыта."
+      - "⭐ importar [импорта́р] — быть важным :: En este trabajo importa mucho saber idiomas. — На этой работе очень важно знать языки."
+      - "📦 incluir [инклуи́р] — включать, входить {forms: incluyo incluyes incluye incluyen} :: El curso incluye cinco horas de clase a la semana. — Курс включает пять часов занятий в неделю."
+      - "📚 prepararse [прэпара́рсэ] — готовиться :: Me estoy preparando para el examen de junio. — Я готовлюсь к июньскому экзамену."
+      - "😮‍💨 cansar [канса́р] — утомлять :: Trabajar doce horas al día cansa muchísimo. — Работа по двенадцать часов в день ужасно утомляет."
+      - "😩 cansarse de [канса́рсэ дэ] — уставать от :: Me cansé de trabajar en el turno de noche. — Я устал работать в ночную смену."
+      - "🥱 aburrir [абурри́р] — наскучивать, утомлять :: Las reuniones demasiado largas me aburren. — Слишком длинные собрания мне наскучивают."
+    blocks:
+      - "Ключевые глаголы для обсуждения карьеры и учёбы: быть правым, зависеть от, включать, готовиться, утомлять и уставать от рутины."
+      - learn: [tener razón, depender, importar, incluir, prepararse, cansar, cansarse de, aburrir]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "tener razón — быть правым"
+            - "depender — зависеть (от)"
+            - "importar — быть важным"
+            - "incluir — включать"
+            - "prepararse — готовиться"
+            - "cansar — утомлять"
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - say: "Me cansé de aquel trabajo porque me aburría mucho."
+              options: "Я устал от той работы, потому что она мне очень надоедала. | Я снова начал работать в той компании. | Я готовлюсь к новому собеседованию."
+              explain: "Cansarse de — уставать от; aburrir — наскучивать."
+              noaudio: {q: "Что значит «Me cansé de aquel trabajo porque me aburría mucho»?", options: "Я устал от той работы, потому что она мне очень надоедала. | Я снова начал работать в той компании. | Я готовлюсь к новому собеседованию."}
+            - say: "El precio del curso incluye todos los libros."
+              options: "Цена курса включает все учебники. | Учебники нужно покупать отдельно. | Курс начинается в сентябре."
+              explain: "Incluir → incluye (включает)."
+              noaudio: {q: "Что значит «El precio del curso incluye todos los libros»?", options: "Цена курса включает все учебники. | Учебники нужно покупать отдельно. | Курс начинается в сентябре."}
+            - q: "Sí, ___: es mejor estudiar todos los días un poco."
+              options: "tienes razón | te cansas | incluyes"
+              explain: "Tener razón — быть правым."
+      - write:
+          title: Напишите по-испански
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "уставать от (инфинитив)"
+              a: "cansarse de | cansarse"
+              explain: "Cansarse de — уставать от."
+            - q: "наскучивать (инфинитив)"
+              a: "aburrir"
+              explain: "Aburrir — наскучивать, утомлять."
+            - q: "Ты прав."
+              a: "Tienes razón | Tú tienes razón"
+              explain: "Tener razón — быть правым."
+    allow: [cambio]
+
+  - id: vocab_medidas_logica
+    kind: vocab
+    title: "Оценка, доли и источники"
+    goal: выучить 6 универсальных слов для анализа работы, отзывов и цифр
+    version: 1
+    vocab:
+      - "🌓 la mitad [мита́д] — половина :: Ya hemos terminado la mitad del trabajo. — Мы уже закончили половину работы."
+      - "🌕 entero/a [энтэ́ро, энтэ́ра] — целый :: Estuve trabajando el día entero sin parar. — Я работал целый день без остановки."
+      - "📦 el objeto [обхэ́то] — предмет, объект :: En la mesa había varios objetos personales. — На столе лежало несколько личных вещей."
+      - "➕ positivo/a [посити́бо, посити́ба] — положительный, позитивный :: El cambio de trabajo fue una experiencia muy positiva. — Смена работы стала очень положительным опытом."
+      - "➖ negativo/a [нэгати́бо, нэгати́ба] — отрицательный, негативный :: Lo único negativo del puesto es el horario. — Единственный минус этой должности — график."
+      - "📑 según [сэгу́н] — согласно, по словам :: Según mi jefe, la reunión empieza a las diez. — По словам моего начальника, собрание начинается в десять."
+    blocks:
+      - "Слова для точной оценки любой задачи: половина, целый день, плюсы и минусы, «по словам…»."
+      - learn: [la mitad, entero/a, el objeto, positivo/a, negativo/a, según]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "la mitad — половина"
+            - "entero/a — целый"
+            - "el objeto — предмет, объект"
+            - "positivo/a — положительный"
+            - "negativo/a — отрицательный"
+            - "según — согласно, по словам"
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - say: "Según el periódico, hay más ofertas de empleo este año."
+              options: "По данным газеты, в этом году больше вакансий. | Газета стоит на столе. | В этом году меньше работы."
+              explain: "Según — согласно, по данным, по словам."
+              noaudio: {q: "Что значит «Según el periódico, hay más ofertas de empleo este año»?", options: "По данным газеты, в этом году больше вакансий. | Газета стоит на столе. | В этом году меньше работы."}
+            - say: "Trabajé la semana entera y terminé la mitad del informe."
+              options: "Я работал целую неделю и закончил половину отчёта. | Я отдыхал всю неделю. | Я ещё не начал работу."
+              explain: "Entero/a — целый; la mitad — половина."
+              noaudio: {q: "Что значит «Trabajé la semana entera y terminé la mitad del informe»?", options: "Я работал целую неделю и закончил половину отчёта. | Я отдыхал всю неделю. | Я ещё не начал работу."}
+            - q: "La entrevista fue muy ___: creo que me van a llamar."
+              options: "positiva | negativa | entera"
+              explain: "Positivo/a — положительный."
+      - write:
+          title: Напишите по-испански
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "половина"
+              a: "la mitad | mitad"
+              explain: "La mitad — половина."
+            - q: "целый день"
+              a: "el día entero | todo el día | un día entero"
+              explain: "El día entero — целый день."
+            - q: "по словам моего начальника (с según)"
+              a: "según mi jefe | Según mi jefe"
+              explain: "Según — по словам, согласно."
+    allow: [personales, empleo, informe]
+
+  - id: drill_trabajo
+    kind: practice
+    title: "Практика: карьера, перифразы и сроки"
+    goal: закрепить empezar a / dejar de / volver a / seguir, сроки desde / hasta / durante и деловую лексику
+    version: 1
+    blocks:
+      - "Объединяем глагольные конструкции, сроки работы и новый деловой словарь."
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - q: "Hace un año me cansé de aquel puesto y ___ de trabajar allí."
+              options: "dejé | empecé | volví"
+              explain: "Dejar de + инфинитив — перестать делать что-то."
+              skill: perifrasis
+            - q: "Sigo ___ para el examen de arquitectura."
+              options: "preparándome | preparar | me preparo"
+              explain: "Seguir + герундий: sigo preparándome."
+              skill: perifrasis
+            - q: "Trabajé como empleado en esa empresa ___ tres años."
+              options: "durante | desde | hasta"
+              explain: "Отрезок времени «в течение трёх лет» — durante tres años."
+              skill: plazos
+            - say: "Según mi jefa, este año la empresa incluye nuevas actividades."
+              options: "По словам моей начальницы, в этом году компания включает новые направления. | Начальница уволилась в этом году. | Компания закрывается в июне."
+              explain: "Según — по словам; incluir — включать; la actividad — деятельность."
+              noaudio: {q: "Что значит «Según mi jefa, este año la empresa incluye nuevas actividades»?", options: "По словам моей начальницы, в этом году компания включает новые направления. | Начальница уволилась в этом году. | Компания закрывается в июне."}
+              skill: experiencia_trabajo
+            - say: "El alquiler depende de la zona, pero tienes razón: es caro."
+              options: "Аренда зависит от района, но ты прав: она дорогая. | Аренда везде одинаковая. | Квартира стоит очень дёшево."
+              explain: "El alquiler — аренда; depender de — зависеть от; tener razón — быть правым."
+              noaudio: {q: "Что значит «El alquiler depende de la zona, pero tienes razón: es caro»?", options: "Аренда зависит от района, но ты прав: она дорогая. | Аренда везде одинаковая. | Квартира стоит очень дёшево."}
+              skill: experiencia_trabajo
+      - write:
+          title: Дополните и переведите
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "Trabajo en negocios ___ 2019 hasta hoy."
+              a: "desde"
+              explain: "Desde ... hasta ... — с … по …"
+              skill: plazos
+            - q: "Я устал от этого расписания."
+              a: "Me cansé de este horario | Estoy cansado de este horario"
+              explain: "Cansarse de — уставать от."
+              skill: experiencia_trabajo
+            - q: "Я снова начал учить испанский."
+              a: "Volví a estudiar español | He vuelto a estudiar español"
+              explain: "Volver a + инфинитив — снова начать что-то делать."
+              skill: perifrasis
+      - build:
+          title: Соберите фразы
+          rule: none
+          skill: perifrasis
+          items:
+            - "Empecé a trabajar aquí hace la mitad de un año. — Я начал работать здесь полгода назад."
+            - "El curso incluye cinco horas de clase cada semana. — Курс включает пять часов занятий каждую неделю."
+    allow: [preparándome, arquitectura, zona]
+
   - id: quiz
     kind: quiz
     title: "Тест: Mi trabajo, mis estudios"
-    goal: проверить цели темы — опыт, сроки, empezar a / dejar de / volver a / seguir, учёба
-    version: 2
+    goal: проверить цели темы — опыт, сроки, empezar a / dejar de / volver a / seguir, учёба и деловой словарь
+    version: 3
     check: soft
     blocks:
-      - "Это тест по теме «Mi trabajo, mis estudios»: двенадцать заданий."
+      - "Это тест по теме «Mi trabajo, mis estudios»: пятнадцать заданий."
       - cando:
-          - "рассказать о своём опыте работы и учёбе"
+          - "рассказать о своём опыте работы, бизнесе и учёбе (empleado, arquitecto, alquiler)"
           - "сказать, когда начали, перестали, снова начали и что продолжаете делать"
-          - "указать сроки: desde… hasta, de… a, durante"
-          - "пройти собеседование и написать резюме"
+          - "указать сроки: desde… hasta, de… a, durante; la mitad, entero"
+          - "пройти собеседование и выразить мнение (tener razón, depender, según)"
       - write:
           title: Диктант
           format: фраза по-испански
@@ -667,6 +902,10 @@ lessons:
               options: "Я работал в той компании с 2016 по 2020 год. | Я работаю в той компании с 2016 года. | Я работал там 16 лет, до 2020 года."
               skill: plazos
               noaudio: {q: "Что значит «Trabajé en esa empresa desde 2016 hasta 2020»?", options: "Я работал в той компании с 2016 по 2020 год. | Я работаю в той компании с 2016 года. | Я работал там 16 лет, до 2020 года."}
+            - say: "Me cansé de ese puesto porque me aburría mucho."
+              options: "Я устал от той должности, потому что она мне очень надоедала. | Я доволен той должностью. | Я только начал работать там."
+              skill: experiencia_trabajo
+              noaudio: {q: "Что значит «Me cansé de ese puesto porque me aburría mucho»?", options: "Я устал от той должности, потому что она мне очень надоедала. | Я доволен той должностью. | Я только начал работать там."}
       - write:
           title: Вставьте слово
           format: одно слово
@@ -695,6 +934,9 @@ lessons:
             - q: "Три года я работал в ночную смену."
               a: "Durante tres años trabajé en el turno de noche | Trabajé tres años en el turno de noche | Trabajé en el turno de noche durante tres años"
               skill: experiencia_trabajo
+            - q: "Ты прав, этот курс очень полезный (положительный)."
+              a: "Tienes razón, este curso es muy positivo | Tú tienes razón, este curso es muy positivo"
+              skill: experiencia_trabajo
       - build:
           title: Соберите фразу
           rule: none
@@ -712,3 +954,7 @@ lessons:
         options: "провалить экзамен | сдать экзамен | отменить экзамен"
         explain: "Suspender — провалить; сдать — aprobar."
         skill: estudios
+      - q: "Что значит «según mi jefe»?"
+        options: "по словам моего начальника | против моего начальника | вместо моего начальника"
+        explain: "Según — согласно, по словам."
+        skill: experiencia_trabajo

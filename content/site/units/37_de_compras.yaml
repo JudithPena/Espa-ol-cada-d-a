@@ -712,19 +712,370 @@ lessons:
               sample: "Ayer compré unos zapatos en la tienda de mi barrio, pero me quedaban estrechos. Hoy he vuelto y la dependienta me los ha cambiado en cinco minutos. Ha sido amabilísima. Es la mejor tienda del barrio: los precios son buenos y la calidad es altísima. ¡La recomiendo!"
               sample_ru: "Вчера купил туфли в магазине в своём районе, но они были тесными. Сегодня вернулся, и продавщица поменяла их за пять минут. Она была очень любезна. Это лучший магазин в районе: цены хорошие, качество очень высокое. Советую!"
 
+  - id: vocab_ropa_invierno
+    kind: vocab
+    title: "Верхняя одежда, шапки и обувь"
+    goal: выучить 8 слов про куртку, головные уборы, шарф, перчатки и сандалии
+    version: 1
+    vocab:
+      - "🧥 la cazadora [каθадо́ра] — куртка, пуховик :: Esta cazadora negra es muy cómoda para el otoño. — Эта чёрная куртка очень удобна для осени."
+      - "🧢 la gorra [го́рра] — кепка :: En verano siempre llevo una gorra para el sol. — Летом я всегда ношу кепку от солнца."
+      - "🧶 el gorro [го́рро] — шапка :: Ponte el gorro porque hoy hace muchísimo frío. — Надень шапку, потому что сегодня ужасно холодно."
+      - "👒 el sombrero [сомбрэ́ро] — шляпа :: En la playa llevaba un sombrero grande. — На пляже она носила большую шляпу."
+      - "🧣 la bufanda [буфа́нда] — шарф :: Compré una bufanda roja muy suave. — Я купил очень мягкий красный шарф."
+      - "🧣 el pañuelo [паньуэ́ло] — платок :: Mi abuela siempre lleva un pañuelo en el bolso. — Моя бабушка всегда носит платок в сумке."
+      - "🧤 el guante [гуа́нтэ] — перчатка {forms: guantes} :: Perdí un guante, ahora tengo que comprar otros guantes. — Я потерял перчатку, теперь нужно купить другие перчатки."
+      - "🩴 la sandalia [санда́лья] — сандалия {forms: sandalias} :: Estas sandalias son las más cómodas de la tienda. — Эти сандалии самые удобные в магазине."
+    blocks:
+      - "Пополняем гардероб на любой сезон: куртка, кепка, шапка, шляпа, шарф, перчатки и летние сандалии."
+      - learn: [la cazadora, la gorra, el gorro, el sombrero, la bufanda, el pañuelo, el guante, la sandalia]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "la cazadora — куртка, пуховик"
+            - "la gorra — кепка"
+            - "el gorro — шапка"
+            - "el sombrero — шляпа"
+            - "la bufanda — шарф"
+            - "el pañuelo — платок"
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - say: "Necesito comprar unos guantes de piel para el invierno."
+              options: "Мне нужно купить кожаные перчатки на зиму. | Мне нужно купить летние сандалии. | Мне нужно купить белую кепку."
+              explain: "Los guantes de piel — кожаные перчатки."
+              noaudio: {q: "Что значит «Necesito comprar unos guantes de piel para el invierno»?", options: "Мне нужно купить кожаные перчатки на зиму. | Мне нужно купить летние сандалии. | Мне нужно купить белую кепку."}
+            - say: "En agosto prefiero llevar sandalias porque hace mucho calor."
+              options: "В августе я предпочитаю носить сандалии, потому что очень жарко. | В августе я ношу тёплую куртку. | В августе я ношу шапку и шарф."
+              explain: "Las sandalias — сандалии."
+              noaudio: {q: "Что значит «En agosto prefiero llevar sandalias porque hace mucho calor»?", options: "В августе я предпочитаю носить сандалии, потому что очень жарко. | В августе я ношу тёплую куртку. | В августе я ношу шапку и шарф."}
+            - q: "Hace frío en el cuello: ponte la ___."
+              options: "bufanda | sandalia | gorra"
+              explain: "La bufanda — шарф."
+      - write:
+          title: Напишите по-испански
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "перчатки"
+              a: "los guantes | unos guantes | guantes"
+              explain: "El guante → los guantes."
+            - q: "сандалии"
+              a: "las sandalias | unas sandalias | sandalias"
+              explain: "La sandalia → las sandalias."
+            - q: "тёплая шапка"
+              a: "un gorro de invierno | un gorro | el gorro"
+              explain: "El gorro — шапка (а la gorra — кепка)."
+
+  - id: vocab_ropa_casa_deporte
+    kind: vocab
+    title: "Одежда для дома, спорта и детали"
+    goal: выучить 8 слов про купальник, пижаму, спортивный костюм и детали одежды
+    version: 1
+    vocab:
+      - "🩱 el bañador [баньядо́р] — купальник, плавки :: Compré un bañador azul para las vacaciones en el mar. — Я купил синий купальник для отпуска на море."
+      - "😴 el pijama [пиха́ма] — пижама :: En casa por la noche siempre me pongo el pijama. — Вечером дома я всегда надеваю пижаму."
+      - "🏃 el chándal [ча́ндаль] — тренировочный костюм :: Para correr por el parque llevo un chándal gris. — Для пробежки в парке я надеваю серый спортивный костюм."
+      - "👖 el cinturón [θинтуро́н] — ремень :: Estos pantalones son anchos, necesito un cinturón. — Эти брюки широкие, мне нужен ремень."
+      - "🧥 el bolsillo [больси́йо] — карман :: Tengo las llaves en el bolsillo de la cazadora. — Ключи у меня в кармане куртки."
+      - "🔘 el botón [бото́н] — пуговица :: A esta camisa le falta un botón. — На этой рубашке не хватает одной пуговицы."
+      - "👕 la manga [ма́нга] — рукав :: En verano prefiero camisas de manga corta. — Летом я предпочитаю рубашки с коротким рукавом."
+      - "👟 el par [пар] — пара :: Compré un par de zapatos nuevos en la zapatería. — Я купил пару новых туфель в обувном магазине."
+    blocks:
+      - "Одежда для пляжа, дома и спорта плюс детали, без которых не обойтись в примерочной: ремень, карман, пуговица и рукав."
+      - learn: [el bañador, el pijama, el chándal, el cinturón, el bolsillo, el botón, la manga, el par]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "el bañador — купальник, плавки"
+            - "el pijama — пижама"
+            - "el chándal — тренировочный костюм"
+            - "el cinturón — ремень"
+            - "el bolsillo — карман"
+            - "el botón — пуговица"
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - say: "Busco una camiseta de manga larga para el otoño."
+              options: "Я ищу футболку с длинным рукавом на осень. | Я ищу летний купальник. | Я ищу кожаный ремень."
+              explain: "De manga larga — с длинным рукавом."
+              noaudio: {q: "Что значит «Busco una camiseta de manga larga para el otoño»?", options: "Я ищу футболку с длинным рукавом на осень. | Я ищу летний купальник. | Я ищу кожаный ремень."}
+            - say: "Compré un par de guantes y un chándal deportivo."
+              options: "Я купил пару перчаток и спортивный костюм. | Я купил пижаму и купальник. | Я потерял пуговицу от куртки."
+              explain: "Un par — пара; el chándal — спортивный костюм."
+              noaudio: {q: "Что значит «Compré un par de guantes y un chándal deportivo»?", options: "Я купил пару перчаток и спортивный костюм. | Я купил пижаму и купальник. | Я потерял пуговицу от куртки."}
+            - q: "Guardé el billete en el ___ del abrigo."
+              options: "bolsillo | botón | bañador"
+              explain: "El bolsillo — карман."
+      - write:
+          title: Напишите по-испански
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "рукав"
+              a: "la manga | una manga | manga"
+              explain: "La manga — рукав."
+            - q: "пара туфель"
+              a: "un par de zapatos | el par de zapatos"
+              explain: "Un par de... — пара чего-либо."
+            - q: "тренировочный костюм"
+              a: "el chándal | un chándal | chándal"
+              explain: "El chándal — тренировочный костюм."
+
+  - id: vocab_accesorios_moda
+    kind: vocab
+    title: "Украшения, витрины и мода"
+    goal: выучить 8 слов про украшения, духи, витрины и моду
+    version: 1
+    vocab:
+      - "📿 el collar [койа́р] — ожерелье, бусы :: Llevaba un collar de plata precioso. — На ней было прекрасное серебряное ожерелье."
+      - "💍 el anillo [ани́йо] — кольцо :: Mi madre tiene un anillo de oro antiguo. — У моей мамы есть старинное золотое кольцо."
+      - "✨ el pendiente [пэндье́нтэ] — серьга :: Perdió un pendiente ayer en la fiesta. — Она потеряла серьгу вчера на празднике."
+      - "🌸 el perfume [пэрфу́мэ] — духи :: Este perfume tiene un olor muy suave. — У этих духов очень нежный запах."
+      - "🪟 el escaparate [эскапара́тэ] — витрина :: Vi aquella cazadora en el escaparate de la tienda. — Я увидел ту куртку на витрине магазина."
+      - "👗 el modelo [модэ́ло] — модель :: ¿Tienen este mismo modelo en negro? — У вас есть эта же модель в чёрном цвете?"
+      - "✨ la moda [мо́да] — мода :: La moda cambia todos los años. — Мода меняется каждый год."
+      - "🌟 estar de moda [эста́р дэ мо́да] — быть в моде :: Este año los abrigos largos están de moda. — В этом году длинные пальто в моде."
+    blocks:
+      - "Разглядываем витрины, выбираем подарки и говорим о моде."
+      - learn: [el collar, el anillo, el pendiente, el perfume, el escaparate, el modelo, la moda, estar de moda]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "el collar — ожерелье, бусы"
+            - "el anillo — кольцо"
+            - "el pendiente — серьга"
+            - "el perfume — духи"
+            - "el escaparate — витрина"
+            - "el modelo — модель"
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - say: "A mi hermana le encanta la moda y siempre mira los escaparates."
+              options: "Моя сестра обожает моду и всегда смотрит витрины. | Моя сестра не любит ходить по магазинам. | Моя сестра потеряла золотое кольцо."
+              explain: "La moda — мода; los escaparates — витрины."
+              noaudio: {q: "Что значит «A mi hermana le encanta la moda y siempre mira los escaparates»?", options: "Моя сестра обожает моду и всегда смотрит витрины. | Моя сестра не любит ходить по магазинам. | Моя сестра потеряла золотое кольцо."}
+            - say: "Ahora estos zapatos deportivos están muy de moda."
+              options: "Сейчас эта спортивная обувь очень в моде. | Эта обувь больше не продаётся. | Эта обувь слишком дорогая."
+              explain: "Estar de moda — быть в моде."
+              noaudio: {q: "Что значит «Ahora estos zapatos deportivos están muy de moda»?", options: "Сейчас эта спортивная обувь очень в моде. | Эта обувь больше не продаётся. | Эта обувь слишком дорогая."}
+            - q: "Para su cumpleaños le compré un ___ que huele genial."
+              options: "perfume | escaparate | bolsillo"
+              explain: "El perfume — духи."
+      - write:
+          title: Напишите по-испански
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "мода"
+              a: "la moda | moda"
+              explain: "La moda — мода."
+            - q: "Это пальто в моде."
+              a: "Este abrigo está de moda | Ese abrigo está de moda"
+              explain: "Estar de moda — быть в моде."
+            - q: "золотое кольцо"
+              a: "un anillo de oro | el anillo de oro | anillo de oro"
+              explain: "El anillo — кольцо; de oro — золотой."
+    allow: [huele]
+
+  - id: vocab_pago_tienda
+    kind: vocab
+    title: "Скидки, деньги и оплата на кассе"
+    goal: выучить 8 слов про скидки, монеты, бумажник, кассира и стоимость
+    version: 1
+    vocab:
+      - "🏷 el descuento [дэскуэ́нто] — скидка :: En enero todas las tiendas tienen descuento. — В январе во всех магазинах скидки."
+      - "💸 hacer un descuento [аθэ́р ун дэскуэ́нто] — сделать скидку :: Si compras dos camisas, te hacen un descuento. — Если покупаешь две рубашки, тебе делают скидку."
+      - "🪙 la moneda [монэ́да] — монета :: ¿Tienes una moneda de un euro para el carrito? — У тебя есть монета в один евро для тележки?"
+      - "👛 el monedero [монэдэ́ро] — бумажник, кошелёк :: Guardé las monedas en el monedero. — Я убрал монеты в кошелёк."
+      - "💷 la libra [ли́бра] — фунт (валюта или вес) :: En Londres se paga con libras, no con euros. — В Лондоне платят фунтами, а не евро."
+      - "🧾 la cajera [кахэ́ра] — кассирша :: La cajera me dio el tique y el cambio. — Кассирша дала мне чек и сдачу."
+      - "💳 cobrar [кобра́р] — брать плату, получать деньги :: Aquí cobran muy caro por el café. — Здесь берут очень дорого за кофе."
+      - "🏷 valer [бале́р] — стоить {forms: valgo} :: ¿Cuánto vale esta cazadora de piel? — Сколько стоит эта кожаная куртка?"
+    blocks:
+      - "У кассы и на распродажах: скидка, кассирша, монеты, бумажник, фунт и глаголы **cobrar** и **valer**."
+      - learn: [el descuento, hacer un descuento, la moneda, el monedero, la libra, la cajera, cobrar, valer]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "el descuento — скидка"
+            - "hacer un descuento — сделать скидку"
+            - "la moneda — монета"
+            - "el monedero — кошелёк, бумажник"
+            - "la libra — фунт"
+            - "la cajera — кассирша"
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - say: "Me cobraron diez euros menos porque había descuento."
+              options: "С меня взяли на десять евро меньше, потому что была скидка. | С меня взяли на десять евро больше. | Я потерял бумажник у кассы."
+              explain: "Cobrar — брать плату; el descuento — скидка."
+              noaudio: {q: "Что значит «Me cobraron diez euros menos porque había descuento»?", options: "С меня взяли на десять евро меньше, потому что была скидка. | С меня взяли на десять евро больше. | Я потерял бумажник у кассы."}
+            - say: "Perdone, ¿cuánto vale este anillo de plata?"
+              options: "Извините, сколько стоит это серебряное кольцо? | Извините, где находится касса? | Извините, можно поменять это кольцо?"
+              explain: "Valer — стоить (синоним costar)."
+              noaudio: {q: "Что значит «Perdone, ¿cuánto vale este anillo de plata?»?", options: "Извините, сколько стоит это серебряное кольцо? | Извините, где находится касса? | Извините, можно поменять это кольцо?"}
+            - q: "En los grandes almacenes la ___ fue amabilísima."
+              options: "cajera | libra | moneda"
+              explain: "La cajera — кассирша."
+      - write:
+          title: Напишите по-испански
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "брать плату, получать деньги (инфинитив)"
+              a: "cobrar"
+              explain: "Cobrar — брать плату, получать зарплату."
+            - q: "Сколько стоит эта сумка? (с valer)"
+              a: "¿Cuánto vale este bolso? | ¿Cuánto vale esta bolsa?"
+              explain: "¿Cuánto vale...? — Сколько стоит…?"
+            - q: "Они сделали нам скидку."
+              a: "Nos hicieron un descuento | Ellos nos hicieron un descuento"
+              explain: "Hacer un descuento — сделать скидку."
+    allow: [carrito]
+
+  - id: vocab_compras_acciones
+    kind: vocab
+    title: "Примерка, траты и вежливый продавец"
+    goal: выучить 6 слов и выражений про примерку, размер и траты в магазине
+    version: 1
+    vocab:
+      - "💸 gastar [гаста́р] — тратить :: Este mes no quiero gastar demasiado dinero. — В этом месяце я не хочу тратить слишком много денег."
+      - "🛍 gastarse [гаста́рсэ] — потратить (на себя) :: Me gasté cincuenta euros en un par de sandalias. — Я потратил пятьдесят евро на пару сандалий."
+      - "📏 el tamaño [тама́ньо] — размер (величина) :: ¿Tiene esta maleta en un tamaño más pequeño? — У вас есть этот чемодан в меньшем размере?"
+      - "👗 cambiarse de [камбья́рсэ дэ] — переодеваться :: Voy a cambiarme de ropa antes de la cena. — Я сейчас переоденусь перед ужином."
+      - "👌 estarle bien [эста́рле бьэн] — хорошо сидеть (об одежде) :: Esa chaqueta le está bien, ni corta ni larga. — Этот пиджак хорошо на нём сидит, не короткий и не длинный."
+      - "🛎 ¿Qué deseaba usted? [кэ дэсэа́ба устэ́д] — Что вы желаете? (вежл. в магазине) :: — Buenos días, ¿qué deseaba usted? — Busco una bufanda. — Добрый день, что вы желаете? — Я ищу шарф."
+    blocks:
+      - "Очень естественные выражения для примерочной и общения с продавцом: **¿Qué deseaba usted?** (имперфект вежливости!), **estarle bien**, **cambiarse de** и **gastarse**."
+      - learn: [gastar, gastarse, el tamaño, cambiarse de, estarle bien, "¿Qué deseaba usted?"]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "gastar — тратить"
+            - "gastarse — потратить (на себя)"
+            - "el tamaño — размер"
+            - "cambiarse de — переодеваться"
+            - "estarle bien — хорошо сидеть (об одежде)"
+            - "¿Qué deseaba usted? — Что вы желаете?"
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - say: "Me gasté demasiado dinero en los grandes almacenes."
+              options: "Я потратил слишком много денег в универмаге. | Я сэкономил деньги в универмаге. | Мне сделали большую скидку."
+              explain: "Gastarse — потратить (на себя)."
+              noaudio: {q: "Что значит «Me gasté demasiado dinero en los grandes almacenes»?", options: "Я потратил слишком много денег в универмаге. | Я сэкономил деньги в универмаге. | Мне сделали большую скидку."}
+            - say: "El dependiente preguntó muy amable: ¿Qué deseaba usted?"
+              options: "Продавец очень вежливо спросил: «Что вы желаете?» | Продавец сказал, что магазин закрыт. | Продавец принёс другой размер."
+              explain: "¿Qué deseaba usted? — вежливая формула продавца."
+              noaudio: {q: "Что значит «El dependiente preguntó muy amable: ¿Qué deseaba usted?»?", options: "Продавец очень вежливо спросил: «Что вы желаете?» | Продавец сказал, что магазин закрыт. | Продавец принёс другой размер."}
+            - q: "Este bolso es demasiado grande, prefiero un ___ mediano."
+              options: "tamaño | botón | perfume"
+              explain: "El tamaño — размер."
+      - write:
+          title: Напишите по-испански
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "размер (величина)"
+              a: "el tamaño | un tamaño | tamaño"
+              explain: "El tamaño — размер."
+            - q: "переодеваться (инфинитив)"
+              a: "cambiarse de ropa | cambiarse de | cambiarse"
+              explain: "Cambiarse (de ropa) — переодеваться."
+            - q: "Что вы желаете? (вежл. на usted)"
+              a: "¿Qué deseaba usted? | ¿Qué deseaba?"
+              explain: "¿Qué deseaba usted? — вежливое обращение продавца."
+    allow: [ni, cambiarme, preguntó]
+
+  - id: drill_compras
+    kind: practice
+    title: "Практика: покупки, превосходная степень и чей?"
+    goal: закрепить el más / -ísimo, el mío / el tuyo, выбор без существительного и словарь покупок
+    version: 1
+    blocks:
+      - "Тренируем самые важные конструкции шопинга с новым словарём одежды, украшений и скидок."
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - q: "Este anillo de oro es ___ de toda la tienda."
+              options: "el más caro | el más caro en | más caro"
+              explain: "Превосходная степень с группой: el más caro de..."
+              skill: superlativo
+            - q: "— ¿Qué bufanda prefieres? — ___ de rayas."
+              options: "La | El | Lo"
+              explain: "La bufanda (ж. р.) → la de rayas."
+              skill: sin_nombre
+            - q: "Mi cazadora es verde; ___ es azul."
+              options: "la tuya | el tuyo | tu"
+              explain: "La cazadora (ж. р.) → la tuya."
+              skill: posesivos
+            - say: "Esta tienda tiene descuentos altísimos en cazadoras y gorros."
+              options: "В этом магазине огромные скидки на куртки и шапки. | В этом магазине нет скидок. | В этом магазине продают только духи."
+              explain: "Altísimos — очень высокие; cazadoras — куртки; gorros — шапки."
+              noaudio: {q: "Что значит «Esta tienda tiene descuentos altísimos en cazadoras y gorros»?", options: "В этом магазине огромные скидки на куртки и шапки. | В этом магазине нет скидок. | В этом магазине продают только духи."}
+              skill: superlativo
+            - say: "Quería cambiar estos guantes porque me quedan justos."
+              options: "Я бы хотел поменять эти перчатки, потому что они мне впритык. | Эти перчатки сидят идеально. | Я потерял чек на перчатки."
+              explain: "Quería cambiar — я бы хотел поменять; los guantes — перчатки."
+              noaudio: {q: "Что значит «Quería cambiar estos guantes porque me quedan justos»?", options: "Я бы хотел поменять эти перчатки, потому что они мне впритык. | Эти перчатки сидят идеально. | Я потерял чек на перчатки."}
+              skill: devolver
+      - write:
+          title: Дополните и переведите
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "Este perfume es (bueno, -ísimo) ___."
+              a: "buenísimo"
+              explain: "Превосходная степень на -ísimo: buenísimo."
+              skill: superlativo
+            - q: "Эти сандалии — мои."
+              a: "Estas sandalias son mías | Esas sandalias son mías"
+              explain: "Las sandalias (ж. р., мн. ч.) → mías."
+              skill: posesivos
+            - q: "Сколько стоит этот ремень? (с valer)"
+              a: "¿Cuánto vale este cinturón? | ¿Cuánto vale ese cinturón?"
+              explain: "¿Cuánto vale...? — Сколько стоит…?"
+              skill: devolver
+      - build:
+          title: Соберите фразы
+          rule: none
+          skill: superlativo
+          items:
+            - "Es el modelo más barato de la tienda. — Это самая дешёвая модель в магазине."
+            - "La cajera nos hizo un descuento buenísimo. — Кассирша сделала нам отличную скидку."
+
   - id: quiz
     kind: quiz
     title: "Тест: De compras"
-    goal: проверить цели темы — обмен, el más / -ísimo, выбор без существительного, el mío
-    version: 2
+    goal: проверить цели темы — обмен, el más / -ísimo, выбор без существительного, el mío и словарь покупок
+    version: 3
     check: soft
     blocks:
-      - "Это тест по теме «De compras»: двенадцать заданий."
+      - "Это тест по теме «De compras»: пятнадцать заданий."
       - cando:
-          - "поменять или вернуть покупку"
+          - "поменять или вернуть покупку, спросить цену и скидку (valer, descuento, tamaño)"
           - "сравнить и выбрать: el más…, el mejor, carísimo"
           - "указать на вещь без существительного: este, el azul, el de rayas"
-          - "сказать, чьё это: el mío, la tuya, los suyos"
+          - "сказать, чьё это: el mío, la tuya, los suyos; одежда и аксессуары"
       - write:
           title: Диктант
           format: фраза по-испански
@@ -746,6 +1097,10 @@ lessons:
               options: "Мой телефон чёрный, а твой белый. | Твой телефон чёрный, а мой белый. | У меня чёрный и белый телефоны."
               skill: posesivos
               noaudio: {q: "Что значит «Mi móvil es negro; el tuyo es blanco»?", options: "Мой телефон чёрный, а твой белый. | Твой телефон чёрный, а мой белый. | У меня чёрный и белый телефоны."}
+            - say: "Esta bufanda está de moda y tiene un descuento muy bueno."
+              options: "Этот шарф в моде, и на него очень хорошая скидка. | Этот шарф слишком дорогой. | Этот шарф мне мал."
+              skill: superlativo
+              noaudio: {q: "Что значит «Esta bufanda está de moda y tiene un descuento muy bueno»?", options: "Этот шарф в моде, и на него очень хорошая скидка. | Этот шарф слишком дорогой. | Этот шарф мне мал."}
       - write:
           title: Вставьте слово
           format: одно слово
@@ -776,6 +1131,9 @@ lessons:
               skill: superlativo
               mistakes:
                 "es el mejor portátil en la tienda": "После «лучший» — **de**: de la tienda."
+            - q: "Сколько стоит эта куртка? (с valer)"
+              a: "¿Cuánto vale esta cazadora? | ¿Cuánto vale esta chaqueta?"
+              skill: devolver
       - build:
           title: Соберите фразу
           rule: none
@@ -792,3 +1150,7 @@ lessons:
       - q: "Что значит «el cargador»?"
         options: "зарядка | наушники | чек"
         explain: "El cargador — зарядное устройство; наушники — los auriculares, чек — el tique."
+      - q: "Что значит «el escaparate»?"
+        options: "витрина | скидка | бумажник"
+        explain: "El escaparate — витрина; скидка — el descuento."
+        skill: devolver

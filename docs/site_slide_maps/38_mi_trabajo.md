@@ -149,12 +149,12 @@
 
 - **Цель:** понять объявление о работе и пройти собеседование.
 - **Длина:** 14 шагов, около 12 минут. **Новая лексика:** нет.
-- **Интерактив:** выбор 4, ввод 3, сборка 1, письмо 3; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Интерактив:** выбор 6, ввод 2, письмо 3; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 5 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | I: ввод | Este jersey es (caro) ___. → carísimo | — |
-| 2 | B: сборка | No me gusta esta; prefiero la de cuadros. | — |
+| 1 | C~: выбор на слух | на слух «Es la tienda más barata de la ciudad.» → Это самый дешёвый магазин в городе. | — |
+| 2 | C: выбор | — ¿Qué bufanda prefieres? — ___ de rayas. → La | — |
 | 3 | T: dialogue | Сообщение из школы | — |
 | 4 | C: выбор | ¿Para qué llaman? → Para hacerle una entrevista. | `oferta_trabajo` |
 | 5 | C: выбор | ¿Cuándo es la entrevista? → El jueves a las once. | `oferta_trabajo` |
@@ -170,26 +170,132 @@
 
 Сигнатура: `R×2 T(dialogue) C@oferta_trabajo×3 T(mission) HO HI HO HC HI HL O`
 
-## Урок `mi_trabajo/quiz` — «Тест: Mi trabajo, mis estudios»
+## Урок `mi_trabajo/vocab_trabajo_oficina` — «Профессии, бизнес и офис»
 
-- **Цель:** проверить цели темы — опыт, сроки, empezar a / dejar de / volver a / seguir, учёба.
-- **Длина:** 13 шагов, около 6 минут. **Новая лексика:** нет.
-- **Интерактив:** выбор 4, ввод 7, сборка 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Цель:** выучить 8 слов про сотрудников, бизнес, аренду и аргументы в работе.
+- **Длина:** 16 шагов, около 6 минут. **Новая лексика:** el empleado / la empleada, el arquitecto / la arquitecta, los negocios, el alquiler, la actividad, la posición, la manera, la razón.
+- **Интерактив:** выбор 3, ввод 3, пары 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 3 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | T: text + cando | Это тест по теме «Mi trabajo, mis estudios»: двенадцать заданий. | — |
+| 1 | T: text | Расширяем деловой и повседневный словарь: сотрудник, архитектор, бизнес, аренда, способ и… | — |
+| 2 | W | новое слово: el empleado / la empleada — служащий, сотрудник | — |
+| 3 | W | новое слово: el arquitecto / la arquitecta — архитектор | — |
+| 4 | W | новое слово: los negocios — бизнес, дела | — |
+| 5 | W | новое слово: el alquiler — аренда, квартплата | — |
+| 6 | W | новое слово: la actividad — деятельность, занятие | — |
+| 7 | W | новое слово: la posición — положение, позиция | — |
+| 8 | W | новое слово: la manera — способ, манера | — |
+| 9 | W | новое слово: la razón — причина, правота | — |
+| 10 | M: пары | Соедините пары: 6 пар (el empleado — сотрудник, служащий…) | — |
+| 11 | C~: выбор на слух | на слух «Busco una manera más rápida de llegar a…» → Я ищу более быстрый способ добраться до… | — |
+| 12 | C~: выбор на слух | на слух «Dime la razón por la que dejaste de tra…» → Скажи мне причину, по которой ты перест… | — |
+| 13 | C: выбор | Pago el ___ del piso el primer día de cada mes. → alquiler | — |
+| 14 | I: ввод | способ, манера → la manera | — |
+| 15 | I: ввод | причина, правота → la razón | — |
+| 16 | I: ввод | аренда, квартплата → el alquiler | — |
+
+Сигнатура: `T(text) W×8 M C~×2 C I×3`
+
+## Урок `mi_trabajo/vocab_verbos_trabajo` — «Глаголы работы, усталости и подготовки»
+
+- **Цель:** выучить 8 глаголов и выражений для обсуждения работы и учёбы.
+- **Длина:** 16 шагов, около 6 минут. **Новая лексика:** tener razón, depender, importar, incluir, prepararse, cansar, cansarse de, aburrir.
+- **Интерактив:** выбор 3, ввод 3, пары 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 3 заданий.
+
+| Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
+|---|---|---|---|
+| 1 | T: text | Ключевые глаголы для обсуждения карьеры и учёбы: быть правым, зависеть от, включать, гото… | — |
+| 2 | W | новое слово: tener razón — быть правым | — |
+| 3 | W | новое слово: depender — зависеть (от) | — |
+| 4 | W | новое слово: importar — быть важным | — |
+| 5 | W | новое слово: incluir — включать, входить | — |
+| 6 | W | новое слово: prepararse — готовиться | — |
+| 7 | W | новое слово: cansar — утомлять | — |
+| 8 | W | новое слово: cansarse de — уставать от | — |
+| 9 | W | новое слово: aburrir — наскучивать, утомлять | — |
+| 10 | M: пары | Соедините пары: 6 пар (tener razón — быть правым…) | — |
+| 11 | C~: выбор на слух | на слух «Me cansé de aquel trabajo porque me abu…» → Я устал от той работы, потому что она м… | — |
+| 12 | C~: выбор на слух | на слух «El precio del curso incluye todos los l…» → Цена курса включает все учебники. | — |
+| 13 | C: выбор | Sí, ___: es mejor estudiar todos los días un poco. → tienes razón | — |
+| 14 | I: ввод | уставать от (инфинитив) → cansarse de | — |
+| 15 | I: ввод | наскучивать (инфинитив) → aburrir | — |
+| 16 | I: ввод | Ты прав. → Tienes razón | — |
+
+Сигнатура: `T(text) W×8 M C~×2 C I×3`
+
+## Урок `mi_trabajo/vocab_medidas_logica` — «Оценка, доли и источники»
+
+- **Цель:** выучить 6 универсальных слов для анализа работы, отзывов и цифр.
+- **Длина:** 16 шагов, около 6 минут. **Новая лексика:** la mitad, entero/a, el objeto, positivo/a, negativo/a, según.
+- **Интерактив:** выбор 5, ввод 3, пары 1; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 3 заданий.
+
+| Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
+|---|---|---|---|
+| 1 | T: text | Слова для точной оценки любой задачи: половина, целый день, плюсы и минусы, «по словам…». | — |
+| 2 | W | новое слово: la mitad — половина | — |
+| 3 | W | новое слово: entero/a — целый | — |
+| 4 | W | новое слово: el objeto — предмет, объект | — |
+| 5 | W | новое слово: positivo/a — положительный, позитивный | — |
+| 6 | W | новое слово: negativo/a — отрицательный, негативный | — |
+| 7 | W | новое слово: según — согласно, по словам | — |
+| 8 | M: пары | Соедините пары: 6 пар (la mitad — половина…) | — |
+| 9 | C~: выбор на слух | на слух «Según el periódico, hay más ofertas de …» → По данным газеты, в этом году больше ва… | — |
+| 10 | C~: выбор на слух | на слух «Trabajé la semana entera y terminé la m…» → Я работал целую неделю и закончил полов… | — |
+| 11 | C: выбор | La entrevista fue muy ___: creo que me van a llamar. → positiva | — |
+| 12 | I: ввод | половина → la mitad | — |
+| 13 | I: ввод | целый день → el día entero | — |
+| 14 | I: ввод | по словам моего начальника (с según) → según mi jefe | — |
+| 15 | C~: выбор на слух | на слух «negativo, negativa» → negativo/a | — |
+| 16 | C~: выбор на слух | на слух «positivo, positiva» → положительный, позитивный | — |
+
+Сигнатура: `T(text) W×6 M C~×2 C I×3 V~×2`
+
+## Урок `mi_trabajo/drill_trabajo` — «Практика: карьера, перифразы и сроки»
+
+- **Цель:** закрепить empezar a / dejar de / volver a / seguir, сроки desde / hasta / durante и деловую лексику.
+- **Длина:** 11 шагов, около 5 минут. **Новая лексика:** нет.
+- **Интерактив:** выбор 5, ввод 3, сборка 2; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 5 заданий.
+
+| Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
+|---|---|---|---|
+| 1 | T: text | Объединяем глагольные конструкции, сроки работы и новый деловой словарь. | — |
+| 2 | C: выбор | Hace un año me cansé de aquel puesto y ___ de trabajar allí. → dejé | — |
+| 3 | C: выбор | Sigo ___ para el examen de arquitectura. → preparándome | — |
+| 4 | C: выбор | Trabajé como empleado en esa empresa ___ tres años. → durante | — |
+| 5 | C~: выбор на слух | на слух «Según mi jefa, este año la empresa incl…» → По словам моей начальницы, в этом году … | — |
+| 6 | C~: выбор на слух | на слух «El alquiler depende de la zona, pero ti…» → Аренда зависит от района, но ты прав: о… | — |
+| 7 | I: ввод | Trabajo en negocios ___ 2019 hasta hoy. → desde | — |
+| 8 | I: ввод | Я устал от этого расписания. → Me cansé de este horario | — |
+| 9 | I: ввод | Я снова начал учить испанский. → Volví a estudiar español | — |
+| 10 | B: сборка | Empecé a trabajar aquí hace la mitad de un año. | — |
+| 11 | B: сборка | El curso incluye cinco horas de clase cada semana. | — |
+
+Сигнатура: `T(text) C×3 C~×2 I×3 B×2`
+
+## Урок `mi_trabajo/quiz` — «Тест: Mi trabajo, mis estudios»
+
+- **Цель:** проверить цели темы — опыт, сроки, empezar a / dejar de / volver a / seguir, учёба и деловой словарь.
+- **Длина:** 16 шагов, около 7 минут. **Новая лексика:** нет.
+- **Интерактив:** выбор 6, ввод 8, сборка 1; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
+
+| Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
+|---|---|---|---|
+| 1 | T: text + cando | Это тест по теме «Mi trabajo, mis estudios»: пятнадцать заданий. | — |
 | 2 | I~: диктант | на слух «Empecé a trabajar aquí hace dos años.» → Empecé a trabajar aquí hace dos años | — |
 | 3 | C~: выбор на слух | на слух «Sigo viviendo en el mismo barrio.» → Я всё ещё живу в том же районе. | — |
 | 4 | C~: выбор на слух | на слух «Trabajé en esa empresa desde 2016 hasta…» → Я работал в той компании с 2016 по 2020… | — |
-| 5 | I: ввод | Mi abuelo dejó ___ fumar a los sesenta años. → de | — |
-| 6 | I: ввод | Después de diez años, volví ___ estudiar. → a | — |
-| 7 | I: ввод | Trabajo ___ nueve a cinco. → de | — |
-| 8 | I: ввод | En junio (yo, aprobar) ___ el examen de español. → aprobé | — |
-| 9 | I: ввод | Я всё ещё ищу работу. → Sigo buscando trabajo | — |
-| 10 | I: ввод | Три года я работал в ночную смену. → Durante tres años trabajé en el turno d… | — |
-| 11 | B: сборка | Trabajo en esta empresa desde 2022. | — |
-| 12 | Q: тест | Mañana tengo una ___ de trabajo: estoy un poco nervioso. → entrevista | — |
-| 13 | Q: тест | Что значит «suspender un examen»? → провалить экзамен | — |
+| 5 | C~: выбор на слух | на слух «Me cansé de ese puesto porque me aburrí…» → Я устал от той должности, потому что он… | — |
+| 6 | I: ввод | Mi abuelo dejó ___ fumar a los sesenta años. → de | — |
+| 7 | I: ввод | Después de diez años, volví ___ estudiar. → a | — |
+| 8 | I: ввод | Trabajo ___ nueve a cinco. → de | — |
+| 9 | I: ввод | En junio (yo, aprobar) ___ el examen de español. → aprobé | — |
+| 10 | I: ввод | Я всё ещё ищу работу. → Sigo buscando trabajo | — |
+| 11 | I: ввод | Три года я работал в ночную смену. → Durante tres años trabajé en el turno d… | — |
+| 12 | I: ввод | Ты прав, этот курс очень полезный (положительный). → Tienes razón, este curso es muy positivo | — |
+| 13 | B: сборка | Trabajo en esta empresa desde 2022. | — |
+| 14 | Q: тест | Mañana tengo una ___ de trabajo: estoy un poco nervioso. → entrevista | — |
+| 15 | Q: тест | Что значит «suspender un examen»? → провалить экзамен | — |
+| 16 | Q: тест | Что значит «según mi jefe»? → по словам моего начальника | — |
 
-Сигнатура: `T(text+cando) I~ C~×2 I×6 B Q×2`
+Сигнатура: `T(text+cando) I~ C~×3 I×7 B Q×3`
