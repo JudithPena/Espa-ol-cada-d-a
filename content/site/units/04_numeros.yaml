@@ -597,27 +597,330 @@ lessons:
               options: "629 018 345 | 629 018 354 | 692 018 345"
               noaudio: {q: "Какой номер записан словами: seis, dos, nueve, cero, uno, ocho, tres, cuatro, cinco?", options: "629 018 345 | 629 018 354 | 692 018 345"}
 
+  - id: drill_numeros
+    kind: practice
+    title: "Тренажёр: числа от 0 до 100"
+    goal: безошибочно отличать похожие числа (cinco/quince/cincuenta, cuatro/catorce/cuarenta) на слух и письменно
+    version: 2
+    blocks:
+      - compare:
+          id: num_traps
+          title: "Коварные тройки чисел — не путайте!"
+          cards:
+            - head: "4 · 14 · 40"
+              label: cuatro · catorce · cuarenta
+              tone: blue
+              ex: ["cuatro (4)", "catorce (14)", "cuarenta (40)"]
+            - head: "5 · 15 · 50"
+              label: cinco · quince · cincuenta
+              tone: sun
+              ex: ["cinco (5)", "quince (15)", "cincuenta (50)"]
+            - head: "6 · 16 · 60 · 70"
+              label: seis · dieciséis · sesenta · setenta
+              tone: mint
+              ex: ["sesenta (60)", "setenta (70)"]
+      - more:
+          title: "📖 Подробнее в разделе Грамматика"
+          text: "Полную таблицу всех чисел от 0 до 99 и дополнительные упражнения смотрите в разделе **Грамматика → Юнит 25**."
+      - sort:
+          title: "Какой это диапазон?"
+          rule: num_traps
+          skill: numbers
+          groups:
+            "11–19": ["once", "catorce", "quince", "dieciocho"]
+            "20–29 (слитно)": ["veintiuno", "veintidós", "veinticinco"]
+            "30–99 (в три слова)": ["treinta y dos", "cuarenta y cinco", "setenta y uno"]
+      - choose:
+          title: "На слух: выберите верное число"
+          skill: numbers_ear
+          items:
+            - say: "cincuenta"
+              q: "Какое число вы услышали?"
+              options: "50 | 15 | 5"
+              noaudio: {q: "Какое это число — cincuenta?", options: "50 | 15 | 5"}
+            - say: "setenta"
+              q: "Какое число вы услышали?"
+              options: "70 | 60 | 17"
+              noaudio: {q: "Какое это число — setenta?", options: "70 | 60 | 17"}
+            - say: "veinticuatro"
+              q: "Какое число вы услышали?"
+              options: "24 | 42 | 14"
+              noaudio: {q: "Какое это число — veinticuatro?", options: "24 | 42 | 14"}
+            - say: "noventa y nueve"
+              q: "Какое число вы услышали?"
+              options: "99 | 89 | 19"
+              noaudio: {q: "Какое это число — noventa y nueve?", options: "99 | 89 | 19"}
+      - write:
+          title: "Диктант цифрами"
+          format: число цифрами
+          answer: number
+          skill: numbers_ear
+          items:
+            - say: "treinta y cinco"
+              a: "35"
+              noaudio: {q: "Запишите цифрами: treinta y cinco", a: "35"}
+            - say: "cuarenta y ocho"
+              a: "48"
+              noaudio: {q: "Запишите цифрами: cuarenta y ocho", a: "48"}
+            - say: "sesenta y dos"
+              a: "62"
+              noaudio: {q: "Запишите цифрами: sesenta y dos", a: "62"}
+            - say: "ochenta y siete"
+              a: "87"
+              noaudio: {q: "Запишите цифрами: ochenta y siete", a: "87"}
+      - write:
+          title: "Запишите число словами"
+          format: число словами по-испански
+          skill: tens
+          items:
+            - q: "25 (одним словом)"
+              a: "veinticinco"
+              explain: "Числа 21–29 пишутся слитно: veinticinco."
+            - q: "22 (одним словом, со знаком ударения)"
+              a: "veintidós"
+              explain: "Veintidós пишется слитно и со знаком ударения."
+            - q: "100"
+              a: "cien"
+              explain: "Ровно сто — cien."
+
+  - id: drill_edad_tu
+    kind: practice
+    title: "Тренажёр: возраст (tener) и mi / tu / su"
+    goal: безошибочно называть возраст с tener и не путать tú/tu, mi/tu/su
+    version: 2
+    blocks:
+      - tip:
+          id: edad_tip
+          text: "Возраст в испанском всегда выражают через **tener** (_tengo, tienes, tiene_), а перед словом _años_ числа на _uno_ усекаются до **un**: _veintiún años_, _treinta y un años_."
+      - more:
+          title: "📖 Подробнее в разделе Грамматика"
+          text: "Полный разбор глагола **tener** смотрите в **Грамматика → Юнит 45**, а притяжательных **mi / tu / su** — в **Юните 18**."
+      - match:
+          title: "Соедините лицо и форму tener"
+          pairs:
+            - "yo — tengo"
+            - "tú — tienes"
+            - "él / ella / usted — tiene"
+            - "mi número — мой номер"
+            - "tu número — твой номер"
+            - "su número — его / её / ваш номер"
+      - choose:
+          title: "Найдите верную форму"
+          skill: tener_age
+          items:
+            - q: "Пабло 28 лет. Как он скажет о себе?"
+              options: "Tengo veintiocho años. | Soy veintiocho años. | Tiene veintiocho años."
+              explain: "Возраст в испанском «имеют»: yo tengo."
+            - q: "Сколько лет Лусии? (ей 31 год)"
+              options: "Tiene treinta y un años. | Tiene treinta y uno años. | Es treinta y un años."
+              explain: "Перед словом años вместо uno ставят un: treinta y un años."
+              skill: tens
+            - q: "___ teléfono es el seis, uno, dos. (Твой телефон)"
+              options: "Tu | Tú | Su"
+              explain: "«Твой» — tu без знака ударения; tú со знаком значит «ты»."
+              skill: mi_tu_su
+            - q: "___ eres Elena, y ___ número es el nueve, cero, cinco."
+              options: "Tú ... tu | Tu ... tú | Tú ... tú"
+              explain: "«Ты» — tú (с ударением), «твой» — tu (без ударения)."
+              skill: mi_tu_su
+      - write:
+          title: "Ответьте о возрасте и номере"
+          format: фраза по-испански
+          skill: tener_age
+          items:
+            - q: "Скажите о себе: «Мне 21 год» (словами)."
+              a: "Tengo veintiún años | Yo tengo veintiún años"
+              explain: "Перед años — veintiún (с ударением и без конечной гласной)."
+              mistakes:
+                "soy veintiún años": "Возраст «имеют»: **Tengo** veintiún años."
+                "tengo veintiuno años": "Перед словом años нужно **veintiún** años."
+            - q: "Скажите о Марии: «Ей 30 лет» (словами)."
+              a: "Tiene treinta años | Ella tiene treinta años | María tiene treinta años"
+              explain: "Она — tiene: Ella tiene treinta años."
+            - q: "Спросите у друга: «Сколько тебе лет?»"
+              a: "¿Cuántos años tienes? | ¿Y tú, cuántos años tienes?"
+              explain: "На «ты» — ¿Cuántos años tienes?"
+      - build:
+          title: "Соберите фразы"
+          skill: mi_tu_su
+          items:
+            - {es: "Mi número de teléfono es el seis, cuatro, cero.", ru: "Мой номер телефона — 640.", extra: [tengo]}
+            - {es: "¿Cuántos años tiene usted, señor García?", ru: "Сколько вам лет, сеньор Гарсия?", extra: [tienes]}
+
+  - id: reading_numeros
+    kind: practice
+    title: "Чтение и рассказ о себе с возрастом"
+    goal: понять короткую анкету и написать о себе (имя, возраст, телефон)
+    version: 2
+    blocks:
+      - reading:
+          id: read_num
+          title: "Два новых ученика"
+          text: |
+            — ¡Hola! Me llamo Diego. Tengo veinticuatro años. Mi número de teléfono es el seis, dos, ocho, uno, cinco, cero.
+            — ¡Hola, Diego! Yo soy Carmen. Tengo treinta y un años. ¿Y ella? ¿Quién es?
+            — Es Lucía. Ella tiene diecinueve años.
+          translation: |
+            — Привет! Меня зовут Диего. Мне 24 года. Мой номер телефона — 628 150.
+            — Привет, Диего! Я Кармен. Мне 31 год. А она? Кто это?
+            — Это Лусия. Ей 19 лет.
+      - choose:
+          title: Поняли текст?
+          source: read_num
+          items:
+            - q: "Сколько лет Диего?"
+              options: "24 | 19 | 31"
+              explain: "Диего говорит: Tengo veinticuatro años."
+              skill: tener_age
+            - q: "Сколько лет Кармен?"
+              options: "31 | 24 | 19"
+              explain: "Кармен говорит: Tengo treinta y un años."
+              skill: tens
+            - q: "Какой номер телефона у Диего?"
+              options: "628 150 | 682 150 | 628 510"
+              explain: "seis, dos, ocho, uno, cinco, cero = 628 150."
+              skill: phone
+      - compose:
+          title: "Расскажите о себе (имя и возраст)"
+          free: true
+          skill: tener_age
+          items:
+            - q: "Поздоровайтесь, назовите имя (me llamo / soy) и скажите свой возраст (tengo ... años)."
+              format: "¡Hola! Me llamo ... Tengo ... años."
+              words: [4, 16]
+              checks:
+                - label: "есть имя (me llamo / soy)"
+                  any: [me llamo, soy]
+                - label: "есть глагол возраста (tengo)"
+                  any: [tengo]
+                - label: "есть слово años"
+                  any: [años]
+              sample: "¡Hola! Me llamo Ana. Tengo veinticinco años."
+              sample_ru: "Привет! Меня зовут Ана. Мне 25 лет."
+
+  - id: chat_numeros
+    kind: dialogue
+    title: "Разговор: запись в языковую школу"
+    goal: назвать имя, возраст и номер телефона в живом диалоге
+    version: 2
+    blocks:
+      - mission:
+          id: m_escuela_num
+          title: "Анкета в школе"
+          text: "Вы записываетесь на курс испанского. Секретарь спрашивает ваше имя, возраст (вам 25 лет) и номер телефона (612 340)."
+      - chat:
+          id: sec_num
+          title: "В секретариате"
+          with: Secretaria
+          skill: tener_age
+          turns:
+            - say: "¡Buenos días! ¿Cómo te llamas? | Доброе утро! Как тебя зовут?"
+              task: "Поздоровайтесь и назовите себя (например, Пабло или Ана)."
+              format: приветствие и имя
+              write: "Buenos días, me llamo Pablo | Buenos días, me llamo Ana | Hola, me llamo Pablo | Hola, me llamo Ana | Soy Pablo | Soy Ana"
+              skill: me_llamo
+            - say: "Mucho gusto. ¿Cuántos años tienes? | Очень приятно. Сколько тебе лет?"
+              task: "Скажите, что вам 25 лет (словами)."
+              format: Tengo ... años
+              write: "Tengo veinticinco años | Yo tengo veinticinco años | Veinticinco años"
+              skill: tener_age
+            - say: "Muy bien. ¿Cuál es tu número de teléfono? | Очень хорошо. Какой у тебя номер телефона?"
+              task: "Назовите номер: 612 340."
+              choose: "Es el seis, uno, dos, tres, cuatro, cero. | Tengo seis, uno, dos, tres, cuatro, cero. | Soy seis, uno, dos, tres, cuatro, cero."
+              explain: "Номер телефона называют с es el..."
+              skill: phone
+            - say: "Gracias. ¡Hasta mañana! | Спасибо. До завтра!"
+              build: "¡Muchas gracias! ¡Hasta mañana!"
+              ru: "Большое спасибо! До завтра!"
+              extra: [nada]
+              skill: farewell
+            - say: "¡Adiós! | Пока!"
+
+  - id: repaso_numeros
+    kind: practice
+    title: "Большое повторение: темы 1–4"
+    goal: закрепить числа, возраст, телефон, знакомство и команды урока
+    version: 2
+    blocks:
+      - match:
+          title: "Разминка: слова тем 1–4"
+          pairs:
+            - "quince — 15"
+            - "cincuenta — 50"
+            - "tengo — у меня есть / мне (лет)"
+            - "el apellido — фамилия"
+            - "otra vez — ещё раз"
+            - "igualmente — взаимно"
+      - choose:
+          title: "На слух: числа и фразы"
+          skill: numbers_ear
+          items:
+            - say: "Tengo cuarenta y dos años."
+              q: "Сколько лет говорящему?"
+              options: "42 | 24 | 14"
+              skill: tener_age
+              noaudio: {q: "Сколько лет в фразе «Tengo cuarenta y dos años.»?", options: "42 | 24 | 14"}
+            - say: "Escucha y escribe tu número."
+              q: "Что нужно сделать?"
+              options: "Послушать и написать свой номер. | Прочитать и перевести текст. | Повторить фамилию."
+              skill: class_commands
+              noaudio: {q: "Что значит «Escucha y escribe tu número.»?", options: "Послушать и написать свой номер. | Прочитать и перевести текст. | Повторить фамилию."}
+      - write:
+          title: "Переведите на испанский"
+          format: фраза по-испански
+          skill: tener_age
+          items:
+            - q: "Мне 18 лет (словами)."
+              a: "Tengo dieciocho años | Yo tengo dieciocho años"
+            - q: "Какой у тебя номер телефона?"
+              a: "¿Cuál es tu número de teléfono? | ¿Cuál es tu número?"
+              skill: phone
+            - q: "Я не понимаю. Помедленнее, пожалуйста."
+              a: "No entiendo. Más despacio, por favor | Perdón, no entiendo. Más despacio, por favor"
+              skill: ask_in_class
+      - build:
+          title: "Соберите фразы"
+          skill: mi_tu_su
+          items:
+            - {es: "Ella se llama Ana y tiene veinte años.", ru: "Её зовут Ана, и ей двадцать лет.", extra: [es, tengo]}
+            - {es: "Su número de teléfono es el nueve, cero, cinco.", ru: "Его номер телефона — 905.", extra: [tú]}
+
   - id: quiz
     kind: quiz
     title: Числа и возраст
-    goal: считать до двадцати, сказать возраст и продиктовать номер телефона
-    version: 3
+    goal: считать до ста, сказать возраст и продиктовать номер телефона
+    version: 4
     check: soft
     blocks:
-      - "Это тест по теме «Числа и возраст»."
+      - "Это итоговый тест по теме «Числа и возраст»."
       - cando:
-          - "считать от 0 до 20"
+          - "считать от 0 до 100 (слитно 21–29, раздельно 31–99)"
           - "спросить и сказать возраст: ¿Cuántos años tienes? — Tengo... años."
           - "спросить и продиктовать номер телефона"
+          - "различать mi, tu, su и tú / tu"
       - match:
           title: Соедините пары
           rule: none
           pairs:
             - "veinte — 20"
             - "once — 11"
+            - "cincuenta — 50"
             - "el año — год"
             - "el teléfono — телефон"
             - "mi — мой"
+      - choose:
+          title: "Проверка на слух"
+          items:
+            - say: "setenta y cuatro"
+              q: "Какое число прозвучало?"
+              options: "74 | 64 | 47"
+              skill: numbers_ear
+              noaudio: {q: "Какое число записано: setenta y cuatro?", options: "74 | 64 | 47"}
+            - say: "Tiene treinta y un años."
+              q: "Сколько лет человеку?"
+              options: "31 | 13 | 21"
+              skill: tener_age
+              noaudio: {q: "Сколько лет в фразе «Tiene treinta y un años.»?", options: "31 | 13 | 21"}
       - write:
           title: Ответьте
           items:
@@ -633,6 +936,22 @@ lessons:
               format: число цифрами
               skill: numbers_ear
               noaudio: {q: "Запишите цифрами: quince", a: "15"}
+            - say: "cuarenta y seis"
+              q: "Запишите число цифрами."
+              a: "46"
+              answer: number
+              format: число цифрами
+              skill: numbers_ear
+              noaudio: {q: "Запишите цифрами: cuarenta y seis", a: "46"}
+            - q: "Напишите словами: «Мне 21 год»."
+              a: "Tengo veintiún años | Yo tengo veintiún años"
+              format: фраза по-испански
+              skill: tens
+      - build:
+          title: "Соберите фразы"
+          items:
+            - {es: "¿Cuál es tu número de teléfono?", ru: "Какой у тебя номер телефона?", extra: [tú], skill: phone}
+            - {es: "Tengo treinta y un años.", ru: "Мне тридцать один год.", extra: [soy], skill: tens}
     quiz:
       - q: Какое это число — «catorce»?
         options: "14 | 4 | 40"
@@ -654,3 +973,11 @@ lessons:
         options: "dieciséis | diez y seis | dieceseis"
         explain: "Числа от 16 до 19 пишутся одним словом, а у dieciséis есть значок ударения над `é`."
         skill: numbers
+      - q: "Как сказать «45» по-испански?"
+        options: "cuarenta y cinco | cuarentacinco | catorce y cinco"
+        explain: "С 31 до 99 десятки и единицы пишутся раздельно через y: cuarenta y cinco."
+        skill: tens
+      - q: "Какое число обозначает «sesenta»?"
+        options: "60 | 70 | 16"
+        explain: "Sesenta — 60, setenta — 70, dieciséis — 16."
+        skill: tens
