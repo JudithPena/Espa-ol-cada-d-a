@@ -189,17 +189,21 @@ def split_site(site: dict, output: Path, *, books_only: bool = False, video_less
                           'books': resources.json('d/books-catalog', shell['books'], 'books'), 'levels': {}}
     shell['books'] = []
     shell['avatars'], shell['audio'] = {}, {}
-    by_level = {}
+    by_unit = {}
     units = {unit['number']: unit['level'] for unit in shell['units']}
     for lesson in shell['lessons']:
         level = units[lesson['unit']]
         if level not in LEVELS:
             raise ValueError(f'Unknown course level: {level}')
-        by_level.setdefault(level, []).append(copy.deepcopy(lesson))
-    for level, lessons in by_level.items():
-        shell['resources']['levels'][level] = resources.json(f'd/levels/{level.lower()}', {'lessons': lessons}, 'level')
+        by_unit.setdefault(lesson['unit'], []).append(copy.deepcopy(lesson))
+    shell['resources']['units'] = {}
+    for unit_num, lessons in by_unit.items():
+        level = units[unit_num]
+        ref = resources.json(f'd/levels/{level.lower()}', {'lessons': lessons}, 'level')
+        shell['resources']['units'][str(unit_num)] = ref
+        shell['resources']['levels'].setdefault(level, ref)
     for lesson in shell['lessons']:
-        lesson['_data'] = shell['resources']['levels'][units[lesson['unit']]]
+        lesson['_data'] = shell['resources']['units'][str(lesson['unit'])]
         lesson['words'] = []
         for key in ('blocks', 'quiz', 'sentences'):
             lesson.pop(key)

@@ -313,3 +313,38 @@ def test_site_template_modular_sources():
     ensure_site_template()
     assert TEMPLATE_PATH.read_text(encoding="utf-8") == assemble_site_template(SITE_SRC_DIR)
 
+
+def test_site_audio_provider_manifest(tmp_path):
+    """Кеш озвучки ведёт manifest.json провайдеров и отличает временный edge-tts от ElevenLabs."""
+    from espanol.site_audio import (
+        PROVIDER_EDGE,
+        PROVIDER_ELEVENLABS,
+        file_id,
+        load_manifest,
+        pending_elevenlabs,
+        record,
+        save_manifest,
+    )
+
+    cache = tmp_path / "cache"
+    out = tmp_path / "out"
+    cache.mkdir()
+    data = {"lessons": [{"words": [{"say": "hola"}, {"say": "adiós"}], "blocks": [], "sentences": []}]}
+    from espanol.site_audio import audio_texts
+
+    texts = audio_texts(data)
+    ids = {k: file_id(t, v) for k, (t, v) in texts.items()}
+    for fid in ids.values():
+        (cache / f"{fid}.mp3").write_bytes(b"\xff\xf3" + b"\x00" * 600)
+    # Один клип уже переведён на ElevenLabs — record() обязан его сохранить.
+    el_id = ids["hola"]
+    save_manifest(cache, {el_id: {"text": "hola", "voice": texts["hola"][1], "provider": PROVIDER_ELEVENLABS}})
+
+    record(data, out, cache)
+    manifest = load_manifest(cache)
+    assert manifest[el_id]["provider"] == PROVIDER_ELEVENLABS
+    assert manifest[ids["adiós"]]["provider"] == PROVIDER_EDGE
+    pending = pending_elevenlabs(cache)
+    assert [p["id"] for p in pending] == [ids["adiós"]]
+
+

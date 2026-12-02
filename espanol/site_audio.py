@@ -267,6 +267,42 @@ async def _synth(text: str, voice: str, path: Path, sem: asyncio.Semaphore) -> b
     return False
 
 
+MANIFEST_FILE = "manifest.json"
+PROVIDER_EDGE = "edge-tts"
+PROVIDER_ELEVENLABS = "elevenlabs"
+
+
+def load_manifest(cache_dir: str | Path) -> dict[str, dict]:
+    """Читает реестр провайдеров озвучки (edge-tts / elevenlabs) из cache_dir/manifest.json."""
+    path = Path(cache_dir) / MANIFEST_FILE
+    if not path.is_file():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def save_manifest(cache_dir: str | Path, manifest: dict[str, dict]) -> None:
+    path = Path(cache_dir) / MANIFEST_FILE
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True), encoding="utf-8")
+    tmp.replace(path)
+
+
+def pending_elevenlabs(cache_dir: str | Path) -> list[dict]:
+    """Возвращает список дорожек в кеше, записанных временным провайдером (не ElevenLabs)."""
+    cache = Path(cache_dir)
+    manifest = load_manifest(cache)
+    out = []
+    for fid, meta in sorted(manifest.items()):
+        if meta.get("provider") != PROVIDER_ELEVENLABS and (cache / f"{fid}.mp3").exists():
+            out.append({"id": fid, **meta})
+    return out
+
+
 def record(data: dict, out_dir: str | Path, cache_dir: str | Path, concurrency: int = 8) -> dict[str, str]:
     """Записывает недостающее в cache_dir, копирует нужное в out_dir/a и возвращает карту ключ → id файла."""
     from .tts import available
@@ -275,6 +311,8 @@ def record(data: dict, out_dir: str | Path, cache_dir: str | Path, concurrency: 
     cache, target = Path(cache_dir), Path(out_dir) / AUDIO_DIR
     cache.mkdir(parents=True, exist_ok=True)
     target.mkdir(parents=True, exist_ok=True)
+    manifest = load_manifest(cache)
+    manifest_dirty = False
     jobs = {file_id(t, v): (t, v) for t, v in texts.values()}
     missing = {i: tv for i, tv in jobs.items() if not (cache / f"{i}.mp3").exists()}
     if missing and available():
@@ -293,9 +331,14 @@ def record(data: dict, out_dir: str | Path, cache_dir: str | Path, concurrency: 
         i = file_id(t, v)
         src = cache / f"{i}.mp3"
         if src.exists():
+            if i not in manifest:
+                manifest[i] = {"text": t, "voice": v, "provider": PROVIDER_EDGE, "rate": RATE}
+                manifest_dirty = True
             dst = target / f"{i}.mp3"
             if not dst.exists():
                 shutil.copyfile(src, dst)
             result[key] = i
+    if manifest_dirty:
+        save_manifest(cache, manifest)
     print(f"Озвучка сайта: {len(result)} из {len(texts)} фраз с записью.")
     return result

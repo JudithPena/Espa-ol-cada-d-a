@@ -131,6 +131,7 @@ function resetProgress() {
   const keep = { goal: P.goal, sound: P.sound, autoDlg: P.autoDlg, dlgRate: P.dlgRate };
   P = Object.assign(fresh(), Object.fromEntries(Object.entries(keep).filter(([, v]) => v !== undefined)), { resetAt: Date.now() });
   if (typeof grammarAttempts !== "undefined") { grammarAttempts.clear(); grammarDrafts.clear(); store.set(G_SESSION_KEY, ""); store.set(G_ATTEMPTS_KEY, ""); }
+  if (typeof clearLessonDraft === "function") clearLessonDraft();
   save(); push(true);
 }
 function markDirty() {

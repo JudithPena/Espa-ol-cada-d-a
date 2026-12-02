@@ -27,7 +27,8 @@ function dataRefs() {
   return refs;
 }
 function completedLevelRefs() {
-  return LESSONS.filter(L => P.done[L.id] && L._data).map(L => L._data);
+  const seen = new Set();
+  return LESSONS.filter(L => P.done[L.id] && L._data && !seen.has(L._data.url) && seen.add(L._data.url)).map(L => L._data);
 }
 function dataValidate(ref, value) {
   const array = v => Array.isArray(v);
@@ -614,6 +615,7 @@ document.addEventListener("click", e => {
     return render();
   }
   if (!S || S.kind === "result") return;
+  if ("restartLesson" in d) { clearLessonDraft(); return startLesson(S.li, { fresh: true }); }
   if ("prev" in d) return prev();
   if ("noaudio" in d) return useNoAudio();
   if ("audioOn" in d) return audioBack();

@@ -1226,3 +1226,26 @@ test('owner-only unlock bypasses release gates while legacy openAll does not', (
   assert.equal(run('ownerAccess'), false);
   assert.equal(run('isOpen(LESSONS.length - 1)'), false);
 });
+
+test('lesson draft autosaves on next(), resumes on reopen, restarts with fresh, and clears on finish()', () => {
+  const storage = new Map();
+  const run = context(site, storage);
+  const i = idx(run, 'saludos/vocab1');
+  run(`startLesson(${i}); next(); next();`);
+  assert.equal(run('S.at'), 2);
+  assert.ok(storage.get('espanol-cada-dia.v1.lesson'), 'draft saved in localStorage');
+  // Повторное открытие урока в новой сессии продолжает с шага 2.
+  const run2 = context(site, storage);
+  run2(`startLesson(${i})`);
+  assert.equal(run2('S.at'), 2);
+  assert.equal(run2('S.resumed'), true);
+  assert.match(run2('playerView()'), /data-restart-lesson/);
+  // Перезапуск с fresh сбрасывает на шаг 0.
+  run2(`clearLessonDraft(); startLesson(${i}, { fresh: true })`);
+  assert.equal(run2('S.at'), 0);
+  assert.equal(run2('!!S.resumed'), false);
+  // Завершение урока очищает черновик.
+  run2(`next(); S.outcomes = [{outcome: "first", skill: []}]; S.firstTry = 1; finish()`);
+  assert.equal(storage.has('espanol-cada-dia.v1.lesson'), false);
+});
+

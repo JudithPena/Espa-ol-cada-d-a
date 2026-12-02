@@ -432,13 +432,52 @@ function recapSteps(i, b, asked) {
   }
   return out;
 }
+// Автосохранение шага внутри длинного урока: при закрытии вкладки ученик продолжает с того же места.
+const LESSON_DRAFT_KEY = `${KEY}.lesson`;
+function saveLessonDraft() {
+  if (!S || S.kind !== "lesson" || S.check === "control" || S.at <= 0 || S.at >= S.steps.length) return;
+  const L = LESSONS[S.li];
+  if (!L) return;
+  try {
+    localStorage.setItem(LESSON_DRAFT_KEY, JSON.stringify({
+      id: L.id, v: L.version || 1, n: S.steps.length, at: S.at,
+      firstTry: S.firstTry, fixed: S.fixed, graded: S.graded,
+      noAudio: S.noAudio, noAudioUsed: S.noAudioUsed, outcomes: S.outcomes,
+    }));
+  } catch (e) {}
+}
+function loadLessonDraft(L) {
+  if (!L) return null;
+  try {
+    const d = JSON.parse(localStorage.getItem(LESSON_DRAFT_KEY) || "null");
+    if (d && d.id === L.id && d.v === (L.version || 1) && Number.isInteger(d.at) && d.at > 0) return d;
+  } catch (e) {}
+  return null;
+}
+function clearLessonDraft() {
+  try { localStorage.removeItem(LESSON_DRAFT_KEY); } catch (e) {}
+}
+function applyLessonDraft(L, opts) {
+  if (opts?.fresh || S.check === "control") return;
+  const d = loadLessonDraft(L);
+  if (!d || d.n !== S.steps.length || d.at >= S.steps.length) return;
+  S.at = d.at;
+  S.firstTry = d.firstTry || 0;
+  S.fixed = d.fixed || 0;
+  S.graded = d.graded || 0;
+  S.noAudio = !!d.noAudio;
+  S.noAudioUsed = d.noAudioUsed || 0;
+  S.outcomes = Array.isArray(d.outcomes) ? d.outcomes : [];
+  for (let k = 0; k < S.at; k++) S.seen.add(S.steps[k]);
+  S.resumed = true;
+}
 // Новое занятие: счётчики результата. outcomes — исходы первых попыток (для итога, контроля и навыков).
 function newSession(props) {
   return { at: 0, firstTry: 0, graded: 0, fixed: 0, seen: new Set(), state: null, outcomes: [], deferred: 0, noAudioUsed: 0, noAudio: false, ...props };
 }
 // Урок со сценарием открывается сразу полезным шагом: без титульного слайда и без случайных «Вспомним».
 // Уровень, тема, название и цель — в шапке плеера. Повторение прошлого — только блоком review, где его поставил автор.
-function startScript(i) {
+function startScript(i, opts) {
   const L = LESSONS[i], pool = knownPool(i), authored = (L.version || 1) >= 2;
   const screens = authored ? authoredScreens(L) : theoryScreens(L);
   const steps = [];
@@ -466,6 +505,7 @@ function startScript(i) {
   }
   steps.push(...(authored ? quizSteps(L, i) : scriptPractice(i, steps)));
   S = newSession({ kind: "lesson", li: i, pool, steps: balance(steps), check: L.check || "" });
+  applyLessonDraft(L, opts);
   render(); enterStep();
 }
 
@@ -758,10 +798,10 @@ const wordPic = es => { const w = WORDS.get(es); return w?.img ? `<img class="qp
 let S = null;   // текущее занятие
 let view = { tab: "home", level: null };
 
-function startLesson(i) {
-  if (COURSE.resources && dataWait([COURSE.resources.common, LESSONS[i]._data, ...completedLevelRefs()], () => startLesson(i))) return;
+function startLesson(i, opts) {
+  if (COURSE.resources && dataWait([COURSE.resources.common, LESSONS[i]._data, ...completedLevelRefs()], () => startLesson(i, opts))) return;
   const L = LESSONS[i];
-  if (L.scripted) return startScript(i);
+  if (L.scripted) return startScript(i, opts);
   const screens = theoryScreens(L);
   // Короткое вступление («Давайте проверим, как вы освоили чтение») — на первом экране, а не отдельным слайдом.
   const lead = screens.length && Array.isArray(screens[0]) && screens[0].every(b => b.t === "text") && visLen(screens[0]) < 400 ? screens.shift() : [];
@@ -772,6 +812,7 @@ function startLesson(i) {
   const asked = new Set(learn.filter(s => s.type === "mc" && s.plain).map(s => norm(s.plain[s.correct])));
   const practice = practiceFor(i, asked).map(st => st.mode === "quiz" ? { ...st, ...quizRefs(L, i, st) } : st);   // задания сразу после объяснения, без заставки
   S = newSession({ kind: "lesson", li: i, pool: knownPool(i), steps: learn.concat(practice), check: L.check || "" });
+  applyLessonDraft(L, opts);
   render(); enterStep();
 }
 // Вопрос теста прежнего пути (уроки quiz): навык и источник — по тексту вопроса из данных урока.
@@ -927,14 +968,16 @@ function prev() {
   const k = prevIndex();
   if (k < 0) return;
   clearTimeout(autoTimer);
-  S.at = k; S.state = null;
+  S.at = k; S.state = null; S.resumed = false;
+  saveLessonDraft();
   render();
   window.scrollTo(0, 0);
 }
 function next() {
   clearTimeout(autoTimer);
-  S.at++; S.state = null;
+  S.at++; S.state = null; S.resumed = false;
   if (S.at >= S.steps.length) return finish();
+  saveLessonDraft();
   render(); enterStep();
 }
 // Вход на шаг (и первый шаг урока тоже): звук карточки или задания на слух. «Нет возможности слушать» —
@@ -1003,6 +1046,7 @@ function finish() {
   }
   updateSkills(S.outcomes.filter(o => !o.noaudio));
   if (xp) addXP(xp);
+  if (S.kind === "lesson") clearLessonDraft();
   save();
   // Конец занятия — сразу копия на сервер (не чаще раза в минуту): при закрытии страницы досылать почти нечего.
   if (token && Date.now() - sync.last > 60e3) push(true);
