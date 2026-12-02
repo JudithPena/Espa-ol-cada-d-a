@@ -337,18 +337,144 @@ lessons:
               a: "¡Que te mejores! | ¡Que te mejores, amigo!"
     forms: [vez]
 
+  - id: drill_salud
+    kind: practice
+    title: "Тренажёр: у врача и стоматолога (doler и tener)"
+    goal: уверенно говорить о боли (me duele / me duelen), состояниях с tener и визите к стоматологу (dentista)
+    version: 2
+    vocab:
+      - "🦷 el dentista / la dentista [дэнти́ста] — стоматолог :: Me duele un diente, tengo que ir al dentista. — У меня болит зуб, мне нужно пойти к стоматологу."
+    blocks:
+      - learn: [el dentista / la dentista]
+      - tip:
+          id: doler_tener
+          text: "Сравните три конструкции о здоровье: **me duele / me duelen** + часть тела с артиклем (_me duele la cabeza_, _me duelen los dientes_), **tengo** + существительное (_tengo fiebre, hambre, sed, frío, sueño_) и **estoy** + прилагательное (_estoy enfermo, cansado_)."
+      - choose:
+          title: "На слух и по смыслу"
+          skill: doler
+          items:
+            - say: "Me duelen los dientes, mañana voy al dentista."
+              q: "Куда и почему идёт говорящий?"
+              options: "к стоматологу, потому что болят зубы | в аптеку за водой | на работу"
+              noaudio: {q: "Куда и почему идёт говорящий: «Me duelen los dientes, mañana voy al dentista.»?", options: "к стоматологу, потому что болят зубы | в аптеку за водой | на работу"}
+            - say: "Tengo mucha sed y me duele la garganta."
+              q: "На что жалуется человек?"
+              options: "хочет пить и болит горло | хочет спать и болит спина | хочет есть и болит голова"
+              skill: tener_states
+              noaudio: {q: "На что жалуется человек: «Tengo mucha sed y me duele la garganta.»?", options: "хочет пить и болит горло | хочет спать и болит спина | хочет есть и болит голова"}
+            - q: "A mi hermano le ___ las piernas."
+              options: "duelen | duele | dueles"
+              explain: "las piernas — множественное число → duelen."
+            - q: "No he dormido bien, ___ mucho sueño."
+              options: "tengo | estoy | soy"
+              explain: "«Хотеть спать» — tener sueño."
+              skill: tener_states
+      - write:
+          title: "Переведите на испанский"
+          format: фраза по-испански
+          skill: doler
+          items:
+            - q: "У меня болит спина."
+              a: "Me duele la espalda | A mí me duele la espalda"
+            - q: "Мне нужно пойти к стоматологу."
+              a: "Tengo que ir al dentista | Yo tengo que ir al dentista"
+              skill: tener_que
+      - build:
+          title: "Соберите фразы"
+          skill: tener_states
+          items:
+            - {es: "Tengo fiebre y me duele mucho la cabeza.", ru: "У меня температура и очень болит голова.", extra: [duelen]}
+            - {es: "La dentista dice que tengo que descansar.", ru: "Стоматолог говорит, что мне нужно отдохнуть.", extra: [el]}
+    allow: [he, dormido, dice]
+
+  - id: reading_salud
+    kind: practice
+    title: "Чтение и письмо: визит к врачу"
+    goal: прочитать короткую историю о самочувствии и написать сообщение другу о здоровье
+    version: 2
+    blocks:
+      - reading:
+          id: read_salud
+          title: "Сегодня я остаюсь дома"
+          text: |
+            Hola, Ana. Hoy no puedo ir a la oficina porque estoy enfermo. Ayer hizo mucho frío y llovió mucho. Hoy tengo fiebre, me duele la garganta y también me duele la cabeza. Voy a ir al médico al mediodía y luego voy a descansar en la cama y tomar una pastilla y mucho té caliente. Mañana también tengo cita con la dentista a las diez. ¡Hasta pronto!
+          translation: |
+            Привет, Ана. Сегодня я не могу пойти в офис, потому что заболел. Вчера было очень холодно и шёл сильный дождь. Сегодня у меня температура, болит горло и ещё болит голова. В полдень я пойду к врачу, а потом буду отдыхать в постели, приму таблетку и выпью много горячего чая. Завтра у меня ещё приём у стоматолога в десять. До скорого!
+      - choose:
+          title: Поняли письмо?
+          source: read_salud
+          skill: doler
+          items:
+            - q: "Что болит у автора письма?"
+              options: "горло и голова | спина и ноги | только зубы"
+              explain: "Me duele la garganta y también me duele la cabeza."
+            - q: "К кому у него запись завтра в десять?"
+              options: "к стоматологу | к директору | к преподавателю"
+              explain: "Mañana también tengo cita con la dentista a las diez."
+      - compose:
+          title: "Напишите сообщение о самочувствии"
+          free: true
+          skill: doler
+          items:
+            - q: "Напишите 3 фразы другу или коллеге: почему вы сегодня дома, что у вас болит (me duele / me duelen...) и что вы будете делать (voy a descansar / ir al médico / tomar...)."
+              format: "Hoy no puedo ... Me duele ... Voy a ..."
+              words: [10, 34]
+              checks:
+                - label: "есть me duele / me duelen или tengo fiebre"
+                  any: [duele, duelen, fiebre, enfermo, enferma]
+                - label: "есть voy a или tengo que"
+                  any: [voy, tengo]
+              sample: "Hoy no puedo ir a clase porque estoy enferma. Tengo fiebre y me duele mucho la garganta. Voy a descansar en casa y tomar té caliente."
+              sample_ru: "Сегодня я не могу пойти на занятие, потому что заболела. У меня температура и очень болит горло. Я буду отдыхать дома и пить горячий чай."
+    allow: [ayer, hizo, llovió, caliente, cita, pronto]
+
+  - id: chat_salud
+    kind: dialogue
+    title: "Разговор: как ты себя чувствуешь?"
+    goal: пожаловаться на самочувствие и понять совет друга в диалоге
+    version: 2
+    blocks:
+      - mission:
+          id: m_salud_chat
+          title: "Звонок подруге"
+          text: "Вы плохо себя чувствуете и разговариваете с Аной."
+      - chat:
+          id: ana_salud
+          title: "С Аной"
+          with: Ana
+          skill: doler
+          turns:
+            - say: "¡Hola! ¿Qué te pasa? ¿Estás enfermo? | Привет! Что с тобой? Ты заболел?"
+              task: "Скажите, что у вас болит голова или горло (или температура)."
+              format: Me duele ... / Tengo ...
+              write: "Me duele la cabeza | Me duele la garganta | Tengo fiebre | Me duele la cabeza y tengo fiebre | Sí, me duele la cabeza | Sí, tengo fiebre"
+              skill: doler
+            - say: "¡Vaya! ¿Tienes frío o hambre? | Вот как! Тебе холодно или ты хочешь есть?"
+              task: "Скажите: «Нет, но я очень хочу пить и хочу спать»."
+              build: "No, pero tengo mucha sed y sueño."
+              ru: "Нет, но я очень хочу пить и хочу спать."
+              extra: [estoy]
+              skill: tener_states
+            - say: "Tienes que tomar una pastilla y descansar en casa. | Тебе нужно принять таблетку и отдохнуть дома."
+              task: "Ответьте: «Да, спасибо, я пойду к врачу завтра»."
+              choose: "Sí, gracias, mañana voy a ir al médico. | Sí, gracias, me duelen la cabeza. | No, tengo sed."
+              explain: "Идти к врачу — ir al médico."
+              skill: doler
+            - say: "¡Que te mejores! Cuídate mucho. | Выздоравливай! Береги себя."
+    allow: [cuídate]
+
   - id: quiz
     kind: quiz
     title: Здоровье
     goal: назвать части тела, сказать, что болит, описать самочувствие и объясниться у врача
-    version: 3
+    version: 4
     check: soft
     blocks:
       - "Это тест по теме «Здоровье»."
       - cando:
-          - "назвать части тела"
+          - "назвать части тела и врачей (médico, dentista)"
           - "сказать, что болит: me duele, me duelen"
-          - "описать самочувствие: tengo hambre, frío, fiebre"
+          - "описать самочувствие: tengo hambre, frío, fiebre, sed, sueño"
           - "объясниться у врача"
       - match:
           title: Соедините пары
@@ -358,7 +484,21 @@ lessons:
             - "la espalda — спина"
             - "tener sueño — хотеть спать"
             - "la pastilla — таблетка"
+            - "el dentista — стоматолог"
             - "el niño — ребёнок"
+      - choose:
+          title: "Проверка на слух"
+          items:
+            - say: "Me duele un diente y voy al dentista a las cuatro."
+              q: "Куда и во сколько идёт человек?"
+              options: "к стоматологу в четыре часа | к врачу в два часа | в аптеку в четыре часа"
+              skill: doler
+              noaudio: {q: "Куда и во сколько идёт человек: «Me duele un diente y voy al dentista a las cuatro.»?", options: "к стоматологу в четыре часа | к врачу в два часа | в аптеку в четыре часа"}
+            - say: "Hace mucho frío y tengo mucho sueño."
+              q: "Что чувствует говорящий?"
+              options: "на улице холодно, и он очень хочет спать | он голоден | у него болит спина"
+              skill: tener_states
+              noaudio: {q: "Что значит «Hace mucho frío y tengo mucho sueño.»?", options: "на улице холодно, и он очень хочет спать | он голоден | у него болит спина"}
       - write:
           title: Скажите по-испански
           format: фраза по-испански
@@ -371,6 +511,13 @@ lessons:
               a: "Tengo sed | (Yo) tengo sed | Tengo mucha sed"
               skill: tener_states
               mistakes: {"quiero beber": "«Хочу пить» говорят через tener: **tengo sed**."}
+            - q: "Скажите: «Мне нужно пойти к стоматологу»."
+              a: "Tengo que ir al dentista | Yo tengo que ir al dentista"
+              skill: tener_que
+      - build:
+          title: "Соберите фразу"
+          items:
+            - {es: "Me duelen los ojos y tengo mucho sueño.", ru: "У меня болят глаза, и я очень хочу спать.", extra: [duele], skill: doler}
     quiz:
       - q: "Me ___ los pies."
         options: "duelen | duele | duelo"
@@ -393,6 +540,10 @@ lessons:
         options: "hace / tengo | tengo / hace | es / estoy"
         explain: "Когда холодно на улице, говорят hace frío, а когда холодно лично вам, говорят tengo frío."
         skill: tener_states
+      - q: "К какому врачу идут, если болит зуб (el diente)?"
+        options: "al dentista | al director | al taxista"
+        explain: "el/la dentista — стоматолог."
+        skill: doler
 
   - id: repaso
     kind: review

@@ -416,27 +416,321 @@ lessons:
         options: "descansar en la playa | visitar Madrid | comer en Valencia"
         source: natalia
 
+  - id: vocab_aula
+    kind: vocab
+    title: "В классе и на курсах (aula, pizarra, libreta, diccionario)"
+    goal: назвать предметы в классе и элементы текста (aula, pizarra, libreta, diccionario, abecedario, página, frase, tilde)
+    version: 2
+    vocab:
+      - "🏫 el aula [а́ула] — аудитория, класс (ж. р., мн. ч. las aulas) :: El aula es grande y cómoda. — Аудитория большая и удобная."
+      - "🖍 la pizarra [пиθа́рра] — школьная доска :: La profesora escribe en la pizarra. — Преподавательница пишет на доске."
+      - "📓 la libreta [либрэ́та] — тетрадь, блокнот :: Escribo las palabras nuevas en mi libreta. — Я записываю новые слова в тетрадь."
+      - "📘 el diccionario [дикθьона́рьо] — словарь :: Busco la palabra en el diccionario. — Я ищу слово в словаре."
+      - "🔤 el abecedario [абэθэда́рьо] — алфавит :: Vamos a aprender el abecedario español. — Мы выучим испанский алфавит."
+      - "📄 la página [па́хина] — страница :: Abrimos el libro en la página diez. — Открываем книгу на десятой странице."
+      - "💬 la frase [фра́сэ] — фраза, предложение :: Esta frase es muy fácil. — Эта фраза очень лёгкая."
+      - "´ la tilde [ти́льдэ] — знак ударения (´) :: La palabra «café» lleva tilde. — В слове «café» есть знак ударения."
+    blocks:
+      - learn: [el aula, la pizarra, la libreta, el diccionario]
+      - tip:
+          id: el_aula
+          text: "Как и **el agua**, слово **el aula** — женского рода, но в единственном числе с ним ставится артикль **el** (чтобы не сливались два ударных `a`): _el aula nueva_, _las aulas_."
+      - more:
+          title: "📖 Подробнее в разделе Грамматика"
+          text: "Конструкцию ближайшего будущего **ir a + инфинитив**, а также **tener que / hay que** и **empezar a + инфинитив** смотрите в разделе **Грамматика → Юнит 51**."
+      - learn: [el abecedario, la página, la frase, la tilde]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: ir_a_inf
+          items:
+            - say: "Mañana vamos a escribir las frases en la pizarra."
+              q: "Что они будут делать завтра?"
+              options: "писать фразы на доске | искать словарь | учить алфавит"
+              noaudio: {q: "Что они будут делать завтра: «Mañana vamos a escribir las frases en la pizarra.»?", options: "писать фразы на доске | искать словарь | учить алфавит"}
+            - say: "Tengo que buscar esta palabra en el diccionario."
+              q: "Что нужно сделать говорящему?"
+              options: "найти слово в словаре | открыть десятую страницу | купить тетрадь"
+              skill: tener_que
+              noaudio: {q: "Что нужно сделать: «Tengo que buscar esta palabra en el diccionario.»?", options: "найти слово в словаре | открыть десятую страницу | купить тетрадь"}
+            - q: "Что означает «la tilde»?"
+              options: "знак графического ударения (´) | алфавит | страница"
+      - match:
+          title: "Соедините пары"
+          pairs:
+            - "el aula — аудитория, класс"
+            - "la pizarra — доска"
+            - "la libreta — тетрадь"
+            - "el diccionario — словарь"
+            - "la página — страница"
+            - "la frase — фраза"
+      - write:
+          title: "Напишите с артиклем"
+          format: артикль + слово
+          skill: ir_a_inf
+          items:
+            - "словарь => el diccionario"
+            - "алфавит => el abecedario"
+            - "знак ударения => la tilde"
+            - "доска => la pizarra"
+    allow: [fácil, palabras, palabra]
+
+  - id: vocab_estudio
+    kind: vocab
+    title: "Учёба, примеры и оценки (alumno, maestro, por ejemplo, correcto)"
+    goal: использовать учебную лексику (geografía, alumno, maestro, por ejemplo, parte, correcto, incorrecto)
+    version: 2
+    vocab:
+      - "🌍 la geografía [хэографи́а] — география :: Me interesa mucho la geografía. — Меня очень интересует география."
+      - "🧑‍🎓 el alumno / la alumna [алу́мно, алу́мна] — ученик / ученица :: Hay quince alumnos en el aula. — В классе пятнадцать учеников."
+      - "👩‍🏫 el maestro / la maestra [маэ́стро, маэ́стра] — учитель / учительница :: La maestra explica muy bien. — Учительница очень хорошо объясняет."
+      - "📌 el ejemplo [эхэ́мпло] — пример (por ejemplo — например) :: Me gustan las frutas, por ejemplo, el melón. — Мне нравятся фрукты, например, дыня."
+      - "🧩 la parte [па́ртэ] — часть :: Vamos a leer la primera parte. — Мы прочитаем первую часть."
+      - "✅ correcto/a [коррэ́кто, коррэ́кта] — правильный, верный :: Esta respuesta es correcta. — Этот ответ правильный."
+      - "❌ incorrecto/a [инкоррэ́кто, инкоррэ́кта] — неправильный, неверный :: Esta frase es incorrecta. — Эта фраза неправильная."
+    blocks:
+      - learn: [la geografía, el alumno / la alumna, el maestro / la maestra, el ejemplo]
+      - learn: [la parte, correcto/a, incorrecto/a]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: ir_a_inf
+          items:
+            - say: "La maestra va a leer la segunda parte del libro."
+              q: "Что собирается сделать учительница?"
+              options: "прочитать вторую часть книги | проверить географию | написать пример"
+              noaudio: {q: "Что собирается сделать учительница: «La maestra va a leer la segunda parte del libro.»?", options: "прочитать вторую часть книги | проверить географию | написать пример"}
+            - say: "En esta clase todos los alumnos estudian geografía."
+              q: "Что изучают ученики?"
+              options: "географию | музыку | алфавит"
+              noaudio: {q: "Что изучают ученики: «En esta clase todos los alumnos estudian geografía.»?", options: "географию | музыку | алфавит"}
+            - q: "Как сказать «например»?"
+              options: "por ejemplo | en ejemplo | con ejemplo"
+            - q: "Антоним слова «correcto»:"
+              options: "incorrecto | difícil | nuevo"
+      - match:
+          title: "Соедините пары"
+          pairs:
+            - "la geografía — география"
+            - "el alumno — ученик"
+            - "la maestra — учительница"
+            - "por ejemplo — например"
+            - "la parte — часть"
+            - "correcto — правильный"
+      - write:
+          title: "Напишите по-испански"
+          format: слово или фраза
+          skill: ir_a_inf
+          items:
+            - "например => por ejemplo"
+            - "правильный => correcto"
+            - "неправильный => incorrecto"
+            - "ученица => la alumna"
+    allow: [explica, respuesta]
+
+  - id: vocab_verbos_clase
+    kind: vocab
+    title: "Глаголы учёбы и общения (contestar, completar, explicar, comprender)"
+    goal: понимать и использовать учебные глаголы (contestar a, completar, explicar, comprender, responder, significar)
+    version: 2
+    vocab:
+      - "🗣 contestar a [контэста́р а] — отвечать (на вопрос) {forms: contesto contestas contesta contestamos contestan} :: Contesto a las preguntas del profesor. — Я отвечаю на вопросы преподавателя."
+      - "✍️ completar [комплэта́р] — заполнять, дополнять :: Tenemos que completar las frases. — Нам нужно дополнить фразы."
+      - "💡 explicar [эксплика́р] — объяснять :: El maestro va a explicar la gramática. — Учитель объяснит грамматику."
+      - "🧠 comprender [компрэндэ́р] — понимать :: Comprendo muy bien este texto. — Я очень хорошо понимаю этот текст."
+      - "💬 responder [рэспондэ́р] — отвечать, откликаться :: Voy a responder a tu correo mañana. — Я отвечу на твоё письмо завтра."
+      - "❓ significar [сигнифика́р] — означать, значить :: ¿Qué significa esta palabra? — Что означает это слово?"
+    blocks:
+      - learn: [contestar a, completar, explicar]
+      - tip:
+          id: contestar_a
+          text: "Глаголы **contestar** и **responder** («отвечать на что-то») часто идут с предлогом **a**: _Contesto a la pregunta._ А вопрос «Что значит...?» всегда строится с **significar**: _¿Qué significa «libreta»?_."
+      - learn: [comprender, responder, significar]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: tener_que
+          items:
+            - say: "Tenemos que completar las frases y contestar a las preguntas."
+              q: "Что нужно сделать?"
+              options: "дополнить фразы и ответить на вопросы | объяснить грамматику | купить словарь"
+              noaudio: {q: "Что нужно сделать: «Tenemos que completar las frases y contestar a las preguntas.»?", options: "дополнить фразы и ответить на вопросы | объяснить грамматику | купить словарь"}
+            - say: "¿Qué significa esta palabra? No comprendo."
+              q: "Что спрашивает ученик?"
+              options: "Что означает это слово? Он не понимает. | Кто это написал? | Где тетрадь?"
+              noaudio: {q: "Что спрашивает ученик: «¿Qué significa esta palabra? No comprendo.»?", options: "Что означает это слово? Он не понимает. | Кто это написал? | Где тетрадь?"}
+            - q: "Что значит «explicar»?"
+              options: "объяснять | дополнять | отвечать"
+      - match:
+          title: "Соедините пары"
+          pairs:
+            - "contestar a — отвечать на вопрос"
+            - "completar — дополнять, заполнять"
+            - "explicar — объяснять"
+            - "comprender — понимать"
+            - "responder — отвечать, откликаться"
+            - "significar — означать"
+      - write:
+          title: "Напишите по-испански"
+          format: слово или фраза
+          skill: ir_a_inf
+          items:
+            - "объяснять => explicar"
+            - "понимать => comprender"
+            - "Что значит это слово? => ¿Qué significa esta palabra? | ¿Qué significa la palabra?"
+    allow: [preguntas, texto, correo, palabra]
+
+  - id: drill_planes
+    kind: practice
+    title: "Тренажёр: планы (ir a), обязанности (tener que) и empezar a"
+    goal: безошибочно строить ir a + инфинитив, tener que + инфинитив и empezar a + инфинитив
+    version: 2
+    blocks:
+      - tip:
+          id: empezar_a_inf
+          text: "Как и **ir a**, глагол **empezar** («начинать») перед другим глаголом всегда требует предлога **a**: _Mañana empiezo a estudiar español._ _Vamos a empezar a leer._"
+      - choose:
+          title: "Выберите правильный вариант"
+          skill: ir_a_inf
+          items:
+            - q: "La semana que viene ___ a estudiar geografía. (мы)"
+              options: "vamos | van | vais"
+              explain: "Мы → vamos a + инфинитив."
+            - q: "Mañana empiezo ___ practicar español con un intercambio."
+              options: "a | de | en"
+              explain: "empezar a + инфинитив."
+            - q: "Para aprender bien, ___ que practicar cada día."
+              options: "hay | tengo | tiene"
+              explain: "Безличное «нужно / надо вообще» — hay que."
+              skill: tener_que
+      - write:
+          title: "Переведите на испанский"
+          format: фраза по-испански
+          skill: ir_a_inf
+          items:
+            - q: "Завтра я собираюсь объяснить эту часть."
+              a: "Mañana voy a explicar esta parte | Voy a explicar esta parte mañana"
+            - q: "Мне нужно ответить на письмо."
+              a: "Tengo que responder al correo | Tengo que contestar al correo | Yo tengo que responder al correo"
+              skill: tener_que
+      - build:
+          title: "Соберите фразы"
+          skill: tener_que
+          items:
+            - {es: "Esta noche tengo que completar las frases.", ru: "Сегодня вечером мне нужно дополнить фразы.", extra: [voy]}
+            - {es: "El lunes vamos a empezar a estudiar español.", ru: "В понедельник мы начнём учить испанский.", extra: [de]}
+    allow: [cada, día, correo]
+
+  - id: reading_planes
+    kind: practice
+    title: "Чтение и письмо: планы на новый учебный год"
+    goal: прочитать текст о планах на учёбу и поездки и написать 3–4 фразы о своих планах
+    version: 2
+    blocks:
+      - reading:
+          id: read_planes
+          title: "Планы на осень"
+          text: |
+            La semana que viene empiezo a estudiar en un curso nuevo de español. Voy a ir a clase los lunes y los miércoles por la tarde. Nuestra maestra va a explicar la gramática en la pizarra y los alumnos vamos a practicar mucho. Tengo que comprar una libreta y un diccionario bueno. Además, en octubre voy a viajar a Madrid con mis amigos. ¡Qué bien!
+          translation: |
+            На следующей неделе я начинаю учиться на новом курсе испанского. Я буду ходить на занятия по понедельникам и средам вечером. Наша учительница будет объяснять грамматику на доске, а мы, ученики, будем много практиковаться. Мне нужно купить тетрадь и хороший словарь. Кроме того, в октябре я поеду в Мадрид с друзьями. Как здорово!
+      - choose:
+          title: Поняли текст?
+          source: read_planes
+          skill: ir_a_inf
+          items:
+            - q: "В какие дни рассказчик будет ходить на занятия?"
+              options: "по понедельникам и средам | по вторникам и четвергам | по субботам"
+              explain: "Voy a ir a clase los lunes y los miércoles por la tarde."
+            - q: "Что ему нужно купить?"
+              options: "тетрадь и словарь | книгу по географии | компьютер"
+              explain: "Tengo que comprar una libreta y un diccionario bueno."
+              skill: tener_que
+      - compose:
+          title: "Напишите о своих планах"
+          free: true
+          skill: ir_a_inf
+          items:
+            - q: "Напишите 3 фразы о планах на эту неделю или выходные: что вы собираетесь делать (voy a...), что вам нужно сделать (tengo que...) и куда пойдёте."
+              format: "Mañana voy a ... El sábado tengo que ..."
+              words: [10, 34]
+              checks:
+                - label: "есть voy a / vamos a"
+                  any: [voy, vamos]
+                - label: "есть tengo que / hay que"
+                  any: [que]
+              sample: "Mañana voy a estudiar español y completar las frases. El sábado tengo que limpiar mi casa, pero por la tarde voy a ir al cine con amigos."
+              sample_ru: "Завтра я буду учить испанский и выполнять задания. В субботу мне нужно убрать дома, но вечером я пойду в кино с друзьями."
+    allow: [curso, además]
+
+  - id: chat_planes
+    kind: dialogue
+    title: "Разговор: планы на выходные"
+    goal: обсудить планы на субботу, пригласить друга и ответить на приглашение
+    version: 2
+    blocks:
+      - mission:
+          id: m_planes_chat
+          title: "Планы на субботу"
+          text: "Диего спрашивает о ваших планах на выходные и предлагает встретиться."
+      - chat:
+          id: diego_planes
+          title: "С Диего"
+          with: Diego
+          skill: ir_a_inf
+          turns:
+            - say: "¡Hola! ¿Qué vas a hacer este fin de semana? | Привет! Что ты будешь делать на этих выходных?"
+              task: "Расскажите о плане с voy a + инфинитив (отдыхать, учиться, идти в кино/парк)."
+              format: Voy a ...
+              write: "Voy a descansar | Voy a estudiar | Voy a estudiar español | Voy a ir al cine | Voy a ir al parque | Voy a visitar a mis amigos | Voy a viajar"
+              skill: ir_a_inf
+            - say: "¿Quieres ir al teatro el sábado por la tarde? | Хочешь пойти в театр в субботу вечером?"
+              task: "Скажите, что вам жаль, вы не можете: вам нужно работать (или учиться)."
+              build: "Lo siento, no puedo: tengo que trabajar."
+              ru: "Мне жаль, я не могу: мне нужно работать."
+              extra: [hay]
+              skill: tener_que
+            - say: "¡No pasa nada! ¿Y el domingo al mediodía? | Ничего страшного! А в воскресенье в полдень?"
+              task: "Согласитесь с энтузиазмом!"
+              choose: "¡Sí, genial! Vamos a comer juntos. | Lo siento, soy ocupado. | Tengo trabajar."
+              explain: "Согласие на приглашение: ¡Sí, genial! / ¡Perfecto!"
+              skill: invite
+            - say: "¡Estupendo! Hasta el domingo. | Замечательно! До воскресенья."
+    allow: [juntos]
+
   - id: quiz
     kind: quiz
     title: Планы
     goal: рассказать о планах, сказать, что нужно сделать, пригласить и ответить
-    version: 3
+    version: 4
     check: soft
     blocks:
       - "Это тест по теме «Планы»."
       - cando:
-          - "рассказать о планах: voy a + инфинитив"
+          - "рассказать о планах: voy a + инфинитив, empiezo a + инфинитив"
           - "сказать, что нужно сделать: tengo que, hay que"
+          - "назвать учебные слова и глаголы (aula, pizarra, diccionario, explicar, comprender, significar)"
           - "пригласить, согласиться и отказаться"
       - match:
           title: Соедините пары
           rule: none
           pairs:
             - "esta noche — сегодня вечером"
-            - "descansar — отдыхать"
-            - "comprar — покупать"
-            - "lo siento — мне жаль"
-            - "las vacaciones — отпуск"
+            - "la pizarra — доска"
+            - "el diccionario — словарь"
+            - "explicar — объяснять"
+            - "comprender — понимать"
+            - "por ejemplo — например"
+      - choose:
+          title: "Проверка на слух"
+          items:
+            - say: "Mañana la maestra va a explicar la segunda parte."
+              q: "Что завтра сделает учительница?"
+              options: "объяснит вторую часть | прочитает алфавит | купит тетрадь"
+              skill: ir_a_inf
+              noaudio: {q: "Что завтра сделает учительница: «Mañana la maestra va a explicar la segunda parte.»?", options: "объяснит вторую часть | прочитает алфавит | купит тетрадь"}
+            - say: "Tenemos que completar las frases y contestar a las preguntas."
+              q: "Что нужно сделать ученикам?"
+              options: "дополнить фразы и ответить на вопросы | пойти в музей | поехать в отпуск"
+              skill: tener_que
+              noaudio: {q: "Что нужно сделать: «Tenemos que completar las frases y contestar a las preguntas.»?", options: "дополнить фразы и ответить на вопросы | пойти в музей | поехать в отпуск"}
       - write:
           title: Скажите по-испански
           format: фраза по-испански
@@ -449,6 +743,13 @@ lessons:
               a: "Lo siento, no puedo: tengo que trabajar | Lo siento, no puedo. Tengo que trabajar | Lo siento, tengo que trabajar"
               skill: tener_que
               mistakes: {"lo siento no puedo tengo trabajar": "«Нужно» — **tengo que**: tengo que trabajar."}
+            - q: "Спросите: «Что значит эта фраза?»"
+              a: "¿Qué significa esta frase? | ¿Qué significa la frase?"
+              skill: ir_a_inf
+      - build:
+          title: "Соберите фразу"
+          items:
+            - {es: "El lunes empiezo a estudiar en un curso nuevo.", ru: "В понедельник я начинаю учиться на новом курсе.", extra: [de], skill: ir_a_inf}
     quiz:
       - q: "Mañana ___ visitar a mis abuelos."
         options: "voy a | voy | voy de"
@@ -468,3 +769,8 @@ lessons:
       - q: Что значит «la semana que viene»?
         options: "на следующей неделе | на этой неделе | на прошлой неделе"
         skill: future_time
+      - q: "Как сказать «начинать учиться»?"
+        options: "empezar a estudiar | empezar estudiar | empezar de estudiar"
+        explain: "После глагола empezar перед инфинитивом ставится предлог a: empezar a estudiar."
+        skill: ir_a_inf
+    allow: [preguntas, curso]

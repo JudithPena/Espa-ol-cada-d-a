@@ -408,17 +408,249 @@ lessons:
               noaudio: {q: "Что значит «En el sur hace sol casi todo el año.»?", options: "На юге солнечно почти весь год. | На севере солнечно почти весь год. | На юге жарко только летом."}
     forms: [oeste]
 
+  - id: vocab_paises_europa
+    kind: vocab
+    title: "Страны Европы, флаги и небо (nube, bandera, Noruega, Suiza...)"
+    goal: назвать облако, флаг и страны Европы (Dinamarca, Holanda, Noruega, Polonia, Rusia, Suiza) в контексте климата
+    version: 2
+    vocab:
+      - "☁️ la nube [ну́бэ] — облако, туча :: Hoy hay muchas nubes en el cielo. — Сегодня на небе много облаков."
+      - "🏳️ la bandera [бандэ́ра] — флаг :: La bandera de España es roja y amarilla. — Флаг Испании красный и жёлтый."
+      - "🇩🇰 Dinamarca [динама́рка] — Дания :: En Dinamarca hace viento en otoño. — В Дании осенью ветрено."
+      - "🇳🇱 Holanda [ола́нда] — Голландия :: En Holanda mucha gente va en bici. — В Голландии многие ездят на велосипеде."
+      - "🇳🇴 Noruega [норуэ́га] — Норвегия :: En Noruega nieva mucho en invierno. — В Норвегии зимой много снега."
+      - "🇵🇱 Polonia [поло́нья] — Польша :: Polonia está en el centro de Europa. — Польша находится в центре Европы."
+      - "🇷🇺 Rusia [ру́сья] — Россия :: En Rusia el invierno es muy frío. — В России зима очень холодная."
+      - "🇨🇭 Suiza [суи́θа] — Швейцария :: En Suiza hay muchas montañas. — В Швейцарии много гор."
+    blocks:
+      - learn: [la nube, la bandera, Dinamarca, Holanda]
+      - tip:
+          id: paises_clima
+          text: "Названия большинства стран употребляются без артикля: _en Noruega_, _en Polonia_, _en Suiza_. О погоде в стране говорим с **hace / llueve / nieva / hay nubes**."
+      - more:
+          title: "📖 Подробнее в разделе Грамматика"
+          text: "Разницу между **muy** и **mucho** (в том числе _hace mucho frío / es muy frío_) подробно смотрите в разделе **Грамматика → Юнит 14**."
+      - learn: [Noruega, Polonia, Rusia, Suiza]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: weather
+          items:
+            - say: "En Noruega nieva mucho y hoy hay muchas nubes."
+              q: "Какая погода в Норвегии?"
+              options: "идёт сильный снег и много облаков | жарко и солнечно | ветрено и тепло"
+              noaudio: {q: "Какая погода в Норвегии: «En Noruega nieva mucho y hoy hay muchas nubes.»?", options: "идёт сильный снег и много облаков | жарко и солнечно | ветрено и тепло"}
+            - say: "La bandera de Polonia es blanca y roja."
+              q: "О чём говорится во фразе?"
+              options: "о флаге Польши | о погоде в Дании | о горах Швейцарии"
+              noaudio: {q: "О чём говорится: «La bandera de Polonia es blanca y roja.»?", options: "о флаге Польши | о погоде в Дании | о горах Швейцарии"}
+            - q: "В какой стране много гор и удобно кататься на лыжах?"
+              options: "Suiza | Holanda | Dinamarca"
+      - match:
+          title: "Соедините пары"
+          pairs:
+            - "la nube — облако"
+            - "la bandera — флаг"
+            - "Dinamarca — Дания"
+            - "Holanda — Голландия"
+            - "Noruega — Норвегия"
+            - "Suiza — Швейцария"
+      - write:
+          title: "Напишите по-испански"
+          format: слово с артиклем или название страны
+          skill: weather
+          items:
+            - "облако => la nube"
+            - "флаг => la bandera"
+            - "Польша => Polonia"
+            - "Россия => Rusia"
+    allow: [cielo, Europa]
+
+  - id: vocab_mundo_nac
+    kind: vocab
+    title: "Мир и национальности (Japón, Venezuela, japonés, europeo...)"
+    goal: назвать Японию, Венесуэлу и национальности (ruso, polaco, cubano, portugués, japonés, europeo)
+    version: 2
+    vocab:
+      - "🇯🇵 Japón [хапо́н] — Япония :: Tokio está en Japón. — Токио находится в Японии."
+      - "🇻🇪 Venezuela [бэнэθуэ́ла] — Венесуэла :: En Venezuela hace calor todo el año. — В Венесуэле жарко круглый год."
+      - "🇷🇺 ruso/a [ру́со, ру́са] — русский / русская :: Mi amiga es rusa. — Моя подруга русская."
+      - "🇵🇱 polaco/a [пола́ко, пола́ка] — поляк / полька; польский :: Hablo un poco de polaco. — Я немного говорю по-польски."
+      - "🇨🇺 cubano/a [куба́но, куба́на] — кубинец / кубинка; кубинский :: Me encanta la música cubana. — Я обожаю кубинскую музыку."
+      - "🇵🇹 portugués / portuguesa [португэ́с, португэ́са] — португалец / португалка :: Mi vecino es portugués. — Мой сосед — португалец."
+      - "🇯🇵 japonés / japonesa [хапонэ́с, хапонэ́са] — японец / японка; японский :: Me gusta la comida japonesa. — Мне нравится японская еда."
+      - "🇪🇺 europeo/a [эуропэ́о, эуропэ́а] — европейский; европеец :: España es un país europeo. — Испания — европейская страна."
+    blocks:
+      - learn: [Japón, Venezuela, ruso/a, polaco/a]
+      - tip:
+          id: nac_es
+          text: "Национальности на **-és** (**portugués**, **japonés**) в женском роде теряют знак ударения и получают **-a**: _portuguesa_, _japonesa_."
+      - learn: [cubano/a, portugués / portuguesa, japonés / japonesa, europeo/a]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: dates
+          items:
+            - say: "Mi amigo es de Tokio, es japonés."
+              q: "Откуда друг?"
+              options: "из Токио, японец | из Венесуэлы | из Польши, поляк"
+              noaudio: {q: "Откуда друг: «Mi amigo es de Tokio, es japonés.»?", options: "из Токио, японец | из Венесуэлы | из Польши, поляк"}
+            - say: "En Venezuela siempre hace buen tiempo."
+              q: "Какая погода в Венесуэле?"
+              options: "всегда хорошая погода | всегда идёт снег | очень холодно"
+              skill: weather
+              noaudio: {q: "Какая погода в Венесуэле: «En Venezuela siempre hace buen tiempo.»?", options: "всегда хорошая погода | всегда идёт снег | очень холодно"}
+            - q: "Женский род от «portugués»:"
+              options: "portuguesa | portuguésa | portugueso"
+      - match:
+          title: "Соедините пары"
+          pairs:
+            - "Japón — Япония"
+            - "Venezuela — Венесуэла"
+            - "polaco — польский, поляк"
+            - "cubano — кубинский, кубинец"
+            - "japonés — японский, японец"
+            - "europeo — европейский"
+      - write:
+          title: "Напишите по-испански"
+          format: одно слово
+          skill: weather
+          items:
+            - "Япония => Japón"
+            - "японка => japonesa"
+            - "русская => rusa"
+            - "европейский => europeo"
+    allow: [Tokio, vecino, país]
+
+  - id: drill_tiempo
+    kind: practice
+    title: "Тренажёр: погода, даты и muy / mucho"
+    goal: безошибочно сочетать hace/llueve/nieva, muy/mucho и даты
+    version: 2
+    blocks:
+      - sort:
+          title: "muy или mucho?"
+          skill: muy_mucho
+          groups:
+            "muy (+ прилагательное/наречие)": ["frío (es)", "nublado", "tranquilo", "caliente"]
+            "mucho (+ существительное/глагол)": ["frío (hace)", "calor (hace)", "viento (hace)", "llueve"]
+      - choose:
+          title: "Выберите правильный вариант"
+          skill: weather
+          items:
+            - q: "En enero en Noruega ___ mucho frío y ___."
+              options: "hace / nieva | es / llueve | está / nieva"
+              explain: "О погоде: hace frío, nieva."
+            - q: "Hoy hay ___ nubes en el cielo."
+              options: "muchas | muy | mucho"
+              explain: "nubes — существительное ж. р. мн. ч. → muchas."
+              skill: muy_mucho
+            - q: "Mi cumpleaños es ___ catorce de octubre."
+              options: "el | en | a"
+              explain: "Перед конкретной датой — артикль el: el catorce de octubre."
+              skill: dates
+      - write:
+          title: "Переведите на испанский"
+          format: фраза по-испански
+          skill: weather
+          items:
+            - q: "Летом в Испании очень жарко."
+              a: "En verano hace mucho calor en España | En verano en España hace mucho calor"
+            - q: "Сегодня третье марта."
+              a: "Hoy es el tres de marzo | Hoy es tres de marzo"
+              skill: dates
+      - build:
+          title: "Соберите фразы"
+          skill: weather
+          items:
+            - {es: "En otoño llueve mucho y hace viento.", ru: "Осенью часто идёт дождь и ветрено.", extra: [muy]}
+            - {es: "En primavera hace buen tiempo en Japón.", ru: "Весной в Японии хорошая погода.", extra: [está]}
+    allow: [caliente, cielo]
+
+  - id: reading_tiempo
+    kind: practice
+    title: "Чтение и письмо: климат и любимое время года"
+    goal: прочитать текст о погоде в разных странах и написать о своём любимом времени года
+    version: 2
+    blocks:
+      - reading:
+          id: read_tiempo
+          title: "Четыре сезона в мире"
+          text: |
+            En los países europeos el clima cambia mucho. En Noruega y en Rusia nieva mucho en invierno y hace mucho frío. En Holanda y en Dinamarca llueve bastante y hay muchas nubes en otoño. En cambio, en Venezuela hace calor casi todo el año, y en Japón la primavera es famosa y muy bonita. Mi estación favorita es la primavera porque hace sol y no hace mucho calor.
+          translation: |
+            В европейских странах климат сильно меняется. В Норвегии и России зимой много снега и очень холодно. В Голландии и Дании часто идут дожди, а осенью много облаков. Зато в Венесуэле жарко почти круглый год, а в Японии весна знаменита и очень красива. Моё любимое время года — весна, потому что солнечно и не слишком жарко.
+      - choose:
+          title: Поняли текст?
+          source: read_tiempo
+          skill: weather
+          items:
+            - q: "Где жарко почти круглый год?"
+              options: "в Венесуэле | в Норвегии | в Дании"
+              explain: "En Venezuela hace calor casi todo el año."
+            - q: "Почему рассказчику нравится весна?"
+              options: "солнечно и не очень жарко | идёт снег | много облаков"
+              explain: "Porque hace sol y no hace mucho calor."
+      - compose:
+          title: "Напишите о погоде и любимом времени года"
+          free: true
+          skill: weather
+          items:
+            - q: "Напишите 3 фразы: какая погода сегодня (hace... / llueve / hay nubes), какое ваше любимое время года и когда ваш день рождения."
+              format: "Hoy hace ... Me gusta el/la ... Mi cumpleaños es el ..."
+              words: [10, 34]
+              checks:
+                - label: "есть погода (hace / llueve / nieva / nubes)"
+                  any: [hace, llueve, nieva, nublado, nubes, sol, frío, calor]
+                - label: "есть время года или месяц"
+                  any: [primavera, verano, otoño, invierno, enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre]
+              sample: "Hoy hace sol y buen tiempo. Mi estación favorita es el verano porque me encanta la playa. Mi cumpleaños es el diez de julio."
+              sample_ru: "Сегодня солнечно и хорошая погода. Моё любимое время года — лето, потому что я обожаю пляж. Мой день рождения — десятого июля."
+    allow: [cambia, bastante, cambio, famosa, favorita, países]
+
+  - id: chat_tiempo
+    kind: dialogue
+    title: "Разговор: какая погода у тебя?"
+    goal: обсудить погоду, любимое время года и дату дня рождения в диалоге
+    version: 2
+    blocks:
+      - mission:
+          id: m_tiempo_chat
+          title: "Погода и сезоны"
+          text: "Ана спрашивает вас о погоде и вашем любимом времени года."
+      - chat:
+          id: ana_tiempo
+          title: "С Аной"
+          with: Ana
+          skill: weather
+          turns:
+            - say: "¡Hola! ¿Qué tiempo hace hoy en tu ciudad? | Привет! Какая сегодня погода в твоём городе?"
+              task: "Опишите погоду (Hace sol / Hace frío / Hace calor / Llueve / Está nublado)."
+              format: Hoy hace ... / Llueve / Está ...
+              write: "Hoy hace sol | Hace sol | Hoy hace frío | Hace frío | Hoy hace calor | Hace calor | Llueve | Hoy llueve | Está nublado | Hace buen tiempo"
+              skill: weather
+            - say: "¿Qué estación te gusta más: el verano o el invierno? | Какое время года тебе нравится больше: лето или зима?"
+              task: "Скажите: «Мне нравится лето, потому что светит солнце»."
+              build: "Me gusta el verano porque hace sol."
+              ru: "Мне нравится лето, потому что светит солнце."
+              extra: [está]
+              skill: seasons
+            - say: "¿Y cuándo es tu cumpleaños? | А когда твой день рождения?"
+              task: "Выберите правильную конструкцию даты."
+              choose: "Es el quince de mayo. | Es en quince de mayo. | Es a quince de mayo."
+              explain: "Конкретная дата всегда с артиклем el: el quince de mayo."
+              skill: dates
+            - say: "¡Qué buena fecha! Hasta luego. | Какая хорошая дата! До встречи."
+
   - id: quiz
     kind: quiz
     title: Погода и даты
     goal: рассказать о погоде, назвать времена года, месяцы и дату, выбрать muy или mucho
-    version: 3
+    version: 4
     check: soft
     blocks:
       - "Это тест по теме «Погода и даты»."
       - cando:
-          - "рассказать о погоде: hace calor, llueve, está nublado"
-          - "назвать времена года и месяцы"
+          - "рассказать о погоде: hace calor, llueve, nieva, hay nubes, está nublado"
+          - "назвать времена года, месяцы, страны и национальности (Noruega, Japón, europeo)"
           - "сказать дату: el cinco de mayo"
           - "выбрать muy или mucho"
       - match:
@@ -426,10 +658,24 @@ lessons:
           rule: none
           pairs:
             - "el verano — лето"
-            - "hace viento — ветрено"
+            - "la nube — облако"
+            - "la bandera — флаг"
             - "la fecha — дата"
             - "el grado — градус"
-            - "el norte — север"
+            - "japonés — японский"
+      - choose:
+          title: "Проверка на слух"
+          items:
+            - say: "En Noruega nieva mucho en invierno y hace frío."
+              q: "Какая зима в Норвегии?"
+              options: "снежная и холодная | тёплая и солнечная | дождливая и жаркая"
+              skill: weather
+              noaudio: {q: "Какая зима в Норвегии: «En Noruega nieva mucho en invierno y hace frío.»?", options: "снежная и холодная | тёплая и солнечная | дождливая и жаркая"}
+            - say: "Mi amiga es portuguesa y vive en Suiza."
+              q: "Кто подруга по национальности и где живёт?"
+              options: "португалка, живёт в Швейцарии | японка, живёт в Польше | кубинка, живёт в Дании"
+              skill: dates
+              noaudio: {q: "Что значит «Mi amiga es portuguesa y vive en Suiza.»?", options: "португалка, живёт в Швейцарии | японка, живёт в Польше | кубинка, живёт в Дании"}
       - write:
           title: Скажите по-испански
           format: фраза по-испански
@@ -442,6 +688,13 @@ lessons:
               a: "¿Cuándo es tu cumpleaños? | ¿Tu cumpleaños cuándo es?"
               skill: dates
               mistakes: {"cuando es tu cumpleano": "Пишется с `s`: **cumpleaños**."}
+            - q: "Скажите: «Сегодня много облаков»."
+              a: "Hoy hay muchas nubes | Hay muchas nubes hoy"
+              skill: muy_mucho
+      - build:
+          title: "Соберите фразу"
+          items:
+            - {es: "En Venezuela hace mucho calor todo el año.", ru: "В Венесуэле очень жарко круглый год.", extra: [muy], skill: muy_mucho}
     quiz:
       - q: Как сказать «Холодно»?
         options: "Hace frío. | Es frío. | Está frío."
@@ -461,3 +714,7 @@ lessons:
       - q: Что значит «Llueve»?
         options: "Идёт дождь. | Идёт снег. | Ветрено."
         skill: weather
+      - q: "Женский род от «japonés»:"
+        options: "japonesa | japonésa | japoneso"
+        explain: "У национальностей на -és в женском роде ударение убирается и добавляется -a: japonesa."
+        skill: dates
