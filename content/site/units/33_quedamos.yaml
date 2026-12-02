@@ -668,19 +668,195 @@ lessons:
               sample: "¡Hola, Ana! Lo siento, el viernes no puedo: es que tengo que trabajar hasta las nueve. ¿Qué tal si vamos al cine el sábado? ¿Quedamos a las seis en la puerta del cine?"
               sample_ru: "Привет, Ана! Извини, в пятницу не могу: мне нужно работать до девяти. Может, сходим в кино в субботу? Встретимся в шесть у входа в кинотеатр?"
 
+  - id: vocab_reunion_llamada
+    kind: vocab
+    title: "Встречи, приглашения и общение"
+    goal: выучить 8 слов про собрания, приглашения и живое общение с друзьями
+    version: 1
+    vocab:
+      - "🗓 la reunión [рэуньо́н] — собрание, встреча :: Hoy tengo una reunión a las cinco. — Сегодня у меня встреча в пять."
+      - "🤝 reunirse [рэуни́рсэ] — собираться, встречаться :: Los sábados nos reunimos en casa de Ana. — По субботам мы собираемся дома у Аны."
+      - "💌 la invitación [инбитаθьо́н] — приглашение :: Gracias por la invitación a la fiesta. — Спасибо за приглашение на праздник."
+      - "✅ aceptar [аθэпта́р] — принимать (приглашение, предложение) :: Acepté su invitación con mucho gusto. — Я с удовольствием принял его приглашение."
+      - "🎁 ofrecer [офрэθэ́р] — предлагать {forms: ofrezco} :: Siempre nos ofrecen café cuando llegamos. — Нам всегда предлагают кофе, когда мы приходим."
+      - "💬 charlar [чарла́р] — болтать, непринуждённо беседовать :: Quedamos para tomar un café y charlar un rato. — Мы договорились выпить кофе и немного поболтать."
+      - "👋 despedirse [дэспэди́рсэ] — прощаться {forms: despido despides despide despedimos despedís despiden despidió despidieron} :: Antes de salir, nos despedimos de todos. — Перед уходом мы попрощались со всеми."
+      - "🍕 compartir [компарти́р] — делиться, разделять :: Vamos a compartir una pizza y unas tapas. — Давай разделим пиццу и тапас на двоих."
+    blocks:
+      - "Договариваемся о встречах и проводим время с друзьями: собрание, приглашение, поболтать, поделиться и попрощаться."
+      - learn: [la reunión, reunirse, la invitación, aceptar, ofrecer, charlar, despedirse, compartir]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "la reunión — собрание, встреча"
+            - "reunirse — собираться, встречаться"
+            - "la invitación — приглашение"
+            - "aceptar — принимать"
+            - "ofrecer — предлагать"
+            - "charlar — болтать"
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - say: "Ayer nos reunimos para cenar y compartir las noticias."
+              options: "Вчера мы собрались поужинать и поделиться новостями. | Вчера мы отменили встречу. | Вчера мы не смогли встретиться."
+              explain: "Reunirse — собираться; compartir — делиться."
+              noaudio: {q: "Что значит «Ayer nos reunimos para cenar y compartir las noticias»?", options: "Вчера мы собрались поужинать и поделиться новостями. | Вчера мы отменили встречу. | Вчера мы не смогли встретиться."}
+            - say: "Se hizo tarde y tuvimos que despedirnos de los amigos."
+              options: "Стало поздно, и нам пришлось попрощаться с друзьями. | Мы решили остаться до утра. | Друзья не пришли на встречу."
+              explain: "Despedirse — прощаться."
+              noaudio: {q: "Что значит «Se hizo tarde y tuvimos que despedirnos de los amigos»?", options: "Стало поздно, и нам пришлось попрощаться с друзьями. | Мы решили остаться до утра. | Друзья не пришли на встречу."}
+            - q: "Me gustó mucho tu ___ y claro que la acepto."
+              options: "invitación | reunión | despedida"
+              explain: "La invitación — приглашение; aceptar una invitación — принять приглашение."
+      - write:
+          title: Напишите по-испански
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "делиться (инфинитив)"
+              a: "compartir"
+              explain: "Compartir — делиться."
+            - q: "прощаться (инфинитив)"
+              a: "despedirse"
+              explain: "Despedirse — прощаться."
+            - q: "Спасибо за приглашение."
+              a: "Gracias por la invitación | Muchas gracias por la invitación"
+              explain: "La invitación — приглашение."
+
+  - id: vocab_telefono_red
+    kind: vocab
+    title: "Телефон, интернет и прощание"
+    goal: выучить 8 слов и фраз для звонков, работы за компьютером и договорённостей
+    version: 1
+    vocab:
+      - "📞 marcar [марка́р] — набирать номер :: Voy a marcar un número nuevo en el móvil. — Я сейчас наберу новый номер на телефоне."
+      - "📖 el libro telefónico [ли́бро тэлефо́нико] — телефонная книга :: Antes buscábamos el número en el libro telefónico. — Раньше мы искали номер в телефонной книге."
+      - "🌐 la red [рэд] — сеть (в т. ч. интернет) :: Hoy la red de la oficina va muy lenta. — Сегодня сеть в офисе работает очень медленно."
+      - "🔐 la contraseña [контрасэ́нья] — пароль :: Olvidé la contraseña de mi correo electrónico. — Я забыл пароль от своей электронной почты."
+      - "⌨️ el teclado [тэкла́до] — клавиатура :: Estoy escribiendo un mensaje en el teclado nuevo. — Я пишу сообщение на новой клавиатуре."
+      - "🖨 imprimir [имприми́р] — печатать (на принтере) :: Necesito imprimir los billetes del tren antes de salir. — Мне нужно распечатать билеты на поезд перед выходом."
+      - "🚗 venir a buscarme [бэни́р а буска́рмэ] — заходить / заезжать за мной :: ¿Puedes venir a buscarme a la estación a las ocho? — Можешь заехать за мной на вокзал в восемь?"
+      - "👋 ya nos veremos [йа нос бэрэ́мос] — ещё увидимся :: ¡Hasta pronto, amigo, ya nos veremos! — До скорого, друг, ещё увидимся!"
+    blocks:
+      - "Звонки, пароли, принтер и две суперполезные фразы для друзей: **venir a buscarme** и **ya nos veremos**."
+      - learn: [marcar, el libro telefónico, la red, la contraseña, el teclado, imprimir, venir a buscarme, ya nos veremos]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "marcar — набирать номер"
+            - "el libro telefónico — телефонная книга"
+            - "la red — сеть, интернет"
+            - "la contraseña — пароль"
+            - "el teclado — клавиатура"
+            - "imprimir — печатать"
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - say: "Mi hermano va a venir a buscarme al aeropuerto."
+              options: "Мой брат заедет за мной в аэропорт. | Мой брат улетел вчера вечером. | Я сам еду в аэропорт на метро."
+              explain: "Venir a buscarme — заехать/зайти за мной."
+              noaudio: {q: "Что значит «Mi hermano va a venir a buscarme al aeropuerto»?", options: "Мой брат заедет за мной в аэропорт. | Мой брат улетел вчера вечером. | Я сам еду в аэропорт на метро."}
+            - say: "Ahora tengo prisa, pero ya nos veremos la semana que viene."
+              options: "Сейчас я спешу, но мы ещё увидимся на следующей неделе. | У меня нет времени на этой неделе. | Я больше не хочу встречаться."
+              explain: "Ya nos veremos — ещё увидимся."
+              noaudio: {q: "Что значит «Ahora tengo prisa, pero ya nos veremos la semana que viene»?", options: "Сейчас я спешу, но мы ещё увидимся на следующей неделе. | У меня нет времени на этой неделе. | Я больше не хочу встречаться."}
+            - q: "Para entrar en la ___ necesitas escribir tu ___."
+              options: "red … contraseña | invitación … reunión | mesa … teclado"
+              explain: "La red — сеть; la contraseña — пароль."
+      - write:
+          title: Напишите по-испански
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "ещё увидимся"
+              a: "ya nos veremos | Ya nos veremos"
+              explain: "Ya nos veremos — ещё увидимся."
+            - q: "заехать за мной (инфинитив)"
+              a: "venir a buscarme | venir a buscarme hoy"
+              explain: "Venir a buscarme — зайти/заехать за мной."
+            - q: "Я забыл пароль."
+              a: "Olvidé la contraseña | He olvidado la contraseña"
+              explain: "La contraseña — пароль."
+
+  - id: drill_quedamos
+    kind: practice
+    title: "Практика: встречи, звонки и сейчас"
+    goal: закрепить предложения, отказы, quedar, estoy + герундий и новую лексику общения
+    version: 1
+    blocks:
+      - "Отрабатываем живые диалоги о встречах: предложить, принять, вежливо отказать и объяснить, чем заняты прямо сейчас."
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - q: "Lo siento, ahora mismo ___ imprimiendo los documentos para la reunión."
+              options: "estoy | soy | tengo"
+              explain: "Действие прямо сейчас: estoy + герундий (estoy imprimiendo)."
+              skill: estar_ahora
+            - q: "¿Te ___ quedar esta tarde para charlar un rato?"
+              options: "apetece | vienes | quedas"
+              explain: "«Тебе хочется…?» — ¿Te apetece + инфинитив?"
+              skill: proponer
+            - q: "Lo siento, no puedo aceptar la invitación: ___ tengo una reunión."
+              options: "es que | porque que | a lo mejor"
+              explain: "Вежливое объяснение отказа: es que..."
+              skill: rechazar
+            - say: "Estaba marcando tu número cuando recibí tu mensaje."
+              options: "Я набирал твой номер, когда получил твоё сообщение. | Я забыл твой номер телефона. | Я написал тебе письмо."
+              explain: "Marcar un número — набирать номер."
+              noaudio: {q: "Что значит «Estaba marcando tu número cuando recibí tu mensaje»?", options: "Я набирал твой номер, когда получил твоё сообщение. | Я забыл твой номер телефона. | Я написал тебе письмо."}
+              skill: estar_ahora
+            - say: "Nos reunimos a las siete en el café para compartir unas tapas."
+              options: "Мы собираемся в семь в кафе, чтобы разделить тапас. | Мы встречаемся в девять на вокзале. | Мы уже попрощались в кафе."
+              explain: "Reunirse — собираться; compartir — делиться."
+              noaudio: {q: "Что значит «Nos reunimos a las siete en el café para compartir unas tapas»?", options: "Мы собираемся в семь в кафе, чтобы разделить тапас. | Мы встречаемся в девять на вокзале. | Мы уже попрощались в кафе."}
+              skill: quedar_cita
+      - write:
+          title: Дополните и переведите
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "¿Quedamos ___ las seis en la plaza para charlar?"
+              a: "a"
+              explain: "Время встречи всегда с предлогом a: quedar a las seis."
+              skill: quedar_cita
+            - q: "Сейчас я печатаю билеты."
+              a: "Ahora estoy imprimiendo los billetes | Estoy imprimiendo los billetes | Ahora mismo estoy imprimiendo los billetes"
+              explain: "Estar + gerundio: estoy imprimiendo."
+              skill: estar_ahora
+            - q: "Можешь заехать за мной в восемь?"
+              a: "¿Puedes venir a buscarme a las ocho? | ¿Puedes venir a buscarme a las 8?"
+              explain: "Venir a buscarme — заехать/зайти за мной."
+              skill: proponer
+      - build:
+          title: Соберите фразы
+          rule: none
+          skill: quedar_cita
+          items:
+            - "Nos reunimos el sábado para charlar y cenar. — Мы собираемся в субботу, чтобы поболтать и поужинать."
+            - "Gracias por la invitación, ya nos veremos pronto. — Спасибо за приглашение, ещё скоро увидимся."
+
   - id: quiz
     kind: quiz
     title: "Тест: ¿Quedamos?"
-    goal: проверить цели темы — предложить, отказаться, договориться, рассказать, что делаете сейчас
-    version: 2
+    goal: проверить цели темы — предложить, отказаться, договориться, рассказать, что делаете сейчас, и новую лексику
+    version: 3
     check: soft
     blocks:
-      - "Это тест по теме «¿Quedamos?»: двенадцать заданий."
+      - "Это тест по теме «¿Quedamos?»: пятнадцать заданий."
       - cando:
-          - "предложить встречу: ¿Te apetece…?, ¿Por qué no…?, ¿Qué tal si…?"
+          - "предложить встречу и принять приглашение: ¿Te apetece…?, aceptar, compartir"
           - "вежливо отказаться: lo siento, es que…"
-          - "договориться: quedar a / en / con, ¿te viene bien…?"
-          - "сказать по телефону, что вы делаете: estoy + герундий"
+          - "договориться: quedar a / en / con, reunirse, venir a buscarme"
+          - "сказать по телефону, что вы делаете: estoy + герундий; la red, la contraseña"
       - write:
           title: Диктант
           format: фраза по-испански
@@ -701,7 +877,11 @@ lessons:
             - say: "¿Por qué no quedamos el domingo por la tarde?"
               options: "Может, встретимся в воскресенье после обеда? | Почему ты не пришёл в воскресенье? | Почему мы не встретились в воскресенье?"
               skill: proponer
-              noaudio: {q: "Что значит «¿Por qué no quedamos el domingo por la tarde?»", options: "Может, встретимся в воскресенье после обеда? | Почему ты не пришёл в воскресенье? | Почему мы не встретились в воскресенье?"}
+              noaudio: {q: "Что значит «¿Por qué no quedamos el domingo por la tarde?»?", options: "Может, встретимся в воскресенье после обеда? | Почему ты не пришёл в воскресенье? | Почему мы не встретились в воскресенье?"}
+            - say: "Gracias por la invitación, pero ahora estoy en una reunión."
+              options: "Спасибо за приглашение, но сейчас я на собрании. | Я принимаю приглашение и иду к вам. | У меня сегодня нет собраний."
+              skill: rechazar
+              noaudio: {q: "Что значит «Gracias por la invitación, pero ahora estoy en una reunión»?", options: "Спасибо за приглашение, но сейчас я на собрании. | Я принимаю приглашение и иду к вам. | У меня сегодня нет собраний."}
       - write:
           title: Вставьте слово
           format: одно слово
@@ -732,6 +912,9 @@ lessons:
             - q: "Может, сходим в кино? (с ¿Por qué no…?)"
               a: "¿Por qué no vamos al cine?"
               skill: proponer
+            - q: "Ещё увидимся!"
+              a: "¡Ya nos veremos! | Ya nos veremos"
+              skill: quedar_cita
       - build:
           title: Соберите фразу
           rule: none
@@ -749,3 +932,7 @@ lessons:
         options: "pena | susto | suerte"
         explain: "Жаль — ¡Qué pena!"
         skill: rechazar
+      - q: "Что значит «la contraseña»?"
+        options: "пароль | клавиатура | приглашение"
+        explain: "La contraseña — пароль; клавиатура — el teclado."
+        skill: estar_ahora

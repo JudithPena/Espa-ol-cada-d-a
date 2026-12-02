@@ -701,20 +701,196 @@ lessons:
               sample: "Hola, Pablo: compra pan y leche, por favor. Haz arroz para la cena y apaga la luz del salón por la noche. Y llama a Lucía: es su cumpleaños."
               sample_ru: "Привет, Пабло! Купи, пожалуйста, хлеба и молока. Свари рис на ужин и вечером выключай свет в гостиной. И позвони Лусии: у неё день рождения."
 
+  - id: vocab_consejos_normas
+    kind: vocab
+    title: "Правила, советы и память"
+    goal: выучить 8 слов про правила, запреты, советы и память
+    version: 1
+    vocab:
+      - "🚫 prohibir [проиби́р] — запрещать {forms: prohíbo prohíbes prohíbe prohíben} :: En el museo prohíben sacar fotografías. — В музее запрещают фотографировать."
+      - "🛡 evitar [эбита́р] — избегать :: Evita el café por la noche si quieres dormir bien. — Избегай кофе вечером, если хочешь хорошо спать."
+      - "🤍 perdonar [пэрдона́р] — прощать :: Perdona, llegué cinco minutos tarde. — Прости, я опоздал на пять минут."
+      - "✅ necesario/a [нэθэса́рьо, нэθэса́рья] — необходимый, обязательный :: Es necesario llevar pasaporte en el aeropuerto. — В аэропорт необходимо взять паспорт."
+      - "👍 posible [поси́бле] — возможный :: Llama lo antes posible, por favor. — Позвони как можно скорее, пожалуйста."
+      - "⛔ imposible [импоси́бле] — невозможный, невозможно :: Es imposible terminar todo hoy. — Невозможно закончить всё сегодня."
+      - "🧠 acordarse de [акорда́рсэ дэ] — помнить, вспоминать (о) {forms: acuerdo acuerdas acuerda acordamos acordáis acuerdan} :: ¿Te acuerdas de la dirección del hotel? — Ты помнишь адрес отеля?"
+      - "💭 olvidarse de [ольбида́рсэ дэ] — забывать (о) :: Me olvidé de comprar pan en el súper. — Я забыл купить хлеба в супермаркете."
+    blocks:
+      - "Для советов и правил нам нужны слова «необходимо», «возможно», «избегать», «запрещать», а также пара глаголов памяти: **acordarse de** и **olvidarse de**."
+      - learn: [prohibir, evitar, perdonar, necesario/a, posible, imposible, acordarse de, olvidarse de]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "prohibir — запрещать"
+            - "evitar — избегать"
+            - "perdonar — прощать"
+            - "necesario/a — необходимый"
+            - "posible — возможный"
+            - "imposible — невозможный"
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - say: "¿Te acuerdas de aquel restaurante cerca de la plaza?"
+              options: "Ты помнишь тот ресторан рядом с площадью? | Ты забыл адрес ресторана? | Ты был в том ресторане вчера?"
+              explain: "Acordarse de — помнить о чём-либо."
+              noaudio: {q: "Что значит «¿Te acuerdas de aquel restaurante cerca de la plaza?»?", options: "Ты помнишь тот ресторан рядом с площадью? | Ты забыл адрес ресторана? | Ты был в том ресторане вчера?"}
+            - say: "Me olvidé de imprimir los billetes del avión."
+              options: "Я забыл распечатать билеты на самолёт. | Я уже распечатал билеты на самолёт. | Мне не нужны билеты на самолёт."
+              explain: "Olvidarse de — забыть о чём-либо."
+              noaudio: {q: "Что значит «Me olvidé de imprimir los billetes del avión»?", options: "Я забыл распечатать билеты на самолёт. | Я уже распечатал билеты на самолёт. | Мне не нужны билеты на самолёт."}
+            - q: "Para viajar a ese país es ___ tener visado."
+              options: "necesario | imposible | salado"
+              explain: "Necesario — необходимый, обязательный."
+      - write:
+          title: Напишите по-испански
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "помнить о (инфинитив)"
+              a: "acordarse de | acordarse"
+              explain: "Acordarse de — помнить, вспоминать (о)."
+            - q: "забывать о (инфинитив)"
+              a: "olvidarse de | olvidarse"
+              explain: "Olvidarse de — забывать (о)."
+            - q: "Это невозможно."
+              a: "Es imposible | Esto es imposible"
+              explain: "Es imposible — это невозможно."
+
+  - id: vocab_ordenes_movimiento
+    kind: vocab
+    title: "Команды, движение и вежливые просьбы"
+    goal: выучить 8 глаголов и готовых фраз в повелительном наклонении
+    version: 1
+    vocab:
+      - "📦 mover [мобэ́р] — двигать, шевелить {forms: muevo mueves mueve movemos movéis mueven} :: Vamos a mover esta mesa cerca de la ventana. — Давай подвинем этот стол ближе к окну."
+      - "🏃 moverse [мобэ́рсэ] — двигаться, шевелиться :: El niño no podía quedarse quieto, siempre se movía. — Ребёнок не мог усидеть на месте, всё время двигался."
+      - "⚡ ¡Muévete! [муэ́бэтэ] — Двигайся! Пошевеливайся! :: ¡Muévete, que llegamos tarde al tren! — Пошевеливайся, а то мы опоздаем на поезд!"
+      - "🤫 callarse [кайа́рсэ] — замолчать {forms: cállate} :: ¡Cállate un momento, por favor, que estoy hablando por teléfono! — Помолчи минутку, пожалуйста, я говорю по телефону!"
+      - "🗣 pregúntale [прэгу́нтале] — спроси его / её :: Si no sabes la hora, pregúntale al camarero. — Если не знаешь время, спроси официанта."
+      - "🙋 pregúntame [прэгу́нтамэ] — спроси меня :: Si tienes preguntas, pregúntame sin problema. — Если у тебя есть вопросы, спроси меня без проблем."
+      - "🍽 tráigame [тра́йгамэ] — принесите мне (на «вы») :: Por favor, tráigame un vaso de agua y la cuenta. — Пожалуйста, принесите мне стакан воды и счёт."
+      - "😌 no te preocupes [но тэ прэоку́пэс] — не беспокойся :: — Perdí tu boli. — No te preocupes, tengo otro. — Я потерял твою ручку. — Не беспокойся, у меня есть другая."
+    blocks:
+      - "Готовые команды и вежливые просьбы с местоимениями, которые звучат в Испании каждый день: **¡Muévete!**, **pregúntale**, **pregúntame**, **tráigame**, **no te preocupes**."
+      - learn: [mover, moverse, "¡Muévete!", callarse, pregúntale, pregúntame, tráigame, no te preocupes]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "mover — двигать"
+            - "moverse — двигаться"
+            - "¡Muévete! — Двигайся!"
+            - "callarse — замолчать"
+            - "pregúntale — спроси его / её"
+            - "pregúntame — спроси меня"
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - say: "Camarero, tráigame la carta, por favor."
+              options: "Официант, принесите мне меню, пожалуйста. | Официант, сколько с нас? | Официант, у вас есть свободный стол?"
+              explain: "Tráigame — вежливый императив от traer (usted) + me."
+              noaudio: {q: "Что значит «Camarero, tráigame la carta, por favor»?", options: "Официант, принесите мне меню, пожалуйста. | Официант, сколько с нас? | Официант, у вас есть свободный стол?"}
+            - say: "No te preocupes, mañana te lo devuelvo."
+              options: "Не беспокойся, завтра я тебе это верну. | Поторопись, мы опаздываем. | Спроси его завтра утром."
+              explain: "No te preocupes — не беспокойся."
+              noaudio: {q: "Что значит «No te preocupes, mañana te lo devuelvo»?", options: "Не беспокойся, завтра я тебе это верну. | Поторопись, мы опаздываем. | Спроси его завтра утром."}
+            - q: "Si no entiendes esta pregunta, ___ a mí."
+              options: "pregúntame | pregúntale | tráigame"
+              explain: "«Спроси меня» — pregúntame."
+      - write:
+          title: Напишите по-испански
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "принесите мне (на «вы», одно слово)"
+              a: "tráigame"
+              explain: "Tráigame — принесите мне (usted)."
+            - q: "Не беспокойся."
+              a: "No te preocupes | No te preocupes, por favor"
+              explain: "No te preocupes — не беспокойся."
+            - q: "спроси его / её (одно слово)"
+              a: "pregúntale"
+              explain: "Pregúntale — спроси его / её."
+
+  - id: drill_recomiendo
+    kind: practice
+    title: "Практика: советы, просьбы и se lo"
+    goal: закрепить повелительное наклонение на «ты» и «вы», двойные местоимения и новую лексику
+    version: 1
+    blocks:
+      - "Отрабатываем команды на «ты» и «вы», местоимения le / les / se lo и новые выражения для советов и просьб."
+      - choose:
+          title: Выберите правильную форму
+          free: true
+          rule: none
+          items:
+            - q: "Señor, ___ un café con leche, por favor."
+              options: "tráigame | tráeme | traes"
+              explain: "К официанту или на «вы» (usted): tráigame."
+              skill: imperativo_usted
+            - q: "— ¿Le diste la invitación a Marta? — Sí, ya ___ di."
+              options: "se la | le la | la le"
+              explain: "Перед lo/la/los/las местоимение le превращается в se: se la di."
+              skill: le_les
+            - q: "___ la sal si quieres una dieta saludable."
+              options: "Evita | Evitas | Evitaste"
+              explain: "Совет на «ты» (imperativo tú): evita."
+              skill: imperativo_tu
+            - say: "Pregúntale a Pablo si se acuerda de la contraseña."
+              options: "Спроси Пабло, помнит ли он пароль. | Скажи Пабло новый пароль. | Я забыл пароль Пабло."
+              explain: "Pregúntale — спроси его; acordarse de — помнить о."
+              noaudio: {q: "Что значит «Pregúntale a Pablo si se acuerda de la contraseña»?", options: "Спроси Пабло, помнит ли он пароль. | Скажи Пабло новый пароль. | Я забыл пароль Пабло."}
+              skill: le_les
+            - say: "¡Muévete, es imposible llegar a tiempo si vamos tan lentos!"
+              options: "Пошевеливайся, невозможно успеть вовремя, если мы идём так медленно! | Не спеши, у нас ещё много времени. | Помолчи, я слушаю радио."
+              explain: "¡Muévete! — Двигайся!; imposible — невозможно."
+              noaudio: {q: "Что значит «¡Muévete, es imposible llegar a tiempo si vamos tan lentos!»?", options: "Пошевеливайся, невозможно успеть вовремя, если мы идём так медленно! | Не спеши, у нас ещё много времени. | Помолчи, я слушаю радио."}
+              skill: imperativo_tu
+      - write:
+          title: Дополните и переведите
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "(tú, evitar) ___ el azúcar por la noche."
+              a: "Evita"
+              explain: "Imperativo tú для глагола на -ar: evita."
+              skill: imperativo_tu
+            - q: "Не беспокойся, я помню адрес."
+              a: "No te preocupes, me acuerdo de la dirección | No te preocupes, recuerdo la dirección"
+              explain: "No te preocupes — не беспокойся; acordarse de — помнить."
+              skill: le_les
+            - q: "Принесите мне стакан воды, пожалуйста."
+              a: "Tráigame un vaso de agua, por favor | Por favor, tráigame un vaso de agua"
+              explain: "Tráigame — вежливый императив на usted."
+              skill: imperativo_usted
+      - build:
+          title: Соберите фразы
+          rule: none
+          skill: imperativo_tu
+          items:
+            - "Si tienes alguna pregunta, pregúntame sin problema. — Если у тебя есть какой-то вопрос, спроси меня без проблем."
+            - "Es necesario evitar el ruido por la noche. — Необходимо избегать шума по ночам."
+
   - id: quiz
     kind: quiz
     title: "Тест: Te lo recomiendo"
-    goal: проверить цели темы — инструкции на «ты» и «вы», le / les, se lo
-    version: 2
+    goal: проверить цели темы — инструкции на «ты» и «вы», le / les, se lo и новую лексику советов
+    version: 3
     check: soft
     forms: [fríelas]
     blocks:
-      - "Это тест по теме «Te lo recomiendo»: двенадцать заданий."
+      - "Это тест по теме «Te lo recomiendo»: пятнадцать заданий."
       - cando:
-          - "понять и дать инструкцию: рецепт, совет, просьба"
+          - "понять и дать инструкцию: рецепт, совет, просьба (tráigame, pregúntale, ¡Muévete!)"
           - "сказать, что делать, на «ты» и на «вы»: pon, haz, ven — ponga, haga, venga"
           - "сказать, кому: le, les, se lo"
-          - "дать совет: te recomiendo, tienes que, es mejor"
+          - "дать совет и говорить о правилах: evitar, prohibir, necesario, acordarse de"
       - write:
           title: Диктант
           format: фраза по-испански
@@ -736,6 +912,10 @@ lessons:
               options: "Одолжишь зонт? Завтра верну. | Подаришь мне зонт? Завтра заберу. | Верни мне зонт завтра, пожалуйста."
               skill: le_les
               noaudio: {q: "Что значит «¿Me prestas tu paraguas? Mañana te lo devuelvo»?", options: "Одолжишь зонт? Завтра верну. | Подаришь мне зонт? Завтра заберу. | Верни мне зонт завтра, пожалуйста."}
+            - say: "No te preocupes, pregúntame si tienes preguntas."
+              options: "Не беспокойся, спроси меня, если есть вопросы. | Спроси его завтра утром. | Помолчи, я занят."
+              skill: imperativo_tu
+              noaudio: {q: "Что значит «No te preocupes, pregúntame si tienes preguntas»?", options: "Не беспокойся, спроси меня, если есть вопросы. | Спроси его завтра утром. | Помолчи, я занят."}
       - write:
           title: Вставьте форму
           format: одна форма
@@ -768,6 +948,9 @@ lessons:
               skill: imperativo_usted
               mistakes:
                 "firma aquí por favor": "Firma — на «ты». На «вы» — **firme**."
+            - q: "Принесите мне счёт, пожалуйста."
+              a: "Tráigame la cuenta, por favor | Por favor, tráigame la cuenta"
+              skill: imperativo_usted
       - build:
           title: Соберите фразу
           rule: none
@@ -784,3 +967,7 @@ lessons:
       - q: "Что значит «la sartén»?"
         options: "сковорода | кастрюля | тарелка"
         explain: "La sartén — сковорода; тарелка — el plato."
+      - q: "Как сказать на «ты» «Пошевеливайся! Двигайся!»?"
+        options: "¡Muévete! | ¡Cállate! | ¡Tráigame!"
+        explain: "¡Muévete! — от moverse (двигаться)."
+        skill: imperativo_tu

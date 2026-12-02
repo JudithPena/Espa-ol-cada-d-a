@@ -773,19 +773,309 @@ lessons:
               sample: "Toma el metro, la línea uno, y bájate en la tercera parada. Al salir, gira a la izquierda y sigue todo recto hasta el semáforo. Cruza la avenida: mi casa está enfrente de un supermercado, al lado de un café. Toca el timbre del segundo A."
               sample_ru: "Садись в метро на первую линию и выходи на третьей остановке. На выходе поверни налево и иди прямо до светофора. Перейди проспект: мой дом напротив супермаркета, рядом с кафе. Позвони во второй А."
 
+  - id: vocab_servicios_ciudad
+    kind: vocab
+    title: "Магазины, услуги и банкомат"
+    goal: выучить 8 слов про городские магазины, прачечную, киоск и банкомат
+    version: 1
+    vocab:
+      - "📎 la papelería [папэлери́а] — канцтовары, магазин канцтоваров :: Compré un cuaderno y un boli en la papelería. — Я купил тетрадь и ручку в магазине канцтоваров."
+      - "🧺 la lavandería [лабандэри́а] — прачечная :: La lavandería está al lado del banco. — Прачечная находится рядом с банком."
+      - "👞 la zapatería [θапатэри́а] — обувной магазин :: En esta zapatería venden zapatos muy cómodos. — В этом обувном магазине продают очень удобную обувь."
+      - "📰 el quiosco [кьо́ско] — киоск :: Cada mañana compro el periódico en el quiosco. — Каждое утро я покупаю газету в киоске."
+      - "🏬 el almacén [альмаθэ́н] — магазин, склад :: Hay un almacén grande al final de la calle. — В конце улицы есть большой склад-магазин."
+      - "🛍 los grandes almacenes [гра́ндэс альмаθэ́нэс] — универмаг :: En los grandes almacenes puedes comprar ropa y comida. — В универмаге можно купить и одежду, и продукты."
+      - "🏧 el cajero automático [кахэ́ро аутома́тико] — банкомат :: Perdona, ¿hay un cajero automático por aquí? — Извини, здесь поблизости есть банкомат?"
+      - "🏠 el local [лока́ль] — помещение, заведение :: Se alquila un local grande en el centro. — В центре сдаётся большое помещение."
+    blocks:
+      - "Пополняем городскую карту: где купить тетрадь, сдать вещи в стирку, снять наличные и зайти в универмаг."
+      - learn: [la papelería, la lavandería, la zapatería, el quiosco, el almacén, los grandes almacenes, el cajero automático, el local]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "la papelería — магазин канцтоваров"
+            - "la lavandería — прачечная"
+            - "la zapatería — обувной магазин"
+            - "el quiosco — киоск"
+            - "el almacén — магазин, склад"
+            - "los grandes almacenes — универмаг"
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - say: "Necesito sacar dinero del cajero automático."
+              options: "Мне нужно снять деньги в банкомате. | Мне нужно купить газету в киоске. | Мне нужно зайти в прачечную."
+              explain: "El cajero automático — банкомат."
+              noaudio: {q: "Что значит «Necesito sacar dinero del cajero automático»?", options: "Мне нужно снять деньги в банкомате. | Мне нужно купить газету в киоске. | Мне нужно зайти в прачечную."}
+            - say: "En esta esquina se vende un local muy grande."
+              options: "На этом углу продаётся очень большое помещение. | На этом углу открылась новая прачечная. | На этом углу находится обувной магазин."
+              explain: "El local — помещение, заведение."
+              noaudio: {q: "Что значит «En esta esquina se vende un local muy grande»?", options: "На этом углу продаётся очень большое помещение. | На этом углу открылась новая прачечная. | На этом углу находится обувной магазин."}
+            - q: "Para comprar cuadernos y bolígrafos voy a la ___."
+              options: "papelería | zapatería | lavandería"
+              explain: "La papelería — магазин канцтоваров."
+      - write:
+          title: Напишите по-испански
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "банкомат"
+              a: "el cajero automático | un cajero automático | cajero automático"
+              explain: "El cajero automático — банкомат."
+            - q: "помещение"
+              a: "el local | un local | local"
+              explain: "El local — помещение."
+            - q: "универмаг"
+              a: "los grandes almacenes | grandes almacenes"
+              explain: "Los grandes almacenes — универмаг."
+
+  - id: vocab_peluqueria_ciudad
+    kind: vocab
+    title: "Парикмахерская и сервис"
+    goal: выучить 8 слов и выражений для визита в парикмахерскую и общения с персоналом
+    version: 1
+    vocab:
+      - "💇 la peluquería [пэлукэри́а] — парикмахерская :: Tengo cita en la peluquería a las cuatro. — У меня запись в парикмахерскую на четыре."
+      - "💈 el peluquero [пэлукэ́ро] — парикмахер :: Mi peluquero trabaja muy rápido y bien. — Мой парикмахер работает очень быстро и хорошо."
+      - "✂️ cortarse el pelo [корта́рсэ эль пэ́ло] — стричься, подстригаться {forms: cortarme cortarte} :: Quiero cortarme el pelo antes de la fiesta. — Я хочу подстричься перед праздником."
+      - "🧴 querer un champú [кэрэ́р ун чампу́] — хотеть вымыть голову с шампунем :: En la peluquería te dicen si quieres un champú. — В парикмахерской спрашивают, хочешь ли ты помыть голову с шампунем."
+      - "✂️ las tijeras [тихэ́рас] — ножницы :: El peluquero usa unas tijeras muy buenas. — Парикмахер пользуется очень хорошими ножницами."
+      - "✨ arreglarse [аррэгла́рсэ] — приводить себя в порядок :: Necesito veinte minutos para arreglarme antes de salir. — Мне нужно двадцать минут, чтобы привести себя в порядок перед выходом."
+      - "🛎 el servicio [сэрби́θьо] — обслуживание, сервис :: En este hotel el servicio es excelente. — В этом отеле отличное обслуживание."
+      - "🙋 atender [атэндэ́р] — обслуживать, принимать {forms: atiendo atiendes atiende atendemos atendéis atienden} :: Aquí atienden muy rápido a la gente. — Здесь очень быстро обслуживают людей."
+    blocks:
+      - "Идём в парикмахерскую и оцениваем городской сервис: подстричься, помыть голову, привести себя в порядок."
+      - learn: [la peluquería, el peluquero, cortarse el pelo, querer un champú, las tijeras, arreglarse, el servicio, atender]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "la peluquería — парикмахерская"
+            - "el peluquero — парикмахер"
+            - "cortarse el pelo — стричься"
+            - "querer un champú — помыть голову с шампунем"
+            - "las tijeras — ножницы"
+            - "arreglarse — приводить себя в порядок"
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - say: "En esta peluquería el servicio es muy bueno y atienden sin cita."
+              options: "В этой парикмахерской очень хороший сервис, и принимают без записи. | Эта парикмахерская закрыта по субботам. | Здесь работают только по записи."
+              explain: "El servicio — обслуживание; atender — обслуживать, принимать."
+              noaudio: {q: "Что значит «En esta peluquería el servicio es muy bueno y atienden sin cita»?", options: "В этой парикмахерской очень хороший сервис, и принимают без записи. | Эта парикмахерская закрыта по субботам. | Здесь работают только по записи."}
+            - say: "Voy a arreglarme rápido porque ya nos esperan."
+              options: "Я быстро приведу себя в порядок, потому что нас уже ждут. | Я не пойду никуда сегодня. | Я иду в обувной магазин."
+              explain: "Arreglarse — приводить себя в порядок, собираться."
+              noaudio: {q: "Что значит «Voy a arreglarme rápido porque ya nos esperan»?", options: "Я быстро приведу себя в порядок, потому что нас уже ждут. | Я не пойду никуда сегодня. | Я иду в обувной магазин."}
+            - q: "Necesito ir a la peluquería para ___."
+              options: "cortarme el pelo | imprimir un billete | hacer transbordo"
+              explain: "Cortarse el pelo — стричься."
+      - write:
+          title: Напишите по-испански
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "обслуживание, сервис"
+              a: "el servicio | servicio"
+              explain: "El servicio — обслуживание."
+            - q: "обслуживать, принимать (инфинитив)"
+              a: "atender"
+              explain: "Atender — обслуживать, принимать."
+            - q: "подстричься (инфинитив)"
+              a: "cortarse el pelo | cortarme el pelo"
+              explain: "Cortarse el pelo — стричься."
+
+  - id: vocab_lugares_direcciones
+    kind: vocab
+    title: "Городские объекты и очереди"
+    goal: выучить 8 слов про достопримечательности, очередь и разрешения в городе
+    version: 1
+    vocab:
+      - "⛲ la fuente [фуэ́нтэ] — фонтан :: Quedamos delante de la fuente de la plaza. — Встретимся перед фонтаном на площади."
+      - "🧱 el muro [му́ро] — стена (каменная, городская) :: Hay un muro antiguo alrededor del parque. — Вокруг парка есть старинная стена."
+      - "🕌 la mezquita [мэθки́та] — мечеть :: En Córdoba visitamos la famosa Mezquita. — В Кордове мы посетили знаменитую Мечеть."
+      - "🏟 el estadio [эста́дьо] — стадион :: El partido de fútbol es en el estadio nuevo. — Футбольный матч проходит на новом стадионе."
+      - "🧍 la cola [ко́ла] — очередь :: Había una cola enorme en la taquilla del museo. — В кассе музея была огромная очередь."
+      - "⏳ hacer cola [аθэ́р ко́ла] — стоять в очереди :: Tuvimos que hacer cola veinte minutos para entrar. — Нам пришлось стоять в очереди двадцать минут, чтобы войти."
+      - "🪪 el permiso [пэрми́со] — разрешение :: Sin permiso no se puede entrar en este local. — Без разрешения нельзя входить в это помещение."
+      - "🧭 dirigir [дирихи́р] — направлять, руководить :: Mi tía dirige una oficina pequeña en el centro. — Моя тётя руководит небольшим офисом в центре."
+    blocks:
+      - "Новые городские ориентиры (фонтан, стена, мечеть, стадион) и слова для очередей и правил."
+      - learn: [la fuente, el muro, la mezquita, el estadio, la cola, hacer cola, el permiso, dirigir]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "la fuente — фонтан"
+            - "el muro — стена"
+            - "la mezquita — мечеть"
+            - "el estadio — стадион"
+            - "la cola — очередь"
+            - "hacer cola — стоять в очереди"
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - say: "Para entrar allí hace falta pedir permiso."
+              options: "Чтобы туда войти, нужно попросить разрешение. | Туда можно войти свободно. | Там всегда большая очередь."
+              explain: "El permiso — разрешение."
+              noaudio: {q: "Что значит «Para entrar allí hace falta pedir permiso»?", options: "Чтобы туда войти, нужно попросить разрешение. | Туда можно войти свободно. | Там всегда большая очередь."}
+            - say: "El director dirige todo el servicio del estadio."
+              options: "Директор руководит всем обслуживанием стадиона. | Стадион находится рядом с фонтаном. | Мы долго стояли в очереди на стадион."
+              explain: "Dirigir — направлять, руководить."
+              noaudio: {q: "Что значит «El director dirige todo el servicio del estadio»?", options: "Директор руководит всем обслуживанием стадиона. | Стадион находится рядом с фонтаном. | Мы долго стояли в очереди на стадион."}
+            - q: "No me gusta ___ en el súper los sábados."
+              options: "hacer cola | hacer fotos | hacer la cama"
+              explain: "Hacer cola — стоять в очереди."
+      - write:
+          title: Напишите по-испански
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "разрешение"
+              a: "el permiso | un permiso | permiso"
+              explain: "El permiso — разрешение."
+            - q: "руководить, направлять (инфинитив)"
+              a: "dirigir"
+              explain: "Dirigir — руководить, направлять."
+            - q: "стоять в очереди (инфинитив)"
+              a: "hacer cola"
+              explain: "Hacer cola — стоять в очереди."
+
+  - id: vocab_orientacion_a2
+    kind: vocab
+    title: "Ориентиры и использование сервисов"
+    goal: выучить 6 выражений про расположение в пространстве и пользование банкоматом
+    version: 1
+    vocab:
+      - "📍 junto a [ху́нто а] — рядом с (junto — вместе, рядом) :: El quiosco está junto a la salida del metro. — Киоск находится рядом с выходом из метро."
+      - "🚪 al fondo [аль фо́ндо] — в глубине, в конце :: Los baños están al fondo a la derecha. — Туалеты находятся в конце справа."
+      - "⬅️ atrás [атра́с] — сзади :: El coche gris estaba atrás en la calle. — Серая машина стояла сзади на улице."
+      - "↩️ para atrás [па́ра атра́с] — назад :: Si te pasas la parada, tienes que volver para atrás. — Если проедешь остановку, придётся вернуться назад."
+      - "🔢 el número secreto [ну́мэро сэкрэ́то] — ПИН-код, секретный номер :: Escribe tu número secreto en el cajero automático. — Введи свой ПИН-код в банкомате."
+      - "🔧 utilizar [утилиθа́р] — использовать, пользоваться :: Puedes utilizar esta tarjeta en todo el metro. — Ты можешь пользоваться этой картой во всём метро."
+    blocks:
+      - "Точные пространственные ориентиры (**junto a**, **al fondo**, **atrás**, **para atrás**) и два полезных слова для города: **utilizar** и **el número secreto**."
+      - learn: [junto a, al fondo, atrás, para atrás, el número secreto, utilizar]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "junto a — рядом с"
+            - "al fondo — в глубине, в конце"
+            - "atrás — сзади"
+            - "para atrás — назад"
+            - "el número secreto — ПИН-код"
+            - "utilizar — использовать"
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - say: "La papelería está al fondo de la calle, junto a la fuente."
+              options: "Магазин канцтоваров в конце улицы, рядом с фонтаном. | Магазин канцтоваров напротив вокзала. | Магазин канцтоваров закрыт."
+              explain: "Al fondo — в конце, в глубине; junto a — рядом с."
+              noaudio: {q: "Что значит «La papelería está al fondo de la calle, junto a la fuente»?", options: "Магазин канцтоваров в конце улицы, рядом с фонтаном. | Магазин канцтоваров напротив вокзала. | Магазин канцтоваров закрыт."}
+            - say: "Para utilizar el cajero automático necesitas tu número secreto."
+              options: "Чтобы воспользоваться банкоматом, нужен твой ПИН-код. | В этом банкомате нет денег. | Банкомат находится в универмаге."
+              explain: "Utilizar — использовать; el número secreto — ПИН-код."
+              noaudio: {q: "Что значит «Para utilizar el cajero automático necesitas tu número secreto»?", options: "Чтобы воспользоваться банкоматом, нужен твой ПИН-код. | В этом банкомате нет денег. | Банкомат находится в универмаге."}
+            - q: "Si giraste mal, da un paso ___ y mira el mapa."
+              options: "para atrás | al fondo | junto a"
+              explain: "Para atrás — назад."
+      - write:
+          title: Напишите по-испански
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "рядом с фонтаном"
+              a: "junto a la fuente | cerca de la fuente"
+              explain: "Junto a — рядом с."
+            - q: "в глубине справа"
+              a: "al fondo a la derecha | al fondo, a la derecha"
+              explain: "Al fondo — в глубине, в конце."
+            - q: "использовать (инфинитив)"
+              a: "utilizar | usar"
+              explain: "Utilizar — использовать."
+
+  - id: drill_ciudad
+    kind: practice
+    title: "Практика: город, сервисы и вывески"
+    goal: закрепить объяснение дороги, метро, просьбы, безличное se и новые городские слова
+    version: 1
+    blocks:
+      - "Тренируемся ориентироваться в большом городе: объяснять дорогу, понимать вывески с **se** и пользоваться городскими сервисами."
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - q: "En esta lavandería ___ muy rápido a toda la gente."
+              options: "se atiende | se atienden | atiende"
+              explain: "Безличное «обслуживают» — se atiende (в ед. ч. без прямого дополнения во мн. ч.)."
+              skill: se_impersonal
+            - q: "Perdone, ¿cómo ___ a los grandes almacenes?"
+              options: "se va | se van | vas"
+              explain: "Безличный вопрос «как пройти?» — ¿cómo se va a...?"
+              skill: se_impersonal
+            - q: "El cajero automático está ___ de la tienda, junto a la puerta."
+              options: "al fondo | atrás | para atrás"
+              explain: "Al fondo de — в глубине, в конце помещения."
+              skill: direcciones
+            - say: "Toma la línea dos, bájate en el estadio y gira a la izquierda."
+              options: "Садись на вторую линию, выходи у стадиона и поверни налево. | Иди прямо до мечети и поверни направо. | Сделай пересадку на третью линию."
+              explain: "El estadio — стадион; girar a la izquierda — повернуть налево."
+              noaudio: {q: "Что значит «Toma la línea dos, bájate en el estadio y gira a la izquierda»?", options: "Садись на вторую линию, выходи у стадиона и поверни налево. | Иди прямо до мечети и поверни направо. | Сделай пересадку на третью линию."}
+              skill: metro
+            - say: "En el quiosco no hay que hacer cola hoy."
+              options: "В киоске сегодня не нужно стоять в очереди. | Киоск сегодня закрыт. | В киоске огромная очередь."
+              explain: "El quiosco — киоск; hacer cola — стоять в очереди."
+              noaudio: {q: "Что значит «En el quiosco no hay que hacer cola hoy»?", options: "В киоске сегодня не нужно стоять в очереди. | Киоск сегодня закрыт. | В киоске огромная очередь."}
+              skill: permiso
+      - write:
+          title: Дополните и переведите
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "En esta zapatería se ___ zapatos de piel."
+              a: "venden"
+              explain: "Zapatos во множественном числе → se venden."
+              skill: se_impersonal
+            - q: "Парикмахерская находится рядом с фонтаном."
+              a: "La peluquería está junto a la fuente | La peluquería está al lado de la fuente"
+              explain: "Junto a la fuente — рядом с фонтаном."
+              skill: direcciones
+            - q: "Можно воспользоваться этим банкоматом?"
+              a: "¿Puedo utilizar este cajero automático? | ¿Se puede utilizar este cajero automático?"
+              explain: "¿Puedo / Se puede utilizar...?"
+              skill: permiso
+      - build:
+          title: Соберите фразы
+          rule: none
+          skill: direcciones
+          items:
+            - "La mezquita está al fondo de esta avenida. — Мечеть находится в конце этого проспекта."
+            - "Sin permiso no se puede entrar en este local. — Без разрешения нельзя входить в это помещение."
+
   - id: quiz
     kind: quiz
     title: "Тест: Por la ciudad"
-    goal: проверить цели темы — дорога, метро, просьбы, вывески
-    version: 2
+    goal: проверить цели темы — дорога, метро, просьбы, вывески и городские сервисы
+    version: 3
     check: soft
     blocks:
-      - "Это тест по теме «Por la ciudad»: двенадцать заданий."
+      - "Это тест по теме «Por la ciudad»: пятнадцать заданий."
       - cando:
-          - "спросить и объяснить дорогу на «ты» и на «вы»"
-          - "доехать на метро: línea, parada, hacer transbordo"
+          - "спросить и объяснить дорогу на «ты» и на «вы» (junto a, al fondo, atrás)"
+          - "доехать на метро и найти городские сервисы: papelería, lavandería, cajero automático"
           - "попросить разрешения и об услуге: ¿Puedo…?, ¿Puede…?, ¿Te importa…?"
-          - "понять вывески: se puede, se habla, se vende"
+          - "понять вывески: se puede, se habla, se vende, se alquila"
       - write:
           title: Диктант
           format: фраза по-испански
@@ -806,7 +1096,11 @@ lessons:
             - say: "¿Le importa cerrar la ventana, por favor?"
               options: "Вам не трудно закрыть окно, пожалуйста? | Можно мне закрыть окно? | Окно закрыто, не беспокойтесь."
               skill: permiso
-              noaudio: {q: "Что значит «¿Le importa cerrar la ventana, por favor?»", options: "Вам не трудно закрыть окно, пожалуйста? | Можно мне закрыть окно? | Окно закрыто, не беспокойтесь."}
+              noaudio: {q: "Что значит «¿Le importa cerrar la ventana, por favor?»?", options: "Вам не трудно закрыть окно, пожалуйста? | Можно мне закрыть окно? | Окно закрыто, не беспокойтесь."}
+            - say: "La peluquería está al fondo, junto a la fuente."
+              options: "Парикмахерская в глубине, рядом с фонтаном. | Парикмахерская напротив стадиона. | Прачечная рядом с киоском."
+              skill: direcciones
+              noaudio: {q: "Что значит «La peluquería está al fondo, junto a la fuente»?", options: "Парикмахерская в глубине, рядом с фонтаном. | Парикмахерская напротив стадиона. | Прачечная рядом с киоском."}
       - write:
           title: Вставьте слово или форму
           format: одно слово
@@ -837,6 +1131,9 @@ lessons:
               skill: metro
               mistakes:
                 "bajate en la tercera parada": "Почти: в bájate нужен знак ударения — b**á**jate."
+            - q: "В глубине справа."
+              a: "Al fondo a la derecha | Al fondo, a la derecha"
+              skill: direcciones
       - build:
           title: Соберите фразу
           rule: none
@@ -853,6 +1150,10 @@ lessons:
       - q: "Что значит «el semáforo»?"
         options: "светофор | перекрёсток | угол"
         explain: "El semáforo — светофор; угол — la esquina."
+      - q: "Где в городе снимают наличные с карты?"
+        options: "en el cajero automático | en la lavandería | en la papelería"
+        explain: "El cajero automático — банкомат."
+        skill: direcciones
 
   - id: control
     kind: final
