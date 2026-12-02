@@ -147,12 +147,12 @@
 
 - **Цель:** рассказать о своей стране: где она, что там едят и празднуют.
 - **Длина:** 15 шагов, около 13 минут. **Новая лексика:** нет.
-- **Интерактив:** выбор 4, ввод 2, сборка 1, письмо 5; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Интерактив:** выбор 3, ввод 3, сборка 1, письмо 5; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | C: выбор | Скажите, что собираетесь отдохнуть дома. → Pienso descansar en casa. | — |
-| 2 | B: сборка | Llámame hoy; si no, te llamo yo. | — |
+| 1 | B: сборка | Este año quiero ahorrar para ir a México. | — |
+| 2 | I: ввод | Si (llover) ___, vamos al cine. → llueve | — |
 | 3 | T: dialogue | Сообщение от Тома | — |
 | 4 | C: выбор | ¿Qué van a hacer el viernes en clase? → Hablar de su país. | `audio_tom` |
 | 5 | C: выбор | ¿Cuánto tiempo tiene que hablar cada uno? → Cinco minutos. | `audio_tom` |
@@ -169,26 +169,112 @@
 
 Сигнатура: `R×2 T(dialogue) C@audio_tom×3 T(mission) HO×4 HI×2 HL O`
 
-## Урок `mundo_hispano/quiz` — «Тест: El mundo hispano»
+## Урок `mundo_hispano/vocab_regiones_paises` — «Регионы Испании и народы мира»
 
-- **Цель:** проверить цели темы — испанский в разных странах, se come, география, времена.
-- **Длина:** 13 шагов, около 6 минут. **Новая лексика:** нет.
-- **Интерактив:** выбор 4, ввод 7, сборка 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Цель:** выучить 8 прилагательных про регионы Испании, континенты и культуры.
+- **Длина:** 19 шагов, около 6 минут. **Новая лексика:** nacional, madrileño/a, andaluz / andaluza, catalán / catalana, sudamericano/a, norteamericano/a, árabe, indio/a.
+- **Интерактив:** выбор 6, ввод 3, пары 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 3 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | T: text + cando | Это тест по теме «El mundo hispano»: двенадцать заданий. | — |
+| 1 | T: text | Говорим о культурном разнообразии Испании и мира: мадридский, андалусский, каталонский, ю… | — |
+| 2 | W | новое слово: nacional — национальный | — |
+| 3 | W | новое слово: madrileño/a — мадридец, мадридский | — |
+| 4 | W | новое слово: andaluz / andaluza — андалусец, андалусский | — |
+| 5 | W | новое слово: catalán / catalana — каталонец, каталонский | — |
+| 6 | W | новое слово: sudamericano/a — южноамериканский | — |
+| 7 | W | новое слово: norteamericano/a — американец (из США), североамериканский | — |
+| 8 | W | новое слово: árabe — арабский | — |
+| 9 | W | новое слово: indio/a — индиец, индийский | — |
+| 10 | M: пары | Соедините пары: 6 пар (nacional — национальный…) | — |
+| 11 | C~: выбор на слух | на слух «En el sur de España hay mucha influenci…» → На юге Испании много арабского влияния … | — |
+| 12 | C~: выбор на слух | на слух «Ayer probamos comida india y nos pareci…» → Вчера мы попробовали индийскую еду, и о… | — |
+| 13 | C: выбор | Sevilla y Granada son ciudades ___ muy famosas. → andaluzas | — |
+| 14 | I: ввод | арабский → árabe | — |
+| 15 | I: ввод | индийский (м. р.) → indio | — |
+| 16 | I: ввод | каталонский (м. р.) → catalán | — |
+| 17 | C~: выбор на слух | на слух «madrileño, madrileña» → мадридец, мадридский | — |
+| 18 | C~: выбор на слух | на слух «sudamericano, sudamericana» → sudamericano/a | — |
+| 19 | C~: выбор на слух | на слух «norteamericano, norteamericana» → американец (из США), североамериканский | — |
+
+Сигнатура: `T(text) W×8 M C~×2 C I×3 V~×3`
+
+## Урок `mundo_hispano/vocab_mundo_geografia` — «Национальности, великие места и обед»
+
+- **Цель:** выучить 6 слов про европейские национальности, мировую географию и латиноамериканский обед.
+- **Длина:** 15 шагов, около 5 минут. **Новая лексика:** suizo/a, griego/a, rumano/a, el río Nilo, el monte Everest, el almuerzo.
+- **Интерактив:** выбор 4, ввод 3, пары 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 3 заданий.
+
+| Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
+|---|---|---|---|
+| 1 | T: text | Завершаем географический словарь A2: швейцарский, греческий, румынский, Нил, Эверест и ла… | — |
+| 2 | W | новое слово: suizo/a — швейцарский | — |
+| 3 | W | новое слово: griego/a — греческий | — |
+| 4 | W | новое слово: rumano/a — румынский | — |
+| 5 | W | новое слово: el río Nilo — река Нил | — |
+| 6 | W | новое слово: el monte Everest — гора Эверест | — |
+| 7 | W | новое слово: el almuerzo — обед (в Лат. Ам.) | — |
+| 8 | M: пары | Соедините пары: 6 пар (suizo/a — швейцарский…) | — |
+| 9 | C~: выбор на слух | на слух «El monte Everest tiene más de ocho mil …» → Высота горы Эверест — больше восьми тыс… | — |
+| 10 | C~: выбор на слух | на слух «En México tomamos el almuerzo a las dos…» → В Мексике мы обедаем в два часа дня. | — |
+| 11 | C: выбор | En Egipto pasa el ___, uno de los más largos del mundo. → río Nilo | — |
+| 12 | I: ввод | греческий (м. р.) → griego | — |
+| 13 | I: ввод | румынский (м. р.) → rumano | — |
+| 14 | I: ввод | обед (в Латинской Америке) → el almuerzo | — |
+| 15 | C~: выбор на слух | на слух «suizo, suiza» → швейцарский | — |
+
+Сигнатура: `T(text) W×6 M C~×2 C I×3 V~`
+
+## Урок `mundo_hispano/drill_hispano` — «Практика: испанский в Америке и Испании»
+
+- **Цель:** выучить 4 важных латиноамериканских слова и закрепить se come, географию и времена A2.
+- **Длина:** 16 шагов, около 7 минут. **Новая лексика:** el mesero, la torta, la heladera, el refrigerador.
+- **Интерактив:** выбор 5, ввод 3, сборка 2, пары 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 5 заданий.
+
+| Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
+|---|---|---|---|
+| 1 | T: text | Как по-разному говорят в Испании и Латинской Америке: camarero / mesero, tarta / torta, n… | — |
+| 2 | W | новое слово: el mesero — официант (в Лат. Ам.) | — |
+| 3 | W | новое слово: la torta — торт (в Лат. Ам.; в Мексике также сэндв… | — |
+| 4 | W | новое слово: la heladera — холодильник (в Аргентине и Уругвае) | — |
+| 5 | W | новое слово: el refrigerador — холодильник (в Мексике и Лат. Ам.) | — |
+| 6 | M: пары | Соедините пары: 4 пар (el mesero — официант (Лат. Ам.)…) | — |
+| 7 | C: выбор | En Andalucía ___ mucho aceite de oliva y mariscos. → se comen | — |
+| 8 | C: выбор | En Argentina, ¿cómo se dice «nevera»? → heladera | — |
+| 9 | C: выбор | El año pasado ___ el sur de España y probé comida andaluza. → visité | — |
+| 10 | C~: выбор на слух | на слух «En México el mesero nos trajo el almuer…» → В Мексике официант принёс нам обед очен… | — |
+| 11 | C~: выбор на слух | на слух «El monte Everest es más alto que cualqu…» → Гора Эверест выше любой горы в Европе. | — |
+| 12 | I: ввод | En Barcelona se (hablar) ___ dos idiomas: español y catalán. → hablan | — |
+| 13 | I: ввод | В Испании в Сочельник едят много морепродуктов. → En España en Nochebuena se comen muchos… | — |
+| 14 | I: ввод | Официант (в Мексике) принесёт нам торт. → El mesero nos va a traer la torta | — |
+| 15 | B: сборка | En Argentina la nevera se llama heladera. | — |
+| 16 | B: сборка | El río Nilo es uno de los más largos. | — |
+
+Сигнатура: `T(text) W×4 M C×3 C~×2 I×3 B×2`
+
+## Урок `mundo_hispano/quiz` — «Тест: El mundo hispano»
+
+- **Цель:** проверить цели темы — испанский в разных странах, se come, география, национальности и времена.
+- **Длина:** 16 шагов, около 7 минут. **Новая лексика:** нет.
+- **Интерактив:** выбор 6, ввод 8, сборка 1; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
+
+| Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
+|---|---|---|---|
+| 1 | T: text + cando | Это тест по теме «El mundo hispano»: пятнадцать заданий. | — |
 | 2 | I~: диктант | на слух «En Galicia llueve mucho, pero se come m…» → En Galicia llueve mucho, pero se come m… | — |
 | 3 | C~: выбор на слух | на слух «En el norte de México hay desiertos y e…» → На севере Мексики пустыни, а на юге — д… | — |
 | 4 | C~: выбор на слух | на слух «Cuando era pequeño, celebraba el Día de…» → В детстве я праздновал День мёртвых с б… | — |
-| 5 | I: ввод | En México no se dice «vosotros»: siempre se dice ___. → ustedes | — |
-| 6 | I: ввод | Ucrania tiene más de treinta millones ___ habitantes. → de | — |
-| 7 | I: ввод | En Andalucía se (comer) ___ muchas tapas. → comen | — |
-| 8 | I: ввод | Ayer (yo, ver) ___ una película mexicana. → vi | — |
-| 9 | I: ввод | Мой город на севере страны. → Mi ciudad está en el norte del país | — |
-| 10 | I: ввод | Вчера мы ужинали в мексиканском ресторане. → Ayer cenamos en un restaurante mexicano | — |
-| 11 | B: сборка | Hay más de veinte países hispanohablantes. | — |
-| 12 | Q: тест | ¿Cómo se dice «ordenador» en México? → computadora | — |
-| 13 | Q: тест | El año pasado ___ a Colombia por primera vez. → fui | — |
+| 5 | C~: выбор на слух | на слух «En Argentina piden una torta y guardan …» → В Аргентине заказывают торт и убирают м… | — |
+| 6 | I: ввод | En México no se dice «vosotros»: siempre se dice ___. → ustedes | — |
+| 7 | I: ввод | Ucrania tiene más de treinta millones ___ habitantes. → de | — |
+| 8 | I: ввод | En Andalucía se (comer) ___ muchas tapas. → comen | — |
+| 9 | I: ввод | Ayer (yo, ver) ___ una película mexicana. → vi | — |
+| 10 | I: ввод | Мой город на севере страны. → Mi ciudad está en el norte del país | — |
+| 11 | I: ввод | Вчера мы ужинали в мексиканском ресторане. → Ayer cenamos en un restaurante mexicano | — |
+| 12 | I: ввод | В Барселоне говорят по-испански и по-каталански. → En Barcelona se habla español y catalán | — |
+| 13 | B: сборка | Hay más de veinte países hispanohablantes. | — |
+| 14 | Q: тест | ¿Cómo se dice «ordenador» en México? → computadora | — |
+| 15 | Q: тест | El año pasado ___ a Colombia por primera vez. → fui | — |
+| 16 | Q: тест | ¿Cómo se dice «camarero» en México? → mesero | — |
 
-Сигнатура: `T(text+cando) I~ C~×2 I×6 B Q×2`
+Сигнатура: `T(text+cando) I~ C~×3 I×7 B Q×3`

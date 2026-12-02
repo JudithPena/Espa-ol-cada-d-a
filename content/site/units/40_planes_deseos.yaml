@@ -590,19 +590,196 @@ lessons:
               sample: "Este verano pienso ir a Mallorca con mi amiga Olga, del diez al diecisiete de julio. Ya hemos reservado un hotel cerca de la playa. Tengo muchas ganas de nadar en el mar y de comer pescado fresco. También me gustaría visitar Palma y su catedral. Si llueve, vamos a ir a los museos o a un café del centro."
               sample_ru: "Этим летом собираюсь на Майорку с подругой Ольгой, с десятого по семнадцатое июля. Мы уже забронировали гостиницу у пляжа. Очень хочется поплавать в море и поесть свежей рыбы. Ещё хотела бы посмотреть Пальму и её собор. Если пойдёт дождь, пойдём в музеи или в кафе в центре."
 
+  - id: vocab_tiempo_fiestas
+    kind: vocab
+    title: "Погода для планов и праздники"
+    goal: выучить 8 слов про погоду, праздничные дни и Сочельник
+    version: 1
+    vocab:
+      - "🌫 la niebla [ньэ́бла] — туман :: Por la mañana había mucha niebla en la carretera. — Утром на дороге был сильный туман."
+      - "⛈ la tormenta [тормэ́нта] — гроза :: Si hay tormenta, nos quedamos en el hotel. — Если будет гроза, мы останемся в отеле."
+      - "☀️ caluroso/a [калуро́со, калуро́са] — жаркий :: Julio es un mes muy caluroso en Sevilla. — Июль — очень жаркий месяц в Севилье."
+      - "🌧 lluvioso/a [йубьо́со, йубьо́са] — дождливый :: El otoño en el norte suele ser lluvioso. — Осень на севере обычно бывает дождливой."
+      - "🌤 soleado/a [солэа́до, солэа́да] — солнечный :: Si mañana hace un día soleado, vamos a la playa. — Если завтра будет солнечный день, пойдём на пляж."
+      - "📅 el festivo [фэсти́бо] — праздничный день :: El viernes es festivo y tenemos puente. — В пятницу праздничный день, и у нас длинные выходные."
+      - "🎄 la Nochebuena [ночэбуэ́на] — Сочельник (канун Рождества) :: En España la Nochebuena se celebra con una cena familiar. — В Испании Сочельник отмечают семейным ужином."
+      - "🌟 de maravilla [дэ мараби́йя] — чудесно, замечательно :: Las vacaciones en Mallorca fueron de maravilla. — Отпуск на Майорке прошёл чудесно."
+    blocks:
+      - "Планы на отпуск и праздники всегда зависят от погоды и календаря: туман, гроза, солнечный день, Сочельник и «чудесно»."
+      - learn: [la niebla, la tormenta, caluroso/a, lluvioso/a, soleado/a, el festivo, la Nochebuena, de maravilla]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "la niebla — туман"
+            - "la tormenta — гроза"
+            - "caluroso/a — жаркий"
+            - "lluvioso/a — дождливый"
+            - "soleado/a — солнечный"
+            - "el festivo — праздничный день"
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - say: "En Nochebuena cenamos todos juntos en casa de mis padres."
+              options: "В Сочельник мы все вместе ужинаем дома у моих родителей. | В Новый год мы едем в горы. | В пятницу мы работаем до вечера."
+              explain: "La Nochebuena — Сочельник (вечер 24 декабря)."
+              noaudio: {q: "Что значит «En Nochebuena cenamos todos juntos en casa de mis padres»?", options: "В Сочельник мы все вместе ужинаем дома у моих родителей. | В Новый год мы едем в горы. | В пятницу мы работаем до вечера."}
+            - say: "Todo salió de maravilla durante el puente."
+              options: "Всё прошло чудесно во время длинных выходных. | Во время выходных была сильная гроза. | Поездка не состоялась из-за тумана."
+              explain: "De maravilla — чудесно, замечательно."
+              noaudio: {q: "Что значит «Todo salió de maravilla durante el puente»?", options: "Всё прошло чудесно во время длинных выходных. | Во время выходных была сильная гроза. | Поездка не состоялась из-за тумана."}
+            - q: "Si hace un día ___ y sin nubes, vamos de excursión."
+              options: "soleado | lluvioso | festivo"
+              explain: "Soleado/a — солнечный."
+      - write:
+          title: Напишите по-испански
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "Сочельник"
+              a: "la Nochebuena | Nochebuena"
+              explain: "La Nochebuena — Сочельник."
+            - q: "чудесно, замечательно"
+              a: "de maravilla | ¡De maravilla!"
+              explain: "De maravilla — чудесно."
+            - q: "жаркий (м. р.)"
+              a: "caluroso"
+              explain: "Caluroso — жаркий."
+    allow: [nubes, excursión]
+
+  - id: vocab_conectores_a2
+    kind: vocab
+    title: "Связки речи и уточнения"
+    goal: выучить 8 важнейших союзов и связок уровня A2 для связной речи
+    version: 1
+    vocab:
+      - "🤷 quizás [киθа́с] — возможно, может быть :: Quizás vamos a Valencia este puente. — Возможно, мы поедем в Валенсию в эти длинные выходные."
+      - "🔄 aunque [а́ункэ] — хотя :: Salimos a pasear aunque hacía un poco de frío. — Мы вышли погулять, хотя было немного прохладно."
+      - "➕ además [адэма́с] — к тому же, кроме того :: La ciudad es preciosa y, además, la comida es barata. — Город прекрасный, и, к тому же, еда недорогая."
+      - "📎 además de [адэма́с дэ] — кроме :: Además de español, estudio inglés. — Кроме испанского, я учу английский."
+      - "⚖️ sin embargo [син эмба́рго] — однако, тем не менее :: Quería ir a la playa; sin embargo, empezó a llover. — Я хотел пойти на пляж; однако начался дождь."
+      - "🆚 contra [ко́нтра] — против :: No tengo nada contra ese plan. — Я ничего не имею против этого плана."
+      - "🎲 cualquier [куалькье́р] — любой :: Podemos quedar cualquier día de la semana. — Мы можем встретиться в любой день недели."
+      - "👥 los demás [лос дэма́с] — остальные :: Yo voy en tren y los demás vienen en coche. — Я еду на поезде, а остальные едут на машине."
+    blocks:
+      - "Эти 8 связок превращают короткие фразы в свободную, взрослую речь: **aunque**, **además**, **además de**, **sin embargo**, **quizás**, **cualquier**, **los demás**."
+      - learn: [quizás, aunque, además, además de, sin embargo, contra, cualquier, los demás]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "quizás — возможно"
+            - "aunque — хотя"
+            - "además — к тому же"
+            - "además de — кроме"
+            - "sin embargo — однако"
+            - "contra — против"
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - say: "Puedes llamarme a cualquier hora el domingo."
+              options: "Можешь позвонить мне в любое время в воскресенье. | Не звони мне в воскресенье. | Остальные позвонят в понедельник."
+              explain: "Cualquier — любой (перед существительным)."
+              noaudio: {q: "Что значит «Puedes llamarme a cualquier hora el domingo»?", options: "Можешь позвонить мне в любое время в воскресенье. | Не звони мне в воскресенье. | Остальные позвонят в понедельник."}
+            - say: "Ana ya llegó; los demás vienen en metro."
+              options: "Ана уже пришла, а остальные едут на метро. | Все уже пришли пешком. | Ана едет вместе с остальными."
+              explain: "Los demás — остальные."
+              noaudio: {q: "Что значит «Ana ya llegó; los demás vienen en metro»?", options: "Ана уже пришла, а остальные едут на метро. | Все уже пришли пешком. | Ана едет вместе с остальными."}
+            - q: "El hotel era muy bonito; ___, estaba lejos del centro."
+              options: "sin embargo | además de | contra"
+              explain: "Sin embargo — однако, тем не менее (противопоставление)."
+      - write:
+          title: Напишите по-испански
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "любой (перед существительным)"
+              a: "cualquier"
+              explain: "Cualquier — любой."
+            - q: "остальные"
+              a: "los demás | las demás"
+              explain: "Los demás — остальные."
+            - q: "однако, тем не менее"
+              a: "sin embargo | Sin embargo"
+              explain: "Sin embargo — однако."
+
+  - id: drill_planes
+    kind: practice
+    title: "Практика: планы, условия и связки"
+    goal: закрепить pensar + инфинитив, si + настоящее время, желания и новые связки речи
+    version: 1
+    blocks:
+      - "Строим живые планы на отпуск и праздники с условием **si + настоящее** и связками **aunque**, **además**, **sin embargo**."
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - q: "Si mañana ___ tormenta, vamos al museo."
+              options: "hay | habrá | hubo"
+              explain: "После si в реальном условии ставим настоящее время: si hay tormenta."
+              skill: si_presente
+            - q: "El verano allí es muy caluroso; ___, la playa es preciosa."
+              options: "sin embargo | contra | cualquier"
+              explain: "Противопоставление: sin embargo (однако)."
+              skill: planes
+            - q: "___ visitar Sevilla, pienso pasar dos días en Córdoba."
+              options: "Además de | Aunque | Contra"
+              explain: "Además de + инфинитив/существительное — «кроме того чтобы…»."
+              skill: planes
+            - say: "Aunque el día es lluvioso, pienso salir con los demás."
+              options: "Хотя день дождливый, я собираюсь пойти с остальными. | Из-за дождя мы остались дома. | День солнечный и жаркий."
+              explain: "Aunque — хотя; lluvioso — дождливый; los demás — остальные."
+              noaudio: {q: "Что значит «Aunque el día es lluvioso, pienso salir con los demás»?", options: "Хотя день дождливый, я собираюсь пойти с остальными. | Из-за дождя мы остались дома. | День солнечный и жаркий."}
+              skill: planes
+            - say: "En Nochebuena cenamos en familia y lo pasamos de maravilla."
+              options: "В Сочельник мы ужинаем семьёй и чудесно проводим время. | В Сочельник мы улетаем в отпуск. | В этом году Сочельник выпал на будний день."
+              explain: "La Nochebuena — Сочельник; de maravilla — чудесно."
+              noaudio: {q: "Что значит «En Nochebuena cenamos en familia y lo pasamos de maravilla»?", options: "В Сочельник мы ужинаем семьёй и чудесно проводим время. | В Сочельник мы улетаем в отпуск. | В этом году Сочельник выпал на будний день."}
+              skill: fiestas
+      - write:
+          title: Дополните и переведите
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "Si (hacer) ___ un día soleado, vamos al mar."
+              a: "hace"
+              explain: "После si — настоящее время: si hace un día soleado."
+              skill: si_presente
+            - q: "Я собираюсь поехать в горы, хотя там холодно."
+              a: "Pienso ir a la montaña aunque hace frío | Pienso ir a la montaña, aunque hace frío"
+              explain: "Pienso ir — собираюсь поехать; aunque — хотя."
+              skill: planes
+            - q: "Кроме испанского, я хочу учить итальянский."
+              a: "Además de español, quiero estudiar italiano | Además de español quiero estudiar italiano"
+              explain: "Además de — кроме."
+              skill: deseos
+      - build:
+          title: Соберите фразы
+          rule: none
+          skill: si_presente
+          items:
+            - "El viernes es festivo y pienso descansar mucho. — В пятницу праздничный день, и я собираюсь много отдыхать."
+            - "Si hay niebla, es mejor ir en tren. — Если будет туман, лучше поехать на поезде."
+
   - id: quiz
     kind: quiz
     title: "Тест: Planes y deseos"
-    goal: проверить цели темы — планы, желания, si + настоящее, праздники
-    version: 2
+    goal: проверить цели темы — планы, желания, si + настоящее, праздники, погоду и связки
+    version: 3
     check: soft
     blocks:
-      - "Это тест по теме «Planes y deseos»: двенадцать заданий."
+      - "Это тест по теме «Planes y deseos»: пятнадцать заданий."
       - cando:
-          - "рассказать о планах на отпуск и праздники"
+          - "рассказать о планах на отпуск и праздники (festivo, Nochebuena, de maravilla)"
           - "сказать, чего хочется и о чём мечтаете"
-          - "поставить условие: si + настоящее время"
-          - "понять, как в Испании празднуют Новый год и Рождество"
+          - "поставить условие: si + настоящее время; описать погоду (niebla, tormenta, soleado)"
+          - "связывать фразы: aunque, además, sin embargo, quizás, los demás"
       - write:
           title: Диктант
           format: фраза по-испански
@@ -624,6 +801,10 @@ lessons:
               options: "Я мечтаю когда-нибудь жить у моря. | Мне снилось, что я живу у моря. | Однажды я жил у моря."
               skill: deseos
               noaudio: {q: "Что значит «Sueño con vivir algún día cerca del mar»?", options: "Я мечтаю когда-нибудь жить у моря. | Мне снилось, что я живу у моря. | Однажды я жил у моря."}
+            - say: "Aunque hacía viento, lo pasamos de maravilla."
+              options: "Хотя был ветер, мы чудесно провели время. | Из-за ветра мы вернулись домой. | Ветер был только вечером."
+              skill: fiestas
+              noaudio: {q: "Что значит «Aunque hacía viento, lo pasamos de maravilla»?", options: "Хотя был ветер, мы чудесно провели время. | Из-за ветра мы вернулись домой. | Ветер был только вечером."}
       - write:
           title: Вставьте слово или форму
           format: одно слово
@@ -654,6 +835,9 @@ lessons:
               skill: si_presente
               mistakes:
                 "si lloverá nos quedamos en casa": "После si — настоящее время: si **llueve**."
+            - q: "В пятницу праздничный день."
+              a: "El viernes es festivo | Este viernes es festivo"
+              skill: fiestas
       - build:
           title: Соберите фразу
           rule: none
@@ -671,3 +855,7 @@ lessons:
         options: "длинные выходные | мост через реку | праздничный ужин"
         explain: "El puente — и мост, и длинные выходные."
         skill: fiestas
+      - q: "Какая связка переводится как «однако, тем не менее»?"
+        options: "sin embargo | además de | quizás"
+        explain: "Sin embargo — однако, тем не менее."
+        skill: planes

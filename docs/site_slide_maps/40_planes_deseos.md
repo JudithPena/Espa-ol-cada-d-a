@@ -144,12 +144,12 @@
 
 - **Цель:** договориться о поездке и написать план отпуска.
 - **Длина:** 14 шагов, около 12 минут. **Новая лексика:** нет.
-- **Интерактив:** выбор 5, ввод 4, письмо 2; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
+- **Интерактив:** выбор 5, ввод 4, письмо 2; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | I: ввод | Я похож на отца. → Me parezco a mi padre | — |
-| 2 | C: выбор | ¿Por qué ___ enfadado? ¿Qué ha pasado? → estás | — |
+| 1 | I~: диктант | на слух «Nos llevamos muy bien porque tenemos el…» → Nos llevamos muy bien porque tenemos el… | — |
+| 2 | C: выбор | Hoy no puedo salir: ___ muy cansada. → estoy | — |
 | 3 | T: dialogue | Сообщение от Ольги | — |
 | 4 | C: выбор | ¿Cuánto cuesta el hotel? → Cincuenta euros la noche. | `audio_olga` |
 | 5 | C: выбор | ¿Qué días prefiere Olga? → Del diez al diecisiete de julio. | `audio_olga` |
@@ -165,26 +165,106 @@
 
 Сигнатура: `R×2 T(dialogue) C@audio_olga×3 T(mission) HI×3 HO HC HL O`
 
-## Урок `planes_deseos/quiz` — «Тест: Planes y deseos»
+## Урок `planes_deseos/vocab_tiempo_fiestas` — «Погода для планов и праздники»
 
-- **Цель:** проверить цели темы — планы, желания, si + настоящее, праздники.
-- **Длина:** 13 шагов, около 6 минут. **Новая лексика:** нет.
-- **Интерактив:** выбор 4, ввод 7, сборка 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Цель:** выучить 8 слов про погоду, праздничные дни и Сочельник.
+- **Длина:** 17 шагов, около 6 минут. **Новая лексика:** la niebla, la tormenta, caluroso/a, lluvioso/a, soleado/a, el festivo, la Nochebuena, de maravilla.
+- **Интерактив:** выбор 4, ввод 3, пары 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 3 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | T: text + cando | Это тест по теме «Planes y deseos»: двенадцать заданий. | — |
+| 1 | T: text | Планы на отпуск и праздники всегда зависят от погоды и календаря: туман, гроза, солнечный… | — |
+| 2 | W | новое слово: la niebla — туман | — |
+| 3 | W | новое слово: la tormenta — гроза | — |
+| 4 | W | новое слово: caluroso/a — жаркий | — |
+| 5 | W | новое слово: lluvioso/a — дождливый | — |
+| 6 | W | новое слово: soleado/a — солнечный | — |
+| 7 | W | новое слово: el festivo — праздничный день | — |
+| 8 | W | новое слово: la Nochebuena — Сочельник (канун Рождества) | — |
+| 9 | W | новое слово: de maravilla — чудесно, замечательно | — |
+| 10 | M: пары | Соедините пары: 6 пар (la niebla — туман…) | — |
+| 11 | C~: выбор на слух | на слух «En Nochebuena cenamos todos juntos en c…» → В Сочельник мы все вместе ужинаем дома … | — |
+| 12 | C~: выбор на слух | на слух «Todo salió de maravilla durante el puen…» → Всё прошло чудесно во время длинных вых… | — |
+| 13 | C: выбор | Si hace un día ___ y sin nubes, vamos de excursión. → soleado | — |
+| 14 | I: ввод | Сочельник → la Nochebuena | — |
+| 15 | I: ввод | чудесно, замечательно → de maravilla | — |
+| 16 | I: ввод | жаркий (м. р.) → caluroso | — |
+| 17 | C~: выбор на слух | на слух «lluvioso, lluviosa» → дождливый | — |
+
+Сигнатура: `T(text) W×8 M C~×2 C I×3 V~`
+
+## Урок `planes_deseos/vocab_conectores_a2` — «Связки речи и уточнения»
+
+- **Цель:** выучить 8 важнейших союзов и связок уровня A2 для связной речи.
+- **Длина:** 16 шагов, около 6 минут. **Новая лексика:** quizás, aunque, además, además de, sin embargo, contra, cualquier, los demás.
+- **Интерактив:** выбор 3, ввод 3, пары 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 3 заданий.
+
+| Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
+|---|---|---|---|
+| 1 | T: text | Эти 8 связок превращают короткие фразы в свободную, взрослую речь: aunque, además, además… | — |
+| 2 | W | новое слово: quizás — возможно, может быть | — |
+| 3 | W | новое слово: aunque — хотя | — |
+| 4 | W | новое слово: además — к тому же, кроме того | — |
+| 5 | W | новое слово: además de — кроме | — |
+| 6 | W | новое слово: sin embargo — однако, тем не менее | — |
+| 7 | W | новое слово: contra — против | — |
+| 8 | W | новое слово: cualquier — любой | — |
+| 9 | W | новое слово: los demás — остальные | — |
+| 10 | M: пары | Соедините пары: 6 пар (quizás — возможно…) | — |
+| 11 | C~: выбор на слух | на слух «Puedes llamarme a cualquier hora el dom…» → Можешь позвонить мне в любое время в во… | — |
+| 12 | C~: выбор на слух | на слух «Ana ya llegó; los demás vienen en metro.» → Ана уже пришла, а остальные едут на мет… | — |
+| 13 | C: выбор | El hotel era muy bonito; ___, estaba lejos del centro. → sin embargo | — |
+| 14 | I: ввод | любой (перед существительным) → cualquier | — |
+| 15 | I: ввод | остальные → los demás | — |
+| 16 | I: ввод | однако, тем не менее → sin embargo | — |
+
+Сигнатура: `T(text) W×8 M C~×2 C I×3`
+
+## Урок `planes_deseos/drill_planes` — «Практика: планы, условия и связки»
+
+- **Цель:** закрепить pensar + инфинитив, si + настоящее время, желания и новые связки речи.
+- **Длина:** 11 шагов, около 5 минут. **Новая лексика:** нет.
+- **Интерактив:** выбор 5, ввод 3, сборка 2; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 5 заданий.
+
+| Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
+|---|---|---|---|
+| 1 | T: text | Строим живые планы на отпуск и праздники с условием si + настоящее и связками aunque, ade… | — |
+| 2 | C: выбор | Si mañana ___ tormenta, vamos al museo. → hay | — |
+| 3 | C: выбор | El verano allí es muy caluroso; ___, la playa es preciosa. → sin embargo | — |
+| 4 | C: выбор | ___ visitar Sevilla, pienso pasar dos días en Córdoba. → Además de | — |
+| 5 | C~: выбор на слух | на слух «Aunque el día es lluvioso, pienso salir…» → Хотя день дождливый, я собираюсь пойти … | — |
+| 6 | C~: выбор на слух | на слух «En Nochebuena cenamos en familia y lo p…» → В Сочельник мы ужинаем семьёй и чудесно… | — |
+| 7 | I: ввод | Si (hacer) ___ un día soleado, vamos al mar. → hace | — |
+| 8 | I: ввод | Я собираюсь поехать в горы, хотя там холодно. → Pienso ir a la montaña aunque hace frío | — |
+| 9 | I: ввод | Кроме испанского, я хочу учить итальянский. → Además de español, quiero estudiar ital… | — |
+| 10 | B: сборка | El viernes es festivo y pienso descansar mucho. | — |
+| 11 | B: сборка | Si hay niebla, es mejor ir en tren. | — |
+
+Сигнатура: `T(text) C×3 C~×2 I×3 B×2`
+
+## Урок `planes_deseos/quiz` — «Тест: Planes y deseos»
+
+- **Цель:** проверить цели темы — планы, желания, si + настоящее, праздники, погоду и связки.
+- **Длина:** 16 шагов, около 7 минут. **Новая лексика:** нет.
+- **Интерактив:** выбор 6, ввод 8, сборка 1; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
+
+| Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
+|---|---|---|---|
+| 1 | T: text + cando | Это тест по теме «Planes y deseos»: пятнадцать заданий. | — |
 | 2 | I~: диктант | на слух «Si hace buen tiempo, vamos a la playa.» → Si hace buen tiempo, vamos a la playa | — |
 | 3 | C~: выбор на слух | на слух «Pienso ahorrar para viajar a México en …» → Я собираюсь копить, чтобы поехать в Мек… | — |
 | 4 | C~: выбор на слух | на слух «Sueño con vivir algún día cerca del mar.» → Я мечтаю когда-нибудь жить у моря. | — |
-| 5 | I: ввод | Si (tú, tener) ___ tiempo, llámame. → tienes | — |
-| 6 | I: ввод | Tengo ganas ___ ver a mis padres. → de | — |
-| 7 | I: ввод | Sueño ___ tener una casa en el campo. → con | — |
-| 8 | I: ввод | ¿Dónde vas a pasar la ___? — En casa, con las doce uvas. → Nochevieja | — |
-| 9 | I: ввод | Летом я собираюсь на Майорку. (с pensar) → En verano pienso ir a Mallorca | — |
-| 10 | I: ввод | Если пойдёт дождь, останемся дома. → Si llueve, nos quedamos en casa | — |
-| 11 | B: сборка | Este puente pienso ir a la montaña con mis amigos. | — |
-| 12 | Q: тест | Si ___ mucho dinero, voy a viajar por todo el mundo. → ahorro | — |
-| 13 | Q: тест | Что значит «el puente» в разговоре о выходных? → длинные выходные | — |
+| 5 | C~: выбор на слух | на слух «Aunque hacía viento, lo pasamos de mara…» → Хотя был ветер, мы чудесно провели врем… | — |
+| 6 | I: ввод | Si (tú, tener) ___ tiempo, llámame. → tienes | — |
+| 7 | I: ввод | Tengo ganas ___ ver a mis padres. → de | — |
+| 8 | I: ввод | Sueño ___ tener una casa en el campo. → con | — |
+| 9 | I: ввод | ¿Dónde vas a pasar la ___? — En casa, con las doce uvas. → Nochevieja | — |
+| 10 | I: ввод | Летом я собираюсь на Майорку. (с pensar) → En verano pienso ir a Mallorca | — |
+| 11 | I: ввод | Если пойдёт дождь, останемся дома. → Si llueve, nos quedamos en casa | — |
+| 12 | I: ввод | В пятницу праздничный день. → El viernes es festivo | — |
+| 13 | B: сборка | Este puente pienso ir a la montaña con mis amigos. | — |
+| 14 | Q: тест | Si ___ mucho dinero, voy a viajar por todo el mundo. → ahorro | — |
+| 15 | Q: тест | Что значит «el puente» в разговоре о выходных? → длинные выходные | — |
+| 16 | Q: тест | Какая связка переводится как «однако, тем не менее»? → sin embargo | — |
 
-Сигнатура: `T(text+cando) I~ C~×2 I×6 B Q×2`
+Сигнатура: `T(text+cando) I~ C~×3 I×7 B Q×3`

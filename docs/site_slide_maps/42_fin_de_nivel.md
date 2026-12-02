@@ -37,6 +37,33 @@
 
 Сигнатура: `T(text) T(mission) C@estacion C~@estacion T(mission) C@hotel I@hotel T(mission) B C~@camino T(mission) C@farmacia×2 T(mission) I@tienda C@tienda T(mission) C@llamada×2 I@llamada`
 
+## Урок `fin_de_nivel/repaso_a2_integral` — «Большой тренажёр A2: вся грамматика»
+
+- **Цель:** повторить перед итоговым экзаменом все времена, императив, условное, сравнения и связки A2.
+- **Длина:** 16 шагов, около 7 минут. **Новая лексика:** нет.
+- **Интерактив:** выбор 8, ввод 5, сборка 2; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+
+| Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
+|---|---|---|---|
+| 1 | T: text | Финальная разминка перед итоговым проектом и экзаменом A2: соберём в одном уроке все глав… | — |
+| 2 | C: выбор | Esta mañana ___ con el médico y me ha dicho que descanse. → he hablado | — |
+| 3 | C: выбор | Cuando era pequeño, ___ pasar el verano en la granja de mis… → solía | — |
+| 4 | C: выбор | Estaba mirando el escaparate cuando de repente ___ a mi ami… → vi | — |
+| 5 | C: выбор | Camarero, ___ una copa de agua con hielo, por favor. → tráigame | — |
+| 6 | C: выбор | Me ___ cambiar esta cazadora porque me queda justa. → gustaría | — |
+| 7 | C: выбор | Si mañana ___ un día soleado, vamos de pesca al río. → hace | — |
+| 8 | C~: выбор на слух | на слух «Aunque el alquiler es carísimo, sigo vi…» → Хотя аренда очень дорогая, я всё ещё жи… | — |
+| 9 | C~: выбор на слух | на слух «En Andalucía se comen mariscos riquísim…» → В Андалусии едят вкуснейшие морепродукт… | — |
+| 10 | I: ввод | Ayer (yo, poner) ___ la ropa en la lavadora. → puse | — |
+| 11 | I: ввод | El oro es más caro ___ la plata. → que | — |
+| 12 | I: ввод | Mi abuelo dejó ___ fumar hace diez años. → de | — |
+| 13 | I: ввод | Тебе стоило бы тепло одеться. (с deberías) → Deberías abrigarte bien | — |
+| 14 | I: ввод | Если пойдёт дождь, останемся дома. → Si llueve, nos quedamos en casa | — |
+| 15 | B: сборка | Quería cambiar estos guantes porque me quedan justos. | — |
+| 16 | B: сборка | Gracias a Dios nadie se hizo daño ayer. | — |
+
+Сигнатура: `T(text) C×6 C~×2 I×5 B×2`
+
 ## Урок `fin_de_nivel/lectura` — «Un viaje inolvidable»
 
 - **Цель:** прочитать рассказ о поездке и найти в нём все времена A2.
@@ -64,12 +91,12 @@
 
 - **Цель:** рассказать о своей поездке в разговоре и письменно — итоговый проект A2.
 - **Длина:** 10 шагов, около 11 минут. **Новая лексика:** нет.
-- **Интерактив:** ввод 2, сборка 1, письмо 5; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Интерактив:** ввод 3, письмо 5; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | B: сборка | Nos entendemos sin problemas: es la misma lengua. | — |
-| 2 | I~: диктант | на слух «En Galicia llueve mucho, pero se come m…» → En Galicia llueve mucho, pero se come m… | — |
+| 1 | I: ввод | Официант (в Мексике) принесёт нам торт. → El mesero nos va a traer la torta | — |
+| 2 | I: ввод | В Барселоне говорят по-испански и по-каталански. → En Barcelona se habla español y catalán | — |
 | 3 | T: mission | Рассказ о поездке | — |
 | 4 | H: ход разговора (письмо) | Diego: ¿Cuál es el mejor viaje de tu vida? ¿Adónde fuist… → ответить от себя; образец: Fui a Valencia el verano pasado con mi … | — |
 | 5 | H: ход разговора (письмо) | Diego: ¿Y cómo era? ¿Qué tiempo hacía? → ответить от себя; образец: Era una ciudad muy bonita, con playa. H… | — |

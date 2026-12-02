@@ -644,18 +644,208 @@ lessons:
               sample: "Mi país es Ucrania. Está en el este de Europa y tiene más de treinta millones de habitantes. La capital, Kiev, está en el centro y tiene un río enorme. En el sur hay costa y playas, y en el oeste, montañas. Se come mucha sopa, pan y patatas, y el Año Nuevo se celebra con toda la familia. Cuando era pequeña, pasaba los veranos en el pueblo de mis abuelos: nadaba en el río y comía fruta todo el día. Os recomiendo visitar Leópolis: es una ciudad antigua y muy especial."
               sample_ru: "Моя страна — Украина. Она находится на востоке Европы, в ней больше тридцати миллионов жителей. Столица, Киев, — в центре, через неё течёт огромная река. На юге есть побережье и пляжи, на западе — горы. Едят много супа, хлеба и картошки, а Новый год празднуют всей семьёй. В детстве я проводила лето в деревне у бабушки с дедушкой: купалась в реке и целый день ела фрукты. Советую съездить во Львов: это старинный и совершенно особенный город."
 
+  - id: vocab_regiones_paises
+    kind: vocab
+    title: "Регионы Испании и народы мира"
+    goal: выучить 8 прилагательных про регионы Испании, континенты и культуры
+    version: 1
+    vocab:
+      - "🏛 nacional [наθьона́ль] — национальный :: En Madrid visitamos el museo nacional de arte. — В Мадриде мы посетили национальный музей искусства."
+      - "🐻 madrileño/a [мадрилэ́ньо, мадрилэ́нья] — мадридец, мадридский :: Mi mejor amigo es madrileño, nació en el centro. — Мой лучший друг мадридец, он родился в центре."
+      - "💃 andaluz / andaluza [андалу́θ, андалу́θа] — андалусец, андалусский {forms: andaluces andaluzas} :: La cocina andaluza es famosa en todo el mundo. — Андалусская кухня известна во всём мире."
+      - "🌊 catalán / catalana [катала́н, катала́на] — каталонец, каталонский {forms: catalanes catalanas} :: En Barcelona se habla español y catalán. — В Барселоне говорят по-испански и по-каталански."
+      - "🌎 sudamericano/a [судамэрика́но, судамэрика́на] — южноамериканский :: Me encanta la literatura sudamericana. — Я обожаю южноамериканскую литературу."
+      - "🗽 norteamericano/a [нортэамэрика́но, нортэамэрика́на] — американец (из США), североамериканский :: En mi clase de español hay un estudiante norteamericano. — В моей группе испанского есть студент из США."
+      - "🕌 árabe [а́рабэ] — арабский :: La Mezquita de Córdoba muestra la historia árabe de España. — Мечеть Кордовы показывает арабскую историю Испании."
+      - "🕌 indio/a [и́ндьо, и́ндья] — индиец, индийский :: Ayer cenamos en un restaurante indio muy picante. — Вчера мы ужинали в очень остром индийском ресторане."
+    blocks:
+      - "Говорим о культурном разнообразии Испании и мира: мадридский, андалусский, каталонский, южноамериканский, арабский и индийский."
+      - learn: [nacional, madrileño/a, andaluz / andaluza, catalán / catalana, sudamericano/a, norteamericano/a, árabe, indio/a]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "nacional — национальный"
+            - "madrileño/a — мадридский"
+            - "andaluz / andaluza — андалусский"
+            - "catalán / catalana — каталонский"
+            - "sudamericano/a — южноамериканский"
+            - "norteamericano/a — североамериканский"
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - say: "En el sur de España hay mucha influencia árabe en los edificios."
+              options: "На юге Испании много арабского влияния в архитектуре зданий. | На севере Испании нет старых зданий. | В Испании все здания новые."
+              explain: "Árabe — арабский."
+              noaudio: {q: "Что значит «En el sur de España hay mucha influencia árabe en los edificios»?", options: "На юге Испании много арабского влияния в архитектуре зданий. | На севере Испании нет старых зданий. | В Испании все здания новые."}
+            - say: "Ayer probamos comida india y nos pareció deliciosa."
+              options: "Вчера мы попробовали индийскую еду, и она показалась нам восхитительной. | Вчера мы ели каталонские блюда. | Индийская еда была слишком солёной."
+              explain: "Indio/a — индийский, индиец."
+              noaudio: {q: "Что значит «Ayer probamos comida india y nos pareció deliciosa»?", options: "Вчера мы попробовали индийскую еду, и она показалась нам восхитительной. | Вчера мы ели каталонские блюда. | Индийская еда была слишком солёной."}
+            - q: "Sevilla y Granada son ciudades ___ muy famosas."
+              options: "andaluzas | catalanas | madrileñas"
+              explain: "Andaluz / andaluza → andaluzas (андалусские)."
+      - write:
+          title: Напишите по-испански
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "арабский"
+              a: "árabe"
+              explain: "Árabe — арабский."
+            - q: "индийский (м. р.)"
+              a: "indio"
+              explain: "Indio — индийский, индиец."
+            - q: "каталонский (м. р.)"
+              a: "catalán"
+              explain: "Catalán — каталонский."
+    allow: [muestra, literatura, influencia]
+
+  - id: vocab_mundo_geografia
+    kind: vocab
+    title: "Национальности, великие места и обед"
+    goal: выучить 6 слов про европейские национальности, мировую географию и латиноамериканский обед
+    version: 1
+    vocab:
+      - "🇨🇭 suizo/a [суи́θо, суи́θа] — швейцарский :: El chocolate suizo es famoso en todo el mundo. — Швейцарский шоколад известен во всём мире."
+      - "🇬🇷 griego/a [грьэ́го, грьэ́га] — греческий :: Me encanta la ensalada griega en verano. — Летом я обожаю греческий салат."
+      - "🇷🇴 rumano/a [рума́но, рума́на] — румынский :: Mi vecino es rumano y habla español de maravilla. — Мой сосед румын и чудесно говорит по-испански."
+      - "🌊 el río Nilo [ри́о ни́ло] — река Нил :: El río Nilo es uno de los ríos más largos del mundo. — Река Нил — одна из самых длинных рек в мире."
+      - "🏔 el monte Everest [мо́нтэ эбэрэ́ст] — гора Эверест :: El monte Everest es la montaña más alta del planeta. — Гора Эверест — самая высокая гора на планете."
+      - "🍽 el almuerzo [альмуэ́рθо] — обед (в Лат. Ам.) :: En México y Colombia la comida del mediodía se llama almuerzo. — В Мексике и Колумбии дневной обед называется almuerzo."
+    blocks:
+      - "Завершаем географический словарь A2: швейцарский, греческий, румынский, Нил, Эверест и латиноамериканское слово **el almuerzo**."
+      - learn: [suizo/a, griego/a, rumano/a, el río Nilo, el monte Everest, el almuerzo]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "suizo/a — швейцарский"
+            - "griego/a — греческий"
+            - "rumano/a — румынский"
+            - "el río Nilo — река Нил"
+            - "el monte Everest — гора Эверест"
+            - "el almuerzo — обед (Лат. Ам.)"
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - say: "El monte Everest tiene más de ocho mil metros de altura."
+              options: "Высота горы Эверест — больше восьми тысяч метров. | Река Нил течёт в Европе. | Гора Эверест находится в Испании."
+              explain: "El monte Everest — гора Эверест; altura — высота."
+              noaudio: {q: "Что значит «El monte Everest tiene más de ocho mil metros de altura»?", options: "Высота горы Эверест — больше восьми тысяч метров. | Река Нил течёт в Европе. | Гора Эверест находится в Испании."}
+            - say: "En México tomamos el almuerzo a las dos de la tarde."
+              options: "В Мексике мы обедаем в два часа дня. | В Мексике мы ужинаем в два часа. | В Мексике мы не едим днём."
+              explain: "El almuerzo — обед в Латинской Америке."
+              noaudio: {q: "Что значит «En México tomamos el almuerzo a las dos de la tarde»?", options: "В Мексике мы обедаем в два часа дня. | В Мексике мы ужинаем в два часа. | В Мексике мы не едим днём."}
+            - q: "En Egipto pasa el ___, uno de los más largos del mundo."
+              options: "río Nilo | monte Everest | almuerzo"
+              explain: "El río Nilo — река Нил."
+      - write:
+          title: Напишите по-испански
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "греческий (м. р.)"
+              a: "griego"
+              explain: "Griego — греческий."
+            - q: "румынский (м. р.)"
+              a: "rumano"
+              explain: "Rumano — румынский."
+            - q: "обед (в Латинской Америке)"
+              a: "el almuerzo | almuerzo"
+              explain: "El almuerzo — обед."
+    allow: [planeta, Egipto]
+
+  - id: drill_hispano
+    kind: practice
+    title: "Практика: испанский в Америке и Испании"
+    goal: выучить 4 важных латиноамериканских слова и закрепить se come, географию и времена A2
+    version: 1
+    vocab:
+      - "🍽 el mesero [мэсэ́ро] — официант (в Лат. Ам.) :: En México al camarero se le llama mesero. — В Мексике официанта называют mesero."
+      - "🎂 la torta [то́рта] — торт (в Лат. Ам.; в Мексике также сэндвич) :: En Argentina comimos una torta de chocolate riquísima. — В Аргентине мы ели вкуснейший шоколадный торт."
+      - "❄️ la heladera [эладэ́ра] — холодильник (в Аргентине и Уругвае) :: Guarda la leche en la heladera, por favor. — Убери молоко в холодильник, пожалуйста."
+      - "❄️ el refrigerador [рэфрихэрадо́р] — холодильник (в Мексике и Лат. Ам.) :: En México dicen refrigerador en lugar de nevera. — В Мексике говорят refrigerador вместо nevera."
+    blocks:
+      - "Как по-разному говорят в Испании и Латинской Америке: _camarero / mesero_, _tarta / torta_, _nevera / heladera / refrigerador_!"
+      - learn: [el mesero, la torta, la heladera, el refrigerador]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "el mesero — официант (Лат. Ам.)"
+            - "la torta — торт (Лат. Ам.)"
+            - "la heladera — холодильник (Аргентина)"
+            - "el refrigerador — холодильник (Мексика)"
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - q: "En Andalucía ___ mucho aceite de oliva y mariscos."
+              options: "se comen | se come | comen se"
+              explain: "С существительным во мн. ч. (aceite y mariscos) — se comen."
+              skill: se_pasiva
+            - q: "En Argentina, ¿cómo se dice «nevera»?"
+              options: "heladera | mesero | torta"
+              explain: "В Аргентине холодильник — la heladera (в Мексике — el refrigerador)."
+              skill: hispano
+            - q: "El año pasado ___ el sur de España y probé comida andaluza."
+              options: "visité | visitaba | he visitado"
+              explain: "El año pasado — завершённое прошлое: visité."
+              skill: tiempos_a2
+            - say: "En México el mesero nos trajo el almuerzo muy rápido."
+              options: "В Мексике официант принёс нам обед очень быстро. | В Мексике мы сами готовили обед. | В Мексике мы долго ждали официанта."
+              explain: "El mesero — официант; el almuerzo — обед."
+              noaudio: {q: "Что значит «En México el mesero nos trajo el almuerzo muy rápido»?", options: "В Мексике официант принёс нам обед очень быстро. | В Мексике мы сами готовили обед. | В Мексике мы долго ждали официанта."}
+              skill: hispano
+            - say: "El monte Everest es más alto que cualquier montaña de Europa."
+              options: "Гора Эверест выше любой горы в Европе. | Гора Эверест находится в Европе. | В Европе горы выше Эвереста."
+              explain: "Cualquier — любой; más alto que — выше, чем."
+              noaudio: {q: "Что значит «El monte Everest es más alto que cualquier montaña de Europa»?", options: "Гора Эверест выше любой горы в Европе. | Гора Эверест находится в Европе. | В Европе горы выше Эвереста."}
+              skill: geografia
+      - write:
+          title: Дополните и переведите
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "En Barcelona se (hablar) ___ dos idiomas: español y catalán."
+              a: "hablan"
+              explain: "Dos idiomas (мн. ч.) → se hablan."
+              skill: se_pasiva
+            - q: "В Испании в Сочельник едят много морепродуктов."
+              a: "En España en Nochebuena se comen muchos mariscos | En Nochebuena se comen muchos mariscos en España | En España se come mucho marisco en Nochebuena"
+              explain: "Se comen muchos mariscos / se come mucho marisco."
+              skill: se_pasiva
+            - q: "Официант (в Мексике) принесёт нам торт."
+              a: "El mesero nos va a traer la torta | El mesero va a traernos la torta"
+              explain: "El mesero — официант; la torta — торт."
+              skill: hispano
+      - build:
+          title: Соберите фразы
+          rule: none
+          skill: hispano
+          items:
+            - "En Argentina la nevera se llama heladera. — В Аргентине холодильник называется heladera."
+            - "El río Nilo es uno de los más largos. — Река Нил — одна из самых длинных."
+    allow: [traernos]
+
   - id: quiz
     kind: quiz
     title: "Тест: El mundo hispano"
-    goal: проверить цели темы — испанский в разных странах, se come, география, времена
-    version: 2
+    goal: проверить цели темы — испанский в разных странах, se come, география, национальности и времена
+    version: 3
     check: soft
     blocks:
-      - "Это тест по теме «El mundo hispano»: двенадцать заданий."
+      - "Это тест по теме «El mundo hispano»: пятнадцать заданий."
       - cando:
-          - "понять, чем испанский Испании отличается от испанского Мексики"
+          - "понять, чем испанский Испании отличается от латиноамериканского (mesero, almuerzo, heladera, refrigerador)"
           - "рассказать, что принято в стране: se come, se celebra"
-          - "описать, где страна и какая в ней природа"
+          - "описать регионы, национальности и природу (andaluz, catalán, sudamericano, río Nilo)"
           - "выбрать нужное время в рассказе о стране и о себе"
       - write:
           title: Диктант
@@ -678,6 +868,10 @@ lessons:
               options: "В детстве я праздновал День мёртвых с бабушкой и дедушкой. | В этом году я впервые праздновал День мёртвых. | Бабушка с дедушкой никогда не праздновали со мной День мёртвых."
               skill: tiempos_a2
               noaudio: {q: "Что значит «Cuando era pequeño, celebraba el Día de Muertos con mis abuelos»?", options: "В детстве я праздновал День мёртвых с бабушкой и дедушкой. | В этом году я впервые праздновал День мёртвых. | Бабушка с дедушкой никогда не праздновали со мной День мёртвых."}
+            - say: "En Argentina piden una torta y guardan la leche en la heladera."
+              options: "В Аргентине заказывают торт и убирают молоко в холодильник. | В Аргентине не едят торты. | В Испании все говорят heladera."
+              skill: hispano
+              noaudio: {q: "Что значит «En Argentina piden una torta y guardan la leche en la heladera»?", options: "В Аргентине заказывают торт и убирают молоко в холодильник. | В Аргентине не едят торты. | В Испании все говорят heladera."}
       - write:
           title: Вставьте слово или форму
           format: одно слово
@@ -710,6 +904,9 @@ lessons:
               skill: tiempos_a2
               mistakes:
                 "ayer hemos cenado en un restaurante mexicano": "Ayer — indefinido: **cenamos**."
+            - q: "В Барселоне говорят по-испански и по-каталански."
+              a: "En Barcelona se habla español y catalán | En Barcelona se hablan español y catalán"
+              skill: se_pasiva
       - build:
           title: Соберите фразу
           rule: none
@@ -727,3 +924,7 @@ lessons:
         options: "fui | iba | he ido"
         explain: "El año pasado — разовое событие: fui."
         skill: tiempos_a2
+      - q: "¿Cómo se dice «camarero» en México?"
+        options: "mesero | almuerzo | heladera"
+        explain: "В Мексике официант — el mesero."
+        skill: hispano

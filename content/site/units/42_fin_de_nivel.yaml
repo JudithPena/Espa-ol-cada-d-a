@@ -140,6 +140,87 @@ lessons:
               mistakes:
                 "si hará buen tiempo voy a ir al parque": "После si — настоящее время: si **hace** buen tiempo."
 
+  - id: repaso_a2_integral
+    kind: practice
+    title: "Большой тренажёр A2: вся грамматика"
+    goal: повторить перед итоговым экзаменом все времена, императив, условное, сравнения и связки A2
+    version: 1
+    blocks:
+      - "Финальная разминка перед итоговым проектом и экзаменом A2: соберём в одном уроке все главные конструкции уровня."
+      - choose:
+          title: Времена и конструкции A2
+          free: true
+          rule: none
+          items:
+            - q: "Esta mañana ___ con el médico y me ha dicho que descanse."
+              options: "he hablado | hablé | hablaba"
+              explain: "Esta mañana (незавершённый сегодня отрезок) → Pretérito Perfecto: he hablado."
+              skill: perf_indef
+            - q: "Cuando era pequeño, ___ pasar el verano en la granja de mis abuelos."
+              options: "solía | solí | suelo"
+              explain: "Привычка в детстве: solía + инфинитив."
+              skill: imperfecto_uso
+            - q: "Estaba mirando el escaparate cuando de repente ___ a mi amiga Ana."
+              options: "vi | veía | he visto"
+              explain: "Фоновое действие (estaba mirando) + внезапное событие (vi)."
+              skill: fondo_hechos
+            - q: "Camarero, ___ una copa de agua con hielo, por favor."
+              options: "tráigame | tráeme | traes"
+              explain: "Вежливая просьба на «вы» (usted): tráigame."
+              skill: imperativo_usted
+            - q: "Me ___ cambiar esta cazadora porque me queda justa."
+              options: "gustaría | gusta | gustó"
+              explain: "Вежливое пожелание в условном наклонении: me gustaría."
+              skill: condicional
+            - q: "Si mañana ___ un día soleado, vamos de pesca al río."
+              options: "hace | hará | hacía"
+              explain: "Реальное условие: si + настоящее время (si hace)."
+              skill: si_presente
+            - say: "Aunque el alquiler es carísimo, sigo viviendo en el centro porque todo está cerca."
+              options: "Хотя аренда очень дорогая, я всё ещё живу в центре, потому что всё рядом. | Я переехал за город из-за высокой аренды. | В центре самая дешёвая аренда."
+              explain: "Aunque — хотя; carísimo — очень дорогой; seguir + герундий — продолжать делать."
+              noaudio: {q: "Что значит «Aunque el alquiler es carísimo, sigo viviendo en el centro porque todo está cerca»?", options: "Хотя аренда очень дорогая, я всё ещё живу в центре, потому что всё рядом. | Я переехал за город из-за высокой аренды. | В центре самая дешёвая аренда."}
+              skill: perifrasis
+            - say: "En Andalucía se comen mariscos riquísimos y la gente es muy agradable."
+              options: "В Андалусии едят вкуснейшие морепродукты, а люди очень приятные. | В Андалусии нет моря. | В Андалусии почти не едят рыбу."
+              explain: "Se comen — едят (мн. ч.); agradable — приятный."
+              noaudio: {q: "Что значит «En Andalucía se comen mariscos riquísimos y la gente es muy agradable»?", options: "В Андалусии едят вкуснейшие морепродукты, а люди очень приятные. | В Андалусии нет моря. | В Андалусии почти не едят рыбу."}
+              skill: se_pasiva
+      - write:
+          title: Поставьте точную форму A2
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "Ayer (yo, poner) ___ la ropa en la lavadora."
+              a: "puse"
+              explain: "Неправильное indefinido от poner (yo): puse."
+              skill: poner
+            - q: "El oro es más caro ___ la plata."
+              a: "que"
+              explain: "Сравнение: más ... que."
+              skill: comparar
+            - q: "Mi abuelo dejó ___ fumar hace diez años."
+              a: "de"
+              explain: "Dejar de + инфинитив — бросить, перестать."
+              skill: perifrasis
+            - q: "Тебе стоило бы тепло одеться. (с deberías)"
+              a: "Deberías abrigarte bien | Deberías abrigarte | Tú deberías abrigarte"
+              explain: "Совет: deberías + abrigarse."
+              skill: consejos_salud
+            - q: "Если пойдёт дождь, останемся дома."
+              a: "Si llueve, nos quedamos en casa | Si llueve, vamos a quedarnos en casa"
+              explain: "После si — настоящее время: si llueve."
+              skill: si_presente
+      - build:
+          title: Соберите итоговые фразы A2
+          rule: none
+          skill: tiempos_a2
+          items:
+            - "Quería cambiar estos guantes porque me quedan justos. — Я бы хотел поменять эти перчатки, потому что они мне впритык."
+            - "Gracias a Dios nadie se hizo daño ayer. — Слава Богу, вчера никто не пострадал."
+    allow: [descanse]
+
   - id: lectura
     kind: reading
     title: "Un viaje inolvidable"

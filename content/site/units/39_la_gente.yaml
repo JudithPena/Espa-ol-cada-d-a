@@ -647,18 +647,315 @@ lessons:
               sample: "Hola: me llamo Irina y tengo treinta años. Soy tranquila y muy sincera. Me llevo bien con todo el mundo y me encanta cocinar para mis amigos. No me gusta la música alta por la noche. Ahora estoy buscando piso porque trabajo en el centro."
               sample_ru: "Привет! Меня зовут Ирина, мне тридцать. Я спокойная и очень искренняя. Лажу со всеми и обожаю готовить для друзей. Не люблю громкую музыку по ночам. Сейчас ищу квартиру, потому что работаю в центре."
 
+  - id: vocab_caracter_a2
+    kind: vocab
+    title: "Внешность, характер и обаяние"
+    goal: выучить 8 прилагательных для яркого описания людей и характера
+    version: 1
+    vocab:
+      - "😊 agradable [аграда́бле] — приятный :: La nueva vecina es una persona muy agradable. — Новая соседка — очень приятный человек."
+      - "😒 desagradable [дэсаграда́бле] — неприятный :: Fue un momento bastante desagradable para todos. — Это был довольно неприятный момент для всех."
+      - "✨ hermoso/a [эрмо́со, эрмо́са] — красивый, прекрасный :: Tienen una hija hermosa y muy alegre. — У них красивая и очень весёлая дочь."
+      - "🧑‍🦰 pelirrojo/a [пэлирро́хо, пэлирро́ха] — рыжий / рыжая :: Mi mejor amigo es pelirrojo y tiene ojos verdes. — Мой лучший друг рыжий и с зелёными глазами."
+      - "🥰 mono/a [мо́но, мо́на] — милый, симпатичный :: ¡Qué mono es el perro de tu hermana! — Какая милая собака у твоей сестры!"
+      - "🗣️ sociable [соθья́бле] — общительный :: Laura es muy sociable y hace amigos en seguida. — Лаура очень общительная и сразу находит друзей."
+      - "🦁 valiente [балье́нтэ] — смелый :: Hay que ser valiente para cambiar de país. — Нужно быть смелым, чтобы переехать в другую страну."
+      - "🤔 raro/a [ра́ро, ра́ра] — странный, редкий :: Hoy estás muy callado, qué raro. — Сегодня ты очень молчаливый, как странно."
+    blocks:
+      - "Расширяем палитру описаний внешности и характера: приятный и неприятный, рыжий, милый, общительный, смелый и странный."
+      - learn: [agradable, desagradable, hermoso/a, pelirrojo/a, mono/a, sociable, valiente, raro/a]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "agradable — приятный"
+            - "desagradable — неприятный"
+            - "hermoso/a — красивый"
+            - "pelirrojo/a — рыжий / рыжая"
+            - "mono/a — милый"
+            - "sociable — общительный"
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - say: "Mi abuela fue una mujer muy valiente."
+              options: "Моя бабушка была очень смелой женщиной. | Моя бабушка была очень застенчивой. | Моя бабушка была рыжей."
+              explain: "Valiente — смелый."
+              noaudio: {q: "Что значит «Mi abuela fue una mujer muy valiente»?", options: "Моя бабушка была очень смелой женщиной. | Моя бабушка была очень застенчивой. | Моя бабушка была рыжей."}
+            - say: "Me parece un poco raro que no haya llamado todavía."
+              options: "Мне кажется немного странным, что он ещё не позвонил. | Мне кажется, он уже звонил. | Я рад, что он позвонил."
+              explain: "Raro/a — странный, редкий."
+              noaudio: {q: "Что значит «Me parece un poco raro que no haya llamado todavía»?", options: "Мне кажется немного странным, что он ещё не позвонил. | Мне кажется, он уже звонил. | Я рад, что он позвонил."}
+            - q: "Tu compañero me cae muy bien: es muy ___ y siempre sonríe."
+              options: "agradable | desagradable | raro"
+              explain: "Agradable — приятный."
+      - write:
+          title: Напишите по-испански
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "смелый"
+              a: "valiente"
+              explain: "Valiente — смелый."
+            - q: "странный, редкий (м. р.)"
+              a: "raro"
+              explain: "Raro — странный, редкий."
+            - q: "очень общительный человек"
+              a: "una persona muy sociable | persona muy sociable"
+              explain: "Sociable — общительный."
+    allow: [callado, haya, sonríe]
+
+  - id: vocab_caracter_negativo
+    kind: vocab
+    title: "Сложный характер, семья и настроение"
+    goal: выучить 8 слов про трудные черты характера, личное и чувство юмора
+    version: 1
+    vocab:
+      - "🤪 tonto/a [то́нто, то́нта] — глупый :: Discutimos por una cosa muy tonta. — Мы поспорили из-за очень глупой мелочи."
+      - "😵 loco/a [ло́ко, ло́ка] — сумасшедший :: Mi primo está un poco loco, siempre hace cosas raras. — Мой двоюродный брат немного сумасшедший, вечно делает странные вещи."
+      - "🪞 egoísta [эгои́ста] — эгоистичный :: No me cae bien porque es bastante egoísta. — Он мне не нравится, потому что довольно эгоистичный."
+      - "😤 maleducado/a [малэдука́до, малэдука́да] — невоспитанный :: Ese señor fue muy maleducado en la cola. — Тот мужчина вёл себя очень невоспитанно в очереди."
+      - "💔 divorciado/a [диборθья́до, диборθья́да] — разведённый :: Mi tío está divorciado desde hace cinco años. — Мой дядя в разводе уже пять лет."
+      - "🔒 personal [пэрсона́ль] — личный :: Es un asunto personal, prefiero no hablar de eso. — Это личный вопрос, предпочитаю об этом не говорить."
+      - "👨‍👩‍👧‍👦 familiar [фамилья́р] — семейный :: El domingo tenemos una comida familiar. — В воскресенье у нас семейный обед."
+      - "😄 el humor [умо́р] — юмор, настроение :: Me cae genial porque tiene mucho sentido del humor. — Он мне отлично заходит, потому что у него прекрасное чувство юмора."
+    blocks:
+      - "Слова, которые помогают честно оценить характер и описать личную и семейную жизнь."
+      - learn: [tonto/a, loco/a, egoísta, maleducado/a, divorciado/a, personal, familiar, el humor]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "tonto/a — глупый"
+            - "loco/a — сумасшедший"
+            - "egoísta — эгоистичный"
+            - "maleducado/a — невоспитанный"
+            - "divorciado/a — разведённый"
+            - "personal — личный"
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - say: "Vamos a un restaurante familiar cerca del parque."
+              options: "Мы идём в семейный ресторан рядом с парком. | Мы идём в дорогой ресторан в центре. | Мы готовим ужин дома."
+              explain: "Familiar — семейный."
+              noaudio: {q: "Что значит «Vamos a un restaurante familiar cerca del parque»?", options: "Мы идём в семейный ресторан рядом с парком. | Мы идём в дорогой ресторан в центре. | Мы готовим ужин дома."}
+            - say: "Me encanta el humor de los amigos de Diego."
+              options: "Мне очень нравится юмор друзей Диего. | Мне не нравятся друзья Диего. | Друзья Диего очень серьёзные."
+              explain: "El humor — юмор."
+              noaudio: {q: "Что значит «Me encanta el humor de los amigos de Diego»?", options: "Мне очень нравится юмор друзей Диего. | Мне не нравятся друзья Диего. | Друзья Диего очень серьёзные."}
+            - q: "Solo habla de sí mismo: es una persona muy ___."
+              options: "egoísta | generosa | sociable"
+              explain: "Egoísta — эгоистичный."
+      - write:
+          title: Напишите по-испански
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "семейный"
+              a: "familiar"
+              explain: "Familiar — семейный."
+            - q: "юмор"
+              a: "el humor | humor"
+              explain: "El humor — юмор."
+            - q: "Он разведён."
+              a: "Está divorciado | Él está divorciado"
+              explain: "С семейным положением часто используется estar: está divorciado."
+    allow: [asunto, sentido, sí]
+
+  - id: vocab_emociones_a2
+    kind: vocab
+    title: "Чувства, эмоции и настроение"
+    goal: выучить 8 глаголов и выражений про радость, злость, волнение и любовь
+    version: 1
+    vocab:
+      - "😠 de mal humor [дэ маль умо́р] — в плохом настроении :: Hoy mi jefe está de mal humor. — Сегодня мой начальник в плохом настроении."
+      - "😟 preocupar [прэокупа́р] — беспокоить :: Me preocupa mucho la salud de mi abuelo. — Меня очень беспокоит здоровье дедушки."
+      - "😰 preocuparse [прэокупа́рсэ] — беспокоиться :: Mi madre siempre se preocupa por nosotros. — Моя мама всегда беспокоится о нас."
+      - "🎉 alegrarse [алэгра́рсэ] — радоваться :: Me alegro muchísimo de verte otra vez. — Я ужасно рад видеть тебя снова."
+      - "😡 enfadarse con [энфада́рсэ кон] — сердиться, обижаться (на) {forms: enfado enfadas enfada enfadamos enfadan enfadé enfadó} :: Ayer me enfadé con mi hermano, pero ya estamos bien. — Вчера я разозлился на брата, но мы уже помирились."
+      - "😤 molestar [молэста́р] — мешать, беспокоить :: Me molesta mucho el ruido por la noche. — Мне очень мешает шум по ночам."
+      - "😖 odiar [одья́р] — ненавидеть :: Odio hacer cola en el banco. — Я терпеть не могу стоять в очереди в банке."
+      - "❤️ amar [ама́р] — любить :: Ama muchísimo a su familia y a su país. — Он безумно любит свою семью и свою страну."
+    blocks:
+      - "Учимся точно выражать сильные эмоции: радоваться, волноваться, злиться на кого-то, ненавидеть, любить и говорить «в плохом настроении»."
+      - learn: [de mal humor, preocupar, preocuparse, alegrarse, enfadarse con, molestar, odiar, amar]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "de mal humor — в плохом настроении"
+            - "preocupar — беспокоить"
+            - "preocuparse — беспокоиться"
+            - "alegrarse — радоваться"
+            - "enfadarse con — сердиться на"
+            - "molestar — мешать, беспокоить"
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - say: "Odio levantarme temprano los lunes, siempre estoy de mal humor."
+              options: "Я ненавижу рано вставать по понедельникам, всегда в плохом настроении. | Я люблю вставать рано по понедельникам. | По понедельникам я не работаю."
+              explain: "Odiar — ненавидеть; de mal humor — в плохом настроении."
+              noaudio: {q: "Что значит «Odio levantarme temprano los lunes, siempre estoy de mal humor»?", options: "Я ненавижу рано вставать по понедельникам, всегда в плохом настроении. | Я люблю вставать рано по понедельникам. | По понедельникам я не работаю."}
+            - say: "Amo la música clásica y me alegro de ir al concierto."
+              options: "Я люблю классическую музыку и рад пойти на концерт. | Мне мешает музыка. | Я обиделся и не пошёл на концерт."
+              explain: "Amar — любить; alegrarse — радоваться."
+              noaudio: {q: "Что значит «Amo la música clásica y me alegro de ir al concierto»?", options: "Я люблю классическую музыку и рад пойти на концерт. | Мне мешает музыка. | Я обиделся и не пошёл на концерт."}
+            - q: "Perdona, ¿te ___ si abro un poco la ventana?"
+              options: "molesta | enfadas | alegras"
+              explain: "¿Te molesta si...? — Тебе не мешает, если…?"
+      - write:
+          title: Напишите по-испански
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "ненавидеть (инфинитив)"
+              a: "odiar"
+              explain: "Odiar — ненавидеть."
+            - q: "любить (инфинитив на a-)"
+              a: "amar"
+              explain: "Amar — любить."
+            - q: "Сегодня он в плохом настроении."
+              a: "Hoy está de mal humor | Él está de mal humor hoy | Hoy él está de mal humor"
+              explain: "Estar de mal humor — быть в плохом настроении."
+    allow: [verte, levantarme]
+
+  - id: vocab_afecto_trato
+    kind: vocab
+    title: "Тепло, уважение и искренность"
+    goal: выучить 8 слов про нежность, уважение, честность и тёплое общение
+    version: 1
+    vocab:
+      - "😘 besar [бэса́р] — целовать :: En España se suelen besar en la mejilla al saludar. — В Испании при встрече обычно целуются в щёку."
+      - "🤗 abrazar [абраθа́р] — обнимать :: Cuando llegó del aeropuerto, abrazó a toda la familia. — Когда он приехал из аэропорта, он обнял всю семью."
+      - "🤝 respetar [рэспэта́р] — уважать :: En esta casa todos respetan las opiniones de los otros. — В этом доме все уважают мнения других."
+      - "🤥 mentir [мэнти́р] — врать, говорить неправду {forms: miento mientes miente mentimos mentís mienten mintió mintieron} :: No me gusta la gente que miente. — Я не люблю людей, которые врут."
+      - "💭 imaginar [имахина́р] — представлять себе, воображать :: No puedes imaginar lo contento que estoy. — Ты не можешь представить, как я рад."
+      - "💕 cariño [кари́ньо] — дорогой, дорогая (обращение) :: Hola, cariño, ¿cómo fue tu día? — Привет, дорогой/дорогая, как прошёл твой день?"
+      - "💌 muchos besos [му́чос бэ́сос] — целую (в конце письма) :: Nos vemos el domingo. ¡Muchos besos! — Увидимся в воскресенье. Целую!"
+      - "🏠 bienvenido/a [бьэнбэни́до, бьэнбэни́да] — добро пожаловать, желанный :: ¡Bienvenidos a nuestra casa! Pasad, por favor. — Добро пожаловать в наш дом! Проходите, пожалуйста."
+    blocks:
+      - "Тёплые испанские слова для семьи и друзей: обнимать, целовать, уважать, «дорогой/дорогая», «целую» и «добро пожаловать»."
+      - learn: [besar, abrazar, respetar, mentir, imaginar, cariño, muchos besos, bienvenido/a]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "besar — целовать"
+            - "abrazar — обнимать"
+            - "respetar — уважать"
+            - "mentir — врать"
+            - "imaginar — представлять себе"
+            - "cariño — дорогой, дорогая"
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - say: "Te escribo desde Valencia. ¡Muchos besos!"
+              options: "Пишу тебе из Валенсии. Целую! | Пишу тебе из Валенсии. С уважением. | Я скоро уезжаю из Валенсии."
+              explain: "Muchos besos — тёплое прощание в письме/сообщении («Целую!»)."
+              noaudio: {q: "Что значит «Te escribo desde Valencia. ¡Muchos besos!»?", options: "Пишу тебе из Валенсии. Целую! | Пишу тебе из Валенсии. С уважением. | Я скоро уезжаю из Валенсии."}
+            - say: "¡Bienvenida a Madrid, Ana! Me alegro muchísimo de verte."
+              options: "Добро пожаловать в Мадрид, Ана! Я ужасно рад тебя видеть. | До свидания, Ана! | Ана живёт в Мадриде."
+              explain: "¡Bienvenida! — Добро пожаловать (к женщине)."
+              noaudio: {q: "Что значит «¡Bienvenida a Madrid, Ana! Me alegro muchísimo de verte»?", options: "Добро пожаловать в Мадрид, Ана! Я ужасно рад тебя видеть. | До свидания, Ана! | Ана живёт в Мадриде."}
+            - q: "Es una persona muy sincera: nunca ___."
+              options: "miente | abraza | respeta"
+              explain: "Mentir → miente (врёт)."
+      - write:
+          title: Напишите по-испански
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "целую (в конце сообщения)"
+              a: "muchos besos | ¡Muchos besos!"
+              explain: "Muchos besos — целую."
+            - q: "Добро пожаловать! (мужчине)"
+              a: "¡Bienvenido! | Bienvenido"
+              explain: "¡Bienvenido! — Добро пожаловать!"
+            - q: "Я уважаю своих родителей."
+              a: "Respeto a mis padres | Yo respeto a mis padres"
+              explain: "Respetar a alguien — уважать кого-либо."
+    allow: [mejilla, saludar, opiniones, pasad, verte]
+
+  - id: drill_la_gente
+    kind: practice
+    title: "Практика: характер, ser / estar и эмоции"
+    goal: закрепить ser / estar с прилагательными, me cae bien и новый словарь эмоций и отношений
+    version: 1
+    blocks:
+      - "Отрабатываем тонкости описания людей: постоянный характер (ser) и настроение (estar), симпатию и живые эмоции."
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - q: "Mi compañero ___ muy sociable, pero hoy ___ de mal humor."
+              options: "es … está | está … es | es … es"
+              explain: "Черта характера — ser (es sociable), настроение сегодня — estar (está de mal humor)."
+              skill: ser_estar_adj
+            - q: "Sus primos me ___ genial porque tienen mucho humor."
+              options: "caen | cae | caigo"
+              explain: "Sus primos — мн. ч. → me caen genial."
+              skill: caer_parecer
+            - q: "Me ___ muchísimo de verte otra vez, ¡bienvenido!"
+              options: "alegro | enfado | preocupo"
+              explain: "Alegrarse de — радоваться чему-либо."
+              skill: relaciones
+            - say: "No me cae bien porque es maleducado y miente a menudo."
+              options: "Он мне не нравится, потому что невоспитанный и часто врёт. | Он мне нравится, потому что вежливый и честный. | Он мой лучший друг с детства."
+              explain: "Maleducado — невоспитанный; miente — врёт."
+              noaudio: {q: "Что значит «No me cae bien porque es maleducado y miente a menudo»?", options: "Он мне не нравится, потому что невоспитанный и часто врёт. | Он мне нравится, потому что вежливый и честный. | Он мой лучший друг с детства."}
+              skill: caracter
+            - say: "Me preocupa que estés enfadado conmigo por una cosa tonta."
+              options: "Меня беспокоит, что ты злишься на меня из-за глупости. | Я рад, что мы не поссорились. | Мне всё равно, что случилось."
+              explain: "Preocupar — беспокоить; tonto/a — глупый."
+              noaudio: {q: "Что значит «Me preocupa que estés enfadado conmigo por una cosa tonta»?", options: "Меня беспокоит, что ты злишься на меня из-за глупости. | Я рад, что мы не поссорились. | Мне всё равно, что случилось."}
+              skill: relaciones
+      - write:
+          title: Дополните и переведите
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "Ayer me (enfadarse) ___ con mi vecino por el ruido."
+              a: "enfadé"
+              explain: "Enfadarse в indefinido (yo): me enfadé."
+              skill: relaciones
+            - q: "Он очень приятный и смелый."
+              a: "Es muy agradable y valiente | Él es muy agradable y valiente"
+              explain: "Постоянные черты характера — с глаголом ser."
+              skill: ser_estar_adj
+            - q: "Мне мешает шум."
+              a: "Me molesta el ruido | A mí me molesta el ruido"
+              explain: "Molestar работает как gustar: me molesta el ruido."
+              skill: caer_parecer
+      - build:
+          title: Соберите фразы
+          rule: none
+          skill: ser_estar_adj
+          items:
+            - "Mi abuelo es muy valiente y respeta a todos. — Мой дедушка очень смелый и уважает всех."
+            - "Me alegro mucho de verte en nuestra comida familiar. — Я очень рад видеть тебя на нашем семейном обеде."
+    allow: [verte, estés, enfadado]
+
   - id: quiz
     kind: quiz
     title: "Тест: La gente"
-    goal: проверить цели темы — характер, ser / estar, me cae bien, отношения
-    version: 2
+    goal: проверить цели темы — характер, ser / estar, me cae bien, эмоции и отношения
+    version: 3
     check: soft
     blocks:
-      - "Это тест по теме «La gente»: двенадцать заданий."
+      - "Это тест по теме «La gente»: пятнадцать заданий."
       - cando:
-          - "описать характер и настроение человека"
-          - "различать ser и estar с прилагательными"
-          - "сказать, как вы ладите и на кого похожи"
+          - "описать характер и внешность человека (agradable, valiente, sociable, egoísta)"
+          - "различать ser и estar с прилагательными и говорить о настроении (de mal humor)"
+          - "выражать эмоции и отношения: alegrarse, preocuparse, enfadarse con, respetar"
           - "дать оценку: me cae bien, me parece…"
       - write:
           title: Диктант
@@ -681,6 +978,10 @@ lessons:
               options: "Я очень похож на маму, но мы не очень ладим. | Мама мне очень нравится, и мы хорошо ладим. | Я не похож на маму, но мы хорошо ладим."
               skill: caracter
               noaudio: {q: "Что значит «Me parezco mucho a mi madre, pero no nos llevamos muy bien»?", options: "Я очень похож на маму, но мы не очень ладим. | Мама мне очень нравится, и мы хорошо ладим. | Я не похож на маму, но мы хорошо ладим."}
+            - say: "Me molesta la gente maleducada y egoísta."
+              options: "Мне неприятны невоспитанные и эгоистичные люди. | Мне нравятся общительные люди. | Я рад видеть своих соседей."
+              skill: caracter
+              noaudio: {q: "Что значит «Me molesta la gente maleducada y egoísta»?", options: "Мне неприятны невоспитанные и эгоистичные люди. | Мне нравятся общительные люди. | Я рад видеть своих соседей."}
       - write:
           title: Вставьте форму
           format: одно слово
@@ -711,6 +1012,9 @@ lessons:
             - q: "Мы познакомились в университете."
               a: "Nos conocimos en la universidad"
               skill: relaciones
+            - q: "Добро пожаловать в наш дом!"
+              a: "¡Bienvenido a nuestra casa! | ¡Bienvenida a nuestra casa! | ¡Bienvenidos a nuestra casa!"
+              skill: relaciones
       - build:
           title: Соберите фразу
           rule: none
@@ -728,3 +1032,7 @@ lessons:
         options: "спорить, ссориться | обсуждать | расставаться"
         explain: "Discutir — спорить, ссориться; расставаться — separarse."
         skill: relaciones
+      - q: "Что значит «estar de mal humor»?"
+        options: "быть в плохом настроении | иметь хорошее чувство юмора | быть вежливым"
+        explain: "De mal humor — в плохом настроении."
+        skill: ser_estar_adj
