@@ -495,27 +495,282 @@ lessons:
               options: "Испанский не трудный. | Испанский очень трудный. | Испанский трудный, но интересный."
               noaudio: {q: "Что значит «El español no es difícil.»?", options: "Испанский не трудный. | Испанский очень трудный. | Испанский трудный, но интересный."}
 
+  - id: vocab_deportes_medios
+    kind: vocab
+    title: "Спорт, музыка и увлечения (interesar, esquiar, tenis, piano)"
+    goal: говорить о том, что вас интересует и восхищает (interesar, encantar), и называть виды спорта и хобби
+    version: 2
+    vocab:
+      - "🤩 encantar [энкан­та́р] — очень нравиться, обожать :: Me encanta esquiar en la montaña. — Я обожаю кататься на лыжах в горах."
+      - "🔍 interesar [интэрэса́р] — интересовать :: Me interesa mucho la música. — Меня очень интересует музыка."
+      - "⛷ esquiar [эскиа́р] — кататься на лыжах :: En invierno me gusta esquiar. — Зимой мне нравится кататься на лыжах."
+      - "🎾 el tenis [тэ́нис] — теннис :: Juego al tenis con mi hermano. — Я играю в теннис со своим братом."
+      - "🏊 la natación [натаθьо́н] — плавание :: Me encanta la natación. — Я обожаю плавание."
+      - "⛳ el golf [гольф] — гольф :: Mi jefe juega al golf el fin de semana. — Мой начальник играет в гольф на выходных."
+      - "🎹 el piano [пья́но] — пианино, фортепиано :: Me gusta escuchar música de piano. — Мне нравится слушать фортепианную музыку."
+      - "💿 el disco [ди́ско] — диск, музыкальный альбом :: Tengo muchos discos en casa. — У меня дома много дисков."
+    blocks:
+      - learn: [encantar, interesar, esquiar, el tenis]
+      - tip:
+          id: gustar_family
+          text: "Глаголы **interesar** («интересовать») и **encantar** («очень нравиться») работают точно так же, как **gustar**: _Me interesa el deporte_, _Me interesan las películas_, _Me encanta el tenis_."
+      - more:
+          title: "📖 Подробнее в разделе Грамматика"
+          text: "Все тонкости конструкции **gustar / encantar / interesar**, местоимений (_a mí me, a ti te, a él le..._) и согласия (_a mí también / tampoco_) разобраны в разделе **Грамматика → Юнит 55**."
+      - learn: [la natación, el golf, el piano, el disco]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: hobbies
+          items:
+            - say: "Me interesa mucho la natación y juego al tenis."
+              q: "Чем увлекается говорящий?"
+              options: "плаванием и теннисом | гольфом и лыжами | футболом и кино"
+              noaudio: {q: "Чем увлекается говорящий: «Me interesa mucho la natación y juego al tenis.»?", options: "плаванием и теннисом | гольфом и лыжами | футболом и кино"}
+            - say: "A mi hermana le encanta esquiar."
+              q: "Что обожает сестра?"
+              options: "кататься на лыжах | играть на пианино | слушать диски"
+              noaudio: {q: "Что обожает сестра: «A mi hermana le encanta esquiar.»?", options: "кататься на лыжах | играть на пианино | слушать диски"}
+            - q: "«Меня интересуют книги»: Me ___ los libros."
+              options: "interesan | interesa | intereso"
+              explain: "los libros — множественное число → interesan."
+              skill: gustar
+            - q: "Как сказать «Я играю в гольф»?"
+              options: "Juego al golf. | Juego el golf. | Hago al golf."
+      - match:
+          title: "Соедините пары"
+          pairs:
+            - "interesar — интересовать"
+            - "esquiar — кататься на лыжах"
+            - "el tenis — теннис"
+            - "la natación — плавание"
+            - "el piano — пианино"
+            - "el disco — диск, альбом"
+      - write:
+          title: "Напишите по-испански"
+          format: слово или фраза
+          skill: gustar
+          items:
+            - "Меня интересует музыка. => Me interesa la música | A mí me interesa la música"
+            - "плавание => la natación"
+            - "теннис => el tenis"
+    allow: [invierno, escuchar, interesan]
+
+  - id: vocab_cultura_artistas
+    kind: vocab
+    title: "Медиа и люди искусства"
+    goal: назвать радио, газету, журнал, видео, программу и творческие профессии (cantante, deportista, artista)
+    version: 2
+    vocab:
+      - "📻 la radio [ра́дьо] — радио :: Escucho la radio por la mañana. — Я слушаю радио по утрам."
+      - "📺 el programa [програ́ма] — программа, передача :: Me gusta este programa de televisión. — Мне нравится эта телепередача."
+      - "📰 el periódico [пэрьо́дико] — газета :: Mi abuelo lee el periódico cada día. — Мой дедушка читает газету каждый день."
+      - "📖 la revista [рэби́ста] — журнал :: Compro una revista de música. — Я покупаю музыкальный журнал."
+      - "🎥 el vídeo [би́дэо] — видео :: Veo vídeos en español. — Я смотрю видео на испанском."
+      - "🎤 el cantante / la cantante [канта́нтэ] — певец / певица :: Mi cantante favorita es española. — Моя любимая певица — испанка."
+      - "🏅 el deportista / la deportista [дэпорти́ста] — спортсмен / спортсменка :: Pablo es un deportista famoso. — Пабло — знаменитый спортсмен."
+      - "🎨 el artista / la artista [арти́ста] — артист, художник / артистка :: Es una artista estupenda. — Это замечательная художница."
+    blocks:
+      - learn: [la radio, el programa, el periódico, la revista]
+      - tip:
+          id: el_programa
+          text: "Обратите внимание: **el programa** — мужского рода (несмотря на -a), а слова на **-ista** (**el/la deportista**, **el/la artista**) и **el/la cantante** имеют одну форму для обоих родов — меняется только артикль!"
+      - learn: [el cantante / la cantante, el deportista / la deportista, el artista / la artista, el vídeo]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: hobbies
+          items:
+            - say: "Mi padre lee el periódico y escucha la radio."
+              q: "Что делает папа?"
+              options: "читает газету и слушает радио | читает журнал и смотрит видео | играет в теннис"
+              noaudio: {q: "Что делает папа: «Mi padre lee el periódico y escucha la radio.»?", options: "читает газету и слушает радио | читает журнал и смотрит видео | играет в теннис"}
+            - say: "Es una cantante muy simpática y un gran artista."
+              q: "О ком идёт речь?"
+              options: "о певице и артисте | о спортсмене и враче | о преподавателе и студенте"
+              noaudio: {q: "О ком речь: «Es una cantante muy simpática y un gran artista.»?", options: "о певице и артисте | о спортсмене и враче | о преподавателе и студенте"}
+            - q: "Какой артикль нужен к слову «programa»?"
+              options: "el programa | la programa | los programa"
+              explain: "Слова греческого происхождения на -ma (el programa, el problema) — мужского рода."
+            - q: "Что значит «Veo un vídeo en español.»?"
+              options: "Я смотрю видео на испанском. | Я читаю газету на испанском. | Я слушаю радио."
+      - match:
+          title: "Соедините пары"
+          pairs:
+            - "la radio — радио"
+            - "el programa — передача, программа"
+            - "el periódico — газета"
+            - "la revista — журнал"
+            - "el cantante — певец"
+            - "la deportista — спортсменка"
+      - write:
+          title: "Напишите с артиклем"
+          format: артикль + слово
+          skill: hobbies
+          items:
+            - "газета => el periódico"
+            - "журнал => la revista"
+            - "передача => el programa"
+            - "певица => la cantante"
+    allow: [escucho, escucha, mañana, este, televisión, cada, día, compro, favorita, famoso, gran]
+
+  - id: drill_gustos
+    kind: practice
+    title: "Тренажёр: gustar, encantar, interesar и кино"
+    goal: закрепить gustar/encantar/interesar во всех лицах и названия профессий кино (actor, actriz)
+    version: 2
+    vocab:
+      - "🎬 el actor [акто́р] — актёр :: Es mi actor favorito. — Это мой любимый актёр."
+      - "🎭 la actriz [актри́θ] — актриса :: Me encanta esta actriz española. — Я обожаю эту испанскую актрису."
+    blocks:
+      - learn: [el actor, la actriz]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: gustar
+          items:
+            - say: "Me encanta esta actriz, sus películas son fantásticas."
+              q: "О ком говорит собеседник?"
+              options: "об актрисе | об актёре | о певице"
+              noaudio: {q: "О ком говорит собеседник: «Me encanta esta actriz, sus películas son fantásticas.»?", options: "об актрисе | об актёре | о певице"}
+            - say: "A nosotros nos interesa el tenis y el cine."
+              q: "Что их интересует?"
+              options: "теннис и кино | гольф и радио | плавание и журналы"
+              noaudio: {q: "Что их интересует: «A nosotros nos interesa el tenis y el cine.»?", options: "теннис и кино | гольф и радио | плавание и журналы"}
+            - q: "A mis padres ___ gustan los programas de música."
+              options: "les | le | nos"
+              explain: "mis padres (они) → les."
+              skill: gustar_pron
+            - q: "— No me interesa el golf. — ___."
+              options: "A mí tampoco. | A mí también. | Yo tampoco me gusta."
+              explain: "Согласие с отрицанием — A mí tampoco."
+              skill: agree
+      - write:
+          title: "Переведите на испанский"
+          format: фраза по-испански
+          skill: gustar
+          items:
+            - q: "Я обожаю читать журналы."
+              a: "Me encanta leer revistas | A mí me encanta leer revistas"
+            - q: "Моей сестре нравится этот актёр."
+              a: "A mi hermana le gusta este actor | Le gusta este actor a mi hermana"
+              skill: gustar_pron
+      - build:
+          title: "Соберите фразы"
+          skill: gustar
+          items:
+            - {es: "A mí me interesa el cine y la música.", ru: "Меня интересует кино и музыка.", extra: [yo]}
+            - {es: "El fin de semana juego al tenis con amigos.", ru: "На выходных я играю в теннис с друзьями.", extra: [la]}
+    allow: [favorito, esta, este, sus]
+
+  - id: reading_gustos
+    kind: practice
+    title: "Чтение и письмо: свободное время и хобби"
+    goal: прочитать рассказ о хобби и написать 3–4 фразы о том, что вам нравится и что интересует
+    version: 2
+    blocks:
+      - reading:
+          id: read_gustos
+          title: "Мои выходные"
+          text: |
+            En mi tiempo libre me gusta hacer mucho deporte. Por la mañana leo el periódico y escucho la radio. El fin de semana juego al tenis con mi amigo Javier o hago natación. También me interesa mucho el cine español: me encantan los programas de música y ver vídeos. Mi actriz favorita es Penélope Cruz. ¿Y a ti qué te gusta hacer?
+          translation: |
+            В свободное время мне нравится много заниматься спортом. По утрам я читаю газету и слушаю радио. На выходных я играю в теннис с другом Хавьером или занимаюсь плаванием. Ещё меня очень интересует испанское кино: я обожаю музыкальные передачи и смотреть видео. Моя любимая актриса — Пенелопа Крус. А что ты любишь делать?
+      - choose:
+          title: Поняли текст?
+          source: read_gustos
+          skill: hobbies
+          items:
+            - q: "Что рассказчик делает по утрам?"
+              options: "читает газету и слушает радио | играет в гольф | смотрит фильмы"
+              explain: "Por la mañana leo el periódico y escucho la radio."
+            - q: "Каким спортом он занимается на выходных?"
+              options: "теннисом и плаванием | лыжами и футболом | баскетболом"
+              explain: "El fin de semana juego al tenis... o hago natación."
+      - compose:
+          title: "Расскажите о своих увлечениях"
+          free: true
+          skill: gustar
+          items:
+            - q: "Напишите 3 фразы: что вам нравится делать (me gusta...), что вы обожаете или чем интересуетесь (me encanta / me interesa...), и что не любите (no me gusta...)."
+              format: "Me gusta ... Me encanta ... No me gusta ..."
+              words: [8, 34]
+              checks:
+                - label: "есть me gusta / me gustan"
+                  any: [gusta, gustan]
+                - label: "есть me encanta или me interesa"
+                  any: [encanta, encantan, interesa, interesan]
+              sample: "En mi tiempo libre me gusta leer revistas y ver películas. Me encanta viajar y me interesa la música, pero no me gusta nada el golf."
+              sample_ru: "В свободное время мне нравится читать журналы и смотреть фильмы. Я обожаю путешествовать и интересуюсь музыкой, но совсем не люблю гольф."
+    allow: [mañana, escucho, favorita, Penélope, Cruz]
+
+  - id: chat_gustos
+    kind: dialogue
+    title: "Разговор: музыка, спорт и кино"
+    goal: обсудить хобби, любимых артистов и выразить согласие/несогласие в диалоге
+    version: 2
+    blocks:
+      - mission:
+          id: m_gustos_chat
+          title: "Общие интересы"
+          text: "Лусия расспрашивает вас о спорте, музыке и кино."
+      - chat:
+          id: lucia_gustos
+          title: "С Лусией"
+          with: Lucía
+          skill: gustar
+          turns:
+            - say: "¡Hola! ¿Te interesa el deporte? ¿Qué te gusta hacer? | Привет! Тебя интересует спорт? Что ты любишь делать?"
+              task: "Скажите, что любите теннис, плавание или кататься на лыжах."
+              format: Me gusta ... / Me encanta ...
+              write: "Me gusta el tenis | Me encanta el tenis | Me gusta la natación | Me encanta la natación | Me gusta esquiar | Me encanta esquiar | Me gusta nadar | Me gusta el deporte"
+              skill: hobbies
+            - say: "¡Qué bien! A mí me encanta la música y escucho la radio. ¿Y a ti? | Как здорово! Я обожаю музыку и слушаю радио. А ты?"
+              task: "Ответьте: «Мне тоже нравится музыка»."
+              build: "A mí también me gusta la música."
+              ru: "Мне тоже нравится музыка."
+              extra: [tampoco]
+              skill: agree
+            - say: "No me gusta nada el golf. ¿Y a ti? | Мне совсем не нравится гольф. А тебе?"
+              task: "Согласитесь с отрицанием («Мне тоже нет»)."
+              choose: "A mí tampoco. | A mí también. | Yo también."
+              explain: "Согласие с отрицательным высказыванием — A mí tampoco."
+              skill: agree
+            - say: "¡Tenemos los mismos gustos! Hasta luego. | У нас одинаковые вкусы! До встречи."
+    allow: [escucho, mismos, gustos]
+
   - id: quiz
     kind: quiz
     title: Мне нравится
     goal: рассказать о хобби, сказать, что нравится, и согласиться или не согласиться
-    version: 3
+    version: 4
     check: soft
     blocks:
       - "Тест по теме «Мне нравится»."
       - cando:
-          - "рассказать о хобби: En mi tiempo libre leo, bailo..."
-          - "сказать, что нравится: me gusta, me gustan, me encanta"
+          - "рассказать о хобби, спорте и медиа (tenis, natación, esquiar, periódico, radio, vídeo)"
+          - "сказать, что нравится или интересует: me gusta, me encanta, me interesa"
           - "согласиться или нет: a mí también, a mí tampoco, a mí sí, a mí no"
       - match:
           title: Соедините пары
           rule: none
           pairs:
             - "bailar — танцевать"
-            - "la playa — пляж"
-            - "el fin de semana — выходные"
+            - "esquiar — кататься на лыжах"
+            - "el periódico — газета"
+            - "la revista — журнал"
+            - "la cantante — певица"
             - "a mí también — мне тоже"
-            - "buscar — искать"
+      - choose:
+          title: "Проверка на слух"
+          items:
+            - say: "A mi hermano le interesa el tenis y la natación."
+              q: "Чем интересуется брат?"
+              options: "теннисом и плаванием | гольфом и футболом | кино и радио"
+              skill: hobbies
+              noaudio: {q: "Чем интересуется брат: «A mi hermano le interesa el tenis y la natación.»?", options: "теннисом и плаванием | гольфом и футболом | кино и радио"}
+            - say: "Es una actriz española muy simpática."
+              q: "О ком идёт речь?"
+              options: "об испанской актрисе | об испанском актёре | об испанской певице"
+              skill: hobbies
+              noaudio: {q: "О ком идёт речь: «Es una actriz española muy simpática.»?", options: "об испанской актрисе | об испанском актёре | об испанской певице"}
       - write:
           title: Скажите по-испански
           format: фраза по-испански
@@ -528,6 +783,13 @@ lessons:
               a: "A mi hermano le gustan los coches | Le gustan los coches a mi hermano"
               skill: gustar
               mistakes: {"a mi hermano le gusta los coches": "Машин много — **gustan**.", "mi hermano gusta los coches": "О другом человеке — **a mi hermano le gustan**."}
+            - q: "Скажите: «Меня интересует этот журнал»."
+              a: "Me interesa esta revista | A mí me interesa esta revista"
+              skill: gustar
+      - build:
+          title: "Соберите фразу"
+          items:
+            - {es: "Me encanta escuchar la radio por la mañana.", ru: "Я обожаю слушать радио по утрам.", extra: [encantan], skill: encanta}
     quiz:
       - q: "Me ___ los perros."
         options: "gustan | gusta | gusto"
@@ -545,3 +807,8 @@ lessons:
       - q: Как спросить «Что ты любишь делать?»
         options: "¿Qué te gusta hacer? | ¿Qué haces gusta? | ¿Qué te gustas hacer?"
         skill: hobbies
+      - q: "Какой артикль у слова «programa»?"
+        options: "el programa | la programa | las programa"
+        explain: "Слово el programa — мужского рода."
+        skill: hobbies
+    allow: [esta, escuchar, mañana]

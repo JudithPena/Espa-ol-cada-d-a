@@ -550,27 +550,328 @@ lessons:
         options: "tapas | sopa | arroz"
         source: spain
 
+  - id: vocab_menu
+    kind: vocab
+    title: "В ресторане: меню дня, напитки и десерт"
+    goal: понять меню ресторана (menú del día, bebida, agua mineral, ensalada mixta, vino tinto, postre) и вежливые фразы заказа
+    version: 2
+    vocab:
+      - "🥤 la bebida [бэби́да] — напиток :: ¿Qué bebida quieres tomar? — Какой напиток ты хочешь?"
+      - "💧 el agua mineral [а́гуа минэра́ль] — минеральная вода :: Quiero un agua mineral sin gas. — Я хочу минеральную воду без газа."
+      - "🥗 la ensalada mixta [энсала́да ми́кста] — смешанный салат :: De primero, una ensalada mixta. — На первое — смешанный салат."
+      - "📋 el menú [мэну́] — меню (el menú del día — меню дня) :: El menú del día es barato. — Меню дня недорогое."
+      - "🍮 el postre [по́стрэ] — десерт (de postre — на десерт) :: ¿Qué hay de postre? — Что есть на десерт?"
+      - "🍷 el vino tinto [би́но ти́нто] — красное вино :: Para mí, una copa de vino tinto. — Мне бокал красного вина."
+      - "👩‍🍳 preparar [прэпара́р] — готовить, подготавливать :: Hoy preparo una ensalada mixta. — Сегодня я готовлю смешанный салат."
+      - "🤵 ¿Qué desean? [кэ дэсэ́ан] — Что вы желаете? (вежливо) :: Buenas tardes, ¿qué desean tomar? — Добрый день, что вы желаете?"
+    blocks:
+      - learn: [la bebida, el agua mineral, la ensalada mixta, el menú]
+      - tip:
+          id: menu_esp
+          text: "**El menú del día** в Испании включает первое блюдо (_de primero_), второе (_de segundo_), напиток (_bebida_) и десерт (_de postre_) или кофе. Вода бывает **con gas** (с газом) и **sin gas** (без газа)."
+      - more:
+          title: "📖 Подробнее в разделе Грамматика"
+          text: "Определённые и неопределённые артикли (в том числе **el agua** женского рода) и исчисляемые/неисчисляемые продукты разобраны в разделе **Грамматика → Юнит 5 и Юнит 10**."
+      - learn: [el postre, el vino tinto, preparar, "¿Qué desean?"]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: order_food
+          items:
+            - say: "Buenas tardes, ¿qué desean? ¿El menú del día?"
+              q: "Кто произносит эту фразу?"
+              options: "официант в ресторане | врач в больнице | преподаватель в школе"
+              noaudio: {q: "Кто произносит: «Buenas tardes, ¿qué desean? ¿El menú del día?»?", options: "официант в ресторане | врач в больнице | преподаватель в школе"}
+            - say: "Para mí, agua mineral sin gas y ensalada mixta."
+              q: "Что заказывает гость?"
+              options: "минеральную воду без газа и смешанный салат | красное вино и суп | кофе и тост"
+              noaudio: {q: "Что заказывает гость: «Para mí, agua mineral sin gas y ensalada mixta.»?", options: "минеральную воду без газа и смешанный салат | красное вино и суп | кофе и тост"}
+            - q: "Как сказать «на десерт»?"
+              options: "de postre | de primero | de bebida"
+            - q: "Что значит «el vino tinto»?"
+              options: "красное вино | белое вино | минеральная вода"
+      - match:
+          title: "Соедините пары"
+          pairs:
+            - "la bebida — напиток"
+            - "el menú del día — меню дня"
+            - "el postre — десерт"
+            - "el vino tinto — красное вино"
+            - "preparar — готовить"
+            - "¿Qué desean? — Что вы желаете?"
+      - write:
+          title: "Напишите по-испански"
+          format: слово или фраза
+          skill: order_food
+          items:
+            - "напиток => la bebida"
+            - "десерт => el postre"
+            - "минеральная вода => el agua mineral | agua mineral"
+    allow: [sin, gas, barato, copa, día]
+
+  - id: vocab_platos
+    kind: vocab
+    title: "Основные блюда и продукты"
+    goal: назвать стейк, тунца, пасту, пиццу, гамбургер, картофель фри, масло и йогурт
+    version: 2
+    vocab:
+      - "🥩 el filete [филэ́тэ] — стейк, филе :: Quiero un filete con patatas fritas. — Я хочу стейк с картофелем фри."
+      - "🐟 el atún [ату́н] — тунец :: La ensalada de atún está muy buena. — Салат с тунцом очень вкусный."
+      - "🍝 la pasta [па́ста] — паста, макароны :: Comemos pasta los domingos. — По воскресеньям мы едим пасту."
+      - "🍕 la pizza [пи́ца] — пицца :: La pizza está caliente y muy buena. — Пицца горячая и очень вкусная."
+      - "🍔 la hamburguesa [амбургэ́са] — гамбургер :: Mi hermano quiere una hamburguesa. — Мой брат хочет гамбургер."
+      - "🍟 las patatas fritas [пата́тас фри́тас] — картофель фри :: ¿Quieres patatas fritas o ensalada? — Ты хочешь картофель фри или салат?"
+      - "🧈 la mantequilla [мантэки́йа] — сливочное масло :: Desayuno tostada con mantequilla. — Я завтракаю тостом со сливочным маслом."
+      - "🥣 el yogur [йогу́р] — йогурт :: De postre tomo un yogur. — На десерт я ем йогурт."
+    blocks:
+      - learn: [el filete, el atún, la pasta, la pizza]
+      - learn: [la hamburguesa, las patatas fritas, la mantequilla, el yogur]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: food
+          items:
+            - say: "De segundo quiero un filete con patatas fritas."
+              q: "Что заказывают на второе?"
+              options: "стейк с картофелем фри | салат с тунцом | пасту и пиццу"
+              noaudio: {q: "Что заказывают на второе: «De segundo quiero un filete con patatas fritas.»?", options: "стейк с картофелем фри | салат с тунцом | пасту и пиццу"}
+            - say: "Desayuno una tostada con mantequilla y un yogur."
+              q: "Что на завтрак?"
+              options: "тост со сливочным маслом и йогурт | гамбургер и кофе | пицца и чай"
+              noaudio: {q: "Что на завтрак: «Desayuno una tostada con mantequilla y un yogur.»?", options: "тост со сливочным маслом и йогурт | гамбургер и кофе | пицца и чай"}
+            - q: "Какое из этих блюд — рыба?"
+              options: "el atún | el filete | la mantequilla"
+            - q: "Что заказывает брат: «Mi hermano quiere una hamburguesa y una pizza.»?"
+              options: "гамбургер и пиццу | стейк и йогурт | салат и пасту"
+      - match:
+          title: "Соедините пары"
+          pairs:
+            - "el filete — стейк, филе"
+            - "el atún — тунец"
+            - "la pasta — паста"
+            - "las patatas fritas — картофель фри"
+            - "la mantequilla — сливочное масло"
+            - "el yogur — йогурт"
+      - write:
+          title: "Напишите с артиклем"
+          format: артикль + слово
+          skill: food
+          items:
+            - "стейк => el filete"
+            - "тунец => el atún"
+            - "сливочное масло => la mantequilla"
+            - "йогурт => el yogur"
+    allow: [domingos, caliente]
+
+  - id: vocab_dulce_mesa
+    kind: vocab
+    title: "Десерты и столовые приборы"
+    goal: назвать мороженое, торт, печенье, дыню, сладкий вкус и посуду (taza, cuchillo, cuchara)
+    version: 2
+    vocab:
+      - "🍨 el helado [эла́до] — мороженое :: De postre quiero un helado. — На десерт я хочу мороженое."
+      - "🍰 el pastel [пастэ́ль] — торт, пирожное :: El pastel está muy bueno. — Торт очень вкусный."
+      - "🍪 la galleta [гайэ́та] — печенье (мн. ч. las galletas) :: Tomo café con galletas. — Я пью кофе с печеньем."
+      - "🍈 el melón [мэло́н] — дыня :: El melón es una fruta muy dulce. — Дыня — очень сладкий фрукт."
+      - "🍬 dulce [ду́льθэ] — сладкий :: El pastel es muy dulce. — Торт очень сладкий."
+      - "☕ la taza [та́θа] — чашка :: Quiero una taza de té. — Я хочу чашку чая."
+      - "🔪 el cuchillo [кучи́йо] — нож :: El cuchillo está al lado del plato. — Нож рядом с тарелкой."
+      - "🥄 la cuchara [куча́ра] — ложка :: Necesito una cuchara para la sopa. — Мне нужна ложка для супа."
+    blocks:
+      - learn: [el helado, el pastel, la galleta, el melón]
+      - learn: [dulce, la taza, el cuchillo, la cuchara]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: food
+          items:
+            - say: "Para mí, una taza de té y dos galletas."
+              q: "Что просит гость?"
+              options: "чашку чая и два печенья | мороженое и дыню | торт и кофе"
+              noaudio: {q: "Что просит гость: «Para mí, una taza de té y dos galletas.»?", options: "чашку чая и два печенья | мороженое и дыню | торт и кофе"}
+            - say: "El melón es muy dulce y bueno."
+              q: "О чём идёт речь?"
+              options: "о дыне | о торте | о ложке"
+              noaudio: {q: "О чём речь: «El melón es muy dulce y bueno.»?", options: "о дыне | о торте | о ложке"}
+            - q: "Чем едят суп?"
+              options: "con la cuchara | con el cuchillo | con la taza"
+      - match:
+          title: "Соедините пары"
+          pairs:
+            - "el helado — мороженое"
+            - "el pastel — торт, пирожное"
+            - "la galleta — печенье"
+            - "el melón — дыня"
+            - "el cuchillo — нож"
+            - "la cuchara — ложка"
+      - write:
+          title: "Напишите по-испански"
+          format: слово с артиклем или слово
+          skill: food
+          items:
+            - "мороженое => el helado"
+            - "чашка => la taza"
+            - "сладкий => dulce"
+            - "ложка => la cuchara"
+    allow: [plato, necesito]
+
+  - id: drill_comida
+    kind: practice
+    title: "Тренажёр: заказ в ресторане и глаголы на -er / -ir"
+    goal: уверенно заказывать еду (¿Me pone...? / Póngame...), просить приборы и спрягать глаголы
+    version: 2
+    vocab:
+      - "🍴 el tenedor [тэнэдо́р] — вилка :: Perdone, necesito un tenedor. — Извините, мне нужна вилка."
+    blocks:
+      - learn: [el tenedor]
+      - tip:
+          id: me_pone
+          text: "В испанских барах и кафе чаще всего заказывают фразами **¿Me pone...?** («Не подадите мне...?») или **Póngame...** («Подайте мне...»): _¿Me pone un agua mineral?_ _Póngame un bocadillo de queso._"
+      - choose:
+          title: "На слух и по смыслу"
+          skill: order_food
+          items:
+            - say: "Perdone, ¿me pone una taza de café y un pastel?"
+              q: "Что просит гость?"
+              options: "чашку кофе и пирожное | стакан воды и суп | красное вино и стейк"
+              noaudio: {q: "Что просит гость: «Perdone, ¿me pone una taza de café y un pastel?»?", options: "чашку кофе и пирожное | стакан воды и суп | красное вино и стейк"}
+            - say: "Necesito un cuchillo y un tenedor, por favor."
+              q: "Какие приборы просит гость?"
+              options: "нож и вилку | ложку и чашку | вилку и ложку"
+              noaudio: {q: "Какие приборы просит гость: «Necesito un cuchillo y un tenedor, por favor.»?", options: "нож и вилку | ложку и чашку | вилку и ложку"}
+            - q: "Nosotros ___ pasta y ___ agua mineral."
+              options: "comemos / bebemos | como / bebo | comen / beben"
+              explain: "С nosotros глаголы на -er получают окончание -emos."
+              skill: present_er_ir
+            - q: "La pizza está muy ___."
+              options: "buena | bien | bueno"
+              explain: "Какая еда (прилагательное) — buena."
+              skill: bueno_bien
+      - write:
+          title: "Закажите по-испански"
+          format: фраза по-испански
+          skill: order_food
+          items:
+            - q: "Попросите: «Подайте мне минеральную воду, пожалуйста»."
+              a: "¿Me pone un agua mineral, por favor? | Póngame un agua mineral, por favor | ¿Me pone agua mineral, por favor?"
+            - q: "Скажите: «На десерт я хочу мороженое»."
+              a: "De postre quiero un helado | Quiero un helado de postre"
+      - build:
+          title: "Соберите фразы"
+          skill: order_food
+          items:
+            - {es: "De primero quiero una ensalada mixta con atún.", ru: "На первое я хочу смешанный салат с тунцом.", extra: [quieres]}
+            - {es: "Perdone, ¿me pone una cuchara y un tenedor?", ru: "Извините, подадите мне ложку и вилку?", extra: [perdón]}
+    allow: [necesito, pone, póngame]
+
+  - id: reading_comida
+    kind: practice
+    title: "Чтение и письмо: обед в испанском ресторане"
+    goal: прочитать меню и рассказ об обеде и написать свой заказ в ресторане
+    version: 2
+    blocks:
+      - reading:
+          id: read_comida
+          title: "El menú del día"
+          text: |
+            Hoy comemos en un restaurante cerca del parque. El menú del día cuesta quince euros e incluye bebida y postre. De primero, yo tomo una ensalada mixta con atún y Ana toma sopa. De segundo, pedimos un filete con patatas fritas y pasta. Bebemos agua mineral y un poco de vino tinto. De postre, Ana quiere melón dulce y yo tomo un helado. ¡Todo está muy bueno!
+          translation: |
+            Сегодня мы обедаем в ресторане рядом с парком. Меню дня стоит пятнадцать евро и включает напиток и десерт. На первое я беру смешанный салат с тунцом, а Ана берёт суп. На второе мы заказываем стейк с картофелем фри и пасту. Мы пьём минеральную воду и немного красного вина. На десерт Ана хочет сладкую дыню, а я беру мороженое. Всё очень вкусно!
+      - choose:
+          title: Поняли текст?
+          source: read_comida
+          skill: order_food
+          items:
+            - q: "Что берёт на первое рассказчик?"
+              options: "смешанный салат с тунцом | суп | пасту"
+              explain: "De primero, yo tomo una ensalada mixta con atún."
+            - q: "Что берёт на десерт Ана?"
+              options: "сладкую дыню | мороженое | торт"
+              explain: "De postre, Ana quiere melón dulce."
+      - compose:
+          title: "Составьте свой заказ в ресторане"
+          free: true
+          skill: order_food
+          items:
+            - q: "Напишите 3 фразы: что вы берёте на первое (de primero), на второе (de segundo), что пьёте и что берёте на десерт (de postre)."
+              format: "De primero quiero ... De segundo ... De postre ..."
+              words: [8, 34]
+              checks:
+                - label: "есть quiero, tomo или para mí"
+                  any: [quiero, tomo, para]
+                - label: "есть название блюда или напитка"
+                  any: [ensalada, sopa, filete, pasta, pizza, pescado, pollo, agua, vino, postre, helado]
+              sample: "De primero quiero una ensalada mixta. De segundo tomo un filete con patatas fritas y bebo agua mineral. De postre quiero un helado."
+              sample_ru: "На первое я хочу смешанный салат. На второе я беру стейк с картофелем фри и пью минеральную воду. На десерт я хочу мороженое."
+    allow: [cuesta, incluye, pedimos, todo]
+
+  - id: chat_comida
+    kind: dialogue
+    title: "Разговор: заказ в ресторане"
+    goal: самостоятельно заказать меню дня, напиток и десерт у официанта
+    version: 2
+    blocks:
+      - mission:
+          id: m_comida_chat
+          title: "Обед в ресторане"
+          text: "Вы пришли на обед в ресторан в Мадриде. Официант принимает ваш заказ."
+      - chat:
+          id: cam_comida
+          title: "С официантом"
+          with: Camarero
+          skill: order_food
+          turns:
+            - say: "¡Buenas tardes! ¿Qué desean tomar de primero? | Добрый день! Что вы желаете на первое?"
+              task: "Закажите смешанный салат или суп (Para mí... / Quiero...)."
+              format: Para mí, ... / Quiero ...
+              write: "Para mí, una ensalada mixta | Quiero una ensalada mixta | Para mí, sopa | Quiero sopa | Una ensalada mixta, por favor"
+              skill: order_food
+            - say: "Muy bien. ¿Y de segundo y para beber? | Хорошо. А на второе и попить?"
+              task: "Закажите стейк с картофелем фри и минеральную воду."
+              build: "Quiero un filete con patatas fritas y agua mineral."
+              ru: "Я хочу стейк с картофелем фри и минеральную воду."
+              extra: [quieres]
+              skill: order_food
+            - say: "Perfecto. ¿Y qué quiere de postre? | Отлично. А что вы хотите на десерт?"
+              task: "Попросите мороженое или дыню."
+              choose: "De postre, un helado, por favor. | De postre, un cuchillo, por favor. | De postre, la cuenta."
+              explain: "На десерт — de postre, un helado."
+              skill: food
+            - say: "¡Ahora mismo! Que aproveche. | Сейчас принесу! Приятного аппетита."
+    allow: [perfecto, mismo, aproveche, que]
+
   - id: quiz
     kind: quiz
     title: Еда и напитки
     goal: назвать продукты и напитки, спрягать глаголы на -er и -ir и заказать в кафе
-    version: 3
+    version: 4
     check: soft
     blocks:
       - "Это тест по теме «Еда и напитки»."
       - cando:
-          - "назвать основные продукты и напитки"
+          - "назвать продукты, блюда, десерты и приборы (filete, atún, helado, cuchara, tenedor)"
           - "спрягать глаголы на -er и -ir: como, comemos; vivo, vivimos"
-          - "заказать еду в кафе и попросить счёт: Para mí..., Quiero..., La cuenta, por favor."
+          - "заказать меню дня в кафе: ¿Qué desean?, ¿Me pone...?, Para mí..., La cuenta, por favor."
       - match:
           title: Соедините пары
           rule: none
           pairs:
             - "la leche — молоко"
-            - "el pollo — курица"
-            - "beber — пить"
-            - "la cena — ужин"
+            - "el filete — стейк, филе"
+            - "el postre — десерт"
+            - "la cuchara — ложка"
+            - "el tenedor — вилка"
             - "la cuenta — счёт"
+      - choose:
+          title: "Проверка на слух"
+          items:
+            - say: "¿Me pone un agua mineral sin gas y una ensalada mixta?"
+              q: "Что заказывает гость?"
+              options: "минеральную воду без газа и смешанный салат | красное вино и стейк | кофе с молоком и печенье"
+              skill: order_food
+              noaudio: {q: "Что заказывает гость: «¿Me pone un agua mineral sin gas y una ensalada mixta?»?", options: "минеральную воду без газа и смешанный салат | красное вино и стейк | кофе с молоком и печенье"}
+            - say: "De postre tomo un yogur o un helado."
+              q: "О какой части обеда идёт речь?"
+              options: "о десерте | о первом блюде | о завтраке"
+              skill: food
+              noaudio: {q: "О чём идёт речь: «De postre tomo un yogur o un helado.»?", options: "о десерте | о первом блюде | о завтраке"}
       - write:
           title: Скажите по-испански
           format: фраза по-испански
@@ -582,6 +883,13 @@ lessons:
               a: "Bebemos agua | (Nosotros) bebemos agua"
               skill: present_er_ir
               mistakes: {"bebimos agua": "Сейчас, в настоящем: **bebemos**."}
+            - q: "Скажите: «На десерт я хочу торт»."
+              a: "De postre quiero un pastel | Quiero un pastel de postre"
+              skill: order_food
+      - build:
+          title: "Соберите фразу"
+          items:
+            - {es: "Para mí, un filete con patatas fritas.", ru: "Мне стейк с картофелем фри.", extra: [por], skill: order_food}
     quiz:
       - q: "Nosotros ___ en un restaurante."
         options: "comemos | coméis | comen"
@@ -603,3 +911,8 @@ lessons:
       - q: Что значит «el pescado»?
         options: "рыба | мясо | курица"
         skill: food
+      - q: "Чем едят суп?"
+        options: "con la cuchara | con el cuchillo | con el tenedor"
+        explain: "la cuchara — ложка, el cuchillo — нож, el tenedor — вилка."
+        skill: food
+    allow: [sin, gas, pone]
