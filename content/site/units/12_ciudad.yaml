@@ -434,28 +434,285 @@ lessons:
         options: "muy tranquilo | muy grande | muy bonito"
         source: barrio
 
+  - id: vocab_lugares
+    kind: vocab
+    title: "Куда пойти: кафе, театр, книжный и школа"
+    goal: назвать новые городские места (cafetería, teatro, discoteca, librería, colegio) и пригласить на прогулку (dar un paseo, vámonos)
+    version: 2
+    vocab:
+      - "☕ la cafetería [кафэтэри́а] — кафе, кофейня :: Voy a la cafetería con Ana. — Я иду в кофейню с Аной."
+      - "🎭 el teatro [тэа́тро] — театр :: El teatro está en el centro. — Театр в центре."
+      - "🪩 la discoteca [дискотэ́ка] — дискотека, клуб :: La discoteca está cerca del bar. — Дискотека рядом с баром."
+      - "📖 la librería [либрэри́а] — книжный магазин :: Hay una librería al lado del banco. — Рядом с банком есть книжный магазин."
+      - "🏫 el colegio [колэ́хьо] — школа :: Mi sobrino va al colegio a pie. — Мой племянник ходит в школу пешком."
+      - "🎁 dar [дар] — давать :: Vamos a dar un paseo. — Пойдём прогуляемся."
+      - "🚶 el paseo [пасэ́о] — прогулка (dar un paseo — прогуляться) :: Es bonito dar un paseo por el parque. — Приятно прогуляться по парку."
+      - "🏃 ¡Vámonos! [ба́монос] — Пошли! Поехали! :: ¡Vámonos al cine! — Пошли в кино!"
+    blocks:
+      - learn: [la cafetería, el teatro, la discoteca, la librería]
+      - tip:
+          id: libreria_biblio
+          text: "Не путайте: **la librería** — книжный магазин (где покупают книги), а **la biblioteca** — библиотека (где книги берут читать)."
+      - more:
+          title: "📖 Подробнее в разделе Грамматика"
+          text: "Спряжение глагола **ir**, предлоги движения **a / en / por** и слияние **a + el = al** подробно разобраны в разделе **Грамматика → Юнит 50**."
+      - learn: [el colegio, dar, el paseo, ¡Vámonos!]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: city_places
+          items:
+            - say: "Hay una librería al lado del teatro."
+              q: "Что находится рядом с театром?"
+              options: "книжный магазин | библиотека | дискотека"
+              noaudio: {q: "Что находится рядом с театром: «Hay una librería al lado del teatro.»?", options: "книжный магазин | библиотека | дискотека"}
+            - say: "¡Vámonos a la cafetería!"
+              q: "Куда вас зовут?"
+              options: "в кофейню | в школу | в театр"
+              noaudio: {q: "Куда вас зовут: «¡Vámonos a la cafetería!»?", options: "в кофейню | в школу | в театр"}
+            - q: "Где учатся дети?"
+              options: "en el colegio | en la discoteca | en la librería"
+            - q: "Как сказать «прогуляться»?"
+              options: "dar un paseo | ir en tren | estar en casa"
+      - match:
+          title: "Соедините пары"
+          pairs:
+            - "la cafetería — кофейня"
+            - "el teatro — театр"
+            - "la discoteca — дискотека"
+            - "la librería — книжный магазин"
+            - "el colegio — школа"
+            - "¡Vámonos! — Пошли!"
+      - write:
+          title: "Напишите по-испански"
+          format: слово с артиклем или фраза
+          skill: city_places
+          items:
+            - "театр => el teatro"
+            - "книжный магазин => la librería"
+            - "школа => el colegio"
+            - "прогулка => el paseo"
+    allow: [por]
+
+  - id: vocab_transporte_ext
+    kind: vocab
+    title: "Транспорт, расстояния и глаголы движения"
+    goal: назвать корабль, мотоцикл, общественный транспорт, расстояния (kilómetro) и глаголы coger, andar, caminar
+    version: 2
+    vocab:
+      - "🚢 el barco [ба́рко] — корабль, лодка :: Vamos a la isla en barco. — Мы плывём на остров на корабле."
+      - "🏍 la moto [мо́то] — мотоцикл :: Mi hermano va al trabajo en moto. — Мой брат ездит на работу на мотоцикле."
+      - "🚊 el transporte [транспо́ртэ] — транспорт :: El metro es un transporte muy cómodo. — Метро — очень удобный транспорт."
+      - "🏛 público/a [пу́блико, пу́блика] — общественный, публичный :: Uso el transporte público. — Я пользуюсь общественным транспортом."
+      - "📏 el kilómetro [кило́мэтро] — километр :: La estación está a dos kilómetros. — Вокзал в двух километрах."
+      - "➡️ derecho/a [дэрэ́чо, дэрэ́ча] — правый :: El banco está en el lado derecho. — Банк на правой стороне."
+      - "⬅️ izquierdo/a [иθкьэ́рдо, иθкьэ́рда] — левый :: La farmacia está en el lado izquierdo. — Аптека на левой стороне."
+      - "🚌 coger [кохэ́р] — брать, садиться (на транспорт) :: Es cómodo coger el autobús o el metro. — Удобно сесть на автобус или метро."
+    blocks:
+      - learn: [el barco, la moto, el transporte, público/a]
+      - learn: [el kilómetro, derecho/a, izquierdo/a, coger]
+      - tip:
+          id: dist_coger
+          text: "Расстояние передаётся через **estar a + число + kilómetros**: _El parque está a dos kilómetros._ В Испании «сесть на автобус / метро / поезд» — **coger el autobús / el metro / el tren**."
+      - choose:
+          title: "На слух и по смыслу"
+          skill: transport
+          items:
+            - say: "La estación está a dos kilómetros."
+              q: "Как далеко вокзал?"
+              options: "в двух километрах | рядом с домом | в десяти километрах"
+              noaudio: {q: "Как далеко вокзал: «La estación está a dos kilómetros.»?", options: "в двух километрах | рядом с домом | в десяти километрах"}
+            - say: "Mi amigo va a la universidad en moto."
+              q: "На чём друг ездит в университет?"
+              options: "на мотоцикле | на корабле | на велосипеде"
+              noaudio: {q: "На чём друг ездит: «Mi amigo va a la universidad en moto.»?", options: "на мотоцикле | на корабле | на велосипеде"}
+            - q: "Как сказать «общественный транспорт»?"
+              options: "el transporte público | el transporte derecho | el transporte izquierdo"
+            - q: "Как сказать «сесть на автобус» (в Испании)?"
+              options: "coger el autobús | estar el autobús | ser el autobús"
+      - match:
+          title: "Соедините пары"
+          pairs:
+            - "el barco — корабль"
+            - "la moto — мотоцикл"
+            - "el transporte público — общественный транспорт"
+            - "el kilómetro — километр"
+            - "derecho — правый"
+            - "izquierdo — левый"
+      - write:
+          title: "Напишите по-испански"
+          format: фраза по-испански
+          skill: transport
+          items:
+            - "на корабле => en barco"
+            - "на мотоцикле => en moto"
+            - "Вокзал в двух километрах. => La estación está a dos kilómetros | La estación está a 2 kilómetros"
+    allow: [isla, uso, lado]
+
+  - id: drill_ciudad
+    kind: practice
+    title: "Тренажёр: идти, ехать и гулять по городу"
+    goal: закрепить ir + a/al, транспорт и глаголы ходьбы (andar, caminar)
+    version: 2
+    vocab:
+      - "🚶 andar [анда́р] — ходить, идти пешком :: Ando al trabajo cada día. — Я хожу на работу пешком каждый день."
+      - "🥾 caminar [камина́р] — идти пешком, гулять :: Camino por el parque con mi perro. — Я гуляю по парку со своей собакой."
+    blocks:
+      - learn: [andar, caminar]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: ir_a
+          items:
+            - say: "Ando al trabajo cada día."
+              q: "Как говорящий добирается до работы?"
+              options: "ходит пешком каждый день | ездит на метро | ездит на мотоцикле"
+              noaudio: {q: "Что значит «Ando al trabajo cada día.»?", options: "ходит пешком каждый день | ездит на метро | ездит на мотоцикле"}
+            - say: "Camino por el parque con mi perro."
+              q: "Что делает говорящий?"
+              options: "гуляет по парку с собакой | идёт в кино с другом | едет в театр"
+              noaudio: {q: "Что значит «Camino por el parque con mi perro.»?", options: "гуляет по парку с собакой | идёт в кино с другом | едет в театр"}
+            - q: "Vamos ___ teatro en metro."
+              options: "al | a la | en el"
+              explain: "el teatro — мужской род: a + el = al."
+            - q: "Mi hermana va ___ librería a pie."
+              options: "a la | al | en la"
+              explain: "la librería — женский род: a la librería."
+            - q: "El aeropuerto está ___ diez kilómetros del centro."
+              options: "a | en | con"
+              explain: "Расстояние — estar a + kilómetros."
+              skill: transport
+            - q: "«Я гуляю по парку»: ___ por el parque."
+              options: "Camino | Voy en coche | Estoy"
+      - write:
+          title: "Переведите на испанский"
+          format: фраза по-испански
+          skill: ir_a
+          items:
+            - q: "Мы идём в кофейню с друзьями."
+              a: "Vamos a la cafetería con amigos | Vamos a la cafetería con nuestros amigos | Vamos a la cafetería con los amigos"
+            - q: "Я хожу в школу пешком."
+              a: "Voy al colegio a pie | Ando al colegio | Camino al colegio"
+              skill: transport
+      - build:
+          title: "Соберите фразы"
+          skill: ir_a
+          items:
+            - {es: "Voy a la librería y luego al teatro.", ru: "Я иду в книжный магазин, а потом в театр.", extra: [el]}
+            - {es: "Vamos a dar un paseo por el parque.", ru: "Пойдём прогуляемся по парку.", extra: [en]}
+    allow: [cada, día, luego, por]
+
+  - id: reading_ciudad
+    kind: practice
+    title: "Чтение и письмо: мой маршрут по городу"
+    goal: прочитать рассказ о транспорте и любимых местах в городе и написать о своём районе
+    version: 2
+    blocks:
+      - reading:
+          id: read_ciudad
+          title: "Выходной в городе"
+          text: |
+            Vivo en un barrio tranquilo, a dos kilómetros del centro. De lunes a viernes voy al trabajo en transporte público: es muy cómodo coger el metro o el autobús. En mi calle hay una cafetería bonita, una librería y un colegio. Hoy camino por el parque y voy al teatro con mi amiga Elena. ¡Vámonos!
+          translation: |
+            Я живу в тихом районе, в двух километрах от центра. С понедельника по пятницу я езжу на работу на общественном транспорте: очень удобно сесть на метро или автобус. На моей улице есть красивая кофейня, книжный магазин и школа. Сегодня я гуляю по парку и иду в театр с подругой Еленой. Пошли!
+      - choose:
+          title: Поняли текст?
+          source: read_ciudad
+          skill: transport
+          items:
+            - q: "Как далеко от центра живёт рассказчик?"
+              options: "в двух километрах | в десяти километрах | в самом центре"
+              explain: "Vivo en un barrio tranquilo, a dos kilómetros del centro."
+            - q: "Куда он идёт сегодня с Еленой?"
+              options: "в театр | на дискотеку | на вокзал"
+              explain: "Hoy camino por el parque y voy al teatro con mi amiga Elena."
+              skill: city_places
+      - compose:
+          title: "Расскажите о своём районе и транспорте"
+          free: true
+          skill: city_places
+          items:
+            - q: "Напишите 3 фразы: какие места есть в вашем районе (hay...), куда вы ходите (voy a/al...) и на каком транспорте ездите (en metro / en autobús / a pie)."
+              format: "En mi barrio hay ... Voy al ... en ..."
+              words: [8, 32]
+              checks:
+                - label: "есть hay"
+                  any: [hay]
+                - label: "есть voy или vamos"
+                  any: [voy, vamos]
+              sample: "En mi barrio hay una cafetería, una farmacia y un parque grande. Voy al trabajo en metro y hoy voy a la librería a pie."
+              sample_ru: "В моём районе есть кофейня, аптека и большой парк. Я езжу на работу на метро, а сегодня иду в книжный магазин пешком."
+    allow: [lunes, viernes, por]
+
+  - id: chat_ciudad
+    kind: dialogue
+    title: "Разговор: куда пойдём и на чём поедем?"
+    goal: договориться с другом о прогулке по городу и выбрать транспорт
+    version: 2
+    blocks:
+      - mission:
+          id: m_ciudad_chat
+          title: "План на вечер"
+          text: "Пабло спрашивает, куда вы идёте и на чём лучше добраться."
+      - chat:
+          id: pablo_ciudad
+          title: "С Пабло"
+          with: Pablo
+          skill: ir_a
+          turns:
+            - say: "¡Hola! ¿Adónde vas ahora? | Привет! Куда ты сейчас идёшь?"
+              task: "Скажите, что идёте в кофейню, в театр или в книжный магазин."
+              format: Voy a / al ...
+              write: "Voy a la cafetería | Voy al teatro | Voy a la librería | Voy al parque | Voy al cine"
+              skill: ir_a
+            - say: "¿Está lejos? ¿Vas en metro o a pie? | Это далеко? Ты едешь на метро или идёшь пешком?"
+              task: "Скажите: «Это близко, я иду пешком»."
+              build: "Está muy cerca, voy a pie."
+              ru: "Это очень близко, я иду пешком."
+              extra: [en]
+              skill: transport
+            - say: "¡Estupendo! ¿Vamos al parque luego? | Замечательно! Пойдём потом в парк?"
+              task: "Ответьте: «Да, пойдём прогуляемся! Пошли!»."
+              choose: "Sí, vamos a dar un paseo. ¡Vámonos! | Sí, estoy en el parque. | No, soy en barco."
+              explain: "dar un paseo — прогуляться; ¡Vámonos! — Пошли!"
+              skill: city_places
+            - say: "¡Genial! ¡Vámonos! | Отлично! Пошли!"
+    allow: [luego, genial]
+
   - id: quiz
     kind: quiz
     title: Город
     goal: назвать места в городе, сказать, куда и на чём вы едете, и спросить дорогу
-    version: 3
+    version: 4
     check: soft
     blocks:
       - "Это тест по теме «Город»."
       - cando:
-          - "назвать места в городе"
+          - "назвать места в городе (farmacia, banco, cafetería, teatro, librería, colegio)"
           - "сказать, куда вы идёте: Voy al cine. Voy a la farmacia."
-          - "сказать, на чём вы едете: Voy en metro. Voy en coche. Voy a pie."
+          - "сказать, на чём вы едете и расстояние: Voy en metro, en moto, a pie; está a dos kilómetros"
           - "спросить дорогу и понять ответ"
       - match:
           title: Соедините пары
           rule: none
           pairs:
             - "la calle — улица"
-            - "el banco — банк"
-            - "el tren — поезд"
+            - "la librería — книжный магазин"
+            - "el barco — корабль"
             - "a la izquierda — налево"
             - "el barrio — район"
+            - "caminar — идти пешком, гулять"
+      - choose:
+          title: "Проверка на слух"
+          items:
+            - say: "Voy al teatro en transporte público."
+              q: "Куда и на чём едет говорящий?"
+              options: "в театр на общественном транспорте | в школу на мотоцикле | в кофейню пешком"
+              skill: transport
+              noaudio: {q: "Что значит «Voy al teatro en transporte público.»?", options: "в театр на общественном транспорте | в школу на мотоцикле | в кофейню пешком"}
+            - say: "La librería está a dos kilómetros del parque."
+              q: "Где книжный магазин?"
+              options: "в двух километрах от парка | рядом с парком | в самом парке"
+              skill: directions
+              noaudio: {q: "Что значит «La librería está a dos kilómetros del parque.»?", options: "в двух километрах от парка | рядом с парком | в самом парке"}
       - write:
           title: Скажите по-испански
           format: фраза по-испански
@@ -468,6 +725,13 @@ lessons:
               a: "Perdone, ¿hay una farmacia por aquí? | ¿Hay una farmacia por aquí? | Perdone, ¿hay una farmacia aquí?"
               skill: directions
               mistakes: {"perdon hay una farmacia por aqui": "К незнакомому человеку, чтобы привлечь внимание, — **perdone**."}
+            - q: "Скажите: «Я иду в книжный магазин пешком»."
+              a: "Voy a la librería a pie | (Yo) voy a la librería a pie"
+              skill: ir_a
+      - build:
+          title: "Соберите фразу"
+          items:
+            - {es: "El colegio está al lado de la cafetería.", ru: "Школа рядом с кофейней.", extra: [del], skill: city_places}
     quiz:
       - q: "Mañana ___ al museo. (мы)"
         options: "vamos | van | vais"
@@ -492,6 +756,10 @@ lessons:
         options: "Perdone, ... | Perdón, ... | De nada, ..."
         explain: "Словом perdone вежливо обращаются к незнакомому человеку, а словом perdón извиняются."
         skill: directions
+      - q: "Где покупают книги?"
+        options: "en la librería | en la biblioteca | en la farmacia"
+        explain: "la librería — книжный магазин; la biblioteca — библиотека."
+        skill: city_places
 
   - id: repaso
     kind: review

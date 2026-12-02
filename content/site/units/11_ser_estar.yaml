@@ -316,27 +316,269 @@ lessons:
               ru: "Скажите о себе и коллеге: «Мы из Киева, но сейчас мы в Барселоне»."
               extra: [son]
 
+  - id: vocab_social
+    kind: vocab
+    title: "Общение, состояния и связки (sentarse, saludar, creer, pues)"
+    goal: использовать слова общения и состояния (pobre, sentado, saludar, presentar, creer, contigo, pues)
+    version: 2
+    vocab:
+      - "😔 pobre [по́брэ] — бедный :: El hombre es pobre. — Этот человек бедный."
+      - "🪑 sentado/a [сэнта́до, сэнта́да] — сидящий :: Estoy sentado en el sofá. — Я сижу на диване."
+      - "⬇️ sentarse [сэнта́рсэ] — садиться :: Es cómodo sentarse en el sillón. — Удобно садиться в кресло."
+      - "🤝 presentar [прэсэнта́р] — представлять, знакомить :: Ana presenta a su hermano. — Ана знакомит со своим братом."
+      - "👋 saludar [салуда́р] — приветствовать, здороваться :: Pablo saluda a su abuelo. — Пабло здоровается со своим дедушкой."
+      - "💭 creer [крээ́р] — думать, полагать, верить :: Creo que Pablo está cansado. — Я думаю, что Пабло устал."
+      - "🫂 contigo [конти́го] — с тобой :: Estoy muy contento contigo. — Я очень доволен тобой."
+      - "💬 pues [пуэ́с] — ну, так вот :: Pues hoy estoy muy ocupado. — Ну, сегодня я очень занят."
+    blocks:
+      - learn: [pobre, sentado/a, sentarse, presentar]
+      - tip:
+          id: estar_sentado
+          text: "Чтобы сказать «я сижу», в испанском используют **estar + sentado/a**: _Estoy sentado en la silla_, _Ana está sentada en el sofá_."
+      - more:
+          title: "📖 Подробнее в разделе Грамматика"
+          text: "Полное сравнение глаголов **ser** и **estar** (качества, профессии, состояния, местоположение и изменение смысла прилагательных) смотрите в разделе **Грамматика → Юнит 41 и Юнит 44**."
+      - learn: [saludar, creer, contigo, pues]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: estar_state
+          items:
+            - say: "Estoy sentado en el sillón."
+              q: "Что делает говорящий?"
+              options: "сидит в кресле | устал | болеет"
+              noaudio: {q: "Что значит «Estoy sentado en el sillón.»?", options: "сидит в кресле | устал | болеет"}
+            - say: "Pablo saluda a su profesora."
+              q: "Что делает Пабло?"
+              options: "здоровается со своей преподавательницей | знакомит с преподавательницей | скучает"
+              noaudio: {q: "Что значит «Pablo saluda a su profesora.»?", options: "здоровается со своей преподавательницей | знакомит с преподавательницей | скучает"}
+            - q: "Как сказать «с тобой»?"
+              options: "contigo | pues | pobre"
+            - q: "«Я думаю, что он болен»: ___ que está enfermo."
+              options: "Creo | Saludo | Presento"
+      - match:
+          title: "Соедините пары"
+          pairs:
+            - "pobre — бедный"
+            - "sentarse — садиться"
+            - "presentar — представлять, знакомить"
+            - "saludar — здороваться"
+            - "contigo — с тобой"
+            - "pues — ну, так вот"
+      - write:
+          title: "Напишите по-испански"
+          format: слово или фраза
+          skill: estar_state
+          items:
+            - "Я (мужчина) сижу на диване. => Estoy sentado en el sofá | Yo estoy sentado en el sofá"
+            - "с тобой => contigo"
+            - "бедный => pobre"
+    allow: [creo, que]
+
+  - id: vocab_naturaleza
+    kind: vocab
+    title: "Мир вокруг: животные, чувства и поздравления"
+    goal: назвать животных (vaca, caballo, elefante), место (el lugar), любовь (el amor) и поздравить (¡Felicidades!)
+    version: 2
+    vocab:
+      - "❤️ el amor [амо́р] — любовь :: El amor de la familia es grande. — Любовь семьи велика."
+      - "🎉 ¡Felicidades! [фэлиθида́дэс] — Поздравляю! С праздником! :: ¡Felicidades, amigo! — Поздравляю, друг!"
+      - "📍 el lugar [луга́р] — место :: Mi casa es un lugar muy cómodo. — Мой дом — очень удобное место."
+      - "🐾 el animal [анима́ль] — животное :: El perro es un animal muy simpático. — Собака — очень милое животное."
+      - "🐄 la vaca [ба́ка] — корова :: La vaca está en el jardín. — Корова в саду."
+      - "🐎 el caballo [каба́йо] — лошадь :: El caballo es alto y fuerte. — Лошадь высокая и сильная."
+      - "🐘 el elefante [элэфа́нтэ] — слон :: El elefante es un animal muy grande. — Слон — очень большое животное."
+    blocks:
+      - learn: [el amor, ¡Felicidades!, el lugar, el animal]
+      - learn: [la vaca, el caballo, el elefante]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: ser_estar
+          items:
+            - say: "El caballo es alto y fuerte."
+              q: "Какая лошадь?"
+              options: "высокая и сильная | маленькая и грустная | старая и уставшая"
+              noaudio: {q: "Что значит «El caballo es alto y fuerte.»?", options: "высокая и сильная | маленькая и грустная | старая и уставшая"}
+            - say: "¡Felicidades! Estoy muy contento contigo."
+              q: "Что говорит собеседник?"
+              options: "Поздравляет и говорит, что очень доволен вами | Спрашивает, что случилось | Говорит, что он занят"
+              noaudio: {q: "Что значит «¡Felicidades! Estoy muy contento contigo.»?", options: "Поздравляет и говорит, что очень доволен вами | Спрашивает, что случилось | Говорит, что он занят"}
+            - q: "Какое животное самое большое?"
+              options: "el elefante | el gato | el perro"
+      - match:
+          title: "Соедините пары"
+          pairs:
+            - "el amor — любовь"
+            - "¡Felicidades! — Поздравляю!"
+            - "el lugar — место"
+            - "el animal — животное"
+            - "la vaca — корова"
+            - "el caballo — лошадь"
+      - write:
+          title: "Напишите с артиклем"
+          format: артикль + слово
+          skill: ser_estar
+          items:
+            - "слон => el elefante"
+            - "лошадь => el caballo"
+            - "корова => la vaca"
+            - "место => el lugar"
+
+  - id: drill_ser_estar
+    kind: practice
+    title: "Тренажёр: ser, estar и porque"
+    goal: уверенно различать ser и estar в контрастных парах и объяснять причины
+    version: 2
+    blocks:
+      - sort:
+          title: "ser или estar?"
+          skill: ser_estar
+          groups:
+            "ser (суть, качество)": ["el caballo es fuerte", "mi jefe es serio", "el lugar es bonito", "es ingeniero"]
+            "estar (состояние, где)": ["está sentado", "estoy cansado", "está en Valencia", "están enfermos"]
+      - choose:
+          title: "Выберите правильный вариант"
+          skill: ser_estar
+          items:
+            - q: "El elefante ___ un animal muy grande."
+              options: "es | está | hay"
+              explain: "Определение (кто/что это) — всегда ser: es un animal."
+            - q: "Ana ___ sentada en el sillón porque ___ cansada."
+              options: "está / está | es / está | está / es"
+              explain: "И положение тела (sentada), и усталость (cansada) — состояния: estar / estar."
+              skill: estar_state
+            - q: "— ¿___ estás triste? — ___ mi perro está enfermo."
+              options: "Por qué / Porque | Porque / Por qué | Qué / Porque"
+              explain: "Вопрос раздельно с ударением (¿Por qué?), ответ слитно (Porque)."
+              skill: porque
+      - write:
+          title: "Переведите на испанский"
+          format: фраза по-испански
+          skill: ser_estar
+          items:
+            - q: "Сегодня я (мужчина) доволен, потому что я дома."
+              a: "Hoy estoy contento porque estoy en casa | Estoy contento hoy porque estoy en casa"
+            - q: "Лошадь сильная, но сегодня она устала."
+              a: "El caballo es fuerte, pero hoy está cansado | El caballo es fuerte pero hoy está cansado"
+      - build:
+          title: "Соберите фразы"
+          skill: porque
+          items:
+            - {es: "Estoy sentada en el sofá porque estoy cansada.", ru: "Я сижу на диване, потому что устала.", extra: [soy]}
+            - {es: "Mi casa es un lugar cómodo y bonito.", ru: "Мой дом — удобное и красивое место.", extra: [está]}
+
+  - id: reading_ser_estar
+    kind: practice
+    title: "Чтение и письмо: как проходит мой день"
+    goal: прочитать короткий рассказ с ser и estar и написать о своём самочувствии и причине
+    version: 2
+    blocks:
+      - reading:
+          id: read_se
+          title: "Сегодняшний день Лусии"
+          text: |
+            Hola, soy Lucía. Soy profesora en Madrid y siempre estoy muy ocupada. Hoy estoy en casa, sentada en el sillón. Estoy un poco cansada porque trabajo mucho, pero estoy muy contenta. Mi hermana está en Valencia y tiene un piso nuevo. ¡Felicidades, hermana! Es un lugar fantástico.
+          translation: |
+            Привет, я Лусия. Я преподавательница в Мадриде и всегда очень занята. Сегодня я дома, сижу в кресле. Я немного устала, потому что много работаю, но я очень довольна. Моя сестра в Валенсии, у неё новая квартира. Поздравляю, сестра! Это чудесное место.
+      - choose:
+          title: Поняли текст?
+          source: read_se
+          skill: ser_estar
+          items:
+            - q: "Где сейчас Лусия?"
+              options: "дома, сидит в кресле | на работе | в Валенсии"
+              explain: "Hoy estoy en casa, sentada en el sillón."
+            - q: "Почему Лусия немного устала?"
+              options: "потому что много работает | потому что болеет | потому что скучает"
+              explain: "Estoy un poco cansada porque trabajo mucho."
+              skill: porque
+      - compose:
+          title: "Напишите о себе сегодня"
+          free: true
+          skill: ser_estar
+          items:
+            - q: "Напишите 3 фразы: кто вы (soy...), где вы сейчас и как себя чувствуете (estoy...), и почему (porque...)."
+              format: "Soy ... Ahora estoy ... porque ..."
+              words: [8, 30]
+              checks:
+                - label: "есть soy или es (ser)"
+                  any: [soy, es]
+                - label: "есть estoy или está (estar)"
+                  any: [estoy, está]
+                - label: "есть porque"
+                  any: [porque]
+              sample: "Soy estudiante. Ahora estoy en casa y estoy un poco cansado porque estudio mucho, pero estoy contento."
+              sample_ru: "Я студент. Сейчас я дома и немного устал, потому что много учусь, но я доволен."
+
+  - id: chat_ser_estar
+    kind: dialogue
+    title: "Разговор: как ты сегодня?"
+    goal: рассказать другу о настроении, объяснить причину и поздравить с новостью
+    version: 2
+    blocks:
+      - mission:
+          id: m_se_chat
+          title: "Разговор с Аной"
+          text: "Ана спрашивает, как вы себя чувствуете сегодня, и делится хорошей новостью."
+      - chat:
+          id: ana_se
+          title: "С Аной"
+          with: Ana
+          skill: estar_state
+          turns:
+            - say: "¡Hola! ¿Cómo estás hoy? | Привет! Как ты сегодня?"
+              task: "Скажите, что вы устали или заняты (или довольны)."
+              format: Hoy estoy ...
+              write: "Hoy estoy cansado | Hoy estoy cansada | Hoy estoy ocupado | Hoy estoy ocupada | Hoy estoy contento | Hoy estoy contenta | Estoy cansado | Estoy cansada | Estoy contento | Estoy contenta"
+              skill: estar_state
+            - say: "¿Por qué? ¿Qué te pasa? | Почему? Что с тобой?"
+              task: "Объясните причину с porque: «Потому что много работаю»."
+              build: "Porque trabajo mucho en la oficina."
+              ru: "Потому что я много работаю в офисе."
+              extra: [qué]
+              skill: porque
+            - say: "¡Vaya! Pues yo estoy muy contenta: ¡tengo un trabajo nuevo! | Вот как! А я очень довольна: у меня новая работа!"
+              task: "Поздравьте Ану и скажите «Как здорово!»."
+              choose: "¡Felicidades! ¡Qué bien! | ¿Qué te pasa? | Estoy enfermo."
+              explain: "¡Felicidades! — Поздравляю! ¡Qué bien! — Как здорово!"
+              skill: estar_state
+            - say: "¡Muchas gracias! Hasta luego. | Большое спасибо! До встречи."
+
   - id: quiz
     kind: quiz
     title: Ser и estar
     goal: рассказать о самочувствии, выбрать ser или estar и объяснить причину
-    version: 3
+    version: 4
     check: soft
     blocks:
       - "Это тест по теме «Состояния. Ser и estar»."
       - cando:
-          - "рассказать о своём самочувствии и настроении: Estoy cansado. Estoy contenta. Estoy enfermo."
+          - "рассказать о самочувствии и положении: Estoy cansado, Estoy sentado, Estoy contento"
           - "выбрать между ser и estar"
           - "спросить ¿Por qué? и ответить Porque..."
+          - "поздравить (¡Felicidades!) и назвать животных"
       - match:
           title: Соедините пары
           rule: none
           pairs:
             - "contento — довольный"
             - "enfermo — больной"
-            - "ocupado — занятой"
-            - "ahora — сейчас"
-            - "siempre — всегда"
+            - "sentado — сидящий"
+            - "el lugar — место"
+            - "el caballo — лошадь"
+            - "contigo — с тобой"
+      - choose:
+          title: "Проверка на слух"
+          items:
+            - say: "Hoy estoy cansado porque trabajo mucho."
+              q: "Почему говорящий устал?"
+              options: "много работает | болеет | скучает"
+              skill: porque
+              noaudio: {q: "Почему говорящий устал: «Hoy estoy cansado porque trabajo mucho.»?", options: "много работает | болеет | скучает"}
+            - say: "Mi casa es un lugar cómodo."
+              q: "Какой у говорящего дом?"
+              options: "удобное место | большое место | шумное место"
+              skill: ser_estar
+              noaudio: {q: "Что значит «Mi casa es un lugar cómodo.»?", options: "удобное место | большое место | шумное место"}
       - write:
           title: Скажите по-испански
           format: фраза по-испански
@@ -349,6 +591,13 @@ lessons:
               a: "¿Por qué estás triste? | ¿Por qué tú estás triste?"
               skill: porque
               mistakes: {"porque estas triste": "Вопрос «почему?» — два слова со значком: **¿Por qué…?**", "por que eres triste": "Состояние сейчас — **estás** triste."}
+            - q: "Скажите: «Я (мужчина) сижу в кресле»."
+              a: "Estoy sentado en el sillón | Yo estoy sentado en el sillón"
+              skill: estar_state
+      - build:
+          title: "Соберите фразу"
+          items:
+            - {es: "El elefante es un animal muy grande.", ru: "Слон — очень большое животное.", extra: [está], skill: ser_estar}
     quiz:
       - q: "Hoy ___ muy cansada."
         options: "estoy | soy | es"
@@ -370,3 +619,7 @@ lessons:
         options: "es | está | están"
         explain: "Внешность — это постоянное качество человека, поэтому её описывают с глаголом ser: Pablo es alto y moreno."
         skill: ser_estar
+      - q: "Ana ___ sentada en el sofá."
+        options: "está | es | hay"
+        explain: "Положение тела (сидеть) передаётся конструкцией estar + sentado/a: está sentada."
+        skill: estar_state
