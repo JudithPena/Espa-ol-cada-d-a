@@ -603,19 +603,286 @@ lessons:
               noaudio: {q: "«En la mochila hay unas llaves.» Где ключи?", options: "в рюкзаке | на столе | ключей нет"}
     forms: [son]
 
+  - id: drill_genero
+    kind: practice
+    title: "Тренажёр: род, артикли и новые вещи"
+    goal: безошибочно выбирать el/la и un/una, помнить исключения (el día, el mapa, la foto, la mano) и знать слово el bus
+    version: 2
+    vocab:
+      - "🚌 el bus [бус] — автобус :: Es un bus. — Это автобус."
+    blocks:
+      - learn: [el bus]
+      - tip:
+          id: gen_ref
+          text: "Определённый артикль (**el / la**) указывает на конкретный или уже известный предмет, неопределённый (**un / una**) — на один из многих или впервые названный. Исключения: _el día_, _el mapa_, _la foto_."
+      - more:
+          title: "📖 Подробнее в разделе Грамматика"
+          text: "Подробные разборы артиклей и рода — в разделе **Грамматика → Юнит 2, 4, 6 и 7**."
+      - sort:
+          title: "el или la? (включая исключения!)"
+          rule: gen_ref
+          skill: gender
+          groups:
+            "el (мужской)": ["día", "mapa", "libro", "reloj", "bus"]
+            "la (женский)": ["foto", "mesa", "silla", "llave", "mochila"]
+      - choose:
+          title: "un/una или el/la?"
+          skill: el_vs_un
+          items:
+            - say: "Es un bus."
+              q: "Что вы услышали?"
+              options: "Это автобус. | Это книга. | Это стол."
+              noaudio: {q: "Что значит «Es un bus.»?", options: "Это автобус. | Это книга. | Это стол."}
+            - say: "Es una foto de Madrid."
+              q: "Что вы услышали?"
+              options: "Это фотография Мадрида. | Это карта Мадрида. | Это автобус в Мадрид."
+              skill: gender
+              noaudio: {q: "Что значит «Es una foto de Madrid.»?", options: "Это фотография Мадрида. | Это карта Мадрида. | Это автобус в Мадрид."}
+            - q: "— ¿Qué es esto? — Es ___ bus."
+              options: "un | una | el"
+              explain: "Называем предмет впервые: Es un bus (bus — мужского рода)."
+            - q: "En la mesa hay ___ libro. ___ libro es de Pablo."
+              options: "un ... El | el ... Un | una ... La"
+              explain: "Первый раз — un libro; второй раз (уже конкретная книга) — El libro."
+            - q: "Es ___ mapa de España."
+              options: "un | una | la"
+              explain: "mapa — мужского рода (исключение): un mapa."
+              skill: gender
+      - write:
+          title: "Напишите с нужным артиклем"
+          format: un или una + слово
+          skill: gender
+          items:
+            - "автобус (неопр.) => un bus"
+            - "фотография (неопр.) => una foto"
+            - "карта (неопр.) => un mapa"
+            - "рюкзак (неопр.) => una mochila"
+      - build:
+          title: "Соберите фразы"
+          skill: que_es_esto
+          items:
+            - {es: "¿Qué es esto? — Es un bus.", ru: "Что это? — Это автобус.", extra: [una]}
+            - {es: "Es una silla y es una mesa.", ru: "Это стул, и это стол.", extra: [un]}
+
+  - id: drill_plural_hay
+    kind: practice
+    title: "Тренажёр: множественное число и hay"
+    goal: быстро образовывать множественное число (-s, -es, z→ces) и строить фразы с hay / no hay
+    version: 2
+    blocks:
+      - tip:
+          id: plur_ref
+          text: "Во множественном числе после гласной добавляется **-s** (_libros_), после согласной — **-es** (_relojes_), а конечная буква `z` меняется на **-ces** (_lápiz → lápices_). После **hay** обычно ставят неопределённый артикль (_un, una, unos, unas_) или число."
+      - more:
+          title: "📖 Подробнее в разделе Грамматика"
+          text: "Полные таблицы множественного числа и безличного **hay** смотрите в **Грамматика → Юнит 3** и **Юнит 46**."
+      - match:
+          title: "Один и несколько"
+          pairs:
+            - "el libro — los libros"
+            - "el reloj — los relojes"
+            - "el lápiz — los lápices"
+            - "la llave — las llaves"
+            - "el ordenador — los ordenadores"
+            - "la lámpara — las lámparas"
+      - write:
+          title: "Поставьте во множественное число с артиклем"
+          format: los или las + слово
+          skill: plural
+          items:
+            - "el lápiz => los lápices"
+            - "el reloj => los relojes"
+            - "la silla => las sillas"
+            - "el móvil => los móviles"
+      - choose:
+          title: "hay или es / son?"
+          skill: hay
+          items:
+            - q: "En la mesa ___ dos cuadernos."
+              options: "hay | es | son"
+              explain: "Что где находится/есть — hay."
+            - q: "— ¿Qué es esto? — ___ unos bolígrafos."
+              options: "Son | Hay | Es"
+              explain: "Называем несколько предметов — Son..."
+              skill: plural
+            - q: "En mi mochila no ___ llaves."
+              options: "hay | son | es"
+              explain: "«Нет (чего-то)» — no hay (без артикля)."
+      - build:
+          title: "Соберите фразы с hay"
+          skill: hay
+          items:
+            - {es: "En la mesa hay un ordenador y dos libros.", ru: "На столе есть компьютер и две книги.", extra: [el, son]}
+            - {es: "En mi mochila no hay gafas.", ru: "В моём рюкзаке нет очков.", extra: [unas]}
+
+  - id: listening_cosas
+    kind: dialogue
+    title: "Аудирование: что в комнате и в рюкзаке?"
+    goal: понимать на слух описание комнаты и вещей на столе
+    version: 2
+    blocks:
+      - "Послушайте разговор Пабло и Лусии в офисе."
+      - dialogue:
+          id: mesa_dlg
+          title: "На рабочем столе"
+          hidden: true
+          lines:
+            - "Pablo: Lucía, ¿qué hay en tu mochila? | Лусия, что в твоём рюкзаке?"
+            - "Lucía: Hay un cuaderno, dos bolígrafos, mis llaves y unas gafas. | Там тетрадь, две ручки, мои ключи и очки."
+            - "Pablo: ¿Y hay un ordenador? | А компьютер есть?"
+            - "Lucía: No, en mi mochila no hay ordenador. En la mesa hay un ordenador y dos lámparas. | Нет, в рюкзаке компьютера нет. На столе есть компьютер и две лампы."
+      - choose:
+          title: Что вы услышали?
+          source: mesa_dlg
+          skill: hay
+          items:
+            - q: "Сколько ручек в рюкзаке Лусии?"
+              options: "две (dos bolígrafos) | одна (un bolígrafo) | три (tres bolígrafos)"
+              explain: "Lucía: Hay un cuaderno, dos bolígrafos..."
+            - q: "Есть ли компьютер в рюкзаке Лусии?"
+              options: "нет (no hay ordenador) | да, один | да, два"
+              explain: "Lucía: No, en mi mochila no hay ordenador."
+      - write:
+          title: "Диктант вещей с артиклем"
+          free: true
+          format: артикль + слово
+          skill: gender
+          items:
+            - say: "un lápiz"
+              a: "un lápiz"
+              noaudio: {q: "Напишите по-испански: «один карандаш».", a: "un lápiz"}
+            - say: "unas llaves"
+              a: "unas llaves"
+              skill: plural
+              noaudio: {q: "Напишите по-испански: «несколько ключей».", a: "unas llaves"}
+            - say: "un bus"
+              a: "un bus"
+              noaudio: {q: "Напишите по-испански: «один автобус».", a: "un bus"}
+
+  - id: reading_cosas
+    kind: practice
+    title: "Чтение и описание своей комнаты"
+    goal: прочитать описание комнаты и написать 2–3 фразы о том, что есть на вашем столе
+    version: 2
+    blocks:
+      - reading:
+          id: read_room
+          title: "Комната Пабло"
+          text: |
+            Hola, soy Pablo. En mi mesa hay un ordenador, un libro de español, un cuaderno y tres bolígrafos. También hay una lámpara y un reloj. En la mesa no hay gafas, pero en mi mochila hay unas llaves y un móvil.
+          translation: |
+            Привет, я Пабло. На моём столе есть компьютер, учебник испанского, тетрадь и три ручки. Ещё есть лампа и часы. На столе нет очков, но в моём рюкзаке есть ключи и мобильный телефон.
+      - choose:
+          title: Поняли описание?
+          source: read_room
+          skill: hay
+          items:
+            - q: "Чего НЕТ на столе Пабло?"
+              options: "очков (gafas) | часов (reloj) | лампы (lámpara)"
+              explain: "En la mesa no hay gafas."
+            - q: "Что лежит в рюкзаке Пабло?"
+              options: "ключи и мобильный | книга и тетрадь | лампа и часы"
+              explain: "En mi mochila hay unas llaves y un móvil."
+      - compose:
+          title: "Опишите свой стол или рюкзак"
+          free: true
+          skill: hay
+          items:
+            - q: "Напишите 2–3 фразы о том, что есть и чего нет на вашем столе или в рюкзаке (используйте En la mesa / En mi mochila, hay и no hay)."
+              format: "En la mesa hay ... No hay ..."
+              words: [6, 25]
+              checks:
+                - label: "есть место (en la mesa / en mi mochila)"
+                  any: [en la mesa, en mi mochila]
+                - label: "есть hay"
+                  any: [hay]
+                - label: "есть отрицание no hay"
+                  any: [no hay]
+              sample: "En la mesa hay un ordenador, un libro y dos bolígrafos. No hay gafas."
+              sample_ru: "На столе есть компьютер, книга и две ручки. Очков нет."
+
+  - id: chat_cosas
+    kind: dialogue
+    title: "Разговор: что есть в классе?"
+    goal: спросить и рассказать о вещах в классе в пошаговом диалоге
+    version: 2
+    blocks:
+      - mission:
+          id: m_clase_cosas
+          title: "В классе с Аной"
+          text: "Вы с Аной в классе. Ответьте на её вопросы о вещах на столе и в вашем рюкзаке."
+      - chat:
+          id: ana_cosas
+          title: "С Аной"
+          with: Ana
+          skill: hay
+          turns:
+            - say: "¡Hola! ¿Qué es esto? (показывает на словарь/книгу) | Привет! Что это?"
+              task: "Ответьте: «Это книга»."
+              format: Es un...
+              write: "Es un libro | Un libro"
+              skill: que_es_esto
+            - say: "¿Qué hay en la mesa? | Что есть на столе?"
+              task: "Скажите, что на столе есть два карандаша и тетрадь."
+              build: "En la mesa hay dos lápices y un cuaderno."
+              ru: "На столе есть два карандаша и тетрадь."
+              extra: [el]
+              skill: hay
+            - say: "¿Hay un móvil en tu mochila? | В твоём рюкзаке есть мобильный?"
+              task: "Скажите, что да, есть мобильный и ключи."
+              choose: "Sí, hay un móvil y unas llaves. | Sí, es un móvil y las llaves. | No, son unas llaves."
+              explain: "Наличие — hay + неопределённый артикль."
+              skill: hay
+            - say: "¡Muy bien! Muchas gracias. | Очень хорошо! Большое спасибо."
+
+  - id: repaso_cosas
+    kind: practice
+    title: "Большое повторение: темы 1–6"
+    goal: закрепить артикли, множественное число, hay, страны, числа и знакомство
+    version: 2
+    blocks:
+      - match:
+          title: "Разминка: слова тем 1–6"
+          pairs:
+            - "el bus — автобус"
+            - "el lápiz — карандаш"
+            - "las llaves — ключи"
+            - "hay — есть (имеется)"
+            - "cuarenta — 40"
+            - "vivo en — я живу в"
+      - write:
+          title: "Переведите на испанский"
+          format: фраза по-испански
+          skill: hay
+          items:
+            - q: "На столе есть лампа и часы."
+              a: "En la mesa hay una lámpara y un reloj | Hay una lámpara y un reloj en la mesa"
+            - q: "В доме нет окон."
+              a: "No hay ventanas | En la casa no hay ventanas"
+              skill: plural
+            - q: "Я живу в Испании и говорю по-испански."
+              a: "Vivo en España y hablo español | Yo vivo en España y hablo español"
+              skill: vivir_en
+      - build:
+          title: "Соберите фразы"
+          skill: plural
+          items:
+            - {es: "En mi mochila hay dos libros y tres lápices.", ru: "В моём рюкзаке две книги и три карандаша.", extra: [son]}
+            - {es: "¿Qué es esto? — Son unas gafas.", ru: "Что это? — Это очки.", extra: [unos]}
+
   - id: quiz
     kind: quiz
     title: Вещи вокруг нас
     goal: назвать вещи с артиклем, образовать множественное число и сказать, что где есть
-    version: 3
+    version: 4
     check: soft
     blocks:
-      - "Это тест по теме «Вещи вокруг нас». Проверьте, что вы запомнили."
+      - "Это итоговый тест по теме «Вещи вокруг нас». Проверьте, что вы запомнили."
       - cando:
-          - "спросить ¿Qué es esto? и ответить"
-          - "выбрать артикль: el / la, un / una"
+          - "спросить ¿Qué es esto? и ответить (Es un... / Son unos...)"
+          - "выбрать артикль: el / la, un / una (включая исключения)"
           - "образовать множественное число: libros, relojes, lápices"
-          - "сказать, что где есть: En la mesa hay..."
+          - "сказать, что где есть и чего нет: En la mesa hay... / No hay..."
       - match:
           title: Соедините пары
           rule: none
@@ -624,7 +891,21 @@ lessons:
             - "el móvil — мобильный телефон"
             - "la ventana — окно"
             - "las gafas — очки"
+            - "el bus — автобус"
             - "¿Qué es esto? — что это?"
+      - choose:
+          title: "Проверка на слух"
+          items:
+            - say: "En la mesa hay dos relojes."
+              q: "Сколько часов на столе?"
+              options: "двое (dos relojes) | одни (un reloj) | часов нет"
+              skill: plural
+              noaudio: {q: "Сколько часов в фразе «En la mesa hay dos relojes.»?", options: "двое (dos relojes) | одни (un reloj) | часов нет"}
+            - say: "No hay sillas."
+              q: "Что означает фраза?"
+              options: "Стульев нет. | Есть стулья. | Это стулья."
+              skill: hay
+              noaudio: {q: "Что значит «No hay sillas.»?", options: "Стульев нет. | Есть стулья. | Это стулья."}
       - write:
           title: Скажите по-испански
           format: фраза по-испански
@@ -635,6 +916,16 @@ lessons:
             - q: "Вам показывают ключи и спрашивают: ¿Qué es esto? Ответьте."
               a: "Son unas llaves | Son llaves | Son las llaves"
               skill: plural
+            - q: "Поставьте во множественное число с артиклем: el lápiz"
+              a: "los lápices"
+              skill: plural
+            - q: "Скажите: «Это автобус»."
+              a: "Es un bus | Esto es un bus"
+              skill: que_es_esto
+      - build:
+          title: "Соберите фразы"
+          items:
+            - {es: "En la mesa hay un mapa y una foto.", ru: "На столе есть карта и фотография.", extra: [el, son], skill: gender}
     quiz:
       - q: Какой артикль у слова «día»?
         options: "el | la"
@@ -657,3 +948,7 @@ lessons:
         options: "unas llaves | unos llaves | las llave"
         explain: "Слово llave женского рода, поэтому во множественном числе нужен артикль unas: unas llaves."
         skill: plural
+      - q: "Какой артикль нужен: ___ mapa и ___ foto?"
+        options: "un mapa y una foto | una mapa y un foto | una mapa y una foto"
+        explain: "Оба слова — исключения: el/un mapa (м. р.), la/una foto (ж. р.)."
+        skill: gender
