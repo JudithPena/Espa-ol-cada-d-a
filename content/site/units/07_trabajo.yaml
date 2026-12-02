@@ -479,18 +479,289 @@ lessons:
               ru: "Расскажите: «Мы с Лусией слушаем музыку и готовим»."
               extra: [escuchan]
 
+  - id: drill_profesiones
+    kind: practice
+    title: "Тренажёр: профессии, люди и работа"
+    goal: безошибочно называть профессии без артикля, различать мужской и женский род и знать слова el hombre и la persona
+    version: 2
+    vocab:
+      - "👨 el hombre [о́мбрэ] — мужчина; человек :: El hombre es médico. — Этот мужчина — врач."
+      - "🧑 la persona [пэрсо́на] — человек (всегда женского рода) :: En la oficina hay una persona. — В офисе есть один человек."
+    blocks:
+      - learn: [el hombre, la persona]
+      - tip:
+          id: prof_ref
+          text: "После глагола **ser** профессии называются **без артикля**: _Soy médico_, _Ella es profesora_. Слово **la persona** всегда женского рода — даже когда речь идёт о мужчине."
+      - more:
+          title: "📖 Подробнее в разделе Грамматика"
+          text: "Когда артикль перед профессиями и существительными опускается — смотрите в разделе **Грамматика → Юнит 5**."
+      - choose:
+          title: "На слух и по смыслу"
+          skill: profession
+          items:
+            - say: "El hombre es médico."
+              q: "Кем работает этот мужчина?"
+              options: "врачом | учителем | инженером"
+              noaudio: {q: "Кто такой «el hombre» в фразе «El hombre es médico.»?", options: "врач | учитель | инженер"}
+            - say: "En la oficina hay tres personas."
+              q: "Сколько человек в офисе?"
+              options: "три человека | два человека | один человек"
+              skill: hay
+              noaudio: {q: "Сколько человек в фразе «En la oficina hay tres personas.»?", options: "три человека | два человека | один человек"}
+            - q: "Как сказать «Она инженер»?"
+              options: "Es ingeniera. | Es una ingeniera. | Es ingeniero."
+              explain: "После ser артикль не ставится, а для женщины нужна форма ingeniera."
+            - q: "Как сказать «Они журналисты»?"
+              options: "Son periodistas. | Son unos periodistas. | Es periodistas."
+              explain: "После ser без артикля, и для ellos/ellas форма son."
+      - sort:
+          title: "Мужской род, женский род или подходит обоим?"
+          rule: prof_ref
+          skill: profession
+          groups:
+            "👨 Мужской род": ["médico", "profesor", "programador", "ingeniero"]
+            "👩 Женский род": ["médica", "profesora", "programadora", "ingeniera"]
+            "🧑 Оба рода": ["periodista", "estudiante"]
+      - write:
+          title: "Напишите профессию и место работы"
+          format: фраза по-испански
+          skill: trabajar_en
+          items:
+            - q: "Я врач и работаю в больнице."
+              a: "Soy médico y trabajo en un hospital | Soy médica y trabajo en un hospital | Yo soy médico y trabajo en un hospital | Yo soy médica y trabajo en un hospital"
+              mistakes:
+                "soy un médico y trabajo en un hospital": "После ser профессия без артикля: **Soy médico**."
+            - q: "В офисе есть пять человек."
+              a: "En la oficina hay cinco personas | Hay cinco personas en la oficina"
+              skill: hay
+      - build:
+          title: "Соберите фразы"
+          skill: profession
+          items:
+            - {es: "El hombre es ingeniero y trabaja en una oficina.", ru: "Этот мужчина — инженер, и он работает в офисе.", extra: [un]}
+            - {es: "En el restaurante hay dos personas.", ru: "В ресторане есть два человека.", extra: [son]}
+
+  - id: drill_presente_ar
+    kind: practice
+    title: "Тренажёр: глаголы на -ar во всех лицах"
+    goal: на автомате спрягать trabajar, estudiar, hablar, escuchar, cocinar во всех 6 лицах
+    version: 2
+    blocks:
+      - tip:
+          id: ar_ref
+          text: "Все правильные глаголы на **-ar** получают одинаковые окончания: **-o, -as, -a, -amos, -áis, -an**."
+      - more:
+          title: "📖 Подробнее в разделе Грамматика"
+          text: "Полный тренажёр правильных глаголов настоящего времени смотрите в разделе **Грамматика → Юнит 48**."
+      - match:
+          title: "Соедините местоимение и форму trabajar"
+          pairs:
+            - "yo — trabajo"
+            - "tú — trabajas"
+            - "él / ella / usted — trabaja"
+            - "nosotros / nosotras — trabajamos"
+            - "vosotros / vosotras — trabajáis"
+            - "ellos / ellas / ustedes — trabajan"
+      - write:
+          title: "Поставьте глагол в нужную форму"
+          format: одна форма глагола
+          skill: present_ar
+          items:
+            - "Nosotros ___ (trabajar) en Madrid. => trabajamos"
+            - "¿Vosotros ___ (estudiar) español? => estudiáis"
+            - "Ellas ___ (hablar) inglés y francés. => hablan"
+            - "Pablo y yo ___ (escuchar) música. => escuchamos"
+            - "Ustedes ___ (cocinar) muy bien. => cocinan"
+      - choose:
+          title: "Выберите верное окончание"
+          skill: present_ar
+          items:
+            - q: "Ana y Lucía ___ en una escuela."
+              options: "trabajan | trabajamos | trabajáis"
+              explain: "Ana y Lucía = ellas → окончание -an."
+            - q: "Carlos y yo ___ en la universidad."
+              options: "estudiamos | estudian | estudiáis"
+              explain: "Carlos y yo = nosotros → окончание -amos."
+            - q: "¿Tú y Elena ___ español?"
+              options: "habláis | hablamos | hablan"
+              explain: "Tú y Elena = vosotros/vosotras → окончание -áis."
+              skill: pronouns_plural
+      - build:
+          title: "Соберите фразы"
+          skill: present_ar
+          items:
+            - {es: "Nosotros trabajamos en una oficina y estudiamos español.", ru: "Мы работаем в офисе и учим испанский.", extra: [trabajan]}
+            - {es: "¿Vosotros escucháis música en casa?", ru: "Вы слушаете музыку дома?", extra: [escuchan]}
+
+  - id: listening_trabajo
+    kind: dialogue
+    title: "Аудирование: кем работают друзья?"
+    goal: понимать на слух рассказ о профессиях и месте работы
+    version: 2
+    blocks:
+      - "Послушайте разговор Ирины и Карлоса о работе и учёбе."
+      - dialogue:
+          id: trab_dlg
+          title: "После работы"
+          hidden: true
+          lines:
+            - "Carlos: Irina, ¿a qué te dedicas? | Ирина, чем ты занимаешься?"
+            - "Irina: Soy programadora. Trabajo en una oficina en Madrid. ¿Y tú? | Я программист. Я работаю в офисе в Мадриде. А ты?"
+            - "Carlos: Yo soy profesor y trabajo en una escuela. | Я учитель и работаю в школе."
+            - "Irina: ¿Y los amigos Pablo y Ana? | А твои друзья Пабло и Ана?"
+            - "Carlos: Pablo es médico en un hospital y Ana estudia en la universidad. | Пабло — врач в больнице, а Ана учится в университете."
+      - choose:
+          title: Что вы услышали?
+          source: trab_dlg
+          skill: profession
+          items:
+            - q: "Кем работает Ирина?"
+              options: "программистом | учительницей | врачом"
+              explain: "Irina: Soy programadora."
+            - q: "Где работает Карлос?"
+              options: "в школе | в больнице | в ресторане"
+              explain: "Carlos: Yo soy profesor y trabajo en una escuela."
+              skill: trabajar_en
+            - q: "Чем занимается Ана?"
+              options: "учится в университете | работает в офисе | работает в ресторане"
+              explain: "Carlos: Ana estudia en la universidad."
+              skill: present_ar
+      - write:
+          title: "Диктант фраз о работе"
+          free: true
+          format: фраза по-испански
+          skill: trabajar_en
+          items:
+            - say: "Trabajo en una oficina."
+              a: "Trabajo en una oficina | Yo trabajo en una oficina"
+              noaudio: {q: "Напишите по-испански: «Я работаю в офисе».", a: "Trabajo en una oficina | Yo trabajo en una oficina"}
+            - say: "Estudiamos español."
+              a: "Estudiamos español | Nosotros estudiamos español"
+              skill: present_ar
+              noaudio: {q: "Напишите по-испански: «Мы учим испанский».", a: "Estudiamos español | Nosotros estudiamos español"}
+
+  - id: reading_trabajo
+    kind: practice
+    title: "Чтение и рассказ о своей работе или учёбе"
+    goal: прочитать короткий текст о профессиях и написать 2–3 фразы о себе
+    version: 2
+    blocks:
+      - reading:
+          id: read_trab
+          title: "Наша группа испанского"
+          text: |
+            En la escuela de español hay cinco personas. Diego es ingeniero y trabaja en una oficina. Olga es médica y trabaja en un hospital en Valencia. Tom es estudiante y estudia en la universidad. Lucía y yo somos periodistas. Nosotros estudiamos español y escuchamos música.
+          translation: |
+            В школе испанского пять человек. Диего — инженер и работает в офисе. Ольга — врач и работает в больнице в Валенсии. Том — студент и учится в университете. Мы с Лусией — журналисты. Мы учим испанский и слушаем музыку.
+      - choose:
+          title: Поняли текст?
+          source: read_trab
+          skill: profession
+          items:
+            - q: "Сколько человек в группе?"
+              options: "пять | три | четыре"
+              explain: "En la escuela de español hay cinco personas."
+            - q: "Кем работает Ольга?"
+              options: "врачом в больнице | инженером в офисе | журналисткой"
+              explain: "Olga es médica y trabaja en un hospital."
+              skill: trabajar_en
+      - compose:
+          title: "Расскажите о своей работе или учёбе"
+          free: true
+          skill: profession
+          items:
+            - q: "Напишите 2–3 фразы о себе: кем вы работаете или что учитесь (soy...), где работаете/учитесь (trabajo en / estudio en...) и что учите испанский (estudio español)."
+              format: "Soy ... Trabajo en ... Estudio español."
+              words: [5, 25]
+              checks:
+                - label: "есть soy"
+                  any: [soy]
+                - label: "есть глагол работы или учёбы (trabajo / estudio)"
+                  any: [trabajo, estudio]
+              sample: "Soy programador y trabajo en una oficina. También estudio español."
+              sample_ru: "Я программист и работаю в офисе. Также я учу испанский."
+
+  - id: chat_trabajo
+    kind: dialogue
+    title: "Разговор: кем вы работаете?"
+    goal: рассказать о профессии, месте работы и языках в живом диалоге
+    version: 2
+    blocks:
+      - mission:
+          id: m_trab_chat
+          title: "Знакомство на встрече коллег"
+          text: "Вы знакомитесь с Пабло. Ответьте, чем вы занимаетесь, где работаете и на каких языках говорите."
+      - chat:
+          id: pablo_trab
+          title: "С Пабло"
+          with: Pablo
+          skill: profession
+          turns:
+            - say: "¡Hola! ¿A qué te dedicas? | Привет! Чем ты занимаешься?"
+              task: "Назовите профессию без артикля (например, программист / врач / студент / учитель)."
+              format: Soy ...
+              write: "Soy programador | Soy programadora | Soy médico | Soy médica | Soy estudiante | Soy profesor | Soy profesora | Soy ingeniero | Soy ingeniera"
+              skill: profession
+            - say: "¡Qué bien! ¿Dónde trabajas? | Как здорово! Где ты работаешь?"
+              task: "Скажите, что вы работаете в офисе (или в школе / в больнице / дома)."
+              write: "Trabajo en una oficina | Trabajo en una escuela | Trabajo en un hospital | Trabajo en casa"
+              skill: trabajar_en
+            - say: "¿Y los amigos estudian español también? | А твои друзья тоже учат испанский?"
+              task: "Скажите: «Да, мы учим испанский в школе»."
+              build: "Sí, nosotros estudiamos español en una escuela."
+              ru: "Да, мы учим испанский в школе."
+              extra: [estudian]
+              skill: present_ar
+            - say: "¡Muy bien! Hasta luego. | Очень хорошо! До встречи."
+
+  - id: repaso_trabajo
+    kind: practice
+    title: "Большое повторение: темы 1–7"
+    goal: объединить профессии, глаголы на -ar, hay, страны и числа в одном уроке
+    version: 2
+    blocks:
+      - match:
+          title: "Разминка: слова тем 1–7"
+          pairs:
+            - "el hombre — мужчина"
+            - "la persona — человек"
+            - "el hospital — больница"
+            - "trabajamos — мы работаем"
+            - "el bus — автобус"
+            - "los lápices — карандаши"
+      - write:
+          title: "Переведите на испанский"
+          format: фраза по-испански
+          skill: present_ar
+          items:
+            - q: "Мы говорим по-испански и по-английски."
+              a: "Hablamos español e inglés | Nosotros hablamos español e inglés"
+            - q: "Она учительница и работает в школе."
+              a: "Es profesora y trabaja en una escuela | Ella es profesora y trabaja en una escuela"
+              skill: profession
+            - q: "На столе есть два учебника (книги) и компьютер."
+              a: "En la mesa hay dos libros y un ordenador | Hay dos libros y un ordenador en la mesa"
+              skill: hay
+      - build:
+          title: "Соберите фразы"
+          skill: pronouns_plural
+          items:
+            - {es: "Ellos son médicos y trabajan en un hospital.", ru: "Они врачи и работают в больнице.", extra: [unos]}
+            - {es: "En la oficina hay seis personas.", ru: "В офисе шесть человек.", extra: [son]}
+
   - id: quiz
     kind: quiz
     title: Профессии и работа
     goal: сказать, кем и где вы работаете, и спрягать глаголы на -ar
-    version: 3
+    version: 4
     check: soft
     blocks:
-      - "Это тест по теме «Профессии и работа». Проверьте, что вы запомнили."
+      - "Это итоговый тест по теме «Профессии и работа». Проверьте, что вы запомнили."
       - cando:
           - "спросить и сказать, кем вы работаете: ¿A qué te dedicas? — Soy..."
+          - "называть профессию без артикля после ser"
           - "рассказать, где работаете или учитесь"
-          - "спрягать глаголы на -ar: trabajo, trabajas, trabaja, trabajamos, trabajáis, trabajan"
+          - "спрягать глаголы на -ar во всех 6 лицах"
       - match:
           title: Соедините пары
           rule: none
@@ -499,7 +770,21 @@ lessons:
             - "la escuela — школа"
             - "el restaurante — ресторан"
             - "la ingeniera — инженер (женщина)"
-            - "ellos — они"
+            - "el hombre — мужчина"
+            - "la persona — человек"
+      - choose:
+          title: "Проверка на слух"
+          items:
+            - say: "Nosotros trabajamos en un restaurante."
+              q: "Где они работают?"
+              options: "в ресторане | в офисе | в больнице"
+              skill: trabajar_en
+              noaudio: {q: "Где работают герои: «Nosotros trabajamos en un restaurante.»?", options: "в ресторане | в офисе | в больнице"}
+            - say: "Ellas son profesoras."
+              q: "Кем они работают?"
+              options: "учительницами | врачами | инженерами"
+              skill: profession
+              noaudio: {q: "Кем работают героини: «Ellas son profesoras.»?", options: "учительницами | врачами | инженерами"}
       - write:
           title: Скажите по-испански
           format: фраза по-испански
@@ -511,6 +796,16 @@ lessons:
             - q: "Спросите друзей (на «ты», группе): «Вы говорите по-испански?»"
               a: "¿Habláis español? | ¿Vosotros habláis español?"
               skill: present_ar
+            - q: "Поставьте глагол в форму nosotros: estudiar"
+              a: "estudiamos"
+              skill: present_ar
+            - q: "Скажите: «В офисе есть три человека»."
+              a: "En la oficina hay tres personas | Hay tres personas en la oficina"
+              skill: hay
+      - build:
+          title: "Соберите фразы"
+          items:
+            - {es: "Nosotras estudiamos español en la universidad.", ru: "Мы (девушки) учим испанский в университете.", extra: [estudian], skill: present_ar}
     quiz:
       - q: "Nosotros ___ en una oficina."
         options: "trabajamos | trabajan | trabajáis"
@@ -532,3 +827,7 @@ lessons:
         options: "son | sois | es"
         explain: "Если говорят ellos или ellas, то глагол ser стоит в форме son: Ellas son periodistas."
         skill: ser_forms
+      - q: "Какого рода слово «persona»?"
+        options: "всегда женского (la persona) | всегда мужского (el persona) | зависит от пола человека"
+        explain: "Слово la persona всегда женского рода, даже если речь о мужчине."
+        skill: gender
