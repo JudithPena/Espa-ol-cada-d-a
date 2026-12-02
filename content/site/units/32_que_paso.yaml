@@ -687,20 +687,254 @@ lessons:
               sample: "El verano pasado estaba de vacaciones en Málaga. Un día, mientras nadaba en el mar, de repente vi que mi bolso ya no estaba en la playa. Entonces fui a la policía. Por suerte, un chico encontró el bolso y lo llevó allí. Al final, solo fue un susto."
               sample_ru: "Прошлым летом я отдыхал в Малаге. Однажды, пока я плавал в море, вдруг увидел, что моей сумки на пляже больше нет. Тогда я пошёл в полицию. К счастью, один парень нашёл сумку и отнёс её туда. В итоге я просто испугался."
 
+  - id: vocab_emergencias
+    kind: vocab
+    title: "Происшествия и экстренная помощь"
+    goal: выучить 8 слов про аварии, полицию, пожарных и просьбу о помощи
+    version: 1
+    vocab:
+      - "🚨 el accidente [акθидэ́нтэ] — несчастный случай, авария :: Ayer hubo un accidente cerca de la estación. — Вчера рядом со станцией произошла авария."
+      - "🚓 la comisaría [комисари́а] — полицейский участок :: Fuimos a la comisaría para hablar con la policía. — Мы пошли в полицейский участок, чтобы поговорить с полицией."
+      - "🚒 el bombero [бомбэ́ро] — пожарный :: Los bomberos llegaron muy rápido. — Пожарные приехали очень быстро."
+      - "🏍 la motocicleta [мотоθикле́та] — мотоцикл :: Mientras caminaba por la calle, pasó una motocicleta. — Пока я шёл по улице, проехал мотоцикл."
+      - "🔥 quemar [кэма́р] — сжигать, обжигать :: El fuego quemó un árbol en el parque. — Огонь сжёг дерево в парке."
+      - "⚠️ matar [мата́р] — убивать :: En esa película de acción mataron al personaje malo. — В том боевике убили плохого персонажа."
+      - "🆘 ¡Socorro! [соко́рро] — На помощь! :: El hombre dijo «¡Socorro!» desde la ventana. — Мужчина крикнул «На помощь!» из окна."
+      - "🙏 gracias a Dios [гра́θьяс а дьос] — слава Богу :: Gracias a Dios nadie tuvo problemas en el accidente. — Слава Богу, в аварии никто не пострадал."
+    blocks:
+      - "Рассказываем о неожиданных происшествиях, авариях и спасении."
+      - learn: [el accidente, la comisaría, el bombero, la motocicleta, quemar, matar, "¡Socorro!", gracias a Dios]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "el accidente — авария, несчастный случай"
+            - "la comisaría — полицейский участок"
+            - "el bombero — пожарный"
+            - "la motocicleta — мотоцикл"
+            - "quemar — сжигать"
+            - "matar — убивать"
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - say: "Alguien dijo «¡Socorro!» y llamamos a los bomberos."
+              options: "Кто-то крикнул «На помощь!», и мы вызвали пожарных. | Кто-то потерял ключи в парке. | Кто-то купил новый мотоцикл."
+              explain: "¡Socorro! — На помощь!; los bomberos — пожарные."
+              noaudio: {q: "Что значит «Alguien dijo «¡Socorro!» y llamamos a los bomberos»?", options: "Кто-то крикнул «На помощь!», и мы вызвали пожарных. | Кто-то потерял ключи в парке. | Кто-то купил новый мотоцикл."}
+            - say: "Gracias a Dios encontramos la cartera en la comisaría."
+              options: "Слава Богу, мы нашли кошелёк в полицейском участке. | К сожалению, кошелёк пропал навсегда. | Мы забыли кошелёк дома."
+              explain: "Gracias a Dios — слава Богу; la comisaría — полицейский участок."
+              noaudio: {q: "Что значит «Gracias a Dios encontramos la cartera en la comisaría»?", options: "Слава Богу, мы нашли кошелёк в полицейском участке. | К сожалению, кошелёк пропал навсегда. | Мы забыли кошелёк дома."}
+            - q: "Cuando me robaron el móvil, fui en seguida a la ___."
+              options: "comisaría | panadería | granja"
+              explain: "В случае кражи идут в полицейский участок — la comisaría."
+      - write:
+          title: Напишите по-испански
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "На помощь!"
+              a: "¡Socorro! | Socorro"
+              explain: "¡Socorro! — На помощь!"
+            - q: "слава Богу"
+              a: "gracias a Dios | Gracias a Dios"
+              explain: "Gracias a Dios — слава Богу."
+            - q: "Вчера была авария."
+              a: "Ayer hubo un accidente | Hubo un accidente ayer"
+              explain: "Для случившегося события с haber используем hubo."
+
+  - id: vocab_reacciones_pasado
+    kind: vocab
+    title: "Спешка, эмоции и реакции"
+    goal: выучить 8 слов и выражений про спешку, ошибки и реакции в рассказе
+    version: 1
+    vocab:
+      - "📢 gritar [грита́р] — кричать :: Cuando vio la araña, gritó muy fuerte. — Когда она увидела паука, она громко закричала."
+      - "😢 llorar [йора́р] — плакать :: El niño lloraba porque perdió su juguete. — Ребёнок плакал, потому что потерял игрушку."
+      - "🙈 esconder [эскондэ́р] — прятать :: El gato escondió el ratón debajo del sofá. — Кот спрятал мышь под диваном."
+      - "🤦 equivocarse [экибока́рсэ] — ошибаться :: Me equivoqué de calle y llegué tarde. — Я ошибся улицей и опоздал."
+      - "⏱ la prisa [при́са] — спешка :: Con las prisas olvidé las llaves en casa. — В спешке я забыл ключи дома."
+      - "🏃 tener prisa [тэнэ́р при́са] — спешить :: Tenía mucha prisa porque el tren salía pronto. — Я очень спешил, потому что поезд скоро отправлялся."
+      - "💨 de prisa [дэ при́са] — быстро, в спешке :: Salimos de prisa y no cerramos la ventana. — Мы быстро вышли и не закрыли окно."
+      - "🌆 hacerse tarde [аθэ́рсэ та́рдэ] — становиться поздно, вечереть :: Se hizo tarde y volvimos a casa en taxi. — Стало поздно, и мы вернулись домой на такси."
+    blocks:
+      - "Живые глаголы и выражения про спешку и сильные реакции, когда что-то идёт не по плану."
+      - learn: [gritar, llorar, esconder, equivocarse, la prisa, tener prisa, de prisa, hacerse tarde]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "gritar — кричать"
+            - "llorar — плакать"
+            - "esconder — прятать"
+            - "equivocarse — ошибаться"
+            - "la prisa — спешка"
+            - "tener prisa — спешить"
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - say: "Salí de prisa porque tenía una clase importante."
+              options: "Я вышел в спешке, потому что у меня был важный урок. | Я остался дома, потому что устал. | Я спокойно гулял по парку."
+              explain: "De prisa — быстро, в спешке."
+              noaudio: {q: "Что значит «Salí de prisa porque tenía una clase importante»?", options: "Я вышел в спешке, потому что у меня был важный урок. | Я остался дома, потому что устал. | Я спокойно гулял по парку."}
+            - say: "Estábamos hablando en el bar y de repente se hizo tarde."
+              options: "Мы разговаривали в баре, и вдруг стало поздно. | Мы рано ушли из бара. | В баре никого не было."
+              explain: "Hacerse tarde → se hizo tarde (стало поздно)."
+              noaudio: {q: "Что значит «Estábamos hablando en el bar y de repente se hizo tarde»?", options: "Мы разговаривали в баре, и вдруг стало поздно. | Мы рано ушли из бара. | В баре никого не было."}
+            - q: "Perdón, ___ de tren y llegué a otra estación."
+              options: "me equivoqué | me escondí | me grité"
+              explain: "Equivocarse (de...) — ошибиться."
+      - write:
+          title: Напишите по-испански
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "Он вышел в спешке."
+              a: "Salió de prisa | Él salió de prisa"
+              explain: "De prisa — быстро, в спешке."
+            - q: "становиться поздно (инфинитив)"
+              a: "hacerse tarde"
+              explain: "Hacerse tarde — становиться поздно, вечереть."
+            - q: "Я очень спешил."
+              a: "Tenía mucha prisa | Yo tenía mucha prisa"
+              explain: "Tener prisa в imperfecto — tenía mucha prisa."
+
+  - id: vocab_expresiones_relato
+    kind: vocab
+    title: "Атмосфера и сочувствие в рассказе"
+    goal: выучить 8 слов и фраз для описания звуков, запахов, сочувствия и деталей истории
+    version: 1
+    vocab:
+      - "😔 ¡Qué lástima! [кэ ла́стима] — Какая досада! Как жаль! :: — Perdí mi reloj en la playa. — ¡Qué lástima! — Я потерял часы на пляже. — Как жаль!"
+      - "🥺 ¡Pobrecita! [побрэθи́та] — Бедняжка! :: Mi hermana se cayó ayer. ¡Pobrecita! — Моя сестра вчера упала. Бедняжка!"
+      - "👀 volver a mirarse [больбэ́р а мира́рсэ] — снова переглянуться :: Ellos volvieron a mirarse cuando escucharon el ruido. — Они снова переглянулись, когда услышали шум."
+      - "🪞 mirarse en el espejo [мира́рсэ эн эль эспэ́хо] — смотреть в зеркало :: Antes de salir, me miré en el espejo. — Перед выходом я посмотрел в зеркало."
+      - "🤫 el silencio [силэ́нθьо] — тишина :: De repente hubo un gran silencio en la calle. — Вдруг на улице наступила полная тишина."
+      - "🔊 el sonido [сони́до] — звук :: Estaba leyendo y escuché un sonido nuevo. — Я читал и услышал новый звук."
+      - "👃 el olor [оло́р] — запах :: En la cocina había un olor delicioso a pan. — На кухне стоял восхитительный запах хлеба."
+      - "🤐 el secreto [сэкрэ́то] — секрет, тайна :: Mi amigo me contó un secreto ayer. — Мой друг вчера рассказал мне секрет."
+    blocks:
+      - "Делаем рассказ по-настоящему живым: тишина, звук, запах, взгляд в зеркало и искренние реакции собеседника."
+      - learn: ["¡Qué lástima!", "¡Pobrecita!", volver a mirarse, mirarse en el espejo, el silencio, el sonido, el olor, el secreto]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "¡Qué lástima! — Как жаль!"
+            - "¡Pobrecita! — Бедняжка!"
+            - "volver a mirarse — снова переглянуться"
+            - "mirarse en el espejo — смотреть в зеркало"
+            - "el silencio — тишина"
+            - "el sonido — звук"
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - say: "Había un olor muy bueno en la panadería."
+              options: "В булочной стоял очень приятный запах. | В булочной было очень шумно. | В булочной не было хлеба."
+              explain: "El olor — запах."
+              noaudio: {q: "Что значит «Había un olor muy bueno en la panadería»?", options: "В булочной стоял очень приятный запах. | В булочной было очень шумно. | В булочной не было хлеба."}
+            - say: "No puedo decir nada: es un secreto."
+              options: "Я ничего не могу сказать: это секрет. | Я ничего не слышал: была тишина. | Я забыл, что случилось."
+              explain: "El secreto — секрет, тайна."
+              noaudio: {q: "Что значит «No puedo decir nada: es un secreto»?", options: "Я ничего не могу сказать: это секрет. | Я ничего не слышал: была тишина. | Я забыл, что случилось."}
+            - q: "— Ayer se rompió mi bici nueva. — ¡___!"
+              options: "Qué lástima | Buen provecho | Socorro"
+              explain: "¡Qué lástima! — Как жаль! Какая досада!"
+      - write:
+          title: Напишите по-испански
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "запах"
+              a: "el olor | un olor | olor"
+              explain: "El olor — запах."
+            - q: "секрет, тайна"
+              a: "el secreto | un secreto | secreto"
+              explain: "El secreto — секрет."
+            - q: "Как жаль!"
+              a: "¡Qué lástima! | Qué lástima"
+              explain: "¡Qué lástima! — Как жаль!"
+
+  - id: drill_que_paso
+    kind: practice
+    title: "Практика: рассказ о происшествии"
+    goal: закрепить контраст imperfecto / indefinido, estaba + герундий и новую лексику происшествий
+    version: 1
+    blocks:
+      - "Собираем историю целиком: обстановка в imperfecto, внезапное событие в indefinido и яркие детали."
+      - choose:
+          title: Выберите правильное время и слово
+          free: true
+          rule: none
+          items:
+            - q: "Mientras yo ___ en el espejo, sonó el teléfono."
+              options: "me miraba | me miré | me miro"
+              explain: "Фоновое действие с mientras — imperfecto: me miraba."
+              skill: fondo_hechos
+            - q: "Estábamos cenando en silencio cuando de repente ___ el teléfono."
+              options: "sonó | sonaba | suena"
+              explain: "Внезапное событие с de repente — indefinido: sonó."
+              skill: fondo_hechos
+            - q: "Salí ___ porque el autobús ya estaba en la parada."
+              options: "de prisa | gracias a Dios | qué lástima"
+              explain: "De prisa — быстро, в спешке."
+              skill: conectores
+            - say: "Cuando llegamos a la comisaría, los bomberos ya estaban allí."
+              options: "Когда мы пришли в полицейский участок, пожарные уже были там. | Пожарные пришли после нас. | Мы не нашли полицейский участок."
+              explain: "La comisaría — полицейский участок; los bomberos — пожарные."
+              noaudio: {q: "Что значит «Cuando llegamos a la comisaría, los bomberos ya estaban allí»?", options: "Когда мы пришли в полицейский участок, пожарные уже были там. | Пожарные пришли после нас. | Мы не нашли полицейский участок."}
+              skill: fondo_hechos
+            - say: "El niño estaba llorando porque se hizo tarde y no encontraba a su madre."
+              options: "Ребёнок плакал, потому что стало поздно, а он не находил маму. | Ребёнок смеялся и играл в парке. | Ребёнок спал дома."
+              explain: "Estaba llorando — плакал (процесс); se hizo tarde — стало поздно."
+              noaudio: {q: "Что значит «El niño estaba llorando porque se hizo tarde y no encontraba a su madre»?", options: "Ребёнок плакал, потому что стало поздно, а он не находил маму. | Ребёнок смеялся и играл в парке. | Ребёнок спал дома."}
+              skill: estaba_gerundio
+      - write:
+          title: Дополните и переведите
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "Ayer (yo, equivocarse) ___ de calle y llegué tarde."
+              a: "me equivoqué"
+              explain: "Прошедшее время от equivocarse (yo): me equivoqué."
+              skill: fondo_hechos
+            - q: "Когда я шёл по улице, вдруг произошла авария."
+              a: "Cuando caminaba por la calle, de repente hubo un accidente | Cuando iba por la calle, de repente hubo un accidente"
+              explain: "Фон (caminaba / iba) + событие (hubo un accidente)."
+              skill: fondo_hechos
+            - q: "Слава Богу, ничего не случилось."
+              a: "Gracias a Dios no pasó nada | Gracias a Dios, no pasó nada"
+              explain: "Gracias a Dios — слава Богу; no pasó nada — ничего не случилось."
+              skill: conectores
+      - build:
+          title: Соберите фразы
+          rule: none
+          skill: fondo_hechos
+          items:
+            - "Teníamos mucha prisa porque se hizo tarde. — Мы очень спешили, потому что стало поздно."
+            - "Había un olor muy bueno cuando entré en la cocina. — Когда я вошёл на кухню, стоял очень приятный запах."
+
   - id: quiz
     kind: quiz
     title: "Тест: ¿Qué pasó?"
-    goal: проверить цели темы — рассказ о происшествии двумя временами
-    version: 2
+    goal: проверить цели темы — рассказ о происшествии двумя временами и новую лексику
+    version: 3
     check: soft
     forms: [duchándome]
     blocks:
-      - "Это тест по теме «¿Qué pasó?»: двенадцать заданий."
+      - "Это тест по теме «¿Qué pasó?»: пятнадцать заданий."
       - cando:
           - "рассказать историю: обстановка — imperfecto, события — indefinido"
           - "сказать, что вы делали, когда что-то случилось: estaba + герундий"
-          - "связать рассказ: cuando, de repente, entonces, al final"
-          - "отреагировать на чужую историю"
+          - "связать рассказ: cuando, de repente, entonces, al final, de prisa"
+          - "отреагировать на чужую историю: ¡Qué lástima!, ¡Pobrecita!, gracias a Dios"
       - write:
           title: Диктант
           format: фраза по-испански
@@ -722,6 +956,10 @@ lessons:
               options: "К счастью, одна женщина нашла мой кошелёк. | К сожалению, одна женщина взяла мой кошелёк. | Одна женщина искала свой кошелёк."
               skill: conectores
               noaudio: {q: "Что значит «Por suerte, una señora encontró mi cartera»?", options: "К счастью, одна женщина нашла мой кошелёк. | К сожалению, одна женщина взяла мой кошелёк. | Одна женщина искала свой кошелёк."}
+            - say: "Me equivoqué de calle porque tenía mucha prisa."
+              options: "Я ошибся улицей, потому что очень спешил. | Я нашёл нужную улицу сразу. | Я никуда не спешил."
+              skill: fondo_hechos
+              noaudio: {q: "Что значит «Me equivoqué de calle porque tenía mucha prisa»?", options: "Я ошибся улицей, потому что очень спешил. | Я нашёл нужную улицу сразу. | Я никуда не спешил."}
       - write:
           title: Поставьте глагол
           format: одна или две формы глагола
@@ -757,6 +995,9 @@ lessons:
             - q: "У меня украли кошелёк."
               a: "Me robaron la cartera | Me han robado la cartera"
               skill: fondo_hechos
+            - q: "Слава Богу, никто не плакал."
+              a: "Gracias a Dios nadie lloraba | Gracias a Dios, nadie lloraba | Gracias a Dios no lloraba nadie"
+              skill: conectores
       - build:
           title: Соберите фразу
           rule: none
@@ -774,3 +1015,7 @@ lessons:
         options: "hacías | hiciste | haces"
         explain: "Что делал в тот момент — hacías."
         skill: fondo_hechos
+      - q: "Куда обращаются при краже кошелька?"
+        options: "a la comisaría | a la granja | a la cocina"
+        explain: "La comisaría — полицейский участок."
+        skill: conectores

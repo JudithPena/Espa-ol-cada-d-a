@@ -841,19 +841,253 @@ lessons:
               sample: "Cuando yo era pequeño, mi ciudad era más pequeña y más tranquila que ahora. Había muchos parques y pocos coches, y no había centros comerciales. Ahora es una ciudad moderna: hay edificios altos, metro y mucho tráfico. La vida es más cómoda, pero también más cara. Para mí, antes era mejor, pero todavía me gusta mucho mi ciudad."
               sample_ru: "Когда я был маленьким, мой город был меньше и спокойнее, чем сейчас. Было много парков и мало машин, а торговых центров не было. Теперь это современный город: высокие дома, метро и много машин. Жить удобнее, но и дороже. По-моему, раньше было лучше, но я всё ещё очень люблю свой город."
 
+  - id: vocab_materiales
+    kind: vocab
+    title: "Материалы и описание вещей"
+    goal: выучить 8 слов про материалы (дерево, стекло, металл, золото, серебро, кожа) и жильё
+    version: 1
+    vocab:
+      - "🪵 la madera [мадэ́ра] — древесина, дерево :: La mesa vieja era de madera. — Старый стол был из дерева."
+      - "🪟 el cristal [криста́ль] — стекло :: Estas ventanas tienen un cristal muy bueno. — В этих окнах очень хорошее стекло."
+      - "🔩 el metal [мэта́ль] — металл :: La puerta del jardín era de metal negro. — Ворота сада были из чёрного металла."
+      - "🥇 el oro [о́ро] — золото :: Mi abuela tenía un reloj de oro. — У моей бабушки были золотые часы."
+      - "🥈 la plata [пла́та] — серебро :: La plata es más barata que el oro. — Серебро дешевле золота."
+      - "🧥 la piel [пьель] — кожа :: Tenía una chaqueta de piel marrón. — У него была коричневая кожаная куртка."
+      - "🏡 el chalé [чалэ́] — коттедж, загородный дом :: Vivían en un chalé con jardín a las afueras. — Они жили в коттедже с садом на окраине."
+      - "📝 la descripción [дэскрипθьо́н] — описание :: Escribí una descripción larga de mi casa. — Я написал подробное описание своего дома."
+    blocks:
+      - "Когда мы описываем дом или предметы, важно сказать, из чего они сделаны: **de madera**, **de cristal**, **de metal**, **de oro**, **de plata**, **de piel**."
+      - learn: [la madera, el cristal, el metal, el oro, la plata, la piel, el chalé, la descripción]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "la madera — древесина, дерево"
+            - "el cristal — стекло"
+            - "el metal — металл"
+            - "el oro — золото"
+            - "la plata — серебро"
+            - "la piel — кожа"
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - say: "Antes vivíamos en un chalé de madera cerca del bosque."
+              options: "Раньше мы жили в деревянном коттедже рядом с лесом. | Раньше мы жили в высоком небоскрёбе. | Раньше мы жили в центре города."
+              explain: "El chalé — коттедж, загородный дом; de madera — деревянный."
+              noaudio: {q: "Что значит «Antes vivíamos en un chalé de madera cerca del bosque»?", options: "Раньше мы жили в деревянном коттедже рядом с лесом. | Раньше мы жили в высоком небоскрёбе. | Раньше мы жили в центре города."}
+            - say: "La descripción de tu barrio es muy buena."
+              options: "Описание твоего района очень хорошее. | Твой район стал слишком шумным. | В твоём районе много новых зданий."
+              explain: "La descripción — описание."
+              noaudio: {q: "Что значит «La descripción de tu barrio es muy buena»?", options: "Описание твоего района очень хорошее. | Твой район стал слишком шумным. | В твоём районе много новых зданий."}
+            - q: "Estos zapatos son ___: son muy cómodos."
+              options: "de piel | de cristal | de oro"
+              explain: "De piel — кожаный."
+      - write:
+          title: Напишите по-испански
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "коттедж, загородный дом"
+              a: "el chalé | un chalé | chalé"
+              explain: "El chalé — коттедж, шале."
+            - q: "описание"
+              a: "la descripción | una descripción | descripción"
+              explain: "La descripción — описание."
+            - q: "кожаный (из кожи)"
+              a: "de piel | de la piel"
+              explain: "De piel — кожаный."
+
+  - id: vocab_formas_colores
+    kind: vocab
+    title: "Формы, размеры и оттенки"
+    goal: выучить 8 прилагательных и слов для точного описания формы, размера и цвета
+    version: 1
+    vocab:
+      - "⚪ redondo/a [рэдо́ндо, рэдо́нда] — круглый :: En el salón teníamos una mesa redonda. — В гостиной у нас был круглый стол."
+      - "⬜ cuadrado/a [куадра́до, куадра́да] — квадратный :: La plaza mayor es cuadrada y muy grande. — Главная площадь квадратная и очень большая."
+      - "⭕ el círculo [θи́ркуло] — круг :: Los niños hacían un círculo en el patio. — Дети вставали в круг во дворе."
+      - "📏 mediano/a [мэдья́но, мэдья́на] — средний :: Mi ciudad no es muy grande, es mediana. — Мой город не очень большой, он средний."
+      - "📕 grueso/a [груэ́со, груэ́са] — толстый, плотный :: En invierno llevaba un abrigo grueso. — Зимой он носил плотное пальто."
+      - "🪡 fino/a [фи́но, фи́на] — тонкий, изящный :: Este vaso es de cristal muy fino. — Этот стакан из очень тонкого стекла."
+      - "🟣 morado/a [мора́до, мора́да] — фиолетовый :: Antes mi habitación tenía una pared morada. — Раньше в моей комнате была фиолетовая стена."
+      - "🌑 oscuro/a [оску́ро, оску́ра] — тёмный :: El pasillo antiguo era demasiado oscuro. — Старый коридор был слишком тёмным."
+    blocks:
+      - "Учимся точно описывать форму, размер, толщину и оттенки предметов и помещений."
+      - learn: [redondo/a, cuadrado/a, el círculo, mediano/a, grueso/a, fino/a, morado/a, oscuro/a]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "redondo/a — круглый"
+            - "cuadrado/a — квадратный"
+            - "el círculo — круг"
+            - "mediano/a — средний"
+            - "grueso/a — толстый, плотный"
+            - "fino/a — тонкий, изящный"
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - say: "Llevaba una falda morada y una chaqueta oscura."
+              options: "На ней была фиолетовая юбка и тёмная куртка. | На ней была белая рубашка и светлое пальто. | На ней было длинное зелёное платье."
+              explain: "Morado/a — фиолетовый; oscuro/a — тёмный."
+              noaudio: {q: "Что значит «Llevaba una falda morada y una chaqueta oscura»?", options: "На ней была фиолетовая юбка и тёмная куртка. | На ней была белая рубашка и светлое пальто. | На ней было длинное зелёное платье."}
+            - say: "Mi casa nueva es menos oscura que la vieja."
+              options: "Мой новый дом менее тёмный, чем старый. | Мой новый дом темнее старого. | Мой новый дом такой же тёмный, как старый."
+              explain: "Menos oscura que — менее тёмный, чем…"
+              noaudio: {q: "Что значит «Mi casa nueva es menos oscura que la vieja»?", options: "Мой новый дом менее тёмный, чем старый. | Мой новый дом темнее старого. | Мой новый дом такой же тёмный, как старый."}
+            - q: "Este libro tiene muchas páginas, es muy ___."
+              options: "grueso | fino | redondo"
+              explain: "Grueso/a — толстый (о книге, стене, ткани)."
+      - write:
+          title: Напишите по-испански
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "фиолетовый (м. р.)"
+              a: "morado"
+              explain: "Morado — фиолетовый."
+            - q: "тёмный (м. р.)"
+              a: "oscuro"
+              explain: "Oscuro — тёмный."
+            - q: "круглый стол"
+              a: "una mesa redonda | la mesa redonda | mesa redonda"
+              explain: "La mesa — женского рода → redonda."
+
+  - id: vocab_texturas_cualidades
+    kind: vocab
+    title: "Фактуры, тишина и отличия"
+    goal: выучить 8 прилагательных для сравнения мест, вещей и ощущений
+    version: 1
+    vocab:
+      - "🧸 suave [суа́бэ] — мягкий, нежный :: Esta manta es muy suave. — Это одеяло очень мягкое."
+      - "🌵 seco/a [сэ́ко, сэ́ка] — сухой :: El clima de Madrid es más seco que el de mi ciudad. — Климат Мадрида суше, чем в моём городе."
+      - "🤫 silencioso/a [силэнθьо́со, силэнθьо́са] — тихий, бесшумный :: Antes nuestro barrio era más silencioso. — Раньше наш район был тише."
+      - "🧘 quieto/a [кьэ́то, кьэ́та] — спокойный, неподвижный :: El niño no estaba quieto nunca. — Ребёнок никогда не сидел на месте."
+      - "🪑 incómodo/a [инко́модо, инко́мода] — неудобный :: Las sillas de la vieja escuela eran incómodas. — Стулья в старой школе были неудобными."
+      - "🔄 distinto/a [дисти́нто, дисти́нта] — другой, отличный :: Ahora la ciudad es muy distinta de antes. — Сейчас город совсем не такой, как раньше."
+      - "🎯 justo/a [ху́сто, ху́ста] — точный, впритык :: Estos pantalones me quedan un poco justos. — Эти брюки сидят на мне немного впритык."
+      - "⚠️ peligroso/a [пэлигро́со, пэлигро́са] — опасный :: Aquella carretera vieja era bastante peligrosa. — Та старая дорога была довольно опасной."
+    blocks:
+      - "Новые пары контрастов для описаний и сравнений: мягкий, сухой, бесшумный, неудобный, совсем другой и опасный."
+      - learn: [suave, seco/a, silencioso/a, quieto/a, incómodo/a, distinto/a, justo/a, peligroso/a]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "suave — мягкий, нежный"
+            - "seco/a — сухой"
+            - "silencioso/a — тихий, бесшумный"
+            - "quieto/a — неподвижный, спокойный"
+            - "incómodo/a — неудобный"
+            - "distinto/a — другой, отличный"
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - say: "Antes esa calle era más peligrosa por la noche."
+              options: "Раньше та улица была опаснее по ночам. | Раньше та улица была шире и светлее. | Раньше на той улице было больше деревьев."
+              explain: "Peligroso/a — опасный."
+              noaudio: {q: "Что значит «Antes esa calle era más peligrosa por la noche»?", options: "Раньше та улица была опаснее по ночам. | Раньше та улица была шире и светлее. | Раньше на той улице было больше деревьев."}
+            - say: "Los zapatos me quedan justos, necesito un número más."
+              options: "Ботинки мне впритык, нужен на размер больше. | Ботинки слишком большие. | Ботинки очень мягкие."
+              explain: "Justo/a — впритык, ровно по размеру (или точный)."
+              noaudio: {q: "Что значит «Los zapatos me quedan justos, necesito un número más»?", options: "Ботинки мне впритык, нужен на размер больше. | Ботинки слишком большие. | Ботинки очень мягкие."}
+            - q: "Este sofá viejo es mucho más ___ que el nuevo."
+              options: "incómodo | seco | redondo"
+              explain: "Incómodo/a — неудобный."
+      - write:
+          title: Напишите по-испански
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "опасный (м. р.)"
+              a: "peligroso"
+              explain: "Peligroso — опасный."
+            - q: "впритык, точный (м. р.)"
+              a: "justo"
+              explain: "Justo — точный, впритык."
+            - q: "тихая улица"
+              a: "una calle silenciosa | la calle silenciosa | calle silenciosa"
+              explain: "La calle (ж. р.) → silenciosa."
+
+  - id: drill_como_era
+    kind: practice
+    title: "Практика: описания, материалы и сравнения"
+    goal: закрепить сравнения (más/menos... que, tan... como) с новыми материалами и прилагательными
+    version: 1
+    blocks:
+      - "Тренируем описания в прошлом и сравнения с богатым словарём материалов, форм и оттенков."
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - q: "El oro es más caro ___ la plata."
+              options: "que | como | de"
+              explain: "В сравнении «дороже, чем» — más ... que."
+              skill: comparar
+            - q: "Esta chaqueta de piel es ___ suave como la otra."
+              options: "tan | tanto | más"
+              explain: "Перед прилагательным в сравнении равенства стоит tan ... como."
+              skill: tan_como
+            - q: "Antes vivíamos en un chalé ___ silencioso que este piso."
+              options: "más | tan | tanto"
+              explain: "С союзом que используем más или menos."
+              skill: comparar
+            - say: "La mesa de madera era redonda y más fina que esta."
+              options: "Деревянный стол был круглым и изящнее этого. | Стеклянный стол был квадратным. | Металлический стол был очень тяжёлым."
+              explain: "De madera — деревянный; redonda — круглый; más fina — более тонкий/изящный."
+              noaudio: {q: "Что значит «La mesa de madera era redonda y más fina que esta»?", options: "Деревянный стол был круглым и изящнее этого. | Стеклянный стол был квадратным. | Металлический стол был очень тяжёлым."}
+              skill: describir_pasado
+            - say: "Mi pueblo es distinto de la capital: es más seco y tranquilo."
+              options: "Моя деревня отличается от столицы: она суше и спокойнее. | Моя деревня такая же шумная, как столица. | В моей деревне много небоскрёбов."
+              explain: "Distinto — другой, отличный; seco — сухой."
+              noaudio: {q: "Что значит «Mi pueblo es distinto de la capital: es más seco y tranquilo»?", options: "Моя деревня отличается от столицы: она суше и спокойнее. | Моя деревня такая же шумная, как столица. | В моей деревне много небоскрёбов."}
+              skill: comparar
+      - write:
+          title: Дополните и переведите
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "Esta habitación no es ___ oscura como la de antes."
+              a: "tan"
+              explain: "Tan + прилагательное + como."
+              skill: tan_como
+            - q: "Эта дорога опаснее, чем раньше."
+              a: "Esta carretera es más peligrosa que antes | Esa carretera es más peligrosa que antes"
+              explain: "Más peligrosa que antes — опаснее, чем раньше."
+              skill: comparar
+            - q: "Деревянный стол был круглым."
+              a: "La mesa de madera era redonda | Una mesa de madera era redonda"
+              explain: "De madera — деревянный; era redonda — был круглым."
+              skill: describir_pasado
+      - build:
+          title: Соберите фразы
+          rule: none
+          skill: comparar
+          items:
+            - "El cristal es más fino que el metal. — Стекло тоньше металла."
+            - "Antes la vida en el chalé era más silenciosa. — Раньше жизнь в коттедже была тише."
+
   - id: quiz
     kind: quiz
     title: "Тест: Cómo era"
-    goal: проверить цели темы — описание в прошлом и сравнения
-    version: 2
+    goal: проверить цели темы — описание в прошлом, материалы, качества и сравнения
+    version: 3
     check: soft
     blocks:
-      - "Это тест по теме «Cómo era»: двенадцать заданий."
+      - "Это тест по теме «Cómo era»: пятнадцать заданий."
       - cando:
-          - "описать место и человека в прошлом: era, tenía, había, llevaba"
+          - "описать место, вещи и человека в прошлом: era, tenía, había, llevaba"
+          - "назвать материалы, формы и качества: madera, cristal, piel, redondo, oscuro, silencioso"
           - "сравнить: más / menos… que, tan… como, tanto como"
           - "сказать mejor / peor, mayor / menor"
-          - "рассказать, как изменился город"
       - write:
           title: Диктант
           format: фраза по-испански
@@ -875,6 +1109,10 @@ lessons:
               options: "В моей деревне не так много машин, как здесь. | В моей деревне столько же машин, сколько здесь. | Здесь меньше машин, чем в моей деревне."
               skill: tan_como
               noaudio: {q: "Что значит «En mi pueblo no hay tantos coches como aquí»?", options: "В моей деревне не так много машин, как здесь. | В моей деревне столько же машин, сколько здесь. | Здесь меньше машин, чем в моей деревне."}
+            - say: "Antes teníamos una mesa redonda de madera."
+              options: "Раньше у нас был круглый деревянный стол. | Раньше у нас был квадратный стеклянный стол. | Раньше у нас был маленький металлический стол."
+              skill: describir_pasado
+              noaudio: {q: "Что значит «Antes teníamos una mesa redonda de madera»?", options: "Раньше у нас был круглый деревянный стол. | Раньше у нас был квадратный стеклянный стол. | Раньше у нас был маленький металлический стол."}
       - write:
           title: Вставьте слово
           format: одно слово
@@ -907,6 +1145,9 @@ lessons:
             - q: "У неё были длинные прямые волосы."
               a: "(Ella) tenía el pelo largo y liso | (Ella) llevaba el pelo largo y liso"
               skill: describir_pasado
+            - q: "Золото дороже серебра."
+              a: "El oro es más caro que la plata | Oro es más caro que plata"
+              skill: comparar
       - build:
           title: Соберите фразу
           rule: none
@@ -923,3 +1164,6 @@ lessons:
       - q: "Что значит «el rascacielos»?"
         options: "небоскрёб | торговый центр | фабрика"
         explain: "El rascacielos — небоскрёб; торговый центр — el centro comercial, фабрика — la fábrica."
+      - q: "Как сказать «кожаная куртка»?"
+        options: "chaqueta de piel | chaqueta de madera | chaqueta de cristal"
+        explain: "De piel — кожаный."

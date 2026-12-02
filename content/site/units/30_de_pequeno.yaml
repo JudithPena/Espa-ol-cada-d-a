@@ -808,17 +808,309 @@ lessons:
               sample: "Cuando tenía diez años, vivía en Odesa con mis padres y mi hermano. Era un niño bastante tímido, pero en casa era muy travieso. Después de la escuela jugaba al fútbol con mis vecinos o veía dibujos animados. En verano íbamos al mar. Ahora vivo en Madrid y ya no juego al fútbol, pero todavía me gustan los dibujos animados."
               sample_ru: "Когда мне было десять лет, я жил в Одессе с родителями и братом. Я был довольно застенчивым ребёнком, но дома очень озорным. После школы играл с соседями в футбол или смотрел мультики. Летом мы ездили на море. Сейчас я живу в Мадриде и больше не играю в футбол, но мультики мне всё ещё нравятся."
 
+  - id: vocab_animales_granja
+    kind: vocab
+    title: "Ферма и домашние питомцы"
+    goal: выучить 8 слов про животных на ферме и домашних питомцев
+    version: 1
+    vocab:
+      - "🚜 la granja [гра́нха] — ферма :: Mis abuelos tenían una granja en el pueblo. — У моих бабушки и дедушки была ферма в деревне."
+      - "🐷 el cerdo [θэ́рдо] — свинья :: En la granja había un cerdo grande. — На ферме была большая свинья."
+      - "🐑 la oveja [обэ́ха] — овца :: Las ovejas comían en el campo. — Овцы паслись в поле."
+      - "🐔 la gallina [гайи́на] — курица :: Cada mañana recogíamos huevos de las gallinas. — Каждое утро мы собирали яйца у кур."
+      - "🦆 el pato [па́то] — утка :: Los patos nadaban en el río cerca de casa. — Утки плавали в реке рядом с домом."
+      - "🐂 el toro [то́ро] — бык :: En el campo vimos un toro negro. — В поле мы видели чёрного быка."
+      - "🐾 la mascota [маско́та] — домашнее животное, питомец :: De pequeño quería tener una mascota. — В детстве я хотел завести питомца."
+      - "🐶 los animales de compañía [анима́лес дэ компаньи́а] — домашние животные :: En nuestra casa siempre había animales de compañía. — В нашем доме всегда были домашние животные."
+    blocks:
+      - "Рассказываем о лете в деревне, ферме и любимых питомцах детства."
+      - learn: [la granja, el cerdo, la oveja, la gallina, el pato, el toro, la mascota, los animales de compañía]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "la granja — ферма"
+            - "el cerdo — свинья"
+            - "la oveja — овца"
+            - "la gallina — курица"
+            - "el pato — утка"
+            - "el toro — бык"
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - say: "Cuando era niño, mi mascota era un gato blanco."
+              options: "Когда я был ребёнком, моим питомцем был белый кот. | Когда я был ребёнком, я жил на ферме. | Когда я был ребёнком, у меня не было животных."
+              explain: "La mascota — домашний питомец."
+              noaudio: {q: "Что значит «Cuando era niño, mi mascota era un gato blanco»?", options: "Когда я был ребёнком, моим питомцем был белый кот. | Когда я был ребёнком, я жил на ферме. | Когда я был ребёнком, у меня не было животных."}
+            - say: "A mi hermana le gustan mucho los animales de compañía."
+              options: "Моей сестре очень нравятся домашние животные. | Моя сестра боится животных. | Моя сестра работает на ферме."
+              explain: "Los animales de compañía — домашние животные."
+              noaudio: {q: "Что значит «A mi hermana le gustan mucho los animales de compañía»?", options: "Моей сестре очень нравятся домашние животные. | Моя сестра боится животных. | Моя сестра работает на ферме."}
+            - q: "En la ___ de mi abuelo había ovejas, gallinas y patos."
+              options: "granja | escuela | cocina"
+              explain: "La granja — ферма."
+      - write:
+          title: Напишите по-испански
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "домашний питомец"
+              a: "la mascota | una mascota | mascota"
+              explain: "La mascota — питомец."
+            - q: "домашние животные"
+              a: "los animales de compañía | animales de compañía"
+              explain: "Los animales de compañía — домашние животные."
+            - q: "На ферме были овцы и куры."
+              a: "En la granja había ovejas y gallinas | Había ovejas y gallinas en la granja"
+              explain: "В описании прошлого используем había."
+
+  - id: vocab_animales_salvajes
+    kind: vocab
+    title: "Дикие животные, птицы и рыбы"
+    goal: выучить 8 слов про диких животных, птиц, рыб и пауков
+    version: 1
+    vocab:
+      - "🐦 el pájaro [па́харо] — птица :: Por la mañana cantaban los pájaros en el parque. — По утрам в парке пели птицы."
+      - "🐟 el pez [пэθ] — рыба (живая) {forms: peces} :: En el lago había muchos peces pequeños. — В озере было много маленьких рыб."
+      - "🦁 el león [лео́н] — лев :: De pequeño me gustaban los dibujos de un león. — В детстве мне нравились мультфильмы про льва."
+      - "🐯 el tigre [ти́грэ] — тигр :: El tigre es un animal muy rápido. — Тигр — очень быстрое животное."
+      - "🐻 el oso [о́со] — медведь :: En las montañas del norte viven osos. — В горах на севере живут медведи."
+      - "🐧 el pingüino [пингуи́но] — пингвин :: El pingüino vive en el sur y hace mucho frío allí. — Пингвин живёт на юге, и там очень холодно."
+      - "🐭 el ratón [рато́н] — мышь :: Mi madre tenía miedo del ratón en el jardín. — Моя мама боялась мыши в саду."
+      - "🕷 la araña [ара́нья] — паук :: Había una araña negra en la ventana. — На окне был чёрный паук."
+    blocks:
+      - "Продолжаем мир животных: птицы, живые рыбы (el pez — в отличие от блюда el pescado!), лев, тигр, медведь и пингвин."
+      - learn: [el pájaro, el pez, el león, el tigre, el oso, el pingüino, el ratón, la araña]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "el pájaro — птица"
+            - "el pez — рыба (живая)"
+            - "el león — лев"
+            - "el tigre — тигр"
+            - "el oso — медведь"
+            - "el pingüino — пингвин"
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - say: "En la casa vieja había un ratón pequeño."
+              options: "В старом доме была маленькая мышь. | В старом доме жил большой медведь. | В старом доме пели птицы."
+              explain: "El ratón — мышь."
+              noaudio: {q: "Что значит «En la casa vieja había un ratón pequeño»?", options: "В старом доме была маленькая мышь. | В старом доме жил большой медведь. | В старом доме пели птицы."}
+            - say: "Mi hermana vio una araña en su habitación."
+              options: "Моя сестра увидела паука в своей комнате. | Моя сестра увидела тигра в зоопарке. | Моя сестра увидела пингвина на фото."
+              explain: "La araña — паук."
+              noaudio: {q: "Что значит «Mi hermana vio una araña en su habitación»?", options: "Моя сестра увидела паука в своей комнате. | Моя сестра увидела тигра в зоопарке. | Моя сестра увидела пингвина на фото."}
+            - q: "En el río nadan muchos ___."
+              options: "peces | pescados | leones"
+              explain: "Живая рыба — el pez, во множественном числе los peces (а el pescado — рыба как еда)."
+      - write:
+          title: Напишите по-испански
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "мышь"
+              a: "el ratón | un ratón | ratón"
+              explain: "El ratón — мышь."
+            - q: "паук"
+              a: "la araña | una araña | araña"
+              explain: "La araña — паук."
+            - q: "много рыб (живых)"
+              a: "muchos peces | unos peces"
+              explain: "Множественное число от pez: z меняется на c → peces."
+
+  - id: vocab_insectos_ocio
+    kind: vocab
+    title: "Привычки (soler) и отдых на природе"
+    goal: выучить глагол soler и 7 выражений про привычки и досуг
+    version: 1
+    vocab:
+      - "🐞 el insecto [инсэ́кто] — насекомое :: En verano hay muchos insectos en el campo. — Летом в деревне много насекомых."
+      - "🪰 la mosca [мо́ска] — муха :: En la cocina había una mosca. — На кухне была муха."
+      - "🔁 soler [солэ́р] — иметь обыкновение, обычно делать {forms: suelo sueles suele solemos soléis suelen} :: De niño solía jugar en el parque; el verano aquí suele ser tranquilo. — В детстве я обычно играл в парке; лето здесь обычно бывает спокойным."
+      - "📅 generalmente [хэнэральмэ́нтэ] — обычно, как правило :: Generalmente cenábamos a las nueve. — Обычно мы ужинали в девять."
+      - "🌐 en general [эн хэнэра́ль] — в целом, вообще :: En general, era un niño muy tranquilo. — В целом я был очень спокойным ребёнком."
+      - "😄 pasarlo bien [паса́рло бьэн] — отлично проводить время :: En el pueblo siempre lo pasábamos bien. — В деревне мы всегда отлично проводили время."
+      - "🎣 ir de pesca [ир дэ пэ́ска] — ездить на рыбалку :: Los domingos iba de pesca con mi padre. — По воскресеньям я ездил на рыбалку с отцом."
+      - "📷 sacar fotografías [сака́р фотографьи́ас] — фотографировать :: Mi tío siempre sacaba fotografías de los pájaros. — Мой дядя всегда фотографировал птиц."
+    blocks:
+      - "Для привычек в настоящем и прошлом испанцы очень любят глагол **soler + инфинитив**: _suelo ir_ (я обычно хожу), _solía ir_ (я раньше обычно ходил), _suele ser_ (обычно бывает)."
+      - learn: [el insecto, la mosca, soler, generalmente, en general, pasarlo bien, ir de pesca, sacar fotografías]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "el insecto — насекомое"
+            - "la mosca — муха"
+            - "soler — иметь обыкновение"
+            - "generalmente — обычно, как правило"
+            - "en general — в целом"
+            - "pasarlo bien — отлично проводить время"
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - say: "De pequeño solía ir de pesca con mi abuelo."
+              options: "В детстве я обычно ездил на рыбалку с дедушкой. | В детстве я обычно фотографировал животных. | В детстве я обычно играл в футбол."
+              explain: "Solía + инфинитив — обычно делал в прошлом; ir de pesca — ездить на рыбалку."
+              noaudio: {q: "Что значит «De pequeño solía ir de pesca con mi abuelo»?", options: "В детстве я обычно ездил на рыбалку с дедушкой. | В детстве я обычно фотографировал животных. | В детстве я обычно играл в футбол."}
+            - say: "En las vacaciones me gustaba sacar fotografías del campo."
+              options: "На каникулах мне нравилось фотографировать природу. | На каникулах мне нравилось ловить рыбу. | На каникулах мне нравилось смотреть фильмы."
+              explain: "Sacar fotografías — фотографировать."
+              noaudio: {q: "Что значит «En las vacaciones me gustaba sacar fotografías del campo»?", options: "На каникулах мне нравилось фотографировать природу. | На каникулах мне нравилось ловить рыбу. | На каникулах мне нравилось смотреть фильмы."}
+            - q: "En agosto este pueblo ___ muy tranquilo."
+              options: "suele ser | era ser | va ser"
+              explain: "Suele ser — обычно бывает (soler + инфинитив)."
+      - write:
+          title: Напишите по-испански
+          format: фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "Я ездил на рыбалку."
+              a: "Iba de pesca | Yo iba de pesca"
+              explain: "Ir de pesca — ходить/ездить на рыбалку."
+            - q: "фотографировать (выражение с sacar)"
+              a: "sacar fotografías | sacar fotos"
+              explain: "Sacar fotografías — фотографировать."
+            - q: "Обычно мы хорошо проводили время."
+              a: "Generalmente lo pasábamos bien | En general lo pasábamos bien | Solíamos pasarlo bien"
+              explain: "Pasarlo bien — хорошо проводить время."
+
+  - id: vocab_infancia_cosas
+    kind: vocab
+    title: "Воспоминания, привычки и точность"
+    goal: выучить 8 слов и выражений для живых рассказов о детстве
+    version: 1
+    vocab:
+      - "🎬 la película de acción [пэли́кула дэ акθьо́н] — боевик :: De niño me gustaban las películas de acción. — В детстве мне нравились боевики."
+      - "🕯 la costumbre [косту́мбрэ] — привычка, обычай :: Teníamos la costumbre de comer juntos los domingos. — У нас была привычка обедать вместе по воскресеньям."
+      - "🚬 el cigarrillo [θигарри́йо] — сигарета :: Antes fumaba varios cigarrillos al día, pero ya no fumo. — Раньше я выкуривал несколько сигарет в день, но больше не курю."
+      - "🚽 hacer pis [аθэ́р пис] — писать (разг., детск.) :: El niño necesita ir al baño para hacer pis. — Ребёнку нужно в туалет по-маленькому."
+      - "📆 a finales de [а фина́лес дэ] — в конце (месяца, года) :: A finales de agosto volvíamos a la ciudad. — В конце августа мы возвращались в город."
+      - "⚡ en seguida [эн сэги́да] — сразу же, тотчас :: Cuando llegábamos al pueblo, salíamos en seguida a jugar. — Когда мы приезжали в деревню, сразу же выходили играть."
+      - "🎯 exactamente [эксактамэ́нтэ] — точно, ровно :: No recuerdo exactamente el año de aquella foto. — Я не помню точно год той фотографии."
+      - "📚 un montón de [ун монто́н дэ] — куча, множество :: Tenía un montón de juguetes y libros de animales. — У меня была куча игрушек и книг о животных."
+    blocks:
+      - "Добавляем живые разговорные выражения, которые делают рассказ о прошлом естественным: _un montón de_, _a finales de_, _en seguida_, _la costumbre_."
+      - learn: [la película de acción, la costumbre, el cigarrillo, hacer pis, a finales de, en seguida, exactamente, un montón de]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "la película de acción — боевик"
+            - "la costumbre — привычка, обычай"
+            - "el cigarrillo — сигарета"
+            - "hacer pis — писать (детск.)"
+            - "a finales de — в конце (месяца, года)"
+            - "en seguida — сразу же"
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - say: "Antes tenía un montón de juguetes en mi cuarto."
+              options: "Раньше у меня в комнате была куча игрушек. | Раньше у меня почти не было игрушек. | Раньше я не играл с игрушками."
+              explain: "Un montón de — куча, очень много."
+              noaudio: {q: "Что значит «Antes tenía un montón de juguetes en mi cuarto»?", options: "Раньше у меня в комнате была куча игрушек. | Раньше у меня почти не было игрушек. | Раньше я не играл с игрушками."}
+            - say: "No sé exactamente cuántos años tenía en esa foto."
+              options: "Я не знаю точно, сколько мне было лет на том фото. | Я хорошо помню тот год. | Мне тогда было ровно десять лет."
+              explain: "Exactamente — точно, ровно."
+              noaudio: {q: "Что значит «No sé exactamente cuántos años tenía en esa foto»?", options: "Я не знаю точно, сколько мне было лет на том фото. | Я хорошо помню тот год. | Мне тогда было ровно десять лет."}
+            - q: "___ de junio terminaba la escuela y nos íbamos a la granja."
+              options: "A finales | En seguida | Exactamente"
+              explain: "A finales de junio — в конце июня."
+      - write:
+          title: Напишите по-испански
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "точно, ровно"
+              a: "exactamente"
+              explain: "Exactamente — точно, ровно."
+            - q: "куча друзей"
+              a: "un montón de amigos | muchos amigos"
+              explain: "Un montón de amigos — куча друзей."
+            - q: "в конце лета"
+              a: "a finales de verano | a finales del verano"
+              explain: "A finales de... — в конце (месяца, сезона, года)."
+
+  - id: drill_de_pequeno
+    kind: practice
+    title: "Практика: детство, привычки и животные"
+    goal: закрепить imperfecto, глагол soler, ya no / todavía и лексику детства и животных
+    version: 1
+    blocks:
+      - "Объединяем всё из темы: привычки прошлого с imperfecto и soler, «больше не» и «всё ещё», животных и живые связки."
+      - choose:
+          title: Выберите точную форму
+          free: true
+          rule: none
+          items:
+            - q: "De niño ___ pasar el verano en la granja de mis abuelos."
+              options: "solía | solí | suelo"
+              explain: "Привычка в детстве: solía + инфинитив."
+              skill: imperfecto_uso
+            - q: "Antes fumaba diez cigarrillos al día, pero ___ fumo."
+              options: "ya no | todavía | antes"
+              explain: "«Больше не» — ya no."
+              skill: ya_no_todavia
+            - q: "En el lago del pueblo ___ un montón de peces y patos."
+              options: "había | hubo | hay"
+              explain: "Описание в прошлом: había."
+              skill: imperfecto_er_ir
+            - say: "En general lo pasábamos bien cuando íbamos de pesca."
+              options: "В целом мы отлично проводили время, когда ездили на рыбалку. | Мы никогда не ездили на рыбалку. | Вчера мы поймали много рыбы."
+              explain: "En general — в целом; lo pasábamos bien — мы отлично проводили время."
+              noaudio: {q: "Что значит «En general lo pasábamos bien cuando íbamos de pesca»?", options: "В целом мы отлично проводили время, когда ездили на рыбалку. | Мы никогда не ездили на рыбалку. | Вчера мы поймали много рыбы."}
+              skill: imperfecto_uso
+            - say: "A finales de agosto siempre volvíamos de la granja."
+              options: "В конце августа мы всегда возвращались с фермы. | В начале августа мы ехали на ферму. | В прошлом августе мы купили ферму."
+              explain: "A finales de agosto — в конце августа; la granja — ферма."
+              noaudio: {q: "Что значит «A finales de agosto siempre volvíamos de la granja»?", options: "В конце августа мы всегда возвращались с фермы. | В начале августа мы ехали на ферму. | В прошлом августе мы купили ферму."}
+              skill: imperfecto_er_ir
+      - write:
+          title: Дополните и переведите
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "Generalmente (nosotros, ir) ___ de pesca los domingos."
+              a: "íbamos"
+              explain: "Imperfecto от ir (nosotros) — íbamos."
+              skill: imperfecto_uso
+            - q: "Раньше у меня была куча игрушек."
+              a: "Antes tenía un montón de juguetes | Yo antes tenía un montón de juguetes"
+              explain: "Un montón de juguetes — куча игрушек."
+              skill: imperfecto_er_ir
+            - q: "В детстве я обычно смотрел боевики."
+              a: "De niño solía ver películas de acción | De pequeño solía ver películas de acción | Cuando era pequeño veía películas de acción"
+              explain: "Solía ver / veía películas de acción."
+              skill: imperfecto_uso
+      - build:
+          title: Соберите фразы
+          rule: none
+          skill: imperfecto_uso
+          items:
+            - "Mi abuelo tenía ovejas y gallinas en la granja. — У дедушки на ферме были овцы и куры."
+            - "En nuestra familia teníamos la costumbre de comer juntos. — В нашей семье была привычка обедать вместе."
+
   - id: quiz
     kind: quiz
     title: "Тест: Cuando era pequeño"
-    goal: проверить цели темы — привычки и описание в прошлом, antes / ahora, ya no, todavía
-    version: 2
+    goal: проверить цели темы — привычки и описание в прошлом, soler, antes / ahora, ya no, todavía и животных
+    version: 3
     check: soft
     blocks:
-      - "Это тест по теме «Cuando era pequeño»: двенадцать заданий."
+      - "Это тест по теме «Cuando era pequeño»: пятнадцать заданий."
       - cando:
-          - "рассказать, где жили и что обычно делали в детстве: vivía, jugaba, iba"
-          - "описать себя и школу в прошлом: era, tenía, había"
+          - "рассказать, где жили и что обычно делали в детстве: vivía, jugaba, iba, solía"
+          - "описать себя, школу, ферму и питомцев в прошлом: era, tenía, había"
           - "сравнить раньше и сейчас: antes / ahora, ya no, todavía"
           - "отличить привычку (jugaba) от разового события (jugué)"
       - write:
@@ -842,6 +1134,10 @@ lessons:
               options: "В детстве я каждый вечер смотрел мультики. | Вчера вечером я смотрел мультики. | Я каждый вечер смотрю мультики."
               skill: imperfecto_uso
               noaudio: {q: "Что значит «Cuando era pequeño, veía dibujos animados todas las tardes»?", options: "В детстве я каждый вечер смотрел мультики. | Вчера вечером я смотрел мультики. | Я каждый вечер смотрю мультики."}
+            - say: "De niño solía ir a la granja y lo pasaba muy bien."
+              options: "В детстве я обычно ездил на ферму и отлично проводил время. | Вчера я ездил на ферму. | У меня никогда не было питомца."
+              skill: imperfecto_uso
+              noaudio: {q: "Что значит «De niño solía ir a la granja y lo pasaba muy bien»?", options: "В детстве я обычно ездил на ферму и отлично проводил время. | Вчера я ездил на ферму. | У меня никогда не было питомца."}
       - write:
           title: Поставьте глагол
           format: одна форма глагола
@@ -877,6 +1173,9 @@ lessons:
               skill: imperfecto_er_ir
               mistakes:
                 "de niño viví en un pueblo": "Как было в детстве, — **vivía**."
+            - q: "У меня была куча игрушек."
+              a: "Tenía un montón de juguetes | Yo tenía un montón de juguetes"
+              skill: imperfecto_er_ir
       - build:
           title: Соберите фразу
           rule: none
@@ -893,3 +1192,6 @@ lessons:
       - q: "Что значит «los deberes» в рассказе о школе?"
         options: "домашнее задание | школьные предметы | перемена"
         explain: "Los deberes — домашнее задание; предмет — la asignatura, перемена — el recreo."
+      - q: "Как сказать «живые рыбы» в реке?"
+        options: "peces | pescados | patos"
+        explain: "El pez → los peces (живая рыба); el pescado — рыба как еда."
