@@ -495,17 +495,191 @@ lessons:
               a: "(Sí, )me la llevo"
               mistakes: {"me lo llevo": "Chaqueta — женского рода: me **la** llevo."}
 
+  - id: vocab_ropa_ext
+    kind: vocab
+    title: "Гардероб и покупки (traje, corbata, blusa, botas, bolsa)"
+    goal: расширить словарь одежды, обуви и покупок (bolsa, traje, calcetín, corbata, blusa, botas, dólar, forma)
+    version: 2
+    vocab:
+      - "🛍 la bolsa [бо́льса] — пакет, сумка :: ¿Necesita una bolsa? — Вам нужен пакет?"
+      - "🤵 el traje [тра́хэ] — костюм :: Mi padre lleva un traje azul. — Мой папа носит синий костюм."
+      - "🧦 el calcetín [кальθэти́н] — носок {pl: calcetines} :: Necesito unos calcetines negros. — Мне нужны чёрные носки."
+      - "👔 la corbata [корба́та] — галстук :: Esta corbata roja es muy bonita. — Этот красный галстук очень красивый."
+      - "👚 la blusa [блу́са] — блузка :: Esta blusa blanca cuesta treinta euros. — Эта белая блузка стоит тридцать евро."
+      - "👢 las botas [бо́тас] — сапоги, ботинки :: Estas botas son muy cómodas. — Эти ботинки очень удобные."
+      - "💵 el dólar [до́лар] — доллар {pl: dólares} :: Cuesta cincuenta dólares. — Это стоит пятьдесят долларов."
+      - "🔷 la forma [фо́рма] — форма, способ :: Me gusta la forma de esta chaqueta. — Мне нравится форма (фасон) этой куртки."
+    blocks:
+      - learn: [la bolsa, el traje, el calcetín, la corbata]
+      - tip:
+          id: ropa_pl
+          text: "Парные предметы одежды и обуви обычно употребляются во множественном числе: **los calcetines** (носки), **las botas** (ботинки/сапоги), **los zapatos** (туфли) — и с ними глагол **cuestan**!"
+      - more:
+          title: "📖 Подробнее в разделе Грамматика"
+          text: "Указательные местоимения (**este / ese / aquel**) и числительные с ценами подробно разобраны в разделе **Грамматика → Юнит 12 и Юнит 22**."
+      - learn: [la blusa, las botas, el dólar, la forma]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: shopping
+          items:
+            - say: "Necesito un traje azul y una corbata roja."
+              q: "Что нужно покупателю?"
+              options: "синий костюм и красный галстук | белая блузка и сапоги | чёрные носки и пакет"
+              noaudio: {q: "Что нужно покупателю: «Necesito un traje azul y una corbata roja.»?", options: "синий костюм и красный галстук | белая блузка и сапоги | чёрные носки и пакет"}
+            - say: "Estas botas cuestan ochenta dólares."
+              q: "Сколько стоят ботинки?"
+              options: "80 долларов | 80 евро | 18 долларов"
+              skill: prices
+              noaudio: {q: "Сколько стоят ботинки: «Estas botas cuestan ochenta dólares.»?", options: "80 долларов | 80 евро | 18 долларов"}
+            - q: "Что спрашивает продавец на кассе: «¿Necesita una ___?»"
+              options: "bolsa | bota | corbata"
+            - q: "Какая форма правильная для «носки» (мн. ч.)?"
+              options: "los calcetines | los calcetíns | las calcetines"
+      - match:
+          title: "Соедините пары"
+          pairs:
+            - "la bolsa — пакет, сумка"
+            - "el traje — костюм"
+            - "los calcetines — носки"
+            - "la corbata — галстук"
+            - "la blusa — блузка"
+            - "las botas — сапоги, ботинки"
+      - write:
+          title: "Напишите с артиклем"
+          format: артикль + слово
+          skill: shopping
+          items:
+            - "костюм => el traje"
+            - "блузка => la blusa"
+            - "доллар => el dólar"
+            - "форма => la forma"
+
+  - id: drill_compras
+    kind: practice
+    title: "Тренажёр: указательные местоимения, цены и покупки"
+    goal: без ошибок сочетать este/ese/aquel, cuesta/cuestan и фразы примерки
+    version: 2
+    blocks:
+      - choose:
+          title: "Выберите правильный вариант"
+          skill: demonstratives
+          items:
+            - q: "___ blusa blanca es muy bonita. (в руках у меня)"
+              options: "Esta | Este | Esa"
+              explain: "la blusa — ж. р., рядом со мной → Esta."
+            - q: "¿Cuánto ___ esos calcetines negros?"
+              options: "cuestan | cuesta | costan"
+              explain: "calcetines — мн. ч. → cuestan."
+              skill: prices
+            - q: "Me encanta este traje. ___."
+              options: "Me lo llevo. | Me la llevo. | Me los llevo."
+              explain: "el traje — мужского рода, ед. ч. → Me lo llevo."
+              skill: shopping
+      - write:
+          title: "Переведите на испанский"
+          format: фраза по-испански
+          skill: prices
+          items:
+            - q: "Сколько стоит эта блузка?"
+              a: "¿Cuánto cuesta esta blusa? | ¿Cuánto cuesta la blusa?"
+            - q: "Мне нужны чёрные ботинки."
+              a: "Necesito unas botas negras | Necesito botas negras | Yo necesito unas botas negras"
+              skill: necesitar
+      - build:
+          title: "Соберите фразы"
+          skill: shopping
+          items:
+            - {es: "Esta corbata cuesta veinticinco euros.", ru: "Этот галстук стоит двадцать пять евро.", extra: [cuestan]}
+            - {es: "Necesito una bolsa grande, por favor.", ru: "Мне нужен большой пакет, пожалуйста.", extra: [un]}
+
+  - id: reading_compras
+    kind: practice
+    title: "Чтение и письмо: день покупок"
+    goal: прочитать рассказ о походе по магазинам и написать, какую одежду вы хотите купить
+    version: 2
+    blocks:
+      - reading:
+          id: read_compras
+          title: "Покупки в центре"
+          text: |
+            Hoy voy de compras al centro con mi hermano. Él necesita un traje nuevo y una corbata para su trabajo. En la primera tienda vemos un traje azul muy bonito: cuesta ciento veinte euros y le queda perfecto. Yo compro una blusa blanca, unos calcetines y unas botas negras muy cómodas. Pagamos con tarjeta y pedimos una bolsa grande.
+          translation: |
+            Сегодня я иду за покупками в центр со своим братом. Ему нужен новый костюм и галстук для работы. В первом магазине мы видим очень красивый синий костюм: он стоит сто двадцать евро и сидит на нём идеально. Я покупаю белую блузку, носки и очень удобные чёрные ботинки. Мы платим картой и просим большой пакет.
+      - choose:
+          title: Поняли текст?
+          source: read_compras
+          skill: shopping
+          items:
+            - q: "Сколько стоит синий костюм?"
+              options: "120 евро | 200 евро | 102 евро"
+              explain: "Cuesta ciento veinte euros."
+              skill: prices
+            - q: "Как они оплачивают покупки?"
+              options: "картой | наличными в долларах | не покупают ничего"
+              explain: "Pagamos con tarjeta."
+      - compose:
+          title: "Напишите список покупок"
+          free: true
+          skill: shopping
+          items:
+            - q: "Напишите 3 фразы о покупках: какая одежда вам нужна (necesito...), какого цвета, и как вы платите (con tarjeta)."
+              format: "Necesito ... Quiero ... Pago ..."
+              words: [8, 32]
+              checks:
+                - label: "есть necesito или quiero"
+                  any: [necesito, quiero, compro]
+                - label: "есть предмет одежды"
+                  any: [chaqueta, camisa, blusa, traje, corbata, botas, zapatos, calcetines, falda, abrigo, pantalones]
+              sample: "Necesito una camisa azul y unas botas negras para el invierno. También quiero una bolsa nueva. Siempre pago con tarjeta."
+              sample_ru: "Мне нужны синяя рубашка и чёрные ботинки на зиму. Ещё я хочу новую сумку. Я всегда плачу картой."
+    allow: [compras, vemos, perfecto, compro, pagamos, invierno]
+
+  - id: chat_compras
+    kind: dialogue
+    title: "Разговор: в магазине одежды"
+    goal: спросить цену, примерить одежду и оплатить покупку в диалоге с продавцом
+    version: 2
+    blocks:
+      - mission:
+          id: m_compras_chat
+          title: "В магазине одежды"
+          text: "Вы выбираете блузку (или костюм) в магазине. Поговорите с продавщицей."
+      - chat:
+          id: dep_compras
+          title: "С продавщицей"
+          with: Dependienta
+          skill: shopping
+          turns:
+            - say: "¡Buenos días! ¿Qué necesita? | Доброе утро! Что вам нужно?"
+              task: "Скажите, что вам нужна блузка, костюм или куртка."
+              format: Necesito ...
+              write: "Necesito una blusa | Necesito un traje | Necesito una chaqueta | Necesito unas botas | Quiero una blusa | Quiero un traje"
+              skill: necesitar
+            - say: "Mire, esta es muy bonita. ¿Cuánto cree que cuesta? Cuesta cuarenta euros. | Посмотрите, эта очень красивая. Как думаете, сколько стоит? Сорок евро."
+              task: "Скажите, что она вам нравится, и спросите, можно ли оплатить картой."
+              build: "Me gusta mucho. ¿Puedo pagar con tarjeta?"
+              ru: "Мне очень нравится. Можно заплатить картой?"
+              extra: [gustan]
+              skill: shopping
+            - say: "¡Claro! ¿Necesita una bolsa? | Конечно! Вам нужен пакет?"
+              task: "Ответьте: «Да, пожалуйста. Спасибо!»."
+              choose: "Sí, por favor. ¡Muchas gracias! | No, cuesta cuarenta dólares. | Sí, me queda grande."
+              explain: "Вежливый ответ на предложение пакета: Sí, por favor. ¡Muchas gracias!"
+              skill: shopping
+            - say: "Aquí tiene. ¡Hasta luego! | Вот, пожалуйста. До свидания!"
+    allow: [mire, cree, claro, que]
+
   - id: quiz
     kind: quiz
     title: Покупки
     goal: назвать одежду, понять цены, показать на вещь и купить её
-    version: 3
+    version: 4
     check: soft
     blocks:
       - "Тест по теме «Покупки»."
       - cando:
-          - "назвать одежду и её цвет"
-          - "считать до тысячи и понимать цены"
+          - "назвать одежду, обувь и аксессуары (traje, corbata, blusa, botas, calcetines, bolsa)"
+          - "считать до тысячи и понимать цены в евро и долларах"
           - "показать на вещь: este, ese, aquel"
           - "купить вещь: спросить размер, примерить, заплатить"
       - match:
@@ -513,10 +687,24 @@ lessons:
           rule: none
           pairs:
             - "la falda — юбка"
-            - "el abrigo — пальто"
+            - "el traje — костюм"
+            - "la corbata — галстук"
+            - "las botas — сапоги, ботинки"
             - "barato — дешёвый"
-            - "mil — тысяча"
-            - "la tarjeta — карта"
+            - "la bolsa — пакет, сумка"
+      - choose:
+          title: "Проверка на слух"
+          items:
+            - say: "Esta blusa blanca cuesta treinta y cinco euros."
+              q: "Сколько стоит белая блузка?"
+              options: "35 € | 53 € | 45 €"
+              skill: prices
+              noaudio: {q: "Сколько стоит белая блузка: «Esta blusa blanca cuesta treinta y cinco euros.»?", options: "35 € | 53 € | 45 €"}
+            - say: "Me llevo estas botas negras y una bolsa."
+              q: "Что покупает человек?"
+              options: "чёрные ботинки и пакет | синий костюм и галстук | белую рубашку и носки"
+              skill: shopping
+              noaudio: {q: "Что покупает человек: «Me llevo estas botas negras y una bolsa.»?", options: "чёрные ботинки и пакет | синий костюм и галстук | белую рубашку и носки"}
       - write:
           title: Скажите по-испански
           format: фраза по-испански
@@ -529,6 +717,13 @@ lessons:
               a: "¿Cuánto cuestan estos zapatos? | ¿Cuánto cuestan los zapatos?"
               skill: prices
               mistakes: {"cuanto cuesta estos zapatos": "Туфли — их несколько: **cuestan**."}
+            - q: "Скажите: «Мне нужен синий костюм»."
+              a: "Necesito un traje azul | Yo necesito un traje azul"
+              skill: necesitar
+      - build:
+          title: "Соберите фразу"
+          items:
+            - {es: "Estos calcetines cuestan diez dólares.", ru: "Эти носки стоят десять долларов.", extra: [cuesta], skill: prices}
     quiz:
       - q: "¿Cuánto ___ estos zapatos?"
         options: "cuestan | cuesta | costan"
@@ -545,3 +740,7 @@ lessons:
       - q: "Mi padre tiene ___ años. (47)"
         options: "cuarenta y siete | cuatro y siete | cuarentaisiete"
         skill: big_numbers
+      - q: "Вы берёте костюм (el traje). Что сказать продавцу?"
+        options: "Me lo llevo. | Me la llevo. | Me los llevo."
+        explain: "el traje — мужского рода, ед. ч. → Me lo llevo."
+        skill: shopping

@@ -420,27 +420,223 @@ lessons:
               a: "Me acuesto a las once | A las once"
               format: ответ по-испански
 
+  - id: vocab_rutina_ext
+    kind: vocab
+    title: "Дела дня, помощь и профессии (ponerse, quitarse, ayudar, enseñar)"
+    goal: использовать возвратные глаголы (ponerse, quitarse, bañarse), глаголы ayudar/enseñar/mirar и профессии (director, secretaria)
+    version: 2
+    vocab:
+      - "🧥 ponerse [понэ́рсэ] — надевать (на себя) :: Me pongo el abrigo por la mañana. — Утром я надеваю пальто."
+      - "👟 quitarse [кита́рсэ] — снимать (с себя) :: Me quito los zapatos en casa. — Дома я снимаю туфли."
+      - "🛁 bañarse [банья́рсэ] — купаться, принимать ванну :: Me baño por la noche. — Я принимаю ванну вечером."
+      - "👀 mirar [мира́р] — смотреть (на что-то) :: Miro el reloj antes de salir. — Я смотрю на часы перед выходом."
+      - "🤝 ayudar a [аюда́р а] — помогать (кому-то / сделать что-то) {forms: ayudo ayudas ayuda ayudamos ayudan} :: Ayudo a mi madre a preparar la cena. — Я помогаю маме готовить ужин."
+      - "👩‍🏫 enseñar [энсэнья́р] — учить (кого-то), преподавать; показывать :: Mi tía enseña español en el colegio. — Моя тётя преподаёт испанский в школе."
+      - "💼 el director / la directora [дирэкто́р, дирэкто́ра] — директор :: El director llega a las ocho. — Директор приходит в восемь."
+      - "🗂 la secretaria [сэкрэта́рья] — секретарь (женщина) :: La secretaria escribe los correos por la mañana. — Секретарь пишет письма утром."
+    blocks:
+      - learn: [ponerse, quitarse, bañarse, mirar]
+      - tip:
+          id: ayudar_a
+          text: "После глагола **ayudar** («помогать») перед инфинитивом всегда ставится предлог **a**: _Ayudo a mi hermano a estudiar._ _¿Puedes ayudar a tu madre a limpiar?_"
+      - more:
+          title: "📖 Подробнее в разделе Грамматика"
+          text: "Полные таблицы возвратных глаголов (**levantarse, ducharse, ponerse, acostarse**) и глаголов с чередованием корневых гласных (`e→ie`, `o→ue`, `e→i`) смотрите в разделе **Грамматика → Юнит 53 и Юнит 54**."
+      - learn: [ayudar a, enseñar, el director / la directora, la secretaria]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: reflexive
+          items:
+            - say: "Por la noche me baño y me acuesto temprano."
+              q: "Что говорящий делает вечером?"
+              options: "принимает ванну и рано ложится спать | надевает пальто и выходит | помогает директору"
+              noaudio: {q: "Что говорящий делает вечером: «Por la noche me baño y me acuesto temprano.»?", options: "принимает ванну и рано ложится спать | надевает пальто и выходит | помогает директору"}
+            - say: "La secretaria ayuda al director cada día."
+              q: "Что делает секретарь?"
+              options: "помогает директору каждый день | преподаёт в школе | снимает пальто"
+              noaudio: {q: "Что делает секретарь: «La secretaria ayuda al director cada día.»?", options: "помогает директору каждый день | преподаёт в школе | снимает пальто"}
+            - q: "Антоним глагола «ponerse» (надевать):"
+              options: "quitarse | bañarse | mirar"
+            - q: "«Я смотрю на часы»: ___ el reloj."
+              options: "Miro | Me baño | Enseño"
+      - match:
+          title: "Соедините пары"
+          pairs:
+            - "ponerse — надевать"
+            - "quitarse — снимать"
+            - "mirar — смотреть"
+            - "ayudar a — помогать"
+            - "enseñar — преподавать, учить"
+            - "la secretaria — секретарь"
+      - write:
+          title: "Напишите по-испански"
+          format: слово или фраза
+          skill: reflexive
+          items:
+            - "помогать => ayudar a | ayudar"
+            - "преподавать => enseñar"
+            - "директор => el director"
+            - "Я принимаю ванну. => Me baño | Yo me baño"
+    allow: [abrigo, zapatos, reloj, llega, correos, cada, día, pongo, ayudo, ayuda, ayudar]
+
+  - id: drill_rutina
+    kind: practice
+    title: "Тренажёр: возвратные глаголы, чередования и рабочий день"
+    goal: отработать возвратные глаголы, глаголы с чередованием и профессию taxista
+    version: 2
+    vocab:
+      - "🚕 el taxista / la taxista [такси́ста] — таксист / таксистка :: El taxista trabaja mucho por la noche. — Таксист много работает по ночам."
+    blocks:
+      - learn: [el taxista / la taxista]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: reflexive
+          items:
+            - say: "El taxista se levanta a las seis de la mañana."
+              q: "Во сколько встаёт таксист?"
+              options: "в шесть утра | в восемь утра | в десять вечера"
+              noaudio: {q: "Во сколько встаёт таксист: «El taxista se levanta a las seis de la mañana.»?", options: "в шесть утра | в восемь утра | в десять вечера"}
+            - say: "Antes de dormir leo un poco y me acuesto a las once."
+              q: "Что говорящий делает перед сном?"
+              options: "немного читает и ложится в одиннадцать | принимает душ и ужинает | помогает брату"
+              noaudio: {q: "Что делает говорящий: «Antes de dormir leo un poco y me acuesto a las once.»?", options: "немного читает и ложится в одиннадцать | принимает душ и ужинает | помогает брату"}
+            - q: "¿Puedes ___ a tu hermana a estudiar?"
+              options: "ayudar | ayudas | ayudo"
+              explain: "После poder всегда стоит инфинитив: ¿Puedes ayudar...?"
+              skill: stem_change
+            - q: "Nosotros ___ a las diez y ___ a las siete."
+              options: "nos acostamos / nos levantamos | se acuestan / se levantan | nos acuestamos / nos levantamos"
+              explain: "У nosotros нет чередования в корне: nos acostamos."
+              skill: stem_change
+      - write:
+          title: "Переведите на испанский"
+          format: фраза по-испански
+          skill: reflexive
+          items:
+            - q: "Она просыпается в семь и принимает душ."
+              a: "Se despierta a las siete y se ducha | Ella se despierta a las siete y se ducha"
+            - q: "Я возвращаюсь домой в шесть."
+              a: "Vuelvo a casa a las seis | Yo vuelvo a casa a las seis"
+              skill: stem_change
+      - build:
+          title: "Соберите фразы"
+          skill: sequence
+          items:
+            - {es: "Después de cenar ayudo a limpiar la cocina.", ru: "После ужина я помогаю убрать кухню.", extra: [antes]}
+            - {es: "Mi madre enseña español en la universidad.", ru: "Моя мама преподаёт испанский в университете.", extra: [estudia]}
+
+  - id: reading_rutina
+    kind: practice
+    title: "Чтение и письмо: один день из жизни"
+    goal: прочитать рассказ о распорядке дня и написать 3–4 фразы о своём обычном дне
+    version: 2
+    blocks:
+      - reading:
+          id: read_rutina
+          title: "День Карлоса"
+          text: |
+            Hola, soy Carlos y soy taxista en Sevilla. Me despierto muy temprano, a las seis de la mañana. Me levanto, me ducho, me visto y desayuno café con tostadas. Trabajo de siete a tres. Después de comer, descanso un poco y ayudo a mi hijo a estudiar. Por la tarde paseo con mi perro, ceno a las nueve y me acuesto a las once.
+          translation: |
+            Привет, я Карлос, я таксист в Севилье. Я просыпаюсь очень рано, в шесть утра. Я встаю, принимаю душ, одеваюсь и завтракаю кофе с тостами. Я работаю с семи до трёх. После обеда я немного отдыхаю и помогаю сыну учиться. Вечером я гуляю с собакой, ужинаю в девять и ложусь спать в одиннадцать.
+      - choose:
+          title: Поняли текст?
+          source: read_rutina
+          skill: daily_routine
+          items:
+            - q: "Кем работает Карлос?"
+              options: "таксистом | директором | преподавателем"
+              explain: "Soy taxista en Sevilla."
+            - q: "Что он делает после обеда?"
+              options: "немного отдыхает и помогает сыну учиться | идёт на работу | принимает ванну"
+              explain: "Después de comer, descanso un poco y ayudo a mi hijo a estudiar."
+      - compose:
+          title: "Опишите свой обычный день"
+          free: true
+          skill: daily_routine
+          items:
+            - q: "Напишите 3–4 фразы о своём дне: во сколько вы встаёте (me levanto...), что делаете утром/днём и во сколько ложитесь (me acuesto...)."
+              format: "Me levanto a las ... Luego ... Me acuesto a las ..."
+              words: [10, 36]
+              checks:
+                - label: "есть возвратный глагол (me levanto / me ducho / me acuesto)"
+                  any: [levanto, ducho, acuesto, despierto, visto]
+                - label: "есть время (a las...)"
+                  any: [las]
+              sample: "Normalmente me levanto a las siete y me ducho. Desayuno café con leche y voy al trabajo. Por la noche ceno a las nueve y me acuesto a las once."
+              sample_ru: "Обычно я встаю в семь и принимаю душ. Завтракаю кофе с молоком и иду на работу. Вечером ужинаю в девять и ложусь в одиннадцать."
+    allow: [descanso, paseo, Carlos]
+
+  - id: chat_rutina
+    kind: dialogue
+    title: "Разговор: как проходит твой день?"
+    goal: рассказать другу о своём утре, работе и вечере в живом диалоге
+    version: 2
+    blocks:
+      - mission:
+          id: m_rutina_chat
+          title: "Утренний разговор"
+          text: "Диего спрашивает вас о вашем распорядке дня."
+      - chat:
+          id: diego_rutina
+          title: "С Диего"
+          with: Diego
+          skill: daily_routine
+          turns:
+            - say: "¡Hola! ¿A qué hora te levantas normalmente? | Привет! Во сколько ты обычно встаёшь?"
+              task: "Ответьте, во сколько вы встаёте (Me levanto a las...)."
+              format: Me levanto a las ...
+              write: "Me levanto a las siete | Me levanto a las ocho | Me levanto a las seis | Me levanto a las siete y media | Normalmente me levanto a las siete | Normalmente me levanto a las ocho"
+              skill: reflexive
+            - say: "¿Y qué haces después de trabajar? | А что ты делаешь после работы?"
+              task: "Скажите: «После работы я возвращаюсь домой и ужинаю»."
+              build: "Después de trabajar vuelvo a casa y ceno."
+              ru: "После работы я возвращаюсь домой и ужинаю."
+              extra: [antes]
+              skill: sequence
+            - say: "¿Te acuestas temprano o tarde? | Ты ложишься рано или поздно?"
+              task: "Ответьте, что ложитесь в одиннадцать."
+              choose: "Me acuesto a las once. | Me acosto a las once. | Acuesto a las once."
+              explain: "acostarse — возвратный глагол с чередованием `o→ue`: me acuesto."
+              skill: stem_change
+            - say: "¡Igual que yo! Hasta mañana. | Так же, как и я! До завтра."
+    allow: [igual, que]
+
   - id: quiz
     kind: quiz
     title: Мой день
     goal: рассказать о распорядке дня, спрягать возвратные глаголы и глаголы с чередованием
-    version: 3
+    version: 4
     check: soft
     blocks:
       - "Тест по теме «Мой день»."
       - cando:
-          - "рассказать о распорядке дня"
+          - "рассказать о распорядке дня (levantarse, ducharse, bañarse, ponerse, quitarse)"
           - "спрягать возвратные глаголы: me levanto, te levantas, se levanta..."
           - "спрягать глаголы с чередованием: quiero, puedo, pido, vuelvo"
+          - "использовать ayudar a + инфинитив и enseñar"
       - match:
           title: Соедините пары
           rule: none
           pairs:
             - "despertarse — просыпаться"
-            - "el diente — зуб"
-            - "pedir — просить"
-            - "a veces — иногда"
+            - "ponerse — надевать"
+            - "quitarse — снимать"
+            - "ayudar — помогать"
+            - "enseñar — преподавать"
             - "temprano — рано"
+      - choose:
+          title: "Проверка на слух"
+          items:
+            - say: "Mi hermana se despierta a las siete y ayuda a nuestra madre."
+              q: "Что делает сестра?"
+              options: "просыпается в 7 и помогает маме | ложится в 7 | работает таксистом"
+              skill: reflexive
+              noaudio: {q: "Что делает сестра: «Mi hermana se despierta a las siete y ayuda a nuestra madre.»?", options: "просыпается в 7 и помогает маме | ложится в 7 | работает таксистом"}
+            - say: "El director vuelve a casa a las seis de la tarde."
+              q: "Во сколько директор возвращается домой?"
+              options: "в 6 вечера | в 6 утра | в 7 вечера"
+              skill: stem_change
+              noaudio: {q: "Во сколько директор возвращается домой: «El director vuelve a casa a las seis de la tarde.»?", options: "в 6 вечера | в 6 утра | в 7 вечера"}
       - write:
           title: Скажите по-испански
           format: фраза по-испански
@@ -453,6 +649,13 @@ lessons:
               a: "Nos acostamos tarde | (Nosotros) nos acostamos tarde"
               skill: stem_change
               mistakes: {"nos acuestamos tarde": "У nosotros корень не меняется: **acostamos**."}
+            - q: "Скажите: «Я помогаю другу»."
+              a: "Ayudo a mi amigo | Yo ayudo a mi amigo"
+              skill: daily_routine
+      - build:
+          title: "Соберите фразу"
+          items:
+            - {es: "La secretaria trabaja de nueve a cinco.", ru: "Секретарь работает с девяти до пяти.", extra: [las], skill: daily_routine}
     quiz:
       - q: "Nosotros ___ levantamos a las siete."
         options: "nos | se | os"
@@ -469,6 +672,10 @@ lessons:
         skill: sequence
       - q: "Mi padre ___ por la mañana."
         options: "se afeita | afeita | se afeitan"
+        skill: reflexive
+      - q: "Антоним глагола «ponerse» (надевать):"
+        options: "quitarse | bañarse | levantarse"
+        explain: "ponerse — надевать, quitarse — снимать."
         skill: reflexive
 
   - id: repaso

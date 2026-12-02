@@ -375,27 +375,257 @@ lessons:
               noaudio: {q: "Запишите цифрами: Son las siete menos diez.", a: "6:50 | 18:50"}
               explain: "Siete menos diez — без десяти семь: 6:50."
 
+  - id: vocab_contacto
+    kind: vocab
+    title: "Звонки, расписание и информация (mediodía, recepción, ¿dígame?)"
+    goal: говорить о полдне, сроках (dentro de), звонках (¿dígame?) и информации в отеле или офисе
+    version: 2
+    vocab:
+      - "☀️ el mediodía [мэдьоди́а] — полдень :: Comemos al mediodía. — Мы обедаем в полдень."
+      - "⏳ dentro de [дэ́нтро дэ] — через (о времени) :: El tren sale dentro de diez minutos. — Поезд отправляется через десять минут."
+      - "🛎 la recepción [рэθэпθьо́н] — ресепшн, стойка регистрации :: La recepción está abierta hasta las diez. — Ресепшн открыт до десяти."
+      - "ℹ️ la información [информаθьо́н] — информация :: Necesito información sobre los horarios. — Мне нужна информация о расписании."
+      - "📞 ¿Dígame? [ди́гамэ] — Алло? Слушаю! :: — ¿Dígame? — Hola, soy Ana. — Алло? — Привет, это Ана."
+      - "🌐 por Internet [пор интэрнэ́т] — по интернету, онлайн :: Compro las entradas por Internet. — Я покупаю билеты онлайн."
+    blocks:
+      - learn: [el mediodía, dentro de, la recepción]
+      - tip:
+          id: tiempo_expr
+          text: "«В полдень» по-испански — **al mediodía**. «Через (сколько-то времени)» — **dentro de**: _dentro de cinco minutos_, _dentro de una semana_."
+      - more:
+          title: "📖 Подробнее в разделе Грамматика"
+          text: "Правила обозначения времени, дней недели и предлогов времени подробно разобраны в разделе **Грамматика → Юнит 9**."
+      - learn: [la información, "¿Dígame?", por Internet]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: time
+          items:
+            - say: "La clase empieza dentro de quince minutos."
+              q: "Когда начинается занятие?"
+              options: "через пятнадцать минут | в пятнадцать часов | в полдень"
+              noaudio: {q: "Когда начинается занятие: «La clase empieza dentro de quince minutos.»?", options: "через пятнадцать минут | в пятнадцать часов | в полдень"}
+            - say: "¿Dígame? Sí, la recepción está abierta al mediodía."
+              q: "О чём идёт речь?"
+              options: "разговор по телефону о работе ресепшена в полдень | заказ в ресторане | встреча в парке"
+              noaudio: {q: "О чём речь: «¿Dígame? Sí, la recepción está abierta al mediodía.»?", options: "разговор по телефону о работе ресепшена в полдень | заказ в ресторане | встреча в парке"}
+            - q: "Как в Испании отвечают на телефонный звонок?"
+              options: "¿Dígame? | ¡Vámonos! | De nada."
+            - q: "Как сказать «через две недели»?"
+              options: "dentro de dos semanas | en dos semanas | a dos semanas"
+      - match:
+          title: "Соедините пары"
+          pairs:
+            - "el mediodía — полдень"
+            - "dentro de — через (о времени)"
+            - "la recepción — ресепшн"
+            - "la información — информация"
+            - "¿Dígame? — Алло? Слушаю!"
+            - "por Internet — по интернету"
+      - write:
+          title: "Напишите по-испански"
+          format: слово или фраза
+          skill: time
+          items:
+            - "в полдень => al mediodía"
+            - "через пять минут => dentro de cinco minutos | dentro de 5 minutos"
+            - "по интернету => por Internet"
+    allow: [sale, minutos, sobre, horarios, entradas, compro, necesito, abierta]
+
+  - id: vocab_mensajes
+    kind: vocab
+    title: "Письма, открытки и полезные глаголы (enviar, traer, usar)"
+    goal: использовать слова papel, tarjeta postal и глаголы enviar, traer, usar в повседневных делах
+    version: 2
+    vocab:
+      - "📄 el papel [папэ́ль] — бумага, лист бумаги :: Necesito un papel y un bolígrafo. — Мне нужны бумага и ручка."
+      - "✉️ la tarjeta postal [тархэ́та поста́ль] — почтовая открытка :: Escribo una tarjeta postal a mi abuela. — Я пишу открытку бабушке."
+      - "📤 enviar [эмбья́р] — отправлять, посылать :: Envío un mensaje por Internet. — Я отправляю сообщение по интернету."
+      - "📦 traer [траэ́р] — приносить, привозить :: Traigo los libros el lunes. — Я принесу книги в понедельник."
+      - "💻 usar [уса́р] — использовать, пользоваться :: Uso el teléfono cada día. — Я пользуюсь телефоном каждый день."
+    blocks:
+      - learn: [el papel, la tarjeta postal, enviar, traer, usar]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: days
+          items:
+            - say: "Los viernes envío una tarjeta postal a mis padres."
+              q: "Что говорящий делает по пятницам?"
+              options: "отправляет открытку родителям | покупает бумагу | звонит на ресепшн"
+              noaudio: {q: "Что говорящий делает по пятницам: «Los viernes envío una tarjeta postal a mis padres.»?", options: "отправляет открытку родителям | покупает бумагу | звонит на ресепшн"}
+            - say: "Uso mucho el ordenador en el trabajo."
+              q: "Чем говорящий часто пользуется на работе?"
+              options: "компьютером | телефоном | бумагой"
+              noaudio: {q: "Что значит «Uso mucho el ordenador en el trabajo.»?", options: "компьютером | телефоном | бумагой"}
+            - q: "Что значит глагол «traer»?"
+              options: "приносить, привозить | отправлять | закрывать"
+      - match:
+          title: "Соедините пары"
+          pairs:
+            - "el papel — бумага"
+            - "la tarjeta postal — открытка"
+            - "enviar — отправлять"
+            - "traer — приносить"
+            - "usar — использовать"
+      - write:
+          title: "Напишите по-испански"
+          format: слово или фраза
+          skill: days
+          items:
+            - "бумага => el papel"
+            - "открытка => la tarjeta postal"
+            - "отправлять => enviar"
+            - "использовать => usar"
+    allow: [necesito, envío, mensaje, traigo, cada, día]
+
+  - id: drill_hora
+    kind: practice
+    title: "Тренажёр: часы, дни недели и расписание"
+    goal: без ошибок называть время (y cuarto, y media, menos cuarto) и дни недели
+    version: 2
+    blocks:
+      - choose:
+          title: "Выберите правильный вариант"
+          skill: time
+          items:
+            - q: "Как сказать «1:30»?"
+              options: "Es la una y media. | Son las una y media. | Es la una menos media."
+              explain: "С часом (la una) глагол в единственном числе: Es la una y media."
+            - q: "Как сказать «4:45» (без четверти пять)?"
+              options: "Son las cinco menos cuarto. | Son las cuatro menos cuarto. | Son las cinco y cuarto."
+              explain: "После половины часа время считают до следующего часа: cinco menos cuarto."
+            - q: "«По вторникам я работаю в офисе»: ___ trabajo en la oficina."
+              options: "Los martes | El martes | En martes"
+              explain: "Регулярное действие «по вторникам» — множественное число с артиклем los: los martes."
+              skill: days
+      - write:
+          title: "Переведите на испанский"
+          format: фраза по-испански
+          skill: a_que_hora
+          items:
+            - q: "Сейчас половина третьего (2:30)."
+              a: "Son las dos y media | Ahora son las dos y media"
+            - q: "Музей открывается в десять утра."
+              a: "El museo abre a las diez de la mañana | El museo abre a las diez"
+      - build:
+          title: "Соберите фразы"
+          skill: opening_hours
+          items:
+            - {es: "La recepción abre a las ocho de la mañana.", ru: "Ресепшн открывается в восемь утра.", extra: [en]}
+            - {es: "El lunes envío la información por Internet.", ru: "В понедельник я отправляю информацию по интернету.", extra: [los]}
+    allow: [envío]
+
+  - id: reading_hora
+    kind: practice
+    title: "Чтение и письмо: расписание недели"
+    goal: прочитать расписание недели и написать о своём графике по дням и часам
+    version: 2
+    blocks:
+      - reading:
+          id: read_hora
+          title: "Моя неделя"
+          text: |
+            De lunes a viernes trabajo de nueve de la mañana a cinco de la tarde. Al mediodía como en una cafetería cerca de la oficina. Los martes y los jueves tengo clase de español a las seis y media. Los sábados uso Internet para buscar información y enviar correos a mi familia. El domingo descanso en casa.
+          translation: |
+            С понедельника по пятницу я работаю с девяти утра до пяти вечера. В полдень я обедаю в кофейне рядом с офисом. По вторникам и четвергам у меня урок испанского в полседьмого. По субботам я пользуюсь интернетом, чтобы искать информацию и отправлять письма семье. В воскресенье я отдыхаю дома.
+      - choose:
+          title: Поняли текст?
+          source: read_hora
+          skill: a_que_hora
+          items:
+            - q: "Во сколько у рассказчика уроки испанского?"
+              options: "в 6:30 вечера | в 5:00 вечера | в полдень"
+              explain: "Los martes y los jueves tengo clase de español a las seis y media."
+            - q: "В какие дни проходят уроки испанского?"
+              options: "по вторникам и четвергам | по понедельникам и средам | по субботам"
+              explain: "Los martes y los jueves."
+              skill: days
+      - compose:
+          title: "Напишите о своём расписании"
+          free: true
+          skill: a_que_hora
+          items:
+            - q: "Напишите 3 фразы о своём расписании: когда вы работаете/учитесь (de... a... / a las...), что делаете в полдень и чем занимаетесь по субботам или воскресеньям."
+              format: "De lunes a viernes ... A las ... Los sábados ..."
+              words: [8, 34]
+              checks:
+                - label: "есть время (a las / al mediodía)"
+                  any: [las, mediodía]
+                - label: "есть день недели"
+                  any: [lunes, martes, miércoles, jueves, viernes, sábado, sábados, domingo, domingos]
+              sample: "De lunes a viernes trabajo de nueve a seis. Al mediodía como con mis amigos. Los sábados estudio español a las diez de la mañana."
+              sample_ru: "С понедельника по пятницу я работаю с девяти до шести. В полдень я обедаю с друзьями. По субботам я учу испанский в десять утра."
+    allow: [correos, descanso]
+
+  - id: chat_hora
+    kind: dialogue
+    title: "Разговор: договариваемся о встрече"
+    goal: созвониться с другом, уточнить день и время встречи
+    version: 2
+    blocks:
+      - mission:
+          id: m_hora_chat
+          title: "Телефонный звонок"
+          text: "Вам звонит Пабло, чтобы договориться о встрече на этой неделе."
+      - chat:
+          id: pablo_hora
+          title: "С Пабло"
+          with: Pablo
+          skill: a_que_hora
+          turns:
+            - say: "¿Dígame? ¡Hola! ¿A qué hora terminas el trabajo hoy? | Алло? Привет! Во сколько ты сегодня заканчиваешь работу?"
+              task: "Ответьте, во сколько заканчиваете (например, в пять, в шесть или в шесть тридцать)."
+              format: A las ...
+              write: "A las cinco | A las seis | A las seis y media | Termino a las cinco | Termino a las seis | Termino a las seis y media | A las siete"
+              skill: a_que_hora
+            - say: "Estupendo. ¿Vamos a la cafetería a las siete y cuarto? | Замечательно. Пойдём в кофейню в семь пятнадцать?"
+              task: "Скажите: «Да, в семь пятнадцать рядом с парком»."
+              build: "Sí, a las siete y cuarto cerca del parque."
+              ru: "Да, в семь пятнадцать рядом с парком."
+              extra: [en]
+              skill: time
+            - say: "¿Y el sábado estás libre al mediodía? | А в субботу ты свободен в полдень?"
+              task: "Ответьте: «Да, я свободен в полдень»."
+              choose: "Sí, estoy libre al mediodía. | Sí, soy libre en mediodía. | No, son las mediodía."
+              explain: "«В полдень» — al mediodía."
+              skill: time
+            - say: "¡Perfecto! Nos vemos a las siete y cuarto. | Отлично! Увидимся в семь пятнадцать."
+    allow: [perfecto, vemos]
+
   - id: quiz
     kind: quiz
     title: Время и дни недели
     goal: назвать дни недели, сказать, который час, и договориться о времени
-    version: 3
+    version: 4
     check: soft
     blocks:
       - "Тест по теме «Время и дни недели»."
       - cando:
           - "назвать дни недели и сказать «в понедельник», «по понедельникам»"
-          - "сказать, который час: Son las tres y media"
-          - "спросить и сказать, во сколько: ¿A qué hora...? — A las..."
+          - "сказать, который час: Son las tres y media, Es la una y cuarto, al mediodía"
+          - "спросить и сказать, во сколько: ¿A qué hora...? — A las...; dentro de diez minutos"
       - match:
           title: Соедините пары
           rule: none
           pairs:
             - "el jueves — четверг"
-            - "la semana — неделя"
+            - "el mediodía — полдень"
             - "en punto — ровно"
-            - "terminar — заканчивать(ся)"
+            - "la recepción — ресепшн"
+            - "enviar — отправлять"
             - "cerrado — закрыто"
+      - choose:
+          title: "Проверка на слух"
+          items:
+            - say: "La clase empieza dentro de diez minutos."
+              q: "Когда начинается занятие?"
+              options: "через 10 минут | в 10 часов | в 10:15"
+              skill: time
+              noaudio: {q: "Когда начинается занятие: «La clase empieza dentro de diez minutos.»?", options: "через 10 минут | в 10 часов | в 10:15"}
+            - say: "Compro las entradas por Internet los viernes."
+              q: "Когда и как покупают билеты?"
+              options: "по пятницам онлайн | по четвергам на ресепшене | в полдень в банке"
+              skill: days
+              noaudio: {q: "Что значит «Compro las entradas por Internet los viernes.»?", options: "по пятницам онлайн | по четвергам на ресепшене | в полдень в банке"}
       - write:
           title: Скажите по-испански
           format: фраза по-испански
@@ -408,6 +638,13 @@ lessons:
               a: "¿A qué hora cierra la farmacia? | ¿La farmacia a qué hora cierra?"
               skill: a_que_hora
               mistakes: {"a que hora cerra la farmacia": "у cerrar `e` меняется на `ie`: **cierra**."}
+            - q: "Скажите: «Мы обедаем в полдень»."
+              a: "Comemos al mediodía | Nosotros comemos al mediodía"
+              skill: time
+      - build:
+          title: "Соберите фразу"
+          items:
+            - {es: "El martes envío una tarjeta postal a mi familia.", ru: "Во вторник я отправляю открытку своей семье.", extra: [en], skill: days}
     quiz:
       - q: Как сказать «1:00»?
         options: "Es la una. | Son las una. | Es una."
@@ -424,3 +661,8 @@ lessons:
       - q: Какой день идёт после «miércoles»?
         options: "jueves | martes | viernes"
         skill: days
+      - q: "Как сказать «через 10 минут»?"
+        options: "dentro de diez minutos | a diez minutos | en diez minutos"
+        explain: "«Через (о времени)» — dentro de."
+        skill: time
+    allow: [minutos, compro, entradas, envío]
