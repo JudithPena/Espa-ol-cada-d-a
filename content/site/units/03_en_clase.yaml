@@ -12,7 +12,7 @@ lessons:
     kind: vocab
     title: Задания по-испански
     goal: понять задание на испанском — escucha, lee, escribe, traduce
-    version: 3
+    version: 4
     # Карта экранов: docs/site_slide_maps/03_en_clase.md
     vocab:
       - "👂 escucha [эску́ча] — послушай, слушай :: Escucha, por favor. — Послушай, пожалуйста."
@@ -34,6 +34,13 @@ lessons:
               options: "lee | escucha | repite"
       - learn: [escribe, traduce, responde]
       - tip: "Все эти команды звучат на «ты»: в Испании к ученикам обращаются на «ты» в любом возрасте. _Escucha, Pablo_ («Послушай, Пабло»), _Lee, por favor_ («Прочитай, пожалуйста»), _Responde, Carmen_ («Ответь, Кармен»)."
+      - sort:
+          title: "Устная работа или работа с текстом?"
+          rule: none
+          skill: class_commands
+          groups:
+            "👂 Слушаем и говорим": ["escucha", "repite", "responde"]
+            "📖 Читаем, пишем, переводим": ["lee", "escribe", "traduce"]
       - match:
           title: Соедините пары
           rule: none
@@ -57,6 +64,10 @@ lessons:
               q: "Что нужно сделать?"
               options: "Напиши и ответь. | Прочитай и ответь. | Напиши и переведи."
               noaudio: {q: "Что значит «Escribe y responde.»?", options: "Напиши и ответь. | Прочитай и ответь. | Напиши и переведи."}
+            - say: "Escucha y responde, por favor."
+              q: "Что нужно сделать?"
+              options: "Послушай и ответь, пожалуйста. | Прочитай и повтори, пожалуйста. | Напиши и переведи, пожалуйста."
+              noaudio: {q: "Что значит «Escucha y responde, por favor.»?", options: "Послушай и ответь, пожалуйста. | Прочитай и повтори, пожалуйста. | Напиши и переведи, пожалуйста."}
       - write:
           title: Как это сказать?
           format: две команды по-испански
@@ -69,6 +80,16 @@ lessons:
                 "lee y repite": "Lee — «прочитай». «Послушай» — **escucha**."
                 "escucha y responde": "Responde — «ответь». «Повтори» — **repite**."
                 "escucha repite": "Между двумя командами нужно **y** — «и»: escucha y repite."
+            - q: "Прочитай и переведи."
+              a: "Lee y traduce | Lee y traduce, por favor"
+              explain: "Lee — «прочитай», traduce — «переведи»."
+      - build:
+          title: Соберите инструкцию
+          rule: none
+          skill: class_commands
+          items:
+            - {es: "Escucha y repite, por favor.", ru: "Послушай и повтори, пожалуйста.", extra: [lee]}
+            - {es: "Lee y responde, Pablo.", ru: "Прочитай и ответь, Пабло.", extra: [escribe]}
 
       - write:
           title: Напишите по-испански
@@ -85,7 +106,7 @@ lessons:
     kind: vocab
     title: Слова для занятий
     goal: понимать слова на уроке — вопрос, ответ, текст, перевод
-    version: 3
+    version: 4
     vocab:
       - "🔤 la palabra [пала́бра] — слово"
       - "❓ la pregunta [прэгу́нта] — вопрос"
@@ -109,7 +130,35 @@ lessons:
           items:
             - q: "la pregunta y la respuesta"
               options: "вопрос и ответ | ответ и вопрос | слово и ответ"
+            - q: "la palabra y la pregunta"
+              options: "слово и вопрос | вопрос и текст | слово и ответ"
       - learn: [el texto, la traducción, la tarea, el repaso]
+      - compare:
+          id: clase_genero
+          title: "Обратите внимание на артикль: el или la"
+          cards:
+            - head: el (мужской род)
+              label: обычно на -o
+              tone: blue
+              ex:
+                - "el texto — текст"
+                - "el repaso — повторение"
+            - head: la (женский род)
+              label: обычно на -a и -ción
+              tone: rose
+              ex:
+                - "la palabra, la pregunta, la respuesta, la tarea"
+                - "la traducción — перевод"
+      - more:
+          title: "📖 Подробнее в разделе Грамматика"
+          text: "Системные правила рода существительных и определённого артикля — в разделе **Грамматика → Юнит 1** и **Юнит 6**."
+      - sort:
+          title: "el или la?"
+          rule: clase_genero
+          skill: class_words
+          groups:
+            "el (мужской)": ["texto", "repaso"]
+            "la (женский)": ["palabra", "pregunta", "respuesta", "traducción", "tarea"]
       - match:
           title: Соедините пары
           pairs:
@@ -118,6 +167,7 @@ lessons:
             - "la tarea — задание"
             - "el repaso — повторение"
             - "la palabra — слово"
+            - "la respuesta — ответ"
       - choose:
           title: "Послушайте: что нужно сделать?"
           skill: class_commands
@@ -130,6 +180,10 @@ lessons:
               q: "Что нужно сделать?"
               options: "Напиши слово. | Прочитай слово. | Повтори слово."
               noaudio: {q: "Что значит «Escribe la palabra.»?", options: "Напиши слово. | Прочитай слово. | Повтори слово."}
+            - say: "Traduce la pregunta."
+              q: "Что нужно сделать?"
+              options: "Переведи вопрос. | Напиши ответ. | Прочитай задание."
+              noaudio: {q: "Что значит «Traduce la pregunta.»?", options: "Переведи вопрос. | Напиши ответ. | Прочитай задание."}
       - write:
           title: Напишите с артиклем
           format: el или la + слово
@@ -138,6 +192,67 @@ lessons:
             - "вопрос => la pregunta"
             - "перевод => la traducción"
             - "задание => la tarea"
+            - "текст => el texto"
+            - "повторение => el repaso"
+      - build:
+          title: Соберите задание
+          skill: class_commands
+          items:
+            - {es: "Lee la pregunta y escribe la respuesta.", ru: "Прочитай вопрос и напиши ответ.", extra: [el]}
+
+  - id: drill_clase
+    kind: practice
+    title: "Тренажёр: команды и слова урока"
+    goal: мгновенно понимать инструкции на испанском на слух и письменно
+    version: 2
+    blocks:
+      - choose:
+          title: "На слух: какая инструкция звучит?"
+          skill: class_commands
+          items:
+            - say: "Lee el texto y traduce."
+              q: "Что нужно сделать?"
+              options: "Прочитай текст и переведи. | Послушай текст и повтори. | Напиши текст и ответь."
+              noaudio: {q: "Что значит «Lee el texto y traduce.»?", options: "Прочитай текст и переведи. | Послушай текст и повтори. | Напиши текст и ответь."}
+            - say: "Escucha y escribe la respuesta."
+              q: "Что нужно сделать?"
+              options: "Послушай и напиши ответ. | Прочитай и повтори вопрос. | Переведи и напиши слово."
+              noaudio: {q: "Что значит «Escucha y escribe la respuesta.»?", options: "Послушай и напиши ответ. | Прочитай и повтори вопрос. | Переведи и напиши слово."}
+            - say: "Repite la palabra, por favor."
+              q: "Что нужно сделать?"
+              options: "Повтори слово, пожалуйста. | Напиши задание, пожалуйста. | Переведи текст, пожалуйста."
+              noaudio: {q: "Что значит «Repite la palabra, por favor.»?", options: "Повтори слово, пожалуйста. | Напиши задание, пожалуйста. | Переведи текст, пожалуйста."}
+      - write:
+          title: "Диктант слов урока"
+          format: слово с артиклем (el / la)
+          skill: class_words
+          items:
+            - say: "la palabra"
+              a: "la palabra"
+              noaudio: {q: "Напишите с артиклем: «слово».", a: "la palabra"}
+            - say: "la respuesta"
+              a: "la respuesta"
+              noaudio: {q: "Напишите с артиклем: «ответ».", a: "la respuesta"}
+            - say: "el repaso"
+              a: "el repaso"
+              noaudio: {q: "Напишите с артиклем: «повторение».", a: "el repaso"}
+      - write:
+          title: "Переведите инструкции"
+          format: фраза по-испански
+          skill: class_commands
+          items:
+            - q: "Прочитай текст."
+              a: "Lee el texto | Lee el texto, por favor"
+            - q: "Напиши ответ."
+              a: "Escribe la respuesta | Escribe la respuesta, por favor"
+            - q: "Переведи слово."
+              a: "Traduce la palabra | Traduce la palabra, por favor"
+      - build:
+          title: "Соберите длинные команды"
+          skill: class_commands
+          items:
+            - {es: "Escucha la pregunta y responde, por favor.", ru: "Послушай вопрос и ответь, пожалуйста.", extra: [el]}
+            - {es: "Escribe la traducción y repite la palabra.", ru: "Напиши перевод и повтори слово.", extra: [el]}
   - id: dialogue
     kind: dialogue
     title: Если вы не поняли
@@ -237,6 +352,73 @@ lessons:
           items:
             - es: "No entiendo. Otra vez, por favor."
               ru: "Я не понимаю. Ещё раз, пожалуйста."
+
+  - id: drill_preguntas
+    kind: practice
+    title: "Тренажёр: если вы не поняли"
+    goal: уверенно переспрашивать, просить помедленнее и уточнять значение и написание слов
+    version: 2
+    blocks:
+      - compare:
+          id: tres_preguntas
+          title: "Три главных вопроса на уроке"
+          cards:
+            - head: "¿Qué significa...?"
+              label: значение слова
+              tone: blue
+              text: «Что значит это испанское слово?»
+              ex: ["¿Qué significa «perro»?"]
+            - head: "¿Cómo se dice... en español?"
+              label: перевод на испанский
+              tone: sun
+              text: «Как сказать это по-испански?»
+              ex: ["¿Cómo se dice «сыр» en español?"]
+            - head: "¿Cómo se escribe?"
+              label: написание по буквам
+              tone: mint
+              text: «Как это пишется?»
+              ex: ["Perdón, ¿cómo se escribe?"]
+      - sort:
+          title: "Какая это просьба?"
+          rule: tres_preguntas
+          skill: ask_in_class
+          groups:
+            "🐢 Темп и повтор": ["Otra vez, por favor.", "Más despacio, por favor."]
+            "🤷 Не понял / не знаю": ["No entiendo.", "No sé."]
+            "❓ Вопрос о слове": ["¿Qué significa...?", "¿Cómo se escribe?"]
+      - choose:
+          title: "Быстрый выбор: что сказать?"
+          skill: ask_in_class
+          items:
+            - q: "Преподаватель назвал незнакомое испанское слово. Спросите, что оно значит."
+              options: "¿Qué significa? | ¿Cómo se dice en español? | No sé."
+              explain: "О значении спрашивают ¿Qué significa?"
+            - q: "Вы хотите сказать слово «книга» по-испански, но не помните его."
+              options: "¿Cómo se dice «книга» en español? | ¿Qué significa «книга»? | ¿Cómo se escribe «книга»?"
+              explain: "Перевод с русского на испанский — ¿Cómo se dice ... en español?"
+            - q: "Собеседник говорит слишком быстро."
+              options: "Más despacio, por favor. | Otra vez, por favor. | Igualmente."
+              explain: "Помедленнее — Más despacio, por favor."
+      - write:
+          title: "Диктант и перевод фраз спасения"
+          format: фраза по-испански
+          skill: ask_in_class
+          items:
+            - say: "No sé."
+              a: "No sé"
+              explain: "No sé — «не знаю» (нужен знак ударения)."
+              noaudio: {q: "Напишите по-испански: «Я не знаю».", a: "No sé"}
+            - say: "Más despacio, por favor."
+              a: "Más despacio, por favor | Por favor, más despacio"
+              noaudio: {q: "Напишите по-испански: «Помедленнее, пожалуйста».", a: "Más despacio, por favor | Por favor, más despacio"}
+            - q: "Спросите: «Как это пишется?»"
+              a: "¿Cómo se escribe? | Perdón, ¿cómo se escribe?"
+      - build:
+          title: "Соберите фразы"
+          skill: ask_in_class
+          items:
+            - {es: "Perdón, no entiendo. Más despacio, por favor.", ru: "Извините, я не понимаю. Помедленнее, пожалуйста.", extra: [otra]}
+            - {es: "¿Qué significa «casa»?", ru: "Что значит «casa»?", extra: [dice]}
 
   - id: alfabeto
     kind: vocab
@@ -380,6 +562,66 @@ lessons:
               ru: "Продиктуйте имя «Hugo» по буквам."
               extra: [jota, uve]
 
+  - id: drill_alfabeto
+    kind: practice
+    title: "Тренажёр: алфавит и диктовка по буквам"
+    goal: не путать сложные буквы (hache, jota, ge, uve, eñe, zeta) и записывать имена на слух
+    version: 2
+    allow: [a, e, i, o, u, be, ce, de, efe, ge, hache, jota, ka, ele, eme, ene, eñe, pe, cu, erre, ese, te, uve, doble, equis, griega, ye, zeta, Vega, Ruiz, Ana, Elena, Casa, Hotel]
+    blocks:
+      - match:
+          title: "Сложные буквы алфавита"
+          pairs:
+            - "hache — `H`"
+            - "jota — `J`"
+            - "ge — `G`"
+            - "eñe — `Ñ`"
+            - "uve — `V`"
+            - "zeta — `Z`"
+      - choose:
+          title: "Коварные пары на слух"
+          skill: alphabet
+          items:
+            - say: "uve"
+              q: "Какую букву назвали?"
+              options: "`V` | `B` | `U`"
+              noaudio: {q: "Какая буква называется «uve»?", options: "`V` | `B` | `U`"}
+            - say: "eñe"
+              q: "Какую букву назвали?"
+              options: "`Ñ` | `N` | `M`"
+              noaudio: {q: "Какая буква называется «eñe»?", options: "`Ñ` | `N` | `M`"}
+            - say: "hache"
+              q: "Какую букву назвали?"
+              options: "`H` | `J` | `G`"
+              noaudio: {q: "Какая буква называется «hache»?", options: "`H` | `J` | `G`"}
+            - say: "zeta"
+              q: "Какую букву назвали?"
+              options: "`Z` | `C` | `S`"
+              noaudio: {q: "Какая буква называется «zeta»?", options: "`Z` | `C` | `S`"}
+      - write:
+          title: "Запишите слово по буквам"
+          format: слово латиницей
+          skill: alphabet
+          items:
+            - say: "ce, a, ese, a"
+              q: "Какое слово продиктовали?"
+              a: "casa | Casa"
+              noaudio: {q: "Слово диктуют так: ce, a, ese, a. Напишите его.", a: "casa | Casa"}
+            - say: "hache, o, te, e, ele"
+              q: "Какое слово продиктовали?"
+              a: "hotel | Hotel"
+              noaudio: {q: "Слово диктуют так: hache, o, te, e, ele. Напишите его.", a: "hotel | Hotel"}
+            - say: "e, ele, e, ene, a"
+              q: "Какое имя продиктовали?"
+              a: "Elena"
+              noaudio: {q: "Имя диктуют так: e, ele, e, ene, a. Напишите его.", a: "Elena"}
+      - build:
+          title: "Продиктуйте по буквам"
+          skill: alphabet
+          items:
+            - {es: "a, ene, a", ru: "Продиктуйте имя «Ana» по буквам.", extra: [eme, eñe]}
+            - {es: "uve, e, ge, a", ru: "Продиктуйте фамилию «Vega» по буквам.", extra: [be, jota]}
+
   - id: practice
     kind: practice
     title: Practica en español
@@ -460,17 +702,167 @@ lessons:
               options: "Otra vez, por favor. | ¿Qué significa «traducción»? | ¿Cómo se escribe?"
               explain: "Повторить просят словами otra vez — «ещё раз». Остальные два вопроса — о значении и о написании."
 
+  - id: reading_clase
+    kind: practice
+    title: "Чтение и вопросы на уроке"
+    goal: прочитать короткий диалог с урока и написать свои вопросы преподавателю
+    version: 2
+    allow: [erre, e, pe, a, ese, o]
+    blocks:
+      - reading:
+          id: read_clase
+          title: "Заметка перед уроком"
+          text: |
+            — ¡Hola, Iván! Lee el texto y responde la pregunta, por favor.
+            — Perdón, Elena. No entiendo la palabra. ¿Qué significa «tarea»?
+            — «Tarea» es «задание».
+            — ¡Vale! Muchas gracias. ¿Y cómo se escribe «repaso»?
+            — Erre, e, pe, a, ese, o.
+            — ¡Muy bien!
+          translation: |
+            — Привет, Иван! Прочитай текст и ответь на вопрос, пожалуйста.
+            — Прости, Елена. Я не понимаю слово. Что значит «tarea»?
+            — «Tarea» — это «задание».
+            — Понятно! Большое спасибо. А как пишется «repaso»?
+            — `R-E-P-A-S-O`.
+            — Отлично!
+      - choose:
+          title: Поняли текст?
+          source: read_clase
+          items:
+            - q: "Какое слово не понял Иван?"
+              options: "tarea | repaso | texto"
+              explain: "Иван спрашивает: ¿Qué significa «tarea»?"
+              skill: class_words
+            - q: "Какое слово Елена продиктовала по буквам?"
+              options: "repaso | tarea | palabra"
+              explain: "Иван спросил: ¿Y cómo se escribe «repaso»?"
+              skill: alphabet
+      - compose:
+          title: "Попросите повторить помедленнее"
+          free: true
+          skill: ask_in_class
+          items:
+            - q: "Вы не поняли фразу преподавателя. Напишите, что не понимаете, и попросите повторить или говорить помедленнее."
+              format: "Perdón, no entiendo. Otra vez / Más despacio, por favor."
+              words: [4, 15]
+              checks:
+                - label: "есть «не понимаю» (no entiendo)"
+                  any: [no entiendo]
+                - label: "есть просьба (otra vez / más despacio)"
+                  any: [otra vez, más despacio]
+                - label: "есть вежливое por favor"
+                  any: [por favor]
+              sample: "Perdón, no entiendo. Más despacio, por favor."
+              sample_ru: "Извините, я не понимаю. Помедленнее, пожалуйста."
+
+  - id: chat_clase
+    kind: dialogue
+    title: "Разговор: на уроке испанского"
+    goal: общаться с преподавательницей по-испански на занятии
+    version: 2
+    allow: [a, e, i, o, u, be, ce, de, efe, ge, hache, jota, ka, ele, eme, ene, eñe, pe, cu, erre, ese, te, uve, doble, equis, griega, ye, zeta]
+    blocks:
+      - mission:
+          id: m_clase
+          title: "На первом занятии"
+          text: "Вы на занятии у преподавательницы Елены. Поздоровайтесь, переспросите незнакомое слово и ответьте на её вопросы."
+      - chat:
+          id: profe_chat
+          title: "С преподавательницей"
+          with: Profesora
+          skill: ask_in_class
+          turns:
+            - say: "¡Buenos días! Lee el texto, por favor. | Доброе утро! Прочитай текст, пожалуйста."
+              task: "Согласитесь и поздоровайтесь."
+              choose: "¡Buenos días! ¡Vale! | No sé. | De nada."
+              explain: "Vale — «хорошо, ладно»."
+              skill: polite
+            - say: "¿Qué significa «la palabra»? | Что значит «la palabra»?"
+              task: "Ответьте по-русски или скажите, что не знаете — здесь вы знаете: выберите перевод."
+              choose: "Слово. | Вопрос. | Ответ."
+              explain: "la palabra — «слово»."
+              skill: class_words
+            - say: "Muy bien. Repite: la traducción. | Очень хорошо. Повтори: la traducción."
+              task: "Вы не расслышали. Попросите повторить ещё раз."
+              format: фраза по-испански
+              write: "Otra vez, por favor | Perdón, otra vez, por favor | Más despacio, por favor"
+              skill: ask_in_class
+            - say: "Vale: la tra-duc-ción. | Хорошо: la tra-duc-ción."
+              task: "Поблагодарите преподавательницу."
+              build: "¡Muchas gracias, Elena!"
+              ru: "Большое спасибо, Елена!"
+              extra: [nada]
+              skill: polite
+            - say: "De nada. ¡Hasta mañana! | Не за что. До завтра!"
+
+  - id: repaso_clase
+    kind: practice
+    title: "Большое повторение: темы 1, 2 и 3"
+    goal: закрепить приветствия, знакомство, глагол ser и язык занятий в одном уроке
+    version: 2
+    blocks:
+      - match:
+          title: "Разминка: слова тем 1–3"
+          pairs:
+            - "escucha — послушай"
+            - "la pregunta — вопрос"
+            - "el apellido — фамилия"
+            - "me llamo — меня зовут"
+            - "no pasa nada — ничего страшного"
+            - "igualmente — взаимно"
+      - sort:
+          title: "Распределите по категориям"
+          groups:
+            "👂 Команды урока": ["escucha", "repite", "traduce", "responde"]
+            "📄 Слова урока": ["el texto", "la tarea", "la respuesta", "el repaso"]
+            "🤷 Спасательный круг": ["No entiendo.", "No sé.", "Otra vez, por favor."]
+      - choose:
+          title: "На слух: быстрая проверка"
+          skill: ask_in_class
+          items:
+            - say: "Escribe la traducción, por favor."
+              q: "Что нужно сделать?"
+              options: "Написать перевод, пожалуйста. | Прочитать вопрос, пожалуйста. | Повторить слово, пожалуйста."
+              skill: class_commands
+              noaudio: {q: "Что значит «Escribe la traducción, por favor.»?", options: "Написать перевод, пожалуйста. | Прочитать вопрос, пожалуйста. | Повторить слово, пожалуйста."}
+            - say: "¿Cómo se llama usted?"
+              q: "Как обратились к человеку?"
+              options: "на «вы», спрашивают имя | на «ты», спрашивают дела | на «вы», спрашивают перевод"
+              skill: me_llamo
+              noaudio: {q: "Что значит «¿Cómo se llama usted?»?", options: "на «вы», спрашивают имя | на «ты», спрашивают дела | на «вы», спрашивают перевод"}
+      - write:
+          title: "Переведите на испанский"
+          format: фраза по-испански
+          skill: ask_in_class
+          items:
+            - q: "Помедленнее, пожалуйста."
+              a: "Más despacio, por favor | Por favor, más despacio"
+            - q: "Я не знаю."
+              a: "No sé | Yo no sé"
+            - q: "Его зовут Пабло."
+              a: "Se llama Pablo | Él se llama Pablo"
+              skill: me_llamo
+      - build:
+          title: "Соберите фразы"
+          skill: class_commands
+          items:
+            - {es: "Lee el texto y responde la pregunta.", ru: "Прочитай текст и ответь на вопрос.", extra: [otra]}
+            - {es: "Perdón, ¿cómo se escribe «apellido»?", ru: "Извините, как пишется «apellido»?", extra: [dice]}
+
   - id: quiz
     kind: quiz
     title: Язык занятий
     goal: понять задание по-испански, переспросить и спросить о незнакомом слове
-    version: 3
+    version: 4
     check: soft
+    allow: [hache, jota, ge]
     blocks:
-      - "Это тест по теме «Язык занятий»."
+      - "Это итоговый тест по теме «Язык занятий»."
       - cando:
           - "понимать задания: escucha, repite, lee, escribe, traduce, responde"
-          - "спросить: ¿Cómo se dice...? ¿Qué significa...?"
+          - "знать слова урока и названия букв алфавита"
+          - "спросить: ¿Cómo se dice...? ¿Qué significa...? ¿Cómo se escribe?"
           - "сказать, что не понимаете, и попросить повторить"
       - match:
           title: Соедините пары
@@ -479,8 +871,22 @@ lessons:
             - "escribe — напиши"
             - "traduce — переведи"
             - "la palabra — слово"
+            - "el apellido — фамилия"
             - "No entiendo. — я не понимаю"
             - "¿Cómo se escribe? — как это пишется?"
+      - choose:
+          title: "Проверка на слух"
+          items:
+            - say: "Lee el texto y responde."
+              q: "Что нужно сделать?"
+              options: "Прочитай текст и ответь. | Послушай текст и повтори. | Напиши текст и переведи."
+              skill: class_commands
+              noaudio: {q: "Что значит «Lee el texto y responde.»?", options: "Прочитай текст и ответь. | Послушай текст и повтори. | Напиши текст и переведи."}
+            - say: "Más despacio, por favor."
+              q: "О чём просят?"
+              options: "говорить помедленнее | повторить слово | написать перевод"
+              skill: ask_in_class
+              noaudio: {q: "Что значит «Más despacio, por favor.»?", options: "говорить помедленнее | повторить слово | написать перевод"}
       - write:
           title: Скажите по-испански
           format: две короткие фразы
@@ -494,6 +900,17 @@ lessons:
                 "no entiendo": "Это верно. Добавьте просьбу повторить: **Otra vez, por favor**."
                 "otra vez por favor": "Просьба есть. Сначала скажите, что не поняли: **No entiendo**."
                 "no entiendo más despacio por favor": "Más despacio — «помедленнее». «Ещё раз» — **otra vez**."
+            - q: "Скажите: «Послушай и повтори»."
+              a: "Escucha y repite | Escucha y repite, por favor"
+              skill: class_commands
+            - q: "Спросите: «Как это пишется?»"
+              a: "¿Cómo se escribe? | Perdón, ¿cómo se escribe?"
+              skill: ask_in_class
+      - build:
+          title: "Соберите фразы"
+          items:
+            - {es: "Escucha la pregunta y escribe la respuesta.", ru: "Послушай вопрос и напиши ответ.", extra: [el], skill: class_commands}
+            - {es: "¿Qué significa «repaso»?", ru: "Что значит «repaso»?", extra: [dice], skill: ask_in_class}
     quiz:
       - q: Что значит «Escucha y repite»?
         options: "Послушай и повтори | Прочитай и переведи | Напиши и ответь"
@@ -514,4 +931,12 @@ lessons:
       - q: Как попросить повторить ещё раз?
         options: "Otra vez, por favor. | No entiendo. | ¿Cómo se escribe?"
         explain: "Otra vez значит «ещё раз». А No entiendo значит «я не понимаю»."
+        skill: ask_in_class
+      - q: "Как называется буква `H` в испанском алфавите?"
+        options: "hache | jota | ge"
+        explain: "Буква `H` называется hache (и в словах не читается)."
+        skill: alphabet
+      - q: "Как сказать «я не знаю»?"
+        options: "No sé. | No entiendo. | No pasa nada."
+        explain: "No sé — «не знаю» (ответ); No entiendo — «не понимаю»."
         skill: ask_in_class
