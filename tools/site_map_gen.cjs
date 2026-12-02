@@ -15,7 +15,7 @@ if (!args.includes('--unit') || Number.isNaN(unit)) { console.error('нужен 
 const data = siteData();
 const U = data.units.find(u => u.number === unit);
 if (!U) { console.error(`нет темы ${unit}`); process.exit(1); }
-if (U.level === 'A0' || U.level === 'A1') { console.error('карты A0–A1 написаны вручную: инструмент только для A2 и выше'); process.exit(1); }
+if ((U.level === 'A0' || U.level === 'A1') && !args.includes('--allow-a0-a1')) { console.error('карты A0–A1 написаны вручную: передайте --allow-a0-a1 для перегенерации'); process.exit(1); }
 const run = context(data);
 run(SIG_CODE);
 
