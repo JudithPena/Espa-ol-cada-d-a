@@ -606,27 +606,266 @@ lessons:
               format: национальность
               mistakes: {"ucrania": "Нужна национальность, а не страна: **ucraniano**.", "ucraniana": "Вы — мужчина: **ucraniano**."}
 
+  - id: vocab_casa_ext
+    kind: vocab
+    title: "Стены, сад, терраса и мебель"
+    goal: назвать части дома, дополнительные комнаты и мебель
+    version: 2
+    vocab:
+      - "🪵 el suelo [суэ́ло] — пол :: El libro está en el suelo. — Книга на полу."
+      - "🏠 el techo [тэ́чо] — потолок; крыша :: El techo es blanco. — Потолок белый."
+      - "🧱 la pared [парэ́д] — стена :: La pared es blanca. — Стена белая."
+      - "🌳 el jardín [харди́н] — сад :: La casa tiene un jardín grande. — У дома большой сад."
+      - "☀️ la terraza [тэрра́θа] — терраса :: Hay una mesa en la terraza. — На террасе есть стол."
+      - "🍽 el comedor [комэдо́р] — столовая :: El comedor está al lado de la cocina. — Столовая рядом с кухней."
+      - "🚗 el garaje [гара́хэ] — гараж :: No tenemos garaje. — У нас нет гаража."
+      - "🏊 la piscina [писθи́на] — бассейн :: En el jardín hay una piscina. — В саду есть бассейн."
+    blocks:
+      - learn: [el suelo, el techo, la pared, el comedor]
+      - learn: [el jardín, la terraza, el garaje, la piscina]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: home_words
+          items:
+            - say: "En el jardín hay una piscina grande."
+              q: "Что есть в саду?"
+              options: "большой бассейн | гараж | столовая"
+              noaudio: {q: "Что есть в саду: «En el jardín hay una piscina grande.»?", options: "большой бассейн | гараж | столовая"}
+            - say: "El comedor está al lado de la cocina."
+              q: "Где находится столовая?"
+              options: "рядом с кухней | в саду | на террасе"
+              skill: prepositions
+              noaudio: {q: "Где столовая: «El comedor está al lado de la cocina.»?", options: "рядом с кухней | в саду | на террасе"}
+            - q: "Как сказать «стена»?"
+              options: "la pared | el suelo | el techo"
+      - match:
+          title: "Соедините пары"
+          pairs:
+            - "el suelo — пол"
+            - "el techo — потолок"
+            - "la pared — стена"
+            - "el jardín — сад"
+            - "la terraza — терраса"
+            - "la piscina — бассейн"
+      - write:
+          title: "Напишите с артиклем"
+          format: артикль + слово
+          skill: home_words
+          items:
+            - "сад => el jardín"
+            - "терраса => la terraza"
+            - "пол => el suelo"
+            - "гараж => el garaje"
+
+  - id: vocab_espacio
+    kind: vocab
+    title: "Мебель, уборка и ориентиры (arriba, abajo, dentro, fuera)"
+    goal: назвать кресло, телевизор, мебель, говорить о чистоте и положении в пространстве
+    version: 2
+    vocab:
+      - "🛋 el sillón [сийон] — кресло {pl: sillones} :: El sillón está al lado del sofá. — Кресло рядом с диваном."
+      - "🪑 el mueble [муэ́блэ] — предмет мебели (мн. ч. los muebles — мебель) :: Los muebles son nuevos. — Мебель новая."
+      - "📺 el televisor [тэлэбисо́р] — телевизор :: El televisor está en el salón. — Телевизор в гостиной."
+      - "🧹 limpiar [лимпья́р] — чистить, убирать :: Limpio la cocina. — Я убираю кухню."
+      - "⬆️ arriba [арри́ба] — наверху, вверх :: El dormitorio está arriba. — Спальня наверху."
+      - "⬇️ abajo [аба́хо] — внизу, вниз :: La cocina está abajo. — Кухня внизу."
+      - "📥 dentro [дэ́нтро] — внутри :: El gato está dentro de la casa. — Кот внутри дома."
+      - "📤 fuera [фуэ́ра] — снаружи, на улице :: El perro está fuera de la casa. — Собака снаружи дома."
+    blocks:
+      - learn: [el sillón, el mueble, el televisor, limpiar]
+      - learn: [arriba, abajo, dentro, fuera]
+      - compare:
+          id: esp_pares
+          title: "Антонимы пространства"
+          cards:
+            - head: arriba ↔ abajo
+              label: наверху ↔ внизу
+              tone: blue
+              ex: ["El dormitorio está arriba.", "El garaje está abajo."]
+            - head: dentro (de) ↔ fuera (de)
+              label: внутри ↔ снаружи
+              tone: sun
+              ex: ["Está dentro de la casa.", "Está fuera de la casa."]
+      - more:
+          title: "📖 Подробнее в разделе Грамматика"
+          text: "Разницу между **hay** и **estar** и полную таблицу глагола **estar** смотрите в **Грамматика → Юнит 43** и **Юнит 47**."
+      - sort:
+          title: "Комната/мебель или наречие места?"
+          rule: esp_pares
+          skill: prepositions
+          groups:
+            "🪑 Мебель": ["el sillón", "los muebles", "el televisor", "el sofá"]
+            "📍 Где? (наречия)": ["arriba", "abajo", "dentro", "fuera"]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: prepositions
+          items:
+            - say: "Los dormitorios están arriba y el comedor está abajo."
+              q: "Где находятся спальни?"
+              options: "наверху | внизу | снаружи"
+              noaudio: {q: "Где спальни: «Los dormitorios están arriba y el comedor está abajo.»?", options: "наверху | внизу | снаружи"}
+            - say: "El perro está fuera, en el jardín."
+              q: "Где собака?"
+              options: "снаружи, в саду | внутри дома | наверху"
+              noaudio: {q: "Где собака: «El perro está fuera, en el jardín.»?", options: "снаружи, в саду | внутри дома | наверху"}
+      - write:
+          title: "Переведите фразы"
+          format: фраза по-испански
+          skill: prepositions
+          items:
+            - q: "Спальня наверху."
+              a: "El dormitorio está arriba"
+            - q: "Я убираю кухню."
+              a: "Limpio la cocina | Yo limpio la cocina"
+              skill: present_ar
+
+  - id: drill_casa_estar
+    kind: practice
+    title: "Тренажёр: hay или está / están и предлоги места"
+    goal: безошибочно выбирать между hay и estar и точно описывать расположение вещей
+    version: 2
+    blocks:
+      - choose:
+          title: "hay или está / están?"
+          skill: hay_esta
+          items:
+            - q: "En el salón ___ un sillón cómodo y un televisor."
+              options: "hay | está | están"
+              explain: "Сообщаем о наличии новых предметов (с un) — hay."
+            - q: "El televisor ___ encima de la mesa."
+              options: "está | hay | es"
+              explain: "Конкретный предмет (с el) и его место — está."
+            - q: "¿Dónde ___ los muebles nuevos?"
+              options: "están | hay | son"
+              explain: "Спрашиваем, где конкретные предметы (мн. ч.) — están."
+            - q: "En el jardín no ___ piscina."
+              options: "hay | está | es"
+              explain: "«Нет (чего-то)» — no hay."
+      - write:
+          title: "Вставьте нужную форму"
+          format: одно слово
+          skill: hay_esta
+          items:
+            - "En la terraza ___ dos sillas. => hay"
+            - "El gato ___ debajo del sillón. => está"
+            - "Mis libros ___ dentro de la mochila. => están"
+            - "El jardín está detrás ___ casa. (de la / del) => de la"
+      - build:
+          title: "Соберите фразы о доме"
+          skill: prepositions
+          items:
+            - {es: "El comedor está abajo, al lado de la cocina.", ru: "Столовая внизу, рядом с кухней.", extra: [arriba]}
+            - {es: "En la terraza hay una mesa y dos sillones.", ru: "На террасе есть стол и два кресла.", extra: [están]}
+
+  - id: reading_casa
+    kind: practice
+    title: "Чтение и описание своего дома"
+    goal: прочитать описание дома и написать 3–4 фразы о своей квартире или доме
+    version: 2
+    blocks:
+      - reading:
+          id: read_casa
+          title: "Дом семьи в Валенсии"
+          text: |
+            Nuestra casa en Valencia es grande y cómoda. Abajo hay un salón, un comedor, una cocina grande y un garaje. En el salón hay un sofá, dos sillones y un televisor. Arriba están los tres dormitorios y dos baños. Fuera hay un jardín, una terraza y una piscina pequeña.
+          translation: |
+            Наш дом в Валенсии большой и удобный. Внизу есть гостиная, столовая, большая кухня и гараж. В гостиной есть диван, два кресла и телевизор. Наверху находятся три спальни и две ванные. Снаружи есть сад, терраса и маленький бассейн.
+      - choose:
+          title: Поняли описание?
+          source: read_casa
+          skill: home_words
+          items:
+            - q: "Что находится наверху?"
+              options: "три спальни и две ванные | гостиная и кухня | гараж и сад"
+              explain: "Arriba están los tres dormitorios y dos baños."
+            - q: "Что есть снаружи дома?"
+              options: "сад, терраса и бассейн | только гараж | столовая"
+              explain: "Fuera hay un jardín, una terraza y una piscina pequeña."
+      - compose:
+          title: "Опишите свой дом или квартиру"
+          free: true
+          skill: home_words
+          items:
+            - q: "Напишите 3 фразы о своём доме или квартире: какие комнаты есть (hay...), где что находится (está / están...) и какая мебель."
+              format: "En mi piso/casa hay ... El sofá está ..."
+              words: [8, 32]
+              checks:
+                - label: "есть hay"
+                  any: [hay]
+                - label: "есть está или están"
+                  any: [está, están]
+              sample: "En mi piso hay un salón, una cocina y dos dormitorios. En el salón hay un sofá y un televisor. La mesa está al lado de la ventana."
+              sample_ru: "В моей квартире есть гостиная, кухня и две спальни. В гостиной есть диван и телевизор. Стол находится рядом с окном."
+
+  - id: chat_casa
+    kind: dialogue
+    title: "Разговор: какая у тебя квартира?"
+    goal: рассказать другу о своей квартире, комнатах и мебели в диалоге
+    version: 2
+    blocks:
+      - mission:
+          id: m_casa_chat
+          title: "Новая квартира"
+          text: "Вы переехали в новую квартиру и рассказываете о ней Пабло."
+      - chat:
+          id: pablo_casa
+          title: "С Пабло"
+          with: Pablo
+          skill: home_words
+          turns:
+            - say: "¡Hola! ¿Cómo es tu piso nuevo? | Привет! Какая твоя новая квартира?"
+              task: "Скажите, что она большая и удобная (или маленькая, но удобная)."
+              format: Es ...
+              write: "Es grande y cómodo | Es pequeño pero cómodo | Mi piso es grande y cómodo | Es muy cómodo"
+              skill: home_words
+            - say: "¿Qué hay en el salón? | Что есть в гостиной?"
+              task: "Скажите, что есть диван, кресло и телевизор."
+              build: "Hay un sofá, un sillón y un televisor."
+              ru: "Есть диван, кресло и телевизор."
+              extra: [está]
+              skill: hay_esta
+            - say: "¿Tiene terraza o jardín? | Там есть терраса или сад?"
+              task: "Скажите, что есть терраса, но нет сада."
+              choose: "Sí, tiene una terraza, pero no tiene jardín. | Sí, está una terraza, pero no está jardín. | Sí, es una terraza."
+              explain: "Имеет террасу — tiene una terraza."
+              skill: tener_have
+            - say: "¡Estupendo! Hasta luego. | Замечательно! До встречи."
+
   - id: quiz
     kind: quiz
     title: Мой дом
     goal: назвать комнаты и мебель, сказать, где что находится, и выбрать hay или está
-    version: 3
+    version: 4
     check: soft
     blocks:
-      - "Сегодня у нас тест по теме «Мой дом»."
+      - "Сегодня у нас итоговый тест по теме «Мой дом»."
       - cando:
-          - "назвать комнаты и мебель"
-          - "сказать, где что находится: está encima de, debajo de, al lado de..."
-          - "выбрать между hay и está"
+          - "назвать комнаты, части дома и мебель (jardín, terraza, comedor, sillón, muebles)"
+          - "сказать, где что находится: está encima de, debajo de, al lado de, arriba, abajo, dentro, fuera"
+          - "выбрать между hay и está / están"
       - match:
           title: Соедините пары
           rule: none
           pairs:
             - "la cocina — кухня"
             - "el armario — шкаф"
+            - "el suelo — пол"
+            - "el sillón — кресло"
             - "al lado de — рядом с"
-            - "cerca de — близко от"
-            - "cómodo — удобный"
+            - "arriba — наверху"
+      - choose:
+          title: "Проверка на слух"
+          items:
+            - say: "El dormitorio está arriba y el garaje está abajo."
+              q: "Где находится гараж?"
+              options: "внизу | наверху | в саду"
+              skill: prepositions
+              noaudio: {q: "Где гараж: «El dormitorio está arriba y el garaje está abajo.»?", options: "внизу | наверху | в саду"}
+            - say: "En el jardín hay una piscina."
+              q: "Что есть в саду?"
+              options: "бассейн | диван | телевизор"
+              skill: home_words
+              noaudio: {q: "Что есть в саду: «En el jardín hay una piscina.»?", options: "бассейн | диван | телевизор"}
       - write:
           title: Скажите по-испански
           format: фраза по-испански
@@ -638,6 +877,13 @@ lessons:
               a: "¿Dónde están las llaves? | ¿Dónde están mis llaves?"
               skill: estar_location
               mistakes: {"donde estan los llaves": "la llave — женского рода: **las** llaves.", "donde son las llaves": "Где что находится — **están**."}
+            - q: "Скажите: «Телевизор в гостиной»."
+              a: "El televisor está en el salón"
+              skill: hay_esta
+      - build:
+          title: "Соберите фразы"
+          items:
+            - {es: "El gato está dentro de la casa, debajo del sillón.", ru: "Кот внутри дома, под креслом.", extra: [hay], skill: prepositions}
     quiz:
       - q: "¿Dónde ___ mis gafas?"
         options: "están | hay | son"
@@ -658,4 +904,8 @@ lessons:
       - q: Как сказать «между»?
         options: "entre | detrás de | encima de"
         explain: "Entre значит «между», и после него предлог de не ставится: entre la cama y el armario. А detrás de значит «за», encima de значит «на»."
+        skill: prepositions
+      - q: "Антоним слова «arriba» (наверху):"
+        options: "abajo | dentro | fuera"
+        explain: "Arriba (наверху) ↔ abajo (внизу); dentro (внутри) ↔ fuera (снаружи)."
         skill: prepositions

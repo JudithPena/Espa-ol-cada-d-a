@@ -542,28 +542,265 @@ lessons:
         source: karina
         options: "el padre | Óscar | Clara"
 
+  - id: vocab_cuerpo
+    kind: vocab
+    title: "Лицо, тело и ещё родственники"
+    goal: назвать части лица и тела, новых родственников и описать человека подробнее
+    version: 2
+    vocab:
+      - "👃 la nariz [нари́θ] — нос :: Tiene la nariz pequeña. — У него маленький нос."
+      - "👄 la boca [бо́ка] — рот :: Tiene la boca pequeña. — У него маленький рот."
+      - "👂 la oreja [орэ́ха] — ухо :: Las orejas son pequeñas. — Уши маленькие."
+      - "☝️ el dedo [дэ́до] — палец :: Tiene los dedos largos. — У неё длинные пальцы."
+      - "👦 el sobrino / la sobrina [собри́но, собри́на] — племянник / племянница :: Mi sobrino tiene cinco años. — Моему племяннику пять лет."
+      - "👶 el nieto / la nieta [нье́то, нье́та] — внук / внучка :: Mis abuelos tienen tres nietos. — У моих дедушки и бабушки трое внуков."
+      - "👩 la señorita [сэньори́та] — девушка; сеньорита :: Buenas tardes, señorita. — Добрый день, сеньорита."
+      - "📝 describir [дэскриби́р] — описывать :: ¿Cómo describir a tu amigo? — Как описать твоего друга?"
+    blocks:
+      - learn: [la nariz, la boca, la oreja, el dedo]
+      - tip:
+          id: cuerpo_art
+          text: "Как и с глазами (_los ojos_) и волосами (_el pelo_), части тела при описании человека с глаголом **tener** употребляются с определённым артиклем: _Tiene la nariz pequeña_, _Tiene los dedos largos_."
+      - learn: [el sobrino / la sobrina, el nieto / la nieta, la señorita, describir]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: appearance
+          items:
+            - say: "Tiene la nariz pequeña y los ojos azules."
+              q: "Что вы услышали о внешности?"
+              options: "маленький нос и голубые глаза | большие уши и зелёные глаза | маленький рот и длинные волосы"
+              noaudio: {q: "Что значит «Tiene la nariz pequeña y los ojos azules.»?", options: "маленький нос и голубые глаза | большие уши и зелёные глаза | маленький рот и длинные волосы"}
+            - say: "Mis abuelos tienen dos nietos."
+              q: "Кто есть у дедушки и бабушки?"
+              options: "два внука | два племянника | два брата"
+              skill: family
+              noaudio: {q: "Кто есть у дедушки и бабушки: «Mis abuelos tienen dos nietos.»?", options: "два внука | два племянника | два брата"}
+            - q: "Как сказать «рот»?"
+              options: "la boca | la oreja | la nariz"
+            - q: "Как сказать «описывать»?"
+              options: "describir | tener | hablar"
+      - match:
+          title: "Соедините пары"
+          pairs:
+            - "la nariz — нос"
+            - "la boca — рот"
+            - "la oreja — ухо"
+            - "el dedo — палец"
+            - "la señorita — сеньорита, девушка"
+            - "describir — описывать"
+      - write:
+          title: "Напишите с артиклем"
+          format: артикль + слово
+          skill: appearance
+          items:
+            - "нос => la nariz"
+            - "рот => la boca"
+            - "внук => el nieto"
+            - "племянница => la sobrina"
+
+  - id: vocab_caracter
+    kind: vocab
+    title: "Характер, качества и оценки"
+    goal: описать человека и ситуацию яркими прилагательными (gordo, feo, fuerte, estupendo, soltero...)
+    version: 2
+    vocab:
+      - "🏋️ fuerte [фуэ́ртэ] — сильный :: Mi hermano es muy fuerte. — Мой брат очень сильный."
+      - "🍔 gordo/a [го́рдо, го́рда] — толстый, полный :: El gato está gordo. — Кот толстый."
+      - "😬 feo/a [фэ́о, фэ́а] — некрасивый :: No es feo, es guapo. — Он не некрасивый, он красивый."
+      - "😄 gracioso/a [граθьо́со, граθьо́са] — забавный, остроумный :: Pablo es muy gracioso. — Пабло очень остроумный."
+      - "💍 soltero/a [сольтэ́ро, сольтэ́ра] — холостой / незамужняя :: Mi tío es soltero. — Мой дядя холост."
+      - "🌟 estupendo/a [эступэ́ндо, эступэ́нда] — замечательный :: Es una persona estupenda. — Это замечательный человек."
+      - "✨ fantástico/a [фанта́стико, фанта́стика] — чудесный, фантастический :: Es un libro fantástico. — Это чудесная книга."
+      - "⚖️ normal [норма́ль] — нормальный, обычный :: Es una persona normal. — Это обычный человек."
+    blocks:
+      - learn: [fuerte, gordo/a, feo/a, gracioso/a]
+      - learn: [soltero/a, estupendo/a, fantástico/a, normal]
+      - tip:
+          id: adj_two_types
+          text: "Прилагательные на **-o/-a** меняются по родам (_gracioso / graciosa_, _estupendo / estupenda_), а прилагательные на **-e** или согласную имеют одну форму для обоих родов (_fuerte_, _normal_)."
+      - more:
+          title: "📖 Подробнее в разделе Грамматика"
+          text: "Полную таблицу согласования прилагательных (на -o/-a, -e и согласную) смотрите в разделе **Грамматика → Юнит 13**."
+      - sort:
+          title: "Меняется по родам (-o/-a) или одна форма для обоих родов?"
+          skill: adj_agreement
+          groups:
+            "Меняется (-o / -a)": ["gordo", "feo", "gracioso", "soltero", "estupendo", "fantástico"]
+            "Одна форма для м. и ж. р.": ["fuerte", "normal", "inteligente", "joven"]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: adj_gender
+          items:
+            - say: "Mi hermana es muy fuerte y graciosa."
+              q: "Какая сестра?"
+              options: "сильная и остроумная | некрасивая и грустная | высокая и светловолосая"
+              noaudio: {q: "Какая сестра: «Mi hermana es muy fuerte y graciosa.»?", options: "сильная и остроумная | некрасивая и грустная | высокая и светловолосая"}
+            - say: "Es una profesora estupenda."
+              q: "Какая это преподавательница?"
+              options: "замечательная | обычная | строгая"
+              noaudio: {q: "Что значит «Es una profesora estupenda.»?", options: "замечательная | обычная | строгая"}
+            - q: "Ana no tiene marido. Ella es ___."
+              options: "soltera | soltero | fuerte"
+              explain: "Ана — женщина: soltera."
+      - write:
+          title: "Согласуйте прилагательное"
+          format: одно слово
+          skill: adj_agreement
+          items:
+            - "Mi tía es ___ (soltero). => soltera"
+            - "Son unas personas muy ___ (estupendo). => estupendas"
+            - "Mi hermana es muy ___ (fuerte). => fuerte"
+            - "Los libros son ___ (fantástico). => fantásticos"
+
+  - id: drill_descripcion
+    kind: practice
+    title: "Тренажёр: описание внешности и характера"
+    goal: безошибочно согласовывать прилагательные в 4 формах и выбирать ser / tener
+    version: 2
+    blocks:
+      - choose:
+          title: "ser или tener?"
+          skill: appearance
+          items:
+            - q: "Lucía ___ los ojos verdes y el pelo largo."
+              options: "tiene | es | está"
+              explain: "Глаза, волосы, нос, рот — с глаголом tener."
+            - q: "Pablo ___ alto, fuerte y muy gracioso."
+              options: "es | tiene | hay"
+              explain: "Постоянные качества внешности и характера — с глаголом ser."
+              skill: como_es
+            - q: "Mis nietas son muy ___."
+              options: "simpáticas | simpáticos | simpática"
+              explain: "nietas — женский род, мн. ч. → simpáticas."
+              skill: adj_agreement
+      - write:
+          title: "Опишите людей по-испански"
+          format: фраза по-испански
+          skill: appearance
+          items:
+            - q: "У неё короткие волосы и маленький нос."
+              a: "Tiene el pelo corto y la nariz pequeña | Ella tiene el pelo corto y la nariz pequeña"
+            - q: "Мой дядя холост и очень весёлый (gracioso / divertido)."
+              a: "Mi tío es soltero y muy gracioso | Mi tío es soltero y muy divertido"
+              skill: adj_gender
+      - build:
+          title: "Соберите описания"
+          skill: adj_agreement
+          items:
+            - {es: "Mi sobrina es joven, inteligente y muy graciosa.", ru: "Моя племянница молодая, умная и очень остроумная.", extra: [gracioso]}
+            - {es: "Él tiene los ojos azules y la nariz pequeña.", ru: "У него голубые глаза и маленький нос.", extra: [es]}
+
+  - id: reading_descripcion
+    kind: practice
+    title: "Чтение и описание близкого человека"
+    goal: прочитать портрет и написать 3–4 фразы о друге или члене семьи
+    version: 2
+    blocks:
+      - reading:
+          id: read_desc
+          title: "Мой старший брат"
+          text: |
+            Hola, soy Elena. Tengo un hermano mayor. Se llama Javier y tiene treinta años. Es alto, fuerte y moreno. Tiene el pelo corto, los ojos verdes y la nariz pequeña. Es ingeniero, soltero y es una persona estupenda: muy simpático y gracioso.
+          translation: |
+            Привет, я Елена. У меня есть старший брат. Его зовут Хавьер, ему 30 лет. Он высокий, сильный и темноволосый. У него короткие волосы, зелёные глаза и маленький нос. Он инженер, холост и замечательный человек: очень милый и остроумный.
+      - choose:
+          title: Поняли описание?
+          source: read_desc
+          skill: appearance
+          items:
+            - q: "Какого цвета глаза у Хавьера?"
+              options: "зелёные (verdes) | голубые (azules) | карие (marrones)"
+              explain: "Tiene el pelo corto, los ojos verdes..."
+            - q: "Какой у Хавьера характер?"
+              options: "милый и остроумный | грустный | бедный"
+              explain: "Es muy simpático y gracioso."
+              skill: como_es
+      - compose:
+          title: "Опишите друга или члена семьи"
+          free: true
+          skill: appearance
+          items:
+            - q: "Напишите 3 фразы о друге или родственнике: какой он/она (es...), какие волосы или глаза (tiene...) и какой характер."
+              format: "Mi amigo/a es ... Tiene el pelo ... y los ojos ..."
+              words: [8, 30]
+              checks:
+                - label: "есть es (описание качеств)"
+                  any: [es]
+                - label: "есть tiene (волосы / глаза / нос)"
+                  any: [tiene]
+              sample: "Mi amiga Lucía es alta, rubia y muy simpática. Tiene el pelo largo y los ojos azules. Es una persona estupenda."
+              sample_ru: "Моя подруга Лусия высокая, светловолосая и очень милая. У неё длинные волосы и голубые глаза. Она замечательный человек."
+
+  - id: chat_descripcion
+    kind: dialogue
+    title: "Разговор: какой он?"
+    goal: описать друга в живом пошаговом разговоре
+    version: 2
+    blocks:
+      - mission:
+          id: m_desc_chat
+          title: "Знакомство с другом Аны"
+          text: "Ана спрашивает вас о вашем новом друге (или подруге). Опишите внешность и характер."
+      - chat:
+          id: ana_desc
+          title: "С Аной"
+          with: Ana
+          skill: como_es
+          turns:
+            - say: "¡Hola! ¿Cómo es tu amigo Marco? | Привет! Какой твой друг Марко?"
+              task: "Скажите, что он высокий, сильный и очень весёлый (simpático / gracioso / divertido)."
+              format: Es ...
+              write: "Es alto, fuerte y muy simpático | Es alto, fuerte y muy gracioso | Es alto, fuerte y muy divertido | Es alto y muy simpático | Es alto y gracioso"
+              skill: como_es
+            - say: "¿Tiene el pelo corto o largo? | У него короткие или длинные волосы?"
+              task: "Скажите, что у него короткие волосы и зелёные глаза."
+              build: "Tiene el pelo corto y los ojos verdes."
+              ru: "У него короткие волосы и зелёные глаза."
+              extra: [es]
+              skill: appearance
+            - say: "¡Fantástico! ¿Y es una persona simpática? | Фантастика! А он милый человек?"
+              task: "Скажите: «Да, он замечательный человек»."
+              choose: "Sí, es una persona estupenda. | Sí, es un persona estupendo. | Sí, tiene una persona estupenda."
+              explain: "la persona — всегда женского рода: una persona estupenda."
+              skill: adj_gender
+            - say: "¡Qué bien! Hasta luego. | Как здорово! До встречи."
+
   - id: quiz
     kind: quiz
     title: Описание людей
     goal: описать внешность и характер, согласовать прилагательное и назвать цвета
-    version: 3
+    version: 4
     check: soft
     blocks:
-      - "Сегодня у нас тест по теме «Описание людей»."
+      - "Сегодня у нас итоговый тест по теме «Описание людей»."
       - cando:
-          - "описать внешность: Es alto, rubio... Tiene los ojos azules"
-          - "описать характер: Es simpática, inteligente..."
-          - "согласовать прилагательные: alto, alta, altos, altas"
-          - "назвать цвета"
+          - "описать внешность: Es alto, rubio... Tiene los ojos azules, la nariz pequeña"
+          - "описать характер: Es simpática, inteligente, graciosa, estupenda"
+          - "согласовать прилагательные: alto, alta, altos, altas; joven, jóvenes"
+          - "назвать цвета и части лица"
       - match:
           title: Соедините пары
           rule: none
           pairs:
             - "rubio — светловолосый"
             - "delgado — стройный"
-            - "divertido — весёлый"
-            - "el pelo — волосы"
-            - "blanco — белый"
+            - "la nariz — нос"
+            - "el dedo — палец"
+            - "fuerte — сильный"
+            - "estupendo — замечательный"
+      - choose:
+          title: "Проверка на слух"
+          items:
+            - say: "Mi sobrino es alto y muy gracioso."
+              q: "О ком идёт речь?"
+              options: "о племяннике | о внуке | о дедушке"
+              skill: family
+              noaudio: {q: "Кто такой «mi sobrino» в фразе «Mi sobrino es alto y muy gracioso.»?", options: "племянник | внук | дедушка"}
+            - say: "Tiene el pelo corto y la boca pequeña."
+              q: "Какие черты упомянуты?"
+              options: "короткие волосы и маленький рот | длинные волосы и большой нос | светлые волосы и маленькие уши"
+              skill: appearance
+              noaudio: {q: "Что значит «Tiene el pelo corto y la boca pequeña.»?", options: "короткие волосы и маленький рот | длинные волосы и большой нос | светлые волосы и маленькие уши"}
       - write:
           title: Скажите по-испански
           format: фраза по-испански
@@ -576,6 +813,13 @@ lessons:
               a: "Tengo los ojos verdes | (Yo) tengo los ojos verdes"
               skill: appearance
               mistakes: {"tengo ojos verdes": "Глаза — с артиклем: tengo **los** ojos verdes."}
+            - q: "Поставьте прилагательное в форму для «ellas»: estupendo"
+              a: "estupendas"
+              skill: adj_agreement
+      - build:
+          title: "Соберите фразы"
+          items:
+            - {es: "Es una persona muy fuerte y fantástica.", ru: "Это очень сильный и чудесный человек.", extra: [un], skill: adj_gender}
     quiz:
       - q: "Mis hermanas son muy ___"
         options: "simpáticas | simpáticos | simpática"
@@ -597,3 +841,7 @@ lessons:
         options: "jóvenes | jóvens | joven"
         explain: "Слово joven заканчивается на согласную, поэтому во множественном числе к нему добавляется -es, а над o появляется значок ´: jóvenes."
         skill: adj_agreement
+      - q: "Как сказать «Она замечательный человек»?"
+        options: "Es una persona estupenda. | Es un persona estupendo. | Es una persona estupendo."
+        explain: "Слово la persona всегда женского рода, поэтому una persona estupenda."
+        skill: adj_gender
