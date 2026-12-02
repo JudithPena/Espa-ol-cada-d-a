@@ -227,13 +227,17 @@ def analyze(source: Path, levels: tuple[str, ...] = TARGET_LEVELS) -> dict:
                 continue
             seen_global[key] = lvl
 
-            # Проверка покрытия: точное совпадение, без ударения или ед./мн. ч.
+            # Проверка покрытия: точное совпадение, без ударения, ед./мн. ч., или все слова шаблонной фразы уже в курсе
             candidates = {key, strip_accents(key)}
             if key.endswith("es") and len(key) > 4:
                 candidates.add(key[:-2])
             if key.endswith("s") and len(key) > 3:
                 candidates.add(key[:-1])
             covered = bool(candidates & course_all)
+            if not covered and (" " in key or "(" in item["raw"]):
+                tokens = re.findall(r"[a-záéíóúüñ]+", key)
+                if len(tokens) >= 2 and all(t in course_all or strip_accents(t) in course_all for t in tokens):
+                    covered = True
             covered_in_level = bool(candidates & course_by_level.get(lvl, set()))
 
             clean_items.append({

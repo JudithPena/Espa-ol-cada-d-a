@@ -493,17 +493,246 @@ lessons:
         source: olga
         options: "En Odesa. | En Valencia. | En Kiev."
 
+  - id: drill_familia
+    kind: practice
+    title: "Тренажёр: члены семьи и los padres / los hermanos"
+    goal: уверенно называть родственников, различать мужской и женский род и понимать собирательное множественное число
+    version: 2
+    blocks:
+      - tip:
+          id: fam_pl_tip
+          text: "Во множественном числе мужского рода названия родственников объединяют **обоих полов**: _los padres_ — родители, _los hermanos_ — братья и сёстры, _los abuelos_ — дедушка и бабушка, _los hijos_ — дети."
+      - sort:
+          title: "Один человек или группа?"
+          rule: fam_pl_tip
+          skill: family_plural
+          groups:
+            "🧑 Один человек": ["el padre", "la madre", "el abuelo", "la prima", "el tío"]
+            "👨‍👩‍👧‍👦 Группа (мн. ч.)": ["los padres", "los hermanos", "los abuelos", "los hijos"]
+      - choose:
+          title: "Кто это в семье?"
+          skill: family
+          items:
+            - q: "У Аны есть брат и сестра. Как она скажет «У меня двое братьев и сестёр»?"
+              options: "Tengo dos hermanos. | Tengo dos hermanas. | Tengo dos padres."
+              explain: "Смешанная группа (брат + сестра) — мужской род мн. ч.: dos hermanos."
+              skill: family_plural
+            - q: "Кто такая «la tía»?"
+              options: "тётя | бабушка | двоюродная сестра"
+              explain: "la tía — тётя, el tío — дядя."
+            - q: "Как сказать «мой старший брат»?"
+              options: "mi hermano mayor | mis hermano mayor | nuestro hermano mayor"
+              explain: "mayor — старший, mi — мой (ед. ч.)."
+            - say: "Mis abuelos viven en Sevilla."
+              q: "Кто живёт в Севилье?"
+              options: "дедушка и бабушка | родители | тётя и дядя"
+              skill: family_plural
+              noaudio: {q: "Кто живёт в Севилье: «Mis abuelos viven en Sevilla.»?", options: "дедушка и бабушка | родители | тётя и дядя"}
+      - write:
+          title: "Напишите с артиклем"
+          format: артикль + слово
+          skill: family
+          items:
+            - "родители => los padres"
+            - "бабушка => la abuela"
+            - "муж => el marido"
+            - "двоюродный брат => el primo"
+      - build:
+          title: "Соберите фразы о семье"
+          skill: family
+          items:
+            - {es: "Tengo un hermano mayor y una hermana.", ru: "У меня есть старший брат и сестра.", extra: [tienes]}
+            - {es: "Los padres de Pablo viven en Madrid.", ru: "Родители Пабло живут в Мадриде.", extra: [el]}
+
+  - id: drill_posesivos_tener
+    kind: practice
+    title: "Тренажёр: притяжательные, tener и del"
+    goal: безошибочно согласовывать mi/mis, nuestro/nuestra, спрягать tener во всех лицах и использовать del (de + el)
+    version: 2
+    blocks:
+      - tip:
+          id: pos_ref
+          text: "**mi / tu / su** меняются только по числу (_mi casa / mis casas_), а **nuestro / vuestro** — и по роду, и по числу (_nuestro padre, nuestra madre, nuestros padres, nuestras hermanas_). Предлог **de + el** всегда сливаются в **del**."
+      - more:
+          title: "📖 Подробнее в разделе Грамматика"
+          text: "Полные таблицы притяжательных и глагола **tener** смотрите в **Грамматика → Юнит 18** и **Юнит 45**."
+      - match:
+          title: "Соедините лицо и форму tener"
+          pairs:
+            - "yo — tengo"
+            - "tú — tienes"
+            - "él / ella / usted — tiene"
+            - "nosotros / nosotras — tenemos"
+            - "vosotros / vosotras — tenéis"
+            - "ellos / ellas / ustedes — tienen"
+      - write:
+          title: "Вставьте правильное слово"
+          format: одно слово
+          skill: possessives
+          items:
+            - "___ (мои) padres viven en Madrid. => Mis"
+            - "___ (наша) madre es profesora. => Nuestra"
+            - "___ (наши) abuelos tienen un perro. => Nuestros"
+            - "Nosotros ___ (tener) dos hijos. => tenemos"
+            - "Ellos ___ (tener) una casa en Valencia. => tienen"
+      - choose:
+          title: "de la или del?"
+          skill: del
+          items:
+            - q: "Es la casa ___ abuelo de Ana."
+              options: "del | de el | de la"
+              explain: "de + el всегда сливается в del: del abuelo."
+            - q: "Es el libro ___ madre de Pablo."
+              options: "de la | del | de el"
+              explain: "Слияния de + la не бывает: только de la."
+            - q: "Es el libro ___ profesor."
+              options: "del | de el | de la"
+              explain: "profesor — мужского рода: de + el = del profesor."
+      - build:
+          title: "Соберите фразы"
+          skill: tener_forms
+          items:
+            - {es: "Nuestros padres tienen dos hijos y un perro.", ru: "У наших родителей двое детей и собака.", extra: [nuestras]}
+            - {es: "La casa del hermano de Lucía está en Sevilla.", ru: "Дом брата Лусии находится в Севилье.", extra: [el]}
+
+  - id: reading_familia
+    kind: practice
+    title: "Чтение и рассказ о своей семье"
+    goal: прочитать рассказ о семье и написать небольшой абзац о своей семье или друзьях
+    version: 2
+    blocks:
+      - reading:
+          id: read_fam
+          title: "Семья Карлоса"
+          text: |
+            Hola, soy Carlos. Tengo veintiocho años y vivo en Madrid. Tengo dos hermanos y una hermana. Mi hermano mayor se llama Javier, tiene treinta y dos años y es médico en un hospital. Mi hermana se llama Sofía y estudia en la universidad. Nuestros padres viven en Granada y tienen un perro y un gato.
+          translation: |
+            Привет, я Карлос. Мне 28 лет, и я живу в Мадриде. У меня два брата и сестра. Моего старшего брата зовут Хавьер, ему 32 года, и он врач в больнице. Мою сестру зовут Софья, и она учится в университете. Наши родители живут в Гранаде, и у них есть собака и кошка.
+      - choose:
+          title: Поняли рассказ?
+          source: read_fam
+          skill: family
+          items:
+            - q: "Кем работает старший брат Карлоса?"
+              options: "врачом в больнице | учителем в школе | студентом"
+              explain: "Mi hermano mayor se llama Javier, tiene treinta y dos años y es médico en un hospital."
+              skill: profession
+            - q: "Где живут родители Карлоса?"
+              options: "в Гранаде | в Мадриде | в Севилье"
+              explain: "Nuestros padres viven en Granada."
+              skill: vivir_en
+      - compose:
+          title: "Расскажите о своей семье"
+          free: true
+          skill: family
+          items:
+            - q: "Напишите 2–4 фразы о своей семье: кто у вас есть (tengo...), как зовут родных (se llama / se llaman...) и где они живут (vive / viven en...)."
+              format: "Tengo ... Mi ... se llama ... Viven en ..."
+              words: [6, 30]
+              checks:
+                - label: "есть глагол tener (tengo / tiene / tienen)"
+                  any: [tengo, tiene, tienen]
+                - label: "есть притяжательное (mi / mis / nuestro / nuestra)"
+                  any: [mi, mis, nuestro, nuestra, nuestros, nuestras]
+              sample: "Tengo una hermana. Mi hermana se llama Elena y vive en Madrid. Mis padres viven en Kiev."
+              sample_ru: "У меня есть сестра. Мою сестру зовут Елена, и она живёт в Мадриде. Мои родители живут в Киеве."
+
+  - id: chat_familia
+    kind: dialogue
+    title: "Разговор: расскажите о семье"
+    goal: поддержать живой разговор о семье, братьях, сёстрах и родителях
+    version: 2
+    blocks:
+      - mission:
+          id: m_fam_chat
+          title: "За кофе с Лусией"
+          text: "Вы пьёте кофе с Лусией и рассказываете о своей семье."
+      - chat:
+          id: lucia_fam
+          title: "С Лусией"
+          with: Lucía
+          skill: family
+          turns:
+            - say: "¡Hola! ¿Tienes hermanos? | Привет! У тебя есть братья или сёстры?"
+              task: "Скажите, что у вас есть один брат или одна сестра (или что нет братьев и сестёр)."
+              format: Tengo... / No tengo...
+              write: "Sí, tengo un hermano | Sí, tengo una hermana | Tengo un hermano | Tengo una hermana | No, no tengo hermanos | No tengo hermanos"
+              skill: tener_have
+            - say: "¿Y dónde viven tus padres? | А где живут твои родители?"
+              task: "Скажите, что ваши родители живут в Мадриде (или Киеве / Валенсии)."
+              write: "Mis padres viven en Madrid | Mis padres viven en Kiev | Mis padres viven en Valencia | Viven en Madrid | Viven en Kiev"
+              skill: possessives
+            - say: "¿Tenéis un perro o un gato en casa? | У вас дома есть собака или кошка?"
+              task: "Скажите: «Да, у нас есть собака»."
+              build: "Sí, nosotros tenemos un perro."
+              ru: "Да, у нас есть собака."
+              extra: [tienen]
+              skill: tener_forms
+            - say: "¡Qué bien! Muchas gracias. | Как здорово! Большое спасибо."
+
+  - id: repaso_a0_prep
+    kind: practice
+    title: "Разминка перед итогом A0: все 8 тем"
+    goal: освежить все ключевые навыки уровня A0 перед контрольным итогом
+    version: 2
+    blocks:
+      - match:
+          title: "Разминка по всему A0"
+          pairs:
+            - "buenas tardes — добрый день (после обеда)"
+            - "igualmente — взаимно"
+            - "otra vez — ещё раз"
+            - "sesenta — 60"
+            - "los lápices — карандаши"
+            - "los padres — родители"
+      - choose:
+          title: "Быстрая проверка ключевых правил A0"
+          items:
+            - q: "Сеньору Гарсии говорят:"
+              options: "¿Cómo está usted? | ¿Cómo estás? | ¿Cómo te llamas?"
+              skill: tu_usted
+            - q: "«Я говорю по-испански и по-английски»:"
+              options: "Hablo español e inglés. | Hablo español y inglés. | Hablas español e inglés."
+              skill: y_e
+            - q: "«Она врач»:"
+              options: "Es médica. | Es una médica. | Está médica."
+              skill: profession
+            - q: "«Дом дедушки»:"
+              options: "la casa del abuelo | la casa de el abuelo | la casa de la abuelo"
+              skill: del
+      - write:
+          title: "Переведите ключевые фразы A0"
+          format: фраза по-испански
+          items:
+            - q: "Я из Украины, но живу в Мадриде."
+              a: "Soy de Ucrania, pero vivo en Madrid | Yo soy de Ucrania, pero vivo en Madrid"
+              skill: vivir_en
+            - q: "На столе есть книга и два ключа."
+              a: "En la mesa hay un libro y dos llaves | Hay un libro y dos llaves en la mesa"
+              skill: hay
+            - q: "Мы работаем в офисе и учим испанский."
+              a: "Trabajamos en una oficina y estudiamos español | Nosotros trabajamos en una oficina y estudiamos español"
+              skill: present_ar
+            - q: "У нас есть две кошки и собака."
+              a: "Tenemos dos gatos y un perro | Nosotros tenemos dos gatos y un perro"
+              skill: tener_forms
+      - build:
+          title: "Финальная сборка A0"
+          items:
+            - {es: "Nuestros abuelos tienen setenta años y viven en Sevilla.", ru: "Нашим дедушке и бабушке 70 лет, и они живут в Севилье.", extra: [son], skill: tener_forms}
+
   - id: quiz
     kind: quiz
     title: Семья
     goal: назвать членов семьи, сказать «мой, наш» и рассказать о своей семье
-    version: 3
+    version: 4
     check: soft
     blocks:
-      - "Сегодня у нас тест по теме «Семья»."
+      - "Сегодня у нас итоговый тест по теме «Семья»."
       - cando:
-          - "назвать членов семьи"
+          - "назвать членов семьи и понимать собирательное мн. ч. (los padres, los hermanos)"
           - "сказать «мой, твой, его, наш, ваш»: mi, tu, su, nuestro, vuestro"
+          - "спрягать глагол tener во всех 6 лицах и использовать del (de + el)"
           - "спросить ¿Tienes hermanos? и рассказать о своей семье"
       - match:
           title: Соедините пары
@@ -514,6 +743,20 @@ lessons:
             - "el hijo — сын"
             - "el marido — муж"
             - "mayor — старший"
+            - "los padres — родители"
+      - choose:
+          title: "Проверка на слух"
+          items:
+            - say: "Nuestros padres viven en Granada."
+              q: "Кто живёт в Гранаде?"
+              options: "наши родители | мои братья | ваши дети"
+              skill: possessives
+              noaudio: {q: "Кто живёт в Гранаде: «Nuestros padres viven en Granada.»?", options: "наши родители | мои братья | ваши дети"}
+            - say: "Tenemos un perro y un gato."
+              q: "У кого есть собака и кошка?"
+              options: "у нас (nosotros) | у них (ellos) | у меня (yo)"
+              skill: tener_forms
+              noaudio: {q: "У кого есть животные: «Tenemos un perro y un gato.»?", options: "у нас (nosotros) | у них (ellos) | у меня (yo)"}
       - write:
           title: Скажите по-испански
           format: фраза по-испански
@@ -525,6 +768,16 @@ lessons:
               a: "Nuestros padres viven en Valencia | Nuestro padre y nuestra madre viven en Valencia"
               skill: possessives
               mistakes: {"nuestras padres viven en valencia": "los padres — мужского рода: **nuestros** padres."}
+            - q: "Поставьте глагол в форму ellos: tener"
+              a: "tienen"
+              skill: tener_forms
+            - q: "Скажите: «Дом дедушки» (через del)."
+              a: "La casa del abuelo | la casa del abuelo"
+              skill: del
+      - build:
+          title: "Соберите фразы"
+          items:
+            - {es: "Mis abuelos viven en Sevilla y tienen un gato.", ru: "Мои дедушка и бабушка живут в Севилье, и у них есть кошка.", extra: [mi], skill: possessives}
     quiz:
       - q: Что значит «los padres»?
         options: "родители | отцы | братья"
@@ -546,6 +799,10 @@ lessons:
         options: "Nuestra | Nuestro | Nuestros"
         explain: "Слово casa женского рода, поэтому «наш» тоже ставится в женский род: nuestra casa."
         skill: possessives
+      - q: "La casa ___ tío de Pablo."
+        options: "del | de el | de la"
+        explain: "Предлог de и артикль el всегда сливаются в del: del tío."
+        skill: del
 
   - id: repaso
     kind: review
