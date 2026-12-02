@@ -12,7 +12,7 @@ lessons:
     kind: vocab
     title: Как тебя зовут?
     goal: представиться, спросить имя и ответить «очень приятно»
-    version: 3
+    version: 4
     # Карта экранов: docs/site_slide_maps/02_presentarse.md
     vocab:
       - "🏷 me llamo... [мэ лья́мо] — меня зовут... :: Hola, me llamo Ana. — Привет, меня зовут Ана."
@@ -72,6 +72,11 @@ lessons:
               mistakes:
                 "te llamas lucía": "Te llamas — «тебя зовут». О себе говорят **me llamo**: Me llamo Lucía."
                 "se llama lucía": "Se llama — «её (его) зовут». О себе говорят **me llamo**: Me llamo Lucía."
+            - q: "Спросите ровесника: «Как тебя зовут?»"
+              a: "¿Cómo te llamas? | Hola, ¿cómo te llamas?"
+              explain: "На «ты» имя спрашивают так: ¿Cómo te llamas?"
+              mistakes:
+                "como se llama usted": "Это вежливо на «вы». Ровеснику говорят **¿Cómo te llamas?**"
       - learn: [encantado/a, mucho gusto, igualmente]
       - compare:
           id: encantado
@@ -91,6 +96,15 @@ lessons:
               tone: mint
               ex: ["Mucho gusto, señora. — Очень приятно, сеньора."]
           note: "Ответить на знакомство можно словом **igualmente** — «взаимно»: _Igualmente, Pablo._"
+      - sort:
+          title: "Кто это говорит?"
+          free: true
+          rule: encantado
+          skill: encantado
+          groups:
+            "👨 Мужчина": ["Encantado.", "Encantado, Ana."]
+            "👩 Женщина": ["Encantada.", "Encantada, Pablo."]
+            "🤝 Подходит всем": ["Mucho gusto.", "Igualmente."]
       - choose:
           title: Что ответить?
           free: true
@@ -120,6 +134,21 @@ lessons:
               explain: "¿Cómo se llama usted? — вежливо, на «вы»; на «ты» — ¿Cómo te llamas?"
               skill: me_llamo
               noaudio: {q: "«¿Cómo se llama usted?» — это на «ты» или на «вы»?", options: "на «вы» | на «ты»"}
+            - say: "Igualmente, María."
+              q: "Что означает ответ?"
+              options: "Взаимно, Мария. | Прости, Мария. | Не за что, Мария."
+              skill: encantado
+              noaudio: {q: "Что значит «Igualmente, María»?", options: "Взаимно, Мария. | Прости, Мария. | Не за что, Мария."}
+      - match:
+          title: Соедините пары
+          free: true
+          rule: none
+          pairs:
+            - "me llamo... — меня зовут..."
+            - "¿Cómo te llamas? — как тебя зовут?"
+            - "¿Cómo se llama usted? — как вас зовут?"
+            - "mucho gusto — очень приятно"
+            - "igualmente — взаимно"
       - build:
           title: Соберите фразу
           free: true
@@ -127,6 +156,7 @@ lessons:
           rule: none
           items:
             - "Hola, me llamo Ana. ¿Y tú? — Привет, меня зовут Ана. А тебя?"
+            - {es: "Mucho gusto, señora López.", ru: "Очень приятно, сеньора Лопес.", extra: [encantado]}
       - mission:
           id: meet
           title: Познакомьтесь на вечеринке
@@ -160,11 +190,77 @@ lessons:
             - q: "Pablo: Encantado. — Ответьте: «Взаимно»."
               a: "Igualmente"
 
+  - id: drill_nombres
+    kind: practice
+    title: "Тренажёр: имя и знакомство"
+    goal: уверенно представляться, спрашивать имя на «ты» и «вы» и отвечать на знакомство
+    version: 2
+    blocks:
+      - choose:
+          title: "Быстрый выбор по ситуации"
+          skill: me_llamo
+          items:
+            - q: "Вы знакомитесь с новым коллегой-ровесником."
+              options: "Hola, ¿cómo te llamas? | Perdón, ¿cómo se llama usted? | ¿Cómo está usted?"
+              explain: "С ровесником-коллегой — на «ты»: ¿Cómo te llamas?"
+            - q: "Вы обращаетесь к незнакомому сеньору в офисе."
+              options: "Buenos días, ¿cómo se llama usted? | ¡Hola! ¿Cómo te llamas? | ¿Cómo estás?"
+              explain: "В официальной обстановке — на «вы»: ¿Cómo se llama usted?"
+            - q: "Мария представляется Карлосу. Как она скажет «очень приятно»?"
+              options: "Encantada, Carlos. | Encantado, Carlos. | De nada, Carlos."
+              explain: "Мария говорит о себе (она женщина), поэтому encantada."
+              skill: encantado
+            - q: "Карлос отвечает Марии «очень приятно»."
+              options: "Encantado, María. | Encantada, María. | Perdón, María."
+              explain: "Карлос говорит о себе (он мужчина), поэтому encantado."
+              skill: encantado
+      - choose:
+          title: "На слух: кто говорит и как обращается?"
+          skill: encantado
+          items:
+            - say: "Hola, me llamo Carlos. Encantado."
+              q: "Кто представился?"
+              options: "мужчина по имени Карлос | женщина по имени Кармен | сеньора Лопес"
+              noaudio: {q: "Кто говорит «Hola, me llamo Carlos. Encantado»?", options: "мужчина по имени Карлос | женщина по имени Кармен | сеньора Лопес"}
+            - say: "Perdón, ¿cómo se llama usted?"
+              q: "Что спрашивают?"
+              options: "как вас зовут (вежливо) | как тебя зовут | как вы поживаете"
+              skill: me_llamo
+              noaudio: {q: "Что спрашивают фразой «Perdón, ¿cómo se llama usted?»?", options: "как вас зовут (вежливо) | как тебя зовут | как вы поживаете"}
+            - say: "Mucho gusto, señora."
+              q: "Что означает фраза?"
+              options: "Очень приятно, сеньора. | До свидания, сеньора. | Извините, сеньора."
+              noaudio: {q: "Что означает «Mucho gusto, señora»?", options: "Очень приятно, сеньора. | До свидания, сеньора. | Извините, сеньора."}
+      - write:
+          title: "Диктант и перевод"
+          format: фраза по-испански
+          skill: encantado
+          items:
+            - say: "Mucho gusto"
+              a: "Mucho gusto"
+              explain: "Mucho gusto — «очень приятно» (подходит и мужчинам, и женщинам)."
+              noaudio: {q: "Напишите по-испански: «Очень приятно» (универсальная фраза из двух слов).", a: "Mucho gusto"}
+            - say: "Igualmente"
+              a: "Igualmente"
+              explain: "Igualmente — «взаимно»."
+              noaudio: {q: "Напишите по-испански: «Взаимно».", a: "Igualmente"}
+            - q: "Спросите вежливо: «Как вас зовут?»"
+              a: "¿Cómo se llama usted? | ¿Cómo se llama?"
+              skill: me_llamo
+              explain: "Вежливо на «вы»: ¿Cómo se llama usted?"
+      - build:
+          title: "Соберите фразы знакомства"
+          skill: me_llamo
+          items:
+            - {es: "Buenos días, me llamo Elena. Mucho gusto.", ru: "Доброе утро, меня зовут Елена. Очень приятно.", extra: [te]}
+            - {es: "Hola, ¿cómo te llamas? — Me llamo Pablo.", ru: "Привет, как тебя зовут? — Меня зовут Пабло.", extra: [se]}
+            - {es: "Encantada, Carlos. — Igualmente, Lucía.", ru: "Очень приятно, Карлос. — Взаимно, Лусия.", extra: [encantado]}
+
   - id: grammar
     kind: grammar
     title: "Я, ты, он, она: глагол ser"
     goal: сказать, кто есть кто, — soy, eres, es
-    version: 4
+    version: 5
     vocab:
       - "🙋 yo [йо] — я"
       - "👨 él [эль] — он"
@@ -193,6 +289,17 @@ lessons:
             - ["yo", "**soy**"]
             - ["tú", "**eres**"]
             - ["él / ella / usted", "**es**"]
+      - more:
+          title: "📖 Подробнее в разделе Грамматика"
+          text: "Полную таблицу и десятки упражнений на глагол **ser** смотрите в разделе **Грамматика → Юнит 42**, а на вопросительные слова — в **Юните 30**."
+      - sort:
+          title: "Какому лицу принадлежит форма?"
+          rule: ser
+          skill: ser_forms
+          groups:
+            "yo (я)": ["Soy Ana.", "Soy Pablo."]
+            "tú (ты)": ["Eres Lucía.", "¿Eres Carlos?"]
+            "él / ella / usted": ["Es María.", "Es el señor García."]
       - write:
           title: Вставьте форму ser
           format: одна форма глагола ser
@@ -323,6 +430,65 @@ lessons:
               format: местоимение, со значком ´
               mistakes: {"tu": "«Ты» — **tú** со значком ´; `tu` без значка — «твой»."}
 
+  - id: drill_ser
+    kind: practice
+    title: "Тренажёр: ser, llamarse и ударение"
+    goal: безошибочно спрягать ser и llamarse и отличать él/el, sí/si
+    version: 2
+    blocks:
+      - match:
+          title: "Соедините лицо и форму"
+          pairs:
+            - "yo — soy / me llamo"
+            - "tú — eres / te llamas"
+            - "él / ella / usted — es / se llama"
+            - "¿Quién es? — кто это?"
+            - "¿Cómo te llamas? — как тебя зовут?"
+      - write:
+          title: "Вставьте нужную форму ser"
+          format: soy, eres или es
+          skill: ser_forms
+          items:
+            - "Hola, ___ Lucía. => soy"
+            - "¿___ tú Carlos? => eres"
+            - "¿Quién ___ ella? => es"
+            - "Usted ___ el señor García. => es"
+      - write:
+          title: "Назовите имена людей"
+          format: фраза с llamarse
+          skill: me_llamo
+          items:
+            - q: "Его зовут Пабло."
+              a: "Se llama Pablo | Él se llama Pablo"
+              explain: "Он / она / вы — se llama."
+            - q: "Меня зовут Елена."
+              a: "Me llamo Elena | Yo me llamo Elena"
+              explain: "О себе — me llamo."
+            - q: "Спросите: «Кто это?»"
+              a: "¿Quién es? | ¿Quién es él? | ¿Quién es ella?"
+              skill: ser_forms
+              explain: "«Кто это?» — ¿Quién es?"
+      - choose:
+          title: "Ловушки с ударением и формами"
+          skill: accent_meaning
+          items:
+            - q: "___ es María, y ___ es Pablo."
+              options: "Ella ... él | Ella ... el | El ... ella"
+              explain: "«Он» пишется с ударением — él."
+            - q: "Usted es ___ señor López."
+              options: "el | él"
+              explain: "Перед существительным стоит артикль el (без знака ударения)."
+            - q: "Какая фраза верна?"
+              options: "Yo soy Carlos. | Yo eres Carlos. | Yo es Carlos."
+              explain: "С yo всегда soy."
+              skill: ser_forms
+      - build:
+          title: "Соберите фразы с ser и llamarse"
+          skill: ser_forms
+          items:
+            - {es: "Hola, yo soy Ana, ¿y tú?", ru: "Привет, я Ана, а ты?", extra: [es]}
+            - {es: "Él se llama Pablo y ella se llama Lucía.", ru: "Его зовут Пабло, а её зовут Лусия.", extra: [llamo]}
+
   - id: dialogue
     kind: dialogue
     title: На вечеринке
@@ -446,19 +612,216 @@ lessons:
         skill: encantado
         explain: "Окончание зависит от того, кто говорит. Елена говорит о себе, а она женщина, поэтому говорит encantada. Мужчина сказал бы encantado."
 
+  - id: reading_presentarse
+    kind: practice
+    title: "Чтение и представление от себя"
+    goal: прочитать короткие знакомства и написать свою реплику с именем
+    version: 2
+    blocks:
+      - reading:
+          id: read_party
+          title: "Знакомство в Мадриде"
+          text: |
+            — ¡Hola! Yo soy Diego. ¿Cómo te llamas?
+            — Hola, Diego. Me llamo Carmen. Encantada.
+            — Mucho gusto, Carmen. ¿Quién es él?
+            — Es Sergio.
+            — ¡Hola, Sergio! ¿Qué tal?
+            — Muy bien, gracias. Encantado.
+          translation: |
+            — Привет! Я Диего. Как тебя зовут?
+            — Привет, Диего. Меня зовут Кармен. Очень приятно.
+            — Очень приятно, Кармен. Кто он?
+            — Это Серхио.
+            — Привет, Серхио! Как дела?
+            — Очень хорошо, спасибо. Очень приятно.
+      - choose:
+          title: Поняли текст?
+          source: read_party
+          items:
+            - q: "Как зовут девушку?"
+              options: "Carmen | Ana | Lucía"
+              explain: "Она говорит: Me llamo Carmen."
+              skill: me_llamo
+            - q: "Кто такой Серхио?"
+              options: "Мужчина, о котором спросил Диего | Администратор отеля | Сеньор Гарсия"
+              explain: "Диего спрашивает: ¿Quién es él? Кармен отвечает: Es Sergio."
+              skill: ser_forms
+      - compose:
+          title: "Представьтесь другу"
+          free: true
+          skill: me_llamo
+          items:
+            - q: "Напишите короткое приветствие на «ты», назовите своё имя (me llamo или soy) и спросите, как зовут собеседника."
+              format: "¡Hola! Me llamo ... ¿Cómo te llamas?"
+              words: [4, 15]
+              checks:
+                - label: "есть приветствие (hola / buenos días)"
+                  any: [hola, buenos días, buenas tardes]
+                - label: "есть представление (me llamo / soy)"
+                  any: [me llamo, soy]
+                - label: "есть вопрос имени (cómo te llamas / y tú)"
+                  any: [cómo te llamas, y tú]
+              sample: "¡Hola! Me llamo Ana. ¿Cómo te llamas?"
+              sample_ru: "Привет! Меня зовут Ана. Как тебя зовут?"
+      - compose:
+          title: "Ответьте на знакомство"
+          free: true
+          skill: encantado
+          items:
+            - q: "Новый коллега говорит: «Hola, me llamo Pablo». Ответьте, что вам очень приятно (encantado / encantada / mucho gusto), и представьтесь."
+              format: "Encantado / Encantada / Mucho gusto. Me llamo ..."
+              words: [3, 14]
+              checks:
+                - label: "есть «очень приятно» (encantado / encantada / mucho gusto)"
+                  any: [encantado, encantada, mucho gusto]
+                - label: "есть имя (me llamo / soy)"
+                  any: [me llamo, soy]
+              sample: "Mucho gusto, Pablo. Me llamo Elena."
+              sample_ru: "Очень приятно, Пабло. Меня зовут Елена."
+
+  - id: chat_fiesta
+    kind: dialogue
+    title: "Разговор: знакомство на вечеринке"
+    goal: познакомиться на «ты» в пошаговом диалоге
+    version: 2
+    blocks:
+      - mission:
+          id: m_fiesta
+          title: "Вечеринка у друзей"
+          text: "Вы на вечеринке в Мадриде. К вам подходит Ана и знакомится. Представьтесь (вы — Пабло), спросите про её подругу и попрощайтесь."
+      - chat:
+          id: fiesta_chat
+          title: "С Аной"
+          with: Ana
+          skill: me_llamo
+          turns:
+            - say: "¡Hola! Me llamo Ana. ¿Y tú? ¿Cómo te llamas? | Привет! Меня зовут Ана. А тебя? Как тебя зовут?"
+              task: "Представьтесь: вас зовут Пабло."
+              format: представление по-испански
+              write: "Me llamo Pablo | Hola, me llamo Pablo | Soy Pablo | Hola, soy Pablo"
+              skill: me_llamo
+            - say: "Encantada, Pablo. | Очень приятно, Пабло."
+              task: "Ответьте на «очень приятно»."
+              choose: "Igualmente, Ana. | Encantada, Ana. | De nada, Ana."
+              explain: "Пабло — мужчина, поэтому можно ответить Igualmente или Encantado (но не Encantada)."
+              skill: encantado
+            - say: "Es Lucía. | Это Лусия."
+              task: "Поздоровайтесь с Лусией и скажите, что вам очень приятно."
+              build: "¡Hola, Lucía! Mucho gusto."
+              ru: "Привет, Лусия! Очень приятно."
+              extra: [encantada]
+              skill: encantado
+            - say: "¡Igualmente, Pablo! ¿Qué tal? | Взаимно, Пабло! Как дела?"
+              task: "Ответьте, что у вас всё очень хорошо."
+              write: "Muy bien, gracias | Muy bien | Bien, gracias"
+              skill: how_are_you
+            - say: "¡Hasta luego, Pablo! | До встречи, Пабло!"
+
+  - id: chat_hotel
+    kind: dialogue
+    title: "Разговор: в гостинице на «вы»"
+    goal: представиться в официальной обстановке с usted
+    version: 2
+    blocks:
+      - mission:
+          id: m_hotel
+          title: "Заселение в отель"
+          text: "Вечер, 21:30. Вы (Карлос Лопес) заселяетесь в отель в Мадриде. Поговорите с администратором на «вы»."
+      - chat:
+          id: hotel_chat
+          title: "На ресепшене"
+          with: Recepcionista
+          skill: tu_usted
+          turns:
+            - say: "Buenas noches, señor. ¿Cómo está usted? | Добрый вечер, сеньор. Как вы поживаете?"
+              task: "Ответьте, что всё хорошо, и спросите «А вы?» на «вы»."
+              format: ответ на «вы»
+              write: "Bien, gracias. ¿Y usted? | Muy bien, gracias. ¿Y usted?"
+              skill: tu_usted
+            - say: "Muy bien, gracias. ¿Cómo se llama usted? | Очень хорошо, спасибо. Как вас зовут?"
+              task: "Назовите себя: Карлос Лопес."
+              write: "Me llamo Carlos López | Soy Carlos López | Carlos López"
+              skill: me_llamo
+            - say: "Mucho gusto, señor López. | Очень приятно, сеньор Лопес."
+              task: "Ответьте вежливо: «Взаимно»."
+              choose: "Igualmente, señora. | De nada, señora. | Perdón, señora."
+              explain: "На «очень приятно» отвечают igualmente."
+              skill: encantado
+            - say: "Buenas noches, señor López. ¡Hasta mañana! | Доброй ночи, сеньор Лопес. До завтра!"
+
+  - id: repaso_presentarse
+    kind: practice
+    title: "Большое повторение: приветствия и знакомство"
+    goal: объединить фразы тем 1 и 2 — приветствие, знакомство, ser и вежливость
+    version: 2
+    blocks:
+      - match:
+          title: "Разминка: темы 1 и 2"
+          pairs:
+            - "me llamo — меня зовут"
+            - "se llama — его / её зовут"
+            - "igualmente — взаимно"
+            - "no pasa nada — ничего страшного"
+            - "¿Quién es? — кто это?"
+            - "hasta luego — до встречи"
+      - sort:
+          title: "Распределите фразы по темам"
+          groups:
+            "👋 Приветствие / прощание": ["¡Buenos días!", "¡Buenas noches!", "¡Hasta mañana!"]
+            "🏷 Знакомство": ["Me llamo Ana.", "Mucho gusto.", "¿Quién es él?"]
+            "🙏 Вежливость": ["Por favor.", "De nada.", "No pasa nada."]
+      - choose:
+          title: "На слух: выберите правильный ответ"
+          skill: me_llamo
+          items:
+            - say: "¿Quién es ella?"
+              q: "Что ответите, если это Елена?"
+              options: "Es Elena. | Soy Elena. | Eres Elena."
+              skill: ser_forms
+              noaudio: {q: "Вас спросили «¿Quién es ella?» про Елену. Что ответить?", options: "Es Elena. | Soy Elena. | Eres Elena."}
+            - say: "Hola, me llamo Pablo. Mucho gusto."
+              q: "Что ответить Пабло?"
+              options: "Igualmente, Pablo. | De nada, Pablo. | Perdón, Pablo."
+              skill: encantado
+              noaudio: {q: "Пабло сказал «Hola, me llamo Pablo. Mucho gusto». Что ответить?", options: "Igualmente, Pablo. | De nada, Pablo. | Perdón, Pablo."}
+      - write:
+          title: "Вспомните и напишите"
+          format: фраза по-испански
+          skill: ser_forms
+          items:
+            - q: "«Я Пабло» (через ser)"
+              a: "Soy Pablo | Yo soy Pablo"
+              explain: "Yo soy Pablo / Soy Pablo."
+            - q: "«Её зовут Мария»"
+              a: "Se llama María | Ella se llama María"
+              skill: me_llamo
+              explain: "Она — se llama: Se llama María."
+            - q: "«Очень приятно» (универсальная фраза)"
+              a: "Mucho gusto | Encantado | Encantada"
+              skill: encantado
+              explain: "Mucho gusto подходит всем."
+      - build:
+          title: "Соберите полные фразы"
+          skill: me_llamo
+          items:
+            - {es: "Buenas tardes, me llamo Carlos. ¿Y usted?", ru: "Добрый день, меня зовут Карлос. А вас?", extra: [tú]}
+            - {es: "¿Quién es él? — Él es Diego.", ru: "Кто он? — Он Диего.", extra: [el, soy]}
+
   - id: quiz
     kind: quiz
     title: Знакомство
     goal: представиться, спросить имя на «ты» и на «вы» и сказать, кто есть кто
-    version: 3
+    version: 4
     check: soft
     blocks:
-      - "Это тест по теме «Знакомство»."
+      - "Это итоговый тест по теме «Знакомство»."
       - cando:
           - "представиться: Me llamo... / Soy..."
           - "спросить имя на «ты» и на «вы»"
           - "ответить на знакомство: Encantado, Mucho gusto, Igualmente"
           - "сказать, кто это: ¿Quién es? — Es..."
+          - "отличать él («он») и el (артикль)"
       - match:
           title: Соедините пары
           rule: none
@@ -468,6 +831,20 @@ lessons:
             - "¿Quién es? — кто это?"
             - "mucho gusto — очень приятно"
             - "él — он"
+            - "ella — она"
+      - choose:
+          title: "Проверка на слух"
+          items:
+            - say: "Ella se llama Lucía."
+              q: "О ком идёт речь?"
+              options: "о женщине (её зовут Лусия) | о себе (меня зовут Лусия) | о собеседнике (тебя зовут Лусия)"
+              skill: me_llamo
+              noaudio: {q: "Что значит «Ella se llama Lucía»?", options: "о женщине (её зовут Лусия) | о себе (меня зовут Лусия) | о собеседнике (тебя зовут Лусия)"}
+            - say: "Encantado, señora López."
+              q: "Кто говорит эту фразу?"
+              options: "мужчина, обращаясь к женщине | женщина, обращаясь к мужчине | женщина, обращаясь к женщине"
+              skill: encantado
+              noaudio: {q: "Кто говорит «Encantado, señora López»?", options: "мужчина, обращаясь к женщине | женщина, обращаясь к мужчине | женщина, обращаясь к женщине"}
       - write:
           title: Ответьте
           format: фраза по-испански
@@ -480,6 +857,17 @@ lessons:
               a: "¿Cómo se llama usted? | ¿Cómo se llama?"
               skill: me_llamo
               mistakes: {"como te llamas": "С пожилой сеньорой — на «вы»: **¿Cómo se llama usted?**"}
+            - q: "Скажите: «Его зовут Карлос»."
+              a: "Se llama Carlos | Él se llama Carlos"
+              skill: me_llamo
+            - q: "Скажите: «Это Лусия» (через ser)."
+              a: "Es Lucía | Ella es Lucía"
+              skill: ser_forms
+      - build:
+          title: "Соберите фразы"
+          items:
+            - {es: "Hola, soy Elena. ¿Cómo te llamas?", ru: "Привет, я Елена. Как тебя зовут?", extra: [se], skill: me_llamo}
+            - {es: "Él es Pablo y ella es Ana.", ru: "Он Пабло, а она Ана.", extra: [el, soy], skill: ser_forms}
     quiz:
       - q: Как сказать «Меня зовут Ана»?
         options: "Me llamo Ana. | Soy llamo Ana. | Me llamas Ana."
@@ -501,3 +889,11 @@ lessons:
         options: "¿Cómo se llama usted? | ¿Cómo te llamas? | ¿Quién eres?"
         explain: "Вопрос ¿Cómo se llama usted? задают на «вы». А ¿Cómo te llamas? и ¿Quién eres? звучат на «ты»."
         skill: tu_usted
+      - q: "___ es Carlos. (Он)"
+        options: "Él | El"
+        explain: "«Он» пишется со знаком ударения — él; el без знака — артикль."
+        skill: accent_meaning
+      - q: "Как ответить на «Mucho gusto»?"
+        options: "Igualmente. | De nada. | No pasa nada."
+        explain: "На «очень приятно» отвечают igualmente («взаимно»)."
+        skill: encantado
