@@ -881,19 +881,547 @@ lessons:
               sample: "¡Hola, Ana! ¿Puedes comprar una barra de pan, un litro de leche, medio kilo de tomates y una docena de huevos? No hay nada en la nevera. ¡Gracias!"
               sample_ru: "Привет, Ана! Можешь купить батон хлеба, литр молока, полкило помидоров и десяток яиц? В холодильнике ничего нет. Спасибо!"
 
+  - id: vocab_marisco_carne
+    kind: vocab
+    title: "Морепродукты и мясо"
+    goal: выучить 8 слов про рыбу, морепродукты и мясо на рынке и в ресторане
+    version: 1
+    vocab:
+      - "🦐 el marisco [мари́ско] — морепродукты :: En Galicia comen mucho marisco y mariscos frescos. — В Галисии едят много свежих морепродуктов."
+      - "🦑 el calamar [калама́р] — кальмар :: Comimos calamares en el bar. — Мы ели кальмаров в баре."
+      - "🍤 la gamba [га́мба] — креветка :: Las gambas a la plancha están muy buenas. — Креветки на гриле очень вкусные."
+      - "🐟 el salmón [сальмо́н] — лосось :: Compré medio kilo de salmón en la pescadería. — Я купил полкило лосося в рыбной лавке."
+      - "🥩 la ternera [тэрнэ́ра] — телятина :: ¿Me pone trescientos gramos de ternera? — Положите мне триста граммов телятины?"
+      - "🌭 el chorizo [чори́θо] — чорисо (копчёная колбаса) :: En el bocadillo puse queso y chorizo. — В бутерброд я положил сыр и чорисо."
+      - "🌭 la salchicha [сальчи́ча] — сосиска :: Los niños comieron salchichas con patatas. — Дети ели сосиски с картошкой."
+      - "🍗 el pollo asado [по́йо аса́до] — жареный цыплёнок :: El domingo compramos un pollo asado. — В воскресенье мы купили жареного цыплёнка."
+    blocks:
+      - "Расширяем словарь для рыбного и мясного прилавка: морепродукты, лосось, телятина и колбаски."
+      - learn: [el marisco, el calamar, la gamba, el salmón, la ternera, el chorizo, la salchicha, el pollo asado]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "el marisco — морепродукты"
+            - "el calamar — кальмар"
+            - "la gamba — креветка"
+            - "el salmón — лосось"
+            - "la ternera — телятина"
+            - "el chorizo — чорисо"
+      - choose:
+          title: Выберите нужное слово
+          free: true
+          rule: none
+          items:
+            - say: "En la pescadería compré salmón y gambas."
+              options: "В рыбной лавке я купил лосося и креветок. | В мясной лавке я купил телятину и сосиски. | В булочной я купил хлеб и торт."
+              explain: "La pescadería — рыбная лавка; el salmón — лосось; las gambas — креветки."
+              noaudio: {q: "Что значит «En la pescadería compré salmón y gambas»?", options: "В рыбной лавке я купил лосося и креветок. | В мясной лавке я купил телятину и сосиски. | В булочной я купил хлеб и торт."}
+            - say: "Para la cena tenemos salchichas y pollo asado."
+              options: "На ужин у нас сосиски и жареный цыплёнок. | На ужин у нас кальмары и телятина. | На ужин у нас морепродукты и чорисо."
+              explain: "Las salchichas — сосиски; el pollo asado — жареный цыплёнок."
+              noaudio: {q: "Что значит «Para la cena tenemos salchichas y pollo asado»?", options: "На ужин у нас сосиски и жареный цыплёнок. | На ужин у нас кальмары и телятина. | На ужин у нас морепродукты и чорисо."}
+            - q: "En la carnicería pido medio kilo de ___."
+              options: "ternera | marisco | calamares"
+              explain: "La ternera — телятина; её покупают в мясной лавке."
+      - write:
+          title: Напишите по-испански
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "сосиска"
+              a: "la salchicha | salchicha"
+              explain: "La salchicha — сосиска."
+            - q: "жареный цыплёнок"
+              a: "el pollo asado | pollo asado"
+              explain: "El pollo asado — жареный цыплёнок."
+            - q: "креветки и кальмары"
+              a: "gambas y calamares | las gambas y los calamares"
+              explain: "Las gambas — креветки, los calamares — кальмары."
+
+  - id: vocab_frutas_extras
+    kind: vocab
+    title: "Фрукты, оливки и соусы"
+    goal: выучить 8 слов про фрукты, макароны, оливковое масло и майонез
+    version: 1
+    vocab:
+      - "🍉 la sandía [санди́а] — арбуз :: En verano comemos mucha sandía. — Летом мы едим много арбуза."
+      - "🍑 el melocotón [мэлокото́н] — персик :: Compré un kilo de melocotones buenos. — Я купил килограмм хороших персиков."
+      - "🍊 la mandarina [мандари́на] — мандарин :: En invierno las mandarinas están baratas. — Зимой мандарины дешёвые."
+      - "🍍 la piña [пи́нья] — ананас :: ¿Me pone una piña pequeña? — Положите мне небольшой ананас?"
+      - "🫒 la aceituna [аθэйту́на] — оливка :: En el bar nos pusieron aceitunas verdes. — В баре нам подали зелёные оливки."
+      - "🍝 los macarrones [макаро́нэс] — макароны :: Hoy he hecho macarrones con tomate. — Сегодня я приготовил макароны с томатом."
+      - "🫒 el aceite de oliva [аθэ́йтэ дэ оли́ба] — оливковое масло :: En España hay mucho aceite de oliva. — В Испании много оливкового масла."
+      - "🥣 la mayonesa [майонэ́са] — майонез :: La ensalada tiene demasiado aceite y mayonesa. — В салате слишком много масла и майонеза."
+    blocks:
+      - "Пополняем список для фруктовой лавки и супермаркета: арбуз, персик, ананас, оливки и соусы."
+      - learn: [la sandía, el melocotón, la mandarina, la piña, la aceituna, los macarrones, el aceite de oliva, la mayonesa]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "la sandía — арбуз"
+            - "el melocotón — персик"
+            - "la mandarina — мандарин"
+            - "la piña — ананас"
+            - "la aceituna — оливка"
+            - "los macarrones — макароны"
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - say: "Necesito una botella de aceite de oliva."
+              options: "Мне нужна бутылка оливкового масла. | Мне нужна банка оливок. | Мне нужен пакет макарон."
+              explain: "El aceite de oliva — оливковое масло."
+              noaudio: {q: "Что значит «Necesito una botella de aceite de oliva»?", options: "Мне нужна бутылка оливкового масла. | Мне нужна банка оливок. | Мне нужен пакет макарон."}
+            - say: "No quiero mayonesa en el bocadillo."
+              options: "Я не хочу майонез в бутерброде. | Я не хочу мандарины на десерт. | Я не хочу арбуз после обеда."
+              explain: "La mayonesa — майонез."
+              noaudio: {q: "Что значит «No quiero mayonesa en el bocadillo»?", options: "Я не хочу майонез в бутерброде. | Я не хочу мандарины на десерт. | Я не хочу арбуз после обеда."}
+            - q: "En el bar siempre comemos ___ con la bebida."
+              options: "aceitunas | sandía | macarrones"
+              explain: "Las aceitunas — оливки, классическая закуска в баре."
+      - write:
+          title: Напишите по-испански
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "оливковое масло"
+              a: "el aceite de oliva | aceite de oliva"
+              explain: "El aceite de oliva — оливковое масло."
+            - q: "майонез"
+              a: "la mayonesa | mayonesa"
+              explain: "La mayonesa — майонез."
+            - q: "килограмм персиков"
+              a: "un kilo de melocotones | 1 kilo de melocotones"
+              explain: "El melocotón — во множественном числе melocotones."
+
+  - id: vocab_dulces_bebidas
+    kind: vocab
+    title: "Сладости, десерты и напитки"
+    goal: выучить 8 слов про десерты, мёд и напитки в кафе
+    version: 1
+    vocab:
+      - "🎂 la tarta [та́рта] — торт, пирог :: Hicimos una tarta de manzana para el cumpleaños. — Мы сделали яблочный пирог ко дню рождения."
+      - "🍫 el bombón [бомбо́н] — шоколадная конфета :: Compré unos bombones de chocolate. — Я купил шоколадных конфет."
+      - "🍦 la vainilla [байни́йя] — ваниль :: Quiero un helado de vainilla y chocolate. — Я хочу ванильно-шоколадное мороженое."
+      - "🍯 la miel [мьель] — мёд :: Tomo el té con limón y un poco de miel. — Я пью чай с лимоном и немного мёда."
+      - "🥖 el churro [чу́рро] — чурро (испанский хворост) :: El domingo desayunamos chocolate con churros. — В воскресенье мы завтракали горячим шоколадом с чуррос."
+      - "🍮 el flan [флан] — флан (карамельный пудинг) :: De postre pedí un flan muy bueno. — На десерт я заказал очень вкусный флан."
+      - "🍾 el champán [чампа́н] — шампанское :: En la fiesta tomamos champán. — На празднике мы пили шампанское."
+      - "🍺 la caña [ка́нья] — кружка разливного пива :: ¿Me pone una caña y unas aceitunas? — Налейте мне разливного пива и немного оливок?"
+    blocks:
+      - "Десертная карта и напитки в Испании: торт, конфеты, чуррос, флан и бокал разливного пива."
+      - learn: [la tarta, el bombón, la vainilla, la miel, el churro, el flan, el champán, la caña]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "la tarta — торт, пирог"
+            - "el bombón — шоколадная конфета"
+            - "la vainilla — ваниль"
+            - "la miel — мёд"
+            - "el churro — чурро"
+            - "el flan — флан"
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - say: "En el bar pedí una caña y unas aceitunas."
+              options: "В баре я заказал кружку разливного пива и оливки. | В баре я заказал бутылку шампанского. | В баре я заказал домашний флан."
+              explain: "Una caña — классический небольшой стакан разливного пива в Испании."
+              noaudio: {q: "Что значит «En el bar pedí una caña y unas aceitunas»?", options: "В баре я заказал кружку разливного пива и оливки. | В баре я заказал бутылку шампанского. | В баре я заказал домашний флан."}
+            - say: "En la fiesta compramos una botella de champán."
+              options: "На праздник мы купили бутылку шампанского. | На праздник мы купили коробку конфет. | На праздник мы купили яблочный пирог."
+              explain: "El champán — шампанское."
+              noaudio: {q: "Что значит «En la fiesta compramos una botella de champán»?", options: "На праздник мы купили бутылку шампанского. | На праздник мы купили коробку конфет. | На праздник мы купили яблочный пирог."}
+            - q: "Por la mañana en Madrid mucha gente toma chocolate con ___."
+              options: "churros | champán | mayonesa"
+              explain: "Chocolate con churros — знаменитый испанский завтрак."
+      - write:
+          title: Напишите по-испански
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "шампанское"
+              a: "el champán | champán"
+              explain: "El champán — шампанское."
+            - q: "кружка разливного пива"
+              a: "una caña | la caña"
+              explain: "Una caña / la caña — кружка разливного пива."
+            - q: "чай с мёдом"
+              a: "té con miel | un té con miel | el té con miel"
+              explain: "La miel — мёд."
+
+  - id: vocab_mesa_mercado
+    kind: vocab
+    title: "Посуда и покупки в супермаркете"
+    goal: выучить 8 слов про посуду, упаковку и супермаркет
+    version: 1
+    vocab:
+      - "🥣 el bol [боль] — миска, пиала :: Por la mañana tomo fruta en un bol. — Утром я ем фрукты из миски."
+      - "🍽 el plato hondo [пла́то о́ндо] — глубокая тарелка :: Puse la sopa en el plato hondo. — Я налил суп в глубокую тарелку."
+      - "🧻 la servilleta [сэрбийэ́та] — салфетка :: ¿Me trae una servilleta, por favor? — Принесите мне салфетку, пожалуйста?"
+      - "🍷 la copa [ко́па] — бокал, рюмка :: Pedimos dos copas de vino tinto. — Мы заказали два бокала красного вина."
+      - "🛍 la bolsa de plástico [бо́льса дэ пла́стико] — пластиковый пакет :: ¿Quiere una bolsa de plástico? — Вам нужен пластиковый пакет?"
+      - "🥛 el cartón de leche [карто́н дэ ле́чэ] — пакет молока :: Compré dos cartones de leche en el súper. — Я купил два пакета молока в супермаркете."
+      - "🛒 el súper [су́пэр] — супермаркет (разг.) :: Voy al súper a comprar pan y fruta. — Я иду в супермаркет купить хлеба и фруктов."
+      - "📊 la cantidad [кантида́д] — количество :: Puse una gran cantidad de agua y arroz. — Я положил большое количество воды и риса."
+    blocks:
+      - "На столе и у кассы: глубокая тарелка, бокал, салфетка, пакет молока и количество."
+      - learn: [el bol, el plato hondo, la servilleta, la copa, la bolsa de plástico, el cartón de leche, el súper, la cantidad]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "el bol — миска, пиала"
+            - "el plato hondo — глубокая тарелка"
+            - "la servilleta — салфетка"
+            - "la copa — бокал"
+            - "la bolsa de plástico — пластиковый пакет"
+            - "el cartón de leche — пакет молока"
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - say: "Voy al súper porque no queda leche."
+              options: "Я иду в супермаркет, потому что не осталось молока. | Я иду на вокзал, потому что поезд уходит. | Я иду в аптеку за лекарством."
+              explain: "El súper — разговорное сокращение от el supermercado."
+              noaudio: {q: "Что значит «Voy al súper porque no queda leche»?", options: "Я иду в супермаркет, потому что не осталось молока. | Я иду на вокзал, потому что поезд уходит. | Я иду в аптеку за лекарством."}
+            - say: "¿Qué cantidad de azúcar lleva esta tarta?"
+              options: "Какое количество сахара в этом торте? | Сколько стоит этот торт? | Где вы купили этот торт?"
+              explain: "La cantidad — количество."
+              noaudio: {q: "Что значит «¿Qué cantidad de azúcar lleva esta tarta?»?", options: "Какое количество сахара в этом торте? | Сколько стоит этот торт? | Где вы купили этот торт?"}
+            - q: "Para la sopa necesitamos un ___."
+              options: "plato hondo | cartón de leche | súper"
+              explain: "Un plato hondo — глубокая тарелка."
+      - write:
+          title: Напишите по-испански
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "супермаркет (короткое слово)"
+              a: "el súper | súper"
+              explain: "El súper — супермаркет."
+            - q: "количество"
+              a: "la cantidad | cantidad"
+              explain: "La cantidad — количество."
+            - q: "два бокала вина"
+              a: "dos copas de vino | 2 copas de vino"
+              explain: "La copa — бокал."
+
+  - id: vocab_restaurante_a2
+    kind: vocab
+    title: "В испанском ресторане"
+    goal: выучить 8 выражений для заказа блюд и оплаты в ресторане
+    version: 1
+    vocab:
+      - "🫒 el aperitivo [апэрити́бо] — закуска, аперитив :: Antes de comer tomamos un aperitivo en la terraza. — Перед обедом мы перекусили на террасе."
+      - "🍽 la ración [раθьо́н] — порция :: Pedimos una ración de calamares para todos. — Мы заказали порцию кальмаров на всех."
+      - "🍛 el plato combinado [пла́то комбина́до] — блюдо с гарниром на одной тарелке :: En la cafetería comí un plato combinado de pollo y patatas. — В кафе я съел комплексную тарелку с курицей и картошкой."
+      - "⭐ la especialidad de la casa [эспэθьялида́д дэ ла ка́са] — фирменное блюдо :: La paella es la especialidad de la casa. — Паэлья — фирменное блюдо заведения."
+      - "🍲 la sopa de mariscos [со́па дэ мари́скос] — суп из морепродуктов :: De primero quiero una sopa de mariscos. — На первое я хочу суп из морепродуктов."
+      - "🍞 el pan tostado [пан тоста́до] — тост, гренка :: Desayuno café y pan tostado con aceite de oliva. — Я завтракаю кофе и тостом с оливковым маслом."
+      - "💶 la propina [пропи́на] — чаевые :: El camarero fue muy amable y dejamos propina. — Официант был очень любезен, и мы оставили чаевые."
+      - "😋 ¡Buen provecho! [буэ́н пробэ́чо] — Приятного аппетита! :: Aquí tiene su comida. ¡Buen provecho! — Вот ваша еда. Приятного аппетита!"
+    blocks:
+      - "Всё для настоящего похода в испанский ресторан: закуска, порция на компанию, фирменное блюдо и чаевые."
+      - learn: [el aperitivo, la ración, el plato combinado, la especialidad de la casa, la sopa de mariscos, el pan tostado, la propina, "¡Buen provecho!"]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "el aperitivo — закуска, аперитив"
+            - "la ración — порция"
+            - "el plato combinado — блюдо с гарниром"
+            - "la especialidad de la casa — фирменное блюдо"
+            - "la sopa de mariscos — суп из морепродуктов"
+            - "el pan tostado — тост, гренка"
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - say: "Dejamos dos euros de propina en la mesa."
+              options: "Мы оставили два евро чаевых на столе. | Мы заказали две порции на стол. | Мы попросили два счёта."
+              explain: "La propina — чаевые."
+              noaudio: {q: "Что значит «Dejamos dos euros de propina en la mesa»?", options: "Мы оставили два евро чаевых на столе. | Мы заказали две порции на стол. | Мы попросили два счёта."}
+            - say: "Aquí tienen sus platos. ¡Buen provecho!"
+              options: "Вот ваши блюда. Приятного аппетита! | Вот ваш счёт. Всего доброго! | Вот ваше меню. Что вы желаете?"
+              explain: "¡Buen provecho! — Приятного аппетита!"
+              noaudio: {q: "Что значит «Aquí tienen sus platos. ¡Buen provecho!»?", options: "Вот ваши блюда. Приятного аппетита! | Вот ваш счёт. Всего доброго! | Вот ваше меню. Что вы желаете?"}
+            - q: "¿Cuál es la ___ de este restaurante?"
+              options: "especialidad de la casa | bolsa de plástico | propina"
+              explain: "La especialidad de la casa — фирменное блюдо заведения."
+      - write:
+          title: Напишите по-испански
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "чаевые"
+              a: "la propina | propina"
+              explain: "La propina — чаевые."
+            - q: "Приятного аппетита!"
+              a: "¡Buen provecho! | Buen provecho"
+              explain: "¡Buen provecho! — Приятного аппетита!"
+            - q: "порция кальмаров"
+              a: "una ración de calamares | la ración de calamares"
+              explain: "Una ración de... — порция чего-либо."
+
+  - id: vocab_sabores_dieta
+    kind: vocab
+    title: "Вкусы, специи и лёд"
+    goal: выучить 8 слов для описания вкуса еды и напитков
+    version: 1
+    vocab:
+      - "👅 el sabor [сабо́р] — вкус :: Esta salsa tiene un sabor muy bueno. — У этого соуса очень хороший вкус."
+      - "🧂 salado/a [сала́до, сала́да] — солёный :: La sopa está un poco salada. — Суп немного пересолен."
+      - "☕ amargo/a [ама́рго, ама́рга] — горький :: Este café sin azúcar es muy amargo. — Этот кофе без сахара очень горький."
+      - "🍋 ácido/a [а́θидо, а́θида] — кислый :: El limón es una fruta muy ácida. — Лимон — очень кислый фрукт."
+      - "🌶 picante [пика́нтэ] — острый (на вкус) :: No me gusta la comida demasiado picante. — Я не люблю слишком острую еду."
+      - "😋 delicioso/a [дэлиθьо́со, дэлиθьо́са] — восхитительный (о еде) :: La tarta de chocolate está deliciosa. — Шоколадный торт восхитительный."
+      - "🌶 la pimienta [пимьэ́нта] — перец (специя) :: Puse un poco de sal y pimienta negra. — Я добавил немного соли и чёрного перца."
+      - "🧊 el hielo [йэ́ло] — лёд :: Quiero un café con hielo, por favor. — Мне, пожалуйста, кофе со льдом."
+    blocks:
+      - "Как описать вкус блюда: солёное, горькое, кислое, острое или восхитительное — и попросить перец или лёд."
+      - learn: [el sabor, salado/a, amargo/a, ácido/a, picante, delicioso/a, la pimienta, el hielo]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "el sabor — вкус"
+            - "salado/a — солёный"
+            - "amargo/a — горький"
+            - "ácido/a — кислый"
+            - "picante — острый"
+            - "delicioso/a — восхитительный"
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - say: "¿Me pone un vaso de agua con hielo?"
+              options: "Налейте мне стакан воды со льдом? | Налейте мне стакан горячего чая? | Принесите мне чёрный перец?"
+              explain: "El hielo — лёд."
+              noaudio: {q: "Что значит «¿Me pone un vaso de agua con hielo?»?", options: "Налейте мне стакан воды со льдом? | Налейте мне стакан горячего чая? | Принесите мне чёрный перец?"}
+            - say: "Falta un poco de sal y pimienta."
+              options: "Не хватает немного соли и перца. | Слишком много сахара и мёда. | Это блюдо слишком кислое."
+              explain: "La pimienta — перец как специя."
+              noaudio: {q: "Что значит «Falta un poco de sal y pimienta»?", options: "Не хватает немного соли и перца. | Слишком много сахара и мёда. | Это блюдо слишком кислое."}
+            - q: "El limón no es dulce, es ___."
+              options: "ácido | salado | picante"
+              explain: "Ácido/a — кислый."
+      - write:
+          title: Напишите по-испански
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "перец (специя)"
+              a: "la pimienta | pimienta"
+              explain: "La pimienta — перец (специя)."
+            - q: "кофе со льдом"
+              a: "café con hielo | un café con hielo | el café con hielo"
+              explain: "El hielo — лёд."
+            - q: "Суп очень вкусный (восхитительный)."
+              a: "La sopa está deliciosa | La sopa es deliciosa"
+              explain: "Со словом sopa (ж. р.) прилагательное ставится в женском роде: deliciosa."
+
+  - id: vocab_compra_peso
+    kind: vocab
+    title: "Продукты, вес и питание"
+    goal: выучить 8 слов про продукты, взвешивание и здоровое питание
+    version: 1
+    vocab:
+      - "🥗 el alimento [алимэ́нто] — продукт питания :: La fruta y la verdura son alimentos buenos. — Фрукты и овощи — хорошие продукты питания."
+      - "🛒 el producto [проду́кто] — продукт, товар :: En este mercado hay productos frescos del campo. — На этом рынке есть свежие деревенские продукты."
+      - "⚖️ el peso [пэ́со] — вес :: El peso de la sandía es de tres kilos. — Вес арбуза — три килограмма."
+      - "⚖️ pesar [пэса́р] — весить, взвешивать :: Esta sandía pesa tres kilos. — Этот арбуз весит три килограмма."
+      - "🥗 la dieta [дьэ́та] — диета :: Mi médico me habló de una dieta nueva. — Врач рассказал мне о новой диете."
+      - "💚 saludable [салуда́бле] — полезный для здоровья :: Cocinar con aceite de oliva es muy saludable. — Готовить на оливковом масле очень полезно."
+      - "🥦 vegetariano/a [бэхэтарья́но, бэхэтарья́на] — вегетарианец, вегетарианский :: Mi hermana es vegetariana y no come carne. — Моя сестра вегетарианка и не ест мяса."
+      - "🍷 el alcohol [алькоо́ль] — алкоголь :: No tomo alcohol entre semana. — Я не пью алкоголь в будние дни."
+    blocks:
+      - "Говорим о качестве продуктов, весе покупок и здоровом питании."
+      - learn: [el alimento, el producto, el peso, pesar, la dieta, saludable, vegetariano/a, el alcohol]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "el alimento — продукт питания"
+            - "el producto — продукт, товар"
+            - "el peso — вес"
+            - "pesar — весить, взвешивать"
+            - "la dieta — диета"
+            - "saludable — полезный для здоровья"
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - say: "¿Tienen algún plato vegetariano en el menú?"
+              options: "У вас есть в меню какое-нибудь вегетарианское блюдо? | У вас есть в меню суп из морепродуктов? | У вас есть в меню безалкогольные напитки?"
+              explain: "Vegetariano/a — вегетарианский / вегетарианец."
+              noaudio: {q: "Что значит «¿Tienen algún plato vegetariano en el menú?»?", options: "У вас есть в меню какое-нибудь вегетарианское блюдо? | У вас есть в меню суп из морепродуктов? | У вас есть в меню безалкогольные напитки?"}
+            - say: "Prefiero una cerveza sin alcohol."
+              options: "Я предпочитаю безалкогольное пиво. | Я предпочитаю бокал красного вина. | Я предпочитаю воду со льдом."
+              explain: "Sin alcohol — без алкоголя."
+              noaudio: {q: "Что значит «Prefiero una cerveza sin alcohol»?", options: "Я предпочитаю безалкогольное пиво. | Я предпочитаю бокал красного вина. | Я предпочитаю воду со льдом."}
+            - q: "¿Cuánto ___ esta bolsa de naranjas?"
+              options: "pesa | pone | queda"
+              explain: "Pesar — весить: ¿Cuánto pesa...? — Сколько весит…?"
+      - write:
+          title: Напишите по-испански
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "вегетарианский (м. р.)"
+              a: "vegetariano"
+              explain: "Vegetariano — вегетарианский (м. р.)."
+            - q: "без алкоголя"
+              a: "sin alcohol | sin el alcohol"
+              explain: "Sin alcohol — безалкогольный / без алкоголя."
+            - q: "полезный продукт питания"
+              a: "un alimento saludable | alimento saludable | el alimento saludable"
+              explain: "El alimento — продукт питания; saludable — полезный для здоровья."
+
+  - id: vocab_cocina_oferta
+    kind: vocab
+    title: "Разогреть, взвесить и скидки"
+    goal: выучить 8 полезных слов и фраз для кухни, диеты и прилавка
+    version: 1
+    vocab:
+      - "🔥 calentar [калэнта́р] — греть, разогревать :: Voy a calentar la sopa en la cocina. — Я сейчас разогрею суп на кухне."
+      - "🫧 el gas [гас] — газ :: ¿Quiere agua con gas o sin gas? — Вам воду с газом или без газа?"
+      - "🥖 blando/a [бла́ндо, бла́нда] — мягкий :: Este pan todavía está fresco y blando. — Этот хлеб ещё свежий и мягкий."
+      - "🍊 natural [натура́ль] — натуральный, свежий :: Quiero un zumo de naranja natural. — Я хочу свежевыжатый апельсиновый сок."
+      - "🌟 excelente [эксθэлэ́нтэ] — отличный :: La cena de ayer fue excelente. — Вчерашний ужин был отличным."
+      - "🏷 la oferta [офэ́рта] — скидка, выгодное предложение :: Hoy hay una oferta muy buena de fresas. — Сегодня очень хорошая скидка на клубнику."
+      - "🥗 seguir una dieta [сэги́р у́на дьэ́та] — сидеть на диете :: Este mes voy a seguir una dieta sin azúcar. — В этом месяце я буду сидеть на диете без сахара."
+      - "⚖️ ¿Me pesa...? [мэ пэ́са] — взвесьте мне, пожалуйста… :: ¿Me pesa estos tomates, por favor? — Взвесьте мне эти помидоры, пожалуйста?"
+    blocks:
+      - "Завершаем словарь рынка и кухни: вода с газом, свежевыжатый сок, скидки и вежливая просьба взвесить товар."
+      - learn: [calentar, el gas, blando/a, natural, excelente, la oferta, seguir una dieta, "¿Me pesa...?"]
+      - match:
+          title: Соедините пары
+          pairs:
+            - "calentar — греть, разогревать"
+            - "el gas — газ"
+            - "blando/a — мягкий"
+            - "natural — натуральный"
+            - "excelente — отличный"
+            - "la oferta — скидка, предложение"
+      - choose:
+          title: Выберите правильный вариант
+          free: true
+          rule: none
+          items:
+            - say: "Mi padre va a seguir una dieta muy saludable."
+              options: "Мой папа собирается сидеть на очень полезной диете. | Мой папа купил мясо по скидке. | Мой папа разогревает ужин."
+              explain: "Seguir una dieta — соблюдать диету, сидеть на диете."
+              noaudio: {q: "Что значит «Mi padre va a seguir una dieta muy saludable»?", options: "Мой папа собирается сидеть на очень полезной диете. | Мой папа купил мясо по скидке. | Мой папа разогревает ужин."}
+            - say: "Perdone, ¿me pesa estas peras, por favor?"
+              options: "Извините, взвесьте мне эти груши, пожалуйста? | Извините, сколько стоят эти груши? | Извините, у вас есть свежие груши?"
+              explain: "¿Me pesa...? — вежливая просьба взвесить на рынке."
+              noaudio: {q: "Что значит «Perdone, ¿me pesa estas peras, por favor?»?", options: "Извините, взвесьте мне эти груши, пожалуйста? | Извините, сколько стоят эти груши? | Извините, у вас есть свежие груши?"}
+            - q: "En el café pedí agua sin ___ y zumo ___."
+              options: "gas … natural | hielo … salado | peso … amargo"
+              explain: "Agua sin gas — вода без газа; zumo natural — натуральный (свежевыжатый) сок."
+      - write:
+          title: Напишите по-испански
+          format: фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "сидеть на диете (инфинитив)"
+              a: "seguir una dieta | seguir dieta"
+              explain: "Seguir una dieta — сидеть на диете."
+            - q: "Взвесьте мне эти яблоки, пожалуйста."
+              a: "¿Me pesa estas manzanas, por favor? | Me pesa estas manzanas, por favor"
+              explain: "¿Me pesa...? — «Взвесьте мне…?»."
+            - q: "вода с газом"
+              a: "agua con gas | un agua con gas | el agua con gas"
+              explain: "Agua con gas — газированная вода."
+
+  - id: drill_mercado
+    kind: practice
+    title: "Практика: рынок, вкусы и ресторан"
+    goal: закрепить новые слова рынка и ресторана вместе с poner, algo / nada и количествами
+    version: 1
+    blocks:
+      - "Соберём вместе всё из темы «На рынке»: количества, неопределённые слова, глагол poner и богатый словарь еды."
+      - choose:
+          title: Точный выбор на рынке и в ресторане
+          free: true
+          rule: none
+          items:
+            - q: "En la pescadería no queda ___ salmón y tampoco hay ___ gamba."
+              options: "ningún … ninguna | algún … alguna | nada … nadie"
+              explain: "Отрицание перед существительными: ningún salmón (м. р.), ninguna gamba (ж. р.)."
+              skill: algo_nada
+            - q: "Ayer (yo, poner) ___ demasiado aceite de oliva y pimienta en el bol."
+              options: "puse | poní | pongo"
+              explain: "Pretérito indefinido глагола poner для yo — puse."
+              skill: poner
+            - q: "Este café tiene un sabor muy ___ porque no lleva azúcar."
+              options: "amargo | salado | blando"
+              explain: "Кофе без сахара — горький (amargo)."
+              skill: cantidades
+            - say: "De primero quiero sopa de mariscos y de postre un flan."
+              options: "На первое я хочу суп из морепродуктов, а на десерт — флан. | На первое я хочу макароны, а на десерт — арбуз. | На первое я хочу салат, а на десерт — чуррос."
+              explain: "Sopa de mariscos — суп из морепродуктов; flan — флан."
+              noaudio: {q: "Что значит «De primero quiero sopa de mariscos y de postre un flan»?", options: "На первое я хочу суп из морепродуктов, а на десерт — флан. | На первое я хочу макароны, а на десерт — арбуз. | На первое я хочу салат, а на десерт — чуррос."}
+              skill: mercado_pedir
+            - say: "En el súper hay una oferta excelente de mandarinas y piñas."
+              options: "В супермаркете отличная скидка на мандарины и ананасы. | В супермаркете нет мандаринов и ананасов. | В супермаркете мандарины и ананасы слишком дорогие."
+              explain: "Una oferta excelente — отличная скидка; mandarinas y piñas — мандарины и ананасы."
+              noaudio: {q: "Что значит «En el súper hay una oferta excelente de mandarinas y piñas»?", options: "В супермаркете отличная скидка на мандарины и ананасы. | В супермаркете нет мандаринов и ананасов. | В супермаркете мандарины и ананасы слишком дорогие."}
+              skill: precios
+      - write:
+          title: Дополните и переведите
+          format: слово или фраза по-испански
+          free: true
+          rule: none
+          items:
+            - q: "¿Me pone un cartón de leche y una ___ de calamares?"
+              a: "ración"
+              explain: "Una ración de calamares — порция кальмаров."
+              skill: cantidades
+            - q: "Вчера мы не купили ничего сладкого."
+              a: "Ayer no compramos nada dulce | No compramos nada dulce ayer"
+              explain: "No... nada — ничего; dulce — сладкий."
+              skill: algo_nada
+            - q: "Положите мне полкило телятины, пожалуйста."
+              a: "¿Me pone medio kilo de ternera, por favor? | Medio kilo de ternera, por favor"
+              explain: "¿Me pone medio kilo de ternera, por favor?"
+              skill: mercado_pedir
+            - q: "Я хочу воду с газом и кофе со льдом."
+              a: "Quiero agua con gas y un café con hielo | Quiero agua con gas y café con hielo"
+              explain: "Agua con gas — вода с газом; café con hielo — кофе со льдом."
+              skill: mercado_pedir
+      - build:
+          title: Соберите фразы
+          rule: none
+          skill: cantidades
+          items:
+            - "La paella de mariscos es la especialidad de la casa. — Паэлья с морепродуктами — фирменное блюдо заведения."
+            - "En la mesa falta una servilleta y un plato hondo. — На столе не хватает салфетки и глубокой тарелки."
+
   - id: quiz
     kind: quiz
     title: "Тест: En el mercado"
-    goal: проверить цели темы — покупки, количества, algo / nada, poner
-    version: 2
+    goal: проверить цели темы — покупки, количества, algo / nada, poner и расширенный словарь еды
+    version: 3
     check: soft
     blocks:
-      - "Это тест по теме «En el mercado»: тринадцать заданий."
+      - "Это тест по теме «En el mercado»: шестнадцать заданий."
       - cando:
-          - "попросить на рынке: ¿Me pone…?, ¿A cuánto están…?, Nada más"
-          - "назвать количество: un kilo de, una docena de, un trozo de"
+          - "попросить на рынке: ¿Me pone…?, ¿Me pesa…?, ¿A cuánto están…?, Nada más"
+          - "назвать количество, посуду и продукты: un kilo de, una ración de, un cartón de leche"
           - "algo / nada, alguien / nadie, algún / ningún"
-          - "poner; demasiado, poco, suficiente"
+          - "poner; demasiado, poco, suficiente; описать вкус блюда"
       - write:
           title: Диктант
           format: фраза по-испански
@@ -915,6 +1443,10 @@ lessons:
               options: "У меня нет ни одного лимона. | У меня есть несколько лимонов. | Мне не нужны лимоны."
               skill: algo_nada
               noaudio: {q: "Что значит «No tengo ningún limón»?", options: "У меня нет ни одного лимона. | У меня есть несколько лимонов. | Мне не нужны лимоны."}
+            - say: "De primero pedí sopa de mariscos y agua con gas."
+              options: "На первое я заказал суп из морепродуктов и газированную воду. | На первое я заказал салат и воду со льдом. | На десерт я заказал торт и шампанское."
+              skill: mercado_pedir
+              noaudio: {q: "Что значит «De primero pedí sopa de mariscos y agua con gas»?", options: "На первое я заказал суп из морепродуктов и газированную воду. | На первое я заказал салат и воду со льдом. | На десерт я заказал торт и шампанское."}
       - write:
           title: Вставьте слово
           format: одно слово
@@ -943,6 +1475,9 @@ lessons:
             - q: "Почём помидоры?"
               a: "¿A cuánto están los tomates? | ¿A cuánto están los tomates hoy? | ¿Cuánto cuestan los tomates?"
               skill: precios
+            - q: "Взвесьте мне эти персики, пожалуйста."
+              a: "¿Me pesa estos melocotones, por favor? | Me pesa estos melocotones, por favor"
+              skill: mercado_pedir
       - build:
           title: Соберите фразу
           rule: none
@@ -962,6 +1497,10 @@ lessons:
         options: "demasiada | poca | suficiente"
         explain: "Суп совсем не нравится — соли слишком много: demasiada."
         skill: demasiado_poco
+      - q: "Какое слово означает «чаевые» в ресторане?"
+        options: "la propina | la ración | la oferta"
+        explain: "La propina — чаевые; la ración — порция; la oferta — скидка."
+        skill: precios
 
   - id: control
     kind: final

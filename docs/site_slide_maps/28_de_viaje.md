@@ -224,13 +224,13 @@
 ## Урок `de_viaje/mision` — «Билет и заселение»
 
 - **Цель:** купить билет на вокзале и заселиться в гостиницу.
-- **Длина:** 19 шагов, около 12 минут. **Новая лексика:** нет.
-- **Интерактив:** выбор 4, ввод 8, сборка 1, письмо 1; на слух и с голосом собеседника — 10. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
+- **Длина:** 19 шагов, около 13 минут. **Новая лексика:** нет.
+- **Интерактив:** выбор 4, ввод 8, сборка 1, письмо 1; на слух и с голосом собеседника — 11. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | I: ввод | En 2020 (nosotros, estar) ___ en Italia. → estuvimos | — |
-| 2 | I: ввод | Carlos todavía no ha (volver) ___. → vuelto | — |
+| 1 | I: ввод | Ayer vi una película. → Esta semana ___ dos películas. → he visto | — |
+| 2 | I~: диктант | на слух «Todavía no he visto la catedral.» → Todavía no he visto la catedral | — |
 | 3 | T: mission | На вокзале | — |
 | 4 | H: ход разговора (ввод) | Empleado: Buenos días. ¿Adónde viaja? → написать: A Valencia | — |
 | 5 | H: ход разговора (ввод) | Empleado: ¿Para cuándo? → написать: Para mañana por la mañana | — |
@@ -251,27 +251,166 @@
 
 Сигнатура: `R×2 T(mission) HI×2 HC HB HI HL T(text+dialogue) C@aviso×2 T(mission) HI×2 HC HI HO HL`
 
-## Урок `de_viaje/quiz` — «Тест: De viaje»
+## Урок `de_viaje/vocab_alojamiento` — «Жильё, бронь и билеты (hostal, albergue, agencia, visado, taquilla)»
 
-- **Цель:** проверить цели темы — билет, расписание, гостиница, lo / la, предлоги.
-- **Длина:** 14 шагов, около 6 минут. **Новая лексика:** нет.
-- **Интерактив:** выбор 5, ввод 7, сборка 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Цель:** выбрать жильё, оформить визу и купить билеты (hostal, albergue, alojamiento, camping, agencia, visado, taquilla, disponible).
+- **Длина:** 16 шагов, около 6 минут. **Новая лексика:** el hostal, el albergue, el alojamiento, el camping, la agencia, el visado, la taquilla, disponible.
+- **Интерактив:** выбор 3, ввод 3, пары 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 3 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | T: text + cando | Это тест по теме «De viaje»: тринадцать заданий. | — |
+| 1 | W | новое слово: el hostal — недорогая гостиница, хостал | — |
+| 2 | W | новое слово: el albergue — хостел, турбаза | — |
+| 3 | W | новое слово: el alojamiento — жильё, размещение | — |
+| 4 | W | новое слово: el camping — кемпинг | — |
+| 5 | T: tip | Купить билеты на поезд, в музей или театр в Испании часто говорят с глаголом sacar: sacar… | — |
+| 6 | W | новое слово: la agencia — агентство | — |
+| 7 | W | новое слово: el visado — виза | — |
+| 8 | W | новое слово: la taquilla — билетная касса | — |
+| 9 | W | новое слово: disponible — доступный, свободный | — |
+| 10 | C~: выбор на слух | на слух «Buscamos alojamiento disponible en un h…» → свободное жильё в хостале или кемпинге | — |
+| 11 | C~: выбор на слух | на слух «Saqué los billetes en la taquilla porqu…» → в билетной кассе | — |
+| 12 | C: выбор | Что нужно для въезда в некоторые страны? → el visado | — |
+| 13 | M: пары | Соедините пары: 6 пар (el hostal — недорогая гостиница…) | — |
+| 14 | I: ввод | кемпинг → el camping | — |
+| 15 | I: ввод | доступный, свободный → disponible | — |
+| 16 | I: ввод | виза → el visado | — |
+
+Сигнатура: `W×4 T(tip) W×4 C~×2 C M I×3`
+
+## Урок `de_viaje/vocab_carretera` — «В дороге: шоссе, транспорт и дорога (carretera, puerto)»
+
+- **Цель:** говорить о дороге на машине, поезде и самолёте (aparcamiento, puerto, carretera, gasolina, gasolinera, velocidad, tranvía, rueda).
+- **Длина:** 16 шагов, около 6 минут. **Новая лексика:** el aparcamiento, el puerto, la carretera, la gasolina, la gasolinera, la velocidad, el tranvía, la rueda.
+- **Интерактив:** выбор 3, ввод 4, пары 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 4 заданий.
+
+| Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
+|---|---|---|---|
+| 1 | W | новое слово: el aparcamiento — парковка | — |
+| 2 | W | новое слово: el puerto — порт | — |
+| 3 | W | новое слово: la carretera — шоссе, автодорога | — |
+| 4 | W | новое слово: la gasolina — бензин | — |
+| 5 | W | новое слово: la gasolinera — заправка (АЗС) | — |
+| 6 | W | новое слово: la velocidad — скорость | — |
+| 7 | W | новое слово: el tranvía — трамвай | — |
+| 8 | W | новое слово: la rueda — колесо | — |
+| 9 | C~: выбор на слух | на слух «Paramos en la gasolinera para poner gas…» → заправиться бензином | — |
+| 10 | C~: выбор на слух | на слух «El aparcamiento del puerto está al lado…» → рядом с трамваем | — |
+| 11 | C: выбор | Что значит «la velocidad»? → скорость | — |
+| 12 | M: пары | Соедините пары: 6 пар (el aparcamiento — парковка…) | — |
+| 13 | I: ввод | бензин → la gasolina | — |
+| 14 | I: ввод | скорость → la velocidad | — |
+| 15 | I: ввод | шоссе → la carretera | — |
+| 16 | I: ввод | трамвай → el tranvía | — |
+
+Сигнатура: `W×8 C~×2 C M I×4`
+
+## Урок `de_viaje/vocab_naturaleza_a2` — «Природа в путешествии (bosque, lago, océano, cielo, arena, piedra)»
+
+- **Цель:** описывать пейзажи и природу (naturaleza, arena, bosque, lago, océano, cielo, luna, piedra).
+- **Длина:** 16 шагов, около 6 минут. **Новая лексика:** la naturaleza, la arena, el bosque, el lago, el océano, el cielo, la luna, la piedra.
+- **Интерактив:** выбор 3, ввод 4, пары 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 4 заданий.
+
+| Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
+|---|---|---|---|
+| 1 | W | новое слово: la naturaleza — природа | — |
+| 2 | W | новое слово: la arena — песок | — |
+| 3 | W | новое слово: el bosque — лес | — |
+| 4 | W | новое слово: el lago — озеро | — |
+| 5 | W | новое слово: el océano — океан | — |
+| 6 | W | новое слово: el cielo — небо | — |
+| 7 | W | новое слово: la luna — луна | — |
+| 8 | W | новое слово: la piedra — камень | — |
+| 9 | C~: выбор на слух | на слух «Caminamos por el bosque y llegamos a un…» → к прекрасному озеру | — |
+| 10 | C~: выбор на слух | на слух «En el cielo azul se ve la luna.» → луну | — |
+| 11 | C: выбор | Из чего построены дома в фразе «casas de piedra»? → из камня | — |
+| 12 | M: пары | Соедините пары: 6 пар (la naturaleza — природа…) | — |
+| 13 | I: ввод | небо → el cielo | — |
+| 14 | I: ввод | луна → la luna | — |
+| 15 | I: ввод | лес → el bosque | — |
+| 16 | I: ввод | озеро → el lago | — |
+
+Сигнатура: `W×8 C~×2 C M I×4`
+
+## Урок `de_viaje/vocab_mundo_a2` — «Планета, стихии и места (tierra, fuego, hierba, planeta, continente)»
+
+- **Цель:** расширить словарь географии и путешествий (tierra, fuego, hierba, planeta, continente, región, sitio, temporada).
+- **Длина:** 16 шагов, около 6 минут. **Новая лексика:** la tierra, el fuego, la hierba, el planeta, el continente, la región, el sitio, la temporada.
+- **Интерактив:** выбор 3, ввод 4, пары 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 4 заданий.
+
+| Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
+|---|---|---|---|
+| 1 | W | новое слово: la tierra — земля | — |
+| 2 | W | новое слово: el fuego — огонь | — |
+| 3 | W | новое слово: la hierba — трава | — |
+| 4 | W | новое слово: el planeta — планета | — |
+| 5 | W | новое слово: el continente — континент | — |
+| 6 | W | новое слово: la región — регион, область | — |
+| 7 | W | новое слово: el sitio — место | — |
+| 8 | W | новое слово: la temporada — сезон (туристический / сериала) | — |
+| 9 | C~: выбор на слух | на слух «Andalucía es una región preciosa, pero …» → об Андалусии в высокий сезон | — |
+| 10 | C~: выбор на слух | на слух «Nos sentamos en la hierba en un sitio m…» → на траву в очень тихом месте | — |
+| 11 | C: выбор | Какого рода слово «el planeta»? → мужского (el planeta) | — |
+| 12 | M: пары | Соедините пары: 6 пар (la tierra — земля…) | — |
+| 13 | I: ввод | регион → la región | — |
+| 14 | I: ввод | сезон → la temporada | — |
+| 15 | I: ввод | место → el sitio | — |
+| 16 | I: ввод | планета → el planeta | — |
+
+Сигнатура: `W×8 C~×2 C M I×4`
+
+## Урок `de_viaje/drill_viaje` — «Тренажёр: глаголы пути, фото и местоимения lo / la»
+
+- **Цель:** закрепить глаголы дороги (volar, parar, tardar, acompañar), фотоаппарат, туристическую лексику и прямые местоимения lo/la/los/las.
+- **Длина:** 17 шагов, около 6 минут. **Новая лексика:** volar, parar, tardar, acompañar, la cámara fotográfica, turístico/a, alrededor, las afueras.
+- **Интерактив:** выбор 3, ввод 3, сборка 1, пары 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 4 заданий.
+
+| Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
+|---|---|---|---|
+| 1 | W | новое слово: volar — летать | — |
+| 2 | W | новое слово: parar — останавливаться | — |
+| 3 | W | новое слово: tardar — тратить время (tardar en), задерживаться | — |
+| 4 | W | новое слово: acompañar — сопровождать, провожать | — |
+| 5 | T: tip | «Сколько времени занимает дорога?» — ¿Cuánto tarda en llegar? El tren tarda dos horas en … | — |
+| 6 | W | новое слово: la cámara fotográfica — фотоаппарат | — |
+| 7 | W | новое слово: turístico/a — туристический | — |
+| 8 | W | новое слово: alrededor — вокруг | — |
+| 9 | W | новое слово: las afueras — пригород, окраина (afuera — снаружи) | — |
+| 10 | C~: выбор на слух | на слух «— ¿Llevas la cámara fotográfica? — Sí, …» → в рюкзаке | — |
+| 11 | C~: выбор на слух | на слух «El tren tarda una hora y para en las af…» → едет час и останавливается на окраине | — |
+| 12 | C: выбор | — ¿Has sacado los billetes? — Sí, ya ___ he sacado. → los | — |
+| 13 | M: пары | Соедините пары: 6 пар (volar — летать…) | — |
+| 14 | I: ввод | туристический → turístico | — |
+| 15 | I: ввод | фотоаппарат → la cámara fotográfica | — |
+| 16 | I: ввод | Пойдёшь со мной на вокзал? → ¿Me acompañas a la estación? | — |
+| 17 | B: сборка | El avión tarda dos horas en llegar. | — |
+
+Сигнатура: `W×4 T(tip) W×4 C~×2 C M I×3 B`
+
+## Урок `de_viaje/quiz` — «Тест: De viaje»
+
+- **Цель:** проверить цели темы — билет, расписание, гостиница, природа, lo / la, предлоги.
+- **Длина:** 17 шагов, около 7 минут. **Новая лексика:** нет.
+- **Интерактив:** выбор 7, ввод 8, сборка 1; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
+
+| Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
+|---|---|---|---|
+| 1 | T: text + cando | Это тест по теме «De viaje». | — |
 | 2 | I~: диктант | на слух «El tren sale del andén cinco.» → El tren sale del andén cinco | — |
 | 3 | C~: выбор на слух | на слух «El vuelo con destino a Madrid tiene dos…» → Рейс в Мадрид задерживается на два часа. | — |
 | 4 | C~: выбор на слух | на слух «Tengo una reserva a nombre de Ana López.» → У меня бронь на имя Аны Лопес. | — |
-| 5 | I: ввод | — ¿Tienes los billetes? — Sí, ___ tengo. → los | — |
-| 6 | I: ввод | — ¿Has visto mi maleta? — No, no ___ he visto. → la | — |
-| 7 | I: ввод | Salimos ___ Madrid a las ocho. → de | — |
-| 8 | I: ввод | El tren pasa ___ Córdoba. → por | — |
-| 9 | I: ввод | Душ не работает. → La ducha no funciona | — |
-| 10 | I: ввод | Я уезжаю завтра. → Me voy mañana | — |
-| 11 | B: сборка | Un billete de ida y vuelta para Sevilla. | — |
-| 12 | Q: тест | Viajamos ___ tren. → en | — |
-| 13 | Q: тест | El vuelo está ___: hoy no sale. → cancelado | — |
-| 14 | Q: тест | — ¿El desayuno está incluido? — No, ___ ocho euros. → cuesta | — |
+| 5 | C~: выбор на слух | на слух «El hostal está en las afueras y tiene a…» → на окраине, есть свободная парковка | — |
+| 6 | I: ввод | — ¿Tienes los billetes? — Sí, ___ tengo. → los | — |
+| 7 | I: ввод | — ¿Has visto mi maleta? — No, no ___ he visto. → la | — |
+| 8 | I: ввод | Salimos ___ Madrid a las ocho. → de | — |
+| 9 | I: ввод | El tren pasa ___ Córdoba. → por | — |
+| 10 | I: ввод | El tren tarda dos horas ___ llegar. → en | — |
+| 11 | I: ввод | Душ не работает. → La ducha no funciona | — |
+| 12 | I: ввод | Я уезжаю завтра. → Me voy mañana | — |
+| 13 | B: сборка | Un billete de ida y vuelta para Sevilla. | — |
+| 14 | Q: тест | Viajamos ___ tren. → en | — |
+| 15 | Q: тест | El vuelo está ___: hoy no sale. → cancelado | — |
+| 16 | Q: тест | — ¿El desayuno está incluido? — No, ___ ocho euros. → cuesta | — |
+| 17 | Q: тест | Где покупают билеты на вокзале? → en la taquilla | — |
 
-Сигнатура: `T(text+cando) I~ C~×2 I×6 B Q×3`
+Сигнатура: `T(text+cando) I~ C~×3 I×7 B Q×4`

@@ -35,24 +35,28 @@ NOISE_PATTERNS = [
     re.compile(r'^(estar|ser|ir|tener)\s*\(\d+\)\s*:?$', re.I),
     re.compile(r'^[«"“]ser[»"”]\s+y\s+[«"“]estar[»"”]$', re.I),
     re.compile(r'^ir\s*\(formas\)$', re.I),
+    re.compile(r'^\w+\s*\(formas del\b', re.I),
+    re.compile(r'^-[a-záéíóú]+', re.I),
+    re.compile(r'^[a-záéíóú]+-$', re.I),
+    re.compile(r'^\w+\s*[–—-]\s*\w+(?:ando|iendo)\s*[–—-]', re.I),
     re.compile(r'^plural de$', re.I),
-    re.compile(r'^etc\.?$', re.I),
+    re.compile(r'^etc\.?(?:\s*\(etcétera\))?$', re.I),
 ]
 
 # Имена собственные и города, не являющиеся словарными леммами.
 PROPER_NAMES = {
     "juan", "maría", "ramón", "lucía", "el señor garcía", "la señora garcía",
     "madrid", "londres", "parís", "pekín", "tokio", "washington", "plaza mayor",
-    "la plaza mayor", "(la) plaza mayor",
+    "la plaza mayor", "(la) plaza mayor", "don quijote",
 }
 
 # Глагольные пометы и пометы частей речи в конце строки.
 POS_SUFFIX_RE = re.compile(
-    r'(?:\s+(?:m\s+pl|f\s+pl|adj\s*/\s*[mf]|vi,\s*vt|vt,\s*vi|'
-    r'm|f|vt|vi|v|adj|adv|prep|pron|num|conj|interj|pl)\b)+(?:\s*\([^)]*\))?\s*$',
+    r'(?:\s+(?:loc\.\s*adv\.?|m\s+pl|f\s+pl|adj\s*/\s*[mf]|vi,\s*vt|vt,\s*vi|'
+    r'm|f|vt|vi|vr|v|adj|adv|prep|pron|num|conj|interj|pl)\b)+(?:\s*\([^)]*\))?\s*\.?$',
     re.I,
 )
-POS_INLINE_RE = re.compile(r'\s+(?:m|f|vt|vi|v|adj|prep|pron|num|pl)(?=[,;:/]|\s|$)', re.I)
+POS_INLINE_RE = re.compile(r'\s+(?:m|f|vt|vi|vr|v|adj|prep|pron|num|pl)(?=[,;:/]|\s|$)', re.I)
 
 ARTICLE_PREFIX_RE = re.compile(
     r'^(?:\((?:el|la|los|las|un|una|unos|unas)\)|(?:el|la|los|las|un|una|unos|unas))\s+',
@@ -77,10 +81,10 @@ def clean_display(raw: str) -> str:
     s = " ".join(raw.strip().split())
     s = s.rstrip(":").strip()
     # Убираем пометы частей речи в конце и после запятых (`abuelo m, abuela f`).
-    s = re.sub(r';\s*(?:adj|adv|m|f|vt|vi|v|prep|pron|num|pl)\b.*$', '', s, flags=re.I).strip()
+    s = re.sub(r';\s*(?:adj|adv|m|f|vt|vi|vr|v|prep|pron|num|pl)\b.*$', '', s, flags=re.I).strip()
     s = POS_SUFFIX_RE.sub("", s).strip()
     s = re.sub(r'\b(m|f)\s*,', ',', s)
-    s = re.sub(r'\s+(?:m|f|vt|vi|v|adj|prep|pron|num)\s*$', '', s, flags=re.I).strip()
+    s = re.sub(r'\s+(?:m|f|vt|vi|vr|v|adj|prep|pron|num)\s*$', '', s, flags=re.I).strip()
     s = re.sub(r'\s+/\s+', ' / ', s)
     s = re.sub(r'\s+,', ',', s)
     return s.strip()
@@ -91,16 +95,15 @@ def norm_key(s: str) -> str:
     s = clean_display(s).lower()
     s = s.replace("¡", "").replace("!", "").replace("¿", "").replace("?", "")
     s = s.replace("…", "...").replace("“", '"').replace("”", '"').replace('"', '')
-    # Убираем словарные пометы спряжения и чередований `(ue)`, `(ie)`, `(i)`, `(1)` и пояснения в скобках.
-    s = re.sub(r'\((?:ue|ie|i|u|e|1|2|3|con o sin gas|póngame)\)', '', s).strip()
-    # Берём первую форму из пары вроде `este / esta`, `abuelo, abuela`, `(el) niño (la niña)`.
-    s = re.sub(r'\((?:el|la|los|las|un|una|unos|unas)\s+[^)]+\)', '', s).strip()
-    s = re.sub(r'\((?:el|la|los|las|un|una|unos|unas)\)', '', s).strip()
-    s = re.sub(r'\s*\((?:sola|casada|estas|esa|oiga|la\s+\w+|el\s+\w+|de)\)\s*', ' ', s).strip()
+    # `valer = costar` -> `valer`, `probar(se)` -> `probarse`
+    s = re.sub(r'\s*=\s*.*$', '', s).strip()
+    s = s.replace("(se)", "se")
+    # Убираем любые пояснения/синонимы/грамматические пометы в скобках.
+    s = re.sub(r'\([^)]*\)', ' ', s).strip()
     # Убираем встроенные словарные пометы (`contestar vt a` -> `contestar a`, `agua f mineral` -> `agua mineral`).
-    s = re.sub(r'\s+(?:vt|vi|f|m)(?=\s+[a-záéíóúüñ])', '', s).strip()
-    # Убираем грамматические шаблоны `+ infinitivo`, `+ gerundio`.
-    s = re.sub(r'\s*\+\s*(?:infinitivo|gerundio)\b', '', s).strip()
+    s = re.sub(r'\s+(?:vt|vi|vr|f|m|adj|adv|loc\.|pl)(?=\s+[a-záéíóúüñ+]|$)', '', s).strip()
+    # Убираем грамматические шаблоны `+ infinitivo`, `+ gerundio`, `+ inf`.
+    s = re.sub(r'\s*\+\s*(?:infinitivo|gerundio|inf\.?)\b', '', s).strip()
     if "," in s and not s.startswith("no,"):
         s = s.split(",", 1)[0].strip()
     if " / " in s:

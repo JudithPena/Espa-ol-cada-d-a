@@ -963,19 +963,290 @@ lessons:
               sample: "¡Hola, Diego! El sábado fui a la playa con mi familia. Nadamos mucho y comimos paella. Fue un día genial. El domingo estuve en casa y vi una película."
               sample_ru: "Привет, Диего! В субботу я ездил на пляж с семьёй. Мы много плавали и ели паэлью. Был отличный день. В воскресенье я был дома и посмотрел фильм."
 
+  - id: vocab_cultura_a2
+    kind: vocab
+    title: "Искусство, танцы и музыка (festival, tango, salsa, arte, violín)"
+    goal: рассказывать о культурных событиях в прошлом (festival, tango, salsa, rock, arte, clásico, pintura, violín)
+    version: 2
+    vocab:
+      - "🎪 el festival [фэстиба́ль] — фестиваль :: El sábado fuimos a un festival de música. — В субботу мы ходили на музыкальный фестиваль."
+      - "💃 el tango [та́нго] — танго :: Bailamos tango en una fiesta en Buenos Aires. — Мы танцевали танго на вечеринке в Буэнос-Айресе."
+      - "🕺 la salsa [са́льса] — сальса (танец); соус :: Anoche bailé salsa con mis amigos. — Вчера вечером я танцевал сальсу с друзьями."
+      - "🎸 el rock [рок] — рок, рок-музыка :: Escuchamos rock en el concierto. — На концерте мы слушали рок."
+      - "🎨 el arte [а́ртэ] — искусство :: Vimos una exposición de arte moderno. — Мы посмотрели выставку современного искусства."
+      - "🎻 clásico/a [кла́сико, кла́сика] — классический :: Me gustó mucho el concierto de música clásica. — Мне очень понравился концерт классической музыки."
+      - "🖼 la pintura [пинту́ра] — живопись, картина :: En el museo vimos muchas pinturas famosas. — В музее мы видели много знаменитых картин."
+      - "🎻 el violín [бьоли́н] — скрипка {pl: violines} :: Mi prima tocó el violín muy bien. — Моя двоюродная сестра очень хорошо сыграла на скрипке."
+    blocks:
+      - learn: [el festival, el tango, la salsa, el rock]
+      - learn: [el arte, clásico/a, la pintura, el violín]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: pret_ar
+          items:
+            - say: "El sábado fuimos a un festival de rock y bailamos salsa."
+              q: "Что они делали в субботу?"
+              options: "ходили на рок-фестиваль и танцевали сальсу | слушали скрипку | смотрели выставку живописи"
+              noaudio: {q: "Что они делали: «El sábado fuimos a un festival de rock y bailamos salsa.»?", options: "ходили на рок-фестиваль и танцевали сальсу | слушали скрипку | смотрели выставку живописи"}
+            - say: "En el museo vimos una exposición de pintura clásica."
+              q: "Что они видели в музее?"
+              options: "выставку классической живописи | концерт танго | фестиваль кино"
+              skill: pret_er_ir
+              noaudio: {q: "Что они видели: «En el museo vimos una exposición de pintura clásica.»?", options: "выставку классической живописи | концерт танго | фестиваль кино"}
+            - q: "Какой музыкальный инструмент называется «el violín»?"
+              options: "скрипка | гитара | пианино"
+      - match:
+          title: "Соедините пары"
+          pairs:
+            - "el festival — фестиваль"
+            - "el tango — танго"
+            - "la salsa — сальса"
+            - "el arte — искусство"
+            - "la pintura — живопись"
+            - "el violín — скрипка"
+      - write:
+          title: "Напишите по-испански"
+          format: слово или фраза
+          skill: fui_fue
+          items:
+            - "Вчера мы ходили на фестиваль. => Ayer fuimos a un festival | Fuimos a un festival ayer"
+            - "живопись => la pintura"
+            - "искусство => el arte"
+    allow: [Buenos, Aires, moderno, famosas]
+
+  - id: vocab_cine_libros
+    kind: vocab
+    title: "Кино, книги и жанры (novela, comedia, aventura, personaje)"
+    goal: обсуждать фильмы и книги в прошлом (instrumento, álbum, novela, comedia, aventura, peli, personaje, romántico)
+    version: 2
+    vocab:
+      - "🎺 el instrumento [инструмэ́нто] — инструмент :: Aprendí a tocar un instrumento nuevo. — Я научился играть на новом инструменте."
+      - "💿 el álbum [а́льбум] — альбом :: Compré el último álbum de mi cantante favorito. — Я купил последний альбом моего любимого певца."
+      - "📖 la novela [нобэ́ла] — роман (книга) :: El verano pasado leí una novela muy buena. — Прошлым летом я прочитал очень хороший роман."
+      - "😂 la comedia [комэ́дья] — комедия :: Vimos una comedia muy divertida. — Мы посмотрели очень смешную комедию."
+      - "🗺 la aventura [абэнту́ра] — приключение :: Fue una gran aventura en la montaña. — Это было большое приключение в горах."
+      - "🎬 la peli [пэ́ли] — фильм (разг. от película) :: Anoche vimos una peli de acción. — Вчера вечером мы смотрели боевик."
+      - "🎭 el personaje [пэрсона́хэ] — персонаж, герой :: Me encantó el personaje principal. — Мне очень понравился главный герой."
+      - "💕 romántico/a [рома́нтико, рома́нтика] — романтичный :: Fue una película romántica. — Это был романтический фильм."
+    blocks:
+      - learn: [el instrumento, el álbum, la novela, la comedia]
+      - tip:
+          id: cine_generos
+          text: "Разговорное **la peli** (как _el cole_, _el boli_) постоянно звучит в живой речи: _una peli de acción_ (боевик), _una comedia_ (комедия), _una peli de aventuras_ (приключенческий фильм), _una peli romántica_."
+      - learn: [la aventura, la peli, el personaje, romántico/a]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: pret_er_ir
+          items:
+            - say: "Anoche vimos una comedia muy divertida con personajes estupendos."
+              q: "Какой фильм они смотрели?"
+              options: "весёлую комедию с замечательными персонажами | боевик | романтический фильм"
+              noaudio: {q: "Какой фильм они смотрели: «Anoche vimos una comedia muy divertida con personajes estupendos.»?", options: "весёлую комедию с замечательными персонажами | боевик | романтический фильм"}
+            - say: "El domingo leí una novela de aventuras."
+              q: "Что говорящий читал в воскресенье?"
+              options: "приключенческий роман | газету | статью о музыке"
+              noaudio: {q: "Что он читал: «El domingo leí una novela de aventuras.»?", options: "приключенческий роман | газету | статью о музыке"}
+            - q: "Как разговорно говорят «боевик»?"
+              options: "una peli de acción | una novela | una comedia"
+      - match:
+          title: "Соедините пары"
+          pairs:
+            - "el instrumento — инструмент"
+            - "el álbum — альбом"
+            - "la novela — роман"
+            - "la peli — фильм (разг.)"
+            - "el personaje — персонаж"
+            - "romántico — романтичный"
+      - write:
+          title: "Напишите по-испански"
+          format: слово с артиклем или фраза
+          skill: pret_er_ir
+          items:
+            - "роман => la novela"
+            - "комедия => la comedia"
+            - "персонаж => el personaje"
+            - "Вчера я прочитал роман. => Ayer leí una novela | Leí una novela ayer"
+    allow: [último, favorito, gran, acción, principal]
+
+  - id: vocab_diversion
+    kind: vocab
+    title: "Смех, шутки и веселье (reírse, sonreír, divertirse, chiste)"
+    goal: рассказывать о весёлом вечере и использовать глаголы reírse, sonreír, divertirse в прошедшем времени
+    version: 2
+    vocab:
+      - "🃏 el chiste [чи́стэ] — анекдот :: Pablo contó un chiste muy gracioso. — Пабло рассказал очень смешной анекдот."
+      - "😜 la broma [бро́ма] — шутка :: Hicimos muchas bromas en la cena. — За ужином мы много шутили."
+      - "😆 la risa [ри́са] — смех :: Me encanta la risa de los niños. — Мне нравится смех детей."
+      - "🤣 reírse [рэи́рсэ] — смеяться {forms: río ríes ríe reímos ríen rio rieron riendo} :: Nos reímos muchísimo en la fiesta. — Мы ужасно много смеялись на вечеринке."
+      - "😊 sonreír [сонрэи́р] — улыбаться {forms: sonrío sonríes sonríe sonreímos sonríen sonrio sonrieron} :: Ana sonrio al verme. — Ана улыбнулась, увидев меня."
+      - "😁 la sonrisa [сонри́са] — улыбка :: Tiene una sonrisa muy bonita. — У неё очень красивая улыбка."
+      - "🎉 divertirse [дибэрти́рсэ] — веселиться, хорошо проводить время {forms: divierto diviertes divierte divertimos divierten divirtió divirtieron} :: Me divertí mucho en el festival. — Я отлично повеселился на фестивале."
+      - "🎡 la diversión [дибэрсьо́н] — развлечение, веселье :: El parque tiene mucha diversión. — В парке много развлечений."
+    blocks:
+      - learn: [el chiste, la broma, la risa, reírse]
+      - tip:
+          id: reirse_pret
+          text: "В Indefinido у глаголов на **-ir** с чередованием в 3-м лице меняется гласная основы (**e→i**, **o→u**): _se divirtió / se divirtieron_, _se rio / se rieron_ (без тильды!), _durmió / durmieron_."
+      - learn: [sonreír, la sonrisa, divertirse, la diversión]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: pret_er_ir
+          items:
+            - say: "Nos reímos mucho con los chistes de Pablo."
+              q: "Как прошёл вечер?"
+              options: "они много смеялись над анекдотами Пабло | они смотрели новости | они играли на скрипке"
+              noaudio: {q: "Что значит «Nos reímos mucho con los chistes de Pablo.»?", options: "они много смеялись над анекдотами Пабло | они смотрели новости | они играли на скрипке"}
+            - say: "Los niños se divirtieron mucho en la fiesta."
+              q: "Что делали дети на празднике?"
+              options: "отлично повеселились | читали роман | устали и ушли"
+              noaudio: {q: "Что делали дети: «Los niños se divirtieron mucho en la fiesta.»?", options: "отлично повеселились | читали роман | устали и ушли"}
+            - q: "Форма «ellos» в Indefinido от «divertirse»:"
+              options: "se divirtieron | se divertieron | se divierten"
+              explain: "В 3-м лице Indefinido e переходит в i: se divirtieron."
+      - match:
+          title: "Соедините пары"
+          pairs:
+            - "el chiste — анекдот"
+            - "la broma — шутка"
+            - "la risa — смех"
+            - "sonreír — улыбаться"
+            - "la sonrisa — улыбка"
+            - "la diversión — развлечение, веселье"
+      - write:
+          title: "Напишите по-испански"
+          format: слово или фраза
+          skill: pret_er_ir
+          items:
+            - "анекдот => el chiste"
+            - "улыбаться => sonreír"
+            - "Я отлично повеселился. => Me divertí mucho | Yo me divertí mucho"
+    allow: [contó, muchísimo, verme]
+
+  - id: vocab_eventos_a2
+    kind: vocab
+    title: "Новости, премии и хобби (telediario, premio, afición, sorpresa)"
+    goal: обсуждать новости, газеты, премии, увлечения и сюрпризы
+    version: 2
+    vocab:
+      - "🏆 el premio [прэ́мьо] — премия, награда :: La película ganó un premio importante. — Фильм получил важную премию."
+      - "📺 el telediario [тэлэдьа́рьо] — программа новостей (ТВ) :: Vimos el telediario después de cenar. — После ужина мы посмотрели новости."
+      - "📰 el diario [дьа́рьо] — ежедневная газета; дневник :: Compré el diario por la mañana. — Утром я купил газету."
+      - "📢 el anuncio [ану́нθьо] — объявление, реклама :: Vi un anuncio del concierto en la calle. — Я увидел афишу (объявление) концерта на улице."
+      - "⭐ popular [попула́р] — популярный, народный :: Es una fiesta muy popular en España. — Это очень популярный праздник в Испании."
+      - "🏺 tradicional [традиθьона́ль] — традиционный :: Comimos un plato tradicional muy rico. — Мы съели очень вкусное традиционное блюдо."
+      - "🎯 la afición [афиθьо́н] — увлечение, хобби {pl: aficiones} :: La pintura es mi gran afición. — Живопись — моё большое увлечение."
+      - "🎁 la sorpresa [сорпрэ́са] — сюрприз, удивление :: Organizamos una fiesta sorpresa para Ana. — Мы устроили для Аны вечеринку-сюрприз."
+    blocks:
+      - learn: [el premio, el telediario, el diario, el anuncio]
+      - learn: [popular, tradicional, la afición, la sorpresa]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: pret_ar
+          items:
+            - say: "Anoche vimos el telediario y luego una comedia."
+              q: "Что они посмотрели сначала?"
+              options: "программу новостей | комедию | рекламное объявление"
+              noaudio: {q: "Что они посмотрели сначала: «Anoche vimos el telediario y luego una comedia.»?", options: "программу новостей | комедию | рекламное объявление"}
+            - say: "La fiesta sorpresa para Marta fue un éxito."
+              q: "Какую вечеринку устроили для Марты?"
+              options: "вечеринку-сюрприз | традиционный фестиваль | рок-концерт"
+              noaudio: {q: "Какую вечеринку устроили: «La fiesta sorpresa para Marta fue un éxito.»?", options: "вечеринку-сюрприз | традиционный фестиваль | рок-концерт"}
+            - q: "Как сказать «увлечение / хобби»?"
+              options: "la afición | el premio | el anuncio"
+      - match:
+          title: "Соедините пары"
+          pairs:
+            - "el premio — премия, награда"
+            - "el telediario — теленовости"
+            - "el diario — ежедневная газета"
+            - "el anuncio — объявление, реклама"
+            - "popular — популярный"
+            - "tradicional — традиционный"
+      - write:
+          title: "Напишите с артиклем"
+          format: артикль + слово
+          skill: pret_ar
+          items:
+            - "премия => el premio"
+            - "теленовости => el telediario"
+            - "сюрприз => la sorpresa"
+            - "увлечение => la afición"
+    allow: [ganó, importante, plato, rico, gran, organizamos, éxito]
+
+  - id: drill_ayer
+    kind: practice
+    title: "Тренажёр: Indefinido, события и «как всё прошло»"
+    goal: отработать Indefinido и слова участия/отдыха (participar, asistir, organizar, picnic, felicitar, pasárselo bien/mal)
+    version: 2
+    vocab:
+      - "🙋 participar [партиθипа́р] — участвовать :: Participé en un festival de música. — Я участвовал в музыкальном фестивале."
+      - "🎟 asistir [асисти́р] — присутствовать (asistir a), посещать :: Asistimos a un concierto clásico. — Мы побывали на классическом концерте."
+      - "📋 organizar [органиθа́р] — организовывать :: Organizamos un picnic en el campo. — Мы организовали пикник за городом."
+      - "🧺 el picnic [пи́кник] — пикник :: Hicimos un picnic cerca del parque. — Мы устроили пикник рядом с парком."
+      - "🎂 felicitar [фэлиθита́р] — поздравлять :: Felicité a mi hermano por su cumpleaños. — Я поздравил брата с днём рождения."
+      - "🌟 pasárselo bien [паса́рсэло бьен] — отлично провести время :: ¡Me lo pasé muy bien ayer! — Вчера я отлично провёл время!"
+      - "😞 pasárselo mal [паса́рсэло маль] — плохо провести время :: No me lo pasé mal, al contrario. — Я вовсе не плохо провёл время, наоборот."
+    blocks:
+      - learn: [participar, asistir, organizar, el picnic]
+      - tip:
+          id: organizar_c
+          text: "Не забывайте про орфографию в **yo** (Indefinido): у глаголов на **-zar** (`organizar`, `empezar`) перед `é` буква `z` меняется на `c`: **organicé**, **empecé**!"
+      - learn: [felicitar, pasárselo bien, pasárselo mal]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: pret_ar
+          items:
+            - say: "Organicé una fiesta sorpresa y nos lo pasamos genial."
+              q: "Как прошла вечеринка?"
+              options: "отлично провели время | плохо провели время | вечеринку отменили"
+              noaudio: {q: "Как прошла вечеринка: «Organicé una fiesta sorpresa y nos lo pasamos genial.»?", options: "отлично провели время | плохо провели время | вечеринку отменили"}
+            - say: "Ayer asistimos al concierto y felicitamos a los artistas."
+              q: "Что они сделали вчера?"
+              options: "побывали на концерте и поздравили артистов | поехали на рыбалку | посмотрели новости"
+              skill: pret_er_ir
+              noaudio: {q: "Что они сделали: «Ayer asistimos al concierto y felicitamos a los artistas.»?", options: "побывали на концерте и поздравили артистов | поехали на рыбалку | посмотрели новости"}
+            - q: "Форма «yo» в Indefinido от «organizar»:"
+              options: "organicé | organizé | organizó"
+              explain: "Перед e пишется c: organicé."
+      - match:
+          title: "Соедините пары"
+          pairs:
+            - "participar — участвовать"
+            - "asistir — присутствовать, посещать"
+            - "organizar — организовывать"
+            - "felicitar — поздравлять"
+            - "pasárselo bien — отлично провести время"
+            - "pasárselo mal — плохо провести время"
+      - write:
+          title: "Переведите на испанский"
+          format: фраза по-испански
+          skill: pret_ar
+          items:
+            - q: "Вчера я отлично провёл(а) время."
+              a: "Ayer lo pasé muy bien | Ayer me lo pasé muy bien | Lo pasé muy bien ayer | Me lo pasé muy bien ayer"
+            - q: "Мы поздравили Ану."
+              a: "Felicitamos a Ana | Nosotros felicitamos a Ana"
+      - build:
+          title: "Соберите фразы"
+          skill: pret_irregular
+          items:
+            - {es: "El sábado hicimos un picnic y nos reímos mucho.", ru: "В субботу мы устроили пикник и много смеялись.", extra: [hacemos]}
+            - {es: "Participé en el festival y fue una gran diversión.", ru: "Я участвовал в фестивале, и это было отличное развлечение.", extra: [fui]}
+    allow: [contrario, pesca, gran]
+
   - id: quiz
     kind: quiz
     title: "Тест: ¿Qué hiciste ayer?"
-    goal: проверить цели темы — рассказ о вчерашнем дне и выходных
-    version: 2
+    goal: проверить цели темы — рассказ о вчерашнем дне, культуре, отдыхе и выходных
+    version: 3
     check: soft
     blocks:
-      - "Это тест по теме «¿Qué hiciste ayer?»: тринадцать заданий."
+      - "Это тест по теме «¿Qué hiciste ayer?»."
       - cando:
           - "сказать, когда это было: ayer, anoche, el sábado pasado"
-          - "рассказать о прошлом правильными глаголами: trabajé, comí, salí"
-          - "сказать, куда ходили и где были: fui, estuve, hice, tuve que"
-          - "спросить и оценить: ¿Qué tal fue? — Fue genial"
+          - "рассказать о прошлом правильными глаголами: trabajé, comí, salí, organicé, asistí"
+          - "сказать, куда ходили и где были: fui, estuve, hice, tuve que, me divertí, nos reímos"
+          - "спросить и оценить: ¿Qué tal fue? — Fue genial, Me lo pasé muy bien"
       - write:
           title: Диктант
           format: фраза по-испански
@@ -997,6 +1268,11 @@ lessons:
               options: "Как прошла вечеринка? | Когда будет вечеринка? | Где была вечеринка?"
               skill: fui_fue
               noaudio: {q: "Что значит «¿Qué tal fue la fiesta?»", options: "Как прошла вечеринка? | Когда будет вечеринка? | Где была вечеринка?"}
+            - say: "Nos divertimos mucho en el festival de salsa."
+              q: "Как они провели время на фестивале?"
+              options: "отлично повеселились | плохо провели время | не пошли туда"
+              skill: pret_er_ir
+              noaudio: {q: "Что значит «Nos divertimos mucho en el festival de salsa.»?", options: "отлично повеселились | плохо провели время | не пошли туда"}
       - write:
           title: Поставьте глагол в прошедшее время
           format: одна форма глагола
@@ -1015,6 +1291,9 @@ lessons:
             - q: "El domingo (nosotros, estar) ___ en el campo."
               a: "estuvimos"
               skill: pret_irregular
+            - q: "Ayer (yo, organizar) ___ una fiesta sorpresa."
+              a: "organicé"
+              skill: pret_ar
       - write:
           title: Скажите по-испански
           format: фраза по-испански
@@ -1046,3 +1325,7 @@ lessons:
         options: "tuve | estuve | fui"
         explain: "«Пришлось» — tuve que + инфинитив."
         skill: pret_irregular
+      - q: "Ayer mis amigos se ___ mucho en el concierto."
+        options: "divirtieron | divertieron | divierten"
+        explain: "В 3-м лице Indefinido у divertirse e→i: se divirtieron."
+        skill: pret_er_ir

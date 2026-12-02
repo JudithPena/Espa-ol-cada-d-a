@@ -169,8 +169,8 @@
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | I: ввод | Conozco a Diego ___ dos años. → desde hace | — |
-| 2 | I: ввод | Что он сказал? → ¿Qué dijo? | — |
+| 1 | I: ввод | Trabajo en este hospital ___ seis meses. → desde hace | — |
+| 2 | I: ввод | El sábado no (nosotros, poder) ___ salir. → pudimos | — |
 | 3 | T: text + dialogue | Диего звонит из поездки и оставляет аудио. Послушайте его два раза: текста нет. | — |
 | 4 | C: выбор | ¿Cuándo llegó Diego a Barcelona? → El viernes por la noche. | `barcelona` |
 | 5 | C: выбор | ¿Qué ha hecho hoy? → Ha ido a la playa. | `barcelona` |
@@ -187,27 +187,191 @@
 
 Сигнатура: `R×2 T(text+dialogue) C@barcelona×3 T(mission) HB HC HI×3 HO HL O`
 
-## Урок `hoy_y_ayer/quiz` — «Тест: Hoy y ayer»
+## Урок `hoy_y_ayer/vocab_casa_a2` — «Дом и комнаты подробно (chalet, despacho, pasillo, escritorio)»
 
-- **Цель:** проверить цели темы — выбор прошедшего времени и рассказ об опыте.
-- **Длина:** 14 шагов, около 7 минут. **Новая лексика:** нет.
-- **Интерактив:** выбор 5, ввод 7, сборка 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Цель:** описать дом и интерьер (escritorio, pasillo, chalet, despacho, sala, mesita de noche, alfombra, almohada).
+- **Длина:** 16 шагов, около 6 минут. **Новая лексика:** el chalet, el pasillo, el despacho, la sala, el escritorio, la mesita de noche, la alfombra, la almohada.
+- **Интерактив:** выбор 3, ввод 4, пары 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 4 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | T: text + cando | Это тест по теме «Hoy y ayer»: тринадцать заданий. | — |
+| 1 | W | новое слово: el chalet — загородный дом, коттедж (также el chalé) | — |
+| 2 | W | новое слово: el pasillo — коридор | — |
+| 3 | W | новое слово: el despacho — кабинет | — |
+| 4 | W | новое слово: la sala — зал (la sala de estar — гостиная) | — |
+| 5 | W | новое слово: el escritorio — письменный стол | — |
+| 6 | W | новое слово: la mesita de noche — прикроватная тумбочка | — |
+| 7 | W | новое слово: la alfombra — ковёр | — |
+| 8 | W | новое слово: la almohada — подушка | — |
+| 9 | C~: выбор на слух | на слух «Hoy he trabajado todo el día en el desp…» → в кабинете | — |
+| 10 | C~: выбор на слух | на слух «Ayer compramos una alfombra para la sal…» → ковёр для гостиной | — |
+| 11 | C: выбор | Что стоит рядом с кроватью? → la mesita de noche | — |
+| 12 | M: пары | Соедините пары: 6 пар (el chalet — загородный дом…) | — |
+| 13 | I: ввод | гостиная (sala) → la sala de estar | — |
+| 14 | I: ввод | прикроватная тумбочка → la mesita de noche | — |
+| 15 | I: ввод | кабинет → el despacho | — |
+| 16 | I: ввод | подушка → la almohada | — |
+
+Сигнатура: `W×8 C~×2 C M I×4`
+
+## Урок `hoy_y_ayer/vocab_bano_cocina` — «Ванная, текстиль и уют (aseo, bañera, espejo, cortina, toalla)»
+
+- **Цель:** назвать предметы ванной, спальни и быта (aseo, bañera, lavabo, espejo, cortina, manta, mantel, toalla).
+- **Длина:** 16 шагов, около 6 минут. **Новая лексика:** el aseo, la bañera, el lavabo, el espejo, la cortina, la manta, el mantel, la toalla.
+- **Интерактив:** выбор 3, ввод 4, пары 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 4 заданий.
+
+| Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
+|---|---|---|---|
+| 1 | W | новое слово: el aseo — туалет, уборная | — |
+| 2 | W | новое слово: la bañera — ванна | — |
+| 3 | W | новое слово: el lavabo — умывальник, раковина | — |
+| 4 | W | новое слово: el espejo — зеркало | — |
+| 5 | W | новое слово: la cortina — штора, занавеска | — |
+| 6 | W | новое слово: la manta — одеяло, плед | — |
+| 7 | W | новое слово: el mantel — скатерть | — |
+| 8 | W | новое слово: la toalla — полотенце | — |
+| 9 | C~: выбор на слух | на слух «Ya he puesto el mantel y he abierto las…» → постелил скатерть и открыл шторы | — |
+| 10 | C~: выбор на слух | на слух «En el baño hay un lavabo nuevo y un esp…» → новая раковина и большое зеркало | — |
+| 11 | C: выбор | Чем вытираются после душа? → con la toalla | — |
+| 12 | M: пары | Соедините пары: 6 пар (el aseo — туалет…) | — |
+| 13 | I: ввод | штора → la cortina | — |
+| 14 | I: ввод | скатерть → el mantel | — |
+| 15 | I: ввод | зеркало → el espejo | — |
+| 16 | I: ввод | полотенце → la toalla | — |
+
+Сигнатура: `W×8 C~×2 C M I×4`
+
+## Урок `hoy_y_ayer/vocab_electrodomesticos` — «Бытовая техника (frigorífico, horno, lavadora, microondas)»
+
+- **Цель:** назвать домашнюю технику (frigorífico, horno, lavadora, lavavajillas, calefacción, aire acondicionado, microondas, plancha).
+- **Длина:** 17 шагов, около 7 минут. **Новая лексика:** el frigorífico, el horno, la lavadora, el lavavajillas, la calefacción, el aire acondicionado, el microondas, la plancha.
+- **Интерактив:** выбор 3, ввод 4, пары 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 4 заданий.
+
+| Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
+|---|---|---|---|
+| 1 | W | новое слово: el frigorífico — холодильник | — |
+| 2 | W | новое слово: el horno — духовка, печь | — |
+| 3 | W | новое слово: la lavadora — стиральная машина | — |
+| 4 | W | новое слово: el lavavajillas — посудомоечная машина | — |
+| 5 | T: tip | В Испании холодильник называют la nevera или el frigorífico, в Аргентине и Уругвае — la h… | — |
+| 6 | W | новое слово: la calefacción — отопление | — |
+| 7 | W | новое слово: el aire acondicionado — кондиционер | — |
+| 8 | W | новое слово: el microondas — микроволновка | — |
+| 9 | W | новое слово: la plancha — утюг | — |
+| 10 | C~: выбор на слух | на слух «Esta mañana he puesto la lavadora y el …» → стиральную и посудомоечную машины | — |
+| 11 | C~: выбор на слух | на слух «Hace mucho calor, hemos puesto el aire …» → кондиционер | — |
+| 12 | C: выбор | Что нужно для глажки рубашки? → la plancha | — |
+| 13 | M: пары | Соедините пары: 6 пар (el frigorífico — холодильник…) | — |
+| 14 | I: ввод | кондиционер → el aire acondicionado | — |
+| 15 | I: ввод | утюг → la plancha | — |
+| 16 | I: ввод | духовка → el horno | — |
+| 17 | I: ввод | микроволновка → el microondas | — |
+
+Сигнатура: `W×4 T(tip) W×4 C~×2 C M I×4`
+
+## Урок `hoy_y_ayer/vocab_tareas_casa` — «Уборка и дела по дому (limpieza, planchar, fregar, ordenar, aspiradora)»
+
+- **Цель:** рассказывать о домашних делах в прошлом (limpieza, aspiradora, secador de pelo, mando, planchar, fregar, ordenar, arreglar).
+- **Длина:** 15 шагов, около 5 минут. **Новая лексика:** la limpieza, la aspiradora, el secador de pelo, el mando, planchar, fregar, ordenar, arreglar.
+- **Интерактив:** выбор 3, ввод 3, пары 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 3 заданий.
+
+| Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
+|---|---|---|---|
+| 1 | W | новое слово: la limpieza — уборка | — |
+| 2 | W | новое слово: la aspiradora — пылесос | — |
+| 3 | W | новое слово: el secador de pelo — фен | — |
+| 4 | W | новое слово: el mando — пульт (el mando a distancia) | — |
+| 5 | W | новое слово: planchar — гладить (одежду) | — |
+| 6 | W | новое слово: fregar — мыть (посуду, пол) | — |
+| 7 | W | новое слово: ordenar — приводить в порядок; приказывать | — |
+| 8 | W | новое слово: arreglar — чинить, приводить в порядок | — |
+| 9 | C~: выбор на слух | на слух «Hoy es día de limpieza: ya he fregado l…» → помыта посуда и прибрана гостиная | — |
+| 10 | C~: выбор на слух | на слух «Ayer arreglamos la lavadora y pasamos l…» → починили стиральную машину и пропылесос… | — |
+| 11 | C: выбор | Чем сушат волосы после душа? → con el secador de pelo | — |
+| 12 | M: пары | Соедините пары: 6 пар (la limpieza — уборка…) | — |
+| 13 | I: ввод | фен → el secador de pelo | — |
+| 14 | I: ввод | приводить в порядок → ordenar | — |
+| 15 | I: ввод | Я уже погладил(а) рубашку. → Ya he planchado la camisa | — |
+
+Сигнатура: `W×8 C~×2 C M I×3`
+
+## Урок `hoy_y_ayer/vocab_acciones_hogar` — «Порядок и вещи (recoger, guardar, tirar, sacar, meter, basura)»
+
+- **Цель:** использовать бытовые глаголы (recoger, guardar, tirar, sacar, meter, encender, llenar) и слова (basura, jabón, cepillo).
+- **Длина:** 16 шагов, около 6 минут. **Новая лексика:** recoger, guardar, tirar, sacar, meter, encender, la basura, el jabón.
+- **Интерактив:** выбор 3, ввод 3, пары 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 3 заданий.
+
+| Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
+|---|---|---|---|
+| 1 | W | новое слово: recoger — убирать, прибирать, забирать | — |
+| 2 | W | новое слово: guardar — убирать (на место), хранить, прятать | — |
+| 3 | W | новое слово: tirar — выбрасывать | — |
+| 4 | W | новое слово: sacar — доставать, выносить; выгуливать | — |
+| 5 | T: tip | Запомните пару антонимов: meter («положить внутрь»: meter en la mochila) ↔ sacar («достат… | — |
+| 6 | W | новое слово: meter — класть, помещать (внутрь) | — |
+| 7 | W | новое слово: encender — включать (свет/прибор), зажигать | — |
+| 8 | W | новое слово: la basura — мусор | — |
+| 9 | W | новое слово: el jabón — мыло | — |
+| 10 | C~: выбор на слух | на слух «Ya he sacado la basura y he guardado la…» → вынесен мусор и убрана одежда в шкаф | — |
+| 11 | C~: выбор на слух | на слух «He metido el jabón en la bolsa y he enc…» → положил мыло в пакет и включил свет | — |
+| 12 | C: выбор | Антоним глагола «meter» (класть внутрь): → sacar | — |
+| 13 | M: пары | Соедините пары: 6 пар (recoger — прибирать, забирать…) | — |
+| 14 | I: ввод | доставать, выносить → sacar | — |
+| 15 | I: ввод | класть внутрь → meter | — |
+| 16 | I: ввод | Я уже вынес(ла) мусор. → Ya he sacado la basura | — |
+
+Сигнатура: `W×4 T(tip) W×4 C~×2 C M I×3`
+
+## Урок `hoy_y_ayer/drill_hoy_ayer` — «Тренажёр: estar + причастие, Perfecto и Indefinido»
+
+- **Цель:** отрабатывать результат действия (estar + причастие), контраст Perfecto / Indefinido и слова (llenar, cepillo, tumbado, vacío, polvo, reparar).
+- **Длина:** 15 шагов, около 6 минут. **Новая лексика:** llenar, el cepillo, tumbado/a, vacío/a, el polvo, reparar.
+- **Интерактив:** выбор 3, ввод 3, сборка 1, пары 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 4 заданий.
+
+| Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
+|---|---|---|---|
+| 1 | W | новое слово: llenar — наполнять | — |
+| 2 | W | новое слово: el cepillo — щётка (el cepillo de dientes — зубная щ… | — |
+| 3 | W | новое слово: tumbado/a — лежащий, лёжа | — |
+| 4 | W | новое слово: vacío/a — пустой | — |
+| 5 | W | новое слово: el polvo — пыль (limpiar el polvo — вытирать пыль) | — |
+| 6 | W | новое слово: reparar — чинить, ремонтировать | — |
+| 7 | T: tip + more | estar + причастие описывает результат действия (причастие согласуется в роде и числе!): L… | — |
+| 8 | C~: выбор на слух | на слух «La casa está ordenada y ahora estoy tum…» → в доме порядок, и говорящий лежит на ди… | — |
+| 9 | C~: выбор на слух | на слух «Ayer limpié el polvo y hoy he llenado l…» → вчера вытер пыль, сегодня загрузил стир… | — |
+| 10 | C: выбор | La comida ya está ___ (preparar). → preparada | — |
+| 11 | M: пары | Соедините пары: 6 пар (llenar — наполнять…) | — |
+| 12 | I: ввод | Las puertas están ___ (abrir). → abiertas | — |
+| 13 | I: ввод | Hoy (nosotros, recoger) ___ el pasillo. → hemos recogido | — |
+| 14 | I: ввод | Ayer (yo, reparar) ___ la plancha. → reparé | — |
+| 15 | B: сборка | El frigorífico está vacío y la mesa está puesta. | — |
+
+Сигнатура: `W×6 T(tip+more) C~×2 C M I×3 B`
+
+## Урок `hoy_y_ayer/quiz` — «Тест: Hoy y ayer»
+
+- **Цель:** проверить цели темы — выбор прошедшего времени, estar + причастие, дом и рассказ об опыте.
+- **Длина:** 17 шагов, около 8 минут. **Новая лексика:** нет.
+- **Интерактив:** выбор 7, ввод 8, сборка 1; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
+
+| Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
+|---|---|---|---|
+| 1 | T: text + cando | Это тест по теме «Hoy y ayer». | — |
 | 2 | I~: диктант | на слух «Todavía no he visto la catedral.» → Todavía no he visto la catedral | — |
 | 3 | C~: выбор на слух | на слух «He estado en muchos países.» → Я был во многих странах. | — |
 | 4 | C~: выбор на слух | на слух «El otro día rompí un vaso.» → На днях я разбил стакан. | — |
-| 5 | I: ввод | Ayer (yo, ir) ___ al museo. → fui | — |
-| 6 | I: ввод | Esta semana (yo, ver) ___ dos películas. → he visto | — |
-| 7 | I: ввод | Carlos todavía no (volver) ___. → ha vuelto | — |
-| 8 | I: ввод | En 2020 (nosotros, estar) ___ en Italia. → estuvimos | — |
-| 9 | I: ввод | Я уже купил подарок. → Ya he comprado el regalo | — |
-| 10 | I: ввод | Я никогда не был в Мексике. → Nunca he estado en México | — |
-| 11 | B: сборка | ¿Has estado alguna vez en el extranjero? | — |
-| 12 | Q: тест | — ¿Has visto esta película? — Sí, la ___ el sábado. → vi | — |
-| 13 | Q: тест | ¿Quién ha ___ la ventana? → abierto | — |
-| 14 | Q: тест | С каким словом говорят «he trabajado»? → esta semana | — |
+| 5 | C~: выбор на слух | на слух «Esta mañana he fregado los platos y he …» → помыл посуду и вынес мусор | — |
+| 6 | I: ввод | Ayer (yo, ir) ___ al museo. → fui | — |
+| 7 | I: ввод | Esta semana (yo, ver) ___ dos películas. → he visto | — |
+| 8 | I: ввод | Carlos todavía no (volver) ___. → ha vuelto | — |
+| 9 | I: ввод | En 2020 (nosotros, estar) ___ en Italia. → estuvimos | — |
+| 10 | I: ввод | La ventana ya está ___ (abrir). → abierta | — |
+| 11 | I: ввод | Я уже купил подарок. → Ya he comprado el regalo | — |
+| 12 | I: ввод | Я никогда не был в Мексике. → Nunca he estado en México | — |
+| 13 | B: сборка | ¿Has estado alguna vez en el extranjero? | — |
+| 14 | Q: тест | — ¿Has visto esta película? — Sí, la ___ el sábado. → vi | — |
+| 15 | Q: тест | ¿Quién ha ___ la ventana? → abierto | — |
+| 16 | Q: тест | С каким словом говорят «he trabajado»? → esta semana | — |
+| 17 | Q: тест | Las ventanas están ___ (cerrar). → cerradas | — |
 
-Сигнатура: `T(text+cando) I~ C~×2 I×6 B Q×3`
+Сигнатура: `T(text+cando) I~ C~×3 I×7 B Q×4`

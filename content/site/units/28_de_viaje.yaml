@@ -965,17 +965,284 @@ lessons:
                 sample_ru: "Есть лифт?"
             - say: "Claro. ¡Buenas noches! | Конечно. Доброй ночи!"
 
+  - id: vocab_alojamiento
+    kind: vocab
+    title: "Жильё, бронь и билеты (hostal, albergue, agencia, visado, taquilla)"
+    goal: выбрать жильё, оформить визу и купить билеты (hostal, albergue, alojamiento, camping, agencia, visado, taquilla, disponible)
+    version: 2
+    vocab:
+      - "🏨 el hostal [оста́ль] — недорогая гостиница, хостал :: Buscamos un hostal en el centro. — Мы нашли недорогую гостиницу в центре."
+      - "🏕 el albergue [альбэ́ргэ] — хостел, турбаза :: En el Camino dormimos en un albergue. — В походе мы ночевали в хостеле."
+      - "🛌 el alojamiento [алохамьэ́нто] — жильё, размещение :: Buscamos alojamiento barato cerca de la playa. — Мы ищем недорогое жильё рядом с пляжем."
+      - "⛺ el camping [ка́мпинг] — кемпинг :: En verano vamos a un camping en la costa. — Летом мы ездим в кемпинг на побережье."
+      - "🏢 la agencia [ахэ́нθья] — агентство :: Compramos los billetes en una agencia de viajes. — Мы купили билеты в турагентстве."
+      - "🛂 el visado [биса́до] — виза :: Necesito un visado para viajar a ese país. — Мне нужна виза для поездки в эту страну."
+      - "🎟 la taquilla [таки́йа] — билетная касса :: Saqué los billetes en la taquilla de la estación. — Я купил билеты в кассе на вокзале."
+      - "✅ disponible [диспони́блэ] — доступный, свободный :: ¿Tiene una habitación doble disponible? — У вас есть свободный двухместный номер?"
+    blocks:
+      - learn: [el hostal, el albergue, el alojamiento, el camping]
+      - tip:
+          id: sacar_billetes
+          text: "Купить билеты на поезд, в музей или театр в Испании часто говорят с глаголом **sacar**: _sacar los billetes en la taquilla_ («взять билеты в кассе»)."
+      - learn: [la agencia, el visado, la taquilla, disponible]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: hotel
+          items:
+            - say: "Buscamos alojamiento disponible en un hostal o un camping."
+              q: "Что ищут путешественники?"
+              options: "свободное жильё в хостале или кемпинге | визу в агентстве | билеты в кассе"
+              noaudio: {q: "Что ищут путешественники: «Buscamos alojamiento disponible en un hostal o un camping.»?", options: "свободное жильё в хостале или кемпинге | визу в агентстве | билеты в кассе"}
+            - say: "Saqué los billetes en la taquilla porque la agencia estaba cerrada."
+              q: "Где говорящий купил билеты?"
+              options: "в билетной кассе | в турагентстве | в хостеле"
+              skill: billete
+              noaudio: {q: "Где он купил билеты: «Saqué los billetes en la taquilla porque la agencia estaba cerrada.»?", options: "в билетной кассе | в турагентстве | в хостеле"}
+            - q: "Что нужно для въезда в некоторые страны?"
+              options: "el visado | el albergue | el camping"
+      - match:
+          title: "Соедините пары"
+          pairs:
+            - "el hostal — недорогая гостиница"
+            - "el albergue — хостел, турбаза"
+            - "el alojamiento — жильё, размещение"
+            - "la agencia — агентство"
+            - "el visado — виза"
+            - "la taquilla — билетная касса"
+      - write:
+          title: "Напишите по-испански"
+          format: слово или фраза
+          skill: hotel
+          items:
+            - "кемпинг => el camping"
+            - "доступный, свободный => disponible"
+            - "виза => el visado"
+    allow: [Camino, costa, estaba]
+
+  - id: vocab_carretera
+    kind: vocab
+    title: "В дороге: шоссе, транспорт и дорога (carretera, puerto)"
+    goal: говорить о дороге на машине, поезде и самолёте (aparcamiento, puerto, carretera, gasolina, gasolinera, velocidad, tranvía, rueda)
+    version: 2
+    vocab:
+      - "🅿️ el aparcamiento [апаркамьэ́нто] — парковка :: El hotel tiene aparcamiento gratuito. — У отеля есть бесплатная парковка."
+      - "⚓ el puerto [пуэ́рто] — порт :: El barco sale del puerto a las nueve. — Корабль выходит из порта в девять."
+      - "🛣 la carretera [каррэтэ́ра] — шоссе, автодорога :: Conducimos por una carretera muy bonita. — Мы едем по очень красивому шоссе."
+      - "⛽ la gasolina [гасоли́на] — бензин :: No tenemos suficiente gasolina. — У нас недостаточно бензина."
+      - "⛽ la gasolinera [гасолинэ́ра] — заправка (АЗС) :: Paramos en una gasolinera cerca de la carretera. — Мы остановились на заправке у шоссе."
+      - "🏎 la velocidad [бэлоθида́д] — скорость :: En esta carretera la velocidad es baja. — На этой дороге скорость невысокая."
+      - "🚋 el tranvía [трамби́а] — трамвай :: En Lisboa cogimos un tranvía antiguo. — В Лиссабоне мы сели на старинный трамвай."
+      - "🛞 la rueda [руэ́да] — колесо :: Se rompió una rueda de la bici. — Сломалось колесо велосипеда."
+    blocks:
+      - learn: [el aparcamiento, el puerto, la carretera, la gasolina]
+      - learn: [la gasolinera, la velocidad, el tranvía, la rueda]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: preposiciones_viaje
+          items:
+            - say: "Paramos en la gasolinera para poner gasolina."
+              q: "Зачем они остановились?"
+              options: "заправиться бензином | купить билеты в порту | сесть на трамвай"
+              noaudio: {q: "Зачем они остановились: «Paramos en la gasolinera para poner gasolina.»?", options: "заправиться бензином | купить билеты в порту | сесть на трамвай"}
+            - say: "El aparcamiento del puerto está al lado del tranvía."
+              q: "Где находится парковка порта?"
+              options: "рядом с трамваем | на шоссе | рядом с заправкой"
+              noaudio: {q: "Где парковка: «El aparcamiento del puerto está al lado del tranvía.»?", options: "рядом с трамваем | на шоссе | рядом с заправкой"}
+            - q: "Что значит «la velocidad»?"
+              options: "скорость | колесо | шоссе"
+      - match:
+          title: "Соедините пары"
+          pairs:
+            - "el aparcamiento — парковка"
+            - "el puerto — порт"
+            - "la carretera — шоссе"
+            - "la gasolinera — заправка"
+            - "el tranvía — трамвай"
+            - "la rueda — колесо"
+      - write:
+          title: "Напишите с артиклем"
+          format: артикль + слово
+          skill: preposiciones_viaje
+          items:
+            - "бензин => la gasolina"
+            - "скорость => la velocidad"
+            - "шоссе => la carretera"
+            - "трамвай => el tranvía"
+    allow: [gratuito, suficiente, paramos, baja, Lisboa, poner]
+
+  - id: vocab_naturaleza_a2
+    kind: vocab
+    title: "Природа в путешествии (bosque, lago, océano, cielo, arena, piedra)"
+    goal: описывать пейзажи и природу (naturaleza, arena, bosque, lago, océano, cielo, luna, piedra)
+    version: 2
+    vocab:
+      - "🌿 la naturaleza [натуралэ́θа] — природа :: Me encanta viajar y disfrutar de la naturaleza. — Я обожаю путешествовать и наслаждаться природой."
+      - "🏖 la arena [арэ́на] — песок :: La arena de esta playa es muy fina. — Песок на этом пляже очень мелкий."
+      - "🌲 el bosque [бо́скэ] — лес :: Caminamos por un bosque verde. — Мы гуляли по зелёному лесу."
+      - "🏞 el lago [ла́го] — озеро :: En Suiza vimos un lago precioso. — В Швейцарии мы видели прекрасное озеро."
+      - "🌊 el océano [оθэ́ано] — океан :: El barco cruzó el océano Atlántico. — Корабль пересёк Атлантический океан."
+      - "🌌 el cielo [θьэ́ло] — небо :: El cielo está azul, no hay nubes. — Небо голубое, облаков нет."
+      - "🌙 la luna [лу́на] — луна :: Anoche vimos la luna llena. — Вчера вечером мы видели полную луну."
+      - "🪨 la piedra [пьэ́дра] — камень :: Es un pueblo antiguo con casas de piedra. — Это старинный городок с каменными домами."
+    blocks:
+      - learn: [la naturaleza, la arena, el bosque, el lago]
+      - learn: [el océano, el cielo, la luna, la piedra]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: preposiciones_viaje
+          items:
+            - say: "Caminamos por el bosque y llegamos a un lago precioso."
+              q: "Куда они пришли после прогулки по лесу?"
+              options: "к прекрасному озеру | к океану | на пляж с песком"
+              noaudio: {q: "Куда они пришли: «Caminamos por el bosque y llegamos a un lago precioso.»?", options: "к прекрасному озеру | к океану | на пляж с песком"}
+            - say: "En el cielo azul se ve la luna."
+              q: "Что видно на небе?"
+              options: "луну | океан | лес"
+              noaudio: {q: "Что видно на небе: «En el cielo azul se ve la luna.»?", options: "луну | океан | лес"}
+            - q: "Из чего построены дома в фразе «casas de piedra»?"
+              options: "из камня | из песка | из бумаги"
+      - match:
+          title: "Соедините пары"
+          pairs:
+            - "la naturaleza — природа"
+            - "la arena — песок"
+            - "el bosque — лес"
+            - "el lago — озеро"
+            - "el océano — океан"
+            - "la piedra — камень"
+      - write:
+          title: "Напишите с артиклем"
+          format: артикль + слово
+          skill: preposiciones_viaje
+          items:
+            - "небо => el cielo"
+            - "луна => la luna"
+            - "лес => el bosque"
+            - "озеро => el lago"
+    allow: [disfrutar, fina, cruzó, Atlántico, llena]
+
+  - id: vocab_mundo_a2
+    kind: vocab
+    title: "Планета, стихии и места (tierra, fuego, hierba, planeta, continente)"
+    goal: расширить словарь географии и путешествий (tierra, fuego, hierba, planeta, continente, región, sitio, temporada)
+    version: 2
+    vocab:
+      - "🌍 la tierra [тьэ́рра] — земля :: La Tierra es un planeta azul. — Земля — голубая планета."
+      - "🔥 el fuego [фуэ́го] — огонь :: Hicimos fuego en el camping. — Мы развели костёр в кемпинге."
+      - "🌱 la hierba [йэ́рба] — трава :: Nos sentamos en la hierba del parque. — Мы сели на траву в парке."
+      - "🪐 el planeta [планэ́та] — планета :: Tenemos que cuidar nuestro planeta. — Мы должны беречь нашу планету."
+      - "🗺 el continente [континэ́нтэ] — континент :: Europa y América son dos continentes. — Европа и Америка — два континента."
+      - "📍 la región [рэхьо́н] — регион, область {pl: regiones} :: Andalucía es una región del sur de España. — Андалусия — регион на юге Испании."
+      - "📌 el sitio [си́тьо] — место :: Conozco un sitio estupendo para comer. — Я знаю замечательное место, где поесть."
+      - "🗓 la temporada [тэмпора́да] — сезон (туристический / сериала) :: En temporada alta los hoteles son caros. — В высокий сезон отели дорогие."
+    blocks:
+      - learn: [la tierra, el fuego, la hierba, el planeta]
+      - learn: [el continente, la región, el sitio, la temporada]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: hotel
+          items:
+            - say: "Andalucía es una región preciosa, pero en temporada alta es cara."
+              q: "О чём говорится во фразе?"
+              options: "об Андалусии в высокий сезон | о костре в кемпинге | о планете Земля"
+              noaudio: {q: "О чём речь: «Andalucía es una región preciosa, pero en temporada alta es cara.»?", options: "об Андалусии в высокий сезон | о костре в кемпинге | о планете Земля"}
+            - say: "Nos sentamos en la hierba en un sitio muy tranquilo."
+              q: "Где они сели?"
+              options: "на траву в очень тихом месте | на песок у океана | в гостинице"
+              noaudio: {q: "Где они сели: «Nos sentamos en la hierba en un sitio muy tranquilo.»?", options: "на траву в очень тихом месте | на песок у океана | в гостинице"}
+            - q: "Какого рода слово «el planeta»?"
+              options: "мужского (el planeta) | женского (la planeta) | только мн. ч."
+      - match:
+          title: "Соедините пары"
+          pairs:
+            - "la tierra — земля"
+            - "el fuego — огонь"
+            - "la hierba — трава"
+            - "el planeta — планета"
+            - "el continente — континент"
+            - "el sitio — место"
+      - write:
+          title: "Напишите с артиклем"
+          format: артикль + слово
+          skill: hotel
+          items:
+            - "регион => la región"
+            - "сезон => la temporada"
+            - "место => el sitio"
+            - "планета => el planeta"
+    allow: [cuidar, Europa, América]
+
+  - id: drill_viaje
+    kind: practice
+    title: "Тренажёр: глаголы пути, фото и местоимения lo / la"
+    goal: закрепить глаголы дороги (volar, parar, tardar, acompañar), фотоаппарат, туристическую лексику и прямые местоимения lo/la/los/las
+    version: 2
+    vocab:
+      - "✈️ volar [бола́р] — летать {forms: vuelo vuelas vuela volamos vuelan} :: Volamos de Madrid a Sevilla en una hora. — Мы долетели из Мадрида в Севилью за час."
+      - "🛑 parar [пара́р] — останавливаться :: El tren para en Córdoba diez minutos. — Поезд останавливается в Кордове на десять минут."
+      - "⏱ tardar [тарда́р] — тратить время (tardar en), задерживаться :: El autobús tarda media hora en llegar. — Автобус едет полчаса."
+      - "🤝 acompañar [акомпанья́р] — сопровождать, провожать :: ¿Me acompañas a la estación? — Проводишь меня на вокзал?"
+      - "📷 la cámara fotográfica [ка́мара фотогра́фика] — фотоаппарат :: Llevé mi cámara fotográfica y saqué muchas fotos. — Я взял фотоаппарат и сделал много фотографий."
+      - "🗺 turístico/a [тури́стико, тури́стика] — туристический :: Es una ciudad muy turística. — Это очень туристический город."
+      - "🔄 alrededor [альрэдэдо́р] — вокруг :: Hay muchos bosques alrededor del lago. — Вокруг озера много лесов."
+      - "🏘 las afueras [афуэ́рас] — пригород, окраина (afuera — снаружи) :: El camping está en las afueras. — Кемпинг находится на окраине."
+    blocks:
+      - learn: [volar, parar, tardar, acompañar]
+      - tip:
+          id: tardar_en
+          text: "«Сколько времени занимает дорога?» — **¿Cuánto tarda en llegar?** _El tren tarda dos horas en llegar a Valencia._"
+      - learn: [la cámara fotográfica, turístico/a, alrededor, las afueras]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: lo_la
+          items:
+            - say: "— ¿Llevas la cámara fotográfica? — Sí, la llevo en la mochila."
+              q: "Где лежит фотоаппарат?"
+              options: "в рюкзаке | в гостинице | на вокзале"
+              noaudio: {q: "Где фотоаппарат: «— ¿Llevas la cámara fotográfica? — Sí, la llevo en la mochila.»?", options: "в рюкзаке | в гостинице | на вокзале"}
+            - say: "El tren tarda una hora y para en las afueras."
+              q: "Сколько едет поезд и где останавливается?"
+              options: "едет час и останавливается на окраине | едет два часа и летит | не останавливается"
+              skill: horario
+              noaudio: {q: "Что значит «El tren tarda una hora y para en las afueras.»?", options: "едет час и останавливается на окраине | едет два часа и летит | не останавливается"}
+            - q: "— ¿Has sacado los billetes? — Sí, ya ___ he sacado."
+              options: "los | las | lo"
+              explain: "los billetes — м. р., мн. ч. → los."
+      - match:
+          title: "Соедините пары"
+          pairs:
+            - "volar — летать"
+            - "parar — останавливаться"
+            - "tardar — тратить время, задерживаться"
+            - "acompañar — сопровождать, провожать"
+            - "alrededor — вокруг"
+            - "las afueras — пригород, окраина"
+      - write:
+          title: "Переведите на испанский"
+          format: слово или фраза
+          skill: lo_la
+          items:
+            - "туристический => turístico | turística"
+            - "фотоаппарат => la cámara fotográfica"
+            - "Пойдёшь со мной на вокзал? => ¿Me acompañas a la estación? | ¿Vienes conmigo a la estación?"
+      - build:
+          title: "Соберите фразу"
+          skill: horario
+          items:
+            - {es: "El avión tarda dos horas en llegar.", ru: "Самолёт летит два часа.", extra: [de]}
+    allow: [afuera, conmigo, minutos, fotografía, fotografías]
+
   - id: quiz
     kind: quiz
     title: "Тест: De viaje"
-    goal: проверить цели темы — билет, расписание, гостиница, lo / la, предлоги
-    version: 2
+    goal: проверить цели темы — билет, расписание, гостиница, природа, lo / la, предлоги
+    version: 3
     check: soft
     blocks:
-      - "Это тест по теме «De viaje»: тринадцать заданий."
+      - "Это тест по теме «De viaje»."
       - cando:
-          - "купить билет: de ida y vuelta, ¿de qué andén sale?"
-          - "понять объявление: retraso, cancelado, puerta de embarque"
+          - "купить билет и жильё: de ida y vuelta, taquilla, hostal, albergue, disponible, visado"
+          - "понять объявление и время в пути: retraso, cancelado, tardar en llegar"
           - "заселиться в гостиницу: reserva a nombre de…, incluido, no funciona"
           - "заменить вещь словом lo, la, los, las"
           - "выбрать предлог: a, de, en, por, para"
@@ -1000,6 +1267,11 @@ lessons:
               options: "У меня бронь на имя Аны Лопес. | Меня зовут Ана Лопес. | Я ищу Ану Лопес."
               skill: hotel
               noaudio: {q: "Что значит «Tengo una reserva a nombre de Ana López»?", options: "У меня бронь на имя Аны Лопес. | Меня зовут Ана Лопес. | Я ищу Ану Лопес."}
+            - say: "El hostal está en las afueras y tiene aparcamiento disponible."
+              q: "Где находится хостал и что в нём есть?"
+              options: "на окраине, есть свободная парковка | в порту, есть виза | в лесу, есть трамвай"
+              skill: hotel
+              noaudio: {q: "Что значит «El hostal está en las afueras y tiene aparcamiento disponible.»?", options: "на окраине, есть свободная парковка | в порту, есть виза | в лесу, есть трамвай"}
       - write:
           title: Вставьте слово
           format: одно слово
@@ -1017,6 +1289,9 @@ lessons:
             - q: "El tren pasa ___ Córdoba."
               a: "por"
               skill: preposiciones_viaje
+            - q: "El tren tarda dos horas ___ llegar."
+              a: "en"
+              skill: horario
       - write:
           title: Скажите по-испански
           format: фраза по-испански
@@ -1047,3 +1322,7 @@ lessons:
         options: "cuesta | funciona | cambia"
         explain: "Не включён — значит, стоит отдельно: cuesta ocho euros."
         skill: hotel
+      - q: "Где покупают билеты на вокзале?"
+        options: "en la taquilla | en la gasolinera | en el albergue"
+        explain: "la taquilla — билетная касса."
+        skill: billete

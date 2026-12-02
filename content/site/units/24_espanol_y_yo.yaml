@@ -1147,20 +1147,357 @@ lessons:
               explain: "Согласие — ¡Vale! ¡Perfecto!"
             - say: "¡Genial! | Отлично!"
 
+  - id: vocab_estudios_a2
+    kind: vocab
+    title: "Университет, перевод и чтение (facultad, traducir, lectura)"
+    goal: говорить об учёбе на факультете, переводе, диктантах, оценках и литературе
+    version: 2
+    vocab:
+      - "🏛 la facultad [факульта́д] — факультет :: Estudio en la facultad de idiomas. — Я учусь на факультете языков."
+      - "🧑‍💼 el traductor / la traductora [традукто́р, традукто́ра] — переводчик / переводчица :: Mi prima es traductora de español. — Моя двоюродная сестра — переводчица испанского."
+      - "🔄 traducir [традуθи́р] — переводить {forms: traduzco traduces traduce traducimos traducen} :: Traduzco un artículo al español. — Я перевожу статью на испанский."
+      - "📝 la nota [но́та] — оценка; заметка, записка :: Tengo muy buenas notas en español. — У меня очень хорошие оценки по испанскому."
+      - "✍️ el dictado [дикта́до] — диктант :: Hoy hacemos un dictado en clase. — Сегодня на уроке мы пишем диктант."
+      - "📖 la lectura [лэкту́ра] — чтение :: Me encanta la lectura por la noche. — Я обожаю чтение по вечерам."
+      - "📰 el artículo [арти́куло] — статья; артикль :: Leo un artículo interesante en el periódico. — Я читаю интересную статью в газете."
+      - "📚 la literatura [литэрату́ра] — литература :: Me interesa mucho la literatura española. — Меня очень интересует испанская литература."
+    blocks:
+      - learn: [la facultad, el traductor / la traductora, traducir, la nota]
+      - tip:
+          id: traducir_zc
+          text: "Глаголы на **-ducir** (**traducir**) и многие глаголы на **-cer** (**conocer**) в форме **yo** получают **-zco**: _traduzco_, _conozco_. Остальные формы — правильные: _traduces, traduce, traducimos_."
+      - more:
+          title: "📖 Подробнее в разделе Грамматика"
+          text: "Особые формы глаголов в настоящем времени (в том числе на `-cer / -ducir`) разобраны в разделе **Грамматика → Юнит 54**."
+      - learn: [el dictado, la lectura, el artículo, la literatura]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: saber_conocer
+          items:
+            - say: "Traduzco un artículo de literatura española."
+              q: "Что делает говорящий?"
+              options: "переводит статью по испанской литературе | пишет диктант на факультете | получает хорошую оценку"
+              noaudio: {q: "Что значит «Traduzco un artículo de literatura española.»?", options: "переводит статью по испанской литературе | пишет диктант на факультете | получает хорошую оценку"}
+            - say: "Mi amiga estudia en la facultad y saca buenas notas."
+              q: "О ком идёт речь?"
+              options: "о подруге, которая учится на факультете и получает хорошие оценки | о переводчице | об учительнице литературы"
+              noaudio: {q: "Что значит «Mi amiga estudia en la facultad y saca buenas notas.»?", options: "о подруге, которая учится на факультете и получает хорошие оценки | о переводчице | об учительнице литературы"}
+            - q: "Какая форма «я» у глагола «traducir»?"
+              options: "traduzco | traduco | traduces"
+              explain: "Глаголы на -ducir в 1-м лице получают -zco: traduzco."
+      - match:
+          title: "Соедините пары"
+          pairs:
+            - "la facultad — факультет"
+            - "el traductor — переводчик"
+            - "traducir — переводить"
+            - "la nota — оценка, записка"
+            - "el dictado — диктант"
+            - "la literatura — литература"
+      - write:
+          title: "Напишите по-испански"
+          format: слово или фраза
+          skill: me_cuesta
+          items:
+            - "Я перевожу статью. => Traduzco un artículo | Yo traduzco un artículo"
+            - "чтение => la lectura"
+            - "факультет => la facultad"
+    allow: [saca, interesante]
+
+  - id: vocab_gramatica_a2
+    kind: vocab
+    title: "Язык грамматики (sustantivo, adjetivo, pronombre, gerundio)"
+    goal: понимать грамматические термины на испанском (sustantivo, adjetivo, pronombre, preposición, infinitivo, gerundio, masculino, femenino)
+    version: 2
+    vocab:
+      - "🏷 el sustantivo [сустанти́бо] — имя существительное :: «Casa» es un sustantivo femenino. — «Casa» — существительное женского рода."
+      - "🎨 el adjetivo [адхэти́бо] — имя прилагательное :: El adjetivo concuerda con el sustantivo. — Прилагательное согласуется с существительным."
+      - "👤 el pronombre [проно́мбрэ] — местоимение :: «Yo» y «tú» son pronombres. — «Yo» и «tú» — местоимения."
+      - "🔗 la preposición [прэпосиθьо́н] — предлог {pl: preposiciones} :: «Para» y «desde» son preposiciones. — «Para» и «desde» — предлоги."
+      - "♾ el infinitivo [инфинити́бо] — инфинитив :: Después de «para» usamos el infinitivo. — После «para» мы используем инфинитив."
+      - "⏳ el gerundio [хэру́ндьо] — герундий :: «Hablando» y «comiendo» son formas de gerundio. — «Hablando» и «comiendo» — формы герундия."
+      - "♂️ masculino/a [маскули́но, маскули́на] — мужской (род) :: «Libro» es un sustantivo masculino. — «Libro» — существительное мужского рода."
+      - "♀️ femenino/a [фэмэни́но, фэмэни́на] — женский (род) :: «Palabra» es un sustantivo femenino. — «Palabra» — существительное женского рода."
+    blocks:
+      - learn: [el sustantivo, el adjetivo, el pronombre, la preposición]
+      - learn: [el infinitivo, el gerundio, masculino/a, femenino/a]
+      - sort:
+          title: "Распределите по категориям"
+          skill: me_cuesta
+          groups:
+            "Sustantivo / Adjetivo": ["la casa", "el libro", "fácil", "útil"]
+            "Pronombre / Preposición": ["yo", "nosotros", "para", "desde"]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: me_cuesta
+          items:
+            - say: "Después de la preposición «para» usamos el infinitivo."
+              q: "Какое правило прозвучало?"
+              options: "после предлога para ставится инфинитив | после существительного ставится герундий | местоимения бывают женского рода"
+              noaudio: {q: "Какое правило в фразе «Después de la preposición «para» usamos el infinitivo.»?", options: "после предлога para ставится инфинитив | после существительного ставится герундий | местоимения бывают женского рода"}
+            - say: "El sustantivo «mesa» es femenino."
+              q: "Какого рода слово «mesa»?"
+              options: "женского рода | мужского рода | это прилагательное"
+              noaudio: {q: "Что значит «El sustantivo «mesa» es femenino.»?", options: "женского рода | мужского рода | это прилагательное"}
+            - q: "К какой части речи относится слово «estudiando»?"
+              options: "el gerundio | el infinitivo | el adjetivo"
+      - match:
+          title: "Соедините пары"
+          pairs:
+            - "el sustantivo — существительное"
+            - "el adjetivo — прилагательное"
+            - "el pronombre — местоимение"
+            - "la preposición — предлог"
+            - "el infinitivo — инфинитив"
+            - "el gerundio — герундий"
+      - write:
+          title: "Напишите по-испански"
+          format: слово с артиклем или слово
+          skill: me_cuesta
+          items:
+            - "существительное => el sustantivo"
+            - "прилагательное => el adjetivo"
+            - "мужской (род) => masculino"
+            - "женский (род) => femenino"
+    allow: [concuerda]
+
+  - id: vocab_aula_a2
+    kind: vocab
+    title: "Школа, канцтовары и способы учёбы (método, boli, carpeta, primaria)"
+    goal: назвать школьные принадлежности, начальную школу, частные уроки и способ обучения
+    version: 2
+    vocab:
+      - "🧭 el método [мэ́тодо] — метод, способ :: Este método de estudio es muy útil. — Этот метод обучения очень полезен."
+      - "📦 el tipo [ти́по] — тип, вид :: ¿Qué tipo de ejercicios prefieres? — Какой вид упражнений ты предпочитаешь?"
+      - "🖊 el boli [бо́ли] — ручка (разг. от bolígrafo) :: ¿Tienes un boli azul? — У тебя есть синяя ручка?"
+      - "🧽 la goma [го́ма] — ластик, резинка :: Uso la goma para los errores. — Я пользуюсь ластиком при ошибках."
+      - "📁 la carpeta [карпэ́та] — папка :: Guardo mis apuntes en una carpeta. — Я храню записи в папке."
+      - "📏 la regla [рэ́гла] — правило; линейка :: Esta regla de gramática es fácil. — Это правило грамматики лёгкое."
+      - "🏫 el cole [ко́лэ] — школа (разг. от colegio) :: Mi sobrino va al cole todos los días. — Мой племянник ходит в школу каждый день."
+      - "🧒 la primaria [прима́рья] — начальная школа :: En la primaria aprendemos a leer y escribir. — В начальной школе мы учимся читать и писать."
+    blocks:
+      - learn: [el método, el tipo, el boli, la goma]
+      - learn: [la carpeta, la regla, el cole, la primaria]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: consejo
+          items:
+            - say: "En mi carpeta llevo un boli, una goma y una regla."
+              q: "Что лежит в папке?"
+              options: "ручка, ластик и линейка | словарь и газета | учебник и телефон"
+              noaudio: {q: "Что лежит в папке: «En mi carpeta llevo un boli, una goma y una regla.»?", options: "ручка, ластик и линейка | словарь и газета | учебник и телефон"}
+            - say: "Este método es muy bueno para las clases particulares."
+              q: "Для чего хорош этот метод?"
+              options: "для частных уроков | для начальной школы | для диктанта"
+              noaudio: {q: "Для чего хорош метод: «Este método es muy bueno para las clases particulares.»?", options: "для частных уроков | для начальной школы | для диктанта"}
+            - q: "Разговорное сокращение от «el colegio»:"
+              options: "el cole | el boli | la primaria"
+      - match:
+          title: "Соедините пары"
+          pairs:
+            - "el método — метод, способ"
+            - "el tipo — тип, вид"
+            - "el boli — ручка (разг.)"
+            - "la goma — ластик"
+            - "la carpeta — папка"
+            - "la regla — правило, линейка"
+      - write:
+          title: "Напишите с артиклем"
+          format: артикль + слово
+          skill: me_cuesta
+          items:
+            - "папка => la carpeta"
+            - "ластик => la goma"
+            - "начальная школа => la primaria"
+            - "метод => el método"
+    allow: [ejercicios, prefieres, guardo, apuntes, particulares]
+
+  - id: vocab_acciones_estudio
+    kind: vocab
+    title: "Действия на уроке (apuntar, repasar, corregir, borrar, faltar)"
+    goal: использовать учебные глаголы (apuntar, repasar, corregir, borrar, copiar, indicar, mostrar, faltar)
+    version: 2
+    vocab:
+      - "📌 apuntar [апунта́р] — записывать, помечать :: Apunto las palabras nuevas en mi libreta. — Я записываю новые слова в тетрадь."
+      - "🔁 repasar [рэпаса́р] — повторять, проверять :: Siempre repaso antes del examen. — Я всегда повторяю перед экзаменом."
+      - "✏️ corregir [коррэхи́р] — исправлять {forms: corrijo corriges corrige corregimos corrigen} :: La profesora corrige los errores. — Преподавательница исправляет ошибки."
+      - "🧹 borrar [борра́р] — стирать, удалять :: Borro el error con la goma. — Я стираю ошибку ластиком."
+      - "📋 copiar [копья́р] — копировать, списывать :: Copiamos el ejemplo de la pizarra. — Мы переписываем пример с доски."
+      - "👉 indicar [индика́р] — указывать, показывать :: El profesor indica la página correcta. — Преподаватель указывает правильную страницу."
+      - "🖼 mostrar [мостра́р] — показывать {forms: muestro muestras muestra mostramos muestran} :: Te muestro mis notas. — Я показываю тебе свои записи."
+      - "🚫 faltar [фальта́р] — отсутствовать (faltar a); не хватать :: Nunca falto a clase de español. — Я никогда не пропускаю урок испанского."
+    blocks:
+      - learn: [apuntar, repasar, corregir, borrar]
+      - tip:
+          id: faltar_a
+          text: "«Пропустить занятие / отсутствовать на» — **faltar a**: _Hoy Ana falta a clase._ Второе значение **faltar** — «не хватать» (работает как _gustar_): _Me falta un boli._"
+      - learn: [copiar, indicar, mostrar, faltar]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: consejo
+          items:
+            - say: "Apunto las palabras nuevas y las repaso cada día."
+              q: "Что делает ученик?"
+              options: "записывает новые слова и повторяет их каждый день | списывает диктант | пропускает занятия"
+              noaudio: {q: "Что делает ученик: «Apunto las palabras nuevas y las repaso cada día.»?", options: "записывает новые слова и повторяет их каждый день | списывает диктант | пропускает занятия"}
+            - say: "Nunca falto a clase porque me encanta aprender."
+              q: "Почему говорящий не пропускает уроки?"
+              options: "потому что обожает учиться | потому что боится ошибок | потому что нужно стирать с доски"
+              noaudio: {q: "Что значит «Nunca falto a clase porque me encanta aprender.»?", options: "потому что обожает учиться | потому что боится ошибок | потому что нужно стирать с доски"}
+            - q: "Какой глагол значит «исправлять»?"
+              options: "corregir | borrar | copiar"
+            - q: "Какой глагол значит «указывать»?"
+              options: "indicar | faltar | repasar"
+      - match:
+          title: "Соедините пары"
+          pairs:
+            - "apuntar — записывать"
+            - "repasar — повторять"
+            - "corregir — исправлять"
+            - "copiar — копировать, списывать"
+            - "mostrar — показывать"
+            - "faltar a — пропускать, отсутствовать на"
+      - write:
+          title: "Напишите по-испански"
+          format: глагол или фраза
+          skill: consejo
+          items:
+            - "повторять => repasar"
+            - "копировать => copiar"
+            - "указывать => indicar"
+            - "стирать => borrar"
+    allow: [cada, día]
+
+  - id: vocab_progreso_a2
+    kind: vocab
+    title: "Прогресс в языке (castellano, poco a poco, comenzar, acabar)"
+    goal: говорить о прогрессе (poco a poco, comenzar, acabar de, continuar, resultado, voz, carnet, clases particulares)
+    version: 2
+    vocab:
+      - "🇪🇸 el castellano [кастэйа́но] — испанский (кастильский) язык :: En España muchos llaman castellano al español. — В Испании многие называют испанский кастильским."
+      - "📈 el resultado [рэсульта́до] — результат :: Estoy muy contento con el resultado. — Я очень доволен результатом."
+      - "🗣 la voz [боθ] — голос (en voz alta — вслух) :: Leo el texto en voz alta para practicar. — Я читаю текст вслух, чтобы практиковаться."
+      - "🪪 el carnet [карнэ́т] — удостоверение (carnet de estudiante / de conducir) :: Tengo el carnet de estudiante. — У меня есть студенческий билет."
+      - "▶️ comenzar [комэнθа́р] — начинать {forms: comienzo comienzas comienza comenzamos comienzan} :: Comienzo a entender casi todo. — Я начинаю понимать почти всё."
+      - "🏁 acabar [акаба́р] — заканчивать (acabar de + инф. — только что сделать) :: Acabo de terminar el ejercicio. — Я только что закончил упражнение."
+      - "⏭ continuar [континуа́р] — продолжать :: Continuamos estudiando poco a poco. — Мы продолжаем учиться понемногу."
+      - "🐢 poco a poco [по́ко а по́ко] — понемногу, постепенно :: Poco a poco hablo mejor. — Понемногу я говорю лучше."
+    blocks:
+      - learn: [el castellano, el resultado, la voz, el carnet]
+      - tip:
+          id: acabar_de_tip
+          text: "**acabar de + инфинитив** — одна из самых частых перифраз в Испании: означает «только что сделать что-то»: _Acabo de repasar el tema._ _Acabamos de estudiar._ А **en voz alta** — «вслух»."
+      - learn: [comenzar, acabar, continuar, poco a poco]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: consejo
+          items:
+            - say: "Acabo de leer el artículo en voz alta."
+              q: "Что только что сделал говорящий?"
+              options: "только что прочитал статью вслух | начал учить кастильский | получил водительские права"
+              noaudio: {q: "Что значит «Acabo de leer el artículo en voz alta.»?", options: "только что прочитал статью вслух | начал учить кастильский | получил водительские права"}
+            - say: "Poco a poco tengo mejores resultados en castellano."
+              q: "Как идут дела с испанским?"
+              options: "понемногу результаты становятся лучше | он бросил учиться | он только начал"
+              noaudio: {q: "Что значит «Poco a poco tengo mejores resultados en castellano.»?", options: "понемногу результаты становятся лучше | он бросил учиться | он только начал"}
+            - q: "Как сказать «студенческий билет»?"
+              options: "el carnet de estudiante | el carnet de conducir | el resultado"
+            - q: "Синоним глагола «empezar» (начинать):"
+              options: "comenzar | acabar | continuar"
+      - match:
+          title: "Соедините пары"
+          pairs:
+            - "el castellano — кастильский (испанский)"
+            - "el resultado — результат"
+            - "en voz alta — вслух"
+            - "comenzar — начинать"
+            - "continuar — продолжать"
+            - "poco a poco — понемногу"
+      - write:
+          title: "Напишите по-испански"
+          format: слово или фраза
+          skill: consejo
+          items:
+            - "удостоверение => el carnet | carnet"
+            - "продолжать => continuar"
+            - "Я только что закончил. => Acabo de terminar | Acabo de acabar"
+    allow: [ejercicio, mejores, mejor, particulares, clases]
+
+  - id: drill_espanol
+    kind: practice
+    title: "Тренажёр: оценки сложности, наречия на -mente и частные уроки"
+    goal: использовать прилагательные оценки (exacto, falso, simple, sencillo, complicado, común, singular), наречие exactamente и las clases particulares
+    version: 2
+    vocab:
+      - "🎯 exacto/a [экса́кто, экса́кта] — точный (exactamente — точно, ровно) :: Esta es la respuesta exacta. — Это точный ответ."
+      - "🚫 falso/a [фа́льсо, фа́льса] — ложный, неверный :: Esta frase es falsa. — Эта фраза неверная."
+      - "✨ sencillo/a [сэнθи́йо, сэнθи́йа] — простой, несложный :: Es una regla muy sencilla. — Это очень простое правило."
+      - "🔹 simple [си́мплэ] — простой :: Es una idea muy simple. — Это очень простая идея."
+      - "🧩 complicado/a [комплика́до, комплика́да] — сложный, запутанный :: Este tema es un poco complicado. — Эта тема немного сложная."
+      - "🤝 común [кому́н] — общий, распространённый :: Es un error muy común. — Это очень частая ошибка."
+      - "1️⃣ singular [сингула́р] — единственное число (грам.) :: «Libro» está en singular. — «Libro» стоит в единственном числе."
+      - "👩‍🏫 las clases particulares [кла́сэс партикула́рэс] — частные уроки :: Tomo clases particulares de español. — Я беру частные уроки испанского."
+    blocks:
+      - learn: [exacto/a, falso/a, sencillo/a, simple]
+      - tip:
+          id: mente_adv
+          text: "Наречия образа действия образуются от формы женского рода прилагательного + **-mente**: _exacta → **exactamente**_, _normal → normalmente_. Ударение основы сохраняется!"
+      - learn: [complicado/a, común, singular, las clases particulares]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: me_cuesta
+          items:
+            - say: "Es un error muy común, pero la regla es sencilla."
+              q: "О чём идёт речь?"
+              options: "о частой ошибке и простом правиле | о сложной литературе | о частных уроках"
+              noaudio: {q: "Что значит «Es un error muy común, pero la regla es sencilla.»?", options: "о частой ошибке и простом правиле | о сложной литературе | о частных уроках"}
+            - say: "Tomo clases particulares desde hace exactamente dos meses."
+              q: "Как давно человек берёт частные уроки?"
+              options: "ровно два месяца | два года назад | через два месяца"
+              skill: desde_hace
+              noaudio: {q: "Что значит «Tomo clases particulares desde hace exactamente dos meses.»?", options: "ровно два месяца | два года назад | через два месяца"}
+            - q: "Антоним слова «sencillo» (простой):"
+              options: "complicado | exacto | simple"
+            - q: "В каком числе стоит слово «libro»?"
+              options: "en singular | en femenino | en gerundio"
+      - match:
+          title: "Соедините пары"
+          pairs:
+            - "exacto — точный"
+            - "falso — ложный, неверный"
+            - "simple — простой"
+            - "complicado — сложный"
+            - "singular — единственное число"
+            - "las clases particulares — частные уроки"
+      - write:
+          title: "Переведите на испанский"
+          format: слово или фраза
+          skill: me_cuesta
+          items:
+            - "точно, ровно => exactamente"
+            - "Это очень частая ошибка. => Es un error muy común | Es un error común"
+            - "Эта тема сложная. => Este tema es complicado | El tema es complicado"
+      - build:
+          title: "Соберите фразу"
+          skill: desde_hace
+          items:
+            - {es: "Tomo clases particulares desde hace seis meses.", ru: "Я беру частные уроки уже шесть месяцев.", extra: [para]}
+    allow: [exactamente, tema]
+
   - id: quiz
     kind: quiz
     title: "Тест: El español y yo"
-    goal: проверить цели темы — срок и цель, saber и conocer, трудности, советы, анкета
-    version: 2
+    goal: проверить цели темы — срок и цель, saber и conocer, трудности, советы, учёба и анкета
+    version: 3
     check: soft
-    allow: [García]
+    allow: [García, exactamente]
     blocks:
-      - "Это тест по теме «El español y yo»: двенадцать заданий."
+      - "Это тест по теме «El español y yo»."
       - cando:
           - "сказать, как давно и с какого времени: desde, desde hace, hace… que"
           - "объяснить причину и цель: porque, para + инфинитив"
           - "различать saber и conocer"
-          - "сказать, что вам трудно, и дать совет"
+          - "сказать, что вам трудно, дать совет и использовать учебную лексику (traducir, repasar, apuntar, acabar de)"
           - "понять фамилию, продиктованную по буквам"
       - write:
           title: Диктант
@@ -1184,6 +1521,11 @@ lessons:
               skill: deletrear
               explain: "Ge — G, ce — C: García."
               noaudio: {q: "Какую фамилию диктуют: «ge, a, erre, ce, i, a»?", options: "García | Jarcía | Garzía"}
+            - say: "Acabo de repasar las reglas en voz alta."
+              q: "Что только что сделал говорящий?"
+              options: "только что повторил правила вслух | только что пропустил урок | только что стёр текст"
+              skill: consejo
+              noaudio: {q: "Что значит «Acabo de repasar las reglas en voz alta.»?", options: "только что повторил правила вслух | только что пропустил урок | только что стёр текст"}
       - write:
           title: Вставьте слово
           format: одно или два слова
@@ -1197,6 +1539,10 @@ lessons:
               a: "sé"
               skill: saber_conocer
               explain: "Знать факт — saber: no sé."
+            - q: "(yo, traducir) ___ un artículo."
+              a: "Traduzco | traduzco"
+              skill: me_cuesta
+              explain: "traducir в форме yo → traduzco."
       - write:
           title: Скажите по-другому
           format: начните с Hace
@@ -1236,3 +1582,7 @@ lessons:
         options: "адрес | фамилия | почта"
         explain: "La dirección — адрес; фамилия — el apellido, почта — el correo electrónico."
         skill: datos_personales
+      - q: "Что значит «Acabo de terminar»?"
+        options: "Я только что закончил. | Я собираюсь закончить. | Я всегда заканчиваю."
+        explain: "acabar de + инфинитив означает «только что сделать что-то»."
+        skill: consejo

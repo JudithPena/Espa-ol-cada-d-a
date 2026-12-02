@@ -1009,19 +1009,289 @@ lessons:
               sample: "Nací en Kiev en 1990. Crecí allí y estudié en la universidad. A los veintidós años empecé a trabajar en una oficina. Hace dos años me mudé a Valencia. Ahora estudio español y trabajo en un hotel."
               sample_ru: "Я родился в Киеве в 1990 году. Вырос там и учился в университете. В двадцать два года начал работать в офисе. Два года назад переехал в Валенсию. Сейчас учу испанский и работаю в гостинице."
 
+  - id: vocab_historia_a2
+    kind: vocab
+    title: "История и эпохи (nacimiento, guerra, paz, rey, palacio)"
+    goal: говорить об исторических событиях и биографиях (nacimiento, muerte, guerra, paz, rey, reina, palacio, real)
+    version: 2
+    vocab:
+      - "👶 el nacimiento [наθимьэ́нто] — рождение :: El nacimiento de mi hija fue en 2020. — Рождение моей дочери было в 2020 году."
+      - "🕯 la muerte [муэ́ртэ] — смерть :: Después de su muerte, abrieron un museo. — После его смерти открыли музей."
+      - "⚔️ la guerra [гэ́рра] — война :: Mi abuelo nació antes de la guerra. — Мой дедушка родился до войны."
+      - "🕊 la paz [паθ] — мир, покой :: Todos queremos vivir en paz. — Все мы хотим жить в мире."
+      - "👑 el rey [рэй] — король {pl: reyes} :: El rey vivió en este palacio. — Король жил в этом дворце."
+      - "👸 la reina [рэ́йна] — королева :: La reina visitó la universidad en 1995. — Королева посетила университет в 1995 году."
+      - "🏰 el palacio [пала́θьо] — дворец :: Visitamos el Palacio Real de Madrid. — Мы посетили Королевский дворец в Мадриде."
+      - "👑 real [рэа́ль] — королевский; реальный :: El teatro real es muy famoso. — Королевский театр очень знаменит."
+    blocks:
+      - learn: [el nacimiento, la muerte, la guerra, la paz]
+      - learn: [el rey, la reina, el palacio, real]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: vida
+          items:
+            - say: "En 2018 visitamos el Palacio Real de Madrid."
+              q: "Что они посетили в 2018 году?"
+              options: "Королевский дворец в Мадриде | университет | музей войны"
+              noaudio: {q: "Что они посетили: «En 2018 visitamos el Palacio Real de Madrid.»?", options: "Королевский дворец в Мадриде | университет | музей войны"}
+            - say: "El nacimiento del pintor fue en mil ochocientos ochenta y uno."
+              q: "О каком событии идёт речь?"
+              options: "о рождении художника в 1881 году | о смерти короля | о войне"
+              skill: anos
+              noaudio: {q: "О чём речь: «El nacimiento del pintor fue en mil ochocientos ochenta y uno.»?", options: "о рождении художника в 1881 году | о смерти короля | о войне"}
+            - q: "Антоним слова «la guerra» (война):"
+              options: "la paz | la muerte | el palacio"
+      - match:
+          title: "Соедините пары"
+          pairs:
+            - "el nacimiento — рождение"
+            - "la muerte — смерть"
+            - "la guerra — война"
+            - "la paz — мир, покой"
+            - "el rey — король"
+            - "el palacio — дворец"
+      - write:
+          title: "Напишите с артиклем"
+          format: артикль + слово
+          skill: vida
+          items:
+            - "рождение => el nacimiento"
+            - "мир (покой) => la paz"
+            - "королева => la reina"
+            - "дворец => el palacio"
+    allow: [pintor, famosos, famoso]
+
+  - id: vocab_ciencia_vida
+    kind: vocab
+    title: "Открытия, наука и события (ciencia, descubrir, inventar, cumplir)"
+    goal: рассказывать о научных открытиях и важных датах в жизни (presidente, científico, ciencia, descubrir, inventar, aparecer, ocurrir, cumplir)
+    version: 2
+    vocab:
+      - "🏛 el presidente / la presidenta [прэсидэ́нтэ, прэсидэ́нта] — президент, председатель :: El presidente habló en la televisión. — Президент выступил по телевидению."
+      - "🔬 el científico / la científica [θьэнти́фико, θьэнти́фика] — учёный / учёная; научный :: Marie Curie fue una gran científica. — Мария Кюри была великой учёной."
+      - "🧪 la ciencia [θьэ́нθья] — наука :: Me interesa mucho la ciencia. — Меня очень интересует наука."
+      - "🔭 descubrir [дэскубри́р] — открывать, обнаруживать :: Colón descubrió América en 1492. — Колумб открыл Америку в 1492 году."
+      - "💡 inventar [имбэнта́р] — изобретать, придумывать :: ¿Quién inventó el teléfono? — Кто изобрёл телефон?"
+      - "✨ aparecer [апарэθэ́р] — появляться :: La noticia apareció en todos los diarios. — Новость появилась во всех газетах."
+      - "⚡ ocurrir [окурри́р] — происходить, случаться :: ¿Qué ocurrió ayer en la oficina? — Что произошло вчера в офисе?"
+      - "🎂 cumplir [кумпли́р] — исполняться (о возрасте); выполнять :: El mes pasado cumplí treinta años. — В прошлом месяце мне исполнилось тридцать лет."
+    blocks:
+      - learn: [el presidente / la presidenta, el científico / la científica, la ciencia, descubrir]
+      - tip:
+          id: cumplir_anos
+          text: "«Мне исполнилось 20 лет» по-испански говорят с глаголом **cumplir**: _Cumplí veinte años._ _El domingo mi padre cumple sesenta años._"
+      - learn: [inventar, aparecer, ocurrir, cumplir]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: vida
+          items:
+            - say: "El sábado pasado mi hermana cumplió veinticinco años."
+              q: "Какое событие произошло в прошлую субботу?"
+              options: "сестре исполнилось 25 лет | сестра изобрела метод | сестра появилась в новостях"
+              noaudio: {q: "Что произошло: «El sábado pasado mi hermana cumplió veinticinco años.»?", options: "сестре исполнилось 25 лет | сестра изобрела метод | сестра появилась в новостях"}
+            - say: "La científica descubrió algo muy importante."
+              q: "Что сделала учёная?"
+              options: "открыла нечто очень важное | написала роман | поехала во дворец"
+              noaudio: {q: "Что сделала учёная: «La científica descubrió algo muy importante.»?", options: "открыла нечто очень важное | написала роман | поехала во дворец"}
+            - q: "Что значит «¿Qué ocurrió?»?"
+              options: "Что произошло? | Кто изобрёл? | Сколько тебе исполнилось?"
+      - match:
+          title: "Соедините пары"
+          pairs:
+            - "el presidente — президент"
+            - "el científico — учёный"
+            - "la ciencia — наука"
+            - "descubrir — открывать, обнаруживать"
+            - "inventar — изобретать"
+            - "aparecer — появляться"
+      - write:
+          title: "Напишите по-испански"
+          format: глагол или фраза
+          skill: vida
+          items:
+            - "изобретать => inventar"
+            - "происходить => ocurrir"
+            - "Вчера мне исполнилось двадцать лет. => Ayer cumplí veinte años | Ayer cumplí 20 años | Cumplí veinte años ayer"
+    allow: [Marie, Curie, Colón, América, importante, gran]
+
+  - id: vocab_decisiones
+    kind: vocab
+    title: "Решения и жизненный выбор (decidir, conseguir, elegir, intentar)"
+    goal: рассказывать о решениях и достижениях в прошлом (decidir, conseguir, elegir, escoger, intentar, dedicarse, presentarse, mandar)
+    version: 2
+    vocab:
+      - "🧭 decidir [дэθиди́р] — решать :: Decidí mudarme a Valencia en 2021. — Я решил переехать в Валенсию в 2021 году."
+      - "🏅 conseguir [консэги́р] — добиваться, получать {forms: consigo consigues consigue conseguimos consiguen consiguió consiguieron} :: Por fin conseguí un trabajo bueno. — Наконец-то я получил хорошую работу."
+      - "✅ elegir [элэхи́р] — выбирать {forms: elijo eliges elige elegimos eligen eligió eligieron} :: Elegimos esta universidad por su buen nivel. — Мы выбрали этот университет за хороший уровень."
+      - "🎯 escoger [эскохэ́р] — выбирать :: Escogí un curso de español en Madrid. — Я выбрал курс испанского в Мадриде."
+      - "💪 intentar [интэнта́р] — пытаться, пробовать :: Intenté hablar español desde el primer día. — Я пытался говорить по-испански с первого дня."
+      - "💼 dedicarse [дэдика́рсэ] — заниматься (профессией), посвящать себя :: Mi tío se dedicó a la música. — Мой дядя посвятил себя музыке."
+      - "📝 presentarse [прэсэнта́рсэ] — являться (на экзамен), представляться :: Me presenté al examen en junio. — Я пришёл сдавать экзамен в июне."
+      - "📨 mandar [манда́р] — посылать, отправлять; отдавать (в школу) :: Mis padres me mandaron al colegio a los seis años. — Родители отдали меня в школу в шесть лет."
+    blocks:
+      - learn: [decidir, conseguir, elegir, escoger]
+      - tip:
+          id: elegir_ir
+          text: "Глаголы **elegir** и **conseguir** в 3-м лице Indefinido меняют `e → i`: **eligió / eligieron**, **consiguió / consiguieron**. Синонимы «выбирать» — **elegir** и **escoger**."
+      - learn: [intentar, dedicarse, presentarse, mandar]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: etapas
+          items:
+            - say: "Por fin consiguió el trabajo que quería."
+              q: "Что случилось?"
+              options: "наконец-то получил работу | переехал в другой город | бросил учёбу"
+              noaudio: {q: "Что значит «Por fin consiguió el trabajo que quería.»?", options: "наконец-то получил работу | переехал в другой город | бросил учёбу"}
+            - say: "Decidí dedicarme a la ciencia y me presenté en la facultad."
+              q: "Какое решение принял говорящий?"
+              options: "посвятить себя науке и поступать на факультет | поехать на пикник | работать переводчиком"
+              noaudio: {q: "Что решил говорящий: «Decidí dedicarme a la ciencia y me presenté en la facultad.»?", options: "посвятить себя науке и поступать на факультет | поехать на пикник | работать переводчиком"}
+            - q: "Форма «él» в Indefinido от «elegir»:"
+              options: "eligió | elegió | elige"
+      - match:
+          title: "Соедините пары"
+          pairs:
+            - "decidir — решать"
+            - "conseguir — добиваться, получать"
+            - "escoger — выбирать"
+            - "intentar — пытаться"
+            - "dedicarse — заниматься, посвящать себя"
+            - "mandar — посылать, отдавать"
+      - write:
+          title: "Напишите по-испански"
+          format: глагол или фраза
+          skill: etapas
+          items:
+            - "пытаться => intentar"
+            - "выбирать => elegir | escoger"
+            - "Я решил(а) учить испанский. => Decidí estudiar español | Yo decidí estudiar español"
+    allow: [nivel, curso, quería, mudarme, dedicarme]
+
+  - id: vocab_correo_etapas
+    kind: vocab
+    title: "Документы, почта и возрасты (documento, sello, buzón, adolescente)"
+    goal: назвать почту, документы и этапы возраста (documento, sello, agenda, fax, buzón, cartero, adolescente, adulto)
+    version: 2
+    vocab:
+      - "📄 el documento [докумэ́нто] — документ :: Mandé todos los documentos por correo. — Я отправил все документы по почте."
+      - "📮 el sello [сэ́йо] — почтовая марка; печать :: Compré dos sellos para las cartas. — Я купил две марки для писем."
+      - "📒 la agenda [ахэ́нда] — ежедневник, дневник :: Apunté la fecha en mi agenda. — Я записал дату в свой ежедневник."
+      - "📠 el fax [факс] — факс :: En 1995 la gente mandó documentos por fax. — В 1995 году люди отправляли документы по факсу."
+      - "📬 el buzón [буθо́н] — почтовый ящик {pl: buzones} :: Eché la carta al buzón ayer. — Вчера я опустил письмо в почтовый ящик."
+      - "📬 el cartero / la cartera [картэ́ро, картэ́ра] — почтальон :: El cartero trajo una carta importante. — Почтальон принёс важное письмо."
+      - "🧑 el adolescente / la adolescente [адолэсθэ́нтэ] — подросток :: El adolescente escuchó música rock. — Подросток слушал рок-музыку."
+      - "🧑 adulto/a [аду́льто, аду́льта] — взрослый :: Es un curso para adultos. — Это курс для взрослых."
+    blocks:
+      - learn: [el documento, el sello, la agenda, el fax]
+      - learn: [el buzón, el cartero / la cartera, el adolescente / la adolescente, adulto/a]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: hace_atras
+          items:
+            - say: "El cartero trajo los documentos hace dos días."
+              q: "Когда почтальон принёс документы?"
+              options: "два дня назад | через два дня | две недели назад"
+              noaudio: {q: "Когда почтальон принёс документы: «El cartero trajo los documentos hace dos días.»?", options: "два дня назад | через два дня | две недели назад"}
+            - say: "Compré un sello y eché la tarjeta postal al buzón."
+              q: "Что сделал говорящий?"
+              options: "купил марку и опустил открытку в почтовый ящик | отправил факс | записал дату в ежедневник"
+              noaudio: {q: "Что он сделал: «Compré un sello y eché la tarjeta postal al buzón.»?", options: "купил марку и опустил открытку в почтовый ящик | отправил факс | записал дату в ежедневник"}
+            - q: "Кто такой «el adolescente»?"
+              options: "подросток | взрослый | почтальон"
+      - match:
+          title: "Соедините пары"
+          pairs:
+            - "el documento — документ"
+            - "el sello — марка, печать"
+            - "el fax — факс"
+            - "el buzón — почтовый ящик"
+            - "el cartero — почтальон"
+            - "adulto — взрослый"
+      - write:
+          title: "Напишите с артиклем"
+          format: артикль + слово
+          skill: vida
+          items:
+            - "документ => el documento"
+            - "ежедневник => la agenda"
+            - "почтовый ящик => el buzón"
+            - "подросток => el adolescente | la adolescente"
+    allow: [cartas, carta, eché, importante, curso, libro, telefónico]
+
+  - id: drill_vida
+    kind: practice
+    title: "Тренажёр: хронология, неправильные основы Indefinido и связки времени"
+    goal: отработать маркеры времени и слова (anciano, echar, siguiente, pronto, enseguida, rato, único, gran) вместе с особыми глаголами Indefinido
+    version: 2
+    vocab:
+      - "👴 el anciano / la anciana [анθья́но, анθья́на] — пожилой человек, старик :: El anciano contó su vida entera. — Пожилой человек рассказал всю свою жизнь."
+      - "📤 echar [эча́р] — бросать, опускать (в ящик), добавлять :: Eché las cartas al correo. — Я отправил письма по почте."
+      - "⏭ siguiente [сигьэ́нтэ] — следующий (al día siguiente — на следующий день) :: Al día siguiente fuimos a Sevilla. — На следующий день мы поехали в Севилью."
+      - "⏱ pronto [про́нто] — скоро, рано :: Llegamos muy pronto a la estación. — Мы приехали на вокзал очень рано."
+      - "⚡ enseguida [энсэги́да] — сразу же, тотчас :: Me respondió enseguida. — Он ответил мне сразу же."
+      - "⏳ el rato [ра́то] — промежуток времени, немного времени :: Hablamos un rato en la cafetería. — Мы немного поговорили в кофейне."
+      - "1️⃣ único/a [у́нико, у́ника] — единственный, уникальный :: Es mi única hermana. — Это моя единственная сестра."
+      - "🌟 gran [гран] — великий, большой (перед сущ. ед. ч.) :: Fue una gran noticia para todos. — Это была отличная новость для всех."
+    blocks:
+      - learn: [el anciano / la anciana, echar, siguiente, pronto]
+      - tip:
+          id: gran_grande
+          text: "Прилагательное **grande** перед существительным в единственном числе сокращается до **gran** (для обоих родов!): _un gran científico_, _una gran ciudad_. А «в конце (месяца/года)» — **a finales de**: _a finales de junio_."
+      - learn: [enseguida, el rato, único/a, gran]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: pret_irregular_dos
+          items:
+            - say: "Llegué a Madrid a finales de mayo y al día siguiente conseguí trabajo."
+              q: "Когда говорящий получил работу?"
+              options: "на следующий день после приезда | через год | за месяц до приезда"
+              noaudio: {q: "Когда он получил работу: «Llegué a Madrid a finales de mayo y al día siguiente conseguí trabajo.»?", options: "на следующий день после приезда | через год | за месяц до приезда"}
+            - say: "Nos dijo la verdad enseguida y hablamos un rato."
+              q: "Как быстро он сказал правду?"
+              options: "сразу же | на следующий день | никогда"
+              noaudio: {q: "Как быстро он сказал правду: «Nos dijo la verdad enseguida y hablamos un rato.»?", options: "сразу же | на следующий день | никогда"}
+            - q: "«Великий художник»: un ___ artista."
+              options: "gran | grande | grandes"
+              explain: "Перед существительным ед. ч. grande сокращается до gran."
+      - match:
+          title: "Соедините пары"
+          pairs:
+            - "el anciano — пожилой человек, старик"
+            - "echar — опускать, бросать"
+            - "siguiente — следующий"
+            - "pronto — скоро, рано"
+            - "enseguida — сразу же"
+            - "único — единственный"
+      - write:
+          title: "Поставьте глагол в Indefinido"
+          format: одна форма глагола
+          skill: pret_irregular_dos
+          items:
+            - "Ayer no (yo, poder) ___ venir. => pude"
+            - "Mi abuelo (traer) ___ el libro telefónico. => trajo"
+            - "Ellos (traducir) ___ el documento enseguida. => tradujeron"
+            - "Al día siguiente (nosotros, venir) ___ pronto. => vinimos"
+      - build:
+          title: "Соберите фразы"
+          skill: hace_atras
+          items:
+            - {es: "A finales de año decidí mudarme a Valencia.", ru: "В конце года я решил переехать в Валенсию.", extra: [desde]}
+            - {es: "Fue un gran día y hablamos un buen rato.", ru: "Это был отличный день, и мы хорошо поговорили.", extra: [grande]}
+    allow: [contó, entera, cartas, finales, telefónico, mudarme, tradujeron]
+
   - id: quiz
     kind: quiz
     title: "Тест: Una vida"
-    goal: проверить цели темы — биография, годы, hace и особые глаголы
-    version: 2
+    goal: проверить цели темы — биография, годы, hace, история и особые глаголы
+    version: 3
     check: soft
     blocks:
-      - "Это тест по теме «Una vida»: тринадцать заданий."
+      - "Это тест по теме «Una vida»."
       - cando:
-          - "рассказать о жизни: nació, creció, se casó, se mudó, murió"
+          - "рассказать о жизни и истории: nació, creció, se casó, se mudó, cumplió, descubrió, murió"
           - "назвать год и понять его на слух"
-          - "сказать, когда это было: en 1990, a los veinte años, hace dos años"
-          - "использовать pude, quise, vine, dije"
+          - "сказать, когда это было: en 1990, a los veinte años, hace dos años, al día siguiente, a finales de"
+          - "использовать pude, quise, vine, dije, traje, traduje"
       - write:
           title: Запишите год цифрами
           format: год цифрами
@@ -1043,6 +1313,11 @@ lessons:
               options: "Они поженились десять лет назад. | Они женаты уже десять лет. | Они поженятся через десять лет."
               skill: hace_atras
               noaudio: {q: "Что значит «Se casaron hace diez años»?", options: "Они поженились десять лет назад. | Они женаты уже десять лет. | Они поженятся через десять лет."}
+            - say: "Al día siguiente decidió mudarse y consiguió un piso."
+              q: "Когда он принял решение переехать?"
+              options: "на следующий день | год назад | в конце года"
+              skill: etapas
+              noaudio: {q: "Что значит «Al día siguiente decidió mudarse y consiguió un piso.»?", options: "на следующий день | год назад | в конце года"}
       - write:
           title: Поставьте глагол в прошедшее время
           format: одна форма глагола
@@ -1061,6 +1336,9 @@ lessons:
             - q: "Mi hermano (mudarse) se ___ a Barcelona."
               a: "mudó"
               skill: etapas
+            - q: "El científico (descubrir) ___ algo nuevo."
+              a: "descubrió"
+              skill: vida
       - write:
           title: Скажите по-испански
           format: фраза по-испански
@@ -1093,3 +1371,8 @@ lessons:
         options: "por | para | a"
         explain: "Por primera vez — «впервые»."
         skill: hace_atras
+      - q: "Un ___ palacio (перед сущ. ед. ч.):"
+        options: "gran | grande | grandes"
+        explain: "Перед существительным в единственном числе grande сокращается до gran."
+        skill: vida
+    allow: [mudarse, finales, traduje]

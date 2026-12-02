@@ -772,17 +772,337 @@ lessons:
               sample: "He estado en Italia. Fui en 2019 con mi familia. Visitamos Roma y comimos muy bien. Me encantó la ciudad: es antigua y preciosa. Todavía no he estado en México, pero quiero ir."
               sample_ru: "Я был в Италии. Ездил в 2019 году с семьёй. Мы посетили Рим и очень вкусно ели. Город мне очень понравился: он старинный и прекрасный. В Мексике я ещё не был, но хочу поехать."
 
+  - id: vocab_casa_a2
+    kind: vocab
+    title: "Дом и комнаты подробно (chalet, despacho, pasillo, escritorio)"
+    goal: описать дом и интерьер (escritorio, pasillo, chalet, despacho, sala, mesita de noche, alfombra, almohada)
+    version: 2
+    vocab:
+      - "🏡 el chalet [чалэ́] — загородный дом, коттедж (также el chalé) :: Este año hemos comprado un chalet en el campo. — В этом году мы купили загородный дом."
+      - "🚪 el pasillo [паси́йо] — коридор :: El pasillo es largo y tiene mucha luz. — Коридор длинный и светлый."
+      - "💼 el despacho [дэспа́чо] — кабинет :: Hoy he trabajado en el despacho. — Сегодня я работал в кабинете."
+      - "🛋 la sala [са́ла] — зал (la sala de estar — гостиная) :: Nos hemos reunido en la sala de estar. — Мы собрались в гостиной."
+      - "🖥 el escritorio [эскрито́рьо] — письменный стол :: He puesto el ordenador encima del escritorio. — Я поставил компьютер на письменный стол."
+      - "🛏 la mesita de noche [мэси́та дэ но́чэ] — прикроватная тумбочка :: El libro está en la mesita de noche. — Книга лежит на прикроватной тумбочке."
+      - "🧶 la alfombra [альфо́мбра] — ковёр :: Hemos comprado una alfombra muy bonita. — Мы купили очень красивый ковёр."
+      - "🛏 la almohada [альмоа́да] — подушка :: Esta almohada es muy cómoda. — Эта подушка очень удобная."
+    blocks:
+      - learn: [el chalet, el pasillo, el despacho, la sala]
+      - learn: [el escritorio, la mesita de noche, la alfombra, la almohada]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: perf_indef
+          items:
+            - say: "Hoy he trabajado todo el día en el despacho."
+              q: "Где говорящий работал сегодня?"
+              options: "в кабинете | в коридоре | в загородном доме"
+              noaudio: {q: "Где он работал: «Hoy he trabajado todo el día en el despacho.»?", options: "в кабинете | в коридоре | в загородном доме"}
+            - say: "Ayer compramos una alfombra para la sala de estar."
+              q: "Что они купили вчера?"
+              options: "ковёр для гостиной | подушку для спальни | письменный стол"
+              noaudio: {q: "Что они купили: «Ayer compramos una alfombra para la sala de estar.»?", options: "ковёр для гостиной | подушку для спальни | письменный стол"}
+            - q: "Что стоит рядом с кроватью?"
+              options: "la mesita de noche | el pasillo | el chalet"
+      - match:
+          title: "Соедините пары"
+          pairs:
+            - "el chalet — загородный дом"
+            - "el pasillo — коридор"
+            - "el despacho — кабинет"
+            - "el escritorio — письменный стол"
+            - "la alfombra — ковёр"
+            - "la almohada — подушка"
+      - write:
+          title: "Напишите с артиклем"
+          format: артикль + слово
+          skill: perf_indef
+          items:
+            - "гостиная (sala) => la sala de estar | la sala"
+            - "прикроватная тумбочка => la mesita de noche"
+            - "кабинет => el despacho"
+            - "подушка => la almohada"
+    allow: [chalé, luz, reunido]
+
+  - id: vocab_bano_cocina
+    kind: vocab
+    title: "Ванная, текстиль и уют (aseo, bañera, espejo, cortina, toalla)"
+    goal: назвать предметы ванной, спальни и быта (aseo, bañera, lavabo, espejo, cortina, manta, mantel, toalla)
+    version: 2
+    vocab:
+      - "🚻 el aseo [асэ́о] — туалет, уборная :: Perdone, ¿dónde está el aseo? — Извините, где туалет?"
+      - "🛁 la bañera [баньэ́ра] — ванна :: En el baño hay una bañera grande. — В ванной комнате есть большая ванна."
+      - "🚰 el lavabo [лаба́бо] — умывальник, раковина :: El espejo está encima del lavabo. — Зеркало висит над раковиной."
+      - "🪞 el espejo [эспэ́хо] — зеркало :: Me he mirado en el espejo. — Я посмотрел(а) в зеркало."
+      - "🪟 la cortina [корти́на] — штора, занавеска :: He abierto las cortinas esta mañana. — Этим утром я открыл шторы."
+      - "🧣 la manta [ма́нта] — одеяло, плед :: Hace frío, necesito una manta. — Холодно, мне нужно одеяло."
+      - "🍽 el mantel [мантэ́ль] — скатерть :: He puesto un mantel blanco en la mesa. — Я постелил белую скатерть на стол."
+      - "🧻 la toalla [тоа́йа] — полотенце :: ¿Has visto las toallas limpias? — Ты видел чистые полотенца?"
+    blocks:
+      - learn: [el aseo, la bañera, el lavabo, el espejo]
+      - learn: [la cortina, la manta, el mantel, la toalla]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: participios
+          items:
+            - say: "Ya he puesto el mantel y he abierto las cortinas."
+              q: "Что уже сделал говорящий?"
+              options: "постелил скатерть и открыл шторы | помыл ванну | нашёл одеяло"
+              noaudio: {q: "Что сделал говорящий: «Ya he puesto el mantel y he abierto las cortinas.»?", options: "постелил скатерть и открыл шторы | помыл ванну | нашёл одеяло"}
+            - say: "En el baño hay un lavabo nuevo y un espejo grande."
+              q: "Что есть в ванной?"
+              options: "новая раковина и большое зеркало | туалет и плед | ванна и скатерть"
+              noaudio: {q: "Что есть в ванной: «En el baño hay un lavabo nuevo y un espejo grande.»?", options: "новая раковина и большое зеркало | туалет и плед | ванна и скатерть"}
+            - q: "Чем вытираются после душа?"
+              options: "con la toalla | con la manta | con el mantel"
+      - match:
+          title: "Соедините пары"
+          pairs:
+            - "el aseo — туалет"
+            - "la bañera — ванна"
+            - "el lavabo — раковина, умывальник"
+            - "el espejo — зеркало"
+            - "la manta — одеяло"
+            - "la toalla — полотенце"
+      - write:
+          title: "Напишите с артиклем"
+          format: артикль + слово
+          skill: participios
+          items:
+            - "штора => la cortina"
+            - "скатерть => el mantel"
+            - "зеркало => el espejo"
+            - "полотенце => la toalla"
+    allow: [limpias]
+
+  - id: vocab_electrodomesticos
+    kind: vocab
+    title: "Бытовая техника (frigorífico, horno, lavadora, microondas)"
+    goal: назвать домашнюю технику (frigorífico, horno, lavadora, lavavajillas, calefacción, aire acondicionado, microondas, plancha)
+    version: 2
+    vocab:
+      - "🧊 el frigorífico [фригори́фико] — холодильник :: He metido la leche en el frigorífico. — Я поставил молоко в холодильник."
+      - "🔥 el horno [о́рно] — духовка, печь :: Hoy he cocinado pescado al horno. — Сегодня я приготовил рыбу в духовке."
+      - "🧺 la lavadora [лабадо́ра] — стиральная машина :: Esta mañana he puesto la lavadora. — Этим утром я запустил стиральную машину."
+      - "🍽 el lavavajillas [лабабахи́йас] — посудомоечная машина :: El lavavajillas está lleno. — Посудомоечная машина полная."
+      - "🌡 la calefacción [калэфакθьо́н] — отопление :: En invierno encendemos la calefacción. — Зимой мы включаем отопление."
+      - "❄️ el aire acondicionado [а́йрэ акондиθьона́до] — кондиционер :: En verano ponemos el aire acondicionado. — Летом мы включаем кондиционер."
+      - "📡 el microondas [микроо́ндас] — микроволновка :: He calentado la sopa en el microondas. — Я разогрел суп в микроволновке."
+      - "👔 la plancha [пла́нча] — утюг :: Necesito la plancha para la camisa. — Мне нужен утюг для рубашки."
+    blocks:
+      - learn: [el frigorífico, el horno, la lavadora, el lavavajillas]
+      - tip:
+          id: frigo_latam
+          text: "В Испании холодильник называют **la nevera** или **el frigorífico**, в Аргентине и Уругвае — **la heladera**, в Мексике — **el refrigerador**."
+      - learn: [la calefacción, el aire acondicionado, el microondas, la plancha]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: participios
+          items:
+            - say: "Esta mañana he puesto la lavadora y el lavavajillas."
+              q: "Какую технику включил говорящий?"
+              options: "стиральную и посудомоечную машины | духовку и утюг | кондиционер и микроволновку"
+              noaudio: {q: "Какую технику включили: «Esta mañana he puesto la lavadora y el lavavajillas.»?", options: "стиральную и посудомоечную машины | духовку и утюг | кондиционер и микроволновку"}
+            - say: "Hace mucho calor, hemos puesto el aire acondicionado."
+              q: "Что они включили из-за жары?"
+              options: "кондиционер | отопление | духовку"
+              noaudio: {q: "Что они включили: «Hace mucho calor, hemos puesto el aire acondicionado.»?", options: "кондиционер | отопление | духовку"}
+            - q: "Что нужно для глажки рубашки?"
+              options: "la plancha | el horno | el microondas"
+      - match:
+          title: "Соедините пары"
+          pairs:
+            - "el frigorífico — холодильник"
+            - "el horno — духовка"
+            - "la lavadora — стиральная машина"
+            - "el lavavajillas — посудомоечная машина"
+            - "la calefacción — отопление"
+            - "el microondas — микроволновка"
+      - write:
+          title: "Напишите с артиклем"
+          format: артикль + слово
+          skill: participios
+          items:
+            - "кондиционер => el aire acondicionado"
+            - "утюг => la plancha"
+            - "духовка => el horno"
+            - "микроволновка => el microondas"
+    allow: [metido, lleno, encendemos, calentado, heladera, refrigerador]
+
+  - id: vocab_tareas_casa
+    kind: vocab
+    title: "Уборка и дела по дому (limpieza, planchar, fregar, ordenar, aspiradora)"
+    goal: рассказывать о домашних делах в прошлом (limpieza, aspiradora, secador de pelo, mando, planchar, fregar, ordenar, arreglar)
+    version: 2
+    vocab:
+      - "🧹 la limpieza [лимпьэ́θа] — уборка :: Hoy es día de limpieza en casa. — Сегодня дома день уборки."
+      - "🌀 la aspiradora [аспирадо́ра] — пылесос :: He pasado la aspiradora por la alfombra. — Я пропылесосил ковёр."
+      - "💨 el secador de pelo [сэкадо́р дэ пэ́ло] — фен :: He usado el secador de pelo después de ducharme. — Я воспользовался феном после душа."
+      - "📺 el mando [ма́ндо] — пульт (el mando a distancia) :: ¿Dónde has puesto el mando de la tele? — Куда ты положил пульт от телевизора?"
+      - "👕 planchar [планча́р] — гладить (одежду) :: Ayer planché todas las camisas. — Вчера я погладил все рубашки."
+      - "🧽 fregar [фрэга́р] — мыть (посуду, пол) {forms: friego friegas friega fregamos friegan} :: Ya he fregado los platos. — Я уже помыл посуду."
+      - "🗂 ordenar [ордэна́р] — приводить в порядок; приказывать :: Hemos ordenado toda la casa. — Мы прибрали весь дом."
+      - "🔧 arreglar [аррэгла́р] — чинить, приводить в порядок :: Por fin han arreglado la calefacción. — Наконец-то починили отопление."
+    blocks:
+      - learn: [la limpieza, la aspiradora, el secador de pelo, el mando]
+      - learn: [planchar, fregar, ordenar, arreglar]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: perf_indef
+          items:
+            - say: "Hoy es día de limpieza: ya he fregado los platos y he ordenado el salón."
+              q: "Что уже сделано сегодня?"
+              options: "помыта посуда и прибрана гостиная | поглажены рубашки | починен фен"
+              noaudio: {q: "Что сделано сегодня: «Hoy es día de limpieza: ya he fregado los platos y he ordenado el salón.»?", options: "помыта посуда и прибрана гостиная | поглажены рубашки | починен фен"}
+            - say: "Ayer arreglamos la lavadora y pasamos la aspiradora."
+              q: "Что они сделали вчера?"
+              options: "починили стиральную машину и пропылесосили | купили пульт | помыли пол"
+              noaudio: {q: "Что они сделали вчера: «Ayer arreglamos la lavadora y pasamos la aspiradora.»?", options: "починили стиральную машину и пропылесосили | купили пульт | помыли пол"}
+            - q: "Чем сушат волосы после душа?"
+              options: "con el secador de pelo | con la aspiradora | con el mando"
+      - match:
+          title: "Соедините пары"
+          pairs:
+            - "la limpieza — уборка"
+            - "la aspiradora — пылесос"
+            - "el mando — пульт"
+            - "planchar — гладить"
+            - "fregar — мыть посуду/пол"
+            - "arreglar — чинить, приводить в порядок"
+      - write:
+          title: "Напишите по-испански"
+          format: слово или фраза
+          skill: perf_indef
+          items:
+            - "фен => el secador de pelo"
+            - "приводить в порядок => ordenar | arreglar"
+            - "Я уже погладил(а) рубашку. => Ya he planchado la camisa | He planchado la camisa ya"
+    allow: [ducharme, distancia, platos]
+
+  - id: vocab_acciones_hogar
+    kind: vocab
+    title: "Порядок и вещи (recoger, guardar, tirar, sacar, meter, basura)"
+    goal: использовать бытовые глаголы (recoger, guardar, tirar, sacar, meter, encender, llenar) и слова (basura, jabón, cepillo)
+    version: 2
+    vocab:
+      - "🧺 recoger [рэкохэ́р] — убирать, прибирать, забирать :: He recogido mi habitación esta mañana. — Этим утром я прибрал свою комнату."
+      - "🗄 guardar [гуарда́р] — убирать (на место), хранить, прятать :: He guardado los abrigos en el armario. — Я убрал пальто в шкаф."
+      - "🗑 tirar [тира́р] — выбрасывать :: Ayer tiré todos los periódicos viejos. — Вчера я выбросил все старые газеты."
+      - "🐕 sacar [сака́р] — доставать, выносить; выгуливать :: He sacado la basura y he sacado al perro. — Я вынес мусор и выгулял собаку."
+      - "📥 meter [мэтэ́р] — класть, помещать (внутрь) :: He metido las llaves en la mochila. — Я положил ключи в рюкзак."
+      - "💡 encender [энθэндэ́р] — включать (свет/прибор), зажигать {forms: enciendo enciendes enciende encendemos encienden} :: He encendido la luz del pasillo. — Я включил свет в коридоре."
+      - "🗑 la basura [басу́ра] — мусор :: ¿Quién ha sacado la basura hoy? — Кто сегодня вынес мусор?"
+      - "🧼 el jabón [хабо́н] — мыло {pl: jabones} :: No hay jabón en el lavabo. — У раковины нет мыла."
+    blocks:
+      - learn: [recoger, guardar, tirar, sacar]
+      - tip:
+          id: sacar_meter
+          text: "Запомните пару антонимов: **meter** («положить внутрь»: _meter en la mochila_) ↔ **sacar** («достать / вынести / выгулять»: _sacar la basura_, _sacar una foto_, _sacar al perro_)."
+      - learn: [meter, encender, la basura, el jabón]
+      - choose:
+          title: "На слух и по смыслу"
+          skill: participios
+          items:
+            - say: "Ya he sacado la basura y he guardado la ropa en el armario."
+              q: "Что уже сделано?"
+              options: "вынесен мусор и убрана одежда в шкаф | выброшены ключи | включён телевизор"
+              noaudio: {q: "Что сделано: «Ya he sacado la basura y he guardado la ropa en el armario.»?", options: "вынесен мусор и убрана одежда в шкаф | выброшены ключи | включён телевизор"}
+            - say: "He metido el jabón en la bolsa y he encendido la luz."
+              q: "Что сделал говорящий?"
+              options: "положил мыло в пакет и включил свет | вымыл посуду | выбросил пакет"
+              noaudio: {q: "Что он сделал: «He metido el jabón en la bolsa y he encendido la luz.»?", options: "положил мыло в пакет и включил свет | вымыл посуду | выбросил пакет"}
+            - q: "Антоним глагола «meter» (класть внутрь):"
+              options: "sacar | guardar | recoger"
+      - match:
+          title: "Соедините пары"
+          pairs:
+            - "recoger — прибирать, забирать"
+            - "guardar — убирать на место, хранить"
+            - "tirar — выбрасывать"
+            - "encender — включать, зажигать"
+            - "la basura — мусор"
+            - "el jabón — мыло"
+      - write:
+          title: "Напишите по-испански"
+          format: слово или фраза
+          skill: participios
+          items:
+            - "доставать, выносить => sacar"
+            - "класть внутрь => meter"
+            - "Я уже вынес(ла) мусор. => Ya he sacado la basura | He sacado la basura ya"
+    allow: [luz]
+
+  - id: drill_hoy_ayer
+    kind: practice
+    title: "Тренажёр: estar + причастие, Perfecto и Indefinido"
+    goal: отрабатывать результат действия (estar + причастие), контраст Perfecto / Indefinido и слова (llenar, cepillo, tumbado, vacío, polvo, reparar)
+    version: 2
+    vocab:
+      - "🫗 llenar [йэна́р] — наполнять :: He llenado la bañera de agua caliente. — Я наполнил ванну горячей водой."
+      - "🪥 el cepillo [θэпи́йо] — щётка (el cepillo de dientes — зубная щётка) :: He comprado un cepillo de dientes nuevo. — Я купил новую зубную щётку."
+      - "🛋 tumbado/a [тумба́до, тумба́да] — лежащий, лёжа :: Estoy tumbado en el sofá porque he limpiado todo. — Я лежу на диване, потому что всё убрал."
+      - "🫙 vacío/a [баθи́о, баθи́а] — пустой :: El frigorífico está vacío, tenemos que ir al supermercado. — Холодильник пустой, нужно пойти в супермаркет."
+      - "💨 el polvo [по́льбо] — пыль (limpiar el polvo — вытирать пыль) :: Esta mañana he limpiado el polvo de los muebles. — Этим утром я вытер пыль с мебели."
+      - "🛠 reparar [рэпара́р] — чинить, ремонтировать :: Ayer repararon el ascensor. — Вчера починили лифт."
+    blocks:
+      - learn: [llenar, el cepillo, tumbado/a, vacío/a, el polvo, reparar]
+      - tip:
+          id: estar_part
+          text: "**estar + причастие** описывает результат действия (причастие согласуется в роде и числе!): _La cena **está preparada**._ _Las ventanas **están abiertas**._ _El frigorífico **está vacío**._ _Ana **está tumbada** en la cama._"
+      - more:
+          title: "📖 Подробнее в разделе Грамматика"
+          text: "Контраст **Pretérito Perfecto / Indefinido** и особые причастия подробно разобраны в разделе **Грамматика → Юнит 60**."
+      - choose:
+          title: "На слух и по смыслу"
+          skill: participios
+          items:
+            - say: "La casa está ordenada y ahora estoy tumbado en el sofá."
+              q: "Какой результат уборки?"
+              options: "в доме порядок, и говорящий лежит на диване | в холодильнике пусто | сломан пылесос"
+              noaudio: {q: "Что значит «La casa está ordenada y ahora estoy tumbado en el sofá.»?", options: "в доме порядок, и говорящий лежит на диване | в холодильнике пусто | сломан пылесос"}
+            - say: "Ayer limpié el polvo y hoy he llenado la lavadora."
+              q: "Что было сделано вчера, а что сегодня?"
+              options: "вчера вытер пыль, сегодня загрузил стиральную машину | вчера загрузил, сегодня вытер | всё сделал вчера"
+              skill: perf_indef
+              noaudio: {q: "Что сделано вчера и сегодня: «Ayer limpié el polvo y hoy he llenado la lavadora.»?", options: "вчера вытер пыль, сегодня загрузил стиральную машину | вчера загрузил, сегодня вытер | всё сделал вчера"}
+            - q: "La comida ya está ___ (preparar)."
+              options: "preparada | preparado | preparando"
+              explain: "С глаголом estar причастие согласуется с существительным: la comida → preparada."
+      - match:
+          title: "Соедините пары"
+          pairs:
+            - "llenar — наполнять"
+            - "el cepillo de dientes — зубная щётка"
+            - "tumbado — лежащий, лёжа"
+            - "vacío — пустой"
+            - "limpiar el polvo — вытирать пыль"
+            - "reparar — чинить, ремонтировать"
+      - write:
+          title: "Поставьте причастие или время"
+          format: одно или два слова
+          skill: perf_indef
+          items:
+            - "Las puertas están ___ (abrir). => abiertas"
+            - "Hoy (nosotros, recoger) ___ el pasillo. => hemos recogido"
+            - "Ayer (yo, reparar) ___ la plancha. => reparé"
+      - build:
+          title: "Соберите фразу"
+          skill: participios
+          items:
+            - {es: "El frigorífico está vacío y la mesa está puesta.", ru: "Холодильник пустой, а стол накрыт.", extra: [es]}
+    allow: [caliente, ascensor, puesta, preparada, ordenada]
+
   - id: quiz
     kind: quiz
     title: "Тест: Hoy y ayer"
-    goal: проверить цели темы — выбор прошедшего времени и рассказ об опыте
-    version: 2
+    goal: проверить цели темы — выбор прошедшего времени, estar + причастие, дом и рассказ об опыте
+    version: 3
     check: soft
     blocks:
-      - "Это тест по теме «Hoy y ayer»: тринадцать заданий."
+      - "Это тест по теме «Hoy y ayer»."
       - cando:
           - "выбрать время по слову: hoy he comido / ayer comí"
           - "сказать, что уже сделано и что ещё нет: ya, todavía no"
+          - "использовать estar + причастие (está abierta, están abiertas) и лексику дома (frigorífico, lavadora, basura)"
           - "неправильные причастия: dicho, vuelto, escrito, roto"
           - "опыт и подробности: he estado en… — fui en 2019"
       - write:
@@ -806,6 +1126,11 @@ lessons:
               options: "На днях я разбил стакан. | Сегодня я разбил стакан. | Я никогда не разбивал стаканов."
               skill: perf_indef
               noaudio: {q: "Что значит «El otro día rompí un vaso»?", options: "На днях я разбил стакан. | Сегодня я разбил стакан. | Я никогда не разбивал стаканов."}
+            - say: "Esta mañana he fregado los platos y he sacado la basura."
+              q: "Что говорящий сделал этим утром?"
+              options: "помыл посуду и вынес мусор | починил утюг | купил ковёр"
+              skill: participios
+              noaudio: {q: "Что он сделал: «Esta mañana he fregado los platos y he sacado la basura.»?", options: "помыл посуду и вынес мусор | починил утюг | купил ковёр"}
       - write:
           title: Поставьте глагол в нужное время
           format: форма глагола (одно или два слова)
@@ -824,6 +1149,9 @@ lessons:
             - q: "En 2020 (nosotros, estar) ___ en Italia."
               a: "estuvimos"
               skill: perf_indef
+            - q: "La ventana ya está ___ (abrir)."
+              a: "abierta"
+              skill: participios
       - write:
           title: Скажите по-испански
           format: фраза по-испански
@@ -854,3 +1182,8 @@ lessons:
         options: "esta semana | la semana pasada | anoche"
         explain: "Esta semana ещё идёт — perfecto. La semana pasada и anoche — indefinido."
         skill: perf_indef
+      - q: "Las ventanas están ___ (cerrar)."
+        options: "cerradas | cerrado | cerrando"
+        explain: "С estar причастие согласуется в роде и числе: las ventanas → cerradas."
+        skill: participios
+    allow: [platos]

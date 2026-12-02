@@ -255,26 +255,197 @@
 
 Сигнатура: `T(mission) HB HI×5 HO HL T(text+dialogue) C@mensaje×2 T(mission) HO×5 HC HL`
 
-## Урок `espanol_y_yo/quiz` — «Тест: El español y yo»
+## Урок `espanol_y_yo/vocab_estudios_a2` — «Университет, перевод и чтение (facultad, traducir, lectura)»
 
-- **Цель:** проверить цели темы — срок и цель, saber и conocer, трудности, советы, анкета.
-- **Длина:** 13 шагов, около 6 минут. **Новая лексика:** нет.
-- **Интерактив:** выбор 6, ввод 5, сборка 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
+- **Цель:** говорить об учёбе на факультете, переводе, диктантах, оценках и литературе.
+- **Длина:** 16 шагов, около 6 минут. **Новая лексика:** la facultad, el traductor / la traductora, traducir, la nota, el dictado, la lectura, el artículo, la literatura.
+- **Интерактив:** выбор 3, ввод 3, пары 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 3 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | T: text + cando | Это тест по теме «El español y yo»: двенадцать заданий. | — |
+| 1 | W | новое слово: la facultad — факультет | — |
+| 2 | W | новое слово: el traductor / la traductora — переводчик / переводчица | — |
+| 3 | W | новое слово: traducir — переводить | — |
+| 4 | W | новое слово: la nota — оценка; заметка, записка | — |
+| 5 | T: tip + more | Глаголы на -ducir (traducir) и многие глаголы на -cer (conocer) в форме yo получают -zco:… | — |
+| 6 | W | новое слово: el dictado — диктант | — |
+| 7 | W | новое слово: la lectura — чтение | — |
+| 8 | W | новое слово: el artículo — статья; артикль | — |
+| 9 | W | новое слово: la literatura — литература | — |
+| 10 | C~: выбор на слух | на слух «Traduzco un artículo de literatura espa…» → переводит статью по испанской литературе | — |
+| 11 | C~: выбор на слух | на слух «Mi amiga estudia en la facultad y saca …» → о подруге, которая учится на факультете… | — |
+| 12 | C: выбор | Какая форма «я» у глагола «traducir»? → traduzco | — |
+| 13 | M: пары | Соедините пары: 6 пар (la facultad — факультет…) | — |
+| 14 | I: ввод | Я перевожу статью. → Traduzco un artículo | — |
+| 15 | I: ввод | чтение → la lectura | — |
+| 16 | I: ввод | факультет → la facultad | — |
+
+Сигнатура: `W×4 T(tip+more) W×4 C~×2 C M I×3`
+
+## Урок `espanol_y_yo/vocab_gramatica_a2` — «Язык грамматики (sustantivo, adjetivo, pronombre, gerundio)»
+
+- **Цель:** понимать грамматические термины на испанском (sustantivo, adjetivo, pronombre, preposición, infinitivo, gerundio, masculino, femenino).
+- **Длина:** 17 шагов, около 6 минут. **Новая лексика:** el sustantivo, el adjetivo, el pronombre, la preposición, el infinitivo, el gerundio, masculino/a, femenino/a.
+- **Интерактив:** выбор 3, ввод 4, пары 1, группы 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 4 заданий.
+
+| Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
+|---|---|---|---|
+| 1 | W | новое слово: el sustantivo — имя существительное | — |
+| 2 | W | новое слово: el adjetivo — имя прилагательное | — |
+| 3 | W | новое слово: el pronombre — местоимение | — |
+| 4 | W | новое слово: la preposición — предлог | — |
+| 5 | W | новое слово: el infinitivo — инфинитив | — |
+| 6 | W | новое слово: el gerundio — герундий | — |
+| 7 | W | новое слово: masculino/a — мужской (род) | — |
+| 8 | W | новое слово: femenino/a — женский (род) | — |
+| 9 | S: группы | Распределите по категориям: Sustantivo / Adjetivo / Pronombre / Preposición | — |
+| 10 | C~: выбор на слух | на слух «Después de la preposición «para» usamos…» → после предлога para ставится инфинитив | — |
+| 11 | C~: выбор на слух | на слух «El sustantivo «mesa» es femenino.» → женского рода | — |
+| 12 | C: выбор | К какой части речи относится слово «estudiando»? → el gerundio | — |
+| 13 | M: пары | Соедините пары: 6 пар (el sustantivo — существительное…) | — |
+| 14 | I: ввод | существительное → el sustantivo | — |
+| 15 | I: ввод | прилагательное → el adjetivo | — |
+| 16 | I: ввод | мужской (род) → masculino | — |
+| 17 | I: ввод | женский (род) → femenino | — |
+
+Сигнатура: `W×8 S C~×2 C M I×4`
+
+## Урок `espanol_y_yo/vocab_aula_a2` — «Школа, канцтовары и способы учёбы (método, boli, carpeta, primaria)»
+
+- **Цель:** назвать школьные принадлежности, начальную школу, частные уроки и способ обучения.
+- **Длина:** 16 шагов, около 6 минут. **Новая лексика:** el método, el tipo, el boli, la goma, la carpeta, la regla, el cole, la primaria.
+- **Интерактив:** выбор 3, ввод 4, пары 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 4 заданий.
+
+| Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
+|---|---|---|---|
+| 1 | W | новое слово: el método — метод, способ | — |
+| 2 | W | новое слово: el tipo — тип, вид | — |
+| 3 | W | новое слово: el boli — ручка (разг. от bolígrafo) | — |
+| 4 | W | новое слово: la goma — ластик, резинка | — |
+| 5 | W | новое слово: la carpeta — папка | — |
+| 6 | W | новое слово: la regla — правило; линейка | — |
+| 7 | W | новое слово: el cole — школа (разг. от colegio) | — |
+| 8 | W | новое слово: la primaria — начальная школа | — |
+| 9 | C~: выбор на слух | на слух «En mi carpeta llevo un boli, una goma y…» → ручка, ластик и линейка | — |
+| 10 | C~: выбор на слух | на слух «Este método es muy bueno para las clase…» → для частных уроков | — |
+| 11 | C: выбор | Разговорное сокращение от «el colegio»: → el cole | — |
+| 12 | M: пары | Соедините пары: 6 пар (el método — метод, способ…) | — |
+| 13 | I: ввод | папка → la carpeta | — |
+| 14 | I: ввод | ластик → la goma | — |
+| 15 | I: ввод | начальная школа → la primaria | — |
+| 16 | I: ввод | метод → el método | — |
+
+Сигнатура: `W×8 C~×2 C M I×4`
+
+## Урок `espanol_y_yo/vocab_acciones_estudio` — «Действия на уроке (apuntar, repasar, corregir, borrar, faltar)»
+
+- **Цель:** использовать учебные глаголы (apuntar, repasar, corregir, borrar, copiar, indicar, mostrar, faltar).
+- **Длина:** 18 шагов, около 6 минут. **Новая лексика:** apuntar, repasar, corregir, borrar, copiar, indicar, mostrar, faltar.
+- **Интерактив:** выбор 4, ввод 4, пары 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 4 заданий.
+
+| Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
+|---|---|---|---|
+| 1 | W | новое слово: apuntar — записывать, помечать | — |
+| 2 | W | новое слово: repasar — повторять, проверять | — |
+| 3 | W | новое слово: corregir — исправлять | — |
+| 4 | W | новое слово: borrar — стирать, удалять | — |
+| 5 | T: tip | «Пропустить занятие / отсутствовать на» — faltar a: Hoy Ana falta a clase. Второе значени… | — |
+| 6 | W | новое слово: copiar — копировать, списывать | — |
+| 7 | W | новое слово: indicar — указывать, показывать | — |
+| 8 | W | новое слово: mostrar — показывать | — |
+| 9 | W | новое слово: faltar — отсутствовать (faltar a); не хватать | — |
+| 10 | C~: выбор на слух | на слух «Apunto las palabras nuevas y las repaso…» → записывает новые слова и повторяет их к… | — |
+| 11 | C~: выбор на слух | на слух «Nunca falto a clase porque me encanta a…» → потому что обожает учиться | — |
+| 12 | C: выбор | Какой глагол значит «исправлять»? → corregir | — |
+| 13 | C: выбор | Какой глагол значит «указывать»? → indicar | — |
+| 14 | M: пары | Соедините пары: 6 пар (apuntar — записывать…) | — |
+| 15 | I: ввод | повторять → repasar | — |
+| 16 | I: ввод | копировать → copiar | — |
+| 17 | I: ввод | указывать → indicar | — |
+| 18 | I: ввод | стирать → borrar | — |
+
+Сигнатура: `W×4 T(tip) W×4 C~×2 C×2 M I×4`
+
+## Урок `espanol_y_yo/vocab_progreso_a2` — «Прогресс в языке (castellano, poco a poco, comenzar, acabar)»
+
+- **Цель:** говорить о прогрессе (poco a poco, comenzar, acabar de, continuar, resultado, voz, carnet, clases particulares).
+- **Длина:** 17 шагов, около 6 минут. **Новая лексика:** el castellano, el resultado, la voz, el carnet, comenzar, acabar, continuar, poco a poco.
+- **Интерактив:** выбор 4, ввод 3, пары 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 3 заданий.
+
+| Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
+|---|---|---|---|
+| 1 | W | новое слово: el castellano — испанский (кастильский) язык | — |
+| 2 | W | новое слово: el resultado — результат | — |
+| 3 | W | новое слово: la voz — голос (en voz alta — вслух) | — |
+| 4 | W | новое слово: el carnet — удостоверение (carnet de estudiante / d… | — |
+| 5 | T: tip | acabar de + инфинитив — одна из самых частых перифраз в Испании: означает «только что сде… | — |
+| 6 | W | новое слово: comenzar — начинать | — |
+| 7 | W | новое слово: acabar — заканчивать (acabar de + инф. — только … | — |
+| 8 | W | новое слово: continuar — продолжать | — |
+| 9 | W | новое слово: poco a poco — понемногу, постепенно | — |
+| 10 | C~: выбор на слух | на слух «Acabo de leer el artículo en voz alta.» → только что прочитал статью вслух | — |
+| 11 | C~: выбор на слух | на слух «Poco a poco tengo mejores resultados en…» → понемногу результаты становятся лучше | — |
+| 12 | C: выбор | Как сказать «студенческий билет»? → el carnet de estudiante | — |
+| 13 | C: выбор | Синоним глагола «empezar» (начинать): → comenzar | — |
+| 14 | M: пары | Соедините пары: 6 пар (el castellano — кастильский (испанский)…) | — |
+| 15 | I: ввод | удостоверение → el carnet | — |
+| 16 | I: ввод | продолжать → continuar | — |
+| 17 | I: ввод | Я только что закончил. → Acabo de terminar | — |
+
+Сигнатура: `W×4 T(tip) W×4 C~×2 C×2 M I×3`
+
+## Урок `espanol_y_yo/drill_espanol` — «Тренажёр: оценки сложности, наречия на -mente и частные уроки»
+
+- **Цель:** использовать прилагательные оценки (exacto, falso, simple, sencillo, complicado, común, singular), наречие exactamente и las clases particulares.
+- **Длина:** 18 шагов, около 7 минут. **Новая лексика:** exacto/a, falso/a, sencillo/a, simple, complicado/a, común, singular, las clases particulares.
+- **Интерактив:** выбор 4, ввод 3, сборка 1, пары 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 4 заданий.
+
+| Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
+|---|---|---|---|
+| 1 | W | новое слово: exacto/a — точный (exactamente — точно, ровно) | — |
+| 2 | W | новое слово: falso/a — ложный, неверный | — |
+| 3 | W | новое слово: sencillo/a — простой, несложный | — |
+| 4 | W | новое слово: simple — простой | — |
+| 5 | T: tip | Наречия образа действия образуются от формы женского рода прилагательного + -mente: exact… | — |
+| 6 | W | новое слово: complicado/a — сложный, запутанный | — |
+| 7 | W | новое слово: común — общий, распространённый | — |
+| 8 | W | новое слово: singular — единственное число (грам.) | — |
+| 9 | W | новое слово: las clases particulares — частные уроки | — |
+| 10 | C~: выбор на слух | на слух «Es un error muy común, pero la regla es…» → о частой ошибке и простом правиле | — |
+| 11 | C~: выбор на слух | на слух «Tomo clases particulares desde hace exa…» → ровно два месяца | — |
+| 12 | C: выбор | Антоним слова «sencillo» (простой): → complicado | — |
+| 13 | C: выбор | В каком числе стоит слово «libro»? → en singular | — |
+| 14 | M: пары | Соедините пары: 6 пар (exacto — точный…) | — |
+| 15 | I: ввод | точно, ровно → exactamente | — |
+| 16 | I: ввод | Это очень частая ошибка. → Es un error muy común | — |
+| 17 | I: ввод | Эта тема сложная. → Este tema es complicado | — |
+| 18 | B: сборка | Tomo clases particulares desde hace seis meses. | — |
+
+Сигнатура: `W×4 T(tip) W×4 C~×2 C×2 M I×3 B`
+
+## Урок `espanol_y_yo/quiz` — «Тест: El español y yo»
+
+- **Цель:** проверить цели темы — срок и цель, saber и conocer, трудности, советы, учёба и анкета.
+- **Длина:** 16 шагов, около 7 минут. **Новая лексика:** нет.
+- **Интерактив:** выбор 8, ввод 6, сборка 1; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+
+| Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
+|---|---|---|---|
+| 1 | T: text + cando | Это тест по теме «El español y yo». | — |
 | 2 | I~: диктант | на слух «Vivo en Madrid desde enero.» → Vivo en Madrid desde enero | — |
 | 3 | C~: выбор на слух | на слух «Hace dos años que estudio inglés.» → Я учу английский уже два года. | — |
 | 4 | C~: выбор на слух | на слух «ge, a, erre, ce, i, a» → García | — |
-| 5 | I: ввод | Estudio español ___ seis meses. → desde hace | — |
-| 6 | I: ввод | (yo) No ___ dónde está el banco. → sé | — |
-| 7 | I: ввод | Vivo aquí desde hace un año. → Hace un año que vivo aquí | — |
-| 8 | I: ввод | Скажите по-испански: «Лучше всего — много говорить». → Lo mejor es hablar mucho | — |
-| 9 | B: сборка | ¿Cuánto tiempo hace que estudias español? | — |
-| 10 | Q: тест | Estudio español ___ trabajar en Sevilla. → para | — |
-| 11 | Q: тест | ¿___ a mi hermano? → Conoces | — |
-| 12 | Q: тест | A Olga le ___ la gramática. → cuesta | — |
-| 13 | Q: тест | Что такое «la dirección»? → адрес | — |
+| 5 | C~: выбор на слух | на слух «Acabo de repasar las reglas en voz alta.» → только что повторил правила вслух | — |
+| 6 | I: ввод | Estudio español ___ seis meses. → desde hace | — |
+| 7 | I: ввод | (yo) No ___ dónde está el banco. → sé | — |
+| 8 | I: ввод | (yo, traducir) ___ un artículo. → Traduzco | — |
+| 9 | I: ввод | Vivo aquí desde hace un año. → Hace un año que vivo aquí | — |
+| 10 | I: ввод | Скажите по-испански: «Лучше всего — много говорить». → Lo mejor es hablar mucho | — |
+| 11 | B: сборка | ¿Cuánto tiempo hace que estudias español? | — |
+| 12 | Q: тест | Estudio español ___ trabajar en Sevilla. → para | — |
+| 13 | Q: тест | ¿___ a mi hermano? → Conoces | — |
+| 14 | Q: тест | A Olga le ___ la gramática. → cuesta | — |
+| 15 | Q: тест | Что такое «la dirección»? → адрес | — |
+| 16 | Q: тест | Что значит «Acabo de terminar»? → Я только что закончил. | — |
 
-Сигнатура: `T(text+cando) I~ C~×2 I×4 B Q×4`
+Сигнатура: `T(text+cando) I~ C~×3 I×5 B Q×5`
