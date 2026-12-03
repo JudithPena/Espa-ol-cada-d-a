@@ -580,7 +580,7 @@ document.addEventListener("click", e => {
   }
   if (d.level) { view.level = d.level; view.tab = "course"; render(); window.scrollTo(0, 0); return; }
   if (d.bookLevel) return bookGo(d.bookLevel);
-  if (d.bookId) return bookGo(view.bookLevel, d.bookId);
+  if (d.bookId) return bookGo(bookById(d.bookId)?.level || view.bookLevel, d.bookId);
   if (d.bookChapter) return bookGo(view.bookLevel, view.book, d.bookChapter);
   if (d.bookNav === "levels") return bookGo();
   if (d.bookNav === "level") return bookGo(view.bookLevel);

@@ -709,7 +709,8 @@ function bookGo(level = null, book = null, chapter = null, block = null) {
 function bookRoute(parts) {
   pendingBookResume = null;
   pendingBookRoute = COURSE.resources?.books && !dataLoaded.has(COURSE.resources.books.url) ? parts.slice() : null;
-  const level = parts[1], b = bookById(parts[2]);
+  const b = bookById(parts[2]);
+  const level = BOOK_LEVELS.includes(parts[1]) ? parts[1] : b?.level;
   view.tab = "books"; view.bookLevel = null; view.book = null; view.bookChapter = null;
   if (!BOOK_LEVELS.includes(level)) return;
   view.bookLevel = level; view.tab = "book-level";

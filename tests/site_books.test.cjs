@@ -855,3 +855,23 @@ test('only initial shelf covers are eager and all keep their original URLs', () 
   assert.equal((html.match(/decoding="async"/g)||[]).length,5);
 });
 
+test('featured books on the levels screen open directly even when view.bookLevel is null', () => {
+  const story = {id:'hombre', title:'El hombre', author:'Autor', level:'A1', cover:'a.webp', story:{blocks:[]}, chapters:[]};
+  const novel = {id:'crimen', title:'El crimen', author:'Autor', level:'A2', cover:'b.webp', chapters:[{id:'1', number:1, blocks:[]}]};
+  const s = {esc:ctx.esc, plural:(_, one, few) => few, COURSE:{books:[story, novel]}, view:{tab:'books', bookLevel:null},
+    dataLoaded:new Set(), pendingBookRoute:null, render(){}, window:{scrollTo(){}}};
+  vm.createContext(s); vm.runInContext(readerSource, s);
+  const html = s.booksView();
+  assert.match(html, /data-book-id="hombre"/);
+  assert.match(html, /data-book-id="crimen"/);
+  s.bookGo(null, 'hombre');
+  assert.equal(s.view.tab, 'book');
+  assert.equal(s.view.bookLevel, 'A1');
+  assert.equal(s.view.book, 'hombre');
+  s.bookGo(null, 'crimen');
+  assert.equal(s.view.tab, 'book-chapters');
+  assert.equal(s.view.bookLevel, 'A2');
+  assert.equal(s.view.book, 'crimen');
+});
+
+

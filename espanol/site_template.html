@@ -4960,7 +4960,8 @@ function bookGo(level = null, book = null, chapter = null, block = null) {
 function bookRoute(parts) {
   pendingBookResume = null;
   pendingBookRoute = COURSE.resources?.books && !dataLoaded.has(COURSE.resources.books.url) ? parts.slice() : null;
-  const level = parts[1], b = bookById(parts[2]);
+  const b = bookById(parts[2]);
+  const level = BOOK_LEVELS.includes(parts[1]) ? parts[1] : b?.level;
   view.tab = "books"; view.bookLevel = null; view.book = null; view.bookChapter = null;
   if (!BOOK_LEVELS.includes(level)) return;
   view.bookLevel = level; view.tab = "book-level";
@@ -6482,7 +6483,7 @@ document.addEventListener("click", e => {
   }
   if (d.level) { view.level = d.level; view.tab = "course"; render(); window.scrollTo(0, 0); return; }
   if (d.bookLevel) return bookGo(d.bookLevel);
-  if (d.bookId) return bookGo(view.bookLevel, d.bookId);
+  if (d.bookId) return bookGo(bookById(d.bookId)?.level || view.bookLevel, d.bookId);
   if (d.bookChapter) return bookGo(view.bookLevel, view.book, d.bookChapter);
   if (d.bookNav === "levels") return bookGo();
   if (d.bookNav === "level") return bookGo(view.bookLevel);
