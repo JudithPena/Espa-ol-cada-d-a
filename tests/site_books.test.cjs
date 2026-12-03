@@ -874,4 +874,10 @@ test('featured books on the levels screen open directly even when view.bookLevel
   assert.equal(s.view.book, 'crimen');
 });
 
+test('folio lexicon column matches reading block height and scrolls vertically on overflow', () => {
+  assert.match(source, /@container book-folio \(min-width:700px\)\{[^}]*\.book-folio-spread\{[^}]*position:relative/);
+  assert.match(source, /\.book-folio-lexicon\{[^}]*grid-column:2;grid-row:1;position:absolute;inset:0;[^}]*overflow-y:auto/);
+});
+
+
 
