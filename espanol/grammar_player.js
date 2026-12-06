@@ -582,9 +582,49 @@ function gBuild(action, index) {
   }
   const check=document.querySelector('[data-gcheck]'); if(check)check.disabled=!response.value.trim();
 }
+function gTileSeed(text) {
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
+  return (h >>> 0) || 1;
+}
+function gTileIsSubseq(order, normTiles, ansWords) {
+  let k = 0;
+  for (let i = 0; i < order.length && k < ansWords.length; i++) {
+    if (normTiles[order[i]] === ansWords[k]) k++;
+  }
+  return k === ansWords.length;
+}
+function gOrderedTileIndices(q) {
+  const tiles = q?.tiles || [], n = tiles.length;
+  if (n < 2) return tiles.map((_, i) => i);
+  const normTiles = tiles.map(t => grammarNormalize(t));
+  const answers = (q.answers || []).map(a => grammarNormalize(a).split(/\s+/).filter(Boolean))
+    .filter(w => w.length >= 2 && new Set(w).size > 1);
+  const hasDistinct = new Set(normTiles).size > 1;
+  const isBad = order => answers.length
+    ? answers.some(a => gTileIsSubseq(order, normTiles, a))
+    : (hasDistinct && order.every((idx, pos) => normTiles[idx] === normTiles[pos]));
+  let seed = gTileSeed(`${q.prompt || ''}|${q.context || ''}|${tiles.join('|')}`);
+  const nextRand = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
+  let fallback = null;
+  for (let attempt = 0; attempt < 40; attempt++) {
+    const order = tiles.map((_, i) => i);
+    for (let i = n - 1; i > 0; i--) {
+      const j = Math.floor(nextRand() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    if (!isBad(order)) {
+      if (!answers.length || normTiles[order[0]] !== answers[0][0] || attempt >= 20) return order;
+      fallback ||= order;
+    }
+  }
+  if (fallback) return fallback;
+  const rev = tiles.map((_, i) => n - 1 - i);
+  return isBad(rev) ? [...rev.slice(1), rev[0]] : rev;
+}
 function gBuilderContents(q,response) {
-  const chosen=response.chosen || [];
-  return `${gAnswerHint(q)}<div class="gbuild-answer" role="group" aria-label="Собранный ответ">${response.checked ? `<b lang="es">${esc(response.value)}</b>` : chosen.length ? chosen.map((index,i)=>`<button class="gtile is-chosen" data-gremove="${i}" aria-label="Убрать ${esc(q.tiles[index])}">${esc(q.tiles[index])}<span aria-hidden="true"> ×</span></button>`).join('') : `<span class="muted">${q.answerHint ? 'Собери ответ из слов ниже' : 'Нажимай на слова в нужном порядке'}</span>`}</div>${response.checked?'':`<div class="gbuild-bank" role="group" aria-label="Слова для сборки">${q.tiles.map((word,i)=>`<button class="gtile" data-gadd="${i}" lang="es" ${chosen.includes(i)?'disabled':''}>${esc(word)}</button>`).join('')}</div>`}`;
+  const chosen=response.chosen || [], tileOrder=gOrderedTileIndices(q);
+  return `${gAnswerHint(q)}<div class="gbuild-answer" role="group" aria-label="Собранный ответ">${response.checked ? `<b lang="es">${esc(response.value)}</b>` : chosen.length ? chosen.map((index,i)=>`<button class="gtile is-chosen" data-gremove="${i}" aria-label="Убрать ${esc(q.tiles[index])}">${esc(q.tiles[index])}<span aria-hidden="true"> ×</span></button>`).join('') : `<span class="muted">${q.answerHint ? 'Собери ответ из слов ниже' : 'Нажимай на слова в нужном порядке'}</span>`}</div>${response.checked?'':`<div class="gbuild-bank" role="group" aria-label="Слова для сборки">${tileOrder.map(i=>`<button class="gtile" data-gadd="${i}" lang="es" ${chosen.includes(i)?'disabled':''}>${esc(q.tiles[i])}</button>`).join('')}</div>`}`;
 }
 function gAnswerHint(q) { return q.answerHint && !q.answers?.some(a=>grammarNormalize(a)===grammarNormalize(q.answerHint)) ? `<p class="ganswer-hint">Нужно сказать: <strong>«${esc(q.answerHint)}»</strong></p>` : ''; }
 function gBuilder(q,response) { return `<div class="gbuild">${gBuilderContents(q,response)}</div>`; }

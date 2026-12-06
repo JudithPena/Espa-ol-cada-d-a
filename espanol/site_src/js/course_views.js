@@ -342,9 +342,17 @@ const tileKey = t => String(t).toLowerCase().replace(/^[¿¡"«]+|[.,;:!?"»…]
 // себя и любой допустимый порядок (alt) собирался из тех же плиток. Имена (Pablo, España) остаются с заглавной.
 const COMMON_WORDS = new Set("el la los las un una unos unas en de y o es son hay no sí está están qué cómo dónde".split(" "));
 const bareTok = t => String(t).replace(/^[¿¡"«]+|[.,;:!?"»…]+$/g, "");
-function buildTiles(st) {
+function shuffleBuildTiles(arr, cands) {
+  const keys = (cands || []).map(c => c.map(tileKey)).filter(w => w.length >= 2 && new Set(w).size > 1);
+  const isSubseq = (seq, ans) => { let k = 0; for (let i = 0; i < seq.length && k < ans.length; i++) if (tileKey(seq[i]) === ans[k]) k++; return k === ans.length; };
+  const isBad = seq => keys.some(a => isSubseq(seq, a));
+  for (let i = 0; i < 20; i++) { const out = shuffle(arr); if (!isBad(out)) return out; }
+  const rev = [...arr].reverse();
+  return isBad(rev) ? [...rev.slice(1), rev[0]] : rev;
+}
+function buildTiles(st, cands) {
   const show = t => { const b = bareTok(t), low = b.toLowerCase(); return b !== low && (FORMS[low] || COMMON_WORDS.has(low) || WORDS.has(low)) ? low : b; };
-  return shuffle(st.es.split(" ").map(show).concat((st.extra || []).map(show)));
+  return shuffleBuildTiles(st.es.split(" ").map(show).concat((st.extra || []).map(show)), cands);
 }
 function buildPick(k) {
   const st = S.steps[S.at], s = S.state, cands = s.cands || [tokens(st)], want = cands[0][s.n];
@@ -433,7 +441,7 @@ function playerView() {
   const st = S.steps[S.at];
   if (!S.state) {
     S.state = { n: 0, err: 0, miss: 0, helps: 0, here: 0 };
-    if (st.type === "build") Object.assign(S.state, { tiles: Array.isArray(st.alt) ? buildTiles(st) : shuffle(tokens(st)), used: [], cands: [st.es, ...(st.alt || [])].map(x => x.split(" ")) });
+    if (st.type === "build") { const cands = [st.es, ...(st.alt || [])].map(x => x.split(" ")); Object.assign(S.state, { tiles: Array.isArray(st.alt) ? buildTiles(st, cands) : shuffleBuildTiles(tokens(st), cands), used: [], cands }); }
     if (st.type === "mf") mfSkip(st, S.state);
     if (st.type === "write" || st.type === "compose") Object.assign(S.state, { value: "", tries: 0 });
     if (st.type === "match") Object.assign(S.state, { left: shuffle(st.pairs.map((_, k) => k)), done: [], sel: null, bad: null });

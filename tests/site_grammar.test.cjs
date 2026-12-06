@@ -3094,4 +3094,28 @@ test('grammar exercises do not shrink pictures when focusing the input in any un
  assert.match(css,/\.gquestion-picture\s*\{[^}]*max-height:\s*260px;/);
 });
 
+test('all grammar build exercises shuffle tiles out of the correct answer order deterministically', () => {
+ const run=context(allUnits);
+ const checked=JSON.parse(run(`JSON.stringify((()=>{
+  let total=0, bad=[];
+  for(const u of COURSE.grammar)for(const group of gGroups(u))for(const q of group.questions){
+   if(!q.tiles||q.tiles.length<2)continue;
+   total++;
+   const orig=q.tiles.slice();
+   const order=gOrderedTileIndices(q);
+   const order2=gOrderedTileIndices(q);
+   if(JSON.stringify(order)!==JSON.stringify(order2))bad.push(u.number+'/'+group.id+': unstable');
+   if(JSON.stringify(q.tiles)!==JSON.stringify(orig))bad.push(u.number+'/'+group.id+': mutated');
+   if(order.slice().sort((a,b)=>a-b).join(',')!==q.tiles.map((_,i)=>i).join(','))bad.push(u.number+'/'+group.id+': not a permutation');
+   const normTiles=q.tiles.map(t=>grammarNormalize(t));
+   const answers=(q.answers||[]).map(a=>grammarNormalize(a).split(/\\s+/).filter(Boolean)).filter(w=>w.length>=2&&new Set(w).size>1);
+   if(answers.some(a=>gTileIsSubseq(order,normTiles,a)))bad.push(u.number+'/'+group.id+': answer order leaked');
+  }
+  return {total, bad};
+ })())`));
+ assert.ok(checked.total>=300, `expected >=300 build questions, got ${checked.total}`);
+ assert.deepEqual(checked.bad, []);
+});
+
+
 
