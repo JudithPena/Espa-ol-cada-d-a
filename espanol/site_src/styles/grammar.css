@@ -837,7 +837,9 @@ html.grammar-playing, html.grammar-playing body { overflow: hidden; }
 .gplayer[data-gdesign="bc"] .ptop .pcount { color:var(--on-accent); }
 .gplayer[data-gdesign="bc"] .ptop .bar { height:8px; background:color-mix(in srgb,var(--on-accent) 23%,var(--accent)); }
 .gplayer[data-gdesign="bc"] .ptop .bar i { background:var(--on-accent); }
-.gplayer[data-gdesign="bc"] .gdesign-brand { display:flex; align-items:center; gap:8px; flex:none; font:700 12px/1.35 var(--display); }
+.gplayer[data-gdesign="bc"] .gdesign-brand { display:flex; align-items:center; gap:8px; flex:none; min-height:44px; padding:4px 6px 4px 0; margin:0; background:none; border:0; border-radius:8px; color:inherit; text-align:left; cursor:pointer; font:700 12px/1.35 var(--display); }
+.gplayer[data-gdesign="bc"] .gdesign-brand:hover { opacity:.88; }
+.gplayer[data-gdesign="bc"] .gdesign-brand:focus-visible { outline:2px solid var(--on-accent); outline-offset:2px; }
 .gplayer[data-gdesign="bc"] .gdesign-brand small { display:block; font:700 12px/1.45 var(--body); }
 .gplayer[data-gdesign="bc"] .gdesign-tile {
   display:block; width:32px; height:32px; flex:none; border:2px solid var(--on-accent); border-radius:6px;

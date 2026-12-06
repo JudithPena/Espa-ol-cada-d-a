@@ -520,7 +520,7 @@ document.addEventListener("click", e => {
     }
     return;
   }
-  if ("gmain" in d) { gSave(); G = null; view.tab = "home"; render(); window.scrollTo(0,0); return; }
+  if ("gmain" in d) { stopSpeech(); gSave(); G = null; view.grammar = null; view.tab = "home"; view.confirmReset = false; render(); window.scrollTo(0,0); return; }
   if (d.gnextUnit) return gStartNextUnit(d.gnextUnit);
   if (d.gstart) return gStart(G?.unit || view.grammar, d.gstart);
   if ("gresume" in d) return gStart(view.grammar, "all", true);

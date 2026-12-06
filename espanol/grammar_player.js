@@ -314,7 +314,7 @@ const gIsUnit48Pilot = unit => unit?.number === 48 && unit.id === '048_trabajo_c
 const gDesignAttrs = unit => ' data-gdesign="bc"' + (gIsUnit48Pilot(unit) ? ' data-gpilot="unit48"' : '');
 const gDesignBodyAttrs = () => ' tabindex="0" role="region" aria-label="Учебный материал"';
 function gDesignHeader(unit) {
-  return `<span class="gdesign-brand"><span class="gdesign-tile" aria-hidden="true"></span><span><b lang="es">Español cada día</b><small lang="es">Unidad ${unit.number} · ${esc(unit.level)}</small></span></span>`;
+  return `<button type="button" class="gdesign-brand" data-gmain aria-label="Español cada día — на главную"><span class="gdesign-tile" aria-hidden="true"></span><span><b lang="es">Español cada día</b><small lang="es">Unidad ${unit.number} · ${esc(unit.level)}</small></span></button>`;
 }
 function gDesignFrame(unit, step, content) {
   const current = step && gStepRoute(unit, step);
