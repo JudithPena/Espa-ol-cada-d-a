@@ -2771,7 +2771,7 @@ test('unit 48 grades regular present forms strictly and keeps veis without an ac
 test('unit 49 keeps stem changes out of nosotros/vosotros and checks the h of huelen',()=>{
  const u=JSON.parse(fs.readFileSync('content/grammar/049_quiero_mido_sueno.json','utf8'));const run=context([u]);
  const find=ref=>`COURSE.grammar[0].exercises.flatMap(g=>g.questions.map(q=>[q,g])).find(([q])=>q.sourceRef===${JSON.stringify(ref)}||q.answers[0]===${JSON.stringify(ref)})`;
- for(const [ref,a,status] of [['49.2.4','empiezan Empezamos','correct'],['49.2.4','empiezan empiezamos','wrong'],['49.3.4','huelen','correct'],['49.3.4','uelen','wrong'],['Jugáis','jugáis','correct'],['Jugáis','jugais','wrong'],['49.3.3','dices no puedo','correct'],['49.3.3','dices puedo','wrong'],['49.2.8','vienes Vengo','correct'],['49.2.8','vienes Viengo','wrong'],['Sigo','sigo','correct']])
+ for(const [ref,a,status] of [['49.2.4','empiezan Empezamos','correct'],['49.2.4','empiezan empiezamos','wrong'],['49.3.4','huelen','correct'],['49.3.4','uelen','wrong'],['Jugáis','jugáis','correct'],['Jugáis','jugais','wrong'],['49.3.3','dices no puedo','correct'],['49.3.3','dices puedo','wrong'],['49.2.8','vienen Venimos','correct'],['49.2.8','vienen Vienimos','wrong'],['Sigo','sigo','correct']])
   assert.equal(run(`(()=>{const [q,g]=${find(ref)};return grammarResult(q,${JSON.stringify(a)},g).status})()`),status,ref+'/'+a);
  const all=fs.readdirSync('content/grammar').filter(f=>/^04[89]_.*\.json$/.test(f)).map(f=>JSON.parse(fs.readFileSync('content/grammar/'+f,'utf8')));const r=context(all);
  assert.equal(r('gNextUnit(COURSE.grammar[0]).number'),49);

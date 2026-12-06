@@ -1194,12 +1194,24 @@ def build_site(course: Course, cards: dict[str, WordCard], out: str | Path, unit
         shutil.copyfile(site_src / "styles" / "book_popover.css", english_assets / "book-popover.css")
         shutil.copyfile(site_src / "js" / "english_book_popover.js", english_assets / "book-popover.js")
         write_theory_illustrations(site["grammar"], out.parent)
-        # Source-based comics in 48.3: standalone high-resolution 1200x800 WebP scenes; the speech text stays in HTML.
-        if any(unit.get("number") == 48 for unit in site["grammar"]):
-            comic_dir = Path(__file__).resolve().parent.parent / "content" / "grammar" / "art" / "048"
-            comic_output = out.parent / "g"
+        # Source-based comics (e.g. 48.3, 49.4): standalone 1200x800 WebP scenes; speech text stays in HTML.
+        grammar_art_root = Path(__file__).resolve().parent.parent / "content" / "grammar" / "art"
+        comic_output = out.parent / "g"
+        for unit in site["grammar"]:
+            scenes: list[str] = []
+            for group in unit.get("exercises", []):
+                preview_scene = (group.get("comicPreview") or {}).get("scene")
+                if preview_scene and preview_scene not in scenes:
+                    scenes.append(preview_scene)
+                for q in group.get("questions", []):
+                    scene = q.get("comicScene")
+                    if scene and scene not in scenes:
+                        scenes.append(scene)
+            if not scenes:
+                continue
+            comic_dir = grammar_art_root / f"{unit['number']:03d}"
             comic_output.mkdir(parents=True, exist_ok=True)
-            for scene in ("see", "eat", "emergency", "hat", "drink", "headwear"):
+            for scene in scenes:
                 artwork = comic_dir / f"comic-{scene}.webp"
                 if not artwork.is_file():
                     raise FileNotFoundError(f"Missing generated comic asset: {artwork}")

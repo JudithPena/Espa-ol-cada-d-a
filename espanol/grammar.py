@@ -261,7 +261,7 @@ def load_grammar(directory: Path = GRAMMAR, *, schema_check: bool | None = None)
                 if "distance" in q and q["distance"] not in {"near", "listener", "far"}:
                     raise ValueError(f"{path}: invalid demonstrative distance")
                 if q.get("comicScene"):
-                    comic_file = directory / "art" / "048" / f"comic-{q['comicScene']}.webp"
+                    comic_file = directory / "art" / f"{unit['number']:03d}" / f"comic-{q['comicScene']}.webp"
                     if not q.get("comicAlt") or not q.get("comicVerb") or not comic_file.is_file():
                         raise ValueError(f"{path}: comic question requires a generated image, verb and alt text")
                 if q.get("image"):

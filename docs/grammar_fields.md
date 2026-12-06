@@ -127,7 +127,7 @@
 | `caseSensitive` | логическое | нет |
 | `gapAnswers` | массив [массив [строка]] | нет |
 | `tableGroup` | строка | нет |
-| `comicScene` | see / eat / emergency / hat / drink / headwear | нет |
+| `comicScene` | see / eat / emergency / hat / drink / headwear / pool / cafe / concert / flowers / shoes / glasses / dog / alarm | нет |
 | `comicAlt` | строка | нет |
 | `comicVerb` | строка | нет |
 

@@ -1100,10 +1100,10 @@ function gReferenceTable(table, activeGroup = null) {
   }
   return `<figure class="gref" aria-label="${esc(table.caption || 'Справочная таблица')}">${caption}${wide}${mobile}</figure>`;
 }
-const G_COMIC_SCENES = new Set(["see", "eat", "emergency", "hat", "drink", "headwear"]);
+const G_COMIC_SCENES = new Set(["see", "eat", "emergency", "hat", "drink", "headwear", "pool", "cafe", "concert", "flowers", "shoes", "glasses", "dog", "alarm"]);
 function gComic(scene, speech, alt, example = false) {
   if (!G_COMIC_SCENES.has(scene)) return "";
-  const side = ["eat", "emergency", "drink"].includes(scene) ? "right" : "left";
+  const side = ["eat", "emergency", "drink", "concert"].includes(scene) ? "right" : "left";
   const image = `g/comic-${scene}.webp`;
   return `<figure class="gcomic gcomic-${esc(scene)} gcomic-bubble-${side}${example ? " gcomic-example" : ""}">
     <img src="${esc(image)}" alt="${esc(alt)}" width="1200" height="800" loading="lazy" decoding="async">
@@ -1118,7 +1118,9 @@ function gComicVerbs(group) {
   group.questions.forEach((q,qi) => {
     if (!q.comicVerb) return;
     const result = responses[qi];
-    if (result?.good || result?.correction?.good) counts.set(q.comicVerb, (counts.get(q.comicVerb) || 0) + 1);
+    if (result?.good || result?.correction?.good) {
+      String(q.comicVerb).trim().split(/\s+/).forEach(v => counts.set(v, (counts.get(v) || 0) + 1));
+    }
   });
   const seen = new Map();
   const words = group.comicVerbs.map((verb,i) => {
