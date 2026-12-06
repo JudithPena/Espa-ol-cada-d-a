@@ -59,7 +59,7 @@ def test_unit_contract():
             assert len(q.get("options", [])) >= 2 and set(q["options"]) - set(q["answers"]), q["prompt"]
     for group in [s["check"] for s in u["sections"]] + u["exercises"]:
         for q in group["questions"]:
-            assert q.get("context") and q.get("learningAction")
+            assert (q.get("context") or q.get("translation")) and q.get("learningAction")
             for field in PLAIN_TEXT:
                 assert "`" not in q.get(field, "") and "**" not in q.get(field, ""), (group["id"], field)
             if q.get("options"):

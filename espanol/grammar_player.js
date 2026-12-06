@@ -1339,7 +1339,7 @@ function gPlayerView(failure=null) {
     const q = group.questions[step.qi], block = (group.questionBlocks || []).filter(b => b.at <= step.qi).at(-1);
     kicker = `${group.title === "Мини-проверка" ? "Мини-проверка" : "Вопрос"} · ${step.qi + 1} из ${group.questions.length}`;
     if(step.correction) kicker="Работа над ошибками";
-    title = q.comicScene ? "Дополни реплику в облачке" : q.context || (group.inlineAnswer ? "Дополни фразу" : q.image ? (group.pictureTitle || "Выбери название профессии") : q.prompt);
+    title = q.comicScene ? "Дополни реплику в облачке" : q.context || (group.inlineAnswer || q.interaction === 'gap-choice' ? "Дополни фразу" : q.image ? (group.pictureTitle || "Выбери название профессии") : q.prompt);
     const who = block ? `<div class="gwho"><img src="${esc(group.family.portraits[block.person])}" alt="" width="44" height="44"><b>Родственники ${esc(block.person)}</b></div>` : "";
     const mode=gQuestionMode(q,response);
     const showChoices=response.checked;
@@ -1351,7 +1351,7 @@ function gPlayerView(failure=null) {
     const inlinePlaceholder = grammarInputPlaceholder(q, group);
     const inlineInput = inline ? `<span class="ggap-control"><label class="sr-only" for="g-answer">Ответ на испанском</label><input class="ginput ggap-input ginline-input" id="g-answer" enterkeyhint="done" autocorrect="off" aria-label="Ответ на испанском" lang="es" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="${esc(inlinePlaceholder.length <= 16 ? inlinePlaceholder : '…')}" value="${esc(response.value)}" ${response.checked ? "disabled" : ""}></span>` : "";
     const [inlineBefore, ...inlineRest] = inline ? q.prompt.split("___") : ["", ""];
-    const sentence = mode==='gaps' ? options : q.gapParts ? gGapSentence(q,response,group) : inline ? `<div class="gfill-sentence"><p class="ggap-line" lang="es">${esc(inlineBefore)}${inlineInput}${esc(inlineRest.join("___"))}</p>${response.checked ? "" : gCharsPanel(q)}${gNoArticleControl(group,response)}</div>` : `${q.context && !q.comicScene ? `<p class="gquestion-sentence" lang="es">${gBlank(q.prompt)}</p>` : ""}${options}`;
+    const sentence = mode==='gaps' ? options : q.gapParts ? gGapSentence(q,response,group) : inline ? `<div class="gfill-sentence"><p class="ggap-line" lang="es">${esc(inlineBefore)}${inlineInput}${esc(inlineRest.join("___"))}</p>${response.checked ? "" : gCharsPanel(q)}${gNoArticleControl(group,response)}</div>` : `${(q.context || group.inlineAnswer || q.interaction === 'gap-choice') && !q.comicScene ? `<p class="gquestion-sentence" lang="es">${gBlank(q.prompt)}</p>` : ""}${options}`;
     const refTable = group.referenceTable ? gReferenceTable(group.referenceTable, q.tableGroup || null) : "";
     const pilotRef = gIsUnit48Pilot(unit) && group.id === '48.1' && q.tableGroup && group.referenceTable;
     const question = `${who}${pilotRef?g48ActiveReference(group.referenceTable,q.tableGroup):refTable}${source}${pilotRef?'':clues}${gRatings(q.ratings)}${gFacts(q.facts)}${gClock(q.clock)}${gDistance(q.distance, gUnit()?.number === 12)}${q.translation ? `<p class="gquestion-translation">${esc(q.translation)}</p>` : ""}${['build','gaps'].includes(mode) || q.comicScene ? '' : gAnswerHint(q)}${sentence}`;
