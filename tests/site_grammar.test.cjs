@@ -3079,7 +3079,7 @@ test('interactive cheatSheet renders archetypes, switches blocks and toggles act
  }
 });
 
-test('unit 22 marks data-gunit="22" and does not shrink exercise pictures when focusing the input', () => {
+test('grammar exercises do not shrink pictures when focusing the input in any unit', () => {
  const u22=JSON.parse(fs.readFileSync('content/grammar/022_cantidad.json','utf8'));
  const run=context([u22]);
  unlockUntil(run,'exercise:22.3');
@@ -3089,9 +3089,9 @@ test('unit 22 marks data-gunit="22" and does not shrink exercise pictures when f
  assert.match(html,/class="gquestion-work has-image"/);
  assert.match(html,/class="gquestion-picture"/);
  const css=fs.readFileSync('espanol/site_src/styles/grammar.css','utf8');
- assert.match(css,/\.gplayer\.is-short:not\(\[data-gunit="22"\]\)\s+\.gquestion-work\.has-image/);
- assert.match(css,/\.gplayer\.is-short:not\(\[data-gunit="22"\]\)\s+\.gquestion-picture/);
- assert.match(css,/\.gplayer\[data-gunit="22"\]\s+\.gquestion-picture\s*\{\s*max-height:\s*260px;/);
+ assert.doesNotMatch(css,/\.gplayer\.is-short[^\n]*\.gquestion-work\.has-image/);
+ assert.doesNotMatch(css,/\.gplayer\.is-short[^\n]*\.gquestion-picture/);
+ assert.match(css,/\.gquestion-picture\s*\{[^}]*max-height:\s*260px;/);
 });
 
 

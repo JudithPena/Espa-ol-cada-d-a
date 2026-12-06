@@ -1513,7 +1513,7 @@ html.grammar-playing, html.grammar-playing body { overflow: hidden; }
   .gforms-mobile dd { margin: 3px 0 0; font-weight: 700; }
   .gplayer .gclues { margin-bottom: 10px; }
   .gplayer .gquestion-work { gap: 12px; }
-  .gplayer .gquestion-picture { max-height: 165px; width: auto; max-width: 100%; margin-inline: auto; }
+  .gplayer .gquestion-picture { max-height: 220px; width: auto; max-width: 100%; margin-inline: auto; }
   .gchoices .opt { flex-basis: 80px; font-size: 17px; }
   .gbuild { gap: 12px; }
   .gplayer .gquestion-sentence { font-size: 19px; line-height: 1.7; }
@@ -1567,7 +1567,7 @@ html.grammar-playing, html.grammar-playing body { overflow: hidden; }
 .gplayer .fb { max-height: 24dvh; overflow-y: auto; }
 .gquestion-work, .ganswer-area, .gfamily-work { display: grid; gap: 14px; align-content: start; }
 .gquestion-work, .ganswer-area { grid-template-columns: minmax(0,1fr); min-width: 0; }
-.gquestion-picture { width: min(100%, 260px); max-height: 30dvh; object-fit: contain; height: auto; aspect-ratio: 1; border-radius: 16px; justify-self: center; }
+.gquestion-picture { width: min(100%, 260px); max-height: 260px; object-fit: contain; height: auto; aspect-ratio: 1; border-radius: 16px; justify-self: center; }
 .gplayer .opt { min-height: 52px; padding: 11px 14px; font-size: 17px; }
 .gwho { display: flex; align-items: center; gap: 10px; color: var(--accent); }
 .gwho img { border-radius: 50%; }
@@ -1687,11 +1687,6 @@ html.grammar-playing, html.grammar-playing body { overflow: hidden; }
 .gplayer.is-short .pbody .wrap { padding-block: 8px; gap: 8px; }
 .gplayer.is-short .pfoot .wrap { padding-block: 6px; gap: 6px; }
 .gplayer.is-short h2 { font-size: 22px; }
-.gplayer.is-short:not([data-gunit="22"]) .gquestion-work.has-image { grid-template-columns: minmax(72px,110px) minmax(0,1fr); align-items: start; gap: 12px; }
-.gplayer.is-short:not([data-gunit="22"]) .gquestion-picture { max-height: 110px; width: 100%; object-fit: contain; }
-.gplayer[data-gunit="22"] .gquestion-picture { max-height: 260px; }
-@media (max-width: 600px) { .gplayer[data-gunit="22"] .gquestion-picture { max-height: 165px; } }
-@media (min-width: 680px) { .gplayer[data-gunit="22"] .gquestion-picture { max-height: 350px; } }
 .gplayer.is-short .ginput-format { margin: 0; font-size: 17px; }
 .gplayer.is-short .gaccents { gap: 4px; }
 .gplayer.is-short .pfoot .fb { max-height: 90px; }
