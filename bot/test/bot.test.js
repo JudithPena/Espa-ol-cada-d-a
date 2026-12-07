@@ -5,7 +5,7 @@ import GALYA from "../data/mywords_galya.json" with { type: "json" };
 import PAPA from "../data/mywords_papa.json" with { type: "json" };
 import WORDS from "../data/words.json" with { type: "json" };
 import GRAMMAR from "../../content/grammar.json" with { type: "json" };
-import bot, { formatLastStudy, progressReport, publishVideos } from "../src/index.js";
+import bot, { formatLastStudy, progressReport, publishVideos, sendDeckDaily } from "../src/index.js";
 
 let calls;
 let kv;
@@ -697,5 +697,48 @@ test("очередь уходит постепенно: после дневно�
     delete env.GALYA_PER_DAY;
     GALYA.length = 0;
     GALYA.push(...saved.splice(0));
+  }
+});
+
+test("WORDS_PARITY: рассылка автору только в нечётные дни, Галя и папа без изменений", async () => {
+  const savedDeck = DECK.splice(0);
+  const savedGalya = GALYA.splice(0);
+  const savedPapa = PAPA.splice(0);
+  DECK.push(sample("a1"));
+  GALYA.push(sample("g1"));
+  PAPA.push(sample("p1"));
+  const parityEnv = {
+    ...env,
+    WORDS_HOURS: "8",
+    WORDS_PARITY: "1",
+    GALYA_CHAT_ID: "5",
+    PAPA_CHAT_ID: "7",
+    GALYA_HOURS: "16",
+    GALYA_TIMEZONE: "Europe/Madrid",
+    PAPA_HOURS: "7",
+    PAPA_TIMEZONE: "Europe/Madrid",
+  };
+  try {
+    // 2026-12-07 (dayNumber = 20794, чётный): 08:00 Киев / 07:00 Мадрид (06:00Z) — автору молчим, папе шлём
+    calls = [];
+    await sendDeckDaily(parityEnv, new Date("2026-12-07T06:00:00Z"));
+    assert.deepEqual(calls.map((c) => c.body.chat_id), ["7"]);
+
+    // 2026-12-07 16:00 Мадрид (15:00Z) — Гале шлём как обычно
+    calls = [];
+    await sendDeckDaily(parityEnv, new Date("2026-12-07T15:00:00Z"));
+    assert.deepEqual(calls.map((c) => c.body.chat_id), ["5"]);
+
+    // 2026-12-08 (dayNumber = 20795, нечётный): 08:00 Киев (06:00Z) — автору шлём и папе шлём
+    calls = [];
+    await sendDeckDaily(parityEnv, new Date("2026-12-08T06:00:00Z"));
+    assert.deepEqual(calls.map((c) => c.body.chat_id), ["1", "7"]);
+  } finally {
+    DECK.length = 0;
+    DECK.push(...savedDeck);
+    GALYA.length = 0;
+    GALYA.push(...savedGalya);
+    PAPA.length = 0;
+    PAPA.push(...savedPapa);
   }
 });

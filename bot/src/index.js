@@ -772,10 +772,11 @@ export async function sendDeckDaily(env, now = new Date()) {
 async function sendDeckDailyTo(env, now, chat, book) {
   const own = book.own(env);
   if (!chat || !numbers(own.WORDS_HOURS).includes(localHour(now, own.TIMEZONE))) return;
+  const today = dayNumber(now, env.TIMEZONE);
+  if (book.id === "p" && env.WORDS_PARITY !== undefined && env.WORDS_PARITY !== "" && today % 2 !== Number(env.WORDS_PARITY)) return;
   const words = await book.words(env);
   if (!words.length) return;
   const deck = await book.load(env, chat);
-  const today = dayNumber(now, env.TIMEZONE);
   const shifts = deckShifts(own, now);
   const limit = perDay(own);
   const rLimit = reviewLimit(own);
