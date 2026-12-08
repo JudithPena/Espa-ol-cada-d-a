@@ -88,7 +88,7 @@ def test_every_use_of_the_page_has_its_block_and_practice():
 
 def test_person_of_the_verb_matches_the_speech_act():
     assert by_ref("51.4.5")["answers"] == ["Vamos"]          # suggestion together: nosotros
-    assert by_ref("51.4.3")["answers"] == ["pongo"]          # asking advice: yo
+    assert by_ref("51.4.3")["answers"] == ["me pongo"]       # asking advice: yo
     assert by_ref("51.4.6")["answers"] == ["llevo"]          # offering help: yo
     assert by_ref("51.4.2")["answers"] == ["dejas"]          # asking a favour: tú
     assert by_ref("51.4.4")["answers"] == ["ayudas hago"]

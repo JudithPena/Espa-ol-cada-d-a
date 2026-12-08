@@ -84,8 +84,8 @@ def test_parallel_endings_and_four_pair_combinations():
     assert r['83.1.3']['answers']==['supiera','supiese']
     assert r['83.2.5']['answers']==['tradujéramos','tradujésemos']
     assert set(r['83.2.8']['answers'])=={'dieran sintiera','dieran sintiese','diesen sintiera','diesen sintiese'}
-    assert r['83.3.7']['answers']==['rieras','rieses']
-    assert r['83.3.13']['answers']==['muriera','muriese']
+    assert r['83.3.7']['answers']==['te rieras','te rieses']
+    assert r['83.3.13']['answers']==['se muriera','se muriese']
     assert r['83.3.14']['answers']==['construyeran','construyesen']
 
 def test_word_bank_subject_clarity_and_transformations():

@@ -94,7 +94,7 @@ def test_emotion_transformations_keep_actor_and_preposition():
 
 def test_past_conditional_variants_and_infinitive():
     r = refs()
-    assert set(r['86.2.3']['answers']) == {'portara', 'portase'}
+    assert set(r['86.2.3']['answers']) == {'se portara', 'se portase'}
     assert set(r['86.2.4']['answers']) == {'estuviera', 'estuviese', 'esté'}
     assert set(r['86.2.5']['answers']) == {'cantara', 'cantase'}
     assert r['86.2.6']['answers'] == ['verte']

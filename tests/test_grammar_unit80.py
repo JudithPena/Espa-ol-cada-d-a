@@ -91,7 +91,7 @@ def test_dialogues_keep_pronouns_and_speaker():
     assert r['80.3.3']['answers']==['se rían']
     assert r['80.3.4']['answers']==['pidamos']
     assert r['80.3.5']['answers']==['encuentren']
-    assert unit()['exercises'][2]['questions'][-1]['answers']==['juguemos sintamos']
+    assert unit()['exercises'][2]['questions'][-1]['answers']==['juguemos nos sintamos']
 
 def test_contextual_tables_and_final_map():
     u=unit()

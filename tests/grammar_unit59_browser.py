@@ -73,7 +73,7 @@ def main():
                 # Correct and incorrect accents in the current verb topic.
                 for route,qi,answer in [
                     ('exercise:59.1a',0,'murieron'),
-                    ('exercise:59.1a',2,'divirtió'),
+                    ('exercise:59.1a',2,'se divirtió'),
                     ('exercise:59.1b',0,'construyó'),
                     ('exercise:59.1b',2,'oí'),
                     ('exercise:59.1c',0,'tuvieron'),

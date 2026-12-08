@@ -126,7 +126,7 @@ def test_ser_ir_ambiguity_and_source_history_corrections():
     assert "1902" in u["exercises"][4]["preview"]["source"]
     assert by_ref("59.3.1a")["answers"] == ["fui"]
     assert by_ref("59.3.1e")["answers"] == ["fue"]
-    assert by_ref("59.3.2c")["answers"] == ["divirtió"]
+    assert by_ref("59.3.2c")["answers"] == ["se divirtió"]
     assert Path("docs/grammar_units/59.md").is_file()
 
 
