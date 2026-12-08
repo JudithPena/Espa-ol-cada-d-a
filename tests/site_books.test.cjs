@@ -627,6 +627,33 @@ test('reading position, explicit completion, and unpublished chapters are tracke
   assert.match(reloaded.bookLevelView(), /2 из 3 глав/);
 });
 
+test('whole-book toggle marks all published chapters read and clears them on second toggle', () => {
+  const chapters = [
+    {id:'1', number:1, blocks:[{es:'Uno', ru:'Один'}]},
+    {id:'2', number:2, blocks:[{es:'Dos', ru:'Два'}]},
+  ];
+  const book = {id:'novel', title:'Novela', author:'Autora', level:'A2', chapters, chapter_catalog:[{id:'1', number:1}, {id:'2', number:2}]};
+  const storage = new Map();
+  const localStorage = {getItem:k => storage.get(k) ?? null, setItem:(k, v) => storage.set(k, v)};
+  const sandbox = {
+    COURSE:{books:[book]},
+    esc:s => String(s),
+    plural:(n, one, few, many) => n === 1 ? one : n >= 2 && n <= 4 ? few : many,
+    view:{tab:'book-chapters', book:'novel', bookChapter:null, bookLevel:'A2'},
+    localStorage,
+    document:{querySelector:() => null, querySelectorAll:() => []},
+  };
+  vm.createContext(sandbox); vm.runInContext(readerSource, sandbox);
+  assert.match(sandbox.bookChaptersView(), /data-book-toggle-all aria-pressed="false">Отметить всю книгу прочитанной</);
+  sandbox.bookToggleBookRead();
+  assert.deepEqual(JSON.parse(storage.get('book-reading:novel')), {read:['1', '2'], position:null});
+  assert.match(sandbox.bookChaptersView(), /data-book-toggle-all aria-pressed="true">Снять отметку со всей книги</);
+  assert.match(sandbox.bookLevelView(), /class="mcard book-card book-read".*class="book-complete-badge">✓ Прочитано/);
+  sandbox.bookToggleBookRead();
+  assert.deepEqual(JSON.parse(storage.get('book-reading:novel')), {read:[], position:null});
+  assert.match(sandbox.bookChaptersView(), /data-book-toggle-all aria-pressed="false">Отметить всю книгу прочитанной</);
+});
+
 test('tapping a highlighted book word opens a floating popover bubble without scrolling and toggles closed', () => {
   const popovers = [];
   const triggerCls = {open:false, contains(c){return c==='is-open'&&this.open;}, add(c){if(c==='is-open')this.open=true;}, remove(c){if(c==='is-open')this.open=false;}};

@@ -467,6 +467,7 @@ document.addEventListener("click", e => {
   if (d.bookLayout) return bookSetLayout(d.bookLayout);
   if ("bookMarkRead" in d) return bookFinishReading(el);
   if ("bookToggleRead" in d) return bookToggleRead(el);
+  if ("bookToggleAll" in d) return bookToggleBookRead(el);
   if ("bookResume" in d) return bookResume();
   if ("bookSaveReflection" in d) {
     const box = el.closest("[data-book-exercise]");

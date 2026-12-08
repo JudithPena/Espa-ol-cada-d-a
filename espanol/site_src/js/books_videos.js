@@ -624,9 +624,30 @@ function bookResumePosition(book, state = bookReading(book)) {
   }
   return null;
 }
+function bookHasReadableTexts(book) {
+  if (book.kind === "collection") return book.books.map(bookById).filter(Boolean).some(b => b.story || b.chapters.length > 0);
+  return Boolean(book.story || book.chapters.length > 0);
+}
+function bookAllTextsRead(book, state = bookReading(book)) {
+  if (book.kind === "collection") {
+    const members = book.books.map(bookById).filter(b => b && (b.story || b.chapters.length > 0));
+    return members.length > 0 && members.every(b => bookAllTextsRead(b));
+  }
+  if (book.story) return state.read.includes("story");
+  return book.chapters.length > 0 && book.chapters.every(c => state.read.includes(c.id));
+}
+function bookToggleAllLabel(book, allRead) {
+  if (book.kind === "collection") return allRead ? "Снять отметку со всего сборника" : "Отметить весь сборник прочитанным";
+  return allRead ? "Снять отметку со всей книги" : "Отметить всю книгу прочитанной";
+}
 function bookReadingOverview(book, state) {
   const stats = bookReadingStats(book, state), label = bookReadingLabel(book, stats, true);
-  return `<div class="book-reading-overview"><p class="book-reading-label${label === BOOK_READ_LABEL ? " book-complete-badge" : ""}" role="status" data-book-reading-summary ${label ? "" : "hidden"}>${label}</p>${book.story ? "" : bookReadingMeter(stats, label && label !== BOOK_READ_LABEL)}</div>${book.kind === "collection" ? "" : `<button class="btn book-resume" type="button" data-book-resume ${bookResumePosition(book, state) ? "" : "hidden"}>Продолжить чтение</button>`}`;
+  const showToggleAll = !book.story && bookHasReadableTexts(book);
+  const allRead = showToggleAll && bookAllTextsRead(book, state);
+  const resumeBtn = book.kind === "collection" ? "" : `<button class="btn book-resume" type="button" data-book-resume ${bookResumePosition(book, state) ? "" : "hidden"}>Продолжить чтение</button>`;
+  const toggleAllBtn = showToggleAll ? `<button class="btn ghost book-toggle-all" type="button" data-book-toggle-all aria-pressed="${allRead}">${bookToggleAllLabel(book, allRead)}</button>` : "";
+  const actions = resumeBtn || toggleAllBtn ? `<div class="book-reading-actions">${resumeBtn}${toggleAllBtn}</div>` : "";
+  return `<div class="book-reading-overview"><p class="book-reading-label${label === BOOK_READ_LABEL ? " book-complete-badge" : ""}" role="status" data-book-reading-summary ${label ? "" : "hidden"}>${label}</p>${book.story ? "" : bookReadingMeter(stats, label && label !== BOOK_READ_LABEL)}</div>${actions}`;
 }
 const bookPublisherLevel = book => book.publisher_level ? ` · ${esc(book.publisher_level)} по каталогу издателя` : "";
 function bookCardsView(books) {
@@ -768,6 +789,45 @@ function bookRefreshReadingOverview(book, state) {
   }
   const resume = document.querySelector("[data-book-resume]");
   if (resume) resume.hidden = !bookResumePosition(book, state);
+  const toggleAll = document.querySelector("[data-book-toggle-all]");
+  if (toggleAll) {
+    const allRead = bookAllTextsRead(book, state);
+    toggleAll.setAttribute("aria-pressed", String(allRead));
+    toggleAll.textContent = bookToggleAllLabel(book, allRead);
+  }
+}
+function bookToggleBookRead() {
+  const book = bookById(view.book);
+  if (view.tab !== "book-chapters" || !book || book.story || !bookHasReadableTexts(book)) return;
+  if (book.kind === "collection") {
+    const read = !bookAllTextsRead(book);
+    for (const member of book.books.map(bookById).filter(Boolean)) {
+      const keys = member.story ? ["story"] : member.chapters.map(c => c.id);
+      if (!keys.length) continue;
+      const state = bookReading(member);
+      state.read = read ? keys : [];
+      if (read) state.position = null;
+      bookSaveReading(member, state);
+    }
+    if (typeof render === "function") render();
+    return;
+  }
+  const state = bookReading(book);
+  const read = !bookAllTextsRead(book, state);
+  state.read = read ? book.chapters.map(c => c.id) : [];
+  if (read) state.position = null;
+  bookSaveReading(book, state);
+  document.querySelectorAll(".book-chapter-row [data-book-toggle-read]").forEach(btn => {
+    btn.setAttribute("aria-pressed", String(read));
+    btn.title = read ? "Снять отметку о прочтении" : "Отметить прочитанной";
+    const card = btn.closest(".book-chapter-row")?.querySelector(".book-chapter-card");
+    if (card) {
+      card.classList.toggle("book-read", read);
+      const badge = card.querySelector(".book-complete-badge");
+      if (badge) badge.hidden = !read;
+    }
+  });
+  bookRefreshReadingOverview(book, state);
 }
 function bookToggleRead(button) {
   const book = bookById(view.book), id = button.dataset.bookToggleRead;

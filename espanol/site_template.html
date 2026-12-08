@@ -271,7 +271,7 @@ h2 + .btn.wide, h2 + .muted { margin-top: 10px; display: flex; }
 .book-read-toggle span { display: grid; place-items: center; width: 22px; height: 22px; border: 1px solid currentColor; border-radius: 6px; font-size: 16px; font-weight: 800; line-height: 1; }
 .book-read-toggle[aria-pressed="false"] span { font-size: 0; }
 .book-read-toggle[aria-pressed="true"], .mcard.book-read { background: var(--good-soft); border-color: var(--good); }
-.book-read-toggle:focus-visible, .book-resume:focus-visible, .book-finish .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.book-read-toggle:focus-visible, .book-resume:focus-visible, .book-toggle-all:focus-visible, .book-finish .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .book-reading-label, .book-card small.book-reading-label { color: var(--accent); font-weight: 750; }
 .book-complete-badge { display: inline-flex; align-items: center; width: fit-content; max-width: 100%; padding: 2px 10px; border: 1px solid var(--good); border-radius: 999px; background: var(--good-soft); color: var(--ink); font-size: 13px; font-weight: 800; line-height: 1.5; }
 .book-read .book-complete-badge { margin-top: 6px; background: var(--surface); }
@@ -282,7 +282,8 @@ h2 + .btn.wide, h2 + .muted { margin-top: 10px; display: flex; }
 .book-reading-meter::-webkit-progress-value { background: var(--good); }
 .book-reading-meter::-moz-progress-bar { background: var(--good); }
 .book-reading-overview .book-reading-meter { margin-inline: auto; }
-.book-resume { margin-top: 12px; }
+.book-reading-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
+.book-resume { margin-top: 0; }
 .book-finish { border-top: 1px solid var(--line); margin-top: 20px; padding: 16px 0; }
 .book-finish [data-book-finish-status]:empty { margin: 0; }
 .book-finish-actions { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -350,6 +351,7 @@ html[data-book-folio] .book-card.book-read {border-color:var(--good);background:
 html[data-book-folio] .book-overview {background:var(--folio-paper);border:1px solid var(--folio-rule);border-top:5px solid var(--accent);border-radius:4px 4px 16px 16px;padding:clamp(16px,4vw,30px);margin:12px 0 28px;text-align:left}
 html[data-book-folio] .book-intro {grid-template-columns:minmax(0,1fr);justify-items:center;gap:22px}
 html[data-book-folio] .book-intro-copy {width:100%;text-align:left}
+html[data-book-folio] .book-reading-actions {justify-content:flex-start}
 html[data-book-folio] .book-intro-copy :is(h2,p:first-child) {font-size:clamp(21px,3vw,31px);line-height:1.3;color:var(--folio-ink);font-weight:800}
 html[data-book-folio] .book-intro-copy .book-annotation {font-size:16px;line-height:1.65;color:var(--ink);max-width:66ch}
 html[data-book-folio] .book-cover-large {width:min(210px,100%);max-width:100%;box-shadow:0 8px 22px #1524432b;border-radius:6px;object-fit:contain}
@@ -4872,9 +4874,30 @@ function bookResumePosition(book, state = bookReading(book)) {
   }
   return null;
 }
+function bookHasReadableTexts(book) {
+  if (book.kind === "collection") return book.books.map(bookById).filter(Boolean).some(b => b.story || b.chapters.length > 0);
+  return Boolean(book.story || book.chapters.length > 0);
+}
+function bookAllTextsRead(book, state = bookReading(book)) {
+  if (book.kind === "collection") {
+    const members = book.books.map(bookById).filter(b => b && (b.story || b.chapters.length > 0));
+    return members.length > 0 && members.every(b => bookAllTextsRead(b));
+  }
+  if (book.story) return state.read.includes("story");
+  return book.chapters.length > 0 && book.chapters.every(c => state.read.includes(c.id));
+}
+function bookToggleAllLabel(book, allRead) {
+  if (book.kind === "collection") return allRead ? "Снять отметку со всего сборника" : "Отметить весь сборник прочитанным";
+  return allRead ? "Снять отметку со всей книги" : "Отметить всю книгу прочитанной";
+}
 function bookReadingOverview(book, state) {
   const stats = bookReadingStats(book, state), label = bookReadingLabel(book, stats, true);
-  return `<div class="book-reading-overview"><p class="book-reading-label${label === BOOK_READ_LABEL ? " book-complete-badge" : ""}" role="status" data-book-reading-summary ${label ? "" : "hidden"}>${label}</p>${book.story ? "" : bookReadingMeter(stats, label && label !== BOOK_READ_LABEL)}</div>${book.kind === "collection" ? "" : `<button class="btn book-resume" type="button" data-book-resume ${bookResumePosition(book, state) ? "" : "hidden"}>Продолжить чтение</button>`}`;
+  const showToggleAll = !book.story && bookHasReadableTexts(book);
+  const allRead = showToggleAll && bookAllTextsRead(book, state);
+  const resumeBtn = book.kind === "collection" ? "" : `<button class="btn book-resume" type="button" data-book-resume ${bookResumePosition(book, state) ? "" : "hidden"}>Продолжить чтение</button>`;
+  const toggleAllBtn = showToggleAll ? `<button class="btn ghost book-toggle-all" type="button" data-book-toggle-all aria-pressed="${allRead}">${bookToggleAllLabel(book, allRead)}</button>` : "";
+  const actions = resumeBtn || toggleAllBtn ? `<div class="book-reading-actions">${resumeBtn}${toggleAllBtn}</div>` : "";
+  return `<div class="book-reading-overview"><p class="book-reading-label${label === BOOK_READ_LABEL ? " book-complete-badge" : ""}" role="status" data-book-reading-summary ${label ? "" : "hidden"}>${label}</p>${book.story ? "" : bookReadingMeter(stats, label && label !== BOOK_READ_LABEL)}</div>${actions}`;
 }
 const bookPublisherLevel = book => book.publisher_level ? ` · ${esc(book.publisher_level)} по каталогу издателя` : "";
 function bookCardsView(books) {
@@ -5016,6 +5039,45 @@ function bookRefreshReadingOverview(book, state) {
   }
   const resume = document.querySelector("[data-book-resume]");
   if (resume) resume.hidden = !bookResumePosition(book, state);
+  const toggleAll = document.querySelector("[data-book-toggle-all]");
+  if (toggleAll) {
+    const allRead = bookAllTextsRead(book, state);
+    toggleAll.setAttribute("aria-pressed", String(allRead));
+    toggleAll.textContent = bookToggleAllLabel(book, allRead);
+  }
+}
+function bookToggleBookRead() {
+  const book = bookById(view.book);
+  if (view.tab !== "book-chapters" || !book || book.story || !bookHasReadableTexts(book)) return;
+  if (book.kind === "collection") {
+    const read = !bookAllTextsRead(book);
+    for (const member of book.books.map(bookById).filter(Boolean)) {
+      const keys = member.story ? ["story"] : member.chapters.map(c => c.id);
+      if (!keys.length) continue;
+      const state = bookReading(member);
+      state.read = read ? keys : [];
+      if (read) state.position = null;
+      bookSaveReading(member, state);
+    }
+    if (typeof render === "function") render();
+    return;
+  }
+  const state = bookReading(book);
+  const read = !bookAllTextsRead(book, state);
+  state.read = read ? book.chapters.map(c => c.id) : [];
+  if (read) state.position = null;
+  bookSaveReading(book, state);
+  document.querySelectorAll(".book-chapter-row [data-book-toggle-read]").forEach(btn => {
+    btn.setAttribute("aria-pressed", String(read));
+    btn.title = read ? "Снять отметку о прочтении" : "Отметить прочитанной";
+    const card = btn.closest(".book-chapter-row")?.querySelector(".book-chapter-card");
+    if (card) {
+      card.classList.toggle("book-read", read);
+      const badge = card.querySelector(".book-complete-badge");
+      if (badge) badge.hidden = !read;
+    }
+  });
+  bookRefreshReadingOverview(book, state);
 }
 function bookToggleRead(button) {
   const book = bookById(view.book), id = button.dataset.bookToggleRead;
@@ -6375,6 +6437,7 @@ document.addEventListener("click", e => {
   if (d.bookLayout) return bookSetLayout(d.bookLayout);
   if ("bookMarkRead" in d) return bookFinishReading(el);
   if ("bookToggleRead" in d) return bookToggleRead(el);
+  if ("bookToggleAll" in d) return bookToggleBookRead(el);
   if ("bookResume" in d) return bookResume();
   if ("bookSaveReflection" in d) {
     const box = el.closest("[data-book-exercise]");
