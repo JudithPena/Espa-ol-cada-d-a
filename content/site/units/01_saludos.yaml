@@ -330,6 +330,39 @@ lessons:
             - {es: "Muy bien, gracias. ¿Y tú?", ru: "Очень хорошо, спасибо. А ты?", rule: y_tu}
             - {es: "¡Buenos días, Carlos! ¿Qué tal?", ru: "Доброе утро, Карлос! Как дела?", extra: [tardes], rule: none}
 
+  - id: escucha_vocab1
+    kind: practice
+    supplemental: true
+    title: "На слух · Время встречи"
+    goal: "понять реплики на тему «Время встречи»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "¡Buenos días, María!"
+              q: "Какой перевод подходит?"
+              options: "Доброе утро, Мария! | Добрый день, Пабло! | Спокойной ночи, Ана."
+              noaudio: {"q": "Прочитайте: «¡Buenos días, María!» Какой перевод подходит?", "options": "Доброе утро, Мария! | Добрый день, Пабло! | Спокойной ночи, Ана."}
+              explain: "¡Buenos días, María! — Доброе утро, Мария!"
+            - say: "¡Buenas tardes, Pablo!"
+              q: "Какой перевод подходит?"
+              options: "Добрый день, Пабло! | Спокойной ночи, Ана. | Пока, Карлос!"
+              noaudio: {"q": "Прочитайте: «¡Buenas tardes, Pablo!» Какой перевод подходит?", "options": "Добрый день, Пабло! | Спокойной ночи, Ана. | Пока, Карлос!"}
+              explain: "¡Buenas tardes, Pablo! — Добрый день, Пабло!"
+            - say: "Buenas noches, Ana."
+              q: "Какой перевод подходит?"
+              options: "Спокойной ночи, Ана. | Пока, Карлос! | Доброе утро, Мария!"
+              noaudio: {"q": "Прочитайте: «Buenas noches, Ana.» Какой перевод подходит?", "options": "Спокойной ночи, Ана. | Пока, Карлос! | Доброе утро, Мария!"}
+              explain: "Buenas noches, Ana. — Спокойной ночи, Ана."
+            - say: "¡Adiós, Carlos!"
+              q: "Какой перевод подходит?"
+              options: "Пока, Карлос! | Доброе утро, Мария! | Добрый день, Пабло!"
+              noaudio: {"q": "Прочитайте: «¡Adiós, Carlos!» Какой перевод подходит?", "options": "Пока, Карлос! | Доброе утро, Мария! | Добрый день, Пабло!"}
+              explain: "¡Adiós, Carlos! — Пока, Карлос!"
+
   - id: drill_saludos
     kind: practice
     title: "Тренажёр: приветствия и «Как дела?»"
@@ -886,6 +919,54 @@ lessons:
             - q: "Вам сказали «Gracias». Ответьте: «Не за что»."
               a: "De nada"
               format: фраза по-испански
+
+  - id: repaso_start_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · гитара · тортилья"
+    goal: "использовать знакомые слова темы «Старт»"
+    version: 2
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Гитара? Да! ¿___? ¡Sí!"
+              a: "La guitarra"
+              format: "только пропущенное слово или выражение"
+              explain: "¿La guitarra? ¡Sí! — Гитара? Да!"
+            - q: "Тортилья? Да. ¿___? Sí."
+              a: "Tortilla"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Tortilla? Sí. — Тортилья? Да."
+
+  - id: uso_start_vowels
+    kind: practice
+    supplemental: true
+    title: "Первые вывески"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["o"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "la ___ (дом)"
+              a: "casa"
+              explain: "la casa"
+            - q: "el ___ (такси)"
+              a: "taxi"
+              explain: "el taxi"
+            - q: "Вы согласны. Напишите «да». ¿___ o no? (да)"
+              a: "sí"
+              explain: "¿sí o no?"
+            - q: "___ (нет; не)"
+              a: "no"
+              explain: "no"
 
   - id: listening_office
     kind: dialogue

@@ -2412,8 +2412,15 @@ const isOutdated = i => isDone(i) && !P.done[LESSONS[i].id].joined && !isCurrent
 const unitClosed = i => !ownerAccess && !COURSE.preview && Array.isArray(COURSE.openUnits) && !COURSE.openUnits.includes(LESSONS[i]?.unit);
 // Уровни после A1 открыты независимо: первый урок уровня доступен и тому, кто пришёл с готовым A1 (внутри уровня — по порядку).
 const levelStart = i => i > 0 && levelOf(i) !== levelOf(i - 1) && !["A0", "A1"].includes(levelOf(i));
-const isOpen = i => !unitClosed(i) && (ownerAccess || COURSE.preview || i === 0 || isDone(i - 1) || isDone(i) || levelStart(i));
-const currentIndex = () => { const i = LESSONS.findIndex((_, k) => !isDone(k)); return i < 0 ? LESSONS.length - 1 : i; };
+function passedSupplement(i) {
+  if (!LESSONS[i].supplemental) return false;
+  for (let j = i + 1; j < LESSONS.length && levelOf(j) === levelOf(i); j++) {
+    if (!LESSONS[j].supplemental && isDone(j)) return true;
+  }
+  return false;
+}
+const isOpen = i => !unitClosed(i) && (ownerAccess || COURSE.preview || i === 0 || isDone(i - 1) || isDone(i) || levelStart(i) || passedSupplement(i));
+const currentIndex = () => { const i = LESSONS.findIndex((_, k) => !isDone(k) && !passedSupplement(k)); return i < 0 ? LESSONS.length - 1 : i; };
 const knownPool = upto => [...WORDS.values()].filter(w => w.li <= upto);
 const streakNow = () => { const s = P.streak; const t = dayNum(); return s.last && t - dayNum(s.last) <= 1 ? s.n : 0; };
 const todayXP = () => P.days[dayStr()] || 0;
@@ -3304,6 +3311,10 @@ function writeWhy(st, typed) {
   if (!lens.includes(gw.length)) {
     if (gw.length < Math.min(...lens)) return "Не хватает слов. Проверьте, все ли части ответа на месте.";
     if (gw.length > Math.max(...lens)) return "В ответе лишние слова. Проверьте, какие можно убрать.";
+  }
+  if (st.format === "только пропущенное слово или выражение") {
+    const initial = aw[0].match(/[a-záéíóúüñ]/i)?.[0];
+    if (initial) return `Для этого пропуска подойдёт ответ на «${initial}». Перечитайте реплику с русской подсказкой.`;
   }
   return "Пока не так.";
 }
@@ -5553,6 +5564,7 @@ function wordCard(w) {
       </div></div>
     ${canSay(w.say) ? `<div class="aud"><button data-say="${esc(w.say)}" aria-label="${pilot ? "Слушать — послушать" : "Послушать"}">▶ Слушать</button><button data-slow data-say="${esc(w.say)}" aria-label="${pilot ? "Медленно — послушать медленно" : "Послушать медленно"}">🐢 Медленно</button></div>` : ""}
     <div class="tr">${esc(w.ru)}</div>
+    ${w.ex?.length ? `<div class="sec"><b>Пример</b><div lang="es">${esc(w.ex[0][0])}</div><div>${esc(w.ex[0][1])}</div></div>` : ""}
     ${w.noteMain ? `<div class="sec trap"><b>На заметку</b><div>${w.noteMain}</div></div>` : ""}
     ${more.length ? `<details class="more"><summary>Подробнее</summary>${more.map(([t, x]) => `<p><b>${t}.</b> ${x}</p>`).join("")}</details>` : ""}
   </div>`;

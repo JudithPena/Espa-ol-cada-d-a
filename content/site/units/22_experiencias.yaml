@@ -142,6 +142,113 @@ lessons:
             - say: "Todavía no he visto la película."
               options: "Я ещё не посмотрел фильм. | Я уже посмотрел фильм. | Я никогда не смотрел фильмы."
               noaudio: {q: "Что значит «Todavía no he visto la película.»?", options: "Я ещё не посмотрел фильм. | Я уже посмотрел фильм. | Я никогда не смотрел фильмы."}
+
+  - id: escucha_hecho_visto
+    kind: practice
+    supplemental: true
+    title: "На слух · Сообщаем новости"
+    goal: "понять реплики на тему «Сообщаем новости»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Ya he comido."
+              q: "Какой перевод подходит?"
+              options: "Я уже поел. | Я ещё не ел. | вспомогательный глагол (иметь)"
+              noaudio: {"q": "Прочитайте: «Ya he comido.» Какой перевод подходит?", "options": "Я уже поел. | Я ещё не ел. | вспомогательный глагол (иметь)"}
+              explain: "Ya he comido. — Я уже поел."
+            - say: "Todavía no he comido."
+              q: "Какой перевод подходит?"
+              options: "Я ещё не ел. | Я уже поел. | вспомогательный глагол (иметь)"
+              noaudio: {"q": "Прочитайте: «Todavía no he comido.» Какой перевод подходит?", "options": "Я ещё не ел. | Я уже поел. | вспомогательный глагол (иметь)"}
+              explain: "Todavía no he comido. — Я ещё не ел."
+
+  - id: uso_tiempo_vocab_mundo_nac
+    kind: practice
+    supplemental: true
+    title: "Гости из разных стран"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["Tokio", "Caracas", "Moscú", "Varsovia", "Habana", "Lisboa", "país"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Токио находится в Японии. Tokio está en ___. (Япония)"
+              a: "Japón"
+              explain: "Tokio está en Japón."
+            - q: "Каракас находится в Венесуэле. Caracas está en ___. (Венесуэла)"
+              a: "Venezuela"
+              explain: "Caracas está en Venezuela."
+            - q: "Моя подруга из Москвы — русская. Mi amiga de Moscú es ___. (русский / русская)"
+              a: "rusa"
+              explain: "Mi amiga de Moscú es rusa."
+            - q: "Мой друг из Варшавы — поляк. Mi amigo de Varsovia es ___. (поляк / полька; польский)"
+              a: "polaco"
+              explain: "Mi amigo de Varsovia es polaco."
+            - q: "Певица из Гаваны — кубинка. La cantante de La Habana es ___. (кубинец / кубинка; кубинский)"
+              a: "cubana"
+              explain: "La cantante de La Habana es cubana."
+            - q: "Ученик из Лиссабона — португалец. El alumno de Lisboa es ___. (португалец / португалка)"
+              a: "portugués"
+              explain: "El alumno de Lisboa es portugués."
+            - q: "Художница из Токио — японка. La artista de Tokio es ___. (японец / японка; японский)"
+              a: "japonesa"
+              explain: "La artista de Tokio es japonesa."
+            - q: "Испания — европейская страна. España es un país ___. (европейский; европеец)"
+              a: "europeo"
+              explain: "España es un país europeo."
+
+  - id: repaso_salud_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · коренной зуб · мёрзнуть"
+    goal: "использовать знакомые слова темы «Здоровье»"
+    version: 2
+    allow: ["sin", "paso"]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "Me duelen las muelas."
+              q: "Выберите значение."
+              options: "У меня болят зубы. | хотеть есть | хотеть пить"
+              noaudio: {"q": "Прочитайте «Me duelen las muelas.». Выберите значение.", "options": "У меня болят зубы. | хотеть есть | хотеть пить"}
+              explain: "Me duelen las muelas. — У меня болят зубы."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "У меня болят зубы. Me duelen las ___."
+              a: "muelas"
+              format: "только пропущенное слово или выражение"
+              explain: "Me duelen las muelas. — У меня болят зубы."
+            - q: "Я очень голоден. Tengo mucha ___."
+              a: "hambre"
+              format: "только пропущенное слово или выражение"
+              explain: "Tengo mucha hambre. — Я очень голоден."
+            - q: "После прогулки я хочу пить. Después del paseo ___."
+              a: "tengo sed"
+              format: "только пропущенное слово или выражение"
+              explain: "Después del paseo tengo sed."
+            - q: "Уже поздно, и я хочу спать. Es tarde y ___."
+              a: "tengo sueño"
+              format: "только пропущенное слово или выражение"
+              explain: "Es tarde y tengo sueño."
+            - q: "Зимой я мёрзну без пальто. En invierno ___ sin abrigo."
+              a: "tengo frío | paso frío"
+              format: "только пропущенное слово или выражение"
+              explain: "En invierno tengo frío sin abrigo."
+
   - id: experiencia
     kind: grammar
     title: ¿Has estado en España?
@@ -305,6 +412,42 @@ lessons:
         options: "a España | a México | a Argentina"
         source: my_year
 
+  - id: uso_planes_vocab_estudio
+    kind: practice
+    supplemental: true
+    title: "Разбираем ответ"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["países", "voz", "darme", "resultado"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Мы изучаем страны на уроке географии. Estudiamos países en clase de ___. (география)"
+              a: "geografía"
+              explain: "Estudiamos países en clase de geografía."
+            - q: "Ученица читает вслух. La ___ lee en voz alta. (ученик / ученица)"
+              a: "alumna"
+              explain: "La alumna lee en voz alta."
+            - q: "El ___ escribe en la pizarra. (учитель / учительница)"
+              a: "maestro"
+              explain: "El maestro escribe en la pizarra."
+            - q: "Можешь привести пример? ¿Puedes darme un ___? (пример (por ejemplo — например))"
+              a: "ejemplo"
+              explain: "¿Puedes darme un ejemplo?"
+            - q: "Lee la segunda ___ del texto. (часть)"
+              a: "parte"
+              explain: "Lee la segunda parte del texto."
+            - q: "Этот результат правильный. Este resultado es ___. (правильный, верный)"
+              a: "correcto"
+              explain: "Este resultado es correcto."
+            - q: "Esa respuesta es ___. (неправильный, неверный)"
+              a: "incorrecta"
+              explain: "Esa respuesta es incorrecta."
+
   - id: drill_experiencias
     kind: practice
     title: "Тренажёр: Pretérito Perfecto и особые причастия"
@@ -356,6 +499,31 @@ lessons:
             - {es: "¿Has probado alguna vez la paella?", ru: "Ты когда-нибудь пробовал паэлью?", extra: [eres]}
     allow: [puesto, dicho, ejercicios, carta, correo]
 
+  - id: repaso_ahora_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · алло? · я тебе перезвоню"
+    goal: "использовать знакомые слова темы «Прямо сейчас»"
+    version: 2
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Алло? Привет, это Ана. ¿___? Hola, soy Ana."
+              a: "Diga"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Diga? Hola, soy Ana. — Алло? Привет, это Ана."
+            - q: "Слушай, что ты делаешь? ___, ¿qué estás haciendo?"
+              a: "Oye"
+              format: "только пропущенное слово или выражение"
+              explain: "Oye, ¿qué estás haciendo? — Слушай, что ты делаешь?"
+            - q: "Сейчас не могу, перезвоню тебе. Ahora no puedo, ___."
+              a: "luego te llamo | te llamo luego"
+              format: "только пропущенное слово или выражение"
+              explain: "Ahora no puedo, luego te llamo. — Сейчас не могу, перезвоню тебе."
+
   - id: reading_experiencias
     kind: practice
     title: "Чтение и письмо: мой опыт и эта неделя"
@@ -396,6 +564,29 @@ lessons:
               sample: "Hoy he trabajado mucho y he estudiado español. Este año he estado en Valencia y he probado la paella. Nunca he estado en Japón, pero quiero ir."
               sample_ru: "Сегодня я много работал и учил испанский. В этом году я был в Валенсии и попробовал паэлью. Я никогда не был в Японии, но хочу поехать."
     allow: [sido, interesante, Portugal, diferentes, conocido, sin, países]
+
+  - id: uso_ahora_gerundio
+    kind: practice
+    supplemental: true
+    title: "Звонок в пути"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Te llamo ___. (прямо сейчас)"
+              a: "ahora mismo | en este momento"
+              explain: "Te llamo ahora mismo."
+            - q: "No puedo hablar ___. (в данный момент)"
+              a: "en este momento | ahora mismo"
+              explain: "No puedo hablar en este momento."
+            - q: "Tengo que ___ el autobús. (ждать)"
+              a: "esperar"
+              explain: "Tengo que esperar el autobús."
 
   - id: chat_experiencias
     kind: dialogue

@@ -247,6 +247,74 @@ lessons:
               options: "Во сколько ты заканчиваешь? | Во сколько ты начинаешь? | Сколько сейчас времени?"
               noaudio: {q: "Что значит «¿A qué hora terminas?»?", options: "Во сколько ты заканчиваешь? | Во сколько ты начинаешь? | Сколько сейчас времени?"}
 
+  - id: uso_ciudad_vocab_lugares
+    kind: practice
+    supplemental: true
+    title: "Планы после занятий"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["obra", "Compro", "puedes", "Damos", "Ya"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Tomamos café en la ___. (кафе, кофейня)"
+              a: "cafetería"
+              explain: "Tomamos café en la cafetería."
+            - q: "Сегодня в театре спектакль. Hoy hay una obra en el ___. (театр)"
+              a: "teatro"
+              explain: "Hoy hay una obra en el teatro."
+            - q: "Quieren bailar en la ___. (дискотека, клуб)"
+              a: "discoteca"
+              explain: "Quieren bailar en la discoteca."
+            - q: "Я покупаю книгу в книжном магазине. Compro un libro en la ___. (книжный магазин)"
+              a: "librería"
+              explain: "Compro un libro en la librería."
+            - q: "Mi hijo estudia en el ___. (школа)"
+              a: "colegio"
+              explain: "Mi hijo estudia en el colegio."
+            - q: "Можешь дать мне адрес? ¿Me puedes ___ la dirección? (давать)"
+              a: "dar"
+              explain: "¿Me puedes dar la dirección?"
+            - q: "Мы идём на прогулку по парку. Damos un ___ por el parque. (прогулка (dar un paseo — прогуляться))"
+              a: "paseo"
+              explain: "Damos un paseo por el parque."
+            - q: "Уже поздно. Пойдём! Ya es tarde. ¡___! (Пошли! Поехали!)"
+              a: "Vámonos"
+              explain: "Ya es tarde. ¡Vámonos!"
+
+  - id: repaso_comida_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · апельсин · обед"
+    goal: "использовать знакомые слова темы «Еда и напитки»"
+    version: 2
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "апельсиновый сок un zumo de ___"
+              a: "naranja"
+              format: "только пропущенное слово или выражение"
+              explain: "un zumo de naranja — апельсиновый сок"
+            - q: "Банан, пожалуйста. Un ___, por favor."
+              a: "plátano"
+              format: "только пропущенное слово или выражение"
+              explain: "Un plátano, por favor. — Банан, пожалуйста."
+            - q: "Овощной суп. Sopa de ___."
+              a: "verdura"
+              format: "только пропущенное слово или выражение"
+              explain: "Sopa de verdura. — Овощной суп."
+            - q: "Обед в два. ___ es a las dos."
+              a: "La comida"
+              format: "только пропущенное слово или выражение"
+              explain: "La comida es a las dos. — Обед в два."
+
   - id: horarios
     kind: dialogue
     title: Часы работы
@@ -431,6 +499,108 @@ lessons:
             - "по интернету => por Internet"
     allow: [sale, minutos, sobre, horarios, entradas, compro, necesito, abierta]
 
+  - id: escucha_vocab_contacto
+    kind: practice
+    supplemental: true
+    title: "На слух · Бронируем номер"
+    goal: "понять реплики на тему «Бронируем номер»"
+    version: 2
+    allow: ["sale", "minutos", "Necesito", "sobre", "horarios", "Compro", "entradas"]
+    blocks:
+      - tip: "Слова, которые встретятся в записи: sale — выходит, minutos — минуты, Necesito — мне нужно, sobre — о, на или конверт, horarios — расписания, Compro — я покупаю, entradas — входные билеты."
+      - tip: "Dentro de перед длительностью отвечает на вопрос «через сколько?». Al mediodía указывает время дня."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Comemos al mediodía."
+              q: "Какой перевод подходит?"
+              options: "Мы обедаем в полдень. | Поезд отправляется через десять минут. | Ресепшн открыт до десяти."
+              noaudio: {"q": "Прочитайте: «Comemos al mediodía.» Какой перевод подходит?", "options": "Мы обедаем в полдень. | Поезд отправляется через десять минут. | Ресепшн открыт до десяти."}
+              explain: "Comemos al mediodía. — Мы обедаем в полдень."
+            - say: "El tren sale dentro de diez minutos."
+              q: "Какой перевод подходит?"
+              options: "Поезд отправляется через десять минут. | Ресепшн открыт до десяти. | Мне нужна информация о расписании."
+              noaudio: {"q": "Прочитайте: «El tren sale dentro de diez minutos.» Какой перевод подходит?", "options": "Поезд отправляется через десять минут. | Ресепшн открыт до десяти. | Мне нужна информация о расписании."}
+              explain: "El tren sale dentro de diez minutos. — Поезд отправляется через десять минут."
+            - say: "La recepción está abierta hasta las diez."
+              q: "Какой перевод подходит?"
+              options: "Ресепшн открыт до десяти. | Мне нужна информация о расписании. | Hola, soy Ana. — Алло? — Привет, это Ана."
+              noaudio: {"q": "Прочитайте: «La recepción está abierta hasta las diez.» Какой перевод подходит?", "options": "Ресепшн открыт до десяти. | Мне нужна информация о расписании. | Hola, soy Ana. — Алло? — Привет, это Ана."}
+              explain: "La recepción está abierta hasta las diez. — Ресепшн открыт до десяти."
+            - say: "Necesito información sobre los horarios."
+              q: "Какой перевод подходит?"
+              options: "Мне нужна информация о расписании. | Hola, soy Ana. — Алло? — Привет, это Ана. | Я покупаю билеты онлайн."
+              noaudio: {"q": "Прочитайте: «Necesito información sobre los horarios.» Какой перевод подходит?", "options": "Мне нужна информация о расписании. | Hola, soy Ana. — Алло? — Привет, это Ана. | Я покупаю билеты онлайн."}
+              explain: "Necesito información sobre los horarios. — Мне нужна информация о расписании."
+            - say: "— ¿Dígame?"
+              q: "Какой перевод подходит?"
+              options: "Hola, soy Ana. — Алло? — Привет, это Ана. | Я покупаю билеты онлайн. | Мы обедаем в полдень."
+              noaudio: {"q": "Прочитайте: «— ¿Dígame?» Какой перевод подходит?", "options": "Hola, soy Ana. — Алло? — Привет, это Ана. | Я покупаю билеты онлайн. | Мы обедаем в полдень."}
+              explain: "— ¿Dígame? — Hola, soy Ana. — Алло? — Привет, это Ана."
+            - say: "Compro las entradas por Internet."
+              q: "Какой перевод подходит?"
+              options: "Я покупаю билеты онлайн. | Мы обедаем в полдень. | Поезд отправляется через десять минут."
+              noaudio: {"q": "Прочитайте: «Compro las entradas por Internet.» Какой перевод подходит?", "options": "Я покупаю билеты онлайн. | Мы обедаем в полдень. | Поезд отправляется через десять минут."}
+              explain: "Compro las entradas por Internet. — Я покупаю билеты онлайн."
+
+  - id: uso_ciudad_drill_ciudad
+    kind: practice
+    supplemental: true
+    title: "Пеший маршрут"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["Prefiero"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Я предпочитаю ходить пешком. Prefiero ___ a pie. (ходить, идти пешком)"
+              a: "andar | caminar"
+              explain: "Prefiero andar a pie."
+            - q: "Me gusta ___ por el centro. (идти пешком, гулять)"
+              a: "caminar | andar"
+              explain: "Me gusta caminar por el centro."
+
+  - id: repaso_gustos_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · свободное время · сериал"
+    goal: "использовать знакомые слова темы «Мне нравится»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "En mi tiempo libre veo la tele."
+              q: "Выберите значение."
+              options: "В свободное время я смотрю телевизор. | тебе нравится...? | сериал"
+              noaudio: {"q": "Прочитайте «En mi tiempo libre veo la tele.». Выберите значение.", "options": "В свободное время я смотрю телевизор. | тебе нравится...? | сериал"}
+              explain: "En mi tiempo libre veo la tele. — В свободное время я смотрю телевизор."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "В свободное время я смотрю телевизор. En mi ___ veo la tele."
+              a: "tiempo libre"
+              format: "только пропущенное слово или выражение"
+              explain: "En mi tiempo libre veo la tele. — В свободное время я смотрю телевизор."
+            - q: "Ты любишь танцевать? ¿___ bailar?"
+              a: "Te gusta"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Te gusta bailar? — Ты любишь танцевать?"
+            - q: "Я смотрю испанский сериал. Veo una ___ española."
+              a: "serie"
+              format: "только пропущенное слово или выражение"
+              explain: "Veo una serie española. — Я смотрю испанский сериал."
+
   - id: vocab_mensajes
     kind: vocab
     title: "Письма, открытки и полезные глаголы (enviar, traer, usar)"
@@ -513,6 +683,115 @@ lessons:
             - {es: "La recepción abre a las ocho de la mañana.", ru: "Ресепшн открывается в восемь утра.", extra: [en]}
             - {es: "El lunes envío la información por Internet.", ru: "В понедельник я отправляю информацию по интернету.", extra: [los]}
     allow: [envío]
+
+  - id: escucha_vocab_mensajes
+    kind: practice
+    supplemental: true
+    title: "На слух · Письмо из отпуска"
+    goal: "понять реплики на тему «Письмо из отпуска»"
+    version: 2
+    allow: ["Necesito", "Envío", "mensaje", "cada"]
+    blocks:
+      - tip: "Слова, которые встретятся в записи: Necesito — мне нужно, Envío — отправка или «я отправляю», mensaje — сообщение, cada — каждый."
+      - tip: "Enviar описывает отправку. Traer выбирайте, когда вещь приносят туда, где находится говорящий."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Necesito un papel y un bolígrafo."
+              q: "Какой перевод подходит?"
+              options: "Мне нужны бумага и ручка. | Я пишу открытку бабушке. | Я отправляю сообщение по интернету."
+              noaudio: {"q": "Прочитайте: «Necesito un papel y un bolígrafo.» Какой перевод подходит?", "options": "Мне нужны бумага и ручка. | Я пишу открытку бабушке. | Я отправляю сообщение по интернету."}
+              explain: "Necesito un papel y un bolígrafo. — Мне нужны бумага и ручка."
+            - say: "Escribo una tarjeta postal a mi abuela."
+              q: "Какой перевод подходит?"
+              options: "Я пишу открытку бабушке. | Я отправляю сообщение по интернету. | Я принесу книги в понедельник."
+              noaudio: {"q": "Прочитайте: «Escribo una tarjeta postal a mi abuela.» Какой перевод подходит?", "options": "Я пишу открытку бабушке. | Я отправляю сообщение по интернету. | Я принесу книги в понедельник."}
+              explain: "Escribo una tarjeta postal a mi abuela. — Я пишу открытку бабушке."
+            - say: "Envío un mensaje por Internet."
+              q: "Какой перевод подходит?"
+              options: "Я отправляю сообщение по интернету. | Я принесу книги в понедельник. | Я пользуюсь телефоном каждый день."
+              noaudio: {"q": "Прочитайте: «Envío un mensaje por Internet.» Какой перевод подходит?", "options": "Я отправляю сообщение по интернету. | Я принесу книги в понедельник. | Я пользуюсь телефоном каждый день."}
+              explain: "Envío un mensaje por Internet. — Я отправляю сообщение по интернету."
+            - say: "Traigo los libros el lunes."
+              q: "Какой перевод подходит?"
+              options: "Я принесу книги в понедельник. | Я пользуюсь телефоном каждый день. | Мне нужны бумага и ручка."
+              noaudio: {"q": "Прочитайте: «Traigo los libros el lunes.» Какой перевод подходит?", "options": "Я принесу книги в понедельник. | Я пользуюсь телефоном каждый день. | Мне нужны бумага и ручка."}
+              explain: "Traigo los libros el lunes. — Я принесу книги в понедельник."
+            - say: "Uso el teléfono cada día."
+              q: "Какой перевод подходит?"
+              options: "Я пользуюсь телефоном каждый день. | Мне нужны бумага и ручка. | Я пишу открытку бабушке."
+              noaudio: {"q": "Прочитайте: «Uso el teléfono cada día.» Какой перевод подходит?", "options": "Я пользуюсь телефоном каждый день. | Мне нужны бумага и ручка. | Я пишу открытку бабушке."}
+              explain: "Uso el teléfono cada día. — Я пользуюсь телефоном каждый день."
+
+  - id: repaso_gustos_3
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · выходные · идея"
+    goal: "использовать знакомые слова темы «Мне нравится»"
+    version: 2
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "На выходных я еду на пляж. ___ voy a la playa."
+              a: "El fin de semana"
+              format: "только пропущенное слово или выражение"
+              explain: "El fin de semana voy a la playa. — На выходных я еду на пляж."
+            - q: "Ищу языковой обмен по испанскому. Busco un ___ de español."
+              a: "intercambio"
+              format: "только пропущенное слово или выражение"
+              explain: "Busco un intercambio de español. — Ищу языковой обмен по испанскому."
+            - q: "Хочу практиковать испанский. Quiero ___ español."
+              a: "practicar"
+              format: "только пропущенное слово или выражение"
+              explain: "Quiero practicar español. — Хочу практиковать испанский."
+            - q: "Какая хорошая идея! ¡Qué buena ___!"
+              a: "idea"
+              format: "только пропущенное слово или выражение"
+              explain: "¡Qué buena idea! — Какая хорошая идея!"
+
+  - id: uso_comida_vocab_dulce_mesa
+    kind: practice
+    supplemental: true
+    title: "Десерт для гостей"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["limón", "cumpleaños", "Cortamos"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Я хочу лимонное мороженое. Quiero un ___ de limón. (мороженое)"
+              a: "helado"
+              explain: "Quiero un helado de limón."
+            - q: "Это праздничный торт. Es un ___ de cumpleaños. (торт, пирожное)"
+              a: "pastel"
+              explain: "Es un pastel de cumpleaños."
+            - q: "Tomo una ___ con el café. (печенье (мн. ч. las galletas))"
+              a: "galleta"
+              explain: "Tomo una galleta con el café."
+            - q: "Нарезаем дыню на десерт. Cortamos el ___ para el postre. (дыня)"
+              a: "melón"
+              explain: "Cortamos el melón para el postre."
+            - q: "El café está muy ___. (сладкий)"
+              a: "dulce"
+              explain: "El café está muy dulce."
+            - q: "Quiero una ___ de té. (чашка)"
+              a: "taza"
+              explain: "Quiero una taza de té."
+            - q: "Corto el pan con un ___. (нож)"
+              a: "cuchillo"
+              explain: "Corto el pan con un cuchillo."
+            - q: "Como la sopa con una ___. (ложка)"
+              a: "cuchara"
+              explain: "Como la sopa con una cuchara."
 
   - id: reading_hora
     kind: practice

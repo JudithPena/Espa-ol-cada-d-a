@@ -200,6 +200,41 @@ lessons:
           items:
             - {es: "Lee la pregunta y escribe la respuesta.", ru: "Прочитай вопрос и напиши ответ.", extra: [el]}
 
+  - id: escucha_vocab1
+    kind: practice
+    supplemental: true
+    title: "На слух · Указания учителя"
+    goal: "понять реплики на тему «Указания учителя»"
+    version: 2
+    allow: ["frase", "palabra"]
+    blocks:
+      - tip: "Слова, которые встретятся в записи: frase — фраза, palabra — слово."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Escucha, por favor."
+              q: "Какой перевод подходит?"
+              options: "Послушай, пожалуйста. | Повтори, пожалуйста. | Прочитай фразу."
+              noaudio: {"q": "Прочитайте: «Escucha, por favor.» Какой перевод подходит?", "options": "Послушай, пожалуйста. | Повтори, пожалуйста. | Прочитай фразу."}
+              explain: "Escucha, por favor. — Послушай, пожалуйста."
+            - say: "Repite, por favor."
+              q: "Какой перевод подходит?"
+              options: "Повтори, пожалуйста. | Прочитай фразу. | Напиши слово."
+              noaudio: {"q": "Прочитайте: «Repite, por favor.» Какой перевод подходит?", "options": "Повтори, пожалуйста. | Прочитай фразу. | Напиши слово."}
+              explain: "Repite, por favor. — Повтори, пожалуйста."
+            - say: "Lee la frase."
+              q: "Какой перевод подходит?"
+              options: "Прочитай фразу. | Напиши слово. | Послушай, пожалуйста."
+              noaudio: {"q": "Прочитайте: «Lee la frase.» Какой перевод подходит?", "options": "Прочитай фразу. | Напиши слово. | Послушай, пожалуйста."}
+              explain: "Lee la frase. — Прочитай фразу."
+            - say: "Escribe la palabra."
+              q: "Какой перевод подходит?"
+              options: "Напиши слово. | Послушай, пожалуйста. | Повтори, пожалуйста."
+              noaudio: {"q": "Прочитайте: «Escribe la palabra.» Какой перевод подходит?", "options": "Напиши слово. | Послушай, пожалуйста. | Повтори, пожалуйста."}
+              explain: "Escribe la palabra. — Напиши слово."
+
   - id: drill_clase
     kind: practice
     title: "Тренажёр: команды и слова урока"
@@ -561,6 +596,49 @@ lessons:
             - es: "hache, u, ge, o"
               ru: "Продиктуйте имя «Hugo» по буквам."
               extra: [jota, uve]
+
+  - id: repaso_presentarse_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · кто это? · кто это?"
+    goal: "использовать знакомые слова темы «Me llamo… Знакомство»"
+    version: 2
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Кто это? Это Пабло? ¿___? ¿Es Pablo?"
+              a: "Quién es"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Quién es? ¿Es Pablo? — Кто это? Это Пабло?"
+
+  - id: uso_presentarse_vocab
+    kind: practice
+    supplemental: true
+    title: "Первый разговор"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Hola, ___ Ana. (меня зовут)"
+              a: "me llamo"
+              explain: "Hola, me llamo Ana."
+            - q: "¿___? Soy Pablo. (как тебя зовут?)"
+              a: "Cómo te llamas | Cómo te llamas tú"
+              explain: "¿Cómo te llamas? Soy Pablo."
+            - q: "Señora, ¿___? (как вас зовут?)"
+              a: "cómo se llama usted | cómo se llama"
+              explain: "Señora, ¿cómo se llama usted?"
+            - q: "Soy Lucía. ___. (очень приятно (о себе: мужчина / женщина))"
+              a: "Encantada"
+              explain: "Soy Lucía. Encantada."
 
   - id: drill_alfabeto
     kind: practice

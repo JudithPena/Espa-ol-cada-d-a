@@ -50,7 +50,13 @@ lessons:
             - q: "Сколько нужно яиц?"
               options: "Seis. | Cuatro. | Dos."
               explain: "Irina: ¿Cuántos huevos pongo? — Li: Seis, con un poco de sal."
-      - learn: [pelar, cortar, freír, la sartén, mezclar, el plato]
+      - learn: ["pelar", "cortar", "freír"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["pelar — чистить (овощи, фрукты)", "cortar — резать", "freír — жарить"]
+      - learn: ["la sartén", "mezclar", "el plato"]
       - choose:
           title: Детали рецепта
           source: receta
@@ -259,6 +265,44 @@ lessons:
         options: "caliente | fría | apagada"
         explain: "Нужно подождать — суп горячий: caliente."
 
+  - id: uso_mercado_vocab_restaurante_a2
+    kind: practice
+    supplemental: true
+    title: "Обед в новом ресторане"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Antes de comer tomamos un ___. (закуска, аперитив)"
+              a: "aperitivo"
+              explain: "Antes de comer tomamos un aperitivo."
+            - q: "Pedimos una ___ de calamares para compartir. (порция)"
+              a: "ración"
+              explain: "Pedimos una ración de calamares para compartir."
+            - q: "El ___ trae carne, patatas y huevo. (блюдо с гарниром на одной тарелке)"
+              a: "plato combinado"
+              explain: "El plato combinado trae carne, patatas y huevo."
+            - q: "¿Cuál es la ___? (фирменное блюдо)"
+              a: "especialidad de la casa | especialidad del restaurante"
+              explain: "¿Cuál es la especialidad de la casa?"
+            - q: "De primero quiero una ___. (суп из морепродуктов)"
+              a: "sopa de mariscos | sopa de marisco"
+              explain: "De primero quiero una sopa de mariscos."
+            - q: "Para desayunar pido ___ con aceite. (тост, гренка)"
+              a: "pan tostado"
+              explain: "Para desayunar pido pan tostado con aceite."
+            - q: "Dejamos una ___ al camarero. (чаевые)"
+              a: "propina"
+              explain: "Dejamos una propina al camarero."
+            - q: "Ya tienes la comida. ¡___! (Приятного аппетита!)"
+              a: "Buen provecho"
+              explain: "Ya tienes la comida. ¡Buen provecho!"
+
   - id: imperativo_usted
     kind: grammar
     title: "Pase, rellene, firme: на «вы»"
@@ -374,6 +418,45 @@ lessons:
         options: "Подпишите здесь. | Заполните здесь. | Ждите здесь."
         explain: "Firmar — подписать."
         free: true
+
+  - id: repaso_que_paso_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · в конце концов · зонт"
+    goal: "использовать знакомые слова темы «¿Qué pasó? — что случилось»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "Con la lluvia hay mucho tráfico."
+              q: "Выберите значение."
+              options: "В дождь на дорогах много машин. | в конце концов, в итоге | испуг"
+              noaudio: {"q": "Прочитайте «Con la lluvia hay mucho tráfico.». Выберите значение.", "options": "В дождь на дорогах много машин. | в конце концов, в итоге | испуг"}
+              explain: "Con la lluvia hay mucho tráfico. — В дождь на дорогах много машин."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "В итоге ничего не случилось. ___, no pasó nada."
+              a: "Al final"
+              format: "только пропущенное слово или выражение"
+              explain: "Al final, no pasó nada. — В итоге ничего не случилось."
+            - q: "Как страшно! Вот это испуг! ¡Qué ___!"
+              a: "susto"
+              format: "только пропущенное слово или выражение"
+              explain: "¡Qué susto! — Как страшно! Вот это испуг!"
+            - q: "В дождь на дорогах много машин. Con ___ hay mucho tráfico."
+              a: "la lluvia"
+              format: "только пропущенное слово или выражение"
+              explain: "Con la lluvia hay mucho tráfico. — В дождь на дорогах много машин."
+            - q: "У меня не было зонта. No tenía ___."
+              a: "paraguas"
+              format: "только пропущенное слово или выражение"
+              explain: "No tenía paraguas. — У меня не было зонта."
 
   - id: se_lo
     kind: grammar
@@ -500,6 +583,45 @@ lessons:
         explain: "Кому — отцу: le."
         skill: le_les
 
+  - id: uso_mercado_vocab_sabores_dieta
+    kind: practice
+    supplemental: true
+    title: "Объясняем, что нам нравится"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["cubitos"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Me gusta el ___ de este queso. (вкус)"
+              a: "sabor"
+              explain: "Me gusta el sabor de este queso."
+            - q: "La sopa está demasiado ___. (солёный)"
+              a: "salada"
+              explain: "La sopa está demasiado salada."
+            - q: "El café sin azúcar está ___. (горький)"
+              a: "amargo"
+              explain: "El café sin azúcar está amargo."
+            - q: "Este limón está muy ___. (кислый)"
+              a: "ácido"
+              explain: "Este limón está muy ácido."
+            - q: "¿La salsa es ___? (острый (на вкус))"
+              a: "picante"
+              explain: "¿La salsa es picante?"
+            - q: "El postre está ___. (восхитительный (о еде))"
+              a: "delicioso"
+              explain: "El postre está delicioso."
+            - q: "Pon un poco de ___ en el huevo. (перец (специя))"
+              a: "pimienta"
+              explain: "Pon un poco de pimienta en el huevo."
+            - q: "В воду положите два кубика льда. Para el agua, dos cubitos de ___. (лёд)"
+              a: "hielo"
+              explain: "Para el agua, dos cubitos de hielo."
+
   - id: lectura
     kind: reading
     title: "Gazpacho andaluz"
@@ -603,6 +725,36 @@ lessons:
               sample: "Ingredientes: tres huevos, un tomate, un poco de queso y sal. Primero, corta el tomate en trozos. Después, mezcla los huevos con la sal y el queso. Luego, pon todo en una sartén con un poco de aceite. Al final, sírvelo caliente."
               sample_ru: "Продукты: три яйца, помидор, немного сыра и соль. Сначала нарежь помидор кусочками. Потом смешай яйца с солью и сыром. Затем выложи всё на сковороду с небольшим количеством масла. В конце подавай горячим."
 
+  - id: repaso_que_paso_4
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · лестница · хорошо ещё"
+    goal: "использовать знакомые слова темы «¿Qué pasó? — что случилось»"
+    version: 2
+    allow: ["pata"]
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Я упал на лестнице. Me caí en ___."
+              a: "las escaleras"
+              format: "только пропущенное слово или выражение"
+              explain: "Me caí en las escaleras. — Я упал на лестнице."
+            - q: "Расскажу тебе, что со мной случилось. Te ___ qué me pasó."
+              a: "cuento"
+              format: "только пропущенное слово или выражение"
+              explain: "Te cuento qué me pasó. — Расскажу тебе, что со мной случилось."
+            - q: "Ты опоздал на поезд? Как не повезло! ¿Perdiste el tren? ¡___!"
+              a: "Qué mala suerte | Qué mala pata"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Perdiste el tren? ¡Qué mala suerte! — Ты опоздал на поезд? Как не повезло!"
+            - q: "Хорошо, что у тебя был зонт. ___ que tenías paraguas."
+              a: "Menos mal"
+              format: "только пропущенное слово или выражение"
+              explain: "Menos mal que tenías paraguas. — Хорошо, что у тебя был зонт."
+
   - id: mision
     kind: practice
     title: Объяснить рецепт
@@ -701,6 +853,45 @@ lessons:
               sample: "Hola, Pablo: compra pan y leche, por favor. Haz arroz para la cena y apaga la luz del salón por la noche. Y llama a Lucía: es su cumpleaños."
               sample_ru: "Привет, Пабло! Купи, пожалуйста, хлеба и молока. Свари рис на ужин и вечером выключай свет в гостиной. И позвони Лусии: у неё день рождения."
 
+  - id: uso_de_pequeno_vocab_infancia_cosas
+    kind: practice
+    supplemental: true
+    title: "Вечер воспоминаний"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["carreras"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Вчера мы смотрели боевик с погонями. Ayer vimos una ___ con muchas carreras. (боевик)"
+              a: "película de acción | peli de acción"
+              explain: "Ayer vimos una película de acción con muchas carreras."
+            - q: "Era nuestra ___ comer juntos el domingo. (привычка, обычай)"
+              a: "costumbre"
+              explain: "Era nuestra costumbre comer juntos el domingo."
+            - q: "Mi abuelo dejó el ___ en la mesa. (сигарета)"
+              a: "cigarrillo"
+              explain: "Mi abuelo dejó el cigarrillo en la mesa."
+            - q: "El niño necesita ___ antes de salir. (писать (разг., детск.))"
+              a: "hacer pis"
+              explain: "El niño necesita hacer pis antes de salir."
+            - q: "Llegamos ___ agosto. (в конце (месяца, года))"
+              a: "a finales de | a fines de"
+              explain: "Llegamos a finales de agosto."
+            - q: "Te llamé y viniste ___. (сразу же, тотчас)"
+              a: "en seguida | enseguida"
+              explain: "Te llamé y viniste en seguida."
+            - q: "No recuerdo ___ la fecha. (точно, ровно)"
+              a: "exactamente"
+              explain: "No recuerdo exactamente la fecha."
+            - q: "Había ___ gente en la fiesta. (куча, множество)"
+              a: "un montón de | mucha"
+              explain: "Había un montón de gente en la fiesta."
+
   - id: vocab_consejos_normas
     kind: vocab
     title: "Правила, советы и память"
@@ -717,7 +908,13 @@ lessons:
       - "💭 olvidarse de [ольбида́рсэ дэ] — забывать (о) :: Me olvidé de comprar pan en el súper. — Я забыл купить хлеба в супермаркете."
     blocks:
       - "Для советов и правил нам нужны слова «необходимо», «возможно», «избегать», «запрещать», а также пара глаголов памяти: **acordarse de** и **olvidarse de**."
-      - learn: [prohibir, evitar, perdonar, necesario/a, posible, imposible, acordarse de, olvidarse de]
+      - learn: ["prohibir", "evitar", "perdonar", "necesario/a"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["prohibir — запрещать", "evitar — избегать", "perdonar — прощать", "necesario/a — необходимый, обязательный"]
+      - learn: ["posible", "imposible", "acordarse de", "olvidarse de"]
       - match:
           title: Соедините пары
           pairs:
@@ -759,6 +956,50 @@ lessons:
               a: "Es imposible | Esto es imposible"
               explain: "Es imposible — это невозможно."
 
+  - id: repaso_quedamos_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · как жаль · звонок"
+    goal: "использовать знакомые слова темы «¿Quedamos? — встретимся?»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "— ¿A las ocho?"
+              q: "Выберите значение."
+              options: "De acuerdo. — В восемь? — Договорились. | как жаль! | почему бы не…?, может…?"
+              noaudio: {"q": "Прочитайте «— ¿A las ocho?». Выберите значение.", "options": "De acuerdo. — В восемь? — Договорились. | как жаль! | почему бы не…?, может…?"}
+              explain: "— ¿A las ocho? — De acuerdo. — В восемь? — Договорились."
+            - say: "Gracias por la llamada."
+              q: "Выберите значение."
+              options: "Спасибо за звонок. | как жаль! | почему бы не…?, может…?"
+              noaudio: {"q": "Прочитайте «Gracias por la llamada.». Выберите значение.", "options": "Спасибо за звонок. | как жаль! | почему бы не…?, может…?"}
+              explain: "Gracias por la llamada. — Спасибо за звонок."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Не можешь прийти? Как жаль! ¿No puedes venir? ¡___!"
+              a: "Qué pena"
+              format: "только пропущенное слово или выражение"
+              explain: "¿No puedes venir? ¡Qué pena! — Не можешь прийти? Как жаль!"
+            - q: "Может, сходим в кино? ¿___ vamos al cine?"
+              a: "Por qué no | Y si"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Por qué no vamos al cine? — Может, сходим в кино?"
+            - q: "Друг предлагает встретиться в шесть. Ответьте «Договорились» двумя словами. ¿A las seis? — ___."
+              a: "De acuerdo | Vale | Está bien"
+              format: "только пропущенное слово или выражение"
+              explain: "¿A las seis? — De acuerdo."
+            - q: "Спасибо за звонок. Gracias por ___."
+              a: "la llamada"
+              format: "только пропущенное слово или выражение"
+              explain: "Gracias por la llamada. — Спасибо за звонок."
+
   - id: vocab_ordenes_movimiento
     kind: vocab
     title: "Команды, движение и вежливые просьбы"
@@ -775,7 +1016,13 @@ lessons:
       - "😌 no te preocupes [но тэ прэоку́пэс] — не беспокойся :: — Perdí tu boli. — No te preocupes, tengo otro. — Я потерял твою ручку. — Не беспокойся, у меня есть другая."
     blocks:
       - "Готовые команды и вежливые просьбы с местоимениями, которые звучат в Испании каждый день: **¡Muévete!**, **pregúntale**, **pregúntame**, **tráigame**, **no te preocupes**."
-      - learn: [mover, moverse, "¡Muévete!", callarse, pregúntale, pregúntame, tráigame, no te preocupes]
+      - learn: ["mover", "moverse", "¡Muévete!", "callarse"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["mover — двигать, шевелить", "moverse — двигаться, шевелиться", "¡Muévete! — Двигайся! Пошевеливайся!", "callarse — замолчать"]
+      - learn: ["pregúntale", "pregúntame", "tráigame", "no te preocupes"]
       - match:
           title: Соедините пары
           pairs:
@@ -816,6 +1063,204 @@ lessons:
             - q: "спроси его / её (одно слово)"
               a: "pregúntale"
               explain: "Pregúntale — спроси его / её."
+
+  - id: escucha_vocab_consejos_normas
+    kind: practice
+    supplemental: true
+    title: "На слух · Правила дома"
+    goal: "понять реплики на тему «Правила дома»"
+    version: 2
+    blocks:
+      - tip: "После acordarse и olvidarse перед предметом или действием ставят de."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "En el museo prohíben sacar fotografías."
+              q: "Какой перевод подходит?"
+              options: "В музее запрещают фотографировать. | Избегай кофе вечером, если хочешь хорошо спать. | Прости, я опоздал на пять минут."
+              noaudio: {"q": "Прочитайте: «En el museo prohíben sacar fotografías.» Какой перевод подходит?", "options": "В музее запрещают фотографировать. | Избегай кофе вечером, если хочешь хорошо спать. | Прости, я опоздал на пять минут."}
+              explain: "En el museo prohíben sacar fotografías. — В музее запрещают фотографировать."
+            - say: "Evita el café por la noche si quieres dormir bien."
+              q: "Какой перевод подходит?"
+              options: "Избегай кофе вечером, если хочешь хорошо спать. | Прости, я опоздал на пять минут. | В аэропорт необходимо взять паспорт."
+              noaudio: {"q": "Прочитайте: «Evita el café por la noche si quieres dormir bien.» Какой перевод подходит?", "options": "Избегай кофе вечером, если хочешь хорошо спать. | Прости, я опоздал на пять минут. | В аэропорт необходимо взять паспорт."}
+              explain: "Evita el café por la noche si quieres dormir bien. — Избегай кофе вечером, если хочешь хорошо спать."
+            - say: "Perdona, llegué cinco minutos tarde."
+              q: "Какой перевод подходит?"
+              options: "Прости, я опоздал на пять минут. | В аэропорт необходимо взять паспорт. | Позвони как можно скорее, пожалуйста."
+              noaudio: {"q": "Прочитайте: «Perdona, llegué cinco minutos tarde.» Какой перевод подходит?", "options": "Прости, я опоздал на пять минут. | В аэропорт необходимо взять паспорт. | Позвони как можно скорее, пожалуйста."}
+              explain: "Perdona, llegué cinco minutos tarde. — Прости, я опоздал на пять минут."
+            - say: "Es necesario llevar pasaporte en el aeropuerto."
+              q: "Какой перевод подходит?"
+              options: "В аэропорт необходимо взять паспорт. | Позвони как можно скорее, пожалуйста. | Невозможно закончить всё сегодня."
+              noaudio: {"q": "Прочитайте: «Es necesario llevar pasaporte en el aeropuerto.» Какой перевод подходит?", "options": "В аэропорт необходимо взять паспорт. | Позвони как можно скорее, пожалуйста. | Невозможно закончить всё сегодня."}
+              explain: "Es necesario llevar pasaporte en el aeropuerto. — В аэропорт необходимо взять паспорт."
+            - say: "Llama lo antes posible, por favor."
+              q: "Какой перевод подходит?"
+              options: "Позвони как можно скорее, пожалуйста. | Невозможно закончить всё сегодня. | Ты помнишь адрес отеля?"
+              noaudio: {"q": "Прочитайте: «Llama lo antes posible, por favor.» Какой перевод подходит?", "options": "Позвони как можно скорее, пожалуйста. | Невозможно закончить всё сегодня. | Ты помнишь адрес отеля?"}
+              explain: "Llama lo antes posible, por favor. — Позвони как можно скорее, пожалуйста."
+            - say: "Es imposible terminar todo hoy."
+              q: "Какой перевод подходит?"
+              options: "Невозможно закончить всё сегодня. | Ты помнишь адрес отеля? | Я забыл купить хлеба в супермаркете."
+              noaudio: {"q": "Прочитайте: «Es imposible terminar todo hoy.» Какой перевод подходит?", "options": "Невозможно закончить всё сегодня. | Ты помнишь адрес отеля? | Я забыл купить хлеба в супермаркете."}
+              explain: "Es imposible terminar todo hoy. — Невозможно закончить всё сегодня."
+            - say: "¿Te acuerdas de la dirección del hotel?"
+              q: "Какой перевод подходит?"
+              options: "Ты помнишь адрес отеля? | Я забыл купить хлеба в супермаркете. | В музее запрещают фотографировать."
+              noaudio: {"q": "Прочитайте: «¿Te acuerdas de la dirección del hotel?» Какой перевод подходит?", "options": "Ты помнишь адрес отеля? | Я забыл купить хлеба в супермаркете. | В музее запрещают фотографировать."}
+              explain: "¿Te acuerdas de la dirección del hotel? — Ты помнишь адрес отеля?"
+            - say: "Me olvidé de comprar pan en el súper."
+              q: "Какой перевод подходит?"
+              options: "Я забыл купить хлеба в супермаркете. | В музее запрещают фотографировать. | Избегай кофе вечером, если хочешь хорошо спать."
+              noaudio: {"q": "Прочитайте: «Me olvidé de comprar pan en el súper.» Какой перевод подходит?", "options": "Я забыл купить хлеба в супермаркете. | В музее запрещают фотографировать. | Избегай кофе вечером, если хочешь хорошо спать."}
+              explain: "Me olvidé de comprar pan en el súper. — Я забыл купить хлеба в супермаркете."
+
+  - id: escucha_vocab_ordenes_movimiento
+    kind: practice
+    supplemental: true
+    title: "На слух · Короткие просьбы"
+    goal: "понять реплики на тему «Короткие просьбы»"
+    version: 2
+    blocks:
+      - tip: "Сравните pregúntame и pregúntale. Конец слова показывает, кому задать вопрос."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Vamos a mover esta mesa cerca de la ventana."
+              q: "Какой перевод подходит?"
+              options: "Давай подвинем этот стол ближе к окну. | Ребёнок не мог усидеть на месте, всё время двигался. | Пошевеливайся, а то мы опоздаем на поезд!"
+              noaudio: {"q": "Прочитайте: «Vamos a mover esta mesa cerca de la ventana.» Какой перевод подходит?", "options": "Давай подвинем этот стол ближе к окну. | Ребёнок не мог усидеть на месте, всё время двигался. | Пошевеливайся, а то мы опоздаем на поезд!"}
+              explain: "Vamos a mover esta mesa cerca de la ventana. — Давай подвинем этот стол ближе к окну."
+            - say: "El niño no podía quedarse quieto, siempre se movía."
+              q: "Какой перевод подходит?"
+              options: "Ребёнок не мог усидеть на месте, всё время двигался. | Пошевеливайся, а то мы опоздаем на поезд! | Помолчи минутку, пожалуйста, я говорю по телефону!"
+              noaudio: {"q": "Прочитайте: «El niño no podía quedarse quieto, siempre se movía.» Какой перевод подходит?", "options": "Ребёнок не мог усидеть на месте, всё время двигался. | Пошевеливайся, а то мы опоздаем на поезд! | Помолчи минутку, пожалуйста, я говорю по телефону!"}
+              explain: "El niño no podía quedarse quieto, siempre se movía. — Ребёнок не мог усидеть на месте, всё время двигался."
+            - say: "¡Muévete, que llegamos tarde al tren!"
+              q: "Какой перевод подходит?"
+              options: "Пошевеливайся, а то мы опоздаем на поезд! | Помолчи минутку, пожалуйста, я говорю по телефону! | Если не знаешь время, спроси официанта."
+              noaudio: {"q": "Прочитайте: «¡Muévete, que llegamos tarde al tren!» Какой перевод подходит?", "options": "Пошевеливайся, а то мы опоздаем на поезд! | Помолчи минутку, пожалуйста, я говорю по телефону! | Если не знаешь время, спроси официанта."}
+              explain: "¡Muévete, que llegamos tarde al tren! — Пошевеливайся, а то мы опоздаем на поезд!"
+            - say: "¡Cállate un momento, por favor, que estoy hablando por teléfono!"
+              q: "Какой перевод подходит?"
+              options: "Помолчи минутку, пожалуйста, я говорю по телефону! | Если не знаешь время, спроси официанта. | Если у тебя есть вопросы, спроси меня без проблем."
+              noaudio: {"q": "Прочитайте: «¡Cállate un momento, por favor, que estoy hablando por teléfono!» Какой перевод подходит?", "options": "Помолчи минутку, пожалуйста, я говорю по телефону! | Если не знаешь время, спроси официанта. | Если у тебя есть вопросы, спроси меня без проблем."}
+              explain: "¡Cállate un momento, por favor, que estoy hablando por teléfono! — Помолчи минутку, пожалуйста, я говорю по телефону!"
+            - say: "Si no sabes la hora, pregúntale al camarero."
+              q: "Какой перевод подходит?"
+              options: "Если не знаешь время, спроси официанта. | Если у тебя есть вопросы, спроси меня без проблем. | Пожалуйста, принесите мне стакан воды и счёт."
+              noaudio: {"q": "Прочитайте: «Si no sabes la hora, pregúntale al camarero.» Какой перевод подходит?", "options": "Если не знаешь время, спроси официанта. | Если у тебя есть вопросы, спроси меня без проблем. | Пожалуйста, принесите мне стакан воды и счёт."}
+              explain: "Si no sabes la hora, pregúntale al camarero. — Если не знаешь время, спроси официанта."
+            - say: "Si tienes preguntas, pregúntame sin problema."
+              q: "Какой перевод подходит?"
+              options: "Если у тебя есть вопросы, спроси меня без проблем. | Пожалуйста, принесите мне стакан воды и счёт. | No te preocupes, tengo otro. — Я потерял твою ручку. — Не беспокойся, у меня есть другая."
+              noaudio: {"q": "Прочитайте: «Si tienes preguntas, pregúntame sin problema.» Какой перевод подходит?", "options": "Если у тебя есть вопросы, спроси меня без проблем. | Пожалуйста, принесите мне стакан воды и счёт. | No te preocupes, tengo otro. — Я потерял твою ручку. — Не беспокойся, у меня есть другая."}
+              explain: "Si tienes preguntas, pregúntame sin problema. — Если у тебя есть вопросы, спроси меня без проблем."
+            - say: "Por favor, tráigame un vaso de agua y la cuenta."
+              q: "Какой перевод подходит?"
+              options: "Пожалуйста, принесите мне стакан воды и счёт. | No te preocupes, tengo otro. — Я потерял твою ручку. — Не беспокойся, у меня есть другая. | Давай подвинем этот стол ближе к окну."
+              noaudio: {"q": "Прочитайте: «Por favor, tráigame un vaso de agua y la cuenta.» Какой перевод подходит?", "options": "Пожалуйста, принесите мне стакан воды и счёт. | No te preocupes, tengo otro. — Я потерял твою ручку. — Не беспокойся, у меня есть другая. | Давай подвинем этот стол ближе к окну."}
+              explain: "Por favor, tráigame un vaso de agua y la cuenta. — Пожалуйста, принесите мне стакан воды и счёт."
+            - say: "— Perdí tu boli."
+              q: "Какой перевод подходит?"
+              options: "No te preocupes, tengo otro. — Я потерял твою ручку. — Не беспокойся, у меня есть другая. | Давай подвинем этот стол ближе к окну. | Ребёнок не мог усидеть на месте, всё время двигался."
+              noaudio: {"q": "Прочитайте: «— Perdí tu boli.» Какой перевод подходит?", "options": "No te preocupes, tengo otro. — Я потерял твою ручку. — Не беспокойся, у меня есть другая. | Давай подвинем этот стол ближе к окну. | Ребёнок не мог усидеть на месте, всё время двигался."}
+              explain: "— Perdí tu boli. — No te preocupes, tengo otro. — Я потерял твою ручку. — Не беспокойся, у меня есть другая."
+
+  - id: repaso_quedamos_3
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · пунктуальный · слышать"
+    goal: "использовать знакомые слова темы «¿Quedamos? — встретимся?»"
+    version: 2
+    allow: ["qu"]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "Tom siempre es muy puntual."
+              q: "Выберите значение."
+              options: "Том всегда очень пунктуален. | отменить | договориться встретиться (с кем-то)"
+              noaudio: {"q": "Прочитайте «Tom siempre es muy puntual.». Выберите значение.", "options": "Том всегда очень пунктуален. | отменить | договориться встретиться (с кем-то)"}
+              explain: "Tom siempre es muy puntual. — Том всегда очень пунктуален."
+            - say: "Tengo que cancelar la cita."
+              q: "Выберите значение."
+              options: "Мне нужно отменить встречу. | пунктуальный | договориться встретиться (с кем-то)"
+              noaudio: {"q": "Прочитайте «Tengo que cancelar la cita.». Выберите значение.", "options": "Мне нужно отменить встречу. | пунктуальный | договориться встретиться (с кем-то)"}
+              explain: "Tengo que cancelar la cita. — Мне нужно отменить встречу."
+            - say: "He quedado con Ana."
+              q: "Выберите значение."
+              options: "У меня встреча с Аной. | пунктуальный | отменить"
+              noaudio: {"q": "Прочитайте «He quedado con Ana.». Выберите значение.", "options": "У меня встреча с Аной. | пунктуальный | отменить"}
+              explain: "He quedado con Ana. — У меня встреча с Аной."
+            - say: "No te oigo bien."
+              q: "Выберите значение."
+              options: "Я тебя плохо слышу. | пунктуальный | отменить"
+              noaudio: {"q": "Прочитайте «No te oigo bien.». Выберите значение.", "options": "Я тебя плохо слышу. | пунктуальный | отменить"}
+              explain: "No te oigo bien. — Я тебя плохо слышу."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Том всегда очень пунктуален. Tom siempre es muy ___."
+              a: "puntual"
+              format: "только пропущенное слово или выражение"
+              explain: "Tom siempre es muy puntual. — Том всегда очень пунктуален."
+            - q: "Мне нужно отменить встречу. Tengo que ___ la cita."
+              a: "cancelar"
+              format: "только пропущенное слово или выражение"
+              explain: "Tengo que cancelar la cita. — Мне нужно отменить встречу."
+            - q: "Хочу договориться о встрече с Аной. Вставьте глагол и предлог. Quiero ___ Ana."
+              a: "quedar con"
+              format: "только пропущенное слово или выражение"
+              explain: "Quiero quedar con Ana."
+
+  - id: uso_como_era_vocab_texturas_cualidades
+    kind: practice
+    supplemental: true
+    title: "Что удобнее?"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["pañuelo", "tocarlo", "Quédate", "asiento", "tuyo", "parece", "Cruzar"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Платок мягкий на ощупь. El pañuelo es ___ al tocarlo. (мягкий, нежный)"
+              a: "suave"
+              explain: "El pañuelo es suave al tocarlo."
+            - q: "La toalla ya está ___. (сухой)"
+              a: "seca"
+              explain: "La toalla ya está seca."
+            - q: "Este hotel es muy ___. (тихий, бесшумный)"
+              a: "silencioso"
+              explain: "Este hotel es muy silencioso."
+            - q: "Стой спокойно для фото. Обращаются к мальчику. Quédate ___ para la foto. (спокойный, неподвижный)"
+              a: "quieto"
+              explain: "Quédate quieto para la foto."
+            - q: "Это сиденье неудобное. Este asiento es ___. (неудобный)"
+              a: "incómodo"
+              explain: "Este asiento es incómodo."
+            - q: "Мой район отличается от твоего. Впишите прилагательное «другой». Mi barrio es ___ al tuyo. (другой, отличный)"
+              a: "distinto"
+              explain: "Mi barrio es distinto al tuyo."
+            - q: "Мне кажется, это справедливая цена. Me parece un precio ___. (точный, впритык)"
+              a: "justo"
+              explain: "Me parece un precio justo."
+            - q: "Здесь опасно переходить дорогу. Cruzar aquí es ___. (опасный)"
+              a: "peligroso"
+              explain: "Cruzar aquí es peligroso."
 
   - id: drill_recomiendo
     kind: practice

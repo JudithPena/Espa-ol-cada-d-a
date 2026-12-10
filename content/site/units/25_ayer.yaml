@@ -743,6 +743,45 @@ lessons:
         explain: "Pablo — «он»: hizo."
         skill: pret_irregular
 
+  - id: uso_espanol_y_yo_vocab_estudios_a2
+    kind: practice
+    supplemental: true
+    title: "В университете"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["medicina", "Saqué"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Мы идём на медицинский факультет. Vamos a la ___ de medicina. (факультет)"
+              a: "facultad"
+              explain: "Vamos a la facultad de medicina."
+            - q: "La ___ trabaja con dos idiomas. (переводчик / переводчица)"
+              a: "traductora"
+              explain: "La traductora trabaja con dos idiomas."
+            - q: "¿Puedes ___ esta frase? (переводить)"
+              a: "traducir"
+              explain: "¿Puedes traducir esta frase?"
+            - q: "Я получил хорошую оценку по испанскому. Saqué buena ___ en español. (оценка; заметка, записка)"
+              a: "nota"
+              explain: "Saqué buena nota en español."
+            - q: "Escucha y escribe el ___. (диктант)"
+              a: "dictado"
+              explain: "Escucha y escribe el dictado."
+            - q: "Después de la ___ hay tres preguntas. (чтение)"
+              a: "lectura"
+              explain: "Después de la lectura hay tres preguntas."
+            - q: "Lee el ___ del periódico. (статья; артикль)"
+              a: "artículo"
+              explain: "Lee el artículo del periódico."
+            - q: "Estudio ___ española. (литература)"
+              a: "literatura"
+              explain: "Estudio literatura española."
+
   - id: lectura
     kind: reading
     title: "Un fin de semana en Toledo"
@@ -756,7 +795,13 @@ lessons:
       - "🛒 hacer la compra [аθэ́р ла ко́мпра] — ходить за продуктами :: El domingo hice la compra. — В воскресенье я сходил за продуктами."
       - "🤗 un abrazo [абра́θо] — обнимаю (в конце письма) :: Un abrazo, Irina. — Обнимаю, Ирина."
     blocks:
-      - learn: [la catedral, antiguo/a, el recuerdo, por último, hacer la compra, un abrazo]
+      - learn: ["la catedral", "antiguo/a", "el recuerdo"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["la catedral — собор", "antiguo/a — старинный, древний", "el recuerdo — сувенир; воспоминание"]
+      - learn: ["por último", "hacer la compra", "un abrazo"]
       - match:
           title: Соедините пары
           rule: none
@@ -963,6 +1008,50 @@ lessons:
               sample: "¡Hola, Diego! El sábado fui a la playa con mi familia. Nadamos mucho y comimos paella. Fue un día genial. El domingo estuve en casa y vi una película."
               sample_ru: "Привет, Диего! В субботу я ездил на пляж с семьёй. Мы много плавали и ели паэлью. Был отличный день. В воскресенье я был дома и посмотрел фильм."
 
+  - id: repaso_espanol_y_yo_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · как давно...? · глагол"
+    goal: "использовать знакомые слова темы «El español y yo — испанский и я»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "¿Cuánto tiempo hace que estudias español?"
+              q: "Выберите значение."
+              options: "Как давно ты учишь испанский? | язык (на котором говорят) | произношение"
+              noaudio: {"q": "Прочитайте «¿Cuánto tiempo hace que estudias español?». Выберите значение.", "options": "Как давно ты учишь испанский? | язык (на котором говорят) | произношение"}
+              explain: "¿Cuánto tiempo hace que estudias español? — Как давно ты учишь испанский?"
+            - say: "«Vivir» es un verbo."
+              q: "Выберите значение."
+              options: "«Vivir» — это глагол. | как давно...? | язык (на котором говорят)"
+              noaudio: {"q": "Прочитайте ««Vivir» es un verbo.». Выберите значение.", "options": "«Vivir» — это глагол. | как давно...? | язык (на котором говорят)"}
+              explain: "«Vivir» es un verbo. — «Vivir» — это глагол."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Как давно ты учишь испанский? ¿___ estudias español?"
+              a: "Cuánto tiempo hace que | Desde cuándo"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Cuánto tiempo hace que estudias español? — Как давно ты учишь испанский?"
+            - q: "Какой язык ты учишь? ¿Qué ___ estudias?"
+              a: "idioma"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Qué idioma estudias? — Какой язык ты учишь?"
+            - q: "Произношение трудное. ___ es difícil."
+              a: "La pronunciación"
+              format: "только пропущенное слово или выражение"
+              explain: "La pronunciación es difícil. — Произношение трудное."
+            - q: "«Vivir» — это глагол. «Vivir» es un ___."
+              a: "verbo"
+              format: "только пропущенное слово или выражение"
+              explain: "«Vivir» es un verbo. — «Vivir» — это глагол."
+
   - id: vocab_cultura_a2
     kind: vocab
     title: "Искусство, танцы и музыка (festival, tango, salsa, arte, violín)"
@@ -1068,6 +1157,157 @@ lessons:
             - "Вчера я прочитал роман. => Ayer leí una novela | Leí una novela ayer"
     allow: [último, favorito, gran, acción, principal]
 
+  - id: escucha_vocab_cultura_a2
+    kind: practice
+    supplemental: true
+    title: "На слух · Выбираем концерт"
+    goal: "понять реплики на тему «Выбираем концерт»"
+    version: 2
+    allow: ["moderno", "famosas"]
+    blocks:
+      - tip: "Слова, которые встретятся в записи: moderno — современный, famosas — знаменитые."
+      - tip: "С музыкальными инструментами говорят tocar: tocar el violín. С танцами — bailar: bailar el tango."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "El sábado fuimos a un festival de música."
+              q: "Какой перевод подходит?"
+              options: "В субботу мы ходили на музыкальный фестиваль. | Мы танцевали танго на вечеринке в Буэнос-Айресе. | Вчера вечером я танцевал сальсу с друзьями."
+              noaudio: {"q": "Прочитайте: «El sábado fuimos a un festival de música.» Какой перевод подходит?", "options": "В субботу мы ходили на музыкальный фестиваль. | Мы танцевали танго на вечеринке в Буэнос-Айресе. | Вчера вечером я танцевал сальсу с друзьями."}
+              explain: "El sábado fuimos a un festival de música. — В субботу мы ходили на музыкальный фестиваль."
+            - say: "Bailamos tango en una fiesta en Buenos Aires."
+              q: "Какой перевод подходит?"
+              options: "Мы танцевали танго на вечеринке в Буэнос-Айресе. | Вчера вечером я танцевал сальсу с друзьями. | На концерте мы слушали рок."
+              noaudio: {"q": "Прочитайте: «Bailamos tango en una fiesta en Buenos Aires.» Какой перевод подходит?", "options": "Мы танцевали танго на вечеринке в Буэнос-Айресе. | Вчера вечером я танцевал сальсу с друзьями. | На концерте мы слушали рок."}
+              explain: "Bailamos tango en una fiesta en Buenos Aires. — Мы танцевали танго на вечеринке в Буэнос-Айресе."
+            - say: "Anoche bailé salsa con mis amigos."
+              q: "Какой перевод подходит?"
+              options: "Вчера вечером я танцевал сальсу с друзьями. | На концерте мы слушали рок. | Мы посмотрели выставку современного искусства."
+              noaudio: {"q": "Прочитайте: «Anoche bailé salsa con mis amigos.» Какой перевод подходит?", "options": "Вчера вечером я танцевал сальсу с друзьями. | На концерте мы слушали рок. | Мы посмотрели выставку современного искусства."}
+              explain: "Anoche bailé salsa con mis amigos. — Вчера вечером я танцевал сальсу с друзьями."
+            - say: "Escuchamos rock en el concierto."
+              q: "Какой перевод подходит?"
+              options: "На концерте мы слушали рок. | Мы посмотрели выставку современного искусства. | Мне очень понравился концерт классической музыки."
+              noaudio: {"q": "Прочитайте: «Escuchamos rock en el concierto.» Какой перевод подходит?", "options": "На концерте мы слушали рок. | Мы посмотрели выставку современного искусства. | Мне очень понравился концерт классической музыки."}
+              explain: "Escuchamos rock en el concierto. — На концерте мы слушали рок."
+            - say: "Vimos una exposición de arte moderno."
+              q: "Какой перевод подходит?"
+              options: "Мы посмотрели выставку современного искусства. | Мне очень понравился концерт классической музыки. | В музее мы видели много знаменитых картин."
+              noaudio: {"q": "Прочитайте: «Vimos una exposición de arte moderno.» Какой перевод подходит?", "options": "Мы посмотрели выставку современного искусства. | Мне очень понравился концерт классической музыки. | В музее мы видели много знаменитых картин."}
+              explain: "Vimos una exposición de arte moderno. — Мы посмотрели выставку современного искусства."
+            - say: "Me gustó mucho el concierto de música clásica."
+              q: "Какой перевод подходит?"
+              options: "Мне очень понравился концерт классической музыки. | В музее мы видели много знаменитых картин. | Моя двоюродная сестра очень хорошо сыграла на скрипке."
+              noaudio: {"q": "Прочитайте: «Me gustó mucho el concierto de música clásica.» Какой перевод подходит?", "options": "Мне очень понравился концерт классической музыки. | В музее мы видели много знаменитых картин. | Моя двоюродная сестра очень хорошо сыграла на скрипке."}
+              explain: "Me gustó mucho el concierto de música clásica. — Мне очень понравился концерт классической музыки."
+            - say: "En el museo vimos muchas pinturas famosas."
+              q: "Какой перевод подходит?"
+              options: "В музее мы видели много знаменитых картин. | Моя двоюродная сестра очень хорошо сыграла на скрипке. | В субботу мы ходили на музыкальный фестиваль."
+              noaudio: {"q": "Прочитайте: «En el museo vimos muchas pinturas famosas.» Какой перевод подходит?", "options": "В музее мы видели много знаменитых картин. | Моя двоюродная сестра очень хорошо сыграла на скрипке. | В субботу мы ходили на музыкальный фестиваль."}
+              explain: "En el museo vimos muchas pinturas famosas. — В музее мы видели много знаменитых картин."
+            - say: "Mi prima tocó el violín muy bien."
+              q: "Какой перевод подходит?"
+              options: "Моя двоюродная сестра очень хорошо сыграла на скрипке. | В субботу мы ходили на музыкальный фестиваль. | Мы танцевали танго на вечеринке в Буэнос-Айресе."
+              noaudio: {"q": "Прочитайте: «Mi prima tocó el violín muy bien.» Какой перевод подходит?", "options": "Моя двоюродная сестра очень хорошо сыграла на скрипке. | В субботу мы ходили на музыкальный фестиваль. | Мы танцевали танго на вечеринке в Буэнос-Айресе."}
+              explain: "Mi prima tocó el violín muy bien. — Моя двоюродная сестра очень хорошо сыграла на скрипке."
+
+  - id: escucha_vocab_cine_libros
+    kind: practice
+    supplemental: true
+    title: "На слух · В книжном клубе"
+    goal: "понять реплики на тему «В книжном клубе»"
+    version: 2
+    allow: ["gran", "acción", "principal"]
+    blocks:
+      - tip: "Слова, которые встретятся в записи: gran — большой, acción — действие, principal — главный."
+      - tip: "Peli — разговорное название фильма. Personaje может обозначать персонажа любого пола."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Aprendí a tocar un instrumento nuevo."
+              q: "Какой перевод подходит?"
+              options: "Я научился играть на новом инструменте. | Я купил последний альбом моего любимого певца. | Прошлым летом я прочитал очень хороший роман."
+              noaudio: {"q": "Прочитайте: «Aprendí a tocar un instrumento nuevo.» Какой перевод подходит?", "options": "Я научился играть на новом инструменте. | Я купил последний альбом моего любимого певца. | Прошлым летом я прочитал очень хороший роман."}
+              explain: "Aprendí a tocar un instrumento nuevo. — Я научился играть на новом инструменте."
+            - say: "Compré el último álbum de mi cantante favorito."
+              q: "Какой перевод подходит?"
+              options: "Я купил последний альбом моего любимого певца. | Прошлым летом я прочитал очень хороший роман. | Мы посмотрели очень смешную комедию."
+              noaudio: {"q": "Прочитайте: «Compré el último álbum de mi cantante favorito.» Какой перевод подходит?", "options": "Я купил последний альбом моего любимого певца. | Прошлым летом я прочитал очень хороший роман. | Мы посмотрели очень смешную комедию."}
+              explain: "Compré el último álbum de mi cantante favorito. — Я купил последний альбом моего любимого певца."
+            - say: "El verano pasado leí una novela muy buena."
+              q: "Какой перевод подходит?"
+              options: "Прошлым летом я прочитал очень хороший роман. | Мы посмотрели очень смешную комедию. | Это было большое приключение в горах."
+              noaudio: {"q": "Прочитайте: «El verano pasado leí una novela muy buena.» Какой перевод подходит?", "options": "Прошлым летом я прочитал очень хороший роман. | Мы посмотрели очень смешную комедию. | Это было большое приключение в горах."}
+              explain: "El verano pasado leí una novela muy buena. — Прошлым летом я прочитал очень хороший роман."
+            - say: "Vimos una comedia muy divertida."
+              q: "Какой перевод подходит?"
+              options: "Мы посмотрели очень смешную комедию. | Это было большое приключение в горах. | Вчера вечером мы смотрели боевик."
+              noaudio: {"q": "Прочитайте: «Vimos una comedia muy divertida.» Какой перевод подходит?", "options": "Мы посмотрели очень смешную комедию. | Это было большое приключение в горах. | Вчера вечером мы смотрели боевик."}
+              explain: "Vimos una comedia muy divertida. — Мы посмотрели очень смешную комедию."
+            - say: "Fue una gran aventura en la montaña."
+              q: "Какой перевод подходит?"
+              options: "Это было большое приключение в горах. | Вчера вечером мы смотрели боевик. | Мне очень понравился главный герой."
+              noaudio: {"q": "Прочитайте: «Fue una gran aventura en la montaña.» Какой перевод подходит?", "options": "Это было большое приключение в горах. | Вчера вечером мы смотрели боевик. | Мне очень понравился главный герой."}
+              explain: "Fue una gran aventura en la montaña. — Это было большое приключение в горах."
+            - say: "Anoche vimos una peli de acción."
+              q: "Какой перевод подходит?"
+              options: "Вчера вечером мы смотрели боевик. | Мне очень понравился главный герой. | Это был романтический фильм."
+              noaudio: {"q": "Прочитайте: «Anoche vimos una peli de acción.» Какой перевод подходит?", "options": "Вчера вечером мы смотрели боевик. | Мне очень понравился главный герой. | Это был романтический фильм."}
+              explain: "Anoche vimos una peli de acción. — Вчера вечером мы смотрели боевик."
+            - say: "Me encantó el personaje principal."
+              q: "Какой перевод подходит?"
+              options: "Мне очень понравился главный герой. | Это был романтический фильм. | Я научился играть на новом инструменте."
+              noaudio: {"q": "Прочитайте: «Me encantó el personaje principal.» Какой перевод подходит?", "options": "Мне очень понравился главный герой. | Это был романтический фильм. | Я научился играть на новом инструменте."}
+              explain: "Me encantó el personaje principal. — Мне очень понравился главный герой."
+            - say: "Fue una película romántica."
+              q: "Какой перевод подходит?"
+              options: "Это был романтический фильм. | Я научился играть на новом инструменте. | Я купил последний альбом моего любимого певца."
+              noaudio: {"q": "Прочитайте: «Fue una película romántica.» Какой перевод подходит?", "options": "Это был романтический фильм. | Я научился играть на новом инструменте. | Я купил последний альбом моего любимого певца."}
+              explain: "Fue una película romántica. — Это был романтический фильм."
+
+  - id: uso_espanol_y_yo_drill_espanol
+    kind: practice
+    supplemental: true
+    title: "Отзыв о курсе"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["Dime", "exactamente", "dato"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Скажи точное число. Dime el número ___. (точный (exactamente — точно, ровно))"
+              a: "exacto"
+              explain: "Dime el número exacto."
+            - q: "Эти данные ложные. Согласуйте прилагательное со словом dato. Este dato es ___. (ложный, неверный)"
+              a: "falso"
+              explain: "Este dato es falso."
+            - q: "La primera tarea es ___. (простой, несложный)"
+              a: "sencilla | simple"
+              explain: "La primera tarea es sencilla."
+            - q: "Es un ejemplo ___. (простой)"
+              a: "simple | sencillo"
+              explain: "Es un ejemplo simple."
+            - q: "Este problema es ___. (сложный, запутанный)"
+              a: "complicado"
+              explain: "Este problema es complicado."
+            - q: "Es un error ___ en español. (общий, распространённый)"
+              a: "común"
+              explain: "Es un error común en español."
+            - q: "Escribe «libros» en ___. (единственное число (грам.))"
+              a: "singular"
+              explain: "Escribe «libros» en singular."
+            - q: "Para practicar más, tomo ___. (частные уроки)"
+              a: "clases particulares"
+              explain: "Para practicar más, tomo clases particulares."
+
   - id: vocab_diversion
     kind: vocab
     title: "Смех, шутки и веселье (reírse, sonreír, divertirse, chiste)"
@@ -1078,7 +1318,7 @@ lessons:
       - "😜 la broma [бро́ма] — шутка :: Hicimos muchas bromas en la cena. — За ужином мы много шутили."
       - "😆 la risa [ри́са] — смех :: Me encanta la risa de los niños. — Мне нравится смех детей."
       - "🤣 reírse [рэи́рсэ] — смеяться {forms: río ríes ríe reímos ríen rio rieron riendo} :: Nos reímos muchísimo en la fiesta. — Мы ужасно много смеялись на вечеринке."
-      - "😊 sonreír [сонрэи́р] — улыбаться {forms: sonrío sonríes sonríe sonreímos sonríen sonrio sonrieron} :: Ana sonrio al verme. — Ана улыбнулась, увидев меня."
+      - "😊 sonreír [сонрэи́р] — улыбаться {forms: sonrío sonríes sonríe sonreímos sonríen sonrió sonrieron} :: Ana sonrió al verme. — Ана улыбнулась, увидев меня."
       - "😁 la sonrisa [сонри́са] — улыбка :: Tiene una sonrisa muy bonita. — У неё очень красивая улыбка."
       - "🎉 divertirse [дибэрти́рсэ] — веселиться, хорошо проводить время {forms: divierto diviertes divierte divertimos divierten divirtió divirtieron} :: Me divertí mucho en el festival. — Я отлично повеселился на фестивале."
       - "🎡 la diversión [дибэрсьо́н] — развлечение, веселье :: El parque tiene mucha diversión. — В парке много развлечений."
@@ -1121,6 +1361,50 @@ lessons:
             - "улыбаться => sonreír"
             - "Я отлично повеселился. => Me divertí mucho | Yo me divertí mucho"
     allow: [contó, muchísimo, verme]
+
+  - id: repaso_espanol_y_yo_3
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · мне трудно · полезный"
+    goal: "использовать знакомые слова темы «El español y yo — испанский и я»"
+    version: 2
+    allow: ["sería"]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "Lo mejor es practicar todos los días."
+              q: "Выберите значение."
+              options: "Лучше всего практиковаться каждый день. | мне трудно, мне тяжело даётся | ошибка"
+              noaudio: {"q": "Прочитайте «Lo mejor es practicar todos los días.». Выберите значение.", "options": "Лучше всего практиковаться каждый день. | мне трудно, мне тяжело даётся | ошибка"}
+              explain: "Lo mejor es practicar todos los días. — Лучше всего практиковаться каждый день."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Мне трудно даётся произношение. ___ la pronunciación."
+              a: "Me cuesta"
+              format: "только пропущенное слово или выражение"
+              explain: "Me cuesta la pronunciación. — Мне трудно даётся произношение."
+            - q: "Я не боюсь ошибок. No tengo miedo de los ___."
+              a: "errores"
+              format: "только пропущенное слово или выражение"
+              explain: "No tengo miedo de los errores. — Я не боюсь ошибок."
+            - q: "У тебя есть совет? ¿Tienes un ___?"
+              a: "consejo"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Tienes un consejo? — У тебя есть совет?"
+            - q: "Лучше всего практиковаться каждый день. ___ practicar todos los días."
+              a: "Lo mejor es | Lo mejor sería"
+              format: "только пропущенное слово или выражение"
+              explain: "Lo mejor es practicar todos los días. — Лучше всего практиковаться каждый день."
+            - q: "Это очень полезный совет. Es un consejo muy ___."
+              a: "útil"
+              format: "только пропущенное слово или выражение"
+              explain: "Es un consejo muy útil. — Это очень полезный совет."
 
   - id: vocab_eventos_a2
     kind: vocab
@@ -1172,6 +1456,62 @@ lessons:
             - "сюрприз => la sorpresa"
             - "увлечение => la afición"
     allow: [ganó, importante, plato, rico, gran, organizamos, éxito]
+
+  - id: escucha_vocab_diversion
+    kind: practice
+    supplemental: true
+    title: "На слух · На празднике"
+    goal: "понять реплики на тему «На празднике»"
+    version: 2
+    allow: ["contó", "muchísimo", "verme"]
+    blocks:
+      - tip: "Слова, которые встретятся в записи: contó — рассказал, muchísimo — очень много, verme — увидеть меня."
+      - tip: "Risa — смех, sonrisa — улыбка. Сравните действия reírse и sonreír."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Pablo contó un chiste muy gracioso."
+              q: "Какой перевод подходит?"
+              options: "Пабло рассказал очень смешной анекдот. | За ужином мы много шутили. | Мне нравится смех детей."
+              noaudio: {"q": "Прочитайте: «Pablo contó un chiste muy gracioso.» Какой перевод подходит?", "options": "Пабло рассказал очень смешной анекдот. | За ужином мы много шутили. | Мне нравится смех детей."}
+              explain: "Pablo contó un chiste muy gracioso. — Пабло рассказал очень смешной анекдот."
+            - say: "Hicimos muchas bromas en la cena."
+              q: "Какой перевод подходит?"
+              options: "За ужином мы много шутили. | Мне нравится смех детей. | Мы ужасно много смеялись на вечеринке."
+              noaudio: {"q": "Прочитайте: «Hicimos muchas bromas en la cena.» Какой перевод подходит?", "options": "За ужином мы много шутили. | Мне нравится смех детей. | Мы ужасно много смеялись на вечеринке."}
+              explain: "Hicimos muchas bromas en la cena. — За ужином мы много шутили."
+            - say: "Me encanta la risa de los niños."
+              q: "Какой перевод подходит?"
+              options: "Мне нравится смех детей. | Мы ужасно много смеялись на вечеринке. | Ана улыбнулась, увидев меня."
+              noaudio: {"q": "Прочитайте: «Me encanta la risa de los niños.» Какой перевод подходит?", "options": "Мне нравится смех детей. | Мы ужасно много смеялись на вечеринке. | Ана улыбнулась, увидев меня."}
+              explain: "Me encanta la risa de los niños. — Мне нравится смех детей."
+            - say: "Nos reímos muchísimo en la fiesta."
+              q: "Какой перевод подходит?"
+              options: "Мы ужасно много смеялись на вечеринке. | Ана улыбнулась, увидев меня. | У неё очень красивая улыбка."
+              noaudio: {"q": "Прочитайте: «Nos reímos muchísimo en la fiesta.» Какой перевод подходит?", "options": "Мы ужасно много смеялись на вечеринке. | Ана улыбнулась, увидев меня. | У неё очень красивая улыбка."}
+              explain: "Nos reímos muchísimo en la fiesta. — Мы ужасно много смеялись на вечеринке."
+            - say: "Ana sonrió al verme."
+              q: "Какой перевод подходит?"
+              options: "Ана улыбнулась, увидев меня. | У неё очень красивая улыбка. | Я отлично повеселился на фестивале."
+              noaudio: {"q": "Прочитайте: «Ana sonrió al verme.» Какой перевод подходит?", "options": "Ана улыбнулась, увидев меня. | У неё очень красивая улыбка. | Я отлично повеселился на фестивале."}
+              explain: "Ana sonrió al verme. — Ана улыбнулась, увидев меня."
+            - say: "Tiene una sonrisa muy bonita."
+              q: "Какой перевод подходит?"
+              options: "У неё очень красивая улыбка. | Я отлично повеселился на фестивале. | В парке много развлечений."
+              noaudio: {"q": "Прочитайте: «Tiene una sonrisa muy bonita.» Какой перевод подходит?", "options": "У неё очень красивая улыбка. | Я отлично повеселился на фестивале. | В парке много развлечений."}
+              explain: "Tiene una sonrisa muy bonita. — У неё очень красивая улыбка."
+            - say: "Me divertí mucho en el festival."
+              q: "Какой перевод подходит?"
+              options: "Я отлично повеселился на фестивале. | В парке много развлечений. | Пабло рассказал очень смешной анекдот."
+              noaudio: {"q": "Прочитайте: «Me divertí mucho en el festival.» Какой перевод подходит?", "options": "Я отлично повеселился на фестивале. | В парке много развлечений. | Пабло рассказал очень смешной анекдот."}
+              explain: "Me divertí mucho en el festival. — Я отлично повеселился на фестивале."
+            - say: "El parque tiene mucha diversión."
+              q: "Какой перевод подходит?"
+              options: "В парке много развлечений. | Пабло рассказал очень смешной анекдот. | За ужином мы много шутили."
+              noaudio: {"q": "Прочитайте: «El parque tiene mucha diversión.» Какой перевод подходит?", "options": "В парке много развлечений. | Пабло рассказал очень смешной анекдот. | За ужином мы много шутили."}
+              explain: "El parque tiene mucha diversión. — В парке много развлечений."
 
   - id: drill_ayer
     kind: practice
@@ -1233,6 +1573,112 @@ lessons:
             - {es: "El sábado hicimos un picnic y nos reímos mucho.", ru: "В субботу мы устроили пикник и много смеялись.", extra: [hacemos]}
             - {es: "Participé en el festival y fue una gran diversión.", ru: "Я участвовал в фестивале, и это было отличное развлечение.", extra: [fui]}
     allow: [contrario, pesca, gran]
+
+  - id: escucha_vocab_eventos_a2
+    kind: practice
+    supplemental: true
+    title: "На слух · Новости фестиваля"
+    goal: "понять реплики на тему «Новости фестиваля»"
+    version: 2
+    allow: ["importante", "plato", "rico", "gran", "Organizamos"]
+    blocks:
+      - tip: "Слова, которые встретятся в записи: importante — важный, plato — блюдо или тарелка, rico — вкусный или богатый, gran — большой, Organizamos — мы организуем."
+      - tip: "Premio — то, что получают за победу. Afición называет занятие, которым увлекаются."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "La película ganó un premio importante."
+              q: "Какой перевод подходит?"
+              options: "Фильм получил важную премию. | После ужина мы посмотрели новости. | Утром я купил газету."
+              noaudio: {"q": "Прочитайте: «La película ganó un premio importante.» Какой перевод подходит?", "options": "Фильм получил важную премию. | После ужина мы посмотрели новости. | Утром я купил газету."}
+              explain: "La película ganó un premio importante. — Фильм получил важную премию."
+            - say: "Vimos el telediario después de cenar."
+              q: "Какой перевод подходит?"
+              options: "После ужина мы посмотрели новости. | Утром я купил газету. | Я увидел афишу (объявление) концерта на улице."
+              noaudio: {"q": "Прочитайте: «Vimos el telediario después de cenar.» Какой перевод подходит?", "options": "После ужина мы посмотрели новости. | Утром я купил газету. | Я увидел афишу (объявление) концерта на улице."}
+              explain: "Vimos el telediario después de cenar. — После ужина мы посмотрели новости."
+            - say: "Compré el diario por la mañana."
+              q: "Какой перевод подходит?"
+              options: "Утром я купил газету. | Я увидел афишу (объявление) концерта на улице. | Это очень популярный праздник в Испании."
+              noaudio: {"q": "Прочитайте: «Compré el diario por la mañana.» Какой перевод подходит?", "options": "Утром я купил газету. | Я увидел афишу (объявление) концерта на улице. | Это очень популярный праздник в Испании."}
+              explain: "Compré el diario por la mañana. — Утром я купил газету."
+            - say: "Vi un anuncio del concierto en la calle."
+              q: "Какой перевод подходит?"
+              options: "Я увидел афишу (объявление) концерта на улице. | Это очень популярный праздник в Испании. | Мы съели очень вкусное традиционное блюдо."
+              noaudio: {"q": "Прочитайте: «Vi un anuncio del concierto en la calle.» Какой перевод подходит?", "options": "Я увидел афишу (объявление) концерта на улице. | Это очень популярный праздник в Испании. | Мы съели очень вкусное традиционное блюдо."}
+              explain: "Vi un anuncio del concierto en la calle. — Я увидел афишу (объявление) концерта на улице."
+            - say: "Es una fiesta muy popular en España."
+              q: "Какой перевод подходит?"
+              options: "Это очень популярный праздник в Испании. | Мы съели очень вкусное традиционное блюдо. | Живопись — моё большое увлечение."
+              noaudio: {"q": "Прочитайте: «Es una fiesta muy popular en España.» Какой перевод подходит?", "options": "Это очень популярный праздник в Испании. | Мы съели очень вкусное традиционное блюдо. | Живопись — моё большое увлечение."}
+              explain: "Es una fiesta muy popular en España. — Это очень популярный праздник в Испании."
+            - say: "Comimos un plato tradicional muy rico."
+              q: "Какой перевод подходит?"
+              options: "Мы съели очень вкусное традиционное блюдо. | Живопись — моё большое увлечение. | Мы устроили для Аны вечеринку-сюрприз."
+              noaudio: {"q": "Прочитайте: «Comimos un plato tradicional muy rico.» Какой перевод подходит?", "options": "Мы съели очень вкусное традиционное блюдо. | Живопись — моё большое увлечение. | Мы устроили для Аны вечеринку-сюрприз."}
+              explain: "Comimos un plato tradicional muy rico. — Мы съели очень вкусное традиционное блюдо."
+            - say: "La pintura es mi gran afición."
+              q: "Какой перевод подходит?"
+              options: "Живопись — моё большое увлечение. | Мы устроили для Аны вечеринку-сюрприз. | Фильм получил важную премию."
+              noaudio: {"q": "Прочитайте: «La pintura es mi gran afición.» Какой перевод подходит?", "options": "Живопись — моё большое увлечение. | Мы устроили для Аны вечеринку-сюрприз. | Фильм получил важную премию."}
+              explain: "La pintura es mi gran afición. — Живопись — моё большое увлечение."
+            - say: "Organizamos una fiesta sorpresa para Ana."
+              q: "Какой перевод подходит?"
+              options: "Мы устроили для Аны вечеринку-сюрприз. | Фильм получил важную премию. | После ужина мы посмотрели новости."
+              noaudio: {"q": "Прочитайте: «Organizamos una fiesta sorpresa para Ana.» Какой перевод подходит?", "options": "Мы устроили для Аны вечеринку-сюрприз. | Фильм получил важную премию. | После ужина мы посмотрели новости."}
+              explain: "Organizamos una fiesta sorpresa para Ana. — Мы устроили для Аны вечеринку-сюрприз."
+
+  - id: escucha_drill_ayer
+    kind: practice
+    supplemental: true
+    title: "На слух · Организуем встречу"
+    goal: "понять реплики на тему «Организуем встречу»"
+    version: 2
+    allow: ["contrario"]
+    blocks:
+      - tip: "Слова, которые встретятся в записи: contrario — противоположный."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Participé en un festival de música."
+              q: "Какой перевод подходит?"
+              options: "Я участвовал в музыкальном фестивале. | Мы побывали на классическом концерте. | Мы организовали пикник за городом."
+              noaudio: {"q": "Прочитайте: «Participé en un festival de música.» Какой перевод подходит?", "options": "Я участвовал в музыкальном фестивале. | Мы побывали на классическом концерте. | Мы организовали пикник за городом."}
+              explain: "Participé en un festival de música. — Я участвовал в музыкальном фестивале."
+            - say: "Asistimos a un concierto clásico."
+              q: "Какой перевод подходит?"
+              options: "Мы побывали на классическом концерте. | Мы организовали пикник за городом. | Мы устроили пикник рядом с парком."
+              noaudio: {"q": "Прочитайте: «Asistimos a un concierto clásico.» Какой перевод подходит?", "options": "Мы побывали на классическом концерте. | Мы организовали пикник за городом. | Мы устроили пикник рядом с парком."}
+              explain: "Asistimos a un concierto clásico. — Мы побывали на классическом концерте."
+            - say: "Organizamos un picnic en el campo."
+              q: "Какой перевод подходит?"
+              options: "Мы организовали пикник за городом. | Мы устроили пикник рядом с парком. | Я поздравил брата с днём рождения."
+              noaudio: {"q": "Прочитайте: «Organizamos un picnic en el campo.» Какой перевод подходит?", "options": "Мы организовали пикник за городом. | Мы устроили пикник рядом с парком. | Я поздравил брата с днём рождения."}
+              explain: "Organizamos un picnic en el campo. — Мы организовали пикник за городом."
+            - say: "Hicimos un picnic cerca del parque."
+              q: "Какой перевод подходит?"
+              options: "Мы устроили пикник рядом с парком. | Я поздравил брата с днём рождения. | Вчера я отлично провёл время!"
+              noaudio: {"q": "Прочитайте: «Hicimos un picnic cerca del parque.» Какой перевод подходит?", "options": "Мы устроили пикник рядом с парком. | Я поздравил брата с днём рождения. | Вчера я отлично провёл время!"}
+              explain: "Hicimos un picnic cerca del parque. — Мы устроили пикник рядом с парком."
+            - say: "Felicité a mi hermano por su cumpleaños."
+              q: "Какой перевод подходит?"
+              options: "Я поздравил брата с днём рождения. | Вчера я отлично провёл время! | Я вовсе не плохо провёл время, наоборот."
+              noaudio: {"q": "Прочитайте: «Felicité a mi hermano por su cumpleaños.» Какой перевод подходит?", "options": "Я поздравил брата с днём рождения. | Вчера я отлично провёл время! | Я вовсе не плохо провёл время, наоборот."}
+              explain: "Felicité a mi hermano por su cumpleaños. — Я поздравил брата с днём рождения."
+            - say: "¡Me lo pasé muy bien ayer!"
+              q: "Какой перевод подходит?"
+              options: "Вчера я отлично провёл время! | Я вовсе не плохо провёл время, наоборот. | Я участвовал в музыкальном фестивале."
+              noaudio: {"q": "Прочитайте: «¡Me lo pasé muy bien ayer!» Какой перевод подходит?", "options": "Вчера я отлично провёл время! | Я вовсе не плохо провёл время, наоборот. | Я участвовал в музыкальном фестивале."}
+              explain: "¡Me lo pasé muy bien ayer! — Вчера я отлично провёл время!"
+            - say: "No me lo pasé mal, al contrario."
+              q: "Какой перевод подходит?"
+              options: "Я вовсе не плохо провёл время, наоборот. | Я участвовал в музыкальном фестивале. | Мы побывали на классическом концерте."
+              noaudio: {"q": "Прочитайте: «No me lo pasé mal, al contrario.» Какой перевод подходит?", "options": "Я вовсе не плохо провёл время, наоборот. | Я участвовал в музыкальном фестивале. | Мы побывали на классическом концерте."}
+              explain: "No me lo pasé mal, al contrario. — Я вовсе не плохо провёл время, наоборот."
 
   - id: quiz
     kind: quiz

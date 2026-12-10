@@ -316,6 +316,42 @@ lessons:
               options: "Я очень устал. | Я немного устал. | Я очень занят."
               noaudio: {q: "Что значит «Estoy muy cansado.»?", options: "Я очень устал. | Я немного устал. | Я очень занят."}
 
+  - id: repaso_rutina_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · бриться · перед"
+    goal: "использовать знакомые слова темы «Мой день»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "Mi padre se afeita todos los días."
+              q: "Выберите значение."
+              options: "Мой отец бреется каждый день. | позже | перед, до"
+              noaudio: {"q": "Прочитайте «Mi padre se afeita todos los días.». Выберите значение.", "options": "Мой отец бреется каждый день. | позже | перед, до"}
+              explain: "Mi padre se afeita todos los días. — Мой отец бреется каждый день."
+            - say: "Te llamo más tarde."
+              q: "Выберите значение."
+              options: "Я позвоню тебе позже. | бриться | перед, до"
+              noaudio: {"q": "Прочитайте «Te llamo más tarde.». Выберите значение.", "options": "Я позвоню тебе позже. | бриться | перед, до"}
+              explain: "Te llamo más tarde. — Я позвоню тебе позже."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Я позвоню тебе позже. Te llamo ___."
+              a: "más tarde"
+              format: "только пропущенное слово или выражение"
+              explain: "Te llamo más tarde. — Я позвоню тебе позже."
+            - q: "перед сном ___ dormir"
+              a: "antes de"
+              format: "только пропущенное слово или выражение"
+              explain: "antes de dormir — перед сном"
+
   - id: lectura
     kind: reading
     title: Климат Испании
@@ -465,6 +501,130 @@ lessons:
             - "Россия => Rusia"
     allow: [cielo, Europa]
 
+  - id: escucha_vocab_paises_europa
+    kind: practice
+    supplemental: true
+    title: "На слух · Карта Европы"
+    goal: "понять реплики на тему «Карта Европы»"
+    version: 2
+    allow: ["cielo"]
+    blocks:
+      - tip: "Слова, которые встретятся в записи: cielo — небо."
+      - tip: "Название страны пишется с заглавной буквы. В ответе о месте перед ним обычно стоит en."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Hoy hay muchas nubes en el cielo."
+              q: "Какой перевод подходит?"
+              options: "Сегодня на небе много облаков. | Флаг Испании красный и жёлтый. | В Дании осенью ветрено."
+              noaudio: {"q": "Прочитайте: «Hoy hay muchas nubes en el cielo.» Какой перевод подходит?", "options": "Сегодня на небе много облаков. | Флаг Испании красный и жёлтый. | В Дании осенью ветрено."}
+              explain: "Hoy hay muchas nubes en el cielo. — Сегодня на небе много облаков."
+            - say: "La bandera de España es roja y amarilla."
+              q: "Какой перевод подходит?"
+              options: "Флаг Испании красный и жёлтый. | В Дании осенью ветрено. | В Голландии многие ездят на велосипеде."
+              noaudio: {"q": "Прочитайте: «La bandera de España es roja y amarilla.» Какой перевод подходит?", "options": "Флаг Испании красный и жёлтый. | В Дании осенью ветрено. | В Голландии многие ездят на велосипеде."}
+              explain: "La bandera de España es roja y amarilla. — Флаг Испании красный и жёлтый."
+            - say: "En Dinamarca hace viento en otoño."
+              q: "Какой перевод подходит?"
+              options: "В Дании осенью ветрено. | В Голландии многие ездят на велосипеде. | В Норвегии зимой много снега."
+              noaudio: {"q": "Прочитайте: «En Dinamarca hace viento en otoño.» Какой перевод подходит?", "options": "В Дании осенью ветрено. | В Голландии многие ездят на велосипеде. | В Норвегии зимой много снега."}
+              explain: "En Dinamarca hace viento en otoño. — В Дании осенью ветрено."
+            - say: "En Holanda mucha gente va en bici."
+              q: "Какой перевод подходит?"
+              options: "В Голландии многие ездят на велосипеде. | В Норвегии зимой много снега. | Польша находится в центре Европы."
+              noaudio: {"q": "Прочитайте: «En Holanda mucha gente va en bici.» Какой перевод подходит?", "options": "В Голландии многие ездят на велосипеде. | В Норвегии зимой много снега. | Польша находится в центре Европы."}
+              explain: "En Holanda mucha gente va en bici. — В Голландии многие ездят на велосипеде."
+            - say: "En Noruega nieva mucho en invierno."
+              q: "Какой перевод подходит?"
+              options: "В Норвегии зимой много снега. | Польша находится в центре Европы. | В России зима очень холодная."
+              noaudio: {"q": "Прочитайте: «En Noruega nieva mucho en invierno.» Какой перевод подходит?", "options": "В Норвегии зимой много снега. | Польша находится в центре Европы. | В России зима очень холодная."}
+              explain: "En Noruega nieva mucho en invierno. — В Норвегии зимой много снега."
+            - say: "Polonia está en el centro de Europa."
+              q: "Какой перевод подходит?"
+              options: "Польша находится в центре Европы. | В России зима очень холодная. | В Швейцарии много гор."
+              noaudio: {"q": "Прочитайте: «Polonia está en el centro de Europa.» Какой перевод подходит?", "options": "Польша находится в центре Европы. | В России зима очень холодная. | В Швейцарии много гор."}
+              explain: "Polonia está en el centro de Europa. — Польша находится в центре Европы."
+            - say: "En Rusia el invierno es muy frío."
+              q: "Какой перевод подходит?"
+              options: "В России зима очень холодная. | В Швейцарии много гор. | Сегодня на небе много облаков."
+              noaudio: {"q": "Прочитайте: «En Rusia el invierno es muy frío.» Какой перевод подходит?", "options": "В России зима очень холодная. | В Швейцарии много гор. | Сегодня на небе много облаков."}
+              explain: "En Rusia el invierno es muy frío. — В России зима очень холодная."
+            - say: "En Suiza hay muchas montañas."
+              q: "Какой перевод подходит?"
+              options: "В Швейцарии много гор. | Сегодня на небе много облаков. | Флаг Испании красный и жёлтый."
+              noaudio: {"q": "Прочитайте: «En Suiza hay muchas montañas.» Какой перевод подходит?", "options": "В Швейцарии много гор. | Сегодня на небе много облаков. | Флаг Испании красный и жёлтый."}
+              explain: "En Suiza hay muchas montañas. — В Швейцарии много гор."
+
+  - id: repaso_compras_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · футболка · джинсы"
+    goal: "использовать знакомые слова темы «Покупки»"
+    version: 2
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "На мне белая футболка. Llevo una ___ blanca."
+              a: "camiseta"
+              format: "только пропущенное слово или выражение"
+              explain: "Llevo una camiseta blanca. — На мне белая футболка."
+            - q: "На мне синяя юбка. Llevo una ___ azul."
+              a: "falda"
+              format: "только пропущенное слово или выражение"
+              explain: "Llevo una falda azul. — На мне синяя юбка."
+            - q: "На мне синий свитер. Llevo un ___ azul."
+              a: "jersey"
+              format: "только пропущенное слово или выражение"
+              explain: "Llevo un jersey azul. — На мне синий свитер."
+            - q: "На мне джинсы и футболка. Llevo ___ y una camiseta."
+              a: "vaqueros"
+              format: "только пропущенное слово или выражение"
+              explain: "Llevo vaqueros y una camiseta. — На мне джинсы и футболка."
+
+  - id: uso_gustos_vocab_cultura_artistas
+    kind: practice
+    supplemental: true
+    title: "Что посмотреть вечером?"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["noticias", "Compro", "concierto", "pinta"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Я слушаю новости по радио. Escucho las noticias en la ___. (радио)"
+              a: "radio"
+              explain: "Escucho las noticias en la radio."
+            - q: "Mi ___ favorito empieza a las ocho. (программа, передача)"
+              a: "programa"
+              explain: "Mi programa favorito empieza a las ocho."
+            - q: "Leo el ___ por la mañana. (газета)"
+              a: "periódico"
+              explain: "Leo el periódico por la mañana."
+            - q: "Я покупаю музыкальный журнал. Compro una ___ de música. (журнал)"
+              a: "revista"
+              explain: "Compro una revista de música."
+            - q: "Посмотри это видео с концерта. Mira este ___ del concierto. (видео)"
+              a: "vídeo"
+              explain: "Mira este vídeo del concierto."
+            - q: "La ___ canta en español. (певец / певица)"
+              a: "cantante"
+              explain: "La cantante canta en español."
+            - q: "El ___ juega al tenis. (спортсмен / спортсменка)"
+              a: "deportista"
+              explain: "El deportista juega al tenis."
+            - q: "Художница рисует дома. La ___ pinta en su casa. (артист, художник / артистка)"
+              a: "artista"
+              explain: "La artista pinta en su casa."
+
   - id: vocab_mundo_nac
     kind: vocab
     title: "Мир и национальности (Japón, Venezuela, japonés, europeo...)"
@@ -564,6 +724,111 @@ lessons:
             - {es: "En otoño llueve mucho y hace viento.", ru: "Осенью часто идёт дождь и ветрено.", extra: [muy]}
             - {es: "En primavera hace buen tiempo en Japón.", ru: "Весной в Японии хорошая погода.", extra: [está]}
     allow: [caliente, cielo]
+
+  - id: repaso_compras_3
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · дешёвый · беру"
+    goal: "использовать знакомые слова темы «Покупки»"
+    version: 2
+    allow: ["compro"]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "¿Dónde está el probador?"
+              q: "Выберите значение."
+              options: "Где примерочная? | дешёвый | цент (сотая часть евро)"
+              noaudio: {"q": "Прочитайте «¿Dónde está el probador?». Выберите значение.", "options": "Где примерочная? | дешёвый | цент (сотая часть евро)"}
+              explain: "¿Dónde está el probador? — Где примерочная?"
+            - say: "Esta camisa me queda bien."
+              q: "Выберите значение."
+              options: "Эта рубашка мне хорошо сидит. | дешёвый | цент (сотая часть евро)"
+              noaudio: {"q": "Прочитайте «Esta camisa me queda bien.». Выберите значение.", "options": "Эта рубашка мне хорошо сидит. | дешёвый | цент (сотая часть евро)"}
+              explain: "Esta camisa me queda bien. — Эта рубашка мне хорошо сидит."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Это дешёвая футболка. Es una camiseta ___."
+              a: "barata"
+              format: "только пропущенное слово или выражение"
+              explain: "Es una camiseta barata. — Это дешёвая футболка."
+            - q: "Стоит два евро пятьдесят центов. Cuesta dos euros y cincuenta ___."
+              a: "céntimos"
+              format: "только пропущенное слово или выражение"
+              explain: "Cuesta dos euros y cincuenta céntimos. — Стоит два евро пятьдесят центов."
+            - q: "Где примерочная? ¿Dónde está ___?"
+              a: "el probador"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Dónde está el probador? — Где примерочная?"
+            - q: "Эта рубашка мне хорошо сидит. Esta camisa ___."
+              a: "me queda bien | me sienta bien"
+              format: "только пропущенное слово или выражение"
+              explain: "Esta camisa me queda bien. — Эта рубашка мне хорошо сидит."
+            - q: "Беру её (футболку). ___."
+              a: "Me la llevo | La compro"
+              format: "только пропущенное слово или выражение"
+              explain: "Me la llevo. — Беру её (футболку)."
+
+  - id: escucha_vocab_mundo_nac
+    kind: practice
+    supplemental: true
+    title: "На слух · Гости из разных стран"
+    goal: "понять реплики на тему «Гости из разных стран»"
+    version: 2
+    allow: ["Tokio", "vecino", "país"]
+    blocks:
+      - tip: "Слова, которые встретятся в записи: Tokio — Токио, vecino — сосед, país — страна."
+      - tip: "Названия национальностей по-испански пишут со строчной буквы. После ser форма согласуется с человеком."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Tokio está en Japón."
+              q: "Какой перевод подходит?"
+              options: "Токио находится в Японии. | В Венесуэле жарко круглый год. | Моя подруга русская."
+              noaudio: {"q": "Прочитайте: «Tokio está en Japón.» Какой перевод подходит?", "options": "Токио находится в Японии. | В Венесуэле жарко круглый год. | Моя подруга русская."}
+              explain: "Tokio está en Japón. — Токио находится в Японии."
+            - say: "En Venezuela hace calor todo el año."
+              q: "Какой перевод подходит?"
+              options: "В Венесуэле жарко круглый год. | Моя подруга русская. | Я немного говорю по-польски."
+              noaudio: {"q": "Прочитайте: «En Venezuela hace calor todo el año.» Какой перевод подходит?", "options": "В Венесуэле жарко круглый год. | Моя подруга русская. | Я немного говорю по-польски."}
+              explain: "En Venezuela hace calor todo el año. — В Венесуэле жарко круглый год."
+            - say: "Mi amiga es rusa."
+              q: "Какой перевод подходит?"
+              options: "Моя подруга русская. | Я немного говорю по-польски. | Я обожаю кубинскую музыку."
+              noaudio: {"q": "Прочитайте: «Mi amiga es rusa.» Какой перевод подходит?", "options": "Моя подруга русская. | Я немного говорю по-польски. | Я обожаю кубинскую музыку."}
+              explain: "Mi amiga es rusa. — Моя подруга русская."
+            - say: "Hablo un poco de polaco."
+              q: "Какой перевод подходит?"
+              options: "Я немного говорю по-польски. | Я обожаю кубинскую музыку. | Мой сосед — португалец."
+              noaudio: {"q": "Прочитайте: «Hablo un poco de polaco.» Какой перевод подходит?", "options": "Я немного говорю по-польски. | Я обожаю кубинскую музыку. | Мой сосед — португалец."}
+              explain: "Hablo un poco de polaco. — Я немного говорю по-польски."
+            - say: "Me encanta la música cubana."
+              q: "Какой перевод подходит?"
+              options: "Я обожаю кубинскую музыку. | Мой сосед — португалец. | Мне нравится японская еда."
+              noaudio: {"q": "Прочитайте: «Me encanta la música cubana.» Какой перевод подходит?", "options": "Я обожаю кубинскую музыку. | Мой сосед — португалец. | Мне нравится японская еда."}
+              explain: "Me encanta la música cubana. — Я обожаю кубинскую музыку."
+            - say: "Mi vecino es portugués."
+              q: "Какой перевод подходит?"
+              options: "Мой сосед — португалец. | Мне нравится японская еда. | Испания — европейская страна."
+              noaudio: {"q": "Прочитайте: «Mi vecino es portugués.» Какой перевод подходит?", "options": "Мой сосед — португалец. | Мне нравится японская еда. | Испания — европейская страна."}
+              explain: "Mi vecino es portugués. — Мой сосед — португалец."
+            - say: "Me gusta la comida japonesa."
+              q: "Какой перевод подходит?"
+              options: "Мне нравится японская еда. | Испания — европейская страна. | Токио находится в Японии."
+              noaudio: {"q": "Прочитайте: «Me gusta la comida japonesa.» Какой перевод подходит?", "options": "Мне нравится японская еда. | Испания — европейская страна. | Токио находится в Японии."}
+              explain: "Me gusta la comida japonesa. — Мне нравится японская еда."
+            - say: "España es un país europeo."
+              q: "Какой перевод подходит?"
+              options: "Испания — европейская страна. | Токио находится в Японии. | В Венесуэле жарко круглый год."
+              noaudio: {"q": "Прочитайте: «España es un país europeo.» Какой перевод подходит?", "options": "Испания — европейская страна. | Токио находится в Японии. | В Венесуэле жарко круглый год."}
+              explain: "España es un país europeo. — Испания — европейская страна."
 
   - id: reading_tiempo
     kind: practice

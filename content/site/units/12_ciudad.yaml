@@ -193,7 +193,13 @@ lessons:
       - "🚶 a pie [а пьэ] — пешком"
       - "💼 el trabajo [траба́хо] — работа"
     blocks:
-      - learn: [el aeropuerto, el metro, el autobús, el coche, el tren, la bici]
+      - learn: ["el aeropuerto", "el metro", "el autobús"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["el aeropuerto — аэропорт", "el metro — метро", "el autobús — автобус"]
+      - learn: ["el coche", "el tren", "la bici"]
       - rule:
           id: en_transport
           text: "На чём вы едете — **en** + транспорт без артикля: _Voy en metro._ _Ana va en tren._ _Vamos en taxi._"
@@ -353,6 +359,45 @@ lessons:
               a: "(Es) todo recto y a la derecha"
     forms: [perdona]
 
+  - id: uso_descripcion_vocab_caracter
+    kind: practice
+    supplemental: true
+    title: "Знакомство с соседями"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["que", "dibujo", "cuenta", "historias", "solo", "idea", "tan", "viaje"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Mi hermano es muy ___. (сильный)"
+              a: "fuerte"
+              explain: "Mi hermano es muy fuerte."
+            - q: "El gato es ___. (толстый, полный)"
+              a: "gordo"
+              explain: "El gato es gordo."
+            - q: "Он говорит, что рисунок некрасивый. Dice que el dibujo es ___. (некрасивый)"
+              a: "feo"
+              explain: "Dice que el dibujo es feo."
+            - q: "Моя сестра рассказывает истории, она очень смешная. Mi hermana cuenta historias y es muy ___. (забавный, остроумный)"
+              a: "graciosa"
+              explain: "Mi hermana cuenta historias y es muy graciosa."
+            - q: "Мой дядя живёт один и не женат. Mi tío vive solo y está ___. (холостой / незамужняя)"
+              a: "soltero"
+              explain: "Mi tío vive solo y está soltero."
+            - q: "Какая замечательная идея! ¡Qué idea tan ___! (замечательный)"
+              a: "estupenda"
+              explain: "¡Qué idea tan estupenda!"
+            - q: "Какое фантастическое путешествие! ¡Qué viaje tan ___! (чудесный, фантастический)"
+              a: "fantástico"
+              explain: "¡Qué viaje tan fantástico!"
+            - q: "Hoy es un día ___. (нормальный, обычный)"
+              a: "normal"
+              explain: "Hoy es un día normal."
+
   - id: lectura
     kind: reading
     title: Mi barrio
@@ -433,6 +478,39 @@ lessons:
       - q: ¿Cómo es el barrio de Clara?
         options: "muy tranquilo | muy grande | muy bonito"
         source: barrio
+
+  - id: repaso_casa_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · под · красивый"
+    goal: "использовать знакомые слова темы «Мой дом»"
+    version: 2
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Кот под кроватью. El gato está ___ la cama."
+              a: "debajo de"
+              format: "только пропущенное слово или выражение"
+              explain: "El gato está debajo de la cama. — Кот под кроватью."
+            - q: "Кот за дверью. El gato está ___ la puerta."
+              a: "detrás de"
+              format: "только пропущенное слово или выражение"
+              explain: "El gato está detrás de la puerta. — Кот за дверью."
+            - q: "Гостиница далеко от площади. El hotel está ___ la plaza."
+              a: "lejos de"
+              format: "только пропущенное слово или выражение"
+              explain: "El hotel está lejos de la plaza. — Гостиница далеко от площади."
+            - q: "Это старый дом. Es una casa ___."
+              a: "vieja"
+              format: "только пропущенное слово или выражение"
+              explain: "Es una casa vieja. — Это старый дом."
+            - q: "Это очень красивая квартира. Es un piso muy ___."
+              a: "bonito"
+              format: "только пропущенное слово или выражение"
+              explain: "Es un piso muy bonito. — Это очень красивая квартира."
 
   - id: vocab_lugares
     kind: vocab
@@ -548,6 +626,60 @@ lessons:
             - "Вокзал в двух километрах. => La estación está a dos kilómetros | La estación está a 2 kilómetros"
     allow: [isla, uso, lado]
 
+  - id: escucha_vocab_lugares
+    kind: practice
+    supplemental: true
+    title: "На слух · Планы после занятий"
+    goal: "понять реплики на тему «Планы после занятий»"
+    version: 2
+    blocks:
+      - tip: "В Испании librería — магазин, где книги покупают. А dar un paseo целиком означает «прогуляться»."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Voy a la cafetería con Ana."
+              q: "Какой перевод подходит?"
+              options: "Я иду в кофейню с Аной. | Театр в центре. | Дискотека рядом с баром."
+              noaudio: {"q": "Прочитайте: «Voy a la cafetería con Ana.» Какой перевод подходит?", "options": "Я иду в кофейню с Аной. | Театр в центре. | Дискотека рядом с баром."}
+              explain: "Voy a la cafetería con Ana. — Я иду в кофейню с Аной."
+            - say: "El teatro está en el centro."
+              q: "Какой перевод подходит?"
+              options: "Театр в центре. | Дискотека рядом с баром. | Рядом с банком есть книжный магазин."
+              noaudio: {"q": "Прочитайте: «El teatro está en el centro.» Какой перевод подходит?", "options": "Театр в центре. | Дискотека рядом с баром. | Рядом с банком есть книжный магазин."}
+              explain: "El teatro está en el centro. — Театр в центре."
+            - say: "La discoteca está cerca del bar."
+              q: "Какой перевод подходит?"
+              options: "Дискотека рядом с баром. | Рядом с банком есть книжный магазин. | Мой племянник ходит в школу пешком."
+              noaudio: {"q": "Прочитайте: «La discoteca está cerca del bar.» Какой перевод подходит?", "options": "Дискотека рядом с баром. | Рядом с банком есть книжный магазин. | Мой племянник ходит в школу пешком."}
+              explain: "La discoteca está cerca del bar. — Дискотека рядом с баром."
+            - say: "Hay una librería al lado del banco."
+              q: "Какой перевод подходит?"
+              options: "Рядом с банком есть книжный магазин. | Мой племянник ходит в школу пешком. | Пойдём прогуляемся."
+              noaudio: {"q": "Прочитайте: «Hay una librería al lado del banco.» Какой перевод подходит?", "options": "Рядом с банком есть книжный магазин. | Мой племянник ходит в школу пешком. | Пойдём прогуляемся."}
+              explain: "Hay una librería al lado del banco. — Рядом с банком есть книжный магазин."
+            - say: "Mi sobrino va al colegio a pie."
+              q: "Какой перевод подходит?"
+              options: "Мой племянник ходит в школу пешком. | Пойдём прогуляемся. | Приятно прогуляться по парку."
+              noaudio: {"q": "Прочитайте: «Mi sobrino va al colegio a pie.» Какой перевод подходит?", "options": "Мой племянник ходит в школу пешком. | Пойдём прогуляемся. | Приятно прогуляться по парку."}
+              explain: "Mi sobrino va al colegio a pie. — Мой племянник ходит в школу пешком."
+            - say: "Vamos a dar un paseo."
+              q: "Какой перевод подходит?"
+              options: "Пойдём прогуляемся. | Приятно прогуляться по парку. | Пошли в кино!"
+              noaudio: {"q": "Прочитайте: «Vamos a dar un paseo.» Какой перевод подходит?", "options": "Пойдём прогуляемся. | Приятно прогуляться по парку. | Пошли в кино!"}
+              explain: "Vamos a dar un paseo. — Пойдём прогуляемся."
+            - say: "Es bonito dar un paseo por el parque."
+              q: "Какой перевод подходит?"
+              options: "Приятно прогуляться по парку. | Пошли в кино! | Я иду в кофейню с Аной."
+              noaudio: {"q": "Прочитайте: «Es bonito dar un paseo por el parque.» Какой перевод подходит?", "options": "Приятно прогуляться по парку. | Пошли в кино! | Я иду в кофейню с Аной."}
+              explain: "Es bonito dar un paseo por el parque. — Приятно прогуляться по парку."
+            - say: "¡Vámonos al cine!"
+              q: "Какой перевод подходит?"
+              options: "Пошли в кино! | Я иду в кофейню с Аной. | Театр в центре."
+              noaudio: {"q": "Прочитайте: «¡Vámonos al cine!» Какой перевод подходит?", "options": "Пошли в кино! | Я иду в кофейню с Аной. | Театр в центре."}
+              explain: "¡Vámonos al cine! — Пошли в кино!"
+
   - id: drill_ciudad
     kind: practice
     title: "Тренажёр: идти, ехать и гулять по городу"
@@ -599,6 +731,151 @@ lessons:
             - {es: "Voy a la librería y luego al teatro.", ru: "Я иду в книжный магазин, а потом в театр.", extra: [el]}
             - {es: "Vamos a dar un paseo por el parque.", ru: "Пойдём прогуляемся по парку.", extra: [en]}
     allow: [cada, día, luego, por]
+
+  - id: escucha_vocab_transporte_ext
+    kind: practice
+    supplemental: true
+    title: "На слух · Как добраться?"
+    goal: "понять реплики на тему «Как добраться?»"
+    version: 2
+    allow: ["isla", "Uso"]
+    blocks:
+      - tip: "Слова, которые встретятся в записи: isla — остров, Uso — я использую или «использование»."
+      - tip: "Способ передвижения обычно называют с en: en barco, en moto. Когда говорите, на какой транспорт сесть, используйте coger el autobús."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Vamos a la isla en barco."
+              q: "Какой перевод подходит?"
+              options: "Мы плывём на остров на корабле. | Мой брат ездит на работу на мотоцикле. | Метро — очень удобный транспорт."
+              noaudio: {"q": "Прочитайте: «Vamos a la isla en barco.» Какой перевод подходит?", "options": "Мы плывём на остров на корабле. | Мой брат ездит на работу на мотоцикле. | Метро — очень удобный транспорт."}
+              explain: "Vamos a la isla en barco. — Мы плывём на остров на корабле."
+            - say: "Mi hermano va al trabajo en moto."
+              q: "Какой перевод подходит?"
+              options: "Мой брат ездит на работу на мотоцикле. | Метро — очень удобный транспорт. | Я пользуюсь общественным транспортом."
+              noaudio: {"q": "Прочитайте: «Mi hermano va al trabajo en moto.» Какой перевод подходит?", "options": "Мой брат ездит на работу на мотоцикле. | Метро — очень удобный транспорт. | Я пользуюсь общественным транспортом."}
+              explain: "Mi hermano va al trabajo en moto. — Мой брат ездит на работу на мотоцикле."
+            - say: "El metro es un transporte muy cómodo."
+              q: "Какой перевод подходит?"
+              options: "Метро — очень удобный транспорт. | Я пользуюсь общественным транспортом. | Вокзал в двух километрах."
+              noaudio: {"q": "Прочитайте: «El metro es un transporte muy cómodo.» Какой перевод подходит?", "options": "Метро — очень удобный транспорт. | Я пользуюсь общественным транспортом. | Вокзал в двух километрах."}
+              explain: "El metro es un transporte muy cómodo. — Метро — очень удобный транспорт."
+            - say: "Uso el transporte público."
+              q: "Какой перевод подходит?"
+              options: "Я пользуюсь общественным транспортом. | Вокзал в двух километрах. | Банк на правой стороне."
+              noaudio: {"q": "Прочитайте: «Uso el transporte público.» Какой перевод подходит?", "options": "Я пользуюсь общественным транспортом. | Вокзал в двух километрах. | Банк на правой стороне."}
+              explain: "Uso el transporte público. — Я пользуюсь общественным транспортом."
+            - say: "La estación está a dos kilómetros."
+              q: "Какой перевод подходит?"
+              options: "Вокзал в двух километрах. | Банк на правой стороне. | Аптека на левой стороне."
+              noaudio: {"q": "Прочитайте: «La estación está a dos kilómetros.» Какой перевод подходит?", "options": "Вокзал в двух километрах. | Банк на правой стороне. | Аптека на левой стороне."}
+              explain: "La estación está a dos kilómetros. — Вокзал в двух километрах."
+            - say: "El banco está en el lado derecho."
+              q: "Какой перевод подходит?"
+              options: "Банк на правой стороне. | Аптека на левой стороне. | Удобно сесть на автобус или метро."
+              noaudio: {"q": "Прочитайте: «El banco está en el lado derecho.» Какой перевод подходит?", "options": "Банк на правой стороне. | Аптека на левой стороне. | Удобно сесть на автобус или метро."}
+              explain: "El banco está en el lado derecho. — Банк на правой стороне."
+            - say: "La farmacia está en el lado izquierdo."
+              q: "Какой перевод подходит?"
+              options: "Аптека на левой стороне. | Удобно сесть на автобус или метро. | Мы плывём на остров на корабле."
+              noaudio: {"q": "Прочитайте: «La farmacia está en el lado izquierdo.» Какой перевод подходит?", "options": "Аптека на левой стороне. | Удобно сесть на автобус или метро. | Мы плывём на остров на корабле."}
+              explain: "La farmacia está en el lado izquierdo. — Аптека на левой стороне."
+            - say: "Es cómodo coger el autobús o el metro."
+              q: "Какой перевод подходит?"
+              options: "Удобно сесть на автобус или метро. | Мы плывём на остров на корабле. | Мой брат ездит на работу на мотоцикле."
+              noaudio: {"q": "Прочитайте: «Es cómodo coger el autobús o el metro.» Какой перевод подходит?", "options": "Удобно сесть на автобус или метро. | Мы плывём на остров на корабле. | Мой брат ездит на работу на мотоцикле."}
+              explain: "Es cómodo coger el autobús o el metro. — Удобно сесть на автобус или метро."
+
+  - id: repaso_ser_estar_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · взволнованный · скучающий"
+    goal: "использовать знакомые слова темы «¿Cómo estás? Состояния»"
+    version: 2
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Я волнуюсь. Estoy ___."
+              a: "nerviosa"
+              format: "только пропущенное слово или выражение"
+              explain: "Estoy nerviosa. — Я волнуюсь."
+            - q: "Сегодня я болен. Hoy estoy ___."
+              a: "enfermo"
+              format: "только пропущенное слово или выражение"
+              explain: "Hoy estoy enfermo. — Сегодня я болен."
+            - q: "Мне скучно. Estoy ___."
+              a: "aburrido"
+              format: "только пропущенное слово или выражение"
+              explain: "Estoy aburrido. — Мне скучно."
+
+  - id: escucha_drill_ciudad
+    kind: practice
+    supplemental: true
+    title: "На слух · Пеший маршрут"
+    goal: "понять реплики на тему «Пеший маршрут»"
+    version: 2
+    allow: ["cada"]
+    blocks:
+      - tip: "Слова, которые встретятся в записи: cada — каждый."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Ando al trabajo cada día."
+              q: "Какой перевод подходит?"
+              options: "Я хожу на работу пешком каждый день. | Я гуляю по парку со своей собакой. | корабль, лодка"
+              noaudio: {"q": "Прочитайте: «Ando al trabajo cada día.» Какой перевод подходит?", "options": "Я хожу на работу пешком каждый день. | Я гуляю по парку со своей собакой. | корабль, лодка"}
+              explain: "Ando al trabajo cada día. — Я хожу на работу пешком каждый день."
+            - say: "Camino por el parque con mi perro."
+              q: "Какой перевод подходит?"
+              options: "Я гуляю по парку со своей собакой. | Я хожу на работу пешком каждый день. | корабль, лодка"
+              noaudio: {"q": "Прочитайте: «Camino por el parque con mi perro.» Какой перевод подходит?", "options": "Я гуляю по парку со своей собакой. | Я хожу на работу пешком каждый день. | корабль, лодка"}
+              explain: "Camino por el parque con mi perro. — Я гуляю по парку со своей собакой."
+
+  - id: uso_casa_vocab_espacio
+    kind: practice
+    supplemental: true
+    title: "После переезда"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["Leo", "ponemos", "este", "Vemos", "película", "que", "caja", "niños"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Я читаю в кресле. Leo en el ___. (кресло)"
+              a: "sillón"
+              explain: "Leo en el sillón."
+            - q: "Куда поставим этот предмет мебели? ¿Dónde ponemos este ___? (предмет мебели (мн. ч. los muebles — мебель))"
+              a: "mueble"
+              explain: "¿Dónde ponemos este mueble?"
+            - q: "Мы смотрим фильм по телевизору. Vemos la película en el ___. (телевизор)"
+              a: "televisor"
+              explain: "Vemos la película en el televisor."
+            - q: "Нужно прибрать кухню. Впишите глагол «чистить». Hay que ___ la cocina. (чистить, убирать)"
+              a: "limpiar"
+              explain: "Hay que limpiar la cocina."
+            - q: "Mi habitación está ___. (наверху, вверх)"
+              a: "arriba"
+              explain: "Mi habitación está arriba."
+            - q: "El garaje está ___. (внизу, вниз)"
+              a: "abajo"
+              explain: "El garaje está abajo."
+            - q: "Ключ внутри коробки. La llave está ___ de la caja. (внутри)"
+              a: "dentro"
+              explain: "La llave está dentro de la caja."
+            - q: "Дети сейчас вне дома. Los niños están ___ de casa. (снаружи, на улице)"
+              a: "fuera"
+              explain: "Los niños están fuera de casa."
 
   - id: reading_ciudad
     kind: practice

@@ -52,7 +52,13 @@ lessons:
             - q: "С какого дня он болеет?"
               options: "Desde el lunes. | Desde ayer. | Desde el domingo."
               explain: "Tom: Desde el lunes."
-      - learn: [encontrarse, la tos, la gripe, el jarabe, el dolor, mareado/a]
+      - learn: ["encontrarse", "la tos", "la gripe"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["encontrarse — чувствовать себя", "la tos — кашель", "la gripe — грипп"]
+      - learn: ["el jarabe", "el dolor", "mareado/a"]
       - learn: [deber]
       - choose:
           title: Детали разговора
@@ -546,6 +552,90 @@ lessons:
               sample: "Es importante beber mucha agua, también en invierno. Y deberías salir a pasear cuando hace sol."
               sample_ru: "Важно пить много воды — и зимой тоже. А ещё стоит выходить гулять, когда солнечно."
 
+  - id: repaso_recomiendo_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · смешивать · помогать"
+    goal: "использовать знакомые слова темы «Te lo recomiendo — советую»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "Añade un poco de sal."
+              q: "Выберите значение."
+              options: "Добавь немного соли. | смешивать | горячий"
+              noaudio: {"q": "Прочитайте «Añade un poco de sal.». Выберите значение.", "options": "Добавь немного соли. | смешивать | горячий"}
+              explain: "Añade un poco de sal. — Добавь немного соли."
+            - say: "La sopa está muy caliente."
+              q: "Выберите значение."
+              options: "Суп очень горячий. | смешивать | добавить"
+              noaudio: {"q": "Прочитайте «La sopa está muy caliente.». Выберите значение.", "options": "Суп очень горячий. | смешивать | добавить"}
+              explain: "La sopa está muy caliente. — Суп очень горячий."
+            - say: "¿Me ayudas con la cena?"
+              q: "Выберите значение."
+              options: "Поможешь мне с ужином? | смешивать | добавить"
+              noaudio: {"q": "Прочитайте «¿Me ayudas con la cena?». Выберите значение.", "options": "Поможешь мне с ужином? | смешивать | добавить"}
+              explain: "¿Me ayudas con la cena? — Поможешь мне с ужином?"
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Смешай яйца с картошкой. ___ los huevos con las patatas."
+              a: "Mezcla"
+              format: "только пропущенное слово или выражение"
+              explain: "Mezcla los huevos con las patatas. — Смешай яйца с картошкой."
+            - q: "Добавь немного соли. ___ un poco de sal."
+              a: "Añade"
+              format: "только пропущенное слово или выражение"
+              explain: "Añade un poco de sal. — Добавь немного соли."
+            - q: "Суп очень горячий. La sopa está muy ___."
+              a: "caliente"
+              format: "только пропущенное слово или выражение"
+              explain: "La sopa está muy caliente. — Суп очень горячий."
+
+  - id: uso_que_paso_vocab_expresiones_relato
+    kind: practice
+    supplemental: true
+    title: "Обсуждаем происшествие"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["digas"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Han cerrado el cine. ¡___! (Какая досада! Как жаль!)"
+              a: "Qué lástima"
+              explain: "Han cerrado el cine. ¡Qué lástima!"
+            - q: "La niña perdió su juguete. ¡___! (Бедняжка!)"
+              a: "Pobrecita"
+              explain: "La niña perdió su juguete. ¡Pobrecita!"
+            - q: "Al salir quisieron ___. (снова переглянуться)"
+              a: "volver a mirarse | mirarse de nuevo"
+              explain: "Al salir quisieron volver a mirarse."
+            - q: "Antes de salir suele ___. (смотреть в зеркало)"
+              a: "mirarse en el espejo | mirarse al espejo"
+              explain: "Antes de salir suele mirarse en el espejo."
+            - q: "Esperamos en ___. (тишина)"
+              a: "silencio"
+              explain: "Esperamos en silencio."
+            - q: "Oí el ___ del teléfono. (звук)"
+              a: "sonido"
+              explain: "Oí el sonido del teléfono."
+            - q: "Hay ___ a pan en la cocina. (запах)"
+              a: "olor"
+              explain: "Hay olor a pan en la cocina."
+            - q: "Никому не говори, это секрет. No se lo digas a nadie, es un ___. (секрет, тайна)"
+              a: "secreto"
+              explain: "No se lo digas a nadie, es un secreto."
+
   - id: mision
     kind: practice
     title: У врача
@@ -662,7 +752,13 @@ lessons:
       - "🩸 la sangre [са́нгрэ] — кровь :: Me corté el dedo y salió sangre. — Я порезал палец, и пошла кровь."
     blocks:
       - "Расширяем словарь для разговора с врачом: сердце, шея, плечо, колено, грудь, кость и кровь."
-      - learn: [el corazón, el cuello, el hombro, la rodilla, el labio, el pecho, el hueso, la sangre]
+      - learn: ["el corazón", "el cuello", "el hombro", "la rodilla"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["el corazón — сердце", "el cuello — шея", "el hombro — плечо", "la rodilla — колено"]
+      - learn: ["el labio", "el pecho", "el hueso", "la sangre"]
       - match:
           title: Соедините пары
           pairs:
@@ -720,7 +816,13 @@ lessons:
       - "🩹 la herida [эри́да] — рана :: Limpia bien la herida con agua. — Хорошо промой рану водой."
     blocks:
       - "Всё необходимое для поликлиники и аптеки: приём у врача, медикамент, аспирин, градусник, рана и скорая помощь."
-      - learn: [la consulta, la medicina, el medicamento, la aspirina, el termómetro, la enfermedad, la ambulancia, la herida]
+      - learn: ["la consulta", "la medicina", "el medicamento", "la aspirina"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["la consulta — приём у врача, консультация", "la medicina — медицина, лекарство", "el medicamento — лекарство, медикамент", "la aspirina — аспирин"]
+      - learn: ["el termómetro", "la enfermedad", "la ambulancia", "la herida"]
       - match:
           title: Соедините пары
           pairs:
@@ -762,6 +864,104 @@ lessons:
               a: "la consulta | una consulta | consulta"
               explain: "La consulta — приём у врача, консультация."
 
+  - id: repaso_recomiendo_4
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · возвращать · огурец"
+    goal: "использовать знакомые слова темы «Te lo recomiendo — советую»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "Estas flores son para ti."
+              q: "Выберите значение."
+              options: "Эти цветы тебе. | возвращать (вещь) | продукты для блюда, ингредиенты"
+              noaudio: {"q": "Прочитайте «Estas flores son para ti.». Выберите значение.", "options": "Эти цветы тебе. | возвращать (вещь) | продукты для блюда, ингредиенты"}
+              explain: "Estas flores son para ti. — Эти цветы тебе."
+            - say: "Estos son los ingredientes."
+              q: "Выберите значение."
+              options: "Вот продукты. | возвращать (вещь) | цветок"
+              noaudio: {"q": "Прочитайте «Estos son los ingredientes.». Выберите значение.", "options": "Вот продукты. | возвращать (вещь) | цветок"}
+              explain: "Estos son los ingredientes. — Вот продукты."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Завтра верну тебе книгу. Mañana te ___ el libro."
+              a: "devuelvo"
+              format: "только пропущенное слово или выражение"
+              explain: "Mañana te devuelvo el libro. — Завтра верну тебе книгу."
+            - q: "Эти цветы тебе. Estas ___ son para ti."
+              a: "flores"
+              format: "только пропущенное слово или выражение"
+              explain: "Estas flores son para ti. — Эти цветы тебе."
+            - q: "Вот продукты. Estos son ___."
+              a: "los ingredientes"
+              format: "только пропущенное слово или выражение"
+              explain: "Estos son los ingredientes. — Вот продукты."
+            - q: "Почисти огурец. Pela ___."
+              a: "el pepino"
+              format: "только пропущенное слово или выражение"
+              explain: "Pela el pepino. — Почисти огурец."
+
+  - id: escucha_vocab_cuerpo_salud
+    kind: practice
+    supplemental: true
+    title: "На слух · Где болит?"
+    goal: "понять реплики на тему «Где болит?»"
+    version: 2
+    blocks:
+      - tip: "Для жалобы удобно me duele плюс одна часть тела. Для нескольких — me duelen."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Hacer deporte es muy bueno para el corazón."
+              q: "Какой перевод подходит?"
+              options: "Заниматься спортом очень полезно для сердца. | У меня болит шея, потому что я плохо спал. | Со вчерашнего дня у меня болит правое плечо."
+              noaudio: {"q": "Прочитайте: «Hacer deporte es muy bueno para el corazón.» Какой перевод подходит?", "options": "Заниматься спортом очень полезно для сердца. | У меня болит шея, потому что я плохо спал. | Со вчерашнего дня у меня болит правое плечо."}
+              explain: "Hacer deporte es muy bueno para el corazón. — Заниматься спортом очень полезно для сердца."
+            - say: "Me duele el cuello porque dormí mal."
+              q: "Какой перевод подходит?"
+              options: "У меня болит шея, потому что я плохо спал. | Со вчерашнего дня у меня болит правое плечо. | Я упал в парке, и у меня болит колено."
+              noaudio: {"q": "Прочитайте: «Me duele el cuello porque dormí mal.» Какой перевод подходит?", "options": "У меня болит шея, потому что я плохо спал. | Со вчерашнего дня у меня болит правое плечо. | Я упал в парке, и у меня болит колено."}
+              explain: "Me duele el cuello porque dormí mal. — У меня болит шея, потому что я плохо спал."
+            - say: "Me duele el hombro derecho desde ayer."
+              q: "Какой перевод подходит?"
+              options: "Со вчерашнего дня у меня болит правое плечо. | Я упал в парке, и у меня болит колено. | Зимой у меня очень сухие губы."
+              noaudio: {"q": "Прочитайте: «Me duele el hombro derecho desde ayer.» Какой перевод подходит?", "options": "Со вчерашнего дня у меня болит правое плечо. | Я упал в парке, и у меня болит колено. | Зимой у меня очень сухие губы."}
+              explain: "Me duele el hombro derecho desde ayer. — Со вчерашнего дня у меня болит правое плечо."
+            - say: "Me caí en el parque y me duele la rodilla."
+              q: "Какой перевод подходит?"
+              options: "Я упал в парке, и у меня болит колено. | Зимой у меня очень сухие губы. | Если у тебя болит грудь, тебе стоило бы сходить к врачу."
+              noaudio: {"q": "Прочитайте: «Me caí en el parque y me duele la rodilla.» Какой перевод подходит?", "options": "Я упал в парке, и у меня болит колено. | Зимой у меня очень сухие губы. | Если у тебя болит грудь, тебе стоило бы сходить к врачу."}
+              explain: "Me caí en el parque y me duele la rodilla. — Я упал в парке, и у меня болит колено."
+            - say: "En invierno tengo los labios muy secos."
+              q: "Какой перевод подходит?"
+              options: "Зимой у меня очень сухие губы. | Если у тебя болит грудь, тебе стоило бы сходить к врачу. | Молоко полезно для костей."
+              noaudio: {"q": "Прочитайте: «En invierno tengo los labios muy secos.» Какой перевод подходит?", "options": "Зимой у меня очень сухие губы. | Если у тебя болит грудь, тебе стоило бы сходить к врачу. | Молоко полезно для костей."}
+              explain: "En invierno tengo los labios muy secos. — Зимой у меня очень сухие губы."
+            - say: "Si te duele el pecho, deberías ir al médico."
+              q: "Какой перевод подходит?"
+              options: "Если у тебя болит грудь, тебе стоило бы сходить к врачу. | Молоко полезно для костей. | Я порезал палец, и пошла кровь."
+              noaudio: {"q": "Прочитайте: «Si te duele el pecho, deberías ir al médico.» Какой перевод подходит?", "options": "Если у тебя болит грудь, тебе стоило бы сходить к врачу. | Молоко полезно для костей. | Я порезал палец, и пошла кровь."}
+              explain: "Si te duele el pecho, deberías ir al médico. — Если у тебя болит грудь, тебе стоило бы сходить к врачу."
+            - say: "La leche es buena para los huesos."
+              q: "Какой перевод подходит?"
+              options: "Молоко полезно для костей. | Я порезал палец, и пошла кровь. | Заниматься спортом очень полезно для сердца."
+              noaudio: {"q": "Прочитайте: «La leche es buena para los huesos.» Какой перевод подходит?", "options": "Молоко полезно для костей. | Я порезал палец, и пошла кровь. | Заниматься спортом очень полезно для сердца."}
+              explain: "La leche es buena para los huesos. — Молоко полезно для костей."
+            - say: "Me corté el dedo y salió sangre."
+              q: "Какой перевод подходит?"
+              options: "Я порезал палец, и пошла кровь. | Заниматься спортом очень полезно для сердца. | У меня болит шея, потому что я плохо спал."
+              noaudio: {"q": "Прочитайте: «Me corté el dedo y salió sangre.» Какой перевод подходит?", "options": "Я порезал палец, и пошла кровь. | Заниматься спортом очень полезно для сердца. | У меня болит шея, потому что я плохо спал."}
+              explain: "Me corté el dedo y salió sangre. — Я порезал палец, и пошла кровь."
+
   - id: vocab_lesiones_cuidados
     kind: vocab
     title: "Самочувствие, травмы и забота"
@@ -778,7 +978,13 @@ lessons:
       - "💥 darse un golpe [да́рсэ ун го́льпэ] — удариться :: Me di un golpe muy fuerte en la rodilla. — Я очень сильно ударился коленом."
     blocks:
       - "Как сказать «я чувствую себя лучше», «поправляйся», «оденься теплее», «удариться» и «сломать ногу»."
-      - learn: [sentirse, sentir, mejorarse, cuidar de, abrigarse, romperse, hacerse daño, darse un golpe]
+      - learn: ["sentirse", "sentir", "mejorarse", "cuidar de"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["sentirse — чувствовать себя", "sentir — чувствовать, сожалеть", "mejorarse — выздоравливать, идти на поправку", "cuidar de — ухаживать за, заботиться о"]
+      - learn: ["abrigarse", "romperse", "hacerse daño", "darse un golpe"]
       - match:
           title: Соедините пары
           pairs:
@@ -821,6 +1027,193 @@ lessons:
               explain: "Sentirse → me siento mejor."
     allow: [abrígate, mejórate, siéntete, hacerte]
 
+  - id: escucha_vocab_medico_farmacia
+    kind: practice
+    supplemental: true
+    title: "На слух · На приёме"
+    goal: "понять реплики на тему «На приёме»"
+    version: 2
+    blocks:
+      - tip: "Consulta может обозначать приём у врача. Termómetro — предмет, которым измеряют температуру."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "A las diez tengo consulta con el médico."
+              q: "Какой перевод подходит?"
+              options: "В десять у меня приём у врача. | Врач дал мне лекарство от кашля. | Это лекарство продаётся без рецепта?"
+              noaudio: {"q": "Прочитайте: «A las diez tengo consulta con el médico.» Какой перевод подходит?", "options": "В десять у меня приём у врача. | Врач дал мне лекарство от кашля. | Это лекарство продаётся без рецепта?"}
+              explain: "A las diez tengo consulta con el médico. — В десять у меня приём у врача."
+            - say: "El médico me dio una medicina para la tos."
+              q: "Какой перевод подходит?"
+              options: "Врач дал мне лекарство от кашля. | Это лекарство продаётся без рецепта? | Если болит голова, выпей аспирин."
+              noaudio: {"q": "Прочитайте: «El médico me dio una medicina para la tos.» Какой перевод подходит?", "options": "Врач дал мне лекарство от кашля. | Это лекарство продаётся без рецепта? | Если болит голова, выпей аспирин."}
+              explain: "El médico me dio una medicina para la tos. — Врач дал мне лекарство от кашля."
+            - say: "¿Este medicamento se vende sin receta?"
+              q: "Какой перевод подходит?"
+              options: "Это лекарство продаётся без рецепта? | Если болит голова, выпей аспирин. | Поставь градусник, чтобы проверить, есть ли температура."
+              noaudio: {"q": "Прочитайте: «¿Este medicamento se vende sin receta?» Какой перевод подходит?", "options": "Это лекарство продаётся без рецепта? | Если болит голова, выпей аспирин. | Поставь градусник, чтобы проверить, есть ли температура."}
+              explain: "¿Este medicamento se vende sin receta? — Это лекарство продаётся без рецепта?"
+            - say: "Si te duele la cabeza, toma una aspirina."
+              q: "Какой перевод подходит?"
+              options: "Если болит голова, выпей аспирин. | Поставь градусник, чтобы проверить, есть ли температура. | Грипп — очень частая болезнь зимой."
+              noaudio: {"q": "Прочитайте: «Si te duele la cabeza, toma una aspirina.» Какой перевод подходит?", "options": "Если болит голова, выпей аспирин. | Поставь градусник, чтобы проверить, есть ли температура. | Грипп — очень частая болезнь зимой."}
+              explain: "Si te duele la cabeza, toma una aspirina. — Если болит голова, выпей аспирин."
+            - say: "Pon el termómetro para ver si tienes fiebre."
+              q: "Какой перевод подходит?"
+              options: "Поставь градусник, чтобы проверить, есть ли температура. | Грипп — очень частая болезнь зимой. | Скорая помощь приехала за пять минут."
+              noaudio: {"q": "Прочитайте: «Pon el termómetro para ver si tienes fiebre.» Какой перевод подходит?", "options": "Поставь градусник, чтобы проверить, есть ли температура. | Грипп — очень частая болезнь зимой. | Скорая помощь приехала за пять минут."}
+              explain: "Pon el termómetro para ver si tienes fiebre. — Поставь градусник, чтобы проверить, есть ли температура."
+            - say: "La gripe es una enfermedad muy común en invierno."
+              q: "Какой перевод подходит?"
+              options: "Грипп — очень частая болезнь зимой. | Скорая помощь приехала за пять минут. | Хорошо промой рану водой."
+              noaudio: {"q": "Прочитайте: «La gripe es una enfermedad muy común en invierno.» Какой перевод подходит?", "options": "Грипп — очень частая болезнь зимой. | Скорая помощь приехала за пять минут. | Хорошо промой рану водой."}
+              explain: "La gripe es una enfermedad muy común en invierno. — Грипп — очень частая болезнь зимой."
+            - say: "La ambulancia llegó en cinco minutos."
+              q: "Какой перевод подходит?"
+              options: "Скорая помощь приехала за пять минут. | Хорошо промой рану водой. | В десять у меня приём у врача."
+              noaudio: {"q": "Прочитайте: «La ambulancia llegó en cinco minutos.» Какой перевод подходит?", "options": "Скорая помощь приехала за пять минут. | Хорошо промой рану водой. | В десять у меня приём у врача."}
+              explain: "La ambulancia llegó en cinco minutos. — Скорая помощь приехала за пять минут."
+            - say: "Limpia bien la herida con agua."
+              q: "Какой перевод подходит?"
+              options: "Хорошо промой рану водой. | В десять у меня приём у врача. | Врач дал мне лекарство от кашля."
+              noaudio: {"q": "Прочитайте: «Limpia bien la herida con agua.» Какой перевод подходит?", "options": "Хорошо промой рану водой. | В десять у меня приём у врача. | Врач дал мне лекарство от кашля."}
+              explain: "Limpia bien la herida con agua. — Хорошо промой рану водой."
+
+  - id: escucha_vocab_lesiones_cuidados
+    kind: practice
+    supplemental: true
+    title: "На слух · Уход за близкими"
+    goal: "понять реплики на тему «Уход за близкими»"
+    version: 2
+    allow: ["hacerte"]
+    blocks:
+      - tip: "Слова, которые встретятся в записи: hacerte — сделать тебе."
+      - tip: "Возвратные формы помогают показать, кто пострадал: hacerse daño, darse un golpe."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Hoy me siento mucho mejor que ayer."
+              q: "Какой перевод подходит?"
+              options: "Сегодня я чувствую себя намного лучше, чем вчера. | Мне правда очень жаль. | Отдыхай больше, и ты скоро поправишься."
+              noaudio: {"q": "Прочитайте: «Hoy me siento mucho mejor que ayer.» Какой перевод подходит?", "options": "Сегодня я чувствую себя намного лучше, чем вчера. | Мне правда очень жаль. | Отдыхай больше, и ты скоро поправишься."}
+              explain: "Hoy me siento mucho mejor que ayer. — Сегодня я чувствую себя намного лучше, чем вчера."
+            - say: "Lo siento mucho, de verdad."
+              q: "Какой перевод подходит?"
+              options: "Мне правда очень жаль. | Отдыхай больше, и ты скоро поправишься. | Мама ухаживала за мной, когда у меня был грипп."
+              noaudio: {"q": "Прочитайте: «Lo siento mucho, de verdad.» Какой перевод подходит?", "options": "Мне правда очень жаль. | Отдыхай больше, и ты скоро поправишься. | Мама ухаживала за мной, когда у меня был грипп."}
+              explain: "Lo siento mucho, de verdad. — Мне правда очень жаль."
+            - say: "Descansa mucho y vas a mejorarte pronto."
+              q: "Какой перевод подходит?"
+              options: "Отдыхай больше, и ты скоро поправишься. | Мама ухаживала за мной, когда у меня был грипп. | Очень холодно: тебе стоило бы тепло одеться."
+              noaudio: {"q": "Прочитайте: «Descansa mucho y vas a mejorarte pronto.» Какой перевод подходит?", "options": "Отдыхай больше, и ты скоро поправишься. | Мама ухаживала за мной, когда у меня был грипп. | Очень холодно: тебе стоило бы тепло одеться."}
+              explain: "Descansa mucho y vas a mejorarte pronto. — Отдыхай больше, и ты скоро поправишься."
+            - say: "Mi madre cuidó de mí cuando tuve gripe."
+              q: "Какой перевод подходит?"
+              options: "Мама ухаживала за мной, когда у меня был грипп. | Очень холодно: тебе стоило бы тепло одеться. | Прошлой зимой мой друг сломал руку."
+              noaudio: {"q": "Прочитайте: «Mi madre cuidó de mí cuando tuve gripe.» Какой перевод подходит?", "options": "Мама ухаживала за мной, когда у меня был грипп. | Очень холодно: тебе стоило бы тепло одеться. | Прошлой зимой мой друг сломал руку."}
+              explain: "Mi madre cuidó de mí cuando tuve gripe. — Мама ухаживала за мной, когда у меня был грипп."
+            - say: "Hace mucho frío: deberías abrigarte bien."
+              q: "Какой перевод подходит?"
+              options: "Очень холодно: тебе стоило бы тепло одеться. | Прошлой зимой мой друг сломал руку. | Иди осторожно по лестнице, можешь пораниться."
+              noaudio: {"q": "Прочитайте: «Hace mucho frío: deberías abrigarte bien.» Какой перевод подходит?", "options": "Очень холодно: тебе стоило бы тепло одеться. | Прошлой зимой мой друг сломал руку. | Иди осторожно по лестнице, можешь пораниться."}
+              explain: "Hace mucho frío: deberías abrigarte bien. — Очень холодно: тебе стоило бы тепло одеться."
+            - say: "El invierno pasado mi amigo se rompió un brazo."
+              q: "Какой перевод подходит?"
+              options: "Прошлой зимой мой друг сломал руку. | Иди осторожно по лестнице, можешь пораниться. | Я очень сильно ударился коленом."
+              noaudio: {"q": "Прочитайте: «El invierno pasado mi amigo se rompió un brazo.» Какой перевод подходит?", "options": "Прошлой зимой мой друг сломал руку. | Иди осторожно по лестнице, можешь пораниться. | Я очень сильно ударился коленом."}
+              explain: "El invierno pasado mi amigo se rompió un brazo. — Прошлой зимой мой друг сломал руку."
+            - say: "Camina despacio en las escaleras, puedes hacerte daño."
+              q: "Какой перевод подходит?"
+              options: "Иди осторожно по лестнице, можешь пораниться. | Я очень сильно ударился коленом. | Сегодня я чувствую себя намного лучше, чем вчера."
+              noaudio: {"q": "Прочитайте: «Camina despacio en las escaleras, puedes hacerte daño.» Какой перевод подходит?", "options": "Иди осторожно по лестнице, можешь пораниться. | Я очень сильно ударился коленом. | Сегодня я чувствую себя намного лучше, чем вчера."}
+              explain: "Camina despacio en las escaleras, puedes hacerte daño. — Иди осторожно по лестнице, можешь пораниться."
+            - say: "Me di un golpe muy fuerte en la rodilla."
+              q: "Какой перевод подходит?"
+              options: "Я очень сильно ударился коленом. | Сегодня я чувствую себя намного лучше, чем вчера. | Мне правда очень жаль."
+              noaudio: {"q": "Прочитайте: «Me di un golpe muy fuerte en la rodilla.» Какой перевод подходит?", "options": "Я очень сильно ударился коленом. | Сегодня я чувствую себя намного лучше, чем вчера. | Мне правда очень жаль."}
+              explain: "Me di un golpe muy fuerte en la rodilla. — Я очень сильно ударился коленом."
+
+  - id: repaso_por_la_ciudad_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · угол · проспект"
+    goal: "использовать знакомые слова темы «Por la ciudad — по городу»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "Cruza la calle."
+              q: "Выберите значение."
+              options: "Перейди улицу. | угол (улицы) | напротив"
+              noaudio: {"q": "Прочитайте «Cruza la calle.». Выберите значение.", "options": "Перейди улицу. | угол (улицы) | напротив"}
+              explain: "Cruza la calle. — Перейди улицу."
+            - say: "Cruza la avenida."
+              q: "Выберите значение."
+              options: "Перейди проспект. | угол (улицы) | переходить (улицу)"
+              noaudio: {"q": "Прочитайте «Cruza la avenida.». Выберите значение.", "options": "Перейди проспект. | угол (улицы) | переходить (улицу)"}
+              explain: "Cruza la avenida. — Перейди проспект."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Аптека на углу. La farmacia está en ___."
+              a: "la esquina"
+              format: "только пропущенное слово или выражение"
+              explain: "La farmacia está en la esquina. — Аптека на углу."
+            - q: "Перейди улицу. ___ la calle."
+              a: "Cruza"
+              format: "только пропущенное слово или выражение"
+              explain: "Cruza la calle. — Перейди улицу."
+            - q: "Музей напротив парка. El museo está ___ un parque."
+              a: "enfrente de"
+              format: "только пропущенное слово или выражение"
+              explain: "El museo está enfrente de un parque. — Музей напротив парка."
+            - q: "Перейди проспект. Cruza ___."
+              a: "la avenida"
+              format: "только пропущенное слово или выражение"
+              explain: "Cruza la avenida. — Перейди проспект."
+
+  - id: uso_por_la_ciudad_vocab_orientacion_a2
+    kind: practice
+    supplemental: true
+    title: "В банке"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["caja", "pasos"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "El banco está ___ la plaza. (рядом с (junto — вместе, рядом))"
+              a: "junto a"
+              explain: "El banco está junto a la plaza."
+            - q: "Касса в конце коридора. La caja está ___ del pasillo. (в глубине, в конце)"
+              a: "al fondo"
+              explain: "La caja está al fondo del pasillo."
+            - q: "Dejamos el museo ___. (сзади)"
+              a: "atrás"
+              explain: "Dejamos el museo atrás."
+            - q: "Нужно сделать два шага назад. Hay que dar dos pasos ___. (назад)"
+              a: "para atrás"
+              explain: "Hay que dar dos pasos para atrás."
+            - q: "Para sacar dinero escribo el ___. (ПИН-код, секретный номер)"
+              a: "número secreto"
+              explain: "Para sacar dinero escribo el número secreto."
+            - q: "¿Puedo ___ esta tarjeta? (использовать, пользоваться)"
+              a: "utilizar"
+              explain: "¿Puedo utilizar esta tarjeta?"
+
   - id: vocab_frases_salud
     kind: vocab
     title: "Срочные фразы, температура и рост"
@@ -837,7 +1230,13 @@ lessons:
       - "📏 medir [мэди́р] — иметь рост, измерять {forms: mido mides mide medimos medís miden} :: Mi hermano mide un metro ochenta. — У моего брата рост метр восемьдесят."
     blocks:
       - "Учимся говорить о серьёзных ситуациях и точных показателях: вызвать скорую, сломать ногу, температура и рост."
-      - learn: [llamar a una ambulancia, tomar medicinas, romperse la pierna, hacer daño, débil, fatal, la temperatura, medir]
+      - learn: ["llamar a una ambulancia", "tomar medicinas", "romperse la pierna", "hacer daño"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["llamar a una ambulancia — вызвать скорую помощь", "tomar medicinas — принимать лекарства", "romperse la pierna — сломать ногу", "hacer daño — причинять вред, делать больно"]
+      - learn: ["débil", "fatal", "la temperatura", "medir"]
       - match:
           title: Соедините пары
           pairs:
@@ -896,7 +1295,13 @@ lessons:
       - "🎾 el tenista / la tenista [тэни́ста] — теннисист, теннисистка :: Mi hermano es un tenista muy bueno. — Мой брат очень хороший теннисист."
     blocks:
       - "Лучший совет для здоровья — движение! Учим слова про зарядку, физкультуру, лыжи, коньки и волейбол."
-      - learn: [la altura, la gimnasia, la educación física, deportivo/a, el esquí, patinar, el voleibol, el tenista / la tenista]
+      - learn: ["la altura", "la gimnasia", "la educación física", "deportivo/a"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["la altura — высота, рост", "la gimnasia — зарядка, гимнастика", "la educación física — физкультура", "deportivo/a — спортивный"]
+      - learn: ["el esquí", "patinar", "el voleibol", "el tenista / la tenista"]
       - match:
           title: Соедините пары
           pairs:
@@ -938,6 +1343,92 @@ lessons:
               a: "patinar"
               explain: "Patinar — кататься на коньках."
     allow: [sobre]
+
+  - id: escucha_vocab_frases_salud
+    kind: practice
+    supplemental: true
+    title: "На слух · Просим помощи"
+    goal: "понять реплики на тему «Просим помощи»"
+    version: 2
+    allow: ["grave", "Durante"]
+    blocks:
+      - tip: "Слова, которые встретятся в записи: grave — серьёзный, Durante — в течение."
+      - tip: "Для вызова помощи употребляют llamar a una ambulancia. Для описания самочувствия подходит me encuentro fatal."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Es grave, tenemos que llamar a una ambulancia."
+              q: "Какой перевод подходит?"
+              options: "Это серьёзно, нужно вызвать скорую помощь. | Пять дней мне нужно принимать лекарства. | Мой двоюродный брат сломал ногу в горах."
+              noaudio: {"q": "Прочитайте: «Es grave, tenemos que llamar a una ambulancia.» Какой перевод подходит?", "options": "Это серьёзно, нужно вызвать скорую помощь. | Пять дней мне нужно принимать лекарства. | Мой двоюродный брат сломал ногу в горах."}
+              explain: "Es grave, tenemos que llamar a una ambulancia. — Это серьёзно, нужно вызвать скорую помощь."
+            - say: "Durante cinco días tengo que tomar medicinas."
+              q: "Какой перевод подходит?"
+              options: "Пять дней мне нужно принимать лекарства. | Мой двоюродный брат сломал ногу в горах. | Курение сильно вредит здоровью."
+              noaudio: {"q": "Прочитайте: «Durante cinco días tengo que tomar medicinas.» Какой перевод подходит?", "options": "Пять дней мне нужно принимать лекарства. | Мой двоюродный брат сломал ногу в горах. | Курение сильно вредит здоровью."}
+              explain: "Durante cinco días tengo que tomar medicinas. — Пять дней мне нужно принимать лекарства."
+            - say: "Mi primo se rompió la pierna en la montaña."
+              q: "Какой перевод подходит?"
+              options: "Мой двоюродный брат сломал ногу в горах. | Курение сильно вредит здоровью. | После температуры я чувствую себя немного слабым."
+              noaudio: {"q": "Прочитайте: «Mi primo se rompió la pierna en la montaña.» Какой перевод подходит?", "options": "Мой двоюродный брат сломал ногу в горах. | Курение сильно вредит здоровью. | После температуры я чувствую себя немного слабым."}
+              explain: "Mi primo se rompió la pierna en la montaña. — Мой двоюродный брат сломал ногу в горах."
+            - say: "Fumar hace mucho daño a la salud."
+              q: "Какой перевод подходит?"
+              options: "Курение сильно вредит здоровью. | После температуры я чувствую себя немного слабым. | Сегодня я чувствую себя ужасно: совсем не спал."
+              noaudio: {"q": "Прочитайте: «Fumar hace mucho daño a la salud.» Какой перевод подходит?", "options": "Курение сильно вредит здоровью. | После температуры я чувствую себя немного слабым. | Сегодня я чувствую себя ужасно: совсем не спал."}
+              explain: "Fumar hace mucho daño a la salud. — Курение сильно вредит здоровью."
+            - say: "Después de la fiebre me siento un poco débil."
+              q: "Какой перевод подходит?"
+              options: "После температуры я чувствую себя немного слабым. | Сегодня я чувствую себя ужасно: совсем не спал. | Градусник показывает высокую температуру."
+              noaudio: {"q": "Прочитайте: «Después de la fiebre me siento un poco débil.» Какой перевод подходит?", "options": "После температуры я чувствую себя немного слабым. | Сегодня я чувствую себя ужасно: совсем не спал. | Градусник показывает высокую температуру."}
+              explain: "Después de la fiebre me siento un poco débil. — После температуры я чувствую себя немного слабым."
+            - say: "Hoy me encuentro fatal: no dormí nada."
+              q: "Какой перевод подходит?"
+              options: "Сегодня я чувствую себя ужасно: совсем не спал. | Градусник показывает высокую температуру. | У моего брата рост метр восемьдесят."
+              noaudio: {"q": "Прочитайте: «Hoy me encuentro fatal: no dormí nada.» Какой перевод подходит?", "options": "Сегодня я чувствую себя ужасно: совсем не спал. | Градусник показывает высокую температуру. | У моего брата рост метр восемьдесят."}
+              explain: "Hoy me encuentro fatal: no dormí nada. — Сегодня я чувствую себя ужасно: совсем не спал."
+            - say: "El termómetro marca una temperatura alta."
+              q: "Какой перевод подходит?"
+              options: "Градусник показывает высокую температуру. | У моего брата рост метр восемьдесят. | Это серьёзно, нужно вызвать скорую помощь."
+              noaudio: {"q": "Прочитайте: «El termómetro marca una temperatura alta.» Какой перевод подходит?", "options": "Градусник показывает высокую температуру. | У моего брата рост метр восемьдесят. | Это серьёзно, нужно вызвать скорую помощь."}
+              explain: "El termómetro marca una temperatura alta. — Градусник показывает высокую температуру."
+            - say: "Mi hermano mide un metro ochenta."
+              q: "Какой перевод подходит?"
+              options: "У моего брата рост метр восемьдесят. | Это серьёзно, нужно вызвать скорую помощь. | Пять дней мне нужно принимать лекарства."
+              noaudio: {"q": "Прочитайте: «Mi hermano mide un metro ochenta.» Какой перевод подходит?", "options": "У моего брата рост метр восемьдесят. | Это серьёзно, нужно вызвать скорую помощь. | Пять дней мне нужно принимать лекарства."}
+              explain: "Mi hermano mide un metro ochenta. — У моего брата рост метр восемьдесят."
+
+  - id: repaso_por_la_ciudad_3
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · тебе не трудно…? · парковаться"
+    goal: "использовать знакомые слова темы «Por la ciudad — по городу»"
+    version: 2
+    allow: ["po"]
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Тебе не трудно закрыть дверь? ¿___ cerrar la puerta?"
+              a: "Te importa"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Te importa cerrar la puerta? — Тебе не трудно закрыть дверь?"
+            - q: "Согласитесь помочь словами «Конечно!» из двух слов. ¿Me ayudas? — ¡___!"
+              a: "Por supuesto | Claro que sí"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Me ayudas? — ¡Por supuesto!"
+            - q: "Курить запрещено. Está ___ fumar."
+              a: "prohibido"
+              format: "только пропущенное слово или выражение"
+              explain: "Está prohibido fumar. — Курить запрещено."
+            - q: "Здесь можно парковаться? ¿Se puede ___ aquí?"
+              a: "aparcar"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Se puede aparcar aquí? — Здесь можно парковаться?"
 
   - id: drill_salud
     kind: practice
@@ -1012,6 +1503,93 @@ lessons:
             - "Deberías hacer gimnasia cada mañana en casa. — Тебе стоило бы делать зарядку каждое утро дома."
             - "Hoy me siento débil porque tuve fiebre. — Сегодня я чувствую себя слабым, потому что была температура."
     allow: [ni, equipo, marcó]
+
+  - id: escucha_vocab_deportes_a2
+    kind: practice
+    supplemental: true
+    title: "На слух · После тренировки"
+    goal: "понять реплики на тему «После тренировки»"
+    version: 2
+    blocks:
+      - tip: "Patinar и saltar называют действие. Название вида спорта часто употребляют с артиклем: el esquí."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "A esta altura hace más frío en la montaña."
+              q: "Какой перевод подходит?"
+              options: "На этой высоте в горах холоднее. | Каждое утро я делаю десятиминутную зарядку. | В школе моим любимым предметом была физкультура."
+              noaudio: {"q": "Прочитайте: «A esta altura hace más frío en la montaña.» Какой перевод подходит?", "options": "На этой высоте в горах холоднее. | Каждое утро я делаю десятиминутную зарядку. | В школе моим любимым предметом была физкультура."}
+              explain: "A esta altura hace más frío en la montaña. — На этой высоте в горах холоднее."
+            - say: "Cada mañana hago diez minutos de gimnasia."
+              q: "Какой перевод подходит?"
+              options: "Каждое утро я делаю десятиминутную зарядку. | В школе моим любимым предметом была физкультура. | Я ношу спортивную одежду, когда иду в парк."
+              noaudio: {"q": "Прочитайте: «Cada mañana hago diez minutos de gimnasia.» Какой перевод подходит?", "options": "Каждое утро я делаю десятиминутную зарядку. | В школе моим любимым предметом была физкультура. | Я ношу спортивную одежду, когда иду в парк."}
+              explain: "Cada mañana hago diez minutos de gimnasia. — Каждое утро я делаю десятиминутную зарядку."
+            - say: "En la escuela mi asignatura favorita era la educación física."
+              q: "Какой перевод подходит?"
+              options: "В школе моим любимым предметом была физкультура. | Я ношу спортивную одежду, когда иду в парк. | Зимой мы катаемся на лыжах и берём свои лыжи."
+              noaudio: {"q": "Прочитайте: «En la escuela mi asignatura favorita era la educación física.» Какой перевод подходит?", "options": "В школе моим любимым предметом была физкультура. | Я ношу спортивную одежду, когда иду в парк. | Зимой мы катаемся на лыжах и берём свои лыжи."}
+              explain: "En la escuela mi asignatura favorita era la educación física. — В школе моим любимым предметом была физкультура."
+            - say: "Llevo ropa deportiva para ir al parque."
+              q: "Какой перевод подходит?"
+              options: "Я ношу спортивную одежду, когда иду в парк. | Зимой мы катаемся на лыжах и берём свои лыжи. | Я бы с удовольствием научился кататься на коньках по льду."
+              noaudio: {"q": "Прочитайте: «Llevo ropa deportiva para ir al parque.» Какой перевод подходит?", "options": "Я ношу спортивную одежду, когда иду в парк. | Зимой мы катаемся на лыжах и берём свои лыжи. | Я бы с удовольствием научился кататься на коньках по льду."}
+              explain: "Llevo ropa deportiva para ir al parque. — Я ношу спортивную одежду, когда иду в парк."
+            - say: "En invierno hacemos esquí y llevamos nuestros esquís."
+              q: "Какой перевод подходит?"
+              options: "Зимой мы катаемся на лыжах и берём свои лыжи. | Я бы с удовольствием научился кататься на коньках по льду. | Летом мы играем в волейбол на пляже."
+              noaudio: {"q": "Прочитайте: «En invierno hacemos esquí y llevamos nuestros esquís.» Какой перевод подходит?", "options": "Зимой мы катаемся на лыжах и берём свои лыжи. | Я бы с удовольствием научился кататься на коньках по льду. | Летом мы играем в волейбол на пляже."}
+              explain: "En invierno hacemos esquí y llevamos nuestros esquís. — Зимой мы катаемся на лыжах и берём свои лыжи."
+            - say: "Me encantaría aprender a patinar sobre hielo."
+              q: "Какой перевод подходит?"
+              options: "Я бы с удовольствием научился кататься на коньках по льду. | Летом мы играем в волейбол на пляже. | Мой брат очень хороший теннисист."
+              noaudio: {"q": "Прочитайте: «Me encantaría aprender a patinar sobre hielo.» Какой перевод подходит?", "options": "Я бы с удовольствием научился кататься на коньках по льду. | Летом мы играем в волейбол на пляже. | Мой брат очень хороший теннисист."}
+              explain: "Me encantaría aprender a patinar sobre hielo. — Я бы с удовольствием научился кататься на коньках по льду."
+            - say: "En verano jugamos al voleibol en la playa."
+              q: "Какой перевод подходит?"
+              options: "Летом мы играем в волейбол на пляже. | Мой брат очень хороший теннисист. | На этой высоте в горах холоднее."
+              noaudio: {"q": "Прочитайте: «En verano jugamos al voleibol en la playa.» Какой перевод подходит?", "options": "Летом мы играем в волейбол на пляже. | Мой брат очень хороший теннисист. | На этой высоте в горах холоднее."}
+              explain: "En verano jugamos al voleibol en la playa. — Летом мы играем в волейбол на пляже."
+            - say: "Mi hermano es un tenista muy bueno."
+              q: "Какой перевод подходит?"
+              options: "Мой брат очень хороший теннисист. | На этой высоте в горах холоднее. | Каждое утро я делаю десятиминутную зарядку."
+              noaudio: {"q": "Прочитайте: «Mi hermano es un tenista muy bueno.» Какой перевод подходит?", "options": "Мой брат очень хороший теннисист. | На этой высоте в горах холоднее. | Каждое утро я делаю десятиминутную зарядку."}
+              explain: "Mi hermano es un tenista muy bueno. — Мой брат очень хороший теннисист."
+
+  - id: escucha_drill_salud
+    kind: practice
+    supplemental: true
+    title: "На слух · На стадионе"
+    goal: "понять реплики на тему «На стадионе»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Los niños juegan con el balón en el patio."
+              q: "Какой перевод подходит?"
+              options: "Дети играют с мячом во дворе. | Наша команда забила отличный гол. | На уроке гимнастики нужно бегать и прыгать."
+              noaudio: {"q": "Прочитайте: «Los niños juegan con el balón en el patio.» Какой перевод подходит?", "options": "Дети играют с мячом во дворе. | Наша команда забила отличный гол. | На уроке гимнастики нужно бегать и прыгать."}
+              explain: "Los niños juegan con el balón en el patio. — Дети играют с мячом во дворе."
+            - say: "Nuestro equipo marcó un gol excelente."
+              q: "Какой перевод подходит?"
+              options: "Наша команда забила отличный гол. | На уроке гимнастики нужно бегать и прыгать. | В волейболе нужно бросать мяч очень высоко."
+              noaudio: {"q": "Прочитайте: «Nuestro equipo marcó un gol excelente.» Какой перевод подходит?", "options": "Наша команда забила отличный гол. | На уроке гимнастики нужно бегать и прыгать. | В волейболе нужно бросать мяч очень высоко."}
+              explain: "Nuestro equipo marcó un gol excelente. — Наша команда забила отличный гол."
+            - say: "En la clase de gimnasia hay que correr y saltar."
+              q: "Какой перевод подходит?"
+              options: "На уроке гимнастики нужно бегать и прыгать. | В волейболе нужно бросать мяч очень высоко. | Дети играют с мячом во дворе."
+              noaudio: {"q": "Прочитайте: «En la clase de gimnasia hay que correr y saltar.» Какой перевод подходит?", "options": "На уроке гимнастики нужно бегать и прыгать. | В волейболе нужно бросать мяч очень высоко. | Дети играют с мячом во дворе."}
+              explain: "En la clase de gimnasia hay que correr y saltar. — На уроке гимнастики нужно бегать и прыгать."
+            - say: "En voleibol hay que lanzar el balón muy alto."
+              q: "Какой перевод подходит?"
+              options: "В волейболе нужно бросать мяч очень высоко. | Дети играют с мячом во дворе. | Наша команда забила отличный гол."
+              noaudio: {"q": "Прочитайте: «En voleibol hay que lanzar el balón muy alto.» Какой перевод подходит?", "options": "В волейболе нужно бросать мяч очень высоко. | Дети играют с мячом во дворе. | Наша команда забила отличный гол."}
+              explain: "En voleibol hay que lanzar el balón muy alto. — В волейболе нужно бросать мяч очень высоко."
 
   - id: quiz
     kind: quiz

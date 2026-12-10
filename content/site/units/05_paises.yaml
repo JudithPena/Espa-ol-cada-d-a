@@ -158,6 +158,39 @@ lessons:
             - q: "Скажите: «Ана из Украины, и Ирина тоже»."
               a: "Ana es de Ucrania y Irina también"
 
+  - id: escucha_vocab1
+    kind: practice
+    supplemental: true
+    title: "На слух · Знакомимся в классе"
+    goal: "понять реплики на тему «Знакомимся в классе»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "¿De dónde eres?"
+              q: "Какой перевод подходит?"
+              options: "Откуда ты? | Я из Мадрида. | Я из Украины."
+              noaudio: {"q": "Прочитайте: «¿De dónde eres?» Какой перевод подходит?", "options": "Откуда ты? | Я из Мадрида. | Я из Украины."}
+              explain: "¿De dónde eres? — Откуда ты?"
+            - say: "Soy de Madrid."
+              q: "Какой перевод подходит?"
+              options: "Я из Мадрида. | Я из Украины. | Я из Мексики."
+              noaudio: {"q": "Прочитайте: «Soy de Madrid.» Какой перевод подходит?", "options": "Я из Мадрида. | Я из Украины. | Я из Мексики."}
+              explain: "Soy de Madrid. — Я из Мадрида."
+            - say: "Soy de Ucrania."
+              q: "Какой перевод подходит?"
+              options: "Я из Украины. | Я из Мексики. | Откуда ты?"
+              noaudio: {"q": "Прочитайте: «Soy de Ucrania.» Какой перевод подходит?", "options": "Я из Украины. | Я из Мексики. | Откуда ты?"}
+              explain: "Soy de Ucrania. — Я из Украины."
+            - say: "Soy de México."
+              q: "Какой перевод подходит?"
+              options: "Я из Мексики. | Откуда ты? | Я из Мадрида."
+              noaudio: {"q": "Прочитайте: «Soy de México.» Какой перевод подходит?", "options": "Я из Мексики. | Откуда ты? | Я из Мадрида."}
+              explain: "Soy de México. — Я из Мексики."
+
   - id: nacionalidad
     kind: grammar
     title: "Национальности: ucraniano — ucraniana"
@@ -377,6 +410,46 @@ lessons:
             - q: "Hablo inglés ___ italiano."
               options: "e | y"
               explain: "Перед словом на i- вместо y — e: inglés e italiano."
+
+  - id: repaso_en_clase_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · как сказать ... по-испански? · тренируйся"
+    goal: "использовать знакомые слова темы «Язык занятий»"
+    version: 2
+    allow: ["Có", "Vega", "puede", "decir"]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "Lee, escucha y practica."
+              q: "Выберите значение."
+              options: "Читай, слушай и тренируйся. | как сказать ... по-испански? | как это пишется?"
+              noaudio: {"q": "Прочитайте «Lee, escucha y practica.». Выберите значение.", "options": "Читай, слушай и тренируйся. | как сказать ... по-испански? | как это пишется?"}
+              explain: "Lee, escucha y practica. — Читай, слушай и тренируйся."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Спросите у учителя, как по-испански будет «дом». ¿___ «дом» en español?"
+              a: "Cómo se dice | Cómo se puede decir"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Cómo se dice «дом» en español?"
+            - q: "Как пишется «perro»? ¿___ «perro»?"
+              a: "Cómo se escribe | Cómo se escribe la palabra"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Cómo se escribe «perro»? — Как пишется «perro»?"
+            - q: "Vega. — А фамилия? — Вега. ¿Y ___?"
+              a: "el apellido"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Y el apellido? — Vega. — А фамилия? — Вега."
+            - q: "Читай, слушай и тренируйся. Lee, escucha y ___."
+              a: "practica"
+              format: "только пропущенное слово или выражение"
+              explain: "Lee, escucha y practica. — Читай, слушай и тренируйся."
 
   - id: lectura
     kind: reading
@@ -612,6 +685,69 @@ lessons:
           items:
             - {es: "Yo soy de Ucrania, ¿y tú?", ru: "Я из Украины, а ты?", extra: [en]}
             - {es: "Pierre es de Francia y es francés.", ru: "Пьер из Франции, и он француз.", extra: [francesa]}
+
+  - id: uso_numeros_vocab1
+    kind: practice
+    supplemental: true
+    title: "Телефон под диктовку"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["empieza", "primer", "acaba", "siguiente"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Мой номер начинается с 0. Напишите цифру словом. Mi número empieza por 0: ___. (ноль)"
+              a: "cero"
+              explain: "Mi número empieza por 0: cero."
+            - q: "Первая цифра — 1. Напишите её словом. El primer número es 1: ___. (один)"
+              a: "uno"
+              explain: "El primer número es 1: uno."
+            - q: "Мой номер заканчивается на 2. Напишите цифру словом. Mi número acaba en 2: ___. (два)"
+              a: "dos"
+              explain: "Mi número acaba en 2: dos."
+            - q: "Следующая цифра — 3. Напишите её словом. El siguiente número es 3: ___. (три)"
+              a: "tres"
+              explain: "El siguiente número es 3: tres."
+
+  - id: repaso_numeros_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · сколько тебе лет? · четырнадцать"
+    goal: "использовать знакомые слова темы «Числа и возраст»"
+    version: 2
+    allow: ["edad"]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "Doce, trece, catorce."
+              q: "Выберите значение."
+              options: "Двенадцать, тринадцать, четырнадцать. | сколько тебе лет? | четырнадцать"
+              noaudio: {"q": "Прочитайте «Doce, trece, catorce.». Выберите значение.", "options": "Двенадцать, тринадцать, четырнадцать. | сколько тебе лет? | четырнадцать"}
+              explain: "Doce, trece, catorce. — Двенадцать, тринадцать, четырнадцать."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Сколько тебе лет? Мне десять. ¿___? Tengo diez años."
+              a: "Cuántos años tienes | Qué edad tienes"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Cuántos años tienes? Tengo diez años. — Сколько тебе лет? Мне десять."
+            - q: "Двенадцать, тринадцать, четырнадцать. Doce, ___, catorce."
+              a: "trece"
+              format: "только пропущенное слово или выражение"
+              explain: "Doce, trece, catorce. — Двенадцать, тринадцать, четырнадцать."
+            - q: "Тринадцать, четырнадцать, пятнадцать. Trece, ___, quince."
+              a: "catorce"
+              format: "только пропущенное слово или выражение"
+              explain: "Trece, catorce, quince. — Тринадцать, четырнадцать, пятнадцать."
 
   - id: drill_idiomas
     kind: practice

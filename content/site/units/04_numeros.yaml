@@ -104,6 +104,39 @@ lessons:
             - "seis y tres => nueve"
             - "cinco y cinco => diez"
 
+  - id: escucha_vocab1
+    kind: practice
+    supplemental: true
+    title: "На слух · Телефон под диктовку"
+    goal: "понять реплики на тему «Телефон под диктовку»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "cero"
+              q: "Какой перевод подходит?"
+              options: "ноль | один | два"
+              noaudio: {"q": "Прочитайте: «cero» Какой перевод подходит?", "options": "ноль | один | два"}
+              explain: "cero — ноль"
+            - say: "uno"
+              q: "Какой перевод подходит?"
+              options: "один | два | три"
+              noaudio: {"q": "Прочитайте: «uno» Какой перевод подходит?", "options": "один | два | три"}
+              explain: "uno — один"
+            - say: "dos"
+              q: "Какой перевод подходит?"
+              options: "два | три | ноль"
+              noaudio: {"q": "Прочитайте: «dos» Какой перевод подходит?", "options": "два | три | ноль"}
+              explain: "dos — два"
+            - say: "tres"
+              q: "Какой перевод подходит?"
+              options: "три | ноль | один"
+              noaudio: {"q": "Прочитайте: «tres» Какой перевод подходит?", "options": "три | ноль | один"}
+              explain: "tres — три"
+
   - id: edad
     kind: grammar
     title: ¿Cuántos años tienes?
@@ -558,6 +591,62 @@ lessons:
             - say: "seis, ocho, tres"
               options: "683 | 638 | 863"
               noaudio: {q: "Какие цифры: seis, ocho, tres?", options: "683 | 638 | 863"}
+
+  - id: repaso_en_clase_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · переведи · ещё раз"
+    goal: "использовать знакомые слова темы «Язык занятий»"
+    version: 2
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Переведи, пожалуйста. ___, por favor."
+              a: "Traduce"
+              format: "только пропущенное слово или выражение"
+              explain: "Traduce, por favor. — Переведи, пожалуйста."
+            - q: "Ответь, пожалуйста. ___, por favor."
+              a: "Responde"
+              format: "только пропущенное слово или выражение"
+              explain: "Responde, por favor. — Ответь, пожалуйста."
+            - q: "Прочитай перевод. Lee ___."
+              a: "la traducción"
+              format: "только пропущенное слово или выражение"
+              explain: "Lee la traducción. — Прочитай перевод."
+            - q: "Не понимаю. Ещё раз, пожалуйста. No entiendo. ___ vez, por favor."
+              a: "Otra"
+              format: "только пропущенное слово или выражение"
+              explain: "No entiendo. Otra vez, por favor. — Не понимаю. Ещё раз, пожалуйста."
+
+  - id: uso_en_clase_vocab1
+    kind: practice
+    supplemental: true
+    title: "Указания учителя"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["Primero", "diálogo", "Ahora", "Abre", "libro"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Сначала послушай диалог. Primero, ___ el diálogo. (послушай, слушай)"
+              a: "escucha"
+              explain: "Primero, escucha el diálogo."
+            - q: "Теперь повтори слово. Ahora, ___ la palabra. (повтори)"
+              a: "repite"
+              explain: "Ahora, repite la palabra."
+            - q: "Открой книгу и прочитай текст. Abre el libro y ___ el texto. (прочитай, читай)"
+              a: "lee"
+              explain: "Abre el libro y lee el texto."
+            - q: "Теперь напиши ответ. Ahora ___ la respuesta. (напиши, пиши)"
+              a: "escribe"
+              explain: "Ahora escribe la respuesta."
 
   - id: dictado
     kind: listening

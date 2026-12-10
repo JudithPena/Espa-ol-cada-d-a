@@ -331,7 +331,13 @@ lessons:
             - "Lucía: Tres: mi madre y mis dos tíos. Mi abuela trabajó en una tienda hasta 2010. Ese año se jubiló. | Трое: моя мама и двое моих дядей. Бабушка работала в магазине до 2010 года. В тот год она вышла на пенсию."
             - "Irina: ¿Y ahora? | А сейчас?"
             - "Lucía: Ahora viaja mucho. ¡El año pasado fue a México! | Сейчас она много путешествует. В прошлом году ездила в Мексику!"
-      - learn: [crecer, mudarse, casarse, la boda, jubilarse, a los... años]
+      - learn: ["crecer", "mudarse", "casarse"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["crecer — расти, вырастать", "mudarse — переезжать", "casarse — жениться, выходить замуж"]
+      - learn: ["la boda", "jubilarse", "a los... años"]
       - choose:
           title: Поняли?
           source: abuelos
@@ -606,6 +612,103 @@ lessons:
         options: "desde hace | hace | en"
         explain: "Vivo — настоящее время, действие продолжается: desde hace."
         skill: desde_hace
+
+  - id: uso_espanol_y_yo_vocab_aula_a2
+    kind: practice
+    supplemental: true
+    title: "Что взять на занятия?"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["ejercicio", "dejas", "Guardo", "hojas", "Dibujo", "línea", "iba"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Este ___ me ayuda a aprender. (метод, способ)"
+              a: "método"
+              explain: "Este método me ayuda a aprender."
+            - q: "Какой тип упражнения ты предпочитаешь? ¿Qué ___ de ejercicio prefieres? (тип, вид)"
+              a: "tipo"
+              explain: "¿Qué tipo de ejercicio prefieres?"
+            - q: "Дашь мне свою синюю ручку? ¿Me dejas tu ___ azul? (ручка (разг. от bolígrafo))"
+              a: "boli"
+              explain: "¿Me dejas tu boli azul?"
+            - q: "Borro la palabra con la ___. (ластик, резинка)"
+              a: "goma"
+              explain: "Borro la palabra con la goma."
+            - q: "Я храню листы в папке. Guardo las hojas en la ___. (папка)"
+              a: "carpeta"
+              explain: "Guardo las hojas en la carpeta."
+            - q: "Я черчу линию линейкой. Dibujo una línea con la ___. (правило; линейка)"
+              a: "regla"
+              explain: "Dibujo una línea con la regla."
+            - q: "В детстве я ходил пешком в школу. Используйте разговорное название. De pequeño iba al ___ a pie. (школа (разг. от colegio))"
+              a: "cole"
+              explain: "De pequeño iba al cole a pie."
+            - q: "Mi hija empieza la ___ en septiembre. (начальная школа)"
+              a: "primaria"
+              explain: "Mi hija empieza la primaria en septiembre."
+
+  - id: repaso_espanol_y_yo_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · для чего? зачем? · играть"
+    goal: "использовать знакомые слова темы «El español y yo — испанский и я»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "¿Para qué estudias español?"
+              q: "Выберите значение."
+              options: "Для чего ты учишь испанский? | культура | будущее"
+              noaudio: {"q": "Прочитайте «¿Para qué estudias español?». Выберите значение.", "options": "Для чего ты учишь испанский? | культура | будущее"}
+              explain: "¿Para qué estudias español? — Для чего ты учишь испанский?"
+            - say: "Me gusta la cultura española."
+              q: "Выберите значение."
+              options: "Мне нравится испанская культура. | для чего? зачем? | будущее"
+              noaudio: {"q": "Прочитайте «Me gusta la cultura española.». Выберите значение.", "options": "Мне нравится испанская культура. | для чего? зачем? | будущее"}
+              explain: "Me gusta la cultura española. — Мне нравится испанская культура."
+            - say: "Estudio para mi futuro."
+              q: "Выберите значение."
+              options: "Я учусь ради своего будущего. | для чего? зачем? | культура"
+              noaudio: {"q": "Прочитайте «Estudio para mi futuro.». Выберите значение.", "options": "Я учусь ради своего будущего. | для чего? зачем? | культура"}
+              explain: "Estudio para mi futuro. — Я учусь ради своего будущего."
+            - say: "Quiero mejorar mi español."
+              q: "Выберите значение."
+              options: "Я хочу улучшить свой испанский. | для чего? зачем? | культура"
+              noaudio: {"q": "Прочитайте «Quiero mejorar mi español.». Выберите значение.", "options": "Я хочу улучшить свой испанский. | для чего? зачем? | культура"}
+              explain: "Quiero mejorar mi español. — Я хочу улучшить свой испанский."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Для чего ты учишь испанский? ¿___ estudias español?"
+              a: "Para qué"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Para qué estudias español? — Для чего ты учишь испанский?"
+            - q: "Мне нравится испанская культура. Me gusta ___ española."
+              a: "la cultura"
+              format: "только пропущенное слово или выражение"
+              explain: "Me gusta la cultura española. — Мне нравится испанская культура."
+            - q: "Я учусь ради своего будущего. Estudio para mi ___."
+              a: "futuro"
+              format: "только пропущенное слово или выражение"
+              explain: "Estudio para mi futuro. — Я учусь ради своего будущего."
+            - q: "Я хочу улучшить свой испанский. Quiero ___ mi español."
+              a: "mejorar"
+              format: "только пропущенное слово или выражение"
+              explain: "Quiero mejorar mi español. — Я хочу улучшить свой испанский."
+            - q: "Я умею играть на гитаре. Sé ___ la guitarra."
+              a: "tocar"
+              format: "только пропущенное слово или выражение"
+              explain: "Sé tocar la guitarra. — Я умею играть на гитаре."
 
   - id: otros_irregulares
     kind: grammar
@@ -1009,6 +1112,98 @@ lessons:
               sample: "Nací en Kiev en 1990. Crecí allí y estudié en la universidad. A los veintidós años empecé a trabajar en una oficina. Hace dos años me mudé a Valencia. Ahora estudio español y trabajo en un hotel."
               sample_ru: "Я родился в Киеве в 1990 году. Вырос там и учился в университете. В двадцать два года начал работать в офисе. Два года назад переехал в Валенсию. Сейчас учу испанский и работаю в гостинице."
 
+  - id: uso_ayer_vocab_cultura_a2
+    kind: practice
+    supplemental: true
+    title: "Выбираем концерт"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["grupo", "sala", "Goya"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "El ___ empieza el viernes. (фестиваль)"
+              a: "festival"
+              explain: "El festival empieza el viernes."
+            - q: "En Buenos Aires bailamos el ___. (танго)"
+              a: "tango"
+              explain: "En Buenos Aires bailamos el tango."
+            - q: "Me gusta bailar ___. (сальса (танец); соус)"
+              a: "salsa"
+              explain: "Me gusta bailar salsa."
+            - q: "Моя группа играет рок. Mi grupo toca ___. (рок, рок-музыка)"
+              a: "rock"
+              explain: "Mi grupo toca rock."
+            - q: "El museo de ___ cierra a las ocho. (искусство)"
+              a: "arte"
+              explain: "El museo de arte cierra a las ocho."
+            - q: "Escucho música ___. (классический)"
+              a: "clásica"
+              explain: "Escucho música clásica."
+            - q: "Картина в этом зале принадлежит кисти Гойи. La ___ de esta sala es de Goya. (живопись, картина)"
+              a: "pintura"
+              explain: "La pintura de esta sala es de Goya."
+            - q: "Mi prima toca el ___. (скрипка)"
+              a: "violín"
+              explain: "Mi prima toca el violín."
+
+  - id: repaso_espanol_y_yo_4
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · произносить по буквам · история"
+    goal: "использовать знакомые слова темы «El español y yo — испанский и я»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "¿Puede deletrear su apellido?"
+              q: "Выберите значение."
+              options: "Можете продиктовать фамилию по буквам? | буква | песня"
+              noaudio: {"q": "Прочитайте «¿Puede deletrear su apellido?». Выберите значение.", "options": "Можете продиктовать фамилию по буквам? | буква | песня"}
+              explain: "¿Puede deletrear su apellido? — Можете продиктовать фамилию по буквам?"
+            - say: "La letra hache no se lee."
+              q: "Выберите значение."
+              options: "Буква h не читается. | произносить по буквам | песня"
+              noaudio: {"q": "Прочитайте «La letra hache no se lee.». Выберите значение.", "options": "Буква h не читается. | произносить по буквам | песня"}
+              explain: "La letra hache no se lee. — Буква h не читается."
+            - say: "Escucho canciones en español."
+              q: "Выберите значение."
+              options: "Я слушаю песни на испанском. | произносить по буквам | буква"
+              noaudio: {"q": "Прочитайте «Escucho canciones en español.». Выберите значение.", "options": "Я слушаю песни на испанском. | произносить по буквам | буква"}
+              explain: "Escucho canciones en español. — Я слушаю песни на испанском."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Можете продиктовать фамилию по буквам? ¿Puede ___ su apellido?"
+              a: "deletrear"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Puede deletrear su apellido? — Можете продиктовать фамилию по буквам?"
+            - q: "Буква h не читается. ___ hache no se lee."
+              a: "La letra"
+              format: "только пропущенное слово или выражение"
+              explain: "La letra hache no se lee. — Буква h не читается."
+            - q: "Я слушаю песни на испанском. Escucho ___ en español."
+              a: "canciones"
+              format: "только пропущенное слово или выражение"
+              explain: "Escucho canciones en español. — Я слушаю песни на испанском."
+            - q: "Я часто смотрю сериалы. Veo series ___."
+              a: "a menudo"
+              format: "только пропущенное слово или выражение"
+              explain: "Veo series a menudo. — Я часто смотрю сериалы."
+            - q: "Это очень красивая история. Es una ___ muy bonita."
+              a: "historia"
+              format: "только пропущенное слово или выражение"
+              explain: "Es una historia muy bonita. — Это очень красивая история."
+
   - id: vocab_historia_a2
     kind: vocab
     title: "История и эпохи (nacimiento, guerra, paz, rey, palacio)"
@@ -1114,6 +1309,60 @@ lessons:
             - "Вчера мне исполнилось двадцать лет. => Ayer cumplí veinte años | Ayer cumplí 20 años | Cumplí veinte años ayer"
     allow: [Marie, Curie, Colón, América, importante, gran]
 
+  - id: escucha_vocab_historia_a2
+    kind: practice
+    supplemental: true
+    title: "На слух · Экскурсия по дворцу"
+    goal: "понять реплики на тему «Экскурсия по дворцу»"
+    version: 2
+    blocks:
+      - tip: "Пары nacimiento и muerte, guerra и paz помогают расположить события биографии по порядку."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "El nacimiento de mi hija fue en 2020."
+              q: "Какой перевод подходит?"
+              options: "Рождение моей дочери было в 2020 году. | После его смерти открыли музей. | Мой дедушка родился до войны."
+              noaudio: {"q": "Прочитайте: «El nacimiento de mi hija fue en 2020.» Какой перевод подходит?", "options": "Рождение моей дочери было в 2020 году. | После его смерти открыли музей. | Мой дедушка родился до войны."}
+              explain: "El nacimiento de mi hija fue en 2020. — Рождение моей дочери было в 2020 году."
+            - say: "Después de su muerte, abrieron un museo."
+              q: "Какой перевод подходит?"
+              options: "После его смерти открыли музей. | Мой дедушка родился до войны. | Все мы хотим жить в мире."
+              noaudio: {"q": "Прочитайте: «Después de su muerte, abrieron un museo.» Какой перевод подходит?", "options": "После его смерти открыли музей. | Мой дедушка родился до войны. | Все мы хотим жить в мире."}
+              explain: "Después de su muerte, abrieron un museo. — После его смерти открыли музей."
+            - say: "Mi abuelo nació antes de la guerra."
+              q: "Какой перевод подходит?"
+              options: "Мой дедушка родился до войны. | Все мы хотим жить в мире. | Король жил в этом дворце."
+              noaudio: {"q": "Прочитайте: «Mi abuelo nació antes de la guerra.» Какой перевод подходит?", "options": "Мой дедушка родился до войны. | Все мы хотим жить в мире. | Король жил в этом дворце."}
+              explain: "Mi abuelo nació antes de la guerra. — Мой дедушка родился до войны."
+            - say: "Todos queremos vivir en paz."
+              q: "Какой перевод подходит?"
+              options: "Все мы хотим жить в мире. | Король жил в этом дворце. | Королева посетила университет в 1995 году."
+              noaudio: {"q": "Прочитайте: «Todos queremos vivir en paz.» Какой перевод подходит?", "options": "Все мы хотим жить в мире. | Король жил в этом дворце. | Королева посетила университет в 1995 году."}
+              explain: "Todos queremos vivir en paz. — Все мы хотим жить в мире."
+            - say: "El rey vivió en este palacio."
+              q: "Какой перевод подходит?"
+              options: "Король жил в этом дворце. | Королева посетила университет в 1995 году. | Мы посетили Королевский дворец в Мадриде."
+              noaudio: {"q": "Прочитайте: «El rey vivió en este palacio.» Какой перевод подходит?", "options": "Король жил в этом дворце. | Королева посетила университет в 1995 году. | Мы посетили Королевский дворец в Мадриде."}
+              explain: "El rey vivió en este palacio. — Король жил в этом дворце."
+            - say: "La reina visitó la universidad en 1995."
+              q: "Какой перевод подходит?"
+              options: "Королева посетила университет в 1995 году. | Мы посетили Королевский дворец в Мадриде. | Королевский театр очень знаменит."
+              noaudio: {"q": "Прочитайте: «La reina visitó la universidad en 1995.» Какой перевод подходит?", "options": "Королева посетила университет в 1995 году. | Мы посетили Королевский дворец в Мадриде. | Королевский театр очень знаменит."}
+              explain: "La reina visitó la universidad en 1995. — Королева посетила университет в 1995 году."
+            - say: "Visitamos el Palacio Real de Madrid."
+              q: "Какой перевод подходит?"
+              options: "Мы посетили Королевский дворец в Мадриде. | Королевский театр очень знаменит. | Рождение моей дочери было в 2020 году."
+              noaudio: {"q": "Прочитайте: «Visitamos el Palacio Real de Madrid.» Какой перевод подходит?", "options": "Мы посетили Королевский дворец в Мадриде. | Королевский театр очень знаменит. | Рождение моей дочери было в 2020 году."}
+              explain: "Visitamos el Palacio Real de Madrid. — Мы посетили Королевский дворец в Мадриде."
+            - say: "El teatro real es muy famoso."
+              q: "Какой перевод подходит?"
+              options: "Королевский театр очень знаменит. | Рождение моей дочери было в 2020 году. | После его смерти открыли музей."
+              noaudio: {"q": "Прочитайте: «El teatro real es muy famoso.» Какой перевод подходит?", "options": "Королевский театр очень знаменит. | Рождение моей дочери было в 2020 году. | После его смерти открыли музей."}
+              explain: "El teatro real es muy famoso. — Королевский театр очень знаменит."
+
   - id: vocab_decisiones
     kind: vocab
     title: "Решения и жизненный выбор (decidir, conseguir, elegir, intentar)"
@@ -1167,6 +1416,198 @@ lessons:
             - "Я решил(а) учить испанский. => Decidí estudiar español | Yo decidí estudiar español"
     allow: [nivel, curso, quería, mudarme, dedicarme]
 
+  - id: repaso_ayer_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · позавчера · экскурсия"
+    goal: "использовать знакомые слова темы «¿Qué hiciste ayer? — что ты делал вчера»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "Ana me invitó a su fiesta."
+              q: "Выберите значение."
+              options: "Ана пригласила меня на вечеринку. | позавчера | что ты делал? что ты сделал?"
+              noaudio: {"q": "Прочитайте «Ana me invitó a su fiesta.». Выберите значение.", "options": "Ана пригласила меня на вечеринку. | позавчера | что ты делал? что ты сделал?"}
+              explain: "Ana me invitó a su fiesta. — Ана пригласила меня на вечеринку."
+            - say: "El sábado fui de excursión."
+              q: "Выберите значение."
+              options: "В субботу я ходил в поход. | позавчера | что ты делал? что ты сделал?"
+              noaudio: {"q": "Прочитайте «El sábado fui de excursión.». Выберите значение.", "options": "В субботу я ходил в поход. | позавчера | что ты делал? что ты сделал?"}
+              explain: "El sábado fui de excursión. — В субботу я ходил в поход."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Позавчера я ходил к врачу. ___ fui al médico."
+              a: "Anteayer"
+              format: "только пропущенное слово или выражение"
+              explain: "Anteayer fui al médico. — Позавчера я ходил к врачу."
+            - q: "Что ты делал вчера? ¿___ ayer?"
+              a: "Qué hiciste"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Qué hiciste ayer? — Что ты делал вчера?"
+            - q: "Ана пригласила меня на вечеринку. Ana me ___ a su fiesta."
+              a: "invitó"
+              format: "только пропущенное слово или выражение"
+              explain: "Ana me invitó a su fiesta. — Ана пригласила меня на вечеринку."
+            - q: "В субботу я ходил в поход. El sábado fui de ___."
+              a: "excursión"
+              format: "только пропущенное слово или выражение"
+              explain: "El sábado fui de excursión. — В субботу я ходил в поход."
+
+  - id: escucha_vocab_ciencia_vida
+    kind: practice
+    supplemental: true
+    title: "На слух · Биографическая справка"
+    goal: "понять реплики на тему «Биографическая справка»"
+    version: 2
+    allow: ["Marie", "Curie", "gran", "Colón"]
+    blocks:
+      - tip: "Слова, которые встретятся в записи: Marie — Мария, Curie — Кюри, gran — большой, Colón — Колумб."
+      - tip: "Descubrir — обнаружить то, что уже существует. Inventar — придумать или создать что-то новое."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "El presidente habló en la televisión."
+              q: "Какой перевод подходит?"
+              options: "Президент выступил по телевидению. | Мария Кюри была великой учёной. | Меня очень интересует наука."
+              noaudio: {"q": "Прочитайте: «El presidente habló en la televisión.» Какой перевод подходит?", "options": "Президент выступил по телевидению. | Мария Кюри была великой учёной. | Меня очень интересует наука."}
+              explain: "El presidente habló en la televisión. — Президент выступил по телевидению."
+            - say: "Marie Curie fue una gran científica."
+              q: "Какой перевод подходит?"
+              options: "Мария Кюри была великой учёной. | Меня очень интересует наука. | Колумб открыл Америку в 1492 году."
+              noaudio: {"q": "Прочитайте: «Marie Curie fue una gran científica.» Какой перевод подходит?", "options": "Мария Кюри была великой учёной. | Меня очень интересует наука. | Колумб открыл Америку в 1492 году."}
+              explain: "Marie Curie fue una gran científica. — Мария Кюри была великой учёной."
+            - say: "Me interesa mucho la ciencia."
+              q: "Какой перевод подходит?"
+              options: "Меня очень интересует наука. | Колумб открыл Америку в 1492 году. | Кто изобрёл телефон?"
+              noaudio: {"q": "Прочитайте: «Me interesa mucho la ciencia.» Какой перевод подходит?", "options": "Меня очень интересует наука. | Колумб открыл Америку в 1492 году. | Кто изобрёл телефон?"}
+              explain: "Me interesa mucho la ciencia. — Меня очень интересует наука."
+            - say: "Colón descubrió América en 1492."
+              q: "Какой перевод подходит?"
+              options: "Колумб открыл Америку в 1492 году. | Кто изобрёл телефон? | Новость появилась во всех газетах."
+              noaudio: {"q": "Прочитайте: «Colón descubrió América en 1492.» Какой перевод подходит?", "options": "Колумб открыл Америку в 1492 году. | Кто изобрёл телефон? | Новость появилась во всех газетах."}
+              explain: "Colón descubrió América en 1492. — Колумб открыл Америку в 1492 году."
+            - say: "¿Quién inventó el teléfono?"
+              q: "Какой перевод подходит?"
+              options: "Кто изобрёл телефон? | Новость появилась во всех газетах. | Что произошло вчера в офисе?"
+              noaudio: {"q": "Прочитайте: «¿Quién inventó el teléfono?» Какой перевод подходит?", "options": "Кто изобрёл телефон? | Новость появилась во всех газетах. | Что произошло вчера в офисе?"}
+              explain: "¿Quién inventó el teléfono? — Кто изобрёл телефон?"
+            - say: "La noticia apareció en todos los diarios."
+              q: "Какой перевод подходит?"
+              options: "Новость появилась во всех газетах. | Что произошло вчера в офисе? | В прошлом месяце мне исполнилось тридцать лет."
+              noaudio: {"q": "Прочитайте: «La noticia apareció en todos los diarios.» Какой перевод подходит?", "options": "Новость появилась во всех газетах. | Что произошло вчера в офисе? | В прошлом месяце мне исполнилось тридцать лет."}
+              explain: "La noticia apareció en todos los diarios. — Новость появилась во всех газетах."
+            - say: "¿Qué ocurrió ayer en la oficina?"
+              q: "Какой перевод подходит?"
+              options: "Что произошло вчера в офисе? | В прошлом месяце мне исполнилось тридцать лет. | Президент выступил по телевидению."
+              noaudio: {"q": "Прочитайте: «¿Qué ocurrió ayer en la oficina?» Какой перевод подходит?", "options": "Что произошло вчера в офисе? | В прошлом месяце мне исполнилось тридцать лет. | Президент выступил по телевидению."}
+              explain: "¿Qué ocurrió ayer en la oficina? — Что произошло вчера в офисе?"
+            - say: "El mes pasado cumplí treinta años."
+              q: "Какой перевод подходит?"
+              options: "В прошлом месяце мне исполнилось тридцать лет. | Президент выступил по телевидению. | Мария Кюри была великой учёной."
+              noaudio: {"q": "Прочитайте: «El mes pasado cumplí treinta años.» Какой перевод подходит?", "options": "В прошлом месяце мне исполнилось тридцать лет. | Президент выступил по телевидению. | Мария Кюри была великой учёной."}
+              explain: "El mes pasado cumplí treinta años. — В прошлом месяце мне исполнилось тридцать лет."
+
+  - id: escucha_vocab_decisiones
+    kind: practice
+    supplemental: true
+    title: "На слух · Собеседование"
+    goal: "понять реплики на тему «Собеседование»"
+    version: 2
+    allow: ["nivel", "curso"]
+    blocks:
+      - tip: "Слова, которые встретятся в записи: nivel — уровень, curso — курс."
+      - tip: "Перед занятием после dedicarse обычно нужно a: dedicarse a la música."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Decidí mudarme a Valencia en 2021."
+              q: "Какой перевод подходит?"
+              options: "Я решил переехать в Валенсию в 2021 году. | Наконец-то я получил хорошую работу. | Мы выбрали этот университет за хороший уровень."
+              noaudio: {"q": "Прочитайте: «Decidí mudarme a Valencia en 2021.» Какой перевод подходит?", "options": "Я решил переехать в Валенсию в 2021 году. | Наконец-то я получил хорошую работу. | Мы выбрали этот университет за хороший уровень."}
+              explain: "Decidí mudarme a Valencia en 2021. — Я решил переехать в Валенсию в 2021 году."
+            - say: "Por fin conseguí un trabajo bueno."
+              q: "Какой перевод подходит?"
+              options: "Наконец-то я получил хорошую работу. | Мы выбрали этот университет за хороший уровень. | Я выбрал курс испанского в Мадриде."
+              noaudio: {"q": "Прочитайте: «Por fin conseguí un trabajo bueno.» Какой перевод подходит?", "options": "Наконец-то я получил хорошую работу. | Мы выбрали этот университет за хороший уровень. | Я выбрал курс испанского в Мадриде."}
+              explain: "Por fin conseguí un trabajo bueno. — Наконец-то я получил хорошую работу."
+            - say: "Elegimos esta universidad por su buen nivel."
+              q: "Какой перевод подходит?"
+              options: "Мы выбрали этот университет за хороший уровень. | Я выбрал курс испанского в Мадриде. | Я пытался говорить по-испански с первого дня."
+              noaudio: {"q": "Прочитайте: «Elegimos esta universidad por su buen nivel.» Какой перевод подходит?", "options": "Мы выбрали этот университет за хороший уровень. | Я выбрал курс испанского в Мадриде. | Я пытался говорить по-испански с первого дня."}
+              explain: "Elegimos esta universidad por su buen nivel. — Мы выбрали этот университет за хороший уровень."
+            - say: "Escogí un curso de español en Madrid."
+              q: "Какой перевод подходит?"
+              options: "Я выбрал курс испанского в Мадриде. | Я пытался говорить по-испански с первого дня. | Мой дядя посвятил себя музыке."
+              noaudio: {"q": "Прочитайте: «Escogí un curso de español en Madrid.» Какой перевод подходит?", "options": "Я выбрал курс испанского в Мадриде. | Я пытался говорить по-испански с первого дня. | Мой дядя посвятил себя музыке."}
+              explain: "Escogí un curso de español en Madrid. — Я выбрал курс испанского в Мадриде."
+            - say: "Intenté hablar español desde el primer día."
+              q: "Какой перевод подходит?"
+              options: "Я пытался говорить по-испански с первого дня. | Мой дядя посвятил себя музыке. | Я пришёл сдавать экзамен в июне."
+              noaudio: {"q": "Прочитайте: «Intenté hablar español desde el primer día.» Какой перевод подходит?", "options": "Я пытался говорить по-испански с первого дня. | Мой дядя посвятил себя музыке. | Я пришёл сдавать экзамен в июне."}
+              explain: "Intenté hablar español desde el primer día. — Я пытался говорить по-испански с первого дня."
+            - say: "Mi tío se dedicó a la música."
+              q: "Какой перевод подходит?"
+              options: "Мой дядя посвятил себя музыке. | Я пришёл сдавать экзамен в июне. | Родители отдали меня в школу в шесть лет."
+              noaudio: {"q": "Прочитайте: «Mi tío se dedicó a la música.» Какой перевод подходит?", "options": "Мой дядя посвятил себя музыке. | Я пришёл сдавать экзамен в июне. | Родители отдали меня в школу в шесть лет."}
+              explain: "Mi tío se dedicó a la música. — Мой дядя посвятил себя музыке."
+            - say: "Me presenté al examen en junio."
+              q: "Какой перевод подходит?"
+              options: "Я пришёл сдавать экзамен в июне. | Родители отдали меня в школу в шесть лет. | Я решил переехать в Валенсию в 2021 году."
+              noaudio: {"q": "Прочитайте: «Me presenté al examen en junio.» Какой перевод подходит?", "options": "Я пришёл сдавать экзамен в июне. | Родители отдали меня в школу в шесть лет. | Я решил переехать в Валенсию в 2021 году."}
+              explain: "Me presenté al examen en junio. — Я пришёл сдавать экзамен в июне."
+            - say: "Mis padres me mandaron al colegio a los seis años."
+              q: "Какой перевод подходит?"
+              options: "Родители отдали меня в школу в шесть лет. | Я решил переехать в Валенсию в 2021 году. | Наконец-то я получил хорошую работу."
+              noaudio: {"q": "Прочитайте: «Mis padres me mandaron al colegio a los seis años.» Какой перевод подходит?", "options": "Родители отдали меня в школу в шесть лет. | Я решил переехать в Валенсию в 2021 году. | Наконец-то я получил хорошую работу."}
+              explain: "Mis padres me mandaron al colegio a los seis años. — Родители отдали меня в школу в шесть лет."
+
+  - id: uso_ayer_drill_ayer
+    kind: practice
+    supplemental: true
+    title: "Организуем встречу"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["Nadie"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Quiero ___ en el festival. (участвовать)"
+              a: "participar"
+              explain: "Quiero participar en el festival."
+            - q: "No puedo ___ a la fiesta. (присутствовать (asistir a), посещать)"
+              a: "asistir"
+              explain: "No puedo asistir a la fiesta."
+            - q: "Vamos a ___ una comida. (организовывать)"
+              a: "organizar"
+              explain: "Vamos a organizar una comida."
+            - q: "Hicimos un ___ en el parque. (пикник)"
+              a: "picnic"
+              explain: "Hicimos un picnic en el parque."
+            - q: "Llamo para ___ a Ana. (поздравлять)"
+              a: "felicitar"
+              explain: "Llamo para felicitar a Ana."
+            - q: "A Pablo le gusta ___ con sus amigos. (отлично провести время)"
+              a: "pasárselo bien"
+              explain: "A Pablo le gusta pasárselo bien con sus amigos."
+            - q: "Никто не хочет плохо провести отпуск. Nadie quiere ___ en vacaciones. (плохо провести время)"
+              a: "pasárselo mal"
+              explain: "Nadie quiere pasárselo mal en vacaciones."
+
   - id: vocab_correo_etapas
     kind: vocab
     title: "Документы, почта и возрасты (documento, sello, buzón, adolescente)"
@@ -1217,6 +1658,35 @@ lessons:
             - "почтовый ящик => el buzón"
             - "подросток => el adolescente | la adolescente"
     allow: [cartas, carta, eché, importante, curso, libro, telefónico]
+
+  - id: repaso_ayer_3
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · сельская местность · как всё прошло?"
+    goal: "использовать знакомые слова темы «¿Qué hiciste ayer? — что ты делал вчера»"
+    version: 2
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Я провёл воскресенье за городом. Pasé el domingo en ___."
+              a: "el campo"
+              format: "только пропущенное слово или выражение"
+              explain: "Pasé el domingo en el campo. — Я провёл воскресенье за городом."
+            - q: "Мы посмотрели выставку фотографий. Vimos una ___ de fotos."
+              a: "exposición"
+              format: "только пропущенное слово или выражение"
+              explain: "Vimos una exposición de fotos. — Мы посмотрели выставку фотографий."
+            - q: "Концерт был потрясающий. El concierto fue ___."
+              a: "increíble"
+              format: "только пропущенное слово или выражение"
+              explain: "El concierto fue increíble. — Концерт был потрясающий."
+            - q: "Как прошла вечеринка? ¿___ la fiesta?"
+              a: "Qué tal fue | Cómo fue"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Qué tal fue la fiesta? — Как прошла вечеринка?"
 
   - id: drill_vida
     kind: practice
@@ -1278,6 +1748,117 @@ lessons:
             - {es: "A finales de año decidí mudarme a Valencia.", ru: "В конце года я решил переехать в Валенсию.", extra: [desde]}
             - {es: "Fue un gran día y hablamos un buen rato.", ru: "Это был отличный день, и мы хорошо поговорили.", extra: [grande]}
     allow: [contó, entera, cartas, finales, telefónico, mudarme, tradujeron]
+
+  - id: escucha_vocab_correo_etapas
+    kind: practice
+    supplemental: true
+    title: "На слух · На почте"
+    goal: "понять реплики на тему «На почте»"
+    version: 2
+    allow: ["cartas", "Eché", "carta", "importante", "curso"]
+    blocks:
+      - tip: "Слова, которые встретятся в записи: cartas — письма или карты, Eché — я положил или бросил, carta — письмо или меню, importante — важный, curso — курс."
+      - tip: "Почтовый ящик — buzón, марка — sello. Эти слова пригодятся, когда объясняете, как отправили письмо."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Mandé todos los documentos por correo."
+              q: "Какой перевод подходит?"
+              options: "Я отправил все документы по почте. | Я купил две марки для писем. | Я записал дату в свой ежедневник."
+              noaudio: {"q": "Прочитайте: «Mandé todos los documentos por correo.» Какой перевод подходит?", "options": "Я отправил все документы по почте. | Я купил две марки для писем. | Я записал дату в свой ежедневник."}
+              explain: "Mandé todos los documentos por correo. — Я отправил все документы по почте."
+            - say: "Compré dos sellos para las cartas."
+              q: "Какой перевод подходит?"
+              options: "Я купил две марки для писем. | Я записал дату в свой ежедневник. | В 1995 году люди отправляли документы по факсу."
+              noaudio: {"q": "Прочитайте: «Compré dos sellos para las cartas.» Какой перевод подходит?", "options": "Я купил две марки для писем. | Я записал дату в свой ежедневник. | В 1995 году люди отправляли документы по факсу."}
+              explain: "Compré dos sellos para las cartas. — Я купил две марки для писем."
+            - say: "Apunté la fecha en mi agenda."
+              q: "Какой перевод подходит?"
+              options: "Я записал дату в свой ежедневник. | В 1995 году люди отправляли документы по факсу. | Вчера я опустил письмо в почтовый ящик."
+              noaudio: {"q": "Прочитайте: «Apunté la fecha en mi agenda.» Какой перевод подходит?", "options": "Я записал дату в свой ежедневник. | В 1995 году люди отправляли документы по факсу. | Вчера я опустил письмо в почтовый ящик."}
+              explain: "Apunté la fecha en mi agenda. — Я записал дату в свой ежедневник."
+            - say: "En 1995 la gente mandó documentos por fax."
+              q: "Какой перевод подходит?"
+              options: "В 1995 году люди отправляли документы по факсу. | Вчера я опустил письмо в почтовый ящик. | Почтальон принёс важное письмо."
+              noaudio: {"q": "Прочитайте: «En 1995 la gente mandó documentos por fax.» Какой перевод подходит?", "options": "В 1995 году люди отправляли документы по факсу. | Вчера я опустил письмо в почтовый ящик. | Почтальон принёс важное письмо."}
+              explain: "En 1995 la gente mandó documentos por fax. — В 1995 году люди отправляли документы по факсу."
+            - say: "Eché la carta al buzón ayer."
+              q: "Какой перевод подходит?"
+              options: "Вчера я опустил письмо в почтовый ящик. | Почтальон принёс важное письмо. | Подросток слушал рок-музыку."
+              noaudio: {"q": "Прочитайте: «Eché la carta al buzón ayer.» Какой перевод подходит?", "options": "Вчера я опустил письмо в почтовый ящик. | Почтальон принёс важное письмо. | Подросток слушал рок-музыку."}
+              explain: "Eché la carta al buzón ayer. — Вчера я опустил письмо в почтовый ящик."
+            - say: "El cartero trajo una carta importante."
+              q: "Какой перевод подходит?"
+              options: "Почтальон принёс важное письмо. | Подросток слушал рок-музыку. | Это курс для взрослых."
+              noaudio: {"q": "Прочитайте: «El cartero trajo una carta importante.» Какой перевод подходит?", "options": "Почтальон принёс важное письмо. | Подросток слушал рок-музыку. | Это курс для взрослых."}
+              explain: "El cartero trajo una carta importante. — Почтальон принёс важное письмо."
+            - say: "El adolescente escuchó música rock."
+              q: "Какой перевод подходит?"
+              options: "Подросток слушал рок-музыку. | Это курс для взрослых. | Я отправил все документы по почте."
+              noaudio: {"q": "Прочитайте: «El adolescente escuchó música rock.» Какой перевод подходит?", "options": "Подросток слушал рок-музыку. | Это курс для взрослых. | Я отправил все документы по почте."}
+              explain: "El adolescente escuchó música rock. — Подросток слушал рок-музыку."
+            - say: "Es un curso para adultos."
+              q: "Какой перевод подходит?"
+              options: "Это курс для взрослых. | Я отправил все документы по почте. | Я купил две марки для писем."
+              noaudio: {"q": "Прочитайте: «Es un curso para adultos.» Какой перевод подходит?", "options": "Это курс для взрослых. | Я отправил все документы по почте. | Я купил две марки для писем."}
+              explain: "Es un curso para adultos. — Это курс для взрослых."
+
+  - id: escucha_drill_vida
+    kind: practice
+    supplemental: true
+    title: "На слух · Воспоминания"
+    goal: "понять реплики на тему «Воспоминания»"
+    version: 2
+    allow: ["contó", "entera", "cartas"]
+    blocks:
+      - tip: "Слова, которые встретятся в записи: contó — рассказал, entera — целая, cartas — письма или карты."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "El anciano contó su vida entera."
+              q: "Какой перевод подходит?"
+              options: "Пожилой человек рассказал всю свою жизнь. | Я отправил письма по почте. | На следующий день мы поехали в Севилью."
+              noaudio: {"q": "Прочитайте: «El anciano contó su vida entera.» Какой перевод подходит?", "options": "Пожилой человек рассказал всю свою жизнь. | Я отправил письма по почте. | На следующий день мы поехали в Севилью."}
+              explain: "El anciano contó su vida entera. — Пожилой человек рассказал всю свою жизнь."
+            - say: "Eché las cartas al correo."
+              q: "Какой перевод подходит?"
+              options: "Я отправил письма по почте. | На следующий день мы поехали в Севилью. | Мы приехали на вокзал очень рано."
+              noaudio: {"q": "Прочитайте: «Eché las cartas al correo.» Какой перевод подходит?", "options": "Я отправил письма по почте. | На следующий день мы поехали в Севилью. | Мы приехали на вокзал очень рано."}
+              explain: "Eché las cartas al correo. — Я отправил письма по почте."
+            - say: "Al día siguiente fuimos a Sevilla."
+              q: "Какой перевод подходит?"
+              options: "На следующий день мы поехали в Севилью. | Мы приехали на вокзал очень рано. | Он ответил мне сразу же."
+              noaudio: {"q": "Прочитайте: «Al día siguiente fuimos a Sevilla.» Какой перевод подходит?", "options": "На следующий день мы поехали в Севилью. | Мы приехали на вокзал очень рано. | Он ответил мне сразу же."}
+              explain: "Al día siguiente fuimos a Sevilla. — На следующий день мы поехали в Севилью."
+            - say: "Llegamos muy pronto a la estación."
+              q: "Какой перевод подходит?"
+              options: "Мы приехали на вокзал очень рано. | Он ответил мне сразу же. | Мы немного поговорили в кофейне."
+              noaudio: {"q": "Прочитайте: «Llegamos muy pronto a la estación.» Какой перевод подходит?", "options": "Мы приехали на вокзал очень рано. | Он ответил мне сразу же. | Мы немного поговорили в кофейне."}
+              explain: "Llegamos muy pronto a la estación. — Мы приехали на вокзал очень рано."
+            - say: "Me respondió enseguida."
+              q: "Какой перевод подходит?"
+              options: "Он ответил мне сразу же. | Мы немного поговорили в кофейне. | Это моя единственная сестра."
+              noaudio: {"q": "Прочитайте: «Me respondió enseguida.» Какой перевод подходит?", "options": "Он ответил мне сразу же. | Мы немного поговорили в кофейне. | Это моя единственная сестра."}
+              explain: "Me respondió enseguida. — Он ответил мне сразу же."
+            - say: "Hablamos un rato en la cafetería."
+              q: "Какой перевод подходит?"
+              options: "Мы немного поговорили в кофейне. | Это моя единственная сестра. | Это была отличная новость для всех."
+              noaudio: {"q": "Прочитайте: «Hablamos un rato en la cafetería.» Какой перевод подходит?", "options": "Мы немного поговорили в кофейне. | Это моя единственная сестра. | Это была отличная новость для всех."}
+              explain: "Hablamos un rato en la cafetería. — Мы немного поговорили в кофейне."
+            - say: "Es mi única hermana."
+              q: "Какой перевод подходит?"
+              options: "Это моя единственная сестра. | Это была отличная новость для всех. | Пожилой человек рассказал всю свою жизнь."
+              noaudio: {"q": "Прочитайте: «Es mi única hermana.» Какой перевод подходит?", "options": "Это моя единственная сестра. | Это была отличная новость для всех. | Пожилой человек рассказал всю свою жизнь."}
+              explain: "Es mi única hermana. — Это моя единственная сестра."
+            - say: "Fue una gran noticia para todos."
+              q: "Какой перевод подходит?"
+              options: "Это была отличная новость для всех. | Пожилой человек рассказал всю свою жизнь. | Я отправил письма по почте."
+              noaudio: {"q": "Прочитайте: «Fue una gran noticia para todos.» Какой перевод подходит?", "options": "Это была отличная новость для всех. | Пожилой человек рассказал всю свою жизнь. | Я отправил письма по почте."}
+              explain: "Fue una gran noticia para todos. — Это была отличная новость для всех."
 
   - id: quiz
     kind: quiz

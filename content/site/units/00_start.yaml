@@ -308,6 +308,39 @@ lessons:
         skill: spell_hjg
         rule: gu_qu
 
+  - id: escucha_vowels
+    kind: practice
+    supplemental: true
+    title: "На слух · Первые вывески"
+    goal: "понять реплики на тему «Первые вывески»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "la casa"
+              q: "Какой перевод подходит?"
+              options: "дом | такси | да"
+              noaudio: {"q": "Прочитайте: «la casa» Какой перевод подходит?", "options": "дом | такси | да"}
+              explain: "la casa — дом"
+            - say: "el taxi"
+              q: "Какой перевод подходит?"
+              options: "такси | да | нет"
+              noaudio: {"q": "Прочитайте: «el taxi» Какой перевод подходит?", "options": "такси | да | нет"}
+              explain: "el taxi — такси"
+            - say: "sí"
+              q: "Какой перевод подходит?"
+              options: "да | нет | дом"
+              noaudio: {"q": "Прочитайте: «sí» Какой перевод подходит?", "options": "да | нет | дом"}
+              explain: "sí — да"
+            - say: "no"
+              q: "Какой перевод подходит?"
+              options: "нет | дом | такси"
+              noaudio: {"q": "Прочитайте: «no» Какой перевод подходит?", "options": "нет | дом | такси"}
+              explain: "no — нет"
+
   - id: consonants2
     kind: phonetics
     title: "Согласные: `c`, `z`, `ch`, `r`, `v`"

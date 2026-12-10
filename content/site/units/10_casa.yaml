@@ -266,6 +266,31 @@ lessons:
               noaudio: {q: "Что значит «La silla está detrás de la mesa.»?", options: "Стул за столом. | Стул перед столом. | Стул на столе."}
     forms: [mí]
 
+  - id: repaso_familia_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · жена · смотри"
+    goal: "использовать знакомые слова темы «Семья»"
+    version: 2
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Моя жена врач. Mi ___ es médica."
+              a: "mujer"
+              format: "только пропущенное слово или выражение"
+              explain: "Mi mujer es médica. — Моя жена врач."
+            - q: "Моя девушка итальянка. Mi ___ es italiana."
+              a: "novia"
+              format: "только пропущенное слово или выражение"
+              explain: "Mi novia es italiana. — Моя девушка итальянка."
+            - q: "Смотри, это моя семья. ___, es mi familia."
+              a: "Mira"
+              format: "только пропущенное слово или выражение"
+              explain: "Mira, es mi familia. — Смотри, это моя семья."
+
   - id: hay_esta
     kind: grammar
     title: Hay или está?
@@ -657,6 +682,35 @@ lessons:
             - "пол => el suelo"
             - "гараж => el garaje"
 
+  - id: repaso_descripcion_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · урок · красивый"
+    goal: "использовать знакомые слова темы «¿Cómo es? Описание людей»"
+    version: 2
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Это урок грамматики. Es ___ de gramática."
+              a: "la lección"
+              format: "только пропущенное слово или выражение"
+              explain: "Es la lección de gramática. — Это урок грамматики."
+            - q: "Это урок лексики. Es la lección de ___."
+              a: "vocabulario"
+              format: "только пропущенное слово или выражение"
+              explain: "Es la lección de vocabulario. — Это урок лексики."
+            - q: "Пабло брюнет. Pablo es ___."
+              a: "moreno"
+              format: "только пропущенное слово или выражение"
+              explain: "Pablo es moreno. — Пабло брюнет."
+            - q: "Твоя сестра очень красивая. Tu hermana es muy ___."
+              a: "guapa"
+              format: "только пропущенное слово или выражение"
+              explain: "Tu hermana es muy guapa. — Твоя сестра очень красивая."
+
   - id: vocab_espacio
     kind: vocab
     title: "Мебель, уборка и ориентиры (arriba, abajo, dentro, fuera)"
@@ -719,6 +773,60 @@ lessons:
               a: "Limpio la cocina | Yo limpio la cocina"
               skill: present_ar
 
+  - id: escucha_vocab_casa_ext
+    kind: practice
+    supplemental: true
+    title: "На слух · Осмотр квартиры"
+    goal: "понять реплики на тему «Осмотр квартиры»"
+    version: 2
+    blocks:
+      - tip: "Различайте комнату и предмет по тому, что там делают. В comedor едят, в garaje оставляют машину."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "El libro está en el suelo."
+              q: "Какой перевод подходит?"
+              options: "Книга на полу. | Потолок белый. | Стена белая."
+              noaudio: {"q": "Прочитайте: «El libro está en el suelo.» Какой перевод подходит?", "options": "Книга на полу. | Потолок белый. | Стена белая."}
+              explain: "El libro está en el suelo. — Книга на полу."
+            - say: "El techo es blanco."
+              q: "Какой перевод подходит?"
+              options: "Потолок белый. | Стена белая. | У дома большой сад."
+              noaudio: {"q": "Прочитайте: «El techo es blanco.» Какой перевод подходит?", "options": "Потолок белый. | Стена белая. | У дома большой сад."}
+              explain: "El techo es blanco. — Потолок белый."
+            - say: "La pared es blanca."
+              q: "Какой перевод подходит?"
+              options: "Стена белая. | У дома большой сад. | На террасе есть стол."
+              noaudio: {"q": "Прочитайте: «La pared es blanca.» Какой перевод подходит?", "options": "Стена белая. | У дома большой сад. | На террасе есть стол."}
+              explain: "La pared es blanca. — Стена белая."
+            - say: "La casa tiene un jardín grande."
+              q: "Какой перевод подходит?"
+              options: "У дома большой сад. | На террасе есть стол. | Столовая рядом с кухней."
+              noaudio: {"q": "Прочитайте: «La casa tiene un jardín grande.» Какой перевод подходит?", "options": "У дома большой сад. | На террасе есть стол. | Столовая рядом с кухней."}
+              explain: "La casa tiene un jardín grande. — У дома большой сад."
+            - say: "Hay una mesa en la terraza."
+              q: "Какой перевод подходит?"
+              options: "На террасе есть стол. | Столовая рядом с кухней. | У нас нет гаража."
+              noaudio: {"q": "Прочитайте: «Hay una mesa en la terraza.» Какой перевод подходит?", "options": "На террасе есть стол. | Столовая рядом с кухней. | У нас нет гаража."}
+              explain: "Hay una mesa en la terraza. — На террасе есть стол."
+            - say: "El comedor está al lado de la cocina."
+              q: "Какой перевод подходит?"
+              options: "Столовая рядом с кухней. | У нас нет гаража. | В саду есть бассейн."
+              noaudio: {"q": "Прочитайте: «El comedor está al lado de la cocina.» Какой перевод подходит?", "options": "Столовая рядом с кухней. | У нас нет гаража. | В саду есть бассейн."}
+              explain: "El comedor está al lado de la cocina. — Столовая рядом с кухней."
+            - say: "No tenemos garaje."
+              q: "Какой перевод подходит?"
+              options: "У нас нет гаража. | В саду есть бассейн. | Книга на полу."
+              noaudio: {"q": "Прочитайте: «No tenemos garaje.» Какой перевод подходит?", "options": "У нас нет гаража. | В саду есть бассейн. | Книга на полу."}
+              explain: "No tenemos garaje. — У нас нет гаража."
+            - say: "En el jardín hay una piscina."
+              q: "Какой перевод подходит?"
+              options: "В саду есть бассейн. | Книга на полу. | Потолок белый."
+              noaudio: {"q": "Прочитайте: «En el jardín hay una piscina.» Какой перевод подходит?", "options": "В саду есть бассейн. | Книга на полу. | Потолок белый."}
+              explain: "En el jardín hay una piscina. — В саду есть бассейн."
+
   - id: drill_casa_estar
     kind: practice
     title: "Тренажёр: hay или está / están и предлоги места"
@@ -756,6 +864,99 @@ lessons:
           items:
             - {es: "El comedor está abajo, al lado de la cocina.", ru: "Столовая внизу, рядом с кухней.", extra: [arriba]}
             - {es: "En la terraza hay una mesa y dos sillones.", ru: "На террасе есть стол и два кресла.", extra: [están]}
+
+  - id: repaso_descripcion_3
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · жёлтый · каштановый"
+    goal: "использовать знакомые слова темы «¿Cómo es? Описание людей»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "Tiene los ojos azules."
+              q: "Выберите значение."
+              options: "У него голубые глаза. | жёлтый | коричневый"
+              noaudio: {"q": "Прочитайте «Tiene los ojos azules.». Выберите значение.", "options": "У него голубые глаза. | жёлтый | коричневый"}
+              explain: "Tiene los ojos azules. — У него голубые глаза."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Такси жёлтое. El taxi es ___."
+              a: "amarillo"
+              format: "только пропущенное слово или выражение"
+              explain: "El taxi es amarillo. — Такси жёлтое."
+            - q: "Стол коричневый. La mesa es ___."
+              a: "marrón"
+              format: "только пропущенное слово или выражение"
+              explain: "La mesa es marrón. — Стол коричневый."
+            - q: "У него голубые глаза. Tiene los ___ azules."
+              a: "ojos"
+              format: "только пропущенное слово или выражение"
+              explain: "Tiene los ojos azules. — У него голубые глаза."
+            - q: "У неё каштановые волосы. Tiene el pelo ___."
+              a: "castaño"
+              format: "только пропущенное слово или выражение"
+              explain: "Tiene el pelo castaño. — У неё каштановые волосы."
+
+  - id: escucha_vocab_espacio
+    kind: practice
+    supplemental: true
+    title: "На слух · После переезда"
+    goal: "понять реплики на тему «После переезда»"
+    version: 2
+    blocks:
+      - tip: "Dentro и fuera обозначают положение. Чтобы уточнить ориентир, добавьте de и предмет."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "El sillón está al lado del sofá."
+              q: "Какой перевод подходит?"
+              options: "Кресло рядом с диваном. | Мебель новая. | Телевизор в гостиной."
+              noaudio: {"q": "Прочитайте: «El sillón está al lado del sofá.» Какой перевод подходит?", "options": "Кресло рядом с диваном. | Мебель новая. | Телевизор в гостиной."}
+              explain: "El sillón está al lado del sofá. — Кресло рядом с диваном."
+            - say: "Los muebles son nuevos."
+              q: "Какой перевод подходит?"
+              options: "Мебель новая. | Телевизор в гостиной. | Я убираю кухню."
+              noaudio: {"q": "Прочитайте: «Los muebles son nuevos.» Какой перевод подходит?", "options": "Мебель новая. | Телевизор в гостиной. | Я убираю кухню."}
+              explain: "Los muebles son nuevos. — Мебель новая."
+            - say: "El televisor está en el salón."
+              q: "Какой перевод подходит?"
+              options: "Телевизор в гостиной. | Я убираю кухню. | Спальня наверху."
+              noaudio: {"q": "Прочитайте: «El televisor está en el salón.» Какой перевод подходит?", "options": "Телевизор в гостиной. | Я убираю кухню. | Спальня наверху."}
+              explain: "El televisor está en el salón. — Телевизор в гостиной."
+            - say: "Limpio la cocina."
+              q: "Какой перевод подходит?"
+              options: "Я убираю кухню. | Спальня наверху. | Кухня внизу."
+              noaudio: {"q": "Прочитайте: «Limpio la cocina.» Какой перевод подходит?", "options": "Я убираю кухню. | Спальня наверху. | Кухня внизу."}
+              explain: "Limpio la cocina. — Я убираю кухню."
+            - say: "El dormitorio está arriba."
+              q: "Какой перевод подходит?"
+              options: "Спальня наверху. | Кухня внизу. | Кот внутри дома."
+              noaudio: {"q": "Прочитайте: «El dormitorio está arriba.» Какой перевод подходит?", "options": "Спальня наверху. | Кухня внизу. | Кот внутри дома."}
+              explain: "El dormitorio está arriba. — Спальня наверху."
+            - say: "La cocina está abajo."
+              q: "Какой перевод подходит?"
+              options: "Кухня внизу. | Кот внутри дома. | Собака снаружи дома."
+              noaudio: {"q": "Прочитайте: «La cocina está abajo.» Какой перевод подходит?", "options": "Кухня внизу. | Кот внутри дома. | Собака снаружи дома."}
+              explain: "La cocina está abajo. — Кухня внизу."
+            - say: "El gato está dentro de la casa."
+              q: "Какой перевод подходит?"
+              options: "Кот внутри дома. | Собака снаружи дома. | Кресло рядом с диваном."
+              noaudio: {"q": "Прочитайте: «El gato está dentro de la casa.» Какой перевод подходит?", "options": "Кот внутри дома. | Собака снаружи дома. | Кресло рядом с диваном."}
+              explain: "El gato está dentro de la casa. — Кот внутри дома."
+            - say: "El perro está fuera de la casa."
+              q: "Какой перевод подходит?"
+              options: "Собака снаружи дома. | Кресло рядом с диваном. | Мебель новая."
+              noaudio: {"q": "Прочитайте: «El perro está fuera de la casa.» Какой перевод подходит?", "options": "Собака снаружи дома. | Кресло рядом с диваном. | Мебель новая."}
+              explain: "El perro está fuera de la casa. — Собака снаружи дома."
 
   - id: reading_casa
     kind: practice

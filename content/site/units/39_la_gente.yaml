@@ -50,7 +50,13 @@ lessons:
             - q: "С каких пор они знакомы?"
               options: "Desde la escuela. | Desde el año pasado. | Desde la universidad."
               explain: "Irina: Nos conocemos desde la escuela."
-      - learn: [llevarse bien, parecerse, generoso/a, paciente, alegre, el carácter]
+      - learn: ["llevarse bien", "parecerse", "generoso/a"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["llevarse bien — ладить", "parecerse — быть похожим", "generoso/a — щедрый"]
+      - learn: ["paciente", "alegre", "el carácter"]
       - choose:
           title: Детали разговора
           source: natalia
@@ -344,6 +350,45 @@ lessons:
         explain: "¿Qué te parece + ед. ч.?"
         skill: caer_parecer
 
+  - id: uso_por_la_ciudad_vocab_peluqueria_ciudad
+    kind: practice
+    supplemental: true
+    title: "Записываемся на стрижку"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["expresas", "cabello", "quisiera"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "He pedido cita en la ___. (парикмахерская)"
+              a: "peluquería"
+              explain: "He pedido cita en la peluquería."
+            - q: "El ___ me corta el pelo. (парикмахер)"
+              a: "peluquero"
+              explain: "El peluquero me corta el pelo."
+            - q: "Mi hermana quiere ___. (стричься, подстригаться)"
+              a: "cortarse el pelo | cortarse el cabello"
+              explain: "Mi hermana quiere cortarse el pelo."
+            - q: "В магазине скажите «Я хочу шампунь». En la tienda digo: «___, por favor»."
+              a: "quiero un champú | quisiera un champú"
+              explain: "En la tienda digo: «Quiero un champú, por favor»."
+            - q: "Para cortar uso las ___. (ножницы)"
+              a: "tijeras"
+              explain: "Para cortar uso las tijeras."
+            - q: "Para la fiesta quiere ___ un poco. (приводить себя в порядок)"
+              a: "arreglarse"
+              explain: "Para la fiesta quiere arreglarse un poco."
+            - q: "¿Cuánto cuesta el ___? (обслуживание, сервис)"
+              a: "servicio"
+              explain: "¿Cuánto cuesta el servicio?"
+            - q: "¿Me puede ___ ahora? (обслуживать, принимать)"
+              a: "atender"
+              explain: "¿Me puede atender ahora?"
+
   - id: pareja
     kind: dialogue
     title: "¿Cómo os conocisteis?"
@@ -441,6 +486,54 @@ lessons:
                   any: [me parecía, me pareció, me cayó, me caía, era]
               sample: "Mi mejor amigo y yo nos conocimos en el instituto, hace quince años. Al principio me parecía muy serio, pero luego me cayó muy bien: es generoso y muy divertido."
               sample_ru: "Мы с лучшим другом познакомились в школе пятнадцать лет назад. Сначала он казался мне очень серьёзным, но потом очень понравился: он щедрый и очень весёлый."
+
+  - id: repaso_de_compras_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · продавец · в полоску"
+    goal: "использовать знакомые слова темы «De compras — за покупками»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "Es el vestido más elegante de la tienda."
+              q: "Выберите значение."
+              options: "Это самое элегантное платье в магазине. | продавец, продавщица | качество"
+              noaudio: {"q": "Прочитайте «Es el vestido más elegante de la tienda.». Выберите значение.", "options": "Это самое элегантное платье в магазине. | продавец, продавщица | качество"}
+              explain: "Es el vestido más elegante de la tienda. — Это самое элегантное платье в магазине."
+            - say: "Me gusta la camisa de rayas."
+              q: "Выберите значение."
+              options: "Мне нравится рубашка в полоску. | продавец, продавщица | элегантный"
+              noaudio: {"q": "Прочитайте «Me gusta la camisa de rayas.». Выберите значение.", "options": "Мне нравится рубашка в полоску. | продавец, продавщица | элегантный"}
+              explain: "Me gusta la camisa de rayas. — Мне нравится рубашка в полоску."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Продавщица очень любезная. ___ es muy amable."
+              a: "La dependienta"
+              format: "только пропущенное слово или выражение"
+              explain: "La dependienta es muy amable. — Продавщица очень любезная."
+            - q: "Это самое элегантное платье в магазине. Es el vestido más ___ de la tienda."
+              a: "elegante"
+              format: "только пропущенное слово или выражение"
+              explain: "Es el vestido más elegante de la tienda. — Это самое элегантное платье в магазине."
+            - q: "Дорого, но очень хорошего качества. Es caro, pero de muy buena ___."
+              a: "calidad"
+              format: "только пропущенное слово или выражение"
+              explain: "Es caro, pero de muy buena calidad. — Дорого, но очень хорошего качества."
+            - q: "В январе распродажи. En enero hay ___."
+              a: "rebajas"
+              format: "только пропущенное слово или выражение"
+              explain: "En enero hay rebajas. — В январе распродажи."
+            - q: "Мне нравится рубашка в полоску. Me gusta la camisa ___."
+              a: "de rayas"
+              format: "только пропущенное слово или выражение"
+              explain: "Me gusta la camisa de rayas. — Мне нравится рубашка в полоску."
 
   - id: lectura
     kind: reading
@@ -542,6 +635,45 @@ lessons:
                   any: [nos llevamos, nos parecemos, me cae, nos conocimos, nos conocemos]
               sample: "Mi mejor amiga se llama Marta. Nos conocimos en la universidad hace diez años. Es muy alegre y generosa, pero un poco nerviosa. No nos parecemos mucho: yo soy más tranquila. Pero nos llevamos genial y hablamos todos los días. Ahora está muy contenta: tiene un trabajo nuevo en Barcelona."
               sample_ru: "Мою лучшую подругу зовут Марта. Мы познакомились в университете десять лет назад. Она очень весёлая и щедрая, но немного нервная. Мы не очень похожи: я спокойнее. Но мы отлично ладим и разговариваем каждый день. Сейчас она очень довольна: у неё новая работа в Барселоне."
+
+  - id: uso_me_encuentro_mal_vocab_lesiones_cuidados
+    kind: practice
+    supplemental: true
+    title: "Уход за близкими"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["conviene", "cuidado", "golpearse"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Después de descansar espera ___ mejor. (чувствовать себя)"
+              a: "sentirse"
+              explain: "Después de descansar espera sentirse mejor."
+            - q: "Empezó a ___ dolor en el pie. (чувствовать, сожалеть)"
+              a: "sentir"
+              explain: "Empezó a sentir dolor en el pie."
+            - q: "Para ___ necesita dormir. (выздоравливать, идти на поправку)"
+              a: "mejorarse"
+              explain: "Para mejorarse necesita dormir."
+            - q: "Me toca ___ mi abuela. (ухаживать за, заботиться о)"
+              a: "cuidar de"
+              explain: "Me toca cuidar de mi abuela."
+            - q: "Холодно, стоит одеться потеплее. Hace frío y conviene ___. (тепло одеваться)"
+              a: "abrigarse"
+              explain: "Hace frío y conviene abrigarse."
+            - q: "Al caer puede ___ un brazo. (сломать (себе))"
+              a: "romperse"
+              explain: "Al caer puede romperse un brazo."
+            - q: "Осторожнее, чтобы не пораниться. Ten cuidado para no ___. (пораниться, удариться)"
+              a: "hacerse daño"
+              explain: "Ten cuidado para no hacerse daño."
+            - q: "Al levantarse puede ___ con la mesa. (удариться)"
+              a: "darse un golpe | golpearse"
+              explain: "Al levantarse puede darse un golpe con la mesa."
 
   - id: mision
     kind: practice
@@ -663,7 +795,13 @@ lessons:
       - "🤔 raro/a [ра́ро, ра́ра] — странный, редкий :: Hoy estás muy callado, qué raro. — Сегодня ты очень молчаливый, как странно."
     blocks:
       - "Расширяем палитру описаний внешности и характера: приятный и неприятный, рыжий, милый, общительный, смелый и странный."
-      - learn: [agradable, desagradable, hermoso/a, pelirrojo/a, mono/a, sociable, valiente, raro/a]
+      - learn: ["agradable", "desagradable", "hermoso/a", "pelirrojo/a"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["agradable — приятный", "desagradable — неприятный", "hermoso/a — красивый, прекрасный", "pelirrojo/a — рыжий / рыжая"]
+      - learn: ["mono/a", "sociable", "valiente", "raro/a"]
       - match:
           title: Соедините пары
           pairs:
@@ -706,6 +844,152 @@ lessons:
               explain: "Sociable — общительный."
     allow: [callado, haya, sonríe]
 
+  - id: repaso_de_compras_4
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · зарядка · звезда"
+    goal: "использовать знакомые слова темы «De compras — за покупками»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "¿Tienes un cargador para el móvil?"
+              q: "Выберите значение."
+              options: "У тебя есть зарядка для телефона? | гарантия | наушники"
+              noaudio: {"q": "Прочитайте «¿Tienes un cargador para el móvil?». Выберите значение.", "options": "У тебя есть зарядка для телефона? | гарантия | наушники"}
+              explain: "¿Tienes un cargador para el móvil? — У тебя есть зарядка для телефона?"
+            - say: "Los clientes están contentos."
+              q: "Выберите значение."
+              options: "Покупатели довольны. | зарядка, зарядное устройство | гарантия"
+              noaudio: {"q": "Прочитайте «Los clientes están contentos.». Выберите значение.", "options": "Покупатели довольны. | зарядка, зарядное устройство | гарантия"}
+              explain: "Los clientes están contentos. — Покупатели довольны."
+            - say: "El hotel tiene cinco estrellas."
+              q: "Выберите значение."
+              options: "У гостиницы пять звёзд. | зарядка, зарядное устройство | гарантия"
+              noaudio: {"q": "Прочитайте «El hotel tiene cinco estrellas.». Выберите значение.", "options": "У гостиницы пять звёзд. | зарядка, зарядное устройство | гарантия"}
+              explain: "El hotel tiene cinco estrellas. — У гостиницы пять звёзд."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "У тебя есть зарядка для телефона? ¿Tienes un ___ para el móvil?"
+              a: "cargador"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Tienes un cargador para el móvil? — У тебя есть зарядка для телефона?"
+            - q: "На него гарантия два года. Tiene dos años de ___."
+              a: "garantía"
+              format: "только пропущенное слово или выражение"
+              explain: "Tiene dos años de garantía. — На него гарантия два года."
+            - q: "Эти наушники не работают. Estos ___ no funcionan."
+              a: "auriculares"
+              format: "только пропущенное слово или выражение"
+              explain: "Estos auriculares no funcionan. — Эти наушники не работают."
+            - q: "Покупатели довольны. Los ___ están contentos."
+              a: "clientes"
+              format: "только пропущенное слово или выражение"
+              explain: "Los clientes están contentos. — Покупатели довольны."
+            - q: "У гостиницы пять звёзд. El hotel tiene cinco ___."
+              a: "estrellas"
+              format: "только пропущенное слово или выражение"
+              explain: "El hotel tiene cinco estrellas. — У гостиницы пять звёзд."
+
+  - id: escucha_vocab_caracter_a2
+    kind: practice
+    supplemental: true
+    title: "На слух · Описываем новых знакомых"
+    goal: "понять реплики на тему «Описываем новых знакомых»"
+    version: 2
+    blocks:
+      - tip: "Sociable описывает общительность, agradable — приятное впечатление от человека или общения."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "La nueva vecina es una persona muy agradable."
+              q: "Какой перевод подходит?"
+              options: "Новая соседка — очень приятный человек. | Это был довольно неприятный момент для всех. | У них красивая и очень весёлая дочь."
+              noaudio: {"q": "Прочитайте: «La nueva vecina es una persona muy agradable.» Какой перевод подходит?", "options": "Новая соседка — очень приятный человек. | Это был довольно неприятный момент для всех. | У них красивая и очень весёлая дочь."}
+              explain: "La nueva vecina es una persona muy agradable. — Новая соседка — очень приятный человек."
+            - say: "Fue un momento bastante desagradable para todos."
+              q: "Какой перевод подходит?"
+              options: "Это был довольно неприятный момент для всех. | У них красивая и очень весёлая дочь. | Мой лучший друг рыжий и с зелёными глазами."
+              noaudio: {"q": "Прочитайте: «Fue un momento bastante desagradable para todos.» Какой перевод подходит?", "options": "Это был довольно неприятный момент для всех. | У них красивая и очень весёлая дочь. | Мой лучший друг рыжий и с зелёными глазами."}
+              explain: "Fue un momento bastante desagradable para todos. — Это был довольно неприятный момент для всех."
+            - say: "Tienen una hija hermosa y muy alegre."
+              q: "Какой перевод подходит?"
+              options: "У них красивая и очень весёлая дочь. | Мой лучший друг рыжий и с зелёными глазами. | Какая милая собака у твоей сестры!"
+              noaudio: {"q": "Прочитайте: «Tienen una hija hermosa y muy alegre.» Какой перевод подходит?", "options": "У них красивая и очень весёлая дочь. | Мой лучший друг рыжий и с зелёными глазами. | Какая милая собака у твоей сестры!"}
+              explain: "Tienen una hija hermosa y muy alegre. — У них красивая и очень весёлая дочь."
+            - say: "Mi mejor amigo es pelirrojo y tiene ojos verdes."
+              q: "Какой перевод подходит?"
+              options: "Мой лучший друг рыжий и с зелёными глазами. | Какая милая собака у твоей сестры! | Лаура очень общительная и сразу находит друзей."
+              noaudio: {"q": "Прочитайте: «Mi mejor amigo es pelirrojo y tiene ojos verdes.» Какой перевод подходит?", "options": "Мой лучший друг рыжий и с зелёными глазами. | Какая милая собака у твоей сестры! | Лаура очень общительная и сразу находит друзей."}
+              explain: "Mi mejor amigo es pelirrojo y tiene ojos verdes. — Мой лучший друг рыжий и с зелёными глазами."
+            - say: "¡Qué mono es el perro de tu hermana!"
+              q: "Какой перевод подходит?"
+              options: "Какая милая собака у твоей сестры! | Лаура очень общительная и сразу находит друзей. | Нужно быть смелым, чтобы переехать в другую страну."
+              noaudio: {"q": "Прочитайте: «¡Qué mono es el perro de tu hermana!» Какой перевод подходит?", "options": "Какая милая собака у твоей сестры! | Лаура очень общительная и сразу находит друзей. | Нужно быть смелым, чтобы переехать в другую страну."}
+              explain: "¡Qué mono es el perro de tu hermana! — Какая милая собака у твоей сестры!"
+            - say: "Laura es muy sociable y hace amigos en seguida."
+              q: "Какой перевод подходит?"
+              options: "Лаура очень общительная и сразу находит друзей. | Нужно быть смелым, чтобы переехать в другую страну. | Сегодня ты очень молчаливый, как странно."
+              noaudio: {"q": "Прочитайте: «Laura es muy sociable y hace amigos en seguida.» Какой перевод подходит?", "options": "Лаура очень общительная и сразу находит друзей. | Нужно быть смелым, чтобы переехать в другую страну. | Сегодня ты очень молчаливый, как странно."}
+              explain: "Laura es muy sociable y hace amigos en seguida. — Лаура очень общительная и сразу находит друзей."
+            - say: "Hay que ser valiente para cambiar de país."
+              q: "Какой перевод подходит?"
+              options: "Нужно быть смелым, чтобы переехать в другую страну. | Сегодня ты очень молчаливый, как странно. | Новая соседка — очень приятный человек."
+              noaudio: {"q": "Прочитайте: «Hay que ser valiente para cambiar de país.» Какой перевод подходит?", "options": "Нужно быть смелым, чтобы переехать в другую страну. | Сегодня ты очень молчаливый, как странно. | Новая соседка — очень приятный человек."}
+              explain: "Hay que ser valiente para cambiar de país. — Нужно быть смелым, чтобы переехать в другую страну."
+            - say: "Hoy estás muy callado, qué raro."
+              q: "Какой перевод подходит?"
+              options: "Сегодня ты очень молчаливый, как странно. | Новая соседка — очень приятный человек. | Это был довольно неприятный момент для всех."
+              noaudio: {"q": "Прочитайте: «Hoy estás muy callado, qué raro.» Какой перевод подходит?", "options": "Сегодня ты очень молчаливый, как странно. | Новая соседка — очень приятный человек. | Это был довольно неприятный момент для всех."}
+              explain: "Hoy estás muy callado, qué raro. — Сегодня ты очень молчаливый, как странно."
+
+  - id: uso_de_compras_vocab_accesorios_moda
+    kind: practice
+    supplemental: true
+    title: "У витрины"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: [vitrina]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Lleva un ___ en el cuello. (ожерелье, бусы)"
+              a: "collar"
+              explain: "Lleva un collar en el cuello."
+            - q: "El ___ me queda grande en el dedo. (кольцо)"
+              a: "anillo"
+              explain: "El anillo me queda grande en el dedo."
+            - q: "Perdí un ___ de la oreja. (серьга)"
+              a: "pendiente"
+              explain: "Perdí un pendiente de la oreja."
+            - q: "Me gusta el olor de este ___. (духи)"
+              a: "perfume"
+              explain: "Me gusta el olor de este perfume."
+            - q: "Vi el vestido en el ___. (витрина)"
+              a: "escaparate | vitrina"
+              explain: "Vi el vestido en el escaparate."
+            - q: "¿Tenéis este ___ en rojo? (модель)"
+              a: "modelo"
+              explain: "¿Tenéis este modelo en rojo?"
+            - q: "Lee una revista de ___. (мода)"
+              a: "moda"
+              explain: "Lee una revista de moda."
+            - q: "Este color vuelve a ___. (быть в моде)"
+              a: "estar de moda | ponerse de moda"
+              explain: "Este color vuelve a estar de moda."
+
   - id: vocab_caracter_negativo
     kind: vocab
     title: "Сложный характер, семья и настроение"
@@ -722,7 +1006,13 @@ lessons:
       - "😄 el humor [умо́р] — юмор, настроение :: Me cae genial porque tiene mucho sentido del humor. — Он мне отлично заходит, потому что у него прекрасное чувство юмора."
     blocks:
       - "Слова, которые помогают честно оценить характер и описать личную и семейную жизнь."
-      - learn: [tonto/a, loco/a, egoísta, maleducado/a, divorciado/a, personal, familiar, el humor]
+      - learn: ["tonto/a", "loco/a", "egoísta", "maleducado/a"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["tonto/a — глупый", "loco/a — сумасшедший", "egoísta — эгоистичный", "maleducado/a — невоспитанный"]
+      - learn: ["divorciado/a", "personal", "familiar", "el humor"]
       - match:
           title: Соедините пары
           pairs:
@@ -765,6 +1055,49 @@ lessons:
               explain: "С семейным положением часто используется estar: está divorciado."
     allow: [asunto, sentido, sí]
 
+  - id: repaso_mi_trabajo_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · собеседование · учёба"
+    goal: "использовать знакомые слова темы «Mi trabajo, mis estudios — работа и учёба»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "Terminé mis estudios en 2015."
+              q: "Выберите значение."
+              options: "Я закончил учёбу в 2015 году. | собеседование; интервью | резюме"
+              noaudio: {"q": "Прочитайте «Terminé mis estudios en 2015.». Выберите значение.", "options": "Я закончил учёбу в 2015 году. | собеседование; интервью | резюме"}
+              explain: "Terminé mis estudios en 2015. — Я закончил учёбу в 2015 году."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Завтра у меня собеседование. Mañana tengo una ___ de trabajo."
+              a: "entrevista"
+              format: "только пропущенное слово или выражение"
+              explain: "Mañana tengo una entrevista de trabajo. — Завтра у меня собеседование."
+            - q: "Я прочитала ваше резюме. He leído su ___."
+              a: "currículum"
+              format: "только пропущенное слово или выражение"
+              explain: "He leído su currículum. — Я прочитала ваше резюме."
+            - q: "У меня есть опыт работы в гостиницах. Tengo ___ en hoteles."
+              a: "experiencia"
+              format: "только пропущенное слово или выражение"
+              explain: "Tengo experiencia en hoteles. — У меня есть опыт работы в гостиницах."
+            - q: "Я работаю в ночную смену. Trabajo en ___ de noche."
+              a: "el turno"
+              format: "только пропущенное слово или выражение"
+              explain: "Trabajo en el turno de noche. — Я работаю в ночную смену."
+            - q: "Я закончил учёбу в 2015 году. Terminé mis ___ en 2015."
+              a: "estudios"
+              format: "только пропущенное слово или выражение"
+              explain: "Terminé mis estudios en 2015. — Я закончил учёбу в 2015 году."
+
   - id: vocab_emociones_a2
     kind: vocab
     title: "Чувства, эмоции и настроение"
@@ -781,7 +1114,13 @@ lessons:
       - "❤️ amar [ама́р] — любить :: Ama muchísimo a su familia y a su país. — Он безумно любит свою семью и свою страну."
     blocks:
       - "Учимся точно выражать сильные эмоции: радоваться, волноваться, злиться на кого-то, ненавидеть, любить и говорить «в плохом настроении»."
-      - learn: [de mal humor, preocupar, preocuparse, alegrarse, enfadarse con, molestar, odiar, amar]
+      - learn: ["de mal humor", "preocupar", "preocuparse", "alegrarse"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["de mal humor — в плохом настроении", "preocupar — беспокоить", "preocuparse — беспокоиться", "alegrarse — радоваться"]
+      - learn: ["enfadarse con", "molestar", "odiar", "amar"]
       - match:
           title: Соедините пары
           pairs:
@@ -824,6 +1163,190 @@ lessons:
               explain: "Estar de mal humor — быть в плохом настроении."
     allow: [verte, levantarme]
 
+  - id: escucha_vocab_caracter_negativo
+    kind: practice
+    supplemental: true
+    title: "На слух · Как прошла встреча?"
+    goal: "понять реплики на тему «Как прошла встреча?»"
+    version: 2
+    allow: ["asunto"]
+    blocks:
+      - tip: "Слова, которые встретятся в записи: asunto — дело, тема."
+      - tip: "Estar divorciado описывает семейное положение. Для черты характера удобно ser."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Discutimos por una cosa muy tonta."
+              q: "Какой перевод подходит?"
+              options: "Мы поспорили из-за очень глупой мелочи. | Мой двоюродный брат немного сумасшедший, вечно делает странные вещи. | Он мне не нравится, потому что довольно эгоистичный."
+              noaudio: {"q": "Прочитайте: «Discutimos por una cosa muy tonta.» Какой перевод подходит?", "options": "Мы поспорили из-за очень глупой мелочи. | Мой двоюродный брат немного сумасшедший, вечно делает странные вещи. | Он мне не нравится, потому что довольно эгоистичный."}
+              explain: "Discutimos por una cosa muy tonta. — Мы поспорили из-за очень глупой мелочи."
+            - say: "Mi primo está un poco loco, siempre hace cosas raras."
+              q: "Какой перевод подходит?"
+              options: "Мой двоюродный брат немного сумасшедший, вечно делает странные вещи. | Он мне не нравится, потому что довольно эгоистичный. | Тот мужчина вёл себя очень невоспитанно в очереди."
+              noaudio: {"q": "Прочитайте: «Mi primo está un poco loco, siempre hace cosas raras.» Какой перевод подходит?", "options": "Мой двоюродный брат немного сумасшедший, вечно делает странные вещи. | Он мне не нравится, потому что довольно эгоистичный. | Тот мужчина вёл себя очень невоспитанно в очереди."}
+              explain: "Mi primo está un poco loco, siempre hace cosas raras. — Мой двоюродный брат немного сумасшедший, вечно делает странные вещи."
+            - say: "No me cae bien porque es bastante egoísta."
+              q: "Какой перевод подходит?"
+              options: "Он мне не нравится, потому что довольно эгоистичный. | Тот мужчина вёл себя очень невоспитанно в очереди. | Мой дядя в разводе уже пять лет."
+              noaudio: {"q": "Прочитайте: «No me cae bien porque es bastante egoísta.» Какой перевод подходит?", "options": "Он мне не нравится, потому что довольно эгоистичный. | Тот мужчина вёл себя очень невоспитанно в очереди. | Мой дядя в разводе уже пять лет."}
+              explain: "No me cae bien porque es bastante egoísta. — Он мне не нравится, потому что довольно эгоистичный."
+            - say: "Ese señor fue muy maleducado en la cola."
+              q: "Какой перевод подходит?"
+              options: "Тот мужчина вёл себя очень невоспитанно в очереди. | Мой дядя в разводе уже пять лет. | Это личный вопрос, предпочитаю об этом не говорить."
+              noaudio: {"q": "Прочитайте: «Ese señor fue muy maleducado en la cola.» Какой перевод подходит?", "options": "Тот мужчина вёл себя очень невоспитанно в очереди. | Мой дядя в разводе уже пять лет. | Это личный вопрос, предпочитаю об этом не говорить."}
+              explain: "Ese señor fue muy maleducado en la cola. — Тот мужчина вёл себя очень невоспитанно в очереди."
+            - say: "Mi tío está divorciado desde hace cinco años."
+              q: "Какой перевод подходит?"
+              options: "Мой дядя в разводе уже пять лет. | Это личный вопрос, предпочитаю об этом не говорить. | В воскресенье у нас семейный обед."
+              noaudio: {"q": "Прочитайте: «Mi tío está divorciado desde hace cinco años.» Какой перевод подходит?", "options": "Мой дядя в разводе уже пять лет. | Это личный вопрос, предпочитаю об этом не говорить. | В воскресенье у нас семейный обед."}
+              explain: "Mi tío está divorciado desde hace cinco años. — Мой дядя в разводе уже пять лет."
+            - say: "Es un asunto personal, prefiero no hablar de eso."
+              q: "Какой перевод подходит?"
+              options: "Это личный вопрос, предпочитаю об этом не говорить. | В воскресенье у нас семейный обед. | Он мне отлично заходит, потому что у него прекрасное чувство юмора."
+              noaudio: {"q": "Прочитайте: «Es un asunto personal, prefiero no hablar de eso.» Какой перевод подходит?", "options": "Это личный вопрос, предпочитаю об этом не говорить. | В воскресенье у нас семейный обед. | Он мне отлично заходит, потому что у него прекрасное чувство юмора."}
+              explain: "Es un asunto personal, prefiero no hablar de eso. — Это личный вопрос, предпочитаю об этом не говорить."
+            - say: "El domingo tenemos una comida familiar."
+              q: "Какой перевод подходит?"
+              options: "В воскресенье у нас семейный обед. | Он мне отлично заходит, потому что у него прекрасное чувство юмора. | Мы поспорили из-за очень глупой мелочи."
+              noaudio: {"q": "Прочитайте: «El domingo tenemos una comida familiar.» Какой перевод подходит?", "options": "В воскресенье у нас семейный обед. | Он мне отлично заходит, потому что у него прекрасное чувство юмора. | Мы поспорили из-за очень глупой мелочи."}
+              explain: "El domingo tenemos una comida familiar. — В воскресенье у нас семейный обед."
+            - say: "Me cae genial porque tiene mucho sentido del humor."
+              q: "Какой перевод подходит?"
+              options: "Он мне отлично заходит, потому что у него прекрасное чувство юмора. | Мы поспорили из-за очень глупой мелочи. | Мой двоюродный брат немного сумасшедший, вечно делает странные вещи."
+              noaudio: {"q": "Прочитайте: «Me cae genial porque tiene mucho sentido del humor.» Какой перевод подходит?", "options": "Он мне отлично заходит, потому что у него прекрасное чувство юмора. | Мы поспорили из-за очень глупой мелочи. | Мой двоюродный брат немного сумасшедший, вечно делает странные вещи."}
+              explain: "Me cae genial porque tiene mucho sentido del humor. — Он мне отлично заходит, потому что у него прекрасное чувство юмора."
+
+  - id: escucha_vocab_emociones_a2
+    kind: practice
+    supplemental: true
+    title: "На слух · Говорим о чувствах"
+    goal: "понять реплики на тему «Говорим о чувствах»"
+    version: 2
+    allow: ["verte"]
+    blocks:
+      - tip: "Слова, которые встретятся в записи: verte — увидеть тебя."
+      - tip: "Preocupar — тревожить кого-то; preocuparse por — беспокоиться о ком-то."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Hoy mi jefe está de mal humor."
+              q: "Какой перевод подходит?"
+              options: "Сегодня мой начальник в плохом настроении. | Меня очень беспокоит здоровье дедушки. | Моя мама всегда беспокоится о нас."
+              noaudio: {"q": "Прочитайте: «Hoy mi jefe está de mal humor.» Какой перевод подходит?", "options": "Сегодня мой начальник в плохом настроении. | Меня очень беспокоит здоровье дедушки. | Моя мама всегда беспокоится о нас."}
+              explain: "Hoy mi jefe está de mal humor. — Сегодня мой начальник в плохом настроении."
+            - say: "Me preocupa mucho la salud de mi abuelo."
+              q: "Какой перевод подходит?"
+              options: "Меня очень беспокоит здоровье дедушки. | Моя мама всегда беспокоится о нас. | Я ужасно рад видеть тебя снова."
+              noaudio: {"q": "Прочитайте: «Me preocupa mucho la salud de mi abuelo.» Какой перевод подходит?", "options": "Меня очень беспокоит здоровье дедушки. | Моя мама всегда беспокоится о нас. | Я ужасно рад видеть тебя снова."}
+              explain: "Me preocupa mucho la salud de mi abuelo. — Меня очень беспокоит здоровье дедушки."
+            - say: "Mi madre siempre se preocupa por nosotros."
+              q: "Какой перевод подходит?"
+              options: "Моя мама всегда беспокоится о нас. | Я ужасно рад видеть тебя снова. | Вчера я разозлился на брата, но мы уже помирились."
+              noaudio: {"q": "Прочитайте: «Mi madre siempre se preocupa por nosotros.» Какой перевод подходит?", "options": "Моя мама всегда беспокоится о нас. | Я ужасно рад видеть тебя снова. | Вчера я разозлился на брата, но мы уже помирились."}
+              explain: "Mi madre siempre se preocupa por nosotros. — Моя мама всегда беспокоится о нас."
+            - say: "Me alegro muchísimo de verte otra vez."
+              q: "Какой перевод подходит?"
+              options: "Я ужасно рад видеть тебя снова. | Вчера я разозлился на брата, но мы уже помирились. | Мне очень мешает шум по ночам."
+              noaudio: {"q": "Прочитайте: «Me alegro muchísimo de verte otra vez.» Какой перевод подходит?", "options": "Я ужасно рад видеть тебя снова. | Вчера я разозлился на брата, но мы уже помирились. | Мне очень мешает шум по ночам."}
+              explain: "Me alegro muchísimo de verte otra vez. — Я ужасно рад видеть тебя снова."
+            - say: "Ayer me enfadé con mi hermano, pero ya estamos bien."
+              q: "Какой перевод подходит?"
+              options: "Вчера я разозлился на брата, но мы уже помирились. | Мне очень мешает шум по ночам. | Я терпеть не могу стоять в очереди в банке."
+              noaudio: {"q": "Прочитайте: «Ayer me enfadé con mi hermano, pero ya estamos bien.» Какой перевод подходит?", "options": "Вчера я разозлился на брата, но мы уже помирились. | Мне очень мешает шум по ночам. | Я терпеть не могу стоять в очереди в банке."}
+              explain: "Ayer me enfadé con mi hermano, pero ya estamos bien. — Вчера я разозлился на брата, но мы уже помирились."
+            - say: "Me molesta mucho el ruido por la noche."
+              q: "Какой перевод подходит?"
+              options: "Мне очень мешает шум по ночам. | Я терпеть не могу стоять в очереди в банке. | Он безумно любит свою семью и свою страну."
+              noaudio: {"q": "Прочитайте: «Me molesta mucho el ruido por la noche.» Какой перевод подходит?", "options": "Мне очень мешает шум по ночам. | Я терпеть не могу стоять в очереди в банке. | Он безумно любит свою семью и свою страну."}
+              explain: "Me molesta mucho el ruido por la noche. — Мне очень мешает шум по ночам."
+            - say: "Odio hacer cola en el banco."
+              q: "Какой перевод подходит?"
+              options: "Я терпеть не могу стоять в очереди в банке. | Он безумно любит свою семью и свою страну. | Сегодня мой начальник в плохом настроении."
+              noaudio: {"q": "Прочитайте: «Odio hacer cola en el banco.» Какой перевод подходит?", "options": "Я терпеть не могу стоять в очереди в банке. | Он безумно любит свою семью и свою страну. | Сегодня мой начальник в плохом настроении."}
+              explain: "Odio hacer cola en el banco. — Я терпеть не могу стоять в очереди в банке."
+            - say: "Ama muchísimo a su familia y a su país."
+              q: "Какой перевод подходит?"
+              options: "Он безумно любит свою семью и свою страну. | Сегодня мой начальник в плохом настроении. | Меня очень беспокоит здоровье дедушки."
+              noaudio: {"q": "Прочитайте: «Ama muchísimo a su familia y a su país.» Какой перевод подходит?", "options": "Он безумно любит свою семью и свою страну. | Сегодня мой начальник в плохом настроении. | Меня очень беспокоит здоровье дедушки."}
+              explain: "Ama muchísimo a su familia y a su país. — Он безумно любит свою семью и свою страну."
+
+  - id: uso_mi_trabajo_vocab_trabajo_oficina
+    kind: practice
+    supplemental: true
+    title: "В новой фирме"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["plano"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "La ___ abre la oficina. (служащий, сотрудник)"
+              a: "empleada"
+              explain: "La empleada abre la oficina."
+            - q: "Архитектор чертит план. El ___ dibuja el plano. (архитектор)"
+              a: "arquitecto"
+              explain: "El arquitecto dibuja el plano."
+            - q: "Mi jefe viaja por ___. (бизнес, дела)"
+              a: "negocios"
+              explain: "Mi jefe viaja por negocios."
+            - q: "Pagamos el ___ del local. (аренда, квартплата)"
+              a: "alquiler"
+              explain: "Pagamos el alquiler del local."
+            - q: "Nuestra ___ principal es vender libros. (деятельность, занятие)"
+              a: "actividad"
+              explain: "Nuestra actividad principal es vender libros."
+            - q: "¿Cuál es su ___ en la empresa? (положение, позиция)"
+              a: "posición"
+              explain: "¿Cuál es su posición en la empresa?"
+            - q: "Hay otra ___ de hacer el trabajo. (способ, манера)"
+              a: "manera"
+              explain: "Hay otra manera de hacer el trabajo."
+            - q: "¿Cuál fue la ___ del cambio? (причина, правота)"
+              a: "razón"
+              explain: "¿Cuál fue la razón del cambio?"
+
+  - id: repaso_mi_trabajo_3
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · зарплата · сдать"
+    goal: "использовать знакомые слова темы «Mi trabajo, mis estudios — работа и учёба»"
+    version: 2
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Зарплата хорошая. ___ es bueno."
+              a: "El sueldo"
+              format: "только пропущенное слово или выражение"
+              explain: "El sueldo es bueno. — Зарплата хорошая."
+            - q: "Моя начальница очень ответственная. Mi jefa es muy ___."
+              a: "responsable"
+              format: "только пропущенное слово или выражение"
+              explain: "Mi jefa es muy responsable. — Моя начальница очень ответственная."
+            - q: "Я окончил университет в 2015 году. Terminé ___ en 2015."
+              a: "la carrera"
+              format: "только пропущенное слово или выражение"
+              explain: "Terminé la carrera en 2015. — Я окончил университет в 2015 году."
+            - q: "У меня диплом преподавателя. Tengo ___ de profesora."
+              a: "el título"
+              format: "только пропущенное слово или выражение"
+              explain: "Tengo el título de profesora. — У меня диплом преподавателя."
+            - q: "Я сдал все экзамены. ___ todos los exámenes."
+              a: "Aprobé"
+              format: "только пропущенное слово или выражение"
+              explain: "Aprobé todos los exámenes. — Я сдал все экзамены."
+
   - id: vocab_afecto_trato
     kind: vocab
     title: "Тепло, уважение и искренность"
@@ -840,7 +1363,13 @@ lessons:
       - "🏠 bienvenido/a [бьэнбэни́до, бьэнбэни́да] — добро пожаловать, желанный :: ¡Bienvenidos a nuestra casa! Pasad, por favor. — Добро пожаловать в наш дом! Проходите, пожалуйста."
     blocks:
       - "Тёплые испанские слова для семьи и друзей: обнимать, целовать, уважать, «дорогой/дорогая», «целую» и «добро пожаловать»."
-      - learn: [besar, abrazar, respetar, mentir, imaginar, cariño, muchos besos, bienvenido/a]
+      - learn: ["besar", "abrazar", "respetar", "mentir"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["besar — целовать", "abrazar — обнимать", "respetar — уважать", "mentir — врать, говорить неправду"]
+      - learn: ["imaginar", "cariño", "muchos besos", "bienvenido/a"]
       - match:
           title: Соедините пары
           pairs:
@@ -943,6 +1472,62 @@ lessons:
             - "Mi abuelo es muy valiente y respeta a todos. — Мой дедушка очень смелый и уважает всех."
             - "Me alegro mucho de verte en nuestra comida familiar. — Я очень рад видеть тебя на нашем семейном обеде."
     allow: [verte, estés, enfadado]
+
+  - id: escucha_vocab_afecto_trato
+    kind: practice
+    supplemental: true
+    title: "На слух · Письмо близким"
+    goal: "понять реплики на тему «Письмо близким»"
+    version: 2
+    allow: ["mejilla"]
+    blocks:
+      - tip: "Слова, которые встретятся в записи: mejilla — щека."
+      - tip: "Muchos besos подходит для завершения личного письма близкому человеку."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "En España se suelen besar en la mejilla al saludar."
+              q: "Какой перевод подходит?"
+              options: "В Испании при встрече обычно целуются в щёку. | Когда он приехал из аэропорта, он обнял всю семью. | В этом доме все уважают мнения других."
+              noaudio: {"q": "Прочитайте: «En España se suelen besar en la mejilla al saludar.» Какой перевод подходит?", "options": "В Испании при встрече обычно целуются в щёку. | Когда он приехал из аэропорта, он обнял всю семью. | В этом доме все уважают мнения других."}
+              explain: "En España se suelen besar en la mejilla al saludar. — В Испании при встрече обычно целуются в щёку."
+            - say: "Cuando llegó del aeropuerto, abrazó a toda la familia."
+              q: "Какой перевод подходит?"
+              options: "Когда он приехал из аэропорта, он обнял всю семью. | В этом доме все уважают мнения других. | Я не люблю людей, которые врут."
+              noaudio: {"q": "Прочитайте: «Cuando llegó del aeropuerto, abrazó a toda la familia.» Какой перевод подходит?", "options": "Когда он приехал из аэропорта, он обнял всю семью. | В этом доме все уважают мнения других. | Я не люблю людей, которые врут."}
+              explain: "Cuando llegó del aeropuerto, abrazó a toda la familia. — Когда он приехал из аэропорта, он обнял всю семью."
+            - say: "En esta casa todos respetan las opiniones de los otros."
+              q: "Какой перевод подходит?"
+              options: "В этом доме все уважают мнения других. | Я не люблю людей, которые врут. | Ты не можешь представить, как я рад."
+              noaudio: {"q": "Прочитайте: «En esta casa todos respetan las opiniones de los otros.» Какой перевод подходит?", "options": "В этом доме все уважают мнения других. | Я не люблю людей, которые врут. | Ты не можешь представить, как я рад."}
+              explain: "En esta casa todos respetan las opiniones de los otros. — В этом доме все уважают мнения других."
+            - say: "No me gusta la gente que miente."
+              q: "Какой перевод подходит?"
+              options: "Я не люблю людей, которые врут. | Ты не можешь представить, как я рад. | Привет, дорогой/дорогая, как прошёл твой день?"
+              noaudio: {"q": "Прочитайте: «No me gusta la gente que miente.» Какой перевод подходит?", "options": "Я не люблю людей, которые врут. | Ты не можешь представить, как я рад. | Привет, дорогой/дорогая, как прошёл твой день?"}
+              explain: "No me gusta la gente que miente. — Я не люблю людей, которые врут."
+            - say: "No puedes imaginar lo contento que estoy."
+              q: "Какой перевод подходит?"
+              options: "Ты не можешь представить, как я рад. | Привет, дорогой/дорогая, как прошёл твой день? | Увидимся в воскресенье. Целую!"
+              noaudio: {"q": "Прочитайте: «No puedes imaginar lo contento que estoy.» Какой перевод подходит?", "options": "Ты не можешь представить, как я рад. | Привет, дорогой/дорогая, как прошёл твой день? | Увидимся в воскресенье. Целую!"}
+              explain: "No puedes imaginar lo contento que estoy. — Ты не можешь представить, как я рад."
+            - say: "Hola, cariño, ¿cómo fue tu día?"
+              q: "Какой перевод подходит?"
+              options: "Привет, дорогой/дорогая, как прошёл твой день? | Увидимся в воскресенье. Целую! | Добро пожаловать в наш дом! Проходите, пожалуйста."
+              noaudio: {"q": "Прочитайте: «Hola, cariño, ¿cómo fue tu día?» Какой перевод подходит?", "options": "Привет, дорогой/дорогая, как прошёл твой день? | Увидимся в воскресенье. Целую! | Добро пожаловать в наш дом! Проходите, пожалуйста."}
+              explain: "Hola, cariño, ¿cómo fue tu día? — Привет, дорогой/дорогая, как прошёл твой день?"
+            - say: "Nos vemos el domingo. ¡Muchos besos!"
+              q: "Какой перевод подходит?"
+              options: "Увидимся в воскресенье. Целую! | Добро пожаловать в наш дом! Проходите, пожалуйста. | В Испании при встрече обычно целуются в щёку."
+              noaudio: {"q": "Прочитайте: «Nos vemos el domingo. ¡Muchos besos!» Какой перевод подходит?", "options": "Увидимся в воскресенье. Целую! | Добро пожаловать в наш дом! Проходите, пожалуйста. | В Испании при встрече обычно целуются в щёку."}
+              explain: "Nos vemos el domingo. ¡Muchos besos! — Увидимся в воскресенье. Целую!"
+            - say: "¡Bienvenidos a nuestra casa! Pasad, por favor."
+              q: "Какой перевод подходит?"
+              options: "Добро пожаловать в наш дом! Проходите, пожалуйста. | В Испании при встрече обычно целуются в щёку. | Когда он приехал из аэропорта, он обнял всю семью."
+              noaudio: {"q": "Прочитайте: «¡Bienvenidos a nuestra casa! Pasad, por favor.» Какой перевод подходит?", "options": "Добро пожаловать в наш дом! Проходите, пожалуйста. | В Испании при встрече обычно целуются в щёку. | Когда он приехал из аэропорта, он обнял всю семью."}
+              explain: "¡Bienvenidos a nuestra casa! Pasad, por favor. — Добро пожаловать в наш дом! Проходите, пожалуйста."
 
   - id: quiz
     kind: quiz

@@ -550,6 +550,68 @@ lessons:
         options: "tapas | sopa | arroz"
         source: spain
 
+  - id: repaso_ser_estar_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · всегда · как здорово"
+    goal: "использовать знакомые слова темы «¿Cómo estás? Состояния»"
+    version: 2
+    allow: ["ocurre"]
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Я всегда уставший. ___ estoy cansado."
+              a: "Siempre"
+              format: "только пропущенное слово или выражение"
+              explain: "Siempre estoy cansado. — Я всегда уставший."
+            - q: "Что с тобой? Ты грустный. ¿___? Estás triste."
+              a: "Qué te pasa | Qué te ocurre"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Qué te pasa? Estás triste. — Что с тобой? Ты грустный."
+            - q: "Я доволен. Как здорово! Estoy contento. ¡___!"
+              a: "Qué bien"
+              format: "только пропущенное слово или выражение"
+              explain: "Estoy contento. ¡Qué bien! — Я доволен. Как здорово!"
+
+  - id: uso_ser_estar_vocab_naturaleza
+    kind: practice
+    supplemental: true
+    title: "Открытка с фермы"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["cumpleaños", "Este", "favorito", "ves", "da", "niño", "monta", "sitio"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Con mucho ___, Ana. (любовь)"
+              a: "amor"
+              explain: "Con mucho amor, Ana."
+            - q: "У тебя сегодня день рождения. Поздравляю! Hoy es tu cumpleaños. ¡___! (Поздравляю! С праздником!)"
+              a: "Felicidades"
+              explain: "Hoy es tu cumpleaños. ¡Felicidades!"
+            - q: "Это моё любимое место. Este es mi ___ favorito. (место)"
+              a: "lugar | sitio"
+              explain: "Este es mi lugar favorito."
+            - q: "Какое животное ты видишь на фото? ¿Qué ___ ves en la foto? (животное)"
+              a: "animal"
+              explain: "¿Qué animal ves en la foto?"
+            - q: "Корова даёт молоко. La ___ da leche. (корова)"
+              a: "vaca"
+              explain: "La vaca da leche."
+            - q: "Мальчик ездит верхом на лошади. El niño monta a ___. (лошадь)"
+              a: "caballo"
+              explain: "El niño monta a caballo."
+            - q: "El ___ tiene la nariz muy larga. (слон)"
+              a: "elefante"
+              explain: "El elefante tiene la nariz muy larga."
+
   - id: vocab_menu
     kind: vocab
     title: "В ресторане: меню дня, напитки и десерт"
@@ -661,6 +723,62 @@ lessons:
             - "йогурт => el yogur"
     allow: [domingos, caliente]
 
+  - id: escucha_vocab_menu
+    kind: practice
+    supplemental: true
+    title: "На слух · За столиком"
+    goal: "понять реплики на тему «За столиком»"
+    version: 2
+    allow: ["sin", "gas", "barato", "copa"]
+    blocks:
+      - tip: "Слова, которые встретятся в записи: sin — без, gas — газ, barato — дешёвый, copa — бокал."
+      - tip: "Menú del día — готовое обеденное предложение. Вопрос официанта ¿Qué desean? обращён сразу к нескольким гостям."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "¿Qué bebida quieres tomar?"
+              q: "Какой перевод подходит?"
+              options: "Какой напиток ты хочешь? | Я хочу минеральную воду без газа. | На первое — смешанный салат."
+              noaudio: {"q": "Прочитайте: «¿Qué bebida quieres tomar?» Какой перевод подходит?", "options": "Какой напиток ты хочешь? | Я хочу минеральную воду без газа. | На первое — смешанный салат."}
+              explain: "¿Qué bebida quieres tomar? — Какой напиток ты хочешь?"
+            - say: "Quiero un agua mineral sin gas."
+              q: "Какой перевод подходит?"
+              options: "Я хочу минеральную воду без газа. | На первое — смешанный салат. | Меню дня недорогое."
+              noaudio: {"q": "Прочитайте: «Quiero un agua mineral sin gas.» Какой перевод подходит?", "options": "Я хочу минеральную воду без газа. | На первое — смешанный салат. | Меню дня недорогое."}
+              explain: "Quiero un agua mineral sin gas. — Я хочу минеральную воду без газа."
+            - say: "De primero, una ensalada mixta."
+              q: "Какой перевод подходит?"
+              options: "На первое — смешанный салат. | Меню дня недорогое. | Что есть на десерт?"
+              noaudio: {"q": "Прочитайте: «De primero, una ensalada mixta.» Какой перевод подходит?", "options": "На первое — смешанный салат. | Меню дня недорогое. | Что есть на десерт?"}
+              explain: "De primero, una ensalada mixta. — На первое — смешанный салат."
+            - say: "El menú del día es barato."
+              q: "Какой перевод подходит?"
+              options: "Меню дня недорогое. | Что есть на десерт? | Мне бокал красного вина."
+              noaudio: {"q": "Прочитайте: «El menú del día es barato.» Какой перевод подходит?", "options": "Меню дня недорогое. | Что есть на десерт? | Мне бокал красного вина."}
+              explain: "El menú del día es barato. — Меню дня недорогое."
+            - say: "¿Qué hay de postre?"
+              q: "Какой перевод подходит?"
+              options: "Что есть на десерт? | Мне бокал красного вина. | Сегодня я готовлю смешанный салат."
+              noaudio: {"q": "Прочитайте: «¿Qué hay de postre?» Какой перевод подходит?", "options": "Что есть на десерт? | Мне бокал красного вина. | Сегодня я готовлю смешанный салат."}
+              explain: "¿Qué hay de postre? — Что есть на десерт?"
+            - say: "Para mí, una copa de vino tinto."
+              q: "Какой перевод подходит?"
+              options: "Мне бокал красного вина. | Сегодня я готовлю смешанный салат. | Добрый день, что вы желаете?"
+              noaudio: {"q": "Прочитайте: «Para mí, una copa de vino tinto.» Какой перевод подходит?", "options": "Мне бокал красного вина. | Сегодня я готовлю смешанный салат. | Добрый день, что вы желаете?"}
+              explain: "Para mí, una copa de vino tinto. — Мне бокал красного вина."
+            - say: "Hoy preparo una ensalada mixta."
+              q: "Какой перевод подходит?"
+              options: "Сегодня я готовлю смешанный салат. | Добрый день, что вы желаете? | Какой напиток ты хочешь?"
+              noaudio: {"q": "Прочитайте: «Hoy preparo una ensalada mixta.» Какой перевод подходит?", "options": "Сегодня я готовлю смешанный салат. | Добрый день, что вы желаете? | Какой напиток ты хочешь?"}
+              explain: "Hoy preparo una ensalada mixta. — Сегодня я готовлю смешанный салат."
+            - say: "Buenas tardes, ¿qué desean tomar?"
+              q: "Какой перевод подходит?"
+              options: "Добрый день, что вы желаете? | Какой напиток ты хочешь? | Я хочу минеральную воду без газа."
+              noaudio: {"q": "Прочитайте: «Buenas tardes, ¿qué desean tomar?» Какой перевод подходит?", "options": "Добрый день, что вы желаете? | Какой напиток ты хочешь? | Я хочу минеральную воду без газа."}
+              explain: "Buenas tardes, ¿qué desean tomar? — Добрый день, что вы желаете?"
+
   - id: vocab_dulce_mesa
     kind: vocab
     title: "Десерты и столовые приборы"
@@ -712,6 +830,95 @@ lessons:
             - "ложка => la cuchara"
     allow: [plato, necesito]
 
+  - id: escucha_vocab_platos
+    kind: practice
+    supplemental: true
+    title: "На слух · Заказ на обед"
+    goal: "понять реплики на тему «Заказ на обед»"
+    version: 2
+    allow: ["domingos", "caliente", "sin"]
+    blocks:
+      - tip: "Слова, которые встретятся в записи: domingos — по воскресеньям, caliente — горячий."
+      - tip: "Чтобы уточнить гарнир, после названия блюда добавьте con. Если ингредиент нужно убрать, используйте sin."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Quiero un filete con patatas fritas."
+              q: "Какой перевод подходит?"
+              options: "Я хочу стейк с картофелем фри. | Салат с тунцом очень вкусный. | По воскресеньям мы едим пасту."
+              noaudio: {"q": "Прочитайте: «Quiero un filete con patatas fritas.» Какой перевод подходит?", "options": "Я хочу стейк с картофелем фри. | Салат с тунцом очень вкусный. | По воскресеньям мы едим пасту."}
+              explain: "Quiero un filete con patatas fritas. — Я хочу стейк с картофелем фри."
+            - say: "La ensalada de atún está muy buena."
+              q: "Какой перевод подходит?"
+              options: "Салат с тунцом очень вкусный. | По воскресеньям мы едим пасту. | Пицца горячая и очень вкусная."
+              noaudio: {"q": "Прочитайте: «La ensalada de atún está muy buena.» Какой перевод подходит?", "options": "Салат с тунцом очень вкусный. | По воскресеньям мы едим пасту. | Пицца горячая и очень вкусная."}
+              explain: "La ensalada de atún está muy buena. — Салат с тунцом очень вкусный."
+            - say: "Comemos pasta los domingos."
+              q: "Какой перевод подходит?"
+              options: "По воскресеньям мы едим пасту. | Пицца горячая и очень вкусная. | Мой брат хочет гамбургер."
+              noaudio: {"q": "Прочитайте: «Comemos pasta los domingos.» Какой перевод подходит?", "options": "По воскресеньям мы едим пасту. | Пицца горячая и очень вкусная. | Мой брат хочет гамбургер."}
+              explain: "Comemos pasta los domingos. — По воскресеньям мы едим пасту."
+            - say: "La pizza está caliente y muy buena."
+              q: "Какой перевод подходит?"
+              options: "Пицца горячая и очень вкусная. | Мой брат хочет гамбургер. | Ты хочешь картофель фри или салат?"
+              noaudio: {"q": "Прочитайте: «La pizza está caliente y muy buena.» Какой перевод подходит?", "options": "Пицца горячая и очень вкусная. | Мой брат хочет гамбургер. | Ты хочешь картофель фри или салат?"}
+              explain: "La pizza está caliente y muy buena. — Пицца горячая и очень вкусная."
+            - say: "Mi hermano quiere una hamburguesa."
+              q: "Какой перевод подходит?"
+              options: "Мой брат хочет гамбургер. | Ты хочешь картофель фри или салат? | Я завтракаю тостом со сливочным маслом."
+              noaudio: {"q": "Прочитайте: «Mi hermano quiere una hamburguesa.» Какой перевод подходит?", "options": "Мой брат хочет гамбургер. | Ты хочешь картофель фри или салат? | Я завтракаю тостом со сливочным маслом."}
+              explain: "Mi hermano quiere una hamburguesa. — Мой брат хочет гамбургер."
+            - say: "¿Quieres patatas fritas o ensalada?"
+              q: "Какой перевод подходит?"
+              options: "Ты хочешь картофель фри или салат? | Я завтракаю тостом со сливочным маслом. | На десерт я ем йогурт."
+              noaudio: {"q": "Прочитайте: «¿Quieres patatas fritas o ensalada?» Какой перевод подходит?", "options": "Ты хочешь картофель фри или салат? | Я завтракаю тостом со сливочным маслом. | На десерт я ем йогурт."}
+              explain: "¿Quieres patatas fritas o ensalada? — Ты хочешь картофель фри или салат?"
+            - say: "Desayuno tostada con mantequilla."
+              q: "Какой перевод подходит?"
+              options: "Я завтракаю тостом со сливочным маслом. | На десерт я ем йогурт. | Я хочу стейк с картофелем фри."
+              noaudio: {"q": "Прочитайте: «Desayuno tostada con mantequilla.» Какой перевод подходит?", "options": "Я завтракаю тостом со сливочным маслом. | На десерт я ем йогурт. | Я хочу стейк с картофелем фри."}
+              explain: "Desayuno tostada con mantequilla. — Я завтракаю тостом со сливочным маслом."
+            - say: "De postre tomo un yogur."
+              q: "Какой перевод подходит?"
+              options: "На десерт я ем йогурт. | Я хочу стейк с картофелем фри. | Салат с тунцом очень вкусный."
+              noaudio: {"q": "Прочитайте: «De postre tomo un yogur.» Какой перевод подходит?", "options": "На десерт я ем йогурт. | Я хочу стейк с картофелем фри. | Салат с тунцом очень вкусный."}
+              explain: "De postre tomo un yogur. — На десерт я ем йогурт."
+
+  - id: repaso_ciudad_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · куда ты идёшь? · люди"
+    goal: "использовать знакомые слова темы «Город»"
+    version: 2
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Куда ты идёшь? В парк. ¿___? Voy al parque."
+              a: "Adónde vas"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Adónde vas? Voy al parque. — Куда ты идёшь? В парк."
+            - q: "Аэропорт далеко от города. ___ está lejos de la ciudad."
+              a: "El aeropuerto"
+              format: "только пропущенное слово или выражение"
+              explain: "El aeropuerto está lejos de la ciudad. — Аэропорт далеко от города."
+            - q: "Я еду на велосипеде. Voy en ___."
+              a: "bici"
+              format: "только пропущенное слово или выражение"
+              explain: "Voy en bici. — Я еду на велосипеде."
+            - q: "Бар на площади. ___ está en la plaza."
+              a: "El bar"
+              format: "только пропущенное слово или выражение"
+              explain: "El bar está en la plaza. — Бар на площади."
+            - q: "В центре много людей. En el centro hay mucha ___."
+              a: "gente"
+              format: "только пропущенное слово или выражение"
+              explain: "En el centro hay mucha gente. — В центре много людей."
+
   - id: drill_comida
     kind: practice
     title: "Тренажёр: заказ в ресторане и глаголы на -er / -ir"
@@ -761,6 +968,62 @@ lessons:
             - {es: "Perdone, ¿me pone una cuchara y un tenedor?", ru: "Извините, подадите мне ложку и вилку?", extra: [perdón]}
     allow: [necesito, pone, póngame]
 
+  - id: escucha_vocab_dulce_mesa
+    kind: practice
+    supplemental: true
+    title: "На слух · Десерт для гостей"
+    goal: "понять реплики на тему «Десерт для гостей»"
+    version: 2
+    allow: ["plato", "Necesito"]
+    blocks:
+      - tip: "Слова, которые встретятся в записи: plato — блюдо или тарелка, Necesito — мне нужно."
+      - tip: "Cuchillo нужен, чтобы резать, cuchara — чтобы есть суп. Вместе с названием предмета произнесите артикль."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "De postre quiero un helado."
+              q: "Какой перевод подходит?"
+              options: "На десерт я хочу мороженое. | Торт очень вкусный. | Я пью кофе с печеньем."
+              noaudio: {"q": "Прочитайте: «De postre quiero un helado.» Какой перевод подходит?", "options": "На десерт я хочу мороженое. | Торт очень вкусный. | Я пью кофе с печеньем."}
+              explain: "De postre quiero un helado. — На десерт я хочу мороженое."
+            - say: "El pastel está muy bueno."
+              q: "Какой перевод подходит?"
+              options: "Торт очень вкусный. | Я пью кофе с печеньем. | Дыня — очень сладкий фрукт."
+              noaudio: {"q": "Прочитайте: «El pastel está muy bueno.» Какой перевод подходит?", "options": "Торт очень вкусный. | Я пью кофе с печеньем. | Дыня — очень сладкий фрукт."}
+              explain: "El pastel está muy bueno. — Торт очень вкусный."
+            - say: "Tomo café con galletas."
+              q: "Какой перевод подходит?"
+              options: "Я пью кофе с печеньем. | Дыня — очень сладкий фрукт. | Торт очень сладкий."
+              noaudio: {"q": "Прочитайте: «Tomo café con galletas.» Какой перевод подходит?", "options": "Я пью кофе с печеньем. | Дыня — очень сладкий фрукт. | Торт очень сладкий."}
+              explain: "Tomo café con galletas. — Я пью кофе с печеньем."
+            - say: "El melón es una fruta muy dulce."
+              q: "Какой перевод подходит?"
+              options: "Дыня — очень сладкий фрукт. | Торт очень сладкий. | Я хочу чашку чая."
+              noaudio: {"q": "Прочитайте: «El melón es una fruta muy dulce.» Какой перевод подходит?", "options": "Дыня — очень сладкий фрукт. | Торт очень сладкий. | Я хочу чашку чая."}
+              explain: "El melón es una fruta muy dulce. — Дыня — очень сладкий фрукт."
+            - say: "El pastel es muy dulce."
+              q: "Какой перевод подходит?"
+              options: "Торт очень сладкий. | Я хочу чашку чая. | Нож рядом с тарелкой."
+              noaudio: {"q": "Прочитайте: «El pastel es muy dulce.» Какой перевод подходит?", "options": "Торт очень сладкий. | Я хочу чашку чая. | Нож рядом с тарелкой."}
+              explain: "El pastel es muy dulce. — Торт очень сладкий."
+            - say: "Quiero una taza de té."
+              q: "Какой перевод подходит?"
+              options: "Я хочу чашку чая. | Нож рядом с тарелкой. | Мне нужна ложка для супа."
+              noaudio: {"q": "Прочитайте: «Quiero una taza de té.» Какой перевод подходит?", "options": "Я хочу чашку чая. | Нож рядом с тарелкой. | Мне нужна ложка для супа."}
+              explain: "Quiero una taza de té. — Я хочу чашку чая."
+            - say: "El cuchillo está al lado del plato."
+              q: "Какой перевод подходит?"
+              options: "Нож рядом с тарелкой. | Мне нужна ложка для супа. | На десерт я хочу мороженое."
+              noaudio: {"q": "Прочитайте: «El cuchillo está al lado del plato.» Какой перевод подходит?", "options": "Нож рядом с тарелкой. | Мне нужна ложка для супа. | На десерт я хочу мороженое."}
+              explain: "El cuchillo está al lado del plato. — Нож рядом с тарелкой."
+            - say: "Necesito una cuchara para la sopa."
+              q: "Какой перевод подходит?"
+              options: "Мне нужна ложка для супа. | На десерт я хочу мороженое. | Торт очень вкусный."
+              noaudio: {"q": "Прочитайте: «Necesito una cuchara para la sopa.» Какой перевод подходит?", "options": "Мне нужна ложка для супа. | На десерт я хочу мороженое. | Торт очень вкусный."}
+              explain: "Necesito una cuchara para la sopa. — Мне нужна ложка для супа."
+
   - id: reading_comida
     kind: practice
     title: "Чтение и письмо: обед в испанском ресторане"
@@ -801,6 +1064,26 @@ lessons:
               sample: "De primero quiero una ensalada mixta. De segundo tomo un filete con patatas fritas y bebo agua mineral. De postre quiero un helado."
               sample_ru: "На первое я хочу смешанный салат. На второе я беру стейк с картофелем фри и пью минеральную воду. На десерт я хочу мороженое."
     allow: [cuesta, incluye, pedimos, todo]
+
+  - id: escucha_drill_comida
+    kind: practice
+    supplemental: true
+    title: "На слух · Накрываем стол"
+    goal: "понять реплики на тему «Накрываем стол»"
+    version: 2
+    allow: ["necesito"]
+    blocks:
+      - tip: "Слова, которые встретятся в записи: necesito — мне нужно."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Perdone, necesito un tenedor."
+              q: "Какой перевод подходит?"
+              options: "Извините, мне нужна вилка. | мороженое | торт, пирожное"
+              noaudio: {"q": "Прочитайте: «Perdone, necesito un tenedor.» Какой перевод подходит?", "options": "Извините, мне нужна вилка. | мороженое | торт, пирожное"}
+              explain: "Perdone, necesito un tenedor. — Извините, мне нужна вилка."
 
   - id: chat_comida
     kind: dialogue

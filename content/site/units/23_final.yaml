@@ -299,6 +299,95 @@ lessons:
         options: "a las diez o a las once | a las siete | a las ocho"
         source: madrid
 
+  - id: escucha_lectura
+    kind: practice
+    supplemental: true
+    title: "На слух · Встреча в парке"
+    goal: "понять реплики на тему «Встреча в парке»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Tengo una cosa para ti."
+              q: "Какой перевод подходит?"
+              options: "У меня есть для тебя одна вещь. | Пойдём прогуляемся."
+              noaudio: {"q": "Прочитайте: «Tengo una cosa para ti.» Какой перевод подходит?", "options": "У меня есть для тебя одна вещь. | Пойдём прогуляемся."}
+              explain: "Tengo una cosa para ti. — У меня есть для тебя одна вещь."
+            - say: "Vamos a pasear."
+              q: "Какой перевод подходит?"
+              options: "Пойдём прогуляемся. | У меня есть для тебя одна вещь."
+              noaudio: {"q": "Прочитайте: «Vamos a pasear.» Какой перевод подходит?", "options": "Пойдём прогуляемся. | У меня есть для тебя одна вещь."}
+              explain: "Vamos a pasear. — Пойдём прогуляемся."
+
+  - id: uso_planes_vocab_verbos_clase
+    kind: practice
+    supplemental: true
+    title: "Работа в паре"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Tengo que ___ tres preguntas. (отвечать (на вопрос))"
+              a: "contestar a"
+              explain: "Tengo que contestar a tres preguntas."
+            - q: "Hay que ___ la frase. (заполнять, дополнять)"
+              a: "completar"
+              explain: "Hay que completar la frase."
+            - q: "¿Puedes ___ este ejemplo? (объяснять)"
+              a: "explicar"
+              explain: "¿Puedes explicar este ejemplo?"
+            - q: "Leo despacio para ___ la pregunta. (понимать)"
+              a: "comprender"
+              explain: "Leo despacio para comprender la pregunta."
+            - q: "No sé qué ___. (отвечать, откликаться)"
+              a: "responder | contestar"
+              explain: "No sé qué responder."
+            - q: "¿Qué puede ___ esta palabra? (означать, значить)"
+              a: "significar"
+              explain: "¿Qué puede significar esta palabra?"
+
+  - id: repaso_experiencias_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · сегодня утром · первый"
+    goal: "использовать знакомые слова темы «Что вы сделали сегодня?»"
+    version: 2
+    allow: ["pr"]
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Сегодня утром я поздно позавтракал. ___ he desayunado tarde."
+              a: "Esta mañana"
+              format: "только пропущенное слово или выражение"
+              explain: "Esta mañana he desayunado tarde. — Сегодня утром я поздно позавтракал."
+            - q: "На этой неделе я много работал. ___ he trabajado mucho."
+              a: "Esta semana"
+              format: "только пропущенное слово или выражение"
+              explain: "Esta semana he trabajado mucho. — На этой неделе я много работал."
+            - q: "Я был в Мадриде один раз. He estado en Madrid ___."
+              a: "una vez"
+              format: "только пропущенное слово или выражение"
+              explain: "He estado en Madrid una vez. — Я был в Мадриде один раз."
+            - q: "Хочу попробовать этот суп. Quiero ___ esta sopa."
+              a: "probar"
+              format: "только пропущенное слово или выражение"
+              explain: "Quiero probar esta sopa."
+            - q: "мой первый год mi ___ año"
+              a: "primer"
+              format: "только пропущенное слово или выражение"
+              explain: "mi primer año — мой первый год"
+
   - id: drill_final_a1
     kind: review
     title: "Разминка перед экзаменом: грамматика A1"
@@ -368,6 +457,27 @@ lessons:
                   any: [voy, vamos]
               sample: "Hola, me llamo Elena y vivo en Kiev. Me gusta mucho estudiar español y viajar. Esta semana he leído dos textos y he practicado mucho. El fin de semana voy a descansar y voy a ir al cine con mis amigos."
               sample_ru: "Привет, меня зовут Елена, я живу в Киеве. Мне очень нравится учить испанский и путешествовать. На этой неделе я прочитала два текста и много практиковалась. На выходных я буду отдыхать и пойду в кино с друзьями."
+
+  - id: uso_experiencias_hecho_visto
+    kind: practice
+    supplemental: true
+    title: "Сообщаем новости"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["llegado"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Ты уже приехал? ¿Has llegado ___? (уже)"
+              a: "ya"
+              explain: "¿Has llegado ya?"
+            - q: "¿Has comido? No, ___. (ещё не)"
+              a: "todavía no"
+              explain: "¿Has comido? No, todavía no."
 
   - id: chat_final_a1
     kind: dialogue
@@ -804,7 +914,7 @@ lessons:
           slide: new
           text: Что дальше?
       - list:
-          - "🔁 **Повторяйте**: во вкладке «Повторить» — слова и «Фразы и конструкции» из пройденных уроков."
+          - "🔁 **Повторяйте**: вернитесь к коротким практическим урокам пройденных тем."
           - "🎬 **Смотрите и слушайте**: сериалы и видео для начинающих с испанскими субтитрами, песни на испанском; на главной есть «Разбор видео»."
           - "💬 **Говорите**: найдите партнёра для языкового обмена — анкету о себе вы уже умеете написать."
           - "📝 **Проверьте уровень**: Институт Сервантеса проводит международный экзамен DELE A1. Курс даёт лексику и грамматику этого уровня; к экзамену отдельно тренируйте аудирование, письмо и устную речь."

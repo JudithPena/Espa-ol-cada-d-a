@@ -451,6 +451,42 @@ lessons:
               ru: "На столе книга и две ручки."
               alt: ["Hay un libro y dos bolígrafos en la mesa."]
 
+  - id: repaso_numeros_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · шестнадцать · восемьдесят"
+    goal: "использовать знакомые слова темы «Числа и возраст»"
+    version: 2
+    allow: ["abuelo", "abuela"]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "Tengo dieciséis años."
+              q: "Выберите значение."
+              options: "Мне шестнадцать лет. | семьдесят | восемьдесят"
+              noaudio: {"q": "Прочитайте «Tengo dieciséis años.». Выберите значение.", "options": "Мне шестнадцать лет. | семьдесят | восемьдесят"}
+              explain: "Tengo dieciséis años. — Мне шестнадцать лет."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Мне шестнадцать лет. Tengo ___ años."
+              a: "dieciséis"
+              format: "только пропущенное слово или выражение"
+              explain: "Tengo dieciséis años. — Мне шестнадцать лет."
+            - q: "Моему дедушке семьдесят лет. Mi abuelo tiene ___ años."
+              a: "setenta"
+              format: "только пропущенное слово или выражение"
+              explain: "Mi abuelo tiene setenta años. — Моему дедушке семьдесят лет."
+            - q: "Моей бабушке восемьдесят лет. Mi abuela tiene ___ años."
+              a: "ochenta"
+              format: "только пропущенное слово или выражение"
+              explain: "Mi abuela tiene ochenta años. — Моей бабушке восемьдесят лет."
+
   - id: lectura
     kind: reading
     title: ¿Qué hay en la mochila?
@@ -664,6 +700,76 @@ lessons:
             - {es: "¿Qué es esto? — Es un bus.", ru: "Что это? — Это автобус.", extra: [una]}
             - {es: "Es una silla y es una mesa.", ru: "Это стул, и это стол.", extra: [un]}
 
+  - id: escucha_drill_genero
+    kind: practice
+    supplemental: true
+    title: "На слух · В дороге"
+    goal: "понять реплики на тему «В дороге»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Es un bus."
+              q: "Какой перевод подходит?"
+              options: "Это автобус. | бутылка | очки"
+              noaudio: {"q": "Прочитайте: «Es un bus.» Какой перевод подходит?", "options": "Это автобус. | бутылка | очки"}
+              explain: "Es un bus. — Это автобус."
+
+  - id: repaso_paises_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · Аргентина · Италия"
+    goal: "использовать знакомые слова темы «Страны, национальности, языки»"
+    version: 2
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Я из Аргентины. Soy de ___."
+              a: "Argentina"
+              format: "только пропущенное слово или выражение"
+              explain: "Soy de Argentina. — Я из Аргентины."
+            - q: "Я из Франции. Soy de ___."
+              a: "Francia"
+              format: "только пропущенное слово или выражение"
+              explain: "Soy de Francia. — Я из Франции."
+            - q: "Я из Италии. Soy de ___."
+              a: "Italia"
+              format: "только пропущенное слово или выражение"
+              explain: "Soy de Italia. — Я из Италии."
+
+  - id: uso_paises_vocab1
+    kind: practice
+    supplemental: true
+    title: "Знакомимся в классе"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["Kyiv"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Ana, ¿___? (откуда ты?)"
+              a: "de dónde eres | de dónde eres tú"
+              explain: "Ana, ¿de dónde eres?"
+            - q: "Yo ___ Madrid. (я из)"
+              a: "soy de"
+              explain: "Yo soy de Madrid."
+            - q: "Киев находится в Украине. Kyiv está en ___. (Украина)"
+              a: "Ucrania"
+              explain: "Kyiv está en Ucrania."
+            - q: "Mi amiga es de ___. (Мексика)"
+              a: "México"
+              explain: "Mi amiga es de México."
+
   - id: drill_plural_hay
     kind: practice
     title: "Тренажёр: множественное число и hay"
@@ -758,6 +864,35 @@ lessons:
             - say: "un bus"
               a: "un bus"
               noaudio: {q: "Напишите по-испански: «один автобус».", a: "un bus"}
+
+  - id: repaso_paises_3
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · американец · где ты живёшь?"
+    goal: "использовать знакомые слова темы «Страны, национальности, языки»"
+    version: 2
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Он американец. Es ___."
+              a: "americano"
+              format: "только пропущенное слово или выражение"
+              explain: "Es americano. — Он американец."
+            - q: "Ли китаец. Li es ___."
+              a: "chino"
+              format: "только пропущенное слово или выражение"
+              explain: "Li es chino. — Ли китаец."
+            - q: "Пьер француз. Pierre es ___."
+              a: "francés"
+              format: "только пропущенное слово или выражение"
+              explain: "Pierre es francés. — Пьер француз."
+            - q: "Где ты живёшь? Я живу в Мадриде. ¿___? Vivo en Madrid."
+              a: "Dónde vives"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Dónde vives? Vivo en Madrid. — Где ты живёшь? Я живу в Мадриде."
 
   - id: reading_cosas
     kind: practice

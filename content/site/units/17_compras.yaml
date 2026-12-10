@@ -164,6 +164,24 @@ lessons:
               a: "590"
               noaudio: {q: "Запишите цифрами: quinientos noventa", a: "590"}
 
+  - id: uso_comida_drill_comida
+    kind: practice
+    supplemental: true
+    title: "Накрываем стол"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["necesito"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Для салата мне нужна вилка. Para la ensalada necesito un ___. (вилка)"
+              a: "tenedor"
+              explain: "Para la ensalada necesito un tenedor."
+
   - id: demostrativos
     kind: grammar
     title: "Este, ese, aquel"
@@ -341,6 +359,85 @@ lessons:
             - say: "Un euro con ochenta."
               options: "1,80 € | 1,08 € | 8,10 €"
               noaudio: {q: "Сколько это: «Un euro con ochenta»?", options: "1,80 € | 1,08 € | 8,10 €"}
+
+  - id: repaso_hora_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · ровно · с... до"
+    goal: "использовать знакомые слова темы «Время и дни недели»"
+    version: 2
+    allow: ["cada"]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "de lunes a viernes"
+              q: "Выберите значение."
+              options: "с понедельника по пятницу | ровно | днём, после обеда; вечером"
+              noaudio: {"q": "Прочитайте «de lunes a viernes». Выберите значение.", "options": "с понедельника по пятницу | ровно | днём, после обеда; вечером"}
+              explain: "de lunes a viernes — с понедельника по пятницу"
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Ровно восемь. Son las ocho ___."
+              a: "en punto"
+              format: "только пропущенное слово или выражение"
+              explain: "Son las ocho en punto. — Ровно восемь."
+            - q: "Днём я учусь. ___ estudio."
+              a: "Por la tarde | Por las tardes"
+              format: "только пропущенное слово или выражение"
+              explain: "Por la tarde estudio. — Днём я учусь."
+            - q: "Я учу испанский каждый день. Estudio español ___."
+              a: "todos los días | cada día"
+              format: "только пропущенное слово или выражение"
+              explain: "Estudio español todos los días. — Я учу испанский каждый день."
+            - q: "Врач принимает с девяти до пяти. Вставьте предлог перед временем окончания. El médico trabaja de nueve ___ cinco."
+              a: "a"
+              format: "только пропущенное слово или выражение"
+              explain: "El médico trabaja de nueve a cinco."
+
+  - id: uso_gustos_vocab_deportes_medios
+    kind: practice
+    supplemental: true
+    title: "Выбираем занятие"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["invierno", "toca", "grupo"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Esta película te va a ___. (очень нравиться, обожать)"
+              a: "encantar"
+              explain: "Esta película te va a encantar."
+            - q: "Este libro te puede ___. (интересовать)"
+              a: "interesar"
+              explain: "Este libro te puede interesar."
+            - q: "Зимой мне нравится кататься на лыжах. En invierno me gusta ___. (кататься на лыжах)"
+              a: "esquiar"
+              explain: "En invierno me gusta esquiar."
+            - q: "Juego al ___ con Ana. (теннис)"
+              a: "tenis"
+              explain: "Juego al tenis con Ana."
+            - q: "Me gusta la ___ porque me encanta el agua. (плавание)"
+              a: "natación"
+              explain: "Me gusta la natación porque me encanta el agua."
+            - q: "Mi tío juega al ___. (гольф)"
+              a: "golf"
+              explain: "Mi tío juega al golf."
+            - q: "Моя сестра играет на пианино. Mi hermana toca el ___. (пианино, фортепиано)"
+              a: "piano"
+              explain: "Mi hermana toca el piano."
+            - q: "Слушаем новую пластинку группы. Escuchamos el nuevo ___ del grupo. (диск, музыкальный альбом)"
+              a: "disco"
+              explain: "Escuchamos el nuevo disco del grupo."
 
   - id: tienda
     kind: dialogue
@@ -554,6 +651,116 @@ lessons:
             - "доллар => el dólar"
             - "форма => la forma"
 
+  - id: escucha_vocab_ropa_ext
+    kind: practice
+    supplemental: true
+    title: "На слух · Собираем чемодан"
+    goal: "понять реплики на тему «Собираем чемодан»"
+    version: 2
+    blocks:
+      - tip: "Один носок — un calcetín. Пара обычно употребляется во множественном числе: los calcetines."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "¿Necesita una bolsa?"
+              q: "Какой перевод подходит?"
+              options: "Вам нужен пакет? | Мой папа носит синий костюм. | Мне нужны чёрные носки."
+              noaudio: {"q": "Прочитайте: «¿Necesita una bolsa?» Какой перевод подходит?", "options": "Вам нужен пакет? | Мой папа носит синий костюм. | Мне нужны чёрные носки."}
+              explain: "¿Necesita una bolsa? — Вам нужен пакет?"
+            - say: "Mi padre lleva un traje azul."
+              q: "Какой перевод подходит?"
+              options: "Мой папа носит синий костюм. | Мне нужны чёрные носки. | Этот красный галстук очень красивый."
+              noaudio: {"q": "Прочитайте: «Mi padre lleva un traje azul.» Какой перевод подходит?", "options": "Мой папа носит синий костюм. | Мне нужны чёрные носки. | Этот красный галстук очень красивый."}
+              explain: "Mi padre lleva un traje azul. — Мой папа носит синий костюм."
+            - say: "Necesito unos calcetines negros."
+              q: "Какой перевод подходит?"
+              options: "Мне нужны чёрные носки. | Этот красный галстук очень красивый. | Эта белая блузка стоит тридцать евро."
+              noaudio: {"q": "Прочитайте: «Necesito unos calcetines negros.» Какой перевод подходит?", "options": "Мне нужны чёрные носки. | Этот красный галстук очень красивый. | Эта белая блузка стоит тридцать евро."}
+              explain: "Necesito unos calcetines negros. — Мне нужны чёрные носки."
+            - say: "Esta corbata roja es muy bonita."
+              q: "Какой перевод подходит?"
+              options: "Этот красный галстук очень красивый. | Эта белая блузка стоит тридцать евро. | Эти ботинки очень удобные."
+              noaudio: {"q": "Прочитайте: «Esta corbata roja es muy bonita.» Какой перевод подходит?", "options": "Этот красный галстук очень красивый. | Эта белая блузка стоит тридцать евро. | Эти ботинки очень удобные."}
+              explain: "Esta corbata roja es muy bonita. — Этот красный галстук очень красивый."
+            - say: "Esta blusa blanca cuesta treinta euros."
+              q: "Какой перевод подходит?"
+              options: "Эта белая блузка стоит тридцать евро. | Эти ботинки очень удобные. | Это стоит пятьдесят долларов."
+              noaudio: {"q": "Прочитайте: «Esta blusa blanca cuesta treinta euros.» Какой перевод подходит?", "options": "Эта белая блузка стоит тридцать евро. | Эти ботинки очень удобные. | Это стоит пятьдесят долларов."}
+              explain: "Esta blusa blanca cuesta treinta euros. — Эта белая блузка стоит тридцать евро."
+            - say: "Estas botas son muy cómodas."
+              q: "Какой перевод подходит?"
+              options: "Эти ботинки очень удобные. | Это стоит пятьдесят долларов. | Мне нравится форма (фасон) этой куртки."
+              noaudio: {"q": "Прочитайте: «Estas botas son muy cómodas.» Какой перевод подходит?", "options": "Эти ботинки очень удобные. | Это стоит пятьдесят долларов. | Мне нравится форма (фасон) этой куртки."}
+              explain: "Estas botas son muy cómodas. — Эти ботинки очень удобные."
+            - say: "Cuesta cincuenta dólares."
+              q: "Какой перевод подходит?"
+              options: "Это стоит пятьдесят долларов. | Мне нравится форма (фасон) этой куртки. | Вам нужен пакет?"
+              noaudio: {"q": "Прочитайте: «Cuesta cincuenta dólares.» Какой перевод подходит?", "options": "Это стоит пятьдесят долларов. | Мне нравится форма (фасон) этой куртки. | Вам нужен пакет?"}
+              explain: "Cuesta cincuenta dólares. — Это стоит пятьдесят долларов."
+            - say: "Me gusta la forma de esta chaqueta."
+              q: "Какой перевод подходит?"
+              options: "Мне нравится форма (фасон) этой куртки. | Вам нужен пакет? | Мой папа носит синий костюм."
+              noaudio: {"q": "Прочитайте: «Me gusta la forma de esta chaqueta.» Какой перевод подходит?", "options": "Мне нравится форма (фасон) этой куртки. | Вам нужен пакет? | Мой папа носит синий костюм."}
+              explain: "Me gusta la forma de esta chaqueta. — Мне нравится форма (фасон) этой куртки."
+
+  - id: uso_gustos_drill_gustos
+    kind: practice
+    supplemental: true
+    title: "Афиша"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["favorito"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Моего любимого актёра зовут Луис. Mi ___ favorito se llama Luis. (актёр)"
+              a: "actor"
+              explain: "Mi actor favorito se llama Luis."
+            - q: "La ___ trabaja en el teatro. (актриса)"
+              a: "actriz"
+              explain: "La actriz trabaja en el teatro."
+
+  - id: repaso_rutina_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · просыпаться · причёсываться"
+    goal: "использовать знакомые слова темы «Мой день»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "Me peino por la mañana."
+              q: "Выберите значение."
+              options: "Я причёсываюсь утром. | просыпаться | зуб"
+              noaudio: {"q": "Прочитайте «Me peino por la mañana.». Выберите значение.", "options": "Я причёсываюсь утром. | просыпаться | зуб"}
+              explain: "Me peino por la mañana. — Я причёсываюсь утром."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Я просыпаюсь в семь. Me ___ a las siete."
+              a: "despierto"
+              format: "только пропущенное слово или выражение"
+              explain: "Me despierto a las siete. — Я просыпаюсь в семь."
+            - q: "Я чищу зубы. Me lavo los ___."
+              a: "dientes"
+              format: "только пропущенное слово или выражение"
+              explain: "Me lavo los dientes. — Я чищу зубы."
+            - q: "Я причёсываюсь утром. Me ___ por la mañana."
+              a: "peino"
+              format: "только пропущенное слово или выражение"
+              explain: "Me peino por la mañana. — Я причёсываюсь утром."
+
   - id: drill_compras
     kind: practice
     title: "Тренажёр: указательные местоимения, цены и покупки"
@@ -633,6 +840,45 @@ lessons:
               sample: "Necesito una camisa azul y unas botas negras para el invierno. También quiero una bolsa nueva. Siempre pago con tarjeta."
               sample_ru: "Мне нужны синяя рубашка и чёрные ботинки на зиму. Ещё я хочу новую сумку. Я всегда плачу картой."
     allow: [compras, vemos, perfecto, compro, pagamos, invierno]
+
+  - id: uso_rutina_vocab_rutina_ext
+    kind: practice
+    supplemental: true
+    title: "Перед работой"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["que", "llegar", "sabe", "reunión", "contesta"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Перед выходом ему нужно надеть пальто. Antes de salir tiene que ___ el abrigo. (надевать (на себя))"
+              a: "ponerse"
+              explain: "Antes de salir tiene que ponerse el abrigo."
+            - q: "Придя домой, он хочет снять обувь. Al llegar quiere ___ los zapatos. (снимать (с себя))"
+              a: "quitarse"
+              explain: "Al llegar quiere quitarse los zapatos."
+            - q: "Después de correr le gusta ___. (купаться, принимать ванну)"
+              a: "bañarse"
+              explain: "Después de correr le gusta bañarse."
+            - q: "Voy a ___ la hora. (смотреть (на что-то))"
+              a: "mirar"
+              explain: "Voy a mirar la hora."
+            - q: "Hoy voy a ___ mi hermana. (помогать (кому-то / сделать что-то))"
+              a: "ayudar a"
+              explain: "Hoy voy a ayudar a mi hermana."
+            - q: "Мой отец умеет преподавать испанский. Mi padre sabe ___ español. (учить (кого-то), преподавать; показывать)"
+              a: "enseñar"
+              explain: "Mi padre sabe enseñar español."
+            - q: "Директор открывает собрание. Речь о женщине. La ___ abre la reunión. (директор)"
+              a: "directora"
+              explain: "La directora abre la reunión."
+            - q: "Секретарь отвечает на звонок. Речь о женщине. La ___ contesta al teléfono. (секретарь (женщина))"
+              a: "secretaria"
+              explain: "La secretaria contesta al teléfono."
 
   - id: chat_compras
     kind: dialogue

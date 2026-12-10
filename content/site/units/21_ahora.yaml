@@ -184,6 +184,63 @@ lessons:
               ru: "Diego: ¿Y el gato? — «Кот спит на диване»."
               extra: [dormiendo]
 
+  - id: escucha_gerundio
+    kind: practice
+    supplemental: true
+    title: "На слух · Звонок в пути"
+    goal: "понять реплики на тему «Звонок в пути»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Ahora mismo estoy en casa."
+              q: "Какой перевод подходит?"
+              options: "Я прямо сейчас дома. | В данный момент я не могу говорить. | Мне нужно подождать."
+              noaudio: {"q": "Прочитайте: «Ahora mismo estoy en casa.» Какой перевод подходит?", "options": "Я прямо сейчас дома. | В данный момент я не могу говорить. | Мне нужно подождать."}
+              explain: "Ahora mismo estoy en casa. — Я прямо сейчас дома."
+            - say: "En este momento no puedo hablar."
+              q: "Какой перевод подходит?"
+              options: "В данный момент я не могу говорить. | Мне нужно подождать. | Я прямо сейчас дома."
+              noaudio: {"q": "Прочитайте: «En este momento no puedo hablar.» Какой перевод подходит?", "options": "В данный момент я не могу говорить. | Мне нужно подождать. | Я прямо сейчас дома."}
+              explain: "En este momento no puedo hablar. — В данный момент я не могу говорить."
+            - say: "Tengo que esperar."
+              q: "Какой перевод подходит?"
+              options: "Мне нужно подождать. | Я прямо сейчас дома. | В данный момент я не могу говорить."
+              noaudio: {"q": "Прочитайте: «Tengo que esperar.» Какой перевод подходит?", "options": "Мне нужно подождать. | Я прямо сейчас дома. | В данный момент я не могу говорить."}
+              explain: "Tengo que esperar. — Мне нужно подождать."
+
+  - id: repaso_salud_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · тело · что у тебя болит?"
+    goal: "использовать знакомые слова темы «Здоровье»"
+    version: 2
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Я мою тело. Me lavo ___."
+              a: "el cuerpo"
+              format: "только пропущенное слово или выражение"
+              explain: "Me lavo el cuerpo. — Я мою тело."
+            - q: "У него длинные руки. Tiene los ___ largos."
+              a: "brazos"
+              format: "только пропущенное слово или выражение"
+              explain: "Tiene los brazos largos. — У него длинные руки."
+            - q: "У меня устала спина. Tengo ___ cansada."
+              a: "la espalda"
+              format: "только пропущенное слово или выражение"
+              explain: "Tengo la espalda cansada. — У меня устала спина."
+            - q: "Что у тебя болит? Спина. ¿___? Me duele la espalda."
+              a: "Qué te duele | Qué te está doliendo"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Qué te duele? Me duele la espalda. — Что у тебя болит? Спина."
+
   - id: llamada
     kind: listening
     title: Телефонный звонок
@@ -270,6 +327,45 @@ lessons:
       - q: ¿Qué está haciendo el hermano de Ana?
         options: "Está durmiendo. | Está cenando. | Está viendo la tele."
         source: llamada
+
+  - id: uso_planes_vocab_aula
+    kind: practice
+    supplemental: true
+    title: "На уроке"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["Entramos", "Apunto", "ñ", "Abrid", "verbo"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Мы входим в класс испанского. Entramos en el ___ de español. (аудитория, класс (ж. р., мн. ч. las aulas))"
+              a: "aula"
+              explain: "Entramos en el aula de español."
+            - q: "La profesora escribe en la ___. (школьная доска)"
+              a: "pizarra"
+              explain: "La profesora escribe en la pizarra."
+            - q: "Я записываю дату в блокнот. Apunto la fecha en mi ___. (тетрадь, блокнот)"
+              a: "libreta"
+              explain: "Apunto la fecha en mi libreta."
+            - q: "Busco la palabra en el ___. (словарь)"
+              a: "diccionario"
+              explain: "Busco la palabra en el diccionario."
+            - q: "Буква ñ есть в испанском алфавите. La ñ está en el ___ español. (алфавит)"
+              a: "abecedario"
+              explain: "La ñ está en el abecedario español."
+            - q: "Откройте книгу на десятой странице. Abrid el libro por la ___ diez. (страница)"
+              a: "página"
+              explain: "Abrid el libro por la página diez."
+            - q: "Напиши фразу с этим глаголом. Escribe una ___ con este verbo. (фраза, предложение)"
+              a: "frase"
+              explain: "Escribe una frase con este verbo."
+            - q: "La palabra «café» lleva ___. (знак ударения (´))"
+              a: "tilde"
+              explain: "La palabra «café» lleva tilde."
 
   - id: drill_ahora
     kind: practice
@@ -361,6 +457,77 @@ lessons:
               sample: "Ahora mismo estoy en casa y estoy estudiando español. Estoy leyendo un texto y tomando una taza de té. Normalmente por la tarde trabajo en la oficina."
               sample_ru: "Прямо сейчас я дома и учу испанский. Я читаю текст и пью чашку чая. Обычно днём я работаю в офисе."
     allow: [diferente, ayer, volvió, mensajes]
+
+  - id: repaso_salud_3
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · температурить · выздоравливай"
+    goal: "использовать знакомые слова темы «Здоровье»"
+    version: 2
+    allow: ["ocurre", "recuperes", "pronto"]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "¿Qué le pasa? Me duele la garganta."
+              q: "Выберите значение."
+              options: "Что с вами? У меня болит горло. | температурить | простуда"
+              noaudio: {"q": "Прочитайте «¿Qué le pasa? Me duele la garganta.». Выберите значение.", "options": "Что с вами? У меня болит горло. | температурить | простуда"}
+              explain: "¿Qué le pasa? Me duele la garganta. — Что с вами? У меня болит горло."
+            - say: "¿Desde cuándo tiene fiebre? Desde el lunes."
+              q: "Выберите значение."
+              options: "С каких пор у вас температура? С понедельника. | температурить | простуда"
+              noaudio: {"q": "Прочитайте «¿Desde cuándo tiene fiebre? Desde el lunes.». Выберите значение.", "options": "С каких пор у вас температура? С понедельника. | температурить | простуда"}
+              explain: "¿Desde cuándo tiene fiebre? Desde el lunes. — С каких пор у вас температура? С понедельника."
+            - say: "Tengo un resfriado. ¡Que te mejores!"
+              q: "Выберите значение."
+              options: "У меня простуда. Выздоравливай! | температурить | простуда"
+              noaudio: {"q": "Прочитайте «Tengo un resfriado. ¡Que te mejores!». Выберите значение.", "options": "У меня простуда. Выздоравливай! | температурить | простуда"}
+              explain: "Tengo un resfriado. ¡Que te mejores! — У меня простуда. Выздоравливай!"
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "У моего сына температура. Mi hijo tiene ___."
+              a: "fiebre"
+              format: "только пропущенное слово или выражение"
+              explain: "Mi hijo tiene fiebre. — У моего сына температура."
+            - q: "У меня простуда. Tengo un ___."
+              a: "resfriado"
+              format: "только пропущенное слово или выражение"
+              explain: "Tengo un resfriado. — У меня простуда."
+            - q: "Что с вами? У меня болит горло. ¿___? Me duele la garganta."
+              a: "Qué le pasa | Qué le ocurre"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Qué le pasa? Me duele la garganta. — Что с вами? У меня болит горло."
+            - q: "С каких пор у вас температура? С понедельника. ¿___ tiene fiebre? Desde el lunes."
+              a: "Desde cuándo"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Desde cuándo tiene fiebre? Desde el lunes. — С каких пор у вас температура? С понедельника."
+            - q: "У меня простуда. Выздоравливай! Tengo un resfriado. ¡___!"
+              a: "Que te mejores | Que te recuperes pronto"
+              format: "только пропущенное слово или выражение"
+              explain: "Tengo un resfriado. ¡Que te mejores! — У меня простуда. Выздоравливай!"
+
+  - id: uso_salud_drill_salud
+    kind: practice
+    supplemental: true
+    title: "Запись на приём"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Me duele una muela. Llamo a la ___. (стоматолог)"
+              a: "dentista"
+              explain: "Me duele una muela. Llamo a la dentista."
 
   - id: chat_ahora
     kind: dialogue

@@ -225,6 +225,45 @@ lessons:
         options: "seguro | idea | segura de"
         explain: "Уверен — seguro."
 
+  - id: uso_me_encuentro_mal_vocab_frases_salud
+    kind: practice
+    supplemental: true
+    title: "Просим помощи"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["herido"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Есть пострадавший. Нам нужно вызвать скорую. Hay un herido. Tenemos que ___. (вызвать скорую помощь)"
+              a: "llamar a una ambulancia | llamar una ambulancia"
+              explain: "Hay un herido. Tenemos que llamar a una ambulancia."
+            - q: "El médico me dice que debo ___. (принимать лекарства)"
+              a: "tomar medicinas"
+              explain: "El médico me dice que debo tomar medicinas."
+            - q: "Cayó al suelo sin ___. (сломать ногу)"
+              a: "romperse la pierna | romperse una pierna"
+              explain: "Cayó al suelo sin romperse la pierna."
+            - q: "Estos zapatos me pueden ___. (причинять вред, делать больно)"
+              a: "hacer daño"
+              explain: "Estos zapatos me pueden hacer daño."
+            - q: "Después de la fiebre está ___. (слабый)"
+              a: "débil"
+              explain: "Después de la fiebre está débil."
+            - q: "Hoy me encuentro ___. (очень плохо, ужасно)"
+              a: "fatal"
+              explain: "Hoy me encuentro fatal."
+            - q: "La enfermera me toma la ___. (температура)"
+              a: "temperatura"
+              explain: "La enfermera me toma la temperatura."
+            - q: "Hay que ___ la temperatura otra vez. (иметь рост, измерять)"
+              a: "medir"
+              explain: "Hay que medir la temperatura otra vez."
+
   - id: deseos
     kind: grammar
     title: "Me gustaría, sueño con…"
@@ -312,6 +351,40 @@ lessons:
         explain: "Algún día — когда-нибудь (в будущем)."
         skill: deseos
 
+  - id: repaso_mi_trabajo_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · начать · договор"
+    goal: "использовать знакомые слова темы «Mi trabajo, mis estudios — работа и учёба»"
+    version: 2
+    allow: ["em", "vo"]
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "В сентябре хочу начать учить испанский. En septiembre quiero ___ estudiar español."
+              a: "empezar a | comenzar a"
+              format: "только пропущенное слово или выражение"
+              explain: "En septiembre quiero empezar a estudiar español."
+            - q: "Врач посоветовал мне бросить курить. El médico me recomienda ___ fumar."
+              a: "dejar de"
+              format: "только пропущенное слово или выражение"
+              explain: "El médico me recomienda dejar de fumar."
+            - q: "Хочу снова увидеть этот город. Quiero ___ ver esta ciudad."
+              a: "volver a"
+              format: "только пропущенное слово или выражение"
+              explain: "Quiero volver a ver esta ciudad."
+            - q: "Я работаю в туристической компании. Trabajo en una ___ de turismo."
+              a: "empresa"
+              format: "только пропущенное слово или выражение"
+              explain: "Trabajo en una empresa de turismo. — Я работаю в туристической компании."
+            - q: "У меня контракт на год. Tengo un ___ de un año."
+              a: "contrato"
+              format: "только пропущенное слово или выражение"
+              explain: "Tengo un contrato de un año. — У меня контракт на год."
+
   - id: fiestas
     kind: dialogue
     title: "¿Cómo celebráis la Navidad?"
@@ -326,7 +399,13 @@ lessons:
       - "🍇 las uvas [у́бас] — виноград {forms: uva} :: En Nochevieja comemos doce uvas. — В новогоднюю ночь едим двенадцать виноградин."
     forms: [comerlas]
     blocks:
-      - learn: [la Navidad, la Nochevieja, los Reyes Magos, celebrar, el puente, las uvas]
+      - learn: ["la Navidad", "la Nochevieja", "los Reyes Magos"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["la Navidad — Рождество", "la Nochevieja — новогодняя ночь (31 декабря)", "los Reyes Magos — волхвы; праздник 6 января"]
+      - learn: ["celebrar", "el puente", "las uvas"]
       - "Том спрашивает Лусию об испанских праздниках."
       - dialogue:
           id: navidad
@@ -407,6 +486,45 @@ lessons:
                   any: [celebramos, celebro, celebran, navidad, nochevieja, año nuevo, cumpleaños, fiesta]
               sample: "En Ucrania celebramos el Año Nuevo con toda la familia. Cenamos muchos platos y a las doce abrimos una botella. Este año pienso celebrar la Nochevieja en Madrid con mis amigos."
               sample_ru: "В Украине мы встречаем Новый год всей семьёй. Готовим много блюд, а в полночь открываем бутылку. В этом году собираюсь встречать его в Мадриде с друзьями."
+
+  - id: uso_de_compras_vocab_ropa_invierno
+    kind: practice
+    supplemental: true
+    title: "Одежда в поездку"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["visera", "lana", "ala", "seda"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Llevo una ___ corta. (куртка, пуховик)"
+              a: "cazadora"
+              explain: "Llevo una cazadora corta."
+            - q: "Я надеваю кепку с козырьком. Me pongo una ___ con visera. (кепка)"
+              a: "gorra"
+              explain: "Me pongo una gorra con visera."
+            - q: "Для снега я предпочитаю шерстяную шапку. Para la nieve prefiero un ___ de lana. (шапка)"
+              a: "gorro"
+              explain: "Para la nieve prefiero un gorro de lana."
+            - q: "У летней шляпы широкие поля. El ___ de verano tiene el ala ancha. (шляпа)"
+              a: "sombrero"
+              explain: "El sombrero de verano tiene el ala ancha."
+            - q: "Me pongo una ___ en el cuello. (шарф)"
+              a: "bufanda"
+              explain: "Me pongo una bufanda en el cuello."
+            - q: "Я ношу шёлковый платок. Llevo un ___ de seda. (платок)"
+              a: "pañuelo"
+              explain: "Llevo un pañuelo de seda."
+            - q: "Solo encuentro un ___ para la mano izquierda. (перчатка)"
+              a: "guante"
+              explain: "Solo encuentro un guante para la mano izquierda."
+            - q: "Tengo arena en la ___. (сандалия)"
+              a: "sandalia"
+              explain: "Tengo arena en la sandalia."
 
   - id: lectura
     kind: reading
@@ -491,6 +609,55 @@ lessons:
                   re: "\\bsi \\w+"
               sample: "En mi país, en Nochevieja la gente cena mucho y a las doce todos abren los regalos. Si llevas ropa nueva esa noche, vas a tener un buen año."
               sample_ru: "В моей стране в новогоднюю ночь много едят, а в полночь все открывают подарки. Если надеть в эту ночь что-то новое, год будет хорошим."
+
+  - id: repaso_mi_trabajo_4
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · провалить · детская больница"
+    goal: "использовать знакомые слова темы «Mi trabajo, mis estudios — работа и учёба»"
+    version: 2
+    allow: ["motivación"]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "Escribo una carta de presentación."
+              q: "Выберите значение."
+              options: "Я пишу сопроводительное письмо. | провалить (экзамен) | школа (старшие классы)"
+              noaudio: {"q": "Прочитайте «Escribo una carta de presentación.». Выберите значение.", "options": "Я пишу сопроводительное письмо. | провалить (экзамен) | школа (старшие классы)"}
+              explain: "Escribo una carta de presentación. — Я пишу сопроводительное письмо."
+            - say: "Trabajo en un hospital infantil."
+              q: "Выберите значение."
+              options: "Я работаю в детской больнице. | провалить (экзамен) | школа (старшие классы)"
+              noaudio: {"q": "Прочитайте «Trabajo en un hospital infantil.». Выберите значение.", "options": "Я работаю в детской больнице. | провалить (экзамен) | школа (старшие классы)"}
+              explain: "Trabajo en un hospital infantil. — Я работаю в детской больнице."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Я завалил математику. ___ matemáticas."
+              a: "Suspendí"
+              format: "только пропущенное слово или выражение"
+              explain: "Suspendí matemáticas. — Я завалил математику."
+            - q: "В старших классах я много учился. En ___ estudiaba mucho."
+              a: "el instituto"
+              format: "только пропущенное слово или выражение"
+              explain: "En el instituto estudiaba mucho. — В старших классах я много учился."
+            - q: "Я хожу на курс испанского. Hago un ___ de español."
+              a: "curso"
+              format: "только пропущенное слово или выражение"
+              explain: "Hago un curso de español. — Я хожу на курс испанского."
+            - q: "Я пишу сопроводительное письмо. Escribo una ___."
+              a: "carta de presentación | carta de motivación"
+              format: "только пропущенное слово или выражение"
+              explain: "Escribo una carta de presentación. — Я пишу сопроводительное письмо."
+            - q: "Я работаю в детской больнице. Trabajo en un ___."
+              a: "hospital infantil"
+              format: "только пропущенное слово или выражение"
+              explain: "Trabajo en un hospital infantil. — Я работаю в детской больнице."
 
   - id: mision
     kind: practice
@@ -590,6 +757,45 @@ lessons:
               sample: "Este verano pienso ir a Mallorca con mi amiga Olga, del diez al diecisiete de julio. Ya hemos reservado un hotel cerca de la playa. Tengo muchas ganas de nadar en el mar y de comer pescado fresco. También me gustaría visitar Palma y su catedral. Si llueve, vamos a ir a los museos o a un café del centro."
               sample_ru: "Этим летом собираюсь на Майорку с подругой Ольгой, с десятого по семнадцатое июля. Мы уже забронировали гостиницу у пляжа. Очень хочется поплавать в море и поесть свежей рыбы. Ещё хотела бы посмотреть Пальму и её собор. Если пойдёт дождь, пойдём в музеи или в кафе в центре."
 
+  - id: uso_la_gente_vocab_caracter_a2
+    kind: practice
+    supplemental: true
+    title: "Описываем новых знакомых"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["conversación", "fácilmente", "extraño"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Разговор был очень приятный. Fue una conversación muy ___. (приятный)"
+              a: "agradable"
+              explain: "Fue una conversación muy agradable."
+            - q: "El viaje fue ___ por el ruido. (неприятный)"
+              a: "desagradable"
+              explain: "El viaje fue desagradable por el ruido."
+            - q: "Desde aquí hay una vista ___. (красивый, прекрасный)"
+              a: "hermosa"
+              explain: "Desde aquí hay una vista hermosa."
+            - q: "Mi hermana tiene el pelo rojo: es ___. (рыжий / рыжая)"
+              a: "pelirroja"
+              explain: "Mi hermana tiene el pelo rojo: es pelirroja."
+            - q: "¡Qué ___ es este gato! (милый, симпатичный)"
+              a: "mono"
+              explain: "¡Qué mono es este gato!"
+            - q: "Ана легко заводит друзей: она общительная. Ana hace amigos fácilmente: es ___. (общительный)"
+              a: "sociable"
+              explain: "Ana hace amigos fácilmente: es sociable."
+            - q: "Fue muy ___ al pedir ayuda. (смелый)"
+              a: "valiente"
+              explain: "Fue muy valiente al pedir ayuda."
+            - q: "Es ___ que llegue tarde. (странный, редкий)"
+              a: "raro | extraño"
+              explain: "Es raro que llegue tarde."
+
   - id: vocab_tiempo_fiestas
     kind: vocab
     title: "Погода для планов и праздники"
@@ -606,7 +812,13 @@ lessons:
       - "🌟 de maravilla [дэ мараби́йя] — чудесно, замечательно :: Las vacaciones en Mallorca fueron de maravilla. — Отпуск на Майорке прошёл чудесно."
     blocks:
       - "Планы на отпуск и праздники всегда зависят от погоды и календаря: туман, гроза, солнечный день, Сочельник и «чудесно»."
-      - learn: [la niebla, la tormenta, caluroso/a, lluvioso/a, soleado/a, el festivo, la Nochebuena, de maravilla]
+      - learn: ["la niebla", "la tormenta", "caluroso/a", "lluvioso/a"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["la niebla — туман", "la tormenta — гроза", "caluroso/a — жаркий", "lluvioso/a — дождливый"]
+      - learn: ["soleado/a", "el festivo", "la Nochebuena", "de maravilla"]
       - match:
           title: Соедините пары
           pairs:
@@ -649,6 +861,40 @@ lessons:
               explain: "Caluroso — жаркий."
     allow: [nubes, excursión]
 
+  - id: repaso_la_gente_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · ладить · характер"
+    goal: "использовать знакомые слова темы «La gente — люди»"
+    version: 2
+    allow: ["ll"]
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Важно ладить с коллегами. Es importante ___ con los compañeros."
+              a: "llevarse bien | llevarse muy bien"
+              format: "только пропущенное слово или выражение"
+              explain: "Es importante llevarse bien con los compañeros."
+            - q: "Она очень щедрая с друзьями. Es muy ___ con sus amigos."
+              a: "generosa"
+              format: "только пропущенное слово или выражение"
+              explain: "Es muy generosa con sus amigos. — Она очень щедрая с друзьями."
+            - q: "Мой учитель очень терпеливый. Mi profesor es muy ___."
+              a: "paciente"
+              format: "только пропущенное слово или выражение"
+              explain: "Mi profesor es muy paciente. — Мой учитель очень терпеливый."
+            - q: "Она очень весёлая девушка. Es una chica muy ___."
+              a: "alegre"
+              format: "только пропущенное слово или выражение"
+              explain: "Es una chica muy alegre. — Она очень весёлая девушка."
+            - q: "У него хороший характер. Tiene buen ___."
+              a: "carácter"
+              format: "только пропущенное слово или выражение"
+              explain: "Tiene buen carácter. — У него хороший характер."
+
   - id: vocab_conectores_a2
     kind: vocab
     title: "Связки речи и уточнения"
@@ -665,7 +911,13 @@ lessons:
       - "👥 los demás [лос дэма́с] — остальные :: Yo voy en tren y los demás vienen en coche. — Я еду на поезде, а остальные едут на машине."
     blocks:
       - "Эти 8 связок превращают короткие фразы в свободную, взрослую речь: **aunque**, **además**, **además de**, **sin embargo**, **quizás**, **cualquier**, **los demás**."
-      - learn: [quizás, aunque, además, además de, sin embargo, contra, cualquier, los demás]
+      - learn: ["quizás", "aunque", "además", "además de"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["quizás — возможно, может быть", "aunque — хотя", "además — к тому же, кроме того", "además de — кроме"]
+      - learn: ["sin embargo", "contra", "cualquier", "los demás"]
       - match:
           title: Соедините пары
           pairs:
@@ -706,6 +958,197 @@ lessons:
             - q: "однако, тем не менее"
               a: "sin embargo | Sin embargo"
               explain: "Sin embargo — однако."
+
+  - id: escucha_vocab_tiempo_fiestas
+    kind: practice
+    supplemental: true
+    title: "На слух · Праздники и погода"
+    goal: "понять реплики на тему «Праздники и погода»"
+    version: 2
+    blocks:
+      - tip: "Caluroso и lluvioso описывают характер дня или сезона; согласуйте их с существительным."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Por la mañana había mucha niebla en la carretera."
+              q: "Какой перевод подходит?"
+              options: "Утром на дороге был сильный туман. | Если будет гроза, мы останемся в отеле. | Июль — очень жаркий месяц в Севилье."
+              noaudio: {"q": "Прочитайте: «Por la mañana había mucha niebla en la carretera.» Какой перевод подходит?", "options": "Утром на дороге был сильный туман. | Если будет гроза, мы останемся в отеле. | Июль — очень жаркий месяц в Севилье."}
+              explain: "Por la mañana había mucha niebla en la carretera. — Утром на дороге был сильный туман."
+            - say: "Si hay tormenta, nos quedamos en el hotel."
+              q: "Какой перевод подходит?"
+              options: "Если будет гроза, мы останемся в отеле. | Июль — очень жаркий месяц в Севилье. | Осень на севере обычно бывает дождливой."
+              noaudio: {"q": "Прочитайте: «Si hay tormenta, nos quedamos en el hotel.» Какой перевод подходит?", "options": "Если будет гроза, мы останемся в отеле. | Июль — очень жаркий месяц в Севилье. | Осень на севере обычно бывает дождливой."}
+              explain: "Si hay tormenta, nos quedamos en el hotel. — Если будет гроза, мы останемся в отеле."
+            - say: "Julio es un mes muy caluroso en Sevilla."
+              q: "Какой перевод подходит?"
+              options: "Июль — очень жаркий месяц в Севилье. | Осень на севере обычно бывает дождливой. | Если завтра будет солнечный день, пойдём на пляж."
+              noaudio: {"q": "Прочитайте: «Julio es un mes muy caluroso en Sevilla.» Какой перевод подходит?", "options": "Июль — очень жаркий месяц в Севилье. | Осень на севере обычно бывает дождливой. | Если завтра будет солнечный день, пойдём на пляж."}
+              explain: "Julio es un mes muy caluroso en Sevilla. — Июль — очень жаркий месяц в Севилье."
+            - say: "El otoño en el norte suele ser lluvioso."
+              q: "Какой перевод подходит?"
+              options: "Осень на севере обычно бывает дождливой. | Если завтра будет солнечный день, пойдём на пляж. | В пятницу праздничный день, и у нас длинные выходные."
+              noaudio: {"q": "Прочитайте: «El otoño en el norte suele ser lluvioso.» Какой перевод подходит?", "options": "Осень на севере обычно бывает дождливой. | Если завтра будет солнечный день, пойдём на пляж. | В пятницу праздничный день, и у нас длинные выходные."}
+              explain: "El otoño en el norte suele ser lluvioso. — Осень на севере обычно бывает дождливой."
+            - say: "Si mañana hace un día soleado, vamos a la playa."
+              q: "Какой перевод подходит?"
+              options: "Если завтра будет солнечный день, пойдём на пляж. | В пятницу праздничный день, и у нас длинные выходные. | В Испании Сочельник отмечают семейным ужином."
+              noaudio: {"q": "Прочитайте: «Si mañana hace un día soleado, vamos a la playa.» Какой перевод подходит?", "options": "Если завтра будет солнечный день, пойдём на пляж. | В пятницу праздничный день, и у нас длинные выходные. | В Испании Сочельник отмечают семейным ужином."}
+              explain: "Si mañana hace un día soleado, vamos a la playa. — Если завтра будет солнечный день, пойдём на пляж."
+            - say: "El viernes es festivo y tenemos puente."
+              q: "Какой перевод подходит?"
+              options: "В пятницу праздничный день, и у нас длинные выходные. | В Испании Сочельник отмечают семейным ужином. | Отпуск на Майорке прошёл чудесно."
+              noaudio: {"q": "Прочитайте: «El viernes es festivo y tenemos puente.» Какой перевод подходит?", "options": "В пятницу праздничный день, и у нас длинные выходные. | В Испании Сочельник отмечают семейным ужином. | Отпуск на Майорке прошёл чудесно."}
+              explain: "El viernes es festivo y tenemos puente. — В пятницу праздничный день, и у нас длинные выходные."
+            - say: "En España la Nochebuena se celebra con una cena familiar."
+              q: "Какой перевод подходит?"
+              options: "В Испании Сочельник отмечают семейным ужином. | Отпуск на Майорке прошёл чудесно. | Утром на дороге был сильный туман."
+              noaudio: {"q": "Прочитайте: «En España la Nochebuena se celebra con una cena familiar.» Какой перевод подходит?", "options": "В Испании Сочельник отмечают семейным ужином. | Отпуск на Майорке прошёл чудесно. | Утром на дороге был сильный туман."}
+              explain: "En España la Nochebuena se celebra con una cena familiar. — В Испании Сочельник отмечают семейным ужином."
+            - say: "Las vacaciones en Mallorca fueron de maravilla."
+              q: "Какой перевод подходит?"
+              options: "Отпуск на Майорке прошёл чудесно. | Утром на дороге был сильный туман. | Если будет гроза, мы останемся в отеле."
+              noaudio: {"q": "Прочитайте: «Las vacaciones en Mallorca fueron de maravilla.» Какой перевод подходит?", "options": "Отпуск на Майорке прошёл чудесно. | Утром на дороге был сильный туман. | Если будет гроза, мы останемся в отеле."}
+              explain: "Las vacaciones en Mallorca fueron de maravilla. — Отпуск на Майорке прошёл чудесно."
+
+  - id: escucha_vocab_conectores_a2
+    kind: practice
+    supplemental: true
+    title: "На слух · Уточняем планы"
+    goal: "понять реплики на тему «Уточняем планы»"
+    version: 2
+    blocks:
+      - tip: "Además добавляет новую мысль. После además de назовите того или то, что добавляете."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Quizás vamos a Valencia este puente."
+              q: "Какой перевод подходит?"
+              options: "Возможно, мы поедем в Валенсию в эти длинные выходные. | Мы вышли погулять, хотя было немного прохладно. | Город прекрасный, и, к тому же, еда недорогая."
+              noaudio: {"q": "Прочитайте: «Quizás vamos a Valencia este puente.» Какой перевод подходит?", "options": "Возможно, мы поедем в Валенсию в эти длинные выходные. | Мы вышли погулять, хотя было немного прохладно. | Город прекрасный, и, к тому же, еда недорогая."}
+              explain: "Quizás vamos a Valencia este puente. — Возможно, мы поедем в Валенсию в эти длинные выходные."
+            - say: "Salimos a pasear aunque hacía un poco de frío."
+              q: "Какой перевод подходит?"
+              options: "Мы вышли погулять, хотя было немного прохладно. | Город прекрасный, и, к тому же, еда недорогая. | Кроме испанского, я учу английский."
+              noaudio: {"q": "Прочитайте: «Salimos a pasear aunque hacía un poco de frío.» Какой перевод подходит?", "options": "Мы вышли погулять, хотя было немного прохладно. | Город прекрасный, и, к тому же, еда недорогая. | Кроме испанского, я учу английский."}
+              explain: "Salimos a pasear aunque hacía un poco de frío. — Мы вышли погулять, хотя было немного прохладно."
+            - say: "La ciudad es preciosa y, además, la comida es barata."
+              q: "Какой перевод подходит?"
+              options: "Город прекрасный, и, к тому же, еда недорогая. | Кроме испанского, я учу английский. | Я хотел пойти на пляж; однако начался дождь."
+              noaudio: {"q": "Прочитайте: «La ciudad es preciosa y, además, la comida es barata.» Какой перевод подходит?", "options": "Город прекрасный, и, к тому же, еда недорогая. | Кроме испанского, я учу английский. | Я хотел пойти на пляж; однако начался дождь."}
+              explain: "La ciudad es preciosa y, además, la comida es barata. — Город прекрасный, и, к тому же, еда недорогая."
+            - say: "Además de español, estudio inglés."
+              q: "Какой перевод подходит?"
+              options: "Кроме испанского, я учу английский. | Я хотел пойти на пляж; однако начался дождь. | Я ничего не имею против этого плана."
+              noaudio: {"q": "Прочитайте: «Además de español, estudio inglés.» Какой перевод подходит?", "options": "Кроме испанского, я учу английский. | Я хотел пойти на пляж; однако начался дождь. | Я ничего не имею против этого плана."}
+              explain: "Además de español, estudio inglés. — Кроме испанского, я учу английский."
+            - say: "Quería ir a la playa; sin embargo, empezó a llover."
+              q: "Какой перевод подходит?"
+              options: "Я хотел пойти на пляж; однако начался дождь. | Я ничего не имею против этого плана. | Мы можем встретиться в любой день недели."
+              noaudio: {"q": "Прочитайте: «Quería ir a la playa; sin embargo, empezó a llover.» Какой перевод подходит?", "options": "Я хотел пойти на пляж; однако начался дождь. | Я ничего не имею против этого плана. | Мы можем встретиться в любой день недели."}
+              explain: "Quería ir a la playa; sin embargo, empezó a llover. — Я хотел пойти на пляж; однако начался дождь."
+            - say: "No tengo nada contra ese plan."
+              q: "Какой перевод подходит?"
+              options: "Я ничего не имею против этого плана. | Мы можем встретиться в любой день недели. | Я еду на поезде, а остальные едут на машине."
+              noaudio: {"q": "Прочитайте: «No tengo nada contra ese plan.» Какой перевод подходит?", "options": "Я ничего не имею против этого плана. | Мы можем встретиться в любой день недели. | Я еду на поезде, а остальные едут на машине."}
+              explain: "No tengo nada contra ese plan. — Я ничего не имею против этого плана."
+            - say: "Podemos quedar cualquier día de la semana."
+              q: "Какой перевод подходит?"
+              options: "Мы можем встретиться в любой день недели. | Я еду на поезде, а остальные едут на машине. | Возможно, мы поедем в Валенсию в эти длинные выходные."
+              noaudio: {"q": "Прочитайте: «Podemos quedar cualquier día de la semana.» Какой перевод подходит?", "options": "Мы можем встретиться в любой день недели. | Я еду на поезде, а остальные едут на машине. | Возможно, мы поедем в Валенсию в эти длинные выходные."}
+              explain: "Podemos quedar cualquier día de la semana. — Мы можем встретиться в любой день недели."
+            - say: "Yo voy en tren y los demás vienen en coche."
+              q: "Какой перевод подходит?"
+              options: "Я еду на поезде, а остальные едут на машине. | Возможно, мы поедем в Валенсию в эти длинные выходные. | Мы вышли погулять, хотя было немного прохладно."
+              noaudio: {"q": "Прочитайте: «Yo voy en tren y los demás vienen en coche.» Какой перевод подходит?", "options": "Я еду на поезде, а остальные едут на машине. | Возможно, мы поедем в Валенсию в эти длинные выходные. | Мы вышли погулять, хотя было немного прохладно."}
+              explain: "Yo voy en tren y los demás vienen en coche. — Я еду на поезде, а остальные едут на машине."
+
+  - id: repaso_la_gente_3
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · казаться · влюбиться"
+    goal: "использовать знакомые слова темы «La gente — люди»"
+    version: 2
+    allow: ["pa"]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "Vivo con mi pareja."
+              q: "Выберите значение."
+              options: "Я живу со своим партнёром. | казаться | искренний, честный"
+              noaudio: {"q": "Прочитайте «Vivo con mi pareja.». Выберите значение.", "options": "Я живу со своим партнёром. | казаться | искренний, честный"}
+              explain: "Vivo con mi pareja. — Я живу со своим партнёром."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Поначалу эта работа может показаться трудной. Al principio este trabajo puede ___ difícil."
+              a: "parecer"
+              format: "только пропущенное слово или выражение"
+              explain: "Al principio este trabajo puede parecer difícil."
+            - q: "Она очень искренняя подруга. Es una amiga muy ___."
+              a: "sincera"
+              format: "только пропущенное слово или выражение"
+              explain: "Es una amiga muy sincera. — Она очень искренняя подруга."
+            - q: "Твои дети очень вежливые. Tus hijos son muy ___."
+              a: "educados"
+              format: "только пропущенное слово или выражение"
+              explain: "Tus hijos son muy educados. — Твои дети очень вежливые."
+            - q: "Я живу со своим партнёром. Vivo con mi ___."
+              a: "pareja"
+              format: "только пропущенное слово или выражение"
+              explain: "Vivo con mi pareja. — Я живу со своим партнёром."
+            - q: "Я влюбилась в него в поездке. Me ___ de él en un viaje."
+              a: "enamoré"
+              format: "только пропущенное слово или выражение"
+              explain: "Me enamoré de él en un viaje. — Я влюбилась в него в поездке."
+
+  - id: uso_la_gente_vocab_afecto_trato
+    kind: practice
+    supplemental: true
+    title: "Письмо близким"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["acercó"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Придя домой, он подошёл поцеловать маму. Al llegar se acercó para ___ a su madre. (целовать)"
+              a: "besar"
+              explain: "Al llegar se acercó para besar a su madre."
+            - q: "Me gustaría ___ a mi hermano. (обнимать)"
+              a: "abrazar"
+              explain: "Me gustaría abrazar a mi hermano."
+            - q: "Hay que ___ las ideas de otros. (уважать)"
+              a: "respetar"
+              explain: "Hay que respetar las ideas de otros."
+            - q: "Prefiero decir la verdad a ___. (врать, говорить неправду)"
+              a: "mentir"
+              explain: "Prefiero decir la verdad a mentir."
+            - q: "Es difícil ___ la vida sin teléfono. (представлять себе, воображать)"
+              a: "imaginar"
+              explain: "Es difícil imaginar la vida sin teléfono."
+            - q: "Gracias por tu ___. (дорогой, дорогая (обращение))"
+              a: "cariño"
+              explain: "Gracias por tu cariño."
+            - q: "Termino la carta: «___». (целую (в конце письма))"
+              a: "muchos besos"
+              explain: "Termino la carta: «muchos besos»."
+            - q: "¡___ a nuestra casa, Ana! (добро пожаловать, желанный)"
+              a: "Bienvenida"
+              explain: "¡Bienvenida a nuestra casa, Ana!"
 
   - id: drill_planes
     kind: practice

@@ -779,6 +779,7 @@ def lesson_data(lesson: Lesson, cards: dict[str, WordCard], lexicon=None) -> dic
         "kind": lesson.kind, "kindLabel": lesson.kind_label, "emoji": lesson.kind_emoji,
         "title": plain(lesson.title), "goal": plain(lesson.goal), "scripted": lesson.scripted,
         "version": lesson.version, "check": lesson.check,
+        **({"supplemental": True} if lesson.supplemental else {}),
         "words": [_word(item, cards.get(item.key), unknown) for item in lesson.vocab],
         "blocks": blocks,
         "quiz": [{"q": plain(q.question), "options": [plain(o) for o in q.options], "correct": q.correct,

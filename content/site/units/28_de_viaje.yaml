@@ -446,6 +446,45 @@ lessons:
         skill: aeropuerto
         free: true
 
+  - id: uso_espanol_y_yo_vocab_acciones_estudio
+    kind: practice
+    supplemental: true
+    title: "Проверяем тетрадь"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["dibujo"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Voy a ___ el teléfono. (записывать, помечать)"
+              a: "apuntar"
+              explain: "Voy a apuntar el teléfono."
+            - q: "Tengo que ___ los verbos. (повторять, проверять)"
+              a: "repasar"
+              explain: "Tengo que repasar los verbos."
+            - q: "¿Puedes ___ mi texto? (исправлять)"
+              a: "corregir"
+              explain: "¿Puedes corregir mi texto?"
+            - q: "Quiero ___ esta palabra. (стирать, удалять)"
+              a: "borrar"
+              explain: "Quiero borrar esta palabra."
+            - q: "Hay que ___ la frase en la libreta. (копировать, списывать)"
+              a: "copiar"
+              explain: "Hay que copiar la frase en la libreta."
+            - q: "¿Puede ___ la página? (указывать, показывать)"
+              a: "indicar"
+              explain: "¿Puede indicar la página?"
+            - q: "Я покажу тебе мой рисунок. Te voy a ___ mi dibujo. (показывать)"
+              a: "mostrar"
+              explain: "Te voy a mostrar mi dibujo."
+            - q: "No quiero ___ a clase. (отсутствовать (faltar a); не хватать)"
+              a: "faltar"
+              explain: "No quiero faltar a clase."
+
   - id: ir_irse
     kind: grammar
     title: "Voy, me voy: ir, irse и предлоги пути"
@@ -635,7 +674,13 @@ lessons:
             - "Irina: Muchas gracias. | Большое спасибо."
             - "Recepcionista: Aquí tiene la llave. ¿Me deja su pasaporte, por favor? | Вот ключ. Дадите ваш паспорт, пожалуйста?"
             - "Irina: Sí, aquí lo tiene. | Да, вот он."
-      - learn: [la reserva, a nombre de, individual / doble, incluido/a, la planta, el ascensor]
+      - learn: ["la reserva", "a nombre de", "individual / doble"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["la reserva — бронь, бронирование", "a nombre de — на имя", "individual / doble — одноместный / двухместный"]
+      - learn: ["incluido/a", "la planta", "el ascensor"]
       - choose:
           title: Поняли?
           source: recepcion
@@ -742,6 +787,89 @@ lessons:
         explain: "О технике — funcionar."
         skill: hotel
         free: true
+
+  - id: repaso_una_vida_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · писать красками · двести"
+    goal: "использовать знакомые слова темы «Una vida — рассказ о жизни»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "ciento veinte"
+              q: "Выберите значение."
+              options: "сто двадцать | писать красками, рисовать | картина"
+              noaudio: {"q": "Прочитайте «ciento veinte». Выберите значение.", "options": "сто двадцать | писать красками, рисовать | картина"}
+              explain: "ciento veinte — сто двадцать"
+            - say: "doscientos euros"
+              q: "Выберите значение."
+              options: "двести евро | писать красками, рисовать | картина"
+              noaudio: {"q": "Прочитайте «doscientos euros». Выберите значение.", "options": "двести евро | писать красками, рисовать | картина"}
+              explain: "doscientos euros — двести евро"
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Он написал много картин. ___ muchos cuadros."
+              a: "Pintó"
+              format: "только пропущенное слово или выражение"
+              explain: "Pintó muchos cuadros. — Он написал много картин."
+            - q: "Это картина Пикассо. Es un ___ de Picasso."
+              a: "cuadro"
+              format: "только пропущенное слово или выражение"
+              explain: "Es un cuadro de Picasso. — Это картина Пикассо."
+            - q: "Это очень известная художница. Es una pintora muy ___."
+              a: "famosa"
+              format: "только пропущенное слово или выражение"
+              explain: "Es una pintora muy famosa. — Это очень известная художница."
+            - q: "сто двадцать ___ veinte"
+              a: "ciento"
+              format: "только пропущенное слово или выражение"
+              explain: "ciento veinte — сто двадцать"
+
+  - id: uso_ayer_vocab_diversion
+    kind: practice
+    supplemental: true
+    title: "На празднике"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["Era", "Oí", "imposible"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Pablo cuenta un ___. (анекдот)"
+              a: "chiste"
+              explain: "Pablo cuenta un chiste."
+            - q: "Это была шутка, такого на самом деле не случилось. Era una ___, no pasó de verdad. (шутка)"
+              a: "broma"
+              explain: "Era una broma, no pasó de verdad."
+            - q: "Я услышал её смех из кухни. Oí su ___ desde la cocina. (смех)"
+              a: "risa"
+              explain: "Oí su risa desde la cocina."
+            - q: "С ним невозможно не смеяться. Es imposible no ___ con él. (смеяться)"
+              a: "reírse"
+              explain: "Es imposible no reírse con él."
+            - q: "La foto me hace ___. (улыбаться)"
+              a: "sonreír"
+              explain: "La foto me hace sonreír."
+            - q: "Tiene una ___ muy bonita. (улыбка)"
+              a: "sonrisa"
+              explain: "Tiene una sonrisa muy bonita."
+            - q: "Los niños vienen para ___. (веселиться, хорошо проводить время)"
+              a: "divertirse"
+              explain: "Los niños vienen para divertirse."
+            - q: "¡Una tarde de ___ para todos! (развлечение, веселье)"
+              a: "diversión"
+              explain: "¡Una tarde de diversión para todos!"
 
   - id: lectura
     kind: reading
@@ -965,6 +1093,78 @@ lessons:
                 sample_ru: "Есть лифт?"
             - say: "Claro. ¡Buenas noches! | Конечно. Доброй ночи!"
 
+  - id: repaso_una_vida_4
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · век · свадьба"
+    goal: "использовать знакомые слова темы «Una vida — рассказ о жизни»"
+    version: 2
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Пикассо — художник двадцатого века. Picasso es un pintor del ___ veinte."
+              a: "siglo"
+              format: "только пропущенное слово или выражение"
+              explain: "Picasso es un pintor del siglo veinte. — Пикассо — художник двадцатого века."
+            - q: "Я вырос в деревне. ___ en un pueblo."
+              a: "Crecí"
+              format: "только пропущенное слово или выражение"
+              explain: "Crecí en un pueblo. — Я вырос в деревне."
+            - q: "Я переехал в Мадрид в 2020 году. Me ___ a Madrid en 2020."
+              a: "mudé"
+              format: "только пропущенное слово или выражение"
+              explain: "Me mudé a Madrid en 2020. — Я переехал в Мадрид в 2020 году."
+            - q: "Мои родители поженились в 1988 году. Mis padres se ___ en 1988."
+              a: "casaron"
+              format: "только пропущенное слово или выражение"
+              explain: "Mis padres se casaron en 1988. — Мои родители поженились в 1988 году."
+            - q: "Это была очень красивая свадьба. Fue una ___ muy bonita."
+              a: "boda"
+              format: "только пропущенное слово или выражение"
+              explain: "Fue una boda muy bonita. — Это была очень красивая свадьба."
+
+  - id: uso_una_vida_vocab_decisiones
+    kind: practice
+    supplemental: true
+    title: "Собеседование"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["cursos", "entrevista", "carta"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Hoy tengo que ___ qué estudiar. (решать)"
+              a: "decidir"
+              explain: "Hoy tengo que decidir qué estudiar."
+            - q: "Espero ___ el trabajo. (добиваться, получать)"
+              a: "conseguir"
+              explain: "Espero conseguir el trabajo."
+            - q: "Я могу выбрать один из двух курсов. Puedo ___ entre dos cursos. (выбирать)"
+              a: "elegir | escoger"
+              explain: "Puedo elegir entre dos cursos."
+            - q: "Я выберу дату собеседования. Voy a ___ la fecha de la entrevista. (выбирать)"
+              a: "escoger | elegir"
+              explain: "Voy a escoger la fecha de la entrevista."
+            - q: "Voy a ___ aprender otro idioma. (пытаться, пробовать)"
+              a: "intentar"
+              explain: "Voy a intentar aprender otro idioma."
+            - q: "Quiere ___ a la música. (заниматься (профессией), посвящать себя)"
+              a: "dedicarse"
+              explain: "Quiere dedicarse a la música."
+            - q: "Hay que ___ a las nueve. (являться (на экзамен), представляться)"
+              a: "presentarse"
+              explain: "Hay que presentarse a las nueve."
+            - q: "Мне нужно послать письмо сегодня. Tengo que ___ mi carta hoy. (посылать, отправлять; отдавать (в школу))"
+              a: "mandar"
+              explain: "Tengo que mandar mi carta hoy."
+
   - id: vocab_alojamiento
     kind: vocab
     title: "Жильё, бронь и билеты (hostal, albergue, agencia, visado, taquilla)"
@@ -1070,6 +1270,200 @@ lessons:
             - "трамвай => el tranvía"
     allow: [gratuito, suficiente, paramos, baja, Lisboa, poner]
 
+  - id: escucha_vocab_alojamiento
+    kind: practice
+    supplemental: true
+    title: "На слух · Бронируем ночлег"
+    goal: "понять реплики на тему «Бронируем ночлег»"
+    version: 2
+    allow: ["costa"]
+    blocks:
+      - tip: "Слова, которые встретятся в записи: costa — побережье."
+      - tip: "Alojamiento — общее название жилья. Hostal и albergue — конкретные варианты ночлега."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Buscamos un hostal en el centro."
+              q: "Какой перевод подходит?"
+              options: "Мы нашли недорогую гостиницу в центре. | В походе мы ночевали в хостеле. | Мы ищем недорогое жильё рядом с пляжем."
+              noaudio: {"q": "Прочитайте: «Buscamos un hostal en el centro.» Какой перевод подходит?", "options": "Мы нашли недорогую гостиницу в центре. | В походе мы ночевали в хостеле. | Мы ищем недорогое жильё рядом с пляжем."}
+              explain: "Buscamos un hostal en el centro. — Мы нашли недорогую гостиницу в центре."
+            - say: "En el Camino dormimos en un albergue."
+              q: "Какой перевод подходит?"
+              options: "В походе мы ночевали в хостеле. | Мы ищем недорогое жильё рядом с пляжем. | Летом мы ездим в кемпинг на побережье."
+              noaudio: {"q": "Прочитайте: «En el Camino dormimos en un albergue.» Какой перевод подходит?", "options": "В походе мы ночевали в хостеле. | Мы ищем недорогое жильё рядом с пляжем. | Летом мы ездим в кемпинг на побережье."}
+              explain: "En el Camino dormimos en un albergue. — В походе мы ночевали в хостеле."
+            - say: "Buscamos alojamiento barato cerca de la playa."
+              q: "Какой перевод подходит?"
+              options: "Мы ищем недорогое жильё рядом с пляжем. | Летом мы ездим в кемпинг на побережье. | Мы купили билеты в турагентстве."
+              noaudio: {"q": "Прочитайте: «Buscamos alojamiento barato cerca de la playa.» Какой перевод подходит?", "options": "Мы ищем недорогое жильё рядом с пляжем. | Летом мы ездим в кемпинг на побережье. | Мы купили билеты в турагентстве."}
+              explain: "Buscamos alojamiento barato cerca de la playa. — Мы ищем недорогое жильё рядом с пляжем."
+            - say: "En verano vamos a un camping en la costa."
+              q: "Какой перевод подходит?"
+              options: "Летом мы ездим в кемпинг на побережье. | Мы купили билеты в турагентстве. | Мне нужна виза для поездки в эту страну."
+              noaudio: {"q": "Прочитайте: «En verano vamos a un camping en la costa.» Какой перевод подходит?", "options": "Летом мы ездим в кемпинг на побережье. | Мы купили билеты в турагентстве. | Мне нужна виза для поездки в эту страну."}
+              explain: "En verano vamos a un camping en la costa. — Летом мы ездим в кемпинг на побережье."
+            - say: "Compramos los billetes en una agencia de viajes."
+              q: "Какой перевод подходит?"
+              options: "Мы купили билеты в турагентстве. | Мне нужна виза для поездки в эту страну. | Я купил билеты в кассе на вокзале."
+              noaudio: {"q": "Прочитайте: «Compramos los billetes en una agencia de viajes.» Какой перевод подходит?", "options": "Мы купили билеты в турагентстве. | Мне нужна виза для поездки в эту страну. | Я купил билеты в кассе на вокзале."}
+              explain: "Compramos los billetes en una agencia de viajes. — Мы купили билеты в турагентстве."
+            - say: "Necesito un visado para viajar a ese país."
+              q: "Какой перевод подходит?"
+              options: "Мне нужна виза для поездки в эту страну. | Я купил билеты в кассе на вокзале. | У вас есть свободный двухместный номер?"
+              noaudio: {"q": "Прочитайте: «Necesito un visado para viajar a ese país.» Какой перевод подходит?", "options": "Мне нужна виза для поездки в эту страну. | Я купил билеты в кассе на вокзале. | У вас есть свободный двухместный номер?"}
+              explain: "Necesito un visado para viajar a ese país. — Мне нужна виза для поездки в эту страну."
+            - say: "Saqué los billetes en la taquilla de la estación."
+              q: "Какой перевод подходит?"
+              options: "Я купил билеты в кассе на вокзале. | У вас есть свободный двухместный номер? | Мы нашли недорогую гостиницу в центре."
+              noaudio: {"q": "Прочитайте: «Saqué los billetes en la taquilla de la estación.» Какой перевод подходит?", "options": "Я купил билеты в кассе на вокзале. | У вас есть свободный двухместный номер? | Мы нашли недорогую гостиницу в центре."}
+              explain: "Saqué los billetes en la taquilla de la estación. — Я купил билеты в кассе на вокзале."
+            - say: "¿Tiene una habitación doble disponible?"
+              q: "Какой перевод подходит?"
+              options: "У вас есть свободный двухместный номер? | Мы нашли недорогую гостиницу в центре. | В походе мы ночевали в хостеле."
+              noaudio: {"q": "Прочитайте: «¿Tiene una habitación doble disponible?» Какой перевод подходит?", "options": "У вас есть свободный двухместный номер? | Мы нашли недорогую гостиницу в центре. | В походе мы ночевали в хостеле."}
+              explain: "¿Tiene una habitación doble disponible? — У вас есть свободный двухместный номер?"
+
+  - id: repaso_una_vida_6
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · последний · успех"
+    goal: "использовать знакомые слова темы «Una vida — рассказ о жизни»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "En 2019 fui a España por primera vez."
+              q: "Выберите значение."
+              options: "В 2019 году я впервые съездил в Испанию. | последний | новость"
+              noaudio: {"q": "Прочитайте «En 2019 fui a España por primera vez.». Выберите значение.", "options": "В 2019 году я впервые съездил в Испанию. | последний | новость"}
+              explain: "En 2019 fui a España por primera vez. — В 2019 году я впервые съездил в Испанию."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Когда это было в последний раз? ¿Cuándo fue la ___ vez?"
+              a: "última"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Cuándo fue la última vez? — Когда это было в последний раз?"
+            - q: "В 2019 году я впервые съездил в Испанию. En 2019 fui a España ___."
+              a: "por primera vez | por vez primera"
+              format: "только пропущенное слово или выражение"
+              explain: "En 2019 fui a España por primera vez. — В 2019 году я впервые съездил в Испанию."
+            - q: "У меня есть новость. Tengo una ___."
+              a: "noticia"
+              format: "только пропущенное слово или выражение"
+              explain: "Tengo una noticia. — У меня есть новость."
+            - q: "Мадрид — столица Испании. Madrid es ___ de España."
+              a: "la capital"
+              format: "только пропущенное слово или выражение"
+              explain: "Madrid es la capital de España. — Мадрид — столица Испании."
+            - q: "Ресторан имел большой успех. El restaurante tuvo mucho ___."
+              a: "éxito"
+              format: "только пропущенное слово или выражение"
+              explain: "El restaurante tuvo mucho éxito. — Ресторан имел большой успех."
+
+  - id: escucha_vocab_carretera
+    kind: practice
+    supplemental: true
+    title: "На слух · Путь к морю"
+    goal: "понять реплики на тему «Путь к морю»"
+    version: 2
+    allow: ["gratuito", "suficiente", "Paramos", "Lisboa"]
+    blocks:
+      - tip: "Слова, которые встретятся в записи: gratuito — бесплатный, suficiente — достаточный, Paramos — мы останавливаемся, Lisboa — Лиссабон."
+      - tip: "Gasolina — топливо, gasolinera — место, где его покупают."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "El hotel tiene aparcamiento gratuito."
+              q: "Какой перевод подходит?"
+              options: "У отеля есть бесплатная парковка. | Корабль выходит из порта в девять. | Мы едем по очень красивому шоссе."
+              noaudio: {"q": "Прочитайте: «El hotel tiene aparcamiento gratuito.» Какой перевод подходит?", "options": "У отеля есть бесплатная парковка. | Корабль выходит из порта в девять. | Мы едем по очень красивому шоссе."}
+              explain: "El hotel tiene aparcamiento gratuito. — У отеля есть бесплатная парковка."
+            - say: "El barco sale del puerto a las nueve."
+              q: "Какой перевод подходит?"
+              options: "Корабль выходит из порта в девять. | Мы едем по очень красивому шоссе. | У нас недостаточно бензина."
+              noaudio: {"q": "Прочитайте: «El barco sale del puerto a las nueve.» Какой перевод подходит?", "options": "Корабль выходит из порта в девять. | Мы едем по очень красивому шоссе. | У нас недостаточно бензина."}
+              explain: "El barco sale del puerto a las nueve. — Корабль выходит из порта в девять."
+            - say: "Conducimos por una carretera muy bonita."
+              q: "Какой перевод подходит?"
+              options: "Мы едем по очень красивому шоссе. | У нас недостаточно бензина. | Мы остановились на заправке у шоссе."
+              noaudio: {"q": "Прочитайте: «Conducimos por una carretera muy bonita.» Какой перевод подходит?", "options": "Мы едем по очень красивому шоссе. | У нас недостаточно бензина. | Мы остановились на заправке у шоссе."}
+              explain: "Conducimos por una carretera muy bonita. — Мы едем по очень красивому шоссе."
+            - say: "No tenemos suficiente gasolina."
+              q: "Какой перевод подходит?"
+              options: "У нас недостаточно бензина. | Мы остановились на заправке у шоссе. | На этой дороге скорость невысокая."
+              noaudio: {"q": "Прочитайте: «No tenemos suficiente gasolina.» Какой перевод подходит?", "options": "У нас недостаточно бензина. | Мы остановились на заправке у шоссе. | На этой дороге скорость невысокая."}
+              explain: "No tenemos suficiente gasolina. — У нас недостаточно бензина."
+            - say: "Paramos en una gasolinera cerca de la carretera."
+              q: "Какой перевод подходит?"
+              options: "Мы остановились на заправке у шоссе. | На этой дороге скорость невысокая. | В Лиссабоне мы сели на старинный трамвай."
+              noaudio: {"q": "Прочитайте: «Paramos en una gasolinera cerca de la carretera.» Какой перевод подходит?", "options": "Мы остановились на заправке у шоссе. | На этой дороге скорость невысокая. | В Лиссабоне мы сели на старинный трамвай."}
+              explain: "Paramos en una gasolinera cerca de la carretera. — Мы остановились на заправке у шоссе."
+            - say: "En esta carretera la velocidad es baja."
+              q: "Какой перевод подходит?"
+              options: "На этой дороге скорость невысокая. | В Лиссабоне мы сели на старинный трамвай. | Сломалось колесо велосипеда."
+              noaudio: {"q": "Прочитайте: «En esta carretera la velocidad es baja.» Какой перевод подходит?", "options": "На этой дороге скорость невысокая. | В Лиссабоне мы сели на старинный трамвай. | Сломалось колесо велосипеда."}
+              explain: "En esta carretera la velocidad es baja. — На этой дороге скорость невысокая."
+            - say: "En Lisboa cogimos un tranvía antiguo."
+              q: "Какой перевод подходит?"
+              options: "В Лиссабоне мы сели на старинный трамвай. | Сломалось колесо велосипеда. | У отеля есть бесплатная парковка."
+              noaudio: {"q": "Прочитайте: «En Lisboa cogimos un tranvía antiguo.» Какой перевод подходит?", "options": "В Лиссабоне мы сели на старинный трамвай. | Сломалось колесо велосипеда. | У отеля есть бесплатная парковка."}
+              explain: "En Lisboa cogimos un tranvía antiguo. — В Лиссабоне мы сели на старинный трамвай."
+            - say: "Se rompió una rueda de la bici."
+              q: "Какой перевод подходит?"
+              options: "Сломалось колесо велосипеда. | У отеля есть бесплатная парковка. | Корабль выходит из порта в девять."
+              noaudio: {"q": "Прочитайте: «Se rompió una rueda de la bici.» Какой перевод подходит?", "options": "Сломалось колесо велосипеда. | У отеля есть бесплатная парковка. | Корабль выходит из порта в девять."}
+              explain: "Se rompió una rueda de la bici. — Сломалось колесо велосипеда."
+
+  - id: uso_hoy_y_ayer_vocab_casa_a2
+    kind: practice
+    supplemental: true
+    title: "Показываем жильё"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["Alquilamos", "chalé", "final"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Мы снимаем отдельный дом возле моря. Alquilamos un ___ cerca del mar. (загородный дом, коттедж (также el chalé))"
+              a: "chalet | chalé"
+              explain: "Alquilamos un chalet cerca del mar."
+            - q: "Ванная находится в конце коридора. El baño está al final del ___. (коридор)"
+              a: "pasillo"
+              explain: "El baño está al final del pasillo."
+            - q: "Trabajo desde mi ___. (кабинет)"
+              a: "despacho"
+              explain: "Trabajo desde mi despacho."
+            - q: "Esperamos en la ___ de estar. (зал (la sala de estar — гостиная))"
+              a: "sala"
+              explain: "Esperamos en la sala de estar."
+            - q: "Las llaves están en el ___. (письменный стол)"
+              a: "escritorio"
+              explain: "Las llaves están en el escritorio."
+            - q: "Dejo el libro en la ___. (прикроватная тумбочка)"
+              a: "mesita de noche | mesa de noche"
+              explain: "Dejo el libro en la mesita de noche."
+            - q: "Quitamos la ___ para limpiar el suelo. (ковёр)"
+              a: "alfombra"
+              explain: "Quitamos la alfombra para limpiar el suelo."
+            - q: "Para dormir necesito otra ___. (подушка)"
+              a: "almohada"
+              explain: "Para dormir necesito otra almohada."
+
   - id: vocab_naturaleza_a2
     kind: vocab
     title: "Природа в путешествии (bosque, lago, océano, cielo, arena, piedra)"
@@ -1121,6 +1515,45 @@ lessons:
             - "озеро => el lago"
     allow: [disfrutar, fina, cruzó, Atlántico, llena]
 
+  - id: repaso_hoy_y_ayer_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · памятник · в последнее время"
+    goal: "использовать знакомые слова темы «Hoy y ayer — сегодня и вчера»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "Últimamente he trabajado mucho."
+              q: "Выберите значение."
+              options: "В последнее время я много работаю. | памятник, достопримечательность | турист, туристка"
+              noaudio: {"q": "Прочитайте «Últimamente he trabajado mucho.». Выберите значение.", "options": "В последнее время я много работаю. | памятник, достопримечательность | турист, туристка"}
+              explain: "Últimamente he trabajado mucho. — В последнее время я много работаю."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Альгамбра — очень известный памятник. La Alhambra es un ___ muy famoso."
+              a: "monumento"
+              format: "только пропущенное слово или выражение"
+              explain: "La Alhambra es un monumento muy famoso. — Альгамбра — очень известный памятник."
+            - q: "Здесь много туристов. Hay muchos ___."
+              a: "turistas"
+              format: "только пропущенное слово или выражение"
+              explain: "Hay muchos turistas. — Здесь много туристов."
+            - q: "Сегодня у меня есть время погулять. Hoy ___ para pasear."
+              a: "tengo tiempo | tengo tiempo libre"
+              format: "только пропущенное слово или выражение"
+              explain: "Hoy tengo tiempo para pasear."
+            - q: "В последнее время я много работаю. ___ he trabajado mucho."
+              a: "Últimamente"
+              format: "только пропущенное слово или выражение"
+              explain: "Últimamente he trabajado mucho. — В последнее время я много работаю."
+
   - id: vocab_mundo_a2
     kind: vocab
     title: "Планета, стихии и места (tierra, fuego, hierba, planeta, continente)"
@@ -1171,6 +1604,183 @@ lessons:
             - "место => el sitio"
             - "планета => el planeta"
     allow: [cuidar, Europa, América]
+
+  - id: escucha_vocab_naturaleza_a2
+    kind: practice
+    supplemental: true
+    title: "На слух · Прогулка за городом"
+    goal: "понять реплики на тему «Прогулка за городом»"
+    version: 2
+    allow: ["disfrutar", "fina", "cruzó", "Atlántico"]
+    blocks:
+      - tip: "Слова, которые встретятся в записи: disfrutar — получать удовольствие, fina — тонкая, cruzó — пересёк, Atlántico — Атлантический."
+      - tip: "Когда называете пейзаж, запоминайте существительное с артиклем: el bosque, la luna, el lago."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Me encanta viajar y disfrutar de la naturaleza."
+              q: "Какой перевод подходит?"
+              options: "Я обожаю путешествовать и наслаждаться природой. | Песок на этом пляже очень мелкий. | Мы гуляли по зелёному лесу."
+              noaudio: {"q": "Прочитайте: «Me encanta viajar y disfrutar de la naturaleza.» Какой перевод подходит?", "options": "Я обожаю путешествовать и наслаждаться природой. | Песок на этом пляже очень мелкий. | Мы гуляли по зелёному лесу."}
+              explain: "Me encanta viajar y disfrutar de la naturaleza. — Я обожаю путешествовать и наслаждаться природой."
+            - say: "La arena de esta playa es muy fina."
+              q: "Какой перевод подходит?"
+              options: "Песок на этом пляже очень мелкий. | Мы гуляли по зелёному лесу. | В Швейцарии мы видели прекрасное озеро."
+              noaudio: {"q": "Прочитайте: «La arena de esta playa es muy fina.» Какой перевод подходит?", "options": "Песок на этом пляже очень мелкий. | Мы гуляли по зелёному лесу. | В Швейцарии мы видели прекрасное озеро."}
+              explain: "La arena de esta playa es muy fina. — Песок на этом пляже очень мелкий."
+            - say: "Caminamos por un bosque verde."
+              q: "Какой перевод подходит?"
+              options: "Мы гуляли по зелёному лесу. | В Швейцарии мы видели прекрасное озеро. | Корабль пересёк Атлантический океан."
+              noaudio: {"q": "Прочитайте: «Caminamos por un bosque verde.» Какой перевод подходит?", "options": "Мы гуляли по зелёному лесу. | В Швейцарии мы видели прекрасное озеро. | Корабль пересёк Атлантический океан."}
+              explain: "Caminamos por un bosque verde. — Мы гуляли по зелёному лесу."
+            - say: "En Suiza vimos un lago precioso."
+              q: "Какой перевод подходит?"
+              options: "В Швейцарии мы видели прекрасное озеро. | Корабль пересёк Атлантический океан. | Небо голубое, облаков нет."
+              noaudio: {"q": "Прочитайте: «En Suiza vimos un lago precioso.» Какой перевод подходит?", "options": "В Швейцарии мы видели прекрасное озеро. | Корабль пересёк Атлантический океан. | Небо голубое, облаков нет."}
+              explain: "En Suiza vimos un lago precioso. — В Швейцарии мы видели прекрасное озеро."
+            - say: "El barco cruzó el océano Atlántico."
+              q: "Какой перевод подходит?"
+              options: "Корабль пересёк Атлантический океан. | Небо голубое, облаков нет. | Вчера вечером мы видели полную луну."
+              noaudio: {"q": "Прочитайте: «El barco cruzó el océano Atlántico.» Какой перевод подходит?", "options": "Корабль пересёк Атлантический океан. | Небо голубое, облаков нет. | Вчера вечером мы видели полную луну."}
+              explain: "El barco cruzó el océano Atlántico. — Корабль пересёк Атлантический океан."
+            - say: "El cielo está azul, no hay nubes."
+              q: "Какой перевод подходит?"
+              options: "Небо голубое, облаков нет. | Вчера вечером мы видели полную луну. | Это старинный городок с каменными домами."
+              noaudio: {"q": "Прочитайте: «El cielo está azul, no hay nubes.» Какой перевод подходит?", "options": "Небо голубое, облаков нет. | Вчера вечером мы видели полную луну. | Это старинный городок с каменными домами."}
+              explain: "El cielo está azul, no hay nubes. — Небо голубое, облаков нет."
+            - say: "Anoche vimos la luna llena."
+              q: "Какой перевод подходит?"
+              options: "Вчера вечером мы видели полную луну. | Это старинный городок с каменными домами. | Я обожаю путешествовать и наслаждаться природой."
+              noaudio: {"q": "Прочитайте: «Anoche vimos la luna llena.» Какой перевод подходит?", "options": "Вчера вечером мы видели полную луну. | Это старинный городок с каменными домами. | Я обожаю путешествовать и наслаждаться природой."}
+              explain: "Anoche vimos la luna llena. — Вчера вечером мы видели полную луну."
+            - say: "Es un pueblo antiguo con casas de piedra."
+              q: "Какой перевод подходит?"
+              options: "Это старинный городок с каменными домами. | Я обожаю путешествовать и наслаждаться природой. | Песок на этом пляже очень мелкий."
+              noaudio: {"q": "Прочитайте: «Es un pueblo antiguo con casas de piedra.» Какой перевод подходит?", "options": "Это старинный городок с каменными домами. | Я обожаю путешествовать и наслаждаться природой. | Песок на этом пляже очень мелкий."}
+              explain: "Es un pueblo antiguo con casas de piedra. — Это старинный городок с каменными домами."
+
+  - id: escucha_vocab_mundo_a2
+    kind: practice
+    supplemental: true
+    title: "На слух · В походе"
+    goal: "понять реплики на тему «В походе»"
+    version: 2
+    allow: ["cuidar"]
+    blocks:
+      - tip: "Слова, которые встретятся в записи: cuidar — заботиться."
+      - tip: "Tierra со строчной буквы может обозначать землю под ногами. La Tierra с заглавной — нашу планету."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "La Tierra es un planeta azul."
+              q: "Какой перевод подходит?"
+              options: "Земля — голубая планета. | Мы развели костёр в кемпинге. | Мы сели на траву в парке."
+              noaudio: {"q": "Прочитайте: «La Tierra es un planeta azul.» Какой перевод подходит?", "options": "Земля — голубая планета. | Мы развели костёр в кемпинге. | Мы сели на траву в парке."}
+              explain: "La Tierra es un planeta azul. — Земля — голубая планета."
+            - say: "Hicimos fuego en el camping."
+              q: "Какой перевод подходит?"
+              options: "Мы развели костёр в кемпинге. | Мы сели на траву в парке. | Мы должны беречь нашу планету."
+              noaudio: {"q": "Прочитайте: «Hicimos fuego en el camping.» Какой перевод подходит?", "options": "Мы развели костёр в кемпинге. | Мы сели на траву в парке. | Мы должны беречь нашу планету."}
+              explain: "Hicimos fuego en el camping. — Мы развели костёр в кемпинге."
+            - say: "Nos sentamos en la hierba del parque."
+              q: "Какой перевод подходит?"
+              options: "Мы сели на траву в парке. | Мы должны беречь нашу планету. | Европа и Америка — два континента."
+              noaudio: {"q": "Прочитайте: «Nos sentamos en la hierba del parque.» Какой перевод подходит?", "options": "Мы сели на траву в парке. | Мы должны беречь нашу планету. | Европа и Америка — два континента."}
+              explain: "Nos sentamos en la hierba del parque. — Мы сели на траву в парке."
+            - say: "Tenemos que cuidar nuestro planeta."
+              q: "Какой перевод подходит?"
+              options: "Мы должны беречь нашу планету. | Европа и Америка — два континента. | Андалусия — регион на юге Испании."
+              noaudio: {"q": "Прочитайте: «Tenemos que cuidar nuestro planeta.» Какой перевод подходит?", "options": "Мы должны беречь нашу планету. | Европа и Америка — два континента. | Андалусия — регион на юге Испании."}
+              explain: "Tenemos que cuidar nuestro planeta. — Мы должны беречь нашу планету."
+            - say: "Europa y América son dos continentes."
+              q: "Какой перевод подходит?"
+              options: "Европа и Америка — два континента. | Андалусия — регион на юге Испании. | Я знаю замечательное место, где поесть."
+              noaudio: {"q": "Прочитайте: «Europa y América son dos continentes.» Какой перевод подходит?", "options": "Европа и Америка — два континента. | Андалусия — регион на юге Испании. | Я знаю замечательное место, где поесть."}
+              explain: "Europa y América son dos continentes. — Европа и Америка — два континента."
+            - say: "Andalucía es una región del sur de España."
+              q: "Какой перевод подходит?"
+              options: "Андалусия — регион на юге Испании. | Я знаю замечательное место, где поесть. | В высокий сезон отели дорогие."
+              noaudio: {"q": "Прочитайте: «Andalucía es una región del sur de España.» Какой перевод подходит?", "options": "Андалусия — регион на юге Испании. | Я знаю замечательное место, где поесть. | В высокий сезон отели дорогие."}
+              explain: "Andalucía es una región del sur de España. — Андалусия — регион на юге Испании."
+            - say: "Conozco un sitio estupendo para comer."
+              q: "Какой перевод подходит?"
+              options: "Я знаю замечательное место, где поесть. | В высокий сезон отели дорогие. | Земля — голубая планета."
+              noaudio: {"q": "Прочитайте: «Conozco un sitio estupendo para comer.» Какой перевод подходит?", "options": "Я знаю замечательное место, где поесть. | В высокий сезон отели дорогие. | Земля — голубая планета."}
+              explain: "Conozco un sitio estupendo para comer. — Я знаю замечательное место, где поесть."
+            - say: "En temporada alta los hoteles son caros."
+              q: "Какой перевод подходит?"
+              options: "В высокий сезон отели дорогие. | Земля — голубая планета. | Мы развели костёр в кемпинге."
+              noaudio: {"q": "Прочитайте: «En temporada alta los hoteles son caros.» Какой перевод подходит?", "options": "В высокий сезон отели дорогие. | Земля — голубая планета. | Мы развели костёр в кемпинге."}
+              explain: "En temporada alta los hoteles son caros. — В высокий сезон отели дорогие."
+
+  - id: repaso_hoy_y_ayer_3
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · остров · прекрасный"
+    goal: "использовать знакомые слова темы «Hoy y ayer — сегодня и вчера»"
+    version: 2
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Майорка — это остров. Mallorca es una ___."
+              a: "isla"
+              format: "только пропущенное слово или выражение"
+              explain: "Mallorca es una isla. — Майорка — это остров."
+            - q: "Я был там несколько раз. He estado allí ___ veces."
+              a: "varias"
+              format: "только пропущенное слово или выражение"
+              explain: "He estado allí varias veces. — Я был там несколько раз."
+            - q: "Мы посмотрели потрясающее представление. Vimos un ___ increíble."
+              a: "espectáculo"
+              format: "только пропущенное слово или выражение"
+              explain: "Vimos un espectáculo increíble. — Мы посмотрели потрясающее представление."
+            - q: "Я обожаю фламенко. Me encanta ___."
+              a: "el flamenco"
+              format: "только пропущенное слово или выражение"
+              explain: "Me encanta el flamenco. — Я обожаю фламенко."
+            - q: "Севилья — прекрасный город. Sevilla es una ciudad ___."
+              a: "preciosa"
+              format: "только пропущенное слово или выражение"
+              explain: "Sevilla es una ciudad preciosa. — Севилья — прекрасный город."
+
+  - id: uso_hoy_y_ayer_drill_hoy_ayer
+    kind: practice
+    supplemental: true
+    title: "Осмотр комнаты"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Hay que ___ la botella con agua. (наполнять)"
+              a: "llenar"
+              explain: "Hay que llenar la botella con agua."
+            - q: "Me peino con el ___. (щётка (el cepillo de dientes — зубная щётка))"
+              a: "cepillo"
+              explain: "Me peino con el cepillo."
+            - q: "Mi gato está ___ en el sillón. (лежащий, лёжа)"
+              a: "tumbado"
+              explain: "Mi gato está tumbado en el sillón."
+            - q: "El vaso está ___. (пустой)"
+              a: "vacío"
+              explain: "El vaso está vacío."
+            - q: "Quita el ___ de la mesa. (пыль (limpiar el polvo — вытирать пыль))"
+              a: "polvo"
+              explain: "Quita el polvo de la mesa."
+            - q: "Hay que ___ la lavadora. (чинить, ремонтировать)"
+              a: "reparar | arreglar"
+              explain: "Hay que reparar la lavadora."
 
   - id: drill_viaje
     kind: practice
@@ -1231,6 +1841,59 @@ lessons:
           items:
             - {es: "El avión tarda dos horas en llegar.", ru: "Самолёт летит два часа.", extra: [de]}
     allow: [afuera, conmigo, minutos, fotografía, fotografías]
+
+  - id: escucha_drill_viaje
+    kind: practice
+    supplemental: true
+    title: "На слух · Советы путешественнику"
+    goal: "понять реплики на тему «Советы путешественнику»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Volamos de Madrid a Sevilla en una hora."
+              q: "Какой перевод подходит?"
+              options: "Мы долетели из Мадрида в Севилью за час. | Поезд останавливается в Кордове на десять минут. | Автобус едет полчаса."
+              noaudio: {"q": "Прочитайте: «Volamos de Madrid a Sevilla en una hora.» Какой перевод подходит?", "options": "Мы долетели из Мадрида в Севилью за час. | Поезд останавливается в Кордове на десять минут. | Автобус едет полчаса."}
+              explain: "Volamos de Madrid a Sevilla en una hora. — Мы долетели из Мадрида в Севилью за час."
+            - say: "El tren para en Córdoba diez minutos."
+              q: "Какой перевод подходит?"
+              options: "Поезд останавливается в Кордове на десять минут. | Автобус едет полчаса. | Проводишь меня на вокзал?"
+              noaudio: {"q": "Прочитайте: «El tren para en Córdoba diez minutos.» Какой перевод подходит?", "options": "Поезд останавливается в Кордове на десять минут. | Автобус едет полчаса. | Проводишь меня на вокзал?"}
+              explain: "El tren para en Córdoba diez minutos. — Поезд останавливается в Кордове на десять минут."
+            - say: "El autobús tarda media hora en llegar."
+              q: "Какой перевод подходит?"
+              options: "Автобус едет полчаса. | Проводишь меня на вокзал? | Я взял фотоаппарат и сделал много фотографий."
+              noaudio: {"q": "Прочитайте: «El autobús tarda media hora en llegar.» Какой перевод подходит?", "options": "Автобус едет полчаса. | Проводишь меня на вокзал? | Я взял фотоаппарат и сделал много фотографий."}
+              explain: "El autobús tarda media hora en llegar. — Автобус едет полчаса."
+            - say: "¿Me acompañas a la estación?"
+              q: "Какой перевод подходит?"
+              options: "Проводишь меня на вокзал? | Я взял фотоаппарат и сделал много фотографий. | Это очень туристический город."
+              noaudio: {"q": "Прочитайте: «¿Me acompañas a la estación?» Какой перевод подходит?", "options": "Проводишь меня на вокзал? | Я взял фотоаппарат и сделал много фотографий. | Это очень туристический город."}
+              explain: "¿Me acompañas a la estación? — Проводишь меня на вокзал?"
+            - say: "Llevé mi cámara fotográfica y saqué muchas fotos."
+              q: "Какой перевод подходит?"
+              options: "Я взял фотоаппарат и сделал много фотографий. | Это очень туристический город. | Вокруг озера много лесов."
+              noaudio: {"q": "Прочитайте: «Llevé mi cámara fotográfica y saqué muchas fotos.» Какой перевод подходит?", "options": "Я взял фотоаппарат и сделал много фотографий. | Это очень туристический город. | Вокруг озера много лесов."}
+              explain: "Llevé mi cámara fotográfica y saqué muchas fotos. — Я взял фотоаппарат и сделал много фотографий."
+            - say: "Es una ciudad muy turística."
+              q: "Какой перевод подходит?"
+              options: "Это очень туристический город. | Вокруг озера много лесов. | Кемпинг находится на окраине."
+              noaudio: {"q": "Прочитайте: «Es una ciudad muy turística.» Какой перевод подходит?", "options": "Это очень туристический город. | Вокруг озера много лесов. | Кемпинг находится на окраине."}
+              explain: "Es una ciudad muy turística. — Это очень туристический город."
+            - say: "Hay muchos bosques alrededor del lago."
+              q: "Какой перевод подходит?"
+              options: "Вокруг озера много лесов. | Кемпинг находится на окраине. | Мы долетели из Мадрида в Севилью за час."
+              noaudio: {"q": "Прочитайте: «Hay muchos bosques alrededor del lago.» Какой перевод подходит?", "options": "Вокруг озера много лесов. | Кемпинг находится на окраине. | Мы долетели из Мадрида в Севилью за час."}
+              explain: "Hay muchos bosques alrededor del lago. — Вокруг озера много лесов."
+            - say: "El camping está en las afueras."
+              q: "Какой перевод подходит?"
+              options: "Кемпинг находится на окраине. | Мы долетели из Мадрида в Севилью за час. | Поезд останавливается в Кордове на десять минут."
+              noaudio: {"q": "Прочитайте: «El camping está en las afueras.» Какой перевод подходит?", "options": "Кемпинг находится на окраине. | Мы долетели из Мадрида в Севилью за час. | Поезд останавливается в Кордове на десять минут."}
+              explain: "El camping está en las afueras. — Кемпинг находится на окраине."
 
   - id: quiz
     kind: quiz

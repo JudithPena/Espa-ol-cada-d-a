@@ -222,6 +222,44 @@ lessons:
         options: "típico | típica | hispanohablante"
         explain: "Plato — мужской род: típico."
 
+  - id: uso_me_encuentro_mal_vocab_deportes_a2
+    kind: practice
+    supplemental: true
+    title: "После тренировки"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "¿Cuál es tu ___? (высота, рост)"
+              a: "altura"
+              explain: "¿Cuál es tu altura?"
+            - q: "Mi hermana hace ___ cada tarde. (зарядка, гимнастика)"
+              a: "gimnasia"
+              explain: "Mi hermana hace gimnasia cada tarde."
+            - q: "Hoy tenemos ___ en el colegio. (физкультура)"
+              a: "educación física"
+              explain: "Hoy tenemos educación física en el colegio."
+            - q: "Necesito un bolso ___. (спортивный)"
+              a: "deportivo"
+              explain: "Necesito un bolso deportivo."
+            - q: "Me encanta el ___ en invierno. (лыжи)"
+              a: "esquí"
+              explain: "Me encanta el esquí en invierno."
+            - q: "Vamos a ___ sobre hielo. (кататься на коньках (или роликах))"
+              a: "patinar"
+              explain: "Vamos a patinar sobre hielo."
+            - q: "Juego al ___ en la playa. (волейбол)"
+              a: "voleibol"
+              explain: "Juego al voleibol en la playa."
+            - q: "El ___ ganó el partido. (теннисист, теннисистка)"
+              a: "tenista"
+              explain: "El tenista ganó el partido."
+
   - id: geografia
     kind: grammar
     title: "En el norte, en la costa"
@@ -235,7 +273,13 @@ lessons:
       - "👥 el habitante [абита́нтэ] — житель :: Madrid tiene más de tres millones de habitantes. — В Мадриде больше трёх миллионов жителей."
       - "🔢 el millón [мильо́н] — миллион {pl: los millones} :: España tiene unos cuarenta y ocho millones de habitantes. — В Испании около сорока восьми миллионов жителей."
     blocks:
-      - learn: [la costa, el río, el desierto, el volcán, el habitante, el millón]
+      - learn: ["la costa", "el río", "el desierto"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["la costa — побережье", "el río — река", "el desierto — пустыня"]
+      - learn: ["el volcán", "el habitante", "el millón"]
       - match:
           title: Соедините пары
           rule: none
@@ -426,6 +470,89 @@ lessons:
         explain: "Как было раньше — había."
         skill: tiempos_a2
 
+  - id: repaso_la_gente_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · умный · нравиться"
+    goal: "использовать знакомые слова темы «La gente — люди»"
+    version: 2
+    allow: ["ca", "caerle"]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "Estoy muy orgullosa de ti."
+              q: "Выберите значение."
+              options: "Я очень горжусь тобой. | умный (ser); готовый (estar) | обеспокоенный"
+              noaudio: {"q": "Прочитайте «Estoy muy orgullosa de ti.». Выберите значение.", "options": "Я очень горжусь тобой. | умный (ser); готовый (estar) | обеспокоенный"}
+              explain: "Estoy muy orgullosa de ti. — Я очень горжусь тобой."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Она очень умная. Ya estoy listo. — Я уже готов. Es muy ___."
+              a: "lista"
+              format: "только пропущенное слово или выражение"
+              explain: "Es muy lista. — Она очень умная. Ya estoy listo. — Я уже готов."
+            - q: "Я волнуюсь за сына. Estoy ___ por mi hijo."
+              a: "preocupada"
+              format: "только пропущенное слово или выражение"
+              explain: "Estoy preocupada por mi hijo. — Я волнуюсь за сына."
+            - q: "Почему ты сердишься? ¿Por qué estás ___?"
+              a: "enfadado"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Por qué estás enfadado? — Почему ты сердишься?"
+            - q: "Я очень горжусь тобой. Estoy muy ___ de ti."
+              a: "orgullosa"
+              format: "только пропущенное слово или выражение"
+              explain: "Estoy muy orgullosa de ti. — Я очень горжусь тобой."
+            - q: "Мне хочется понравиться его семье. Вставьте выражение с caer и местоимением. Quiero ___ a su familia."
+              a: "caerle bien | caer bien"
+              format: "только пропущенное слово или выражение"
+              explain: "Quiero caerle bien a su familia."
+
+  - id: uso_de_compras_vocab_pago_tienda
+    kind: practice
+    supplemental: true
+    title: "У кассы"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["rebaja"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "¿Hay algún ___ si compro dos? (скидка)"
+              a: "descuento"
+              explain: "¿Hay algún descuento si compro dos?"
+            - q: "¿Me puede ___? (сделать скидку)"
+              a: "hacer un descuento | hacer una rebaja"
+              explain: "¿Me puede hacer un descuento?"
+            - q: "Necesito una ___ para el carro. (монета)"
+              a: "moneda"
+              explain: "Necesito una moneda para el carro."
+            - q: "Guardo el cambio en el ___. (бумажник, кошелёк)"
+              a: "monedero"
+              explain: "Guardo el cambio en el monedero."
+            - q: "En Londres pagué una ___ por el café. (фунт (валюта или вес))"
+              a: "libra"
+              explain: "En Londres pagué una libra por el café."
+            - q: "La ___ me dio el cambio. (кассирша)"
+              a: "cajera"
+              explain: "La cajera me dio el cambio."
+            - q: "¿Me puede ___ con tarjeta? (брать плату, получать деньги)"
+              a: "cobrar"
+              explain: "¿Me puede cobrar con tarjeta?"
+            - q: "¿Cuánto puede ___ este collar? (стоить)"
+              a: "valer"
+              explain: "¿Cuánto puede valer este collar?"
+
   - id: lectura
     kind: reading
     title: "Mi país: México"
@@ -522,6 +649,93 @@ lessons:
                   re: "\\bse (come|comen|celebra|celebran|dice|habla|bebe|cena)\\b"
               sample: "México es mucho más grande que mi país, pero los dos tenemos montañas y playas. En Ucrania no se come tanto maíz: se come más pan. Nosotros también recordamos a nuestros muertos, pero es un día más triste."
               sample_ru: "Мексика намного больше моей страны, но и у нас есть горы и пляжи. В Украине едят не так много кукурузы — больше хлеба. Мы тоже вспоминаем умерших, но этот день у нас грустнее."
+
+  - id: uso_mi_trabajo_vocab_verbos_trabajo
+    kind: practice
+    supplemental: true
+    title: "Обсуждаем условия"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["gastos"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Al final Ana parece ___. (быть правым)"
+              a: "tener razón"
+              explain: "Al final Ana parece tener razón."
+            - q: "El precio puede ___ del tamaño. (зависеть (от))"
+              a: "depender"
+              explain: "El precio puede depender del tamaño."
+            - q: "¿Te va a ___ si llego tarde? (быть важным)"
+              a: "importar"
+              explain: "¿Te va a importar si llego tarde?"
+            - q: "В цену нужно включить расходы. Debemos ___ los gastos en el precio. (включать, входить)"
+              a: "incluir"
+              explain: "Debemos incluir los gastos en el precio."
+            - q: "Hay que ___ para la entrevista. (готовиться)"
+              a: "prepararse"
+              explain: "Hay que prepararse para la entrevista."
+            - q: "Esta tarea te puede ___. (утомлять)"
+              a: "cansar"
+              explain: "Esta tarea te puede cansar."
+            - q: "Es fácil ___ hacer siempre lo mismo. (уставать от)"
+              a: "cansarse de"
+              explain: "Es fácil cansarse de hacer siempre lo mismo."
+            - q: "No quiero ___ a mis compañeros. (наскучивать, утомлять)"
+              a: "aburrir"
+              explain: "No quiero aburrir a mis compañeros."
+
+  - id: repaso_la_gente_4
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · спорить · дружба"
+    goal: "использовать знакомые слова темы «La gente — люди»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "Mis tíos se separaron el año pasado."
+              q: "Выберите значение."
+              options: "Мои дядя и тётя развелись в прошлом году. | спорить, ссориться | доверие"
+              noaudio: {"q": "Прочитайте «Mis tíos se separaron el año pasado.». Выберите значение.", "options": "Мои дядя и тётя развелись в прошлом году. | спорить, ссориться | доверие"}
+              explain: "Mis tíos se separaron el año pasado. — Мои дядя и тётя развелись в прошлом году."
+            - say: "En una pareja, la confianza es muy importante."
+              q: "Выберите значение."
+              options: "В паре очень важно доверие. | спорить, ссориться | расстаться, развестись"
+              noaudio: {"q": "Прочитайте «En una pareja, la confianza es muy importante.». Выберите значение.", "options": "В паре очень важно доверие. | спорить, ссориться | расстаться, развестись"}
+              explain: "En una pareja, la confianza es muy importante. — В паре очень важно доверие."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Иногда мы ссоримся, но любим друг друга. A veces ___, pero nos queremos."
+              a: "discutimos"
+              format: "только пропущенное слово или выражение"
+              explain: "A veces discutimos, pero nos queremos. — Иногда мы ссоримся, но любим друг друга."
+            - q: "Мои дядя и тётя развелись в прошлом году. Mis tíos se ___ el año pasado."
+              a: "separaron"
+              format: "только пропущенное слово или выражение"
+              explain: "Mis tíos se separaron el año pasado. — Мои дядя и тётя развелись в прошлом году."
+            - q: "В паре очень важно доверие. En una pareja, ___ es muy importante."
+              a: "la confianza"
+              format: "только пропущенное слово или выражение"
+              explain: "En una pareja, la confianza es muy importante. — В паре очень важно доверие."
+            - q: "Моя соседка по квартире из Италии. Mi ___ es de Italia."
+              a: "compañera de piso | compañera de apartamento"
+              format: "только пропущенное слово или выражение"
+              explain: "Mi compañera de piso es de Italia. — Моя соседка по квартире из Италии."
+            - q: "Наша дружба очень важна для меня. Nuestra ___ es muy importante para mí."
+              a: "amistad"
+              format: "только пропущенное слово или выражение"
+              explain: "Nuestra amistad es muy importante para mí. — Наша дружба очень важна для меня."
 
   - id: mision
     kind: practice
@@ -660,7 +874,13 @@ lessons:
       - "🕌 indio/a [и́ндьо, и́ндья] — индиец, индийский :: Ayer cenamos en un restaurante indio muy picante. — Вчера мы ужинали в очень остром индийском ресторане."
     blocks:
       - "Говорим о культурном разнообразии Испании и мира: мадридский, андалусский, каталонский, южноамериканский, арабский и индийский."
-      - learn: [nacional, madrileño/a, andaluz / andaluza, catalán / catalana, sudamericano/a, norteamericano/a, árabe, indio/a]
+      - learn: ["nacional", "madrileño/a", "andaluz / andaluza", "catalán / catalana"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["nacional — национальный", "madrileño/a — мадридец, мадридский", "andaluz / andaluza — андалусец, андалусский", "catalán / catalana — каталонец, каталонский"]
+      - learn: ["sudamericano/a", "norteamericano/a", "árabe", "indio/a"]
       - match:
           title: Соедините пары
           pairs:
@@ -703,6 +923,128 @@ lessons:
               explain: "Catalán — каталонский."
     allow: [muestra, literatura, influencia]
 
+  - id: escucha_vocab_regiones_paises
+    kind: practice
+    supplemental: true
+    title: "На слух · Откуда гости?"
+    goal: "понять реплики на тему «Откуда гости?»"
+    version: 2
+    blocks:
+      - tip: "Прилагательное происхождения пишите со строчной буквы: madrileña, andaluz, catalán."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "En Madrid visitamos el museo nacional de arte."
+              q: "Какой перевод подходит?"
+              options: "В Мадриде мы посетили национальный музей искусства. | Мой лучший друг мадридец, он родился в центре. | Андалусская кухня известна во всём мире."
+              noaudio: {"q": "Прочитайте: «En Madrid visitamos el museo nacional de arte.» Какой перевод подходит?", "options": "В Мадриде мы посетили национальный музей искусства. | Мой лучший друг мадридец, он родился в центре. | Андалусская кухня известна во всём мире."}
+              explain: "En Madrid visitamos el museo nacional de arte. — В Мадриде мы посетили национальный музей искусства."
+            - say: "Mi mejor amigo es madrileño, nació en el centro."
+              q: "Какой перевод подходит?"
+              options: "Мой лучший друг мадридец, он родился в центре. | Андалусская кухня известна во всём мире. | В Барселоне говорят по-испански и по-каталански."
+              noaudio: {"q": "Прочитайте: «Mi mejor amigo es madrileño, nació en el centro.» Какой перевод подходит?", "options": "Мой лучший друг мадридец, он родился в центре. | Андалусская кухня известна во всём мире. | В Барселоне говорят по-испански и по-каталански."}
+              explain: "Mi mejor amigo es madrileño, nació en el centro. — Мой лучший друг мадридец, он родился в центре."
+            - say: "La cocina andaluza es famosa en todo el mundo."
+              q: "Какой перевод подходит?"
+              options: "Андалусская кухня известна во всём мире. | В Барселоне говорят по-испански и по-каталански. | Я обожаю южноамериканскую литературу."
+              noaudio: {"q": "Прочитайте: «La cocina andaluza es famosa en todo el mundo.» Какой перевод подходит?", "options": "Андалусская кухня известна во всём мире. | В Барселоне говорят по-испански и по-каталански. | Я обожаю южноамериканскую литературу."}
+              explain: "La cocina andaluza es famosa en todo el mundo. — Андалусская кухня известна во всём мире."
+            - say: "En Barcelona se habla español y catalán."
+              q: "Какой перевод подходит?"
+              options: "В Барселоне говорят по-испански и по-каталански. | Я обожаю южноамериканскую литературу. | В моей группе испанского есть студент из США."
+              noaudio: {"q": "Прочитайте: «En Barcelona se habla español y catalán.» Какой перевод подходит?", "options": "В Барселоне говорят по-испански и по-каталански. | Я обожаю южноамериканскую литературу. | В моей группе испанского есть студент из США."}
+              explain: "En Barcelona se habla español y catalán. — В Барселоне говорят по-испански и по-каталански."
+            - say: "Me encanta la literatura sudamericana."
+              q: "Какой перевод подходит?"
+              options: "Я обожаю южноамериканскую литературу. | В моей группе испанского есть студент из США. | Мечеть Кордовы показывает арабскую историю Испании."
+              noaudio: {"q": "Прочитайте: «Me encanta la literatura sudamericana.» Какой перевод подходит?", "options": "Я обожаю южноамериканскую литературу. | В моей группе испанского есть студент из США. | Мечеть Кордовы показывает арабскую историю Испании."}
+              explain: "Me encanta la literatura sudamericana. — Я обожаю южноамериканскую литературу."
+            - say: "En mi clase de español hay un estudiante norteamericano."
+              q: "Какой перевод подходит?"
+              options: "В моей группе испанского есть студент из США. | Мечеть Кордовы показывает арабскую историю Испании. | Вчера мы ужинали в очень остром индийском ресторане."
+              noaudio: {"q": "Прочитайте: «En mi clase de español hay un estudiante norteamericano.» Какой перевод подходит?", "options": "В моей группе испанского есть студент из США. | Мечеть Кордовы показывает арабскую историю Испании. | Вчера мы ужинали в очень остром индийском ресторане."}
+              explain: "En mi clase de español hay un estudiante norteamericano. — В моей группе испанского есть студент из США."
+            - say: "La Mezquita de Córdoba muestra la historia árabe de España."
+              q: "Какой перевод подходит?"
+              options: "Мечеть Кордовы показывает арабскую историю Испании. | Вчера мы ужинали в очень остром индийском ресторане. | В Мадриде мы посетили национальный музей искусства."
+              noaudio: {"q": "Прочитайте: «La Mezquita de Córdoba muestra la historia árabe de España.» Какой перевод подходит?", "options": "Мечеть Кордовы показывает арабскую историю Испании. | Вчера мы ужинали в очень остром индийском ресторане. | В Мадриде мы посетили национальный музей искусства."}
+              explain: "La Mezquita de Córdoba muestra la historia árabe de España. — Мечеть Кордовы показывает арабскую историю Испании."
+            - say: "Ayer cenamos en un restaurante indio muy picante."
+              q: "Какой перевод подходит?"
+              options: "Вчера мы ужинали в очень остром индийском ресторане. | В Мадриде мы посетили национальный музей искусства. | Мой лучший друг мадридец, он родился в центре."
+              noaudio: {"q": "Прочитайте: «Ayer cenamos en un restaurante indio muy picante.» Какой перевод подходит?", "options": "Вчера мы ужинали в очень остром индийском ресторане. | В Мадриде мы посетили национальный музей искусства. | Мой лучший друг мадридец, он родился в центре."}
+              explain: "Ayer cenamos en un restaurante indio muy picante. — Вчера мы ужинали в очень остром индийском ресторане."
+
+  - id: repaso_planes_deseos_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · думать · копить"
+    goal: "использовать знакомые слова темы «Planes y deseos — планы и желания»"
+    version: 2
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Летом я собираюсь на Майорку. ___ ir a Mallorca en verano."
+              a: "Pienso"
+              format: "только пропущенное слово или выражение"
+              explain: "Pienso ir a Mallorca en verano. — Летом я собираюсь на Майорку."
+            - q: "Хочется съездить в Мадрид. Напишите «мне хочется». ___ viajar a Madrid."
+              a: "Tengo ganas de | Tengo deseos de"
+              format: "только пропущенное слово или выражение"
+              explain: "Tengo ganas de viajar a Madrid."
+            - q: "Я забронировал гостиницу через интернет. ___ el hotel por internet."
+              a: "Reservé"
+              format: "только пропущенное слово или выражение"
+              explain: "Reservé el hotel por internet. — Я забронировал гостиницу через интернет."
+            - q: "В этом году хочу накопить денег. Este año quiero ___ dinero."
+              a: "ahorrar"
+              format: "только пропущенное слово или выражение"
+              explain: "Este año quiero ahorrar dinero. — В этом году хочу накопить денег."
+
+  - id: uso_la_gente_vocab_caracter_negativo
+    kind: practice
+    supplemental: true
+    title: "Как прошла встреча?"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["helada"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Fue un error ___. (глупый)"
+              a: "tonto"
+              explain: "Fue un error tonto."
+            - q: "Ты с ума сошёл? Вода ледяная! ¿Estás ___? ¡El agua está helada! (сумасшедший)"
+              a: "loco"
+              explain: "¿Estás loco? ¡El agua está helada!"
+            - q: "Nunca comparte nada: es ___. (эгоистичный)"
+              a: "egoísta"
+              explain: "Nunca comparte nada: es egoísta."
+            - q: "Fue ___ con la camarera. (невоспитанный)"
+              a: "maleducado"
+              explain: "Fue maleducado con la camarera."
+            - q: "Mi tío está ___. (разведённый)"
+              a: "divorciado"
+              explain: "Mi tío está divorciado."
+            - q: "Prefiero no hablar de mi vida ___. (личный)"
+              a: "personal"
+              explain: "Prefiero no hablar de mi vida personal."
+            - q: "El domingo tenemos una comida ___. (семейный)"
+              a: "familiar"
+              explain: "El domingo tenemos una comida familiar."
+            - q: "Tiene muy buen sentido del ___. (юмор, настроение)"
+              a: "humor"
+              explain: "Tiene muy buen sentido del humor."
+
   - id: vocab_mundo_geografia
     kind: vocab
     title: "Национальности, великие места и обед"
@@ -717,7 +1059,13 @@ lessons:
       - "🍽 el almuerzo [альмуэ́рθо] — обед (в Лат. Ам.) :: En México y Colombia la comida del mediodía se llama almuerzo. — В Мексике и Колумбии дневной обед называется almuerzo."
     blocks:
       - "Завершаем географический словарь A2: швейцарский, греческий, румынский, Нил, Эверест и латиноамериканское слово **el almuerzo**."
-      - learn: [suizo/a, griego/a, rumano/a, el río Nilo, el monte Everest, el almuerzo]
+      - learn: ["suizo/a", "griego/a", "rumano/a"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["suizo/a — швейцарский", "griego/a — греческий", "rumano/a — румынский"]
+      - learn: ["el río Nilo", "el monte Everest", "el almuerzo"]
       - match:
           title: Соедините пары
           pairs:
@@ -759,6 +1107,118 @@ lessons:
               a: "el almuerzo | almuerzo"
               explain: "El almuerzo — обед."
     allow: [planeta, Egipto]
+
+  - id: escucha_vocab_mundo_geografia
+    kind: practice
+    supplemental: true
+    title: "На слух · Географическая викторина"
+    goal: "понять реплики на тему «Географическая викторина»"
+    version: 2
+    blocks:
+      - tip: "С географическим названием часто употребляют родовое слово: el río Nilo, el monte Everest."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "El chocolate suizo es famoso en todo el mundo."
+              q: "Какой перевод подходит?"
+              options: "Швейцарский шоколад известен во всём мире. | Летом я обожаю греческий салат. | Мой сосед румын и чудесно говорит по-испански."
+              noaudio: {"q": "Прочитайте: «El chocolate suizo es famoso en todo el mundo.» Какой перевод подходит?", "options": "Швейцарский шоколад известен во всём мире. | Летом я обожаю греческий салат. | Мой сосед румын и чудесно говорит по-испански."}
+              explain: "El chocolate suizo es famoso en todo el mundo. — Швейцарский шоколад известен во всём мире."
+            - say: "Me encanta la ensalada griega en verano."
+              q: "Какой перевод подходит?"
+              options: "Летом я обожаю греческий салат. | Мой сосед румын и чудесно говорит по-испански. | Река Нил — одна из самых длинных рек в мире."
+              noaudio: {"q": "Прочитайте: «Me encanta la ensalada griega en verano.» Какой перевод подходит?", "options": "Летом я обожаю греческий салат. | Мой сосед румын и чудесно говорит по-испански. | Река Нил — одна из самых длинных рек в мире."}
+              explain: "Me encanta la ensalada griega en verano. — Летом я обожаю греческий салат."
+            - say: "Mi vecino es rumano y habla español de maravilla."
+              q: "Какой перевод подходит?"
+              options: "Мой сосед румын и чудесно говорит по-испански. | Река Нил — одна из самых длинных рек в мире. | Гора Эверест — самая высокая гора на планете."
+              noaudio: {"q": "Прочитайте: «Mi vecino es rumano y habla español de maravilla.» Какой перевод подходит?", "options": "Мой сосед румын и чудесно говорит по-испански. | Река Нил — одна из самых длинных рек в мире. | Гора Эверест — самая высокая гора на планете."}
+              explain: "Mi vecino es rumano y habla español de maravilla. — Мой сосед румын и чудесно говорит по-испански."
+            - say: "El río Nilo es uno de los ríos más largos del mundo."
+              q: "Какой перевод подходит?"
+              options: "Река Нил — одна из самых длинных рек в мире. | Гора Эверест — самая высокая гора на планете. | В Мексике и Колумбии дневной обед называется almuerzo."
+              noaudio: {"q": "Прочитайте: «El río Nilo es uno de los ríos más largos del mundo.» Какой перевод подходит?", "options": "Река Нил — одна из самых длинных рек в мире. | Гора Эверест — самая высокая гора на планете. | В Мексике и Колумбии дневной обед называется almuerzo."}
+              explain: "El río Nilo es uno de los ríos más largos del mundo. — Река Нил — одна из самых длинных рек в мире."
+            - say: "El monte Everest es la montaña más alta del planeta."
+              q: "Какой перевод подходит?"
+              options: "Гора Эверест — самая высокая гора на планете. | В Мексике и Колумбии дневной обед называется almuerzo. | Швейцарский шоколад известен во всём мире."
+              noaudio: {"q": "Прочитайте: «El monte Everest es la montaña más alta del planeta.» Какой перевод подходит?", "options": "Гора Эверест — самая высокая гора на планете. | В Мексике и Колумбии дневной обед называется almuerzo. | Швейцарский шоколад известен во всём мире."}
+              explain: "El monte Everest es la montaña más alta del planeta. — Гора Эверест — самая высокая гора на планете."
+            - say: "En México y Colombia la comida del mediodía se llama almuerzo."
+              q: "Какой перевод подходит?"
+              options: "В Мексике и Колумбии дневной обед называется almuerzo. | Швейцарский шоколад известен во всём мире. | Летом я обожаю греческий салат."
+              noaudio: {"q": "Прочитайте: «En México y Colombia la comida del mediodía se llama almuerzo.» Какой перевод подходит?", "options": "В Мексике и Колумбии дневной обед называется almuerzo. | Швейцарский шоколад известен во всём мире. | Летом я обожаю греческий салат."}
+              explain: "En México y Colombia la comida del mediodía se llama almuerzo. — В Мексике и Колумбии дневной обед называется almuerzo."
+
+  - id: repaso_planes_deseos_3
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · когда-нибудь · волхвы"
+    goal: "использовать знакомые слова темы «Planes y deseos — планы и желания»"
+    version: 2
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Когда-нибудь я поеду в Мексику. ___ voy a ir a México."
+              a: "Algún día"
+              format: "только пропущенное слово или выражение"
+              explain: "Algún día voy a ir a México. — Когда-нибудь я поеду в Мексику."
+            - q: "На Рождество ужинаем всей семьёй. En ___ cenamos con toda la familia."
+              a: "Navidad"
+              format: "только пропущенное слово или выражение"
+              explain: "En Navidad cenamos con toda la familia. — На Рождество ужинаем всей семьёй."
+            - q: "Где встречаешь Новый год? ¿Dónde pasas ___?"
+              a: "la Nochevieja"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Dónde pasas la Nochevieja? — Где встречаешь Новый год?"
+            - q: "Дети ждут волхвов. Los niños esperan a ___."
+              a: "los Reyes Magos"
+              format: "только пропущенное слово или выражение"
+              explain: "Los niños esperan a los Reyes Magos. — Дети ждут волхвов."
+
+  - id: uso_planes_deseos_vocab_tiempo_fiestas
+    kind: practice
+    supplemental: true
+    title: "Праздники и погода"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["tendremos"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "No veo la carretera por la ___. (туман)"
+              a: "niebla"
+              explain: "No veo la carretera por la niebla."
+            - q: "La ___ trajo lluvia y viento. (гроза)"
+              a: "tormenta"
+              explain: "La tormenta trajo lluvia y viento."
+            - q: "Fue un verano muy ___. (жаркий)"
+              a: "caluroso"
+              explain: "Fue un verano muy caluroso."
+            - q: "Abril fue muy ___. (дождливый)"
+              a: "lluvioso"
+              explain: "Abril fue muy lluvioso."
+            - q: "Завтра будет солнечный день. Mañana tendremos un día ___. (солнечный)"
+              a: "soleado"
+              explain: "Mañana tendremos un día soleado."
+            - q: "El lunes es ___ y no hay clase. (праздничный день)"
+              a: "festivo"
+              explain: "El lunes es festivo y no hay clase."
+            - q: "El 24 de diciembre celebramos la ___. (Сочельник (канун Рождества))"
+              a: "Nochebuena"
+              explain: "El 24 de diciembre celebramos la Nochebuena."
+            - q: "Lo pasamos ___ en la cena. (чудесно, замечательно)"
+              a: "de maravilla"
+              explain: "Lo pasamos de maravilla en la cena."
 
   - id: drill_hispano
     kind: practice
@@ -833,6 +1293,40 @@ lessons:
             - "En Argentina la nevera se llama heladera. — В Аргентине холодильник называется heladera."
             - "El río Nilo es uno de los más largos. — Река Нил — одна из самых длинных."
     allow: [traernos]
+
+  - id: escucha_drill_hispano
+    kind: practice
+    supplemental: true
+    title: "На слух · В поездке по Латинской Америке"
+    goal: "понять реплики на тему «В поездке по Латинской Америке»"
+    version: 2
+    blocks:
+      - tip: "Смысл слова может зависеть от страны. В Мексике torta в меню часто означает сэндвич."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "En México al camarero se le llama mesero."
+              q: "Какой перевод подходит?"
+              options: "В Мексике официанта называют mesero. | В Аргентине мы ели вкуснейший шоколадный торт. | Убери молоко в холодильник, пожалуйста."
+              noaudio: {"q": "Прочитайте: «En México al camarero se le llama mesero.» Какой перевод подходит?", "options": "В Мексике официанта называют mesero. | В Аргентине мы ели вкуснейший шоколадный торт. | Убери молоко в холодильник, пожалуйста."}
+              explain: "En México al camarero se le llama mesero. — В Мексике официанта называют mesero."
+            - say: "En Argentina comimos una torta de chocolate riquísima."
+              q: "Какой перевод подходит?"
+              options: "В Аргентине мы ели вкуснейший шоколадный торт. | Убери молоко в холодильник, пожалуйста. | В Мексике говорят refrigerador вместо nevera."
+              noaudio: {"q": "Прочитайте: «En Argentina comimos una torta de chocolate riquísima.» Какой перевод подходит?", "options": "В Аргентине мы ели вкуснейший шоколадный торт. | Убери молоко в холодильник, пожалуйста. | В Мексике говорят refrigerador вместо nevera."}
+              explain: "En Argentina comimos una torta de chocolate riquísima. — В Аргентине мы ели вкуснейший шоколадный торт."
+            - say: "Guarda la leche en la heladera, por favor."
+              q: "Какой перевод подходит?"
+              options: "Убери молоко в холодильник, пожалуйста. | В Мексике говорят refrigerador вместо nevera. | В Мексике официанта называют mesero."
+              noaudio: {"q": "Прочитайте: «Guarda la leche en la heladera, por favor.» Какой перевод подходит?", "options": "Убери молоко в холодильник, пожалуйста. | В Мексике говорят refrigerador вместо nevera. | В Мексике официанта называют mesero."}
+              explain: "Guarda la leche en la heladera, por favor. — Убери молоко в холодильник, пожалуйста."
+            - say: "En México dicen refrigerador en lugar de nevera."
+              q: "Какой перевод подходит?"
+              options: "В Мексике говорят refrigerador вместо nevera. | В Мексике официанта называют mesero. | В Аргентине мы ели вкуснейший шоколадный торт."
+              noaudio: {"q": "Прочитайте: «En México dicen refrigerador en lugar de nevera.» Какой перевод подходит?", "options": "В Мексике говорят refrigerador вместо nevera. | В Мексике официанта называют mesero. | В Аргентине мы ели вкуснейший шоколадный торт."}
+              explain: "En México dicen refrigerador en lugar de nevera. — В Мексике говорят refrigerador вместо nevera."
 
   - id: quiz
     kind: quiz

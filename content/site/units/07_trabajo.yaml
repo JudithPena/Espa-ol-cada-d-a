@@ -406,6 +406,41 @@ lessons:
               ru: "¿Dónde trabajáis? → вежливо: «Где вы работаете?»"
               extra: [trabajáis]
 
+  - id: repaso_paises_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · Англия · колумбиец"
+    goal: "использовать знакомые слова темы «Страны, национальности, языки»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "María es colombiana."
+              q: "Выберите значение."
+              options: "Мария колумбийка. | Англия | США"
+              noaudio: {"q": "Прочитайте «María es colombiana.». Выберите значение.", "options": "Мария колумбийка. | Англия | США"}
+              explain: "María es colombiana. — Мария колумбийка."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Я из Англии. Soy de ___."
+              a: "Inglaterra"
+              format: "только пропущенное слово или выражение"
+              explain: "Soy de Inglaterra. — Я из Англии."
+            - q: "Я из США. Soy de ___."
+              a: "Estados Unidos"
+              format: "только пропущенное слово или выражение"
+              explain: "Soy de Estados Unidos. — Я из США."
+            - q: "Я из Китая. Soy de ___."
+              a: "China"
+              format: "только пропущенное слово или выражение"
+              explain: "Soy de China. — Я из Китая."
+
   - id: practica
     kind: practice
     title: Глаголы на -ar
@@ -541,6 +576,46 @@ lessons:
             - {es: "El hombre es ingeniero y trabaja en una oficina.", ru: "Этот мужчина — инженер, и он работает в офисе.", extra: [un]}
             - {es: "En el restaurante hay dos personas.", ru: "В ресторане есть два человека.", extra: [son]}
 
+  - id: escucha_drill_profesiones
+    kind: practice
+    supplemental: true
+    title: "На слух · Кто в офисе?"
+    goal: "понять реплики на тему «Кто в офисе?»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "El hombre es médico."
+              q: "Какой перевод подходит?"
+              options: "Этот мужчина — врач. | В офисе есть один человек. | слушать"
+              noaudio: {"q": "Прочитайте: «El hombre es médico.» Какой перевод подходит?", "options": "Этот мужчина — врач. | В офисе есть один человек. | слушать"}
+              explain: "El hombre es médico. — Этот мужчина — врач."
+            - say: "En la oficina hay una persona."
+              q: "Какой перевод подходит?"
+              options: "В офисе есть один человек. | Этот мужчина — врач. | слушать"
+              noaudio: {"q": "Прочитайте: «En la oficina hay una persona.» Какой перевод подходит?", "options": "В офисе есть один человек. | Этот мужчина — врач. | слушать"}
+              explain: "En la oficina hay una persona. — В офисе есть один человек."
+
+  - id: uso_cosas_drill_genero
+    kind: practice
+    supplemental: true
+    title: "В дороге"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "¿Es el ___? (автобус)"
+              a: "bus"
+              explain: "¿Es el bus?"
+
   - id: drill_presente_ar
     kind: practice
     title: "Тренажёр: глаголы на -ar во всех лицах"
@@ -592,6 +667,35 @@ lessons:
           items:
             - {es: "Nosotros trabajamos en una oficina y estudiamos español.", ru: "Мы работаем в офисе и учим испанский.", extra: [trabajan]}
             - {es: "¿Vosotros escucháis música en casa?", ru: "Вы слушаете музыку дома?", extra: [escuchan]}
+
+  - id: repaso_cosas_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · что это? · лампа"
+    goal: "использовать знакомые слова темы «Вещи вокруг нас»"
+    version: 2
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Что это? Это книга. ¿___? Es un libro."
+              a: "Qué es esto | Esto qué es"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Qué es esto? Es un libro. — Что это? Это книга."
+            - q: "Это ручка. Es un ___."
+              a: "bolígrafo"
+              format: "только пропущенное слово или выражение"
+              explain: "Es un bolígrafo. — Это ручка."
+            - q: "Это ключ. Es una ___."
+              a: "llave"
+              format: "только пропущенное слово или выражение"
+              explain: "Es una llave. — Это ключ."
+            - q: "Это лампа. Es una ___."
+              a: "lámpara"
+              format: "только пропущенное слово или выражение"
+              explain: "Es una lámpara. — Это лампа."
 
   - id: listening_trabajo
     kind: dialogue

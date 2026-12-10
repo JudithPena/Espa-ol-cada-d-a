@@ -51,7 +51,13 @@ lessons:
             - q: "С кем он жил?"
               options: "Con sus padres y sus abuelos. | Con sus tíos. | Con su hermano mayor."
               explain: "Diego: …con mis padres y mis abuelos."
-      - learn: [cuando, antes, el vecino / la vecina, los dibujos animados, el juguete, feliz]
+      - learn: ["cuando", "antes", "el vecino / la vecina"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["cuando — когда (в рассказе, не в вопросе)", "antes — раньше", "el vecino / la vecina — сосед, соседка"]
+      - learn: ["los dibujos animados", "el juguete", "feliz"]
       - choose:
           title: Детали разговора
           source: recuerdos
@@ -274,6 +280,45 @@ lessons:
         explain: "Nosotros в imperfecto — jugábamos; jugaban — «они играли»."
         skill: imperfecto_ar
 
+  - id: uso_ayer_vocab_eventos_a2
+    kind: practice
+    supplemental: true
+    title: "Новости фестиваля"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["contaron", "personal", "grupo", "danza", "fotografía"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Nuestra película ganó un ___. (премия, награда)"
+              a: "premio"
+              explain: "Nuestra película ganó un premio."
+            - q: "Об этом рассказали в вечернем выпуске теленовостей. Lo contaron en el ___ de la noche. (программа новостей (ТВ))"
+              a: "telediario"
+              explain: "Lo contaron en el telediario de la noche."
+            - q: "Я записал новость в личный дневник. Escribí la noticia en mi ___ personal. (ежедневная газета; дневник)"
+              a: "diario"
+              explain: "Escribí la noticia en mi diario personal."
+            - q: "Vi un ___ del concierto. (объявление, реклама)"
+              a: "anuncio"
+              explain: "Vi un anuncio del concierto."
+            - q: "Это очень популярная группа. Es un grupo muy ___. (популярный, народный)"
+              a: "popular"
+              explain: "Es un grupo muy popular."
+            - q: "Мы исполнили традиционный танец. Bailamos una danza ___. (традиционный)"
+              a: "tradicional"
+              explain: "Bailamos una danza tradicional."
+            - q: "Фотография — моё увлечение. La fotografía es mi ___. (увлечение, хобби)"
+              a: "afición"
+              explain: "La fotografía es mi afición."
+            - q: "Tu visita fue una ___. (сюрприз, удивление)"
+              a: "sorpresa"
+              explain: "Tu visita fue una sorpresa."
+
   - id: verbos_er_ir
     kind: grammar
     title: "Comía, vivía — и era, iba, veía"
@@ -457,7 +502,13 @@ lessons:
               label: "как есть: настоящее время"
               tone: blue
               ex: ["Ahora vivo en Madrid. — Сейчас я живу в Мадриде."]
-      - learn: [ya no, la carta, el videojuego, diferente, fumar, el gimnasio]
+      - learn: ["ya no", "la carta", "el videojuego"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["ya no — уже не, больше не", "la carta — письмо (на бумаге)", "el videojuego — видеоигра"]
+      - learn: ["diferente", "fumar", "el gimnasio"]
       - match:
           title: Соедините пары
           rule: none
@@ -581,6 +632,89 @@ lessons:
         explain: "И раньше, и сейчас — todavía."
         skill: ya_no_todavia
 
+  - id: repaso_de_viaje_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · рейс · посадочный талон"
+    goal: "использовать знакомые слова темы «De viaje — в поездке»"
+    version: 2
+    allow: ["pase", "abordar"]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "Quiero facturar una maleta."
+              q: "Выберите значение."
+              options: "Я хочу сдать чемодан. | рейс; полёт | место назначения"
+              noaudio: {"q": "Прочитайте «Quiero facturar una maleta.». Выберите значение.", "options": "Я хочу сдать чемодан. | рейс; полёт | место назначения"}
+              explain: "Quiero facturar una maleta. — Я хочу сдать чемодан."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Мой рейс вылетает в десять. Mi ___ sale a las diez."
+              a: "vuelo"
+              format: "только пропущенное слово или выражение"
+              explain: "Mi vuelo sale a las diez. — Мой рейс вылетает в десять."
+            - q: "рейс в Мадрид el vuelo con ___ a Madrid"
+              a: "destino"
+              format: "только пропущенное слово или выражение"
+              explain: "el vuelo con destino a Madrid — рейс в Мадрид"
+            - q: "У вас есть багаж? ¿Tiene ___?"
+              a: "equipaje"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Tiene equipaje? — У вас есть багаж?"
+            - q: "Я хочу сдать чемодан. Quiero ___ una maleta."
+              a: "facturar"
+              format: "только пропущенное слово или выражение"
+              explain: "Quiero facturar una maleta. — Я хочу сдать чемодан."
+            - q: "Вот ваш посадочный талон. Aquí tiene su ___."
+              a: "tarjeta de embarque | pase de abordar"
+              format: "только пропущенное слово или выражение"
+              explain: "Aquí tiene su tarjeta de embarque. — Вот ваш посадочный талон."
+
+  - id: uso_hoy_y_ayer_vocab_tareas_casa
+    kind: practice
+    supplemental: true
+    title: "Дела по дому"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["canal", "distancia"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "El sábado hacemos la ___. (уборка)"
+              a: "limpieza"
+              explain: "El sábado hacemos la limpieza."
+            - q: "Paso la ___ por la alfombra. (пылесос)"
+              a: "aspiradora"
+              explain: "Paso la aspiradora por la alfombra."
+            - q: "Después de la ducha uso el ___. (фен)"
+              a: "secador de pelo | secador"
+              explain: "Después de la ducha uso el secador de pelo."
+            - q: "Я переключаю канал пультом. Cambio de canal con el ___. (пульт (el mando a distancia))"
+              a: "mando"
+              explain: "Cambio de canal con el mando."
+            - q: "Necesito ___ la camisa. (гладить (одежду))"
+              a: "planchar"
+              explain: "Necesito planchar la camisa."
+            - q: "Hoy me toca ___ el suelo. (мыть (посуду, пол))"
+              a: "fregar"
+              explain: "Hoy me toca fregar el suelo."
+            - q: "Vamos a ___ el escritorio. (приводить в порядок; приказывать)"
+              a: "ordenar"
+              explain: "Vamos a ordenar el escritorio."
+            - q: "¿Puedes ___ la puerta? (чинить, приводить в порядок)"
+              a: "arreglar | reparar"
+              explain: "¿Puedes arreglar la puerta?"
+
   - id: lectura
     kind: reading
     title: "Mi escuela"
@@ -594,7 +728,13 @@ lessons:
       - "🔔 el recreo [рэкрэ́о] — перемена :: En el recreo comíamos un bocadillo. — На перемене мы ели бутерброд."
       - "🏫 el patio [па́тьо] — школьный двор :: Jugábamos en el patio. — Мы играли во дворе."
     blocks:
-      - learn: [la asignatura, las matemáticas, estricto/a, los deberes, el recreo, el patio]
+      - learn: ["la asignatura", "las matemáticas", "estricto/a"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["la asignatura — школьный предмет", "las matemáticas — математика", "estricto/a — строгий, строгая"]
+      - learn: ["los deberes", "el recreo", "el patio"]
       - match:
           title: Соедините пары
           rule: none
@@ -808,6 +948,78 @@ lessons:
               sample: "Cuando tenía diez años, vivía en Odesa con mis padres y mi hermano. Era un niño bastante tímido, pero en casa era muy travieso. Después de la escuela jugaba al fútbol con mis vecinos o veía dibujos animados. En verano íbamos al mar. Ahora vivo en Madrid y ya no juego al fútbol, pero todavía me gustan los dibujos animados."
               sample_ru: "Когда мне было десять лет, я жил в Одессе с родителями и братом. Я был довольно застенчивым ребёнком, но дома очень озорным. После школы играл с соседями в футбол или смотрел мультики. Летом мы ездили на море. Сейчас я живу в Мадриде и больше не играю в футбол, но мультики мне всё ещё нравятся."
 
+  - id: repaso_de_viaje_4
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · самолёт · включённый"
+    goal: "использовать знакомые слова темы «De viaje — в поездке»"
+    version: 2
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Мы летим на Канары самолётом. Vamos a Canarias en ___."
+              a: "avión"
+              format: "только пропущенное слово или выражение"
+              explain: "Vamos a Canarias en avión. — Мы летим на Канары самолётом."
+            - q: "Это прямой рейс. Es un vuelo ___."
+              a: "directo"
+              format: "только пропущенное слово или выражение"
+              explain: "Es un vuelo directo. — Это прямой рейс."
+            - q: "У меня есть бронь. Tengo una ___."
+              a: "reserva"
+              format: "только пропущенное слово или выражение"
+              explain: "Tengo una reserva. — У меня есть бронь."
+            - q: "бронь на имя Аны Лопес una reserva ___ Ana López"
+              a: "a nombre de | bajo el nombre de"
+              format: "только пропущенное слово или выражение"
+              explain: "una reserva a nombre de Ana López — бронь на имя Аны Лопес"
+            - q: "Завтрак включён. El desayuno está ___."
+              a: "incluido"
+              format: "только пропущенное слово или выражение"
+              explain: "El desayuno está incluido. — Завтрак включён."
+
+  - id: uso_de_viaje_vocab_naturaleza_a2
+    kind: practice
+    supplemental: true
+    title: "Прогулка за городом"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["árboles", "Cruzamos", "zapato"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Me gusta estar en la ___. (природа)"
+              a: "naturaleza"
+              explain: "Me gusta estar en la naturaleza."
+            - q: "Camino sin zapatos por la ___. (песок)"
+              a: "arena"
+              explain: "Camino sin zapatos por la arena."
+            - q: "Мы видим в лесу много деревьев. Vemos muchos árboles en el ___. (лес)"
+              a: "bosque"
+              explain: "Vemos muchos árboles en el bosque."
+            - q: "Nadamos en el ___. (озеро)"
+              a: "lago"
+              explain: "Nadamos en el lago."
+            - q: "Мы пересекли океан на корабле. Cruzamos el ___ en barco. (океан)"
+              a: "océano"
+              explain: "Cruzamos el océano en barco."
+            - q: "Hoy el ___ está azul. (небо)"
+              a: "cielo"
+              explain: "Hoy el cielo está azul."
+            - q: "De noche vemos la ___. (луна)"
+              a: "luna"
+              explain: "De noche vemos la luna."
+            - q: "У меня камень в ботинке. Hay una ___ en mi zapato. (камень)"
+              a: "piedra"
+              explain: "Hay una piedra en mi zapato."
+
   - id: vocab_animales_granja
     kind: vocab
     title: "Ферма и домашние питомцы"
@@ -824,7 +1036,13 @@ lessons:
       - "🐶 los animales de compañía [анима́лес дэ компаньи́а] — домашние животные :: En nuestra casa siempre había animales de compañía. — В нашем доме всегда были домашние животные."
     blocks:
       - "Рассказываем о лете в деревне, ферме и любимых питомцах детства."
-      - learn: [la granja, el cerdo, la oveja, la gallina, el pato, el toro, la mascota, los animales de compañía]
+      - learn: ["la granja", "el cerdo", "la oveja", "la gallina"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["la granja — ферма", "el cerdo — свинья", "la oveja — овца", "la gallina — курица"]
+      - learn: ["el pato", "el toro", "la mascota", "los animales de compañía"]
       - match:
           title: Соедините пары
           pairs:
@@ -882,7 +1100,13 @@ lessons:
       - "🕷 la araña [ара́нья] — паук :: Había una araña negra en la ventana. — На окне был чёрный паук."
     blocks:
       - "Продолжаем мир животных: птицы, живые рыбы (el pez — в отличие от блюда el pescado!), лев, тигр, медведь и пингвин."
-      - learn: [el pájaro, el pez, el león, el tigre, el oso, el pingüino, el ratón, la araña]
+      - learn: ["el pájaro", "el pez", "el león", "el tigre"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["el pájaro — птица", "el pez — рыба (живая)", "el león — лев", "el tigre — тигр"]
+      - learn: ["el oso", "el pingüino", "el ratón", "la araña"]
       - match:
           title: Соедините пары
           pairs:
@@ -924,6 +1148,240 @@ lessons:
               a: "muchos peces | unos peces"
               explain: "Множественное число от pez: z меняется на c → peces."
 
+  - id: repaso_mercado_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · килограмм · что вам положить? что для вас?"
+    goal: "использовать знакомые слова темы «En el mercado — на рынке»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "doscientos gramos de jamón"
+              q: "Выберите значение."
+              options: "двести граммов хамона | килограмм | лук, луковица"
+              noaudio: {"q": "Прочитайте «doscientos gramos de jamón». Выберите значение.", "options": "двести граммов хамона | килограмм | лук, луковица"}
+              explain: "doscientos gramos de jamón — двести граммов хамона"
+            - say: "Necesito dos cebollas."
+              q: "Выберите значение."
+              options: "Мне нужны две луковицы. | килограмм | грамм"
+              noaudio: {"q": "Прочитайте «Necesito dos cebollas.». Выберите значение.", "options": "Мне нужны две луковицы. | килограмм | грамм"}
+              explain: "Necesito dos cebollas. — Мне нужны две луковицы."
+            - say: "Las fresas están muy buenas."
+              q: "Выберите значение."
+              options: "Клубника очень вкусная. | килограмм | грамм"
+              noaudio: {"q": "Прочитайте «Las fresas están muy buenas.». Выберите значение.", "options": "Клубника очень вкусная. | килограмм | грамм"}
+              explain: "Las fresas están muy buenas. — Клубника очень вкусная."
+            - say: "¿Qué le pongo?"
+              q: "Выберите значение."
+              options: "Что вам положить? | килограмм | грамм"
+              noaudio: {"q": "Прочитайте «¿Qué le pongo?». Выберите значение.", "options": "Что вам положить? | килограмм | грамм"}
+              explain: "¿Qué le pongo? — Что вам положить?"
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Килограмм помидоров, пожалуйста. Un ___ de tomates, por favor."
+              a: "kilo"
+              format: "только пропущенное слово или выражение"
+              explain: "Un kilo de tomates, por favor. — Килограмм помидоров, пожалуйста."
+            - q: "двести граммов хамона doscientos ___ de jamón"
+              a: "gramos"
+              format: "только пропущенное слово или выражение"
+              explain: "doscientos gramos de jamón — двести граммов хамона"
+            - q: "Клубника очень вкусная. Las ___ están muy buenas."
+              a: "fresas"
+              format: "только пропущенное слово или выражение"
+              explain: "Las fresas están muy buenas. — Клубника очень вкусная."
+            - q: "Что вам положить? ¿___?"
+              a: "Qué le pongo | Qué le puedo poner"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Qué le pongo? — Что вам положить?"
+
+  - id: escucha_vocab_animales_granja
+    kind: practice
+    supplemental: true
+    title: "На слух · В гостях у родственников"
+    goal: "понять реплики на тему «В гостях у родственников»"
+    version: 2
+    blocks:
+      - tip: "Mascota называет домашнего любимца. На ферме животных чаще называют по виду: la oveja, la gallina."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Mis abuelos tenían una granja en el pueblo."
+              q: "Какой перевод подходит?"
+              options: "У моих бабушки и дедушки была ферма в деревне. | На ферме была большая свинья. | Овцы паслись в поле."
+              noaudio: {"q": "Прочитайте: «Mis abuelos tenían una granja en el pueblo.» Какой перевод подходит?", "options": "У моих бабушки и дедушки была ферма в деревне. | На ферме была большая свинья. | Овцы паслись в поле."}
+              explain: "Mis abuelos tenían una granja en el pueblo. — У моих бабушки и дедушки была ферма в деревне."
+            - say: "En la granja había un cerdo grande."
+              q: "Какой перевод подходит?"
+              options: "На ферме была большая свинья. | Овцы паслись в поле. | Каждое утро мы собирали яйца у кур."
+              noaudio: {"q": "Прочитайте: «En la granja había un cerdo grande.» Какой перевод подходит?", "options": "На ферме была большая свинья. | Овцы паслись в поле. | Каждое утро мы собирали яйца у кур."}
+              explain: "En la granja había un cerdo grande. — На ферме была большая свинья."
+            - say: "Las ovejas comían en el campo."
+              q: "Какой перевод подходит?"
+              options: "Овцы паслись в поле. | Каждое утро мы собирали яйца у кур. | Утки плавали в реке рядом с домом."
+              noaudio: {"q": "Прочитайте: «Las ovejas comían en el campo.» Какой перевод подходит?", "options": "Овцы паслись в поле. | Каждое утро мы собирали яйца у кур. | Утки плавали в реке рядом с домом."}
+              explain: "Las ovejas comían en el campo. — Овцы паслись в поле."
+            - say: "Cada mañana recogíamos huevos de las gallinas."
+              q: "Какой перевод подходит?"
+              options: "Каждое утро мы собирали яйца у кур. | Утки плавали в реке рядом с домом. | В поле мы видели чёрного быка."
+              noaudio: {"q": "Прочитайте: «Cada mañana recogíamos huevos de las gallinas.» Какой перевод подходит?", "options": "Каждое утро мы собирали яйца у кур. | Утки плавали в реке рядом с домом. | В поле мы видели чёрного быка."}
+              explain: "Cada mañana recogíamos huevos de las gallinas. — Каждое утро мы собирали яйца у кур."
+            - say: "Los patos nadaban en el río cerca de casa."
+              q: "Какой перевод подходит?"
+              options: "Утки плавали в реке рядом с домом. | В поле мы видели чёрного быка. | В детстве я хотел завести питомца."
+              noaudio: {"q": "Прочитайте: «Los patos nadaban en el río cerca de casa.» Какой перевод подходит?", "options": "Утки плавали в реке рядом с домом. | В поле мы видели чёрного быка. | В детстве я хотел завести питомца."}
+              explain: "Los patos nadaban en el río cerca de casa. — Утки плавали в реке рядом с домом."
+            - say: "En el campo vimos un toro negro."
+              q: "Какой перевод подходит?"
+              options: "В поле мы видели чёрного быка. | В детстве я хотел завести питомца. | В нашем доме всегда были домашние животные."
+              noaudio: {"q": "Прочитайте: «En el campo vimos un toro negro.» Какой перевод подходит?", "options": "В поле мы видели чёрного быка. | В детстве я хотел завести питомца. | В нашем доме всегда были домашние животные."}
+              explain: "En el campo vimos un toro negro. — В поле мы видели чёрного быка."
+            - say: "De pequeño quería tener una mascota."
+              q: "Какой перевод подходит?"
+              options: "В детстве я хотел завести питомца. | В нашем доме всегда были домашние животные. | У моих бабушки и дедушки была ферма в деревне."
+              noaudio: {"q": "Прочитайте: «De pequeño quería tener una mascota.» Какой перевод подходит?", "options": "В детстве я хотел завести питомца. | В нашем доме всегда были домашние животные. | У моих бабушки и дедушки была ферма в деревне."}
+              explain: "De pequeño quería tener una mascota. — В детстве я хотел завести питомца."
+            - say: "En nuestra casa siempre había animales de compañía."
+              q: "Какой перевод подходит?"
+              options: "В нашем доме всегда были домашние животные. | У моих бабушки и дедушки была ферма в деревне. | На ферме была большая свинья."
+              noaudio: {"q": "Прочитайте: «En nuestra casa siempre había animales de compañía.» Какой перевод подходит?", "options": "В нашем доме всегда были домашние животные. | У моих бабушки и дедушки была ферма в деревне. | На ферме была большая свинья."}
+              explain: "En nuestra casa siempre había animales de compañía. — В нашем доме всегда были домашние животные."
+
+  - id: escucha_vocab_animales_salvajes
+    kind: practice
+    supplemental: true
+    title: "На слух · Фотографии из поездки"
+    goal: "понять реплики на тему «Фотографии из поездки»"
+    version: 2
+    blocks:
+      - tip: "Pez — живая рыба. В рассказе о рыбе в воде пригодится именно это слово."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Por la mañana cantaban los pájaros en el parque."
+              q: "Какой перевод подходит?"
+              options: "По утрам в парке пели птицы. | В озере было много маленьких рыб. | В детстве мне нравились мультфильмы про льва."
+              noaudio: {"q": "Прочитайте: «Por la mañana cantaban los pájaros en el parque.» Какой перевод подходит?", "options": "По утрам в парке пели птицы. | В озере было много маленьких рыб. | В детстве мне нравились мультфильмы про льва."}
+              explain: "Por la mañana cantaban los pájaros en el parque. — По утрам в парке пели птицы."
+            - say: "En el lago había muchos peces pequeños."
+              q: "Какой перевод подходит?"
+              options: "В озере было много маленьких рыб. | В детстве мне нравились мультфильмы про льва. | Тигр — очень быстрое животное."
+              noaudio: {"q": "Прочитайте: «En el lago había muchos peces pequeños.» Какой перевод подходит?", "options": "В озере было много маленьких рыб. | В детстве мне нравились мультфильмы про льва. | Тигр — очень быстрое животное."}
+              explain: "En el lago había muchos peces pequeños. — В озере было много маленьких рыб."
+            - say: "De pequeño me gustaban los dibujos de un león."
+              q: "Какой перевод подходит?"
+              options: "В детстве мне нравились мультфильмы про льва. | Тигр — очень быстрое животное. | В горах на севере живут медведи."
+              noaudio: {"q": "Прочитайте: «De pequeño me gustaban los dibujos de un león.» Какой перевод подходит?", "options": "В детстве мне нравились мультфильмы про льва. | Тигр — очень быстрое животное. | В горах на севере живут медведи."}
+              explain: "De pequeño me gustaban los dibujos de un león. — В детстве мне нравились мультфильмы про льва."
+            - say: "El tigre es un animal muy rápido."
+              q: "Какой перевод подходит?"
+              options: "Тигр — очень быстрое животное. | В горах на севере живут медведи. | Пингвин живёт на юге, и там очень холодно."
+              noaudio: {"q": "Прочитайте: «El tigre es un animal muy rápido.» Какой перевод подходит?", "options": "Тигр — очень быстрое животное. | В горах на севере живут медведи. | Пингвин живёт на юге, и там очень холодно."}
+              explain: "El tigre es un animal muy rápido. — Тигр — очень быстрое животное."
+            - say: "En las montañas del norte viven osos."
+              q: "Какой перевод подходит?"
+              options: "В горах на севере живут медведи. | Пингвин живёт на юге, и там очень холодно. | Моя мама боялась мыши в саду."
+              noaudio: {"q": "Прочитайте: «En las montañas del norte viven osos.» Какой перевод подходит?", "options": "В горах на севере живут медведи. | Пингвин живёт на юге, и там очень холодно. | Моя мама боялась мыши в саду."}
+              explain: "En las montañas del norte viven osos. — В горах на севере живут медведи."
+            - say: "El pingüino vive en el sur y hace mucho frío allí."
+              q: "Какой перевод подходит?"
+              options: "Пингвин живёт на юге, и там очень холодно. | Моя мама боялась мыши в саду. | На окне был чёрный паук."
+              noaudio: {"q": "Прочитайте: «El pingüino vive en el sur y hace mucho frío allí.» Какой перевод подходит?", "options": "Пингвин живёт на юге, и там очень холодно. | Моя мама боялась мыши в саду. | На окне был чёрный паук."}
+              explain: "El pingüino vive en el sur y hace mucho frío allí. — Пингвин живёт на юге, и там очень холодно."
+            - say: "Mi madre tenía miedo del ratón en el jardín."
+              q: "Какой перевод подходит?"
+              options: "Моя мама боялась мыши в саду. | На окне был чёрный паук. | По утрам в парке пели птицы."
+              noaudio: {"q": "Прочитайте: «Mi madre tenía miedo del ratón en el jardín.» Какой перевод подходит?", "options": "Моя мама боялась мыши в саду. | На окне был чёрный паук. | По утрам в парке пели птицы."}
+              explain: "Mi madre tenía miedo del ratón en el jardín. — Моя мама боялась мыши в саду."
+            - say: "Había una araña negra en la ventana."
+              q: "Какой перевод подходит?"
+              options: "На окне был чёрный паук. | По утрам в парке пели птицы. | В озере было много маленьких рыб."
+              noaudio: {"q": "Прочитайте: «Había una araña negra en la ventana.» Какой перевод подходит?", "options": "На окне был чёрный паук. | По утрам в парке пели птицы. | В озере было много маленьких рыб."}
+              explain: "Había una araña negra en la ventana. — На окне был чёрный паук."
+
+  - id: uso_mercado_vocab_frutas_extras
+    kind: practice
+    supplemental: true
+    title: "Список покупок для пикника"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["compartir", "Aliñamos", "virgen"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Я беру большой арбуз на всех. Para compartir llevo una ___ grande. (арбуз)"
+              a: "sandía"
+              explain: "Para compartir llevo una sandía grande."
+            - q: "¿Quieres un ___ o una manzana? (персик)"
+              a: "melocotón"
+              explain: "¿Quieres un melocotón o una manzana?"
+            - q: "Pelo una ___ para el niño. (мандарин)"
+              a: "mandarina"
+              explain: "Pelo una mandarina para el niño."
+            - q: "Corto la ___ para el postre. (ананас)"
+              a: "piña"
+              explain: "Corto la piña para el postre."
+            - q: "El niño prueba una ___ verde. (оливка)"
+              a: "aceituna"
+              explain: "El niño prueba una aceituna verde."
+            - q: "Para cuatro personas preparo ___. (макароны)"
+              a: "macarrones"
+              explain: "Para cuatro personas preparo macarrones."
+            - q: "Мы заправляем салат оливковым маслом. Aliñamos la ensalada con ___. (оливковое масло)"
+              a: "aceite de oliva | aceite de oliva virgen"
+              explain: "Aliñamos la ensalada con aceite de oliva."
+            - q: "¿Quieres ___ con las patatas? (майонез)"
+              a: "mayonesa"
+              explain: "¿Quieres mayonesa con las patatas?"
+
+  - id: repaso_mercado_3
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · дюжина · морковь"
+    goal: "использовать знакомые слова темы «En el mercado — на рынке»"
+    version: 2
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "десяток яиц una ___ de huevos"
+              a: "docena"
+              format: "только пропущенное слово или выражение"
+              explain: "una docena de huevos — десяток яиц"
+            - q: "батон хлеба una ___ de pan"
+              a: "barra"
+              format: "только пропущенное слово или выражение"
+              explain: "una barra de pan — батон хлеба"
+            - q: "кусок сыра un ___ de queso"
+              a: "trozo"
+              format: "только пропущенное слово или выражение"
+              explain: "un trozo de queso — кусок сыра"
+            - q: "кофе с сахаром un café con ___"
+              a: "azúcar"
+              format: "только пропущенное слово или выражение"
+              explain: "un café con azúcar — кофе с сахаром"
+            - q: "килограмм моркови un kilo de ___"
+              a: "zanahorias"
+              format: "только пропущенное слово или выражение"
+              explain: "un kilo de zanahorias — килограмм моркови"
+
   - id: vocab_insectos_ocio
     kind: vocab
     title: "Привычки (soler) и отдых на природе"
@@ -940,7 +1398,13 @@ lessons:
       - "📷 sacar fotografías [сака́р фотографьи́ас] — фотографировать :: Mi tío siempre sacaba fotografías de los pájaros. — Мой дядя всегда фотографировал птиц."
     blocks:
       - "Для привычек в настоящем и прошлом испанцы очень любят глагол **soler + инфинитив**: _suelo ir_ (я обычно хожу), _solía ir_ (я раньше обычно ходил), _suele ser_ (обычно бывает)."
-      - learn: [el insecto, la mosca, soler, generalmente, en general, pasarlo bien, ir de pesca, sacar fotografías]
+      - learn: ["el insecto", "la mosca", "soler", "generalmente"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["el insecto — насекомое", "la mosca — муха", "soler — иметь обыкновение, обычно делать", "generalmente — обычно, как правило"]
+      - learn: ["en general", "pasarlo bien", "ir de pesca", "sacar fotografías"]
       - match:
           title: Соедините пары
           pairs:
@@ -998,7 +1462,13 @@ lessons:
       - "📚 un montón de [ун монто́н дэ] — куча, множество :: Tenía un montón de juguetes y libros de animales. — У меня была куча игрушек и книг о животных."
     blocks:
       - "Добавляем живые разговорные выражения, которые делают рассказ о прошлом естественным: _un montón de_, _a finales de_, _en seguida_, _la costumbre_."
-      - learn: [la película de acción, la costumbre, el cigarrillo, hacer pis, a finales de, en seguida, exactamente, un montón de]
+      - learn: ["la película de acción", "la costumbre", "el cigarrillo", "hacer pis"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["la película de acción — боевик", "la costumbre — привычка, обычай", "el cigarrillo — сигарета", "hacer pis — писать (разг., детск.)"]
+      - learn: ["a finales de", "en seguida", "exactamente", "un montón de"]
       - match:
           title: Соедините пары
           pairs:
@@ -1039,6 +1509,197 @@ lessons:
             - q: "в конце лета"
               a: "a finales de verano | a finales del verano"
               explain: "A finales de... — в конце (месяца, сезона, года)."
+
+  - id: escucha_vocab_insectos_ocio
+    kind: practice
+    supplemental: true
+    title: "На слух · Летние привычки"
+    goal: "понять реплики на тему «Летние привычки»"
+    version: 2
+    blocks:
+      - tip: "Soler с инфинитивом обозначает привычное действие. В рассказе о детстве часто звучит solía."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "En verano hay muchos insectos en el campo."
+              q: "Какой перевод подходит?"
+              options: "Летом в деревне много насекомых. | На кухне была муха. | В детстве я обычно играл в парке; лето здесь обычно бывает спокойным."
+              noaudio: {"q": "Прочитайте: «En verano hay muchos insectos en el campo.» Какой перевод подходит?", "options": "Летом в деревне много насекомых. | На кухне была муха. | В детстве я обычно играл в парке; лето здесь обычно бывает спокойным."}
+              explain: "En verano hay muchos insectos en el campo. — Летом в деревне много насекомых."
+            - say: "En la cocina había una mosca."
+              q: "Какой перевод подходит?"
+              options: "На кухне была муха. | В детстве я обычно играл в парке; лето здесь обычно бывает спокойным. | Обычно мы ужинали в девять."
+              noaudio: {"q": "Прочитайте: «En la cocina había una mosca.» Какой перевод подходит?", "options": "На кухне была муха. | В детстве я обычно играл в парке; лето здесь обычно бывает спокойным. | Обычно мы ужинали в девять."}
+              explain: "En la cocina había una mosca. — На кухне была муха."
+            - say: "De niño solía jugar en el parque; el verano aquí suele ser tranquilo."
+              q: "Какой перевод подходит?"
+              options: "В детстве я обычно играл в парке; лето здесь обычно бывает спокойным. | Обычно мы ужинали в девять. | В целом я был очень спокойным ребёнком."
+              noaudio: {"q": "Прочитайте: «De niño solía jugar en el parque; el verano aquí suele ser tranquilo.» Какой перевод подходит?", "options": "В детстве я обычно играл в парке; лето здесь обычно бывает спокойным. | Обычно мы ужинали в девять. | В целом я был очень спокойным ребёнком."}
+              explain: "De niño solía jugar en el parque; el verano aquí suele ser tranquilo. — В детстве я обычно играл в парке; лето здесь обычно бывает спокойным."
+            - say: "Generalmente cenábamos a las nueve."
+              q: "Какой перевод подходит?"
+              options: "Обычно мы ужинали в девять. | В целом я был очень спокойным ребёнком. | В деревне мы всегда отлично проводили время."
+              noaudio: {"q": "Прочитайте: «Generalmente cenábamos a las nueve.» Какой перевод подходит?", "options": "Обычно мы ужинали в девять. | В целом я был очень спокойным ребёнком. | В деревне мы всегда отлично проводили время."}
+              explain: "Generalmente cenábamos a las nueve. — Обычно мы ужинали в девять."
+            - say: "En general, era un niño muy tranquilo."
+              q: "Какой перевод подходит?"
+              options: "В целом я был очень спокойным ребёнком. | В деревне мы всегда отлично проводили время. | По воскресеньям я ездил на рыбалку с отцом."
+              noaudio: {"q": "Прочитайте: «En general, era un niño muy tranquilo.» Какой перевод подходит?", "options": "В целом я был очень спокойным ребёнком. | В деревне мы всегда отлично проводили время. | По воскресеньям я ездил на рыбалку с отцом."}
+              explain: "En general, era un niño muy tranquilo. — В целом я был очень спокойным ребёнком."
+            - say: "En el pueblo siempre lo pasábamos bien."
+              q: "Какой перевод подходит?"
+              options: "В деревне мы всегда отлично проводили время. | По воскресеньям я ездил на рыбалку с отцом. | Мой дядя всегда фотографировал птиц."
+              noaudio: {"q": "Прочитайте: «En el pueblo siempre lo pasábamos bien.» Какой перевод подходит?", "options": "В деревне мы всегда отлично проводили время. | По воскресеньям я ездил на рыбалку с отцом. | Мой дядя всегда фотографировал птиц."}
+              explain: "En el pueblo siempre lo pasábamos bien. — В деревне мы всегда отлично проводили время."
+            - say: "Los domingos iba de pesca con mi padre."
+              q: "Какой перевод подходит?"
+              options: "По воскресеньям я ездил на рыбалку с отцом. | Мой дядя всегда фотографировал птиц. | Летом в деревне много насекомых."
+              noaudio: {"q": "Прочитайте: «Los domingos iba de pesca con mi padre.» Какой перевод подходит?", "options": "По воскресеньям я ездил на рыбалку с отцом. | Мой дядя всегда фотографировал птиц. | Летом в деревне много насекомых."}
+              explain: "Los domingos iba de pesca con mi padre. — По воскресеньям я ездил на рыбалку с отцом."
+            - say: "Mi tío siempre sacaba fotografías de los pájaros."
+              q: "Какой перевод подходит?"
+              options: "Мой дядя всегда фотографировал птиц. | Летом в деревне много насекомых. | На кухне была муха."
+              noaudio: {"q": "Прочитайте: «Mi tío siempre sacaba fotografías de los pájaros.» Какой перевод подходит?", "options": "Мой дядя всегда фотографировал птиц. | Летом в деревне много насекомых. | На кухне была муха."}
+              explain: "Mi tío siempre sacaba fotografías de los pájaros. — Мой дядя всегда фотографировал птиц."
+
+  - id: repaso_mercado_5
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · свежий · достаточный"
+    goal: "использовать знакомые слова темы «En el mercado — на рынке»"
+    version: 2
+    allow: ["po", "Ayúdame"]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "¿A cuánto están las peras?"
+              q: "Выберите значение."
+              options: "Почём груши? | свежий | никакой, ни один"
+              noaudio: {"q": "Прочитайте «¿A cuánto están las peras?». Выберите значение.", "options": "Почём груши? | свежий | никакой, ни один"}
+              explain: "¿A cuánto están las peras? — Почём груши?"
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "свежая рыба pescado ___"
+              a: "fresco"
+              format: "только пропущенное слово или выражение"
+              explain: "pescado fresco — свежая рыба"
+            - q: "Спросите продавца, почём сегодня лосось. ¿___ el salmón hoy?"
+              a: "A cuánto está | Cuánto cuesta"
+              format: "только пропущенное слово или выражение"
+              explain: "¿A cuánto está el salmón hoy?"
+            - q: "У меня нет ни одного лимона. No tengo ___ limón."
+              a: "ningún"
+              format: "только пропущенное слово или выражение"
+              explain: "No tengo ningún limón. — У меня нет ни одного лимона."
+            - q: "Помоги поставить тарелки на стол. Ayúdame a ___ los platos en la mesa."
+              a: "poner"
+              format: "только пропущенное слово или выражение"
+              explain: "Ayúdame a poner los platos en la mesa."
+            - q: "Молока недостаточно. No hay ___ leche."
+              a: "suficiente"
+              format: "только пропущенное слово или выражение"
+              explain: "No hay suficiente leche. — Молока недостаточно."
+
+  - id: escucha_vocab_infancia_cosas
+    kind: practice
+    supplemental: true
+    title: "На слух · Вечер воспоминаний"
+    goal: "понять реплики на тему «Вечер воспоминаний»"
+    version: 2
+    blocks:
+      - tip: "A finales de указывает конец периода. После de поставьте название месяца или года."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "De niño me gustaban las películas de acción."
+              q: "Какой перевод подходит?"
+              options: "В детстве мне нравились боевики. | У нас была привычка обедать вместе по воскресеньям. | Раньше я выкуривал несколько сигарет в день, но больше не курю."
+              noaudio: {"q": "Прочитайте: «De niño me gustaban las películas de acción.» Какой перевод подходит?", "options": "В детстве мне нравились боевики. | У нас была привычка обедать вместе по воскресеньям. | Раньше я выкуривал несколько сигарет в день, но больше не курю."}
+              explain: "De niño me gustaban las películas de acción. — В детстве мне нравились боевики."
+            - say: "Teníamos la costumbre de comer juntos los domingos."
+              q: "Какой перевод подходит?"
+              options: "У нас была привычка обедать вместе по воскресеньям. | Раньше я выкуривал несколько сигарет в день, но больше не курю. | Ребёнку нужно в туалет по-маленькому."
+              noaudio: {"q": "Прочитайте: «Teníamos la costumbre de comer juntos los domingos.» Какой перевод подходит?", "options": "У нас была привычка обедать вместе по воскресеньям. | Раньше я выкуривал несколько сигарет в день, но больше не курю. | Ребёнку нужно в туалет по-маленькому."}
+              explain: "Teníamos la costumbre de comer juntos los domingos. — У нас была привычка обедать вместе по воскресеньям."
+            - say: "Antes fumaba varios cigarrillos al día, pero ya no fumo."
+              q: "Какой перевод подходит?"
+              options: "Раньше я выкуривал несколько сигарет в день, но больше не курю. | Ребёнку нужно в туалет по-маленькому. | В конце августа мы возвращались в город."
+              noaudio: {"q": "Прочитайте: «Antes fumaba varios cigarrillos al día, pero ya no fumo.» Какой перевод подходит?", "options": "Раньше я выкуривал несколько сигарет в день, но больше не курю. | Ребёнку нужно в туалет по-маленькому. | В конце августа мы возвращались в город."}
+              explain: "Antes fumaba varios cigarrillos al día, pero ya no fumo. — Раньше я выкуривал несколько сигарет в день, но больше не курю."
+            - say: "El niño necesita ir al baño para hacer pis."
+              q: "Какой перевод подходит?"
+              options: "Ребёнку нужно в туалет по-маленькому. | В конце августа мы возвращались в город. | Когда мы приезжали в деревню, сразу же выходили играть."
+              noaudio: {"q": "Прочитайте: «El niño necesita ir al baño para hacer pis.» Какой перевод подходит?", "options": "Ребёнку нужно в туалет по-маленькому. | В конце августа мы возвращались в город. | Когда мы приезжали в деревню, сразу же выходили играть."}
+              explain: "El niño necesita ir al baño para hacer pis. — Ребёнку нужно в туалет по-маленькому."
+            - say: "A finales de agosto volvíamos a la ciudad."
+              q: "Какой перевод подходит?"
+              options: "В конце августа мы возвращались в город. | Когда мы приезжали в деревню, сразу же выходили играть. | Я не помню точно год той фотографии."
+              noaudio: {"q": "Прочитайте: «A finales de agosto volvíamos a la ciudad.» Какой перевод подходит?", "options": "В конце августа мы возвращались в город. | Когда мы приезжали в деревню, сразу же выходили играть. | Я не помню точно год той фотографии."}
+              explain: "A finales de agosto volvíamos a la ciudad. — В конце августа мы возвращались в город."
+            - say: "Cuando llegábamos al pueblo, salíamos en seguida a jugar."
+              q: "Какой перевод подходит?"
+              options: "Когда мы приезжали в деревню, сразу же выходили играть. | Я не помню точно год той фотографии. | У меня была куча игрушек и книг о животных."
+              noaudio: {"q": "Прочитайте: «Cuando llegábamos al pueblo, salíamos en seguida a jugar.» Какой перевод подходит?", "options": "Когда мы приезжали в деревню, сразу же выходили играть. | Я не помню точно год той фотографии. | У меня была куча игрушек и книг о животных."}
+              explain: "Cuando llegábamos al pueblo, salíamos en seguida a jugar. — Когда мы приезжали в деревню, сразу же выходили играть."
+            - say: "No recuerdo exactamente el año de aquella foto."
+              q: "Какой перевод подходит?"
+              options: "Я не помню точно год той фотографии. | У меня была куча игрушек и книг о животных. | В детстве мне нравились боевики."
+              noaudio: {"q": "Прочитайте: «No recuerdo exactamente el año de aquella foto.» Какой перевод подходит?", "options": "Я не помню точно год той фотографии. | У меня была куча игрушек и книг о животных. | В детстве мне нравились боевики."}
+              explain: "No recuerdo exactamente el año de aquella foto. — Я не помню точно год той фотографии."
+            - say: "Tenía un montón de juguetes y libros de animales."
+              q: "Какой перевод подходит?"
+              options: "У меня была куча игрушек и книг о животных. | В детстве мне нравились боевики. | У нас была привычка обедать вместе по воскресеньям."
+              noaudio: {"q": "Прочитайте: «Tenía un montón de juguetes y libros de animales.» Какой перевод подходит?", "options": "У меня была куча игрушек и книг о животных. | В детстве мне нравились боевики. | У нас была привычка обедать вместе по воскресеньям."}
+              explain: "Tenía un montón de juguetes y libros de animales. — У меня была куча игрушек и книг о животных."
+
+  - id: uso_mercado_vocab_compra_peso
+    kind: practice
+    supplemental: true
+    title: "У прилавка"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["básico", "caja"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Хлеб — основной продукт питания. El pan es un ___ básico. (продукт питания)"
+              a: "alimento"
+              explain: "El pan es un alimento básico."
+            - q: "Este ___ cuesta dos euros. (продукт, товар)"
+              a: "producto"
+              explain: "Este producto cuesta dos euros."
+            - q: "Сколько весит коробка? Впишите существительное «вес». ¿Cuál es el ___ de la caja? (вес)"
+              a: "peso"
+              explain: "¿Cuál es el peso de la caja?"
+            - q: "¿Puede ___ las manzanas? (весить, взвешивать)"
+              a: "pesar"
+              explain: "¿Puede pesar las manzanas?"
+            - q: "Tengo que cambiar mi ___. (диета)"
+              a: "dieta"
+              explain: "Tengo que cambiar mi dieta."
+            - q: "Caminar todos los días es ___. (полезный для здоровья)"
+              a: "saludable"
+              explain: "Caminar todos los días es saludable."
+            - q: "Mi amiga es ___ y no come carne. (вегетарианец, вегетарианский)"
+              a: "vegetariana"
+              explain: "Mi amiga es vegetariana y no come carne."
+            - q: "Para mí una cerveza sin ___. (алкоголь)"
+              a: "alcohol"
+              explain: "Para mí una cerveza sin alcohol."
 
   - id: drill_de_pequeno
     kind: practice

@@ -268,7 +268,13 @@ lessons:
       - "🪜 las escaleras [эскалэ́рас] — лестница :: Me caí en las escaleras. — Я упал на лестнице."
     blocks:
       - "Чтобы сказать, что вы **как раз делали**, когда что-то случилось, берут **estaba** + герундий: _Estaba cocinando cuando sonó el teléfono_ — «Я готовил, когда зазвонил телефон»."
-      - learn: [sonar, el timbre, mientras, caerse, contestar, las escaleras]
+      - learn: ["sonar", "el timbre", "mientras"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["sonar — звонить, звенеть (о телефоне, звонке)", "el timbre — звонок (в дверь)", "mientras — пока, в то время как"]
+      - learn: ["caerse", "contestar", "las escaleras"]
       - table:
           id: estaba_gerundio
           title: Действие в процессе и событие
@@ -363,6 +369,108 @@ lessons:
         options: "cocinaba | cocinó | cocina"
         explain: "Mientras — оба действия в процессе: cocinaba."
         skill: estaba_gerundio
+
+  - id: uso_hoy_y_ayer_vocab_acciones_hogar
+    kind: practice
+    supplemental: true
+    title: "Оставляем квартиру в порядке"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["cajas", "olvides", "luz"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Antes de salir hay que ___ la mesa. (убирать, прибирать, забирать)"
+              a: "recoger"
+              explain: "Antes de salir hay que recoger la mesa."
+            - q: "¿Dónde puedo ___ la maleta? (убирать (на место), хранить, прятать)"
+              a: "guardar"
+              explain: "¿Dónde puedo guardar la maleta?"
+            - q: "Я собираюсь выбросить старые коробки. Voy a ___ estas cajas viejas. (выбрасывать)"
+              a: "tirar"
+              explain: "Voy a tirar estas cajas viejas."
+            - q: "Hay que ___ la basura. (доставать, выносить; выгуливать)"
+              a: "sacar"
+              explain: "Hay que sacar la basura."
+            - q: "Не забудь поставить молоко в холодильник. No olvides ___ la leche en el frigorífico. (класть, помещать (внутрь))"
+              a: "meter"
+              explain: "No olvides meter la leche en el frigorífico."
+            - q: "Я собираюсь включить свет. Voy a ___ la luz. (включать (свет/прибор), зажигать)"
+              a: "encender"
+              explain: "Voy a encender la luz."
+            - q: "Bajo a tirar la ___. (мусор)"
+              a: "basura"
+              explain: "Bajo a tirar la basura."
+            - q: "Me lavo las manos con ___. (мыло)"
+              a: "jabón"
+              explain: "Me lavo las manos con jabón."
+
+  - id: repaso_de_pequeno_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · кукла · озорной"
+    goal: "использовать знакомые слова темы «Cuando era pequeño — когда я был маленьким»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "Mi hermana jugaba con muñecas."
+              q: "Выберите значение."
+              options: "Моя сестра играла в куклы. | кататься на велосипеде | конфета"
+              noaudio: {"q": "Прочитайте «Mi hermana jugaba con muñecas.». Выберите значение.", "options": "Моя сестра играла в куклы. | кататься на велосипеде | конфета"}
+              explain: "Mi hermana jugaba con muñecas. — Моя сестра играла в куклы."
+            - say: "Montaba en bici todos los días."
+              q: "Выберите значение."
+              options: "Я каждый день катался на велосипеде. | кукла | конфета"
+              noaudio: {"q": "Прочитайте «Montaba en bici todos los días.». Выберите значение.", "options": "Я каждый день катался на велосипеде. | кукла | конфета"}
+              explain: "Montaba en bici todos los días. — Я каждый день катался на велосипеде."
+            - say: "Mi abuelo me compraba caramelos."
+              q: "Выберите значение."
+              options: "Дедушка покупал мне конфеты. | кукла | кататься на велосипеде"
+              noaudio: {"q": "Прочитайте «Mi abuelo me compraba caramelos.». Выберите значение.", "options": "Дедушка покупал мне конфеты. | кукла | кататься на велосипеде"}
+              explain: "Mi abuelo me compraba caramelos. — Дедушка покупал мне конфеты."
+            - say: "La merienda era a las cinco."
+              q: "Выберите значение."
+              options: "Полдник был в пять. | кукла | кататься на велосипеде"
+              noaudio: {"q": "Прочитайте «La merienda era a las cinco.». Выберите значение.", "options": "Полдник был в пять. | кукла | кататься на велосипеде"}
+              explain: "La merienda era a las cinco. — Полдник был в пять."
+            - say: "Era un niño muy travieso."
+              q: "Выберите значение."
+              options: "Я был очень озорным ребёнком. | кукла | кататься на велосипеде"
+              noaudio: {"q": "Прочитайте «Era un niño muy travieso.». Выберите значение.", "options": "Я был очень озорным ребёнком. | кукла | кататься на велосипеде"}
+              explain: "Era un niño muy travieso. — Я был очень озорным ребёнком."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Моя сестра играла в куклы. Mi hermana jugaba con ___."
+              a: "muñecas"
+              format: "только пропущенное слово или выражение"
+              explain: "Mi hermana jugaba con muñecas. — Моя сестра играла в куклы."
+            - q: "Я каждый день катался на велосипеде. ___ en bici todos los días."
+              a: "Montaba"
+              format: "только пропущенное слово или выражение"
+              explain: "Montaba en bici todos los días. — Я каждый день катался на велосипеде."
+            - q: "Дедушка покупал мне конфеты. Mi abuelo me compraba ___."
+              a: "caramelos"
+              format: "только пропущенное слово или выражение"
+              explain: "Mi abuelo me compraba caramelos. — Дедушка покупал мне конфеты."
+            - q: "Полдник был в пять. ___ era a las cinco."
+              a: "La merienda"
+              format: "только пропущенное слово или выражение"
+              explain: "La merienda era a las cinco. — Полдник был в пять."
+            - q: "Я был очень озорным ребёнком. Era un niño muy ___."
+              a: "travieso"
+              format: "только пропущенное слово или выражение"
+              explain: "Era un niño muy travieso. — Я был очень озорным ребёнком."
 
   - id: historia
     kind: grammar
@@ -583,6 +691,78 @@ lessons:
               sample: "¡Qué mala suerte, Tom! A mí también me pasó una vez: me dormí y perdí el tren a Sevilla. Al final llegué tarde, pero por suerte mis amigos me esperaron."
               sample_ru: "Как не повезло, Том! Со мной тоже однажды такое было: я проспал и опоздал на поезд в Севилью. В итоге приехал поздно, но, к счастью, друзья меня дождались."
 
+  - id: uso_de_viaje_vocab_carretera
+    kind: practice
+    supplemental: true
+    title: "Путь к морю"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["sigue", "junto", "bajar"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Dejamos el coche en el ___. (парковка)"
+              a: "aparcamiento"
+              explain: "Dejamos el coche en el aparcamiento."
+            - q: "El barco sale del ___. (порт)"
+              a: "puerto"
+              explain: "El barco sale del puerto."
+            - q: "Автодорога идёт вдоль реки. La ___ sigue junto al río. (шоссе, автодорога)"
+              a: "carretera"
+              explain: "La carretera sigue junto al río."
+            - q: "Nos queda poca ___. (бензин)"
+              a: "gasolina"
+              explain: "Nos queda poca gasolina."
+            - q: "Paramos en una ___. (заправка (АЗС))"
+              a: "gasolinera"
+              explain: "Paramos en una gasolinera."
+            - q: "Нужно снизить скорость. Hay que bajar la ___. (скорость)"
+              a: "velocidad"
+              explain: "Hay que bajar la velocidad."
+            - q: "Tomamos el ___ hasta el centro. (трамвай)"
+              a: "tranvía"
+              explain: "Tomamos el tranvía hasta el centro."
+            - q: "Tengo que cambiar una ___ del coche. (колесо)"
+              a: "rueda"
+              explain: "Tengo que cambiar una rueda del coche."
+
+  - id: repaso_de_pequeno_4
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · математика · школьный двор"
+    goal: "использовать знакомые слова темы «Cuando era pequeño — когда я был маленьким»"
+    version: 2
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Математика была трудной. ___ eran difíciles."
+              a: "Las matemáticas"
+              format: "только пропущенное слово или выражение"
+              explain: "Las matemáticas eran difíciles. — Математика была трудной."
+            - q: "Учительница была очень строгой. La profesora era muy ___."
+              a: "estricta"
+              format: "только пропущенное слово или выражение"
+              explain: "La profesora era muy estricta. — Учительница была очень строгой."
+            - q: "Я делал уроки на кухне. Hacía ___ en la cocina."
+              a: "los deberes"
+              format: "только пропущенное слово или выражение"
+              explain: "Hacía los deberes en la cocina. — Я делал уроки на кухне."
+            - q: "На перемене мы ели бутерброд. En ___ comíamos un bocadillo."
+              a: "el recreo"
+              format: "только пропущенное слово или выражение"
+              explain: "En el recreo comíamos un bocadillo. — На перемене мы ели бутерброд."
+            - q: "Мы играли во дворе. Jugábamos en ___."
+              a: "el patio"
+              format: "только пропущенное слово или выражение"
+              explain: "Jugábamos en el patio. — Мы играли во дворе."
+
   - id: mision
     kind: practice
     title: Рассказ о происшествии
@@ -703,7 +883,13 @@ lessons:
       - "🙏 gracias a Dios [гра́θьяс а дьос] — слава Богу :: Gracias a Dios nadie tuvo problemas en el accidente. — Слава Богу, в аварии никто не пострадал."
     blocks:
       - "Рассказываем о неожиданных происшествиях, авариях и спасении."
-      - learn: [el accidente, la comisaría, el bombero, la motocicleta, quemar, matar, "¡Socorro!", gracias a Dios]
+      - learn: ["el accidente", "la comisaría", "el bombero", "la motocicleta"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["el accidente — несчастный случай, авария", "la comisaría — полицейский участок", "el bombero — пожарный", "la motocicleta — мотоцикл"]
+      - learn: ["quemar", "matar", "¡Socorro!", "gracias a Dios"]
       - match:
           title: Соедините пары
           pairs:
@@ -745,6 +931,128 @@ lessons:
               a: "Ayer hubo un accidente | Hubo un accidente ayer"
               explain: "Для случившегося события с haber используем hubo."
 
+  - id: escucha_vocab_emergencias
+    kind: practice
+    supplemental: true
+    title: "На слух · Рассказываем, что случилось"
+    goal: "понять реплики на тему «Рассказываем, что случилось»"
+    version: 2
+    blocks:
+      - tip: "¡Socorro! — самостоятельный крик о помощи. Чтобы рассказать, кто приехал, назовите человека: el bombero."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Ayer hubo un accidente cerca de la estación."
+              q: "Какой перевод подходит?"
+              options: "Вчера рядом со станцией произошла авария. | Мы пошли в полицейский участок, чтобы поговорить с полицией. | Пожарные приехали очень быстро."
+              noaudio: {"q": "Прочитайте: «Ayer hubo un accidente cerca de la estación.» Какой перевод подходит?", "options": "Вчера рядом со станцией произошла авария. | Мы пошли в полицейский участок, чтобы поговорить с полицией. | Пожарные приехали очень быстро."}
+              explain: "Ayer hubo un accidente cerca de la estación. — Вчера рядом со станцией произошла авария."
+            - say: "Fuimos a la comisaría para hablar con la policía."
+              q: "Какой перевод подходит?"
+              options: "Мы пошли в полицейский участок, чтобы поговорить с полицией. | Пожарные приехали очень быстро. | Пока я шёл по улице, проехал мотоцикл."
+              noaudio: {"q": "Прочитайте: «Fuimos a la comisaría para hablar con la policía.» Какой перевод подходит?", "options": "Мы пошли в полицейский участок, чтобы поговорить с полицией. | Пожарные приехали очень быстро. | Пока я шёл по улице, проехал мотоцикл."}
+              explain: "Fuimos a la comisaría para hablar con la policía. — Мы пошли в полицейский участок, чтобы поговорить с полицией."
+            - say: "Los bomberos llegaron muy rápido."
+              q: "Какой перевод подходит?"
+              options: "Пожарные приехали очень быстро. | Пока я шёл по улице, проехал мотоцикл. | Огонь сжёг дерево в парке."
+              noaudio: {"q": "Прочитайте: «Los bomberos llegaron muy rápido.» Какой перевод подходит?", "options": "Пожарные приехали очень быстро. | Пока я шёл по улице, проехал мотоцикл. | Огонь сжёг дерево в парке."}
+              explain: "Los bomberos llegaron muy rápido. — Пожарные приехали очень быстро."
+            - say: "Mientras caminaba por la calle, pasó una motocicleta."
+              q: "Какой перевод подходит?"
+              options: "Пока я шёл по улице, проехал мотоцикл. | Огонь сжёг дерево в парке. | В том боевике убили плохого персонажа."
+              noaudio: {"q": "Прочитайте: «Mientras caminaba por la calle, pasó una motocicleta.» Какой перевод подходит?", "options": "Пока я шёл по улице, проехал мотоцикл. | Огонь сжёг дерево в парке. | В том боевике убили плохого персонажа."}
+              explain: "Mientras caminaba por la calle, pasó una motocicleta. — Пока я шёл по улице, проехал мотоцикл."
+            - say: "El fuego quemó un árbol en el parque."
+              q: "Какой перевод подходит?"
+              options: "Огонь сжёг дерево в парке. | В том боевике убили плохого персонажа. | Мужчина крикнул «На помощь!» из окна."
+              noaudio: {"q": "Прочитайте: «El fuego quemó un árbol en el parque.» Какой перевод подходит?", "options": "Огонь сжёг дерево в парке. | В том боевике убили плохого персонажа. | Мужчина крикнул «На помощь!» из окна."}
+              explain: "El fuego quemó un árbol en el parque. — Огонь сжёг дерево в парке."
+            - say: "En esa película de acción mataron al personaje malo."
+              q: "Какой перевод подходит?"
+              options: "В том боевике убили плохого персонажа. | Мужчина крикнул «На помощь!» из окна. | Слава Богу, в аварии никто не пострадал."
+              noaudio: {"q": "Прочитайте: «En esa película de acción mataron al personaje malo.» Какой перевод подходит?", "options": "В том боевике убили плохого персонажа. | Мужчина крикнул «На помощь!» из окна. | Слава Богу, в аварии никто не пострадал."}
+              explain: "En esa película de acción mataron al personaje malo. — В том боевике убили плохого персонажа."
+            - say: "El hombre dijo «¡Socorro!» desde la ventana."
+              q: "Какой перевод подходит?"
+              options: "Мужчина крикнул «На помощь!» из окна. | Слава Богу, в аварии никто не пострадал. | Вчера рядом со станцией произошла авария."
+              noaudio: {"q": "Прочитайте: «El hombre dijo «¡Socorro!» desde la ventana.» Какой перевод подходит?", "options": "Мужчина крикнул «На помощь!» из окна. | Слава Богу, в аварии никто не пострадал. | Вчера рядом со станцией произошла авария."}
+              explain: "El hombre dijo «¡Socorro!» desde la ventana. — Мужчина крикнул «На помощь!» из окна."
+            - say: "Gracias a Dios nadie tuvo problemas en el accidente."
+              q: "Какой перевод подходит?"
+              options: "Слава Богу, в аварии никто не пострадал. | Вчера рядом со станцией произошла авария. | Мы пошли в полицейский участок, чтобы поговорить с полицией."
+              noaudio: {"q": "Прочитайте: «Gracias a Dios nadie tuvo problemas en el accidente.» Какой перевод подходит?", "options": "Слава Богу, в аварии никто не пострадал. | Вчера рядом со станцией произошла авария. | Мы пошли в полицейский участок, чтобы поговорить с полицией."}
+              explain: "Gracias a Dios nadie tuvo problemas en el accidente. — Слава Богу, в аварии никто не пострадал."
+
+  - id: repaso_como_era_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · здание · шумный"
+    goal: "использовать знакомые слова темы «Cómo era — каким всё было»"
+    version: 2
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Раньше здесь не было высоких зданий. Antes aquí no había ___ altos."
+              a: "edificios"
+              format: "только пропущенное слово или выражение"
+              explain: "Antes aquí no había edificios altos. — Раньше здесь не было высоких зданий."
+            - q: "Это очень современный район. Es un barrio muy ___."
+              a: "moderno"
+              format: "только пропущенное слово или выражение"
+              explain: "Es un barrio muy moderno. — Это очень современный район."
+            - q: "Мой дедушка работал на фабрике. Mi abuelo trabajaba en una ___."
+              a: "fábrica"
+              format: "только пропущенное слово или выражение"
+              explain: "Mi abuelo trabajaba en una fábrica. — Мой дедушка работал на фабрике."
+            - q: "Моя улица была очень шумной. Mi calle era muy ___."
+              a: "ruidosa"
+              format: "только пропущенное слово или выражение"
+              explain: "Mi calle era muy ruidosa. — Моя улица была очень шумной."
+
+  - id: uso_de_pequeno_vocab_animales_salvajes
+    kind: practice
+    supplemental: true
+    title: "Фотографии из поездки"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["melena", "rayas", "parece"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "El ___ está en el árbol. (птица)"
+              a: "pájaro"
+              explain: "El pájaro está en el árbol."
+            - q: "Mira ese ___ en el agua. (рыба (живая))"
+              a: "pez"
+              explain: "Mira ese pez en el agua."
+            - q: "У льва большая грива. El ___ tiene una gran melena. (лев)"
+              a: "león"
+              explain: "El león tiene una gran melena."
+            - q: "У тигра чёрные полосы. El ___ tiene rayas negras. (тигр)"
+              a: "tigre"
+              explain: "El tigre tiene rayas negras."
+            - q: "El ___ busca miel. (медведь)"
+              a: "oso"
+              explain: "El oso busca miel."
+            - q: "Пингвин похож на птицу в костюме. El ___ parece un pájaro con traje. (пингвин)"
+              a: "pingüino"
+              explain: "El pingüino parece un pájaro con traje."
+            - q: "El gato vio un ___. (мышь)"
+              a: "ratón"
+              explain: "El gato vio un ratón."
+            - q: "Hay una ___ en el techo. (паук)"
+              a: "araña"
+              explain: "Hay una araña en el techo."
+
   - id: vocab_reacciones_pasado
     kind: vocab
     title: "Спешка, эмоции и реакции"
@@ -761,7 +1069,13 @@ lessons:
       - "🌆 hacerse tarde [аθэ́рсэ та́рдэ] — становиться поздно, вечереть :: Se hizo tarde y volvimos a casa en taxi. — Стало поздно, и мы вернулись домой на такси."
     blocks:
       - "Живые глаголы и выражения про спешку и сильные реакции, когда что-то идёт не по плану."
-      - learn: [gritar, llorar, esconder, equivocarse, la prisa, tener prisa, de prisa, hacerse tarde]
+      - learn: ["gritar", "llorar", "esconder", "equivocarse"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["gritar — кричать", "llorar — плакать", "esconder — прятать", "equivocarse — ошибаться"]
+      - learn: ["la prisa", "tener prisa", "de prisa", "hacerse tarde"]
       - match:
           title: Соедините пары
           pairs:
@@ -803,6 +1117,59 @@ lessons:
               a: "Tenía mucha prisa | Yo tenía mucha prisa"
               explain: "Tener prisa в imperfecto — tenía mucha prisa."
 
+  - id: repaso_como_era_3
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · хуже · борода"
+    goal: "использовать знакомые слова темы «Cómo era — каким всё было»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "Mi inglés es peor que mi español."
+              q: "Выберите значение."
+              options: "Мой английский хуже, чем мой испанский. | младше | одинаковый"
+              noaudio: {"q": "Прочитайте «Mi inglés es peor que mi español.». Выберите значение.", "options": "Мой английский хуже, чем мой испанский. | младше | одинаковый"}
+              explain: "Mi inglés es peor que mi español. — Мой английский хуже, чем мой испанский."
+            - say: "Las dos casas son iguales."
+              q: "Выберите значение."
+              options: "Оба дома одинаковые. | хуже | младше"
+              noaudio: {"q": "Прочитайте «Las dos casas son iguales.». Выберите значение.", "options": "Оба дома одинаковые. | хуже | младше"}
+              explain: "Las dos casas son iguales. — Оба дома одинаковые."
+            - say: "Tu pueblo es parecido a mi pueblo."
+              q: "Выберите значение."
+              options: "Твоя деревня похожа на мою. | хуже | младше"
+              noaudio: {"q": "Прочитайте «Tu pueblo es parecido a mi pueblo.». Выберите значение.", "options": "Твоя деревня похожа на мою. | хуже | младше"}
+              explain: "Tu pueblo es parecido a mi pueblo. — Твоя деревня похожа на мою."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Мой английский хуже, чем мой испанский. Mi inglés es ___ que mi español."
+              a: "peor"
+              format: "только пропущенное слово или выражение"
+              explain: "Mi inglés es peor que mi español. — Мой английский хуже, чем мой испанский."
+            - q: "Моя сестра младше меня. Mi hermana es ___ que yo."
+              a: "menor"
+              format: "только пропущенное слово или выражение"
+              explain: "Mi hermana es menor que yo. — Моя сестра младше меня."
+            - q: "Оба дома одинаковые. Las dos casas son ___."
+              a: "iguales"
+              format: "только пропущенное слово или выражение"
+              explain: "Las dos casas son iguales. — Оба дома одинаковые."
+            - q: "Твоя деревня похожа на мою. Tu pueblo es ___ a mi pueblo."
+              a: "parecido"
+              format: "только пропущенное слово или выражение"
+              explain: "Tu pueblo es parecido a mi pueblo. — Твоя деревня похожа на мою."
+            - q: "У дедушки была борода. Mi abuelo tenía ___."
+              a: "barba"
+              format: "только пропущенное слово или выражение"
+              explain: "Mi abuelo tenía barba. — У дедушки была борода."
+
   - id: vocab_expresiones_relato
     kind: vocab
     title: "Атмосфера и сочувствие в рассказе"
@@ -819,7 +1186,13 @@ lessons:
       - "🤐 el secreto [сэкрэ́то] — секрет, тайна :: Mi amigo me contó un secreto ayer. — Мой друг вчера рассказал мне секрет."
     blocks:
       - "Делаем рассказ по-настоящему живым: тишина, звук, запах, взгляд в зеркало и искренние реакции собеседника."
-      - learn: ["¡Qué lástima!", "¡Pobrecita!", volver a mirarse, mirarse en el espejo, el silencio, el sonido, el olor, el secreto]
+      - learn: ["¡Qué lástima!", "¡Pobrecita!", "volver a mirarse", "mirarse en el espejo"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["¡Qué lástima! — Какая досада! Как жаль!", "¡Pobrecita! — Бедняжка!", "volver a mirarse — снова переглянуться", "mirarse en el espejo — смотреть в зеркало"]
+      - learn: ["el silencio", "el sonido", "el olor", "el secreto"]
       - match:
           title: Соедините пары
           pairs:
@@ -860,6 +1233,188 @@ lessons:
             - q: "Как жаль!"
               a: "¡Qué lástima! | Qué lástima"
               explain: "¡Qué lástima! — Как жаль!"
+
+  - id: escucha_vocab_reacciones_pasado
+    kind: practice
+    supplemental: true
+    title: "На слух · Опоздание на поезд"
+    goal: "понять реплики на тему «Опоздание на поезд»"
+    version: 2
+    blocks:
+      - tip: "Tener prisa означает «торопиться», de prisa — «быстро». Второе сочетание описывает, как выполняется действие."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Cuando vio la araña, gritó muy fuerte."
+              q: "Какой перевод подходит?"
+              options: "Когда она увидела паука, она громко закричала. | Ребёнок плакал, потому что потерял игрушку. | Кот спрятал мышь под диваном."
+              noaudio: {"q": "Прочитайте: «Cuando vio la araña, gritó muy fuerte.» Какой перевод подходит?", "options": "Когда она увидела паука, она громко закричала. | Ребёнок плакал, потому что потерял игрушку. | Кот спрятал мышь под диваном."}
+              explain: "Cuando vio la araña, gritó muy fuerte. — Когда она увидела паука, она громко закричала."
+            - say: "El niño lloraba porque perdió su juguete."
+              q: "Какой перевод подходит?"
+              options: "Ребёнок плакал, потому что потерял игрушку. | Кот спрятал мышь под диваном. | Я ошибся улицей и опоздал."
+              noaudio: {"q": "Прочитайте: «El niño lloraba porque perdió su juguete.» Какой перевод подходит?", "options": "Ребёнок плакал, потому что потерял игрушку. | Кот спрятал мышь под диваном. | Я ошибся улицей и опоздал."}
+              explain: "El niño lloraba porque perdió su juguete. — Ребёнок плакал, потому что потерял игрушку."
+            - say: "El gato escondió el ratón debajo del sofá."
+              q: "Какой перевод подходит?"
+              options: "Кот спрятал мышь под диваном. | Я ошибся улицей и опоздал. | В спешке я забыл ключи дома."
+              noaudio: {"q": "Прочитайте: «El gato escondió el ratón debajo del sofá.» Какой перевод подходит?", "options": "Кот спрятал мышь под диваном. | Я ошибся улицей и опоздал. | В спешке я забыл ключи дома."}
+              explain: "El gato escondió el ratón debajo del sofá. — Кот спрятал мышь под диваном."
+            - say: "Me equivoqué de calle y llegué tarde."
+              q: "Какой перевод подходит?"
+              options: "Я ошибся улицей и опоздал. | В спешке я забыл ключи дома. | Я очень спешил, потому что поезд скоро отправлялся."
+              noaudio: {"q": "Прочитайте: «Me equivoqué de calle y llegué tarde.» Какой перевод подходит?", "options": "Я ошибся улицей и опоздал. | В спешке я забыл ключи дома. | Я очень спешил, потому что поезд скоро отправлялся."}
+              explain: "Me equivoqué de calle y llegué tarde. — Я ошибся улицей и опоздал."
+            - say: "Con las prisas olvidé las llaves en casa."
+              q: "Какой перевод подходит?"
+              options: "В спешке я забыл ключи дома. | Я очень спешил, потому что поезд скоро отправлялся. | Мы быстро вышли и не закрыли окно."
+              noaudio: {"q": "Прочитайте: «Con las prisas olvidé las llaves en casa.» Какой перевод подходит?", "options": "В спешке я забыл ключи дома. | Я очень спешил, потому что поезд скоро отправлялся. | Мы быстро вышли и не закрыли окно."}
+              explain: "Con las prisas olvidé las llaves en casa. — В спешке я забыл ключи дома."
+            - say: "Tenía mucha prisa porque el tren salía pronto."
+              q: "Какой перевод подходит?"
+              options: "Я очень спешил, потому что поезд скоро отправлялся. | Мы быстро вышли и не закрыли окно. | Стало поздно, и мы вернулись домой на такси."
+              noaudio: {"q": "Прочитайте: «Tenía mucha prisa porque el tren salía pronto.» Какой перевод подходит?", "options": "Я очень спешил, потому что поезд скоро отправлялся. | Мы быстро вышли и не закрыли окно. | Стало поздно, и мы вернулись домой на такси."}
+              explain: "Tenía mucha prisa porque el tren salía pronto. — Я очень спешил, потому что поезд скоро отправлялся."
+            - say: "Salimos de prisa y no cerramos la ventana."
+              q: "Какой перевод подходит?"
+              options: "Мы быстро вышли и не закрыли окно. | Стало поздно, и мы вернулись домой на такси. | Когда она увидела паука, она громко закричала."
+              noaudio: {"q": "Прочитайте: «Salimos de prisa y no cerramos la ventana.» Какой перевод подходит?", "options": "Мы быстро вышли и не закрыли окно. | Стало поздно, и мы вернулись домой на такси. | Когда она увидела паука, она громко закричала."}
+              explain: "Salimos de prisa y no cerramos la ventana. — Мы быстро вышли и не закрыли окно."
+            - say: "Se hizo tarde y volvimos a casa en taxi."
+              q: "Какой перевод подходит?"
+              options: "Стало поздно, и мы вернулись домой на такси. | Когда она увидела паука, она громко закричала. | Ребёнок плакал, потому что потерял игрушку."
+              noaudio: {"q": "Прочитайте: «Se hizo tarde y volvimos a casa en taxi.» Какой перевод подходит?", "options": "Стало поздно, и мы вернулись домой на такси. | Когда она увидела паука, она громко закричала. | Ребёнок плакал, потому что потерял игрушку."}
+              explain: "Se hizo tarde y volvimos a casa en taxi. — Стало поздно, и мы вернулись домой на такси."
+
+  - id: escucha_vocab_expresiones_relato
+    kind: practice
+    supplemental: true
+    title: "На слух · Обсуждаем происшествие"
+    goal: "понять реплики на тему «Обсуждаем происшествие»"
+    version: 2
+    blocks:
+      - tip: "Звук — sonido, запах — olor. Для реакции на плохую новость подходит отдельная реплика ¡Qué lástima!"
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "— Perdí mi reloj en la playa."
+              q: "Какой перевод подходит?"
+              options: "¡Qué lástima! — Я потерял часы на пляже. — Как жаль! | Моя сестра вчера упала. Бедняжка! | Они снова переглянулись, когда услышали шум."
+              noaudio: {"q": "Прочитайте: «— Perdí mi reloj en la playa.» Какой перевод подходит?", "options": "¡Qué lástima! — Я потерял часы на пляже. — Как жаль! | Моя сестра вчера упала. Бедняжка! | Они снова переглянулись, когда услышали шум."}
+              explain: "— Perdí mi reloj en la playa. — ¡Qué lástima! — Я потерял часы на пляже. — Как жаль!"
+            - say: "Mi hermana se cayó ayer. ¡Pobrecita!"
+              q: "Какой перевод подходит?"
+              options: "Моя сестра вчера упала. Бедняжка! | Они снова переглянулись, когда услышали шум. | Перед выходом я посмотрел в зеркало."
+              noaudio: {"q": "Прочитайте: «Mi hermana se cayó ayer. ¡Pobrecita!» Какой перевод подходит?", "options": "Моя сестра вчера упала. Бедняжка! | Они снова переглянулись, когда услышали шум. | Перед выходом я посмотрел в зеркало."}
+              explain: "Mi hermana se cayó ayer. ¡Pobrecita! — Моя сестра вчера упала. Бедняжка!"
+            - say: "Ellos volvieron a mirarse cuando escucharon el ruido."
+              q: "Какой перевод подходит?"
+              options: "Они снова переглянулись, когда услышали шум. | Перед выходом я посмотрел в зеркало. | Вдруг на улице наступила полная тишина."
+              noaudio: {"q": "Прочитайте: «Ellos volvieron a mirarse cuando escucharon el ruido.» Какой перевод подходит?", "options": "Они снова переглянулись, когда услышали шум. | Перед выходом я посмотрел в зеркало. | Вдруг на улице наступила полная тишина."}
+              explain: "Ellos volvieron a mirarse cuando escucharon el ruido. — Они снова переглянулись, когда услышали шум."
+            - say: "Antes de salir, me miré en el espejo."
+              q: "Какой перевод подходит?"
+              options: "Перед выходом я посмотрел в зеркало. | Вдруг на улице наступила полная тишина. | Я читал и услышал новый звук."
+              noaudio: {"q": "Прочитайте: «Antes de salir, me miré en el espejo.» Какой перевод подходит?", "options": "Перед выходом я посмотрел в зеркало. | Вдруг на улице наступила полная тишина. | Я читал и услышал новый звук."}
+              explain: "Antes de salir, me miré en el espejo. — Перед выходом я посмотрел в зеркало."
+            - say: "De repente hubo un gran silencio en la calle."
+              q: "Какой перевод подходит?"
+              options: "Вдруг на улице наступила полная тишина. | Я читал и услышал новый звук. | На кухне стоял восхитительный запах хлеба."
+              noaudio: {"q": "Прочитайте: «De repente hubo un gran silencio en la calle.» Какой перевод подходит?", "options": "Вдруг на улице наступила полная тишина. | Я читал и услышал новый звук. | На кухне стоял восхитительный запах хлеба."}
+              explain: "De repente hubo un gran silencio en la calle. — Вдруг на улице наступила полная тишина."
+            - say: "Estaba leyendo y escuché un sonido nuevo."
+              q: "Какой перевод подходит?"
+              options: "Я читал и услышал новый звук. | На кухне стоял восхитительный запах хлеба. | Мой друг вчера рассказал мне секрет."
+              noaudio: {"q": "Прочитайте: «Estaba leyendo y escuché un sonido nuevo.» Какой перевод подходит?", "options": "Я читал и услышал новый звук. | На кухне стоял восхитительный запах хлеба. | Мой друг вчера рассказал мне секрет."}
+              explain: "Estaba leyendo y escuché un sonido nuevo. — Я читал и услышал новый звук."
+            - say: "En la cocina había un olor delicioso a pan."
+              q: "Какой перевод подходит?"
+              options: "На кухне стоял восхитительный запах хлеба. | Мой друг вчера рассказал мне секрет. | ¡Qué lástima! — Я потерял часы на пляже. — Как жаль!"
+              noaudio: {"q": "Прочитайте: «En la cocina había un olor delicioso a pan.» Какой перевод подходит?", "options": "На кухне стоял восхитительный запах хлеба. | Мой друг вчера рассказал мне секрет. | ¡Qué lástima! — Я потерял часы на пляже. — Как жаль!"}
+              explain: "En la cocina había un olor delicioso a pan. — На кухне стоял восхитительный запах хлеба."
+            - say: "Mi amigo me contó un secreto ayer."
+              q: "Какой перевод подходит?"
+              options: "Мой друг вчера рассказал мне секрет. | ¡Qué lástima! — Я потерял часы на пляже. — Как жаль! | Моя сестра вчера упала. Бедняжка!"
+              noaudio: {"q": "Прочитайте: «Mi amigo me contó un secreto ayer.» Какой перевод подходит?", "options": "Мой друг вчера рассказал мне секрет. | ¡Qué lástima! — Я потерял часы на пляже. — Как жаль! | Моя сестра вчера упала. Бедняжка!"}
+              explain: "Mi amigo me contó un secreto ayer. — Мой друг вчера рассказал мне секрет."
+
+  - id: repaso_como_era_5
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · в молодости · камера"
+    goal: "использовать знакомые слова темы «Cómo era — каким всё было»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "Mi móvil no tenía cámara."
+              q: "Выберите значение."
+              options: "В моём мобильном не было камеры. | в молодости | тяжёлый"
+              noaudio: {"q": "Прочитайте «Mi móvil no tenía cámara.». Выберите значение.", "options": "В моём мобильном не было камеры. | в молодости | тяжёлый"}
+              explain: "Mi móvil no tenía cámara. — В моём мобильном не было камеры."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "В молодости бабушка была очень красивой. ___ mi abuela era muy guapa."
+              a: "De joven"
+              format: "только пропущенное слово или выражение"
+              explain: "De joven mi abuela era muy guapa. — В молодости бабушка была очень красивой."
+            - q: "Мой первый мобильный был очень тяжёлым. Mi primer móvil era muy ___."
+              a: "pesado"
+              format: "только пропущенное слово или выражение"
+              explain: "Mi primer móvil era muy pesado. — Мой первый мобильный был очень тяжёлым."
+            - q: "Экран был очень маленьким. ___ era muy pequeña."
+              a: "La pantalla"
+              format: "только пропущенное слово или выражение"
+              explain: "La pantalla era muy pequeña. — Экран был очень маленьким."
+
+  - id: uso_como_era_vocab_formas_colores
+    kind: practice
+    supplemental: true
+    title: "Описываем находку"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["caja", "algodón"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "El plato es ___. (круглый)"
+              a: "redondo"
+              explain: "El plato es redondo."
+            - q: "Я ищу квадратную коробку. Busco una caja ___. (квадратный)"
+              a: "cuadrada"
+              explain: "Busco una caja cuadrada."
+            - q: "Dibuja un ___ en el papel. (круг)"
+              a: "círculo"
+              explain: "Dibuja un círculo en el papel."
+            - q: "Quiero un vaso ___. (средний)"
+              a: "mediano"
+              explain: "Quiero un vaso mediano."
+            - q: "En invierno llevo un abrigo ___. (толстый, плотный)"
+              a: "grueso"
+              explain: "En invierno llevo un abrigo grueso."
+            - q: "Рубашка из тонкого хлопка. La camisa es de algodón ___. (тонкий, изящный)"
+              a: "fino"
+              explain: "La camisa es de algodón fino."
+            - q: "El vestido es ___. (фиолетовый)"
+              a: "morado"
+              explain: "El vestido es morado."
+            - q: "El bolso es azul ___. (тёмный)"
+              a: "oscuro"
+              explain: "El bolso es azul oscuro."
 
   - id: drill_que_paso
     kind: practice

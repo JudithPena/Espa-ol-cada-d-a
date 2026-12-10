@@ -420,6 +420,44 @@ lessons:
         explain: "Hoy ещё идёт: me he levantado."
         skill: perf_indef
 
+  - id: uso_espanol_y_yo_vocab_gramatica_a2
+    kind: practice
+    supplemental: true
+    title: "Разбираем предложение"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "«Casa» es un ___. (имя существительное)"
+              a: "sustantivo"
+              explain: "«Casa» es un sustantivo."
+            - q: "«Pequeña» es un ___. (имя прилагательное)"
+              a: "adjetivo"
+              explain: "«Pequeña» es un adjetivo."
+            - q: "«Ella» es un ___. (местоимение)"
+              a: "pronombre"
+              explain: "«Ella» es un pronombre."
+            - q: "«Con» es una ___. (предлог)"
+              a: "preposición"
+              explain: "«Con» es una preposición."
+            - q: "Escribe el ___ de «hablo». (инфинитив)"
+              a: "infinitivo"
+              explain: "Escribe el infinitivo de «hablo»."
+            - q: "«Leyendo» es un ___. (герундий)"
+              a: "gerundio"
+              explain: "«Leyendo» es un gerundio."
+            - q: "«Libro» es ___. (мужской (род))"
+              a: "masculino"
+              explain: "«Libro» es masculino."
+            - q: "«Mesa» es una palabra ___. (женский (род))"
+              a: "femenina"
+              explain: "«Mesa» es una palabra femenina."
+
   - id: experiencias
     kind: dialogue
     title: "¿Has estado alguna vez en…?"
@@ -566,6 +604,45 @@ lessons:
         skill: experiencia_detalle
         free: true
 
+  - id: repaso_ayer_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · матч · входной билет"
+    goal: "использовать знакомые слова темы «¿Qué hiciste ayer? — что ты делал вчера»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "Compré dos entradas para el concierto."
+              q: "Выберите значение."
+              options: "Я купил два билета на концерт. | матч, игра | выигрывать; зарабатывать"
+              noaudio: {"q": "Прочитайте «Compré dos entradas para el concierto.». Выберите значение.", "options": "Я купил два билета на концерт. | матч, игра | выигрывать; зарабатывать"}
+              explain: "Compré dos entradas para el concierto. — Я купил два билета на концерт."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Вчера вечером я смотрел матч. Anoche vi ___."
+              a: "el partido"
+              format: "только пропущенное слово или выражение"
+              explain: "Anoche vi el partido. — Вчера вечером я смотрел матч."
+            - q: "Моя команда выиграла. Mi equipo ___."
+              a: "ganó"
+              format: "только пропущенное слово или выражение"
+              explain: "Mi equipo ganó. — Моя команда выиграла."
+            - q: "Это моя любимая команда. Es mi ___ favorito."
+              a: "equipo"
+              format: "только пропущенное слово или выражение"
+              explain: "Es mi equipo favorito. — Это моя любимая команда."
+            - q: "Я купил два билета на концерт. Compré dos ___ para el concierto."
+              a: "entradas"
+              format: "только пропущенное слово или выражение"
+              explain: "Compré dos entradas para el concierto. — Я купил два билета на концерт."
+
   - id: lectura
     kind: reading
     title: "Una semana en Andalucía"
@@ -670,6 +747,45 @@ lessons:
                   any: [todavía no]
               sample: "¡Hola, Ana! Te escribo desde Valencia. Llegué ayer por la tarde y cené paella. Hoy he paseado por el centro y he visto la catedral. Todavía no he ido a la playa. Vuelvo el domingo. Un abrazo."
               sample_ru: "Привет, Ана! Пишу тебе из Валенсии. Я приехал вчера днём и поужинал паэльей. Сегодня гулял по центру и видел собор. На пляж ещё не ходил. Возвращаюсь в воскресенье. Обнимаю."
+
+  - id: uso_ayer_vocab_cine_libros
+    kind: practice
+    supplemental: true
+    title: "В книжном клубе"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["grupo", "capítulos"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "¿Qué ___ toca el personaje? (инструмент)"
+              a: "instrumento"
+              explain: "¿Qué instrumento toca el personaje?"
+            - q: "Я купил новый альбом группы. Compré el nuevo ___ del grupo. (альбом)"
+              a: "álbum"
+              explain: "Compré el nuevo álbum del grupo."
+            - q: "В романе десять глав. La ___ tiene diez capítulos. (роман (книга))"
+              a: "novela"
+              explain: "La novela tiene diez capítulos."
+            - q: "Esta ___ me hizo reír. (комедия)"
+              a: "comedia"
+              explain: "Esta comedia me hizo reír."
+            - q: "El libro cuenta una ___ en el mar. (приключение)"
+              a: "aventura"
+              explain: "El libro cuenta una aventura en el mar."
+            - q: "¿Vemos una ___ esta noche? (фильм (разг. от película))"
+              a: "peli"
+              explain: "¿Vemos una peli esta noche?"
+            - q: "Mi ___ favorito vive en Madrid. (персонаж, герой)"
+              a: "personaje"
+              explain: "Mi personaje favorito vive en Madrid."
+            - q: "Es una historia ___. (романтичный)"
+              a: "romántica"
+              explain: "Es una historia romántica."
 
   - id: mision
     kind: practice
@@ -823,6 +939,35 @@ lessons:
             - "подушка => la almohada"
     allow: [chalé, luz, reunido]
 
+  - id: repaso_ayer_4
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · старинный · обнимаю"
+    goal: "использовать знакомые слова темы «¿Qué hiciste ayer? — что ты делал вчера»"
+    version: 2
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Толедо — очень древний город. Toledo es una ciudad muy ___."
+              a: "antigua"
+              format: "только пропущенное слово или выражение"
+              explain: "Toledo es una ciudad muy antigua. — Толедо — очень древний город."
+            - q: "Напоследок мы выпили кофе. ___ tomamos un café."
+              a: "Por último"
+              format: "только пропущенное слово или выражение"
+              explain: "Por último tomamos un café. — Напоследок мы выпили кофе."
+            - q: "По субботам я хожу за продуктами. Используйте выражение со словом compra. Los sábados voy a ___."
+              a: "hacer la compra | hacer mi compra"
+              format: "только пропущенное слово или выражение"
+              explain: "Los sábados voy a hacer la compra."
+            - q: "Обнимаю, Ирина. ___, Irina."
+              a: "Un abrazo"
+              format: "только пропущенное слово или выражение"
+              explain: "Un abrazo, Irina. — Обнимаю, Ирина."
+
   - id: vocab_bano_cocina
     kind: vocab
     title: "Ванная, текстиль и уют (aseo, bañera, espejo, cortina, toalla)"
@@ -873,6 +1018,184 @@ lessons:
             - "зеркало => el espejo"
             - "полотенце => la toalla"
     allow: [limpias]
+
+  - id: escucha_vocab_casa_a2
+    kind: practice
+    supplemental: true
+    title: "На слух · Показываем жильё"
+    goal: "понять реплики на тему «Показываем жильё»"
+    version: 2
+    allow: ["luz", "reunido"]
+    blocks:
+      - tip: "Слова, которые встретятся в записи: luz — свет, reunido — собранный."
+      - tip: "Escritorio — стол, despacho — комната для работы. Назовите предмет, когда объясняете, где оставили ключи."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Este año hemos comprado un chalet en el campo."
+              q: "Какой перевод подходит?"
+              options: "В этом году мы купили загородный дом. | Коридор длинный и светлый. | Сегодня я работал в кабинете."
+              noaudio: {"q": "Прочитайте: «Este año hemos comprado un chalet en el campo.» Какой перевод подходит?", "options": "В этом году мы купили загородный дом. | Коридор длинный и светлый. | Сегодня я работал в кабинете."}
+              explain: "Este año hemos comprado un chalet en el campo. — В этом году мы купили загородный дом."
+            - say: "El pasillo es largo y tiene mucha luz."
+              q: "Какой перевод подходит?"
+              options: "Коридор длинный и светлый. | Сегодня я работал в кабинете. | Мы собрались в гостиной."
+              noaudio: {"q": "Прочитайте: «El pasillo es largo y tiene mucha luz.» Какой перевод подходит?", "options": "Коридор длинный и светлый. | Сегодня я работал в кабинете. | Мы собрались в гостиной."}
+              explain: "El pasillo es largo y tiene mucha luz. — Коридор длинный и светлый."
+            - say: "Hoy he trabajado en el despacho."
+              q: "Какой перевод подходит?"
+              options: "Сегодня я работал в кабинете. | Мы собрались в гостиной. | Я поставил компьютер на письменный стол."
+              noaudio: {"q": "Прочитайте: «Hoy he trabajado en el despacho.» Какой перевод подходит?", "options": "Сегодня я работал в кабинете. | Мы собрались в гостиной. | Я поставил компьютер на письменный стол."}
+              explain: "Hoy he trabajado en el despacho. — Сегодня я работал в кабинете."
+            - say: "Nos hemos reunido en la sala de estar."
+              q: "Какой перевод подходит?"
+              options: "Мы собрались в гостиной. | Я поставил компьютер на письменный стол. | Книга лежит на прикроватной тумбочке."
+              noaudio: {"q": "Прочитайте: «Nos hemos reunido en la sala de estar.» Какой перевод подходит?", "options": "Мы собрались в гостиной. | Я поставил компьютер на письменный стол. | Книга лежит на прикроватной тумбочке."}
+              explain: "Nos hemos reunido en la sala de estar. — Мы собрались в гостиной."
+            - say: "He puesto el ordenador encima del escritorio."
+              q: "Какой перевод подходит?"
+              options: "Я поставил компьютер на письменный стол. | Книга лежит на прикроватной тумбочке. | Мы купили очень красивый ковёр."
+              noaudio: {"q": "Прочитайте: «He puesto el ordenador encima del escritorio.» Какой перевод подходит?", "options": "Я поставил компьютер на письменный стол. | Книга лежит на прикроватной тумбочке. | Мы купили очень красивый ковёр."}
+              explain: "He puesto el ordenador encima del escritorio. — Я поставил компьютер на письменный стол."
+            - say: "El libro está en la mesita de noche."
+              q: "Какой перевод подходит?"
+              options: "Книга лежит на прикроватной тумбочке. | Мы купили очень красивый ковёр. | Эта подушка очень удобная."
+              noaudio: {"q": "Прочитайте: «El libro está en la mesita de noche.» Какой перевод подходит?", "options": "Книга лежит на прикроватной тумбочке. | Мы купили очень красивый ковёр. | Эта подушка очень удобная."}
+              explain: "El libro está en la mesita de noche. — Книга лежит на прикроватной тумбочке."
+            - say: "Hemos comprado una alfombra muy bonita."
+              q: "Какой перевод подходит?"
+              options: "Мы купили очень красивый ковёр. | Эта подушка очень удобная. | В этом году мы купили загородный дом."
+              noaudio: {"q": "Прочитайте: «Hemos comprado una alfombra muy bonita.» Какой перевод подходит?", "options": "Мы купили очень красивый ковёр. | Эта подушка очень удобная. | В этом году мы купили загородный дом."}
+              explain: "Hemos comprado una alfombra muy bonita. — Мы купили очень красивый ковёр."
+            - say: "Esta almohada es muy cómoda."
+              q: "Какой перевод подходит?"
+              options: "Эта подушка очень удобная. | В этом году мы купили загородный дом. | Коридор длинный и светлый."
+              noaudio: {"q": "Прочитайте: «Esta almohada es muy cómoda.» Какой перевод подходит?", "options": "Эта подушка очень удобная. | В этом году мы купили загородный дом. | Коридор длинный и светлый."}
+              explain: "Esta almohada es muy cómoda. — Эта подушка очень удобная."
+
+  - id: escucha_vocab_bano_cocina
+    kind: practice
+    supplemental: true
+    title: "На слух · Что есть в номере?"
+    goal: "понять реплики на тему «Что есть в номере?»"
+    version: 2
+    blocks:
+      - tip: "Чтобы попросить то, чего не хватает в номере, используйте necesito и название вещи с артиклем."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Perdone, ¿dónde está el aseo?"
+              q: "Какой перевод подходит?"
+              options: "Извините, где туалет? | В ванной комнате есть большая ванна. | Зеркало висит над раковиной."
+              noaudio: {"q": "Прочитайте: «Perdone, ¿dónde está el aseo?» Какой перевод подходит?", "options": "Извините, где туалет? | В ванной комнате есть большая ванна. | Зеркало висит над раковиной."}
+              explain: "Perdone, ¿dónde está el aseo? — Извините, где туалет?"
+            - say: "En el baño hay una bañera grande."
+              q: "Какой перевод подходит?"
+              options: "В ванной комнате есть большая ванна. | Зеркало висит над раковиной. | Я посмотрел(а) в зеркало."
+              noaudio: {"q": "Прочитайте: «En el baño hay una bañera grande.» Какой перевод подходит?", "options": "В ванной комнате есть большая ванна. | Зеркало висит над раковиной. | Я посмотрел(а) в зеркало."}
+              explain: "En el baño hay una bañera grande. — В ванной комнате есть большая ванна."
+            - say: "El espejo está encima del lavabo."
+              q: "Какой перевод подходит?"
+              options: "Зеркало висит над раковиной. | Я посмотрел(а) в зеркало. | Этим утром я открыл шторы."
+              noaudio: {"q": "Прочитайте: «El espejo está encima del lavabo.» Какой перевод подходит?", "options": "Зеркало висит над раковиной. | Я посмотрел(а) в зеркало. | Этим утром я открыл шторы."}
+              explain: "El espejo está encima del lavabo. — Зеркало висит над раковиной."
+            - say: "Me he mirado en el espejo."
+              q: "Какой перевод подходит?"
+              options: "Я посмотрел(а) в зеркало. | Этим утром я открыл шторы. | Холодно, мне нужно одеяло."
+              noaudio: {"q": "Прочитайте: «Me he mirado en el espejo.» Какой перевод подходит?", "options": "Я посмотрел(а) в зеркало. | Этим утром я открыл шторы. | Холодно, мне нужно одеяло."}
+              explain: "Me he mirado en el espejo. — Я посмотрел(а) в зеркало."
+            - say: "He abierto las cortinas esta mañana."
+              q: "Какой перевод подходит?"
+              options: "Этим утром я открыл шторы. | Холодно, мне нужно одеяло. | Я постелил белую скатерть на стол."
+              noaudio: {"q": "Прочитайте: «He abierto las cortinas esta mañana.» Какой перевод подходит?", "options": "Этим утром я открыл шторы. | Холодно, мне нужно одеяло. | Я постелил белую скатерть на стол."}
+              explain: "He abierto las cortinas esta mañana. — Этим утром я открыл шторы."
+            - say: "Hace frío, necesito una manta."
+              q: "Какой перевод подходит?"
+              options: "Холодно, мне нужно одеяло. | Я постелил белую скатерть на стол. | Ты видел чистые полотенца?"
+              noaudio: {"q": "Прочитайте: «Hace frío, necesito una manta.» Какой перевод подходит?", "options": "Холодно, мне нужно одеяло. | Я постелил белую скатерть на стол. | Ты видел чистые полотенца?"}
+              explain: "Hace frío, necesito una manta. — Холодно, мне нужно одеяло."
+            - say: "He puesto un mantel blanco en la mesa."
+              q: "Какой перевод подходит?"
+              options: "Я постелил белую скатерть на стол. | Ты видел чистые полотенца? | Извините, где туалет?"
+              noaudio: {"q": "Прочитайте: «He puesto un mantel blanco en la mesa.» Какой перевод подходит?", "options": "Я постелил белую скатерть на стол. | Ты видел чистые полотенца? | Извините, где туалет?"}
+              explain: "He puesto un mantel blanco en la mesa. — Я постелил белую скатерть на стол."
+            - say: "¿Has visto las toallas limpias?"
+              q: "Какой перевод подходит?"
+              options: "Ты видел чистые полотенца? | Извините, где туалет? | В ванной комнате есть большая ванна."
+              noaudio: {"q": "Прочитайте: «¿Has visto las toallas limpias?» Какой перевод подходит?", "options": "Ты видел чистые полотенца? | Извините, где туалет? | В ванной комнате есть большая ванна."}
+              explain: "¿Has visto las toallas limpias? — Ты видел чистые полотенца?"
+
+  - id: repaso_una_vida_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · жизнь · художник"
+    goal: "использовать знакомые слова темы «Una vida — рассказ о жизни»"
+    version: 2
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Это история его жизни. Es la historia de su ___."
+              a: "vida"
+              format: "только пропущенное слово или выражение"
+              explain: "Es la historia de su vida. — Это история его жизни."
+            - q: "Пикассо умер в 1973 году. Picasso ___ en 1973."
+              a: "murió"
+              format: "только пропущенное слово или выражение"
+              explain: "Picasso murió en 1973. — Пикассо умер в 1973 году."
+            - q: "Он знаменит во всём мире. Es famoso en todo ___."
+              a: "el mundo"
+              format: "только пропущенное слово или выражение"
+              explain: "Es famoso en todo el mundo. — Он знаменит во всём мире."
+            - q: "Пикассо — испанский художник. Picasso es un ___ español."
+              a: "pintor"
+              format: "только пропущенное слово или выражение"
+              explain: "Picasso es un pintor español. — Пикассо — испанский художник."
+
+  - id: uso_una_vida_vocab_historia_a2
+    kind: practice
+    supplemental: true
+    title: "Экскурсия по дворцу"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["durante", "vivía", "era", "residencia"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "¿En qué año fue su ___? (рождение)"
+              a: "nacimiento"
+              explain: "¿En qué año fue su nacimiento?"
+            - q: "El libro cuenta la ___ del rey. (смерть)"
+              a: "muerte"
+              explain: "El libro cuenta la muerte del rey."
+            - q: "Семья уехала из страны во время войны. La familia salió del país durante la ___. (война)"
+              a: "guerra"
+              explain: "La familia salió del país durante la guerra."
+            - q: "Después llegó la ___. (мир, покой)"
+              a: "paz"
+              explain: "Después llegó la paz."
+            - q: "Здесь жил король. El ___ vivía aquí. (король)"
+              a: "rey"
+              explain: "El rey vivía aquí."
+            - q: "La ___ abrió la puerta. (королева)"
+              a: "reina"
+              explain: "La reina abrió la puerta."
+            - q: "Visitamos el ___ el domingo. (дворец)"
+              a: "palacio"
+              explain: "Visitamos el palacio el domingo."
+            - q: "Это была королевская резиденция. Esta era la residencia ___. (королевский; реальный)"
+              a: "real"
+              explain: "Esta era la residencia real."
 
   - id: vocab_electrodomesticos
     kind: vocab
@@ -978,6 +1301,207 @@ lessons:
             - "Я уже погладил(а) рубашку. => Ya he planchado la camisa | He planchado la camisa ya"
     allow: [ducharme, distancia, platos]
 
+  - id: escucha_vocab_electrodomesticos
+    kind: practice
+    supplemental: true
+    title: "На слух · Инструкция гостю"
+    goal: "понять реплики на тему «Инструкция гостю»"
+    version: 2
+    allow: ["metido", "lleno", "encendemos", "calentado"]
+    blocks:
+      - tip: "Слова, которые встретятся в записи: metido — положенный внутрь, lleno — полный, encendemos — мы включаем, calentado — разогретый."
+      - tip: "Составные слова lavadora и lavavajillas легко перепутать. Первое устройство стирает одежду, второе моет посуду."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "He metido la leche en el frigorífico."
+              q: "Какой перевод подходит?"
+              options: "Я поставил молоко в холодильник. | Сегодня я приготовил рыбу в духовке. | Этим утром я запустил стиральную машину."
+              noaudio: {"q": "Прочитайте: «He metido la leche en el frigorífico.» Какой перевод подходит?", "options": "Я поставил молоко в холодильник. | Сегодня я приготовил рыбу в духовке. | Этим утром я запустил стиральную машину."}
+              explain: "He metido la leche en el frigorífico. — Я поставил молоко в холодильник."
+            - say: "Hoy he cocinado pescado al horno."
+              q: "Какой перевод подходит?"
+              options: "Сегодня я приготовил рыбу в духовке. | Этим утром я запустил стиральную машину. | Посудомоечная машина полная."
+              noaudio: {"q": "Прочитайте: «Hoy he cocinado pescado al horno.» Какой перевод подходит?", "options": "Сегодня я приготовил рыбу в духовке. | Этим утром я запустил стиральную машину. | Посудомоечная машина полная."}
+              explain: "Hoy he cocinado pescado al horno. — Сегодня я приготовил рыбу в духовке."
+            - say: "Esta mañana he puesto la lavadora."
+              q: "Какой перевод подходит?"
+              options: "Этим утром я запустил стиральную машину. | Посудомоечная машина полная. | Зимой мы включаем отопление."
+              noaudio: {"q": "Прочитайте: «Esta mañana he puesto la lavadora.» Какой перевод подходит?", "options": "Этим утром я запустил стиральную машину. | Посудомоечная машина полная. | Зимой мы включаем отопление."}
+              explain: "Esta mañana he puesto la lavadora. — Этим утром я запустил стиральную машину."
+            - say: "El lavavajillas está lleno."
+              q: "Какой перевод подходит?"
+              options: "Посудомоечная машина полная. | Зимой мы включаем отопление. | Летом мы включаем кондиционер."
+              noaudio: {"q": "Прочитайте: «El lavavajillas está lleno.» Какой перевод подходит?", "options": "Посудомоечная машина полная. | Зимой мы включаем отопление. | Летом мы включаем кондиционер."}
+              explain: "El lavavajillas está lleno. — Посудомоечная машина полная."
+            - say: "En invierno encendemos la calefacción."
+              q: "Какой перевод подходит?"
+              options: "Зимой мы включаем отопление. | Летом мы включаем кондиционер. | Я разогрел суп в микроволновке."
+              noaudio: {"q": "Прочитайте: «En invierno encendemos la calefacción.» Какой перевод подходит?", "options": "Зимой мы включаем отопление. | Летом мы включаем кондиционер. | Я разогрел суп в микроволновке."}
+              explain: "En invierno encendemos la calefacción. — Зимой мы включаем отопление."
+            - say: "En verano ponemos el aire acondicionado."
+              q: "Какой перевод подходит?"
+              options: "Летом мы включаем кондиционер. | Я разогрел суп в микроволновке. | Мне нужен утюг для рубашки."
+              noaudio: {"q": "Прочитайте: «En verano ponemos el aire acondicionado.» Какой перевод подходит?", "options": "Летом мы включаем кондиционер. | Я разогрел суп в микроволновке. | Мне нужен утюг для рубашки."}
+              explain: "En verano ponemos el aire acondicionado. — Летом мы включаем кондиционер."
+            - say: "He calentado la sopa en el microondas."
+              q: "Какой перевод подходит?"
+              options: "Я разогрел суп в микроволновке. | Мне нужен утюг для рубашки. | Я поставил молоко в холодильник."
+              noaudio: {"q": "Прочитайте: «He calentado la sopa en el microondas.» Какой перевод подходит?", "options": "Я разогрел суп в микроволновке. | Мне нужен утюг для рубашки. | Я поставил молоко в холодильник."}
+              explain: "He calentado la sopa en el microondas. — Я разогрел суп в микроволновке."
+            - say: "Necesito la plancha para la camisa."
+              q: "Какой перевод подходит?"
+              options: "Мне нужен утюг для рубашки. | Я поставил молоко в холодильник. | Сегодня я приготовил рыбу в духовке."
+              noaudio: {"q": "Прочитайте: «Necesito la plancha para la camisa.» Какой перевод подходит?", "options": "Мне нужен утюг для рубашки. | Я поставил молоко в холодильник. | Сегодня я приготовил рыбу в духовке."}
+              explain: "Necesito la plancha para la camisa. — Мне нужен утюг для рубашки."
+
+  - id: repaso_una_vida_3
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · пятьсот · в каком году?"
+    goal: "использовать знакомые слова темы «Una vida — рассказ о жизни»"
+    version: 2
+    allow: ["exactamente"]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "quinientos años"
+              q: "Выберите значение."
+              options: "пятьсот лет | семьсот | девятьсот"
+              noaudio: {"q": "Прочитайте «quinientos años». Выберите значение.", "options": "пятьсот лет | семьсот | девятьсот"}
+              explain: "quinientos años — пятьсот лет"
+            - say: "Cuesta setecientos euros."
+              q: "Выберите значение."
+              options: "Это стоит семьсот евро. | пятьсот | девятьсот"
+              noaudio: {"q": "Прочитайте «Cuesta setecientos euros.». Выберите значение.", "options": "Это стоит семьсот евро. | пятьсот | девятьсот"}
+              explain: "Cuesta setecientos euros. — Это стоит семьсот евро."
+            - say: "¿En qué año naciste?"
+              q: "Выберите значение."
+              options: "В каком году ты родился? | пятьсот | семьсот"
+              noaudio: {"q": "Прочитайте «¿En qué año naciste?». Выберите значение.", "options": "В каком году ты родился? | пятьсот | семьсот"}
+              explain: "¿En qué año naciste? — В каком году ты родился?"
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "пятьсот лет ___ años"
+              a: "quinientos"
+              format: "только пропущенное слово или выражение"
+              explain: "quinientos años — пятьсот лет"
+            - q: "Это стоит семьсот евро. Cuesta ___ euros."
+              a: "setecientos"
+              format: "только пропущенное слово или выражение"
+              explain: "Cuesta setecientos euros. — Это стоит семьсот евро."
+            - q: "тысяча девятьсот mil ___"
+              a: "novecientos"
+              format: "только пропущенное слово или выражение"
+              explain: "mil novecientos — тысяча девятьсот"
+            - q: "В каком году ты родился? ¿___ naciste?"
+              a: "En qué año | En qué año exactamente"
+              format: "только пропущенное слово или выражение"
+              explain: "¿En qué año naciste? — В каком году ты родился?"
+
+  - id: escucha_vocab_tareas_casa
+    kind: practice
+    supplemental: true
+    title: "На слух · Дела по дому"
+    goal: "понять реплики на тему «Дела по дому»"
+    version: 2
+    allow: ["platos"]
+    blocks:
+      - tip: "Слова, которые встретятся в записи: platos — блюда или тарелки."
+      - tip: "Plancha — утюг, planchar — гладить. Fregar подходит для пола и посуды."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Hoy es día de limpieza en casa."
+              q: "Какой перевод подходит?"
+              options: "Сегодня дома день уборки. | Я пропылесосил ковёр. | Я воспользовался феном после душа."
+              noaudio: {"q": "Прочитайте: «Hoy es día de limpieza en casa.» Какой перевод подходит?", "options": "Сегодня дома день уборки. | Я пропылесосил ковёр. | Я воспользовался феном после душа."}
+              explain: "Hoy es día de limpieza en casa. — Сегодня дома день уборки."
+            - say: "He pasado la aspiradora por la alfombra."
+              q: "Какой перевод подходит?"
+              options: "Я пропылесосил ковёр. | Я воспользовался феном после душа. | Куда ты положил пульт от телевизора?"
+              noaudio: {"q": "Прочитайте: «He pasado la aspiradora por la alfombra.» Какой перевод подходит?", "options": "Я пропылесосил ковёр. | Я воспользовался феном после душа. | Куда ты положил пульт от телевизора?"}
+              explain: "He pasado la aspiradora por la alfombra. — Я пропылесосил ковёр."
+            - say: "He usado el secador de pelo después de ducharme."
+              q: "Какой перевод подходит?"
+              options: "Я воспользовался феном после душа. | Куда ты положил пульт от телевизора? | Вчера я погладил все рубашки."
+              noaudio: {"q": "Прочитайте: «He usado el secador de pelo después de ducharme.» Какой перевод подходит?", "options": "Я воспользовался феном после душа. | Куда ты положил пульт от телевизора? | Вчера я погладил все рубашки."}
+              explain: "He usado el secador de pelo después de ducharme. — Я воспользовался феном после душа."
+            - say: "¿Dónde has puesto el mando de la tele?"
+              q: "Какой перевод подходит?"
+              options: "Куда ты положил пульт от телевизора? | Вчера я погладил все рубашки. | Я уже помыл посуду."
+              noaudio: {"q": "Прочитайте: «¿Dónde has puesto el mando de la tele?» Какой перевод подходит?", "options": "Куда ты положил пульт от телевизора? | Вчера я погладил все рубашки. | Я уже помыл посуду."}
+              explain: "¿Dónde has puesto el mando de la tele? — Куда ты положил пульт от телевизора?"
+            - say: "Ayer planché todas las camisas."
+              q: "Какой перевод подходит?"
+              options: "Вчера я погладил все рубашки. | Я уже помыл посуду. | Мы прибрали весь дом."
+              noaudio: {"q": "Прочитайте: «Ayer planché todas las camisas.» Какой перевод подходит?", "options": "Вчера я погладил все рубашки. | Я уже помыл посуду. | Мы прибрали весь дом."}
+              explain: "Ayer planché todas las camisas. — Вчера я погладил все рубашки."
+            - say: "Ya he fregado los platos."
+              q: "Какой перевод подходит?"
+              options: "Я уже помыл посуду. | Мы прибрали весь дом. | Наконец-то починили отопление."
+              noaudio: {"q": "Прочитайте: «Ya he fregado los platos.» Какой перевод подходит?", "options": "Я уже помыл посуду. | Мы прибрали весь дом. | Наконец-то починили отопление."}
+              explain: "Ya he fregado los platos. — Я уже помыл посуду."
+            - say: "Hemos ordenado toda la casa."
+              q: "Какой перевод подходит?"
+              options: "Мы прибрали весь дом. | Наконец-то починили отопление. | Сегодня дома день уборки."
+              noaudio: {"q": "Прочитайте: «Hemos ordenado toda la casa.» Какой перевод подходит?", "options": "Мы прибрали весь дом. | Наконец-то починили отопление. | Сегодня дома день уборки."}
+              explain: "Hemos ordenado toda la casa. — Мы прибрали весь дом."
+            - say: "Por fin han arreglado la calefacción."
+              q: "Какой перевод подходит?"
+              options: "Наконец-то починили отопление. | Сегодня дома день уборки. | Я пропылесосил ковёр."
+              noaudio: {"q": "Прочитайте: «Por fin han arreglado la calefacción.» Какой перевод подходит?", "options": "Наконец-то починили отопление. | Сегодня дома день уборки. | Я пропылесосил ковёр."}
+              explain: "Por fin han arreglado la calefacción. — Наконец-то починили отопление."
+
+  - id: uso_una_vida_drill_vida
+    kind: practice
+    supplemental: true
+    title: "Воспоминания"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["contó", "carta", "seguida"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Пожилой мужчина рассказал нам свою историю. El ___ nos contó su historia. (пожилой человек, старик)"
+              a: "anciano"
+              explain: "El anciano nos contó su historia."
+            - q: "Я собираюсь опустить письмо в почтовый ящик. Voy a ___ la carta al buzón. (бросать, опускать (в ящик), добавлять)"
+              a: "echar"
+              explain: "Voy a echar la carta al buzón."
+            - q: "Nos vimos al día ___. (следующий (al día siguiente — на следующий день))"
+              a: "siguiente"
+              explain: "Nos vimos al día siguiente."
+            - q: "Espero volver ___. (скоро, рано)"
+              a: "pronto"
+              explain: "Espero volver pronto."
+            - q: "Me llamó y fui ___. (сразу же, тотчас)"
+              a: "enseguida | en seguida"
+              explain: "Me llamó y fui enseguida."
+            - q: "Hablamos un ___ en la plaza. (промежуток времени, немного времени)"
+              a: "rato"
+              explain: "Hablamos un rato en la plaza."
+            - q: "Soy hijo ___. (единственный, уникальный)"
+              a: "único"
+              explain: "Soy hijo único."
+            - q: "Fue un ___ día. (великий, большой (перед сущ. ед. ч.))"
+              a: "gran"
+              explain: "Fue un gran día."
+
   - id: vocab_acciones_hogar
     kind: vocab
     title: "Порядок и вещи (recoger, guardar, tirar, sacar, meter, basura)"
@@ -1031,6 +1555,45 @@ lessons:
             - "Я уже вынес(ла) мусор. => Ya he sacado la basura | He sacado la basura ya"
     allow: [luz]
 
+  - id: repaso_una_vida_5
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · выходить на пенсию · давно"
+    goal: "использовать знакомые слова темы «Una vida — рассказ о жизни»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "A los veinte años empecé a trabajar."
+              q: "Выберите значение."
+              options: "В двадцать лет я начал работать. | выходить на пенсию | недавно"
+              noaudio: {"q": "Прочитайте «A los veinte años empecé a trabajar.». Выберите значение.", "options": "В двадцать лет я начал работать. | выходить на пенсию | недавно"}
+              explain: "A los veinte años empecé a trabajar. — В двадцать лет я начал работать."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Моя бабушка вышла на пенсию в 2010 году. Mi abuela se ___ en 2010."
+              a: "jubiló"
+              format: "только пропущенное слово или выражение"
+              explain: "Mi abuela se jubiló en 2010. — Моя бабушка вышла на пенсию в 2010 году."
+            - q: "Я начал читать в пять лет. Вставьте два слова перед возрастом. Empecé a leer ___ cinco años."
+              a: "a los | con"
+              format: "только пропущенное слово или выражение"
+              explain: "Empecé a leer a los cinco años."
+            - q: "Я недавно переехал. Me mudé ___."
+              a: "hace poco"
+              format: "только пропущенное слово или выражение"
+              explain: "Me mudé hace poco. — Я недавно переехал."
+            - q: "Я был в Мексике давно. Estuve en México ___."
+              a: "hace mucho"
+              format: "только пропущенное слово или выражение"
+              explain: "Estuve en México hace mucho. — Я был в Мексике давно."
+
   - id: drill_hoy_ayer
     kind: practice
     title: "Тренажёр: estar + причастие, Perfecto и Indefinido"
@@ -1044,7 +1607,13 @@ lessons:
       - "💨 el polvo [по́льбо] — пыль (limpiar el polvo — вытирать пыль) :: Esta mañana he limpiado el polvo de los muebles. — Этим утром я вытер пыль с мебели."
       - "🛠 reparar [рэпара́р] — чинить, ремонтировать :: Ayer repararon el ascensor. — Вчера починили лифт."
     blocks:
-      - learn: [llenar, el cepillo, tumbado/a, vacío/a, el polvo, reparar]
+      - learn: ["llenar", "el cepillo", "tumbado/a"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["llenar — наполнять", "el cepillo — щётка (el cepillo de dientes — зубная щётка)", "tumbado/a — лежащий, лёжа"]
+      - learn: ["vacío/a", "el polvo", "reparar"]
       - tip:
           id: estar_part
           text: "**estar + причастие** описывает результат действия (причастие согласуется в роде и числе!): _La cena **está preparada**._ _Las ventanas **están abiertas**._ _El frigorífico **está vacío**._ _Ana **está tumbada** en la cama._"
@@ -1090,6 +1659,107 @@ lessons:
           items:
             - {es: "El frigorífico está vacío y la mesa está puesta.", ru: "Холодильник пустой, а стол накрыт.", extra: [es]}
     allow: [caliente, ascensor, puesta, preparada, ordenada]
+
+  - id: escucha_vocab_acciones_hogar
+    kind: practice
+    supplemental: true
+    title: "На слух · Оставляем квартиру в порядке"
+    goal: "понять реплики на тему «Оставляем квартиру в порядке»"
+    version: 2
+    allow: ["luz"]
+    blocks:
+      - tip: "Слова, которые встретятся в записи: luz — свет."
+      - tip: "Meter описывает движение внутрь, sacar — наружу. Решите, куда перемещают предмет."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "He recogido mi habitación esta mañana."
+              q: "Какой перевод подходит?"
+              options: "Этим утром я прибрал свою комнату. | Я убрал пальто в шкаф. | Вчера я выбросил все старые газеты."
+              noaudio: {"q": "Прочитайте: «He recogido mi habitación esta mañana.» Какой перевод подходит?", "options": "Этим утром я прибрал свою комнату. | Я убрал пальто в шкаф. | Вчера я выбросил все старые газеты."}
+              explain: "He recogido mi habitación esta mañana. — Этим утром я прибрал свою комнату."
+            - say: "He guardado los abrigos en el armario."
+              q: "Какой перевод подходит?"
+              options: "Я убрал пальто в шкаф. | Вчера я выбросил все старые газеты. | Я вынес мусор и выгулял собаку."
+              noaudio: {"q": "Прочитайте: «He guardado los abrigos en el armario.» Какой перевод подходит?", "options": "Я убрал пальто в шкаф. | Вчера я выбросил все старые газеты. | Я вынес мусор и выгулял собаку."}
+              explain: "He guardado los abrigos en el armario. — Я убрал пальто в шкаф."
+            - say: "Ayer tiré todos los periódicos viejos."
+              q: "Какой перевод подходит?"
+              options: "Вчера я выбросил все старые газеты. | Я вынес мусор и выгулял собаку. | Я положил ключи в рюкзак."
+              noaudio: {"q": "Прочитайте: «Ayer tiré todos los periódicos viejos.» Какой перевод подходит?", "options": "Вчера я выбросил все старые газеты. | Я вынес мусор и выгулял собаку. | Я положил ключи в рюкзак."}
+              explain: "Ayer tiré todos los periódicos viejos. — Вчера я выбросил все старые газеты."
+            - say: "He sacado la basura y he sacado al perro."
+              q: "Какой перевод подходит?"
+              options: "Я вынес мусор и выгулял собаку. | Я положил ключи в рюкзак. | Я включил свет в коридоре."
+              noaudio: {"q": "Прочитайте: «He sacado la basura y he sacado al perro.» Какой перевод подходит?", "options": "Я вынес мусор и выгулял собаку. | Я положил ключи в рюкзак. | Я включил свет в коридоре."}
+              explain: "He sacado la basura y he sacado al perro. — Я вынес мусор и выгулял собаку."
+            - say: "He metido las llaves en la mochila."
+              q: "Какой перевод подходит?"
+              options: "Я положил ключи в рюкзак. | Я включил свет в коридоре. | Кто сегодня вынес мусор?"
+              noaudio: {"q": "Прочитайте: «He metido las llaves en la mochila.» Какой перевод подходит?", "options": "Я положил ключи в рюкзак. | Я включил свет в коридоре. | Кто сегодня вынес мусор?"}
+              explain: "He metido las llaves en la mochila. — Я положил ключи в рюкзак."
+            - say: "He encendido la luz del pasillo."
+              q: "Какой перевод подходит?"
+              options: "Я включил свет в коридоре. | Кто сегодня вынес мусор? | У раковины нет мыла."
+              noaudio: {"q": "Прочитайте: «He encendido la luz del pasillo.» Какой перевод подходит?", "options": "Я включил свет в коридоре. | Кто сегодня вынес мусор? | У раковины нет мыла."}
+              explain: "He encendido la luz del pasillo. — Я включил свет в коридоре."
+            - say: "¿Quién ha sacado la basura hoy?"
+              q: "Какой перевод подходит?"
+              options: "Кто сегодня вынес мусор? | У раковины нет мыла. | Этим утром я прибрал свою комнату."
+              noaudio: {"q": "Прочитайте: «¿Quién ha sacado la basura hoy?» Какой перевод подходит?", "options": "Кто сегодня вынес мусор? | У раковины нет мыла. | Этим утром я прибрал свою комнату."}
+              explain: "¿Quién ha sacado la basura hoy? — Кто сегодня вынес мусор?"
+            - say: "No hay jabón en el lavabo."
+              q: "Какой перевод подходит?"
+              options: "У раковины нет мыла. | Этим утром я прибрал свою комнату. | Я убрал пальто в шкаф."
+              noaudio: {"q": "Прочитайте: «No hay jabón en el lavabo.» Какой перевод подходит?", "options": "У раковины нет мыла. | Этим утром я прибрал свою комнату. | Я убрал пальто в шкаф."}
+              explain: "No hay jabón en el lavabo. — У раковины нет мыла."
+
+  - id: escucha_drill_hoy_ayer
+    kind: practice
+    supplemental: true
+    title: "На слух · Осмотр комнаты"
+    goal: "понять реплики на тему «Осмотр комнаты»"
+    version: 2
+    allow: ["caliente", "ascensor"]
+    blocks:
+      - tip: "Слова, которые встретятся в записи: caliente — горячий, ascensor — лифт."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "He llenado la bañera de agua caliente."
+              q: "Какой перевод подходит?"
+              options: "Я наполнил ванну горячей водой. | Я купил новую зубную щётку. | Я лежу на диване, потому что всё убрал."
+              noaudio: {"q": "Прочитайте: «He llenado la bañera de agua caliente.» Какой перевод подходит?", "options": "Я наполнил ванну горячей водой. | Я купил новую зубную щётку. | Я лежу на диване, потому что всё убрал."}
+              explain: "He llenado la bañera de agua caliente. — Я наполнил ванну горячей водой."
+            - say: "He comprado un cepillo de dientes nuevo."
+              q: "Какой перевод подходит?"
+              options: "Я купил новую зубную щётку. | Я лежу на диване, потому что всё убрал. | Холодильник пустой, нужно пойти в супермаркет."
+              noaudio: {"q": "Прочитайте: «He comprado un cepillo de dientes nuevo.» Какой перевод подходит?", "options": "Я купил новую зубную щётку. | Я лежу на диване, потому что всё убрал. | Холодильник пустой, нужно пойти в супермаркет."}
+              explain: "He comprado un cepillo de dientes nuevo. — Я купил новую зубную щётку."
+            - say: "Estoy tumbado en el sofá porque he limpiado todo."
+              q: "Какой перевод подходит?"
+              options: "Я лежу на диване, потому что всё убрал. | Холодильник пустой, нужно пойти в супермаркет. | Этим утром я вытер пыль с мебели."
+              noaudio: {"q": "Прочитайте: «Estoy tumbado en el sofá porque he limpiado todo.» Какой перевод подходит?", "options": "Я лежу на диване, потому что всё убрал. | Холодильник пустой, нужно пойти в супермаркет. | Этим утром я вытер пыль с мебели."}
+              explain: "Estoy tumbado en el sofá porque he limpiado todo. — Я лежу на диване, потому что всё убрал."
+            - say: "El frigorífico está vacío, tenemos que ir al supermercado."
+              q: "Какой перевод подходит?"
+              options: "Холодильник пустой, нужно пойти в супермаркет. | Этим утром я вытер пыль с мебели. | Вчера починили лифт."
+              noaudio: {"q": "Прочитайте: «El frigorífico está vacío, tenemos que ir al supermercado.» Какой перевод подходит?", "options": "Холодильник пустой, нужно пойти в супермаркет. | Этим утром я вытер пыль с мебели. | Вчера починили лифт."}
+              explain: "El frigorífico está vacío, tenemos que ir al supermercado. — Холодильник пустой, нужно пойти в супермаркет."
+            - say: "Esta mañana he limpiado el polvo de los muebles."
+              q: "Какой перевод подходит?"
+              options: "Этим утром я вытер пыль с мебели. | Вчера починили лифт. | Я наполнил ванну горячей водой."
+              noaudio: {"q": "Прочитайте: «Esta mañana he limpiado el polvo de los muebles.» Какой перевод подходит?", "options": "Этим утром я вытер пыль с мебели. | Вчера починили лифт. | Я наполнил ванну горячей водой."}
+              explain: "Esta mañana he limpiado el polvo de los muebles. — Этим утром я вытер пыль с мебели."
+            - say: "Ayer repararon el ascensor."
+              q: "Какой перевод подходит?"
+              options: "Вчера починили лифт. | Я наполнил ванну горячей водой. | Я купил новую зубную щётку."
+              noaudio: {"q": "Прочитайте: «Ayer repararon el ascensor.» Какой перевод подходит?", "options": "Вчера починили лифт. | Я наполнил ванну горячей водой. | Я купил новую зубную щётку."}
+              explain: "Ayer repararon el ascensor. — Вчера починили лифт."
 
   - id: quiz
     kind: quiz

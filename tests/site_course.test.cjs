@@ -1236,3 +1236,15 @@ test('lesson draft autosaves on next(), resumes on reopen, restarts with fresh, 
   assert.equal(storage.has('espanol-cada-dia.v1.lesson'), false);
 });
 
+
+test('добавленная практика сохраняет маршрут ученика, прошедшего следующие уроки', () => {
+  const run = context(site);
+  const i = idx(run, 'saludos/escucha_vocab1');
+  run(`LESSONS.slice(0, ${i}).forEach(L => P.done[L.id] = {stars: 2})`);
+  assert.equal(run('currentIndex()'), i);
+  const next = run(`LESSONS.findIndex((L, j) => j > ${i} && !L.supplemental)`);
+  run(`P.done[LESSONS[${next}].id] = {stars: 3}`);
+  assert.ok(run('currentIndex()') > next);
+  assert.equal(run(`isOpen(${i}) && !isDone(${i})`), true);
+  assert.equal(run(`P.done[LESSONS[${next}].id].stars`), 3);
+});

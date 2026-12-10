@@ -142,6 +142,10 @@ _CONS = [("ll", "льй"), ("rr", "р"), ("ch", "ч"), ("qu", "к"), ("gu", "г"
 def _consonants(word: str) -> list[str]:
     """Ожидаемые русские согласные слова (h немая, y/i — гласные, c и g — по следующей букве)."""
     w = unicodedata.normalize("NFC", word.lower())
+    # Заимствования сохраняют согласные языка-источника.
+    borrowed = {"pizza": ["п", "ц"], "rock": ["р", "к"], "chalet": ["ч", "л"]}
+    if w in borrowed:
+        return borrowed[w]
     out, i = [], 0
     while i < len(w):
         ch, nxt = w[i], w[i + 1:i + 2]

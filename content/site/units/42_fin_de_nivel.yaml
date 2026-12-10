@@ -140,6 +140,115 @@ lessons:
               mistakes:
                 "si hará buen tiempo voy a ir al parque": "После si — настоящее время: si **hace** buen tiempo."
 
+  - id: uso_de_compras_vocab_compras_acciones
+    kind: practice
+    supplemental: true
+    title: "Примеряем покупку"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "No quiero ___ mucho dinero. (тратить)"
+              a: "gastar"
+              explain: "No quiero gastar mucho dinero."
+            - q: "Es fácil ___ todo el sueldo. (потратить (на себя))"
+              a: "gastarse"
+              explain: "Es fácil gastarse todo el sueldo."
+            - q: "Busco una bolsa de menor ___. (размер (величина))"
+              a: "tamaño"
+              explain: "Busco una bolsa de menor tamaño."
+            - q: "Va al hotel para ___ ropa. (переодеваться)"
+              a: "cambiarse de"
+              explain: "Va al hotel para cambiarse de ropa."
+            - q: "La chaqueta parece ___ a Ana. (хорошо сидеть (об одежде))"
+              a: "estarle bien"
+              explain: "La chaqueta parece estarle bien a Ana."
+            - q: "La dependienta pregunta: «¿___?» (Что вы желаете? (вежл. в магазине))"
+              a: "Qué deseaba usted | Qué deseaba"
+              explain: "La dependienta pregunta: «¿Qué deseaba usted?»"
+
+  - id: uso_mi_trabajo_vocab_medidas_logica
+    kind: practice
+    supplemental: true
+    title: "Сравниваем результаты"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["informe"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Solo falta la ___ del trabajo. (половина)"
+              a: "mitad"
+              explain: "Solo falta la mitad del trabajo."
+            - q: "Necesito el documento ___. (целый)"
+              a: "entero"
+              explain: "Necesito el documento entero."
+            - q: "¿Qué ___ hay en la caja? (предмет, объект)"
+              a: "objeto"
+              explain: "¿Qué objeto hay en la caja?"
+            - q: "El resultado fue ___. (положительный, позитивный)"
+              a: "positivo"
+              explain: "El resultado fue positivo."
+            - q: "El segundo resultado fue ___. (отрицательный, негативный)"
+              a: "negativo"
+              explain: "El segundo resultado fue negativo."
+            - q: "Согласно отчёту, цена снизилась. ___ el informe, el precio ha bajado. (согласно, по словам)"
+              a: "según"
+              explain: "según el informe, el precio ha bajado."
+
+  - id: repaso_planes_deseos_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · желание · мечтать"
+    goal: "использовать знакомые слова темы «Planes y deseos — планы и желания»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "Llámame esta tarde; si no, te llamo yo."
+              q: "Выберите значение."
+              options: "Позвони мне сегодня; если нет — позвоню я. | желание | уверенный; надёжный"
+              noaudio: {"q": "Прочитайте «Llámame esta tarde; si no, te llamo yo.». Выберите значение.", "options": "Позвони мне сегодня; если нет — позвоню я. | желание | уверенный; надёжный"}
+              explain: "Llámame esta tarde; si no, te llamo yo. — Позвони мне сегодня; если нет — позвоню я."
+            - say: "¿Estás seguro?"
+              q: "Выберите значение."
+              options: "Ты уверен? | желание | если нет; иначе"
+              noaudio: {"q": "Прочитайте «¿Estás seguro?». Выберите значение.", "options": "Ты уверен? | желание | если нет; иначе"}
+              explain: "¿Estás seguro? — Ты уверен?"
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Моё желание — путешествовать по миру. Mi ___ es viajar por el mundo."
+              a: "deseo"
+              format: "только пропущенное слово или выражение"
+              explain: "Mi deseo es viajar por el mundo. — Моё желание — путешествовать по миру."
+            - q: "Позвони мне сегодня; если нет — позвоню я. Llámame esta tarde; ___, te llamo yo."
+              a: "si no"
+              format: "только пропущенное слово или выражение"
+              explain: "Llámame esta tarde; si no, te llamo yo. — Позвони мне сегодня; если нет — позвоню я."
+            - q: "Ты уверен? ¿Estás ___?"
+              a: "seguro"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Estás seguro? — Ты уверен?"
+            - q: "Я мечтаю жить у моря. ___ con vivir en la playa."
+              a: "Sueño"
+              format: "только пропущенное слово или выражение"
+              explain: "Sueño con vivir en la playa. — Я мечтаю жить у моря."
+
   - id: repaso_a2_integral
     kind: practice
     title: "Большой тренажёр A2: вся грамматика"
@@ -220,6 +329,136 @@ lessons:
             - "Quería cambiar estos guantes porque me quedan justos. — Я бы хотел поменять эти перчатки, потому что они мне впритык."
             - "Gracias a Dios nadie se hizo daño ayer. — Слава Богу, вчера никто не пострадал."
     allow: [descanse]
+
+  - id: uso_la_gente_vocab_emociones_a2
+    kind: practice
+    supplemental: true
+    title: "Говорим о чувствах"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["genio"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Hoy estoy ___ porque dormí mal. (в плохом настроении)"
+              a: "de mal humor | de mal genio"
+              explain: "Hoy estoy de mal humor porque dormí mal."
+            - q: "No quiero ___ a mi familia. (беспокоить)"
+              a: "preocupar"
+              explain: "No quiero preocupar a mi familia."
+            - q: "Es normal ___ por un amigo. (беспокоиться)"
+              a: "preocuparse"
+              explain: "Es normal preocuparse por un amigo."
+            - q: "Siempre es bonito ___ por otra persona. (радоваться)"
+              a: "alegrarse"
+              explain: "Siempre es bonito alegrarse por otra persona."
+            - q: "No vale la pena ___ un amigo por eso. (сердиться, обижаться (на))"
+              a: "enfadarse con"
+              explain: "No vale la pena enfadarse con un amigo por eso."
+            - q: "¿Te voy a ___ si llamo ahora? (мешать, беспокоить)"
+              a: "molestar"
+              explain: "¿Te voy a molestar si llamo ahora?"
+            - q: "Es triste ___ a alguien. (ненавидеть)"
+              a: "odiar"
+              explain: "Es triste odiar a alguien."
+            - q: "Mi abuela me enseñó a ___ la música. (любить)"
+              a: "amar"
+              explain: "Mi abuela me enseñó a amar la música."
+
+  - id: repaso_planes_deseos_4
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · мост · традиция"
+    goal: "использовать знакомые слова темы «Planes y deseos — планы и желания»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "Se oyen las doce campanadas."
+              q: "Выберите значение."
+              options: "Слышны двенадцать ударов часов. | мост; длинные выходные | виноград"
+              noaudio: {"q": "Прочитайте «Se oyen las doce campanadas.». Выберите значение.", "options": "Слышны двенадцать ударов часов. | мост; длинные выходные | виноград"}
+              explain: "Se oyen las doce campanadas. — Слышны двенадцать ударов часов."
+            - say: "A medianoche comemos las uvas."
+              q: "Выберите значение."
+              options: "В полночь мы едим виноград. | мост; длинные выходные | виноград"
+              noaudio: {"q": "Прочитайте «A medianoche comemos las uvas.». Выберите значение.", "options": "В полночь мы едим виноград. | мост; длинные выходные | виноград"}
+              explain: "A medianoche comemos las uvas. — В полночь мы едим виноград."
+            - say: "Es una tradición muy antigua."
+              q: "Выберите значение."
+              options: "Это очень старая традиция. | мост; длинные выходные | виноград"
+              noaudio: {"q": "Прочитайте «Es una tradición muy antigua.». Выберите значение.", "options": "Это очень старая традиция. | мост; длинные выходные | виноград"}
+              explain: "Es una tradición muy antigua. — Это очень старая традиция."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "В декабре длинные выходные. En diciembre hay un ___."
+              a: "puente"
+              format: "только пропущенное слово или выражение"
+              explain: "En diciembre hay un puente. — В декабре длинные выходные."
+            - q: "В новогоднюю ночь едим двенадцать виноградин. En Nochevieja comemos doce ___."
+              a: "uvas"
+              format: "только пропущенное слово или выражение"
+              explain: "En Nochevieja comemos doce uvas. — В новогоднюю ночь едим двенадцать виноградин."
+            - q: "Слышны двенадцать ударов часов. Se oyen las doce ___."
+              a: "campanadas"
+              format: "только пропущенное слово или выражение"
+              explain: "Se oyen las doce campanadas. — Слышны двенадцать ударов часов."
+            - q: "В полночь мы едим виноград. A ___ comemos las uvas."
+              a: "medianoche"
+              format: "только пропущенное слово или выражение"
+              explain: "A medianoche comemos las uvas. — В полночь мы едим виноград."
+            - q: "Это очень старая традиция. Es una ___ muy antigua."
+              a: "tradición"
+              format: "только пропущенное слово или выражение"
+              explain: "Es una tradición muy antigua. — Это очень старая традиция."
+
+  - id: uso_planes_deseos_vocab_conectores_a2
+    kind: practice
+    supplemental: true
+    title: "Уточняем планы"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "___ llueva mañana. (возможно, может быть)"
+              a: "quizás"
+              explain: "quizás llueva mañana."
+            - q: "Vamos a salir ___ llueva. (хотя)"
+              a: "aunque"
+              explain: "Vamos a salir aunque llueva."
+            - q: "Es barato y, ___, está cerca. (к тому же, кроме того)"
+              a: "además"
+              explain: "Es barato y, además, está cerca."
+            - q: "___ Ana, viene Luis. (кроме)"
+              a: "además de"
+              explain: "además de Ana, viene Luis."
+            - q: "Quería ir. ___, tuve que trabajar. (однако, тем не менее)"
+              a: "sin embargo"
+              explain: "Quería ir. sin embargo, tuve que trabajar."
+            - q: "Nuestro equipo juega ___ el tuyo. (против)"
+              a: "contra"
+              explain: "Nuestro equipo juega contra el tuyo."
+            - q: "Puedes llamar a ___ hora. (любой)"
+              a: "cualquier"
+              explain: "Puedes llamar a cualquier hora."
+            - q: "Ana viene en tren y ___ vienen en coche. (остальные)"
+              a: "los demás"
+              explain: "Ana viene en tren y los demás vienen en coche."
 
   - id: lectura
     kind: reading
@@ -302,6 +541,188 @@ lessons:
               options: "Дворики Кордовы полны цветов. | В Кордове нет двориков с цветами. | Во двориках Кордовы продают цветы."
               explain: "Lleno de… — полный чего-то."
               noaudio: {q: "Что значит «Los patios de Córdoba están llenos de flores»?", options: "Дворики Кордовы полны цветов. | В Кордове нет двориков с цветами. | Во двориках Кордовы продают цветы."}
+
+  - id: repaso_mundo_hispano_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · акцент · интересный"
+    goal: "использовать знакомые слова темы «El mundo hispano — испаноязычный мир»"
+    version: 2
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "У Диего мексиканский акцент. Diego tiene ___ mexicano."
+              a: "acento"
+              format: "только пропущенное слово или выражение"
+              explain: "Diego tiene acento mexicano. — У Диего мексиканский акцент."
+            - q: "В чём разница? ¿Cuál es ___?"
+              a: "la diferencia"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Cuál es la diferencia? — В чём разница?"
+            - q: "Испанский — язык двадцати стран. El español es ___ de veinte países."
+              a: "la lengua"
+              format: "только пропущенное слово или выражение"
+              explain: "El español es la lengua de veinte países. — Испанский — язык двадцати стран."
+            - q: "Как интересно! ¡Qué ___!"
+              a: "interesante"
+              format: "только пропущенное слово или выражение"
+              explain: "¡Qué interesante! — Как интересно!"
+
+  - id: escucha_lectura
+    kind: practice
+    supplemental: true
+    title: "На слух · Пишем о путешествии"
+    goal: "понять реплики на тему «Пишем о путешествии»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Fue un viaje inolvidable."
+              q: "Какой перевод подходит?"
+              options: "Это была незабываемая поездка. | Улица была полна людей."
+              noaudio: {"q": "Прочитайте: «Fue un viaje inolvidable.» Какой перевод подходит?", "options": "Это была незабываемая поездка. | Улица была полна людей."}
+              explain: "Fue un viaje inolvidable. — Это была незабываемая поездка."
+            - say: "La calle estaba llena de gente."
+              q: "Какой перевод подходит?"
+              options: "Улица была полна людей. | Это была незабываемая поездка."
+              noaudio: {"q": "Прочитайте: «La calle estaba llena de gente.» Какой перевод подходит?", "options": "Улица была полна людей. | Это была незабываемая поездка."}
+              explain: "La calle estaba llena de gente. — Улица была полна людей."
+
+  - id: repaso_mundo_hispano_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · тот же самый · типичный"
+    goal: "использовать знакомые слова темы «El mundo hispano — испаноязычный мир»"
+    version: 2
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Мы говорим на одном языке. Hablamos la ___ lengua."
+              a: "misma"
+              format: "только пропущенное слово или выражение"
+              explain: "Hablamos la misma lengua. — Мы говорим на одном языке."
+            - q: "Испаноязычный мир очень большой. El mundo ___ es muy grande."
+              a: "hispano"
+              format: "только пропущенное слово или выражение"
+              explain: "El mundo hispano es muy grande. — Испаноязычный мир очень большой."
+            - q: "Испаноязычных стран больше двадцати. Hay más de veinte países ___."
+              a: "hispanohablantes"
+              format: "только пропущенное слово или выражение"
+              explain: "Hay más de veinte países hispanohablantes. — Испаноязычных стран больше двадцати."
+            - q: "Паэлья — традиционное блюдо Валенсии. La paella es un plato ___ de Valencia."
+              a: "típico"
+              format: "только пропущенное слово или выражение"
+              explain: "La paella es un plato típico de Valencia. — Паэлья — традиционное блюдо Валенсии."
+
+  - id: uso_mundo_hispano_vocab_regiones_paises
+    kind: practice
+    supplemental: true
+    title: "Откуда гости?"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["músico", "Chile"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Este es el museo ___ de arte. (национальный)"
+              a: "nacional"
+              explain: "Este es el museo nacional de arte."
+            - q: "Mi amiga de Madrid es ___. (мадридец, мадридский)"
+              a: "madrileña"
+              explain: "Mi amiga de Madrid es madrileña."
+            - q: "Музыкант из Севильи — андалусиец. El músico de Sevilla es ___. (андалусец, андалусский)"
+              a: "andaluz"
+              explain: "El músico de Sevilla es andaluz."
+            - q: "Mi vecino de Barcelona es ___. (каталонец, каталонский)"
+              a: "catalán"
+              explain: "Mi vecino de Barcelona es catalán."
+            - q: "Чили — южноамериканская страна. Chile es un país ___. (южноамериканский)"
+              a: "sudamericano"
+              explain: "Chile es un país sudamericano."
+            - q: "Mi prima de Estados Unidos es ___. (американец (из США), североамериканский)"
+              a: "norteamericana"
+              explain: "Mi prima de Estados Unidos es norteamericana."
+            - q: "Estudio la lengua ___. (арабский)"
+              a: "árabe"
+              explain: "Estudio la lengua árabe."
+            - q: "Mi amigo de la India es ___. (индиец, индийский)"
+              a: "indio"
+              explain: "Mi amigo de la India es indio."
+
+  - id: uso_mundo_hispano_vocab_mundo_geografia
+    kind: practice
+    supplemental: true
+    title: "Географическая викторина"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["Rumanía", "Egipto"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "El chocolate de Suiza es ___. (швейцарский)"
+              a: "suizo"
+              explain: "El chocolate de Suiza es suizo."
+            - q: "Esta isla es ___. (греческий)"
+              a: "griega"
+              explain: "Esta isla es griega."
+            - q: "Ана из Румынии: она румынка. Ana es de Rumanía: es ___. (румынский)"
+              a: "rumana"
+              explain: "Ana es de Rumanía: es rumana."
+            - q: "В Египте мы видели реку Нил. En Egipto vimos el ___. (река Нил)"
+              a: "río Nilo"
+              explain: "En Egipto vimos el río Nilo."
+            - q: "Quieren subir al ___. (гора Эверест)"
+              a: "monte Everest"
+              explain: "Quieren subir al monte Everest."
+            - q: "¿A qué hora es el ___? (обед (в Лат. Ам.))"
+              a: "almuerzo"
+              explain: "¿A qué hora es el almuerzo?"
+
+  - id: repaso_mundo_hispano_3
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · кукуруза · вулкан"
+    goal: "использовать знакомые слова темы «El mundo hispano — испаноязычный мир»"
+    version: 2
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "В Мексике едят много кукурузы. En México se come mucho ___."
+              a: "maíz"
+              format: "только пропущенное слово или выражение"
+              explain: "En México se come mucho maíz. — В Мексике едят много кукурузы."
+            - q: "Валенсия на побережье. Valencia está en ___."
+              a: "la costa"
+              format: "только пропущенное слово или выражение"
+              explain: "Valencia está en la costa. — Валенсия на побережье."
+            - q: "На севере Мексики есть пустыни. En el norte de México hay ___."
+              a: "desiertos"
+              format: "только пропущенное слово или выражение"
+              explain: "En el norte de México hay desiertos. — На севере Мексики есть пустыни."
+            - q: "Тейде — вулкан. El Teide es un ___."
+              a: "volcán"
+              format: "только пропущенное слово или выражение"
+              explain: "El Teide es un volcán. — Тейде — вулкан."
 
   - id: proyecto
     kind: practice
@@ -399,6 +820,100 @@ lessons:
                   any: [recomiendo, me gustaría, tengo ganas de, voy a volver, pienso volver, visita, prueba]
               sample: "El verano pasado fui a Valencia con mi hermano. Llegamos un viernes por la mañana y nos quedamos cuatro días en un hotel cerca de la playa. Era una ciudad muy bonita y alegre, y hacía sol todos los días. Un día, mientras paseábamos por la playa, de repente empezó a llover. Entramos en un restaurante pequeño y comimos la mejor paella de nuestra vida. Valencia es más pequeña que Madrid, pero tiene mar, y la comida es más barata. Fue un viaje inolvidable. Si vas a Valencia, te recomiendo probar la paella cerca de la playa. Me gustaría volver el año que viene con toda la familia."
               sample_ru: "Прошлым летом я ездила в Валенсию с братом. Мы приехали в пятницу утром и провели четыре дня в гостинице у пляжа. Город был очень красивым и весёлым, и каждый день светило солнце. Однажды, когда мы гуляли по пляжу, вдруг пошёл дождь. Мы зашли в маленький ресторан и съели лучшую паэлью в нашей жизни. Валенсия меньше Мадрида, но там есть море, и еда дешевле. Это была незабываемая поездка. Если поедешь в Валенсию, советую попробовать паэлью у пляжа. Мне хотелось бы вернуться в следующем году всей семьёй."
+
+  - id: uso_mundo_hispano_drill_hispano
+    kind: practice
+    supplemental: true
+    title: "В поездке по Латинской Америке"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "En México pedimos la cuenta al ___. (официант (в Лат. Ам.))"
+              a: "mesero"
+              explain: "En México pedimos la cuenta al mesero."
+            - q: "En México pedí una ___ de jamón. (торт (в Лат. Ам.; в Мексике также сэндвич))"
+              a: "torta"
+              explain: "En México pedí una torta de jamón."
+            - q: "En Argentina guardé la leche en la ___. (холодильник (в Аргентине и Уругвае))"
+              a: "heladera | nevera | refrigerador"
+              explain: "En Argentina guardé la leche en la heladera."
+            - q: "En México pusimos el agua en el ___. (холодильник (в Мексике и Лат. Ам.))"
+              a: "refrigerador | nevera | frigorífico"
+              explain: "En México pusimos el agua en el refrigerador."
+
+  - id: repaso_mundo_hispano_4
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · житель · особый"
+    goal: "использовать знакомые слова темы «El mundo hispano — испаноязычный мир»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "En México hay pirámides muy antiguas."
+              q: "Выберите значение."
+              options: "В Мексике есть очень древние пирамиды. | житель | миллион"
+              noaudio: {"q": "Прочитайте «En México hay pirámides muy antiguas.». Выберите значение.", "options": "В Мексике есть очень древние пирамиды. | житель | миллион"}
+              explain: "En México hay pirámides muy antiguas. — В Мексике есть очень древние пирамиды."
+            - say: "Es una fiesta muy especial."
+              q: "Выберите значение."
+              options: "Это очень особенный праздник. | житель | миллион"
+              noaudio: {"q": "Прочитайте «Es una fiesta muy especial.». Выберите значение.", "options": "Это очень особенный праздник. | житель | миллион"}
+              explain: "Es una fiesta muy especial. — Это очень особенный праздник."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "В Мадриде больше трёх миллионов жителей. Madrid tiene más de tres millones de ___."
+              a: "habitantes"
+              format: "только пропущенное слово или выражение"
+              explain: "Madrid tiene más de tres millones de habitantes. — В Мадриде больше трёх миллионов жителей."
+            - q: "В Испании около сорока восьми миллионов жителей. España tiene unos cuarenta y ocho ___ de habitantes."
+              a: "millones"
+              format: "только пропущенное слово или выражение"
+              explain: "España tiene unos cuarenta y ocho millones de habitantes. — В Испании около сорока восьми миллионов жителей."
+            - q: "В Мексике есть очень древние пирамиды. En México hay ___ muy antiguas."
+              a: "pirámides"
+              format: "только пропущенное слово или выражение"
+              explain: "En México hay pirámides muy antiguas. — В Мексике есть очень древние пирамиды."
+            - q: "День мёртвых празднуют в ноябре. ___ se celebra en noviembre."
+              a: "El Día de Muertos"
+              format: "только пропущенное слово или выражение"
+              explain: "El Día de Muertos se celebra en noviembre. — День мёртвых празднуют в ноябре."
+            - q: "Это очень особенный праздник. Es una fiesta muy ___."
+              a: "especial"
+              format: "только пропущенное слово или выражение"
+              explain: "Es una fiesta muy especial. — Это очень особенный праздник."
+
+  - id: uso_fin_de_nivel_lectura
+    kind: practice
+    supplemental: true
+    title: "Пишем о путешествии"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Fue un viaje ___. (незабываемый)"
+              a: "inolvidable"
+              explain: "Fue un viaje inolvidable."
+            - q: "El tren estaba ___. (полный, заполненный)"
+              a: "lleno"
+              explain: "El tren estaba lleno."
 
   - id: examen
     kind: final
@@ -607,6 +1122,7 @@ lessons:
     vocab:
       - "🏆 ¡Lo has conseguido! [ло ас консэги́до] — у тебя получилось! ты добился своего!"
       - "💪 ¡Sigue así! [си́гэ аси́] — так держать! продолжай в том же духе!"
+    allow: ["logrado"]
     blocks:
       - "**¡Enhorabuena!** Вы прошли уровень **A2**: девятнадцать тем, больше ста сорока уроков и почти пятьсот новых слов и выражений. Теперь вы умеете рассказывать о прошлом, сравнивать, советовать и договариваться."
       - learn: ["¡Lo has conseguido!", "¡Sigue así!"]
@@ -622,7 +1138,7 @@ lessons:
           slide: new
           text: Что дальше?
       - list:
-          - "🔁 **Повторяйте**: во вкладке «Повторить» — слова и «Фразы и конструкции» уровней A0–A2."
+          - "🔁 **Повторяйте**: вернитесь к коротким практическим урокам знакомых тем."
           - "📚 **Читайте**: адаптированные книги уровня A2 и «Разбор книг» на главной."
           - "🎬 **Смотрите и слушайте**: сериалы и видео с испанскими субтитрами; на главной есть «Разбор видео»."
           - "💬 **Говорите**: в языковом обмене вы уже можете рассказать о себе, о прошлом и о планах."
@@ -641,3 +1157,16 @@ lessons:
             - q: "Как сказать «Так держать!»?"
               options: "¡Sigue así! | ¡Lo has conseguido! | ¡Que te mejores!"
               explain: "¡Sigue así! — «так держать, продолжай в том же духе»."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "У тебя получилось! ¡___!"
+              a: "Lo has conseguido | Lo conseguiste | Lo has logrado"
+              format: "только пропущенное слово или выражение"
+              explain: "¡Lo has conseguido! — У тебя получилось!"
+            - q: "Так держать! ¡___!"
+              a: "Sigue así"
+              format: "только пропущенное слово или выражение"
+              explain: "¡Sigue así! — Так держать!"

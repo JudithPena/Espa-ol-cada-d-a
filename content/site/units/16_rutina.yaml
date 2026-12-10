@@ -240,6 +240,45 @@ lessons:
               options: "Ты предпочитаешь чай или кофе? | Ты хочешь чай или кофе? | Он предпочитает чай или кофе?"
               noaudio: {q: "Что значит «¿Prefieres té o café?»?", options: "Ты предпочитаешь чай или кофе? | Ты хочешь чай или кофе? | Он предпочитает чай или кофе?"}
 
+  - id: uso_ciudad_vocab_transporte_ext
+    kind: practice
+    supplemental: true
+    title: "Как добраться?"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["isla", "servicio", "queda"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Мы едем на остров на корабле. Vamos a la isla en ___. (корабль, лодка)"
+              a: "barco"
+              explain: "Vamos a la isla en barco."
+            - q: "Mi padre va en ___. (мотоцикл)"
+              a: "moto"
+              explain: "Mi padre va en moto."
+            - q: "¿Qué ___ usas? (транспорт)"
+              a: "transporte"
+              explain: "¿Qué transporte usas?"
+            - q: "Автобус — это общественный транспорт. Впишите прилагательное. El autobús es un servicio ___. (общественный, публичный)"
+              a: "público"
+              explain: "El autobús es un servicio público."
+            - q: "La playa está a un ___. (километр)"
+              a: "kilómetro"
+              explain: "La playa está a un kilómetro."
+            - q: "Музей находится с правой стороны. El museo queda al lado ___. (правый)"
+              a: "derecho"
+              explain: "El museo queda al lado derecho."
+            - q: "Магазин находится с левой стороны. La tienda queda al lado ___. (левый)"
+              a: "izquierdo"
+              explain: "La tienda queda al lado izquierdo."
+            - q: "Vamos a ___ el metro. (брать, садиться (на транспорт))"
+              a: "coger"
+              explain: "Vamos a coger el metro."
+
   - id: orden
     kind: vocab
     title: Сначала, потом, иногда
@@ -362,6 +401,50 @@ lessons:
         options: "de ocho a tres | de siete a dos | de nueve a cinco"
         source: carlos
 
+  - id: repaso_gustos_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · а тебе? · что ты любишь делать?"
+    goal: "использовать знакомые слова темы «Мне нравится»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "Me gusta el fútbol. ¿Y a ti?"
+              q: "Выберите значение."
+              options: "Мне нравится футбол. А тебе? | а мне да / а мне нет | совсем не; ничего"
+              noaudio: {"q": "Прочитайте «Me gusta el fútbol. ¿Y a ti?». Выберите значение.", "options": "Мне нравится футбол. А тебе? | а мне да / а мне нет | совсем не; ничего"}
+              explain: "Me gusta el fútbol. ¿Y a ti? — Мне нравится футбол. А тебе?"
+            - say: "No me gusta nada."
+              q: "Выберите значение."
+              options: "Мне совсем не нравится. | а тебе? | а мне да / а мне нет"
+              noaudio: {"q": "Прочитайте «No me gusta nada.». Выберите значение.", "options": "Мне совсем не нравится. | а тебе? | а мне да / а мне нет"}
+              explain: "No me gusta nada. — Мне совсем не нравится."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Мне нравится футбол. А тебе? Me gusta el fútbol. ¿___?"
+              a: "Y a ti | A ti te gusta"
+              format: "только пропущенное слово или выражение"
+              explain: "Me gusta el fútbol. ¿Y a ti? — Мне нравится футбол. А тебе?"
+            - q: "Я не люблю танцевать. А я люблю. No me gusta bailar. ___."
+              a: "A mí sí | A mí sí me gusta"
+              format: "только пропущенное слово или выражение"
+              explain: "No me gusta bailar. A mí sí. — Я не люблю танцевать. А я люблю."
+            - q: "Я совсем не понимаю. Добавьте отрицательное слово в конце. No entiendo ___."
+              a: "nada"
+              format: "только пропущенное слово или выражение"
+              explain: "No entiendo nada."
+            - q: "Что ты любишь делать? Читать. ¿___? Me gusta leer."
+              a: "Qué te gusta hacer | Qué te gusta hacer a ti"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Qué te gusta hacer? Me gusta leer. — Что ты любишь делать? Читать."
+
   - id: practica
     kind: practice
     title: Расскажите о своём дне
@@ -419,6 +502,45 @@ lessons:
             - q: "Diego: ¿A qué hora te acuestas?"
               a: "Me acuesto a las once | A las once"
               format: ответ по-испански
+
+  - id: uso_comida_vocab_platos
+    kind: practice
+    supplemental: true
+    title: "Заказ на обед"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["compartir", "sin", "cebolla"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Quiero el ___ con ensalada. (стейк, филе)"
+              a: "filete"
+              explain: "Quiero el filete con ensalada."
+            - q: "La ensalada lleva ___. (тунец)"
+              a: "atún"
+              explain: "La ensalada lleva atún."
+            - q: "¿La ___ lleva queso? (паста, макароны)"
+              a: "pasta"
+              explain: "¿La pasta lleva queso?"
+            - q: "Мы разделим одну пиццу. Vamos a compartir una ___. (пицца)"
+              a: "pizza"
+              explain: "Vamos a compartir una pizza."
+            - q: "Мне гамбургер без лука. Para mí, una ___ sin cebolla. (гамбургер)"
+              a: "hamburguesa"
+              explain: "Para mí, una hamburguesa sin cebolla."
+            - q: "¿Me trae unas ___? (картофель фри)"
+              a: "patatas fritas"
+              explain: "¿Me trae unas patatas fritas?"
+            - q: "Para el pan quiero ___. (сливочное масло)"
+              a: "mantequilla"
+              explain: "Para el pan quiero mantequilla."
+            - q: "De postre tomo un ___. (йогурт)"
+              a: "yogur"
+              explain: "De postre tomo un yogur."
 
   - id: vocab_rutina_ext
     kind: vocab
@@ -525,6 +647,87 @@ lessons:
             - {es: "Después de cenar ayudo a limpiar la cocina.", ru: "После ужина я помогаю убрать кухню.", extra: [antes]}
             - {es: "Mi madre enseña español en la universidad.", ru: "Моя мама преподаёт испанский в университете.", extra: [estudia]}
 
+  - id: escucha_vocab_rutina_ext
+    kind: practice
+    supplemental: true
+    title: "На слух · Перед работой"
+    goal: "понять реплики на тему «Перед работой»"
+    version: 2
+    allow: ["abrigo", "zapatos", "llega"]
+    blocks:
+      - tip: "Слова, которые встретятся в записи: abrigo — пальто, zapatos — туфли, llega — прибывает."
+      - tip: "Ponerse и quitarse описывают противоположные действия с одеждой. Выберите форму по тому, кто одевается."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Me pongo el abrigo por la mañana."
+              q: "Какой перевод подходит?"
+              options: "Утром я надеваю пальто. | Дома я снимаю туфли. | Я принимаю ванну вечером."
+              noaudio: {"q": "Прочитайте: «Me pongo el abrigo por la mañana.» Какой перевод подходит?", "options": "Утром я надеваю пальто. | Дома я снимаю туфли. | Я принимаю ванну вечером."}
+              explain: "Me pongo el abrigo por la mañana. — Утром я надеваю пальто."
+            - say: "Me quito los zapatos en casa."
+              q: "Какой перевод подходит?"
+              options: "Дома я снимаю туфли. | Я принимаю ванну вечером. | Я смотрю на часы перед выходом."
+              noaudio: {"q": "Прочитайте: «Me quito los zapatos en casa.» Какой перевод подходит?", "options": "Дома я снимаю туфли. | Я принимаю ванну вечером. | Я смотрю на часы перед выходом."}
+              explain: "Me quito los zapatos en casa. — Дома я снимаю туфли."
+            - say: "Me baño por la noche."
+              q: "Какой перевод подходит?"
+              options: "Я принимаю ванну вечером. | Я смотрю на часы перед выходом. | Я помогаю маме готовить ужин."
+              noaudio: {"q": "Прочитайте: «Me baño por la noche.» Какой перевод подходит?", "options": "Я принимаю ванну вечером. | Я смотрю на часы перед выходом. | Я помогаю маме готовить ужин."}
+              explain: "Me baño por la noche. — Я принимаю ванну вечером."
+            - say: "Miro el reloj antes de salir."
+              q: "Какой перевод подходит?"
+              options: "Я смотрю на часы перед выходом. | Я помогаю маме готовить ужин. | Моя тётя преподаёт испанский в школе."
+              noaudio: {"q": "Прочитайте: «Miro el reloj antes de salir.» Какой перевод подходит?", "options": "Я смотрю на часы перед выходом. | Я помогаю маме готовить ужин. | Моя тётя преподаёт испанский в школе."}
+              explain: "Miro el reloj antes de salir. — Я смотрю на часы перед выходом."
+            - say: "Ayudo a mi madre a preparar la cena."
+              q: "Какой перевод подходит?"
+              options: "Я помогаю маме готовить ужин. | Моя тётя преподаёт испанский в школе. | Директор приходит в восемь."
+              noaudio: {"q": "Прочитайте: «Ayudo a mi madre a preparar la cena.» Какой перевод подходит?", "options": "Я помогаю маме готовить ужин. | Моя тётя преподаёт испанский в школе. | Директор приходит в восемь."}
+              explain: "Ayudo a mi madre a preparar la cena. — Я помогаю маме готовить ужин."
+            - say: "Mi tía enseña español en el colegio."
+              q: "Какой перевод подходит?"
+              options: "Моя тётя преподаёт испанский в школе. | Директор приходит в восемь. | Секретарь пишет письма утром."
+              noaudio: {"q": "Прочитайте: «Mi tía enseña español en el colegio.» Какой перевод подходит?", "options": "Моя тётя преподаёт испанский в школе. | Директор приходит в восемь. | Секретарь пишет письма утром."}
+              explain: "Mi tía enseña español en el colegio. — Моя тётя преподаёт испанский в школе."
+            - say: "El director llega a las ocho."
+              q: "Какой перевод подходит?"
+              options: "Директор приходит в восемь. | Секретарь пишет письма утром. | Утром я надеваю пальто."
+              noaudio: {"q": "Прочитайте: «El director llega a las ocho.» Какой перевод подходит?", "options": "Директор приходит в восемь. | Секретарь пишет письма утром. | Утром я надеваю пальто."}
+              explain: "El director llega a las ocho. — Директор приходит в восемь."
+            - say: "La secretaria escribe los correos por la mañana."
+              q: "Какой перевод подходит?"
+              options: "Секретарь пишет письма утром. | Утром я надеваю пальто. | Дома я снимаю туфли."
+              noaudio: {"q": "Прочитайте: «La secretaria escribe los correos por la mañana.» Какой перевод подходит?", "options": "Секретарь пишет письма утром. | Утром я надеваю пальто. | Дома я снимаю туфли."}
+              explain: "La secretaria escribe los correos por la mañana. — Секретарь пишет письма утром."
+
+  - id: repaso_hora_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · вторник · который час?"
+    goal: "использовать знакомые слова темы «Время и дни недели»"
+    version: 2
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Во вторник я иду в кино. ___ voy al cine."
+              a: "El martes"
+              format: "только пропущенное слово или выражение"
+              explain: "El martes voy al cine. — Во вторник я иду в кино."
+            - q: "В четверг я ужинаю с друзьями. ___ ceno con mis amigos."
+              a: "El jueves"
+              format: "только пропущенное слово или выражение"
+              explain: "El jueves ceno con mis amigos. — В четверг я ужинаю с друзьями."
+            - q: "Который час? Три часа. ¿___? Son las tres."
+              a: "Qué hora es | Tienes hora"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Qué hora es? Son las tres. — Который час? Три часа."
+
   - id: reading_rutina
     kind: practice
     title: "Чтение и письмо: один день из жизни"
@@ -565,6 +768,57 @@ lessons:
               sample: "Normalmente me levanto a las siete y me ducho. Desayuno café con leche y voy al trabajo. Por la noche ceno a las nueve y me acuesto a las once."
               sample_ru: "Обычно я встаю в семь и принимаю душ. Завтракаю кофе с молоком и иду на работу. Вечером ужинаю в девять и ложусь в одиннадцать."
     allow: [descanso, paseo, Carlos]
+
+  - id: escucha_drill_rutina
+    kind: practice
+    supplemental: true
+    title: "На слух · У вокзала"
+    goal: "понять реплики на тему «У вокзала»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "El taxista trabaja mucho por la noche."
+              q: "Какой перевод подходит?"
+              options: "Таксист много работает по ночам. | надевать (на себя) | снимать (с себя)"
+              noaudio: {"q": "Прочитайте: «El taxista trabaja mucho por la noche.» Какой перевод подходит?", "options": "Таксист много работает по ночам. | надевать (на себя) | снимать (с себя)"}
+              explain: "El taxista trabaja mucho por la noche. — Таксист много работает по ночам."
+
+  - id: uso_hora_vocab_contacto
+    kind: practice
+    supplemental: true
+    title: "Бронируем номер"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["Llegamos", "minutos", "Dejamos", "da", "sobre", "horarios", "Suena", "Compro", "billetes"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Мы приезжаем в отель в полдень. Llegamos al hotel al ___. (полдень)"
+              a: "mediodía"
+              explain: "Llegamos al hotel al mediodía."
+            - q: "Занятие начинается через десять минут. La clase empieza ___ diez minutos. (через (о времени))"
+              a: "dentro de"
+              explain: "La clase empieza dentro de diez minutos."
+            - q: "Мы оставляем ключ на стойке регистрации. Dejamos la llave en la ___. (ресепшн, стойка регистрации)"
+              a: "recepción"
+              explain: "Dejamos la llave en la recepción."
+            - q: "Вы можете дать информацию о расписании? ¿Me da ___ sobre los horarios? (информация)"
+              a: "información"
+              explain: "¿Me da información sobre los horarios?"
+            - q: "Звонит телефон. Как по-испански ответить «Слушаю»? Suena el teléfono. ¿___? (Алло? Слушаю!)"
+              a: "Dígame"
+              explain: "Suena el teléfono. ¿Dígame?"
+            - q: "Я покупаю билеты через интернет. Compro los billetes ___. (по интернету, онлайн)"
+              a: "por Internet"
+              explain: "Compro los billetes por Internet."
 
   - id: chat_rutina
     kind: dialogue

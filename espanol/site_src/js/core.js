@@ -238,8 +238,15 @@ const isOutdated = i => isDone(i) && !P.done[LESSONS[i].id].joined && !isCurrent
 const unitClosed = i => !ownerAccess && !COURSE.preview && Array.isArray(COURSE.openUnits) && !COURSE.openUnits.includes(LESSONS[i]?.unit);
 // Уровни после A1 открыты независимо: первый урок уровня доступен и тому, кто пришёл с готовым A1 (внутри уровня — по порядку).
 const levelStart = i => i > 0 && levelOf(i) !== levelOf(i - 1) && !["A0", "A1"].includes(levelOf(i));
-const isOpen = i => !unitClosed(i) && (ownerAccess || COURSE.preview || i === 0 || isDone(i - 1) || isDone(i) || levelStart(i));
-const currentIndex = () => { const i = LESSONS.findIndex((_, k) => !isDone(k)); return i < 0 ? LESSONS.length - 1 : i; };
+function passedSupplement(i) {
+  if (!LESSONS[i].supplemental) return false;
+  for (let j = i + 1; j < LESSONS.length && levelOf(j) === levelOf(i); j++) {
+    if (!LESSONS[j].supplemental && isDone(j)) return true;
+  }
+  return false;
+}
+const isOpen = i => !unitClosed(i) && (ownerAccess || COURSE.preview || i === 0 || isDone(i - 1) || isDone(i) || levelStart(i) || passedSupplement(i));
+const currentIndex = () => { const i = LESSONS.findIndex((_, k) => !isDone(k) && !passedSupplement(k)); return i < 0 ? LESSONS.length - 1 : i; };
 const knownPool = upto => [...WORDS.values()].filter(w => w.li <= upto);
 const streakNow = () => { const s = P.streak; const t = dayNum(); return s.last && t - dayNum(s.last) <= 1 ? s.n : 0; };
 const todayXP = () => P.days[dayStr()] || 0;

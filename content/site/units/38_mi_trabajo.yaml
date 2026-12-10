@@ -50,7 +50,13 @@ lessons:
             - q: "Где он работал с 2018 по 2021 год?"
               options: "En un hotel de Valencia. | En un restaurante de China. | En una escuela."
               explain: "Li: Trabajé en un hotel de Valencia desde dos mil dieciocho hasta dos mil veintiuno."
-      - learn: [la entrevista, el currículum, la experiencia, el turno, durante, los estudios]
+      - learn: ["la entrevista", "el currículum", "la experiencia"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["la entrevista — собеседование; интервью", "el currículum — резюме", "la experiencia — опыт"]
+      - learn: ["el turno", "durante", "los estudios"]
       - choose:
           title: Детали разговора
           source: cocinero
@@ -231,6 +237,45 @@ lessons:
         explain: "Seguir + герундий."
         skill: perifrasis
 
+  - id: uso_quedamos_vocab_telefono_red
+    kind: practice
+    supplemental: true
+    title: "Разговор по телефону"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["venirme"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Hay que ___ el número completo. (набирать номер)"
+              a: "marcar"
+              explain: "Hay que marcar el número completo."
+            - q: "Busqué su número en el ___. (телефонная книга)"
+              a: "libro telefónico"
+              explain: "Busqué su número en el libro telefónico."
+            - q: "No puedo entrar en la ___. (сеть (в т. ч. интернет))"
+              a: "red"
+              explain: "No puedo entrar en la red."
+            - q: "He olvidado la ___. (пароль)"
+              a: "contraseña"
+              explain: "He olvidado la contraseña."
+            - q: "No encuentro la ñ en el ___. (клавиатура)"
+              a: "teclado"
+              explain: "No encuentro la ñ en el teclado."
+            - q: "Necesito ___ el billete. (печатать (на принтере))"
+              a: "imprimir"
+              explain: "Necesito imprimir el billete."
+            - q: "¿Puedes ___ a la estación? (заходить / заезжать за мной)"
+              a: "venir a buscarme | venirme a buscar"
+              explain: "¿Puedes venir a buscarme a la estación?"
+            - q: "Hasta otro día, ___. (ещё увидимся)"
+              a: "ya nos veremos | nos veremos"
+              explain: "Hasta otro día, ya nos veremos."
+
   - id: plazos
     kind: grammar
     title: "Desde… hasta, de… a, durante"
@@ -358,7 +403,13 @@ lessons:
       - "🏫 el instituto [институ́то] — школа (старшие классы) :: En el instituto estudiaba mucho. — В старших классах я много учился."
       - "📚 el curso [ку́рсо] — курс; учебный год :: Hago un curso de español. — Я хожу на курс испанского."
     blocks:
-      - learn: [la carrera, el título, aprobar, suspender, el instituto, el curso]
+      - learn: ["la carrera", "el título", "aprobar"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["la carrera — высшее образование, специальность", "el título — диплом", "aprobar — сдать (экзамен)"]
+      - learn: ["suspender", "el instituto", "el curso"]
       - "Том и Ирина в кафе после занятий."
       - dialogue:
           id: carrera
@@ -437,6 +488,78 @@ lessons:
                   re: "\\b(19|20)\\d\\d\\b|\\bterminé\\b|\\bdesde\\b|\\bdurante\\b|\\bhace\\b"
               sample: "Estudié Matemáticas en la universidad de Odesa desde 2008 hasta 2013. Me gustaba mucho la carrera, pero el primer curso fue difícil: suspendí dos exámenes."
               sample_ru: "Я изучал математику в университете Одессы с 2008 по 2013 год. Учиться мне очень нравилось, но первый курс был трудным: я завалил два экзамена."
+
+  - id: repaso_me_encuentro_mal_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · боль · здоровье"
+    goal: "использовать знакомые слова темы «Me encuentro mal — мне нехорошо»"
+    version: 2
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "У меня болит горло. Tengo ___ de garganta."
+              a: "dolor"
+              format: "только пропущенное слово или выражение"
+              explain: "Tengo dolor de garganta. — У меня болит горло."
+            - q: "У меня кружится голова. Estoy ___."
+              a: "mareada"
+              format: "только пропущенное слово или выражение"
+              explain: "Estoy mareada. — У меня кружится голова."
+            - q: "Врач советует мне отдохнуть. El médico me ___ descansar."
+              a: "aconseja"
+              format: "только пропущенное слово или выражение"
+              explain: "El médico me aconseja descansar. — Врач советует мне отдохнуть."
+            - q: "Я питаюсь здорово: много фруктов и овощей. Como ___: mucha fruta y verdura."
+              a: "sano"
+              format: "только пропущенное слово или выражение"
+              explain: "Como sano: mucha fruta y verdura. — Я питаюсь здорово: много фруктов и овощей."
+            - q: "Спорт полезен для здоровья. El deporte es bueno para ___."
+              a: "la salud"
+              format: "только пропущенное слово или выражение"
+              explain: "El deporte es bueno para la salud. — Спорт полезен для здоровья."
+
+  - id: uso_recomiendo_vocab_ordenes_movimiento
+    kind: practice
+    supplemental: true
+    title: "Короткие просьбы"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["dudas"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Ayúdame a ___ la mesa. (двигать, шевелить)"
+              a: "mover"
+              explain: "Ayúdame a mover la mesa."
+            - q: "Después del viaje cuesta ___. (двигаться, шевелиться)"
+              a: "moverse"
+              explain: "Después del viaje cuesta moverse."
+            - q: "El tren ya sale. ¡___! (Двигайся! Пошевеливайся!)"
+              a: "Muévete"
+              explain: "El tren ya sale. ¡Muévete!"
+            - q: "En la biblioteca hay que ___. (замолчать)"
+              a: "callarse"
+              explain: "En la biblioteca hay que callarse."
+            - q: "Si no sabes el precio, ___ al vendedor. (спроси его / её)"
+              a: "pregúntale"
+              explain: "Si no sabes el precio, pregúntale al vendedor."
+            - q: "Если есть сомнения, спроси меня. Обращайся на «ты». Si tienes dudas, ___ a mí. (спроси меня)"
+              a: "pregúntame"
+              explain: "Si tienes dudas, pregúntame a mí."
+            - q: "Por favor, ___ la cuenta. (принесите мне (на «вы»))"
+              a: "tráigame"
+              explain: "Por favor, tráigame la cuenta."
+            - q: "Tengo tu llave, ___. (не беспокойся)"
+              a: "no te preocupes | no te preocupes por eso"
+              explain: "Tengo tu llave, no te preocupes."
 
   - id: lectura
     kind: reading
@@ -633,6 +756,77 @@ lessons:
               sample: "Estudios: carrera de Historia, universidad de Kiev (2008–2013). Curso de español en Madrid (2022). Experiencia: profesor de historia en un instituto de Kiev, desde 2013 hasta 2021. Desde 2022: dependiente en una tienda de ropa en Madrid. Idiomas: ucraniano, inglés y español."
               sample_ru: "Образование: исторический факультет, Киевский университет (2008–2013). Курс испанского в Мадриде (2022). Опыт: учитель истории в школе в Киеве, с 2013 по 2021 год. С 2022 года — продавец в магазине одежды в Мадриде. Языки: украинский, английский и испанский."
 
+  - id: repaso_me_encuentro_mal_4
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · не нужно · особенно"
+    goal: "использовать знакомые слова темы «Me encuentro mal — мне нехорошо»"
+    version: 2
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Рецепт не нужен. ___ receta."
+              a: "No hace falta | No se necesita"
+              format: "только пропущенное слово или выражение"
+              explain: "No hace falta receta. — Рецепт не нужен."
+            - q: "У вас есть пластыри? ¿Tiene ___?"
+              a: "tiritas"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Tiene tiritas? — У вас есть пластыри?"
+            - q: "С гриппом можно заразить коллег. Con gripe puedes ___ a tus compañeros."
+              a: "contagiar"
+              format: "только пропущенное слово или выражение"
+              explain: "Con gripe puedes contagiar a tus compañeros. — С гриппом можно заразить коллег."
+            - q: "В апельсинах много витамина C. Las naranjas tienen mucha ___ C."
+              a: "vitamina"
+              format: "только пропущенное слово или выражение"
+              explain: "Las naranjas tienen mucha vitamina C. — В апельсинах много витамина C."
+            - q: "Мой руки, особенно перед едой. Lávate las manos, ___ antes de comer."
+              a: "sobre todo"
+              format: "только пропущенное слово или выражение"
+              explain: "Lávate las manos, sobre todo antes de comer. — Мой руки, особенно перед едой."
+
+  - id: uso_por_la_ciudad_vocab_lugares_direcciones
+    kind: practice
+    supplemental: true
+    title: "Встреча на площади"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Nos vemos junto a la ___ de la plaza. (фонтан)"
+              a: "fuente"
+              explain: "Nos vemos junto a la fuente de la plaza."
+            - q: "Al otro lado del ___ hay un patio. (стена (каменная, городская))"
+              a: "muro"
+              explain: "Al otro lado del muro hay un patio."
+            - q: "Visitamos la ___ de Córdoba. (мечеть)"
+              a: "mezquita"
+              explain: "Visitamos la mezquita de Córdoba."
+            - q: "El partido es en el ___. (стадион)"
+              a: "estadio"
+              explain: "El partido es en el estadio."
+            - q: "Hay una ___ delante de la puerta. (очередь)"
+              a: "cola"
+              explain: "Hay una cola delante de la puerta."
+            - q: "Para entrar tenemos que ___. (стоять в очереди)"
+              a: "hacer cola"
+              explain: "Para entrar tenemos que hacer cola."
+            - q: "¿Necesito ___ para pasar? (разрешение)"
+              a: "permiso"
+              explain: "¿Necesito permiso para pasar?"
+            - q: "¿Quién va a ___ la visita? (направлять, руководить)"
+              a: "dirigir"
+              explain: "¿Quién va a dirigir la visita?"
+
   - id: vocab_trabajo_oficina
     kind: vocab
     title: "Профессии, бизнес и офис"
@@ -649,7 +843,13 @@ lessons:
       - "💡 la razón [раθо́н] — причина, правота :: No entiendo la razón de este cambio. — Я не понимаю причину этого изменения."
     blocks:
       - "Расширяем деловой и повседневный словарь: сотрудник, архитектор, бизнес, аренда, способ и причина."
-      - learn: [el empleado / la empleada, el arquitecto / la arquitecta, los negocios, el alquiler, la actividad, la posición, la manera, la razón]
+      - learn: ["el empleado / la empleada", "el arquitecto / la arquitecta", "los negocios", "el alquiler"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["el empleado / la empleada — служащий, сотрудник", "el arquitecto / la arquitecta — архитектор", "los negocios — бизнес, дела", "el alquiler — аренда, квартплата"]
+      - learn: ["la actividad", "la posición", "la manera", "la razón"]
       - match:
           title: Соедините пары
           pairs:
@@ -691,6 +891,127 @@ lessons:
               a: "el alquiler | alquiler"
               explain: "El alquiler — аренда, квартплата."
 
+  - id: escucha_vocab_trabajo_oficina
+    kind: practice
+    supplemental: true
+    title: "На слух · В новой фирме"
+    goal: "понять реплики на тему «В новой фирме»"
+    version: 2
+    blocks:
+      - tip: "Alquiler обозначает аренду или арендную плату. Alquiler del local — аренда помещения."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Esta empresa tiene más de cien empleados."
+              q: "Какой перевод подходит?"
+              options: "В этой компании больше ста сотрудников. | Моя сестра училась на архитектора. | Он часто ездит в Лондон по делам бизнеса."
+              noaudio: {"q": "Прочитайте: «Esta empresa tiene más de cien empleados.» Какой перевод подходит?", "options": "В этой компании больше ста сотрудников. | Моя сестра училась на архитектора. | Он часто ездит в Лондон по делам бизнеса."}
+              explain: "Esta empresa tiene más de cien empleados. — В этой компании больше ста сотрудников."
+            - say: "Mi hermana estudió para ser arquitecta."
+              q: "Какой перевод подходит?"
+              options: "Моя сестра училась на архитектора. | Он часто ездит в Лондон по делам бизнеса. | Аренда квартиры в центре очень высокая."
+              noaudio: {"q": "Прочитайте: «Mi hermana estudió para ser arquitecta.» Какой перевод подходит?", "options": "Моя сестра училась на архитектора. | Он часто ездит в Лондон по делам бизнеса. | Аренда квартиры в центре очень высокая."}
+              explain: "Mi hermana estudió para ser arquitecta. — Моя сестра училась на архитектора."
+            - say: "Viaja mucho a Londres por negocios."
+              q: "Какой перевод подходит?"
+              options: "Он часто ездит в Лондон по делам бизнеса. | Аренда квартиры в центре очень высокая. | В моей работе каждый день много дел и активности."
+              noaudio: {"q": "Прочитайте: «Viaja mucho a Londres por negocios.» Какой перевод подходит?", "options": "Он часто ездит в Лондон по делам бизнеса. | Аренда квартиры в центре очень высокая. | В моей работе каждый день много дел и активности."}
+              explain: "Viaja mucho a Londres por negocios. — Он часто ездит в Лондон по делам бизнеса."
+            - say: "El alquiler de un piso en el centro es altísimo."
+              q: "Какой перевод подходит?"
+              options: "Аренда квартиры в центре очень высокая. | В моей работе каждый день много дел и активности. | Сейчас он занимает хорошую позицию в компании."
+              noaudio: {"q": "Прочитайте: «El alquiler de un piso en el centro es altísimo.» Какой перевод подходит?", "options": "Аренда квартиры в центре очень высокая. | В моей работе каждый день много дел и активности. | Сейчас он занимает хорошую позицию в компании."}
+              explain: "El alquiler de un piso en el centro es altísimo. — Аренда квартиры в центре очень высокая."
+            - say: "Mi trabajo tiene mucha actividad todos los días."
+              q: "Какой перевод подходит?"
+              options: "В моей работе каждый день много дел и активности. | Сейчас он занимает хорошую позицию в компании. | Есть много способов выучить язык."
+              noaudio: {"q": "Прочитайте: «Mi trabajo tiene mucha actividad todos los días.» Какой перевод подходит?", "options": "В моей работе каждый день много дел и активности. | Сейчас он занимает хорошую позицию в компании. | Есть много способов выучить язык."}
+              explain: "Mi trabajo tiene mucha actividad todos los días. — В моей работе каждый день много дел и активности."
+            - say: "Ahora tiene una buena posición en la empresa."
+              q: "Какой перевод подходит?"
+              options: "Сейчас он занимает хорошую позицию в компании. | Есть много способов выучить язык. | Я не понимаю причину этого изменения."
+              noaudio: {"q": "Прочитайте: «Ahora tiene una buena posición en la empresa.» Какой перевод подходит?", "options": "Сейчас он занимает хорошую позицию в компании. | Есть много способов выучить язык. | Я не понимаю причину этого изменения."}
+              explain: "Ahora tiene una buena posición en la empresa. — Сейчас он занимает хорошую позицию в компании."
+            - say: "Hay muchas maneras de aprender un idioma."
+              q: "Какой перевод подходит?"
+              options: "Есть много способов выучить язык. | Я не понимаю причину этого изменения. | В этой компании больше ста сотрудников."
+              noaudio: {"q": "Прочитайте: «Hay muchas maneras de aprender un idioma.» Какой перевод подходит?", "options": "Есть много способов выучить язык. | Я не понимаю причину этого изменения. | В этой компании больше ста сотрудников."}
+              explain: "Hay muchas maneras de aprender un idioma. — Есть много способов выучить язык."
+            - say: "No entiendo la razón de este cambio."
+              q: "Какой перевод подходит?"
+              options: "Я не понимаю причину этого изменения. | В этой компании больше ста сотрудников. | Моя сестра училась на архитектора."
+              noaudio: {"q": "Прочитайте: «No entiendo la razón de este cambio.» Какой перевод подходит?", "options": "Я не понимаю причину этого изменения. | В этой компании больше ста сотрудников. | Моя сестра училась на архитектора."}
+              explain: "No entiendo la razón de este cambio. — Я не понимаю причину этого изменения."
+
+  - id: uso_me_encuentro_mal_vocab_medico_farmacia
+    kind: practice
+    supplemental: true
+    title: "На приёме"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "La ___ empieza a las diez. (приём у врача, консультация)"
+              a: "consulta"
+              explain: "La consulta empieza a las diez."
+            - q: "Esta ___ me ayuda a dormir. (медицина, лекарство)"
+              a: "medicina"
+              explain: "Esta medicina me ayuda a dormir."
+            - q: "Tome el ___ después de comer. (лекарство, медикамент)"
+              a: "medicamento"
+              explain: "Tome el medicamento después de comer."
+            - q: "¿Tiene una ___ para el dolor de cabeza? (аспирин)"
+              a: "aspirina"
+              explain: "¿Tiene una aspirina para el dolor de cabeza?"
+            - q: "Mido la temperatura con el ___. (термометр, градусник)"
+              a: "termómetro"
+              explain: "Mido la temperatura con el termómetro."
+            - q: "Mi abuelo tiene una ___ del corazón. (болезнь)"
+              a: "enfermedad"
+              explain: "Mi abuelo tiene una enfermedad del corazón."
+            - q: "Han llamado a una ___. (скорая помощь)"
+              a: "ambulancia"
+              explain: "Han llamado a una ambulancia."
+            - q: "Hay que lavar la ___ con agua. (рана)"
+              a: "herida"
+              explain: "Hay que lavar la herida con agua."
+
+  - id: repaso_de_compras_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · чек · касса"
+    goal: "использовать знакомые слова темы «De compras — за покупками»"
+    version: 2
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Чек у вас есть? ¿Tiene ___?"
+              a: "el tique"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Tiene el tique? — Чек у вас есть?"
+            - q: "Куртка мне тесная. La chaqueta me queda ___."
+              a: "estrecha"
+              format: "только пропущенное слово или выражение"
+              explain: "La chaqueta me queda estrecha. — Куртка мне тесная."
+            - q: "Брюки мне широки. Los pantalones me quedan ___."
+              a: "anchos"
+              format: "только пропущенное слово или выражение"
+              explain: "Los pantalones me quedan anchos. — Брюки мне широки."
+            - q: "Пройдите на кассу, пожалуйста. Pase por ___, por favor."
+              a: "caja"
+              format: "только пропущенное слово или выражение"
+              explain: "Pase por caja, por favor. — Пройдите на кассу, пожалуйста."
+
   - id: vocab_verbos_trabajo
     kind: vocab
     title: "Глаголы работы, усталости и подготовки"
@@ -707,7 +1028,13 @@ lessons:
       - "🥱 aburrir [абурри́р] — наскучивать, утомлять :: Las reuniones demasiado largas me aburren. — Слишком длинные собрания мне наскучивают."
     blocks:
       - "Ключевые глаголы для обсуждения карьеры и учёбы: быть правым, зависеть от, включать, готовиться, утомлять и уставать от рутины."
-      - learn: [tener razón, depender, importar, incluir, prepararse, cansar, cansarse de, aburrir]
+      - learn: ["tener razón", "depender", "importar", "incluir"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["tener razón — быть правым", "depender — зависеть (от)", "importar — быть важным", "incluir — включать, входить"]
+      - learn: ["prepararse", "cansar", "cansarse de", "aburrir"]
       - match:
           title: Соедините пары
           pairs:
@@ -764,7 +1091,13 @@ lessons:
       - "📑 según [сэгу́н] — согласно, по словам :: Según mi jefe, la reunión empieza a las diez. — По словам моего начальника, собрание начинается в десять."
     blocks:
       - "Слова для точной оценки любой задачи: половина, целый день, плюсы и минусы, «по словам…»."
-      - learn: [la mitad, entero/a, el objeto, positivo/a, negativo/a, según]
+      - learn: ["la mitad", "entero/a", "el objeto"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["la mitad — половина", "entero/a — целый", "el objeto — предмет, объект"]
+      - learn: ["positivo/a", "negativo/a", "según"]
       - match:
           title: Соедините пары
           pairs:
@@ -806,6 +1139,188 @@ lessons:
               a: "según mi jefe | Según mi jefe"
               explain: "Según — по словам, согласно."
     allow: [personales, empleo, informe]
+
+  - id: escucha_vocab_verbos_trabajo
+    kind: practice
+    supplemental: true
+    title: "На слух · Обсуждаем условия"
+    goal: "понять реплики на тему «Обсуждаем условия»"
+    version: 2
+    blocks:
+      - tip: "Cansar — утомлять кого-то, cansarse de — уставать от чего-то."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Creo que tienes razón: debemos preparar bien la entrevista."
+              q: "Какой перевод подходит?"
+              options: "Думаю, ты прав: мы должны хорошо подготовить собеседование. | Зарплата зависит от опыта. | На этой работе очень важно знать языки."
+              noaudio: {"q": "Прочитайте: «Creo que tienes razón: debemos preparar bien la entrevista.» Какой перевод подходит?", "options": "Думаю, ты прав: мы должны хорошо подготовить собеседование. | Зарплата зависит от опыта. | На этой работе очень важно знать языки."}
+              explain: "Creo que tienes razón: debemos preparar bien la entrevista. — Думаю, ты прав: мы должны хорошо подготовить собеседование."
+            - say: "El sueldo depende de la experiencia."
+              q: "Какой перевод подходит?"
+              options: "Зарплата зависит от опыта. | На этой работе очень важно знать языки. | Курс включает пять часов занятий в неделю."
+              noaudio: {"q": "Прочитайте: «El sueldo depende de la experiencia.» Какой перевод подходит?", "options": "Зарплата зависит от опыта. | На этой работе очень важно знать языки. | Курс включает пять часов занятий в неделю."}
+              explain: "El sueldo depende de la experiencia. — Зарплата зависит от опыта."
+            - say: "En este trabajo importa mucho saber idiomas."
+              q: "Какой перевод подходит?"
+              options: "На этой работе очень важно знать языки. | Курс включает пять часов занятий в неделю. | Я готовлюсь к июньскому экзамену."
+              noaudio: {"q": "Прочитайте: «En este trabajo importa mucho saber idiomas.» Какой перевод подходит?", "options": "На этой работе очень важно знать языки. | Курс включает пять часов занятий в неделю. | Я готовлюсь к июньскому экзамену."}
+              explain: "En este trabajo importa mucho saber idiomas. — На этой работе очень важно знать языки."
+            - say: "El curso incluye cinco horas de clase a la semana."
+              q: "Какой перевод подходит?"
+              options: "Курс включает пять часов занятий в неделю. | Я готовлюсь к июньскому экзамену. | Работа по двенадцать часов в день ужасно утомляет."
+              noaudio: {"q": "Прочитайте: «El curso incluye cinco horas de clase a la semana.» Какой перевод подходит?", "options": "Курс включает пять часов занятий в неделю. | Я готовлюсь к июньскому экзамену. | Работа по двенадцать часов в день ужасно утомляет."}
+              explain: "El curso incluye cinco horas de clase a la semana. — Курс включает пять часов занятий в неделю."
+            - say: "Me estoy preparando para el examen de junio."
+              q: "Какой перевод подходит?"
+              options: "Я готовлюсь к июньскому экзамену. | Работа по двенадцать часов в день ужасно утомляет. | Я устал работать в ночную смену."
+              noaudio: {"q": "Прочитайте: «Me estoy preparando para el examen de junio.» Какой перевод подходит?", "options": "Я готовлюсь к июньскому экзамену. | Работа по двенадцать часов в день ужасно утомляет. | Я устал работать в ночную смену."}
+              explain: "Me estoy preparando para el examen de junio. — Я готовлюсь к июньскому экзамену."
+            - say: "Trabajar doce horas al día cansa muchísimo."
+              q: "Какой перевод подходит?"
+              options: "Работа по двенадцать часов в день ужасно утомляет. | Я устал работать в ночную смену. | Слишком длинные собрания мне наскучивают."
+              noaudio: {"q": "Прочитайте: «Trabajar doce horas al día cansa muchísimo.» Какой перевод подходит?", "options": "Работа по двенадцать часов в день ужасно утомляет. | Я устал работать в ночную смену. | Слишком длинные собрания мне наскучивают."}
+              explain: "Trabajar doce horas al día cansa muchísimo. — Работа по двенадцать часов в день ужасно утомляет."
+            - say: "Me cansé de trabajar en el turno de noche."
+              q: "Какой перевод подходит?"
+              options: "Я устал работать в ночную смену. | Слишком длинные собрания мне наскучивают. | Думаю, ты прав: мы должны хорошо подготовить собеседование."
+              noaudio: {"q": "Прочитайте: «Me cansé de trabajar en el turno de noche.» Какой перевод подходит?", "options": "Я устал работать в ночную смену. | Слишком длинные собрания мне наскучивают. | Думаю, ты прав: мы должны хорошо подготовить собеседование."}
+              explain: "Me cansé de trabajar en el turno de noche. — Я устал работать в ночную смену."
+            - say: "Las reuniones demasiado largas me aburren."
+              q: "Какой перевод подходит?"
+              options: "Слишком длинные собрания мне наскучивают. | Думаю, ты прав: мы должны хорошо подготовить собеседование. | Зарплата зависит от опыта."
+              noaudio: {"q": "Прочитайте: «Las reuniones demasiado largas me aburren.» Какой перевод подходит?", "options": "Слишком длинные собрания мне наскучивают. | Думаю, ты прав: мы должны хорошо подготовить собеседование. | Зарплата зависит от опыта."}
+              explain: "Las reuniones demasiado largas me aburren. — Слишком длинные собрания мне наскучивают."
+
+  - id: repaso_de_compras_3
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · в клетку · ноутбук"
+    goal: "использовать знакомые слова темы «De compras — за покупками»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "Me llevo la camiseta rosa."
+              q: "Выберите значение."
+              options: "Беру розовую футболку. | в клетку | мой (без существительного)"
+              noaudio: {"q": "Прочитайте «Me llevo la camiseta rosa.». Выберите значение.", "options": "Беру розовую футболку. | в клетку | мой (без существительного)"}
+              explain: "Me llevo la camiseta rosa. — Беру розовую футболку."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Ищу юбку в клетку. Busco una falda ___."
+              a: "de cuadros"
+              format: "только пропущенное слово или выражение"
+              explain: "Busco una falda de cuadros. — Ищу юбку в клетку."
+            - q: "Беру розовую футболку. Me llevo la camiseta ___."
+              a: "rosa"
+              format: "только пропущенное слово или выражение"
+              explain: "Me llevo la camiseta rosa. — Беру розовую футболку."
+            - q: "Этот телефон мой. Este móvil es ___."
+              a: "mío"
+              format: "только пропущенное слово или выражение"
+              explain: "Este móvil es mío. — Этот телефон мой."
+            - q: "Этот чемодан не мой: он её. Esta maleta no es mía: es ___."
+              a: "suya"
+              format: "только пропущенное слово или выражение"
+              explain: "Esta maleta no es mía: es suya. — Этот чемодан не мой: он её."
+            - q: "Мой ноутбук очень медленный. Mi ___ es muy lento."
+              a: "portátil"
+              format: "только пропущенное слово или выражение"
+              explain: "Mi portátil es muy lento. — Мой ноутбук очень медленный."
+
+  - id: escucha_vocab_medidas_logica
+    kind: practice
+    supplemental: true
+    title: "На слух · Сравниваем результаты"
+    goal: "понять реплики на тему «Сравниваем результаты»"
+    version: 2
+    allow: ["personales"]
+    blocks:
+      - tip: "Слова, которые встретятся в записи: personales — личные."
+      - tip: "La mitad — половина; entero обозначает целое и согласуется с названием предмета."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Ya hemos terminado la mitad del trabajo."
+              q: "Какой перевод подходит?"
+              options: "Мы уже закончили половину работы. | Я работал целый день без остановки. | На столе лежало несколько личных вещей."
+              noaudio: {"q": "Прочитайте: «Ya hemos terminado la mitad del trabajo.» Какой перевод подходит?", "options": "Мы уже закончили половину работы. | Я работал целый день без остановки. | На столе лежало несколько личных вещей."}
+              explain: "Ya hemos terminado la mitad del trabajo. — Мы уже закончили половину работы."
+            - say: "Estuve trabajando el día entero sin parar."
+              q: "Какой перевод подходит?"
+              options: "Я работал целый день без остановки. | На столе лежало несколько личных вещей. | Смена работы стала очень положительным опытом."
+              noaudio: {"q": "Прочитайте: «Estuve trabajando el día entero sin parar.» Какой перевод подходит?", "options": "Я работал целый день без остановки. | На столе лежало несколько личных вещей. | Смена работы стала очень положительным опытом."}
+              explain: "Estuve trabajando el día entero sin parar. — Я работал целый день без остановки."
+            - say: "En la mesa había varios objetos personales."
+              q: "Какой перевод подходит?"
+              options: "На столе лежало несколько личных вещей. | Смена работы стала очень положительным опытом. | Единственный минус этой должности — график."
+              noaudio: {"q": "Прочитайте: «En la mesa había varios objetos personales.» Какой перевод подходит?", "options": "На столе лежало несколько личных вещей. | Смена работы стала очень положительным опытом. | Единственный минус этой должности — график."}
+              explain: "En la mesa había varios objetos personales. — На столе лежало несколько личных вещей."
+            - say: "El cambio de trabajo fue una experiencia muy positiva."
+              q: "Какой перевод подходит?"
+              options: "Смена работы стала очень положительным опытом. | Единственный минус этой должности — график. | По словам моего начальника, собрание начинается в десять."
+              noaudio: {"q": "Прочитайте: «El cambio de trabajo fue una experiencia muy positiva.» Какой перевод подходит?", "options": "Смена работы стала очень положительным опытом. | Единственный минус этой должности — график. | По словам моего начальника, собрание начинается в десять."}
+              explain: "El cambio de trabajo fue una experiencia muy positiva. — Смена работы стала очень положительным опытом."
+            - say: "Lo único negativo del puesto es el horario."
+              q: "Какой перевод подходит?"
+              options: "Единственный минус этой должности — график. | По словам моего начальника, собрание начинается в десять. | Мы уже закончили половину работы."
+              noaudio: {"q": "Прочитайте: «Lo único negativo del puesto es el horario.» Какой перевод подходит?", "options": "Единственный минус этой должности — график. | По словам моего начальника, собрание начинается в десять. | Мы уже закончили половину работы."}
+              explain: "Lo único negativo del puesto es el horario. — Единственный минус этой должности — график."
+            - say: "Según mi jefe, la reunión empieza a las diez."
+              q: "Какой перевод подходит?"
+              options: "По словам моего начальника, собрание начинается в десять. | Мы уже закончили половину работы. | Я работал целый день без остановки."
+              noaudio: {"q": "Прочитайте: «Según mi jefe, la reunión empieza a las diez.» Какой перевод подходит?", "options": "По словам моего начальника, собрание начинается в десять. | Мы уже закончили половину работы. | Я работал целый день без остановки."}
+              explain: "Según mi jefe, la reunión empieza a las diez. — По словам моего начальника, собрание начинается в десять."
+
+  - id: uso_de_compras_vocab_ropa_casa_deporte
+    kind: practice
+    supplemental: true
+    title: "В спортивном магазине"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["pantalón"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Para nadar necesito un ___. (купальник, плавки)"
+              a: "bañador"
+              explain: "Para nadar necesito un bañador."
+            - q: "Duermo con este ___. (пижама)"
+              a: "pijama"
+              explain: "Duermo con este pijama."
+            - q: "Corro con un ___ gris. (тренировочный костюм)"
+              a: "chándal"
+              explain: "Corro con un chándal gris."
+            - q: "Для этих брюк нужен ремень. El pantalón necesita un ___. (ремень)"
+              a: "cinturón"
+              explain: "El pantalón necesita un cinturón."
+            - q: "Guardo las monedas en el ___. (карман)"
+              a: "bolsillo"
+              explain: "Guardo las monedas en el bolsillo."
+            - q: "Falta un ___ en la camisa. (пуговица)"
+              a: "botón"
+              explain: "Falta un botón en la camisa."
+            - q: "Esta ___ me queda corta. (рукав)"
+              a: "manga"
+              explain: "Esta manga me queda corta."
+            - q: "Quiero un ___ de calcetines. (пара)"
+              a: "par"
+              explain: "Quiero un par de calcetines."
 
   - id: drill_trabajo
     kind: practice

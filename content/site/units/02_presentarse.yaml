@@ -256,6 +256,39 @@ lessons:
             - {es: "Hola, ¿cómo te llamas? — Me llamo Pablo.", ru: "Привет, как тебя зовут? — Меня зовут Пабло.", extra: [se]}
             - {es: "Encantada, Carlos. — Igualmente, Lucía.", ru: "Очень приятно, Карлос. — Взаимно, Лусия.", extra: [encantado]}
 
+  - id: escucha_vocab
+    kind: practice
+    supplemental: true
+    title: "На слух · Первый разговор"
+    goal: "понять реплики на тему «Первый разговор»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Hola, me llamo Ana."
+              q: "Какой перевод подходит?"
+              options: "Привет, меня зовут Ана. | Привет, как тебя зовут? | Извините, как вас зовут?"
+              noaudio: {"q": "Прочитайте: «Hola, me llamo Ana.» Какой перевод подходит?", "options": "Привет, меня зовут Ана. | Привет, как тебя зовут? | Извините, как вас зовут?"}
+              explain: "Hola, me llamo Ana. — Привет, меня зовут Ана."
+            - say: "Hola, ¿cómo te llamas?"
+              q: "Какой перевод подходит?"
+              options: "Привет, как тебя зовут? | Извините, как вас зовут? | Очень приятно, Пабло."
+              noaudio: {"q": "Прочитайте: «Hola, ¿cómo te llamas?» Какой перевод подходит?", "options": "Привет, как тебя зовут? | Извините, как вас зовут? | Очень приятно, Пабло."}
+              explain: "Hola, ¿cómo te llamas? — Привет, как тебя зовут?"
+            - say: "Perdón, ¿cómo se llama usted?"
+              q: "Какой перевод подходит?"
+              options: "Извините, как вас зовут? | Очень приятно, Пабло. | Привет, меня зовут Ана."
+              noaudio: {"q": "Прочитайте: «Perdón, ¿cómo se llama usted?» Какой перевод подходит?", "options": "Извините, как вас зовут? | Очень приятно, Пабло. | Привет, меня зовут Ана."}
+              explain: "Perdón, ¿cómo se llama usted? — Извините, как вас зовут?"
+            - say: "Encantada, Pablo."
+              q: "Какой перевод подходит?"
+              options: "Очень приятно, Пабло. | Привет, меня зовут Ана. | Привет, как тебя зовут?"
+              noaudio: {"q": "Прочитайте: «Encantada, Pablo.» Какой перевод подходит?", "options": "Очень приятно, Пабло. | Привет, меня зовут Ана. | Привет, как тебя зовут?"}
+              explain: "Encantada, Pablo. — Очень приятно, Пабло."
+
   - id: grammar
     kind: grammar
     title: "Я, ты, он, она: глагол ser"
@@ -562,6 +595,27 @@ lessons:
               ru: "К вам подошёл пожилой сосед. Спросите, как его зовут: «Извините, как вас зовут?»"
               extra: [te]
 
+  - id: repaso_saludos_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · так себе · не за что"
+    goal: "использовать знакомые слова темы «¡Hola! Приветствия»"
+    version: 2
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Как дела? Так себе. ¿Qué tal? ___."
+              a: "Regular"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Qué tal? Regular. — Как дела? Так себе."
+            - q: "Спасибо. Не за что. Gracias. ___."
+              a: "De nada"
+              format: "только пропущенное слово или выражение"
+              explain: "Gracias. De nada. — Спасибо. Не за что."
+
   - id: listening
     kind: listening
     title: Кто есть кто?
@@ -611,6 +665,33 @@ lessons:
         source: class
         skill: encantado
         explain: "Окончание зависит от того, кто говорит. Елена говорит о себе, а она женщина, поэтому говорит encantada. Мужчина сказал бы encantado."
+
+  - id: uso_saludos_vocab1
+    kind: practice
+    supplemental: true
+    title: "Время встречи"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["Son", "las", "nueve", "cuatro", "tarde", "noche", "voy"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "В девять утра вы входите в класс. Скажите «доброе утро». Son las nueve de la mañana. ¡___! (доброе утро; добрый день (до обеда))"
+              a: "Buenos días"
+              explain: "Son las nueve de la mañana. ¡Buenos días!"
+            - q: "В четыре часа дня вы встречаете преподавателя. Скажите «добрый день». Son las cuatro de la tarde. ¡___! (добрый день; добрый вечер (после обеда))"
+              a: "Buenas tardes"
+              explain: "Son las cuatro de la tarde. ¡Buenas tardes!"
+            - q: "Уже темно. Пожелайте собеседнику доброй ночи. Es de noche. ¡___! (доброй ночи; добрый вечер (поздно))"
+              a: "Buenas noches"
+              explain: "Es de noche. ¡Buenas noches!"
+            - q: "Вы уходите. Скажите «до свидания». Me voy. ¡___! (до свидания; пока)"
+              a: "Adiós"
+              explain: "Me voy. ¡Adiós!"
 
   - id: reading_presentarse
     kind: practice

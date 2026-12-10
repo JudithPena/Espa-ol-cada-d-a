@@ -262,6 +262,41 @@ lessons:
               a: "(Ellos) tienen un perro | (Ellas) tienen un perro"
               format: фраза по-испански
 
+  - id: escucha_vocab1
+    kind: practice
+    supplemental: true
+    title: "На слух · Семейное фото"
+    goal: "понять реплики на тему «Семейное фото»"
+    version: 2
+    allow: ["grande"]
+    blocks:
+      - tip: "Слова, которые встретятся в записи: grande — большой."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Mi familia es grande."
+              q: "Какой перевод подходит?"
+              options: "Моя семья большая. | Моего отца зовут Луис. | Моя мама врач."
+              noaudio: {"q": "Прочитайте: «Mi familia es grande.» Какой перевод подходит?", "options": "Моя семья большая. | Моего отца зовут Луис. | Моя мама врач."}
+              explain: "Mi familia es grande. — Моя семья большая."
+            - say: "Mi padre se llama Luis."
+              q: "Какой перевод подходит?"
+              options: "Моего отца зовут Луис. | Моя мама врач. | Моя сестра — Ана."
+              noaudio: {"q": "Прочитайте: «Mi padre se llama Luis.» Какой перевод подходит?", "options": "Моего отца зовут Луис. | Моя мама врач. | Моя сестра — Ана."}
+              explain: "Mi padre se llama Luis. — Моего отца зовут Луис."
+            - say: "Mi madre es médica."
+              q: "Какой перевод подходит?"
+              options: "Моя мама врач. | Моя сестра — Ана. | Моя семья большая."
+              noaudio: {"q": "Прочитайте: «Mi madre es médica.» Какой перевод подходит?", "options": "Моя мама врач. | Моя сестра — Ана. | Моя семья большая."}
+              explain: "Mi madre es médica. — Моя мама врач."
+            - say: "Mi hermana es Ana."
+              q: "Какой перевод подходит?"
+              options: "Моя сестра — Ана. | Моя семья большая. | Моего отца зовут Луис."
+              noaudio: {"q": "Прочитайте: «Mi hermana es Ana.» Какой перевод подходит?", "options": "Моя сестра — Ана. | Моя семья большая. | Моего отца зовут Луис."}
+              explain: "Mi hermana es Ana. — Моя сестра — Ана."
+
   - id: lectura
     kind: reading
     title: La familia de Álex
@@ -344,6 +379,45 @@ lessons:
         options: "el abuelo de Álex | Pablo | la tía Rosa"
         explain: "Mi abuelo tiene un perro, Rufo. ¡Y nosotros tenemos un gato!"
         source: pablo
+
+  - id: repaso_cosas_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · карандаш · деньги"
+    goal: "использовать знакомые слова темы «Вещи вокруг нас»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "¿Qué hay en la mochila?"
+              q: "Выберите значение."
+              options: "Что в рюкзаке? | карандаш | бутылка"
+              noaudio: {"q": "Прочитайте «¿Qué hay en la mochila?». Выберите значение.", "options": "Что в рюкзаке? | карандаш | бутылка"}
+              explain: "¿Qué hay en la mochila? — Что в рюкзаке?"
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Это карандаш. Es un ___."
+              a: "lápiz"
+              format: "только пропущенное слово или выражение"
+              explain: "Es un lápiz. — Это карандаш."
+            - q: "Что в рюкзаке? ¿___ la mochila?"
+              a: "Qué hay en | Qué tienes en"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Qué hay en la mochila? — Что в рюкзаке?"
+            - q: "На столе бутылка. Hay una ___ en la mesa."
+              a: "botella"
+              format: "только пропущенное слово или выражение"
+              explain: "Hay una botella en la mesa. — На столе бутылка."
+            - q: "Нет денег. No hay ___."
+              a: "dinero"
+              format: "только пропущенное слово или выражение"
+              explain: "No hay dinero. — Нет денег."
 
   - id: dialogo
     kind: dialogue
@@ -544,6 +618,26 @@ lessons:
             - {es: "Tengo un hermano mayor y una hermana.", ru: "У меня есть старший брат и сестра.", extra: [tienes]}
             - {es: "Los padres de Pablo viven en Madrid.", ru: "Родители Пабло живут в Мадриде.", extra: [el]}
 
+  - id: uso_trabajo_drill_profesiones
+    kind: practice
+    supplemental: true
+    title: "Кто в офисе?"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "El ___ es Pablo. (мужчина; человек)"
+              a: "hombre"
+              explain: "El hombre es Pablo."
+            - q: "Hay una ___. (человек (всегда женского рода))"
+              a: "persona"
+              explain: "Hay una persona."
+
   - id: drill_posesivos_tener
     kind: practice
     title: "Тренажёр: притяжательные, tener и del"
@@ -594,6 +688,46 @@ lessons:
           items:
             - {es: "Nuestros padres tienen dos hijos y un perro.", ru: "У наших родителей двое детей и собака.", extra: [nuestras]}
             - {es: "La casa del hermano de Lucía está en Sevilla.", ru: "Дом брата Лусии находится в Севилье.", extra: [el]}
+
+  - id: repaso_trabajo_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · чем ты занимаешься? кем работаешь? · журналист"
+    goal: "использовать знакомые слова темы «Профессии и работа»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "¿A qué te dedicas? Soy profesora."
+              q: "Выберите значение."
+              options: "Кем ты работаешь? Я учительница. | программист(ка) | журналист(ка)"
+              noaudio: {"q": "Прочитайте «¿A qué te dedicas? Soy profesora.». Выберите значение.", "options": "Кем ты работаешь? Я учительница. | программист(ка) | журналист(ка)"}
+              explain: "¿A qué te dedicas? Soy profesora. — Кем ты работаешь? Я учительница."
+            - say: "Soy programador."
+              q: "Выберите значение."
+              options: "Я программист. | чем ты занимаешься? кем работаешь? | журналист(ка)"
+              noaudio: {"q": "Прочитайте «Soy programador.». Выберите значение.", "options": "Я программист. | чем ты занимаешься? кем работаешь? | журналист(ка)"}
+              explain: "Soy programador. — Я программист."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Кем ты работаешь? Я учительница. ¿___? Soy profesora."
+              a: "A qué te dedicas | En qué trabajas"
+              format: "только пропущенное слово или выражение"
+              explain: "¿A qué te dedicas? Soy profesora. — Кем ты работаешь? Я учительница."
+            - q: "Я программист. Soy ___."
+              a: "programador"
+              format: "только пропущенное слово или выражение"
+              explain: "Soy programador. — Я программист."
+            - q: "Он журналист. Es ___."
+              a: "periodista"
+              format: "только пропущенное слово или выражение"
+              explain: "Es periodista. — Он журналист."
 
   - id: reading_familia
     kind: practice

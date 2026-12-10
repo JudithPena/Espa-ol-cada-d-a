@@ -337,6 +337,39 @@ lessons:
               a: "¡Que te mejores! | ¡Que te mejores, amigo!"
     forms: [vez]
 
+  - id: repaso_tiempo_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · дата · почти"
+    goal: "использовать знакомые слова темы «Погода и даты»"
+    version: 2
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Какое сегодня число? ¿Qué ___ es hoy?"
+              a: "fecha"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Qué fecha es hoy? — Какое сегодня число?"
+            - q: "Сегодня тридцать градусов. Hoy hace treinta ___."
+              a: "grados"
+              format: "только пропущенное слово или выражение"
+              explain: "Hoy hace treinta grados. — Сегодня тридцать градусов."
+            - q: "Климат Испании хороший. ___ de España es bueno."
+              a: "El clima"
+              format: "только пропущенное слово или выражение"
+              explain: "El clima de España es bueno. — Климат Испании хороший."
+            - q: "На юге жарко. En ___ hace calor."
+              a: "el sur"
+              format: "только пропущенное слово или выражение"
+              explain: "En el sur hace calor. — На юге жарко."
+            - q: "Почти никогда не идёт дождь. ___ nunca llueve."
+              a: "Casi"
+              format: "только пропущенное слово или выражение"
+              explain: "Casi nunca llueve. — Почти никогда не идёт дождь."
+
   - id: drill_salud
     kind: practice
     title: "Тренажёр: у врача и стоматолога (doler и tener)"
@@ -386,6 +419,80 @@ lessons:
             - {es: "Tengo fiebre y me duele mucho la cabeza.", ru: "У меня температура и очень болит голова.", extra: [duelen]}
             - {es: "La dentista dice que tengo que descansar.", ru: "Стоматолог говорит, что мне нужно отдохнуть.", extra: [el]}
     allow: [he, dormido, dice]
+
+  - id: escucha_drill_salud
+    kind: practice
+    supplemental: true
+    title: "На слух · Запись на приём"
+    goal: "понять реплики на тему «Запись на приём»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Me duele un diente, tengo que ir al dentista."
+              q: "Какой перевод подходит?"
+              options: "У меня болит зуб, мне нужно пойти к стоматологу. | что с вами? (вежливо) | с каких пор?"
+              noaudio: {"q": "Прочитайте: «Me duele un diente, tengo que ir al dentista.» Какой перевод подходит?", "options": "У меня болит зуб, мне нужно пойти к стоматологу. | что с вами? (вежливо) | с каких пор?"}
+              explain: "Me duele un diente, tengo que ir al dentista. — У меня болит зуб, мне нужно пойти к стоматологу."
+
+  - id: uso_rutina_drill_rutina
+    kind: practice
+    supplemental: true
+    title: "У вокзала"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "La ___ conoce el camino. (таксист / таксистка)"
+              a: "taxista"
+              explain: "La taxista conoce el camino."
+
+  - id: repaso_planes_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · план · быть должным"
+    goal: "использовать знакомые слова темы «Планы»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "Tengo que trabajar."
+              q: "Выберите значение."
+              options: "Мне нужно работать. | план | послезавтра"
+              noaudio: {"q": "Прочитайте «Tengo que trabajar.». Выберите значение.", "options": "Мне нужно работать. | план | послезавтра"}
+              explain: "Tengo que trabajar. — Мне нужно работать."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "У тебя есть планы на субботу? ¿Tienes ___ para el sábado?"
+              a: "planes"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Tienes planes para el sábado? — У тебя есть планы на субботу?"
+            - q: "Послезавтра суббота. ___ es sábado."
+              a: "Pasado mañana"
+              format: "только пропущенное слово или выражение"
+              explain: "Pasado mañana es sábado. — Послезавтра суббота."
+            - q: "На следующей неделе я еду в Мадрид. ___ voy a Madrid."
+              a: "La semana que viene"
+              format: "только пропущенное слово или выражение"
+              explain: "La semana que viene voy a Madrid. — На следующей неделе я еду в Мадрид."
+            - q: "Мне нужно позвонить маме. Вставьте «мне нужно». ___ llamar a mi madre."
+              a: "Tengo que | Necesito"
+              format: "только пропущенное слово или выражение"
+              explain: "Tengo que llamar a mi madre."
 
   - id: reading_salud
     kind: practice

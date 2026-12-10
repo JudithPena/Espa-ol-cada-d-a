@@ -431,6 +431,31 @@ lessons:
               ru: "Добавьте: «У меня (я ношу) красный рюкзак»."
               extra: [rojo]
 
+  - id: repaso_trabajo_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · юрист · повар"
+    goal: "использовать знакомые слова темы «Профессии и работа»"
+    version: 2
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "юрист. Mi amiga es ___. — Моя подруга"
+              a: "abogada"
+              format: "только пропущенное слово или выражение"
+              explain: "Mi amiga es abogada. — Моя подруга — юрист."
+            - q: "Она медсестра. Ella es ___."
+              a: "enfermera"
+              format: "только пропущенное слово или выражение"
+              explain: "Ella es enfermera. — Она медсестра."
+            - q: "Он повар в ресторане. Es ___ en un restaurante."
+              a: "cocinero"
+              format: "только пропущенное слово или выражение"
+              explain: "Es cocinero en un restaurante. — Он повар в ресторане."
+
   - id: lectura
     kind: reading
     title: Mi mejor amiga
@@ -493,6 +518,33 @@ lessons:
         options: "bajo y simpático | alto y serio | rubio y tímido"
         source: laura
         skill: adj_gender
+
+  - id: uso_familia_vocab1
+    kind: practice
+    supplemental: true
+    title: "Семейное фото"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["Esta"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Это моя семья. Esta es mi ___. (семья)"
+              a: "familia"
+              explain: "Esta es mi familia."
+            - q: "Luis es el ___ de Ana. (отец)"
+              a: "padre"
+              explain: "Luis es el padre de Ana."
+            - q: "Elena es la ___ de Ana. (мать)"
+              a: "madre"
+              explain: "Elena es la madre de Ana."
+            - q: "Ana es la ___ de Pablo. (брат / сестра)"
+              a: "hermana"
+              explain: "Ana es la hermana de Pablo."
 
   - id: escucha
     kind: listening
@@ -652,6 +704,85 @@ lessons:
             - "Mi hermana es muy ___ (fuerte). => fuerte"
             - "Los libros son ___ (fantástico). => fantásticos"
 
+  - id: escucha_vocab_cuerpo
+    kind: practice
+    supplemental: true
+    title: "На слух · Семейный портрет"
+    goal: "понять реплики на тему «Семейный портрет»"
+    version: 2
+    blocks:
+      - tip: "Когда понятно, чья это часть тела, в описаниях часто звучит артикль: tiene la nariz pequeña. Род и число прилагательного зависят от названия части тела."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Tiene la nariz pequeña."
+              q: "Какой перевод подходит?"
+              options: "У него маленький нос. | У него маленький рот. | Уши маленькие."
+              noaudio: {"q": "Прочитайте: «Tiene la nariz pequeña.» Какой перевод подходит?", "options": "У него маленький нос. | У него маленький рот. | Уши маленькие."}
+              explain: "Tiene la nariz pequeña. — У него маленький нос."
+            - say: "Tiene la boca pequeña."
+              q: "Какой перевод подходит?"
+              options: "У него маленький рот. | Уши маленькие. | У неё длинные пальцы."
+              noaudio: {"q": "Прочитайте: «Tiene la boca pequeña.» Какой перевод подходит?", "options": "У него маленький рот. | Уши маленькие. | У неё длинные пальцы."}
+              explain: "Tiene la boca pequeña. — У него маленький рот."
+            - say: "Las orejas son pequeñas."
+              q: "Какой перевод подходит?"
+              options: "Уши маленькие. | У неё длинные пальцы. | Моему племяннику пять лет."
+              noaudio: {"q": "Прочитайте: «Las orejas son pequeñas.» Какой перевод подходит?", "options": "Уши маленькие. | У неё длинные пальцы. | Моему племяннику пять лет."}
+              explain: "Las orejas son pequeñas. — Уши маленькие."
+            - say: "Tiene los dedos largos."
+              q: "Какой перевод подходит?"
+              options: "У неё длинные пальцы. | Моему племяннику пять лет. | У моих дедушки и бабушки трое внуков."
+              noaudio: {"q": "Прочитайте: «Tiene los dedos largos.» Какой перевод подходит?", "options": "У неё длинные пальцы. | Моему племяннику пять лет. | У моих дедушки и бабушки трое внуков."}
+              explain: "Tiene los dedos largos. — У неё длинные пальцы."
+            - say: "Mi sobrino tiene cinco años."
+              q: "Какой перевод подходит?"
+              options: "Моему племяннику пять лет. | У моих дедушки и бабушки трое внуков. | Добрый день, сеньорита."
+              noaudio: {"q": "Прочитайте: «Mi sobrino tiene cinco años.» Какой перевод подходит?", "options": "Моему племяннику пять лет. | У моих дедушки и бабушки трое внуков. | Добрый день, сеньорита."}
+              explain: "Mi sobrino tiene cinco años. — Моему племяннику пять лет."
+            - say: "Mis abuelos tienen tres nietos."
+              q: "Какой перевод подходит?"
+              options: "У моих дедушки и бабушки трое внуков. | Добрый день, сеньорита. | Как описать твоего друга?"
+              noaudio: {"q": "Прочитайте: «Mis abuelos tienen tres nietos.» Какой перевод подходит?", "options": "У моих дедушки и бабушки трое внуков. | Добрый день, сеньорита. | Как описать твоего друга?"}
+              explain: "Mis abuelos tienen tres nietos. — У моих дедушки и бабушки трое внуков."
+            - say: "Buenas tardes, señorita."
+              q: "Какой перевод подходит?"
+              options: "Добрый день, сеньорита. | Как описать твоего друга? | У него маленький нос."
+              noaudio: {"q": "Прочитайте: «Buenas tardes, señorita.» Какой перевод подходит?", "options": "Добрый день, сеньорита. | Как описать твоего друга? | У него маленький нос."}
+              explain: "Buenas tardes, señorita. — Добрый день, сеньорита."
+            - say: "¿Cómo describir a tu amigo?"
+              q: "Какой перевод подходит?"
+              options: "Как описать твоего друга? | У него маленький нос. | У него маленький рот."
+              noaudio: {"q": "Прочитайте: «¿Cómo describir a tu amigo?» Какой перевод подходит?", "options": "Как описать твоего друга? | У него маленький нос. | У него маленький рот."}
+              explain: "¿Cómo describir a tu amigo? — Как описать твоего друга?"
+
+  - id: repaso_familia_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · сын · ваш"
+    goal: "использовать знакомые слова темы «Семья»"
+    version: 2
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "У меня двое детей. Tengo dos ___."
+              a: "hijos"
+              format: "только пропущенное слово или выражение"
+              explain: "Tengo dos hijos. — У меня двое детей."
+            - q: "У тебя есть братья или сёстры? Да, сестра. ¿___? Sí, una hermana."
+              a: "Tienes hermanos"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Tienes hermanos? Sí, una hermana. — У тебя есть братья или сёстры? Да, сестра."
+            - q: "Это ваш дом? ¿Es ___ casa?"
+              a: "vuestra"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Es vuestra casa? — Это ваш дом?"
+
   - id: drill_descripcion
     kind: practice
     title: "Тренажёр: описание внешности и характера"
@@ -689,6 +820,60 @@ lessons:
           items:
             - {es: "Mi sobrina es joven, inteligente y muy graciosa.", ru: "Моя племянница молодая, умная и очень остроумная.", extra: [gracioso]}
             - {es: "Él tiene los ojos azules y la nariz pequeña.", ru: "У него голубые глаза и маленький нос.", extra: [es]}
+
+  - id: escucha_vocab_caracter
+    kind: practice
+    supplemental: true
+    title: "На слух · Знакомство с соседями"
+    goal: "понять реплики на тему «Знакомство с соседями»"
+    version: 2
+    blocks:
+      - tip: "С родом меняются gracioso и graciosa. У fuerte одна форма для мужчины и женщины."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Mi hermano es muy fuerte."
+              q: "Какой перевод подходит?"
+              options: "Мой брат очень сильный. | Кот толстый. | Он не некрасивый, он красивый."
+              noaudio: {"q": "Прочитайте: «Mi hermano es muy fuerte.» Какой перевод подходит?", "options": "Мой брат очень сильный. | Кот толстый. | Он не некрасивый, он красивый."}
+              explain: "Mi hermano es muy fuerte. — Мой брат очень сильный."
+            - say: "El gato está gordo."
+              q: "Какой перевод подходит?"
+              options: "Кот толстый. | Он не некрасивый, он красивый. | Пабло очень остроумный."
+              noaudio: {"q": "Прочитайте: «El gato está gordo.» Какой перевод подходит?", "options": "Кот толстый. | Он не некрасивый, он красивый. | Пабло очень остроумный."}
+              explain: "El gato está gordo. — Кот толстый."
+            - say: "No es feo, es guapo."
+              q: "Какой перевод подходит?"
+              options: "Он не некрасивый, он красивый. | Пабло очень остроумный. | Мой дядя холост."
+              noaudio: {"q": "Прочитайте: «No es feo, es guapo.» Какой перевод подходит?", "options": "Он не некрасивый, он красивый. | Пабло очень остроумный. | Мой дядя холост."}
+              explain: "No es feo, es guapo. — Он не некрасивый, он красивый."
+            - say: "Pablo es muy gracioso."
+              q: "Какой перевод подходит?"
+              options: "Пабло очень остроумный. | Мой дядя холост. | Это замечательный человек."
+              noaudio: {"q": "Прочитайте: «Pablo es muy gracioso.» Какой перевод подходит?", "options": "Пабло очень остроумный. | Мой дядя холост. | Это замечательный человек."}
+              explain: "Pablo es muy gracioso. — Пабло очень остроумный."
+            - say: "Mi tío es soltero."
+              q: "Какой перевод подходит?"
+              options: "Мой дядя холост. | Это замечательный человек. | Это чудесная книга."
+              noaudio: {"q": "Прочитайте: «Mi tío es soltero.» Какой перевод подходит?", "options": "Мой дядя холост. | Это замечательный человек. | Это чудесная книга."}
+              explain: "Mi tío es soltero. — Мой дядя холост."
+            - say: "Es una persona estupenda."
+              q: "Какой перевод подходит?"
+              options: "Это замечательный человек. | Это чудесная книга. | Это обычный человек."
+              noaudio: {"q": "Прочитайте: «Es una persona estupenda.» Какой перевод подходит?", "options": "Это замечательный человек. | Это чудесная книга. | Это обычный человек."}
+              explain: "Es una persona estupenda. — Это замечательный человек."
+            - say: "Es un libro fantástico."
+              q: "Какой перевод подходит?"
+              options: "Это чудесная книга. | Это обычный человек. | Мой брат очень сильный."
+              noaudio: {"q": "Прочитайте: «Es un libro fantástico.» Какой перевод подходит?", "options": "Это чудесная книга. | Это обычный человек. | Мой брат очень сильный."}
+              explain: "Es un libro fantástico. — Это чудесная книга."
+            - say: "Es una persona normal."
+              q: "Какой перевод подходит?"
+              options: "Это обычный человек. | Мой брат очень сильный. | Кот толстый."
+              noaudio: {"q": "Прочитайте: «Es una persona normal.» Какой перевод подходит?", "options": "Это обычный человек. | Мой брат очень сильный. | Кот толстый."}
+              explain: "Es una persona normal. — Это обычный человек."
 
   - id: reading_descripcion
     kind: practice

@@ -344,6 +344,45 @@ lessons:
               format: фраза по-испански
               mistakes: {"yo también": "С gustar — **a mí también**."}
 
+  - id: uso_ser_estar_vocab_social
+    kind: practice
+    supplemental: true
+    title: "На встрече"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["niño", "era", "junto", "puedo", "noticia", "Puedo"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "В детстве я был бедным. De niño era ___. (бедный)"
+              a: "pobre"
+              explain: "De niño era pobre."
+            - q: "Пабло сидит у двери. Опишите его положение. Pablo está ___ junto a la puerta. (сидящий)"
+              a: "sentado"
+              explain: "Pablo está sentado junto a la puerta."
+            - q: "¿Quiere ___ aquí? (садиться)"
+              a: "sentarse"
+              explain: "¿Quiere sentarse aquí?"
+            - q: "Te quiero ___ a mi madre. (представлять, знакомить)"
+              a: "presentar"
+              explain: "Te quiero presentar a mi madre."
+            - q: "Voy a ___ a tu hermana. (приветствовать, здороваться)"
+              a: "saludar"
+              explain: "Voy a saludar a tu hermana."
+            - q: "Не могу поверить этой новости. No puedo ___ la noticia. (думать, полагать, верить)"
+              a: "creer"
+              explain: "No puedo creer la noticia."
+            - q: "Можно мне пойти с тобой? ¿Puedo ir ___? (с тобой)"
+              a: "contigo"
+              explain: "¿Puedo ir contigo?"
+            - q: "¿No hay bus? ___ vamos a pie. (ну, так вот)"
+              a: "pues"
+              explain: "¿No hay bus? pues vamos a pie."
+
   - id: dialogo
     kind: dialogue
     title: ¿Qué te gusta hacer?
@@ -433,6 +472,50 @@ lessons:
             - say: "Juego al baloncesto con mis amigos."
               options: "Я играю в баскетбол с друзьями. | Я играю в футбол с друзьями. | Я смотрю баскетбол с друзьями."
               noaudio: {q: "Что значит «Juego al baloncesto con mis amigos.»?", options: "Я играю в баскетбол с друзьями. | Я играю в футбол с друзьями. | Я смотрю баскетбол с друзьями."}
+
+  - id: repaso_comida_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · газировка · картофель"
+    goal: "использовать знакомые слова темы «Еда и напитки»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "Huevo con jamón."
+              q: "Выберите значение."
+              options: "Яйцо с хамоном. | газировка, прохладительный напиток | мясо"
+              noaudio: {"q": "Прочитайте «Huevo con jamón.». Выберите значение.", "options": "Яйцо с хамоном. | газировка, прохладительный напиток | мясо"}
+              explain: "Huevo con jamón. — Яйцо с хамоном."
+            - say: "Tortilla de patatas."
+              q: "Выберите значение."
+              options: "Тортилья с картофелем. | газировка, прохладительный напиток | мясо"
+              noaudio: {"q": "Прочитайте «Tortilla de patatas.». Выберите значение.", "options": "Тортилья с картофелем. | газировка, прохладительный напиток | мясо"}
+              explain: "Tortilla de patatas. — Тортилья с картофелем."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Газировку, пожалуйста. Un ___, por favor."
+              a: "refresco"
+              format: "только пропущенное слово или выражение"
+              explain: "Un refresco, por favor. — Газировку, пожалуйста."
+            - q: "Мясо или рыба? ¿___ o pescado?"
+              a: "Carne"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Carne o pescado? — Мясо или рыба?"
+            - q: "Яйцо с хамоном. ___ con jamón."
+              a: "Huevo"
+              format: "только пропущенное слово или выражение"
+              explain: "Huevo con jamón. — Яйцо с хамоном."
+            - q: "Тортилья с картофелем. Tortilla de ___."
+              a: "patatas"
+              format: "только пропущенное слово или выражение"
+              explain: "Tortilla de patatas. — Тортилья с картофелем."
 
   - id: lectura
     kind: reading
@@ -612,6 +695,201 @@ lessons:
             - "певица => la cantante"
     allow: [escucho, escucha, mañana, este, televisión, cada, día, compro, favorita, famoso, gran]
 
+  - id: escucha_vocab_deportes_medios
+    kind: practice
+    supplemental: true
+    title: "На слух · Выбираем занятие"
+    goal: "понять реплики на тему «Выбираем занятие»"
+    version: 2
+    allow: ["invierno", "tocar"]
+    blocks:
+      - tip: "Слова, которые встретятся в записи: invierno — зима."
+      - tip: "Для игр с мячом используйте jugar al, для музыкального инструмента — tocar el. Сравните jugar al tenis и tocar el piano."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Me encanta esquiar en la montaña."
+              q: "Какой перевод подходит?"
+              options: "Я обожаю кататься на лыжах в горах. | Меня очень интересует музыка. | Зимой мне нравится кататься на лыжах."
+              noaudio: {"q": "Прочитайте: «Me encanta esquiar en la montaña.» Какой перевод подходит?", "options": "Я обожаю кататься на лыжах в горах. | Меня очень интересует музыка. | Зимой мне нравится кататься на лыжах."}
+              explain: "Me encanta esquiar en la montaña. — Я обожаю кататься на лыжах в горах."
+            - say: "Me interesa mucho la música."
+              q: "Какой перевод подходит?"
+              options: "Меня очень интересует музыка. | Зимой мне нравится кататься на лыжах. | Я играю в теннис со своим братом."
+              noaudio: {"q": "Прочитайте: «Me interesa mucho la música.» Какой перевод подходит?", "options": "Меня очень интересует музыка. | Зимой мне нравится кататься на лыжах. | Я играю в теннис со своим братом."}
+              explain: "Me interesa mucho la música. — Меня очень интересует музыка."
+            - say: "En invierno me gusta esquiar."
+              q: "Какой перевод подходит?"
+              options: "Зимой мне нравится кататься на лыжах. | Я играю в теннис со своим братом. | Я обожаю плавание."
+              noaudio: {"q": "Прочитайте: «En invierno me gusta esquiar.» Какой перевод подходит?", "options": "Зимой мне нравится кататься на лыжах. | Я играю в теннис со своим братом. | Я обожаю плавание."}
+              explain: "En invierno me gusta esquiar. — Зимой мне нравится кататься на лыжах."
+            - say: "Juego al tenis con mi hermano."
+              q: "Какой перевод подходит?"
+              options: "Я играю в теннис со своим братом. | Я обожаю плавание. | Мой начальник играет в гольф на выходных."
+              noaudio: {"q": "Прочитайте: «Juego al tenis con mi hermano.» Какой перевод подходит?", "options": "Я играю в теннис со своим братом. | Я обожаю плавание. | Мой начальник играет в гольф на выходных."}
+              explain: "Juego al tenis con mi hermano. — Я играю в теннис со своим братом."
+            - say: "Me encanta la natación."
+              q: "Какой перевод подходит?"
+              options: "Я обожаю плавание. | Мой начальник играет в гольф на выходных. | Мне нравится слушать фортепианную музыку."
+              noaudio: {"q": "Прочитайте: «Me encanta la natación.» Какой перевод подходит?", "options": "Я обожаю плавание. | Мой начальник играет в гольф на выходных. | Мне нравится слушать фортепианную музыку."}
+              explain: "Me encanta la natación. — Я обожаю плавание."
+            - say: "Mi jefe juega al golf el fin de semana."
+              q: "Какой перевод подходит?"
+              options: "Мой начальник играет в гольф на выходных. | Мне нравится слушать фортепианную музыку. | У меня дома много дисков."
+              noaudio: {"q": "Прочитайте: «Mi jefe juega al golf el fin de semana.» Какой перевод подходит?", "options": "Мой начальник играет в гольф на выходных. | Мне нравится слушать фортепианную музыку. | У меня дома много дисков."}
+              explain: "Mi jefe juega al golf el fin de semana. — Мой начальник играет в гольф на выходных."
+            - say: "Me gusta escuchar música de piano."
+              q: "Какой перевод подходит?"
+              options: "Мне нравится слушать фортепианную музыку. | У меня дома много дисков. | Я обожаю кататься на лыжах в горах."
+              noaudio: {"q": "Прочитайте: «Me gusta escuchar música de piano.» Какой перевод подходит?", "options": "Мне нравится слушать фортепианную музыку. | У меня дома много дисков. | Я обожаю кататься на лыжах в горах."}
+              explain: "Me gusta escuchar música de piano. — Мне нравится слушать фортепианную музыку."
+            - say: "Tengo muchos discos en casa."
+              q: "Какой перевод подходит?"
+              options: "У меня дома много дисков. | Я обожаю кататься на лыжах в горах. | Меня очень интересует музыка."
+              noaudio: {"q": "Прочитайте: «Tengo muchos discos en casa.» Какой перевод подходит?", "options": "У меня дома много дисков. | Я обожаю кататься на лыжах в горах. | Меня очень интересует музыка."}
+              explain: "Tengo muchos discos en casa. — У меня дома много дисков."
+
+  - id: escucha_vocab_cultura_artistas
+    kind: practice
+    supplemental: true
+    title: "На слух · Что посмотреть вечером?"
+    goal: "понять реплики на тему «Что посмотреть вечером?»"
+    version: 2
+    allow: ["este", "cada", "Compro", "favorita", "famoso"]
+    blocks:
+      - tip: "Слова, которые встретятся в записи: este — этот, cada — каждый, Compro — я покупаю, favorita — любимая, famoso — знаменитый."
+      - tip: "У cantante форма слова одинакова для мужчины и женщины. Пол человека показывает артикль: el cantante, la cantante."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Escucho la radio por la mañana."
+              q: "Какой перевод подходит?"
+              options: "Я слушаю радио по утрам. | Мне нравится эта телепередача. | Мой дедушка читает газету каждый день."
+              noaudio: {"q": "Прочитайте: «Escucho la radio por la mañana.» Какой перевод подходит?", "options": "Я слушаю радио по утрам. | Мне нравится эта телепередача. | Мой дедушка читает газету каждый день."}
+              explain: "Escucho la radio por la mañana. — Я слушаю радио по утрам."
+            - say: "Me gusta este programa de televisión."
+              q: "Какой перевод подходит?"
+              options: "Мне нравится эта телепередача. | Мой дедушка читает газету каждый день. | Я покупаю музыкальный журнал."
+              noaudio: {"q": "Прочитайте: «Me gusta este programa de televisión.» Какой перевод подходит?", "options": "Мне нравится эта телепередача. | Мой дедушка читает газету каждый день. | Я покупаю музыкальный журнал."}
+              explain: "Me gusta este programa de televisión. — Мне нравится эта телепередача."
+            - say: "Mi abuelo lee el periódico cada día."
+              q: "Какой перевод подходит?"
+              options: "Мой дедушка читает газету каждый день. | Я покупаю музыкальный журнал. | Я смотрю видео на испанском."
+              noaudio: {"q": "Прочитайте: «Mi abuelo lee el periódico cada día.» Какой перевод подходит?", "options": "Мой дедушка читает газету каждый день. | Я покупаю музыкальный журнал. | Я смотрю видео на испанском."}
+              explain: "Mi abuelo lee el periódico cada día. — Мой дедушка читает газету каждый день."
+            - say: "Compro una revista de música."
+              q: "Какой перевод подходит?"
+              options: "Я покупаю музыкальный журнал. | Я смотрю видео на испанском. | Моя любимая певица — испанка."
+              noaudio: {"q": "Прочитайте: «Compro una revista de música.» Какой перевод подходит?", "options": "Я покупаю музыкальный журнал. | Я смотрю видео на испанском. | Моя любимая певица — испанка."}
+              explain: "Compro una revista de música. — Я покупаю музыкальный журнал."
+            - say: "Veo vídeos en español."
+              q: "Какой перевод подходит?"
+              options: "Я смотрю видео на испанском. | Моя любимая певица — испанка. | Пабло — знаменитый спортсмен."
+              noaudio: {"q": "Прочитайте: «Veo vídeos en español.» Какой перевод подходит?", "options": "Я смотрю видео на испанском. | Моя любимая певица — испанка. | Пабло — знаменитый спортсмен."}
+              explain: "Veo vídeos en español. — Я смотрю видео на испанском."
+            - say: "Mi cantante favorita es española."
+              q: "Какой перевод подходит?"
+              options: "Моя любимая певица — испанка. | Пабло — знаменитый спортсмен. | Это замечательная художница."
+              noaudio: {"q": "Прочитайте: «Mi cantante favorita es española.» Какой перевод подходит?", "options": "Моя любимая певица — испанка. | Пабло — знаменитый спортсмен. | Это замечательная художница."}
+              explain: "Mi cantante favorita es española. — Моя любимая певица — испанка."
+            - say: "Pablo es un deportista famoso."
+              q: "Какой перевод подходит?"
+              options: "Пабло — знаменитый спортсмен. | Это замечательная художница. | Я слушаю радио по утрам."
+              noaudio: {"q": "Прочитайте: «Pablo es un deportista famoso.» Какой перевод подходит?", "options": "Пабло — знаменитый спортсмен. | Это замечательная художница. | Я слушаю радио по утрам."}
+              explain: "Pablo es un deportista famoso. — Пабло — знаменитый спортсмен."
+            - say: "Es una artista estupenda."
+              q: "Какой перевод подходит?"
+              options: "Это замечательная художница. | Я слушаю радио по утрам. | Мне нравится эта телепередача."
+              noaudio: {"q": "Прочитайте: «Es una artista estupenda.» Какой перевод подходит?", "options": "Это замечательная художница. | Я слушаю радио по утрам. | Мне нравится эта телепередача."}
+              explain: "Es una artista estupenda. — Это замечательная художница."
+
+  - id: repaso_comida_3
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · мне · тапа"
+    goal: "использовать знакомые слова темы «Еда и напитки»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "¿Cuánto es? Cinco euros."
+              q: "Выберите значение."
+              options: "Сколько с меня? Пять евро. | мне (букв. «для меня») | евро"
+              noaudio: {"q": "Прочитайте «¿Cuánto es? Cinco euros.». Выберите значение.", "options": "Сколько с меня? Пять евро. | мне (букв. «для меня») | евро"}
+              explain: "¿Cuánto es? Cinco euros. — Сколько с меня? Пять евро."
+            - say: "Una tapa de tortilla, por favor."
+              q: "Выберите значение."
+              options: "Тапу тортильи, пожалуйста. | мне (букв. «для меня») | сколько с меня?"
+              noaudio: {"q": "Прочитайте «Una tapa de tortilla, por favor.». Выберите значение.", "options": "Тапу тортильи, пожалуйста. | мне (букв. «для меня») | сколько с меня?"}
+              explain: "Una tapa de tortilla, por favor. — Тапу тортильи, пожалуйста."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Мне чай. ___, un té."
+              a: "Para mí"
+              format: "только пропущенное слово или выражение"
+              explain: "Para mí, un té. — Мне чай."
+            - q: "Пять евро. Son cinco ___."
+              a: "euros"
+              format: "только пропущенное слово или выражение"
+              explain: "Son cinco euros. — Пять евро."
+            - q: "На завтрак я ем тост с помидором. Desayuno una ___ con tomate."
+              a: "tostada"
+              format: "только пропущенное слово или выражение"
+              explain: "Desayuno una tostada con tomate. — На завтрак я ем тост с помидором."
+            - q: "Тапу тортильи, пожалуйста. Una ___ de tortilla, por favor."
+              a: "tapa"
+              format: "только пропущенное слово или выражение"
+              explain: "Una tapa de tortilla, por favor. — Тапу тортильи, пожалуйста."
+
+  - id: uso_comida_vocab_menu
+    kind: practice
+    supplemental: true
+    title: "За столиком"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["cuesta", "copa"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "¿Qué ___ quiere con la comida? (напиток)"
+              a: "bebida"
+              explain: "¿Qué bebida quiere con la comida?"
+            - q: "Para beber, ___, por favor. (минеральная вода)"
+              a: "agua mineral"
+              explain: "Para beber, agua mineral, por favor."
+            - q: "De primero quiero una ___. (смешанный салат)"
+              a: "ensalada mixta"
+              explain: "De primero quiero una ensalada mixta."
+            - q: "Сколько стоит комплексный обед дня? ¿Cuánto cuesta el ___ del día? (меню (el menú del día — меню дня))"
+              a: "menú"
+              explain: "¿Cuánto cuesta el menú del día?"
+            - q: "De ___ quiero fruta. (десерт (de postre — на десерт))"
+              a: "postre"
+              explain: "De postre quiero fruta."
+            - q: "Мне бокал красного вина. Para mí, una copa de ___. (красное вино)"
+              a: "vino tinto"
+              explain: "Para mí, una copa de vino tinto."
+            - q: "Vamos a ___ la cena. (готовить, подготавливать)"
+              a: "preparar"
+              explain: "Vamos a preparar la cena."
+            - q: "El camarero pregunta: «¿___?» (Что вы желаете? (вежливо))"
+              a: "Qué desean"
+              explain: "El camarero pregunta: «¿Qué desean?»"
+
   - id: drill_gustos
     kind: practice
     title: "Тренажёр: gustar, encantar, interesar и кино"
@@ -700,6 +978,31 @@ lessons:
               sample: "En mi tiempo libre me gusta leer revistas y ver películas. Me encanta viajar y me interesa la música, pero no me gusta nada el golf."
               sample_ru: "В свободное время мне нравится читать журналы и смотреть фильмы. Я обожаю путешествовать и интересуюсь музыкой, но совсем не люблю гольф."
     allow: [mañana, escucho, favorita, Penélope, Cruz]
+
+  - id: escucha_drill_gustos
+    kind: practice
+    supplemental: true
+    title: "На слух · Афиша"
+    goal: "понять реплики на тему «Афиша»"
+    version: 2
+    allow: ["favorito", "esta"]
+    blocks:
+      - tip: "Слова, которые встретятся в записи: favorito — любимый, esta — эта."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Es mi actor favorito."
+              q: "Какой перевод подходит?"
+              options: "Это мой любимый актёр. | Я обожаю эту испанскую актрису. | радио"
+              noaudio: {"q": "Прочитайте: «Es mi actor favorito.» Какой перевод подходит?", "options": "Это мой любимый актёр. | Я обожаю эту испанскую актрису. | радио"}
+              explain: "Es mi actor favorito. — Это мой любимый актёр."
+            - say: "Me encanta esta actriz española."
+              q: "Какой перевод подходит?"
+              options: "Я обожаю эту испанскую актрису. | Это мой любимый актёр. | радио"
+              noaudio: {"q": "Прочитайте: «Me encanta esta actriz española.» Какой перевод подходит?", "options": "Я обожаю эту испанскую актрису. | Это мой любимый актёр. | радио"}
+              explain: "Me encanta esta actriz española. — Я обожаю эту испанскую актрису."
 
   - id: chat_gustos
     kind: dialogue

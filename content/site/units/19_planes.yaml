@@ -238,6 +238,36 @@ lessons:
               options: "Нужно купить хлеб. | Я покупаю хлеб. | Хлеба нет."
               noaudio: {q: "Что значит «Hay que comprar pan.»?", options: "Нужно купить хлеб. | Я покупаю хлеб. | Хлеба нет."}
 
+  - id: uso_hora_vocab_mensajes
+    kind: practice
+    supplemental: true
+    title: "Письмо из отпуска"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["Mando", "desde", "carta", "boli"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Escribo la dirección en un ___. (бумага, лист бумаги)"
+              a: "papel"
+              explain: "Escribo la dirección en un papel."
+            - q: "Я отправляю открытку из Мадрида. Mando una ___ desde Madrid. (почтовая открытка)"
+              a: "tarjeta postal"
+              explain: "Mando una tarjeta postal desde Madrid."
+            - q: "Я собираюсь отправить письмо. Voy a ___ una carta. (отправлять, посылать)"
+              a: "enviar"
+              explain: "Voy a enviar una carta."
+            - q: "Можешь принести ручку? ¿Puedes ___ un boli? (приносить, привозить)"
+              a: "traer"
+              explain: "¿Puedes traer un boli?"
+            - q: "¿Puedo ___ tu teléfono? (использовать, пользоваться)"
+              a: "usar"
+              explain: "¿Puedo usar tu teléfono?"
+
   - id: invitacion
     kind: dialogue
     title: Пойдём в кино?
@@ -416,6 +446,35 @@ lessons:
         options: "descansar en la playa | visitar Madrid | comer en Valencia"
         source: natalia
 
+  - id: repaso_compras_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · кроссовки · цена"
+    goal: "использовать знакомые слова темы «Покупки»"
+    version: 2
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Я ношу кроссовки для бега. Llevo ___ para correr."
+              a: "zapatillas"
+              format: "только пропущенное слово или выражение"
+              explain: "Llevo zapatillas para correr. — Я ношу кроссовки для бега."
+            - q: "Твой телефон там (рядом с тобой). Tu móvil está ___."
+              a: "ahí"
+              format: "только пропущенное слово или выражение"
+              explain: "Tu móvil está ahí. — Твой телефон там (рядом с тобой)."
+            - q: "Сколько стоит эта футболка? ¿___ esta camiseta?"
+              a: "Cuánto cuesta"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Cuánto cuesta esta camiseta? — Сколько стоит эта футболка?"
+            - q: "Какая цена? ¿Cuál es ___?"
+              a: "el precio"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Cuál es el precio? — Какая цена?"
+
   - id: vocab_aula
     kind: vocab
     title: "В классе и на курсах (aula, pizarra, libreta, diccionario)"
@@ -473,6 +532,101 @@ lessons:
             - "знак ударения => la tilde"
             - "доска => la pizarra"
     allow: [fácil, palabras, palabra]
+
+  - id: escucha_vocab_aula
+    kind: practice
+    supplemental: true
+    title: "На слух · На уроке"
+    goal: "понять реплики на тему «На уроке»"
+    version: 2
+    allow: ["fácil"]
+    blocks:
+      - tip: "Слова, которые встретятся в записи: fácil — лёгкий."
+      - tip: "Página — страница, frase — отдельная фраза. Чтобы дать указание ученику, уточните, где искать ответ."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "El aula es grande y cómoda."
+              q: "Какой перевод подходит?"
+              options: "Аудитория большая и удобная. | Преподавательница пишет на доске. | Я записываю новые слова в тетрадь."
+              noaudio: {"q": "Прочитайте: «El aula es grande y cómoda.» Какой перевод подходит?", "options": "Аудитория большая и удобная. | Преподавательница пишет на доске. | Я записываю новые слова в тетрадь."}
+              explain: "El aula es grande y cómoda. — Аудитория большая и удобная."
+            - say: "La profesora escribe en la pizarra."
+              q: "Какой перевод подходит?"
+              options: "Преподавательница пишет на доске. | Я записываю новые слова в тетрадь. | Я ищу слово в словаре."
+              noaudio: {"q": "Прочитайте: «La profesora escribe en la pizarra.» Какой перевод подходит?", "options": "Преподавательница пишет на доске. | Я записываю новые слова в тетрадь. | Я ищу слово в словаре."}
+              explain: "La profesora escribe en la pizarra. — Преподавательница пишет на доске."
+            - say: "Escribo las palabras nuevas en mi libreta."
+              q: "Какой перевод подходит?"
+              options: "Я записываю новые слова в тетрадь. | Я ищу слово в словаре. | Мы выучим испанский алфавит."
+              noaudio: {"q": "Прочитайте: «Escribo las palabras nuevas en mi libreta.» Какой перевод подходит?", "options": "Я записываю новые слова в тетрадь. | Я ищу слово в словаре. | Мы выучим испанский алфавит."}
+              explain: "Escribo las palabras nuevas en mi libreta. — Я записываю новые слова в тетрадь."
+            - say: "Busco la palabra en el diccionario."
+              q: "Какой перевод подходит?"
+              options: "Я ищу слово в словаре. | Мы выучим испанский алфавит. | Открываем книгу на десятой странице."
+              noaudio: {"q": "Прочитайте: «Busco la palabra en el diccionario.» Какой перевод подходит?", "options": "Я ищу слово в словаре. | Мы выучим испанский алфавит. | Открываем книгу на десятой странице."}
+              explain: "Busco la palabra en el diccionario. — Я ищу слово в словаре."
+            - say: "Vamos a aprender el abecedario español."
+              q: "Какой перевод подходит?"
+              options: "Мы выучим испанский алфавит. | Открываем книгу на десятой странице. | Эта фраза очень лёгкая."
+              noaudio: {"q": "Прочитайте: «Vamos a aprender el abecedario español.» Какой перевод подходит?", "options": "Мы выучим испанский алфавит. | Открываем книгу на десятой странице. | Эта фраза очень лёгкая."}
+              explain: "Vamos a aprender el abecedario español. — Мы выучим испанский алфавит."
+            - say: "Abrimos el libro en la página diez."
+              q: "Какой перевод подходит?"
+              options: "Открываем книгу на десятой странице. | Эта фраза очень лёгкая. | В слове «café» есть знак ударения."
+              noaudio: {"q": "Прочитайте: «Abrimos el libro en la página diez.» Какой перевод подходит?", "options": "Открываем книгу на десятой странице. | Эта фраза очень лёгкая. | В слове «café» есть знак ударения."}
+              explain: "Abrimos el libro en la página diez. — Открываем книгу на десятой странице."
+            - say: "Esta frase es muy fácil."
+              q: "Какой перевод подходит?"
+              options: "Эта фраза очень лёгкая. | В слове «café» есть знак ударения. | Аудитория большая и удобная."
+              noaudio: {"q": "Прочитайте: «Esta frase es muy fácil.» Какой перевод подходит?", "options": "Эта фраза очень лёгкая. | В слове «café» есть знак ударения. | Аудитория большая и удобная."}
+              explain: "Esta frase es muy fácil. — Эта фраза очень лёгкая."
+            - say: "La palabra «café» lleva tilde."
+              q: "Какой перевод подходит?"
+              options: "В слове «café» есть знак ударения. | Аудитория большая и удобная. | Преподавательница пишет на доске."
+              noaudio: {"q": "Прочитайте: «La palabra «café» lleva tilde.» Какой перевод подходит?", "options": "В слове «café» есть знак ударения. | Аудитория большая и удобная. | Преподавательница пишет на доске."}
+              explain: "La palabra «café» lleva tilde. — В слове «café» есть знак ударения."
+
+  - id: uso_compras_vocab_ropa_ext
+    kind: practice
+    supplemental: true
+    title: "Собираем чемодан"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["reunión", "Solo", "encuentro", "botones", "lluvia"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Pongo la ropa en la ___. (пакет, сумка)"
+              a: "bolsa"
+              explain: "Pongo la ropa en la bolsa."
+            - q: "На встречу я надеваю костюм. Para la reunión llevo un ___. (костюм)"
+              a: "traje"
+              explain: "Para la reunión llevo un traje."
+            - q: "Я нахожу только один носок. Solo encuentro un ___. (носок)"
+              a: "calcetín"
+              explain: "Solo encuentro un calcetín."
+            - q: "Con la camisa azul llevo una ___. (галстук)"
+              a: "corbata"
+              explain: "Con la camisa azul llevo una corbata."
+            - q: "У белой блузки есть пуговицы. La ___ blanca tiene botones. (блузка)"
+              a: "blusa"
+              explain: "La blusa blanca tiene botones."
+            - q: "В дождь я надеваю сапоги. Para la lluvia llevo las ___. (сапоги, ботинки)"
+              a: "botas"
+              explain: "Para la lluvia llevo las botas."
+            - q: "¿Cuánto vale un ___ en euros? (доллар)"
+              a: "dólar"
+              explain: "¿Cuánto vale un dólar en euros?"
+            - q: "Me gusta el color y la ___. (форма, способ)"
+              a: "forma"
+              explain: "Me gusta el color y la forma."
 
   - id: vocab_estudio
     kind: vocab
@@ -577,6 +731,100 @@ lessons:
             - "Что значит это слово? => ¿Qué significa esta palabra? | ¿Qué significa la palabra?"
     allow: [preguntas, texto, correo, palabra]
 
+  - id: escucha_vocab_estudio
+    kind: practice
+    supplemental: true
+    title: "На слух · Разбираем ответ"
+    goal: "понять реплики на тему «Разбираем ответ»"
+    version: 2
+    allow: ["explica"]
+    blocks:
+      - tip: "Слова, которые встретятся в записи: explica — объясняет."
+      - tip: "Correcto и incorrecto описывают результат. Меняйте окончание, когда говорите una respuesta correcta."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Me interesa mucho la geografía."
+              q: "Какой перевод подходит?"
+              options: "Меня очень интересует география. | В классе пятнадцать учеников. | Учительница очень хорошо объясняет."
+              noaudio: {"q": "Прочитайте: «Me interesa mucho la geografía.» Какой перевод подходит?", "options": "Меня очень интересует география. | В классе пятнадцать учеников. | Учительница очень хорошо объясняет."}
+              explain: "Me interesa mucho la geografía. — Меня очень интересует география."
+            - say: "Hay quince alumnos en el aula."
+              q: "Какой перевод подходит?"
+              options: "В классе пятнадцать учеников. | Учительница очень хорошо объясняет. | Мне нравятся фрукты, например, дыня."
+              noaudio: {"q": "Прочитайте: «Hay quince alumnos en el aula.» Какой перевод подходит?", "options": "В классе пятнадцать учеников. | Учительница очень хорошо объясняет. | Мне нравятся фрукты, например, дыня."}
+              explain: "Hay quince alumnos en el aula. — В классе пятнадцать учеников."
+            - say: "La maestra explica muy bien."
+              q: "Какой перевод подходит?"
+              options: "Учительница очень хорошо объясняет. | Мне нравятся фрукты, например, дыня. | Мы прочитаем первую часть."
+              noaudio: {"q": "Прочитайте: «La maestra explica muy bien.» Какой перевод подходит?", "options": "Учительница очень хорошо объясняет. | Мне нравятся фрукты, например, дыня. | Мы прочитаем первую часть."}
+              explain: "La maestra explica muy bien. — Учительница очень хорошо объясняет."
+            - say: "Me gustan las frutas, por ejemplo, el melón."
+              q: "Какой перевод подходит?"
+              options: "Мне нравятся фрукты, например, дыня. | Мы прочитаем первую часть. | Этот ответ правильный."
+              noaudio: {"q": "Прочитайте: «Me gustan las frutas, por ejemplo, el melón.» Какой перевод подходит?", "options": "Мне нравятся фрукты, например, дыня. | Мы прочитаем первую часть. | Этот ответ правильный."}
+              explain: "Me gustan las frutas, por ejemplo, el melón. — Мне нравятся фрукты, например, дыня."
+            - say: "Vamos a leer la primera parte."
+              q: "Какой перевод подходит?"
+              options: "Мы прочитаем первую часть. | Этот ответ правильный. | Эта фраза неправильная."
+              noaudio: {"q": "Прочитайте: «Vamos a leer la primera parte.» Какой перевод подходит?", "options": "Мы прочитаем первую часть. | Этот ответ правильный. | Эта фраза неправильная."}
+              explain: "Vamos a leer la primera parte. — Мы прочитаем первую часть."
+            - say: "Esta respuesta es correcta."
+              q: "Какой перевод подходит?"
+              options: "Этот ответ правильный. | Эта фраза неправильная. | Меня очень интересует география."
+              noaudio: {"q": "Прочитайте: «Esta respuesta es correcta.» Какой перевод подходит?", "options": "Этот ответ правильный. | Эта фраза неправильная. | Меня очень интересует география."}
+              explain: "Esta respuesta es correcta. — Этот ответ правильный."
+            - say: "Esta frase es incorrecta."
+              q: "Какой перевод подходит?"
+              options: "Эта фраза неправильная. | Меня очень интересует география. | В классе пятнадцать учеников."
+              noaudio: {"q": "Прочитайте: «Esta frase es incorrecta.» Какой перевод подходит?", "options": "Эта фраза неправильная. | Меня очень интересует география. | В классе пятнадцать учеников."}
+              explain: "Esta frase es incorrecta. — Эта фраза неправильная."
+
+  - id: repaso_tiempo_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · какая погода? · облачно"
+    goal: "использовать знакомые слова темы «Погода и даты»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "Hoy está nublado."
+              q: "Выберите значение."
+              options: "Сегодня пасмурно. | какая погода? | ветрено"
+              noaudio: {"q": "Прочитайте «Hoy está nublado.». Выберите значение.", "options": "Сегодня пасмурно. | какая погода? | ветрено"}
+              explain: "Hoy está nublado. — Сегодня пасмурно."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Какая сегодня погода? Солнечно. ¿___ hoy? Hace sol."
+              a: "Qué tiempo hace | Cómo está el tiempo"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Qué tiempo hace hoy? Hace sol. — Какая сегодня погода? Солнечно."
+            - q: "Сегодня очень ветрено. Hoy hace mucho ___."
+              a: "viento"
+              format: "только пропущенное слово или выражение"
+              explain: "Hoy hace mucho viento. — Сегодня очень ветрено."
+            - q: "Какое твоё любимое время года? ¿Cuál es tu ___ favorita?"
+              a: "estación del año | estación"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Cuál es tu estación del año favorita? — Какое твоё любимое время года?"
+            - q: "Весной хорошая погода. En ___ hace buen tiempo."
+              a: "primavera"
+              format: "только пропущенное слово или выражение"
+              explain: "En primavera hace buen tiempo. — Весной хорошая погода."
+            - q: "Сегодня пасмурно. Hoy ___."
+              a: "está nublado"
+              format: "только пропущенное слово или выражение"
+              explain: "Hoy está nublado. — Сегодня пасмурно."
+
   - id: drill_planes
     kind: practice
     title: "Тренажёр: планы (ir a), обязанности (tener que) и empezar a"
@@ -617,6 +865,89 @@ lessons:
             - {es: "Esta noche tengo que completar las frases.", ru: "Сегодня вечером мне нужно дополнить фразы.", extra: [voy]}
             - {es: "El lunes vamos a empezar a estudiar español.", ru: "В понедельник мы начнём учить испанский.", extra: [de]}
     allow: [cada, día, correo]
+
+  - id: escucha_vocab_verbos_clase
+    kind: practice
+    supplemental: true
+    title: "На слух · Работа в паре"
+    goal: "понять реплики на тему «Работа в паре»"
+    version: 2
+    blocks:
+      - tip: "Для вопроса о значении используйте ¿Qué significa…? Просьбу объяснить можно начать с ¿Puedes explicar…?"
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Contesto a las preguntas del profesor."
+              q: "Какой перевод подходит?"
+              options: "Я отвечаю на вопросы преподавателя. | Нам нужно дополнить фразы. | Учитель объяснит грамматику."
+              noaudio: {"q": "Прочитайте: «Contesto a las preguntas del profesor.» Какой перевод подходит?", "options": "Я отвечаю на вопросы преподавателя. | Нам нужно дополнить фразы. | Учитель объяснит грамматику."}
+              explain: "Contesto a las preguntas del profesor. — Я отвечаю на вопросы преподавателя."
+            - say: "Tenemos que completar las frases."
+              q: "Какой перевод подходит?"
+              options: "Нам нужно дополнить фразы. | Учитель объяснит грамматику. | Я очень хорошо понимаю этот текст."
+              noaudio: {"q": "Прочитайте: «Tenemos que completar las frases.» Какой перевод подходит?", "options": "Нам нужно дополнить фразы. | Учитель объяснит грамматику. | Я очень хорошо понимаю этот текст."}
+              explain: "Tenemos que completar las frases. — Нам нужно дополнить фразы."
+            - say: "El maestro va a explicar la gramática."
+              q: "Какой перевод подходит?"
+              options: "Учитель объяснит грамматику. | Я очень хорошо понимаю этот текст. | Я отвечу на твоё письмо завтра."
+              noaudio: {"q": "Прочитайте: «El maestro va a explicar la gramática.» Какой перевод подходит?", "options": "Учитель объяснит грамматику. | Я очень хорошо понимаю этот текст. | Я отвечу на твоё письмо завтра."}
+              explain: "El maestro va a explicar la gramática. — Учитель объяснит грамматику."
+            - say: "Comprendo muy bien este texto."
+              q: "Какой перевод подходит?"
+              options: "Я очень хорошо понимаю этот текст. | Я отвечу на твоё письмо завтра. | Что означает это слово?"
+              noaudio: {"q": "Прочитайте: «Comprendo muy bien este texto.» Какой перевод подходит?", "options": "Я очень хорошо понимаю этот текст. | Я отвечу на твоё письмо завтра. | Что означает это слово?"}
+              explain: "Comprendo muy bien este texto. — Я очень хорошо понимаю этот текст."
+            - say: "Voy a responder a tu correo mañana."
+              q: "Какой перевод подходит?"
+              options: "Я отвечу на твоё письмо завтра. | Что означает это слово? | Я отвечаю на вопросы преподавателя."
+              noaudio: {"q": "Прочитайте: «Voy a responder a tu correo mañana.» Какой перевод подходит?", "options": "Я отвечу на твоё письмо завтра. | Что означает это слово? | Я отвечаю на вопросы преподавателя."}
+              explain: "Voy a responder a tu correo mañana. — Я отвечу на твоё письмо завтра."
+            - say: "¿Qué significa esta palabra?"
+              q: "Какой перевод подходит?"
+              options: "Что означает это слово? | Я отвечаю на вопросы преподавателя. | Нам нужно дополнить фразы."
+              noaudio: {"q": "Прочитайте: «¿Qué significa esta palabra?» Какой перевод подходит?", "options": "Что означает это слово? | Я отвечаю на вопросы преподавателя. | Нам нужно дополнить фразы."}
+              explain: "¿Qué significa esta palabra? — Что означает это слово?"
+
+  - id: uso_tiempo_vocab_paises_europa
+    kind: practice
+    supplemental: true
+    title: "Карта Европы"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["sobre", "mar", "Copenhague", "Ámsterdam", "Oslo", "Varsovia", "Moscú", "Berna"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Над морем одно облако. Hay una ___ sobre el mar. (облако, туча)"
+              a: "nube"
+              explain: "Hay una nube sobre el mar."
+            - q: "La ___ de España es roja y amarilla. (флаг)"
+              a: "bandera"
+              explain: "La bandera de España es roja y amarilla."
+            - q: "Копенгаген находится в Дании. Copenhague está en ___. (Дания)"
+              a: "Dinamarca"
+              explain: "Copenhague está en Dinamarca."
+            - q: "Амстердам находится в Нидерландах. Ámsterdam está en ___. (Голландия)"
+              a: "Holanda"
+              explain: "Ámsterdam está en Holanda."
+            - q: "Осло находится в Норвегии. Oslo está en ___. (Норвегия)"
+              a: "Noruega"
+              explain: "Oslo está en Noruega."
+            - q: "Варшава находится в Польше. Varsovia está en ___. (Польша)"
+              a: "Polonia"
+              explain: "Varsovia está en Polonia."
+            - q: "Москва находится в России. Moscú está en ___. (Россия)"
+              a: "Rusia"
+              explain: "Moscú está en Rusia."
+            - q: "Берн находится в Швейцарии. Berna está en ___. (Швейцария)"
+              a: "Suiza"
+              explain: "Berna está en Suiza."
 
   - id: reading_planes
     kind: practice

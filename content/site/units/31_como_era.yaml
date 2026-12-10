@@ -48,7 +48,13 @@ lessons:
             - q: "Каким, по словам Лусии, был район раньше?"
               options: "Más tranquilo. | Más bonito. | Más caro."
               explain: "Lucía: Era más tranquilo que ahora."
-      - learn: [el edificio, moderno/a, la fábrica, ruidoso/a, el tráfico, el árbol]
+      - learn: ["el edificio", "moderno/a", "la fábrica"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["el edificio — здание", "moderno/a — современный", "la fábrica — фабрика, завод"]
+      - learn: ["ruidoso/a", "el tráfico", "el árbol"]
       - choose:
           title: Детали разговора
           source: antes_aqui
@@ -272,6 +278,45 @@ lessons:
         explain: "Хуже — peor; menor — «младше»."
         skill: mejor_peor
 
+  - id: uso_una_vida_vocab_correo_etapas
+    kind: practice
+    supplemental: true
+    title: "На почте"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["sobre", "Anoto"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Necesito enviar este ___. (документ)"
+              a: "documento"
+              explain: "Necesito enviar este documento."
+            - q: "Я наклеиваю марку на конверт. Pongo un ___ en el sobre. (почтовая марка; печать)"
+              a: "sello"
+              explain: "Pongo un sello en el sobre."
+            - q: "Я записываю адрес в ежедневник. Anoto la dirección en mi ___. (ежедневник, дневник)"
+              a: "agenda"
+              explain: "Anoto la dirección en mi agenda."
+            - q: "Antes se enviaba por ___. (факс)"
+              a: "fax"
+              explain: "Antes se enviaba por fax."
+            - q: "Dejo la carta en el ___. (почтовый ящик)"
+              a: "buzón"
+              explain: "Dejo la carta en el buzón."
+            - q: "El ___ llega por la mañana. (почтальон)"
+              a: "cartero"
+              explain: "El cartero llega por la mañana."
+            - q: "Cuando era ___, escribía cartas. (подросток)"
+              a: "adolescente"
+              explain: "Cuando era adolescente, escribía cartas."
+            - q: "Ahora es ___ y trabaja aquí. (взрослый)"
+              a: "adulta"
+              explain: "Ahora es adulta y trabaja aquí."
+
   - id: tan_como
     kind: grammar
     title: "Tan grande como, tanto como"
@@ -393,7 +438,13 @@ lessons:
       - "➖ liso/a [ли́со, ли́са] — прямой (о волосах) :: Ahora tengo el pelo liso. — Сейчас у меня прямые волосы."
       - "🧑 de joven [дэ хо́бэн] — в молодости :: De joven mi abuela era muy guapa. — В молодости бабушка была очень красивой."
     blocks:
-      - learn: [la barba, el bigote, calvo/a, rizado/a, liso/a, de joven]
+      - learn: ["la barba", "el bigote", "calvo/a"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["la barba — борода", "el bigote — усы", "calvo/a — лысый"]
+      - learn: ["rizado/a", "liso/a", "de joven"]
       - "Ирина показывает Диего старую фотографию."
       - dialogue:
           id: foto
@@ -510,6 +561,78 @@ lessons:
         explain: "Calvo — «лысый»."
         free: true
 
+  - id: repaso_mercado_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · положите мне… · пачка"
+    goal: "использовать знакомые слова темы «En el mercado — на рынке»"
+    version: 2
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Дайте мне килограмм апельсинов. ¿___ un kilo de naranjas?"
+              a: "Me pone"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Me pone un kilo de naranjas? — Дайте мне килограмм апельсинов."
+            - q: "Больше ничего, спасибо. ___, gracias."
+              a: "Nada más"
+              format: "только пропущенное слово или выражение"
+              explain: "Nada más, gracias. — Больше ничего, спасибо."
+            - q: "литр молока un ___ de leche"
+              a: "litro"
+              format: "только пропущенное слово или выражение"
+              explain: "un litro de leche — литр молока"
+            - q: "банка томатов una ___ de tomate"
+              a: "lata"
+              format: "только пропущенное слово или выражение"
+              explain: "una lata de tomate — банка томатов"
+            - q: "пачка риса un ___ de arroz"
+              a: "paquete"
+              format: "только пропущенное слово или выражение"
+              explain: "un paquete de arroz — пачка риса"
+
+  - id: uso_hoy_y_ayer_vocab_bano_cocina
+    kind: practice
+    supplemental: true
+    title: "Что есть в номере?"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["Si", "Pon"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "¿Dónde está el ___? (туалет, уборная)"
+              a: "aseo"
+              explain: "¿Dónde está el aseo?"
+            - q: "El baño tiene ducha y ___. (ванна)"
+              a: "bañera"
+              explain: "El baño tiene ducha y bañera."
+            - q: "Me lavo las manos en el ___. (умывальник, раковина)"
+              a: "lavabo"
+              explain: "Me lavo las manos en el lavabo."
+            - q: "Me peino delante del ___. (зеркало)"
+              a: "espejo"
+              explain: "Me peino delante del espejo."
+            - q: "Cierra la ___ de la ventana. (штора, занавеска)"
+              a: "cortina"
+              explain: "Cierra la cortina de la ventana."
+            - q: "Если холодно, возьми одеяло. Si tienes frío, toma una ___. (одеяло, плед)"
+              a: "manta"
+              explain: "Si tienes frío, toma una manta."
+            - q: "Постели скатерть, прежде чем ставить тарелки. Pon el ___ antes de los platos. (скатерть)"
+              a: "mantel"
+              explain: "Pon el mantel antes de los platos."
+            - q: "Después de la ducha uso una ___. (полотенце)"
+              a: "toalla"
+              explain: "Después de la ducha uso una toalla."
+
   - id: tecnologia
     kind: dialogue
     title: "Los móviles de antes"
@@ -523,7 +646,13 @@ lessons:
       - "🔋 la batería [батэри́а] — батарея, аккумулятор :: La batería duraba una semana. — Батарея держала неделю."
       - "⏳ durar [дура́р] — длиться, держаться :: La película dura dos horas. — Фильм длится два часа."
     blocks:
-      - learn: [pesado/a, ligero/a, la pantalla, la cámara, la batería, durar]
+      - learn: ["pesado/a", "ligero/a", "la pantalla"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["pesado/a — тяжёлый", "ligero/a — лёгкий (по весу)", "la pantalla — экран"]
+      - learn: ["la cámara", "la batería", "durar"]
       - "Пабло нашёл в шкафу свой первый мобильный и показывает его Тому."
       - dialogue:
           id: movil
@@ -628,6 +757,78 @@ lessons:
                   any: [más, menos, tan, tanto, mejor, peor]
               sample: "Mi primer móvil era pequeño y no tenía cámara. Los de ahora son más rápidos y tienen una pantalla grande, pero la batería no dura tanto."
               sample_ru: "Мой первый мобильный был маленьким, без камеры. Нынешние быстрее и с большим экраном, но батарея держит не так долго."
+
+  - id: uso_de_viaje_vocab_mundo_a2
+    kind: practice
+    supplemental: true
+    title: "В походе"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["junto"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Hay ___ en mis botas. (земля)"
+              a: "tierra"
+              explain: "Hay tierra en mis botas."
+            - q: "У озера холодно. Мы разводим костёр. Hace frío junto al lago. Encendemos un ___. (огонь)"
+              a: "fuego"
+              explain: "Hace frío junto al lago. Encendemos un fuego."
+            - q: "Nos sentamos en la ___. (трава)"
+              a: "hierba"
+              explain: "Nos sentamos en la hierba."
+            - q: "La Tierra es un ___. (планета)"
+              a: "planeta"
+              explain: "La Tierra es un planeta."
+            - q: "Europa es un ___. (континент)"
+              a: "continente"
+              explain: "Europa es un continente."
+            - q: "Esta ___ tiene muchos pueblos pequeños. (регион, область)"
+              a: "región"
+              explain: "Esta región tiene muchos pueblos pequeños."
+            - q: "Es un buen ___ para descansar. (место)"
+              a: "sitio | lugar"
+              explain: "Es un buen sitio para descansar."
+            - q: "Los hoteles cuestan más en ___ alta. (сезон (туристический / сериала))"
+              a: "temporada"
+              explain: "Los hoteles cuestan más en temporada alta."
+
+  - id: repaso_mercado_4
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · сладкий перец · груша"
+    goal: "использовать знакомые слова темы «En el mercado — на рынке»"
+    version: 2
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "красный перец un ___ rojo"
+              a: "pimiento"
+              format: "только пропущенное слово или выражение"
+              explain: "un pimiento rojo — красный перец"
+            - q: "свежий салат una ___ fresca"
+              a: "lechuga"
+              format: "только пропущенное слово или выражение"
+              explain: "una lechuga fresca — свежий салат"
+            - q: "хлеб с чесноком pan con ___"
+              a: "ajo"
+              format: "только пропущенное слово или выражение"
+              explain: "pan con ajo — хлеб с чесноком"
+            - q: "чай с лимоном té con ___"
+              a: "limón"
+              format: "только пропущенное слово или выражение"
+              explain: "té con limón — чай с лимоном"
+            - q: "Груши очень вкусные. Las ___ están muy buenas."
+              a: "peras"
+              format: "только пропущенное слово или выражение"
+              explain: "Las peras están muy buenas. — Груши очень вкусные."
 
   - id: lectura
     kind: reading
@@ -841,6 +1042,88 @@ lessons:
               sample: "Cuando yo era pequeño, mi ciudad era más pequeña y más tranquila que ahora. Había muchos parques y pocos coches, y no había centros comerciales. Ahora es una ciudad moderna: hay edificios altos, metro y mucho tráfico. La vida es más cómoda, pero también más cara. Para mí, antes era mejor, pero todavía me gusta mucho mi ciudad."
               sample_ru: "Когда я был маленьким, мой город был меньше и спокойнее, чем сейчас. Было много парков и мало машин, а торговых центров не было. Теперь это современный город: высокие дома, метро и много машин. Жить удобнее, но и дороже. По-моему, раньше было лучше, но я всё ещё очень люблю свой город."
 
+  - id: uso_mercado_vocab_mesa_mercado
+    kind: practice
+    supplemental: true
+    title: "Готовим стол для гостей"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["Pon", "junto", "Sirve", "bolsita", "brik"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Положи салат в миску. Pon la ensalada en el ___. (миска, пиала)"
+              a: "bol"
+              explain: "Pon la ensalada en el bol."
+            - q: "Para la sopa trae un ___. (глубокая тарелка)"
+              a: "plato hondo"
+              explain: "Para la sopa trae un plato hondo."
+            - q: "Рядом с тарелкой салфетка. Hay una ___ junto al plato. (салфетка)"
+              a: "servilleta"
+              explain: "Hay una servilleta junto al plato."
+            - q: "Налей вино в этот бокал. Sirve el vino en esta ___. (бокал, рюмка)"
+              a: "copa"
+              explain: "Sirve el vino en esta copa."
+            - q: "No necesito una ___ para el pan. (пластиковый пакет)"
+              a: "bolsa de plástico | bolsita de plástico"
+              explain: "No necesito una bolsa de plástico para el pan."
+            - q: "Compra un ___ para el desayuno. (пакет молока)"
+              a: "cartón de leche | brik de leche"
+              explain: "Compra un cartón de leche para el desayuno."
+            - q: "El ___ cierra a las nueve. (супермаркет (разг.))"
+              a: "súper"
+              explain: "El súper cierra a las nueve."
+            - q: "¿Qué ___ de arroz necesitamos? (количество)"
+              a: "cantidad"
+              explain: "¿Qué cantidad de arroz necesitamos?"
+
+  - id: repaso_mercado_6
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · фруктовая лавка · продавец"
+    goal: "использовать знакомые слова темы «En el mercado — на рынке»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "La vendedora es muy amable."
+              q: "Выберите значение."
+              options: "Продавщица очень приветливая. | фруктовая лавка | булочная"
+              noaudio: {"q": "Прочитайте «La vendedora es muy amable.». Выберите значение.", "options": "Продавщица очень приветливая. | фруктовая лавка | булочная"}
+              explain: "La vendedora es muy amable. — Продавщица очень приветливая."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Апельсины я покупаю во фруктовой лавке. Compro las naranjas en ___."
+              a: "la frutería"
+              format: "только пропущенное слово или выражение"
+              explain: "Compro las naranjas en la frutería. — Апельсины я покупаю во фруктовой лавке."
+            - q: "Булочная открывается в семь. ___ abre a las siete."
+              a: "La panadería"
+              format: "только пропущенное слово или выражение"
+              explain: "La panadería abre a las siete. — Булочная открывается в семь."
+            - q: "Я покупаю мясо в мясной лавке. Compro la carne en ___."
+              a: "la carnicería"
+              format: "только пропущенное слово или выражение"
+              explain: "Compro la carne en la carnicería. — Я покупаю мясо в мясной лавке."
+            - q: "Где рыбная лавка? ¿Dónde está ___?"
+              a: "la pescadería"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Dónde está la pescadería? — Где рыбная лавка?"
+            - q: "Продавщица очень приветливая. ___ es muy amable."
+              a: "La vendedora"
+              format: "только пропущенное слово или выражение"
+              explain: "La vendedora es muy amable. — Продавщица очень приветливая."
+
   - id: vocab_materiales
     kind: vocab
     title: "Материалы и описание вещей"
@@ -857,7 +1140,13 @@ lessons:
       - "📝 la descripción [дэскрипθьо́н] — описание :: Escribí una descripción larga de mi casa. — Я написал подробное описание своего дома."
     blocks:
       - "Когда мы описываем дом или предметы, важно сказать, из чего они сделаны: **de madera**, **de cristal**, **de metal**, **de oro**, **de plata**, **de piel**."
-      - learn: [la madera, el cristal, el metal, el oro, la plata, la piel, el chalé, la descripción]
+      - learn: ["la madera", "el cristal", "el metal", "el oro"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["la madera — древесина, дерево", "el cristal — стекло", "el metal — металл", "el oro — золото"]
+      - learn: ["la plata", "la piel", "el chalé", "la descripción"]
       - match:
           title: Соедините пары
           pairs:
@@ -899,6 +1188,142 @@ lessons:
               a: "de piel | de la piel"
               explain: "De piel — кожаный."
 
+  - id: escucha_vocab_materiales
+    kind: practice
+    supplemental: true
+    title: "На слух · Выбираем подарок"
+    goal: "понять реплики на тему «Выбираем подарок»"
+    version: 2
+    allow: [caja]
+    blocks:
+      - tip: "Материал предмета указывают с de: una caja de madera (деревянная коробка) (деревянная коробка), una copa de cristal."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "La mesa vieja era de madera."
+              q: "Какой перевод подходит?"
+              options: "Старый стол был из дерева. | В этих окнах очень хорошее стекло. | Ворота сада были из чёрного металла."
+              noaudio: {"q": "Прочитайте: «La mesa vieja era de madera.» Какой перевод подходит?", "options": "Старый стол был из дерева. | В этих окнах очень хорошее стекло. | Ворота сада были из чёрного металла."}
+              explain: "La mesa vieja era de madera. — Старый стол был из дерева."
+            - say: "Estas ventanas tienen un cristal muy bueno."
+              q: "Какой перевод подходит?"
+              options: "В этих окнах очень хорошее стекло. | Ворота сада были из чёрного металла. | У моей бабушки были золотые часы."
+              noaudio: {"q": "Прочитайте: «Estas ventanas tienen un cristal muy bueno.» Какой перевод подходит?", "options": "В этих окнах очень хорошее стекло. | Ворота сада были из чёрного металла. | У моей бабушки были золотые часы."}
+              explain: "Estas ventanas tienen un cristal muy bueno. — В этих окнах очень хорошее стекло."
+            - say: "La puerta del jardín era de metal negro."
+              q: "Какой перевод подходит?"
+              options: "Ворота сада были из чёрного металла. | У моей бабушки были золотые часы. | Серебро дешевле золота."
+              noaudio: {"q": "Прочитайте: «La puerta del jardín era de metal negro.» Какой перевод подходит?", "options": "Ворота сада были из чёрного металла. | У моей бабушки были золотые часы. | Серебро дешевле золота."}
+              explain: "La puerta del jardín era de metal negro. — Ворота сада были из чёрного металла."
+            - say: "Mi abuela tenía un reloj de oro."
+              q: "Какой перевод подходит?"
+              options: "У моей бабушки были золотые часы. | Серебро дешевле золота. | У него была коричневая кожаная куртка."
+              noaudio: {"q": "Прочитайте: «Mi abuela tenía un reloj de oro.» Какой перевод подходит?", "options": "У моей бабушки были золотые часы. | Серебро дешевле золота. | У него была коричневая кожаная куртка."}
+              explain: "Mi abuela tenía un reloj de oro. — У моей бабушки были золотые часы."
+            - say: "La plata es más barata que el oro."
+              q: "Какой перевод подходит?"
+              options: "Серебро дешевле золота. | У него была коричневая кожаная куртка. | Они жили в коттедже с садом на окраине."
+              noaudio: {"q": "Прочитайте: «La plata es más barata que el oro.» Какой перевод подходит?", "options": "Серебро дешевле золота. | У него была коричневая кожаная куртка. | Они жили в коттедже с садом на окраине."}
+              explain: "La plata es más barata que el oro. — Серебро дешевле золота."
+            - say: "Tenía una chaqueta de piel marrón."
+              q: "Какой перевод подходит?"
+              options: "У него была коричневая кожаная куртка. | Они жили в коттедже с садом на окраине. | Я написал подробное описание своего дома."
+              noaudio: {"q": "Прочитайте: «Tenía una chaqueta de piel marrón.» Какой перевод подходит?", "options": "У него была коричневая кожаная куртка. | Они жили в коттедже с садом на окраине. | Я написал подробное описание своего дома."}
+              explain: "Tenía una chaqueta de piel marrón. — У него была коричневая кожаная куртка."
+            - say: "Vivían en un chalé con jardín a las afueras."
+              q: "Какой перевод подходит?"
+              options: "Они жили в коттедже с садом на окраине. | Я написал подробное описание своего дома. | Старый стол был из дерева."
+              noaudio: {"q": "Прочитайте: «Vivían en un chalé con jardín a las afueras.» Какой перевод подходит?", "options": "Они жили в коттедже с садом на окраине. | Я написал подробное описание своего дома. | Старый стол был из дерева."}
+              explain: "Vivían en un chalé con jardín a las afueras. — Они жили в коттедже с садом на окраине."
+            - say: "Escribí una descripción larga de mi casa."
+              q: "Какой перевод подходит?"
+              options: "Я написал подробное описание своего дома. | Старый стол был из дерева. | В этих окнах очень хорошее стекло."
+              noaudio: {"q": "Прочитайте: «Escribí una descripción larga de mi casa.» Какой перевод подходит?", "options": "Я написал подробное описание своего дома. | Старый стол был из дерева. | В этих окнах очень хорошее стекло."}
+              explain: "Escribí una descripción larga de mi casa. — Я написал подробное описание своего дома."
+
+  - id: uso_mercado_vocab_cocina_oferta
+    kind: practice
+    supplemental: true
+    title: "Выбираем продукты для ужина"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Hay que ___ la sopa. (греть, разогревать)"
+              a: "calentar"
+              explain: "Hay que calentar la sopa."
+            - q: "La cocina funciona con ___. (газ)"
+              a: "gas"
+              explain: "La cocina funciona con gas."
+            - q: "El pan de hoy está ___. (мягкий)"
+              a: "blando"
+              explain: "El pan de hoy está blando."
+            - q: "Quiero un yogur ___ sin azúcar. (натуральный, свежий)"
+              a: "natural"
+              explain: "Quiero un yogur natural sin azúcar."
+            - q: "La comida estaba ___. (отличный)"
+              a: "excelente"
+              explain: "La comida estaba excelente."
+            - q: "El queso está en ___. (скидка, выгодное предложение)"
+              a: "oferta"
+              explain: "El queso está en oferta."
+            - q: "El médico me recomienda ___. (сидеть на диете)"
+              a: "seguir una dieta | hacer dieta"
+              explain: "El médico me recomienda seguir una dieta."
+            - q: "¿___ medio kilo de tomates? (взвесьте мне, пожалуйста…)"
+              a: "Me pesa"
+              explain: "¿Me pesa medio kilo de tomates?"
+
+  - id: repaso_de_pequeno_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · сосед · мяч"
+    goal: "использовать знакомые слова темы «Cuando era pequeño — когда я был маленьким»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "De niña dibujaba mucho."
+              q: "Выберите значение."
+              options: "В детстве я много рисовала. | сосед, соседка | мультфильмы"
+              noaudio: {"q": "Прочитайте «De niña dibujaba mucho.». Выберите значение.", "options": "В детстве я много рисовала. | сосед, соседка | мультфильмы"}
+              explain: "De niña dibujaba mucho. — В детстве я много рисовала."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Мои соседи были моими друзьями. Mis ___ eran mis amigos."
+              a: "vecinos"
+              format: "только пропущенное слово или выражение"
+              explain: "Mis vecinos eran mis amigos. — Мои соседи были моими друзьями."
+            - q: "Я смотрел мультики. Veía ___."
+              a: "dibujos animados"
+              format: "только пропущенное слово или выражение"
+              explain: "Veía dibujos animados. — Я смотрел мультики."
+            - q: "У меня было мало игрушек. No tenía muchos ___."
+              a: "juguetes"
+              format: "только пропущенное слово или выражение"
+              explain: "No tenía muchos juguetes. — У меня было мало игрушек."
+            - q: "В детстве я много рисовала. De niña ___ mucho."
+              a: "dibujaba"
+              format: "только пропущенное слово или выражение"
+              explain: "De niña dibujaba mucho. — В детстве я много рисовала."
+            - q: "Мы играли с мячом. Jugábamos con una ___."
+              a: "pelota"
+              format: "только пропущенное слово или выражение"
+              explain: "Jugábamos con una pelota. — Мы играли с мячом."
+
   - id: vocab_formas_colores
     kind: vocab
     title: "Формы, размеры и оттенки"
@@ -915,7 +1340,13 @@ lessons:
       - "🌑 oscuro/a [оску́ро, оску́ра] — тёмный :: El pasillo antiguo era demasiado oscuro. — Старый коридор был слишком тёмным."
     blocks:
       - "Учимся точно описывать форму, размер, толщину и оттенки предметов и помещений."
-      - learn: [redondo/a, cuadrado/a, el círculo, mediano/a, grueso/a, fino/a, morado/a, oscuro/a]
+      - learn: ["redondo/a", "cuadrado/a", "el círculo", "mediano/a"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["redondo/a — круглый", "cuadrado/a — квадратный", "el círculo — круг", "mediano/a — средний"]
+      - learn: ["grueso/a", "fino/a", "morado/a", "oscuro/a"]
       - match:
           title: Соедините пары
           pairs:
@@ -973,7 +1404,13 @@ lessons:
       - "⚠️ peligroso/a [пэлигро́со, пэлигро́са] — опасный :: Aquella carretera vieja era bastante peligrosa. — Та старая дорога была довольно опасной."
     blocks:
       - "Новые пары контрастов для описаний и сравнений: мягкий, сухой, бесшумный, неудобный, совсем другой и опасный."
-      - learn: [suave, seco/a, silencioso/a, quieto/a, incómodo/a, distinto/a, justo/a, peligroso/a]
+      - learn: ["suave", "seco/a", "silencioso/a", "quieto/a"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["suave — мягкий, нежный", "seco/a — сухой", "silencioso/a — тихий, бесшумный", "quieto/a — спокойный, неподвижный"]
+      - learn: ["incómodo/a", "distinto/a", "justo/a", "peligroso/a"]
       - match:
           title: Соедините пары
           pairs:
@@ -1014,6 +1451,187 @@ lessons:
             - q: "тихая улица"
               a: "una calle silenciosa | la calle silenciosa | calle silenciosa"
               explain: "La calle (ж. р.) → silenciosa."
+
+  - id: escucha_vocab_formas_colores
+    kind: practice
+    supplemental: true
+    title: "На слух · Описываем находку"
+    goal: "понять реплики на тему «Описываем находку»"
+    version: 2
+    allow: [caja]
+    blocks:
+      - tip: "Форма и цвет согласуются с предметом: plato redondo и caja cuadrada (квадратная коробка) (квадратная коробка)."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "En el salón teníamos una mesa redonda."
+              q: "Какой перевод подходит?"
+              options: "В гостиной у нас был круглый стол. | Главная площадь квадратная и очень большая. | Дети вставали в круг во дворе."
+              noaudio: {"q": "Прочитайте: «En el salón teníamos una mesa redonda.» Какой перевод подходит?", "options": "В гостиной у нас был круглый стол. | Главная площадь квадратная и очень большая. | Дети вставали в круг во дворе."}
+              explain: "En el salón teníamos una mesa redonda. — В гостиной у нас был круглый стол."
+            - say: "La plaza mayor es cuadrada y muy grande."
+              q: "Какой перевод подходит?"
+              options: "Главная площадь квадратная и очень большая. | Дети вставали в круг во дворе. | Мой город не очень большой, он средний."
+              noaudio: {"q": "Прочитайте: «La plaza mayor es cuadrada y muy grande.» Какой перевод подходит?", "options": "Главная площадь квадратная и очень большая. | Дети вставали в круг во дворе. | Мой город не очень большой, он средний."}
+              explain: "La plaza mayor es cuadrada y muy grande. — Главная площадь квадратная и очень большая."
+            - say: "Los niños hacían un círculo en el patio."
+              q: "Какой перевод подходит?"
+              options: "Дети вставали в круг во дворе. | Мой город не очень большой, он средний. | Зимой он носил плотное пальто."
+              noaudio: {"q": "Прочитайте: «Los niños hacían un círculo en el patio.» Какой перевод подходит?", "options": "Дети вставали в круг во дворе. | Мой город не очень большой, он средний. | Зимой он носил плотное пальто."}
+              explain: "Los niños hacían un círculo en el patio. — Дети вставали в круг во дворе."
+            - say: "Mi ciudad no es muy grande, es mediana."
+              q: "Какой перевод подходит?"
+              options: "Мой город не очень большой, он средний. | Зимой он носил плотное пальто. | Этот стакан из очень тонкого стекла."
+              noaudio: {"q": "Прочитайте: «Mi ciudad no es muy grande, es mediana.» Какой перевод подходит?", "options": "Мой город не очень большой, он средний. | Зимой он носил плотное пальто. | Этот стакан из очень тонкого стекла."}
+              explain: "Mi ciudad no es muy grande, es mediana. — Мой город не очень большой, он средний."
+            - say: "En invierno llevaba un abrigo grueso."
+              q: "Какой перевод подходит?"
+              options: "Зимой он носил плотное пальто. | Этот стакан из очень тонкого стекла. | Раньше в моей комнате была фиолетовая стена."
+              noaudio: {"q": "Прочитайте: «En invierno llevaba un abrigo grueso.» Какой перевод подходит?", "options": "Зимой он носил плотное пальто. | Этот стакан из очень тонкого стекла. | Раньше в моей комнате была фиолетовая стена."}
+              explain: "En invierno llevaba un abrigo grueso. — Зимой он носил плотное пальто."
+            - say: "Este vaso es de cristal muy fino."
+              q: "Какой перевод подходит?"
+              options: "Этот стакан из очень тонкого стекла. | Раньше в моей комнате была фиолетовая стена. | Старый коридор был слишком тёмным."
+              noaudio: {"q": "Прочитайте: «Este vaso es de cristal muy fino.» Какой перевод подходит?", "options": "Этот стакан из очень тонкого стекла. | Раньше в моей комнате была фиолетовая стена. | Старый коридор был слишком тёмным."}
+              explain: "Este vaso es de cristal muy fino. — Этот стакан из очень тонкого стекла."
+            - say: "Antes mi habitación tenía una pared morada."
+              q: "Какой перевод подходит?"
+              options: "Раньше в моей комнате была фиолетовая стена. | Старый коридор был слишком тёмным. | В гостиной у нас был круглый стол."
+              noaudio: {"q": "Прочитайте: «Antes mi habitación tenía una pared morada.» Какой перевод подходит?", "options": "Раньше в моей комнате была фиолетовая стена. | Старый коридор был слишком тёмным. | В гостиной у нас был круглый стол."}
+              explain: "Antes mi habitación tenía una pared morada. — Раньше в моей комнате была фиолетовая стена."
+            - say: "El pasillo antiguo era demasiado oscuro."
+              q: "Какой перевод подходит?"
+              options: "Старый коридор был слишком тёмным. | В гостиной у нас был круглый стол. | Главная площадь квадратная и очень большая."
+              noaudio: {"q": "Прочитайте: «El pasillo antiguo era demasiado oscuro.» Какой перевод подходит?", "options": "Старый коридор был слишком тёмным. | В гостиной у нас был круглый стол. | Главная площадь квадратная и очень большая."}
+              explain: "El pasillo antiguo era demasiado oscuro. — Старый коридор был слишком тёмным."
+
+  - id: repaso_de_pequeno_3
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · письмо · школьный предмет"
+    goal: "использовать знакомые слова темы «Cuando era pequeño — когда я был маленьким»"
+    version: 2
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Раньше мы писали письма. Antes escribíamos ___."
+              a: "cartas"
+              format: "только пропущенное слово или выражение"
+              explain: "Antes escribíamos cartas. — Раньше мы писали письма."
+            - q: "Мой сын играет в видеоигры. Mi hijo juega a los ___."
+              a: "videojuegos"
+              format: "только пропущенное слово или выражение"
+              explain: "Mi hijo juega a los videojuegos. — Мой сын играет в видеоигры."
+            - q: "Теперь моя жизнь совсем другая. Ahora mi vida es muy ___."
+              a: "diferente"
+              format: "только пропущенное слово или выражение"
+              explain: "Ahora mi vida es muy diferente. — Теперь моя жизнь совсем другая."
+            - q: "Теперь я хожу в спортзал. Ahora voy al ___."
+              a: "gimnasio"
+              format: "только пропущенное слово или выражение"
+              explain: "Ahora voy al gimnasio. — Теперь я хожу в спортзал."
+            - q: "Моим любимым предметом была история. Mi ___ favorita era la historia."
+              a: "asignatura"
+              format: "только пропущенное слово или выражение"
+              explain: "Mi asignatura favorita era la historia. — Моим любимым предметом была история."
+
+  - id: escucha_vocab_texturas_cualidades
+    kind: practice
+    supplemental: true
+    title: "На слух · Что удобнее?"
+    goal: "понять реплики на тему «Что удобнее?»"
+    version: 2
+    blocks:
+      - tip: "Suave описывает ощущение при прикосновении, silencioso — отсутствие шума. Уточните, что именно вы заметили."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Esta manta es muy suave."
+              q: "Какой перевод подходит?"
+              options: "Это одеяло очень мягкое. | Климат Мадрида суше, чем в моём городе. | Раньше наш район был тише."
+              noaudio: {"q": "Прочитайте: «Esta manta es muy suave.» Какой перевод подходит?", "options": "Это одеяло очень мягкое. | Климат Мадрида суше, чем в моём городе. | Раньше наш район был тише."}
+              explain: "Esta manta es muy suave. — Это одеяло очень мягкое."
+            - say: "El clima de Madrid es más seco que el de mi ciudad."
+              q: "Какой перевод подходит?"
+              options: "Климат Мадрида суше, чем в моём городе. | Раньше наш район был тише. | Ребёнок никогда не сидел на месте."
+              noaudio: {"q": "Прочитайте: «El clima de Madrid es más seco que el de mi ciudad.» Какой перевод подходит?", "options": "Климат Мадрида суше, чем в моём городе. | Раньше наш район был тише. | Ребёнок никогда не сидел на месте."}
+              explain: "El clima de Madrid es más seco que el de mi ciudad. — Климат Мадрида суше, чем в моём городе."
+            - say: "Antes nuestro barrio era más silencioso."
+              q: "Какой перевод подходит?"
+              options: "Раньше наш район был тише. | Ребёнок никогда не сидел на месте. | Стулья в старой школе были неудобными."
+              noaudio: {"q": "Прочитайте: «Antes nuestro barrio era más silencioso.» Какой перевод подходит?", "options": "Раньше наш район был тише. | Ребёнок никогда не сидел на месте. | Стулья в старой школе были неудобными."}
+              explain: "Antes nuestro barrio era más silencioso. — Раньше наш район был тише."
+            - say: "El niño no estaba quieto nunca."
+              q: "Какой перевод подходит?"
+              options: "Ребёнок никогда не сидел на месте. | Стулья в старой школе были неудобными. | Сейчас город совсем не такой, как раньше."
+              noaudio: {"q": "Прочитайте: «El niño no estaba quieto nunca.» Какой перевод подходит?", "options": "Ребёнок никогда не сидел на месте. | Стулья в старой школе были неудобными. | Сейчас город совсем не такой, как раньше."}
+              explain: "El niño no estaba quieto nunca. — Ребёнок никогда не сидел на месте."
+            - say: "Las sillas de la vieja escuela eran incómodas."
+              q: "Какой перевод подходит?"
+              options: "Стулья в старой школе были неудобными. | Сейчас город совсем не такой, как раньше. | Эти брюки сидят на мне немного впритык."
+              noaudio: {"q": "Прочитайте: «Las sillas de la vieja escuela eran incómodas.» Какой перевод подходит?", "options": "Стулья в старой школе были неудобными. | Сейчас город совсем не такой, как раньше. | Эти брюки сидят на мне немного впритык."}
+              explain: "Las sillas de la vieja escuela eran incómodas. — Стулья в старой школе были неудобными."
+            - say: "Ahora la ciudad es muy distinta de antes."
+              q: "Какой перевод подходит?"
+              options: "Сейчас город совсем не такой, как раньше. | Эти брюки сидят на мне немного впритык. | Та старая дорога была довольно опасной."
+              noaudio: {"q": "Прочитайте: «Ahora la ciudad es muy distinta de antes.» Какой перевод подходит?", "options": "Сейчас город совсем не такой, как раньше. | Эти брюки сидят на мне немного впритык. | Та старая дорога была довольно опасной."}
+              explain: "Ahora la ciudad es muy distinta de antes. — Сейчас город совсем не такой, как раньше."
+            - say: "Estos pantalones me quedan un poco justos."
+              q: "Какой перевод подходит?"
+              options: "Эти брюки сидят на мне немного впритык. | Та старая дорога была довольно опасной. | Это одеяло очень мягкое."
+              noaudio: {"q": "Прочитайте: «Estos pantalones me quedan un poco justos.» Какой перевод подходит?", "options": "Эти брюки сидят на мне немного впритык. | Та старая дорога была довольно опасной. | Это одеяло очень мягкое."}
+              explain: "Estos pantalones me quedan un poco justos. — Эти брюки сидят на мне немного впритык."
+            - say: "Aquella carretera vieja era bastante peligrosa."
+              q: "Какой перевод подходит?"
+              options: "Та старая дорога была довольно опасной. | Это одеяло очень мягкое. | Климат Мадрида суше, чем в моём городе."
+              noaudio: {"q": "Прочитайте: «Aquella carretera vieja era bastante peligrosa.» Какой перевод подходит?", "options": "Та старая дорога была довольно опасной. | Это одеяло очень мягкое. | Климат Мадрида суше, чем в моём городе."}
+              explain: "Aquella carretera vieja era bastante peligrosa. — Та старая дорога была довольно опасной."
+
+  - id: uso_de_pequeno_vocab_animales_granja
+    kind: practice
+    supplemental: true
+    title: "В гостях у родственников"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["junto", "lana", "muro", "permiten"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Mis abuelos vivían en una ___. (ферма)"
+              a: "granja"
+              explain: "Mis abuelos vivían en una granja."
+            - q: "Свинья спала у дерева. Впишите название животного в мужском роде. El ___ dormía junto al árbol. (свинья)"
+              a: "cerdo"
+              explain: "El cerdo dormía junto al árbol."
+            - q: "Шерсть получают от овцы. La lana viene de la ___. (овца)"
+              a: "oveja"
+              explain: "La lana viene de la oveja."
+            - q: "La ___ puso un huevo. (курица)"
+              a: "gallina"
+              explain: "La gallina puso un huevo."
+            - q: "Vi un ___ en el lago. (утка)"
+              a: "pato"
+              explain: "Vi un pato en el lago."
+            - q: "Бык стоял за стеной. El ___ estaba detrás del muro. (бык)"
+              a: "toro"
+              explain: "El toro estaba detrás del muro."
+            - q: "Mi hermana quería una ___. (домашнее животное, питомец)"
+              a: "mascota"
+              explain: "Mi hermana quería una mascota."
+            - q: "В этой квартире разрешены домашние животные. En este piso permiten ___. (домашние животные)"
+              a: "animales de compañía | mascotas"
+              explain: "En este piso permiten animales de compañía."
 
   - id: drill_como_era
     kind: practice

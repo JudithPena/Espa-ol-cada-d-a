@@ -49,7 +49,13 @@ lessons:
             - q: "Как Кармен обращается к Тому?"
               options: "На «вы». | На «ты». | Не обращается, только показывает рукой."
               explain: "Кармен говорит с незнакомым человеком и выбирает формы для «вы»."
-      - learn: [seguir, girar, la esquina, el semáforo, cruzar, enfrente de]
+      - learn: ["seguir", "girar", "la esquina"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["seguir — продолжать (путь), идти дальше", "girar — повернуть", "la esquina — угол (улицы)"]
+      - learn: ["el semáforo", "cruzar", "enfrente de"]
       - choose:
           title: Маршрут
           source: prado
@@ -352,6 +358,45 @@ lessons:
         skill: metro
         free: true
 
+  - id: uso_como_era_vocab_materiales
+    kind: practice
+    supplemental: true
+    title: "Выбираем подарок"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["caja", "anillo", "pulsera"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Эта коробка деревянная. Назовите материал. Esta caja es de ___. (древесина, дерево)"
+              a: "madera"
+              explain: "Esta caja es de madera."
+            - q: "La copa es de ___. (стекло)"
+              a: "cristal"
+              explain: "La copa es de cristal."
+            - q: "La silla es de ___. (металл)"
+              a: "metal"
+              explain: "La silla es de metal."
+            - q: "Кольцо из золота. El anillo es de ___. (золото)"
+              a: "oro"
+              explain: "El anillo es de oro."
+            - q: "Браслет из серебра. La pulsera es de ___. (серебро)"
+              a: "plata"
+              explain: "La pulsera es de plata."
+            - q: "El bolso es de ___. (кожа)"
+              a: "piel"
+              explain: "El bolso es de piel."
+            - q: "Pasaron el verano en un ___. (коттедж, загородный дом)"
+              a: "chalé | chalet"
+              explain: "Pasaron el verano en un chalé."
+            - q: "Leo la ___ del producto. (описание)"
+              a: "descripción"
+              explain: "Leo la descripción del producto."
+
   - id: permiso
     kind: grammar
     title: "¿Puedo…? ¿Te importa…?"
@@ -467,6 +512,50 @@ lessons:
         explain: "Просьба на «вы» — ¿puede…?"
         skill: permiso
 
+  - id: repaso_quedamos_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · а что если…? · увидимся"
+    goal: "использовать знакомые слова темы «¿Quedamos? — встретимся?»"
+    version: 2
+    allow: ["Quizá"]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "¿Qué tal si vamos a la playa?"
+              q: "Выберите значение."
+              options: "Может, пойдём на пляж? | может быть | смотря как; это зависит"
+              noaudio: {"q": "Прочитайте «¿Qué tal si vamos a la playa?». Выберите значение.", "options": "Может, пойдём на пляж? | может быть | смотря как; это зависит"}
+              explain: "¿Qué tal si vamos a la playa? — Может, пойдём на пляж?"
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Может, пойдём на пляж? ¿___ vamos a la playa?"
+              a: "Qué tal si | Y si"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Qué tal si vamos a la playa? — Может, пойдём на пляж?"
+            - q: "Может, и пойду. ___ voy."
+              a: "A lo mejor | Quizá"
+              format: "только пропущенное слово или выражение"
+              explain: "A lo mejor voy. — Может, и пойду."
+            - q: "Друг спрашивает, пойдёте ли вы пешком. Ответьте «Зависит от погоды». ¿Vamos a pie? — ___ del tiempo."
+              a: "Depende | Eso depende"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Vamos a pie? — Depende del tiempo."
+            - q: "Тебе удобно в восемь? ¿___ a las ocho?"
+              a: "Te viene bien | Te va bien"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Te viene bien a las ocho? — Тебе удобно в восемь?"
+            - q: "Увидимся завтра. ___ mañana."
+              a: "Nos vemos"
+              format: "только пропущенное слово или выражение"
+              explain: "Nos vemos mañana. — Увидимся завтра."
+
   - id: se_impersonal
     kind: grammar
     title: "Se habla español, se vende piso"
@@ -571,6 +660,45 @@ lessons:
         options: "Продаётся. | Сдаётся. | Закрыто."
         explain: "Vender — продавать."
 
+  - id: uso_que_paso_vocab_emergencias
+    kind: practice
+    supplemental: true
+    title: "Рассказываем, что случилось"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["humo"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Hubo un ___ en la carretera. (несчастный случай, авария)"
+              a: "accidente"
+              explain: "Hubo un accidente en la carretera."
+            - q: "Voy a la ___ a contar lo ocurrido. (полицейский участок)"
+              a: "comisaría"
+              explain: "Voy a la comisaría a contar lo ocurrido."
+            - q: "El ___ apagó el fuego. (пожарный)"
+              a: "bombero"
+              explain: "El bombero apagó el fuego."
+            - q: "El hombre viajaba en ___. (мотоцикл)"
+              a: "motocicleta"
+              explain: "El hombre viajaba en motocicleta."
+            - q: "El fuego puede ___ la madera. (сжигать, обжигать)"
+              a: "quemar"
+              explain: "El fuego puede quemar la madera."
+            - q: "Дым может убить человека. El humo puede ___ a una persona. (убивать)"
+              a: "matar"
+              explain: "El humo puede matar a una persona."
+            - q: "Al ver el fuego, Ana gritó: «¡___!» (На помощь!)"
+              a: "Socorro"
+              explain: "Al ver el fuego, Ana gritó: «¡Socorro!»"
+            - q: "Estamos todos bien, ___. (слава Богу)"
+              a: "gracias a Dios | por suerte"
+              explain: "Estamos todos bien, gracias a Dios."
+
   - id: lectura
     kind: reading
     title: "Cómo llegar a mi casa"
@@ -674,6 +802,59 @@ lessons:
                   any: [puedes, te importa, puedo]
               sample: "¡Gracias, Olga! Llego a las siete. ¿Te importa salir al portal? Tengo una maleta muy grande."
               sample_ru: "Спасибо, Ольга! Приеду в семь. Тебе не трудно выйти к подъезду? У меня очень большой чемодан."
+
+  - id: repaso_quedamos_4
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · связь · предлагать"
+    goal: "использовать знакомые слова темы «¿Quedamos? — встретимся?»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "Aquí no hay cobertura."
+              q: "Выберите значение."
+              options: "Здесь нет связи. | положить трубку | группа"
+              noaudio: {"q": "Прочитайте «Aquí no hay cobertura.». Выберите значение.", "options": "Здесь нет связи. | положить трубку | группа"}
+              explain: "Aquí no hay cobertura. — Здесь нет связи."
+            - say: "Escribo en el grupo de clase."
+              q: "Выберите значение."
+              options: "Я пишу в чат группы. | связь, сигнал (мобильной сети) | положить трубку"
+              noaudio: {"q": "Прочитайте «Escribo en el grupo de clase.». Выберите значение.", "options": "Я пишу в чат группы. | связь, сигнал (мобильной сети) | положить трубку"}
+              explain: "Escribo en el grupo de clase. — Я пишу в чат группы."
+            - say: "Diego propone ir a un concierto."
+              q: "Выберите значение."
+              options: "Диего предлагает пойти на концерт. | связь, сигнал (мобильной сети) | положить трубку"
+              noaudio: {"q": "Прочитайте «Diego propone ir a un concierto.». Выберите значение.", "options": "Диего предлагает пойти на концерт. | связь, сигнал (мобильной сети) | положить трубку"}
+              explain: "Diego propone ir a un concierto. — Диего предлагает пойти на концерт."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Здесь нет связи. Aquí no hay ___."
+              a: "cobertura"
+              format: "только пропущенное слово или выражение"
+              explain: "Aquí no hay cobertura. — Здесь нет связи."
+            - q: "Мне нужно заканчивать: я на работе. Tengo que ___: estoy en el trabajo."
+              a: "colgar"
+              format: "только пропущенное слово или выражение"
+              explain: "Tengo que colgar: estoy en el trabajo. — Мне нужно заканчивать: я на работе."
+            - q: "Я пишу в чат группы. Escribo en ___ de clase."
+              a: "el grupo"
+              format: "только пропущенное слово или выражение"
+              explain: "Escribo en el grupo de clase. — Я пишу в чат группы."
+            - q: "Концерт бесплатный. El concierto es ___."
+              a: "gratis"
+              format: "только пропущенное слово или выражение"
+              explain: "El concierto es gratis. — Концерт бесплатный."
+            - q: "Диего предлагает пойти на концерт. Diego ___ ir a un concierto."
+              a: "propone"
+              format: "только пропущенное слово или выражение"
+              explain: "Diego propone ir a un concierto. — Диего предлагает пойти на концерт."
 
   - id: mision
     kind: practice
@@ -789,7 +970,13 @@ lessons:
       - "🏠 el local [лока́ль] — помещение, заведение :: Se alquila un local grande en el centro. — В центре сдаётся большое помещение."
     blocks:
       - "Пополняем городскую карту: где купить тетрадь, сдать вещи в стирку, снять наличные и зайти в универмаг."
-      - learn: [la papelería, la lavandería, la zapatería, el quiosco, el almacén, los grandes almacenes, el cajero automático, el local]
+      - learn: ["la papelería", "la lavandería", "la zapatería", "el quiosco"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["la papelería — канцтовары, магазин канцтоваров", "la lavandería — прачечная", "la zapatería — обувной магазин", "el quiosco — киоск"]
+      - learn: ["el almacén", "los grandes almacenes", "el cajero automático", "el local"]
       - match:
           title: Соедините пары
           pairs:
@@ -831,6 +1018,129 @@ lessons:
               a: "los grandes almacenes | grandes almacenes"
               explain: "Los grandes almacenes — универмаг."
 
+  - id: escucha_vocab_servicios_ciudad
+    kind: practice
+    supplemental: true
+    title: "На слух · Дела в центре города"
+    goal: "понять реплики на тему «Дела в центре города»"
+    version: 2
+    blocks:
+      - tip: "Различайте магазины по услуге: в papelería покупают канцтовары, в zapatería — обувь."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Compré un cuaderno y un boli en la papelería."
+              q: "Какой перевод подходит?"
+              options: "Я купил тетрадь и ручку в магазине канцтоваров. | Прачечная находится рядом с банком. | В этом обувном магазине продают очень удобную обувь."
+              noaudio: {"q": "Прочитайте: «Compré un cuaderno y un boli en la papelería.» Какой перевод подходит?", "options": "Я купил тетрадь и ручку в магазине канцтоваров. | Прачечная находится рядом с банком. | В этом обувном магазине продают очень удобную обувь."}
+              explain: "Compré un cuaderno y un boli en la papelería. — Я купил тетрадь и ручку в магазине канцтоваров."
+            - say: "La lavandería está al lado del banco."
+              q: "Какой перевод подходит?"
+              options: "Прачечная находится рядом с банком. | В этом обувном магазине продают очень удобную обувь. | Каждое утро я покупаю газету в киоске."
+              noaudio: {"q": "Прочитайте: «La lavandería está al lado del banco.» Какой перевод подходит?", "options": "Прачечная находится рядом с банком. | В этом обувном магазине продают очень удобную обувь. | Каждое утро я покупаю газету в киоске."}
+              explain: "La lavandería está al lado del banco. — Прачечная находится рядом с банком."
+            - say: "En esta zapatería venden zapatos muy cómodos."
+              q: "Какой перевод подходит?"
+              options: "В этом обувном магазине продают очень удобную обувь. | Каждое утро я покупаю газету в киоске. | В конце улицы есть большой склад-магазин."
+              noaudio: {"q": "Прочитайте: «En esta zapatería venden zapatos muy cómodos.» Какой перевод подходит?", "options": "В этом обувном магазине продают очень удобную обувь. | Каждое утро я покупаю газету в киоске. | В конце улицы есть большой склад-магазин."}
+              explain: "En esta zapatería venden zapatos muy cómodos. — В этом обувном магазине продают очень удобную обувь."
+            - say: "Cada mañana compro el periódico en el quiosco."
+              q: "Какой перевод подходит?"
+              options: "Каждое утро я покупаю газету в киоске. | В конце улицы есть большой склад-магазин. | В универмаге можно купить и одежду, и продукты."
+              noaudio: {"q": "Прочитайте: «Cada mañana compro el periódico en el quiosco.» Какой перевод подходит?", "options": "Каждое утро я покупаю газету в киоске. | В конце улицы есть большой склад-магазин. | В универмаге можно купить и одежду, и продукты."}
+              explain: "Cada mañana compro el periódico en el quiosco. — Каждое утро я покупаю газету в киоске."
+            - say: "Hay un almacén grande al final de la calle."
+              q: "Какой перевод подходит?"
+              options: "В конце улицы есть большой склад-магазин. | В универмаге можно купить и одежду, и продукты. | Извини, здесь поблизости есть банкомат?"
+              noaudio: {"q": "Прочитайте: «Hay un almacén grande al final de la calle.» Какой перевод подходит?", "options": "В конце улицы есть большой склад-магазин. | В универмаге можно купить и одежду, и продукты. | Извини, здесь поблизости есть банкомат?"}
+              explain: "Hay un almacén grande al final de la calle. — В конце улицы есть большой склад-магазин."
+            - say: "En los grandes almacenes puedes comprar ropa y comida."
+              q: "Какой перевод подходит?"
+              options: "В универмаге можно купить и одежду, и продукты. | Извини, здесь поблизости есть банкомат? | В центре сдаётся большое помещение."
+              noaudio: {"q": "Прочитайте: «En los grandes almacenes puedes comprar ropa y comida.» Какой перевод подходит?", "options": "В универмаге можно купить и одежду, и продукты. | Извини, здесь поблизости есть банкомат? | В центре сдаётся большое помещение."}
+              explain: "En los grandes almacenes puedes comprar ropa y comida. — В универмаге можно купить и одежду, и продукты."
+            - say: "Perdona, ¿hay un cajero automático por aquí?"
+              q: "Какой перевод подходит?"
+              options: "Извини, здесь поблизости есть банкомат? | В центре сдаётся большое помещение. | Я купил тетрадь и ручку в магазине канцтоваров."
+              noaudio: {"q": "Прочитайте: «Perdona, ¿hay un cajero automático por aquí?» Какой перевод подходит?", "options": "Извини, здесь поблизости есть банкомат? | В центре сдаётся большое помещение. | Я купил тетрадь и ручку в магазине канцтоваров."}
+              explain: "Perdona, ¿hay un cajero automático por aquí? — Извини, здесь поблизости есть банкомат?"
+            - say: "Se alquila un local grande en el centro."
+              q: "Какой перевод подходит?"
+              options: "В центре сдаётся большое помещение. | Я купил тетрадь и ручку в магазине канцтоваров. | Прачечная находится рядом с банком."
+              noaudio: {"q": "Прочитайте: «Se alquila un local grande en el centro.» Какой перевод подходит?", "options": "В центре сдаётся большое помещение. | Я купил тетрадь и ручку в магазине канцтоваров. | Прачечная находится рядом с банком."}
+              explain: "Se alquila un local grande en el centro. — В центре сдаётся большое помещение."
+
+  - id: repaso_recomiendo_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · чистить · сковорода"
+    goal: "использовать знакомые слова темы «Te lo recomiendo — советую»"
+    version: 2
+    allow: ["co"]
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Почисти картошку. ___ las patatas."
+              a: "Pela"
+              format: "только пропущенное слово или выражение"
+              explain: "Pela las patatas. — Почисти картошку."
+            - q: "Нужно нарезать хлеб для ужина. Hay que ___ el pan para la cena."
+              a: "cortar"
+              format: "только пропущенное слово или выражение"
+              explain: "Hay que cortar el pan para la cena."
+            - q: "Обжарь картошку. ___ las patatas."
+              a: "Fríe"
+              format: "только пропущенное слово или выражение"
+              explain: "Fríe las patatas. — Обжарь картошку."
+            - q: "Налей масла на сковороду. Pon aceite en ___."
+              a: "la sartén"
+              format: "только пропущенное слово или выражение"
+              explain: "Pon aceite en la sartén. — Налей масла на сковороду."
+
+  - id: uso_quedamos_vocab_reunion_llamada
+    kind: practice
+    supplemental: true
+    title: "Договариваемся о встрече"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["propuesta", "gastos"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "La ___ empieza a las nueve. (собрание, встреча)"
+              a: "reunión"
+              explain: "La reunión empieza a las nueve."
+            - q: "El grupo quiere ___ el jueves. (собираться, встречаться)"
+              a: "reunirse"
+              explain: "El grupo quiere reunirse el jueves."
+            - q: "Gracias por la ___ a cenar. (приглашение)"
+              a: "invitación"
+              explain: "Gracias por la invitación a cenar."
+            - q: "Я собираюсь принять предложение. Voy a ___ su propuesta. (принимать (приглашение, предложение))"
+              a: "aceptar"
+              explain: "Voy a aceptar su propuesta."
+            - q: "¿Qué les podemos ___ para beber? (предлагать)"
+              a: "ofrecer"
+              explain: "¿Qué les podemos ofrecer para beber?"
+            - q: "Tenemos tiempo para ___ un poco. (болтать, непринуждённо беседовать)"
+              a: "charlar"
+              explain: "Tenemos tiempo para charlar un poco."
+            - q: "Ana vino a ___ antes del viaje. (прощаться)"
+              a: "despedirse"
+              explain: "Ana vino a despedirse antes del viaje."
+            - q: "Мы можем разделить расходы. Podemos ___ los gastos. (делиться, разделять)"
+              a: "compartir"
+              explain: "Podemos compartir los gastos."
+
   - id: vocab_peluqueria_ciudad
     kind: vocab
     title: "Парикмахерская и сервис"
@@ -840,21 +1150,27 @@ lessons:
       - "💇 la peluquería [пэлукэри́а] — парикмахерская :: Tengo cita en la peluquería a las cuatro. — У меня запись в парикмахерскую на четыре."
       - "💈 el peluquero [пэлукэ́ро] — парикмахер :: Mi peluquero trabaja muy rápido y bien. — Мой парикмахер работает очень быстро и хорошо."
       - "✂️ cortarse el pelo [корта́рсэ эль пэ́ло] — стричься, подстригаться {forms: cortarme cortarte} :: Quiero cortarme el pelo antes de la fiesta. — Я хочу подстричься перед праздником."
-      - "🧴 querer un champú [кэрэ́р ун чампу́] — хотеть вымыть голову с шампунем :: En la peluquería te dicen si quieres un champú. — В парикмахерской спрашивают, хочешь ли ты помыть голову с шампунем."
+      - "🧴 querer un champú [кэрэ́р ун чампу́] — хотеть шампунь :: Quiero un champú para mi pelo. — Я хочу шампунь для своих волос."
       - "✂️ las tijeras [тихэ́рас] — ножницы :: El peluquero usa unas tijeras muy buenas. — Парикмахер пользуется очень хорошими ножницами."
       - "✨ arreglarse [аррэгла́рсэ] — приводить себя в порядок :: Necesito veinte minutos para arreglarme antes de salir. — Мне нужно двадцать минут, чтобы привести себя в порядок перед выходом."
       - "🛎 el servicio [сэрби́θьо] — обслуживание, сервис :: En este hotel el servicio es excelente. — В этом отеле отличное обслуживание."
       - "🙋 atender [атэндэ́р] — обслуживать, принимать {forms: atiendo atiendes atiende atendemos atendéis atienden} :: Aquí atienden muy rápido a la gente. — Здесь очень быстро обслуживают людей."
     blocks:
       - "Идём в парикмахерскую и оцениваем городской сервис: подстричься, помыть голову, привести себя в порядок."
-      - learn: [la peluquería, el peluquero, cortarse el pelo, querer un champú, las tijeras, arreglarse, el servicio, atender]
+      - learn: ["la peluquería", "el peluquero", "cortarse el pelo", "querer un champú"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["la peluquería — парикмахерская", "el peluquero — парикмахер", "cortarse el pelo — стричься, подстригаться", "querer un champú — хотеть шампунь"]
+      - learn: ["las tijeras", "arreglarse", "el servicio", "atender"]
       - match:
           title: Соедините пары
           pairs:
             - "la peluquería — парикмахерская"
             - "el peluquero — парикмахер"
             - "cortarse el pelo — стричься"
-            - "querer un champú — помыть голову с шампунем"
+            - "querer un champú — хотеть шампунь"
             - "las tijeras — ножницы"
             - "arreglarse — приводить себя в порядок"
       - choose:
@@ -905,7 +1221,13 @@ lessons:
       - "🧭 dirigir [дирихи́р] — направлять, руководить :: Mi tía dirige una oficina pequeña en el centro. — Моя тётя руководит небольшим офисом в центре."
     blocks:
       - "Новые городские ориентиры (фонтан, стена, мечеть, стадион) и слова для очередей и правил."
-      - learn: [la fuente, el muro, la mezquita, el estadio, la cola, hacer cola, el permiso, dirigir]
+      - learn: ["la fuente", "el muro", "la mezquita", "el estadio"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["la fuente — фонтан", "el muro — стена (каменная, городская)", "la mezquita — мечеть", "el estadio — стадион"]
+      - learn: ["la cola", "hacer cola", "el permiso", "dirigir"]
       - match:
           title: Соедините пары
           pairs:
@@ -947,6 +1269,245 @@ lessons:
               a: "hacer cola"
               explain: "Hacer cola — стоять в очереди."
 
+  - id: repaso_recomiendo_3
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · свет · одалживать"
+    goal: "использовать знакомые слова темы «Te lo recomiendo — советую»"
+    version: 2
+    allow: ["re"]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "Le regalo flores a mi madre."
+              q: "Выберите значение."
+              options: "Я дарю маме цветы. | свет | подписать"
+              noaudio: {"q": "Прочитайте «Le regalo flores a mi madre.». Выберите значение.", "options": "Я дарю маме цветы. | свет | подписать"}
+              explain: "Le regalo flores a mi madre. — Я дарю маме цветы."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "В гостиной много света. Hay mucha ___ en el salón."
+              a: "luz"
+              format: "только пропущенное слово или выражение"
+              explain: "Hay mucha luz en el salón. — В гостиной много света."
+            - q: "Подпишите здесь, пожалуйста. ___ aquí, por favor."
+              a: "Firme"
+              format: "только пропущенное слово или выражение"
+              explain: "Firme aquí, por favor. — Подпишите здесь, пожалуйста."
+            - q: "Бланк есть в интернете. ___ está en internet."
+              a: "El formulario"
+              format: "только пропущенное слово или выражение"
+              explain: "El formulario está en internet. — Бланк есть в интернете."
+            - q: "На день рождения я хочу подарить сестре книгу. Quiero ___ un libro a mi hermana."
+              a: "regalar"
+              format: "только пропущенное слово или выражение"
+              explain: "Quiero regalar un libro a mi hermana."
+            - q: "Одолжишь мне велосипед? ¿Me ___ tu bici?"
+              a: "prestas"
+              format: "только пропущенное слово или выражение"
+              explain: "¿Me prestas tu bici? — Одолжишь мне велосипед?"
+
+  - id: escucha_vocab_peluqueria_ciudad
+    kind: practice
+    supplemental: true
+    title: "На слух · Записываемся на стрижку"
+    goal: "понять реплики на тему «Записываемся на стрижку»"
+    version: 2
+    blocks:
+      - tip: "Peluquería — место, peluquero — человек. Cortarse el pelo обычно означает сходить на стрижку."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Tengo cita en la peluquería a las cuatro."
+              q: "Какой перевод подходит?"
+              options: "У меня запись в парикмахерскую на четыре. | Мой парикмахер работает очень быстро и хорошо. | Я хочу подстричься перед праздником."
+              noaudio: {"q": "Прочитайте: «Tengo cita en la peluquería a las cuatro.» Какой перевод подходит?", "options": "У меня запись в парикмахерскую на четыре. | Мой парикмахер работает очень быстро и хорошо. | Я хочу подстричься перед праздником."}
+              explain: "Tengo cita en la peluquería a las cuatro. — У меня запись в парикмахерскую на четыре."
+            - say: "Mi peluquero trabaja muy rápido y bien."
+              q: "Какой перевод подходит?"
+              options: "Мой парикмахер работает очень быстро и хорошо. | Я хочу подстричься перед праздником. | Я хочу шампунь для своих волос."
+              noaudio: {"q": "Прочитайте: «Mi peluquero trabaja muy rápido y bien.» Какой перевод подходит?", "options": "Мой парикмахер работает очень быстро и хорошо. | Я хочу подстричься перед праздником. | Я хочу шампунь для своих волос."}
+              explain: "Mi peluquero trabaja muy rápido y bien. — Мой парикмахер работает очень быстро и хорошо."
+            - say: "Quiero cortarme el pelo antes de la fiesta."
+              q: "Какой перевод подходит?"
+              options: "Я хочу подстричься перед праздником. | Я хочу шампунь для своих волос. | Парикмахер пользуется очень хорошими ножницами."
+              noaudio: {"q": "Прочитайте: «Quiero cortarme el pelo antes de la fiesta.» Какой перевод подходит?", "options": "Я хочу подстричься перед праздником. | Я хочу шампунь для своих волос. | Парикмахер пользуется очень хорошими ножницами."}
+              explain: "Quiero cortarme el pelo antes de la fiesta. — Я хочу подстричься перед праздником."
+            - say: "Quiero un champú para mi pelo."
+              q: "Какой перевод подходит?"
+              options: "Я хочу шампунь для своих волос. | Парикмахер пользуется очень хорошими ножницами. | Мне нужно двадцать минут, чтобы привести себя в порядок перед выходом."
+              noaudio: {"q": "Прочитайте: «Quiero un champú para mi pelo.» Какой перевод подходит?", "options": "Я хочу шампунь для своих волос. | Парикмахер пользуется очень хорошими ножницами. | Мне нужно двадцать минут, чтобы привести себя в порядок перед выходом."}
+              explain: "Quiero un champú para mi pelo. — Я хочу шампунь для своих волос."
+            - say: "El peluquero usa unas tijeras muy buenas."
+              q: "Какой перевод подходит?"
+              options: "Парикмахер пользуется очень хорошими ножницами. | Мне нужно двадцать минут, чтобы привести себя в порядок перед выходом. | В этом отеле отличное обслуживание."
+              noaudio: {"q": "Прочитайте: «El peluquero usa unas tijeras muy buenas.» Какой перевод подходит?", "options": "Парикмахер пользуется очень хорошими ножницами. | Мне нужно двадцать минут, чтобы привести себя в порядок перед выходом. | В этом отеле отличное обслуживание."}
+              explain: "El peluquero usa unas tijeras muy buenas. — Парикмахер пользуется очень хорошими ножницами."
+            - say: "Necesito veinte minutos para arreglarme antes de salir."
+              q: "Какой перевод подходит?"
+              options: "Мне нужно двадцать минут, чтобы привести себя в порядок перед выходом. | В этом отеле отличное обслуживание. | Здесь очень быстро обслуживают людей."
+              noaudio: {"q": "Прочитайте: «Necesito veinte minutos para arreglarme antes de salir.» Какой перевод подходит?", "options": "Мне нужно двадцать минут, чтобы привести себя в порядок перед выходом. | В этом отеле отличное обслуживание. | Здесь очень быстро обслуживают людей."}
+              explain: "Necesito veinte minutos para arreglarme antes de salir. — Мне нужно двадцать минут, чтобы привести себя в порядок перед выходом."
+            - say: "En este hotel el servicio es excelente."
+              q: "Какой перевод подходит?"
+              options: "В этом отеле отличное обслуживание. | Здесь очень быстро обслуживают людей. | У меня запись в парикмахерскую на четыре."
+              noaudio: {"q": "Прочитайте: «En este hotel el servicio es excelente.» Какой перевод подходит?", "options": "В этом отеле отличное обслуживание. | Здесь очень быстро обслуживают людей. | У меня запись в парикмахерскую на четыре."}
+              explain: "En este hotel el servicio es excelente. — В этом отеле отличное обслуживание."
+            - say: "Aquí atienden muy rápido a la gente."
+              q: "Какой перевод подходит?"
+              options: "Здесь очень быстро обслуживают людей. | У меня запись в парикмахерскую на четыре. | Мой парикмахер работает очень быстро и хорошо."
+              noaudio: {"q": "Прочитайте: «Aquí atienden muy rápido a la gente.» Какой перевод подходит?", "options": "Здесь очень быстро обслуживают людей. | У меня запись в парикмахерскую на четыре. | Мой парикмахер работает очень быстро и хорошо."}
+              explain: "Aquí atienden muy rápido a la gente. — Здесь очень быстро обслуживают людей."
+
+  - id: escucha_vocab_lugares_direcciones
+    kind: practice
+    supplemental: true
+    title: "На слух · Встреча на площади"
+    goal: "понять реплики на тему «Встреча на площади»"
+    version: 2
+    blocks:
+      - tip: "Cola — очередь, hacer cola — стоять в очереди. Называйте действие целиком."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Quedamos delante de la fuente de la plaza."
+              q: "Какой перевод подходит?"
+              options: "Встретимся перед фонтаном на площади. | Вокруг парка есть старинная стена. | В Кордове мы посетили знаменитую Мечеть."
+              noaudio: {"q": "Прочитайте: «Quedamos delante de la fuente de la plaza.» Какой перевод подходит?", "options": "Встретимся перед фонтаном на площади. | Вокруг парка есть старинная стена. | В Кордове мы посетили знаменитую Мечеть."}
+              explain: "Quedamos delante de la fuente de la plaza. — Встретимся перед фонтаном на площади."
+            - say: "Hay un muro antiguo alrededor del parque."
+              q: "Какой перевод подходит?"
+              options: "Вокруг парка есть старинная стена. | В Кордове мы посетили знаменитую Мечеть. | Футбольный матч проходит на новом стадионе."
+              noaudio: {"q": "Прочитайте: «Hay un muro antiguo alrededor del parque.» Какой перевод подходит?", "options": "Вокруг парка есть старинная стена. | В Кордове мы посетили знаменитую Мечеть. | Футбольный матч проходит на новом стадионе."}
+              explain: "Hay un muro antiguo alrededor del parque. — Вокруг парка есть старинная стена."
+            - say: "En Córdoba visitamos la famosa Mezquita."
+              q: "Какой перевод подходит?"
+              options: "В Кордове мы посетили знаменитую Мечеть. | Футбольный матч проходит на новом стадионе. | В кассе музея была огромная очередь."
+              noaudio: {"q": "Прочитайте: «En Córdoba visitamos la famosa Mezquita.» Какой перевод подходит?", "options": "В Кордове мы посетили знаменитую Мечеть. | Футбольный матч проходит на новом стадионе. | В кассе музея была огромная очередь."}
+              explain: "En Córdoba visitamos la famosa Mezquita. — В Кордове мы посетили знаменитую Мечеть."
+            - say: "El partido de fútbol es en el estadio nuevo."
+              q: "Какой перевод подходит?"
+              options: "Футбольный матч проходит на новом стадионе. | В кассе музея была огромная очередь. | Нам пришлось стоять в очереди двадцать минут, чтобы войти."
+              noaudio: {"q": "Прочитайте: «El partido de fútbol es en el estadio nuevo.» Какой перевод подходит?", "options": "Футбольный матч проходит на новом стадионе. | В кассе музея была огромная очередь. | Нам пришлось стоять в очереди двадцать минут, чтобы войти."}
+              explain: "El partido de fútbol es en el estadio nuevo. — Футбольный матч проходит на новом стадионе."
+            - say: "Había una cola enorme en la taquilla del museo."
+              q: "Какой перевод подходит?"
+              options: "В кассе музея была огромная очередь. | Нам пришлось стоять в очереди двадцать минут, чтобы войти. | Без разрешения нельзя входить в это помещение."
+              noaudio: {"q": "Прочитайте: «Había una cola enorme en la taquilla del museo.» Какой перевод подходит?", "options": "В кассе музея была огромная очередь. | Нам пришлось стоять в очереди двадцать минут, чтобы войти. | Без разрешения нельзя входить в это помещение."}
+              explain: "Había una cola enorme en la taquilla del museo. — В кассе музея была огромная очередь."
+            - say: "Tuvimos que hacer cola veinte minutos para entrar."
+              q: "Какой перевод подходит?"
+              options: "Нам пришлось стоять в очереди двадцать минут, чтобы войти. | Без разрешения нельзя входить в это помещение. | Моя тётя руководит небольшим офисом в центре."
+              noaudio: {"q": "Прочитайте: «Tuvimos que hacer cola veinte minutos para entrar.» Какой перевод подходит?", "options": "Нам пришлось стоять в очереди двадцать минут, чтобы войти. | Без разрешения нельзя входить в это помещение. | Моя тётя руководит небольшим офисом в центре."}
+              explain: "Tuvimos que hacer cola veinte minutos para entrar. — Нам пришлось стоять в очереди двадцать минут, чтобы войти."
+            - say: "Sin permiso no se puede entrar en este local."
+              q: "Какой перевод подходит?"
+              options: "Без разрешения нельзя входить в это помещение. | Моя тётя руководит небольшим офисом в центре. | Встретимся перед фонтаном на площади."
+              noaudio: {"q": "Прочитайте: «Sin permiso no se puede entrar en este local.» Какой перевод подходит?", "options": "Без разрешения нельзя входить в это помещение. | Моя тётя руководит небольшим офисом в центре. | Встретимся перед фонтаном на площади."}
+              explain: "Sin permiso no se puede entrar en este local. — Без разрешения нельзя входить в это помещение."
+            - say: "Mi tía dirige una oficina pequeña en el centro."
+              q: "Какой перевод подходит?"
+              options: "Моя тётя руководит небольшим офисом в центре. | Встретимся перед фонтаном на площади. | Вокруг парка есть старинная стена."
+              noaudio: {"q": "Прочитайте: «Mi tía dirige una oficina pequeña en el centro.» Какой перевод подходит?", "options": "Моя тётя руководит небольшим офисом в центре. | Встретимся перед фонтаном на площади. | Вокруг парка есть старинная стена."}
+              explain: "Mi tía dirige una oficina pequeña en el centro. — Моя тётя руководит небольшим офисом в центре."
+
+  - id: uso_recomiendo_vocab_consejos_normas
+    kind: practice
+    supplemental: true
+    title: "Правила дома"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["tabaco"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Здесь решили запретить курение. Han decidido ___ el tabaco aquí. (запрещать)"
+              a: "prohibir"
+              explain: "Han decidido prohibir el tabaco aquí."
+            - q: "Es mejor ___ el ruido por la noche. (избегать)"
+              a: "evitar"
+              explain: "Es mejor evitar el ruido por la noche."
+            - q: "Quiero ___ a mi amigo. (прощать)"
+              a: "perdonar"
+              explain: "Quiero perdonar a mi amigo."
+            - q: "Para entrar es ___ llamar. (необходимый, обязательный)"
+              a: "necesario"
+              explain: "Para entrar es necesario llamar."
+            - q: "¿Es ___ cambiar de mesa? (возможный)"
+              a: "posible"
+              explain: "¿Es posible cambiar de mesa?"
+            - q: "Sin llave es ___ entrar. (невозможный, невозможно)"
+              a: "imposible"
+              explain: "Sin llave es imposible entrar."
+            - q: "Hay que ___ cerrar la ventana. (помнить, вспоминать (о))"
+              a: "acordarse de"
+              explain: "Hay que acordarse de cerrar la ventana."
+            - q: "Es fácil ___ la cita. (забывать (о))"
+              a: "olvidarse de"
+              explain: "Es fácil olvidarse de la cita."
+
+  - id: repaso_recomiendo_5
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · уксус · гаспачо"
+    goal: "использовать знакомые слова темы «Te lo recomiendo — советую»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "Añade un poco de vinagre."
+              q: "Выберите значение."
+              options: "Добавь немного уксуса. | блендер | взбивать, перемалывать"
+              noaudio: {"q": "Прочитайте «Añade un poco de vinagre.». Выберите значение.", "options": "Добавь немного уксуса. | блендер | взбивать, перемалывать"}
+              explain: "Añade un poco de vinagre. — Добавь немного уксуса."
+            - say: "Sírvelo muy frío."
+              q: "Выберите значение."
+              options: "Подавай очень холодным. | уксус | блендер"
+              noaudio: {"q": "Прочитайте «Sírvelo muy frío.». Выберите значение.", "options": "Подавай очень холодным. | уксус | блендер"}
+              explain: "Sírvelo muy frío. — Подавай очень холодным."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Добавь немного уксуса. Añade un poco de ___."
+              a: "vinagre"
+              format: "только пропущенное слово или выражение"
+              explain: "Añade un poco de vinagre. — Добавь немного уксуса."
+            - q: "Положи всё в блендер. Pon todo en ___."
+              a: "la batidora"
+              format: "только пропущенное слово или выражение"
+              explain: "Pon todo en la batidora. — Положи всё в блендер."
+            - q: "Взбей всё две минуты. ___ todo dos minutos."
+              a: "Bate"
+              format: "только пропущенное слово или выражение"
+              explain: "Bate todo dos minutos. — Взбей всё две минуты."
+            - q: "Можно подавать суп. Ya podemos ___ la sopa."
+              a: "servir | poner"
+              format: "только пропущенное слово или выражение"
+              explain: "Ya podemos servir la sopa."
+            - q: "Летом я ем много гаспачо. En verano tomo mucho ___."
+              a: "gazpacho"
+              format: "только пропущенное слово или выражение"
+              explain: "En verano tomo mucho gazpacho. — Летом я ем много гаспачо."
+
   - id: vocab_orientacion_a2
     kind: vocab
     title: "Ориентиры и использование сервисов"
@@ -961,7 +1522,13 @@ lessons:
       - "🔧 utilizar [утилиθа́р] — использовать, пользоваться :: Puedes utilizar esta tarjeta en todo el metro. — Ты можешь пользоваться этой картой во всём метро."
     blocks:
       - "Точные пространственные ориентиры (**junto a**, **al fondo**, **atrás**, **para atrás**) и два полезных слова для города: **utilizar** и **el número secreto**."
-      - learn: [junto a, al fondo, atrás, para atrás, el número secreto, utilizar]
+      - learn: ["junto a", "al fondo", "atrás"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["junto a — рядом с (junto — вместе, рядом)", "al fondo — в глубине, в конце", "atrás — сзади"]
+      - learn: ["para atrás", "el número secreto", "utilizar"]
       - match:
           title: Соедините пары
           pairs:
@@ -1062,6 +1629,50 @@ lessons:
           items:
             - "La mezquita está al fondo de esta avenida. — Мечеть находится в конце этого проспекта."
             - "Sin permiso no se puede entrar en este local. — Без разрешения нельзя входить в это помещение."
+
+  - id: escucha_vocab_orientacion_a2
+    kind: practice
+    supplemental: true
+    title: "На слух · В банке"
+    goal: "понять реплики на тему «В банке»"
+    version: 2
+    blocks:
+      - tip: "Junto a указывает соседство, al fondo — положение в глубине помещения."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "El quiosco está junto a la salida del metro."
+              q: "Какой перевод подходит?"
+              options: "Киоск находится рядом с выходом из метро. | Туалеты находятся в конце справа. | Серая машина стояла сзади на улице."
+              noaudio: {"q": "Прочитайте: «El quiosco está junto a la salida del metro.» Какой перевод подходит?", "options": "Киоск находится рядом с выходом из метро. | Туалеты находятся в конце справа. | Серая машина стояла сзади на улице."}
+              explain: "El quiosco está junto a la salida del metro. — Киоск находится рядом с выходом из метро."
+            - say: "Los baños están al fondo a la derecha."
+              q: "Какой перевод подходит?"
+              options: "Туалеты находятся в конце справа. | Серая машина стояла сзади на улице. | Если проедешь остановку, придётся вернуться назад."
+              noaudio: {"q": "Прочитайте: «Los baños están al fondo a la derecha.» Какой перевод подходит?", "options": "Туалеты находятся в конце справа. | Серая машина стояла сзади на улице. | Если проедешь остановку, придётся вернуться назад."}
+              explain: "Los baños están al fondo a la derecha. — Туалеты находятся в конце справа."
+            - say: "El coche gris estaba atrás en la calle."
+              q: "Какой перевод подходит?"
+              options: "Серая машина стояла сзади на улице. | Если проедешь остановку, придётся вернуться назад. | Введи свой ПИН-код в банкомате."
+              noaudio: {"q": "Прочитайте: «El coche gris estaba atrás en la calle.» Какой перевод подходит?", "options": "Серая машина стояла сзади на улице. | Если проедешь остановку, придётся вернуться назад. | Введи свой ПИН-код в банкомате."}
+              explain: "El coche gris estaba atrás en la calle. — Серая машина стояла сзади на улице."
+            - say: "Si te pasas la parada, tienes que volver para atrás."
+              q: "Какой перевод подходит?"
+              options: "Если проедешь остановку, придётся вернуться назад. | Введи свой ПИН-код в банкомате. | Ты можешь пользоваться этой картой во всём метро."
+              noaudio: {"q": "Прочитайте: «Si te pasas la parada, tienes que volver para atrás.» Какой перевод подходит?", "options": "Если проедешь остановку, придётся вернуться назад. | Введи свой ПИН-код в банкомате. | Ты можешь пользоваться этой картой во всём метро."}
+              explain: "Si te pasas la parada, tienes que volver para atrás. — Если проедешь остановку, придётся вернуться назад."
+            - say: "Escribe tu número secreto en el cajero automático."
+              q: "Какой перевод подходит?"
+              options: "Введи свой ПИН-код в банкомате. | Ты можешь пользоваться этой картой во всём метро. | Киоск находится рядом с выходом из метро."
+              noaudio: {"q": "Прочитайте: «Escribe tu número secreto en el cajero automático.» Какой перевод подходит?", "options": "Введи свой ПИН-код в банкомате. | Ты можешь пользоваться этой картой во всём метро. | Киоск находится рядом с выходом из метро."}
+              explain: "Escribe tu número secreto en el cajero automático. — Введи свой ПИН-код в банкомате."
+            - say: "Puedes utilizar esta tarjeta en todo el metro."
+              q: "Какой перевод подходит?"
+              options: "Ты можешь пользоваться этой картой во всём метро. | Киоск находится рядом с выходом из метро. | Туалеты находятся в конце справа."
+              noaudio: {"q": "Прочитайте: «Puedes utilizar esta tarjeta en todo el metro.» Какой перевод подходит?", "options": "Ты можешь пользоваться этой картой во всём метро. | Киоск находится рядом с выходом из метро. | Туалеты находятся в конце справа."}
+              explain: "Puedes utilizar esta tarjeta en todo el metro. — Ты можешь пользоваться этой картой во всём метро."
 
   - id: quiz
     kind: quiz

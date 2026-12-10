@@ -50,7 +50,13 @@ lessons:
             - q: "Куда Лусия зовёт его сегодня вечером?"
               options: "Al cine. | A un concierto. | A una exposición."
               explain: "Lucía: Tengo dos entradas para el cine esta noche."
-      - learn: [apetecer, "es que…", "¡qué pena!", "¿por qué no…?", de acuerdo, la llamada]
+      - learn: ["apetecer", "es que…", "¡qué pena!"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["apetecer — хотеться (как gustar: me apetece)", "es que… — дело в том, что…; просто…", "¡qué pena! — как жаль!"]
+      - learn: ["¿por qué no…?", "de acuerdo", "la llamada"]
       - choose:
           title: Детали разговора
           source: cine
@@ -242,6 +248,45 @@ lessons:
         explain: "¿Qué tal si + глагол?"
         skill: proponer
 
+  - id: uso_de_viaje_drill_viaje
+    kind: practice
+    supplemental: true
+    title: "Советы путешественнику"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["afuera"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Prefiero ___ a Madrid. (летать)"
+              a: "volar"
+              explain: "Prefiero volar a Madrid."
+            - q: "Tenemos que ___ para comer. (останавливаться)"
+              a: "parar"
+              explain: "Tenemos que parar para comer."
+            - q: "¿Cuánto podemos ___ en llegar? (тратить время (tardar en), задерживаться)"
+              a: "tardar"
+              explain: "¿Cuánto podemos tardar en llegar?"
+            - q: "¿Me puedes ___ al hotel? (сопровождать, провожать)"
+              a: "acompañar"
+              explain: "¿Me puedes acompañar al hotel?"
+            - q: "Llevo una ___ para el viaje. (фотоаппарат)"
+              a: "cámara fotográfica"
+              explain: "Llevo una cámara fotográfica para el viaje."
+            - q: "Es un pueblo muy ___. (туристический)"
+              a: "turístico"
+              explain: "Es un pueblo muy turístico."
+            - q: "Hay montañas ___ del lago. (вокруг)"
+              a: "alrededor"
+              explain: "Hay montañas alrededor del lago."
+            - q: "Мы живём на окраине города. Впишите выражение с артиклем. Vivimos en ___ de la ciudad. (пригород, окраина (afuera — снаружи))"
+              a: "las afueras"
+              explain: "Vivimos en las afueras de la ciudad."
+
   - id: quedar
     kind: grammar
     title: "¿Dónde y a qué hora quedamos?"
@@ -255,7 +300,13 @@ lessons:
       - "❌ cancelar [канθэла́р] — отменить :: Tengo que cancelar la cita. — Мне нужно отменить встречу."
       - "🤝 quedar con [кэда́р кон] — договориться встретиться (с кем-то) :: He quedado con Ana. — У меня встреча с Аной."
     blocks:
-      - learn: ["¿te viene bien…?", nos vemos, la cita, puntual, cancelar, quedar con]
+      - learn: ["¿te viene bien…?", "nos vemos", "la cita"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["¿te viene bien…? — тебе удобно…?", "nos vemos — увидимся", "la cita — встреча (по договорённости); приём (у врача)"]
+      - learn: ["puntual", "cancelar", "quedar con"]
       - table:
           id: quedar
           title: "Quedar: когда, где и с кем"
@@ -351,6 +402,35 @@ lessons:
       - q: "Pablo siempre llega a la hora: es muy ___."
         options: "puntual | tarde | ocupado"
         explain: "Приходит вовремя — puntual."
+
+  - id: repaso_como_era_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · движение машин · плохой"
+    goal: "использовать знакомые слова темы «Cómo era — каким всё было»"
+    version: 2
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Сейчас очень много машин. Ahora hay mucho ___."
+              a: "tráfico"
+              format: "только пропущенное слово или выражение"
+              explain: "Ahora hay mucho tráfico. — Сейчас очень много машин."
+            - q: "На моей улице было много деревьев. En mi calle había muchos ___."
+              a: "árboles"
+              format: "только пропущенное слово или выражение"
+              explain: "En mi calle había muchos árboles. — На моей улице было много деревьев."
+            - q: "Автобус медленнее, чем метро. El autobús es más ___ que el metro."
+              a: "lento"
+              format: "только пропущенное слово или выражение"
+              explain: "El autobús es más lento que el metro. — Автобус медленнее, чем метро."
+            - q: "Кофе здесь плохой. El café de aquí es ___."
+              a: "malo"
+              format: "только пропущенное слово или выражение"
+              explain: "El café de aquí es malo. — Кофе здесь плохой."
 
   - id: ahora_mismo
     kind: grammar
@@ -460,6 +540,94 @@ lessons:
         explain: "Я тебя не слышу — no te oigo."
         skill: estar_ahora
 
+  - id: uso_mercado_vocab_marisco_carne
+    kind: practice
+    supplemental: true
+    title: "Заказываем ужин"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["encargamos"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "¿Hay ___ fresco hoy? (морепродукты)"
+              a: "marisco"
+              explain: "¿Hay marisco fresco hoy?"
+            - q: "Pido un ___ a la plancha. (кальмар)"
+              a: "calamar"
+              explain: "Pido un calamar a la plancha."
+            - q: "¿Me deja probar una ___? (креветка)"
+              a: "gamba"
+              explain: "¿Me deja probar una gamba?"
+            - q: "Para dos personas, medio kilo de ___. (лосось)"
+              a: "salmón"
+              explain: "Para dos personas, medio kilo de salmón."
+            - q: "El filete de ___ es para mi padre. (телятина)"
+              a: "ternera"
+              explain: "El filete de ternera es para mi padre."
+            - q: "Corto el ___ para el bocadillo. (чорисо (копчёная колбаса))"
+              a: "chorizo"
+              explain: "Corto el chorizo para el bocadillo."
+            - q: "Quiero una ___ con pan. (сосиска)"
+              a: "salchicha"
+              explain: "Quiero una salchicha con pan."
+            - q: "По воскресеньям мы заказываем запечённого цыплёнка. Los domingos encargamos un ___. (жареный цыплёнок)"
+              a: "pollo asado"
+              explain: "Los domingos encargamos un pollo asado."
+      - write:
+          title: "Ответьте собеседнику"
+          format: "реплика целиком"
+          free: true
+          rule: none
+          items:
+            - q: "Друг спрашивает, что вы купили к ужину. Напишите «Я купил лосося на ужин»."
+              a: "He comprado salmón para la cena | Compré salmón para la cena | Yo he comprado salmón para la cena | Yo compré salmón para la cena"
+              explain: "Для обозначения цели используйте para la cena."
+              mistakes: {"compré salmón por la cena": "Для обозначения цели используйте para la cena."}
+
+  - id: repaso_como_era_4
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · усы · прямой"
+    goal: "использовать знакомые слова темы «Cómo era — каким всё было»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "Tenía el pelo rizado."
+              q: "Выберите значение."
+              options: "У меня были кудрявые волосы. | усы | лысый"
+              noaudio: {"q": "Прочитайте «Tenía el pelo rizado.». Выберите значение.", "options": "У меня были кудрявые волосы. | усы | лысый"}
+              explain: "Tenía el pelo rizado. — У меня были кудрявые волосы."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Папа носил усы. Mi padre llevaba ___."
+              a: "bigote"
+              format: "только пропущенное слово или выражение"
+              explain: "Mi padre llevaba bigote. — Папа носил усы."
+            - q: "Сейчас мой дядя лысый. Ahora mi tío está ___."
+              a: "calvo"
+              format: "только пропущенное слово или выражение"
+              explain: "Ahora mi tío está calvo. — Сейчас мой дядя лысый."
+            - q: "У меня были кудрявые волосы. Tenía el pelo ___."
+              a: "rizado"
+              format: "только пропущенное слово или выражение"
+              explain: "Tenía el pelo rizado. — У меня были кудрявые волосы."
+            - q: "Сейчас у меня прямые волосы. Ahora tengo el pelo ___."
+              a: "liso"
+              format: "только пропущенное слово или выражение"
+              explain: "Ahora tengo el pelo liso. — Сейчас у меня прямые волосы."
+
   - id: lectura
     kind: reading
     title: "Mensajes del grupo"
@@ -567,6 +735,78 @@ lessons:
                   any: [es que, porque, qué tal si, por qué no, te apetece, os apetece, quedamos]
               sample: "¡Hola a todos! El sábado por la tarde no puedo: es que tengo que trabajar. ¿Por qué no quedamos el domingo? ¿Os apetece ir a la playa?"
               sample_ru: "Всем привет! В субботу после обеда не могу: мне нужно работать. Может, встретимся в воскресенье? Хотите на пляж?"
+
+  - id: uso_mercado_vocab_dulces_bebidas
+    kind: practice
+    supplemental: true
+    title: "Празднуем день рождения"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["Mojo", "Brindamos"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Para el cumpleaños pedimos una ___. (торт, пирог)"
+              a: "tarta"
+              explain: "Para el cumpleaños pedimos una tarta."
+            - q: "Solo quiero un ___ de chocolate. (шоколадная конфета)"
+              a: "bombón"
+              explain: "Solo quiero un bombón de chocolate."
+            - q: "El helado es de ___. (ваниль)"
+              a: "vainilla"
+              explain: "El helado es de vainilla."
+            - q: "Tomo el té con ___. (мёд)"
+              a: "miel"
+              explain: "Tomo el té con miel."
+            - q: "Я макаю чурро в шоколад. Mojo un ___ en el chocolate. (чурро (испанский хворост))"
+              a: "churro"
+              explain: "Mojo un churro en el chocolate."
+            - q: "De postre quiero un ___. (флан (карамельный пудинг))"
+              a: "flan"
+              explain: "De postre quiero un flan."
+            - q: "Мы поднимаем бокалы с шампанским. Brindamos con ___. (шампанское)"
+              a: "champán"
+              explain: "Brindamos con champán."
+            - q: "En el bar pido una ___. (кружка разливного пива)"
+              a: "caña"
+              explain: "En el bar pido una caña."
+
+  - id: repaso_como_era_6
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · огромный · воздух"
+    goal: "использовать знакомые слова темы «Cómo era — каким всё было»"
+    version: 2
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Теперь мой город огромный. Ahora mi ciudad es ___."
+              a: "enorme"
+              format: "только пропущенное слово или выражение"
+              explain: "Ahora mi ciudad es enorme. — Теперь мой город огромный."
+            - q: "Там много небоскрёбов. Hay muchos ___."
+              a: "rascacielos"
+              format: "только пропущенное слово или выражение"
+              explain: "Hay muchos rascacielos. — Там много небоскрёбов."
+            - q: "У моих родителей ресторан в торговом центре. Mis padres tienen un restaurante en un ___."
+              a: "centro comercial"
+              format: "только пропущенное слово или выражение"
+              explain: "Mis padres tienen un restaurante en un centro comercial. — У моих родителей ресторан в торговом центре."
+            - q: "В городе сильно загрязнён воздух. En la ciudad hay mucha ___."
+              a: "contaminación"
+              format: "только пропущенное слово или выражение"
+              explain: "En la ciudad hay mucha contaminación. — В городе сильно загрязнён воздух."
+            - q: "Воздух не такой чистый, как раньше. ___ no está tan limpio como antes."
+              a: "El aire"
+              format: "только пропущенное слово или выражение"
+              explain: "El aire no está tan limpio como antes. — Воздух не такой чистый, как раньше."
 
   - id: mision
     kind: practice
@@ -684,7 +924,13 @@ lessons:
       - "🍕 compartir [компарти́р] — делиться, разделять :: Vamos a compartir una pizza y unas tapas. — Давай разделим пиццу и тапас на двоих."
     blocks:
       - "Договариваемся о встречах и проводим время с друзьями: собрание, приглашение, поболтать, поделиться и попрощаться."
-      - learn: [la reunión, reunirse, la invitación, aceptar, ofrecer, charlar, despedirse, compartir]
+      - learn: ["la reunión", "reunirse", "la invitación", "aceptar"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["la reunión — собрание, встреча", "reunirse — собираться, встречаться", "la invitación — приглашение", "aceptar — принимать (приглашение, предложение)"]
+      - learn: ["ofrecer", "charlar", "despedirse", "compartir"]
       - match:
           title: Соедините пары
           pairs:
@@ -726,6 +972,182 @@ lessons:
               a: "Gracias por la invitación | Muchas gracias por la invitación"
               explain: "La invitación — приглашение."
 
+  - id: repaso_que_paso_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · украсть · тогда"
+    goal: "использовать знакомые слова темы «¿Qué pasó? — что случилось»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "Me robaron la cartera."
+              q: "Выберите значение."
+              options: "У меня украли кошелёк. | полиция | вдруг"
+              noaudio: {"q": "Прочитайте «Me robaron la cartera.». Выберите значение.", "options": "У меня украли кошелёк. | полиция | вдруг"}
+              explain: "Me robaron la cartera. — У меня украли кошелёк."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "У меня украли кошелёк. Me ___ la cartera."
+              a: "robaron"
+              format: "только пропущенное слово или выражение"
+              explain: "Me robaron la cartera. — У меня украли кошелёк."
+            - q: "Я пошёл в полицию. Fui a ___."
+              a: "la policía"
+              format: "только пропущенное слово или выражение"
+              explain: "Fui a la policía. — Я пошёл в полицию."
+            - q: "Вдруг я увидел Пабло. ___, vi a Pablo."
+              a: "De repente"
+              format: "только пропущенное слово или выражение"
+              explain: "De repente, vi a Pablo. — Вдруг я увидел Пабло."
+            - q: "Тогда я позвонил маме. ___ llamé a mi madre."
+              a: "Entonces"
+              format: "только пропущенное слово или выражение"
+              explain: "Entonces llamé a mi madre. — Тогда я позвонил маме."
+
+  - id: escucha_vocab_reunion_llamada
+    kind: practice
+    supplemental: true
+    title: "На слух · Договариваемся о встрече"
+    goal: "понять реплики на тему «Договариваемся о встрече»"
+    version: 2
+    blocks:
+      - tip: "Reunión — сама встреча, reunirse — встретиться. В приглашении обычно нужны время и место."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Hoy tengo una reunión a las cinco."
+              q: "Какой перевод подходит?"
+              options: "Сегодня у меня встреча в пять. | По субботам мы собираемся дома у Аны. | Спасибо за приглашение на праздник."
+              noaudio: {"q": "Прочитайте: «Hoy tengo una reunión a las cinco.» Какой перевод подходит?", "options": "Сегодня у меня встреча в пять. | По субботам мы собираемся дома у Аны. | Спасибо за приглашение на праздник."}
+              explain: "Hoy tengo una reunión a las cinco. — Сегодня у меня встреча в пять."
+            - say: "Los sábados nos reunimos en casa de Ana."
+              q: "Какой перевод подходит?"
+              options: "По субботам мы собираемся дома у Аны. | Спасибо за приглашение на праздник. | Я с удовольствием принял его приглашение."
+              noaudio: {"q": "Прочитайте: «Los sábados nos reunimos en casa de Ana.» Какой перевод подходит?", "options": "По субботам мы собираемся дома у Аны. | Спасибо за приглашение на праздник. | Я с удовольствием принял его приглашение."}
+              explain: "Los sábados nos reunimos en casa de Ana. — По субботам мы собираемся дома у Аны."
+            - say: "Gracias por la invitación a la fiesta."
+              q: "Какой перевод подходит?"
+              options: "Спасибо за приглашение на праздник. | Я с удовольствием принял его приглашение. | Нам всегда предлагают кофе, когда мы приходим."
+              noaudio: {"q": "Прочитайте: «Gracias por la invitación a la fiesta.» Какой перевод подходит?", "options": "Спасибо за приглашение на праздник. | Я с удовольствием принял его приглашение. | Нам всегда предлагают кофе, когда мы приходим."}
+              explain: "Gracias por la invitación a la fiesta. — Спасибо за приглашение на праздник."
+            - say: "Acepté su invitación con mucho gusto."
+              q: "Какой перевод подходит?"
+              options: "Я с удовольствием принял его приглашение. | Нам всегда предлагают кофе, когда мы приходим. | Мы договорились выпить кофе и немного поболтать."
+              noaudio: {"q": "Прочитайте: «Acepté su invitación con mucho gusto.» Какой перевод подходит?", "options": "Я с удовольствием принял его приглашение. | Нам всегда предлагают кофе, когда мы приходим. | Мы договорились выпить кофе и немного поболтать."}
+              explain: "Acepté su invitación con mucho gusto. — Я с удовольствием принял его приглашение."
+            - say: "Siempre nos ofrecen café cuando llegamos."
+              q: "Какой перевод подходит?"
+              options: "Нам всегда предлагают кофе, когда мы приходим. | Мы договорились выпить кофе и немного поболтать. | Перед уходом мы попрощались со всеми."
+              noaudio: {"q": "Прочитайте: «Siempre nos ofrecen café cuando llegamos.» Какой перевод подходит?", "options": "Нам всегда предлагают кофе, когда мы приходим. | Мы договорились выпить кофе и немного поболтать. | Перед уходом мы попрощались со всеми."}
+              explain: "Siempre nos ofrecen café cuando llegamos. — Нам всегда предлагают кофе, когда мы приходим."
+            - say: "Quedamos para tomar un café y charlar un rato."
+              q: "Какой перевод подходит?"
+              options: "Мы договорились выпить кофе и немного поболтать. | Перед уходом мы попрощались со всеми. | Давай разделим пиццу и тапас на двоих."
+              noaudio: {"q": "Прочитайте: «Quedamos para tomar un café y charlar un rato.» Какой перевод подходит?", "options": "Мы договорились выпить кофе и немного поболтать. | Перед уходом мы попрощались со всеми. | Давай разделим пиццу и тапас на двоих."}
+              explain: "Quedamos para tomar un café y charlar un rato. — Мы договорились выпить кофе и немного поболтать."
+            - say: "Antes de salir, nos despedimos de todos."
+              q: "Какой перевод подходит?"
+              options: "Перед уходом мы попрощались со всеми. | Давай разделим пиццу и тапас на двоих. | Сегодня у меня встреча в пять."
+              noaudio: {"q": "Прочитайте: «Antes de salir, nos despedimos de todos.» Какой перевод подходит?", "options": "Перед уходом мы попрощались со всеми. | Давай разделим пиццу и тапас на двоих. | Сегодня у меня встреча в пять."}
+              explain: "Antes de salir, nos despedimos de todos. — Перед уходом мы попрощались со всеми."
+            - say: "Vamos a compartir una pizza y unas tapas."
+              q: "Какой перевод подходит?"
+              options: "Давай разделим пиццу и тапас на двоих. | Сегодня у меня встреча в пять. | По субботам мы собираемся дома у Аны."
+              noaudio: {"q": "Прочитайте: «Vamos a compartir una pizza y unas tapas.» Какой перевод подходит?", "options": "Давай разделим пиццу и тапас на двоих. | Сегодня у меня встреча в пять. | По субботам мы собираемся дома у Аны."}
+              explain: "Vamos a compartir una pizza y unas tapas. — Давай разделим пиццу и тапас на двоих."
+
+  - id: uso_de_pequeno_vocab_insectos_ocio
+    kind: practice
+    supplemental: true
+    title: "Летние привычки"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["paisaje", "pescar"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Una mosca es un ___. (насекомое)"
+              a: "insecto"
+              explain: "Una mosca es un insecto."
+            - q: "Hay una ___ en mi vaso. (муха)"
+              a: "mosca"
+              explain: "Hay una mosca en mi vaso."
+            - q: "De pequeño ___ pasar agosto allí. (иметь обыкновение, обычно делать)"
+              a: "solía"
+              explain: "De pequeño solía pasar agosto allí."
+            - q: "___ íbamos los domingos. (обычно, как правило)"
+              a: "generalmente"
+              explain: "generalmente íbamos los domingos."
+            - q: "___, los niños preferían el río. (в целом, вообще)"
+              a: "en general"
+              explain: "en general, los niños preferían el río."
+            - q: "Íbamos al pueblo para ___. (отлично проводить время)"
+              a: "pasarlo bien"
+              explain: "Íbamos al pueblo para pasarlo bien."
+            - q: "A mi abuelo le gustaba ___. (ездить на рыбалку)"
+              a: "ir de pesca | ir a pescar"
+              explain: "A mi abuelo le gustaba ir de pesca."
+            - q: "Я предпочитал фотографировать пейзаж. Yo prefería ___ del paisaje. (фотографировать)"
+              a: "sacar fotografías | sacar fotos | hacer fotos"
+              explain: "Yo prefería sacar fotografías del paisaje."
+
+  - id: repaso_que_paso_3
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · мокрый · ответить"
+    goal: "использовать знакомые слова темы «¿Qué pasó? — что случилось»"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          free: true
+          rule: none
+          items:
+            - say: "Llegué a casa muy mojado."
+              q: "Выберите значение."
+              options: "Я пришёл домой совсем мокрый. | звонок (в дверь) | пока, в то время как"
+              noaudio: {"q": "Прочитайте «Llegué a casa muy mojado.». Выберите значение.", "options": "Я пришёл домой совсем мокрый. | звонок (в дверь) | пока, в то время как"}
+              explain: "Llegué a casa muy mojado. — Я пришёл домой совсем мокрый."
+            - say: "No contesté el teléfono."
+              q: "Выберите значение."
+              options: "Я не ответил на звонок. | мокрый | звонок (в дверь)"
+              noaudio: {"q": "Прочитайте «No contesté el teléfono.». Выберите значение.", "options": "Я не ответил на звонок. | мокрый | звонок (в дверь)"}
+              explain: "No contesté el teléfono. — Я не ответил на звонок."
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Я пришёл домой совсем мокрый. Llegué a casa muy ___."
+              a: "mojado"
+              format: "только пропущенное слово или выражение"
+              explain: "Llegué a casa muy mojado. — Я пришёл домой совсем мокрый."
+            - q: "Вдруг позвонили в дверь. De repente sonó ___."
+              a: "el timbre"
+              format: "только пропущенное слово или выражение"
+              explain: "De repente sonó el timbre. — Вдруг позвонили в дверь."
+            - q: "Пока я готовил, я слушал музыку. ___ cocinaba, escuchaba música."
+              a: "Mientras"
+              format: "только пропущенное слово или выражение"
+              explain: "Mientras cocinaba, escuchaba música. — Пока я готовил, я слушал музыку."
+            - q: "Я не ответил на звонок. No ___ el teléfono."
+              a: "contesté"
+              format: "только пропущенное слово или выражение"
+              explain: "No contesté el teléfono. — Я не ответил на звонок."
+
   - id: vocab_telefono_red
     kind: vocab
     title: "Телефон, интернет и прощание"
@@ -742,7 +1164,13 @@ lessons:
       - "👋 ya nos veremos [йа нос бэрэ́мос] — ещё увидимся :: ¡Hasta pronto, amigo, ya nos veremos! — До скорого, друг, ещё увидимся!"
     blocks:
       - "Звонки, пароли, принтер и две суперполезные фразы для друзей: **venir a buscarme** и **ya nos veremos**."
-      - learn: [marcar, el libro telefónico, la red, la contraseña, el teclado, imprimir, venir a buscarme, ya nos veremos]
+      - learn: ["marcar", "el libro telefónico", "la red", "la contraseña"]
+      - match:
+          title: "Проверьте первую группу слов"
+          free: true
+          rule: none
+          pairs: ["marcar — набирать номер", "el libro telefónico — телефонная книга", "la red — сеть (в т. ч. интернет)", "la contraseña — пароль"]
+      - learn: ["el teclado", "imprimir", "venir a buscarme", "ya nos veremos"]
       - match:
           title: Соедините пары
           pairs:
@@ -783,6 +1211,133 @@ lessons:
             - q: "Я забыл пароль."
               a: "Olvidé la contraseña | He olvidado la contraseña"
               explain: "La contraseña — пароль."
+
+  - id: escucha_vocab_telefono_red
+    kind: practice
+    supplemental: true
+    title: "На слух · Разговор по телефону"
+    goal: "понять реплики на тему «Разговор по телефону»"
+    version: 2
+    blocks:
+      - tip: "Contraseña нужна для входа, teclado — для набора. Ya nos veremos удобно сказать в конце разговора."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: "none"
+          items:
+            - say: "Voy a marcar un número nuevo en el móvil."
+              q: "Какой перевод подходит?"
+              options: "Я сейчас наберу новый номер на телефоне. | Раньше мы искали номер в телефонной книге. | Сегодня сеть в офисе работает очень медленно."
+              noaudio: {"q": "Прочитайте: «Voy a marcar un número nuevo en el móvil.» Какой перевод подходит?", "options": "Я сейчас наберу новый номер на телефоне. | Раньше мы искали номер в телефонной книге. | Сегодня сеть в офисе работает очень медленно."}
+              explain: "Voy a marcar un número nuevo en el móvil. — Я сейчас наберу новый номер на телефоне."
+            - say: "Antes buscábamos el número en el libro telefónico."
+              q: "Какой перевод подходит?"
+              options: "Раньше мы искали номер в телефонной книге. | Сегодня сеть в офисе работает очень медленно. | Я забыл пароль от своей электронной почты."
+              noaudio: {"q": "Прочитайте: «Antes buscábamos el número en el libro telefónico.» Какой перевод подходит?", "options": "Раньше мы искали номер в телефонной книге. | Сегодня сеть в офисе работает очень медленно. | Я забыл пароль от своей электронной почты."}
+              explain: "Antes buscábamos el número en el libro telefónico. — Раньше мы искали номер в телефонной книге."
+            - say: "Hoy la red de la oficina va muy lenta."
+              q: "Какой перевод подходит?"
+              options: "Сегодня сеть в офисе работает очень медленно. | Я забыл пароль от своей электронной почты. | Я пишу сообщение на новой клавиатуре."
+              noaudio: {"q": "Прочитайте: «Hoy la red de la oficina va muy lenta.» Какой перевод подходит?", "options": "Сегодня сеть в офисе работает очень медленно. | Я забыл пароль от своей электронной почты. | Я пишу сообщение на новой клавиатуре."}
+              explain: "Hoy la red de la oficina va muy lenta. — Сегодня сеть в офисе работает очень медленно."
+            - say: "Olvidé la contraseña de mi correo electrónico."
+              q: "Какой перевод подходит?"
+              options: "Я забыл пароль от своей электронной почты. | Я пишу сообщение на новой клавиатуре. | Мне нужно распечатать билеты на поезд перед выходом."
+              noaudio: {"q": "Прочитайте: «Olvidé la contraseña de mi correo electrónico.» Какой перевод подходит?", "options": "Я забыл пароль от своей электронной почты. | Я пишу сообщение на новой клавиатуре. | Мне нужно распечатать билеты на поезд перед выходом."}
+              explain: "Olvidé la contraseña de mi correo electrónico. — Я забыл пароль от своей электронной почты."
+            - say: "Estoy escribiendo un mensaje en el teclado nuevo."
+              q: "Какой перевод подходит?"
+              options: "Я пишу сообщение на новой клавиатуре. | Мне нужно распечатать билеты на поезд перед выходом. | Можешь заехать за мной на вокзал в восемь?"
+              noaudio: {"q": "Прочитайте: «Estoy escribiendo un mensaje en el teclado nuevo.» Какой перевод подходит?", "options": "Я пишу сообщение на новой клавиатуре. | Мне нужно распечатать билеты на поезд перед выходом. | Можешь заехать за мной на вокзал в восемь?"}
+              explain: "Estoy escribiendo un mensaje en el teclado nuevo. — Я пишу сообщение на новой клавиатуре."
+            - say: "Necesito imprimir los billetes del tren antes de salir."
+              q: "Какой перевод подходит?"
+              options: "Мне нужно распечатать билеты на поезд перед выходом. | Можешь заехать за мной на вокзал в восемь? | До скорого, друг, ещё увидимся!"
+              noaudio: {"q": "Прочитайте: «Necesito imprimir los billetes del tren antes de salir.» Какой перевод подходит?", "options": "Мне нужно распечатать билеты на поезд перед выходом. | Можешь заехать за мной на вокзал в восемь? | До скорого, друг, ещё увидимся!"}
+              explain: "Necesito imprimir los billetes del tren antes de salir. — Мне нужно распечатать билеты на поезд перед выходом."
+            - say: "¿Puedes venir a buscarme a la estación a las ocho?"
+              q: "Какой перевод подходит?"
+              options: "Можешь заехать за мной на вокзал в восемь? | До скорого, друг, ещё увидимся! | Я сейчас наберу новый номер на телефоне."
+              noaudio: {"q": "Прочитайте: «¿Puedes venir a buscarme a la estación a las ocho?» Какой перевод подходит?", "options": "Можешь заехать за мной на вокзал в восемь? | До скорого, друг, ещё увидимся! | Я сейчас наберу новый номер на телефоне."}
+              explain: "¿Puedes venir a buscarme a la estación a las ocho? — Можешь заехать за мной на вокзал в восемь?"
+            - say: "¡Hasta pronto, amigo, ya nos veremos!"
+              q: "Какой перевод подходит?"
+              options: "До скорого, друг, ещё увидимся! | Я сейчас наберу новый номер на телефоне. | Раньше мы искали номер в телефонной книге."
+              noaudio: {"q": "Прочитайте: «¡Hasta pronto, amigo, ya nos veremos!» Какой перевод подходит?", "options": "До скорого, друг, ещё увидимся! | Я сейчас наберу новый номер на телефоне. | Раньше мы искали номер в телефонной книге."}
+              explain: "¡Hasta pronto, amigo, ya nos veremos! — До скорого, друг, ещё увидимся!"
+
+  - id: repaso_que_paso_5
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · будильник · входить"
+    goal: "использовать знакомые слова темы «¿Qué pasó? — что случилось»"
+    version: 2
+    allow: ["do"]
+    blocks:
+      - write:
+          title: "Восстановите слово или выражение"
+          free: true
+          rule: none
+          items:
+            - q: "Будильник не зазвонил. ___ no sonó."
+              a: "El despertador"
+              format: "только пропущенное слово или выражение"
+              explain: "El despertador no sonó. — Будильник не зазвонил."
+            - q: "После ужина ребёнок начал засыпать. Después de cenar el niño empezó a ___."
+              a: "dormirse"
+              format: "только пропущенное слово или выражение"
+              explain: "Después de cenar el niño empezó a dormirse."
+            - q: "У меня был важный экзамен. Tenía un examen ___."
+              a: "importante"
+              format: "только пропущенное слово или выражение"
+              explain: "Tenía un examen importante. — У меня был важный экзамен."
+            - q: "Это был ужасный день. Fue un día ___."
+              a: "horrible"
+              format: "только пропущенное слово или выражение"
+              explain: "Fue un día horrible. — Это был ужасный день."
+            - q: "Я вошёл в аудиторию. ___ en la clase."
+              a: "Entré"
+              format: "только пропущенное слово или выражение"
+              explain: "Entré en la clase. — Я вошёл в аудиторию."
+
+  - id: uso_que_paso_vocab_reacciones_pasado
+    kind: practice
+    supplemental: true
+    title: "Опоздание на поезд"
+    goal: "восстановить пропущенные слова в репликах"
+    version: 2
+    allow: ["oyera"]
+    blocks:
+      - write:
+          title: "Впишите пропуск по русской подсказке"
+          format: "только пропущенное слово или выражение"
+          free: true
+          rule: "none"
+          items:
+            - q: "Мне пришлось закричать, чтобы меня услышали. Tuve que ___ para que me oyera. (кричать)"
+              a: "gritar"
+              explain: "Tuve que gritar para que me oyera."
+            - q: "La niña empezó a ___. (плакать)"
+              a: "llorar"
+              explain: "La niña empezó a llorar."
+            - q: "Quería ___ el regalo. (прятать)"
+              a: "esconder"
+              explain: "Quería esconder el regalo."
+            - q: "Es fácil ___ de calle. (ошибаться)"
+              a: "equivocarse"
+              explain: "Es fácil equivocarse de calle."
+            - q: "Con tanta ___ olvidé las llaves. (спешка)"
+              a: "prisa"
+              explain: "Con tanta prisa olvidé las llaves."
+            - q: "Sal temprano para no ___. (спешить)"
+              a: "tener prisa"
+              explain: "Sal temprano para no tener prisa."
+            - q: "El tren ya sale. Camina ___. (быстро, в спешке)"
+              a: "de prisa"
+              explain: "El tren ya sale. Camina de prisa."
+            - q: "Ya empieza a ___ y queda mucho camino. (становиться поздно, вечереть)"
+              a: "hacerse tarde"
+              explain: "Ya empieza a hacerse tarde y queda mucho camino."
 
   - id: drill_quedamos
     kind: practice
