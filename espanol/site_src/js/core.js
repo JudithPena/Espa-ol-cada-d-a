@@ -241,7 +241,6 @@ const levelStart = i => i > 0 && levelOf(i) !== levelOf(i - 1) && !["A0", "A1"].
 const isOpen = i => !unitClosed(i) && (ownerAccess || COURSE.preview || i === 0 || isDone(i - 1) || isDone(i) || levelStart(i));
 const currentIndex = () => { const i = LESSONS.findIndex((_, k) => !isDone(k)); return i < 0 ? LESSONS.length - 1 : i; };
 const knownPool = upto => [...WORDS.values()].filter(w => w.li <= upto);
-const dueWords = () => { const t = dayNum(); return Object.entries(P.words).filter(([es, s]) => s.due <= t && WORDS.has(es)).map(([es]) => WORDS.get(es)); };
 const streakNow = () => { const s = P.streak; const t = dayNum(); return s.last && t - dayNum(s.last) <= 1 ? s.n : 0; };
 const todayXP = () => P.days[dayStr()] || 0;
 

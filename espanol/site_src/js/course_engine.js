@@ -348,12 +348,6 @@ function reshuffle(st) {
   const order = shuffle(st.options.map((_, k) => k));
   return { options: order.map(k => st.options[k]), plain: st.plain && order.map(k => st.plain[k]), correct: order.indexOf(st.correct) };
 }
-// Навыки, которым пора повториться (уже начатые и пройденные уроками), — сначала самые просроченные.
-function dueSkills() {
-  const pool = new Set(skillPool().map(x => x.tag));
-  return Object.keys(SKILLS).filter(tag => P.skills[tag] && pool.has(tag) && P.skills[tag].due <= dayNum())
-    .sort((a, b) => P.skills[a].due - P.skills[b].due);
-}
 // Блок review в уроке: запланированное автором повторение навыков прошлых уроков (только самостоятельные задания).
 function reviewSteps(i, b) {
   const tags = b.skills.filter(tag => SKILLS[tag] && skillLesson(tag) >= 0 && skillLesson(tag) < i && skillDue(tag));
@@ -379,18 +373,6 @@ function updateSkills(outcomes) {
     r.seen = [...new Set([...list.map(o => o.key).filter(Boolean).map(keyHash), ...(r.seen || [])])].slice(0, 6);
     P.skills[tag] = r;
   }
-}
-// «Повторить» → «Фразы и конструкции»: до 10 заданий, не больше двух на навык.
-function startPhraseReview() {
-  if (COURSE.resources && dataWait([COURSE.resources.common, ...completedLevelRefs()], startPhraseReview)) return;
-  let tags = dueSkills();
-  if (!tags.length) tags = Object.keys(P.skills).filter(t => SKILLS[t]).sort((a, b) =>
-    (P.skills[b].err / Math.max(1, P.skills[b].ok + P.skills[b].err)) - (P.skills[a].err / Math.max(1, P.skills[a].ok + P.skills[a].err))).slice(0, 5);
-  const steps = pickSkillSteps(tags, 10, 2);
-  if (!steps.length) return toast("Пока нечего повторять");
-  balance(steps);
-  S = newSession({ kind: "review", pool: knownPool(LESSONS.length), steps });
-  render(); enterStep();
 }
 // Верный вариант не стоит на одной и той же позиции три вопроса подряд.
 function balance(steps) {
@@ -495,7 +477,7 @@ function startScript(i, opts) {
       continue;
     }
     const b = sc.ex;
-    if (b.bank) continue;   // банк повторения навыков — не в уроке, а в повторении (ENG-09)
+    if (b.bank) continue;   // банк заданий используется в блоках review других уроков
     if (b.t === "learn") { b.words.forEach(es => { const w = L.words.find(x => x.es === es); if (w) steps.push({ type: "word", word: w }); }); continue; }
     if (b.t === "recap") { steps.push(...recapSteps(i, b, asked)); continue; }
     if (b.t === "review") { steps.push(...reviewSteps(i, b)); continue; }
@@ -819,50 +801,6 @@ function startLesson(i, opts) {
 function quizRefs(L, i, st) {
   const q = L.quiz.find(x => x.q === st.q);
   return q ? { li: i, src: q.src, free: !!q.free, rule: q.rule || [], skill: q.skill || [], key: `${L.id}|${norm(q.q)}` } : { li: i };
-}
-// Повторение слов (аудит MYTHOS, ENG-10): ступени 0–1 — «Что значит?», 2 — «Как по-испански?» или на слух, с 3-й —
-// ввод слова (существительное — с артиклем), иногда на слух. Ошибка снимает две ступени (grade).
-const ACC_OFF = { á: "a", é: "e", í: "i", ó: "o", ú: "u" };
-function wordAnswers(es) {
-  const out = new Set();
-  let parts = String(es).replace(/\s+/g, " ").trim().split(/\s+\/\s+/);             // «el profesor / la profesora»
-  const last = parts[parts.length - 1].split(" ");
-  if (parts.length > 1 && last.length > 1 && parts.slice(0, -1).every(p => !p.includes(" ")))   // «nos / os / les gusta»
-    parts = parts.map((p, k) => k === parts.length - 1 ? p : `${p} ${last.slice(1).join(" ")}`);
-  for (const part of parts) {
-    const art = part.match(/^(el\/la|los\/las|un\/una)\s+(.+)$/i);                    // «el/la estudiante»
-    if (art) { art[1].split("/").forEach(a => out.add(`${a} ${art[2]}`)); continue; }
-    const pl = part.match(/^(.+)os\/as$/);                                              // «doscientos/as»
-    if (pl) { out.add(pl[1] + "os"); out.add(pl[1] + "as"); continue; }
-    const pair = part.match(/^([^\s/]+)\/([^\s/]{2,})$/);                                // «este/esta», «aquel/aquella»
-    if (pair && !/^as?$/.test(pair[2])) { out.add(pair[1]); out.add(pair[2]); continue; }
-    const fem = part.match(/^(.*?)\/a$/);                                               // «encantado/a», «alemán/a»
-    if (fem) {
-      const m = fem[1];
-      out.add(m);
-      out.add(/o$/.test(m) ? m.slice(0, -1) + "a" : m.replace(/([áéíóú])([^aeiouáéíóú]*)$/, (_, v, c) => ACC_OFF[v] + c) + "a");
-      continue;
-    }
-    out.add(part);
-  }
-  return [...out];
-}
-function wordWrite(w) {
-  if (/\.\.\.|…/.test(w.es)) return null;     // «me llamo...», «¿Cómo se dice... en español?» — не для ввода
-  const noun = /^(el|la|los|las)[\s/]/i.test(w.es);
-  return { type: "write", word: w, q: `«${esc(w.ru)}» — по-испански`, a: wordAnswers(w.es), show: esc(w.es), accents: "soft",
-           format: noun ? "слово с артиклем" : "слово или фраза по-испански", mistakes: {}, key: `review|${norm(w.es)}`, skill: [] };
-}
-function startReview(list) {
-  const pool = knownPool(LESSONS.length);
-  const steps = shuffle(list).slice(0, 15).map(w => {
-    const st = P.words[w.es]?.s || 0;
-    if (st >= 3 && Math.random() >= .3) { const q = wordWrite(w); if (q) return q; }
-    return wordQuestion(w, pool, st >= 2 ? (Math.random() < .3 ? "listen" : "prod") : "rec");
-  }).filter(Boolean);
-  if (!steps.length) return toast("Пока нечего повторять");
-  S = newSession({ kind: "review", pool, steps });
-  render(); enterStep();
 }
 
 const isGraded = st => ["mc", "build", "mf", "write", "match", "sort", "compose"].includes(st.type);

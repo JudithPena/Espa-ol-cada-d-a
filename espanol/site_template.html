@@ -402,19 +402,9 @@ html[data-book-folio] .book-feedback[data-result=correct]{color:color-mix(in srg
 html[data-book-folio] .book-feedback[data-result=incorrect]{color:color-mix(in srgb,var(--bad) 65%,var(--ink))}
 html[data-book-folio] .book-finish {background:var(--surface);border:1px solid var(--folio-rule);border-radius:10px;padding:16px}
 html[data-book-folio] [data-book-progress] {font-weight:800;color:var(--folio-kicker);background:var(--folio-soft);padding:12px 14px;border-radius:8px}
-html[data-book-folio=words] main>.wrap {max-width:840px}
-html[data-book-folio=words] .panel {background:var(--folio-paper);border:1px solid var(--folio-rule);border-top:5px solid var(--accent);border-radius:4px 4px 16px 16px;padding:clamp(14px,3vw,28px);box-shadow:none;min-width:0}
-html[data-book-folio=words] .search {min-height:48px;background:var(--surface);border:1.5px solid var(--folio-rule);width:100%;color:var(--ink)}
-.book-folio-word-label{display:block;color:var(--ink);font-weight:750;font-size:14px;margin:12px 0 6px;line-height:1.4}
-html[data-book-folio=words] .wordlist li {grid-template-columns:44px minmax(0,1fr) auto;gap:12px;padding:14px 0;min-width:0;overflow-wrap:anywhere}
-html[data-book-folio=words] .wordlist .w .es {font-size:18px;font-weight:800;color:var(--folio-ink);margin-bottom:5px;overflow-wrap:anywhere}
-html[data-book-folio=words] .wordlist .w small {font-size:15px;line-height:1.5;color:var(--ink)}
-html[data-book-folio=words] .wordlist button {min-width:44px;min-height:44px;border-radius:8px}
-html[data-book-folio=words] .strength {display:grid;grid-template-columns:repeat(5,6px);gap:3px;align-items:end;justify-content:end}
-.book-folio-strength-number {grid-column:1/-1;font-size:12px;font-weight:700;color:var(--muted);text-align:center;white-space:nowrap}
 @container library (min-width:530px){html[data-book-folio] .book-intro:has(.book-cover-large){grid-template-columns:minmax(0,220px) minmax(0,1fr);align-items:center;justify-items:start;gap:28px}}
 @container book-folio (min-width:700px){html[data-book-folio=books][data-book-layout=folio] .book-folio-spread{grid-template-columns:minmax(0,1.62fr) minmax(240px,1fr);gap:28px;position:relative}html[data-book-folio=books][data-book-layout=folio] .book-folio-lexicon{grid-column:2;grid-row:1;position:absolute;inset:0;border-top:0;border-left:1px solid var(--folio-rule);padding:0 8px 0 20px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}html[data-book-folio=books][data-book-layout=folio] .book-folio-lexicon h4{position:sticky;top:0;background:var(--folio-paper);padding:0 0 10px;margin:0 0 2px;z-index:1}}
-@media(max-width:460px){html[data-book-folio] .mcard.book-card{grid-template-columns:76px minmax(0,1fr) 14px;gap:10px;min-height:130px}html[data-book-folio] .book-cover{width:76px;height:114px}html[data-book-folio=words] .wordlist li{grid-template-columns:44px minmax(0,1fr);gap:8px}html[data-book-folio=words] .strength{grid-column:2;justify-content:start}}
+@media(max-width:460px){html[data-book-folio] .mcard.book-card{grid-template-columns:76px minmax(0,1fr) 14px;gap:10px;min-height:130px}html[data-book-folio] .book-cover{width:76px;height:114px}}
 @media(prefers-reduced-motion:no-preference){html[data-book-folio] .book-card,html[data-book-folio] .book-read-toggle{transition:background-color .12s ease-out,border-color .12s ease-out}}
 /* Layout selection changes only CSS, so playback, focus and open details survive. */
 html[data-book-folio=books] .book-folio-layout {display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 18px}
@@ -456,12 +446,11 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 /* ---------- нижние вкладки */
 main { padding-block: 16px 110px; }
 .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: var(--surface); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px); }
-.tabs .wrap { display: grid; grid-template-columns: repeat(5, 1fr); }
-.tab { background: none; border: 0; padding: 8px 0 10px; display: grid; justify-items: center; gap: 2px; font-size: 12px; font-weight: 700; color: var(--muted); position: relative; }
+.tabs .wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tab { background: none; border: 0; padding: 8px 0 10px; display: grid; justify-items: center; gap: 2px; font-size: 12px; font-weight: 700; color: var(--muted); }
 .tab .ico { font-size: 20px; line-height: 1.2; filter: grayscale(1); opacity: .7; }
 .tab[aria-current="page"] { color: var(--accent); }
 .tab[aria-current="page"] .ico { filter: none; opacity: 1; }
-.badge { position: absolute; top: 4px; left: calc(50% + 8px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--bad); color: var(--on-accent); font-size: 11px; line-height: 18px; text-align: center; }
 
 /* ---------- кнопки */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 12px; padding: 13px 20px; font-weight: 800; font-size: 16px; background: var(--accent); color: var(--on-accent); box-shadow: 0 3px 0 rgb(0 0 0 / .18); transition: transform .08s; }
@@ -568,7 +557,6 @@ main > .wrap:has(> .course-folio-map) { max-width:872px; }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px; display: grid; gap: 12px; }
 .panel + .panel { margin-top: 14px; }
 .panel h2 { font-size: 18px; }
-.big-num { font-family: var(--display); font-size: 40px; font-weight: 700; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
 .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .stat { background: var(--sunken); border-radius: var(--r); padding: 12px 14px; }
 .stat b { display: block; font-family: var(--display); font-size: 22px; font-variant-numeric: tabular-nums; }
@@ -579,15 +567,6 @@ main > .wrap:has(> .course-folio-map) { max-width:872px; }
 .week .col.zero i { background: var(--line); }
 .week .col span { font-size: 11px; color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums; }
 .search { width: 100%; min-height: 48px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font: inherit; color: var(--ink); }
-.wordlist { list-style: none; margin: 0; padding: 0; display: grid; }
-.wordlist li { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
-.wordlist li:last-child { border-bottom: 0; }
-.wordlist .w { min-width: 0; }
-.wordlist .w .es { display: block; }
-.wordlist .w small { color: var(--muted); }
-.strength { display: flex; gap: 3px; }
-.strength i { width: 7px; height: 16px; border-radius: 2px; background: var(--line); }
-.strength i.on { background: var(--good); }
 .settings { display: grid; gap: 10px; }
 .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
@@ -601,8 +580,6 @@ main > .wrap:has(> .course-folio-map) { max-width:872px; }
 .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--surface); transition: left .15s; }
 .switch[aria-pressed="true"] { background: var(--accent); }
 .switch[aria-pressed="true"]::after { left: 21px; }
-.empty { text-align: center; padding: 26px 10px; color: var(--muted); display: grid; gap: 10px; justify-items: center; }
-.empty .e { font-size: 40px; }
 
 /* ---------- урок */
 .player { position: fixed; inset: 0; z-index: 6; background: var(--bg); padding-top: env(safe-area-inset-top, 0px); display: grid; grid-template-rows: auto 1fr auto; }
@@ -2438,7 +2415,6 @@ const levelStart = i => i > 0 && levelOf(i) !== levelOf(i - 1) && !["A0", "A1"].
 const isOpen = i => !unitClosed(i) && (ownerAccess || COURSE.preview || i === 0 || isDone(i - 1) || isDone(i) || levelStart(i));
 const currentIndex = () => { const i = LESSONS.findIndex((_, k) => !isDone(k)); return i < 0 ? LESSONS.length - 1 : i; };
 const knownPool = upto => [...WORDS.values()].filter(w => w.li <= upto);
-const dueWords = () => { const t = dayNum(); return Object.entries(P.words).filter(([es, s]) => s.due <= t && WORDS.has(es)).map(([es]) => WORDS.get(es)); };
 const streakNow = () => { const s = P.streak; const t = dayNum(); return s.last && t - dayNum(s.last) <= 1 ? s.n : 0; };
 const todayXP = () => P.days[dayStr()] || 0;
 
@@ -3122,12 +3098,6 @@ function reshuffle(st) {
   const order = shuffle(st.options.map((_, k) => k));
   return { options: order.map(k => st.options[k]), plain: st.plain && order.map(k => st.plain[k]), correct: order.indexOf(st.correct) };
 }
-// Навыки, которым пора повториться (уже начатые и пройденные уроками), — сначала самые просроченные.
-function dueSkills() {
-  const pool = new Set(skillPool().map(x => x.tag));
-  return Object.keys(SKILLS).filter(tag => P.skills[tag] && pool.has(tag) && P.skills[tag].due <= dayNum())
-    .sort((a, b) => P.skills[a].due - P.skills[b].due);
-}
 // Блок review в уроке: запланированное автором повторение навыков прошлых уроков (только самостоятельные задания).
 function reviewSteps(i, b) {
   const tags = b.skills.filter(tag => SKILLS[tag] && skillLesson(tag) >= 0 && skillLesson(tag) < i && skillDue(tag));
@@ -3153,18 +3123,6 @@ function updateSkills(outcomes) {
     r.seen = [...new Set([...list.map(o => o.key).filter(Boolean).map(keyHash), ...(r.seen || [])])].slice(0, 6);
     P.skills[tag] = r;
   }
-}
-// «Повторить» → «Фразы и конструкции»: до 10 заданий, не больше двух на навык.
-function startPhraseReview() {
-  if (COURSE.resources && dataWait([COURSE.resources.common, ...completedLevelRefs()], startPhraseReview)) return;
-  let tags = dueSkills();
-  if (!tags.length) tags = Object.keys(P.skills).filter(t => SKILLS[t]).sort((a, b) =>
-    (P.skills[b].err / Math.max(1, P.skills[b].ok + P.skills[b].err)) - (P.skills[a].err / Math.max(1, P.skills[a].ok + P.skills[a].err))).slice(0, 5);
-  const steps = pickSkillSteps(tags, 10, 2);
-  if (!steps.length) return toast("Пока нечего повторять");
-  balance(steps);
-  S = newSession({ kind: "review", pool: knownPool(LESSONS.length), steps });
-  render(); enterStep();
 }
 // Верный вариант не стоит на одной и той же позиции три вопроса подряд.
 function balance(steps) {
@@ -3269,7 +3227,7 @@ function startScript(i, opts) {
       continue;
     }
     const b = sc.ex;
-    if (b.bank) continue;   // банк повторения навыков — не в уроке, а в повторении (ENG-09)
+    if (b.bank) continue;   // банк заданий используется в блоках review других уроков
     if (b.t === "learn") { b.words.forEach(es => { const w = L.words.find(x => x.es === es); if (w) steps.push({ type: "word", word: w }); }); continue; }
     if (b.t === "recap") { steps.push(...recapSteps(i, b, asked)); continue; }
     if (b.t === "review") { steps.push(...reviewSteps(i, b)); continue; }
@@ -3594,50 +3552,6 @@ function quizRefs(L, i, st) {
   const q = L.quiz.find(x => x.q === st.q);
   return q ? { li: i, src: q.src, free: !!q.free, rule: q.rule || [], skill: q.skill || [], key: `${L.id}|${norm(q.q)}` } : { li: i };
 }
-// Повторение слов (аудит MYTHOS, ENG-10): ступени 0–1 — «Что значит?», 2 — «Как по-испански?» или на слух, с 3-й —
-// ввод слова (существительное — с артиклем), иногда на слух. Ошибка снимает две ступени (grade).
-const ACC_OFF = { á: "a", é: "e", í: "i", ó: "o", ú: "u" };
-function wordAnswers(es) {
-  const out = new Set();
-  let parts = String(es).replace(/\s+/g, " ").trim().split(/\s+\/\s+/);             // «el profesor / la profesora»
-  const last = parts[parts.length - 1].split(" ");
-  if (parts.length > 1 && last.length > 1 && parts.slice(0, -1).every(p => !p.includes(" ")))   // «nos / os / les gusta»
-    parts = parts.map((p, k) => k === parts.length - 1 ? p : `${p} ${last.slice(1).join(" ")}`);
-  for (const part of parts) {
-    const art = part.match(/^(el\/la|los\/las|un\/una)\s+(.+)$/i);                    // «el/la estudiante»
-    if (art) { art[1].split("/").forEach(a => out.add(`${a} ${art[2]}`)); continue; }
-    const pl = part.match(/^(.+)os\/as$/);                                              // «doscientos/as»
-    if (pl) { out.add(pl[1] + "os"); out.add(pl[1] + "as"); continue; }
-    const pair = part.match(/^([^\s/]+)\/([^\s/]{2,})$/);                                // «este/esta», «aquel/aquella»
-    if (pair && !/^as?$/.test(pair[2])) { out.add(pair[1]); out.add(pair[2]); continue; }
-    const fem = part.match(/^(.*?)\/a$/);                                               // «encantado/a», «alemán/a»
-    if (fem) {
-      const m = fem[1];
-      out.add(m);
-      out.add(/o$/.test(m) ? m.slice(0, -1) + "a" : m.replace(/([áéíóú])([^aeiouáéíóú]*)$/, (_, v, c) => ACC_OFF[v] + c) + "a");
-      continue;
-    }
-    out.add(part);
-  }
-  return [...out];
-}
-function wordWrite(w) {
-  if (/\.\.\.|…/.test(w.es)) return null;     // «me llamo...», «¿Cómo se dice... en español?» — не для ввода
-  const noun = /^(el|la|los|las)[\s/]/i.test(w.es);
-  return { type: "write", word: w, q: `«${esc(w.ru)}» — по-испански`, a: wordAnswers(w.es), show: esc(w.es), accents: "soft",
-           format: noun ? "слово с артиклем" : "слово или фраза по-испански", mistakes: {}, key: `review|${norm(w.es)}`, skill: [] };
-}
-function startReview(list) {
-  const pool = knownPool(LESSONS.length);
-  const steps = shuffle(list).slice(0, 15).map(w => {
-    const st = P.words[w.es]?.s || 0;
-    if (st >= 3 && Math.random() >= .3) { const q = wordWrite(w); if (q) return q; }
-    return wordQuestion(w, pool, st >= 2 ? (Math.random() < .3 ? "listen" : "prod") : "rec");
-  }).filter(Boolean);
-  if (!steps.length) return toast("Пока нечего повторять");
-  S = newSession({ kind: "review", pool, steps });
-  render(); enterStep();
-}
 
 const isGraded = st => ["mc", "build", "mf", "write", "match", "sort", "compose"].includes(st.type);
 const NEXT_MODE = { rec: "prod", prod: "listen", listen: "rec" };
@@ -3840,12 +3754,10 @@ function topBar() {
   </div></header>`;
 }
 function tabsBar() {
-  const due = dueWords().length;
-  const t = (id, ico, label, badge = "") => `<button class="tab" data-tab="${id}" ${view.tab === id ? 'aria-current="page"' : ""}><span class="ico">${ico}</span>${label}${badge}</button>`;
+  const t = (id, ico, label) => `<button class="tab" data-tab="${id}" ${view.tab === id ? 'aria-current="page"' : ""}><span class="ico">${ico}</span>${label}</button>`;
   const homeTab = `<button class="tab" data-tab="home" ${["home", "grammar", "grammar-reference", "videos", "video-level", "video-series", "video", "books", "book-level", "book-chapters", "book"].includes(view.tab) ? 'aria-current="page"' : ""}><span class="ico">🏠</span>Главная</button>`;
   return `<nav class="tabs" aria-label="Разделы"><div class="wrap">
-    ${homeTab}${t("course", "🗺️", "Курс")}${t("review", "🔁", "Повторить", due ? `<span class="badge">${due > 99 ? "99+" : due}</span>` : "")}
-    ${t("words", "📚", "Слова")}${t("stats", "📈", "Прогресс")}
+    ${homeTab}${t("course", "🗺️", "Курс")}${t("stats", "📈", "Прогресс")}
   </div></nav>`;
 }
 function stepTitle(L) { return `${L.emoji} ${L.kindLabel}${L.words.length ? " · " + words(L.words.length) : ""}`; }
@@ -4799,10 +4711,8 @@ function booksView() {
   return `<button class="btn ghost sm back" data-tab="home">← Главная</button>${bookFolioActive() ? `<div class="book-folio-library-head"><p class="book-folio-kicker">Библиотека · Español cada día</p>${title}</div>` : title}
     <div class="levels">${BOOK_LEVELS.map(level => { const n = (COURSE.books || []).filter(b => b.level === level && !b.collection).length; return `<button class="lvl" data-book-level="${level}"><b>${level}</b><small>${n} ${plural(n, "книга", "книги", "книг")}</small></button>`; }).join("")}</div>${featured.length ? `<section class="book-folio-featured"><h3>Книги библиотеки</h3>${bookCardsView(featured)}</section>` : ""}`;
 }
-// Presentation scope: Spanish book routes and the main-course dictionary, never the lesson player.
 function bookFolioActive() {
-  if (typeof view === "undefined") return false;
-  return ["books", "book-level", "book-chapters", "book", "words"].includes(view.tab);
+  return typeof view !== "undefined" && BOOK_TABS.includes(view.tab);
 }
 let bookLayoutPreference = "folio";
 function bookLayout() {
@@ -5468,7 +5378,7 @@ function bookView() {
 }
 
 function courseView() {
-  const ci = currentIndex(), L = LESSONS[ci], due = dueWords().length;
+  const ci = currentIndex(), L = LESSONS[ci];
   const lv = view.level || levelOf(ci);
   const doneN = LESSONS.filter((_, i) => isDone(i)).length;
   const folio = ["A0", "A1"].includes(lv);
@@ -5484,7 +5394,6 @@ function courseView() {
   </section>`;
   if (folio) html = `<header class="map-heading"><span class="eyebrow">Основной курс · Маршрут ${lv}</span><h1>Уровень ${lv}</h1><p class="muted">${levelStats(lv).done} из ${levelStats(lv).n} уроков пройдено</p></header>${html}<details class="map-topics"><summary>Темы уровня ${lv}</summary><nav aria-label="Темы уровня">${COURSE.units.filter(U => U.level === lv && LESSONS.some(L => L.unit === U.number)).map(U => `<button type="button" data-topic-jump="${U.number}"><span>Тема ${U.number}</span>${esc(U.title)}</button>`).join("")}</nav></details>`;
   if (!doneN && !P.joined) html += `<button class="btn ghost wide" style="margin-top:12px" data-join>Я уже учусь в канале</button>`;
-  if (due) html += `<div class="notice">🔁 Пора повторить ${words(due)}<button class="btn" data-review="due">Повторить</button></div>`;
   // Обновлённые уроки: старое прохождение сохранено, но новые цели подтверждаются только новой версией.
   const old = LESSONS.map((_, i) => i).filter(i => levelOf(i) === lv && isOutdated(i));
   if (old.length) html += `<div class="notice">🆕 ${plural(old.length, "Обновлён", "Обновлены", "Обновлено")} ${old.length} ${plural(old.length, "урок", "урока", "уроков")}: пройдите новую версию<button class="btn" data-lesson="${old[0]}">Урок ${LESSONS[old[0]].n}</button></div>`;
@@ -5514,54 +5423,6 @@ function courseView() {
   return folio ? `<div class="course-folio course-folio-map">${html}</div>` : html;
 }
 
-function reviewView() {
-  const due = dueWords(), learned = Object.keys(P.words).filter(es => WORDS.has(es));
-  if (!learned.length) return `<section class="panel"><div class="empty"><span class="e">🌱</span><b>Здесь появятся ваши слова</b>
-    <span>Пройдите первый урок со словами, и через день курс предложит их повторить.</span><button class="btn" data-tab="course">К урокам</button></div></section>`;
-  const next = Object.values(P.words).map(s => s.due).filter(d => d > dayNum()).sort((a, b) => a - b)[0];
-  const weak = learned.filter(es => (P.words[es].s || 0) <= 1).map(es => WORDS.get(es));
-  return `<section class="panel"><span class="kicker">Повторение по интервалам</span>
-      <div class="big-num">${due.length}</div><span>${due.length ? plural(due.length, "слово ждёт", "слова ждут", "слов ждут") + " повторения сегодня" : "Сегодня всё повторено"}</span>
-      ${due.length ? `<button class="btn wide" data-review="due">Повторить ${due.length > 15 ? "15 слов" : ""}</button>` : next ? `<span class="muted">Следующее повторение: ${new Date(numDay(next)).toLocaleDateString("ru", { day: "numeric", month: "long" })}</span>` : ""}
-    </section>
-    <section class="panel"><h2>Трудные слова</h2>
-      <span class="muted">${weak.length ? `${words(weak.length)}, которые ещё не закрепились.` : "Трудных слов нет."}</span>
-      ${weak.length >= 3 ? `<button class="btn ghost wide" data-review="weak">Потренировать трудные</button>` : ""}
-      <button class="btn ghost wide" data-review="all">Случайные 15 из всех выученных</button>
-    </section>
-    ${phrasePanel()}
-    ${COURSE.bot ? `<section class="panel"><h2>В Telegram</h2><span>Те же слова можно повторять с ботом <a href="https://t.me/${esc(COURSE.bot)}" target="_blank" rel="noopener">@${esc(COURSE.bot)}</a>: он сам напомнит в среду и субботу.</span></section>` : ""}`;
-}
-
-// «Фразы и конструкции»: повторение навыков по интервалам (P.skills), а не случайные задания.
-function phrasePanel() {
-  const started = Object.keys(P.skills).filter(t => SKILLS[t]);
-  if (!started.length) return "";
-  const due = dueSkills();
-  const next = started.map(t => P.skills[t].due).filter(d => d > dayNum()).sort((a, b) => a - b)[0];
-  return `<section class="panel"><h2>Фразы и конструкции</h2>
-    <span class="muted">${due.length ? `Пора повторить: ${due.slice(0, 4).map(t => esc(SKILLS[t].title)).join(", ")}${due.length > 4 ? ` и ещё ${due.length - 4}` : ""}.`
-      : next ? `Сегодня всё повторено. Следующее: ${new Date(numDay(next)).toLocaleDateString("ru", { day: "numeric", month: "long" })}.` : ""}</span>
-    <button class="btn ${due.length ? "" : "ghost "}wide" data-review="phrases">${due.length ? "Повторить конструкции" : "Потренировать трудные"}</button></section>`;
-}
-const learnedWords = () => [...WORDS.values()].filter(w => P.words[w.es]);
-function wordRows(list, query = "") {
-  const q = query.toLowerCase();
-  const shown = list.filter(w => !q || w.es.toLowerCase().includes(q) || w.ru.toLowerCase().includes(q));
-  return shown.map(w => {
-      const s = Math.min(P.words[w.es].s || 0, 5);
-      return `<li>${playBtn(w.say)}<span class="w"><span class="es">${esc(w.emoji)} ${esc(w.es)}</span><small>${esc(w.ru)}</small></span>
-        <span class="strength" role="img" aria-label="Закреплено на ${s} из 5">${[0, 1, 2, 3, 4].map(k => `<i class="${k < s ? "on" : ""}"></i>`).join("")}<span class="book-folio-strength-number" aria-hidden="true">${s} / 5</span></span></li>`;
-    }).join("") || `<li><span></span><span class="muted">Ничего не нашлось</span></li>`;
-}
-function wordsView() {
-  const list = learnedWords();
-  if (!list.length) return `<section class="panel"><div class="empty"><span class="e">📚</span><b>Словарь пока пуст</b><span>Слова попадают сюда после урока.</span><button type="button" class="btn" data-tab="course">К урокам курса</button></div></section>`;
-  return `<section class="panel"><h2>Мои слова · ${list.length}</h2>
-    <label class="book-folio-word-label" for="wsearch">Поиск по испанскому или русскому слову</label><input class="search" id="wsearch" type="search" placeholder="Слово или перевод" value="${esc(view.q || "")}" autocomplete="off">
-    <ul class="wordlist">${wordRows(list, view.q || "")}</ul></section>`;
-}
-
 // Только цели, подтверждённые прохождением текущей версии урока; уроки старой версии — отдельной строкой.
 function skillsPanel() {
   const units = COURSE.units.map(U => [U, LESSONS.map((L, i) => i).filter(i => LESSONS[i].unit === U.number && LESSONS[i].goal && isCurrent(i))]).filter(([, ls]) => ls.length);
@@ -5588,7 +5449,7 @@ function statsView() {
   return `<section class="panel"><h2>Ваш прогресс</h2>
     <div class="stats">
       <div class="stat"><b>${doneN}<small class="muted" style="font-size:14px"> / ${LESSONS.length}</small></b><span>уроков пройдено${current < doneN ? `, из них в новой версии ${current}` : ""}</span></div>
-      <div class="stat"><b>${learned}</b><span>слов в повторении</span></div>
+      <div class="stat"><b>${learned}</b><span>слов изучено</span></div>
       <div class="stat"><b>${strong}</b><span>слов закреплено</span></div>
       <div class="stat"><b>${streakNow()} 🔥</b><span>дней подряд, рекорд ${P.streak.best || 0}</span></div>
     </div></section>
@@ -5961,7 +5822,7 @@ function resultView() {
     ${r.noaudio && lesson && r.passed ? `<div class="panel noaudio"><b>🔇 Пройдено без звука</b><span class="muted">Задания на слух не проверены: пройдите урок со звуком, чтобы подтвердить аудирование.</span></div>` : ""}
     ${topicsHTML}
     ${L?.goal && lesson && r.passed && !failed ? `<div class="panel goal"><b>✅ Теперь вы можете</b><span>${esc(L.goal)}</span>${L.blocks.filter(b => b.t === "mission").map(b => `<span>🎯 Миссия «${b.title}» выполнена</span>`).join("")}</div>` : ""}
-    ${r.learned.length ? `<div class="panel learned"><b>Новые слова в повторении</b><span class="muted">${r.learned.map(w => esc(w.es)).join(", ")}</span></div>` : ""}
+    ${r.learned.length ? `<div class="panel learned"><b>Новые слова урока</b><span class="muted">${r.learned.map(w => esc(w.es)).join(", ")}</span></div>` : ""}
     ${failed ? again : ""}
     ${nextI != null ? `<button class="btn wide" data-lesson="${nextI}">Следующий урок: ${esc(LESSONS[nextI].title)}</button>` : ""}
     ${home}
@@ -5993,7 +5854,6 @@ function dataRefs() {
     const video = COURSE.videos.find(v => v.id === view.video);
     if (video?._data) refs.push(video._data);
   }
-  if (view.tab === "review") refs.push(...completedLevelRefs());
   return refs;
 }
 function completedLevelRefs() {
@@ -6116,7 +5976,7 @@ function render() {
   const rootData = document.documentElement.dataset;
   if (rootData) {
     if (folio) {
-      rootData.bookFolio = view.tab === "words" ? "words" : "books";
+      rootData.bookFolio = "books";
       rootData.bookLayout = bookLayout();
     } else {
       delete rootData.bookFolio;
@@ -6178,13 +6038,14 @@ function navSaved() {
   } catch (_) { return null; }
 }
 function navMigrate(state) {
+  if (state?.tab === "review" || state?.tab === "words") return { tab: "home" };
   if (state?.tab === "local-video") return {...state, tab: "videos"};
   return state?.tab === "online-video" ? {...state, tab: "video", video: "lesson-extra-01"} : state;
 }
 function navRestore() {
   const st = navMigrate(navSaved());
   if (!st || BOOK_TABS.includes(st.tab) || st.tab === "grammar-reference") return;
-  const validTabs = ["home", "course", "grammar", ...VIDEO_TABS, "review", "words", "stats"];
+  const validTabs = ["home", "course", "grammar", ...VIDEO_TABS, "stats"];
   view.tab = validTabs.includes(st.tab) ? st.tab : "home";
   view.level = st.level || null;
   view.grammar = st.grammar && COURSE.grammar?.some(u => u.id === st.grammar) ? st.grammar : null;
@@ -6253,7 +6114,7 @@ function renderView() {
   }
   const body = { home: homeView, course: courseView, grammar: grammarView, "grammar-reference":refView, videos: videosView,
     "video-level": videoLevelView, "video-series": videoSeriesView, video: videoView,
-    books: booksView, "book-level": bookLevelView, "book-chapters": bookChaptersView, book: bookView, review: reviewView, words: wordsView, stats: statsView }[view.tab]();
+    books: booksView, "book-level": bookLevelView, "book-chapters": bookChaptersView, book: bookView, stats: statsView }[view.tab]();
   app.innerHTML = `${topBar()}<main><div class="wrap">${body}</div></main>${tabsBar()}`;
   if (view.tab === "grammar-reference") refFilter();
   if (view.tab === "video") {
@@ -6331,7 +6192,7 @@ function wrapWords(root) {
 const JOIN_PER_DAY = 12;
 function joinFrom(n) {
   const at = LESSONS.findIndex(L => L.n === n);
-  if (at < 1) return { lessons: 0, words: 0 };
+  if (at < 1) return 0;
   let lessons = 0, queue = [];
   for (let i = 0; i < at; i++) {
     const L = LESSONS[i];
@@ -6340,7 +6201,7 @@ function joinFrom(n) {
   }
   queue.reverse().forEach((w, k) => { P.words[w.es] = { s: 1, due: dayNum() + 1 + Math.floor(k / JOIN_PER_DAY), t: nowMin() }; });
   P.joined = true; save();
-  return { lessons, words: queue.length };
+  return lessons;
 }
 function joinSheet() {
   closeSheet();
@@ -6361,14 +6222,14 @@ function closeSheet() {
 function lookup(es) {
   const w = WORDS.get(es); if (!w) return;
   closeSheet();
-  const has = !!P.words[es], ex = w.ex?.[0];
+  const ex = w.ex?.[0];
   const el = document.createElement("div"); el.className = "sheet-wrap"; el.dataset.closeSheet = "";
   el.innerHTML = `<div class="sheet" role="dialog" aria-label="${esc(w.es)}"><div class="wrap">
     ${w.img ? `<img class="pic" src="${w.img}" alt="">` : ""}
     <div class="head${w.img ? " noemo" : ""}">${w.img ? "" : `<span class="emo">${esc(w.emoji)}</span>`}<span><span class="word">${esc(w.es)}</span>${w.pron ? `<br><span class="pron">[${esc(w.pron)}]</span>` : ""}</span>${playBtn(w.say)}</div>
     <div class="tr">${esc(w.ru)}</div>
     ${ex ? `<ul class="exl"><li>${playBtn(ex[0])}<span><span class="es">${esc(ex[0])}</span><small>${esc(ex[1])}</small></span></li></ul>` : ""}
-    <div class="two"><button class="btn ghost" data-close-sheet>Закрыть</button><button class="btn" data-add="${esc(es)}" ${has ? "disabled" : ""}>${has ? "Уже в моих словах" : "В мои слова"}</button></div>
+    <button class="btn ghost wide" data-close-sheet>Закрыть</button>
   </div></div>`;
   document.body.appendChild(el);
   say(w.say);
@@ -6533,10 +6394,9 @@ document.addEventListener("click", e => {
   if ("closeSheet" in d) return closeSheet();
   if ("join" in d) return joinSheet();
   if ("joinGo" in d) {
-    const r = joinFrom(+$("#joinfrom").value); closeSheet(); view.tab = "course"; render();
-    return toast(r.lessons ? `Пройдено уроков: ${r.lessons}, слов в повторении: ${r.words}` : "Начнём с первого урока");
+    const lessons = joinFrom(+$("#joinfrom").value); closeSheet(); view.tab = "course"; render();
+    return toast(lessons ? `Пройдено уроков: ${lessons}` : "Начнём с первого урока");
   }
-  if (d.add) { P.words[d.add] = { s: 0, due: dayNum() + INTERVALS[0], t: nowMin() }; save(); closeSheet(); return toast("Слово добавлено: повторим завтра"); }
   if (d.say != null) return say(d.say, { slow: "slow" in d, voice: d.voice || null });
   if ("dlgAll" in d) return dlgMain();
   if ("dlgPick" in d) return dlgPick(el.closest("[data-dlg]"));
@@ -6566,11 +6426,6 @@ document.addEventListener("click", e => {
     if (unitClosed(i)) return toast("Эта тема скоро откроется");
     if (!isOpen(i) && !("free" in d)) return toast(`Сначала пройдите урок ${LESSONS[i - 1].n}`);
     return startLesson(i);
-  }
-  if (d.review === "phrases") return startPhraseReview();
-  if (d.review) {
-    const all = Object.keys(P.words).filter(es => WORDS.has(es)).map(es => WORDS.get(es));
-    return startReview(d.review === "due" ? dueWords() : d.review === "weak" ? all.filter(w => (P.words[w.es].s || 0) <= 1) : all);
   }
   if ("home" in d) { S = null; view.tab = "course"; view.level = null; render(); const c = $(`#unit-${LESSONS[currentIndex()].unit}`); if (c) c.scrollIntoView({ block: "start" }); return; }
   if ("quit" in d) { clearTimeout(autoTimer); stopSpeech(); S = null; render(); return; }
@@ -6635,12 +6490,6 @@ document.addEventListener("input", e => {
   if (e.target.id === "letter") { const v = e.target.value; e.target.value = ""; return mfLetter(v.slice(-1)); }
   if ((e.target.id === "wans" || e.target.id === "coans") && S?.state && !S.state.result) { S.state.value = e.target.value; S.state.flash = false; return wSync(); }
   if (e.target.id === "book-shelf-search") return bookFilterShelf(e.target);
-  if (e.target.id === "wsearch") {
-    view.q = e.target.value;
-    // Update the result list only: preserve the input, IME, caret, focus and audio.
-    const list = $(".wordlist");
-    if (view.tab === "words" && list) list.innerHTML = wordRows(learnedWords(), view.q);
-  }
 });
 document.addEventListener("focusout", () => { if(G) setTimeout(gSyncViewport,0); });
 document.addEventListener("focusin", e => {

@@ -19,12 +19,11 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 /* ---------- нижние вкладки */
 main { padding-block: 16px 110px; }
 .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: var(--surface); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px); }
-.tabs .wrap { display: grid; grid-template-columns: repeat(5, 1fr); }
-.tab { background: none; border: 0; padding: 8px 0 10px; display: grid; justify-items: center; gap: 2px; font-size: 12px; font-weight: 700; color: var(--muted); position: relative; }
+.tabs .wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tab { background: none; border: 0; padding: 8px 0 10px; display: grid; justify-items: center; gap: 2px; font-size: 12px; font-weight: 700; color: var(--muted); }
 .tab .ico { font-size: 20px; line-height: 1.2; filter: grayscale(1); opacity: .7; }
 .tab[aria-current="page"] { color: var(--accent); }
 .tab[aria-current="page"] .ico { filter: none; opacity: 1; }
-.badge { position: absolute; top: 4px; left: calc(50% + 8px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--bad); color: var(--on-accent); font-size: 11px; line-height: 18px; text-align: center; }
 
 /* ---------- кнопки */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 12px; padding: 13px 20px; font-weight: 800; font-size: 16px; background: var(--accent); color: var(--on-accent); box-shadow: 0 3px 0 rgb(0 0 0 / .18); transition: transform .08s; }
@@ -131,7 +130,6 @@ main > .wrap:has(> .course-folio-map) { max-width:872px; }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px; display: grid; gap: 12px; }
 .panel + .panel { margin-top: 14px; }
 .panel h2 { font-size: 18px; }
-.big-num { font-family: var(--display); font-size: 40px; font-weight: 700; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
 .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .stat { background: var(--sunken); border-radius: var(--r); padding: 12px 14px; }
 .stat b { display: block; font-family: var(--display); font-size: 22px; font-variant-numeric: tabular-nums; }
@@ -142,15 +140,6 @@ main > .wrap:has(> .course-folio-map) { max-width:872px; }
 .week .col.zero i { background: var(--line); }
 .week .col span { font-size: 11px; color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums; }
 .search { width: 100%; min-height: 48px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font: inherit; color: var(--ink); }
-.wordlist { list-style: none; margin: 0; padding: 0; display: grid; }
-.wordlist li { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
-.wordlist li:last-child { border-bottom: 0; }
-.wordlist .w { min-width: 0; }
-.wordlist .w .es { display: block; }
-.wordlist .w small { color: var(--muted); }
-.strength { display: flex; gap: 3px; }
-.strength i { width: 7px; height: 16px; border-radius: 2px; background: var(--line); }
-.strength i.on { background: var(--good); }
 .settings { display: grid; gap: 10px; }
 .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
@@ -164,6 +153,4 @@ main > .wrap:has(> .course-folio-map) { max-width:872px; }
 .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--surface); transition: left .15s; }
 .switch[aria-pressed="true"] { background: var(--accent); }
 .switch[aria-pressed="true"]::after { left: 21px; }
-.empty { text-align: center; padding: 26px 10px; color: var(--muted); display: grid; gap: 10px; justify-items: center; }
-.empty .e { font-size: 40px; }
 

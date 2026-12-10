@@ -182,7 +182,7 @@ def isolated_regression(browser, baseline, candidate, output):
     """Compare decoded pixels in sequential, independent browser contexts."""
     results = []
     for width, height in [(390,844), (768,1024), (1440,900)]:
-        for name in ('home','course','lesson','grammar','books','words','review','stats'):
+        for name in ('home','course','lesson','grammar','books','stats'):
             html, images = [], []
             for label, url in [('baseline',baseline), ('candidate',candidate)]:
                 context = browser.new_context(viewport={'width':width,'height':height}, color_scheme='light', reduced_motion='reduce', device_scale_factor=1)
@@ -273,7 +273,7 @@ def main():
                         report['captures'].append(item)
                         print(ident, 'axe', len(item.get('axe',[])), item.get('exception',''), flush=True)
                     context.close(); save_report()
-                for name in ('home','course','lesson','grammar','books','words','review','stats'):
+                for name in ('home','course','lesson','grammar','books','stats'):
                     a=browser.new_context(viewport={'width':width,'height':height}, color_scheme='light', reduced_motion='reduce')
                     b=browser.new_context(viewport={'width':width,'height':height}, color_scheme='light', reduced_motion='reduce')
                     old_page, new_page = a.new_page(), b.new_page()

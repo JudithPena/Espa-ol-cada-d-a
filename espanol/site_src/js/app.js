@@ -23,7 +23,6 @@ function dataRefs() {
     const video = COURSE.videos.find(v => v.id === view.video);
     if (video?._data) refs.push(video._data);
   }
-  if (view.tab === "review") refs.push(...completedLevelRefs());
   return refs;
 }
 function completedLevelRefs() {
@@ -146,7 +145,7 @@ function render() {
   const rootData = document.documentElement.dataset;
   if (rootData) {
     if (folio) {
-      rootData.bookFolio = view.tab === "words" ? "words" : "books";
+      rootData.bookFolio = "books";
       rootData.bookLayout = bookLayout();
     } else {
       delete rootData.bookFolio;
@@ -208,13 +207,14 @@ function navSaved() {
   } catch (_) { return null; }
 }
 function navMigrate(state) {
+  if (state?.tab === "review" || state?.tab === "words") return { tab: "home" };
   if (state?.tab === "local-video") return {...state, tab: "videos"};
   return state?.tab === "online-video" ? {...state, tab: "video", video: "lesson-extra-01"} : state;
 }
 function navRestore() {
   const st = navMigrate(navSaved());
   if (!st || BOOK_TABS.includes(st.tab) || st.tab === "grammar-reference") return;
-  const validTabs = ["home", "course", "grammar", ...VIDEO_TABS, "review", "words", "stats"];
+  const validTabs = ["home", "course", "grammar", ...VIDEO_TABS, "stats"];
   view.tab = validTabs.includes(st.tab) ? st.tab : "home";
   view.level = st.level || null;
   view.grammar = st.grammar && COURSE.grammar?.some(u => u.id === st.grammar) ? st.grammar : null;
@@ -283,7 +283,7 @@ function renderView() {
   }
   const body = { home: homeView, course: courseView, grammar: grammarView, "grammar-reference":refView, videos: videosView,
     "video-level": videoLevelView, "video-series": videoSeriesView, video: videoView,
-    books: booksView, "book-level": bookLevelView, "book-chapters": bookChaptersView, book: bookView, review: reviewView, words: wordsView, stats: statsView }[view.tab]();
+    books: booksView, "book-level": bookLevelView, "book-chapters": bookChaptersView, book: bookView, stats: statsView }[view.tab]();
   app.innerHTML = `${topBar()}<main><div class="wrap">${body}</div></main>${tabsBar()}`;
   if (view.tab === "grammar-reference") refFilter();
   if (view.tab === "video") {
@@ -361,7 +361,7 @@ function wrapWords(root) {
 const JOIN_PER_DAY = 12;
 function joinFrom(n) {
   const at = LESSONS.findIndex(L => L.n === n);
-  if (at < 1) return { lessons: 0, words: 0 };
+  if (at < 1) return 0;
   let lessons = 0, queue = [];
   for (let i = 0; i < at; i++) {
     const L = LESSONS[i];
@@ -370,7 +370,7 @@ function joinFrom(n) {
   }
   queue.reverse().forEach((w, k) => { P.words[w.es] = { s: 1, due: dayNum() + 1 + Math.floor(k / JOIN_PER_DAY), t: nowMin() }; });
   P.joined = true; save();
-  return { lessons, words: queue.length };
+  return lessons;
 }
 function joinSheet() {
   closeSheet();
@@ -391,14 +391,14 @@ function closeSheet() {
 function lookup(es) {
   const w = WORDS.get(es); if (!w) return;
   closeSheet();
-  const has = !!P.words[es], ex = w.ex?.[0];
+  const ex = w.ex?.[0];
   const el = document.createElement("div"); el.className = "sheet-wrap"; el.dataset.closeSheet = "";
   el.innerHTML = `<div class="sheet" role="dialog" aria-label="${esc(w.es)}"><div class="wrap">
     ${w.img ? `<img class="pic" src="${w.img}" alt="">` : ""}
     <div class="head${w.img ? " noemo" : ""}">${w.img ? "" : `<span class="emo">${esc(w.emoji)}</span>`}<span><span class="word">${esc(w.es)}</span>${w.pron ? `<br><span class="pron">[${esc(w.pron)}]</span>` : ""}</span>${playBtn(w.say)}</div>
     <div class="tr">${esc(w.ru)}</div>
     ${ex ? `<ul class="exl"><li>${playBtn(ex[0])}<span><span class="es">${esc(ex[0])}</span><small>${esc(ex[1])}</small></span></li></ul>` : ""}
-    <div class="two"><button class="btn ghost" data-close-sheet>Закрыть</button><button class="btn" data-add="${esc(es)}" ${has ? "disabled" : ""}>${has ? "Уже в моих словах" : "В мои слова"}</button></div>
+    <button class="btn ghost wide" data-close-sheet>Закрыть</button>
   </div></div>`;
   document.body.appendChild(el);
   say(w.say);
@@ -563,10 +563,9 @@ document.addEventListener("click", e => {
   if ("closeSheet" in d) return closeSheet();
   if ("join" in d) return joinSheet();
   if ("joinGo" in d) {
-    const r = joinFrom(+$("#joinfrom").value); closeSheet(); view.tab = "course"; render();
-    return toast(r.lessons ? `Пройдено уроков: ${r.lessons}, слов в повторении: ${r.words}` : "Начнём с первого урока");
+    const lessons = joinFrom(+$("#joinfrom").value); closeSheet(); view.tab = "course"; render();
+    return toast(lessons ? `Пройдено уроков: ${lessons}` : "Начнём с первого урока");
   }
-  if (d.add) { P.words[d.add] = { s: 0, due: dayNum() + INTERVALS[0], t: nowMin() }; save(); closeSheet(); return toast("Слово добавлено: повторим завтра"); }
   if (d.say != null) return say(d.say, { slow: "slow" in d, voice: d.voice || null });
   if ("dlgAll" in d) return dlgMain();
   if ("dlgPick" in d) return dlgPick(el.closest("[data-dlg]"));
@@ -596,11 +595,6 @@ document.addEventListener("click", e => {
     if (unitClosed(i)) return toast("Эта тема скоро откроется");
     if (!isOpen(i) && !("free" in d)) return toast(`Сначала пройдите урок ${LESSONS[i - 1].n}`);
     return startLesson(i);
-  }
-  if (d.review === "phrases") return startPhraseReview();
-  if (d.review) {
-    const all = Object.keys(P.words).filter(es => WORDS.has(es)).map(es => WORDS.get(es));
-    return startReview(d.review === "due" ? dueWords() : d.review === "weak" ? all.filter(w => (P.words[w.es].s || 0) <= 1) : all);
   }
   if ("home" in d) { S = null; view.tab = "course"; view.level = null; render(); const c = $(`#unit-${LESSONS[currentIndex()].unit}`); if (c) c.scrollIntoView({ block: "start" }); return; }
   if ("quit" in d) { clearTimeout(autoTimer); stopSpeech(); S = null; render(); return; }
@@ -665,12 +659,6 @@ document.addEventListener("input", e => {
   if (e.target.id === "letter") { const v = e.target.value; e.target.value = ""; return mfLetter(v.slice(-1)); }
   if ((e.target.id === "wans" || e.target.id === "coans") && S?.state && !S.state.result) { S.state.value = e.target.value; S.state.flash = false; return wSync(); }
   if (e.target.id === "book-shelf-search") return bookFilterShelf(e.target);
-  if (e.target.id === "wsearch") {
-    view.q = e.target.value;
-    // Update the result list only: preserve the input, IME, caret, focus and audio.
-    const list = $(".wordlist");
-    if (view.tab === "words" && list) list.innerHTML = wordRows(learnedWords(), view.q);
-  }
 });
 document.addEventListener("focusout", () => { if(G) setTimeout(gSyncViewport,0); });
 document.addEventListener("focusin", e => {

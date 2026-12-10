@@ -1,5 +1,5 @@
 function courseView() {
-  const ci = currentIndex(), L = LESSONS[ci], due = dueWords().length;
+  const ci = currentIndex(), L = LESSONS[ci];
   const lv = view.level || levelOf(ci);
   const doneN = LESSONS.filter((_, i) => isDone(i)).length;
   const folio = ["A0", "A1"].includes(lv);
@@ -15,7 +15,6 @@ function courseView() {
   </section>`;
   if (folio) html = `<header class="map-heading"><span class="eyebrow">Основной курс · Маршрут ${lv}</span><h1>Уровень ${lv}</h1><p class="muted">${levelStats(lv).done} из ${levelStats(lv).n} уроков пройдено</p></header>${html}<details class="map-topics"><summary>Темы уровня ${lv}</summary><nav aria-label="Темы уровня">${COURSE.units.filter(U => U.level === lv && LESSONS.some(L => L.unit === U.number)).map(U => `<button type="button" data-topic-jump="${U.number}"><span>Тема ${U.number}</span>${esc(U.title)}</button>`).join("")}</nav></details>`;
   if (!doneN && !P.joined) html += `<button class="btn ghost wide" style="margin-top:12px" data-join>Я уже учусь в канале</button>`;
-  if (due) html += `<div class="notice">🔁 Пора повторить ${words(due)}<button class="btn" data-review="due">Повторить</button></div>`;
   // Обновлённые уроки: старое прохождение сохранено, но новые цели подтверждаются только новой версией.
   const old = LESSONS.map((_, i) => i).filter(i => levelOf(i) === lv && isOutdated(i));
   if (old.length) html += `<div class="notice">🆕 ${plural(old.length, "Обновлён", "Обновлены", "Обновлено")} ${old.length} ${plural(old.length, "урок", "урока", "уроков")}: пройдите новую версию<button class="btn" data-lesson="${old[0]}">Урок ${LESSONS[old[0]].n}</button></div>`;
@@ -45,54 +44,6 @@ function courseView() {
   return folio ? `<div class="course-folio course-folio-map">${html}</div>` : html;
 }
 
-function reviewView() {
-  const due = dueWords(), learned = Object.keys(P.words).filter(es => WORDS.has(es));
-  if (!learned.length) return `<section class="panel"><div class="empty"><span class="e">🌱</span><b>Здесь появятся ваши слова</b>
-    <span>Пройдите первый урок со словами, и через день курс предложит их повторить.</span><button class="btn" data-tab="course">К урокам</button></div></section>`;
-  const next = Object.values(P.words).map(s => s.due).filter(d => d > dayNum()).sort((a, b) => a - b)[0];
-  const weak = learned.filter(es => (P.words[es].s || 0) <= 1).map(es => WORDS.get(es));
-  return `<section class="panel"><span class="kicker">Повторение по интервалам</span>
-      <div class="big-num">${due.length}</div><span>${due.length ? plural(due.length, "слово ждёт", "слова ждут", "слов ждут") + " повторения сегодня" : "Сегодня всё повторено"}</span>
-      ${due.length ? `<button class="btn wide" data-review="due">Повторить ${due.length > 15 ? "15 слов" : ""}</button>` : next ? `<span class="muted">Следующее повторение: ${new Date(numDay(next)).toLocaleDateString("ru", { day: "numeric", month: "long" })}</span>` : ""}
-    </section>
-    <section class="panel"><h2>Трудные слова</h2>
-      <span class="muted">${weak.length ? `${words(weak.length)}, которые ещё не закрепились.` : "Трудных слов нет."}</span>
-      ${weak.length >= 3 ? `<button class="btn ghost wide" data-review="weak">Потренировать трудные</button>` : ""}
-      <button class="btn ghost wide" data-review="all">Случайные 15 из всех выученных</button>
-    </section>
-    ${phrasePanel()}
-    ${COURSE.bot ? `<section class="panel"><h2>В Telegram</h2><span>Те же слова можно повторять с ботом <a href="https://t.me/${esc(COURSE.bot)}" target="_blank" rel="noopener">@${esc(COURSE.bot)}</a>: он сам напомнит в среду и субботу.</span></section>` : ""}`;
-}
-
-// «Фразы и конструкции»: повторение навыков по интервалам (P.skills), а не случайные задания.
-function phrasePanel() {
-  const started = Object.keys(P.skills).filter(t => SKILLS[t]);
-  if (!started.length) return "";
-  const due = dueSkills();
-  const next = started.map(t => P.skills[t].due).filter(d => d > dayNum()).sort((a, b) => a - b)[0];
-  return `<section class="panel"><h2>Фразы и конструкции</h2>
-    <span class="muted">${due.length ? `Пора повторить: ${due.slice(0, 4).map(t => esc(SKILLS[t].title)).join(", ")}${due.length > 4 ? ` и ещё ${due.length - 4}` : ""}.`
-      : next ? `Сегодня всё повторено. Следующее: ${new Date(numDay(next)).toLocaleDateString("ru", { day: "numeric", month: "long" })}.` : ""}</span>
-    <button class="btn ${due.length ? "" : "ghost "}wide" data-review="phrases">${due.length ? "Повторить конструкции" : "Потренировать трудные"}</button></section>`;
-}
-const learnedWords = () => [...WORDS.values()].filter(w => P.words[w.es]);
-function wordRows(list, query = "") {
-  const q = query.toLowerCase();
-  const shown = list.filter(w => !q || w.es.toLowerCase().includes(q) || w.ru.toLowerCase().includes(q));
-  return shown.map(w => {
-      const s = Math.min(P.words[w.es].s || 0, 5);
-      return `<li>${playBtn(w.say)}<span class="w"><span class="es">${esc(w.emoji)} ${esc(w.es)}</span><small>${esc(w.ru)}</small></span>
-        <span class="strength" role="img" aria-label="Закреплено на ${s} из 5">${[0, 1, 2, 3, 4].map(k => `<i class="${k < s ? "on" : ""}"></i>`).join("")}<span class="book-folio-strength-number" aria-hidden="true">${s} / 5</span></span></li>`;
-    }).join("") || `<li><span></span><span class="muted">Ничего не нашлось</span></li>`;
-}
-function wordsView() {
-  const list = learnedWords();
-  if (!list.length) return `<section class="panel"><div class="empty"><span class="e">📚</span><b>Словарь пока пуст</b><span>Слова попадают сюда после урока.</span><button type="button" class="btn" data-tab="course">К урокам курса</button></div></section>`;
-  return `<section class="panel"><h2>Мои слова · ${list.length}</h2>
-    <label class="book-folio-word-label" for="wsearch">Поиск по испанскому или русскому слову</label><input class="search" id="wsearch" type="search" placeholder="Слово или перевод" value="${esc(view.q || "")}" autocomplete="off">
-    <ul class="wordlist">${wordRows(list, view.q || "")}</ul></section>`;
-}
-
 // Только цели, подтверждённые прохождением текущей версии урока; уроки старой версии — отдельной строкой.
 function skillsPanel() {
   const units = COURSE.units.map(U => [U, LESSONS.map((L, i) => i).filter(i => LESSONS[i].unit === U.number && LESSONS[i].goal && isCurrent(i))]).filter(([, ls]) => ls.length);
@@ -119,7 +70,7 @@ function statsView() {
   return `<section class="panel"><h2>Ваш прогресс</h2>
     <div class="stats">
       <div class="stat"><b>${doneN}<small class="muted" style="font-size:14px"> / ${LESSONS.length}</small></b><span>уроков пройдено${current < doneN ? `, из них в новой версии ${current}` : ""}</span></div>
-      <div class="stat"><b>${learned}</b><span>слов в повторении</span></div>
+      <div class="stat"><b>${learned}</b><span>слов изучено</span></div>
       <div class="stat"><b>${strong}</b><span>слов закреплено</span></div>
       <div class="stat"><b>${streakNow()} 🔥</b><span>дней подряд, рекорд ${P.streak.best || 0}</span></div>
     </div></section>
@@ -492,7 +443,7 @@ function resultView() {
     ${r.noaudio && lesson && r.passed ? `<div class="panel noaudio"><b>🔇 Пройдено без звука</b><span class="muted">Задания на слух не проверены: пройдите урок со звуком, чтобы подтвердить аудирование.</span></div>` : ""}
     ${topicsHTML}
     ${L?.goal && lesson && r.passed && !failed ? `<div class="panel goal"><b>✅ Теперь вы можете</b><span>${esc(L.goal)}</span>${L.blocks.filter(b => b.t === "mission").map(b => `<span>🎯 Миссия «${b.title}» выполнена</span>`).join("")}</div>` : ""}
-    ${r.learned.length ? `<div class="panel learned"><b>Новые слова в повторении</b><span class="muted">${r.learned.map(w => esc(w.es)).join(", ")}</span></div>` : ""}
+    ${r.learned.length ? `<div class="panel learned"><b>Новые слова урока</b><span class="muted">${r.learned.map(w => esc(w.es)).join(", ")}</span></div>` : ""}
     ${failed ? again : ""}
     ${nextI != null ? `<button class="btn wide" data-lesson="${nextI}">Следующий урок: ${esc(LESSONS[nextI].title)}</button>` : ""}
     ${home}

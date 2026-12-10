@@ -549,10 +549,8 @@ function booksView() {
   return `<button class="btn ghost sm back" data-tab="home">← Главная</button>${bookFolioActive() ? `<div class="book-folio-library-head"><p class="book-folio-kicker">Библиотека · Español cada día</p>${title}</div>` : title}
     <div class="levels">${BOOK_LEVELS.map(level => { const n = (COURSE.books || []).filter(b => b.level === level && !b.collection).length; return `<button class="lvl" data-book-level="${level}"><b>${level}</b><small>${n} ${plural(n, "книга", "книги", "книг")}</small></button>`; }).join("")}</div>${featured.length ? `<section class="book-folio-featured"><h3>Книги библиотеки</h3>${bookCardsView(featured)}</section>` : ""}`;
 }
-// Presentation scope: Spanish book routes and the main-course dictionary, never the lesson player.
 function bookFolioActive() {
-  if (typeof view === "undefined") return false;
-  return ["books", "book-level", "book-chapters", "book", "words"].includes(view.tab);
+  return typeof view !== "undefined" && BOOK_TABS.includes(view.tab);
 }
 let bookLayoutPreference = "folio";
 function bookLayout() {

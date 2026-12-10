@@ -24,6 +24,16 @@ const mini = (lessons, skills = {}) => siteDataFrom([BASE, {id: 'u', lessons}], 
 const MORNING = {dialogue: {id: 'morning', title: 'Утром', lines: ['Lucía: Bien, gracias. | Хорошо, спасибо.']}};
 const EVENING = {dialogue: {id: 'evening', title: 'Вечером', lines: ['Lucía: Regular. | Так себе.']}};
 
+test('the former review and dictionary tabs return to the home page', () => {
+  const run = context(site);
+  assert.deepEqual(J(run, 'Array.from(tabsBar().matchAll(/data-tab="([^"]+)"/g), m => m[1])'), ['home', 'course', 'stats']);
+  for (const tab of ['review', 'words']) {
+    assert.deepEqual(J(run, `navMigrate({tab:"${tab}", mode:"lesson", level:"A1"})`), {tab: 'home'});
+  }
+  run('P.words.hola = {s: 1, due: 0}');
+  assert.doesNotMatch(run('courseView()'), /data-review/);
+});
+
 test('legacy lesson keeps the old order: all words, explanation with its exercise, then practice', () => {
   const legacy = {n: 1, id: 't/legacy', unit: 1, level: 'A0', kind: 'vocab', kindLabel: 'Лексика', emoji: '📚', title: 'Legacy',
     goal: '', scripted: false, words: [word('la casa', 'дом'), word('el perro', 'собака'), word('el gato', 'кот')],
@@ -143,35 +153,6 @@ test('приёмка 5: typed mistakes get a precise reason — author map first
 });
 
 // ENG-10: с третьей ступени слово повторяется вводом (существительное — с артиклем), ошибка снимает две ступени.
-test('ENG-10: word review asks to type the word from stage 3; forms like encantado/a are accepted', () => {
-  const run = context(site);
-  assert.deepEqual(J(run, 'wordAnswers("encantado/a")'), ['encantado', 'encantada']);
-  assert.deepEqual(J(run, 'wordAnswers("alemán/a")'), ['alemán', 'alemana']);
-  assert.deepEqual(J(run, 'wordAnswers("el/la estudiante")'), ['el estudiante', 'la estudiante']);
-  assert.deepEqual(J(run, 'wordAnswers("el profesor / la profesora")'), ['el profesor', 'la profesora']);
-  assert.deepEqual(J(run, 'wordAnswers("nos / os / les gusta")'), ['nos gusta', 'os gusta', 'les gusta']);
-  assert.deepEqual(J(run, 'wordAnswers("este/esta")'), ['este', 'esta']);
-  assert.deepEqual(J(run, 'wordAnswers("aquel/aquella")'), ['aquel', 'aquella']);
-  assert.deepEqual(J(run, 'wordAnswers("doscientos/as")'), ['doscientos', 'doscientas']);
-  // Ни у одного слова курса (все уровни) в принятом ответе не осталось «/», «…», скобок.
-  const odd = J(run, `LESSONS.flatMap(L => L.words).map(w => wordWrite(w)).filter(q => q && q.a.some(a => /[/…()\\[\\]]|\\.\\.\\./.test(a))).map(q => q.show)`);
-  assert.deepEqual(odd, []);
-  assert.equal(run('wordWrite(WORDS.get(LESSONS.flatMap(L => L.words).find(w => w.es.includes("...")).es))'), null, 'фраза с многоточием — не для ввода');
-  const w = J(run, 'LESSONS.flatMap(L => L.words).find(w => w.es === "el libro")');
-  run(`Math.random = () => 0.5; P.words["el libro"] = {s: 3, due: 0}; startReview([WORDS.get("el libro")])`);
-  assert.equal(run('S.steps[0].type'), 'write');
-  assert.match(run('S.steps[0].format'), /с артиклем/);
-  assert.equal(J(run, 'writeResult(S.steps[0], "el libro").ok'), true);
-  assert.equal(J(run, 'writeResult(S.steps[0], "libro").ok'), false, 'без артикля — не верно');
-  // Ошибка — минус две ступени.
-  run('S.state = {value: "x", tries: 0, n: 0, err: 0, miss: 0, helps: 0, here: 0}; S.state.value = "la libra"; writeCheck(); S.state.value = "la libra"; writeCheck()');
-  assert.equal(run('P.words["el libro"].s'), 1);
-  // Ступень 1 — по-прежнему выбор «Что значит?».
-  run(`P.words["el libro"] = {s: 1, due: 0}; startReview([WORDS.get("el libro")])`);
-  assert.equal(run('S.steps[0].type + ":" + S.steps[0].mode'), 'mc:rec');
-  assert.ok(w);
-});
-
 test('ENG-04: ответы цифрами сравниваются по смыслу — время, телефон, число, дата', () => {
   const run = context(site);
   const r = (a, typed, as) => J(run, `writeResult(${JSON.stringify({a, accents: 'soft', as})}, ${JSON.stringify(typed)})`);
@@ -687,9 +668,6 @@ test('приёмка 12: constructions are repeated by schedule — intervals gr
   run('P.skills.greet.due = dayNum(); startLesson(2)');
   const rev = J(run, 'S.steps.filter(s => s.review).map(s => s.q)');
   assert.ok(rev.length >= 1 && rev.length <= 2 && !rev.includes('Как дела у Лусии?'), rev.join());
-  // «Фразы и конструкции»: навыки, которым пора.
-  run('startPhraseReview()');
-  assert.ok(run('S.kind') === 'review' && run('S.steps.every(s => s.review && s.src == null)'));
 });
 
 test('finishing a scripted lesson keeps the old progress format and adds the version record', () => {
@@ -853,8 +831,6 @@ test('тема 01: старое прохождение «Утро в офисе�
   const run = context(site, storage);
   run(`startLesson(${idx(run, 'saludos/dialogue')})`);
   assert.ok(run('S.steps.length') > 10, 'урок новой версии открывается при старых ключах в истории');
-  run('startPhraseReview()');
-  assert.ok(run('S.steps.length') >= 1, 'повторение навыков работает со старыми ключами');
   const i = idx(run, 'saludos/dialogue');
   assert.ok(run(`LESSONS[${i}].version`) >= 3);   // 4 с 13.11 (задания на слух, аудит MYTHOS)
   assert.equal(run(`isDone(${i})`), true, 'старое прохождение не стёрто');

@@ -86,8 +86,6 @@ def regression_view(page, url, name):
     elif name=='unit3': prepare(page,3,'section:0')
     elif name=='unit63': prepare(page,63,'section:0')
     elif name=='books': page.locator('[data-tab="books"]').first.click()
-    elif name=='words': page.locator('[data-tab="words"]').first.click()
-    elif name=='review': page.locator('[data-tab="review"]').first.click()
     elif name=='stats': page.locator('[data-tab="stats"]').first.click()
     page.evaluate("""async()=>{await document.fonts.ready; await Promise.all([...document.images].filter(i=>i.getBoundingClientRect().width>0).map(i=>i.decode().catch(()=>{})));}""")
     page.wait_for_timeout(250)
@@ -141,7 +139,7 @@ def main():
                 if baseline:
                     # Other grammar units now intentionally use the shared design;
                     # their rollout coverage is in grammar_rollout_browser.py.
-                    for name in ('home','course','lesson','grammar','books','words','review','stats'):
+                    for name in ('home','course','lesson','grammar','books','stats'):
                         a=browser.new_context(viewport={'width':width,'height':height},device_scale_factor=1,color_scheme='light',reduced_motion='reduce'); b=browser.new_context(viewport={'width':width,'height':height},device_scale_factor=1,color_scheme='light',reduced_motion='reduce')
                         old=regression_view(a.new_page(),baseurl,name);new=regression_view(b.new_page(),url,name);a.close();b.close()
                         check(old[0]==new[0],f'{width} {name} exact HTML parity');regression.append({'width':width,'view':name,'htmlIdentical':True,'pixelsIdentical':old[1]==new[1]})

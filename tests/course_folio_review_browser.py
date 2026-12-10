@@ -316,7 +316,7 @@ def interaction_checks(args, inv):
                 out[mode]['interactions']['openedA0']=page.evaluate('()=>S?.kind==="lesson"&&levelOf(S.li)==="A0"');page.locator('[data-quit]').click();page.wait_for_selector('.path')
                 out[mode]['interactions']['returnedMap']=page.evaluate('()=>S===null&&view.tab==="course"&&view.level==="A0"')
                 # Same DOM for untouched surfaces, with fresh synthetic progress.
-                for view in ['home','grammar','books','words','review','stats','A2']:
+                for view in ['home','grammar','books','stats','A2']:
                     dom=page.evaluate('''async t=>{S=null;G=null;P=fresh();ownerAccess=false;COURSE.preview=true;view.tab=t==='A2'?'course':t;view.level=t==='A2'?'A2':null;if(t==='books')await dataLoad(COURSE.resources.books);renderView();return app.innerHTML}''',view)
                     out[mode]['regression'][view]=sha256(dom.encode()).hexdigest()
                 dom=page.evaluate('''async()=>{const i=LESSONS.findIndex((_,i)=>levelOf(i)==='A2');await dataLoad(LESSONS[i]._data);P=fresh();startLesson(i);clearTimeout(autoTimer);stopSpeech();return app.innerHTML}''')

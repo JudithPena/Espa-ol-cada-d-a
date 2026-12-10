@@ -144,12 +144,15 @@ test('network loading without persistent cache parses directly without cloning t
   assert.equal(clones,0);
 });
 
-test('dictionary filtering shares the same row renderer and does not change stored progress', async()=> {
-  const {run}=harness();await ready(run);
-  run('P.words={}; for(const w of [...WORDS.values()].slice(0,80)) P.words[w.es]={s:2,due:1}; view.tab="words"; view.q="";render()');
+test('restoring a removed tab preserves vocabulary progress', async()=> {
+  const {run}=harness();
+  await ready(run);
+  run('P.words.hola={s:2,due:1}');
   const before=run('JSON.stringify(P.words)');
-  assert.match(run('wordRows(learnedWords(),"hola")'),/hola/i);
-  assert.match(run('wordRows(learnedWords(),"zzzzzz")'),/Ничего не нашлось/);
+  for (const tab of ['words', 'review']) {
+    run(`navSaved = () => ({tab: "${tab}"}); navRestore(); render()`);
+    assert.match(run('app.innerHTML'),/Курс по уровням/);
+  }
   assert.equal(run('JSON.stringify(P.words)'),before);
 });
 

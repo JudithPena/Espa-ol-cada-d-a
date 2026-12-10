@@ -839,13 +839,13 @@ test('per-section book audio player renders only for blocks with audio and updat
   assert.deepEqual(buttons.map(b => b.attrs['aria-pressed']), ['true', 'false', 'false']);
 });
 
-test('book folio is limited to Spanish book routes and the dictionary', () => {
+test('book folio is limited to Spanish book routes', () => {
   const s = { esc: ctx.esc, view: {}, localStorage: { getItem: () => null } };
   vm.createContext(s); vm.runInContext(readerSource, s);
-  for (const tab of ['books','book-level','book-chapters','book','words']) {
+  for (const tab of ['books','book-level','book-chapters','book']) {
     s.view.tab = tab; assert.equal(s.bookFolioActive(), true, tab);
   }
-  for (const tab of ['home','course','grammar','review','stats','videos','video','video-level','video-series','english']) {
+  for (const tab of ['home','course','grammar','review','words','stats','videos','video','video-level','video-series','english']) {
     s.view.tab = tab; assert.equal(s.bookFolioActive(), false, tab);
   }
 });
