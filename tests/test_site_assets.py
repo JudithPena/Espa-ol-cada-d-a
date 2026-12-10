@@ -66,7 +66,11 @@ def test_hydration_preserves_every_field_and_answer(deployed):
     shell = copy.deepcopy(original_shell)
     shell['books'] = read(out, shell['resources']['books'])
     shell['grammarReference'] = read(out, shell['resources']['reference'])
-    shell['lessons'] = [L for ref in shell['resources']['levels'].values() for L in read(out, ref)['lessons']]
+    shell['lessons'] = [
+        lesson
+        for unit in shell['units']
+        for lesson in read(out, shell['resources']['units'][str(unit['number'])])['lessons']
+    ]
     for u in shell['grammar']:
         data = read(out, u['_data']); u.clear(); u.update(data)
     for v in shell['videos']:
