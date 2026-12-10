@@ -3297,13 +3297,13 @@ function writeWhy(st, typed) {
       }
       if (gw[k].length >= 4 && lev(flatW(aw[k]), flatW(gw[k])) === 1) return `Почти: проверьте, как пишется слово «${gw[k]}».`;
     }
-    if ([...aw].map(flatW).sort().join(" ") === [...gw].map(flatW).sort().join(" ")) return "Слова верные, но в принятых ответах другой порядок — сравните с образцом.";
+    if ([...aw].map(flatW).sort().join(" ") === [...gw].map(flatW).sort().join(" ")) return "Все слова верные. Измените порядок слов.";
   }
   // Число слов называем, только если ни один допустимый ответ не совпадает по длине с ответом ученика.
   const lens = st.a.map(x => wNorm(x).split(" ").length);
   if (!lens.includes(gw.length)) {
-    if (gw.length < Math.min(...lens)) return "Не хватает слова — сравните с образцом.";
-    if (gw.length > Math.max(...lens)) return "В ответе лишнее слово — сравните с образцом.";
+    if (gw.length < Math.min(...lens)) return "Не хватает слов. Проверьте, все ли части ответа на месте.";
+    if (gw.length > Math.max(...lens)) return "В ответе лишние слова. Проверьте, какие можно убрать.";
   }
   return "Пока не так.";
 }

@@ -145,11 +145,22 @@ test('приёмка 5: typed mistakes get a precise reason — author map first
   assert.deepEqual(why(coffee, 'El café, por favor', {mistakes: {'el cafe por favor': 'В готовой фразе — <b>un café</b>.'}}), {html: 'В готовой фразе — <b>un café</b>.'});
   // «Не хватает слова» не говорим, если другой допустимый ответ той же длины.
   assert.doesNotMatch(why(['Hola, buenos días', 'Buenos días'], 'buenos tardes'), /Не хватает/);
-  assert.match(why(['Me llamo Lucía'], 'me llamo'), /Не хватает слова/);
-  assert.match(why(['Me llamo Lucía'], 'llamo me lucía'), /другой порядок — сравните с образцом/);
+  assert.match(why(['Me llamo Lucía'], 'me llamo'), /Не хватает слов.*все ли части ответа/);
+  assert.match(why(['Me llamo Lucía'], 'llamo me lucía'), /Измените порядок слов/);
   assert.match(why(['Muchas gracias'], 'muchas grasias'), /как пишется слово «grasias»/);
   run('FORMS["soy"] = "ser"; FORMS["eres"] = "ser"; WORDS.set("ser", {es: "ser", pos: "verb"})');
   assert.match(why(['Yo soy Ana'], 'yo eres ana'), /другая форма глагола/);
+});
+
+test('A0 morning greeting states what to write and gives a specific hint after the first mistake', () => {
+  const run = context(site);
+  run(`startLesson(${idx(run, 'saludos/drill_usted')}); S.at = S.steps.findIndex(st => st.type === "write" && st.a[0].startsWith("Buenos días")); S.state = null; playerView()`);
+  assert.match(run('playerView()'), /Доброе утро, сеньор Гарсия.*приветствие с обращением/);
+  run('S.state.value = "buenas dias"; writeCheck()');
+  assert.match(run('playerView()'), /Утреннее приветствие — <b>buenos días<\/b>.*добавьте обращение «сеньор»/);
+  assert.doesNotMatch(run('playerView()'), /сравните с образцом/i);
+  run('S.state.value = "Buenos días, señor"; writeCheck()');
+  assert.equal(run('S.state.result'), 'good');
 });
 
 // ENG-10: с третьей ступени слово повторяется вводом (существительное — с артиклем), ошибка снимает две ступени.
