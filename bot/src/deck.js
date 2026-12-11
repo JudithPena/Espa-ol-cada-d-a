@@ -10,6 +10,7 @@ export const NEW_PER_DAY = 10;
 export const CHOICES = 4; // вариантов перевода на карточке повторения
 export const REVIEW_LIMIT = 20; // старых повторений за одно занятие (плюс новые за сегодня)
 export const REVIEW_CYCLE_SIZE = 5; // по сколько карточек длится один режим повторения
+export const HISTORY_LIMIT = 4; // сколько последних дней занятий хранить в истории колоды
 
 // Переход колоды на гибкую цепочку LONG_INTERVALS (1, 2, 4, 7, 13, 21, 35, 60, 120 — 9 ступеней, метка chain = 9):
 // поддерживает миграцию со старых 7 коробок (без chain), с 35 коробок (chain = 5) и с 8 коробок (chain = 2).
@@ -351,10 +352,48 @@ export function currentItem(deck) {
   return [item.slice(0, 1), item.slice(2)];
 }
 
+// Сохраняет предыдущий день в deck.history перед сбросом счётчиков нового дня
+// (нужно для обратной совместимости со старыми записями в KV, у которых ещё не было history).
+export function archivePreviousDay(deck, today) {
+  if (!deck || typeof deck.day !== "number" || deck.day <= 0 || deck.day === today) return;
+  if (!Array.isArray(deck.history)) deck.history = [];
+  if (deck.history.some((e) => e && e.day === deck.day)) return;
+  const fresh = deck.fresh > 0 ? deck.fresh : 0;
+  const reviewed = deck.reviewed > 0 ? deck.reviewed : 0;
+  const prevWords = fresh > 0 && Array.isArray(deck.todayIds) && deck.todayIds.length
+    ? [...new Set(deck.todayIds.slice(-fresh))]
+    : [];
+  if (!prevWords.length && !reviewed) return;
+  const entry = { day: deck.day, words: prevWords, reviewed };
+  if (typeof deck.lastAt === "number" && Number.isFinite(deck.lastAt) && deck.lastAt > 0) entry.at = deck.lastAt;
+  deck.history.push(entry);
+  deck.history.sort((a, b) => a.day - b.day);
+  if (deck.history.length > HISTORY_LIMIT) deck.history = deck.history.slice(-HISTORY_LIMIT);
+}
+
+// Записывает факт занятия за день today в deck.history (храним последние HISTORY_LIMIT дней).
+export function recordHistory(deck, today, { wordId = "", reviewed = false, at = 0 } = {}) {
+  if (!deck || typeof today !== "number" || today <= 0) return;
+  archivePreviousDay(deck, today);
+  if (!Array.isArray(deck.history)) deck.history = [];
+  let entry = deck.history.find((e) => e && e.day === today);
+  if (!entry) {
+    entry = { day: today, words: [], reviewed: 0 };
+    deck.history.push(entry);
+  }
+  if (!Array.isArray(entry.words)) entry.words = [];
+  if (wordId && !entry.words.includes(wordId)) entry.words.push(wordId);
+  if (reviewed) entry.reviewed = (entry.reviewed || 0) + 1;
+  if (typeof at === "number" && Number.isFinite(at) && at > 0) entry.at = at;
+  deck.history.sort((a, b) => a.day - b.day);
+  if (deck.history.length > HISTORY_LIMIT) deck.history = deck.history.slice(-HISTORY_LIMIT);
+}
+
 // Прочитан разбор нового слова: с сегодняшнего дня оно в колоде, проверка — в конце занятия.
-export function learn(deck, id, today) {
+export function learn(deck, id, today, nowMs = Date.now()) {
   const s = deck.session;
   if (!deck.cards[id]) {
+    recordHistory(deck, today, { wordId: id, at: nowMs });
     deck.cards[id] = [0, today];
     if (deck.day !== today) {
       deck.day = today;
@@ -373,7 +412,7 @@ export function learn(deck, id, today) {
 
 // Ответ «помню / не помню». При ошибке слово откатывается на предыдущий этап (например, с 7-го дня на 3-й,
 // со второго однодневного повтора — на первый однодневный) и возвращается через RETRY_GAP карточек в этом же занятии.
-export function recall(deck, id, known, today, intervals = INTERVALS) {
+export function recall(deck, id, known, today, intervals = INTERVALS, nowMs = Date.now()) {
   const s = deck.session;
   const [box] = deck.cards[id] || [0, today];
   const wasRetried = s.retry.includes(id);
@@ -383,6 +422,7 @@ export function recall(deck, id, known, today, intervals = INTERVALS) {
     const next = wasRetried ? Math.max(1, box) : Math.min(box + 1, intervals.length);
     deck.cards[id] = [next, today + intervals[next - 1]];
     if (wasOld) {
+      recordHistory(deck, today, { reviewed: true, at: nowMs });
       if (deck.day !== today) {
         deck.day = today;
         deck.fresh = 0;
@@ -390,9 +430,14 @@ export function recall(deck, id, known, today, intervals = INTERVALS) {
         deck.todayIds = [];
       }
       deck.reviewed = (deck.reviewed || 0) + 1;
+    } else if (Array.isArray(deck.history) && deck.history.some((e) => e && e.day === today)) {
+      recordHistory(deck, today, { at: nowMs });
     }
     s.right += 1;
   } else {
+    if (Array.isArray(deck.history) && deck.history.some((e) => e && e.day === today)) {
+      recordHistory(deck, today, { at: nowMs });
+    }
     if (!wasRetried) {
       const prev = box > 0 ? Math.max(1, box - 1) : 0;
       const due = deck.cards[id] ? deck.cards[id][1] : today;

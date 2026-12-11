@@ -230,3 +230,25 @@ test("занятие старого формата не продолжаем", (
   state.session = { queue: ["w0", "w1"], pos: 0, retry: [] };
   assert.equal(currentItem(state), null);
 });
+
+test("история занятий: хранит последние 4 дня со словами, повторениями и временем", () => {
+  const deck = newDeck();
+  // 5 разных дней: 4 дня с новыми словами и 1 день только с повторением
+  for (let d = 1; d <= 5; d++) {
+    if (d === 3) {
+      // день 3 — только повторение старого слова w0
+      deck.cards.w0 = [1, 100 + d];
+      deck.session = { queue: ["r:w0"], pos: 0, retry: [], right: 0, wrong: 0, learned: 0, day: 100 + d };
+      recall(deck, "w0", true, 100 + d, undefined, d * 1000);
+    } else {
+      const wid = `w${d}`;
+      deck.session = { queue: [`l:${wid}`], pos: 0, retry: [], right: 0, wrong: 0, learned: 0, day: 100 + d };
+      learn(deck, wid, 100 + d, d * 1000);
+    }
+  }
+  assert.equal(deck.history.length, 4, "в истории остаются последние 4 дня");
+  assert.deepEqual(deck.history.map((e) => e.day), [102, 103, 104, 105]);
+  assert.deepEqual(deck.history[0], { day: 102, words: ["w2"], reviewed: 0, at: 2000 });
+  assert.deepEqual(deck.history[1], { day: 103, words: [], reviewed: 1, at: 3000 });
+  assert.deepEqual(deck.history[3], { day: 105, words: ["w5"], reviewed: 0, at: 5000 });
+});

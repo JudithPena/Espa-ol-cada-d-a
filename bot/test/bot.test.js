@@ -5,7 +5,7 @@ import GALYA from "../data/mywords_galya.json" with { type: "json" };
 import PAPA from "../data/mywords_papa.json" with { type: "json" };
 import WORDS from "../data/words.json" with { type: "json" };
 import GRAMMAR from "../../content/grammar.json" with { type: "json" };
-import bot, { formatLastStudy, progressReport, publishVideos, sendDeckDaily } from "../src/index.js";
+import bot, { formatExactDate, formatLastStudy, formatRecentHistory, progressReport, publishVideos, sendDeckDaily } from "../src/index.js";
 
 let calls;
 let kv;
@@ -534,7 +534,9 @@ test("/progreso: сегодняшние слова не смешиваются �
       const text = textOf(calls.at(-1));
       assert.match(text, /сегодня взято новых: 1 из 20 \(очень сложный\)/);
       assert.match(text, /слова сегодня: <b>palabra c<\/b>\n/);
-      assert.doesNotMatch(text, /palabra a|palabra b/);
+      assert.doesNotMatch(text.match(/слова сегодня:[^\n]*/)[0], /palabra a|palabra b/);
+      // Вчерашние слова при этом сохранились в истории последних занятий
+      assert.match(text, /последние занятия:[\s\S]*palabra c[\s\S]*palabra a.*palabra b/);
 
       // Даже если в KV уже осталась старая запись с лишними вчерашними todayIds — берём не больше fresh
       deck.todayIds = ["a", "b", "c"];
@@ -544,7 +546,7 @@ test("/progreso: сегодняшние слова не смешиваются �
       await post(owner("/progreso"));
       const cleaned = textOf(calls.at(-1));
       assert.match(cleaned, /слова сегодня: <b>palabra c<\/b>\n/);
-      assert.doesNotMatch(cleaned, /palabra a|palabra b/);
+      assert.doesNotMatch(cleaned.match(/слова сегодня:[^\n]*/)[0], /palabra a|palabra b/);
 
       // Если fresh = 0, строка «слова сегодня» не показывается даже при непустом todayIds
       deck.fresh = 0;
@@ -556,6 +558,60 @@ test("/progreso: сегодняшние слова не смешиваются �
   } finally {
     DECK.length = 0;
     DECK.push(...savedDeck);
+  }
+});
+
+test("/progreso: последние 4 занятия с точными датами, словами и днём только с повторением", async () => {
+  const savedPapa = PAPA.splice(0);
+  PAPA.push(...["a", "b", "c", "d", "e", "f", "g"].map((x) => sample(x)));
+  env.PAPA_CHAT_ID = "7";
+  try {
+    const now = new Date("2026-11-24T12:00:00Z"); // 14:00 по Киеву
+    const d19 = Math.floor(Date.UTC(2026, 10, 19) / 86400000);
+    const d20 = d19 + 1;
+    const d21 = d19 + 2;
+    const d22 = d19 + 3;
+    const d24 = d19 + 5;
+
+    // 5 записей в истории — в сводке должны остаться последние 4 (от самой свежей к более ранней)
+    const deck = {
+      chain: 9,
+      cards: {
+        a: [3, d24 + 5], b: [3, d24 + 5], c: [2, d24 + 2],
+        d: [2, d24 + 2], e: [1, d24 + 1], f: [1, d24 + 1],
+      },
+      day: d24,
+      fresh: 2,
+      reviewed: 1,
+      todayIds: ["e", "f"],
+      lastAt: Date.parse("2026-11-24T06:15:00Z"), // 24.11.2026 в 08:15 по Киеву
+      history: [
+        { day: d19, at: Date.parse("2026-11-19T07:00:00Z"), words: ["a"], reviewed: 0 }, // вытесняется лимитом 4
+        { day: d20, words: ["b"], reviewed: 0 }, // старый формат без at → только дата 20.11.2026
+        { day: d21, at: Date.parse("2026-11-21T17:05:00Z"), words: [], reviewed: 7 }, // только повторение
+        { day: d22, at: Date.parse("2026-11-22T07:40:00Z"), words: ["c", "d"], reviewed: 3 },
+        { day: d24, at: Date.parse("2026-11-24T06:15:00Z"), words: ["e", "f"], reviewed: 1 },
+      ],
+    };
+    kv.set("deck:7", JSON.stringify(deck));
+
+    assert.equal(formatExactDate({ day: d24, at: Date.parse("2026-11-24T06:15:00Z") }, "Europe/Kyiv"), "24.11.2026 в 08:15");
+    assert.equal(formatExactDate({ day: d20 }, "Europe/Kyiv"), "20.11.2026");
+
+    const lines = formatRecentHistory(deck, PAPA, "Europe/Kyiv");
+    assert.equal(lines.length, 4);
+    assert.equal(lines[0], "  — 24.11.2026 в 08:15: <b>palabra e</b>, <b>palabra f</b>");
+    assert.equal(lines[1], "  — 22.11.2026 в 09:40: <b>palabra c</b>, <b>palabra d</b>");
+    assert.equal(lines[2], "  — 21.11.2026 в 19:05: только повторение (7 сл.)");
+    assert.equal(lines[3], "  — 20.11.2026: <b>palabra b</b>");
+
+    const report = await progressReport(env, now);
+    assert.match(report, /Папа[\s\S]*последние занятия:\n  — 24\.11\.2026 в 08:15: <b>palabra e<\/b>, <b>palabra f<\/b>\n  — 22\.11\.2026 в 09:40: <b>palabra c<\/b>, <b>palabra d<\/b>\n  — 21\.11\.2026 в 19:05: только повторение \(7 сл\.\)\n  — 20\.11\.2026: <b>palabra b<\/b>/);
+    assert.doesNotMatch(report, /19\.11\.2026/);
+  } finally {
+    delete env.PAPA_CHAT_ID;
+    PAPA.length = 0;
+    PAPA.push(...savedPapa);
   }
 });
 

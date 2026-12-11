@@ -23,8 +23,8 @@ import { handleAccess, handleAccessDecision } from "./site-access.js";
 export { SiteAccess } from "./site-access.js";
 import { motivation } from "./motivation.js";
 import {
-  choices, clozeExample, currentItem, deckProgress, freshLeft, learn, newDeck, NEW_PER_DAY, recall, REVIEW_LIMIT,
-  reviewMode, reviewsLeft, startDeckSession, startSession, stretchChain, studyQueue,
+  archivePreviousDay, choices, clozeExample, currentItem, deckProgress, freshLeft, HISTORY_LIMIT, learn, newDeck,
+  NEW_PER_DAY, recall, REVIEW_LIMIT, reviewMode, reviewsLeft, startDeckSession, startSession, stretchChain, studyQueue,
 } from "./deck.js";
 import {
   dayNumber, INTERVALS, localHour, localWeekday, LONG_INTERVALS, NEW_PER_SESSION, newUser, progress, SESSION_SIZE,
@@ -155,7 +155,18 @@ async function handleUpdate(update, env, origin) {
     return startStudy(mine, env, chat, msg.from.id, origin);
   }
   if (owner && cmd === "/progreso") { // сводка по трём колодам — только автору
-    return tg(env, "sendMessage", { chat_id: chat, parse_mode: "HTML", text: await progressReport(env) });
+    const text = await progressReport(env);
+    if (text.length <= 4000) return tg(env, "sendMessage", { chat_id: chat, parse_mode: "HTML", text });
+    let buf = "";
+    for (const part of text.split("\n\n")) {
+      if (buf && buf.length + part.length + 2 > 4000) {
+        await tg(env, "sendMessage", { chat_id: chat, parse_mode: "HTML", text: buf });
+        buf = part;
+      } else {
+        buf = buf ? `${buf}\n\n${part}` : part;
+      }
+    }
+    return buf ? tg(env, "sendMessage", { chat_id: chat, parse_mode: "HTML", text: buf }) : undefined;
   }
   if (owner && cmd === "/reiniciar") { // сбросить счётчик новых слов за сегодня: /reiniciar [yo|galya|papa]
     const who = { yo: [BOOKS.p, env.ADMIN_CHAT_ID], galya: [BOOKS.w, env.GALYA_CHAT_ID], papa: [BOOKS.d, env.PAPA_CHAT_ID] }[param.toLowerCase() || "yo"];
@@ -331,6 +342,7 @@ function deckBookOf(id, words, ask, own = (env) => env, intervals = INTERVALS, m
       const rLimit = found ? found.reviews : rLimitOf(env, state, today);
       if (limit > 0 && found) {
         if (state.day !== today) {
+          archivePreviousDay(state, today);
           state.day = today;
           state.fresh = 0;
           state.reviewed = 0;
@@ -497,8 +509,9 @@ async function handleStudyCallback(book, cq, env, origin) {
   const today = dayNumber(new Date(), env.TIMEZONE);
   const header = studyHeader(state, mode);
   if (action === "l") { // карточка нового слова прочитана
-    const more = learn(state, id, today);
-    state.lastAt = Date.now();
+    const nowMs = Date.now();
+    const more = learn(state, id, today, nowMs);
+    state.lastAt = nowMs;
     if (!more) state.session = null;
     await book.save(env, cq.from.id, state);
     await done();
@@ -525,8 +538,9 @@ async function handleStudyCallback(book, cq, env, origin) {
   } else {
     return done();
   }
-  const { more, retry } = recall(state, id, known, today, book.intervals);
-  state.lastAt = Date.now();
+  const nowMs = Date.now();
+  const { more, retry } = recall(state, id, known, today, book.intervals, nowMs);
+  state.lastAt = nowMs;
   const later = retry ? "Слово вернётся через пару карточек." : "Повторим в следующий раз.";
   if (!known && chosen) { // ошибка: показываем правильный ответ и ждём «Дальше», чтобы успеть прочитать
     s.waiting = true;
@@ -697,6 +711,56 @@ export function formatLastStudy(deck, now = new Date(), timeZone = "Europe/Kyiv"
   return "ещё не было";
 }
 
+// Точная дата (и время, если есть timestamp) одного занятия из истории колоды.
+export function formatExactDate(entry, timeZone = "Europe/Kyiv") {
+  if (entry && typeof entry.at === "number" && Number.isFinite(entry.at) && entry.at > 0) {
+    const parts = new Intl.DateTimeFormat("en-GB", {
+      timeZone, year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+    }).formatToParts(new Date(entry.at));
+    const get = (t) => parts.find((p) => p.type === t).value;
+    return `${get("day")}.${get("month")}.${get("year")} в ${get("hour")}:${get("minute")}`;
+  }
+  if (entry && typeof entry.day === "number" && entry.day > 0) {
+    const d = new Date(entry.day * 86400000);
+    const pad = (n) => String(n).padStart(2, "0");
+    return `${pad(d.getUTCDate())}.${pad(d.getUTCMonth() + 1)}.${d.getUTCFullYear()}`;
+  }
+  return "";
+}
+
+// Последние limit занятий (по дням, от самого свежего к более раннему) с точными датами и взятыми словами.
+export function formatRecentHistory(deck, words, timeZone = "Europe/Kyiv", limit = HISTORY_LIMIT) {
+  let entries = [];
+  if (deck && Array.isArray(deck.history) && deck.history.length) {
+    entries = deck.history.slice(-limit).reverse();
+  } else if (deck && deck.cards && Object.keys(deck.cards).length && typeof deck.day === "number" && deck.day > 0) {
+    // Фолбэк для старых записей в KV, у которых ещё нет deck.history
+    const taken = deck.fresh > 0 ? deck.fresh : 0;
+    const wordIds = taken > 0
+      ? (Array.isArray(deck.todayIds) && deck.todayIds.length
+        ? deck.todayIds.slice(-taken)
+        : words.filter((w) => deck.cards[w.id]).slice(-taken).map((w) => w.id))
+      : [];
+    const reviewed = deck.reviewed > 0 ? deck.reviewed : 0;
+    const entry = { day: deck.day, words: wordIds, reviewed };
+    if (typeof deck.lastAt === "number" && Number.isFinite(deck.lastAt) && deck.lastAt > 0) entry.at = deck.lastAt;
+    entries = [entry];
+  }
+  return entries.map((entry) => {
+    const dateStr = formatExactDate(entry, timeZone);
+    const wList = (Array.isArray(entry.words) ? entry.words : [])
+      .map((wid) => words.find((w) => w.id === wid))
+      .filter(Boolean);
+    const details = wList.length
+      ? wList.map((w) => `<b>${esc(w.word)}</b>`).join(", ")
+      : entry.reviewed > 0
+        ? `только повторение (${entry.reviewed} сл.)`
+        : "повторение слов";
+    return `  — ${dateStr}: ${details}`;
+  }).filter(Boolean);
+}
+
 // Сводка автору: где сейчас автор, Галя и папа. Новые слова берутся по порядку списка, поэтому «следующее» — первое непросмотренное.
 export async function progressReport(env, now = new Date()) {
   const people = [
@@ -726,6 +790,7 @@ export async function progressReport(env, now = new Date()) {
       : [];
     const left = p.fresh ? Math.ceil(p.fresh / perDay(own)) : 0;
     const lastStudy = formatLastStudy(deck, now, reportTz);
+    const historyLines = formatRecentHistory(deck, words, reportTz, HISTORY_LIMIT);
     blocks.push(
       `<b>${name}</b> — слов в колоде ${p.total}\n` +
       `• начато: ${p.seen}, ещё не начато: ${p.fresh}${p.fresh ? ` (хватит примерно на ${left} дн.)` : ""}\n` +
@@ -733,6 +798,7 @@ export async function progressReport(env, now = new Date()) {
       `• последнее занятие: ${lastStudy}\n` +
       `• сегодня взято новых: ${taken} из ${goal}${modeName ? ` (${modeName})` : ""}` +
       (todayWords.length ? `\n• слова сегодня: ${todayWords.map((w) => `<b>${esc(w.word)}</b>`).join(", ")}` : "") +
+      (historyLines.length ? `\n• последние занятия:\n${historyLines.join("\n")}` : "") +
       (next ? `\n• следующее новое слово: <b>${esc(next.word)}</b>` : "")
     );
   }
