@@ -1,0 +1,12 @@
+# Doce rosas para Rosa
+
+Dolores Soler-Espiauba, Difusión. Книга №5 серии «Hotel Veramar» по списку издателя «Otros títulos relacionados» на странице 44 PDF. Уровень книги и порог лексического разбора — B1. В разбор вошли разговорные идиомы, косвенная речь, конструкции с subjuntivo и сочетания безударных местоимений.
+
+- Перенесены все семь глав с русским переводом, выделениями лексики и пояснениями к местоимениям. В испанском тексте восстановлены знаки и ударения, исправлены явные опечатки вроде «destraídamente» и «apavientos».
+- Три оригинальных рисунка из PDF прикреплены к эпизодам по сюжету. Страница 14 — телефонный звонок в главе 2, страница 23 — сцена в порту в главе 4, страница 35 — помощь водителя в главе 6.
+- Все 33 вопроса со страниц 42–43 PDF распределены по главам с нужным для ответа контекстом. Вопросы про поездку Кари и водителя даны после главы 6, вопросы о семье — после главы 7.
+- Для обложки использован ImageGen и референс «Moros y cristianos». В центре рисунка — букет и стойка отеля.
+
+## Промпт для обложки
+
+> Create a separate finished flat 2:3 portrait paperback cover for a title in the same Hotel Veramar graded-reader series as the attached cover. Treat reference as a typography, gouache style and character design reference. Use a broad deep Mediterranean-blue upper field for an exact title in large pale ivory classic serif, large enough at thumbnail, and exact author “Dolores Soler-Espiauba” in one pale ivory serif line at bottom. Original painterly opaque gouache with visible matte brush work, late-20th-century Spanish coastal life, strong clean sunlit masses of ochre, terracotta, cobalt, creamy white, and forest green, matching the reference series visual language. Full-bleed painterly cover, not a physical product mockup. Only the exact title and author may appear, no logos or other writing, no CEFR symbols or number. This is a light mystery reader, show the setup only, not the culprit or final events. Exact title “Doce rosas para Rosa”. Scene: a bouquet of red roses as the center of focus on a sunny hotel reception counter, a whitewashed arched entrance and cool blue tile, a couple of members of Doña Rosa’s visiting family softly suggested behind, and petite young Cari with very short dark curls at the desk glancing up. The roses should read as a natural bouquet, with rounded heads, green stems and convincingly folded paper. Family summer gathering and a hint of mystery, no specific event beyond the family arrival.
