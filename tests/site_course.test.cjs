@@ -94,8 +94,10 @@ test('ECD course map keeps lesson order, indices, and access, with scoped topic 
     const html = run('courseView()');
     const rows = [...html.matchAll(/class="step [^"]+" data-lesson="(\d+)"/g)].map(m => +m[1]);
     assert.deepEqual(rows, J(run, `LESSONS.map((L,i)=>levelOf(i)===${JSON.stringify(level)}?i:-1).filter(i=>i>=0)`));
-    if (level === 'A2') assert.doesNotMatch(html, /course-folio-map|data-topic-jump/);
-    else assert.match(html, /course-folio-map[\s\S]*data-topic-jump/);
+    assert.match(html, /course-folio-map[\s\S]*data-topic-jump/);
+    assert.match(html, /data-trip-pass/);
+    assert.equal((html.match(/class="trip-pin/g)||[]).length, {A0:3,A1:4,A2:5}[level]);
+    assert.equal((html.match(/class="trip-stamp/g)||[]).length, {A0:9,A1:15,A2:19}[level]);
   }
 });
 
@@ -1343,4 +1345,15 @@ test('placement: control gates, closed units and exact pass threshold', () => {
   assert.equal(run('S.passed && S.score === PASS'), true);
   assert.equal(run('levelStats("A1").done === levelStats("A1").n'), true);
   assert.equal(run('levelStats("A0").done + levelStats("A2").done'), 0);
+});
+
+test('travel passport reflects existing lesson credits and opens a new stop once a city is complete', () => {
+  const run = context(site);
+  run("P = fresh(); view.level = 'A0'");
+  assert.doesNotMatch(run('courseView()'), /trip-stamp earned/);
+  run("travelTopics('A0').slice(0,3).forEach(t => t.ids.forEach(i => {P.done[LESSONS[i].id] = {stars:3};}))");
+  const html = run('courseView()');
+  assert.equal((html.match(/trip-stamp earned/g) || []).length,3);
+  assert.match(html,/trip-pin visited" data-city="Madrid"/);
+  assert.match(html,/data-city="Valencia"[^>]*aria-current="location"/);
 });

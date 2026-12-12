@@ -27,52 +27,123 @@ function placementResult({ scope, score, passed, review }) {
   </div>`;
 }
 
+// A stop covers consecutive course units. Completion always comes from the lesson records.
+const travelRoutes = {
+  A0: [["Madrid",0,209,135],["Valencia",3,313,159],["Barcelona",6,381,90]],
+  A1: [["Barcelona",9,381,90],["Valencia",13,313,159],["Málaga",17,186,240],["Sevilla",21,133,210]],
+  A2: [["Sevilla",24,133,210],["Madrid",28,209,135],["Bilbao",32,224,39],["Zaragoza",36,293,89],["Barcelona",40,381,90]]
+};
+function travelStop(unit) {
+  return travelRoutes[unit.level]?.filter(s => unit.number >= s[1]).pop() || [unit.level,unit.number];
+}
+function travelTopics(level) {
+  const byUnit = new Map();
+  LESSONS.forEach((lesson,i) => {
+    if (!byUnit.has(lesson.unit)) byUnit.set(lesson.unit,[]);
+    byUnit.get(lesson.unit).push(i);
+  });
+  return COURSE.units.filter(u => u.level === level && byUnit.has(u.number)).map(u => {
+    const ids = byUnit.get(u.number);
+    return {u, ids, city:travelStop(u)[0], done:ids.filter(isDone).length};
+  });
+}
+function travelMap(level, topics, active) {
+  const stops = (travelRoutes[level] || []).filter(([name]) => topics.some(t => t.city === name));
+  const lines = stops.slice(1).map(([, ,x,y],i) => {
+    const [,,a,b] = stops[i];
+    return `M${a} ${b} Q${(a+x)/2+(y-b)*.16} ${(b+y)/2-(x-a)*.16} ${x} ${y}`;
+  }).join(" ");
+  const pins = stops.map(([name,,x,y]) => {
+    const group = topics.filter(t => t.city === name);
+    const first = group.find(t => t.done < t.ids.length);
+    const target = group.includes(active) ? active : first || group[0];
+    return `<button class="trip-pin${!first ? " visited" : ""}" data-city="${esc(name)}" style="left:${100*x/440}%;top:${100*y/280}%" data-trip-jump="${target.u.number}" ${group.includes(active) ? 'aria-current="location"' : ""}>
+      <span aria-hidden="true">${first ? "" : "✓"}</span><b lang="es">${name}</b></button>`;
+  }).join("");
+  return `<div class="trip-map" role="group" aria-label="Карта Испании. Выберите город">
+    <svg viewBox="0 0 440 280" aria-hidden="true">
+      <defs>
+        <pattern id="water" width="36" height="24" patternUnits="userSpaceOnUse"><path d="M2 6q4 4 8 0q4 4 8 0" fill="none" stroke="#69b8be" opacity=".4"/></pattern>
+        <pattern id="hill" width="17" height="12" patternUnits="userSpaceOnUse"><path fill="#b4c88b" d="M0 10l5-7 5 7M9 9l3-5 3 5"/></pattern>
+        <path id="iberia" d="M28 36L41 29 44 18 57 19 71 11 87 19 107 20 119 27 140 24 166 29 182 25 204 31 218 29 230 38 248 34 258 47 277 43 289 49 309 48 325 56 344 53 356 63 384 59 403 67 399 80 384 91 369 95 343 108 340 121 329 126 311 151 314 167 324 177 307 185 299 203 289 204 287 217 269 219 258 232 233 238 206 236 186 242 168 246 150 262 139 255 130 235 104 228 85 226 77 238 54 235 48 240 45 221 50 199 41 192 51 182 38 178 51 148 53 131 65 104 60 80 48 83 44 71 49 64 39 66 43 54 31 51Z"/>
+      </defs>
+      <rect width="440" height="280" fill="#b8e4e6"/><rect width="440" height="280" fill="url(#water)"/>
+      <path fill="#e6e9c9" d="M249 0H440V42L409 54 403 69 289 58 250 38Z M110 280L145 271 160 275 193 265 240 268 282 260 336 263 372 253 440 252V280Z"/>
+      <use href="#iberia" fill="#86c5c8" stroke="#fff" stroke-width="6" y="3"/>
+      <use href="#iberia" fill="#ffe8b9" stroke="#fff9de" stroke-width="3"/>
+      <path fill="#edce99" d="M49 83L83 79 90 86 118 79 129 91 110 110 114 130 102 145 109 156 97 162 108 178 96 196 104 228 86 226 77 238 54 235 48 240 45 221 50 199 41 192 51 182 38 178 51 148 53 131 65 104 60 80Z"/>
+      <path fill="url(#hill)" d="M54 40Q92 20 175 41L202 55 134 50 88 59Z M255 62L345 66 359 79 283 72Z M136 126L165 100 202 94 171 120Z M185 228L227 209 266 210 245 226Z"/>
+      <path fill="none" stroke="#83bfcc" stroke-width="2" d="M51 181Q77 169 90 157T141 150T194 149L222 144 M328 124Q303 112 293 92T244 73L203 49 M130 226Q118 210 159 207T200 188"/>
+      <path fill="#ffe3aa" stroke="#fff" stroke-width="2" d="M379 153l15-9 8 8-7 6-4-4-9 6Z M405 139l7-5 9 5-7 3Z M352 177l7-5 2 6-6 4Z"/>
+      <g transform="translate(388 213)" fill="#285477"><path d="M-16 2h32l-6 6h-20Z"/><path fill="white" d="M-2-18V0h-12Z"/><path fill="#ea6943" d="M1-23V0h13Z"/></g>
+      <g transform="translate(40 43)" fill="#315b72"><circle r="19" fill="#fff8df" stroke="#315b72" opacity=".9"/><path d="M0-17L4 0 0 17-4 0Z M-16 0L0-3 16 0 0 3Z"/><path d="M0-17L4 0-4 0Z" fill="#d95733"/><text y="-23" font-size="10" text-anchor="middle">N</text></g>
+      <g transform="translate(149 79)" fill="#fff9ed" stroke="#986646" stroke-width="1.4"><path d="M-9 20L-6-1H6L9 20Z"/><path fill="#c55b37" d="M-8 0L0-9 8 0Z"/><path d="M0 20v-7M-12-8L12 10M-10 12L10-10" stroke-width="3"/></g>
+      <path d="${lines}" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+      <path d="${lines}" fill="none" stroke="#2447bd" stroke-width="3" stroke-dasharray="4 7" stroke-linecap="round"/>
+    </svg>${pins}</div>`;
+}
+function travelHeader(level, topics, active, lesson, doneN) {
+  const stats = levelStats(level);
+  const count = topics.filter(t => t.done === t.ids.length).length;
+  const stamp = t => `<button class="trip-stamp${t.done === t.ids.length ? " earned" : ""}" data-trip-jump="${t.u.number}">
+    <span lang="es">${esc(t.city)}</span><b>${t.done === t.ids.length ? "✓" : "☆"} ${t.u.number}</b><small>${t.done} / ${t.ids.length}</small></button>`;
+  return `<div class="trip-title"><div><small lang="es">ESPAÑOL CADA DÍA</small><h1>По Испании</h1></div>
+    <button class="trip-pass" data-trip-pass><span aria-hidden="true">✦</span> Паспорт · ${count}/${topics.length}</button></div>
+    <nav class="trip-levels" aria-label="Уровни курса">${Object.keys(travelRoutes).map(l => `<button data-level="${l}" ${l===level?'aria-current="page"':""}>${l}</button>`).join("")}</nav>
+    <section class="trip-card">${travelMap(level,topics,active)}
+      <div class="trip-start"><small>${esc(active.city)} · Тема ${active.u.number}</small>
+      <h2>${esc(active.u.title)}</h2><p>${stats.done === stats.n ? "Уровень пройден! Можно повторить уроки." : `Урок ${lesson.n}. ${esc(lesson.title)}`}</p>
+      <button class="btn wide" data-trip-jump="${active.u.number}" data-trip-current>${stats.done === stats.n ? "Повторить" : doneN ? "Продолжить маршрут" : "К первому уроку"} →</button>
+      <div class="trip-progress">${level} · ${stats.done} из ${stats.n} уроков<progress value="${stats.done}" max="${stats.n}"></progress></div></div>
+    </section>
+    <dialog class="trip-passport" aria-label="Паспорт путешественника"><form method="dialog"><button class="btn ghost sm">Закрыть ×</button></form>
+      <small lang="es">PASAPORTE · ${level}</small><h2>Мои штампы</h2><p>Пройдите все уроки темы, чтобы получить штамп. Нажмите на него, чтобы открыть тему.</p>
+      <div>${topics.map(stamp).join("")}</div></dialog>
+    <details class="map-topics"><summary>Темы уровня ${level}</summary><nav aria-label="Темы уровня">${topics.map(({u,city}) => `<button type="button" data-topic-jump="${u.number}"><span>${esc(city)} · ${u.number}</span>${esc(u.title)}</button>`).join("")}</nav></details>`;
+}
+
 function courseView() {
-  const ci = currentIndex(), L = LESSONS[ci];
-  const lv = view.level || levelOf(ci);
+  const ci = currentIndex(), lv = view.level || levelOf(ci);
+  const topics = travelTopics(lv);
+  if (!topics.length) return '<button class="btn ghost" data-tab="home">← Уровни</button>';
   const doneN = LESSONS.filter((_, i) => isDone(i)).length;
-  const folio = ["A0", "A1"].includes(lv);
-  const selected = lv !== levelOf(ci) ? LESSONS.findIndex((_, i) => levelOf(i) === lv && !isDone(i) && isOpen(i)) : -1;
-  const next = selected >= 0 ? LESSONS[selected] : L;
-  let html = `<button class="btn ghost sm back" data-tab="home">← Уровни</button><section class="hero">
-    <span class="eyebrow">${doneN === LESSONS.length ? "Курс пройден, можно повторять" : selected >= 0 ? `Следующий доступный урок · ${lv}` : folio ? `Следующий шаг курса · ${levelOf(ci)}` : doneN ? "Продолжить" : "Начать с нуля"}</span>
-    <h2>Урок ${next.n}. ${esc(next.title)}</h2>
-    <div class="meta"><span>${stepTitle(next)}</span><span>Тема ${next.unit}</span></div>
-    ${selected >= 0 ? `<button class="btn wide" data-lesson="${selected}">Продолжить ${lv}</button><p class="map-note">Следующий незавершённый урок всего курса — ${levelOf(ci)}.</p><button class="btn ghost wide" data-lesson="${ci}" ${unitClosed(ci) ? "disabled" : ""}>К общему шагу · ${levelOf(ci)}: ${esc(L.title)}</button>` : unitClosed(ci) ? `<button class="btn wide" disabled>Следующая тема скоро откроется</button>`
-      : `<button class="btn wide" data-lesson="${ci}">${doneN ? "Продолжить" : "Начать"}</button>`}
-    <div class="level-bar"><div class="lb"><span>Уровень ${lv}</span><span>${levelStats(lv).done} из ${levelStats(lv).n} уроков</span></div><div class="bar"><i style="width:${Math.round(levelStats(lv).done / levelStats(lv).n * 100)}%"></i></div></div>
-  </section>`;
-  if (folio) html = `<header class="map-heading"><span class="eyebrow">Основной курс · Маршрут ${lv}</span><h1>Уровень ${lv}</h1><p class="muted">${levelStats(lv).done} из ${levelStats(lv).n} уроков пройдено</p></header>${html}<details class="map-topics"><summary>Темы уровня ${lv}</summary><nav aria-label="Темы уровня">${COURSE.units.filter(U => U.level === lv && LESSONS.some(L => L.unit === U.number)).map(U => `<button type="button" data-topic-jump="${U.number}"><span>Тема ${U.number}</span>${esc(U.title)}</button>`).join("")}</nav></details>`;
+  const available = topics.flatMap(t => t.ids).find(i => !isDone(i) && isOpen(i));
+  const next = lv === levelOf(ci) ? ci : available ?? topics.find(t => t.done < t.ids.length)?.ids.find(i => !isDone(i)) ?? topics[0].ids[0];
+  const active = topics.find(t => t.ids.includes(next)) || topics[0];
+  let html = travelHeader(lv, topics, active, LESSONS[next], doneN);
+  if (lv !== levelOf(ci) && doneN < LESSONS.length) {
+    html += `<button class="btn ghost wide" data-lesson="${ci}" ${unitClosed(ci) ? "disabled" : ""}>Вернуться к уроку · ${levelOf(ci)}: ${esc(LESSONS[ci].title)}</button>`;
+  }
   html += placementOffer(lv);
   if (!doneN && !P.joined) html += `<button class="btn ghost wide" style="margin-top:12px" data-join>Я уже учусь в канале</button>`;
   // Обновлённые уроки: старое прохождение сохранено, но новые цели подтверждаются только новой версией.
   const old = LESSONS.map((_, i) => i).filter(i => levelOf(i) === lv && isOutdated(i));
   if (old.length) html += `<div class="notice">🆕 ${plural(old.length, "Обновлён", "Обновлены", "Обновлено")} ${old.length} ${plural(old.length, "урок", "урока", "уроков")}: пройдите новую версию<button class="btn" data-lesson="${old[0]}">Урок ${LESSONS[old[0]].n}</button></div>`;
-  for (const U of COURSE.units) {
-    const idx = LESSONS.map((L, i) => L.unit === U.number ? i : -1).filter(i => i >= 0);
-    if (!idx.length || U.level !== lv) continue;
-    const done = idx.filter(isDone).length, locked = !isOpen(idx[0]);
-    html += `<section class="unit ${locked ? "locked" : ""}" id="unit-${U.number}">
-      <div class="unit-head"><div class="tile" aria-hidden="true"></div>
-        <span class="num">Тема ${U.number} · ${esc(U.level)}</span><h3>${esc(U.title)}</h3>
-        <span class="prog">${unitClosed(idx[0]) ? "🔒 скоро откроется" : `${done} / ${idx.length} ${done === idx.length ? "· пройдена ✓" : ""}`}</span></div>
+  for (const topic of topics) {
+    const {u:U, ids:idx, city, done} = topic, locked = !isOpen(idx[0]);
+    html += `<details class="unit trip-unit" id="unit-${U.number}" ${topic === active ? "open" : ""}>
+      <summary><span class="trip-number">${done === idx.length ? "✓" : U.number}</span>
+        <span><small>${esc(city)} · Тема ${U.number}</small><b>${esc(U.title)}</b></span>
+        <span class="trip-score">${unitClosed(idx[0]) ? "🔒" : done + "/" + idx.length}</span></summary>
       ${U.goals.length && !locked ? `<ul class="goals">${U.goals.map(g => `<li>${esc(g)}</li>`).join("")}</ul>` : ""}
       ${placementOffer(String(U.number))}
       <ol class="path">${idx.map(i => {
-        const L = LESSONS[i], d = P.done[L.id], open = isOpen(i), cur = i === ci && !d;
-        const recommended = selected >= 0 ? i === selected : cur;
+        const L = LESSONS[i], d = P.done[L.id], open = isOpen(i);
+        const recommended = i === next && !d;
         const cls = d ? "done" : recommended && open ? "current" : open ? "open" : "locked";
-        const right = d?.placement ? `<span class="map-state">Зачёт</span>` : d ? `<span class="stars" aria-label="${d.stars} из 3">${"★".repeat(d.stars)}${"☆".repeat(3 - d.stars)}</span>` : recommended && open ? `<span class="go">Начать</span>` : open ? folio ? `<span class="map-state">Доступен</span>` : "" : folio ? `<span class="map-state">🔒 Закрыт</span>` : "🔒";
+        const right = d?.placement ? `<span class="map-state">Зачёт</span>` : d ? `<span class="stars" aria-label="${d.stars} из 3">${"★".repeat(d.stars)}${"☆".repeat(3 - d.stars)}</span>` : recommended && open ? `<span class="go">Начать</span>` : open ? "" : `<span class="map-state">🔒 Закрыт</span>`;
         const prevL = LESSONS[i - 1], gate = !d && !open && prevL?.check === "control" && !P.done[prevL.id];
         const note = isOutdated(i) ? `<small class="upd">🆕 Урок обновлён — пройти новую версию</small>`
           : d && P.ver[L.id]?.noaudio ? `<small class="upd">🔇 Пройден без звука — аудирование не подтверждено</small>`
           : gate ? `<small class="upd">🔒 Откроется после итога «${esc(prevL.title)}»: нужно ${PASS * 100} %</small>`
           : L.check === "control" && !d && P.ctl[L.id] ? `<small class="upd">Лучший результат ${P.ctl[L.id].best} %, нужно ${PASS * 100} %</small>` : "";
-        return `<li><button class="step ${cls}" data-lesson="${i}"${folio && recommended && open ? ' aria-current="step"' : ""}><span class="node">${d ? "✓" : L.emoji}</span>
+        return `<li><button class="step ${cls}" data-lesson="${i}"${recommended && open ? ' aria-current="step"' : ""}><span class="node">${d ? "✓" : L.emoji}</span>
           <span class="t"><b>${L.n}. ${esc(L.title)}</b><small>${rowNote(L)}</small>${note}</span>${right}</button></li>`;
-      }).join("")}</ol></section>`;
+      }).join("")}</ol>
+      <div class="trip-finish">${done === idx.length ? "✓ Штамп получен" : "☆ Штамп за тему"} · ${esc(city)}</div>
+      <button class="btn ghost wide" data-trip-top>↑ К карте</button></details>`;
   }
-  return folio ? `<div class="course-folio course-folio-map">${html}</div>` : html;
+  return `<div class="course-folio course-folio-map trip">${html}</div>`;
 }
 
 // Только цели, подтверждённые прохождением текущей версии урока; уроки старой версии — отдельной строкой.

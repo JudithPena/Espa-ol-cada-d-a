@@ -443,10 +443,19 @@ document.addEventListener("click", e => {
     return;
   }
   if (courseFolio() && "folioArtClose" in d) return el.closest("dialog")?.close();
-  if ("topicJump" in d && el.closest(".course-folio-map")) {
-    const heading = document.getElementById(`unit-${d.topicJump}`);
+  if ("tripPass" in d) return document.querySelector(".trip-passport").showModal();
+  if ("tripTop" in d) {
+    document.querySelector(".trip-pass").focus({preventScroll:true});
+    window.scrollTo(0,0);
+    return;
+  }
+  if (("tripJump" in d || "topicJump" in d) && el.closest(".course-folio-map")) {
+    el.closest("dialog")?.close();
+    const unit = document.getElementById(`unit-${d.tripJump ?? d.topicJump}`);
+    if (unit) unit.open = true;
+    const heading = "tripCurrent" in d ? unit?.querySelector(".step.current") || unit : unit;
     if (heading) {
-      heading.setAttribute("tabindex", "-1");
+      if (heading === unit) heading.setAttribute("tabindex", "-1");
       heading.focus({preventScroll: true});
       heading.scrollIntoView({block: "start", behavior: "instant"});
     }
@@ -607,7 +616,8 @@ document.addEventListener("click", e => {
     view.level = S.scope.level;
     S = null;
     render();
-    document.getElementById("unit-" + d.placementMap)?.scrollIntoView({ block: "start" });
+    const unit = document.getElementById("unit-" + d.placementMap);
+    if (unit) { unit.open = true; unit.scrollIntoView({ block: "start" }); }
     return;
   }
   if (d.lesson != null) {
@@ -734,5 +744,8 @@ document.addEventListener("play", e => {
   audioQueue = []; dlgReset(); hush();
   stopBookAudio(e.target);
 }, true);
-if (!refSync() && !bookSync()) navRestore();
+if (COURSE.preview && typeof location !== "undefined" && location.hash === "#journey") {
+  view.tab = "course";
+  view.level = null;
+} else if (!refSync() && !bookSync()) navRestore();
 render();
