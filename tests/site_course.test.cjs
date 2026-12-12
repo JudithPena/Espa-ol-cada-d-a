@@ -92,10 +92,16 @@ test('ECD course map keeps lesson order, indices, and access, with scoped topic 
   for (const level of ['A0','A1','A2']) {
     run(`view.level = ${JSON.stringify(level)}`);
     const html = run('courseView()');
-    const rows = [...html.matchAll(/class="step [^"]+" data-lesson="(\d+)"/g)].map(m => +m[1]);
+    const pages = [...html.matchAll(/data-ac-topic="(\d+)"/g)].map(m => run("view.academyTopic = '" + m[1] + "'; courseView()"));
+    const rows = [...pages.join("").matchAll(/class="step [^"]+" data-lesson="(\d+)"/g)].map(m => +m[1]);
     assert.deepEqual(rows, J(run, `LESSONS.map((L,i)=>levelOf(i)===${JSON.stringify(level)}?i:-1).filter(i=>i>=0)`));
-    if (level === 'A2') assert.doesNotMatch(html, /course-folio-map|data-topic-jump/);
-    else assert.match(html, /course-folio-map[\s\S]*data-topic-jump/);
+    assert.equal((html.match(/data-ac-topic=/g)||[]).length, {A0:9,A1:15,A2:19}[level]);
+    assert.match(html, new RegExp("academy/" + level + ".webp"));
+    const unit = run("COURSE.units.find(u=>u.level===view.level).number");
+    const page = run("view.academyTopic = String(" + unit + "); courseView()");
+    assert.match(page,/data-ac-back/);
+    assert.match(page,new RegExp('id="unit-' + unit + '">'));
+    run('view.academyTopic = null');
   }
 });
 
@@ -547,7 +553,7 @@ test('приёмка 10: control checks — under 80 % is not a pass and shows w
   assert.match(res, /class="mid"><span>↻ спасибо — верно 2 из 3/);
   assert.match(res, /class="ok"><span>✓ приветствие — верно 2 из 2/);
   assert.match(res, /Пройти ещё раз/);
-  assert.match(run('view.level = "A0"; courseView()'), /Откроется после итога/);
+  assert.match(run('view.level = "A0"; view.academyTopic=String(LESSONS[2].unit); courseView()'), /Откроется после итога/);
   // Подсказки и показанные ответы не дают сдать: 0,25 и 0.
   play([{outcome: 'helped', skill: ['greet']}, {outcome: 'revealed', skill: ['greet']}, {outcome: 'first', skill: ['thanks']},
         {outcome: 'first', skill: ['thanks']}, {outcome: 'first', skill: ['thanks']}]);
@@ -1315,7 +1321,7 @@ test('placement: every topic and level has distinct standalone questions', () =>
 
 test('placement: failed attempt, retry and saved topic credit without fictitious rewards', () => {
   const run = context(site);
-  assert.match(run('courseView()'), /data-placement="0"/);
+  assert.match(run('view.academyTopic = "0"; courseView()'), /data-placement="0"/);
   assert.equal(run('placementScope("1")'), null);
   run('startPlacement("0"); while (S.kind === "placement") { answer(S.at < 6, S.steps[S.at]); primary(); }');
   assert.match(run('resultView()'), /Пересдать тест/);
@@ -1327,7 +1333,7 @@ test('placement: failed attempt, retry and saved topic credit without fictitious
   assert.equal(run('P.done[LESSONS[1].id].placement && !isCurrent(1) && !isOutdated(1)'), true);
   assert.equal(run('LESSONS[currentIndex()].unit'), 1);
   assert.equal(run('P.xp + Object.keys(P.words).length + Object.keys(P.skills).length'), 0);
-  assert.match(run('courseView()'), /data-placement="1"/);
+  assert.match(run('view.academyTopic = "1"; courseView()'), /data-placement="1"/);
 });
 
 test('placement: control gates, closed units and exact pass threshold', () => {

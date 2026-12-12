@@ -427,7 +427,7 @@ function dialogueHTML(b, sel = false) {
       const c = b.cast?.[who] || { v: "", g: "f", a: "" }, n = names.indexOf(who);
       return `<div class="msg t${n % 4}${n % 2 ? " r" : ""}" data-say-line="${esc(sp)}" data-voice="${esc(c.v)}" data-g="${c.g}">
         ${avaHTML(c.a)}<span class="who">${esc(who)}</span>
-        <div class="bubble" data-line="${k}"><span class="es">${es}</span>${canSay(sp) ? `<button class="lplay" data-line="${k}" aria-label="Послушать реплику">▶</button>` : ""}<small>${ru}</small></div>
+        <div class="bubble" data-line="${k}"><span class="es">${es}</span>${canSay(sp) ? `<button class="lplay" data-line="${k}" aria-label="Послушать реплику">▶</button>` : ""}<small>${ru}</small>${typeof S !== "undefined" && S?.kind === "lesson" && ru ? '<button class="ac-line" data-ac-line aria-expanded="false">Перевод</button>' : ""}</div>
       </div>`;
     }).join("")}</div>
   </section>`;
