@@ -762,6 +762,7 @@ def test_remaining_book_vocabulary_respects_cumulative_prior_course_levels():
         ('harry-potter-piedra', '1'): {'la cuenta', 'la tapa', 'entre'},
         ('harry-potter-piedra', '2'): {'la manzana', 'la cuenta'},
         ('lola-lago-nota-falsa', '11'): {'el señor'},
+        ('lola-lago-vacaciones-al-sol', '5'): {'No, hombre'},
         ('lola-lago-vacaciones-al-sol', '10'): {'el músico / la música'},
     }
     for (book_id, chapter_id), terms_to_retain in retained.items():
