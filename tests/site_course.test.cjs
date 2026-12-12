@@ -1249,6 +1249,23 @@ test('добавленная практика сохраняет маршрут 
   assert.equal(run(`P.done[LESSONS[${next}].id].stars`), 3);
 });
 
+test('placement: the first wrong written answer reveals the solution and earns no credit', () => {
+  const run = context(site);
+  run(`const quizIndex = LESSONS.findIndex(L => L.id === "saludos/quiz");
+    const question = LESSONS[quizIndex].blocks.filter(b => b.t === "write")
+      .flatMap(b => blockSteps(b, quizIndex)).find(st => st.q.includes("¡Perdón!"));
+    S = newSession({kind: "placement", scope: {level: "A0"}, steps: [question], check: "control"});
+    playerView(); S.state.value = "de nada"; primary()`);
+  const html = run('playerView()');
+  assert.match(html, /Правильный ответ: No pasa nada/);
+  assert.match(html, /data-next>Продолжить/);
+  assert.doesNotMatch(html, /Попробуйте ещё раз|data-primary/);
+  run('S.state.value = "No pasa nada"; writeCheck()');
+  assert.deepEqual(J(run, 'S.outcomes.map(o => o.outcome)'), ['bad']);
+  assert.equal(run('scoreOf(S.outcomes)'), 0);
+  assert.equal(run('S.at'), 0);
+});
+
 test('placement: every topic and level has distinct standalone questions', () => {
   const run = context(site);
   run('ownerAccess = true');

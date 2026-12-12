@@ -6,7 +6,7 @@ function placementOffer(key) {
     <summary>Пропустить ${label} по тесту</summary>
     <p>${scope.count} заданий${scope.whole ? " · по два из каждой темы" : ""} · выбор ответа и письмо · без аудио. Для зачёта нужно ${PASS * 100} %.</p>
     ${scope.whole ? "<p>Успешная сдача засчитывает весь уровень, включая итоговый экзамен.</p>" : ""}
-    <p>С первой попытки — 1 балл, со второй — 0,5, с подсказкой — 0,25. Если выйти или не сдать тест, прогресс не изменится. Пересдать можно в любое время.</p>
+    <p>На каждый вопрос одна попытка. Верный ответ — 1 балл, с подсказкой — 0,25. При ошибке сразу покажем правильный ответ. Пересдать тест можно в любое время.</p>
     ${scope.gate >= 0 ? "<p>Итоговый экзамен уровня останется отдельным шагом.</p>" : ""}
     <button class="btn wide" data-placement="${key}">Начать тест</button>
   </details>`;
@@ -381,7 +381,10 @@ function stepFoot(st) {
     let right = "";
     if (st.type === "mc" && !solved) right = `<span class="ans">Верно: ${st.html ? st.options[st.correct] : esc(st.options[st.correct])}</span>`;
     if (["build", "mf"].includes(st.type)) right = `<span class="ans">${esc(st.type === "build" ? (s.cands?.[0] || tokens(st)).join(" ") : st.es)}</span><span class="ex">${esc(st.ru)}</span>`;
-    if (st.type === "write" && (!good || s.almost)) right = `<span class="ans">${solved ? "Правильно" : "Верно"}: ${solved ? esc(s.match) : st.show}</span>${!solved && s.why && !s.gave ? `<span class="ex">${whyHTML(s.why)}</span>` : ""}`;
+    if (st.type === "write" && (!good || s.almost)) {
+      const label = solved ? "Правильно" : S.kind === "placement" ? "Правильный ответ" : "Верно";
+      right = `<span class="ans">${label}: ${solved ? esc(s.match) : st.show}</span>${!solved && s.why && !s.gave ? `<span class="ex">${whyHTML(s.why)}</span>` : ""}`;
+    }
     if (st.type === "mc" && !solved && s.pick != null && st.mistakes?.[st.plain?.[s.pick]]) right += `<span class="ex">${st.mistakes[st.plain[s.pick]]}</span>`;
     // Спорный ответ: ученик может отметить, что его вариант тоже верный. Оценка не меняется — ответ попадает
     // в список «Спорные ответы» (вкладка «Прогресс»), автор дополняет допустимые ответы.

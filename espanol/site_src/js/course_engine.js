@@ -592,7 +592,7 @@ function writeCheck() {
   s.tries = (s.tries || 0) + 1;
   if (r.ok) { s.almost = !!r.almost; s.match = r.match; return answer(s.tries === 1, st, { solved: true, requeue: false }); }
   s.why = r.why;
-  if (s.tries < 2) { s.flash = true; render(); sfx(false); focusWrite(); return; }
+  if (S.kind !== "placement" && s.tries < 2) { s.flash = true; render(); sfx(false); focusWrite(); return; }
   answer(false, st);
 }
 function addReport(st, typed) {
