@@ -354,7 +354,7 @@ function reviewSteps(i, b) {
   return pickSkillSteps(tags, b.n, 1, i).map(st => ({ ...st, title: b.title || st.title }));
 }
 // После занятия: одно обновление на навык — по доле баллов его заданий (первые попытки, без повторов).
-const OUTCOME_SCORE = { first: 1, fixed: 0.5, helped: 0.25, revealed: 0, bad: 0 };
+const OUTCOME_SCORE = { first: 1, fixed: 0.5, partial: 0.5, helped: 0.25, revealed: 0, bad: 0 };
 function updateSkills(outcomes) {
   const by = {};
   for (const o of outcomes) for (const tag of o.skill || []) if (SKILLS[tag]) (by[tag] = by[tag] || []).push(o);
@@ -585,12 +585,36 @@ function writeResult(st, typed) {
   }
   return { ok: false, why: writeWhy(st, typed) };
 }
+// Только одно пропущенное слово. Сначала writeResult проверяет все допустимые ответы.
+function missingArticle(st, typed) {
+  const got = wNorm(typed).split(" ");
+  for (const match of st.a) {
+    const words = wNorm(match).split(" ");
+    if (words.length !== got.length + 1) continue;
+    const i = words.findIndex((w, k) => w !== got[k]);
+    const article = words[i], nextWord = words[i + 1];
+    if (!ARTS.has(article) || !nextWord || !got.slice(i).every((w, k) => w === words[i + k + 1])) continue;
+    // Перед глаголом la/los/las могут быть местоимениями («la veo»).
+    if (["la", "los", "las"].includes(article) && WORDS.get(FORMS[nextWord])?.pos === "verb"
+        && !WORDS.has(article + " " + nextWord) && !WORDS.has(words.slice(i - 1, i + 2).join(" "))) continue;
+    return { article, match };
+  }
+  return null;
+}
 function writeCheck() {
   const st = S.steps[S.at], s = S.state;
   if (s.result || !wNorm(s.value)) return;
   const r = writeResult(st, s.value);
   s.tries = (s.tries || 0) + 1;
   if (r.ok) { s.almost = !!r.almost; s.match = r.match; return answer(s.tries === 1, st, { solved: true, requeue: false }); }
+  if (S.kind === "placement") {
+    const omission = missingArticle(st, s.value);
+    if (omission) {
+      s.match = omission.match;
+      s.why = `Пропущен артикль «${omission.article}».`;
+      return answer(false, st, { partial: true, requeue: false });
+    }
+  }
   s.why = r.why;
   if (S.kind !== "placement" && s.tries < 2) { s.flash = true; render(); sfx(false); focusWrite(); return; }
   answer(false, st);
@@ -832,13 +856,13 @@ function retryOf(st) {
 //   bad      — ошибка.
 // ok — с первой попытки, без ошибок и подсказок: «с первой попытки» и звёзды считаются отдельно.
 // Исход первой попытки (first / fixed / helped / revealed / bad) идёт в итог контроля и в повторение навыков.
-function answer(ok, st, { requeue = true, solved = ok, helped = false, revealed = false } = {}) {
+function answer(ok, st, { requeue = true, solved = ok, helped = false, revealed = false, partial = false } = {}) {
   const s = S.state;
   helped = helped || !!s.peek || !!s.helps;
-  s.result = revealed ? "revealed" : solved ? (helped ? "helped" : "good") : "bad";
+  s.result = revealed ? "revealed" : partial ? "partial" : solved ? (helped ? "helped" : "good") : "bad";
   if (ok && helped) ok = false;
   if (st.chat) { requeue = false; chatRecord(st, s); }
-  const outcome = ok ? "first" : s.result === "good" ? "fixed" : s.result;
+  const outcome = ok ? "first" : s.result === "good" ? "fixed" : partial && helped ? "helped" : s.result;
   if (!st.retry && !S.seen.has(st)) {
     S.seen.add(st); S.graded++; if (ok) S.firstTry++; if (outcome === "fixed") S.fixed++;
     if (st.noaudioUsed || (S.noAudio && srcOf(st)?.hidden)) S.noAudioUsed++;
@@ -860,7 +884,7 @@ function answer(ok, st, { requeue = true, solved = ok, helped = false, revealed 
   }
   if (s.result === "good" || s.result === "helped") say(solvedSay(st));
   render();
-  sfx(s.result === "good" ? (s.almost ? "almost" : true) : s.result === "helped" ? "almost" : s.result === "revealed" ? null : false);
+  sfx(s.result === "good" ? (s.almost ? "almost" : true) : partial || s.result === "helped" ? "almost" : s.result === "revealed" ? null : false);
   // Автор просил без автоперехода: и после верного ответа — «Продолжить» и пояснение (пример, «На заметку»).
 }
 // Что прозвучит после верного ответа: собранная фраза, слово, введённый ответ или испанский вариант.

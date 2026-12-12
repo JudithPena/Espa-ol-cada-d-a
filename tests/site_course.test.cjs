@@ -1266,6 +1266,36 @@ test('placement: the first wrong written answer reveals the solution and earns n
   assert.equal(run('S.at'), 0);
 });
 
+test('placement: a single omitted article earns partial credit and shows the matching answer', () => {
+  const run = context(site);
+  run(`const trabajo = LESSONS.findIndex(L => L.id === "trabajo/vocab2");
+    const ana = LESSONS[trabajo].blocks.filter(b => b.t === "write")
+      .flatMap(b => blockSteps(b, trabajo)).find(st => st.q === "Ана учится в университете.");
+    function checkArticle(value, helps = 0, question = ana) {
+      S = newSession({kind:"placement", scope:{level:"A0"}, steps:[question], check:"control"});
+      playerView(); Object.assign(S.state, {value, helps}); primary();
+      return scoreOf(S.outcomes);
+    }`);
+  assert.equal(run('checkArticle("ana estudia en universidad")'), 0.5);
+  const html = run('playerView()');
+  assert.match(html, /Частично верно · 0,5 балла/);
+  assert.match(html, /Пропущен артикль «la»/);
+  assert.match(html, /Правильный ответ: Ana estudia en la universidad/);
+  assert.match(html, /data-next/);
+  assert.equal(run('checkArticle("Ana estudia en universidad.", 1)'), 0.25);
+  assert.match(run('playerView()'), /0,25 балла с подсказкой/);
+  for (const article of ['la', 'una']) assert.equal(run(`checkArticle("Ana estudia en ${article} universidad")`), 1);
+  for (const text of ['Ana estudia en el universidad', 'Ana estudio en universidad', 'Ana estudia la universidad', 'Ana estudia universidad']) {
+    assert.equal(run(`checkArticle("${text}")`), 0);
+  }
+  for (const [answer, typed] of [['el libro', 'libro'], ['unos amigos', 'amigos'], ['Hacer la compra', 'hacer compra']]) {
+    assert.equal(run(`checkArticle("${typed}", 0, {...ana, a:["Otro ejemplo", "${answer}"]})`), 0.5);
+    assert.ok(run('playerView()').includes('Правильный ответ: ' + answer));
+  }
+  assert.equal(run('checkArticle("veo", 0, {...ana, a:["La veo"]})'), 0);
+  assert.equal(run('writeResult(ana, "Ana estudia en universidad").ok'), false);
+});
+
 test('placement: every topic and level has distinct standalone questions', () => {
   const run = context(site);
   run('ownerAccess = true');

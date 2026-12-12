@@ -6,7 +6,7 @@ function placementOffer(key) {
     <summary>Пропустить ${label} по тесту</summary>
     <p>${scope.count} заданий${scope.whole ? " · по два из каждой темы" : ""} · выбор ответа и письмо · без аудио. Для зачёта нужно ${PASS * 100} %.</p>
     ${scope.whole ? "<p>Успешная сдача засчитывает весь уровень, включая итоговый экзамен.</p>" : ""}
-    <p>На каждый вопрос одна попытка. Верный ответ — 1 балл, с подсказкой — 0,25. При ошибке сразу покажем правильный ответ. Пересдать тест можно в любое время.</p>
+    <p>На каждый вопрос одна попытка. Верный ответ — 1 балл. Если пропущен только артикль — 0,5 балла. С подсказкой можно получить до 0,25 балла. При ошибке сразу покажем правильный ответ.</p>
     ${scope.gate >= 0 ? "<p>Итоговый экзамен уровня останется отдельным шагом.</p>" : ""}
     <button class="btn wide" data-placement="${key}">Начать тест</button>
   </details>`;
@@ -256,7 +256,7 @@ function stepBody(st) {
         ${mfSlots(st, S.state)}
         ${S.state.result ? "" : `<input class="field letter" id="letter" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Первая буква слова" aria-label="Первая буква следующего слова">`}`;
     case "write": {
-      const s = S.state, done = !!s.result, cls = done ? (s.result === "good" ? "right" : s.result === "helped" ? "almost" : "wrong") : s.flash ? "wrong" : "";
+      const s = S.state, done = !!s.result, cls = done ? (s.result === "good" ? "right" : ["helped", "partial"].includes(s.result) ? "almost" : "wrong") : s.flash ? "wrong" : "";
       const chars = ["á", "é", "í", "ó", "ú", "ü", "ñ"];
       const head = `${srcPanel(st)}${kickerOf(st, st.say ? "Послушайте и напишите" : "Напишите")}${st.img ? questionPic(st.img) : ""}${convHTML(st)}
           ${st.say ? listenHTML(st.say) : ""}
@@ -377,13 +377,13 @@ function stepFoot(st) {
   const s = S.state;
   if (s.result) {
     const good = s.result === "good", helped = s.result === "helped", shown = s.result === "revealed";
-    const solved = good || helped;
+    const solved = good || helped, partial = s.result === "partial";
     let right = "";
     if (st.type === "mc" && !solved) right = `<span class="ans">Верно: ${st.html ? st.options[st.correct] : esc(st.options[st.correct])}</span>`;
     if (["build", "mf"].includes(st.type)) right = `<span class="ans">${esc(st.type === "build" ? (s.cands?.[0] || tokens(st)).join(" ") : st.es)}</span><span class="ex">${esc(st.ru)}</span>`;
     if (st.type === "write" && (!good || s.almost)) {
       const label = solved ? "Правильно" : S.kind === "placement" ? "Правильный ответ" : "Верно";
-      right = `<span class="ans">${label}: ${solved ? esc(s.match) : st.show}</span>${!solved && s.why && !s.gave ? `<span class="ex">${whyHTML(s.why)}</span>` : ""}`;
+      right = `<span class="ans">${label}: ${solved || partial ? esc(s.match) : st.show}</span>${!solved && s.why && !s.gave ? `<span class="ex">${whyHTML(s.why)}</span>` : ""}`;
     }
     if (st.type === "mc" && !solved && s.pick != null && st.mistakes?.[st.plain?.[s.pick]]) right += `<span class="ex">${st.mistakes[st.plain[s.pick]]}</span>`;
     // Спорный ответ: ученик может отметить, что его вариант тоже верный. Оценка не меняется — ответ попадает
@@ -395,13 +395,14 @@ function stepFoot(st) {
     const praise = ["Отлично!", "Верно!", "¡Muy bien!", "¡Perfecto!"][Math.floor(Math.random() * 4)];
     const co = st.type === "compose";
     const title = good ? (s.almost ? "Почти! Не хватает знака ударения" : st.type === "write" && s.tries > 1 ? "Верно со второй попытки" : co && s.tries > 1 ? "Готово: все условия выполнены" : praise)
+      : partial ? `Частично верно · ${s.helps ? "0,25 балла с подсказкой" : "0,5 балла"}`
       : helped ? (co ? "Сравните с образцом" : "Готово с подсказкой")
       : shown ? (co ? "Образец" : "Ответ показан")
       : "Ошибка";
     const again = s.requeued === "near" ? `<span class="ex">Посмотрите ${srcOf(st)?.t === "reading" ? "текст" : "диалог"} ещё раз — вопрос повторится сразу.</span>`
       : s.requeued === "end" ? `<span class="ex">Это задание вернётся в конце урока.</span>` : "";
     const rule = !good || (["write", "compose"].includes(st.type) && s.tries > 1) ? ruleHTML(st) : "";
-    const cls = good ? "good" : helped ? "almost" : shown ? "shown" : "bad";
+    const cls = good ? "good" : helped || partial ? "almost" : shown ? "shown" : "bad";
     return `<div class="pfoot ${cls}"><div class="wrap">
       <div class="fb"><h3>${title}</h3>${solved && !co ? fixNote(st, s) : ""}${right}${ex}${again}${rule}</div>
       <button class="btn wide ${good ? "good" : ""}" data-next>Продолжить</button></div></div>`;
