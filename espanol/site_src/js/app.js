@@ -355,35 +355,6 @@ function wrapWords(root) {
     node.replaceWith(...box.childNodes);
   }
 }
-/* ================================================================ «Я уже учусь в канале» */
-// Уроки до выбранного отмечаются пройденными, а их слова встают в повторение не все сразу:
-// по 12 слов в день, сначала слова самых свежих уроков. Иначе в первый же день набралось бы несколько сотен.
-const JOIN_PER_DAY = 12;
-function joinFrom(n) {
-  const at = LESSONS.findIndex(L => L.n === n);
-  if (at < 1) return 0;
-  let lessons = 0, queue = [];
-  for (let i = 0; i < at; i++) {
-    const L = LESSONS[i];
-    if (!P.done[L.id]) { P.done[L.id] = { stars: 1, acc: 0, at: dayStr(), joined: true }; lessons++; }
-    L.words.filter(w => w.srs && !P.words[w.es]).forEach(w => queue.push(w));
-  }
-  queue.reverse().forEach((w, k) => { P.words[w.es] = { s: 1, due: dayNum() + 1 + Math.floor(k / JOIN_PER_DAY), t: nowMin() }; });
-  P.joined = true; save();
-  return lessons;
-}
-function joinSheet() {
-  closeSheet();
-  const el = document.createElement("div"); el.className = "sheet-wrap"; el.dataset.closeSheet = "";
-  el.innerHTML = `<div class="sheet" role="dialog" aria-label="Начать с урока"><div class="wrap">
-    <div class="word" style="font-family:var(--display);font-size:20px;font-weight:600">С какого урока продолжить?</div>
-    <select id="joinfrom" class="search">${LESSONS.map(L => `<option value="${L.n}">Урок ${L.n}. ${esc(L.title)}</option>`).join("")}</select>
-    <div class="two"><button class="btn ghost" data-close-sheet>Отмена</button><button class="btn" data-join-go>Продолжить</button></div>
-  </div></div>`;
-  document.body.appendChild(el);
-  const sel = $("#joinfrom"); sel.value = String(LESSONS[Math.min(LESSONS.length - 1, currentIndex())].n);
-}
-
 function closeSheet() {
   document.querySelectorAll(".sheet-wrap").forEach(x => x.remove());
   if (typeof closeBookPopover === "function") closeBookPopover();
@@ -561,11 +532,6 @@ document.addEventListener("click", e => {
   if (d.gaccent) return gInsertChar(el);
   if (el.classList.contains("spoiler")) return el.classList.remove("open");
   if ("closeSheet" in d) return closeSheet();
-  if ("join" in d) return joinSheet();
-  if ("joinGo" in d) {
-    const lessons = joinFrom(+$("#joinfrom").value); closeSheet(); view.tab = "course"; render();
-    return toast(lessons ? `Пройдено уроков: ${lessons}` : "Начнём с первого урока");
-  }
   if (d.say != null) return say(d.say, { slow: "slow" in d, voice: d.voice || null });
   if ("dlgAll" in d) return dlgMain();
   if ("dlgPick" in d) return dlgPick(el.closest("[data-dlg]"));

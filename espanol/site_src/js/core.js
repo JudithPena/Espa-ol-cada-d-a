@@ -230,7 +230,7 @@ const FORMS = COURSE.forms || {};   // форма слова → слово ку
 
 const isDone = i => !!P.done[LESSONS[i].id];
 // Версия содержания: прохождение старой версии (запись без ver — версия 1) не подтверждает новые цели урока.
-// Уроки, отмеченные «Я учусь в канале», на сайте не проходили — у них ни одна версия не подтверждена.
+// Старые отметки joined сохраняют доступ к урокам, но не подтверждают прохождение конкретной версии.
 const verOf = i => { const L = LESSONS[i], d = P.done[L.id]; return P.ver?.[L.id]?.v || (d && !d.joined && !d.placement ? 1 : 0); };
 const isCurrent = i => isDone(i) && verOf(i) >= (LESSONS[i].version || 1);
 const isOutdated = i => isDone(i) && !P.done[LESSONS[i].id].joined && !P.done[LESSONS[i].id].placement && !isCurrent(i);

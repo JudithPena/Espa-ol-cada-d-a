@@ -2504,7 +2504,7 @@ const FORMS = COURSE.forms || {};   // форма слова → слово ку
 
 const isDone = i => !!P.done[LESSONS[i].id];
 // Версия содержания: прохождение старой версии (запись без ver — версия 1) не подтверждает новые цели урока.
-// Уроки, отмеченные «Я учусь в канале», на сайте не проходили — у них ни одна версия не подтверждена.
+// Старые отметки joined сохраняют доступ к урокам, но не подтверждают прохождение конкретной версии.
 const verOf = i => { const L = LESSONS[i], d = P.done[L.id]; return P.ver?.[L.id]?.v || (d && !d.joined && !d.placement ? 1 : 0); };
 const isCurrent = i => isDone(i) && verOf(i) >= (LESSONS[i].version || 1);
 const isOutdated = i => isDone(i) && !P.done[LESSONS[i].id].joined && !P.done[LESSONS[i].id].placement && !isCurrent(i);
@@ -5769,7 +5769,6 @@ function courseView() {
   </section>`;
   if (folio) html = `<header class="map-heading"><span class="eyebrow">Основной курс · Маршрут ${lv}</span><h1>Уровень ${lv}</h1><p class="muted">${levelStats(lv).done} из ${levelStats(lv).n} уроков пройдено</p></header>${html}<details class="map-topics"><summary>Темы уровня ${lv}</summary><nav aria-label="Темы уровня">${COURSE.units.filter(U => U.level === lv && LESSONS.some(L => L.unit === U.number)).map(U => `<button type="button" data-topic-jump="${U.number}"><span>Тема ${U.number}</span>${esc(U.title)}</button>`).join("")}</nav></details>`;
   html += placementOffer(lv);
-  if (!doneN && !P.joined) html += `<button class="btn ghost wide" style="margin-top:12px" data-join>Я уже учусь в канале</button>`;
   // Обновлённые уроки: старое прохождение сохранено, но новые цели подтверждаются только новой версией.
   const old = LESSONS.map((_, i) => i).filter(i => levelOf(i) === lv && isOutdated(i));
   if (old.length) html += `<div class="notice">🆕 ${plural(old.length, "Обновлён", "Обновлены", "Обновлено")} ${old.length} ${plural(old.length, "урок", "урока", "уроков")}: пройдите новую версию<button class="btn" data-lesson="${old[0]}">Урок ${LESSONS[old[0]].n}</button></div>`;
@@ -6570,35 +6569,6 @@ function wrapWords(root) {
     node.replaceWith(...box.childNodes);
   }
 }
-/* ================================================================ «Я уже учусь в канале» */
-// Уроки до выбранного отмечаются пройденными, а их слова встают в повторение не все сразу:
-// по 12 слов в день, сначала слова самых свежих уроков. Иначе в первый же день набралось бы несколько сотен.
-const JOIN_PER_DAY = 12;
-function joinFrom(n) {
-  const at = LESSONS.findIndex(L => L.n === n);
-  if (at < 1) return 0;
-  let lessons = 0, queue = [];
-  for (let i = 0; i < at; i++) {
-    const L = LESSONS[i];
-    if (!P.done[L.id]) { P.done[L.id] = { stars: 1, acc: 0, at: dayStr(), joined: true }; lessons++; }
-    L.words.filter(w => w.srs && !P.words[w.es]).forEach(w => queue.push(w));
-  }
-  queue.reverse().forEach((w, k) => { P.words[w.es] = { s: 1, due: dayNum() + 1 + Math.floor(k / JOIN_PER_DAY), t: nowMin() }; });
-  P.joined = true; save();
-  return lessons;
-}
-function joinSheet() {
-  closeSheet();
-  const el = document.createElement("div"); el.className = "sheet-wrap"; el.dataset.closeSheet = "";
-  el.innerHTML = `<div class="sheet" role="dialog" aria-label="Начать с урока"><div class="wrap">
-    <div class="word" style="font-family:var(--display);font-size:20px;font-weight:600">С какого урока продолжить?</div>
-    <select id="joinfrom" class="search">${LESSONS.map(L => `<option value="${L.n}">Урок ${L.n}. ${esc(L.title)}</option>`).join("")}</select>
-    <div class="two"><button class="btn ghost" data-close-sheet>Отмена</button><button class="btn" data-join-go>Продолжить</button></div>
-  </div></div>`;
-  document.body.appendChild(el);
-  const sel = $("#joinfrom"); sel.value = String(LESSONS[Math.min(LESSONS.length - 1, currentIndex())].n);
-}
-
 function closeSheet() {
   document.querySelectorAll(".sheet-wrap").forEach(x => x.remove());
   if (typeof closeBookPopover === "function") closeBookPopover();
@@ -6776,11 +6746,6 @@ document.addEventListener("click", e => {
   if (d.gaccent) return gInsertChar(el);
   if (el.classList.contains("spoiler")) return el.classList.remove("open");
   if ("closeSheet" in d) return closeSheet();
-  if ("join" in d) return joinSheet();
-  if ("joinGo" in d) {
-    const lessons = joinFrom(+$("#joinfrom").value); closeSheet(); view.tab = "course"; render();
-    return toast(lessons ? `Пройдено уроков: ${lessons}` : "Начнём с первого урока");
-  }
   if (d.say != null) return say(d.say, { slow: "slow" in d, voice: d.voice || null });
   if ("dlgAll" in d) return dlgMain();
   if ("dlgPick" in d) return dlgPick(el.closest("[data-dlg]"));

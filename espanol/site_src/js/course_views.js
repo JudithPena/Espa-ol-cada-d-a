@@ -44,7 +44,6 @@ function courseView() {
   </section>`;
   if (folio) html = `<header class="map-heading"><span class="eyebrow">Основной курс · Маршрут ${lv}</span><h1>Уровень ${lv}</h1><p class="muted">${levelStats(lv).done} из ${levelStats(lv).n} уроков пройдено</p></header>${html}<details class="map-topics"><summary>Темы уровня ${lv}</summary><nav aria-label="Темы уровня">${COURSE.units.filter(U => U.level === lv && LESSONS.some(L => L.unit === U.number)).map(U => `<button type="button" data-topic-jump="${U.number}"><span>Тема ${U.number}</span>${esc(U.title)}</button>`).join("")}</nav></details>`;
   html += placementOffer(lv);
-  if (!doneN && !P.joined) html += `<button class="btn ghost wide" style="margin-top:12px" data-join>Я уже учусь в канале</button>`;
   // Обновлённые уроки: старое прохождение сохранено, но новые цели подтверждаются только новой версией.
   const old = LESSONS.map((_, i) => i).filter(i => levelOf(i) === lv && isOutdated(i));
   if (old.length) html += `<div class="notice">🆕 ${plural(old.length, "Обновлён", "Обновлены", "Обновлено")} ${old.length} ${plural(old.length, "урок", "урока", "уроков")}: пройдите новую версию<button class="btn" data-lesson="${old[0]}">Урок ${LESSONS[old[0]].n}</button></div>`;

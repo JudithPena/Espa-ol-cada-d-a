@@ -1313,6 +1313,18 @@ test('placement: every topic and level has distinct standalone questions', () =>
   }
 });
 
+test('course map: no channel shortcut, placement tests and legacy credit remain available', () => {
+  const run = context(site);
+  for (const level of ['A0', 'A1', 'A2']) {
+    const map = run(`view.level = "${level}"; courseView()`);
+    assert.doesNotMatch(map, /data-join|Я уже учусь в канале/);
+    assert.ok(map.includes(`data-placement="${level}"`));
+  }
+  assert.equal(run('typeof joinFrom === "undefined" && typeof joinSheet === "undefined"'), true);
+  run('P.done[LESSONS[0].id] = {joined:true, stars:1, acc:0, at:dayStr()}; P = unpack(pack(P))');
+  assert.equal(run('isDone(0) && !isCurrent(0) && !isOutdated(0) && isOpen(1)'), true);
+});
+
 test('placement: failed attempt, retry and saved topic credit without fictitious rewards', () => {
   const run = context(site);
   assert.match(run('courseView()'), /data-placement="0"/);
