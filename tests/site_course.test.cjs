@@ -1350,3 +1350,31 @@ test('placement: control gates, closed units and exact pass threshold', () => {
   assert.equal(run('levelStats("A1").done === levelStats("A1").n'), true);
   assert.equal(run('levelStats("A0").done + levelStats("A2").done'), 0);
 });
+
+test('integral: each of the 43 cities has one topic and placement credit counts toward its stamp', () => {
+  const run = context(site);
+  assert.equal(run('new Set(passportTopics().map(t=>t.city)).size'),43);
+  assert.equal(run('passportTopics().filter(t=>t.earned).length'),0);
+  run('LESSONS.filter(l=>l.unit===0).forEach(l=>P.done[l.id]={placement:true,stars:0})');
+  assert.equal(run('passportTopics().find(t=>t.earned).city'),'Madrid');
+  assert.equal(run('passportTopics().filter(t=>t.earned).length'),1);
+  assert.equal(run('dailyPlan().weak'),undefined);
+  assert.match(run('passportView()'),/✓ Штамп получен/);
+  assert.match(run('homeView()'),/План на сегодня/);
+});
+test('integral: word due dates, low accuracy and missed audio drive independent suggestions', () => {
+  const run = context(site);
+  run(`const first = LESSONS[0]; P.done[first.id]={stars:1,acc:40,at:dayStr()};
+    P.ver[first.id]={v:first.version||1,noaudio:1};
+    Array.from(WORDS.keys()).slice(0,8).forEach((es,i)=>P.words[es]={s:1,due:dayNum()+(i%2)})`);
+  assert.equal(run('dailyPlan().due.length'),4);
+  assert.equal(run('dailyPlan().weak'),0);
+  assert.equal(run('dailyPlan().listen'),0);
+  assert.match(run('homeView()'),/Повторить слова/);
+  run("startDailyPractice('words')");
+  assert.equal(run('S.kind'),'review');
+  assert.ok(run('S.steps.length > 0 && S.steps.length <= 4'));
+  run('S.outcomes=[{outcome:"first"}]; S.firstTry=1; finish()');
+  assert.equal(run('Object.keys(P.done).length'),1);
+  assert.equal(run('passportTopics().filter(t=>t.earned).length'),0);
+});

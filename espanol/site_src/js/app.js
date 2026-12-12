@@ -214,7 +214,7 @@ function navMigrate(state) {
 function navRestore() {
   const st = navMigrate(navSaved());
   if (!st || BOOK_TABS.includes(st.tab) || st.tab === "grammar-reference") return;
-  const validTabs = ["home", "course", "grammar", ...VIDEO_TABS, "stats"];
+  const validTabs = ["home", "passport", "course", "grammar", ...VIDEO_TABS, "stats"];
   view.tab = validTabs.includes(st.tab) ? st.tab : "home";
   view.academyTopic = st.academyTopic ?? null; view.level = st.level || null;
   view.grammar = st.grammar && COURSE.grammar?.some(u => u.id === st.grammar) ? st.grammar : null;
@@ -281,7 +281,7 @@ function renderView() {
     if (S.state?.result) wrapWords($(".pfoot .fb"));
     return;
   }
-  const body = { home: homeView, course: courseView, grammar: grammarView, "grammar-reference":refView, videos: videosView,
+  const body = { home: homeView, passport: passportView, course: courseView, grammar: grammarView, "grammar-reference":refView, videos: videosView,
     "video-level": videoLevelView, "video-series": videoSeriesView, video: videoView,
     books: booksView, "book-series": bookSeriesRouteView, "book-level": bookLevelView, "book-chapters": bookChaptersView, book: bookView, stats: statsView }[view.tab]();
   app.innerHTML = `${topBar()}<main><div class="wrap">${body}</div></main>${tabsBar()}`;
@@ -443,6 +443,16 @@ document.addEventListener("click", e => {
     return;
   }
   if (courseFolio() && "folioArtClose" in d) return el.closest("dialog")?.close();
+  if ("daily" in d) return startDailyPractice(d.daily);
+  if ("dailyHome" in d || "openPass" in d || "passLevel" in d || "cityTopic" in d) {
+    if (S?.kind === "result") S = null;
+    view.tab = "dailyHome" in d ? "home" : "cityTopic" in d ? "course" : "passport";
+    view.level = d.cityLevel || d.passLevel || d.openPass || null;
+    view.academyTopic = d.cityTopic ?? null;
+    render();
+    window.scrollTo(0,0);
+    return;
+  }
   if ("acTopic" in d || "acBack" in d) {
     const previous = view.academyTopic;
     view.academyTopic = d.acTopic ?? null;
@@ -763,7 +773,9 @@ document.addEventListener("play", e => {
   stopBookAudio(e.target);
 }, true);
 const academyPreview = COURSE.preview && typeof location !== "undefined" && /^#academy(?:\/(A[012])(?:\/(\d+))?)?$/.exec(location.hash);
-if (academyPreview) {
+if (COURSE.preview && typeof location !== "undefined" && ["#today","#passport"].includes(location.hash)) {
+  view.tab = location.hash === "#today" ? "home" : "passport";
+} else if (academyPreview) {
   view.tab = "course";
   view.level = academyPreview[1] || null;
   view.academyTopic = academyPreview[2] || null;

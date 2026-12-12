@@ -761,6 +761,112 @@ main > .wrap:has(> .academy) { max-width:990px; }
   .ac-art img { transition:transform .22s ease-out; }
   .ac-grid button:hover img { transform:scale(1.06); }
 }
+
+/* My day and passport */
+main > .wrap:has(> .day-page, > .passport-page) { max-width:990px; }
+.day-page,.passport-page { display:grid; gap:18px; margin:0 auto 26px; }
+.day-header,.day-summary,.target-head,.daily-goals { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.day-header h1,.passport-head h1 { font-size:clamp(28px,4vw,38px); line-height:1.28; }
+.day-header small,.day-focus small,.passport-head small,.day-destination small { font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.09em; }
+.day-header small,.daily-task small,.target-head small,.day-week,.daily-goals span,.day-metrics span,.day-levels small { color:var(--muted); }
+.day-pass,.ac-city { padding:12px 15px; color:#ffe0a1; background:#12315a; border:3px double #dfbb77; border-radius:6px 13px 13px 6px; min-height:48px; font-size:14px; font-weight:800; }
+.day-pass b { color:white; margin-left:4px; }
+.day-layout { display:grid; gap:16px; }
+.day-focus,.day-panel,.day-destination,.passport-head,.day-breakdown { min-width:0; background:var(--surface); border:1px solid var(--line); border-radius:21px; padding:20px; }
+.day-focus { position:relative; overflow:hidden; isolation:isolate; display:flex; align-items:end; min-height:260px; background:#102e53; border:none; color:white; }
+.day-focus img,.day-focus::before { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:70% center; z-index:-2; }
+.day-focus::before { content:""; z-index:-1; background:linear-gradient(0deg,#071b39 0%,#091f41d9 37%,#0a1c3900 87%); }
+.day-focus > div { overflow-wrap:anywhere; }
+.day-focus small { color:#ffda93; }
+.day-focus h2 { font-size:clamp(21px,3.2vw,30px); margin:6px 0; }
+.day-focus p { font-size:14px; color:#f2f5ff; margin:0 0 16px; }
+.day-focus .btn { border-radius:30px; background:#ffcf7a; color:#122845; border:none; box-shadow:none; padding:12px 19px; margin:0; min-height:46px; }
+.day-panel h2,.day-summary h2 { font-size:18px; }
+.day-target { display:grid; gap:14px; align-content:center; }
+.target-head { justify-content:start; gap:16px; }
+.target-ring { display:grid; place-items:center; width:70px; height:70px; flex:none; border-radius:50%; background:conic-gradient(var(--accent) var(--fill),var(--sunken) 0); }
+.target-ring b { width:56px; height:56px; display:grid; place-items:center; background:var(--surface); border-radius:50%; font-size:16px; }
+.day-week { display:flex; justify-content:space-between; font-size:12px; font-weight:700; }
+.day-week span { display:grid; text-align:center; gap:4px; }
+.day-week b { padding:2px; min-width:27px; min-height:27px; border-radius:50%; display:grid; place-items:center; background:var(--sunken); }
+.day-week .active b { color:var(--accent); background:var(--accent-soft); }
+.day-week .reached b { background:var(--good-soft); color:var(--good); }
+.day-week [aria-current] b { outline:2px solid var(--accent); outline-offset:1px; }
+.daily-goals { border-top:1px solid var(--line); padding-top:10px; font-size:14px; }
+.daily-goals span { margin-right:auto; }
+.daily-goals button,.passport-page nav button { min-width:44px; min-height:44px; border:none; border-radius:22px; background:var(--sunken); font-weight:800; }
+.daily-goals [aria-pressed=true],.passport-page nav [aria-current] { background:var(--accent); color:var(--on-accent); }
+.day-plan h2 { margin-bottom:8px; }
+.daily-task { display:grid; width:100%; grid-template-columns:40px minmax(0,1fr) 12px; align-items:center; gap:12px; padding:13px 0; text-align:left; background:none; border:0; overflow-wrap:anywhere; }
+.daily-task + .daily-task { border-top:1px solid var(--line); }
+.daily-task > span:first-child { display:grid; place-items:center; aspect-ratio:1; color:var(--accent); background:var(--accent-soft); border-radius:13px; font-weight:800; }
+.daily-task:nth-of-type(2) > span:first-child { background:var(--good-soft); color:var(--good); }
+.daily-task:nth-of-type(3) > span:first-child { background:var(--sun-soft); color:var(--ink); }
+.daily-task b,.daily-task small { display:block; line-height:1.4; }
+.daily-task small { font-size:13px; margin-top:4px; }
+.daily-task i { font-size:23px; color:var(--muted); font-style:normal; }
+.day-done { color:var(--good); font-size:14px; }
+.day-summary button { background:none; border:none; color:var(--accent); font-weight:800; font-size:14px; min-height:44px; }
+.day-metrics,.day-levels { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); text-align:center; gap:12px; }
+.day-metrics span { font-size:13px; }
+.day-metrics b { display:block; font:600 24px var(--display); color:var(--ink); }
+.day-levels button { border:1px solid var(--line); background:var(--surface); padding:0 0 10px; border-radius:15px; overflow:hidden; }
+.day-levels img { display:block; object-fit:cover; width:100%; aspect-ratio:2; margin-bottom:9px; }
+.day-levels small { display:block; font-size:13px; }
+.day-breakdown { padding:0 16px; }
+.day-breakdown summary { padding:14px 0; font-weight:700; cursor:pointer; }
+.day-breakdown label { font-size:13px; display:flex; align-items:center; gap:10px; margin:0 0 12px; }
+.day-breakdown progress { flex:1; width:0; min-width:0; height:9px; accent-color:var(--accent); }
+@media(min-width:760px) {
+ .day-layout { grid-template-columns:minmax(0,1.6fr) minmax(310px,1fr); }
+ .day-focus { padding:28px; min-height:315px; }
+ .day-focus > div { max-width:85%; }
+ .day-metrics { background:var(--surface); border-radius:18px; padding:20px; }
+}
+@media(max-width:420px) {
+ .day-header { flex-wrap:wrap; }
+ .day-pass { padding:8px; font-size:12px; }
+ .day-panel,.day-focus { padding:16px; }
+ .day-focus { min-height:285px; }
+ .day-summary h2 { font-size:16px; }
+ .day-levels,.day-metrics { gap:7px; }
+ .day-header small { font-size:10px; }
+}
+.day-destination,.passport-award { display:flex; align-items:center; justify-content:space-around; gap:10px; text-align:left; background:#f9ecd3; color:#15314d; border:4px double #cfaf78; padding:18px; }
+.passport-award { width:100%; border-radius:16px; }
+.day-destination > span:first-child,.passport-award > span:last-child { display:grid; gap:7px; font-size:13px; }
+.day-destination > span:first-child b,.passport-award > span:last-child b { font:600 clamp(16px,2.8vw,22px)/1.3 var(--display); overflow-wrap:anywhere; }
+.day-destination strong { color:#2142ac; }
+.stamp-ink { display:grid; justify-items:center; align-content:center; gap:4px; width:128px; max-width:100%; aspect-ratio:1; border:4px double currentColor; outline:1px dashed currentColor; outline-offset:-9px; border-radius:50%; transform:rotate(-7deg); font-weight:800; line-height:1.12; text-align:center; flex:none; color:#807563; }
+.stamp-ink svg { width:48%; }
+.stamp-ink small { font-size:9px; letter-spacing:.08em; }
+.stamp-ink b { font-size:12px; max-width:78%; text-transform:uppercase; overflow-wrap:anywhere; }
+.stamp-ink.stamped { color:#1f5191; }
+.stamp-ink.stamped.stamp-A1 { color:#a33a1b; }
+.stamp-ink.stamped.stamp-A2 { color:#14715d; }
+.passport-head { background:linear-gradient(120deg,#0a2447,#214777); color:#ffdf9d; padding:26px; border:5px double #dbb773; }
+.passport-head h1 { margin:6px 0; }
+.passport-head p { margin:0; color:#fff; }
+.passport-page > p { margin:0; color:var(--muted); }
+.passport-page nav { display:flex; gap:10px; }
+.passport-page nav button { flex:1; }
+.passport-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr)); gap:14px; }
+.passport-grid button { background:#fff6e5; color:#193855; display:flex; flex-direction:column; align-items:center; padding:18px 10px; border:1px solid #decdaf; border-radius:15px; gap:8px; font-size:13px; overflow-wrap:anywhere; }
+.passport-grid button strong { font-size:16px; line-height:1.3; margin-top:5px; }
+.passport-grid button small:last-child { margin-top:auto; font-weight:800; color:#42546e; font-size:12px; }
+.passport-grid button:nth-child(even) .stamp-ink { transform:rotate(6deg); }
+.passport-grid button:has(.stamped) { border-color:#5b9c85; background:#eaf5eb; }
+.ac-grid .card-city { color:var(--accent); font-size:13px; font-weight:700; margin:0 14px 10px; }
+.ac-city { justify-self:start; }
+.daily-task:hover b { color:var(--accent); }
+.passport-grid button:hover,.day-levels button:hover,.day-destination:hover { border-color:var(--accent); }
+@media(max-width:440px) {
+ .passport-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+ .stamp-ink { width:108px; gap:2px; }
+ .stamp-ink b { font-size:10px; }
+ .stamp-ink small { font-size:8px; }
+ .day-destination,.passport-award { padding:14px; }
+}
 /* ---------- урок */
 .player { position: fixed; inset: 0; z-index: 6; background: var(--bg); padding-top: env(safe-area-inset-top, 0px); display: grid; grid-template-rows: auto 1fr auto; }
 .ptop .wrap { display: flex; align-items: center; gap: 14px; padding-block: 12px; }
@@ -4091,7 +4197,7 @@ function topBar() {
 }
 function tabsBar() {
   const t = (id, ico, label) => `<button class="tab" data-tab="${id}" ${view.tab === id ? 'aria-current="page"' : ""}><span class="ico">${ico}</span>${label}</button>`;
-  const homeTab = `<button class="tab" data-tab="home" ${["home", "grammar", "grammar-reference", "videos", "video-level", "video-series", "video", "books", "book-series", "book-level", "book-chapters", "book"].includes(view.tab) ? 'aria-current="page"' : ""}><span class="ico">🏠</span>Главная</button>`;
+  const homeTab = `<button class="tab" data-tab="home" ${["home", "passport", "grammar", "grammar-reference", "videos", "video-level", "video-series", "video", "books", "book-series", "book-level", "book-chapters", "book"].includes(view.tab) ? 'aria-current="page"' : ""}><span class="ico">🏠</span>Главная</button>`;
   return `<nav class="tabs" aria-label="Разделы"><div class="wrap">
     ${homeTab}${t("course", "🗺️", "Курс")}${t("stats", "📈", "Прогресс")}
   </div></nav>`;
@@ -4106,15 +4212,170 @@ function levelStats(lv) {
   return { n: idx.length, done: idx.filter(isDone).length, closed: idx.every(unitClosed) };
 }
 
+// A stamp belongs to a course topic, including topics credited by placement tests.
+const passportCities = [
+  "Madrid","Toledo","Segovia","Salamanca","Valladolid","Burgos","Logroño","Zaragoza","Barcelona",
+  "Girona","Tarragona","Castellón","Valencia","Alicante","Murcia","Cartagena","Almería","Granada",
+  "Málaga","Marbella","Algeciras","Cádiz","Sevilla","Córdoba",
+  "Jaén","Ciudad Real","Cuenca","Teruel","Huesca","Pamplona","San Sebastián","Bilbao","Santander",
+  "Oviedo","Gijón","Lugo","A Coruña","Santiago de Compostela","Vigo","León","Ávila","Cáceres","Mérida"
+];
+const passportCity = u => passportCities[u.number] || u.title;
+function passportTopics() {
+  const byUnit = new Map();
+  LESSONS.forEach((lesson,i) => {
+    const t = byUnit.get(lesson.unit) || {count:0, done:0};
+    t.count++;
+    if (isDone(i)) t.done++;
+    byUnit.set(lesson.unit,t);
+  });
+  return COURSE.units.filter(u => byUnit.has(u.number)).map(u => {
+    const {count, done} = byUnit.get(u.number);
+    return {u, city:passportCity(u), count, done, earned:count === done};
+  });
+}
+function passportSeal(t) {
+  const {u, city, earned} = t;
+  const designs = [
+    "M5 34h54M10 34V18h13v16m18 0V18h13v16M23 18l9-8 9 8M26 34v-7a6 6 0 0 1 12 0v7M16 23v4m32-4v4M32 10V4h6",
+    "M7 34h50M12 34V14l5-9 5 9v20m20 0V14l5-9 5 9v20M22 19l10-8 10 8M27 34v-6a5 5 0 0 1 10 0v6M16 18h2m28 0h2",
+    "M5 9h54M5 13h54M7 34V13m50 0v21M7 24a5 5 0 0 1 10 0v10V24a5 5 0 0 1 10 0v10V24a5 5 0 0 1 10 0v10V24a5 5 0 0 1 10 0v10V24a5 5 0 0 1 10 0",
+    "M4 34h56M9 34V16h46v18M6 16l26-11 26 11M15 20v10m8-10v10m9-10v10m9-10v10m8-10v10M30 11h4",
+    "M5 34h54M9 31V19l10-6 9 6v12M36 31V11h11v20M34 11l8-7 7 7M40 16h3m-3 6h3M16 31v-7h5v7m26-11 9 5v6",
+    "M7 34h50M13 34V17h6l1-10 3 10h5l4-15 4 15h5l3-10 1 10h6v17M26 34v-5l6-7 6 7v5M19 22v5m26-5v5"
+  ];
+  const sail = "M5 34q6-4 12 0t12 0t12 0t12 0h6M16 26h34l-5 5H21ZM31 23V4L17 23Zm5-15v15h11Z";
+  const coast = [8,10,12,13,15,16,18,19,20,21,30,32,34,36,38].includes(u.number);
+  const line = u.number === 8 ? designs[5] : coast ? sail : designs[u.number % designs.length];
+  return `<span class="stamp-ink stamp-${u.level}${earned ? " stamped" : ""}" aria-hidden="true">
+    <small>ESPAÑA · ${pad(u.number)}</small>
+    <svg viewBox="0 0 64 39" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="${line}"/></svg>
+    <b lang="es">${esc(city)}</b></span>`;
+}
+function passportView() {
+  const all = passportTopics(), earned = all.filter(t=>t.earned).length;
+  const levels = [...new Set(all.map(t=>t.u.level))];
+  const lv = levels.includes(view.level) ? view.level : levelOf(currentIndex());
+  const topics = all.filter(t=>t.u.level===lv);
+  return `<div class="passport-page">
+    <button class="ac-back" data-tab="home">← Мой день</button>
+    <div class="passport-head"><small lang="es">PASAPORTE · ESPAÑOL CADA DÍA</small><h1>Мой паспорт</h1>
+    <p>${earned} из ${all.length} штампов · ${lv}  ${topics.filter(t=>t.earned).length}/${topics.length}</p></div>
+    <p>Каждая тема — новый город. Пройдите все уроки темы или сдайте тест за неё, чтобы получить штамп.</p>
+    <nav aria-label="Страницы паспорта">${levels.map(level=>`<button data-pass-level="${level}" ${level===lv?'aria-current="page"':""}>${level}</button>`).join("")}</nav>
+    <div class="passport-grid">${topics.map(t=>`<button data-city-topic="${t.u.number}" data-city-level="${lv}">
+      ${passportSeal(t)}<strong lang="es">${esc(t.city)}</strong><span>Тема ${t.u.number} · ${esc(t.u.title)}</span>
+      <small>${t.earned ? "✓ Штамп получен" : t.done + " из " + t.count + " уроков"}</small>
+    </button>`).join("")}</div></div>`;
+}
+function passportAward(lesson) {
+  const topic = passportTopics().find(t => t.u.number === lesson.unit);
+  return topic?.earned ? `<button class="passport-award" data-open-pass="${topic.u.level}">${passportSeal(topic)}<span>Тема пройдена<b>Штамп · ${esc(topic.city)}</b>Открыть паспорт →</span></button>` : "";
+}
+function dailyPlan() {
+  let draft = -1;
+  try {
+    const id = JSON.parse(localStorage.getItem(LESSON_DRAFT_KEY))?.id;
+    if (id) draft = LESSONS.findIndex((l,i)=> l.id === id && isOpen(i) && loadLessonDraft(l));
+  } catch {}
+  const next = draft >= 0 ? draft : currentIndex();
+  const learned = [...WORDS.values()].filter(w => P.words[w.es]);
+  const due = learned.filter(w => P.words[w.es].due <= dayNum()).sort((a,b)=>P.words[a.es].due-P.words[b.es].due);
+  const completed = LESSONS.map((l,i)=>i).filter(i=>isCurrent(i) && isOpen(i));
+  const weak = completed.filter(i=> P.done[LESSONS[i].id].acc < 80 && !LESSONS[i].check)
+    .sort((a,b)=>P.done[LESSONS[a].id].acc - P.done[LESSONS[b].id].acc)[0];
+  const listen = completed.find(i=>P.ver[LESSONS[i].id]?.noaudio) ??
+    LESSONS.findIndex((l,i)=>l.kind==="dialogue" && !isDone(i) && isOpen(i) && levelOf(i)===levelOf(next));
+  return {next, draft, learned, due, weak, listen, completed};
+}
+function startDailyPractice(mode) {
+  const {learned, due} = dailyPlan();
+  const pool = learned.length >= 6 ? learned : [...WORDS.values()];
+  const target = mode === "listen" ? shuffle(learned.filter(w=>canSay(w.say))) : due;
+  const steps = target.slice(0, mode === "listen" ? 5 : 10).map((w,i)=>
+    wordQuestion(w,pool,mode === "listen" ? "listen" : i%2 ? "prod" : "rec")).filter(Boolean);
+  if (!steps.length) return toast("Пока нет подходящих заданий");
+  S = newSession({kind:"review", pool, steps});
+  render();
+  enterStep();
+}
+function dailyWeek() {
+  const today = dayNum();
+  return Array.from({length:7},(_,i)=>{
+    const date = numDay(today-6+i);
+    const xp = P.days[date] || 0;
+    const name = new Date(date+"T12:00:00").toLocaleDateString("ru",{weekday:"short"});
+    return `<span class="${xp >= P.goal ? "reached" : xp ? "active" : ""}" ${i===6?'aria-current="date"':""} aria-label="${esc(name)}, ${xp} опыта">
+      ${esc(name)}<b>${xp || "·"}</b></span>`;
+  }).join("");
+}
+function practiceBreakdown(level) {
+  const groups = {vocab:"Лексика",grammar:"Грамматика",listening:"Аудирование",dialogue:"Диалоги",reading:"Чтение"};
+  return `<details class="day-breakdown"><summary>Уроки по навыкам · ${level}</summary>${Object.entries(groups).map(([kind,title])=>{
+    const lessons=LESSONS.filter((l,i)=>l.kind===kind && levelOf(i)===level);
+    if (!lessons.length) return "";
+    const n=lessons.filter(l=>P.done[l.id]).length;
+    return `<label>${title}<progress value="${n}" max="${lessons.length}"></progress><span>${n} / ${lessons.length}</span></label>`;
+  }).join("")}</details>`;
+}
+function dayView() {
+  const {next,draft,learned,due,weak,listen,completed} = dailyPlan();
+  const lesson = LESSONS[next], lv = levelOf(next), today = todayXP();
+  const all = passportTopics(), current = all.find(t=>t.u.number===lesson.unit);
+  const earned = all.filter(t=>t.earned).length;
+  const done = completed.filter(i=>P.done[LESSONS[i].id].at===dayStr());
+  const strong = learned.filter(w=>P.words[w.es].s>=3).length;
+  const progress = Math.min(100,Math.round(today*100/P.goal));
+  const row = (attr,icon,title,detail)=>`<button class="daily-task" ${attr}><span aria-hidden="true">${icon}</span><span><b>${esc(title)}</b><small>${esc(detail)}</small></span><i aria-hidden="true">›</i></button>`;
+  const practice = [];
+  if (due.length) practice.push(row('data-daily="words"', "Aa", "Повторить слова", words(Math.min(10,due.length))+" на сегодня"));
+  if (weak != null) practice.push(row(`data-lesson="${weak}"`, "↻", "Разобрать ошибки", LESSONS[weak].title+" · "+P.done[LESSONS[weak].id].acc+"% с первой попытки"));
+  if (listen >= 0 && listen !== next) practice.push(row(`data-lesson="${listen}"`, "▶", P.ver[LESSONS[listen].id]?.noaudio ? "Пройти со звуком" : "Послушать диалог", LESSONS[listen].title));
+  else if (learned.some(w=>canSay(w.say))) practice.push(row('data-daily="listen"', "▶", "Тренировать слух", "Узнайте знакомые слова по звучанию"));
+  const following = LESSONS.findIndex((l,i)=> i>next && isOpen(i) && !isDone(i) && l.unit===lesson.unit && i!==listen);
+  if (following>=0 && practice.length<2) practice.unshift(row(`data-lesson="${following}"`, "→", "Следующий урок", LESSONS[following].title));
+  if (!practice.length) practice.push(row(`data-city-topic="${lesson.unit}" data-city-level="${lv}"`, "≡", "Изучить программу темы", current.u.title));
+  const date = new Date().toLocaleDateString("ru",{weekday:"long",day:"numeric",month:"long"});
+  return `<div class="day-page">
+    <header class="day-header"><div><small>${esc(date)}</small><h1 lang="es">¡Hola!</h1></div>
+    <button class="day-pass" data-open-pass="${lv}">✦ Паспорт <b>${earned}/${all.length}</b></button></header>
+    <div class="day-layout">
+      <section class="day-focus"><img src="academy/hoy.webp" alt="">
+      <div><small>${lv} · ${esc(current.city)} · Тема ${lesson.unit}</small>
+        <h2>${esc(lesson.title)}</h2><p>${esc(lesson.goal || lesson.kindLabel)}</p>
+        <button class="btn" data-lesson="${next}" ${unitClosed(next)?"disabled":""}>${unitClosed(next)?"Скоро":draft>=0?"Продолжить урок":isDone(next)?"Повторить урок":completed.length?"Следующий урок":"Начать урок"} →</button></div>
+      </section>
+      <section class="day-target day-panel">
+        <div class="target-head"><span class="target-ring" style="--fill:${progress}%"><b>${progress}%</b></span>
+        <div><h2>${today>=P.goal?"Цель достигнута":"Цель на день"}</h2><small>${today} из ${P.goal} опыта</small></div></div>
+        <div class="day-week" aria-label="Опыт за последние семь дней">${dailyWeek()}</div>
+        <div class="daily-goals"><span>Цель</span>${[20,30,50].map(g=>`<button data-goal="${g}" aria-pressed="${P.goal===g}">${g}</button>`).join("")}</div>
+      </section>
+      <section class="day-plan day-panel"><h2>План на сегодня</h2>
+        ${done.length ? `<p class="day-done">✓ Пройдено уроков сегодня · ${done.length}</p>` : ""}
+        ${row(`data-lesson="${next}" ${unitClosed(next)?"disabled":""}`,"01",lesson.title,"Урок "+lesson.n+" · "+current.u.title)}
+        ${practice.join("")}
+      </section>
+      <button class="day-destination" data-open-pass="${lv}">
+        <span><small>${current.earned?"Штамп получен":"Ближайший штамп"}</small><b>${esc(current.city)}</b>
+          <span>${current.done} из ${current.count} уроков темы</span><strong>Мой паспорт →</strong></span>${passportSeal(current)}
+      </button>
+    </div>
+    <div class="day-summary"><h2>Мой прогресс</h2><button data-tab="stats">Подробнее →</button></div>
+    <div class="day-metrics"><span><b>${learned.length}</b>слов изучено</span><span><b>${strong}</b>закреплено</span><span><b>${streakNow()}</b>дней подряд</span></div>
+    ${practiceBreakdown(lv)}
+    <div class="day-summary"><h2>Курс по уровням</h2><button data-tab="course">Все темы →</button></div>
+    <div class="day-levels">${["A0","A1","A2"].filter(l=>COURSE.units.some(u=>u.level===l)).map(l=>{
+      const st=levelStats(l);
+      return `<button data-level="${l}"><img src="academy/${l}.webp" loading="lazy" alt=""><b>${l}</b><small>${st.done} / ${st.n}</small></button>`;
+    }).join("")}</div></div>`;
+}
+
 function homeView() {
-  let html = `<h2 class="sech">Курс по уровням</h2><div class="levels">${LEVELS.map(lv => {
-    const st = levelStats(lv);
-    if (!st.n || st.closed) return `<div class="lvl soon" aria-label="Уровень ${lv}, скоро"><b>${lv}</b><small>скоро</small></div>`;
-    return `<button class="lvl" data-level="${lv}"><b>${lv}</b><small>${st.done} из ${st.n} уроков</small><div class="bar"><i style="width:${Math.round(st.done / st.n * 100)}%"></i></div></button>`;
-  }).join("")}</div>`;
+  let html = LESSONS.length ? dayView() : "";
   html += `<h2 class="sech">Ещё</h2><div class="menu">
     <button class="mcard" data-tab="grammar"><span class="mi">📐</span><span><b>Грамматика</b><small>${(COURSE.grammar || []).length} ${plural((COURSE.grammar || []).length, "урок", "урока", "уроков")}</small></span><span aria-hidden="true">›</span></button>
-    ${COURSE.videos.length ? `<button class="mcard" data-tab="videos"><span class="mi">🎬</span><span><b>Разбор видео</b><small>${COURSE.videos.some(v => v.interactive) ? "Интерактивные субтитры и разборы видео" : `${COURSE.videos.length} ${plural(COURSE.videos.length, "разбор", "разбора", "разборов")}: фразы, слова и перевод`}</small></span><span aria-hidden="true">›</span></button>` : ""}
+    ${COURSE.videos?.length ? `<button class="mcard" data-tab="videos"><span class="mi">🎬</span><span><b>Разбор видео</b><small>${COURSE.videos.some(v => v.interactive) ? "Интерактивные субтитры и разборы видео" : `${COURSE.videos.length} ${plural(COURSE.videos.length, "разбор", "разбора", "разборов")}: фразы, слова и перевод`}</small></span><span aria-hidden="true">›</span></button>` : ""}
     <button class="mcard" data-tab="books"><span class="mi">📚</span><span><b>Разбор книг</b><small>Книги, перевод и объяснения</small></span><span aria-hidden="true">›</span></button>
   </div>`;
   return html;
@@ -5907,10 +6168,11 @@ function courseView() {
         </div>
       </section>
       <div class="ac-progress"><b>${lv}</b>${progress(stats.done,stats.n)}<span>${stats.done} из ${stats.n} уроков</span></div>
+      <button class="ac-city" data-open-pass="${lv}">✦ Паспорт · ${esc(passportCity(topics.find(t=>t.u.number===active.unit).u))} →</button>
       <div class="ac-caption"><h2>Темы курса</h2><span>${topics.filter(t => t.done === t.ids.length).length} из ${topics.length} пройдено</span></div>
       <div class="ac-grid">${topics.map(({u,ids,done}) => `<button data-ac-topic="${u.number}" ${u.number===active.unit?'aria-current="step"':""}>
         <span class="ac-art">${image(u)}<small>${String(u.number).padStart(2,"0")}</small></span>
-        <b>${esc(u.title)}</b>
+        <b>${esc(u.title)}</b><span class="card-city" lang="es">${esc(passportCity(u))}</span>
         <span class="ac-count">${unitClosed(ids[0]) ? "Скоро" : done===ids.length ? "✓ Пройдено" : done + " / " + ids.length + " уроков"}</span>
         ${progress(done,ids.length)}</button>`).join("")}</div>
       ${placementOffer(lv)}`;
@@ -5923,7 +6185,7 @@ function courseView() {
     const first = idx.find(i => !isDone(i)) ?? idx[0];
     html += `<section class="ac-topic" id="unit-${U.number}">
       <button class="ac-back" data-ac-back>← Все темы ${lv}</button>
-      <div class="ac-intro"><div><small>${lv} · Тема ${U.number}</small><h1>${esc(U.title)}</h1>
+      <div class="ac-intro"><div><small>${lv} · ${esc(passportCity(U))} · Тема ${U.number}</small><h1>${esc(U.title)}</h1>
       <p>${done} из ${idx.length} уроков</p>${progress(done,idx.length)}</div>${image(U)}</div>
       ${U.goals.length ? `<h2>Чему вы научитесь</h2><ul class="goals">${U.goals.map(g => `<li>${esc(g)}</li>`).join("")}</ul>` : ""}
       ${placementOffer(String(U.number))}
@@ -6331,7 +6593,7 @@ function resultView() {
   const nextI = lesson && r.passed && r.li + 1 < LESSONS.length ? r.li + 1 : null;
   const pct = Math.round(r.score * 100);
   const again = lesson ? `<button class="btn ${r.passed ? "ghost " : ""}wide" data-lesson="${r.li}" data-free>Пройти ещё раз</button>` : "";
-  const home = `<button class="btn ghost wide" data-home>К темам курса</button>`;
+  const home = `<button class="btn ghost wide" data-daily-home>К плану на сегодня</button>${lesson ? '<button class="btn ghost wide" data-home>К темам курса</button>' : ""}`;
   const pilotClass = courseFolio() ? " course-folio" : "";
   // Ничего не оценено (все задания на слух отложены): урок не засчитан, это не ошибка ученика.
   if (!r.graded) return `<div class="wrap result${pilotClass}"><span class="medal">🔇</span><h2>${lesson ? "Урок не засчитан" : "Повторение не засчитано"}</h2>
@@ -6353,6 +6615,7 @@ function resultView() {
     ${failed ? "" : `<span class="stars-big" aria-label="${r.stars} из 3">${"★".repeat(r.stars)}${"☆".repeat(3 - r.stars)}</span>`}
     <div class="cells"><div class="cell"><b>+${r.xp}</b><span>опыта</span></div><div class="cell"><b>${Math.round(r.acc * 100)}%</b><span>с первой попытки</span></div><div class="cell"><b>${streakNow()} 🔥</b><span>дней подряд</span></div></div>
     ${r.noaudio && lesson && r.passed ? `<div class="panel noaudio"><b>🔇 Пройдено без звука</b><span class="muted">Задания на слух не проверены: пройдите урок со звуком, чтобы подтвердить аудирование.</span></div>` : ""}
+    ${lesson && r.passed ? passportAward(L) : ""}
     ${topicsHTML}
     ${L?.goal && lesson && r.passed && !failed ? `<div class="panel goal"><b>✅ Теперь вы можете</b><span>${esc(L.goal)}</span>${L.blocks.filter(b => b.t === "mission").map(b => `<span>🎯 Миссия «${b.title}» выполнена</span>`).join("")}</div>` : ""}
     ${r.learned.length ? `<div class="panel learned"><b>Новые слова урока</b><span class="muted">${r.learned.map(w => esc(w.es)).join(", ")}</span></div>` : ""}
@@ -6578,7 +6841,7 @@ function navMigrate(state) {
 function navRestore() {
   const st = navMigrate(navSaved());
   if (!st || BOOK_TABS.includes(st.tab) || st.tab === "grammar-reference") return;
-  const validTabs = ["home", "course", "grammar", ...VIDEO_TABS, "stats"];
+  const validTabs = ["home", "passport", "course", "grammar", ...VIDEO_TABS, "stats"];
   view.tab = validTabs.includes(st.tab) ? st.tab : "home";
   view.academyTopic = st.academyTopic ?? null; view.level = st.level || null;
   view.grammar = st.grammar && COURSE.grammar?.some(u => u.id === st.grammar) ? st.grammar : null;
@@ -6645,7 +6908,7 @@ function renderView() {
     if (S.state?.result) wrapWords($(".pfoot .fb"));
     return;
   }
-  const body = { home: homeView, course: courseView, grammar: grammarView, "grammar-reference":refView, videos: videosView,
+  const body = { home: homeView, passport: passportView, course: courseView, grammar: grammarView, "grammar-reference":refView, videos: videosView,
     "video-level": videoLevelView, "video-series": videoSeriesView, video: videoView,
     books: booksView, "book-series": bookSeriesRouteView, "book-level": bookLevelView, "book-chapters": bookChaptersView, book: bookView, stats: statsView }[view.tab]();
   app.innerHTML = `${topBar()}<main><div class="wrap">${body}</div></main>${tabsBar()}`;
@@ -6807,6 +7070,16 @@ document.addEventListener("click", e => {
     return;
   }
   if (courseFolio() && "folioArtClose" in d) return el.closest("dialog")?.close();
+  if ("daily" in d) return startDailyPractice(d.daily);
+  if ("dailyHome" in d || "openPass" in d || "passLevel" in d || "cityTopic" in d) {
+    if (S?.kind === "result") S = null;
+    view.tab = "dailyHome" in d ? "home" : "cityTopic" in d ? "course" : "passport";
+    view.level = d.cityLevel || d.passLevel || d.openPass || null;
+    view.academyTopic = d.cityTopic ?? null;
+    render();
+    window.scrollTo(0,0);
+    return;
+  }
   if ("acTopic" in d || "acBack" in d) {
     const previous = view.academyTopic;
     view.academyTopic = d.acTopic ?? null;
@@ -7127,7 +7400,9 @@ document.addEventListener("play", e => {
   stopBookAudio(e.target);
 }, true);
 const academyPreview = COURSE.preview && typeof location !== "undefined" && /^#academy(?:\/(A[012])(?:\/(\d+))?)?$/.exec(location.hash);
-if (academyPreview) {
+if (COURSE.preview && typeof location !== "undefined" && ["#today","#passport"].includes(location.hash)) {
+  view.tab = location.hash === "#today" ? "home" : "passport";
+} else if (academyPreview) {
   view.tab = "course";
   view.level = academyPreview[1] || null;
   view.academyTopic = academyPreview[2] || null;

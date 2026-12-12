@@ -55,10 +55,11 @@ function courseView() {
         </div>
       </section>
       <div class="ac-progress"><b>${lv}</b>${progress(stats.done,stats.n)}<span>${stats.done} из ${stats.n} уроков</span></div>
+      <button class="ac-city" data-open-pass="${lv}">✦ Паспорт · ${esc(passportCity(topics.find(t=>t.u.number===active.unit).u))} →</button>
       <div class="ac-caption"><h2>Темы курса</h2><span>${topics.filter(t => t.done === t.ids.length).length} из ${topics.length} пройдено</span></div>
       <div class="ac-grid">${topics.map(({u,ids,done}) => `<button data-ac-topic="${u.number}" ${u.number===active.unit?'aria-current="step"':""}>
         <span class="ac-art">${image(u)}<small>${String(u.number).padStart(2,"0")}</small></span>
-        <b>${esc(u.title)}</b>
+        <b>${esc(u.title)}</b><span class="card-city" lang="es">${esc(passportCity(u))}</span>
         <span class="ac-count">${unitClosed(ids[0]) ? "Скоро" : done===ids.length ? "✓ Пройдено" : done + " / " + ids.length + " уроков"}</span>
         ${progress(done,ids.length)}</button>`).join("")}</div>
       ${placementOffer(lv)}`;
@@ -71,7 +72,7 @@ function courseView() {
     const first = idx.find(i => !isDone(i)) ?? idx[0];
     html += `<section class="ac-topic" id="unit-${U.number}">
       <button class="ac-back" data-ac-back>← Все темы ${lv}</button>
-      <div class="ac-intro"><div><small>${lv} · Тема ${U.number}</small><h1>${esc(U.title)}</h1>
+      <div class="ac-intro"><div><small>${lv} · ${esc(passportCity(U))} · Тема ${U.number}</small><h1>${esc(U.title)}</h1>
       <p>${done} из ${idx.length} уроков</p>${progress(done,idx.length)}</div>${image(U)}</div>
       ${U.goals.length ? `<h2>Чему вы научитесь</h2><ul class="goals">${U.goals.map(g => `<li>${esc(g)}</li>`).join("")}</ul>` : ""}
       ${placementOffer(String(U.number))}
@@ -479,7 +480,7 @@ function resultView() {
   const nextI = lesson && r.passed && r.li + 1 < LESSONS.length ? r.li + 1 : null;
   const pct = Math.round(r.score * 100);
   const again = lesson ? `<button class="btn ${r.passed ? "ghost " : ""}wide" data-lesson="${r.li}" data-free>Пройти ещё раз</button>` : "";
-  const home = `<button class="btn ghost wide" data-home>К темам курса</button>`;
+  const home = `<button class="btn ghost wide" data-daily-home>К плану на сегодня</button>${lesson ? '<button class="btn ghost wide" data-home>К темам курса</button>' : ""}`;
   const pilotClass = courseFolio() ? " course-folio" : "";
   // Ничего не оценено (все задания на слух отложены): урок не засчитан, это не ошибка ученика.
   if (!r.graded) return `<div class="wrap result${pilotClass}"><span class="medal">🔇</span><h2>${lesson ? "Урок не засчитан" : "Повторение не засчитано"}</h2>
@@ -501,6 +502,7 @@ function resultView() {
     ${failed ? "" : `<span class="stars-big" aria-label="${r.stars} из 3">${"★".repeat(r.stars)}${"☆".repeat(3 - r.stars)}</span>`}
     <div class="cells"><div class="cell"><b>+${r.xp}</b><span>опыта</span></div><div class="cell"><b>${Math.round(r.acc * 100)}%</b><span>с первой попытки</span></div><div class="cell"><b>${streakNow()} 🔥</b><span>дней подряд</span></div></div>
     ${r.noaudio && lesson && r.passed ? `<div class="panel noaudio"><b>🔇 Пройдено без звука</b><span class="muted">Задания на слух не проверены: пройдите урок со звуком, чтобы подтвердить аудирование.</span></div>` : ""}
+    ${lesson && r.passed ? passportAward(L) : ""}
     ${topicsHTML}
     ${L?.goal && lesson && r.passed && !failed ? `<div class="panel goal"><b>✅ Теперь вы можете</b><span>${esc(L.goal)}</span>${L.blocks.filter(b => b.t === "mission").map(b => `<span>🎯 Миссия «${b.title}» выполнена</span>`).join("")}</div>` : ""}
     ${r.learned.length ? `<div class="panel learned"><b>Новые слова урока</b><span class="muted">${r.learned.map(w => esc(w.es)).join(", ")}</span></div>` : ""}

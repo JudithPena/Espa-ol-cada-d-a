@@ -239,3 +239,109 @@ main > .wrap:has(> .academy) { max-width:990px; }
   .ac-art img { transition:transform .22s ease-out; }
   .ac-grid button:hover img { transform:scale(1.06); }
 }
+
+/* My day and passport */
+main > .wrap:has(> .day-page, > .passport-page) { max-width:990px; }
+.day-page,.passport-page { display:grid; gap:18px; margin:0 auto 26px; }
+.day-header,.day-summary,.target-head,.daily-goals { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.day-header h1,.passport-head h1 { font-size:clamp(28px,4vw,38px); line-height:1.28; }
+.day-header small,.day-focus small,.passport-head small,.day-destination small { font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.09em; }
+.day-header small,.daily-task small,.target-head small,.day-week,.daily-goals span,.day-metrics span,.day-levels small { color:var(--muted); }
+.day-pass,.ac-city { padding:12px 15px; color:#ffe0a1; background:#12315a; border:3px double #dfbb77; border-radius:6px 13px 13px 6px; min-height:48px; font-size:14px; font-weight:800; }
+.day-pass b { color:white; margin-left:4px; }
+.day-layout { display:grid; gap:16px; }
+.day-focus,.day-panel,.day-destination,.passport-head,.day-breakdown { min-width:0; background:var(--surface); border:1px solid var(--line); border-radius:21px; padding:20px; }
+.day-focus { position:relative; overflow:hidden; isolation:isolate; display:flex; align-items:end; min-height:260px; background:#102e53; border:none; color:white; }
+.day-focus img,.day-focus::before { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:70% center; z-index:-2; }
+.day-focus::before { content:""; z-index:-1; background:linear-gradient(0deg,#071b39 0%,#091f41d9 37%,#0a1c3900 87%); }
+.day-focus > div { overflow-wrap:anywhere; }
+.day-focus small { color:#ffda93; }
+.day-focus h2 { font-size:clamp(21px,3.2vw,30px); margin:6px 0; }
+.day-focus p { font-size:14px; color:#f2f5ff; margin:0 0 16px; }
+.day-focus .btn { border-radius:30px; background:#ffcf7a; color:#122845; border:none; box-shadow:none; padding:12px 19px; margin:0; min-height:46px; }
+.day-panel h2,.day-summary h2 { font-size:18px; }
+.day-target { display:grid; gap:14px; align-content:center; }
+.target-head { justify-content:start; gap:16px; }
+.target-ring { display:grid; place-items:center; width:70px; height:70px; flex:none; border-radius:50%; background:conic-gradient(var(--accent) var(--fill),var(--sunken) 0); }
+.target-ring b { width:56px; height:56px; display:grid; place-items:center; background:var(--surface); border-radius:50%; font-size:16px; }
+.day-week { display:flex; justify-content:space-between; font-size:12px; font-weight:700; }
+.day-week span { display:grid; text-align:center; gap:4px; }
+.day-week b { padding:2px; min-width:27px; min-height:27px; border-radius:50%; display:grid; place-items:center; background:var(--sunken); }
+.day-week .active b { color:var(--accent); background:var(--accent-soft); }
+.day-week .reached b { background:var(--good-soft); color:var(--good); }
+.day-week [aria-current] b { outline:2px solid var(--accent); outline-offset:1px; }
+.daily-goals { border-top:1px solid var(--line); padding-top:10px; font-size:14px; }
+.daily-goals span { margin-right:auto; }
+.daily-goals button,.passport-page nav button { min-width:44px; min-height:44px; border:none; border-radius:22px; background:var(--sunken); font-weight:800; }
+.daily-goals [aria-pressed=true],.passport-page nav [aria-current] { background:var(--accent); color:var(--on-accent); }
+.day-plan h2 { margin-bottom:8px; }
+.daily-task { display:grid; width:100%; grid-template-columns:40px minmax(0,1fr) 12px; align-items:center; gap:12px; padding:13px 0; text-align:left; background:none; border:0; overflow-wrap:anywhere; }
+.daily-task + .daily-task { border-top:1px solid var(--line); }
+.daily-task > span:first-child { display:grid; place-items:center; aspect-ratio:1; color:var(--accent); background:var(--accent-soft); border-radius:13px; font-weight:800; }
+.daily-task:nth-of-type(2) > span:first-child { background:var(--good-soft); color:var(--good); }
+.daily-task:nth-of-type(3) > span:first-child { background:var(--sun-soft); color:var(--ink); }
+.daily-task b,.daily-task small { display:block; line-height:1.4; }
+.daily-task small { font-size:13px; margin-top:4px; }
+.daily-task i { font-size:23px; color:var(--muted); font-style:normal; }
+.day-done { color:var(--good); font-size:14px; }
+.day-summary button { background:none; border:none; color:var(--accent); font-weight:800; font-size:14px; min-height:44px; }
+.day-metrics,.day-levels { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); text-align:center; gap:12px; }
+.day-metrics span { font-size:13px; }
+.day-metrics b { display:block; font:600 24px var(--display); color:var(--ink); }
+.day-levels button { border:1px solid var(--line); background:var(--surface); padding:0 0 10px; border-radius:15px; overflow:hidden; }
+.day-levels img { display:block; object-fit:cover; width:100%; aspect-ratio:2; margin-bottom:9px; }
+.day-levels small { display:block; font-size:13px; }
+.day-breakdown { padding:0 16px; }
+.day-breakdown summary { padding:14px 0; font-weight:700; cursor:pointer; }
+.day-breakdown label { font-size:13px; display:flex; align-items:center; gap:10px; margin:0 0 12px; }
+.day-breakdown progress { flex:1; width:0; min-width:0; height:9px; accent-color:var(--accent); }
+@media(min-width:760px) {
+ .day-layout { grid-template-columns:minmax(0,1.6fr) minmax(310px,1fr); }
+ .day-focus { padding:28px; min-height:315px; }
+ .day-focus > div { max-width:85%; }
+ .day-metrics { background:var(--surface); border-radius:18px; padding:20px; }
+}
+@media(max-width:420px) {
+ .day-header { flex-wrap:wrap; }
+ .day-pass { padding:8px; font-size:12px; }
+ .day-panel,.day-focus { padding:16px; }
+ .day-focus { min-height:285px; }
+ .day-summary h2 { font-size:16px; }
+ .day-levels,.day-metrics { gap:7px; }
+ .day-header small { font-size:10px; }
+}
+.day-destination,.passport-award { display:flex; align-items:center; justify-content:space-around; gap:10px; text-align:left; background:#f9ecd3; color:#15314d; border:4px double #cfaf78; padding:18px; }
+.passport-award { width:100%; border-radius:16px; }
+.day-destination > span:first-child,.passport-award > span:last-child { display:grid; gap:7px; font-size:13px; }
+.day-destination > span:first-child b,.passport-award > span:last-child b { font:600 clamp(16px,2.8vw,22px)/1.3 var(--display); overflow-wrap:anywhere; }
+.day-destination strong { color:#2142ac; }
+.stamp-ink { display:grid; justify-items:center; align-content:center; gap:4px; width:128px; max-width:100%; aspect-ratio:1; border:4px double currentColor; outline:1px dashed currentColor; outline-offset:-9px; border-radius:50%; transform:rotate(-7deg); font-weight:800; line-height:1.12; text-align:center; flex:none; color:#807563; }
+.stamp-ink svg { width:48%; }
+.stamp-ink small { font-size:9px; letter-spacing:.08em; }
+.stamp-ink b { font-size:12px; max-width:78%; text-transform:uppercase; overflow-wrap:anywhere; }
+.stamp-ink.stamped { color:#1f5191; }
+.stamp-ink.stamped.stamp-A1 { color:#a33a1b; }
+.stamp-ink.stamped.stamp-A2 { color:#14715d; }
+.passport-head { background:linear-gradient(120deg,#0a2447,#214777); color:#ffdf9d; padding:26px; border:5px double #dbb773; }
+.passport-head h1 { margin:6px 0; }
+.passport-head p { margin:0; color:#fff; }
+.passport-page > p { margin:0; color:var(--muted); }
+.passport-page nav { display:flex; gap:10px; }
+.passport-page nav button { flex:1; }
+.passport-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr)); gap:14px; }
+.passport-grid button { background:#fff6e5; color:#193855; display:flex; flex-direction:column; align-items:center; padding:18px 10px; border:1px solid #decdaf; border-radius:15px; gap:8px; font-size:13px; overflow-wrap:anywhere; }
+.passport-grid button strong { font-size:16px; line-height:1.3; margin-top:5px; }
+.passport-grid button small:last-child { margin-top:auto; font-weight:800; color:#42546e; font-size:12px; }
+.passport-grid button:nth-child(even) .stamp-ink { transform:rotate(6deg); }
+.passport-grid button:has(.stamped) { border-color:#5b9c85; background:#eaf5eb; }
+.ac-grid .card-city { color:var(--accent); font-size:13px; font-weight:700; margin:0 14px 10px; }
+.ac-city { justify-self:start; }
+.daily-task:hover b { color:var(--accent); }
+.passport-grid button:hover,.day-levels button:hover,.day-destination:hover { border-color:var(--accent); }
+@media(max-width:440px) {
+ .passport-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+ .stamp-ink { width:108px; gap:2px; }
+ .stamp-ink b { font-size:10px; }
+ .stamp-ink small { font-size:8px; }
+ .day-destination,.passport-award { padding:14px; }
+}
