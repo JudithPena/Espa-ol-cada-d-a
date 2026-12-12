@@ -908,3 +908,50 @@ test('folio lexicon column matches reading block height and scrolls vertically o
 
 
 
+
+test('series route spans levels, skips collection members and counts only available volumes', () => {
+  const volume = (number, level) => ({id:'v'+number, level, title:'Title '+number,
+    series:{id:'demo', title:'A & B', number}, chapters:[{id:'one'}, {id:'two'}]});
+  const books = [volume(4,'B1'), volume(2,'A2'), volume(1,'A1'), {...volume(3,'A2'), collection:'stories'}];
+  const s = {view:{}, COURSE:{books}, esc:ctx.esc, plural:()=> 'книги'};
+  vm.createContext(s);
+  vm.runInContext(source.slice(source.indexOf('function booksView()'), source.indexOf('function bookText(')), s);
+  s.bookSaveReading(books[2], {read:['one','two']});
+  s.bookSaveReading(books[1], {read:['one']});
+  s.bookRoute(['books','series','demo']);
+  assert.equal(s.bookHash(), '#books/series/demo');
+  assert.equal(s.view.tab, 'book-series');
+  assert.match(s.bookSeriesShelf(), /A &amp; B/);
+  const html = s.bookSeriesRouteView();
+  assert.match(html, /1 из 3 · 33%/);
+  assert.match(html, /Уровень A1.*Title 1.*Уровень A2.*Title 2.*Книга 3 пока недоступна.*Уровень B1.*Title 4/s);
+  assert.doesNotMatch(html, /data-book-id="v3"/);
+  assert.match(html, /data-series-resume="v2"/);
+  s.bookRoute(['books','series','demo','v2','two']);
+  assert.equal(s.bookHash(), '#books/series/demo/v2/two');
+  assert.equal(s.view.bookLevel,'A2');
+  s.bookRoute(['books','series','demo','v3']);
+  assert.equal(s.view.tab, 'book-series');
+  s.bookRoute(['books','series','unknown']);
+  assert.equal(s.bookHash(),'#books');
+  s.bookRoute(['books','A1','v2']);
+  assert.equal(s.bookHash(),'#books/A2/v2');
+});
+
+test('combined preview shows a resume card, adjacent books and completion suggestion across levels', () => {
+  const books = ['A1','A2','B1'].map((level,i) => ({id:'vol'+i, level, title:'Title '+i,
+    series:{id:'demo', title:'Demo', number:i+1}, chapters:[{id:'1',number:1},{id:'2',number:2}]}));
+  const s = {view:{tab:'books'}, COURSE:{books}, esc:ctx.esc, plural:()=> 'книги'};
+  vm.createContext(s); vm.runInContext(readerSource,s);
+  assert.equal(s.bookContinueShelf(),'');
+  s.bookSaveReading(books[1],{read:['1']});
+  assert.match(s.bookContinueShelf(),/data-series-resume="vol1"/);
+  const nav = s.bookSeriesView(books[1]);
+  assert.match(nav,/aria-current="page"/);
+  assert.match(nav,/Предыдущая.*Title 0.*Следующая.*Title 2/s);
+  assert.match(s.bookNextVolumeView(books[1],{read:['1']}),/data-next-volume hidden/);
+  const done = s.bookNextVolumeView(books[1],{read:['1','2']});
+  assert.doesNotMatch(done,/data-next-volume hidden/);
+  assert.match(done,/data-start-volume="vol2"/);
+  assert.equal(s.bookNextVolumeView(books[2],{read:['1','2']}),'');
+});
