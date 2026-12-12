@@ -205,6 +205,9 @@ def split_site(site: dict, output: Path, *, books_only: bool = False, video_less
     for lesson in shell['lessons']:
         lesson['_data'] = shell['resources']['units'][str(lesson['unit'])]
         lesson['words'] = []
+        # Карте нужны только непустые отметки soft/control. В файле темы остаётся полный урок.
+        if lesson.get('check') == '':
+            del lesson['check']
         for key in ('blocks', 'quiz', 'sentences'):
             lesson.pop(key)
     grammar_audio = Path(__file__).resolve().parent.parent / 'content' / 'grammar' / 'audio'

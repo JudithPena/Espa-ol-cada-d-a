@@ -45,7 +45,10 @@ def expected_book_audio(books, out):
 
 
 def test_deployment_budgets_and_lazy_catalogs(deployed):
-    out, shell, _ = deployed
+    out, shell, full = deployed
+    assert {L['id']: L['check'] for L in shell['lessons'] if 'check' in L} == {
+        L['id']: L['check'] for L in full['lessons'] if L['check']
+    }
     report = check_budget(out)
     assert report['html_bytes'] < 1_500_000
     assert set(shell['resources']['levels']) == {'A0', 'A1', 'A2'}   # A2 — с 12 ноября 2026
