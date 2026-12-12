@@ -28,50 +28,68 @@ function placementResult({ scope, score, passed, review }) {
 }
 
 function courseView() {
-  const ci = currentIndex(), L = LESSONS[ci];
-  const lv = view.level || levelOf(ci);
-  const doneN = LESSONS.filter((_, i) => isDone(i)).length;
-  const folio = ["A0", "A1"].includes(lv);
-  const selected = lv !== levelOf(ci) ? LESSONS.findIndex((_, i) => levelOf(i) === lv && !isDone(i) && isOpen(i)) : -1;
-  const next = selected >= 0 ? LESSONS[selected] : L;
-  let html = `<button class="btn ghost sm back" data-tab="home">← Уровни</button><section class="hero">
-    <span class="eyebrow">${doneN === LESSONS.length ? "Курс пройден, можно повторять" : selected >= 0 ? `Следующий доступный урок · ${lv}` : folio ? `Следующий шаг курса · ${levelOf(ci)}` : doneN ? "Продолжить" : "Начать с нуля"}</span>
-    <h2>Урок ${next.n}. ${esc(next.title)}</h2>
-    <div class="meta"><span>${stepTitle(next)}</span><span>Тема ${next.unit}</span></div>
-    ${selected >= 0 ? `<button class="btn wide" data-lesson="${selected}">Продолжить ${lv}</button><p class="map-note">Следующий незавершённый урок всего курса — ${levelOf(ci)}.</p><button class="btn ghost wide" data-lesson="${ci}" ${unitClosed(ci) ? "disabled" : ""}>К общему шагу · ${levelOf(ci)}: ${esc(L.title)}</button>` : unitClosed(ci) ? `<button class="btn wide" disabled>Следующая тема скоро откроется</button>`
-      : `<button class="btn wide" data-lesson="${ci}">${doneN ? "Продолжить" : "Начать"}</button>`}
-    <div class="level-bar"><div class="lb"><span>Уровень ${lv}</span><span>${levelStats(lv).done} из ${levelStats(lv).n} уроков</span></div><div class="bar"><i style="width:${Math.round(levelStats(lv).done / levelStats(lv).n * 100)}%"></i></div></div>
-  </section>`;
-  if (folio) html = `<header class="map-heading"><span class="eyebrow">Основной курс · Маршрут ${lv}</span><h1>Уровень ${lv}</h1><p class="muted">${levelStats(lv).done} из ${levelStats(lv).n} уроков пройдено</p></header>${html}<details class="map-topics"><summary>Темы уровня ${lv}</summary><nav aria-label="Темы уровня">${COURSE.units.filter(U => U.level === lv && LESSONS.some(L => L.unit === U.number)).map(U => `<button type="button" data-topic-jump="${U.number}"><span>Тема ${U.number}</span>${esc(U.title)}</button>`).join("")}</nav></details>`;
-  html += placementOffer(lv);
-  // Обновлённые уроки: старое прохождение сохранено, но новые цели подтверждаются только новой версией.
-  const old = LESSONS.map((_, i) => i).filter(i => levelOf(i) === lv && isOutdated(i));
-  if (old.length) html += `<div class="notice">🆕 ${plural(old.length, "Обновлён", "Обновлены", "Обновлено")} ${old.length} ${plural(old.length, "урок", "урока", "уроков")}: пройдите новую версию<button class="btn" data-lesson="${old[0]}">Урок ${LESSONS[old[0]].n}</button></div>`;
-  for (const U of COURSE.units) {
-    const idx = LESSONS.map((L, i) => L.unit === U.number ? i : -1).filter(i => i >= 0);
-    if (!idx.length || U.level !== lv) continue;
-    const done = idx.filter(isDone).length, locked = !isOpen(idx[0]);
-    html += `<section class="unit ${locked ? "locked" : ""}" id="unit-${U.number}">
-      <div class="unit-head"><div class="tile" aria-hidden="true"></div>
-        <span class="num">Тема ${U.number} · ${esc(U.level)}</span><h3>${esc(U.title)}</h3>
-        <span class="prog">${unitClosed(idx[0]) ? "🔒 скоро откроется" : `${done} / ${idx.length} ${done === idx.length ? "· пройдена ✓" : ""}`}</span></div>
-      ${U.goals.length && !locked ? `<ul class="goals">${U.goals.map(g => `<li>${esc(g)}</li>`).join("")}</ul>` : ""}
+  const ci = currentIndex(), lv = view.level || levelOf(ci);
+  const topics = COURSE.units.filter(u => u.level === lv).map(u => {
+    const ids = LESSONS.flatMap((l,i) => l.unit === u.number ? [i] : []);
+    return {u, ids, done:ids.filter(isDone).length};
+  }).filter(t => t.ids.length);
+  if (!topics.length) return '<button class="btn ghost" data-tab="home">← Уровни</button>';
+  const selected = topics.find(t => String(t.u.number) === view.academyTopic);
+  const stats = levelStats(lv);
+  const ids = topics.flatMap(t => t.ids);
+  const next = lv === levelOf(ci) ? ci : ids.find(i => !isDone(i) && isOpen(i)) ?? ids.find(i => !isDone(i)) ?? ids[0];
+  const active = LESSONS[next];
+  const image = u => `<img src="academy/topic-${u.number}.webp" alt="" loading="lazy">`;
+  const progress = (done,total) => `<progress aria-label="Пройдено уроков" value="${done}" max="${total}"></progress>`;
+  const levels = ["A0","A1","A2"].filter(level => COURSE.units.some(u => u.level === level));
+  const heading = {A0:"Первые шаги", A1:"Повседневная жизнь", A2:"Свободнее по-испански"};
+  let html = "";
+  if (!selected) {
+    html = `<header class="ac-header"><h1>Мой курс</h1><nav aria-label="Выбор уровня">${levels.map(l => `<button data-level="${l}" ${l===lv?'aria-current="page"':""}>${l}</button>`).join("")}</nav></header>
+      <section class="ac-cover">
+        <img src="academy/${lv}.webp" alt="" fetchpriority="high">
+        <div><small>${lv} · ${heading[lv] || ""}</small>
+          <h2>${esc(active.title)}</h2>
+          <p>Тема ${active.unit} · Урок ${active.n}</p>
+          <button class="btn" data-lesson="${next}" ${unitClosed(next) ? "disabled" : ""}>${unitClosed(next) ? "Скоро" : stats.done === stats.n ? "Повторить" : stats.done ? "Продолжить" : "Начать урок"} <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+      <div class="ac-progress"><b>${lv}</b>${progress(stats.done,stats.n)}<span>${stats.done} из ${stats.n} уроков</span></div>
+      <div class="ac-caption"><h2>Темы курса</h2><span>${topics.filter(t => t.done === t.ids.length).length} из ${topics.length} пройдено</span></div>
+      <div class="ac-grid">${topics.map(({u,ids,done}) => `<button data-ac-topic="${u.number}" ${u.number===active.unit?'aria-current="step"':""}>
+        <span class="ac-art">${image(u)}<small>${String(u.number).padStart(2,"0")}</small></span>
+        <b>${esc(u.title)}</b>
+        <span class="ac-count">${unitClosed(ids[0]) ? "Скоро" : done===ids.length ? "✓ Пройдено" : done + " / " + ids.length + " уроков"}</span>
+        ${progress(done,ids.length)}</button>`).join("")}</div>
+      ${placementOffer(lv)}`;
+    if (lv !== levelOf(ci) && !isDone(ci)) html += `<button class="btn ghost wide" data-lesson="${ci}">Вернуться к уроку ${levelOf(ci)} · ${esc(LESSONS[ci].title)}</button>`;
+    const old = ids.filter(isOutdated);
+    if (old.length) html += `<button class="btn ghost wide" data-lesson="${old[0]}">Урок обновлён — пройти новую версию · ${esc(LESSONS[old[0]].title)}</button>`;
+  } else {
+    const {u:U, ids:idx, done} = selected;
+    const first = idx.find(i => !isDone(i)) ?? idx[0];
+    html += `<section class="ac-topic" id="unit-${U.number}">
+      <button class="ac-back" data-ac-back>← Все темы ${lv}</button>
+      <div class="ac-intro"><div><small>${lv} · Тема ${U.number}</small><h1>${esc(U.title)}</h1>
+      <p>${done} из ${idx.length} уроков</p>${progress(done,idx.length)}</div>${image(U)}</div>
+      ${U.goals.length ? `<h2>Чему вы научитесь</h2><ul class="goals">${U.goals.map(g => `<li>${esc(g)}</li>`).join("")}</ul>` : ""}
       ${placementOffer(String(U.number))}
+      <h2>Уроки</h2>
       <ol class="path">${idx.map(i => {
-        const L = LESSONS[i], d = P.done[L.id], open = isOpen(i), cur = i === ci && !d;
-        const recommended = selected >= 0 ? i === selected : cur;
+        const L = LESSONS[i], d = P.done[L.id], open = isOpen(i);
+        const recommended = i === first && !d;
         const cls = d ? "done" : recommended && open ? "current" : open ? "open" : "locked";
-        const right = d?.placement ? `<span class="map-state">Зачёт</span>` : d ? `<span class="stars" aria-label="${d.stars} из 3">${"★".repeat(d.stars)}${"☆".repeat(3 - d.stars)}</span>` : recommended && open ? `<span class="go">Начать</span>` : open ? folio ? `<span class="map-state">Доступен</span>` : "" : folio ? `<span class="map-state">🔒 Закрыт</span>` : "🔒";
+        const right = d?.placement ? `<span class="map-state">Зачёт</span>` : d ? `<span class="stars" aria-label="${d.stars} из 3">${"★".repeat(d.stars)}${"☆".repeat(3 - d.stars)}</span>` : recommended && open ? `<span class="go">Начать</span>` : open ? `<span class="map-state">›</span>` : `<span class="map-state">🔒 Закрыт</span>`;
         const prevL = LESSONS[i - 1], gate = !d && !open && prevL?.check === "control" && !P.done[prevL.id];
         const note = isOutdated(i) ? `<small class="upd">🆕 Урок обновлён — пройти новую версию</small>`
           : d && P.ver[L.id]?.noaudio ? `<small class="upd">🔇 Пройден без звука — аудирование не подтверждено</small>`
           : gate ? `<small class="upd">🔒 Откроется после итога «${esc(prevL.title)}»: нужно ${PASS * 100} %</small>`
           : L.check === "control" && !d && P.ctl[L.id] ? `<small class="upd">Лучший результат ${P.ctl[L.id].best} %, нужно ${PASS * 100} %</small>` : "";
-        return `<li><button class="step ${cls}" data-lesson="${i}"${folio && recommended && open ? ' aria-current="step"' : ""}><span class="node">${d ? "✓" : L.emoji}</span>
+        return `<li><button class="step ${cls}" data-lesson="${i}"${recommended && open ? ' aria-current="step"' : ""}><span class="node">${d ? "✓" : L.emoji}</span>
           <span class="t"><b>${L.n}. ${esc(L.title)}</b><small>${rowNote(L)}</small>${note}</span>${right}</button></li>`;
       }).join("")}</ol></section>`;
   }
-  return folio ? `<div class="course-folio course-folio-map">${html}</div>` : html;
+  return `<div class="academy">${html}</div>`;
 }
 
 // Только цели, подтверждённые прохождением текущей версии урока; уроки старой версии — отдельной строкой.
@@ -163,7 +181,11 @@ function blockHTML(b) {
     case "table": return `<div class="tbl"><table>${b.title ? `<caption>${b.title}</caption>` : ""}${b.rows.map((r, ri) => `<tr>${r.map((c, ci) => `<td>${ci === 0 && b.rowpics?.[ri] ? folioArtwork(b.rowpics[ri], "rowpic") : ""}${c}</td>`).join("")}</tr>`).join("")}</table></div>`;
     case "conjugation": {
       const who = ["yo", "tú", "él / ella / usted", "nosotros", "vosotros", "ellos / ustedes"];
-      return `<div class="tbl"><table><caption>${b.title || `${esc(b.verb)}${b.ru ? " — " + b.ru : ""}`}</caption>${b.forms.map((f, k) => `<tr><td class="muted">${who[k]}</td><td class="es">${esc(f)}</td><td style="width:44px">${playBtn(f)}</td></tr>`).join("")}</table></div>`;
+      const practice = S?.kind === "lesson";
+      const stem = (b.verb || "").replace(/(ar|er|ir)$/i, "");
+      const regular = stem && stem !== b.verb && b.forms.every(f => f.startsWith(stem) && f.length > stem.length);
+      const form = f => !practice ? esc(f) : `<button class="ac-form" data-form-toggle aria-expanded="true"><span>${regular ? esc(stem) + "<strong>" + esc(f.slice(stem.length)) + "</strong>" : esc(f)}</span></button>`;
+      return `<div class="tbl"><table><caption>${b.title || `${esc(b.verb)}${b.ru ? " — " + b.ru : ""}`}${practice ? '<button class="ac-practice" data-practice>Скрыть формы</button>' : ""}</caption>${b.forms.map((f, k) => `<tr><td class="muted">${who[k]}</td><td class="es">${form(f)}</td><td style="width:44px">${playBtn(f)}</td></tr>`).join("")}</table></div>`;
     }
     case "dialogue": return dialogueHTML(b);
     case "reading": return `<div class="reading hide-tr" data-dlg><div class="row"><span class="ttl es">${b.title || "Текст"}</span>
@@ -204,7 +226,7 @@ function wordCard(w) {
       <div class="wbody"><span class="word${w.es.length > 18 ? " long" : ""}">${esc(w.es).replace(/\//g, "/<wbr>")}</span>${w.pron ? `<span class="pron">[${esc(w.pron)}]</span>` : ""}
       </div></div>
     ${canSay(w.say) ? `<div class="aud"><button data-say="${esc(w.say)}" aria-label="${pilot ? "Слушать — послушать" : "Послушать"}">▶ Слушать</button><button data-slow data-say="${esc(w.say)}" aria-label="${pilot ? "Медленно — послушать медленно" : "Послушать медленно"}">🐢 Медленно</button></div>` : ""}
-    <div class="tr">${esc(w.ru)}</div>
+    ${S?.kind === "lesson" ? `<details class="ac-translation" open><summary>Перевод</summary><div class="tr">${esc(w.ru)}</div></details>` : `<div class="tr">${esc(w.ru)}</div>`}
     ${w.ex?.length ? `<div class="sec"><b>Пример</b><div lang="es">${esc(w.ex[0][0])}</div><div>${esc(w.ex[0][1])}</div></div>` : ""}
     ${w.noteMain ? `<div class="sec trap"><b>На заметку</b><div>${w.noteMain}</div></div>` : ""}
     ${more.length ? `<details class="more"><summary>Подробнее</summary>${more.map(([t, x]) => `<p><b>${t}.</b> ${x}</p>`).join("")}</details>` : ""}
@@ -442,7 +464,7 @@ function playerView() {
   const total = S.steps.length, pct = Math.round(S.at / total * 100);
   const pilot = courseFolio();
   const resumeBar = S.resumed ? `<div class="note" role="status">Продолжаем с шага ${S.at + 1} из ${total}. <button class="linkbtn" data-restart-lesson>Начать сначала</button></div>` : "";
-  return `<div class="player${pilot ? " course-folio" : ""}">
+  return `<div class="player${pilot ? " course-folio" : ""}"${L ? ' data-academy-player' : ""}>
     <div class="ptop"><div class="wrap"><button class="x" data-quit aria-label="Выйти из урока">×</button>${prevIndex() >= 0 ? '<button class="x prev" data-prev aria-label="Назад">←</button>' : ""}<div class="bar"><i style="width:${pct}%"></i></div><span class="pcount">${S.at + 1}/${total}</span></div>
       <div class="wrap pctx"><button class="pctx-b" data-ctx aria-expanded="false"${pilot ? "" : ' aria-label="Тема, урок и цель — показать полностью"'}>${ctx}</button></div></div>
     <div class="pbody"${pilot ? ' tabindex="0" role="region" aria-label="Материал урока"' : ""}><div class="wrap">${resumeBar}${stepBody(st)}</div></div>
@@ -456,7 +478,7 @@ function resultView() {
   const nextI = lesson && r.passed && r.li + 1 < LESSONS.length ? r.li + 1 : null;
   const pct = Math.round(r.score * 100);
   const again = lesson ? `<button class="btn ${r.passed ? "ghost " : ""}wide" data-lesson="${r.li}" data-free>Пройти ещё раз</button>` : "";
-  const home = `<button class="btn ghost wide" data-home>На карту курса</button>`;
+  const home = `<button class="btn ghost wide" data-home>К темам курса</button>`;
   const pilotClass = courseFolio() ? " course-folio" : "";
   // Ничего не оценено (все задания на слух отложены): урок не засчитан, это не ошибка ученика.
   if (!r.graded) return `<div class="wrap result${pilotClass}"><span class="medal">🔇</span><h2>${lesson ? "Урок не засчитан" : "Повторение не засчитано"}</h2>
@@ -472,7 +494,7 @@ function resultView() {
   const title = !lesson ? "Повторение закончено!" : failed ? "Нужно повторить" : r.check === "control" ? `${esc(L.title)}: сдано!` : `Урок ${L.n} пройден!`;
   const lead = failed ? `<p class="verdict">Результат ${pct}&nbsp;% — нужно ${PASS * 100}&nbsp;%. ${r.check === "control" ? "Следующий урок откроется, когда итог будет сдан." : "Урок засчитан, но эти темы стоит повторить."}</p>`
     : control ? `<p class="verdict">Результат ${pct}&nbsp;% (нужно ${PASS * 100}&nbsp;%).</p>` : "";
-  return `<div class="wrap result${failed ? " retry" : ""}${pilotClass}">
+  return `<div class="wrap result${failed ? " retry" : ""}${pilotClass}"${lesson ? " data-academy-result" : ""}>
     <span class="medal">${failed ? "💪" : r.stars === 3 ? "🏆" : r.stars === 2 ? "🎉" : "💪"}</span>
     <h2>${title}</h2>${lesson && L.goal && !(r.passed && !failed) ? `<p class="muted rgoal">🎯 ${esc(L.goal)}</p>` : ""}${lead}
     ${failed ? "" : `<span class="stars-big" aria-label="${r.stars} из 3">${"★".repeat(r.stars)}${"☆".repeat(3 - r.stars)}</span>`}

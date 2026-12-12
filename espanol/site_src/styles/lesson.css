@@ -537,3 +537,50 @@ html[data-theme=dark] .course-folio { --ecd-paper:#171d35; --ecd-border:#374366;
 @media (prefers-reduced-motion:reduce) {
   .course-folio .btn:active:not(:disabled) { transform:none; }
 }
+
+/* Academia: reading, listening and recall */
+.player[data-academy-player] .ptop { background:var(--surface); border-bottom:1px solid var(--line); }
+.player[data-academy-player] .ptop :is(.x,.pctx-b) { color:var(--ink); }
+.player[data-academy-player] .ptop .pgoal { color:var(--muted); }
+.player[data-academy-player] .ptop :focus-visible { outline-color:var(--accent); }
+.player[data-academy-player] .ptop .bar { background:var(--sunken); height:7px; border-radius:10px; }
+.player[data-academy-player] .ptop .bar i { background:var(--accent); }
+.player[data-academy-player] .pcount { font-weight:800; color:var(--accent); }
+.player[data-academy-player] .pbody .wrap { padding-top:18px; }
+.player[data-academy-player] .kicker { color:var(--accent); font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.08em; }
+.player[data-academy-player] .wcard { border:1px solid var(--line); border-radius:22px; background:var(--surface); padding:clamp(16px,3vw,28px); box-shadow:0 8px 24px #152d6009; }
+.player[data-academy-player] .wcard .word { font-size:clamp(24px,4vw,36px); color:var(--ink); line-height:1.2; }
+.player[data-academy-player] .wcard .sec:not(.trap) { background:var(--accent-soft); padding:16px; border-radius:14px; }
+.player[data-academy-player] .wcard .sec [lang=es] { font-weight:800; font-size:18px; }
+.player[data-academy-player] .aud button { border-radius:24px; min-height:44px; }
+.player[data-academy-player] .ac-translation { border-block:1px solid var(--line); padding:0; }
+.player[data-academy-player] .ac-translation summary { font-size:14px; cursor:pointer; font-weight:800; color:var(--accent); display:flex; align-items:center; justify-content:space-between; min-height:44px; }
+.ac-translation summary::after { content:"+"; font-size:22px; }
+.ac-translation[open] summary::after { content:"−"; }
+.player[data-academy-player] .wcard .ac-translation .tr { border:none; padding:0 0 12px; }
+.player[data-academy-player] .theory .rule { border-radius:16px; border:none; background:var(--accent-soft); padding:18px; }
+.player[data-academy-player] .theory .tbl { border-radius:16px; background:var(--surface); border:1px solid var(--line); }
+.player[data-academy-player] .tbl caption { padding:14px; background:var(--accent-soft); color:var(--ink); text-align:left; font-weight:800; }
+.ac-practice,.ac-form,.ac-line { border:0; background:none; color:var(--accent); min-height:44px; padding:3px 6px; font-weight:800; }
+.ac-form { text-align:left; padding:0; color:var(--ink); width:100%; }
+.ac-form strong { color:var(--accent); font-weight:900; }
+.ac-form[aria-expanded=false]::after { content:"••••"; letter-spacing:.15em; color:var(--accent); }
+.ac-form:hover { text-decoration:underline; }
+.ac-practice { display:block; font-size:14px; padding-inline:0; }
+.player[data-academy-player] .dlg-lines { gap:14px; }
+.player[data-academy-player] .msg .bubble { padding:11px 14px; border-radius:4px 18px 18px; background:var(--surface); }
+.player[data-academy-player] .msg.r .bubble { border-radius:18px 4px 18px 18px; background:var(--accent-soft); }
+.player[data-academy-player] .msg .bubble .es { font-size:17px; line-height:1.45; }
+.player[data-academy-player] .msg .bubble small { margin-top:7px; }
+.ac-line { display:none; grid-column:1/-1; justify-self:start; font-size:13px; margin:2px 0 -7px; padding-inline:0; }
+.hide-tr .ac-line,.hide-tr .bubble.ac-translated small { display:block; }
+.player[data-academy-player] .opt { box-shadow:none; border-radius:15px; }
+.player[data-academy-player] .opt .k { border-radius:50%; }
+.player[data-academy-player] .pfoot .btn { border-radius:24px; box-shadow:none; }
+.result[data-academy-result] .cells { background:var(--accent-soft); border-radius:18px; padding:14px 0; }
+.result[data-academy-result] .cell { border:none; background:transparent; }
+.result[data-academy-result] .goal { border-radius:16px; background:var(--good-soft); border:0; }
+.result[data-academy-result] .btn { border-radius:24px; }
+@media(max-width:400px) {
+  .player[data-academy-player] .wcard .wpic { width:76px; height:76px; }
+}

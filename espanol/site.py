@@ -50,6 +50,14 @@ def _html(text: str | None) -> str:
 # Бот на Cloudflare: вход через Telegram и хранение прогресса учеников сайта (bot/src/site.js).
 SITE_API = "https://espanol-cada-dia-bot.zhurnal.workers.dev"
 ART = Path(__file__).resolve().parent.parent / "content" / "art"
+# Cover illustrations by course topic number, reusing the vocabulary artwork.
+ACADEMY_ART = (
+    "espana hola como_te_llamas escuela reloj universidad mochila oficina familia "
+    "joven casa contento plaza restaurante guitarra buenas_tardes cocina dinero "
+    "buenos_dias taxi medico ordenador paella muy_bien estudiante hasta_luego abuelo "
+    "buenas_noches hotel jamon hijo habitacion periodista cafe musica balcon hospital "
+    "gafas trabajar hermano ventana vino encantado"
+).split()
 ART_SLUGS = {
     "la casa": "casa", "el café": "cafe", "el taxi": "taxi", "el hotel": "hotel", "la música": "musica",
     "el jamón": "jamon", "el queso": "queso", "la guitarra": "guitarra", "la paella": "paella",
@@ -1192,6 +1200,10 @@ def build_site(course: Course, cards: dict[str, WordCard], out: str | Path, unit
             shutil.copytree(assets, english_assets / assets.parent.name, dirs_exist_ok=True)
         english_assets.mkdir(parents=True, exist_ok=True)
         site_src = Path(__file__).with_name("site_src")
+        academy = out.parent / "academy"
+        shutil.copytree(site_src / "academy", academy, dirs_exist_ok=True)
+        for number, slug in enumerate(ACADEMY_ART):
+            shutil.copyfile(ART / f"{slug}.webp", academy / f"topic-{number}.webp")
         shutil.copyfile(site_src / "styles" / "book_popover.css", english_assets / "book-popover.css")
         shutil.copyfile(site_src / "js" / "english_book_popover.js", english_assets / "book-popover.js")
         write_theory_illustrations(site["grammar"], out.parent)

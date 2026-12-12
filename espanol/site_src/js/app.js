@@ -186,13 +186,13 @@ const NAV_STATE_KEY = "espanol_nav_state";
 let navCur = null, navRestoring = false, navSkipPop = false, pendingGrammarResume = null;
 function navKey() {
   const inVideoCatalog = VIDEO_TABS.includes(view.tab);
-  return { tab: view.tab, level: view.level || null, grammar: view.grammar || null,
+  return { tab: view.tab, academyTopic: view.tab === "course" ? view.academyTopic ?? null : null, level: view.level || null, grammar: view.grammar || null,
     reference: view.tab === "grammar-reference" ? view.reference || null : null,
     video: inVideoCatalog ? view.video || null : null, videoLevel: inVideoCatalog ? view.videoLevel || null : null,
     videoSeries: inVideoCatalog ? view.videoSeries || null : null,
     bookSeries: view.bookSeries || null, bookLevel: view.bookLevel || null, book: view.book || null, bookChapter: view.bookChapter || null, mode: G ? "grammar" : S ? "lesson" : "" };
 }
-const NAV_KEYS = ["tab", "level", "grammar", "reference", "video", "videoLevel", "videoSeries", "bookSeries", "bookLevel", "book", "bookChapter", "mode"];
+const NAV_KEYS = ["tab", "academyTopic", "level", "grammar", "reference", "video", "videoLevel", "videoSeries", "bookSeries", "bookLevel", "book", "bookChapter", "mode"];
 const navSame = (a, b) => !!a && !!b && NAV_KEYS.every(k => (a[k] || null) === (b[k] || null));
 const navUrl = () => location.pathname + location.search + (refHash() || bookHash());
 function navSave(key) {
@@ -216,7 +216,7 @@ function navRestore() {
   if (!st || BOOK_TABS.includes(st.tab) || st.tab === "grammar-reference") return;
   const validTabs = ["home", "course", "grammar", ...VIDEO_TABS, "stats"];
   view.tab = validTabs.includes(st.tab) ? st.tab : "home";
-  view.level = st.level || null;
+  view.academyTopic = st.academyTopic ?? null; view.level = st.level || null;
   view.grammar = st.grammar && COURSE.grammar?.some(u => u.id === st.grammar) ? st.grammar : null;
   restoreVideoRoute(st);
   if (view.tab === "grammar" && view.grammar && st.mode === "grammar") pendingGrammarResume = view.grammar;
@@ -250,7 +250,7 @@ window.addEventListener("popstate", e => {
   if (st.mode) { navCur = st; history.back(); return; }   // запись урока, в который уже не вернуться (вперёд после выхода)
   if (!refSync() && !bookSync()) {
     view.tab = BOOK_TABS.includes(st.tab) || st.tab === "grammar-reference" ? "home" : st.tab || "home";
-    view.level = st.level || null; view.grammar = st.grammar || null;
+    view.academyTopic = st.academyTopic ?? null; view.level = st.level || null; view.grammar = st.grammar || null;
     restoreVideoRoute(st);
     view.bookSeries = view.bookLevel = view.book = view.bookChapter = null;
   }
@@ -414,13 +414,40 @@ document.addEventListener("click", e => {
     return;
   }
   if (courseFolio() && "folioArtClose" in d) return el.closest("dialog")?.close();
-  if ("topicJump" in d && el.closest(".course-folio-map")) {
-    const heading = document.getElementById(`unit-${d.topicJump}`);
-    if (heading) {
-      heading.setAttribute("tabindex", "-1");
-      heading.focus({preventScroll: true});
-      heading.scrollIntoView({block: "start", behavior: "instant"});
+  if ("acTopic" in d || "acBack" in d) {
+    const previous = view.academyTopic;
+    view.academyTopic = d.acTopic ?? null;
+    view.level = view.level || levelOf(currentIndex());
+    render();
+    window.scrollTo(0,0);
+    if ("acBack" in d) {
+      const card = document.querySelector(`[data-ac-topic="${previous}"]`);
+      card?.focus({preventScroll:true});
+      card?.scrollIntoView({block:"nearest"});
+    } else document.querySelector(".ac-back")?.focus({preventScroll:true});
+    return;
+  }
+  if ("practice" in d || "formToggle" in d) {
+    const table = el.closest("table");
+    const forms = [...table.querySelectorAll("[data-form-toggle]")];
+    const toggle = table.querySelector("[data-practice]");
+    const hide = forms.every(btn => btn.getAttribute("aria-expanded") === "true");
+    for (const btn of forms) {
+      if (el !== toggle && btn !== el) continue;
+      const show = el === toggle ? !hide : btn.getAttribute("aria-expanded") !== "true";
+      btn.setAttribute("aria-expanded", String(show));
+      btn.querySelector("span").hidden = !show;
+      if (!show) btn.setAttribute("aria-label", "Показать форму");
+      else btn.removeAttribute("aria-label");
     }
+    toggle.textContent = forms.some(btn => btn.getAttribute("aria-expanded") === "false") ? "Показать все" : "Скрыть формы";
+    return;
+  }
+  if ("acLine" in d) {
+    const open = el.getAttribute("aria-expanded") !== "true";
+    el.setAttribute("aria-expanded", String(open));
+    el.textContent = open ? "Скрыть перевод" : "Перевод";
+    el.closest(".bubble").classList.toggle("ac-translated", open);
     return;
   }
   if ("gcheatRecall" in d || d.gcheatBlock != null) return gCheatAction(el);
@@ -544,7 +571,7 @@ document.addEventListener("click", e => {
     el.setAttribute("aria-pressed", box.classList.contains("hide-tr"));
     box.classList.toggle("hide-tr"); return;
   }
-  if (d.level) { view.level = d.level; view.tab = "course"; render(); window.scrollTo(0, 0); return; }
+  if (d.level) { view.academyTopic = null; view.level = d.level; view.tab = "course"; render(); window.scrollTo(0, 0); return; }
   if (d.bookSeries) return bookSeriesGo(d.bookSeries);
   if (d.startVolume) {
     const book = bookById(d.startVolume);
@@ -567,9 +594,10 @@ document.addEventListener("click", e => {
   if (d.videoSeries) return videoGo(null, d.videoSeries);
   if (d.video) return videoGo(null, null, d.video);
   if (d.tab === "videos") return videoGo();
-  if (d.tab) { if (d.tab === "books") return bookGo(); if (d.tab === "course") view.level = null; if (d.tab === "grammar") view.grammar = null; view.tab = d.tab; view.confirmReset = false; render(); window.scrollTo(0, 0); return; }
+  if (d.tab) { if (d.tab === "books") return bookGo(); if (d.tab === "course") view.academyTopic = view.level = null; if (d.tab === "grammar") view.grammar = null; view.tab = d.tab; view.confirmReset = false; render(); window.scrollTo(0, 0); return; }
   if (d.placement != null) return startPlacement(d.placement);
   if (d.placementMap != null) {
+    view.academyTopic = d.placementMap;
     view.level = S.scope.level;
     S = null;
     render();
@@ -582,7 +610,7 @@ document.addEventListener("click", e => {
     if (!isOpen(i) && !("free" in d)) return toast(`Сначала пройдите урок ${LESSONS[i - 1].n}`);
     return startLesson(i);
   }
-  if ("home" in d) { S = null; view.tab = "course"; view.level = null; render(); const c = $(`#unit-${LESSONS[currentIndex()].unit}`); if (c) c.scrollIntoView({ block: "start" }); return; }
+  if ("home" in d) { S = null; view.tab = "course"; view.level = null; view.academyTopic = null; render(); window.scrollTo(0,0); return; }
   if ("quit" in d) { clearTimeout(autoTimer); stopSpeech(); S = null; render(); return; }
   if (d.goal) { P.goal = +d.goal; save(); render(); return; }
   if ("sync" in d) { push(true).then(() => toast("Сохранено")); return; }
@@ -700,5 +728,10 @@ document.addEventListener("play", e => {
   audioQueue = []; dlgReset(); hush();
   stopBookAudio(e.target);
 }, true);
-if (!refSync() && !bookSync()) navRestore();
+const academyPreview = COURSE.preview && typeof location !== "undefined" && /^#academy(?:\/(A[012])(?:\/(\d+))?)?$/.exec(location.hash);
+if (academyPreview) {
+  view.tab = "course";
+  view.level = academyPreview[1] || null;
+  view.academyTopic = academyPreview[2] || null;
+} else if (!refSync() && !bookSync()) navRestore();
 render();
