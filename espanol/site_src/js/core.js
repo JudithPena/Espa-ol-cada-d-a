@@ -24,8 +24,8 @@ const fresh = () => ({ schema: 2, resetAt: 0, done: {}, ver: {}, skills: {}, ctl
 const dn = s => s ? dayNum(s) : 0, nd = n => n ? numDay(n) : "";
 const fits = (o, keys) => o && typeof o === "object" && !Array.isArray(o) && Object.keys(o).every(k => keys.includes(k));
 const packs = {
-  done: [["stars", "acc", "at", "joined"], o => [o.stars || 0, o.acc || 0, dn(o.at), ...(o.joined ? [1] : [])],
-         a => ({ stars: a[0], acc: a[1], at: nd(a[2]), ...(a[3] ? { joined: true } : {}) })],
+  done: [["stars", "acc", "at", "joined", "placement"], o => [o.stars || 0, o.acc || 0, dn(o.at), ...(o.placement ? [2] : o.joined ? [1] : [])],
+         a => ({ stars: a[0], acc: a[1], at: nd(a[2]), ...(a[3] === 2 ? { placement: true } : a[3] ? { joined: true } : {}) })],
   ver: [["v", "stars", "acc", "at", "noaudio"], o => [o.v || 0, o.stars || 0, o.acc || 0, dn(o.at), ...(o.noaudio ? [o.noaudio] : [])],
         a => ({ v: a[0], stars: a[1], acc: a[2], at: nd(a[3]), ...(a[4] ? { noaudio: a[4] } : {}) })],
   words: [["s", "due", "t"], o => [o.s || 0, o.due || 0, ...(o.t ? [o.t] : [])], a => ({ s: a[0], due: a[1], ...(a[2] ? { t: a[2] } : {}) })],
@@ -231,9 +231,9 @@ const FORMS = COURSE.forms || {};   // форма слова → слово ку
 const isDone = i => !!P.done[LESSONS[i].id];
 // Версия содержания: прохождение старой версии (запись без ver — версия 1) не подтверждает новые цели урока.
 // Уроки, отмеченные «Я учусь в канале», на сайте не проходили — у них ни одна версия не подтверждена.
-const verOf = i => { const L = LESSONS[i], d = P.done[L.id]; return P.ver?.[L.id]?.v || (d && !d.joined ? 1 : 0); };
+const verOf = i => { const L = LESSONS[i], d = P.done[L.id]; return P.ver?.[L.id]?.v || (d && !d.joined && !d.placement ? 1 : 0); };
 const isCurrent = i => isDone(i) && verOf(i) >= (LESSONS[i].version || 1);
-const isOutdated = i => isDone(i) && !P.done[LESSONS[i].id].joined && !isCurrent(i);
+const isOutdated = i => isDone(i) && !P.done[LESSONS[i].id].joined && !P.done[LESSONS[i].id].placement && !isCurrent(i);
 // Темы, которые ещё прорабатываются, на основном сайте закрыты для всех (site_open_units в course.yaml).
 const unitClosed = i => !ownerAccess && !COURSE.preview && Array.isArray(COURSE.openUnits) && !COURSE.openUnits.includes(LESSONS[i]?.unit);
 // Уровни после A1 открыты независимо: первый урок уровня доступен и тому, кто пришёл с готовым A1 (внутри уровня — по порядку).

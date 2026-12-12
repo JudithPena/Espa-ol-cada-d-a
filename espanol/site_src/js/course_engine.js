@@ -962,7 +962,81 @@ function topics(outcomes) {
   }
   return [...rows.values()].sort((a, b) => b.weak - a.weak || !a.wrong - !b.wrong || a.score - b.score);
 }
+// Короткая проверка темы не заменяет итоговый экзамен уровня.
+function placementScope(key) {
+  const whole = ["A0", "A1", "A2"].includes(key);
+  const indices = LESSONS.map((_, i) => i).filter(i => whole ? levelOf(i) === key : String(LESSONS[i].unit) === key);
+  if (!indices.length || indices.some(unitClosed)) return null;
+  const gate = whole ? -1 : indices.findIndex(i => LESSONS[i].check === "control");
+  const targets = gate < 0 ? indices : indices.slice(0, gate);
+  const first = targets.find(i => !isDone(i));
+  if (first == null || (!whole && !isOpen(first))) return null;
+  const units = [...new Set(indices.map(i => LESSONS[i].unit))];
+  return { key, whole, indices, targets, units, gate, level: levelOf(first), count: whole ? units.length * 2 : 8 };
+}
+
+// Берём только самостоятельные вопросы. По возможности чередуем уроки внутри темы.
+function placementSteps(scope) {
+  const steps = [], seen = new Set();
+  for (const unit of scope.units) {
+    const pool = [], exam = [];
+    for (const li of scope.indices) {
+      const L = LESSONS[li];
+      if (L.unit !== unit || L.supplemental) continue;
+      for (const b of L.blocks) {
+        if (b.ctx || !["choose", "write"].includes(b.t)) continue;
+        for (const st of blockSteps(b, li)) {
+          if (st.q && st.src == null && !st.say && !st.img && !st.lines?.length) {
+            (L.check === "control" ? exam : pool).push(st);
+          }
+        }
+      }
+    }
+    // Итоговые темы с небольшим банком дополняем вопросами экзамена.
+    const used = new Set(), candidates = shuffle(pool);
+    if (!scope.whole && new Set(pool.map(st => st.q)).size < scope.count) candidates.push(...shuffle(exam));
+    for (let k = 0; k < (scope.whole ? 2 : scope.count); k++) {
+      const type = k % 2 ? "write" : "mc";
+      const available = candidates.filter(st => !seen.has(st.q));
+      const item = available.find(st => st.type === type && !used.has(st.li))
+        || available.find(st => st.type === type) || available[0];
+      if (!item) return [];
+      used.add(item.li);
+      seen.add(item.q);
+      steps.push(item);
+    }
+  }
+  return balance(shuffle(steps));
+}
+
+function startPlacement(key) {
+  const scope = placementScope(key);
+  if (!scope) return toast("Проверка сейчас недоступна");
+  if (COURSE.resources && dataWait([COURSE.resources.common, ...scope.indices.map(i => LESSONS[i]._data)], () => startPlacement(key))) return;
+  const steps = placementSteps(scope);
+  if (steps.length !== scope.count) return toast("Недостаточно заданий для проверки");
+  S = newSession({ kind: "placement", scope, pool: [], steps, check: "control" });
+  render();
+}
+
+function finishPlacement() {
+  const { scope, outcomes, steps } = S;
+  const score = scoreOf(outcomes);
+  const passed = outcomes.length === scope.count && score >= PASS && !scope.indices.some(unitClosed);
+  const review = [...new Set(outcomes.flatMap((o, k) => o.outcome === "first" ? [] : [LESSONS[steps[k].li].unit]))];
+  if (passed) {
+    for (const i of scope.targets) {
+      P.done[LESSONS[i].id] ??= { placement: true, stars: 0, acc: 0, at: dayStr() };
+    }
+    save();
+    if (token && Date.now() - sync.last > 60e3) push(true);
+  }
+  S = { kind: "result", from: "placement", scope, passed, score, review };
+  render();
+}
+
 function finish() {
+  if (S.kind === "placement") return finishPlacement();
   const n = S.outcomes.length, acc = n ? S.firstTry / n : 0, score = scoreOf(S.outcomes);
   const noaudio = S.noAudioUsed + S.steps.filter(x => x.type === "deferred").length;
   let xp = 0, learned = [], stars = acc >= .9 ? 3 : acc >= .7 ? 2 : 1, passed = n > 0;

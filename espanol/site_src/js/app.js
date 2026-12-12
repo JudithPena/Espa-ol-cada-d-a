@@ -602,6 +602,14 @@ document.addEventListener("click", e => {
   if (d.video) return videoGo(null, null, d.video);
   if (d.tab === "videos") return videoGo();
   if (d.tab) { if (d.tab === "books") return bookGo(); if (d.tab === "course") view.level = null; if (d.tab === "grammar") view.grammar = null; view.tab = d.tab; view.confirmReset = false; render(); window.scrollTo(0, 0); return; }
+  if (d.placement != null) return startPlacement(d.placement);
+  if (d.placementMap != null) {
+    view.level = S.scope.level;
+    S = null;
+    render();
+    document.getElementById("unit-" + d.placementMap)?.scrollIntoView({ block: "start" });
+    return;
+  }
   if (d.lesson != null) {
     const i = +d.lesson;
     if (unitClosed(i)) return toast("Эта тема скоро откроется");

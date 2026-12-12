@@ -1248,3 +1248,52 @@ test('добавленная практика сохраняет маршрут 
   assert.equal(run(`isOpen(${i}) && !isDone(${i})`), true);
   assert.equal(run(`P.done[LESSONS[${next}].id].stars`), 3);
 });
+
+test('placement: every topic and level has distinct standalone questions', () => {
+  const run = context(site);
+  run('ownerAccess = true');
+  for (const key of [...site.units.map(u => String(u.number)), 'A0', 'A1', 'A2']) {
+    run(`startPlacement("${key}")`);
+    const steps = J(run, 'S.steps.map(st => ({unit: LESSONS[st.li].unit, type: st.type, q: st.q, context: isCtx(st) || isListen(st) || !!st.img || !!st.lines?.length}))');
+    const units = site.units.filter(u => u.level === key || String(u.number) === key);
+    assert.equal(steps.length, key.startsWith('A') ? units.length * 2 : 8, key);
+    assert.equal(new Set(steps.map(s => s.q)).size, steps.length);
+    assert.ok(steps.every(s => s.q && !s.context));
+    for (const u of units) {
+      const types = new Set(steps.filter(s => s.unit === u.number).map(s => s.type));
+      assert.deepEqual(types, new Set(['mc', 'write']), key);
+    }
+  }
+});
+
+test('placement: failed attempt, retry and saved topic credit without fictitious rewards', () => {
+  const run = context(site);
+  assert.match(run('courseView()'), /data-placement="0"/);
+  assert.equal(run('placementScope("1")'), null);
+  run('startPlacement("0"); while (S.kind === "placement") { answer(S.at < 6, S.steps[S.at]); primary(); }');
+  assert.match(run('resultView()'), /Пересдать тест/);
+  assert.equal(run('Object.keys(P.done).length'), 0);
+  run('P.done[LESSONS[0].id] = { stars: 3, acc: 91, at: dayStr() }; startPlacement("0"); while (S.kind === "placement") { answer(S.at < 7, S.steps[S.at]); primary(); }');
+  assert.match(run('resultView()'), /Тест сдан/);
+  run('P = unpack(pack(P))');
+  assert.equal(run('P.done[LESSONS[0].id].acc'), 91);
+  assert.equal(run('P.done[LESSONS[1].id].placement && !isCurrent(1) && !isOutdated(1)'), true);
+  assert.equal(run('LESSONS[currentIndex()].unit'), 1);
+  assert.equal(run('P.xp + Object.keys(P.words).length + Object.keys(P.skills).length'), 0);
+  assert.match(run('courseView()'), /data-placement="1"/);
+});
+
+test('placement: control gates, closed units and exact pass threshold', () => {
+  const run = context(site);
+  run('COURSE.openUnits = [0]');
+  assert.equal(run('placementScope("A0")'), null);
+  run('COURSE.openUnits = null; ownerAccess = true');
+  for (const unit of [8, 23, 42]) {
+    run(`startPlacement("${unit}"); while (S.kind === "placement") { answer(true, S.steps[S.at]); primary(); }`);
+    assert.equal(run(`isDone(LESSONS.findIndex(L => L.unit === ${unit} && L.check === "control"))`), false);
+  }
+  run('ownerAccess = false; P = fresh(); startPlacement("A1"); while (S.kind === "placement") { answer(S.at < 24, S.steps[S.at]); primary(); }');
+  assert.equal(run('S.passed && S.score === PASS'), true);
+  assert.equal(run('levelStats("A1").done === levelStats("A1").n'), true);
+  assert.equal(run('levelStats("A0").done + levelStats("A2").done'), 0);
+});
