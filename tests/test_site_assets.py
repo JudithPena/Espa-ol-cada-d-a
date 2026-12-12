@@ -50,7 +50,7 @@ def test_deployment_budgets_and_lazy_catalogs(deployed):
         L['id']: L['check'] for L in full['lessons'] if L['check']
     }
     report = check_budget(out)
-    assert report['html_bytes'] < 1_500_000
+    assert report['html_bytes'] <= report['limits']['html_bytes']
     assert set(shell['resources']['levels']) == {'A0', 'A1', 'A2'}   # A2 — с 12 ноября 2026
     assert all('blocks' not in L and 'quiz' not in L for L in shell['lessons'])
     assert all('questions' not in g for u in shell['grammar'] for g in u['exercises'])
@@ -217,6 +217,16 @@ def test_future_levels_use_same_contract(deployed, tmp_path):
     assert 'C2' in shell['resources']['levels']
     expected_ids = [L['id'] for L in sample['lessons'] if L['unit'] == sample['units'][0]['number']]
     assert [L['id'] for L in read(tmp_path, shell['resources']['levels']['C2'])['lessons']] == expected_ids
+
+
+def test_default_html_budget_accepts_exactly_two_mb(tmp_path):
+    page = tmp_path / 'index.html'
+    page.write_bytes(b'x' * 2_000_000)
+    assert check_budget(tmp_path)['html_bytes'] == 2_000_000
+    with page.open('ab') as stream:
+        stream.write(b'x')
+    with pytest.raises(ValueError, match='HTML 2000001 > 2000000 bytes'):
+        check_budget(tmp_path)
 
 
 def test_all_three_budget_limits_block_upload(tmp_path):

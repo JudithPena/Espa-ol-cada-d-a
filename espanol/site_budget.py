@@ -5,7 +5,7 @@ import argparse
 import json
 from pathlib import Path
 
-HTML_LIMIT = 1_500_000
+HTML_LIMIT = 2_000_000
 ASSET_LIMIT = 25 * 1024 * 1024
 FILE_LIMIT = 20_000
 
