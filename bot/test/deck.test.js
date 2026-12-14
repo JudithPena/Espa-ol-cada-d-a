@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  choices, clozeExample, currentItem, stretchChain, studyQueue, deckProgress, deckQueue, freshLeft, learn, newDeck,
-  recall, reviewMode, startDeckSession, wordPos,
+  checkTypedAnswer, choices, clozeExample, currentItem, stretchChain, studyQueue, deckProgress, deckQueue, freshLeft,
+  learn, newDeck, recall, reviewMode, startDeckSession, wordPos,
 } from "../src/deck.js";
 import { LONG_INTERVALS, learnedBox } from "../src/srs.js";
 
@@ -251,4 +251,20 @@ test("история занятий: хранит последние 4 дня с
   assert.deepEqual(deck.history[0], { day: 102, words: ["w2"], reviewed: 0, at: 2000 });
   assert.deepEqual(deck.history[1], { day: 103, words: [], reviewed: 1, at: 3000 });
   assert.deepEqual(deck.history[3], { day: 105, words: ["w5"], reviewed: 0, at: 5000 });
+});
+
+test("письменный ответ: нестрогая проверка артиклей, ударений и пунктуации + цикл с allowType", () => {
+  assert.deepEqual(checkTypedAnswer("analgésico", { word: "analgésico", lang: "es" }), { ok: true, exact: true, hints: [] });
+  assert.deepEqual(checkTypedAnswer("analgesico", { word: "analgésico", lang: "es" }), { ok: true, exact: false, hints: ["accent"] });
+  assert.deepEqual(checkTypedAnswer("compromiso", { word: "el compromiso", lang: "es" }), { ok: true, exact: false, hints: ["article"] });
+  assert.deepEqual(checkTypedAnswer("platano", { word: "el plátano", lang: "es" }), { ok: true, exact: false, hints: ["article", "accent"] });
+  assert.deepEqual(checkTypedAnswer("la compromiso", { word: "el compromiso", lang: "es" }), { ok: true, exact: false, hints: ["article"] });
+  assert.deepEqual(checkTypedAnswer("te apetece", { word: "¿Te apetece?", lang: "es" }), { ok: true, exact: true, hints: [] });
+  assert.deepEqual(checkTypedAnswer("avoid", { word: "to avoid", lang: "en" }), { ok: true, exact: false, hints: ["full"] });
+  assert.equal(checkTypedAnswer("otra cosa", { word: "el compromiso", lang: "es" }).ok, false);
+
+  const deck = newDeck();
+  deck.session = { queue: Array.from({ length: 20 }, (_, i) => `r:w${i}`), pos: 5 };
+  assert.equal(reviewMode(deck, { word: "hola", ru: "привет" }, false), "es-ru");
+  assert.equal(reviewMode(deck, { word: "hola", ru: "привет" }, true), "type");
 });

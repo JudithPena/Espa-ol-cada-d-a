@@ -23,8 +23,9 @@ import { handleAccess, handleAccessDecision } from "./site-access.js";
 export { SiteAccess } from "./site-access.js";
 import { motivation } from "./motivation.js";
 import {
-  archivePreviousDay, choices, clozeExample, currentItem, deckProgress, freshLeft, HISTORY_LIMIT, learn, newDeck,
-  NEW_PER_DAY, recall, REVIEW_LIMIT, reviewMode, reviewsLeft, startDeckSession, startSession, stretchChain, studyQueue,
+  archivePreviousDay, checkTypedAnswer, choices, clozeExample, currentItem, deckProgress, freshLeft, HISTORY_LIMIT,
+  learn, newDeck, NEW_PER_DAY, recall, REVIEW_LIMIT, reviewMode, reviewsLeft, startDeckSession, startSession,
+  stretchChain, studyQueue,
 } from "./deck.js";
 import {
   dayNumber, INTERVALS, localHour, localWeekday, LONG_INTERVALS, NEW_PER_SESSION, newUser, progress, SESSION_SIZE,
@@ -183,6 +184,10 @@ async function handleUpdate(update, env, origin) {
   if (cmd === "/id") {
     return tg(env, "sendMessage", { chat_id: chat, parse_mode: "HTML", text: `Номер этого чата: <code>${chat}</code>` });
   }
+  if (!cmd.startsWith("/") && mine && mine.typing && msg.text && msg.text.trim()) {
+    const handled = await handleTypedAnswer(mine, env, chat, msg.from.id, msg.text.trim(), origin);
+    if (handled) return handled;
+  }
   return tg(env, "sendMessage", {
     chat_id: chat,
     parse_mode: "HTML",
@@ -297,14 +302,14 @@ const BOOKS = {
       };
     },
   },
-  p: deckBookOf("p", () => DECK, "Пришлите Claude", undefined, LONG_INTERVALS, OWNER_MODES), // «Мои слова» автора
+  p: deckBookOf("p", () => DECK, "Пришлите Claude", undefined, LONG_INTERVALS, OWNER_MODES, true), // «Мои слова» автора (+ ввод ответа текстом)
   w: deckBookOf("w", () => GALYA, "Передайте автору бота", galyaEnv, LONG_INTERVALS, STUDENT_MODES), // колода Гали
   d: deckBookOf("d", () => PAPA, "Передайте автору бота", papaEnv, LONG_INTERVALS, STUDENT_MODES), // колода папы
 };
 
 // «Мои слова»: личная колода одного ученика (автора, Гали или папы). id — буква кнопок, words — слова колоды,
 // ask — кому писать, когда слова кончились.
-function deckBookOf(id, words, ask, own = (env) => env, intervals = INTERVALS, modes = null) {
+function deckBookOf(id, words, ask, own = (env) => env, intervals = INTERVALS, modes = null, typing = false) {
   const goalOf = (env, state, today) => (state.day === today && state.goal ? state.goal : perDay(own(env)));
   const rLimitOf = (env, state, today) => {
     const m = modes && state.day === today && state.goal && modes.find((x) => x.fresh === state.goal);
@@ -314,6 +319,7 @@ function deckBookOf(id, words, ask, own = (env) => env, intervals = INTERVALS, m
     intervals,
     own, // настройки смен колоды: у Гали и папы свои часы и свой часовой пояс
     modes,
+    typing,
     id,
     ask,
     command: "/palabras",
@@ -442,12 +448,23 @@ async function sendStudyCard(book, env, chat, userId, state, origin) {
       reply_markup: keyboard([[{ text: "➡️ Дальше", callback_data: `${b}l:${id}` }]]),
     });
   }
-  // Повторение: чередуем режимы (es→ru, ru→es, пропуск в примере) по ступени слова. Варианты помним до ответа.
-  s.opts = choices(word, await book.words(env), Number(env.CHOICES) || undefined);
-  const qmode = s.opts.length ? reviewMode(state, word) : "es-ru";
+  // Повторение: чередуем режимы (ru→es, [ввод текстом], es→ru, пропуск в примере). Варианты помним до ответа.
+  const planned = reviewMode(state, word, Boolean(book.typing));
+  s.opts = planned === "type" ? [] : choices(word, await book.words(env), Number(env.CHOICES) || undefined);
+  const qmode = planned === "type" ? "type" : (s.opts.length ? planned : "es-ru");
   s.qmode = qmode;
   s.modes = { ...(s.modes || {}), [id]: qmode };
   s.waiting = false;
+  s.qmsg = 0;
+  if (qmode === "type") {
+    const ask = word.lang === "en" ? "✍️ Напишите по-английски:" : "✍️ Напишите по-испански:";
+    const text = `${header}\n\n<b>${esc(word.ru)}</b>\n\n${ask}`;
+    const markup = keyboard([[{ text: "❌ Не помню", callback_data: `${b}n:${id}` }]]);
+    const sent = await tg(env, "sendMessage", { chat_id: chat, text, parse_mode: "HTML", reply_markup: markup });
+    if (sent && sent.ok && sent.result && sent.result.message_id) s.qmsg = sent.result.message_id;
+    await book.save(env, userId, state);
+    return sent;
+  }
   await book.save(env, userId, state);
   const pickEs = qmode === "ru-es" || qmode === "context";
   let text;
@@ -466,6 +483,64 @@ async function sendStudyCard(book, env, chat, userId, state, origin) {
     : [[{ text: "👀 Показать", callback_data: `${b}s:${id}` }]]);
   return (!pickEs && word.audio && await sendAudio(env, chat, origin, word.audio, word.word, text, markup)) ||
     tg(env, "sendMessage", { chat_id: chat, text, parse_mode: "HTML", reply_markup: markup });
+}
+
+export function typedFeedback(res, word) {
+  if (!res || !res.ok) return "";
+  if (res.exact || !res.hints || !res.hints.length) return "✅ Верно!";
+  const hasArt = res.hints.includes("article");
+  const hasAcc = res.hints.includes("accent");
+  const hasFull = res.hints.includes("full");
+  if (hasArt && hasAcc) return `✅ Верно! В следующий раз лучше с артиклем и ударением: <b>${esc(word.word)}</b>`;
+  if (hasArt) return `✅ Верно! В следующий раз лучше с артиклем: <b>${esc(word.word)}</b>`;
+  if (hasFull && hasAcc) return `✅ Верно! В следующий раз лучше полностью и с точным написанием: <b>${esc(word.word)}</b>`;
+  if (hasFull) return `✅ Верно! В следующий раз лучше полностью: <b>${esc(word.word)}</b>`;
+  return `✅ Верно! В следующий раз лучше с ударением: <b>${esc(word.word)}</b>`;
+}
+
+async function handleTypedAnswer(book, env, chat, userId, input, origin) {
+  const state = await book.load(env, userId);
+  const s = state.session;
+  const today = dayNumber(new Date(), env.TIMEZONE);
+  const item = currentItem(state);
+  if (!s || s.day !== today || s.qmode !== "type" || !item || item[0] !== "r") return null;
+  if (s.waiting) {
+    return tg(env, "sendMessage", { chat_id: chat, text: "Нажмите «➡️ Дальше», чтобы перейти к следующей карточке." });
+  }
+  const id = item[1];
+  const word = book.find(id);
+  if (!word) return null;
+  const b = book.id;
+  const full = (wordId) => [{ text: book.fullLabel, callback_data: `${b}c:${wordId}` }];
+  const header = studyHeader(state, "r");
+  if (s.qmsg) {
+    await tg(env, "editMessageReplyMarkup", { chat_id: chat, message_id: s.qmsg, reply_markup: keyboard([]) });
+    s.qmsg = 0;
+  }
+  const res = checkTypedAnswer(input, word);
+  const nowMs = Date.now();
+  const { more, retry } = recall(state, id, res.ok, today, book.intervals, nowMs);
+  state.lastAt = nowMs;
+  if (!res.ok) {
+    s.waiting = true;
+    await book.save(env, userId, state);
+    const later = retry ? "Слово вернётся через пару карточек." : "Повторим в следующий раз.";
+    return tg(env, "sendMessage", {
+      chat_id: chat,
+      parse_mode: "HTML",
+      text: `${studyBack(word, header)}\n\n❌ Вы написали: <i>${esc(input)}</i>. ${later}`,
+      reply_markup: keyboard([[{ text: "➡️ Дальше", callback_data: `${b}f` }], full(id)]),
+    });
+  }
+  if (!more) state.session = null;
+  await book.save(env, userId, state);
+  await tg(env, "sendMessage", {
+    chat_id: chat,
+    parse_mode: "HTML",
+    text: `${studyBack(word, header)}\n\n${typedFeedback(res, word)}`,
+    reply_markup: keyboard([full(id)]),
+  });
+  return more ? sendStudyCard(book, env, chat, userId, state, origin) : finishStudy(book, env, chat, state, s);
 }
 
 async function handleStudyCallback(book, cq, env, origin) {

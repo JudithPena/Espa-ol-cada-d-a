@@ -329,19 +329,66 @@ export function clozeExample(word) {
 }
 
 const REVIEW_CYCLE = ["ru-es", "es-ru", "context"];
+const REVIEW_CYCLE_TYPING = ["ru-es", "type", "es-ru", "context"];
 
-// Тип вопроса при повторении — циклами по 5 карточек у всех:
-// 1–5: «ru-es» (с русского на испанский), 6–10: «es-ru» (с испанского на русский + звук),
-// 11–15: «context» (вставить слово в пример с пропуском «___»), затем цикл повторяется.
+// Тип вопроса при повторении — циклами по 5 карточек:
+// обычно: «ru-es» → «es-ru» → «context»; если включён письменный ввод (allowType): «ru-es» → «type» → «es-ru» → «context».
 // Если для слова нет буквального примера для пропуска, вместо context даётся «ru-es».
-export function reviewMode(deck, word) {
+export function reviewMode(deck, word, allowType = false) {
   const s = deck && deck.session;
   const idx = s && Array.isArray(s.queue)
     ? s.queue.slice(0, s.pos).filter((q) => q.startsWith("r:")).length
     : 0;
-  const mode = REVIEW_CYCLE[Math.floor(idx / REVIEW_CYCLE_SIZE) % REVIEW_CYCLE.length];
+  const cycle = allowType ? REVIEW_CYCLE_TYPING : REVIEW_CYCLE;
+  const mode = cycle[Math.floor(idx / REVIEW_CYCLE_SIZE) % cycle.length];
   if (mode === "context" && !clozeExample(word)) return "ru-es";
   return mode;
+}
+
+const EN_LEADING = /^(?:the|an?|to)\s+/i;
+
+function normalizeTyped(s) {
+  return String(s || "")
+    .replace(/\([^)]*\)/g, "")
+    .replace(/[¡¿?!.,;:«»"„“'’]/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+}
+
+// Нестрогая проверка письменного ответа на иностранном языке:
+// регистр, знаки препинания, артикли (el/la/los/las/un/una, the/a/an/to) и ударения/диакритика не блокируют зачёт,
+// но возвращаются в hints, чтобы бот мягко напомнил точное написание на следующий раз.
+export function checkTypedAnswer(input, word) {
+  const exp = normalizeTyped(word && word.word);
+  const got = normalizeTyped(input);
+  if (!exp || !got) return { ok: false, exact: false, hints: [] };
+  const isEn = word && word.lang === "en";
+  const leadRe = isEn ? EN_LEADING : ES_ARTICLE;
+  const expNoLead = exp.replace(leadRe, "").trim();
+  const gotNoLead = got.replace(leadRe, "").trim();
+  const expHasLead = expNoLead !== exp;
+  const gotHasLead = gotNoLead !== got;
+
+  const expBase = stripDiacritics(exp);
+  const gotBase = stripDiacritics(got);
+  const expNoLeadBase = stripDiacritics(expNoLead);
+  const gotNoLeadBase = stripDiacritics(gotNoLead);
+
+  if (gotBase === expBase) {
+    if (got === exp) return { ok: true, exact: true, hints: [] };
+    return { ok: true, exact: false, hints: ["accent"] };
+  }
+  if (expHasLead && gotNoLeadBase === expNoLeadBase) {
+    const hints = [isEn && /^to\s+/i.test(exp) ? "full" : "article"];
+    if (gotNoLead !== expNoLead) hints.push("accent");
+    return { ok: true, exact: false, hints };
+  }
+  if (!expHasLead && gotHasLead && gotNoLeadBase === expBase) {
+    if (gotNoLead === exp) return { ok: true, exact: true, hints: [] };
+    return { ok: true, exact: false, hints: ["accent"] };
+  }
+  return { ok: false, exact: false, hints: [] };
 }
 
 // Текущая карточка: ["l" | "r", id] или null. Занятия старого формата (без «l:»/«r:») не продолжаем.
