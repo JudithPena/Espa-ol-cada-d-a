@@ -258,6 +258,7 @@ test("письменный ответ: нестрогая проверка ар�
   assert.deepEqual(checkTypedAnswer("analgesico", { word: "analgésico", lang: "es" }), { ok: true, exact: false, hints: ["accent"] });
   assert.deepEqual(checkTypedAnswer("compromiso", { word: "el compromiso", lang: "es" }), { ok: true, exact: false, hints: ["article"] });
   assert.deepEqual(checkTypedAnswer("platano", { word: "el plátano", lang: "es" }), { ok: true, exact: false, hints: ["article", "accent"] });
+  assert.deepEqual(checkTypedAnswer("en santiamen", { word: "en un santiamén", lang: "es" }), { ok: true, exact: false, hints: ["article", "accent"] });
   assert.deepEqual(checkTypedAnswer("la compromiso", { word: "el compromiso", lang: "es" }), { ok: true, exact: false, hints: ["article"] });
   assert.deepEqual(checkTypedAnswer("te apetece", { word: "¿Te apetece?", lang: "es" }), { ok: true, exact: true, hints: [] });
   assert.deepEqual(checkTypedAnswer("avoid", { word: "to avoid", lang: "en" }), { ok: true, exact: false, hints: ["full"] });

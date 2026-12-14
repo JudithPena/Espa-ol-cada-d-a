@@ -345,7 +345,8 @@ export function reviewMode(deck, word, allowType = false) {
   return mode;
 }
 
-const EN_LEADING = /^(?:the|an?|to)\s+/i;
+const ES_ART_TOKENS = new Set(["el", "la", "los", "las", "un", "una"]);
+const EN_ART_TOKENS = new Set(["the", "a", "an"]);
 
 function normalizeTyped(s) {
   return String(s || "")
@@ -356,38 +357,55 @@ function normalizeTyped(s) {
     .toLowerCase();
 }
 
+function stripArticles(s, isEn) {
+  const art = isEn ? EN_ART_TOKENS : ES_ART_TOKENS;
+  const toks = s.split(" ").filter(Boolean);
+  const kept = toks.filter((t) => !art.has(t));
+  return kept.length ? kept.join(" ") : s;
+}
+
 // Нестрогая проверка письменного ответа на иностранном языке:
-// регистр, знаки препинания, артикли (el/la/los/las/un/una, the/a/an/to) и ударения/диакритика не блокируют зачёт,
-// но возвращаются в hints, чтобы бот мягко напомнил точное написание на следующий раз.
+// регистр, знаки препинания, артикли в любом месте фразы (el/la/los/las/un/una, the/a/an), ведущая частица to
+// и ударения/диакритика не блокируют зачёт, но возвращаются в hints, чтобы бот мягко напомнил точное написание.
 export function checkTypedAnswer(input, word) {
   const exp = normalizeTyped(word && word.word);
   const got = normalizeTyped(input);
   if (!exp || !got) return { ok: false, exact: false, hints: [] };
   const isEn = word && word.lang === "en";
-  const leadRe = isEn ? EN_LEADING : ES_ARTICLE;
-  const expNoLead = exp.replace(leadRe, "").trim();
-  const gotNoLead = got.replace(leadRe, "").trim();
-  const expHasLead = expNoLead !== exp;
-  const gotHasLead = gotNoLead !== got;
 
-  const expBase = stripDiacritics(exp);
-  const gotBase = stripDiacritics(got);
-  const expNoLeadBase = stripDiacritics(expNoLead);
-  const gotNoLeadBase = stripDiacritics(gotNoLead);
+  const base = (s) => stripDiacritics(s).replace(/-/g, " ").replace(/\s+/g, " ").trim();
+  const expBase = base(exp);
+  const gotBase = base(got);
 
   if (gotBase === expBase) {
     if (got === exp) return { ok: true, exact: true, hints: [] };
     return { ok: true, exact: false, hints: ["accent"] };
   }
-  if (expHasLead && gotNoLeadBase === expNoLeadBase) {
-    const hints = [isEn && /^to\s+/i.test(exp) ? "full" : "article"];
-    if (gotNoLead !== expNoLead) hints.push("accent");
-    return { ok: true, exact: false, hints };
+
+  const stripTo = (s) => (isEn ? s.replace(/^to\s+/, "").trim() : s);
+  const expNoArt = stripArticles(exp, isEn);
+  const gotNoArt = stripArticles(got, isEn);
+  const expNoArtBase = base(expNoArt);
+  const gotNoArtBase = base(gotNoArt);
+
+  if (gotNoArtBase === expNoArtBase) {
+    const expHadArt = expNoArt !== exp;
+    const hints = [];
+    if (expHadArt) hints.push("article");
+    if (gotNoArt !== expNoArt) hints.push("accent");
+    return { ok: true, exact: !hints.length, hints };
   }
-  if (!expHasLead && gotHasLead && gotNoLeadBase === expBase) {
-    if (gotNoLead === exp) return { ok: true, exact: true, hints: [] };
-    return { ok: true, exact: false, hints: ["accent"] };
+
+  const expNoTo = stripTo(expNoArt);
+  const gotNoTo = stripTo(gotNoArt);
+  if (base(gotNoTo) === base(expNoTo)) {
+    const hints = [];
+    if (expNoArt !== exp) hints.push("article");
+    if (stripTo(exp) !== exp) hints.push("full");
+    if (gotNoTo !== expNoTo) hints.push("accent");
+    return { ok: true, exact: !hints.length, hints };
   }
+
   return { ok: false, exact: false, hints: [] };
 }
 
