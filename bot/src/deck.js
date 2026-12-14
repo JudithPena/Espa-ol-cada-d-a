@@ -347,51 +347,43 @@ export function reviewMode(deck, word, allowType = false) {
 
 const ES_ART_TOKENS = new Set(["el", "la", "los", "las", "un", "una"]);
 const EN_ART_TOKENS = new Set(["the", "a", "an"]);
+const PLACEHOLDER_TOKENS = new Set([
+  "someone", "somebody", "something", "someones", "somebodys", "ones", "oneself", "sb", "sth", "alguien", "algo",
+]);
 
-function normalizeTyped(s) {
-  return String(s || "")
-    .replace(/\([^)]*\)/g, "")
+function normalizeTyped(s, dropParens = true) {
+  let out = String(s || "");
+  out = dropParens ? out.replace(/\([^)]*\)/g, "") : out.replace(/[()]/g, "");
+  return out
     .replace(/[¡¿?!.,;:«»"„“'’]/g, "")
     .replace(/\s+/g, " ")
     .trim()
     .toLowerCase();
 }
 
-function stripArticles(s, isEn) {
-  const art = isEn ? EN_ART_TOKENS : ES_ART_TOKENS;
+function stripTokens(s, set) {
   const toks = s.split(" ").filter(Boolean);
-  const kept = toks.filter((t) => !art.has(t));
+  const kept = toks.filter((t) => !set.has(t));
   return kept.length ? kept.join(" ") : s;
 }
 
-// Нестрогая проверка письменного ответа на иностранном языке:
-// регистр, знаки препинания, артикли в любом месте фразы (el/la/los/las/un/una, the/a/an), ведущая частица to
-// и ударения/диакритика не блокируют зачёт, но возвращаются в hints, чтобы бот мягко напомнил точное написание.
-export function checkTypedAnswer(input, word) {
-  const exp = normalizeTyped(word && word.word);
-  const got = normalizeTyped(input);
-  if (!exp || !got) return { ok: false, exact: false, hints: [] };
-  const isEn = word && word.lang === "en";
-
+function matchTypedVariant(got, exp, isEn) {
+  if (!exp || !got) return null;
+  const art = isEn ? EN_ART_TOKENS : ES_ART_TOKENS;
   const base = (s) => stripDiacritics(s).replace(/-/g, " ").replace(/\s+/g, " ").trim();
   const expBase = base(exp);
   const gotBase = base(got);
 
   if (gotBase === expBase) {
-    if (got === exp) return { ok: true, exact: true, hints: [] };
-    return { ok: true, exact: false, hints: ["accent"] };
+    return got === exp ? { ok: true, exact: true, hints: [] } : { ok: true, exact: false, hints: ["accent"] };
   }
 
   const stripTo = (s) => (isEn ? s.replace(/^to\s+/, "").trim() : s);
-  const expNoArt = stripArticles(exp, isEn);
-  const gotNoArt = stripArticles(got, isEn);
-  const expNoArtBase = base(expNoArt);
-  const gotNoArtBase = base(gotNoArt);
-
-  if (gotNoArtBase === expNoArtBase) {
-    const expHadArt = expNoArt !== exp;
+  const expNoArt = stripTokens(exp, art);
+  const gotNoArt = stripTokens(got, art);
+  if (base(gotNoArt) === base(expNoArt)) {
     const hints = [];
-    if (expHadArt) hints.push("article");
+    if (expNoArt !== exp) hints.push("article");
     if (gotNoArt !== expNoArt) hints.push("accent");
     return { ok: true, exact: !hints.length, hints };
   }
@@ -405,8 +397,34 @@ export function checkTypedAnswer(input, word) {
     if (gotNoTo !== expNoTo) hints.push("accent");
     return { ok: true, exact: !hints.length, hints };
   }
+  return null;
+}
 
-  return { ok: false, exact: false, hints: [] };
+// Нестрогая проверка письменного ответа на иностранном языке:
+// регистр, знаки препинания, всё в скобках (...), плейсхолдеры (someone/something/one's/alguien/algo),
+// артикли в любом месте фразы (el/la/los/las/un/una, the/a/an), ведущая частица to и ударения/диакритика
+// не блокируют зачёт; про артикль и ударение бот мягко напоминает на следующий раз.
+export function checkTypedAnswer(input, word) {
+  const rawExp = word && word.word;
+  const got = normalizeTyped(input, false);
+  if (!rawExp || !got) return { ok: false, exact: false, hints: [] };
+  const isEn = word && word.lang === "en";
+
+  const expNoParen = normalizeTyped(rawExp, true);
+  const expWithParen = normalizeTyped(rawExp, false);
+  const candidates = [
+    [got, expNoParen],
+    [got, expWithParen],
+    [stripTokens(got, PLACEHOLDER_TOKENS), stripTokens(expWithParen, PLACEHOLDER_TOKENS)],
+  ];
+  let best = null;
+  for (const [g, e] of candidates) {
+    const res = matchTypedVariant(g, e, isEn);
+    if (!res) continue;
+    if (res.exact) return res;
+    if (!best || res.hints.length < best.hints.length) best = res;
+  }
+  return best || { ok: false, exact: false, hints: [] };
 }
 
 // Текущая карточка: ["l" | "r", id] или null. Занятия старого формата (без «l:»/«r:») не продолжаем.
