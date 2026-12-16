@@ -272,3 +272,20 @@ test("письменный ответ: нестрогая проверка ар�
   assert.equal(reviewMode(deck, { word: "hola", ru: "привет" }, false), "es-ru");
   assert.equal(reviewMode(deck, { word: "hola", ru: "привет" }, true), "type");
 });
+
+test("доделывание вчерашней сессии утром не съедает дневной лимит сегодняшнего дня", () => {
+  const deck = newDeck();
+  deck.day = 100;
+  deck.fresh = 4;
+  deck.reviewed = 5;
+  deck.cards = { w0: [2, 100] };
+  deck.session = { queue: ["l:w1", "r:w0"], pos: 0, retry: [], right: 0, wrong: 0, learned: 0, day: 100 };
+
+  // На следующий день (101) доделываем вчерашнее занятие
+  learn(deck, "w1", 101, 1000);
+  recall(deck, "w0", true, 101, undefined, 2000);
+
+  assert.equal(deck.day, 100, "счётчик сегодняшнего дня не открыт");
+  assert.equal(freshLeft(deck, 101, 20, 1), 20, "полный лимит новых слов на сегодня");
+  assert.equal(deck.history.at(-1).day, 101, "в истории /progreso занятие всё равно зафиксировано за сегодня");
+});

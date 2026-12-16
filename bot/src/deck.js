@@ -473,20 +473,24 @@ export function recordHistory(deck, today, { wordId = "", reviewed = false, at =
 }
 
 // Прочитан разбор нового слова: с сегодняшнего дня оно в колоде, проверка — в конце занятия.
+// Если доделывается вчерашняя сессия (s.day < today), она не съедает дневной лимит сегодняшнего дня.
 export function learn(deck, id, today, nowMs = Date.now()) {
   const s = deck.session;
+  const carryover = Boolean(s && typeof s.day === "number" && s.day > 0 && s.day < today);
   if (!deck.cards[id]) {
     recordHistory(deck, today, { wordId: id, at: nowMs });
     deck.cards[id] = [0, today];
-    if (deck.day !== today) {
-      deck.day = today;
-      deck.fresh = 0;
-      deck.reviewed = 0;
-      deck.todayIds = [];
+    if (!carryover) {
+      if (deck.day !== today) {
+        deck.day = today;
+        deck.fresh = 0;
+        deck.reviewed = 0;
+        deck.todayIds = [];
+      }
+      if (!Array.isArray(deck.todayIds)) deck.todayIds = [];
+      if (!deck.todayIds.includes(id)) deck.todayIds.push(id);
+      deck.fresh += 1;
     }
-    if (!Array.isArray(deck.todayIds)) deck.todayIds = [];
-    if (!deck.todayIds.includes(id)) deck.todayIds.push(id);
-    deck.fresh += 1;
     s.learned += 1;
   }
   s.pos += 1;
@@ -497,6 +501,7 @@ export function learn(deck, id, today, nowMs = Date.now()) {
 // со второго однодневного повтора — на первый однодневный) и возвращается через RETRY_GAP карточек в этом же занятии.
 export function recall(deck, id, known, today, intervals = INTERVALS, nowMs = Date.now()) {
   const s = deck.session;
+  const carryover = Boolean(s && typeof s.day === "number" && s.day > 0 && s.day < today);
   const [box] = deck.cards[id] || [0, today];
   const wasRetried = s.retry.includes(id);
   let retry = false;
@@ -506,13 +511,15 @@ export function recall(deck, id, known, today, intervals = INTERVALS, nowMs = Da
     deck.cards[id] = [next, today + intervals[next - 1]];
     if (wasOld) {
       recordHistory(deck, today, { reviewed: true, at: nowMs });
-      if (deck.day !== today) {
-        deck.day = today;
-        deck.fresh = 0;
-        deck.reviewed = 0;
-        deck.todayIds = [];
+      if (!carryover) {
+        if (deck.day !== today) {
+          deck.day = today;
+          deck.fresh = 0;
+          deck.reviewed = 0;
+          deck.todayIds = [];
+        }
+        deck.reviewed = (deck.reviewed || 0) + 1;
       }
-      deck.reviewed = (deck.reviewed || 0) + 1;
     } else if (Array.isArray(deck.history) && deck.history.some((e) => e && e.day === today)) {
       recordHistory(deck, today, { at: nowMs });
     }
