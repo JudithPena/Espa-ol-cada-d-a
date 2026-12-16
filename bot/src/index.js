@@ -302,7 +302,7 @@ const BOOKS = {
       };
     },
   },
-  p: deckBookOf("p", () => DECK, "Пришлите Claude", undefined, LONG_INTERVALS, OWNER_MODES, true), // «Мои слова» автора (+ ввод ответа текстом)
+  p: deckBookOf("p", () => DECK, "Пришлите Claude", undefined, LONG_INTERVALS, OWNER_MODES, false), // «Мои слова» автора (ввод текстом пока отключён; код сохранён для будущего режима)
   w: deckBookOf("w", () => GALYA, "Передайте автору бота", galyaEnv, LONG_INTERVALS, STUDENT_MODES), // колода Гали
   d: deckBookOf("d", () => PAPA, "Передайте автору бота", papaEnv, LONG_INTERVALS, STUDENT_MODES), // колода папы
 };
