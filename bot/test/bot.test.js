@@ -763,9 +763,12 @@ test("письменный ответ у автора: мягкий зачёт �
     const deckAfterWrong = JSON.parse(kv.get("deck:1"));
     assert.ok(deckAfterWrong.session.retry.includes("t2"), "ошибочное слово помечено для повтора");
 
-    // Нажимаем «Дальше» → переходим к 8-й карточке «обязательство» → пишем без артикля
+    // Нажимаем «Дальше» → переходим к 8-й карточке «обязательство» → имитируем вчерашнюю сессию (session.day = 1)
     await post(ownerPress("pf"));
     assert.match(calls.at(-1).body.text, /обязательство[\s\S]*Напишите по-испански:/);
+    const overnight = JSON.parse(kv.get("deck:1"));
+    overnight.session.day = 1;
+    kv.set("deck:1", JSON.stringify(overnight));
     await post(owner("compromiso"));
     const fb3 = calls.at(-2).body.text;
     assert.match(fb3, /✅ Верно! В следующий раз лучше с артиклем: <b>el compromiso<\/b>/);

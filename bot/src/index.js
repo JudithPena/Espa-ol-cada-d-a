@@ -457,12 +457,15 @@ async function sendStudyCard(book, env, chat, userId, state, origin) {
   s.waiting = false;
   s.qmsg = 0;
   if (qmode === "type") {
+    await book.save(env, userId, state);
     const ask = word.lang === "en" ? "✍️ Напишите по-английски:" : "✍️ Напишите по-испански:";
     const text = `${header}\n\n<b>${esc(word.ru)}</b>\n\n${ask}`;
     const markup = keyboard([[{ text: "❌ Не помню", callback_data: `${b}n:${id}` }]]);
     const sent = await tg(env, "sendMessage", { chat_id: chat, text, parse_mode: "HTML", reply_markup: markup });
-    if (sent && sent.ok && sent.result && sent.result.message_id) s.qmsg = sent.result.message_id;
-    await book.save(env, userId, state);
+    if (sent && sent.ok && sent.result && sent.result.message_id) {
+      s.qmsg = sent.result.message_id;
+      await book.save(env, userId, state);
+    }
     return sent;
   }
   await book.save(env, userId, state);
@@ -503,7 +506,7 @@ async function handleTypedAnswer(book, env, chat, userId, input, origin) {
   const s = state.session;
   const today = dayNumber(new Date(), env.TIMEZONE);
   const item = currentItem(state);
-  if (!s || s.day !== today || s.qmode !== "type" || !item || item[0] !== "r") return null;
+  if (!s || s.qmode !== "type" || !item || item[0] !== "r") return null;
   if (s.waiting) {
     return tg(env, "sendMessage", { chat_id: chat, text: "Нажмите «➡️ Дальше», чтобы перейти к следующей карточке." });
   }
