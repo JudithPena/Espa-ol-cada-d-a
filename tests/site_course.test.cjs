@@ -1419,6 +1419,10 @@ test('No unsupported mastery claims, A1 gate and A2 return are explicit',()=>{
   assert.equal(run("isDone(0)&&isOpen(1)&&!mastered(0)"),true);
   assert.doesNotMatch(run("resultView()"),/Теперь вы можете/);
   assert.match(run("practicePanel()"),/Тренирую/);
+  assert.match(run("resultView()"), /Потренироваться · 2 задания/);
+  run("startExtraPractice()");
+  assert.equal(run("S.kind==='review' && S.steps.length===2 && S.steps.every(isGraded)"), true);
+  assert.equal(run("mastered(0)"),false);
   run("P=fresh();startLesson(390);S.outcomes=S.steps.filter(isGraded).map(s=>({outcome:'first'}));S.firstTry=S.outcomes.length;finish();view.level=null");
   assert.match(run("courseView()"),/data-lesson="391"/);
   assert.match(run("courseView()"),/Тема 1 из 19 · Урок 2 из 23/);

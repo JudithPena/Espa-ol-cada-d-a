@@ -571,6 +571,7 @@ document.addEventListener("click", e => {
     el.setAttribute("aria-pressed", box.classList.contains("hide-tr"));
     box.classList.toggle("hide-tr"); return;
   }
+  if ("extraPractice" in d) return startExtraPractice();
   if ("daily" in d) return dailyPractice();
   if (d.level) { store.set(courseLevelKey,d.level); view.academyTopic = null; view.level = d.level; view.tab = "course"; render(); window.scrollTo(0, 0); return; }
   if (d.bookSeries) return bookSeriesGo(d.bookSeries);

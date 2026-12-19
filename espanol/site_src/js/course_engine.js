@@ -563,6 +563,28 @@ function dueList() {
   return Object.keys(P.words).filter(es=>P.words[es].due<=today)
     .sort((a,b)=>P.words[a].due-P.words[b].due || P.words[a].s-P.words[b].s);
 }
+// Короткая тренировка после затруднений. Она не пересдаёт урок и не меняет его оценку.
+function extraPractice(i, outcomes) {
+  const L = LESSONS[i];
+  const missed = outcomes.filter(o => o.outcome !== "first");
+  const tags = new Set(missed.flatMap(o => o.skill || []));
+  const words = new Set(missed.flatMap(o => o.targets || []));
+  const bank = L.blocks.filter(b => b.bank && ["choose","write","match","build","sort"].includes(b.t))
+    .flatMap(b => blockSteps(b,i)).filter(st => !isCtx(st) && !st.mission && !outcomes.some(o => o.key === st.key));
+  const bySkill = st => st.skill?.some(tag => tags.has(tag)) ? 1 : 0;
+  const steps = shuffle(bank).sort((a,b) => bySkill(b)-bySkill(a)).slice(0,2);
+  const cards = shuffle(L.words.filter(w => w.srs)).sort((a,b) => Number(words.has(b.es))-Number(words.has(a.es)));
+  for (const w of cards) {
+    if (steps.length === 2) break;
+    steps.push(practicePrompt(w, steps.length ? 1 : 2, i));
+  }
+  return steps;
+}
+function startExtraPractice() {
+  if (S?.kind !== "result" || !S.extra?.length) return;
+  S = newSession({kind:"review",pool:knownPool(S.li),steps:balance(S.extra),noAudio:!!S.noaudio});
+  render(); enterStep();
+}
 function dailyPractice() {
   if(COURSE.resources && dataWait([COURSE.resources.common], dailyPractice))return;
   const batch=dueList().map(es=>WORDS.get(es)).filter(Boolean).slice(0,5);
@@ -873,7 +895,7 @@ function altStep(st) {
   if (st.type === "mc") {
     const order = shuffle(na.o.map((_, k) => k));
     return { ...st, say: "", title: "", q: na.q, explain: na.explain || st.explain, options: order.map(k => na.o[k][0]), plain: order.map(k => na.o[k][1]),
-             correct: order.indexOf(0), mistakes: {}, noaudioUsed: true, orig: st };
+             correct: order.indexOf(0), mistakes: st.mistakes || {}, noaudioUsed: true, orig: st };
   }
   return { ...st, say: "", title: "", q: na.q, a: na.a, show: na.show, format: na.format || st.format, explain: na.explain || st.explain,
            mistakes: {}, noaudioUsed: true, orig: st };
@@ -1215,6 +1237,7 @@ function finish() {
   // Конец занятия — сразу копия на сервер (не чаще раза в минуту): при закрытии страницы досылать почти нечего.
   if (token && Date.now() - sync.last > 60e3) push(true);
   S = { kind: "result", from: S.kind, li: S.li, xp, acc, stars, learned, passed, graded: n, score, check: S.check, noaudio,
+        extra: S.kind === "lesson" && passed && !S.check && acc < .7 ? extraPractice(S.li, S.outcomes) : [],
         topics: topics(S.outcomes), fixed: S.fixed };
   render();
 }
