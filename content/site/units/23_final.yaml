@@ -309,17 +309,23 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Tengo una cosa para ti."
               q: "Какой перевод подходит?"
-              options: "У меня есть для тебя одна вещь. | Пойдём прогуляемся."
-              noaudio: {"q": "Прочитайте: «Tengo una cosa para ti.» Какой перевод подходит?", "options": "У меня есть для тебя одна вещь. | Пойдём прогуляемся."}
+              options: "У меня есть для тебя одна вещь. | У меня есть для тебя две вещи. | У меня есть для тебя одна новость."
+              noaudio: {"q": "Прочитайте: «Tengo una cosa para ti.» Какой перевод подходит?", "options": "У меня есть для тебя одна вещь. | У меня есть для тебя две вещи. | У меня есть для тебя одна новость."}
               explain: "Tengo una cosa para ti. — У меня есть для тебя одна вещь."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Vamos a pasear."
-              q: "Какой перевод подходит?"
-              options: "Пойдём прогуляемся. | У меня есть для тебя одна вещь."
-              noaudio: {"q": "Прочитайте: «Vamos a pasear.» Какой перевод подходит?", "options": "Пойдём прогуляемся. | У меня есть для тебя одна вещь."}
+              q: "Vamos a ___."
+              a: "pasear"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Vamos a ___. — Пойдём прогуляемся.", "a": "pasear", "format": "Одно слово"}
               explain: "Vamos a pasear. — Пойдём прогуляемся."
 
   - id: uso_planes_vocab_verbos_clase

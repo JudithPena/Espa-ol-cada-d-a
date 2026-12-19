@@ -514,47 +514,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Hoy hay muchas nubes en el cielo."
               q: "Какой перевод подходит?"
-              options: "Сегодня на небе много облаков. | Флаг Испании красный и жёлтый. | В Дании осенью ветрено."
-              noaudio: {"q": "Прочитайте: «Hoy hay muchas nubes en el cielo.» Какой перевод подходит?", "options": "Сегодня на небе много облаков. | Флаг Испании красный и жёлтый. | В Дании осенью ветрено."}
+              options: "Сегодня на небе много облаков. | Сегодня на небе мало облаков. | Сегодня на небе нет облаков."
+              noaudio: {"q": "Прочитайте: «Hoy hay muchas nubes en el cielo.» Какой перевод подходит?", "options": "Сегодня на небе много облаков. | Сегодня на небе мало облаков. | Сегодня на небе нет облаков."}
               explain: "Hoy hay muchas nubes en el cielo. — Сегодня на небе много облаков."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "La bandera de España es roja y amarilla."
-              q: "Какой перевод подходит?"
-              options: "Флаг Испании красный и жёлтый. | В Дании осенью ветрено. | В Голландии многие ездят на велосипеде."
-              noaudio: {"q": "Прочитайте: «La bandera de España es roja y amarilla.» Какой перевод подходит?", "options": "Флаг Испании красный и жёлтый. | В Дании осенью ветрено. | В Голландии многие ездят на велосипеде."}
+              q: "La bandera de España es roja y ___."
+              a: "amarilla"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: La bandera de España es roja y ___. — Флаг Испании красный и жёлтый.", "a": "amarilla", "format": "Одно слово"}
               explain: "La bandera de España es roja y amarilla. — Флаг Испании красный и жёлтый."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "En Dinamarca hace viento en otoño."
-              q: "Какой перевод подходит?"
-              options: "В Дании осенью ветрено. | В Голландии многие ездят на велосипеде. | В Норвегии зимой много снега."
-              noaudio: {"q": "Прочитайте: «En Dinamarca hace viento en otoño.» Какой перевод подходит?", "options": "В Дании осенью ветрено. | В Голландии многие ездят на велосипеде. | В Норвегии зимой много снега."}
+              q: "Какое слово прозвучало в записи?"
+              options: "viento | centro | cielo"
+              noaudio: {"q": "Выберите пропущенное слово: En Dinamarca hace ___ en otoño. — В Дании осенью ветрено.", "options": "viento | centro | cielo"}
               explain: "En Dinamarca hace viento en otoño. — В Дании осенью ветрено."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "En Holanda mucha gente va en bici."
               q: "Какой перевод подходит?"
-              options: "В Голландии многие ездят на велосипеде. | В Норвегии зимой много снега. | Польша находится в центре Европы."
-              noaudio: {"q": "Прочитайте: «En Holanda mucha gente va en bici.» Какой перевод подходит?", "options": "В Голландии многие ездят на велосипеде. | В Норвегии зимой много снега. | Польша находится в центре Европы."}
+              options: "В Голландии многие ездят на велосипеде. | В Голландии многие ездят на машине. | В Голландии многие ездят на автобусе."
+              noaudio: {"q": "Прочитайте: «En Holanda mucha gente va en bici.» Какой перевод подходит?", "options": "В Голландии многие ездят на велосипеде. | В Голландии многие ездят на машине. | В Голландии многие ездят на автобусе."}
               explain: "En Holanda mucha gente va en bici. — В Голландии многие ездят на велосипеде."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "En Noruega nieva mucho en invierno."
-              q: "Какой перевод подходит?"
-              options: "В Норвегии зимой много снега. | Польша находится в центре Европы. | В России зима очень холодная."
-              noaudio: {"q": "Прочитайте: «En Noruega nieva mucho en invierno.» Какой перевод подходит?", "options": "В Норвегии зимой много снега. | Польша находится в центре Европы. | В России зима очень холодная."}
+              q: "En Noruega ___ mucho en invierno."
+              a: "nieva"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: En Noruega ___ mucho en invierno. — В Норвегии зимой много снега.", "a": "nieva", "format": "Одно слово"}
               explain: "En Noruega nieva mucho en invierno. — В Норвегии зимой много снега."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Polonia está en el centro de Europa."
-              q: "Какой перевод подходит?"
-              options: "Польша находится в центре Европы. | В России зима очень холодная. | В Швейцарии много гор."
-              noaudio: {"q": "Прочитайте: «Polonia está en el centro de Europa.» Какой перевод подходит?", "options": "Польша находится в центре Европы. | В России зима очень холодная. | В Швейцарии много гор."}
+              q: "Какое слово прозвучало в записи?"
+              options: "centro | cielo | otoño"
+              noaudio: {"q": "Выберите пропущенное слово: Polonia está en el ___ de Europa. — Польша находится в центре Европы.", "options": "centro | cielo | otoño"}
               explain: "Polonia está en el centro de Europa. — Польша находится в центре Европы."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "En Rusia el invierno es muy frío."
               q: "Какой перевод подходит?"
-              options: "В России зима очень холодная. | В Швейцарии много гор. | Сегодня на небе много облаков."
-              noaudio: {"q": "Прочитайте: «En Rusia el invierno es muy frío.» Какой перевод подходит?", "options": "В России зима очень холодная. | В Швейцарии много гор. | Сегодня на небе много облаков."}
+              options: "В России зима очень холодная. | В России зима очень длинная. | В России зима очень тёплая."
+              noaudio: {"q": "Прочитайте: «En Rusia el invierno es muy frío.» Какой перевод подходит?", "options": "В России зима очень холодная. | В России зима очень длинная. | В России зима очень тёплая."}
               explain: "En Rusia el invierno es muy frío. — В России зима очень холодная."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "En Suiza hay muchas montañas."
-              q: "Какой перевод подходит?"
-              options: "В Швейцарии много гор. | Сегодня на небе много облаков. | Флаг Испании красный и жёлтый."
-              noaudio: {"q": "Прочитайте: «En Suiza hay muchas montañas.» Какой перевод подходит?", "options": "В Швейцарии много гор. | Сегодня на небе много облаков. | Флаг Испании красный и жёлтый."}
+              q: "En Suiza hay muchas ___."
+              a: "montañas"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: En Suiza hay muchas ___. — В Швейцарии много гор.", "a": "montañas", "format": "Одно слово"}
               explain: "En Suiza hay muchas montañas. — В Швейцарии много гор."
 
   - id: repaso_compras_1
@@ -787,47 +825,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Tokio está en Japón."
               q: "Какой перевод подходит?"
-              options: "Токио находится в Японии. | В Венесуэле жарко круглый год. | Моя подруга русская."
-              noaudio: {"q": "Прочитайте: «Tokio está en Japón.» Какой перевод подходит?", "options": "Токио находится в Японии. | В Венесуэле жарко круглый год. | Моя подруга русская."}
+              options: "Токио находится в Японии. | Токио находится в Китае. | Токио находится в Корее."
+              noaudio: {"q": "Прочитайте: «Tokio está en Japón.» Какой перевод подходит?", "options": "Токио находится в Японии. | Токио находится в Китае. | Токио находится в Корее."}
               explain: "Tokio está en Japón. — Токио находится в Японии."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "En Venezuela hace calor todo el año."
-              q: "Какой перевод подходит?"
-              options: "В Венесуэле жарко круглый год. | Моя подруга русская. | Я немного говорю по-польски."
-              noaudio: {"q": "Прочитайте: «En Venezuela hace calor todo el año.» Какой перевод подходит?", "options": "В Венесуэле жарко круглый год. | Моя подруга русская. | Я немного говорю по-польски."}
+              q: "En Venezuela hace ___ todo el año."
+              a: "calor"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: En Venezuela hace ___ todo el año. — В Венесуэле жарко круглый год.", "a": "calor", "format": "Одно слово"}
               explain: "En Venezuela hace calor todo el año. — В Венесуэле жарко круглый год."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Mi amiga es rusa."
-              q: "Какой перевод подходит?"
-              options: "Моя подруга русская. | Я немного говорю по-польски. | Я обожаю кубинскую музыку."
-              noaudio: {"q": "Прочитайте: «Mi amiga es rusa.» Какой перевод подходит?", "options": "Моя подруга русская. | Я немного говорю по-польски. | Я обожаю кубинскую музыку."}
+              q: "Какое слово прозвучало в записи?"
+              options: "amiga | música | cubana"
+              noaudio: {"q": "Выберите пропущенное слово: Mi ___ es rusa. — Моя подруга русская.", "options": "amiga | música | cubana"}
               explain: "Mi amiga es rusa. — Моя подруга русская."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Hablo un poco de polaco."
               q: "Какой перевод подходит?"
-              options: "Я немного говорю по-польски. | Я обожаю кубинскую музыку. | Мой сосед — португалец."
-              noaudio: {"q": "Прочитайте: «Hablo un poco de polaco.» Какой перевод подходит?", "options": "Я немного говорю по-польски. | Я обожаю кубинскую музыку. | Мой сосед — португалец."}
+              options: "Я немного говорю по-польски. | Я немного говорю по-португальски. | Я немного говорю по-итальянски."
+              noaudio: {"q": "Прочитайте: «Hablo un poco de polaco.» Какой перевод подходит?", "options": "Я немного говорю по-польски. | Я немного говорю по-португальски. | Я немного говорю по-итальянски."}
               explain: "Hablo un poco de polaco. — Я немного говорю по-польски."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Me encanta la música cubana."
-              q: "Какой перевод подходит?"
-              options: "Я обожаю кубинскую музыку. | Мой сосед — португалец. | Мне нравится японская еда."
-              noaudio: {"q": "Прочитайте: «Me encanta la música cubana.» Какой перевод подходит?", "options": "Я обожаю кубинскую музыку. | Мой сосед — португалец. | Мне нравится японская еда."}
+              q: "Me ___ la música cubana."
+              a: "encanta"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Me ___ la música cubana. — Я обожаю кубинскую музыку.", "a": "encanta", "format": "Одно слово"}
               explain: "Me encanta la música cubana. — Я обожаю кубинскую музыку."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Mi vecino es portugués."
-              q: "Какой перевод подходит?"
-              options: "Мой сосед — португалец. | Мне нравится японская еда. | Испания — европейская страна."
-              noaudio: {"q": "Прочитайте: «Mi vecino es portugués.» Какой перевод подходит?", "options": "Мой сосед — португалец. | Мне нравится японская еда. | Испания — европейская страна."}
+              q: "Какое слово прозвучало в записи?"
+              options: "portugués | país | venezuela"
+              noaudio: {"q": "Выберите пропущенное слово: Mi vecino es ___. — Мой сосед — португалец.", "options": "portugués | país | venezuela"}
               explain: "Mi vecino es portugués. — Мой сосед — португалец."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Me gusta la comida japonesa."
               q: "Какой перевод подходит?"
-              options: "Мне нравится японская еда. | Испания — европейская страна. | Токио находится в Японии."
-              noaudio: {"q": "Прочитайте: «Me gusta la comida japonesa.» Какой перевод подходит?", "options": "Мне нравится японская еда. | Испания — европейская страна. | Токио находится в Японии."}
+              options: "Мне нравится японская еда. | Мне нравится испанская еда. | Мне нравится китайская еда."
+              noaudio: {"q": "Прочитайте: «Me gusta la comida japonesa.» Какой перевод подходит?", "options": "Мне нравится японская еда. | Мне нравится испанская еда. | Мне нравится китайская еда."}
               explain: "Me gusta la comida japonesa. — Мне нравится японская еда."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "España es un país europeo."
-              q: "Какой перевод подходит?"
-              options: "Испания — европейская страна. | Токио находится в Японии. | В Венесуэле жарко круглый год."
-              noaudio: {"q": "Прочитайте: «España es un país europeo.» Какой перевод подходит?", "options": "Испания — европейская страна. | Токио находится в Японии. | В Венесуэле жарко круглый год."}
+              q: "España es un país ___."
+              a: "europeo"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: España es un país ___. — Испания — европейская страна.", "a": "europeo", "format": "Одно слово"}
               explain: "España es un país europeo. — Испания — европейская страна."
 
   - id: reading_tiempo

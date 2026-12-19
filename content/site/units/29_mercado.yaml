@@ -12,6 +12,7 @@ goals:
 # Последний урок темы — контрольная точка 1 по темам 24–29.
 lessons:
   - id: fruteria
+    allow: [kilogramo]  # только в допустимых ответах
     kind: listening
     title: "¿Qué le pongo?"
     goal: попросить продукты на рынке и понять, сколько с вас
@@ -87,13 +88,13 @@ lessons:
           rule: de
           items:
             - q: "килограмм картошки"
-              a: "un kilo de patatas"
+              a: "un kilo de patatas | un kilogramo de patatas"
               explain: "Un kilo de + продукт во множественном числе."
               mistakes:
                 "un kilo patatas": "После меры нужно **de**: un kilo **de** patatas."
                 "un kilo de las patatas": "После de артикль не нужен: un kilo de **patatas**."
             - q: "полкило сыра"
-              a: "medio kilo de queso"
+              a: "medio kilo de queso | medio kilogramo de queso"
               explain: "Medio kilo — без артикля."
               mistakes:
                 "un medio kilo de queso": "Перед medio артикль не нужен: **medio kilo**."
@@ -144,6 +145,7 @@ lessons:
             "покупатель": ["¿Me pone un kilo de tomates?", "Nada más, gracias.", "¿Cuánto es?"]
 
   - id: cantidades
+    allow: [pedazo]  # только в допустимых ответах
     kind: vocab
     title: "Una docena, una lata, un trozo"
     goal: назвать упаковку и количество продукта
@@ -206,15 +208,15 @@ lessons:
           rule: lista
           items:
             - q: "литр молока"
-              a: "un litro de leche"
+              a: "un litro de leche | 1 litro de leche"
               mistakes:
                 "un litro leche": "После меры нужно **de**: un litro **de** leche."
             - q: "десяток яиц"
-              a: "una docena de huevos"
+              a: "una docena de huevos | doce huevos"
               mistakes:
                 "un docena de huevos": "Docena — женского рода: **una** docena."
             - q: "кусок сыра"
-              a: "un trozo de queso"
+              a: "un trozo de queso | un pedazo de queso"
             - q: "две банки томатов"
               a: "dos latas de tomate | dos latas de tomates"
               explain: "Множественное число — у упаковки: dos lata**s**."
@@ -1137,47 +1139,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "En Galicia comen mucho marisco y mariscos frescos."
               q: "Какой перевод подходит?"
-              options: "В Галисии едят много свежих морепродуктов. | Мы ели кальмаров в баре. | Креветки на гриле очень вкусные."
-              noaudio: {"q": "Прочитайте: «En Galicia comen mucho marisco y mariscos frescos.» Какой перевод подходит?", "options": "В Галисии едят много свежих морепродуктов. | Мы ели кальмаров в баре. | Креветки на гриле очень вкусные."}
+              options: "В Галисии едят много свежих морепродуктов. | В Галисии едят много свежих овощей. | В Галисии едят много свежих фруктов."
+              noaudio: {"q": "Прочитайте: «En Galicia comen mucho marisco y mariscos frescos.» Какой перевод подходит?", "options": "В Галисии едят много свежих морепродуктов. | В Галисии едят много свежих овощей. | В Галисии едят много свежих фруктов."}
               explain: "En Galicia comen mucho marisco y mariscos frescos. — В Галисии едят много свежих морепродуктов."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Comimos calamares en el bar."
-              q: "Какой перевод подходит?"
-              options: "Мы ели кальмаров в баре. | Креветки на гриле очень вкусные. | Я купил полкило лосося в рыбной лавке."
-              noaudio: {"q": "Прочитайте: «Comimos calamares en el bar.» Какой перевод подходит?", "options": "Мы ели кальмаров в баре. | Креветки на гриле очень вкусные. | Я купил полкило лосося в рыбной лавке."}
+              q: "Comimos ___ en el bar."
+              a: "calamares"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Comimos ___ en el bar. — Мы ели кальмаров в баре.", "a": "calamares", "format": "Одно слово"}
               explain: "Comimos calamares en el bar. — Мы ели кальмаров в баре."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Las gambas a la plancha están muy buenas."
-              q: "Какой перевод подходит?"
-              options: "Креветки на гриле очень вкусные. | Я купил полкило лосося в рыбной лавке. | Положите мне триста граммов телятины?"
-              noaudio: {"q": "Прочитайте: «Las gambas a la plancha están muy buenas.» Какой перевод подходит?", "options": "Креветки на гриле очень вкусные. | Я купил полкило лосося в рыбной лавке. | Положите мне триста граммов телятины?"}
+              q: "Какое слово прозвучало в записи?"
+              options: "plancha | galicia | ternera"
+              noaudio: {"q": "Выберите пропущенное слово: Las gambas a la ___ están muy buenas. — Креветки на гриле очень вкусные.", "options": "plancha | galicia | ternera"}
               explain: "Las gambas a la plancha están muy buenas. — Креветки на гриле очень вкусные."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Compré medio kilo de salmón en la pescadería."
               q: "Какой перевод подходит?"
-              options: "Я купил полкило лосося в рыбной лавке. | Положите мне триста граммов телятины? | В бутерброд я положил сыр и чорисо."
-              noaudio: {"q": "Прочитайте: «Compré medio kilo de salmón en la pescadería.» Какой перевод подходит?", "options": "Я купил полкило лосося в рыбной лавке. | Положите мне триста граммов телятины? | В бутерброд я положил сыр и чорисо."}
+              options: "Я купил полкило лосося в рыбной лавке. | Я купил килограмм лосося в рыбной лавке. | Я купил полкило тунца в рыбной лавке."
+              noaudio: {"q": "Прочитайте: «Compré medio kilo de salmón en la pescadería.» Какой перевод подходит?", "options": "Я купил полкило лосося в рыбной лавке. | Я купил килограмм лосося в рыбной лавке. | Я купил полкило тунца в рыбной лавке."}
               explain: "Compré medio kilo de salmón en la pescadería. — Я купил полкило лосося в рыбной лавке."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "¿Me pone trescientos gramos de ternera?"
-              q: "Какой перевод подходит?"
-              options: "Положите мне триста граммов телятины? | В бутерброд я положил сыр и чорисо. | Дети ели сосиски с картошкой."
-              noaudio: {"q": "Прочитайте: «¿Me pone trescientos gramos de ternera?» Какой перевод подходит?", "options": "Положите мне триста граммов телятины? | В бутерброд я положил сыр и чорисо. | Дети ели сосиски с картошкой."}
+              q: "¿Me pone ___ gramos de ternera?"
+              a: "trescientos"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: ¿Me pone ___ gramos de ternera? — Положите мне триста граммов телятины?", "a": "trescientos", "format": "Одно слово"}
               explain: "¿Me pone trescientos gramos de ternera? — Положите мне триста граммов телятины?"
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "En el bocadillo puse queso y chorizo."
-              q: "Какой перевод подходит?"
-              options: "В бутерброд я положил сыр и чорисо. | Дети ели сосиски с картошкой. | В воскресенье мы купили жареного цыплёнка."
-              noaudio: {"q": "Прочитайте: «En el bocadillo puse queso y chorizo.» Какой перевод подходит?", "options": "В бутерброд я положил сыр и чорисо. | Дети ели сосиски с картошкой. | В воскресенье мы купили жареного цыплёнка."}
+              q: "Какое слово прозвучало в записи?"
+              options: "bocadillo | pollo | kilo"
+              noaudio: {"q": "Выберите пропущенное слово: En el ___ puse queso y chorizo. — В бутерброд я положил сыр и чорисо.", "options": "bocadillo | pollo | kilo"}
               explain: "En el bocadillo puse queso y chorizo. — В бутерброд я положил сыр и чорисо."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Los niños comieron salchichas con patatas."
               q: "Какой перевод подходит?"
-              options: "Дети ели сосиски с картошкой. | В воскресенье мы купили жареного цыплёнка. | В Галисии едят много свежих морепродуктов."
-              noaudio: {"q": "Прочитайте: «Los niños comieron salchichas con patatas.» Какой перевод подходит?", "options": "Дети ели сосиски с картошкой. | В воскресенье мы купили жареного цыплёнка. | В Галисии едят много свежих морепродуктов."}
+              options: "Дети ели сосиски с картошкой. | Дети ели сосиски с рисом. | Дети ели сосиски с хлебом."
+              noaudio: {"q": "Прочитайте: «Los niños comieron salchichas con patatas.» Какой перевод подходит?", "options": "Дети ели сосиски с картошкой. | Дети ели сосиски с рисом. | Дети ели сосиски с хлебом."}
               explain: "Los niños comieron salchichas con patatas. — Дети ели сосиски с картошкой."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "El domingo compramos un pollo asado."
-              q: "Какой перевод подходит?"
-              options: "В воскресенье мы купили жареного цыплёнка. | В Галисии едят много свежих морепродуктов. | Мы ели кальмаров в баре."
-              noaudio: {"q": "Прочитайте: «El domingo compramos un pollo asado.» Какой перевод подходит?", "options": "В воскресенье мы купили жареного цыплёнка. | В Галисии едят много свежих морепродуктов. | Мы ели кальмаров в баре."}
+              q: "El domingo ___ un pollo asado."
+              a: "compramos"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: El domingo ___ un pollo asado. — В воскресенье мы купили жареного цыплёнка.", "a": "compramos", "format": "Одно слово"}
               explain: "El domingo compramos un pollo asado. — В воскресенье мы купили жареного цыплёнка."
       - write:
           title: "Ответьте собеседнику"
@@ -1308,47 +1348,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "En verano comemos mucha sandía."
               q: "Какой перевод подходит?"
-              options: "Летом мы едим много арбуза. | Я купил килограмм хороших персиков. | Зимой мандарины дешёвые."
-              noaudio: {"q": "Прочитайте: «En verano comemos mucha sandía.» Какой перевод подходит?", "options": "Летом мы едим много арбуза. | Я купил килограмм хороших персиков. | Зимой мандарины дешёвые."}
+              options: "Летом мы едим много арбуза. | Летом мы едим много дыни. | Летом мы едим много ананасов."
+              noaudio: {"q": "Прочитайте: «En verano comemos mucha sandía.» Какой перевод подходит?", "options": "Летом мы едим много арбуза. | Летом мы едим много дыни. | Летом мы едим много ананасов."}
               explain: "En verano comemos mucha sandía. — Летом мы едим много арбуза."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Compré un kilo de melocotones buenos."
-              q: "Какой перевод подходит?"
-              options: "Я купил килограмм хороших персиков. | Зимой мандарины дешёвые. | Положите мне небольшой ананас?"
-              noaudio: {"q": "Прочитайте: «Compré un kilo de melocotones buenos.» Какой перевод подходит?", "options": "Я купил килограмм хороших персиков. | Зимой мандарины дешёвые. | Положите мне небольшой ананас?"}
+              q: "Compré un kilo de ___ buenos."
+              a: "melocotones"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Compré un kilo de ___ buenos. — Я купил килограмм хороших персиков.", "a": "melocotones", "format": "Одно слово"}
               explain: "Compré un kilo de melocotones buenos. — Я купил килограмм хороших персиков."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "En invierno las mandarinas están baratas."
-              q: "Какой перевод подходит?"
-              options: "Зимой мандарины дешёвые. | Положите мне небольшой ананас? | В баре нам подали зелёные оливки."
-              noaudio: {"q": "Прочитайте: «En invierno las mandarinas están baratas.» Какой перевод подходит?", "options": "Зимой мандарины дешёвые. | Положите мне небольшой ананас? | В баре нам подали зелёные оливки."}
+              q: "Какое слово прозвучало в записи?"
+              options: "mandarinas | aceitunas | macarrones"
+              noaudio: {"q": "Выберите пропущенное слово: En invierno las ___ están baratas. — Зимой мандарины дешёвые.", "options": "mandarinas | aceitunas | macarrones"}
               explain: "En invierno las mandarinas están baratas. — Зимой мандарины дешёвые."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "¿Me pone una piña pequeña?"
               q: "Какой перевод подходит?"
-              options: "Положите мне небольшой ананас? | В баре нам подали зелёные оливки. | Сегодня я приготовил макароны с томатом."
-              noaudio: {"q": "Прочитайте: «¿Me pone una piña pequeña?» Какой перевод подходит?", "options": "Положите мне небольшой ананас? | В баре нам подали зелёные оливки. | Сегодня я приготовил макароны с томатом."}
+              options: "Положите мне небольшой ананас? | Положите мне большой ананас? | Положите мне небольшой арбуз?"
+              noaudio: {"q": "Прочитайте: «¿Me pone una piña pequeña?» Какой перевод подходит?", "options": "Положите мне небольшой ананас? | Положите мне большой ананас? | Положите мне небольшой арбуз?"}
               explain: "¿Me pone una piña pequeña? — Положите мне небольшой ананас?"
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "En el bar nos pusieron aceitunas verdes."
-              q: "Какой перевод подходит?"
-              options: "В баре нам подали зелёные оливки. | Сегодня я приготовил макароны с томатом. | В Испании много оливкового масла."
-              noaudio: {"q": "Прочитайте: «En el bar nos pusieron aceitunas verdes.» Какой перевод подходит?", "options": "В баре нам подали зелёные оливки. | Сегодня я приготовил макароны с томатом. | В Испании много оливкового масла."}
+              q: "En el bar nos pusieron ___ verdes."
+              a: "aceitunas"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: En el bar nos pusieron ___ verdes. — В баре нам подали зелёные оливки.", "a": "aceitunas", "format": "Одно слово"}
               explain: "En el bar nos pusieron aceitunas verdes. — В баре нам подали зелёные оливки."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Hoy he hecho macarrones con tomate."
-              q: "Какой перевод подходит?"
-              options: "Сегодня я приготовил макароны с томатом. | В Испании много оливкового масла. | В салате слишком много масла и майонеза."
-              noaudio: {"q": "Прочитайте: «Hoy he hecho macarrones con tomate.» Какой перевод подходит?", "options": "Сегодня я приготовил макароны с томатом. | В Испании много оливкового масла. | В салате слишком много масла и майонеза."}
+              q: "Какое слово прозвучало в записи?"
+              options: "macarrones | verdes | comemos"
+              noaudio: {"q": "Выберите пропущенное слово: Hoy he hecho ___ con tomate. — Сегодня я приготовил макароны с томатом.", "options": "macarrones | verdes | comemos"}
               explain: "Hoy he hecho macarrones con tomate. — Сегодня я приготовил макароны с томатом."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "En España hay mucho aceite de oliva."
               q: "Какой перевод подходит?"
-              options: "В Испании много оливкового масла. | В салате слишком много масла и майонеза. | Летом мы едим много арбуза."
-              noaudio: {"q": "Прочитайте: «En España hay mucho aceite de oliva.» Какой перевод подходит?", "options": "В Испании много оливкового масла. | В салате слишком много масла и майонеза. | Летом мы едим много арбуза."}
+              options: "В Испании много оливкового масла. | В Испании много подсолнечного масла. | В Испании много сливочного масла."
+              noaudio: {"q": "Прочитайте: «En España hay mucho aceite de oliva.» Какой перевод подходит?", "options": "В Испании много оливкового масла. | В Испании много подсолнечного масла. | В Испании много сливочного масла."}
               explain: "En España hay mucho aceite de oliva. — В Испании много оливкового масла."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "La ensalada tiene demasiado aceite y mayonesa."
-              q: "Какой перевод подходит?"
-              options: "В салате слишком много масла и майонеза. | Летом мы едим много арбуза. | Я купил килограмм хороших персиков."
-              noaudio: {"q": "Прочитайте: «La ensalada tiene demasiado aceite y mayonesa.» Какой перевод подходит?", "options": "В салате слишком много масла и майонеза. | Летом мы едим много арбуза. | Я купил килограмм хороших персиков."}
+              q: "La ensalada tiene ___ aceite y mayonesa."
+              a: "demasiado"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: La ensalada tiene ___ aceite y mayonesa. — В салате слишком много масла и майонеза.", "a": "demasiado", "format": "Одно слово"}
               explain: "La ensalada tiene demasiado aceite y mayonesa. — В салате слишком много масла и майонеза."
 
   - id: escucha_vocab_dulces_bebidas
@@ -1362,47 +1440,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Hicimos una tarta de manzana para el cumpleaños."
               q: "Какой перевод подходит?"
-              options: "Мы сделали яблочный пирог ко дню рождения. | Я купил шоколадных конфет. | Я хочу ванильно-шоколадное мороженое."
-              noaudio: {"q": "Прочитайте: «Hicimos una tarta de manzana para el cumpleaños.» Какой перевод подходит?", "options": "Мы сделали яблочный пирог ко дню рождения. | Я купил шоколадных конфет. | Я хочу ванильно-шоколадное мороженое."}
+              options: "Мы сделали яблочный пирог ко дню рождения. | Мы сделали лимонный пирог ко дню рождения. | Мы сделали шоколадный пирог ко дню рождения."
+              noaudio: {"q": "Прочитайте: «Hicimos una tarta de manzana para el cumpleaños.» Какой перевод подходит?", "options": "Мы сделали яблочный пирог ко дню рождения. | Мы сделали лимонный пирог ко дню рождения. | Мы сделали шоколадный пирог ко дню рождения."}
               explain: "Hicimos una tarta de manzana para el cumpleaños. — Мы сделали яблочный пирог ко дню рождения."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Compré unos bombones de chocolate."
-              q: "Какой перевод подходит?"
-              options: "Я купил шоколадных конфет. | Я хочу ванильно-шоколадное мороженое. | Я пью чай с лимоном и немного мёда."
-              noaudio: {"q": "Прочитайте: «Compré unos bombones de chocolate.» Какой перевод подходит?", "options": "Я купил шоколадных конфет. | Я хочу ванильно-шоколадное мороженое. | Я пью чай с лимоном и немного мёда."}
+              q: "Compré unos ___ de chocolate."
+              a: "bombones"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Compré unos ___ de chocolate. — Я купил шоколадных конфет.", "a": "bombones", "format": "Одно слово"}
               explain: "Compré unos bombones de chocolate. — Я купил шоколадных конфет."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Quiero un helado de vainilla y chocolate."
-              q: "Какой перевод подходит?"
-              options: "Я хочу ванильно-шоколадное мороженое. | Я пью чай с лимоном и немного мёда. | В воскресенье мы завтракали горячим шоколадом с чуррос."
-              noaudio: {"q": "Прочитайте: «Quiero un helado de vainilla y chocolate.» Какой перевод подходит?", "options": "Я хочу ванильно-шоколадное мороженое. | Я пью чай с лимоном и немного мёда. | В воскресенье мы завтракали горячим шоколадом с чуррос."}
+              q: "Какое слово прозвучало в записи?"
+              options: "vainilla | manzana | fiesta"
+              noaudio: {"q": "Выберите пропущенное слово: Quiero un helado de ___ y chocolate. — Я хочу ванильно-шоколадное мороженое.", "options": "vainilla | manzana | fiesta"}
               explain: "Quiero un helado de vainilla y chocolate. — Я хочу ванильно-шоколадное мороженое."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Tomo el té con limón y un poco de miel."
               q: "Какой перевод подходит?"
-              options: "Я пью чай с лимоном и немного мёда. | В воскресенье мы завтракали горячим шоколадом с чуррос. | На десерт я заказал очень вкусный флан."
-              noaudio: {"q": "Прочитайте: «Tomo el té con limón y un poco de miel.» Какой перевод подходит?", "options": "Я пью чай с лимоном и немного мёда. | В воскресенье мы завтракали горячим шоколадом с чуррос. | На десерт я заказал очень вкусный флан."}
+              options: "Я пью чай с лимоном и немного мёда. | Я пью чай с молоком и немного мёда. | Я пью чай с лимоном и немного сахара."
+              noaudio: {"q": "Прочитайте: «Tomo el té con limón y un poco de miel.» Какой перевод подходит?", "options": "Я пью чай с лимоном и немного мёда. | Я пью чай с молоком и немного мёда. | Я пью чай с лимоном и немного сахара."}
               explain: "Tomo el té con limón y un poco de miel. — Я пью чай с лимоном и немного мёда."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "El domingo desayunamos chocolate con churros."
-              q: "Какой перевод подходит?"
-              options: "В воскресенье мы завтракали горячим шоколадом с чуррос. | На десерт я заказал очень вкусный флан. | На празднике мы пили шампанское."
-              noaudio: {"q": "Прочитайте: «El domingo desayunamos chocolate con churros.» Какой перевод подходит?", "options": "В воскресенье мы завтракали горячим шоколадом с чуррос. | На десерт я заказал очень вкусный флан. | На празднике мы пили шампанское."}
+              q: "El domingo ___ chocolate con churros."
+              a: "desayunamos"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: El domingo ___ chocolate con churros. — В воскресенье мы завтракали горячим шоколадом с чуррос.", "a": "desayunamos", "format": "Одно слово"}
               explain: "El domingo desayunamos chocolate con churros. — В воскресенье мы завтракали горячим шоколадом с чуррос."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "De postre pedí un flan muy bueno."
-              q: "Какой перевод подходит?"
-              options: "На десерт я заказал очень вкусный флан. | На празднике мы пили шампанское. | Налейте мне разливного пива и немного оливок?"
-              noaudio: {"q": "Прочитайте: «De postre pedí un flan muy bueno.» Какой перевод подходит?", "options": "На десерт я заказал очень вкусный флан. | На празднике мы пили шампанское. | Налейте мне разливного пива и немного оливок?"}
+              q: "Какое слово прозвучало в записи?"
+              options: "postre | pone | chocolate"
+              noaudio: {"q": "Выберите пропущенное слово: De ___ pedí un flan muy bueno. — На десерт я заказал очень вкусный флан.", "options": "postre | pone | chocolate"}
               explain: "De postre pedí un flan muy bueno. — На десерт я заказал очень вкусный флан."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "En la fiesta tomamos champán."
               q: "Какой перевод подходит?"
-              options: "На празднике мы пили шампанское. | Налейте мне разливного пива и немного оливок? | Мы сделали яблочный пирог ко дню рождения."
-              noaudio: {"q": "Прочитайте: «En la fiesta tomamos champán.» Какой перевод подходит?", "options": "На празднике мы пили шампанское. | Налейте мне разливного пива и немного оливок? | Мы сделали яблочный пирог ко дню рождения."}
+              options: "На празднике мы пили шампанское. | На празднике мы пили белое вино. | На празднике мы пили лимонад."
+              noaudio: {"q": "Прочитайте: «En la fiesta tomamos champán.» Какой перевод подходит?", "options": "На празднике мы пили шампанское. | На празднике мы пили белое вино. | На празднике мы пили лимонад."}
               explain: "En la fiesta tomamos champán. — На празднике мы пили шампанское."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "¿Me pone una caña y unas aceitunas?"
-              q: "Какой перевод подходит?"
-              options: "Налейте мне разливного пива и немного оливок? | Мы сделали яблочный пирог ко дню рождения. | Я купил шоколадных конфет."
-              noaudio: {"q": "Прочитайте: «¿Me pone una caña y unas aceitunas?» Какой перевод подходит?", "options": "Налейте мне разливного пива и немного оливок? | Мы сделали яблочный пирог ко дню рождения. | Я купил шоколадных конфет."}
+              q: "¿Me pone una caña y unas ___?"
+              a: "aceitunas"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: ¿Me pone una caña y unas ___? — Налейте мне разливного пива и немного оливок?", "a": "aceitunas", "format": "Одно слово"}
               explain: "¿Me pone una caña y unas aceitunas? — Налейте мне разливного пива и немного оливок?"
 
   - id: uso_hoy_y_ayer_vocab_electrodomesticos
@@ -1632,47 +1748,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Por la mañana tomo fruta en un bol."
               q: "Какой перевод подходит?"
-              options: "Утром я ем фрукты из миски. | Я налил суп в глубокую тарелку. | Принесите мне салфетку, пожалуйста?"
-              noaudio: {"q": "Прочитайте: «Por la mañana tomo fruta en un bol.» Какой перевод подходит?", "options": "Утром я ем фрукты из миски. | Я налил суп в глубокую тарелку. | Принесите мне салфетку, пожалуйста?"}
+              options: "Утром я ем фрукты из миски. | Утром я ем фрукты из стакана. | Утром я ем фрукты с тарелки."
+              noaudio: {"q": "Прочитайте: «Por la mañana tomo fruta en un bol.» Какой перевод подходит?", "options": "Утром я ем фрукты из миски. | Утром я ем фрукты из стакана. | Утром я ем фрукты с тарелки."}
               explain: "Por la mañana tomo fruta en un bol. — Утром я ем фрукты из миски."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Puse la sopa en el plato hondo."
-              q: "Какой перевод подходит?"
-              options: "Я налил суп в глубокую тарелку. | Принесите мне салфетку, пожалуйста? | Мы заказали два бокала красного вина."
-              noaudio: {"q": "Прочитайте: «Puse la sopa en el plato hondo.» Какой перевод подходит?", "options": "Я налил суп в глубокую тарелку. | Принесите мне салфетку, пожалуйста? | Мы заказали два бокала красного вина."}
+              q: "Puse la sopa en el ___ hondo."
+              a: "plato"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Puse la sopa en el ___ hondo. — Я налил суп в глубокую тарелку.", "a": "plato", "format": "Одно слово"}
               explain: "Puse la sopa en el plato hondo. — Я налил суп в глубокую тарелку."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "¿Me trae una servilleta, por favor?"
-              q: "Какой перевод подходит?"
-              options: "Принесите мне салфетку, пожалуйста? | Мы заказали два бокала красного вина. | Вам нужен пластиковый пакет?"
-              noaudio: {"q": "Прочитайте: «¿Me trae una servilleta, por favor?» Какой перевод подходит?", "options": "Принесите мне салфетку, пожалуйста? | Мы заказали два бокала красного вина. | Вам нужен пластиковый пакет?"}
+              q: "Какое слово прозвучало в записи?"
+              options: "servilleta | fruta | mañana"
+              noaudio: {"q": "Выберите пропущенное слово: ¿Me trae una ___, por favor? — Принесите мне салфетку, пожалуйста?", "options": "servilleta | fruta | mañana"}
               explain: "¿Me trae una servilleta, por favor? — Принесите мне салфетку, пожалуйста?"
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Pedimos dos copas de vino tinto."
               q: "Какой перевод подходит?"
-              options: "Мы заказали два бокала красного вина. | Вам нужен пластиковый пакет? | Я купил два пакета молока в супермаркете."
-              noaudio: {"q": "Прочитайте: «Pedimos dos copas de vino tinto.» Какой перевод подходит?", "options": "Мы заказали два бокала красного вина. | Вам нужен пластиковый пакет? | Я купил два пакета молока в супермаркете."}
+              options: "Мы заказали два бокала красного вина. | Мы заказали три бокала красного вина. | Мы заказали два бокала белого вина."
+              noaudio: {"q": "Прочитайте: «Pedimos dos copas de vino tinto.» Какой перевод подходит?", "options": "Мы заказали два бокала красного вина. | Мы заказали три бокала красного вина. | Мы заказали два бокала белого вина."}
               explain: "Pedimos dos copas de vino tinto. — Мы заказали два бокала красного вина."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "¿Quiere una bolsa de plástico?"
-              q: "Какой перевод подходит?"
-              options: "Вам нужен пластиковый пакет? | Я купил два пакета молока в супермаркете. | Я иду в супермаркет купить хлеба и фруктов."
-              noaudio: {"q": "Прочитайте: «¿Quiere una bolsa de plástico?» Какой перевод подходит?", "options": "Вам нужен пластиковый пакет? | Я купил два пакета молока в супермаркете. | Я иду в супермаркет купить хлеба и фруктов."}
+              q: "¿Quiere una bolsa de ___?"
+              a: "plástico"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: ¿Quiere una bolsa de ___? — Вам нужен пластиковый пакет?", "a": "plástico", "format": "Одно слово"}
               explain: "¿Quiere una bolsa de plástico? — Вам нужен пластиковый пакет?"
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Compré dos cartones de leche en el súper."
-              q: "Какой перевод подходит?"
-              options: "Я купил два пакета молока в супермаркете. | Я иду в супермаркет купить хлеба и фруктов. | Я положил большое количество воды и риса."
-              noaudio: {"q": "Прочитайте: «Compré dos cartones de leche en el súper.» Какой перевод подходит?", "options": "Я купил два пакета молока в супермаркете. | Я иду в супермаркет купить хлеба и фруктов. | Я положил большое количество воды и риса."}
+              q: "Какое слово прозвучало в записи?"
+              options: "cartones | pedimos | copas"
+              noaudio: {"q": "Выберите пропущенное слово: Compré dos ___ de leche en el súper. — Я купил два пакета молока в супермаркете.", "options": "cartones | pedimos | copas"}
               explain: "Compré dos cartones de leche en el súper. — Я купил два пакета молока в супермаркете."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Voy al súper a comprar pan y fruta."
               q: "Какой перевод подходит?"
-              options: "Я иду в супермаркет купить хлеба и фруктов. | Я положил большое количество воды и риса. | Утром я ем фрукты из миски."
-              noaudio: {"q": "Прочитайте: «Voy al súper a comprar pan y fruta.» Какой перевод подходит?", "options": "Я иду в супермаркет купить хлеба и фруктов. | Я положил большое количество воды и риса. | Утром я ем фрукты из миски."}
+              options: "Я иду в супермаркет купить хлеба и фруктов. | Я иду в супермаркет купить хлеба и молока. | Я иду в супермаркет купить овощей и фруктов."
+              noaudio: {"q": "Прочитайте: «Voy al súper a comprar pan y fruta.» Какой перевод подходит?", "options": "Я иду в супермаркет купить хлеба и фруктов. | Я иду в супермаркет купить хлеба и молока. | Я иду в супермаркет купить овощей и фруктов."}
               explain: "Voy al súper a comprar pan y fruta. — Я иду в супермаркет купить хлеба и фруктов."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Puse una gran cantidad de agua y arroz."
-              q: "Какой перевод подходит?"
-              options: "Я положил большое количество воды и риса. | Утром я ем фрукты из миски. | Я налил суп в глубокую тарелку."
-              noaudio: {"q": "Прочитайте: «Puse una gran cantidad de agua y arroz.» Какой перевод подходит?", "options": "Я положил большое количество воды и риса. | Утром я ем фрукты из миски. | Я налил суп в глубокую тарелку."}
+              q: "Puse una gran ___ de agua y arroz."
+              a: "cantidad"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Puse una gran ___ de agua y arroz. — Я положил большое количество воды и риса.", "a": "cantidad", "format": "Одно слово"}
               explain: "Puse una gran cantidad de agua y arroz. — Я положил большое количество воды и риса."
 
   - id: vocab_sabores_dieta
@@ -1750,47 +1904,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Antes de comer tomamos un aperitivo en la terraza."
               q: "Какой перевод подходит?"
-              options: "Перед обедом мы перекусили на террасе. | Мы заказали порцию кальмаров на всех. | В кафе я съел комплексную тарелку с курицей и картошкой."
-              noaudio: {"q": "Прочитайте: «Antes de comer tomamos un aperitivo en la terraza.» Какой перевод подходит?", "options": "Перед обедом мы перекусили на террасе. | Мы заказали порцию кальмаров на всех. | В кафе я съел комплексную тарелку с курицей и картошкой."}
+              options: "Перед обедом мы перекусили на террасе. | После обеда мы перекусили на террасе. | Перед ужином мы перекусили на террасе."
+              noaudio: {"q": "Прочитайте: «Antes de comer tomamos un aperitivo en la terraza.» Какой перевод подходит?", "options": "Перед обедом мы перекусили на террасе. | После обеда мы перекусили на террасе. | Перед ужином мы перекусили на террасе."}
               explain: "Antes de comer tomamos un aperitivo en la terraza. — Перед обедом мы перекусили на террасе."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Pedimos una ración de calamares para todos."
-              q: "Какой перевод подходит?"
-              options: "Мы заказали порцию кальмаров на всех. | В кафе я съел комплексную тарелку с курицей и картошкой. | Паэлья — фирменное блюдо заведения."
-              noaudio: {"q": "Прочитайте: «Pedimos una ración de calamares para todos.» Какой перевод подходит?", "options": "Мы заказали порцию кальмаров на всех. | В кафе я съел комплексную тарелку с курицей и картошкой. | Паэлья — фирменное блюдо заведения."}
+              q: "Pedimos una ración de ___ para todos."
+              a: "calamares"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Pedimos una ración de ___ para todos. — Мы заказали порцию кальмаров на всех.", "a": "calamares", "format": "Одно слово"}
               explain: "Pedimos una ración de calamares para todos. — Мы заказали порцию кальмаров на всех."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "En la cafetería comí un plato combinado de pollo y patatas."
-              q: "Какой перевод подходит?"
-              options: "В кафе я съел комплексную тарелку с курицей и картошкой. | Паэлья — фирменное блюдо заведения. | На первое я хочу суп из морепродуктов."
-              noaudio: {"q": "Прочитайте: «En la cafetería comí un plato combinado de pollo y patatas.» Какой перевод подходит?", "options": "В кафе я съел комплексную тарелку с курицей и картошкой. | Паэлья — фирменное блюдо заведения. | На первое я хочу суп из морепродуктов."}
+              q: "Какое слово прозвучало в записи?"
+              options: "cafetería | terraza | propina"
+              noaudio: {"q": "Выберите пропущенное слово: En la ___ comí un plato combinado de pollo y patatas. — В кафе я съел комплексную тарелку с курицей и картошкой.", "options": "cafetería | terraza | propina"}
               explain: "En la cafetería comí un plato combinado de pollo y patatas. — В кафе я съел комплексную тарелку с курицей и картошкой."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "La paella es la especialidad de la casa."
               q: "Какой перевод подходит?"
-              options: "Паэлья — фирменное блюдо заведения. | На первое я хочу суп из морепродуктов. | Я завтракаю кофе и тостом с оливковым маслом."
-              noaudio: {"q": "Прочитайте: «La paella es la especialidad de la casa.» Какой перевод подходит?", "options": "Паэлья — фирменное блюдо заведения. | На первое я хочу суп из морепродуктов. | Я завтракаю кофе и тостом с оливковым маслом."}
+              options: "Паэлья — фирменное блюдо заведения. | Паэлья — самое дорогое блюдо заведения. | Паэлья — новое блюдо заведения."
+              noaudio: {"q": "Прочитайте: «La paella es la especialidad de la casa.» Какой перевод подходит?", "options": "Паэлья — фирменное блюдо заведения. | Паэлья — самое дорогое блюдо заведения. | Паэлья — новое блюдо заведения."}
               explain: "La paella es la especialidad de la casa. — Паэлья — фирменное блюдо заведения."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "De primero quiero una sopa de mariscos."
-              q: "Какой перевод подходит?"
-              options: "На первое я хочу суп из морепродуктов. | Я завтракаю кофе и тостом с оливковым маслом. | Официант был очень любезен, и мы оставили чаевые."
-              noaudio: {"q": "Прочитайте: «De primero quiero una sopa de mariscos.» Какой перевод подходит?", "options": "На первое я хочу суп из морепродуктов. | Я завтракаю кофе и тостом с оливковым маслом. | Официант был очень любезен, и мы оставили чаевые."}
+              q: "De primero quiero una sopa de ___."
+              a: "mariscos"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: De primero quiero una sopa de ___. — На первое я хочу суп из морепродуктов.", "a": "mariscos", "format": "Одно слово"}
               explain: "De primero quiero una sopa de mariscos. — На первое я хочу суп из морепродуктов."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Desayuno café y pan tostado con aceite de oliva."
-              q: "Какой перевод подходит?"
-              options: "Я завтракаю кофе и тостом с оливковым маслом. | Официант был очень любезен, и мы оставили чаевые. | Вот ваша еда. Приятного аппетита!"
-              noaudio: {"q": "Прочитайте: «Desayuno café y pan tostado con aceite de oliva.» Какой перевод подходит?", "options": "Я завтракаю кофе и тостом с оливковым маслом. | Официант был очень любезен, и мы оставили чаевые. | Вот ваша еда. Приятного аппетита!"}
+              q: "Какое слово прозвучало в записи?"
+              options: "tostado | combinado | primero"
+              noaudio: {"q": "Выберите пропущенное слово: Desayuno café y pan ___ con aceite de oliva. — Я завтракаю кофе и тостом с оливковым маслом.", "options": "tostado | combinado | primero"}
               explain: "Desayuno café y pan tostado con aceite de oliva. — Я завтракаю кофе и тостом с оливковым маслом."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "El camarero fue muy amable y dejamos propina."
               q: "Какой перевод подходит?"
-              options: "Официант был очень любезен, и мы оставили чаевые. | Вот ваша еда. Приятного аппетита! | Перед обедом мы перекусили на террасе."
-              noaudio: {"q": "Прочитайте: «El camarero fue muy amable y dejamos propina.» Какой перевод подходит?", "options": "Официант был очень любезен, и мы оставили чаевые. | Вот ваша еда. Приятного аппетита! | Перед обедом мы перекусили на террасе."}
+              options: "Официант был очень любезен, и мы оставили чаевые. | Официант был очень любезен, но мы не оставили чаевых. | Официант был очень любезен, и мы попросили счёт."
+              noaudio: {"q": "Прочитайте: «El camarero fue muy amable y dejamos propina.» Какой перевод подходит?", "options": "Официант был очень любезен, и мы оставили чаевые. | Официант был очень любезен, но мы не оставили чаевых. | Официант был очень любезен, и мы попросили счёт."}
               explain: "El camarero fue muy amable y dejamos propina. — Официант был очень любезен, и мы оставили чаевые."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Aquí tiene su comida. ¡Buen provecho!"
-              q: "Какой перевод подходит?"
-              options: "Вот ваша еда. Приятного аппетита! | Перед обедом мы перекусили на террасе. | Мы заказали порцию кальмаров на всех."
-              noaudio: {"q": "Прочитайте: «Aquí tiene su comida. ¡Buen provecho!» Какой перевод подходит?", "options": "Вот ваша еда. Приятного аппетита! | Перед обедом мы перекусили на террасе. | Мы заказали порцию кальмаров на всех."}
+              q: "Aquí tiene su comida. ¡Buen ___!"
+              a: "provecho"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Aquí tiene su comida. ¡Buen ___! — Вот ваша еда. Приятного аппетита!", "a": "provecho", "format": "Одно слово"}
               explain: "Aquí tiene su comida. ¡Buen provecho! — Вот ваша еда. Приятного аппетита!"
 
   - id: escucha_vocab_sabores_dieta
@@ -1804,47 +1996,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Esta salsa tiene un sabor muy bueno."
               q: "Какой перевод подходит?"
-              options: "У этого соуса очень хороший вкус. | Суп немного пересолен. | Этот кофе без сахара очень горький."
-              noaudio: {"q": "Прочитайте: «Esta salsa tiene un sabor muy bueno.» Какой перевод подходит?", "options": "У этого соуса очень хороший вкус. | Суп немного пересолен. | Этот кофе без сахара очень горький."}
+              options: "У этого соуса очень хороший вкус. | У этого соуса очень плохой вкус. | У этого соуса очень приятный запах."
+              noaudio: {"q": "Прочитайте: «Esta salsa tiene un sabor muy bueno.» Какой перевод подходит?", "options": "У этого соуса очень хороший вкус. | У этого соуса очень плохой вкус. | У этого соуса очень приятный запах."}
               explain: "Esta salsa tiene un sabor muy bueno. — У этого соуса очень хороший вкус."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "La sopa está un poco salada."
-              q: "Какой перевод подходит?"
-              options: "Суп немного пересолен. | Этот кофе без сахара очень горький. | Лимон — очень кислый фрукт."
-              noaudio: {"q": "Прочитайте: «La sopa está un poco salada.» Какой перевод подходит?", "options": "Суп немного пересолен. | Этот кофе без сахара очень горький. | Лимон — очень кислый фрукт."}
+              q: "La sopa está un poco ___."
+              a: "salada"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: La sopa está un poco ___. — Суп немного пересолен.", "a": "salada", "format": "Одно слово"}
               explain: "La sopa está un poco salada. — Суп немного пересолен."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Este café sin azúcar es muy amargo."
-              q: "Какой перевод подходит?"
-              options: "Этот кофе без сахара очень горький. | Лимон — очень кислый фрукт. | Я не люблю слишком острую еду."
-              noaudio: {"q": "Прочитайте: «Este café sin azúcar es muy amargo.» Какой перевод подходит?", "options": "Этот кофе без сахара очень горький. | Лимон — очень кислый фрукт. | Я не люблю слишком острую еду."}
+              q: "Какое слово прозвучало в записи?"
+              options: "azúcar | sabor | favor"
+              noaudio: {"q": "Выберите пропущенное слово: Este café sin ___ es muy amargo. — Этот кофе без сахара очень горький.", "options": "azúcar | sabor | favor"}
               explain: "Este café sin azúcar es muy amargo. — Этот кофе без сахара очень горький."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "El limón es una fruta muy ácida."
               q: "Какой перевод подходит?"
-              options: "Лимон — очень кислый фрукт. | Я не люблю слишком острую еду. | Шоколадный торт восхитительный."
-              noaudio: {"q": "Прочитайте: «El limón es una fruta muy ácida.» Какой перевод подходит?", "options": "Лимон — очень кислый фрукт. | Я не люблю слишком острую еду. | Шоколадный торт восхитительный."}
+              options: "Лимон — очень кислый фрукт. | Лимон — очень сладкий фрукт. | Лимон — очень горький фрукт."
+              noaudio: {"q": "Прочитайте: «El limón es una fruta muy ácida.» Какой перевод подходит?", "options": "Лимон — очень кислый фрукт. | Лимон — очень сладкий фрукт. | Лимон — очень горький фрукт."}
               explain: "El limón es una fruta muy ácida. — Лимон — очень кислый фрукт."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "No me gusta la comida demasiado picante."
-              q: "Какой перевод подходит?"
-              options: "Я не люблю слишком острую еду. | Шоколадный торт восхитительный. | Я добавил немного соли и чёрного перца."
-              noaudio: {"q": "Прочитайте: «No me gusta la comida demasiado picante.» Какой перевод подходит?", "options": "Я не люблю слишком острую еду. | Шоколадный торт восхитительный. | Я добавил немного соли и чёрного перца."}
+              q: "No me gusta la comida ___ picante."
+              a: "demasiado"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: No me gusta la comida ___ picante. — Я не люблю слишком острую еду.", "a": "demasiado", "format": "Одно слово"}
               explain: "No me gusta la comida demasiado picante. — Я не люблю слишком острую еду."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "La tarta de chocolate está deliciosa."
-              q: "Какой перевод подходит?"
-              options: "Шоколадный торт восхитительный. | Я добавил немного соли и чёрного перца. | Мне, пожалуйста, кофе со льдом."
-              noaudio: {"q": "Прочитайте: «La tarta de chocolate está deliciosa.» Какой перевод подходит?", "options": "Шоколадный торт восхитительный. | Я добавил немного соли и чёрного перца. | Мне, пожалуйста, кофе со льдом."}
+              q: "Какое слово прозвучало в записи?"
+              options: "chocolate | picante | puse"
+              noaudio: {"q": "Выберите пропущенное слово: La tarta de ___ está deliciosa. — Шоколадный торт восхитительный.", "options": "chocolate | picante | puse"}
               explain: "La tarta de chocolate está deliciosa. — Шоколадный торт восхитительный."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Puse un poco de sal y pimienta negra."
               q: "Какой перевод подходит?"
-              options: "Я добавил немного соли и чёрного перца. | Мне, пожалуйста, кофе со льдом. | У этого соуса очень хороший вкус."
-              noaudio: {"q": "Прочитайте: «Puse un poco de sal y pimienta negra.» Какой перевод подходит?", "options": "Я добавил немного соли и чёрного перца. | Мне, пожалуйста, кофе со льдом. | У этого соуса очень хороший вкус."}
+              options: "Я добавил немного соли и чёрного перца. | Я добавил немного сахара и чёрного перца. | Я добавил немного соли и красного перца."
+              noaudio: {"q": "Прочитайте: «Puse un poco de sal y pimienta negra.» Какой перевод подходит?", "options": "Я добавил немного соли и чёрного перца. | Я добавил немного сахара и чёрного перца. | Я добавил немного соли и красного перца."}
               explain: "Puse un poco de sal y pimienta negra. — Я добавил немного соли и чёрного перца."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Quiero un café con hielo, por favor."
-              q: "Какой перевод подходит?"
-              options: "Мне, пожалуйста, кофе со льдом. | У этого соуса очень хороший вкус. | Суп немного пересолен."
-              noaudio: {"q": "Прочитайте: «Quiero un café con hielo, por favor.» Какой перевод подходит?", "options": "Мне, пожалуйста, кофе со льдом. | У этого соуса очень хороший вкус. | Суп немного пересолен."}
+              q: "Quiero un café con ___, por favor."
+              a: "hielo"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Quiero un café con ___, por favor. — Мне, пожалуйста, кофе со льдом.", "a": "hielo", "format": "Одно слово"}
               explain: "Quiero un café con hielo, por favor. — Мне, пожалуйста, кофе со льдом."
 
   - id: uso_de_viaje_vocab_alojamiento
@@ -2073,47 +2303,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "La fruta y la verdura son alimentos buenos."
               q: "Какой перевод подходит?"
-              options: "Фрукты и овощи — хорошие продукты питания. | На этом рынке есть свежие деревенские продукты. | Вес арбуза — три килограмма."
-              noaudio: {"q": "Прочитайте: «La fruta y la verdura son alimentos buenos.» Какой перевод подходит?", "options": "Фрукты и овощи — хорошие продукты питания. | На этом рынке есть свежие деревенские продукты. | Вес арбуза — три килограмма."}
+              options: "Фрукты и овощи — хорошие продукты питания. | Фрукты и мясо — хорошие продукты питания. | Рыба и овощи — хорошие продукты питания."
+              noaudio: {"q": "Прочитайте: «La fruta y la verdura son alimentos buenos.» Какой перевод подходит?", "options": "Фрукты и овощи — хорошие продукты питания. | Фрукты и мясо — хорошие продукты питания. | Рыба и овощи — хорошие продукты питания."}
               explain: "La fruta y la verdura son alimentos buenos. — Фрукты и овощи — хорошие продукты питания."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "En este mercado hay productos frescos del campo."
-              q: "Какой перевод подходит?"
-              options: "На этом рынке есть свежие деревенские продукты. | Вес арбуза — три килограмма. | Этот арбуз весит три килограмма."
-              noaudio: {"q": "Прочитайте: «En este mercado hay productos frescos del campo.» Какой перевод подходит?", "options": "На этом рынке есть свежие деревенские продукты. | Вес арбуза — три килограмма. | Этот арбуз весит три килограмма."}
+              q: "En este mercado hay ___ frescos del campo."
+              a: "productos"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: En este mercado hay ___ frescos del campo. — На этом рынке есть свежие деревенские продукты.", "a": "productos", "format": "Одно слово"}
               explain: "En este mercado hay productos frescos del campo. — На этом рынке есть свежие деревенские продукты."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "El peso de la sandía es de tres kilos."
-              q: "Какой перевод подходит?"
-              options: "Вес арбуза — три килограмма. | Этот арбуз весит три килограмма. | Врач рассказал мне о новой диете."
-              noaudio: {"q": "Прочитайте: «El peso de la sandía es de tres kilos.» Какой перевод подходит?", "options": "Вес арбуза — три килограмма. | Этот арбуз весит три килограмма. | Врач рассказал мне о новой диете."}
+              q: "Какое слово прозвучало в записи?"
+              options: "peso | tomo | campo"
+              noaudio: {"q": "Выберите пропущенное слово: El ___ de la sandía es de tres kilos. — Вес арбуза — три килограмма.", "options": "peso | tomo | campo"}
               explain: "El peso de la sandía es de tres kilos. — Вес арбуза — три килограмма."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Esta sandía pesa tres kilos."
               q: "Какой перевод подходит?"
-              options: "Этот арбуз весит три килограмма. | Врач рассказал мне о новой диете. | Готовить на оливковом масле очень полезно."
-              noaudio: {"q": "Прочитайте: «Esta sandía pesa tres kilos.» Какой перевод подходит?", "options": "Этот арбуз весит три килограмма. | Врач рассказал мне о новой диете. | Готовить на оливковом масле очень полезно."}
+              options: "Этот арбуз весит три килограмма. | Этот арбуз весит два килограмма. | Этот арбуз весит пять килограммов."
+              noaudio: {"q": "Прочитайте: «Esta sandía pesa tres kilos.» Какой перевод подходит?", "options": "Этот арбуз весит три килограмма. | Этот арбуз весит два килограмма. | Этот арбуз весит пять килограммов."}
               explain: "Esta sandía pesa tres kilos. — Этот арбуз весит три килограмма."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Mi médico me habló de una dieta nueva."
-              q: "Какой перевод подходит?"
-              options: "Врач рассказал мне о новой диете. | Готовить на оливковом масле очень полезно. | Моя сестра вегетарианка и не ест мяса."
-              noaudio: {"q": "Прочитайте: «Mi médico me habló de una dieta nueva.» Какой перевод подходит?", "options": "Врач рассказал мне о новой диете. | Готовить на оливковом масле очень полезно. | Моя сестра вегетарианка и не ест мяса."}
+              q: "Mi ___ me habló de una dieta nueva."
+              a: "médico"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Mi ___ me habló de una dieta nueva. — Врач рассказал мне о новой диете.", "a": "médico", "format": "Одно слово"}
               explain: "Mi médico me habló de una dieta nueva. — Врач рассказал мне о новой диете."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Cocinar con aceite de oliva es muy saludable."
-              q: "Какой перевод подходит?"
-              options: "Готовить на оливковом масле очень полезно. | Моя сестра вегетарианка и не ест мяса. | Я не пью алкоголь в будние дни."
-              noaudio: {"q": "Прочитайте: «Cocinar con aceite de oliva es muy saludable.» Какой перевод подходит?", "options": "Готовить на оливковом масле очень полезно. | Моя сестра вегетарианка и не ест мяса. | Я не пью алкоголь в будние дни."}
+              q: "Какое слово прозвучало в записи?"
+              options: "saludable | carne | come"
+              noaudio: {"q": "Выберите пропущенное слово: Cocinar con aceite de oliva es muy ___. — Готовить на оливковом масле очень полезно.", "options": "saludable | carne | come"}
               explain: "Cocinar con aceite de oliva es muy saludable. — Готовить на оливковом масле очень полезно."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Mi hermana es vegetariana y no come carne."
               q: "Какой перевод подходит?"
-              options: "Моя сестра вегетарианка и не ест мяса. | Я не пью алкоголь в будние дни. | Фрукты и овощи — хорошие продукты питания."
-              noaudio: {"q": "Прочитайте: «Mi hermana es vegetariana y no come carne.» Какой перевод подходит?", "options": "Моя сестра вегетарианка и не ест мяса. | Я не пью алкоголь в будние дни. | Фрукты и овощи — хорошие продукты питания."}
+              options: "Моя сестра вегетарианка и не ест мяса. | Моя подруга вегетарианка и не ест мяса. | Моя мама вегетарианка и не ест мяса."
+              noaudio: {"q": "Прочитайте: «Mi hermana es vegetariana y no come carne.» Какой перевод подходит?", "options": "Моя сестра вегетарианка и не ест мяса. | Моя подруга вегетарианка и не ест мяса. | Моя мама вегетарианка и не ест мяса."}
               explain: "Mi hermana es vegetariana y no come carne. — Моя сестра вегетарианка и не ест мяса."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "No tomo alcohol entre semana."
-              q: "Какой перевод подходит?"
-              options: "Я не пью алкоголь в будние дни. | Фрукты и овощи — хорошие продукты питания. | На этом рынке есть свежие деревенские продукты."
-              noaudio: {"q": "Прочитайте: «No tomo alcohol entre semana.» Какой перевод подходит?", "options": "Я не пью алкоголь в будние дни. | Фрукты и овощи — хорошие продукты питания. | На этом рынке есть свежие деревенские продукты."}
+              q: "No tomo ___ entre semana."
+              a: "alcohol"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: No tomo ___ entre semana. — Я не пью алкоголь в будние дни.", "a": "alcohol", "format": "Одно слово"}
               explain: "No tomo alcohol entre semana. — Я не пью алкоголь в будние дни."
 
   - id: drill_mercado
@@ -2191,47 +2459,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Voy a calentar la sopa en la cocina."
               q: "Какой перевод подходит?"
-              options: "Я сейчас разогрею суп на кухне. | Вам воду с газом или без газа? | Этот хлеб ещё свежий и мягкий."
-              noaudio: {"q": "Прочитайте: «Voy a calentar la sopa en la cocina.» Какой перевод подходит?", "options": "Я сейчас разогрею суп на кухне. | Вам воду с газом или без газа? | Этот хлеб ещё свежий и мягкий."}
+              options: "Я сейчас разогрею суп на кухне. | Я только что разогрел суп на кухне. | Я сейчас приготовлю суп на кухне."
+              noaudio: {"q": "Прочитайте: «Voy a calentar la sopa en la cocina.» Какой перевод подходит?", "options": "Я сейчас разогрею суп на кухне. | Я только что разогрел суп на кухне. | Я сейчас приготовлю суп на кухне."}
               explain: "Voy a calentar la sopa en la cocina. — Я сейчас разогрею суп на кухне."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "¿Quiere agua con gas o sin gas?"
-              q: "Какой перевод подходит?"
-              options: "Вам воду с газом или без газа? | Этот хлеб ещё свежий и мягкий. | Я хочу свежевыжатый апельсиновый сок."
-              noaudio: {"q": "Прочитайте: «¿Quiere agua con gas o sin gas?» Какой перевод подходит?", "options": "Вам воду с газом или без газа? | Этот хлеб ещё свежий и мягкий. | Я хочу свежевыжатый апельсиновый сок."}
+              q: "¿Quiere ___ con gas o sin gas?"
+              a: "agua"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: ¿Quiere ___ con gas o sin gas? — Вам воду с газом или без газа?", "a": "agua", "format": "Одно слово"}
               explain: "¿Quiere agua con gas o sin gas? — Вам воду с газом или без газа?"
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Este pan todavía está fresco y blando."
-              q: "Какой перевод подходит?"
-              options: "Этот хлеб ещё свежий и мягкий. | Я хочу свежевыжатый апельсиновый сок. | Вчерашний ужин был отличным."
-              noaudio: {"q": "Прочитайте: «Este pan todavía está fresco y blando.» Какой перевод подходит?", "options": "Этот хлеб ещё свежий и мягкий. | Я хочу свежевыжатый апельсиновый сок. | Вчерашний ужин был отличным."}
+              q: "Какое слово прозвучало в записи?"
+              options: "todavía | naranja | cocina"
+              noaudio: {"q": "Выберите пропущенное слово: Este pan ___ está fresco y blando. — Этот хлеб ещё свежий и мягкий.", "options": "todavía | naranja | cocina"}
               explain: "Este pan todavía está fresco y blando. — Этот хлеб ещё свежий и мягкий."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Quiero un zumo de naranja natural."
               q: "Какой перевод подходит?"
-              options: "Я хочу свежевыжатый апельсиновый сок. | Вчерашний ужин был отличным. | Сегодня очень хорошая скидка на клубнику."
-              noaudio: {"q": "Прочитайте: «Quiero un zumo de naranja natural.» Какой перевод подходит?", "options": "Я хочу свежевыжатый апельсиновый сок. | Вчерашний ужин был отличным. | Сегодня очень хорошая скидка на клубнику."}
+              options: "Я хочу свежевыжатый апельсиновый сок. | Я хочу свежевыжатый лимонный сок. | Я хочу свежевыжатый яблочный сок."
+              noaudio: {"q": "Прочитайте: «Quiero un zumo de naranja natural.» Какой перевод подходит?", "options": "Я хочу свежевыжатый апельсиновый сок. | Я хочу свежевыжатый лимонный сок. | Я хочу свежевыжатый яблочный сок."}
               explain: "Quiero un zumo de naranja natural. — Я хочу свежевыжатый апельсиновый сок."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "La cena de ayer fue excelente."
-              q: "Какой перевод подходит?"
-              options: "Вчерашний ужин был отличным. | Сегодня очень хорошая скидка на клубнику. | В этом месяце я буду сидеть на диете без сахара."
-              noaudio: {"q": "Прочитайте: «La cena de ayer fue excelente.» Какой перевод подходит?", "options": "Вчерашний ужин был отличным. | Сегодня очень хорошая скидка на клубнику. | В этом месяце я буду сидеть на диете без сахара."}
+              q: "La cena de ayer fue ___."
+              a: "excelente"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: La cena de ayer fue ___. — Вчерашний ужин был отличным.", "a": "excelente", "format": "Одно слово"}
               explain: "La cena de ayer fue excelente. — Вчерашний ужин был отличным."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Hoy hay una oferta muy buena de fresas."
-              q: "Какой перевод подходит?"
-              options: "Сегодня очень хорошая скидка на клубнику. | В этом месяце я буду сидеть на диете без сахара. | Взвесьте мне эти помидоры, пожалуйста?"
-              noaudio: {"q": "Прочитайте: «Hoy hay una oferta muy buena de fresas.» Какой перевод подходит?", "options": "Сегодня очень хорошая скидка на клубнику. | В этом месяце я буду сидеть на диете без сахара. | Взвесьте мне эти помидоры, пожалуйста?"}
+              q: "Какое слово прозвучало в записи?"
+              options: "oferta | dieta | cocina"
+              noaudio: {"q": "Выберите пропущенное слово: Hoy hay una ___ muy buena de fresas. — Сегодня очень хорошая скидка на клубнику.", "options": "oferta | dieta | cocina"}
               explain: "Hoy hay una oferta muy buena de fresas. — Сегодня очень хорошая скидка на клубнику."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Este mes voy a seguir una dieta sin azúcar."
               q: "Какой перевод подходит?"
-              options: "В этом месяце я буду сидеть на диете без сахара. | Взвесьте мне эти помидоры, пожалуйста? | Я сейчас разогрею суп на кухне."
-              noaudio: {"q": "Прочитайте: «Este mes voy a seguir una dieta sin azúcar.» Какой перевод подходит?", "options": "В этом месяце я буду сидеть на диете без сахара. | Взвесьте мне эти помидоры, пожалуйста? | Я сейчас разогрею суп на кухне."}
+              options: "В этом месяце я буду сидеть на диете без сахара. | В этом месяце я буду сидеть на диете без соли. | В этом месяце я буду сидеть на диете без мяса."
+              noaudio: {"q": "Прочитайте: «Este mes voy a seguir una dieta sin azúcar.» Какой перевод подходит?", "options": "В этом месяце я буду сидеть на диете без сахара. | В этом месяце я буду сидеть на диете без соли. | В этом месяце я буду сидеть на диете без мяса."}
               explain: "Este mes voy a seguir una dieta sin azúcar. — В этом месяце я буду сидеть на диете без сахара."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "¿Me pesa estos tomates, por favor?"
-              q: "Какой перевод подходит?"
-              options: "Взвесьте мне эти помидоры, пожалуйста? | Я сейчас разогрею суп на кухне. | Вам воду с газом или без газа?"
-              noaudio: {"q": "Прочитайте: «¿Me pesa estos tomates, por favor?» Какой перевод подходит?", "options": "Взвесьте мне эти помидоры, пожалуйста? | Я сейчас разогрею суп на кухне. | Вам воду с газом или без газа?"}
+              q: "¿Me pesa estos ___, por favor?"
+              a: "tomates"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: ¿Me pesa estos ___, por favor? — Взвесьте мне эти помидоры, пожалуйста?", "a": "tomates", "format": "Одно слово"}
               explain: "¿Me pesa estos tomates, por favor? — Взвесьте мне эти помидоры, пожалуйста?"
 
   - id: quiz

@@ -715,47 +715,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Tiene la nariz pequeña."
               q: "Какой перевод подходит?"
-              options: "У него маленький нос. | У него маленький рот. | Уши маленькие."
-              noaudio: {"q": "Прочитайте: «Tiene la nariz pequeña.» Какой перевод подходит?", "options": "У него маленький нос. | У него маленький рот. | Уши маленькие."}
+              options: "У него маленький нос. | У него большой нос. | У него маленький рот."
+              noaudio: {"q": "Прочитайте: «Tiene la nariz pequeña.» Какой перевод подходит?", "options": "У него маленький нос. | У него большой нос. | У него маленький рот."}
               explain: "Tiene la nariz pequeña. — У него маленький нос."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Tiene la boca pequeña."
-              q: "Какой перевод подходит?"
-              options: "У него маленький рот. | Уши маленькие. | У неё длинные пальцы."
-              noaudio: {"q": "Прочитайте: «Tiene la boca pequeña.» Какой перевод подходит?", "options": "У него маленький рот. | Уши маленькие. | У неё длинные пальцы."}
+              q: "Tiene la ___ pequeña."
+              a: "boca"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Tiene la ___ pequeña. — У него маленький рот.", "a": "boca", "format": "Одно слово"}
               explain: "Tiene la boca pequeña. — У него маленький рот."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Las orejas son pequeñas."
-              q: "Какой перевод подходит?"
-              options: "Уши маленькие. | У неё длинные пальцы. | Моему племяннику пять лет."
-              noaudio: {"q": "Прочитайте: «Las orejas son pequeñas.» Какой перевод подходит?", "options": "Уши маленькие. | У неё длинные пальцы. | Моему племяннику пять лет."}
+              q: "Какое слово прозвучало в записи?"
+              options: "pequeñas | buenas | abuelos"
+              noaudio: {"q": "Выберите пропущенное слово: Las orejas son ___. — Уши маленькие.", "options": "pequeñas | buenas | abuelos"}
               explain: "Las orejas son pequeñas. — Уши маленькие."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Tiene los dedos largos."
               q: "Какой перевод подходит?"
-              options: "У неё длинные пальцы. | Моему племяннику пять лет. | У моих дедушки и бабушки трое внуков."
-              noaudio: {"q": "Прочитайте: «Tiene los dedos largos.» Какой перевод подходит?", "options": "У неё длинные пальцы. | Моему племяннику пять лет. | У моих дедушки и бабушки трое внуков."}
+              options: "У неё длинные пальцы. | У неё короткие пальцы. | У неё длинные руки."
+              noaudio: {"q": "Прочитайте: «Tiene los dedos largos.» Какой перевод подходит?", "options": "У неё длинные пальцы. | У неё короткие пальцы. | У неё длинные руки."}
               explain: "Tiene los dedos largos. — У неё длинные пальцы."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Mi sobrino tiene cinco años."
-              q: "Какой перевод подходит?"
-              options: "Моему племяннику пять лет. | У моих дедушки и бабушки трое внуков. | Добрый день, сеньорита."
-              noaudio: {"q": "Прочитайте: «Mi sobrino tiene cinco años.» Какой перевод подходит?", "options": "Моему племяннику пять лет. | У моих дедушки и бабушки трое внуков. | Добрый день, сеньорита."}
+              q: "Mi ___ tiene cinco años."
+              a: "sobrino"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Mi ___ tiene cinco años. — Моему племяннику пять лет.", "a": "sobrino", "format": "Одно слово"}
               explain: "Mi sobrino tiene cinco años. — Моему племяннику пять лет."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Mis abuelos tienen tres nietos."
-              q: "Какой перевод подходит?"
-              options: "У моих дедушки и бабушки трое внуков. | Добрый день, сеньорита. | Как описать твоего друга?"
-              noaudio: {"q": "Прочитайте: «Mis abuelos tienen tres nietos.» Какой перевод подходит?", "options": "У моих дедушки и бабушки трое внуков. | Добрый день, сеньорита. | Как описать твоего друга?"}
+              q: "Какое слово прозвучало в записи?"
+              options: "abuelos | largos | dedos"
+              noaudio: {"q": "Выберите пропущенное слово: Mis ___ tienen tres nietos. — У моих дедушки и бабушки трое внуков.", "options": "abuelos | largos | dedos"}
               explain: "Mis abuelos tienen tres nietos. — У моих дедушки и бабушки трое внуков."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Buenas tardes, señorita."
               q: "Какой перевод подходит?"
-              options: "Добрый день, сеньорита. | Как описать твоего друга? | У него маленький нос."
-              noaudio: {"q": "Прочитайте: «Buenas tardes, señorita.» Какой перевод подходит?", "options": "Добрый день, сеньорита. | Как описать твоего друга? | У него маленький нос."}
+              options: "Добрый день, сеньорита. | Доброе утро, сеньорита. | Спокойной ночи, сеньорита."
+              noaudio: {"q": "Прочитайте: «Buenas tardes, señorita.» Какой перевод подходит?", "options": "Добрый день, сеньорита. | Доброе утро, сеньорита. | Спокойной ночи, сеньорита."}
               explain: "Buenas tardes, señorita. — Добрый день, сеньорита."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "¿Cómo describir a tu amigo?"
-              q: "Какой перевод подходит?"
-              options: "Как описать твоего друга? | У него маленький нос. | У него маленький рот."
-              noaudio: {"q": "Прочитайте: «¿Cómo describir a tu amigo?» Какой перевод подходит?", "options": "Как описать твоего друга? | У него маленький нос. | У него маленький рот."}
+              q: "¿Cómo ___ a tu amigo?"
+              a: "describir"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: ¿Cómo ___ a tu amigo? — Как описать твоего друга?", "a": "describir", "format": "Одно слово"}
               explain: "¿Cómo describir a tu amigo? — Как описать твоего друга?"
 
   - id: repaso_familia_1
@@ -832,47 +870,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Mi hermano es muy fuerte."
               q: "Какой перевод подходит?"
-              options: "Мой брат очень сильный. | Кот толстый. | Он не некрасивый, он красивый."
-              noaudio: {"q": "Прочитайте: «Mi hermano es muy fuerte.» Какой перевод подходит?", "options": "Мой брат очень сильный. | Кот толстый. | Он не некрасивый, он красивый."}
+              options: "Мой брат очень сильный. | Мой брат очень высокий. | Мой брат очень слабый."
+              noaudio: {"q": "Прочитайте: «Mi hermano es muy fuerte.» Какой перевод подходит?", "options": "Мой брат очень сильный. | Мой брат очень высокий. | Мой брат очень слабый."}
               explain: "Mi hermano es muy fuerte. — Мой брат очень сильный."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "El gato está gordo."
-              q: "Какой перевод подходит?"
-              options: "Кот толстый. | Он не некрасивый, он красивый. | Пабло очень остроумный."
-              noaudio: {"q": "Прочитайте: «El gato está gordo.» Какой перевод подходит?", "options": "Кот толстый. | Он не некрасивый, он красивый. | Пабло очень остроумный."}
+              q: "El gato está ___."
+              a: "gordo"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: El gato está ___. — Кот толстый.", "a": "gordo", "format": "Одно слово"}
               explain: "El gato está gordo. — Кот толстый."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "No es feo, es guapo."
-              q: "Какой перевод подходит?"
-              options: "Он не некрасивый, он красивый. | Пабло очень остроумный. | Мой дядя холост."
-              noaudio: {"q": "Прочитайте: «No es feo, es guapo.» Какой перевод подходит?", "options": "Он не некрасивый, он красивый. | Пабло очень остроумный. | Мой дядя холост."}
+              q: "Какое слово прозвучало в записи?"
+              options: "guapo | pablo | libro"
+              noaudio: {"q": "Выберите пропущенное слово: No es feo, es ___. — Он не некрасивый, он красивый.", "options": "guapo | pablo | libro"}
               explain: "No es feo, es guapo. — Он не некрасивый, он красивый."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Pablo es muy gracioso."
               q: "Какой перевод подходит?"
-              options: "Пабло очень остроумный. | Мой дядя холост. | Это замечательный человек."
-              noaudio: {"q": "Прочитайте: «Pablo es muy gracioso.» Какой перевод подходит?", "options": "Пабло очень остроумный. | Мой дядя холост. | Это замечательный человек."}
+              options: "Пабло очень остроумный. | Пабло очень серьёзный. | Пабло очень спокойный."
+              noaudio: {"q": "Прочитайте: «Pablo es muy gracioso.» Какой перевод подходит?", "options": "Пабло очень остроумный. | Пабло очень серьёзный. | Пабло очень спокойный."}
               explain: "Pablo es muy gracioso. — Пабло очень остроумный."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Mi tío es soltero."
-              q: "Какой перевод подходит?"
-              options: "Мой дядя холост. | Это замечательный человек. | Это чудесная книга."
-              noaudio: {"q": "Прочитайте: «Mi tío es soltero.» Какой перевод подходит?", "options": "Мой дядя холост. | Это замечательный человек. | Это чудесная книга."}
+              q: "Mi tío es ___."
+              a: "soltero"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Mi tío es ___. — Мой дядя холост.", "a": "soltero", "format": "Одно слово"}
               explain: "Mi tío es soltero. — Мой дядя холост."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Es una persona estupenda."
-              q: "Какой перевод подходит?"
-              options: "Это замечательный человек. | Это чудесная книга. | Это обычный человек."
-              noaudio: {"q": "Прочитайте: «Es una persona estupenda.» Какой перевод подходит?", "options": "Это замечательный человек. | Это чудесная книга. | Это обычный человек."}
+              q: "Какое слово прозвучало в записи?"
+              options: "estupenda | gracioso | fantástico"
+              noaudio: {"q": "Выберите пропущенное слово: Es una persona ___. — Это замечательный человек.", "options": "estupenda | gracioso | fantástico"}
               explain: "Es una persona estupenda. — Это замечательный человек."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Es un libro fantástico."
               q: "Какой перевод подходит?"
-              options: "Это чудесная книга. | Это обычный человек. | Мой брат очень сильный."
-              noaudio: {"q": "Прочитайте: «Es un libro fantástico.» Какой перевод подходит?", "options": "Это чудесная книга. | Это обычный человек. | Мой брат очень сильный."}
+              options: "Это чудесная книга. | Это скучная книга. | Это трудная книга."
+              noaudio: {"q": "Прочитайте: «Es un libro fantástico.» Какой перевод подходит?", "options": "Это чудесная книга. | Это скучная книга. | Это трудная книга."}
               explain: "Es un libro fantástico. — Это чудесная книга."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Es una persona normal."
-              q: "Какой перевод подходит?"
-              options: "Это обычный человек. | Мой брат очень сильный. | Кот толстый."
-              noaudio: {"q": "Прочитайте: «Es una persona normal.» Какой перевод подходит?", "options": "Это обычный человек. | Мой брат очень сильный. | Кот толстый."}
+              q: "Es una persona ___."
+              a: "normal"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Es una persona ___. — Это обычный человек.", "a": "normal", "format": "Одно слово"}
               explain: "Es una persona normal. — Это обычный человек."
 
   - id: reading_descripcion

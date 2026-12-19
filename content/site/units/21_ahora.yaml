@@ -194,22 +194,33 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Ahora mismo estoy en casa."
               q: "Какой перевод подходит?"
-              options: "Я прямо сейчас дома. | В данный момент я не могу говорить. | Мне нужно подождать."
-              noaudio: {"q": "Прочитайте: «Ahora mismo estoy en casa.» Какой перевод подходит?", "options": "Я прямо сейчас дома. | В данный момент я не могу говорить. | Мне нужно подождать."}
+              options: "Я прямо сейчас дома. | Я прямо сейчас на работе. | Я прямо сейчас в школе."
+              noaudio: {"q": "Прочитайте: «Ahora mismo estoy en casa.» Какой перевод подходит?", "options": "Я прямо сейчас дома. | Я прямо сейчас на работе. | Я прямо сейчас в школе."}
               explain: "Ahora mismo estoy en casa. — Я прямо сейчас дома."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "En este momento no puedo hablar."
-              q: "Какой перевод подходит?"
-              options: "В данный момент я не могу говорить. | Мне нужно подождать. | Я прямо сейчас дома."
-              noaudio: {"q": "Прочитайте: «En este momento no puedo hablar.» Какой перевод подходит?", "options": "В данный момент я не могу говорить. | Мне нужно подождать. | Я прямо сейчас дома."}
+              q: "En este ___ no puedo hablar."
+              a: "momento"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: En este ___ no puedo hablar. — В данный момент я не могу говорить.", "a": "momento", "format": "Одно слово"}
               explain: "En este momento no puedo hablar. — В данный момент я не могу говорить."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Tengo que esperar."
-              q: "Какой перевод подходит?"
-              options: "Мне нужно подождать. | Я прямо сейчас дома. | В данный момент я не могу говорить."
-              noaudio: {"q": "Прочитайте: «Tengo que esperar.» Какой перевод подходит?", "options": "Мне нужно подождать. | Я прямо сейчас дома. | В данный момент я не могу говорить."}
+              q: "Какое слово прозвучало в записи?"
+              options: "esperar | hablar | mismo"
+              noaudio: {"q": "Выберите пропущенное слово: Tengo que ___. — Мне нужно подождать.", "options": "esperar | hablar | mismo"}
               explain: "Tengo que esperar. — Мне нужно подождать."
 
   - id: repaso_salud_1

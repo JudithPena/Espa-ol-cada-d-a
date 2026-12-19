@@ -183,7 +183,7 @@ lessons:
           rule: se_pasiva
           items:
             - q: "В Испании ужинают очень поздно."
-              a: "En España se cena muy tarde"
+              a: "En España se cena muy tarde | Se cena muy tarde en España"
               explain: "Se cena — «ужинают»."
             - q: "В Мексике говорят «celular»."
               a: "En México se dice celular | En México se dice «celular»"
@@ -934,47 +934,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "En Madrid visitamos el museo nacional de arte."
               q: "Какой перевод подходит?"
-              options: "В Мадриде мы посетили национальный музей искусства. | Мой лучший друг мадридец, он родился в центре. | Андалусская кухня известна во всём мире."
-              noaudio: {"q": "Прочитайте: «En Madrid visitamos el museo nacional de arte.» Какой перевод подходит?", "options": "В Мадриде мы посетили национальный музей искусства. | Мой лучший друг мадридец, он родился в центре. | Андалусская кухня известна во всём мире."}
+              options: "В Мадриде мы посетили национальный музей искусства. | В Мадриде мы посетили национальный исторический музей. | В Мадриде мы посетили национальный музей науки."
+              noaudio: {"q": "Прочитайте: «En Madrid visitamos el museo nacional de arte.» Какой перевод подходит?", "options": "В Мадриде мы посетили национальный музей искусства. | В Мадриде мы посетили национальный исторический музей. | В Мадриде мы посетили национальный музей науки."}
               explain: "En Madrid visitamos el museo nacional de arte. — В Мадриде мы посетили национальный музей искусства."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Mi mejor amigo es madrileño, nació en el centro."
-              q: "Какой перевод подходит?"
-              options: "Мой лучший друг мадридец, он родился в центре. | Андалусская кухня известна во всём мире. | В Барселоне говорят по-испански и по-каталански."
-              noaudio: {"q": "Прочитайте: «Mi mejor amigo es madrileño, nació en el centro.» Какой перевод подходит?", "options": "Мой лучший друг мадридец, он родился в центре. | Андалусская кухня известна во всём мире. | В Барселоне говорят по-испански и по-каталански."}
+              q: "Mi mejor amigo es ___, nació en el centro."
+              a: "madrileño"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Mi mejor amigo es ___, nació en el centro. — Мой лучший друг мадридец, он родился в центре.", "a": "madrileño", "format": "Одно слово"}
               explain: "Mi mejor amigo es madrileño, nació en el centro. — Мой лучший друг мадридец, он родился в центре."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "La cocina andaluza es famosa en todo el mundo."
-              q: "Какой перевод подходит?"
-              options: "Андалусская кухня известна во всём мире. | В Барселоне говорят по-испански и по-каталански. | Я обожаю южноамериканскую литературу."
-              noaudio: {"q": "Прочитайте: «La cocina andaluza es famosa en todo el mundo.» Какой перевод подходит?", "options": "Андалусская кухня известна во всём мире. | В Барселоне говорят по-испански и по-каталански. | Я обожаю южноамериканскую литературу."}
+              q: "Какое слово прозвучало в записи?"
+              options: "andaluza | mezquita | historia"
+              noaudio: {"q": "Выберите пропущенное слово: La cocina ___ es famosa en todo el mundo. — Андалусская кухня известна во всём мире.", "options": "andaluza | mezquita | historia"}
               explain: "La cocina andaluza es famosa en todo el mundo. — Андалусская кухня известна во всём мире."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "En Barcelona se habla español y catalán."
               q: "Какой перевод подходит?"
-              options: "В Барселоне говорят по-испански и по-каталански. | Я обожаю южноамериканскую литературу. | В моей группе испанского есть студент из США."
-              noaudio: {"q": "Прочитайте: «En Barcelona se habla español y catalán.» Какой перевод подходит?", "options": "В Барселоне говорят по-испански и по-каталански. | Я обожаю южноамериканскую литературу. | В моей группе испанского есть студент из США."}
+              options: "В Барселоне говорят по-испански и по-каталански. | В Барселоне говорят по-испански и по-французски. | В Барселоне говорят по-испански и по-португальски."
+              noaudio: {"q": "Прочитайте: «En Barcelona se habla español y catalán.» Какой перевод подходит?", "options": "В Барселоне говорят по-испански и по-каталански. | В Барселоне говорят по-испански и по-французски. | В Барселоне говорят по-испански и по-португальски."}
               explain: "En Barcelona se habla español y catalán. — В Барселоне говорят по-испански и по-каталански."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Me encanta la literatura sudamericana."
-              q: "Какой перевод подходит?"
-              options: "Я обожаю южноамериканскую литературу. | В моей группе испанского есть студент из США. | Мечеть Кордовы показывает арабскую историю Испании."
-              noaudio: {"q": "Прочитайте: «Me encanta la literatura sudamericana.» Какой перевод подходит?", "options": "Я обожаю южноамериканскую литературу. | В моей группе испанского есть студент из США. | Мечеть Кордовы показывает арабскую историю Испании."}
+              q: "Me encanta la literatura ___."
+              a: "sudamericana"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Me encanta la literatura ___. — Я обожаю южноамериканскую литературу.", "a": "sudamericana", "format": "Одно слово"}
               explain: "Me encanta la literatura sudamericana. — Я обожаю южноамериканскую литературу."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "En mi clase de español hay un estudiante norteamericano."
-              q: "Какой перевод подходит?"
-              options: "В моей группе испанского есть студент из США. | Мечеть Кордовы показывает арабскую историю Испании. | Вчера мы ужинали в очень остром индийском ресторане."
-              noaudio: {"q": "Прочитайте: «En mi clase de español hay un estudiante norteamericano.» Какой перевод подходит?", "options": "В моей группе испанского есть студент из США. | Мечеть Кордовы показывает арабскую историю Испании. | Вчера мы ужинали в очень остром индийском ресторане."}
+              q: "Какое слово прозвучало в записи?"
+              options: "norteamericano | centro | museo"
+              noaudio: {"q": "Выберите пропущенное слово: En mi clase de español hay un estudiante ___. — В моей группе испанского есть студент из США.", "options": "norteamericano | centro | museo"}
               explain: "En mi clase de español hay un estudiante norteamericano. — В моей группе испанского есть студент из США."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "La Mezquita de Córdoba muestra la historia árabe de España."
               q: "Какой перевод подходит?"
-              options: "Мечеть Кордовы показывает арабскую историю Испании. | Вчера мы ужинали в очень остром индийском ресторане. | В Мадриде мы посетили национальный музей искусства."
-              noaudio: {"q": "Прочитайте: «La Mezquita de Córdoba muestra la historia árabe de España.» Какой перевод подходит?", "options": "Мечеть Кордовы показывает арабскую историю Испании. | Вчера мы ужинали в очень остром индийском ресторане. | В Мадриде мы посетили национальный музей искусства."}
+              options: "Мечеть Кордовы показывает арабскую историю Испании. | Мечеть Кордовы показывает римскую историю Испании. | Мечеть Кордовы показывает современную историю Испании."
+              noaudio: {"q": "Прочитайте: «La Mezquita de Córdoba muestra la historia árabe de España.» Какой перевод подходит?", "options": "Мечеть Кордовы показывает арабскую историю Испании. | Мечеть Кордовы показывает римскую историю Испании. | Мечеть Кордовы показывает современную историю Испании."}
               explain: "La Mezquita de Córdoba muestra la historia árabe de España. — Мечеть Кордовы показывает арабскую историю Испании."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Ayer cenamos en un restaurante indio muy picante."
-              q: "Какой перевод подходит?"
-              options: "Вчера мы ужинали в очень остром индийском ресторане. | В Мадриде мы посетили национальный музей искусства. | Мой лучший друг мадридец, он родился в центре."
-              noaudio: {"q": "Прочитайте: «Ayer cenamos en un restaurante indio muy picante.» Какой перевод подходит?", "options": "Вчера мы ужинали в очень остром индийском ресторане. | В Мадриде мы посетили национальный музей искусства. | Мой лучший друг мадридец, он родился в центре."}
+              q: "Ayer cenamos en un ___ indio muy picante."
+              a: "restaurante"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Ayer cenamos en un ___ indio muy picante. — Вчера мы ужинали в очень остром индийском ресторане.", "a": "restaurante", "format": "Одно слово"}
               explain: "Ayer cenamos en un restaurante indio muy picante. — Вчера мы ужинали в очень остром индийском ресторане."
 
   - id: repaso_planes_deseos_1
@@ -1119,37 +1157,64 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "El chocolate suizo es famoso en todo el mundo."
               q: "Какой перевод подходит?"
-              options: "Швейцарский шоколад известен во всём мире. | Летом я обожаю греческий салат. | Мой сосед румын и чудесно говорит по-испански."
-              noaudio: {"q": "Прочитайте: «El chocolate suizo es famoso en todo el mundo.» Какой перевод подходит?", "options": "Швейцарский шоколад известен во всём мире. | Летом я обожаю греческий салат. | Мой сосед румын и чудесно говорит по-испански."}
+              options: "Швейцарский шоколад известен во всём мире. | Бельгийский шоколад известен во всём мире. | Испанский шоколад известен во всём мире."
+              noaudio: {"q": "Прочитайте: «El chocolate suizo es famoso en todo el mundo.» Какой перевод подходит?", "options": "Швейцарский шоколад известен во всём мире. | Бельгийский шоколад известен во всём мире. | Испанский шоколад известен во всём мире."}
               explain: "El chocolate suizo es famoso en todo el mundo. — Швейцарский шоколад известен во всём мире."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Me encanta la ensalada griega en verano."
-              q: "Какой перевод подходит?"
-              options: "Летом я обожаю греческий салат. | Мой сосед румын и чудесно говорит по-испански. | Река Нил — одна из самых длинных рек в мире."
-              noaudio: {"q": "Прочитайте: «Me encanta la ensalada griega en verano.» Какой перевод подходит?", "options": "Летом я обожаю греческий салат. | Мой сосед румын и чудесно говорит по-испански. | Река Нил — одна из самых длинных рек в мире."}
+              q: "Me encanta la ___ griega en verano."
+              a: "ensalada"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Me encanta la ___ griega en verano. — Летом я обожаю греческий салат.", "a": "ensalada", "format": "Одно слово"}
               explain: "Me encanta la ensalada griega en verano. — Летом я обожаю греческий салат."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Mi vecino es rumano y habla español de maravilla."
-              q: "Какой перевод подходит?"
-              options: "Мой сосед румын и чудесно говорит по-испански. | Река Нил — одна из самых длинных рек в мире. | Гора Эверест — самая высокая гора на планете."
-              noaudio: {"q": "Прочитайте: «Mi vecino es rumano y habla español de maravilla.» Какой перевод подходит?", "options": "Мой сосед румын и чудесно говорит по-испански. | Река Нил — одна из самых длинных рек в мире. | Гора Эверест — самая высокая гора на планете."}
+              q: "Какое слово прозвучало в записи?"
+              options: "maravilla | colombia | mediodía"
+              noaudio: {"q": "Выберите пропущенное слово: Mi vecino es rumano y habla español de ___. — Мой сосед румын и чудесно говорит по-испански.", "options": "maravilla | colombia | mediodía"}
               explain: "Mi vecino es rumano y habla español de maravilla. — Мой сосед румын и чудесно говорит по-испански."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "El río Nilo es uno de los ríos más largos del mundo."
               q: "Какой перевод подходит?"
-              options: "Река Нил — одна из самых длинных рек в мире. | Гора Эверест — самая высокая гора на планете. | В Мексике и Колумбии дневной обед называется almuerzo."
-              noaudio: {"q": "Прочитайте: «El río Nilo es uno de los ríos más largos del mundo.» Какой перевод подходит?", "options": "Река Нил — одна из самых длинных рек в мире. | Гора Эверест — самая высокая гора на планете. | В Мексике и Колумбии дневной обед называется almuerzo."}
+              options: "Река Нил — одна из самых длинных рек в мире. | Река Нил — одна из самых коротких рек в мире. | Река Нил — одна из самых холодных рек в мире."
+              noaudio: {"q": "Прочитайте: «El río Nilo es uno de los ríos más largos del mundo.» Какой перевод подходит?", "options": "Река Нил — одна из самых длинных рек в мире. | Река Нил — одна из самых коротких рек в мире. | Река Нил — одна из самых холодных рек в мире."}
               explain: "El río Nilo es uno de los ríos más largos del mundo. — Река Нил — одна из самых длинных рек в мире."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "El monte Everest es la montaña más alta del planeta."
-              q: "Какой перевод подходит?"
-              options: "Гора Эверест — самая высокая гора на планете. | В Мексике и Колумбии дневной обед называется almuerzo. | Швейцарский шоколад известен во всём мире."
-              noaudio: {"q": "Прочитайте: «El monte Everest es la montaña más alta del planeta.» Какой перевод подходит?", "options": "Гора Эверест — самая высокая гора на планете. | В Мексике и Колумбии дневной обед называется almuerzo. | Швейцарский шоколад известен во всём мире."}
+              q: "El monte Everest es la ___ más alta del planeta."
+              a: "montaña"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: El monte Everest es la ___ más alta del planeta. — Гора Эверест — самая высокая гора на планете.", "a": "montaña", "format": "Одно слово"}
               explain: "El monte Everest es la montaña más alta del planeta. — Гора Эверест — самая высокая гора на планете."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "En México y Colombia la comida del mediodía se llama almuerzo."
-              q: "Какой перевод подходит?"
-              options: "В Мексике и Колумбии дневной обед называется almuerzo. | Швейцарский шоколад известен во всём мире. | Летом я обожаю греческий салат."
-              noaudio: {"q": "Прочитайте: «En México y Colombia la comida del mediodía se llama almuerzo.» Какой перевод подходит?", "options": "В Мексике и Колумбии дневной обед называется almuerzo. | Швейцарский шоколад известен во всём мире. | Летом я обожаю греческий салат."}
+              q: "Какое слово прозвучало в записи?"
+              options: "mediodía | encanta | planeta"
+              noaudio: {"q": "Выберите пропущенное слово: En México y Colombia la comida del ___ se llama almuerzo. — В Мексике и Колумбии дневной обед называется almuerzo.", "options": "mediodía | encanta | planeta"}
               explain: "En México y Colombia la comida del mediodía se llama almuerzo. — В Мексике и Колумбии дневной обед называется almuerzo."
 
   - id: repaso_planes_deseos_3
@@ -1305,30 +1370,47 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "En México al camarero se le llama mesero."
               q: "Какой перевод подходит?"
-              options: "В Мексике официанта называют mesero. | В Аргентине мы ели вкуснейший шоколадный торт. | Убери молоко в холодильник, пожалуйста."
-              noaudio: {"q": "Прочитайте: «En México al camarero se le llama mesero.» Какой перевод подходит?", "options": "В Мексике официанта называют mesero. | В Аргентине мы ели вкуснейший шоколадный торт. | Убери молоко в холодильник, пожалуйста."}
+              options: "В Мексике официанта называют mesero. | В Мексике повара называют mesero. | В Мексике продавца называют mesero."
+              noaudio: {"q": "Прочитайте: «En México al camarero se le llama mesero.» Какой перевод подходит?", "options": "В Мексике официанта называют mesero. | В Мексике повара называют mesero. | В Мексике продавца называют mesero."}
               explain: "En México al camarero se le llama mesero. — В Мексике официанта называют mesero."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "En Argentina comimos una torta de chocolate riquísima."
-              q: "Какой перевод подходит?"
-              options: "В Аргентине мы ели вкуснейший шоколадный торт. | Убери молоко в холодильник, пожалуйста. | В Мексике говорят refrigerador вместо nevera."
-              noaudio: {"q": "Прочитайте: «En Argentina comimos una torta de chocolate riquísima.» Какой перевод подходит?", "options": "В Аргентине мы ели вкуснейший шоколадный торт. | Убери молоко в холодильник, пожалуйста. | В Мексике говорят refrigerador вместо nevera."}
+              q: "En Argentina comimos una torta de ___ riquísima."
+              a: "chocolate"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: En Argentina comimos una torta de ___ riquísima. — В Аргентине мы ели вкуснейший шоколадный торт.", "a": "chocolate", "format": "Одно слово"}
               explain: "En Argentina comimos una torta de chocolate riquísima. — В Аргентине мы ели вкуснейший шоколадный торт."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Guarda la leche en la heladera, por favor."
-              q: "Какой перевод подходит?"
-              options: "Убери молоко в холодильник, пожалуйста. | В Мексике говорят refrigerador вместо nevera. | В Мексике официанта называют mesero."
-              noaudio: {"q": "Прочитайте: «Guarda la leche en la heladera, por favor.» Какой перевод подходит?", "options": "Убери молоко в холодильник, пожалуйста. | В Мексике говорят refrigerador вместо nevera. | В Мексике официанта называют mesero."}
+              q: "Какое слово прозвучало в записи?"
+              options: "heladera | nevera | argentina"
+              noaudio: {"q": "Выберите пропущенное слово: Guarda la leche en la ___, por favor. — Убери молоко в холодильник, пожалуйста.", "options": "heladera | nevera | argentina"}
               explain: "Guarda la leche en la heladera, por favor. — Убери молоко в холодильник, пожалуйста."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "En México dicen refrigerador en lugar de nevera."
               q: "Какой перевод подходит?"
-              options: "В Мексике говорят refrigerador вместо nevera. | В Мексике официанта называют mesero. | В Аргентине мы ели вкуснейший шоколадный торт."
-              noaudio: {"q": "Прочитайте: «En México dicen refrigerador en lugar de nevera.» Какой перевод подходит?", "options": "В Мексике говорят refrigerador вместо nevera. | В Мексике официанта называют mesero. | В Аргентине мы ели вкуснейший шоколадный торт."}
+              options: "В Мексике говорят refrigerador вместо nevera. | В Мексике говорят nevera вместо refrigerador. | В Мексике говорят ordenador вместо computadora."
+              noaudio: {"q": "Прочитайте: «En México dicen refrigerador en lugar de nevera.» Какой перевод подходит?", "options": "В Мексике говорят refrigerador вместо nevera. | В Мексике говорят nevera вместо refrigerador. | В Мексике говорят ordenador вместо computadora."}
               explain: "En México dicen refrigerador en lugar de nevera. — В Мексике говорят refrigerador вместо nevera."
 
   - id: quiz
+    allow: [mejicano]  # только в допустимых ответах
     kind: quiz
     title: "Тест: El mundo hispano"
     goal: проверить цели темы — испанский в разных странах, se come, география, национальности и времена
@@ -1394,7 +1476,7 @@ lessons:
               a: "Mi ciudad está en el norte del país | Mi ciudad está en el norte de mi país"
               skill: geografia
             - q: "Вчера мы ужинали в мексиканском ресторане."
-              a: "Ayer cenamos en un restaurante mexicano"
+              a: "Ayer cenamos en un restaurante mexicano | Cenamos en un restaurante mexicano ayer | Ayer nosotros cenamos en un restaurante mexicano | Nosotros cenamos ayer en un restaurante mexicano | Nosotros cenamos en un restaurante mexicano ayer | Ayer cenamos en un restaurante mejicano"
               skill: tiempos_a2
               mistakes:
                 "ayer hemos cenado en un restaurante mexicano": "Ayer — indefinido: **cenamos**."

@@ -223,7 +223,7 @@ lessons:
           rule: de
           items:
             - q: "Это самое элегантное платье в магазине."
-              a: "Es el vestido más elegante de la tienda"
+              a: "Es el vestido más elegante de la tienda | Este es el vestido más elegante de la tienda"
               explain: "Самый — el más…; в магазине — de la tienda."
               mistakes:
                 "es el vestido más elegante en la tienda": "После «самый» — **de**: de la tienda."
@@ -302,7 +302,7 @@ lessons:
               a: "Los negros"
               explain: "Los pantalones → los negros."
             - q: "Мне нравится та, что в полоску (о рубашке)."
-              a: "Me gusta la de rayas"
+              a: "Me gusta la de rayas | A mí me gusta la de rayas | Me gusta la camisa de rayas"
               explain: "La camisa → la de rayas."
       - choose:
           title: Послушайте
@@ -1026,47 +1026,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Esta cazadora negra es muy cómoda para el otoño."
               q: "Какой перевод подходит?"
-              options: "Эта чёрная куртка очень удобна для осени. | Летом я всегда ношу кепку от солнца. | Надень шапку, потому что сегодня ужасно холодно."
-              noaudio: {"q": "Прочитайте: «Esta cazadora negra es muy cómoda para el otoño.» Какой перевод подходит?", "options": "Эта чёрная куртка очень удобна для осени. | Летом я всегда ношу кепку от солнца. | Надень шапку, потому что сегодня ужасно холодно."}
+              options: "Эта чёрная куртка очень удобна для осени. | Эта коричневая куртка очень удобна для осени. | Эта красная куртка очень удобна для осени."
+              noaudio: {"q": "Прочитайте: «Esta cazadora negra es muy cómoda para el otoño.» Какой перевод подходит?", "options": "Эта чёрная куртка очень удобна для осени. | Эта коричневая куртка очень удобна для осени. | Эта красная куртка очень удобна для осени."}
               explain: "Esta cazadora negra es muy cómoda para el otoño. — Эта чёрная куртка очень удобна для осени."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "En verano siempre llevo una gorra para el sol."
-              q: "Какой перевод подходит?"
-              options: "Летом я всегда ношу кепку от солнца. | Надень шапку, потому что сегодня ужасно холодно. | На пляже она носила большую шляпу."
-              noaudio: {"q": "Прочитайте: «En verano siempre llevo una gorra para el sol.» Какой перевод подходит?", "options": "Летом я всегда ношу кепку от солнца. | Надень шапку, потому что сегодня ужасно холодно. | На пляже она носила большую шляпу."}
+              q: "En ___ siempre llevo una gorra para el sol."
+              a: "verano"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: En ___ siempre llevo una gorra para el sol. — Летом я всегда ношу кепку от солнца.", "a": "verano", "format": "Одно слово"}
               explain: "En verano siempre llevo una gorra para el sol. — Летом я всегда ношу кепку от солнца."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Ponte el gorro porque hoy hace muchísimo frío."
-              q: "Какой перевод подходит?"
-              options: "Надень шапку, потому что сегодня ужасно холодно. | На пляже она носила большую шляпу. | Я купил очень мягкий красный шарф."
-              noaudio: {"q": "Прочитайте: «Ponte el gorro porque hoy hace muchísimo frío.» Какой перевод подходит?", "options": "Надень шапку, потому что сегодня ужасно холодно. | На пляже она носила большую шляпу. | Я купил очень мягкий красный шарф."}
+              q: "Какое слово прозвучало в записи?"
+              options: "muchísimo | sombrero | pañuelo"
+              noaudio: {"q": "Выберите пропущенное слово: Ponte el gorro porque hoy hace ___ frío. — Надень шапку, потому что сегодня ужасно холодно.", "options": "muchísimo | sombrero | pañuelo"}
               explain: "Ponte el gorro porque hoy hace muchísimo frío. — Надень шапку, потому что сегодня ужасно холодно."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "En la playa llevaba un sombrero grande."
               q: "Какой перевод подходит?"
-              options: "На пляже она носила большую шляпу. | Я купил очень мягкий красный шарф. | Моя бабушка всегда носит платок в сумке."
-              noaudio: {"q": "Прочитайте: «En la playa llevaba un sombrero grande.» Какой перевод подходит?", "options": "На пляже она носила большую шляпу. | Я купил очень мягкий красный шарф. | Моя бабушка всегда носит платок в сумке."}
+              options: "На пляже она носила большую шляпу. | На пляже она носила маленькую шляпу. | На пляже она носила большую сумку."
+              noaudio: {"q": "Прочитайте: «En la playa llevaba un sombrero grande.» Какой перевод подходит?", "options": "На пляже она носила большую шляпу. | На пляже она носила маленькую шляпу. | На пляже она носила большую сумку."}
               explain: "En la playa llevaba un sombrero grande. — На пляже она носила большую шляпу."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Compré una bufanda roja muy suave."
-              q: "Какой перевод подходит?"
-              options: "Я купил очень мягкий красный шарф. | Моя бабушка всегда носит платок в сумке. | Я потерял перчатку, теперь нужно купить другие перчатки."
-              noaudio: {"q": "Прочитайте: «Compré una bufanda roja muy suave.» Какой перевод подходит?", "options": "Я купил очень мягкий красный шарф. | Моя бабушка всегда носит платок в сумке. | Я потерял перчатку, теперь нужно купить другие перчатки."}
+              q: "Compré una ___ roja muy suave."
+              a: "bufanda"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Compré una ___ roja muy suave. — Я купил очень мягкий красный шарф.", "a": "bufanda", "format": "Одно слово"}
               explain: "Compré una bufanda roja muy suave. — Я купил очень мягкий красный шарф."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Mi abuela siempre lleva un pañuelo en el bolso."
-              q: "Какой перевод подходит?"
-              options: "Моя бабушка всегда носит платок в сумке. | Я потерял перчатку, теперь нужно купить другие перчатки. | Эти сандалии самые удобные в магазине."
-              noaudio: {"q": "Прочитайте: «Mi abuela siempre lleva un pañuelo en el bolso.» Какой перевод подходит?", "options": "Моя бабушка всегда носит платок в сумке. | Я потерял перчатку, теперь нужно купить другие перчатки. | Эти сандалии самые удобные в магазине."}
+              q: "Какое слово прозвучало в записи?"
+              options: "pañuelo | sombrero | otoño"
+              noaudio: {"q": "Выберите пропущенное слово: Mi abuela siempre lleva un ___ en el bolso. — Моя бабушка всегда носит платок в сумке.", "options": "pañuelo | sombrero | otoño"}
               explain: "Mi abuela siempre lleva un pañuelo en el bolso. — Моя бабушка всегда носит платок в сумке."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Perdí un guante, ahora tengo que comprar otros guantes."
               q: "Какой перевод подходит?"
-              options: "Я потерял перчатку, теперь нужно купить другие перчатки. | Эти сандалии самые удобные в магазине. | Эта чёрная куртка очень удобна для осени."
-              noaudio: {"q": "Прочитайте: «Perdí un guante, ahora tengo que comprar otros guantes.» Какой перевод подходит?", "options": "Я потерял перчатку, теперь нужно купить другие перчатки. | Эти сандалии самые удобные в магазине. | Эта чёрная куртка очень удобна для осени."}
+              options: "Я потерял перчатку, теперь нужно купить другие перчатки. | Я порвал перчатку, теперь нужно купить другие перчатки. | Я забыл перчатки дома, теперь нужно купить другие перчатки."
+              noaudio: {"q": "Прочитайте: «Perdí un guante, ahora tengo que comprar otros guantes.» Какой перевод подходит?", "options": "Я потерял перчатку, теперь нужно купить другие перчатки. | Я порвал перчатку, теперь нужно купить другие перчатки. | Я забыл перчатки дома, теперь нужно купить другие перчатки."}
               explain: "Perdí un guante, ahora tengo que comprar otros guantes. — Я потерял перчатку, теперь нужно купить другие перчатки."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Estas sandalias son las más cómodas de la tienda."
-              q: "Какой перевод подходит?"
-              options: "Эти сандалии самые удобные в магазине. | Эта чёрная куртка очень удобна для осени. | Летом я всегда ношу кепку от солнца."
-              noaudio: {"q": "Прочитайте: «Estas sandalias son las más cómodas de la tienda.» Какой перевод подходит?", "options": "Эти сандалии самые удобные в магазине. | Эта чёрная куртка очень удобна для осени. | Летом я всегда ношу кепку от солнца."}
+              q: "Estas ___ son las más cómodas de la tienda."
+              a: "sandalias"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Estas ___ son las más cómodas de la tienda. — Эти сандалии самые удобные в магазине.", "a": "sandalias", "format": "Одно слово"}
               explain: "Estas sandalias son las más cómodas de la tienda. — Эти сандалии самые удобные в магазине."
 
   - id: vocab_accesorios_moda
@@ -1145,47 +1183,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Compré un bañador azul para las vacaciones en el mar."
               q: "Какой перевод подходит?"
-              options: "Я купил синий купальник для отпуска на море. | Вечером дома я всегда надеваю пижаму. | Для пробежки в парке я надеваю серый спортивный костюм."
-              noaudio: {"q": "Прочитайте: «Compré un bañador azul para las vacaciones en el mar.» Какой перевод подходит?", "options": "Я купил синий купальник для отпуска на море. | Вечером дома я всегда надеваю пижаму. | Для пробежки в парке я надеваю серый спортивный костюм."}
+              options: "Я купил синий купальник для отпуска на море. | Я купил белый купальник для отпуска на море. | Я купил зелёный купальник для отпуска на море."
+              noaudio: {"q": "Прочитайте: «Compré un bañador azul para las vacaciones en el mar.» Какой перевод подходит?", "options": "Я купил синий купальник для отпуска на море. | Я купил белый купальник для отпуска на море. | Я купил зелёный купальник для отпуска на море."}
               explain: "Compré un bañador azul para las vacaciones en el mar. — Я купил синий купальник для отпуска на море."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "En casa por la noche siempre me pongo el pijama."
-              q: "Какой перевод подходит?"
-              options: "Вечером дома я всегда надеваю пижаму. | Для пробежки в парке я надеваю серый спортивный костюм. | Эти брюки широкие, мне нужен ремень."
-              noaudio: {"q": "Прочитайте: «En casa por la noche siempre me pongo el pijama.» Какой перевод подходит?", "options": "Вечером дома я всегда надеваю пижаму. | Для пробежки в парке я надеваю серый спортивный костюм. | Эти брюки широкие, мне нужен ремень."}
+              q: "En casa por la noche siempre me pongo el ___."
+              a: "pijama"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: En casa por la noche siempre me pongo el ___. — Вечером дома я всегда надеваю пижаму.", "a": "pijama", "format": "Одно слово"}
               explain: "En casa por la noche siempre me pongo el pijama. — Вечером дома я всегда надеваю пижаму."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Para correr por el parque llevo un chándal gris."
-              q: "Какой перевод подходит?"
-              options: "Для пробежки в парке я надеваю серый спортивный костюм. | Эти брюки широкие, мне нужен ремень. | Ключи у меня в кармане куртки."
-              noaudio: {"q": "Прочитайте: «Para correr por el parque llevo un chándal gris.» Какой перевод подходит?", "options": "Для пробежки в парке я надеваю серый спортивный костюм. | Эти брюки широкие, мне нужен ремень. | Ключи у меня в кармане куртки."}
+              q: "Какое слово прозвучало в записи?"
+              options: "chándal | azul | bañador"
+              noaudio: {"q": "Выберите пропущенное слово: Para correr por el parque llevo un ___ gris. — Для пробежки в парке я надеваю серый спортивный костюм.", "options": "chándal | azul | bañador"}
               explain: "Para correr por el parque llevo un chándal gris. — Для пробежки в парке я надеваю серый спортивный костюм."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Estos pantalones son anchos, necesito un cinturón."
               q: "Какой перевод подходит?"
-              options: "Эти брюки широкие, мне нужен ремень. | Ключи у меня в кармане куртки. | На этой рубашке не хватает одной пуговицы."
-              noaudio: {"q": "Прочитайте: «Estos pantalones son anchos, necesito un cinturón.» Какой перевод подходит?", "options": "Эти брюки широкие, мне нужен ремень. | Ключи у меня в кармане куртки. | На этой рубашке не хватает одной пуговицы."}
+              options: "Эти брюки широкие, мне нужен ремень. | Эти брюки узкие, мне нужен другой размер. | Эти брюки длинные, их нужно укоротить."
+              noaudio: {"q": "Прочитайте: «Estos pantalones son anchos, necesito un cinturón.» Какой перевод подходит?", "options": "Эти брюки широкие, мне нужен ремень. | Эти брюки узкие, мне нужен другой размер. | Эти брюки длинные, их нужно укоротить."}
               explain: "Estos pantalones son anchos, necesito un cinturón. — Эти брюки широкие, мне нужен ремень."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Tengo las llaves en el bolsillo de la cazadora."
-              q: "Какой перевод подходит?"
-              options: "Ключи у меня в кармане куртки. | На этой рубашке не хватает одной пуговицы. | Летом я предпочитаю рубашки с коротким рукавом."
-              noaudio: {"q": "Прочитайте: «Tengo las llaves en el bolsillo de la cazadora.» Какой перевод подходит?", "options": "Ключи у меня в кармане куртки. | На этой рубашке не хватает одной пуговицы. | Летом я предпочитаю рубашки с коротким рукавом."}
+              q: "Tengo las llaves en el ___ de la cazadora."
+              a: "bolsillo"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Tengo las llaves en el ___ de la cazadora. — Ключи у меня в кармане куртки.", "a": "bolsillo", "format": "Одно слово"}
               explain: "Tengo las llaves en el bolsillo de la cazadora. — Ключи у меня в кармане куртки."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "A esta camisa le falta un botón."
-              q: "Какой перевод подходит?"
-              options: "На этой рубашке не хватает одной пуговицы. | Летом я предпочитаю рубашки с коротким рукавом. | Я купил пару новых туфель в обувном магазине."
-              noaudio: {"q": "Прочитайте: «A esta camisa le falta un botón.» Какой перевод подходит?", "options": "На этой рубашке не хватает одной пуговицы. | Летом я предпочитаю рубашки с коротким рукавом. | Я купил пару новых туфель в обувном магазине."}
+              q: "Какое слово прозвучало в записи?"
+              options: "camisa | casa | manga"
+              noaudio: {"q": "Выберите пропущенное слово: A esta ___ le falta un botón. — На этой рубашке не хватает одной пуговицы.", "options": "camisa | casa | manga"}
               explain: "A esta camisa le falta un botón. — На этой рубашке не хватает одной пуговицы."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "En verano prefiero camisas de manga corta."
               q: "Какой перевод подходит?"
-              options: "Летом я предпочитаю рубашки с коротким рукавом. | Я купил пару новых туфель в обувном магазине. | Я купил синий купальник для отпуска на море."
-              noaudio: {"q": "Прочитайте: «En verano prefiero camisas de manga corta.» Какой перевод подходит?", "options": "Летом я предпочитаю рубашки с коротким рукавом. | Я купил пару новых туфель в обувном магазине. | Я купил синий купальник для отпуска на море."}
+              options: "Летом я предпочитаю рубашки с коротким рукавом. | Летом я предпочитаю рубашки с длинным рукавом. | Летом я предпочитаю рубашки без рукавов."
+              noaudio: {"q": "Прочитайте: «En verano prefiero camisas de manga corta.» Какой перевод подходит?", "options": "Летом я предпочитаю рубашки с коротким рукавом. | Летом я предпочитаю рубашки с длинным рукавом. | Летом я предпочитаю рубашки без рукавов."}
               explain: "En verano prefiero camisas de manga corta. — Летом я предпочитаю рубашки с коротким рукавом."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Compré un par de zapatos nuevos en la zapatería."
-              q: "Какой перевод подходит?"
-              options: "Я купил пару новых туфель в обувном магазине. | Я купил синий купальник для отпуска на море. | Вечером дома я всегда надеваю пижаму."
-              noaudio: {"q": "Прочитайте: «Compré un par de zapatos nuevos en la zapatería.» Какой перевод подходит?", "options": "Я купил пару новых туфель в обувном магазине. | Я купил синий купальник для отпуска на море. | Вечером дома я всегда надеваю пижаму."}
+              q: "Compré un par de zapatos nuevos en la ___."
+              a: "zapatería"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Compré un par de zapatos nuevos en la ___. — Я купил пару новых туфель в обувном магазине.", "a": "zapatería", "format": "Одно слово"}
               explain: "Compré un par de zapatos nuevos en la zapatería. — Я купил пару новых туфель в обувном магазине."
 
   - id: repaso_me_encuentro_mal_1
@@ -1228,47 +1304,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Llevaba un collar de plata precioso."
               q: "Какой перевод подходит?"
-              options: "На ней было прекрасное серебряное ожерелье. | У моей мамы есть старинное золотое кольцо. | Она потеряла серьгу вчера на празднике."
-              noaudio: {"q": "Прочитайте: «Llevaba un collar de plata precioso.» Какой перевод подходит?", "options": "На ней было прекрасное серебряное ожерелье. | У моей мамы есть старинное золотое кольцо. | Она потеряла серьгу вчера на празднике."}
+              options: "На ней было прекрасное серебряное ожерелье. | На ней было прекрасное золотое ожерелье. | На ней было прекрасное жемчужное ожерелье."
+              noaudio: {"q": "Прочитайте: «Llevaba un collar de plata precioso.» Какой перевод подходит?", "options": "На ней было прекрасное серебряное ожерелье. | На ней было прекрасное золотое ожерелье. | На ней было прекрасное жемчужное ожерелье."}
               explain: "Llevaba un collar de plata precioso. — На ней было прекрасное серебряное ожерелье."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Mi madre tiene un anillo de oro antiguo."
-              q: "Какой перевод подходит?"
-              options: "У моей мамы есть старинное золотое кольцо. | Она потеряла серьгу вчера на празднике. | У этих духов очень нежный запах."
-              noaudio: {"q": "Прочитайте: «Mi madre tiene un anillo de oro antiguo.» Какой перевод подходит?", "options": "У моей мамы есть старинное золотое кольцо. | Она потеряла серьгу вчера на празднике. | У этих духов очень нежный запах."}
+              q: "Mi madre tiene un anillo de oro ___."
+              a: "antiguo"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Mi madre tiene un anillo de oro ___. — У моей мамы есть старинное золотое кольцо.", "a": "antiguo", "format": "Одно слово"}
               explain: "Mi madre tiene un anillo de oro antiguo. — У моей мамы есть старинное золотое кольцо."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Perdió un pendiente ayer en la fiesta."
-              q: "Какой перевод подходит?"
-              options: "Она потеряла серьгу вчера на празднике. | У этих духов очень нежный запах. | Я увидел ту куртку на витрине магазина."
-              noaudio: {"q": "Прочитайте: «Perdió un pendiente ayer en la fiesta.» Какой перевод подходит?", "options": "Она потеряла серьгу вчера на празднике. | У этих духов очень нежный запах. | Я увидел ту куртку на витрине магазина."}
+              q: "Какое слово прозвучало в записи?"
+              options: "pendiente | escaparate | perfume"
+              noaudio: {"q": "Выберите пропущенное слово: Perdió un ___ ayer en la fiesta. — Она потеряла серьгу вчера на празднике.", "options": "pendiente | escaparate | perfume"}
               explain: "Perdió un pendiente ayer en la fiesta. — Она потеряла серьгу вчера на празднике."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Este perfume tiene un olor muy suave."
               q: "Какой перевод подходит?"
-              options: "У этих духов очень нежный запах. | Я увидел ту куртку на витрине магазина. | У вас есть эта же модель в чёрном цвете?"
-              noaudio: {"q": "Прочитайте: «Este perfume tiene un olor muy suave.» Какой перевод подходит?", "options": "У этих духов очень нежный запах. | Я увидел ту куртку на витрине магазина. | У вас есть эта же модель в чёрном цвете?"}
+              options: "У этих духов очень нежный запах. | У этих духов очень резкий запах. | У этих духов очень неприятный запах."
+              noaudio: {"q": "Прочитайте: «Este perfume tiene un olor muy suave.» Какой перевод подходит?", "options": "У этих духов очень нежный запах. | У этих духов очень резкий запах. | У этих духов очень неприятный запах."}
               explain: "Este perfume tiene un olor muy suave. — У этих духов очень нежный запах."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Vi aquella cazadora en el escaparate de la tienda."
-              q: "Какой перевод подходит?"
-              options: "Я увидел ту куртку на витрине магазина. | У вас есть эта же модель в чёрном цвете? | Мода меняется каждый год."
-              noaudio: {"q": "Прочитайте: «Vi aquella cazadora en el escaparate de la tienda.» Какой перевод подходит?", "options": "Я увидел ту куртку на витрине магазина. | У вас есть эта же модель в чёрном цвете? | Мода меняется каждый год."}
+              q: "Vi aquella cazadora en el ___ de la tienda."
+              a: "escaparate"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Vi aquella cazadora en el ___ de la tienda. — Я увидел ту куртку на витрине магазина.", "a": "escaparate", "format": "Одно слово"}
               explain: "Vi aquella cazadora en el escaparate de la tienda. — Я увидел ту куртку на витрине магазина."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "¿Tienen este mismo modelo en negro?"
-              q: "Какой перевод подходит?"
-              options: "У вас есть эта же модель в чёрном цвете? | Мода меняется каждый год. | В этом году длинные пальто в моде."
-              noaudio: {"q": "Прочитайте: «¿Tienen este mismo modelo en negro?» Какой перевод подходит?", "options": "У вас есть эта же модель в чёрном цвете? | Мода меняется каждый год. | В этом году длинные пальто в моде."}
+              q: "Какое слово прозвучало в записи?"
+              options: "modelo | anillo | precioso"
+              noaudio: {"q": "Выберите пропущенное слово: ¿Tienen este mismo ___ en negro? — У вас есть эта же модель в чёрном цвете?", "options": "modelo | anillo | precioso"}
               explain: "¿Tienen este mismo modelo en negro? — У вас есть эта же модель в чёрном цвете?"
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "La moda cambia todos los años."
               q: "Какой перевод подходит?"
-              options: "Мода меняется каждый год. | В этом году длинные пальто в моде. | На ней было прекрасное серебряное ожерелье."
-              noaudio: {"q": "Прочитайте: «La moda cambia todos los años.» Какой перевод подходит?", "options": "Мода меняется каждый год. | В этом году длинные пальто в моде. | На ней было прекрасное серебряное ожерелье."}
+              options: "Мода меняется каждый год. | Мода меняется каждый месяц. | Мода меняется каждый сезон."
+              noaudio: {"q": "Прочитайте: «La moda cambia todos los años.» Какой перевод подходит?", "options": "Мода меняется каждый год. | Мода меняется каждый месяц. | Мода меняется каждый сезон."}
               explain: "La moda cambia todos los años. — Мода меняется каждый год."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Este año los abrigos largos están de moda."
-              q: "Какой перевод подходит?"
-              options: "В этом году длинные пальто в моде. | На ней было прекрасное серебряное ожерелье. | У моей мамы есть старинное золотое кольцо."
-              noaudio: {"q": "Прочитайте: «Este año los abrigos largos están de moda.» Какой перевод подходит?", "options": "В этом году длинные пальто в моде. | На ней было прекрасное серебряное ожерелье. | У моей мамы есть старинное золотое кольцо."}
+              q: "Este año los ___ largos están de moda."
+              a: "abrigos"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Este año los ___ largos están de moda. — В этом году длинные пальто в моде.", "a": "abrigos", "format": "Одно слово"}
               explain: "Este año los abrigos largos están de moda. — В этом году длинные пальто в моде."
 
   - id: uso_me_encuentro_mal_drill_salud
@@ -1478,47 +1592,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "En enero todas las tiendas tienen descuento."
               q: "Какой перевод подходит?"
-              options: "В январе во всех магазинах скидки. | Если покупаешь две рубашки, тебе делают скидку. | У тебя есть монета в один евро для тележки?"
-              noaudio: {"q": "Прочитайте: «En enero todas las tiendas tienen descuento.» Какой перевод подходит?", "options": "В январе во всех магазинах скидки. | Если покупаешь две рубашки, тебе делают скидку. | У тебя есть монета в один евро для тележки?"}
+              options: "В январе во всех магазинах скидки. | В феврале во всех магазинах скидки. | В июле во всех магазинах скидки."
+              noaudio: {"q": "Прочитайте: «En enero todas las tiendas tienen descuento.» Какой перевод подходит?", "options": "В январе во всех магазинах скидки. | В феврале во всех магазинах скидки. | В июле во всех магазинах скидки."}
               explain: "En enero todas las tiendas tienen descuento. — В январе во всех магазинах скидки."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Si compras dos camisas, te hacen un descuento."
-              q: "Какой перевод подходит?"
-              options: "Если покупаешь две рубашки, тебе делают скидку. | У тебя есть монета в один евро для тележки? | Я убрал монеты в кошелёк."
-              noaudio: {"q": "Прочитайте: «Si compras dos camisas, te hacen un descuento.» Какой перевод подходит?", "options": "Если покупаешь две рубашки, тебе делают скидку. | У тебя есть монета в один евро для тележки? | Я убрал монеты в кошелёк."}
+              q: "Si ___ dos camisas, te hacen un descuento."
+              a: "compras"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Si ___ dos camisas, te hacen un descuento. — Если покупаешь две рубашки, тебе делают скидку.", "a": "compras", "format": "Одно слово"}
               explain: "Si compras dos camisas, te hacen un descuento. — Если покупаешь две рубашки, тебе делают скидку."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "¿Tienes una moneda de un euro para el carrito?"
-              q: "Какой перевод подходит?"
-              options: "У тебя есть монета в один евро для тележки? | Я убрал монеты в кошелёк. | В Лондоне платят фунтами, а не евро."
-              noaudio: {"q": "Прочитайте: «¿Tienes una moneda de un euro para el carrito?» Какой перевод подходит?", "options": "У тебя есть монета в один евро для тележки? | Я убрал монеты в кошелёк. | В Лондоне платят фунтами, а не евро."}
+              q: "Какое слово прозвучало в записи?"
+              options: "carrito | cuánto | descuento"
+              noaudio: {"q": "Выберите пропущенное слово: ¿Tienes una moneda de un euro para el ___? — У тебя есть монета в один евро для тележки?", "options": "carrito | cuánto | descuento"}
               explain: "¿Tienes una moneda de un euro para el carrito? — У тебя есть монета в один евро для тележки?"
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Guardé las monedas en el monedero."
               q: "Какой перевод подходит?"
-              options: "Я убрал монеты в кошелёк. | В Лондоне платят фунтами, а не евро. | Кассирша дала мне чек и сдачу."
-              noaudio: {"q": "Прочитайте: «Guardé las monedas en el monedero.» Какой перевод подходит?", "options": "Я убрал монеты в кошелёк. | В Лондоне платят фунтами, а не евро. | Кассирша дала мне чек и сдачу."}
+              options: "Я убрал монеты в кошелёк. | Я убрал монеты в карман. | Я убрал монеты в сумку."
+              noaudio: {"q": "Прочитайте: «Guardé las monedas en el monedero.» Какой перевод подходит?", "options": "Я убрал монеты в кошелёк. | Я убрал монеты в карман. | Я убрал монеты в сумку."}
               explain: "Guardé las monedas en el monedero. — Я убрал монеты в кошелёк."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "En Londres se paga con libras, no con euros."
-              q: "Какой перевод подходит?"
-              options: "В Лондоне платят фунтами, а не евро. | Кассирша дала мне чек и сдачу. | Здесь берут очень дорого за кофе."
-              noaudio: {"q": "Прочитайте: «En Londres se paga con libras, no con euros.» Какой перевод подходит?", "options": "В Лондоне платят фунтами, а не евро. | Кассирша дала мне чек и сдачу. | Здесь берут очень дорого за кофе."}
+              q: "En Londres se paga con ___, no con euros."
+              a: "libras"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: En Londres se paga con ___, no con euros. — В Лондоне платят фунтами, а не евро.", "a": "libras", "format": "Одно слово"}
               explain: "En Londres se paga con libras, no con euros. — В Лондоне платят фунтами, а не евро."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "La cajera me dio el tique y el cambio."
-              q: "Какой перевод подходит?"
-              options: "Кассирша дала мне чек и сдачу. | Здесь берут очень дорого за кофе. | Сколько стоит эта кожаная куртка?"
-              noaudio: {"q": "Прочитайте: «La cajera me dio el tique y el cambio.» Какой перевод подходит?", "options": "Кассирша дала мне чек и сдачу. | Здесь берут очень дорого за кофе. | Сколько стоит эта кожаная куртка?"}
+              q: "Какое слово прозвучало в записи?"
+              options: "cajera | cazadora | moneda"
+              noaudio: {"q": "Выберите пропущенное слово: La ___ me dio el tique y el cambio. — Кассирша дала мне чек и сдачу.", "options": "cajera | cazadora | moneda"}
               explain: "La cajera me dio el tique y el cambio. — Кассирша дала мне чек и сдачу."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Aquí cobran muy caro por el café."
               q: "Какой перевод подходит?"
-              options: "Здесь берут очень дорого за кофе. | Сколько стоит эта кожаная куртка? | В январе во всех магазинах скидки."
-              noaudio: {"q": "Прочитайте: «Aquí cobran muy caro por el café.» Какой перевод подходит?", "options": "Здесь берут очень дорого за кофе. | Сколько стоит эта кожаная куртка? | В январе во всех магазинах скидки."}
+              options: "Здесь берут очень дорого за кофе. | Здесь берут очень дорого за чай. | Здесь берут очень дорого за завтрак."
+              noaudio: {"q": "Прочитайте: «Aquí cobran muy caro por el café.» Какой перевод подходит?", "options": "Здесь берут очень дорого за кофе. | Здесь берут очень дорого за чай. | Здесь берут очень дорого за завтрак."}
               explain: "Aquí cobran muy caro por el café. — Здесь берут очень дорого за кофе."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "¿Cuánto vale esta cazadora de piel?"
-              q: "Какой перевод подходит?"
-              options: "Сколько стоит эта кожаная куртка? | В январе во всех магазинах скидки. | Если покупаешь две рубашки, тебе делают скидку."
-              noaudio: {"q": "Прочитайте: «¿Cuánto vale esta cazadora de piel?» Какой перевод подходит?", "options": "Сколько стоит эта кожаная куртка? | В январе во всех магазинах скидки. | Если покупаешь две рубашки, тебе делают скидку."}
+              q: "¿Cuánto vale esta ___ de piel?"
+              a: "cazadora"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: ¿Cuánto vale esta ___ de piel? — Сколько стоит эта кожаная куртка?", "a": "cazadora", "format": "Одно слово"}
               explain: "¿Cuánto vale esta cazadora de piel? — Сколько стоит эта кожаная куртка?"
 
   - id: drill_compras
@@ -1594,37 +1746,64 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Este mes no quiero gastar demasiado dinero."
               q: "Какой перевод подходит?"
-              options: "В этом месяце я не хочу тратить слишком много денег. | Я потратил пятьдесят евро на пару сандалий. | У вас есть этот чемодан в меньшем размере?"
-              noaudio: {"q": "Прочитайте: «Este mes no quiero gastar demasiado dinero.» Какой перевод подходит?", "options": "В этом месяце я не хочу тратить слишком много денег. | Я потратил пятьдесят евро на пару сандалий. | У вас есть этот чемодан в меньшем размере?"}
+              options: "В этом месяце я не хочу тратить слишком много денег. | На этой неделе я не хочу тратить слишком много денег. | В следующем году я не хочу тратить слишком много денег."
+              noaudio: {"q": "Прочитайте: «Este mes no quiero gastar demasiado dinero.» Какой перевод подходит?", "options": "В этом месяце я не хочу тратить слишком много денег. | На этой неделе я не хочу тратить слишком много денег. | В следующем году я не хочу тратить слишком много денег."}
               explain: "Este mes no quiero gastar demasiado dinero. — В этом месяце я не хочу тратить слишком много денег."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Me gasté cincuenta euros en un par de sandalias."
-              q: "Какой перевод подходит?"
-              options: "Я потратил пятьдесят евро на пару сандалий. | У вас есть этот чемодан в меньшем размере? | Я сейчас переоденусь перед ужином."
-              noaudio: {"q": "Прочитайте: «Me gasté cincuenta euros en un par de sandalias.» Какой перевод подходит?", "options": "Я потратил пятьдесят евро на пару сандалий. | У вас есть этот чемодан в меньшем размере? | Я сейчас переоденусь перед ужином."}
+              q: "Me gasté ___ euros en un par de sandalias."
+              a: "cincuenta"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Me gasté ___ euros en un par de sandalias. — Я потратил пятьдесят евро на пару сандалий.", "a": "cincuenta", "format": "Одно слово"}
               explain: "Me gasté cincuenta euros en un par de sandalias. — Я потратил пятьдесят евро на пару сандалий."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "¿Tiene esta maleta en un tamaño más pequeño?"
-              q: "Какой перевод подходит?"
-              options: "У вас есть этот чемодан в меньшем размере? | Я сейчас переоденусь перед ужином. | Этот пиджак хорошо на нём сидит, не короткий и не длинный."
-              noaudio: {"q": "Прочитайте: «¿Tiene esta maleta en un tamaño más pequeño?» Какой перевод подходит?", "options": "У вас есть этот чемодан в меньшем размере? | Я сейчас переоденусь перед ужином. | Этот пиджак хорошо на нём сидит, не короткий и не длинный."}
+              q: "Какое слово прозвучало в записи?"
+              options: "pequeño | dinero | demasiado"
+              noaudio: {"q": "Выберите пропущенное слово: ¿Tiene esta maleta en un tamaño más ___? — У вас есть этот чемодан в меньшем размере?", "options": "pequeño | dinero | demasiado"}
               explain: "¿Tiene esta maleta en un tamaño más pequeño? — У вас есть этот чемодан в меньшем размере?"
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Voy a cambiarme de ropa antes de la cena."
               q: "Какой перевод подходит?"
-              options: "Я сейчас переоденусь перед ужином. | Этот пиджак хорошо на нём сидит, не короткий и не длинный. | Busco una bufanda. — Добрый день, что вы желаете? — Я ищу шарф."
-              noaudio: {"q": "Прочитайте: «Voy a cambiarme de ropa antes de la cena.» Какой перевод подходит?", "options": "Я сейчас переоденусь перед ужином. | Этот пиджак хорошо на нём сидит, не короткий и не длинный. | Busco una bufanda. — Добрый день, что вы желаете? — Я ищу шарф."}
+              options: "Я сейчас переоденусь перед ужином. | Я сейчас переоденусь после ужина. | Я сейчас переоденусь перед обедом."
+              noaudio: {"q": "Прочитайте: «Voy a cambiarme de ropa antes de la cena.» Какой перевод подходит?", "options": "Я сейчас переоденусь перед ужином. | Я сейчас переоденусь после ужина. | Я сейчас переоденусь перед обедом."}
               explain: "Voy a cambiarme de ropa antes de la cena. — Я сейчас переоденусь перед ужином."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Esa chaqueta le está bien, ni corta ni larga."
-              q: "Какой перевод подходит?"
-              options: "Этот пиджак хорошо на нём сидит, не короткий и не длинный. | Busco una bufanda. — Добрый день, что вы желаете? — Я ищу шарф. | В этом месяце я не хочу тратить слишком много денег."
-              noaudio: {"q": "Прочитайте: «Esa chaqueta le está bien, ni corta ni larga.» Какой перевод подходит?", "options": "Этот пиджак хорошо на нём сидит, не короткий и не длинный. | Busco una bufanda. — Добрый день, что вы желаете? — Я ищу шарф. | В этом месяце я не хочу тратить слишком много денег."}
+              q: "Esa ___ le está bien, ni corta ni larga."
+              a: "chaqueta"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Esa ___ le está bien, ni corta ni larga. — Этот пиджак хорошо на нём сидит, не короткий и не длинный.", "a": "chaqueta", "format": "Одно слово"}
               explain: "Esa chaqueta le está bien, ni corta ni larga. — Этот пиджак хорошо на нём сидит, не короткий и не длинный."
-            - say: "— Buenos días, ¿qué deseaba usted?"
-              q: "Какой перевод подходит?"
-              options: "Busco una bufanda. — Добрый день, что вы желаете? — Я ищу шарф. | В этом месяце я не хочу тратить слишком много денег. | Я потратил пятьдесят евро на пару сандалий."
-              noaudio: {"q": "Прочитайте: «— Buenos días, ¿qué deseaba usted?» Какой перевод подходит?", "options": "Busco una bufanda. — Добрый день, что вы желаете? — Я ищу шарф. | В этом месяце я не хочу тратить слишком много денег. | Я потратил пятьдесят евро на пару сандалий."}
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
+            - say: "— Buenos días, ¿qué deseaba usted? — Busco una bufanda."
+              q: "Какое слово прозвучало в записи?"
+              options: "deseaba | maleta | corta"
+              noaudio: {"q": "Выберите пропущенное слово: — Buenos días, ¿qué ___ usted? — Busco una bufanda. — Добрый день, что вы желаете? — Я ищу шарф.", "options": "deseaba | maleta | corta"}
               explain: "— Buenos días, ¿qué deseaba usted? — Busco una bufanda. — Добрый день, что вы желаете? — Я ищу шарф."
 
   - id: quiz
@@ -1691,7 +1870,7 @@ lessons:
               a: "Los auriculares ya no funcionan | Ya no funcionan los auriculares"
               skill: devolver
             - q: "Это лучший ноутбук в магазине."
-              a: "Es el mejor portátil de la tienda"
+              a: "Es el mejor portátil de la tienda | Este es el mejor portátil de la tienda | Es el mejor ordenador portátil de la tienda"
               skill: superlativo
               mistakes:
                 "es el mejor portátil en la tienda": "После «лучший» — **de**: de la tienda."

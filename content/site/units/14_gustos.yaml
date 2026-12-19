@@ -708,47 +708,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Me encanta esquiar en la montaña."
               q: "Какой перевод подходит?"
-              options: "Я обожаю кататься на лыжах в горах. | Меня очень интересует музыка. | Зимой мне нравится кататься на лыжах."
-              noaudio: {"q": "Прочитайте: «Me encanta esquiar en la montaña.» Какой перевод подходит?", "options": "Я обожаю кататься на лыжах в горах. | Меня очень интересует музыка. | Зимой мне нравится кататься на лыжах."}
+              options: "Я обожаю кататься на лыжах в горах. | Я обожаю кататься на велосипеде в горах. | Я обожаю кататься на сноуборде в горах."
+              noaudio: {"q": "Прочитайте: «Me encanta esquiar en la montaña.» Какой перевод подходит?", "options": "Я обожаю кататься на лыжах в горах. | Я обожаю кататься на велосипеде в горах. | Я обожаю кататься на сноуборде в горах."}
               explain: "Me encanta esquiar en la montaña. — Я обожаю кататься на лыжах в горах."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Me interesa mucho la música."
-              q: "Какой перевод подходит?"
-              options: "Меня очень интересует музыка. | Зимой мне нравится кататься на лыжах. | Я играю в теннис со своим братом."
-              noaudio: {"q": "Прочитайте: «Me interesa mucho la música.» Какой перевод подходит?", "options": "Меня очень интересует музыка. | Зимой мне нравится кататься на лыжах. | Я играю в теннис со своим братом."}
+              q: "Me ___ mucho la música."
+              a: "interesa"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Me ___ mucho la música. — Меня очень интересует музыка.", "a": "interesa", "format": "Одно слово"}
               explain: "Me interesa mucho la música. — Меня очень интересует музыка."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "En invierno me gusta esquiar."
-              q: "Какой перевод подходит?"
-              options: "Зимой мне нравится кататься на лыжах. | Я играю в теннис со своим братом. | Я обожаю плавание."
-              noaudio: {"q": "Прочитайте: «En invierno me gusta esquiar.» Какой перевод подходит?", "options": "Зимой мне нравится кататься на лыжах. | Я играю в теннис со своим братом. | Я обожаю плавание."}
+              q: "Какое слово прозвучало в записи?"
+              options: "invierno | hermano | piano"
+              noaudio: {"q": "Выберите пропущенное слово: En ___ me gusta esquiar. — Зимой мне нравится кататься на лыжах.", "options": "invierno | hermano | piano"}
               explain: "En invierno me gusta esquiar. — Зимой мне нравится кататься на лыжах."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Juego al tenis con mi hermano."
               q: "Какой перевод подходит?"
-              options: "Я играю в теннис со своим братом. | Я обожаю плавание. | Мой начальник играет в гольф на выходных."
-              noaudio: {"q": "Прочитайте: «Juego al tenis con mi hermano.» Какой перевод подходит?", "options": "Я играю в теннис со своим братом. | Я обожаю плавание. | Мой начальник играет в гольф на выходных."}
+              options: "Я играю в теннис со своим братом. | Я играю в теннис со своим отцом. | Я играю в теннис со своим другом."
+              noaudio: {"q": "Прочитайте: «Juego al tenis con mi hermano.» Какой перевод подходит?", "options": "Я играю в теннис со своим братом. | Я играю в теннис со своим отцом. | Я играю в теннис со своим другом."}
               explain: "Juego al tenis con mi hermano. — Я играю в теннис со своим братом."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Me encanta la natación."
-              q: "Какой перевод подходит?"
-              options: "Я обожаю плавание. | Мой начальник играет в гольф на выходных. | Мне нравится слушать фортепианную музыку."
-              noaudio: {"q": "Прочитайте: «Me encanta la natación.» Какой перевод подходит?", "options": "Я обожаю плавание. | Мой начальник играет в гольф на выходных. | Мне нравится слушать фортепианную музыку."}
+              q: "Me encanta la ___."
+              a: "natación"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Me encanta la ___. — Я обожаю плавание.", "a": "natación", "format": "Одно слово"}
               explain: "Me encanta la natación. — Я обожаю плавание."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Mi jefe juega al golf el fin de semana."
-              q: "Какой перевод подходит?"
-              options: "Мой начальник играет в гольф на выходных. | Мне нравится слушать фортепианную музыку. | У меня дома много дисков."
-              noaudio: {"q": "Прочитайте: «Mi jefe juega al golf el fin de semana.» Какой перевод подходит?", "options": "Мой начальник играет в гольф на выходных. | Мне нравится слушать фортепианную музыку. | У меня дома много дисков."}
+              q: "Какое слово прозвучало в записи?"
+              options: "semana | música | encanta"
+              noaudio: {"q": "Выберите пропущенное слово: Mi jefe juega al golf el fin de ___. — Мой начальник играет в гольф на выходных.", "options": "semana | música | encanta"}
               explain: "Mi jefe juega al golf el fin de semana. — Мой начальник играет в гольф на выходных."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Me gusta escuchar música de piano."
               q: "Какой перевод подходит?"
-              options: "Мне нравится слушать фортепианную музыку. | У меня дома много дисков. | Я обожаю кататься на лыжах в горах."
-              noaudio: {"q": "Прочитайте: «Me gusta escuchar música de piano.» Какой перевод подходит?", "options": "Мне нравится слушать фортепианную музыку. | У меня дома много дисков. | Я обожаю кататься на лыжах в горах."}
+              options: "Мне нравится слушать фортепианную музыку. | Мне нравится слушать гитарную музыку. | Мне нравится слушать скрипичную музыку."
+              noaudio: {"q": "Прочитайте: «Me gusta escuchar música de piano.» Какой перевод подходит?", "options": "Мне нравится слушать фортепианную музыку. | Мне нравится слушать гитарную музыку. | Мне нравится слушать скрипичную музыку."}
               explain: "Me gusta escuchar música de piano. — Мне нравится слушать фортепианную музыку."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Tengo muchos discos en casa."
-              q: "Какой перевод подходит?"
-              options: "У меня дома много дисков. | Я обожаю кататься на лыжах в горах. | Меня очень интересует музыка."
-              noaudio: {"q": "Прочитайте: «Tengo muchos discos en casa.» Какой перевод подходит?", "options": "У меня дома много дисков. | Я обожаю кататься на лыжах в горах. | Меня очень интересует музыка."}
+              q: "Tengo ___ discos en casa."
+              a: "muchos"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Tengo ___ discos en casa. — У меня дома много дисков.", "a": "muchos", "format": "Одно слово"}
               explain: "Tengo muchos discos en casa. — У меня дома много дисков."
 
   - id: escucha_vocab_cultura_artistas
@@ -764,47 +802,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Escucho la radio por la mañana."
               q: "Какой перевод подходит?"
-              options: "Я слушаю радио по утрам. | Мне нравится эта телепередача. | Мой дедушка читает газету каждый день."
-              noaudio: {"q": "Прочитайте: «Escucho la radio por la mañana.» Какой перевод подходит?", "options": "Я слушаю радио по утрам. | Мне нравится эта телепередача. | Мой дедушка читает газету каждый день."}
+              options: "Я слушаю радио по утрам. | Я слушаю радио вечерами. | Я слушаю радио по ночам."
+              noaudio: {"q": "Прочитайте: «Escucho la radio por la mañana.» Какой перевод подходит?", "options": "Я слушаю радио по утрам. | Я слушаю радио вечерами. | Я слушаю радио по ночам."}
               explain: "Escucho la radio por la mañana. — Я слушаю радио по утрам."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Me gusta este programa de televisión."
-              q: "Какой перевод подходит?"
-              options: "Мне нравится эта телепередача. | Мой дедушка читает газету каждый день. | Я покупаю музыкальный журнал."
-              noaudio: {"q": "Прочитайте: «Me gusta este programa de televisión.» Какой перевод подходит?", "options": "Мне нравится эта телепередача. | Мой дедушка читает газету каждый день. | Я покупаю музыкальный журнал."}
+              q: "Me gusta este programa de ___."
+              a: "televisión"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Me gusta este programa de ___. — Мне нравится эта телепередача.", "a": "televisión", "format": "Одно слово"}
               explain: "Me gusta este programa de televisión. — Мне нравится эта телепередача."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Mi abuelo lee el periódico cada día."
-              q: "Какой перевод подходит?"
-              options: "Мой дедушка читает газету каждый день. | Я покупаю музыкальный журнал. | Я смотрю видео на испанском."
-              noaudio: {"q": "Прочитайте: «Mi abuelo lee el periódico cada día.» Какой перевод подходит?", "options": "Мой дедушка читает газету каждый день. | Я покупаю музыкальный журнал. | Я смотрю видео на испанском."}
+              q: "Какое слово прозвучало в записи?"
+              options: "periódico | escucho | compro"
+              noaudio: {"q": "Выберите пропущенное слово: Mi abuelo lee el ___ cada día. — Мой дедушка читает газету каждый день.", "options": "periódico | escucho | compro"}
               explain: "Mi abuelo lee el periódico cada día. — Мой дедушка читает газету каждый день."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Compro una revista de música."
               q: "Какой перевод подходит?"
-              options: "Я покупаю музыкальный журнал. | Я смотрю видео на испанском. | Моя любимая певица — испанка."
-              noaudio: {"q": "Прочитайте: «Compro una revista de música.» Какой перевод подходит?", "options": "Я покупаю музыкальный журнал. | Я смотрю видео на испанском. | Моя любимая певица — испанка."}
+              options: "Я покупаю музыкальный журнал. | Я покупаю спортивный журнал. | Я покупаю научный журнал."
+              noaudio: {"q": "Прочитайте: «Compro una revista de música.» Какой перевод подходит?", "options": "Я покупаю музыкальный журнал. | Я покупаю спортивный журнал. | Я покупаю научный журнал."}
               explain: "Compro una revista de música. — Я покупаю музыкальный журнал."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Veo vídeos en español."
-              q: "Какой перевод подходит?"
-              options: "Я смотрю видео на испанском. | Моя любимая певица — испанка. | Пабло — знаменитый спортсмен."
-              noaudio: {"q": "Прочитайте: «Veo vídeos en español.» Какой перевод подходит?", "options": "Я смотрю видео на испанском. | Моя любимая певица — испанка. | Пабло — знаменитый спортсмен."}
+              q: "Veo vídeos en ___."
+              a: "español"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Veo vídeos en ___. — Я смотрю видео на испанском.", "a": "español", "format": "Одно слово"}
               explain: "Veo vídeos en español. — Я смотрю видео на испанском."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Mi cantante favorita es española."
-              q: "Какой перевод подходит?"
-              options: "Моя любимая певица — испанка. | Пабло — знаменитый спортсмен. | Это замечательная художница."
-              noaudio: {"q": "Прочитайте: «Mi cantante favorita es española.» Какой перевод подходит?", "options": "Моя любимая певица — испанка. | Пабло — знаменитый спортсмен. | Это замечательная художница."}
+              q: "Какое слово прозвучало в записи?"
+              options: "cantante | lee | programa"
+              noaudio: {"q": "Выберите пропущенное слово: Mi ___ favorita es española. — Моя любимая певица — испанка.", "options": "cantante | lee | programa"}
               explain: "Mi cantante favorita es española. — Моя любимая певица — испанка."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Pablo es un deportista famoso."
               q: "Какой перевод подходит?"
-              options: "Пабло — знаменитый спортсмен. | Это замечательная художница. | Я слушаю радио по утрам."
-              noaudio: {"q": "Прочитайте: «Pablo es un deportista famoso.» Какой перевод подходит?", "options": "Пабло — знаменитый спортсмен. | Это замечательная художница. | Я слушаю радио по утрам."}
+              options: "Пабло — знаменитый спортсмен. | Пабло — знаменитый певец. | Пабло — знаменитый музыкант."
+              noaudio: {"q": "Прочитайте: «Pablo es un deportista famoso.» Какой перевод подходит?", "options": "Пабло — знаменитый спортсмен. | Пабло — знаменитый певец. | Пабло — знаменитый музыкант."}
               explain: "Pablo es un deportista famoso. — Пабло — знаменитый спортсмен."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Es una artista estupenda."
-              q: "Какой перевод подходит?"
-              options: "Это замечательная художница. | Я слушаю радио по утрам. | Мне нравится эта телепередача."
-              noaudio: {"q": "Прочитайте: «Es una artista estupenda.» Какой перевод подходит?", "options": "Это замечательная художница. | Я слушаю радио по утрам. | Мне нравится эта телепередача."}
+              q: "Es una artista ___."
+              a: "estupenda"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Es una artista ___. — Это замечательная художница.", "a": "estupenda", "format": "Одно слово"}
               explain: "Es una artista estupenda. — Это замечательная художница."
 
   - id: repaso_comida_3
@@ -991,17 +1067,23 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Es mi actor favorito."
               q: "Какой перевод подходит?"
-              options: "Это мой любимый актёр. | Я обожаю эту испанскую актрису. | радио"
-              noaudio: {"q": "Прочитайте: «Es mi actor favorito.» Какой перевод подходит?", "options": "Это мой любимый актёр. | Я обожаю эту испанскую актрису. | радио"}
+              options: "Это мой любимый актёр. | Это мой любимый писатель. | Это мой любимый певец."
+              noaudio: {"q": "Прочитайте: «Es mi actor favorito.» Какой перевод подходит?", "options": "Это мой любимый актёр. | Это мой любимый писатель. | Это мой любимый певец."}
               explain: "Es mi actor favorito. — Это мой любимый актёр."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Me encanta esta actriz española."
-              q: "Какой перевод подходит?"
-              options: "Я обожаю эту испанскую актрису. | Это мой любимый актёр. | радио"
-              noaudio: {"q": "Прочитайте: «Me encanta esta actriz española.» Какой перевод подходит?", "options": "Я обожаю эту испанскую актрису. | Это мой любимый актёр. | радио"}
+              q: "Me encanta esta actriz ___."
+              a: "española"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Me encanta esta actriz ___. — Я обожаю эту испанскую актрису.", "a": "española", "format": "Одно слово"}
               explain: "Me encanta esta actriz española. — Я обожаю эту испанскую актрису."
 
   - id: chat_gustos

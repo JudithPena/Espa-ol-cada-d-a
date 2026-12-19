@@ -114,27 +114,42 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "cero"
               q: "Какой перевод подходит?"
-              options: "ноль | один | два"
-              noaudio: {"q": "Прочитайте: «cero» Какой перевод подходит?", "options": "ноль | один | два"}
+              options: "ноль | один | три"
+              noaudio: {"q": "Прочитайте: «cero» Какой перевод подходит?", "options": "ноль | один | три"}
               explain: "cero — ноль"
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "uno"
               q: "Какой перевод подходит?"
-              options: "один | два | три"
-              noaudio: {"q": "Прочитайте: «uno» Какой перевод подходит?", "options": "один | два | три"}
+              options: "один | два | ноль"
+              noaudio: {"q": "Прочитайте: «uno» Какой перевод подходит?", "options": "один | два | ноль"}
               explain: "uno — один"
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "dos"
               q: "Какой перевод подходит?"
-              options: "два | три | ноль"
-              noaudio: {"q": "Прочитайте: «dos» Какой перевод подходит?", "options": "два | три | ноль"}
+              options: "два | три | четыре"
+              noaudio: {"q": "Прочитайте: «dos» Какой перевод подходит?", "options": "два | три | четыре"}
               explain: "dos — два"
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "tres"
               q: "Какой перевод подходит?"
-              options: "три | ноль | один"
-              noaudio: {"q": "Прочитайте: «tres» Какой перевод подходит?", "options": "три | ноль | один"}
+              options: "три | один | пять"
+              noaudio: {"q": "Прочитайте: «tres» Какой перевод подходит?", "options": "три | один | пять"}
               explain: "tres — три"
 
   - id: edad

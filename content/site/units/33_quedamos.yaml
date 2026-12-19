@@ -362,12 +362,12 @@ lessons:
               mistakes:
                 "quiero quedar a ana el sábado": "С человеком — **con**: quedar con Ana."
             - q: "Тебе удобно в субботу?"
-              a: "¿Te viene bien el sábado?"
+              a: "¿Te viene bien el sábado? | ¿El sábado te viene bien? | ¿Te va bien el sábado?"
               explain: "¿Te viene bien + день?"
               mistakes:
                 "te viene bien en sábado": "С днём недели — артикль, без en: **el sábado**."
             - q: "Мне нужно отменить встречу."
-              a: "Tengo que cancelar la cita"
+              a: "Tengo que cancelar la cita | Yo tengo que cancelar la cita | Necesito cancelar la cita"
               explain: "Tengo que + cancelar."
       - build:
           title: Соберите фразу
@@ -1022,47 +1022,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Hoy tengo una reunión a las cinco."
               q: "Какой перевод подходит?"
-              options: "Сегодня у меня встреча в пять. | По субботам мы собираемся дома у Аны. | Спасибо за приглашение на праздник."
-              noaudio: {"q": "Прочитайте: «Hoy tengo una reunión a las cinco.» Какой перевод подходит?", "options": "Сегодня у меня встреча в пять. | По субботам мы собираемся дома у Аны. | Спасибо за приглашение на праздник."}
+              options: "Сегодня у меня встреча в пять. | Сегодня у меня встреча в шесть. | Сегодня у меня встреча в семь."
+              noaudio: {"q": "Прочитайте: «Hoy tengo una reunión a las cinco.» Какой перевод подходит?", "options": "Сегодня у меня встреча в пять. | Сегодня у меня встреча в шесть. | Сегодня у меня встреча в семь."}
               explain: "Hoy tengo una reunión a las cinco. — Сегодня у меня встреча в пять."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Los sábados nos reunimos en casa de Ana."
-              q: "Какой перевод подходит?"
-              options: "По субботам мы собираемся дома у Аны. | Спасибо за приглашение на праздник. | Я с удовольствием принял его приглашение."
-              noaudio: {"q": "Прочитайте: «Los sábados nos reunimos en casa de Ana.» Какой перевод подходит?", "options": "По субботам мы собираемся дома у Аны. | Спасибо за приглашение на праздник. | Я с удовольствием принял его приглашение."}
+              q: "Los sábados nos ___ en casa de Ana."
+              a: "reunimos"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Los sábados nos ___ en casa de Ana. — По субботам мы собираемся дома у Аны.", "a": "reunimos", "format": "Одно слово"}
               explain: "Los sábados nos reunimos en casa de Ana. — По субботам мы собираемся дома у Аны."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Gracias por la invitación a la fiesta."
-              q: "Какой перевод подходит?"
-              options: "Спасибо за приглашение на праздник. | Я с удовольствием принял его приглашение. | Нам всегда предлагают кофе, когда мы приходим."
-              noaudio: {"q": "Прочитайте: «Gracias por la invitación a la fiesta.» Какой перевод подходит?", "options": "Спасибо за приглашение на праздник. | Я с удовольствием принял его приглашение. | Нам всегда предлагают кофе, когда мы приходим."}
+              q: "Какое слово прозвучало в записи?"
+              options: "fiesta | pizza | casa"
+              noaudio: {"q": "Выберите пропущенное слово: Gracias por la invitación a la ___. — Спасибо за приглашение на праздник.", "options": "fiesta | pizza | casa"}
               explain: "Gracias por la invitación a la fiesta. — Спасибо за приглашение на праздник."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Acepté su invitación con mucho gusto."
               q: "Какой перевод подходит?"
-              options: "Я с удовольствием принял его приглашение. | Нам всегда предлагают кофе, когда мы приходим. | Мы договорились выпить кофе и немного поболтать."
-              noaudio: {"q": "Прочитайте: «Acepté su invitación con mucho gusto.» Какой перевод подходит?", "options": "Я с удовольствием принял его приглашение. | Нам всегда предлагают кофе, когда мы приходим. | Мы договорились выпить кофе и немного поболтать."}
+              options: "Я с удовольствием принял его приглашение. | Я с сожалением отклонил его приглашение. | Я с трудом получил его приглашение."
+              noaudio: {"q": "Прочитайте: «Acepté su invitación con mucho gusto.» Какой перевод подходит?", "options": "Я с удовольствием принял его приглашение. | Я с сожалением отклонил его приглашение. | Я с трудом получил его приглашение."}
               explain: "Acepté su invitación con mucho gusto. — Я с удовольствием принял его приглашение."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Siempre nos ofrecen café cuando llegamos."
-              q: "Какой перевод подходит?"
-              options: "Нам всегда предлагают кофе, когда мы приходим. | Мы договорились выпить кофе и немного поболтать. | Перед уходом мы попрощались со всеми."
-              noaudio: {"q": "Прочитайте: «Siempre nos ofrecen café cuando llegamos.» Какой перевод подходит?", "options": "Нам всегда предлагают кофе, когда мы приходим. | Мы договорились выпить кофе и немного поболтать. | Перед уходом мы попрощались со всеми."}
+              q: "Siempre nos ofrecen café cuando ___."
+              a: "llegamos"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Siempre nos ofrecen café cuando ___. — Нам всегда предлагают кофе, когда мы приходим.", "a": "llegamos", "format": "Одно слово"}
               explain: "Siempre nos ofrecen café cuando llegamos. — Нам всегда предлагают кофе, когда мы приходим."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Quedamos para tomar un café y charlar un rato."
-              q: "Какой перевод подходит?"
-              options: "Мы договорились выпить кофе и немного поболтать. | Перед уходом мы попрощались со всеми. | Давай разделим пиццу и тапас на двоих."
-              noaudio: {"q": "Прочитайте: «Quedamos para tomar un café y charlar un rato.» Какой перевод подходит?", "options": "Мы договорились выпить кофе и немного поболтать. | Перед уходом мы попрощались со всеми. | Давай разделим пиццу и тапас на двоих."}
+              q: "Какое слово прозвучало в записи?"
+              options: "charlar | salir | compartir"
+              noaudio: {"q": "Выберите пропущенное слово: Quedamos para tomar un café y ___ un rato. — Мы договорились выпить кофе и немного поболтать.", "options": "charlar | salir | compartir"}
               explain: "Quedamos para tomar un café y charlar un rato. — Мы договорились выпить кофе и немного поболтать."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Antes de salir, nos despedimos de todos."
               q: "Какой перевод подходит?"
-              options: "Перед уходом мы попрощались со всеми. | Давай разделим пиццу и тапас на двоих. | Сегодня у меня встреча в пять."
-              noaudio: {"q": "Прочитайте: «Antes de salir, nos despedimos de todos.» Какой перевод подходит?", "options": "Перед уходом мы попрощались со всеми. | Давай разделим пиццу и тапас на двоих. | Сегодня у меня встреча в пять."}
+              options: "Перед уходом мы попрощались со всеми. | Перед уходом мы попрощались только с друзьями. | Перед уходом мы попрощались только с хозяином."
+              noaudio: {"q": "Прочитайте: «Antes de salir, nos despedimos de todos.» Какой перевод подходит?", "options": "Перед уходом мы попрощались со всеми. | Перед уходом мы попрощались только с друзьями. | Перед уходом мы попрощались только с хозяином."}
               explain: "Antes de salir, nos despedimos de todos. — Перед уходом мы попрощались со всеми."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Vamos a compartir una pizza y unas tapas."
-              q: "Какой перевод подходит?"
-              options: "Давай разделим пиццу и тапас на двоих. | Сегодня у меня встреча в пять. | По субботам мы собираемся дома у Аны."
-              noaudio: {"q": "Прочитайте: «Vamos a compartir una pizza y unas tapas.» Какой перевод подходит?", "options": "Давай разделим пиццу и тапас на двоих. | Сегодня у меня встреча в пять. | По субботам мы собираемся дома у Аны."}
+              q: "Vamos a ___ una pizza y unas tapas."
+              a: "compartir"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Vamos a ___ una pizza y unas tapas. — Давай разделим пиццу и тапас на двоих.", "a": "compartir", "format": "Одно слово"}
               explain: "Vamos a compartir una pizza y unas tapas. — Давай разделим пиццу и тапас на двоих."
 
   - id: uso_de_pequeno_vocab_insectos_ocio
@@ -1223,47 +1261,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Voy a marcar un número nuevo en el móvil."
               q: "Какой перевод подходит?"
-              options: "Я сейчас наберу новый номер на телефоне. | Раньше мы искали номер в телефонной книге. | Сегодня сеть в офисе работает очень медленно."
-              noaudio: {"q": "Прочитайте: «Voy a marcar un número nuevo en el móvil.» Какой перевод подходит?", "options": "Я сейчас наберу новый номер на телефоне. | Раньше мы искали номер в телефонной книге. | Сегодня сеть в офисе работает очень медленно."}
+              options: "Я сейчас наберу новый номер на телефоне. | Я сейчас наберу старый номер на телефоне. | Я сейчас наберу последний номер на телефоне."
+              noaudio: {"q": "Прочитайте: «Voy a marcar un número nuevo en el móvil.» Какой перевод подходит?", "options": "Я сейчас наберу новый номер на телефоне. | Я сейчас наберу старый номер на телефоне. | Я сейчас наберу последний номер на телефоне."}
               explain: "Voy a marcar un número nuevo en el móvil. — Я сейчас наберу новый номер на телефоне."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Antes buscábamos el número en el libro telefónico."
-              q: "Какой перевод подходит?"
-              options: "Раньше мы искали номер в телефонной книге. | Сегодня сеть в офисе работает очень медленно. | Я забыл пароль от своей электронной почты."
-              noaudio: {"q": "Прочитайте: «Antes buscábamos el número en el libro telefónico.» Какой перевод подходит?", "options": "Раньше мы искали номер в телефонной книге. | Сегодня сеть в офисе работает очень медленно. | Я забыл пароль от своей электронной почты."}
+              q: "Antes ___ el número en el libro telefónico."
+              a: "buscábamos"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Antes ___ el número en el libro telefónico. — Раньше мы искали номер в телефонной книге.", "a": "buscábamos", "format": "Одно слово"}
               explain: "Antes buscábamos el número en el libro telefónico. — Раньше мы искали номер в телефонной книге."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Hoy la red de la oficina va muy lenta."
-              q: "Какой перевод подходит?"
-              options: "Сегодня сеть в офисе работает очень медленно. | Я забыл пароль от своей электронной почты. | Я пишу сообщение на новой клавиатуре."
-              noaudio: {"q": "Прочитайте: «Hoy la red de la oficina va muy lenta.» Какой перевод подходит?", "options": "Сегодня сеть в офисе работает очень медленно. | Я забыл пароль от своей электронной почты. | Я пишу сообщение на новой клавиатуре."}
+              q: "Какое слово прозвучало в записи?"
+              options: "oficina | contraseña | mensaje"
+              noaudio: {"q": "Выберите пропущенное слово: Hoy la red de la ___ va muy lenta. — Сегодня сеть в офисе работает очень медленно.", "options": "oficina | contraseña | mensaje"}
               explain: "Hoy la red de la oficina va muy lenta. — Сегодня сеть в офисе работает очень медленно."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Olvidé la contraseña de mi correo electrónico."
               q: "Какой перевод подходит?"
-              options: "Я забыл пароль от своей электронной почты. | Я пишу сообщение на новой клавиатуре. | Мне нужно распечатать билеты на поезд перед выходом."
-              noaudio: {"q": "Прочитайте: «Olvidé la contraseña de mi correo electrónico.» Какой перевод подходит?", "options": "Я забыл пароль от своей электронной почты. | Я пишу сообщение на новой клавиатуре. | Мне нужно распечатать билеты на поезд перед выходом."}
+              options: "Я забыл пароль от своей электронной почты. | Я забыл пароль от своего телефона. | Я забыл адрес своей электронной почты."
+              noaudio: {"q": "Прочитайте: «Olvidé la contraseña de mi correo electrónico.» Какой перевод подходит?", "options": "Я забыл пароль от своей электронной почты. | Я забыл пароль от своего телефона. | Я забыл адрес своей электронной почты."}
               explain: "Olvidé la contraseña de mi correo electrónico. — Я забыл пароль от своей электронной почты."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Estoy escribiendo un mensaje en el teclado nuevo."
-              q: "Какой перевод подходит?"
-              options: "Я пишу сообщение на новой клавиатуре. | Мне нужно распечатать билеты на поезд перед выходом. | Можешь заехать за мной на вокзал в восемь?"
-              noaudio: {"q": "Прочитайте: «Estoy escribiendo un mensaje en el teclado nuevo.» Какой перевод подходит?", "options": "Я пишу сообщение на новой клавиатуре. | Мне нужно распечатать билеты на поезд перед выходом. | Можешь заехать за мной на вокзал в восемь?"}
+              q: "Estoy ___ un mensaje en el teclado nuevo."
+              a: "escribiendo"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Estoy ___ un mensaje en el teclado nuevo. — Я пишу сообщение на новой клавиатуре.", "a": "escribiendo", "format": "Одно слово"}
               explain: "Estoy escribiendo un mensaje en el teclado nuevo. — Я пишу сообщение на новой клавиатуре."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Necesito imprimir los billetes del tren antes de salir."
-              q: "Какой перевод подходит?"
-              options: "Мне нужно распечатать билеты на поезд перед выходом. | Можешь заехать за мной на вокзал в восемь? | До скорого, друг, ещё увидимся!"
-              noaudio: {"q": "Прочитайте: «Necesito imprimir los billetes del tren antes de salir.» Какой перевод подходит?", "options": "Мне нужно распечатать билеты на поезд перед выходом. | Можешь заехать за мной на вокзал в восемь? | До скорого, друг, ещё увидимся!"}
+              q: "Какое слово прозвучало в записи?"
+              options: "imprimir | venir | marcar"
+              noaudio: {"q": "Выберите пропущенное слово: Necesito ___ los billetes del tren antes de salir. — Мне нужно распечатать билеты на поезд перед выходом.", "options": "imprimir | venir | marcar"}
               explain: "Necesito imprimir los billetes del tren antes de salir. — Мне нужно распечатать билеты на поезд перед выходом."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "¿Puedes venir a buscarme a la estación a las ocho?"
               q: "Какой перевод подходит?"
-              options: "Можешь заехать за мной на вокзал в восемь? | До скорого, друг, ещё увидимся! | Я сейчас наберу новый номер на телефоне."
-              noaudio: {"q": "Прочитайте: «¿Puedes venir a buscarme a la estación a las ocho?» Какой перевод подходит?", "options": "Можешь заехать за мной на вокзал в восемь? | До скорого, друг, ещё увидимся! | Я сейчас наберу новый номер на телефоне."}
+              options: "Можешь заехать за мной на вокзал в восемь? | Можешь заехать за мной на вокзал в девять? | Можешь заехать за мной на вокзал в семь?"
+              noaudio: {"q": "Прочитайте: «¿Puedes venir a buscarme a la estación a las ocho?» Какой перевод подходит?", "options": "Можешь заехать за мной на вокзал в восемь? | Можешь заехать за мной на вокзал в девять? | Можешь заехать за мной на вокзал в семь?"}
               explain: "¿Puedes venir a buscarme a la estación a las ocho? — Можешь заехать за мной на вокзал в восемь?"
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "¡Hasta pronto, amigo, ya nos veremos!"
-              q: "Какой перевод подходит?"
-              options: "До скорого, друг, ещё увидимся! | Я сейчас наберу новый номер на телефоне. | Раньше мы искали номер в телефонной книге."
-              noaudio: {"q": "Прочитайте: «¡Hasta pronto, amigo, ya nos veremos!» Какой перевод подходит?", "options": "До скорого, друг, ещё увидимся! | Я сейчас наберу новый номер на телефоне. | Раньше мы искали номер в телефонной книге."}
+              q: "¡Hasta pronto, amigo, ya nos ___!"
+              a: "veremos"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: ¡Hasta pronto, amigo, ya nos ___! — До скорого, друг, ещё увидимся!", "a": "veremos", "format": "Одно слово"}
               explain: "¡Hasta pronto, amigo, ya nos veremos! — До скорого, друг, ещё увидимся!"
 
   - id: repaso_que_paso_5
@@ -1465,7 +1541,7 @@ lessons:
               mistakes:
                 "ahora cocino": "Прямо сейчас, в процессе, — **estoy cocinando**."
             - q: "Может, сходим в кино? (с ¿Por qué no…?)"
-              a: "¿Por qué no vamos al cine?"
+              a: "¿Por qué no vamos al cine? | ¿Por qué no vamos al cine nosotros?"
               skill: proponer
             - q: "Ещё увидимся!"
               a: "¡Ya nos veremos! | Ya nos veremos"

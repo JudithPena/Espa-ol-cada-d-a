@@ -417,7 +417,7 @@ document.addEventListener("click", e => {
   if ("acTopic" in d || "acBack" in d) {
     const previous = view.academyTopic;
     view.academyTopic = d.acTopic ?? null;
-    view.level = view.level || levelOf(currentIndex());
+    view.level = view.level || lastLevel() || levelOf(currentIndex());
     render();
     window.scrollTo(0,0);
     if ("acBack" in d) {
@@ -571,7 +571,8 @@ document.addEventListener("click", e => {
     el.setAttribute("aria-pressed", box.classList.contains("hide-tr"));
     box.classList.toggle("hide-tr"); return;
   }
-  if (d.level) { view.academyTopic = null; view.level = d.level; view.tab = "course"; render(); window.scrollTo(0, 0); return; }
+  if ("daily" in d) return dailyPractice();
+  if (d.level) { store.set(courseLevelKey,d.level); view.academyTopic = null; view.level = d.level; view.tab = "course"; render(); window.scrollTo(0, 0); return; }
   if (d.bookSeries) return bookSeriesGo(d.bookSeries);
   if (d.startVolume) {
     const book = bookById(d.startVolume);
@@ -594,7 +595,7 @@ document.addEventListener("click", e => {
   if (d.videoSeries) return videoGo(null, d.videoSeries);
   if (d.video) return videoGo(null, null, d.video);
   if (d.tab === "videos") return videoGo();
-  if (d.tab) { if (d.tab === "books") return bookGo(); if (d.tab === "course") view.academyTopic = view.level = null; if (d.tab === "grammar") view.grammar = null; view.tab = d.tab; view.confirmReset = false; render(); window.scrollTo(0, 0); return; }
+  if (d.tab) { if (d.tab === "books") return bookGo(); if (d.tab === "course") { view.academyTopic = null; view.level = lastLevel(); } if (d.tab === "grammar") view.grammar = null; view.tab = d.tab; view.confirmReset = false; render(); window.scrollTo(0, 0); return; }
   if (d.placement != null) return startPlacement(d.placement);
   if (d.placementMap != null) {
     view.academyTopic = d.placementMap;
@@ -607,10 +608,10 @@ document.addEventListener("click", e => {
   if (d.lesson != null) {
     const i = +d.lesson;
     if (unitClosed(i)) return toast("Эта тема скоро откроется");
-    if (!isOpen(i) && !("free" in d)) return toast(`Сначала пройдите урок ${LESSONS[i - 1].n}`);
+    if (!isOpen(i) && !("free" in d)) return toast(`Сначала пройдите урок «${LESSONS[i - 1].title}»`);
     return startLesson(i);
   }
-  if ("home" in d) { S = null; view.tab = "course"; view.level = null; view.academyTopic = null; render(); window.scrollTo(0,0); return; }
+  if ("home" in d) { view.level = S?.li != null ? levelOf(S.li) : lastLevel(); S = null; view.tab = "course"; view.academyTopic = null; render(); window.scrollTo(0,0); return; }
   if ("quit" in d) { clearTimeout(autoTimer); stopSpeech(); S = null; render(); return; }
   if (d.goal) { P.goal = +d.goal; save(); render(); return; }
   if ("sync" in d) { push(true).then(() => toast("Сохранено")); return; }

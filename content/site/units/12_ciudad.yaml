@@ -637,47 +637,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Voy a la cafetería con Ana."
               q: "Какой перевод подходит?"
-              options: "Я иду в кофейню с Аной. | Театр в центре. | Дискотека рядом с баром."
-              noaudio: {"q": "Прочитайте: «Voy a la cafetería con Ana.» Какой перевод подходит?", "options": "Я иду в кофейню с Аной. | Театр в центре. | Дискотека рядом с баром."}
+              options: "Я иду в кофейню с Аной. | Я иду в библиотеку с Аной. | Я иду в парк с Аной."
+              noaudio: {"q": "Прочитайте: «Voy a la cafetería con Ana.» Какой перевод подходит?", "options": "Я иду в кофейню с Аной. | Я иду в библиотеку с Аной. | Я иду в парк с Аной."}
               explain: "Voy a la cafetería con Ana. — Я иду в кофейню с Аной."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "El teatro está en el centro."
-              q: "Какой перевод подходит?"
-              options: "Театр в центре. | Дискотека рядом с баром. | Рядом с банком есть книжный магазин."
-              noaudio: {"q": "Прочитайте: «El teatro está en el centro.» Какой перевод подходит?", "options": "Театр в центре. | Дискотека рядом с баром. | Рядом с банком есть книжный магазин."}
+              q: "El ___ está en el centro."
+              a: "teatro"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: El ___ está en el centro. — Театр в центре.", "a": "teatro", "format": "Одно слово"}
               explain: "El teatro está en el centro. — Театр в центре."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "La discoteca está cerca del bar."
-              q: "Какой перевод подходит?"
-              options: "Дискотека рядом с баром. | Рядом с банком есть книжный магазин. | Мой племянник ходит в школу пешком."
-              noaudio: {"q": "Прочитайте: «La discoteca está cerca del bar.» Какой перевод подходит?", "options": "Дискотека рядом с баром. | Рядом с банком есть книжный магазин. | Мой племянник ходит в школу пешком."}
+              q: "Какое слово прозвучало в записи?"
+              options: "discoteca | cafetería | librería"
+              noaudio: {"q": "Выберите пропущенное слово: La ___ está cerca del bar. — Дискотека рядом с баром.", "options": "discoteca | cafetería | librería"}
               explain: "La discoteca está cerca del bar. — Дискотека рядом с баром."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Hay una librería al lado del banco."
               q: "Какой перевод подходит?"
-              options: "Рядом с банком есть книжный магазин. | Мой племянник ходит в школу пешком. | Пойдём прогуляемся."
-              noaudio: {"q": "Прочитайте: «Hay una librería al lado del banco.» Какой перевод подходит?", "options": "Рядом с банком есть книжный магазин. | Мой племянник ходит в школу пешком. | Пойдём прогуляемся."}
+              options: "Рядом с банком есть книжный магазин. | Рядом с банком есть магазин одежды. | Рядом с банком есть супермаркет."
+              noaudio: {"q": "Прочитайте: «Hay una librería al lado del banco.» Какой перевод подходит?", "options": "Рядом с банком есть книжный магазин. | Рядом с банком есть магазин одежды. | Рядом с банком есть супермаркет."}
               explain: "Hay una librería al lado del banco. — Рядом с банком есть книжный магазин."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Mi sobrino va al colegio a pie."
-              q: "Какой перевод подходит?"
-              options: "Мой племянник ходит в школу пешком. | Пойдём прогуляемся. | Приятно прогуляться по парку."
-              noaudio: {"q": "Прочитайте: «Mi sobrino va al colegio a pie.» Какой перевод подходит?", "options": "Мой племянник ходит в школу пешком. | Пойдём прогуляемся. | Приятно прогуляться по парку."}
+              q: "Mi ___ va al colegio a pie."
+              a: "sobrino"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Mi ___ va al colegio a pie. — Мой племянник ходит в школу пешком.", "a": "sobrino", "format": "Одно слово"}
               explain: "Mi sobrino va al colegio a pie. — Мой племянник ходит в школу пешком."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Vamos a dar un paseo."
-              q: "Какой перевод подходит?"
-              options: "Пойдём прогуляемся. | Приятно прогуляться по парку. | Пошли в кино!"
-              noaudio: {"q": "Прочитайте: «Vamos a dar un paseo.» Какой перевод подходит?", "options": "Пойдём прогуляемся. | Приятно прогуляться по парку. | Пошли в кино!"}
+              q: "Какое слово прозвучало в записи?"
+              options: "paseo | banco | centro"
+              noaudio: {"q": "Выберите пропущенное слово: Vamos a dar un ___. — Пойдём прогуляемся.", "options": "paseo | banco | centro"}
               explain: "Vamos a dar un paseo. — Пойдём прогуляемся."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Es bonito dar un paseo por el parque."
               q: "Какой перевод подходит?"
-              options: "Приятно прогуляться по парку. | Пошли в кино! | Я иду в кофейню с Аной."
-              noaudio: {"q": "Прочитайте: «Es bonito dar un paseo por el parque.» Какой перевод подходит?", "options": "Приятно прогуляться по парку. | Пошли в кино! | Я иду в кофейню с Аной."}
+              options: "Приятно прогуляться по парку. | Приятно прогуляться по городу. | Приятно прогуляться по площади."
+              noaudio: {"q": "Прочитайте: «Es bonito dar un paseo por el parque.» Какой перевод подходит?", "options": "Приятно прогуляться по парку. | Приятно прогуляться по городу. | Приятно прогуляться по площади."}
               explain: "Es bonito dar un paseo por el parque. — Приятно прогуляться по парку."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "¡Vámonos al cine!"
-              q: "Какой перевод подходит?"
-              options: "Пошли в кино! | Я иду в кофейню с Аной. | Театр в центре."
-              noaudio: {"q": "Прочитайте: «¡Vámonos al cine!» Какой перевод подходит?", "options": "Пошли в кино! | Я иду в кофейню с Аной. | Театр в центре."}
+              q: "¡Vámonos al ___!"
+              a: "cine"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: ¡Vámonos al ___! — Пошли в кино!", "a": "cine", "format": "Одно слово"}
               explain: "¡Vámonos al cine! — Пошли в кино!"
 
   - id: drill_ciudad
@@ -745,47 +783,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Vamos a la isla en barco."
               q: "Какой перевод подходит?"
-              options: "Мы плывём на остров на корабле. | Мой брат ездит на работу на мотоцикле. | Метро — очень удобный транспорт."
-              noaudio: {"q": "Прочитайте: «Vamos a la isla en barco.» Какой перевод подходит?", "options": "Мы плывём на остров на корабле. | Мой брат ездит на работу на мотоцикле. | Метро — очень удобный транспорт."}
+              options: "Мы плывём на остров на корабле. | Мы плывём в порт на корабле. | Мы плывём на другой берег на корабле."
+              noaudio: {"q": "Прочитайте: «Vamos a la isla en barco.» Какой перевод подходит?", "options": "Мы плывём на остров на корабле. | Мы плывём в порт на корабле. | Мы плывём на другой берег на корабле."}
               explain: "Vamos a la isla en barco. — Мы плывём на остров на корабле."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Mi hermano va al trabajo en moto."
-              q: "Какой перевод подходит?"
-              options: "Мой брат ездит на работу на мотоцикле. | Метро — очень удобный транспорт. | Я пользуюсь общественным транспортом."
-              noaudio: {"q": "Прочитайте: «Mi hermano va al trabajo en moto.» Какой перевод подходит?", "options": "Мой брат ездит на работу на мотоцикле. | Метро — очень удобный транспорт. | Я пользуюсь общественным транспортом."}
+              q: "Mi ___ va al trabajo en moto."
+              a: "hermano"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Mi ___ va al trabajo en moto. — Мой брат ездит на работу на мотоцикле.", "a": "hermano", "format": "Одно слово"}
               explain: "Mi hermano va al trabajo en moto. — Мой брат ездит на работу на мотоцикле."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "El metro es un transporte muy cómodo."
-              q: "Какой перевод подходит?"
-              options: "Метро — очень удобный транспорт. | Я пользуюсь общественным транспортом. | Вокзал в двух километрах."
-              noaudio: {"q": "Прочитайте: «El metro es un transporte muy cómodo.» Какой перевод подходит?", "options": "Метро — очень удобный транспорт. | Я пользуюсь общественным транспортом. | Вокзал в двух километрах."}
+              q: "Какое слово прозвучало в записи?"
+              options: "transporte | kilómetros | izquierdo"
+              noaudio: {"q": "Выберите пропущенное слово: El metro es un ___ muy cómodo. — Метро — очень удобный транспорт.", "options": "transporte | kilómetros | izquierdo"}
               explain: "El metro es un transporte muy cómodo. — Метро — очень удобный транспорт."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Uso el transporte público."
               q: "Какой перевод подходит?"
-              options: "Я пользуюсь общественным транспортом. | Вокзал в двух километрах. | Банк на правой стороне."
-              noaudio: {"q": "Прочитайте: «Uso el transporte público.» Какой перевод подходит?", "options": "Я пользуюсь общественным транспортом. | Вокзал в двух километрах. | Банк на правой стороне."}
+              options: "Я пользуюсь общественным транспортом. | Я пользуюсь личным автомобилем. | Я пользуюсь такси."
+              noaudio: {"q": "Прочитайте: «Uso el transporte público.» Какой перевод подходит?", "options": "Я пользуюсь общественным транспортом. | Я пользуюсь личным автомобилем. | Я пользуюсь такси."}
               explain: "Uso el transporte público. — Я пользуюсь общественным транспортом."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "La estación está a dos kilómetros."
-              q: "Какой перевод подходит?"
-              options: "Вокзал в двух километрах. | Банк на правой стороне. | Аптека на левой стороне."
-              noaudio: {"q": "Прочитайте: «La estación está a dos kilómetros.» Какой перевод подходит?", "options": "Вокзал в двух километрах. | Банк на правой стороне. | Аптека на левой стороне."}
+              q: "La estación está a dos ___."
+              a: "kilómetros"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: La estación está a dos ___. — Вокзал в двух километрах.", "a": "kilómetros", "format": "Одно слово"}
               explain: "La estación está a dos kilómetros. — Вокзал в двух километрах."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "El banco está en el lado derecho."
-              q: "Какой перевод подходит?"
-              options: "Банк на правой стороне. | Аптека на левой стороне. | Удобно сесть на автобус или метро."
-              noaudio: {"q": "Прочитайте: «El banco está en el lado derecho.» Какой перевод подходит?", "options": "Банк на правой стороне. | Аптека на левой стороне. | Удобно сесть на автобус или метро."}
+              q: "Какое слово прозвучало в записи?"
+              options: "derecho | trabajo | público"
+              noaudio: {"q": "Выберите пропущенное слово: El banco está en el lado ___. — Банк на правой стороне.", "options": "derecho | trabajo | público"}
               explain: "El banco está en el lado derecho. — Банк на правой стороне."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "La farmacia está en el lado izquierdo."
               q: "Какой перевод подходит?"
-              options: "Аптека на левой стороне. | Удобно сесть на автобус или метро. | Мы плывём на остров на корабле."
-              noaudio: {"q": "Прочитайте: «La farmacia está en el lado izquierdo.» Какой перевод подходит?", "options": "Аптека на левой стороне. | Удобно сесть на автобус или метро. | Мы плывём на остров на корабле."}
+              options: "Аптека на левой стороне. | Аптека на правой стороне. | Аптека прямо за углом."
+              noaudio: {"q": "Прочитайте: «La farmacia está en el lado izquierdo.» Какой перевод подходит?", "options": "Аптека на левой стороне. | Аптека на правой стороне. | Аптека прямо за углом."}
               explain: "La farmacia está en el lado izquierdo. — Аптека на левой стороне."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Es cómodo coger el autobús o el metro."
-              q: "Какой перевод подходит?"
-              options: "Удобно сесть на автобус или метро. | Мы плывём на остров на корабле. | Мой брат ездит на работу на мотоцикле."
-              noaudio: {"q": "Прочитайте: «Es cómodo coger el autobús o el metro.» Какой перевод подходит?", "options": "Удобно сесть на автобус или метро. | Мы плывём на остров на корабле. | Мой брат ездит на работу на мотоцикле."}
+              q: "Es cómodo coger el ___ o el metro."
+              a: "autobús"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Es cómodo coger el ___ o el metro. — Удобно сесть на автобус или метро.", "a": "autobús", "format": "Одно слово"}
               explain: "Es cómodo coger el autobús o el metro. — Удобно сесть на автобус или метро."
 
   - id: repaso_ser_estar_1
@@ -825,17 +901,23 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Ando al trabajo cada día."
               q: "Какой перевод подходит?"
-              options: "Я хожу на работу пешком каждый день. | Я гуляю по парку со своей собакой. | корабль, лодка"
-              noaudio: {"q": "Прочитайте: «Ando al trabajo cada día.» Какой перевод подходит?", "options": "Я хожу на работу пешком каждый день. | Я гуляю по парку со своей собакой. | корабль, лодка"}
+              options: "Я хожу на работу пешком каждый день. | Я хожу на работу пешком по понедельникам. | Я хожу на работу пешком раз в неделю."
+              noaudio: {"q": "Прочитайте: «Ando al trabajo cada día.» Какой перевод подходит?", "options": "Я хожу на работу пешком каждый день. | Я хожу на работу пешком по понедельникам. | Я хожу на работу пешком раз в неделю."}
               explain: "Ando al trabajo cada día. — Я хожу на работу пешком каждый день."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Camino por el parque con mi perro."
-              q: "Какой перевод подходит?"
-              options: "Я гуляю по парку со своей собакой. | Я хожу на работу пешком каждый день. | корабль, лодка"
-              noaudio: {"q": "Прочитайте: «Camino por el parque con mi perro.» Какой перевод подходит?", "options": "Я гуляю по парку со своей собакой. | Я хожу на работу пешком каждый день. | корабль, лодка"}
+              q: "Camino por el ___ con mi perro."
+              a: "parque"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Camino por el ___ con mi perro. — Я гуляю по парку со своей собакой.", "a": "parque", "format": "Одно слово"}
               explain: "Camino por el parque con mi perro. — Я гуляю по парку со своей собакой."
 
   - id: uso_casa_vocab_espacio

@@ -1213,47 +1213,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Mis abuelos tenían una granja en el pueblo."
               q: "Какой перевод подходит?"
-              options: "У моих бабушки и дедушки была ферма в деревне. | На ферме была большая свинья. | Овцы паслись в поле."
-              noaudio: {"q": "Прочитайте: «Mis abuelos tenían una granja en el pueblo.» Какой перевод подходит?", "options": "У моих бабушки и дедушки была ферма в деревне. | На ферме была большая свинья. | Овцы паслись в поле."}
+              options: "У моих бабушки и дедушки была ферма в деревне. | У моих родителей была ферма в деревне. | У моих соседей была ферма в деревне."
+              noaudio: {"q": "Прочитайте: «Mis abuelos tenían una granja en el pueblo.» Какой перевод подходит?", "options": "У моих бабушки и дедушки была ферма в деревне. | У моих родителей была ферма в деревне. | У моих соседей была ферма в деревне."}
               explain: "Mis abuelos tenían una granja en el pueblo. — У моих бабушки и дедушки была ферма в деревне."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "En la granja había un cerdo grande."
-              q: "Какой перевод подходит?"
-              options: "На ферме была большая свинья. | Овцы паслись в поле. | Каждое утро мы собирали яйца у кур."
-              noaudio: {"q": "Прочитайте: «En la granja había un cerdo grande.» Какой перевод подходит?", "options": "На ферме была большая свинья. | Овцы паслись в поле. | Каждое утро мы собирали яйца у кур."}
+              q: "En la granja había un cerdo ___."
+              a: "grande"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: En la granja había un cerdo ___. — На ферме была большая свинья.", "a": "grande", "format": "Одно слово"}
               explain: "En la granja había un cerdo grande. — На ферме была большая свинья."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Las ovejas comían en el campo."
-              q: "Какой перевод подходит?"
-              options: "Овцы паслись в поле. | Каждое утро мы собирали яйца у кур. | Утки плавали в реке рядом с домом."
-              noaudio: {"q": "Прочитайте: «Las ovejas comían en el campo.» Какой перевод подходит?", "options": "Овцы паслись в поле. | Каждое утро мы собирали яйца у кур. | Утки плавали в реке рядом с домом."}
+              q: "Какое слово прозвучало в записи?"
+              options: "ovejas | gallinas | huevos"
+              noaudio: {"q": "Выберите пропущенное слово: Las ___ comían en el campo. — Овцы паслись в поле.", "options": "ovejas | gallinas | huevos"}
               explain: "Las ovejas comían en el campo. — Овцы паслись в поле."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Cada mañana recogíamos huevos de las gallinas."
               q: "Какой перевод подходит?"
-              options: "Каждое утро мы собирали яйца у кур. | Утки плавали в реке рядом с домом. | В поле мы видели чёрного быка."
-              noaudio: {"q": "Прочитайте: «Cada mañana recogíamos huevos de las gallinas.» Какой перевод подходит?", "options": "Каждое утро мы собирали яйца у кур. | Утки плавали в реке рядом с домом. | В поле мы видели чёрного быка."}
+              options: "Каждое утро мы собирали яйца у кур. | Каждый вечер мы собирали яйца у кур. | Каждое воскресенье мы собирали яйца у кур."
+              noaudio: {"q": "Прочитайте: «Cada mañana recogíamos huevos de las gallinas.» Какой перевод подходит?", "options": "Каждое утро мы собирали яйца у кур. | Каждый вечер мы собирали яйца у кур. | Каждое воскресенье мы собирали яйца у кур."}
               explain: "Cada mañana recogíamos huevos de las gallinas. — Каждое утро мы собирали яйца у кур."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Los patos nadaban en el río cerca de casa."
-              q: "Какой перевод подходит?"
-              options: "Утки плавали в реке рядом с домом. | В поле мы видели чёрного быка. | В детстве я хотел завести питомца."
-              noaudio: {"q": "Прочитайте: «Los patos nadaban en el río cerca de casa.» Какой перевод подходит?", "options": "Утки плавали в реке рядом с домом. | В поле мы видели чёрного быка. | В детстве я хотел завести питомца."}
+              q: "Los patos ___ en el río cerca de casa."
+              a: "nadaban"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Los patos ___ en el río cerca de casa. — Утки плавали в реке рядом с домом.", "a": "nadaban", "format": "Одно слово"}
               explain: "Los patos nadaban en el río cerca de casa. — Утки плавали в реке рядом с домом."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "En el campo vimos un toro negro."
-              q: "Какой перевод подходит?"
-              options: "В поле мы видели чёрного быка. | В детстве я хотел завести питомца. | В нашем доме всегда были домашние животные."
-              noaudio: {"q": "Прочитайте: «En el campo vimos un toro negro.» Какой перевод подходит?", "options": "В поле мы видели чёрного быка. | В детстве я хотел завести питомца. | В нашем доме всегда были домашние животные."}
+              q: "Какое слово прозвучало в записи?"
+              options: "vimos | patos | huevos"
+              noaudio: {"q": "Выберите пропущенное слово: En el campo ___ un toro negro. — В поле мы видели чёрного быка.", "options": "vimos | patos | huevos"}
               explain: "En el campo vimos un toro negro. — В поле мы видели чёрного быка."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "De pequeño quería tener una mascota."
               q: "Какой перевод подходит?"
-              options: "В детстве я хотел завести питомца. | В нашем доме всегда были домашние животные. | У моих бабушки и дедушки была ферма в деревне."
-              noaudio: {"q": "Прочитайте: «De pequeño quería tener una mascota.» Какой перевод подходит?", "options": "В детстве я хотел завести питомца. | В нашем доме всегда были домашние животные. | У моих бабушки и дедушки была ферма в деревне."}
+              options: "В детстве я хотел завести питомца. | В детстве я хотел завести друга. | В детстве я хотел завести собственную ферму."
+              noaudio: {"q": "Прочитайте: «De pequeño quería tener una mascota.» Какой перевод подходит?", "options": "В детстве я хотел завести питомца. | В детстве я хотел завести друга. | В детстве я хотел завести собственную ферму."}
               explain: "De pequeño quería tener una mascota. — В детстве я хотел завести питомца."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "En nuestra casa siempre había animales de compañía."
-              q: "Какой перевод подходит?"
-              options: "В нашем доме всегда были домашние животные. | У моих бабушки и дедушки была ферма в деревне. | На ферме была большая свинья."
-              noaudio: {"q": "Прочитайте: «En nuestra casa siempre había animales de compañía.» Какой перевод подходит?", "options": "В нашем доме всегда были домашние животные. | У моих бабушки и дедушки была ферма в деревне. | На ферме была большая свинья."}
+              q: "En nuestra casa siempre había ___ de compañía."
+              a: "animales"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: En nuestra casa siempre había ___ de compañía. — В нашем доме всегда были домашние животные.", "a": "animales", "format": "Одно слово"}
               explain: "En nuestra casa siempre había animales de compañía. — В нашем доме всегда были домашние животные."
 
   - id: escucha_vocab_animales_salvajes
@@ -1267,47 +1305,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Por la mañana cantaban los pájaros en el parque."
               q: "Какой перевод подходит?"
-              options: "По утрам в парке пели птицы. | В озере было много маленьких рыб. | В детстве мне нравились мультфильмы про льва."
-              noaudio: {"q": "Прочитайте: «Por la mañana cantaban los pájaros en el parque.» Какой перевод подходит?", "options": "По утрам в парке пели птицы. | В озере было много маленьких рыб. | В детстве мне нравились мультфильмы про льва."}
+              options: "По утрам в парке пели птицы. | По утрам в лесу пели птицы. | По утрам в саду пели птицы."
+              noaudio: {"q": "Прочитайте: «Por la mañana cantaban los pájaros en el parque.» Какой перевод подходит?", "options": "По утрам в парке пели птицы. | По утрам в лесу пели птицы. | По утрам в саду пели птицы."}
               explain: "Por la mañana cantaban los pájaros en el parque. — По утрам в парке пели птицы."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "En el lago había muchos peces pequeños."
-              q: "Какой перевод подходит?"
-              options: "В озере было много маленьких рыб. | В детстве мне нравились мультфильмы про льва. | Тигр — очень быстрое животное."
-              noaudio: {"q": "Прочитайте: «En el lago había muchos peces pequeños.» Какой перевод подходит?", "options": "В озере было много маленьких рыб. | В детстве мне нравились мультфильмы про льва. | Тигр — очень быстрое животное."}
+              q: "En el lago había muchos peces ___."
+              a: "pequeños"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: En el lago había muchos peces ___. — В озере было много маленьких рыб.", "a": "pequeños", "format": "Одно слово"}
               explain: "En el lago había muchos peces pequeños. — В озере было много маленьких рыб."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "De pequeño me gustaban los dibujos de un león."
-              q: "Какой перевод подходит?"
-              options: "В детстве мне нравились мультфильмы про льва. | Тигр — очень быстрое животное. | В горах на севере живут медведи."
-              noaudio: {"q": "Прочитайте: «De pequeño me gustaban los dibujos de un león.» Какой перевод подходит?", "options": "В детстве мне нравились мультфильмы про льва. | Тигр — очень быстрое животное. | В горах на севере живут медведи."}
+              q: "Какое слово прозвучало в записи?"
+              options: "gustaban | cantaban | jardín"
+              noaudio: {"q": "Выберите пропущенное слово: De pequeño me ___ los dibujos de un león. — В детстве мне нравились мультфильмы про льва.", "options": "gustaban | cantaban | jardín"}
               explain: "De pequeño me gustaban los dibujos de un león. — В детстве мне нравились мультфильмы про льва."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "El tigre es un animal muy rápido."
               q: "Какой перевод подходит?"
-              options: "Тигр — очень быстрое животное. | В горах на севере живут медведи. | Пингвин живёт на юге, и там очень холодно."
-              noaudio: {"q": "Прочитайте: «El tigre es un animal muy rápido.» Какой перевод подходит?", "options": "Тигр — очень быстрое животное. | В горах на севере живут медведи. | Пингвин живёт на юге, и там очень холодно."}
+              options: "Тигр — очень быстрое животное. | Тигр — очень медленное животное. | Тигр — очень опасное животное."
+              noaudio: {"q": "Прочитайте: «El tigre es un animal muy rápido.» Какой перевод подходит?", "options": "Тигр — очень быстрое животное. | Тигр — очень медленное животное. | Тигр — очень опасное животное."}
               explain: "El tigre es un animal muy rápido. — Тигр — очень быстрое животное."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "En las montañas del norte viven osos."
-              q: "Какой перевод подходит?"
-              options: "В горах на севере живут медведи. | Пингвин живёт на юге, и там очень холодно. | Моя мама боялась мыши в саду."
-              noaudio: {"q": "Прочитайте: «En las montañas del norte viven osos.» Какой перевод подходит?", "options": "В горах на севере живут медведи. | Пингвин живёт на юге, и там очень холодно. | Моя мама боялась мыши в саду."}
+              q: "En las ___ del norte viven osos."
+              a: "montañas"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: En las ___ del norte viven osos. — В горах на севере живут медведи.", "a": "montañas", "format": "Одно слово"}
               explain: "En las montañas del norte viven osos. — В горах на севере живут медведи."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "El pingüino vive en el sur y hace mucho frío allí."
-              q: "Какой перевод подходит?"
-              options: "Пингвин живёт на юге, и там очень холодно. | Моя мама боялась мыши в саду. | На окне был чёрный паук."
-              noaudio: {"q": "Прочитайте: «El pingüino vive en el sur y hace mucho frío allí.» Какой перевод подходит?", "options": "Пингвин живёт на юге, и там очень холодно. | Моя мама боялась мыши в саду. | На окне был чёрный паук."}
+              q: "Какое слово прозвучало в записи?"
+              options: "pingüino | pequeño | rápido"
+              noaudio: {"q": "Выберите пропущенное слово: El ___ vive en el sur y hace mucho frío allí. — Пингвин живёт на юге, и там очень холодно.", "options": "pingüino | pequeño | rápido"}
               explain: "El pingüino vive en el sur y hace mucho frío allí. — Пингвин живёт на юге, и там очень холодно."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Mi madre tenía miedo del ratón en el jardín."
               q: "Какой перевод подходит?"
-              options: "Моя мама боялась мыши в саду. | На окне был чёрный паук. | По утрам в парке пели птицы."
-              noaudio: {"q": "Прочитайте: «Mi madre tenía miedo del ratón en el jardín.» Какой перевод подходит?", "options": "Моя мама боялась мыши в саду. | На окне был чёрный паук. | По утрам в парке пели птицы."}
+              options: "Моя мама боялась мыши в саду. | Моя мама боялась змеи в саду. | Моя мама боялась паука в саду."
+              noaudio: {"q": "Прочитайте: «Mi madre tenía miedo del ratón en el jardín.» Какой перевод подходит?", "options": "Моя мама боялась мыши в саду. | Моя мама боялась змеи в саду. | Моя мама боялась паука в саду."}
               explain: "Mi madre tenía miedo del ratón en el jardín. — Моя мама боялась мыши в саду."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Había una araña negra en la ventana."
-              q: "Какой перевод подходит?"
-              options: "На окне был чёрный паук. | По утрам в парке пели птицы. | В озере было много маленьких рыб."
-              noaudio: {"q": "Прочитайте: «Había una araña negra en la ventana.» Какой перевод подходит?", "options": "На окне был чёрный паук. | По утрам в парке пели птицы. | В озере было много маленьких рыб."}
+              q: "Había una araña negra en la ___."
+              a: "ventana"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Había una araña negra en la ___. — На окне был чёрный паук.", "a": "ventana", "format": "Одно слово"}
               explain: "Había una araña negra en la ventana. — На окне был чёрный паук."
 
   - id: uso_mercado_vocab_frutas_extras
@@ -1521,47 +1597,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "En verano hay muchos insectos en el campo."
               q: "Какой перевод подходит?"
-              options: "Летом в деревне много насекомых. | На кухне была муха. | В детстве я обычно играл в парке; лето здесь обычно бывает спокойным."
-              noaudio: {"q": "Прочитайте: «En verano hay muchos insectos en el campo.» Какой перевод подходит?", "options": "Летом в деревне много насекомых. | На кухне была муха. | В детстве я обычно играл в парке; лето здесь обычно бывает спокойным."}
+              options: "Летом в деревне много насекомых. | Зимой в деревне много насекомых. | Весной в деревне много насекомых."
+              noaudio: {"q": "Прочитайте: «En verano hay muchos insectos en el campo.» Какой перевод подходит?", "options": "Летом в деревне много насекомых. | Зимой в деревне много насекомых. | Весной в деревне много насекомых."}
               explain: "En verano hay muchos insectos en el campo. — Летом в деревне много насекомых."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "En la cocina había una mosca."
-              q: "Какой перевод подходит?"
-              options: "На кухне была муха. | В детстве я обычно играл в парке; лето здесь обычно бывает спокойным. | Обычно мы ужинали в девять."
-              noaudio: {"q": "Прочитайте: «En la cocina había una mosca.» Какой перевод подходит?", "options": "На кухне была муха. | В детстве я обычно играл в парке; лето здесь обычно бывает спокойным. | Обычно мы ужинали в девять."}
+              q: "En la ___ había una mosca."
+              a: "cocina"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: En la ___ había una mosca. — На кухне была муха.", "a": "cocina", "format": "Одно слово"}
               explain: "En la cocina había una mosca. — На кухне была муха."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "De niño solía jugar en el parque; el verano aquí suele ser tranquilo."
-              q: "Какой перевод подходит?"
-              options: "В детстве я обычно играл в парке; лето здесь обычно бывает спокойным. | Обычно мы ужинали в девять. | В целом я был очень спокойным ребёнком."
-              noaudio: {"q": "Прочитайте: «De niño solía jugar en el parque; el verano aquí suele ser tranquilo.» Какой перевод подходит?", "options": "В детстве я обычно играл в парке; лето здесь обычно бывает спокойным. | Обычно мы ужинали в девять. | В целом я был очень спокойным ребёнком."}
+              q: "Какое слово прозвучало в записи?"
+              options: "parque | nueve | padre"
+              noaudio: {"q": "Выберите пропущенное слово: De niño solía jugar en el ___; el verano aquí suele ser tranquilo. — В детстве я обычно играл в парке; лето здесь обычно бывает спокойным.", "options": "parque | nueve | padre"}
               explain: "De niño solía jugar en el parque; el verano aquí suele ser tranquilo. — В детстве я обычно играл в парке; лето здесь обычно бывает спокойным."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Generalmente cenábamos a las nueve."
               q: "Какой перевод подходит?"
-              options: "Обычно мы ужинали в девять. | В целом я был очень спокойным ребёнком. | В деревне мы всегда отлично проводили время."
-              noaudio: {"q": "Прочитайте: «Generalmente cenábamos a las nueve.» Какой перевод подходит?", "options": "Обычно мы ужинали в девять. | В целом я был очень спокойным ребёнком. | В деревне мы всегда отлично проводили время."}
+              options: "Обычно мы ужинали в девять. | Обычно мы ужинали в восемь. | Обычно мы ужинали в десять."
+              noaudio: {"q": "Прочитайте: «Generalmente cenábamos a las nueve.» Какой перевод подходит?", "options": "Обычно мы ужинали в девять. | Обычно мы ужинали в восемь. | Обычно мы ужинали в десять."}
               explain: "Generalmente cenábamos a las nueve. — Обычно мы ужинали в девять."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "En general, era un niño muy tranquilo."
-              q: "Какой перевод подходит?"
-              options: "В целом я был очень спокойным ребёнком. | В деревне мы всегда отлично проводили время. | По воскресеньям я ездил на рыбалку с отцом."
-              noaudio: {"q": "Прочитайте: «En general, era un niño muy tranquilo.» Какой перевод подходит?", "options": "В целом я был очень спокойным ребёнком. | В деревне мы всегда отлично проводили время. | По воскресеньям я ездил на рыбалку с отцом."}
+              q: "En ___, era un niño muy tranquilo."
+              a: "general"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: En ___, era un niño muy tranquilo. — В целом я был очень спокойным ребёнком.", "a": "general", "format": "Одно слово"}
               explain: "En general, era un niño muy tranquilo. — В целом я был очень спокойным ребёнком."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "En el pueblo siempre lo pasábamos bien."
-              q: "Какой перевод подходит?"
-              options: "В деревне мы всегда отлично проводили время. | По воскресеньям я ездил на рыбалку с отцом. | Мой дядя всегда фотографировал птиц."
-              noaudio: {"q": "Прочитайте: «En el pueblo siempre lo pasábamos bien.» Какой перевод подходит?", "options": "В деревне мы всегда отлично проводили время. | По воскресеньям я ездил на рыбалку с отцом. | Мой дядя всегда фотографировал птиц."}
+              q: "Какое слово прозвучало в записи?"
+              options: "pasábamos | cenábamos | insectos"
+              noaudio: {"q": "Выберите пропущенное слово: En el pueblo siempre lo ___ bien. — В деревне мы всегда отлично проводили время.", "options": "pasábamos | cenábamos | insectos"}
               explain: "En el pueblo siempre lo pasábamos bien. — В деревне мы всегда отлично проводили время."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Los domingos iba de pesca con mi padre."
               q: "Какой перевод подходит?"
-              options: "По воскресеньям я ездил на рыбалку с отцом. | Мой дядя всегда фотографировал птиц. | Летом в деревне много насекомых."
-              noaudio: {"q": "Прочитайте: «Los domingos iba de pesca con mi padre.» Какой перевод подходит?", "options": "По воскресеньям я ездил на рыбалку с отцом. | Мой дядя всегда фотографировал птиц. | Летом в деревне много насекомых."}
+              options: "По воскресеньям я ездил на рыбалку с отцом. | По воскресеньям я ездил на рыбалку с дедом. | По воскресеньям я ездил на рыбалку с братом."
+              noaudio: {"q": "Прочитайте: «Los domingos iba de pesca con mi padre.» Какой перевод подходит?", "options": "По воскресеньям я ездил на рыбалку с отцом. | По воскресеньям я ездил на рыбалку с дедом. | По воскресеньям я ездил на рыбалку с братом."}
               explain: "Los domingos iba de pesca con mi padre. — По воскресеньям я ездил на рыбалку с отцом."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Mi tío siempre sacaba fotografías de los pájaros."
-              q: "Какой перевод подходит?"
-              options: "Мой дядя всегда фотографировал птиц. | Летом в деревне много насекомых. | На кухне была муха."
-              noaudio: {"q": "Прочитайте: «Mi tío siempre sacaba fotografías de los pájaros.» Какой перевод подходит?", "options": "Мой дядя всегда фотографировал птиц. | Летом в деревне много насекомых. | На кухне была муха."}
+              q: "Mi tío siempre sacaba ___ de los pájaros."
+              a: "fotografías"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Mi tío siempre sacaba ___ de los pájaros. — Мой дядя всегда фотографировал птиц.", "a": "fotografías", "format": "Одно слово"}
               explain: "Mi tío siempre sacaba fotografías de los pájaros. — Мой дядя всегда фотографировал птиц."
 
   - id: repaso_mercado_5
@@ -1619,47 +1733,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "De niño me gustaban las películas de acción."
               q: "Какой перевод подходит?"
-              options: "В детстве мне нравились боевики. | У нас была привычка обедать вместе по воскресеньям. | Раньше я выкуривал несколько сигарет в день, но больше не курю."
-              noaudio: {"q": "Прочитайте: «De niño me gustaban las películas de acción.» Какой перевод подходит?", "options": "В детстве мне нравились боевики. | У нас была привычка обедать вместе по воскресеньям. | Раньше я выкуривал несколько сигарет в день, но больше не курю."}
+              options: "В детстве мне нравились боевики. | В детстве мне нравились комедии. | В детстве мне нравились мультфильмы."
+              noaudio: {"q": "Прочитайте: «De niño me gustaban las películas de acción.» Какой перевод подходит?", "options": "В детстве мне нравились боевики. | В детстве мне нравились комедии. | В детстве мне нравились мультфильмы."}
               explain: "De niño me gustaban las películas de acción. — В детстве мне нравились боевики."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Teníamos la costumbre de comer juntos los domingos."
-              q: "Какой перевод подходит?"
-              options: "У нас была привычка обедать вместе по воскресеньям. | Раньше я выкуривал несколько сигарет в день, но больше не курю. | Ребёнку нужно в туалет по-маленькому."
-              noaudio: {"q": "Прочитайте: «Teníamos la costumbre de comer juntos los domingos.» Какой перевод подходит?", "options": "У нас была привычка обедать вместе по воскресеньям. | Раньше я выкуривал несколько сигарет в день, но больше не курю. | Ребёнку нужно в туалет по-маленькому."}
+              q: "Teníamos la ___ de comer juntos los domingos."
+              a: "costumbre"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Teníamos la ___ de comer juntos los domingos. — У нас была привычка обедать вместе по воскресеньям.", "a": "costumbre", "format": "Одно слово"}
               explain: "Teníamos la costumbre de comer juntos los domingos. — У нас была привычка обедать вместе по воскресеньям."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Antes fumaba varios cigarrillos al día, pero ya no fumo."
-              q: "Какой перевод подходит?"
-              options: "Раньше я выкуривал несколько сигарет в день, но больше не курю. | Ребёнку нужно в туалет по-маленькому. | В конце августа мы возвращались в город."
-              noaudio: {"q": "Прочитайте: «Antes fumaba varios cigarrillos al día, pero ya no fumo.» Какой перевод подходит?", "options": "Раньше я выкуривал несколько сигарет в день, но больше не курю. | Ребёнку нужно в туалет по-маленькому. | В конце августа мы возвращались в город."}
+              q: "Какое слово прозвучало в записи?"
+              options: "cigarrillos | llegábamos | volvíamos"
+              noaudio: {"q": "Выберите пропущенное слово: Antes fumaba varios ___ al día, pero ya no fumo. — Раньше я выкуривал несколько сигарет в день, но больше не курю.", "options": "cigarrillos | llegábamos | volvíamos"}
               explain: "Antes fumaba varios cigarrillos al día, pero ya no fumo. — Раньше я выкуривал несколько сигарет в день, но больше не курю."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "El niño necesita ir al baño para hacer pis."
               q: "Какой перевод подходит?"
-              options: "Ребёнку нужно в туалет по-маленькому. | В конце августа мы возвращались в город. | Когда мы приезжали в деревню, сразу же выходили играть."
-              noaudio: {"q": "Прочитайте: «El niño necesita ir al baño para hacer pis.» Какой перевод подходит?", "options": "Ребёнку нужно в туалет по-маленькому. | В конце августа мы возвращались в город. | Когда мы приезжали в деревню, сразу же выходили играть."}
+              options: "Ребёнку нужно в туалет по-маленькому. | Ребёнку нужно в туалет по-большому. | Ребёнку нужно в туалет после обеда."
+              noaudio: {"q": "Прочитайте: «El niño necesita ir al baño para hacer pis.» Какой перевод подходит?", "options": "Ребёнку нужно в туалет по-маленькому. | Ребёнку нужно в туалет по-большому. | Ребёнку нужно в туалет после обеда."}
               explain: "El niño necesita ir al baño para hacer pis. — Ребёнку нужно в туалет по-маленькому."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "A finales de agosto volvíamos a la ciudad."
-              q: "Какой перевод подходит?"
-              options: "В конце августа мы возвращались в город. | Когда мы приезжали в деревню, сразу же выходили играть. | Я не помню точно год той фотографии."
-              noaudio: {"q": "Прочитайте: «A finales de agosto volvíamos a la ciudad.» Какой перевод подходит?", "options": "В конце августа мы возвращались в город. | Когда мы приезжали в деревню, сразу же выходили играть. | Я не помню точно год той фотографии."}
+              q: "A finales de agosto ___ a la ciudad."
+              a: "volvíamos"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: A finales de agosto ___ a la ciudad. — В конце августа мы возвращались в город.", "a": "volvíamos", "format": "Одно слово"}
               explain: "A finales de agosto volvíamos a la ciudad. — В конце августа мы возвращались в город."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Cuando llegábamos al pueblo, salíamos en seguida a jugar."
-              q: "Какой перевод подходит?"
-              options: "Когда мы приезжали в деревню, сразу же выходили играть. | Я не помню точно год той фотографии. | У меня была куча игрушек и книг о животных."
-              noaudio: {"q": "Прочитайте: «Cuando llegábamos al pueblo, salíamos en seguida a jugar.» Какой перевод подходит?", "options": "Когда мы приезжали в деревню, сразу же выходили играть. | Я не помню точно год той фотографии. | У меня была куча игрушек и книг о животных."}
+              q: "Какое слово прозвучало в записи?"
+              options: "llegábamos | teníamos | domingos"
+              noaudio: {"q": "Выберите пропущенное слово: Cuando ___ al pueblo, salíamos en seguida a jugar. — Когда мы приезжали в деревню, сразу же выходили играть.", "options": "llegábamos | teníamos | domingos"}
               explain: "Cuando llegábamos al pueblo, salíamos en seguida a jugar. — Когда мы приезжали в деревню, сразу же выходили играть."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "No recuerdo exactamente el año de aquella foto."
               q: "Какой перевод подходит?"
-              options: "Я не помню точно год той фотографии. | У меня была куча игрушек и книг о животных. | В детстве мне нравились боевики."
-              noaudio: {"q": "Прочитайте: «No recuerdo exactamente el año de aquella foto.» Какой перевод подходит?", "options": "Я не помню точно год той фотографии. | У меня была куча игрушек и книг о животных. | В детстве мне нравились боевики."}
+              options: "Я не помню точно год той фотографии. | Я не помню точно месяц той фотографии. | Я не помню точно место съёмки той фотографии."
+              noaudio: {"q": "Прочитайте: «No recuerdo exactamente el año de aquella foto.» Какой перевод подходит?", "options": "Я не помню точно год той фотографии. | Я не помню точно месяц той фотографии. | Я не помню точно место съёмки той фотографии."}
               explain: "No recuerdo exactamente el año de aquella foto. — Я не помню точно год той фотографии."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Tenía un montón de juguetes y libros de animales."
-              q: "Какой перевод подходит?"
-              options: "У меня была куча игрушек и книг о животных. | В детстве мне нравились боевики. | У нас была привычка обедать вместе по воскресеньям."
-              noaudio: {"q": "Прочитайте: «Tenía un montón de juguetes y libros de animales.» Какой перевод подходит?", "options": "У меня была куча игрушек и книг о животных. | В детстве мне нравились боевики. | У нас была привычка обедать вместе по воскресеньям."}
+              q: "Tenía un montón de ___ y libros de animales."
+              a: "juguetes"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Tenía un montón de ___ y libros de animales. — У меня была куча игрушек и книг о животных.", "a": "juguetes", "format": "Одно слово"}
               explain: "Tenía un montón de juguetes y libros de animales. — У меня была куча игрушек и книг о животных."
 
   - id: uso_mercado_vocab_compra_peso

@@ -422,7 +422,7 @@ lessons:
               mistakes:
                 "me gustaría algo de la tos": "«От чего» — **para**: algo para la tos."
             - q: "Принимайте одну таблетку каждые восемь часов. (на «вы»)"
-              a: "Tome una pastilla cada ocho horas"
+              a: "Tome una pastilla cada ocho horas | Cada ocho horas tome una pastilla | Tome usted una pastilla cada ocho horas"
               explain: "Каждые восемь часов — cada ocho horas."
       - choose:
           title: Послушайте
@@ -919,47 +919,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Hacer deporte es muy bueno para el corazón."
               q: "Какой перевод подходит?"
-              options: "Заниматься спортом очень полезно для сердца. | У меня болит шея, потому что я плохо спал. | Со вчерашнего дня у меня болит правое плечо."
-              noaudio: {"q": "Прочитайте: «Hacer deporte es muy bueno para el corazón.» Какой перевод подходит?", "options": "Заниматься спортом очень полезно для сердца. | У меня болит шея, потому что я плохо спал. | Со вчерашнего дня у меня болит правое плечо."}
+              options: "Заниматься спортом очень полезно для сердца. | Заниматься спортом очень полезно для памяти. | Заниматься спортом очень полезно для спины."
+              noaudio: {"q": "Прочитайте: «Hacer deporte es muy bueno para el corazón.» Какой перевод подходит?", "options": "Заниматься спортом очень полезно для сердца. | Заниматься спортом очень полезно для памяти. | Заниматься спортом очень полезно для спины."}
               explain: "Hacer deporte es muy bueno para el corazón. — Заниматься спортом очень полезно для сердца."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Me duele el cuello porque dormí mal."
-              q: "Какой перевод подходит?"
-              options: "У меня болит шея, потому что я плохо спал. | Со вчерашнего дня у меня болит правое плечо. | Я упал в парке, и у меня болит колено."
-              noaudio: {"q": "Прочитайте: «Me duele el cuello porque dormí mal.» Какой перевод подходит?", "options": "У меня болит шея, потому что я плохо спал. | Со вчерашнего дня у меня болит правое плечо. | Я упал в парке, и у меня болит колено."}
+              q: "Me duele el ___ porque dormí mal."
+              a: "cuello"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Me duele el ___ porque dormí mal. — У меня болит шея, потому что я плохо спал.", "a": "cuello", "format": "Одно слово"}
               explain: "Me duele el cuello porque dormí mal. — У меня болит шея, потому что я плохо спал."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Me duele el hombro derecho desde ayer."
-              q: "Какой перевод подходит?"
-              options: "Со вчерашнего дня у меня болит правое плечо. | Я упал в парке, и у меня болит колено. | Зимой у меня очень сухие губы."
-              noaudio: {"q": "Прочитайте: «Me duele el hombro derecho desde ayer.» Какой перевод подходит?", "options": "Со вчерашнего дня у меня болит правое плечо. | Я упал в парке, и у меня болит колено. | Зимой у меня очень сухие губы."}
+              q: "Какое слово прозвучало в записи?"
+              options: "derecho | pecho | invierno"
+              noaudio: {"q": "Выберите пропущенное слово: Me duele el hombro ___ desde ayer. — Со вчерашнего дня у меня болит правое плечо.", "options": "derecho | pecho | invierno"}
               explain: "Me duele el hombro derecho desde ayer. — Со вчерашнего дня у меня болит правое плечо."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Me caí en el parque y me duele la rodilla."
               q: "Какой перевод подходит?"
-              options: "Я упал в парке, и у меня болит колено. | Зимой у меня очень сухие губы. | Если у тебя болит грудь, тебе стоило бы сходить к врачу."
-              noaudio: {"q": "Прочитайте: «Me caí en el parque y me duele la rodilla.» Какой перевод подходит?", "options": "Я упал в парке, и у меня болит колено. | Зимой у меня очень сухие губы. | Если у тебя болит грудь, тебе стоило бы сходить к врачу."}
+              options: "Я упал в парке, и у меня болит колено. | Я упал в парке, и у меня болит плечо. | Я упал в парке, и у меня болит рука."
+              noaudio: {"q": "Прочитайте: «Me caí en el parque y me duele la rodilla.» Какой перевод подходит?", "options": "Я упал в парке, и у меня болит колено. | Я упал в парке, и у меня болит плечо. | Я упал в парке, и у меня болит рука."}
               explain: "Me caí en el parque y me duele la rodilla. — Я упал в парке, и у меня болит колено."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "En invierno tengo los labios muy secos."
-              q: "Какой перевод подходит?"
-              options: "Зимой у меня очень сухие губы. | Если у тебя болит грудь, тебе стоило бы сходить к врачу. | Молоко полезно для костей."
-              noaudio: {"q": "Прочитайте: «En invierno tengo los labios muy secos.» Какой перевод подходит?", "options": "Зимой у меня очень сухие губы. | Если у тебя болит грудь, тебе стоило бы сходить к врачу. | Молоко полезно для костей."}
+              q: "En ___ tengo los labios muy secos."
+              a: "invierno"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: En ___ tengo los labios muy secos. — Зимой у меня очень сухие губы.", "a": "invierno", "format": "Одно слово"}
               explain: "En invierno tengo los labios muy secos. — Зимой у меня очень сухие губы."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Si te duele el pecho, deberías ir al médico."
-              q: "Какой перевод подходит?"
-              options: "Если у тебя болит грудь, тебе стоило бы сходить к врачу. | Молоко полезно для костей. | Я порезал палец, и пошла кровь."
-              noaudio: {"q": "Прочитайте: «Si te duele el pecho, deberías ir al médico.» Какой перевод подходит?", "options": "Если у тебя болит грудь, тебе стоило бы сходить к врачу. | Молоко полезно для костей. | Я порезал палец, и пошла кровь."}
+              q: "Какое слово прозвучало в записи?"
+              options: "deberías | labios | huesos"
+              noaudio: {"q": "Выберите пропущенное слово: Si te duele el pecho, ___ ir al médico. — Если у тебя болит грудь, тебе стоило бы сходить к врачу.", "options": "deberías | labios | huesos"}
               explain: "Si te duele el pecho, deberías ir al médico. — Если у тебя болит грудь, тебе стоило бы сходить к врачу."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "La leche es buena para los huesos."
               q: "Какой перевод подходит?"
-              options: "Молоко полезно для костей. | Я порезал палец, и пошла кровь. | Заниматься спортом очень полезно для сердца."
-              noaudio: {"q": "Прочитайте: «La leche es buena para los huesos.» Какой перевод подходит?", "options": "Молоко полезно для костей. | Я порезал палец, и пошла кровь. | Заниматься спортом очень полезно для сердца."}
+              options: "Молоко полезно для костей. | Молоко полезно для глаз. | Молоко полезно для сердца."
+              noaudio: {"q": "Прочитайте: «La leche es buena para los huesos.» Какой перевод подходит?", "options": "Молоко полезно для костей. | Молоко полезно для глаз. | Молоко полезно для сердца."}
               explain: "La leche es buena para los huesos. — Молоко полезно для костей."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Me corté el dedo y salió sangre."
-              q: "Какой перевод подходит?"
-              options: "Я порезал палец, и пошла кровь. | Заниматься спортом очень полезно для сердца. | У меня болит шея, потому что я плохо спал."
-              noaudio: {"q": "Прочитайте: «Me corté el dedo y salió sangre.» Какой перевод подходит?", "options": "Я порезал палец, и пошла кровь. | Заниматься спортом очень полезно для сердца. | У меня болит шея, потому что я плохо спал."}
+              q: "Me corté el dedo y salió ___."
+              a: "sangre"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Me corté el dedo y salió ___. — Я порезал палец, и пошла кровь.", "a": "sangre", "format": "Одно слово"}
               explain: "Me corté el dedo y salió sangre. — Я порезал палец, и пошла кровь."
 
   - id: vocab_lesiones_cuidados
@@ -1038,47 +1076,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "A las diez tengo consulta con el médico."
               q: "Какой перевод подходит?"
-              options: "В десять у меня приём у врача. | Врач дал мне лекарство от кашля. | Это лекарство продаётся без рецепта?"
-              noaudio: {"q": "Прочитайте: «A las diez tengo consulta con el médico.» Какой перевод подходит?", "options": "В десять у меня приём у врача. | Врач дал мне лекарство от кашля. | Это лекарство продаётся без рецепта?"}
+              options: "В десять у меня приём у врача. | В одиннадцать у меня приём у врача. | В девять у меня приём у врача."
+              noaudio: {"q": "Прочитайте: «A las diez tengo consulta con el médico.» Какой перевод подходит?", "options": "В десять у меня приём у врача. | В одиннадцать у меня приём у врача. | В девять у меня приём у врача."}
               explain: "A las diez tengo consulta con el médico. — В десять у меня приём у врача."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "El médico me dio una medicina para la tos."
-              q: "Какой перевод подходит?"
-              options: "Врач дал мне лекарство от кашля. | Это лекарство продаётся без рецепта? | Если болит голова, выпей аспирин."
-              noaudio: {"q": "Прочитайте: «El médico me dio una medicina para la tos.» Какой перевод подходит?", "options": "Врач дал мне лекарство от кашля. | Это лекарство продаётся без рецепта? | Если болит голова, выпей аспирин."}
+              q: "El médico me dio una ___ para la tos."
+              a: "medicina"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: El médico me dio una ___ para la tos. — Врач дал мне лекарство от кашля.", "a": "medicina", "format": "Одно слово"}
               explain: "El médico me dio una medicina para la tos. — Врач дал мне лекарство от кашля."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "¿Este medicamento se vende sin receta?"
-              q: "Какой перевод подходит?"
-              options: "Это лекарство продаётся без рецепта? | Если болит голова, выпей аспирин. | Поставь градусник, чтобы проверить, есть ли температура."
-              noaudio: {"q": "Прочитайте: «¿Este medicamento se vende sin receta?» Какой перевод подходит?", "options": "Это лекарство продаётся без рецепта? | Если болит голова, выпей аспирин. | Поставь градусник, чтобы проверить, есть ли температура."}
+              q: "Какое слово прозвучало в записи?"
+              options: "medicamento | termómetro | invierno"
+              noaudio: {"q": "Выберите пропущенное слово: ¿Este ___ se vende sin receta? — Это лекарство продаётся без рецепта?", "options": "medicamento | termómetro | invierno"}
               explain: "¿Este medicamento se vende sin receta? — Это лекарство продаётся без рецепта?"
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Si te duele la cabeza, toma una aspirina."
               q: "Какой перевод подходит?"
-              options: "Если болит голова, выпей аспирин. | Поставь градусник, чтобы проверить, есть ли температура. | Грипп — очень частая болезнь зимой."
-              noaudio: {"q": "Прочитайте: «Si te duele la cabeza, toma una aspirina.» Какой перевод подходит?", "options": "Если болит голова, выпей аспирин. | Поставь градусник, чтобы проверить, есть ли температура. | Грипп — очень частая болезнь зимой."}
+              options: "Если болит голова, выпей аспирин. | Если болит зуб, выпей аспирин. | Если болит спина, выпей аспирин."
+              noaudio: {"q": "Прочитайте: «Si te duele la cabeza, toma una aspirina.» Какой перевод подходит?", "options": "Если болит голова, выпей аспирин. | Если болит зуб, выпей аспирин. | Если болит спина, выпей аспирин."}
               explain: "Si te duele la cabeza, toma una aspirina. — Если болит голова, выпей аспирин."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Pon el termómetro para ver si tienes fiebre."
-              q: "Какой перевод подходит?"
-              options: "Поставь градусник, чтобы проверить, есть ли температура. | Грипп — очень частая болезнь зимой. | Скорая помощь приехала за пять минут."
-              noaudio: {"q": "Прочитайте: «Pon el termómetro para ver si tienes fiebre.» Какой перевод подходит?", "options": "Поставь градусник, чтобы проверить, есть ли температура. | Грипп — очень частая болезнь зимой. | Скорая помощь приехала за пять минут."}
+              q: "Pon el ___ para ver si tienes fiebre."
+              a: "termómetro"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Pon el ___ para ver si tienes fiebre. — Поставь градусник, чтобы проверить, есть ли температура.", "a": "termómetro", "format": "Одно слово"}
               explain: "Pon el termómetro para ver si tienes fiebre. — Поставь градусник, чтобы проверить, есть ли температура."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "La gripe es una enfermedad muy común en invierno."
-              q: "Какой перевод подходит?"
-              options: "Грипп — очень частая болезнь зимой. | Скорая помощь приехала за пять минут. | Хорошо промой рану водой."
-              noaudio: {"q": "Прочитайте: «La gripe es una enfermedad muy común en invierno.» Какой перевод подходит?", "options": "Грипп — очень частая болезнь зимой. | Скорая помощь приехала за пять минут. | Хорошо промой рану водой."}
+              q: "Какое слово прозвучало в записи?"
+              options: "enfermedad | ambulancia | consulta"
+              noaudio: {"q": "Выберите пропущенное слово: La gripe es una ___ muy común en invierno. — Грипп — очень частая болезнь зимой.", "options": "enfermedad | ambulancia | consulta"}
               explain: "La gripe es una enfermedad muy común en invierno. — Грипп — очень частая болезнь зимой."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "La ambulancia llegó en cinco minutos."
               q: "Какой перевод подходит?"
-              options: "Скорая помощь приехала за пять минут. | Хорошо промой рану водой. | В десять у меня приём у врача."
-              noaudio: {"q": "Прочитайте: «La ambulancia llegó en cinco minutos.» Какой перевод подходит?", "options": "Скорая помощь приехала за пять минут. | Хорошо промой рану водой. | В десять у меня приём у врача."}
+              options: "Скорая помощь приехала за пять минут. | Скорая помощь приехала за пятнадцать минут. | Скорая помощь приехала за полчаса."
+              noaudio: {"q": "Прочитайте: «La ambulancia llegó en cinco minutos.» Какой перевод подходит?", "options": "Скорая помощь приехала за пять минут. | Скорая помощь приехала за пятнадцать минут. | Скорая помощь приехала за полчаса."}
               explain: "La ambulancia llegó en cinco minutos. — Скорая помощь приехала за пять минут."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Limpia bien la herida con agua."
-              q: "Какой перевод подходит?"
-              options: "Хорошо промой рану водой. | В десять у меня приём у врача. | Врач дал мне лекарство от кашля."
-              noaudio: {"q": "Прочитайте: «Limpia bien la herida con agua.» Какой перевод подходит?", "options": "Хорошо промой рану водой. | В десять у меня приём у врача. | Врач дал мне лекарство от кашля."}
+              q: "Limpia bien la ___ con agua."
+              a: "herida"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Limpia bien la ___ con agua. — Хорошо промой рану водой.", "a": "herida", "format": "Одно слово"}
               explain: "Limpia bien la herida con agua. — Хорошо промой рану водой."
 
   - id: escucha_vocab_lesiones_cuidados
@@ -1094,47 +1170,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Hoy me siento mucho mejor que ayer."
               q: "Какой перевод подходит?"
-              options: "Сегодня я чувствую себя намного лучше, чем вчера. | Мне правда очень жаль. | Отдыхай больше, и ты скоро поправишься."
-              noaudio: {"q": "Прочитайте: «Hoy me siento mucho mejor que ayer.» Какой перевод подходит?", "options": "Сегодня я чувствую себя намного лучше, чем вчера. | Мне правда очень жаль. | Отдыхай больше, и ты скоро поправишься."}
+              options: "Сегодня я чувствую себя намного лучше, чем вчера. | Сегодня я чувствую себя намного хуже, чем вчера. | Сегодня я чувствую себя чуть хуже, чем вчера."
+              noaudio: {"q": "Прочитайте: «Hoy me siento mucho mejor que ayer.» Какой перевод подходит?", "options": "Сегодня я чувствую себя намного лучше, чем вчера. | Сегодня я чувствую себя намного хуже, чем вчера. | Сегодня я чувствую себя чуть хуже, чем вчера."}
               explain: "Hoy me siento mucho mejor que ayer. — Сегодня я чувствую себя намного лучше, чем вчера."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Lo siento mucho, de verdad."
-              q: "Какой перевод подходит?"
-              options: "Мне правда очень жаль. | Отдыхай больше, и ты скоро поправишься. | Мама ухаживала за мной, когда у меня был грипп."
-              noaudio: {"q": "Прочитайте: «Lo siento mucho, de verdad.» Какой перевод подходит?", "options": "Мне правда очень жаль. | Отдыхай больше, и ты скоро поправишься. | Мама ухаживала за мной, когда у меня был грипп."}
+              q: "Lo siento mucho, de ___."
+              a: "verdad"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Lo siento mucho, de ___. — Мне правда очень жаль.", "a": "verdad", "format": "Одно слово"}
               explain: "Lo siento mucho, de verdad. — Мне правда очень жаль."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Descansa mucho y vas a mejorarte pronto."
-              q: "Какой перевод подходит?"
-              options: "Отдыхай больше, и ты скоро поправишься. | Мама ухаживала за мной, когда у меня был грипп. | Очень холодно: тебе стоило бы тепло одеться."
-              noaudio: {"q": "Прочитайте: «Descansa mucho y vas a mejorarte pronto.» Какой перевод подходит?", "options": "Отдыхай больше, и ты скоро поправишься. | Мама ухаживала за мной, когда у меня был грипп. | Очень холодно: тебе стоило бы тепло одеться."}
+              q: "Какое слово прозвучало в записи?"
+              options: "mejorarte | abrigarte | hacerte"
+              noaudio: {"q": "Выберите пропущенное слово: Descansa mucho y vas a ___ pronto. — Отдыхай больше, и ты скоро поправишься.", "options": "mejorarte | abrigarte | hacerte"}
               explain: "Descansa mucho y vas a mejorarte pronto. — Отдыхай больше, и ты скоро поправишься."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Mi madre cuidó de mí cuando tuve gripe."
               q: "Какой перевод подходит?"
-              options: "Мама ухаживала за мной, когда у меня был грипп. | Очень холодно: тебе стоило бы тепло одеться. | Прошлой зимой мой друг сломал руку."
-              noaudio: {"q": "Прочитайте: «Mi madre cuidó de mí cuando tuve gripe.» Какой перевод подходит?", "options": "Мама ухаживала за мной, когда у меня был грипп. | Очень холодно: тебе стоило бы тепло одеться. | Прошлой зимой мой друг сломал руку."}
+              options: "Мама ухаживала за мной, когда у меня был грипп. | Бабушка ухаживала за мной, когда у меня был грипп. | Сестра ухаживала за мной, когда у меня был грипп."
+              noaudio: {"q": "Прочитайте: «Mi madre cuidó de mí cuando tuve gripe.» Какой перевод подходит?", "options": "Мама ухаживала за мной, когда у меня был грипп. | Бабушка ухаживала за мной, когда у меня был грипп. | Сестра ухаживала за мной, когда у меня был грипп."}
               explain: "Mi madre cuidó de mí cuando tuve gripe. — Мама ухаживала за мной, когда у меня был грипп."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Hace mucho frío: deberías abrigarte bien."
-              q: "Какой перевод подходит?"
-              options: "Очень холодно: тебе стоило бы тепло одеться. | Прошлой зимой мой друг сломал руку. | Иди осторожно по лестнице, можешь пораниться."
-              noaudio: {"q": "Прочитайте: «Hace mucho frío: deberías abrigarte bien.» Какой перевод подходит?", "options": "Очень холодно: тебе стоило бы тепло одеться. | Прошлой зимой мой друг сломал руку. | Иди осторожно по лестнице, можешь пораниться."}
+              q: "Hace mucho frío: deberías ___ bien."
+              a: "abrigarte"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Hace mucho frío: deberías ___ bien. — Очень холодно: тебе стоило бы тепло одеться.", "a": "abrigarte", "format": "Одно слово"}
               explain: "Hace mucho frío: deberías abrigarte bien. — Очень холодно: тебе стоило бы тепло одеться."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "El invierno pasado mi amigo se rompió un brazo."
-              q: "Какой перевод подходит?"
-              options: "Прошлой зимой мой друг сломал руку. | Иди осторожно по лестнице, можешь пораниться. | Я очень сильно ударился коленом."
-              noaudio: {"q": "Прочитайте: «El invierno pasado mi amigo se rompió un brazo.» Какой перевод подходит?", "options": "Прошлой зимой мой друг сломал руку. | Иди осторожно по лестнице, можешь пораниться. | Я очень сильно ударился коленом."}
+              q: "Какое слово прозвучало в записи?"
+              options: "invierno | despacio | siento"
+              noaudio: {"q": "Выберите пропущенное слово: El ___ pasado mi amigo se rompió un brazo. — Прошлой зимой мой друг сломал руку.", "options": "invierno | despacio | siento"}
               explain: "El invierno pasado mi amigo se rompió un brazo. — Прошлой зимой мой друг сломал руку."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Camina despacio en las escaleras, puedes hacerte daño."
               q: "Какой перевод подходит?"
-              options: "Иди осторожно по лестнице, можешь пораниться. | Я очень сильно ударился коленом. | Сегодня я чувствую себя намного лучше, чем вчера."
-              noaudio: {"q": "Прочитайте: «Camina despacio en las escaleras, puedes hacerte daño.» Какой перевод подходит?", "options": "Иди осторожно по лестнице, можешь пораниться. | Я очень сильно ударился коленом. | Сегодня я чувствую себя намного лучше, чем вчера."}
+              options: "Иди осторожно по лестнице, можешь пораниться. | Иди осторожно по улице, можешь пораниться. | Иди осторожно по мосту, можешь пораниться."
+              noaudio: {"q": "Прочитайте: «Camina despacio en las escaleras, puedes hacerte daño.» Какой перевод подходит?", "options": "Иди осторожно по лестнице, можешь пораниться. | Иди осторожно по улице, можешь пораниться. | Иди осторожно по мосту, можешь пораниться."}
               explain: "Camina despacio en las escaleras, puedes hacerte daño. — Иди осторожно по лестнице, можешь пораниться."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Me di un golpe muy fuerte en la rodilla."
-              q: "Какой перевод подходит?"
-              options: "Я очень сильно ударился коленом. | Сегодня я чувствую себя намного лучше, чем вчера. | Мне правда очень жаль."
-              noaudio: {"q": "Прочитайте: «Me di un golpe muy fuerte en la rodilla.» Какой перевод подходит?", "options": "Я очень сильно ударился коленом. | Сегодня я чувствую себя намного лучше, чем вчера. | Мне правда очень жаль."}
+              q: "Me di un golpe muy fuerte en la ___."
+              a: "rodilla"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Me di un golpe muy fuerte en la ___. — Я очень сильно ударился коленом.", "a": "rodilla", "format": "Одно слово"}
               explain: "Me di un golpe muy fuerte en la rodilla. — Я очень сильно ударился коленом."
 
   - id: repaso_por_la_ciudad_1
@@ -1357,47 +1471,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Es grave, tenemos que llamar a una ambulancia."
               q: "Какой перевод подходит?"
-              options: "Это серьёзно, нужно вызвать скорую помощь. | Пять дней мне нужно принимать лекарства. | Мой двоюродный брат сломал ногу в горах."
-              noaudio: {"q": "Прочитайте: «Es grave, tenemos que llamar a una ambulancia.» Какой перевод подходит?", "options": "Это серьёзно, нужно вызвать скорую помощь. | Пять дней мне нужно принимать лекарства. | Мой двоюродный брат сломал ногу в горах."}
+              options: "Это серьёзно, нужно вызвать скорую помощь. | Это серьёзно, нужно позвонить родителям. | Это серьёзно, нужно поехать домой."
+              noaudio: {"q": "Прочитайте: «Es grave, tenemos que llamar a una ambulancia.» Какой перевод подходит?", "options": "Это серьёзно, нужно вызвать скорую помощь. | Это серьёзно, нужно позвонить родителям. | Это серьёзно, нужно поехать домой."}
               explain: "Es grave, tenemos que llamar a una ambulancia. — Это серьёзно, нужно вызвать скорую помощь."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Durante cinco días tengo que tomar medicinas."
-              q: "Какой перевод подходит?"
-              options: "Пять дней мне нужно принимать лекарства. | Мой двоюродный брат сломал ногу в горах. | Курение сильно вредит здоровью."
-              noaudio: {"q": "Прочитайте: «Durante cinco días tengo que tomar medicinas.» Какой перевод подходит?", "options": "Пять дней мне нужно принимать лекарства. | Мой двоюродный брат сломал ногу в горах. | Курение сильно вредит здоровью."}
+              q: "Durante cinco días tengo que tomar ___."
+              a: "medicinas"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Durante cinco días tengo que tomar ___. — Пять дней мне нужно принимать лекарства.", "a": "medicinas", "format": "Одно слово"}
               explain: "Durante cinco días tengo que tomar medicinas. — Пять дней мне нужно принимать лекарства."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Mi primo se rompió la pierna en la montaña."
-              q: "Какой перевод подходит?"
-              options: "Мой двоюродный брат сломал ногу в горах. | Курение сильно вредит здоровью. | После температуры я чувствую себя немного слабым."
-              noaudio: {"q": "Прочитайте: «Mi primo se rompió la pierna en la montaña.» Какой перевод подходит?", "options": "Мой двоюродный брат сломал ногу в горах. | Курение сильно вредит здоровью. | После температуры я чувствую себя немного слабым."}
+              q: "Какое слово прозвучало в записи?"
+              options: "montaña | ochenta | marca"
+              noaudio: {"q": "Выберите пропущенное слово: Mi primo se rompió la pierna en la ___. — Мой двоюродный брат сломал ногу в горах.", "options": "montaña | ochenta | marca"}
               explain: "Mi primo se rompió la pierna en la montaña. — Мой двоюродный брат сломал ногу в горах."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Fumar hace mucho daño a la salud."
               q: "Какой перевод подходит?"
-              options: "Курение сильно вредит здоровью. | После температуры я чувствую себя немного слабым. | Сегодня я чувствую себя ужасно: совсем не спал."
-              noaudio: {"q": "Прочитайте: «Fumar hace mucho daño a la salud.» Какой перевод подходит?", "options": "Курение сильно вредит здоровью. | После температуры я чувствую себя немного слабым. | Сегодня я чувствую себя ужасно: совсем не спал."}
+              options: "Курение сильно вредит здоровью. | Курение почти не вредит здоровью. | Курение не вредит здоровью."
+              noaudio: {"q": "Прочитайте: «Fumar hace mucho daño a la salud.» Какой перевод подходит?", "options": "Курение сильно вредит здоровью. | Курение почти не вредит здоровью. | Курение не вредит здоровью."}
               explain: "Fumar hace mucho daño a la salud. — Курение сильно вредит здоровью."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Después de la fiebre me siento un poco débil."
-              q: "Какой перевод подходит?"
-              options: "После температуры я чувствую себя немного слабым. | Сегодня я чувствую себя ужасно: совсем не спал. | Градусник показывает высокую температуру."
-              noaudio: {"q": "Прочитайте: «Después de la fiebre me siento un poco débil.» Какой перевод подходит?", "options": "После температуры я чувствую себя немного слабым. | Сегодня я чувствую себя ужасно: совсем не спал. | Градусник показывает высокую температуру."}
+              q: "Después de la ___ me siento un poco débil."
+              a: "fiebre"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Después de la ___ me siento un poco débil. — После температуры я чувствую себя немного слабым.", "a": "fiebre", "format": "Одно слово"}
               explain: "Después de la fiebre me siento un poco débil. — После температуры я чувствую себя немного слабым."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Hoy me encuentro fatal: no dormí nada."
-              q: "Какой перевод подходит?"
-              options: "Сегодня я чувствую себя ужасно: совсем не спал. | Градусник показывает высокую температуру. | У моего брата рост метр восемьдесят."
-              noaudio: {"q": "Прочитайте: «Hoy me encuentro fatal: no dormí nada.» Какой перевод подходит?", "options": "Сегодня я чувствую себя ужасно: совсем не спал. | Градусник показывает высокую температуру. | У моего брата рост метр восемьдесят."}
+              q: "Какое слово прозвучало в записи?"
+              options: "encuentro | termómetro | metro"
+              noaudio: {"q": "Выберите пропущенное слово: Hoy me ___ fatal: no dormí nada. — Сегодня я чувствую себя ужасно: совсем не спал.", "options": "encuentro | termómetro | metro"}
               explain: "Hoy me encuentro fatal: no dormí nada. — Сегодня я чувствую себя ужасно: совсем не спал."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "El termómetro marca una temperatura alta."
               q: "Какой перевод подходит?"
-              options: "Градусник показывает высокую температуру. | У моего брата рост метр восемьдесят. | Это серьёзно, нужно вызвать скорую помощь."
-              noaudio: {"q": "Прочитайте: «El termómetro marca una temperatura alta.» Какой перевод подходит?", "options": "Градусник показывает высокую температуру. | У моего брата рост метр восемьдесят. | Это серьёзно, нужно вызвать скорую помощь."}
+              options: "Градусник показывает высокую температуру. | Градусник показывает нормальную температуру. | Градусник показывает низкую температуру."
+              noaudio: {"q": "Прочитайте: «El termómetro marca una temperatura alta.» Какой перевод подходит?", "options": "Градусник показывает высокую температуру. | Градусник показывает нормальную температуру. | Градусник показывает низкую температуру."}
               explain: "El termómetro marca una temperatura alta. — Градусник показывает высокую температуру."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Mi hermano mide un metro ochenta."
-              q: "Какой перевод подходит?"
-              options: "У моего брата рост метр восемьдесят. | Это серьёзно, нужно вызвать скорую помощь. | Пять дней мне нужно принимать лекарства."
-              noaudio: {"q": "Прочитайте: «Mi hermano mide un metro ochenta.» Какой перевод подходит?", "options": "У моего брата рост метр восемьдесят. | Это серьёзно, нужно вызвать скорую помощь. | Пять дней мне нужно принимать лекарства."}
+              q: "Mi ___ mide un metro ochenta."
+              a: "hermano"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Mi ___ mide un metro ochenta. — У моего брата рост метр восемьдесят.", "a": "hermano", "format": "Одно слово"}
               explain: "Mi hermano mide un metro ochenta. — У моего брата рост метр восемьдесят."
 
   - id: repaso_por_la_ciudad_3
@@ -1515,47 +1667,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "A esta altura hace más frío en la montaña."
               q: "Какой перевод подходит?"
-              options: "На этой высоте в горах холоднее. | Каждое утро я делаю десятиминутную зарядку. | В школе моим любимым предметом была физкультура."
-              noaudio: {"q": "Прочитайте: «A esta altura hace más frío en la montaña.» Какой перевод подходит?", "options": "На этой высоте в горах холоднее. | Каждое утро я делаю десятиминутную зарядку. | В школе моим любимым предметом была физкультура."}
+              options: "На этой высоте в горах холоднее. | На этой высоте в горах теплее. | На этой высоте в горах темнее."
+              noaudio: {"q": "Прочитайте: «A esta altura hace más frío en la montaña.» Какой перевод подходит?", "options": "На этой высоте в горах холоднее. | На этой высоте в горах теплее. | На этой высоте в горах темнее."}
               explain: "A esta altura hace más frío en la montaña. — На этой высоте в горах холоднее."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Cada mañana hago diez minutos de gimnasia."
-              q: "Какой перевод подходит?"
-              options: "Каждое утро я делаю десятиминутную зарядку. | В школе моим любимым предметом была физкультура. | Я ношу спортивную одежду, когда иду в парк."
-              noaudio: {"q": "Прочитайте: «Cada mañana hago diez minutos de gimnasia.» Какой перевод подходит?", "options": "Каждое утро я делаю десятиминутную зарядку. | В школе моим любимым предметом была физкультура. | Я ношу спортивную одежду, когда иду в парк."}
+              q: "Cada mañana hago diez minutos de ___."
+              a: "gimnasia"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Cada mañana hago diez minutos de ___. — Каждое утро я делаю десятиминутную зарядку.", "a": "gimnasia", "format": "Одно слово"}
               explain: "Cada mañana hago diez minutos de gimnasia. — Каждое утро я делаю десятиминутную зарядку."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "En la escuela mi asignatura favorita era la educación física."
-              q: "Какой перевод подходит?"
-              options: "В школе моим любимым предметом была физкультура. | Я ношу спортивную одежду, когда иду в парк. | Зимой мы катаемся на лыжах и берём свои лыжи."
-              noaudio: {"q": "Прочитайте: «En la escuela mi asignatura favorita era la educación física.» Какой перевод подходит?", "options": "В школе моим любимым предметом была физкультура. | Я ношу спортивную одежду, когда иду в парк. | Зимой мы катаемся на лыжах и берём свои лыжи."}
+              q: "Какое слово прозвучало в записи?"
+              options: "asignatura | altura | encantaría"
+              noaudio: {"q": "Выберите пропущенное слово: En la escuela mi ___ favorita era la educación física. — В школе моим любимым предметом была физкультура.", "options": "asignatura | altura | encantaría"}
               explain: "En la escuela mi asignatura favorita era la educación física. — В школе моим любимым предметом была физкультура."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Llevo ropa deportiva para ir al parque."
               q: "Какой перевод подходит?"
-              options: "Я ношу спортивную одежду, когда иду в парк. | Зимой мы катаемся на лыжах и берём свои лыжи. | Я бы с удовольствием научился кататься на коньках по льду."
-              noaudio: {"q": "Прочитайте: «Llevo ropa deportiva para ir al parque.» Какой перевод подходит?", "options": "Я ношу спортивную одежду, когда иду в парк. | Зимой мы катаемся на лыжах и берём свои лыжи. | Я бы с удовольствием научился кататься на коньках по льду."}
+              options: "Я ношу спортивную одежду, когда иду в парк. | Я ношу спортивную одежду, когда иду в спортзал. | Я ношу спортивную одежду, когда иду на работу."
+              noaudio: {"q": "Прочитайте: «Llevo ropa deportiva para ir al parque.» Какой перевод подходит?", "options": "Я ношу спортивную одежду, когда иду в парк. | Я ношу спортивную одежду, когда иду в спортзал. | Я ношу спортивную одежду, когда иду на работу."}
               explain: "Llevo ropa deportiva para ir al parque. — Я ношу спортивную одежду, когда иду в парк."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "En invierno hacemos esquí y llevamos nuestros esquís."
-              q: "Какой перевод подходит?"
-              options: "Зимой мы катаемся на лыжах и берём свои лыжи. | Я бы с удовольствием научился кататься на коньках по льду. | Летом мы играем в волейбол на пляже."
-              noaudio: {"q": "Прочитайте: «En invierno hacemos esquí y llevamos nuestros esquís.» Какой перевод подходит?", "options": "Зимой мы катаемся на лыжах и берём свои лыжи. | Я бы с удовольствием научился кататься на коньках по льду. | Летом мы играем в волейбол на пляже."}
+              q: "En ___ hacemos esquí y llevamos nuestros esquís."
+              a: "invierno"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: En ___ hacemos esquí y llevamos nuestros esquís. — Зимой мы катаемся на лыжах и берём свои лыжи.", "a": "invierno", "format": "Одно слово"}
               explain: "En invierno hacemos esquí y llevamos nuestros esquís. — Зимой мы катаемся на лыжах и берём свои лыжи."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Me encantaría aprender a patinar sobre hielo."
-              q: "Какой перевод подходит?"
-              options: "Я бы с удовольствием научился кататься на коньках по льду. | Летом мы играем в волейбол на пляже. | Мой брат очень хороший теннисист."
-              noaudio: {"q": "Прочитайте: «Me encantaría aprender a patinar sobre hielo.» Какой перевод подходит?", "options": "Я бы с удовольствием научился кататься на коньках по льду. | Летом мы играем в волейбол на пляже. | Мой брат очень хороший теннисист."}
+              q: "Какое слово прозвучало в записи?"
+              options: "encantaría | deportiva | favorita"
+              noaudio: {"q": "Выберите пропущенное слово: Me ___ aprender a patinar sobre hielo. — Я бы с удовольствием научился кататься на коньках по льду.", "options": "encantaría | deportiva | favorita"}
               explain: "Me encantaría aprender a patinar sobre hielo. — Я бы с удовольствием научился кататься на коньках по льду."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "En verano jugamos al voleibol en la playa."
               q: "Какой перевод подходит?"
-              options: "Летом мы играем в волейбол на пляже. | Мой брат очень хороший теннисист. | На этой высоте в горах холоднее."
-              noaudio: {"q": "Прочитайте: «En verano jugamos al voleibol en la playa.» Какой перевод подходит?", "options": "Летом мы играем в волейбол на пляже. | Мой брат очень хороший теннисист. | На этой высоте в горах холоднее."}
+              options: "Летом мы играем в волейбол на пляже. | Летом мы играем в футбол на пляже. | Летом мы играем в теннис на пляже."
+              noaudio: {"q": "Прочитайте: «En verano jugamos al voleibol en la playa.» Какой перевод подходит?", "options": "Летом мы играем в волейбол на пляже. | Летом мы играем в футбол на пляже. | Летом мы играем в теннис на пляже."}
               explain: "En verano jugamos al voleibol en la playa. — Летом мы играем в волейбол на пляже."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Mi hermano es un tenista muy bueno."
-              q: "Какой перевод подходит?"
-              options: "Мой брат очень хороший теннисист. | На этой высоте в горах холоднее. | Каждое утро я делаю десятиминутную зарядку."
-              noaudio: {"q": "Прочитайте: «Mi hermano es un tenista muy bueno.» Какой перевод подходит?", "options": "Мой брат очень хороший теннисист. | На этой высоте в горах холоднее. | Каждое утро я делаю десятиминутную зарядку."}
+              q: "Mi ___ es un tenista muy bueno."
+              a: "hermano"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Mi ___ es un tenista muy bueno. — Мой брат очень хороший теннисист.", "a": "hermano", "format": "Одно слово"}
               explain: "Mi hermano es un tenista muy bueno. — Мой брат очень хороший теннисист."
 
   - id: escucha_drill_salud
@@ -1568,27 +1758,43 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Los niños juegan con el balón en el patio."
               q: "Какой перевод подходит?"
-              options: "Дети играют с мячом во дворе. | Наша команда забила отличный гол. | На уроке гимнастики нужно бегать и прыгать."
-              noaudio: {"q": "Прочитайте: «Los niños juegan con el balón en el patio.» Какой перевод подходит?", "options": "Дети играют с мячом во дворе. | Наша команда забила отличный гол. | На уроке гимнастики нужно бегать и прыгать."}
+              options: "Дети играют с мячом во дворе. | Дети играют с мячом в парке. | Дети играют с мячом на пляже."
+              noaudio: {"q": "Прочитайте: «Los niños juegan con el balón en el patio.» Какой перевод подходит?", "options": "Дети играют с мячом во дворе. | Дети играют с мячом в парке. | Дети играют с мячом на пляже."}
               explain: "Los niños juegan con el balón en el patio. — Дети играют с мячом во дворе."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Nuestro equipo marcó un gol excelente."
-              q: "Какой перевод подходит?"
-              options: "Наша команда забила отличный гол. | На уроке гимнастики нужно бегать и прыгать. | В волейболе нужно бросать мяч очень высоко."
-              noaudio: {"q": "Прочитайте: «Nuestro equipo marcó un gol excelente.» Какой перевод подходит?", "options": "Наша команда забила отличный гол. | На уроке гимнастики нужно бегать и прыгать. | В волейболе нужно бросать мяч очень высоко."}
+              q: "Nuestro equipo marcó un gol ___."
+              a: "excelente"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Nuestro equipo marcó un gol ___. — Наша команда забила отличный гол.", "a": "excelente", "format": "Одно слово"}
               explain: "Nuestro equipo marcó un gol excelente. — Наша команда забила отличный гол."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "En la clase de gimnasia hay que correr y saltar."
-              q: "Какой перевод подходит?"
-              options: "На уроке гимнастики нужно бегать и прыгать. | В волейболе нужно бросать мяч очень высоко. | Дети играют с мячом во дворе."
-              noaudio: {"q": "Прочитайте: «En la clase de gimnasia hay que correr y saltar.» Какой перевод подходит?", "options": "На уроке гимнастики нужно бегать и прыгать. | В волейболе нужно бросать мяч очень высоко. | Дети играют с мячом во дворе."}
+              q: "Какое слово прозвучало в записи?"
+              options: "gimnasia | voleibol | nuestro"
+              noaudio: {"q": "Выберите пропущенное слово: En la clase de ___ hay que correr y saltar. — На уроке гимнастики нужно бегать и прыгать.", "options": "gimnasia | voleibol | nuestro"}
               explain: "En la clase de gimnasia hay que correr y saltar. — На уроке гимнастики нужно бегать и прыгать."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "En voleibol hay que lanzar el balón muy alto."
               q: "Какой перевод подходит?"
-              options: "В волейболе нужно бросать мяч очень высоко. | Дети играют с мячом во дворе. | Наша команда забила отличный гол."
-              noaudio: {"q": "Прочитайте: «En voleibol hay que lanzar el balón muy alto.» Какой перевод подходит?", "options": "В волейболе нужно бросать мяч очень высоко. | Дети играют с мячом во дворе. | Наша команда забила отличный гол."}
+              options: "В волейболе нужно бросать мяч очень высоко. | В волейболе нужно бросать мяч очень низко. | В волейболе нужно бросать мяч влево."
+              noaudio: {"q": "Прочитайте: «En voleibol hay que lanzar el balón muy alto.» Какой перевод подходит?", "options": "В волейболе нужно бросать мяч очень высоко. | В волейболе нужно бросать мяч очень низко. | В волейболе нужно бросать мяч влево."}
               explain: "En voleibol hay que lanzar el balón muy alto. — В волейболе нужно бросать мяч очень высоко."
 
   - id: quiz

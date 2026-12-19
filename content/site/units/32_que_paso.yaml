@@ -942,47 +942,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Ayer hubo un accidente cerca de la estación."
               q: "Какой перевод подходит?"
-              options: "Вчера рядом со станцией произошла авария. | Мы пошли в полицейский участок, чтобы поговорить с полицией. | Пожарные приехали очень быстро."
-              noaudio: {"q": "Прочитайте: «Ayer hubo un accidente cerca de la estación.» Какой перевод подходит?", "options": "Вчера рядом со станцией произошла авария. | Мы пошли в полицейский участок, чтобы поговорить с полицией. | Пожарные приехали очень быстро."}
+              options: "Вчера рядом со станцией произошла авария. | Вчера на мосту произошла авария. | Вчера рядом с рынком произошла авария."
+              noaudio: {"q": "Прочитайте: «Ayer hubo un accidente cerca de la estación.» Какой перевод подходит?", "options": "Вчера рядом со станцией произошла авария. | Вчера на мосту произошла авария. | Вчера рядом с рынком произошла авария."}
               explain: "Ayer hubo un accidente cerca de la estación. — Вчера рядом со станцией произошла авария."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Fuimos a la comisaría para hablar con la policía."
-              q: "Какой перевод подходит?"
-              options: "Мы пошли в полицейский участок, чтобы поговорить с полицией. | Пожарные приехали очень быстро. | Пока я шёл по улице, проехал мотоцикл."
-              noaudio: {"q": "Прочитайте: «Fuimos a la comisaría para hablar con la policía.» Какой перевод подходит?", "options": "Мы пошли в полицейский участок, чтобы поговорить с полицией. | Пожарные приехали очень быстро. | Пока я шёл по улице, проехал мотоцикл."}
+              q: "Fuimos a la ___ para hablar con la policía."
+              a: "comisaría"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Fuimos a la ___ para hablar con la policía. — Мы пошли в полицейский участок, чтобы поговорить с полицией.", "a": "comisaría", "format": "Одно слово"}
               explain: "Fuimos a la comisaría para hablar con la policía. — Мы пошли в полицейский участок, чтобы поговорить с полицией."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Los bomberos llegaron muy rápido."
-              q: "Какой перевод подходит?"
-              options: "Пожарные приехали очень быстро. | Пока я шёл по улице, проехал мотоцикл. | Огонь сжёг дерево в парке."
-              noaudio: {"q": "Прочитайте: «Los bomberos llegaron muy rápido.» Какой перевод подходит?", "options": "Пожарные приехали очень быстро. | Пока я шёл по улице, проехал мотоцикл. | Огонь сжёг дерево в парке."}
+              q: "Какое слово прозвучало в записи?"
+              options: "bomberos | fuimos | dios"
+              noaudio: {"q": "Выберите пропущенное слово: Los ___ llegaron muy rápido. — Пожарные приехали очень быстро.", "options": "bomberos | fuimos | dios"}
               explain: "Los bomberos llegaron muy rápido. — Пожарные приехали очень быстро."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Mientras caminaba por la calle, pasó una motocicleta."
               q: "Какой перевод подходит?"
-              options: "Пока я шёл по улице, проехал мотоцикл. | Огонь сжёг дерево в парке. | В том боевике убили плохого персонажа."
-              noaudio: {"q": "Прочитайте: «Mientras caminaba por la calle, pasó una motocicleta.» Какой перевод подходит?", "options": "Пока я шёл по улице, проехал мотоцикл. | Огонь сжёг дерево в парке. | В том боевике убили плохого персонажа."}
+              options: "Пока я шёл по улице, проехал мотоцикл. | Пока я шёл по улице, проехал автобус. | Пока я шёл по улице, проехала машина."
+              noaudio: {"q": "Прочитайте: «Mientras caminaba por la calle, pasó una motocicleta.» Какой перевод подходит?", "options": "Пока я шёл по улице, проехал мотоцикл. | Пока я шёл по улице, проехал автобус. | Пока я шёл по улице, проехала машина."}
               explain: "Mientras caminaba por la calle, pasó una motocicleta. — Пока я шёл по улице, проехал мотоцикл."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "El fuego quemó un árbol en el parque."
-              q: "Какой перевод подходит?"
-              options: "Огонь сжёг дерево в парке. | В том боевике убили плохого персонажа. | Мужчина крикнул «На помощь!» из окна."
-              noaudio: {"q": "Прочитайте: «El fuego quemó un árbol en el parque.» Какой перевод подходит?", "options": "Огонь сжёг дерево в парке. | В том боевике убили плохого персонажа. | Мужчина крикнул «На помощь!» из окна."}
+              q: "El fuego quemó un árbol en el ___."
+              a: "parque"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: El fuego quemó un árbol en el ___. — Огонь сжёг дерево в парке.", "a": "parque", "format": "Одно слово"}
               explain: "El fuego quemó un árbol en el parque. — Огонь сжёг дерево в парке."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "En esa película de acción mataron al personaje malo."
-              q: "Какой перевод подходит?"
-              options: "В том боевике убили плохого персонажа. | Мужчина крикнул «На помощь!» из окна. | Слава Богу, в аварии никто не пострадал."
-              noaudio: {"q": "Прочитайте: «En esa película de acción mataron al personaje malo.» Какой перевод подходит?", "options": "В том боевике убили плохого персонажа. | Мужчина крикнул «На помощь!» из окна. | Слава Богу, в аварии никто не пострадал."}
+              q: "Какое слово прозвучало в записи?"
+              options: "personaje | accidente | hombre"
+              noaudio: {"q": "Выберите пропущенное слово: En esa película de acción mataron al ___ malo. — В том боевике убили плохого персонажа.", "options": "personaje | accidente | hombre"}
               explain: "En esa película de acción mataron al personaje malo. — В том боевике убили плохого персонажа."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "El hombre dijo «¡Socorro!» desde la ventana."
               q: "Какой перевод подходит?"
-              options: "Мужчина крикнул «На помощь!» из окна. | Слава Богу, в аварии никто не пострадал. | Вчера рядом со станцией произошла авария."
-              noaudio: {"q": "Прочитайте: «El hombre dijo «¡Socorro!» desde la ventana.» Какой перевод подходит?", "options": "Мужчина крикнул «На помощь!» из окна. | Слава Богу, в аварии никто не пострадал. | Вчера рядом со станцией произошла авария."}
+              options: "Мужчина крикнул «На помощь!» из окна. | Мужчина крикнул «На помощь!» с улицы. | Мужчина крикнул «На помощь!» из машины."
+              noaudio: {"q": "Прочитайте: «El hombre dijo «¡Socorro!» desde la ventana.» Какой перевод подходит?", "options": "Мужчина крикнул «На помощь!» из окна. | Мужчина крикнул «На помощь!» с улицы. | Мужчина крикнул «На помощь!» из машины."}
               explain: "El hombre dijo «¡Socorro!» desde la ventana. — Мужчина крикнул «На помощь!» из окна."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Gracias a Dios nadie tuvo problemas en el accidente."
-              q: "Какой перевод подходит?"
-              options: "Слава Богу, в аварии никто не пострадал. | Вчера рядом со станцией произошла авария. | Мы пошли в полицейский участок, чтобы поговорить с полицией."
-              noaudio: {"q": "Прочитайте: «Gracias a Dios nadie tuvo problemas en el accidente.» Какой перевод подходит?", "options": "Слава Богу, в аварии никто не пострадал. | Вчера рядом со станцией произошла авария. | Мы пошли в полицейский участок, чтобы поговорить с полицией."}
+              q: "Gracias a Dios nadie tuvo ___ en el accidente."
+              a: "problemas"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Gracias a Dios nadie tuvo ___ en el accidente. — Слава Богу, в аварии никто не пострадал.", "a": "problemas", "format": "Одно слово"}
               explain: "Gracias a Dios nadie tuvo problemas en el accidente. — Слава Богу, в аварии никто не пострадал."
 
   - id: repaso_como_era_1
@@ -1245,47 +1283,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Cuando vio la araña, gritó muy fuerte."
               q: "Какой перевод подходит?"
-              options: "Когда она увидела паука, она громко закричала. | Ребёнок плакал, потому что потерял игрушку. | Кот спрятал мышь под диваном."
-              noaudio: {"q": "Прочитайте: «Cuando vio la araña, gritó muy fuerte.» Какой перевод подходит?", "options": "Когда она увидела паука, она громко закричала. | Ребёнок плакал, потому что потерял игрушку. | Кот спрятал мышь под диваном."}
+              options: "Когда она увидела паука, она громко закричала. | Когда она увидела мышь, она громко закричала. | Когда она увидела змею, она громко закричала."
+              noaudio: {"q": "Прочитайте: «Cuando vio la araña, gritó muy fuerte.» Какой перевод подходит?", "options": "Когда она увидела паука, она громко закричала. | Когда она увидела мышь, она громко закричала. | Когда она увидела змею, она громко закричала."}
               explain: "Cuando vio la araña, gritó muy fuerte. — Когда она увидела паука, она громко закричала."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "El niño lloraba porque perdió su juguete."
-              q: "Какой перевод подходит?"
-              options: "Ребёнок плакал, потому что потерял игрушку. | Кот спрятал мышь под диваном. | Я ошибся улицей и опоздал."
-              noaudio: {"q": "Прочитайте: «El niño lloraba porque perdió su juguete.» Какой перевод подходит?", "options": "Ребёнок плакал, потому что потерял игрушку. | Кот спрятал мышь под диваном. | Я ошибся улицей и опоздал."}
+              q: "El niño ___ porque perdió su juguete."
+              a: "lloraba"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: El niño ___ porque perdió su juguete. — Ребёнок плакал, потому что потерял игрушку.", "a": "lloraba", "format": "Одно слово"}
               explain: "El niño lloraba porque perdió su juguete. — Ребёнок плакал, потому что потерял игрушку."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "El gato escondió el ratón debajo del sofá."
-              q: "Какой перевод подходит?"
-              options: "Кот спрятал мышь под диваном. | Я ошибся улицей и опоздал. | В спешке я забыл ключи дома."
-              noaudio: {"q": "Прочитайте: «El gato escondió el ratón debajo del sofá.» Какой перевод подходит?", "options": "Кот спрятал мышь под диваном. | Я ошибся улицей и опоздал. | В спешке я забыл ключи дома."}
+              q: "Какое слово прозвучало в записи?"
+              options: "escondió | perdió | gritó"
+              noaudio: {"q": "Выберите пропущенное слово: El gato ___ el ratón debajo del sofá. — Кот спрятал мышь под диваном.", "options": "escondió | perdió | gritó"}
               explain: "El gato escondió el ratón debajo del sofá. — Кот спрятал мышь под диваном."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Me equivoqué de calle y llegué tarde."
               q: "Какой перевод подходит?"
-              options: "Я ошибся улицей и опоздал. | В спешке я забыл ключи дома. | Я очень спешил, потому что поезд скоро отправлялся."
-              noaudio: {"q": "Прочитайте: «Me equivoqué de calle y llegué tarde.» Какой перевод подходит?", "options": "Я ошибся улицей и опоздал. | В спешке я забыл ключи дома. | Я очень спешил, потому что поезд скоро отправлялся."}
+              options: "Я ошибся улицей и опоздал. | Я ошибся улицей, но успел. | Я перепутал время и опоздал."
+              noaudio: {"q": "Прочитайте: «Me equivoqué de calle y llegué tarde.» Какой перевод подходит?", "options": "Я ошибся улицей и опоздал. | Я ошибся улицей, но успел. | Я перепутал время и опоздал."}
               explain: "Me equivoqué de calle y llegué tarde. — Я ошибся улицей и опоздал."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Con las prisas olvidé las llaves en casa."
-              q: "Какой перевод подходит?"
-              options: "В спешке я забыл ключи дома. | Я очень спешил, потому что поезд скоро отправлялся. | Мы быстро вышли и не закрыли окно."
-              noaudio: {"q": "Прочитайте: «Con las prisas olvidé las llaves en casa.» Какой перевод подходит?", "options": "В спешке я забыл ключи дома. | Я очень спешил, потому что поезд скоро отправлялся. | Мы быстро вышли и не закрыли окно."}
+              q: "Con las ___ olvidé las llaves en casa."
+              a: "prisas"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Con las ___ olvidé las llaves en casa. — В спешке я забыл ключи дома.", "a": "prisas", "format": "Одно слово"}
               explain: "Con las prisas olvidé las llaves en casa. — В спешке я забыл ключи дома."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Tenía mucha prisa porque el tren salía pronto."
-              q: "Какой перевод подходит?"
-              options: "Я очень спешил, потому что поезд скоро отправлялся. | Мы быстро вышли и не закрыли окно. | Стало поздно, и мы вернулись домой на такси."
-              noaudio: {"q": "Прочитайте: «Tenía mucha prisa porque el tren salía pronto.» Какой перевод подходит?", "options": "Я очень спешил, потому что поезд скоро отправлялся. | Мы быстро вышли и не закрыли окно. | Стало поздно, и мы вернулись домой на такси."}
+              q: "Какое слово прозвучало в записи?"
+              options: "pronto | gato | debajo"
+              noaudio: {"q": "Выберите пропущенное слово: Tenía mucha prisa porque el tren salía ___. — Я очень спешил, потому что поезд скоро отправлялся.", "options": "pronto | gato | debajo"}
               explain: "Tenía mucha prisa porque el tren salía pronto. — Я очень спешил, потому что поезд скоро отправлялся."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Salimos de prisa y no cerramos la ventana."
               q: "Какой перевод подходит?"
-              options: "Мы быстро вышли и не закрыли окно. | Стало поздно, и мы вернулись домой на такси. | Когда она увидела паука, она громко закричала."
-              noaudio: {"q": "Прочитайте: «Salimos de prisa y no cerramos la ventana.» Какой перевод подходит?", "options": "Мы быстро вышли и не закрыли окно. | Стало поздно, и мы вернулись домой на такси. | Когда она увидела паука, она громко закричала."}
+              options: "Мы быстро вышли и не закрыли окно. | Мы быстро вышли и закрыли окно. | Мы быстро вышли и не закрыли дверь."
+              noaudio: {"q": "Прочитайте: «Salimos de prisa y no cerramos la ventana.» Какой перевод подходит?", "options": "Мы быстро вышли и не закрыли окно. | Мы быстро вышли и закрыли окно. | Мы быстро вышли и не закрыли дверь."}
               explain: "Salimos de prisa y no cerramos la ventana. — Мы быстро вышли и не закрыли окно."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Se hizo tarde y volvimos a casa en taxi."
-              q: "Какой перевод подходит?"
-              options: "Стало поздно, и мы вернулись домой на такси. | Когда она увидела паука, она громко закричала. | Ребёнок плакал, потому что потерял игрушку."
-              noaudio: {"q": "Прочитайте: «Se hizo tarde y volvimos a casa en taxi.» Какой перевод подходит?", "options": "Стало поздно, и мы вернулись домой на такси. | Когда она увидела паука, она громко закричала. | Ребёнок плакал, потому что потерял игрушку."}
+              q: "Se hizo tarde y ___ a casa en taxi."
+              a: "volvimos"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Se hizo tarde y ___ a casa en taxi. — Стало поздно, и мы вернулись домой на такси.", "a": "volvimos", "format": "Одно слово"}
               explain: "Se hizo tarde y volvimos a casa en taxi. — Стало поздно, и мы вернулись домой на такси."
 
   - id: escucha_vocab_expresiones_relato
@@ -1299,47 +1375,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
-            - say: "— Perdí mi reloj en la playa."
+            - say: "— Perdí mi reloj en la playa. — ¡Qué lástima!"
               q: "Какой перевод подходит?"
-              options: "¡Qué lástima! — Я потерял часы на пляже. — Как жаль! | Моя сестра вчера упала. Бедняжка! | Они снова переглянулись, когда услышали шум."
-              noaudio: {"q": "Прочитайте: «— Perdí mi reloj en la playa.» Какой перевод подходит?", "options": "¡Qué lástima! — Я потерял часы на пляже. — Как жаль! | Моя сестра вчера упала. Бедняжка! | Они снова переглянулись, когда услышали шум."}
+              options: "Я потерял часы на пляже. — Как жаль! | Я потерял ключи на пляже. — Как жаль! | Я потерял часы в парке. — Как жаль!"
+              noaudio: {"q": "Прочитайте: «— Perdí mi reloj en la playa. — ¡Qué lástima!» Какой перевод подходит?", "options": "Я потерял часы на пляже. — Как жаль! | Я потерял ключи на пляже. — Как жаль! | Я потерял часы в парке. — Как жаль!"}
               explain: "— Perdí mi reloj en la playa. — ¡Qué lástima! — Я потерял часы на пляже. — Как жаль!"
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Mi hermana se cayó ayer. ¡Pobrecita!"
-              q: "Какой перевод подходит?"
-              options: "Моя сестра вчера упала. Бедняжка! | Они снова переглянулись, когда услышали шум. | Перед выходом я посмотрел в зеркало."
-              noaudio: {"q": "Прочитайте: «Mi hermana se cayó ayer. ¡Pobrecita!» Какой перевод подходит?", "options": "Моя сестра вчера упала. Бедняжка! | Они снова переглянулись, когда услышали шум. | Перед выходом я посмотрел в зеркало."}
+              q: "Mi ___ se cayó ayer. ¡Pobrecita!"
+              a: "hermana"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Mi ___ se cayó ayer. ¡Pobrecita! — Моя сестра вчера упала. Бедняжка!", "a": "hermana", "format": "Одно слово"}
               explain: "Mi hermana se cayó ayer. ¡Pobrecita! — Моя сестра вчера упала. Бедняжка!"
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Ellos volvieron a mirarse cuando escucharon el ruido."
-              q: "Какой перевод подходит?"
-              options: "Они снова переглянулись, когда услышали шум. | Перед выходом я посмотрел в зеркало. | Вдруг на улице наступила полная тишина."
-              noaudio: {"q": "Прочитайте: «Ellos volvieron a mirarse cuando escucharon el ruido.» Какой перевод подходит?", "options": "Они снова переглянулись, когда услышали шум. | Перед выходом я посмотрел в зеркало. | Вдруг на улице наступила полная тишина."}
+              q: "Какое слово прозвучало в записи?"
+              options: "escucharon | gran | pan"
+              noaudio: {"q": "Выберите пропущенное слово: Ellos volvieron a mirarse cuando ___ el ruido. — Они снова переглянулись, когда услышали шум.", "options": "escucharon | gran | pan"}
               explain: "Ellos volvieron a mirarse cuando escucharon el ruido. — Они снова переглянулись, когда услышали шум."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Antes de salir, me miré en el espejo."
               q: "Какой перевод подходит?"
-              options: "Перед выходом я посмотрел в зеркало. | Вдруг на улице наступила полная тишина. | Я читал и услышал новый звук."
-              noaudio: {"q": "Прочитайте: «Antes de salir, me miré en el espejo.» Какой перевод подходит?", "options": "Перед выходом я посмотрел в зеркало. | Вдруг на улице наступила полная тишина. | Я читал и услышал новый звук."}
+              options: "Перед выходом я посмотрел в зеркало. | Перед выходом я посмотрел на часы. | Перед выходом я посмотрел в окно."
+              noaudio: {"q": "Прочитайте: «Antes de salir, me miré en el espejo.» Какой перевод подходит?", "options": "Перед выходом я посмотрел в зеркало. | Перед выходом я посмотрел на часы. | Перед выходом я посмотрел в окно."}
               explain: "Antes de salir, me miré en el espejo. — Перед выходом я посмотрел в зеркало."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "De repente hubo un gran silencio en la calle."
-              q: "Какой перевод подходит?"
-              options: "Вдруг на улице наступила полная тишина. | Я читал и услышал новый звук. | На кухне стоял восхитительный запах хлеба."
-              noaudio: {"q": "Прочитайте: «De repente hubo un gran silencio en la calle.» Какой перевод подходит?", "options": "Вдруг на улице наступила полная тишина. | Я читал и услышал новый звук. | На кухне стоял восхитительный запах хлеба."}
+              q: "De repente hubo un gran ___ en la calle."
+              a: "silencio"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: De repente hubo un gran ___ en la calle. — Вдруг на улице наступила полная тишина.", "a": "silencio", "format": "Одно слово"}
               explain: "De repente hubo un gran silencio en la calle. — Вдруг на улице наступила полная тишина."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Estaba leyendo y escuché un sonido nuevo."
-              q: "Какой перевод подходит?"
-              options: "Я читал и услышал новый звук. | На кухне стоял восхитительный запах хлеба. | Мой друг вчера рассказал мне секрет."
-              noaudio: {"q": "Прочитайте: «Estaba leyendo y escuché un sonido nuevo.» Какой перевод подходит?", "options": "Я читал и услышал новый звук. | На кухне стоял восхитительный запах хлеба. | Мой друг вчера рассказал мне секрет."}
+              q: "Какое слово прозвучало в записи?"
+              options: "leyendo | ruido | secreto"
+              noaudio: {"q": "Выберите пропущенное слово: Estaba ___ y escuché un sonido nuevo. — Я читал и услышал новый звук.", "options": "leyendo | ruido | secreto"}
               explain: "Estaba leyendo y escuché un sonido nuevo. — Я читал и услышал новый звук."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "En la cocina había un olor delicioso a pan."
               q: "Какой перевод подходит?"
-              options: "На кухне стоял восхитительный запах хлеба. | Мой друг вчера рассказал мне секрет. | ¡Qué lástima! — Я потерял часы на пляже. — Как жаль!"
-              noaudio: {"q": "Прочитайте: «En la cocina había un olor delicioso a pan.» Какой перевод подходит?", "options": "На кухне стоял восхитительный запах хлеба. | Мой друг вчера рассказал мне секрет. | ¡Qué lástima! — Я потерял часы на пляже. — Как жаль!"}
+              options: "На кухне стоял восхитительный запах хлеба. | На кухне стоял восхитительный запах кофе. | На кухне стоял восхитительный запах шоколада."
+              noaudio: {"q": "Прочитайте: «En la cocina había un olor delicioso a pan.» Какой перевод подходит?", "options": "На кухне стоял восхитительный запах хлеба. | На кухне стоял восхитительный запах кофе. | На кухне стоял восхитительный запах шоколада."}
               explain: "En la cocina había un olor delicioso a pan. — На кухне стоял восхитительный запах хлеба."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Mi amigo me contó un secreto ayer."
-              q: "Какой перевод подходит?"
-              options: "Мой друг вчера рассказал мне секрет. | ¡Qué lástima! — Я потерял часы на пляже. — Как жаль! | Моя сестра вчера упала. Бедняжка!"
-              noaudio: {"q": "Прочитайте: «Mi amigo me contó un secreto ayer.» Какой перевод подходит?", "options": "Мой друг вчера рассказал мне секрет. | ¡Qué lástima! — Я потерял часы на пляже. — Как жаль! | Моя сестра вчера упала. Бедняжка!"}
+              q: "Mi amigo me contó un ___ ayer."
+              a: "secreto"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Mi amigo me contó un ___ ayer. — Мой друг вчера рассказал мне секрет.", "a": "secreto", "format": "Одно слово"}
               explain: "Mi amigo me contó un secreto ayer. — Мой друг вчера рассказал мне секрет."
 
   - id: repaso_como_era_5
@@ -1543,7 +1657,7 @@ lessons:
           rule: none
           items:
             - q: "Вдруг я увидел Пабло."
-              a: "De repente vi a Pablo"
+              a: "De repente vi a Pablo | De repente yo vi a Pablo | Vi a Pablo de repente | Yo vi a Pablo de repente"
               skill: conectores
               mistakes:
                 "de repente vi pablo": "Перед человеком — **a**: vi a Pablo."

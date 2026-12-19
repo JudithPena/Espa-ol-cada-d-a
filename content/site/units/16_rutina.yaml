@@ -660,47 +660,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Me pongo el abrigo por la mañana."
               q: "Какой перевод подходит?"
-              options: "Утром я надеваю пальто. | Дома я снимаю туфли. | Я принимаю ванну вечером."
-              noaudio: {"q": "Прочитайте: «Me pongo el abrigo por la mañana.» Какой перевод подходит?", "options": "Утром я надеваю пальто. | Дома я снимаю туфли. | Я принимаю ванну вечером."}
+              options: "Утром я надеваю пальто. | Утром я надеваю свитер. | Утром я надеваю рубашку."
+              noaudio: {"q": "Прочитайте: «Me pongo el abrigo por la mañana.» Какой перевод подходит?", "options": "Утром я надеваю пальто. | Утром я надеваю свитер. | Утром я надеваю рубашку."}
               explain: "Me pongo el abrigo por la mañana. — Утром я надеваю пальто."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Me quito los zapatos en casa."
-              q: "Какой перевод подходит?"
-              options: "Дома я снимаю туфли. | Я принимаю ванну вечером. | Я смотрю на часы перед выходом."
-              noaudio: {"q": "Прочитайте: «Me quito los zapatos en casa.» Какой перевод подходит?", "options": "Дома я снимаю туфли. | Я принимаю ванну вечером. | Я смотрю на часы перед выходом."}
+              q: "Me quito los ___ en casa."
+              a: "zapatos"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Me quito los ___ en casa. — Дома я снимаю туфли.", "a": "zapatos", "format": "Одно слово"}
               explain: "Me quito los zapatos en casa. — Дома я снимаю туфли."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Me baño por la noche."
-              q: "Какой перевод подходит?"
-              options: "Я принимаю ванну вечером. | Я смотрю на часы перед выходом. | Я помогаю маме готовить ужин."
-              noaudio: {"q": "Прочитайте: «Me baño por la noche.» Какой перевод подходит?", "options": "Я принимаю ванну вечером. | Я смотрю на часы перед выходом. | Я помогаю маме готовить ужин."}
+              q: "Какое слово прозвучало в записи?"
+              options: "noche | madre | escribe"
+              noaudio: {"q": "Выберите пропущенное слово: Me baño por la ___. — Я принимаю ванну вечером.", "options": "noche | madre | escribe"}
               explain: "Me baño por la noche. — Я принимаю ванну вечером."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Miro el reloj antes de salir."
               q: "Какой перевод подходит?"
-              options: "Я смотрю на часы перед выходом. | Я помогаю маме готовить ужин. | Моя тётя преподаёт испанский в школе."
-              noaudio: {"q": "Прочитайте: «Miro el reloj antes de salir.» Какой перевод подходит?", "options": "Я смотрю на часы перед выходом. | Я помогаю маме готовить ужин. | Моя тётя преподаёт испанский в школе."}
+              options: "Я смотрю на часы перед выходом. | Я смотрю на часы после работы. | Я смотрю на часы перед сном."
+              noaudio: {"q": "Прочитайте: «Miro el reloj antes de salir.» Какой перевод подходит?", "options": "Я смотрю на часы перед выходом. | Я смотрю на часы после работы. | Я смотрю на часы перед сном."}
               explain: "Miro el reloj antes de salir. — Я смотрю на часы перед выходом."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Ayudo a mi madre a preparar la cena."
-              q: "Какой перевод подходит?"
-              options: "Я помогаю маме готовить ужин. | Моя тётя преподаёт испанский в школе. | Директор приходит в восемь."
-              noaudio: {"q": "Прочитайте: «Ayudo a mi madre a preparar la cena.» Какой перевод подходит?", "options": "Я помогаю маме готовить ужин. | Моя тётя преподаёт испанский в школе. | Директор приходит в восемь."}
+              q: "Ayudo a mi madre a ___ la cena."
+              a: "preparar"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Ayudo a mi madre a ___ la cena. — Я помогаю маме готовить ужин.", "a": "preparar", "format": "Одно слово"}
               explain: "Ayudo a mi madre a preparar la cena. — Я помогаю маме готовить ужин."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Mi tía enseña español en el colegio."
-              q: "Какой перевод подходит?"
-              options: "Моя тётя преподаёт испанский в школе. | Директор приходит в восемь. | Секретарь пишет письма утром."
-              noaudio: {"q": "Прочитайте: «Mi tía enseña español en el colegio.» Какой перевод подходит?", "options": "Моя тётя преподаёт испанский в школе. | Директор приходит в восемь. | Секретарь пишет письма утром."}
+              q: "Какое слово прозвучало в записи?"
+              options: "español | escribe | correos"
+              noaudio: {"q": "Выберите пропущенное слово: Mi tía enseña ___ en el colegio. — Моя тётя преподаёт испанский в школе.", "options": "español | escribe | correos"}
               explain: "Mi tía enseña español en el colegio. — Моя тётя преподаёт испанский в школе."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "El director llega a las ocho."
               q: "Какой перевод подходит?"
-              options: "Директор приходит в восемь. | Секретарь пишет письма утром. | Утром я надеваю пальто."
-              noaudio: {"q": "Прочитайте: «El director llega a las ocho.» Какой перевод подходит?", "options": "Директор приходит в восемь. | Секретарь пишет письма утром. | Утром я надеваю пальто."}
+              options: "Директор приходит в восемь. | Директор приходит в девять. | Директор приходит в семь."
+              noaudio: {"q": "Прочитайте: «El director llega a las ocho.» Какой перевод подходит?", "options": "Директор приходит в восемь. | Директор приходит в девять. | Директор приходит в семь."}
               explain: "El director llega a las ocho. — Директор приходит в восемь."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "La secretaria escribe los correos por la mañana."
-              q: "Какой перевод подходит?"
-              options: "Секретарь пишет письма утром. | Утром я надеваю пальто. | Дома я снимаю туфли."
-              noaudio: {"q": "Прочитайте: «La secretaria escribe los correos por la mañana.» Какой перевод подходит?", "options": "Секретарь пишет письма утром. | Утром я надеваю пальто. | Дома я снимаю туфли."}
+              q: "La ___ escribe los correos por la mañana."
+              a: "secretaria"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: La ___ escribe los correos por la mañana. — Секретарь пишет письма утром.", "a": "secretaria", "format": "Одно слово"}
               explain: "La secretaria escribe los correos por la mañana. — Секретарь пишет письма утром."
 
   - id: repaso_hora_1
@@ -779,12 +817,12 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "El taxista trabaja mucho por la noche."
               q: "Какой перевод подходит?"
-              options: "Таксист много работает по ночам. | надевать (на себя) | снимать (с себя)"
-              noaudio: {"q": "Прочитайте: «El taxista trabaja mucho por la noche.» Какой перевод подходит?", "options": "Таксист много работает по ночам. | надевать (на себя) | снимать (с себя)"}
+              options: "Таксист много работает по ночам. | Таксист много работает по утрам. | Таксист много работает по выходным."
+              noaudio: {"q": "Прочитайте: «El taxista trabaja mucho por la noche.» Какой перевод подходит?", "options": "Таксист много работает по ночам. | Таксист много работает по утрам. | Таксист много работает по выходным."}
               explain: "El taxista trabaja mucho por la noche. — Таксист много работает по ночам."
 
   - id: uso_hora_vocab_contacto

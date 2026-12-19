@@ -1200,47 +1200,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "La mesa vieja era de madera."
               q: "Какой перевод подходит?"
-              options: "Старый стол был из дерева. | В этих окнах очень хорошее стекло. | Ворота сада были из чёрного металла."
-              noaudio: {"q": "Прочитайте: «La mesa vieja era de madera.» Какой перевод подходит?", "options": "Старый стол был из дерева. | В этих окнах очень хорошее стекло. | Ворота сада были из чёрного металла."}
+              options: "Старый стол был из дерева. | Старый стол был из стекла. | Старый стол был из металла."
+              noaudio: {"q": "Прочитайте: «La mesa vieja era de madera.» Какой перевод подходит?", "options": "Старый стол был из дерева. | Старый стол был из стекла. | Старый стол был из металла."}
               explain: "La mesa vieja era de madera. — Старый стол был из дерева."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Estas ventanas tienen un cristal muy bueno."
-              q: "Какой перевод подходит?"
-              options: "В этих окнах очень хорошее стекло. | Ворота сада были из чёрного металла. | У моей бабушки были золотые часы."
-              noaudio: {"q": "Прочитайте: «Estas ventanas tienen un cristal muy bueno.» Какой перевод подходит?", "options": "В этих окнах очень хорошее стекло. | Ворота сада были из чёрного металла. | У моей бабушки были золотые часы."}
+              q: "Estas ___ tienen un cristal muy bueno."
+              a: "ventanas"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Estas ___ tienen un cristal muy bueno. — В этих окнах очень хорошее стекло.", "a": "ventanas", "format": "Одно слово"}
               explain: "Estas ventanas tienen un cristal muy bueno. — В этих окнах очень хорошее стекло."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "La puerta del jardín era de metal negro."
-              q: "Какой перевод подходит?"
-              options: "Ворота сада были из чёрного металла. | У моей бабушки были золотые часы. | Серебро дешевле золота."
-              noaudio: {"q": "Прочитайте: «La puerta del jardín era de metal negro.» Какой перевод подходит?", "options": "Ворота сада были из чёрного металла. | У моей бабушки были золотые часы. | Серебро дешевле золота."}
+              q: "Какое слово прозвучало в записи?"
+              options: "puerta | barata | plata"
+              noaudio: {"q": "Выберите пропущенное слово: La ___ del jardín era de metal negro. — Ворота сада были из чёрного металла.", "options": "puerta | barata | plata"}
               explain: "La puerta del jardín era de metal negro. — Ворота сада были из чёрного металла."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Mi abuela tenía un reloj de oro."
               q: "Какой перевод подходит?"
-              options: "У моей бабушки были золотые часы. | Серебро дешевле золота. | У него была коричневая кожаная куртка."
-              noaudio: {"q": "Прочитайте: «Mi abuela tenía un reloj de oro.» Какой перевод подходит?", "options": "У моей бабушки были золотые часы. | Серебро дешевле золота. | У него была коричневая кожаная куртка."}
+              options: "У моей бабушки были золотые часы. | У моей бабушки были серебряные часы. | У моей бабушки были деревянные часы."
+              noaudio: {"q": "Прочитайте: «Mi abuela tenía un reloj de oro.» Какой перевод подходит?", "options": "У моей бабушки были золотые часы. | У моей бабушки были серебряные часы. | У моей бабушки были деревянные часы."}
               explain: "Mi abuela tenía un reloj de oro. — У моей бабушки были золотые часы."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "La plata es más barata que el oro."
-              q: "Какой перевод подходит?"
-              options: "Серебро дешевле золота. | У него была коричневая кожаная куртка. | Они жили в коттедже с садом на окраине."
-              noaudio: {"q": "Прочитайте: «La plata es más barata que el oro.» Какой перевод подходит?", "options": "Серебро дешевле золота. | У него была коричневая кожаная куртка. | Они жили в коттедже с садом на окраине."}
+              q: "La plata es más ___ que el oro."
+              a: "barata"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: La plata es más ___ que el oro. — Серебро дешевле золота.", "a": "barata", "format": "Одно слово"}
               explain: "La plata es más barata que el oro. — Серебро дешевле золота."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Tenía una chaqueta de piel marrón."
-              q: "Какой перевод подходит?"
-              options: "У него была коричневая кожаная куртка. | Они жили в коттедже с садом на окраине. | Я написал подробное описание своего дома."
-              noaudio: {"q": "Прочитайте: «Tenía una chaqueta de piel marrón.» Какой перевод подходит?", "options": "У него была коричневая кожаная куртка. | Они жили в коттедже с садом на окраине. | Я написал подробное описание своего дома."}
+              q: "Какое слово прозвучало в записи?"
+              options: "chaqueta | plata | madera"
+              noaudio: {"q": "Выберите пропущенное слово: Tenía una ___ de piel marrón. — У него была коричневая кожаная куртка.", "options": "chaqueta | plata | madera"}
               explain: "Tenía una chaqueta de piel marrón. — У него была коричневая кожаная куртка."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Vivían en un chalé con jardín a las afueras."
               q: "Какой перевод подходит?"
-              options: "Они жили в коттедже с садом на окраине. | Я написал подробное описание своего дома. | Старый стол был из дерева."
-              noaudio: {"q": "Прочитайте: «Vivían en un chalé con jardín a las afueras.» Какой перевод подходит?", "options": "Они жили в коттедже с садом на окраине. | Я написал подробное описание своего дома. | Старый стол был из дерева."}
+              options: "Они жили в коттедже с садом на окраине. | Они жили в коттедже с садом в центре. | Они жили в коттедже с садом в горах."
+              noaudio: {"q": "Прочитайте: «Vivían en un chalé con jardín a las afueras.» Какой перевод подходит?", "options": "Они жили в коттедже с садом на окраине. | Они жили в коттедже с садом в центре. | Они жили в коттедже с садом в горах."}
               explain: "Vivían en un chalé con jardín a las afueras. — Они жили в коттедже с садом на окраине."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Escribí una descripción larga de mi casa."
-              q: "Какой перевод подходит?"
-              options: "Я написал подробное описание своего дома. | Старый стол был из дерева. | В этих окнах очень хорошее стекло."
-              noaudio: {"q": "Прочитайте: «Escribí una descripción larga de mi casa.» Какой перевод подходит?", "options": "Я написал подробное описание своего дома. | Старый стол был из дерева. | В этих окнах очень хорошее стекло."}
+              q: "Escribí una ___ larga de mi casa."
+              a: "descripción"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Escribí una ___ larga de mi casa. — Я написал подробное описание своего дома.", "a": "descripción", "format": "Одно слово"}
               explain: "Escribí una descripción larga de mi casa. — Я написал подробное описание своего дома."
 
   - id: uso_mercado_vocab_cocina_oferta
@@ -1464,47 +1502,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "En el salón teníamos una mesa redonda."
               q: "Какой перевод подходит?"
-              options: "В гостиной у нас был круглый стол. | Главная площадь квадратная и очень большая. | Дети вставали в круг во дворе."
-              noaudio: {"q": "Прочитайте: «En el salón teníamos una mesa redonda.» Какой перевод подходит?", "options": "В гостиной у нас был круглый стол. | Главная площадь квадратная и очень большая. | Дети вставали в круг во дворе."}
+              options: "В гостиной у нас был круглый стол. | В гостиной у нас был квадратный стол. | В гостиной у нас был длинный стол."
+              noaudio: {"q": "Прочитайте: «En el salón teníamos una mesa redonda.» Какой перевод подходит?", "options": "В гостиной у нас был круглый стол. | В гостиной у нас был квадратный стол. | В гостиной у нас был длинный стол."}
               explain: "En el salón teníamos una mesa redonda. — В гостиной у нас был круглый стол."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "La plaza mayor es cuadrada y muy grande."
-              q: "Какой перевод подходит?"
-              options: "Главная площадь квадратная и очень большая. | Дети вставали в круг во дворе. | Мой город не очень большой, он средний."
-              noaudio: {"q": "Прочитайте: «La plaza mayor es cuadrada y muy grande.» Какой перевод подходит?", "options": "Главная площадь квадратная и очень большая. | Дети вставали в круг во дворе. | Мой город не очень большой, он средний."}
+              q: "La plaza mayor es ___ y muy grande."
+              a: "cuadrada"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: La plaza mayor es ___ y muy grande. — Главная площадь квадратная и очень большая.", "a": "cuadrada", "format": "Одно слово"}
               explain: "La plaza mayor es cuadrada y muy grande. — Главная площадь квадратная и очень большая."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Los niños hacían un círculo en el patio."
-              q: "Какой перевод подходит?"
-              options: "Дети вставали в круг во дворе. | Мой город не очень большой, он средний. | Зимой он носил плотное пальто."
-              noaudio: {"q": "Прочитайте: «Los niños hacían un círculo en el patio.» Какой перевод подходит?", "options": "Дети вставали в круг во дворе. | Мой город не очень большой, он средний. | Зимой он носил плотное пальто."}
+              q: "Какое слово прозвучало в записи?"
+              options: "círculo | pasillo | antiguo"
+              noaudio: {"q": "Выберите пропущенное слово: Los niños hacían un ___ en el patio. — Дети вставали в круг во дворе.", "options": "círculo | pasillo | antiguo"}
               explain: "Los niños hacían un círculo en el patio. — Дети вставали в круг во дворе."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Mi ciudad no es muy grande, es mediana."
               q: "Какой перевод подходит?"
-              options: "Мой город не очень большой, он средний. | Зимой он носил плотное пальто. | Этот стакан из очень тонкого стекла."
-              noaudio: {"q": "Прочитайте: «Mi ciudad no es muy grande, es mediana.» Какой перевод подходит?", "options": "Мой город не очень большой, он средний. | Зимой он носил плотное пальто. | Этот стакан из очень тонкого стекла."}
+              options: "Мой город не очень большой, он средний. | Мой город совсем маленький. | Мой город очень большой."
+              noaudio: {"q": "Прочитайте: «Mi ciudad no es muy grande, es mediana.» Какой перевод подходит?", "options": "Мой город не очень большой, он средний. | Мой город совсем маленький. | Мой город очень большой."}
               explain: "Mi ciudad no es muy grande, es mediana. — Мой город не очень большой, он средний."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "En invierno llevaba un abrigo grueso."
-              q: "Какой перевод подходит?"
-              options: "Зимой он носил плотное пальто. | Этот стакан из очень тонкого стекла. | Раньше в моей комнате была фиолетовая стена."
-              noaudio: {"q": "Прочитайте: «En invierno llevaba un abrigo grueso.» Какой перевод подходит?", "options": "Зимой он носил плотное пальто. | Этот стакан из очень тонкого стекла. | Раньше в моей комнате была фиолетовая стена."}
+              q: "En ___ llevaba un abrigo grueso."
+              a: "invierno"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: En ___ llevaba un abrigo grueso. — Зимой он носил плотное пальто.", "a": "invierno", "format": "Одно слово"}
               explain: "En invierno llevaba un abrigo grueso. — Зимой он носил плотное пальто."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Este vaso es de cristal muy fino."
-              q: "Какой перевод подходит?"
-              options: "Этот стакан из очень тонкого стекла. | Раньше в моей комнате была фиолетовая стена. | Старый коридор был слишком тёмным."
-              noaudio: {"q": "Прочитайте: «Este vaso es de cristal muy fino.» Какой перевод подходит?", "options": "Этот стакан из очень тонкого стекла. | Раньше в моей комнате была фиолетовая стена. | Старый коридор был слишком тёмным."}
+              q: "Какое слово прозвучало в записи?"
+              options: "cristal | redonda | mediana"
+              noaudio: {"q": "Выберите пропущенное слово: Este vaso es de ___ muy fino. — Этот стакан из очень тонкого стекла.", "options": "cristal | redonda | mediana"}
               explain: "Este vaso es de cristal muy fino. — Этот стакан из очень тонкого стекла."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Antes mi habitación tenía una pared morada."
               q: "Какой перевод подходит?"
-              options: "Раньше в моей комнате была фиолетовая стена. | Старый коридор был слишком тёмным. | В гостиной у нас был круглый стол."
-              noaudio: {"q": "Прочитайте: «Antes mi habitación tenía una pared morada.» Какой перевод подходит?", "options": "Раньше в моей комнате была фиолетовая стена. | Старый коридор был слишком тёмным. | В гостиной у нас был круглый стол."}
+              options: "Раньше в моей комнате была фиолетовая стена. | Раньше в моей комнате была розовая стена. | Раньше в моей комнате была жёлтая стена."
+              noaudio: {"q": "Прочитайте: «Antes mi habitación tenía una pared morada.» Какой перевод подходит?", "options": "Раньше в моей комнате была фиолетовая стена. | Раньше в моей комнате была розовая стена. | Раньше в моей комнате была жёлтая стена."}
               explain: "Antes mi habitación tenía una pared morada. — Раньше в моей комнате была фиолетовая стена."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "El pasillo antiguo era demasiado oscuro."
-              q: "Какой перевод подходит?"
-              options: "Старый коридор был слишком тёмным. | В гостиной у нас был круглый стол. | Главная площадь квадратная и очень большая."
-              noaudio: {"q": "Прочитайте: «El pasillo antiguo era demasiado oscuro.» Какой перевод подходит?", "options": "Старый коридор был слишком тёмным. | В гостиной у нас был круглый стол. | Главная площадь квадратная и очень большая."}
+              q: "El pasillo antiguo era ___ oscuro."
+              a: "demasiado"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: El pasillo antiguo era ___ oscuro. — Старый коридор был слишком тёмным.", "a": "demasiado", "format": "Одно слово"}
               explain: "El pasillo antiguo era demasiado oscuro. — Старый коридор был слишком тёмным."
 
   - id: repaso_de_pequeno_3
@@ -1551,47 +1627,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Esta manta es muy suave."
               q: "Какой перевод подходит?"
-              options: "Это одеяло очень мягкое. | Климат Мадрида суше, чем в моём городе. | Раньше наш район был тише."
-              noaudio: {"q": "Прочитайте: «Esta manta es muy suave.» Какой перевод подходит?", "options": "Это одеяло очень мягкое. | Климат Мадрида суше, чем в моём городе. | Раньше наш район был тише."}
+              options: "Это одеяло очень мягкое. | Это одеяло очень тяжёлое. | Это одеяло очень тонкое."
+              noaudio: {"q": "Прочитайте: «Esta manta es muy suave.» Какой перевод подходит?", "options": "Это одеяло очень мягкое. | Это одеяло очень тяжёлое. | Это одеяло очень тонкое."}
               explain: "Esta manta es muy suave. — Это одеяло очень мягкое."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "El clima de Madrid es más seco que el de mi ciudad."
-              q: "Какой перевод подходит?"
-              options: "Климат Мадрида суше, чем в моём городе. | Раньше наш район был тише. | Ребёнок никогда не сидел на месте."
-              noaudio: {"q": "Прочитайте: «El clima de Madrid es más seco que el de mi ciudad.» Какой перевод подходит?", "options": "Климат Мадрида суше, чем в моём городе. | Раньше наш район был тише. | Ребёнок никогда не сидел на месте."}
+              q: "El ___ de Madrid es más seco que el de mi ciudad."
+              a: "clima"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: El ___ de Madrid es más seco que el de mi ciudad. — Климат Мадрида суше, чем в моём городе.", "a": "clima", "format": "Одно слово"}
               explain: "El clima de Madrid es más seco que el de mi ciudad. — Климат Мадрида суше, чем в моём городе."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Antes nuestro barrio era más silencioso."
-              q: "Какой перевод подходит?"
-              options: "Раньше наш район был тише. | Ребёнок никогда не сидел на месте. | Стулья в старой школе были неудобными."
-              noaudio: {"q": "Прочитайте: «Antes nuestro barrio era más silencioso.» Какой перевод подходит?", "options": "Раньше наш район был тише. | Ребёнок никогда не сидел на месте. | Стулья в старой школе были неудобными."}
+              q: "Какое слово прозвучало в записи?"
+              options: "silencioso | quieto | seco"
+              noaudio: {"q": "Выберите пропущенное слово: Antes nuestro barrio era más ___. — Раньше наш район был тише.", "options": "silencioso | quieto | seco"}
               explain: "Antes nuestro barrio era más silencioso. — Раньше наш район был тише."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "El niño no estaba quieto nunca."
               q: "Какой перевод подходит?"
-              options: "Ребёнок никогда не сидел на месте. | Стулья в старой школе были неудобными. | Сейчас город совсем не такой, как раньше."
-              noaudio: {"q": "Прочитайте: «El niño no estaba quieto nunca.» Какой перевод подходит?", "options": "Ребёнок никогда не сидел на месте. | Стулья в старой школе были неудобными. | Сейчас город совсем не такой, как раньше."}
+              options: "Ребёнок никогда не сидел на месте. | Ребёнок всегда сидел на месте. | Ребёнок иногда сидел на месте."
+              noaudio: {"q": "Прочитайте: «El niño no estaba quieto nunca.» Какой перевод подходит?", "options": "Ребёнок никогда не сидел на месте. | Ребёнок всегда сидел на месте. | Ребёнок иногда сидел на месте."}
               explain: "El niño no estaba quieto nunca. — Ребёнок никогда не сидел на месте."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Las sillas de la vieja escuela eran incómodas."
-              q: "Какой перевод подходит?"
-              options: "Стулья в старой школе были неудобными. | Сейчас город совсем не такой, как раньше. | Эти брюки сидят на мне немного впритык."
-              noaudio: {"q": "Прочитайте: «Las sillas de la vieja escuela eran incómodas.» Какой перевод подходит?", "options": "Стулья в старой школе были неудобными. | Сейчас город совсем не такой, как раньше. | Эти брюки сидят на мне немного впритык."}
+              q: "Las sillas de la vieja escuela eran ___."
+              a: "incómodas"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Las sillas de la vieja escuela eran ___. — Стулья в старой школе были неудобными.", "a": "incómodas", "format": "Одно слово"}
               explain: "Las sillas de la vieja escuela eran incómodas. — Стулья в старой школе были неудобными."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Ahora la ciudad es muy distinta de antes."
-              q: "Какой перевод подходит?"
-              options: "Сейчас город совсем не такой, как раньше. | Эти брюки сидят на мне немного впритык. | Та старая дорога была довольно опасной."
-              noaudio: {"q": "Прочитайте: «Ahora la ciudad es muy distinta de antes.» Какой перевод подходит?", "options": "Сейчас город совсем не такой, как раньше. | Эти брюки сидят на мне немного впритык. | Та старая дорога была довольно опасной."}
+              q: "Какое слово прозвучало в записи?"
+              options: "distinta | manta | escuela"
+              noaudio: {"q": "Выберите пропущенное слово: Ahora la ciudad es muy ___ de antes. — Сейчас город совсем не такой, как раньше.", "options": "distinta | manta | escuela"}
               explain: "Ahora la ciudad es muy distinta de antes. — Сейчас город совсем не такой, как раньше."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Estos pantalones me quedan un poco justos."
               q: "Какой перевод подходит?"
-              options: "Эти брюки сидят на мне немного впритык. | Та старая дорога была довольно опасной. | Это одеяло очень мягкое."
-              noaudio: {"q": "Прочитайте: «Estos pantalones me quedan un poco justos.» Какой перевод подходит?", "options": "Эти брюки сидят на мне немного впритык. | Та старая дорога была довольно опасной. | Это одеяло очень мягкое."}
+              options: "Эти брюки сидят на мне немного впритык. | Эти брюки сидят на мне слишком свободно. | Эти брюки сидят на мне идеально."
+              noaudio: {"q": "Прочитайте: «Estos pantalones me quedan un poco justos.» Какой перевод подходит?", "options": "Эти брюки сидят на мне немного впритык. | Эти брюки сидят на мне слишком свободно. | Эти брюки сидят на мне идеально."}
               explain: "Estos pantalones me quedan un poco justos. — Эти брюки сидят на мне немного впритык."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Aquella carretera vieja era bastante peligrosa."
-              q: "Какой перевод подходит?"
-              options: "Та старая дорога была довольно опасной. | Это одеяло очень мягкое. | Климат Мадрида суше, чем в моём городе."
-              noaudio: {"q": "Прочитайте: «Aquella carretera vieja era bastante peligrosa.» Какой перевод подходит?", "options": "Та старая дорога была довольно опасной. | Это одеяло очень мягкое. | Климат Мадрида суше, чем в моём городе."}
+              q: "Aquella ___ vieja era bastante peligrosa."
+              a: "carretera"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Aquella ___ vieja era bastante peligrosa. — Та старая дорога была довольно опасной.", "a": "carretera", "format": "Одно слово"}
               explain: "Aquella carretera vieja era bastante peligrosa. — Та старая дорога была довольно опасной."
 
   - id: uso_de_pequeno_vocab_animales_granja

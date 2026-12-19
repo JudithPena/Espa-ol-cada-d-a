@@ -103,7 +103,7 @@ function mergeProgress(a, b) {
   out.resetAt = ra; out.schema = 2;
   // Версии уроков, навыки и попытки итогов: из двух записей берём «бо́льшую», поэтому повтор ничего не меняет.
   const better = (x, y, cmp) => { const o = { ...(y || {}) }; for (const [k, v] of Object.entries(x || {})) if (!o[k] || cmp(v, o[k]) >= 0) o[k] = v; return o; };
-  out.ver = better(a.ver, b.ver, (x, y) => (x.v || 0) - (y.v || 0) || (x.stars || 0) - (y.stars || 0) || String(x.at || "").localeCompare(String(y.at || "")));
+  out.ver = better(a.ver, b.ver, (x, y) => (x.v || 0) - (y.v || 0) || Number(!!y.noaudio) - Number(!!x.noaudio) || (x.acc || 0) - (y.acc || 0) || (x.stars || 0) - (y.stars || 0) || String(x.at || "").localeCompare(String(y.at || "")));
   out.skills = better(a.skills, b.skills, (x, y) => (x.n || 0) - (y.n || 0) || (x.due || 0) - (y.due || 0));
   out.ctl = better(a.ctl, b.ctl, (x, y) => (x.n || 0) - (y.n || 0) || (x.best || 0) - (y.best || 0));
   const sa = a.streak || {}, sb = b.streak || {}, newer = (sa.last || "") >= (sb.last || "") ? sa : sb;
@@ -246,6 +246,8 @@ function passedSupplement(i) {
   return false;
 }
 const isOpen = i => !unitClosed(i) && (ownerAccess || COURSE.preview || i === 0 || isDone(i - 1) || isDone(i) || levelStart(i) || passedSupplement(i));
+const courseLevelKey = KEY + ".courseLevel";
+const lastLevel = () => ["A0","A1","A2"].includes(store.get(courseLevelKey)) ? store.get(courseLevelKey) : null;
 const currentIndex = () => { const i = LESSONS.findIndex((_, k) => !isDone(k) && !passedSupplement(k)); return i < 0 ? LESSONS.length - 1 : i; };
 const knownPool = upto => [...WORDS.values()].filter(w => w.li <= upto);
 const streakNow = () => { const s = P.streak; const t = dayNum(); return s.last && t - dayNum(s.last) <= 1 ? s.n : 0; };
@@ -266,9 +268,11 @@ function addXP(x) {
 // Повторение по интервалам курса: верно — следующая ступень, ошибка — на две ступени ниже и снова завтра
 // (не с нуля: одна ошибка не отменяет месяцы повторения). t — минута последнего ответа: по ней синхронизация
 // выбирает более свежую запись слова.
-const nowMin = () => Math.round(Date.now() / 6e4);
+const nowMin = () => Math.floor(Date.now() / 6e4);
 function grade(es, ok) {
   const s = P.words[es] || { s: 0, due: 0 };
+  // За календарный день только одно изменение ступени, независимо от количества попыток.
+  if (s.t && dayStr(new Date(s.t * 60000)) === dayStr()) return;
   if (ok) { s.due = dayNum() + INTERVALS[Math.min(s.s, INTERVALS.length - 1)]; s.s = Math.min(s.s + 1, INTERVALS.length); }
   else { s.s = Math.max(0, s.s - 2); s.due = dayNum() + 1; }
   s.t = nowMin();

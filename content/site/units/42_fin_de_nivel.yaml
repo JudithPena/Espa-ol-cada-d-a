@@ -581,17 +581,23 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Fue un viaje inolvidable."
               q: "Какой перевод подходит?"
-              options: "Это была незабываемая поездка. | Улица была полна людей."
-              noaudio: {"q": "Прочитайте: «Fue un viaje inolvidable.» Какой перевод подходит?", "options": "Это была незабываемая поездка. | Улица была полна людей."}
+              options: "Это была незабываемая поездка. | Это была утомительная поездка. | Это была короткая поездка."
+              noaudio: {"q": "Прочитайте: «Fue un viaje inolvidable.» Какой перевод подходит?", "options": "Это была незабываемая поездка. | Это была утомительная поездка. | Это была короткая поездка."}
               explain: "Fue un viaje inolvidable. — Это была незабываемая поездка."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "La calle estaba llena de gente."
-              q: "Какой перевод подходит?"
-              options: "Улица была полна людей. | Это была незабываемая поездка."
-              noaudio: {"q": "Прочитайте: «La calle estaba llena de gente.» Какой перевод подходит?", "options": "Улица была полна людей. | Это была незабываемая поездка."}
+              q: "La ___ estaba llena de gente."
+              a: "calle"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: La ___ estaba llena de gente. — Улица была полна людей.", "a": "calle", "format": "Одно слово"}
               explain: "La calle estaba llena de gente. — Улица была полна людей."
 
   - id: repaso_mundo_hispano_2
@@ -744,12 +750,18 @@ lessons:
           with: Diego
           turns:
             - say: "¿Cuál es el mejor viaje de tu vida? ¿Adónde fuiste? | Какая поездка была лучшей в твоей жизни? Куда ты ездила?"
-              task: "Ответьте от себя: куда, когда и с кем вы ездили."
+              task: "Сначала произнесите ответ вслух. Затем напишите, куда, когда и с кем вы ездили. Если ездили одни, используйте solo или sola."
               skill: pret_irregular
               compose:
                 format: "Fui a… en… con…"
                 words: [4, 30]
                 checks:
+                  - label: "куда ездили — a, en или hasta + место"
+                    re: '(^| )(a|en|hasta) [a-zñ]+'
+                  - label: "когда — ayer, el lunes, en julio, hace dos años…"
+                    re: '(^| )(ayer|anteayer|anoche|hoy|lunes|martes|miercoles|jueves|viernes|sabado|domingo|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|verano|invierno|primavera|otono|hace|pasad[oa]s?|vacaciones|navidad|semana|ano|mes|[12][0-9]{3})( |$)'
+                  - label: "¿Con quién fuiste? С кем или в одиночку — con…, solo, sola"
+                    re: '(^| )(con [a-zñ]+|sol[oa]s?|sin compania)( |$)'
                   - label: "что сделали: fui, viajé, estuve…"
                     any: [fui, fuimos, viajé, viajamos, estuve, estuvimos, pasé, pasamos]
                 sample: "Fui a Valencia el verano pasado con mi hermano."
@@ -1124,8 +1136,23 @@ lessons:
       - "💪 ¡Sigue así! [си́гэ аси́] — так держать! продолжай в том же духе!"
     allow: ["logrado"]
     blocks:
-      - "**¡Enhorabuena!** Вы прошли уровень **A2**: девятнадцать тем, больше ста сорока уроков и почти пятьсот новых слов и выражений. Теперь вы умеете рассказывать о прошлом, сравнивать, советовать и договариваться."
+      - "**¡Enhorabuena!** Вы прошли уровень **A2**: девятнадцать тем, 466 уроков и 1053 новых слова и выражения. Теперь вы умеете рассказывать о прошлом, сравнивать, советовать и договариваться."
       - learn: ["¡Lo has conseguido!", "¡Sigue así!"]
+      - choose:
+          title: "Узнайте выражение на слух"
+          free: true
+          rule: none
+          items:
+            - say: "¡Lo has conseguido!"
+              q: "Что вы услышали?"
+              options: "У тебя получилось! | У тебя получится! | У нас получилось!"
+              noaudio: {"q": "Что значит «¡Lo has conseguido!»?", "options": "У тебя получилось! | У тебя получится! | У нас получилось!"}
+              explain: "¡Lo has conseguido! — У тебя получилось!"
+            - say: "¡Sigue así!"
+              q: "Что вы услышали?"
+              options: "Так держать! | Сделай иначе! | Остановись!"
+              noaudio: {"q": "Что значит «¡Sigue así!»?", "options": "Так держать! | Сделай иначе! | Остановись!"}
+              explain: "¡Sigue así! — Так держать!"
       - cando:
           - "рассказать о прошлом — что сделали, как было раньше и что случилось: _Ayer fui al médico. De niña vivía en Kiev. Mientras paseaba, empezó a llover._"
           - "сравнить людей, места и времена: _Antes había menos coches que ahora._"

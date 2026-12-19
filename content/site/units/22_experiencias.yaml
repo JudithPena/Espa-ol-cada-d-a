@@ -153,17 +153,23 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Ya he comido."
               q: "Какой перевод подходит?"
-              options: "Я уже поел. | Я ещё не ел. | вспомогательный глагол (иметь)"
-              noaudio: {"q": "Прочитайте: «Ya he comido.» Какой перевод подходит?", "options": "Я уже поел. | Я ещё не ел. | вспомогательный глагол (иметь)"}
+              options: "Я уже поел. | Я ещё не поел. | Я уже поспал."
+              noaudio: {"q": "Прочитайте: «Ya he comido.» Какой перевод подходит?", "options": "Я уже поел. | Я ещё не поел. | Я уже поспал."}
               explain: "Ya he comido. — Я уже поел."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Todavía no he comido."
-              q: "Какой перевод подходит?"
-              options: "Я ещё не ел. | Я уже поел. | вспомогательный глагол (иметь)"
-              noaudio: {"q": "Прочитайте: «Todavía no he comido.» Какой перевод подходит?", "options": "Я ещё не ел. | Я уже поел. | вспомогательный глагол (иметь)"}
+              q: "Todavía no he ___."
+              a: "comido"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Todavía no he ___. — Я ещё не ел.", "a": "comido", "format": "Одно слово"}
               explain: "Todavía no he comido. — Я ещё не ел."
 
   - id: uso_tiempo_vocab_mundo_nac

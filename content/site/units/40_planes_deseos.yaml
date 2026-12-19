@@ -448,7 +448,7 @@ lessons:
           rule: puente
           items:
             - q: "Как вы празднуете Рождество? (вопрос к семье, на «вы» во мн. ч. — vosotros)"
-              a: "¿Cómo celebráis la Navidad?"
+              a: "¿Cómo celebráis la Navidad? | ¿Cómo celebráis vosotros la Navidad? | ¿Vosotros cómo celebráis la Navidad? | ¿Cómo celebráis la Navidad vosotros?"
               explain: "Vosotros — celebráis."
             - q: "В эти длинные выходные я собираюсь в горы."
               a: "Este puente pienso ir a la montaña | Pienso ir a la montaña este puente"
@@ -970,47 +970,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Por la mañana había mucha niebla en la carretera."
               q: "Какой перевод подходит?"
-              options: "Утром на дороге был сильный туман. | Если будет гроза, мы останемся в отеле. | Июль — очень жаркий месяц в Севилье."
-              noaudio: {"q": "Прочитайте: «Por la mañana había mucha niebla en la carretera.» Какой перевод подходит?", "options": "Утром на дороге был сильный туман. | Если будет гроза, мы останемся в отеле. | Июль — очень жаркий месяц в Севилье."}
+              options: "Утром на дороге был сильный туман. | Вечером на дороге был сильный туман. | Ночью на дороге был сильный туман."
+              noaudio: {"q": "Прочитайте: «Por la mañana había mucha niebla en la carretera.» Какой перевод подходит?", "options": "Утром на дороге был сильный туман. | Вечером на дороге был сильный туман. | Ночью на дороге был сильный туман."}
               explain: "Por la mañana había mucha niebla en la carretera. — Утром на дороге был сильный туман."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Si hay tormenta, nos quedamos en el hotel."
-              q: "Какой перевод подходит?"
-              options: "Если будет гроза, мы останемся в отеле. | Июль — очень жаркий месяц в Севилье. | Осень на севере обычно бывает дождливой."
-              noaudio: {"q": "Прочитайте: «Si hay tormenta, nos quedamos en el hotel.» Какой перевод подходит?", "options": "Если будет гроза, мы останемся в отеле. | Июль — очень жаркий месяц в Севилье. | Осень на севере обычно бывает дождливой."}
+              q: "Si hay ___, nos quedamos en el hotel."
+              a: "tormenta"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Si hay ___, nos quedamos en el hotel. — Если будет гроза, мы останемся в отеле.", "a": "tormenta", "format": "Одно слово"}
               explain: "Si hay tormenta, nos quedamos en el hotel. — Если будет гроза, мы останемся в отеле."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Julio es un mes muy caluroso en Sevilla."
-              q: "Какой перевод подходит?"
-              options: "Июль — очень жаркий месяц в Севилье. | Осень на севере обычно бывает дождливой. | Если завтра будет солнечный день, пойдём на пляж."
-              noaudio: {"q": "Прочитайте: «Julio es un mes muy caluroso en Sevilla.» Какой перевод подходит?", "options": "Июль — очень жаркий месяц в Севилье. | Осень на севере обычно бывает дождливой. | Если завтра будет солнечный день, пойдём на пляж."}
+              q: "Какое слово прозвучало в записи?"
+              options: "caluroso | lluvioso | soleado"
+              noaudio: {"q": "Выберите пропущенное слово: Julio es un mes muy ___ en Sevilla. — Июль — очень жаркий месяц в Севилье.", "options": "caluroso | lluvioso | soleado"}
               explain: "Julio es un mes muy caluroso en Sevilla. — Июль — очень жаркий месяц в Севилье."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "El otoño en el norte suele ser lluvioso."
               q: "Какой перевод подходит?"
-              options: "Осень на севере обычно бывает дождливой. | Если завтра будет солнечный день, пойдём на пляж. | В пятницу праздничный день, и у нас длинные выходные."
-              noaudio: {"q": "Прочитайте: «El otoño en el norte suele ser lluvioso.» Какой перевод подходит?", "options": "Осень на севере обычно бывает дождливой. | Если завтра будет солнечный день, пойдём на пляж. | В пятницу праздничный день, и у нас длинные выходные."}
+              options: "Осень на севере обычно бывает дождливой. | Осень на юге обычно бывает дождливой. | Осень на западе обычно бывает дождливой."
+              noaudio: {"q": "Прочитайте: «El otoño en el norte suele ser lluvioso.» Какой перевод подходит?", "options": "Осень на севере обычно бывает дождливой. | Осень на юге обычно бывает дождливой. | Осень на западе обычно бывает дождливой."}
               explain: "El otoño en el norte suele ser lluvioso. — Осень на севере обычно бывает дождливой."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Si mañana hace un día soleado, vamos a la playa."
-              q: "Какой перевод подходит?"
-              options: "Если завтра будет солнечный день, пойдём на пляж. | В пятницу праздничный день, и у нас длинные выходные. | В Испании Сочельник отмечают семейным ужином."
-              noaudio: {"q": "Прочитайте: «Si mañana hace un día soleado, vamos a la playa.» Какой перевод подходит?", "options": "Если завтра будет солнечный день, пойдём на пляж. | В пятницу праздничный день, и у нас длинные выходные. | В Испании Сочельник отмечают семейным ужином."}
+              q: "Si mañana hace un día ___, vamos a la playa."
+              a: "soleado"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Si mañana hace un día ___, vamos a la playa. — Если завтра будет солнечный день, пойдём на пляж.", "a": "soleado", "format": "Одно слово"}
               explain: "Si mañana hace un día soleado, vamos a la playa. — Если завтра будет солнечный день, пойдём на пляж."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "El viernes es festivo y tenemos puente."
-              q: "Какой перевод подходит?"
-              options: "В пятницу праздничный день, и у нас длинные выходные. | В Испании Сочельник отмечают семейным ужином. | Отпуск на Майорке прошёл чудесно."
-              noaudio: {"q": "Прочитайте: «El viernes es festivo y tenemos puente.» Какой перевод подходит?", "options": "В пятницу праздничный день, и у нас длинные выходные. | В Испании Сочельник отмечают семейным ужином. | Отпуск на Майорке прошёл чудесно."}
+              q: "Какое слово прозвучало в записи?"
+              options: "viernes | vacaciones | mes"
+              noaudio: {"q": "Выберите пропущенное слово: El ___ es festivo y tenemos puente. — В пятницу праздничный день, и у нас длинные выходные.", "options": "viernes | vacaciones | mes"}
               explain: "El viernes es festivo y tenemos puente. — В пятницу праздничный день, и у нас длинные выходные."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "En España la Nochebuena se celebra con una cena familiar."
               q: "Какой перевод подходит?"
-              options: "В Испании Сочельник отмечают семейным ужином. | Отпуск на Майорке прошёл чудесно. | Утром на дороге был сильный туман."
-              noaudio: {"q": "Прочитайте: «En España la Nochebuena se celebra con una cena familiar.» Какой перевод подходит?", "options": "В Испании Сочельник отмечают семейным ужином. | Отпуск на Майорке прошёл чудесно. | Утром на дороге был сильный туман."}
+              options: "В Испании Сочельник отмечают семейным ужином. | В Испании Сочельник отмечают семейным завтраком. | В Испании Сочельник отмечают семейной поездкой."
+              noaudio: {"q": "Прочитайте: «En España la Nochebuena se celebra con una cena familiar.» Какой перевод подходит?", "options": "В Испании Сочельник отмечают семейным ужином. | В Испании Сочельник отмечают семейным завтраком. | В Испании Сочельник отмечают семейной поездкой."}
               explain: "En España la Nochebuena se celebra con una cena familiar. — В Испании Сочельник отмечают семейным ужином."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Las vacaciones en Mallorca fueron de maravilla."
-              q: "Какой перевод подходит?"
-              options: "Отпуск на Майорке прошёл чудесно. | Утром на дороге был сильный туман. | Если будет гроза, мы останемся в отеле."
-              noaudio: {"q": "Прочитайте: «Las vacaciones en Mallorca fueron de maravilla.» Какой перевод подходит?", "options": "Отпуск на Майорке прошёл чудесно. | Утром на дороге был сильный туман. | Если будет гроза, мы останемся в отеле."}
+              q: "Las ___ en Mallorca fueron de maravilla."
+              a: "vacaciones"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Las ___ en Mallorca fueron de maravilla. — Отпуск на Майорке прошёл чудесно.", "a": "vacaciones", "format": "Одно слово"}
               explain: "Las vacaciones en Mallorca fueron de maravilla. — Отпуск на Майорке прошёл чудесно."
 
   - id: escucha_vocab_conectores_a2
@@ -1024,47 +1062,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Quizás vamos a Valencia este puente."
               q: "Какой перевод подходит?"
-              options: "Возможно, мы поедем в Валенсию в эти длинные выходные. | Мы вышли погулять, хотя было немного прохладно. | Город прекрасный, и, к тому же, еда недорогая."
-              noaudio: {"q": "Прочитайте: «Quizás vamos a Valencia este puente.» Какой перевод подходит?", "options": "Возможно, мы поедем в Валенсию в эти длинные выходные. | Мы вышли погулять, хотя было немного прохладно. | Город прекрасный, и, к тому же, еда недорогая."}
+              options: "Возможно, мы поедем в Валенсию в эти длинные выходные. | Возможно, мы поедем в Севилью в эти длинные выходные. | Возможно, мы поедем в Мадрид в эти длинные выходные."
+              noaudio: {"q": "Прочитайте: «Quizás vamos a Valencia este puente.» Какой перевод подходит?", "options": "Возможно, мы поедем в Валенсию в эти длинные выходные. | Возможно, мы поедем в Севилью в эти длинные выходные. | Возможно, мы поедем в Мадрид в эти длинные выходные."}
               explain: "Quizás vamos a Valencia este puente. — Возможно, мы поедем в Валенсию в эти длинные выходные."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Salimos a pasear aunque hacía un poco de frío."
-              q: "Какой перевод подходит?"
-              options: "Мы вышли погулять, хотя было немного прохладно. | Город прекрасный, и, к тому же, еда недорогая. | Кроме испанского, я учу английский."
-              noaudio: {"q": "Прочитайте: «Salimos a pasear aunque hacía un poco de frío.» Какой перевод подходит?", "options": "Мы вышли погулять, хотя было немного прохладно. | Город прекрасный, и, к тому же, еда недорогая. | Кроме испанского, я учу английский."}
+              q: "Salimos a ___ aunque hacía un poco de frío."
+              a: "pasear"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Salimos a ___ aunque hacía un poco de frío. — Мы вышли погулять, хотя было немного прохладно.", "a": "pasear", "format": "Одно слово"}
               explain: "Salimos a pasear aunque hacía un poco de frío. — Мы вышли погулять, хотя было немного прохладно."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "La ciudad es preciosa y, además, la comida es barata."
-              q: "Какой перевод подходит?"
-              options: "Город прекрасный, и, к тому же, еда недорогая. | Кроме испанского, я учу английский. | Я хотел пойти на пляж; однако начался дождь."
-              noaudio: {"q": "Прочитайте: «La ciudad es preciosa y, además, la comida es barata.» Какой перевод подходит?", "options": "Город прекрасный, и, к тому же, еда недорогая. | Кроме испанского, я учу английский. | Я хотел пойти на пляж; однако начался дождь."}
+              q: "Какое слово прозвучало в записи?"
+              options: "preciosa | valencia | quería"
+              noaudio: {"q": "Выберите пропущенное слово: La ciudad es ___ y, además, la comida es barata. — Город прекрасный, и, к тому же, еда недорогая.", "options": "preciosa | valencia | quería"}
               explain: "La ciudad es preciosa y, además, la comida es barata. — Город прекрасный, и, к тому же, еда недорогая."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Además de español, estudio inglés."
               q: "Какой перевод подходит?"
-              options: "Кроме испанского, я учу английский. | Я хотел пойти на пляж; однако начался дождь. | Я ничего не имею против этого плана."
-              noaudio: {"q": "Прочитайте: «Además de español, estudio inglés.» Какой перевод подходит?", "options": "Кроме испанского, я учу английский. | Я хотел пойти на пляж; однако начался дождь. | Я ничего не имею против этого плана."}
+              options: "Кроме испанского, я учу английский. | Кроме испанского, я учу немецкий. | Кроме испанского, я учу итальянский."
+              noaudio: {"q": "Прочитайте: «Además de español, estudio inglés.» Какой перевод подходит?", "options": "Кроме испанского, я учу английский. | Кроме испанского, я учу немецкий. | Кроме испанского, я учу итальянский."}
               explain: "Además de español, estudio inglés. — Кроме испанского, я учу английский."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Quería ir a la playa; sin embargo, empezó a llover."
-              q: "Какой перевод подходит?"
-              options: "Я хотел пойти на пляж; однако начался дождь. | Я ничего не имею против этого плана. | Мы можем встретиться в любой день недели."
-              noaudio: {"q": "Прочитайте: «Quería ir a la playa; sin embargo, empezó a llover.» Какой перевод подходит?", "options": "Я хотел пойти на пляж; однако начался дождь. | Я ничего не имею против этого плана. | Мы можем встретиться в любой день недели."}
+              q: "Quería ir a la playa; sin ___, empezó a llover."
+              a: "embargo"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Quería ir a la playa; sin ___, empezó a llover. — Я хотел пойти на пляж; однако начался дождь.", "a": "embargo", "format": "Одно слово"}
               explain: "Quería ir a la playa; sin embargo, empezó a llover. — Я хотел пойти на пляж; однако начался дождь."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "No tengo nada contra ese plan."
-              q: "Какой перевод подходит?"
-              options: "Я ничего не имею против этого плана. | Мы можем встретиться в любой день недели. | Я еду на поезде, а остальные едут на машине."
-              noaudio: {"q": "Прочитайте: «No tengo nada contra ese plan.» Какой перевод подходит?", "options": "Я ничего не имею против этого плана. | Мы можем встретиться в любой день недели. | Я еду на поезде, а остальные едут на машине."}
+              q: "Какое слово прозвучало в записи?"
+              options: "contra | comida | barata"
+              noaudio: {"q": "Выберите пропущенное слово: No tengo nada ___ ese plan. — Я ничего не имею против этого плана.", "options": "contra | comida | barata"}
               explain: "No tengo nada contra ese plan. — Я ничего не имею против этого плана."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Podemos quedar cualquier día de la semana."
               q: "Какой перевод подходит?"
-              options: "Мы можем встретиться в любой день недели. | Я еду на поезде, а остальные едут на машине. | Возможно, мы поедем в Валенсию в эти длинные выходные."
-              noaudio: {"q": "Прочитайте: «Podemos quedar cualquier día de la semana.» Какой перевод подходит?", "options": "Мы можем встретиться в любой день недели. | Я еду на поезде, а остальные едут на машине. | Возможно, мы поедем в Валенсию в эти длинные выходные."}
+              options: "Мы можем встретиться в любой день недели. | Мы можем встретиться только в выходные. | Мы можем встретиться только в понедельник."
+              noaudio: {"q": "Прочитайте: «Podemos quedar cualquier día de la semana.» Какой перевод подходит?", "options": "Мы можем встретиться в любой день недели. | Мы можем встретиться только в выходные. | Мы можем встретиться только в понедельник."}
               explain: "Podemos quedar cualquier día de la semana. — Мы можем встретиться в любой день недели."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Yo voy en tren y los demás vienen en coche."
-              q: "Какой перевод подходит?"
-              options: "Я еду на поезде, а остальные едут на машине. | Возможно, мы поедем в Валенсию в эти длинные выходные. | Мы вышли погулять, хотя было немного прохладно."
-              noaudio: {"q": "Прочитайте: «Yo voy en tren y los demás vienen en coche.» Какой перевод подходит?", "options": "Я еду на поезде, а остальные едут на машине. | Возможно, мы поедем в Валенсию в эти длинные выходные. | Мы вышли погулять, хотя было немного прохладно."}
+              q: "Yo voy en tren y los demás ___ en coche."
+              a: "vienen"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Yo voy en tren y los demás ___ en coche. — Я еду на поезде, а остальные едут на машине.", "a": "vienen", "format": "Одно слово"}
               explain: "Yo voy en tren y los demás vienen en coche. — Я еду на поезде, а остальные едут на машине."
 
   - id: repaso_la_gente_3

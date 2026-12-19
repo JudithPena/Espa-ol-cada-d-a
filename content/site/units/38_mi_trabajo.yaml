@@ -199,7 +199,7 @@ lessons:
               mistakes:
                 "sigo a estudiar español": "После seguir — герундий без предлога: sigo **estudiando**."
             - q: "Вчера снова пошёл дождь."
-              a: "Ayer volvió a llover"
+              a: "Ayer volvió a llover | Volvió a llover ayer"
               explain: "Volver a + инфинитив — «снова»."
       - build:
           title: Соберите фразу
@@ -902,47 +902,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Esta empresa tiene más de cien empleados."
               q: "Какой перевод подходит?"
-              options: "В этой компании больше ста сотрудников. | Моя сестра училась на архитектора. | Он часто ездит в Лондон по делам бизнеса."
-              noaudio: {"q": "Прочитайте: «Esta empresa tiene más de cien empleados.» Какой перевод подходит?", "options": "В этой компании больше ста сотрудников. | Моя сестра училась на архитектора. | Он часто ездит в Лондон по делам бизнеса."}
+              options: "В этой компании больше ста сотрудников. | В этой компании меньше ста сотрудников. | В этой компании ровно сто сотрудников."
+              noaudio: {"q": "Прочитайте: «Esta empresa tiene más de cien empleados.» Какой перевод подходит?", "options": "В этой компании больше ста сотрудников. | В этой компании меньше ста сотрудников. | В этой компании ровно сто сотрудников."}
               explain: "Esta empresa tiene más de cien empleados. — В этой компании больше ста сотрудников."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Mi hermana estudió para ser arquitecta."
-              q: "Какой перевод подходит?"
-              options: "Моя сестра училась на архитектора. | Он часто ездит в Лондон по делам бизнеса. | Аренда квартиры в центре очень высокая."
-              noaudio: {"q": "Прочитайте: «Mi hermana estudió para ser arquitecta.» Какой перевод подходит?", "options": "Моя сестра училась на архитектора. | Он часто ездит в Лондон по делам бизнеса. | Аренда квартиры в центре очень высокая."}
+              q: "Mi hermana estudió para ser ___."
+              a: "arquitecta"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Mi hermana estudió para ser ___. — Моя сестра училась на архитектора.", "a": "arquitecta", "format": "Одно слово"}
               explain: "Mi hermana estudió para ser arquitecta. — Моя сестра училась на архитектора."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Viaja mucho a Londres por negocios."
-              q: "Какой перевод подходит?"
-              options: "Он часто ездит в Лондон по делам бизнеса. | Аренда квартиры в центре очень высокая. | В моей работе каждый день много дел и активности."
-              noaudio: {"q": "Прочитайте: «Viaja mucho a Londres por negocios.» Какой перевод подходит?", "options": "Он часто ездит в Лондон по делам бизнеса. | Аренда квартиры в центре очень высокая. | В моей работе каждый день много дел и активности."}
+              q: "Какое слово прозвучало в записи?"
+              options: "negocios | empleados | los"
+              noaudio: {"q": "Выберите пропущенное слово: Viaja mucho a Londres por ___. — Он часто ездит в Лондон по делам бизнеса.", "options": "negocios | empleados | los"}
               explain: "Viaja mucho a Londres por negocios. — Он часто ездит в Лондон по делам бизнеса."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "El alquiler de un piso en el centro es altísimo."
               q: "Какой перевод подходит?"
-              options: "Аренда квартиры в центре очень высокая. | В моей работе каждый день много дел и активности. | Сейчас он занимает хорошую позицию в компании."
-              noaudio: {"q": "Прочитайте: «El alquiler de un piso en el centro es altísimo.» Какой перевод подходит?", "options": "Аренда квартиры в центре очень высокая. | В моей работе каждый день много дел и активности. | Сейчас он занимает хорошую позицию в компании."}
+              options: "Аренда квартиры в центре очень высокая. | Аренда квартиры на окраине очень высокая. | Аренда квартиры у моря очень высокая."
+              noaudio: {"q": "Прочитайте: «El alquiler de un piso en el centro es altísimo.» Какой перевод подходит?", "options": "Аренда квартиры в центре очень высокая. | Аренда квартиры на окраине очень высокая. | Аренда квартиры у моря очень высокая."}
               explain: "El alquiler de un piso en el centro es altísimo. — Аренда квартиры в центре очень высокая."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Mi trabajo tiene mucha actividad todos los días."
-              q: "Какой перевод подходит?"
-              options: "В моей работе каждый день много дел и активности. | Сейчас он занимает хорошую позицию в компании. | Есть много способов выучить язык."
-              noaudio: {"q": "Прочитайте: «Mi trabajo tiene mucha actividad todos los días.» Какой перевод подходит?", "options": "В моей работе каждый день много дел и активности. | Сейчас он занимает хорошую позицию в компании. | Есть много способов выучить язык."}
+              q: "Mi trabajo tiene mucha ___ todos los días."
+              a: "actividad"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Mi trabajo tiene mucha ___ todos los días. — В моей работе каждый день много дел и активности.", "a": "actividad", "format": "Одно слово"}
               explain: "Mi trabajo tiene mucha actividad todos los días. — В моей работе каждый день много дел и активности."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Ahora tiene una buena posición en la empresa."
-              q: "Какой перевод подходит?"
-              options: "Сейчас он занимает хорошую позицию в компании. | Есть много способов выучить язык. | Я не понимаю причину этого изменения."
-              noaudio: {"q": "Прочитайте: «Ahora tiene una buena posición en la empresa.» Какой перевод подходит?", "options": "Сейчас он занимает хорошую позицию в компании. | Есть много способов выучить язык. | Я не понимаю причину этого изменения."}
+              q: "Какое слово прозвучало в записи?"
+              options: "posición | razón | cien"
+              noaudio: {"q": "Выберите пропущенное слово: Ahora tiene una buena ___ en la empresa. — Сейчас он занимает хорошую позицию в компании.", "options": "posición | razón | cien"}
               explain: "Ahora tiene una buena posición en la empresa. — Сейчас он занимает хорошую позицию в компании."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Hay muchas maneras de aprender un idioma."
               q: "Какой перевод подходит?"
-              options: "Есть много способов выучить язык. | Я не понимаю причину этого изменения. | В этой компании больше ста сотрудников."
-              noaudio: {"q": "Прочитайте: «Hay muchas maneras de aprender un idioma.» Какой перевод подходит?", "options": "Есть много способов выучить язык. | Я не понимаю причину этого изменения. | В этой компании больше ста сотрудников."}
+              options: "Есть много способов выучить язык. | Есть только один способ выучить язык. | Есть два способа выучить язык."
+              noaudio: {"q": "Прочитайте: «Hay muchas maneras de aprender un idioma.» Какой перевод подходит?", "options": "Есть много способов выучить язык. | Есть только один способ выучить язык. | Есть два способа выучить язык."}
               explain: "Hay muchas maneras de aprender un idioma. — Есть много способов выучить язык."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "No entiendo la razón de este cambio."
-              q: "Какой перевод подходит?"
-              options: "Я не понимаю причину этого изменения. | В этой компании больше ста сотрудников. | Моя сестра училась на архитектора."
-              noaudio: {"q": "Прочитайте: «No entiendo la razón de este cambio.» Какой перевод подходит?", "options": "Я не понимаю причину этого изменения. | В этой компании больше ста сотрудников. | Моя сестра училась на архитектора."}
+              q: "No ___ la razón de este cambio."
+              a: "entiendo"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: No ___ la razón de este cambio. — Я не понимаю причину этого изменения.", "a": "entiendo", "format": "Одно слово"}
               explain: "No entiendo la razón de este cambio. — Я не понимаю причину этого изменения."
 
   - id: uso_me_encuentro_mal_vocab_medico_farmacia
@@ -1151,47 +1189,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Creo que tienes razón: debemos preparar bien la entrevista."
               q: "Какой перевод подходит?"
-              options: "Думаю, ты прав: мы должны хорошо подготовить собеседование. | Зарплата зависит от опыта. | На этой работе очень важно знать языки."
-              noaudio: {"q": "Прочитайте: «Creo que tienes razón: debemos preparar bien la entrevista.» Какой перевод подходит?", "options": "Думаю, ты прав: мы должны хорошо подготовить собеседование. | Зарплата зависит от опыта. | На этой работе очень важно знать языки."}
+              options: "Думаю, ты прав: мы должны хорошо подготовить собеседование. | Думаю, ты ошибаешься: мы должны хорошо подготовить собеседование. | Думаю, они правы: мы должны хорошо подготовить собеседование."
+              noaudio: {"q": "Прочитайте: «Creo que tienes razón: debemos preparar bien la entrevista.» Какой перевод подходит?", "options": "Думаю, ты прав: мы должны хорошо подготовить собеседование. | Думаю, ты ошибаешься: мы должны хорошо подготовить собеседование. | Думаю, они правы: мы должны хорошо подготовить собеседование."}
               explain: "Creo que tienes razón: debemos preparar bien la entrevista. — Думаю, ты прав: мы должны хорошо подготовить собеседование."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "El sueldo depende de la experiencia."
-              q: "Какой перевод подходит?"
-              options: "Зарплата зависит от опыта. | На этой работе очень важно знать языки. | Курс включает пять часов занятий в неделю."
-              noaudio: {"q": "Прочитайте: «El sueldo depende de la experiencia.» Какой перевод подходит?", "options": "Зарплата зависит от опыта. | На этой работе очень важно знать языки. | Курс включает пять часов занятий в неделю."}
+              q: "El sueldo depende de la ___."
+              a: "experiencia"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: El sueldo depende de la ___. — Зарплата зависит от опыта.", "a": "experiencia", "format": "Одно слово"}
               explain: "El sueldo depende de la experiencia. — Зарплата зависит от опыта."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "En este trabajo importa mucho saber idiomas."
-              q: "Какой перевод подходит?"
-              options: "На этой работе очень важно знать языки. | Курс включает пять часов занятий в неделю. | Я готовлюсь к июньскому экзамену."
-              noaudio: {"q": "Прочитайте: «En este trabajo importa mucho saber idiomas.» Какой перевод подходит?", "options": "На этой работе очень важно знать языки. | Курс включает пять часов занятий в неделю. | Я готовлюсь к июньскому экзамену."}
+              q: "Какое слово прозвучало в записи?"
+              options: "trabajo | sueldo | curso"
+              noaudio: {"q": "Выберите пропущенное слово: En este ___ importa mucho saber idiomas. — На этой работе очень важно знать языки.", "options": "trabajo | sueldo | curso"}
               explain: "En este trabajo importa mucho saber idiomas. — На этой работе очень важно знать языки."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "El curso incluye cinco horas de clase a la semana."
               q: "Какой перевод подходит?"
-              options: "Курс включает пять часов занятий в неделю. | Я готовлюсь к июньскому экзамену. | Работа по двенадцать часов в день ужасно утомляет."
-              noaudio: {"q": "Прочитайте: «El curso incluye cinco horas de clase a la semana.» Какой перевод подходит?", "options": "Курс включает пять часов занятий в неделю. | Я готовлюсь к июньскому экзамену. | Работа по двенадцать часов в день ужасно утомляет."}
+              options: "Курс включает пять часов занятий в неделю. | Курс включает семь часов занятий в неделю. | Курс включает пятнадцать часов занятий в неделю."
+              noaudio: {"q": "Прочитайте: «El curso incluye cinco horas de clase a la semana.» Какой перевод подходит?", "options": "Курс включает пять часов занятий в неделю. | Курс включает семь часов занятий в неделю. | Курс включает пятнадцать часов занятий в неделю."}
               explain: "El curso incluye cinco horas de clase a la semana. — Курс включает пять часов занятий в неделю."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Me estoy preparando para el examen de junio."
-              q: "Какой перевод подходит?"
-              options: "Я готовлюсь к июньскому экзамену. | Работа по двенадцать часов в день ужасно утомляет. | Я устал работать в ночную смену."
-              noaudio: {"q": "Прочитайте: «Me estoy preparando para el examen de junio.» Какой перевод подходит?", "options": "Я готовлюсь к июньскому экзамену. | Работа по двенадцать часов в день ужасно утомляет. | Я устал работать в ночную смену."}
+              q: "Me estoy ___ para el examen de junio."
+              a: "preparando"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Me estoy ___ para el examen de junio. — Я готовлюсь к июньскому экзамену.", "a": "preparando", "format": "Одно слово"}
               explain: "Me estoy preparando para el examen de junio. — Я готовлюсь к июньскому экзамену."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Trabajar doce horas al día cansa muchísimo."
-              q: "Какой перевод подходит?"
-              options: "Работа по двенадцать часов в день ужасно утомляет. | Я устал работать в ночную смену. | Слишком длинные собрания мне наскучивают."
-              noaudio: {"q": "Прочитайте: «Trabajar doce horas al día cansa muchísimo.» Какой перевод подходит?", "options": "Работа по двенадцать часов в день ужасно утомляет. | Я устал работать в ночную смену. | Слишком длинные собрания мне наскучивают."}
+              q: "Какое слово прозвучало в записи?"
+              options: "muchísimo | demasiado | sueldo"
+              noaudio: {"q": "Выберите пропущенное слово: Trabajar doce horas al día cansa ___. — Работа по двенадцать часов в день ужасно утомляет.", "options": "muchísimo | demasiado | sueldo"}
               explain: "Trabajar doce horas al día cansa muchísimo. — Работа по двенадцать часов в день ужасно утомляет."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Me cansé de trabajar en el turno de noche."
               q: "Какой перевод подходит?"
-              options: "Я устал работать в ночную смену. | Слишком длинные собрания мне наскучивают. | Думаю, ты прав: мы должны хорошо подготовить собеседование."
-              noaudio: {"q": "Прочитайте: «Me cansé de trabajar en el turno de noche.» Какой перевод подходит?", "options": "Я устал работать в ночную смену. | Слишком длинные собрания мне наскучивают. | Думаю, ты прав: мы должны хорошо подготовить собеседование."}
+              options: "Я устал работать в ночную смену. | Я устал работать в утреннюю смену. | Я устал работать в выходные."
+              noaudio: {"q": "Прочитайте: «Me cansé de trabajar en el turno de noche.» Какой перевод подходит?", "options": "Я устал работать в ночную смену. | Я устал работать в утреннюю смену. | Я устал работать в выходные."}
               explain: "Me cansé de trabajar en el turno de noche. — Я устал работать в ночную смену."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Las reuniones demasiado largas me aburren."
-              q: "Какой перевод подходит?"
-              options: "Слишком длинные собрания мне наскучивают. | Думаю, ты прав: мы должны хорошо подготовить собеседование. | Зарплата зависит от опыта."
-              noaudio: {"q": "Прочитайте: «Las reuniones demasiado largas me aburren.» Какой перевод подходит?", "options": "Слишком длинные собрания мне наскучивают. | Думаю, ты прав: мы должны хорошо подготовить собеседование. | Зарплата зависит от опыта."}
+              q: "Las ___ demasiado largas me aburren."
+              a: "reuniones"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Las ___ demasiado largas me aburren. — Слишком длинные собрания мне наскучивают.", "a": "reuniones", "format": "Одно слово"}
               explain: "Las reuniones demasiado largas me aburren. — Слишком длинные собрания мне наскучивают."
 
   - id: repaso_de_compras_3
@@ -1250,37 +1326,64 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Ya hemos terminado la mitad del trabajo."
               q: "Какой перевод подходит?"
-              options: "Мы уже закончили половину работы. | Я работал целый день без остановки. | На столе лежало несколько личных вещей."
-              noaudio: {"q": "Прочитайте: «Ya hemos terminado la mitad del trabajo.» Какой перевод подходит?", "options": "Мы уже закончили половину работы. | Я работал целый день без остановки. | На столе лежало несколько личных вещей."}
+              options: "Мы уже закончили половину работы. | Мы уже закончили треть работы. | Мы уже закончили четверть работы."
+              noaudio: {"q": "Прочитайте: «Ya hemos terminado la mitad del trabajo.» Какой перевод подходит?", "options": "Мы уже закончили половину работы. | Мы уже закончили треть работы. | Мы уже закончили четверть работы."}
               explain: "Ya hemos terminado la mitad del trabajo. — Мы уже закончили половину работы."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Estuve trabajando el día entero sin parar."
-              q: "Какой перевод подходит?"
-              options: "Я работал целый день без остановки. | На столе лежало несколько личных вещей. | Смена работы стала очень положительным опытом."
-              noaudio: {"q": "Прочитайте: «Estuve trabajando el día entero sin parar.» Какой перевод подходит?", "options": "Я работал целый день без остановки. | На столе лежало несколько личных вещей. | Смена работы стала очень положительным опытом."}
+              q: "Estuve ___ el día entero sin parar."
+              a: "trabajando"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Estuve ___ el día entero sin parar. — Я работал целый день без остановки.", "a": "trabajando", "format": "Одно слово"}
               explain: "Estuve trabajando el día entero sin parar. — Я работал целый день без остановки."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "En la mesa había varios objetos personales."
-              q: "Какой перевод подходит?"
-              options: "На столе лежало несколько личных вещей. | Смена работы стала очень положительным опытом. | Единственный минус этой должности — график."
-              noaudio: {"q": "Прочитайте: «En la mesa había varios objetos personales.» Какой перевод подходит?", "options": "На столе лежало несколько личных вещей. | Смена работы стала очень положительным опытом. | Единственный минус этой должности — график."}
+              q: "Какое слово прозвучало в записи?"
+              options: "personales | las | terminado"
+              noaudio: {"q": "Выберите пропущенное слово: En la mesa había varios objetos ___. — На столе лежало несколько личных вещей.", "options": "personales | las | terminado"}
               explain: "En la mesa había varios objetos personales. — На столе лежало несколько личных вещей."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "El cambio de trabajo fue una experiencia muy positiva."
               q: "Какой перевод подходит?"
-              options: "Смена работы стала очень положительным опытом. | Единственный минус этой должности — график. | По словам моего начальника, собрание начинается в десять."
-              noaudio: {"q": "Прочитайте: «El cambio de trabajo fue una experiencia muy positiva.» Какой перевод подходит?", "options": "Смена работы стала очень положительным опытом. | Единственный минус этой должности — график. | По словам моего начальника, собрание начинается в десять."}
+              options: "Смена работы стала очень положительным опытом. | Смена работы стала очень неприятным опытом. | Смена работы стала очень сложным опытом."
+              noaudio: {"q": "Прочитайте: «El cambio de trabajo fue una experiencia muy positiva.» Какой перевод подходит?", "options": "Смена работы стала очень положительным опытом. | Смена работы стала очень неприятным опытом. | Смена работы стала очень сложным опытом."}
               explain: "El cambio de trabajo fue una experiencia muy positiva. — Смена работы стала очень положительным опытом."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Lo único negativo del puesto es el horario."
-              q: "Какой перевод подходит?"
-              options: "Единственный минус этой должности — график. | По словам моего начальника, собрание начинается в десять. | Мы уже закончили половину работы."
-              noaudio: {"q": "Прочитайте: «Lo único negativo del puesto es el horario.» Какой перевод подходит?", "options": "Единственный минус этой должности — график. | По словам моего начальника, собрание начинается в десять. | Мы уже закончили половину работы."}
+              q: "Lo único ___ del puesto es el horario."
+              a: "negativo"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Lo único ___ del puesto es el horario. — Единственный минус этой должности — график.", "a": "negativo", "format": "Одно слово"}
               explain: "Lo único negativo del puesto es el horario. — Единственный минус этой должности — график."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Según mi jefe, la reunión empieza a las diez."
-              q: "Какой перевод подходит?"
-              options: "По словам моего начальника, собрание начинается в десять. | Мы уже закончили половину работы. | Я работал целый день без остановки."
-              noaudio: {"q": "Прочитайте: «Según mi jefe, la reunión empieza a las diez.» Какой перевод подходит?", "options": "По словам моего начальника, собрание начинается в десять. | Мы уже закончили половину работы. | Я работал целый день без остановки."}
+              q: "Какое слово прозвучало в записи?"
+              options: "reunión | sin | trabajo"
+              noaudio: {"q": "Выберите пропущенное слово: Según mi jefe, la ___ empieza a las diez. — По словам моего начальника, собрание начинается в десять.", "options": "reunión | sin | trabajo"}
               explain: "Según mi jefe, la reunión empieza a las diez. — По словам моего начальника, собрание начинается в десять."
 
   - id: uso_de_compras_vocab_ropa_casa_deporte

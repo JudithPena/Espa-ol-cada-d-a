@@ -557,47 +557,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "El hombre es pobre."
               q: "Какой перевод подходит?"
-              options: "Этот человек бедный. | Я сижу на диване. | Удобно садиться в кресло."
-              noaudio: {"q": "Прочитайте: «El hombre es pobre.» Какой перевод подходит?", "options": "Этот человек бедный. | Я сижу на диване. | Удобно садиться в кресло."}
+              options: "Этот человек бедный. | Этот человек богатый. | Этот человек молодой."
+              noaudio: {"q": "Прочитайте: «El hombre es pobre.» Какой перевод подходит?", "options": "Этот человек бедный. | Этот человек богатый. | Этот человек молодой."}
               explain: "El hombre es pobre. — Этот человек бедный."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Estoy sentado en el sofá."
-              q: "Какой перевод подходит?"
-              options: "Я сижу на диване. | Удобно садиться в кресло. | Ана знакомит со своим братом."
-              noaudio: {"q": "Прочитайте: «Estoy sentado en el sofá.» Какой перевод подходит?", "options": "Я сижу на диване. | Удобно садиться в кресло. | Ана знакомит со своим братом."}
+              q: "Estoy ___ en el sofá."
+              a: "sentado"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Estoy ___ en el sofá. — Я сижу на диване.", "a": "sentado", "format": "Одно слово"}
               explain: "Estoy sentado en el sofá. — Я сижу на диване."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Es cómodo sentarse en el sillón."
-              q: "Какой перевод подходит?"
-              options: "Удобно садиться в кресло. | Ана знакомит со своим братом. | Пабло здоровается со своим дедушкой."
-              noaudio: {"q": "Прочитайте: «Es cómodo sentarse en el sillón.» Какой перевод подходит?", "options": "Удобно садиться в кресло. | Ана знакомит со своим братом. | Пабло здоровается со своим дедушкой."}
+              q: "Какое слово прозвучало в записи?"
+              options: "sentarse | hombre | pobre"
+              noaudio: {"q": "Выберите пропущенное слово: Es cómodo ___ en el sillón. — Удобно садиться в кресло.", "options": "sentarse | hombre | pobre"}
               explain: "Es cómodo sentarse en el sillón. — Удобно садиться в кресло."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Ana presenta a su hermano."
               q: "Какой перевод подходит?"
-              options: "Ана знакомит со своим братом. | Пабло здоровается со своим дедушкой. | Я думаю, что Пабло устал."
-              noaudio: {"q": "Прочитайте: «Ana presenta a su hermano.» Какой перевод подходит?", "options": "Ана знакомит со своим братом. | Пабло здоровается со своим дедушкой. | Я думаю, что Пабло устал."}
+              options: "Ана знакомит со своим братом. | Ана знакомит со своим отцом. | Ана знакомит со своим другом."
+              noaudio: {"q": "Прочитайте: «Ana presenta a su hermano.» Какой перевод подходит?", "options": "Ана знакомит со своим братом. | Ана знакомит со своим отцом. | Ана знакомит со своим другом."}
               explain: "Ana presenta a su hermano. — Ана знакомит со своим братом."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Pablo saluda a su abuelo."
-              q: "Какой перевод подходит?"
-              options: "Пабло здоровается со своим дедушкой. | Я думаю, что Пабло устал. | Я очень доволен тобой."
-              noaudio: {"q": "Прочитайте: «Pablo saluda a su abuelo.» Какой перевод подходит?", "options": "Пабло здоровается со своим дедушкой. | Я думаю, что Пабло устал. | Я очень доволен тобой."}
+              q: "Pablo ___ a su abuelo."
+              a: "saluda"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Pablo ___ a su abuelo. — Пабло здоровается со своим дедушкой.", "a": "saluda", "format": "Одно слово"}
               explain: "Pablo saluda a su abuelo. — Пабло здоровается со своим дедушкой."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Creo que Pablo está cansado."
-              q: "Какой перевод подходит?"
-              options: "Я думаю, что Пабло устал. | Я очень доволен тобой. | Ну, сегодня я очень занят."
-              noaudio: {"q": "Прочитайте: «Creo que Pablo está cansado.» Какой перевод подходит?", "options": "Я думаю, что Пабло устал. | Я очень доволен тобой. | Ну, сегодня я очень занят."}
+              q: "Какое слово прозвучало в записи?"
+              options: "cansado | ocupado | cómodo"
+              noaudio: {"q": "Выберите пропущенное слово: Creo que Pablo está ___. — Я думаю, что Пабло устал.", "options": "cansado | ocupado | cómodo"}
               explain: "Creo que Pablo está cansado. — Я думаю, что Пабло устал."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Estoy muy contento contigo."
               q: "Какой перевод подходит?"
-              options: "Я очень доволен тобой. | Ну, сегодня я очень занят. | Этот человек бедный."
-              noaudio: {"q": "Прочитайте: «Estoy muy contento contigo.» Какой перевод подходит?", "options": "Я очень доволен тобой. | Ну, сегодня я очень занят. | Этот человек бедный."}
+              options: "Я очень доволен тобой. | Я очень доволен собой. | Я очень доволен работой."
+              noaudio: {"q": "Прочитайте: «Estoy muy contento contigo.» Какой перевод подходит?", "options": "Я очень доволен тобой. | Я очень доволен собой. | Я очень доволен работой."}
               explain: "Estoy muy contento contigo. — Я очень доволен тобой."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Pues hoy estoy muy ocupado."
-              q: "Какой перевод подходит?"
-              options: "Ну, сегодня я очень занят. | Этот человек бедный. | Я сижу на диване."
-              noaudio: {"q": "Прочитайте: «Pues hoy estoy muy ocupado.» Какой перевод подходит?", "options": "Ну, сегодня я очень занят. | Этот человек бедный. | Я сижу на диване."}
+              q: "Pues hoy estoy muy ___."
+              a: "ocupado"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Pues hoy estoy muy ___. — Ну, сегодня я очень занят.", "a": "ocupado", "format": "Одно слово"}
               explain: "Pues hoy estoy muy ocupado. — Ну, сегодня я очень занят."
 
   - id: drill_ser_estar
@@ -654,42 +692,74 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "El amor de la familia es grande."
               q: "Какой перевод подходит?"
-              options: "Любовь семьи велика. | Поздравляю, друг! | Мой дом — очень удобное место."
-              noaudio: {"q": "Прочитайте: «El amor de la familia es grande.» Какой перевод подходит?", "options": "Любовь семьи велика. | Поздравляю, друг! | Мой дом — очень удобное место."}
+              options: "Любовь семьи велика. | Любовь семьи исчезла. | Любовь семьи была велика."
+              noaudio: {"q": "Прочитайте: «El amor de la familia es grande.» Какой перевод подходит?", "options": "Любовь семьи велика. | Любовь семьи исчезла. | Любовь семьи была велика."}
               explain: "El amor de la familia es grande. — Любовь семьи велика."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "¡Felicidades, amigo!"
-              q: "Какой перевод подходит?"
-              options: "Поздравляю, друг! | Мой дом — очень удобное место. | Собака — очень милое животное."
-              noaudio: {"q": "Прочитайте: «¡Felicidades, amigo!» Какой перевод подходит?", "options": "Поздравляю, друг! | Мой дом — очень удобное место. | Собака — очень милое животное."}
+              q: "¡Felicidades, ___!"
+              a: "amigo"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: ¡Felicidades, ___! — Поздравляю, друг!", "a": "amigo", "format": "Одно слово"}
               explain: "¡Felicidades, amigo! — Поздравляю, друг!"
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Mi casa es un lugar muy cómodo."
-              q: "Какой перевод подходит?"
-              options: "Мой дом — очень удобное место. | Собака — очень милое животное. | Корова в саду."
-              noaudio: {"q": "Прочитайте: «Mi casa es un lugar muy cómodo.» Какой перевод подходит?", "options": "Мой дом — очень удобное место. | Собака — очень милое животное. | Корова в саду."}
+              q: "Какое слово прозвучало в записи?"
+              options: "cómodo | perro | caballo"
+              noaudio: {"q": "Выберите пропущенное слово: Mi casa es un lugar muy ___. — Мой дом — очень удобное место.", "options": "cómodo | perro | caballo"}
               explain: "Mi casa es un lugar muy cómodo. — Мой дом — очень удобное место."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "El perro es un animal muy simpático."
               q: "Какой перевод подходит?"
-              options: "Собака — очень милое животное. | Корова в саду. | Лошадь высокая и сильная."
-              noaudio: {"q": "Прочитайте: «El perro es un animal muy simpático.» Какой перевод подходит?", "options": "Собака — очень милое животное. | Корова в саду. | Лошадь высокая и сильная."}
+              options: "Собака — очень милое животное. | Собака — очень опасное животное. | Собака — очень крупное животное."
+              noaudio: {"q": "Прочитайте: «El perro es un animal muy simpático.» Какой перевод подходит?", "options": "Собака — очень милое животное. | Собака — очень опасное животное. | Собака — очень крупное животное."}
               explain: "El perro es un animal muy simpático. — Собака — очень милое животное."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "La vaca está en el jardín."
-              q: "Какой перевод подходит?"
-              options: "Корова в саду. | Лошадь высокая и сильная. | Слон — очень большое животное."
-              noaudio: {"q": "Прочитайте: «La vaca está en el jardín.» Какой перевод подходит?", "options": "Корова в саду. | Лошадь высокая и сильная. | Слон — очень большое животное."}
+              q: "La vaca está en el ___."
+              a: "jardín"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: La vaca está en el ___. — Корова в саду.", "a": "jardín", "format": "Одно слово"}
               explain: "La vaca está en el jardín. — Корова в саду."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "El caballo es alto y fuerte."
-              q: "Какой перевод подходит?"
-              options: "Лошадь высокая и сильная. | Слон — очень большое животное. | Любовь семьи велика."
-              noaudio: {"q": "Прочитайте: «El caballo es alto y fuerte.» Какой перевод подходит?", "options": "Лошадь высокая и сильная. | Слон — очень большое животное. | Любовь семьи велика."}
+              q: "Какое слово прозвучало в записи?"
+              options: "caballo | perro | simpático"
+              noaudio: {"q": "Выберите пропущенное слово: El ___ es alto y fuerte. — Лошадь высокая и сильная.", "options": "caballo | perro | simpático"}
               explain: "El caballo es alto y fuerte. — Лошадь высокая и сильная."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "El elefante es un animal muy grande."
               q: "Какой перевод подходит?"
-              options: "Слон — очень большое животное. | Любовь семьи велика. | Поздравляю, друг!"
-              noaudio: {"q": "Прочитайте: «El elefante es un animal muy grande.» Какой перевод подходит?", "options": "Слон — очень большое животное. | Любовь семьи велика. | Поздравляю, друг!"}
+              options: "Слон — очень большое животное. | Слон — очень маленькое животное. | Слон — очень медленное животное."
+              noaudio: {"q": "Прочитайте: «El elefante es un animal muy grande.» Какой перевод подходит?", "options": "Слон — очень большое животное. | Слон — очень маленькое животное. | Слон — очень медленное животное."}
               explain: "El elefante es un animal muy grande. — Слон — очень большое животное."
 
   - id: repaso_casa_3

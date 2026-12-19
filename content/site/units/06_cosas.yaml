@@ -562,6 +562,7 @@ lessons:
         source: mochila
 
   - id: practica
+    allow: [habitación, cuarto]  # только в допустимых ответах
     kind: practice
     title: el, la, los, las
     goal: описать комнату — что в ней есть и сколько
@@ -618,7 +619,7 @@ lessons:
           skill: hay
           items:
             - q: "Сколько стульев в комнате? Ответьте фразой с hay."
-              a: "Hay tres sillas"
+              a: "Hay tres sillas | En la habitación hay tres sillas | Hay tres sillas en la habitación | En el cuarto hay tres sillas | Hay tres sillas en el cuarto"
               source: room
               mistakes: {"hay tres silla": "Стульев три — нужно множественное число: silla**s**.", "son tres sillas": "Что где есть — **hay**: Hay tres sillas."}
             - q: "Окна в комнате нет. Скажите это по-испански."
@@ -710,12 +711,12 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Es un bus."
               q: "Какой перевод подходит?"
-              options: "Это автобус. | бутылка | очки"
-              noaudio: {"q": "Прочитайте: «Es un bus.» Какой перевод подходит?", "options": "Это автобус. | бутылка | очки"}
+              options: "Это автобус. | Это такси. | Это поезд."
+              noaudio: {"q": "Прочитайте: «Es un bus.» Какой перевод подходит?", "options": "Это автобус. | Это такси. | Это поезд."}
               explain: "Es un bus. — Это автобус."
 
   - id: repaso_paises_1

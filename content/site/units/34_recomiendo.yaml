@@ -1075,47 +1075,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "En el museo prohíben sacar fotografías."
               q: "Какой перевод подходит?"
-              options: "В музее запрещают фотографировать. | Избегай кофе вечером, если хочешь хорошо спать. | Прости, я опоздал на пять минут."
-              noaudio: {"q": "Прочитайте: «En el museo prohíben sacar fotografías.» Какой перевод подходит?", "options": "В музее запрещают фотографировать. | Избегай кофе вечером, если хочешь хорошо спать. | Прости, я опоздал на пять минут."}
+              options: "В музее запрещают фотографировать. | В музее запрещают разговаривать. | В музее запрещают есть."
+              noaudio: {"q": "Прочитайте: «En el museo prohíben sacar fotografías.» Какой перевод подходит?", "options": "В музее запрещают фотографировать. | В музее запрещают разговаривать. | В музее запрещают есть."}
               explain: "En el museo prohíben sacar fotografías. — В музее запрещают фотографировать."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Evita el café por la noche si quieres dormir bien."
-              q: "Какой перевод подходит?"
-              options: "Избегай кофе вечером, если хочешь хорошо спать. | Прости, я опоздал на пять минут. | В аэропорт необходимо взять паспорт."
-              noaudio: {"q": "Прочитайте: «Evita el café por la noche si quieres dormir bien.» Какой перевод подходит?", "options": "Избегай кофе вечером, если хочешь хорошо спать. | Прости, я опоздал на пять минут. | В аэропорт необходимо взять паспорт."}
+              q: "Evita el café por la noche si ___ dormir bien."
+              a: "quieres"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Evita el café por la noche si ___ dormir bien. — Избегай кофе вечером, если хочешь хорошо спать.", "a": "quieres", "format": "Одно слово"}
               explain: "Evita el café por la noche si quieres dormir bien. — Избегай кофе вечером, если хочешь хорошо спать."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Perdona, llegué cinco minutos tarde."
-              q: "Какой перевод подходит?"
-              options: "Прости, я опоздал на пять минут. | В аэропорт необходимо взять паспорт. | Позвони как можно скорее, пожалуйста."
-              noaudio: {"q": "Прочитайте: «Perdona, llegué cinco minutos tarde.» Какой перевод подходит?", "options": "Прости, я опоздал на пять минут. | В аэропорт необходимо взять паспорт. | Позвони как можно скорее, пожалуйста."}
+              q: "Какое слово прозвучало в записи?"
+              options: "minutos | acuerdas | fotografías"
+              noaudio: {"q": "Выберите пропущенное слово: Perdona, llegué cinco ___ tarde. — Прости, я опоздал на пять минут.", "options": "minutos | acuerdas | fotografías"}
               explain: "Perdona, llegué cinco minutos tarde. — Прости, я опоздал на пять минут."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Es necesario llevar pasaporte en el aeropuerto."
               q: "Какой перевод подходит?"
-              options: "В аэропорт необходимо взять паспорт. | Позвони как можно скорее, пожалуйста. | Невозможно закончить всё сегодня."
-              noaudio: {"q": "Прочитайте: «Es necesario llevar pasaporte en el aeropuerto.» Какой перевод подходит?", "options": "В аэропорт необходимо взять паспорт. | Позвони как можно скорее, пожалуйста. | Невозможно закончить всё сегодня."}
+              options: "В аэропорт необходимо взять паспорт. | В аэропорт необходимо взять чемодан. | В аэропорт необходимо взять деньги."
+              noaudio: {"q": "Прочитайте: «Es necesario llevar pasaporte en el aeropuerto.» Какой перевод подходит?", "options": "В аэропорт необходимо взять паспорт. | В аэропорт необходимо взять чемодан. | В аэропорт необходимо взять деньги."}
               explain: "Es necesario llevar pasaporte en el aeropuerto. — В аэропорт необходимо взять паспорт."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Llama lo antes posible, por favor."
-              q: "Какой перевод подходит?"
-              options: "Позвони как можно скорее, пожалуйста. | Невозможно закончить всё сегодня. | Ты помнишь адрес отеля?"
-              noaudio: {"q": "Прочитайте: «Llama lo antes posible, por favor.» Какой перевод подходит?", "options": "Позвони как можно скорее, пожалуйста. | Невозможно закончить всё сегодня. | Ты помнишь адрес отеля?"}
+              q: "Llama lo antes ___, por favor."
+              a: "posible"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Llama lo antes ___, por favor. — Позвони как можно скорее, пожалуйста.", "a": "posible", "format": "Одно слово"}
               explain: "Llama lo antes posible, por favor. — Позвони как можно скорее, пожалуйста."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Es imposible terminar todo hoy."
-              q: "Какой перевод подходит?"
-              options: "Невозможно закончить всё сегодня. | Ты помнишь адрес отеля? | Я забыл купить хлеба в супермаркете."
-              noaudio: {"q": "Прочитайте: «Es imposible terminar todo hoy.» Какой перевод подходит?", "options": "Невозможно закончить всё сегодня. | Ты помнишь адрес отеля? | Я забыл купить хлеба в супермаркете."}
+              q: "Какое слово прозвучало в записи?"
+              options: "imposible | pasaporte | noche"
+              noaudio: {"q": "Выберите пропущенное слово: Es ___ terminar todo hoy. — Невозможно закончить всё сегодня.", "options": "imposible | pasaporte | noche"}
               explain: "Es imposible terminar todo hoy. — Невозможно закончить всё сегодня."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "¿Te acuerdas de la dirección del hotel?"
               q: "Какой перевод подходит?"
-              options: "Ты помнишь адрес отеля? | Я забыл купить хлеба в супермаркете. | В музее запрещают фотографировать."
-              noaudio: {"q": "Прочитайте: «¿Te acuerdas de la dirección del hotel?» Какой перевод подходит?", "options": "Ты помнишь адрес отеля? | Я забыл купить хлеба в супермаркете. | В музее запрещают фотографировать."}
+              options: "Ты помнишь адрес отеля? | Ты помнишь название отеля? | Ты помнишь телефон отеля?"
+              noaudio: {"q": "Прочитайте: «¿Te acuerdas de la dirección del hotel?» Какой перевод подходит?", "options": "Ты помнишь адрес отеля? | Ты помнишь название отеля? | Ты помнишь телефон отеля?"}
               explain: "¿Te acuerdas de la dirección del hotel? — Ты помнишь адрес отеля?"
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Me olvidé de comprar pan en el súper."
-              q: "Какой перевод подходит?"
-              options: "Я забыл купить хлеба в супермаркете. | В музее запрещают фотографировать. | Избегай кофе вечером, если хочешь хорошо спать."
-              noaudio: {"q": "Прочитайте: «Me olvidé de comprar pan en el súper.» Какой перевод подходит?", "options": "Я забыл купить хлеба в супермаркете. | В музее запрещают фотографировать. | Избегай кофе вечером, если хочешь хорошо спать."}
+              q: "Me olvidé de ___ pan en el súper."
+              a: "comprar"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Me olvidé de ___ pan en el súper. — Я забыл купить хлеба в супермаркете.", "a": "comprar", "format": "Одно слово"}
               explain: "Me olvidé de comprar pan en el súper. — Я забыл купить хлеба в супермаркете."
 
   - id: escucha_vocab_ordenes_movimiento
@@ -1129,47 +1167,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Vamos a mover esta mesa cerca de la ventana."
               q: "Какой перевод подходит?"
-              options: "Давай подвинем этот стол ближе к окну. | Ребёнок не мог усидеть на месте, всё время двигался. | Пошевеливайся, а то мы опоздаем на поезд!"
-              noaudio: {"q": "Прочитайте: «Vamos a mover esta mesa cerca de la ventana.» Какой перевод подходит?", "options": "Давай подвинем этот стол ближе к окну. | Ребёнок не мог усидеть на месте, всё время двигался. | Пошевеливайся, а то мы опоздаем на поезд!"}
+              options: "Давай подвинем этот стол ближе к окну. | Давай подвинем этот стол дальше от окна. | Давай подвинем этот стол ближе к двери."
+              noaudio: {"q": "Прочитайте: «Vamos a mover esta mesa cerca de la ventana.» Какой перевод подходит?", "options": "Давай подвинем этот стол ближе к окну. | Давай подвинем этот стол дальше от окна. | Давай подвинем этот стол ближе к двери."}
               explain: "Vamos a mover esta mesa cerca de la ventana. — Давай подвинем этот стол ближе к окну."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "El niño no podía quedarse quieto, siempre se movía."
-              q: "Какой перевод подходит?"
-              options: "Ребёнок не мог усидеть на месте, всё время двигался. | Пошевеливайся, а то мы опоздаем на поезд! | Помолчи минутку, пожалуйста, я говорю по телефону!"
-              noaudio: {"q": "Прочитайте: «El niño no podía quedarse quieto, siempre se movía.» Какой перевод подходит?", "options": "Ребёнок не мог усидеть на месте, всё время двигался. | Пошевеливайся, а то мы опоздаем на поезд! | Помолчи минутку, пожалуйста, я говорю по телефону!"}
+              q: "El niño no podía ___ quieto, siempre se movía."
+              a: "quedarse"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: El niño no podía ___ quieto, siempre se movía. — Ребёнок не мог усидеть на месте, всё время двигался.", "a": "quedarse", "format": "Одно слово"}
               explain: "El niño no podía quedarse quieto, siempre se movía. — Ребёнок не мог усидеть на месте, всё время двигался."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "¡Muévete, que llegamos tarde al tren!"
-              q: "Какой перевод подходит?"
-              options: "Пошевеливайся, а то мы опоздаем на поезд! | Помолчи минутку, пожалуйста, я говорю по телефону! | Если не знаешь время, спроси официанта."
-              noaudio: {"q": "Прочитайте: «¡Muévete, que llegamos tarde al tren!» Какой перевод подходит?", "options": "Пошевеливайся, а то мы опоздаем на поезд! | Помолчи минутку, пожалуйста, я говорю по телефону! | Если не знаешь время, спроси официанта."}
+              q: "Какое слово прозвучало в записи?"
+              options: "llegamos | vamos | preguntas"
+              noaudio: {"q": "Выберите пропущенное слово: ¡Muévete, que ___ tarde al tren! — Пошевеливайся, а то мы опоздаем на поезд!", "options": "llegamos | vamos | preguntas"}
               explain: "¡Muévete, que llegamos tarde al tren! — Пошевеливайся, а то мы опоздаем на поезд!"
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "¡Cállate un momento, por favor, que estoy hablando por teléfono!"
               q: "Какой перевод подходит?"
-              options: "Помолчи минутку, пожалуйста, я говорю по телефону! | Если не знаешь время, спроси официанта. | Если у тебя есть вопросы, спроси меня без проблем."
-              noaudio: {"q": "Прочитайте: «¡Cállate un momento, por favor, que estoy hablando por teléfono!» Какой перевод подходит?", "options": "Помолчи минутку, пожалуйста, я говорю по телефону! | Если не знаешь время, спроси официанта. | Если у тебя есть вопросы, спроси меня без проблем."}
+              options: "Помолчи минутку, пожалуйста, я говорю по телефону! | Помолчи минутку, пожалуйста, я смотрю телевизор! | Помолчи минутку, пожалуйста, я слушаю радио!"
+              noaudio: {"q": "Прочитайте: «¡Cállate un momento, por favor, que estoy hablando por teléfono!» Какой перевод подходит?", "options": "Помолчи минутку, пожалуйста, я говорю по телефону! | Помолчи минутку, пожалуйста, я смотрю телевизор! | Помолчи минутку, пожалуйста, я слушаю радио!"}
               explain: "¡Cállate un momento, por favor, que estoy hablando por teléfono! — Помолчи минутку, пожалуйста, я говорю по телефону!"
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Si no sabes la hora, pregúntale al camarero."
-              q: "Какой перевод подходит?"
-              options: "Если не знаешь время, спроси официанта. | Если у тебя есть вопросы, спроси меня без проблем. | Пожалуйста, принесите мне стакан воды и счёт."
-              noaudio: {"q": "Прочитайте: «Si no sabes la hora, pregúntale al camarero.» Какой перевод подходит?", "options": "Если не знаешь время, спроси официанта. | Если у тебя есть вопросы, спроси меня без проблем. | Пожалуйста, принесите мне стакан воды и счёт."}
+              q: "Si no sabes la hora, ___ al camarero."
+              a: "pregúntale"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Si no sabes la hora, ___ al camarero. — Если не знаешь время, спроси официанта.", "a": "pregúntale", "format": "Одно слово"}
               explain: "Si no sabes la hora, pregúntale al camarero. — Если не знаешь время, спроси официанта."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Si tienes preguntas, pregúntame sin problema."
-              q: "Какой перевод подходит?"
-              options: "Если у тебя есть вопросы, спроси меня без проблем. | Пожалуйста, принесите мне стакан воды и счёт. | No te preocupes, tengo otro. — Я потерял твою ручку. — Не беспокойся, у меня есть другая."
-              noaudio: {"q": "Прочитайте: «Si tienes preguntas, pregúntame sin problema.» Какой перевод подходит?", "options": "Если у тебя есть вопросы, спроси меня без проблем. | Пожалуйста, принесите мне стакан воды и счёт. | No te preocupes, tengo otro. — Я потерял твою ручку. — Не беспокойся, у меня есть другая."}
+              q: "Какое слово прозвучало в записи?"
+              options: "pregúntame | tráigame | muévete"
+              noaudio: {"q": "Выберите пропущенное слово: Si tienes preguntas, ___ sin problema. — Если у тебя есть вопросы, спроси меня без проблем.", "options": "pregúntame | tráigame | muévete"}
               explain: "Si tienes preguntas, pregúntame sin problema. — Если у тебя есть вопросы, спроси меня без проблем."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Por favor, tráigame un vaso de agua y la cuenta."
               q: "Какой перевод подходит?"
-              options: "Пожалуйста, принесите мне стакан воды и счёт. | No te preocupes, tengo otro. — Я потерял твою ручку. — Не беспокойся, у меня есть другая. | Давай подвинем этот стол ближе к окну."
-              noaudio: {"q": "Прочитайте: «Por favor, tráigame un vaso de agua y la cuenta.» Какой перевод подходит?", "options": "Пожалуйста, принесите мне стакан воды и счёт. | No te preocupes, tengo otro. — Я потерял твою ручку. — Не беспокойся, у меня есть другая. | Давай подвинем этот стол ближе к окну."}
+              options: "Пожалуйста, принесите мне стакан воды и счёт. | Пожалуйста, принесите мне стакан воды и меню. | Пожалуйста, принесите мне чашку кофе и счёт."
+              noaudio: {"q": "Прочитайте: «Por favor, tráigame un vaso de agua y la cuenta.» Какой перевод подходит?", "options": "Пожалуйста, принесите мне стакан воды и счёт. | Пожалуйста, принесите мне стакан воды и меню. | Пожалуйста, принесите мне чашку кофе и счёт."}
               explain: "Por favor, tráigame un vaso de agua y la cuenta. — Пожалуйста, принесите мне стакан воды и счёт."
-            - say: "— Perdí tu boli."
-              q: "Какой перевод подходит?"
-              options: "No te preocupes, tengo otro. — Я потерял твою ручку. — Не беспокойся, у меня есть другая. | Давай подвинем этот стол ближе к окну. | Ребёнок не мог усидеть на месте, всё время двигался."
-              noaudio: {"q": "Прочитайте: «— Perdí tu boli.» Какой перевод подходит?", "options": "No te preocupes, tengo otro. — Я потерял твою ручку. — Не беспокойся, у меня есть другая. | Давай подвинем этот стол ближе к окну. | Ребёнок не мог усидеть на месте, всё время двигался."}
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
+            - say: "— Perdí tu boli. — No te preocupes, tengo otro."
+              q: "— Perdí tu boli. — No te ___, tengo otro."
+              a: "preocupes"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: — Perdí tu boli. — No te ___, tengo otro. — Я потерял твою ручку. — Не беспокойся, у меня есть другая.", "a": "preocupes", "format": "Одно слово"}
               explain: "— Perdí tu boli. — No te preocupes, tengo otro. — Я потерял твою ручку. — Не беспокойся, у меня есть другая."
 
   - id: repaso_quedamos_3
@@ -1384,7 +1460,7 @@ lessons:
           rule: none
           items:
             - q: "Скажи мне правду."
-              a: "Dime la verdad"
+              a: "Dime la verdad | Dime la verdad por favor | Por favor dime la verdad"
               skill: le_les
               mistakes:
                 "me di la verdad": "В инструкции местоимение — в конце и слитно: **dime**."

@@ -5,7 +5,7 @@ function placementOffer(key) {
   return `<details class="placement">
     <summary>Пропустить ${label} по тесту</summary>
     <p>${scope.count} заданий${scope.whole ? " · по два из каждой темы" : ""} · выбор ответа и письмо · без аудио. Для зачёта нужно ${PASS * 100} %.</p>
-    ${scope.whole ? "<p>Успешная сдача засчитывает весь уровень, включая итоговый экзамен.</p>" : ""}
+    ${scope.whole ? "<p>Тест открывает весь уровень. Аудирование, проект и итоговый экзамен отмечаются отдельно.</p>" : ""}
     <p>На каждый вопрос одна попытка. Верный ответ — 1 балл. Если пропущен только артикль — 0,5 балла. С подсказкой можно получить до 0,25 балла. При ошибке сразу покажем правильный ответ.</p>
     ${scope.gate >= 0 ? "<p>Итоговый экзамен уровня останется отдельным шагом.</p>" : ""}
     <button class="btn wide" data-placement="${key}">Начать тест</button>
@@ -16,19 +16,44 @@ function placementResult({ scope, score, passed, review }) {
   const label = scope.whole ? "Уровень " : "Тема ";
   const next = LESSONS.findIndex((_, i) => i > scope.targets.at(-1) && !isDone(i));
   return `<div class="wrap result">
-    <span class="eyebrow">${label}${scope.key} · Проверка знаний</span>
+    <span class="eyebrow">${label}${scope.whole ? scope.key : topicNumber(scope.units[0])} · Проверка знаний</span>
     <h2>${passed ? "Тест сдан" : "Попробуйте ещё раз"}</h2>
     <p class="verdict">${Number((score * 100).toFixed(1))} % · нужно ${PASS * 100} %</p>
-    <p>${passed ? "Уроки зачтены. Их можно пройти в любое время." : "Прогресс не изменился. Можно повторить материал или пересдать тест."}</p>
+    <p>${passed ? (scope.whole ? "Уровень зачтён по тесту. Экзамен и аудирование можно подтвердить отдельно." : "Уроки зачтены. Их можно пройти в любое время.") : "Прогресс не изменился. Можно повторить материал или пересдать тест."}</p>
     ${passed && next >= 0 && isOpen(next) ? `<button class="btn wide" data-lesson="${next}">Продолжить ${levelOf(next)} · ${esc(LESSONS[next].title)}</button>` : ""}
     ${!passed ? `<button class="btn wide" data-placement="${scope.key}">Пересдать тест</button>` : ""}
     <button class="btn ghost wide" data-placement-map="${scope.units[0]}">На карту ${scope.level}</button>
-    ${review.length ? `<h3>Что повторить</h3>${review.map(n => `<button class="btn ghost wide" data-placement-map="${n}">${n}. ${esc(COURSE.units.find(u => u.number === n).title)}</button>`).join("")}` : ""}
+    ${review.length ? `<h3>Что повторить</h3>${review.map(n => `<button class="btn ghost wide" data-placement-map="${n}">${topicNumber(n)}. ${esc(COURSE.units.find(u => u.number === n).title)}</button>`).join("")}` : ""}
   </div>`;
 }
 
+// Внутренние номера остаются в данных и адресах, видимые считаем внутри уровня и темы.
+function topicNumber(n) {
+  const u = COURSE.units.find(t => t.number === n);
+  return u ? COURSE.units.filter(t => t.level === u.level && LESSONS.some(l => l.unit === t.number)).indexOf(u) + 1 : n;
+}
+const lessonNumber = L => LESSONS.filter(l => l.unit === L.unit).indexOf(L) + 1;
+const briefTitle = L => L.title.replace(/\s+\([^()]*,[^()]*\)\s*$/, "");
+const mastered = i => isCurrent(i) && (P.ver[LESSONS[i].id]?.acc ?? P.done[LESSONS[i].id]?.acc) >= 70 && !P.ver[LESSONS[i].id]?.noaudio;
+const stepCount = L => {
+  const n = LESSON_STEPS[L.n-1];
+  return n ? " · ≈ " + n + " " + plural(n,"шаг","шага","шагов") : "";
+};
+// Расчёт по картам сценариев, до индивидуальных повторов и попыток.
+const LESSON_STEPS = [30,27,4,21,9,33,30,4,16,30,13,32,2,4,12,9,6,15,12,18,29,13,4,30,13,10,2,7,4,5,6,5,9,17,23,28,5,11,27,10,18,1,4,10,14,4,6,9,16,22,18,4,14,20,16,36,24,4,4,6,13,11,5,6,8,17,22,19,4,25,34,5,18,8,12,4,4,10,6,4,5,15,18,25,32,21,24,4,15,12,15,1,3,4,11,6,4,4,5,6,15,24,22,28,20,8,4,21,14,2,1,12,4,6,4,5,6,15,28,40,5,16,5,12,8,12,2,12,5,4,5,10,15,24,18,26,20,19,27,23,3,11,4,7,26,23,9,3,7,9,4,5,14,26,22,21,18,3,14,26,9,25,22,4,20,9,10,5,9,4,5,14,27,17,22,13,5,8,25,21,6,9,8,8,5,8,4,5,14,27,29,25,26,8,27,5,26,23,9,14,9,3,3,8,4,5,15,12,20,23,23,25,22,25,14,3,7,25,23,9,22,9,5,11,9,4,2,5,14,21,23,21,24,8,19,6,18,25,26,9,9,6,8,12,4,3,5,14,25,26,26,8,4,21,5,19,7,2,4,17,7,6,4,8,4,5,14,20,19,27,8,28,7,6,10,8,26,10,9,3,4,1,6,5,14,11,23,14,1,28,26,5,8,29,26,9,2,4,7,4,8,5,14,27,23,27,11,4,20,25,9,4,8,25,8,7,9,4,5,14,19,23,14,5,19,16,4,25,9,8,22,18,8,6,8,7,8,4,5,14,24,21,30,21,5,11,1,1,5,4,5,14,11,21,14,3,4,18,8,9,4,8,1,5,14,14,15,2,8,6,21,13,7,9,3,4,3,5,14,36,15,2,6,5,9,2,2,5,32,11,24,21,22,25,33,23,20,20,2,24,23,9,2,22,9,26,9,25,9,26,9,8,16,28,33,32,24,17,8,23,15,6,21,25,9,9,8,24,6,22,9,22,9,8,17,32,34,32,25,8,9,30,22,16,8,8,22,24,9,25,6,9,9,7,22,4,27,9,9,17,24,23,27,8,27,5,15,8,15,22,4,22,9,9,4,8,25,21,9,7,9,8,24,5,20,9,7,17,33,29,33,8,28,35,6,8,27,19,5,8,24,22,9,6,9,8,22,5,22,9,9,5,6,25,8,17,29,32,32,26,8,32,20,5,15,8,25,25,10,6,25,9,9,8,25,25,7,9,28,9,9,8,7,25,26,9,12,9,17,27,26,28,8,31,29,6,8,22,15,5,8,25,25,8,9,9,8,5,26,25,9,6,9,8,11,16,26,27,8,24,29,5,8,25,8,5,20,14,8,6,25,9,8,6,29,29,9,5,9,8,11,16,30,22,26,8,10,24,20,8,5,15,25,9,4,8,25,8,25,9,9,4,8,11,16,26,21,8,27,4,21,9,5,15,8,5,14,25,5,9,8,6,25,9,5,8,11,16,25,30,8,20,5,26,8,24,4,15,8,25,6,25,9,9,7,8,11,16,24,21,22,8,24,6,19,8,15,8,14,25,9,4,8,25,25,6,9,9,8,7,19,11,7,16,28,28,21,20,21,15,6,8,14,25,25,6,9,26,9,9,6,6,25,26,9,4,20,9,4,16,23,25,17,17,8,18,8,15,14,8,27,6,25,9,26,9,4,9,4,25,19,5,9,11,7,16,25,19,8,23,21,5,8,14,14,5,8,25,9,8,4,25,21,9,6,7,8,11,16,25,24,21,8,20,7,16,8,14,28,8,9,8,28,6,25,9,9,8,5,25,11,9,16,23,20,8,15,5,22,8,14,7,14,8,26,5,25,9,9,6,8,11,16,25,18,8,23,15,6,8,16,8,7,15,28,9,4,8,20,7,4,8,20,5,16,20,6,6,6,16,8,8,8,14,4,2,4,8,6,4,10,4,7,2,30,14];
+function checkpointStatus(ids) {
+  const exam = ids.find(i=>LESSONS[i].check==="control");
+  const project = ids.find(i=>LESSONS[i].id==="fin_de_nivel/proyecto");
+  const credited=ids.filter(i=>P.done[LESSONS[i].id]?.placement).length;
+  if (exam==null || (!credited && !isDone(exam) && !isDone(project ?? exam))) return "";
+  const item=(i,title,ok,again)=>i==null ? "" : `<button class="btn ghost wide" data-lesson="${i}" ${isOpen(i)?"":"disabled"}>${title} · ${ok?"✓ Подтверждено":again}</button>`;
+  return `<section class="milestones"><h2>Проверка уровня</h2>${credited ? `<p>По тесту зачтено ${credited} занятий. Навыки можно подтвердить отдельно.</p>` : ""}
+    ${item(exam,"Экзамен",isCurrent(exam),"Пройти")}
+    ${item(exam,"Аудирование на экзамене",isCurrent(exam)&&!P.ver[LESSONS[exam].id]?.noaudio,"Пройти со звуком")}
+    ${item(project,"Проект о поездке",project!=null && mastered(project),"Рассказать о поездке")}</section>`;
+}
 function courseView() {
-  const ci = currentIndex(), lv = view.level || levelOf(ci);
+  const ci = currentIndex(), lv = view.level || lastLevel() || levelOf(ci);
   const topics = COURSE.units.filter(u => u.level === lv).map(u => {
     const ids = LESSONS.flatMap((l,i) => l.unit === u.number ? [i] : []);
     return {u, ids, done:ids.filter(isDone).length};
@@ -39,8 +64,15 @@ function courseView() {
   const ids = topics.flatMap(t => t.ids);
   const next = lv === levelOf(ci) ? ci : ids.find(i => !isDone(i) && isOpen(i)) ?? ids.find(i => !isDone(i)) ?? ids[0];
   const active = LESSONS[next];
+  const topic = topics.find(t=>t.u.number===active.unit);
+  const where = `Тема ${topics.indexOf(topic)+1} из ${topics.length} · Урок ${topic.ids.indexOf(next)+1} из ${topic.ids.length}`;
+  const entry = (i,label) => isOpen(i) ? `<button class="btn" data-lesson="${i}">${label}</button>`
+    : unitClosed(i) ? "<p>Скоро</p>"
+    : lv==="A1" && !isOpen(ids[0]) ? `<p>Чтобы начать A1, завершите A0 или сдайте тест по A0.</p>
+      <button class="btn" data-level="A0">Продолжить A0</button>${placementScope("A0")?placementOffer("A0").replace("Пропустить уровень A0 по тесту","Проверить знания A0"):""}`
+    : `<button class="btn" data-lesson="${next}">К доступному уроку · ${esc(briefTitle(active))}</button>`;
   const image = u => `<img src="academy/topic-${u.number}.webp" alt="" loading="lazy">`;
-  const progress = (done,total) => `<progress aria-label="Пройдено уроков" value="${done}" max="${total}"></progress>`;
+  const progress = (done,total,label=lv) => `<progress aria-label="Пройдено уроков · ${esc(label)}" value="${done}" max="${total}"></progress>`;
   const levels = ["A0","A1","A2"].filter(level => COURSE.units.some(u => u.level === level));
   const heading = {A0:"Первые шаги", A1:"Повседневная жизнь", A2:"Свободнее по-испански"};
   let html = "";
@@ -49,18 +81,20 @@ function courseView() {
       <section class="ac-cover">
         <img src="academy/${lv}.webp" alt="" fetchpriority="high">
         <div><small>${lv} · ${heading[lv] || ""}</small>
-          <h2>${esc(active.title)}</h2>
-          <p>Тема ${active.unit} · Урок ${active.n}</p>
-          <button class="btn" data-lesson="${next}" ${unitClosed(next) ? "disabled" : ""}>${unitClosed(next) ? "Скоро" : stats.done === stats.n ? "Повторить" : stats.done ? "Продолжить" : "Начать урок"} <span aria-hidden="true">→</span></button>
+          <h2>${esc(briefTitle(active))}</h2>
+          <p>${where}</p>
+          <p>${esc(active.goal || active.title)}${stepCount(active)}</p>
+          ${entry(next,stats.done===stats.n?"Повторить":stats.done?"Продолжить":"Начать урок")}
         </div>
       </section>
       <div class="ac-progress"><b>${lv}</b>${progress(stats.done,stats.n)}<span>${stats.done} из ${stats.n} уроков</span></div>
+      ${dailyButton()}${checkpointStatus(ids)}
       <div class="ac-caption"><h2>Темы курса</h2><span>${topics.filter(t => t.done === t.ids.length).length} из ${topics.length} пройдено</span></div>
       <div class="ac-grid">${topics.map(({u,ids,done}) => `<button data-ac-topic="${u.number}" ${u.number===active.unit?'aria-current="step"':""}>
-        <span class="ac-art">${image(u)}<small>${String(u.number).padStart(2,"0")}</small></span>
+        <span class="ac-art">${image(u)}<small>${String(topics.findIndex(t=>t.u===u)+1).padStart(2,"0")}</small></span>
         <b>${esc(u.title)}</b>
         <span class="ac-count">${unitClosed(ids[0]) ? "Скоро" : done===ids.length ? "✓ Пройдено" : done + " / " + ids.length + " уроков"}</span>
-        ${progress(done,ids.length)}</button>`).join("")}</div>
+        ${progress(done,ids.length,u.title)}</button>`).join("")}</div>
       ${placementOffer(lv)}`;
     if (lv !== levelOf(ci) && !isDone(ci)) html += `<button class="btn ghost wide" data-lesson="${ci}">Вернуться к уроку ${levelOf(ci)} · ${esc(LESSONS[ci].title)}</button>`;
     const old = ids.filter(isOutdated);
@@ -70,10 +104,13 @@ function courseView() {
     const first = idx.find(i => !isDone(i)) ?? idx[0];
     html += `<section class="ac-topic" id="unit-${U.number}">
       <button class="ac-back" data-ac-back>← Все темы ${lv}</button>
-      <div class="ac-intro"><div><small>${lv} · Тема ${U.number}</small><h1>${esc(U.title)}</h1>
-      <p>${done} из ${idx.length} уроков</p>${progress(done,idx.length)}</div>${image(U)}</div>
+      <div class="ac-intro"><div><small>${lv} · Тема ${topics.indexOf(selected)+1} из ${topics.length}</small><h1>${esc(U.title)}</h1>
+      <p>${done} из ${idx.length} уроков</p>${progress(done,idx.length,U.title)}</div>${image(U)}</div>
+      <div class="ac-start">${entry(first,done===idx.length?"Повторить":done?"Продолжить":"Начать урок")}
+        <span>${esc(briefTitle(LESSONS[first]))}${stepCount(LESSONS[first])}</span></div>
+      <p class="ac-split">Основные уроки · ${idx.filter(i=>!LESSONS[i].supplemental).length} &nbsp; Тренировки · ${idx.filter(i=>LESSONS[i].supplemental).length}</p>
       ${U.goals.length ? `<h2>Чему вы научитесь</h2><ul class="goals">${U.goals.map(g => `<li>${esc(g)}</li>`).join("")}</ul>` : ""}
-      ${placementOffer(String(U.number))}
+      ${placementOffer(String(U.number)).replace("тему "+U.number+" по тесту","эту тему по тесту")}
       <h2>Уроки</h2>
       <ol class="path">${idx.map(i => {
         const L = LESSONS[i], d = P.done[L.id], open = isOpen(i);
@@ -86,7 +123,7 @@ function courseView() {
           : gate ? `<small class="upd">🔒 Откроется после итога «${esc(prevL.title)}»: нужно ${PASS * 100} %</small>`
           : L.check === "control" && !d && P.ctl[L.id] ? `<small class="upd">Лучший результат ${P.ctl[L.id].best} %, нужно ${PASS * 100} %</small>` : "";
         return `<li><button class="step ${cls}" data-lesson="${i}"${recommended && open ? ' aria-current="step"' : ""}><span class="node">${d ? "✓" : L.emoji}</span>
-          <span class="t"><b>${L.n}. ${esc(L.title)}</b><small>${rowNote(L)}</small>${note}</span>${right}</button></li>`;
+          <span class="t"><b>${idx.indexOf(i)+1}. ${esc(briefTitle(L))}</b><small>${L.supplemental?"Тренировка · ":""}${stepCount(L).replace(/^ · /, "")}</small><small>${rowNote(L)}</small>${note}</span>${right}</button></li>`;
       }).join("")}</ol></section>`;
   }
   return `<div class="academy">${html}</div>`;
@@ -94,11 +131,11 @@ function courseView() {
 
 // Только цели, подтверждённые прохождением текущей версии урока; уроки старой версии — отдельной строкой.
 function skillsPanel() {
-  const units = COURSE.units.map(U => [U, LESSONS.map((L, i) => i).filter(i => LESSONS[i].unit === U.number && LESSONS[i].goal && isCurrent(i))]).filter(([, ls]) => ls.length);
+  const units = COURSE.units.map(U => [U, LESSONS.map((L, i) => i).filter(i => LESSONS[i].unit === U.number && LESSONS[i].goal && mastered(i))]).filter(([, ls]) => ls.length);
   const old = LESSONS.filter((_, i) => isOutdated(i) && LESSONS[i].goal).length;
   if (!units.length && !old) return "";
   return `<section class="panel"><h2>Что вы уже умеете</h2><div class="skills">${units.map(([U, ls]) =>
-    `<div><b>Тема ${U.number}. ${esc(U.title)}</b><ul>${ls.map(i => `<li>✓ ${esc(LESSONS[i].goal)}${P.ver[LESSONS[i].id]?.noaudio ? ` <small class="muted">(без звука — пройти со звуком)</small>` : ""}</li>`).join("")}</ul></div>`).join("")}</div>
+    `<div><b>${U.level} · Тема ${topicNumber(U.number)}. ${esc(U.title)}</b><ul>${ls.map(i => `<li>✓ ${esc(LESSONS[i].goal)}${P.ver[LESSONS[i].id]?.noaudio ? ` <small class="muted">(без звука — пройти со звуком)</small>` : ""}</li>`).join("")}</ul></div>`).join("")}</div>
     ${old ? `<span class="muted">Ещё ${old} ${plural(old, "урок обновлён", "урока обновлены", "уроков обновлены")}: эти умения подтвердятся после новой версии.</span>` : ""}</section>`;
 }
 // Спорные ответы ввода, отмеченные учеником: вопрос, его ответ и принятый образец — чтобы дополнить ответы курса.
@@ -108,6 +145,11 @@ function reportsPanel() {
   return `<section class="panel"><h2>Спорные ответы</h2><span class="muted">Ответы, которые вы отметили как верные. Пришлите их автору курса — верные добавим в принятые.</span>
     <ul class="reports">${list.slice().reverse().map(r => `<li><small class="muted">${esc(r.d)} · ${esc(r.l)}</small><br>${esc(r.q)}<br>Ваш ответ: <b lang="es">${esc(r.a)}</b> · образец: <span lang="es">${esc(r.m)}</span></li>`).join("")}</ul>
     <button class="btn ghost" data-reports-clear>Очистить список</button></section>`;
+}
+function practicePanel() {
+  const items = LESSONS.filter((L,i)=>isCurrent(i) && !mastered(i) && L.goal);
+  if (!items.length) return "";
+  return `<details class="panel"><summary>Тренирую · ${items.length}</summary>${items.map(L=>`<button class="btn ghost wide" data-lesson="${LESSONS.indexOf(L)}">${esc(L.goal)}${P.ver[L.id]?.noaudio?" · со звуком":""}</button>`).join("")}</details>`;
 }
 function statsView() {
   const credited = LESSONS.filter(L => P.done[L.id]?.placement).length;
@@ -119,7 +161,7 @@ function statsView() {
   return `<section class="panel"><h2>Ваш прогресс</h2>
     <div class="stats">
       <div class="stat"><b>${doneN}<small class="muted" style="font-size:14px"> / ${LESSONS.length}</small></b><span>уроков пройдено${credited ? `, по тесту — ${credited}` : ""}${current < doneN - credited ? `, из них в новой версии ${current}` : ""}</span></div>
-      <div class="stat"><b>${learned}</b><span>слов изучено</span></div>
+      <div class="stat"><b>${learned}</b><span>слов встретилось</span></div>
       <div class="stat"><b>${strong}</b><span>слов закреплено</span></div>
       <div class="stat"><b>${streakNow()} 🔥</b><span>дней подряд, рекорд ${P.streak.best || 0}</span></div>
     </div></section>
@@ -127,7 +169,11 @@ function statsView() {
     <div class="week">${days.map(d => { const v = P.days[d] || 0; return `<div class="col ${v ? "" : "zero"}"><span>${v || ""}</span><i style="height:${Math.max(3, v / max * 90)}px"></i><span>${wd(d)}</span></div>`; }).join("")}</div>
     <div class="level-bar"><div class="lb"><span>Сегодня</span><span>${todayXP()} из ${P.goal} опыта</span></div><div class="bar sun"><i style="width:${Math.min(100, todayXP() / P.goal * 100)}%"></i></div></div>
   </section>
-  ${skillsPanel()}
+  ${dailyButton()}
+  <section class="panel"><h2>Как запоминаются слова</h2>
+  ${["Познакомился","Тренирую","Уже умею","Закрепил"].map((label,k)=>`<p>${label} · <b>${Object.values(P.words).filter(w=>Math.min(w.s||0,3)===k).length}</b></p>`).join("")}
+  <small>Одно продвижение в день. После трёх успешных дней слово считается закреплённым. Ошибки возвращают его в ближайшее повторение.</small></section>
+  ${practicePanel()}${skillsPanel()}
   ${reportsPanel()}
   ${accountPanel()}
   <section class="panel settings"><h2>Настройки</h2>
@@ -237,10 +283,10 @@ function stepBody(st) {
   const L = S.kind === "lesson" ? LESSONS[S.li] : null;
   switch (st.type) {
     case "intro": {
-      return `<span class="kicker">Урок ${L.n} · Тема ${L.unit}</span><h2>${esc(L.title)}</h2>
+      return `<span class="kicker">Урок ${lessonNumber(L)} · Тема ${topicNumber(L.unit)}</span><h2>${esc(L.title)}</h2>
         <div class="theory leadin">${st.lead.map(blockHTML).join("")}</div>`;
     }
-    case "word": return `<span class="kicker">Новое слово</span>${wordCard(st.word)}`;
+    case "word": return `<span class="kicker">Новое слово${st.portionSize>1?` · ${st.within} из ${st.portionSize}`:""}</span>${wordCard(st.word)}`;
     case "theory": return theoryHTML(st.blocks);
     case "mc": {
       const s = S.state, locked = s.result ? "locked" : "";
@@ -454,13 +500,13 @@ function playerView() {
     if (st.type === "mf") mfSkip(st, S.state);
     if (st.type === "write" || st.type === "compose") Object.assign(S.state, { value: "", tries: 0 });
     if (st.type === "match") Object.assign(S.state, { left: shuffle(st.pairs.map((_, k) => k)), done: [], sel: null, bad: null });
-    if (st.type === "match") S.state.right = matchOrder(st.pairs.length).map(k => S.state.left[k]);
+    if (st.type === "match") S.state.right = (st.practice ? shuffle(st.pairs.map((_,k)=>k)) : matchOrder(st.pairs.length)).map(k => S.state.left[k]);
     if (st.type === "sort") Object.assign(S.state, { order: shuffle(st.groups.flatMap(([, items], g) => items.map(it => [it, g]))), k: 0, placed: st.groups.map(() => []) });
     if (st.srcOpen) S.state.srcOpen = true;   // повтор вопроса к источнику — с открытым источником
   }
   const L = S.kind === "lesson" ? LESSONS[S.li] : null;
   // Шапка вместо титульного слайда: уровень, тема, номер и название урока, цель — одной-двумя строками.
-  const ctx = L ? `${esc(levelOf(S.li) || "")} · Тема ${L.unit} · Урок ${L.n} · ${esc(L.title)}${L.goal ? `<span class="pgoal">🎯 ${esc(L.goal)}</span>` : ""}` : S.kind === "placement" ? `Тест · ${S.scope.level} · Тема ${LESSONS[st.li].unit} · порог ${PASS * 100} %` : "Повторение";
+  const ctx = L ? `${esc(levelOf(S.li) || "")} · Тема ${topicNumber(L.unit)} · Урок ${lessonNumber(L)} · ${esc(L.title)}${L.goal ? `<span class="pgoal">🎯 ${esc(L.goal)}</span>` : ""}` : S.kind === "placement" ? `Тест · ${S.scope.level} · Тема ${topicNumber(LESSONS[st.li].unit)} · порог ${PASS * 100} %` : "Повторение";
   const total = S.steps.length, pct = Math.round(S.at / total * 100);
   const pilot = courseFolio();
   const resumeBar = S.resumed ? `<div class="note" role="status">Продолжаем с шага ${S.at + 1} из ${total}. <button class="linkbtn" data-restart-lesson>Начать сначала</button></div>` : "";
@@ -485,23 +531,25 @@ function resultView() {
     <p class="muted">Здесь нечего было проверить без звука: задания на слух отложены. Пройдите урок, когда звук заработает.</p>${again}${home}</div>`;
   const control = r.check && lesson;
   // «По темам» (UX-05): темы с ошибками — сразу, темы без ошибок — свёрнутым списком, если их больше трёх.
-  const topicRow = t => `<li class="${!t.wrong ? "ok" : t.weak ? "weak" : "mid"}"><span>${!t.wrong ? "✓" : t.weak ? "✗" : "↻"} ${esc(t.title)} — верно ${t.n - t.wrong} из ${t.n}</span>${t.wrong && t.li >= 0 ? `<button class="btn ghost sm" data-lesson="${t.li}" data-free>Урок ${LESSONS[t.li].n}</button>` : ""}</li>`;
+  const topicRow = t => `<li class="${!t.wrong ? "ok" : t.weak ? "weak" : "mid"}"><span>${!t.wrong ? "✓" : t.weak ? "✗" : "↻"} ${esc(t.title)} — верно ${t.n - t.wrong} из ${t.n}</span>${t.wrong && t.li >= 0 ? `<button class="btn ghost sm" data-lesson="${t.li}" data-free>Урок ${lessonNumber(LESSONS[t.li])}</button>` : ""}</li>`;
   const missed = control ? r.topics.filter(t => t.wrong) : [], clean = control ? r.topics.filter(t => !t.wrong) : [];
   const cleanHTML = clean.length > 3 ? `<details><summary>✓ ${missed.length ? "Без ошибок" : "Все темы без ошибок"} — ${clean.length} ${plural(clean.length, "тема", "темы", "тем")}</summary><ul>${clean.map(topicRow).join("")}</ul></details>`
     : clean.length ? `<ul>${clean.map(topicRow).join("")}</ul>` : "";
   const topicsHTML = control && r.topics.length ? `<div class="panel topics"><b>По темам</b>${missed.length ? `<ul>${missed.map(topicRow).join("")}</ul>` : ""}${cleanHTML}</div>` : "";
+  const confirmed = r.acc >= .7 && !r.noaudio;
   const failed = control && r.score < PASS;   // как в finish(): по точному баллу, а не по округлённым процентам
-  const title = !lesson ? "Повторение закончено!" : failed ? "Нужно повторить" : r.check === "control" ? `${esc(L.title)}: сдано!` : `Урок ${L.n} пройден!`;
+  const title = !lesson ? "Повторение закончено!" : failed ? "Нужно повторить" : r.check === "control" ? `${esc(L.title)}: сдано!` : `Урок ${lessonNumber(L)} пройден!`;
   const lead = failed ? `<p class="verdict">Результат ${pct}&nbsp;% — нужно ${PASS * 100}&nbsp;%. ${r.check === "control" ? "Следующий урок откроется, когда итог будет сдан." : "Урок засчитан, но эти темы стоит повторить."}</p>`
     : control ? `<p class="verdict">Результат ${pct}&nbsp;% (нужно ${PASS * 100}&nbsp;%).</p>` : "";
   return `<div class="wrap result${failed ? " retry" : ""}${pilotClass}"${lesson ? " data-academy-result" : ""}>
     <span class="medal">${failed ? "💪" : r.stars === 3 ? "🏆" : r.stars === 2 ? "🎉" : "💪"}</span>
     <h2>${title}</h2>${lesson && L.goal && !(r.passed && !failed) ? `<p class="muted rgoal">🎯 ${esc(L.goal)}</p>` : ""}${lead}
-    ${failed ? "" : `<span class="stars-big" aria-label="${r.stars} из 3">${"★".repeat(r.stars)}${"☆".repeat(3 - r.stars)}</span>`}
+    ${failed || !r.acc ? "" : `<span class="stars-big" aria-label="${r.stars} из 3">${"★".repeat(r.stars)}${"☆".repeat(3 - r.stars)}</span>`}
     <div class="cells"><div class="cell"><b>+${r.xp}</b><span>опыта</span></div><div class="cell"><b>${Math.round(r.acc * 100)}%</b><span>с первой попытки</span></div><div class="cell"><b>${streakNow()} 🔥</b><span>дней подряд</span></div></div>
     ${r.noaudio && lesson && r.passed ? `<div class="panel noaudio"><b>🔇 Пройдено без звука</b><span class="muted">Задания на слух не проверены: пройдите урок со звуком, чтобы подтвердить аудирование.</span></div>` : ""}
     ${topicsHTML}
-    ${L?.goal && lesson && r.passed && !failed ? `<div class="panel goal"><b>✅ Теперь вы можете</b><span>${esc(L.goal)}</span>${L.blocks.filter(b => b.t === "mission").map(b => `<span>🎯 Миссия «${b.title}» выполнена</span>`).join("")}</div>` : ""}
+    ${lesson && r.passed && !failed && !confirmed ? `<div class="panel goal"><b>${r.acc?"Тренирую":"Вы познакомились с темой"}</b><span>${esc(L.goal || L.title)}</span><span>${mastered(r.li) ? "Ранее подтверждённый результат сохранён." : "Для подтверждения цели нужно верно ответить с первой попытки минимум на 70 % заданий и выполнить задания на слух."}</span>${again}</div>` : ""}
+    ${L?.goal && lesson && r.passed && !failed && confirmed ? `<div class="panel goal"><b>✅ Теперь вы можете</b><span>${esc(L.goal)}</span>${L.blocks.filter(b => b.t === "mission").map(b => `<span>🎯 Миссия «${b.title}» выполнена</span>`).join("")}</div>` : ""}
     ${r.learned.length ? `<div class="panel learned"><b>Новые слова урока</b><span class="muted">${r.learned.map(w => esc(w.es)).join(", ")}</span></div>` : ""}
     ${failed ? again : ""}
     ${nextI != null ? `<button class="btn wide" data-lesson="${nextI}">Следующий урок: ${esc(LESSONS[nextI].title)}</button>` : ""}

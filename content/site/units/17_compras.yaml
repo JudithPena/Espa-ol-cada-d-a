@@ -662,47 +662,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "¿Necesita una bolsa?"
               q: "Какой перевод подходит?"
-              options: "Вам нужен пакет? | Мой папа носит синий костюм. | Мне нужны чёрные носки."
-              noaudio: {"q": "Прочитайте: «¿Necesita una bolsa?» Какой перевод подходит?", "options": "Вам нужен пакет? | Мой папа носит синий костюм. | Мне нужны чёрные носки."}
+              options: "Вам нужен пакет? | Вам нужен чек? | Вам нужен подарок?"
+              noaudio: {"q": "Прочитайте: «¿Necesita una bolsa?» Какой перевод подходит?", "options": "Вам нужен пакет? | Вам нужен чек? | Вам нужен подарок?"}
               explain: "¿Necesita una bolsa? — Вам нужен пакет?"
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Mi padre lleva un traje azul."
-              q: "Какой перевод подходит?"
-              options: "Мой папа носит синий костюм. | Мне нужны чёрные носки. | Этот красный галстук очень красивый."
-              noaudio: {"q": "Прочитайте: «Mi padre lleva un traje azul.» Какой перевод подходит?", "options": "Мой папа носит синий костюм. | Мне нужны чёрные носки. | Этот красный галстук очень красивый."}
+              q: "Mi ___ lleva un traje azul."
+              a: "padre"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Mi ___ lleva un traje azul. — Мой папа носит синий костюм.", "a": "padre", "format": "Одно слово"}
               explain: "Mi padre lleva un traje azul. — Мой папа носит синий костюм."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Necesito unos calcetines negros."
-              q: "Какой перевод подходит?"
-              options: "Мне нужны чёрные носки. | Этот красный галстук очень красивый. | Эта белая блузка стоит тридцать евро."
-              noaudio: {"q": "Прочитайте: «Necesito unos calcetines negros.» Какой перевод подходит?", "options": "Мне нужны чёрные носки. | Этот красный галстук очень красивый. | Эта белая блузка стоит тридцать евро."}
+              q: "Какое слово прозвучало в записи?"
+              options: "calcetines | dólares | cómodas"
+              noaudio: {"q": "Выберите пропущенное слово: Necesito unos ___ negros. — Мне нужны чёрные носки.", "options": "calcetines | dólares | cómodas"}
               explain: "Necesito unos calcetines negros. — Мне нужны чёрные носки."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Esta corbata roja es muy bonita."
               q: "Какой перевод подходит?"
-              options: "Этот красный галстук очень красивый. | Эта белая блузка стоит тридцать евро. | Эти ботинки очень удобные."
-              noaudio: {"q": "Прочитайте: «Esta corbata roja es muy bonita.» Какой перевод подходит?", "options": "Этот красный галстук очень красивый. | Эта белая блузка стоит тридцать евро. | Эти ботинки очень удобные."}
+              options: "Этот красный галстук очень красивый. | Этот зелёный галстук очень красивый. | Этот синий галстук очень красивый."
+              noaudio: {"q": "Прочитайте: «Esta corbata roja es muy bonita.» Какой перевод подходит?", "options": "Этот красный галстук очень красивый. | Этот зелёный галстук очень красивый. | Этот синий галстук очень красивый."}
               explain: "Esta corbata roja es muy bonita. — Этот красный галстук очень красивый."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Esta blusa blanca cuesta treinta euros."
-              q: "Какой перевод подходит?"
-              options: "Эта белая блузка стоит тридцать евро. | Эти ботинки очень удобные. | Это стоит пятьдесят долларов."
-              noaudio: {"q": "Прочитайте: «Esta blusa blanca cuesta treinta euros.» Какой перевод подходит?", "options": "Эта белая блузка стоит тридцать евро. | Эти ботинки очень удобные. | Это стоит пятьдесят долларов."}
+              q: "Esta blusa blanca cuesta ___ euros."
+              a: "treinta"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Esta blusa blanca cuesta ___ euros. — Эта белая блузка стоит тридцать евро.", "a": "treinta", "format": "Одно слово"}
               explain: "Esta blusa blanca cuesta treinta euros. — Эта белая блузка стоит тридцать евро."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Estas botas son muy cómodas."
-              q: "Какой перевод подходит?"
-              options: "Эти ботинки очень удобные. | Это стоит пятьдесят долларов. | Мне нравится форма (фасон) этой куртки."
-              noaudio: {"q": "Прочитайте: «Estas botas son muy cómodas.» Какой перевод подходит?", "options": "Эти ботинки очень удобные. | Это стоит пятьдесят долларов. | Мне нравится форма (фасон) этой куртки."}
+              q: "Какое слово прозвучало в записи?"
+              options: "cómodas | dólares | negros"
+              noaudio: {"q": "Выберите пропущенное слово: Estas botas son muy ___. — Эти ботинки очень удобные.", "options": "cómodas | dólares | negros"}
               explain: "Estas botas son muy cómodas. — Эти ботинки очень удобные."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Cuesta cincuenta dólares."
               q: "Какой перевод подходит?"
-              options: "Это стоит пятьдесят долларов. | Мне нравится форма (фасон) этой куртки. | Вам нужен пакет?"
-              noaudio: {"q": "Прочитайте: «Cuesta cincuenta dólares.» Какой перевод подходит?", "options": "Это стоит пятьдесят долларов. | Мне нравится форма (фасон) этой куртки. | Вам нужен пакет?"}
+              options: "Это стоит пятьдесят долларов. | Это стоит пятнадцать долларов. | Это стоит пятьсот долларов."
+              noaudio: {"q": "Прочитайте: «Cuesta cincuenta dólares.» Какой перевод подходит?", "options": "Это стоит пятьдесят долларов. | Это стоит пятнадцать долларов. | Это стоит пятьсот долларов."}
               explain: "Cuesta cincuenta dólares. — Это стоит пятьдесят долларов."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Me gusta la forma de esta chaqueta."
-              q: "Какой перевод подходит?"
-              options: "Мне нравится форма (фасон) этой куртки. | Вам нужен пакет? | Мой папа носит синий костюм."
-              noaudio: {"q": "Прочитайте: «Me gusta la forma de esta chaqueta.» Какой перевод подходит?", "options": "Мне нравится форма (фасон) этой куртки. | Вам нужен пакет? | Мой папа носит синий костюм."}
+              q: "Me gusta la forma de esta ___."
+              a: "chaqueta"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Me gusta la forma de esta ___. — Мне нравится форма (фасон) этой куртки.", "a": "chaqueta", "format": "Одно слово"}
               explain: "Me gusta la forma de esta chaqueta. — Мне нравится форма (фасон) этой куртки."
 
   - id: uso_gustos_drill_gustos

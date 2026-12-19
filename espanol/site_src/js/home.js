@@ -31,6 +31,7 @@ function homeView() {
     if (!st.n || st.closed) return `<div class="lvl soon" aria-label="Уровень ${lv}, скоро"><b>${lv}</b><small>скоро</small></div>`;
     return `<button class="lvl" data-level="${lv}"><b>${lv}</b><small>${st.done} из ${st.n} уроков</small><div class="bar"><i style="width:${Math.round(st.done / st.n * 100)}%"></i></div></button>`;
   }).join("")}</div>`;
+  html += dailyButton();
   html += `<h2 class="sech">Ещё</h2><div class="menu">
     <button class="mcard" data-tab="grammar"><span class="mi">📐</span><span><b>Грамматика</b><small>${(COURSE.grammar || []).length} ${plural((COURSE.grammar || []).length, "урок", "урока", "уроков")}</small></span><span aria-hidden="true">›</span></button>
     ${COURSE.videos.length ? `<button class="mcard" data-tab="videos"><span class="mi">🎬</span><span><b>Разбор видео</b><small>${COURSE.videos.some(v => v.interactive) ? "Интерактивные субтитры и разборы видео" : `${COURSE.videos.length} ${plural(COURSE.videos.length, "разбор", "разбора", "разборов")}: фразы, слова и перевод`}</small></span><span aria-hidden="true">›</span></button>` : ""}
@@ -44,6 +45,6 @@ function lessonRow(i, free = false) {
   const cls = d ? "done" : cur ? "current" : open ? "open" : "locked";
   const right = d ? `<span class="stars" aria-label="${d.stars} из 3">${"★".repeat(d.stars)}${"☆".repeat(3 - d.stars)}</span>` : cur ? `<span class="go">Начать</span>` : open ? "" : "🔒";
   return `<li><button class="step ${cls}" data-lesson="${i}"${free ? " data-free" : ""}><span class="node">${d ? "✓" : L.emoji}</span>
-    <span class="t"><b>${L.n}. ${esc(L.title)}</b><small>${rowNote(L)}</small></span>${right}</button></li>`;
+    <span class="t"><b>${lessonNumber(L)}. ${esc(L.title)}</b><small>${rowNote(L)}</small></span>${right}</button></li>`;
 }
 

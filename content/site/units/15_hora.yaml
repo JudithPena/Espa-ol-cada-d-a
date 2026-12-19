@@ -512,37 +512,64 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Comemos al mediodía."
               q: "Какой перевод подходит?"
-              options: "Мы обедаем в полдень. | Поезд отправляется через десять минут. | Ресепшн открыт до десяти."
-              noaudio: {"q": "Прочитайте: «Comemos al mediodía.» Какой перевод подходит?", "options": "Мы обедаем в полдень. | Поезд отправляется через десять минут. | Ресепшн открыт до десяти."}
+              options: "Мы обедаем в полдень. | Мы обедаем в два часа. | Мы обедаем вечером."
+              noaudio: {"q": "Прочитайте: «Comemos al mediodía.» Какой перевод подходит?", "options": "Мы обедаем в полдень. | Мы обедаем в два часа. | Мы обедаем вечером."}
               explain: "Comemos al mediodía. — Мы обедаем в полдень."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "El tren sale dentro de diez minutos."
-              q: "Какой перевод подходит?"
-              options: "Поезд отправляется через десять минут. | Ресепшн открыт до десяти. | Мне нужна информация о расписании."
-              noaudio: {"q": "Прочитайте: «El tren sale dentro de diez minutos.» Какой перевод подходит?", "options": "Поезд отправляется через десять минут. | Ресепшн открыт до десяти. | Мне нужна информация о расписании."}
+              q: "El tren sale dentro de diez ___."
+              a: "minutos"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: El tren sale dentro de diez ___. — Поезд отправляется через десять минут.", "a": "minutos", "format": "Одно слово"}
               explain: "El tren sale dentro de diez minutos. — Поезд отправляется через десять минут."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "La recepción está abierta hasta las diez."
-              q: "Какой перевод подходит?"
-              options: "Ресепшн открыт до десяти. | Мне нужна информация о расписании. | Hola, soy Ana. — Алло? — Привет, это Ана."
-              noaudio: {"q": "Прочитайте: «La recepción está abierta hasta las diez.» Какой перевод подходит?", "options": "Ресепшн открыт до десяти. | Мне нужна информация о расписании. | Hola, soy Ana. — Алло? — Привет, это Ана."}
+              q: "Какое слово прозвучало в записи?"
+              options: "recepción | información | tren"
+              noaudio: {"q": "Выберите пропущенное слово: La ___ está abierta hasta las diez. — Ресепшн открыт до десяти.", "options": "recepción | información | tren"}
               explain: "La recepción está abierta hasta las diez. — Ресепшн открыт до десяти."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Necesito información sobre los horarios."
               q: "Какой перевод подходит?"
-              options: "Мне нужна информация о расписании. | Hola, soy Ana. — Алло? — Привет, это Ана. | Я покупаю билеты онлайн."
-              noaudio: {"q": "Прочитайте: «Necesito información sobre los horarios.» Какой перевод подходит?", "options": "Мне нужна информация о расписании. | Hola, soy Ana. — Алло? — Привет, это Ана. | Я покупаю билеты онлайн."}
+              options: "Мне нужна информация о расписании. | Мне нужна информация о цене. | Мне нужна информация об адресе."
+              noaudio: {"q": "Прочитайте: «Necesito información sobre los horarios.» Какой перевод подходит?", "options": "Мне нужна информация о расписании. | Мне нужна информация о цене. | Мне нужна информация об адресе."}
               explain: "Necesito información sobre los horarios. — Мне нужна информация о расписании."
-            - say: "— ¿Dígame?"
-              q: "Какой перевод подходит?"
-              options: "Hola, soy Ana. — Алло? — Привет, это Ана. | Я покупаю билеты онлайн. | Мы обедаем в полдень."
-              noaudio: {"q": "Прочитайте: «— ¿Dígame?» Какой перевод подходит?", "options": "Hola, soy Ana. — Алло? — Привет, это Ана. | Я покупаю билеты онлайн. | Мы обедаем в полдень."}
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
+            - say: "— ¿Dígame? — Hola, soy Ana."
+              q: "— ¿Dígame? — Hola, ___ Ana."
+              a: "soy"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: — ¿Dígame? — Hola, ___ Ana. — Алло? — Привет, это Ана.", "a": "soy", "format": "Одно слово"}
               explain: "— ¿Dígame? — Hola, soy Ana. — Алло? — Привет, это Ана."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Compro las entradas por Internet."
-              q: "Какой перевод подходит?"
-              options: "Я покупаю билеты онлайн. | Мы обедаем в полдень. | Поезд отправляется через десять минут."
-              noaudio: {"q": "Прочитайте: «Compro las entradas por Internet.» Какой перевод подходит?", "options": "Я покупаю билеты онлайн. | Мы обедаем в полдень. | Поезд отправляется через десять минут."}
+              q: "Какое слово прозвучало в записи?"
+              options: "entradas | horarios | comemos"
+              noaudio: {"q": "Выберите пропущенное слово: Compro las ___ por Internet. — Я покупаю билеты онлайн.", "options": "entradas | horarios | comemos"}
               explain: "Compro las entradas por Internet. — Я покупаю билеты онлайн."
 
   - id: uso_ciudad_drill_ciudad
@@ -697,32 +724,54 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Necesito un papel y un bolígrafo."
               q: "Какой перевод подходит?"
-              options: "Мне нужны бумага и ручка. | Я пишу открытку бабушке. | Я отправляю сообщение по интернету."
-              noaudio: {"q": "Прочитайте: «Necesito un papel y un bolígrafo.» Какой перевод подходит?", "options": "Мне нужны бумага и ручка. | Я пишу открытку бабушке. | Я отправляю сообщение по интернету."}
+              options: "Мне нужны бумага и ручка. | Мне нужны бумага и карандаш. | Мне нужны тетрадь и ручка."
+              noaudio: {"q": "Прочитайте: «Necesito un papel y un bolígrafo.» Какой перевод подходит?", "options": "Мне нужны бумага и ручка. | Мне нужны бумага и карандаш. | Мне нужны тетрадь и ручка."}
               explain: "Necesito un papel y un bolígrafo. — Мне нужны бумага и ручка."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Escribo una tarjeta postal a mi abuela."
-              q: "Какой перевод подходит?"
-              options: "Я пишу открытку бабушке. | Я отправляю сообщение по интернету. | Я принесу книги в понедельник."
-              noaudio: {"q": "Прочитайте: «Escribo una tarjeta postal a mi abuela.» Какой перевод подходит?", "options": "Я пишу открытку бабушке. | Я отправляю сообщение по интернету. | Я принесу книги в понедельник."}
+              q: "Escribo una ___ postal a mi abuela."
+              a: "tarjeta"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Escribo una ___ postal a mi abuela. — Я пишу открытку бабушке.", "a": "tarjeta", "format": "Одно слово"}
               explain: "Escribo una tarjeta postal a mi abuela. — Я пишу открытку бабушке."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Envío un mensaje por Internet."
-              q: "Какой перевод подходит?"
-              options: "Я отправляю сообщение по интернету. | Я принесу книги в понедельник. | Я пользуюсь телефоном каждый день."
-              noaudio: {"q": "Прочитайте: «Envío un mensaje por Internet.» Какой перевод подходит?", "options": "Я отправляю сообщение по интернету. | Я принесу книги в понедельник. | Я пользуюсь телефоном каждый день."}
+              q: "Какое слово прозвучало в записи?"
+              options: "mensaje | escribo | necesito"
+              noaudio: {"q": "Выберите пропущенное слово: Envío un ___ por Internet. — Я отправляю сообщение по интернету.", "options": "mensaje | escribo | necesito"}
               explain: "Envío un mensaje por Internet. — Я отправляю сообщение по интернету."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Traigo los libros el lunes."
               q: "Какой перевод подходит?"
-              options: "Я принесу книги в понедельник. | Я пользуюсь телефоном каждый день. | Мне нужны бумага и ручка."
-              noaudio: {"q": "Прочитайте: «Traigo los libros el lunes.» Какой перевод подходит?", "options": "Я принесу книги в понедельник. | Я пользуюсь телефоном каждый день. | Мне нужны бумага и ручка."}
+              options: "Я принесу книги в понедельник. | Я принесу книги во вторник. | Я принесу книги в пятницу."
+              noaudio: {"q": "Прочитайте: «Traigo los libros el lunes.» Какой перевод подходит?", "options": "Я принесу книги в понедельник. | Я принесу книги во вторник. | Я принесу книги в пятницу."}
               explain: "Traigo los libros el lunes. — Я принесу книги в понедельник."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Uso el teléfono cada día."
-              q: "Какой перевод подходит?"
-              options: "Я пользуюсь телефоном каждый день. | Мне нужны бумага и ручка. | Я пишу открытку бабушке."
-              noaudio: {"q": "Прочитайте: «Uso el teléfono cada día.» Какой перевод подходит?", "options": "Я пользуюсь телефоном каждый день. | Мне нужны бумага и ручка. | Я пишу открытку бабушке."}
+              q: "Uso el ___ cada día."
+              a: "teléfono"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Uso el ___ cada día. — Я пользуюсь телефоном каждый день.", "a": "teléfono", "format": "Одно слово"}
               explain: "Uso el teléfono cada día. — Я пользуюсь телефоном каждый день."
 
   - id: repaso_gustos_3

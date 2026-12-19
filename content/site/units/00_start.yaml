@@ -318,27 +318,42 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "la casa"
               q: "Какой перевод подходит?"
-              options: "дом | такси | да"
-              noaudio: {"q": "Прочитайте: «la casa» Какой перевод подходит?", "options": "дом | такси | да"}
+              options: "дом | гостиница | кофе"
+              noaudio: {"q": "Прочитайте: «la casa» Какой перевод подходит?", "options": "дом | гостиница | кофе"}
               explain: "la casa — дом"
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "el taxi"
               q: "Какой перевод подходит?"
-              options: "такси | да | нет"
-              noaudio: {"q": "Прочитайте: «el taxi» Какой перевод подходит?", "options": "такси | да | нет"}
+              options: "такси | отель | дом"
+              noaudio: {"q": "Прочитайте: «el taxi» Какой перевод подходит?", "options": "такси | отель | дом"}
               explain: "el taxi — такси"
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "sí"
               q: "Какой перевод подходит?"
-              options: "да | нет | дом"
-              noaudio: {"q": "Прочитайте: «sí» Какой перевод подходит?", "options": "да | нет | дом"}
+              options: "да | нет | привет"
+              noaudio: {"q": "Прочитайте: «sí» Какой перевод подходит?", "options": "да | нет | привет"}
               explain: "sí — да"
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "no"
               q: "Какой перевод подходит?"
-              options: "нет | дом | такси"
-              noaudio: {"q": "Прочитайте: «no» Какой перевод подходит?", "options": "нет | дом | такси"}
+              options: "нет | пока | да"
+              noaudio: {"q": "Прочитайте: «no» Какой перевод подходит?", "options": "нет | пока | да"}
               explain: "no — нет"
 
   - id: consonants2

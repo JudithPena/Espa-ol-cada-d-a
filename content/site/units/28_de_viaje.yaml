@@ -394,6 +394,21 @@ lessons:
             - q: "¿Tiene retraso su vuelo?"
               options: "No, sale a su hora. | Sí, una hora. | Está cancelado."
               explain: "Empleado: Sí, no hay retraso."
+      - choose:
+          title: "Узнайте выражение на слух"
+          free: true
+          rule: none
+          items:
+            - say: "el vuelo"
+              q: "Что вы услышали?"
+              options: "рейс | выход на посадку | место назначения"
+              noaudio: {"q": "Что значит «el vuelo»?", "options": "рейс | выход на посадку | место назначения"}
+              explain: "el vuelo — рейс"
+            - say: "el retraso"
+              q: "Что вы услышали?"
+              options: "задержка | отмена | регистрация"
+              noaudio: {"q": "Что значит «el retraso»?", "options": "задержка | отмена | регистрация"}
+              explain: "el retraso — задержка"
       - match:
           title: Соедините пары
           free: true
@@ -1283,47 +1298,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Buscamos un hostal en el centro."
               q: "Какой перевод подходит?"
-              options: "Мы нашли недорогую гостиницу в центре. | В походе мы ночевали в хостеле. | Мы ищем недорогое жильё рядом с пляжем."
-              noaudio: {"q": "Прочитайте: «Buscamos un hostal en el centro.» Какой перевод подходит?", "options": "Мы нашли недорогую гостиницу в центре. | В походе мы ночевали в хостеле. | Мы ищем недорогое жильё рядом с пляжем."}
+              options: "Мы нашли недорогую гостиницу в центре. | Мы нашли недорогую гостиницу у вокзала. | Мы нашли недорогую гостиницу на окраине."
+              noaudio: {"q": "Прочитайте: «Buscamos un hostal en el centro.» Какой перевод подходит?", "options": "Мы нашли недорогую гостиницу в центре. | Мы нашли недорогую гостиницу у вокзала. | Мы нашли недорогую гостиницу на окраине."}
               explain: "Buscamos un hostal en el centro. — Мы нашли недорогую гостиницу в центре."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "En el Camino dormimos en un albergue."
-              q: "Какой перевод подходит?"
-              options: "В походе мы ночевали в хостеле. | Мы ищем недорогое жильё рядом с пляжем. | Летом мы ездим в кемпинг на побережье."
-              noaudio: {"q": "Прочитайте: «En el Camino dormimos en un albergue.» Какой перевод подходит?", "options": "В походе мы ночевали в хостеле. | Мы ищем недорогое жильё рядом с пляжем. | Летом мы ездим в кемпинг на побережье."}
+              q: "En el Camino ___ en un albergue."
+              a: "dormimos"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: En el Camino ___ en un albergue. — В походе мы ночевали в хостеле.", "a": "dormimos", "format": "Одно слово"}
               explain: "En el Camino dormimos en un albergue. — В походе мы ночевали в хостеле."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Buscamos alojamiento barato cerca de la playa."
-              q: "Какой перевод подходит?"
-              options: "Мы ищем недорогое жильё рядом с пляжем. | Летом мы ездим в кемпинг на побережье. | Мы купили билеты в турагентстве."
-              noaudio: {"q": "Прочитайте: «Buscamos alojamiento barato cerca de la playa.» Какой перевод подходит?", "options": "Мы ищем недорогое жильё рядом с пляжем. | Летом мы ездим в кемпинг на побережье. | Мы купили билеты в турагентстве."}
+              q: "Какое слово прозвучало в записи?"
+              options: "alojamiento | necesito | centro"
+              noaudio: {"q": "Выберите пропущенное слово: Buscamos ___ barato cerca de la playa. — Мы ищем недорогое жильё рядом с пляжем.", "options": "alojamiento | necesito | centro"}
               explain: "Buscamos alojamiento barato cerca de la playa. — Мы ищем недорогое жильё рядом с пляжем."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "En verano vamos a un camping en la costa."
               q: "Какой перевод подходит?"
-              options: "Летом мы ездим в кемпинг на побережье. | Мы купили билеты в турагентстве. | Мне нужна виза для поездки в эту страну."
-              noaudio: {"q": "Прочитайте: «En verano vamos a un camping en la costa.» Какой перевод подходит?", "options": "Летом мы ездим в кемпинг на побережье. | Мы купили билеты в турагентстве. | Мне нужна виза для поездки в эту страну."}
+              options: "Летом мы ездим в кемпинг на побережье. | Летом мы ездим в кемпинг в горах. | Летом мы ездим в кемпинг у озера."
+              noaudio: {"q": "Прочитайте: «En verano vamos a un camping en la costa.» Какой перевод подходит?", "options": "Летом мы ездим в кемпинг на побережье. | Летом мы ездим в кемпинг в горах. | Летом мы ездим в кемпинг у озера."}
               explain: "En verano vamos a un camping en la costa. — Летом мы ездим в кемпинг на побережье."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Compramos los billetes en una agencia de viajes."
-              q: "Какой перевод подходит?"
-              options: "Мы купили билеты в турагентстве. | Мне нужна виза для поездки в эту страну. | Я купил билеты в кассе на вокзале."
-              noaudio: {"q": "Прочитайте: «Compramos los billetes en una agencia de viajes.» Какой перевод подходит?", "options": "Мы купили билеты в турагентстве. | Мне нужна виза для поездки в эту страну. | Я купил билеты в кассе на вокзале."}
+              q: "Compramos los billetes en una ___ de viajes."
+              a: "agencia"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Compramos los billetes en una ___ de viajes. — Мы купили билеты в турагентстве.", "a": "agencia", "format": "Одно слово"}
               explain: "Compramos los billetes en una agencia de viajes. — Мы купили билеты в турагентстве."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Necesito un visado para viajar a ese país."
-              q: "Какой перевод подходит?"
-              options: "Мне нужна виза для поездки в эту страну. | Я купил билеты в кассе на вокзале. | У вас есть свободный двухместный номер?"
-              noaudio: {"q": "Прочитайте: «Necesito un visado para viajar a ese país.» Какой перевод подходит?", "options": "Мне нужна виза для поездки в эту страну. | Я купил билеты в кассе на вокзале. | У вас есть свободный двухместный номер?"}
+              q: "Какое слово прозвучало в записи?"
+              options: "visado | centro | camino"
+              noaudio: {"q": "Выберите пропущенное слово: Necesito un ___ para viajar a ese país. — Мне нужна виза для поездки в эту страну.", "options": "visado | centro | camino"}
               explain: "Necesito un visado para viajar a ese país. — Мне нужна виза для поездки в эту страну."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Saqué los billetes en la taquilla de la estación."
               q: "Какой перевод подходит?"
-              options: "Я купил билеты в кассе на вокзале. | У вас есть свободный двухместный номер? | Мы нашли недорогую гостиницу в центре."
-              noaudio: {"q": "Прочитайте: «Saqué los billetes en la taquilla de la estación.» Какой перевод подходит?", "options": "Я купил билеты в кассе на вокзале. | У вас есть свободный двухместный номер? | Мы нашли недорогую гостиницу в центре."}
+              options: "Я купил билеты в кассе на вокзале. | Я купил билеты в интернете. | Я купил билеты в кассе аэропорта."
+              noaudio: {"q": "Прочитайте: «Saqué los billetes en la taquilla de la estación.» Какой перевод подходит?", "options": "Я купил билеты в кассе на вокзале. | Я купил билеты в интернете. | Я купил билеты в кассе аэропорта."}
               explain: "Saqué los billetes en la taquilla de la estación. — Я купил билеты в кассе на вокзале."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "¿Tiene una habitación doble disponible?"
-              q: "Какой перевод подходит?"
-              options: "У вас есть свободный двухместный номер? | Мы нашли недорогую гостиницу в центре. | В походе мы ночевали в хостеле."
-              noaudio: {"q": "Прочитайте: «¿Tiene una habitación doble disponible?» Какой перевод подходит?", "options": "У вас есть свободный двухместный номер? | Мы нашли недорогую гостиницу в центре. | В походе мы ночевали в хостеле."}
+              q: "¿Tiene una ___ doble disponible?"
+              a: "habitación"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: ¿Tiene una ___ doble disponible? — У вас есть свободный двухместный номер?", "a": "habitación", "format": "Одно слово"}
               explain: "¿Tiene una habitación doble disponible? — У вас есть свободный двухместный номер?"
 
   - id: repaso_una_vida_6
@@ -1382,47 +1435,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "El hotel tiene aparcamiento gratuito."
               q: "Какой перевод подходит?"
-              options: "У отеля есть бесплатная парковка. | Корабль выходит из порта в девять. | Мы едем по очень красивому шоссе."
-              noaudio: {"q": "Прочитайте: «El hotel tiene aparcamiento gratuito.» Какой перевод подходит?", "options": "У отеля есть бесплатная парковка. | Корабль выходит из порта в девять. | Мы едем по очень красивому шоссе."}
+              options: "У отеля есть бесплатная парковка. | У отеля есть платная парковка. | У отеля есть бесплатная экскурсия."
+              noaudio: {"q": "Прочитайте: «El hotel tiene aparcamiento gratuito.» Какой перевод подходит?", "options": "У отеля есть бесплатная парковка. | У отеля есть платная парковка. | У отеля есть бесплатная экскурсия."}
               explain: "El hotel tiene aparcamiento gratuito. — У отеля есть бесплатная парковка."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "El barco sale del puerto a las nueve."
-              q: "Какой перевод подходит?"
-              options: "Корабль выходит из порта в девять. | Мы едем по очень красивому шоссе. | У нас недостаточно бензина."
-              noaudio: {"q": "Прочитайте: «El barco sale del puerto a las nueve.» Какой перевод подходит?", "options": "Корабль выходит из порта в девять. | Мы едем по очень красивому шоссе. | У нас недостаточно бензина."}
+              q: "El barco sale del ___ a las nueve."
+              a: "puerto"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: El barco sale del ___ a las nueve. — Корабль выходит из порта в девять.", "a": "puerto", "format": "Одно слово"}
               explain: "El barco sale del puerto a las nueve. — Корабль выходит из порта в девять."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Conducimos por una carretera muy bonita."
-              q: "Какой перевод подходит?"
-              options: "Мы едем по очень красивому шоссе. | У нас недостаточно бензина. | Мы остановились на заправке у шоссе."
-              noaudio: {"q": "Прочитайте: «Conducimos por una carretera muy bonita.» Какой перевод подходит?", "options": "Мы едем по очень красивому шоссе. | У нас недостаточно бензина. | Мы остановились на заправке у шоссе."}
+              q: "Какое слово прозвучало в записи?"
+              options: "bonita | lisboa | cerca"
+              noaudio: {"q": "Выберите пропущенное слово: Conducimos por una carretera muy ___. — Мы едем по очень красивому шоссе.", "options": "bonita | lisboa | cerca"}
               explain: "Conducimos por una carretera muy bonita. — Мы едем по очень красивому шоссе."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "No tenemos suficiente gasolina."
               q: "Какой перевод подходит?"
-              options: "У нас недостаточно бензина. | Мы остановились на заправке у шоссе. | На этой дороге скорость невысокая."
-              noaudio: {"q": "Прочитайте: «No tenemos suficiente gasolina.» Какой перевод подходит?", "options": "У нас недостаточно бензина. | Мы остановились на заправке у шоссе. | На этой дороге скорость невысокая."}
+              options: "У нас недостаточно бензина. | У нас достаточно бензина. | У нас много бензина."
+              noaudio: {"q": "Прочитайте: «No tenemos suficiente gasolina.» Какой перевод подходит?", "options": "У нас недостаточно бензина. | У нас достаточно бензина. | У нас много бензина."}
               explain: "No tenemos suficiente gasolina. — У нас недостаточно бензина."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Paramos en una gasolinera cerca de la carretera."
-              q: "Какой перевод подходит?"
-              options: "Мы остановились на заправке у шоссе. | На этой дороге скорость невысокая. | В Лиссабоне мы сели на старинный трамвай."
-              noaudio: {"q": "Прочитайте: «Paramos en una gasolinera cerca de la carretera.» Какой перевод подходит?", "options": "Мы остановились на заправке у шоссе. | На этой дороге скорость невысокая. | В Лиссабоне мы сели на старинный трамвай."}
+              q: "Paramos en una ___ cerca de la carretera."
+              a: "gasolinera"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Paramos en una ___ cerca de la carretera. — Мы остановились на заправке у шоссе.", "a": "gasolinera", "format": "Одно слово"}
               explain: "Paramos en una gasolinera cerca de la carretera. — Мы остановились на заправке у шоссе."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "En esta carretera la velocidad es baja."
-              q: "Какой перевод подходит?"
-              options: "На этой дороге скорость невысокая. | В Лиссабоне мы сели на старинный трамвай. | Сломалось колесо велосипеда."
-              noaudio: {"q": "Прочитайте: «En esta carretera la velocidad es baja.» Какой перевод подходит?", "options": "На этой дороге скорость невысокая. | В Лиссабоне мы сели на старинный трамвай. | Сломалось колесо велосипеда."}
+              q: "Какое слово прозвучало в записи?"
+              options: "velocidad | gratuito | conducimos"
+              noaudio: {"q": "Выберите пропущенное слово: En esta carretera la ___ es baja. — На этой дороге скорость невысокая.", "options": "velocidad | gratuito | conducimos"}
               explain: "En esta carretera la velocidad es baja. — На этой дороге скорость невысокая."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "En Lisboa cogimos un tranvía antiguo."
               q: "Какой перевод подходит?"
-              options: "В Лиссабоне мы сели на старинный трамвай. | Сломалось колесо велосипеда. | У отеля есть бесплатная парковка."
-              noaudio: {"q": "Прочитайте: «En Lisboa cogimos un tranvía antiguo.» Какой перевод подходит?", "options": "В Лиссабоне мы сели на старинный трамвай. | Сломалось колесо велосипеда. | У отеля есть бесплатная парковка."}
+              options: "В Лиссабоне мы сели на старинный трамвай. | В Лиссабоне мы сели на новый трамвай. | В Лиссабоне мы сели на старинный автобус."
+              noaudio: {"q": "Прочитайте: «En Lisboa cogimos un tranvía antiguo.» Какой перевод подходит?", "options": "В Лиссабоне мы сели на старинный трамвай. | В Лиссабоне мы сели на новый трамвай. | В Лиссабоне мы сели на старинный автобус."}
               explain: "En Lisboa cogimos un tranvía antiguo. — В Лиссабоне мы сели на старинный трамвай."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Se rompió una rueda de la bici."
-              q: "Какой перевод подходит?"
-              options: "Сломалось колесо велосипеда. | У отеля есть бесплатная парковка. | Корабль выходит из порта в девять."
-              noaudio: {"q": "Прочитайте: «Se rompió una rueda de la bici.» Какой перевод подходит?", "options": "Сломалось колесо велосипеда. | У отеля есть бесплатная парковка. | Корабль выходит из порта в девять."}
+              q: "Se ___ una rueda de la bici."
+              a: "rompió"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Se ___ una rueda de la bici. — Сломалось колесо велосипеда.", "a": "rompió", "format": "Одно слово"}
               explain: "Se rompió una rueda de la bici. — Сломалось колесо велосипеда."
 
   - id: uso_hoy_y_ayer_vocab_casa_a2
@@ -1618,47 +1709,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Me encanta viajar y disfrutar de la naturaleza."
               q: "Какой перевод подходит?"
-              options: "Я обожаю путешествовать и наслаждаться природой. | Песок на этом пляже очень мелкий. | Мы гуляли по зелёному лесу."
-              noaudio: {"q": "Прочитайте: «Me encanta viajar y disfrutar de la naturaleza.» Какой перевод подходит?", "options": "Я обожаю путешествовать и наслаждаться природой. | Песок на этом пляже очень мелкий. | Мы гуляли по зелёному лесу."}
+              options: "Я обожаю путешествовать и наслаждаться природой. | Я обожаю путешествовать и посещать музеи. | Я обожаю путешествовать и знакомиться с людьми."
+              noaudio: {"q": "Прочитайте: «Me encanta viajar y disfrutar de la naturaleza.» Какой перевод подходит?", "options": "Я обожаю путешествовать и наслаждаться природой. | Я обожаю путешествовать и посещать музеи. | Я обожаю путешествовать и знакомиться с людьми."}
               explain: "Me encanta viajar y disfrutar de la naturaleza. — Я обожаю путешествовать и наслаждаться природой."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "La arena de esta playa es muy fina."
-              q: "Какой перевод подходит?"
-              options: "Песок на этом пляже очень мелкий. | Мы гуляли по зелёному лесу. | В Швейцарии мы видели прекрасное озеро."
-              noaudio: {"q": "Прочитайте: «La arena de esta playa es muy fina.» Какой перевод подходит?", "options": "Песок на этом пляже очень мелкий. | Мы гуляли по зелёному лесу. | В Швейцарии мы видели прекрасное озеро."}
+              q: "La ___ de esta playa es muy fina."
+              a: "arena"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: La ___ de esta playa es muy fina. — Песок на этом пляже очень мелкий.", "a": "arena", "format": "Одно слово"}
               explain: "La arena de esta playa es muy fina. — Песок на этом пляже очень мелкий."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Caminamos por un bosque verde."
-              q: "Какой перевод подходит?"
-              options: "Мы гуляли по зелёному лесу. | В Швейцарии мы видели прекрасное озеро. | Корабль пересёк Атлантический океан."
-              noaudio: {"q": "Прочитайте: «Caminamos por un bosque verde.» Какой перевод подходит?", "options": "Мы гуляли по зелёному лесу. | В Швейцарии мы видели прекрасное озеро. | Корабль пересёк Атлантический океан."}
+              q: "Какое слово прозвучало в записи?"
+              options: "bosque | anoche | viajar"
+              noaudio: {"q": "Выберите пропущенное слово: Caminamos por un ___ verde. — Мы гуляли по зелёному лесу.", "options": "bosque | anoche | viajar"}
               explain: "Caminamos por un bosque verde. — Мы гуляли по зелёному лесу."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "En Suiza vimos un lago precioso."
               q: "Какой перевод подходит?"
-              options: "В Швейцарии мы видели прекрасное озеро. | Корабль пересёк Атлантический океан. | Небо голубое, облаков нет."
-              noaudio: {"q": "Прочитайте: «En Suiza vimos un lago precioso.» Какой перевод подходит?", "options": "В Швейцарии мы видели прекрасное озеро. | Корабль пересёк Атлантический океан. | Небо голубое, облаков нет."}
+              options: "В Швейцарии мы видели прекрасное озеро. | В Швейцарии мы видели красивую реку. | В Швейцарии мы видели высокую гору."
+              noaudio: {"q": "Прочитайте: «En Suiza vimos un lago precioso.» Какой перевод подходит?", "options": "В Швейцарии мы видели прекрасное озеро. | В Швейцарии мы видели красивую реку. | В Швейцарии мы видели высокую гору."}
               explain: "En Suiza vimos un lago precioso. — В Швейцарии мы видели прекрасное озеро."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "El barco cruzó el océano Atlántico."
-              q: "Какой перевод подходит?"
-              options: "Корабль пересёк Атлантический океан. | Небо голубое, облаков нет. | Вчера вечером мы видели полную луну."
-              noaudio: {"q": "Прочитайте: «El barco cruzó el océano Atlántico.» Какой перевод подходит?", "options": "Корабль пересёк Атлантический океан. | Небо голубое, облаков нет. | Вчера вечером мы видели полную луну."}
+              q: "El barco cruzó el ___ Atlántico."
+              a: "océano"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: El barco cruzó el ___ Atlántico. — Корабль пересёк Атлантический океан.", "a": "océano", "format": "Одно слово"}
               explain: "El barco cruzó el océano Atlántico. — Корабль пересёк Атлантический океан."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "El cielo está azul, no hay nubes."
-              q: "Какой перевод подходит?"
-              options: "Небо голубое, облаков нет. | Вчера вечером мы видели полную луну. | Это старинный городок с каменными домами."
-              noaudio: {"q": "Прочитайте: «El cielo está azul, no hay nubes.» Какой перевод подходит?", "options": "Небо голубое, облаков нет. | Вчера вечером мы видели полную луну. | Это старинный городок с каменными домами."}
+              q: "Какое слово прозвучало в записи?"
+              options: "cielo | pueblo | barco"
+              noaudio: {"q": "Выберите пропущенное слово: El ___ está azul, no hay nubes. — Небо голубое, облаков нет.", "options": "cielo | pueblo | barco"}
               explain: "El cielo está azul, no hay nubes. — Небо голубое, облаков нет."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Anoche vimos la luna llena."
               q: "Какой перевод подходит?"
-              options: "Вчера вечером мы видели полную луну. | Это старинный городок с каменными домами. | Я обожаю путешествовать и наслаждаться природой."
-              noaudio: {"q": "Прочитайте: «Anoche vimos la luna llena.» Какой перевод подходит?", "options": "Вчера вечером мы видели полную луну. | Это старинный городок с каменными домами. | Я обожаю путешествовать и наслаждаться природой."}
+              options: "Вчера вечером мы видели полную луну. | Вчера вечером мы видели первую звезду. | Вчера вечером мы видели падающую звезду."
+              noaudio: {"q": "Прочитайте: «Anoche vimos la luna llena.» Какой перевод подходит?", "options": "Вчера вечером мы видели полную луну. | Вчера вечером мы видели первую звезду. | Вчера вечером мы видели падающую звезду."}
               explain: "Anoche vimos la luna llena. — Вчера вечером мы видели полную луну."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Es un pueblo antiguo con casas de piedra."
-              q: "Какой перевод подходит?"
-              options: "Это старинный городок с каменными домами. | Я обожаю путешествовать и наслаждаться природой. | Песок на этом пляже очень мелкий."
-              noaudio: {"q": "Прочитайте: «Es un pueblo antiguo con casas de piedra.» Какой перевод подходит?", "options": "Это старинный городок с каменными домами. | Я обожаю путешествовать и наслаждаться природой. | Песок на этом пляже очень мелкий."}
+              q: "Es un pueblo ___ con casas de piedra."
+              a: "antiguo"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Es un pueblo ___ con casas de piedra. — Это старинный городок с каменными домами.", "a": "antiguo", "format": "Одно слово"}
               explain: "Es un pueblo antiguo con casas de piedra. — Это старинный городок с каменными домами."
 
   - id: escucha_vocab_mundo_a2
@@ -1674,47 +1803,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "La Tierra es un planeta azul."
               q: "Какой перевод подходит?"
-              options: "Земля — голубая планета. | Мы развели костёр в кемпинге. | Мы сели на траву в парке."
-              noaudio: {"q": "Прочитайте: «La Tierra es un planeta azul.» Какой перевод подходит?", "options": "Земля — голубая планета. | Мы развели костёр в кемпинге. | Мы сели на траву в парке."}
+              options: "Земля — голубая планета. | Земля — красная планета. | Земля — самая большая планета."
+              noaudio: {"q": "Прочитайте: «La Tierra es un planeta azul.» Какой перевод подходит?", "options": "Земля — голубая планета. | Земля — красная планета. | Земля — самая большая планета."}
               explain: "La Tierra es un planeta azul. — Земля — голубая планета."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Hicimos fuego en el camping."
-              q: "Какой перевод подходит?"
-              options: "Мы развели костёр в кемпинге. | Мы сели на траву в парке. | Мы должны беречь нашу планету."
-              noaudio: {"q": "Прочитайте: «Hicimos fuego en el camping.» Какой перевод подходит?", "options": "Мы развели костёр в кемпинге. | Мы сели на траву в парке. | Мы должны беречь нашу планету."}
+              q: "Hicimos fuego en el ___."
+              a: "camping"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Hicimos fuego en el ___. — Мы развели костёр в кемпинге.", "a": "camping", "format": "Одно слово"}
               explain: "Hicimos fuego en el camping. — Мы развели костёр в кемпинге."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Nos sentamos en la hierba del parque."
-              q: "Какой перевод подходит?"
-              options: "Мы сели на траву в парке. | Мы должны беречь нашу планету. | Европа и Америка — два континента."
-              noaudio: {"q": "Прочитайте: «Nos sentamos en la hierba del parque.» Какой перевод подходит?", "options": "Мы сели на траву в парке. | Мы должны беречь нашу планету. | Европа и Америка — два континента."}
+              q: "Какое слово прозвучало в записи?"
+              options: "sentamos | hicimos | caros"
+              noaudio: {"q": "Выберите пропущенное слово: Nos ___ en la hierba del parque. — Мы сели на траву в парке.", "options": "sentamos | hicimos | caros"}
               explain: "Nos sentamos en la hierba del parque. — Мы сели на траву в парке."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Tenemos que cuidar nuestro planeta."
               q: "Какой перевод подходит?"
-              options: "Мы должны беречь нашу планету. | Европа и Америка — два континента. | Андалусия — регион на юге Испании."
-              noaudio: {"q": "Прочитайте: «Tenemos que cuidar nuestro planeta.» Какой перевод подходит?", "options": "Мы должны беречь нашу планету. | Европа и Америка — два континента. | Андалусия — регион на юге Испании."}
+              options: "Мы должны беречь нашу планету. | Мы должны изучать нашу планету. | Мы должны покинуть нашу планету."
+              noaudio: {"q": "Прочитайте: «Tenemos que cuidar nuestro planeta.» Какой перевод подходит?", "options": "Мы должны беречь нашу планету. | Мы должны изучать нашу планету. | Мы должны покинуть нашу планету."}
               explain: "Tenemos que cuidar nuestro planeta. — Мы должны беречь нашу планету."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Europa y América son dos continentes."
-              q: "Какой перевод подходит?"
-              options: "Европа и Америка — два континента. | Андалусия — регион на юге Испании. | Я знаю замечательное место, где поесть."
-              noaudio: {"q": "Прочитайте: «Europa y América son dos continentes.» Какой перевод подходит?", "options": "Европа и Америка — два континента. | Андалусия — регион на юге Испании. | Я знаю замечательное место, где поесть."}
+              q: "Europa y América son dos ___."
+              a: "continentes"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Europa y América son dos ___. — Европа и Америка — два континента.", "a": "continentes", "format": "Одно слово"}
               explain: "Europa y América son dos continentes. — Европа и Америка — два континента."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Andalucía es una región del sur de España."
-              q: "Какой перевод подходит?"
-              options: "Андалусия — регион на юге Испании. | Я знаю замечательное место, где поесть. | В высокий сезон отели дорогие."
-              noaudio: {"q": "Прочитайте: «Andalucía es una región del sur de España.» Какой перевод подходит?", "options": "Андалусия — регион на юге Испании. | Я знаю замечательное место, где поесть. | В высокий сезон отели дорогие."}
+              q: "Какое слово прозвучало в записи?"
+              options: "región | son | tierra"
+              noaudio: {"q": "Выберите пропущенное слово: Andalucía es una ___ del sur de España. — Андалусия — регион на юге Испании.", "options": "región | son | tierra"}
               explain: "Andalucía es una región del sur de España. — Андалусия — регион на юге Испании."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Conozco un sitio estupendo para comer."
               q: "Какой перевод подходит?"
-              options: "Я знаю замечательное место, где поесть. | В высокий сезон отели дорогие. | Земля — голубая планета."
-              noaudio: {"q": "Прочитайте: «Conozco un sitio estupendo para comer.» Какой перевод подходит?", "options": "Я знаю замечательное место, где поесть. | В высокий сезон отели дорогие. | Земля — голубая планета."}
+              options: "Я знаю замечательное место, где поесть. | Я знаю замечательное место, где остановиться. | Я знаю замечательное место, где поплавать."
+              noaudio: {"q": "Прочитайте: «Conozco un sitio estupendo para comer.» Какой перевод подходит?", "options": "Я знаю замечательное место, где поесть. | Я знаю замечательное место, где остановиться. | Я знаю замечательное место, где поплавать."}
               explain: "Conozco un sitio estupendo para comer. — Я знаю замечательное место, где поесть."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "En temporada alta los hoteles son caros."
-              q: "Какой перевод подходит?"
-              options: "В высокий сезон отели дорогие. | Земля — голубая планета. | Мы развели костёр в кемпинге."
-              noaudio: {"q": "Прочитайте: «En temporada alta los hoteles son caros.» Какой перевод подходит?", "options": "В высокий сезон отели дорогие. | Земля — голубая планета. | Мы развели костёр в кемпинге."}
+              q: "En ___ alta los hoteles son caros."
+              a: "temporada"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: En ___ alta los hoteles son caros. — В высокий сезон отели дорогие.", "a": "temporada", "format": "Одно слово"}
               explain: "En temporada alta los hoteles son caros. — В высокий сезон отели дорогие."
 
   - id: repaso_hoy_y_ayer_3
@@ -1852,47 +2019,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Volamos de Madrid a Sevilla en una hora."
               q: "Какой перевод подходит?"
-              options: "Мы долетели из Мадрида в Севилью за час. | Поезд останавливается в Кордове на десять минут. | Автобус едет полчаса."
-              noaudio: {"q": "Прочитайте: «Volamos de Madrid a Sevilla en una hora.» Какой перевод подходит?", "options": "Мы долетели из Мадрида в Севилью за час. | Поезд останавливается в Кордове на десять минут. | Автобус едет полчаса."}
+              options: "Мы долетели из Мадрида в Севилью за час. | Мы долетели из Мадрида в Севилью за два часа. | Мы долетели из Мадрида в Севилью за полчаса."
+              noaudio: {"q": "Прочитайте: «Volamos de Madrid a Sevilla en una hora.» Какой перевод подходит?", "options": "Мы долетели из Мадрида в Севилью за час. | Мы долетели из Мадрида в Севилью за два часа. | Мы долетели из Мадрида в Севилью за полчаса."}
               explain: "Volamos de Madrid a Sevilla en una hora. — Мы долетели из Мадрида в Севилью за час."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "El tren para en Córdoba diez minutos."
-              q: "Какой перевод подходит?"
-              options: "Поезд останавливается в Кордове на десять минут. | Автобус едет полчаса. | Проводишь меня на вокзал?"
-              noaudio: {"q": "Прочитайте: «El tren para en Córdoba diez minutos.» Какой перевод подходит?", "options": "Поезд останавливается в Кордове на десять минут. | Автобус едет полчаса. | Проводишь меня на вокзал?"}
+              q: "El tren para en Córdoba diez ___."
+              a: "minutos"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: El tren para en Córdoba diez ___. — Поезд останавливается в Кордове на десять минут.", "a": "minutos", "format": "Одно слово"}
               explain: "El tren para en Córdoba diez minutos. — Поезд останавливается в Кордове на десять минут."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "El autobús tarda media hora en llegar."
-              q: "Какой перевод подходит?"
-              options: "Автобус едет полчаса. | Проводишь меня на вокзал? | Я взял фотоаппарат и сделал много фотографий."
-              noaudio: {"q": "Прочитайте: «El autobús tarda media hora en llegar.» Какой перевод подходит?", "options": "Автобус едет полчаса. | Проводишь меня на вокзал? | Я взял фотоаппарат и сделал много фотографий."}
+              q: "Какое слово прозвучало в записи?"
+              options: "autobús | volamos | bosques"
+              noaudio: {"q": "Выберите пропущенное слово: El ___ tarda media hora en llegar. — Автобус едет полчаса.", "options": "autobús | volamos | bosques"}
               explain: "El autobús tarda media hora en llegar. — Автобус едет полчаса."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "¿Me acompañas a la estación?"
               q: "Какой перевод подходит?"
-              options: "Проводишь меня на вокзал? | Я взял фотоаппарат и сделал много фотографий. | Это очень туристический город."
-              noaudio: {"q": "Прочитайте: «¿Me acompañas a la estación?» Какой перевод подходит?", "options": "Проводишь меня на вокзал? | Я взял фотоаппарат и сделал много фотографий. | Это очень туристический город."}
+              options: "Проводишь меня на вокзал? | Проводишь меня в аэропорт? | Проводишь меня в гостиницу?"
+              noaudio: {"q": "Прочитайте: «¿Me acompañas a la estación?» Какой перевод подходит?", "options": "Проводишь меня на вокзал? | Проводишь меня в аэропорт? | Проводишь меня в гостиницу?"}
               explain: "¿Me acompañas a la estación? — Проводишь меня на вокзал?"
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Llevé mi cámara fotográfica y saqué muchas fotos."
-              q: "Какой перевод подходит?"
-              options: "Я взял фотоаппарат и сделал много фотографий. | Это очень туристический город. | Вокруг озера много лесов."
-              noaudio: {"q": "Прочитайте: «Llevé mi cámara fotográfica y saqué muchas fotos.» Какой перевод подходит?", "options": "Я взял фотоаппарат и сделал много фотографий. | Это очень туристический город. | Вокруг озера много лесов."}
+              q: "Llevé mi cámara ___ y saqué muchas fotos."
+              a: "fotográfica"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Llevé mi cámara ___ y saqué muchas fotos. — Я взял фотоаппарат и сделал много фотографий.", "a": "fotográfica", "format": "Одно слово"}
               explain: "Llevé mi cámara fotográfica y saqué muchas fotos. — Я взял фотоаппарат и сделал много фотографий."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Es una ciudad muy turística."
-              q: "Какой перевод подходит?"
-              options: "Это очень туристический город. | Вокруг озера много лесов. | Кемпинг находится на окраине."
-              noaudio: {"q": "Прочитайте: «Es una ciudad muy turística.» Какой перевод подходит?", "options": "Это очень туристический город. | Вокруг озера много лесов. | Кемпинг находится на окраине."}
+              q: "Какое слово прозвучало в записи?"
+              options: "turística | sevilla | córdoba"
+              noaudio: {"q": "Выберите пропущенное слово: Es una ciudad muy ___. — Это очень туристический город.", "options": "turística | sevilla | córdoba"}
               explain: "Es una ciudad muy turística. — Это очень туристический город."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Hay muchos bosques alrededor del lago."
               q: "Какой перевод подходит?"
-              options: "Вокруг озера много лесов. | Кемпинг находится на окраине. | Мы долетели из Мадрида в Севилью за час."
-              noaudio: {"q": "Прочитайте: «Hay muchos bosques alrededor del lago.» Какой перевод подходит?", "options": "Вокруг озера много лесов. | Кемпинг находится на окраине. | Мы долетели из Мадрида в Севилью за час."}
+              options: "Вокруг озера много лесов. | Вокруг озера много домов. | Вокруг озера много дорог."
+              noaudio: {"q": "Прочитайте: «Hay muchos bosques alrededor del lago.» Какой перевод подходит?", "options": "Вокруг озера много лесов. | Вокруг озера много домов. | Вокруг озера много дорог."}
               explain: "Hay muchos bosques alrededor del lago. — Вокруг озера много лесов."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "El camping está en las afueras."
-              q: "Какой перевод подходит?"
-              options: "Кемпинг находится на окраине. | Мы долетели из Мадрида в Севилью за час. | Поезд останавливается в Кордове на десять минут."
-              noaudio: {"q": "Прочитайте: «El camping está en las afueras.» Какой перевод подходит?", "options": "Кемпинг находится на окраине. | Мы долетели из Мадрида в Севилью за час. | Поезд останавливается в Кордове на десять минут."}
+              q: "El ___ está en las afueras."
+              a: "camping"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: El ___ está en las afueras. — Кемпинг находится на окраине.", "a": "camping", "format": "Одно слово"}
               explain: "El camping está en las afueras. — Кемпинг находится на окраине."
 
   - id: quiz

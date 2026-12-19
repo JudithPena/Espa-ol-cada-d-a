@@ -120,7 +120,7 @@ test('приёмка 1, 2, 12: a scripted lesson opens with useful content — n
   const i = idx(run, 'presentarse/vocab');
   run(`startLesson(${i})`);
   const html = run('playerView()');
-  assert.match(html, /A0 · Тема 2 · Урок \d+ · Как тебя зовут\?/);
+  assert.match(html, /A0 · Тема 3 · Урок \d+ · Как тебя зовут\?/);
   assert.match(html, /class="pgoal"/);
 });
 
@@ -1362,3 +1362,107 @@ test('placement: control gates, closed units and exact pass threshold', () => {
   assert.equal(run('levelStats("A1").done === levelStats("A1").n'), true);
   assert.equal(run('levelStats("A0").done + levelStats("A2").done'), 0);
 });
+
+test('Every vocabulary card has spaced practice; new runs are limited to three cards', () => {
+  const run=context(site);
+  const seen=new Set();
+  for(const [i,L] of site.lessons.entries()){
+    run('P=fresh();startLesson('+i+')');
+    const steps=run('S.steps');
+    let n=0,learned=new Set();
+    for(const st of steps){
+      if(st.type==='word'){
+        assert.ok(++n<=3,L.id);
+        learned.add(st.word.es);
+      }else if(run('isGraded(S.steps['+steps.indexOf(st)+'])'))n=0;
+      if(!st.practice)continue;
+      assert.ok(!L.check,L.id);
+      for(const es of st.targets){
+        assert.ok(learned.has(es),L.id+' / '+es);
+        seen.add(es);
+      }
+      if(st.type==='write'){
+        assert.ok(st.a[0] && !st.a[0].includes('/'),L.id);
+        if(st.say)assert.ok(st.noaudio?.a[0]);
+      }
+      if(st.type==='match')assert.equal(new Set(st.pairs.map(p=>p[1])).size,st.pairs.length);
+    }
+    if(L.words.length>=5)assert.ok(steps.some(st=>st.practice&&st.type!=='match'),L.id);
+    for(const w of L.words.filter(w=>w.srs))assert.ok(seen.has(w.es),L.id+' / '+w.es);
+  }
+  assert.equal(seen.size,new Set(site.lessons.flatMap(l=>l.words.map(w=>w.es))).size);
+});
+
+test('Daily practice uses due cards only, advances once per day and survives reload',()=>{
+  const storage=new Map(),run=context(site,storage);
+  run('P=fresh(); const sample=Array.from(WORDS.values()).slice(0,8); for(const w of sample) grade(w.es,true); save()');
+  assert.equal(run('dueList().length'),0);
+  run('grade(sample[0].es,true)');
+  assert.equal(run('P.words[sample[0].es].s'),1);
+  run('for(const w of sample.slice(0,6)){const v=P.words[w.es];v.t-=1440;v.due=dayNum();}save()');
+  const again=context(site,storage);
+  again('dailyPractice()');
+  assert.equal(again('S.steps.length'),5);
+  again('S.outcomes=S.steps.map((s,j)=>({targets:s.targets,outcome:j?"first":"bad"}));S.firstTry=4;finish()');
+  assert.equal(again('dueList().length'),1);
+  assert.equal(again('Object.values(P.words).filter(w=>w.s===2).length'),4);
+  assert.equal(again('Object.values(P.words).filter(w=>w.s===0).length'),1);
+  again('for(const [es,w] of Object.entries(P.words))if(w.s===2){w.t-=3*1440;grade(es,true)}');
+  assert.equal(again('Object.values(P.words).filter(w=>w.s===3).length'),4);
+});
+
+test('No unsupported mastery claims, A1 gate and A2 return are explicit',()=>{
+  const run=context(site);
+  assert.match(run("view.level='A1';courseView()"),/завершите A0/);
+  assert.doesNotMatch(run("courseView()"),/data-lesson="134"/);
+  run("startLesson(0);S.outcomes=S.steps.filter(isGraded).map(s=>({outcome:'bad'}));finish()");
+  assert.equal(run("isDone(0)&&isOpen(1)&&!mastered(0)"),true);
+  assert.doesNotMatch(run("resultView()"),/Теперь вы можете/);
+  assert.match(run("practicePanel()"),/Тренирую/);
+  run("P=fresh();startLesson(390);S.outcomes=S.steps.filter(isGraded).map(s=>({outcome:'first'}));S.firstTry=S.outcomes.length;finish();view.level=null");
+  assert.match(run("courseView()"),/data-lesson="391"/);
+  assert.match(run("courseView()"),/Тема 1 из 19 · Урок 2 из 23/);
+  assert.match(run("startLesson(390);playerView()"), /A2 · Тема 1 · Урок 1 · Языковой обмен/);
+  run("S.outcomes=[{outcome:'bad'}];S.firstTry=0;finish()");
+  assert.doesNotMatch(run("resultView()"), /Теперь вы можете/);
+  assert.equal(run("mastered(390)"),true);
+  run("P=fresh();startLesson(390);S.noAudioUsed=1;S.outcomes=[{outcome:'first'}];S.firstTry=1;finish()");
+  run("startLesson(390);S.outcomes=[{outcome:'bad'}];S.firstTry=0;finish()");
+  assert.equal(run("mastered(390)"),false);
+  run("P=fresh();startPlacement('A2');S.outcomes=S.steps.map(()=>({outcome:'first'}));finishPlacement()");
+  assert.match(run("courseView()"),/Экзамен · Пройти/);
+  assert.doesNotMatch(run("courseView()"),/Экзамен · ✓/);
+});
+
+test('A2 project needs destination, date and company; natural sentence orders are accepted',()=>{
+  const run=context(site);
+  run('startLesson(850);const trip=S.steps.find(s=>s.chat&&s.type==="compose")');
+  assert.equal(run('composeChecks(trip,"Fui a Madrid ayer.").every(c=>c.ok)'),false);
+  for(const text of ["Fui a Madrid ayer con Ana.","Fui sola a Madrid el lunes."])
+    assert.equal(run('composeChecks(trip,'+JSON.stringify(text)+').every(c=>c.ok)'),true,text);
+  for(const [n,phrase] of [[90,'En la habitación hay tres sillas'],[748,'Volvió a llover ayer'],[793,'Nosotros nos conocimos en la universidad'],[799,'¿Cómo celebráis vosotros la Navidad?'],[815,'Se cena muy tarde en España'],[835,'Cenamos en un restaurante mexicano ayer']]){
+    assert.equal(run("startLesson("+(n-1)+");S.steps.some(s=>s.type==='write'&&writeResult(s,"+JSON.stringify(phrase)+").ok)"),true,phrase);
+  }
+});
+
+test('Listening series use independent alternatives with equivalent sound-off tasks',()=>{
+  let count=0,series=0;
+  for(const l of site.lessons){
+    const tasks=l.blocks.filter(b=>['Послушайте и выберите перевод','Впишите слово из записи','Узнайте слово на слух'].includes(b.title)).flatMap(b=>b.items);
+    if(!tasks.length)continue;
+    series++;
+    const hist=[];
+    for(const item of tasks){
+      count++;
+      assert.ok(item.say&&item.noaudio?.q,l.id);
+      if(item.a){assert.equal(item.noaudio.a[0],item.a[0]);assert.ok(item.q.includes('___'));continue}
+      const opts=item.o.map(o=>o[1]);
+      assert.deepEqual(opts,item.noaudio.o.map(o=>o[1]));
+      assert.equal(new Set(opts).size,opts.length);
+      if(hist.length>=2)assert.ok(!hist.at(-1).includes(opts[0]) || !hist.at(-2).includes(opts[0]),l.id);
+      hist.push(opts);
+    }
+  }
+  assert.ok(series>=116&&count>=803);
+});
+

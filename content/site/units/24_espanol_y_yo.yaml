@@ -1295,47 +1295,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Estudio en la facultad de idiomas."
               q: "Какой перевод подходит?"
-              options: "Я учусь на факультете языков. | Моя двоюродная сестра — переводчица испанского. | Я перевожу статью на испанский."
-              noaudio: {"q": "Прочитайте: «Estudio en la facultad de idiomas.» Какой перевод подходит?", "options": "Я учусь на факультете языков. | Моя двоюродная сестра — переводчица испанского. | Я перевожу статью на испанский."}
+              options: "Я учусь на факультете языков. | Я учусь на факультете истории. | Я учусь на факультете медицины."
+              noaudio: {"q": "Прочитайте: «Estudio en la facultad de idiomas.» Какой перевод подходит?", "options": "Я учусь на факультете языков. | Я учусь на факультете истории. | Я учусь на факультете медицины."}
               explain: "Estudio en la facultad de idiomas. — Я учусь на факультете языков."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Mi prima es traductora de español."
-              q: "Какой перевод подходит?"
-              options: "Моя двоюродная сестра — переводчица испанского. | Я перевожу статью на испанский. | У меня очень хорошие оценки по испанскому."
-              noaudio: {"q": "Прочитайте: «Mi prima es traductora de español.» Какой перевод подходит?", "options": "Моя двоюродная сестра — переводчица испанского. | Я перевожу статью на испанский. | У меня очень хорошие оценки по испанскому."}
+              q: "Mi prima es ___ de español."
+              a: "traductora"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Mi prima es ___ de español. — Моя двоюродная сестра — переводчица испанского.", "a": "traductora", "format": "Одно слово"}
               explain: "Mi prima es traductora de español. — Моя двоюродная сестра — переводчица испанского."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Traduzco un artículo al español."
-              q: "Какой перевод подходит?"
-              options: "Я перевожу статью на испанский. | У меня очень хорошие оценки по испанскому. | Сегодня на уроке мы пишем диктант."
-              noaudio: {"q": "Прочитайте: «Traduzco un artículo al español.» Какой перевод подходит?", "options": "Я перевожу статью на испанский. | У меня очень хорошие оценки по испанскому. | Сегодня на уроке мы пишем диктант."}
+              q: "Какое слово прозвучало в записи?"
+              options: "artículo | estudio | dictado"
+              noaudio: {"q": "Выберите пропущенное слово: Traduzco un ___ al español. — Я перевожу статью на испанский.", "options": "artículo | estudio | dictado"}
               explain: "Traduzco un artículo al español. — Я перевожу статью на испанский."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Tengo muy buenas notas en español."
               q: "Какой перевод подходит?"
-              options: "У меня очень хорошие оценки по испанскому. | Сегодня на уроке мы пишем диктант. | Я обожаю чтение по вечерам."
-              noaudio: {"q": "Прочитайте: «Tengo muy buenas notas en español.» Какой перевод подходит?", "options": "У меня очень хорошие оценки по испанскому. | Сегодня на уроке мы пишем диктант. | Я обожаю чтение по вечерам."}
+              options: "У меня очень хорошие оценки по испанскому. | У меня очень хорошие оценки по английскому. | У меня очень хорошие оценки по истории."
+              noaudio: {"q": "Прочитайте: «Tengo muy buenas notas en español.» Какой перевод подходит?", "options": "У меня очень хорошие оценки по испанскому. | У меня очень хорошие оценки по английскому. | У меня очень хорошие оценки по истории."}
               explain: "Tengo muy buenas notas en español. — У меня очень хорошие оценки по испанскому."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Hoy hacemos un dictado en clase."
-              q: "Какой перевод подходит?"
-              options: "Сегодня на уроке мы пишем диктант. | Я обожаю чтение по вечерам. | Я читаю интересную статью в газете."
-              noaudio: {"q": "Прочитайте: «Hoy hacemos un dictado en clase.» Какой перевод подходит?", "options": "Сегодня на уроке мы пишем диктант. | Я обожаю чтение по вечерам. | Я читаю интересную статью в газете."}
+              q: "Hoy ___ un dictado en clase."
+              a: "hacemos"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Hoy ___ un dictado en clase. — Сегодня на уроке мы пишем диктант.", "a": "hacemos", "format": "Одно слово"}
               explain: "Hoy hacemos un dictado en clase. — Сегодня на уроке мы пишем диктант."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Me encanta la lectura por la noche."
-              q: "Какой перевод подходит?"
-              options: "Я обожаю чтение по вечерам. | Я читаю интересную статью в газете. | Меня очень интересует испанская литература."
-              noaudio: {"q": "Прочитайте: «Me encanta la lectura por la noche.» Какой перевод подходит?", "options": "Я обожаю чтение по вечерам. | Я читаю интересную статью в газете. | Меня очень интересует испанская литература."}
+              q: "Какое слово прозвучало в записи?"
+              options: "encanta | interesa | española"
+              noaudio: {"q": "Выберите пропущенное слово: Me ___ la lectura por la noche. — Я обожаю чтение по вечерам.", "options": "encanta | interesa | española"}
               explain: "Me encanta la lectura por la noche. — Я обожаю чтение по вечерам."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Leo un artículo interesante en el periódico."
               q: "Какой перевод подходит?"
-              options: "Я читаю интересную статью в газете. | Меня очень интересует испанская литература. | Я учусь на факультете языков."
-              noaudio: {"q": "Прочитайте: «Leo un artículo interesante en el periódico.» Какой перевод подходит?", "options": "Я читаю интересную статью в газете. | Меня очень интересует испанская литература. | Я учусь на факультете языков."}
+              options: "Я читаю интересную статью в газете. | Я читаю интересную статью в журнале. | Я читаю интересную статью в интернете."
+              noaudio: {"q": "Прочитайте: «Leo un artículo interesante en el periódico.» Какой перевод подходит?", "options": "Я читаю интересную статью в газете. | Я читаю интересную статью в журнале. | Я читаю интересную статью в интернете."}
               explain: "Leo un artículo interesante en el periódico. — Я читаю интересную статью в газете."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Me interesa mucho la literatura española."
-              q: "Какой перевод подходит?"
-              options: "Меня очень интересует испанская литература. | Я учусь на факультете языков. | Моя двоюродная сестра — переводчица испанского."
-              noaudio: {"q": "Прочитайте: «Me interesa mucho la literatura española.» Какой перевод подходит?", "options": "Меня очень интересует испанская литература. | Я учусь на факультете языков. | Моя двоюродная сестра — переводчица испанского."}
+              q: "Me interesa mucho la ___ española."
+              a: "literatura"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Me interesa mucho la ___ española. — Меня очень интересует испанская литература.", "a": "literatura", "format": "Одно слово"}
               explain: "Me interesa mucho la literatura española. — Меня очень интересует испанская литература."
 
   - id: repaso_final_1
@@ -1424,47 +1462,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "«Casa» es un sustantivo femenino."
               q: "Какой перевод подходит?"
-              options: "«Casa» — существительное женского рода. | Прилагательное согласуется с существительным. | «Yo» и «tú» — местоимения."
-              noaudio: {"q": "Прочитайте: ««Casa» es un sustantivo femenino.» Какой перевод подходит?", "options": "«Casa» — существительное женского рода. | Прилагательное согласуется с существительным. | «Yo» и «tú» — местоимения."}
+              options: "«Casa» — существительное женского рода. | «Casa» — существительное мужского рода. | «Casa» — прилагательное женского рода."
+              noaudio: {"q": "Прочитайте: ««Casa» es un sustantivo femenino.» Какой перевод подходит?", "options": "«Casa» — существительное женского рода. | «Casa» — существительное мужского рода. | «Casa» — прилагательное женского рода."}
               explain: "«Casa» es un sustantivo femenino. — «Casa» — существительное женского рода."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "El adjetivo concuerda con el sustantivo."
-              q: "Какой перевод подходит?"
-              options: "Прилагательное согласуется с существительным. | «Yo» и «tú» — местоимения. | «Para» и «desde» — предлоги."
-              noaudio: {"q": "Прочитайте: «El adjetivo concuerda con el sustantivo.» Какой перевод подходит?", "options": "Прилагательное согласуется с существительным. | «Yo» и «tú» — местоимения. | «Para» и «desde» — предлоги."}
+              q: "El adjetivo ___ con el sustantivo."
+              a: "concuerda"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: El adjetivo ___ con el sustantivo. — Прилагательное согласуется с существительным.", "a": "concuerda", "format": "Одно слово"}
               explain: "El adjetivo concuerda con el sustantivo. — Прилагательное согласуется с существительным."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "«Yo» y «tú» son pronombres."
-              q: "Какой перевод подходит?"
-              options: "«Yo» и «tú» — местоимения. | «Para» и «desde» — предлоги. | После «para» мы используем инфинитив."
-              noaudio: {"q": "Прочитайте: ««Yo» y «tú» son pronombres.» Какой перевод подходит?", "options": "«Yo» и «tú» — местоимения. | «Para» и «desde» — предлоги. | После «para» мы используем инфинитив."}
+              q: "Какое слово прозвучало в записи?"
+              options: "pronombres | preposiciones | usamos"
+              noaudio: {"q": "Выберите пропущенное слово: «Yo» y «tú» son ___. — «Yo» и «tú» — местоимения.", "options": "pronombres | preposiciones | usamos"}
               explain: "«Yo» y «tú» son pronombres. — «Yo» и «tú» — местоимения."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "«Para» y «desde» son preposiciones."
               q: "Какой перевод подходит?"
-              options: "«Para» и «desde» — предлоги. | После «para» мы используем инфинитив. | «Hablando» и «comiendo» — формы герундия."
-              noaudio: {"q": "Прочитайте: ««Para» y «desde» son preposiciones.» Какой перевод подходит?", "options": "«Para» и «desde» — предлоги. | После «para» мы используем инфинитив. | «Hablando» и «comiendo» — формы герундия."}
+              options: "«Para» и «desde» — предлоги. | «Para» и «desde» — союзы. | «Para» и «desde» — местоимения."
+              noaudio: {"q": "Прочитайте: ««Para» y «desde» son preposiciones.» Какой перевод подходит?", "options": "«Para» и «desde» — предлоги. | «Para» и «desde» — союзы. | «Para» и «desde» — местоимения."}
               explain: "«Para» y «desde» son preposiciones. — «Para» и «desde» — предлоги."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Después de «para» usamos el infinitivo."
-              q: "Какой перевод подходит?"
-              options: "После «para» мы используем инфинитив. | «Hablando» и «comiendo» — формы герундия. | «Libro» — существительное мужского рода."
-              noaudio: {"q": "Прочитайте: «Después de «para» usamos el infinitivo.» Какой перевод подходит?", "options": "После «para» мы используем инфинитив. | «Hablando» и «comiendo» — формы герундия. | «Libro» — существительное мужского рода."}
+              q: "Después de «para» usamos el ___."
+              a: "infinitivo"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Después de «para» usamos el ___. — После «para» мы используем инфинитив.", "a": "infinitivo", "format": "Одно слово"}
               explain: "Después de «para» usamos el infinitivo. — После «para» мы используем инфинитив."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "«Hablando» y «comiendo» son formas de gerundio."
-              q: "Какой перевод подходит?"
-              options: "«Hablando» и «comiendo» — формы герундия. | «Libro» — существительное мужского рода. | «Palabra» — существительное женского рода."
-              noaudio: {"q": "Прочитайте: ««Hablando» y «comiendo» son formas de gerundio.» Какой перевод подходит?", "options": "«Hablando» и «comiendo» — формы герундия. | «Libro» — существительное мужского рода. | «Palabra» — существительное женского рода."}
+              q: "Какое слово прозвучало в записи?"
+              options: "gerundio | femenino | adjetivo"
+              noaudio: {"q": "Выберите пропущенное слово: «Hablando» y «comiendo» son formas de ___. — «Hablando» и «comiendo» — формы герундия.", "options": "gerundio | femenino | adjetivo"}
               explain: "«Hablando» y «comiendo» son formas de gerundio. — «Hablando» и «comiendo» — формы герундия."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "«Libro» es un sustantivo masculino."
               q: "Какой перевод подходит?"
-              options: "«Libro» — существительное мужского рода. | «Palabra» — существительное женского рода. | «Casa» — существительное женского рода."
-              noaudio: {"q": "Прочитайте: ««Libro» es un sustantivo masculino.» Какой перевод подходит?", "options": "«Libro» — существительное мужского рода. | «Palabra» — существительное женского рода. | «Casa» — существительное женского рода."}
+              options: "«Libro» — существительное мужского рода. | «Libro» — существительное женского рода. | «Libro» — глагол."
+              noaudio: {"q": "Прочитайте: ««Libro» es un sustantivo masculino.» Какой перевод подходит?", "options": "«Libro» — существительное мужского рода. | «Libro» — существительное женского рода. | «Libro» — глагол."}
               explain: "«Libro» es un sustantivo masculino. — «Libro» — существительное мужского рода."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "«Palabra» es un sustantivo femenino."
-              q: "Какой перевод подходит?"
-              options: "«Palabra» — существительное женского рода. | «Casa» — существительное женского рода. | Прилагательное согласуется с существительным."
-              noaudio: {"q": "Прочитайте: ««Palabra» es un sustantivo femenino.» Какой перевод подходит?", "options": "«Palabra» — существительное женского рода. | «Casa» — существительное женского рода. | Прилагательное согласуется с существительным."}
+              q: "«Palabra» es un ___ femenino."
+              a: "sustantivo"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: «Palabra» es un ___ femenino. — «Palabra» — существительное женского рода.", "a": "sustantivo", "format": "Одно слово"}
               explain: "«Palabra» es un sustantivo femenino. — «Palabra» — существительное женского рода."
 
   - id: vocab_acciones_estudio
@@ -1536,47 +1612,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Este método de estudio es muy útil."
               q: "Какой перевод подходит?"
-              options: "Этот метод обучения очень полезен. | Какой вид упражнений ты предпочитаешь? | У тебя есть синяя ручка?"
-              noaudio: {"q": "Прочитайте: «Este método de estudio es muy útil.» Какой перевод подходит?", "options": "Этот метод обучения очень полезен. | Какой вид упражнений ты предпочитаешь? | У тебя есть синяя ручка?"}
+              options: "Этот метод обучения очень полезен. | Этот метод обучения совсем не помогает. | Этот метод обучения очень сложен."
+              noaudio: {"q": "Прочитайте: «Este método de estudio es muy útil.» Какой перевод подходит?", "options": "Этот метод обучения очень полезен. | Этот метод обучения совсем не помогает. | Этот метод обучения очень сложен."}
               explain: "Este método de estudio es muy útil. — Этот метод обучения очень полезен."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "¿Qué tipo de ejercicios prefieres?"
-              q: "Какой перевод подходит?"
-              options: "Какой вид упражнений ты предпочитаешь? | У тебя есть синяя ручка? | Я пользуюсь ластиком при ошибках."
-              noaudio: {"q": "Прочитайте: «¿Qué tipo de ejercicios prefieres?» Какой перевод подходит?", "options": "Какой вид упражнений ты предпочитаешь? | У тебя есть синяя ручка? | Я пользуюсь ластиком при ошибках."}
+              q: "¿Qué tipo de ___ prefieres?"
+              a: "ejercicios"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: ¿Qué tipo de ___ prefieres? — Какой вид упражнений ты предпочитаешь?", "a": "ejercicios", "format": "Одно слово"}
               explain: "¿Qué tipo de ejercicios prefieres? — Какой вид упражнений ты предпочитаешь?"
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "¿Tienes un boli azul?"
-              q: "Какой перевод подходит?"
-              options: "У тебя есть синяя ручка? | Я пользуюсь ластиком при ошибках. | Я храню записи в папке."
-              noaudio: {"q": "Прочитайте: «¿Tienes un boli azul?» Какой перевод подходит?", "options": "У тебя есть синяя ручка? | Я пользуюсь ластиком при ошибках. | Я храню записи в папке."}
+              q: "Какое слово прозвучало в записи?"
+              options: "boli | útil | tipo"
+              noaudio: {"q": "Выберите пропущенное слово: ¿Tienes un ___ azul? — У тебя есть синяя ручка?", "options": "boli | útil | tipo"}
               explain: "¿Tienes un boli azul? — У тебя есть синяя ручка?"
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Uso la goma para los errores."
               q: "Какой перевод подходит?"
-              options: "Я пользуюсь ластиком при ошибках. | Я храню записи в папке. | Это правило грамматики лёгкое."
-              noaudio: {"q": "Прочитайте: «Uso la goma para los errores.» Какой перевод подходит?", "options": "Я пользуюсь ластиком при ошибках. | Я храню записи в папке. | Это правило грамматики лёгкое."}
+              options: "Я пользуюсь ластиком при ошибках. | Я пользуюсь карандашом при ошибках. | Я пользуюсь словарём при ошибках."
+              noaudio: {"q": "Прочитайте: «Uso la goma para los errores.» Какой перевод подходит?", "options": "Я пользуюсь ластиком при ошибках. | Я пользуюсь карандашом при ошибках. | Я пользуюсь словарём при ошибках."}
               explain: "Uso la goma para los errores. — Я пользуюсь ластиком при ошибках."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Guardo mis apuntes en una carpeta."
-              q: "Какой перевод подходит?"
-              options: "Я храню записи в папке. | Это правило грамматики лёгкое. | Мой племянник ходит в школу каждый день."
-              noaudio: {"q": "Прочитайте: «Guardo mis apuntes en una carpeta.» Какой перевод подходит?", "options": "Я храню записи в папке. | Это правило грамматики лёгкое. | Мой племянник ходит в школу каждый день."}
+              q: "Guardo mis ___ en una carpeta."
+              a: "apuntes"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Guardo mis ___ en una carpeta. — Я храню записи в папке.", "a": "apuntes", "format": "Одно слово"}
               explain: "Guardo mis apuntes en una carpeta. — Я храню записи в папке."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Esta regla de gramática es fácil."
-              q: "Какой перевод подходит?"
-              options: "Это правило грамматики лёгкое. | Мой племянник ходит в школу каждый день. | В начальной школе мы учимся читать и писать."
-              noaudio: {"q": "Прочитайте: «Esta regla de gramática es fácil.» Какой перевод подходит?", "options": "Это правило грамматики лёгкое. | Мой племянник ходит в школу каждый день. | В начальной школе мы учимся читать и писать."}
+              q: "Какое слово прозвучало в записи?"
+              options: "gramática | primaria | carpeta"
+              noaudio: {"q": "Выберите пропущенное слово: Esta regla de ___ es fácil. — Это правило грамматики лёгкое.", "options": "gramática | primaria | carpeta"}
               explain: "Esta regla de gramática es fácil. — Это правило грамматики лёгкое."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Mi sobrino va al cole todos los días."
               q: "Какой перевод подходит?"
-              options: "Мой племянник ходит в школу каждый день. | В начальной школе мы учимся читать и писать. | Этот метод обучения очень полезен."
-              noaudio: {"q": "Прочитайте: «Mi sobrino va al cole todos los días.» Какой перевод подходит?", "options": "Мой племянник ходит в школу каждый день. | В начальной школе мы учимся читать и писать. | Этот метод обучения очень полезен."}
+              options: "Мой племянник ходит в школу каждый день. | Мой племянник ходит в школу каждое утро субботы. | Мой племянник ходит в школу три раза в неделю."
+              noaudio: {"q": "Прочитайте: «Mi sobrino va al cole todos los días.» Какой перевод подходит?", "options": "Мой племянник ходит в школу каждый день. | Мой племянник ходит в школу каждое утро субботы. | Мой племянник ходит в школу три раза в неделю."}
               explain: "Mi sobrino va al cole todos los días. — Мой племянник ходит в школу каждый день."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "En la primaria aprendemos a leer y escribir."
-              q: "Какой перевод подходит?"
-              options: "В начальной школе мы учимся читать и писать. | Этот метод обучения очень полезен. | Какой вид упражнений ты предпочитаешь?"
-              noaudio: {"q": "Прочитайте: «En la primaria aprendemos a leer y escribir.» Какой перевод подходит?", "options": "В начальной школе мы учимся читать и писать. | Этот метод обучения очень полезен. | Какой вид упражнений ты предпочитаешь?"}
+              q: "En la primaria ___ a leer y escribir."
+              a: "aprendemos"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: En la primaria ___ a leer y escribir. — В начальной школе мы учимся читать и писать.", "a": "aprendemos", "format": "Одно слово"}
               explain: "En la primaria aprendemos a leer y escribir. — В начальной школе мы учимся читать и писать."
 
   - id: vocab_progreso_a2
@@ -1645,47 +1759,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Apunto las palabras nuevas en mi libreta."
               q: "Какой перевод подходит?"
-              options: "Я записываю новые слова в тетрадь. | Я всегда повторяю перед экзаменом. | Преподавательница исправляет ошибки."
-              noaudio: {"q": "Прочитайте: «Apunto las palabras nuevas en mi libreta.» Какой перевод подходит?", "options": "Я записываю новые слова в тетрадь. | Я всегда повторяю перед экзаменом. | Преподавательница исправляет ошибки."}
+              options: "Я записываю новые слова в тетрадь. | Я записываю новые слова на доску. | Я записываю новые слова в телефон."
+              noaudio: {"q": "Прочитайте: «Apunto las palabras nuevas en mi libreta.» Какой перевод подходит?", "options": "Я записываю новые слова в тетрадь. | Я записываю новые слова на доску. | Я записываю новые слова в телефон."}
               explain: "Apunto las palabras nuevas en mi libreta. — Я записываю новые слова в тетрадь."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Siempre repaso antes del examen."
-              q: "Какой перевод подходит?"
-              options: "Я всегда повторяю перед экзаменом. | Преподавательница исправляет ошибки. | Я стираю ошибку ластиком."
-              noaudio: {"q": "Прочитайте: «Siempre repaso antes del examen.» Какой перевод подходит?", "options": "Я всегда повторяю перед экзаменом. | Преподавательница исправляет ошибки. | Я стираю ошибку ластиком."}
+              q: "Siempre ___ antes del examen."
+              a: "repaso"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Siempre ___ antes del examen. — Я всегда повторяю перед экзаменом.", "a": "repaso", "format": "Одно слово"}
               explain: "Siempre repaso antes del examen. — Я всегда повторяю перед экзаменом."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "La profesora corrige los errores."
-              q: "Какой перевод подходит?"
-              options: "Преподавательница исправляет ошибки. | Я стираю ошибку ластиком. | Мы переписываем пример с доски."
-              noaudio: {"q": "Прочитайте: «La profesora corrige los errores.» Какой перевод подходит?", "options": "Преподавательница исправляет ошибки. | Я стираю ошибку ластиком. | Мы переписываем пример с доски."}
+              q: "Какое слово прозвучало в записи?"
+              options: "profesora | pizarra | correcta"
+              noaudio: {"q": "Выберите пропущенное слово: La ___ corrige los errores. — Преподавательница исправляет ошибки.", "options": "profesora | pizarra | correcta"}
               explain: "La profesora corrige los errores. — Преподавательница исправляет ошибки."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Borro el error con la goma."
               q: "Какой перевод подходит?"
-              options: "Я стираю ошибку ластиком. | Мы переписываем пример с доски. | Преподаватель указывает правильную страницу."
-              noaudio: {"q": "Прочитайте: «Borro el error con la goma.» Какой перевод подходит?", "options": "Я стираю ошибку ластиком. | Мы переписываем пример с доски. | Преподаватель указывает правильную страницу."}
+              options: "Я стираю ошибку ластиком. | Я стираю ошибку пальцем. | Я стираю ошибку салфеткой."
+              noaudio: {"q": "Прочитайте: «Borro el error con la goma.» Какой перевод подходит?", "options": "Я стираю ошибку ластиком. | Я стираю ошибку пальцем. | Я стираю ошибку салфеткой."}
               explain: "Borro el error con la goma. — Я стираю ошибку ластиком."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Copiamos el ejemplo de la pizarra."
-              q: "Какой перевод подходит?"
-              options: "Мы переписываем пример с доски. | Преподаватель указывает правильную страницу. | Я показываю тебе свои записи."
-              noaudio: {"q": "Прочитайте: «Copiamos el ejemplo de la pizarra.» Какой перевод подходит?", "options": "Мы переписываем пример с доски. | Преподаватель указывает правильную страницу. | Я показываю тебе свои записи."}
+              q: "Copiamos el ___ de la pizarra."
+              a: "ejemplo"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Copiamos el ___ de la pizarra. — Мы переписываем пример с доски.", "a": "ejemplo", "format": "Одно слово"}
               explain: "Copiamos el ejemplo de la pizarra. — Мы переписываем пример с доски."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "El profesor indica la página correcta."
-              q: "Какой перевод подходит?"
-              options: "Преподаватель указывает правильную страницу. | Я показываю тебе свои записи. | Я никогда не пропускаю урок испанского."
-              noaudio: {"q": "Прочитайте: «El profesor indica la página correcta.» Какой перевод подходит?", "options": "Преподаватель указывает правильную страницу. | Я показываю тебе свои записи. | Я никогда не пропускаю урок испанского."}
+              q: "Какое слово прозвучало в записи?"
+              options: "profesor | error | palabras"
+              noaudio: {"q": "Выберите пропущенное слово: El ___ indica la página correcta. — Преподаватель указывает правильную страницу.", "options": "profesor | error | palabras"}
               explain: "El profesor indica la página correcta. — Преподаватель указывает правильную страницу."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Te muestro mis notas."
               q: "Какой перевод подходит?"
-              options: "Я показываю тебе свои записи. | Я никогда не пропускаю урок испанского. | Я записываю новые слова в тетрадь."
-              noaudio: {"q": "Прочитайте: «Te muestro mis notas.» Какой перевод подходит?", "options": "Я показываю тебе свои записи. | Я никогда не пропускаю урок испанского. | Я записываю новые слова в тетрадь."}
+              options: "Я показываю тебе свои записи. | Я показываю тебе свои оценки. | Я показываю тебе свои учебники."
+              noaudio: {"q": "Прочитайте: «Te muestro mis notas.» Какой перевод подходит?", "options": "Я показываю тебе свои записи. | Я показываю тебе свои оценки. | Я показываю тебе свои учебники."}
               explain: "Te muestro mis notas. — Я показываю тебе свои записи."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Nunca falto a clase de español."
-              q: "Какой перевод подходит?"
-              options: "Я никогда не пропускаю урок испанского. | Я записываю новые слова в тетрадь. | Я всегда повторяю перед экзаменом."
-              noaudio: {"q": "Прочитайте: «Nunca falto a clase de español.» Какой перевод подходит?", "options": "Я никогда не пропускаю урок испанского. | Я записываю новые слова в тетрадь. | Я всегда повторяю перед экзаменом."}
+              q: "Nunca falto a clase de ___."
+              a: "español"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Nunca falto a clase de ___. — Я никогда не пропускаю урок испанского.", "a": "español", "format": "Одно слово"}
               explain: "Nunca falto a clase de español. — Я никогда не пропускаю урок испанского."
 
   - id: drill_espanol
@@ -1762,47 +1914,82 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "En España muchos llaman castellano al español."
               q: "Какой перевод подходит?"
-              options: "В Испании многие называют испанский кастильским. | Я очень доволен результатом. | Я читаю текст вслух, чтобы практиковаться."
-              noaudio: {"q": "Прочитайте: «En España muchos llaman castellano al español.» Какой перевод подходит?", "options": "В Испании многие называют испанский кастильским. | Я очень доволен результатом. | Я читаю текст вслух, чтобы практиковаться."}
+              options: "В Испании многие называют испанский кастильским. | В Испании никто не называет испанский кастильским. | В Испании многие называют испанский каталонским."
+              noaudio: {"q": "Прочитайте: «En España muchos llaman castellano al español.» Какой перевод подходит?", "options": "В Испании многие называют испанский кастильским. | В Испании никто не называет испанский кастильским. | В Испании многие называют испанский каталонским."}
               explain: "En España muchos llaman castellano al español. — В Испании многие называют испанский кастильским."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Estoy muy contento con el resultado."
               q: "Какой перевод подходит?"
-              options: "Я очень доволен результатом. | Я читаю текст вслух, чтобы практиковаться. | У меня есть студенческий билет."
-              noaudio: {"q": "Прочитайте: «Estoy muy contento con el resultado.» Какой перевод подходит?", "options": "Я очень доволен результатом. | Я читаю текст вслух, чтобы практиковаться. | У меня есть студенческий билет."}
+              options: "Я очень доволен результатом. | Я очень недоволен результатом. | Я очень доволен преподавателем."
+              noaudio: {"q": "Прочитайте: «Estoy muy contento con el resultado.» Какой перевод подходит?", "options": "Я очень доволен результатом. | Я очень недоволен результатом. | Я очень доволен преподавателем."}
               explain: "Estoy muy contento con el resultado. — Я очень доволен результатом."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Leo el texto en voz alta para practicar."
               q: "Какой перевод подходит?"
-              options: "Я читаю текст вслух, чтобы практиковаться. | У меня есть студенческий билет. | Я начинаю понимать почти всё."
-              noaudio: {"q": "Прочитайте: «Leo el texto en voz alta para practicar.» Какой перевод подходит?", "options": "Я читаю текст вслух, чтобы практиковаться. | У меня есть студенческий билет. | Я начинаю понимать почти всё."}
-              explain: "Leo el texto en voz alta para practicar. — Я читаю текст вслух, чтобы практиковаться."
+              options: "Я читаю текст вслух, чтобы практиковаться. | Я читаю текст про себя, чтобы практиковаться. | Я читаю текст вслух, чтобы записать свой голос."
+              noaudio: {"q": "Прочитайте: «Leo el texto en voz alta para practicar.» Какой перевод подходит?", "options": "Я читаю текст вслух, чтобы практиковаться. | Я читаю текст про себя, чтобы практиковаться. | Я читаю текст вслух, чтобы записать свой голос."}
+              explain: "Leo el texto en voz alta para practicar. — Я читаю текст вслух, чтобы практиковаться. En voz alta — вслух, para practicar — чтобы потренироваться."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Tengo el carnet de estudiante."
               q: "Какой перевод подходит?"
-              options: "У меня есть студенческий билет. | Я начинаю понимать почти всё. | Я только что закончил упражнение."
-              noaudio: {"q": "Прочитайте: «Tengo el carnet de estudiante.» Какой перевод подходит?", "options": "У меня есть студенческий билет. | Я начинаю понимать почти всё. | Я только что закончил упражнение."}
+              options: "У меня есть студенческий билет. | У меня есть читательский билет. | У меня есть проездной билет."
+              noaudio: {"q": "Прочитайте: «Tengo el carnet de estudiante.» Какой перевод подходит?", "options": "У меня есть студенческий билет. | У меня есть читательский билет. | У меня есть проездной билет."}
               explain: "Tengo el carnet de estudiante. — У меня есть студенческий билет."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Comienzo a entender casi todo."
               q: "Какой перевод подходит?"
-              options: "Я начинаю понимать почти всё. | Я только что закончил упражнение. | Мы продолжаем учиться понемногу."
-              noaudio: {"q": "Прочитайте: «Comienzo a entender casi todo.» Какой перевод подходит?", "options": "Я начинаю понимать почти всё. | Я только что закончил упражнение. | Мы продолжаем учиться понемногу."}
+              options: "Я начинаю понимать почти всё. | Я уже понимаю абсолютно всё. | Я начинаю забывать почти всё."
+              noaudio: {"q": "Прочитайте: «Comienzo a entender casi todo.» Какой перевод подходит?", "options": "Я начинаю понимать почти всё. | Я уже понимаю абсолютно всё. | Я начинаю забывать почти всё."}
               explain: "Comienzo a entender casi todo. — Я начинаю понимать почти всё."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Acabo de terminar el ejercicio."
               q: "Какой перевод подходит?"
-              options: "Я только что закончил упражнение. | Мы продолжаем учиться понемногу. | Понемногу я говорю лучше."
-              noaudio: {"q": "Прочитайте: «Acabo de terminar el ejercicio.» Какой перевод подходит?", "options": "Я только что закончил упражнение. | Мы продолжаем учиться понемногу. | Понемногу я говорю лучше."}
+              options: "Я только что закончил упражнение. | Я только что начал упражнение. | Я скоро закончу упражнение."
+              noaudio: {"q": "Прочитайте: «Acabo de terminar el ejercicio.» Какой перевод подходит?", "options": "Я только что закончил упражнение. | Я только что начал упражнение. | Я скоро закончу упражнение."}
               explain: "Acabo de terminar el ejercicio. — Я только что закончил упражнение."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Continuamos estudiando poco a poco."
               q: "Какой перевод подходит?"
-              options: "Мы продолжаем учиться понемногу. | Понемногу я говорю лучше. | В Испании многие называют испанский кастильским."
-              noaudio: {"q": "Прочитайте: «Continuamos estudiando poco a poco.» Какой перевод подходит?", "options": "Мы продолжаем учиться понемногу. | Понемногу я говорю лучше. | В Испании многие называют испанский кастильским."}
+              options: "Мы продолжаем учиться понемногу. | Мы перестали учиться. | Мы начинаем учиться понемногу."
+              noaudio: {"q": "Прочитайте: «Continuamos estudiando poco a poco.» Какой перевод подходит?", "options": "Мы продолжаем учиться понемногу. | Мы перестали учиться. | Мы начинаем учиться понемногу."}
               explain: "Continuamos estudiando poco a poco. — Мы продолжаем учиться понемногу."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Poco a poco hablo mejor."
               q: "Какой перевод подходит?"
-              options: "Понемногу я говорю лучше. | В Испании многие называют испанский кастильским. | Я очень доволен результатом."
-              noaudio: {"q": "Прочитайте: «Poco a poco hablo mejor.» Какой перевод подходит?", "options": "Понемногу я говорю лучше. | В Испании многие называют испанский кастильским. | Я очень доволен результатом."}
+              options: "Понемногу я говорю лучше. | Понемногу я говорю хуже. | Понемногу я пишу лучше."
+              noaudio: {"q": "Прочитайте: «Poco a poco hablo mejor.» Какой перевод подходит?", "options": "Понемногу я говорю лучше. | Понемногу я говорю хуже. | Понемногу я пишу лучше."}
               explain: "Poco a poco hablo mejor. — Понемногу я говорю лучше."
 
   - id: escucha_drill_espanol
@@ -1815,47 +2002,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Esta es la respuesta exacta."
               q: "Какой перевод подходит?"
-              options: "Это точный ответ. | Эта фраза неверная. | Это очень простое правило."
-              noaudio: {"q": "Прочитайте: «Esta es la respuesta exacta.» Какой перевод подходит?", "options": "Это точный ответ. | Эта фраза неверная. | Это очень простое правило."}
+              options: "Это точный ответ. | Это неверный ответ. | Это неполный ответ."
+              noaudio: {"q": "Прочитайте: «Esta es la respuesta exacta.» Какой перевод подходит?", "options": "Это точный ответ. | Это неверный ответ. | Это неполный ответ."}
               explain: "Esta es la respuesta exacta. — Это точный ответ."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Esta frase es falsa."
-              q: "Какой перевод подходит?"
-              options: "Эта фраза неверная. | Это очень простое правило. | Это очень простая идея."
-              noaudio: {"q": "Прочитайте: «Esta frase es falsa.» Какой перевод подходит?", "options": "Эта фраза неверная. | Это очень простое правило. | Это очень простая идея."}
+              q: "Esta ___ es falsa."
+              a: "frase"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Esta ___ es falsa. — Эта фраза неверная.", "a": "frase", "format": "Одно слово"}
               explain: "Esta frase es falsa. — Эта фраза неверная."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Es una regla muy sencilla."
-              q: "Какой перевод подходит?"
-              options: "Это очень простое правило. | Это очень простая идея. | Эта тема немного сложная."
-              noaudio: {"q": "Прочитайте: «Es una regla muy sencilla.» Какой перевод подходит?", "options": "Это очень простое правило. | Это очень простая идея. | Эта тема немного сложная."}
+              q: "Какое слово прозвучало в записи?"
+              options: "sencilla | respuesta | exacta"
+              noaudio: {"q": "Выберите пропущенное слово: Es una regla muy ___. — Это очень простое правило.", "options": "sencilla | respuesta | exacta"}
               explain: "Es una regla muy sencilla. — Это очень простое правило."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Es una idea muy simple."
               q: "Какой перевод подходит?"
-              options: "Это очень простая идея. | Эта тема немного сложная. | Это очень частая ошибка."
-              noaudio: {"q": "Прочитайте: «Es una idea muy simple.» Какой перевод подходит?", "options": "Это очень простая идея. | Эта тема немного сложная. | Это очень частая ошибка."}
+              options: "Это очень простая идея. | Это очень сложная идея. | Это очень смешная идея."
+              noaudio: {"q": "Прочитайте: «Es una idea muy simple.» Какой перевод подходит?", "options": "Это очень простая идея. | Это очень сложная идея. | Это очень смешная идея."}
               explain: "Es una idea muy simple. — Это очень простая идея."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Este tema es un poco complicado."
-              q: "Какой перевод подходит?"
-              options: "Эта тема немного сложная. | Это очень частая ошибка. | «Libro» стоит в единственном числе."
-              noaudio: {"q": "Прочитайте: «Este tema es un poco complicado.» Какой перевод подходит?", "options": "Эта тема немного сложная. | Это очень частая ошибка. | «Libro» стоит в единственном числе."}
+              q: "Este tema es un poco ___."
+              a: "complicado"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Este tema es un poco ___. — Эта тема немного сложная.", "a": "complicado", "format": "Одно слово"}
               explain: "Este tema es un poco complicado. — Эта тема немного сложная."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Es un error muy común."
-              q: "Какой перевод подходит?"
-              options: "Это очень частая ошибка. | «Libro» стоит в единственном числе. | Я беру частные уроки испанского."
-              noaudio: {"q": "Прочитайте: «Es un error muy común.» Какой перевод подходит?", "options": "Это очень частая ошибка. | «Libro» стоит в единственном числе. | Я беру частные уроки испанского."}
+              q: "Какое слово прозвучало в записи?"
+              options: "error | singular | falsa"
+              noaudio: {"q": "Выберите пропущенное слово: Es un ___ muy común. — Это очень частая ошибка.", "options": "error | singular | falsa"}
               explain: "Es un error muy común. — Это очень частая ошибка."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "«Libro» está en singular."
               q: "Какой перевод подходит?"
-              options: "«Libro» стоит в единственном числе. | Я беру частные уроки испанского. | Это точный ответ."
-              noaudio: {"q": "Прочитайте: ««Libro» está en singular.» Какой перевод подходит?", "options": "«Libro» стоит в единственном числе. | Я беру частные уроки испанского. | Это точный ответ."}
+              options: "«Libro» стоит в единственном числе. | «Libro» стоит во множественном числе. | «Libro» стоит в начале фразы."
+              noaudio: {"q": "Прочитайте: ««Libro» está en singular.» Какой перевод подходит?", "options": "«Libro» стоит в единственном числе. | «Libro» стоит во множественном числе. | «Libro» стоит в начале фразы."}
               explain: "«Libro» está en singular. — «Libro» стоит в единственном числе."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Tomo clases particulares de español."
-              q: "Какой перевод подходит?"
-              options: "Я беру частные уроки испанского. | Это точный ответ. | Эта фраза неверная."
-              noaudio: {"q": "Прочитайте: «Tomo clases particulares de español.» Какой перевод подходит?", "options": "Я беру частные уроки испанского. | Это точный ответ. | Эта фраза неверная."}
+              q: "Tomo clases ___ de español."
+              a: "particulares"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Tomo clases ___ de español. — Я беру частные уроки испанского.", "a": "particulares", "format": "Одно слово"}
               explain: "Tomo clases particulares de español. — Я беру частные уроки испанского."
 
   - id: quiz
@@ -1932,7 +2157,7 @@ lessons:
           skill: consejo
           items:
             - q: "Скажите по-испански: «Лучше всего — много говорить»."
-              a: "Lo mejor es hablar mucho"
+              a: "Lo mejor es hablar mucho | Hablar mucho es lo mejor"
       - build:
           title: Соберите вопрос
           rule: none

@@ -279,7 +279,7 @@ function composeHTML(st) {
   const s = S.state, done = !!s.result, chars = ["á", "é", "í", "ó", "ú", "ü", "ñ", "¿", "¡"];
   const list = s.fb ? `<ul class="cocheck" role="status">${s.fb.map(c => `<li class="${c.ok ? "ok" : "no"}">${c.ok ? "✓" : "○"} ${c.label}</li>`).join("")}</ul>` : "";
   const unk = done && wNorm(s.value) ? composeUnknown(s.value) : [];
-  return `<div class="wbox"><textarea class="field cofield ${done ? (s.passed ? "right" : "") : s.flash ? "almost" : ""}" id="coans" rows="4" ${done ? "disabled" : ""}
+  return `<div class="wbox"><small class="muted">Сначала скажите ответ вслух. Проверка учитывает отдельные признаки текста, а не всю грамматику.</small><textarea class="field cofield ${done ? (s.passed ? "right" : "") : s.flash ? "almost" : ""}" id="coans" rows="4" ${done ? "disabled" : ""}
       autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" lang="es" placeholder="${esc(st.format || "Напишите по-испански")}" aria-label="${esc(st.format || "Ваш текст")}">${esc(s.value || "")}</textarea>
     ${done ? "" : `<div class="chars" role="group" aria-label="Испанские буквы и знаки">${chars.map(c => `<button type="button" data-wchar="${c}" aria-label="Вставить ${c}">${c}</button>`).join("")}</div>`}
     ${s.fb && !done ? `<div class="wwhy" role="status">Почти готово. Дополните текст: не хватает отмеченного ○.</div>` : ""}${list}
@@ -442,7 +442,14 @@ function clearLessonDraft() {
 function applyLessonDraft(L, opts) {
   if (opts?.fresh || S.check === "control") return;
   const d = loadLessonDraft(L);
-  if (!d || d.n !== S.steps.length || d.at >= S.steps.length) return;
+  if (!d) return;
+  if (d.n !== S.steps.length) {
+    // Незаконченный урок старой версии продолжится по исходному сценарию.
+    const original = S.steps.filter(st=>!st.practice);
+    if (d.n !== original.length) return;
+    S.steps = original;
+  }
+  if (d.at >= S.steps.length) return;
   S.at = d.at;
   S.firstTry = d.firstTry || 0;
   S.fixed = d.fixed || 0;
@@ -459,6 +466,117 @@ function newSession(props) {
 }
 // Урок со сценарием открывается сразу полезным шагом: без титульного слайда и без случайных «Вспомним».
 // Уровень, тема, название и цель — в шапке плеера. Повторение прошлого — только блоком review, где его поставил автор.
+// Мини-циклы привязаны к карточкам. Номера уроков и ссылки на авторские блоки не меняются.
+function practicePrompt(w, variant, li) {
+  const example = w.ex?.[0], simple = /^[¡¿a-záéíóúüñ ,.?!…]+$/iu.test(w.es) && !/[.…]/.test(w.es);
+  const info = {li, targets:[w.es], practice:true, key:"palabra|" + w.es, free:true, rule:[]};
+  const explain = esc(w.es) + " — " + esc(w.ru) + (example ? "<br>" + esc(example[0]) + " — " + esc(example[1]) : "");
+  const input = (q, a, title, more={}) => ({...info, type:"write", q, a:[a], show:a, title, chars:true,
+    format:"По-испански", explain, mistakes:{}, ...more});
+  // Реальный пример карточки. Не подставляем сюда изменённую словоформу.
+  if (simple && example && variant % 3 !== 1) {
+    const text = example[0], at = text.toLowerCase().indexOf(w.es.toLowerCase());
+    const end = at + w.es.length;
+    if (at >= 0 && !/\p{L}/u.test(text[at-1] || "") && !/\p{L}/u.test(text[end] || "") && text.length > w.es.length+3) {
+      const gap = text.slice(0,at) + "___" + text.slice(end);
+      return input(esc(gap) + "<br><small>" + esc(example[1]) + "</small>", w.es,
+        "Вставьте выражение из карточки · " + esc(w.ru));
+    }
+  }
+  if (simple && w.es.split(" ").length >= 3 && variant % 2)
+    return {...info,type:"build",title:"Соберите выражение",es:w.es,ru:w.ru,extra:[],alt:[]};
+  if (simple) {
+    const prompt = "Вспомните по карточке: " + esc(w.ru) + (/^(el|la|los|las) /i.test(w.es) ? " (с артиклем)" : "");
+    if (variant%3===1 && w.say && wNorm(w.say)===wNorm(w.es))
+      return input("",w.es,"Запишите на слух",{say:w.say,noaudio:{q:prompt,a:[w.es],show:w.es}});
+    return input(prompt,w.es,"Напишите по памяти");
+  }
+  // У пар форм и оборотов с многоточием не требуем печатать служебную запись.
+  const pool = knownPool(li).filter(x=>x.li<li || x.es===w.es);
+  const q = wordQuestion(w,pool,"prod");
+  if (q) return {...q,...info,say:""};
+  return input("Первая часть выражения: "+esc(w.ru), w.say.split(/[, ]/)[0], "Напишите первое слово");
+}
+
+function smallPortions(steps, i) {
+  const L = LESSONS[i];
+  if (L.check || !L.words.length) return steps;
+  const out=[], later=[];
+  let group=0;
+  for(let k=0;k<steps.length;){
+    if(steps[k].type!=="word"){out.push(steps[k++]);continue;}
+    let end=k;
+    while(steps[end]?.type==="word") end++;
+    while(k<end){
+      const n=end-k===4 ? 2 : Math.min(3,end-k);
+      const cards=steps.slice(k,k+n), pack=cards.map(st=>st.word);
+      cards.forEach((st,j)=>out.push({...st,portion:group+1,within:j+1,portionSize:n}));
+      k+=n;
+      const targets=pack.map(w=>w.es);
+      // Сначала короткое узнавание. Для пары добавляем знакомое слово, чтобы не угадывать по позиции.
+      const trio=pack.slice();
+      for(const old of out.slice(0,-n).reverse()){
+        if(trio.length>=3) break;
+        if(old.type==="word"&&!trio.some(w=>w.ru===old.word.ru||w.es===old.word.es))trio.push(old.word);
+      }
+      if(n>1 && new Set(trio.map(w=>w.ru)).size===trio.length) {
+        out.push({type:"match",li:i,practice:true,targets,title:"Найдите пары по памяти",free:true,rule:[],
+          pairs:trio.map(w=>[w.es,w.ru,w.say,""])});
+      } else {
+        pack.forEach((w,j)=>out.push(practicePrompt(w,group+j,i)));
+      }
+      // Возвращаемся к прошлой порции после новой. Последнюю проверяем после авторской практики.
+      if(later.length)out.push(later.shift());
+      if(n>1)later.push(practicePrompt(pack[(i+group)%n],i+group,i));
+      group++;
+    }
+  }
+  if(later.length){
+    // Сохраняем финальную миссию и не прерываем диалог между репликами.
+    const last = out.findLastIndex(s=>s.type==="word"||s.practice);
+    const stop = out.findIndex((s,k)=>k>last && (s.chat || s.src!=null || s.blocks?.some(b=>["dialogue","reading","mission"].includes(b.t))));
+    const at = Math.min(last+4, stop<0 ? out.length-1 : stop);
+    out.splice(Math.max(last+1,at),0,...later);
+  }
+  return out;
+}
+
+// Явная связь с карточкой или точный самостоятельный ответ. Не начисляем балл за все слова условия.
+function practiceTargets(st) {
+  if(st.targets)return st.targets;
+  if(st.word?.srs)return [st.word.es];
+  const candidates = st.type==="match" ? st.pairs.map(p=>p[2]||p[0])
+    : st.type==="write" ? [st.a[0]] : st.type==="build" ? [st.es]
+    : st.type==="mc" ? [st.plain?.[st.correct]] : [];
+  return candidates.filter(es=>es && WORDS.get(es)?.srs && (P.words[es] || WORDS.get(es).li===S.li));
+}
+function recordPractice(outcomes) {
+  const results=new Map();
+  for(const o of outcomes) for(const es of o.targets||[]) {
+    const ok = o.missed ? !o.missed.includes(esc(es)) : o.outcome==="first";
+    results.set(es, (results.get(es) ?? true) && ok);
+  }
+  for(const [es,ok] of results)grade(es,ok);
+}
+function dueList() {
+  const today=dayNum();
+  return Object.keys(P.words).filter(es=>P.words[es].due<=today)
+    .sort((a,b)=>P.words[a].due-P.words[b].due || P.words[a].s-P.words[b].s);
+}
+function dailyPractice() {
+  if(COURSE.resources && dataWait([COURSE.resources.common], dailyPractice))return;
+  const batch=dueList().map(es=>WORDS.get(es)).filter(Boolean).slice(0,5);
+  if(!batch.length)return toast("На сегодня всё повторено");
+  const steps=batch.map((w,k)=>practicePrompt(w,k+P.words[w.es].s,w.li));
+  S=newSession({kind:"review",pool:batch,steps:balance(steps)});
+  render();enterStep();
+}
+function dailyButton(){
+  const n=dueList().length;
+  return n ? '<button class="btn ghost wide daily" data-daily>Повторить сегодня · '+words(Math.min(n,5))+(n>5?' из '+n:'')+'</button>' : "";
+}
+
+
 function startScript(i, opts) {
   const L = LESSONS[i], pool = knownPool(i), authored = (L.version || 1) >= 2;
   const screens = authored ? authoredScreens(L) : theoryScreens(L);
@@ -486,7 +604,7 @@ function startScript(i, opts) {
     steps.push(...made);
   }
   steps.push(...(authored ? quizSteps(L, i) : scriptPractice(i, steps)));
-  S = newSession({ kind: "lesson", li: i, pool, steps: balance(steps), check: L.check || "" });
+  S = newSession({ kind: "lesson", li: i, pool, steps: balance(smallPortions(steps, i)), check: L.check || "" });
   applyLessonDraft(L, opts);
   render(); enterStep();
 }
@@ -669,6 +787,7 @@ function matchPick(side, k) {
     if (s.done.length === st.pairs.length) return answer(s.err === 0, st, { requeue: false, solved: true });
     return render();
   }
+  (s.missed ||= []).push(st.pairs[side === "l" ? k : other.k][0]);
   s.err++; s.miss = (s.miss || 0) + 1; s.bad = side === "l" ? { l: k, r: other.k } : { l: other.k, r: k };
   render(); sfx(false);
 }
@@ -809,6 +928,7 @@ let S = null;   // текущее занятие
 let view = { tab: "home", level: null };
 
 function startLesson(i, opts) {
+  store.set(courseLevelKey,levelOf(i));
   if (COURSE.resources && dataWait([COURSE.resources.common, LESSONS[i]._data, ...completedLevelRefs()], () => startLesson(i, opts))) return;
   const L = LESSONS[i];
   if (L.scripted) return startScript(i, opts);
@@ -838,7 +958,7 @@ const NEXT_MODE = { rec: "prod", prod: "listen", listen: "rec" };
 // → на слух; у викторины перемешиваются варианты. Повтор в счёт «с первой попытки» не идёт.
 // Вопрос к источнику в конец урока не уходит: он повторяется сразу после своей группы, с открытым источником.
 function retryOf(st) {
-  if (st.word && NEXT_MODE[st.mode]) {
+  if (!st.practice && st.word && NEXT_MODE[st.mode]) {
     const q = wordQuestion(st.word, S.pool, NEXT_MODE[st.mode]);
     if (q) return { ...q, retry: true };
   }
@@ -867,8 +987,8 @@ function answer(ok, st, { requeue = true, solved = ok, helped = false, revealed 
     S.seen.add(st); S.graded++; if (ok) S.firstTry++; if (outcome === "fixed") S.fixed++;
     if (st.noaudioUsed || (S.noAudio && srcOf(st)?.hidden)) S.noAudioUsed++;
     if (S.noAudio && srcOf(st)?.hidden) st.noaudioUsed = true;   // скрытый диалог прочитан, а не услышан
-    S.outcomes.push({ outcome, skill: st.skill || [], key: st.key, ctx: isCtx(st), title: st.title, noaudio: !!st.noaudioUsed });
-    if (st.word) grade(st.word.es, ok);           // расписание повторения слов меняем сразу
+    S.outcomes.push({ outcome, targets: practiceTargets(st), missed:s.missed, skill: st.skill || [], key: st.key, ctx: isCtx(st), title: st.title, noaudio: !!st.noaudioUsed });
+
   }
   s.requeued = "";
   // Контроль — проверка, ошибки в нём не переспрашиваются; в тренировке ошибка возвращается один раз, не по кругу.
@@ -1064,6 +1184,8 @@ function finish() {
   const n = S.outcomes.length, acc = n ? S.firstTry / n : 0, score = scoreOf(S.outcomes);
   const noaudio = S.noAudioUsed + S.steps.filter(x => x.type === "deferred").length;
   let xp = 0, learned = [], stars = acc >= .9 ? 3 : acc >= .7 ? 2 : 1, passed = n > 0;
+  const knownBefore = new Set(Object.keys(P.words));
+  recordPractice(S.outcomes);
   if (S.kind === "lesson") {
     const L = LESSONS[S.li], prev = P.done[L.id], check = S.check;
     if (check) {
@@ -1077,9 +1199,11 @@ function finish() {
       xp = (fresh ? 10 : 5) + S.firstTry * 2;
       P.done[L.id] = { stars: Math.max(stars, prev?.joined ? 0 : prev?.stars || 0), acc: Math.round(acc * 100), at: dayStr() };
       const keepFull = pv && pv.v === v && !pv.noaudio;   // уже пройден со звуком — пометка «без звука» не нужна
-      P.ver[L.id] = { v, stars: Math.max(stars, pv && pv.v === v ? pv.stars || 0 : 0), acc: Math.round(acc * 100), at: dayStr(),
+      // Высокий балл за текстовую замену не подтверждает аудирование при слабой повторной попытке.
+      const fullAcc = Math.max(keepFull ? pv.acc || 0 : 0, noaudio ? 0 : Math.floor(acc * 100 + 1e-8));
+      P.ver[L.id] = { v, stars: Math.max(stars, pv && pv.v === v ? pv.stars || 0 : 0), acc: noaudio && !keepFull ? Math.round(acc * 100) : fullAcc, at: dayStr(),
                       ...(noaudio && !keepFull ? { noaudio } : {}) };
-      L.words.filter(w => w.srs).forEach(w => { if (!P.words[w.es]) { P.words[w.es] = { s: 0, due: dayNum() + INTERVALS[0], t: nowMin() }; learned.push(w); } });
+      L.words.filter(w => w.srs).forEach(w => { if (!knownBefore.has(w.es)) { P.words[w.es] ||= { s: 0, due: dayNum() + INTERVALS[0], t: nowMin() }; learned.push(w); } });
     } else if (n) xp = 5 + S.firstTry;   // попытка итога: опыт за работу, но урок не засчитан
   } else if (n) {
     xp = 5 + S.firstTry * 2;

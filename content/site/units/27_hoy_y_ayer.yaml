@@ -1032,47 +1032,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Este año hemos comprado un chalet en el campo."
               q: "Какой перевод подходит?"
-              options: "В этом году мы купили загородный дом. | Коридор длинный и светлый. | Сегодня я работал в кабинете."
-              noaudio: {"q": "Прочитайте: «Este año hemos comprado un chalet en el campo.» Какой перевод подходит?", "options": "В этом году мы купили загородный дом. | Коридор длинный и светлый. | Сегодня я работал в кабинете."}
+              options: "В этом году мы купили загородный дом. | В этом году мы купили городскую квартиру. | В этом году мы купили загородный участок."
+              noaudio: {"q": "Прочитайте: «Este año hemos comprado un chalet en el campo.» Какой перевод подходит?", "options": "В этом году мы купили загородный дом. | В этом году мы купили городскую квартиру. | В этом году мы купили загородный участок."}
               explain: "Este año hemos comprado un chalet en el campo. — В этом году мы купили загородный дом."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "El pasillo es largo y tiene mucha luz."
-              q: "Какой перевод подходит?"
-              options: "Коридор длинный и светлый. | Сегодня я работал в кабинете. | Мы собрались в гостиной."
-              noaudio: {"q": "Прочитайте: «El pasillo es largo y tiene mucha luz.» Какой перевод подходит?", "options": "Коридор длинный и светлый. | Сегодня я работал в кабинете. | Мы собрались в гостиной."}
+              q: "El ___ es largo y tiene mucha luz."
+              a: "pasillo"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: El ___ es largo y tiene mucha luz. — Коридор длинный и светлый.", "a": "pasillo", "format": "Одно слово"}
               explain: "El pasillo es largo y tiene mucha luz. — Коридор длинный и светлый."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Hoy he trabajado en el despacho."
-              q: "Какой перевод подходит?"
-              options: "Сегодня я работал в кабинете. | Мы собрались в гостиной. | Я поставил компьютер на письменный стол."
-              noaudio: {"q": "Прочитайте: «Hoy he trabajado en el despacho.» Какой перевод подходит?", "options": "Сегодня я работал в кабинете. | Мы собрались в гостиной. | Я поставил компьютер на письменный стол."}
+              q: "Какое слово прозвучало в записи?"
+              options: "trabajado | comprado | reunido"
+              noaudio: {"q": "Выберите пропущенное слово: Hoy he ___ en el despacho. — Сегодня я работал в кабинете.", "options": "trabajado | comprado | reunido"}
               explain: "Hoy he trabajado en el despacho. — Сегодня я работал в кабинете."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Nos hemos reunido en la sala de estar."
               q: "Какой перевод подходит?"
-              options: "Мы собрались в гостиной. | Я поставил компьютер на письменный стол. | Книга лежит на прикроватной тумбочке."
-              noaudio: {"q": "Прочитайте: «Nos hemos reunido en la sala de estar.» Какой перевод подходит?", "options": "Мы собрались в гостиной. | Я поставил компьютер на письменный стол. | Книга лежит на прикроватной тумбочке."}
+              options: "Мы собрались в гостиной. | Мы собрались на кухне. | Мы собрались в саду."
+              noaudio: {"q": "Прочитайте: «Nos hemos reunido en la sala de estar.» Какой перевод подходит?", "options": "Мы собрались в гостиной. | Мы собрались на кухне. | Мы собрались в саду."}
               explain: "Nos hemos reunido en la sala de estar. — Мы собрались в гостиной."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "He puesto el ordenador encima del escritorio."
-              q: "Какой перевод подходит?"
-              options: "Я поставил компьютер на письменный стол. | Книга лежит на прикроватной тумбочке. | Мы купили очень красивый ковёр."
-              noaudio: {"q": "Прочитайте: «He puesto el ordenador encima del escritorio.» Какой перевод подходит?", "options": "Я поставил компьютер на письменный стол. | Книга лежит на прикроватной тумбочке. | Мы купили очень красивый ковёр."}
+              q: "He puesto el ordenador encima del ___."
+              a: "escritorio"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: He puesto el ordenador encima del ___. — Я поставил компьютер на письменный стол.", "a": "escritorio", "format": "Одно слово"}
               explain: "He puesto el ordenador encima del escritorio. — Я поставил компьютер на письменный стол."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "El libro está en la mesita de noche."
-              q: "Какой перевод подходит?"
-              options: "Книга лежит на прикроватной тумбочке. | Мы купили очень красивый ковёр. | Эта подушка очень удобная."
-              noaudio: {"q": "Прочитайте: «El libro está en la mesita de noche.» Какой перевод подходит?", "options": "Книга лежит на прикроватной тумбочке. | Мы купили очень красивый ковёр. | Эта подушка очень удобная."}
+              q: "Какое слово прозвучало в записи?"
+              options: "mesita | bonita | encima"
+              noaudio: {"q": "Выберите пропущенное слово: El libro está en la ___ de noche. — Книга лежит на прикроватной тумбочке.", "options": "mesita | bonita | encima"}
               explain: "El libro está en la mesita de noche. — Книга лежит на прикроватной тумбочке."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Hemos comprado una alfombra muy bonita."
               q: "Какой перевод подходит?"
-              options: "Мы купили очень красивый ковёр. | Эта подушка очень удобная. | В этом году мы купили загородный дом."
-              noaudio: {"q": "Прочитайте: «Hemos comprado una alfombra muy bonita.» Какой перевод подходит?", "options": "Мы купили очень красивый ковёр. | Эта подушка очень удобная. | В этом году мы купили загородный дом."}
+              options: "Мы купили очень красивый ковёр. | Мы купили очень красивый диван. | Мы купили очень красивый шкаф."
+              noaudio: {"q": "Прочитайте: «Hemos comprado una alfombra muy bonita.» Какой перевод подходит?", "options": "Мы купили очень красивый ковёр. | Мы купили очень красивый диван. | Мы купили очень красивый шкаф."}
               explain: "Hemos comprado una alfombra muy bonita. — Мы купили очень красивый ковёр."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Esta almohada es muy cómoda."
-              q: "Какой перевод подходит?"
-              options: "Эта подушка очень удобная. | В этом году мы купили загородный дом. | Коридор длинный и светлый."
-              noaudio: {"q": "Прочитайте: «Esta almohada es muy cómoda.» Какой перевод подходит?", "options": "Эта подушка очень удобная. | В этом году мы купили загородный дом. | Коридор длинный и светлый."}
+              q: "Esta ___ es muy cómoda."
+              a: "almohada"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Esta ___ es muy cómoda. — Эта подушка очень удобная.", "a": "almohada", "format": "Одно слово"}
               explain: "Esta almohada es muy cómoda. — Эта подушка очень удобная."
 
   - id: escucha_vocab_bano_cocina
@@ -1086,47 +1124,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Perdone, ¿dónde está el aseo?"
               q: "Какой перевод подходит?"
-              options: "Извините, где туалет? | В ванной комнате есть большая ванна. | Зеркало висит над раковиной."
-              noaudio: {"q": "Прочитайте: «Perdone, ¿dónde está el aseo?» Какой перевод подходит?", "options": "Извините, где туалет? | В ванной комнате есть большая ванна. | Зеркало висит над раковиной."}
+              options: "Извините, где туалет? | Извините, где выход? | Извините, где лифт?"
+              noaudio: {"q": "Прочитайте: «Perdone, ¿dónde está el aseo?» Какой перевод подходит?", "options": "Извините, где туалет? | Извините, где выход? | Извините, где лифт?"}
               explain: "Perdone, ¿dónde está el aseo? — Извините, где туалет?"
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "En el baño hay una bañera grande."
-              q: "Какой перевод подходит?"
-              options: "В ванной комнате есть большая ванна. | Зеркало висит над раковиной. | Я посмотрел(а) в зеркало."
-              noaudio: {"q": "Прочитайте: «En el baño hay una bañera grande.» Какой перевод подходит?", "options": "В ванной комнате есть большая ванна. | Зеркало висит над раковиной. | Я посмотрел(а) в зеркало."}
+              q: "En el baño hay una ___ grande."
+              a: "bañera"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: En el baño hay una ___ grande. — В ванной комнате есть большая ванна.", "a": "bañera", "format": "Одно слово"}
               explain: "En el baño hay una bañera grande. — В ванной комнате есть большая ванна."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "El espejo está encima del lavabo."
-              q: "Какой перевод подходит?"
-              options: "Зеркало висит над раковиной. | Я посмотрел(а) в зеркало. | Этим утром я открыл шторы."
-              noaudio: {"q": "Прочитайте: «El espejo está encima del lavabo.» Какой перевод подходит?", "options": "Зеркало висит над раковиной. | Я посмотрел(а) в зеркало. | Этим утром я открыл шторы."}
+              q: "Какое слово прозвучало в записи?"
+              options: "encima | mañana | manta"
+              noaudio: {"q": "Выберите пропущенное слово: El espejo está ___ del lavabo. — Зеркало висит над раковиной.", "options": "encima | mañana | manta"}
               explain: "El espejo está encima del lavabo. — Зеркало висит над раковиной."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Me he mirado en el espejo."
               q: "Какой перевод подходит?"
-              options: "Я посмотрел(а) в зеркало. | Этим утром я открыл шторы. | Холодно, мне нужно одеяло."
-              noaudio: {"q": "Прочитайте: «Me he mirado en el espejo.» Какой перевод подходит?", "options": "Я посмотрел(а) в зеркало. | Этим утром я открыл шторы. | Холодно, мне нужно одеяло."}
+              options: "Я посмотрел(а) в зеркало. | Я посмотрел(а) в окно. | Я посмотрел(а) на часы."
+              noaudio: {"q": "Прочитайте: «Me he mirado en el espejo.» Какой перевод подходит?", "options": "Я посмотрел(а) в зеркало. | Я посмотрел(а) в окно. | Я посмотрел(а) на часы."}
               explain: "Me he mirado en el espejo. — Я посмотрел(а) в зеркало."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "He abierto las cortinas esta mañana."
-              q: "Какой перевод подходит?"
-              options: "Этим утром я открыл шторы. | Холодно, мне нужно одеяло. | Я постелил белую скатерть на стол."
-              noaudio: {"q": "Прочитайте: «He abierto las cortinas esta mañana.» Какой перевод подходит?", "options": "Этим утром я открыл шторы. | Холодно, мне нужно одеяло. | Я постелил белую скатерть на стол."}
+              q: "He abierto las ___ esta mañana."
+              a: "cortinas"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: He abierto las ___ esta mañana. — Этим утром я открыл шторы.", "a": "cortinas", "format": "Одно слово"}
               explain: "He abierto las cortinas esta mañana. — Этим утром я открыл шторы."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Hace frío, necesito una manta."
-              q: "Какой перевод подходит?"
-              options: "Холодно, мне нужно одеяло. | Я постелил белую скатерть на стол. | Ты видел чистые полотенца?"
-              noaudio: {"q": "Прочитайте: «Hace frío, necesito una manta.» Какой перевод подходит?", "options": "Холодно, мне нужно одеяло. | Я постелил белую скатерть на стол. | Ты видел чистые полотенца?"}
+              q: "Какое слово прозвучало в записи?"
+              options: "necesito | abierto | puesto"
+              noaudio: {"q": "Выберите пропущенное слово: Hace frío, ___ una manta. — Холодно, мне нужно одеяло.", "options": "necesito | abierto | puesto"}
               explain: "Hace frío, necesito una manta. — Холодно, мне нужно одеяло."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "He puesto un mantel blanco en la mesa."
               q: "Какой перевод подходит?"
-              options: "Я постелил белую скатерть на стол. | Ты видел чистые полотенца? | Извините, где туалет?"
-              noaudio: {"q": "Прочитайте: «He puesto un mantel blanco en la mesa.» Какой перевод подходит?", "options": "Я постелил белую скатерть на стол. | Ты видел чистые полотенца? | Извините, где туалет?"}
+              options: "Я постелил белую скатерть на стол. | Я постелил красную скатерть на стол. | Я постелил синюю скатерть на стол."
+              noaudio: {"q": "Прочитайте: «He puesto un mantel blanco en la mesa.» Какой перевод подходит?", "options": "Я постелил белую скатерть на стол. | Я постелил красную скатерть на стол. | Я постелил синюю скатерть на стол."}
               explain: "He puesto un mantel blanco en la mesa. — Я постелил белую скатерть на стол."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "¿Has visto las toallas limpias?"
-              q: "Какой перевод подходит?"
-              options: "Ты видел чистые полотенца? | Извините, где туалет? | В ванной комнате есть большая ванна."
-              noaudio: {"q": "Прочитайте: «¿Has visto las toallas limpias?» Какой перевод подходит?", "options": "Ты видел чистые полотенца? | Извините, где туалет? | В ванной комнате есть большая ванна."}
+              q: "¿Has visto las ___ limpias?"
+              a: "toallas"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: ¿Has visto las ___ limpias? — Ты видел чистые полотенца?", "a": "toallas", "format": "Одно слово"}
               explain: "¿Has visto las toallas limpias? — Ты видел чистые полотенца?"
 
   - id: repaso_una_vida_1
@@ -1314,47 +1390,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "He metido la leche en el frigorífico."
               q: "Какой перевод подходит?"
-              options: "Я поставил молоко в холодильник. | Сегодня я приготовил рыбу в духовке. | Этим утром я запустил стиральную машину."
-              noaudio: {"q": "Прочитайте: «He metido la leche en el frigorífico.» Какой перевод подходит?", "options": "Я поставил молоко в холодильник. | Сегодня я приготовил рыбу в духовке. | Этим утром я запустил стиральную машину."}
+              options: "Я поставил молоко в холодильник. | Я поставил молоко на стол. | Я поставил молоко в шкаф."
+              noaudio: {"q": "Прочитайте: «He metido la leche en el frigorífico.» Какой перевод подходит?", "options": "Я поставил молоко в холодильник. | Я поставил молоко на стол. | Я поставил молоко в шкаф."}
               explain: "He metido la leche en el frigorífico. — Я поставил молоко в холодильник."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Hoy he cocinado pescado al horno."
-              q: "Какой перевод подходит?"
-              options: "Сегодня я приготовил рыбу в духовке. | Этим утром я запустил стиральную машину. | Посудомоечная машина полная."
-              noaudio: {"q": "Прочитайте: «Hoy he cocinado pescado al horno.» Какой перевод подходит?", "options": "Сегодня я приготовил рыбу в духовке. | Этим утром я запустил стиральную машину. | Посудомоечная машина полная."}
+              q: "Hoy he ___ pescado al horno."
+              a: "cocinado"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Hoy he ___ pescado al horno. — Сегодня я приготовил рыбу в духовке.", "a": "cocinado", "format": "Одно слово"}
               explain: "Hoy he cocinado pescado al horno. — Сегодня я приготовил рыбу в духовке."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Esta mañana he puesto la lavadora."
-              q: "Какой перевод подходит?"
-              options: "Этим утром я запустил стиральную машину. | Посудомоечная машина полная. | Зимой мы включаем отопление."
-              noaudio: {"q": "Прочитайте: «Esta mañana he puesto la lavadora.» Какой перевод подходит?", "options": "Этим утром я запустил стиральную машину. | Посудомоечная машина полная. | Зимой мы включаем отопление."}
+              q: "Какое слово прозвучало в записи?"
+              options: "lavadora | plancha | camisa"
+              noaudio: {"q": "Выберите пропущенное слово: Esta mañana he puesto la ___. — Этим утром я запустил стиральную машину.", "options": "lavadora | plancha | camisa"}
               explain: "Esta mañana he puesto la lavadora. — Этим утром я запустил стиральную машину."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "El lavavajillas está lleno."
               q: "Какой перевод подходит?"
-              options: "Посудомоечная машина полная. | Зимой мы включаем отопление. | Летом мы включаем кондиционер."
-              noaudio: {"q": "Прочитайте: «El lavavajillas está lleno.» Какой перевод подходит?", "options": "Посудомоечная машина полная. | Зимой мы включаем отопление. | Летом мы включаем кондиционер."}
+              options: "Посудомоечная машина полная. | Посудомоечная машина пустая. | Посудомоечная машина сломана."
+              noaudio: {"q": "Прочитайте: «El lavavajillas está lleno.» Какой перевод подходит?", "options": "Посудомоечная машина полная. | Посудомоечная машина пустая. | Посудомоечная машина сломана."}
               explain: "El lavavajillas está lleno. — Посудомоечная машина полная."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "En invierno encendemos la calefacción."
-              q: "Какой перевод подходит?"
-              options: "Зимой мы включаем отопление. | Летом мы включаем кондиционер. | Я разогрел суп в микроволновке."
-              noaudio: {"q": "Прочитайте: «En invierno encendemos la calefacción.» Какой перевод подходит?", "options": "Зимой мы включаем отопление. | Летом мы включаем кондиционер. | Я разогрел суп в микроволновке."}
+              q: "En invierno encendemos la ___."
+              a: "calefacción"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: En invierno encendemos la ___. — Зимой мы включаем отопление.", "a": "calefacción", "format": "Одно слово"}
               explain: "En invierno encendemos la calefacción. — Зимой мы включаем отопление."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "En verano ponemos el aire acondicionado."
-              q: "Какой перевод подходит?"
-              options: "Летом мы включаем кондиционер. | Я разогрел суп в микроволновке. | Мне нужен утюг для рубашки."
-              noaudio: {"q": "Прочитайте: «En verano ponemos el aire acondicionado.» Какой перевод подходит?", "options": "Летом мы включаем кондиционер. | Я разогрел суп в микроволновке. | Мне нужен утюг для рубашки."}
+              q: "Какое слово прозвучало в записи?"
+              options: "acondicionado | calentado | pescado"
+              noaudio: {"q": "Выберите пропущенное слово: En verano ponemos el aire ___. — Летом мы включаем кондиционер.", "options": "acondicionado | calentado | pescado"}
               explain: "En verano ponemos el aire acondicionado. — Летом мы включаем кондиционер."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "He calentado la sopa en el microondas."
               q: "Какой перевод подходит?"
-              options: "Я разогрел суп в микроволновке. | Мне нужен утюг для рубашки. | Я поставил молоко в холодильник."
-              noaudio: {"q": "Прочитайте: «He calentado la sopa en el microondas.» Какой перевод подходит?", "options": "Я разогрел суп в микроволновке. | Мне нужен утюг для рубашки. | Я поставил молоко в холодильник."}
+              options: "Я разогрел суп в микроволновке. | Я разогрел суп на плите. | Я разогрел суп в духовке."
+              noaudio: {"q": "Прочитайте: «He calentado la sopa en el microondas.» Какой перевод подходит?", "options": "Я разогрел суп в микроволновке. | Я разогрел суп на плите. | Я разогрел суп в духовке."}
               explain: "He calentado la sopa en el microondas. — Я разогрел суп в микроволновке."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Necesito la plancha para la camisa."
-              q: "Какой перевод подходит?"
-              options: "Мне нужен утюг для рубашки. | Я поставил молоко в холодильник. | Сегодня я приготовил рыбу в духовке."
-              noaudio: {"q": "Прочитайте: «Necesito la plancha para la camisa.» Какой перевод подходит?", "options": "Мне нужен утюг для рубашки. | Я поставил молоко в холодильник. | Сегодня я приготовил рыбу в духовке."}
+              q: "Necesito la ___ para la camisa."
+              a: "plancha"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Necesito la ___ para la camisa. — Мне нужен утюг для рубашки.", "a": "plancha", "format": "Одно слово"}
               explain: "Necesito la plancha para la camisa. — Мне нужен утюг для рубашки."
 
   - id: repaso_una_vida_3
@@ -1420,47 +1534,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "Hoy es día de limpieza en casa."
               q: "Какой перевод подходит?"
-              options: "Сегодня дома день уборки. | Я пропылесосил ковёр. | Я воспользовался феном после душа."
-              noaudio: {"q": "Прочитайте: «Hoy es día de limpieza en casa.» Какой перевод подходит?", "options": "Сегодня дома день уборки. | Я пропылесосил ковёр. | Я воспользовался феном после душа."}
+              options: "Сегодня дома день уборки. | Завтра дома день уборки. | По субботам дома день уборки."
+              noaudio: {"q": "Прочитайте: «Hoy es día de limpieza en casa.» Какой перевод подходит?", "options": "Сегодня дома день уборки. | Завтра дома день уборки. | По субботам дома день уборки."}
               explain: "Hoy es día de limpieza en casa. — Сегодня дома день уборки."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "He pasado la aspiradora por la alfombra."
-              q: "Какой перевод подходит?"
-              options: "Я пропылесосил ковёр. | Я воспользовался феном после душа. | Куда ты положил пульт от телевизора?"
-              noaudio: {"q": "Прочитайте: «He pasado la aspiradora por la alfombra.» Какой перевод подходит?", "options": "Я пропылесосил ковёр. | Я воспользовался феном после душа. | Куда ты положил пульт от телевизора?"}
+              q: "He pasado la ___ por la alfombra."
+              a: "aspiradora"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: He pasado la ___ por la alfombra. — Я пропылесосил ковёр.", "a": "aspiradora", "format": "Одно слово"}
               explain: "He pasado la aspiradora por la alfombra. — Я пропылесосил ковёр."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "He usado el secador de pelo después de ducharme."
-              q: "Какой перевод подходит?"
-              options: "Я воспользовался феном после душа. | Куда ты положил пульт от телевизора? | Вчера я погладил все рубашки."
-              noaudio: {"q": "Прочитайте: «He usado el secador de pelo después de ducharme.» Какой перевод подходит?", "options": "Я воспользовался феном после душа. | Куда ты положил пульт от телевизора? | Вчера я погладил все рубашки."}
+              q: "Какое слово прозвучало в записи?"
+              options: "ducharme | dónde | tele"
+              noaudio: {"q": "Выберите пропущенное слово: He usado el secador de pelo después de ___. — Я воспользовался феном после душа.", "options": "ducharme | dónde | tele"}
               explain: "He usado el secador de pelo después de ducharme. — Я воспользовался феном после душа."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "¿Dónde has puesto el mando de la tele?"
               q: "Какой перевод подходит?"
-              options: "Куда ты положил пульт от телевизора? | Вчера я погладил все рубашки. | Я уже помыл посуду."
-              noaudio: {"q": "Прочитайте: «¿Dónde has puesto el mando de la tele?» Какой перевод подходит?", "options": "Куда ты положил пульт от телевизора? | Вчера я погладил все рубашки. | Я уже помыл посуду."}
+              options: "Куда ты положил пульт от телевизора? | Куда она положила пульт от телевизора? | Куда я положил пульт от телевизора?"
+              noaudio: {"q": "Прочитайте: «¿Dónde has puesto el mando de la tele?» Какой перевод подходит?", "options": "Куда ты положил пульт от телевизора? | Куда она положила пульт от телевизора? | Куда я положил пульт от телевизора?"}
               explain: "¿Dónde has puesto el mando de la tele? — Куда ты положил пульт от телевизора?"
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Ayer planché todas las camisas."
-              q: "Какой перевод подходит?"
-              options: "Вчера я погладил все рубашки. | Я уже помыл посуду. | Мы прибрали весь дом."
-              noaudio: {"q": "Прочитайте: «Ayer planché todas las camisas.» Какой перевод подходит?", "options": "Вчера я погладил все рубашки. | Я уже помыл посуду. | Мы прибрали весь дом."}
+              q: "Ayer ___ todas las camisas."
+              a: "planché"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Ayer ___ todas las camisas. — Вчера я погладил все рубашки.", "a": "planché", "format": "Одно слово"}
               explain: "Ayer planché todas las camisas. — Вчера я погладил все рубашки."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Ya he fregado los platos."
-              q: "Какой перевод подходит?"
-              options: "Я уже помыл посуду. | Мы прибрали весь дом. | Наконец-то починили отопление."
-              noaudio: {"q": "Прочитайте: «Ya he fregado los platos.» Какой перевод подходит?", "options": "Я уже помыл посуду. | Мы прибрали весь дом. | Наконец-то починили отопление."}
+              q: "Какое слово прозвучало в записи?"
+              options: "fregado | pasado | ordenado"
+              noaudio: {"q": "Выберите пропущенное слово: Ya he ___ los platos. — Я уже помыл посуду.", "options": "fregado | pasado | ordenado"}
               explain: "Ya he fregado los platos. — Я уже помыл посуду."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "Hemos ordenado toda la casa."
               q: "Какой перевод подходит?"
-              options: "Мы прибрали весь дом. | Наконец-то починили отопление. | Сегодня дома день уборки."
-              noaudio: {"q": "Прочитайте: «Hemos ordenado toda la casa.» Какой перевод подходит?", "options": "Мы прибрали весь дом. | Наконец-то починили отопление. | Сегодня дома день уборки."}
+              options: "Мы прибрали весь дом. | Мы прибрали только кухню. | Мы прибрали только спальню."
+              noaudio: {"q": "Прочитайте: «Hemos ordenado toda la casa.» Какой перевод подходит?", "options": "Мы прибрали весь дом. | Мы прибрали только кухню. | Мы прибрали только спальню."}
               explain: "Hemos ordenado toda la casa. — Мы прибрали весь дом."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Por fin han arreglado la calefacción."
-              q: "Какой перевод подходит?"
-              options: "Наконец-то починили отопление. | Сегодня дома день уборки. | Я пропылесосил ковёр."
-              noaudio: {"q": "Прочитайте: «Por fin han arreglado la calefacción.» Какой перевод подходит?", "options": "Наконец-то починили отопление. | Сегодня дома день уборки. | Я пропылесосил ковёр."}
+              q: "Por fin han arreglado la ___."
+              a: "calefacción"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Por fin han arreglado la ___. — Наконец-то починили отопление.", "a": "calefacción", "format": "Одно слово"}
               explain: "Por fin han arreglado la calefacción. — Наконец-то починили отопление."
 
   - id: uso_una_vida_drill_vida
@@ -1673,47 +1825,85 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "He recogido mi habitación esta mañana."
               q: "Какой перевод подходит?"
-              options: "Этим утром я прибрал свою комнату. | Я убрал пальто в шкаф. | Вчера я выбросил все старые газеты."
-              noaudio: {"q": "Прочитайте: «He recogido mi habitación esta mañana.» Какой перевод подходит?", "options": "Этим утром я прибрал свою комнату. | Я убрал пальто в шкаф. | Вчера я выбросил все старые газеты."}
+              options: "Этим утром я прибрал свою комнату. | Вчера утром я прибрал свою комнату. | Этим вечером я прибрал свою комнату."
+              noaudio: {"q": "Прочитайте: «He recogido mi habitación esta mañana.» Какой перевод подходит?", "options": "Этим утром я прибрал свою комнату. | Вчера утром я прибрал свою комнату. | Этим вечером я прибрал свою комнату."}
               explain: "He recogido mi habitación esta mañana. — Этим утром я прибрал свою комнату."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "He guardado los abrigos en el armario."
-              q: "Какой перевод подходит?"
-              options: "Я убрал пальто в шкаф. | Вчера я выбросил все старые газеты. | Я вынес мусор и выгулял собаку."
-              noaudio: {"q": "Прочитайте: «He guardado los abrigos en el armario.» Какой перевод подходит?", "options": "Я убрал пальто в шкаф. | Вчера я выбросил все старые газеты. | Я вынес мусор и выгулял собаку."}
+              q: "He ___ los abrigos en el armario."
+              a: "guardado"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: He ___ los abrigos en el armario. — Я убрал пальто в шкаф.", "a": "guardado", "format": "Одно слово"}
               explain: "He guardado los abrigos en el armario. — Я убрал пальто в шкаф."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Ayer tiré todos los periódicos viejos."
-              q: "Какой перевод подходит?"
-              options: "Вчера я выбросил все старые газеты. | Я вынес мусор и выгулял собаку. | Я положил ключи в рюкзак."
-              noaudio: {"q": "Прочитайте: «Ayer tiré todos los periódicos viejos.» Какой перевод подходит?", "options": "Вчера я выбросил все старые газеты. | Я вынес мусор и выгулял собаку. | Я положил ключи в рюкзак."}
+              q: "Какое слово прозвучало в записи?"
+              options: "periódicos | abrigos | llaves"
+              noaudio: {"q": "Выберите пропущенное слово: Ayer tiré todos los ___ viejos. — Вчера я выбросил все старые газеты.", "options": "periódicos | abrigos | llaves"}
               explain: "Ayer tiré todos los periódicos viejos. — Вчера я выбросил все старые газеты."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "He sacado la basura y he sacado al perro."
               q: "Какой перевод подходит?"
-              options: "Я вынес мусор и выгулял собаку. | Я положил ключи в рюкзак. | Я включил свет в коридоре."
-              noaudio: {"q": "Прочитайте: «He sacado la basura y he sacado al perro.» Какой перевод подходит?", "options": "Я вынес мусор и выгулял собаку. | Я положил ключи в рюкзак. | Я включил свет в коридоре."}
+              options: "Я вынес мусор и выгулял собаку. | Я вынес мусор и вымыл пол. | Я вынес сумки и выгулял собаку."
+              noaudio: {"q": "Прочитайте: «He sacado la basura y he sacado al perro.» Какой перевод подходит?", "options": "Я вынес мусор и выгулял собаку. | Я вынес мусор и вымыл пол. | Я вынес сумки и выгулял собаку."}
               explain: "He sacado la basura y he sacado al perro. — Я вынес мусор и выгулял собаку."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "He metido las llaves en la mochila."
-              q: "Какой перевод подходит?"
-              options: "Я положил ключи в рюкзак. | Я включил свет в коридоре. | Кто сегодня вынес мусор?"
-              noaudio: {"q": "Прочитайте: «He metido las llaves en la mochila.» Какой перевод подходит?", "options": "Я положил ключи в рюкзак. | Я включил свет в коридоре. | Кто сегодня вынес мусор?"}
+              q: "He metido las llaves en la ___."
+              a: "mochila"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: He metido las llaves en la ___. — Я положил ключи в рюкзак.", "a": "mochila", "format": "Одно слово"}
               explain: "He metido las llaves en la mochila. — Я положил ключи в рюкзак."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "He encendido la luz del pasillo."
-              q: "Какой перевод подходит?"
-              options: "Я включил свет в коридоре. | Кто сегодня вынес мусор? | У раковины нет мыла."
-              noaudio: {"q": "Прочитайте: «He encendido la luz del pasillo.» Какой перевод подходит?", "options": "Я включил свет в коридоре. | Кто сегодня вынес мусор? | У раковины нет мыла."}
+              q: "Какое слово прозвучало в записи?"
+              options: "encendido | recogido | sacado"
+              noaudio: {"q": "Выберите пропущенное слово: He ___ la luz del pasillo. — Я включил свет в коридоре.", "options": "encendido | recogido | sacado"}
               explain: "He encendido la luz del pasillo. — Я включил свет в коридоре."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "¿Quién ha sacado la basura hoy?"
               q: "Какой перевод подходит?"
-              options: "Кто сегодня вынес мусор? | У раковины нет мыла. | Этим утром я прибрал свою комнату."
-              noaudio: {"q": "Прочитайте: «¿Quién ha sacado la basura hoy?» Какой перевод подходит?", "options": "Кто сегодня вынес мусор? | У раковины нет мыла. | Этим утром я прибрал свою комнату."}
+              options: "Кто сегодня вынес мусор? | Кто вчера вынес мусор? | Кто утром в субботу вынес мусор?"
+              noaudio: {"q": "Прочитайте: «¿Quién ha sacado la basura hoy?» Какой перевод подходит?", "options": "Кто сегодня вынес мусор? | Кто вчера вынес мусор? | Кто утром в субботу вынес мусор?"}
               explain: "¿Quién ha sacado la basura hoy? — Кто сегодня вынес мусор?"
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "No hay jabón en el lavabo."
-              q: "Какой перевод подходит?"
-              options: "У раковины нет мыла. | Этим утром я прибрал свою комнату. | Я убрал пальто в шкаф."
-              noaudio: {"q": "Прочитайте: «No hay jabón en el lavabo.» Какой перевод подходит?", "options": "У раковины нет мыла. | Этим утром я прибрал свою комнату. | Я убрал пальто в шкаф."}
+              q: "No hay jabón en el ___."
+              a: "lavabo"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: No hay jabón en el ___. — У раковины нет мыла.", "a": "lavabo", "format": "Одно слово"}
               explain: "No hay jabón en el lavabo. — У раковины нет мыла."
 
   - id: escucha_drill_hoy_ayer
@@ -1728,37 +1918,64 @@ lessons:
       - choose:
           title: "Послушайте и выберите перевод"
           free: true
-          rule: "none"
+          rule: none
           items:
             - say: "He llenado la bañera de agua caliente."
               q: "Какой перевод подходит?"
-              options: "Я наполнил ванну горячей водой. | Я купил новую зубную щётку. | Я лежу на диване, потому что всё убрал."
-              noaudio: {"q": "Прочитайте: «He llenado la bañera de agua caliente.» Какой перевод подходит?", "options": "Я наполнил ванну горячей водой. | Я купил новую зубную щётку. | Я лежу на диване, потому что всё убрал."}
+              options: "Я наполнил ванну горячей водой. | Я наполнил ванну холодной водой. | Я наполнил ванну прохладной водой."
+              noaudio: {"q": "Прочитайте: «He llenado la bañera de agua caliente.» Какой перевод подходит?", "options": "Я наполнил ванну горячей водой. | Я наполнил ванну холодной водой. | Я наполнил ванну прохладной водой."}
               explain: "He llenado la bañera de agua caliente. — Я наполнил ванну горячей водой."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "He comprado un cepillo de dientes nuevo."
-              q: "Какой перевод подходит?"
-              options: "Я купил новую зубную щётку. | Я лежу на диване, потому что всё убрал. | Холодильник пустой, нужно пойти в супермаркет."
-              noaudio: {"q": "Прочитайте: «He comprado un cepillo de dientes nuevo.» Какой перевод подходит?", "options": "Я купил новую зубную щётку. | Я лежу на диване, потому что всё убрал. | Холодильник пустой, нужно пойти в супермаркет."}
+              q: "He ___ un cepillo de dientes nuevo."
+              a: "comprado"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: He ___ un cepillo de dientes nuevo. — Я купил новую зубную щётку.", "a": "comprado", "format": "Одно слово"}
               explain: "He comprado un cepillo de dientes nuevo. — Я купил новую зубную щётку."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Estoy tumbado en el sofá porque he limpiado todo."
-              q: "Какой перевод подходит?"
-              options: "Я лежу на диване, потому что всё убрал. | Холодильник пустой, нужно пойти в супермаркет. | Этим утром я вытер пыль с мебели."
-              noaudio: {"q": "Прочитайте: «Estoy tumbado en el sofá porque he limpiado todo.» Какой перевод подходит?", "options": "Я лежу на диване, потому что всё убрал. | Холодильник пустой, нужно пойти в супермаркет. | Этим утром я вытер пыль с мебели."}
+              q: "Какое слово прозвучало в записи?"
+              options: "tumbado | llenado | supermercado"
+              noaudio: {"q": "Выберите пропущенное слово: Estoy ___ en el sofá porque he limpiado todo. — Я лежу на диване, потому что всё убрал.", "options": "tumbado | llenado | supermercado"}
               explain: "Estoy tumbado en el sofá porque he limpiado todo. — Я лежу на диване, потому что всё убрал."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          free: true
+          rule: none
+          items:
             - say: "El frigorífico está vacío, tenemos que ir al supermercado."
               q: "Какой перевод подходит?"
-              options: "Холодильник пустой, нужно пойти в супермаркет. | Этим утром я вытер пыль с мебели. | Вчера починили лифт."
-              noaudio: {"q": "Прочитайте: «El frigorífico está vacío, tenemos que ir al supermercado.» Какой перевод подходит?", "options": "Холодильник пустой, нужно пойти в супермаркет. | Этим утром я вытер пыль с мебели. | Вчера починили лифт."}
+              options: "Холодильник пустой, нужно пойти в супермаркет. | Холодильник полный, можно не идти в супермаркет. | Холодильник сломался, нужно вызвать мастера."
+              noaudio: {"q": "Прочитайте: «El frigorífico está vacío, tenemos que ir al supermercado.» Какой перевод подходит?", "options": "Холодильник пустой, нужно пойти в супермаркет. | Холодильник полный, можно не идти в супермаркет. | Холодильник сломался, нужно вызвать мастера."}
               explain: "El frigorífico está vacío, tenemos que ir al supermercado. — Холодильник пустой, нужно пойти в супермаркет."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
             - say: "Esta mañana he limpiado el polvo de los muebles."
-              q: "Какой перевод подходит?"
-              options: "Этим утром я вытер пыль с мебели. | Вчера починили лифт. | Я наполнил ванну горячей водой."
-              noaudio: {"q": "Прочитайте: «Esta mañana he limpiado el polvo de los muebles.» Какой перевод подходит?", "options": "Этим утром я вытер пыль с мебели. | Вчера починили лифт. | Я наполнил ванну горячей водой."}
+              q: "Esta mañana he limpiado el polvo de los ___."
+              a: "muebles"
+              format: "Одно слово"
+              noaudio: {"q": "Восстановите слово: Esta mañana he limpiado el polvo de los ___. — Этим утром я вытер пыль с мебели.", "a": "muebles", "format": "Одно слово"}
               explain: "Esta mañana he limpiado el polvo de los muebles. — Этим утром я вытер пыль с мебели."
+      - choose:
+          title: "Узнайте слово на слух"
+          free: true
+          rule: none
+          items:
             - say: "Ayer repararon el ascensor."
-              q: "Какой перевод подходит?"
-              options: "Вчера починили лифт. | Я наполнил ванну горячей водой. | Я купил новую зубную щётку."
-              noaudio: {"q": "Прочитайте: «Ayer repararon el ascensor.» Какой перевод подходит?", "options": "Вчера починили лифт. | Я наполнил ванну горячей водой. | Я купил новую зубную щётку."}
+              q: "Какое слово прозвучало в записи?"
+              options: "repararon | caliente | limpiado"
+              noaudio: {"q": "Выберите пропущенное слово: Ayer ___ el ascensor. — Вчера починили лифт.", "options": "repararon | caliente | limpiado"}
               explain: "Ayer repararon el ascensor. — Вчера починили лифт."
 
   - id: quiz
