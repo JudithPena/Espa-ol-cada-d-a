@@ -93,9 +93,11 @@ def send(args, settings):
     first,last=map(int,match.groups())
     modules,words=load()
     assert 1<=first<=last<=sum(1+len(m['posts']) for m in modules)
-    api=TelegramAPI(settings.token,retries=0)
+    api=TelegramAPI(settings.token,retries=1)
+    print("Checking bot identity",flush=True)
     if api.get_me()['username'].lower()!='eduardo_maestro_bot':
         raise ValueError('Review bot mismatch')
+    print("Checking private target",flush=True)
     chat=api.call('getChat',{'chat_id':target})
     if chat['type']!='private' or str(chat['id'])!=target:
         raise ValueError('Not a personal review chat')
