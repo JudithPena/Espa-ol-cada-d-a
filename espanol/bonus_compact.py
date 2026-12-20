@@ -17,7 +17,7 @@ class Labels:
     def __init__(self,course):
         self.course=course
     def _label(self,key,lesson):
-        return LABELS[key][int(lesson.level=='A1')]
+        return LABELS[key][int(lesson.level=='A1')].replace('🇷🇺', '🌐')
 
 def render_all():
     from .__main__ import build,load_settings
