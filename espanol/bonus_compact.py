@@ -36,8 +36,6 @@ def render_all():
             out=['<figure><img src="tg://photo?id=cover"/></figure>',
                  f'<p>🇪🇸 <b>Занятие {code}</b> · {l.level} · {u.title}</p>',
                  f'<h2>{l.kind_emoji} {kind} · {l.title}</h2>']
-            if not j:
-                out.append('<h3>🎯 В этой теме вы научитесь:</h3><ul><li>'+m['goal'][0].lower()+m['goal'][1:]+'</li></ul>')
             offset=0
             for b in l.blocks:
                 part=copy(l)
