@@ -10,14 +10,14 @@ from .render import Renderer, LABELS, KIND_ES
 
 
 def load():
-    return json.loads(Path(__file__).with_name('bonus_compact.json').read_text(encoding='utf8'))
+    return json.loads(Path(__file__).with_name('bonus_a2.json').read_text(encoding='utf8'))
 
 class Labels:
     _voice = Renderer._voice
     def __init__(self,course):
         self.course=course
     def _label(self,key,lesson):
-        return LABELS[key][int(lesson.level=='A1')].replace('🇷🇺', '🌐')
+        return LABELS[key][int(lesson.level in ('A1','A2'))].replace('🇷🇺', '🌐')
 
 def render_all():
     from .__main__ import build,load_settings
@@ -30,11 +30,11 @@ def render_all():
         for j,p in enumerate(m['posts']):
             l=parse_lesson(p,u,p['id'])
             code=p['id']
-            title=f"Бонус {code} · {l.level}"
+            title=f"{l.level} · {code}"
             media=[RichMedia('cover','photo',draw=lambda l=l,title=title:cards.cover(title,l.title,l.unit.title,l.kind_emoji))]
-            kind=KIND_ES.get(l.kind,l.kind_label) if l.level=='A1' else l.kind_label
+            kind=KIND_ES.get(l.kind,l.kind_label) if l.level in ('A1','A2') else l.kind_label
             out=['<figure><img src="tg://photo?id=cover"/></figure>',
-                 f'<p>🇪🇸 <b>Дополнительное занятие {code}</b> · {l.level} · {u.title}</p>',
+                 f'<p>🇪🇸 <b>Занятие {code}</b> · {l.level} · {u.title}</p>',
                  f'<h2>{l.kind_emoji} {kind} · {l.title}</h2>']
             if not j:
                 out.append('<h3>🎯 В этой теме вы научитесь:</h3><ul><li>'+m['goal'][0].lower()+m['goal'][1:]+'</li></ul>')
@@ -71,7 +71,7 @@ def render_all():
                     out.append(details(es if k%2 else ru,'<p>'+(ru if k%2 else es)+'</p>'))
             if code!='Б11.03':pending.extend(l.vocab)
             old.extend(l.vocab)
-            out.append(f'<p>#бонус #{l.level} #{l.kind_tag.lstrip("#")}</p>')
+            out.append(f'<p>#EspañolCadaDía #{l.level} #{l.kind_tag.lstrip("#")}</p>')
             yield m,j,code,''.join(out),media
 
 def send(args, settings):
@@ -101,7 +101,7 @@ def send(args, settings):
         if j==0:
             n+=1
             if first<=n<=last:
-                sep=f"🇪🇸 <b>БОНУС · Б{m['n']:02} · {m['level']}</b>\n━━━━━━━━━━━━━━\n<b>{m['name']}</b>\n{m['goal']}.\nДополнительные занятия · {len(m['posts'])} статьи"
+                sep=f"🇪🇸 <b>КУРС · {m['n']:02} · {m['level']}</b>\n━━━━━━━━━━━━━━\n<b>{m['name']}</b>\n{m['goal']}.\nЗанятий в модуле · {len(m['posts'])}"
                 receipt(api.send_message(target,sep,silent=True),'separator')
         n+=1
         if not first<=n<=last:continue
