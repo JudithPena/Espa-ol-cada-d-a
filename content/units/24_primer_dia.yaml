@@ -1,0 +1,145 @@
+id: primer_dia
+number: 24
+level: A1
+title: Первый день на курсах
+goals:
+  - назвать своё имя и фамилию по отдельности
+  - переспросить, если вы не расслышали вопрос
+  - понять на слух, в какой группе вы занимаетесь
+
+lessons:
+  - id: lista
+    kind: vocab
+    title: Имя или фамилия?
+    vocab:
+      - "🏷️ el nombre [но́мбрэ] — имя :: Mi nombre es Ana. — Меня зовут Ана."
+      - "🪪 el apellido [апэйи́до] — фамилия :: Mi apellido es García. — Моя фамилия Гарсия."
+      - "📋 la lista [ли́ста] — список :: ¿Estoy en la lista? — Я в списке?"
+      - "👥 el grupo [гру́по] — группа :: Estoy en el grupo dos. — Я во второй группе."
+    blocks:
+      - "В первый день на курсах вы подходите к преподавателю и говорите: _Me llamo Ana García._ Он смотрит в список и спрашивает: _¿García es tu nombre o tu apellido?_ Что вы ответите? ||Es mi apellido.||"
+      - rule: "Если в анкете рядом стоят два поля, **nombre** и **apellido**, то в первое впишите имя, а во второе — фамилию. Например, у Аны Гарсии в поле _Nombre_ будет **Ana**, а в поле _Apellido_ — **García**."
+      - examples:
+          items:
+            - "¿Tu apellido, por favor? — Твоя фамилия, пожалуйста?"
+            - "García. ¿Estoy en la lista? — Гарсия. Я в списке?"
+            - "Sí, estás en el grupo dos. — Да, ты во второй группе."
+      - tip: "Вопрос **¿Cómo te llamas?** приглашает представиться. Если у вас спрашивают только фамилию, достаточно одного слова: _García._"
+      - exercise:
+          title: Вставьте пропущенное слово
+          items:
+            - "Me llamo Pablo García. Mi nombre es ___. => Pablo"
+            - "Mi ___ es García. => apellido"
+            - "¿Estoy en la ___? (в списке) => lista"
+      - "Представьте, что вы в третьей группе. Как вы скажете об этом Ане? Сначала произнесите фразу вслух, а потом проверьте себя: ||Estoy en el grupo tres.||"
+
+  - id: dudas
+    kind: practice
+    audio: true
+    title: Не расслышал, не понял или не знаю?
+    vocab:
+      - "🤷 No sé. [но сэ́] — не знаю :: ¿En qué grupo estás? No sé. — Ты в какой группе? Не знаю."
+      - "😊 No pasa nada. [но па́са на́да] — ничего страшного :: Perdón. No pasa nada. — Извини. Ничего страшного."
+    blocks:
+      - "Вам задали вопрос, а вы молчите. Может быть, в коридоре шумно. Может быть, одно слово незнакомо. А может быть, вопрос понятен, но ответа у вас пока нет. Что сказать в каждом случае?"
+      - examples:
+          items:
+            - "Otra vez, por favor. — Ещё раз, пожалуйста."
+            - "No entiendo. ¿Qué significa «apellido»? — Я не понимаю. Что значит «apellido»?"
+            - "No sé. ¿Tienes la lista? — Не знаю. У тебя есть список?"
+      - rule: "Если вы не поняли **вопрос**, скажите _No entiendo._ Если вы поняли вопрос, но не знаете **ответа**, скажите _No sé._ Например, на вопрос _¿En qué grupo estás?_ можно ответить _No sé_, если вы ещё не видели список."
+      - tip: "У слова **sé** в ответе _No sé_ есть знак ударения. Сравните с уже знакомым _¿Cómo se llama?_. В этом вопросе **se** пишется без знака ударения."
+      - exercise:
+          title: Responde
+          items:
+            - "Вы не расслышали номер. Попросите повторить. => Otra vez, por favor."
+            - "Номер вам пока неизвестен. Как коротко ответить? => No sé."
+            - "Вас попросили повторить, а потом извинились. Как успокоить собеседника? => No pasa nada."
+      - "Теперь произнесите две реплики подряд. Сначала извинитесь и попросите говорить помедленнее. Затем ответьте за собеседника: ||Perdón. Más despacio, por favor. — No pasa nada.||"
+
+  - id: garcia
+    kind: dialogue
+    allow: [Martín, ge, erre, ce, i, g, r, c, í]
+    vocab:
+      - "✍️ la tilde [ти́льдэ] — знак ударения :: García se escribe con tilde en la i. — В фамилии Гарсия знак ударения ставится над i."
+    title: Как пишется García?
+    blocks:
+      - "Преподавательница ищет Пабло в списке. Послушайте разговор и выясните, почему она сначала называет не ту группу."
+      - dialogue:
+          lines:
+            - "Profesora: Buenos días. ¿Cómo te llamas? | Доброе утро. Как тебя зовут?"
+            - "Pablo: Pablo. | Пабло."
+            - "Profesora: A ver… Pablo Martín. Estás en el grupo uno. | Так, посмотрим… Пабло Мартин. Ты в первой группе."
+            - "Pablo: Perdón, mi apellido es García. | Извините, моя фамилия Гарсия."
+            - "Profesora: ¿García? ¿Cómo se escribe? | Гарсия? Как это пишется?"
+            - "Pablo: Ge, a, erre, ce, i, a. Con tilde en la i. | G, A, R, C, I, A. Со знаком ударения над i."
+            - "Profesora: ¡Aquí estás! Pablo García, grupo tres. Perdón. | Вот ты где! Пабло Гарсия, третья группа. Извини."
+            - "Pablo: No pasa nada. ¿A qué hora es la clase? | Ничего страшного. Во сколько занятие?"
+            - "Profesora: A las diez y media. | В половине одиннадцатого."
+      - tip: "Если вас спрашивают **¿Cómo se escribe?**, назовите буквы по порядку. В фамилии _García_ над **í** ставится знак ударения. Поэтому последние две гласные произносятся раздельно: _Gar-cí-a_."
+      - exercise:
+          title: Responde
+          items:
+            - "¿En qué grupo está Pablo Martín? => Está en el grupo uno."
+            - "¿Y Pablo García? => Está en el grupo tres."
+            - "¿A qué hora es la clase de Pablo García? => A las diez y media."
+      - "Прочитайте диалог ещё раз за Пабло. Когда услышите неверную фамилию, вежливо поправьте преподавательницу. Затем назовите по буквам свою фамилию. Писать её в комментариях не нужно."
+
+  - id: dos_anas
+    kind: listening
+    allow: [Martín, Anas]
+    title: Две Аны в одном списке
+    blocks:
+      - "В списке две ученицы с одинаковым именем. Какая из них сейчас разговаривает с преподавательницей? Сначала послушайте разговор целиком. Во второй раз запишите для каждой ученицы фамилию, номер группы и время занятия."
+      - dialogue:
+          hidden: true
+          lines:
+            - "Ana: Buenos días. Soy Ana. ¿En qué grupo estoy? | Доброе утро. Я Ана. В какой я группе?"
+            - "Profesora: Hay dos Anas en la lista. ¿Tu apellido, por favor? | В списке две Аны. Твоя фамилия, пожалуйста?"
+            - "Ana: Martín. Ana García es mi amiga. | Мартин. Ана Гарсия — моя подруга."
+            - "Profesora: Tu amiga está en el grupo tres. Su clase es a las nueve y media. | Твоя подруга в третьей группе. У неё занятие в половине десятого."
+            - "Ana: ¿Y yo? ¿También estoy en el grupo tres? | А я? Я тоже в третьей группе?"
+            - "Profesora: No, tú estás en el grupo dos. Tu clase es a las once menos cuarto. | Нет, ты во второй группе. У тебя занятие без четверти одиннадцать."
+            - "Ana: Perdón, ¿a las once y cuarto? | Извините, в четверть двенадцатого?"
+            - "Profesora: No, a las once menos cuarto. | Нет, без четверти одиннадцать."
+            - "Ana: ¡Gracias! | Спасибо!"
+      - exercise:
+          title: Проверьте себя
+          items:
+            - "Кто подошёл к преподавательнице? => Ана Мартин."
+            - "Ana García → grupo ___ → ___ => Grupo tres, 9:30."
+            - "Ana Martín → grupo ___ → ___ => Grupo dos, 10:45."
+      - tip: "В середине разговора преподавательница говорит **su clase**, потому что речь идёт о подруге. Когда она обращается к самой Ане, то говорит **tu clase**."
+
+  - id: prueba
+    kind: quiz
+    allow: [Martín]
+    auto_quiz: 0
+    title: Первый день на курсах
+    blocks:
+      - "Теперь вы помогаете преподавателю проверить список. В первых двух вопросах вам пригодится одна запись. Прочитайте её и запомните, кто в какой группе."
+      - "📋 **Grupo uno** · Laura Martín · 10:15\n📋 **Grupo dos** · Laura García · 10:45"
+      - cando:
+          - "назвать имя и фамилию по отдельности"
+          - "переспросить, если вы не расслышали номер группы"
+          - "объяснить, что вы поняли вопрос, но пока не знаете ответа"
+      - "После теста закройте список и представьтесь за Лауру Гарсию. Назовите группу и время занятия. Затем сверьте свой ответ со списком."
+    quiz:
+      - q: "Laura Martín спрашивает: «¿En qué grupo estoy?» Что вы ответите по списку?"
+        options: "Estás en el grupo uno. | Estás en el grupo dos. | Estás en el grupo tres."
+        explain: "В первой группе учится Лаура Мартин. У второй ученицы такое же имя, но фамилия Гарсия."
+      - q: "¿A qué hora es la clase de Laura García?"
+        options: "A las once menos cuarto. | A las diez y cuarto. | A las once y cuarto."
+        explain: "У Лауры Гарсии занятие в 10:45. До одиннадцати остаётся четверть часа, поэтому говорим «las once menos cuarto»."
+      - q: "Вы представляете Пабло Гарсию. Что вы напишете в поле «Apellido»?"
+        options: "García | Pablo | Pablo García"
+        explain: "В поле «Apellido» нужна только фамилия. Имя Пабло вписывают в поле «Nombre»."
+      - q: "Вопрос о группе вы поняли, но списка пока не видели. Как сказать, что вы не знаете ответа?"
+        options: "No sé. | No entiendo. | No pasa nada."
+        explain: "No sé значит «не знаю». Если непонятен сам вопрос, тогда подходит No entiendo."
+      - q: "В коридоре было шумно. Как попросить повторить сказанное?"
+        options: "Otra vez, por favor. | ¿Cómo se escribe? | ¿Qué significa?"
+        explain: "Otra vez означает «ещё раз». Два других вопроса нужны, чтобы уточнить написание или значение слова."
+      - q: "Преподавательница перепутала фамилии и говорит «Perdón». Как ответить «Ничего страшного»?"
+        options: "No pasa nada. | No sé. | No entiendo."
+        explain: "Фразой No pasa nada вы даёте понять, что всё в порядке и собеседнику не нужно переживать."
