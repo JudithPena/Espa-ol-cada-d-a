@@ -12,10 +12,10 @@ def fold(q, a):
 
 def compose(m, j, p, words, history):
     code = f"Б{m['n']:02}.{j:02}"
-    heading = f"Доп. занятие {code} · {m['level']}"
+    heading = f"Бонус {code} · {m['level']}"
     title = p['title'].removeprefix('🎧 ')
     group = [words[i] for i in p['ids']]
-    h = [f'<p>🇪🇸 <b>{heading}</b> · {e(m["name"])}</p>', f'<h2>{e(p["title"])}</h2>', f'<p>{e(p["lead"])}</p>']
+    h = [f'<p>🇪🇸 <b>Доп. занятие · {heading}</b> · {e(m["name"])}</p>', f'<h2>{e(p["title"])}</h2>', f'<p>{e(p["lead"])}</p>']
     if group:
         h.append('<h3>🆕 Palabras</h3>')
         for w in group:
@@ -31,16 +31,25 @@ def compose(m, j, p, words, history):
     else:
         h.extend(f'<p><b>{e(t)}</b></p>' for t in p['es'])
     h.append(fold('Перевод', ' / '.join(p['ru'])))
-    h.append('<h3>💡 Разберёмся</h3><p>'+e(p['note'])+'</p>')
+    if p['title'].startswith('🎧'):
+        h.append(fold('💡 Разбор после прослушивания',p['note']))
+    else:
+        h.append('<h3>💡 Разберёмся</h3><p>'+e(p['note'])+'</p>')
     h.append('<h3>✍️ Ваша очередь</h3><p>'+e(p['q'])+'</p>'+fold('Проверить себя',p['ans']))
-    picks = []
-    for gap in (1,3,7,14,30,60):
-        if gap <= len(history) and history[-gap]:
-            old = history[-gap]
-            picks.append(words[old[(len(history)+gap)%len(old)]])
+    # Rebuild the same review sequence even when a batch starts mid-course.
+    due = {}
+    for step, added in enumerate(history, 1):
+        for i in added:
+            due[i] = (step, 0)
+        chosen = sorted((i for i in due if due[i][0] <= step),
+                        key=lambda i: (due[i][1], due[i][0], i))[:4]
+        for i in chosen:
+            count = due[i][1]
+            due[i] = (step + (3, 7, 14, 30, 60)[min(count,4)], count+1)
+    picks = [words[i] for i in chosen] if history else []
     if picks:
         h.append('<h3>🔁 Repaso</h3>')
-        for k,w in enumerate(picks[:3]):
+        for k,w in enumerate(picks):
             h.append(fold(w['ru'],w['es']) if k != 1 else fold(w['es'],w['ru']))
     h.append(f'<p>#бонус #Б{m["n"]:02} #{m["level"]}</p>')
     return code,heading,title,group,''.join(h)
@@ -50,7 +59,7 @@ def sound(p, group):
     for w in group:
         x = w['es'].replace(' / ','. ')
         if x.endswith('/a'):
-            x = x[:-2]
+            x = x[:-2]+'. '+x[:-3]+'a'
         parts.append(x.rstrip('.'))
     segs = []
     if parts:
