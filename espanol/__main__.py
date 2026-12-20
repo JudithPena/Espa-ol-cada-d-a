@@ -290,8 +290,11 @@ def cmd_publish(args, settings) -> int:
 
 
 def cmd_send(args, settings) -> int:
-    if args.ref.startswith("bonus:"):
-        from .bonus import send
+    if args.ref.startswith(("bonus:", "compact:")):
+        if args.ref.startswith("compact:"):
+            from .bonus_compact import send
+        else:
+            from .bonus import send
         try:
             return send(args, settings)
         except Exception as exc:
