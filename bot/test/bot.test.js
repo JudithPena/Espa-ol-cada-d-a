@@ -755,7 +755,7 @@ test("очередь уходит постепенно: после дневно�
   }
 });
 
-test("WORDS_PARITY: рассылка автору только в нечётные дни, Галя и папа без изменений", async () => {
+test("WORDS_PARITY и GALYA_PARITY: рассылка автору и Гале только в нечётные дни, папа каждый день", async () => {
   const savedDeck = DECK.splice(0);
   const savedGalya = GALYA.splice(0);
   const savedPapa = PAPA.splice(0);
@@ -769,6 +769,7 @@ test("WORDS_PARITY: рассылка автору только в нечётны
     GALYA_CHAT_ID: "5",
     PAPA_CHAT_ID: "7",
     GALYA_HOURS: "16",
+    GALYA_PARITY: "1",
     GALYA_TIMEZONE: "Europe/Madrid",
     PAPA_HOURS: "7",
     PAPA_TIMEZONE: "Europe/Madrid",
@@ -779,15 +780,20 @@ test("WORDS_PARITY: рассылка автору только в нечётны
     await sendDeckDaily(parityEnv, new Date("2026-12-07T06:00:00Z"));
     assert.deepEqual(calls.map((c) => c.body.chat_id), ["7"]);
 
-    // 2026-12-07 16:00 Мадрид (15:00Z) — Гале шлём как обычно
+    // 2026-12-07 16:00 Мадрид (15:00Z, чётный день) — Гале молчим (в этот день у неё James)
     calls = [];
     await sendDeckDaily(parityEnv, new Date("2026-12-07T15:00:00Z"));
-    assert.deepEqual(calls.map((c) => c.body.chat_id), ["5"]);
+    assert.deepEqual(calls, []);
 
     // 2026-12-08 (dayNumber = 20795, нечётный): 08:00 Киев (06:00Z) — автору шлём и папе шлём
     calls = [];
     await sendDeckDaily(parityEnv, new Date("2026-12-08T06:00:00Z"));
     assert.deepEqual(calls.map((c) => c.body.chat_id), ["1", "7"]);
+
+    // 2026-12-08 16:00 Мадрид (15:00Z, нечётный день) — Гале шлём Eduardo
+    calls = [];
+    await sendDeckDaily(parityEnv, new Date("2026-12-08T15:00:00Z"));
+    assert.deepEqual(calls.map((c) => c.body.chat_id), ["5"]);
   } finally {
     DECK.length = 0;
     DECK.push(...savedDeck);
