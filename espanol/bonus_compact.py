@@ -25,16 +25,18 @@ def render_all():
     rr=RichRenderer(Labels(course),images=True)
     pending=[]
     old=[]
+    number=181
     for m in load():
-        u=Unit('bonus'+str(m['n']),m['n'],m['level'],m['name'],[m['goal']])
+        u=Unit('bonus'+str(m['n']),34+m['n'],m['level'],m['name'],[m['goal']])
         for j,p in enumerate(m['posts']):
             l=parse_lesson(p,u,p['id'])
             code=p['id']
-            title=f"{l.level} · {code}"
+            number+=1
+            title=f"Lección {number} · {l.level} · Tema {u.number}"
             media=[RichMedia('cover','photo',draw=lambda l=l,title=title:cards.cover(title,l.title,l.unit.title,l.kind_emoji))]
             kind=KIND_ES.get(l.kind,l.kind_label) if l.level in ('A1','A2') else l.kind_label
             out=['<figure><img src="tg://photo?id=cover"/></figure>',
-                 f'<p>🇪🇸 <b>Занятие {code}</b> · {l.level} · {u.title}</p>',
+                 f'<p>🇪🇸 <b>Lección {number}</b> · {l.level} · Tema {u.number}. {u.title}</p>',
                  f'<h2>{l.kind_emoji} {kind} · {l.title}</h2>']
             offset=0
             for b in l.blocks:
@@ -99,7 +101,7 @@ def send(args, settings):
         if j==0:
             n+=1
             if first<=n<=last:
-                sep=f"🇪🇸 <b>КУРС · {m['n']:02} · {m['level']}</b>\n━━━━━━━━━━━━━━\n<b>{m['name']}</b>\n{m['goal']}.\nЗанятий в модуле · {len(m['posts'])}"
+                sep=f"🇪🇸 <b>Tema {34+m['n']} · {m['level']}</b>\n<b>{m['name']}</b>\n{m['goal']}."
                 receipt(api.send_message(target,sep,silent=True),'separator')
         n+=1
         if not first<=n<=last:continue
