@@ -1,0 +1,2534 @@
+id: naturaleza
+number: 60
+level: B1
+title: "El lugar donde nace el río — поход в горы"
+goals:
+  - "описать место: где находится и что вокруг"
+  - "соединить две фразы словами «в котором», «с которым», «чей»"
+  - "рассказать о горах, море, растениях и животных"
+  - "провести туриста по любимому месту"
+
+# План B1, тема 60: относительные местоимения с предлогами, cuyo (B1-5).
+# Сюжет: август, друзья идут в поход по Пикос-де-Эуропа. За ними увязывается деревенский пёс Труэно.
+# Карта экранов: docs/site_slide_maps/60_naturaleza.md
+lessons:
+  - id: salida
+    kind: dialogue
+    title: "Un perro que no es nuestro"
+    goal: "понять, с кем друзья идут в горы"
+    version: 2
+    allow: [trueno, subidas, bajadas, rutas, nieve, cubierto, lagos, "guía", recuerdo, termo]
+    vocab:
+      - "🥾 el senderismo [сэндэри́смо] — пеший туризм, походы :: Hago senderismo los domingos. — По воскресеньям я хожу в походы."
+      - "🏔 el pico [пи́ко] — вершина, пик {note: \"Los Picos de Europa — «Пики Европы», горы на севере Испании.\"} :: El pico está cubierto de nieve. — Вершина покрыта снегом."
+      - "⛰ montañoso/a [монтаньо́со, монтаньо́са] — гористый :: El norte es muy montañoso. — Север очень гористый."
+      - "🌌 lejano/a [леха́но, леха́на] — далёкий :: Viene de un país lejano. — Он из далёкой страны."
+    blocks:
+      - "Август, деревня в Астурии, семь утра. Группа готова к походу. Или почти готова. Послушайте."
+      - dialogue:
+          id: plaza_pueblo
+          hidden: true
+          lines:
+            - "Guía: Buenos días. ¿Son ustedes los que van a los lagos? | Добрый день. Это вы идёте к озёрам?"
+            - "Lucía: Sí. Somos siete. Y un perro. | Да. Нас семеро. И собака."
+            - "Guía: ¿De quién es el perro? | Чья собака?"
+            - "Tom: No es nuestro. Es un perro con el que desayuné. | Не наша. Это собака, с которой я завтракал."
+            - "Guía: Se llama Trueno. Es de aquí. Sabe más que yo. | Его зовут Труэно. Он местный. Знает больше меня."
+            - "Pablo: ¿Hay muchas subidas? | А подъёмов много?"
+            - "Guía: Son montañas. | Это горы."
+            - "Pablo: ¿Y bajadas? | А спусков?"
+            - "Guía: Las mismas. | Столько же."
+            - "Tom: Yo llevo el termo. | Термос у меня."
+            - "Ana: ¡No, el termo no! | Нет, только не термос!"
+      - choose:
+          title: "Кто идёт в горы?"
+          source: plaza_pueblo
+          items:
+            - q: "¿Cuántas personas van a los lagos, sin el guía?"
+              options: "Siete. | Seis. | Ocho."
+              explain: "Somos siete."
+            - q: "¿De dónde ha salido Trueno?"
+              options: "Es un perro del pueblo. | Es de Tom. | Lo ha traído el guía."
+              explain: "Es de aquí."
+            - q: "¿Qué pasa con las subidas y las bajadas?"
+              options: "Hay igual número. | Hay más subidas. | No hay bajadas."
+              explain: "Las mismas."
+      - learn: ["el senderismo", "el pico", "montañoso/a", "lejano/a"]
+      - match:
+          title: "Соедините пары"
+          free: true
+          rule: none
+          pairs: ["el senderismo — пеший туризм, походы", "el pico — вершина, пик", "montañoso/a — гористый", "lejano/a — далёкий"]
+      - text:
+          id: notice
+          slide: new
+          text: "Том говорит: _un perro **con el que** desayuné_ — «собака, **с которой** я завтракал». Предлог идёт первым, как и в русском. А _los **que** van_ — «те, кто идут»."
+      - choose:
+          title: "Что это значит?"
+          free: true
+          rule: notice
+          items:
+            - q: "la silla en la que duerme el gato"
+              options: "стул, на котором спит кот | стул, который спит с котом | кот, который спит на стуле"
+              explain: "En la que — «на котором»."
+            - q: "los que llegaron tarde"
+              options: "те, кто опоздал | то, что опоздало | он опоздал"
+              explain: "Los que — «те, кто»."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Пешие маршруты. Rutas de ___."
+              a: senderismo
+              format: "одно слово"
+              explain: "Rutas de senderismo. — Пешие маршруты."
+            - q: "Мы поднялись на вершину в двенадцать. Subimos al ___ a las doce."
+              a: pico
+              format: "одно слово"
+              explain: "Subimos al pico a las doce. — Мы поднялись на вершину в двенадцать."
+            - q: "Это горная страна. Es un país ___."
+              a: "montañoso"
+              format: "одно слово"
+              explain: "Es un país montañoso. — Это горная страна."
+            - q: "Это далёкое воспоминание. Es un recuerdo ___."
+              a: lejano
+              format: "одно слово"
+              explain: "Es un recuerdo lejano. — Это далёкое воспоминание."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Subimos al pico a las doce."
+              options: "Мы поднялись на вершину в двенадцать. | Мы спустились в двенадцать. | На вершине было холодно."
+              explain: "Subimos al pico a las doce. — Мы поднялись на вершину в двенадцать."
+              noaudio:
+                q: "Что значит «Subimos al pico a las doce»?"
+                options: "Мы поднялись на вершину в двенадцать. | Мы спустились в двенадцать. | На вершине было холодно."
+            - say: "Es un recuerdo lejano."
+              options: "Это далёкое воспоминание. | Это моё самое раннее воспоминание. | Страна очень далеко."
+              explain: "Es un recuerdo lejano. — Это далёкое воспоминание."
+              noaudio:
+                q: "Что значит «Es un recuerdo lejano»?"
+                options: "Это далёкое воспоминание. | Это моё самое раннее воспоминание. | Страна очень далеко."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Hago senderismo los domingos."
+              ru: "По воскресеньям я хожу в походы."
+
+  - id: el_que
+    kind: grammar
+    title: "La casa en la que nací"
+    goal: "соединить две фразы предлогом и que"
+    version: 2
+    forms: [quien, quienes, salvajes, espectaculares]
+    allow: [ronca, mochila, siesta, ninguno, comparto, taza, quienes, cual]
+    blocks:
+      - examples:
+          title: "Из двух фраз — одна"
+          items:
+            - "Es la casa. Nací **en** la casa. → Es la casa **en la que** nací. — Это дом, в котором я родился."
+            - "Es el amigo. Viajo **con** el amigo. → Es el amigo **con el que** viajo. — Это друг, с которым я путешествую."
+      - table:
+          id: el_que_t
+          title: "Предлог + артикль + que"
+          rows:
+            - ["en **el que**, con **el que**", "в котором, с которым (м. р.)"]
+            - ["de **la que**, para **la que**", "о которой, для которой (ж. р.)"]
+            - ["a **los que**, por **las que**", "которым, по которым (мн. ч.)"]
+      - note:
+          id: artikl
+          text: "Артикль согласуется со словом, о котором речь: _las **botas** con **las que** camino_. С короткими **a, de, en, con** после вещей артикль иногда пропускают: _la casa **en que** nací_. О месте проще сказать **donde**."
+      - choose:
+          title: "Выберите"
+          skill: en_el_que
+          rule: el_que_t
+          items:
+            - q: "Es una silla en ___ no se puede sentar nadie."
+              options: "la que | el que | que la"
+              explain: "La silla → la que."
+            - q: "Los amigos con ___ viajo son muy tranquilos."
+              options: "los que | el que | las que"
+              explain: "Los amigos → los que."
+            - q: "Es el libro ___ te hablé."
+              options: "del que | que | el que"
+              explain: "Hablar de → del que."
+      - compare:
+          id: lyudi
+          title: "О людях — ещё и quien"
+          slide: new
+          cards:
+            - head: quien
+              say: false
+              label: "только люди, один"
+              tone: blue
+              ex: ["la mujer **con quien** hablé — женщина, с которой я говорил", "el chico **a quien** llamé — парень, которому я позвонил"]
+            - head: quienes
+              say: false
+              label: "только люди, несколько"
+              tone: sun
+              ex:
+                - "los amigos **de quienes** te hablé — друзья, о которых я тебе рассказывал"
+      - choose:
+          title: "Человек или вещь?"
+          skill: con_quien
+          rule: lyudi
+          items:
+            - q: "El vecino con ___ comparto piso ronca."
+              options: "quien | que | lo que"
+              explain: "Человек → con quien."
+            - q: "La mochila con ___ viajo es roja."
+              options: "la que | quien | quienes"
+              explain: "Вещь → con la que."
+            - q: "Los niños a ___ enseño español son rusos."
+              options: "quienes | quien | que"
+              explain: "Несколько человек → quienes."
+      - write:
+          title: "Соедините"
+          skill: en_el_que
+          rule: el_que_t
+          format: "2–3 слова"
+          items:
+            - q: "Es el bar. Trabajo en el bar. → Es el bar ___ trabajo."
+              a: "en el que | en que | donde"
+              explain: "El bar → en el que."
+            - q: "Son las botas. Subí con las botas. → Son las botas ___ subí."
+              a: "con las que"
+              explain: "Las botas → con las que."
+            - q: "Es la chica. Te hablé de la chica. → Es la chica ___ te hablé."
+              a: "de la que | de quien"
+              explain: "La chica → de la que."
+      - table:
+          id: te_kto
+          slide: new
+          title: "Без предлога: тот, кто; те, кто"
+          rows:
+            - ["**el que** llega primero", "тот, кто приходит первым"]
+            - ["**las que** están en la mesa", "те, что на столе"]
+      - choose:
+          title: "Послушайте"
+          skill: en_el_que
+          rule: te_kto
+          items:
+            - say: "El que no trabaja no come."
+              options: "Кто не работает, тот не ест. | Он не ест на работе. | Он не работает и не ест."
+              explain: "El que — тот, кто."
+              noaudio:
+                q: "Что значит «El que no trabaja no come»?"
+                options: "Кто не работает, тот не ест. | Он не ест на работе. | Он не работает и не ест."
+            - say: "Es la chica con la que bailé."
+              options: "Это девушка, с которой я танцевал. | Это девушка, которая танцевала. | Это я танцевал с девушкой."
+              explain: "Con la que."
+              noaudio:
+                q: "Что значит «Es la chica con la que bailé»?"
+                options: "Это девушка, с которой я танцевал. | Это девушка, которая танцевала. | Это я танцевал с девушкой."
+      - build:
+          title: "Соберите фразу"
+          skill: en_el_que
+          rule: el_que_t
+          items:
+            - es: "Es el camino por el que vinimos."
+              ru: "Это дорога, по которой мы пришли."
+              extra: [cual]
+            - es: "No conozco al hombre con quien hablas."
+              ru: "Я не знаю человека, с которым ты говоришь."
+              extra: [cuyo]
+      - write:
+          title: "По-испански"
+          skill: en_el_que
+          rule: el_que_t
+          format: "фраза по-испански"
+          items:
+            - q: "Это дом, в котором я живу."
+              a: "Es la casa en la que vivo | Es la casa donde vivo | Es la casa en que vivo | Esta es la casa en la que vivo | Esta es la casa donde vivo"
+              explain: "En la que / donde."
+      - compose:
+          title: "Три вещи"
+          skill: [en_el_que, con_quien]
+          rule: el_que_t
+          items:
+            - q: "Опишите три вещи или человека из вашей жизни: кружку, из которой пьёте; стул, на котором сидите; друга, с которым спорите."
+              format: "Es la taza…"
+              words: [8, 45]
+              sentences: 3
+              checks:
+                - label: "предлог + el que"
+                  re: "\\b(en|con|de|por|para|a|sin) (el|la|los|las) que\\b|\\b(del|al) que\\b|\\b(con|de|a|para) quien(es)?\\b"
+                - label: "ещё раз"
+                  re: "\\b((en|con|de|por|para|a|sin) (el|la|los|las) que|(del|al) que|(con|de|a|para) quien(es)?)\\b(.|\\n)*\\b((en|con|de|por|para|a|sin) (el|la|los|las) que|(del|al) que|(con|de|a|para) quien(es)?)\\b"
+              sample: "Tengo una taza de la que solo bebo yo. Hay una silla en la que duermo la siesta sin querer. Y tengo un amigo con quien discuto cada lunes: siempre sobre fútbol, del que ninguno sabe nada."
+              sample_ru: "У меня есть чашка, из которой пью только я. Есть стул, на котором я нечаянно сплю днём. И есть друг, с которым мы спорим каждый понедельник — всегда о футболе, в котором ни один ничего не смыслит."
+
+  - id: vocab_montana
+    kind: vocab
+    title: "La sierra y la cascada"
+    goal: "назвать, что видно на карте гор"
+    version: 2
+    allow: ["cantábrica", galicia, "león", "línea", mancha, "marrón", viento, gota, madera, carretera, mapa, "guía"]
+    vocab:
+      - "🏔 la cordillera [кордийе́ра] — горная цепь, хребет :: Es una cordillera muy larga. — Это очень длинная горная цепь."
+      - "🪚 la sierra [сье́рра] — горный хребет; пила :: Pasamos el verano en la sierra. — Мы проводим лето в горах."
+      - "🌄 la colina [коли́на] — холм :: El pueblo está en una colina. — Деревня стоит на холме."
+      - "💦 la cascada [каска́да] — водопад :: Se oye la cascada. — Слышно водопад."
+      - "🕳 la cueva [куэ́ба] — пещера :: Dentro de la cueva hace frío. — В пещере холодно."
+      - "🧭 el noroeste [нороэ́стэ] — северо-запад :: Galicia está en el noroeste. — Галисия на северо-западе."
+      - "🗺 la provincia [проби́нθья] — провинция :: España tiene cincuenta provincias. — В Испании пятьдесят провинций."
+      - "🛂 la frontera [фронтэ́ра] — граница :: Cruzamos la frontera a pie. — Мы перешли границу пешком."
+    blocks:
+      - "Гид разворачивает карту. Пабло держит её вверх ногами, но уверенно."
+      - learn: ["la cordillera", "la sierra", "la colina", "la cascada"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["la cordillera — горная цепь, хребет", "la sierra — горный хребет; пила", "la colina — холм", "la cascada — водопад"]
+      - learn: ["la cueva", "el noroeste", "la provincia", "la frontera"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Nadie conoce esa ___. — Никто не знает этой пещеры."
+              options: "cueva | noroeste | sierra"
+              explain: "la cueva — пещера."
+            - q: "Viento del ___. — Северо-западный ветер."
+              options: "noroeste | provincia | colina"
+              explain: "el noroeste — северо-запад."
+            - q: "Es de la ___ de León. — Он из провинции Леон."
+              options: "provincia | sierra | cueva"
+              explain: "la provincia — провинция."
+            - q: "El río es la ___. — Границей служит река."
+              options: "frontera | colina | provincia"
+              explain: "la frontera — граница."
+      - dialogue:
+          id: mapa
+          title: "Карта"
+          lines:
+            - "Guía: Estamos en la Cordillera Cantábrica. Aquí, la frontera entre dos provincias. | Мы в Кантабрийских горах. Вот граница между двумя провинциями."
+            - "Pablo: ¿Y esta línea azul? | А эта синяя линия?"
+            - "Guía: El río por el que vamos a subir. | Река, вдоль которой мы пойдём вверх."
+            - "Pablo: ¿Y esta mancha marrón? ¿Una cueva? | А это коричневое пятно? Пещера?"
+            - "Guía: Eso es café. | Это кофе."
+            - "Irina: ¿A qué hora llegamos a la cascada? | Во сколько мы дойдём до водопада?"
+            - "Guía: La cascada está al noroeste. Usted mira al sur. | Водопад на северо-западе. А вы смотрите на юг."
+            - "Pablo: Yo ya decía que el sol estaba raro. | То-то мне солнце казалось странным."
+      - choose:
+          title: "Что на карте?"
+          source: mapa
+          skill: lugar_b1
+          items:
+            - q: "¿Por dónde va el camino?"
+              options: "Por el río. | Por la carretera. | Por la cueva."
+              explain: "El río por el que vamos a subir."
+            - q: "¿Qué es la mancha marrón?"
+              options: "Una gota de café. | Una cueva. | Un pueblo."
+              explain: "Eso es café."
+            - q: "¿Dónde está la cascada?"
+              options: "Al noroeste. | Al sur. | Al otro lado de la frontera."
+              explain: "La cascada está al noroeste."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Кантабрийские горы — на севере. La ___ Cantábrica está en el norte."
+              a: "Cordillera"
+              format: "одно слово"
+              explain: "La Cordillera Cantábrica está en el norte. — Кантабрийские горы — на севере."
+            - q: "Мы бегом поднялись на холм. Subimos la ___ corriendo."
+              a: colina
+              format: "одно слово"
+              explain: "Subimos la colina corriendo. — Мы бегом поднялись на холм."
+            - q: "Мы купались под водопадом. Nos bañamos debajo de una ___."
+              a: cascada
+              format: "одно слово"
+              explain: "Nos bañamos debajo de una cascada. — Мы купались под водопадом."
+            - q: "Никто не знает этой пещеры. Nadie conoce esa ___."
+              a: cueva
+              format: "одно слово"
+              explain: "Nadie conoce esa cueva. — Никто не знает этой пещеры."
+            - q: "Он из провинции Леон. Es de la ___ de León."
+              a: provincia
+              format: "одно слово"
+              explain: "Es de la provincia de León. — Он из провинции Леон."
+      - write:
+          title: "Одним словом"
+          free: true
+          skill: lugar_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Agua que cae de muy alto: una ___."
+              a: cascada
+              explain: "Водопад — la cascada."
+            - q: "Una montaña pequeña: una ___."
+              a: colina
+              explain: "Холм — la colina."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Corta madera con una sierra."
+              options: "Он режет дерево пилой. | Он живёт в горах. | Он купил новую пилу."
+              explain: "Corta madera con una sierra. — Он режет дерево пилой."
+              noaudio:
+                q: "Что значит «Corta madera con una sierra»?"
+                options: "Он режет дерево пилой. | Он живёт в горах. | Он купил новую пилу."
+            - say: "Cruzamos la frontera a pie."
+              options: "Мы перешли границу пешком. | Границу закрыли. | Мы ждали на границе."
+              explain: "Cruzamos la frontera a pie. — Мы перешли границу пешком."
+              noaudio:
+                q: "Что значит «Cruzamos la frontera a pie»?"
+                options: "Мы перешли границу пешком. | Границу закрыли. | Мы ждали на границе."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "El río es la frontera."
+              ru: "Границей служит река."
+
+  - id: escucha_montana
+    kind: practice
+    supplemental: true
+    title: "На слух · Горы"
+    goal: "узнать на слух слова с карты"
+    version: 2
+    allow: [recuerdo, "cantábrica", "león", viento, el, la, a, de, en, los, corriendo, las, hago, un, al, "está"]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "El río es la frontera."
+              options: "Границей служит река. | Это горная страна. | Он режет дерево пилой."
+              explain: "El río es la frontera. — Границей служит река."
+              noaudio:
+                q: "Что значит «El río es la frontera»?"
+                options: "Границей служит река. | Это горная страна. | Он режет дерево пилой."
+            - say: "La Cordillera Cantábrica está en el norte."
+              options: "Кантабрийские горы — на севере. | Мы бегом поднялись на холм. | Никто не знает этой пещеры."
+              explain: "La Cordillera Cantábrica está en el norte. — Кантабрийские горы — на севере."
+              noaudio:
+                q: "Что значит «La Cordillera Cantábrica está en el norte»?"
+                options: "Кантабрийские горы — на севере. | Мы бегом поднялись на холм. | Никто не знает этой пещеры."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Nadie conoce esa cueva."
+              q: "Nadie conoce esa ___."
+              a: cueva
+              format: "одно слово"
+              noaudio:
+                q: "Никто не знает этой пещеры. Nadie conoce esa ___."
+                a: cueva
+                format: "одно слово"
+              explain: "Nadie conoce esa cueva. — Никто не знает этой пещеры."
+            - say: "Es un recuerdo lejano."
+              q: "Es un recuerdo ___."
+              a: lejano
+              format: "одно слово"
+              noaudio:
+                q: "Это далёкое воспоминание. Es un recuerdo ___."
+                a: lejano
+                format: "одно слово"
+              explain: "Es un recuerdo lejano. — Это далёкое воспоминание."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "Subimos al pico a las doce."
+              q: "Какое слово прозвучало?"
+              options: "pico | cueva | lejano"
+              noaudio:
+                q: "Мы поднялись на вершину в двенадцать. Subimos al ___ a las doce."
+                options: "pico | cueva | lejano"
+              explain: "Subimos al pico a las doce. — Мы поднялись на вершину в двенадцать."
+            - say: "Subimos la colina corriendo."
+              q: "Какое слово прозвучало?"
+              options: "colina | sierra | cascada"
+              noaudio:
+                q: "Мы бегом поднялись на холм. Subimos la ___ corriendo."
+                options: "colina | sierra | cascada"
+              explain: "Subimos la colina corriendo. — Мы бегом поднялись на холм."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Nos bañamos debajo de una cascada."
+              options: "Мы купались под водопадом. | Это далёкое воспоминание. | Северо-западный ветер."
+              explain: "Nos bañamos debajo de una cascada. — Мы купались под водопадом."
+              noaudio:
+                q: "Что значит «Nos bañamos debajo de una cascada»?"
+                options: "Мы купались под водопадом. | Это далёкое воспоминание. | Северо-западный ветер."
+            - say: "Es de la provincia de León."
+              options: "Он из провинции Леон. | Он режет дерево пилой. | Границей служит река."
+              explain: "Es de la provincia de León. — Он из провинции Леон."
+              noaudio:
+                q: "Что значит «Es de la provincia de León»?"
+                options: "Он из провинции Леон. | Он режет дерево пилой. | Границей служит река."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Es un país montañoso."
+              q: "Es un país ___."
+              a: "montañoso"
+              format: "одно слово"
+              noaudio:
+                q: "Это горная страна. Es un país ___."
+                a: "montañoso"
+                format: "одно слово"
+              explain: "Es un país montañoso. — Это горная страна."
+            - say: "Viento del noroeste."
+              q: "Viento del ___."
+              a: noroeste
+              format: "одно слово"
+              noaudio:
+                q: "Северо-западный ветер. Viento del ___."
+                a: noroeste
+                format: "одно слово"
+              explain: "Viento del noroeste. — Северо-западный ветер."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "El pueblo está en una colina."
+              a: "El pueblo está en una colina"
+              explain: "El pueblo está en una colina. — Деревня стоит на холме."
+              noaudio:
+                q: "Напишите по-испански: «Деревня стоит на холме»."
+                a: "El pueblo está en una colina"
+            - say: "Hago senderismo los domingos."
+              a: "Hago senderismo los domingos"
+              explain: "Hago senderismo los domingos. — По воскресеньям я хожу в походы."
+              noaudio:
+                q: "Напишите по-испански: «По воскресеньям я хожу в походы»."
+                a: "Hago senderismo los domingos"
+
+  - id: vocab_lugar
+    kind: vocab
+    title: "Por encima de las nubes"
+    goal: "объяснить, где что находится"
+    version: 2
+    allow: [nubes, cero, "kilómetros", camping, autor, "acción", "león", mapa, "corazón", termo, "guía"]
+    vocab:
+      - "🎯 en medio de [эн мэ́дьо дэ] — посреди {forms: [en medio de, en medio del]} :: Una casa en medio del bosque. — Дом посреди леса."
+      - "🔭 a lo lejos [а ло ле́хос] — вдали {forms: [a lo lejos]} :: A lo lejos se ve el mar. — Вдали видно море."
+      - "⬇️ por debajo de [пор дэба́хо дэ] — под, ниже {forms: [por debajo de, por debajo del]} :: El río pasa por debajo de la casa. — Река течёт под домом."
+      - "⬆️ por encima de [пор энθи́ма дэ] — над, выше; поверх {forms: [por encima de, por encima del]} :: Volamos por encima de las nubes. — Мы летим над облаками."
+      - "📍 cercano/a [θэрка́но, θэрка́на] — ближний, близкий :: El pueblo más cercano está a diez kilómetros. — Ближайшая деревня в десяти километрах."
+      - "📌 ubicarse [убика́рсэ] — располагаться {note: \"Книжное; в речи — está.\"} :: ¿Dónde se ubica el hotel? — Где расположен отель?"
+      - "🗺 situar [ситуа́р] — располагать, помещать {forms: [situado, situada, sitúa, situar, situados, situadas]} :: El hotel está situado en el centro. — Отель расположен в центре."
+      - "⭕️ rodear [родэа́р] — окружать :: Las montañas rodean el lago. — Озеро окружают горы."
+    blocks:
+      - "Первый привал. Ана снимает видео для мамы: «Вот мы, вот облака, а вот — почему-то ниже»."
+      - learn: ["en medio de", "a lo lejos", "por debajo de", "por encima de"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["en medio de — посреди", "a lo lejos — вдали", "por debajo de — под, ниже", "por encima de — над, выше; поверх"]
+      - learn: ["cercano/a", ubicarse, situar, rodear]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Es un amigo muy ___. — Он очень близкий друг."
+              options: "cercano | debajo | rodeado"
+              explain: "cercano/a — ближний, близкий."
+            - q: "El camping ___ junto al río. — Кемпинг расположен у реки."
+              options: "se ubica | sitúa | rodeado"
+              explain: "ubicarse — располагаться."
+            - q: "El autor ___ la acción en León. — Автор помещает действие в Леон."
+              options: "sitúa | se ubica | rodeado"
+              explain: "situar — располагать, помещать."
+            - q: "Está ___ de libros. — Он окружён книгами."
+              options: "rodeado | se ubica | sitúa"
+              explain: "rodear — окружать."
+      - dialogue:
+          id: nubes
+          title: "Видео для мамы"
+          lines:
+            - "Ana: Hola, mamá. Estamos en medio de la nada. | Привет, мама. Мы посреди нигде."
+            - "Lucía: A lo lejos se ve un pico. | Вдали видна вершина."
+            - "Guía: Ese es al que vamos. | На неё мы и идём."
+            - "Ana: Las nubes están por debajo de nosotros, mamá. | Облака под нами, мама."
+            - "Pablo: Mi corazón también. | Моё сердце тоже."
+            - "Ana: El pueblo más cercano está a cuatro horas. | Ближайшая деревня в четырёх часах."
+            - "Pablo: ¿Y el bar más cercano? | А ближайший бар?"
+            - "Tom: Yo tengo el termo. | У меня термос."
+            - "Pablo: Tom, te quiero. | Том, я тебя люблю."
+      - choose:
+          title: "Где они?"
+          source: nubes
+          skill: lugar_b1
+          items:
+            - q: "¿Qué hay debajo del grupo?"
+              options: "Nubes. | Un río. | Un pueblo."
+              explain: "Las nubes están por debajo de nosotros."
+            - q: "¿Adónde van?"
+              options: "Al pico que se ve. | Al bar. | Al pueblo."
+              explain: "Ese es al que vamos."
+            - q: "¿Por qué quiere Pablo a Tom en ese momento?"
+              options: "Lleva algo caliente. | Lleva un mapa. | Sabe el camino."
+              explain: "Yo tengo el termo."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Он остановился посреди улицы. Se paró en ___ de la calle."
+              a: medio
+              format: "одно слово"
+              explain: "Se paró en medio de la calle. — Он остановился посреди улицы."
+            - q: "Сейчас два градуса ниже нуля. Estamos a dos grados por ___ de cero."
+              a: debajo
+              format: "одно слово"
+              explain: "Estamos a dos grados por debajo de cero. — Сейчас два градуса ниже нуля."
+            - q: "Он посмотрел на меня поверх очков. Me miró por ___ de las gafas."
+              a: encima
+              format: "одно слово"
+              explain: "Me miró por encima de las gafas. — Он посмотрел на меня поверх очков."
+            - q: "Он очень близкий друг. Es un amigo muy ___."
+              a: cercano
+              format: "одно слово"
+              explain: "Es un amigo muy cercano. — Он очень близкий друг."
+            - q: "Он окружён книгами. Está ___ de libros."
+              a: rodeado
+              format: "одно слово"
+              explain: "Está rodeado de libros. — Он окружён книгами."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "A lo lejos se ve el mar."
+              ru: "Вдали видно море."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Se paró en medio de la calle."
+              ru: "Он остановился посреди улицы."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Me miró por encima de las gafas."
+              ru: "Он посмотрел на меня поверх очков."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "¿Dónde se ubica el hotel?"
+              ru: "Где расположен отель?"
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "El hotel está situado en el centro."
+              ru: "Отель расположен в центре."
+      - write:
+          title: "Скажите иначе"
+          free: true
+          skill: lugar_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Hay montañas por todas partes: el pueblo está ___ de montañas."
+              a: rodeado
+              explain: "Окружён — rodeado."
+            - q: "El metro más ___ está a cinco minutos."
+              a: cercano
+              explain: "Ближайший — el más cercano."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Se paró en medio de la calle."
+              options: "Он остановился посреди улицы. | Он перешёл улицу. | Он живёт в центре."
+              explain: "Se paró en medio de la calle. — Он остановился посреди улицы."
+              noaudio:
+                q: "Что значит «Se paró en medio de la calle»?"
+                options: "Он остановился посреди улицы. | Он перешёл улицу. | Он живёт в центре."
+            - say: "Me miró por encima de las gafas."
+              options: "Он посмотрел на меня поверх очков. | Он искал очки. | Он забыл очки дома."
+              explain: "Me miró por encima de las gafas. — Он посмотрел на меня поверх очков."
+              noaudio:
+                q: "Что значит «Me miró por encima de las gafas»?"
+                options: "Он посмотрел на меня поверх очков. | Он искал очки. | Он забыл очки дома."
+
+  - id: repaso_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · оценка · лишний"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [la, a, de, en, un, arquitecto, cuesta, lo, "máxima"]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "No nos podemos permitir ese lujo."
+              options: "Мы не можем позволить себе такую роскошь. | На философии все молчали. | Мне трудно рано вставать."
+              explain: "No nos podemos permitir ese lujo. — Мы не можем позволить себе такую роскошь."
+              noaudio:
+                q: "Что значит «No nos podemos permitir ese lujo»?"
+                options: "Мы не можем позволить себе такую роскошь. | На философии все молчали. | Мне трудно рано вставать."
+            - say: "Se matriculó en Biología."
+              options: "Она поступила на биологию. | Высший балл — десять. | Мне трудно рано вставать."
+              explain: "Se matriculó en Biología. — Она поступила на биологию."
+              noaudio:
+                q: "Что значит «Se matriculó en Biología»?"
+                options: "Она поступила на биологию. | Высший балл — десять. | Мне трудно рано вставать."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Мне трудно рано вставать. ___ madrugar."
+              a: "Me cuesta"
+              format: "выражение: 2 слова, начинается на «m…»"
+              explain: "Me cuesta madrugar. — Мне трудно рано вставать."
+            - q: "На философии все молчали. En ___ nadie hablaba."
+              a: "Filosofía"
+              format: "одно слово, начинается на «f…»"
+              explain: "En Filosofía nadie hablaba. — На философии все молчали."
+            - q: "Высший балл — десять. La ___ máxima es diez."
+              a: "calificación"
+              format: "одно слово, начинается на «c…»"
+              explain: "La calificación máxima es diez. — Высший балл — десять."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "No distingo la b de la v."
+              ru: "Я не различаю b и v."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Это спроектировал архитектор. Lo ___ un arquitecto."
+              a: "diseñó"
+              format: "одно слово, начинается на «d…»"
+              explain: "Lo diseñó un arquitecto. — Это спроектировал архитектор."
+            - q: "Это продвинутый курс. Es un curso ___."
+              a: avanzado
+              format: "одно слово, начинается на «a…»"
+              explain: "Es un curso avanzado. — Это продвинутый курс."
+            - q: "Я совершил ошибку. He ___ un error."
+              a: cometido
+              format: "одно слово, начинается на «c…»"
+              explain: "He cometido un error. — Я совершил ошибку."
+            - q: "Один стул лишний. Hay una silla ___."
+              a: "de más"
+              format: "выражение: 2 слова, начинается на «d…»"
+              explain: "Hay una silla de más. — Один стул лишний."
+
+  - id: cuyo_g
+    kind: grammar
+    title: "El hombre cuyo perro ladra"
+    goal: "сказать «чей», «которого»"
+    version: 2
+    allow: [capital, estrechas, trompeta, escritora, bestia, actor, barcos, aman, "dueños", ladra, cuyo, cuya, cuyos, cuyas, "guía", recuerdo, es, ser, son]
+    vocab:
+      - "🌹 bello/a [бэ́йо, бэ́йа] — прекрасный {note: \"В речи чаще bonito, precioso.\"} :: Es un lugar muy bello. — Это прекрасное место."
+      - "✨ ser una maravilla [сэр у́на мараби́йа] — быть чудесным {forms: [es una maravilla, ser una maravilla, son una maravilla, era, erais, eran, eras, eres, es, fue, fueron, fui, fuimos, fuiste, fuisteis, sea, sean, sed, sería, seríais, seríamos, serían, serías, sido, siendo, sois, somos, son, soy, sé, éramos]} :: Esta playa es una maravilla. — Этот пляж — просто чудо."
+      - "💫 el encanto [энка́нто] — прелесть, очарование :: Un pueblo con encanto. — Очаровательная деревушка."
+    blocks:
+      - table:
+          id: cuyo_t
+          title: "Cuyo согласуется с тем, что после него"
+          rows:
+            - ["un hombre **cuyo perro** ladra", "человек, собака которого лает"]
+            - ["un pueblo **cuya iglesia** es azul", "деревня, церковь которой синяя"]
+            - ["una casa **cuyos dueños** viven lejos", "дом, хозяева которого живут далеко"]
+      - note:
+          id: ne_dueno
+          text: "Смотрим вперёд, а не назад: _la señora **cuyo** hijo…_ — _hijo_ мужского рода, хотя сеньора женского. Артикль после **cuyo** не нужен. Это книжная форма; в речи чаще: _un hombre **que tiene** un perro que ladra_."
+      - choose:
+          title: "Выберите"
+          skill: cuyo
+          rule: cuyo_t
+          items:
+            - q: "Un pueblo ___ calles son muy estrechas."
+              options: "cuyas | cuyo | cuyos"
+              explain: "Calles → cuyas."
+            - q: "Una chica ___ padre es guía."
+              options: "cuyo | cuya | cuyas"
+              explain: "Padre → cuyo."
+            - q: "¿Cuál es el país ___ capital es Lisboa?"
+              options: "cuya | cuyo | que"
+              explain: "Capital → cuya."
+      - write:
+          title: "Впишите cuyo в нужной форме"
+          skill: cuyo
+          rule: ne_dueno
+          format: "одно слово"
+          items:
+            - q: "Es un río ___ agua está siempre fría."
+              a: cuya
+              explain: "Agua — женского рода → cuya."
+            - q: "Tengo un vecino ___ hijos tocan la trompeta."
+              a: cuyos
+              explain: "Hijos → cuyos."
+            - q: "Es una escritora ___ libros leo siempre."
+              a: cuyos
+              explain: "Libros → cuyos."
+      - learn: ["bello/a", "ser una maravilla", "el encanto"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["bello/a — прекрасный", "ser una maravilla — быть чудесным", "el encanto — прелесть, очарование"]
+      - write:
+          title: "Впишите слово"
+          rule: none
+          items:
+            - q: "Красавица и чудовище. La ___ y la bestia."
+              a: bella
+              format: "одно слово"
+              explain: "La bella y la bestia. — Красавица и чудовище."
+            - q: "Твоя бабушка — прелесть. Tu abuela es un ___."
+              a: encanto
+              format: "одно слово"
+              explain: "Tu abuela es un encanto. — Твоя бабушка — прелесть."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Esta playa es una maravilla."
+              ru: "Этот пляж — просто чудо."
+      - choose:
+          title: "Послушайте"
+          skill: cuyo
+          rule: cuyo_t
+          items:
+            - say: "Es un actor cuyo nombre no recuerdo."
+              options: "Это актёр, имени которого я не помню. | Этот актёр не помнит моего имени. | Я не помню, актёр ли он."
+              explain: "Cuyo nombre — имя которого."
+              noaudio:
+                q: "Что значит «Es un actor cuyo nombre no recuerdo»?"
+                options: "Это актёр, имени которого я не помню. | Этот актёр не помнит моего имени. | Я не помню, актёр ли он."
+      - build:
+          title: "Соберите фразу"
+          skill: cuyo
+          rule: cuyo_t
+          items:
+            - es: "Es un pueblo cuya plaza es muy bella."
+              ru: "Это деревня, площадь которой прекрасна."
+              extra: [cuyo]
+      - write:
+          title: "Переведите название места"
+          skill: cuyo
+          rule: cuyo_t
+          format: "2 слова"
+          items:
+            - q: "парк, деревья которого очень старые → un parque ___ son muy viejos"
+              a: "cuyos árboles"
+              explain: "Árboles → cuyos."
+      - compose:
+          title: "Загадка"
+          skill: cuyo
+          rule: cuyo_t
+          items:
+            - q: "Загадайте город или страну: опишите двумя-тремя фразами с cuyo, не называя."
+              format: "Es una ciudad cuyo…"
+              words: [8, 45]
+              sentences: 2
+              checks:
+                - label: cuyo
+                  re: "\\bcuy(o|a|os|as) \\w+"
+                - label: "ещё раз"
+                  re: "\\bcuy(o|a|os|as) \\w+(.|\\n)*\\bcuy(o|a|os|as) \\w+"
+              sample: "Es una ciudad cuyas calles son de agua y cuyos taxis son barcos. Es un lugar que los turistas aman y cuyos vecinos se van."
+              sample_ru: "Это город, улицы которого из воды, а такси — лодки. Это место, которое туристы любят, а жители покидают."
+
+  - id: vocab_plantas
+    kind: vocab
+    title: "La raíz y la rama"
+    goal: "назвать, что растёт вдоль тропы"
+    version: 2
+    allow: ["pájaro", haya, caballos, profundas, enorme, "ladrón", mueve, mueven, tierra, crecen, osos, trueno, "temía", "guía", cuyas, es, soy]
+    vocab:
+      - "🌿 la rama [ра́ма] — ветка :: El pájaro está en una rama. — Птица на ветке."
+      - "🍁 la hoja [о́ха] — лист :: Las hojas caen en otoño. — Листья опадают осенью."
+      - "🥕 la raíz [раи́θ] — корень {forms: [raíces], note: \"Множественное — raíces.\"} :: Las raíces son profundas. — Корни глубокие."
+      - "🌳 el arbusto [арбу́сто] — куст :: Algo se mueve en el arbusto. — В кусте что-то шевелится."
+      - "🥬 el huerto [уэ́рто] — огород :: Mi abuelo tiene un huerto. — У дедушки огород."
+      - "🌴 la selva [сэ́льба] — джунгли, сельва :: La selva nunca duerme. — Джунгли никогда не спят."
+      - "🐺 salvaje [сальба́хэ] — дикий :: Caballos salvajes. — Дикие лошади."
+      - "🌠 inmenso/a [инмэ́нсо, инмэ́нса] — огромный :: Un árbol inmenso. — Огромное дерево."
+    blocks:
+      - "Тропа уходит в лес. Ирина спрашивает названия, гид отвечает, Труэно метит."
+      - learn: ["la rama", "la hoja", "la raíz", "el arbusto"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["la rama — ветка", "la hoja — лист", "la raíz — корень", "el arbusto — куст"]
+      - learn: ["el huerto", "la selva", salvaje, "inmenso/a"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Tomates del ___. — Помидоры с огорода."
+              options: "huerto | raíz | selva"
+              explain: "el huerto — огород."
+            - q: "Mi balcón parece una ___. — Мой балкон похож на джунгли."
+              options: "selva | rama | arbustos"
+              explain: "la selva — джунгли, сельва."
+            - q: "Es un animal ___, no un gato. — Это дикое животное, а не кот."
+              options: "salvaje | huerto | arbustos"
+              explain: "salvaje — дикий."
+            - q: "La plaza es ___. — Площадь огромная."
+              options: "inmensa | rama | arbustos"
+              explain: "inmenso/a — огромный."
+      - dialogue:
+          id: arbusto_d
+          title: "Что-то в кустах"
+          lines:
+            - "Irina: ¿Cómo se llama este árbol, cuyas raíces parecen dedos? | Как называется это дерево, корни которого похожи на пальцы?"
+            - "Guía: Es un haya. Tiene trescientos años. | Это бук. Ему триста лет."
+            - "Pablo: ¡Algo se mueve en ese arbusto! | В том кусте что-то шевелится!"
+            - "Guía: Aquí hay animales salvajes. Osos, por ejemplo. | Здесь водятся дикие животные. Медведи, например."
+            - "Pablo: ¿Osos? ¿De los inmensos? | Медведи? Те огромные?"
+            - "Lucía: Las ramas se mueven… | Ветки шевелятся…"
+            - "Tom: Perdón, soy yo. Buscaba un sitio tranquilo. | Простите, это я. Я искал тихое место."
+            - "Pablo: ¡Tom! ¡He visto pasar toda mi vida! | Том! У меня вся жизнь пронеслась перед глазами!"
+            - "Ana: ¿Y qué tal? | И как она?"
+            - "Pablo: Corta. Y con poca comida. | Короткая. И еды маловато."
+      - choose:
+          title: "Кто сидел в кустах?"
+          source: arbusto_d
+          skill: naturaleza_b1
+          items:
+            - q: "¿Qué edad tiene el árbol?"
+              options: "Trescientos años. | Treinta años. | No se sabe."
+              explain: "Tiene trescientos años."
+            - q: "¿Qué temía Pablo?"
+              options: "Un oso. | Un perro. | Un ladrón."
+              explain: "¿Osos? ¿De los inmensos?"
+            - q: "¿Quién movía las ramas?"
+              options: "Tom. | Trueno. | Un oso."
+              explain: "Perdón, soy yo."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Сломалась ветка. Se rompió una ___."
+              a: rama
+              format: "одно слово"
+              explain: "Se rompió una rama. — Сломалась ветка."
+            - q: "Дай мне лист бумаги. Dame una ___ de papel."
+              a: hoja
+              format: "одно слово"
+              explain: "Dame una hoja de papel. — Дай мне лист бумаги."
+            - q: "Собака выходит из кустов. El perro sale de los ___."
+              a: arbustos
+              format: "одно слово"
+              explain: "El perro sale de los arbustos. — Собака выходит из кустов."
+            - q: "Помидоры с огорода. Tomates del ___."
+              a: huerto
+              format: "одно слово"
+              explain: "Tomates del huerto. — Помидоры с огорода."
+            - q: "Площадь огромная. La plaza es ___."
+              a: "inmensa | enorme"
+              format: "одно слово"
+              explain: "La plaza es inmensa. — Площадь огромная."
+      - write:
+          title: "Одним словом"
+          free: true
+          skill: naturaleza_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "La parte del árbol que está bajo tierra: la ___."
+              a: "raíz"
+              explain: "Корень — la raíz."
+            - q: "Donde crecen las verduras: el ___."
+              a: huerto
+              explain: "Огород — el huerto."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "La raíz del problema."
+              options: "Корень проблемы. | Проблему не решить. | Корень растёт быстро."
+              explain: "La raíz del problema. — Корень проблемы."
+              noaudio:
+                q: "Что значит «La raíz del problema»?"
+                options: "Корень проблемы. | Проблему не решить. | Корень растёт быстро."
+            - say: "Mi balcón parece una selva."
+              options: "Мой балкон похож на джунгли. | Балкон зарос цветами. | На балконе нет места."
+              explain: "Mi balcón parece una selva. — Мой балкон похож на джунгли."
+              noaudio:
+                q: "Что значит «Mi balcón parece una selva»?"
+                options: "Мой балкон похож на джунгли. | Балкон зарос цветами. | На балконе нет места."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Caballos salvajes."
+              ru: "Дикие лошади."
+
+  - id: repaso_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · греть · оплата"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [el, la, a, en, venta, los, dura, un, pica, al, pago, "está", "algodón", cuadro, "costó", "salió", papel, final, es]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Este cuadro no está a la venta."
+              options: "Эта картина не продаётся. | Первый платёж в июне. | Эта книга — сокровище."
+              explain: "Este cuadro no está a la venta. — Эта картина не продаётся."
+              noaudio:
+                q: "Что значит «Este cuadro no está a la venta»?"
+                options: "Эта картина не продаётся. | Первый платёж в июне. | Эта книга — сокровище."
+            - say: "No abriga nada."
+              options: "Совсем не греет. | Эта книга — сокровище. | Первый платёж в июне."
+              explain: "No abriga nada. — Совсем не греет."
+              noaudio:
+                q: "Что значит «No abriga nada»?"
+                options: "Совсем не греет. | Эта книга — сокровище. | Первый платёж в июне."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Старшая школа длится два года. El ___ dura dos años."
+              a: "Bachillerato"
+              format: "одно слово, начинается на «b…»"
+              explain: "El Bachillerato dura dos años. — Старшая школа длится два года."
+            - q: "Эта книга — сокровище. Este libro es una ___."
+              a: joya
+              format: "одно слово, начинается на «j…»"
+              explain: "Este libro es una joya. — Эта книга — сокровище."
+            - q: "Первый платёж в июне. El primer ___ es en junio."
+              a: pago
+              format: "одно слово, начинается на «p…»"
+              explain: "El primer pago es en junio. — Первый платёж в июне."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Ingresó en la universidad a los veinte."
+              ru: "Он поступил в университет в двадцать."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "В итоге вышло сто евро. Al final ___ cien euros."
+              a: "salió por | costó"
+              format: "выражение: 2 слова, начинается на «s…»"
+              explain: "Al final salió por cien euros. — В итоге вышло сто евро."
+            - q: "Он завернул стакан в бумагу. ___ el vaso en papel."
+              a: "Envolvió"
+              format: "одно слово, начинается на «e…»"
+              explain: "Envolvió el vaso en papel. — Он завернул стакан в бумагу."
+            - q: "Хлопок не колется. El ___ no pica."
+              a: "algodón"
+              format: "одно слово, начинается на «a…»"
+              explain: "El algodón no pica. — Хлопок не колется."
+            - q: "Мне поставили двойку. Me han puesto un ___."
+              a: suspenso
+              format: "одно слово, начинается на «s…»"
+              explain: "Me han puesto un suspenso. — Мне поставили двойку."
+
+  - id: ruta
+    kind: reading
+    title: "Los dos lagos"
+    goal: "прочитать описание маршрута и спланировать день"
+    version: 2
+    allow:
+      - el
+      - pueblecito
+      - pueblecitos
+      - la
+      - distancia
+      - distancias
+      - escoba
+      - escobas
+      - "dueña"
+      - "dueñas"
+      - a
+      - partir
+      - de
+      - aparcamiento
+      - aparcamientos
+      - niebla
+      - nieblas
+      - piedra
+      - piedras
+      - aparecer
+      - callado
+      - callados
+      - callada
+      - calladas
+      - cualquier
+      - los
+      - habitantes
+      - gol
+      - vistas
+      - diferencia
+      - principio
+      - turista
+      - tierra
+      - media
+      - dificultad
+      - momento
+      - helados
+      - consejos
+      - lagos
+      - "kilómetros"
+      - cuya
+      - es
+      - fue
+      - son
+      - aparece
+    vocab:
+      - "🏘 la población [поблаθьо́н] — население; населённый пункт :: La población ha bajado. — Население сократилось."
+      - "📏 plano/a [пла́но, пла́на] — плоский, ровный {note: \"El plano — «план, схема».\"} :: El camino es plano. — Дорога ровная."
+      - "🤩 espectacular [эспэктакула́р] — впечатляющий :: Las vistas son espectaculares. — Виды потрясающие."
+      - "🏚 solitario/a [солита́рьо, солита́рья] — одинокий, безлюдный :: Una playa solitaria. — Безлюдный пляж."
+    blocks:
+      - "Страница из путеводителя, который гид написал сам. Продано девять экземпляров."
+      - learn: ["la población", "plano/a", espectacular, "solitario/a"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["la población — население; населённый пункт", "plano/a — плоский, ровный", "espectacular — впечатляющий", "solitario/a — одинокий, безлюдный"]
+      - reading:
+          id: ruta_lagos
+          title: "De un lago a otro"
+          text: |
+            **Distancia:** once kilómetros. **Tiempo:** cinco horas; seis, si le gusta hablar. **Dificultad:** media. El camino empieza en un **pueblecito** cuya **población** es de cuarenta y dos personas y sesenta vacas. Se puede dejar el coche en la plaza, pero no delante de la casa verde: su dueña tiene una escoba y no olvida nada.
+
+            Durante la primera hora, el camino es **plano** y sigue el río. Es el momento en el que todo el mundo dice: «¡Qué fácil!». Guarde esa frase. A partir de la **cascada**, el camino sube por un bosque en el que casi nunca entra el sol. Hay **raíces** en el suelo: mire dónde pone los pies, no el teléfono.
+
+            El primer lago es grande y tiene un aparcamiento **cercano**, así que hay gente, helados y niños. Siga. A cuarenta minutos está el segundo, **solitario**, **rodeado** de piedra gris. Las vistas son **espectaculares**. Es un lugar donde la gente baja la voz sin que nadie se lo pida.
+
+            **Consejos.** Lleve agua, un jersey y a alguien con quien se pueda estar callado. No dé de comer a las vacas: lo saben todo. Si aparece la niebla, siéntese y espere: la niebla se va; los que caminan dentro de ella, también. Y si se pierde, siga a cualquier perro. Los perros de aquí siempre vuelven a cenar.
+          translation: |
+            Расстояние: одиннадцать километров. Время: пять часов; шесть, если любите поговорить. Сложность: средняя. Маршрут начинается в деревушке, население которой — сорок два человека и шестьдесят коров. Машину можно оставить на площади, но не перед зелёным домом: у его хозяйки есть метла, и она ничего не забывает.
+
+            Первый час дорога ровная и идёт вдоль реки. Это тот момент, когда все говорят: «Как легко!» Запомните эту фразу. После водопада тропа поднимается по лесу, куда почти не заглядывает солнце. На земле корни: смотрите под ноги, а не в телефон.
+
+            Первое озеро большое, рядом стоянка, поэтому там люди, мороженое и дети. Идите дальше. В сорока минутах — второе, безлюдное, окружённое серым камнем. Виды потрясающие. Это место, где люди понижают голос, хотя никто их об этом не просит.
+
+            Советы. Возьмите воду, свитер и кого-нибудь, с кем можно помолчать. Не кормите коров: они всё знают. Если появится туман, сядьте и ждите: туман уходит; те, кто идёт в нём, — тоже. А если заблудитесь, идите за любой собакой. Здешние собаки всегда возвращаются к ужину.
+      - table:
+          title: "Слова к маршруту"
+          rows:
+            - ["el pueblecito", "деревушка"]
+            - ["la distancia", "расстояние"]
+            - ["la escoba", "метла"]
+            - ["la dueña", "хозяйка"]
+            - ["a partir de", "начиная с"]
+            - ["el aparcamiento", "стоянка"]
+            - ["la niebla", "туман"]
+            - ["la piedra", "камень"]
+            - [aparecer, "появляться"]
+            - ["callado/a", "молчащий"]
+            - [cualquier, "любой"]
+            - ["los habitantes", "жители"]
+      - choose:
+          title: "Готовы идти?"
+          source: ruta_lagos
+          skill: lugar_b1
+          items:
+            - q: "¿Dónde no hay que aparcar?"
+              options: "Delante de la casa verde. | En la plaza. | En el lago."
+              explain: "No delante de la casa verde."
+            - q: "¿Cuándo empieza la parte difícil?"
+              options: "Después de la cascada. | Al principio. | En el segundo lago."
+              explain: "A partir de la cascada, el camino sube."
+            - q: "¿En qué se diferencia el segundo lago?"
+              options: "Está más tranquilo. | Es más grande. | Tiene aparcamiento."
+              explain: "El segundo, solitario."
+            - q: "¿Qué hay que hacer si hay niebla?"
+              options: "Parar. | Correr. | Gritar."
+              explain: "Siéntese y espere."
+            - q: "¿A quién hay que seguir si uno se pierde?"
+              options: "A un perro. | A una vaca. | A un turista."
+              explain: "Siga a cualquier perro."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Посёлок на сто жителей. Una ___ de cien habitantes."
+              a: "población"
+              format: "одно слово"
+              explain: "Una población de cien habitantes. — Посёлок на сто жителей."
+            - q: "Земля не плоская. La Tierra no es ___."
+              a: plana
+              format: "одно слово"
+              explain: "La Tierra no es plana. — Земля не плоская."
+            - q: "Это был невероятный гол. Fue un gol ___."
+              a: "espectacular | increíble"
+              format: "одно слово"
+              explain: "Fue un gol espectacular. — Это был невероятный гол."
+            - q: "Он человек одинокий. Es un hombre ___."
+              a: solitario
+              format: "одно слово"
+              explain: "Es un hombre solitario. — Он человек одинокий."
+      - write:
+          title: "Соедините"
+          free: true
+          skill: en_el_que
+          rule: none
+          format: "2–3 слова"
+          items:
+            - q: "un bosque ___ no entra el sol (в котором)"
+              a: "en el que | en que | donde"
+              explain: "El bosque → en el que."
+            - q: "alguien ___ se pueda callar (с кем)"
+              a: "con quien | con el que"
+              explain: "Человек → con quien."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "La Tierra no es plana."
+              options: "Земля не плоская. | Земля вращается. | Дорога не ровная."
+              explain: "La Tierra no es plana. — Земля не плоская."
+              noaudio:
+                q: "Что значит «La Tierra no es plana»?"
+                options: "Земля не плоская. | Земля вращается. | Дорога не ровная."
+            - say: "La población ha bajado."
+              options: "Население сократилось. | Население растёт. | Деревня опустела."
+              explain: "La población ha bajado. — Население сократилось."
+              noaudio:
+                q: "Что значит «La población ha bajado»?"
+                options: "Население сократилось. | Население растёт. | Деревня опустела."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Las vistas son espectaculares."
+              ru: "Виды потрясающие."
+
+  - id: vocab_bichos
+    kind: vocab
+    title: "Bichos y mariposas"
+    goal: "рассказать о животных и о том, кто кого укусил"
+    version: 2
+    allow: ["estómago", "pájaro", "pájaros", amarilla, rota, acostumbrada, vuelan, "avión", sopa, "guía", el, la, a, de, los, es]
+    vocab:
+      - "🦋 la mariposa [марипо́са] — бабочка :: Una mariposa amarilla. — Жёлтая бабочка."
+      - "🪲 el bicho [би́чо] — насекомое, букашка; тварь :: ¡Hay un bicho en la sopa! — В супе букашка!"
+      - "🪽 el ala (f) [а́ла ф] — крыло {note: \"Женского рода, но el ala: ударное a, как el agua.\"} :: El pájaro tiene un ala rota. — У птицы сломано крыло."
+      - "🐾 la pata [па́та] — лапа; ножка {note: \"Meter la pata — «сесть в лужу».\"} :: El perro me dio la pata. — Собака дала мне лапу."
+      - "🐀 la rata [ра́та] — крыса :: Vi una rata en el metro. — Я видел в метро крысу."
+      - "🦷 morder [мордэ́р] — кусать {note: \"Чередование: muerdo, muerde.\"} :: Ese perro no muerde. — Эта собака не кусается."
+      - "🥣 alimentar [алимэнта́р] — кормить :: No alimente a los animales. — Не кормите животных."
+      - "🩺 el veterinario / la veterinaria [бэтэрина́рьо, бэтэрина́рья] — ветеринар :: El veterinario le miró la pata. — Ветеринар осмотрел ему лапу."
+    blocks:
+      - "Привал у первого озера. Животных вокруг больше, чем бутербродов. Ненадолго."
+      - learn: ["la mariposa", "el bicho", "el ala (f)", "la pata"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["la mariposa — бабочка", "el bicho — насекомое, букашка; тварь", "el ala (f) — крыло", "la pata — лапа; ножка"]
+      - learn: ["la rata", morder, alimentar, "el veterinario / la veterinaria"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Le dan miedo las ___. — Она боится крыс."
+              options: "ratas | mariposas | bicho"
+              explain: "la rata — крыса."
+            - q: "Me ___ un gato. — Меня укусил кот."
+              options: "mordió | Alimenta | bicho"
+              explain: "morder — кусать."
+            - q: "___ a tres gatos. — Она кормит трёх кошек."
+              options: "Alimenta | mordió | mariposas"
+              explain: "alimentar — кормить."
+            - q: "Mi tía es ___. — Моя тётя — ветеринар."
+              options: "veterinaria | pata | mariposas"
+              explain: "el veterinario / la veterinaria — ветеринар."
+      - dialogue:
+          id: vaca
+          title: "Корова с опытом"
+          lines:
+            - "Tom: ¡Mirad, una mariposa en mi bocadillo! | Смотрите, бабочка на моём бутерброде!"
+            - "Marina: Y una vaca. | И корова."
+            - "Tom: ¿Dónde? | Где?"
+            - "Marina: También en tu bocadillo. | Тоже на твоём бутерброде."
+            - "Guía: No alimenten a los animales, por favor. | Не кормите животных, пожалуйста."
+            - "Tom: ¡No la alimento! ¡Me lo ha quitado! | Я её не кормлю! Она его отняла!"
+            - "Marina: ¿Muerden las vacas? | А коровы кусаются?"
+            - "Guía: No, pero esta es veterinaria. | Нет, но эта — ветеринар."
+            - "Tom: ¿Cómo? | Как это?"
+            - "Guía: Es la vaca de la veterinaria. Está acostumbrada a los bocadillos buenos. | Это корова ветеринарши. Она привыкла к хорошим бутербродам."
+      - choose:
+          title: "Кто съел обед?"
+          source: vaca
+          skill: naturaleza_b1
+          items:
+            - q: "¿Quién se comió el bocadillo de Tom?"
+              options: "Una vaca. | El perro. | Marina."
+              explain: "¡Me lo ha quitado!"
+            - q: "¿Qué prohíbe el guía?"
+              options: "Dar comida a los animales. | Tocar las flores. | Sentarse."
+              explain: "No alimenten a los animales."
+            - q: "¿De quién es la vaca?"
+              options: "De la veterinaria. | Del guía. | De nadie."
+              explain: "Es la vaca de la veterinaria."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "У меня бабочки в животе. Siento ___ en el estómago."
+              a: mariposas
+              format: "одно слово"
+              explain: "Siento mariposas en el estómago. — У меня бабочки в животе."
+            - q: "Крылья самолёта. Las ___ del avión."
+              a: alas
+              format: "одно слово"
+              explain: "Las alas del avión. — Крылья самолёта."
+            - q: "У стола не хватает ножки. A la mesa le falta una ___."
+              a: pata
+              format: "одно слово"
+              explain: "A la mesa le falta una pata. — У стола не хватает ножки."
+            - q: "Меня укусил кот. Me ___ un gato."
+              a: "mordió"
+              format: "одно слово"
+              explain: "Me mordió un gato. — Меня укусил кот."
+      - write:
+          title: "Одним словом"
+          free: true
+          skill: naturaleza_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Con ellas vuelan los pájaros: las ___."
+              a: alas
+              explain: "Крылья — las alas."
+            - q: "El médico de los animales: el ___."
+              a: veterinario
+              explain: "Ветеринар — el veterinario."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "A la mesa le falta una pata."
+              options: "У стола не хватает ножки. | Стол слишком тяжёлый. | Собака сидит под столом."
+              explain: "A la mesa le falta una pata. — У стола не хватает ножки."
+              noaudio:
+                q: "Что значит «A la mesa le falta una pata»?"
+                options: "У стола не хватает ножки. | Стол слишком тяжёлый. | Собака сидит под столом."
+            - say: "Ese perro no muerde."
+              options: "Эта собака не кусается. | Собака укусила меня. | Не трогай эту собаку."
+              explain: "Ese perro no muerde. — Эта собака не кусается."
+              noaudio:
+                q: "Что значит «Ese perro no muerde»?"
+                options: "Эта собака не кусается. | Собака укусила меня. | Не трогай эту собаку."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "¡Hay un bicho en la sopa!"
+              ru: "В супе букашка!"
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "No alimente a los animales."
+              ru: "Не кормите животных."
+
+  - id: escucha_plantas
+    kind: practice
+    supplemental: true
+    title: "На слух · Растения и животные"
+    goal: "узнать на слух слова о живой природе"
+    version: 2
+    allow: [cero, camping, caballos, enorme, el, la, a, de, "avión", en, da, las, dan, comer, al, estamos, junto, es]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Me miró por encima de las gafas."
+              options: "Он посмотрел на меня поверх очков. | Сейчас два градуса ниже нуля. | Это дикое животное, а не кот."
+              explain: "Me miró por encima de las gafas. — Он посмотрел на меня поверх очков."
+              noaudio:
+                q: "Что значит «Me miró por encima de las gafas»?"
+                options: "Он посмотрел на меня поверх очков. | Сейчас два градуса ниже нуля. | Это дикое животное, а не кот."
+            - say: "La raíz del problema."
+              options: "Корень проблемы. | Площадь огромная. | Крылья самолёта."
+              explain: "La raíz del problema. — Корень проблемы."
+              noaudio:
+                q: "Что значит «La raíz del problema»?"
+                options: "Корень проблемы. | Площадь огромная. | Крылья самолёта."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Tomates del huerto."
+              q: "Tomates del ___."
+              a: huerto
+              format: "одно слово"
+              noaudio:
+                q: "Помидоры с огорода. Tomates del ___."
+                a: huerto
+                format: "одно слово"
+              explain: "Tomates del huerto. — Помидоры с огорода."
+            - say: "Estamos a dos grados por debajo de cero."
+              q: "Estamos a dos grados por ___ de cero."
+              a: debajo
+              format: "одно слово"
+              noaudio:
+                q: "Сейчас два градуса ниже нуля. Estamos a dos grados por ___ de cero."
+                a: debajo
+                format: "одно слово"
+              explain: "Estamos a dos grados por debajo de cero. — Сейчас два градуса ниже нуля."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "Se paró en medio de la calle."
+              q: "Какое слово прозвучало?"
+              options: "medio | alas | encima"
+              noaudio:
+                q: "Он остановился посреди улицы. Se paró en ___ de la calle."
+                options: "medio | alas | encima"
+              explain: "Se paró en medio de la calle. — Он остановился посреди улицы."
+            - say: "Le dan miedo las ratas."
+              q: "Какое слово прозвучало?"
+              options: "ratas | raíz | salvaje"
+              noaudio:
+                q: "Она боится крыс. Le dan miedo las ___."
+                options: "ratas | raíz | salvaje"
+              explain: "Le dan miedo las ratas. — Она боится крыс."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "El camping se ubica junto al río."
+              options: "Кемпинг расположен у реки. | Она кормит трёх кошек. | Сейчас два градуса ниже нуля."
+              explain: "El camping se ubica junto al río. — Кемпинг расположен у реки."
+              noaudio:
+                q: "Что значит «El camping se ubica junto al río»?"
+                options: "Кемпинг расположен у реки. | Она кормит трёх кошек. | Сейчас два градуса ниже нуля."
+            - say: "Las alas del avión."
+              options: "Крылья самолёта. | Она боится крыс. | Помидоры с огорода."
+              explain: "Las alas del avión. — Крылья самолёта."
+              noaudio:
+                q: "Что значит «Las alas del avión»?"
+                options: "Крылья самолёта. | Она боится крыс. | Помидоры с огорода."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Alimenta a tres gatos."
+              q: "___ a tres gatos."
+              a: "Alimenta"
+              format: "одно слово"
+              noaudio:
+                q: "Она кормит трёх кошек. ___ a tres gatos."
+                a: "Alimenta | Da de comer"
+                format: "одно слово"
+              explain: "Alimenta a tres gatos. — Она кормит трёх кошек."
+            - say: "La plaza es inmensa."
+              q: "La plaza es ___."
+              a: inmensa
+              format: "одно слово"
+              noaudio:
+                q: "Площадь огромная. La plaza es ___."
+                a: "inmensa | enorme"
+                format: "одно слово"
+              explain: "La plaza es inmensa. — Площадь огромная."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Caballos salvajes."
+              a: "Caballos salvajes"
+              explain: "Caballos salvajes. — Дикие лошади."
+              noaudio:
+                q: "Напишите по-испански: «Дикие лошади»."
+                a: "Caballos salvajes"
+            - say: "Vi una rata en el metro."
+              a: "Vi una rata en el metro"
+              explain: "Vi una rata en el metro. — Я видел в метро крысу."
+              noaudio:
+                q: "Напишите по-испански: «Я видел в метро крысу»."
+                a: "Vi una rata en el metro"
+
+  - id: vocab_costa
+    kind: vocab
+    title: "La orilla y el fondo"
+    goal: "описать берег моря"
+    version: 2
+    allow: [bota, "azúcar", portugal, madera, clima, hunde, transparente, isla, termo, trueno, barco, el, la, a, de, es, "será"]
+    vocab:
+      - "🏖 la orilla [ори́йа] — берег, кромка воды :: Paseamos por la orilla. — Мы гуляем по берегу."
+      - "⚓️ la bahía [баи́а] — бухта, залив :: El barco entró en la bahía. — Корабль вошёл в бухту."
+      - "🪸 el fondo [фо́ндо] — дно; глубина {note: \"En el fondo — «в глубине души».\"} :: Se ve el fondo. — Видно дно."
+      - "🕳 hondo/a [о́ндо, о́нда] — глубокий :: Aquí el agua es muy honda. — Здесь очень глубоко."
+      - "🗾 la península [пэни́нсула] — полуостров :: España y Portugal están en la misma península. — Испания и Португалия на одном полуострове."
+      - "🛟 flotar [флота́р] — держаться на воде, плавать :: La madera flota. — Дерево не тонет."
+      - "🫒 mediterráneo/a [мэдитэрра́нэо, мэдитэрра́нэа] — средиземноморский {note: \"El Mediterráneo — Средиземное море.\"} :: Clima mediterráneo. — Средиземноморский климат."
+      - "👁 visible, invisible [биси́бле имбиси́бле] — видимый, невидимый {forms: [visible, invisible, visibles, invisibles]} :: La isla es visible desde aquí. — Отсюда остров виден."
+    blocks:
+      - "На третий день — море: от гор до него час. Том впервые за неделю снял ботинки."
+      - learn: ["la orilla", "la bahía", "el fondo", "hondo/a"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["la orilla — берег, кромка воды", "la bahía — бухта, залив", "el fondo — дно; глубина", "hondo/a — глубокий"]
+      - learn: ["la península", flotar, "mediterráneo/a", "visible, invisible"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Un pueblo de la ___. — Деревня на полуострове."
+              options: "península | bahía | fondo"
+              explain: "la península — полуостров."
+            - q: "Un zapato ___ en el agua. — На воде плавал ботинок."
+              options: "flotaba | fondo | península"
+              explain: "flotar — держаться на воде, плавать."
+            - q: "La cocina ___. — Средиземноморская кухня."
+              options: "mediterránea | hondo | flotaba"
+              explain: "mediterráneo/a — средиземноморский."
+            - q: "Se siente ___. — Он чувствует себя невидимкой."
+              options: "invisible | flotaba | fondo"
+              explain: "visible, invisible — видимый, невидимый."
+      - dialogue:
+          id: bota
+          title: "Ботинок"
+          lines:
+            - "Tom: ¡Qué maravilla! ¿Está honda? | Какая красота! Тут глубоко?"
+            - "Marina: Se ve el fondo. | Дно видно."
+            - "Tom: ¿Qué es eso que flota? | А что это плавает?"
+            - "Marina: Una bota. | Ботинок."
+            - "Tom: ¿De quién será? | Чей же?"
+            - "Marina: Es igual que la tuya. | Такой же, как твой."
+            - "Tom: La mía está en la orilla. | Мой на берегу."
+            - "Marina: Una. | Один."
+            - "Tom: … ¿Y la otra? | … А второй?"
+            - "Marina: En medio de la bahía. Con Trueno. | Посреди бухты. С Труэно."
+      - choose:
+          title: "Что уплыло?"
+          source: bota
+          skill: lugar_b1
+          items:
+            - q: "¿Cómo está el agua?"
+              options: "Transparente. | Sucia. | Muy fría."
+              explain: "Se ve el fondo."
+            - q: "¿Qué se ha llevado el perro?"
+              options: "Una bota de Tom. | El termo. | Un pez."
+              explain: "Es igual que la tuya… Con Trueno."
+            - q: "¿Dónde está la otra bota?"
+              options: "En la playa. | En el fondo. | En el coche."
+              explain: "La mía está en la orilla."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Другой берег реки. La otra ___ del río."
+              a: orilla
+              format: "одно слово"
+              explain: "La otra orilla del río. — Другой берег реки."
+            - q: "На дне стакана остался сахар. En el ___ del vaso quedaba azúcar."
+              a: fondo
+              format: "одно слово"
+              explain: "En el fondo del vaso quedaba azúcar. — На дне стакана остался сахар."
+            - q: "Глубокая тарелка. Un plato ___."
+              a: hondo
+              format: "одно слово"
+              explain: "Un plato hondo. — Глубокая тарелка."
+            - q: "На воде плавал ботинок. Un zapato ___ en el agua."
+              a: flotaba
+              format: "одно слово"
+              explain: "Un zapato flotaba en el agua. — На воде плавал ботинок."
+      - write:
+          title: "Одним словом"
+          free: true
+          skill: lugar_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "No se hunde: ___."
+              a: flota
+              explain: "Держится на воде — flota."
+            - q: "No se ve: es ___."
+              a: invisible
+              explain: "Невидимый — invisible."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "En el fondo del vaso quedaba azúcar."
+              options: "На дне стакана остался сахар. | Стакан упал на пол. | В стакане нет сахара."
+              explain: "En el fondo del vaso quedaba azúcar. — На дне стакана остался сахар."
+              noaudio:
+                q: "Что значит «En el fondo del vaso quedaba azúcar»?"
+                options: "На дне стакана остался сахар. | Стакан упал на пол. | В стакане нет сахара."
+            - say: "España y Portugal están en la misma península."
+              options: "Испания и Португалия на одном полуострове. | Португалия меньше Испании. | Между ними граница."
+              explain: "España y Portugal están en la misma península. — Испания и Португалия на одном полуострове."
+              noaudio:
+                q: "Что значит «España y Portugal están en la misma península»?"
+                options: "Испания и Португалия на одном полуострове. | Португалия меньше Испании. | Между ними граница."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "El barco entró en la bahía."
+              ru: "Корабль вошёл в бухту."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Clima mediterráneo."
+              ru: "Средиземноморский климат."
+
+  - id: repaso_3
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · носок · химия"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [la, a, de, los, rota, en, un, "está", leotardos, "lápiz", "salió", llamar, lo, "página", es, son, soy]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Soy un chico normal y corriente."
+              options: "Я самый обычный парень. | Это внизу страницы. | Он вышел на улицу в трусах."
+              explain: "Soy un chico normal y corriente. — Я самый обычный парень."
+              noaudio:
+                q: "Что значит «Soy un chico normal y corriente»?"
+                options: "Я самый обычный парень. | Это внизу страницы. | Он вышел на улицу в трусах."
+            - say: "No me gusta llamar la atención."
+              options: "Не люблю привлекать внимание. | Мы заказали это в интернете. | Мне нужен сертификат об уровне."
+              explain: "No me gusta llamar la atención. — Не люблю привлекать внимание."
+              noaudio:
+                q: "Что значит «No me gusta llamar la atención»?"
+                options: "Не люблю привлекать внимание. | Мы заказали это в интернете. | Мне нужен сертификат об уровне."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Мне нужен сертификат об уровне. Necesito un ___ de nivel."
+              a: certificado
+              format: "одно слово, начинается на «c…»"
+              explain: "Necesito un certificado de nivel. — Мне нужен сертификат об уровне."
+            - q: "Мы заказали это в интернете. Lo ___ por internet."
+              a: "encargamos | pedimos"
+              format: "одно слово, начинается на «e…»"
+              explain: "Lo encargamos por internet. — Мы заказали это в интернете."
+            - q: "Какой у тебя любимый предмет? ¿Cuál es tu ___ preferida?"
+              a: materia
+              format: "одно слово, начинается на «m…»"
+              explain: "¿Cuál es tu materia preferida? — Какой у тебя любимый предмет?"
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "La punta del lápiz está rota."
+              ru: "Кончик карандаша сломан."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Колготки чёрные. Los ___ son negros."
+              a: "pantis | leotardos"
+              format: "одно слово, начинается на «p…»"
+              explain: "Los pantis son negros. — Колготки чёрные."
+            - q: "На химии я сжёг стол. En ___ quemé una mesa."
+              a: "Química"
+              format: "одно слово, начинается на «q…»"
+              explain: "En Química quemé una mesa. — На химии я сжёг стол."
+            - q: "Это внизу страницы. Está en la parte ___ de la página."
+              a: inferior
+              format: "одно слово, начинается на «i…»"
+              explain: "Está en la parte inferior de la página. — Это внизу страницы."
+            - q: "Он вышел на улицу в трусах. Salió a la calle en ___."
+              a: calzoncillos
+              format: "одно слово, начинается на «c…»"
+              explain: "Salió a la calle en calzoncillos. — Он вышел на улицу в трусах."
+
+  - id: vocab_acuario
+    kind: vocab
+    title: "Del loro al tiburón"
+    goal: "назвать животных, которых не встретишь в горах"
+    version: 2
+    allow: [submarino, aplaude, "aplaudía", vela, juguete, izquierda, "escupió", metros, millones, anterior, "nadé", huevo, "guía", el, la, a, de, era, es]
+    vocab:
+      - "🐠 el acuario [акуа́рьо] — аквариум, океанариум :: El acuario abre a las diez. — Океанариум открывается в десять."
+      - "🦈 el tiburón [тибуро́н] — акула :: El tiburón nunca deja de moverse. — Акула никогда не перестаёт двигаться."
+      - "🦭 la foca [фо́ка] — тюлень :: La foca aplaude. — Тюлень хлопает."
+      - "🦜 el loro [ло́ро] — попугай :: El loro repite todo. — Попугай всё повторяет."
+      - "🦕 el dinosaurio [диноса́урьо] — динозавр :: Un huevo de dinosaurio. — Яйцо динозавра."
+      - "🦙🔥 la llama [йа́ма] — лама; пламя :: La llama me escupió. — Лама в меня плюнула."
+    blocks:
+      - "Дождь. План Б: аквариум. Пабло читает таблички вслух, будто он экскурсовод."
+      - learn: ["el acuario", "el tiburón", "la foca"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["el acuario — аквариум, океанариум", "el tiburón — акула", "la foca — тюлень"]
+      - learn: ["el loro", "el dinosaurio", "la llama"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["el loro — попугай", "el dinosaurio — динозавр", "la llama — лама; пламя"]
+      - text:
+          id: podlodka
+          text: "На табличке у входа: **el submarino** — «подводная лодка», буквально «подморская»."
+      - dialogue:
+          id: acuario_d
+          title: "Экскурсия Пабло"
+          lines:
+            - "Pablo: A su derecha, un tiburón de tres metros. | Справа от вас — трёхметровая акула."
+            - "Ana: Eso es un submarino de juguete. | Это игрушечная подводная лодка."
+            - "Pablo: A la izquierda, una foca. | Слева — тюлень."
+            - "Ana: Ese es el director del acuario. Está limpiando. | Это директор океанариума. Он моет стекло."
+            - "Pablo: Y este es el loro con el que hablé ayer. | А это попугай, с которым я вчера говорил."
+            - "Ana: Hemos llegado hoy, Pablo. | Мы приехали сегодня, Пабло."
+            - "Pablo: Entonces, ¿con quién hablé ayer? | А с кем же я тогда вчера говорил?"
+            - "Tom: Conmigo. Llevaba el impermeable verde. | Со мной. На мне был зелёный дождевик."
+      - choose:
+          title: "Кто есть кто?"
+          source: acuario_d
+          skill: naturaleza_b1
+          items:
+            - q: "¿Qué era el «tiburón»?"
+              options: "Un juguete. | Un pez. | Una foto."
+              explain: "Es un submarino de juguete."
+            - q: "¿Qué hacía el director?"
+              options: "Limpiaba. | Aplaudía. | Dormía."
+              explain: "Está limpiando."
+            - q: "¿Con quién habló Pablo el día anterior?"
+              options: "Con Tom. | Con un loro. | Con el guía."
+              explain: "Conmigo. Llevaba el impermeable verde."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "У меня в гостиной аквариум. Tengo un ___ en el salón."
+              a: acuario
+              format: "одно слово"
+              explain: "Tengo un acuario en el salón. — У меня в гостиной аквариум."
+            - q: "Я плавал с акулами. Nadé con ___."
+              a: tiburones
+              format: "одно слово"
+              explain: "Nadé con tiburones. — Я плавал с акулами."
+            - q: "Он трещит без умолку. Habla como un ___."
+              a: loro
+              format: "одно слово"
+              explain: "Habla como un loro. — Он трещит без умолку."
+            - q: "Мой начальник — динозавр. Mi jefe es un ___."
+              a: dinosaurio
+              format: "одно слово"
+              explain: "Mi jefe es un dinosaurio. — Мой начальник — динозавр."
+      - write:
+          title: "Кто это?"
+          free: true
+          skill: naturaleza_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Es verde y repite lo que dices: un ___."
+              a: loro
+              explain: "Попугай — el loro."
+            - q: "Vivió hace millones de años: un ___."
+              a: dinosaurio
+              explain: "Динозавр — el dinosaurio."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Las focas duermen en la playa."
+              options: "Тюлени спят на пляже. | Тюлени любят рыбу. | На пляже никого нет."
+              explain: "Las focas duermen en la playa. — Тюлени спят на пляже."
+              noaudio:
+                q: "Что значит «Las focas duermen en la playa»?"
+                options: "Тюлени спят на пляже. | Тюлени любят рыбу. | На пляже никого нет."
+            - say: "La llama de la vela."
+              options: "Пламя свечи. | Ламе стало холодно. | Свеча погасла."
+              explain: "La llama de la vela. — Пламя свечи."
+              noaudio:
+                q: "Что значит «La llama de la vela»?"
+                options: "Пламя свечи. | Ламе стало холодно. | Свеча погасла."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "La llama me escupió."
+              ru: "Лама в меня плюнула."
+
+  - id: cueva
+    kind: reading
+    title: "La cueva que encontró el perro"
+    goal: "прочитать рассказ и понять, чья это пещера"
+    version: 2
+    allow:
+      - de
+      - pronto
+      - el
+      - ladrido
+      - ladridos
+      - agujero
+      - agujeros
+      - apenas
+      - caber
+      - la
+      - linterna
+      - linternas
+      - mantel
+      - manteles
+      - "página"
+      - "páginas"
+      - pastor
+      - pastores
+      - firma
+      - firmas
+      - firmar
+      - cura
+      - curas
+      - vinagre
+      - vinagres
+      - escoba
+      - escobas
+      - cuaderno
+      - cuadernos
+      - "francés"
+      - bota
+      - mapa
+      - mochilas
+      - invitado
+      - llena
+      - nota
+      - termo
+      - trueno
+      - aurelio
+      - recuerdos
+      - lleno
+      - botella
+      - "guía"
+      - cual
+      - cuyo
+      - cuya
+      - a
+      - los
+      - media
+      - izquierda
+      - era
+      - es
+      - fuimos
+      - soy
+      - "cabía"
+    blocks:
+      - "Последний день. На обратном пути Труэно пропал. Ана записала, что было дальше."
+      - reading:
+          id: cueva_trueno
+          title: "La cueva que encontró el perro"
+          text: |
+            Lo llamamos durante media hora. Nada. De pronto oímos un ladrido, pero no venía de la derecha, ni de la izquierda: venía de **por debajo de** nuestros pies. Detrás de un **arbusto**, entre las **raíces** de un árbol, había un agujero por el que apenas cabía una persona. Pablo dijo: «Yo cuido las mochilas».
+
+            Entramos de uno en uno. Era una **cueva** seca, no muy **honda**. El guía encendió la linterna y nadie dijo nada. En medio de la cueva había una mesa. Una mesa de verdad, con cuatro **patas** y un mantel. Dos sillas, una botella, dos vasos y un cuaderno. Trueno dormía en una de las sillas, como si… no, sin «como si»: estaba en su casa.
+
+            En la primera página ponía: «Me llamo Aurelio. Soy pastor. Esta es la mesa en la que como cuando llueve. A quien llegue hasta aquí: siéntese, está invitado. El que se acabe el vino, que traiga otro. 1961». Debajo había firmas. Una mujer **cuyo** nombre no se leía. Dos franceses que se habían perdido. Un cura. Un niño que solo escribió: «Mi padre no sabe que estoy aquí».
+
+            «Ese soy yo», dijo el guía. Tenía ocho años y había seguido a un perro que también se llamaba Trueno. «Aquí todos los perros se llaman Trueno», explicó. Aurelio, el pastor, tiene noventa y cuatro años y vive en la casa verde con su hija, la de la escoba.
+
+            Firmamos. En la botella quedaba algo; Tom lo probó y dijo que era vinagre con recuerdos. Dejamos el **termo** en la mesa, lleno. Por la tarde fuimos a ver a Aurelio. Le contamos todo. Nos escuchó con los ojos cerrados y solo hizo una pregunta: «¿Habéis lavado los vasos?».
+          translation: |
+            Мы звали его полчаса. Ничего. Вдруг услышали лай, но он шёл не справа и не слева: он шёл из-под наших ног. За кустом, между корнями дерева, была дыра, в которую едва мог пролезть человек. Пабло сказал: «Я постерегу рюкзаки».
+
+            Мы входили по одному. Пещера была сухая, не очень глубокая. Гид зажёг фонарь, и никто ничего не сказал. Посреди пещеры стоял стол. Настоящий, на четырёх ножках и со скатертью. Два стула, бутылка, два стакана и тетрадь. Труэно спал на одном из стульев — он явно был дома.
+
+            На первой странице было написано: «Меня зовут Аурелио. Я пастух. За этим столом я ем, когда идёт дождь. Тому, кто дойдёт сюда: садитесь, вы приглашены. Кто допьёт вино, пусть принесёт другое. 1961». Ниже стояли подписи. Женщина, имени которой было не разобрать. Два француза, которые заблудились. Священник. Мальчик, который написал только: «Папа не знает, что я здесь».
+
+            «Это я», — сказал гид. Ему было восемь, и он пошёл за собакой, которую тоже звали Труэно. «Здесь всех собак зовут Труэно», — объяснил он. Пастуху Аурелио девяносто четыре года, и живёт он в зелёном доме с дочерью, той самой, с метлой.
+
+            Мы расписались. В бутылке что-то оставалось; Том попробовал и сказал, что это уксус с воспоминаниями. Мы оставили на столе термос, полный. Вечером пошли к Аурелио. Рассказали ему всё. Он слушал с закрытыми глазами и задал только один вопрос: «А стаканы вы помыли?»
+      - table:
+          title: "Слова к рассказу"
+          rows:
+            - ["de pronto", "вдруг"]
+            - ["el ladrido", "лай"]
+            - ["el agujero", "дыра"]
+            - [apenas, "едва"]
+            - [caber, "помещаться (cabía)"]
+            - ["la linterna", "фонарь"]
+            - ["el mantel", "скатерть"]
+            - ["la página", "страница"]
+            - ["el pastor", "пастух"]
+            - ["la firma", "подпись"]
+            - [firmar, "подписывать"]
+            - ["el cura", "священник"]
+            - ["el vinagre", "уксус"]
+            - ["la escoba", "метла"]
+            - ["el cuaderno", "тетрадь"]
+            - ["francés", "француз"]
+      - choose:
+          title: "Чья это пещера?"
+          source: cueva_trueno
+          skill: en_el_que
+          items:
+            - q: "¿Cómo encontraron la cueva?"
+              options: "Oyeron al perro. | La vieron en el mapa. | Los llevó el guía."
+              explain: "Oímos un ladrido… de por debajo de nuestros pies."
+            - q: "¿Para qué usaba Aurelio la cueva?"
+              options: "Para comer cuando llovía. | Para dormir. | Para guardar vacas."
+              explain: "Es la mesa en la que como cuando llueve."
+            - q: "¿Qué pide la nota?"
+              options: "Traer vino si se termina. | No entrar. | Lavar los vasos."
+              explain: "El que se acabe el vino, que traiga otro."
+            - q: "¿Quién era el niño del cuaderno?"
+              options: "El guía. | El hijo de Aurelio. | Un francés."
+              explain: "«Ese soy yo», dijo el guía."
+            - q: "¿Qué dejaron los amigos en la cueva?"
+              options: "El termo. | Una bota. | El vino."
+              explain: "Dejamos el termo en la mesa, lleno."
+      - write:
+          title: "Соедините"
+          free: true
+          skill: en_el_que
+          rule: none
+          format: "2–3 слова"
+          items:
+            - q: "un agujero ___ apenas cabía una persona (через который)"
+              a: "por el que | por el cual | por donde"
+              explain: "El agujero → por el que."
+            - q: "la hija ___ vive Aurelio (с которой)"
+              a: "con la que | con quien"
+              explain: "La hija → con la que / con quien."
+      - write:
+          title: "Чьё имя?"
+          free: true
+          skill: cuyo
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "una mujer ___ nombre no se leía"
+              a: cuyo
+              explain: "Nombre → cuyo."
+      - choose:
+          title: "Послушайте"
+          free: true
+          skill: en_el_que
+          rule: none
+          items:
+            - say: "Es la mesa en la que como."
+              options: "За этим столом я ем. | Стол такой, как я просил. | Я ем на этом стуле."
+              explain: "En la que — за которым."
+              noaudio:
+                q: "Что значит «Es la mesa en la que como»?"
+                options: "За этим столом я ем. | Стол такой, как я просил. | Я ем на этом стуле."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          skill: cuyo
+          rule: none
+          items:
+            - es: "Vimos a un pastor cuyo perro dormía."
+              ru: "Мы видели пастуха, собака которого спала."
+              extra: [cuya]
+
+  - id: escucha_costa
+    kind: practice
+    supplemental: true
+    title: "На слух · Море и океанариум"
+    goal: "узнать на слух слова о море и животных"
+    version: 2
+    allow: [madera, el, la, a, de, gol, "azúcar", vela, "nadé", en, con, un, dinosaurio, fondo, es, fue]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Mi jefe es un dinosaurio."
+              options: "Мой начальник — динозавр. | Деревня на полуострове. | На воде плавал ботинок."
+              explain: "Mi jefe es un dinosaurio. — Мой начальник — динозавр."
+              noaudio:
+                q: "Что значит «Mi jefe es un dinosaurio»?"
+                options: "Мой начальник — динозавр. | Деревня на полуострове. | На воде плавал ботинок."
+            - say: "Nadé con tiburones."
+              options: "Я плавал с акулами. | Он человек одинокий. | Глубокая тарелка."
+              explain: "Nadé con tiburones. — Я плавал с акулами."
+              noaudio:
+                q: "Что значит «Nadé con tiburones»?"
+                options: "Я плавал с акулами. | Он человек одинокий. | Глубокая тарелка."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Una bahía tranquila."
+              q: "Una ___ tranquila."
+              a: "bahía"
+              format: "одно слово"
+              noaudio:
+                q: "Тихая бухта. Una ___ tranquila."
+                a: "bahía"
+                format: "одно слово"
+              explain: "Una bahía tranquila. — Тихая бухта."
+            - say: "Un pueblo de la península."
+              q: "Un pueblo de la ___."
+              a: "península"
+              format: "одно слово"
+              noaudio:
+                q: "Деревня на полуострове. Un pueblo de la ___."
+                a: "península"
+                format: "одно слово"
+              explain: "Un pueblo de la península. — Деревня на полуострове."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "La llama de la vela."
+              q: "Какое слово прозвучало?"
+              options: "llama | bahía | fondo"
+              noaudio:
+                q: "Пламя свечи. La ___ de la vela."
+                options: "llama | bahía | fondo"
+              explain: "La llama de la vela. — Пламя свечи."
+            - say: "En el fondo del vaso quedaba azúcar."
+              q: "Какое слово прозвучало?"
+              options: "fondo | bahía | llama"
+              noaudio:
+                q: "На дне стакана остался сахар. En el ___ del vaso quedaba azúcar."
+                options: "fondo | bahía | llama"
+              explain: "En el fondo del vaso quedaba azúcar. — На дне стакана остался сахар."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Fue un gol espectacular."
+              options: "Это был невероятный гол. | На воде плавал ботинок. | Средиземноморская кухня."
+              explain: "Fue un gol espectacular. — Это был невероятный гол."
+              noaudio:
+                q: "Что значит «Fue un gol espectacular»?"
+                options: "Это был невероятный гол. | На воде плавал ботинок. | Средиземноморская кухня."
+            - say: "Es un hombre solitario."
+              options: "Он человек одинокий. | Глубокая тарелка. | Я плавал с акулами."
+              explain: "Es un hombre solitario. — Он человек одинокий."
+              noaudio:
+                q: "Что значит «Es un hombre solitario»?"
+                options: "Он человек одинокий. | Глубокая тарелка. | Я плавал с акулами."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "La cocina mediterránea."
+              q: "La cocina ___."
+              a: "mediterránea"
+              format: "одно слово"
+              noaudio:
+                q: "Средиземноморская кухня. La cocina ___."
+                a: "mediterránea"
+                format: "одно слово"
+              explain: "La cocina mediterránea. — Средиземноморская кухня."
+            - say: "Se siente invisible."
+              q: "Se siente ___."
+              a: invisible
+              format: "одно слово"
+              noaudio:
+                q: "Он чувствует себя невидимкой. Se siente ___."
+                a: invisible
+                format: "одно слово"
+              explain: "Se siente invisible. — Он чувствует себя невидимкой."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Se ve el fondo."
+              a: "Se ve el fondo"
+              explain: "Se ve el fondo. — Видно дно."
+              noaudio:
+                q: "Напишите по-испански: «Видно дно»."
+                a: "Se ve el fondo"
+            - say: "La madera flota."
+              a: "La madera flota"
+              explain: "La madera flota. — Дерево не тонет."
+              noaudio:
+                q: "Напишите по-испански: «Дерево не тонет»."
+                a: "La madera flota"
+
+  - id: escribe
+    kind: practice
+    title: "Un lugar al que vuelvo"
+    goal: "описать место, куда вы возвращаетесь"
+    version: 2
+    allow: ["único", nadar, compartimos, luz, levantado, sonidos, cuyo, cuya, cuyos, cuyas, el, la, a, de, los, es, "sé"]
+    blocks:
+      - "У каждого есть место, дорогу к которому не нужно искать."
+      - table:
+          id: lugar_plan
+          title: "План описания"
+          rows:
+            - ["где", "Está en el noroeste, a dos horas de la frontera."]
+            - ["что вокруг", "Está rodeado de colinas en las que no vive nadie."]
+            - ["кто там", "Hay un hombre cuyo perro me conoce."]
+            - ["звуки и запахи", "A lo lejos se oye un tren."]
+            - ["зачем туда", "Es el lugar al que voy cuando no sé qué hacer."]
+      - choose:
+          title: "Как точнее?"
+          skill: en_el_que
+          rule: lugar_plan
+          items:
+            - q: "Озеро, в котором я научился плавать."
+              options: "el lago en el que aprendí a nadar | el lago que aprendí a nadar | el lago cuyo aprendí a nadar"
+              explain: "Nadar en → en el que."
+            - q: "Деревня, название которой никто не помнит."
+              options: "un pueblo cuyo nombre nadie recuerda | un pueblo que nombre nadie recuerda | un pueblo cuya nombre nadie recuerda"
+              explain: "Nombre → cuyo."
+      - write:
+          title: "Допишите"
+          skill: lugar_b1
+          rule: lugar_plan
+          format: "одно слово"
+          items:
+            - q: "Está ___ de montañas. (окружён)"
+              a: rodeado
+              explain: "Rodeado de."
+            - q: "A lo ___ se ve el mar. (вдали)"
+              a: lejos
+              explain: "A lo lejos."
+      - build:
+          title: "Соберите фразу"
+          skill: en_el_que
+          rule: none
+          items:
+            - es: "Es el sitio al que siempre vuelvo."
+              ru: "Это место, куда я всегда возвращаюсь."
+              extra: [quien]
+      - compose:
+          title: "Ваше место"
+          skill: [en_el_que, cuyo, lugar_b1]
+          rule: none
+          items:
+            - q: "Опишите место, куда вы возвращаетесь, 80–110 слов: где оно · что вокруг и что видно вдали · кто или что там живёт · что там было однажды · почему вы туда возвращаетесь."
+              format: "Hay un lugar al que…"
+              words: [55, 170]
+              sentences: 5
+              checks:
+                - label: "который с предлогом"
+                  re: "\\b((en|con|de|por|para|a|desde|sin) (el|la|los|las) que|(del|al) que|(con|de|a|para) quien(es)?)\\b"
+                - label: "donde или cuyo"
+                  re: "\\b(donde|cuyo|cuya|cuyos|cuyas)\\b"
+                - label: "где находится"
+                  any: [norte, sur, noroeste, lejos, cerca, orilla, medio, encima, debajo, rodeado, rodeada, situado, situada, junto]
+                - label: "природа"
+                  any: ["río", mar, lago, bosque, "montaña", "montañas", colina, cascada, playa, "árbol", "árboles", huerto, sierra, "bahía", hojas]
+                - label: "почему"
+                  any: [porque, "por eso", para]
+              sample: "Hay un lugar al que vuelvo cada verano: la casa de mi abuela, en medio de un bosque. Está rodeada de árboles cuyas raíces han levantado el camino. A lo lejos se oye un tren, siempre a la misma hora. Allí vive un gato que no es de nadie y con el que compartimos el desayuno. Una vez, cuando tenía seis años, me perdí y me encontró él. Ya no hay luz ni agua caliente, pero vuelvo porque es el único sitio en el que nadie me pregunta qué voy a hacer mañana."
+              sample_ru: "Есть место, куда я возвращаюсь каждое лето: дом бабушки посреди леса. Он окружён деревьями, корни которых приподняли тропинку. Вдали слышен поезд, всегда в один и тот же час. Там живёт ничей кот, с которым мы делим завтрак. Однажды, когда мне было шесть, я заблудилась, и нашёл меня он. Там уже нет ни света, ни горячей воды, но я возвращаюсь: это единственное место, где никто не спрашивает, что я буду делать завтра."
+
+  - id: drill
+    kind: practice
+    title: "El que, quien, cuyo"
+    goal: "закрепить «который» во всех видах"
+    version: 2
+    allow: [dura, "confío", quienes, cuyo, cuya, cuyas, el, la, a, de, los, en, con, las, tengo, un, quien, que, hojas, verbo, era, es, son]
+    blocks:
+      - review:
+          title: "Вспомним"
+          skills: [no_se_si, verbo_prep, recordar_acordarse]
+          n: 3
+      - choose:
+          title: "Выберите"
+          skill: en_el_que
+          rule: none
+          items:
+            - q: "La cama en ___ dormí era muy dura."
+              options: "la que | el que | quien"
+              explain: "La cama → la que."
+            - q: "Es una persona en ___ confío."
+              options: "quien | que la | cuya"
+              explain: "Человек → en quien."
+            - q: "Un país ___ frontera es un río."
+              options: "cuya | que | cuyo"
+              explain: "Frontera → cuya."
+      - write:
+          title: "Соедините"
+          skill: en_el_que
+          rule: none
+          format: "2–3 слова"
+          items:
+            - q: "Es la película. Lloré con la película. → Es la película ___ lloré."
+              a: "con la que"
+              explain: "La película → con la que."
+            - q: "Son los vecinos. Te hablé de los vecinos. → Son los vecinos ___ te hablé."
+              a: "de los que | de quienes"
+              explain: "Los vecinos → de los que."
+      - write:
+          title: "Cuyo"
+          skill: cuyo
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Un árbol ___ hojas son rojas."
+              a: cuyas
+              explain: "Hojas → cuyas."
+      - choose:
+          title: "Послушайте"
+          skill: con_quien
+          rule: none
+          items:
+            - say: "La mujer a quien ayudé es médica."
+              options: "Женщина, которой я помог, — врач. | Женщина, которая мне помогла, — врач. | Врач помог женщине."
+              explain: "A quien — которой."
+              noaudio:
+                q: "Что значит «La mujer a quien ayudé es médica»?"
+                options: "Женщина, которой я помог, — врач. | Женщина, которая мне помогла, — врач. | Врач помог женщине."
+      - write:
+          title: "По-испански"
+          skill: en_el_que
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Это люди, с которыми я работаю."
+              a: "Son las personas con las que trabajo | Es la gente con la que trabajo | Son las personas con quienes trabajo | Son personas con las que trabajo | Esta es la gente con la que trabajo"
+              explain: "Con las que."
+      - build:
+          title: "Соберите фразу"
+          skill: con_quien
+          rule: none
+          items:
+            - es: "No tengo a nadie con quien hablar."
+              ru: "Мне не с кем поговорить."
+              extra: [que]
+
+  - id: repaso_4
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · ум · шёлк"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [el, la, a, de, llena, en, cintura, fina, tengo, un, tiene, seda, suave, depende, carro, baile, lo, blanco, es]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Me apunto a un curso de baile."
+              options: "Я записываюсь на курсы танцев. | Ты сделал огромные успехи. | Он окончил учёбу в прошлом году."
+              explain: "Me apunto a un curso de baile. — Я записываюсь на курсы танцев."
+              noaudio:
+                q: "Что значит «Me apunto a un curso de baile»?"
+                options: "Я записываюсь на курсы танцев. | Ты сделал огромные успехи. | Он окончил учёбу в прошлом году."
+            - say: "Se graduó el año pasado."
+              options: "Он окончил учёбу в прошлом году. | Ты сделал огромные успехи. | Я записываюсь на курсы танцев."
+              explain: "Se graduó el año pasado. — Он окончил учёбу в прошлом году."
+              noaudio:
+                q: "Что значит «Se graduó el año pasado»?"
+                options: "Он окончил учёбу в прошлом году. | Ты сделал огромные успехи. | Я записываюсь на курсы танцев."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Наполни тележку. Llena el ___."
+              a: "carrito | carro"
+              format: "одно слово, начинается на «c…»"
+              explain: "Llena el carrito. — Наполни тележку."
+            - q: "Ты сделал огромные успехи. Has ___ muchísimo."
+              a: progresado
+              format: "одно слово, начинается на «p…»"
+              explain: "Has progresado muchísimo. — Ты сделал огромные успехи."
+            - q: "Я получил «хорошо». Saqué un ___."
+              a: notable
+              format: "одно слово, начинается на «n…»"
+              explain: "Saqué un notable. — Я получил «хорошо»."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Me lo ajustaron en un día."
+              ru: "Мне это ушили за день."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "У меня в голове пусто. Tengo la ___ en blanco."
+              a: mente
+              format: "одно слово, начинается на «m…»"
+              explain: "Tengo la mente en blanco. — У меня в голове пусто."
+            - q: "Шёлк очень мягкий. La ___ es muy suave."
+              a: seda
+              format: "одно слово, начинается на «s…»"
+              explain: "La seda es muy suave. — Шёлк очень мягкий."
+            - q: "Элегантность не зависит от цены. La ___ no depende del precio."
+              a: elegancia
+              format: "одно слово, начинается на «e…»"
+              explain: "La elegancia no depende del precio. — Элегантность не зависит от цены."
+            - q: "У неё очень тонкая талия. Tiene la ___ muy fina."
+              a: cintura
+              format: "одно слово, начинается на «c…»"
+              explain: "Tiene la cintura muy fina. — У неё очень тонкая талия."
+
+  - id: mision
+    kind: practice
+    title: "El turista que se perdió"
+    goal: "провести туриста по любимым местам"
+    version: 2
+    allow:
+      - "confíe"
+      - suena
+      - "kilómetros"
+      - "pájaros"
+      - principio
+      - nadar
+      - miel
+      - suerte
+      - silencio
+      - cuyo
+      - cuyas
+      - osos
+      - el
+      - la
+      - a
+      - de
+      - los
+      - turista
+      - media
+      - isla
+      - apenas
+      - en
+      - con
+      - lleven
+      - claro
+      - tenga
+      - lleve
+      - "así"
+      - sitio
+      - donde
+      - haga
+      - vale
+      - hacer
+      - bosque
+      - las
+      - deje
+      - tengo
+      - un
+      - peces
+      - sabe
+      - al
+      - solo
+      - "está"
+      - lejos
+      - su
+      - junto
+      - jersey
+      - quien
+      - que
+      - "esté"
+      - lo
+      - hojas
+      - es
+    blocks:
+      - mission:
+          id: turista
+          title: "Турист с картой 1987 года"
+          text: "К вам на улице подошёл турист: у него один свободный день и очень старая карта. Посоветуйте место на природе, которое вы любите, и объясните, как его узнать."
+      - chat:
+          id: turista_ch
+          title: "Турист"
+          with: "Turista"
+          skill: lugar_b1
+          turns:
+            - say: "Perdone, busco un lugar bonito que no esté en las guías. | Простите, ищу красивое место, которого нет в путеводителях."
+              task: "Предложите место: какое оно и где."
+              compose:
+                format: "Conozco un… que…"
+                words: [6, 40]
+                checks:
+                  - label: "место"
+                    any: [lago, playa, bosque, "río", "montaña", cascada, colina, pueblo, parque, cueva, "bahía", isla]
+                  - label: "где"
+                    any: [cerca, lejos, norte, sur, noroeste, "kilómetros", minutos, horas, junto, "detrás", medio]
+                sample: "Conozco un lago solitario en medio del bosque, a media hora de aquí."
+                sample_ru: "Знаю безлюдное озеро посреди леса, в получасе отсюда."
+            - say: "¡Suena bien! ¿Hay animales salvajes? | Звучит отлично! А дикие животные есть?"
+              task: "Успокойте: есть, но не кусаются."
+              choose: "Sí, pero no muerden. | Sí, pero no flotan. | Sí, pero no se ubican."
+              explain: "Morder — кусать."
+            - say: "¿Y cómo reconozco el sitio? | А как я узнаю место?"
+              task: "Скажите: там есть дерево, корни которого похожи на пальцы. (начните с Hay)"
+              write: "Hay un árbol cuyas raíces parecen dedos"
+              format: "Raíces → cuyas."
+            - say: "Perfecto. ¿Puedo ir solo? | Отлично. Можно идти одному?"
+              build: "Vaya con alguien en quien confíe."
+              ru: "Идите с тем, кому доверяете."
+              extra: [cuyo]
+            - say: "No conozco a nadie aquí… ¿Usted? | Я тут никого не знаю… А вы?"
+              task: "Ответьте: согласитесь или вежливо откажитесь и объясните."
+              compose:
+                format: ""
+                words: [4, 35]
+                checks:
+                  - label: "ответ"
+                    any: [claro, vale, "sí", "no", siento, puedo, voy, vamos, tengo, "gustaría", encantado, encantada]
+                sample: "Claro, voy con usted. Hoy no tengo nada que hacer y el perro necesita pasear."
+                sample_ru: "Конечно, пойду с вами. Сегодня мне нечего делать, а собаке нужна прогулка."
+            - say: "¡Qué suerte! ¿Y de quién es ese perro que nos sigue? | Вот удача! А чья это собака, что за нами идёт?"
+      - compose:
+          title: "Страница путеводителя"
+          free: true
+          skill: [en_el_que, lugar_b1, naturaleza_b1]
+          rule: none
+          items:
+            - q: "Напишите страницу путеводителя о месте на природе, 70–100 слов: где оно · как туда дойти · что растёт и кто живёт · чего там делать нельзя · какой совет вы дадите."
+              format: "Este lugar está…"
+              words: [45, 155]
+              sentences: 5
+              checks:
+                - label: "где и как дойти"
+                  any: ["está", situado, situada, camino, "kilómetros", minutos, hora, horas, norte, sur, noroeste]
+                - label: "который с предлогом, donde или cuyo"
+                  re: "\\b((en|con|de|por|para|a|desde|sin) (el|la|los|las) que|(del|al) que|(con|de|a) quien|cuy(o|a|os|as)|donde)\\b"
+                - label: "растения и животные"
+                  any: ["árbol", "árboles", flores, arbusto, arbustos, hojas, ramas, "raíces", mariposa, mariposas, "pájaros", vacas, bicho, bichos, osos, peces, focas, huerto]
+                - label: "запрет или совет"
+                  re: "\\bno (de|se|toque|toquen|lleve|lleven|alimente|alimenten|deje|dejen|entre|haga|corra|se \\w+)\\b|\\b(lleve|traiga|tenga|mire|siga|vaya|espere)\\b"
+              sample: "La bahía del Silencio está a doce kilómetros del pueblo, al noroeste. Se llega por un camino plano por el que apenas pasa gente. En la orilla hay arbustos cuyas flores huelen a miel y, con suerte, verá alguna foca. El agua es honda desde el principio, así que no se bañe si no sabe nadar. No alimente a los pájaros: después quieren conocer a su familia. Vaya por la mañana y lleve un jersey. Y no se lo cuente a nadie."
+              sample_ru: "Бухта Тишины — в двенадцати километрах от деревни, на северо-запад. Туда ведёт ровная дорога, по которой почти никто не ходит. На берегу растут кусты, цветы которых пахнут мёдом, и, если повезёт, увидите тюленя. Глубоко сразу, поэтому не купайтесь, если не умеете плавать. Не кормите птиц: потом они захотят познакомиться с вашей семьёй. Идите утром и возьмите свитер. И никому не рассказывайте."
+
+  - id: quiz
+    kind: quiz
+    title: "Тест: El lugar donde nace el río"
+    goal: "проверить цели темы: который, чей, природа"
+    version: 2
+    check: soft
+    allow: [piedra, mitad, "guía", cuyo, cuya, cuyas, el, la, a, de, los, en, con, donde, bosque, las, un, centro, "está", lejos, viajo, quien, fondo, que, lo, hojas, es, son]
+    blocks:
+      - "Это тест по теме «El lugar donde nace el río»: пятнадцать заданий."
+      - cando:
+          - "соединить фразы: la casa en la que nací, el amigo con quien viajo"
+          - "сказать «которого»: un pueblo cuya iglesia es azul"
+          - "описать место: rodeado de colinas, a lo lejos, en medio de"
+          - "назвать растения и животных"
+      - write:
+          title: "Диктант"
+          skill: en_el_que
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Es el camino por el que vinimos."
+              a: "Es el camino por el que vinimos"
+              explain: "Es el camino por el que vinimos. — Это дорога, по которой мы пришли."
+              noaudio:
+                q: "Напишите по-испански: «Это дорога, по которой мы пришли»."
+                a: "Es el camino por el que vinimos"
+      - choose:
+          title: "Послушайте"
+          rule: none
+          items:
+            - say: "A lo lejos se ve una colina."
+              options: "Вдали виден холм. | Холм совсем рядом. | С холма всё видно."
+              explain: "A lo lejos — вдали."
+              noaudio:
+                q: "Что значит «A lo lejos se ve una colina»?"
+                options: "Вдали виден холм. | Холм совсем рядом. | С холма всё видно."
+              skill: lugar_b1
+            - say: "Es un hombre cuyo hijo es guía."
+              options: "Это человек, сын которого — гид. | Это гид, у которого есть сын. | Этот человек — сын гида."
+              explain: "Cuyo hijo."
+              noaudio:
+                q: "Что значит «Es un hombre cuyo hijo es guía»?"
+                options: "Это человек, сын которого — гид. | Это гид, у которого есть сын. | Этот человек — сын гида."
+              skill: cuyo
+            - say: "Me mordió un perro."
+              options: "Меня укусила собака. | Собака меня напугала. | Собака дала мне лапу."
+              explain: "Morder — кусать."
+              noaudio:
+                q: "Что значит «Me mordió un perro»?"
+                options: "Меня укусила собака. | Собака меня напугала. | Собака дала мне лапу."
+              skill: naturaleza_b1
+      - write:
+          title: "Вставьте слово"
+          rule: none
+          format: "1–2 слова"
+          items:
+            - q: "Es la silla en ___ se sienta mi abuelo."
+              a: "la que | que"
+              explain: "La silla → la que."
+              skill: en_el_que
+            - q: "Un pueblo ___ calles son de piedra."
+              a: cuyas
+              explain: "Calles → cuyas."
+              skill: cuyo
+            - q: "La chica con ___ bailé se llama Ana."
+              a: "quien | la que"
+              explain: "Человек → quien."
+              skill: con_quien
+      - write:
+          title: "Скажите по-испански"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Это друг, с которым я живу."
+              a: "Es el amigo con el que vivo | Es el amigo con quien vivo | Es un amigo con el que vivo | Es un amigo con quien vivo | Este es el amigo con el que vivo"
+              explain: "Con el que / con quien."
+              skill: con_quien
+            - q: "Озеро окружено горами."
+              a: "El lago está rodeado de montañas | El lago está rodeado por montañas | Las montañas rodean el lago"
+              explain: "Rodeado de."
+              skill: lugar_b1
+      - build:
+          title: "Соберите фразу"
+          skill: en_el_que
+          rule: none
+          items:
+            - es: "Es el libro del que te hablé."
+              ru: "Это книга, о которой я тебе говорил."
+              extra: [quien]
+    quiz:
+      - q: "Las ___ caen en otoño."
+        options: "hojas | raíces | patas"
+        explain: "Листья."
+        skill: naturaleza_b1
+      - q: "El agua es muy ___: no veo el fondo."
+        options: "honda | plana | lejana"
+        explain: "Глубокая."
+        skill: lugar_b1
+      - q: "El ___ repite todo lo que decimos."
+        options: "loro | tiburón | bicho"
+        explain: "Попугай."
+        skill: naturaleza_b1
+      - q: "El río es la ___ entre los dos países."
+        options: "frontera | cueva | bahía"
+        explain: "Граница."
+        skill: lugar_b1
+      - q: "Una casa en ___ del bosque."
+        options: "medio | mitad | centro"
+        explain: "En medio de."
+        skill: lugar_b1
