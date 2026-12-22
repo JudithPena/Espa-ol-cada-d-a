@@ -164,8 +164,9 @@ main > .wrap:has(.ref-page) { max-width: 1192px; min-width: 0; }
   .ref-topic-table tbody td { font-size: 16px; }
 }
 @media (max-width: 379px) {
-  .ref-group .ref-forms > div { gap: 8px; }
-  .ref-group .ref-forms dt { width: 74px; font-size: 14px; }
+  .ref-group .ref-forms > div { display: block; }
+  .ref-group .ref-verbs { grid-template-columns: minmax(0, 1fr); }
+  .ref-group .ref-forms dt { width: auto; font-size: 14px; }
   .ref-topic-table tr { grid-template-columns: 70px repeat(var(--ref-n), minmax(0, 1fr)); }
   .ref-topic-table thead td { display: block; }
   .ref-topic-table tbody th { grid-column: auto; padding: 10px 6px 10px 0; }
