@@ -2838,12 +2838,15 @@ main > .wrap:has(.ref-page) { max-width: 1192px; min-width: 0; }
   body:has(.ref-page) :is(.top, .tabs), .ref-page :is(.back, .ref-tools, .ref-chips, .ref-practice, .ref-sources, .ref-search, .ref-link) { display: none !important; }
   .ref-page { page: ref-sheet; display: block; color: #111; }
   .ref-page > * { margin-bottom: 5mm; }
-  .ref-cols, .ref-cols > div, #ref-sections { display: block; }
+  #ref-sections { display: block; }
+  .ref-cols { display: flex; flex-direction: column; gap: 0; }
+  .ref-cols > div { display: contents; }
+  .ref-group h4, .ref-box > h2, .ref-group > summary, .ref-more > summary { break-after: avoid; }
   .ref-tenses .ref-box { display: grid !important; }
   .ref-tenses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ref-box, .ref-group, .ref-short { margin-bottom: 4mm; border: 1px solid #bbb; background: #fff; color: #111; }
   .ref-short :is(h1, h2, p) { color: #111 !important; }
-  .ref-forms > div, .ref-table tr, .ref-verb { break-inside: avoid; }
+  .ref-table, .ref-forms, .ref-verb, .ref-mistake { break-inside: avoid; }
 }
 </style>
 

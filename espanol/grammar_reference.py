@@ -129,7 +129,10 @@ def reference_audio_texts(data, include_curated=False):
         elif verb in full or spec.get('impersonal'):
             texts.update(filter(None, (reference_form(data, verb, t, p) for t in FULL_AUDIO_TENSES for p in range(6))))
         else:
-            texts.update([reference_form(data, verb, 'presente', 0), reference_form(data, verb, 'indefinido', 2)])
+            texts.add(reference_form(data, verb, 'presente', 0))
+            # Обычную форму на él читает голос браузера: место под файлы на сайте почти кончилось.
+            if 'indefinido' in spec:
+                texts.add(reference_form(data, verb, 'indefinido', 2))
     # Exact existing human/curated recordings are published via split_site instead.
     if not include_curated:
         for index in (ROOT.parent / 'grammar' / 'audio').glob('*/index.json'):

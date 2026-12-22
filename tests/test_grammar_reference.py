@@ -77,5 +77,5 @@ def test_audio_covers_key_forms_and_stays_within_the_file_limit(data):
     texts = reference_audio_texts(data)
     assert {'he hablado', 'hablábamos', 'fueron', 'ha habido', 'nos hemos levantado', 'quisieron', 'querer'} <= texts
     assert 'Antes leía mucho.' not in texts  # existing curated recording
-    # До переделки записей было 894. На Cloudflare Pages почти нет свободных мест под файлы, поэтому больше нельзя.
-    assert len(reference_audio_texts(data, include_curated=True)) <= 894
+    # На Cloudflare Pages почти нет свободных мест под файлы, поэтому больше нельзя.
+    assert len(reference_audio_texts(data, include_curated=True)) <= 856
