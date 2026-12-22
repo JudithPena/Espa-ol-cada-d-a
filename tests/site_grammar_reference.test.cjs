@@ -42,9 +42,32 @@ test('all pages render, tense names are Spanish only, and links lead to existing
 });
 test('search finds a verb by any form or translation and ignores accents',()=>{
   const first=q=>{const r=ctx.refFind(q)[0];return r&&(r.verb||r.card.id);};
-  for(const [q,id] of [['quiero','querer'],['oir','oír'],['хотеть','querer'],['busqué','buscar'],['hecho','hacer'],['me levanto','levantarse'],['Pretérito perfecto','perfecto'],['вчера','indefinido']]) assert.equal(first(q),id,q);
+  for(const [q,id] of [['quiero','querer'],['oir','oír'],['хотеть','querer'],['busqué','buscar'],['hecho','hacer'],['me levanto','levantarse'],['Pretérito perfecto','perfecto'],['вчера','indefinido'],['артикль','articulos'],['el','articulos'],['una','articulos'],['del','articulos'],['местоимения','pronombres'],['lo','pronombres'],['se','pronombres'],['ему','pronombres'],['предлоги','preposiciones'],['en','preposiciones'],['contigo','preposiciones'],['por','por-o-para']]) assert.equal(first(q),id,q);
   assert.deepEqual([...ctx.refFind('fui')].map(x=>x.verb).sort(),['ir','ser']);
   assert.equal(ctx.refFind('zzz').length,0);assert.equal(ctx.refFind('  ').length,0);
+});
+test('the article page shows three cases, forms and special cases, and search puts it above verbs',()=>{
+  const html=page('articulos');
+  for(const text of ['Как выбрать','без артикля','data-say="unas mesas"','Частая ошибка','Особые случаи']) assert.ok(html.includes(text),text);
+  assert.equal((html.match(/class="ref-group"/g)||[]).length,6);
+  assert.match(page(null),/data-ref-open="articulos"/);
+  const nodes={'#ref-results':{},'#ref-sections':{},'#ref-status':{}}, old=ctx.document.querySelector;
+  ctx.document.querySelector=s=>nodes[s];run('refQuery="el"');ctx.refFilter();
+  const out=nodes['#ref-results'].innerHTML;assert.ok(out.indexOf('ref-rows')>=0&&(out.indexOf('ref-tiles')<0||out.indexOf('ref-rows')<out.indexOf('ref-tiles')));
+  run('refQuery="quiero"');ctx.refFilter();assert.ok(nodes['#ref-results'].innerHTML.startsWith('<div class="ref-tiles">'));
+  run('refQuery=""');ctx.document.querySelector=old;
+});
+test('the pronoun page marks only the forms that differ',()=>{
+  const html=page('pronombres');
+  const special=[...html.matchAll(/<span class="ref-special">([^<]*)<\/span>/g)].map(m=>m[1]);
+  assert.deepEqual(special,['lo, la','le','se','los, las','les','se']);
+  assert.match(html,/--ref-n:3/);assert.match(html,/<th scope="col">кому\?<\/th>/);
+});
+test('prepositions mark mí, ti, conmigo, contigo and link to por and para',()=>{
+  const html=page('preposiciones');
+  assert.deepEqual([...html.matchAll(/<span class="ref-special">([^<]*)<\/span>/g)].map(m=>m[1]),['para mí','conmigo','para ti','contigo']);
+  assert.match(html,/data-ref-open="por-o-para"/);
+  const pair=page('por-o-para');assert.match(pair,/Gracias por la ayuda/);assert.doesNotMatch(pair,/verbo-/);
 });
 test('addresses survive reload',()=>{
   ctx.view.reference='verbo-oír';assert.equal(ctx.refHash(),'#grammar-reference/'+encodeURIComponent('verbo-oír'));

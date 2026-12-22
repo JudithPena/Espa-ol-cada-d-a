@@ -3,8 +3,8 @@ from pathlib import Path
 import json
 
 ROOT = Path(__file__).resolve().parent.parent / "content" / "grammar-reference"
-# На сайте Cloudflare Pages помещается 20 000 файлов, и почти все места заняты. Записываем примеры, инфинитивы и самые
-# нужные формы; остальные формы читает голос браузера. Предел проверяет tests/test_grammar_reference.py.
+# Записываем примеры, инфинитивы и самые нужные формы; остальные формы читает голос браузера.
+# Число записей проверяет tests/test_grammar_reference.py.
 FULL_AUDIO_TENSES = ("presente", "perfecto", "indefinido", "imperfecto")
 
 
@@ -39,7 +39,7 @@ def load_reference(root: Path = ROOT) -> dict:
     cards = []
     for card_id in catalog["cards"]:
         card = read(card_id)
-        if card["id"] != card_id or card["kind"] not in {"tense", "choice"}:
+        if card["id"] != card_id or card["kind"] not in {"tense", "choice", "topic"}:
             raise ValueError(f"Invalid reference card: {card_id}")
         used = set()
         if card["kind"] == "tense":
@@ -56,6 +56,9 @@ def load_reference(root: Path = ROOT) -> dict:
                     if not found:
                         raise ValueError(f"Empty verb list: {card_id}/{group['id']}")
                     used |= set(found)
+        elif card["kind"] == "topic":
+            if not card["uses"] or any(len(row) != 1 + len(card["form"]["heads"]) for row in card["form"]["rows"]):
+                raise ValueError(f"Invalid topic: {card_id}")
         else:
             if len(card["sides"]) != 2:
                 raise ValueError(f"Choice needs two sides: {card_id}")
@@ -97,9 +100,15 @@ def reference_examples(data):
             yield [card['mistake']['right'], card['mistake']['ru']]
             for group in card['groups']:
                 yield from group.get('examples', [])
+        elif card['kind'] == 'topic':
+            for part in [*card['uses'], *card['groups']]:
+                yield from part['examples']
+            yield [card['mistake']['right'], card['mistake']['ru']]
         else:
             for side in card['sides']:
                 yield from side['examples']
+            if 'mistake' in card:
+                yield [card['mistake']['right'], card['mistake']['ru']]
             if 'together' in card:
                 yield [card['together']['es'], card['together']['ru']]
             for row in card.get('pairs', {}).get('rows', []):
@@ -116,6 +125,8 @@ def reference_audio_texts(data, include_curated=False):
     texts = {es for es, _ in reference_examples(data)}
     full = {*data['mainVerbs'], 'haber-aux'}
     for card in data['cards']:
+        if card['kind'] == 'topic':
+            texts.update(form for row in card['form']['rows'] for form in row[1:])
         if card['kind'] != 'tense':
             continue
         full |= {*card['form'].get('verbs', []), *card['form'].get('participles', [])}
@@ -130,7 +141,7 @@ def reference_audio_texts(data, include_curated=False):
             texts.update(filter(None, (reference_form(data, verb, t, p) for t in FULL_AUDIO_TENSES for p in range(6))))
         else:
             texts.add(reference_form(data, verb, 'presente', 0))
-            # Обычную форму на él читает голос браузера: место под файлы на сайте почти кончилось.
+            # Обычную форму на él читает голос браузера.
             if 'indefinido' in spec:
                 texts.add(reference_form(data, verb, 'indefinido', 2))
     # Exact existing human/curated recordings are published via split_site instead.
