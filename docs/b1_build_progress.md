@@ -9,8 +9,8 @@
 
 ## Сейчас
 
-- Готово тем: **11 из 25**. Уроков B1: **238**, новых слов и выражений: **533**.
-- В работе: тема 54 — De mesa en mesa.
+- Готово тем: **12 из 25**. Уроков B1: **262**, новых слов и выражений: **593**.
+- В работе: тема 55 — No creo que sea verdad.
 
 ## Темы
 
@@ -27,8 +27,8 @@
 | 51 | Con las manos en la masa | `se` пассивное и безличное; дроби; плод и дерево | 22 | 58 | ✅ готово |
 | 52 | Quiero que me ayudes | subjuntivo: желание, просьба, запрет; `dice que viene / venga` | 22 | 50 | ✅ готово |
 | 53 | Me alegro de que estés aquí | subjuntivo: эмоции и оценки или инфинитив | 22 | 50 | ✅ готово |
-| 54 | De mesa en mesa | `lo` + прилагательное; `¡Lo… que…!`, `¡Qué…!`; уменьшительные | — | — | ⏭ следующая |
-| 55 | No creo que sea verdad | subjuntivo: сомнение; связки; `-mente` | — | — | ⬜ не начата |
+| 54 | De mesa en mesa | `lo` + прилагательное; `¡Lo… que…!`, `¡Qué…!`; уменьшительные | 24 | 60 | ✅ готово |
+| 55 | No creo que sea verdad | subjuntivo: сомнение; связки; `-mente` | — | — | ⏭ следующая |
 | 56 | Cuando llegues, avísame | `cuando`, `en cuanto`, `hasta que`, `antes de que` | — | — | ⬜ не начата |
 | 57 | Busco un abrigo que abrigue | subjuntivo в определениях; `lo que quieras` | — | — | ⬜ не начата |
 | 58 | Para que me llamen | `para que`; `por / para`; профессии на `-dor, -ero, -ista` | — | — | ⬜ не начата |
@@ -55,6 +55,7 @@
 | 22.12.2026 | Тема 51 «Con las manos en la masa» (22 урока): se pela / se pelan, доли, плод и дерево, продукты и рецепты. |
 | 22.12.2026 | Тема 52 «Quiero que me ayudes» (22 урока): subjuntivo после желания и просьбы, dice que venga, dejar que, ссора и примирение. |
 | 22.12.2026 | Тема 53 «Me alegro de que estés aquí» (22 урока): subjuntivo после чувств и оценок, haya venido, поддержка и рассказ по радио. |
+| 22.12.2026 | Тема 54 «De mesa en mesa» (23 урока и контрольная точка 2): lo mejor, ¡lo rico que está!, уменьшительные, меню и отзыв. |
 
 ## Порядок работы над темой
 

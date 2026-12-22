@@ -1,0 +1,2694 @@
+id: de_mesa_en_mesa
+number: 54
+level: B1
+title: "De mesa en mesa — ресторан Ли"
+goals:
+  - "понять меню и выбрать блюдо"
+  - "выделить главное: lo mejor, lo más importante"
+  - "описать вкус, похвалить и пожаловаться"
+  - "заказать ужин на компанию и написать отзыв"
+
+# План B1, тема 54 и контрольная точка 2: lo + прилагательное, ¡Lo bueno que está! (B1-2), уменьшительные (A2-8, A2-19).
+# Сюжет: открытие ресторана Ли. Все ищут критика и обслуживают не того человека.
+# Карта экранов: docs/site_slide_maps/54_de_mesa_en_mesa.md
+lessons:
+  - id: apertura
+    kind: dialogue
+    title: "La primera noche"
+    goal: "понять, кого ждут в ресторане Ли"
+    version: 2
+    allow: ["crítico", realidad, "técnico", corbata, observa]
+    vocab:
+      - "🕯 el ambiente [амбье́нтэ] — атмосфера, обстановка :: Hay muy buen ambiente. — Здесь очень приятная атмосфера."
+      - "🏅 auténtico/a [аутэ́нтико, аутэ́нтика] — настоящий, подлинный :: Es comida china auténtica. — Это настоящая китайская еда."
+      - "🍴 el cubierto [кубье́рто] — столовый прибор :: Falta un cubierto en la mesa dos. — На втором столе не хватает прибора."
+      - "🛎 la bandeja [бандэ́ха] — поднос :: Lleva la bandeja con una mano. — Он несёт поднос одной рукой."
+    blocks:
+      - "Март, пятница, восемь вечера. Ли открывает ресторан. Ана и Пабло — официанты на один вечер. Послушайте."
+      - dialogue:
+          id: critico
+          hidden: true
+          lines:
+            - "Li: Escuchad. Hoy viene un crítico del periódico. | Слушайте. Сегодня придёт критик из газеты."
+            - "Ana: ¿Cómo es? | Как он выглядит?"
+            - "Li: Nadie lo sabe. Firma como «Perejil». | Никто не знает. Подписывается «Петрушка»."
+            - "Pablo: ¡El de la mesa cuatro! Lleva corbata y lo mira todo. | За четвёртым столом! В галстуке и всё разглядывает."
+            - "Li: Pues sonríe, Pablo. Y coge la bandeja con las dos manos. | Тогда улыбайся, Пабло. И держи поднос обеими руками."
+            - "Pablo: Buenas noches, señor. ¿Le gusta el ambiente? | Добрый вечер, сеньор. Нравится вам обстановка?"
+            - "Cliente: Hay un problema con el gas. | У вас проблема с газом."
+            - "Pablo: ¡Qué sentido del humor! | Какое чувство юмора!"
+            - "Cliente: Soy el técnico del gas. | Я мастер по газу."
+      - choose:
+          title: "Кто сидит за четвёртым столом?"
+          source: critico
+          items:
+            - q: "¿A quién espera Li esta noche?"
+              options: "A un crítico. | A un técnico. | A su madre."
+              explain: "Hoy viene un crítico del periódico."
+            - q: "¿Por qué piensa Pablo que es el señor de la corbata?"
+              options: "Lo observa todo. | Come mucho. | Escribe."
+              explain: "Lleva corbata y lo mira todo."
+            - q: "¿Quién es en realidad?"
+              options: "Un técnico. | Un crítico. | Un cocinero."
+              explain: "Soy el técnico del gas."
+      - learn: ["el ambiente", "auténtico/a", "el cubierto", "la bandeja"]
+      - match:
+          title: "Соедините пары"
+          free: true
+          rule: none
+          pairs: ["el ambiente — атмосфера, обстановка", "auténtico/a — настоящий, подлинный", "el cubierto — столовый прибор", "la bandeja — поднос"]
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Мне нравится обстановка в этом баре. Me gusta el ___ de este bar."
+              a: ambiente
+              format: "одно слово"
+              explain: "Me gusta el ambiente de este bar. — Мне нравится обстановка в этом баре."
+            - q: "Настоящий повар обходится без часов. Un ___ cocinero no usa reloj."
+              a: "auténtico"
+              format: "одно слово"
+              explain: "Un auténtico cocinero no usa reloj. — Настоящий повар обходится без часов."
+            - q: "Приборы в ящике. Los ___ están en el cajón."
+              a: cubiertos
+              format: "одно слово"
+              explain: "Los cubiertos están en el cajón. — Приборы в ящике."
+            - q: "Я уронил поднос. Se me cayó la ___."
+              a: bandeja
+              format: "одно слово"
+              explain: "Se me cayó la bandeja. — Я уронил поднос."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Falta un cubierto en la mesa dos."
+              options: "На втором столе не хватает прибора. | На втором столе нет хлеба. | Второй стол уже занят."
+              explain: "Falta un cubierto en la mesa dos. — На втором столе не хватает прибора."
+              noaudio:
+                q: "Что значит «Falta un cubierto en la mesa dos»?"
+                options: "На втором столе не хватает прибора. | На втором столе нет хлеба. | Второй стол уже занят."
+            - say: "Se me cayó la bandeja."
+              options: "Я уронил поднос. | Я купил новый поднос. | Поднос слишком тяжёлый."
+              explain: "Se me cayó la bandeja. — Я уронил поднос."
+              noaudio:
+                q: "Что значит «Se me cayó la bandeja»?"
+                options: "Я уронил поднос. | Я купил новый поднос. | Поднос слишком тяжёлый."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Es comida china auténtica."
+              ru: "Это настоящая китайская еда."
+
+  - id: lo_mejor
+    kind: grammar
+    title: "Lo mejor es que…"
+    goal: "выделить главное"
+    version: 2
+    allow: [curioso, anochece]
+    blocks:
+      - examples:
+          title: "Самое…"
+          items:
+            - "**lo importante** — важное, то, что важно"
+            - "**lo más importante** — самое важное"
+            - "**lo mejor / lo peor** — лучшее / худшее"
+            - "**lo principal** — главное"
+      - note:
+          id: lo_neutro
+          text: "**Lo** + прилагательное — не о предмете, а о «том, что…». Прилагательное не меняется: всегда мужской род, единственное число. Сравните: _**el** mejor plato_ — лучшее блюдо, _**lo** mejor_ — самое хорошее (во всём)."
+      - choose:
+          title: "Lo или el?"
+          skill: lo_mejor
+          rule: lo_neutro
+          items:
+            - q: "___ mejor es la sopa."
+              options: "Lo | El | La"
+              explain: "«Самое лучшее» — lo mejor."
+            - q: "Es ___ mejor cocinero del barrio."
+              options: "el | lo | la"
+              explain: "Лучший повар — el mejor."
+            - q: "___ difícil es empezar."
+              options: "Lo | El | Los"
+              explain: "«Трудное» — lo difícil."
+      - table:
+          id: frases
+          slide: new
+          title: "Начало истории"
+          rows:
+            - ["lo mejor (lo peor) **es que**", "Lo mejor es que no hay que fregar."]
+            - ["lo más raro **fue que**", "Lo más raro fue que nadie se quejó."]
+            - ["lo único **que**", "Lo único que falta es la sal."]
+      - choose:
+          title: "Что вы услышали?"
+          skill: lo_mejor
+          rule: frases
+          items:
+            - say: "Lo peor es que no hay postre."
+              options: "Хуже всего, что нет десерта. | Это худший десерт. | Лучше без десерта."
+              explain: "Lo peor es que…"
+              noaudio:
+                q: "Что значит «Lo peor es que no hay postre»?"
+                options: "Хуже всего, что нет десерта. | Это худший десерт. | Лучше без десерта."
+            - say: "Lo único que quiero es dormir."
+              options: "Единственное, чего я хочу, — спать. | Я один хочу спать. | Я хочу только один сон."
+              explain: "Lo único que…"
+              noaudio:
+                q: "Что значит «Lo único que quiero es dormir»?"
+                options: "Единственное, чего я хочу, — спать. | Я один хочу спать. | Я хочу только один сон."
+      - write:
+          title: "Впишите"
+          skill: lo_mejor
+          rule: frases
+          format: "одно слово"
+          items:
+            - q: "Lo más raro ___ que el gato habló."
+              a: fue
+              explain: "История в прошлом — fue que."
+            - q: "Lo ___ es la salud. (главное)"
+              a: "principal | importante"
+              explain: "Главное — lo principal."
+            - q: "Lo único ___ no me gusta es el ruido."
+              a: que
+              explain: "Lo único que."
+      - build:
+          title: "Соберите фразу"
+          skill: lo_mejor
+          rule: frases
+          items:
+            - es: "Lo más importante es que estéis contentos."
+              ru: "Самое важное, чтобы вы были довольны."
+              extra: [el]
+            - es: "Lo peor fue que se quemó la carne."
+              ru: "Хуже всего было то, что мясо подгорело."
+              extra: [el]
+      - write:
+          title: "По-испански"
+          skill: lo_mejor
+          rule: frases
+          format: "фраза по-испански"
+          items:
+            - q: "Лучше всего то, что мы вместе."
+              a: "Lo mejor es que estamos juntos | Lo mejor es que estamos juntas | Lo mejor es estar juntos"
+              explain: "Lo mejor es que."
+            - q: "Единственное, чего не хватает, — соль."
+              a: "Lo único que falta es la sal | Lo único que falta es sal"
+              explain: "Lo único que falta."
+      - compose:
+          title: "Ваш город"
+          skill: lo_mejor
+          rule: lo_neutro
+          items:
+            - q: "Скажите о городе, где вы живёте: что лучше всего, что хуже всего и что самое странное."
+              format: "Lo mejor es… Lo peor…"
+              words: [8, 50]
+              sentences: 3
+              checks:
+                - label: "лучшее"
+                  re: "\\blo (mejor|bueno|bonito)\\b"
+                - label: "худшее"
+                  re: "\\blo (peor|malo|dificil)\\b"
+                - label: "странное"
+                  re: "\\blo (mas )?(raro|curioso|divertido|unico)\\b"
+              sample: "Lo mejor es el río. Lo peor es que en invierno anochece a las cuatro. Y lo más raro es que todos se quejan, pero nadie se va."
+              sample_ru: "Лучшее — река. Хуже всего то, что зимой темнеет в четыре. А самое странное — все жалуются, но никто не уезжает."
+
+  - id: vocab_entrantes
+    kind: vocab
+    title: "Para empezar"
+    goal: "выбрать закуску"
+    version: 2
+    allow: [entrantes, sabor, calamares, espinacas, "atún", peces, "acompaña", "alérgica", solos, gallega, merluza, centro, cura]
+    vocab:
+      - "🥗 los entremeses [энтрэмэ́сэс] — закуски :: De primero, unos entremeses. — На первое — закуски."
+      - "🥟 la empanada [эмпана́да] — пирог с начинкой, эмпанада :: Una empanada de atún, por favor. — Эмпанаду с тунцом, пожалуйста."
+      - "🦪 los mejillones [мэхийо́нэс] — мидии :: Mejillones con limón. — Мидии с лимоном."
+      - "🐟 la sardina [сарди́на] — сардина :: En verano comemos sardinas. — Летом мы едим сардины."
+      - "🫘 los garbanzos [гарба́нθос] — нут :: Sopa de garbanzos con espinacas. — Суп из нута со шпинатом."
+      - "🍵 el caldo [ка́льдо] — бульон :: Un caldo caliente, por favor. — Горячего бульона, пожалуйста."
+      - "🍟 la guarnición [гуарниθьо́н] — гарнир :: ¿Qué guarnición lleva? — Какой к этому гарнир?"
+      - "🦑 a la romana [а ла рома́на] — в кляре {forms: [a la romana]} :: Calamares a la romana. — Кальмары в кляре."
+    blocks:
+      - "Зал полон. Ана принимает первый заказ и учит названия на ходу."
+      - learn: ["los entremeses", "la empanada", "los mejillones", "la sardina"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["los entremeses — закуски", "la empanada — пирог с начинкой, эмпанада", "los mejillones — мидии", "la sardina — сардина"]
+      - learn: ["los garbanzos", "el caldo", "la guarnición", "a la romana"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Los ___ tardan mucho en cocerse. — Нут варится долго."
+              options: "garbanzos | guarnición | caldo"
+              explain: "los garbanzos — нут."
+            - q: "El ___ de pollo lo cura todo. — Куриный бульон лечит всё."
+              options: "caldo | guarnición | garbanzos"
+              explain: "el caldo — бульон."
+            - q: "De ___, patatas o arroz. — На гарнир картошка или рис."
+              options: "guarnición | entremeses | mejillones"
+              explain: "la guarnición — гарнир."
+            - q: "Merluza ___ con ensalada. — Хек в кляре с салатом."
+              options: "a la romana | entremeses | empanada"
+              explain: "a la romana — в кляре."
+      - dialogue:
+          id: comanda
+          title: "Первый заказ"
+          lines:
+            - "Ana: Buenas noches. ¿Qué les pongo para empezar? | Добрый вечер. С чего начнёте?"
+            - "Clienta: ¿Qué entremeses tienen? | Какие есть закуски?"
+            - "Ana: Mejillones, sardinas y empanada. | Мидии, сардины и эмпанада."
+            - "Clienta: ¿La empanada lleva pescado? Soy alérgica. | Эмпанада с рыбой? У меня аллергия."
+            - "Ana: Sí. Los mejillones… también son del mar. | Да. Мидии… тоже из моря."
+            - "Clienta: ¿Y el caldo? | А бульон?"
+            - "Ana: De pollo, con garbanzos. Sin peces, de verdad. | Куриный, с нутом. Без рыб, честно."
+            - "Clienta: Perfecto. ¿Y de guarnición? | Отлично. А на гарнир?"
+            - "Ana: El caldo no lleva guarnición, señora. Lleva cuchara. | К бульону нет гарнира, сеньора. Есть ложка."
+      - choose:
+          title: "Что закажет гостья?"
+          source: comanda
+          skill: carta_vocab
+          items:
+            - q: "¿Por qué no pide la empanada?"
+              options: "Lleva pescado. | Es muy cara. | No queda."
+              explain: "¿La empanada lleva pescado? — Sí."
+            - q: "¿Qué puede comer la señora?"
+              options: "La sopa de pollo. | Las sardinas. | Los mejillones."
+              explain: "De pollo, con garbanzos. Sin peces."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Закуски ставят в центр. Los ___ van en el centro."
+              a: "entremeses | entrantes"
+              format: "одно слово"
+              explain: "Los entremeses van en el centro. — Закуски ставят в центр."
+            - q: "Мидии от жара сами открываются. Los ___ se abren solos al calor."
+              a: mejillones
+              format: "одно слово"
+              explain: "Los mejillones se abren solos al calor. — Мидии от жара сами открываются."
+            - q: "Нут варится долго. Los ___ tardan mucho en cocerse."
+              a: garbanzos
+              format: "одно слово"
+              explain: "Los garbanzos tardan mucho en cocerse. — Нут варится долго."
+            - q: "На гарнир картошка или рис. De ___, patatas o arroz."
+              a: "guarnición"
+              format: "одно слово"
+              explain: "De guarnición, patatas o arroz. — На гарнир картошка или рис."
+      - write:
+          title: "Одним словом"
+          free: true
+          skill: carta_vocab
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Lo que acompaña a la carne o al pescado: la ___."
+              a: "guarnición"
+              explain: "Гарнир — la guarnición."
+            - q: "Una sopa casi sin nada, solo agua con sabor: el ___."
+              a: caldo
+              explain: "Бульон — el caldo."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Una sardina cuesta menos que un café."
+              options: "Сардина стоит дешевле кофе. | Кофе стоит как две сардины. | Сардины сегодня кончились."
+              explain: "Una sardina cuesta menos que un café. — Сардина стоит дешевле кофе."
+              noaudio:
+                q: "Что значит «Una sardina cuesta menos que un café»?"
+                options: "Сардина стоит дешевле кофе. | Кофе стоит как две сардины. | Сардины сегодня кончились."
+            - say: "Calamares a la romana."
+              options: "Кальмары в кляре. | Кальмары на гриле. | Мидии в кляре."
+              explain: "Calamares a la romana. — Кальмары в кляре."
+              noaudio:
+                q: "Что значит «Calamares a la romana»?"
+                options: "Кальмары в кляре. | Кальмары на гриле. | Мидии в кляре."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Una empanada de atún, por favor."
+              ru: "Эмпанаду с тунцом, пожалуйста."
+
+  - id: escucha_entrantes
+    kind: practice
+    supplemental: true
+    title: "На слух · Первый заказ"
+    goal: "узнать на слух закуски и слова о ресторане"
+    version: 2
+    allow: [calamares, solos, gallega, centro, cura, el, la, a, de, en, los, empanada, usa, cubiertos, un]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Los cubiertos están en el cajón."
+              options: "Приборы в ящике. | Я уронил поднос. | Нут варится долго."
+              explain: "Los cubiertos están en el cajón. — Приборы в ящике."
+              noaudio:
+                q: "Что значит «Los cubiertos están en el cajón»?"
+                options: "Приборы в ящике. | Я уронил поднос. | Нут варится долго."
+            - say: "El caldo de pollo lo cura todo."
+              options: "Куриный бульон лечит всё. | Сардина стоит дешевле кофе. | На гарнир картошка или рис."
+              explain: "El caldo de pollo lo cura todo. — Куриный бульон лечит всё."
+              noaudio:
+                q: "Что значит «El caldo de pollo lo cura todo»?"
+                options: "Куриный бульон лечит всё. | Сардина стоит дешевле кофе. | На гарнир картошка или рис."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Los mejillones se abren solos al calor."
+              q: "Los ___ se abren solos al calor."
+              a: mejillones
+              format: "одно слово"
+              noaudio:
+                q: "Мидии от жара сами открываются. Los ___ se abren solos al calor."
+                a: mejillones
+                format: "одно слово"
+              explain: "Los mejillones se abren solos al calor. — Мидии от жара сами открываются."
+            - say: "Los garbanzos tardan mucho en cocerse."
+              q: "Los ___ tardan mucho en cocerse."
+              a: garbanzos
+              format: "одно слово"
+              noaudio:
+                q: "Нут варится долго. Los ___ tardan mucho en cocerse."
+                a: garbanzos
+                format: "одно слово"
+              explain: "Los garbanzos tardan mucho en cocerse. — Нут варится долго."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "Me gusta el ambiente de este bar."
+              q: "Какое слово прозвучало?"
+              options: "ambiente | cubiertos | empanada"
+              noaudio:
+                q: "Мне нравится обстановка в этом баре. Me gusta el ___ de este bar."
+                options: "ambiente | cubiertos | empanada"
+              explain: "Me gusta el ambiente de este bar. — Мне нравится обстановка в этом баре."
+            - say: "Los entremeses van en el centro."
+              q: "Какое слово прозвучало?"
+              options: "entremeses | mejillones | garbanzos"
+              noaudio:
+                q: "Закуски ставят в центр. Los ___ van en el centro."
+                options: "entremeses | mejillones | garbanzos"
+              explain: "Los entremeses van en el centro. — Закуски ставят в центр."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "La empanada gallega es famosa."
+              options: "Галисийская эмпанада знаменита. | На гарнир картошка или рис. | Настоящий повар обходится без часов."
+              explain: "La empanada gallega es famosa. — Галисийская эмпанада знаменита."
+              noaudio:
+                q: "Что значит «La empanada gallega es famosa»?"
+                options: "Галисийская эмпанада знаменита. | На гарнир картошка или рис. | Настоящий повар обходится без часов."
+            - say: "Un auténtico cocinero no usa reloj."
+              options: "Настоящий повар обходится без часов. | Мидии от жара сами открываются. | Галисийская эмпанада знаменита."
+              explain: "Un auténtico cocinero no usa reloj. — Настоящий повар обходится без часов."
+              noaudio:
+                q: "Что значит «Un auténtico cocinero no usa reloj»?"
+                options: "Настоящий повар обходится без часов. | Мидии от жара сами открываются. | Галисийская эмпанада знаменита."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "De guarnición, patatas o arroz."
+              q: "De ___, patatas o arroz."
+              a: "guarnición"
+              format: "одно слово"
+              noaudio:
+                q: "На гарнир картошка или рис. De ___, patatas o arroz."
+                a: "guarnición"
+                format: "одно слово"
+              explain: "De guarnición, patatas o arroz. — На гарнир картошка или рис."
+            - say: "Se me cayó la bandeja."
+              q: "Se me cayó la ___."
+              a: bandeja
+              format: "одно слово"
+              noaudio:
+                q: "Я уронил поднос. Se me cayó la ___."
+                a: bandeja
+                format: "одно слово"
+              explain: "Se me cayó la bandeja. — Я уронил поднос."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Hay muy buen ambiente."
+              a: "Hay muy buen ambiente"
+              explain: "Hay muy buen ambiente. — Здесь очень приятная атмосфера."
+              noaudio:
+                q: "Напишите по-испански: «Здесь очень приятная атмосфера»."
+                a: "Hay muy buen ambiente"
+            - say: "Calamares a la romana."
+              a: "Calamares a la romana"
+              explain: "Calamares a la romana. — Кальмары в кляре."
+              noaudio:
+                q: "Напишите по-испански: «Кальмары в кляре»."
+                a: "Calamares a la romana"
+
+  - id: vocab_carne
+    kind: vocab
+    title: "A la parrilla"
+    goal: "выбрать мясное блюдо"
+    version: 2
+    allow: [enormes, maravilla, argentina, seca, salsa, hecho, delantal, "atrás", asando, "técnico"]
+    vocab:
+      - "🐑 el cordero [кордэ́ро] — ягнёнок, баранина :: El cordero se hace despacio. — Баранину готовят медленно."
+      - "🍖 la chuleta [чуле́та] — отбивная :: Una chuleta de cerdo con patatas. — Свиная отбивная с картошкой."
+      - "🧆 las albóndigas [альбо́ндигас] — фрикадельки :: Las albóndigas de mi abuela. — Бабушкины фрикадельки."
+      - "🍗 la pechuga [пэчу́га] — грудка :: Pechuga de pollo con limón. — Куриная грудка с лимоном."
+      - "🥩 el bistec [бистэ́к] — бифштекс :: ¿Cómo quiere el bistec? — Как вам прожарить бифштекс?"
+      - "🔥 el asado [аса́до] — жаркое; асадо :: El asado huele de maravilla. — Жаркое чудесно пахнет."
+      - "♨️ la parrilla [парри́йа] — решётка, гриль :: Verduras a la parrilla. — Овощи на гриле."
+      - "🤏 tierno/a [тье́рно, тье́рна] — нежный, мягкий :: La carne está muy tierna. — Мясо очень нежное."
+    blocks:
+      - "На кухне жарко. Ли жарит, Алекс моет, Том считает порции."
+      - learn: ["el cordero", "la chuleta", "las albóndigas", "la pechuga"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Hoy hay ___ al horno. — Сегодня запечённый ягнёнок."
+              options: "cordero | chuletas | pechuga"
+              explain: "el cordero — ягнёнок, баранина."
+            - q: "Estas ___ son enormes. — Эти отбивные огромные."
+              options: "chuletas | cordero | pechuga"
+              explain: "la chuleta — отбивная."
+            - q: "Pide ___ en salsa. — Он заказывает фрикадельки в соусе."
+              options: "albóndigas | chuletas | cordero"
+              explain: "las albóndigas — фрикадельки."
+            - q: "La ___ está un poco seca. — Грудка суховата."
+              options: "pechuga | chuletas | cordero"
+              explain: "la pechuga — грудка."
+      - learn: ["el bistec", "el asado", "la parrilla", "tierno/a"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["el bistec — бифштекс", "el asado — жаркое; асадо", "la parrilla — решётка, гриль", "tierno/a — нежный, мягкий"]
+      - dialogue:
+          id: cocina_noche
+          title: "На кухне"
+          lines:
+            - "Li: ¡Dos chuletas y un bistec para la cuatro! | Две отбивные и бифштекс на четвёртый!"
+            - "Tom: El técnico del gas ya ha comido un cordero entero. | Газовщик съел уже целого ягнёнка."
+            - "Li: ¿Y qué dice? | И что говорит?"
+            - "Tom: Que está tierno. Y que cierres el gas. | Что нежный. И чтобы ты закрыла газ."
+            - "Li: ¡No puedo! Tengo el asado en la parrilla. | Не могу! У меня жаркое на гриле."
+            - "Álex: Li, hay una señora en la puerta de atrás. | Ли, там какая-то сеньора у задней двери."
+            - "Li: ¿Qué quiere? | Чего она хочет?"
+            - "Álex: Ha traído perejil. Se ha puesto un delantal y está haciendo albóndigas. | Принесла петрушку. Надела фартук и делает фрикадельки."
+      - choose:
+          title: "Что происходит на кухне?"
+          source: cocina_noche
+          skill: carta_vocab
+          items:
+            - q: "¿Qué ha cenado el técnico?"
+              options: "Cordero. | Pollo. | Nada."
+              explain: "Ha comido un cordero entero."
+            - q: "¿Por qué no cierra Li el gas?"
+              options: "Está asando carne. | No sabe hacerlo. | No hay gas."
+              explain: "Tengo el asado en la parrilla."
+            - q: "¿Qué hace la señora?"
+              options: "Ayuda en la cocina. | Pide la cuenta. | Busca al técnico."
+              explain: "Está haciendo albóndigas."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Сегодня запечённый ягнёнок. Hoy hay ___ al horno."
+              a: cordero
+              format: "одно слово"
+              explain: "Hoy hay cordero al horno. — Сегодня запечённый ягнёнок."
+            - q: "Эти отбивные огромные. Estas ___ son enormes."
+              a: chuletas
+              format: "одно слово"
+              explain: "Estas chuletas son enormes. — Эти отбивные огромные."
+            - q: "В Аргентине асадо — это праздник. En Argentina, el ___ es una fiesta."
+              a: asado
+              format: "одно слово"
+              explain: "En Argentina, el asado es una fiesta. — В Аргентине асадо — это праздник."
+            - q: "Мягкий хлеб, сегодняшний. Un pan ___, de hoy."
+              a: tierno
+              format: "одно слово"
+              explain: "Un pan tierno, de hoy. — Мягкий хлеб, сегодняшний."
+      - choose:
+          title: "Что лишнее?"
+          free: true
+          skill: carta_vocab
+          rule: none
+          items:
+            - q: "Мясо:"
+              options: "los garbanzos | el cordero | la chuleta"
+              explain: "Нут — не мясо."
+      - write:
+          title: "Одним словом"
+          free: true
+          skill: carta_vocab
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "La carne no está dura, está ___."
+              a: tierna
+              explain: "Нежная — tierna."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "La pechuga está un poco seca."
+              options: "Грудка суховата. | Грудка очень острая. | Курица ещё сырая."
+              explain: "La pechuga está un poco seca. — Грудка суховата."
+              noaudio:
+                q: "Что значит «La pechuga está un poco seca»?"
+                options: "Грудка суховата. | Грудка очень острая. | Курица ещё сырая."
+            - say: "¿Cómo quiere el bistec?"
+              options: "Как вам прожарить бифштекс? | Вы будете бифштекс? | Сколько стоит бифштекс?"
+              explain: "¿Cómo quiere el bistec? — Как вам прожарить бифштекс?"
+              noaudio:
+                q: "Что значит «¿Cómo quiere el bistec?»?"
+                options: "Как вам прожарить бифштекс? | Вы будете бифштекс? | Сколько стоит бифштекс?"
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Verduras a la parrilla."
+              ru: "Овощи на гриле."
+
+  - id: repaso_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · варить · корица"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [lentejas, "alérgica", el, la, a, de, con, tapa, los, hace, subido, las, echa, un]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Temo que sea tarde."
+              options: "Боюсь, что уже поздно. | Чечевица — бобовое. | Рис с молоком и корицей."
+              explain: "Temo que sea tarde. — Боюсь, что уже поздно."
+              noaudio:
+                q: "Что значит «Temo que sea tarde»?"
+                options: "Боюсь, что уже поздно. | Чечевица — бобовое. | Рис с молоком и корицей."
+            - say: "Echa un poco de almendra encima."
+              options: "Посыпь сверху миндалём. | Макароны варят без крышки. | Боюсь, что уже поздно."
+              explain: "Echa un poco de almendra encima. — Посыпь сверху миндалём."
+              noaudio:
+                q: "Что значит «Echa un poco de almendra encima»?"
+                options: "Посыпь сверху миндалём. | Макароны варят без крышки. | Боюсь, что уже поздно."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Бисквит хорошо поднялся. El ___ ha subido mucho."
+              a: bizcocho
+              format: "одно слово, начинается на «b…»"
+              explain: "El bizcocho ha subido mucho. — Бисквит хорошо поднялся."
+            - q: "Чтобы это сказать, нужна смелость. Hace falta ___ para decirlo."
+              a: valor
+              format: "одно слово, начинается на «v…»"
+              explain: "Hace falta valor para decirlo. — Чтобы это сказать, нужна смелость."
+            - q: "У неё аллергия на морепродукты. Es alérgica a los ___."
+              a: "mariscos | productos del mar"
+              format: "одно слово, начинается на «m…»"
+              explain: "Es alérgica a los mariscos. — У неё аллергия на морепродукты."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Arroz con leche y canela."
+              ru: "Рис с молоком и корицей."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Макароны варят без крышки. La pasta se ___ sin tapa."
+              a: cuece
+              format: "одно слово, начинается на «c…»"
+              explain: "La pasta se cuece sin tapa. — Макароны варят без крышки."
+            - q: "Рад тебя видеть. Me ___ verte."
+              a: alegra
+              format: "одно слово, начинается на «a…»"
+              explain: "Me alegra verte. — Рад тебя видеть."
+            - q: "Для деревни это было несчастьем. Fue una ___ para el pueblo."
+              a: desgracia
+              format: "одно слово, начинается на «d…»"
+              explain: "Fue una desgracia para el pueblo. — Для деревни это было несчастьем."
+            - q: "Чечевица — бобовое. Las lentejas son ___."
+              a: legumbres
+              format: "одно слово, начинается на «l…»"
+              explain: "Las lentejas son legumbres. — Чечевица — бобовое."
+
+  - id: lo_rico
+    kind: grammar
+    title: "¡Lo rico que está!"
+    goal: "восхититься и поблагодарить"
+    version: 2
+    allow: [gambas]
+    vocab:
+      - "🔁 lo de siempre [ло дэ сье́мпрэ] — то же, что всегда {forms: [lo de siempre]} :: ¿Qué va a tomar? — Lo de siempre. — Что будете? — Как обычно."
+      - "⚖️ igual de [игуа́ль дэ] — такой же, одинаково {forms: [igual de], note: \"Слово дальше согласуется: igual de buenas.\"} :: Los dos platos son igual de buenos. — Оба блюда одинаково хороши."
+    blocks:
+      - examples:
+          title: "Как же вкусно!"
+          items:
+            - "**¡Lo rico que está!** — До чего же вкусно!"
+            - "¡No sabes **lo buena que** es esta sopa! — Ты не представляешь, до чего хорош этот суп!"
+            - "¡**Lo caras que** son las gambas! — До чего же дорогие креветки!"
+      - compare:
+          id: lo_dos
+          title: "Два разных lo"
+          slide: new
+          cards:
+            - head: "«самое…»"
+              say: false
+              label: "lo + прилагательное в одной форме"
+              tone: blue
+              ex: ["**Lo bueno** es el precio. — Хорошее тут — цена."]
+            - head: "«до чего же…»"
+              say: false
+              label: "lo + прилагательное согласуется + que"
+              tone: sun
+              ex: ["¡**Lo buenas que** están! — До чего же они вкусные!"]
+      - note:
+          id: soglas
+          text: "В восклицании слово смотрит на предмет: _¡lo **rico** que está el pan!, ¡lo **ricas** que están las gambas!_"
+      - choose:
+          title: "Выберите форму"
+          skill: lo_bueno_que
+          rule: soglas
+          items:
+            - q: "¡Lo ___ que está la tarta!"
+              options: "rica | rico | ricas"
+              explain: "La tarta → rica."
+            - q: "¡Lo ___ que son estos platos!"
+              options: "bonitos | bonito | bonitas"
+              explain: "Estos platos → bonitos."
+            - q: "¡No sabes lo ___ que estoy! (Ana)"
+              options: "cansada | cansado | cansadas"
+              explain: "Ана → cansada."
+      - write:
+          title: "Восхититесь"
+          skill: lo_bueno_que
+          rule: soglas
+          format: "одно слово"
+          items:
+            - q: "Las sardinas están frescas. → ¡Lo ___ que están!"
+              a: frescas
+              explain: "Las sardinas → frescas."
+            - q: "El camarero es amable. → ¡Lo ___ que es!"
+              a: amable
+              explain: "El camarero → amable."
+      - learn: ["lo de siempre", "igual de"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["lo de siempre — то же, что всегда", "igual de — такой же, одинаково"]
+      - write:
+          title: "Впишите слово"
+          rule: none
+          items:
+            - q: "Твой торт такой же вкусный, как мой. Tu tarta está ___ rica como la mía."
+              a: "igual de | tan"
+              format: "выражение: 2 слова"
+              explain: "Tu tarta está igual de rica como la mía. — Твой торт такой же вкусный, как мой."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Mi abuelo pide lo de siempre."
+              ru: "Дедушка заказывает то же, что всегда."
+      - choose:
+          title: "Послушайте"
+          skill: lo_bueno_que
+          rule: none
+          items:
+            - say: "¡Lo tarde que es!"
+              options: "Как уже поздно! | Уже не поздно. | Сколько времени?"
+              explain: "¡Lo tarde que es! — до чего же поздно."
+              noaudio:
+                q: "Что значит «¡Lo tarde que es!»?"
+                options: "Как уже поздно! | Уже не поздно. | Сколько времени?"
+            - say: "Los dos vinos son igual de caros."
+              options: "Оба вина одинаково дорогие. | Одно вино дороже. | Оба вина недорогие."
+              explain: "Igual de caros."
+              noaudio:
+                q: "Что значит «Los dos vinos son igual de caros»?"
+                options: "Оба вина одинаково дорогие. | Одно вино дороже. | Оба вина недорогие."
+      - build:
+          title: "Соберите фразу"
+          skill: lo_bueno_que
+          rule: soglas
+          items:
+            - es: "No sabes lo contenta que está Li."
+              ru: "Ты не представляешь, как довольна Ли."
+              extra: [contento]
+      - write:
+          title: "По-испански"
+          skill: lo_bueno_que
+          rule: soglas
+          format: "фраза по-испански"
+          items:
+            - q: "До чего же вкусный суп!"
+              a: "¡Lo rica que está la sopa! | ¡Lo buena que está la sopa! | ¡Qué rica está la sopa! | ¡Qué buena está la sopa!"
+              explain: "La sopa → rica."
+      - compose:
+          title: "Сообщение другу"
+          skill: lo_bueno_que
+          rule: lo_dos
+          items:
+            - q: "Вы в чудесном месте — кафе, пляж, рынок. Напишите другу три восторженные фразы."
+              format: "No sabes lo… que…"
+              words: [8, 45]
+              sentences: 3
+              checks:
+                - label: "lo … que"
+                  re: "\\blo \\w+(o|a|os|as|e|es|l) que (es|esta|son|estan|estoy|vivo|huele|huelen)\\b"
+                - label: "место"
+                  any: [playa, mercado, "café", bar, ciudad, restaurante, pueblo, mar, "montaña", calle, plaza, comida]
+              sample: "¡No sabes lo bonita que es esta playa! He comido unas gambas… ¡Lo ricas que están! Y lo mejor es que no hay nadie: solo un perro y yo."
+              sample_ru: "Ты не представляешь, до чего красив этот пляж! Я ел креветки… До чего же вкусные! А лучше всего, что никого нет: только пёс и я."
+
+  - id: vocab_pescado
+    kind: vocab
+    title: "Del mar y de cada región"
+    goal: "выбрать рыбу и региональное блюдо"
+    version: 2
+    allow: [espinas, pulpo, chorizo, siesta, paella, pimientos, china, "región", suegro, gallega, merluza]
+    vocab:
+      - "🐟 la merluza [мэрлу́θа] — хек :: Merluza con patatas. — Хек с картошкой."
+      - "🐠 el bacalao [бакала́о] — треска :: El bacalao se deja en agua un día. — Треску вымачивают сутки."
+      - "🦞 la marisquería [марискэри́а] — рыбный ресторан, ресторан морепродуктов :: Cenamos en una marisquería. — Мы ужинали в ресторане морепродуктов."
+      - "🍲 el cocido [коθи́до] — косидо (густой суп с нутом и мясом) :: Los miércoles hay cocido. — По средам косидо."
+      - "🫑 relleno/a [рэйе́но, рэйе́на] — фаршированный :: Pimientos rellenos de bacalao. — Перцы, фаршированные треской."
+      - "🌧 gallego/a [гайе́го, гайе́га] — галисийский :: Pulpo a la gallega. — Осьминог по-галисийски."
+      - "⛰ vasco/a [ба́ско, ба́ска] — баскский :: La cocina vasca es muy famosa. — Баскская кухня очень знаменита."
+      - "🥘 valenciano/a [баленθья́но, баленθья́на] — валенсийский :: La paella valenciana no lleva chorizo. — В валенсийскую паэлью не кладут чорисо."
+    blocks:
+      - "Гость за шестым столом хочет «что-нибудь региональное». Ана берёт карту — не меню, а карту Испании."
+      - learn: ["la merluza", "el bacalao", "la marisquería", "el cocido"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs:
+            - "la merluza — хек"
+            - "el bacalao — треска"
+            - "la marisquería — рыбный ресторан, ресторан морепродуктов"
+            - "el cocido — косидо (густой суп с нутом и мясом)"
+      - learn: ["relleno/a", "gallego/a", "vasco/a", "valenciano/a"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Un calabacín ___ de carne. — Кабачок, фаршированный мясом."
+              options: "relleno | gallego | valenciano"
+              explain: "relleno/a — фаршированный."
+            - q: "Un vino ___, por favor. — Галисийское вино, пожалуйста."
+              options: "gallego | vasco | valenciano"
+              explain: "gallego/a — галисийский."
+            - q: "Es un cocinero ___. — Это баскский повар."
+              options: "vasco | relleno | valenciano"
+              explain: "vasco/a — баскский."
+            - q: "Mi suegro es ___. — Мой тесть — валенсиец."
+              options: "valenciano | relleno | gallego"
+              explain: "valenciano/a — валенсийский."
+      - dialogue:
+          id: mapa
+          title: "Карта Испании"
+          lines:
+            - "Cliente: Quiero algo típico. | Хочу что-нибудь типичное."
+            - "Ana: ¿Gallego, vasco o valenciano? | Галисийское, баскское или валенсийское?"
+            - "Cliente: ¿Qué me recomienda? | Что вы порекомендуете?"
+            - "Ana: Del norte, la merluza. Del este, el arroz. De Madrid, el cocido. | С севера — хек. С востока — рис. Из Мадрида — косидо."
+            - "Cliente: ¿Y pimientos rellenos? | А фаршированные перцы?"
+            - "Ana: De bacalao, muy ricos. | С треской, очень вкусные."
+            - "Cliente: Pues una paella con chorizo. | Тогда паэлью с чорисо."
+            - "Ana: Señor, mi jefa es china, pero ha vivido en Valencia. Si le pido eso, me echa. | Сеньор, моя начальница — китаянка, но жила в Валенсии. Если я это закажу, она меня выгонит."
+      - choose:
+          title: "Что выберет гость?"
+          source: mapa
+          skill: carta_vocab
+          items:
+            - q: "¿Qué plato es de Madrid?"
+              options: "El cocido. | La merluza. | El arroz."
+              explain: "De Madrid, el cocido."
+            - q: "¿De qué están rellenos los pimientos?"
+              options: "De pescado. | De carne. | De arroz."
+              explain: "De bacalao."
+            - q: "¿Por qué no le trae Ana la paella?"
+              options: "Con chorizo no es auténtica. | No queda arroz. | Es muy tarde."
+              explain: "Si le pido eso, me echa."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "В хеке мало костей. La ___ no tiene muchas espinas."
+              a: merluza
+              format: "одно слово"
+              explain: "La merluza no tiene muchas espinas. — В хеке мало костей."
+            - q: "На Рождество едят треску. En Navidad hay ___."
+              a: bacalao
+              format: "одно слово"
+              explain: "En Navidad hay bacalao. — На Рождество едят треску."
+            - q: "Кабачок, фаршированный мясом. Un calabacín ___ de carne."
+              a: relleno
+              format: "одно слово"
+              explain: "Un calabacín relleno de carne. — Кабачок, фаршированный мясом."
+            - q: "Галисийское вино, пожалуйста. Un vino ___, por favor."
+              a: gallego
+              format: "одно слово"
+              explain: "Un vino gallego, por favor. — Галисийское вино, пожалуйста."
+      - write:
+          title: "Откуда блюдо?"
+          free: true
+          skill: carta_vocab
+          rule: none
+          format: "прилагательное"
+          items:
+            - q: "La paella es de Valencia: es un plato ___."
+              a: valenciano
+              explain: "Un plato → valenciano."
+            - q: "Esta tarta es de Galicia: es una tarta ___."
+              a: gallega
+              explain: "Una tarta → gallega."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Cenamos en una marisquería."
+              options: "Мы ужинали в ресторане морепродуктов. | Мы готовили морепродукты дома. | Мы искали рыбный ресторан."
+              explain: "Cenamos en una marisquería. — Мы ужинали в ресторане морепродуктов."
+              noaudio:
+                q: "Что значит «Cenamos en una marisquería»?"
+                options: "Мы ужинали в ресторане морепродуктов. | Мы готовили морепродукты дома. | Мы искали рыбный ресторан."
+            - say: "Después del cocido, siesta."
+              options: "После косидо — сиеста. | Косидо едят на ужин. | После сиесты будет косидо."
+              explain: "Después del cocido, siesta. — После косидо — сиеста."
+              noaudio:
+                q: "Что значит «Después del cocido, siesta»?"
+                options: "После косидо — сиеста. | Косидо едят на ужин. | После сиесты будет косидо."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Mi suegro es valenciano."
+              ru: "Мой тесть — валенсиец."
+
+  - id: vocab_sabor
+    kind: vocab
+    title: "¿A qué sabe?"
+    goal: "описать вкус — и хороший, и плохой"
+    version: 2
+    allow: [pica, sabor, salsa, pelo, "ácido", producto, limpieza, "cólera", hecho, sabe, saber]
+    vocab:
+      - "👅 saber a [сабэ́р а] — иметь вкус (чего-то) {forms: [sabe a, saben a, sabía a, saber a, sabe, sabed, sabemos, saben, sabes, sabido, sabiendo, sabría, sabríais, sabríamos, sabrían, sabrías, sabéis, sabía, sabíais, sabíamos, sabían, sabías, sepa, sepan, supe, supieron, supimos, supiste, supisteis, supo, sé], note: \"Я — sé, но о вкусе говорят в третьем лице.\"} :: Sabe a limón. — На вкус как лимон."
+      - "😋 sabroso/a [сабро́со, сабро́са] — вкусный :: Un caldo muy sabroso. — Очень вкусный бульон."
+      - "🍋 agrio/a [а́грьо, а́грья] — кислый :: La leche está agria. — Молоко скисло."
+      - "🌭 la mostaza [моста́θа] — горчица :: Con un poco de mostaza. — С капелькой горчицы."
+      - "🤢 asqueroso/a [аскэро́со, аскэро́са] — отвратительный :: Este café es asqueroso. — Этот кофе отвратителен."
+      - "🤮 ¡qué asco! [кэ а́ско] — какая гадость! {forms: [qué asco]} :: ¡Qué asco! ¡Hay un pelo! — Какая гадость! Тут волос!"
+      - "🌟 magnífico/a [магни́фико, магни́фика] — великолепный :: Una cena magnífica. — Великолепный ужин."
+      - "✨ extraordinario/a [экстраордина́рьо, экстраордина́рья] — необыкновенный :: Un sabor extraordinario. — Необыкновенный вкус."
+    blocks:
+      - "Пабло пробует всё, что возвращается на кухню. «Контроль качества», — говорит он."
+      - learn: ["saber a", "sabroso/a", "agrio/a", "la mostaza"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["saber a — иметь вкус (чего-то)", "sabroso/a — вкусный", "agrio/a — кислый", "la mostaza — горчица"]
+      - learn: ["asqueroso/a", "¡qué asco!", "magnífico/a", "extraordinario/a"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "El baño estaba ___. — Туалет был отвратительный."
+              options: "asqueroso | sabrosas | extraordinaria"
+              explain: "asqueroso/a — отвратительный."
+            - q: "___ Huele a pescado viejo. — Какая гадость! Пахнет старой рыбой."
+              options: "¡Qué asco! | sabe a | magnífico"
+              explain: "¡qué asco! — какая гадость!."
+            - q: "Tienen un vino ___. — У них великолепное вино."
+              options: "magnífico | extraordinaria | asqueroso"
+              explain: "magnífico/a — великолепный."
+            - q: "Fue una noche ___. — Это был необыкновенный вечер."
+              options: "extraordinaria | asqueroso | magnífico"
+              explain: "extraordinario/a — необыкновенный."
+      - dialogue:
+          id: control_calidad
+          title: "Контроль качества"
+          lines:
+            - "Pablo: Esta salsa sabe a mostaza. | Этот соус отдаёт горчицей."
+            - "Li: Es salsa de mostaza, Pablo. | Это и есть горчичный соус, Пабло."
+            - "Pablo: ¡Sabrosa! ¿Y esto? ¡Qué asco! ¡Está agrio! | Вкусно! А это? Какая гадость! Кислятина!"
+            - "Li: Eso es para limpiar la cocina. | Это средство для мытья кухни."
+            - "Pablo: … Tiene un sabor extraordinario. | … Вкус необыкновенный."
+            - "Vecina: Hijo, toma pan. Quita el sabor de todo. | Сынок, возьми хлеба. Перебивает любой вкус."
+            - "Pablo: Gracias. ¡Qué albóndigas tan magníficas! ¿Quién las ha hecho? | Спасибо. Какие великолепные фрикадельки! Кто их сделал?"
+            - "Vecina: Una que pasaba por aquí. | Да так, мимо проходила."
+      - choose:
+          title: "Что попробовал Пабло?"
+          source: control_calidad
+          skill: sabor_vocab
+          items:
+            - q: "¿Qué estaba agrio?"
+              options: "Un producto de limpieza. | La salsa. | El pan."
+              explain: "Eso es para limpiar la cocina."
+            - q: "¿Para qué le da pan la señora?"
+              options: "Para quitar el mal sabor. | Para la salsa. | Para los clientes."
+              explain: "Quita el sabor de todo."
+            - q: "¿Quién ha hecho las albóndigas?"
+              options: "La señora. | Li. | Pablo."
+              explain: "«Una que pasaba por aquí»."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Этот суп совершенно безвкусный. Esta sopa no ___ nada."
+              a: "sabe a"
+              format: "выражение: 2 слова"
+              explain: "Esta sopa no sabe a nada. — Этот суп совершенно безвкусный."
+            - q: "Этот йогурт слишком кислый. Este yogur es demasiado ___."
+              a: "agrio | ácido"
+              format: "одно слово"
+              explain: "Este yogur es demasiado agrio. — Этот йогурт слишком кислый."
+            - q: "Туалет был отвратительный. El baño estaba ___."
+              a: asqueroso
+              format: "одно слово"
+              explain: "El baño estaba asqueroso. — Туалет был отвратительный."
+            - q: "Это был необыкновенный вечер. Fue una noche ___."
+              a: extraordinaria
+              format: "одно слово"
+              explain: "Fue una noche extraordinaria. — Это был необыкновенный вечер."
+      - write:
+          title: "Скажите иначе"
+          free: true
+          skill: sabor_vocab
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Este pastel no tiene sabor: no ___ a nada."
+              a: sabe
+              explain: "Saber a: no sabe a nada."
+            - q: "Está muy rico: está muy ___."
+              a: "sabroso | bueno"
+              explain: "Вкусный — sabroso."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "La mostaza pica mucho."
+              options: "Горчица очень острая. | Горчица закончилась. | Горчица совсем не острая."
+              explain: "La mostaza pica mucho. — Горчица очень острая."
+              noaudio:
+                q: "Что значит «La mostaza pica mucho»?"
+                options: "Горчица очень острая. | Горчица закончилась. | Горчица совсем не острая."
+            - say: "¡Qué asco! ¡Hay un pelo!"
+              options: "Какая гадость! Тут волос! | Какой длинный волос! | Какая гадость этот суп!"
+              explain: "¡Qué asco! ¡Hay un pelo! — Какая гадость! Тут волос!"
+              noaudio:
+                q: "Что значит «¡Qué asco! ¡Hay un pelo!»?"
+                options: "Какая гадость! Тут волос! | Какой длинный волос! | Какая гадость этот суп!"
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Tienen un vino magnífico."
+              ru: "У них великолепное вино."
+
+  - id: escucha_sabor
+    kind: practice
+    supplemental: true
+    title: "На слух · Мясо, рыба, вкус"
+    goal: "узнать на слух блюда и отзывы о них"
+    version: 2
+    allow: [gallega, argentina, salsa, pulpo, suegro, "ácido", el, la, a, de, en, un]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Esta marisquería es carísima."
+              options: "Этот рыбный ресторан ужасно дорогой. | В Аргентине асадо — это праздник. | Какая гадость! Пахнет старой рыбой."
+              explain: "Esta marisquería es carísima. — Этот рыбный ресторан ужасно дорогой."
+              noaudio:
+                q: "Что значит «Esta marisquería es carísima»?"
+                options: "Этот рыбный ресторан ужасно дорогой. | В Аргентине асадо — это праздник. | Какая гадость! Пахнет старой рыбой."
+            - say: "Fue una noche extraordinaria."
+              options: "Это был необыкновенный вечер. | В Аргентине асадо — это праздник. | Галисийское вино, пожалуйста."
+              explain: "Fue una noche extraordinaria. — Это был необыкновенный вечер."
+              noaudio:
+                q: "Что значит «Fue una noche extraordinaria»?"
+                options: "Это был необыкновенный вечер. | В Аргентине асадо — это праздник. | Галисийское вино, пожалуйста."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Mi suegro es valenciano."
+              q: "Mi suegro es ___."
+              a: valenciano
+              format: "одно слово"
+              noaudio:
+                q: "Мой тесть — валенсиец. Mi suegro es ___."
+                a: valenciano
+                format: "одно слово"
+              explain: "Mi suegro es valenciano. — Мой тесть — валенсиец."
+            - say: "Pide albóndigas en salsa."
+              q: "Pide ___ en salsa."
+              a: "albóndigas"
+              format: "одно слово"
+              noaudio:
+                q: "Он заказывает фрикадельки в соусе. Pide ___ en salsa."
+                a: "albóndigas"
+                format: "одно слово"
+              explain: "Pide albóndigas en salsa. — Он заказывает фрикадельки в соусе."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "Un vino gallego, por favor."
+              q: "Какое слово прозвучало?"
+              options: "gallego | relleno | bistec"
+              noaudio:
+                q: "Галисийское вино, пожалуйста. Un vino ___, por favor."
+                options: "gallego | relleno | bistec"
+              explain: "Un vino gallego, por favor. — Галисийское вино, пожалуйста."
+            - say: "En Argentina, el asado es una fiesta."
+              q: "Какое слово прозвучало?"
+              options: "asado | relleno | agrio"
+              noaudio:
+                q: "В Аргентине асадо — это праздник. En Argentina, el ___ es una fiesta."
+                options: "asado | relleno | agrio"
+              explain: "En Argentina, el asado es una fiesta. — В Аргентине асадо — это праздник."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Tienen un vino magnífico."
+              options: "У них великолепное вино. | Кабачок, фаршированный мясом. | Этот йогурт слишком кислый."
+              explain: "Tienen un vino magnífico. — У них великолепное вино."
+              noaudio:
+                q: "Что значит «Tienen un vino magnífico»?"
+                options: "У них великолепное вино. | Кабачок, фаршированный мясом. | Этот йогурт слишком кислый."
+            - say: "Un calabacín relleno de carne."
+              options: "Кабачок, фаршированный мясом. | Галисийское вино, пожалуйста. | Это был необыкновенный вечер."
+              explain: "Un calabacín relleno de carne. — Кабачок, фаршированный мясом."
+              noaudio:
+                q: "Что значит «Un calabacín relleno de carne»?"
+                options: "Кабачок, фаршированный мясом. | Галисийское вино, пожалуйста. | Это был необыкновенный вечер."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Enciende la parrilla."
+              q: "Enciende la ___."
+              a: parrilla
+              format: "одно слово"
+              noaudio:
+                q: "Разожги гриль. Enciende la ___."
+                a: parrilla
+                format: "одно слово"
+              explain: "Enciende la parrilla. — Разожги гриль."
+            - say: "Este yogur es demasiado agrio."
+              q: "Este yogur es demasiado ___."
+              a: agrio
+              format: "одно слово"
+              noaudio:
+                q: "Этот йогурт слишком кислый. Este yogur es demasiado ___."
+                a: "agrio | ácido"
+                format: "одно слово"
+              explain: "Este yogur es demasiado agrio. — Этот йогурт слишком кислый."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Pulpo a la gallega."
+              a: "Pulpo a la gallega"
+              explain: "Pulpo a la gallega. — Осьминог по-галисийски."
+              noaudio:
+                q: "Напишите по-испански: «Осьминог по-галисийски»."
+                a: "Pulpo a la gallega"
+            - say: "¿Cómo quiere el bistec?"
+              a: "¿Cómo quiere el bistec?"
+              explain: "¿Cómo quiere el bistec? — Как вам прожарить бифштекс?"
+              noaudio:
+                q: "Напишите по-испански: «Как вам прожарить бифштекс?»."
+                a: "¿Cómo quiere el bistec?"
+
+  - id: repaso_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · зерно · горошек"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [la, a, de, tapa, los, hace, "añade", olla, congelados, valen, dejes, quedo, atrevo, un]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Llámame y me quedo tranquila."
+              options: "Позвони, и я успокоюсь. | Сахар добавляют по вкусу. | Я не решаюсь спросить."
+              explain: "Llámame y me quedo tranquila. — Позвони, и я успокоюсь."
+              noaudio:
+                q: "Что значит «Llámame y me quedo tranquila»?"
+                options: "Позвони, и я успокоюсь. | Сахар добавляют по вкусу. | Я не решаюсь спросить."
+            - say: "No me atrevo a preguntar."
+              options: "Я не решаюсь спросить. | Сахар добавляют по вкусу. | Стоит невыносимая жара."
+              explain: "No me atrevo a preguntar. — Я не решаюсь спросить."
+              noaudio:
+                q: "Что значит «No me atrevo a preguntar»?"
+                options: "Я не решаюсь спросить. | Сахар добавляют по вкусу. | Стоит невыносимая жара."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Стоит невыносимая жара. Hace un calor ___."
+              a: insoportable
+              format: "одно слово, начинается на «i…»"
+              explain: "Hace un calor insoportable. — Стоит невыносимая жара."
+            - q: "Замороженный горошек тоже подойдёт. Los ___ congelados también valen."
+              a: guisantes
+              format: "одно слово, начинается на «g…»"
+              explain: "Los guisantes congelados también valen. — Замороженный горошек тоже подойдёт."
+            - q: "Не переставай мешать. No dejes de ___."
+              a: remover
+              format: "одно слово, начинается на «r…»"
+              explain: "No dejes de remover. — Не переставай мешать."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Un grano de arroz no pesa nada."
+              ru: "Рисовое зёрнышко ничего не весит."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Накрой кастрюлю. Tapa la ___."
+              a: olla
+              format: "одно слово, начинается на «o…»"
+              explain: "Tapa la olla. — Накрой кастрюлю."
+            - q: "Это очень странное чувство. Es un ___ muy raro."
+              a: sentimiento
+              format: "одно слово, начинается на «s…»"
+              explain: "Es un sentimiento muy raro. — Это очень странное чувство."
+            - q: "Сахар добавляют по вкусу. Se añade azúcar ___."
+              a: "al gusto"
+              format: "выражение: 2 слова, начинается на «a…»"
+              explain: "Se añade azúcar al gusto. — Сахар добавляют по вкусу."
+            - q: "Успокойся и расскажи мне всё. ___ y cuéntamelo todo."
+              a: "Cálmate"
+              format: "одно слово, начинается на «c…»"
+              explain: "Cálmate y cuéntamelo todo. — Успокойся и расскажи мне всё."
+
+  - id: menu_li
+    kind: reading
+    title: "La carta de Li"
+    goal: "прочитать меню и выбрать ужин"
+    version: 2
+    allow:
+      - los
+      - canelones
+      - las
+      - trufas
+      - el
+      - vodka
+      - vodkas
+      - la
+      - cantina
+      - cantinas
+      - al
+      - vapor
+      - jengibre
+      - jengibres
+      - "atún"
+      - atunes
+      - galleta
+      - galletas
+      - fresas
+      - temporada
+      - ensaladita
+      - "conversación"
+      - enfrente
+      - masa
+      - "cantón"
+      - lento
+      - "menú"
+      - favorito
+      - paciencia
+      - merluza
+      - salsa
+      - pimientos
+      - come
+      - comemos
+      - comen
+      - comer
+    vocab:
+      - "📖 comer a la carta [комэ́р а ла ка́рта] — есть по меню, заказывать порционные блюда {forms: [comemos a la carta, comer a la carta, coma, coman, come, comed, comemos, comen, comería, comeríais, comeríamos, comerían, comerías, comes, comido, comiendo, comieron, comimos, comiste, comisteis, comió, como, coméis, comí, comía, comíais, comíamos, comían, comías]} :: Hoy comemos a la carta. — Сегодня заказываем по меню."
+      - "💡 la sugerencia [сухэрэ́нθья] — рекомендация, предложение :: La sugerencia del día es el cordero. — Рекомендация дня — ягнёнок."
+      - "🍮 las natillas [нати́йас] — заварной крем :: Natillas con canela. — Заварной крем с корицей."
+      - "🍓 la fruta del tiempo [фру́та дэль тье́мпо] — сезонные фрукты :: ¿Qué fruta del tiempo hay? — Fresas. — Какие есть сезонные фрукты? — Клубника."
+    blocks:
+      - "Меню писала Ли, ошибки исправляла Ана, шутки добавил Пабло. Ошибок нет. Шутки остались."
+      - learn: ["comer a la carta", "la sugerencia", "las natillas", "la fruta del tiempo"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs:
+            - "comer a la carta — есть по меню, заказывать порционные блюда"
+            - "la sugerencia — рекомендация, предложение"
+            - "las natillas — заварной крем"
+            - "la fruta del tiempo — сезонные фрукты"
+      - reading:
+          id: carta
+          title: "De mesa en mesa · Carta de marzo"
+          text: |
+            **Para empezar.** *Empanada de la casa*: masa fina, atún y pimientos. Se come con las manos; si alguien le mira mal, salúdelo. *Mejillones al vapor* con limón y jengibre: lo mejor de Galicia y de Cantón en la misma olla. *Caldo de la abuela de Ana*: garbanzos, pollo y paciencia.
+
+            **De segundo.** *Cordero al horno*: cuatro horas de fuego lento. Tan **tierno** que no hace falta cuchillo. *Merluza* a la romana con una ensaladita. *Albóndigas* en salsa de almendras. *Canelones* de verdura: el plato favorito de los que no comen carne y de los que dicen que no la comen. Todos los platos llevan **guarnición**: arroz, patatas o conversación.
+
+            **De postre.** *Natillas* con canela y una galleta. *Trufas* de chocolate: vienen tres, pero siempre parecen dos. *Fruta del tiempo*: en marzo, fresas. Hay que preguntar, porque Álex se las come.
+
+            **Para beber.** Vino de la casa, cerveza, agua. Té, todo el que quiera. No tenemos *vodka*: preguntó Irina y le dijimos la verdad. *Menú del día*, de lunes a viernes: primero, segundo, pan y postre, doce euros. Los estudiantes de la *cantina* de enfrente tienen un café gratis, porque ya han sufrido bastante.
+          translation: |
+            Для начала. Домашняя эмпанада: тонкое тесто, тунец и перец. Едят руками; если кто-то косо смотрит — поздоровайтесь. Мидии на пару с лимоном и имбирём: лучшее из Галисии и Кантона в одной кастрюле. Бульон бабушки Аны: нут, курица и терпение.
+
+            На второе. Запечённый ягнёнок: четыре часа на медленном огне. Такой нежный, что нож не нужен. Хек в кляре с салатиком. Фрикадельки в миндальном соусе. Каннеллони с овощами: любимое блюдо тех, кто не ест мяса, и тех, кто говорит, что не ест. Ко всем блюдам гарнир: рис, картошка или беседа.
+
+            На десерт. Заварной крем с корицей и печеньем. Шоколадные трюфели: подают три, но всегда кажется, что два. Сезонные фрукты: в марте — клубника; уточняйте, потому что Алекс её съедает.
+
+            Напитки. Домашнее вино, пиво, вода. Чай — сколько угодно. Водки нет: Ирина спрашивала, и мы сказали ей правду. Комплексный обед с понедельника по пятницу: первое, второе, хлеб и десерт, двенадцать евро. Студентам из столовой напротив кофе бесплатно: они уже достаточно настрадались.
+      - table:
+          title: "Узнать в меню"
+          rows:
+            - ["los canelones", "каннеллони, трубочки с начинкой"]
+            - ["las trufas", "трюфели (конфеты)"]
+            - ["el vodka", "водка (el и la", "оба верны)"]
+            - ["la cantina", "столовая, буфет"]
+            - ["al vapor", "на пару"]
+            - ["el jengibre", "имбирь"]
+            - ["el atún", "тунец"]
+            - ["la galleta", "печенье"]
+      - choose:
+          title: "Разберитесь в меню"
+          source: carta
+          skill: carta_vocab
+          items:
+            - q: "¿Qué puede pedir una persona que no come carne ni pescado?"
+              options: "Los canelones. | El caldo. | La empanada."
+              explain: "Canelones de verdura: el plato favorito de los que no comen carne."
+            - q: "¿Qué plato lleva más tiempo en el horno?"
+              options: "El cordero. | La merluza. | Las natillas."
+              explain: "Cuatro horas de fuego lento."
+            - q: "¿Por qué hay que preguntar por las fresas?"
+              options: "A veces no quedan. | Son muy caras. | No están maduras."
+              explain: "Hay que preguntar, porque Álex se las come."
+            - q: "¿Cuándo hay menú del día?"
+              options: "Entre semana. | Los fines de semana. | Todos los días."
+              explain: "De lunes a viernes."
+            - q: "¿Quién tiene café gratis?"
+              options: "Los estudiantes. | Los vecinos. | Los que no comen carne."
+              explain: "Los estudiantes de la cantina de enfrente tienen un café gratis."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Заказывать по меню дороже, чем брать комплексный обед. Es más caro comer a la ___ que el menú del día."
+              a: carta
+              format: "одно слово"
+              explain: "Es más caro comer a la carta que el menú del día. — Заказывать по меню дороже, чем брать комплексный обед."
+            - q: "Вы что-нибудь посоветуете? ¿Tienen alguna ___?"
+              a: sugerencia
+              format: "одно слово"
+              explain: "¿Tienen alguna sugerencia? — Вы что-нибудь посоветуете?"
+            - q: "На десерт — заварной крем. De postre, ___."
+              a: natillas
+              format: "одно слово"
+              explain: "De postre, natillas. — На десерт — заварной крем."
+            - q: "На десерт сезонные фрукты. De postre hay ___."
+              a: "fruta del tiempo | fruta de temporada"
+              format: "выражение: 3 слова"
+              explain: "De postre hay fruta del tiempo. — На десерт сезонные фрукты."
+      - choose:
+          title: "Что это?"
+          free: true
+          skill: carta_vocab
+          rule: none
+          items:
+            - q: "las trufas"
+              options: "конфеты | грибной суп | рыба"
+              explain: "В этом меню — десерт."
+            - q: "la cantina"
+              options: "столовая, буфет | песня | вид пасты"
+              explain: "Cantina — буфет."
+            - q: "los canelones"
+              options: "трубочки из теста с начинкой | дыни | сладкие булочки"
+              explain: "Canelones — итальянское блюдо, в Испании его любят."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Hoy comemos a la carta."
+              options: "Сегодня заказываем по меню. | Сегодня мы берём комплексный обед. | Сегодня меню нет."
+              explain: "Hoy comemos a la carta. — Сегодня заказываем по меню."
+              noaudio:
+                q: "Что значит «Hoy comemos a la carta»?"
+                options: "Сегодня заказываем по меню. | Сегодня мы берём комплексный обед. | Сегодня меню нет."
+            - say: "La sugerencia del día es el cordero."
+              options: "Рекомендация дня — ягнёнок. | Сегодня ягнёнка нет. | Ягнёнок будет завтра."
+              explain: "La sugerencia del día es el cordero. — Рекомендация дня — ягнёнок."
+              noaudio:
+                q: "Что значит «La sugerencia del día es el cordero»?"
+                options: "Рекомендация дня — ягнёнок. | Сегодня ягнёнка нет. | Ягнёнок будет завтра."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "¿Qué fruta del tiempo hay? — Fresas."
+              ru: "Какие есть сезонные фрукты? — Клубника."
+
+  - id: copita
+    kind: grammar
+    title: "Una copita, un poquito"
+    goal: "смягчить просьбу и сказать ласково"
+    version: 2
+    allow:
+      - copita
+      - poquito
+      - cafecito
+      - momentito
+      - panecillo
+      - vasito
+      - amiguito
+      - vinito
+      - rojito
+      - cervecita
+      - sardinitas
+      - mesita
+      - besito
+      - cucharita
+      - tinto
+      - sopita
+      - galletita
+      - delgado
+      - minutito
+      - copito
+      - come
+    blocks:
+      - table:
+          id: sufijos
+          title: "Как уменьшить слово"
+          rows:
+            - ["copa → cop**ita**", "рюмочка"]
+            - ["vaso → vas**ito**", "стаканчик"]
+            - ["pan → pan**ecillo**", "булочка"]
+            - ["café → cafe**cito**", "кофеёк"]
+            - ["poco → po**quito**", "капельку, чуть-чуть"]
+      - note:
+          id: zachem
+          text: "**-ito, -ita** — не всегда про размер. Чаще это тепло и вежливость: _un **momentito**, por favor; ¿un **cafecito**?_ Перед **-ito** пишем **qu** вместо **c** и **gu** вместо **g**: _poco → po**qu**ito, amigo → ami**gu**ito_."
+      - write:
+          title: "Скажите ласково"
+          skill: diminutivos
+          rule: sufijos
+          format: "одно слово"
+          items:
+            - q: "una mesa → una ___"
+              a: mesita
+              explain: "Mesa → mesita."
+            - q: "un beso → un ___"
+              a: besito
+              explain: "Beso → besito."
+            - q: "un poco → un ___"
+              a: poquito
+              explain: "c → qu: poquito."
+            - q: "una cuchara → una ___"
+              a: cucharita
+              explain: "Cuchara → cucharita."
+      - choose:
+          title: "Что имеет в виду официант?"
+          skill: diminutivos
+          rule: zachem
+          items:
+            - say: "¿Un cafecito?"
+              options: "Предлагает кофе — по-дружески. | Спрашивает, маленький ли кофе. | Говорит, что кофе мало."
+              explain: "-cito — тёплый тон."
+              noaudio:
+                q: "Что значит «¿Un cafecito?»?"
+                options: "Предлагает кофе — по-дружески. | Спрашивает, маленький ли кофе. | Говорит, что кофе мало."
+            - say: "Espere un momentito."
+              options: "Вежливо просит подождать. | Просит зайти через час. | Говорит, что времени мало."
+              explain: "Momentito — вежливость."
+              noaudio:
+                q: "Что значит «Espere un momentito»?"
+                options: "Вежливо просит подождать. | Просит зайти через час. | Говорит, что времени мало."
+      - table:
+          id: palabras_mesa
+          slide: new
+          title: "За столом говорят так"
+          rows:
+            - ["un vino → un vin**ito**"]
+            - ["una copa → una cop**ita**"]
+            - ["tinto (красное вино) → un roj**ito**", "«красненького» — разговорно"]
+            - ["una cerveza → una cerve**cita**"]
+      - choose:
+          title: "Что хочет гость?"
+          skill: diminutivos
+          rule: palabras_mesa
+          items:
+            - q: "«Ponme un rojito»."
+              options: "Бокал красного вина. | Красный перец. | Томатный суп."
+              explain: "Rojito — «красненькое»."
+            - q: "«Una cervecita y unas sardinitas»."
+              options: "Пиво и сардины. | Маленькую бутылку и банку. | Воды и рыбы."
+              explain: "Уменьшительные — для тепла."
+      - build:
+          title: "Соберите фразу"
+          skill: diminutivos
+          rule: zachem
+          items:
+            - es: "¿Me pones un poquito más de vino?"
+              ru: "Нальёшь мне ещё капельку вина?"
+              extra: [poca]
+            - es: "Vamos a tomar una copita."
+              ru: "Пойдём выпьем по рюмочке."
+              extra: [copito]
+      - write:
+          title: "По-испански"
+          skill: diminutivos
+          rule: zachem
+          format: "фраза по-испански"
+          items:
+            - q: "Минуточку, пожалуйста."
+              a: "Un momentito, por favor | Un momentito | Por favor, un momentito | Un minutito, por favor | Espere un momentito, por favor"
+              explain: "Momento → momentito."
+      - compose:
+          title: "Бабушка угощает"
+          skill: diminutivos
+          rule: sufijos
+          items:
+            - q: "Вы бабушка (или дедушка), к вам пришёл внук. Предложите ему поесть и попить — ласково, тремя уменьшительными."
+              format: "¿Un poquito de…?"
+              words: [6, 45]
+              sentences: 3
+              checks:
+                - label: "уменьшительные"
+                  re: "\\w+(ito|ita|itos|itas|illo|illa)\\b(.|\\n)*\\w+(ito|ita|itos|itas|illo|illa)\\b(.|\\n)*\\w+(ito|ita|itos|itas|illo|illa)\\b"
+              sample: "Siéntate, hijo, un momentito. ¿Quieres una sopita? Come un poquito más, que estás muy delgado. Y ahora, un cafecito con una galletita."
+              sample_ru: "Присядь, сынок, на минуточку. Хочешь супчика? Съешь ещё чуть-чуть, ты такой худенький. А теперь кофейку с печеньицем."
+
+  - id: vocab_servicio
+    kind: vocab
+    title: "Un trato estupendo"
+    goal: "обслужить гостя и расплатиться"
+    version: 2
+    allow: [factura, servicio, "crítico", "crítica", "cóbreme", "vacía", vuelta, arreglado, hecho, los, las, el, la, "sé", come, comer, tomar, tomo, "tomó"]
+    vocab:
+      - "📝 tomar nota [тома́р но́та] — записать, принять заказ {forms: [tomo nota, tomó nota, tomar nota, toma, tomaba, tomabais, tomaban, tomabas, tomad, tomado, tomamos, toman, tomando, tomaron, tomaría, tomaríais, tomaríamos, tomarían, tomarías, tomas, tomaste, tomasteis, tome, tomen, tomo, tomábamos, tomáis, tomé, tomó]} :: ¿Les tomo nota? — Принять у вас заказ?"
+      - "👍 la recomendación [рэкомэндаθьо́н] — рекомендация :: Es una recomendación del cocinero. — Это рекомендация повара."
+      - "🤵 el trato [тра́то] — обслуживание, обращение {note: \"Un trato estupendo — самая частая похвала официантам.\"} :: El trato es estupendo. — Обслуживание прекрасное."
+      - "💶 cóbrese, por favor [ко́брэсэ пор фабо́р] — возьмите, пожалуйста (оплату) {forms: [cóbrese]} :: Cóbrese, por favor. Está todo riquísimo. — Возьмите, пожалуйста. Всё очень вкусно."
+      - "😋 el apetito [апэти́то] — аппетит :: ¡Qué apetito! — Вот это аппетит!"
+      - "💐 el placer [плаθэ́р] — удовольствие :: Es un placer comer aquí. — Есть здесь — одно удовольствие."
+      - "🥢 los palillos [пали́йос] — палочки для еды :: No sé comer con palillos. — Я не умею есть палочками."
+      - "🫗 la jarra [ха́рра] — кувшин, графин :: Una jarra de agua, por favor. — Кувшин воды, пожалуйста."
+    blocks:
+      - "Десять вечера. Газ починили. Газовщик остался ужинать и попросил добавки."
+      - learn: ["tomar nota", "la recomendación", "el trato", "cóbrese, por favor"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "El camarero no ___ de nada. — Официант ничего не записал."
+              options: "tomó nota | Cóbrese | trato"
+              explain: "tomar nota — записать, принять заказ."
+            - q: "Fuimos por ___ de Tom. — Мы пошли по совету Тома."
+              options: "recomendación | trato | tomó nota"
+              explain: "la recomendación — рекомендация."
+            - q: "Volveremos por el ___. — Мы вернёмся: здесь прекрасно обслуживают."
+              options: "trato | recomendación | tomó nota"
+              explain: "el trato — обслуживание, обращение."
+            - q: "___, por favor, y quédese con la vuelta. — Возьмите, пожалуйста, сдачи не надо."
+              options: "Cóbrese | tomó nota | recomendación"
+              explain: "cóbrese, por favor — возьмите, пожалуйста (оплату)."
+      - learn: ["el apetito", "el placer", "los palillos", "la jarra"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["el apetito — аппетит", "el placer — удовольствие", "los palillos — палочки для еды", "la jarra — кувшин, графин"]
+      - dialogue:
+          id: servicio
+          title: "Газовщик ужинает"
+          lines:
+            - "Ana: ¿Le tomo nota otra vez? | Принять у вас ещё один заказ?"
+            - "Cliente: Sí, por favor. ¿Alguna recomendación? | Да, пожалуйста. Что посоветуете?"
+            - "Ana: ¡Qué apetito tiene! ¿Con palillos o con tenedor? | Вот это аппетит! Палочками или вилкой?"
+            - "Cliente: Con palillos. Quiero aprender. | Палочками. Хочу научиться."
+            - "Ana: Le traigo también una jarra de agua. | Принесу вам ещё графин воды."
+            - "Cliente: El trato aquí es estupendo. Cóbrese, por favor. | Обслуживание тут прекрасное. Возьмите, пожалуйста."
+            - "Ana: No, no. Usted nos ha arreglado el gas. | Нет-нет. Вы починили нам газ."
+            - "Cliente: Es un placer. Pero la factura la mando mañana. | Было приятно. Но счёт за газ я пришлю завтра."
+      - choose:
+          title: "Как прошёл ужин мастера?"
+          source: servicio
+          skill: carta_vocab
+          items:
+            - q: "¿Con qué come el señor?"
+              options: "Con palillos. | Con tenedor. | Con las manos."
+              explain: "Con palillos. Quiero aprender."
+            - q: "¿Por qué no paga la cena?"
+              options: "Ha hecho un trabajo para Li. | No lleva dinero. | Es crítico."
+              explain: "Usted nos ha arreglado el gas."
+            - q: "¿Qué va a mandar mañana?"
+              options: "La cuenta de su trabajo. | Flores. | Una crítica."
+              explain: "La factura la mando mañana."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Официант ничего не записал. El camarero no ___ de nada."
+              a: "tomó nota"
+              format: "выражение: 2 слова"
+              explain: "El camarero no tomó nota de nada. — Официант ничего не записал."
+            - q: "Мы вернёмся: здесь прекрасно обслуживают. Volveremos por el ___."
+              a: "trato | servicio"
+              format: "одно слово"
+              explain: "Volveremos por el trato. — Мы вернёмся: здесь прекрасно обслуживают."
+            - q: "У меня пропал аппетит. He perdido el ___."
+              a: apetito
+              format: "одно слово"
+              explain: "He perdido el apetito. — У меня пропал аппетит."
+            - q: "Графин с вином пуст. La ___ de vino está vacía."
+              a: jarra
+              format: "одно слово"
+              explain: "La jarra de vino está vacía. — Графин с вином пуст."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Cóbrese, por favor. Está todo riquísimo."
+              ru: "Возьмите, пожалуйста. Всё очень вкусно."
+      - choose:
+          title: "Что сказать?"
+          free: true
+          skill: carta_vocab
+          rule: none
+          items:
+            - q: "Вы даёте официанту деньги:"
+              options: "Cóbrese, por favor. | ¿Le tomo nota? | ¡Qué asco!"
+              explain: "Cóbrese — «возьмите оплату»."
+            - q: "Официант готов записать заказ:"
+              options: "¿Les tomo nota? | Cóbrese. | Fue un placer."
+              explain: "Tomar nota — записать."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Fuimos por recomendación de Tom."
+              options: "Мы пошли по совету Тома. | Том пошёл без нас. | Том не советовал нам идти."
+              explain: "Fuimos por recomendación de Tom. — Мы пошли по совету Тома."
+              noaudio:
+                q: "Что значит «Fuimos por recomendación de Tom»?"
+                options: "Мы пошли по совету Тома. | Том пошёл без нас. | Том не советовал нам идти."
+            - say: "No sé comer con palillos."
+              options: "Я не умею есть палочками. | Я люблю есть палочками. | Дайте мне палочки!"
+              explain: "No sé comer con palillos. — Я не умею есть палочками."
+              noaudio:
+                q: "Что значит «No sé comer con palillos»?"
+                options: "Я не умею есть палочками. | Я люблю есть палочками. | Дайте мне палочки!"
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Fue un placer conocerle."
+              ru: "Было приятно с вами познакомиться."
+
+  - id: vocab_brindis
+    kind: vocab
+    title: "¡Brindemos!"
+    goal: "поднять тост и вовремя остановиться"
+    version: 2
+    allow: [brindemos, "ópera", hielo, alcohol, bebida, "crítico", charlando, asturias, "técnico", los, las, el, la, brindar, brindaron, quedamos, quedarnos, quedarse]
+    vocab:
+      - "🥂 brindar por [бринда́р пор] — поднять тост за {forms: [brindar por, brindaron por, brindamos por, brinda, brindaba, brindabais, brindaban, brindabas, brindad, brindado, brindamos, brindan, brindando, brindaron, brindaría, brindaríais, brindaríamos, brindarían, brindarías, brindas, brindaste, brindasteis, brinde, brinden, brindo, brindábamos, brindáis, brindé, brindó]} :: Vamos a brindar por Li. — Давайте выпьем за Ли."
+      - "🍏 la sidra [си́дра] — сидр :: La sidra se bebe fría. — Сидр пьют холодным."
+      - "🍹 el agua tónica [а́гуа то́ника] — тоник {forms: [agua tónica], note: \"El agua, но agua tónica: род женский.\"} :: Un agua tónica con hielo. — Тоник со льдом."
+      - "🍷 unas copas de más [у́нас ко́пас дэ мас] — лишняя рюмка-другая {forms: [unas copas de más, copas de más]} :: Bebió unas copas de más. — Он выпил лишнего."
+      - "😵 emborracharse [эмборрача́рсэ] — напиться {forms: [se emborrachó, emborracharme, emborracharse]} :: Se emborrachó con un vaso. — Он опьянел с одного стакана."
+      - "🥴 borracho/a [борра́чо, борра́ча] — пьяный :: No está borracho, está contento. — Он не пьяный, он довольный."
+      - "🌙 quedarse charlando [кэда́рсэ чарла́ндо] — засидеться за разговором {forms: [nos quedamos charlando, quedarnos charlando, quedarse charlando, se quedaron charlando, queda, quedaba, quedabais, quedaban, quedabas, quedad, quedado, quedamos, quedan, quedando, quedaron, quedaría, quedaríais, quedaríamos, quedarían, quedarías, quedas, quedaste, quedasteis, quede, queden, quedo, quedábamos, quedáis, quedé, quedó]} :: Nos quedamos charlando hasta las dos. — Мы засиделись за разговором до двух."
+      - "🍩 la churrería [чуррэри́а] — чуррерия (где продают чуррос) :: La churrería abre a las seis. — Чуррерия открывается в шесть."
+    blocks:
+      - "Полночь. Последние гости не расходятся. На столе — сидр."
+      - learn: ["brindar por", "la sidra", "el agua tónica", "unas copas de más"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["brindar por — поднять тост за", "la sidra — сидр", "el agua tónica — тоник", "unas copas de más — лишняя рюмка-другая"]
+      - learn: [emborracharse, "borracho/a", "quedarse charlando", "la churrería"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "No quiero ___. — Я не хочу напиться."
+              options: "emborracharme | borracho | quedarnos charlando"
+              explain: "emborracharse — напиться."
+            - q: "Nunca conduzcas ___. — Никогда не садись за руль пьяным."
+              options: "borracho | por | quedarnos charlando"
+              explain: "borracho/a — пьяный."
+            - q: "Nos gusta ___. — Мы любим засиживаться за разговором."
+              options: "quedarnos charlando | unas copas de más | por"
+              explain: "quedarse charlando — засидеться за разговором."
+            - q: "Acabamos la noche en una ___. — Мы закончили ночь в чуррерии."
+              options: "churrería | sidra | agua tónica"
+              explain: "la churrería — чуррерия (где продают чуррос)."
+      - dialogue:
+          id: brindis
+          title: "Тост"
+          lines:
+            - "Tom: ¡Quiero brindar por Li! | Хочу выпить за Ли!"
+            - "Álex: Tom, ya llevas unas copas de más. | Том, ты уже выпил лишнего."
+            - "Tom: ¡Es agua tónica! | Это тоник!"
+            - "Li: ¿Y quién se ha emborrachado? | А кто тогда напился?"
+            - "Ana: El técnico. Está borracho de sidra y canta en la mesa cuatro. | Мастер. Опьянел от сидра и поёт за четвёртым столом."
+            - "Li: ¿Y el crítico? ¿Ha venido? | А критик? Приходил?"
+            - "Pablo: No. Nadie con cara de crítico. | Нет. Никого с лицом критика."
+            - "Vecina: Bueno, hijos, yo me voy. He pasado una noche estupenda. | Ну, дети, я пошла. Чудесный был вечер."
+            - "Li: ¡Gracias por el perejil, señora! | Спасибо за петрушку, сеньора!"
+            - "Vecina: No me llames señora. Llámame Perejil. | Не зови меня сеньорой. Зови меня Петрушкой."
+      - choose:
+          title: "Кто же критик?"
+          source: brindis
+          skill: carta_vocab
+          items:
+            - q: "¿Qué bebe Tom?"
+              options: "Una bebida sin alcohol. | Vino. | Sidra."
+              explain: "¡Es agua tónica!"
+            - q: "¿Quién canta?"
+              options: "El técnico del gas. | Tom. | La vecina."
+              explain: "Está borracho de sidra y canta."
+            - q: "¿Quién escribe en el periódico?"
+              options: "La señora del perejil. | El técnico. | Nadie."
+              explain: "Llámame Perejil."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Они подняли тост за молодожёнов. Brindaron ___ los novios."
+              a: por
+              format: "одно слово"
+              explain: "Brindaron por los novios. — Они подняли тост за молодожёнов."
+            - q: "Бутылка сидра из Астурии. Una botella de ___ de Asturias."
+              a: sidra
+              format: "одно слово"
+              explain: "Una botella de sidra de Asturias. — Бутылка сидра из Астурии."
+            - q: "Я не хочу напиться. No quiero ___."
+              a: emborracharme
+              format: "одно слово"
+              explain: "No quiero emborracharme. — Я не хочу напиться."
+            - q: "Никогда не садись за руль пьяным. Nunca conduzcas ___."
+              a: borracho
+              format: "одно слово"
+              explain: "Nunca conduzcas borracho. — Никогда не садись за руль пьяным."
+            - q: "Мы закончили ночь в чуррерии. Acabamos la noche en una ___."
+              a: "churrería"
+              format: "одно слово"
+              explain: "Acabamos la noche en una churrería. — Мы закончили ночь в чуррерии."
+      - write:
+          title: "Одним словом"
+          free: true
+          skill: carta_vocab
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Ha bebido demasiado: está ___."
+              a: "borracho | borracha"
+              explain: "Пьяный — borracho."
+            - q: "Levantamos las copas: vamos a ___ por los novios."
+              a: brindar
+              explain: "Поднять тост — brindar."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Bebió unas copas de más."
+              options: "Он выпил лишнего. | Он выпил всю бутылку. | Он купил лишние рюмки."
+              explain: "Bebió unas copas de más. — Он выпил лишнего."
+              noaudio:
+                q: "Что значит «Bebió unas copas de más»?"
+                options: "Он выпил лишнего. | Он выпил всю бутылку. | Он купил лишние рюмки."
+            - say: "Nos quedamos charlando hasta las dos."
+              options: "Мы засиделись за разговором до двух. | Мы молча просидели до двух. | Мы ушли в два часа."
+              explain: "Nos quedamos charlando hasta las dos. — Мы засиделись за разговором до двух."
+              noaudio:
+                q: "Что значит «Nos quedamos charlando hasta las dos»?"
+                options: "Мы засиделись за разговором до двух. | Мы молча просидели до двух. | Мы ушли в два часа."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Nos quedamos charlando hasta las dos."
+              ru: "Мы засиделись за разговором до двух."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Bebió unas copas de más."
+              ru: "Он выпил лишнего."
+
+  - id: repaso_3
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · кекс · злить"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [los, la, a, de, con, tapa, da, "paño", un]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Me da rabia perder."
+              options: "Меня злит проигрывать. | Идея мне не по душе. | Ненавижу баклажаны."
+              explain: "Me da rabia perder. — Меня злит проигрывать."
+              noaudio:
+                q: "Что значит «Me da rabia perder»?"
+                options: "Меня злит проигрывать. | Идея мне не по душе. | Ненавижу баклажаны."
+            - say: "Sufre mucho por amor."
+              options: "Он очень страдает из-за любви. | Накрывают чистым полотенцем. | Это тыква на шесть кило."
+              explain: "Sufre mucho por amor. — Он очень страдает из-за любви."
+              noaudio:
+                q: "Что значит «Sufre mucho por amor»?"
+                options: "Он очень страдает из-за любви. | Накрывают чистым полотенцем. | Это тыква на шесть кило."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Не теряй надежды. No pierdas la ___."
+              a: esperanza
+              format: "одно слово, начинается на «e…»"
+              explain: "No pierdas la esperanza. — Не теряй надежды."
+            - q: "Мы сделали двенадцать кексов. Hicimos doce ___."
+              a: magdalenas
+              format: "одно слово, начинается на «m…»"
+              explain: "Hicimos doce magdalenas. — Мы сделали двенадцать кексов."
+            - q: "Ненавижу баклажаны. Odio la ___."
+              a: berenjena
+              format: "одно слово, начинается на «b…»"
+              explain: "Odio la berenjena. — Ненавижу баклажаны."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Se tapa con un paño limpio."
+              ru: "Накрывают чистым полотенцем."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Он плакал без слёз. Lloró sin una ___."
+              a: "lágrima"
+              format: "одно слово, начинается на «l…»"
+              explain: "Lloró sin una lágrima. — Он плакал без слёз."
+            - q: "Это тыква на шесть кило. Es una ___ de seis kilos."
+              a: calabaza
+              format: "одно слово, начинается на «c…»"
+              explain: "Es una calabaza de seis kilos. — Это тыква на шесть кило."
+            - q: "Идея мне не по душе. No me ___ la idea."
+              a: agrada
+              format: "одно слово, начинается на «a…»"
+              explain: "No me agrada la idea. — Идея мне не по душе."
+            - q: "Я не сплю от волнения. No duermo de los ___."
+              a: nervios
+              format: "одно слово, начинается на «n…»"
+              explain: "No duermo de los nervios. — Я не сплю от волнения."
+
+  - id: critica
+    kind: reading
+    title: "De mesa en mesa, por Perejil"
+    goal: "прочитать рецензию и понять, за что критик ставит оценку"
+    version: 2
+    allow:
+      - el
+      - delantal
+      - delantales
+      - jengibre
+      - jengibres
+      - la
+      - "fusión"
+      - fusiones
+      - "estación"
+      - estaciones
+      - nota
+      - notas
+      - lector
+      - lectores
+      - punto
+      - puntos
+      - perejil
+      - "atrás"
+      - china
+      - "bebé"
+      - critica
+      - "crítica"
+      - delante
+      - "según"
+      - merluza
+      - los
+      - las
+      - al
+      - saben
+      - comida
+      - como
+      - quedarse
+    vocab:
+      - "🌈 variado/a [барья́до, барья́да] — разнообразный :: La carta es muy variada. — Меню очень разнообразное."
+      - "🔄 variar [барья́р] — менять, разнообразить {note: \"Ударение: varío, varía.\"} :: El menú varía cada semana. — Меню меняется каждую неделю."
+    blocks:
+      - "В воскресенье газета вышла с рецензией на полстраницы. Ли читала её стоя."
+      - learn: ["variado/a", variar]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["variado/a — разнообразный", "variar — менять, разнообразить"]
+      - reading:
+          id: perejil
+          title: "«De mesa en mesa»: cocina de barrio con palillos"
+          text: |
+            Llegué por la puerta de atrás, porque la de delante estaba llena de gente. Llevaba veinte años escribiendo sobre restaurantes y nunca me habían dado un delantal al entrar. Aquí, sí. Un chico joven me dijo: «Si va a quedarse, lávese las manos». Eso, queridos lectores, es **ambiente**.
+
+            La cocina de Li no es china, ni española, ni «de fusión», palabra que me quita el apetito. Es la comida de una mujer que lleva quince años lejos de su madre y cocina para no olvidarla. **Lo mejor** de la carta es el cordero: ¡lo tierno que está! Los mejillones saben a mar y a jengibre. El caldo está igual de bueno que el de mi casa, y no me gusta reconocerlo.
+
+            **Lo peor**: los camareros. Uno de ellos lleva la bandeja como un bebé y prueba los platos de los clientes. Otra le explica a la gente el mapa de España. Tardaron cuarenta minutos en traer una merluza. Pero cuando llegó, llegó con una disculpa, con una broma y con más patatas. **El trato**, al final, es eso.
+
+            La carta es corta y poco **variada**, pero dicen que cambiará con cada estación. **Lo único que** no entiendo es el precio: con doce euros no se paga ni el perejil. Suban los precios, o cierren en verano; pero no cierren.
+
+            Las albóndigas eran mías. Lo digo para que no las busquen en la carta… están. Y están extraordinarias. **Nota: ocho y medio.** El punto y medio que falta es por la bandeja. *Perejil*
+          translation: |
+            Я вошла через заднюю дверь, потому что у передней толпился народ. Двадцать лет я пишу о ресторанах, и ни разу мне на входе не выдавали фартук. Здесь — выдали. Юноша сказал: «Если остаётесь, помойте руки». Вот это, дорогие читатели, и есть атмосфера.
+
+            Кухня Ли — не китайская, не испанская и не «фьюжн», от этого слова у меня пропадает аппетит. Это еда женщины, которая пятнадцать лет живёт вдали от мамы и готовит, чтобы её не забыть. Лучшее в меню — ягнёнок: до чего же нежный! Мидии на вкус как море и имбирь. Бульон не хуже моего домашнего, и признавать это мне неприятно.
+
+            Худшее — официанты. Один носит поднос, как младенца, и пробует блюда гостей. Другая объясняет людям карту Испании. Хек несли сорок минут. Но когда принесли, то с извинением, шуткой и добавкой картошки. Обслуживание, в конце концов, — это оно и есть.
+
+            Меню короткое и не очень разнообразное, но говорят, что будет меняться каждый сезон. Единственное, чего я не понимаю, — цены: двенадцать евро не окупят и петрушки. Поднимите цены или закрывайтесь на лето; только не закрывайтесь.
+
+            Фрикадельки были мои. Говорю на случай, если будете искать их в меню… они там есть. И они необыкновенные. Оценка: восемь с половиной. Полтора балла сняты за поднос. Петрушка
+      - table:
+          title: "Слова к рецензии"
+          rows:
+            - ["el delantal", "фартук"]
+            - ["el jengibre", "имбирь"]
+            - ["la fusión", "фьюжн"]
+            - ["la estación", "время года, сезон"]
+            - ["la nota", "оценка"]
+            - ["el lector", "читатель"]
+            - ["el punto", "балл"]
+      - choose:
+          title: "Что думает критик?"
+          source: perejil
+          skill: lo_mejor
+          items:
+            - q: "¿Qué es lo que más le gustó a Perejil?"
+              options: "El cordero. | La merluza. | La bandeja."
+              explain: "Lo mejor de la carta es el cordero."
+            - q: "¿Qué critica?"
+              options: "A los camareros. | El caldo. | El ambiente."
+              explain: "Lo peor: los camareros."
+            - q: "¿Por qué dice que no entiende el precio?"
+              options: "Le parece demasiado bajo. | Le parece demasiado alto. | No está en la carta."
+              explain: "Con doce euros no se paga ni el perejil."
+            - q: "¿Por qué cocina Li, según la crítica?"
+              options: "Para recordar a su madre. | Para ganar dinero. | Para aprender español."
+              explain: "Cocina para no olvidarla."
+            - q: "¿Por qué no le da un diez?"
+              options: "Por el camarero de la bandeja. | Por las albóndigas. | Por el postre."
+              explain: "El punto y medio que falta es por la bandeja."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Разные закуски. Unos entremeses ___."
+              a: variados
+              format: "одно слово"
+              explain: "Unos entremeses variados. — Разные закуски."
+            - q: "Надо немного разнообразить. Hay que ___ un poco."
+              a: "variar | cambiar"
+              format: "одно слово"
+              explain: "Hay que variar un poco. — Надо немного разнообразить."
+      - write:
+          title: "Выпишите оценку"
+          free: true
+          skill: lo_mejor
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "___ mejor es el cordero."
+              a: "Lo"
+              explain: "Lo mejor."
+            - q: "¡Lo ___ que está el cordero! (tierno)"
+              a: tierno
+              explain: "El cordero → tierno."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "La carta es muy variada."
+              options: "Меню очень разнообразное. | Меню очень короткое. | Меню каждый день одно и то же."
+              explain: "La carta es muy variada. — Меню очень разнообразное."
+              noaudio:
+                q: "Что значит «La carta es muy variada»?"
+                options: "Меню очень разнообразное. | Меню очень короткое. | Меню каждый день одно и то же."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Hay que variar un poco."
+              ru: "Надо немного разнообразить."
+
+  - id: escucha_sala
+    kind: practice
+    supplemental: true
+    title: "На слух · В зале"
+    goal: "узнать на слух слова об обслуживании и застолье"
+    version: 2
+    allow: [los, el, la, "cóbreme", "vacía", vuelta, "ópera", charlando, asturias, a, de, en, con, trato, brindaron, quedarnos]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "¿Tienen alguna sugerencia?"
+              options: "Вы что-нибудь посоветуете? | Бутылка сидра из Астурии. | Выпив лишнего, он поёт оперу."
+              explain: "¿Tienen alguna sugerencia? — Вы что-нибудь посоветуете?"
+              noaudio:
+                q: "Что значит «¿Tienen alguna sugerencia?»?"
+                options: "Вы что-нибудь посоветуете? | Бутылка сидра из Астурии. | Выпив лишнего, он поёт оперу."
+            - say: "La jarra de vino está vacía."
+              options: "Графин с вином пуст. | У меня пропал аппетит. | Бутылка сидра из Астурии."
+              explain: "La jarra de vino está vacía. — Графин с вином пуст."
+              noaudio:
+                q: "Что значит «La jarra de vino está vacía»?"
+                options: "Графин с вином пуст. | У меня пропал аппетит. | Бутылка сидра из Астурии."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Brindaron por los novios."
+              q: "Brindaron ___ los novios."
+              a: por
+              format: "одно слово"
+              noaudio:
+                q: "Они подняли тост за молодожёнов. Brindaron ___ los novios."
+                a: por
+                format: "одно слово"
+              explain: "Brindaron por los novios. — Они подняли тост за молодожёнов."
+            - say: "No quiero emborracharme."
+              q: "No quiero ___."
+              a: emborracharme
+              format: "одно слово"
+              noaudio:
+                q: "Я не хочу напиться. No quiero ___."
+                a: emborracharme
+                format: "одно слово"
+              explain: "No quiero emborracharme. — Я не хочу напиться."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "Una botella de sidra de Asturias."
+              q: "Какое слово прозвучало?"
+              options: "sidra | jarra | trato"
+              noaudio:
+                q: "Бутылка сидра из Астурии. Una botella de ___ de Asturias."
+                options: "sidra | jarra | trato"
+              explain: "Una botella de sidra de Asturias. — Бутылка сидра из Астурии."
+            - say: "He perdido el apetito."
+              q: "Какое слово прозвучало?"
+              options: "apetito | borracho | por"
+              noaudio:
+                q: "У меня пропал аппетит. He perdido el ___."
+                options: "apetito | borracho | por"
+              explain: "He perdido el apetito. — У меня пропал аппетит."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Nos gusta quedarnos charlando."
+              options: "Мы любим засиживаться за разговором. | Возьмите, пожалуйста, сдачи не надо. | Они подняли тост за молодожёнов."
+              explain: "Nos gusta quedarnos charlando. — Мы любим засиживаться за разговором."
+              noaudio:
+                q: "Что значит «Nos gusta quedarnos charlando»?"
+                options: "Мы любим засиживаться за разговором. | Возьмите, пожалуйста, сдачи не надо. | Они подняли тост за молодожёнов."
+            - say: "Acabamos la noche en una churrería."
+              options: "Мы закончили ночь в чуррерии. | Выпив лишнего, он поёт оперу. | Они подняли тост за молодожёнов."
+              explain: "Acabamos la noche en una churrería. — Мы закончили ночь в чуррерии."
+              noaudio:
+                q: "Что значит «Acabamos la noche en una churrería»?"
+                options: "Мы закончили ночь в чуррерии. | Выпив лишнего, он поёт оперу. | Они подняли тост за молодожёнов."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Cóbrese, por favor, y quédese con la vuelta."
+              q: "___, por favor, y quédese con la vuelta."
+              a: "Cóbrese"
+              format: "одно слово"
+              noaudio:
+                q: "Возьмите, пожалуйста, сдачи не надо. ___, por favor, y quédese con la vuelta."
+                a: "Cóbrese | Cóbreme"
+                format: "одно слово"
+              explain: "Cóbrese, por favor, y quédese con la vuelta. — Возьмите, пожалуйста, сдачи не надо."
+            - say: "Con unas copas de más, canta ópera."
+              q: "Con ___, canta ópera."
+              a: "unas copas de más"
+              format: "выражение: 4 слова"
+              noaudio:
+                q: "Выпив лишнего, он поёт оперу. Con ___, canta ópera."
+                a: "unas copas de más"
+                format: "выражение: 4 слова"
+              explain: "Con unas copas de más, canta ópera. — Выпив лишнего, он поёт оперу."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "¡Qué apetito!"
+              a: "¡Qué apetito!"
+              explain: "¡Qué apetito! — Вот это аппетит!"
+              noaudio:
+                q: "Напишите по-испански: «Вот это аппетит!»."
+                a: "¡Qué apetito!"
+            - say: "La sidra se bebe fría."
+              a: "La sidra se bebe fría"
+              explain: "La sidra se bebe fría. — Сидр пьют холодным."
+              noaudio:
+                q: "Напишите по-испански: «Сидр пьют холодным»."
+                a: "La sidra se bebe fría"
+
+  - id: escribe
+    kind: practice
+    title: "Escribe una reseña"
+    goal: "написать честный отзыв о ресторане"
+    version: 2
+    allow: ["reseña", soso, "reservéis", gambas, copita, camarera, sabor, los, las, el, la, servicio, nota, sabe, saben, saber]
+    blocks:
+      - "Хороший отзыв помогает и гостю, и хозяину: в нём есть и плюс, и минус."
+      - table:
+          id: resena_plan
+          title: "План отзыва"
+          rows:
+            - ["обстановка", "Es un sitio pequeño, con muy buen ambiente."]
+            - ["лучшее", "Lo mejor es la empanada: ¡lo rica que está!"]
+            - ["худшее", "Lo peor es que hay que esperar mucho."]
+            - ["обслуживание", "El trato es estupendo."]
+            - ["совет", "Es importante que reservéis. Pedid las natillas."]
+      - choose:
+          title: "Как точнее?"
+          skill: lo_mejor
+          rule: resena_plan
+          items:
+            - q: "Лучшее — цена."
+              options: "Lo mejor es el precio. | El mejor es el precio. | Mejor es lo precio."
+              explain: "«Лучшее» — lo mejor."
+            - q: "Суп ни о чём."
+              options: "La sopa no sabe a nada. | La sopa no sabe nada. | La sopa sabe todo."
+              explain: "Saber a — о вкусе."
+      - write:
+          title: "Допишите"
+          skill: lo_bueno_que
+          rule: resena_plan
+          format: "одно слово"
+          items:
+            - q: "¡Lo ___ que es el camarero! (simpático)"
+              a: "simpático"
+              explain: "El camarero → simpático."
+            - q: "¡Lo ___ que están las gambas! (bueno)"
+              a: buenas
+              explain: "Las gambas → buenas."
+      - build:
+          title: "Соберите фразу"
+          skill: lo_mejor
+          rule: none
+          items:
+            - es: "Lo único que no me gustó fue el ruido."
+              ru: "Единственное, что мне не понравилось, — шум."
+              extra: [la]
+      - compose:
+          title: "Ваш отзыв"
+          skill: [lo_mejor, sabor_vocab, carta_vocab]
+          rule: none
+          items:
+            - q: "Опишите ресторан или кафе, где вы были, 60–90 слов: обстановка · что вы ели и какое оно на вкус · лучшее и худшее · обслуживание · оценка и совет тем, кто туда пойдёт."
+              format: "El sábado cené en…"
+              words: [45, 140]
+              sentences: 5
+              checks:
+                - label: "лучшее и худшее"
+                  re: "\\blo (mejor|peor|unico|malo|bueno|mas \\w+)\\b"
+                - label: "вкус"
+                  any: ["sabe a", sabroso, sabrosa, rico, rica, ricos, ricas, tierno, tierna, agrio, soso, "magnífico", "magnífica", extraordinario, extraordinaria, "riquísimo", "riquísima"]
+                - label: "обстановка"
+                  any: [ambiente, "música", ruido, sitio, mesas, terraza]
+                - label: "обслуживание"
+                  any: [trato, camarero, camarera, camareros, servicio, amable, amables]
+                - label: "совет"
+                  any: [recomiendo, reservad, pedid, id, importante, aconsejo, nota, "volveré"]
+              sample: "El sábado cené en un bar gallego de mi calle. Es un sitio pequeño, con mucho ruido y muy buen ambiente. Pedimos mejillones, empanada y un cordero muy tierno. Los mejillones saben a mar de verdad. Lo mejor es la empanada: ¡lo rica que está! Lo peor es que esperamos una hora. El trato es estupendo: el camarero nos invitó a una copita. Mi nota: un nueve. Os aconsejo que reservéis y que pidáis natillas."
+              sample_ru: "В субботу я ужинал в галисийском баре на своей улице. Место маленькое, шумное, с очень приятной атмосферой. Мы заказали мидии, эмпанаду и очень нежного ягнёнка. Мидии на вкус как настоящее море. Лучшее — эмпанада: до чего же вкусная! Хуже всего, что мы ждали час. Обслуживание прекрасное: официант угостил нас рюмочкой. Моя оценка — девять. Советую забронировать столик и взять заварной крем."
+
+  - id: drill
+    kind: practice
+    title: "Lo mejor del menú"
+    goal: "закрепить lo, согласование и subjuntivo за столом"
+    version: 2
+    allow: [sopita, amiguito, salsa, "cóbreme", sabor, hecho, los, el, la, a, de, gu, un, sabe]
+    blocks:
+      - review:
+          title: "Вспомним"
+          skills: [alegro_que, quiero_que, se_pela]
+          n: 3
+      - choose:
+          title: "Lo, el или la?"
+          skill: lo_mejor
+          rule: none
+          items:
+            - q: "___ más rico es la salsa."
+              options: "Lo | El | La"
+              explain: "«Самое вкусное» — lo más rico."
+            - q: "Es ___ salsa más rica del mundo."
+              options: "la | lo | el"
+              explain: "Самый вкусный соус — la salsa más rica."
+            - q: "___ bueno de vivir aquí es el mercado."
+              options: "Lo | El | Los"
+              explain: "«Хорошее» — lo bueno."
+      - write:
+          title: "Восхититесь"
+          skill: lo_bueno_que
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Esta cocina es pequeña. → ¡Lo ___ que es!"
+              a: "pequeña"
+              explain: "Esta cocina → pequeña."
+            - q: "Los platos están limpios. → ¡Lo ___ que están!"
+              a: limpios
+              explain: "Los platos → limpios."
+      - write:
+          title: "Уменьшите"
+          skill: diminutivos
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "una sopa → una ___"
+              a: sopita
+              explain: "Sopa → sopita."
+            - q: "un amigo → un ___"
+              a: amiguito
+              explain: "g → gu: amiguito."
+      - choose:
+          title: "Послушайте"
+          skill: sabor_vocab
+          rule: none
+          items:
+            - say: "Este arroz no sabe a nada."
+              options: "Рис безвкусный. | Он ничего не знает о рисе. | Рис очень острый."
+              explain: "No sabe a nada."
+              noaudio:
+                q: "Что значит «Este arroz no sabe a nada»?"
+                options: "Рис безвкусный. | Он ничего не знает о рисе. | Рис очень острый."
+      - write:
+          title: "По-испански"
+          skill: carta_vocab
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Нам, пожалуйста, графин воды."
+              a: "Una jarra de agua, por favor | Nos trae una jarra de agua, por favor | Por favor, una jarra de agua | Tráiganos una jarra de agua, por favor"
+              explain: "Una jarra de agua."
+            - q: "Возьмите оплату, пожалуйста."
+              a: "Cóbrese, por favor | Cóbrese | Cóbreme, por favor | ¿Me cobra, por favor?"
+              explain: "Cóbrese."
+      - build:
+          title: "Соберите фразу"
+          skill: lo_bueno_que
+          rule: none
+          items:
+            - es: "¡Lo tarde que se ha hecho!"
+              ru: "До чего же стало поздно!"
+              extra: [tarda]
+
+  - id: repaso_4
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · затем · малина"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [el, la, notas, perejil, a, de, en, con, cucharada, tapa, miel, da, olla, suficiente, echa, un]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "¿No notas nada raro?"
+              options: "Ты не замечаешь ничего странного? | Мне очень повезло в жизни. | На рынке петрушку дают бесплатно."
+              explain: "¿No notas nada raro? — Ты не замечаешь ничего странного?"
+              noaudio:
+                q: "Что значит «¿No notas nada raro?»?"
+                options: "Ты не замечаешь ничего странного? | Мне очень повезло в жизни. | На рынке петрушку дают бесплатно."
+            - say: "En el mercado te regalan el perejil."
+              options: "На рынке петрушку дают бесплатно. | Мне очень повезло в жизни. | Достаточно половины чашки."
+              explain: "En el mercado te regalan el perejil. — На рынке петрушку дают бесплатно."
+              noaudio:
+                q: "Что значит «En el mercado te regalan el perejil»?"
+                options: "На рынке петрушку дают бесплатно. | Мне очень повезло в жизни. | Достаточно половины чашки."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Затем накрывают кастрюлю. ___, se tapa la olla."
+              a: "A continuación | Después"
+              format: "выражение: 2 слова, начинается на «a…»"
+              explain: "A continuación, se tapa la olla. — Затем накрывают кастрюлю."
+            - q: "Достаточно половины чашки. ___ con media taza."
+              a: "Basta | Es suficiente"
+              format: "одно слово, начинается на «b…»"
+              explain: "Basta con media taza. — Достаточно половины чашки."
+            - q: "Эта песня меня трогает. Esta canción me ___."
+              a: emociona
+              format: "одно слово, начинается на «e…»"
+              explain: "Esta canción me emociona. — Эта песня меня трогает."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Echa una cucharada de miel."
+              ru: "Добавь ложку мёда."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Я завидую твоему саду. Me da ___ tu jardín."
+              a: envidia
+              format: "одно слово, начинается на «e…»"
+              explain: "Me da envidia tu jardín. — Я завидую твоему саду."
+            - q: "Фильм меня разочаровал. La película me ___."
+              a: "decepcionó"
+              format: "одно слово, начинается на «d…»"
+              explain: "La película me decepcionó. — Фильм меня разочаровал."
+            - q: "Хочу малиновое мороженое. Quiero un helado de ___."
+              a: frambuesa
+              format: "одно слово, начинается на «f…»"
+              explain: "Quiero un helado de frambuesa. — Хочу малиновое мороженое."
+            - q: "Мне очень повезло в жизни. Soy muy ___."
+              a: afortunado
+              format: "одно слово, начинается на «a…»"
+              explain: "Soy muy afortunado. — Мне очень повезло в жизни."
+
+  - id: mision
+    kind: practice
+    title: "Una cena para seis"
+    goal: "заказать ужин для компании и написать отзыв"
+    version: 2
+    allow: [ay, camarera, "jamón", "alérgica", merluza, los, canelones, trufas, el, la, al, servicio, nota, a, de, con, segundo, empanada, zumo, trato, un, tiene, sabe, come, comida, tomo]
+    blocks:
+      - mission:
+          id: cena_seis
+          title: "Стол на шестерых"
+          text: "Вы привели к Ли пятерых друзей. Один не ест мяса, у другой аллергия на рыбу. Закажите всем ужин, решите проблему и расплатитесь."
+      - chat:
+          id: ana_camarera
+          title: "Ана, официантка"
+          with: "Ana"
+          skill: carta_vocab
+          turns:
+            - say: "¡Hola! ¿Les tomo nota? | Привет! Принять заказ?"
+              task: "Закажите закуски и напитки на шестерых."
+              compose:
+                format: "Para empezar…"
+                words: [5, 35]
+                checks:
+                  - label: "закуска"
+                    any: [entremeses, empanada, mejillones, sardinas, caldo, ensalada, "jamón", queso]
+                  - label: "напиток"
+                    any: [agua, vino, cerveza, sidra, jarra, "tónica", zumo, "té"]
+                sample: "Para empezar, dos empanadas y un caldo. Y una jarra de agua."
+                sample_ru: "Для начала две эмпанады и бульон. И графин воды."
+            - say: "Muy bien. ¿Y de segundo? | Отлично. А на второе?"
+              task: "Спросите, есть ли что-нибудь без мяса."
+              write: "¿Tienen algo sin carne? | ¿Hay algo sin carne? | ¿Tenéis algo sin carne? | ¿Tiene algo sin carne? | ¿Hay algún plato sin carne? | ¿Tienen algún plato sin carne?"
+              format: "Algo sin carne."
+            - say: "Los canelones de verdura. ¡No sabe lo ricos que están! | Каннеллони с овощами. Не представляете, до чего вкусные!"
+              task: "Одна гостья не ест рыбу. Спросите об этом."
+              choose: "¿El caldo lleva pescado? | ¿El caldo sabe pescado? | ¿El caldo es un pez?"
+              explain: "Llevar — «есть в составе»."
+            - say: "No, es de pollo. ¡Ay, perdón! Se me ha caído la merluza. | Нет, он куриный. Ой, простите! Я уронила хек."
+              build: "No se preocupe, no pasa nada."
+              ru: "Не волнуйтесь, ничего страшного."
+              extra: [preocupa]
+            - say: "¡Gracias! Les invito a unas trufas. ¿Algo más? | Спасибо! Угощаю вас трюфелями. Что-нибудь ещё?"
+              task: "Попросите счёт."
+              write: "La cuenta, por favor | ¿Nos trae la cuenta, por favor? | ¿Me trae la cuenta, por favor? | Nos trae la cuenta, por favor | ¿Nos cobra, por favor? | ¿Me cobra, por favor?"
+              format: "La cuenta, por favor."
+            - say: "Aquí tienen. ¡Ha sido un placer! | Вот, пожалуйста. Было очень приятно!"
+      - compose:
+          title: "Отзыв о вечере"
+          free: true
+          skill: [lo_mejor, carta_vocab]
+          rule: none
+          items:
+            - q: "Напишите отзыв об этом ужине, 50–80 слов: кто был · что ели · что было лучше всего и что случилось · как вас обслужили · вернётесь ли вы."
+              format: "Fuimos seis amigos…"
+              words: [35, 130]
+              sentences: 4
+              checks:
+                - label: "lo + прилагательное"
+                  re: "\\blo (mejor|peor|unico|bueno|malo|mas \\w+)\\b"
+                - label: "блюда"
+                  any: [empanada, empanadas, mejillones, caldo, cordero, merluza, canelones, natillas, trufas, "albóndigas", sardinas]
+                - label: "обслуживание"
+                  any: [trato, camarera, camarero, servicio, amable, "simpática"]
+                - label: "вернёмся?"
+                  any: [volveremos, "volveré", volver, recomiendo, aconsejo]
+              sample: "Fuimos seis amigos: uno no come carne y otra es alérgica al pescado. ¡Hubo comida para todos! Empezamos con empanada y caldo. Los canelones estaban sabrosos y el cordero, muy tierno. Lo más divertido fue que a la camarera se le cayó la merluza. Nos pidió disculpas y nos invitó a unas trufas. El trato es estupendo. Lo único malo: hay que esperar. Volveremos pronto."
+              sample_ru: "Нас было шестеро: один не ест мяса, у другой аллергия на рыбу. Еды хватило всем! Начали с эмпанады и бульона. Каннеллони были вкусные, ягнёнок — очень нежный. Самое смешное, что официантка уронила хек. Она извинилась и угостила нас трюфелями. Обслуживание прекрасное. Единственный минус: приходится ждать. Скоро вернёмся."
+
+  - id: quiz
+    kind: quiz
+    title: "Тест: De mesa en mesa"
+    goal: "проверить цели темы: меню, вкус, lo mejor, отзыв"
+    version: 2
+    check: soft
+    allow: [novios, poquito, sabor, los, el, la, al, copita, nota, a, de, en, con, horno, un, sabe, saber, como, tomar, tomo, brindar]
+    blocks:
+      - "Это тест по теме «De mesa en mesa»: пятнадцать заданий. После него — контрольная точка."
+      - cando:
+          - "выделить главное: lo mejor es que, lo único que"
+          - "восхититься: ¡lo rico que está!"
+          - "сказать ласково: una copita, un poquito"
+          - "выбрать блюдо и описать вкус: sabe a limón"
+      - write:
+          title: "Диктант"
+          skill: lo_mejor
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Lo mejor es que no hay que esperar."
+              a: "Lo mejor es que no hay que esperar"
+              explain: "Lo mejor es que no hay que esperar. — Лучше всего, что не надо ждать."
+              noaudio:
+                q: "Напишите по-испански: «Лучше всего, что не надо ждать»."
+                a: "Lo mejor es que no hay que esperar"
+      - choose:
+          title: "Послушайте"
+          rule: none
+          items:
+            - say: "¡Lo tierna que está la carne!"
+              options: "До чего же нежное мясо! | Мясо должно быть нежным. | Это самое нежное мясо."
+              explain: "¡Lo tierna que está!"
+              noaudio:
+                q: "Что значит «¡Lo tierna que está la carne!»?"
+                options: "До чего же нежное мясо! | Мясо должно быть нежным. | Это самое нежное мясо."
+              skill: lo_bueno_que
+            - say: "La sopa sabe a pescado."
+              options: "Суп отдаёт рыбой. | Суп с рыбой закончился. | Рыба знает толк в супе."
+              explain: "Saber a — иметь вкус."
+              noaudio:
+                q: "Что значит «La sopa sabe a pescado»?"
+                options: "Суп отдаёт рыбой. | Суп с рыбой закончился. | Рыба знает толк в супе."
+              skill: sabor_vocab
+            - say: "¿Les tomo nota?"
+              options: "Принять у вас заказ? | Вам дать записку? | Вы уже расплатились?"
+              explain: "Tomar nota — записать заказ."
+              noaudio:
+                q: "Что значит «¿Les tomo nota?»?"
+                options: "Принять у вас заказ? | Вам дать записку? | Вы уже расплатились?"
+              skill: carta_vocab
+      - write:
+          title: "Вставьте слово"
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "___ peor fue el postre."
+              a: "Lo"
+              explain: "Lo peor — «худшее»."
+              skill: lo_mejor
+            - q: "¡Lo ___ que son estas chuletas! (caro)"
+              a: caras
+              explain: "Estas chuletas → caras."
+              skill: lo_bueno_que
+            - q: "Un poco de sal, solo un ___. (ласково)"
+              a: poquito
+              explain: "Poco → poquito."
+              skill: diminutivos
+      - write:
+          title: "Скажите по-испански"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Самое важное — дети."
+              a: "Lo más importante son los niños | Lo más importante es los niños | Los niños son lo más importante"
+              explain: "Lo más importante."
+              skill: lo_mejor
+            - q: "Какая гадость!"
+              a: "¡Qué asco! | Qué asco | ¡Qué asqueroso!"
+              explain: "Qué asco."
+              skill: sabor_vocab
+      - build:
+          title: "Соберите фразу"
+          skill: carta_vocab
+          rule: none
+          items:
+            - es: "De guarnición, patatas a la parrilla."
+              ru: "На гарнир — картошка на гриле."
+              extra: [romana]
+    quiz:
+      - q: "No como carne: para mí, ___."
+        options: "garbanzos con verdura | albóndigas | cordero al horno"
+        explain: "Нут с овощами — без мяса."
+        skill: carta_vocab
+      - q: "Es un plato típico de Galicia: es un plato ___."
+        options: "gallego | vasco | valenciano"
+        explain: "Galicia → gallego."
+        skill: carta_vocab
+      - q: "Esta leche está ___, tírala."
+        options: "agria | tierna | sabrosa"
+        explain: "Скисла — agria."
+        skill: sabor_vocab
+      - q: "Vamos a ___ por los novios."
+        options: "brindar | variar | saber"
+        explain: "Поднять тост."
+        skill: carta_vocab
+      - q: "Los dos restaurantes son ___ buenos."
+        options: "igual de | lo de | más de"
+        explain: "Одинаково хороши."
+        skill: lo_bueno_que
+
+  - id: control_2
+    kind: quiz
+    title: "Контрольная точка 2 · Зима"
+    goal: "проверить главное из тем 49–54"
+    version: 2
+    check: soft
+    allow:
+      - "confíe"
+      - vajilla
+      - correo
+      - deprisa
+      - trozos
+      - "crítico"
+      - corbata
+      - hielo
+      - aprobado
+      - camarera
+      - los
+      - las
+      - el
+      - la
+      - delante
+      - a
+      - de
+      - en
+      - con
+      - digas
+      - vengan
+      - haga
+      - mitad
+      - da
+      - hacer
+      - dejar
+      - dejan
+      - enfade
+      - tengo
+      - un
+      - tiene
+      - comida
+    blocks:
+      - "Ещё шесть тем позади. Восемнадцать заданий: по три на каждую тему. Результат покажет, к чему стоит вернуться."
+      - cando:
+          - "пожелать и запретить: que te mejores, no corras"
+          - "объяснить рецепт и назвать доли"
+          - "попросить и передать просьбу: quiero que, dice que vengas"
+          - "сказать о чувствах и выделить главное"
+      - reading:
+          id: carta_ana
+          title: "Un correo de Ana"
+          text: |
+            Hola, Marina: Siento escribirte tan tarde. Ayer fue la primera noche del restaurante de Li y todavía me duelen los pies. Me pide que haga de camarera también esta semana. Me alegro de que confíe en mí, pero tengo miedo de que Pablo rompa todos los platos.
+
+            Lo más raro fue que el crítico era la señora que vende verdura en el mercado. ¡Y nosotros buscando a un señor con corbata! Mamá dice que vengas a Madrid en abril. No traigas comida: Li quiere que lo pruebes todo. Ojalá puedas. Un beso, Ana.
+          translation: |
+            Привет, Марина! Прости, что пишу так поздно. Вчера был первый вечер ресторана Ли, и у меня до сих пор болят ноги. Она просит меня побыть официанткой и на этой неделе. Я рада, что она мне доверяет, но боюсь, что Пабло перебьёт все тарелки.
+
+            Самое странное, что критиком оказалась сеньора, которая продаёт овощи на рынке. А мы-то искали мужчину в галстуке! Мама говорит, чтобы ты приезжала в Мадрид в апреле. Еду не привози: Ли хочет, чтобы ты всё попробовала. Хорошо бы ты смогла. Целую, Ана.
+      - choose:
+          title: "Что пишет Ана?"
+          source: carta_ana
+          items:
+            - q: "¿De qué tiene miedo Ana?"
+              options: "De que Pablo rompa la vajilla. | De que Li se enfade. | De que no vengan clientes."
+              explain: "Tengo miedo de que Pablo rompa todos los platos."
+              skill: alegro_que
+            - q: "¿Qué pide la madre?"
+              options: "Que Marina vaya a Madrid. | Que Ana descanse. | Que Marina traiga comida."
+              explain: "Mamá dice que vengas a Madrid."
+              skill: dice_que
+            - q: "¿Qué fue lo más raro?"
+              options: "Quién era el crítico. | La hora. | La comida."
+              explain: "Lo más raro fue que el crítico era la señora…"
+              skill: lo_mejor
+      - write:
+          title: "Диктант"
+          free: true
+          skill: quiero_que
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Quiero que lo pruebes todo."
+              a: "Quiero que lo pruebes todo"
+              explain: "Quiero que lo pruebes todo. — Хочу, чтобы ты всё попробовала."
+              noaudio:
+                q: "Напишите по-испански: «Хочу, чтобы ты всё попробовала»."
+                a: "Quiero que lo pruebes todo"
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "No aparques delante de la puerta."
+              options: "Не паркуйся перед дверью. | Припаркуйся перед дверью. | Он не паркуется у двери."
+              explain: "No aparques — запрет."
+              noaudio:
+                q: "Что значит «No aparques delante de la puerta»?"
+                options: "Не паркуйся перед дверью. | Припаркуйся перед дверью. | Он не паркуется у двери."
+              skill: no_corras
+            - say: "Se cortan las verduras en trozos."
+              options: "Овощи режут кусками. | Овощи порежьте сами. | Он порезал овощи."
+              explain: "Se cortan — так делают."
+              noaudio:
+                q: "Что значит «Se cortan las verduras en trozos»?"
+                options: "Овощи режут кусками. | Овощи порежьте сами. | Он порезал овощи."
+              skill: se_pela
+      - write:
+          title: "Вставьте форму"
+          free: true
+          rule: none
+          format: "форма глагола"
+          items:
+            - q: "¡Que te (mejorar) ___ pronto!"
+              a: mejores
+              explain: "Пожелание → mejores."
+              skill: que_deseo
+            - q: "No me lo (decir, tú) ___."
+              a: digas
+              explain: "Запрет → digas."
+              skill: no_me_lo_digas
+            - q: "No me dejan (salir) ___ de noche."
+              a: salir
+              explain: "Dejar + me + инфинитив."
+              skill: dejar_hacer
+            - q: "Es una pena que no (poder, vosotros) ___ venir."
+              a: "podáis"
+              explain: "Оценка → podáis."
+              skill: es_normal_que
+      - write:
+          title: "Скажите по-испански"
+          free: true
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Надеюсь, ты сможешь прийти."
+              a: "Espero que puedas venir | Ojalá puedas venir | Espero que vengas | Espero que puedas ir"
+              explain: "Espero que + puedas."
+              skill: quiero_que
+            - q: "До чего же вкусный торт!"
+              a: "¡Lo rica que está la tarta! | ¡Qué rica está la tarta! | ¡Lo buena que está la tarta! | ¡Qué buena está la tarta! | ¡Qué tarta tan rica!"
+              explain: "La tarta → rica."
+              skill: lo_bueno_que
+      - build:
+          title: "Соберите фразу"
+          free: true
+          skill: que_hayas
+          rule: none
+          items:
+            - es: "Me alegro de que hayas aprobado."
+              ru: "Рад, что ты сдал экзамен."
+              extra: [has]
+    quiz:
+      - q: "Tengo fiebre y me duele la ___."
+        options: "garganta | receta | venda"
+        explain: "Горло болит."
+        skill: sintomas_b1
+        free: true
+      - q: "No ___ tan deprisa: hay hielo."
+        options: "conduzcas | conduces | conducir"
+        explain: "Запрет → conduzcas."
+        skill: no_corras
+        free: true
+      - q: "Pon ___ taza de aceite."
+        options: "media | medio | la mitad"
+        explain: "La taza → media."
+        skill: fracciones
+        free: true
+      - q: "Me ___ nervioso los exámenes."
+        options: "ponen | pone | da"
+        explain: "Los exámenes — много."
+        skill: me_pone
+        free: true
