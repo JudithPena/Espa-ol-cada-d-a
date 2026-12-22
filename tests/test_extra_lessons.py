@@ -1,4 +1,4 @@
-"""Уроки канала после курса (151–400): порядок, id, лимиты Telegram, спрятанное аудирование."""
+"""Уроки канала после курса (с 151): порядок, id, лимиты Telegram, спрятанное аудирование."""
 
 import json
 import re
@@ -23,10 +23,10 @@ def make(course, renderer, tmp_path, extra, published):
 
 
 def test_numbers_and_ids(extra, course):
-    assert [lesson.number for lesson in extra.lessons] == list(range(151, 401))
+    assert [lesson.number for lesson in extra.lessons] == list(range(151, 151 + len(extra.lessons)))
     ids = [lesson.id for lesson in extra.lessons]
-    assert ids[0] == "mas/b01_01" and ids[31] == "a2/01_01"  # по ним хранится прогресс публикации
-    assert len(set(ids) | {lesson.id for lesson in course.lessons}) == 250 + len(course.lessons)
+    assert ids[0] == "mas/b01_01" and ids[31] == "a2/01_01" and ids[250] == "b1/01_01"  # по ним хранится прогресс
+    assert len(set(ids) | {lesson.id for lesson in course.lessons}) == len(ids) + len(course.lessons)
 
 
 def test_no_problems(extra, course):
@@ -71,6 +71,14 @@ def test_queue_continues_after_the_course(course, renderer, tmp_path, extra):
     assert "полностью опубликован" in pub.publish_next()
 
 
+def test_b1_continues_after_a2(extra):
+    """Первый урок B1 — 401, тема 54; его «Repaso» повторяет слова A2, а не остаётся пустым."""
+    lesson = extra.get("401")
+    assert (lesson.id, lesson.level, lesson.unit.number) == ("b1/01_01", "B1", 54)
+    assert "🔁 Repaso" in extra.message(lesson).html
+    assert "🔁 Repaso" not in extra.message(extra.get("182")).html  # A2 начинался со своих слов
+
+
 def test_interrupted_extra_lesson_resumes(course, renderer, tmp_path, extra):
     pub = make(course, renderer, tmp_path, extra, [lesson.id for lesson in course.lessons])
     state = pub.state()
@@ -80,10 +88,11 @@ def test_interrupted_extra_lesson_resumes(course, renderer, tmp_path, extra):
 
 def test_lesson_by_number_and_id(course, renderer, tmp_path, extra):
     pub = make(course, renderer, tmp_path, extra, [])
-    assert pub.lesson("400").id == pub.lesson(extra.lessons[-1].id).id
+    last = extra.lessons[-1]
+    assert pub.lesson(str(last.number)).id == pub.lesson(last.id).id == last.id
     assert pub.lesson("8") is course.lesson(8)
     with pytest.raises(KeyError):
-        pub.lesson("401")
+        pub.lesson(str(last.number + 1))
 
 
 def test_published_extra_lesson_can_be_rewritten(course, renderer, tmp_path, extra):
