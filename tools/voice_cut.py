@@ -7,10 +7,12 @@ python tools/voice_cut.py ОТВЕТЫ.json ПАПКА
 Фразы в prompt разделены пустой строкой. Режем посередине тишины рядом с меткой первого слова следующей фразы,
 громкость выравниваем одним усилением на всю запись. В ПАПКЕ: <voice_id>-<generation>-NN.mp3 и clips.json.
 """
+import difflib
 import json
 import re
 import subprocess
 import sys
+import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -27,6 +29,29 @@ def silences(path: Path) -> list[tuple[float, float]]:
     starts = [max(0.0, float(x)) for x in re.findall(r"silence_start: (-?[\d.]+)", log)]
     ends = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", log)]
     return list(zip(starts, ends))
+
+
+def plain(word: str) -> str:
+    word = unicodedata.normalize("NFD", word.lower())
+    return "".join(c for c in word if c.isalnum())
+
+
+def heard_words(path: Path, texts: list[str]) -> list[dict]:
+    """Метки слов из распознавания (voice_hear.py), если ElevenLabs их не дал; неуслышанные слова — между соседями."""
+    heard = json.loads(path.read_text(encoding="utf-8"))
+    match = difflib.SequenceMatcher(None, [plain(t) for t in texts], [plain(w[0]) for w in heard], autojunk=False)
+    times: list = [None] * len(texts)
+    for a, b, size in match.get_matching_blocks():
+        for i in range(size):
+            times[a + i] = heard[b + i][1:]
+    known = [-1] + [i for i, t in enumerate(times) if t] + [len(texts)]
+    for left, right in zip(known, known[1:]):
+        a = times[left][1] if left >= 0 else 0.0
+        b = times[right][0] if right < len(texts) else heard[-1][2]
+        for i in range(left + 1, right):
+            step = (b - a) / (right - left - 1)
+            times[i] = [a + step * (i - left - 1), a + step * (i - left)]
+    return [{"text": t, "start": x, "end": y} for t, (x, y) in zip(texts, times)]
 
 
 def pauses(marks: list[float], quiet: list[tuple[float, float]]) -> list[tuple[float, float]]:
@@ -51,7 +76,7 @@ def cut(item: dict, out: Path) -> list[dict]:
     if not raw.exists():
         run("curl", "-sS", "-f", "-m", "60", "-o", str(raw), item["url"])
     lines = [x.strip() for x in item["prompt"].split("\n\n") if x.strip()]
-    words = item["words"]
+    words = item.get("words") or heard_words(out / f"{item['generation_id']}.heard.json", " ".join(lines).split())
     if [w["text"] for w in words] != " ".join(lines).split():
         raise SystemExit(f"{item['generation_id']}: слова ответа не совпали с текстом")
     quiet = silences(raw)
