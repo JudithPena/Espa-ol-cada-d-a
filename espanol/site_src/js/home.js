@@ -52,6 +52,10 @@ function hereLesson() {
   const last = lastLevel(), chosen = last && nextLesson(last);
   return chosen != null && isOpen(chosen) && !isDone(chosen) ? chosen : currentIndex();
 }
+/* Картина главной меняется по местному времени ученика. */
+const homePhoto = hour => `home-${hour < 5 || hour >= 22 ? "night" : hour < 11 ? "morning" : hour < 17 ? "day" : "evening"}`;
+/* Картина раздела с заголовком на карточке, как на главной. */
+const sectionCover = (art, card) => `<div class="scover"><img src="academy/${art}.webp" alt="" fetchpriority="high"><div class="scover-card">${card}</div></div>`;
 function homeHero() {
   const i = hereLesson(), L = LESSONS[i];
   if (!L) return "";
@@ -59,12 +63,12 @@ function homeHero() {
   const ids = LESSONS.flatMap((l, k) => l.unit === L.unit ? [k] : []), stats = levelStats(lv);
   const action = isOpen(i) ? `<button class="btn" data-lesson="${i}">${isDone(i) ? "Повторить" : stats.done ? "Продолжить" : "Начать урок"}</button>` : '<button class="btn" data-tab="course">Открыть курс</button>';
   const done = ids.filter(isDone).length;
-  return `<img class="home-photo" src="academy/${LEVEL_NAMES[lv] ? lv : "A2"}.webp" alt="" fetchpriority="high">
+  return `<img class="home-photo" src="academy/${homePhoto(new Date().getHours())}.webp" alt="" fetchpriority="high">
     <section class="home-lesson" aria-label="Текущий урок"><p class="home-kicker">Курс ${lv}, тема ${topics.findIndex(u => u.number === L.unit) + 1} из ${topics.length}</p>
       <h1>${esc(briefTitle(L))}</h1><p class="home-goal">${esc(L.goal || L.title)}</p>
       <div class="home-progress"><progress max="${ids.length}" value="${done}" aria-label="Пройдено уроков темы"></progress><span>${done} из ${ids.length}</span></div>${action}</section>`;
 }
-/* «Открытка»: картина уровня во всю ширину, на ней карточка урока, ниже уровни и остальные разделы. */
+/* «Открытка»: картина времени суток во всю ширину, на ней карточка урока, ниже уровни и остальные разделы. */
 function homeView() {
   const stats = LEVELS.map(lv => ({lv, ...levelStats(lv)})), ready = stats.filter(s => s.n && !s.closed), soon = stats.filter(s => !ready.includes(s));
   const level = ({lv, n, done}) => `<li><button data-level="${lv}"><img src="academy/${LEVEL_NAMES[lv] ? lv : "A2"}-card.webp" alt="" data-pic="${lv}"><span class="home-level"><b>${lv}</b><strong>${LEVEL_NAMES[lv] || ""}</strong>

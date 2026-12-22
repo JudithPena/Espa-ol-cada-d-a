@@ -842,6 +842,20 @@ main > .wrap:has(> .home) { max-width: 1192px; }
   .home .home-doors { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .home-doors li:nth-child(3) { grid-column: auto; }
 }
+/* ---------- картина раздела с карточкой заголовка */
+.scover { margin-bottom: 20px; }
+.scover img { display: block; width: 100%; height: 170px; border-radius: 22px; object-fit: cover; object-position: 50% 45%; }
+.scover-card { position: relative; width: calc(100% - 24px); margin: -44px auto 0; padding: 18px 20px; border-radius: 20px; background: var(--surface); box-shadow: 0 10px 26px #18203d24; }
+.scover .groute-head { margin: 0; }
+.scover p { margin: 6px 0 0; color: var(--muted); }
+.scover h2 { font-size: clamp(23px, 3.500vw, 34px); overflow-wrap: anywhere; }
+@media (min-width: 640px) {
+  .scover { margin-bottom: 26px; }
+  .scover img { height: clamp(230px, 25vw, 320px); border-radius: 26px; }
+  .scover-card { width: fit-content; min-width: 420px; max-width: calc(100% - 64px); margin: -64px 0 0 32px; padding: 24px 28px; border-radius: 24px; }
+  .scover .groute-head { gap: 12px 40px; }
+}
+@media print { .scover img { display: none; } }
 /* ---------- страница темы: карточка, цели, дорожка уроков, тест */
 main > .wrap:has(.ac-topic) { max-width: 1192px; }
 .ac-topic { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-width: 0; }
@@ -4516,6 +4530,10 @@ function hereLesson() {
   const last = lastLevel(), chosen = last && nextLesson(last);
   return chosen != null && isOpen(chosen) && !isDone(chosen) ? chosen : currentIndex();
 }
+/* Картина главной меняется по местному времени ученика. */
+const homePhoto = hour => `home-${hour < 5 || hour >= 22 ? "night" : hour < 11 ? "morning" : hour < 17 ? "day" : "evening"}`;
+/* Картина раздела с заголовком на карточке, как на главной. */
+const sectionCover = (art, card) => `<div class="scover"><img src="academy/${art}.webp" alt="" fetchpriority="high"><div class="scover-card">${card}</div></div>`;
 function homeHero() {
   const i = hereLesson(), L = LESSONS[i];
   if (!L) return "";
@@ -4523,12 +4541,12 @@ function homeHero() {
   const ids = LESSONS.flatMap((l, k) => l.unit === L.unit ? [k] : []), stats = levelStats(lv);
   const action = isOpen(i) ? `<button class="btn" data-lesson="${i}">${isDone(i) ? "Повторить" : stats.done ? "Продолжить" : "Начать урок"}</button>` : '<button class="btn" data-tab="course">Открыть курс</button>';
   const done = ids.filter(isDone).length;
-  return `<img class="home-photo" src="academy/${LEVEL_NAMES[lv] ? lv : "A2"}.webp" alt="" fetchpriority="high">
+  return `<img class="home-photo" src="academy/${homePhoto(new Date().getHours())}.webp" alt="" fetchpriority="high">
     <section class="home-lesson" aria-label="Текущий урок"><p class="home-kicker">Курс ${lv}, тема ${topics.findIndex(u => u.number === L.unit) + 1} из ${topics.length}</p>
       <h1>${esc(briefTitle(L))}</h1><p class="home-goal">${esc(L.goal || L.title)}</p>
       <div class="home-progress"><progress max="${ids.length}" value="${done}" aria-label="Пройдено уроков темы"></progress><span>${done} из ${ids.length}</span></div>${action}</section>`;
 }
-/* «Открытка»: картина уровня во всю ширину, на ней карточка урока, ниже уровни и остальные разделы. */
+/* «Открытка»: картина времени суток во всю ширину, на ней карточка урока, ниже уровни и остальные разделы. */
 function homeView() {
   const stats = LEVELS.map(lv => ({lv, ...levelStats(lv)})), ready = stats.filter(s => s.n && !s.closed), soon = stats.filter(s => !ready.includes(s));
   const level = ({lv, n, done}) => `<li><button data-level="${lv}"><img src="academy/${LEVEL_NAMES[lv] ? lv : "A2"}-card.webp" alt="" data-pic="${lv}"><span class="home-level"><b>${lv}</b><strong>${LEVEL_NAMES[lv] || ""}</strong>
@@ -4874,7 +4892,8 @@ function refView() {
   const card=refCard(); if (!card) view.reference=null;
   const search=`<label for="ref-search" class="ref-label">${card?'Поиск в таблицах':'Поиск по справочнику'}</label><input id="ref-search" type="search" class="search" value="${esc(refQuery)}" placeholder="Глагол, перевод или правило" autocomplete="off"><p class="ref-status" role="status" id="ref-status"></p>`;
   const person=`<label class="ref-label" for="ref-person">Грамматическое лицо</label><select id="ref-person" class="ref-select">${d.people.map((p,i)=>`<option value="${i}"${i===refPerson?' selected':''}>${esc(p)}</option>`).join("")}</select>`;
-  const head=`<button class="btn ghost sm back" ${card?'data-ref-open=""':'data-tab="grammar"'}>← ${card?'Все карты':'Грамматика'}</button><div class="ref-hero"><div class="ref-kicker">Справочник грамматики</div><h2>${card?esc(card.title):"Таблицы и правила"}</h2><p>${card?esc(card.subtitle):"Быстрое повторение без замков и оценки. Выберите тему."}</p></div>`;
+  const hero=`<div class="ref-kicker">Справочник грамматики</div><h2>${card?esc(card.title):"Таблицы и правила"}</h2><p>${card?esc(card.subtitle):"Быстрое повторение без замков и оценки. Выберите тему."}</p>`;
+  const head=`<button class="btn ghost sm back" ${card?'data-ref-open=""':'data-tab="grammar"'}>← ${card?'Все карты':'Грамматика'}</button>${card?`<div class="ref-hero">${hero}</div>`:sectionCover("reference",hero)}`;
   if (!card) {
     return `<article class="ref-page">${head}${grammarDirections('reference')}${search}<div class="ref-catalog">${d.categories.map(c=>{const cards=d.cards.filter(k=>k.category===c.id);if(!cards.length)return "";return `<section data-ref-category><h3>${esc(c.title)}</h3><div class="menu">${cards.map(k=>{const ids=k.blocks.flatMap(b=>b.verbs||[]);const hay=JSON.stringify(k)+ids.map(v=>JSON.stringify(d.verbs[v])).join(" ");return `<button class="mcard ref-card" data-ref-open="${esc(k.id)}" data-ref-card data-ref-search="${esc(hay)}"><span class="mi" aria-hidden="true">${k.category==='comparison'?'⇄':'▤'}</span><span><b>${esc(k.title)}</b><small>${esc(k.subtitle)}</small></span><span aria-hidden="true">›</span></button>`;}).join("")}</div></section>`;}).join("")}</div></article>`;
   }

@@ -37,7 +37,9 @@ test('the former review and dictionary tabs return to the home page', () => {
 test('home card offers the same lesson as the course page and lists every open level', () => {
   const run = context({...site, videos: []});
   assert.match(run('homeView()'), /<button class="btn" data-lesson="0">Начать урок</);
-  assert.match(run('homeView()'), /class="home-photo" src="academy\/A0\.webp"/);
+  assert.match(run('homeView()'), /class="home-photo" src="academy\/home-(morning|day|evening|night)\.webp"/);
+  assert.deepEqual(J(run, "[0, 4, 5, 10, 11, 16, 17, 21, 22, 23].map(homePhoto)").map(x => x.slice(5)),
+    ["night", "night", "morning", "morning", "day", "day", "evening", "evening", "night", "night"]);
   run('for (let i = 0; i < 3; i++) P.done[LESSONS[i].id] = {stars: 3, acc: 95};');
   const html = run('homeView()');
   assert.match(html, /data-lesson="3">Продолжить</);
