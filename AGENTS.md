@@ -1,33 +1,48 @@
-# Инструкции для агентов
+# Español cada día — инструкции для агентов
 
-Общие правила проекта находятся в [CLAUDE.md](CLAUDE.md). Соблюдай их, включая сохранность секретов и прогресса, обновление рабочей ветки и обязательные проверки перед коммитом.
+Telegram-курс испанского с нуля до A2: канал **@espanol_cada_dia**, бот **@Eduardo_maestro_bot**, сайт
+espanolcadadia.pages.dev. Устройство проекта и команды — в `README.md`. Общаемся с автором по-русски.
 
-Специализированные инструкции выбирай по смыслу задачи согласно разделу «Маршрутизация инструкций» в [CLAUDE.md](CLAUDE.md), в том числе при работе с общими компонентами сайта.
+Это общий файл для всех агентов: Claude Code читает его через `CLAUDE.md`, Gemini — через `GEMINI.md`.
+Общие правила меняй только здесь, чтобы копии не расходились.
 
-## ECD Design 2.0
+## Что прочитать перед работой
 
-Для задач по дизайну интерфейса используй [контекст ECD](.better-web-ui.md) и [инструкцию подключения better-web-ui](docs/design/better-web-ui.md). Перед первым использованием установи проверенную версию навыков в рамках проекта: `python tools/install_better_web_ui.py`. Для аудита выбирай `audit` и `critique`; исправления, прототипы и применение варианта дизайна — только по отдельному запросу автора. Правила ECD и специализированные методические гайды имеют приоритет над рекомендациями библиотеки.
+Гайды большие, поэтому выбирай по смыслу задачи (не только по пути файла) и открывай только её раздел.
 
-## Отдельный раздел грамматики
+| Задача / раздел | Что прочитать перед работой |
+|---|---|
+| **Разбор книг** (`content/books/**`, интерфейс чтения) | [BOOK_ANALYSIS_GUIDE.md](docs/books/BOOK_ANALYSIS_GUIDE.md) (или [ENGLISH_BOOK_ANALYSIS_GUIDE.md](docs/books/ENGLISH_BOOK_ANALYSIS_GUIDE.md) для английских) + [правила публикации и порога](docs/claude/books.md) |
+| **Канал, боты, публикация и видео** (`content/units/**`, `content/videos/**`, `test-send.yml`) | [Публикация, боты, видео и правила контента](docs/claude/publishing_and_channel.md) (+ [video_guide.md](docs/video_guide.md), [bot_guide.md](docs/bot_guide.md)) |
+| **Личные колоды и карточки слов** (`content/mis_palabras/**`, `content/repaso/**`) | [Личные колоды и /repaso](docs/claude/decks_and_repaso.md) (+ [mis_palabras_guide.md](docs/mis_palabras_guide.md), [repaso_guide.md](docs/repaso_guide.md)) |
+| **Курс на сайте A0–A2** (`content/site/**`, движок, диалоги, озвучка, картинки слов) | [Сайт курса (A0–A2)](docs/claude/site_course.md) + [site_lessons_guide.md](docs/site_lessons_guide.md) |
+| **Грамматика на сайте** (`content/grammar/**`, плеер, теория, мини-проверки) | [content/grammar/AGENTS.md](content/grammar/AGENTS.md) + [GRAMMAR_UNIT_GUIDE.md](docs/grammar/GRAMMAR_UNIT_GUIDE.md) + [CODEX_GUIDE_SPANISH_GRAMMAR.md](content/grammar/CODEX_GUIDE_SPANISH_GRAMMAR.md) + [заметки раздела](docs/claude/site_grammar.md) |
+| **UX и дизайн сайта (ECD Design 2.0)** | [.better-web-ui.md](.better-web-ui.md) + [better-web-ui.md](docs/design/better-web-ui.md) |
 
-При работе с интерактивным разделом испанской грамматики применяй [content/grammar/AGENTS.md](content/grammar/AGENTS.md). Эти инструкции относятся также к задачам грамматики в общих компонентах (`espanol/grammar_player.js`, `espanol/site_src/styles/grammar.css`, `espanol/site_src/js/grammar_core.js`, `espanol/site_template.html`, загрузчике, тестах и документации), а не только к файлам юнитов.
+## Безопасность
 
-**Новый юнит по странице учебника:** перед работой обязательно прочитай **оба** документа: [гайд переноса юнита](docs/grammar/GRAMMAR_UNIT_GUIDE.md) (порядок работы, действующая схема данных и проверки) и [универсальный методический стандарт](content/grammar/CODEX_GUIDE_SPANISH_GRAMMAR.md) (качество теории, упражнений, обратной связи и финальная визуальная памятка).
+- Токен бота живёт только в GitHub Secrets (`TELEGRAM_BOT_TOKEN`) и в локальном `.env` (он в `.gitignore`): репозиторий
+  и логи публичные. Не проси прислать токен, не записывай его в файлы и не повторяй. Если автор прислал его сам,
+  посоветуй отозвать через @BotFather (`/revoke`) и вписать новый в Secrets.
+- `state/state.json` меняет только workflow публикации: по нему бот решает, какой урок выпустить следующим,
+  и ошибка здесь повторит или пропустит пост в канале. По той же причине не меняй `id` вышедших уроков.
+- Push в `ccr-f4c9bfd6-txio5n` сразу выкладывает сайт и бота и меняет то, что выйдет в канал.
 
-**Для создания или существенной переработки любого грамматического юнита** читай [CODEX_GUIDE_SPANISH_GRAMMAR.md](content/grammar/CODEX_GUIDE_SPANISH_GRAMMAR.md) целиком. Новый юнит также требует [GRAMMAR_UNIT_GUIDE.md](docs/grammar/GRAMMAR_UNIT_GUIDE.md); текущий формат данных и маршрут создания определяет специализированный гайд, методические требования универсального стандарта обязательны. Шаблон задания — [START_CODEX_NEXT_UNIT.md](content/grammar/START_CODEX_NEXT_UNIT.md); номер задаёт пользователь.
+## Порядок работы
 
-Область этих дополнительных правил — самостоятельный раздел грамматики (количество юнитов определяется текущими файлами курса). Не распространяй их на основной курс A0/A1 и другие разделы без запроса пользователя. Размещение инструкций само по себе не является заданием на переработку юнитов или изменение существующего оценивания. Актуальная утверждённая механика: **мягкий режим без жизней и блокировок** — после ошибки сразу показать правильный ответ и объяснение без списания жизней и остановки прохождения; ученик доходит до конца упражнения, видит итог и разбор ошибок и при желании нажимает «Отработать ошибки» только по ошибочным вопросам. Простое переписывание показанного ответа не даёт бесплатный зачёт. **Последний учебный экран каждого нового или существенно переработанного юнита — адаптивная тематическая карта-памятка** в `summary`, с проверкой на разных ширинах и скриншотами; подробности — в `content/grammar/AGENTS.md` и §7, §9.2 универсального гайда.
+- Начинай от свежей `ccr-f4c9bfd6-txio5n` (`git pull` или `git fetch`): workflow каждый день коммитит в неё прогресс.
+- Делай то, о чём просили. Другие найденные проблемы перечисли в конце и не исправляй без просьбы.
+- Клиентский код сайта правь в модулях `espanol/site_src/`, а не в `espanol/site_template.html`: этот файл
+  собирается из них командой `python -m espanol build-template`, и правка в нём пропадёт.
+- Дизайн (ECD Design 2.0): стек, методику, контент, проверку ответов и прогресс сохраняем. Аудит — без правок
+  интерфейса; внешний вид, merge и публикацию согласовывай с автором. Сторонние навыки ставит
+  `python tools/install_better_web_ui.py` (закреплённая версия), другие не подключай.
 
-При создании/изменении грамматических юнитов обязательны `content/grammar/schema.json` и `python -m espanol grammar-lint NN`; методические сигналы оцениваются вручную, технические ошибки блокируют публикацию. Справочники: `docs/grammar_fields.md`, `docs/grammar_lint_guide.md`.
+## Проверки перед коммитом
 
-## Модульная архитектура сайта и быстрые проверки (НЕ гоняй все тесты подряд)
-
-Клиентский код сайта разделён на модули в `espanol/site_src/` (автоматически собирается в `espanol/site_template.html` через `espanol/site_template.py` / `tools/site_template.cjs` или `python -m espanol build-template`). **Вноси правки в профильный модуль в `espanol/site_src/`, а не в собранный `espanol/site_template.html`:**
-
-- Стили: `styles/base.css` (тема, типографика), `styles/books_videos.css` (книги и видео), `styles/layout.css` (шапка, вкладки, карта курса), `styles/lesson.css` (плеер урока A0–A2), `styles/grammar.css` (раздел грамматики).
-- Скрипты: `js/core.js` (утилиты, прогресс, Telegram-вход, TTS, диалоги), `js/course_engine.js` (шаги, сценарий и ход урока A0–A2), `js/home.js` (главная и шапка), `js/grammar_core.js` (`grammarResult`, диакритика, таблицы грамматики), `js/books_videos.js` (каталог и чтение книг, видео), `js/course_views.js` (экраны курса, повторения, слов, статистики и плеера), `js/app.js` (роутер, подгрузка статики, перевод слова по клику, события DOM).
-
-Локально запускай **только целевые проверки затронутого раздела** (занимают 1–15 секунд; полный прогон всех тестов выполняется в GitHub Actions при пуше):
+Запусти проверки затронутого раздела один раз. Полный набор идёт в GitHub Actions при каждом push, локально он нужен
+только при правке общего кода (`course.py`, `publisher.py`, `rich.py`, `site.py`) или рискованном переносе данных.
+Не перезапускай то, что уже прошло, и не делай замеров, если о них не просили.
 
 | Что менялось | Обязательные локальные проверки перед коммитом |
 |---|---|
@@ -40,4 +55,4 @@
 | Разборы видео (`content/videos/**`) | `python -m espanol validate --videos` |
 | Уроки канала (`content/units/**`) | `python -m espanol validate --channel` |
 | Общие модули сайта или загрузчики (`espanol/site.py`, `espanol/site_src/js/core.js`, `espanol/site_src/js/app.js`, `espanol/course.py`) | `python -m espanol validate --site` + `python -m pytest -q tests/test_site.py` + `node --test tests/site_course.test.cjs` |
-
+| Публикация и уроки после курса (`espanol/publisher.py`, `espanol/rich.py`, `espanol/bonus_*`) | `python -m espanol validate --channel` + `python -m pytest -q tests/test_publisher.py tests/test_extra_lessons.py` |

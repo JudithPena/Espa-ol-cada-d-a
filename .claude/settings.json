@@ -1,4 +1,10 @@
 {
   "model": "sonnet",
-  "advisorModel": "opus"
+  "advisorModel": "opus",
+  "permissions": {
+    "deny": [
+      "Read(.env)",
+      "Edit(/state/state.json)"
+    ]
+  }
 }
