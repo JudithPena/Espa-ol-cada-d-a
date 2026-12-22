@@ -9,8 +9,8 @@
 
 ## Сейчас
 
-- Готово тем: **15 из 25**. Уроков B1: **330**, новых слов и выражений: **753**.
-- В работе: тема 58 — Para que me llamen.
+- Готово тем: **16 из 25**. Уроков B1: **353**, новых слов и выражений: **816**.
+- В работе: тема 59 — No sé si me acuerdo.
 
 ## Темы
 
@@ -31,8 +31,8 @@
 | 55 | No creo que sea verdad | subjuntivo: сомнение; связки; `-mente` | 24 | 61 | ✅ готово |
 | 56 | Cuando llegues, avísame | `cuando`, `en cuanto`, `hasta que`, `antes de que` | 20 | 33 | ✅ готово |
 | 57 | Busco un abrigo que abrigue | subjuntivo в определениях; `lo que quieras` | 24 | 66 | ✅ готово |
-| 58 | Para que me llamen | `para que`; `por / para`; профессии на `-dor, -ero, -ista` | — | — | ⏭ следующая |
-| 59 | No sé si me acuerdo | косвенный вопрос; глаголы с предлогами | — | — | ⬜ не начата |
+| 58 | Para que me llamen | `para que`; `por / para`; профессии на `-dor, -ero, -ista` | 23 | 63 | ✅ готово |
+| 59 | No sé si me acuerdo | косвенный вопрос; глаголы с предлогами | — | — | ⏭ следующая |
 | 60 | El lugar donde nace el río | `el que`, `en el que`, `con quien`, `cuyo` | — | — | ⬜ не начата |
 | 61 | El planeta que dejamos | `ir / venir / andar / seguir` + герундий, `soler`; `re-, des-, -ción` | — | — | ⬜ не начата |
 | 62 | Me dijo que llamaría | косвенная речь и согласование времён | — | — | ⬜ не начата |
@@ -59,6 +59,7 @@
 | 22.12.2026 | Тема 55 «No creo que sea verdad» (24 урока): сомнение и отрицание, sino, связки и -mente, собрание района. |
 | 22.12.2026 | Тема 56 «Cuando llegues, avísame» (20 уроков): subjuntivo времени, привычка и план, hasta que, antes de que, вокзал и дорога. |
 | 22.12.2026 | Тема 57 «Busco un abrigo que abrigue» (24 урока): subjuntivo о неизвестном и несуществующем, lo que quieras, -ísimo, рынок, ткани и оплата. |
+| 22.12.2026 | Тема 58 «Para que me llamen» (23 урока): para que, por / para, llevar + герундий, вакансия, собеседование и письмо работодателю. |
 
 ## Порядок работы над темой
 
