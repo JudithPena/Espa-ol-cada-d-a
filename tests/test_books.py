@@ -872,11 +872,14 @@ def test_harry_level_and_vocabulary_threshold_are_independent():
     book = next(b for b in load_books() if b['id'] == 'harry-potter-piedra')
     assert book['level'] == 'B2'
     assert book['vocabulary_min_level'] == 'B1'
-    assert [(c['number'], c['title']) for c in book['chapters']] == [(1, 'El niño que vivió'), (2, 'El vidrio que se desvaneció')]
+    assert len(book['chapters']) == 17
+    assert book['chapters'][0]['title'] == 'El niño que vivió'
+    assert book['chapters'][1]['title'] == 'El vidrio que se desvaneció'
     catalog = book['chapter_catalog']
     assert [c['number'] for c in catalog] == list(range(1, 18))
     assert [c['order'] for c in catalog] == list(range(1, 18))
-    assert [c['status'] for c in catalog] == ['published'] * 2 + ['draft'] * 15
+    assert [c['status'] for c in catalog] == ['published'] * 17
+    assert len({c['icon'] for c in catalog}) == 17
     assert catalog[5]['title'] == 'El viaje desde el andén nueve y tres cuartos'
     assert catalog[13]['title'] == 'Norberto, el ridgeback noruego'
     assert catalog[-1]['title'] == 'El hombre con dos caras'
