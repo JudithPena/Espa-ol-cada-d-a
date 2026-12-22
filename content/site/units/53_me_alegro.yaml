@@ -1,0 +1,2375 @@
+id: me_alegro
+number: 53
+level: B1
+title: "Me alegro de que estés aquí — чувства"
+goals:
+  - "сказать, что вас радует, злит и пугает: me alegra que llames"
+  - "оценить чужой поступок: es normal que tengas miedo"
+  - "поддержать расстроенного друга"
+  - "понять чужую историю по радио и рассказать свою"
+
+# План B1, тема 53: subjuntivo после чувств и оценок (B1-8), инфинитив при одном лице: siento no poder venir (B1-4); me alegro de que hayas venido.
+# Сюжет: ночная радиопередача «Nadie duerme», куда звонят рассказать о том, что радует и злит. В конце решается позвонить Ирина.
+# Карта экранов: docs/site_slide_maps/53_me_alegro.md
+lessons:
+  - id: radio
+    kind: dialogue
+    title: "Nadie duerme"
+    goal: "понять первый звонок в ночной эфир"
+    version: 2
+    forms: [locutora]
+    allow: [contrario, "violín", ay, "vergüenza", instrumento]
+    vocab:
+      - "💗 el sentimiento [сэнтимье́нто] — чувство :: Es un sentimiento muy raro. — Это очень странное чувство."
+      - "🎢 la emoción [эмоθьо́н] — волнение, эмоция :: Lloró de emoción. — Она заплакала от волнения."
+      - "😔 la pena [пэ́на] — грусть, жалость {note: \"Ещё: es una pena — «жаль».\"} :: Me da pena tirar los libros. — Мне жалко выбрасывать книги."
+      - "🥺 la lástima [ла́стима] — жалость :: Es una lástima. — Очень жаль."
+    blocks:
+      - "Час ночи. На «Радио Луна» идёт передача «Никто не спит». Слушайте: на линии Антонио из Севильи."
+      - dialogue:
+          id: antonio
+          hidden: true
+          lines:
+            - "Locutora: Buenas noches, Antonio. ¿Por qué no duermes? | Доброй ночи, Антонио. Почему не спишь?"
+            - "Antonio: Por mi vecina. Toca el violín a medianoche. | Из-за соседки. Она в полночь играет на скрипке."
+            - "Locutora: ¿Y te molesta que toque? | И тебе мешает, что она играет?"
+            - "Antonio: No, al contrario. Me encanta que toque. | Наоборот. Я обожаю, когда она играет."
+            - "Locutora: ¿Entonces? | Тогда что?"
+            - "Antonio: Hoy no ha tocado. Me preocupa que esté enferma. | Сегодня она не играла. Я волнуюсь, не заболела ли."
+            - "Locutora: ¿Y por qué no llamas a su puerta? | А почему не постучишь к ней?"
+            - "Antonio: Me da vergüenza. No quiero que sepa que la escucho. | Стесняюсь. Не хочу, чтобы она знала, что я её слушаю."
+            - "Locutora: Antonio, estamos en la radio. | Антонио, мы в прямом эфире."
+            - "Antonio: Ay. | Ой."
+      - choose:
+          title: "Что рассказал Антонио?"
+          source: antonio
+          items:
+            - q: "¿Qué hace la vecina por las noches?"
+              options: "Toca un instrumento. | Escucha la radio. | Llama a su puerta."
+              explain: "Toca el violín a medianoche."
+            - q: "¿Por qué no duerme hoy Antonio?"
+              options: "Hay demasiado silencio. | Hay mucho ruido. | Está enfermo."
+              explain: "Hoy no ha tocado."
+            - q: "¿Qué no ha pensado Antonio?"
+              options: "Que la vecina puede oírlo. | Que es tarde. | Que la vecina no está."
+              explain: "Antonio, estamos en la radio."
+      - learn: ["el sentimiento", "la emoción", "la pena", "la lástima"]
+      - match:
+          title: "Соедините пары"
+          free: true
+          rule: none
+          pairs: ["el sentimiento — чувство", "la emoción — волнение, эмоция", "la pena — грусть, жалость"]
+      - text:
+          id: notice
+          slide: new
+          text: "Антонио говорит: _Me encanta que **toque**_ — «я обожаю, что она играет». Она действительно играет, это факт. Но главное здесь не факт, а **чувство**, поэтому стоит subjuntivo."
+      - choose:
+          title: "Факт или чувство?"
+          free: true
+          rule: notice
+          items:
+            - q: "Mi vecina toca el violín."
+              options: "Факт. | Чувство."
+              explain: "Toca — обычная форма."
+            - q: "Me encanta que toque el violín."
+              options: "Чувство. | Факт."
+              explain: "Me encanta que + toque."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Он не умеет скрывать свои чувства. No sabe esconder sus ___."
+              a: sentimientos
+              format: "одно слово"
+              explain: "No sabe esconder sus sentimientos. — Он не умеет скрывать свои чувства."
+            - q: "Как волнительно! ¡Qué ___!"
+              a: "emoción"
+              format: "одно слово"
+              explain: "¡Qué emoción! — Как волнительно!"
+            - q: "Как жаль! ¡Qué ___!"
+              a: "pena | lástima"
+              format: "одно слово"
+              explain: "¡Qué pena! — Как жаль!"
+            - q: "Как жаль, билетов нет! ¡Qué ___, no hay entradas!"
+              a: "lástima | pena"
+              format: "одно слово"
+              explain: "¡Qué lástima, no hay entradas! — Как жаль, билетов нет!"
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "No sabe esconder sus sentimientos."
+              options: "Он не умеет скрывать свои чувства. | Он не понимает чужих чувств. | Он всегда скрывает правду."
+              explain: "No sabe esconder sus sentimientos. — Он не умеет скрывать свои чувства."
+              noaudio:
+                q: "Что значит «No sabe esconder sus sentimientos»?"
+                options: "Он не умеет скрывать свои чувства. | Он не понимает чужих чувств. | Он всегда скрывает правду."
+            - say: "Me da pena tirar los libros."
+              options: "Мне жалко выбрасывать книги. | Я выбросил старые книги. | Мне нравится читать грустные книги."
+              explain: "Me da pena tirar los libros. — Мне жалко выбрасывать книги."
+              noaudio:
+                q: "Что значит «Me da pena tirar los libros»?"
+                options: "Мне жалко выбрасывать книги. | Я выбросил старые книги. | Мне нравится читать грустные книги."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Lloró de emoción."
+              ru: "Она заплакала от волнения."
+
+  - id: me_alegra
+    kind: grammar
+    title: "Me alegro de que vengas"
+    goal: "сказать, что вы чувствуете из-за другого"
+    version: 2
+    allow: [enfada, enfade]
+    vocab:
+      - "🌞 alegrar [алегра́р] — радовать {note: \"Me alegro de que… и me alegra que… значат одно и то же.\"} :: Me alegra verte. — Рад тебя видеть."
+    blocks:
+      - examples:
+          title: "Чувство + que"
+          items:
+            - "**Me alegro de que** estés mejor. — Я рад, что тебе лучше."
+            - "**Siento que** no puedas venir. — Мне жаль, что ты не можешь прийти."
+            - "**Me da pena que** se vaya. — Мне грустно, что он уходит."
+            - "**Tengo miedo de que** llueva. — Боюсь, что пойдёт дождь."
+      - compare:
+          id: uno_dos
+          title: "Один человек или двое"
+          slide: new
+          cards:
+            - head: "чувствую и делаю я"
+              say: false
+              label: "инфинитив"
+              tone: blue
+              ex: ["Siento **no poder** ir. — Жаль, что я не могу прийти.", "Me alegro de **verte**. — Рад тебя видеть."]
+            - head: "чувствую я, делает другой"
+              say: false
+              label: "que + subjuntivo"
+              tone: sun
+              ex:
+                - "Siento **que no puedas** ir. — Жаль, что ты не можешь прийти."
+                - "Me alegro de **que estés** aquí. — Рад, что ты здесь."
+      - note:
+          id: kak_quiero
+          text: "Правило то же, что с _quiero_: один человек — инфинитив, двое — **que** + subjuntivo. По-русски и там и там «что»."
+      - choose:
+          title: "Выберите продолжение"
+          skill: alegro_que
+          rule: uno_dos
+          items:
+            - q: "Me alegro de ___ aquí. (я сам)"
+              options: "estar | que esté | estoy"
+              explain: "Один человек — инфинитив."
+            - q: "Me alegro de que ___ aquí. (вы, vosotros)"
+              options: "estéis | estáis | estar"
+              explain: "Двое — subjuntivo."
+            - q: "Siento ___ tarde. (я сам)"
+              options: "llegar | que llegue | llego"
+              explain: "Siento + инфинитив."
+            - q: "Siento que ___ enferma. (она)"
+              options: "esté | está | estar"
+              explain: "Siento que + esté."
+      - write:
+          title: "Впишите форму"
+          skill: alegro_que
+          rule: kak_quiero
+          format: "одно слово"
+          items:
+            - q: "Me alegro de que te (gustar) ___ el regalo."
+              a: guste
+              explain: "Gustar → guste."
+              mistakes:
+                gusta: "После me alegro de que — subjuntivo: **guste**."
+            - q: "Tenemos miedo de que (perder, él) ___ el tren."
+              a: pierda
+              explain: "Perder → pierda."
+            - q: "Me da pena que no (venir, tú) ___ con nosotros."
+              a: vengas
+              explain: "Vengo → vengas."
+            - q: "Siento que (tener, usted) ___ que esperar."
+              a: tenga
+              explain: "Tengo → tenga."
+      - learn: [alegrar]
+      - write:
+          title: "Впишите слово"
+          rule: none
+          items:
+            - q: "Мы рады, что вы остаётесь. Nos ___ que os quedéis."
+              a: alegra
+              format: "одно слово"
+              explain: "Nos alegra que os quedéis. — Мы рады, что вы остаётесь."
+      - choose:
+          title: "Послушайте"
+          skill: alegro_que
+          rule: uno_dos
+          items:
+            - say: "Siento no poder ayudarte."
+              options: "Мне жаль, что я не могу тебе помочь. | Мне жаль, что ты не можешь помочь. | Я чувствую, что смогу помочь."
+              explain: "Siento + инфинитив — о себе."
+              noaudio:
+                q: "Что значит «Siento no poder ayudarte»?"
+                options: "Мне жаль, что я не могу тебе помочь. | Мне жаль, что ты не можешь помочь. | Я чувствую, что смогу помочь."
+            - say: "Me alegra que te quedes."
+              options: "Я рад, что ты остаёшься. | Я рад остаться. | Ты рад, что я остаюсь."
+              explain: "Que te quedes — о тебе."
+              noaudio:
+                q: "Что значит «Me alegra que te quedes»?"
+                options: "Я рад, что ты остаёшься. | Я рад остаться. | Ты рад, что я остаюсь."
+      - build:
+          title: "Соберите фразу"
+          skill: alegro_que
+          rule: uno_dos
+          items:
+            - es: "Me alegro mucho de que estés mejor."
+              ru: "Очень рад, что тебе лучше."
+              extra: ["estás"]
+            - es: "Tengo miedo de que se enfade."
+              ru: "Боюсь, что он рассердится."
+              extra: [enfada]
+      - write:
+          title: "По-испански"
+          skill: alegro_que
+          rule: uno_dos
+          format: "фраза по-испански"
+          items:
+            - q: "Я рад(а), что ты здесь."
+              a: "Me alegro de que estés aquí | Me alegra que estés aquí | Estoy contento de que estés aquí | Estoy contenta de que estés aquí"
+              explain: "Me alegro de que + estés."
+            - q: "Мне жаль, что я не могу прийти."
+              a: "Siento no poder ir | Siento no poder venir | Siento mucho no poder ir | Siento mucho no poder venir"
+              explain: "Один человек — инфинитив."
+      - compose:
+          title: "Ответ на приглашение"
+          skill: alegro_que
+          rule: uno_dos
+          items:
+            - q: "Подруга выходит замуж, а вы в этот день в отъезде. Напишите: чему рады и о чём жалеете."
+              format: "Me alegro de que… Siento no…"
+              words: [8, 45]
+              sentences: 2
+              checks:
+                - label: "радость о ней"
+                  re: "\\b(alegro|alegra|encanta|contento|contenta)( mucho)?( de)? que\\b"
+                - label: "сожаление о себе"
+                  re: "\\b(siento|pena|lastima)( mucho)?( me da)? no (poder|estar|ir)\\b"
+              sample: "Me alegro mucho de que te cases, y me encanta que sea en primavera. Siento mucho no poder estar con vosotros: ese día trabajo en Lisboa. ¡Que seáis muy felices!"
+              sample_ru: "Очень рада, что ты выходишь замуж, и чудесно, что весной. Мне очень жаль, что я не смогу быть с вами: в этот день работаю в Лиссабоне. Будьте очень счастливы!"
+
+  - id: vocab_miedo
+    kind: vocab
+    title: "¡Qué susto!"
+    goal: "говорить о страхе и спокойствии"
+    version: 2
+    allow: ["arañas", motivo, "mantén", techo, respira, ocupo, susto, quedarse, quedo]
+    vocab:
+      - "👻 asustar [асуста́р] — пугать :: Me has asustado. — Ты меня напугал."
+      - "😨 temer [тэмэ́р] — бояться, опасаться :: Temo que sea tarde. — Боюсь, что уже поздно."
+      - "🫨 el pánico [па́нико] — паника :: Me dan pánico las arañas. — Я до ужаса боюсь пауков."
+      - "🎻 los nervios [нэ́рбьос] — нервы :: No duermo de los nervios. — Я не сплю от волнения."
+      - "🌊 la calma [ка́льма] — спокойствие :: Mantén la calma. — Сохраняй спокойствие."
+      - "😌 calmarse [кальма́рсэ] — успокоиться {forms: [cálmate, se calmó, calmarse]} :: Cálmate y cuéntamelo todo. — Успокойся и расскажи мне всё."
+      - "🤗 tranquilizar [транкилиθа́р] — успокаивать :: Tu voz me tranquiliza. — Твой голос меня успокаивает."
+      - "🛌 quedarse tranquilo [кэда́рсэ транки́ло] — успокоиться, не волноваться {forms: [me quedo tranquila, quédate tranquilo, quedarse tranquilo, queda, quedaba, quedabais, quedaban, quedabas, quedad, quedado, quedamos, quedan, quedando, quedaron, quedaría, quedaríais, quedaríamos, quedarían, quedarías, quedas, quedaste, quedasteis, quede, queden, quedo, quedábamos, quedáis, quedé, quedó]} :: Llámame y me quedo tranquila. — Позвони, и я успокоюсь."
+    blocks:
+      - "Второй звонок. Лаура из Бургоса слышит шаги на чердаке."
+      - learn: [asustar, temer, "el pánico", "los nervios"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["asustar — пугать", "temer — бояться, опасаться", "el pánico — паника", "los nervios — нервы"]
+      - learn: ["la calma", calmarse, tranquilizar, "quedarse tranquilo"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Vamos a hablarlo con ___. — Давай спокойно это обсудим."
+              options: "calma | nervios | pánico"
+              explain: "la calma — спокойствие."
+            - q: "Cuando ___, empezó a hablar. — Успокоившись, он заговорил."
+              options: "se calmó | tranquilizó | asustes"
+              explain: "calmarse — успокоиться."
+            - q: "El médico ___ a la madre. — Врач успокоил маму."
+              options: "tranquilizó | temer | se calmó"
+              explain: "tranquilizar — успокаивать."
+            - q: "___, yo me ocupo. — Не волнуйся, я этим займусь."
+              options: "Quédate tranquilo | pánico | se calmó"
+              explain: "quedarse tranquilo — успокоиться, не волноваться."
+      - dialogue:
+          id: desvan
+          title: "Шаги наверху"
+          lines:
+            - "Laura: Hay alguien encima de mi cama. En el techo, quiero decir. | Кто-то над моей кроватью. То есть на потолке."
+            - "Locutora: Mantén la calma. ¿Vives sola? | Сохраняй спокойствие. Ты живёшь одна?"
+            - "Laura: Con mi abuela. Temo que se asuste. | С бабушкой. Боюсь, что она испугается."
+            - "Locutora: ¿Y ella qué dice? | А она что говорит?"
+            - "Laura: Que me calme. Que es el abuelo. | Чтобы я успокоилась. Что это дедушка."
+            - "Locutora: Menos mal. ¿Y qué hace tu abuelo ahí arriba? | Слава богу. И что твой дедушка там делает?"
+            - "Laura: Mi abuelo murió hace veinte años. | Мой дедушка умер двадцать лет назад."
+            - "Locutora: … Vamos a poner un poco de música. | … Давайте поставим музыку."
+      - choose:
+          title: "Чего испугалась Лаура?"
+          source: desvan
+          skill: sentir_vocab
+          items:
+            - q: "¿De dónde vienen los ruidos?"
+              options: "De arriba. | De debajo de la cama. | De la radio."
+              explain: "En el techo, quiero decir."
+            - q: "¿Quién está más tranquila?"
+              options: "La abuela. | Laura. | La locutora."
+              explain: "Que me calme. Que es el abuelo."
+            - q: "¿Por qué pone música la locutora?"
+              options: "No sabe qué decir. | Laura lo pide. | Es la hora."
+              explain: "«Mi abuelo murió hace veinte años»."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Не пугай детей. No ___ a los niños."
+              a: asustes
+              format: "одно слово"
+              explain: "No asustes a los niños. — Не пугай детей."
+            - q: "Нет повода для паники. No hay motivo para el ___."
+              a: "pánico"
+              format: "одно слово"
+              explain: "No hay motivo para el pánico. — Нет повода для паники."
+            - q: "Давай спокойно это обсудим. Vamos a hablarlo con ___."
+              a: calma
+              format: "одно слово"
+              explain: "Vamos a hablarlo con calma. — Давай спокойно это обсудим."
+            - q: "Врач успокоил маму. El médico ___ a la madre."
+              a: "tranquilizó | calmó"
+              format: "одно слово"
+              explain: "El médico tranquilizó a la madre. — Врач успокоил маму."
+      - write:
+          title: "Успокойте"
+          free: true
+          skill: sentir_vocab
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Respira y habla despacio. ¡___! (calmarse, tú)"
+              a: "Cálmate"
+              explain: "Calmarse → cálmate."
+            - q: "No tengas miedo: no quería ___. (asustarte)"
+              a: asustarte
+              explain: "Asustar — пугать."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "No tienes nada que temer."
+              options: "Тебе нечего бояться. | Ты не боишься темноты? | Он ничего не боится, даже врача."
+              explain: "No tienes nada que temer. — Тебе нечего бояться."
+              noaudio:
+                q: "Что значит «No tienes nada que temer»?"
+                options: "Тебе нечего бояться. | Ты не боишься темноты? | Он ничего не боится, даже врача."
+            - say: "Llámame y me quedo tranquila."
+              options: "Позвони, и я успокоюсь. | Я звоню, когда волнуюсь. | Позвони мне, если испугаешься."
+              explain: "Llámame y me quedo tranquila. — Позвони, и я успокоюсь."
+              noaudio:
+                q: "Что значит «Llámame y me quedo tranquila»?"
+                options: "Позвони, и я успокоюсь. | Я звоню, когда волнуюсь. | Позвони мне, если испугаешься."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Quédate tranquilo, yo me ocupo."
+              ru: "Не волнуйся, я этим займусь."
+
+  - id: escucha_miedo
+    kind: practice
+    supplemental: true
+    title: "На слух · Ночные звонки"
+    goal: "узнать на слух слова о чувствах и страхах"
+    version: 2
+    allow: [motivo, el, la, a, de, con, los, asustes]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "No asustes a los niños."
+              options: "Не пугай детей. | Врач успокоил маму. | Как волнительно!"
+              explain: "No asustes a los niños. — Не пугай детей."
+              noaudio:
+                q: "Что значит «No asustes a los niños»?"
+                options: "Не пугай детей. | Врач успокоил маму. | Как волнительно!"
+            - say: "¡Qué pena!"
+              options: "Как жаль! | Как волнительно! | Врач успокоил маму."
+              explain: "¡Qué pena! — Как жаль!"
+              noaudio:
+                q: "Что значит «¡Qué pena!»?"
+                options: "Как жаль! | Как волнительно! | Врач успокоил маму."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "No hay motivo para el pánico."
+              q: "No hay motivo para el ___."
+              a: "pánico"
+              format: "одно слово"
+              noaudio:
+                q: "Нет повода для паники. No hay motivo para el ___."
+                a: "pánico"
+                format: "одно слово"
+              explain: "No hay motivo para el pánico. — Нет повода для паники."
+            - say: "¡Qué lástima, no hay entradas!"
+              q: "¡Qué ___, no hay entradas!"
+              a: "lástima"
+              format: "одно слово"
+              noaudio:
+                q: "Как жаль, билетов нет! ¡Qué ___, no hay entradas!"
+                a: "lástima | pena"
+                format: "одно слово"
+              explain: "¡Qué lástima, no hay entradas! — Как жаль, билетов нет!"
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "No sabe esconder sus sentimientos."
+              q: "Какое слово прозвучало?"
+              options: "sentimientos | tranquilizó | nervios"
+              noaudio:
+                q: "Он не умеет скрывать свои чувства. No sabe esconder sus ___."
+                options: "sentimientos | tranquilizó | nervios"
+              explain: "No sabe esconder sus sentimientos. — Он не умеет скрывать свои чувства."
+            - say: "El médico tranquilizó a la madre."
+              q: "Какое слово прозвучало?"
+              options: "tranquilizó | nervios | lástima"
+              noaudio:
+                q: "Врач успокоил маму. El médico ___ a la madre."
+                options: "tranquilizó | nervios | lástima"
+              explain: "El médico tranquilizó a la madre. — Врач успокоил маму."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "No tienes nada que temer."
+              options: "Тебе нечего бояться. | Нет повода для паники. | Как жаль, билетов нет!"
+              explain: "No tienes nada que temer. — Тебе нечего бояться."
+              noaudio:
+                q: "Что значит «No tienes nada que temer»?"
+                options: "Тебе нечего бояться. | Нет повода для паники. | Как жаль, билетов нет!"
+            - say: "Vamos a hablarlo con calma."
+              options: "Давай спокойно это обсудим. | Не волнуйся, я этим займусь. | Успокоившись, он заговорил."
+              explain: "Vamos a hablarlo con calma. — Давай спокойно это обсудим."
+              noaudio:
+                q: "Что значит «Vamos a hablarlo con calma»?"
+                options: "Давай спокойно это обсудим. | Не волнуйся, я этим займусь. | Успокоившись, он заговорил."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Cuando se calmó, empezó a hablar."
+              q: "Cuando ___, empezó a hablar."
+              a: "se calmó"
+              format: "выражение: 2 слова"
+              noaudio:
+                q: "Успокоившись, он заговорил. Cuando ___, empezó a hablar."
+                a: "se calmó"
+                format: "выражение: 2 слова"
+              explain: "Cuando se calmó, empezó a hablar. — Успокоившись, он заговорил."
+            - say: "Ese ruido me pone de los nervios."
+              q: "Ese ruido me pone de los ___."
+              a: nervios
+              format: "одно слово"
+              noaudio:
+                q: "Этот шум действует мне на нервы. Ese ruido me pone de los ___."
+                a: nervios
+                format: "одно слово"
+              explain: "Ese ruido me pone de los nervios. — Этот шум действует мне на нервы."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Lloró de emoción."
+              a: "Lloró de emoción"
+              explain: "Lloró de emoción. — Она заплакала от волнения."
+              noaudio:
+                q: "Напишите по-испански: «Она заплакала от волнения»."
+                a: "Lloró de emoción"
+            - say: "Tu voz me tranquiliza."
+              a: "Tu voz me tranquiliza"
+              explain: "Tu voz me tranquiliza. — Твой голос меня успокаивает."
+              noaudio:
+                q: "Напишите по-испански: «Твой голос меня успокаивает»."
+                a: "Tu voz me tranquiliza"
+
+  - id: me_pone
+    kind: grammar
+    title: "Me da rabia que…"
+    goal: "сказать, что злит и смущает"
+    version: 2
+    allow: [deprisa, "vergüenza", fumen, enfada, da, dan, dar, doy]
+    vocab:
+      - "😡 la rabia [ра́бья] — злость, досада :: Lloró de rabia. — Он заплакал от злости."
+      - "😤 dar rabia [дар ра́бья] — злить, бесить {forms: [me da rabia, les da rabia, nos da rabia, da rabia, da, daba, dabais, daban, dabas, dad, dado, dais, damos, dan, dando, daría, daríais, daríamos, darían, darías, das, den, di, dieron, dimos, dio, diste, disteis, doy, dábamos, dé]} :: Me da rabia perder. — Меня злит проигрывать."
+      - "😬 me pone nervioso, triste [мэ по́нэ нэрбьо́со три́стэ] — меня нервирует, печалит {forms: [me pone nervioso, me pone triste, me pone nerviosa, me ponen nervioso]} :: Me pone nervioso que grites. — Меня нервирует, что ты кричишь."
+    blocks:
+      - "Полвторого. Звонит Серхио, таксист. Его злит всё."
+      - learn: ["la rabia", "dar rabia", "me pone nervioso, triste"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["la rabia — злость, досада", "dar rabia — злить, бесить", "me pone nervioso, triste — меня нервирует, печалит"]
+      - table:
+          id: modelos
+          title: "Модели чувства"
+          rows:
+            - ["me da + rabia, pena, miedo, vergüenza", "**Me da rabia que** aparquen aquí."]
+            - ["me pone + nervioso, triste, contento", "**Me pone triste que** no llames."]
+            - ["me molesta, me preocupa", "**Me molesta que** fumen."]
+      - note:
+          id: forma
+          text: "Чувство называет глагол: что меня злит — единственное число: _me **da** rabia que…_ Если предмет во множественном: _me **ponen** nervioso los atascos_."
+      - choose:
+          title: "Выберите форму"
+          skill: me_pone
+          rule: forma
+          items:
+            - q: "Me ___ nervioso los exámenes."
+              options: "ponen | pone | pongo"
+              explain: "Los exámenes — много."
+            - q: "Me ___ rabia que llegues tarde."
+              options: "da | dan | doy"
+              explain: "Que… — единственное число."
+            - q: "Me molesta que ___ con la boca abierta. (он)"
+              options: "coma | come | comer"
+              explain: "Me molesta que + subjuntivo."
+      - write:
+          title: "Впишите"
+          skill: me_pone
+          rule: modelos
+          format: "одно слово"
+          items:
+            - q: "Me da miedo que (conducir, tú) ___ tan deprisa."
+              a: conduzcas
+              explain: "Conduzco → conduzcas."
+            - q: "A Sergio le molesta que la gente no (saludar) ___."
+              a: salude
+              explain: "Saludar → salude."
+            - q: "Me pone contento que (hacer) ___ sol."
+              a: haga
+              explain: "Hago → haga."
+      - choose:
+          title: "Послушайте"
+          skill: me_pone
+          rule: modelos
+          items:
+            - say: "Me da vergüenza hablar por la radio."
+              options: "Я стесняюсь говорить по радио. | Мне нравится говорить по радио. | Я не слушаю радио."
+              explain: "Me da vergüenza + инфинитив."
+              noaudio:
+                q: "Что значит «Me da vergüenza hablar por la radio»?"
+                options: "Я стесняюсь говорить по радио. | Мне нравится говорить по радио. | Я не слушаю радио."
+            - say: "Les da rabia que ganemos siempre."
+              options: "Их злит, что мы всегда выигрываем. | Нас злит, что они выигрывают. | Они рады нашей победе."
+              explain: "Les da rabia que ganemos."
+              noaudio:
+                q: "Что значит «Les da rabia que ganemos siempre»?"
+                options: "Их злит, что мы всегда выигрываем. | Нас злит, что они выигрывают. | Они рады нашей победе."
+      - write:
+          title: "Впишите слово"
+          rule: none
+          items:
+            - q: "Какая досада! ¡Qué ___!"
+              a: rabia
+              format: "одно слово"
+              explain: "¡Qué rabia! — Какая досада!"
+            - q: "Их злит, что ты не отвечаешь. ___ que no contestes."
+              a: "Les da rabia | Les molesta"
+              format: "выражение: 3 слова"
+              explain: "Les da rabia que no contestes. — Их злит, что ты не отвечаешь."
+            - q: "Эта песня меня печалит. Esta canción me pone ___."
+              a: triste
+              format: "одно слово"
+              explain: "Esta canción me pone triste. — Эта песня меня печалит."
+      - build:
+          title: "Соберите фразу"
+          skill: me_pone
+          rule: modelos
+          items:
+            - es: "Me pone nervioso que me miren."
+              ru: "Меня нервирует, когда на меня смотрят."
+              extra: [miran]
+      - write:
+          title: "По-испански"
+          skill: me_pone
+          rule: modelos
+          format: "фраза по-испански"
+          items:
+            - q: "Меня злит, что ты не звонишь."
+              a: "Me da rabia que no llames | Me molesta que no llames | Me da rabia que no me llames | Me enfada que no llames | Me molesta que no me llames"
+              explain: "Me da rabia que + llames."
+      - compose:
+          title: "Маленькие ужасы"
+          skill: me_pone
+          rule: modelos
+          items:
+            - q: "Что вас раздражает в городе, дома или в сети? Три фразы, разными моделями."
+              format: "Me da rabia que… Me pone… que…"
+              words: [8, 45]
+              sentences: 3
+              checks:
+                - label: "модель чувства"
+                  re: "\\bme (da|dan|pone|ponen|molesta|molestan|preocupa|sorprende|enfada)\\b"
+                - label: "que + subjuntivo"
+                  re: "\\bque (\\w+ ){0,4}\\w*(e|en|es|a|an|as|emos|amos)\\b"
+              sample: "Me da rabia que la gente hable por teléfono en el cine. Me pone nervioso que el ordenador se apague solo. Y me molesta mucho que mi gato me mire mientras como."
+              sample_ru: "Меня злит, что люди говорят по телефону в кино. Меня нервирует, что компьютер сам выключается. И мне очень мешает, что кот смотрит на меня, пока я ем."
+
+  - id: vocab_decepcion
+    kind: vocab
+    title: "Me llevé un disgusto"
+    goal: "рассказать об огорчении"
+    version: 2
+    allow: [aguantas, aguanto, desgraciadamente, solas, "cometió", ay, billetes, llevarse, lleves, "llevé"]
+    vocab:
+      - "😞 el disgusto [дисгу́сто] — огорчение :: ¡Qué disgusto! — Какое огорчение!"
+      - "💔 llevarse un disgusto [йеба́рсэ ун дисгу́сто] — огорчиться {forms: [se llevó un disgusto, te lleves un disgusto, llevarse un disgusto, me llevé un disgusto, lleva, llevaba, llevabais, llevaban, llevabas, llevad, llevado, llevamos, llevan, llevando, llevaron, llevaría, llevaríais, llevaríamos, llevarían, llevarías, llevas, llevaste, llevasteis, lleve, lleven, llevo, llevábamos, lleváis, llevé, llevó]} :: Se llevó un disgusto enorme. — Она ужасно огорчилась."
+      - "🎈 decepcionar [дэθэпθьона́р] — разочаровывать :: La película me decepcionó. — Фильм меня разочаровал."
+      - "🙁 decepcionado/a [дэθэпθьона́до, дэθэпθьона́да] — разочарованный :: Estoy muy decepcionada con él. — Я очень разочарована в нём."
+      - "🌧 la desgracia [дэсгра́θья] — несчастье, беда :: Fue una desgracia para el pueblo. — Для деревни это было несчастьем."
+      - "😕 por desgracia [пор дэсгра́θья] — к сожалению :: Por desgracia, ya no hay billetes. — К сожалению, билетов уже нет."
+      - "🥀 sufrir [суфри́р] — страдать :: Sufre mucho por amor. — Он очень страдает из-за любви."
+      - "🪨 soportar [сопорта́р] — выносить, терпеть :: No soporto el frío. — Не выношу холода."
+    blocks:
+      - "Два часа. Наталия из Леона не сразу начинает говорить."
+      - learn: ["el disgusto", "llevarse un disgusto", decepcionar, "decepcionado/a"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Dejar la universidad fue un ___ para sus padres. — Он бросил университет, и для родителей это было огорчением."
+              options: "disgusto | decepcionados | decepcionarte"
+              explain: "el disgusto — огорчение."
+            - q: "No quiero que ___. — Не хочу, чтобы ты огорчался."
+              options: "te lleves un disgusto | decepcionados | disgusto"
+              explain: "llevarse un disgusto — огорчиться."
+            - q: "No quiero ___. — Не хочу тебя разочаровать."
+              options: "decepcionarte | te lleves un disgusto | decepcionados"
+              explain: "decepcionar — разочаровывать."
+            - q: "Salimos del cine ___. — Мы вышли из кино разочарованные."
+              options: "decepcionados | disgusto | decepcionarte"
+              explain: "decepcionado/a — разочарованный."
+      - learn: ["la desgracia", "por desgracia", sufrir, soportar]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["la desgracia — несчастье, беда", "por desgracia — к сожалению", "sufrir — страдать", "soportar — выносить, терпеть"]
+      - dialogue:
+          id: natalia
+          title: "Звонок из Леона"
+          lines:
+            - "Natalia: Me llevé un disgusto con mi mejor amiga. | Меня огорчила лучшая подруга."
+            - "Locutora: ¿Qué pasó? | Что случилось?"
+            - "Natalia: Se olvidó de mi cumpleaños. Estoy muy decepcionada. | Забыла о моём дне рождения. Я очень разочарована."
+            - "Locutora: Entiendo que sufras. ¿Se lo has dicho? | Понимаю, что тебе больно. Ты ей сказала?"
+            - "Natalia: No. No soporto las discusiones. | Нет. Не выношу ссор."
+            - "Locutora: ¿Y qué día es tu cumpleaños? | А когда у тебя день рождения?"
+            - "Natalia: El diez de marzo. | Десятого марта."
+            - "Locutora: Natalia, por desgracia… hoy es nueve. | Наталия, к сожалению… сегодня девятое."
+            - "Natalia: ¿Nueve? Pero mi móvil… Ay. ¡Entonces no se ha olvidado! | Девятое? Но мой телефон… Ой. Значит, она не забыла!"
+      - choose:
+          title: "Что случилось на самом деле?"
+          source: natalia
+          skill: sentir_vocab
+          items:
+            - q: "¿Por qué estaba decepcionada Natalia?"
+              options: "Pensaba que su amiga se había olvidado de ella. | Su amiga la insultó. | No le gustó el regalo."
+              explain: "Se olvidó de mi cumpleaños."
+            - q: "¿Por qué no habló con su amiga?"
+              options: "No le gusta discutir. | No tenía móvil. | Era muy tarde."
+              explain: "No soporto las discusiones."
+            - q: "¿Qué error cometió Natalia?"
+              options: "Se equivocó de fecha. | Llamó a otra radio. | Olvidó el nombre de su amiga."
+              explain: "Hoy es nueve."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Не хочу тебя разочаровать. No quiero ___."
+              a: decepcionarte
+              format: "одно слово"
+              explain: "No quiero decepcionarte. — Не хочу тебя разочаровать."
+            - q: "Мы вышли из кино разочарованные. Salimos del cine ___."
+              a: decepcionados
+              format: "одно слово"
+              explain: "Salimos del cine decepcionados. — Мы вышли из кино разочарованные."
+            - q: "Беда не приходит одна. Las ___ nunca vienen solas."
+              a: desgracias
+              format: "одно слово"
+              explain: "Las desgracias nunca vienen solas. — Беда не приходит одна."
+            - q: "Как ты терпишь этот шум? ¿Cómo ___ este ruido?"
+              a: "soportas | aguantas"
+              format: "одно слово"
+              explain: "¿Cómo soportas este ruido? — Как ты терпишь этот шум?"
+      - write:
+          title: "Скажите иначе"
+          free: true
+          skill: sentir_vocab
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "No me gustó nada: me ___."
+              a: "decepcionó"
+              explain: "Разочаровал — decepcionó."
+            - q: "Odio el calor: no lo ___."
+              a: "soporto | aguanto"
+              explain: "Не выношу — no soporto."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "No quiero que te lleves un disgusto."
+              options: "Не хочу, чтобы ты огорчался. | Я не хочу тебя огорчать, но придётся. | Ты зря так радуешься."
+              explain: "No quiero que te lleves un disgusto. — Не хочу, чтобы ты огорчался."
+              noaudio:
+                q: "Что значит «No quiero que te lleves un disgusto»?"
+                options: "Не хочу, чтобы ты огорчался. | Я не хочу тебя огорчать, но придётся. | Ты зря так радуешься."
+            - say: "Por desgracia, llegamos tarde."
+              options: "К сожалению, мы опоздали. | К счастью, мы успели. | Мы опоздали нарочно."
+              explain: "Por desgracia, llegamos tarde. — К сожалению, мы опоздали."
+              noaudio:
+                q: "Что значит «Por desgracia, llegamos tarde»?"
+                options: "К сожалению, мы опоздали. | К счастью, мы успели. | Мы опоздали нарочно."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Por desgracia, ya no hay billetes."
+              ru: "К сожалению, билетов уже нет."
+
+  - id: repaso_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · фасад · дворник"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: ["mantén", el, la, a, en, segundo, cabe, juguete, niega]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Se niega a fregar."
+              options: "Он отказывается мыть посуду. | Меня наказали: оставили без телевизора. | В этот багажник влезает велосипед."
+              explain: "Se niega a fregar. — Он отказывается мыть посуду."
+              noaudio:
+                q: "Что значит «Se niega a fregar»?"
+                options: "Он отказывается мыть посуду. | Меня наказали: оставили без телевизора. | В этот багажник влезает велосипед."
+            - say: "Pregúntale a la barrendera: lo sabe todo."
+              options: "Спроси дворничиху: она всё знает. | Меня наказали: оставили без телевизора. | В этот багажник влезает велосипед."
+              explain: "Pregúntale a la barrendera: lo sabe todo. — Спроси дворничиху: она всё знает."
+              noaudio:
+                q: "Что значит «Pregúntale a la barrendera: lo sabe todo»?"
+                options: "Спроси дворничиху: она всё знает. | Меня наказали: оставили без телевизора. | В этот багажник влезает велосипед."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "В этот багажник влезает велосипед. En este ___ cabe una bici."
+              a: maletero
+              format: "одно слово, начинается на «m…»"
+              explain: "En este maletero cabe una bici. — В этот багажник влезает велосипед."
+            - q: "Они подрались из-за игрушки. ___ por un juguete."
+              a: "Se pelearon"
+              format: "выражение: 2 слова, начинается на «s…»"
+              explain: "Se pelearon por un juguete. — Они подрались из-за игрушки."
+            - q: "Он отвлёкся на секунду и упустил автобус. ___ un segundo y perdió el autobús."
+              a: "Se distrajo"
+              format: "выражение: 2 слова, начинается на «s…»"
+              explain: "Se distrajo un segundo y perdió el autobús. — Он отвлёкся на секунду и упустил автобус."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Están pintando la fachada."
+              ru: "Фасад красят."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Это тупик. Es un ___ sin salida."
+              a: "callejón"
+              format: "одно слово, начинается на «c…»"
+              explain: "Es un callejón sin salida. — Это тупик."
+            - q: "Не толкай меня! ¡No me ___!"
+              a: empujes
+              format: "одно слово, начинается на «e…»"
+              explain: "¡No me empujes! — Не толкай меня!"
+            - q: "Держи дистанцию. Mantén la ___."
+              a: distancia
+              format: "одно слово, начинается на «d…»"
+              explain: "Mantén la distancia. — Держи дистанцию."
+            - q: "Меня наказали: оставили без телевизора. Me ___ sin tele."
+              a: castigaron
+              format: "одно слово, начинается на «c…»"
+              explain: "Me castigaron sin tele. — Меня наказали: оставили без телевизора."
+
+  - id: llamadas
+    kind: reading
+    title: "Tres llamadas antes de las cuatro"
+    goal: "прочитать три истории и понять, чего хотят звонящие"
+    version: 2
+    allow:
+      - la
+      - emisora
+      - emisoras
+      - "máquina"
+      - "máquinas"
+      - el
+      - dentista
+      - dentistas
+      - sitio
+      - sitios
+      - colgar
+      - cuaderno
+      - cuadernos
+      - perra
+      - oyentes
+      - taxista
+      - "alegría"
+      - realidad
+      - "bebé"
+      - locutor
+      - da
+      - cuelga
+    vocab:
+      - "💚 la envidia [эмби́дья] — зависть :: Me da envidia tu jardín. — Я завидую твоему саду."
+      - "😠 celoso/a [θэло́со, θэло́са] — ревнивый :: Su novio es muy celoso. — Её парень очень ревнивый."
+      - "🤯 insoportable [инсопорта́бле] — невыносимый :: Hace un calor insoportable. — Стоит невыносимая жара."
+      - "😄 de buen humor [дэ буэн умо́р] — в хорошем настроении :: Hoy está de buen humor. — Сегодня он в хорошем настроении."
+    blocks:
+      - "Ведущая передачи записывает самые интересные звонки. Вот её тетрадь."
+      - learn: ["la envidia", "celoso/a", insoportable, "de buen humor"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["la envidia — зависть", "celoso/a — ревнивый", "insoportable — невыносимый", "de buen humor — в хорошем настроении"]
+      - reading:
+          id: cuaderno
+          title: "El cuaderno de la locutora"
+          text: |
+            **02:20. Sergio, taxista, Zaragoza.** Le da rabia que la gente no salude al subir al taxi. «Me dicen una calle y ya está. Como a una máquina». Le pregunto si él saluda primero. Silencio. Cuelga. Vuelve a llamar a los diez minutos: «He saludado a una señora. Se ha asustado, pero luego me ha contado su vida. Estoy **de** muy **buen humor**».
+
+            **02:50. Silvia, dentista, Murcia.** Su marido es **celoso**. No de los hombres: de la perra. «Le molesta que la perra duerme… que duerma en su sitio, que coma antes que él y que me espere en la puerta. Dice que a él nunca lo saludo así». Le sugiero que lo salude así una vez. Oigo al marido detrás: «¡Sí, por favor!».
+
+            **03:35. Un hombre, sin nombre, sin ciudad.** Dice que siente **envidia** de los que llaman. «Me gusta que cuenten sus cosas. Yo no tengo nada que contar». Le digo que nos cuente su día. Empieza: «Me he levantado a las seis. He hecho pan para todo el barrio…». Habla veinte minutos. Nadie cambia de emisora. Al final pregunta: «¿He sido **insoportable**?». El teléfono se llena de mensajes: «Que vuelva mañana».
+          translation: |
+            02:20. Серхио, таксист, Сарагоса. Его злит, что люди не здороваются, садясь в такси. «Называют улицу — и всё. Как машине». Спрашиваю, здоровается ли он первым. Молчание. Вешает трубку. Через десять минут перезванивает: «Поздоровался с одной сеньорой. Она испугалась, но потом рассказала мне всю жизнь. У меня отличное настроение».
+
+            02:50. Сильвия, стоматолог, Мурсия. Её муж ревнив. Ревнует не к мужчинам — к собаке. «Ему не нравится, что собака спит на его месте, ест раньше него и ждёт меня у двери. Говорит, что его я так никогда не встречаю». Предлагаю хоть раз встретить его так же. Слышу мужа на заднем плане: «Да, пожалуйста!»
+
+            03:35. Мужчина, без имени, без города. Говорит, что завидует тем, кто звонит. «Мне нравится, что они рассказывают о своём. А мне рассказать нечего». Прошу рассказать о своём дне. Он начинает: «Я встал в шесть. Испёк хлеб на весь район…» Говорит двадцать минут. Никто не переключается на другую станцию. Под конец спрашивает: «Я был невыносим?» Телефон полон сообщений: «Пусть завтра позвонит ещё».
+      - table:
+          title: "Слова к тетради"
+          rows:
+            - ["la emisora", "радиостанция"]
+            - ["la máquina", "машина, автомат"]
+            - ["el dentista", "стоматолог"]
+            - ["el sitio", "место"]
+            - [colgar, "повесить трубку"]
+            - ["el cuaderno", "тетрадь"]
+      - choose:
+          title: "Что вы узнали о звонивших?"
+          source: cuaderno
+          skill: alegro_que
+          items:
+            - q: "¿Qué cambió Sergio después de llamar?"
+              options: "Saludó él primero. | Dejó el taxi. | No contestó más."
+              explain: "He saludado a una señora."
+            - q: "¿De quién está celoso el marido de Silvia?"
+              options: "De un animal. | De otro dentista. | De la locutora."
+              explain: "No de los hombres: de la perra."
+            - q: "¿Qué quiere el marido en realidad?"
+              options: "Que su mujer lo salude con alegría. | Que la perra se vaya. | Dormir en el sofá."
+              explain: "«A él nunca lo saludo así»… «¡Sí, por favor!»"
+            - q: "¿En qué trabaja el hombre sin nombre?"
+              options: "Hace pan. | Es locutor. | Es taxista."
+              explain: "He hecho pan para todo el barrio."
+            - q: "¿Qué piensan los oyentes de él?"
+              options: "Les gusta que hable. | Les molesta que hable tanto. | No lo entienden."
+              explain: "El teléfono se llena de mensajes: «Que vuelva mañana»."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Завидую! Неделя на пляже! ¡Qué ___! ¡Una semana en la playa!"
+              a: envidia
+              format: "одно слово"
+              explain: "¡Qué envidia! ¡Una semana en la playa! — Завидую! Неделя на пляже!"
+            - q: "Собака ревнует к малышу. El perro está ___ del bebé."
+              a: celoso
+              format: "одно слово"
+              explain: "El perro está celoso del bebé. — Собака ревнует к малышу."
+            - q: "Голодный он невыносим. Cuando tiene hambre, está ___."
+              a: insoportable
+              format: "одно слово"
+              explain: "Cuando tiene hambre, está insoportable. — Голодный он невыносим."
+            - q: "От солнца у меня поднимается настроение. El sol me pone ___."
+              a: "de buen humor | de mejor humor"
+              format: "выражение: 3 слова"
+              explain: "El sol me pone de buen humor. — От солнца у меня поднимается настроение."
+      - write:
+          title: "Передайте чувства"
+          free: true
+          skill: alegro_que
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "A Sergio le molesta que nadie (saludar) ___."
+              a: salude
+              explain: "Saludar → salude."
+            - q: "Al marido le da rabia que la perra (dormir) ___ en su sitio."
+              a: duerma
+              explain: "Dormir → duerma."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "El perro está celoso del bebé."
+              options: "Собака ревнует к малышу. | Малыш боится собаки. | Собака любит малыша."
+              explain: "El perro está celoso del bebé. — Собака ревнует к малышу."
+              noaudio:
+                q: "Что значит «El perro está celoso del bebé»?"
+                options: "Собака ревнует к малышу. | Малыш боится собаки. | Собака любит малыша."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Me da envidia tu jardín."
+              ru: "Я завидую твоему саду."
+
+  - id: es_normal
+    kind: grammar
+    title: "Es normal que tengas miedo"
+    goal: "оценить поступок и отличить оценку от факта"
+    version: 2
+    allow: ["lógico", claro, maravilloso, genial, cierto, la, el, quedarte, da]
+    vocab:
+      - "🧪 me resulta [мэ рэсу́льта] — для меня это, мне кажется {note: \"Resultar — «оказываться на опыте».\"} :: Me resulta fácil hablar contigo. — Мне легко с тобой говорить."
+      - "👏 da gusto [да гу́сто] — приятно, одно удовольствие {forms: [da gusto]} :: Da gusto verte reír. — Приятно видеть, как ты смеёшься."
+    blocks:
+      - compare:
+          id: opinion_hecho
+          title: "Оценка и факт"
+          cards:
+            - head: "оценка"
+              say: false
+              label: "es + прилагательное + que + subjuntivo"
+              tone: sun
+              ex:
+                - "Es **normal que tengas** miedo. — Нормально, что ты боишься."
+                - "Es **raro que no llame**. — Странно, что он не звонит."
+            - head: "факт"
+              say: false
+              label: "es verdad, es seguro, está claro + que + обычная форма"
+              tone: blue
+              ex:
+                - "Es **verdad que tienes** miedo. — Правда, что ты боишься."
+                - "Está **claro que no va** a llamar. — Ясно, что он не позвонит."
+      - note:
+          id: para_todos
+          text: "Если речь обо всех сразу — просто инфинитив: _Es importante **dormir**_. Если о ком-то — **que**: _Es importante que **duermas**_."
+      - sort:
+          title: "Что поставить после?"
+          skill: es_normal_que
+          rule: opinion_hecho
+          groups:
+            subjuntivo: ["es importante que", "es una pena que", "es raro que"]
+            "обычная форма": ["es verdad que", "es seguro que", "está claro que"]
+      - choose:
+          title: "Выберите форму"
+          skill: es_normal_que
+          rule: opinion_hecho
+          items:
+            - q: "Es importante que ___ la verdad. (ты)"
+              options: "digas | dices | decir"
+              explain: "Оценка — subjuntivo."
+            - q: "Es verdad que ___ la verdad. (ты)"
+              options: "dices | digas | decir"
+              explain: "Факт — обычная форма."
+            - q: "Es mejor ___ con calma. (все)"
+              options: "hablar | que hables | hablas"
+              explain: "Обо всех — инфинитив."
+      - write:
+          title: "Впишите"
+          skill: es_normal_que
+          rule: opinion_hecho
+          format: "одно слово"
+          items:
+            - q: "Es lógico que (estar, ella) ___ nerviosa."
+              a: "esté"
+              explain: "Оценка → esté."
+            - q: "Es seguro que (venir, ellos) ___."
+              a: "vienen | vendrán"
+              explain: "Факт — обычная форма."
+            - q: "Es una lástima que no (haber) ___ más tiempo."
+              a: haya
+              explain: "Hay → haya."
+      - learn: ["me resulta", "da gusto"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["me resulta — для меня это, мне кажется", "da gusto — приятно, одно удовольствие"]
+      - write:
+          title: "Впишите слово"
+          rule: none
+          items:
+            - q: "Испанский мне кажется очень красивым. El español ___ muy bonito."
+              a: "me resulta | me parece"
+              format: "выражение: 2 слова"
+              explain: "El español me resulta muy bonito. — Испанский мне кажется очень красивым."
+            - q: "Приятно, что ты говоришь так ясно. ___ que hables tan claro."
+              a: "Da gusto"
+              format: "выражение: 2 слова"
+              explain: "Da gusto que hables tan claro. — Приятно, что ты говоришь так ясно."
+      - choose:
+          title: "Послушайте"
+          skill: es_normal_que
+          rule: opinion_hecho
+          items:
+            - say: "Es raro que no haya nadie."
+              options: "Странно, что никого нет. | Там всегда никого нет. | Нет ничего странного."
+              explain: "Es raro que + haya."
+              noaudio:
+                q: "Что значит «Es raro que no haya nadie»?"
+                options: "Странно, что никого нет. | Там всегда никого нет. | Нет ничего странного."
+            - say: "Da gusto oírte."
+              options: "Приятно тебя слышать. | Тебя плохо слышно. | Тебе приятно слушать."
+              explain: "Da gusto + инфинитив."
+              noaudio:
+                q: "Что значит «Da gusto oírte»?"
+                options: "Приятно тебя слышать. | Тебя плохо слышно. | Тебе приятно слушать."
+      - build:
+          title: "Соберите фразу"
+          skill: es_normal_que
+          rule: opinion_hecho
+          items:
+            - es: "Es normal que estés nerviosa hoy."
+              ru: "Нормально, что ты сегодня волнуешься."
+              extra: ["estás"]
+            - es: "Es una pena que no puedas quedarte."
+              ru: "Жаль, что ты не можешь остаться."
+              extra: [puedes]
+      - compose:
+          title: "Мнение ведущей"
+          skill: es_normal_que
+          rule: opinion_hecho
+          items:
+            - q: "Слушатель пишет: «Мне 60 лет, и я начал учиться танцевать. Дети смеются». Ответьте: две оценки и один факт."
+              format: "Es normal que… Es verdad que…"
+              words: [8, 50]
+              sentences: 3
+              checks:
+                - label: "оценка + que"
+                  re: "\\bes (normal|importante|una pena|raro|bueno|genial|logico|estupendo|mejor|maravilloso) que\\b"
+                - label: "факт"
+                  re: "\\b(es verdad que|es seguro que|esta claro que|es cierto que)\\b"
+              sample: "Es normal que tus hijos se rían: tienen envidia. Es importante que no lo dejes. Y es verdad que con sesenta años se baila mejor, porque ya no te importa lo que dicen."
+              sample_ru: "Нормально, что дети смеются: они завидуют. Важно, чтобы ты не бросал. И правда, что в шестьдесят танцуется лучше: уже всё равно, что говорят."
+
+  - id: vocab_orgullo
+    kind: vocab
+    title: "Con orgullo y sin vergüenza"
+    goal: "говорить о гордости, стыде и смелости"
+    version: 2
+    allow: [concurso, emocionado, "vergüenza", la, el, da, dado, "llevó", cuelga, "tendrás", tener, tengo, tuvo, atreverse, atreves, "atrevió", atrevo]
+    vocab:
+      - "🦚 el orgullo [оргу́йо] — гордость :: Lo dijo con orgullo. — Он сказал это с гордостью."
+      - "😳 la vergüenza [бэргуэ́нθа] — стыд, стеснение :: ¡Qué vergüenza! — Какой стыд!"
+      - "🦁 el valor [бало́р] — смелость; ценность :: Hace falta valor para decirlo. — Чтобы это сказать, нужна смелость."
+      - "🗣 tener el valor de [тэнэ́р эль бало́р дэ] — решиться на, осмелиться {forms: [tuvo el valor de, tendrás el valor de, tener el valor de, tuve el valor de, ten, tendría, tendríais, tendríamos, tendrían, tendrías, tened, tenemos, tenga, tengan, tengo, tenido, teniendo, tenéis, tenía, teníais, teníamos, tenían, tenías, tiene, tienen, tienes, tuve, tuvieron, tuvimos, tuviste, tuvisteis, tuvo]} :: No tuvo el valor de llamar. — Он не решился позвонить."
+      - "🧗 atreverse a [атрэбэ́рсэ а] — осмелиться {forms: [me atrevo a, se atrevió a, te atreves a, te atreverás a, me atreví a, atreverse a, atreva, atrevan, atreve, atreved, atrevemos, atreven, atrevería, atreveríais, atreveríamos, atreverían, atreverías, atreves, atrevido, atreviendo, atrevieron, atrevimos, atreviste, atrevisteis, atrevió, atrevo, atrevéis, atreví, atrevía, atrevíais, atrevíamos, atrevían, atrevías]} :: No me atrevo a preguntar. — Я не решаюсь спросить."
+      - "😵‍💫 la confusión [конфусьо́н] — путаница; смущение :: Perdone, es una confusión. — Простите, это путаница."
+      - "🍀 afortunado/a [афортуна́до, афортуна́да] — удачливый, счастливый :: Soy muy afortunado. — Мне очень повезло в жизни."
+      - "🤝 el gesto [хэ́сто] — жест :: Fue un gesto muy bonito. — Это был очень красивый жест."
+    blocks:
+      - "Три часа. Передачу слушают Пабло и Алекс. Алекс хочет позвонить, Пабло прячет телефон."
+      - learn: ["el orgullo", "la vergüenza", "el valor", "tener el valor de"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["el orgullo — гордость", "la vergüenza — стыд, стеснение", "el valor — смелость; ценность", "tener el valor de — решиться на, осмелиться"]
+      - learn: ["atreverse a", "la confusión", "afortunado/a", "el gesto"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Nadie se ___ a contestar. — Никто не осмелился ответить."
+              options: "atrevió | Tendrás el valor de | orgullo"
+              explain: "atreverse a — осмелиться."
+            - q: "Hubo mucha ___ en la estación. — На вокзале была большая неразбериха."
+              options: "confusión | vergüenza | orgullo"
+              explain: "la confusión — путаница; смущение."
+            - q: "Los ___ ganaron un viaje. — Счастливчики выиграли поездку."
+              options: "afortunados | orgullo | vergüenza"
+              explain: "afortunado/a — удачливый, счастливый."
+            - q: "Le hizo un ___ con la mano. — Он подал ей знак рукой."
+              options: "gesto | vergüenza | orgullo"
+              explain: "el gesto — жест."
+      - dialogue:
+          id: hermanos2
+          title: "Братья у приёмника"
+          lines:
+            - "Álex: ¡Voy a llamar! | Я звоню!"
+            - "Pablo: No te atreves. | Не решишься."
+            - "Álex: ¿Que no? Buenas noches, soy Álex. Quiero hablar de mi hermano. | Это я-то? Доброй ночи, я Алекс. Хочу поговорить о своём брате."
+            - "Pablo: ¡Qué vergüenza! ¡Cuelga! | Какой стыд! Повесь трубку!"
+            - "Locutora: ¿Qué ha hecho tu hermano? | Что натворил твой брат?"
+            - "Álex: Me ha dado su cama. Dice que le gusta dormir en el suelo. | Отдал мне свою кровать. Говорит, ему нравится спать на полу."
+            - "Locutora: Es un gesto muy bonito. | Это очень красивый жест."
+            - "Álex: Es mi orgullo. Pero nunca tengo el valor de decírselo. | Он моя гордость. Но я никак не решусь ему это сказать."
+            - "Locutora: ¿Está ahí contigo? | Он рядом?"
+            - "Álex: Sí. Está llorando en la nevera. | Да. Плачет в холодильник."
+      - choose:
+          title: "Зачем позвонил Алекс?"
+          source: hermanos2
+          skill: sentir_vocab
+          items:
+            - q: "¿Qué hizo Pablo por su hermano?"
+              options: "Le dejó su cama. | Le compró una nevera. | Lo llevó a la radio."
+              explain: "Me ha dado su cama."
+            - q: "¿Por qué no se lo dice Álex directamente?"
+              options: "Le da vergüenza. | Está enfadado. | Pablo no escucha."
+              explain: "Nunca tengo el valor de decírselo."
+            - q: "¿Cómo está Pablo al final?"
+              options: "Emocionado. | Enfadado. | Aburrido."
+              explain: "Está llorando en la nevera."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Ты моя гордость. Eres mi ___."
+              a: orgullo
+              format: "одно слово"
+              explain: "Eres mi orgullo. — Ты моя гордость."
+            - q: "Я стесняюсь танцевать. Me da ___ bailar."
+              a: "vergüenza"
+              format: "одно слово"
+              explain: "Me da vergüenza bailar. — Я стесняюсь танцевать."
+            - q: "Никто не осмелился ответить. Nadie se ___ a contestar."
+              a: "atrevió"
+              format: "одно слово"
+              explain: "Nadie se atrevió a contestar. — Никто не осмелился ответить."
+            - q: "Он подал ей знак рукой. Le hizo un ___ con la mano."
+              a: gesto
+              format: "одно слово"
+              explain: "Le hizo un gesto con la mano. — Он подал ей знак рукой."
+      - write:
+          title: "Какое чувство?"
+          free: true
+          skill: sentir_vocab
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Mi hija ha ganado el concurso. ¡Qué ___!"
+              a: orgullo
+              explain: "Гордость — el orgullo."
+            - q: "Me he caído delante de todos. ¡Qué ___!"
+              a: "vergüenza"
+              explain: "Стыд — la vergüenza."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "No tuvo el valor de llamar."
+              options: "Он не решился позвонить. | Он смело набрал номер. | Он позвонил, но никто не ответил."
+              explain: "No tuvo el valor de llamar. — Он не решился позвонить."
+              noaudio:
+                q: "Что значит «No tuvo el valor de llamar»?"
+                options: "Он не решился позвонить. | Он смело набрал номер. | Он позвонил, но никто не ответил."
+            - say: "Hubo mucha confusión en la estación."
+              options: "На вокзале была большая неразбериха. | На вокзале было пусто. | На вокзале объявили посадку."
+              explain: "Hubo mucha confusión en la estación. — На вокзале была большая неразбериха."
+              noaudio:
+                q: "Что значит «Hubo mucha confusión en la estación»?"
+                options: "На вокзале была большая неразбериха. | На вокзале было пусто. | На вокзале объявили посадку."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "No me atrevo a preguntar."
+              ru: "Я не решаюсь спросить."
+
+  - id: escucha_decepcion
+    kind: practice
+    supplemental: true
+    title: "На слух · Огорчения и зависть"
+    goal: "узнать на слух слова об огорчении и ревности"
+    version: 2
+    allow: [solas, la, el, "bebé", a, de, en, los, las, dejar, lleves]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "No quiero que te lleves un disgusto."
+              options: "Не хочу, чтобы ты огорчался. | Завидую! Неделя на пляже! | К сожалению, мы опоздали."
+              explain: "No quiero que te lleves un disgusto. — Не хочу, чтобы ты огорчался."
+              noaudio:
+                q: "Что значит «No quiero que te lleves un disgusto»?"
+                options: "Не хочу, чтобы ты огорчался. | Завидую! Неделя на пляже! | К сожалению, мы опоздали."
+            - say: "Las desgracias nunca vienen solas."
+              options: "Беда не приходит одна. | Как ты терпишь этот шум? | Собака ревнует к малышу."
+              explain: "Las desgracias nunca vienen solas. — Беда не приходит одна."
+              noaudio:
+                q: "Что значит «Las desgracias nunca vienen solas»?"
+                options: "Беда не приходит одна. | Как ты терпишь этот шум? | Собака ревнует к малышу."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Dejar la universidad fue un disgusto para sus padres."
+              q: "Dejar la universidad fue un ___ para sus padres."
+              a: disgusto
+              format: "одно слово"
+              noaudio:
+                q: "Он бросил университет, и для родителей это было огорчением. Dejar la universidad fue un ___ para sus padres."
+                a: disgusto
+                format: "одно слово"
+              explain: "Dejar la universidad fue un disgusto para sus padres. — Он бросил университет, и для родителей это было огорчением."
+            - say: "No me gusta que los animales sufran."
+              q: "No me gusta que los animales ___."
+              a: sufran
+              format: "одно слово"
+              noaudio:
+                q: "Мне не нравится, когда животные страдают. No me gusta que los animales ___."
+                a: sufran
+                format: "одно слово"
+              explain: "No me gusta que los animales sufran. — Мне не нравится, когда животные страдают."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "El perro está celoso del bebé."
+              q: "Какое слово прозвучало?"
+              options: "celoso | soportas | envidia"
+              noaudio:
+                q: "Собака ревнует к малышу. El perro está ___ del bebé."
+                options: "celoso | soportas | envidia"
+              explain: "El perro está celoso del bebé. — Собака ревнует к малышу."
+            - say: "¿Cómo soportas este ruido?"
+              q: "Какое слово прозвучало?"
+              options: "soportas | celoso | envidia"
+              noaudio:
+                q: "Как ты терпишь этот шум? ¿Cómo ___ este ruido?"
+                options: "soportas | celoso | envidia"
+              explain: "¿Cómo soportas este ruido? — Как ты терпишь этот шум?"
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "¡Qué envidia! ¡Una semana en la playa!"
+              options: "Завидую! Неделя на пляже! | Как ты терпишь этот шум? | Собака ревнует к малышу."
+              explain: "¡Qué envidia! ¡Una semana en la playa! — Завидую! Неделя на пляже!"
+              noaudio:
+                q: "Что значит «¡Qué envidia! ¡Una semana en la playa!»?"
+                options: "Завидую! Неделя на пляже! | Как ты терпишь этот шум? | Собака ревнует к малышу."
+            - say: "El sol me pone de buen humor."
+              options: "От солнца у меня поднимается настроение. | Не хочу, чтобы ты огорчался. | Мне не нравится, когда животные страдают."
+              explain: "El sol me pone de buen humor. — От солнца у меня поднимается настроение."
+              noaudio:
+                q: "Что значит «El sol me pone de buen humor»?"
+                options: "От солнца у меня поднимается настроение. | Не хочу, чтобы ты огорчался. | Мне не нравится, когда животные страдают."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Salimos del cine decepcionados."
+              q: "Salimos del cine ___."
+              a: decepcionados
+              format: "одно слово"
+              noaudio:
+                q: "Мы вышли из кино разочарованные. Salimos del cine ___."
+                a: decepcionados
+                format: "одно слово"
+              explain: "Salimos del cine decepcionados. — Мы вышли из кино разочарованные."
+            - say: "No quiero decepcionarte."
+              q: "No quiero ___."
+              a: decepcionarte
+              format: "одно слово"
+              noaudio:
+                q: "Не хочу тебя разочаровать. No quiero ___."
+                a: decepcionarte
+                format: "одно слово"
+              explain: "No quiero decepcionarte. — Не хочу тебя разочаровать."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "No soporto el frío."
+              a: "No soporto el frío"
+              explain: "No soporto el frío. — Не выношу холода."
+              noaudio:
+                q: "Напишите по-испански: «Не выношу холода»."
+                a: "No soporto el frío"
+            - say: "Su novio es muy celoso."
+              a: "Su novio es muy celoso"
+              explain: "Su novio es muy celoso. — Её парень очень ревнивый."
+              noaudio:
+                q: "Напишите по-испански: «Её парень очень ревнивый»."
+                a: "Su novio es muy celoso"
+
+  - id: repaso_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · спуск · мешать"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [la, el, a, de, en, queja, quitar, las]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Se queja de todo."
+              options: "Он жалуется на всё. | Твои слова её обидели. | Никто тебе не мешает."
+              explain: "Se queja de todo. — Он жалуется на всё."
+              noaudio:
+                q: "Что значит «Se queja de todo»?"
+                options: "Он жалуется на всё. | Твои слова её обидели. | Никто тебе не мешает."
+            - say: "Hay que quitar el polvo."
+              options: "Надо вытереть пыль. | Твои слова её обидели. | Никто тебе не мешает."
+              explain: "Hay que quitar el polvo. — Надо вытереть пыль."
+              noaudio:
+                q: "Что значит «Hay que quitar el polvo»?"
+                options: "Надо вытереть пыль. | Твои слова её обидели. | Никто тебе не мешает."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Я искал ключи повсюду. He buscado las llaves ___."
+              a: "por todas partes | en todas partes"
+              format: "выражение: 3 слова, начинается на «p…»"
+              explain: "He buscado las llaves por todas partes. — Я искал ключи повсюду."
+            - q: "Спуск занял десять минут. La ___ duró diez minutos."
+              a: bajada
+              format: "одно слово, начинается на «b…»"
+              explain: "La bajada duró diez minutos. — Спуск занял десять минут."
+            - q: "Никто тебе не мешает. Nadie te lo ___."
+              a: impide
+              format: "одно слово, начинается на «i…»"
+              explain: "Nadie te lo impide. — Никто тебе не мешает."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Tus palabras la ofendieron."
+              ru: "Твои слова её обидели."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Твой брат хорошо себя ведёт? ¿___ bien tu hermano?"
+              a: "Se porta"
+              format: "выражение: 2 слова, начинается на «s…»"
+              explain: "¿Se porta bien tu hermano? — Твой брат хорошо себя ведёт?"
+            - q: "На площади столкнулись две машины. Dos coches han ___ en la plaza."
+              a: chocado
+              format: "одно слово, начинается на «c…»"
+              explain: "Dos coches han chocado en la plaza. — На площади столкнулись две машины."
+            - q: "Он посторонился, чтобы меня пропустить. ___ para dejarme pasar."
+              a: "Se apartó"
+              format: "выражение: 2 слова, начинается на «s…»"
+              explain: "Se apartó para dejarme pasar. — Он посторонился, чтобы меня пропустить."
+            - q: "Я люблю порядок. Me gusta el ___."
+              a: orden
+              format: "одно слово, начинается на «o…»"
+              explain: "Me gusta el orden. — Я люблю порядок."
+
+  - id: vocab_alegria
+    kind: vocab
+    title: "Una buena noticia"
+    goal: "поделиться радостью и поддержать"
+    version: 2
+    allow: [beca, despierto, maravilla, la, el, dado, dar, den, dio, llevo, tengo, "tenía"]
+    vocab:
+      - "🥹 emocionar [эмоθьона́р] — трогать, волновать :: Esta canción me emociona. — Эта песня меня трогает."
+      - "🎁 sorprender [сорпрэндэ́р] — удивлять :: Me sorprende que lo sepas. — Меня удивляет, что ты это знаешь."
+      - "🙂 agradar [аграда́р] — нравиться, быть приятным :: No me agrada la idea. — Идея мне не по душе."
+      - "🎈 la ilusión [илусьо́н] — радостное ожидание, мечта {note: \"Главное значение — радость в предвкушении, а не обман зрения.\"} :: Me hace mucha ilusión el viaje. — Я очень жду этой поездки."
+      - "🌱 la esperanza [эспэра́нθа] — надежда :: No pierdas la esperanza. — Не теряй надежды."
+      - "🤝 el apoyo [апо́йо] — поддержка :: Gracias por tu apoyo. — Спасибо за поддержку."
+      - "💧 la lágrima [ла́грима] — слеза :: Lloró sin una lágrima. — Он плакал без слёз."
+      - "🗨 expresar [экспрэса́р] — выражать :: No sé expresar lo que siento. — Я не умею выразить, что чувствую."
+    blocks:
+      - "Полчетвёртого. Впервые за ночь кто-то звонит просто потому, что счастлив."
+      - learn: [emocionar, sorprender, agradar, "la ilusión"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Tus palabras nos ___ a todos. — Твои слова всех нас тронули."
+              options: "emocionaron | agradar | sorprender"
+              explain: "emocionar — трогать, волновать."
+            - q: "Quiero ___ a mi madre. — Хочу удивить маму."
+              options: "sorprender | emocionaron | agradar"
+              explain: "sorprender — удивлять."
+            - q: "Es difícil ___ a todos. — Трудно нравиться всем."
+              options: "agradar | sorprender | emocionaron"
+              explain: "agradar — нравиться, быть приятным."
+            - q: "Trabaja con ___. — Он работает с увлечением."
+              options: "ilusión | emocionaron | agradar"
+              explain: "la ilusión — радостное ожидание, мечта."
+      - learn: ["la esperanza", "el apoyo", "la lágrima", expresar]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["la esperanza — надежда", "el apoyo — поддержка", "la lágrima — слеза", "expresar — выражать"]
+      - dialogue:
+          id: marina
+          title: "Хорошая новость"
+          lines:
+            - "Marina: ¡Me han dado la beca! ¡Me voy a Lisboa! | Мне дали стипендию! Я еду в Лиссабон!"
+            - "Locutora: ¡Enhorabuena, Marina! ¿Te hace ilusión? | Поздравляю, Марина! Ты рада?"
+            - "Marina: Muchísima. Pero nadie de mi casa está despierto. | Безумно. Но дома все спят."
+            - "Locutora: Por eso nos llamas. | Поэтому ты звонишь нам."
+            - "Marina: Sí. Quería decírselo a alguien. Llevo tres años esperando. | Да. Хотелось кому-нибудь сказать. Я ждала три года."
+            - "Locutora: ¿Y nunca perdiste la esperanza? | И ни разу не потеряла надежду?"
+            - "Marina: Dos veces. Pero mi abuelo me dio su apoyo. Decía: «Me sorprende que no te la den, pero me sorprende más que lo dejes». | Дважды. Но дедушка поддержал. Говорил: «Меня удивляет, что тебе её не дают, но ещё больше удивит, если бросишь»."
+            - "Locutora: Despiértalo. | Разбуди его."
+            - "Marina: ¿A las tres y media? | В полчетвёртого?"
+            - "Locutora: Tengo lágrimas en los ojos, Marina. ¡Despiértalo! | У меня слёзы на глазах, Марина. Разбуди!"
+      - choose:
+          title: "Чему рада Марина?"
+          source: marina
+          skill: sentir_vocab
+          items:
+            - q: "¿Por qué llama Marina a la radio?"
+              options: "Todos duermen en su casa. | Quiere dinero. | Está triste."
+              explain: "Nadie de mi casa está despierto."
+            - q: "¿Quién la ayudó a no dejarlo?"
+              options: "Su abuelo. | La locutora. | Un profesor."
+              explain: "Mi abuelo me dio su apoyo."
+            - q: "¿Qué le aconseja la locutora?"
+              options: "Dar la noticia ya. | Esperar hasta la mañana. | No ir a Lisboa."
+              explain: "Despiértalo."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Твои слова всех нас тронули. Tus palabras nos ___ a todos."
+              a: emocionaron
+              format: "одно слово"
+              explain: "Tus palabras nos emocionaron a todos. — Твои слова всех нас тронули."
+            - q: "Он работает с увлечением. Trabaja con ___."
+              a: "ilusión"
+              format: "одно слово"
+              explain: "Trabaja con ilusión. — Он работает с увлечением."
+            - q: "Надежда умирает последней. La ___ es lo último que se pierde."
+              a: esperanza
+              format: "одно слово"
+              explain: "La esperanza es lo último que se pierde. — Надежда умирает последней."
+            - q: "У неё были слёзы на глазах. Tenía ___ en los ojos."
+              a: "lágrimas"
+              format: "одно слово"
+              explain: "Tenía lágrimas en los ojos. — У неё были слёзы на глазах."
+      - write:
+          title: "Скажите иначе"
+          free: true
+          skill: sentir_vocab
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Espero mucho este viaje: me hace mucha ___."
+              a: "ilusión"
+              explain: "Hacer ilusión — радовать заранее."
+            - q: "Siempre estás a mi lado: gracias por tu ___."
+              a: apoyo
+              explain: "Поддержка — el apoyo."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Quiero sorprender a mi madre."
+              options: "Хочу удивить маму. | Мама удивила меня. | Мама ничему не удивляется."
+              explain: "Quiero sorprender a mi madre. — Хочу удивить маму."
+              noaudio:
+                q: "Что значит «Quiero sorprender a mi madre»?"
+                options: "Хочу удивить маму. | Мама удивила меня. | Мама ничему не удивляется."
+            - say: "No sé expresar lo que siento."
+              options: "Я не умею выразить, что чувствую. | Я чувствую себя прекрасно. | Я не знаю, что ты чувствуешь."
+              explain: "No sé expresar lo que siento. — Я не умею выразить, что чувствую."
+              noaudio:
+                q: "Что значит «No sé expresar lo que siento»?"
+                options: "Я не умею выразить, что чувствую. | Я чувствую себя прекрасно. | Я не знаю, что ты чувствуешь."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "No pierdas la esperanza."
+              ru: "Не теряй надежды."
+
+  - id: que_hayas
+    kind: grammar
+    title: "Me alegro de que hayas venido"
+    goal: "выразить чувство о том, что уже произошло"
+    version: 2
+    allow: [beca, genial, la, el, dado]
+    blocks:
+      - examples:
+          title: "Уже случилось"
+          items:
+            - "Me alegro de que **vengas**. — Рад, что ты придёшь (приходишь)."
+            - "Me alegro de que **hayas venido**. — Рад, что ты пришёл."
+      - table:
+          id: haya_part
+          title: "Haber в subjuntivo + причастие"
+          rows:
+            - [yo, "**haya** llamado"]
+            - ["tú", "**hayas** llamado"]
+            - ["él, ella, usted", "**haya** llamado"]
+            - [nosotros, "**hayamos** llamado"]
+            - [vosotros, "**hayáis** llamado"]
+            - ["ellos, ustedes", "**hayan** llamado"]
+      - note:
+          id: he_haya
+          text: "Просто замените **he, has, ha…** на **haya, hayas, haya…**: _**has** venido_ → _me alegro de que **hayas** venido_. Причастие не меняется."
+      - choose:
+          title: "Выберите форму"
+          skill: que_hayas
+          rule: he_haya
+          items:
+            - q: "Siento que no te ___ gustado la cena."
+              options: "haya | ha | has"
+              explain: "Ha gustado → haya gustado."
+            - q: "Me alegro de que ___ aprobado. (ты)"
+              options: "hayas | has | haya"
+              explain: "Has → hayas."
+            - q: "Es raro que no ___ llamado. (они)"
+              options: "hayan | han | haya"
+              explain: "Han → hayan."
+      - write:
+          title: "Впишите"
+          skill: que_hayas
+          rule: haya_part
+          format: "haya, hayas…"
+          items:
+            - q: "Me sorprende que (вы, vosotros) ___ llegado tan pronto."
+              a: "hayáis"
+              explain: "Habéis → hayáis."
+            - q: "Es una pena que (мы) ___ perdido el partido."
+              a: hayamos
+              explain: "Hemos → hayamos."
+            - q: "Me alegra que (ты) me lo ___ dicho."
+              a: hayas
+              explain: "Has dicho → hayas dicho."
+      - choose:
+          title: "Сейчас или уже?"
+          skill: que_hayas
+          rule: he_haya
+          items:
+            - say: "Siento que estés enfermo."
+              options: "Он болен сейчас. | Он уже переболел."
+              explain: "Estés — сейчас."
+              noaudio:
+                q: "Что значит «Siento que estés enfermo»?"
+                options: "Он болен сейчас. | Он уже переболел."
+            - say: "Siento que hayas estado enfermo."
+              options: "Он уже переболел. | Он болен сейчас."
+              explain: "Hayas estado — уже было."
+              noaudio:
+                q: "Что значит «Siento que hayas estado enfermo»?"
+                options: "Он уже переболел. | Он болен сейчас."
+      - build:
+          title: "Соберите фразу"
+          skill: que_hayas
+          rule: he_haya
+          items:
+            - es: "Me alegro de que me hayas llamado."
+              ru: "Рада, что ты мне позвонил."
+              extra: [has]
+            - es: "Es normal que te hayas asustado."
+              ru: "Нормально, что ты испугался."
+              extra: [has]
+      - write:
+          title: "По-испански"
+          skill: que_hayas
+          rule: he_haya
+          format: "фраза по-испански"
+          items:
+            - q: "Я рад(а), что ты пришёл."
+              a: "Me alegro de que hayas venido | Me alegra que hayas venido"
+              explain: "Me alegro de que + hayas venido."
+            - q: "Жаль, что они ушли."
+              a: "Es una pena que se hayan ido | Es una lástima que se hayan ido | Siento que se hayan ido | Qué pena que se hayan ido"
+              explain: "Se hayan ido."
+      - compose:
+          title: "Поздравление Марине"
+          skill: que_hayas
+          rule: he_haya
+          items:
+            - q: "Марине дали стипендию. Поздравьте её: чему рады, что вас удивило или тронуло, что пожелаете."
+              format: "Me alegro de que… hayas…"
+              words: [8, 45]
+              sentences: 2
+              checks:
+                - label: "уже случилось"
+                  re: "\\b(haya|hayas|hayan) \\w+(ado|ido|to|cho)\\b"
+                - label: "пожелание или радость"
+                  re: "\\b(que|alegro|alegra|encanta|enhorabuena|ojala)\\b"
+              sample: "¡Enhorabuena, Marina! Me alegro muchísimo de que te hayan dado la beca. Me emociona que no lo hayas dejado en tres años. ¡Que te lo pases genial en Lisboa!"
+              sample_ru: "Поздравляю, Марина! Я ужасно рада, что тебе дали стипендию. Меня трогает, что ты за три года не бросила. Отлично тебе провести время в Лиссабоне!"
+
+  - id: repaso_3
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · прямо · пачкать"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [la, el, a, de, en, con, taller, barato, gritar, precavido, "sé", hecho, flecha, trata]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "La flecha señala la salida."
+              options: "Стрелка указывает на выход. | Прости, я заставил тебя ждать. | Его оштрафовали дважды за день."
+              explain: "La flecha señala la salida. — Стрелка указывает на выход."
+              noaudio:
+                q: "Что значит «La flecha señala la salida»?"
+                options: "Стрелка указывает на выход. | Прости, я заставил тебя ждать. | Его оштрафовали дважды за день."
+            - say: "Lo multaron dos veces en un día."
+              options: "Его оштрафовали дважды за день. | Поговори напрямую с начальником. | Предлагаю сначала поужинать."
+              explain: "Lo multaron dos veces en un día. — Его оштрафовали дважды за день."
+              noaudio:
+                q: "Что значит «Lo multaron dos veces en un día»?"
+                options: "Его оштрафовали дважды за день. | Поговори напрямую с начальником. | Предлагаю сначала поужинать."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Предлагаю сначала поужинать. ___ que cenemos antes."
+              a: "Sugiero"
+              format: "одно слово, начинается на «s…»"
+              explain: "Sugiero que cenemos antes. — Предлагаю сначала поужинать."
+            - q: "Постарайся меня понять. ___ entenderme."
+              a: "Trata de"
+              format: "выражение: 2 слова, начинается на «t…»"
+              explain: "Trata de entenderme. — Постарайся меня понять."
+            - q: "Прости, я заставил тебя ждать. Perdona, te he ___."
+              a: "hecho esperar"
+              format: "выражение: 2 слова, начинается на «h…»"
+              explain: "Perdona, te he hecho esperar. — Прости, я заставил тебя ждать."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Es de mala educación gritar."
+              ru: "Кричать невежливо."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Не пачкай пол. No ___ el suelo."
+              a: ensucies
+              format: "одно слово, начинается на «e…»"
+              explain: "No ensucies el suelo. — Не пачкай пол."
+            - q: "Будь осторожен: туман. Sé ___: hay niebla."
+              a: "prudente | precavido"
+              format: "одно слово, начинается на «p…»"
+              explain: "Sé prudente: hay niebla. — Будь осторожен: туман."
+            - q: "Поговори напрямую с начальником. Habla ___ con el jefe."
+              a: directamente
+              format: "одно слово, начинается на «d…»"
+              explain: "Habla directamente con el jefe. — Поговори напрямую с начальником."
+            - q: "Я знаю недорогую мастерскую. Conozco un ___ barato."
+              a: taller
+              format: "одно слово, начинается на «t…»"
+              explain: "Conozco un taller barato. — Я знаю недорогую мастерскую."
+
+  - id: carta
+    kind: reading
+    title: "Por qué tenía miedo de llamar"
+    goal: "прочитать письмо Ирины и понять, что изменилось"
+    version: 2
+    allow:
+      - marcar
+      - un
+      - "número"
+      - el
+      - acento
+      - acentos
+      - programa
+      - programas
+      - la
+      - mentira
+      - mentiras
+      - entendiera
+      - entendieran
+      - hablara
+      - "causó"
+      - cuando
+      - quiera
+      - "vergüenza"
+      - enfada
+      - daba
+      - colgaba
+      - tengo
+      - tenido
+      - "tenía"
+      - tiene
+      - marcaba
+      - "marqué"
+    vocab:
+      - "🎭 la impresión [импрэсьо́н] — впечатление :: Tengo la impresión de que miente. — У меня впечатление, что он врёт."
+      - "🌫 la sensación [сэнсаθьо́н] — ощущение :: Es una sensación muy rara. — Это очень странное ощущение."
+      - "👁 notar [нота́р] — замечать :: ¿No notas nada raro? — Ты не замечаешь ничего странного?"
+      - "😾 enfadar [энфада́р] — сердить, злить {note: \"Сам себя — enfadarse: me enfado.\"} :: No quiero enfadarte. — Не хочу тебя сердить."
+    blocks:
+      - "На следующий день на радио пришло письмо. Имя мы знаем."
+      - learn: ["la impresión", "la sensación", notar, enfadar]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["la impresión — впечатление", "la sensación — ощущение", "notar — замечать", "enfadar — сердить, злить"]
+      - reading:
+          id: irina
+          title: "Una carta a «Nadie duerme»"
+          text: |
+            Hola: Me llamo Irina. Vivo en Madrid desde hace un año y medio y escucho su programa casi todas las noches. No duermo mal. Solo me gusta que alguien hable en la oscuridad.
+
+            Durante meses he tenido el teléfono en la mano. Marcaba el número y colgaba. Me daba vergüenza mi acento. Tenía miedo de que nadie me entendiera… no, eso es mentira: tenía miedo de que me entendieran. Porque quería contar una cosa muy pequeña: que echo de menos el ruido de la cocina de mi madre.
+
+            Anoche llamó el hombre que hace pan. Dijo que no tenía nada que contar y habló veinte minutos. Mientras lo escuchaba, noté una **sensación** nueva: ya no estaba sola, y él tampoco. Apagué la radio, marqué… y contestaron ustedes. No dije nada. Me asusté. La locutora dijo: «No importa. Me alegro de que haya llamado. Cuando quiera, estamos aquí».
+
+            Hoy les escribo porque escribir me resulta más fácil. Quiero que sepan que ese silencio era mío. Y quiero darles las gracias: esta mañana he llamado a mi madre y le he pedido que cocine con el teléfono al lado. Hemos estado una hora así. Yo desayunaba, ella hacía sopa y nadie decía nada.
+
+            Era el mejor programa de radio del mundo. Irina
+          translation: |
+            Здравствуйте! Меня зовут Ирина. Я живу в Мадриде полтора года и почти каждую ночь слушаю вашу передачу. Сплю я нормально. Просто мне нравится, что кто-то говорит в темноте.
+
+            Месяцами я держала телефон в руке. Набирала номер и вешала трубку. Стеснялась своего акцента. Боялась, что меня никто не поймёт… нет, неправда: боялась, что поймут. Потому что хотела рассказать совсем маленькую вещь: я скучаю по шуму маминой кухни.
+
+            Вчера ночью позвонил мужчина, который печёт хлеб. Он сказал, что рассказать ему нечего, и говорил двадцать минут. Пока я слушала, я заметила новое ощущение: я больше не одна, и он тоже. Я выключила радио, набрала номер… и вы ответили. Я ничего не сказала. Испугалась. Ведущая сказала: «Ничего. Я рада, что вы позвонили. Когда захотите — мы здесь».
+
+            Сегодня пишу, потому что писать мне легче. Хочу, чтобы вы знали: то молчание было моё. И хочу сказать спасибо: сегодня утром я позвонила маме и попросила её готовить, положив телефон рядом. Мы провели так целый час. Я завтракала, она варила суп, и никто ничего не говорил.
+
+            Это была лучшая радиопередача на свете. Ирина
+      - table:
+          title: "Слова к письму"
+          rows:
+            - ["marcar un número", "набрать номер"]
+            - ["el acento", "акцент"]
+            - ["el programa", "передача"]
+            - ["la mentira", "ложь"]
+      - choose:
+          title: "Что чувствует Ирина?"
+          source: irina
+          skill: alegro_que
+          items:
+            - q: "¿Por qué escucha Irina el programa?"
+              options: "Le gusta oír una voz de noche. | No puede dormir. | Quiere aprender a hacer pan."
+              explain: "Me gusta que alguien hable en la oscuridad."
+            - q: "¿Qué quería contar?"
+              options: "Que echa de menos su casa. | Que tiene un problema grave. | Que no le gusta Madrid."
+              explain: "Echo de menos el ruido de la cocina de mi madre."
+            - q: "¿Qué pasó cuando llamó por fin?"
+              options: "No pudo hablar. | Contó su vida. | Nadie contestó."
+              explain: "No dije nada. Me asusté."
+            - q: "¿Qué le dijo la locutora?"
+              options: "Que podía llamar otra vez. | Que hablara más alto. | Que era tarde."
+              explain: "Cuando quiera, estamos aquí."
+            - q: "¿Por qué dice que «era el mejor programa de radio»?"
+              options: "Oyó los ruidos de la cocina de su madre. | Ganó un premio. | Salió su voz en la radio."
+              explain: "Ella hacía sopa y nadie decía nada."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Он произвёл на меня хорошее впечатление. Me causó buena ___."
+              a: "impresión"
+              format: "одно слово"
+              explain: "Me causó buena impresión. — Он произвёл на меня хорошее впечатление."
+            - q: "У меня ощущение, что я тебя знаю. Tengo la ___ de conocerte."
+              a: "sensación | impresión"
+              format: "одно слово"
+              explain: "Tengo la sensación de conocerte. — У меня ощущение, что я тебя знаю."
+            - q: "Я заметил, что ей грустно. ___ que estaba triste."
+              a: "Noté"
+              format: "одно слово"
+              explain: "Noté que estaba triste. — Я заметил, что ей грустно."
+            - q: "Меня злит, что ты врёшь. Me ___ que mientas."
+              a: "enfada | molesta"
+              format: "одно слово"
+              explain: "Me enfada que mientas. — Меня злит, что ты врёшь."
+      - write:
+          title: "Закончите мысль"
+          free: true
+          skill: que_hayas
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "La locutora se alegra de que Irina ___ llamado."
+              a: haya
+              explain: "Ha llamado → haya llamado."
+            - q: "A Irina le gusta que alguien (hablar) ___ de noche."
+              a: hable
+              explain: "Me gusta que + hable."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Es una sensación muy rara."
+              options: "Это очень странное ощущение. | Это очень знакомое чувство. | Ничего странного я не чувствую."
+              explain: "Es una sensación muy rara. — Это очень странное ощущение."
+              noaudio:
+                q: "Что значит «Es una sensación muy rara»?"
+                options: "Это очень странное ощущение. | Это очень знакомое чувство. | Ничего странного я не чувствую."
+            - say: "Noté que estaba triste."
+              options: "Я заметил, что ей грустно. | Ей стало грустно из-за меня. | Я сказал ей, что мне грустно."
+              explain: "Noté que estaba triste. — Я заметил, что ей грустно."
+              noaudio:
+                q: "Что значит «Noté que estaba triste»?"
+                options: "Я заметил, что ей грустно. | Ей стало грустно из-за меня. | Я сказал ей, что мне грустно."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "¿No notas nada raro?"
+              ru: "Ты не замечаешь ничего странного?"
+
+  - id: escucha_orgullo
+    kind: practice
+    supplemental: true
+    title: "На слух · Гордость и радость"
+    goal: "узнать на слух слова о гордости, стыде и надежде"
+    version: 2
+    allow: ["vergüenza", la, el, un, a, de, en, con, los, "tenía"]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Le faltó valor."
+              options: "Ему не хватило смелости. | Он работает с увлечением. | Трудно нравиться всем."
+              explain: "Le faltó valor. — Ему не хватило смелости."
+              noaudio:
+                q: "Что значит «Le faltó valor»?"
+                options: "Ему не хватило смелости. | Он работает с увлечением. | Трудно нравиться всем."
+            - say: "Tenía lágrimas en los ojos."
+              options: "У неё были слёзы на глазах. | Надежда умирает последней. | Ему нужна поддержка семьи."
+              explain: "Tenía lágrimas en los ojos. — У неё были слёзы на глазах."
+              noaudio:
+                q: "Что значит «Tenía lágrimas en los ojos»?"
+                options: "У неё были слёзы на глазах. | Надежда умирает последней. | Ему нужна поддержка семьи."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Trabaja con ilusión."
+              q: "Trabaja con ___."
+              a: "ilusión"
+              format: "одно слово"
+              noaudio:
+                q: "Он работает с увлечением. Trabaja con ___."
+                a: "ilusión"
+                format: "одно слово"
+              explain: "Trabaja con ilusión. — Он работает с увлечением."
+            - say: "Necesita el apoyo de su familia."
+              q: "Necesita el ___ de su familia."
+              a: apoyo
+              format: "одно слово"
+              noaudio:
+                q: "Ему нужна поддержка семьи. Necesita el ___ de su familia."
+                a: apoyo
+                format: "одно слово"
+              explain: "Necesita el apoyo de su familia. — Ему нужна поддержка семьи."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "Es difícil agradar a todos."
+              q: "Какое слово прозвучало?"
+              options: "agradar | valor | expresa"
+              noaudio:
+                q: "Трудно нравиться всем. Es difícil ___ a todos."
+                options: "agradar | valor | expresa"
+              explain: "Es difícil agradar a todos. — Трудно нравиться всем."
+            - say: "Quiero sorprender a mi madre."
+              q: "Какое слово прозвучало?"
+              options: "sorprender | lágrimas | ilusión"
+              noaudio:
+                q: "Хочу удивить маму. Quiero ___ a mi madre."
+                options: "sorprender | lágrimas | ilusión"
+              explain: "Quiero sorprender a mi madre. — Хочу удивить маму."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Un gesto expresa más que mil palabras."
+              options: "Жест выражает больше, чем тысяча слов. | Счастливчики выиграли поездку. | Ему нужна поддержка семьи."
+              explain: "Un gesto expresa más que mil palabras. — Жест выражает больше, чем тысяча слов."
+              noaudio:
+                q: "Что значит «Un gesto expresa más que mil palabras»?"
+                options: "Жест выражает больше, чем тысяча слов. | Счастливчики выиграли поездку. | Ему нужна поддержка семьи."
+            - say: "Hubo mucha confusión en la estación."
+              options: "На вокзале была большая неразбериха. | У неё были слёзы на глазах. | Жест выражает больше, чем тысяча слов."
+              explain: "Hubo mucha confusión en la estación. — На вокзале была большая неразбериха."
+              noaudio:
+                q: "Что значит «Hubo mucha confusión en la estación»?"
+                options: "На вокзале была большая неразбериха. | У неё были слёзы на глазах. | Жест выражает больше, чем тысяча слов."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Eres mi orgullo."
+              q: "Eres mi ___."
+              a: orgullo
+              format: "одно слово"
+              noaudio:
+                q: "Ты моя гордость. Eres mi ___."
+                a: orgullo
+                format: "одно слово"
+              explain: "Eres mi orgullo. — Ты моя гордость."
+            - say: "Los afortunados ganaron un viaje."
+              q: "Los ___ ganaron un viaje."
+              a: afortunados
+              format: "одно слово"
+              noaudio:
+                q: "Счастливчики выиграли поездку. Los ___ ganaron un viaje."
+                a: afortunados
+                format: "одно слово"
+              explain: "Los afortunados ganaron un viaje. — Счастливчики выиграли поездку."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "¡Qué vergüenza!"
+              a: "¡Qué vergüenza!"
+              explain: "¡Qué vergüenza! — Какой стыд!"
+              noaudio:
+                q: "Напишите по-испански: «Какой стыд!»."
+                a: "¡Qué vergüenza!"
+            - say: "No me agrada la idea."
+              a: "No me agrada la idea"
+              explain: "No me agrada la idea. — Идея мне не по душе."
+              noaudio:
+                q: "Напишите по-испански: «Идея мне не по душе»."
+                a: "No me agrada la idea"
+
+  - id: escribe
+    kind: practice
+    title: "Estoy contigo"
+    goal: "написать письмо поддержки"
+    version: 2
+    allow: [talento, dudas, siquiera, estudiaras, el, claro, quedamos, da, dado, tener, tengas, tengo, tienes]
+    blocks:
+      - "Поддержать — не значит дать десять советов. Иногда хватает двух фраз."
+      - table:
+          id: apoyo
+          title: "Письмо поддержки"
+          rows:
+            - ["я услышал", "Me ha dicho Ana que no te han dado el trabajo."]
+            - ["чувство", "Siento mucho que haya pasado así."]
+            - ["это нормально", "Es normal que estés decepcionado."]
+            - ["факт", "Está claro que tienes talento."]
+            - ["я рядом", "Si quieres hablar, llámame. Me alegra que me lo cuentes."]
+      - choose:
+          title: "Что поможет?"
+          skill: es_normal_que
+          rule: apoyo
+          items:
+            - q: "Друг провалил экзамен:"
+              options: "Es normal que estés triste. | Te dije que estudiaras más. | A mí me fue muy bien."
+              explain: "Признать чувство, а не упрекать."
+            - q: "Подруга боится переезда:"
+              options: "Me alegra que me lo hayas contado. | No es para tanto. | Tengo miedo yo también, no vayas."
+              explain: "Сначала — «хорошо, что рассказала»."
+      - write:
+          title: "Допишите"
+          skill: alegro_que
+          rule: apoyo
+          format: "одно слово"
+          items:
+            - q: "Siento que (sufrir, tú) ___ por eso."
+              a: sufras
+              explain: "Sufrir → sufras."
+            - q: "Es normal que (tener, tú) ___ dudas."
+              a: tengas
+              explain: "Tengo → tengas."
+      - build:
+          title: "Соберите фразу"
+          skill: que_hayas
+          rule: none
+          items:
+            - es: "Siento mucho que haya pasado así."
+              ru: "Очень жаль, что так вышло."
+              extra: [ha]
+      - compose:
+          title: "Ваше письмо"
+          skill: [alegro_que, es_normal_que, que_hayas]
+          rule: none
+          items:
+            - q: "Друга не взяли на работу, о которой он мечтал. Напишите ему, 60–90 слов: как вы узнали · что вы чувствуете · скажите, что его чувства нормальны · напомните один факт о его силе · предложите что-то сделать вместе."
+              format: "Hola… Me ha dicho… Siento que…"
+              words: [45, 140]
+              sentences: 4
+              checks:
+                - label: "сочувствие"
+                  re: "\\b(siento|me da pena|me da rabia|es una pena|es una lastima|lamento)( mucho)? que\\b"
+                - label: "это нормально"
+                  re: "\\bes (normal|logico) que\\b"
+                - label: "факт или вера в него"
+                  re: "\\b(es verdad que|esta claro que|es seguro que|se que|estoy segur[oa] de que|creo que|eres)\\b"
+                - label: "предложение"
+                  any: ["llámame", quieres, vamos, podemos, "te invito", quedamos]
+              sample: "Hola, Tom: Me ha dicho Ana que no te han dado el trabajo. Siento mucho que haya pasado así, y me da rabia que ni siquiera te hayan llamado. Es normal que estés decepcionado. Pero está claro que eres bueno: nadie explica los números como tú. Me alegra que me lo hayas contado a mí. ¿Quieres venir a cenar el viernes? No hace falta que hables de eso. Podemos ver el partido y sufrir juntos por otra cosa."
+              sample_ru: "Привет, Том! Ана сказала, что тебя не взяли на работу. Очень жаль, что так вышло, и злит, что тебе даже не позвонили. Нормально, что ты разочарован. Но ясно, что ты хорош: никто не объясняет числа, как ты. Я рада, что ты рассказал мне. Хочешь прийти в пятницу на ужин? Говорить об этом не обязательно. Можем посмотреть матч и вместе пострадать по другому поводу."
+
+  - id: drill
+    kind: practice
+    title: "Что чувствуем и что знаем"
+    goal: "выбрать между инфинитивом, фактом и subjuntivo"
+    version: 2
+    allow: ["alegría", el, un, a, de, haga, hace, da, hacer]
+    blocks:
+      - review:
+          title: "Вспомним"
+          skills: [quiero_que, dice_que, no_aparquen]
+          n: 3
+      - choose:
+          title: "Выберите форму"
+          skill: alegro_que
+          rule: none
+          items:
+            - q: "Me encanta ___ contigo. (я сам)"
+              options: "hablar | que hable | hablo"
+              explain: "Один человек — инфинитив."
+            - q: "Me encanta que ___ contigo. (она)"
+              options: "hable | habla | hablar"
+              explain: "Двое — subjuntivo."
+            - q: "Creo que ___ contigo. (она)"
+              options: "habla | hable | hablar"
+              explain: "Creo que — обычная форма."
+      - write:
+          title: "Дополните"
+          skill: es_normal_que
+          rule: none
+          format: "форма глагола"
+          items:
+            - q: "Es verdad que (hacer) ___ frío."
+              a: hace
+              explain: "Факт — hace."
+            - q: "Es una pena que (hacer) ___ frío."
+              a: haga
+              explain: "Оценка — haga."
+            - q: "Es mejor (esperar) ___ un poco."
+              a: esperar
+              explain: "Обо всех — инфинитив."
+      - write:
+          title: "Уже случилось"
+          skill: que_hayas
+          rule: none
+          format: "два слова"
+          items:
+            - q: "Me alegro de que (ganar, vosotros) ___."
+              a: "hayáis ganado"
+              explain: "Habéis ganado → hayáis ganado."
+            - q: "Siento que (perder, ella) ___ el tren."
+              a: "haya perdido"
+              explain: "Ha perdido → haya perdido."
+      - choose:
+          title: "Послушайте"
+          skill: me_pone
+          rule: none
+          items:
+            - say: "Me pone de buen humor que cantes."
+              options: "У меня поднимается настроение, когда ты поёшь. | Ты поёшь, когда у тебя хорошее настроение. | Меня раздражает твоё пение."
+              explain: "Me pone de buen humor que…"
+              noaudio:
+                q: "Что значит «Me pone de buen humor que cantes»?"
+                options: "У меня поднимается настроение, когда ты поёшь. | Ты поёшь, когда у тебя хорошее настроение. | Меня раздражает твоё пение."
+      - write:
+          title: "По-испански"
+          skill: es_normal_que
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Нормально, что ты волнуешься."
+              a: "Es normal que estés nervioso | Es normal que estés nerviosa | Es normal que te preocupes | Es normal que te pongas nervioso | Es normal que te pongas nerviosa"
+              explain: "Es normal que + subjuntivo."
+            - q: "Рада тебя видеть!"
+              a: "Me alegro de verte | Me alegra verte | ¡Qué alegría verte!"
+              explain: "Один человек — инфинитив."
+      - build:
+          title: "Соберите фразу"
+          skill: me_pone
+          rule: none
+          items:
+            - es: "Me da miedo que no me contesten."
+              ru: "Боюсь, что мне не ответят."
+              extra: [contestan]
+
+  - id: repaso_4
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · няня · извинить"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [la, el, libre, a, en, las]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "¡Déjame en paz!"
+              options: "Оставь меня в покое! | Разрешите вопрос? | Извините, свободно?"
+              explain: "¡Déjame en paz! — Оставь меня в покое!"
+              noaudio:
+                q: "Что значит «¡Déjame en paz!»?"
+                options: "Оставь меня в покое! | Разрешите вопрос? | Извините, свободно?"
+            - say: "Me han echado del grupo."
+              options: "Меня выгнали из группы. | Его поведение ненормально. | Оставь меня в покое!"
+              explain: "Me han echado del grupo. — Меня выгнали из группы."
+              noaudio:
+                q: "Что значит «Me han echado del grupo»?"
+                options: "Меня выгнали из группы. | Его поведение ненормально. | Оставь меня в покое!"
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Разрешите вопрос? ¿Me ___ una pregunta?"
+              a: permite
+              format: "одно слово, начинается на «p…»"
+              explain: "¿Me permite una pregunta? — Разрешите вопрос?"
+            - q: "Извините, свободно? ___, ¿está libre?"
+              a: "Disculpe"
+              format: "одно слово, начинается на «d…»"
+              explain: "Disculpe, ¿está libre? — Извините, свободно?"
+            - q: "Я посадил пятно на рубашку. He ___ la camisa."
+              a: manchado
+              format: "одно слово, начинается на «m…»"
+              explain: "He manchado la camisa. — Я посадил пятно на рубашку."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Su comportamiento no es normal."
+              ru: "Его поведение ненормально."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "В часы пик метро переполнено. En ___ el metro va lleno."
+              a: "horas punta"
+              format: "выражение: 2 слова, начинается на «h…»"
+              explain: "En horas punta el metro va lleno. — В часы пик метро переполнено."
+            - q: "Ищем няню на вторую половину дня. Buscamos una ___ para las tardes."
+              a: "niñera"
+              format: "одно слово, начинается на «n…»"
+              explain: "Buscamos una niñera para las tardes. — Ищем няню на вторую половину дня."
+            - q: "Собака слушается только Ану. El perro ___ solo a Ana."
+              a: obedece
+              format: "одно слово, начинается на «o…»"
+              explain: "El perro obedece solo a Ana. — Собака слушается только Ану."
+            - q: "Собрание необязательное. La reunión no es ___."
+              a: obligatoria
+              format: "одно слово, начинается на «o…»"
+              explain: "La reunión no es obligatoria. — Собрание необязательное."
+
+  - id: mision
+    kind: practice
+    title: "Un amigo al teléfono"
+    goal: "поддержать расстроенного друга"
+    version: 2
+    allow: [enfada, la, el, claro, un, acento, a, de, con, hasta, haga, "sé", da, hacer, las, quedamos, llevo]
+    blocks:
+      - mission:
+          id: llamada_tom
+          title: "Поздний звонок"
+          text: "Одиннадцать вечера. Звонит Том: сегодня его уволили из языковой школы. Выслушайте его, не читайте нотаций и помогите успокоиться."
+      - chat:
+          id: tom
+          title: "Том расстроен"
+          with: "Tom"
+          skill: alegro_que
+          turns:
+            - say: "Hola. ¿Te molesto? | Привет. Не отвлекаю?"
+              task: "Скажите, что рады его звонку. (me alegro de que…)"
+              write: "No, me alegro de que llames | Me alegro de que llames | Me alegro de que me llames | No, me alegro de que me llames | Me alegro de que hayas llamado | Me alegra que llames"
+              format: "Me alegro de que + llames."
+            - say: "Me han echado de la escuela. Por mi acento. | Меня уволили из школы. Из-за акцента."
+              build: "Siento mucho que te haya pasado eso."
+              ru: "Мне очень жаль, что с тобой такое случилось."
+              extra: [ha]
+            - say: "Estoy enfadado y también triste. Soy un tonto. | Я злюсь, и мне грустно. Дурак я."
+              task: "Скажите, что его чувства нормальны."
+              choose: "Es normal que estés triste. | Es normal que estás triste. | Es verdad que eres tonto."
+              explain: "Es normal que + estés."
+            - say: "Lo peor es que me gustaba mucho. Y ahora no sé qué hacer. | Хуже всего, что мне там очень нравилось. И теперь не знаю, что делать."
+              task: "Успокойте его и предложите встретиться."
+              compose:
+                format: "Cálmate… / No te preocupes…"
+                words: [5, 40]
+                checks:
+                  - label: "успокоить"
+                    re: "\\b(calmate|tranquilo|no te preocupes|no pasa nada|con calma|esperanza|apoyo)\\b"
+                  - label: "предложить"
+                    any: [ven, vamos, quedamos, voy, cenar, "café", "mañana", ahora, casa]
+                sample: "Tranquilo. Ven a mi casa ahora y lo hablamos con calma."
+                sample_ru: "Спокойно. Приезжай ко мне, и всё спокойно обсудим."
+            - say: "¿Ahora? ¿No te importa? | Сейчас? Ты не против?"
+              task: "Скажите, что хотите, чтобы он пришёл."
+              write: "Quiero que vengas | No, quiero que vengas | Claro que no, quiero que vengas | Prefiero que vengas"
+              format: "Quiero que + vengas."
+            - say: "Gracias. De verdad. Llevo pizza. | Спасибо. Правда. Возьму пиццу."
+      - compose:
+          title: "Сообщение в общий чат"
+          free: true
+          skill: [me_pone, que_hayas]
+          rule: none
+          items:
+            - q: "Том ушёл домой успокоенный. Напишите друзьям, 50–80 слов: что случилось · что вас злит · что вам понравилось в Томе · чего вы хотите от друзей."
+              format: "Chicos, …"
+              words: [35, 130]
+              sentences: 4
+              checks:
+                - label: "что злит"
+                  re: "\\b(me da rabia|me molesta|me enfada|me da pena|me pone)\\b"
+                - label: "уже случилось"
+                  re: "\\b(haya|hayan|han|ha) \\w+(ado|ido|to|cho)\\b"
+                - label: "хорошее о Томе"
+                  any: [orgullo, "me gusta", "me encanta", "me sorprende", "me emociona", valor, "me alegra", "me alegro"]
+                - label: "просьба"
+                  re: "\\b(quiero|pido|necesito|necesita|prefiero|importante) que\\b|\\bapoyo\\b"
+              sample: "Chicos, a Tom lo han echado de la escuela. Me da rabia que haya sido por su acento: explica mejor que nadie. Está triste, pero me sorprende que ya haga bromas. Anoche dijo que ahora puede dormir hasta las diez. Quiero que lo llaméis esta semana, pero no habléis del trabajo si él no quiere. Lo importante es que note nuestro apoyo. ¿Quedamos todos el sábado?"
+              sample_ru: "Ребята, Тома уволили из школы. Меня злит, что из-за акцента: он объясняет лучше всех. Ему грустно, но удивительно, что он уже шутит. Вчера сказал, что теперь может спать до десяти. Хочу, чтобы вы позвонили ему на этой неделе, но не говорите о работе, если он сам не захочет. Главное, чтобы он чувствовал нашу поддержку. Соберёмся все в субботу?"
+
+  - id: quiz
+    kind: quiz
+    title: "Тест: Me alegro de que estés aquí"
+    goal: "проверить цели темы: чувства, оценки, поддержка"
+    version: 2
+    check: soft
+    allow: ["vergüenza", la, el, "lógico", a, de, digas, los, hace, da, hacer, tener, tengas, tiene, atreve, atreverse]
+    blocks:
+      - "Это тест по теме «Me alegro de que estés aquí»: пятнадцать заданий."
+      - cando:
+          - "сказать о чувстве: me alegro de que estés aquí"
+          - "оценить: es normal que tengas miedo"
+          - "сказать о случившемся: siento que haya pasado"
+          - "назвать чувства: el orgullo, la rabia, la vergüenza"
+      - write:
+          title: "Диктант"
+          skill: alegro_que
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Me alegro de que estés mejor."
+              a: "Me alegro de que estés mejor"
+              explain: "Me alegro de que estés mejor. — Рад, что тебе лучше."
+              noaudio:
+                q: "Напишите по-испански: «Рад, что тебе лучше»."
+                a: "Me alegro de que estés mejor"
+      - choose:
+          title: "Послушайте"
+          rule: none
+          items:
+            - say: "Me da rabia que no me escuches."
+              options: "Меня злит, что ты меня не слушаешь. | Меня злит, что я тебя не слышу. | Ты злишься и не слушаешь."
+              explain: "Me da rabia que…"
+              noaudio:
+                q: "Что значит «Me da rabia que no me escuches»?"
+                options: "Меня злит, что ты меня не слушаешь. | Меня злит, что я тебя не слышу. | Ты злишься и не слушаешь."
+              skill: me_pone
+            - say: "No se atreve a preguntar."
+              options: "Он не решается спросить. | Он не хочет отвечать. | Он всегда спрашивает."
+              explain: "Atreverse a — осмелиться."
+              noaudio:
+                q: "Что значит «No se atreve a preguntar»?"
+                options: "Он не решается спросить. | Он не хочет отвечать. | Он всегда спрашивает."
+              skill: sentir_vocab
+            - say: "Es una pena que se hayan ido."
+              options: "Жаль, что они ушли. | Жаль, что они уйдут. | Хорошо, что они ушли."
+              explain: "Se hayan ido — уже ушли."
+              noaudio:
+                q: "Что значит «Es una pena que se hayan ido»?"
+                options: "Жаль, что они ушли. | Жаль, что они уйдут. | Хорошо, что они ушли."
+              skill: que_hayas
+      - write:
+          title: "Вставьте форму"
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Siento que no (poder, vosotros) ___ venir."
+              a: "podáis"
+              explain: "Poder → podáis."
+              skill: alegro_que
+            - q: "Es verdad que (tener, ella) ___ razón."
+              a: tiene
+              explain: "Факт — tiene."
+              skill: es_normal_que
+            - q: "Me sorprende que ya (они) ___ terminado."
+              a: hayan
+              explain: "Han → hayan."
+              skill: que_hayas
+      - write:
+          title: "Скажите по-испански"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Мне жаль, что я опоздал(а)."
+              a: "Siento llegar tarde | Siento haber llegado tarde | Perdón por llegar tarde"
+              explain: "Siento + инфинитив."
+              skill: alegro_que
+            - q: "Нормально, что ты боишься."
+              a: "Es normal que tengas miedo | Es normal tener miedo | Es lógico que tengas miedo"
+              explain: "Es normal que + tengas."
+              skill: es_normal_que
+      - build:
+          title: "Соберите фразу"
+          skill: me_pone
+          rule: none
+          items:
+            - es: "Me pone nervioso que me miren tanto."
+              ru: "Меня нервирует, что на меня так смотрят."
+              extra: [miran]
+    quiz:
+      - q: "Mañana me voy de viaje. ¡Me hace mucha ___!"
+        options: "ilusión | vergüenza | envidia"
+        explain: "Hacer ilusión — радовать заранее."
+        skill: sentir_vocab
+      - q: "No pierdas la ___: todo irá bien."
+        options: "esperanza | lágrima | rabia"
+        explain: "Не теряй надежды."
+        skill: sentir_vocab
+      - q: "Es importante que ___ la verdad."
+        options: "digas | dices | decir"
+        explain: "Оценка + que → subjuntivo."
+        skill: es_normal_que
+      - q: "Me ___ nervioso los exámenes."
+        options: "ponen | pone | da"
+        explain: "Los exámenes — много."
+        skill: me_pone
+      - q: "«La película me decepcionó». Что он думает?"
+        options: "Ожидал лучшего. | Очень понравилась. | Испугался."
+        explain: "Decepcionar — разочаровать."
+        skill: sentir_vocab
