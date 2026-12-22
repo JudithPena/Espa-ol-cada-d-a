@@ -95,6 +95,7 @@ CAST: dict[str, tuple[str, str, str]] = {
     "Periodista": ("m", M + "@+7Hz", "periodista"),
     "Mecánico": ("m", M + "@-20Hz", "mecanico"),
     "Joaquín": ("m", M + "@-21Hz", "joaquin"),
+    "Farmacéutica": ("f", F1 + "@+5Hz", "farmaceutica"),
 }
 _SPARE = {"f": [F1, F2, F1 + "@-8Hz", F2 + "@+6Hz", F1 + "@+6Hz", F2 + "@-8Hz"],
           "m": [M, M + "@-14Hz", M + "@+8Hz", M + "@-6Hz", M + "@+14Hz"]}

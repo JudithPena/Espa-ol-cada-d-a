@@ -467,6 +467,8 @@ class Draft:
             for x in pairs:
                 es = x.split(" — ")[0]
                 L.extra["allow"] += [w.lower() for w in spanish_words(es)]
+                if m := re.fullmatch(r"(?:el|la) ([^\W\d_]+)", es.strip()):
+                    L.extra["allow"].append(morph.plural(m.group(1)).lower())
                 L.extra["allow"] += [f for w in re.findall(r"[^\W\d_]+/a\b", es) for g in morph.adjective_forms(w) for f in (g, morph.plural(g))]
             L.blocks.append({"table": {"title": get(0, "Слова к тексту"), "rows": [split(x, " — ") for x in pairs]}})
         elif word == "dialogue":
@@ -734,6 +736,16 @@ def recall_pool(number: int, drafts: dict[int, "Draft"], plan: list[tuple[int, i
 KIND = {"listen": "practice", "recall": "practice", "words": "vocab", "writing": "practice"}
 
 
+def _allowed_before(number: int) -> list[str]:
+    """Слова из allow прошлых тем B1: их ученик уже видел с переводом."""
+    out: dict[str, None] = {}
+    for p in sorted((ROOT / "content/site/units").glob("[0-9][0-9]_*.yaml")):
+        if 43 <= int(p.name[:2]) < number:
+            for m in re.finditer(r"^    allow: \[(.*)\]$", p.read_text(encoding="utf-8"), re.M):
+                out.update(dict.fromkeys(w.strip(" \"'").lower() for w in m.group(1).split(",")))
+    return [w for w in out if w]
+
+
 def compile_draft(d: Draft, drafts: dict[int, Draft]) -> str:
     u = d.unit
     recalls = [L for L in d.lessons if L.kind == "recall"]
@@ -754,10 +766,25 @@ def compile_draft(d: Draft, drafts: dict[int, Draft]) -> str:
     for L in d.lessons:
         if L.kind == "listen":
             d.train_listen(L)
+    longest = max((len(re.findall(r"\w+", b["reading"]["text"])) for L in d.lessons for b in L.blocks if isinstance(b, dict) and "reading" in b), default=0)
+    if longest < 180:
+        print(f"  в теме нет текста от 180 слов: самый длинный — {longest}")
     out = [f"id: {u['id']}", f"number: {u['number']}", f"level: {u['level']}", f"title: {q(u['title'])}", "goals:"]
     out += [f"  - {q(g)}" for g in d.goals]
     out += ["", *(f"# {ln}" for ln in d.note.strip().split("\n") if ln), f"# Карта экранов: docs/site_slide_maps/{u['number']}_{u['id']}.md", "lessons:"]
+    # Слово с переводом рядом (глоссарий, пример к карточке) остаётся разрешённым в следующих уроках темы,
+    # а в тренировках «Вспоминаем» и «На слух» — и из прошлых тем B1
+    met: list[str] = []
+    before = _allowed_before(int(u["number"]))
     for L in d.lessons:
+        if L.quiz and any(isinstance(b, dict) and ("dialogue" in b or "reading" in b) for b in L.blocks):
+            for it in L.quiz:
+                it.setdefault("free", True)
+        said = set(re.findall(r"[^\W\d_]+", json.dumps([L.blocks, L.quiz], ensure_ascii=False, default=str).lower()))
+        carry = [w for w in met + (before if L.kind in ("recall", "listen", "quiz", "practice") else []) if w in said]
+        met += [w for w in L.extra.get("allow", []) if w not in met]
+        if carry:
+            L.extra["allow"] = list(dict.fromkeys([*L.extra.get("allow", []), *carry]))
         head = {"id": L.id, "kind": KIND.get(L.kind, L.kind)}
         if L.supplemental:
             head["supplemental"] = True
@@ -774,11 +801,9 @@ def compile_draft(d: Draft, drafts: dict[int, Draft]) -> str:
             head["quiz"] = L.quiz
         asked = [re.sub(r"\W+", " ", it["q"]).strip().lower() for b in L.blocks for kind in ("choose", "write") if isinstance(b, dict) and kind in b
                  for it in b[kind]["items"] if it.get("q") and not it.get("say") and not it.get("lines")]
-        for b in L.blocks:
-            for ln in (b.get("dialogue") or {}).get("lines") or [] if isinstance(b, dict) else []:
-                who = str(ln).split(":")[0].strip()
-                if who not in CAST:
-                    print(f"  {L.id}: у персонажа {who} нет голоса в site_audio.CAST")
+        cast = {str(ln).split(":")[0].strip() for b in L.blocks if isinstance(b, dict) for ln in (b.get("dialogue") or {}).get("lines") or []}
+        for who in sorted(cast - set(CAST)):
+            print(f"  {L.id}: у персонажа {who} нет голоса в site_audio.CAST")
         for twice in {a for a in asked if asked.count(a) > 1}:
             print(f"  {L.id}: вопрос повторяется — «{twice}»")
         out.append(emit([head], 2) + "\n")
@@ -790,6 +815,9 @@ def write_skills(d: Draft):
     text = path.read_text(encoding="utf-8")
     mark = f"# Тема {d.unit['number']} — "
     text = re.sub(rf"\n{re.escape(mark)}[^\n]*\n(?:[^\n#][^\n]*\n)*", "\n", text).rstrip() + "\n"
+    taken = set(re.findall(r"^(\w+):", text, re.M))
+    if clash := [t for t, *_ in d.skills if t in taken]:
+        raise SystemExit(f"навыки уже есть в skills.yaml у другой темы: {', '.join(clash)} — выберите другие имена")
     if d.skills:
         text += f"\n{mark}{d.unit['title']}\n" + "".join(f"{t}: {{title: {q(title)}, lesson: {d.unit['id']}/{lesson}}}\n" for t, title, lesson in d.skills)
     path.write_text(text, encoding="utf-8")

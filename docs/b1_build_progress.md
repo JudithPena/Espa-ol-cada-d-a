@@ -9,8 +9,8 @@
 
 ## Сейчас
 
-- Готово тем: **5 из 25**. Уроков B1: **103**, новых слов и выражений: **218**.
-- В работе: тема 48 — Averías y chapuzas.
+- Готово тем: **7 из 25**. Уроков B1: **150**, новых слов и выражений: **331**.
+- В работе: тема 50 — ¡No corras tanto!
 
 ## Темы
 
@@ -21,9 +21,9 @@
 | 45 | ¿Qué tiempo hará? | futuro simple; `si` + настоящее → будущее; `hubo / habrá` | 21 | 43 | ✅ готово |
 | 46 | ¿Quién habrá sido? | будущее для догадки, futuro perfecto; `deber de` | 20 | 43 | ✅ готово |
 | 47 | La mudanza | дополнение впереди с повтором; `¡Vaya…!` | 23 | 60 | ✅ готово |
-| 48 | Averías y chapuzas | condicional: просьба, совет, `yo que tú` | — | — | ⏭ следующая |
-| 49 | ¡Que te mejores! | presente de subjuntivo: правильные; `que…`, `ojalá` | — | — | ⬜ не начата |
-| 50 | ¡No corras tanto! | отрицательный императив; неправильные формы subjuntivo | — | — | ⬜ не начата |
+| 48 | Averías y chapuzas | condicional: просьба, совет, `yo que tú` | 24 | 53 | ✅ готово |
+| 49 | ¡Que te mejores! | presente de subjuntivo: правильные; `que…`, `ojalá` | 23 | 60 | ✅ готово |
+| 50 | ¡No corras tanto! | отрицательный императив; неправильные формы subjuntivo | — | — | ⏭ следующая |
 | 51 | Con las manos en la masa | `se` пассивное и безличное; дроби; плод и дерево | — | — | ⬜ не начата |
 | 52 | Quiero que me ayudes | subjuntivo: желание, просьба, запрет; `dice que viene / venga` | — | — | ⬜ не начата |
 | 53 | Me alegro de que estés aquí | subjuntivo: эмоции и оценки или инфинитив | — | — | ⬜ не начата |
@@ -50,6 +50,7 @@
 | 22.12.2026 | Тема 44 «No te lo vas a creer» (19 уроков): al / sin / una vez, ponerse a, рассказ из пяти шагов; согласованное причастие в проверке слов. |
 | 22.12.2026 | Тема 45 «¿Qué tiempo hará?» (21 урок): futuro simple, si + настоящее, hubo / había / habrá. |
 | 22.12.2026 | Темы 46 «¿Quién habrá sido?» (20 уроков) и 47 «La mudanza» (23 урока): догадки, преступление и закон; порядок слов, жильё, мебель. |
+| 22.12.2026 | Темы 48 «Averías» (24 урока, с контрольной точкой 1) и 49 «¡Que te mejores!» (23 урока): condicional для просьбы и совета, estar + причастие; пожелания с que и ojalá. |
 
 ## Порядок работы над темой
 

@@ -1,0 +1,2542 @@
+id: averias
+number: 48
+level: B1
+title: "Averías — всё ломается"
+goals:
+  - "вежливо попросить мастера прийти и договориться о цене"
+  - "дать совет: «я бы на твоём месте…»"
+  - "объяснить, что сломалось и в каком всё состоянии"
+  - "понять инструкцию к прибору и отзыв о ремонте"
+
+# План B1, тема 48: condicional для просьбы, совета и мягкого мнения (B1-11), догадка о прошлом serían las cinco; estar + причастие (A2-4). В конце — контрольная точка 1 по темам 43–48.
+# Сюжет: в новой квартире Пабло ломается всё подряд, а мастер придёт «завтра».
+# Карта экранов: docs/site_slide_maps/48_averias.md
+lessons:
+  - id: grifo
+    kind: dialogue
+    title: "El fontanero viene mañana"
+    goal: "понять разговор Пабло с сантехником"
+    version: 2
+    allow: ["fontanería"]
+    vocab:
+      - "🚰 el grifo [гри́фо] — кран :: El grifo de la cocina no cierra bien. — Кухонный кран плохо закрывается."
+      - "🛠 la avería [абэри́а] — поломка, авария :: Hay una avería en el edificio. — В здании авария."
+      - "💥 estropear [эстропэа́р] — сломать, испортить {note: \"Estropearse — сломаться: se ha estropeado la nevera.\"} :: El agua ha estropeado el suelo. — Вода испортила пол."
+      - "🤷 lo que pasa es que [ло кэ па́са эс кэ] — дело в том, что :: Lo que pasa es que no tengo tiempo. — Дело в том, что у меня нет времени."
+      - "🧑‍🔧 el fontanero / la fontanera [фонтанэ́ро, фонтанэ́ра] — сантехник :: El fontanero llega a las nueve. — Сантехник придёт в девять."
+      - "🪣 el cubo [ку́бо] — ведро :: El cubo está lleno. — Ведро полное."
+      - "🧑‍💻 el técnico / la técnica [тэ́книко, тэ́кника] — мастер, техник :: El técnico no encontró nada. — Мастер ничего не нашёл."
+    blocks:
+      - "Семь утра, квартира Пабло. На кухне шум воды. Воды не должно быть слышно. Послушайте звонок."
+      - dialogue:
+          id: llamada
+          hidden: true
+          lines:
+            - "Fontanero: Fontanería Paco, dígame. | Сантехника Пако, слушаю."
+            - "Pablo: Buenos días. Tengo una avería. El grifo de la cocina no se cierra. | Доброе утро. У меня авария. Кран на кухне не закрывается."
+            - "Fontanero: ¿Y sale mucha agua? | И много воды?"
+            - "Pablo: Bastante. ¿Podría venir hoy? | Порядочно. Вы не могли бы прийти сегодня?"
+            - "Fontanero: Hoy imposible. Lo que pasa es que tengo mucho trabajo. Mañana, sin falta. | Сегодня никак. Дело в том, что у меня много работы. Завтра обязательно."
+            - "Pablo: ¡Pero el agua va a estropear el suelo! | Но вода испортит пол!"
+            - "Fontanero: Yo, en su lugar, pondría un cubo. | Я бы на вашем месте поставил ведро."
+            - "Pablo: Ya he puesto tres. | Я уже поставил три."
+            - "Fontanero: Entonces, llamaría a su madre. | Тогда я бы позвонил маме."
+            - "Pablo: ¿A qué hora vendría mañana? | А во сколько вы бы завтра пришли?"
+            - "Fontanero: Entre las ocho de la mañana y las ocho de la tarde. | Между восемью утра и восемью вечера."
+      - choose:
+          title: "Что ответил мастер?"
+          source: llamada
+          items:
+            - q: "¿Qué le pasa a Pablo?"
+              options: "No puede cerrar el agua. | No tiene agua. | Ha perdido las llaves."
+              explain: "No se cierra."
+            - q: "¿Cuándo va a ir el señor?"
+              options: "Al día siguiente. | Esa tarde. | El lunes."
+              explain: "Hoy imposible… Mañana, sin falta."
+            - q: "¿Qué no sabe Pablo?"
+              options: "A qué hora llegará. | Cómo se llama. | Cuánto cuesta el suelo."
+              explain: "Entre las ocho de la mañana y las ocho de la tarde — весь день."
+      - learn: ["el grifo", "la avería", estropear, "lo que pasa es que"]
+      - match:
+          title: "Соедините пары"
+          free: true
+          rule: none
+          pairs: ["el grifo — кран", "la avería — поломка, авария", "estropear — сломать, испортить", "lo que pasa es que — дело в том, что"]
+      - learn: ["el fontanero / la fontanera", "el cubo", "el técnico / la técnica"]
+      - match:
+          title: "Соедините пары"
+          free: true
+          rule: none
+          pairs: ["el fontanero / la fontanera — сантехник", "el cubo — ведро", "el técnico / la técnica — мастер, техник"]
+      - text:
+          id: notice
+          slide: new
+          text: "Пабло просит вежливо: _¿**Podría** venir hoy?_ А мастер советует: _Yo, en su lugar, **pondría** un cubo_. Это одна и та же форма — **condicional**, наше «бы»."
+      - choose:
+          title: "Просьба или совет?"
+          free: true
+          rule: notice
+          items:
+            - q: "¿Podría repetir su dirección?"
+              options: "Просьба. | Совет."
+              explain: "Podría…? — «не могли бы вы»."
+            - q: "Yo llamaría a otro fontanero."
+              options: "Совет. | Просьба."
+              explain: "Llamaría — «я бы позвонил»."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Ты закрыл кран? ¿Has cerrado el ___?"
+              a: grifo
+              format: "одно слово"
+              explain: "¿Has cerrado el grifo? — Ты закрыл кран?"
+            - q: "Когда починят поломку? ¿Cuándo van a arreglar la ___?"
+              a: "avería"
+              format: "одно слово"
+              explain: "¿Cuándo van a arreglar la avería? — Когда починят поломку?"
+            - q: "Дождь испортил праздник. La lluvia ___ la fiesta."
+              a: "estropeó"
+              format: "одно слово"
+              explain: "La lluvia estropeó la fiesta. — Дождь испортил праздник."
+            - q: "Ты знаешь хорошего сантехника? ¿Conoces a un buen ___?"
+              a: fontanero
+              format: "одно слово"
+              explain: "¿Conoces a un buen fontanero? — Ты знаешь хорошего сантехника?"
+            - q: "Поставь под кран ведро. Pon un ___ debajo del grifo."
+              a: cubo
+              format: "одно слово"
+              explain: "Pon un cubo debajo del grifo. — Поставь под кран ведро."
+            - q: "Нам надо вызвать мастера. Tenemos que llamar al ___."
+              a: "técnico"
+              format: "одно слово"
+              explain: "Tenemos que llamar al técnico. — Нам надо вызвать мастера."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "El grifo de la cocina no cierra bien."
+              options: "Кухонный кран плохо закрывается. | Кухонный кран новый. | На кухне нет крана."
+              explain: "El grifo de la cocina no cierra bien. — Кухонный кран плохо закрывается."
+              noaudio:
+                q: "Что значит «El grifo de la cocina no cierra bien»?"
+                options: "Кухонный кран плохо закрывается. | Кухонный кран новый. | На кухне нет крана."
+            - say: "La lluvia estropeó la fiesta."
+              options: "Дождь испортил праздник. | Во время праздника шёл дождь, но было весело. | Праздник отложили из-за дождя."
+              explain: "La lluvia estropeó la fiesta. — Дождь испортил праздник."
+              noaudio:
+                q: "Что значит «La lluvia estropeó la fiesta»?"
+                options: "Дождь испортил праздник. | Во время праздника шёл дождь, но было весело. | Праздник отложили из-за дождя."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Hay una avería en el edificio."
+              ru: "В здании авария."
+
+  - id: podria
+    kind: grammar
+    title: "¿Podría venir hoy?"
+    goal: "просить вежливо и мягко высказывать мнение"
+    version: 2
+    blocks:
+      - examples:
+          title: "Мягче, чем настоящее"
+          items:
+            - "¿**Puede** venir hoy? → ¿**Podría** venir hoy? — Можете прийти? → Не могли бы вы прийти?"
+            - "¿**Le importa** esperar? → ¿**Le importaría** esperar? — Вы не против подождать? → Вас не затруднит подождать?"
+            - "Es caro. → Yo **diría** que es caro. — Это дорого. → Я бы сказал, это дорого."
+      - table:
+          id: formas
+          title: "Окончания одни для всех глаголов"
+          rows:
+            - [yo, "llamar**ía**"]
+            - ["tú", "llamar**ías**"]
+            - ["él, ella, usted", "llamar**ía**"]
+            - [nosotros, "llamar**íamos**"]
+            - [vosotros, "llamar**íais**"]
+            - ["ellos, ustedes", "llamar**ían**"]
+      - note:
+          id: bases
+          text: "Основа та же, что у будущего: _podr**é** → podr**ía**, tendr**é** → tendr**ía**, har**é** → har**ía**, vendr**é** → vendr**ía**, dir**é** → dir**ía**_. Знаете будущее — знаете и «бы»."
+      - write:
+          title: "Поставьте в condicional"
+          skill: condicional_cortes
+          rule: bases
+          format: "одно слово"
+          items:
+            - q: "¿(Poder, usted) ___ bajar la música?"
+              a: "Podría"
+              explain: "Poder → podr- → podría."
+            - q: "Me (gustar) ___ hablar con el técnico."
+              a: "gustaría"
+              explain: "Gustaría — «мне хотелось бы»."
+            - q: "¿Le (importar) ___ volver mañana?"
+              a: "importaría"
+              explain: "Le importaría — «вас не затруднит»."
+            - q: "Yo no lo (hacer) ___ así."
+              a: "haría"
+              explain: "Hacer → har- → haría."
+              mistakes:
+                hacería: "Основа та же, что у будущего: har**é** → **haría**."
+      - choose:
+          title: "Как вежливее?"
+          skill: condicional_cortes
+          rule: formas
+          items:
+            - q: "Попросите мастера прийти сегодня."
+              options: "¿Podría venir hoy? | ¿Viene hoy o no? | Venga hoy."
+              explain: "Podría — самая вежливая форма."
+            - q: "Попросите соседа подождать минуту."
+              options: "¿Le importaría esperar un minuto? | Espere un minuto. | ¿Por qué no espera?"
+              explain: "Le importaría + инфинитив."
+      - choose:
+          title: "Послушайте"
+          skill: condicional_cortes
+          rule: formas
+          items:
+            - say: "¿Tendría un momento?"
+              options: "У вас не найдётся минутки? | У вас была минутка? | У вас будет свободный день?"
+              explain: "Tendría — вежливый вопрос."
+              noaudio:
+                q: "Что значит «¿Tendría un momento?»?"
+                options: "У вас не найдётся минутки? | У вас была минутка? | У вас будет свободный день?"
+            - say: "Yo diría que no es el grifo."
+              options: "Я бы сказал, что дело не в кране. | Я сказал, что это кран. | Скажите, где кран."
+              explain: "Yo diría — мягкое мнение."
+              noaudio:
+                q: "Что значит «Yo diría que no es el grifo»?"
+                options: "Я бы сказал, что дело не в кране. | Я сказал, что это кран. | Скажите, где кран."
+      - build:
+          title: "Соберите фразу"
+          skill: condicional_cortes
+          rule: formas
+          items:
+            - es: "¿Podría decirme cuánto cuesta?"
+              ru: "Не могли бы вы сказать, сколько это стоит?"
+              extra: [puede]
+            - es: "¿Le importaría llamar más tarde?"
+              ru: "Вас не затруднит позвонить позже?"
+              extra: [importa]
+      - write:
+          title: "Попросите вежливо"
+          skill: condicional_cortes
+          rule: formas
+          format: "фраза по-испански"
+          items:
+            - q: "Вы не могли бы мне помочь? (на «вы»)"
+              a: "¿Podría ayudarme? | ¿Me podría ayudar? | ¿Usted podría ayudarme? | ¿Podría usted ayudarme?"
+              explain: "Podría + инфинитив."
+              mistakes:
+                "¿puede ayudarme?": "Верно, но «не могли бы» мягче: ¿**Podría** ayudarme?"
+            - q: "Я хотел бы поговорить с хозяйкой."
+              a: "Me gustaría hablar con la dueña | Querría hablar con la dueña"
+              explain: "Me gustaría + инфинитив."
+      - compose:
+          title: "Звонок в мастерскую"
+          skill: condicional_cortes
+          rule: formas
+          items:
+            - q: "Не работает стиральная машина. Напишите мастеру три вежливые фразы: что случилось · когда он мог бы прийти · сколько это стоило бы."
+              format: "Buenos días. La lavadora… ¿Podría…?"
+              words: [10, 50]
+              sentences: 2
+              checks:
+                - label: "вежливая просьба"
+                  re: "\\b(podria|importaria|tendria|vendria|costaria|gustaria)\\b"
+              sample: "Buenos días. Mi lavadora no funciona desde ayer. ¿Podría venir mañana por la tarde? ¿Cuánto costaría más o menos?"
+              sample_ru: "Добрый день. Моя стиральная машина не работает со вчерашнего дня. Не могли бы вы прийти завтра после обеда? Сколько это примерно стоило бы?"
+
+  - id: vocab_luz
+    kind: vocab
+    title: "¡No hay luz!"
+    goal: "объяснить, что случилось с электричеством"
+    version: 2
+    allow: [plancha, fundido, huele, electricista, "apagón", conectar, cantante]
+    vocab:
+      - "⚡️ la electricidad [электриθида́д] — электричество :: La electricidad es cada vez más cara. — Электричество всё дороже."
+      - "🔋 eléctrico/a [эле́ктрико, эле́ктрика] — электрический :: Tengo una bicicleta eléctrica. — У меня электрический велосипед."
+      - "💡 la bombilla [бомби́йа] — лампочка :: Hay que cambiar la bombilla. — Надо поменять лампочку."
+      - "🔌 el enchufe [энчу́фэ] — розетка {note: \"Tener enchufe — «иметь блат».\"} :: El enchufe está detrás del sofá. — Розетка за диваном."
+      - "🔛 enchufar [энчуфа́р] — включить в розетку :: ¿Has enchufado la nevera? — Ты включил холодильник в розетку?"
+      - "⏏️ desenchufar [дэсэнчуфа́р] — выключить из розетки :: Desenchufa la plancha antes de salir. — Выключи утюг из розетки перед уходом."
+      - "📴 desconectar [дэсконэкта́р] — отключить; отвлечься :: Desconecta el ordenador, hay tormenta. — Отключи компьютер, гроза."
+      - "💨 el humo [у́мо] — дым :: Sale humo de la cocina. — Из кухни идёт дым."
+    blocks:
+      - "Воду Пабло победил. Вечером он включает лампу — и тут же гаснет весь этаж."
+      - learn: ["la electricidad", "eléctrico/a", "la bombilla", "el enchufe"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["la electricidad — электричество", "eléctrico/a — электрический", "la bombilla — лампочка", "el enchufe — розетка"]
+      - learn: [enchufar, desenchufar, desconectar, "el humo"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "No funciona porque no está ___. — Не работает, потому что не включён в розетку."
+              options: "enchufado | desenchufado | desconectar"
+              explain: "enchufar — включить в розетку."
+            - q: "He ___ la tele. — Я выдернул телевизор из розетки."
+              options: "desenchufado | desconectar | enchufado"
+              explain: "desenchufar — выключить из розетки."
+            - q: "En vacaciones necesito ___. — В отпуске мне надо отключиться от дел."
+              options: "desconectar | enchufado | desenchufado"
+              explain: "desconectar — отключить; отвлечься."
+            - q: "Huele a ___. — Пахнет дымом."
+              options: "humo | enchufe | bombilla"
+              explain: "el humo — дым."
+      - dialogue:
+          id: apagado
+          title: "Ана советует по телефону"
+          lines:
+            - "Ana: ¿Qué ha pasado? | Что случилось?"
+            - "Pablo: He enchufado la lámpara de la abuela y ha salido humo. | Я включил бабушкину лампу, и пошёл дым."
+            - "Ana: ¡Desenchúfala! | Выдерни её из розетки!"
+            - "Pablo: Ya la he desenchufado. Pero ahora no hay electricidad en toda la planta. | Уже выдернул. Но теперь на всём этаже нет электричества."
+            - "Ana: ¿Y has cambiado la bombilla? | А лампочку поменял?"
+            - "Pablo: La bombilla está bien. Creo que es el enchufe: está negro. | Лампочка в порядке. Думаю, дело в розетке: она чёрная."
+            - "Ana: Pues desconecta todo y llama a un electricista. | Тогда отключи всё и вызови электрика."
+            - "Pablo: ¿Conoces a alguno? | Ты знаешь какого-нибудь?"
+            - "Ana: Paco. Es fontanero, electricista y cantante. | Пако. Он сантехник, электрик и певец."
+      - choose:
+          title: "Что случилось у Пабло?"
+          source: apagado
+          skill: averias_vocab
+          items:
+            - q: "¿Qué hizo Pablo antes del apagón?"
+              options: "Enchufó una lámpara. | Cambió una bombilla. | Abrió el grifo."
+              explain: "He enchufado la lámpara de la abuela y ha salido humo."
+            - q: "¿Dónde está el problema?"
+              options: "En el enchufe. | En la bombilla. | En la nevera."
+              explain: "Creo que es el enchufe: está negro."
+            - q: "¿Qué le aconseja Ana?"
+              options: "Desconectar todo y llamar a alguien. | Comprar otra lámpara. | Llamar a los vecinos."
+              explain: "Pues desconecta todo y llama a un electricista."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "В ванной перегорела лампочка. Se ha fundido la ___ del baño."
+              a: bombilla
+              format: "одно слово"
+              explain: "Se ha fundido la bombilla del baño. — В ванной перегорела лампочка."
+            - q: "Нет ни одной свободной розетки. No hay ningún ___ libre."
+              a: enchufe
+              format: "одно слово"
+              explain: "No hay ningún enchufe libre. — Нет ни одной свободной розетки."
+            - q: "Не работает, потому что не включён в розетку. No funciona porque no está ___."
+              a: enchufado
+              format: "одно слово"
+              explain: "No funciona porque no está enchufado. — Не работает, потому что не включён в розетку."
+            - q: "Пахнет дымом. Huele a ___."
+              a: humo
+              format: "одно слово"
+              explain: "Huele a humo. — Пахнет дымом."
+      - write:
+          title: "Наоборот"
+          free: true
+          skill: averias_vocab
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Enchufar ↔ ___"
+              a: desenchufar
+              explain: "Приставка des- — обратное действие."
+            - q: "Conectar ↔ ___"
+              a: desconectar
+              explain: "Des- + conectar."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Desenchufa la plancha antes de salir."
+              options: "Выключи утюг из розетки перед уходом. | Включи утюг перед уходом. | Утюг не выключается."
+              explain: "Desenchufa la plancha antes de salir. — Выключи утюг из розетки перед уходом."
+              noaudio:
+                q: "Что значит «Desenchufa la plancha antes de salir»?"
+                options: "Выключи утюг из розетки перед уходом. | Включи утюг перед уходом. | Утюг не выключается."
+            - say: "En vacaciones necesito desconectar."
+              options: "В отпуске мне надо отключиться от дел. | В отпуске мне нужен интернет. | В отпуске у меня отключили свет."
+              explain: "En vacaciones necesito desconectar. — В отпуске мне надо отключиться от дел."
+              noaudio:
+                q: "Что значит «En vacaciones necesito desconectar»?"
+                options: "В отпуске мне надо отключиться от дел. | В отпуске мне нужен интернет. | В отпуске у меня отключили свет."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "La electricidad es cada vez más cara."
+              ru: "Электричество всё дороже."
+
+  - id: escucha_averia
+    kind: practice
+    supplemental: true
+    title: "На слух · Авария дома"
+    goal: "узнать на слух слова о воде и электричестве"
+    version: 2
+    allow: [el, libre, la, a, en]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "¿Cuándo van a arreglar la avería?"
+              options: "Когда починят поломку? | Поставь под кран ведро. | Это электрогитара."
+              explain: "¿Cuándo van a arreglar la avería? — Когда починят поломку?"
+              noaudio:
+                q: "Что значит «¿Cuándo van a arreglar la avería?»?"
+                options: "Когда починят поломку? | Поставь под кран ведро. | Это электрогитара."
+            - say: "Pon un cubo debajo del grifo."
+              options: "Поставь под кран ведро. | Ты знаешь хорошего сантехника? | Это электрогитара."
+              explain: "Pon un cubo debajo del grifo. — Поставь под кран ведро."
+              noaudio:
+                q: "Что значит «Pon un cubo debajo del grifo»?"
+                options: "Поставь под кран ведро. | Ты знаешь хорошего сантехника? | Это электрогитара."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "En vacaciones necesito desconectar."
+              q: "En vacaciones necesito ___."
+              a: desconectar
+              format: "одно слово"
+              noaudio:
+                q: "В отпуске мне надо отключиться от дел. En vacaciones necesito ___."
+                a: desconectar
+                format: "одно слово"
+              explain: "En vacaciones necesito desconectar. — В отпуске мне надо отключиться от дел."
+            - say: "No hay ningún enchufe libre."
+              q: "No hay ningún ___ libre."
+              a: enchufe
+              format: "одно слово"
+              noaudio:
+                q: "Нет ни одной свободной розетки. No hay ningún ___ libre."
+                a: enchufe
+                format: "одно слово"
+              explain: "No hay ningún enchufe libre. — Нет ни одной свободной розетки."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "¿Has cerrado el grifo?"
+              q: "Какое слово прозвучало?"
+              options: "grifo | enchufado | avería"
+              noaudio:
+                q: "Ты закрыл кран? ¿Has cerrado el ___?"
+                options: "grifo | enchufado | avería"
+              explain: "¿Has cerrado el grifo? — Ты закрыл кран?"
+            - say: "Se fue la electricidad en todo el barrio."
+              q: "Какое слово прозвучало?"
+              options: "electricidad | lo que pasa es que | desenchufado"
+              noaudio:
+                q: "Во всём районе пропало электричество. Se fue la ___ en todo el barrio."
+                options: "electricidad | lo que pasa es que | desenchufado"
+              explain: "Se fue la electricidad en todo el barrio. — Во всём районе пропало электричество."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "He desenchufado la tele."
+              options: "Я выдернул телевизор из розетки. | Ты знаешь хорошего сантехника? | Нет ни одной свободной розетки."
+              explain: "He desenchufado la tele. — Я выдернул телевизор из розетки."
+              noaudio:
+                q: "Что значит «He desenchufado la tele»?"
+                options: "Я выдернул телевизор из розетки. | Ты знаешь хорошего сантехника? | Нет ни одной свободной розетки."
+            - say: "No es caro, lo que pasa es que no me gusta."
+              options: "Это не дорого, просто мне не нравится. | Во всём районе пропало электричество. | Я выдернул телевизор из розетки."
+              explain: "No es caro, lo que pasa es que no me gusta. — Это не дорого, просто мне не нравится."
+              noaudio:
+                q: "Что значит «No es caro, lo que pasa es que no me gusta»?"
+                options: "Это не дорого, просто мне не нравится. | Во всём районе пропало электричество. | Я выдернул телевизор из розетки."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "¿Conoces a un buen fontanero?"
+              q: "¿Conoces a un buen ___?"
+              a: fontanero
+              format: "одно слово"
+              noaudio:
+                q: "Ты знаешь хорошего сантехника? ¿Conoces a un buen ___?"
+                a: fontanero
+                format: "одно слово"
+              explain: "¿Conoces a un buen fontanero? — Ты знаешь хорошего сантехника?"
+            - say: "La lluvia estropeó la fiesta."
+              q: "La lluvia ___ la fiesta."
+              a: "estropeó"
+              format: "одно слово"
+              noaudio:
+                q: "Дождь испортил праздник. La lluvia ___ la fiesta."
+                a: "estropeó"
+                format: "одно слово"
+              explain: "La lluvia estropeó la fiesta. — Дождь испортил праздник."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "¿Has enchufado la nevera?"
+              a: "¿Has enchufado la nevera?"
+              explain: "¿Has enchufado la nevera? — Ты включил холодильник в розетку?"
+              noaudio:
+                q: "Напишите по-испански: «Ты включил холодильник в розетку?»."
+                a: "¿Has enchufado la nevera?"
+            - say: "Tengo una bicicleta eléctrica."
+              a: "Tengo una bicicleta eléctrica"
+              explain: "Tengo una bicicleta eléctrica. — У меня электрический велосипед."
+              noaudio:
+                q: "Напишите по-испански: «У меня электрический велосипед»."
+                a: "Tengo una bicicleta eléctrica"
+
+  - id: en_tu_lugar
+    kind: grammar
+    title: "Yo, en tu lugar…"
+    goal: "дать совет от первого лица"
+    version: 2
+    allow: [velas, tapones, trompeta]
+    blocks:
+      - "Пабло написал в общий чат: «Нет воды, нет света, есть три ведра». Советы пришли сразу."
+      - examples:
+          title: "Советы друзей"
+          items:
+            - "**Yo, en tu lugar, llamaría** a Paco. — Я бы на твоём месте позвонил Пако."
+            - "**Yo que tú, compraría** velas. — Я бы на твоём месте купил свечи."
+            - "**Deberías** dormir en mi casa. — Тебе стоило бы переночевать у меня."
+      - note:
+          id: tres
+          text: "Все три начала значат одно: «вот что я бы сделал». После **yo, en tu lugar** и **yo que tú** — condicional **от «я»**: _yo que tú, **llamaría**_, а не _llamarías_. **Deberías** — от «ты»."
+      - choose:
+          title: "Выберите форму"
+          skill: en_tu_lugar
+          rule: tres
+          items:
+            - q: "Yo, en tu lugar, no ___ ese enchufe."
+              options: "tocaría | tocarías | tocar"
+              explain: "Действие от «я»: tocaría."
+            - q: "Yo que tú, ___ a un técnico."
+              options: "buscaría | buscarías | busco"
+              explain: "Yo → buscaría."
+            - q: "___ cerrar el agua antes de salir."
+              options: "Deberías | Debería yo | Deber"
+              explain: "Совет «тебе»: deberías."
+      - write:
+          title: "Дайте совет"
+          skill: en_tu_lugar
+          rule: tres
+          format: "одно слово"
+          items:
+            - q: "Yo que tú, (hablar) ___ con el vecino."
+              a: "hablaría"
+              explain: "Yo → hablaría."
+            - q: "Yo, en su lugar, (poner) ___ un cubo."
+              a: "pondría"
+              explain: "Poner → pondr- → pondría."
+            - q: "(Deber, tú) ___ descansar un poco."
+              a: "Deberías"
+              explain: "Tú → deberías."
+            - q: "Yo que tú, no (decir) ___ nada."
+              a: "diría"
+              explain: "Decir → dir- → diría."
+      - choose:
+          title: "Что посоветовать?"
+          skill: en_tu_lugar
+          rule: tres
+          items:
+            - lines: ["Pablo: La nevera hace un ruido horrible."]
+              q: "Посоветуйте вызвать мастера."
+              options: "Yo, en tu lugar, llamaría al técnico. | Yo, en tu lugar, llamarías al técnico. | Me gusta tu nevera."
+              explain: "Yo … llamaría."
+            - lines: ["Ana: No sé si comprar esta lámpara."]
+              q: "Отсоветуйте."
+              options: "Yo que tú, no la compraría. | Yo que tú, no la compro ayer. | Cómprala, es preciosa."
+              explain: "Yo que tú + condicional."
+      - build:
+          title: "Соберите фразу"
+          skill: en_tu_lugar
+          rule: tres
+          items:
+            - es: "Yo, en tu lugar, no esperaría hasta mañana."
+              ru: "Я бы на твоём месте не ждал до завтра."
+              extra: ["esperarías"]
+            - es: "Deberías hablar con la dueña."
+              ru: "Тебе стоило бы поговорить с хозяйкой."
+              extra: ["debería"]
+      - write:
+          title: "Скажите по-испански"
+          skill: en_tu_lugar
+          rule: tres
+          format: "фраза по-испански"
+          items:
+            - q: "Я бы на твоём месте поменял лампочку."
+              a: "Yo, en tu lugar, cambiaría la bombilla | Yo que tú, cambiaría la bombilla | En tu lugar, cambiaría la bombilla | En tu lugar, yo cambiaría la bombilla"
+              explain: "Yo, en tu lugar, + condicional."
+            - q: "Тебе стоило бы отдохнуть."
+              a: "Deberías descansar | Tú deberías descansar | Deberías descansar un poco"
+              explain: "Deberías + инфинитив."
+      - compose:
+          title: "Совет другу"
+          skill: en_tu_lugar
+          rule: tres
+          items:
+            - q: "Друг пишет: «Сосед сверху каждую ночь играет на барабане. Я не сплю неделю». Дайте два-три совета."
+              format: "Yo, en tu lugar, … Deberías…"
+              words: [10, 50]
+              sentences: 2
+              checks:
+                - label: "совет"
+                  re: "\\b(en tu lugar|que tu|deberias|podrias)\\b"
+                - label: condicional
+                  re: "\\b\\w+(ria|rias)\\b"
+              sample: "Yo, en tu lugar, hablaría con él: a lo mejor no sabe que se oye todo. También podrías comprar unos tapones. Y si no funciona, deberías aprender a tocar la trompeta."
+              sample_ru: "Я бы на твоём месте поговорил с ним: может, он не знает, что всё слышно. Ещё можно купить беруши. А если не поможет, тебе стоило бы научиться играть на трубе."
+
+  - id: vocab_oficios
+    kind: vocab
+    title: "¿Quién lo arregla?"
+    goal: "назвать мастеров и инструменты"
+    version: 2
+    allow: [fabrica, pili, electricista]
+    vocab:
+      - "🧱 el albañil / la albañil [альбаньи́ль, альбаньи́ль] — каменщик, строитель :: El albañil ha roto la pared. — Строитель сломал стену."
+      - "🪚 el carpintero / la carpintera [карпинтэ́ро, карпинтэ́ра] — столяр, плотник :: El carpintero hizo esta mesa. — Этот стол сделал столяр."
+      - "🧰 las herramientas [эррамье́нтас] — инструменты :: Las herramientas están en la caja. — Инструменты в ящике."
+      - "🔨 el clavo [кла́бо] — гвоздь :: El cuadro cuelga de un clavo. — Картина висит на гвозде."
+      - "🧱 el ladrillo [ладри́йо] — кирпич :: La casa es de ladrillo. — Дом кирпичный."
+      - "🏚 hacer reformas [аθэ́р рэфо́рмас] — делать ремонт {forms: [hace, haced, hacemos, hacen, haces, haciendo, hacéis, hacía, hacíais, hacíamos, hacían, hacías, haga, hagan, hago, haría, haríais, haríamos, harían, harías, haz, hecho, hice, hicieron, hicimos, hiciste, hicisteis, hizo]} :: Los vecinos hacen reformas. — Соседи делают ремонт."
+      - "🧠 entender de [энтэндэ́р дэ] — разбираться в {forms: [entiende de, entiendo de, entended, entendemos, entendería, entenderíais, entenderíamos, entenderían, entenderías, entendido, entendiendo, entendieron, entendimos, entendiste, entendisteis, entendió, entendéis, entendí, entendía, entendíais, entendíamos, entendían, entendías, entienda, entiendan, entiende, entienden, entiendes, entiendo]} :: No entiendo de coches. — Я не разбираюсь в машинах."
+      - "⚙️ la pieza [пье́θа] — деталь :: Falta una pieza. — Не хватает детали."
+    blocks:
+      - "Пако пришёл. Без инструментов, зато с гитарой. Оглядел кухню и сказал: «Тут нужен не я»."
+      - learn: ["el albañil / la albañil", "el carpintero / la carpintera", "las herramientas", "el clavo"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Mi abuelo era ___. — Мой дедушка был каменщиком."
+              options: "albañil | clavo | herramientas"
+              explain: "el albañil / la albañil — каменщик, строитель."
+            - q: "Necesito un ___ para la puerta. — Для двери мне нужен столяр."
+              options: "carpintero | clavo | albañil"
+              explain: "el carpintero / la carpintera — столяр, плотник."
+            - q: "¿Me dejas tus ___? — Одолжишь мне свои инструменты?"
+              options: "herramientas | carpintero | albañil"
+              explain: "las herramientas — инструменты."
+            - q: "No encuentro ni un ___. — Не могу найти ни одного гвоздя."
+              options: "clavo | herramientas | albañil"
+              explain: "el clavo — гвоздь."
+      - learn: ["el ladrillo", "hacer reformas", "entender de", "la pieza"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["el ladrillo — кирпич", "hacer reformas — делать ремонт", "entender de — разбираться в", "la pieza — деталь"]
+      - reading:
+          id: paco
+          title: "Paco lo mira"
+          text: |
+            Paco **entiende de** todo un poco. Miró el grifo y dijo: «Falta una **pieza**». Miró el enchufe y dijo: «Falta otra pieza». Miró la puerta: «Eso, un **carpintero**». Miró la pared: «Aquí, un **albañil**».
+
+            —¿Y usted qué hace? —preguntó Pablo. —Yo miro. Son treinta euros. —¿Y las **herramientas**? —En casa. Hoy solo venía a mirar. Eso sí, puso un **clavo** para el cuadro de la tía Pili. El clavo se cayó con dos **ladrillos**.
+          translation: |
+            Пако понемногу разбирается во всём. Посмотрел на кран и сказал: «Не хватает детали». Посмотрел на розетку: «Не хватает ещё одной детали». Посмотрел на дверь: «Это к столяру». Посмотрел на стену: «А тут нужен каменщик».
+
+            — А вы что делаете? — спросил Пабло. — Я смотрю. Тридцать евро. — А инструменты? — Дома. Сегодня я приходил только посмотреть. Зато он вбил гвоздь для картины тёти Пили. Гвоздь выпал вместе с двумя кирпичами.
+      - choose:
+          title: "Что сделал Пако?"
+          source: paco
+          skill: averias_vocab
+          items:
+            - q: "¿Qué arregló Paco?"
+              options: "Nada. | El grifo. | El enchufe."
+              explain: "Miró todo y no arregló nada: «Hoy solo venía a mirar»."
+            - q: "¿Por qué no traía herramientas?"
+              options: "Solo quería ver la avería. | Las había perdido. | No entiende de grifos."
+              explain: "Hoy solo venía a mirar."
+            - q: "¿Qué pasó con el clavo?"
+              options: "Se cayó con parte de la pared. | Se perdió. | No era necesario."
+              explain: "El clavo se cayó con dos ladrillos."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Одолжишь мне свои инструменты? ¿Me dejas tus ___?"
+              a: herramientas
+              format: "одно слово"
+              explain: "¿Me dejas tus herramientas? — Одолжишь мне свои инструменты?"
+            - q: "Не могу найти ни одного гвоздя. No encuentro ni un ___."
+              a: clavo
+              format: "одно слово"
+              explain: "No encuentro ni un clavo. — Не могу найти ни одного гвоздя."
+            - q: "Моя сестра разбирается в компьютерах. Mi hermana ___ ordenadores."
+              a: "entiende de | sabe de"
+              format: "выражение: 2 слова"
+              explain: "Mi hermana entiende de ordenadores. — Моя сестра разбирается в компьютерах."
+            - q: "Такую деталь больше не выпускают. Esta ___ ya no se fabrica."
+              a: pieza
+              format: "одно слово"
+              explain: "Esta pieza ya no se fabrica. — Такую деталь больше не выпускают."
+      - sort:
+          title: "Кого позвать?"
+          free: true
+          skill: averias_vocab
+          rule: none
+          groups:
+            "el fontanero": ["el grifo no cierra", "hay agua en el suelo"]
+            "el carpintero": ["la puerta no cierra", "la mesa está rota"]
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "El carpintero hizo esta mesa."
+              options: "Этот стол сделал столяр. | Столяр купил этот стол. | Столяр сломал этот стол."
+              explain: "El carpintero hizo esta mesa. — Этот стол сделал столяр."
+              noaudio:
+                q: "Что значит «El carpintero hizo esta mesa»?"
+                options: "Этот стол сделал столяр. | Столяр купил этот стол. | Столяр сломал этот стол."
+            - say: "Los vecinos hacen reformas."
+              options: "Соседи делают ремонт. | Соседи продают квартиру. | Соседи переезжают."
+              explain: "Los vecinos hacen reformas. — Соседи делают ремонт."
+              noaudio:
+                q: "Что значит «Los vecinos hacen reformas»?"
+                options: "Соседи делают ремонт. | Соседи продают квартиру. | Соседи переезжают."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "El albañil ha roto la pared."
+              ru: "Строитель сломал стену."
+
+  - id: repaso_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · гром · ящик"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [el, la, a, de, en]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Necesito tranquilidad para trabajar."
+              options: "Для работы мне нужен покой. | Жильё в Мадриде очень дорогое. | Поставь стаканы на стол."
+              explain: "Necesito tranquilidad para trabajar. — Для работы мне нужен покой."
+              noaudio:
+                q: "Что значит «Necesito tranquilidad para trabajar»?"
+                options: "Для работы мне нужен покой. | Жильё в Мадриде очень дорогое. | Поставь стаканы на стол."
+            - say: "En el Caribe hay huracanes cada otoño."
+              options: "На Карибах ураганы бывают каждую осень. | На пляже дует сильный ветер. | Мы услышали очень сильный раскат грома."
+              explain: "En el Caribe hay huracanes cada otoño. — На Карибах ураганы бывают каждую осень."
+              noaudio:
+                q: "Что значит «En el Caribe hay huracanes cada otoño»?"
+                options: "На Карибах ураганы бывают каждую осень. | На пляже дует сильный ветер. | Мы услышали очень сильный раскат грома."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Мы услышали очень сильный раскат грома. Oímos un ___ muy fuerte."
+              a: trueno
+              format: "одно слово, начинается на «t…»"
+              explain: "Oímos un trueno muy fuerte. — Мы услышали очень сильный раскат грома."
+            - q: "Ложки в ящике. Las cucharas están en el ___."
+              a: "cajón"
+              format: "одно слово, начинается на «c…»"
+              explain: "Las cucharas están en el cajón. — Ложки в ящике."
+            - q: "Поставь стаканы на стол. ___ los vasos en la mesa."
+              a: "Coloca"
+              format: "одно слово, начинается на «c…»"
+              explain: "Coloca los vasos en la mesa. — Поставь стаканы на стол."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "La vivienda es muy cara en Madrid."
+              ru: "Жильё в Мадриде очень дорогое."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "В раковине полно тарелок. El ___ está lleno de platos."
+              a: fregadero
+              format: "одно слово, начинается на «f…»"
+              explain: "El fregadero está lleno de platos. — В раковине полно тарелок."
+            - q: "На пляже дует сильный ветер. ___ mucho viento en la playa."
+              a: "Sopla"
+              format: "одно слово, начинается на «s…»"
+              explain: "Sopla mucho viento en la playa. — На пляже дует сильный ветер."
+            - q: "Перед рассветом на улице никого. De ___ no hay nadie en la calle."
+              a: madrugada
+              format: "одно слово, начинается на «m…»"
+              explain: "De madrugada no hay nadie en la calle. — Перед рассветом на улице никого."
+            - q: "У тебя очень уютный дом. Tu casa es muy ___."
+              a: acogedora
+              format: "одно слово, начинается на «a…»"
+              explain: "Tu casa es muy acogedora. — У тебя очень уютный дом."
+
+  - id: instrucciones
+    kind: reading
+    title: "Antes de usar la cafetera"
+    goal: "понять инструкцию и выполнить её по порядку"
+    version: 2
+    allow: [la, cucharada, cucharadas, pulsar, pulse, tapa, tapas, el, "jabón", jabones, "botón", botones, uso, usos, elija, metal, metales, secar, sirve, aurora, "japonés", "máquina"]
+    vocab:
+      - "☕️ la cafetera [кафэтэ́ра] — кофеварка :: La cafetera está encendida. — Кофеварка включена."
+      - "📖 la instrucción [инструкθьо́н] — инструкция, указание {note: \"Обычно во множественном: las instrucciones.\"} :: Lee las instrucciones antes de empezar. — Прочитай инструкцию, прежде чем начать."
+      - "🎯 se utiliza para [сэ утили́θа па́ра] — используется для :: Se utiliza para limpiar el metal. — Используется для чистки металла."
+      - "⏲ programar [програма́р] — программировать, настраивать :: Programa la lavadora para las siete. — Поставь стирку на семь."
+    blocks:
+      - "Тётя Пили прислала подарок на новоселье: кофеварку. К ней — инструкция на сорока языках."
+      - learn: ["la cafetera", "la instrucción", "se utiliza para", programar]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs:
+            - "la cafetera — кофеварка"
+            - "la instrucción — инструкция, указание"
+            - "se utiliza para — используется для"
+            - "programar — программировать, настраивать"
+      - reading:
+          id: manual
+          title: "Cafetera Aurora 3000"
+          text: |
+            **Antes del primer uso.** Lea las **instrucciones**. Lave la **cafetera** con agua caliente, sin jabón. Déjela secar una noche.
+
+            **Para hacer café.** Primero, llene de agua la parte de abajo. Después, ponga el café: una cucharada por taza. Cierre bien la tapa. Enchufe la cafetera y pulse el botón rojo. El botón verde **se utiliza para** calentar la leche. No los pulse a la vez.
+
+            **Por la noche.** Usted puede **programar** la cafetera. Elija la hora y espere tres segundos. A la mañana siguiente, el café estará listo y la cafetera le dará los buenos días en cinco idiomas.
+
+            **Problemas.** Si no sale café, falta agua. Si sale agua, falta café. Si sale humo, desenchufe la máquina y salga de la cocina.
+          translation: |
+            Перед первым использованием. Прочитайте инструкцию. Вымойте кофеварку горячей водой без мыла. Дайте ей сохнуть ночь.
+
+            Чтобы сварить кофе. Сначала налейте воду в нижнюю часть. Потом насыпьте кофе: одна ложка на чашку. Плотно закройте крышку. Включите кофеварку в розетку и нажмите красную кнопку. Зелёная кнопка нужна, чтобы греть молоко. Не нажимайте обе сразу.
+
+            На ночь. Кофеварку можно запрограммировать. Выберите время и подождите три секунды. Утром кофе будет готов, а кофеварка пожелает вам доброго утра на пяти языках.
+
+            Неполадки. Если кофе не идёт — нет воды. Если идёт вода — нет кофе. Если идёт дым, выдерните машину из розетки и выйдите из кухни.
+      - table:
+          title: "Слова к инструкции"
+          rows:
+            - ["la cucharada", "столовая ложка"]
+            - [pulsar, "нажать"]
+            - [pulse, "нажмите"]
+            - ["la tapa", "крышка"]
+            - ["el jabón", "мыло"]
+            - ["el botón", "кнопка"]
+            - ["el uso", "использование"]
+            - [elija, "выберите"]
+            - ["el metal", "металл"]
+      - choose:
+          title: "Что написано в инструкции?"
+          source: manual
+          skill: averias_vocab
+          items:
+            - q: "¿Con qué se lava la cafetera?"
+              options: "Con agua caliente. | Con agua y jabón. | No se lava."
+              explain: "Lave la cafetera con agua caliente, sin jabón."
+            - q: "¿Para qué sirve el botón verde?"
+              options: "Para la leche. | Para el café. | Para apagarla."
+              explain: "El botón verde se utiliza para calentar la leche."
+            - q: "¿Qué hay que hacer si solo sale agua?"
+              options: "Poner café. | Poner más agua. | Salir de la cocina."
+              explain: "Si sale agua, falta café."
+            - q: "¿Qué hace la cafetera por la mañana?"
+              options: "Saluda. | Lava las tazas. | Llama por teléfono."
+              explain: "Le dará los buenos días en cinco idiomas."
+      - choose:
+          title: "В каком порядке?"
+          free: true
+          skill: averias_vocab
+          rule: none
+          items:
+            - q: "Что нужно сделать раньше всего?"
+              options: "Llenar de agua la parte de abajo. | Pulsar el botón rojo. | Cerrar la tapa."
+              explain: "Primero, llene de agua la parte de abajo."
+            - q: "Что — сразу после кофе?"
+              options: "Cerrar bien la tapa. | Calentar la leche. | Lavar la cafetera."
+              explain: "Ponga el café… Cierre bien la tapa."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Я разбил мамину кофеварку. He roto la ___ de mi madre."
+              a: cafetera
+              format: "одно слово"
+              explain: "He roto la cafetera de mi madre. — Я разбил мамину кофеварку."
+            - q: "Инструкция на японском. Las ___ están en japonés."
+              a: instrucciones
+              format: "одно слово"
+              explain: "Las instrucciones están en japonés. — Инструкция на японском."
+            - q: "Эта кнопка служит, чтобы остановить машину. Este botón ___ parar la máquina."
+              a: "se utiliza para | sirve para"
+              format: "выражение: 3 слова"
+              explain: "Este botón se utiliza para parar la máquina. — Эта кнопка служит, чтобы остановить машину."
+            - q: "Я не умею настраивать телевизор. No sé ___ la tele."
+              a: programar
+              format: "одно слово"
+              explain: "No sé programar la tele. — Я не умею настраивать телевизор."
+      - write:
+          title: "Для чего это?"
+          free: true
+          skill: averias_vocab
+          rule: none
+          format: "se utiliza para…"
+          items:
+            - q: "El cuchillo se utiliza ___ cortar."
+              a: para
+              explain: "Se utiliza para + инфинитив."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "La cafetera está encendida."
+              options: "Кофеварка включена. | Кофеварка сломана. | Кофеварка стоит на плите."
+              explain: "La cafetera está encendida. — Кофеварка включена."
+              noaudio:
+                q: "Что значит «La cafetera está encendida»?"
+                options: "Кофеварка включена. | Кофеварка сломана. | Кофеварка стоит на плите."
+            - say: "Programa la lavadora para las siete."
+              options: "Поставь стирку на семь. | Стиральная машина закончит в семь. | В семь я включу стиральную машину сам."
+              explain: "Programa la lavadora para las siete. — Поставь стирку на семь."
+              noaudio:
+                q: "Что значит «Programa la lavadora para las siete»?"
+                options: "Поставь стирку на семь. | Стиральная машина закончит в семь. | В семь я включу стиральную машину сам."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Se utiliza para limpiar el metal."
+              ru: "Используется для чистки металла."
+
+  - id: vocab_aparatos
+    kind: vocab
+    title: "Una especie de…"
+    goal: "описать прибор, названия которого не знаете"
+    version: 2
+    allow: [secar, tuesta, aparato, visita, pili, la, el]
+    vocab:
+      - "🧺 el electrodoméstico [электродомэ́стико] — бытовой прибор :: Venden electrodomésticos baratos. — Там продают недорогую бытовую технику."
+      - "🍞 la tostadora [тостадо́ра] — тостер :: La tostadora quema el pan. — Тостер сжигает хлеб."
+      - "🌬 el secador [сэкадо́р] — фен; сушилка :: El secador hace mucho ruido. — Фен очень шумит."
+      - "📡 la antena [антэ́на] — антенна :: La antena está en el tejado. — Антенна на крыше."
+      - "🔧 instalar [инстала́р] — установить :: Van a instalar una alarma. — Собираются установить сигнализацию."
+      - "🏗 la instalación [инсталаθьо́н] — установка; оборудование, проводка :: La instalación es gratis. — Установка бесплатная."
+      - "🌀 una especie de [у́на эспэ́θье дэ] — что-то вроде :: Es una especie de silla. — Это что-то вроде стула."
+      - "👍 práctico/a [пра́ктико, пра́ктика] — практичный, удобный :: Es un regalo muy práctico. — Это очень практичный подарок."
+    blocks:
+      - "У тёти Пили много техники. Половину она уже отдала племяннику."
+      - learn: ["el electrodoméstico", "la tostadora", "el secador", "la antena"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["el electrodoméstico — бытовой прибор", "la tostadora — тостер", "el secador — фен; сушилка", "la antena — антенна"]
+      - learn: [instalar, "la instalación", "una especie de", "práctico/a"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "¿Quién te ___ la antena? — Кто тебе установил антенну?"
+              options: "instaló | antena | secador"
+              explain: "instalar — установить."
+            - q: "La ___ eléctrica es muy vieja. — Электропроводка очень старая."
+              options: "instalación | electrodoméstico | secador"
+              explain: "la instalación — установка; оборудование, проводка."
+            - q: "Llevaba ___ sombrero. — На нём было что-то вроде шляпы."
+              options: "una especie de | secador | electrodoméstico"
+              explain: "una especie de — что-то вроде."
+            - q: "Esta mochila es fea, pero ___. — Рюкзак некрасивый, но удобный."
+              options: "práctica | antena | electrodoméstico"
+              explain: "práctico/a — практичный, удобный."
+      - dialogue:
+          id: pili
+          title: "Подарок тёти Пили"
+          lines:
+            - "Pablo: Tía, ¿qué es esto? | Тётя, что это?"
+            - "Señora: Es una especie de tostadora, pero también es radio. | Это что-то вроде тостера, но ещё и радио."
+            - "Pablo: ¿Y esa antena? | А антенна зачем?"
+            - "Señora: Para oír las noticias mientras se hace el pan. Es muy práctico. | Чтобы слушать новости, пока жарится хлеб. Очень практично."
+            - "Pablo: ¿Funciona? | Работает?"
+            - "Señora: La radio, no. Y la tostadora, tampoco. Pero es muy bonita. | Радио — нет. И тостер тоже. Зато красивый."
+            - "Pablo: ¿Y quién lo instala? | А кто его установит?"
+            - "Señora: ¡Paco! La instalación es gratis. Lo caro es la visita. | Пако! Установка бесплатная. Дорогой только визит."
+      - choose:
+          title: "Что подарила тётя?"
+          source: pili
+          skill: averias_vocab
+          items:
+            - q: "¿Qué hace el aparato?"
+              options: "Nada: está roto. | Solo tuesta pan. | Solo pone música."
+              explain: "La radio, no. Y la tostadora, tampoco."
+            - q: "¿Para qué es la antena?"
+              options: "Para la radio. | Para el pan. | Para colgarla."
+              explain: "Para oír las noticias mientras se hace el pan."
+            - q: "¿Qué hay que pagar?"
+              options: "La visita de Paco. | La instalación. | El aparato."
+              explain: "La instalación es gratis. Lo caro es la visita."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Холодильник — бытовой прибор. La nevera es un ___."
+              a: "electrodoméstico"
+              format: "одно слово"
+              explain: "La nevera es un electrodoméstico. — Холодильник — бытовой прибор."
+            - q: "В гостинице есть фен? ¿Hay ___ en el hotel?"
+              a: secador
+              format: "одно слово"
+              explain: "¿Hay secador en el hotel? — В гостинице есть фен?"
+            - q: "Кто тебе установил антенну? ¿Quién te ___ la antena?"
+              a: "instaló | ha instalado"
+              format: "одно слово"
+              explain: "¿Quién te instaló la antena? — Кто тебе установил антенну?"
+            - q: "Рюкзак некрасивый, но удобный. Esta mochila es fea, pero ___."
+              a: "práctica"
+              format: "одно слово"
+              explain: "Esta mochila es fea, pero práctica. — Рюкзак некрасивый, но удобный."
+      - choose:
+          title: "Что это?"
+          free: true
+          skill: averias_vocab
+          rule: none
+          items:
+            - q: "Es una especie de armario, pero hace frío dentro."
+              options: "La nevera. | La tostadora. | El secador."
+              explain: "Холодный шкаф — la nevera."
+            - q: "Se utiliza para secar el pelo."
+              options: "El secador. | La antena. | La cafetera."
+              explain: "Сушить волосы — el secador."
+      - write:
+          title: "Объясните без названия"
+          free: true
+          skill: averias_vocab
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Это что-то вроде стола."
+              a: "Es una especie de mesa | Esto es una especie de mesa"
+              explain: "Es una especie de + существительное."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "El viento ha tirado la antena."
+              options: "Ветер повалил антенну. | Антенну установили на крыше. | Антенна старая, но работает."
+              explain: "El viento ha tirado la antena. — Ветер повалил антенну."
+              noaudio:
+                q: "Что значит «El viento ha tirado la antena»?"
+                options: "Ветер повалил антенну. | Антенну установили на крыше. | Антенна старая, но работает."
+            - say: "La instalación eléctrica es muy vieja."
+              options: "Электропроводка очень старая. | Электропроводку поменяли в прошлом году. | Установка стоит дорого."
+              explain: "La instalación eléctrica es muy vieja. — Электропроводка очень старая."
+              noaudio:
+                q: "Что значит «La instalación eléctrica es muy vieja»?"
+                options: "Электропроводка очень старая. | Электропроводку поменяли в прошлом году. | Установка стоит дорого."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Llevaba una especie de sombrero."
+              ru: "На нём было что-то вроде шляпы."
+
+  - id: esta_roto
+    kind: grammar
+    title: "Está roto, está arreglado"
+    goal: "сказать, в каком всё состоянии"
+    version: 2
+    allow: [cortada, luces, cortinas, pintadas, quemado, la, el]
+    blocks:
+      - compare:
+          id: hecho_estado
+          title: "Событие и состояние"
+          cards:
+            - head: "что случилось"
+              say: false
+              label: haber
+              tone: blue
+              ex: ["**Se ha roto** la silla. — Стул сломался.", "**Han abierto** la tienda. — Магазин открыли."]
+            - head: "что теперь видно"
+              say: false
+              label: estar
+              tone: sun
+              ex: ["La silla **está rota**. — Стул сломан.", "La tienda **está abierta**. — Магазин открыт."]
+      - note:
+          id: concordar
+          text: "После **estar** причастие ведёт себя как прилагательное: _el grifo está rot**o**, la lámpara está rot**a**, las luces están apagad**as**_. После **haber** оно не меняется: _han apagad**o** las luces_."
+      - choose:
+          title: "Выберите форму"
+          skill: estar_participio
+          rule: concordar
+          items:
+            - q: "Las ventanas están ___."
+              options: "cerradas | cerrado | cerrada"
+              explain: "Las ventanas → cerradas."
+            - q: "El agua está ___ desde ayer."
+              options: "cortada | cortado | cortadas"
+              explain: "El agua — женский род: cortada."
+            - q: "Han ___ la avería."
+              options: "arreglado | arreglada | arregladas"
+              explain: "После haber форма одна: arreglado."
+      - write:
+          title: "Опишите квартиру"
+          skill: estar_participio
+          rule: concordar
+          format: "причастие"
+          items:
+            - q: "La puerta está (abrir) ___."
+              a: abierta
+              explain: "Abrir → abierto → abierta."
+              mistakes:
+                abrida: "Причастие неправильное: abierto → **abierta**."
+            - q: "Los cajones están (romper) ___."
+              a: rotos
+              explain: "Romper → roto → rotos."
+            - q: "La cafetera está (enchufar) ___."
+              a: enchufada
+              explain: "La cafetera → enchufada."
+            - q: "Todo está (apagar) ___."
+              a: apagado
+              explain: "Todo → apagado."
+      - write:
+          title: "Событие → состояние"
+          skill: estar_participio
+          rule: hecho_estado
+          format: "вся фраза"
+          items:
+            - q: "Se ha roto el grifo. → Ahora…"
+              a: "El grifo está roto | Ahora el grifo está roto | Está roto el grifo"
+              explain: "El grifo está roto."
+            - q: "Han pintado las paredes. → Ahora…"
+              a: "Las paredes están pintadas | Ahora las paredes están pintadas | Están pintadas las paredes"
+              explain: "Las paredes → pintadas."
+      - choose:
+          title: "Событие или состояние?"
+          skill: estar_participio
+          rule: hecho_estado
+          items:
+            - say: "La luz está apagada."
+              options: "Свет выключен. | Свет выключают. | Свет выключился сам."
+              explain: "Está + причастие — состояние."
+              noaudio:
+                q: "Что значит «La luz está apagada»?"
+                options: "Свет выключен. | Свет выключают. | Свет выключился сам."
+            - say: "Se ha estropeado la lavadora."
+              options: "Стиральная машина сломалась. | Стиральная машина починена. | Стиральную машину продали."
+              explain: "Se ha estropeado — что случилось."
+              noaudio:
+                q: "Что значит «Se ha estropeado la lavadora»?"
+                options: "Стиральная машина сломалась. | Стиральная машина починена. | Стиральную машину продали."
+      - build:
+          title: "Соберите фразу"
+          skill: estar_participio
+          rule: concordar
+          items:
+            - es: "Los platos ya están lavados."
+              ru: "Посуда уже вымыта."
+              extra: [lavado]
+            - es: "El enchufe está quemado."
+              ru: "Розетка сгорела."
+              extra: [quemada]
+      - compose:
+          title: "До прихода мастера"
+          skill: estar_participio
+          rule: concordar
+          items:
+            - q: "Опишите комнату после урагана, соседского кота или детского праздника: четыре вещи и их состояние."
+              format: "La ventana está… Los libros están…"
+              words: [12, 55]
+              sentences: 3
+              checks:
+                - label: "estar + причастие"
+                  re: "\\b(esta|estan) \\w*(ado|ada|ados|adas|ido|ida|idos|idas|to|ta|tos|tas)\\b"
+              sample: "La ventana está rota y las cortinas están mojadas. Los libros están tirados por el suelo. El florero está roto. Solo el gato está muy tranquilo."
+              sample_ru: "Окно разбито, шторы мокрые. Книги валяются на полу. Ваза разбита. Только кот совершенно спокоен."
+
+  - id: escucha_aparatos
+    kind: practice
+    supplemental: true
+    title: "На слух · Мастера и техника"
+    goal: "узнать на слух слова о мастерах, инструментах и приборах"
+    version: 2
+    allow: [fabrica, la, el, a, de, en, clavo]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Vamos a hacer reformas en la cocina."
+              options: "Мы собираемся делать ремонт на кухне. | Моя сестра разбирается в компьютерах. | На нём было что-то вроде шляпы."
+              explain: "Vamos a hacer reformas en la cocina. — Мы собираемся делать ремонт на кухне."
+              noaudio:
+                q: "Что значит «Vamos a hacer reformas en la cocina»?"
+                options: "Мы собираемся делать ремонт на кухне. | Моя сестра разбирается в компьютерах. | На нём было что-то вроде шляпы."
+            - say: "Pon el pan en la tostadora."
+              options: "Положи хлеб в тостер. | Мой дедушка был каменщиком. | Для двери мне нужен столяр."
+              explain: "Pon el pan en la tostadora. — Положи хлеб в тостер."
+              noaudio:
+                q: "Что значит «Pon el pan en la tostadora»?"
+                options: "Положи хлеб в тостер. | Мой дедушка был каменщиком. | Для двери мне нужен столяр."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Detrás del papel hay ladrillos."
+              q: "Detrás del papel hay ___."
+              a: ladrillos
+              format: "одно слово"
+              noaudio:
+                q: "За обоями кирпичи. Detrás del papel hay ___."
+                a: ladrillos
+                format: "одно слово"
+              explain: "Detrás del papel hay ladrillos. — За обоями кирпичи."
+            - say: "Mi hermana entiende de ordenadores."
+              q: "Mi hermana ___ ordenadores."
+              a: "entiende de"
+              format: "выражение: 2 слова"
+              noaudio:
+                q: "Моя сестра разбирается в компьютерах. Mi hermana ___ ordenadores."
+                a: "entiende de | sabe de"
+                format: "выражение: 2 слова"
+              explain: "Mi hermana entiende de ordenadores. — Моя сестра разбирается в компьютерах."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "Necesito un carpintero para la puerta."
+              q: "Какое слово прозвучало?"
+              options: "carpintero | albañil | electrodoméstico"
+              noaudio:
+                q: "Для двери мне нужен столяр. Necesito un ___ para la puerta."
+                options: "carpintero | albañil | electrodoméstico"
+              explain: "Necesito un carpintero para la puerta. — Для двери мне нужен столяр."
+            - say: "¿Me dejas tus herramientas?"
+              q: "Какое слово прозвучало?"
+              options: "herramientas | hacer reformas | una especie de"
+              noaudio:
+                q: "Одолжишь мне свои инструменты? ¿Me dejas tus ___?"
+                options: "herramientas | hacer reformas | una especie de"
+              explain: "¿Me dejas tus herramientas? — Одолжишь мне свои инструменты?"
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "No encuentro ni un clavo."
+              options: "Не могу найти ни одного гвоздя. | Такую деталь больше не выпускают. | Рюкзак некрасивый, но удобный."
+              explain: "No encuentro ni un clavo. — Не могу найти ни одного гвоздя."
+              noaudio:
+                q: "Что значит «No encuentro ni un clavo»?"
+                options: "Не могу найти ни одного гвоздя. | Такую деталь больше не выпускают. | Рюкзак некрасивый, но удобный."
+            - say: "Llevaba una especie de sombrero."
+              options: "На нём было что-то вроде шляпы. | Не могу найти ни одного гвоздя. | Одолжишь мне свои инструменты?"
+              explain: "Llevaba una especie de sombrero. — На нём было что-то вроде шляпы."
+              noaudio:
+                q: "Что значит «Llevaba una especie de sombrero»?"
+                options: "На нём было что-то вроде шляпы. | Не могу найти ни одного гвоздя. | Одолжишь мне свои инструменты?"
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Esta pieza ya no se fabrica."
+              q: "Esta ___ ya no se fabrica."
+              a: pieza
+              format: "одно слово"
+              noaudio:
+                q: "Такую деталь больше не выпускают. Esta ___ ya no se fabrica."
+                a: pieza
+                format: "одно слово"
+              explain: "Esta pieza ya no se fabrica. — Такую деталь больше не выпускают."
+            - say: "Esta mochila es fea, pero práctica."
+              q: "Esta mochila es fea, pero ___."
+              a: "práctica"
+              format: "одно слово"
+              noaudio:
+                q: "Рюкзак некрасивый, но удобный. Esta mochila es fea, pero ___."
+                a: "práctica"
+                format: "одно слово"
+              explain: "Esta mochila es fea, pero práctica. — Рюкзак некрасивый, но удобный."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "El albañil ha roto la pared."
+              a: "El albañil ha roto la pared"
+              explain: "El albañil ha roto la pared. — Строитель сломал стену."
+              noaudio:
+                q: "Напишите по-испански: «Строитель сломал стену»."
+                a: "El albañil ha roto la pared"
+            - say: "El carpintero hizo esta mesa."
+              a: "El carpintero hizo esta mesa"
+              explain: "El carpintero hizo esta mesa. — Этот стол сделал столяр."
+              noaudio:
+                q: "Напишите по-испански: «Этот стол сделал столяр»."
+                a: "El carpintero hizo esta mesa"
+
+  - id: vocab_apagon
+    kind: vocab
+    title: "A la luz de las velas"
+    goal: "рассказать, как вы пережили вечер без света"
+    version: 2
+    allow: [la, "compañía", "compañías", protestar, general, sistema, aparato, mechero, velas, el]
+    vocab:
+      - "🕯 la vela [бэ́ла] — свеча :: Encendimos diez velas. — Мы зажгли десять свечей."
+      - "🔥 la cerilla [θэри́йа] — спичка :: ¿Tienes cerillas? — У тебя есть спички?"
+      - "🪔 el encendedor [энθэндэдо́р] — зажигалка {note: \"В Испании чаще говорят el mechero.\"} :: El encendedor no funciona. — Зажигалка не работает."
+      - "🎬 la situación [ситуаθьо́н] — ситуация :: Es una situación difícil. — Это трудная ситуация."
+      - "📉 fallar [файа́р] — подвести, дать сбой :: Me ha fallado el ordenador. — Компьютер меня подвёл."
+      - "🐞 el fallo [фа́йо] — сбой, ошибка :: Es un fallo del sistema. — Это сбой системы."
+      - "🗑 inútil [ину́тиль] — бесполезный :: Es un aparato inútil. — Это бесполезный прибор."
+      - "✅ solucionar [солуθьона́р] — решить, уладить :: Han solucionado el problema. — Проблему решили."
+    blocks:
+      - "Девять вечера. Света нет во всём доме. Соседи собираются в квартире Пабло: у него сосед Рубен и три вида спичек."
+      - learn: ["la vela", "la cerilla", "el encendedor", "la situación"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Cenamos a la luz de las ___. — Мы ужинали при свечах."
+              options: "velas | encendedor | cerilla"
+              explain: "la vela — свеча."
+            - q: "Solo queda una ___. — Осталась одна спичка."
+              options: "cerilla | velas | situación"
+              explain: "la cerilla — спичка."
+            - q: "Perdí mi ___ en el tren. — Я потерял зажигалку в поезде."
+              options: "encendedor | cerilla | velas"
+              explain: "el encendedor — зажигалка."
+            - q: "¡Qué ___ tan rara! — Какая странная ситуация!"
+              options: "situación | cerilla | velas"
+              explain: "la situación — ситуация."
+      - learn: [fallar, "el fallo", "inútil", solucionar]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["fallar — подвести, дать сбой", "el fallo — сбой, ошибка", "inútil — бесполезный", "solucionar — решить, уладить"]
+      - reading:
+          id: noche
+          title: "La mejor noche del edificio"
+          text: |
+            A las nueve **falló** la luz en todo el edificio. Llamamos a la compañía: «Es un **fallo** general. Esperen». Era **inútil** protestar. Rubén trajo **velas**; Rosa, vino; y Joaquín, una tortilla enorme.
+
+            Al principio la **situación** era un poco rara: diez vecinos en una cocina con un grifo roto. A las diez ya cantábamos. A las doce **solucionaron** la avería y volvió la luz. Nos miramos todos en silencio. Entonces Rosa se levantó… y la apagó.
+          translation: |
+            В девять во всём доме пропал свет. Мы позвонили в компанию: «Это общий сбой. Ждите». Протестовать было бесполезно. Рубен принёс свечи, Роса — вино, а Хоакин — огромную тортилью.
+
+            Сначала ситуация была немного странная: десять соседей на кухне со сломанным краном. В десять мы уже пели. В двенадцать аварию устранили, и свет вернулся. Мы молча переглянулись. Тогда Роса встала… и выключила его.
+      - table:
+          title: "Слова к рассказу"
+          rows:
+            - ["la compañía", "компания"]
+            - [protestar, "протестовать"]
+            - [general, "общий"]
+      - choose:
+          title: "Как прошёл вечер?"
+          source: noche
+          skill: averias_vocab
+          items:
+            - q: "¿Por qué no había luz?"
+              options: "Por un problema de la compañía. | Por la lámpara de Pablo. | Por la tormenta."
+              explain: "«Es un fallo general. Esperen»."
+            - q: "¿Qué hacían los vecinos a las diez?"
+              options: "Cantaban. | Dormían. | Protestaban."
+              explain: "A las diez ya cantábamos."
+            - q: "¿Por qué apagó Rosa la luz?"
+              options: "Estaban muy a gusto así. | Quería dormir. | Tenía miedo del fuego."
+              explain: "Вечер при свечах всем понравился."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Мы ужинали при свечах. Cenamos a la luz de las ___."
+              a: velas
+              format: "одно слово"
+              explain: "Cenamos a la luz de las velas. — Мы ужинали при свечах."
+            - q: "Осталась одна спичка. Solo queda una ___."
+              a: cerilla
+              format: "одно слово"
+              explain: "Solo queda una cerilla. — Осталась одна спичка."
+            - q: "Друзья не подводят. Los amigos no ___."
+              a: fallan
+              format: "одно слово"
+              explain: "Los amigos no fallan. — Друзья не подводят."
+            - q: "Как ты собираешься это уладить? ¿Cómo lo vas a ___?"
+              a: "solucionar | arreglar"
+              format: "одно слово"
+              explain: "¿Cómo lo vas a solucionar? — Как ты собираешься это уладить?"
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Solo queda una cerilla."
+              options: "Осталась одна спичка. | Спичек больше нет. | Остался целый коробок спичек."
+              explain: "Solo queda una cerilla. — Осталась одна спичка."
+              noaudio:
+                q: "Что значит «Solo queda una cerilla»?"
+                options: "Осталась одна спичка. | Спичек больше нет. | Остался целый коробок спичек."
+            - say: "Es inútil llamar: no contestan."
+              options: "Звонить бесполезно: не отвечают. | Позвони ещё раз: они ответят. | Мне бесполезно писать."
+              explain: "Es inútil llamar: no contestan. — Звонить бесполезно: не отвечают."
+              noaudio:
+                q: "Что значит «Es inútil llamar: no contestan»?"
+                options: "Звонить бесполезно: не отвечают. | Позвони ещё раз: они ответят. | Мне бесполезно писать."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "¡Qué situación tan rara!"
+              ru: "Какая странная ситуация!"
+
+  - id: serian
+    kind: grammar
+    title: "Serían las cinco"
+    goal: "предположить, как было в прошлом"
+    version: 2
+    allow: [la, el]
+    blocks:
+      - "Утром соседи спорят, когда вернулся свет. Точно никто не помнит."
+      - table:
+          id: cadena
+          title: "Догадка: сейчас и тогда"
+          rows:
+            - ["сейчас, точно", "**Son** las cinco."]
+            - ["сейчас, наверное", "**Serán** las cinco."]
+            - ["тогда, точно", "**Eran** las cinco."]
+            - ["тогда, наверное", "**Serían** las cinco."]
+      - note:
+          id: paso
+          text: "Догадка о настоящем — будущее. Догадка о том, как **было**, — condicional: _**Tendría** treinta años_ — «ему было, наверное, лет тридцать»."
+      - choose:
+          title: "О чём догадка?"
+          skill: condicional_cortes
+          rule: cadena
+          items:
+            - say: "Serían las tres de la mañana."
+              options: "Было, наверное, часа три ночи. | Сейчас, наверное, три ночи. | Ровно в три ночи я проснусь."
+              explain: "Serían — догадка о прошлом."
+              noaudio:
+                q: "Что значит «Serían las tres de la mañana»?"
+                options: "Было, наверное, часа три ночи. | Сейчас, наверное, три ночи. | Ровно в три ночи я проснусь."
+            - say: "Estará en el tejado."
+              options: "Он, наверное, сейчас на крыше. | Он, наверное, был на крыше. | Он был бы рад крыше."
+              explain: "Estará — догадка о настоящем."
+              noaudio:
+                q: "Что значит «Estará en el tejado»?"
+                options: "Он, наверное, сейчас на крыше. | Он, наверное, был на крыше. | Он был бы рад крыше."
+      - choose:
+          title: "Выберите форму"
+          skill: condicional_cortes
+          rule: paso
+          items:
+            - q: "No abrió la puerta: ___ dormido."
+              options: "estaría | estará | está"
+              explain: "Тогда: estaría."
+            - q: "No abre la puerta: ___ dormido."
+              options: "estará | estaría | estaba"
+              explain: "Сейчас: estará."
+            - q: "Cuando volvió la luz, ___ las doce."
+              options: "serían | serán | son"
+              explain: "Тогда: serían."
+      - write:
+          title: "Предположите"
+          skill: condicional_cortes
+          rule: paso
+          format: "одно слово"
+          items:
+            - q: "¿Por qué no vino Paco? — (Tener) ___ mucho trabajo."
+              a: "Tendría"
+              explain: "Тогда: tendría."
+            - q: "¿Cuántos vecinos había? — (Haber) ___ unos diez."
+              a: "Habría"
+              explain: "Haber → habría."
+            - q: "¿Qué edad tenía la cafetera? — (Tener) ___ cien años."
+              a: "Tendría"
+              explain: "Tener → tendría."
+      - build:
+          title: "Соберите фразу"
+          skill: condicional_cortes
+          rule: paso
+          items:
+            - es: "Serían las doce cuando volvió la luz."
+              ru: "Было около двенадцати, когда дали свет."
+              extra: ["serán"]
+            - es: "Pensaría que no había nadie en casa."
+              ru: "Он, наверное, подумал, что дома никого нет."
+              extra: ["pensará"]
+      - compose:
+          title: "Кто это был?"
+          skill: condicional_cortes
+          rule: paso
+          items:
+            - q: "Ночью кто-то позвонил в дверь и ушёл. Предположите, кто это был, который был час и чего он хотел."
+              format: "Serían las… Sería… Querría…"
+              words: [8, 45]
+              sentences: 2
+              checks:
+                - label: "догадка о прошлом"
+                  re: "\\b(seria|serian|querria|tendria|estaria|buscaria|necesitaria|habria)\\b"
+              sample: "Serían las dos de la mañana. Sería un vecino sin llaves. Querría entrar, pero yo estaba en la cama y no me levanté."
+              sample_ru: "Было, наверное, часа два ночи. Скорее всего, это был сосед без ключей. Он, видно, хотел войти, но я лежал в постели и не встал."
+
+  - id: repaso_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · вилла · закат"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [la, el, a, en, con, venta]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Los niños están a gusto en su casa nueva."
+              options: "Детям хорошо в новом доме. | Ну и квартира! Она огромная! | Гостиная очень просторная."
+              explain: "Los niños están a gusto en su casa nueva. — Детям хорошо в новом доме."
+              noaudio:
+                q: "Что значит «Los niños están a gusto en su casa nueva»?"
+                options: "Детям хорошо в новом доме. | Ну и квартира! Она огромная! | Гостиная очень просторная."
+            - say: "La funda del sofá es azul."
+              options: "Чехол дивана синий. | Гостиная очень просторная. | Детям хорошо в новом доме."
+              explain: "La funda del sofá es azul. — Чехол дивана синий."
+              noaudio:
+                q: "Что значит «La funda del sofá es azul»?"
+                options: "Чехол дивана синий. | Гостиная очень просторная. | Детям хорошо в новом доме."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Они сняли виллу на побережье. Alquilaron una ___ en la costa."
+              a: villa
+              format: "одно слово, начинается на «v…»"
+              explain: "Alquilaron una villa en la costa. — Они сняли виллу на побережье."
+            - q: "В полнолуние я плохо сплю. Con ___ duermo muy mal."
+              a: "luna llena"
+              format: "выражение: 2 слова, начинается на «l…»"
+              explain: "Con luna llena duermo muy mal. — В полнолуние я плохо сплю."
+            - q: "В подвале мы держим велосипеды. En el ___ guardamos las bicis."
+              a: "sótano"
+              format: "одно слово, начинается на «s…»"
+              explain: "En el sótano guardamos las bicis. — В подвале мы держим велосипеды."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Las habitaciones que dan al patio son tranquilas."
+              ru: "Комнаты окнами во двор тихие."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Продажа прошла очень быстро. La ___ fue muy rápida."
+              a: venta
+              format: "одно слово, начинается на «v…»"
+              explain: "La venta fue muy rápida. — Продажа прошла очень быстро."
+            - q: "Погуляем на закате. Pasearemos al ___."
+              a: atardecer
+              format: "одно слово, начинается на «a…»"
+              explain: "Pasearemos al atardecer. — Погуляем на закате."
+            - q: "Ну и квартира! Она огромная! ¡___! ¡Es enorme!"
+              a: "Vaya piso"
+              format: "выражение: 2 слова, начинается на «v…»"
+              explain: "¡Vaya piso! ¡Es enorme! — Ну и квартира! Она огромная!"
+            - q: "Гостиная очень просторная. El salón es muy ___."
+              a: espacioso
+              format: "одно слово, начинается на «e…»"
+              explain: "El salón es muy espacioso. — Гостиная очень просторная."
+
+  - id: vocab_factura
+    kind: vocab
+    title: "¿Cuánto me va a costar?"
+    goal: "обсудить смету и решить, чинить или выбросить"
+    version: 2
+    allow: [visita, bolsillo, pulmones, "caída", pantalla, barato, la, el]
+    vocab:
+      - "🧮 el presupuesto [прэсупуэ́сто] — смета; бюджет :: El presupuesto es de mil euros. — Смета — тысяча евро."
+      - "🧾 el recibo [рэθи́бо] — квитанция :: Guarda el recibo de la luz. — Сохрани квитанцию за свет."
+      - "📮 el aviso [аби́со] — уведомление, предупреждение :: Hay un aviso en la puerta. — На двери объявление."
+      - "💸 salir caro [сали́р ка́ро] — обойтись дорого {forms: [sal, saldría, saldríais, saldríamos, saldrían, saldrías, sale, salen, sales, salga, salgan, salgo, salid, salido, saliendo, salieron, salimos, saliste, salisteis, salió, salí, salía, salíais, salíamos, salían, salías, salís], note: \"Обратное — salir barato.\"} :: El arreglo salió muy caro. — Починка обошлась очень дорого."
+      - "🪛 el arreglo [аррэ́гло] — починка, ремонт :: Este reloj no tiene arreglo. — Эти часы не починить."
+      - "🗝 la solución [солуθьо́н] — решение :: Hay una solución muy fácil. — Есть очень простое решение."
+      - "🧩 resolver [рэсольбэ́р] — решать {note: \"Чередование: resuelvo, resuelve; причастие resuelto.\"} :: Resolvimos el problema en un minuto. — Мы решили проблему за минуту."
+      - "🩹 dañar [данья́р] — повредить :: El humo daña los pulmones. — Дым вредит лёгким."
+    blocks:
+      - "Пако вернулся. На этот раз с калькулятором."
+      - learn: ["el presupuesto", "el recibo", "el aviso", "salir caro"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["el presupuesto — смета; бюджет", "el recibo — квитанция", "el aviso — уведомление, предупреждение", "salir caro — обойтись дорого"]
+      - learn: ["el arreglo", "la solución", resolver, "dañar"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "El ___ cuesta más que la cafetera. — Починка стоит дороже кофеварки."
+              options: "arreglo | recibo | presupuesto"
+              explain: "el arreglo — починка, ремонт."
+            - q: "Buscamos una ___ rápida. — Мы ищем быстрое решение."
+              options: "solución | arreglo | aviso"
+              explain: "la solución — решение."
+            - q: "Llorar no ___ nada. — Слезами ничего не решишь."
+              options: "resuelve | dañado | solución"
+              explain: "resolver — решать."
+            - q: "La caída ha ___ la pantalla. — Падение повредило экран."
+              options: "dañado | resuelve | sale caro"
+              explain: "dañar — повредить."
+      - dialogue:
+          id: cuentas
+          title: "Смета от Пако"
+          lines:
+            - "Fontanero: A ver: el grifo, cien; el enchufe, ochenta; la visita, treinta. | Так: кран — сто, розетка — восемьдесят, визит — тридцать."
+            - "Pablo: ¿Y las tres visitas de antes? | А три прошлых визита?"
+            - "Fontanero: Noventa más. Este es el presupuesto. | Ещё девяносто. Вот смета."
+            - "Pablo: Me sale muy caro. ¿No hay otra solución? | Дорого выходит. Нет другого решения?"
+            - "Fontanero: Sí. Sin recibo, le sale más barato. | Есть. Без квитанции выйдет дешевле."
+            - "Pablo: Prefiero el recibo, gracias. ¿Y cuánto tarda el arreglo? | Лучше с квитанцией, спасибо. А сколько займёт ремонт?"
+            - "Fontanero: Diez minutos. Lo difícil era encontrar la pieza. | Десять минут. Трудно было найти деталь."
+            - "Pablo: ¿Y dónde estaba? | И где она была?"
+            - "Fontanero: En mi bolsillo. | У меня в кармане."
+      - choose:
+          title: "Что решили?"
+          source: cuentas
+          skill: averias_vocab
+          items:
+            - q: "¿Cuánto cuesta todo?"
+              options: "Trescientos euros. | Doscientos diez euros. | Noventa euros."
+              explain: "Cien + ochenta + treinta + noventa."
+            - q: "¿Qué no acepta Pablo?"
+              options: "Pagar sin recibo. | Pagar la visita. | Esperar diez minutos."
+              explain: "Prefiero el recibo, gracias."
+            - q: "¿Dónde estaba la pieza?"
+              options: "La llevaba el fontanero. | En la cocina. | En una tienda."
+              explain: "«En mi bolsillo»."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Не могли бы вы составить мне смету? ¿Me podría hacer un ___?"
+              a: presupuesto
+              format: "одно слово"
+              explain: "¿Me podría hacer un presupuesto? — Не могли бы вы составить мне смету?"
+            - q: "Дешёвое обходится дорого. Lo barato ___."
+              a: "sale caro"
+              format: "выражение: 2 слова"
+              explain: "Lo barato sale caro. — Дешёвое обходится дорого."
+            - q: "Починка стоит дороже кофеварки. El ___ cuesta más que la cafetera."
+              a: arreglo
+              format: "одно слово"
+              explain: "El arreglo cuesta más que la cafetera. — Починка стоит дороже кофеварки."
+            - q: "Слезами ничего не решишь. Llorar no ___ nada."
+              a: "resuelve | soluciona"
+              format: "одно слово"
+              explain: "Llorar no resuelve nada. — Слезами ничего не решишь."
+      - write:
+          title: "Другими словами"
+          free: true
+          skill: averias_vocab
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Costó mucho dinero: salió muy ___."
+              a: caro
+              explain: "Salir caro — обойтись дорого."
+            - q: "Un papel que dice que has pagado: el ___."
+              a: recibo
+              explain: "Квитанция — el recibo."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Cortaron el agua sin aviso."
+              options: "Воду отключили без предупреждения. | О воде предупредили заранее. | Воду включили без предупреждения."
+              explain: "Cortaron el agua sin aviso. — Воду отключили без предупреждения."
+              noaudio:
+                q: "Что значит «Cortaron el agua sin aviso»?"
+                options: "Воду отключили без предупреждения. | О воде предупредили заранее. | Воду включили без предупреждения."
+            - say: "Este reloj no tiene arreglo."
+              options: "Эти часы не починить. | Часы уже починили. | Эти часы стоят дорого."
+              explain: "Este reloj no tiene arreglo. — Эти часы не починить."
+              noaudio:
+                q: "Что значит «Este reloj no tiene arreglo»?"
+                options: "Эти часы не починить. | Часы уже починили. | Эти часы стоят дорого."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "¿Me podría hacer un presupuesto?"
+              ru: "Не могли бы вы составить мне смету?"
+
+  - id: repaso_3
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · угол · печка"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [la, el, faro, a, en, con]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "El sillón está en el rincón."
+              options: "Кресло стоит в углу. | Маяк освещает порт. | Переезд в субботу."
+              explain: "El sillón está en el rincón. — Кресло стоит в углу."
+              noaudio:
+                q: "Что значит «El sillón está en el rincón»?"
+                options: "Кресло стоит в углу. | Маяк освещает порт. | Переезд в субботу."
+            - say: "El gato duerme en el cojín."
+              options: "Кот спит на подушке. | Печка греет весь дом. | Маяк освещает порт."
+              explain: "El gato duerme en el cojín. — Кот спит на подушке."
+              noaudio:
+                q: "Что значит «El gato duerme en el cojín»?"
+                options: "Кот спит на подушке. | Печка греет весь дом. | Маяк освещает порт."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Печка греет весь дом. La ___ calienta toda la casa."
+              a: estufa
+              format: "одно слово, начинается на «e…»"
+              explain: "La estufa calienta toda la casa. — Печка греет весь дом."
+            - q: "Переезд в субботу. La ___ es el sábado."
+              a: mudanza
+              format: "одно слово, начинается на «m…»"
+              explain: "La mudanza es el sábado. — Переезд в субботу."
+            - q: "Завтра нас ждёт ясная ночь. Mañana tendremos una noche ___."
+              a: despejada
+              format: "одно слово, начинается на «d…»"
+              explain: "Mañana tendremos una noche despejada. — Завтра нас ждёт ясная ночь."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "El viaje fue un desastre."
+              ru: "Поездка вышла катастрофой."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "При высоком давлении будет солнечно. Con las altas ___ tendremos sol."
+              a: presiones
+              format: "одно слово, начинается на «p…»"
+              explain: "Con las altas presiones tendremos sol. — При высоком давлении будет солнечно."
+            - q: "Я накрыл девочку одеялом. ___ a la niña con una manta."
+              a: "Cubrí"
+              format: "одно слово, начинается на «c…»"
+              explain: "Cubrí a la niña con una manta. — Я накрыл девочку одеялом."
+            - q: "Маяк освещает порт. El faro ___ el puerto."
+              a: ilumina
+              format: "одно слово, начинается на «i…»"
+              explain: "El faro ilumina el puerto. — Маяк освещает порт."
+            - q: "Мы обосновались в мае. Nos ___ en mayo."
+              a: instalamos
+              format: "одно слово, начинается на «i…»"
+              explain: "Nos instalamos en mayo. — Мы обосновались в мае."
+
+  - id: resena
+    kind: reading
+    title: "Una estrella de cinco"
+    goal: "прочитать отзыв и понять, чем недоволен автор"
+    version: 2
+    allow: [la, "garantía", "garantías", los, azulejos, "reseña", "reseñas", cero, contratar, gritar, bravo, trozos, etiqueta, pegamento, contratamos, semanita, autora, el]
+    vocab:
+      - "🩹 pegar [пэга́р] — клеить, приклеивать {note: \"Ещё значит «ударить».\"} :: He pegado la foto en la pared. — Я приклеил фото на стену."
+      - "🏷 despegar [дэспэга́р] — отклеивать(ся); взлетать :: El avión despegó a las seis. — Самолёт взлетел в шесть."
+    blocks:
+      - "Прежде чем вызвать другого мастера, Лусия советует прочитать отзывы. Вот самый популярный."
+      - learn: [pegar, despegar]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "___ los trozos con pegamento. — Склей кусочки клеем."
+              options: "Pega | despegar"
+              explain: "pegar — клеить, приклеивать."
+            - q: "No puedo ___ la etiqueta. — Не могу отклеить этикетку."
+              options: "despegar | Pega"
+              explain: "despegar — отклеивать(ся); взлетать."
+      - reading:
+          id: estrella
+          title: "«Reformas Hermanos Bravo»: una estrella"
+          text: |
+            **Una estrella, porque no se puede poner cero.** Contratamos a los hermanos Bravo para hacer reformas en el baño. El presupuesto era de dos mil euros y el arreglo iba a durar «una semanita». Eso fue en marzo. Estamos en octubre.
+
+            El primer día rompieron la pared. El segundo día nos preguntaron cuál era la pared. El tercer día no vinieron, ni el cuarto, ni en todo abril. Cuando llamaba, contestaba su madre: «Los chicos están trabajando». «¿Dónde, señora?». «En su baño, ¿no?».
+
+            En mayo pegaron los azulejos. En junio, los azulejos se despegaron. El grifo del agua fría da agua caliente, y el del agua caliente no da nada. La luz del baño se enciende desde la cocina. Ayer, mi marido se duchaba y yo quise hacer café: gritó durante cinco minutos.
+
+            Pregunté por la garantía. «Tiene usted diez años de garantía», me dijo el mayor. «¿Y si algo se rompe mañana?». «Entonces tendrá nueve años y trescientos sesenta y cuatro días». La garantía, por cierto, está escrita en un ladrillo.
+
+            Lo que pasa es que son muy simpáticos. Traen bocadillos, cantan bien y a mi perro le encantan. Yo, en su lugar, abriría un bar. ¡Allí sí que iríamos todos los días!
+          translation: |
+            Одна звезда, потому что ноль поставить нельзя. Мы наняли братьев Браво делать ремонт в ванной. Смета была две тысячи евро, а ремонт должен был занять «недельку». Это было в марте. Сейчас октябрь.
+
+            В первый день они сломали стену. На второй спросили, какую стену нужно было ломать. На третий не пришли, и на четвёртый, и весь апрель. Когда я звонила, отвечала их мама: «Мальчики работают». — «Где, сеньора?» — «У вас в ванной, разве нет?»
+
+            В мае они приклеили плитку. В июне плитка отклеилась. Из крана с холодной водой идёт горячая, а из крана с горячей не идёт ничего. Свет в ванной включается из кухни. Вчера муж принимал душ, а я решила сварить кофе: он кричал пять минут.
+
+            Я спросила о гарантии. «У вас гарантия десять лет», — сказал старший. «А если что-то сломается завтра?» — «Тогда останется девять лет и триста шестьдесят четыре дня». Гарантия, кстати, написана на кирпиче.
+
+            Дело в том, что они очень милые. Приносят бутерброды, хорошо поют, и моя собака их обожает. Я бы на их месте открыла бар. Вот туда мы бы ходили каждый день!
+      - table:
+          title: "Слова к отзыву"
+          rows:
+            - ["la garantía", "гарантия"]
+            - ["los azulejos", "плитка"]
+            - ["la reseña", "отзыв"]
+            - [cero, "ноль"]
+            - [contratar, "нанять"]
+            - [gritar, "кричать"]
+            - [bravo, "храбрый"]
+      - choose:
+          title: "Что не так с ремонтом?"
+          source: estrella
+          skill: averias_vocab
+          items:
+            - q: "¿Cuánto tiempo llevan las reformas?"
+              options: "Más de medio año. | Una semana. | Tres meses."
+              explain: "Eso fue en marzo. Estamos en octubre."
+            - q: "¿Qué pasó en junio?"
+              options: "Los azulejos se cayeron. | Llegaron los azulejos. | Rompieron otra pared."
+              explain: "En junio, los azulejos se despegaron."
+            - q: "¿Por qué gritó el marido?"
+              options: "Se quedó sin luz en la ducha. | El agua estaba fría. | No quería café."
+              explain: "La luz del baño se enciende desde la cocina — и выключается тоже."
+            - q: "¿Qué piensa la autora de los hermanos?"
+              options: "Le caen bien, pero trabajan muy mal. | Son antipáticos y caros. | Son los mejores de la ciudad."
+              explain: "Son muy simpáticos… Yo, en su lugar, abriría un bar."
+      - choose:
+          title: "Послушайте"
+          free: true
+          skill: en_tu_lugar
+          rule: none
+          items:
+            - say: "Yo, en su lugar, abriría un bar."
+              options: "Я бы на их месте открыла бар. | Вместо них я открыла бар. | Они открыли бар рядом."
+              explain: "En su lugar + condicional."
+              noaudio:
+                q: "Что значит «Yo, en su lugar, abriría un bar»?"
+                options: "Я бы на их месте открыла бар. | Вместо них я открыла бар. | Они открыли бар рядом."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Не могу отклеить этикетку. No puedo ___ la etiqueta."
+              a: despegar
+              format: "одно слово"
+              explain: "No puedo despegar la etiqueta. — Не могу отклеить этикетку."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "He pegado la foto en la pared."
+              options: "Я приклеил фото на стену. | Я снял фото со стены. | Фото висит на гвозде."
+              explain: "He pegado la foto en la pared. — Я приклеил фото на стену."
+              noaudio:
+                q: "Что значит «He pegado la foto en la pared»?"
+                options: "Я приклеил фото на стену. | Я снял фото со стены. | Фото висит на гвозде."
+      - write:
+          title: "В каком всё состоянии?"
+          free: true
+          skill: estar_participio
+          rule: none
+          format: "причастие"
+          items:
+            - q: "La pared está (romper) ___."
+              a: rota
+              explain: "Romper → roto → rota."
+            - q: "Los azulejos están (despegar) ___."
+              a: despegados
+              explain: "Los azulejos → despegados."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "El avión despegó a las seis."
+              ru: "Самолёт взлетел в шесть."
+
+  - id: escucha_factura
+    kind: practice
+    supplemental: true
+    title: "На слух · Свечи и счета"
+    goal: "узнать на слух слова о темноте, сбоях и деньгах"
+    version: 2
+    allow: [velas, la, el, pulmones, "caída", pantalla, los, a, de, en]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "¿Me podría hacer un presupuesto?"
+              options: "Не могли бы вы составить мне смету? | Как ты собираешься это уладить? | Я потерял зажигалку в поезде."
+              explain: "¿Me podría hacer un presupuesto? — Не могли бы вы составить мне смету?"
+              noaudio:
+                q: "Что значит «¿Me podría hacer un presupuesto?»?"
+                options: "Не могли бы вы составить мне смету? | Как ты собираешься это уладить? | Я потерял зажигалку в поезде."
+            - say: "¿Cómo lo vas a solucionar?"
+              options: "Как ты собираешься это уладить? | Починка стоит дороже кофеварки. | Слезами ничего не решишь."
+              explain: "¿Cómo lo vas a solucionar? — Как ты собираешься это уладить?"
+              noaudio:
+                q: "Что значит «¿Cómo lo vas a solucionar?»?"
+                options: "Как ты собираешься это уладить? | Починка стоит дороже кофеварки. | Слезами ничего не решишь."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Perdí mi encendedor en el tren."
+              q: "Perdí mi ___ en el tren."
+              a: encendedor
+              format: "одно слово"
+              noaudio:
+                q: "Я потерял зажигалку в поезде. Perdí mi ___ en el tren."
+                a: encendedor
+                format: "одно слово"
+              explain: "Perdí mi encendedor en el tren. — Я потерял зажигалку в поезде."
+            - say: "Llorar no resuelve nada."
+              q: "Llorar no ___ nada."
+              a: resuelve
+              format: "одно слово"
+              noaudio:
+                q: "Слезами ничего не решишь. Llorar no ___ nada."
+                a: "resuelve | soluciona"
+                format: "одно слово"
+              explain: "Llorar no resuelve nada. — Слезами ничего не решишь."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "La caída ha dañado la pantalla."
+              q: "Какое слово прозвучало?"
+              options: "dañado | fallan | velas"
+              noaudio:
+                q: "Падение повредило экран. La caída ha ___ la pantalla."
+                options: "dañado | fallan | velas"
+              explain: "La caída ha dañado la pantalla. — Падение повредило экран."
+            - say: "Los amigos no fallan."
+              q: "Какое слово прозвучало?"
+              options: "fallan | velas | dañado"
+              noaudio:
+                q: "Друзья не подводят. Los amigos no ___."
+                options: "fallan | velas | dañado"
+              explain: "Los amigos no fallan. — Друзья не подводят."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Ha sido un fallo mío."
+              options: "Это была моя ошибка. | Мы ужинали при свечах. | Падение повредило экран."
+              explain: "Ha sido un fallo mío. — Это была моя ошибка."
+              noaudio:
+                q: "Что значит «Ha sido un fallo mío»?"
+                options: "Это была моя ошибка. | Мы ужинали при свечах. | Падение повредило экран."
+            - say: "El arreglo cuesta más que la cafetera."
+              options: "Починка стоит дороже кофеварки. | Не могли бы вы составить мне смету? | Слезами ничего не решишь."
+              explain: "El arreglo cuesta más que la cafetera. — Починка стоит дороже кофеварки."
+              noaudio:
+                q: "Что значит «El arreglo cuesta más que la cafetera»?"
+                options: "Починка стоит дороже кофеварки. | Не могли бы вы составить мне смету? | Слезами ничего не решишь."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Cenamos a la luz de las velas."
+              q: "Cenamos a la luz de las ___."
+              a: velas
+              format: "одно слово"
+              noaudio:
+                q: "Мы ужинали при свечах. Cenamos a la luz de las ___."
+                a: velas
+                format: "одно слово"
+              explain: "Cenamos a la luz de las velas. — Мы ужинали при свечах."
+            - say: "Solo queda una cerilla."
+              q: "Solo queda una ___."
+              a: cerilla
+              format: "одно слово"
+              noaudio:
+                q: "Осталась одна спичка. Solo queda una ___."
+                a: cerilla
+                format: "одно слово"
+              explain: "Solo queda una cerilla. — Осталась одна спичка."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "El humo daña los pulmones."
+              a: "El humo daña los pulmones"
+              explain: "El humo daña los pulmones. — Дым вредит лёгким."
+              noaudio:
+                q: "Напишите по-испански: «Дым вредит лёгким»."
+                a: "El humo daña los pulmones"
+            - say: "El arreglo salió muy caro."
+              a: "El arreglo salió muy caro"
+              explain: "El arreglo salió muy caro. — Починка обошлась очень дорого."
+              noaudio:
+                q: "Напишите по-испански: «Починка обошлась очень дорого»."
+                a: "El arreglo salió muy caro"
+
+  - id: escribe
+    kind: practice
+    title: "Una reclamación"
+    goal: "написать вежливую, но твёрдую жалобу"
+    version: 2
+    allow: ["reclamación", la, el]
+    blocks:
+      - "Хорошая жалоба не кричит. Она называет факты и говорит, чего вы хотите."
+      - table:
+          id: carta
+          title: "Пять шагов жалобы"
+          rows:
+            - ["кто и о чём", "Les escribo por el arreglo de mi cocina."]
+            - ["что обещали", "El presupuesto era de trescientos euros."]
+            - ["что получилось", "El grifo está peor que antes."]
+            - ["чего вы хотите", "Me gustaría recibir una solución esta semana."]
+            - ["вежливый конец", "¿Podrían llamarme mañana? Muchas gracias."]
+      - choose:
+          title: "Что подойдёт для жалобы?"
+          skill: condicional_cortes
+          rule: carta
+          items:
+            - q: "Начало письма:"
+              options: "Les escribo por el arreglo de mi baño. | ¡Sois unos inútiles! | ¡Hola, guapos!"
+              explain: "Коротко и по делу."
+            - q: "Чего вы хотите:"
+              options: "Me gustaría recibir un presupuesto nuevo. | Haced algo ya. | Me da igual todo."
+              explain: "Me gustaría + инфинитив."
+      - write:
+          title: "Смягчите"
+          skill: condicional_cortes
+          rule: carta
+          format: "одно слово"
+          items:
+            - q: "Quiero hablar con el jefe. → Me ___ hablar con el jefe."
+              a: "gustaría"
+              explain: "Me gustaría — вежливее."
+            - q: "¿Pueden venir el lunes? → ¿___ venir el lunes?"
+              a: "Podrían"
+              explain: "Ustedes → podrían."
+      - build:
+          title: "Соберите фразу"
+          skill: condicional_cortes
+          rule: carta
+          items:
+            - es: "¿Podrían ustedes devolverme el dinero?"
+              ru: "Не могли бы вы вернуть мне деньги?"
+              extra: [pueden]
+      - compose:
+          title: "Ваша жалоба"
+          skill: [condicional_cortes, estar_participio, averias_vocab]
+          rule: none
+          items:
+            - q: "Мастер чинил у вас прибор или кран, стало хуже. Напишите в фирму, 60–90 слов: когда и что чинили · сколько заплатили · что теперь не работает (в каком всё состоянии) · чего вы хотите · вежливая просьба."
+              format: "Buenos días: Les escribo por…"
+              words: [45, 140]
+              sentences: 4
+              checks:
+                - label: "в каком состоянии"
+                  re: "\\b(esta|estan) (\\w+ )?\\w*(ado|ada|ados|adas|ido|ida|idos|idas|roto|rota|rotos|rotas|abierto|abierta|peor)\\b"
+                - label: "вежливая форма"
+                  re: "\\b(podrian|podria|gustaria|importaria|querria|deberian)\\b"
+                - label: "деньги"
+                  any: [euros, presupuesto, "pagué", recibo, dinero]
+                - label: "что произошло"
+                  re: "\\b(vino|vinieron|arreglo|arreglaron|instalaron|instalo|cambiaron|cambio|repararon|dijo|dijeron|pague)\\b"
+              sample: "Buenos días: Les escribo por el arreglo de mi lavadora. Su técnico vino el lunes, estuvo diez minutos y pagué ochenta euros. Tengo el recibo. Ahora la lavadora hace más ruido que antes y la puerta está rota. El suelo de la cocina está mojado y mis vecinos de abajo están muy enfadados. Me gustaría recibir una solución esta semana. ¿Podrían enviar a otro técnico o devolverme el dinero? Muchas gracias."
+              sample_ru: "Добрый день! Пишу по поводу ремонта стиральной машины. Ваш мастер приходил в понедельник, пробыл десять минут, я заплатил восемьдесят евро. Квитанция есть. Теперь машина шумит сильнее прежнего, дверца сломана. Пол на кухне мокрый, соседи снизу очень сердятся. Хотелось бы получить решение на этой неделе. Не могли бы вы прислать другого мастера или вернуть деньги? Большое спасибо."
+
+  - id: drill
+    kind: practice
+    title: "Бы, если и уже сломано"
+    goal: "повторить condicional рядом с будущим и прошедшим"
+    version: 2
+    allow: [pintada, la, el, los, a, de, en, ducha]
+    blocks:
+      - review:
+          title: "Вспомним"
+          skills: [objeto_delante, si_futuro, futuro_perfecto]
+          n: 3
+      - choose:
+          title: "Выберите форму"
+          skill: en_tu_lugar
+          rule: none
+          items:
+            - q: "Yo que tú, no ___ sin recibo."
+              options: "pagaría | pagaré | pagarías"
+              explain: "Yo que tú + condicional от «я»."
+            - q: "Si llega el técnico, te ___."
+              options: "llamaré | llamaría | llamaba"
+              explain: "Si + настоящее → будущее."
+            - q: "No contestó: ___ en la ducha."
+              options: "estaría | estará | está"
+              explain: "Догадка о прошлом: estaría."
+      - write:
+          title: "Дополните"
+          skill: condicional_cortes
+          rule: none
+          format: "форма глагола"
+          items:
+            - q: "¿(Poder, ustedes) ___ venir antes de las diez?"
+              a: "Podrían"
+              explain: "Ustedes → podrían."
+            - q: "Me (encantar) ___ vivir en una casa sin averías."
+              a: "encantaría"
+              explain: "Me encantaría — «я бы с удовольствием»."
+            - q: "¿Qué (hacer, tú) ___ en mi lugar?"
+              a: "harías"
+              explain: "Tú → harías."
+      - write:
+          title: "Состояние"
+          skill: estar_participio
+          rule: none
+          format: "причастие"
+          items:
+            - q: "La antena está (instalar) ___."
+              a: instalada
+              explain: "La antena → instalada."
+            - q: "Los problemas ya están (resolver) ___."
+              a: resueltos
+              explain: "Resolver → resuelto → resueltos."
+      - write:
+          title: "По-испански"
+          skill: en_tu_lugar
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Что бы ты сделал на моём месте?"
+              a: "¿Qué harías en mi lugar? | ¿Tú qué harías en mi lugar? | ¿Qué harías tú en mi lugar? | ¿Tú qué harías?"
+              explain: "¿Qué harías…?"
+            - q: "Свет выключен."
+              a: "La luz está apagada | Está apagada la luz"
+              explain: "La luz está apagada."
+      - build:
+          title: "Соберите фразу"
+          skill: estar_participio
+          rule: none
+          items:
+            - es: "El grifo lo habrá arreglado Paco."
+              ru: "Кран, наверное, починил Пако."
+              extra: [la]
+      - choose:
+          title: "Послушайте"
+          skill: condicional_cortes
+          rule: none
+          items:
+            - say: "Yo diría que esta pared no está bien pintada."
+              options: "По-моему, эта стена плохо покрашена. | Эту стену мне сказали покрасить. | Стену уже хорошо покрасили."
+              explain: "Yo diría — мягкое мнение."
+              noaudio:
+                q: "Что значит «Yo diría que esta pared no está bien pintada»?"
+                options: "По-моему, эта стена плохо покрашена. | Эту стену мне сказали покрасить. | Стену уже хорошо покрасили."
+
+  - id: repaso_4
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · сиять · крыша"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [la, el, los, a, de, en, tejado]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "¿Dónde colgamos este cuadro?"
+              options: "Куда повесим эту картину? | Столик стоит у кровати. | Я два дня всё упаковывал."
+              explain: "¿Dónde colgamos este cuadro? — Куда повесим эту картину?"
+              noaudio:
+                q: "Что значит «¿Dónde colgamos este cuadro?»?"
+                options: "Куда повесим эту картину? | Столик стоит у кровати. | Я два дня всё упаковывал."
+            - say: "Esta noche las estrellas brillan mucho."
+              options: "Этой ночью звёзды ярко блестят. | Это собственность моей семьи. | Он почувствовал сильную боль."
+              explain: "Esta noche las estrellas brillan mucho. — Этой ночью звёзды ярко блестят."
+              noaudio:
+                q: "Что значит «Esta noche las estrellas brillan mucho»?"
+                options: "Этой ночью звёзды ярко блестят. | Это собственность моей семьи. | Он почувствовал сильную боль."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "На крыше кот. Hay un gato en el ___."
+              a: tejado
+              format: "одно слово, начинается на «t…»"
+              explain: "Hay un gato en el tejado. — На крыше кот."
+            - q: "Он почувствовал сильную боль. Sintió un dolor ___."
+              a: intenso
+              format: "одно слово, начинается на «i…»"
+              explain: "Sintió un dolor intenso. — Он почувствовал сильную боль."
+            - q: "После обеда на побережье станет облачно. Por la tarde ___ en la costa."
+              a: "se nublará | nublará"
+              format: "выражение: 2 слова, начинается на «s…»"
+              explain: "Por la tarde se nublará en la costa. — После обеда на побережье станет облачно."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Van a rescatar a los turistas en barco."
+              ru: "Туристов будут спасать на лодке."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Я два дня всё упаковывал. Tardé dos días en ___ todo."
+              a: empaquetar
+              format: "одно слово, начинается на «e…»"
+              explain: "Tardé dos días en empaquetar todo. — Я два дня всё упаковывал."
+            - q: "Столик стоит у кровати. La ___ está al lado de la cama."
+              a: mesilla
+              format: "одно слово, начинается на «m…»"
+              explain: "La mesilla está al lado de la cama. — Столик стоит у кровати."
+            - q: "Стол был завален книгами. La mesa estaba ___ libros."
+              a: "cubierta de"
+              format: "выражение: 2 слова, начинается на «c…»"
+              explain: "La mesa estaba cubierta de libros. — Стол был завален книгами."
+            - q: "Это собственность моей семьи. Es ___ de mi familia."
+              a: propiedad
+              format: "одно слово, начинается на «p…»"
+              explain: "Es propiedad de mi familia. — Это собственность моей семьи."
+
+  - id: mision
+    kind: practice
+    title: "Una avería a las ocho"
+    goal: "вызвать мастера, объяснить поломку и договориться о цене"
+    version: 2
+    allow: [reparaciones, urgente, visita, lavavajillas, exactamente, factura, velas, la, el, "máquina", a, de, en, con, taller, estado]
+    blocks:
+      - mission:
+          id: llamada2
+          title: "Вода на кухне"
+          text: "Восемь утра. Посудомоечная машина залила кухню, вечером к вам придут гости. Позвоните в мастерскую: объясните, что случилось, договоритесь о времени и цене."
+      - chat:
+          id: taller
+          title: "Мастерская"
+          with: "Empleado"
+          skill: condicional_cortes
+          turns:
+            - say: "Reparaciones Sol, buenos días. ¿En qué puedo ayudarle? | Ремонт «Солнце», доброе утро. Чем могу помочь?"
+              task: "Скажите, что у вас поломка на кухне."
+              write: "Tengo una avería en la cocina | Hay una avería en la cocina | Buenos días, tengo una avería en la cocina | Tengo una avería en mi cocina"
+              format: "Tengo una avería…"
+            - say: "¿Qué ha pasado exactamente? | Что именно случилось?"
+              build: "El suelo está lleno de agua."
+              ru: "Пол весь залит водой."
+              extra: [llena]
+            - say: "¿Ha desenchufado la máquina? | Вы отключили машину от сети?"
+              task: "Скажите, что да, она уже отключена."
+              choose: "Sí, ya está desenchufada. | Sí, ya está desenchufado. | Sí, la desenchufaría."
+              explain: "La máquina → desenchufada."
+            - say: "Muy bien. Podemos ir mañana por la tarde. | Отлично. Мы можем приехать завтра после обеда."
+              task: "Вежливо спросите, не могли бы они приехать сегодня."
+              write: "¿Podrían venir hoy? | ¿Podría venir hoy? | ¿No podrían venir hoy? | ¿Sería posible hoy? | ¿Le importaría venir hoy?"
+              format: "¿Podrían venir hoy?"
+            - say: "Hoy… a las siete, pero la visita urgente sale más cara: noventa euros. | Сегодня… в семь, но срочный вызов дороже: девяносто евро."
+              task: "Ответьте: согласитесь или попросите скидку и попросите квитанцию."
+              compose:
+                format: "De acuerdo… / ¿Podría…?"
+                words: [5, 40]
+                checks:
+                  - label: "вежливо или с согласием"
+                    re: "\\b(podria|podrian|vale|de acuerdo|perfecto|bien|gustaria|importaria)\\b"
+                  - label: "квитанция"
+                    any: [recibo, factura]
+                sample: "De acuerdo, pero necesito el recibo. ¿Podría venir un poco antes, a las seis?"
+                sample_ru: "Договорились, но мне нужна квитанция. Не могли бы вы приехать чуть раньше, в шесть?"
+            - say: "Muy bien. Le mandamos a Paco. Trae su guitarra. | Хорошо. Мы пришлём к вам Пако. Он привезёт гитару."
+      - compose:
+          title: "Сообщение гостям"
+          free: true
+          skill: [en_tu_lugar, estar_participio]
+          rule: none
+          items:
+            - q: "Напишите гостям, 50–80 слов: что случилось · в каком состоянии кухня · когда придёт мастер · что вы предлагаете вместо ужина дома · спросите, что бы они сделали на вашем месте."
+              format: "Chicos, tengo un problema: …"
+              words: [35, 130]
+              sentences: 4
+              checks:
+                - label: "состояние"
+                  re: "\\b(esta|estan) (\\w+ )?\\w*(ado|ada|ados|adas|ido|ida|roto|rota|lleno|llena|mojado|mojada)\\b"
+                - label: condicional
+                  re: "\\b(harias|hariais|podriamos|podria|podriais|gustaria|seria|iria|llamaria|cenaria|cenariamos)\\b"
+                - label: "когда придёт мастер"
+                  re: "\\b(hoy|a las|esta tarde|manana)\\b"
+                - label: "предложение"
+                  any: [podemos, "podríamos", restaurante, bar, casa, pizza, "por qué no"]
+              sample: "Chicos, tengo un problema: se ha estropeado el lavavajillas y la cocina está llena de agua. El suelo está mojado y la comida está quemada, porque he estado una hora con el cubo. El técnico viene hoy a las siete. ¿Qué haríais en mi lugar? Yo diría que podríamos cenar en el bar de abajo. Después subimos a mi casa: el postre está hecho y las velas están compradas."
+              sample_ru: "Ребята, у меня проблема: сломалась посудомойка, и кухня залита водой. Пол мокрый, еда сгорела: я час провозился с ведром. Мастер придёт сегодня в семь. Что бы вы сделали на моём месте? Я бы сказал, что можно поужинать в баре внизу. А потом поднимемся ко мне: десерт готов, свечи куплены."
+
+  - id: quiz
+    kind: quiz
+    title: "Тест: Averías"
+    goal: "проверить цели темы: вежливая просьба, совет, состояние, ремонт"
+    version: 2
+    check: soft
+    allow: [electricista, sacacorchos, madera, velas, la, el, pintadas, pintada, vela, a, de, en, con, "dueño"]
+    blocks:
+      - "Это тест по теме «Averías»: пятнадцать заданий."
+      - cando:
+          - "вежливо попросить: ¿Podría venir hoy?"
+          - "дать совет: yo, en tu lugar, llamaría"
+          - "описать состояние: el grifo está roto"
+          - "обсудить ремонт: el presupuesto, el recibo, sale caro"
+      - write:
+          title: "Диктант"
+          skill: condicional_cortes
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "¿Podría hacerme un presupuesto?"
+              a: "¿Podría hacerme un presupuesto?"
+              explain: "¿Podría hacerme un presupuesto? — Не могли бы вы составить мне смету?"
+              noaudio:
+                q: "Напишите по-испански: «Не могли бы вы составить мне смету?»."
+                a: "¿Podría hacerme un presupuesto?"
+      - choose:
+          title: "Послушайте"
+          rule: none
+          items:
+            - say: "Yo, en tu lugar, cambiaría el enchufe."
+              options: "Я бы на твоём месте поменял розетку. | Я поменял тебе розетку. | Поменяй мне розетку."
+              explain: "En tu lugar + condicional."
+              noaudio:
+                q: "Что значит «Yo, en tu lugar, cambiaría el enchufe»?"
+                options: "Я бы на твоём месте поменял розетку. | Я поменял тебе розетку. | Поменяй мне розетку."
+              skill: en_tu_lugar
+            - say: "El arreglo salió más caro que la tostadora."
+              options: "Починка обошлась дороже тостера. | Тостер стоил дороже ремонта. | Тостер починили бесплатно."
+              explain: "Salir caro — обойтись дорого."
+              noaudio:
+                q: "Что значит «El arreglo salió más caro que la tostadora»?"
+                options: "Починка обошлась дороже тостера. | Тостер стоил дороже ремонта. | Тостер починили бесплатно."
+              skill: averias_vocab
+            - say: "Serían las cuatro cuando sonó la alarma."
+              options: "Было около четырёх, когда сработала сигнализация. | В четыре сработает сигнализация. | Сигнализация звонила четыре раза."
+              explain: "Serían — догадка о прошлом."
+              noaudio:
+                q: "Что значит «Serían las cuatro cuando sonó la alarma»?"
+                options: "Было около четырёх, когда сработала сигнализация. | В четыре сработает сигнализация. | Сигнализация звонила четыре раза."
+              skill: condicional_cortes
+      - write:
+          title: "Вставьте форму"
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Las velas están (encender) ___."
+              a: encendidas
+              explain: "Las velas → encendidas."
+              skill: estar_participio
+            - q: "Yo que tú, (hablar) ___ con el dueño."
+              a: "hablaría"
+              explain: "Yo que tú + condicional."
+              skill: en_tu_lugar
+            - q: "¿Le (importar) ___ bajar la música?"
+              a: "importaría"
+              explain: "Le importaría — вежливо."
+              skill: condicional_cortes
+      - write:
+          title: "Скажите по-испански"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Кран сломан."
+              a: "El grifo está roto | Está roto el grifo | El grifo está estropeado"
+              explain: "Estar + причастие."
+              skill: estar_participio
+            - q: "Тебе стоило бы позвонить мастеру."
+              a: "Deberías llamar al técnico | Deberías llamar a un técnico | Tú deberías llamar al técnico | Deberías llamar al fontanero"
+              explain: "Deberías + инфинитив."
+              skill: en_tu_lugar
+      - build:
+          title: "Соберите фразу"
+          skill: averias_vocab
+          rule: none
+          items:
+            - es: "No funciona porque no está enchufado."
+              ru: "Не работает, потому что не включено в розетку."
+              extra: [enchufar]
+    quiz:
+      - q: "La puerta de madera no cierra. Llamo al ___."
+        options: "carpintero | albañil | electricista"
+        explain: "Дверь — к столяру."
+        skill: averias_vocab
+      - q: "El sacacorchos ___ abrir botellas."
+        options: "se utiliza para | es una especie de | entiende de"
+        explain: "Используется, чтобы открывать."
+        skill: averias_vocab
+      - q: "Han ___ las paredes."
+        options: "pintado | pintadas | pintada"
+        explain: "После haber форма одна."
+        skill: estar_participio
+      - q: "No hay luz. ¿Tienes una vela y una ___?"
+        options: "cerilla | bombilla | tostadora"
+        explain: "Зажечь свечу — спичкой."
+        skill: averias_vocab
+      - q: "Попросите вежливо:"
+        options: "¿Podría esperar un momento? | Espera ya. | ¿Por qué no esperas?"
+        explain: "Podría — вежливая просьба."
+        skill: condicional_cortes
+
+  - id: control_1
+    kind: quiz
+    title: "Контрольная точка 1 · Осень"
+    goal: "проверить главное из тем 43–48"
+    version: 2
+    check: soft
+    allow: [entonces, corriendo, la, el, los, a, de, en]
+    blocks:
+      - "Шесть тем позади. Восемнадцать заданий: по три на каждую тему. Результат покажет, к чему стоит вернуться."
+      - cando:
+          - "рассказать случай из жизни и сказать, что было раньше"
+          - "говорить о будущем и ставить условия"
+          - "строить догадки о настоящем и прошлом"
+          - "описать жильё, вежливо попросить и дать совет"
+      - reading:
+          id: carta_pablo
+          title: "Un mensaje de Pablo"
+          text: |
+            Hola, Irina: ¿Te acuerdas del piso del que te hablé? Pues ya vivo aquí. El primer día, cuando terminamos de subir los muebles, nos dimos cuenta de que habíamos dejado el colchón en la calle. Bajé corriendo, pero ya no estaba: se lo habría llevado alguien. Dormí en el sofá.
+
+            Desde entonces se han roto el grifo, la luz y una silla. Mañana vendrá el técnico, o eso dice. Si todo está arreglado el sábado, haré una fiesta. La cena la prepara Li, así que habrá comida de verdad. ¿Vendrás? Yo, en tu lugar, traería un paraguas: en la cocina llueve.
+          translation: |
+            Привет, Ирина! Помнишь квартиру, о которой я тебе говорил? Так вот, я уже живу здесь. В первый день, когда мы закончили поднимать мебель, мы поняли, что оставили матрас на улице. Я побежал вниз, но его уже не было: видимо, кто-то унёс. Спал на диване.
+
+            С тех пор сломались кран, свет и стул. Завтра придёт мастер, по крайней мере так он говорит. Если к субботе всё починят, устрою праздник. Ужин готовит Ли, так что будет настоящая еда. Приедешь? Я бы на твоём месте взял зонт: на кухне идёт дождь.
+      - choose:
+          title: "Что пишет Пабло?"
+          source: carta_pablo
+          items:
+            - q: "¿Por qué durmió Pablo en el sofá?"
+              options: "Desapareció su colchón. | Se rompió la cama. | Le gusta más el sofá."
+              explain: "Habíamos dejado el colchón en la calle… ya no estaba."
+              skill: pluscuam
+            - q: "¿Cuándo habrá fiesta?"
+              options: "Si está todo arreglado el sábado. | Mañana. | Cuando llueva."
+              explain: "Si todo está arreglado el sábado, haré una fiesta."
+              skill: si_futuro
+            - q: "¿Para qué hay que llevar un paraguas?"
+              options: "En la cocina cae agua. | Va a llover el sábado. | Es un regalo."
+              explain: "Yo, en tu lugar, traería un paraguas: en la cocina llueve."
+              skill: en_tu_lugar
+      - write:
+          title: "Диктант"
+          free: true
+          skill: futuro_perfecto
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Alguien se habrá llevado el colchón."
+              a: "Alguien se habrá llevado el colchón"
+              explain: "Alguien se habrá llevado el colchón. — Кто-то, наверное, унёс матрас."
+              noaudio:
+                q: "Напишите по-испански: «Кто-то, наверное, унёс матрас»."
+                a: "Alguien se habrá llevado el colchón"
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "La cena la prepara Li."
+              options: "Ужин готовит Ли. | Ли приглашают на ужин. | Ужин для Ли готов."
+              explain: "La cena la… — предмет впереди."
+              noaudio:
+                q: "Что значит «La cena la prepara Li»?"
+                options: "Ужин готовит Ли. | Ли приглашают на ужин. | Ужин для Ли готов."
+              skill: objeto_delante
+            - say: "¿Dónde estará Tom a estas horas?"
+              options: "Интересно, где сейчас Том? | Где был Том в это время? | Во сколько придёт Том?"
+              explain: "Estará — догадка о настоящем."
+              noaudio:
+                q: "Что значит «¿Dónde estará Tom a estas horas?»?"
+                options: "Интересно, где сейчас Том? | Где был Том в это время? | Во сколько придёт Том?"
+              skill: futuro_duda
+      - write:
+          title: "Вставьте форму"
+          free: true
+          rule: none
+          format: "форма глагола"
+          items:
+            - q: "Cuando llegamos, el tren ya (salir) ___."
+              a: "había salido"
+              explain: "Раньше другого прошлого."
+              skill: pluscuam
+            - q: "Mañana (hacer) ___ mucho viento."
+              a: "hará"
+              explain: "Hacer → hará."
+              skill: futuro
+            - q: "Si no (llover) ___, iremos a pie."
+              a: llueve
+              explain: "После si — настоящее."
+              skill: si_futuro
+            - q: "La cocina está (amueblar) ___."
+              a: amueblada
+              explain: "La cocina → amueblada."
+              skill: estar_participio
+      - write:
+          title: "Скажите по-испански"
+          free: true
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Наверное, сейчас часов пять."
+              a: "Serán las cinco | Deben de ser las cinco | Ahora serán las cinco"
+              explain: "Serán / deben de ser."
+              skill: futuro_duda
+            - q: "Не могли бы вы мне помочь?"
+              a: "¿Podría ayudarme? | ¿Me podría ayudar? | ¿Podrían ayudarme? | ¿Me podrían ayudar?"
+              explain: "Podría + инфинитив."
+              skill: condicional_cortes
+      - build:
+          title: "Соберите фразу"
+          free: true
+          skill: objeto_delante
+          rule: none
+          items:
+            - es: "Las llaves se las di al vecino."
+              ru: "Ключи я отдал соседу."
+              extra: [le]
+    quiz:
+      - q: "No llegué a tiempo porque ___ el autobús."
+        options: "había perdido | habré perdido | perderé"
+        explain: "Раньше другого прошлого."
+        skill: pluscuam
+        free: true
+      - q: "¡Qué piso ___ acogedor!"
+        options: "tan | muy | tanto"
+        explain: "Qué … tan."
+        skill: vaya_que
+        free: true
+      - q: "No contesta. ___ el móvil en casa."
+        options: "Habrá olvidado | Olvidará | Olvidaría"
+        explain: "Догадка о прошлом."
+        skill: futuro_perfecto
+        free: true
+      - q: "Yo que tú, no ___ ese enchufe."
+        options: "tocaría | tocarías | tocaré"
+        explain: "Yo que tú + condicional."
+        skill: en_tu_lugar
+        free: true
+      - q: "La policía detuvo al ___."
+        options: "ladrón | juez | testigo"
+        explain: "Задержали вора."
+        skill: delito
+        free: true
