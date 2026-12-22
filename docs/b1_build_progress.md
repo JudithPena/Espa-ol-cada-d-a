@@ -9,8 +9,8 @@
 
 ## Сейчас
 
-- Готово тем: **12 из 25**. Уроков B1: **262**, новых слов и выражений: **593**.
-- В работе: тема 55 — No creo que sea verdad.
+- Готово тем: **13 из 25**. Уроков B1: **286**, новых слов и выражений: **654**.
+- В работе: тема 56 — Cuando llegues, avísame.
 
 ## Темы
 
@@ -28,8 +28,8 @@
 | 52 | Quiero que me ayudes | subjuntivo: желание, просьба, запрет; `dice que viene / venga` | 22 | 50 | ✅ готово |
 | 53 | Me alegro de que estés aquí | subjuntivo: эмоции и оценки или инфинитив | 22 | 50 | ✅ готово |
 | 54 | De mesa en mesa | `lo` + прилагательное; `¡Lo… que…!`, `¡Qué…!`; уменьшительные | 24 | 60 | ✅ готово |
-| 55 | No creo que sea verdad | subjuntivo: сомнение; связки; `-mente` | — | — | ⏭ следующая |
-| 56 | Cuando llegues, avísame | `cuando`, `en cuanto`, `hasta que`, `antes de que` | — | — | ⬜ не начата |
+| 55 | No creo que sea verdad | subjuntivo: сомнение; связки; `-mente` | 24 | 61 | ✅ готово |
+| 56 | Cuando llegues, avísame | `cuando`, `en cuanto`, `hasta que`, `antes de que` | — | — | ⏭ следующая |
 | 57 | Busco un abrigo que abrigue | subjuntivo в определениях; `lo que quieras` | — | — | ⬜ не начата |
 | 58 | Para que me llamen | `para que`; `por / para`; профессии на `-dor, -ero, -ista` | — | — | ⬜ не начата |
 | 59 | No sé si me acuerdo | косвенный вопрос; глаголы с предлогами | — | — | ⬜ не начата |
@@ -56,6 +56,7 @@
 | 22.12.2026 | Тема 52 «Quiero que me ayudes» (22 урока): subjuntivo после желания и просьбы, dice que venga, dejar que, ссора и примирение. |
 | 22.12.2026 | Тема 53 «Me alegro de que estés aquí» (22 урока): subjuntivo после чувств и оценок, haya venido, поддержка и рассказ по радио. |
 | 22.12.2026 | Тема 54 «De mesa en mesa» (23 урока и контрольная точка 2): lo mejor, ¡lo rico que está!, уменьшительные, меню и отзыв. |
+| 22.12.2026 | Тема 55 «No creo que sea verdad» (24 урока): сомнение и отрицание, sino, связки и -mente, собрание района. |
 
 ## Порядок работы над темой
 

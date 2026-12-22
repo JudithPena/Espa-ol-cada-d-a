@@ -692,7 +692,12 @@ class Draft:
         # Длинное выражение с одним ответом вписывать долго и спорно: его узнают на слух или собирают
         long = lambda w: len((find_target(w["es"], w["s"], w["forms"]) or ("", [""]))[1][0].split()) >= 3
         words.sort(key=lambda w: not long(w))
-        ear, gaps, rest = words[:2], words[2:8], words[8:]
+        ear, rest = words[:2], words[2:]
+        fits = lambda w: 2 <= len(w["s"].split()) <= 10
+        builds = [w for w in rest if long(w) and fits(w)]
+        if not builds and len(rest) > 6:
+            builds = [min(rest, key=lambda x: abs(len(x["s"].split()) - 7))]
+        gaps = [w for w in rest if w not in builds]
         items = []
         for w in ear:
             others = sorted((x for x in words if x is not w), key=lambda x: abs(len(x["r"]) - len(w["r"])))[:4]
@@ -704,11 +709,10 @@ class Draft:
             g, alts = find_target(w["es"], w["s"], w["forms"])
             return {"q": f"{end_dot(w['r'])} {g}", "a": " | ".join(alts), "format": fmt_words(alts[0], True), "explain": f"{_plain(w['s'])} — {w['r']}"}
         self.graded(L, "write", "Вспомните слово", [gap(w) for w in gaps[:3]])
-        if rest:
-            w = min(rest, key=lambda x: abs(len(x["s"].split()) - 7))
-            rest = [x for x in rest if x is not w]
-            self.graded(L, "build", "Соберите фразу", [{"es": _plain(w["s"]), "ru": w["r"]}])
-        self.graded(L, "write", "Вспомните слово", [gap(w) for w in gaps[3:] + rest])
+        if builds:
+            self.graded(L, "build", "Соберите фразу", [{"es": _plain(w["s"]), "ru": w["r"]} for w in builds])
+        if gaps[3:]:
+            self.graded(L, "write", "Вспомните слово", [gap(w) for w in gaps[3:]])
 
 
 def recall_pool(number: int, drafts: dict[int, "Draft"], plan: list[tuple[int, int]]) -> list[dict]:

@@ -1,0 +1,2784 @@
+id: no_creo
+number: 55
+level: B1
+title: "No creo que sea verdad — собрание района"
+goals:
+  - "сказать, что вы сомневаетесь или не согласны"
+  - "отличить факт от мнения и слуха"
+  - "привести доводы за и против и связать их"
+  - "выступить на собрании и ответить на возражение"
+
+# План B1, тема 55: subjuntivo после сомнения и отрицания (B1-8), sino / sino que / no solo… sino también, связки и -mente (B1-17).
+# Сюжет: район голосует, закрыть ли улицу Олмо для машин. По чатам ходят слухи. Голоса делятся поровну.
+# Карта экранов: docs/site_slide_maps/55_no_creo.md
+lessons:
+  - id: asamblea
+    kind: dialogue
+    title: "¿Cerramos la calle?"
+    goal: "понять, о чём спорит район"
+    version: 2
+    forms: [chat, olmo]
+    allow: ["inglés", voto, pago]
+    vocab:
+      - "🏘 la asociación [асоθьяθьо́н] — ассоциация, объединение :: La asociación de vecinos se reúne hoy. — Объединение жителей собирается сегодня."
+      - "🪪 el miembro [мье́мбро] — член (группы) :: Somos ciento veinte miembros. — Нас сто двадцать членов."
+      - "🗳 votar [бота́р] — голосовать :: Vamos a votar el jueves. — Мы голосуем в четверг."
+      - "📊 la votación [ботаθьо́н] — голосование :: La votación es a las ocho. — Голосование в восемь."
+    blocks:
+      - "Апрель, школьный спортзал, стулья для первоклассников. Собрание жителей улицы Олмо. Послушайте."
+      - dialogue:
+          id: calle_olmo
+          hidden: true
+          lines:
+            - "Directora: Buenas tardes. La pregunta es una: ¿cerramos la calle a los coches? | Добрый день. Вопрос один: закрываем улицу для машин?"
+            - "Vecino: ¡No creo que sea una buena idea! ¿Y mis clientes? | Не думаю, что это хорошая идея! А мои клиенты?"
+            - "Li: Los míos vienen andando. | Мои приходят пешком."
+            - "Vecino: Dicen que habrá que pagar para entrar en la calle. | Говорят, за вход на улицу придётся платить."
+            - "Directora: No es verdad que haya que pagar. ¿Quién lo dice? | Неправда, что придётся платить. Кто это говорит?"
+            - "Vecino: El chat de vecinos. | Чат жильцов."
+            - "Pablo: En ese chat también dicen que yo soy inglés. | В этом чате ещё пишут, что я англичанин."
+            - "Directora: Votamos el jueves. Y no creo que tardemos mucho. | Голосуем в четверг. И не думаю, что это займёт много времени."
+            - "Pablo: Aquí hasta la puerta la abrimos por votación. | Мы тут даже дверь открываем голосованием."
+      - choose:
+          title: "О чём спорят соседи?"
+          source: calle_olmo
+          items:
+            - q: "¿Qué quieren decidir?"
+              options: "Si los coches pueden pasar por la calle. | Quién paga la escuela. | La hora de la reunión."
+              explain: "¿Cerramos la calle a los coches?"
+            - q: "¿Por qué no está preocupada Li?"
+              options: "Sus clientes no vienen en coche. | No tiene clientes. | Cierra el restaurante."
+              explain: "Los míos vienen andando."
+            - q: "¿De dónde viene la noticia del pago?"
+              options: "Del chat. | Del periódico. | De la escuela."
+              explain: "El chat de vecinos."
+      - learn: ["la asociación", "el miembro", votar, "la votación"]
+      - match:
+          title: "Соедините пары"
+          free: true
+          rule: none
+          pairs: ["la asociación — ассоциация, объединение", "el miembro — член (группы)", "votar — голосовать", "la votación — голосование"]
+      - text:
+          id: notice
+          slide: new
+          text: "Сосед говорит: _**No creo que sea** una buena idea_. Мы знаем: _creo que **es**_. Стоило появиться **no** — и вместо **es** звучит **sea**."
+      - choose:
+          title: "Уверен или сомневается?"
+          free: true
+          rule: notice
+          items:
+            - q: "Creo que es una buena idea."
+              options: "Он «за». | Он сомневается."
+              explain: "Creo que + es — это его мнение."
+            - q: "No creo que sea una buena idea."
+              options: "Он сомневается. | Он «за»."
+              explain: "No creo que + sea — сомнение."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Пабло состоит в объединении. Pablo es de la ___."
+              a: "asociación"
+              format: "одно слово"
+              explain: "Pablo es de la asociación. — Пабло состоит в объединении."
+            - q: "У каждого члена один голос. Cada ___ tiene un voto."
+              a: miembro
+              format: "одно слово"
+              explain: "Cada miembro tiene un voto. — У каждого члена один голос."
+            - q: "Я голосую «за». Yo ___ que sí."
+              a: voto
+              format: "одно слово"
+              explain: "Yo voto que sí. — Я голосую «за»."
+            - q: "Мы проиграли голосование с разницей в один голос. Perdimos la ___ por un voto."
+              a: "votación"
+              format: "одно слово"
+              explain: "Perdimos la votación por un voto. — Мы проиграли голосование с разницей в один голос."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Somos ciento veinte miembros."
+              options: "Нас сто двадцать членов. | У нас двенадцать участников. | Нас стало меньше ста."
+              explain: "Somos ciento veinte miembros. — Нас сто двадцать членов."
+              noaudio:
+                q: "Что значит «Somos ciento veinte miembros»?"
+                options: "Нас сто двадцать членов. | У нас двенадцать участников. | Нас стало меньше ста."
+            - say: "Yo voto que sí."
+              options: "Я голосую «за». | Он никогда не голосует. | Она голосует «против»."
+              explain: "Yo voto que sí. — Я голосую «за»."
+              noaudio:
+                q: "Что значит «Yo voto que sí»?"
+                options: "Я голосую «за». | Он никогда не голосует. | Она голосует «против»."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "La asociación de vecinos se reúne hoy."
+              ru: "Объединение жителей собирается сегодня."
+
+  - id: no_creo_que
+    kind: grammar
+    title: "No creo que sea verdad"
+    goal: "выразить сомнение"
+    version: 2
+    allow: ["espía", tierra, "enfríe", justo]
+    vocab:
+      - "🤔 dudar [дуда́р] — сомневаться :: Dudo que sea él. — Сомневаюсь, что это он."
+      - "😬 me temo que [мэ тэ́мо кэ] — боюсь, что (вежливо о плохом) {forms: [me temo que], note: \"Это не страх, а вежливая уверенность, поэтому дальше обычная форма.\"} :: Me temo que no hay sitio. — Боюсь, мест нет."
+    blocks:
+      - compare:
+          id: creo_no
+          title: "Уверенность и сомнение"
+          cards:
+            - head: "думаю, что"
+              say: false
+              label: "обычная форма"
+              tone: blue
+              ex: ["Creo que **es** verdad. — Думаю, это правда.", "Pienso que **tiene** razón. — Думаю, он прав."]
+            - head: "не думаю, что"
+              say: false
+              label: subjuntivo
+              tone: sun
+              ex: ["No creo que **sea** verdad. — Не думаю, что это правда.", "No pienso que **tenga** razón. — Не думаю, что он прав."]
+      - table:
+          id: duda
+          title: "После чего ещё"
+          rows:
+            - ["no me parece que", "No me parece que **sea** justo."]
+            - ["dudo que", "Dudo que **vengan**."]
+            - ["puede que", "Puede que **llueva**. («может быть»)"]
+            - ["quizás, tal vez", "Quizás **tengas** razón."]
+      - note:
+          id: no_cambia
+          text: "Решает **no** в главной части. _Creo que **no es** verdad_ — уверенность, поэтому **es**. _**No** creo que **sea** verdad_ — сомнение, поэтому **sea**."
+      - learn: [dudar, "me temo que"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["dudar — сомневаться", "me temo que — боюсь, что (вежливо о плохом)"]
+      - choose:
+          title: "Выберите форму"
+          skill: no_creo_que
+          rule: no_cambia
+          items:
+            - q: "No creo que ___ hoy. (они)"
+              options: "vengan | vienen | venir"
+              explain: "No creo que → vengan."
+            - q: "Creo que no ___ hoy. (они)"
+              options: "vienen | vengan | venir"
+              explain: "Creo que no — уверенность."
+            - q: "Puede que ___ razón. (ты)"
+              options: "tengas | tienes | tener"
+              explain: "Puede que → tengas."
+            - q: "Me temo que ___ un problema."
+              options: "hay | haya | haber"
+              explain: "Me temo que — обычная форма."
+      - write:
+          title: "Засомневайтесь"
+          skill: no_creo_que
+          rule: creo_no
+          format: "одно слово"
+          items:
+            - q: "Creo que es caro. → No creo que ___ caro."
+              a: sea
+              explain: "Es → sea."
+            - q: "Creo que lo saben. → No creo que lo ___."
+              a: sepan
+              explain: "Saben → sepan."
+              mistakes:
+                saben: "После no creo que — subjuntivo: **sepan**."
+            - q: "Creo que hay tiempo. → No creo que ___ tiempo."
+              a: haya
+              explain: "Hay → haya."
+      - choose:
+          title: "Послушайте"
+          skill: no_creo_que
+          rule: duda
+          items:
+            - say: "Dudo que nos llamen hoy."
+              options: "Сомневаюсь, что нам сегодня позвонят. | Уверен, что нам сегодня позвонят. | Нам сегодня не звонили."
+              explain: "Dudo que — сомневаюсь."
+              noaudio:
+                q: "Что значит «Dudo que nos llamen hoy»?"
+                options: "Сомневаюсь, что нам сегодня позвонят. | Уверен, что нам сегодня позвонят. | Нам сегодня не звонили."
+            - say: "Quizás tengan razón."
+              options: "Возможно, они правы. | Они совершенно правы. | Они точно не правы."
+              explain: "Quizás — может быть."
+              noaudio:
+                q: "Что значит «Quizás tengan razón»?"
+                options: "Возможно, они правы. | Они совершенно правы. | Они точно не правы."
+      - write:
+          title: "Впишите слово"
+          rule: none
+          items:
+            - q: "Даже не сомневайся. No lo ___."
+              a: dudes
+              format: "одно слово"
+              explain: "No lo dudes. — Даже не сомневайся."
+            - q: "Боюсь, уже слишком поздно. ___ es demasiado tarde."
+              a: "Me temo que | Creo que"
+              format: "выражение: 3 слова"
+              explain: "Me temo que es demasiado tarde. — Боюсь, уже слишком поздно."
+      - build:
+          title: "Соберите фразу"
+          skill: no_creo_que
+          rule: duda
+          items:
+            - es: "No me parece que sea tan difícil."
+              ru: "Мне не кажется, что это так сложно."
+              extra: [es]
+            - es: "Puede que lleguen un poco tarde."
+              ru: "Может быть, они немного опоздают."
+              extra: [llegan]
+      - write:
+          title: "По-испански"
+          skill: no_creo_que
+          rule: creo_no
+          format: "фраза по-испански"
+          items:
+            - q: "Не думаю, что он придёт."
+              a: "No creo que venga | No creo que él venga | No pienso que venga"
+              explain: "No creo que + venga."
+            - q: "Думаю, что он не придёт."
+              a: "Creo que no viene | Creo que no vendrá | Creo que no va a venir | Pienso que no vendrá"
+              explain: "Creo que no + обычная форма."
+      - compose:
+          title: "Верите?"
+          skill: no_creo_que
+          rule: duda
+          items:
+            - q: "Подруга пишет: «Кофе вреден, Земля скоро остынет, а твой сосед — шпион». Ответьте на все три новости."
+              format: "No creo que… Puede que…"
+              words: [8, 45]
+              sentences: 3
+              checks:
+                - label: "сомнение"
+                  re: "\\b(no creo que|no pienso que|no me parece que|dudo que|puede que|quizas|tal vez)\\b"
+                - label: "ещё одно, другим словом"
+                  re: "\\b(no creo que|dudo que|puede que|quizas|tal vez|no me parece que)\\b(.|\\n)*\\b(no creo que|dudo que|puede que|quizas|tal vez|no me parece que)\\b"
+              sample: "No creo que el café sea malo: mi abuela tiene noventa años y bebe tres al día. Dudo que la Tierra se enfríe esta semana. Y puede que mi vecino sea espía, porque nunca saluda."
+              sample_ru: "Не думаю, что кофе вреден: бабушке девяносто, и она пьёт по три чашки в день. Сомневаюсь, что Земля остынет на этой неделе. А сосед, может, и шпион: он никогда не здоровается."
+
+  - id: vocab_votar
+    kind: vocab
+    title: "De la calle al gobierno"
+    goal: "говорить о власти и выборах"
+    version: 2
+    allow: [cuenta, ley, paquita, estado, "público", cargo, critica, aprobado, contra, voto]
+    vocab:
+      - "🗳 el voto [бо́то] — голос (на выборах) :: Hemos ganado por un voto. — Мы победили с перевесом в один голос."
+      - "🧑‍💼 el / la representante [эль, рэпрэсэнта́нтэ] — представитель :: Es la representante de los padres. — Она представительница родителей."
+      - "🏛 el gobierno [гобье́рно] — правительство :: El gobierno ha aprobado la ley. — Правительство одобрило закон."
+      - "👔 el ministro / la ministra [мини́стро, мини́стра] — министр :: La ministra visitó la escuela. — Министр посетила школу."
+      - "🎙 la política [поли́тика] — политика :: No hablo de política en la cena. — За ужином я не говорю о политике."
+      - "📰 político/a [поли́тико, поли́тика] — политический {note: \"El político — «политик».\"} :: Un partido político nuevo. — Новая политическая партия."
+      - "💸 el impuesto [импуэ́сто] — налог :: Suben los impuestos otra vez. — Снова повышают налоги."
+      - "🙅 la oposición [опосиθьо́н] — оппозиция; сопротивление :: La oposición votó en contra. — Оппозиция проголосовала против."
+    blocks:
+      - "Спор о машинах быстро перешёл на большую политику. Ана записывает новые слова на обороте повестки."
+      - learn: ["el voto", "el / la representante", "el gobierno", "el ministro / la ministra"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["el voto — голос (на выборах)", "el / la representante — представитель", "el gobierno — правительство", "el ministro / la ministra — министр"]
+      - learn: ["la política", "político/a", "el impuesto", "la oposición"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "No me interesa la ___. — Меня не интересует политика."
+              options: "política | impuesto | gobierno"
+              explain: "la política — политика."
+            - q: "Es un problema ___. — Это политическая проблема."
+              options: "político | voto | oposición"
+              explain: "político/a — политический."
+            - q: "El ___ sobre los coches. — Налог на автомобили."
+              options: "impuesto | voto | ministro"
+              explain: "el impuesto — налог."
+            - q: "Hay mucha ___ a la idea. — Идея вызывает сильное сопротивление."
+              options: "oposición | gobierno | impuesto"
+              explain: "la oposición — оппозиция; сопротивление."
+      - dialogue:
+          id: pasillo
+          title: "В коридоре школы"
+          lines:
+            - "Vecino: ¡Esto es política! ¡Seguro que lo ha pensado el gobierno! | Это политика! Наверняка это правительство придумало!"
+            - "Ana: Lo ha pensado la señora Paquita, del segundo. | Это придумала сеньора Пакита со второго этажа."
+            - "Vecino: ¡Y luego vendrán los impuestos! | А потом пойдут налоги!"
+            - "Ana: ¿Un impuesto por andar? | Налог на ходьбу?"
+            - "Vecino: Ya lo verá. ¿Quién es nuestro representante? | Вот увидите. Кто наш представитель?"
+            - "Ana: Usted. Lo elegimos en enero. | Вы. Мы вас в январе выбрали."
+            - "Vecino: ¿A mí? | Меня?"
+            - "Ana: Por un voto. No vino a la reunión. | С перевесом в один голос. Вы на собрание не пришли."
+      - choose:
+          title: "Кто здесь главный?"
+          source: pasillo
+          skill: debate_vocab
+          items:
+            - q: "¿De quién fue la idea?"
+              options: "De una vecina. | Del gobierno. | De Ana."
+              explain: "La señora Paquita, del segundo."
+            - q: "¿Qué teme el vecino?"
+              options: "Tener que pagar. | Perder su coche. | Hablar en público."
+              explain: "¡Y luego vendrán los impuestos!"
+            - q: "¿Qué cargo tiene él, sin saberlo?"
+              options: "Es representante. | Es ministro. | Es policía."
+              explain: "¿Quién es nuestro representante? — Usted."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Твой голос важен. Tu ___ cuenta."
+              a: voto
+              format: "одно слово"
+              explain: "Tu voto cuenta. — Твой голос важен."
+            - q: "Мы выбрали представителя. Elegimos a un ___."
+              a: representante
+              format: "одно слово"
+              explain: "Elegimos a un representante. — Мы выбрали представителя."
+            - q: "Он критикует правительство с дивана. Critica al ___ desde el sofá."
+              a: gobierno
+              format: "одно слово"
+              explain: "Critica al gobierno desde el sofá. — Он критикует правительство с дивана."
+            - q: "Налог на автомобили. El ___ sobre los coches."
+              a: impuesto
+              format: "одно слово"
+              explain: "El impuesto sobre los coches. — Налог на автомобили."
+      - write:
+          title: "Одним словом"
+          free: true
+          skill: debate_vocab
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "El dinero que pagamos al Estado: los ___."
+              a: impuestos
+              explain: "Налоги — los impuestos."
+            - q: "Los partidos que no están en el gobierno: la ___."
+              a: "oposición"
+              explain: "Оппозиция — la oposición."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "No me interesa la política."
+              options: "Меня не интересует политика. | Политика — его работа. | Мы спорим о политике каждый день."
+              explain: "No me interesa la política. — Меня не интересует политика."
+              noaudio:
+                q: "Что значит «No me interesa la política»?"
+                options: "Меня не интересует политика. | Политика — его работа. | Мы спорим о политике каждый день."
+            - say: "Hay mucha oposición a la idea."
+              options: "Идея вызывает сильное сопротивление. | Идея всем понравилась. | Идею придумала оппозиция."
+              explain: "Hay mucha oposición a la idea. — Идея вызывает сильное сопротивление."
+              noaudio:
+                q: "Что значит «Hay mucha oposición a la idea»?"
+                options: "Идея вызывает сильное сопротивление. | Идея всем понравилась. | Идею придумала оппозиция."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Un partido político nuevo."
+              ru: "Новая политическая партия."
+
+  - id: escucha_votar
+    kind: practice
+    supplemental: true
+    title: "На слух · Голосуем"
+    goal: "узнать на слух слова о выборах и власти"
+    version: 2
+    allow: [voto, cuenta, critica, el, la, a, los, las, un, tiene, al]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Yo voto que sí."
+              options: "Я голосую «за». | Налог на автомобили. | Министр не ответил."
+              explain: "Yo voto que sí. — Я голосую «за»."
+              noaudio:
+                q: "Что значит «Yo voto que sí»?"
+                options: "Я голосую «за». | Налог на автомобили. | Министр не ответил."
+            - say: "Elegimos a un representante."
+              options: "Мы выбрали представителя. | Это политическая проблема. | Меня не интересует политика."
+              explain: "Elegimos a un representante. — Мы выбрали представителя."
+              noaudio:
+                q: "Что значит «Elegimos a un representante»?"
+                options: "Мы выбрали представителя. | Это политическая проблема. | Меня не интересует политика."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Hay mucha oposición a la idea."
+              q: "Hay mucha ___ a la idea."
+              a: "oposición"
+              format: "одно слово"
+              noaudio:
+                q: "Идея вызывает сильное сопротивление. Hay mucha ___ a la idea."
+                a: "oposición"
+                format: "одно слово"
+              explain: "Hay mucha oposición a la idea. — Идея вызывает сильное сопротивление."
+            - say: "Cada miembro tiene un voto."
+              q: "Cada ___ tiene un voto."
+              a: miembro
+              format: "одно слово"
+              noaudio:
+                q: "У каждого члена один голос. Cada ___ tiene un voto."
+                a: miembro
+                format: "одно слово"
+              explain: "Cada miembro tiene un voto. — У каждого члена один голос."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "Perdimos la votación por un voto."
+              q: "Какое слово прозвучало?"
+              options: "votación | impuesto | política"
+              noaudio:
+                q: "Мы проиграли голосование с разницей в один голос. Perdimos la ___ por un voto."
+                options: "votación | impuesto | política"
+              explain: "Perdimos la votación por un voto. — Мы проиграли голосование с разницей в один голос."
+            - say: "Critica al gobierno desde el sofá."
+              q: "Какое слово прозвучало?"
+              options: "gobierno | impuesto | política"
+              noaudio:
+                q: "Он критикует правительство с дивана. Critica al ___ desde el sofá."
+                options: "gobierno | impuesto | política"
+              explain: "Critica al gobierno desde el sofá. — Он критикует правительство с дивана."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Tu voto cuenta."
+              options: "Твой голос важен. | Налог на автомобили. | Я голосую «за»."
+              explain: "Tu voto cuenta. — Твой голос важен."
+              noaudio:
+                q: "Что значит «Tu voto cuenta»?"
+                options: "Твой голос важен. | Налог на автомобили. | Я голосую «за»."
+            - say: "El impuesto sobre los coches."
+              options: "Налог на автомобили. | Твой голос важен. | Мы выбрали представителя."
+              explain: "El impuesto sobre los coches. — Налог на автомобили."
+              noaudio:
+                q: "Что значит «El impuesto sobre los coches»?"
+                options: "Налог на автомобили. | Твой голос важен. | Мы выбрали представителя."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "No me interesa la política."
+              q: "No me interesa la ___."
+              a: "política"
+              format: "одно слово"
+              noaudio:
+                q: "Меня не интересует политика. No me interesa la ___."
+                a: "política"
+                format: "одно слово"
+              explain: "No me interesa la política. — Меня не интересует политика."
+            - say: "Es un problema político."
+              q: "Es un problema ___."
+              a: "político"
+              format: "одно слово"
+              noaudio:
+                q: "Это политическая проблема. Es un problema ___."
+                a: "político"
+                format: "одно слово"
+              explain: "Es un problema político. — Это политическая проблема."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "La votación es a las ocho."
+              a: "La votación es a las ocho"
+              explain: "La votación es a las ocho. — Голосование в восемь."
+              noaudio:
+                q: "Напишите по-испански: «Голосование в восемь»."
+                a: "La votación es a las ocho"
+            - say: "La ministra visitó la escuela."
+              a: "La ministra visitó la escuela"
+              explain: "La ministra visitó la escuela. — Министр посетила школу."
+              noaudio:
+                q: "Напишите по-испански: «Министр посетила школу»."
+                a: "La ministra visitó la escuela"
+
+  - id: no_sino
+    kind: grammar
+    title: "No es un coche, sino un problema"
+    goal: "поправить и дополнить: не…, а…"
+    version: 2
+    forms: [sino]
+    allow: [chino, paquita, solo, cierran]
+    blocks:
+      - examples:
+          title: "Не…, а…"
+          items:
+            - "No es rojo, **sino** verde. — Он не красный, а зелёный."
+            - "No viene en coche, **sino** a pie. — Он приходит не на машине, а пешком."
+            - "No llamó, **sino que** vino. — Он не позвонил, а пришёл."
+      - note:
+          id: sino_que
+          text: "**Sino** — перед словом, **sino que** — перед глаголом с новым действием. И не путайте: _No es caro, **pero** es feo_ — «но» добавляет, а не исправляет."
+      - choose:
+          title: "Sino, sino que или pero?"
+          skill: no_sino
+          rule: sino_que
+          items:
+            - q: "No es mi hermano, ___ mi primo."
+              options: "sino | pero | sino que"
+              explain: "Исправляем: не брат, а кузен."
+            - q: "No es grande, ___ es cómodo."
+              options: "pero | sino | sino que"
+              explain: "Добавляем: небольшой, но удобный."
+            - q: "No se fue, ___ se escondió."
+              options: "sino que | sino | pero"
+              explain: "Перед глаголом — sino que."
+      - table:
+          id: parejas
+          slide: new
+          title: "Парные союзы"
+          rows:
+            - ["no solo… **sino también**", "не только…, но и", "No solo canta, **sino que también** baila."]
+            - ["tanto… **como**", "как…, так и", "Vienen **tanto** jóvenes **como** mayores."]
+      - write:
+          title: "Впишите"
+          skill: no_sino
+          rule: parejas
+          format: "одно-два слова"
+          items:
+            - q: "Habla no solo español, ___ también chino."
+              a: sino
+              explain: "No solo…, sino también."
+            - q: "Me gustan ___ los perros como los gatos."
+              a: tanto
+              explain: "Tanto… como."
+            - q: "No quiero té, ___ café."
+              a: sino
+              explain: "Не чай, а кофе."
+            - q: "No me lo dijo, ___ me lo escribió."
+              a: "sino que"
+              explain: "Перед глаголом — sino que."
+              mistakes:
+                sino: "Дальше глагол, поэтому **sino que**."
+      - choose:
+          title: "Послушайте"
+          skill: no_sino
+          rule: parejas
+          items:
+            - say: "No solo es caro, sino también feo."
+              options: "И дорого, и некрасиво. | Дорого, зато красиво. | Не дорого и не красиво."
+              explain: "No solo… sino también."
+              noaudio:
+                q: "Что значит «No solo es caro, sino también feo»?"
+                options: "И дорого, и некрасиво. | Дорого, зато красиво. | Не дорого и не красиво."
+            - say: "No vive en Madrid, sino en Toledo."
+              options: "Он живёт в Толедо. | Он живёт в Мадриде. | Он живёт и там, и там."
+              explain: "Не в Мадриде, а в Толедо."
+              noaudio:
+                q: "Что значит «No vive en Madrid, sino en Toledo»?"
+                options: "Он живёт в Толедо. | Он живёт в Мадриде. | Он живёт и там, и там."
+      - build:
+          title: "Соберите фразу"
+          skill: no_sino
+          rule: parejas
+          items:
+            - es: "No es un problema mío, sino de todos."
+              ru: "Это не моя проблема, а общая."
+              extra: [pero]
+            - es: "Vinieron tanto los padres como los niños."
+              ru: "Пришли как родители, так и дети."
+              extra: ["también"]
+      - write:
+          title: "По-испански"
+          skill: no_sino
+          rule: sino_que
+          format: "фраза по-испански"
+          items:
+            - q: "Это не чай, а кофе."
+              a: "No es té, sino café | Esto no es té, sino café | No es té sino café | Esto no es té sino café"
+              explain: "Не…, а… — no… sino."
+      - compose:
+          title: "Поправьте чат"
+          skill: no_sino
+          rule: sino_que
+          items:
+            - q: "В чате пишут: «Улицу закроют навсегда, это придумал министр, и платить будут все». На самом деле — только по выходным, придумала сеньора Пакита, бесплатно. Исправьте два-три слуха."
+              format: "No la cierran para siempre, sino…"
+              words: [8, 50]
+              sentences: 2
+              checks:
+                - label: "не…, а…"
+                  re: "\\bno\\b(.|\\n)*\\bsino\\b"
+                - label: "факт"
+                  re: "\\b(fines? de semana|sabado|sabados|domingo|domingos|paquita|vecina|gratis|nadie)\\b"
+              sample: "No cierran la calle para siempre, sino solo los fines de semana. No lo pensó un ministro, sino la señora Paquita. Y no hay que pagar: es gratis."
+              sample_ru: "Улицу закрывают не навсегда, а только на выходные. Придумал это не министр, а сеньора Пакита. И платить не надо: это бесплатно."
+
+  - id: vocab_opinar
+    kind: vocab
+    title: "Yo opino que…"
+    goal: "высказать мнение и поддержать чужое"
+    version: 2
+    allow: ["opción", negocio, "alegría", portera, paquita, taxistas, justo, "sueño", "opinión", minuto, influir, influye]
+    vocab:
+      - "💬 opinar [опина́р] — считать, высказывать мнение :: ¿Tú qué opinas? — А ты что думаешь?"
+      - "📢 afirmar [афирма́р] — утверждать :: Afirma que lo vio todo. — Он утверждает, что всё видел."
+      - "🧐 considerar [консидэра́р] — считать; рассматривать :: Considero que es justo. — Я считаю, что это справедливо."
+      - "🤝 apoyar [апойа́р] — поддерживать :: Apoyamos la idea de Li. — Мы поддерживаем идею Ли."
+      - "🛡 defender [дэфэндэ́р] — защищать {note: \"Чередование: defiendo, defiende.\"} :: Defiende a su hermano. — Он защищает брата."
+      - "✊ protestar [протэста́р] — протестовать, возмущаться :: Los taxistas protestan. — Таксисты протестуют."
+      - "🧲 convencer [комбэнθэ́р] — убедить :: No me convences. — Ты меня не убедил."
+      - "🌊 influir en [инфлуи́р эн] — влиять на {forms: [influye en, influyen en, influyó en, influir en, influid, influido, influimos, influiría, influiríais, influiríamos, influirían, influirías, influiste, influisteis, influya, influyan, influye, influyen, influyendo, influyeron, influyes, influyo, influyó, influí, influía, influíais, influíamos, influían, influías, influís]} :: El ruido influye en el sueño. — Шум влияет на сон."
+    blocks:
+      - "Каждому дали минуту. Сеньора Пакита говорит уже одиннадцатую."
+      - learn: [opinar, afirmar, considerar, apoyar]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Todos ___ y nadie escucha. — Все высказываются, и никто не слушает."
+              options: "opinan | apoyó | afirmarlo"
+              explain: "opinar — считать, высказывать мнение."
+            - q: "No puedo ___. — Я не могу этого утверждать."
+              options: "afirmarlo | opinan | apoyó"
+              explain: "afirmar — утверждать."
+            - q: "Vamos a ___ otra opción. — Давайте рассмотрим другой вариант."
+              options: "considerar | afirmarlo | apoyó"
+              explain: "considerar — считать; рассматривать."
+            - q: "Nadie me ___. — Никто меня не поддержал."
+              options: "apoyó | opinan | considerar"
+              explain: "apoyar — поддерживать."
+      - learn: [defender, protestar, convencer, "influir en"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["defender — защищать", "protestar — протестовать, возмущаться", "convencer — убедить", "influir en — влиять на"]
+      - dialogue:
+          id: minuto
+          title: "Минута на человека"
+          lines:
+            - "Directora: Señora Paquita, su minuto ha terminado. | Сеньора Пакита, ваша минута вышла."
+            - "Señora: Considero que todavía no he empezado. | Я считаю, что ещё не начинала."
+            - "Vecino: ¡Protesto! Yo opino que sin coches no hay negocio. | Протестую! Я считаю, что без машин нет торговли."
+            - "Li: Yo apoyo a Paquita. El ruido influye en mis clientes. | Я поддерживаю Пакиту. Шум влияет на моих гостей."
+            - "Vecino: Sus clientes gritan más que los coches. | Ваши гости кричат громче машин."
+            - "Li: Eso es alegría. | Это радость."
+            - "Señora: Afirmo que en 1970 aquí jugábamos al fútbol. ¡Y yo era la portera! | Утверждаю: в 1970 году мы здесь играли в футбол. И я стояла на воротах!"
+            - "Pablo: A mí me ha convencido. | Меня вы убедили."
+      - choose:
+          title: "Кто за, кто против?"
+          source: minuto
+          skill: debate_vocab
+          items:
+            - q: "¿Quién está con Paquita?"
+              options: "Li. | El vecino. | Nadie."
+              explain: "Yo apoyo a Paquita."
+            - q: "¿Por qué protesta el vecino?"
+              options: "Teme perder dinero. | No le dejan hablar. | No le gusta el fútbol."
+              explain: "Sin coches no hay negocio."
+            - q: "¿Qué se hacía en la calle en 1970?"
+              options: "Jugar al fútbol. | Aparcar coches. | Votar."
+              explain: "En 1970 aquí jugábamos al fútbol."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Все высказываются, и никто не слушает. Todos ___ y nadie escucha."
+              a: opinan
+              format: "одно слово"
+              explain: "Todos opinan y nadie escucha. — Все высказываются, и никто не слушает."
+            - q: "Никто меня не поддержал. Nadie me ___."
+              a: "apoyó"
+              format: "одно слово"
+              explain: "Nadie me apoyó. — Никто меня не поддержал."
+            - q: "Надо защитить улицу. Hay que ___ la calle."
+              a: defender
+              format: "одно слово"
+              explain: "Hay que defender la calle. — Надо защитить улицу."
+            - q: "Я убедил её за чашкой кофе. La ___ con un café."
+              a: "convencí"
+              format: "одно слово"
+              explain: "La convencí con un café. — Я убедил её за чашкой кофе."
+      - write:
+          title: "Скажите иначе"
+          free: true
+          skill: debate_vocab
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Estoy contigo: te ___."
+              a: "apoyo | defiendo"
+              explain: "Поддерживаю — apoyo."
+            - q: "Dice que es verdad: lo ___."
+              a: afirma
+              explain: "Утверждает — afirma."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Vamos a considerar otra opción."
+              options: "Давайте рассмотрим другой вариант. | Другого варианта у нас нет. | Мы выбрали первый вариант."
+              explain: "Vamos a considerar otra opción. — Давайте рассмотрим другой вариант."
+              noaudio:
+                q: "Что значит «Vamos a considerar otra opción»?"
+                options: "Давайте рассмотрим другой вариант. | Другого варианта у нас нет. | Мы выбрали первый вариант."
+            - say: "Protestó por el precio."
+              options: "Он возмутился ценой. | Он согласился с ценой. | Он не заметил цены."
+              explain: "Protestó por el precio. — Он возмутился ценой."
+              noaudio:
+                q: "Что значит «Protestó por el precio»?"
+                options: "Он возмутился ценой. | Он согласился с ценой. | Он не заметил цены."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "El ruido influye en el sueño."
+              ru: "Шум влияет на сон."
+
+  - id: repaso_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · спор · то же"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [el, la, a, de, con, "sé", mancha, suegra, trato, tienes, comer, tomar, brindar]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "A mi suegra la trato de usted."
+              options: "С тёщей я на «вы». | У тебя пятно от вина. | Давайте выпьем за Ли."
+              explain: "A mi suegra la trato de usted. — С тёщей я на «вы»."
+              noaudio:
+                q: "Что значит «A mi suegra la trato de usted»?"
+                options: "С тёщей я на «вы». | У тебя пятно от вина. | Давайте выпьем за Ли."
+            - say: "Tres reuniones, el médico… ¡Hoy no paras!"
+              options: "Три совещания, врач… Ни минуты покоя! | Этот кофе отвратителен. | Что будете? — Как обычно."
+              explain: "Tres reuniones, el médico… ¡Hoy no paras! — Три совещания, врач… Ни минуты покоя!"
+              noaudio:
+                q: "Что значит «Tres reuniones, el médico… ¡Hoy no paras!»?"
+                options: "Три совещания, врач… Ни минуты покоя! | Этот кофе отвратителен. | Что будете? — Как обычно."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Спор длился час. La ___ duró una hora."
+              a: "discusión"
+              format: "одно слово, начинается на «d…»"
+              explain: "La discusión duró una hora. — Спор длился час."
+            - q: "На первое — закуски. De primero, unos ___."
+              a: entremeses
+              format: "одно слово, начинается на «e…»"
+              explain: "De primero, unos entremeses. — На первое — закуски."
+            - q: "Этот кофе отвратителен. Este café es ___."
+              a: asqueroso
+              format: "одно слово, начинается на «a…»"
+              explain: "Este café es asqueroso. — Этот кофе отвратителен."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "¿Qué va a tomar? — Lo de siempre."
+              ru: "Что будете? — Как обычно."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Давайте выпьем за Ли. Vamos a ___ Li."
+              a: "brindar por"
+              format: "выражение: 2 слова, начинается на «b…»"
+              explain: "Vamos a brindar por Li. — Давайте выпьем за Ли."
+            - q: "У тебя пятно от вина. Tienes una ___ de vino."
+              a: mancha
+              format: "одно слово, начинается на «m…»"
+              explain: "Tienes una mancha de vino. — У тебя пятно от вина."
+            - q: "Он оскорбил его при всех. Lo ___ delante de todos."
+              a: "insultó"
+              format: "одно слово, начинается на «i…»"
+              explain: "Lo insultó delante de todos. — Он оскорбил его при всех."
+            - q: "Я не умею есть палочками. No sé comer con ___."
+              a: palillos
+              format: "одно слово, начинается на «p…»"
+              explain: "No sé comer con palillos. — Я не умею есть палочками."
+
+  - id: rumores
+    kind: reading
+    title: "El chat de la calle Olmo"
+    goal: "прочитать чат и отделить факты от слухов"
+    version: 2
+    allow:
+      - el
+      - rumor
+      - rumores
+      - "cuñado"
+      - "cuñados"
+      - ayuntamiento
+      - ayuntamientos
+      - plantar
+      - llenarse
+      - quien
+      - fiable
+      - "inglés"
+      - ingleses
+      - "irlandés"
+      - "cafetería"
+      - "según"
+      - paquita
+      - comete
+      - metros
+      - "dublín"
+      - turistas
+      - turista
+      - callar
+      - solo
+      - "planté"
+      - "plantó"
+      - "llenará"
+    vocab:
+      - "🎯 cierto/a [θье́рто, θье́рта] — верный; правда {note: \"Перед словом — «некоторый»: cierto día — «однажды».\"} :: Eso no es cierto. — Это неправда."
+      - "🔎 de hecho [дэ э́чо] — на самом деле, собственно :: No me cae mal. De hecho, me gusta. — Он мне не неприятен. На самом деле он мне нравится."
+      - "➕ incluso [инклу́со] — даже :: Vinieron todos, incluso el abuelo. — Пришли все, даже дедушка."
+      - "📏 prácticamente [пра́ктикамэнтэ] — практически, почти :: Está prácticamente terminado. — Практически готово."
+    blocks:
+      - "Ночью чат жильцов проснулся. К утру в нём было двести сообщений. Вот лучшие."
+      - learn: ["cierto/a", "de hecho", incluso, "prácticamente"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["cierto/a — верный; правда", "de hecho — на самом деле, собственно", "incluso — даже", "prácticamente — практически, почти"]
+      - reading:
+          id: chat_olmo
+          title: "214 mensajes"
+          text: |
+            **22:14. Vecino del bar:** ¿Es **cierto** que van a cortar el árbol? — **22:15. Silvia, 3.º B:** Yo he oído que van a cortar dos. — **22:16. Paco:** ¿Dos? ¡Si solo hay uno!
+
+            **22:31. Silvia:** Mi cuñado trabaja en el ayuntamiento y dice que harán una estación de metro. — **22:32. Ana:** No creo que hagan un metro en una calle de cien metros. — **22:33. Silvia:** Él no trabaja en el metro. **De hecho**, trabaja en la cafetería. Pero oye cosas.
+
+            **23:05. Vecino del bar:** Sin coches, la calle se llenará de turistas. **Incluso** de ingleses. — **23:06. Tom:** Buenas noches. — **23:06. Vecino del bar:** No lo digo por usted, Tom. — **23:07. Tom:** Soy de Dublín. — **23:07. Vecino del bar:** Peor me lo pone.
+
+            **00:40. Directora:** Vecinos, por favor. No es verdad que corten el árbol. No es verdad que haya que pagar. Y dudo que venga el metro. Lo único seguro es que votamos el jueves. — **00:41. Paco:** ¿Y a qué hora? — **00:42. Directora:** Está escrito arriba. — **00:43. Paco:** Arriba solo hay fotos de gatos.
+
+            **00:55. Señora Paquita, 2.º A:** El árbol lo planté yo en 1968. Quien lo toque tendrá que hablar conmigo. — Desde ese momento, el chat se quedó **prácticamente** en silencio.
+          translation: |
+            22:14. Сосед из бара: Это правда, что спилят дерево? — 22:15. Сильвия, 3-й этаж, «Б»: Я слышала, что спилят два. — 22:16. Пако: Два? Да оно же одно!
+
+            22:31. Сильвия: Мой зять работает в мэрии и говорит, что построят станцию метро. — 22:32. Ана: Не думаю, что метро построят на улице длиной сто метров. — 22:33. Сильвия: Он работает не в метро. Он, собственно, работает в кафетерии. Но кое-что слышит.
+
+            23:05. Сосед из бара: Без машин улицу заполонят туристы. Даже англичане. — 23:06. Том: Добрый вечер. — 23:06. Сосед из бара: Я не про вас, Том. — 23:07. Том: Я из Дублина. — 23:07. Сосед из бара: Ещё хуже.
+
+            00:40. Директор: Соседи, пожалуйста. Неправда, что спилят дерево. Неправда, что придётся платить. И сомневаюсь, что проведут метро. Точно одно: в четверг голосуем. — 00:41. Пако: А во сколько? — 00:42. Директор: Выше написано. — 00:43. Пако: Выше только фото котов.
+
+            00:55. Сеньора Пакита, 2-й этаж, «А»: Это дерево посадила я в 1968-м. Кто его тронет, будет иметь дело со мной. — С этой минуты чат практически затих.
+      - table:
+          title: "Слова к чату"
+          rows:
+            - ["el rumor", "слух"]
+            - ["el cuñado", "зять, шурин"]
+            - ["el ayuntamiento", "мэрия"]
+            - [plantar, "сажать"]
+            - [llenarse, "наполниться"]
+            - [quien, "тот, кто"]
+      - choose:
+          title: "Факт или слух?"
+          source: chat_olmo
+          skill: es_cierto_que
+          items:
+            - q: "¿Qué es seguro, según la directora?"
+              options: "Que votan el jueves. | Que hay que pagar. | Que viene el metro."
+              explain: "Lo único seguro es que votamos el jueves."
+            - q: "¿Por qué no es fiable la noticia del metro?"
+              options: "Viene de alguien de la cafetería. | Es del año pasado. | La escribió Tom."
+              explain: "De hecho, trabaja en la cafetería."
+            - q: "¿Qué error comete el vecino del bar con Tom?"
+              options: "Cree que es inglés. | Cree que es turista. | No sabe su nombre."
+              explain: "Incluso de ingleses. — Soy de Dublín."
+            - q: "¿Por qué no encuentra Paco la hora?"
+              options: "Hay demasiadas fotos en el chat. | No está escrita. | No tiene gafas."
+              explain: "Arriba solo hay fotos de gatos."
+            - q: "¿Quién hizo callar a todos?"
+              options: "La señora que plantó el árbol. | La directora. | Tom."
+              explain: "El chat se quedó prácticamente en silencio."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Это правда, что ты уезжаешь? ¿Es ___ que te vas?"
+              a: cierto
+              format: "одно слово"
+              explain: "¿Es cierto que te vas? — Это правда, что ты уезжаешь?"
+            - q: "Поздно. Собственно, уже двенадцать. Es tarde. ___, ya son las doce."
+              a: "De hecho"
+              format: "выражение: 2 слова"
+              explain: "Es tarde. De hecho, ya son las doce. — Поздно. Собственно, уже двенадцать."
+            - q: "Он работает даже по воскресеньям. Trabaja ___ los domingos."
+              a: "incluso | hasta"
+              format: "одно слово"
+              explain: "Trabaja incluso los domingos. — Он работает даже по воскресеньям."
+            - q: "Там почти никого. No hay ___ nadie."
+              a: "prácticamente | casi"
+              format: "одно слово"
+              explain: "No hay prácticamente nadie. — Там почти никого."
+      - write:
+          title: "Ответьте чату"
+          free: true
+          skill: no_creo_que
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "«Van a cortar el árbol». — No creo que lo ___."
+              a: corten
+              explain: "Cortar → corten."
+            - q: "«Hay que pagar». — Dudo que ___ que pagar."
+              a: haya
+              explain: "Hay → haya."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "No me cae mal. De hecho, me gusta."
+              options: "Он мне не неприятен. На самом деле он мне нравится. | Он мне нравится, но я ему нет. | Он мне никогда не нравился."
+              explain: "No me cae mal. De hecho, me gusta. — Он мне не неприятен. На самом деле он мне нравится."
+              noaudio:
+                q: "Что значит «No me cae mal. De hecho, me gusta»?"
+                options: "Он мне не неприятен. На самом деле он мне нравится. | Он мне нравится, но я ему нет. | Он мне никогда не нравился."
+            - say: "Vinieron todos, incluso el abuelo."
+              options: "Пришли все, даже дедушка. | Пришли все, кроме дедушки. | Пришёл один дедушка."
+              explain: "Vinieron todos, incluso el abuelo. — Пришли все, даже дедушка."
+              noaudio:
+                q: "Что значит «Vinieron todos, incluso el abuelo»?"
+                options: "Пришли все, даже дедушка. | Пришли все, кроме дедушки. | Пришёл один дедушка."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Está prácticamente terminado."
+              ru: "Практически готово."
+
+  - id: es_cierto
+    kind: grammar
+    title: "No es verdad que…"
+    goal: "подтвердить факт и опровергнуть слух"
+    version: 2
+    allow: ["espía", mienta, "inglés", secretos, "tráfico", enfadado, el]
+    vocab:
+      - "💡 obvio/a [о́ббьо, о́ббья] — очевидный :: Es obvio que le gustas. — Очевидно, что ты ему нравишься."
+      - "🧠 lógico/a [ло́хико, ло́хика] — логичный, естественный :: Es lógico que esté enfadado. — Естественно, что он сердится."
+    blocks:
+      - compare:
+          id: hecho_negado
+          title: "Факт и его отрицание"
+          cards:
+            - head: "это так"
+              say: false
+              label: "es cierto, es obvio, está claro + que + обычная форма"
+              tone: blue
+              ex: ["Es verdad que **hay** ruido. — Правда, что шумно.", "Es obvio que **miente**. — Очевидно, что он врёт."]
+            - head: "это не так"
+              say: false
+              label: "no es cierto, no es verdad + que + subjuntivo"
+              tone: sun
+              ex: ["No es verdad que **haya** ruido. — Неправда, что шумно.", "No está claro que **mienta**. — Неясно, врёт ли он."]
+      - note:
+          id: ne_fakt
+          text: "То же правило: **no** снимает уверенность — появляется subjuntivo. А «no» во второй части ничего не меняет: _Es verdad que **no hay** ruido_."
+      - learn: ["obvio/a", "lógico/a"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["obvio/a — очевидный", "lógico/a — логичный, естественный"]
+      - sort:
+          title: "Какая форма дальше?"
+          skill: es_cierto_que
+          rule: hecho_negado
+          groups:
+            "обычная форма": ["es obvio que", "está claro que", "es cierto que"]
+            subjuntivo: ["no es cierto que", "no está claro que", "es lógico que"]
+      - choose:
+          title: "Выберите форму"
+          skill: es_cierto_que
+          rule: hecho_negado
+          items:
+            - q: "Es cierto que ___ mucho tráfico."
+              options: "hay | haya | haber"
+              explain: "Факт — hay."
+            - q: "No es cierto que ___ mucho tráfico."
+              options: "haya | hay | haber"
+              explain: "Отрицание — haya."
+            - q: "Es obvio que no te ___. (он, слушать)"
+              options: "escucha | escuche | escuchar"
+              explain: "Es obvio — обычная форма."
+      - write:
+          title: "Опровергните"
+          skill: es_cierto_que
+          rule: hecho_negado
+          format: "одно слово"
+          items:
+            - q: "«Li cierra el bar». — No es verdad que lo ___."
+              a: cierre
+              explain: "Cierra → cierre."
+            - q: "«Tom es inglés». — No es cierto que ___ inglés."
+              a: sea
+              explain: "Es → sea."
+            - q: "«Quieren cortar el árbol». — No es verdad que ___ cortarlo."
+              a: quieran
+              explain: "Quieren → quieran."
+      - write:
+          title: "Впишите слово"
+          rule: none
+          items:
+            - q: "Ответ очевиден. La respuesta es ___."
+              a: obvia
+              format: "одно слово"
+              explain: "La respuesta es obvia. — Ответ очевиден."
+            - q: "Это нелогичный ответ. No es una respuesta ___."
+              a: "lógica"
+              format: "одно слово"
+              explain: "No es una respuesta lógica. — Это нелогичный ответ."
+      - choose:
+          title: "Послушайте"
+          skill: es_cierto_que
+          rule: hecho_negado
+          items:
+            - say: "No está claro que ganemos."
+              options: "Ещё неясно, выиграем ли мы. | Ясно, что мы выиграем. | Мы точно не выиграем."
+              explain: "No está claro que + ganemos."
+              noaudio:
+                q: "Что значит «No está claro que ganemos»?"
+                options: "Ещё неясно, выиграем ли мы. | Ясно, что мы выиграем. | Мы точно не выиграем."
+            - say: "Es cierto que no vino nadie."
+              options: "Правда, что никто не пришёл. | Неправда, что никто не пришёл. | Никто не знает правды."
+              explain: "Es cierto que no vino…"
+              noaudio:
+                q: "Что значит «Es cierto que no vino nadie»?"
+                options: "Правда, что никто не пришёл. | Неправда, что никто не пришёл. | Никто не знает правды."
+      - build:
+          title: "Соберите фразу"
+          skill: es_cierto_que
+          rule: hecho_negado
+          items:
+            - es: "No es verdad que tengamos miedo."
+              ru: "Неправда, что мы боимся."
+              extra: [tenemos]
+      - write:
+          title: "По-испански"
+          skill: es_cierto_que
+          rule: hecho_negado
+          format: "фраза по-испански"
+          items:
+            - q: "Неправда, что я это сказал(а)."
+              a: "No es verdad que lo haya dicho | No es cierto que lo haya dicho | No es verdad que yo lo haya dicho | No es cierto que yo lo haya dicho | No es verdad que haya dicho eso | No es verdad que yo haya dicho eso"
+              explain: "Ha dicho → haya dicho."
+      - compose:
+          title: "Слухи о вас"
+          skill: es_cierto_que
+          rule: hecho_negado
+          items:
+            - q: "О вас ходят три слуха: у вас десять котов, вы бывший шпион и не спите по ночам. Подтвердите один и опровергните два."
+              format: "Es verdad que… No es cierto que…"
+              words: [8, 50]
+              sentences: 3
+              checks:
+                - label: "подтвердить"
+                  re: "(^|[.,;:!?¡¿(]\\s*|\\by )(es (verdad|cierto|obvio) que|esta claro que)"
+                - label: "опровергнуть"
+                  re: "\\bno es (verdad|cierto) que\\b"
+              sample: "No es verdad que tenga diez gatos: tengo once. No es cierto que haya sido espía; de hecho, no sé guardar secretos. Y es verdad que no duermo por la noche: los gatos quieren jugar."
+              sample_ru: "Неправда, что у меня десять котов: их одиннадцать. Неправда, что я был шпионом; собственно, я и секретов-то хранить не умею. А вот что не сплю по ночам — правда: коты хотят играть."
+
+  - id: vocab_ventajas
+    kind: vocab
+    title: "Ventajas y desventajas"
+    goal: "взвесить плюсы и минусы"
+    version: 2
+    allow: [flojo, dinosaurio, pizarra, "opción", inconvenientes, aparcamiento, dudas, izquierda, elecciones, el]
+    vocab:
+      - "➕ la ventaja [бэнта́ха] — преимущество, плюс :: Tiene una gran ventaja: es gratis. — У него большой плюс: он бесплатный."
+      - "➖ la desventaja [дэсбэнта́ха] — недостаток, минус :: La única desventaja es el precio. — Единственный минус — цена."
+      - "📌 el argumento [аргумэ́нто] — довод, аргумент {note: \"Argumento — ещё и «сюжет» фильма.\"} :: Es un argumento muy flojo. — Это очень слабый довод."
+      - "❔ el motivo [моти́бо] — причина :: ¿Cuál es el motivo? — В чём причина?"
+      - "❓ la duda [ду́да] — сомнение :: Tengo una duda. — У меня есть вопрос (сомнение)."
+      - "⚔️ el desacuerdo [дэсакуэ́рдо] — несогласие :: Hay desacuerdo entre los vecinos. — Между соседями нет согласия."
+      - "⚖️ la comparación [компараθьо́н] — сравнение :: En comparación con Madrid, es barato. — По сравнению с Мадридом здесь дёшево."
+      - "🎯 la elección [элекθьо́н] — выбор {note: \"Las elecciones — «выборы».\"} :: Es una buena elección. — Это хороший выбор."
+    blocks:
+      - "Директор рисует на школьной доске две колонки. В левой уже нарисован чей-то динозавр."
+      - learn: ["la ventaja", "la desventaja", "el argumento", "el motivo"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["la ventaja — преимущество, плюс", "la desventaja — недостаток, минус", "el argumento — довод, аргумент", "el motivo — причина"]
+      - learn: ["la duda", "el desacuerdo", "la comparación", "la elección"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Sin ___, es el mejor. — Без сомнения, он лучший."
+              options: "duda | argumentos | desacuerdo"
+              explain: "la duda — сомнение."
+            - q: "Mostró su ___ y se fue. — Он выразил несогласие и ушёл."
+              options: "desacuerdo | ventajas | argumentos"
+              explain: "el desacuerdo — несогласие."
+            - q: "Es una mala ___. — Это неудачное сравнение."
+              options: "comparación | desventajas | motivo"
+              explain: "la comparación — сравнение."
+            - q: "No tuve ___. — У меня не было выбора."
+              options: "elección | ventajas | desventajas"
+              explain: "la elección — выбор."
+      - dialogue:
+          id: pizarra
+          title: "Две колонки"
+          lines:
+            - "Directora: A la izquierda, las ventajas. A la derecha, las desventajas. | Слева — плюсы. Справа — минусы."
+            - "Li: Ventaja: los niños podrán jugar. | Плюс: дети смогут играть."
+            - "Vecino: Desventaja: los niños podrán jugar. | Минус: дети смогут играть."
+            - "Directora: ¿Algún argumento más? | Ещё доводы?"
+            - "Pablo: Tengo una duda. ¿Dónde aparco? | У меня вопрос. А где парковаться?"
+            - "Ana: Pablo, tú no tienes coche. | Пабло, у тебя нет машины."
+            - "Pablo: Pero algún día lo tendré. | Но когда-нибудь будет."
+            - "Señora: En comparación con vosotros, el dinosaurio de la pizarra es un político serio. | По сравнению с вами динозавр на доске — серьёзный политик."
+      - choose:
+          title: "Какие доводы прозвучали?"
+          source: pizarra
+          skill: debate_vocab
+          items:
+            - q: "¿Qué es para uno ventaja y para otro desventaja?"
+              options: "El juego de los niños. | El aparcamiento. | El precio."
+              explain: "Los niños podrán jugar."
+            - q: "¿Por qué no es serio el argumento de Pablo?"
+              options: "No tiene coche. | No vive allí. | No ha votado."
+              explain: "Pablo, tú no tienes coche."
+            - q: "¿Qué piensa la señora de la reunión?"
+              options: "Que no es seria. | Que es muy útil. | Que es corta."
+              explain: "El dinosaurio de la pizarra es un político serio."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "В жизни в центре есть плюсы. Vivir en el centro tiene ___."
+              a: ventajas
+              format: "одно слово"
+              explain: "Vivir en el centro tiene ventajas. — В жизни в центре есть плюсы."
+            - q: "У меня закончились доводы. No me quedan ___."
+              a: argumentos
+              format: "одно слово"
+              explain: "No me quedan argumentos. — У меня закончились доводы."
+            - q: "Он ушёл без причины. Se fue sin ___."
+              a: motivo
+              format: "одно слово"
+              explain: "Se fue sin motivo. — Он ушёл без причины."
+            - q: "Это неудачное сравнение. Es una mala ___."
+              a: "comparación"
+              format: "одно слово"
+              explain: "Es una mala comparación. — Это неудачное сравнение."
+      - write:
+          title: "Одним словом"
+          free: true
+          skill: debate_vocab
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Lo bueno de una idea: la ___."
+              a: ventaja
+              explain: "Плюс — la ventaja."
+            - q: "No estoy seguro: tengo ___."
+              a: "dudas | una duda"
+              explain: "Сомнения — dudas."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Hay desacuerdo entre los vecinos."
+              options: "Между соседями нет согласия. | Все соседи наконец согласны. | Соседи не разговаривают."
+              explain: "Hay desacuerdo entre los vecinos. — Между соседями нет согласия."
+              noaudio:
+                q: "Что значит «Hay desacuerdo entre los vecinos»?"
+                options: "Между соседями нет согласия. | Все соседи наконец согласны. | Соседи не разговаривают."
+            - say: "No tuve elección."
+              options: "У меня не было выбора. | У меня был большой выбор. | Мой выбор был плохим."
+              explain: "No tuve elección. — У меня не было выбора."
+              noaudio:
+                q: "Что значит «No tuve elección»?"
+                options: "У меня не было выбора. | У меня был большой выбор. | Мой выбор был плохим."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Tengo una duda."
+              ru: "У меня есть вопрос (сомнение)."
+
+  - id: repaso_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · мидии · наконец"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [el, la, a, de, en, con, hasta, "así", las, un, quedamos, charlando]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Ser ama de casa también es un trabajo."
+              options: "Быть домохозяйкой — тоже работа. | Такое поведение не прощают. | Мы засиделись за разговором до двух."
+              explain: "Ser ama de casa también es un trabajo. — Быть домохозяйкой — тоже работа."
+              noaudio:
+                q: "Что значит «Ser ama de casa también es un trabajo»?"
+                options: "Быть домохозяйкой — тоже работа. | Такое поведение не прощают. | Мы засиделись за разговором до двух."
+            - say: "Decídelo de una vez."
+              options: "Реши уже наконец. | Такое поведение не прощают. | Бабушкины фрикадельки."
+              explain: "Decídelo de una vez. — Реши уже наконец."
+              noaudio:
+                q: "Что значит «Decídelo de una vez»?"
+                options: "Реши уже наконец. | Такое поведение не прощают. | Бабушкины фрикадельки."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Бабушкины фрикадельки. Las ___ de mi abuela."
+              a: "albóndigas"
+              format: "одно слово, начинается на «a…»"
+              explain: "Las albóndigas de mi abuela. — Бабушкины фрикадельки."
+            - q: "Начальник требует, чтобы мы приходили в восемь. El jefe ___ que lleguemos a las ocho."
+              a: exige
+              format: "одно слово, начинается на «e…»"
+              explain: "El jefe exige que lleguemos a las ocho. — Начальник требует, чтобы мы приходили в восемь."
+            - q: "Такое поведение не прощают. Una ___ así no se perdona."
+              a: "conducta | comportamiento"
+              format: "одно слово, начинается на «c…»"
+              explain: "Una conducta así no se perdona. — Такое поведение не прощают."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Nos quedamos charlando hasta las dos."
+              ru: "Мы засиделись за разговором до двух."
+            - es: "Hoy comemos a la carta."
+              ru: "Сегодня заказываем по меню."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Здесь очень приятная атмосфера. Hay muy buen ___."
+              a: ambiente
+              format: "одно слово, начинается на «a…»"
+              explain: "Hay muy buen ambiente. — Здесь очень приятная атмосфера."
+            - q: "Мидии с лимоном. ___ con limón."
+              a: "Mejillones"
+              format: "одно слово, начинается на «m…»"
+              explain: "Mejillones con limón. — Мидии с лимоном."
+            - q: "Мы ужинали в ресторане морепродуктов. Cenamos en una ___."
+              a: "marisquería"
+              format: "одно слово, начинается на «m…»"
+              explain: "Cenamos en una marisquería. — Мы ужинали в ресторане морепродуктов."
+
+  - id: escucha_opinar
+    kind: practice
+    supplemental: true
+    title: "На слух · Доводы и слухи"
+    goal: "узнать на слух мнения, доводы и сомнения"
+    version: 2
+    allow: [justo, "opción", "opinión", el, a, en, motivo, cierto, tiene, centro, influye]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "¿Es cierto que te vas?"
+              options: "Это правда, что ты уезжаешь? | В жизни в центре есть плюсы. | У каждого варианта есть минусы."
+              explain: "¿Es cierto que te vas? — Это правда, что ты уезжаешь?"
+              noaudio:
+                q: "Что значит «¿Es cierto que te vas?»?"
+                options: "Это правда, что ты уезжаешь? | В жизни в центре есть плюсы. | У каждого варианта есть минусы."
+            - say: "No tuve elección."
+              options: "У меня не было выбора. | У меня закончились доводы. | Он ушёл без причины."
+              explain: "No tuve elección. — У меня не было выбора."
+              noaudio:
+                q: "Что значит «No tuve elección»?"
+                options: "У меня не было выбора. | У меня закончились доводы. | Он ушёл без причины."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Vivir en el centro tiene ventajas."
+              q: "Vivir en el centro tiene ___."
+              a: ventajas
+              format: "одно слово"
+              noaudio:
+                q: "В жизни в центре есть плюсы. Vivir en el centro tiene ___."
+                a: ventajas
+                format: "одно слово"
+              explain: "Vivir en el centro tiene ventajas. — В жизни в центре есть плюсы."
+            - say: "No me quedan argumentos."
+              q: "No me quedan ___."
+              a: argumentos
+              format: "одно слово"
+              noaudio:
+                q: "У меня закончились доводы. No me quedan ___."
+                a: argumentos
+                format: "одно слово"
+              explain: "No me quedan argumentos. — У меня закончились доводы."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "Nada influye en su opinión."
+              q: "Какое слово прозвучало?"
+              options: "influye en | ventajas | considerar"
+              noaudio:
+                q: "На его мнение ничто не влияет. Nada ___ su opinión."
+                options: "influye en | ventajas | considerar"
+              explain: "Nada influye en su opinión. — На его мнение ничто не влияет."
+            - say: "Vamos a considerar otra opción."
+              q: "Какое слово прозвучало?"
+              options: "considerar | ventajas | influye en"
+              noaudio:
+                q: "Давайте рассмотрим другой вариант. Vamos a ___ otra opción."
+                options: "considerar | ventajas | influye en"
+              explain: "Vamos a considerar otra opción. — Давайте рассмотрим другой вариант."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Cada opción tiene desventajas."
+              options: "У каждого варианта есть минусы. | Он работает даже по воскресеньям. | В жизни в центре есть плюсы."
+              explain: "Cada opción tiene desventajas. — У каждого варианта есть минусы."
+              noaudio:
+                q: "Что значит «Cada opción tiene desventajas»?"
+                options: "У каждого варианта есть минусы. | Он работает даже по воскресеньям. | В жизни в центре есть плюсы."
+            - say: "Se fue sin motivo."
+              options: "Он ушёл без причины. | Надо защитить улицу. | У меня не было выбора."
+              explain: "Se fue sin motivo. — Он ушёл без причины."
+              noaudio:
+                q: "Что значит «Se fue sin motivo»?"
+                options: "Он ушёл без причины. | Надо защитить улицу. | У меня не было выбора."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Todos opinan y nadie escucha."
+              q: "Todos ___ y nadie escucha."
+              a: opinan
+              format: "одно слово"
+              noaudio:
+                q: "Все высказываются, и никто не слушает. Todos ___ y nadie escucha."
+                a: opinan
+                format: "одно слово"
+              explain: "Todos opinan y nadie escucha. — Все высказываются, и никто не слушает."
+            - say: "Sin duda, es el mejor."
+              q: "Sin ___, es el mejor."
+              a: duda
+              format: "одно слово"
+              noaudio:
+                q: "Без сомнения, он лучший. Sin ___, es el mejor."
+                a: duda
+                format: "одно слово"
+              explain: "Sin duda, es el mejor. — Без сомнения, он лучший."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Defiende a su hermano."
+              a: "Defiende a su hermano"
+              explain: "Defiende a su hermano. — Он защищает брата."
+              noaudio:
+                q: "Напишите по-испански: «Он защищает брата»."
+                a: "Defiende a su hermano"
+            - say: "Considero que es justo."
+              a: "Considero que es justo"
+              explain: "Considero que es justo. — Я считаю, что это справедливо."
+              noaudio:
+                q: "Напишите по-испански: «Я считаю, что это справедливо»."
+                a: "Considero que es justo"
+
+  - id: conectores
+    kind: grammar
+    title: "En primer lugar…"
+    goal: "связать доводы в речь"
+    version: 2
+    forms: [modos]
+    allow: [quejas, vegetariano, "bilingüe", lenguas, humor, caben, adelante, aparcamiento, presentarme, voto, el]
+    vocab:
+      - "1️⃣ en primer lugar [эн примэ́р луга́р] — во-первых, прежде всего {note: \"Дальше: en segundo lugar, por último.\"} :: En primer lugar, gracias a todos. — Прежде всего, спасибо всем."
+      - "↔️ en cambio [эн ка́мбьо] — зато, а вот :: Él habla mucho; ella, en cambio, escucha. — Он много говорит, а она, напротив, слушает."
+      - "➡️ por lo tanto [пор ло та́нто] — следовательно, поэтому :: No hay quejas; por lo tanto, seguimos. — Жалоб нет, поэтому продолжаем."
+      - "🌧 a pesar de [а пэса́р дэ] — несмотря на :: Salimos a pesar de la lluvia. — Мы вышли, несмотря на дождь."
+      - "🔁 es decir [эс дэθи́р] — то есть :: Es vegetariano, es decir, no come carne. — Он вегетарианец, то есть не ест мяса."
+      - "🗨 o sea [о сэ́а] — то есть, короче (разг.) :: O sea, que no vienes. — То есть ты не придёшь."
+    blocks:
+      - "У Аны есть минута и лист бумаги. Она выписывает слова-связки."
+      - learn: ["en primer lugar", "en cambio", "por lo tanto"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["en primer lugar — во-первых, прежде всего", "en cambio — зато, а вот", "por lo tanto — следовательно, поэтому"]
+      - learn: ["a pesar de", "es decir", "o sea"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["a pesar de — несмотря на", "es decir — то есть", "o sea — то есть, короче (разг.)"]
+      - table:
+          id: orden
+          title: "Как построить речь"
+          rows:
+            - ["начать", "En primer lugar…"]
+            - ["добавить", "Además… / Por otro lado…"]
+            - ["противопоставить", "En cambio… / A pesar de…"]
+            - ["уточнить", "Es decir… / O sea…"]
+            - ["сделать вывод", "Por lo tanto… / De ahí que…"]
+      - note:
+          id: uznavat
+          text: "Эти тоже встретите в газетах: **como es natural** — «естественно», **de todos modos** — «так или иначе», **de ahí** — «отсюда» (о следствии)."
+      - choose:
+          title: "Выберите связку"
+          skill: conectores_b1
+          rule: orden
+          items:
+            - q: "Mi casa es pequeña; la suya, ___, tiene jardín."
+              options: "en cambio | por lo tanto | es decir"
+              explain: "Противопоставление."
+            - q: "No tenemos llave; ___, no podemos entrar."
+              options: "por lo tanto | en cambio | a pesar de"
+              explain: "Вывод."
+            - q: "Fui a trabajar ___ la fiebre."
+              options: "a pesar de | en primer lugar | o sea"
+              explain: "Несмотря на температуру."
+            - q: "Es bilingüe, ___, habla dos lenguas."
+              options: "es decir | en cambio | a pesar de"
+              explain: "Уточнение."
+      - choose:
+          title: "Что это значит?"
+          skill: conectores_b1
+          rule: uznavat
+          items:
+            - q: "De todos modos, iré."
+              options: "Я всё равно пойду. | Я пойду по-разному. | Я не пойду."
+              explain: "De todos modos — так или иначе."
+            - q: "Como es natural, protestaron."
+              options: "Естественно, они возмутились. | Они возмутились из-за природы. | Они не возмутились."
+              explain: "Como es natural — конечно."
+            - q: "No durmió; de ahí su mal humor."
+              options: "Он не спал, отсюда плохое настроение. | Он не спал там. | У него отличное настроение."
+              explain: "De ahí — отсюда, следствие."
+      - write:
+          title: "Впишите слово"
+          rule: none
+          items:
+            - q: "Во-первых, нет денег. ___, no hay dinero."
+              a: "En primer lugar | Primero"
+              format: "выражение: 3 слова"
+              explain: "En primer lugar, no hay dinero. — Во-первых, нет денег."
+            - q: "Бар дорогой, зато есть места. El bar es caro; ___, hay sitio."
+              a: "en cambio"
+              format: "выражение: 2 слова"
+              explain: "El bar es caro; en cambio, hay sitio. — Бар дорогой, зато есть места."
+            - q: "Идёт дождь, поэтому мы не выходим. Llueve; ___, no salimos."
+              a: "por lo tanto | por eso"
+              format: "выражение: 3 слова"
+              explain: "Llueve; por lo tanto, no salimos. — Идёт дождь, поэтому мы не выходим."
+            - q: "Несмотря ни на что, мы друзья. A ___ de todo, somos amigos."
+              a: pesar
+              format: "одно слово"
+              explain: "A pesar de todo, somos amigos. — Несмотря ни на что, мы друзья."
+            - q: "Он вернётся через две недели, то есть в мае. Vuelve en dos semanas, ___, en mayo."
+              a: "es decir | o sea"
+              format: "выражение: 2 слова"
+              explain: "Vuelve en dos semanas, es decir, en mayo. — Он вернётся через две недели, то есть в мае."
+            - q: "Я устал, короче, я пошёл. Estoy cansado, ___, me voy."
+              a: "o sea"
+              format: "выражение: 2 слова"
+              explain: "Estoy cansado, o sea, me voy. — Я устал, короче, я пошёл."
+      - choose:
+          title: "Послушайте"
+          rule: none
+          items:
+            - say: "Él habla mucho; ella, en cambio, escucha."
+              options: "Он много говорит, а она, напротив, слушает. | Он молчит, а она говорит. | Они оба много говорят."
+              explain: "Él habla mucho; ella, en cambio, escucha. — Он много говорит, а она, напротив, слушает."
+              noaudio:
+                q: "Что значит «Él habla mucho; ella, en cambio, escucha»?"
+                options: "Он много говорит, а она, напротив, слушает. | Он молчит, а она говорит. | Они оба много говорят."
+            - say: "Salimos a pesar de la lluvia."
+              options: "Мы вышли, несмотря на дождь. | Мы не вышли из-за дождя. | Дождь кончился, и мы вышли."
+              explain: "Salimos a pesar de la lluvia. — Мы вышли, несмотря на дождь."
+              noaudio:
+                q: "Что значит «Salimos a pesar de la lluvia»?"
+                options: "Мы вышли, несмотря на дождь. | Мы не вышли из-за дождя. | Дождь кончился, и мы вышли."
+      - write:
+          title: "Впишите связку"
+          skill: conectores_b1
+          rule: orden
+          format: "связка"
+          items:
+            - q: "___ de los problemas, seguimos adelante."
+              a: "A pesar"
+              explain: "Несмотря на — a pesar de."
+            - q: "En primer ___, quiero presentarme."
+              a: lugar
+              explain: "En primer lugar."
+      - build:
+          title: "Соберите фразу"
+          skill: conectores_b1
+          rule: orden
+          items:
+            - es: "A pesar del frío, salimos a pasear."
+              ru: "Несмотря на холод, мы вышли погулять."
+              extra: [cambio]
+      - compose:
+          title: "Минута Аны"
+          skill: conectores_b1
+          rule: orden
+          items:
+            - q: "Выступите за или против пешеходной улицы: четыре фразы и минимум три связки."
+              format: "En primer lugar… Además…"
+              words: [15, 65]
+              sentences: 3
+              checks:
+                - label: "начать"
+                  any: ["en primer lugar", primero, "para empezar"]
+                - label: "противопоставить или добавить"
+                  any: ["en cambio", "a pesar", "además", "por otro lado", "sin embargo"]
+                - label: "вывод"
+                  any: ["por lo tanto", "por eso", "así que", "es decir", "o sea"]
+              sample: "En primer lugar, la calle es estrecha y los coches no caben. Además, los niños no tienen dónde jugar. Los clientes del bar, en cambio, seguirán viniendo: vienen por el café, no por el aparcamiento. Por lo tanto, voto que sí."
+              sample_ru: "Во-первых, улица узкая, и машины не помещаются. К тому же детям негде играть. А вот посетители бара так и будут приходить: их привлекает кофе, а не парковка. Поэтому я голосую «за»."
+
+  - id: vocab_acuerdo
+    kind: vocab
+    title: "¿A favor o en contra?"
+    goal: "занять позицию и договориться"
+    version: 2
+    allow: ["opinión", opiniones, humo, distintas, "dirección", terraza, ofrece, voto, estado, contra, el, estar, estoy, "está", ponen, ponernos, ponerse, pusimos]
+    vocab:
+      - "👍 a favor de [а фабо́р дэ] — за, в пользу {forms: [a favor de, a favor]} :: Estoy a favor de cerrar la calle. — Я за то, чтобы закрыть улицу."
+      - "👎 en contra de [эн ко́нтра дэ] — против {forms: [en contra de, en contra]} :: Votó en contra de la idea. — Он проголосовал против идеи."
+      - "🤝 estar de acuerdo con [эста́р дэ акуэ́рдо кон] — быть согласным с {forms: [estoy de acuerdo con, está de acuerdo con, estar de acuerdo con, estás de acuerdo con, estaba, estabais, estaban, estabas, estad, estado, estamos, estando, estaría, estaríais, estaríamos, estarían, estarías, estoy, estuve, estuvieron, estuvimos, estuviste, estuvisteis, estuvo, está, estábamos, estáis, están, estás, esté, estén]} :: Estoy de acuerdo con Li. — Я согласен с Ли."
+      - "✍️ ponerse de acuerdo en [понэ́рсэ дэ акуэ́рдо эн] — договориться о {forms: [se ponen de acuerdo en, nos pusimos de acuerdo en, ponerse de acuerdo, ponernos de acuerdo, pon, pondría, pondríais, pondríamos, pondrían, pondrías, pone, poned, ponemos, ponen, pones, ponga, pongan, pongo, poniendo, ponéis, ponía, poníais, poníamos, ponían, ponías, puesto, puse, pusieron, pusimos, pusiste, pusisteis, puso]} :: No se ponen de acuerdo en nada. — Они ни о чём не могут договориться."
+      - "🔄 lo contrario [ло контра́рьо] — противоположное, обратное {forms: [lo contrario], note: \"Ещё: al contrario — «напротив».\"} :: Pienso lo contrario. — Я думаю наоборот."
+      - "↔️ opuesto/a [опуэ́сто, опуэ́ста] — противоположный :: Tenemos opiniones opuestas. — У нас противоположные мнения."
+      - "⭐️ preferible [прэфэри́бле] — предпочтительный, лучше :: Es preferible esperar. — Лучше подождать."
+      - "🔬 objetivo/a [обхэти́бо, обхэти́ба] — объективный {note: \"El objetivo — «цель».\"} :: Trata de ser objetivo. — Постарайся быть объективным."
+    blocks:
+      - "Перекличка. Каждый должен сказать одно из двух. У половины получается третье."
+      - learn: ["a favor de", "en contra de", "estar de acuerdo con", "ponerse de acuerdo en"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Hay diez votos ___. — Десять голосов «за»."
+              options: "a favor | está de acuerdo con | Nos pusimos de acuerdo en"
+              explain: "a favor de — за, в пользу."
+            - q: "No tengo nada ___. — Я ничего не имею против."
+              options: "en contra | Nos pusimos de acuerdo en | a favor"
+              explain: "en contra de — против."
+            - q: "No ___ nadie. — Он ни с кем не согласен."
+              options: "está de acuerdo con | a favor | en contra"
+              explain: "estar de acuerdo con — быть согласным с."
+            - q: "___ la fecha. — Мы договорились о дате."
+              options: "Nos pusimos de acuerdo en | a favor | en contra"
+              explain: "ponerse de acuerdo en — договориться о."
+      - learn: ["lo contrario", "opuesto/a", preferible, "objetivo/a"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["lo contrario — противоположное, обратное", "opuesto/a — противоположный", "preferible — предпочтительный, лучше", "objetivo/a — объективный"]
+      - dialogue:
+          id: a_favor
+          title: "Перекличка"
+          lines:
+            - "Directora: Señor del bar, ¿a favor o en contra? | Хозяин бара, за или против?"
+            - "Vecino: En contra. Y si Li está a favor, más en contra todavía. | Против. А если Ли за, то ещё сильнее против."
+            - "Directora: Intente ser objetivo. | Постарайтесь быть объективным."
+            - "Li: Yo no estoy en contra de él. Pienso que podemos ponernos de acuerdo. | Я не против него. Думаю, мы можем договориться."
+            - "Vecino: Yo pienso lo contrario. | А я думаю наоборот."
+            - "Li: ¿Mesas en la calle, sin humo, para su bar? | Столики на улице, без выхлопов, для вашего бара?"
+            - "Vecino: … ¿Cuántas mesas? | … Сколько столиков?"
+            - "Li: Diez. | Десять."
+            - "Vecino: Estoy de acuerdo con la señora Li. Siempre lo he estado. | Я согласен с сеньорой Ли. И всегда был."
+      - choose:
+          title: "Что изменило мнение соседа?"
+          source: a_favor
+          skill: debate_vocab
+          items:
+            - q: "¿Qué opinaba al principio el vecino?"
+              options: "Que no hay que cerrar la calle. | Que hay que cerrarla. | No tenía opinión."
+              explain: "¿A favor o en contra? — En contra."
+            - q: "¿Qué le ofrece Li?"
+              options: "Una terraza para su bar. | Dinero. | Un voto."
+              explain: "¿Mesas en la calle… para su bar?"
+            - q: "¿Qué dice al final?"
+              options: "Que está con Li. | Que lo pensará. | Que se va."
+              explain: "Estoy de acuerdo con la señora Li."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Десять голосов «за». Hay diez votos ___."
+              a: "a favor"
+              format: "выражение: 2 слова"
+              explain: "Hay diez votos a favor. — Десять голосов «за»."
+            - q: "Я ничего не имею против. No tengo nada ___."
+              a: "en contra"
+              format: "выражение: 2 слова"
+              explain: "No tengo nada en contra. — Я ничего не имею против."
+            - q: "Он всегда поступает наоборот. Siempre hace ___."
+              a: "lo contrario"
+              format: "выражение: 2 слова"
+              explain: "Siempre hace lo contrario. — Он всегда поступает наоборот."
+            - q: "Он ушёл в противоположную сторону. Se fue en dirección ___."
+              a: opuesta
+              format: "одно слово"
+              explain: "Se fue en dirección opuesta. — Он ушёл в противоположную сторону."
+            - q: "Лучше, чтобы пошёл ты. Es ___ que vayas tú."
+              a: "preferible | mejor"
+              format: "одно слово"
+              explain: "Es preferible que vayas tú. — Лучше, чтобы пошёл ты."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Estoy de acuerdo con Li."
+              ru: "Я согласен с Ли."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "No se ponen de acuerdo en nada."
+              ru: "Они ни о чём не могут договориться."
+      - write:
+          title: "Одним словом"
+          free: true
+          skill: debate_vocab
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Uno dice «sí» y el otro «no»: tienen opiniones ___."
+              a: "opuestas | distintas"
+              explain: "Противоположные — opuestas."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Nos pusimos de acuerdo en la fecha."
+              options: "Мы договорились о дате. | Мы спорили о дате. | Дату назначили без нас."
+              explain: "Nos pusimos de acuerdo en la fecha. — Мы договорились о дате."
+              noaudio:
+                q: "Что значит «Nos pusimos de acuerdo en la fecha»?"
+                options: "Мы договорились о дате. | Мы спорили о дате. | Дату назначили без нас."
+            - say: "Trata de ser objetivo."
+              options: "Постарайся быть объективным. | Говори, что думаешь ты сам. | Поставь себе цель."
+              explain: "Trata de ser objetivo. — Постарайся быть объективным."
+              noaudio:
+                q: "Что значит «Trata de ser objetivo»?"
+                options: "Постарайся быть объективным. | Говори, что думаешь ты сам. | Поставь себе цель."
+
+  - id: con_mente
+    kind: grammar
+    title: "Totalmente de acuerdo"
+    goal: "усилить и смягчить мнение"
+    version: 2
+    forms: [total, totalmente, principalmente, gratuitamente]
+    allow: [clara, real, realmente, claramente, "fácilmente", gratuita, "lógicamente", "rápidamente", completamente, contra, el, estoy]
+    vocab:
+      - "☝️ eso sí [э́со си] — что есть, то есть; но при этом :: Es caro. Eso sí, es muy bueno. — Дорого. Но что есть, то есть: очень хорошо."
+      - "🔻 al menos [аль мэ́нос] — по крайней мере, хотя бы :: Al menos lo hemos intentado. — По крайней мере, мы попробовали."
+      - "🤷 de todas formas [дэ то́дас фо́рмас] — в любом случае, всё равно :: De todas formas, gracias. — В любом случае спасибо."
+      - "🧷 en cualquier caso [эн куалькье́р ка́со] — в любом случае :: En cualquier caso, votamos hoy. — В любом случае голосуем сегодня."
+    blocks:
+      - table:
+          id: mente
+          title: "Как получить наречие"
+          rows:
+            - ["total → total**mente**", "полностью"]
+            - ["principal → principal**mente**", "главным образом"]
+            - ["gratuita → gratuita**mente**", "бесплатно"]
+            - ["lógica → lógica**mente**", "естественно, логично"]
+            - ["real → real**mente**", "действительно"]
+      - note:
+          id: zhen_rod
+          text: "Берём **женский род** и добавляем **-mente**: _rápid**o** → rápid**a**mente_. Ударение в исходном слове сохраняется. Два наречия подряд: _lenta y clara**mente**_ — -mente только у последнего."
+      - write:
+          title: "Образуйте наречие"
+          skill: conectores_b1
+          rule: zhen_rod
+          format: "одно слово"
+          items:
+            - q: "total → ___"
+              a: totalmente
+              explain: "Total → totalmente."
+            - q: "claro → ___"
+              a: claramente
+              explain: "Clara → claramente."
+              mistakes:
+                claromente: "Берём женский род: clara → **claramente**."
+            - q: "fácil → ___"
+              a: "fácilmente"
+              explain: "Ударение остаётся."
+            - q: "práctico → ___"
+              a: "prácticamente"
+              explain: "Práctica → prácticamente."
+      - choose:
+          title: "Что вы услышали?"
+          skill: conectores_b1
+          rule: mente
+          items:
+            - say: "Estoy totalmente de acuerdo."
+              options: "Согласен полностью. | Согласен частично. | Не согласен совсем."
+              explain: "Totalmente — полностью."
+              noaudio:
+                q: "Что значит «Estoy totalmente de acuerdo»?"
+                options: "Согласен полностью. | Согласен частично. | Не согласен совсем."
+            - say: "Viene principalmente por el postre."
+              options: "Он приходит в основном ради десерта. | Он приходит первым за десертом. | Десерт здесь главный."
+              explain: "Principalmente — в основном."
+              noaudio:
+                q: "Что значит «Viene principalmente por el postre»?"
+                options: "Он приходит в основном ради десерта. | Он приходит первым за десертом. | Десерт здесь главный."
+            - say: "Se puede entrar gratuitamente."
+              options: "Вход бесплатный. | Вход платный. | Вход закрыт."
+              explain: "Gratuitamente — бесплатно."
+              noaudio:
+                q: "Что значит «Se puede entrar gratuitamente»?"
+                options: "Вход бесплатный. | Вход платный. | Вход закрыт."
+      - learn: ["eso sí", "al menos", "de todas formas", "en cualquier caso"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["eso sí — что есть, то есть; но при этом", "al menos — по крайней мере, хотя бы"]
+      - write:
+          title: "Впишите слово"
+          rule: none
+          items:
+            - q: "Я помогу. Но, чур, готовишь ты. Te ayudo. ___, tú cocinas."
+              a: "Eso sí"
+              format: "выражение: 2 слова"
+              explain: "Te ayudo. Eso sí, tú cocinas. — Я помогу. Но, чур, готовишь ты."
+            - q: "Позвони мне хотя бы раз. Llámame ___ una vez."
+              a: "al menos | por lo menos"
+              format: "выражение: 2 слова"
+              explain: "Llámame al menos una vez. — Позвони мне хотя бы раз."
+            - q: "Не жди меня, я всё равно опоздаю. No me esperes; ___ llegaré tarde."
+              a: "de todas formas | de todos modos"
+              format: "выражение: 3 слова"
+              explain: "No me esperes; de todas formas llegaré tarde. — Не жди меня, я всё равно опоздаю."
+            - q: "В любом случае позвони мне. En ___ caso, llámame."
+              a: cualquier
+              format: "одно слово"
+              explain: "En cualquier caso, llámame. — В любом случае позвони мне."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "En cualquier caso, votamos hoy."
+              ru: "В любом случае голосуем сегодня."
+      - choose:
+          title: "Выберите"
+          skill: conectores_b1
+          rule: none
+          items:
+            - q: "No ganamos, pero ___ lo intentamos."
+              options: "al menos | eso sí | en primer lugar"
+              explain: "По крайней мере — al menos."
+            - q: "El piso es pequeño. ___, tiene mucha luz."
+              options: "Eso sí | Al menos de | Por lo tanto"
+              explain: "«Но зато» — eso sí."
+      - build:
+          title: "Соберите фразу"
+          skill: conectores_b1
+          rule: mente
+          items:
+            - es: "No estoy totalmente seguro de eso."
+              ru: "Я в этом не вполне уверен."
+              extra: [total]
+      - write:
+          title: "По-испански"
+          skill: conectores_b1
+          rule: mente
+          format: "фраза по-испански"
+          items:
+            - q: "Я полностью согласен (согласна)."
+              a: "Estoy totalmente de acuerdo | Estoy completamente de acuerdo"
+              explain: "Totalmente de acuerdo."
+      - compose:
+          title: "Согласны ли вы?"
+          skill: conectores_b1
+          rule: mente
+          items:
+            - q: "«В каждом доме должна быть собака». Согласитесь или возразите, но с оговоркой."
+              format: "Estoy totalmente… Eso sí…"
+              words: [8, 45]
+              sentences: 2
+              checks:
+                - label: "согласие или нет"
+                  re: "\\b(de acuerdo|en contra|a favor|no creo que|creo que)\\b"
+                - label: "оговорка или усиление"
+                  re: "\\b(eso si|al menos|de todas formas|en cualquier caso|\\w+mente)\\b"
+              sample: "Estoy totalmente de acuerdo: un perro en casa te saca a pasear. Eso sí, alguien tiene que levantarse a las siete. Al menos en mi casa, ese alguien soy siempre yo."
+              sample_ru: "Полностью согласен: собака дома заставляет гулять. Но кому-то приходится вставать в семь. По крайней мере, у меня дома этот кто-то — всегда я."
+
+  - id: repaso_3
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · хек · ясли"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [el, la, a, de, en, con, castigo, caso, tendiendo, un, merluza, pimientos, "está"]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Merluza con patatas."
+              options: "Хек с картошкой. | Он развешивает бельё. | Ясли в августе закрыты."
+              explain: "Merluza con patatas. — Хек с картошкой."
+              noaudio:
+                q: "Что значит «Merluza con patatas»?"
+                options: "Хек с картошкой. | Он развешивает бельё. | Ясли в августе закрыты."
+            - say: "Pimientos rellenos de bacalao."
+              options: "Перцы, фаршированные треской. | Баскская кухня очень знаменита. | На втором столе не хватает прибора."
+              explain: "Pimientos rellenos de bacalao. — Перцы, фаршированные треской."
+              noaudio:
+                q: "Что значит «Pimientos rellenos de bacalao»?"
+                options: "Перцы, фаршированные треской. | Баскская кухня очень знаменита. | На втором столе не хватает прибора."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Слушайся маму. ___ a tu madre."
+              a: "Hazle caso"
+              format: "выражение: 2 слова, начинается на «h…»"
+              explain: "Hazle caso a tu madre. — Слушайся маму."
+            - q: "Извини за беспорядок. Perdona el ___."
+              a: desorden
+              format: "одно слово, начинается на «d…»"
+              explain: "Perdona el desorden. — Извини за беспорядок."
+            - q: "Как вам прожарить бифштекс? ¿Cómo quiere el ___?"
+              a: bistec
+              format: "одно слово, начинается на «b…»"
+              explain: "¿Cómo quiere el bistec? — Как вам прожарить бифштекс?"
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Falta un cubierto en la mesa dos."
+              ru: "На втором столе не хватает прибора."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Мыть посуду месяц — вот твоё наказание. Fregar un mes: ese es tu ___."
+              a: castigo
+              format: "одно слово, начинается на «c…»"
+              explain: "Fregar un mes: ese es tu castigo. — Мыть посуду месяц — вот твоё наказание."
+            - q: "Баскская кухня очень знаменита. La cocina ___ es muy famosa."
+              a: vasca
+              format: "одно слово, начинается на «v…»"
+              explain: "La cocina vasca es muy famosa. — Баскская кухня очень знаменита."
+            - q: "Ясли в августе закрыты. La ___ cierra en agosto."
+              a: "guardería"
+              format: "одно слово, начинается на «g…»"
+              explain: "La guardería cierra en agosto. — Ясли в августе закрыты."
+            - q: "Он развешивает бельё. Está ___ la ropa."
+              a: tendiendo
+              format: "одно слово, начинается на «t…»"
+              explain: "Está tendiendo la ropa. — Он развешивает бельё."
+
+  - id: acta
+    kind: reading
+    title: "Acta de la reunión"
+    goal: "прочитать протокол и узнать результат"
+    version: 2
+    allow:
+      - el
+      - acta
+      - actas
+      - los
+      - asistentes
+      - presidir
+      - vicepresidente
+      - vicepresidentes
+      - la
+      - medida
+      - medidas
+      - legal
+      - "tensión"
+      - tensiones
+      - anular
+      - papeleta
+      - papeletas
+      - "caña"
+      - "cañas"
+      - respirar
+      - ayuntamiento
+      - ayuntamientos
+      - paquita
+      - yoga
+      - taxista
+      - empate
+      - "decisión"
+      - "dueño"
+      - punto
+      - resultado
+      - abril
+      - dura
+      - aire
+      - voto
+      - contra
+      - solo
+      - minuto
+      - estaba
+      - estaban
+      - preside
+      - anulan
+      - respira
+      - respiran
+      - respiren
+    vocab:
+      - "✅ adoptar [адопта́р] — принимать (решение); усыновлять :: Adoptaron una decisión difícil. — Они приняли трудное решение."
+      - "📈 la mayoría de [майори́а дэ] — большинство {forms: [la mayoría de, la mayoría]} :: La mayoría de los vecinos votó. — Большинство соседей проголосовало."
+      - "🏛 el primer ministro [примэ́р мини́стро] — премьер-министр {forms: [primer ministro], note: \"В Испании главу правительства называют presidente.\"} :: El primer ministro habló cinco minutos. — Премьер-министр говорил пять минут."
+    blocks:
+      - "Протокол вела Ана. Директор просила «коротко и объективно». Получилось честно."
+      - learn: [adoptar, "la mayoría de", "el primer ministro"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["adoptar — принимать (решение); усыновлять", "la mayoría de — большинство", "el primer ministro — премьер-министр"]
+      - reading:
+          id: acta_olmo
+          title: "Acta. Jueves, 24 de abril"
+          text: |
+            **Asistentes:** noventa y siete vecinos, dos perros y un señor que buscaba la clase de yoga. **Preside:** la directora de la escuela. **Vicepresidente:** el dueño del bar, que lo supo esa misma tarde.
+
+            **Punto primero.** La señora Paquita presenta su idea. En primer lugar, dice, la calle era de los niños antes de ser de los coches. En segundo lugar, el árbol necesita aire. Un vecino afirma que los árboles no respiran. La directora le pide que vuelva a la escuela, «pero de día».
+
+            **Punto segundo.** El taxista del 4.º duda que la medida sea legal. La directora lee la carta del ayuntamiento: es legal, siempre que haya acuerdo. El señor del yoga considera que hay mucha tensión y propone respirar juntos. **La mayoría de** los asistentes respira. Dura un minuto. Fue el mejor momento de la reunión.
+
+            **Votación.** A favor: cuarenta y ocho. En contra: cuarenta y ocho. Falta un voto. Pablo Martín reconoce que ha votado dos veces, una por cada lado, «para ser objetivo». Se anulan sus dos papeletas y se le pide que elija. No elige.
+
+            **Decisión adoptada.** A pesar de todo, hay acuerdo: la calle se cerrará solo los fines de semana, durante tres meses. En julio se votará otra vez. A las once y media, el dueño del bar invita a una caña. La directora cierra la escuela. El señor del yoga se queda a la caña.
+          translation: |
+            Присутствовали: девяносто семь соседей, две собаки и сеньор, который искал занятие по йоге. Председатель: директор школы. Вице-председатель: хозяин бара, который узнал об этом в тот же день.
+
+            Пункт первый. Сеньора Пакита представляет свою идею. Во-первых, говорит она, улица принадлежала детям раньше, чем машинам. Во-вторых, дереву нужен воздух. Один сосед утверждает, что деревья не дышат. Директор просит его вернуться в школу, «но днём».
+
+            Пункт второй. Таксист с четвёртого этажа сомневается, что эта мера законна. Директор зачитывает письмо из мэрии: законна, при условии согласия. Сеньор с йоги считает, что в зале напряжённо, и предлагает вместе подышать. Большинство присутствующих дышит. Длится минуту. Это был лучший момент собрания.
+
+            Голосование. За: сорок восемь. Против: сорок восемь. Не хватает одного голоса. Пабло Мартин признаётся, что проголосовал дважды, по разу за каждую сторону, «чтобы быть объективным». Оба его бюллетеня аннулируют и просят выбрать. Он не выбирает.
+
+            Принятое решение. Несмотря ни на что, согласие есть: улицу будут закрывать только на выходные, в течение трёх месяцев. В июле проголосуют снова. В половине двенадцатого хозяин бара угощает всех пивом. Директор закрывает школу. Сеньор с йоги остаётся на пиво.
+      - table:
+          title: "Слова к протоколу"
+          rows:
+            - ["el acta", "протокол"]
+            - ["los asistentes", "присутствующие"]
+            - [presidir, "председательствовать"]
+            - ["el vicepresidente", "вице-президент, вице-председатель"]
+            - ["la medida", "мера"]
+            - [legal, "законный"]
+            - ["la tensión", "напряжение"]
+            - [anular, "аннулировать"]
+            - ["la papeleta", "бюллетень"]
+            - ["la caña", "бокал разливного пива"]
+            - [respirar, "дышать"]
+            - ["el ayuntamiento", "мэрия"]
+      - choose:
+          title: "Что решили?"
+          source: acta_olmo
+          skill: debate_vocab
+          items:
+            - q: "¿Cuál fue el resultado de la votación?"
+              options: "Un empate. | Ganaron los que estaban a favor. | Ganaron los que estaban en contra."
+              explain: "A favor: cuarenta y ocho. En contra: cuarenta y ocho."
+            - q: "¿Qué hizo mal Pablo?"
+              options: "Votó dos veces. | Llegó tarde. | Perdió las papeletas."
+              explain: "Ha votado dos veces, una por cada lado."
+            - q: "¿Cuándo no podrán pasar los coches?"
+              options: "Los sábados y los domingos. | Todo el verano. | Nunca."
+              explain: "Se cerrará solo los fines de semana."
+            - q: "¿Quién estaba allí por error?"
+              options: "El señor del yoga. | El taxista. | La señora Paquita."
+              explain: "Un señor que buscaba la clase de yoga."
+            - q: "¿Qué pasará en julio?"
+              options: "Habrá otra votación. | Cerrarán el bar. | Cortarán el árbol."
+              explain: "En julio se votará otra vez."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Мы взяли кота из приюта. Hemos ___ un gato."
+              a: adoptado
+              format: "одно слово"
+              explain: "Hemos adoptado un gato. — Мы взяли кота из приюта."
+            - q: "Большинство моих друзей работает. ___ mis amigos trabaja."
+              a: "La mayoría de"
+              format: "выражение: 3 слова"
+              explain: "La mayoría de mis amigos trabaja. — Большинство моих друзей работает."
+            - q: "Он возомнил себя премьер-министром. Se cree el ___."
+              a: "primer ministro"
+              format: "выражение: 2 слова"
+              explain: "Se cree el primer ministro. — Он возомнил себя премьер-министром."
+      - write:
+          title: "Закончите мысль"
+          free: true
+          skill: no_creo_que
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "El taxista duda que la medida (ser) ___ legal."
+              a: sea
+              explain: "Dudar que → sea."
+            - q: "La directora no cree que los árboles no (respirar) ___."
+              a: respiren
+              explain: "No cree que → respiren."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Hemos adoptado un gato."
+              options: "Мы взяли кота из приюта. | Мы потеряли кота. | Кот сам нас выбрал."
+              explain: "Hemos adoptado un gato. — Мы взяли кота из приюта."
+              noaudio:
+                q: "Что значит «Hemos adoptado un gato»?"
+                options: "Мы взяли кота из приюта. | Мы потеряли кота. | Кот сам нас выбрал."
+            - say: "La mayoría de los vecinos votó."
+              options: "Большинство соседей проголосовало. | Соседи отказались голосовать. | Проголосовала половина соседей."
+              explain: "La mayoría de los vecinos votó. — Большинство соседей проголосовало."
+              noaudio:
+                q: "Что значит «La mayoría de los vecinos votó»?"
+                options: "Большинство соседей проголосовало. | Соседи отказались голосовать. | Проголосовала половина соседей."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "La mayoría de mis amigos trabaja."
+              ru: "Большинство моих друзей работает."
+
+  - id: cartas
+    kind: reading
+    title: "Dos cartas al periódico"
+    goal: "сравнить два мнения и найти слабый довод"
+    version: 2
+    allow:
+      - el
+      - "tranvía"
+      - "tranvías"
+      - burro
+      - burros
+      - todoterreno
+      - todoterrenos
+      - grillo
+      - grillos
+      - la
+      - prisa
+      - prisas
+      - dar
+      - vuelta
+      - paquita
+      - turismo
+      - taxista
+      - injusto
+      - "económico"
+      - dato
+      - doble
+      - desaparecen
+      - depende
+      - contra
+      - solo
+      - aparcamiento
+      - los
+      - estoy
+      - "está"
+      - poner
+      - da
+      - dan
+    vocab:
+      - "📉 la crisis [кри́сис] — кризис :: Estamos en crisis. — У нас кризис."
+      - "💶 la economía [экономи́а] — экономика; экономия :: La economía del barrio depende del turismo. — Экономика района зависит от туризма."
+      - "👥 social [соθья́ль] — общественный, социальный :: Un problema social. — Социальная проблема."
+      - "⚖️ la injusticia [инхусти́θья] — несправедливость :: ¡Es una injusticia! — Это несправедливость!"
+    blocks:
+      - "Районная газета напечатала рядом два письма. Одно за, другое против. Авторы сидят в баре за соседними столиками."
+      - learn: ["la crisis", "la economía", social, "la injusticia"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["la crisis — кризис", "la economía — экономика; экономия", "social — общественный, социальный", "la injusticia — несправедливость"]
+      - reading:
+          id: dos_cartas
+          title: "A favor y en contra"
+          text: |
+            **A favor.** Señora directora del periódico: Vivo en la calle Olmo desde 1961. He visto pasar el tranvía, los burros y ahora los todoterrenos. No creo que una calle sea un aparcamiento. Es un lugar **social**: ahí conocí a mi marido, ahí aprendió a andar mi hija y ahí se cayó, claro.
+
+            Dicen que cerrar la calle los sábados es malo para la **economía**. El primer sábado sin coches, el bar vendió no solo el doble de cafés, sino también todas las tartas. Lo sé porque me comí la última. Además, por la noche se oyen los grillos. Hacía cuarenta años que no los oía. *Paquita, del 2.º A*
+
+            **En contra.** Señora directora: Soy taxista y vecino. No estoy en contra de los niños ni de los grillos, sino de las prisas. Es una **injusticia** que noventa y siete personas decidan por las doscientas que no vinieron. Es cierto que hay menos ruido en mi calle; en cambio, hay más en la de al lado, porque los coches no desaparecen: dan la vuelta.
+
+            En tiempos de **crisis**, dudo que lo más importante sea poner mesas en la calle. De todas formas, reconozco una cosa: el sábado aparqué lejos, volví andando y saludé a cinco vecinos. A tres no los conocía. No sé si eso es un argumento. *Un taxista del 4.º*
+          translation: |
+            За. Уважаемая редактор! Я живу на улице Олмо с 1961 года. На моих глазах проезжали трамвай, ослы, а теперь внедорожники. Не думаю, что улица — это парковка. Это общественное место: здесь я познакомилась с мужем, здесь моя дочь научилась ходить и здесь же, конечно, упала.
+
+            Говорят, что закрывать улицу по субботам вредно для экономики. В первую субботу без машин бар продал не только вдвое больше кофе, но и все торты. Знаю, потому что съела последний. К тому же ночью слышно сверчков. Сорок лет я их не слышала. Пакита, 2-й этаж, «А»
+
+            Против. Уважаемая редактор! Я таксист и живу здесь же. Я не против детей и сверчков, я против спешки. Несправедливо, что девяносто семь человек решают за двести, которые не пришли. Правда, на моей улице стало тише; зато на соседней шумнее, потому что машины не исчезают — они едут в объезд.
+
+            В кризисные времена сомневаюсь, что самое важное — ставить столики на улице. Но кое-что я всё-таки признаю: в субботу я припарковался далеко, вернулся пешком и поздоровался с пятью соседями. Троих я не знал. Не знаю, довод ли это. Таксист с четвёртого этажа
+      - table:
+          title: "Слова к письмам"
+          rows:
+            - ["el tranvía", "трамвай"]
+            - ["el burro", "осёл"]
+            - ["el todoterreno", "внедорожник"]
+            - ["el grillo", "сверчок"]
+            - ["la prisa", "спешка"]
+            - ["dar la vuelta", "объехать, сделать круг"]
+      - choose:
+          title: "Сравните письма"
+          source: dos_cartas
+          skill: debate_vocab
+          items:
+            - q: "¿Qué cambió por la noche en la calle?"
+              options: "Hay más silencio. | Hay más luz. | Hay más gente."
+              explain: "Por la noche se oyen los grillos."
+            - q: "¿Qué dato económico da Paquita?"
+              options: "El bar vendió más. | El bar perdió dinero. | Las tartas son caras."
+              explain: "El doble de cafés… y todas las tartas."
+            - q: "¿Cuál es el argumento más fuerte del taxista?"
+              options: "Los coches van a la calle de al lado. | Los niños molestan. | No le gusta andar."
+              explain: "Los coches no desaparecen: dan la vuelta."
+            - q: "¿Qué le parece injusto?"
+              options: "Que decidan pocos por muchos. | Que cierren el bar. | Que no haya taxis."
+              explain: "Es una injusticia que noventa y siete personas decidan por las doscientas…"
+            - q: "¿Qué reconoce al final?"
+              options: "Que andar tuvo algo bueno. | Que Paquita miente. | Que vendió el taxi."
+              explain: "Volví andando y saludé a cinco vecinos."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Кризис начался два года назад. La ___ empezó hace dos años."
+              a: crisis
+              format: "одно слово"
+              explain: "La crisis empezó hace dos años. — Кризис начался два года назад."
+            - q: "Она изучает экономику. Estudia ___."
+              a: "Economía"
+              format: "одно слово"
+              explain: "Estudia Economía. — Она изучает экономику."
+            - q: "Он очень общительный: знает всех. Es muy ___: conoce a todos."
+              a: social
+              format: "одно слово"
+              explain: "Es muy social: conoce a todos. — Он очень общительный: знает всех."
+            - q: "Они протестуют против несправедливости. Protestan contra la ___."
+              a: injusticia
+              format: "одно слово"
+              explain: "Protestan contra la injusticia. — Они протестуют против несправедливости."
+      - write:
+          title: "Впишите"
+          free: true
+          skill: no_sino
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "El taxista no está en contra de los niños, ___ de las prisas."
+              a: sino
+              explain: "Не…, а… — sino."
+            - q: "El bar vendió no solo cafés, ___ también tartas."
+              a: sino
+              explain: "No solo… sino también."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "La economía del barrio depende del turismo."
+              options: "Экономика района зависит от туризма. | Туристы не ездят в этот район. | Экономику изучают в школе."
+              explain: "La economía del barrio depende del turismo. — Экономика района зависит от туризма."
+              noaudio:
+                q: "Что значит «La economía del barrio depende del turismo»?"
+                options: "Экономика района зависит от туризма. | Туристы не ездят в этот район. | Экономику изучают в школе."
+            - say: "¡Es una injusticia!"
+              options: "Это несправедливость! | Это очень справедливо! | Это неинтересно!"
+              explain: "¡Es una injusticia! — Это несправедливость!"
+              noaudio:
+                q: "Что значит «¡Es una injusticia!»?"
+                options: "Это несправедливость! | Это очень справедливо! | Это неинтересно!"
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Protestan contra la injusticia."
+              ru: "Они протестуют против несправедливости."
+
+  - id: escucha_debate
+    kind: practice
+    supplemental: true
+    title: "На слух · За и против"
+    goal: "узнать на слух связки, согласие и возражения"
+    version: 2
+    allow: [contra, el, la, a, de, en, cambio, sitio, hace, trata, estoy, pusimos]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Es muy social: conoce a todos."
+              options: "Он очень общительный: знает всех. | Несмотря ни на что, мы друзья. | Кризис начался два года назад."
+              explain: "Es muy social: conoce a todos. — Он очень общительный: знает всех."
+              noaudio:
+                q: "Что значит «Es muy social: conoce a todos»?"
+                options: "Он очень общительный: знает всех. | Несмотря ни на что, мы друзья. | Кризис начался два года назад."
+            - say: "Llueve; por lo tanto, no salimos."
+              options: "Идёт дождь, поэтому мы не выходим. | Несмотря ни на что, мы друзья. | Они протестуют против несправедливости."
+              explain: "Llueve; por lo tanto, no salimos. — Идёт дождь, поэтому мы не выходим."
+              noaudio:
+                q: "Что значит «Llueve; por lo tanto, no salimos»?"
+                options: "Идёт дождь, поэтому мы не выходим. | Несмотря ни на что, мы друзья. | Они протестуют против несправедливости."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Estoy cansado, o sea, me voy."
+              q: "Estoy cansado, ___, me voy."
+              a: "o sea"
+              format: "выражение: 2 слова"
+              noaudio:
+                q: "Я устал, короче, я пошёл. Estoy cansado, ___, me voy."
+                a: "o sea"
+                format: "выражение: 2 слова"
+              explain: "Estoy cansado, o sea, me voy. — Я устал, короче, я пошёл."
+            - say: "Nos pusimos de acuerdo en la fecha."
+              q: "___ la fecha."
+              a: "Nos pusimos de acuerdo en"
+              format: "выражение: 5 слов"
+              noaudio:
+                q: "Мы договорились о дате. ___ la fecha."
+                a: "Nos pusimos de acuerdo en"
+                format: "выражение: 5 слов"
+              explain: "Nos pusimos de acuerdo en la fecha. — Мы договорились о дате."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "A pesar de todo, somos amigos."
+              q: "Какое слово прозвучало?"
+              options: "pesar | preferible | objetiva"
+              noaudio:
+                q: "Несмотря ни на что, мы друзья. A ___ de todo, somos amigos."
+                options: "pesar | preferible | objetiva"
+              explain: "A pesar de todo, somos amigos. — Несмотря ни на что, мы друзья."
+            - say: "Es preferible que vayas tú."
+              q: "Какое слово прозвучало?"
+              options: "preferible | pesar | objetiva"
+              noaudio:
+                q: "Лучше, чтобы пошёл ты. Es ___ que vayas tú."
+                options: "preferible | pesar | objetiva"
+              explain: "Es preferible que vayas tú. — Лучше, чтобы пошёл ты."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "En primer lugar, no hay dinero."
+              options: "Во-первых, нет денег. | Мы договорились о дате. | Я ничего не имею против."
+              explain: "En primer lugar, no hay dinero. — Во-первых, нет денег."
+              noaudio:
+                q: "Что значит «En primer lugar, no hay dinero»?"
+                options: "Во-первых, нет денег. | Мы договорились о дате. | Я ничего не имею против."
+            - say: "Protestan contra la injusticia."
+              options: "Они протестуют против несправедливости. | Идёт дождь, поэтому мы не выходим. | Он очень общительный: знает всех."
+              explain: "Protestan contra la injusticia. — Они протестуют против несправедливости."
+              noaudio:
+                q: "Что значит «Protestan contra la injusticia»?"
+                options: "Они протестуют против несправедливости. | Идёт дождь, поэтому мы не выходим. | Он очень общительный: знает всех."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "El bar es caro; en cambio, hay sitio."
+              q: "El bar es caro; ___, hay sitio."
+              a: "en cambio"
+              format: "выражение: 2 слова"
+              noaudio:
+                q: "Бар дорогой, зато есть места. El bar es caro; ___, hay sitio."
+                a: "en cambio"
+                format: "выражение: 2 слова"
+              explain: "El bar es caro; en cambio, hay sitio. — Бар дорогой, зато есть места."
+            - say: "La crisis empezó hace dos años."
+              q: "La ___ empezó hace dos años."
+              a: crisis
+              format: "одно слово"
+              noaudio:
+                q: "Кризис начался два года назад. La ___ empezó hace dos años."
+                a: crisis
+                format: "одно слово"
+              explain: "La crisis empezó hace dos años. — Кризис начался два года назад."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Es preferible esperar."
+              a: "Es preferible esperar"
+              explain: "Es preferible esperar. — Лучше подождать."
+              noaudio:
+                q: "Напишите по-испански: «Лучше подождать»."
+                a: "Es preferible esperar"
+            - say: "Trata de ser objetivo."
+              a: "Trata de ser objetivo"
+              explain: "Trata de ser objetivo. — Постарайся быть объективным."
+              noaudio:
+                q: "Напишите по-испански: «Постарайся быть объективным»."
+                a: "Trata de ser objetivo"
+
+  - id: escribe
+    kind: practice
+    title: "Una carta al director"
+    goal: "написать письмо в газету со своей позицией"
+    version: 2
+    allow: [justo, "solución", biblioteca, "doña", contra, solo, los, la, estoy]
+    blocks:
+      - "Убедительное письмо признаёт, что у другой стороны тоже есть доводы."
+      - table:
+          id: carta_plan
+          title: "План письма"
+          rows:
+            - ["позиция", "Estoy a favor de… / en contra de…"]
+            - ["довод 1", "En primer lugar, no creo que sea justo."]
+            - ["довод 2", "No solo es caro, sino también feo."]
+            - ["уступка", "Es cierto que hay ventajas; en cambio…"]
+            - ["вывод", "Por lo tanto, es preferible esperar."]
+      - choose:
+          title: "Как точнее?"
+          skill: es_cierto_que
+          rule: carta_plan
+          items:
+            - q: "Правда, что это дорого."
+              options: "Es cierto que es caro. | Es cierto que sea caro. | No es cierto que es caro."
+              explain: "Факт → es."
+            - q: "Не думаю, что это поможет."
+              options: "No creo que ayude. | No creo que ayuda. | Creo que no ayude."
+              explain: "No creo que → ayude."
+      - write:
+          title: "Допишите"
+          skill: conectores_b1
+          rule: carta_plan
+          format: "одно-два слова"
+          items:
+            - q: "No hay dinero; por lo ___, hay que esperar."
+              a: tanto
+              explain: "Por lo tanto."
+            - q: "Estoy en ___ de esa idea."
+              a: contra
+              explain: "En contra de."
+      - build:
+          title: "Соберите фразу"
+          skill: no_creo_que
+          rule: none
+          items:
+            - es: "No creo que la solución sea tan fácil."
+              ru: "Не думаю, что решение такое простое."
+              extra: [es]
+      - compose:
+          title: "Ваше письмо"
+          skill: [no_creo_que, conectores_b1, debate_vocab]
+          rule: none
+          items:
+            - q: "Напишите в газету своего города, 70–100 слов: о чём спор · ваша позиция · два довода со связками · что верно у другой стороны · вывод или предложение."
+              format: "Señor director: …"
+              words: [50, 160]
+              sentences: 5
+              checks:
+                - label: "позиция"
+                  any: ["a favor", "en contra", "de acuerdo", apoyo, opino, considero]
+                - label: "сомнение или опровержение"
+                  re: "\\b(no creo que|dudo que|no es verdad que|no es cierto que|no me parece que|puede que)\\b"
+                - label: "связки"
+                  re: "\\b(en primer lugar|ademas|en cambio|a pesar de|es decir|sin embargo|por otro lado)\\b(.|\\n)*\\b(en primer lugar|ademas|en cambio|a pesar de|es decir|sin embargo|por otro lado|por lo tanto|por eso|en segundo lugar)\\b"
+                - label: "уступка"
+                  re: "\\b(es cierto que|es verdad que|entiendo|eso si|ventaja|ventajas)\\b"
+                - label: "вывод"
+                  any: ["por lo tanto", "por eso", "así que", preferible, propongo, sugiero, pido]
+              sample: "Señor director: En mi ciudad quieren cerrar la biblioteca pequeña y abrir una grande en las afueras. Estoy en contra. En primer lugar, no creo que los mayores vayan hasta allí en autobús. Además, la biblioteca no es solo un lugar para leer, sino también para hablar y calentarse en invierno. Es cierto que la nueva tendrá más libros; en cambio, la vieja tiene a doña Pilar, que los ha leído todos. Por lo tanto, propongo que haya dos: una para los libros y otra para la gente."
+              sample_ru: "Уважаемый редактор! В моём городе хотят закрыть маленькую библиотеку и открыть большую на окраине. Я против. Во-первых, не думаю, что пожилые поедут туда на автобусе. К тому же библиотека — это место не только чтобы читать, но и чтобы поговорить и согреться зимой. Правда, в новой будет больше книг; зато в старой есть донья Пилар, которая прочла их все. Поэтому предлагаю две: одну для книг, другую для людей."
+
+  - id: drill
+    kind: practice
+    title: "Es… o sea…"
+    goal: "выбрать между фактом и сомнением"
+    version: 2
+    allow: [solo, a, de, con, ayuda, vengan, tenga, cierto, tener, tengas, tienes, tiene, estar, estoy, "están"]
+    blocks:
+      - review:
+          title: "Вспомним"
+          skills: [es_normal_que, que_hayas, lo_mejor]
+          n: 3
+      - choose:
+          title: "Выберите форму"
+          skill: no_creo_que
+          rule: none
+          items:
+            - q: "Creo que ___ razón. (она)"
+              options: "tiene | tenga | tener"
+              explain: "Creo que → tiene."
+            - q: "No creo que ___ razón. (она)"
+              options: "tenga | tiene | tener"
+              explain: "No creo que → tenga."
+            - q: "Quizás ___ mañana. (они)"
+              options: "vengan | venir | que vienen"
+              explain: "Quizás → vengan."
+      - write:
+          title: "Дополните"
+          skill: es_cierto_que
+          rule: none
+          format: "форма глагола"
+          items:
+            - q: "Es obvio que (estar, ellos) ___ cansados."
+              a: "están"
+              explain: "Факт → están."
+            - q: "No es cierto que (vivir, yo) ___ solo."
+              a: viva
+              explain: "Отрицание → viva."
+            - q: "Dudo que nos (oír, ellos) ___."
+              a: oigan
+              explain: "Oigo → oigan."
+      - write:
+          title: "Sino или pero?"
+          skill: no_sino
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "No es médico, ___ profesor."
+              a: sino
+              explain: "Исправляем."
+            - q: "No es rico, ___ es feliz."
+              a: pero
+              explain: "Добавляем."
+      - choose:
+          title: "Послушайте"
+          skill: conectores_b1
+          rule: none
+          items:
+            - say: "A pesar de todo, estoy a favor."
+              options: "Несмотря ни на что, я «за». | Поэтому я против. | Во-первых, я «за»."
+              explain: "A pesar de todo — несмотря ни на что."
+              noaudio:
+                q: "Что значит «A pesar de todo, estoy a favor»?"
+                options: "Несмотря ни на что, я «за». | Поэтому я против. | Во-первых, я «за»."
+      - write:
+          title: "По-испански"
+          skill: debate_vocab
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Я не согласен (не согласна) с тобой."
+              a: "No estoy de acuerdo contigo | Yo no estoy de acuerdo contigo"
+              explain: "Estar de acuerdo con."
+            - q: "Может быть, ты прав(а)."
+              a: "Puede que tengas razón | Quizás tengas razón | Tal vez tengas razón | A lo mejor tienes razón | Quizás tienes razón"
+              explain: "Puede que + tengas."
+      - build:
+          title: "Соберите фразу"
+          skill: no_sino
+          rule: none
+          items:
+            - es: "No solo protesta, sino que también ayuda."
+              ru: "Он не только возмущается, но и помогает."
+              extra: [pero]
+
+  - id: repaso_4
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · нут · решётка"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [el, la, a, de, con, nota, firmar, insistes, obligaron, burles, trato, quedo, un, espinacas, tomo]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "No te burles de tu hermano."
+              options: "Не смейся над братом. | Обслуживание прекрасное. | Принять у вас заказ?"
+              explain: "No te burles de tu hermano. — Не смейся над братом."
+              noaudio:
+                q: "Что значит «No te burles de tu hermano»?"
+                options: "Не смейся над братом. | Обслуживание прекрасное. | Принять у вас заказ?"
+            - say: "Natillas con canela."
+              options: "Заварной крем с корицей. | Меня заставили подписать. | Суп из нута со шпинатом."
+              explain: "Natillas con canela. — Заварной крем с корицей."
+              noaudio:
+                q: "Что значит «Natillas con canela»?"
+                options: "Заварной крем с корицей. | Меня заставили подписать. | Суп из нута со шпинатом."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Он не принял моих извинений. No aceptó mis ___."
+              a: disculpas
+              format: "одно слово, начинается на «d…»"
+              explain: "No aceptó mis disculpas. — Он не принял моих извинений."
+            - q: "Меня заставили подписать. Me ___ firmar."
+              a: "obligaron a"
+              format: "выражение: 2 слова, начинается на «o…»"
+              explain: "Me obligaron a firmar. — Меня заставили подписать."
+            - q: "Обслуживание прекрасное. El ___ es estupendo."
+              a: trato
+              format: "одно слово, начинается на «t…»"
+              explain: "El trato es estupendo. — Обслуживание прекрасное."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Se emborrachó con un vaso."
+              ru: "Он опьянел с одного стакана."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Если ты настаиваешь, останусь. Si ___, me quedo."
+              a: insistes
+              format: "одно слово, начинается на «i…»"
+              explain: "Si insistes, me quedo. — Если ты настаиваешь, останусь."
+            - q: "Принять у вас заказ? ¿Les ___?"
+              a: "tomo nota"
+              format: "выражение: 2 слова, начинается на «t…»"
+              explain: "¿Les tomo nota? — Принять у вас заказ?"
+            - q: "Овощи на гриле. Verduras a la ___."
+              a: parrilla
+              format: "одно слово, начинается на «p…»"
+              explain: "Verduras a la parrilla. — Овощи на гриле."
+            - q: "Суп из нута со шпинатом. Sopa de ___ con espinacas."
+              a: garbanzos
+              format: "одно слово, начинается на «g…»"
+              explain: "Sopa de garbanzos con espinacas. — Суп из нута со шпинатом."
+
+  - id: mision
+    kind: practice
+    title: "Pido la palabra"
+    goal: "выступить на собрании и ответить на возражение"
+    version: 2
+    allow:
+      - huerto
+      - turnos
+      - fondo
+      - completamente
+      - guantes
+      - tomates
+      - voto
+      - contra
+      - solo
+      - el
+      - aparcamiento
+      - dudas
+      - los
+      - la
+      - a
+      - de
+      - en
+      - cambio
+      - traed
+      - ah
+      - entonces
+      - "así"
+      - sitio
+      - las
+      - cierto
+      - saben
+      - al
+      - estoy
+      - "está"
+      - puesto
+    blocks:
+      - mission:
+          id: huerto
+          title: "Огород вместо парковки"
+          text: "Июль, новое собрание. Предлагают убрать парковку за школой и сделать общий огород. Займите позицию, выступите и ответьте соседу."
+      - chat:
+          id: asamblea_julio
+          title: "Собрание, слово вам"
+          with: "Vecino"
+          skill: no_creo_que
+          turns:
+            - say: "Usted, el del fondo. ¿Está a favor o en contra? | Вы, в конце зала. Вы за или против?"
+              task: "Назовите позицию и один довод."
+              compose:
+                format: "Estoy a favor / en contra… En primer lugar…"
+                words: [6, 40]
+                checks:
+                  - label: "позиция"
+                    any: ["a favor", "en contra", "de acuerdo"]
+                  - label: "довод"
+                    any: [porque, "en primer lugar", "además", ventaja, desventaja, creo, considero]
+                sample: "Estoy a favor. En primer lugar, los niños no saben de dónde vienen los tomates."
+                sample_ru: "Я «за». Во-первых, дети не знают, откуда берутся помидоры."
+            - say: "¡Pero nadie va a trabajar en el huerto! | Но никто же не будет работать на огороде!"
+              task: "Скажите, что не думаете, что это правда."
+              write: "No creo que sea verdad | No creo que sea cierto | No creo que eso sea verdad | No creo que sea así | No creo que eso sea cierto | No es verdad"
+              format: "No creo que + sea."
+            - say: "¿Ah, no? ¿Y quién va a regar en agosto? | Ах, нет? А кто будет поливать в августе?"
+              task: "Ответьте на возражение спокойно."
+              choose: "Es cierto que es difícil; por eso haremos turnos. | Es cierto que sea difícil; por eso haremos turnos. | No me importa; en cambio, es agosto."
+              explain: "Уступка (es cierto que es…) и предложение."
+            - say: "Bueno… ¿Y dónde aparco yo? | Ну… А где мне парковаться?"
+              build: "No solo hay sitio aquí, sino también detrás del mercado."
+              ru: "Место есть не только здесь, но и за рынком."
+              extra: [pero]
+            - say: "¿Y habrá tomates para el bar? | А для бара помидоры будут?"
+              task: "Скажите, что вы полностью согласны."
+              write: "Estoy totalmente de acuerdo | Totalmente de acuerdo | Estoy completamente de acuerdo | Sí, estoy totalmente de acuerdo"
+              format: "Totalmente de acuerdo."
+            - say: "Entonces… ¡voto a favor! | Тогда… голосую «за»!"
+      - compose:
+          title: "Протокол для чата"
+          free: true
+          skill: [conectores_b1, debate_vocab]
+          rule: none
+          items:
+            - q: "Расскажите соседям, которые не пришли, 60–90 слов: что предлагали · доводы за и против · что решили · какой слух — неправда · когда следующая встреча."
+              format: "Vecinos: Hoy hemos votado…"
+              words: [40, 145]
+              sentences: 4
+              checks:
+                - label: "за и против"
+                  re: "\\b(a favor|en contra|ventaja|ventajas|desventaja|desventajas|argumento|argumentos)\\b"
+                - label: "связки"
+                  re: "\\b(en primer lugar|ademas|en cambio|a pesar de|por lo tanto|sin embargo|es decir|o sea|al menos)\\b"
+                - label: "опровергнуть слух"
+                  re: "\\bno es (verdad|cierto) que\\b"
+                - label: "решение"
+                  any: ["votación", votamos, "hemos votado", votado, acuerdo, "mayoría", decidido]
+              sample: "Vecinos: Hoy hemos votado el huerto de la escuela. A favor: sesenta. En contra: once. La mayoría considera que los niños aprenderán mucho. Algunos, en cambio, temen perder el aparcamiento. A pesar de las dudas, nos hemos puesto de acuerdo: empezamos en septiembre. No es verdad que haya que trabajar todos los domingos; es decir, solo uno al mes. Nos vemos el día tres a las ocho. Traed guantes. ¡Y que nadie cuelgue fotos de gatos, por favor!"
+              sample_ru: "Соседи! Сегодня мы голосовали за школьный огород. За: шестьдесят. Против: одиннадцать. Большинство считает, что дети многому научатся. Некоторые же боятся лишиться парковки. Несмотря на сомнения, мы договорились: начинаем в сентябре. Неправда, что придётся работать каждое воскресенье, — то есть всего одно в месяц. Встречаемся третьего в восемь. Возьмите перчатки. И, пожалуйста, без фотографий котов!"
+
+  - id: quiz
+    kind: quiz
+    title: "Тест: No creo que sea verdad"
+    goal: "проверить цели темы: сомнение, факт, доводы, связки"
+    version: 2
+    check: soft
+    allow: ["minoría", contra, solo, la, a, de, en, cambio, con, tengan, claro, cierto, tiene, estar, estoy, "está"]
+    blocks:
+      - "Это тест по теме «No creo que sea verdad»: пятнадцать заданий."
+      - cando:
+          - "выразить сомнение: no creo que sea, dudo que venga"
+          - "опровергнуть слух: no es cierto que haya que pagar"
+          - "поправить: no es rojo, sino verde"
+          - "связать доводы: en primer lugar, en cambio, por lo tanto"
+      - write:
+          title: "Диктант"
+          skill: no_creo_que
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "No creo que tengan razón."
+              a: "No creo que tengan razón"
+              explain: "No creo que tengan razón. — Не думаю, что они правы."
+              noaudio:
+                q: "Напишите по-испански: «Не думаю, что они правы»."
+                a: "No creo que tengan razón"
+      - choose:
+          title: "Послушайте"
+          rule: none
+          items:
+            - say: "No es cierto que cierren la escuela."
+              options: "Неправда, что школу закрывают. | Правда, что школу закрывают. | Неизвестно, кто закрыл школу."
+              explain: "No es cierto que — неправда."
+              noaudio:
+                q: "Что значит «No es cierto que cierren la escuela»?"
+                options: "Неправда, что школу закрывают. | Правда, что школу закрывают. | Неизвестно, кто закрыл школу."
+              skill: es_cierto_que
+            - say: "No solo canta, sino que también baila."
+              options: "Он и поёт, и танцует. | Он поёт, но не танцует. | Он не поёт и не танцует."
+              explain: "No solo… sino también."
+              noaudio:
+                q: "Что значит «No solo canta, sino que también baila»?"
+                options: "Он и поёт, и танцует. | Он поёт, но не танцует. | Он не поёт и не танцует."
+              skill: no_sino
+            - say: "La mayoría está en contra."
+              options: "Большинство против. | Большинство «за». | Против — меньшинство."
+              explain: "En contra — против."
+              noaudio:
+                q: "Что значит «La mayoría está en contra»?"
+                options: "Большинство против. | Большинство «за». | Против — меньшинство."
+              skill: debate_vocab
+      - write:
+          title: "Вставьте форму"
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Puede que (llover) ___ esta tarde."
+              a: llueva
+              explain: "Puede que → llueva."
+              skill: no_creo_que
+            - q: "Está claro que no (querer, él) ___ venir."
+              a: quiere
+              explain: "Está claro que → quiere."
+              skill: es_cierto_que
+            - q: "No es una pregunta, ___ una orden."
+              a: sino
+              explain: "Не…, а…"
+              skill: no_sino
+      - write:
+          title: "Скажите по-испански"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Сомневаюсь, что он придёт."
+              a: "Dudo que venga | Dudo que él venga | Dudo mucho que venga"
+              explain: "Dudo que + venga."
+              skill: no_creo_que
+            - q: "Я согласен (согласна) с тобой."
+              a: "Estoy de acuerdo contigo | Yo estoy de acuerdo contigo"
+              explain: "Estar de acuerdo con."
+              skill: debate_vocab
+      - build:
+          title: "Соберите фразу"
+          skill: conectores_b1
+          rule: none
+          items:
+            - es: "Salimos a pesar de la lluvia."
+              ru: "Мы вышли, несмотря на дождь."
+              extra: [cambio]
+    quiz:
+      - q: "No tenemos dinero; ___, no compramos coche."
+        options: "por lo tanto | en cambio | a pesar de"
+        explain: "Вывод."
+        skill: conectores_b1
+      - q: "Cerrar la calle tiene una ___: hay menos ruido."
+        options: "ventaja | desventaja | duda"
+        explain: "Плюс — ventaja."
+        skill: debate_vocab
+      - q: "Él es muy social; su hermano, ___, no habla con nadie."
+        options: "en cambio | es decir | por lo tanto"
+        explain: "Противопоставление."
+        skill: conectores_b1
+      - q: "Es verdad que ___ mucho ruido."
+        options: "hay | haya | habrá que"
+        explain: "Факт → hay."
+        skill: es_cierto_que
+      - q: "Me temo que no ___ entradas."
+        options: "quedan | queden | quedar"
+        explain: "Me temo que — обычная форма."
+        skill: no_creo_que
