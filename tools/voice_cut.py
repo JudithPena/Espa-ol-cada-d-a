@@ -11,6 +11,7 @@ import json
 import re
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 LOUD = -18.0     # LUFS для всех голосов
@@ -43,11 +44,12 @@ def cut(item: dict, out: Path) -> list[dict]:
     for line in lines[:-1]:
         k += len(line.split())
         left, right, last = words[k - 1]["start"], words[k]["start"], words[k]["end"]
+        size = lambda q: q[1] - q[0]  # noqa: E731
         near = [q for q in quiet if left < q[0] and q[1] < last]
-        if near:
-            edges.append(max(near, key=lambda q: q[1] - q[0]))
-        else:
-            edges.append((words[k - 1]["end"], right))
+        if not near or size(max(near, key=size)) < 0.3:   # метки слов бывают сдвинуты до секунды
+            near = [q for q in quiet if left < q[0] < right + 0.8 and size(q) >= 0.4] or near
+        edges.append(max(near, key=size) if near else (words[k - 1]["end"], right))
+        if size(edges[-1]) < 0.3 or not near:
             notes.append(line)
     start = [q[1] for q in quiet if q[0] < 0.02][:1]
     begin = [max(0.0, (start or [0.0])[0] - HEAD)] + [max(a, b - HEAD) for a, b in edges]
@@ -65,8 +67,13 @@ def cut(item: dict, out: Path) -> list[dict]:
 
 def main() -> None:
     items, out = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8")), Path(sys.argv[2])
+    if isinstance(items, dict):   # ответ целиком
+        if not items["all_completed"]:
+            raise SystemExit("ещё не всё готово, спросите статус снова")
+        items = items["media"]
     out.mkdir(parents=True, exist_ok=True)
-    clips = [c for item in items for c in cut(item, out)]
+    with ThreadPoolExecutor(4) as pool:
+        clips = [c for part in pool.map(lambda item: cut(item, out), items) for c in part]
     (out / "clips.json").write_text(json.dumps(clips, ensure_ascii=False, indent=1), encoding="utf-8")
     print("фраз:", len(clips), "· без ясной паузы, проверить на слух:", [c["text"] for c in clips if c["check"]])
 
