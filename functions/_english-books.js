@@ -33,6 +33,8 @@ import newYorkers from "../content/english-books/new-yorkers/book.json" with {ty
 import newYorkersChapters from "../content/english-books/new-yorkers/readings.json" with {type: "json"};
 import karenSilkwood from "../content/english-books/the-death-of-karen-silkwood/book.json" with {type: "json"};
 import karenSilkwoodChapters from "../content/english-books/the-death-of-karen-silkwood/readings.json" with {type: "json"};
+import criesFromTheHeart from "../content/english-books/cries-from-the-heart/book.json" with {type: "json"};
+import criesFromTheHeartChapters from "../content/english-books/cries-from-the-heart/readings.json" with {type: "json"};
 import studyInScarlet from "../content/english-books/a-study-in-scarlet/book.json" with {type: "json"};
 import signOfTheFour from "../content/english-books/the-sign-of-the-four/book.json" with {type: "json"};
 
@@ -50,6 +52,7 @@ const catalog = [
   {book: rueMorgue, readings: rueMorgueChapters},
   {book: newYorkers, readings: newYorkersChapters},
   {book: karenSilkwood, readings: karenSilkwoodChapters},
+  {book: criesFromTheHeart, readings: criesFromTheHeartChapters},
   {book: lockwood, readings: lockwoodChapters},
   {book: killingMoon, readings: killingMoonChapters},
   {book: studyInScarlet},
