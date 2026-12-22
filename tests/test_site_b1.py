@@ -102,7 +102,8 @@ def test_topic_tests_ask_to_produce_and_to_listen(b1):
 
 def test_every_topic_ends_with_a_test_and_has_long_texts(b1):
     for unit in b1:
-        assert unit.lessons[-1].kind in ("quiz", "final"), unit.id
+        kinds = [lesson.kind for lesson in unit.lessons if lesson.kind != "finale"]   # после экзамена идёт «Финиш»
+        assert kinds[-1] in ("quiz", "final"), unit.id
         readings = [b.data["text"] for lesson in unit.lessons for b in lesson.blocks if b.type == "reading"]
         assert any(len(re.findall(r"\w+", t)) >= 180 for t in readings), f"{unit.id}: нет текста от 180 слов"
 
@@ -112,8 +113,21 @@ def test_reference_entries_of_ready_topics_are_introduced(b1):
     plan = (ROOT / "docs" / "b1_vocab_map.md").read_text(encoding="utf-8")
     done = json.loads((ROOT / "docs" / "b1_vocab_coverage.json").read_text(encoding="utf-8"))
     for unit in b1:
-        section = re.search(rf"^## {unit.number} .*?(?=^## |\Z)", plan, re.S | re.M).group(0)
-        want = set(re.findall(r"^\| (\d+) \|", section, re.M))
+        section = re.search(rf"^## {unit.number} .*?(?=^## |\Z)", plan, re.S | re.M)
+        want = set(re.findall(r"^\| (\d+) \|", section.group(0), re.M)) if section else set()   # в итоговой теме новых записей нет
         got = done[unit.id]
         assert want <= set(got), f"{unit.id}: не введены {sorted(want - set(got))}"
         assert set(got.values()) <= {lesson.id.split("/")[-1] for lesson in unit.lessons}
+
+
+def test_final_exam_is_a_control_of_the_whole_level(b1):
+    """Итоговый тест: 30 заданий, порог 80 % (check: control), у каждого задания навык, не меньше трети — ввод и сборка."""
+    exams = [lesson for unit in b1 for lesson in unit.lessons if lesson.kind == "final"]
+    for exam in exams:
+        assert exam.check == "control"
+        items = [(b.type, it) for b in exam.blocks if b.type in ("choose", "write", "build") for it in b.data["items"]]
+        assert len(items) == 30
+        assert all(it["meta"].get("skill") for _, it in items)
+        assert sum(kind != "choose" for kind, _ in items) * 3 >= len(items)
+        assert len({tag for _, it in items for tag in it["meta"]["skill"]}) >= 20
+        assert {b.type for b in exam.blocks} >= {"dialogue", "reading"}
