@@ -4,7 +4,10 @@
   "permissions": {
     "deny": [
       "Read(.env)",
-      "Edit(/state/state.json)"
+      "Edit(/state/state.json)",
+      "Bash(git * --hard*)",
+      "Bash(git clean *)",
+      "Bash(git checkout -- *)"
     ]
   }
 }
