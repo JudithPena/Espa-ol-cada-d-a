@@ -290,6 +290,16 @@ def cmd_publish(args, settings) -> int:
 
 
 def cmd_send(args, settings) -> int:
+    if args.ref.startswith(("bonus:", "compact:")):
+        if args.ref.startswith("compact:"):
+            from .bonus_compact import send
+        else:
+            from .bonus import send
+        try:
+            return send(args, settings)
+        except Exception as exc:
+            print("Bonus review stopped:", type(exc).__name__, flush=True)
+            return 1
     from .telegram import TelegramError
     from .videos import is_video_ref
 

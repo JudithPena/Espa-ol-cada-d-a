@@ -126,8 +126,17 @@ def _ascii_slug(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "_", plain).strip("_")
 
 
-def picture(es: str) -> Path | None:
+def picture(es: str, ru: str = "") -> Path | None:
     name = es.strip().lower()
+    # Keep ñ distinct from n and resolve homonyms before falling back to older art.
+    key = _ascii_slug(name.replace("ñ", "ny"))
+    if name == "colgar" and "вешать" in ru:
+        key += "_ropa"
+    if name == "el ejercicio" and "физич" not in ru and ru:
+        key += "_libro"
+    path = PICTURES.parent / "illustrations" / (key + ".png")
+    if path.is_file():
+        return path
     for candidate in (name.replace(" ", "_"), _ascii_slug(name)):
         if not candidate:
             continue
@@ -196,7 +205,7 @@ def word_card(es: str, ru: str, emoji: str = "", pron: str = "") -> bytes:
         lines.append((f"[{pron}]", _fit(f"[{pron}]", TEXT_FONT, inner, 44, 24), MUTED, 50))
     lines.append((ru, _fit(ru, TEXT_FONT, inner, 60, 26), NAVY, 0))
     heights = [draw.textbbox((0, 0), text, font=font, anchor="ls")[1] for text, font, _, _ in lines]
-    own = picture(es)
+    own = picture(es, ru)
     emoji_size = 230 if emoji or own else 0
     total = emoji_size + (60 if emoji_size else 0) + sum(-hh + gap for hh, (_, _, _, gap) in zip(heights, lines))
     y = (box[1] + box[3]) // 2 - total // 2
