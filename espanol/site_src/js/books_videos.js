@@ -569,7 +569,7 @@ const bookFinished = stats => stats.total > 0 && stats.read === stats.total;
 const bookLevelBooks = level => (COURSE.books || []).filter(b => b.level === level && !b.collection);
 // Полка уровня: книги серий стоят только в своей серии, рассказы сборников — внутри сборника.
 const bookShelfBooks = level => bookLevelBooks(level).filter(b => !b.series || b.kind === "collection");
-// Общая картинка серии. У серии без картинки остаётся веер обложек.
+// Общая картинка в шапке страницы серии. В списке серий — колода обложек (выбор автора).
 const BOOK_SERIES_ART = ["el-mediterraneo", "hotel-veramar", "lola-lago-detective", "pepa-villa"];
 const bookSeriesArt = id => BOOK_SERIES_ART.includes(id) ? `academy/series-${id}.webp` : "";
 const bookLevelTags = books => `<span class="bk-tags">${[...new Set(books.map(b => b.level))].map(level => `<span class="bk-tag">${esc(level)}</span>`).join("")}</span>`;
@@ -615,10 +615,10 @@ function bookNowCard() {
 }
 function bookSeriesShelf() {
   const cards = Array.from(bookSeriesGroups().values(), books => {
-    const {id, title} = books[0].series, art = bookSeriesArt(id);
+    const {id, title} = books[0].series;
     const covers = books.filter(b => b.cover).slice(0, 3).map(b => `<img src="${esc(b.cover)}" alt="" decoding="async">`).join("");
     const read = books.filter(b => bookFinished(bookReadingStats(b))).length;
-    return `<li><button data-book-series="${esc(id)}">${art ? `<img class="bk-sart" src="${art}" alt="" decoding="async">` : `<span class="bk-fan" aria-hidden="true">${covers}</span>`}<b lang="es">${esc(title)}</b>
+    return `<li><button data-book-series="${esc(id)}"><span class="bk-fan" aria-hidden="true">${covers}</span><b lang="es">${esc(title)}</b>
       <small>${books.length} ${plural(books.length, "книга", "книги", "книг")}</small>${bookLevelTags(books)}${read ? `<small class="bk-done">Прочитано ${read} из ${books.length}</small>` : ""}</button></li>`;
   });
   return cards.length ? `<section class="bk-series"><h2>Серии</h2><ul>${cards.join("")}</ul></section>` : "";
