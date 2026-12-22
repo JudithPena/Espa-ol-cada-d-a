@@ -305,7 +305,7 @@ function askedTexts(steps) {
 }
 /* ================================================================ повторение конструкций (навыки) */
 // Навык — устойчивая конструкция («un / una», «hay», «tú / usted»): тег skill у заданий, реестр — COURSE.skills
-// (content/site/skills.yaml). Слова повторяются по-прежнему (P.words), навыки — отдельно (P.skills[тег]):
+// (content/site/skills.yaml). Навыки повторяются в уроках (P.skills[тег]):
 // s — ступень, due — день следующего повтора, ok / err — ответы с первой попытки и ошибки, n — занятий, seen — недавние задания.
 const SKILLS = COURSE.skills || {};
 const SKILL_INTERVALS = [1, 3, 7, 14, 30, 60];
@@ -550,19 +550,6 @@ function practiceTargets(st) {
     : st.type==="mc" ? [st.plain?.[st.correct]] : [];
   return candidates.filter(es=>es && WORDS.get(es)?.srs && (P.words[es] || WORDS.get(es).li===S.li));
 }
-function recordPractice(outcomes) {
-  const results=new Map();
-  for(const o of outcomes) for(const es of o.targets||[]) {
-    const ok = o.missed ? !o.missed.includes(esc(es)) : o.outcome==="first";
-    results.set(es, (results.get(es) ?? true) && ok);
-  }
-  for(const [es,ok] of results)grade(es,ok);
-}
-function dueList() {
-  const today=dayNum();
-  return Object.keys(P.words).filter(es=>P.words[es].due<=today)
-    .sort((a,b)=>P.words[a].due-P.words[b].due || P.words[a].s-P.words[b].s);
-}
 // Короткая тренировка после затруднений. Она не пересдаёт урок и не меняет его оценку.
 function extraPractice(i, outcomes) {
   const L = LESSONS[i];
@@ -585,19 +572,6 @@ function startExtraPractice() {
   S = newSession({kind:"review",pool:knownPool(S.li),steps:balance(S.extra),noAudio:!!S.noaudio});
   render(); enterStep();
 }
-function dailyPractice() {
-  if(COURSE.resources && dataWait([COURSE.resources.common], dailyPractice))return;
-  const batch=dueList().map(es=>WORDS.get(es)).filter(Boolean).slice(0,5);
-  if(!batch.length)return toast("На сегодня всё повторено");
-  const steps=batch.map((w,k)=>practicePrompt(w,k+P.words[w.es].s,w.li));
-  S=newSession({kind:"review",pool:batch,steps:balance(steps)});
-  render();enterStep();
-}
-function dailyButton(){
-  const n=dueList().length;
-  return n ? '<button class="btn ghost wide daily" data-daily>Повторить сегодня · '+words(Math.min(n,5))+(n>5?' из '+n:'')+'</button>' : "";
-}
-
 
 function startScript(i, opts) {
   const L = LESSONS[i], pool = knownPool(i), authored = (L.version || 1) >= 2;
@@ -1205,9 +1179,7 @@ function finish() {
   if (S.kind === "placement") return finishPlacement();
   const n = S.outcomes.length, acc = n ? S.firstTry / n : 0, score = scoreOf(S.outcomes);
   const noaudio = S.noAudioUsed + S.steps.filter(x => x.type === "deferred").length;
-  let xp = 0, learned = [], stars = acc >= .9 ? 3 : acc >= .7 ? 2 : 1, passed = n > 0;
-  const knownBefore = new Set(Object.keys(P.words));
-  recordPractice(S.outcomes);
+  let learned = [], stars = acc >= .9 ? 3 : acc >= .7 ? 2 : 1, passed = n > 0;
   if (S.kind === "lesson") {
     const L = LESSONS[S.li], prev = P.done[L.id], check = S.check;
     if (check) {
@@ -1217,26 +1189,22 @@ function finish() {
       if (check === "control") passed = passed && score >= PASS;
     }
     if (passed) {
-      const v = L.version || 1, pv = P.ver[L.id], fresh = !prev || prev.joined || !isCurrent(S.li);
-      xp = (fresh ? 10 : 5) + S.firstTry * 2;
+      const v = L.version || 1, pv = P.ver[L.id];
       P.done[L.id] = { stars: Math.max(stars, prev?.joined ? 0 : prev?.stars || 0), acc: Math.round(acc * 100), at: dayStr() };
       const keepFull = pv && pv.v === v && !pv.noaudio;   // уже пройден со звуком — пометка «без звука» не нужна
       // Высокий балл за текстовую замену не подтверждает аудирование при слабой повторной попытке.
       const fullAcc = Math.max(keepFull ? pv.acc || 0 : 0, noaudio ? 0 : Math.floor(acc * 100 + 1e-8));
       P.ver[L.id] = { v, stars: Math.max(stars, pv && pv.v === v ? pv.stars || 0 : 0), acc: noaudio && !keepFull ? Math.round(acc * 100) : fullAcc, at: dayStr(),
                       ...(noaudio && !keepFull ? { noaudio } : {}) };
-      L.words.filter(w => w.srs).forEach(w => { if (!knownBefore.has(w.es)) { P.words[w.es] ||= { s: 0, due: dayNum() + INTERVALS[0], t: nowMin() }; learned.push(w); } });
-    } else if (n) xp = 5 + S.firstTry;   // попытка итога: опыт за работу, но урок не засчитан
-  } else if (n) {
-    xp = 5 + S.firstTry * 2;
+      L.words.filter(w => w.srs).forEach(w => { if (!P.words[w.es]) { P.words[w.es] = { s: 0, due: 0, t: nowMin() }; learned.push(w); } });
+    }
   }
   updateSkills(S.outcomes.filter(o => !o.noaudio));
-  if (xp) addXP(xp);
   if (S.kind === "lesson") clearLessonDraft();
   save();
   // Конец занятия — сразу копия на сервер (не чаще раза в минуту): при закрытии страницы досылать почти нечего.
   if (token && Date.now() - sync.last > 60e3) push(true);
-  S = { kind: "result", from: S.kind, li: S.li, xp, acc, stars, learned, passed, graded: n, score, check: S.check, noaudio,
+  S = { kind: "result", from: S.kind, li: S.li, acc, stars, learned, passed, graded: n, score, check: S.check, noaudio,
         extra: S.kind === "lesson" && passed && !S.check && acc < .7 ? extraPractice(S.li, S.outcomes) : [],
         topics: topics(S.outcomes), fixed: S.fixed };
   render();

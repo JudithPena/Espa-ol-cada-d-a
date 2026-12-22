@@ -27,7 +27,7 @@ d = site_data(load_course("content/site"), load_cards("content"), units=${spec},
 for L in d["lessons"]:
     for w in L["words"]:
         w.pop("img", None)
-print(json.dumps({k: d[k] for k in ("lessons", "units", "intervals", "skills", "forms") if k in d}, ensure_ascii=False))
+print(json.dumps({k: d[k] for k in ("lessons", "units", "skills", "forms") if k in d}, ensure_ascii=False))
 `], {cwd: ROOT, maxBuffer: 256 * 1024 * 1024}).toString());
 }
 
@@ -44,7 +44,7 @@ import json, sys
 from espanol.course import load_course
 from espanol.site import site_data
 d = site_data(load_course(sys.argv[1]), {}, include_library=False)
-print(json.dumps({k: d[k] for k in ("lessons", "units", "intervals", "skills")}, ensure_ascii=False))
+print(json.dumps({k: d[k] for k in ("lessons", "units", "skills")}, ensure_ascii=False))
 `, dir], {cwd: ROOT, maxBuffer: 64 * 1024 * 1024}).toString();
   fs.rmSync(dir, {recursive: true, force: true});
   return JSON.parse(out);

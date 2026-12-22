@@ -233,7 +233,6 @@ function gradeGrammar(unit, group, values) {
   P.grammar ||= {};
   const previous = P.grammar[key]?.correct || 0;
   if (!P.grammar[key] || correct > previous) P.grammar[key] = {correct, total: group.questions.length};
-  if (correct > previous) addXP((correct - previous) * 2);
   save();
 }
 

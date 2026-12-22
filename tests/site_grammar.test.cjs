@@ -325,9 +325,7 @@ test('current RAE variants are accepted without preserving obsolete textbook ans
 test('retries cannot farm XP and progress keeps the best score', () => {
  const run=context();
  run('var u=COURSE.grammar[0], g=u.exercises[0]; gradeGrammar(u,g,g.questions.map(q=>q.answers[0]));');
- assert.equal(run('P.xp'),20);
  run('gradeGrammar(u,g,g.questions.map(q=>q.answers[0])); gradeGrammar(u,g,g.questions.map(()=>"wrong"));');
- assert.equal(run('P.xp'),20);
  assert.equal(run('P.grammar["001_el_hijo_la_hija/1.1"].correct'),10);
  assert.equal(run('grammarAttempts.get("001_el_hijo_la_hija/1.1").correct'),0);
 });
@@ -368,12 +366,10 @@ test('corrections preserve the first-answer score without duplicate XP', () => {
  run(`gStart(COURSE.grammar[0].id,"exercise:1.1"); gMove(1);
    for(let __grammarGuard=0;!G.ended&&__grammarGuard++<300;) { const step=G.steps[G.at], group=gGroups(gUnit()).find(g=>g.id===step.group); gResponse(step).value=!step.correction && step.qi===0?"wrong":group.questions[step.qi].answers[0]; gCheck(); gMove(1); }`);
  assert.equal(run('P.grammar["001_el_hijo_la_hija/1.1"].correct'),9);
- assert.equal(run('P.xp'),18);
  run('gRetry();');
  assert.equal(run('G.steps.length'),1);
  run('gResponse(G.steps[0]).value="la periodista"; gCheck(); gMove(1);');
  assert.equal(run('P.grammar["001_el_hijo_la_hija/1.1"].correct'),9);
- assert.equal(run('P.xp'),18);
 });
 test('family question keeps the tree and one input beside a named speaker', () => {
  const run=context();
@@ -816,7 +812,6 @@ test('all 17 units complete through their actual interaction and keep canonical 
   }`);
   assert.equal(run('G.ended'),true,u.id);
   assert.ok(run('gUnit().exercises.every(g=>P.grammar[grammarKey(gUnit(),g)].correct===g.questions.length)'),u.id);
-  assert.equal(run('P.xp'),u.sections.reduce((n,s)=>n+(s.check?.questions.length||0),0)*2+u.exercises.reduce((n,g)=>n+g.questions.length,0)*2,u.id);
  }
 });
 
@@ -1135,9 +1130,9 @@ test('3.2 voluntary mistake practice lets students retry only missed questions',
 test('repeat run with errors preserves previous higher best score and XP', () => {
  const run=context([unit]);unlockUntil(run,'exercise:1.1');
  run('gStart(COURSE.grammar[0].id,"exercise:1.1");gMove(1);for(let __grammarGuard=0;!G.ended&&__grammarGuard++<300;){const s=G.steps[G.at];gResponse(s).value=gUnit().exercises[0].questions[s.qi].answers[0];gCheck();gMove(1);}');
- const xp=run('P.xp'),best=run('P.grammar[gUnit().id+"/1.1"].correct');
+ const best=run('P.grammar[gUnit().id+"/1.1"].correct');
  run('gStart(COURSE.grammar[0].id,"exercise:1.1");gMove(1);for(let i=0;i<10;i++){const s=G.steps[G.at];gResponse(s).value=i>=7?"wrong":gUnit().exercises[0].questions[i].answers[0];gCheck();gMove(1);}');
- assert.equal(run('P.xp'),xp);assert.equal(run('P.grammar[gUnit().id+"/1.1"].correct'),best);
+ assert.equal(run('P.grammar[gUnit().id+"/1.1"].correct'),best);
 });
 
 test('duplicate submission and back navigation never double-count errors', () => {
@@ -1275,7 +1270,6 @@ test('voluntary retry drafts survive reload and preserve score and XP',()=>{
  for(let __grammarGuard=0;!run('G.ended')&&__grammarGuard++<300;)run(`gResponse(G.steps[G.at]).value=gUnit().exercises[0].questions[G.steps[G.at].qi].answers[0];gCheck();gMove(1);`);
  assert.equal(run(`gRouteOpen(gUnit(),'exercise:1.2')`),true);
  assert.equal(run('P.grammar[gUnit().id+"/1.1"].correct'),8);
- assert.equal(run('P.xp'),16);
 });
 
 test('a whole-unit run moves to the next exercise after finishing with an error',()=>{
@@ -1560,7 +1554,6 @@ test('yellow answers survive reload, cost no errors and complete smoothly',()=>{
  run(`gMove(1);`);
  assert.equal(run('G.ended'),true);
  assert.equal(run('P.grammar[gUnit().id+"/3.1"].correct'),1);
- assert.equal(run('P.xp'),2);
  run('gRetry();');
  assert.deepEqual(JSON.parse(run('JSON.stringify(G.steps.filter(s=>s.correction).map(s=>s.qi))')),[0,1]);
 });
@@ -1707,7 +1700,6 @@ test('choice feedback distinguishes green and yellow buttons and gives a reason-
  assert.equal(run('gResponse(G.steps[G.at]).good'),true);
  assert.equal(run('gAttempt(gUnit(),gUnit().exercises.find(g=>g.id==="4.3")).errors'),0);
  assert.equal(run('P.grammar[grammarKey(gUnit(),gUnit().exercises.find(g=>g.id==="4.3"))].correct'),1);
- assert.equal(run('P.xp'),2);
  const html=run('gPlayerView()');
  assert.equal((html.match(/class="opt right"/g)||[]).length,1);
  assert.equal((html.match(/class="opt almost"/g)||[]).length,1);
@@ -1755,7 +1747,6 @@ test('yellow correction is accepted in voluntary retry and keeps the original sc
  assert.equal(run('gAttempt(gUnit(),gUnit().exercises.find(g=>g.id==="4.3")).status'),'passed');
  assert.equal(run('gAttempt(gUnit(),gUnit().exercises.find(g=>g.id==="4.3")).errors'),1);
  assert.equal(run('P.grammar[grammarKey(gUnit(),gUnit().exercises.find(g=>g.id==="4.3"))].correct'),0);
- assert.equal(run('P.xp'),0);
  run('gMove(1);');assert.equal(run('G.ended'),true);
 });
 
@@ -1768,7 +1759,6 @@ test('previously green accepted responses adopt current guidance without changin
  run=context([u],storage);unlockUntil(run,'exercise:4.3');run(`gStart(COURSE.grammar[0].id,'all',true);`);
  assert.equal(run('gResponse(G.steps[G.at]).status'),'almost');
  assert.equal(run('gAttempt(gUnit(),gUnit().exercises.find(g=>g.id==="4.3")).errors'),0);
- assert.equal(run('P.xp'),2);
  assert.ok(run('gPlayerView()').includes('Допустимо, но лучше сказать un hacha.'));
 });
 
@@ -1986,7 +1976,6 @@ test('all nine revised profession questions pass with their contextual answers a
  let run=context([u]);unlockUntil(run,'exercise:5.1');
  run(`gStart(COURSE.grammar[0].id,'exercise:5.1');gMove(1);for(let __grammarGuard=0;!G.ended&&__grammarGuard++<300;){const s=G.steps[G.at];gResponse(s).value=gUnit().exercises[0].questions[s.qi].answers[0];gCheck();gMove(1);}`);
  assert.equal(run('P.grammar[grammarKey(gUnit(),gUnit().exercises[0])].correct'),9);
- assert.equal(run('P.xp'),18);
  run=context([u]);unlockUntil(run,'exercise:5.1');
  run(`gStart(COURSE.grammar[0].id,'exercise:5.1');gMove(1);for(let __grammarGuard=0;!G.ended&&__grammarGuard++<300;){gResponse(G.steps[G.at]).value='Без артикля';gCheck();gMove(1);}`);
  assert.equal(run('G.ended'),true);
@@ -2207,7 +2196,6 @@ test('family article recall continues past the third mistake without failing',()
  assert.equal(run('G.steps[G.at].type'),'question');
  assert.equal(run('gAttempt(gUnit(),gUnit().exercises[1]).errors'),3);
  assert.notEqual(run('gAttempt(gUnit(),gUnit().exercises[1]).status'),'failed');
- assert.equal(run('P.xp'),0);
  assert.ok(run('gPlayerView()').includes('data-gnext'));
 });
 
@@ -2341,7 +2329,6 @@ test('new possessive units retain errors on reload without failing',()=>{
    assert.equal(run('gAttempt(gUnit(),gGroups(gUnit()).find(group=>group.id===G.steps[G.at].group)).errors'),3);
    assert.notEqual(run('gAttempt(gUnit(),gGroups(gUnit()).find(group=>group.id===G.steps[G.at].group)).status'),'failed');
    assert.ok(!run('G.recovery'));
-   assert.equal(run('P.xp'),0);
   }
  }
 });
@@ -2369,7 +2356,6 @@ test('unit 20 retains three errors across reload without failing',()=>{
   run=context([u],storage);run(`gStart(COURSE.grammar[0].id,'all',true);`);
   assert.equal(run(`gAttempt(gUnit(),gUnit().exercises.find(g=>g.id==='${g.id}')).errors`),3);
   assert.ok(!run('G.recovery'));
-  assert.equal(run('P.xp'),0);
  }
 });
 
@@ -2429,7 +2415,6 @@ test('unit 21 completes every new format and reaches the final summary without c
   run(`var s=G.steps[G.at];if(s.type==='question'){var g=gGroups(gUnit()).find(g=>g.id===s.group);gResponse(s).value=g.questions[s.qi].answers[0];gCheck();}gMove(1);`);
  }
  assert.ok(turns<100);assert.equal(run('gUnitComplete(gUnit())'),true);
- assert.equal(run('P.xp'),76);
  assert.ok(run('gPlayerView()').includes('Все уроки раздела пройдены!'));
 });
 

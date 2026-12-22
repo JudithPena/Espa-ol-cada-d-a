@@ -87,7 +87,7 @@ function courseView() {
         </div>
       </section>
       <div class="ac-progress"><b>${lv}</b>${progress(stats.done,stats.n)}<span>${stats.done} из ${stats.n} уроков</span></div>
-      ${dailyButton()}${checkpointStatus(ids)}
+      ${checkpointStatus(ids)}
       <div class="ac-caption"><h2>Темы курса</h2><span>${topics.filter(t => t.done === t.ids.length).length} из ${topics.length} пройдено</span></div>
       <div class="ac-grid">${topics.map(({u,ids,done}) => `<button data-ac-topic="${u.number}" ${u.number===active.unit?'aria-current="step"':""}>
         <span class="ac-art">${image(u)}<small>${String(topics.findIndex(t=>t.u===u)+1).padStart(2,"0")}</small></span>
@@ -153,25 +153,12 @@ function practicePanel() {
 function statsView() {
   const credited = LESSONS.filter(L => P.done[L.id]?.placement).length;
   const doneN = LESSONS.filter((_, i) => isDone(i)).length, learned = Object.keys(P.words).length;
-  const strong = Object.values(P.words).filter(s => s.s >= 3).length, current = LESSONS.filter((_, i) => isCurrent(i)).length;
-  const days = [...Array(7)].map((_, k) => numDay(dayNum() - 6 + k));
-  const max = Math.max(P.goal, ...days.map(d => P.days[d] || 0));
-  const wd = d => new Date(d + "T12:00:00").toLocaleDateString("ru", { weekday: "short" });
+  const current = LESSONS.filter((_, i) => isCurrent(i)).length;
   return `<section class="panel"><h2>Ваш прогресс</h2>
     <div class="stats">
       <div class="stat"><b>${doneN}<small class="muted" style="font-size:14px"> / ${LESSONS.length}</small></b><span>уроков пройдено${credited ? `, по тесту — ${credited}` : ""}${current < doneN - credited ? `, из них в новой версии ${current}` : ""}</span></div>
       <div class="stat"><b>${learned}</b><span>слов встретилось</span></div>
-      <div class="stat"><b>${strong}</b><span>слов закреплено</span></div>
-      <div class="stat"><b>${streakNow()} 🔥</b><span>дней подряд, рекорд ${P.streak.best || 0}</span></div>
     </div></section>
-  <section class="panel"><h2>Опыт за неделю</h2>
-    <div class="week">${days.map(d => { const v = P.days[d] || 0; return `<div class="col ${v ? "" : "zero"}"><span>${v || ""}</span><i style="height:${Math.max(3, v / max * 90)}px"></i><span>${wd(d)}</span></div>`; }).join("")}</div>
-    <div class="level-bar"><div class="lb"><span>Сегодня</span><span>${todayXP()} из ${P.goal} опыта</span></div><div class="bar sun"><i style="width:${Math.min(100, todayXP() / P.goal * 100)}%"></i></div></div>
-  </section>
-  ${dailyButton()}
-  <section class="panel"><h2>Как запоминаются слова</h2>
-  ${["Познакомился","Тренирую","Уже умею","Закрепил"].map((label,k)=>`<p>${label} · <b>${Object.values(P.words).filter(w=>Math.min(w.s||0,3)===k).length}</b></p>`).join("")}
-  <small>Одно продвижение в день. После трёх успешных дней слово считается закреплённым. Ошибки возвращают его в ближайшее повторение.</small></section>
   ${practicePanel()}${skillsPanel()}
   ${reportsPanel()}
   ${accountPanel()}
@@ -185,7 +172,6 @@ function statsView() {
     </form>` : ""}
     <div class="row"><span>Звуки ответов</span><button class="switch" data-sound aria-pressed="${P.sound !== false}" aria-label="Звуки ответов"></button></div>
     <div class="row"><span>Автовоспроизведение диалогов</span><button class="switch" data-auto-dlg aria-pressed="${P.autoDlg !== false}" aria-label="Автовоспроизведение диалогов"></button></div>
-    <div class="row"><span>Цель на день</span><span class="seg">${[20, 30, 50].map(g => `<button data-goal="${g}" aria-pressed="${P.goal === g}">${g}</button>`).join("")}</span></div>
     <div class="row"><span>Сбросить прогресс</span>${view.confirmReset ? `<span class="confirm"><button class="btn bad" data-reset="yes">Да, сбросить</button><button class="btn ghost" data-reset="no">Отмена</button></span>` : `<button class="btn ghost" data-reset="ask">Сбросить</button>`}</div>
   </section>`;
 }
@@ -526,7 +512,7 @@ function resultView() {
   const home = `<button class="btn ghost wide" data-home>К темам курса</button>`;
   const pilotClass = courseFolio() ? " course-folio" : "";
   // Ничего не оценено (все задания на слух отложены): урок не засчитан, это не ошибка ученика.
-  if (!r.graded) return `<div class="wrap result${pilotClass}"><span class="medal">🔇</span><h2>${lesson ? "Урок не засчитан" : "Повторение не засчитано"}</h2>
+  if (!r.graded) return `<div class="wrap result${pilotClass}"><span class="medal">🔇</span><h2>${lesson ? "Урок не засчитан" : "Тренировка не засчитана"}</h2>
     <p class="muted">Здесь нечего было проверить без звука: задания на слух отложены. Пройдите урок, когда звук заработает.</p>${again}${home}</div>`;
   const control = r.check && lesson;
   // «По темам» (UX-05): темы с ошибками — сразу, темы без ошибок — свёрнутым списком, если их больше трёх.
@@ -537,14 +523,14 @@ function resultView() {
   const topicsHTML = control && r.topics.length ? `<div class="panel topics"><b>По темам</b>${missed.length ? `<ul>${missed.map(topicRow).join("")}</ul>` : ""}${cleanHTML}</div>` : "";
   const confirmed = r.acc >= .7 && !r.noaudio;
   const failed = control && r.score < PASS;   // как в finish(): по точному баллу, а не по округлённым процентам
-  const title = !lesson ? "Повторение закончено!" : failed ? "Нужно повторить" : r.check === "control" ? `${esc(L.title)}: сдано!` : `Урок ${lessonNumber(L)} пройден!`;
+  const title = !lesson ? "Тренировка закончена!" : failed ? "Нужно повторить" : r.check === "control" ? `${esc(L.title)}: сдано!` : `Урок ${lessonNumber(L)} пройден!`;
   const lead = failed ? `<p class="verdict">Результат ${pct}&nbsp;% — нужно ${PASS * 100}&nbsp;%. ${r.check === "control" ? "Следующий урок откроется, когда итог будет сдан." : "Урок засчитан, но эти темы стоит повторить."}</p>`
     : control ? `<p class="verdict">Результат ${pct}&nbsp;% (нужно ${PASS * 100}&nbsp;%).</p>` : "";
   return `<div class="wrap result${failed ? " retry" : ""}${pilotClass}"${lesson ? " data-academy-result" : ""}>
     <span class="medal">${failed ? "💪" : r.stars === 3 ? "🏆" : r.stars === 2 ? "🎉" : "💪"}</span>
     <h2>${title}</h2>${lesson && L.goal && !(r.passed && !failed) ? `<p class="muted rgoal">🎯 ${esc(L.goal)}</p>` : ""}${lead}
     ${failed || !r.acc ? "" : `<span class="stars-big" aria-label="${r.stars} из 3">${"★".repeat(r.stars)}${"☆".repeat(3 - r.stars)}</span>`}
-    <div class="cells"><div class="cell"><b>+${r.xp}</b><span>опыта</span></div><div class="cell"><b>${Math.round(r.acc * 100)}%</b><span>с первой попытки</span></div><div class="cell"><b>${streakNow()} 🔥</b><span>дней подряд</span></div></div>
+    <div class="cells"><div class="cell"><b>${Math.round(r.acc * 100)}%</b><span>с первой попытки</span></div></div>
     ${r.noaudio && lesson && r.passed ? `<div class="panel noaudio"><b>🔇 Пройдено без звука</b><span class="muted">Задания на слух не проверены: пройдите урок со звуком, чтобы подтвердить аудирование.</span></div>` : ""}
     ${topicsHTML}
     ${lesson && r.passed && !failed && !confirmed ? `<div class="panel goal"><b>${r.acc?"Тренирую":"Вы познакомились с темой"}</b><span>${esc(L.goal || L.title)}</span><span>${mastered(r.li) ? "Ранее подтверждённый результат сохранён." : "Для подтверждения цели нужно верно ответить с первой попытки минимум на 70 % заданий и выполнить задания на слух."}</span>

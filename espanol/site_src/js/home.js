@@ -10,8 +10,6 @@ const UI_ICONS = {
   home: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',
   course: '<path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2zM9 4v14M15 6v14"/>',
   stats: '<path d="M4 20h16M7 16v-4M12 16V7M17 16v-7"/>',
-  streak: '<path d="M12 3c.5 3.500 5.500 5.500 5.500 11a5.500 5.500 0 0 1-11 0c0-2 1-3.500 2.300-4.500.2 1.500.9 2.300 1.700 2.500C10 9 10.500 5.500 12 3z"/>',
-  xp: '<path d="M13 3L5 13.500h6L10 21l8-10.500h-6z"/>',
   video: '<rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M10 9l5 3-5 3z"/>',
 };
 const uiIcon = name => `<svg class="gi" aria-hidden="true" viewBox="0 0 24 24">${UI_ICONS[name]}</svg>`;
@@ -21,12 +19,8 @@ function heroCard({kicker, title, text, art = "", done, total, label, actions, t
     <div class="ghero-progress"><progress max="${total}" value="${done}" aria-label="${label}"></progress><span>${done} из ${total}</span></div><div class="ghero-actions">${actions}</div></section>`;
 }
 function topBar() {
-  const g = Math.min(1, todayXP() / P.goal), c = 2 * Math.PI * 12, st = streakNow();
   return `<header class="top"><div class="wrap">
     <button class="brand" data-tab="home" aria-label="${esc(COURSE.title)}${COURSE.preview ? " тест" : ""} — на главную">${esc(COURSE.title).replace("cada día", "<span>cada día</span>")}${COURSE.preview ? ' <span class="tag">тест</span>' : ""}</button>
-    <span class="chip ${st ? "fire" : "off"}" title="Дней подряд">${uiIcon("streak")}<span class="gsr">Дней подряд: </span>${st}</span>
-    <span class="chip xp" title="Опыт">${uiIcon("xp")}<span class="gsr">Опыт: </span>${P.xp}</span>
-    <svg class="ring" viewBox="0 0 30 30" role="img" aria-label="Цель дня: ${todayXP()} из ${P.goal} опыта"><circle class="bgc" cx="15" cy="15" r="12"/><circle class="fg" cx="15" cy="15" r="12" stroke-dasharray="${g * c} ${c}"/></svg>
   </div></header>`;
 }
 function tabsBar() {
@@ -58,20 +52,25 @@ function homeHero() {
   const lv = levelOf(i), topics = COURSE.units.filter(u => u.level === lv && LESSONS.some(l => l.unit === u.number));
   const ids = LESSONS.flatMap((l, k) => l.unit === L.unit ? [k] : []), stats = levelStats(lv);
   const action = isOpen(i) ? `<button class="btn" data-lesson="${i}">${isDone(i) ? "Повторить" : stats.done ? "Продолжить" : "Начать урок"}</button>` : '<button class="btn" data-tab="course">Открыть курс</button>';
-  return heroCard({kicker: `Курс ${lv}, тема ${topics.findIndex(u => u.number === L.unit) + 1} из ${topics.length}`, title: briefTitle(L), text: L.goal || L.title, art: `<img src="academy/topic-${L.unit}.webp" alt="">`,
-    done: ids.filter(isDone).length, total: ids.length, label: "Пройдено уроков темы", actions: action});
+  const done = ids.filter(isDone).length;
+  return `<img class="home-photo" src="academy/${LEVEL_NAMES[lv] ? lv : "A2"}.webp" alt="" fetchpriority="high">
+    <section class="home-lesson" aria-label="Текущий урок"><p class="home-kicker">Курс ${lv}, тема ${topics.findIndex(u => u.number === L.unit) + 1} из ${topics.length}</p>
+      <h1>${esc(briefTitle(L))}</h1><p class="home-goal">${esc(L.goal || L.title)}</p>
+      <div class="home-progress"><progress max="${ids.length}" value="${done}" aria-label="Пройдено уроков темы"></progress><span>${done} из ${ids.length}</span></div>${action}</section>`;
 }
+/* «Открытка»: картина уровня во всю ширину, на ней карточка урока, ниже уровни и остальные разделы. */
 function homeView() {
   const stats = LEVELS.map(lv => ({lv, ...levelStats(lv)})), ready = stats.filter(s => s.n && !s.closed), soon = stats.filter(s => !ready.includes(s));
-  const level = ({lv, n, done}) => `<li><button class="glesson${done === n ? " gcomplete" : ""}" data-level="${lv}"><span class="gdot">${lv}</span><span><b>${LEVEL_NAMES[lv] || lv}</b><small>${done} из ${n} ${plural(n, "урока", "уроков", "уроков")}</small><progress max="${n}" value="${done}" aria-hidden="true"></progress></span>${uiIcon(done === n ? "check" : "next")}</button></li>`;
-  const section = (tab, icon, title, text) => `<li><button class="glesson" data-tab="${tab}"><span class="gdot">${uiIcon(icon)}</span><span><b>${title}</b><small>${text}</small></span>${uiIcon("next")}</button></li>`;
+  const level = ({lv, n, done}) => `<li><button data-level="${lv}"><img src="academy/${LEVEL_NAMES[lv] ? lv : "A2"}-card.webp" alt="" data-pic="${lv}"><span class="home-level"><b>${lv}</b><strong>${LEVEL_NAMES[lv] || ""}</strong>
+    <small>${done} из ${n}<span class="gsr"> ${plural(n, "урока", "уроков", "уроков")}</span></small><progress max="${n}" value="${done}" aria-hidden="true"></progress></span></button></li>`;
+  const door = (tab, title, text, art) => `<li><button class="home-door" data-tab="${tab}"><span><b>${title}</b><small>${text}</small></span>${art}</button></li>`;
   const grammar = COURSE.grammar || [], videos = COURSE.videos;
-  return `<div class="home">${homeHero()}${dailyButton()}
-    <section class="home-card home-levels"><h2>Курс по уровням</h2><ol class="gtrack">${ready.map(level).join("")}</ol>${soon.length ? `<p class="home-soon">Скоро: ${soon.map(s => s.lv).join(", ")}</p>` : ""}</section>
-    <section class="home-card home-sections"><h2>Разделы</h2><ul class="gtrack">
-      ${section("grammar", "practice", "Грамматика", `${grammar.filter(gUnitComplete).length} из ${grammar.length} ${plural(grammar.length, "урока", "уроков", "уроков")}`)}
-      ${videos.length ? section("videos", "video", "Разбор видео", videos.some(v => v.interactive) ? "Интерактивные субтитры и разборы видео" : `${videos.length} ${plural(videos.length, "разбор", "разбора", "разборов")}: фразы, слова и перевод`) : ""}
-      ${section("books", "theory", "Разбор книг", "Книги, перевод и объяснения")}
+  return `<div class="home">${homeHero()}
+    <section><h2>Курс по уровням</h2><ul class="home-levels">${ready.map(level).join("")}</ul>${soon.length ? `<p class="home-soon">Скоро: ${soon.map(s => s.lv).join(", ")}</p>` : ""}</section>
+    <section><h2>Ещё в школе</h2><ul class="home-doors">
+      ${door("grammar", "Грамматика", `${grammar.filter(gUnitComplete).length} из ${grammar.length} ${plural(grammar.length, "урока", "уроков", "уроков")}`, '<span class="home-tiles" aria-hidden="true"></span>')}
+      ${door("books", "Разбор книг", "С переводом и объяснениями", '<img class="home-covers" src="academy/books.webp" alt="">')}
+      ${videos.length ? door("videos", "Разбор видео", videos.some(v => v.interactive) ? "С живыми субтитрами" : `${videos.length} ${plural(videos.length, "разбор", "разбора", "разборов")} с переводом`, `<span class="home-round" aria-hidden="true">${uiIcon("video")}</span>`) : ""}
     </ul></section></div>`;
 }
 

@@ -578,7 +578,6 @@ document.addEventListener("click", e => {
     box.classList.toggle("hide-tr"); return;
   }
   if ("extraPractice" in d) return startExtraPractice();
-  if ("daily" in d) return dailyPractice();
   if (d.level) { store.set(courseLevelKey,d.level); view.academyTopic = null; view.level = d.level; view.tab = "course"; render(); window.scrollTo(0, 0); return; }
   if (d.bookSeries) return bookSeriesGo(d.bookSeries);
   if (d.startVolume) {
@@ -620,7 +619,6 @@ document.addEventListener("click", e => {
   }
   if ("home" in d) { view.level = S?.li != null ? levelOf(S.li) : lastLevel(); S = null; view.tab = "course"; view.academyTopic = null; render(); window.scrollTo(0,0); return; }
   if ("quit" in d) { clearTimeout(autoTimer); stopSpeech(); S = null; render(); return; }
-  if (d.goal) { P.goal = +d.goal; save(); render(); return; }
   if ("sync" in d) { push(true).then(() => toast("Сохранено")); return; }
   if ("logout" in d) return signOut();
   if ("autoDlg" in d) { P.autoDlg = P.autoDlg === false; save(); render(); return; }

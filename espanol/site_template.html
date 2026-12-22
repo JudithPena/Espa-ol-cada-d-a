@@ -530,17 +530,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .top .wrap { display: flex; align-items: center; gap: 12px; padding-block: 10px; }
 .brand { background: none; border: 0; padding: 0; margin: 0; color: inherit; text-align: left; cursor: pointer; font-family: var(--display); font-weight: 700; font-size: 15px; letter-spacing: .01em; flex: 1; min-width: 0; min-height: 44px; line-height: 1.2; overflow-wrap: anywhere; }
 .brand span { color: var(--accent); }
-.chip { display: inline-flex; align-items: center; gap: 5px; font-weight: 800; font-variant-numeric: tabular-nums; font-size: 14px; padding: 4px 10px; border-radius: 99px; background: var(--surface); border: 1px solid var(--line); }
-.chip.fire { color: color-mix(in srgb, var(--sun) 45%, var(--ink)); background: var(--sun-soft); }
-.chip.off { color: var(--muted); }
-.chip .gi { width: 18px; height: 18px; }
-.chip.xp .gi { color: color-mix(in srgb, var(--sun) 70%, var(--ink)); }
-.ring { width: 30px; height: 30px; flex: none; }
-.ring circle { fill: none; stroke-width: 4; }
-.ring .bgc { stroke: var(--line); }
-.ring .fg { stroke: var(--sun); stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; }
-@media (max-width: 390px) { .top .wrap { gap: 6px; } .chip { padding-inline: 7px; } }
-
 /* ---------- нижние вкладки */
 main { padding-block: 16px 110px; }
 .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: var(--surface); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px); }
@@ -574,11 +563,6 @@ main { padding-block: 16px 110px; }
 .hero .eyebrow { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
 .hero h2 { font-size: 20px; }
 .hero .meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; color: var(--muted); }
-.level-bar { display: grid; gap: 6px; }
-.level-bar .lb { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--muted); }
-.bar { height: 10px; border-radius: 6px; background: var(--sunken); overflow: hidden; }
-.bar i { display: block; height: 100%; background: var(--accent); border-radius: 6px; }
-.bar.sun i { background: var(--sun); }
 .notice { margin-top: 12px; display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: var(--r); background: var(--sun-soft); font-weight: 600; font-size: 15px; }
 .notice .btn { padding: 8px 14px; font-size: 14px; margin-left: auto; flex: none; }
 
@@ -650,7 +634,7 @@ main > .wrap:has(> .course-folio-map) { max-width:872px; }
   .course-folio-map .path .step > :last-child:not(.t):not(.node) { grid-column:2; justify-self:start; }
 }
 
-/* ---------- вкладки: повторение, слова, прогресс */
+/* ---------- вкладка «Прогресс» */
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px; display: grid; gap: 12px; }
 .panel + .panel { margin-top: 14px; }
 .panel h2 { font-size: 18px; }
@@ -658,11 +642,6 @@ main > .wrap:has(> .course-folio-map) { max-width:872px; }
 .stat { background: var(--sunken); border-radius: var(--r); padding: 12px 14px; }
 .stat b { display: block; font-family: var(--display); font-size: 22px; font-variant-numeric: tabular-nums; }
 .stat span { font-size: 13px; color: var(--muted); font-weight: 600; }
-.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; align-items: end; height: 120px; }
-.week .col { display: grid; gap: 4px; justify-items: center; align-self: stretch; grid-template-rows: 1fr auto auto; }
-.week .col i { width: 100%; max-width: 30px; align-self: end; border-radius: 6px 6px 2px 2px; background: var(--sun); min-height: 3px; }
-.week .col.zero i { background: var(--line); }
-.week .col span { font-size: 11px; color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums; }
 .search { width: 100%; min-height: 48px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font: inherit; color: var(--ink); }
 .settings { display: grid; gap: 10px; }
 .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
@@ -769,11 +748,10 @@ main > .wrap:has(> .academy) { max-width:990px; }
 .academy .ac-cover small,.academy .ac-intro small,.academy .ac-progress,.academy .ac-caption span,.academy .ac-count { font-size:14px; }
 .academy .ac-start,.milestones { display:grid; gap:10px; }
 .academy .ac-start span,.academy .ac-split { color:var(--muted); font-size:15px; margin:0; }
-.academy .ac-start .btn, .milestones .btn,.daily { white-space:normal; height:auto; min-height:46px; overflow-wrap:anywhere; }
+.academy .ac-start .btn, .milestones .btn { white-space:normal; height:auto; min-height:46px; overflow-wrap:anywhere; }
 .academy .ac-cover .placement { color:var(--ink); background:var(--surface); border-radius:12px; padding:12px; margin-top:12px; }
 .academy .ac-cover .placement p { color:inherit; }
 .academy .ac-cover .placement .btn { background:var(--accent); color:var(--on-accent); }
-.daily { margin-block:10px; }
 
 /* ---------- общий стиль «Маршрут»: карточка текущего урока, строки с кружком, дорожка */
 .gsr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -816,7 +794,7 @@ button.glesson:hover, .gstage:not(:disabled):hover { background: var(--accent-so
 .ghero-art img { display: block; width: 84px; height: 84px; border-radius: 16px; }
 
 /* Верхняя панель держит те же края, что и страница под ней. */
-:root:has(.home) { --page: 1080px; }
+:root:has(.home) { --page: 1192px; }
 :root:has(.academy) { --page: 990px; }
 :root:has(.groute) { --page: 720px; }
 :root:has(.ref-page) { --page: 1280px; }
@@ -825,24 +803,69 @@ button.glesson:hover, .gstage:not(:disabled):hover { background: var(--accent-so
 @media (min-width: 1100px) { :root:has(.groute) { --page: 1240px; } :root:has(.groute-unit) { --page: 1080px; } }
 .top .wrap { max-width: var(--page, 640px); }
 
-/* ---------- главная */
-main > .wrap:has(> .home) { max-width: 1080px; }
-.home { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
-.home-card { padding: 18px 10px 10px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
-.home-card h2 { margin: 0 8px 8px; font-size: 19px; }
-.home-card progress { display: block; width: 100%; height: 6px; margin-top: 8px; border: 0; border-radius: 6px; overflow: hidden; appearance: none; background: var(--sunken); }
-.home-card progress::-webkit-progress-bar { background: var(--sunken); }
-.home-card progress::-webkit-progress-value { background: var(--accent); }
-.home-card progress::-moz-progress-bar { background: var(--accent); }
-.home-sections .gtrack > li::before { display: none; }
-.home-sections .gdot { border-color: var(--accent-soft); background: var(--accent-soft); color: var(--accent); }
-.home-soon { margin: 6px 8px 8px; color: var(--muted); font-size: 14px; }
-@media (min-width: 860px) {
-  .home { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; gap: 24px; grid-template-rows: auto auto 1fr; }
-  .home > * { grid-column: 1; }
-  .home > .home-levels { grid-column: 2; grid-row: 1 / -1; }
-  .home .ghero { padding: 30px; }
-  .ghero-art img { width: 120px; height: 120px; }
+/* ---------- главная: «Открытка» */
+main:has(.home) { position: relative; margin-top: -65px; padding-top: 0; }   /* картина уходит под шапку */
+main > .wrap:has(> .home) { max-width: 1192px; }
+:root:has(.home) .top { border: 0; background: none; pointer-events: none; }
+:root:has(.home) .brand { flex: none; max-width: 100%; padding: 0 20px; border-radius: 24px; background: var(--surface); box-shadow: 0 4px 14px #18203d2e; pointer-events: auto; }
+.home { --photo: 430px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: calc(var(--photo) - 150px); }
+.home-photo { position: absolute; inset: 0 0 auto; width: 100%; height: var(--photo); object-fit: cover; object-position: 62% 50%; }
+.home-lesson { position: relative; padding: 22px; border-radius: 26px; background: var(--surface); box-shadow: 0 14px 34px #18203d2e; }
+.home-lesson h1 { font-size: clamp(24px, 4.500vw, 38px); line-height: 1.17; overflow-wrap: break-word; }
+.home-lesson .home-kicker { margin: 0 0 8px; color: var(--accent); font-size: 15px; font-weight: 750; }
+.home-goal { margin: 10px 0 0; color: var(--muted); font-size: 16px; }
+.home-goal::first-letter { text-transform: uppercase; }
+.home-progress { display: flex; align-items: center; gap: 12px; margin: 18px 0 20px; font-size: 14px; font-weight: 750; }
+.home-lesson .btn { width: 100%; min-height: 54px; border-radius: 30px; font-size: 17px; box-shadow: none; }
+.home progress { display: block; flex: 1; width: 100%; min-width: 0; height: 6px; border: 0; border-radius: 6px; overflow: hidden; appearance: none; background: var(--sunken); }
+.home progress::-webkit-progress-bar { background: var(--sunken); }
+.home progress::-webkit-progress-value { background: var(--accent); }
+.home progress::-moz-progress-bar { background: var(--accent); }
+.home h2 { margin-bottom: 14px; font-size: 22px; }
+.home ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.home ul button { width: 100%; height: 100%; border: 0; border-radius: 20px; overflow: hidden; color: var(--ink); text-align: left; }
+.home .home-levels { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.home-levels button { display: flex; flex-direction: column; padding: 0; background: var(--surface); }
+.home-levels img { display: block; width: 100%; height: 112px; object-fit: cover; object-position: 50% 60%; }
+.home-levels [data-pic="A1"] { object-position: 82% 50%; }
+.home-levels [data-pic="A2"] { object-position: 36% 60%; }
+.home-level { display: block; width: 100%; padding: 10px 12px 14px; }
+.home-level b { display: block; color: var(--accent); font-family: var(--display); font-size: 24px; line-height: 1.2; }
+.home-level strong { display: none; margin-top: 4px; font-size: 17px; line-height: 1.3; }
+.home-level small { display: block; margin: 2px 0 10px; color: var(--muted); font-size: 13px; }
+.home ul button:is(:hover, :focus-visible) :is(.home-level strong, .home-level b, b) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.home .home-door { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 112px; padding: 16px 20px; background: var(--accent-soft); }
+.home-doors li:nth-child(2) .home-door { background: color-mix(in srgb, #ff8a3c 24%, var(--surface)); }
+.home-doors li:nth-child(3) .home-door { background: var(--good-soft); }
+.home-door b { display: block; font-family: var(--display); font-size: 19px; line-height: 1.25; }
+.home-door small { display: block; margin-top: 4px; font-size: 15px; line-height: 1.35; }
+.home-tiles, .home-round { flex: none; width: 80px; height: 80px; border-radius: 14px; }
+.home-tiles { background: radial-gradient(circle at 50% 50%, var(--sun) 0 5px, transparent 6px), radial-gradient(circle at 0 0, var(--tile-a) 0 17px, transparent 18px), radial-gradient(circle at 100% 0, var(--tile-a) 0 17px, transparent 18px), radial-gradient(circle at 0 100%, var(--tile-a) 0 17px, transparent 18px), radial-gradient(circle at 100% 100%, var(--tile-a) 0 17px, transparent 18px), var(--tile-b); background-size: 40px 40px; }
+.home-round { display: grid; place-items: center; border-radius: 50%; background: var(--good); color: var(--on-accent); }
+.home-round .gi { width: 36px; height: 36px; }
+.home-covers { flex: none; width: 114px; height: 78px; }
+@media (max-width: 359px) { .home .home-door { gap: 10px; padding-inline: 16px; } .home-tiles, .home-round { width: 64px; height: 64px; } .home-covers { width: 82px; height: 56px; } }
+.home-soon { margin: 12px 0 0; color: var(--muted); font-size: 14px; }
+@media (min-width: 600px) {
+  .home { --photo: 520px; gap: 34px; padding-top: calc(var(--photo) - 190px); }
+  .home-photo { object-position: 60% 40%; }
+  .home-lesson { width: 540px; padding: 34px; }
+  .home-goal { font-size: 18px; }
+  .home-lesson .btn { width: auto; padding-inline: 28px; }
+  .home ul { gap: 20px; }
+  .home-levels img { height: 150px; }
+  .home-level { padding: 16px 20px 20px; }
+  .home-level b { font-size: 30px; }
+  .home-level strong { display: block; }
+  .home-level small { font-size: 15px; }
+  .home .home-doors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-doors li:nth-child(3) { grid-column: 1 / -1; }
+}
+@media (min-width: 1000px) {
+  .home { --photo: 536px; padding-top: calc(var(--photo) - 330px); }
+  .home-levels img { height: 190px; }
+  .home .home-doors { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .home-doors li:nth-child(3) { grid-column: auto; }
 }
 @media (max-width: 359px) { .ghero-art img { width: 56px; height: 56px; border-radius: 12px; } .ghero { gap: 12px; padding: 18px; } }
 /* ---------- урок */
@@ -1213,7 +1236,7 @@ main > .wrap:has(> .home) { max-width: 1080px; }
 }
 .result .medal { font-size: 64px; }
 .result .stars-big { font-size: 34px; color: var(--sun); letter-spacing: 4px; }
-.result .cells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: 100%; }
+.result .cells { width: 100%; }
 .result .cell { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 6px; }
 .result .cell b { display: block; font-family: var(--display); font-size: 22px; font-variant-numeric: tabular-nums; }
 .result .cell span { font-size: 13px; color: var(--muted); font-weight: 700; }
@@ -1360,13 +1383,11 @@ html[data-theme=dark] .course-folio { --ecd-paper:#171d35; --ecd-border:#374366;
 .course-folio.result { max-width:840px; gap:20px; padding-block:32px; min-width:0; }
 .course-folio.result .panel { border-radius:10px; box-shadow:none; padding:clamp(14px,3vw,24px); }
 .course-folio.result .medal { font-size:48px; }
-.course-folio.result .cells { gap:8px; }
 .course-folio.result .cell { border-radius:8px; min-width:0; overflow-wrap:anywhere; }
 .course-folio.result .cell b { font-size:clamp(17px,3vw,24px); }
 .course-folio.result h2 { text-wrap:pretty; font-size:clamp(22px,3vw,30px); }
 @media (max-width:420px) {
-  .course-folio .cmp.small .cmp-row.n3,.course-folio.result .cells { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .course-folio.result .cell:last-child { grid-column:1/-1; }
+  .course-folio .cmp.small .cmp-row.n3 { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 @media (max-height:700px) {
   .course-folio .pbody .wrap { padding-block:14px 20px; gap:12px; }
@@ -2511,8 +2532,10 @@ const words = n => `${n} ${plural(n, "слово", "слова", "слов")}`;
 /* ================================================================ прогресс (в браузере ученика) */
 const siteAccount = typeof document !== "undefined" ? document.documentElement?.dataset?.siteAccount : "";
 const KEY = siteAccount ? `espanol-cada-dia.v1.${siteAccount}` : "espanol-cada-dia.v1";
-// done — пройденные уроки (любой версии: открывают следующий урок, звёзды, опыт); ver — пройденная версия содержания
+// done — пройденные уроки (любой версии: открывают следующий урок, звёзды); ver — пройденная версия содержания
 // урока (запись без неё — версия 1); skills — повторение конструкций; ctl — попытки итогов A0 и A1.
+// words — слова, встреченные в пройденных уроках. xp, days, streak и goal остались от прежних опыта и серии дней (убраны
+// с сайта 22.12.2026): страница их не меняет и не показывает, но хранит, чтобы не портить старые записи и копии на сервере.
 // resetAt — время последнего сброса (мс): запись, сброшенная позже, при синхронизации побеждает целиком.
 // reports — ответы ввода, которые ученик считает верными («Мой ответ тоже верный?»), не больше 50.
 const fresh = () => ({ schema: 2, resetAt: 0, done: {}, ver: {}, skills: {}, ctl: {}, grammar: {}, grammarRead: {}, xp: 0, days: {}, streak: { n: 0, best: 0, last: "" }, words: {}, reports: [], goal: 30, openAll: false, sound: true });
@@ -2720,7 +2743,7 @@ try { navigator.storage?.persist?.(); } catch (e) { /* не страшно */ }
 if (token) setTimeout(() => syncNow(), 800);
 
 const LESSONS = COURSE.lessons;
-const INTERVALS = COURSE.intervals || [1, 3, 7, 14, 30, 60, 120];
+
 // Все слова курса по написанию: в каком уроке слово впервые появилось.
 const WORDS = new Map();
 LESSONS.forEach((L, i) => L.words.forEach(w => { if (!WORDS.has(w.es)) WORDS.set(w.es, { ...w, li: i }); }));
@@ -2748,34 +2771,7 @@ const courseLevelKey = KEY + ".courseLevel";
 const lastLevel = () => ["A0","A1","A2"].includes(store.get(courseLevelKey)) ? store.get(courseLevelKey) : null;
 const currentIndex = () => { const i = LESSONS.findIndex((_, k) => !isDone(k) && !passedSupplement(k)); return i < 0 ? LESSONS.length - 1 : i; };
 const knownPool = upto => [...WORDS.values()].filter(w => w.li <= upto);
-const streakNow = () => { const s = P.streak; const t = dayNum(); return s.last && t - dayNum(s.last) <= 1 ? s.n : 0; };
-const todayXP = () => P.days[dayStr()] || 0;
-
-function addXP(x) {
-  const today = dayStr();
-  P.xp += x;
-  P.days[today] = (P.days[today] || 0) + x;
-  const s = P.streak;
-  if (s.last !== today) {
-    s.n = s.last && dayNum(today) - dayNum(s.last) === 1 ? s.n + 1 : 1;
-    s.last = today;
-    s.best = Math.max(s.best || 0, s.n);
-  }
-}
-
-// Повторение по интервалам курса: верно — следующая ступень, ошибка — на две ступени ниже и снова завтра
-// (не с нуля: одна ошибка не отменяет месяцы повторения). t — минута последнего ответа: по ней синхронизация
-// выбирает более свежую запись слова.
 const nowMin = () => Math.floor(Date.now() / 6e4);
-function grade(es, ok) {
-  const s = P.words[es] || { s: 0, due: 0 };
-  // За календарный день только одно изменение ступени, независимо от количества попыток.
-  if (s.t && dayStr(new Date(s.t * 60000)) === dayStr()) return;
-  if (ok) { s.due = dayNum() + INTERVALS[Math.min(s.s, INTERVALS.length - 1)]; s.s = Math.min(s.s + 1, INTERVALS.length); }
-  else { s.s = Math.max(0, s.s - 2); s.due = dayNum() + 1; }
-  s.t = nowMin();
-  P.words[es] = s;
-}
 
 /* ================================================================ озвучка (голос браузера) */
 // Озвучка: готовые записи нейроголосами (папка a/, карта COURSE.audio: текст → файл, реплика диалога — «@N|текст»).
@@ -3390,7 +3386,7 @@ function askedTexts(steps) {
 }
 /* ================================================================ повторение конструкций (навыки) */
 // Навык — устойчивая конструкция («un / una», «hay», «tú / usted»): тег skill у заданий, реестр — COURSE.skills
-// (content/site/skills.yaml). Слова повторяются по-прежнему (P.words), навыки — отдельно (P.skills[тег]):
+// (content/site/skills.yaml). Навыки повторяются в уроках (P.skills[тег]):
 // s — ступень, due — день следующего повтора, ok / err — ответы с первой попытки и ошибки, n — занятий, seen — недавние задания.
 const SKILLS = COURSE.skills || {};
 const SKILL_INTERVALS = [1, 3, 7, 14, 30, 60];
@@ -3635,19 +3631,6 @@ function practiceTargets(st) {
     : st.type==="mc" ? [st.plain?.[st.correct]] : [];
   return candidates.filter(es=>es && WORDS.get(es)?.srs && (P.words[es] || WORDS.get(es).li===S.li));
 }
-function recordPractice(outcomes) {
-  const results=new Map();
-  for(const o of outcomes) for(const es of o.targets||[]) {
-    const ok = o.missed ? !o.missed.includes(esc(es)) : o.outcome==="first";
-    results.set(es, (results.get(es) ?? true) && ok);
-  }
-  for(const [es,ok] of results)grade(es,ok);
-}
-function dueList() {
-  const today=dayNum();
-  return Object.keys(P.words).filter(es=>P.words[es].due<=today)
-    .sort((a,b)=>P.words[a].due-P.words[b].due || P.words[a].s-P.words[b].s);
-}
 // Короткая тренировка после затруднений. Она не пересдаёт урок и не меняет его оценку.
 function extraPractice(i, outcomes) {
   const L = LESSONS[i];
@@ -3670,19 +3653,6 @@ function startExtraPractice() {
   S = newSession({kind:"review",pool:knownPool(S.li),steps:balance(S.extra),noAudio:!!S.noaudio});
   render(); enterStep();
 }
-function dailyPractice() {
-  if(COURSE.resources && dataWait([COURSE.resources.common], dailyPractice))return;
-  const batch=dueList().map(es=>WORDS.get(es)).filter(Boolean).slice(0,5);
-  if(!batch.length)return toast("На сегодня всё повторено");
-  const steps=batch.map((w,k)=>practicePrompt(w,k+P.words[w.es].s,w.li));
-  S=newSession({kind:"review",pool:batch,steps:balance(steps)});
-  render();enterStep();
-}
-function dailyButton(){
-  const n=dueList().length;
-  return n ? '<button class="btn ghost wide daily" data-daily>Повторить сегодня · '+words(Math.min(n,5))+(n>5?' из '+n:'')+'</button>' : "";
-}
-
 
 function startScript(i, opts) {
   const L = LESSONS[i], pool = knownPool(i), authored = (L.version || 1) >= 2;
@@ -4290,9 +4260,7 @@ function finish() {
   if (S.kind === "placement") return finishPlacement();
   const n = S.outcomes.length, acc = n ? S.firstTry / n : 0, score = scoreOf(S.outcomes);
   const noaudio = S.noAudioUsed + S.steps.filter(x => x.type === "deferred").length;
-  let xp = 0, learned = [], stars = acc >= .9 ? 3 : acc >= .7 ? 2 : 1, passed = n > 0;
-  const knownBefore = new Set(Object.keys(P.words));
-  recordPractice(S.outcomes);
+  let learned = [], stars = acc >= .9 ? 3 : acc >= .7 ? 2 : 1, passed = n > 0;
   if (S.kind === "lesson") {
     const L = LESSONS[S.li], prev = P.done[L.id], check = S.check;
     if (check) {
@@ -4302,26 +4270,22 @@ function finish() {
       if (check === "control") passed = passed && score >= PASS;
     }
     if (passed) {
-      const v = L.version || 1, pv = P.ver[L.id], fresh = !prev || prev.joined || !isCurrent(S.li);
-      xp = (fresh ? 10 : 5) + S.firstTry * 2;
+      const v = L.version || 1, pv = P.ver[L.id];
       P.done[L.id] = { stars: Math.max(stars, prev?.joined ? 0 : prev?.stars || 0), acc: Math.round(acc * 100), at: dayStr() };
       const keepFull = pv && pv.v === v && !pv.noaudio;   // уже пройден со звуком — пометка «без звука» не нужна
       // Высокий балл за текстовую замену не подтверждает аудирование при слабой повторной попытке.
       const fullAcc = Math.max(keepFull ? pv.acc || 0 : 0, noaudio ? 0 : Math.floor(acc * 100 + 1e-8));
       P.ver[L.id] = { v, stars: Math.max(stars, pv && pv.v === v ? pv.stars || 0 : 0), acc: noaudio && !keepFull ? Math.round(acc * 100) : fullAcc, at: dayStr(),
                       ...(noaudio && !keepFull ? { noaudio } : {}) };
-      L.words.filter(w => w.srs).forEach(w => { if (!knownBefore.has(w.es)) { P.words[w.es] ||= { s: 0, due: dayNum() + INTERVALS[0], t: nowMin() }; learned.push(w); } });
-    } else if (n) xp = 5 + S.firstTry;   // попытка итога: опыт за работу, но урок не засчитан
-  } else if (n) {
-    xp = 5 + S.firstTry * 2;
+      L.words.filter(w => w.srs).forEach(w => { if (!P.words[w.es]) { P.words[w.es] = { s: 0, due: 0, t: nowMin() }; learned.push(w); } });
+    }
   }
   updateSkills(S.outcomes.filter(o => !o.noaudio));
-  if (xp) addXP(xp);
   if (S.kind === "lesson") clearLessonDraft();
   save();
   // Конец занятия — сразу копия на сервер (не чаще раза в минуту): при закрытии страницы досылать почти нечего.
   if (token && Date.now() - sync.last > 60e3) push(true);
-  S = { kind: "result", from: S.kind, li: S.li, xp, acc, stars, learned, passed, graded: n, score, check: S.check, noaudio,
+  S = { kind: "result", from: S.kind, li: S.li, acc, stars, learned, passed, graded: n, score, check: S.check, noaudio,
         extra: S.kind === "lesson" && passed && !S.check && acc < .7 ? extraPractice(S.li, S.outcomes) : [],
         topics: topics(S.outcomes), fixed: S.fixed };
   render();
@@ -4339,8 +4303,6 @@ const UI_ICONS = {
   home: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',
   course: '<path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2zM9 4v14M15 6v14"/>',
   stats: '<path d="M4 20h16M7 16v-4M12 16V7M17 16v-7"/>',
-  streak: '<path d="M12 3c.5 3.500 5.500 5.500 5.500 11a5.500 5.500 0 0 1-11 0c0-2 1-3.500 2.300-4.500.2 1.500.9 2.300 1.700 2.500C10 9 10.500 5.500 12 3z"/>',
-  xp: '<path d="M13 3L5 13.500h6L10 21l8-10.500h-6z"/>',
   video: '<rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M10 9l5 3-5 3z"/>',
 };
 const uiIcon = name => `<svg class="gi" aria-hidden="true" viewBox="0 0 24 24">${UI_ICONS[name]}</svg>`;
@@ -4350,12 +4312,8 @@ function heroCard({kicker, title, text, art = "", done, total, label, actions, t
     <div class="ghero-progress"><progress max="${total}" value="${done}" aria-label="${label}"></progress><span>${done} из ${total}</span></div><div class="ghero-actions">${actions}</div></section>`;
 }
 function topBar() {
-  const g = Math.min(1, todayXP() / P.goal), c = 2 * Math.PI * 12, st = streakNow();
   return `<header class="top"><div class="wrap">
     <button class="brand" data-tab="home" aria-label="${esc(COURSE.title)}${COURSE.preview ? " тест" : ""} — на главную">${esc(COURSE.title).replace("cada día", "<span>cada día</span>")}${COURSE.preview ? ' <span class="tag">тест</span>' : ""}</button>
-    <span class="chip ${st ? "fire" : "off"}" title="Дней подряд">${uiIcon("streak")}<span class="gsr">Дней подряд: </span>${st}</span>
-    <span class="chip xp" title="Опыт">${uiIcon("xp")}<span class="gsr">Опыт: </span>${P.xp}</span>
-    <svg class="ring" viewBox="0 0 30 30" role="img" aria-label="Цель дня: ${todayXP()} из ${P.goal} опыта"><circle class="bgc" cx="15" cy="15" r="12"/><circle class="fg" cx="15" cy="15" r="12" stroke-dasharray="${g * c} ${c}"/></svg>
   </div></header>`;
 }
 function tabsBar() {
@@ -4387,20 +4345,25 @@ function homeHero() {
   const lv = levelOf(i), topics = COURSE.units.filter(u => u.level === lv && LESSONS.some(l => l.unit === u.number));
   const ids = LESSONS.flatMap((l, k) => l.unit === L.unit ? [k] : []), stats = levelStats(lv);
   const action = isOpen(i) ? `<button class="btn" data-lesson="${i}">${isDone(i) ? "Повторить" : stats.done ? "Продолжить" : "Начать урок"}</button>` : '<button class="btn" data-tab="course">Открыть курс</button>';
-  return heroCard({kicker: `Курс ${lv}, тема ${topics.findIndex(u => u.number === L.unit) + 1} из ${topics.length}`, title: briefTitle(L), text: L.goal || L.title, art: `<img src="academy/topic-${L.unit}.webp" alt="">`,
-    done: ids.filter(isDone).length, total: ids.length, label: "Пройдено уроков темы", actions: action});
+  const done = ids.filter(isDone).length;
+  return `<img class="home-photo" src="academy/${LEVEL_NAMES[lv] ? lv : "A2"}.webp" alt="" fetchpriority="high">
+    <section class="home-lesson" aria-label="Текущий урок"><p class="home-kicker">Курс ${lv}, тема ${topics.findIndex(u => u.number === L.unit) + 1} из ${topics.length}</p>
+      <h1>${esc(briefTitle(L))}</h1><p class="home-goal">${esc(L.goal || L.title)}</p>
+      <div class="home-progress"><progress max="${ids.length}" value="${done}" aria-label="Пройдено уроков темы"></progress><span>${done} из ${ids.length}</span></div>${action}</section>`;
 }
+/* «Открытка»: картина уровня во всю ширину, на ней карточка урока, ниже уровни и остальные разделы. */
 function homeView() {
   const stats = LEVELS.map(lv => ({lv, ...levelStats(lv)})), ready = stats.filter(s => s.n && !s.closed), soon = stats.filter(s => !ready.includes(s));
-  const level = ({lv, n, done}) => `<li><button class="glesson${done === n ? " gcomplete" : ""}" data-level="${lv}"><span class="gdot">${lv}</span><span><b>${LEVEL_NAMES[lv] || lv}</b><small>${done} из ${n} ${plural(n, "урока", "уроков", "уроков")}</small><progress max="${n}" value="${done}" aria-hidden="true"></progress></span>${uiIcon(done === n ? "check" : "next")}</button></li>`;
-  const section = (tab, icon, title, text) => `<li><button class="glesson" data-tab="${tab}"><span class="gdot">${uiIcon(icon)}</span><span><b>${title}</b><small>${text}</small></span>${uiIcon("next")}</button></li>`;
+  const level = ({lv, n, done}) => `<li><button data-level="${lv}"><img src="academy/${LEVEL_NAMES[lv] ? lv : "A2"}-card.webp" alt="" data-pic="${lv}"><span class="home-level"><b>${lv}</b><strong>${LEVEL_NAMES[lv] || ""}</strong>
+    <small>${done} из ${n}<span class="gsr"> ${plural(n, "урока", "уроков", "уроков")}</span></small><progress max="${n}" value="${done}" aria-hidden="true"></progress></span></button></li>`;
+  const door = (tab, title, text, art) => `<li><button class="home-door" data-tab="${tab}"><span><b>${title}</b><small>${text}</small></span>${art}</button></li>`;
   const grammar = COURSE.grammar || [], videos = COURSE.videos;
-  return `<div class="home">${homeHero()}${dailyButton()}
-    <section class="home-card home-levels"><h2>Курс по уровням</h2><ol class="gtrack">${ready.map(level).join("")}</ol>${soon.length ? `<p class="home-soon">Скоро: ${soon.map(s => s.lv).join(", ")}</p>` : ""}</section>
-    <section class="home-card home-sections"><h2>Разделы</h2><ul class="gtrack">
-      ${section("grammar", "practice", "Грамматика", `${grammar.filter(gUnitComplete).length} из ${grammar.length} ${plural(grammar.length, "урока", "уроков", "уроков")}`)}
-      ${videos.length ? section("videos", "video", "Разбор видео", videos.some(v => v.interactive) ? "Интерактивные субтитры и разборы видео" : `${videos.length} ${plural(videos.length, "разбор", "разбора", "разборов")}: фразы, слова и перевод`) : ""}
-      ${section("books", "theory", "Разбор книг", "Книги, перевод и объяснения")}
+  return `<div class="home">${homeHero()}
+    <section><h2>Курс по уровням</h2><ul class="home-levels">${ready.map(level).join("")}</ul>${soon.length ? `<p class="home-soon">Скоро: ${soon.map(s => s.lv).join(", ")}</p>` : ""}</section>
+    <section><h2>Ещё в школе</h2><ul class="home-doors">
+      ${door("grammar", "Грамматика", `${grammar.filter(gUnitComplete).length} из ${grammar.length} ${plural(grammar.length, "урока", "уроков", "уроков")}`, '<span class="home-tiles" aria-hidden="true"></span>')}
+      ${door("books", "Разбор книг", "С переводом и объяснениями", '<img class="home-covers" src="academy/books.webp" alt="">')}
+      ${videos.length ? door("videos", "Разбор видео", videos.some(v => v.interactive) ? "С живыми субтитрами" : `${videos.length} ${plural(videos.length, "разбор", "разбора", "разборов")} с переводом`, `<span class="home-round" aria-hidden="true">${uiIcon("video")}</span>`) : ""}
     </ul></section></div>`;
 }
 
@@ -4647,7 +4610,6 @@ function gradeGrammar(unit, group, values) {
   P.grammar ||= {};
   const previous = P.grammar[key]?.correct || 0;
   if (!P.grammar[key] || correct > previous) P.grammar[key] = {correct, total: group.questions.length};
-  if (correct > previous) addXP((correct - previous) * 2);
   save();
 }
 
@@ -6224,7 +6186,7 @@ function courseView() {
         </div>
       </section>
       <div class="ac-progress"><b>${lv}</b>${progress(stats.done,stats.n)}<span>${stats.done} из ${stats.n} уроков</span></div>
-      ${dailyButton()}${checkpointStatus(ids)}
+      ${checkpointStatus(ids)}
       <div class="ac-caption"><h2>Темы курса</h2><span>${topics.filter(t => t.done === t.ids.length).length} из ${topics.length} пройдено</span></div>
       <div class="ac-grid">${topics.map(({u,ids,done}) => `<button data-ac-topic="${u.number}" ${u.number===active.unit?'aria-current="step"':""}>
         <span class="ac-art">${image(u)}<small>${String(topics.findIndex(t=>t.u===u)+1).padStart(2,"0")}</small></span>
@@ -6290,25 +6252,12 @@ function practicePanel() {
 function statsView() {
   const credited = LESSONS.filter(L => P.done[L.id]?.placement).length;
   const doneN = LESSONS.filter((_, i) => isDone(i)).length, learned = Object.keys(P.words).length;
-  const strong = Object.values(P.words).filter(s => s.s >= 3).length, current = LESSONS.filter((_, i) => isCurrent(i)).length;
-  const days = [...Array(7)].map((_, k) => numDay(dayNum() - 6 + k));
-  const max = Math.max(P.goal, ...days.map(d => P.days[d] || 0));
-  const wd = d => new Date(d + "T12:00:00").toLocaleDateString("ru", { weekday: "short" });
+  const current = LESSONS.filter((_, i) => isCurrent(i)).length;
   return `<section class="panel"><h2>Ваш прогресс</h2>
     <div class="stats">
       <div class="stat"><b>${doneN}<small class="muted" style="font-size:14px"> / ${LESSONS.length}</small></b><span>уроков пройдено${credited ? `, по тесту — ${credited}` : ""}${current < doneN - credited ? `, из них в новой версии ${current}` : ""}</span></div>
       <div class="stat"><b>${learned}</b><span>слов встретилось</span></div>
-      <div class="stat"><b>${strong}</b><span>слов закреплено</span></div>
-      <div class="stat"><b>${streakNow()} 🔥</b><span>дней подряд, рекорд ${P.streak.best || 0}</span></div>
     </div></section>
-  <section class="panel"><h2>Опыт за неделю</h2>
-    <div class="week">${days.map(d => { const v = P.days[d] || 0; return `<div class="col ${v ? "" : "zero"}"><span>${v || ""}</span><i style="height:${Math.max(3, v / max * 90)}px"></i><span>${wd(d)}</span></div>`; }).join("")}</div>
-    <div class="level-bar"><div class="lb"><span>Сегодня</span><span>${todayXP()} из ${P.goal} опыта</span></div><div class="bar sun"><i style="width:${Math.min(100, todayXP() / P.goal * 100)}%"></i></div></div>
-  </section>
-  ${dailyButton()}
-  <section class="panel"><h2>Как запоминаются слова</h2>
-  ${["Познакомился","Тренирую","Уже умею","Закрепил"].map((label,k)=>`<p>${label} · <b>${Object.values(P.words).filter(w=>Math.min(w.s||0,3)===k).length}</b></p>`).join("")}
-  <small>Одно продвижение в день. После трёх успешных дней слово считается закреплённым. Ошибки возвращают его в ближайшее повторение.</small></section>
   ${practicePanel()}${skillsPanel()}
   ${reportsPanel()}
   ${accountPanel()}
@@ -6322,7 +6271,6 @@ function statsView() {
     </form>` : ""}
     <div class="row"><span>Звуки ответов</span><button class="switch" data-sound aria-pressed="${P.sound !== false}" aria-label="Звуки ответов"></button></div>
     <div class="row"><span>Автовоспроизведение диалогов</span><button class="switch" data-auto-dlg aria-pressed="${P.autoDlg !== false}" aria-label="Автовоспроизведение диалогов"></button></div>
-    <div class="row"><span>Цель на день</span><span class="seg">${[20, 30, 50].map(g => `<button data-goal="${g}" aria-pressed="${P.goal === g}">${g}</button>`).join("")}</span></div>
     <div class="row"><span>Сбросить прогресс</span>${view.confirmReset ? `<span class="confirm"><button class="btn bad" data-reset="yes">Да, сбросить</button><button class="btn ghost" data-reset="no">Отмена</button></span>` : `<button class="btn ghost" data-reset="ask">Сбросить</button>`}</div>
   </section>`;
 }
@@ -6663,7 +6611,7 @@ function resultView() {
   const home = `<button class="btn ghost wide" data-home>К темам курса</button>`;
   const pilotClass = courseFolio() ? " course-folio" : "";
   // Ничего не оценено (все задания на слух отложены): урок не засчитан, это не ошибка ученика.
-  if (!r.graded) return `<div class="wrap result${pilotClass}"><span class="medal">🔇</span><h2>${lesson ? "Урок не засчитан" : "Повторение не засчитано"}</h2>
+  if (!r.graded) return `<div class="wrap result${pilotClass}"><span class="medal">🔇</span><h2>${lesson ? "Урок не засчитан" : "Тренировка не засчитана"}</h2>
     <p class="muted">Здесь нечего было проверить без звука: задания на слух отложены. Пройдите урок, когда звук заработает.</p>${again}${home}</div>`;
   const control = r.check && lesson;
   // «По темам» (UX-05): темы с ошибками — сразу, темы без ошибок — свёрнутым списком, если их больше трёх.
@@ -6674,14 +6622,14 @@ function resultView() {
   const topicsHTML = control && r.topics.length ? `<div class="panel topics"><b>По темам</b>${missed.length ? `<ul>${missed.map(topicRow).join("")}</ul>` : ""}${cleanHTML}</div>` : "";
   const confirmed = r.acc >= .7 && !r.noaudio;
   const failed = control && r.score < PASS;   // как в finish(): по точному баллу, а не по округлённым процентам
-  const title = !lesson ? "Повторение закончено!" : failed ? "Нужно повторить" : r.check === "control" ? `${esc(L.title)}: сдано!` : `Урок ${lessonNumber(L)} пройден!`;
+  const title = !lesson ? "Тренировка закончена!" : failed ? "Нужно повторить" : r.check === "control" ? `${esc(L.title)}: сдано!` : `Урок ${lessonNumber(L)} пройден!`;
   const lead = failed ? `<p class="verdict">Результат ${pct}&nbsp;% — нужно ${PASS * 100}&nbsp;%. ${r.check === "control" ? "Следующий урок откроется, когда итог будет сдан." : "Урок засчитан, но эти темы стоит повторить."}</p>`
     : control ? `<p class="verdict">Результат ${pct}&nbsp;% (нужно ${PASS * 100}&nbsp;%).</p>` : "";
   return `<div class="wrap result${failed ? " retry" : ""}${pilotClass}"${lesson ? " data-academy-result" : ""}>
     <span class="medal">${failed ? "💪" : r.stars === 3 ? "🏆" : r.stars === 2 ? "🎉" : "💪"}</span>
     <h2>${title}</h2>${lesson && L.goal && !(r.passed && !failed) ? `<p class="muted rgoal">🎯 ${esc(L.goal)}</p>` : ""}${lead}
     ${failed || !r.acc ? "" : `<span class="stars-big" aria-label="${r.stars} из 3">${"★".repeat(r.stars)}${"☆".repeat(3 - r.stars)}</span>`}
-    <div class="cells"><div class="cell"><b>+${r.xp}</b><span>опыта</span></div><div class="cell"><b>${Math.round(r.acc * 100)}%</b><span>с первой попытки</span></div><div class="cell"><b>${streakNow()} 🔥</b><span>дней подряд</span></div></div>
+    <div class="cells"><div class="cell"><b>${Math.round(r.acc * 100)}%</b><span>с первой попытки</span></div></div>
     ${r.noaudio && lesson && r.passed ? `<div class="panel noaudio"><b>🔇 Пройдено без звука</b><span class="muted">Задания на слух не проверены: пройдите урок со звуком, чтобы подтвердить аудирование.</span></div>` : ""}
     ${topicsHTML}
     ${lesson && r.passed && !failed && !confirmed ? `<div class="panel goal"><b>${r.acc?"Тренирую":"Вы познакомились с темой"}</b><span>${esc(L.goal || L.title)}</span><span>${mastered(r.li) ? "Ранее подтверждённый результат сохранён." : "Для подтверждения цели нужно верно ответить с первой попытки минимум на 70 % заданий и выполнить задания на слух."}</span>
@@ -7274,7 +7222,6 @@ document.addEventListener("click", e => {
     box.classList.toggle("hide-tr"); return;
   }
   if ("extraPractice" in d) return startExtraPractice();
-  if ("daily" in d) return dailyPractice();
   if (d.level) { store.set(courseLevelKey,d.level); view.academyTopic = null; view.level = d.level; view.tab = "course"; render(); window.scrollTo(0, 0); return; }
   if (d.bookSeries) return bookSeriesGo(d.bookSeries);
   if (d.startVolume) {
@@ -7316,7 +7263,6 @@ document.addEventListener("click", e => {
   }
   if ("home" in d) { view.level = S?.li != null ? levelOf(S.li) : lastLevel(); S = null; view.tab = "course"; view.academyTopic = null; render(); window.scrollTo(0,0); return; }
   if ("quit" in d) { clearTimeout(autoTimer); stopSpeech(); S = null; render(); return; }
-  if (d.goal) { P.goal = +d.goal; save(); render(); return; }
   if ("sync" in d) { push(true).then(() => toast("Сохранено")); return; }
   if ("logout" in d) return signOut();
   if ("autoDlg" in d) { P.autoDlg = P.autoDlg === false; save(); render(); return; }

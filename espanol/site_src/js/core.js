@@ -13,8 +13,10 @@ const words = n => `${n} ${plural(n, "слово", "слова", "слов")}`;
 /* ================================================================ прогресс (в браузере ученика) */
 const siteAccount = typeof document !== "undefined" ? document.documentElement?.dataset?.siteAccount : "";
 const KEY = siteAccount ? `espanol-cada-dia.v1.${siteAccount}` : "espanol-cada-dia.v1";
-// done — пройденные уроки (любой версии: открывают следующий урок, звёзды, опыт); ver — пройденная версия содержания
+// done — пройденные уроки (любой версии: открывают следующий урок, звёзды); ver — пройденная версия содержания
 // урока (запись без неё — версия 1); skills — повторение конструкций; ctl — попытки итогов A0 и A1.
+// words — слова, встреченные в пройденных уроках. xp, days, streak и goal остались от прежних опыта и серии дней (убраны
+// с сайта 22.12.2026): страница их не меняет и не показывает, но хранит, чтобы не портить старые записи и копии на сервере.
 // resetAt — время последнего сброса (мс): запись, сброшенная позже, при синхронизации побеждает целиком.
 // reports — ответы ввода, которые ученик считает верными («Мой ответ тоже верный?»), не больше 50.
 const fresh = () => ({ schema: 2, resetAt: 0, done: {}, ver: {}, skills: {}, ctl: {}, grammar: {}, grammarRead: {}, xp: 0, days: {}, streak: { n: 0, best: 0, last: "" }, words: {}, reports: [], goal: 30, openAll: false, sound: true });
@@ -222,7 +224,7 @@ try { navigator.storage?.persist?.(); } catch (e) { /* не страшно */ }
 if (token) setTimeout(() => syncNow(), 800);
 
 const LESSONS = COURSE.lessons;
-const INTERVALS = COURSE.intervals || [1, 3, 7, 14, 30, 60, 120];
+
 // Все слова курса по написанию: в каком уроке слово впервые появилось.
 const WORDS = new Map();
 LESSONS.forEach((L, i) => L.words.forEach(w => { if (!WORDS.has(w.es)) WORDS.set(w.es, { ...w, li: i }); }));
@@ -250,34 +252,7 @@ const courseLevelKey = KEY + ".courseLevel";
 const lastLevel = () => ["A0","A1","A2"].includes(store.get(courseLevelKey)) ? store.get(courseLevelKey) : null;
 const currentIndex = () => { const i = LESSONS.findIndex((_, k) => !isDone(k) && !passedSupplement(k)); return i < 0 ? LESSONS.length - 1 : i; };
 const knownPool = upto => [...WORDS.values()].filter(w => w.li <= upto);
-const streakNow = () => { const s = P.streak; const t = dayNum(); return s.last && t - dayNum(s.last) <= 1 ? s.n : 0; };
-const todayXP = () => P.days[dayStr()] || 0;
-
-function addXP(x) {
-  const today = dayStr();
-  P.xp += x;
-  P.days[today] = (P.days[today] || 0) + x;
-  const s = P.streak;
-  if (s.last !== today) {
-    s.n = s.last && dayNum(today) - dayNum(s.last) === 1 ? s.n + 1 : 1;
-    s.last = today;
-    s.best = Math.max(s.best || 0, s.n);
-  }
-}
-
-// Повторение по интервалам курса: верно — следующая ступень, ошибка — на две ступени ниже и снова завтра
-// (не с нуля: одна ошибка не отменяет месяцы повторения). t — минута последнего ответа: по ней синхронизация
-// выбирает более свежую запись слова.
 const nowMin = () => Math.floor(Date.now() / 6e4);
-function grade(es, ok) {
-  const s = P.words[es] || { s: 0, due: 0 };
-  // За календарный день только одно изменение ступени, независимо от количества попыток.
-  if (s.t && dayStr(new Date(s.t * 60000)) === dayStr()) return;
-  if (ok) { s.due = dayNum() + INTERVALS[Math.min(s.s, INTERVALS.length - 1)]; s.s = Math.min(s.s + 1, INTERVALS.length); }
-  else { s.s = Math.max(0, s.s - 2); s.due = dayNum() + 1; }
-  s.t = nowMin();
-  P.words[es] = s;
-}
 
 /* ================================================================ озвучка (голос браузера) */
 // Озвучка: готовые записи нейроголосами (папка a/, карта COURSE.audio: текст → файл, реплика диалога — «@N|текст»).

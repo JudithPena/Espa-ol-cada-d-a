@@ -37,6 +37,7 @@ test('the former review and dictionary tabs return to the home page', () => {
 test('home card offers the same lesson as the course page and lists every open level', () => {
   const run = context({...site, videos: []});
   assert.match(run('homeView()'), /<button class="btn" data-lesson="0">Начать урок</);
+  assert.match(run('homeView()'), /class="home-photo" src="academy\/A0\.webp"/);
   run('for (let i = 0; i < 3; i++) P.done[LESSONS[i].id] = {stars: 3, acc: 95};');
   const html = run('homeView()');
   assert.match(html, /data-lesson="3">Продолжить</);
@@ -210,7 +211,7 @@ test('ENG-07, A8: спорный ответ можно отметить — оц
   assert.match(run('stepFoot(S.steps[S.at])'), /Ответ сохранён/);
 });
 
-test('ENG-01, ENG-02, ENG-05, ENG-12: сброс не отменяется старой копией, ошибка в слове не теряется, опыт по дням', () => {
+test('ENG-01, ENG-02, ENG-05, ENG-12: сброс не отменяется старой копией, ошибка в слове не теряется, старый опыт по дням не теряется', () => {
   const run = context(site);
   const old = {done: {'saludos/vocab1': {stars: 3, acc: 90, at: '2026-11-01'}}, words: {hola: {s: 3, due: 20500}}, xp: 120,
     days: {'2026-11-01': 120}, skills: {greeting_time: {s: 2, due: 20500, ok: 3, err: 0, n: 2, seen: []}}};
@@ -225,10 +226,7 @@ test('ENG-01, ENG-02, ENG-05, ENG-12: сброс не отменяется ст�
   assert.equal(Object.keys(m2.done).length, 0);
   assert.equal(m2.resetAt, reset.resetAt);
   // 3. Ошибка в слове (ступень снизилась) + на сервере старая высокая ступень: побеждает последний ответ.
-  run(`P = Object.assign(fresh(), ${JSON.stringify(old)}); grade("hola", false)`);
-  const after = J(run, 'P.words.hola');
-  assert.equal(after.s, 1, 'ошибка — на две ступени ниже, а не с нуля');
-  assert.ok(after.t > 0);
+  run(`P = Object.assign(fresh(), ${JSON.stringify(old)}); P.words.hola = {s: 1, due: 1, t: nowMin()}`);
   assert.equal(J(run, `mergeProgress(P, ${JSON.stringify(old)})`).words.hola.s, 1);
   assert.equal(J(run, `mergeProgress(${JSON.stringify(old)}, P)`).words.hola.s, 1);
   // 4. Опыт с двух устройств в разные дни складывается.
@@ -1404,22 +1402,14 @@ test('Every vocabulary card has spaced practice; new runs are limited to three c
   assert.equal(seen.size,new Set(site.lessons.flatMap(l=>l.words.map(w=>w.es))).size);
 });
 
-test('Daily practice uses due cards only, advances once per day and survives reload',()=>{
-  const storage=new Map(),run=context(site,storage);
-  run('P=fresh(); const sample=Array.from(WORDS.values()).slice(0,8); for(const w of sample) grade(w.es,true); save()');
-  assert.equal(run('dueList().length'),0);
-  run('grade(sample[0].es,true)');
-  assert.equal(run('P.words[sample[0].es].s'),1);
-  run('for(const w of sample.slice(0,6)){const v=P.words[w.es];v.t-=1440;v.due=dayNum();}save()');
-  const again=context(site,storage);
-  again('dailyPractice()');
-  assert.equal(again('S.steps.length'),5);
-  again('S.outcomes=S.steps.map((s,j)=>({targets:s.targets,outcome:j?"first":"bad"}));S.firstTry=4;finish()');
-  assert.equal(again('dueList().length'),1);
-  assert.equal(again('Object.values(P.words).filter(w=>w.s===2).length'),4);
-  assert.equal(again('Object.values(P.words).filter(w=>w.s===0).length'),1);
-  again('for(const [es,w] of Object.entries(P.words))if(w.s===2){w.t-=3*1440;grade(es,true)}');
-  assert.equal(again('Object.values(P.words).filter(w=>w.s===3).length'),4);
+test('points, day streaks and daily word review are gone, old records stay intact', () => {
+  const run = context({...site, videos: []});
+  run('P.xp = 120; P.days = {"2026-12-20": 40}; P.streak = {n: 3, best: 5, last: "2026-12-20"}; P.words.hola = {s: 2, due: 1, t: 1}');
+  run('startLesson(0); S.outcomes = [{outcome: "first", skill: []}]; S.firstTry = 1; finish()');
+  assert.equal(run('S.passed && S.learned.length > 0'), true);
+  assert.deepEqual(J(run, '[P.xp, P.days, P.streak, P.words.hola]'), [120, {'2026-12-20': 40}, {n: 3, best: 5, last: '2026-12-20'}, {s: 2, due: 1, t: 1}]);
+  for (const page of ['resultView()', 'topBar()', 'homeView()', 'courseView()', 'statsView()'])
+    assert.doesNotMatch(run(page), /(?<!п)опыт|дней подряд|Цель (на|дня)|data-daily|data-goal|закрепл/i, page);
 });
 
 test('No unsupported mastery claims, A1 gate and A2 return are explicit',()=>{

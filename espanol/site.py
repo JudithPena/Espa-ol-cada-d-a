@@ -1155,7 +1155,6 @@ def site_data(course: Course, cards: dict[str, WordCard], units: set[int] | None
         "openUnits": course.settings.get("site_open_units"),
         "api": SITE_API,
         "bot": course.bot,
-        "intervals": course.settings["srs"]["intervals"],
         "units": [{"number": u.number, "title": plain(u.title), "level": u.level, "goals": [plain(g) for g in u.goals]}
                   for u in course.units if units is None or u.number in units],
         "lessons": lessons,
