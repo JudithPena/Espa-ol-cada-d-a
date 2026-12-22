@@ -42,7 +42,7 @@ test('all pages render, tense names are Spanish only, and links lead to existing
 });
 test('search finds a verb by any form or translation and ignores accents',()=>{
   const first=q=>{const r=ctx.refFind(q)[0];return r&&(r.verb||r.card.id);};
-  for(const [q,id] of [['quiero','querer'],['oir','oír'],['хотеть','querer'],['busqué','buscar'],['hecho','hacer'],['me levanto','levantarse'],['Pretérito perfecto','perfecto'],['вчера','indefinido'],['артикль','articulos'],['el','articulos'],['una','articulos'],['del','articulos']]) assert.equal(first(q),id,q);
+  for(const [q,id] of [['quiero','querer'],['oir','oír'],['хотеть','querer'],['busqué','buscar'],['hecho','hacer'],['me levanto','levantarse'],['Pretérito perfecto','perfecto'],['вчера','indefinido'],['артикль','articulos'],['el','articulos'],['una','articulos'],['del','articulos'],['местоимения','pronombres'],['lo','pronombres'],['se','pronombres'],['ему','pronombres']]) assert.equal(first(q),id,q);
   assert.deepEqual([...ctx.refFind('fui')].map(x=>x.verb).sort(),['ir','ser']);
   assert.equal(ctx.refFind('zzz').length,0);assert.equal(ctx.refFind('  ').length,0);
 });
@@ -56,6 +56,12 @@ test('the article page shows three cases, forms and special cases, and search pu
   const out=nodes['#ref-results'].innerHTML;assert.ok(out.indexOf('ref-rows')>=0&&(out.indexOf('ref-tiles')<0||out.indexOf('ref-rows')<out.indexOf('ref-tiles')));
   run('refQuery="quiero"');ctx.refFilter();assert.ok(nodes['#ref-results'].innerHTML.startsWith('<div class="ref-tiles">'));
   run('refQuery=""');ctx.document.querySelector=old;
+});
+test('the pronoun page marks only the forms that differ',()=>{
+  const html=page('pronombres');
+  const special=[...html.matchAll(/<span class="ref-special">([^<]*)<\/span>/g)].map(m=>m[1]);
+  assert.deepEqual(special,['lo, la','le','se','los, las','les','se']);
+  assert.match(html,/--ref-n:3/);assert.match(html,/<th scope="col">кому\?<\/th>/);
 });
 test('addresses survive reload',()=>{
   ctx.view.reference='verbo-oír';assert.equal(ctx.refHash(),'#grammar-reference/'+encodeURIComponent('verbo-oír'));
