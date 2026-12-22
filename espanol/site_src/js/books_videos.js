@@ -33,6 +33,7 @@ function videosView() {
   const levels = [...COURSE.videos, ...series].some(item => item.level === "A0") ? ["A0", ...BOOK_LEVELS] : BOOK_LEVELS;
   const cards = levels.map(level => {
     const count = standaloneVideos(level).length + series.filter(item => item.level === level).length;
+    if (!count) return `<div class="lvl soon" aria-label="Уровень ${level}, пока нет видео"><b>${level}</b><small>пока нет</small></div>`;
     return `<button class="lvl" data-video-level="${level}"><b>${level}</b><small>${count} ${plural(count, "материал", "материала", "материалов")}</small></button>`;
   }).join("");
   return `<button class="btn ghost sm back" data-tab="home">← Главная</button><h2>🎬 Разбор видео</h2>

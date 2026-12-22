@@ -363,7 +363,7 @@ function stepBody(st) {
         <button class="btn ghost wide" data-audio-on>🔊 Звук снова есть</button>`;
     case "task":
       return `<div class="prompt"><span class="kicker">${st.title ? st.title : "Упражнение"}</span><div class="q" style="font-family:var(--body);font-weight:700;font-size:20px">${st.q}</div></div>
-        ${st.a ? `<div class="box"><span class="lbl">Ответ</span><span class="spoiler" tabindex="0">${st.a}</span></div>` : ""}`;
+        ${st.a ? `<div class="box"><span class="lbl">Ответ</span><span class="spoiler" role="button" tabindex="0">${st.a}</span></div>` : ""}`;
   }
   return "";
 }

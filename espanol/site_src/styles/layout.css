@@ -149,6 +149,7 @@ main > .wrap:has(> .course-folio-map) { max-width:872px; }
 .edition-control > [aria-current="true"] { background: var(--accent); color: var(--on-accent); }
 .edition-control button:focus-visible { outline-offset: -4px; }
 .edition-note { width: 100%; }
+.row:has(> .switch) { flex-wrap: nowrap; }   /* длинная подпись переносится сама, переключатель остаётся справа */
 .switch { width: 46px; height: 28px; border-radius: 14px; border: 0; background: var(--line); position: relative; flex: none; }
 .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--surface); transition: left .15s; }
 .switch[aria-pressed="true"] { background: var(--accent); }
@@ -245,7 +246,7 @@ main > .wrap:has(> .academy) { max-width:990px; }
 .academy .ac-start,.milestones { display:grid; gap:10px; }
 .academy .ac-start span,.academy .ac-split { color:var(--muted); font-size:15px; margin:0; }
 .academy .ac-start .btn, .milestones .btn,.daily { white-space:normal; height:auto; min-height:46px; overflow-wrap:anywhere; }
-.academy .ac-cover .placement { color:var(--ink); background:var(--paper,#fff); border-radius:12px; padding:12px; margin-top:12px; }
+.academy .ac-cover .placement { color:var(--ink); background:var(--surface); border-radius:12px; padding:12px; margin-top:12px; }
 .academy .ac-cover .placement p { color:inherit; }
 .academy .ac-cover .placement .btn { background:var(--accent); color:var(--on-accent); }
 .daily { margin-block:10px; }

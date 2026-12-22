@@ -351,12 +351,17 @@ function wrapWords(root) {
     const parts = lookupParts(node.nodeValue);
     if (!parts.some(([, es]) => es)) continue;
     const box = document.createElement("span");
-    box.innerHTML = parts.map(([t, es]) => es ? `<span class="lw" data-w="${esc(es)}">${esc(t)}</span>` : esc(t)).join("");
+    // Слово доступно с клавиатуры, если оно не лежит внутри другой кнопки
+    const keys = node.parentElement.closest("button, summary, a") ? "" : ' role="button" tabindex="0"';
+    box.innerHTML = parts.map(([t, es]) => es ? `<span class="lw"${keys} data-w="${esc(es)}">${esc(t)}</span>` : esc(t)).join("");
     node.replaceWith(...box.childNodes);
   }
 }
+let sheetOpener = null;   // слово, с которого карточку открыли с клавиатуры: туда вернётся фокус
 function closeSheet() {
   document.querySelectorAll(".sheet-wrap").forEach(x => x.remove());
+  if (sheetOpener?.isConnected) sheetOpener.focus({preventScroll: true});
+  sheetOpener = null;
   if (typeof closeBookPopover === "function") closeBookPopover();
 }
 function lookup(es) {
@@ -688,6 +693,18 @@ document.addEventListener("keydown", e => {
   // Do not let the lesson's global Enter shortcut advance behind the image modal,
   // or replace native keyboard activation of controls in the folio.
   if (document.querySelector(".folio-art-dialog[open]")) return;
+  // Слово с переводом и скрытый ответ: Enter и пробел работают как нажатие, а не как «Дальше»
+  const word = e.target.closest?.(".lw, .spoiler");
+  if (word && (e.key === "Enter" || e.key === " ")) {
+    e.preventDefault();
+    if (e.repeat) return;
+    word.click();
+    const close = word.matches(".lw") && document.querySelector(".sheet-wrap button[data-close-sheet]");
+    if (close) { sheetOpener = word; close.focus(); }
+    return;
+  }
+  // В открытой карточке слова Enter нажимает её кнопки, а не «Дальше» под ней
+  if (e.key === "Enter" && e.target.closest?.(".sheet-wrap")) return;
   if (courseFolio() && e.key === "Enter" && e.target.closest?.(".course-folio button, .course-folio summary")) return;
   const bookTab = e.target.closest?.("[data-book-panel-tab]");
   if (bookTab && ["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) {
