@@ -62,6 +62,9 @@ def generated_forms(item: VocabItem, features: frozenset[str] | set[str]) -> set
                 out.add(morph.gerund(inf, info))
             if "participle" in features:
                 out.add(morph.participle(inf, info))
+            if "participle_agreement" in features:
+                part = morph.participle(inf, info)
+                out.update((part + "s", part[:-1] + "a", part[:-1] + "as"))
             if ("preterite_irregular" if morph.is_preterite_irregular(inf) else "preterite") in features:
                 out.update(morph.preterite(inf, info))
             if "imperfect" in features:

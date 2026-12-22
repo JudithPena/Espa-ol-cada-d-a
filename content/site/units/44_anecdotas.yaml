@@ -1,0 +1,1886 @@
+id: anecdotas
+number: 44
+level: B1
+title: "No te lo vas a creer — случаи из жизни"
+goals:
+  - "рассказать смешной случай: завязка, поворот, конец"
+  - "коротко связать действия: al entrar, sin mirar, antes de salir, una vez terminada la cena"
+  - "сказать «вдруг начал», «чуть не…», «в итоге…»"
+  - "удивиться и отреагировать на чужой рассказ: ¡No me digas!, ¡Venga ya!"
+
+# План B1, тема 44: al / sin / antes de + инфинитив, una vez + причастие (B1-6); ponerse a, estar a punto de, acabar + герундий.
+# Сюжет: ужин у Лусии, каждый рассказывает нелепый случай. Тексты: чужой чемодан, записка «Lo sé todo».
+# Карта экранов: docs/site_slide_maps/44_anecdotas.md
+lessons:
+  - id: cena
+    kind: dialogue
+    title: "La tortilla de la vecina"
+    goal: "понять смешную историю на слух"
+    version: 2
+    unlocks: [participle_agreement]
+    allow: ["pegó", "reaccionó"]
+    vocab:
+      - "📖 la anécdota [анэ́кдота] — забавный случай, история из жизни :: Tom siempre cuenta anécdotas divertidas. — Том всегда рассказывает забавные истории."
+      - "🤣 morirse de risa [мори́рсэ дэ ри́са] — умирать со смеху {forms: [me muero, se muere, nos morimos, morid, morimos, moriría, moriríais, moriríamos, morirían, morirías, moriste, moristeis, morí, moría, moríais, moríamos, morían, morías, morís, muera, mueran, muere, mueren, mueres, muero, muerto, muriendo, murieron, murió]} :: Nos morimos de risa con esa película. — Мы умирали со смеху над этим фильмом."
+      - "💭 ocurrirse [окурри́рсэ] — приходить в голову {note: \"Кому — покажет местоимение: se **me** ocurre, se **te** ocurre, se **le** ocurre.\"} :: No se me ocurre nada. — Мне ничего не приходит в голову."
+      - "😲 ¡No me digas! [но мэ ди́гас] — Не может быть! Да ты что! {forms: [digas]} :: ¿Se han casado? ¡No me digas! — Они поженились? Не может быть!"
+    blocks:
+      - "Пятничный ужин у Лусии. Правило одно: каждый рассказывает самый нелепый случай года. Слушаем Тома, текста пока нет."
+      - dialogue:
+          id: tortilla
+          hidden: true
+          lines:
+            - "Lucía: ¿Quién empieza? Quiero oír la mejor anécdota del año. | Кто начинает? Хочу услышать лучшую историю года."
+            - "Tom: Yo. Una noche volví a casa muy cansado. Al llegar, vi la puerta abierta y entré. | Я. Как-то вечером я вернулся домой очень уставший. Подхожу — дверь открыта, и я вошёл."
+            - "Ana: ¿Y no te pareció raro? | И тебе это не показалось странным?"
+            - "Tom: No. Fui a la cocina sin encender la luz, abrí la nevera y me puse a comer una tortilla. | Нет. Я пошёл на кухню, не включая свет, открыл холодильник и принялся есть тортилью."
+            - "Lucía: ¡Pero si tú nunca cocinas! | Но ты же никогда не готовишь!"
+            - "Tom: Eso pensé yo. Entonces alguien encendió la luz: era una señora con un paraguas en la mano. | Вот и я так подумал. И тут кто-то включил свет: это была дама с зонтом в руке."
+            - "Ana: ¡No me digas! ¿Quién era? | Да ты что! Кто это был?"
+            - "Tom: Mi vecina del segundo. ¡Yo vivo en el tercero! | Моя соседка со второго. А я живу на третьем!"
+            - "Lucía: ¡Me muero de risa! ¿Y qué le dijiste? | Умираю со смеху! И что ты ей сказал?"
+            - "Tom: No se me ocurrió nada. Le dije: «Está muy rica, pero le falta sal». | Мне ничего не пришло в голову. Я сказал: «Очень вкусно, но не хватает соли»."
+            - "Ana: ¿Y ella? | А она?"
+            - "Tom: Me dio el resto para llevar. | Отдала мне остаток с собой."
+      - choose:
+          title: "Что случилось с Томом?"
+          source: tortilla
+          items:
+            - q: "¿Por qué entró Tom en casa de la vecina?"
+              options: "Creía que era su casa. | Quería cenar con ella. | Ella lo había invitado."
+              explain: "Mi vecina del segundo. ¡Yo vivo en el tercero!"
+            - q: "¿Qué hizo Tom en la cocina?"
+              options: "Comió tortilla. | Encendió la luz. | Cocinó algo con sal."
+              explain: "Abrí la nevera y me puse a comer una tortilla."
+            - q: "¿Cómo reaccionó la vecina al final?"
+              options: "Le dio comida. | Llamó a la policía. | Le pegó con el paraguas."
+              explain: "Me dio el resto para llevar."
+      - learn: ["la anécdota", "morirse de risa", ocurrirse, "¡No me digas!"]
+      - match:
+          title: "Соедините пары"
+          free: true
+          rule: none
+          pairs:
+            - "la anécdota — забавный случай, история из жизни"
+            - "morirse de risa — умирать со смеху"
+            - "ocurrirse — приходить в голову"
+            - "¡No me digas! — Не может быть! Да ты что!"
+      - choose:
+          title: "Что ответите?"
+          free: true
+          rule: none
+          items:
+            - lines:
+                - "Ana: Anoche Tom entró en casa de su vecina y se comió su tortilla."
+              q: "Удивитесь."
+              options: "¡No me digas! | No se me ocurre nada. | Te cuento una anécdota."
+              explain: "Удивление — ¡No me digas!"
+            - lines: ["Lucía: ¿Qué le regalamos a Li?"]
+              q: "Скажите: ничего не приходит в голову."
+              options: "No se me ocurre nada. | ¡No me digas! | Me muero de risa."
+              explain: "Se me ocurre — мне приходит в голову."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Я расскажу тебе случай из моей поездки. Te voy a contar una ___ de mi viaje."
+              a: "anécdota"
+              format: "одно слово"
+              explain: "Te voy a contar una anécdota de mi viaje. — Я расскажу тебе случай из моей поездки."
+            - q: "Когда она увидела меня в шляпе, она умерла со смеху. Cuando me vio con el sombrero, se murió de ___."
+              a: risa
+              format: "одно слово"
+              explain: "Cuando me vio con el sombrero, se murió de risa. — Когда она увидела меня в шляпе, она умерла со смеху."
+            - q: "Мне пришла в голову идея! ¡___ una idea!"
+              a: "Se me ocurrió | Se me ha ocurrido"
+              format: "выражение: 3 слова"
+              explain: "¡Se me ocurrió una idea! — Мне пришла в голову идея!"
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Nos morimos de risa con esa película."
+              options: "Мы умирали со смеху над этим фильмом. | Они умирали от скуки на этом фильме. | Мы смеёмся над этой фотографией."
+              explain: "Nos morimos de risa con esa película. — Мы умирали со смеху над этим фильмом."
+              noaudio:
+                q: "Что значит «Nos morimos de risa con esa película»?"
+                options: "Мы умирали со смеху над этим фильмом. | Они умирали от скуки на этом фильме. | Мы смеёмся над этой фотографией."
+            - say: "¡Se me ocurrió una idea!"
+              options: "Мне пришла в голову идея! | У меня нет никаких идей. | Мне понравилась твоя идея."
+              explain: "¡Se me ocurrió una idea! — Мне пришла в голову идея!"
+              noaudio:
+                q: "Что значит «¡Se me ocurrió una idea!»?"
+                options: "Мне пришла в голову идея! | У меня нет никаких идей. | Мне понравилась твоя идея."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Tom siempre cuenta anécdotas divertidas."
+              ru: "Том всегда рассказывает забавные истории."
+
+  - id: al_entrar
+    kind: grammar
+    title: "Al llegar, sin mirar"
+    goal: "связать два действия одной короткой фразой"
+    version: 2
+    blocks:
+      - text:
+          id: dos
+          slide: new
+          text: "Том говорит **al llegar**, а не _cuando llegué_. Если оба действия делает один человек, вторую фразу легко сжать: слово + инфинитив."
+      - table:
+          id: infi
+          title: "Предлог + инфинитив"
+          rows:
+            - ["**al** entrar", "войдя; когда вошёл"]
+            - ["**antes de** salir", "перед тем как выйти"]
+            - ["**después de** cenar", "поужинав"]
+            - ["**sin** mirar", "не глядя"]
+            - ["**para** no despertarla", "чтобы её не разбудить"]
+      - note:
+          id: pron
+          text: "Местоимение приклеивается к инфинитиву: _al ver**me**_ — «увидев меня», _sin decir**lo**_ — «не сказав этого», _antes de acostar**se**_ — «перед сном»."
+      - choose:
+          title: "Как сжать фразу?"
+          skill: al_infinitivo
+          rule: infi
+          items:
+            - q: "Cuando entré, vi a mi vecina."
+              options: "Al entrar, vi a mi vecina. | Al entré, vi a mi vecina. | Sin entrar, vi a mi vecina."
+              explain: "Cuando + глагол → al + инфинитив."
+            - q: "Salió y no dijo nada."
+              options: "Salió sin decir nada. | Salió sin dijo nada. | Salió al decir nada."
+              explain: "«Не сделав» — sin + инфинитив."
+            - q: "Primero cené y después llamé a Ana."
+              options: "Después de cenar, llamé a Ana. | Antes de cenar, llamé a Ana. | Al cenar, llamé a Ana."
+              explain: "Сначала ужин: después de cenar."
+      - write:
+          title: "Впишите инфинитив с предлогом"
+          skill: al_infinitivo
+          rule: infi
+          format: "два-три слова"
+          items:
+            - q: "Когда я открыл холодильник, я увидел торт. ___ la nevera, vi una tarta."
+              a: "Al abrir"
+              explain: "Al + инфинитив."
+              mistakes:
+                "al abrí": "После al — инфинитив: al **abrir**."
+            - q: "Том съел всё, не спросив. Tom se lo comió todo ___."
+              a: "sin preguntar"
+              explain: "Не сделав — sin + инфинитив."
+              mistakes:
+                "sin preguntando": "После предлога — инфинитив: sin **preguntar**."
+            - q: "Перед выходом выключи свет. ___, apaga la luz."
+              a: "Antes de salir | Antes de irte | Antes de salir de casa"
+              explain: "Antes de + инфинитив."
+      - choose:
+          title: "Послушайте"
+          skill: al_infinitivo
+          rule: pron
+          items:
+            - say: "Al verme, se puso muy roja."
+              options: "Увидев меня, она покраснела. | Она покраснела и не увидела меня. | Я увидел её и покраснел."
+              explain: "Al verme — когда увидела меня."
+              noaudio:
+                q: "Что значит «Al verme, se puso muy roja»?"
+                options: "Увидев меня, она покраснела. | Она покраснела и не увидела меня. | Я увидел её и покраснел."
+            - say: "Se fueron sin despedirse."
+              options: "Они ушли не попрощавшись. | Они попрощались и ушли. | Они ушли, чтобы не прощаться."
+              explain: "Sin despedirse — не попрощавшись."
+              noaudio:
+                q: "Что значит «Se fueron sin despedirse»?"
+                options: "Они ушли не попрощавшись. | Они попрощались и ушли. | Они ушли, чтобы не прощаться."
+      - text:
+          id: una_vez
+          slide: new
+          text: "Ещё короче — **una vez** + причастие: «когда это уже сделано». Причастие согласуется: _**una vez** terminad**a** **la cena**_, _una vez cerrad**os** **los ojos**_. Так чаще пишут, чем говорят."
+      - choose:
+          title: "Выберите форму"
+          skill: al_infinitivo
+          rule: una_vez
+          items:
+            - q: "Una vez ___ la cena, todos se fueron a casa."
+              options: "terminada | terminado | terminar"
+              explain: "La cena → terminada."
+            - q: "Una vez ___ los platos, nos sentamos a hablar."
+              options: "lavados | lavado | lavadas"
+              explain: "Los platos → lavados."
+      - build:
+          title: "Соберите фразу"
+          skill: al_infinitivo
+          rule: infi
+          items:
+            - es: "Al abrir la puerta, vi a mi vecina."
+              ru: "Открыв дверь, я увидел соседку."
+              extra: ["abrí"]
+            - es: "Entré sin encender la luz."
+              ru: "Я вошёл, не включая свет."
+              extra: [encendiendo]
+      - compose:
+          title: "Утро"
+          skill: al_infinitivo
+          rule: infi
+          items:
+            - q: "Расскажите в двух фразах о своём утре: что вы делаете, проснувшись, и что — перед выходом."
+              format: "Al… Antes de…"
+              words: [8, 45]
+              sentences: 2
+              checks:
+                - label: "al + инфинитив"
+                  re: "\\bal (\\w+(ar|er|ir)(me|se)?)\\b"
+                - label: "antes de / sin + инфинитив"
+                  re: "\\b(antes de|sin|despues de) \\w+(ar|er|ir)\\w*\\b"
+              sample: "Al despertarme, miro el móvil sin levantarme. Antes de salir de casa, tomo un café."
+              sample_ru: "Проснувшись, я смотрю в телефон, не вставая. Перед выходом пью кофе."
+
+  - id: vocab_tonterias
+    kind: vocab
+    title: "Bromas y tonterías"
+    goal: "рассказать о розыгрыше и неловкой ситуации"
+    version: 2
+    allow: [el, azucarero]
+    vocab:
+      - "🤪 la tontería [тонтэри́а] — глупость :: Eso es una tontería. — Это глупость."
+      - "😜 en broma [эн бро́ма] — в шутку :: Lo dije en broma. — Я сказал это в шутку."
+      - "🎈 gastar bromas [гаста́р бро́мас] — разыгрывать, подшучивать {forms: [gasta, gastaba, gastabais, gastaban, gastabas, gastad, gastado, gastamos, gastan, gastando, gastaron, gastaría, gastaríais, gastaríamos, gastarían, gastarías, gastas, gastaste, gastasteis, gaste, gasten, gasto, gastábamos, gastáis, gasté, gastó]} :: A mi tío le encanta gastar bromas. — Мой дядя обожает розыгрыши."
+      - "😆 hacer reír [аθэ́р рэи́р] — смешить, рассмешить {forms: [hace reír, hizo reír, hace, haced, hacemos, hacen, haces, haciendo, hacéis, hacía, hacíais, hacíamos, hacían, hacías, haga, hagan, hago, haría, haríais, haríamos, harían, harías, haz, hecho, hice, hicieron, hicimos, hiciste, hicisteis, hizo]} :: Diego nos hace reír siempre. — Диего всегда нас смешит."
+      - "🤡 hacer el ridículo [аθэ́р эль риди́куло] — выставить себя на посмешище {forms: [hace, haced, hacemos, hacen, haces, haciendo, hacéis, hacía, hacíais, hacíamos, hacían, hacías, haga, hagan, hago, haría, haríais, haríamos, harían, harías, haz, hecho, hice, hicieron, hicimos, hiciste, hicisteis, hizo]} :: No quiero hacer el ridículo. — Я не хочу выглядеть смешно."
+      - "🌀 la locura [локу́ра] — безумие :: ¡Qué locura de día! — Безумный какой-то день!"
+      - "🛵 hacer locuras [аθэ́р локу́рас] — сумасбродничать, чудить {forms: [hace, haced, hacemos, hacen, haces, haciendo, hacéis, hacía, hacíais, hacíamos, hacían, hacías, haga, hagan, hago, haría, haríais, haríamos, harían, harías, haz, hecho, hice, hicieron, hicimos, hiciste, hicisteis, hizo]} :: De joven hacía muchas locuras. — В молодости я много чудил."
+      - "📏 exagerar [эксахэра́р] — преувеличивать :: ¡Siempre exageras! — Ты вечно преувеличиваешь!"
+    blocks:
+      - "Ана рассказывает о своём двоюродном брате: он шутит всегда, даже когда не надо."
+      - learn: ["la tontería", "en broma", "gastar bromas", "hacer reír"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Mi primo solo dice ___. — Мой двоюродный брат говорит одни глупости."
+              options: "tonterías | gastaba bromas | en broma"
+              explain: "la tontería — глупость."
+            - q: "¿Hablas en serio o ___? — Ты серьёзно или в шутку?"
+              options: "en broma | gastaba bromas | hacer reír"
+              explain: "en broma — в шутку."
+            - q: "Nos ___ todos los días. — Он разыгрывал нас каждый день."
+              options: "gastaba bromas | en broma | hacer reír"
+              explain: "gastar bromas — разыгрывать, подшучивать."
+            - q: "Es difícil ___ a mi jefe. — Моего начальника трудно рассмешить."
+              options: "hacer reír | en broma | gastaba bromas"
+              explain: "hacer reír — смешить, рассмешить."
+      - learn: ["hacer el ridículo", "la locura", "hacer locuras", exagerar]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs:
+            - "hacer el ridículo — выставить себя на посмешище"
+            - "la locura — безумие"
+            - "hacer locuras — сумасбродничать, чудить"
+            - "exagerar — преувеличивать"
+      - reading:
+          id: primo
+          title: "Mi primo Hugo"
+          text: |
+            A mi primo Hugo le encanta **gastar bromas**. Un día puso sal en el azucarero y mi abuela se tomó el café sin decir nada. Otro día llamó a mi padre y le dijo **en broma** que había ganado un coche. Mi padre bailó en la calle… ¡e **hizo el ridículo** delante de todos los vecinos!
+
+            En su boda, Hugo quería decir algo serio. Nadie lo creyó. La gente se reía, y él se puso nervioso y solo dijo **tonterías**. Su mujer dice que se casó con él porque la **hace reír**. Yo creo que fue una **locura**.
+          translation: |
+            Мой двоюродный брат Уго обожает розыгрыши. Однажды он насыпал соль в сахарницу, и бабушка молча выпила кофе. В другой раз он позвонил папе и в шутку сказал, что тот выиграл машину. Папа танцевал на улице… и опозорился перед всеми соседями!
+
+            На своей свадьбе Уго хотел сказать что-то серьёзное. Никто ему не поверил. Люди смеялись, он разнервничался и наговорил глупостей. Его жена говорит, что вышла за него, потому что он её смешит. А я думаю, что это было безумие.
+      - table:
+          title: "Слово к тексту"
+          rows:
+            - ["el azucarero", "сахарница"]
+      - choose:
+          title: "Что за человек Уго?"
+          source: primo
+          skill: bromas
+          items:
+            - q: "¿Qué le pasó a la abuela?"
+              options: "Tomó café con sal. | Se enfadó con Hugo. | Se rio mucho."
+              explain: "Puso sal en el azucarero y mi abuela se tomó el café sin decir nada."
+            - q: "¿Por qué bailó el padre en la calle?"
+              options: "Creía que tenía un coche nuevo. | Era la boda de Hugo. | Había ganado dinero."
+              explain: "Le dijo en broma que había ganado un coche."
+            - q: "¿Por qué nadie creyó a Hugo en su boda?"
+              options: "Porque siempre está de broma. | Porque hablaba muy bajo. | Porque no quería casarse."
+              explain: "La gente se reía… A mi primo Hugo le encanta gastar bromas."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Я спел на празднике и опозорился. Canté en la fiesta e hice el ___."
+              a: "ridículo"
+              format: "одно слово"
+              explain: "Canté en la fiesta e hice el ridículo. — Я спел на празднике и опозорился."
+            - q: "Идти пешком в такой дождь — безумие. Ir a pie con esta lluvia es una ___."
+              a: locura
+              format: "одно слово"
+              explain: "Ir a pie con esta lluvia es una locura. — Идти пешком в такой дождь — безумие."
+            - q: "Ты больше не чудишь? ¿Ya no ___?"
+              a: "haces locuras"
+              format: "выражение: 2 слова"
+              explain: "¿Ya no haces locuras? — Ты больше не чудишь?"
+            - q: "Я не преувеличиваю: там была тысяча человек. No ___: había mil personas."
+              a: exagero
+              format: "одно слово"
+              explain: "No exagero: había mil personas. — Я не преувеличиваю: там была тысяча человек."
+      - write:
+          title: "Скажите иначе"
+          free: true
+          skill: bromas
+          rule: none
+          format: "выражение"
+          items:
+            - q: "No lo dije en serio: lo dije ___."
+              a: "en broma"
+              explain: "En serio ↔ en broma."
+            - q: "Dice que esperó cinco horas, pero fueron veinte minutos: siempre ___."
+              a: exagera
+              explain: "Преувеличивает — exagera."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Ir a pie con esta lluvia es una locura."
+              options: "Идти пешком в такой дождь — безумие. | Идти под дождём — сплошное удовольствие. | Он с ума сошёл от этого дождя."
+              explain: "Ir a pie con esta lluvia es una locura. — Идти пешком в такой дождь — безумие."
+              noaudio:
+                q: "Что значит «Ir a pie con esta lluvia es una locura»?"
+                options: "Идти пешком в такой дождь — безумие. | Идти под дождём — сплошное удовольствие. | Он с ума сошёл от этого дождя."
+            - say: "Es difícil hacer reír a mi jefe."
+              options: "Моего начальника трудно рассмешить. | Мой начальник вечно шутит. | Мой начальник трудно сходится с людьми."
+              explain: "Es difícil hacer reír a mi jefe. — Моего начальника трудно рассмешить."
+              noaudio:
+                q: "Что значит «Es difícil hacer reír a mi jefe»?"
+                options: "Моего начальника трудно рассмешить. | Мой начальник вечно шутит. | Мой начальник трудно сходится с людьми."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "No quiero hacer el ridículo."
+              ru: "Я не хочу выглядеть смешно."
+
+  - id: escucha_tonterias
+    kind: practice
+    supplemental: true
+    title: "На слух · Кто пошутил"
+    goal: "узнать на слух слова о шутках и глупостях"
+    version: 2
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Canté en la fiesta e hice el ridículo."
+              options: "Я спел на празднике и опозорился. | Идти пешком в такой дождь — безумие. | Моего начальника трудно рассмешить."
+              explain: "Canté en la fiesta e hice el ridículo. — Я спел на празднике и опозорился."
+              noaudio:
+                q: "Что значит «Canté en la fiesta e hice el ridículo»?"
+                options: "Я спел на празднике и опозорился. | Идти пешком в такой дождь — безумие. | Моего начальника трудно рассмешить."
+            - say: "¿Vives en el tercero? ¡No me digas!"
+              options: "Ты живёшь на третьем? Да ты что! | Я спел на празднике и опозорился. | Моего начальника трудно рассмешить."
+              explain: "¿Vives en el tercero? ¡No me digas! — Ты живёшь на третьем? Да ты что!"
+              noaudio:
+                q: "Что значит «¿Vives en el tercero? ¡No me digas!»?"
+                options: "Ты живёшь на третьем? Да ты что! | Я спел на празднике и опозорился. | Моего начальника трудно рассмешить."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Mi primo solo dice tonterías."
+              q: "Mi primo solo dice ___."
+              a: "tonterías"
+              format: "одно слово"
+              noaudio:
+                q: "Мой двоюродный брат говорит одни глупости. Mi primo solo dice ___."
+                a: "tonterías"
+                format: "одно слово"
+              explain: "Mi primo solo dice tonterías. — Мой двоюродный брат говорит одни глупости."
+            - say: "¿Ya no haces locuras?"
+              q: "¿Ya no ___?"
+              a: "haces locuras"
+              format: "выражение: 2 слова"
+              noaudio:
+                q: "Ты больше не чудишь? ¿Ya no ___?"
+                a: "haces locuras"
+                format: "выражение: 2 слова"
+              explain: "¿Ya no haces locuras? — Ты больше не чудишь?"
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "Te voy a contar una anécdota de mi viaje."
+              q: "Какое слово прозвучало?"
+              options: "anécdota | tonterías | hacer reír"
+              noaudio:
+                q: "Я расскажу тебе случай из моей поездки. Te voy a contar una ___ de mi viaje."
+                options: "anécdota | tonterías | hacer reír"
+              explain: "Te voy a contar una anécdota de mi viaje. — Я расскажу тебе случай из моей поездки."
+            - say: "Ir a pie con esta lluvia es una locura."
+              q: "Какое слово прозвучало?"
+              options: "locura | Se me ocurrió | en broma"
+              noaudio:
+                q: "Идти пешком в такой дождь — безумие. Ir a pie con esta lluvia es una ___."
+                options: "locura | Se me ocurrió | en broma"
+              explain: "Ir a pie con esta lluvia es una locura. — Идти пешком в такой дождь — безумие."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Nos gastaba bromas todos los días."
+              options: "Он разыгрывал нас каждый день. | Моего начальника трудно рассмешить. | Я спел на празднике и опозорился."
+              explain: "Nos gastaba bromas todos los días. — Он разыгрывал нас каждый день."
+              noaudio:
+                q: "Что значит «Nos gastaba bromas todos los días»?"
+                options: "Он разыгрывал нас каждый день. | Моего начальника трудно рассмешить. | Я спел на празднике и опозорился."
+            - say: "Cuando me vio con el sombrero, se murió de risa."
+              options: "Когда она увидела меня в шляпе, она умерла со смеху. | Я расскажу тебе случай из моей поездки. | Идти пешком в такой дождь — безумие."
+              explain: "Cuando me vio con el sombrero, se murió de risa. — Когда она увидела меня в шляпе, она умерла со смеху."
+              noaudio:
+                q: "Что значит «Cuando me vio con el sombrero, se murió de risa»?"
+                options: "Когда она увидела меня в шляпе, она умерла со смеху. | Я расскажу тебе случай из моей поездки. | Идти пешком в такой дождь — безумие."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "¿Hablas en serio o en broma?"
+              q: "¿Hablas en serio o ___?"
+              a: "en broma"
+              format: "выражение: 2 слова"
+              noaudio:
+                q: "Ты серьёзно или в шутку? ¿Hablas en serio o ___?"
+                a: "en broma"
+                format: "выражение: 2 слова"
+              explain: "¿Hablas en serio o en broma? — Ты серьёзно или в шутку?"
+            - say: "¡Se me ocurrió una idea!"
+              q: "¡___ una idea!"
+              a: "Se me ocurrió"
+              format: "выражение: 3 слова"
+              noaudio:
+                q: "Мне пришла в голову идея! ¡___ una idea!"
+                a: "Se me ocurrió | Se me ha ocurrido"
+                format: "выражение: 3 слова"
+              explain: "¡Se me ocurrió una idea! — Мне пришла в голову идея!"
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "¡Siempre exageras!"
+              a: "¡Siempre exageras!"
+              explain: "¡Siempre exageras! — Ты вечно преувеличиваешь!"
+              noaudio:
+                q: "Напишите по-испански: «Ты вечно преувеличиваешь!»."
+                a: "¡Siempre exageras!"
+            - say: "¡Qué locura de día!"
+              a: "¡Qué locura de día!"
+              explain: "¡Qué locura de día! — Безумный какой-то день!"
+              noaudio:
+                q: "Напишите по-испански: «Безумный какой-то день!»."
+                a: "¡Qué locura de día!"
+
+  - id: ponerse_a
+    kind: grammar
+    title: "Me puse a reír"
+    goal: "сказать «вдруг начал», «чуть не» и «в итоге»"
+    version: 2
+    vocab:
+      - "🔁 no parar de [но пара́р дэ] — не переставать {forms: [no para de, no paró de, no paraba de, no paraban de, no paramos de, no paro de]} :: El niño no para de llorar. — Малыш не перестаёт плакать."
+    blocks:
+      - "Карлос рассказывает, как однажды опоздал на собственный экзамен."
+      - learn: ["no parar de"]
+      - dialogue:
+          id: examen
+          title: "Экзамен Карлоса"
+          lines:
+            - "Carlos: Eran las ocho y el examen empezaba a las nueve. Estaba a punto de salir cuando sonó el teléfono. | Было восемь, а экзамен начинался в девять. Я уже собирался выйти, когда зазвонил телефон."
+            - "Lucía: ¿Quién era? | Кто это был?"
+            - "Carlos: Mi abuela. No paraba de hablar. A las nueve menos cuarto me puse a correr. | Бабушка. Она не умолкала. Без четверти девять я бросился бежать."
+            - "Lucía: ¿Y llegaste? | И успел?"
+            - "Carlos: Al entrar en clase, estuve a punto de caerme. ¡No había nadie! El examen era el día siguiente. | Входя в класс, я чуть не упал. Никого не было! Экзамен был на следующий день."
+            - "Lucía: ¡No me digas! | Да ты что!"
+            - "Carlos: Acabé desayunando con el profesor. | В итоге я завтракал с преподавателем."
+      - choose:
+          title: "Что случилось с Карлосом?"
+          source: examen
+          skill: ponerse_a
+          items:
+            - q: "¿Por qué no salió Carlos a las ocho?"
+              options: "Lo llamó su abuela. | Se durmió. | Se cayó."
+              explain: "Estaba a punto de salir cuando sonó el teléfono. — Mi abuela."
+            - q: "¿Por qué no había nadie en clase?"
+              options: "El examen era otro día. | Carlos llegó tarde. | El profesor estaba enfermo."
+              explain: "El examen era el día siguiente."
+      - table:
+          id: tres_g
+          title: "Три оборота"
+          rows:
+            - ["**ponerse a** + инфинитив", "вдруг начать: _me puse a correr_"]
+            - ["**estar a punto de** + инфинитив", "вот-вот, чуть не: _estuve a punto de caerme_"]
+            - ["**acabar** + герундий", "в итоге: _acabé desayunando con él_"]
+      - note:
+          id: tiempo_g
+          text: "_**Estaba** a punto de salir_ — «собирался вот-вот выйти» (и тут что-то случилось). _**Estuve** a punto de caerme_ — «чуть не упал» (но не упал)."
+      - choose:
+          title: "Какой оборот подходит?"
+          free: true
+          skill: ponerse_a
+          rule: tres_g
+          items:
+            - q: "Vio la nota y ___ a llorar."
+              options: "se puso | estuvo | acabó"
+              explain: "Вдруг начала: se puso a llorar."
+            - q: "Discutimos toda la noche, pero ___ riendo."
+              options: "acabamos | nos pusimos | estuvimos a punto"
+              explain: "Итог: acabamos riendo."
+            - q: "¡Qué susto! Estuve a punto ___ perder el avión."
+              options: "de | a | en"
+              explain: "Estar a punto **de**."
+      - write:
+          title: "Допишите историю"
+          free: true
+          skill: ponerse_a
+          rule: tres_g
+          format: "глагол в прошедшем времени"
+          items:
+            - q: "Al ver el perro, el niño (ponerse) ___ a gritar."
+              a: "se puso"
+              explain: "Вдруг начал: se puso a."
+              mistakes:
+                "se ponía": "Одно действие в истории — indefinido: se **puso**."
+            - q: "Perdimos el tren y (acabar) ___ cenando en la estación."
+              a: acabamos
+              explain: "В итоге: acabamos cenando."
+            - q: "(Estar, yo) ___ a punto de llamarte cuando llegaste."
+              a: "Estaba"
+              explain: "Собирался, и тут случилось другое: estaba."
+      - choose:
+          title: "Послушайте"
+          free: true
+          skill: ponerse_a
+          rule: tiempo_g
+          items:
+            - say: "Estuve a punto de decírselo."
+              options: "Я чуть не сказал ему об этом. | Я наконец сказал ему об этом. | Я не собирался ему говорить."
+              explain: "Estuve a punto de — чуть не сделал."
+              noaudio:
+                q: "Что значит «Estuve a punto de decírselo»?"
+                options: "Я чуть не сказал ему об этом. | Я наконец сказал ему об этом. | Я не собирался ему говорить."
+            - say: "Se puso a llover y acabamos en un bar."
+              options: "Пошёл дождь, и мы в итоге оказались в баре. | Дождь кончился, и мы вышли из бара. | Мы сидели в баре и ждали дождя."
+              explain: "Se puso a llover — внезапно начался дождь."
+              noaudio:
+                q: "Что значит «Se puso a llover y acabamos en un bar»?"
+                options: "Пошёл дождь, и мы в итоге оказались в баре. | Дождь кончился, и мы вышли из бара. | Мы сидели в баре и ждали дождя."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          skill: ponerse_a
+          rule: tres_g
+          items:
+            - es: "Estuve a punto de perder el tren."
+              ru: "Я чуть не опоздал на поезд."
+              extra: [estaba]
+            - es: "Todos nos pusimos a reír."
+              ru: "Мы все начали смеяться."
+              extra: [poner]
+      - choose:
+          title: "Не переставая"
+          free: true
+          rule: none
+          items:
+            - say: "Ayer no paró de llover."
+              options: "Вчера дождь не прекращался. | Вчера весь день светило солнце. | Вчера дождь наконец прекратился."
+              explain: "Ayer no paró de llover. — Вчера дождь не прекращался."
+              noaudio:
+                q: "Что значит «Ayer no paró de llover»?"
+                options: "Вчера дождь не прекращался. | Вчера весь день светило солнце. | Вчера дождь наконец прекратился."
+      - compose:
+          title: "Чуть не…"
+          free: true
+          skill: ponerse_a
+          rule: tres_g
+          items:
+            - q: "Вспомните случай, когда вы чуть не опоздали, не упали или не забыли что-то важное. Две-три фразы."
+              format: "Un día estuve a punto de…"
+              words: [10, 55]
+              sentences: 2
+              checks:
+                - label: "чуть не: estuve a punto de"
+                  any: ["a punto de"]
+                - label: "чем кончилось"
+                  re: "\\b(acabe|acabamos|me puse|llegue|pude|fui|nos pusimos)\\b"
+              sample: "Un día estuve a punto de perder el avión: me había dormido en el aeropuerto. Me desperté y me puse a correr."
+              sample_ru: "Однажды я чуть не упустил самолёт: я заснул в аэропорту. Я проснулся и бросился бежать."
+
+  - id: vocab_sustos
+    kind: vocab
+    title: "¡Qué susto!"
+    goal: "рассказать о внезапном событии и испуге"
+    version: 2
+    allow: [hacia]
+    vocab:
+      - "😱 la pesadilla [пэсади́йа] — кошмар :: Anoche tuve una pesadilla. — Прошлой ночью мне приснился кошмар."
+      - "🏃 a toda prisa [а то́да при́са] — в спешке, со всех ног :: Se vistió a toda prisa. — Он в спешке оделся."
+      - "💥 el golpe [го́льпэ] — удар; стук :: Oí un golpe en la puerta. — Я услышал удар в дверь."
+      - "🔄 volverse [больбэ́рсэ] — обернуться :: Me volví y no vi a nadie. — Я обернулся и никого не увидел."
+      - "⏱ el instante [инста́нтэ] — мгновение :: Fue solo un instante. — Это длилось одно мгновение."
+      - "❗ suceder [суθэдэ́р] — случаться, происходить :: ¿Qué ha sucedido? — Что случилось?"
+      - "💡 darse cuenta de [да́рсэ куэ́нта дэ] — осознать, заметить {forms: [me di cuenta, se dio cuenta, nos dimos cuenta, me doy cuenta, da, daba, dabais, daban, dabas, dad, dado, dais, damos, dan, dando, daría, daríais, daríamos, darían, darías, das, den, di, dieron, dimos, dio, diste, disteis, doy, dábamos, dé]} :: No me di cuenta de la hora. — Я не заметил, который час."
+      - "🚪 abandonar [абандона́р] — покинуть, бросить :: Abandonaron la casa hace años. — Дом покинули много лет назад."
+    blocks:
+      - "Ирина рассказывает сон, от которого она проснулась в три часа ночи."
+      - learn: ["la pesadilla", "a toda prisa", "el golpe", volverse]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["la pesadilla — кошмар", "a toda prisa — в спешке, со всех ног", "el golpe — удар; стук", "volverse — обернуться"]
+      - learn: ["el instante", suceder, "darse cuenta de", abandonar]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "En ese ___ sonó el teléfono. — В это мгновение зазвонил телефон."
+              options: "instante | pesadilla | golpe"
+              explain: "el instante — мгновение."
+            - q: "Todo ___ muy rápido. — Всё произошло очень быстро."
+              options: "sucedió | abandonar | se volvió"
+              explain: "suceder — случаться, происходить."
+            - q: "Entonces ___ del error. — И тогда она заметила ошибку."
+              options: "se dio cuenta | prisa | abandonar"
+              explain: "darse cuenta de — осознать, заметить."
+            - q: "Tuvimos que ___ el hotel de noche. — Нам пришлось покинуть отель ночью."
+              options: "abandonar | sucedió | se volvió"
+              explain: "abandonar — покинуть, бросить."
+      - dialogue:
+          id: sueno
+          title: "Сон Ирины"
+          lines:
+            - "Irina: Anoche tuve una pesadilla horrible. Estaba sola en una casa abandonada. | Прошлой ночью мне приснился ужасный кошмар. Я была одна в заброшенном доме."
+            - "Diego: ¿Y qué sucedía? | И что происходило?"
+            - "Irina: Oí un golpe detrás de mí. Me volví y no había nadie. | Я услышала удар за спиной. Обернулась — никого."
+            - "Diego: ¡Qué miedo! | Как страшно!"
+            - "Irina: Luego oí otro golpe. Salí a toda prisa y en ese instante me desperté. | Потом ещё удар. Я бросилась вон и в этот миг проснулась."
+            - "Diego: Menos mal. | Слава богу."
+            - "Irina: ¡No! Estaba en la cama y oí otro golpe. | Нет! Я была в постели и услышала ещё один удар."
+            - "Diego: ¡No me digas! | Да ты что!"
+            - "Irina: Encendí la luz y me di cuenta: era el gato. Jugaba con mis zapatos. | Я включила свет и поняла: это был кот. Он играл с моими туфлями."
+      - choose:
+          title: "Чего испугалась Ирина?"
+          source: sueno
+          items:
+            - q: "¿Dónde estaba Irina en el sueño?"
+              options: "En una casa vacía. | En casa de Diego. | En un hotel."
+              explain: "Estaba sola en una casa abandonada."
+            - q: "¿Qué hizo al oír el primer golpe?"
+              options: "Miró hacia atrás. | Encendió la luz. | Llamó a Diego."
+              explain: "Me volví y no había nadie."
+            - q: "¿Quién daba los golpes de verdad?"
+              options: "El gato. | Un vecino. | Nadie."
+              explain: "Me di cuenta: era el gato."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Та поездка была кошмаром. Aquel viaje fue una ___."
+              a: pesadilla
+              format: "одно слово"
+              explain: "Aquel viaje fue una pesadilla. — Та поездка была кошмаром."
+            - q: "Мы опрометью выбежали из отеля. Salimos a toda ___ del hotel."
+              a: prisa
+              format: "одно слово"
+              explain: "Salimos a toda prisa del hotel. — Мы опрометью выбежали из отеля."
+            - q: "Он ударился головой. Se dio un ___ en la cabeza."
+              a: golpe
+              format: "одно слово"
+              explain: "Se dio un golpe en la cabeza. — Он ударился головой."
+            - q: "Девушка обернулась и улыбнулась мне. La chica ___ y me sonrió."
+              a: "se volvió"
+              format: "выражение: 2 слова"
+              explain: "La chica se volvió y me sonrió. — Девушка обернулась и улыбнулась мне."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
+            - say: "Todo sucedió muy rápido."
+              q: "Todo ___ muy rápido."
+              a: "sucedió"
+              format: "одно слово"
+              noaudio:
+                q: "Всё произошло очень быстро. Todo ___ muy rápido."
+                a: "sucedió | ocurrió | pasó"
+                format: "одно слово"
+              explain: "Todo sucedió muy rápido. — Всё произошло очень быстро."
+            - say: "Entonces se dio cuenta del error."
+              q: "Entonces ___ del error."
+              a: "se dio cuenta"
+              format: "выражение: 3 слова"
+              noaudio:
+                q: "И тогда она заметила ошибку. Entonces ___ del error."
+                a: "se dio cuenta"
+                format: "выражение: 3 слова"
+              explain: "Entonces se dio cuenta del error. — И тогда она заметила ошибку."
+      - write:
+          title: "Что случилось?"
+          free: true
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Miró atrás: se ___."
+              a: "volvió"
+              explain: "Обернулся — se volvió."
+            - q: "Salió corriendo, a toda ___."
+              a: prisa
+              explain: "A toda prisa."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "No me di cuenta de la hora."
+              ru: "Я не заметил, который час."
+
+  - id: repaso_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · житель · индиец"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Madrid tiene más de tres millones de habitantes."
+              options: "В Мадриде больше трёх миллионов жителей. | В Барселоне говорят по-испански и по-каталански. | Моё поколение мало путешествовало."
+              explain: "Madrid tiene más de tres millones de habitantes. — В Мадриде больше трёх миллионов жителей."
+              noaudio:
+                q: "Что значит «Madrid tiene más de tres millones de habitantes»?"
+                options: "В Мадриде больше трёх миллионов жителей. | В Барселоне говорят по-испански и по-каталански. | Моё поколение мало путешествовало."
+            - say: "En México dicen refrigerador en lugar de nevera."
+              options: "В Мексике говорят refrigerador вместо nevera. | В Мадриде больше трёх миллионов жителей. | Река Нил — одна из самых длинных рек в мире."
+              explain: "En México dicen refrigerador en lugar de nevera. — В Мексике говорят refrigerador вместо nevera."
+              noaudio:
+                q: "Что значит «En México dicen refrigerador en lugar de nevera»?"
+                options: "В Мексике говорят refrigerador вместо nevera. | В Мадриде больше трёх миллионов жителей. | Река Нил — одна из самых длинных рек в мире."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Летом я обожаю греческий салат. Me encanta la ensalada ___ en verano."
+              a: griega
+              format: "одно слово, начинается на «g…»"
+              explain: "Me encanta la ensalada griega en verano. — Летом я обожаю греческий салат."
+            - q: "В Барселоне говорят по-испански и по-каталански. En Barcelona se habla español y ___."
+              a: "catalán"
+              format: "одно слово, начинается на «c…»"
+              explain: "En Barcelona se habla español y catalán. — В Барселоне говорят по-испански и по-каталански."
+            - q: "Река Нил — одна из самых длинных рек в мире. El ___ es uno de los ríos más largos del mundo."
+              a: "río Nilo"
+              format: "выражение: 2 слова, начинается на «r…»"
+              explain: "El río Nilo es uno de los ríos más largos del mundo. — Река Нил — одна из самых длинных рек в мире."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Ayer cenamos en un restaurante indio muy picante."
+              ru: "Вчера мы ужинали в очень остром индийском ресторане."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Моё поколение мало путешествовало. Mi ___ viajaba poco."
+              a: "generación"
+              format: "одно слово, начинается на «g…»"
+              explain: "Mi generación viajaba poco. — Моё поколение мало путешествовало."
+            - q: "Они развелись два года назад. Se ___ hace dos años."
+              a: divorciaron
+              format: "одно слово, начинается на «d…»"
+              explain: "Se divorciaron hace dos años. — Они развелись два года назад."
+            - q: "У меня очень хорошие отношения с родителями мужа. Tengo muy buena ___ con mis suegros."
+              a: "relación"
+              format: "одно слово, начинается на «r…»"
+              explain: "Tengo muy buena relación con mis suegros. — У меня очень хорошие отношения с родителями мужа."
+            - q: "Валенсия на побережье. Valencia está en la ___."
+              a: costa
+              format: "одно слово, начинается на «c…»"
+              explain: "Valencia está en la costa. — Валенсия на побережье."
+
+  - id: maleta
+    kind: reading
+    title: "No era mi maleta"
+    goal: "прочитать историю и восстановить порядок событий"
+    version: 2
+    blocks:
+      - "Подруга Аны, Клара, написала эту историю в путевой блог."
+      - reading:
+          id: lisboa
+          title: "No era mi maleta"
+          text: |
+            El año pasado fui a Lisboa a pasar unos días con mi hermana. Al bajar del avión, cogí una maleta negra y salí a toda prisa, porque mi hermana me esperaba en la puerta. Cenamos, charlamos y nos acostamos muy tarde.
+
+            Por la mañana abrí la maleta y me puse a buscar una camisa. ¡Qué pesadilla! Dentro había un vestido de novia, unos zapatos blancos y una tarjeta con dos nombres: «Julia y Mateo, 14 de mayo, a las doce». Eran las nueve de la mañana. Del 14 de mayo.
+
+            Estuve a punto de llorar. No había ningún número de teléfono. Entonces mi hermana se dio cuenta de una cosa: en la tarjeta estaba el nombre de la iglesia. Cogimos un taxi sin desayunar.
+
+            Al entrar en la iglesia, vimos a una chica en vaqueros y con mi camiseta de fútbol. No paraba de llorar. Al ver la maleta, se puso a reír. Una vez vestida la novia, empezó la boda… con solo diez minutos de retraso. Mi hermana y yo acabamos bailando con los abuelos de Mateo.
+
+            Ahora, antes de salir de un aeropuerto, siempre abro la maleta. Y cada mayo recibo una foto de Julia y Mateo.
+          translation: |
+            В прошлом году я поехала в Лиссабон на несколько дней к сестре. Выйдя из самолёта, я схватила чёрный чемодан и помчалась к выходу: сестра ждала меня у дверей. Мы поужинали, поболтали и легли очень поздно.
+
+            Утром я открыла чемодан и стала искать рубашку. Какой кошмар! Внутри лежали свадебное платье, белые туфли и открытка с двумя именами: «Хулия и Матео, 14 мая, в двенадцать». Было девять утра. Четырнадцатого мая.
+
+            Я чуть не заплакала. Никакого номера телефона не было. И тут сестра заметила: на открытке есть название церкви. Мы взяли такси, даже не позавтракав.
+
+            Войдя в церковь, мы увидели девушку в джинсах и в моей футбольной майке. Она не переставая плакала. Увидев чемодан, она засмеялась. Как только невесту одели, началась свадьба… с опозданием всего на десять минут. А мы с сестрой в итоге танцевали с бабушкой и дедушкой Матео.
+
+            Теперь, прежде чем выйти из аэропорта, я всегда открываю чемодан. И каждый май получаю фотографию от Хулии и Матео.
+      - choose:
+          title: "Поняли историю?"
+          source: lisboa
+          items:
+            - q: "¿Por qué no miró Clara la maleta en el aeropuerto?"
+              options: "Tenía prisa. | Estaba muy oscuro. | Su hermana la había cogido."
+              explain: "Salí a toda prisa, porque mi hermana me esperaba en la puerta."
+            - q: "¿Qué problema había el 14 de mayo por la mañana?"
+              options: "La novia no tenía el vestido. | Clara no tenía dinero. | La iglesia estaba cerrada."
+              explain: "Dentro había un vestido de novia… Eran las nueve de la mañana. Del 14 de mayo."
+            - q: "¿Cómo encontraron a Julia?"
+              options: "Por el nombre de la iglesia. | Por el número de teléfono. | Por una amiga."
+              explain: "En la tarjeta estaba el nombre de la iglesia."
+            - q: "¿Qué llevaba Julia cuando llegaron las hermanas?"
+              options: "Ropa de Clara. | El vestido de novia. | Un vestido negro."
+              explain: "Una chica en vaqueros y con mi camiseta de fútbol."
+      - build:
+          title: "Восстановите фразы из истории"
+          free: true
+          skill: al_infinitivo
+          rule: none
+          items:
+            - es: "Cogimos un taxi sin desayunar."
+              ru: "Мы взяли такси, не позавтракав."
+              extra: [desayunando]
+            - es: "Al ver la maleta, se puso a reír."
+              ru: "Увидев чемодан, она засмеялась."
+              extra: [vio]
+      - write:
+          title: "Что было в истории?"
+          free: true
+          skill: ponerse_a
+          rule: none
+          format: "одно-два слова"
+          items:
+            - q: "Clara abrió la maleta y (ponerse) ___ a buscar una camisa."
+              a: "se puso"
+              explain: "Se puso a buscar."
+            - q: "Al final las hermanas (acabar) ___ bailando en la boda."
+              a: acabaron
+              explain: "Acabaron bailando."
+      - choose:
+          title: "Послушайте"
+          free: true
+          skill: al_infinitivo
+          rule: none
+          items:
+            - say: "Una vez vestida la novia, empezó la boda."
+              options: "Когда невесту одели, началась свадьба. | Невеста оделась после свадьбы. | Свадьба началась без невесты."
+              explain: "Una vez vestida — когда уже одета."
+              noaudio:
+                q: "Что значит «Una vez vestida la novia, empezó la boda»?"
+                options: "Когда невесту одели, началась свадьба. | Невеста оделась после свадьбы. | Свадьба началась без невесты."
+
+  - id: vocab_hilo
+    kind: vocab
+    title: "Para contar bien una historia"
+    goal: "связать рассказ: тем временем, спустя неделю, и вдобавок"
+    version: 2
+    allow: [portero]
+    vocab:
+      - "⏳ mientras tanto [мье́нтрас та́нто] — тем временем :: Yo cocino; mientras tanto, pon la mesa. — Я готовлю, а ты пока накрой на стол."
+      - "🎬 fue entonces cuando [фуэ энто́нθэс куа́ндо] — именно тогда :: Fue entonces cuando la vi. — Именно тогда я её увидел."
+      - "📆 al cabo de [аль ка́бо дэ] — спустя, по прошествии :: Al cabo de una hora volvió. — Через час он вернулся."
+      - "🎯 sin pensarlo dos veces [син пэнса́рло дос бэ́θэс] — не раздумывая :: Dije que sí sin pensarlo dos veces. — Я согласился не раздумывая."
+      - "➕ y encima [и энθи́ма] — и вдобавок, да ещё и :: Llegó tarde y encima se enfadó. — Он опоздал да ещё и рассердился."
+      - "🙅 ni siquiera [ни сикье́ра] — даже не :: Ni siquiera me saludó. — Он даже не поздоровался со мной."
+      - "🤏 apenas [апэ́нас] — едва, почти не :: Apenas he dormido. — Я почти не спал."
+      - "🤷 pero si [пэ́ро си] — но ведь, да ведь {note: \"Здесь si — не «если»: так возражают и удивляются.\"} :: ¡Pero si hoy es domingo! — Да ведь сегодня воскресенье!"
+    blocks:
+      - "История держится на связках. С ними Карлос пересказывает свой худший понедельник."
+      - learn: ["mientras tanto", "fue entonces cuando", "al cabo de", "sin pensarlo dos veces"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs:
+            - "mientras tanto — тем временем"
+            - "fue entonces cuando — именно тогда"
+            - "al cabo de — спустя, по прошествии"
+            - "sin pensarlo dos veces — не раздумывая"
+      - learn: ["y encima", "ni siquiera", apenas, "pero si"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Perdí el móvil ___ llovía. — Я потерял телефон, и вдобавок шёл дождь."
+              options: "y encima | Al cabo de | ¡Pero si"
+              explain: "y encima — и вдобавок, да ещё и."
+            - q: "___ sé su nombre. — Я даже не знаю её имени."
+              options: "Ni siquiera | y encima | ¡Pero si"
+              explain: "ni siquiera — даже не."
+            - q: "Hablaba tan bajo que ___ la oía. — Она говорила так тихо, что я её едва слышал."
+              options: "apenas | Fue entonces cuando | y encima"
+              explain: "apenas — едва, почти не."
+            - q: "¿Otro café? ___ ya has tomado tres! — Ещё кофе? Да ты ведь уже выпил три!"
+              options: "¡Pero si | sin pensarlo dos veces | Fue entonces cuando"
+              explain: "pero si — но ведь, да ведь."
+      - reading:
+          id: lunes
+          title: "Mi peor lunes"
+          text: |
+            El lunes me desperté tarde: **apenas** había dormido. Salí de casa sin desayunar y perdí el autobús. **Y encima** llovía. Cogí un taxi **sin pensarlo dos veces**.
+
+            **Al cabo de** diez minutos nos paramos: había un accidente. **Mientras tanto**, mi jefe me llamaba cada cinco minutos. Llegué a la oficina a las diez. No había nadie, **ni siquiera** el portero. **Fue entonces cuando** miré el móvil: el lunes era fiesta. Mi jefe llamaba para invitarme a comer.
+          translation: |
+            В понедельник я проснулся поздно: я почти не спал. Вышел без завтрака и упустил автобус. И вдобавок шёл дождь. Я не раздумывая взял такси.
+
+            Через десять минут мы встали: впереди была авария. Тем временем начальник звонил мне каждые пять минут. Я приехал в офис в десять. Там не было никого, даже вахтёра. Именно тогда я посмотрел в телефон: в понедельник был праздник. Начальник звонил, чтобы пригласить меня на обед.
+      - choose:
+          title: "Почему это худший понедельник?"
+          source: lunes
+          skill: hilo_relato
+          items:
+            - q: "¿Por qué cogió Carlos un taxi?"
+              options: "Había perdido el autobús y llovía. | Su coche tuvo un accidente. | Se lo dijo su jefe."
+              explain: "Perdí el autobús. Y encima llovía."
+            - q: "¿Por qué no había nadie en la oficina?"
+              options: "Era fiesta. | Era muy temprano. | Había un accidente."
+              explain: "Miré el móvil: el lunes era fiesta."
+            - q: "¿Para qué lo llamaba su jefe?"
+              options: "Para comer con él. | Para saber dónde estaba. | Para decirle que estaba enfermo."
+              explain: "Mi jefe llamaba para invitarme a comer."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Она спала. Тем временем собака съела торт. Ella dormía. ___, el perro se comió la tarta."
+              a: "Mientras tanto"
+              format: "выражение: 2 слова"
+              explain: "Ella dormía. Mientras tanto, el perro se comió la tarta. — Она спала. Тем временем собака съела торт."
+            - q: "Два месяца спустя я получил письмо. ___ dos meses recibí una carta."
+              a: "Al cabo de | Después de"
+              format: "выражение: 3 слова"
+              explain: "Al cabo de dos meses recibí una carta. — Два месяца спустя я получил письмо."
+            - q: "Я потерял телефон, и вдобавок шёл дождь. Perdí el móvil ___ llovía."
+              a: "y encima"
+              format: "выражение: 2 слова"
+              explain: "Perdí el móvil y encima llovía. — Я потерял телефон, и вдобавок шёл дождь."
+            - q: "Я даже не знаю её имени. ___ sé su nombre."
+              a: "Ni siquiera"
+              format: "выражение: 2 слова"
+              explain: "Ni siquiera sé su nombre. — Я даже не знаю её имени."
+      - choose:
+          title: "Какая связка?"
+          free: true
+          skill: hilo_relato
+          rule: none
+          items:
+            - q: "Esperé media hora en la cola ___ la oficina estaba cerrada."
+              options: "y encima | mientras tanto | al cabo de"
+              explain: "К плохому — ещё хуже: y encima."
+            - q: "___ de tres días encontraron al perro."
+              options: "Al cabo | Apenas | Ni siquiera"
+              explain: "Три дня спустя — al cabo de tres días."
+            - q: "Me ofrecieron el trabajo y acepté ___."
+              options: "sin pensarlo dos veces | fue entonces cuando | ni siquiera"
+              explain: "Не раздумывая."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Ni siquiera me saludó."
+              options: "Он даже не поздоровался со мной. | Он сразу со мной поздоровался. | Он поздоровался, но не остановился."
+              explain: "Ni siquiera me saludó. — Он даже не поздоровался со мной."
+              noaudio:
+                q: "Что значит «Ni siquiera me saludó»?"
+                options: "Он даже не поздоровался со мной. | Он сразу со мной поздоровался. | Он поздоровался, но не остановился."
+            - say: "Hablaba tan bajo que apenas la oía."
+              options: "Она говорила так тихо, что я её едва слышал. | Она говорила громко, и все её слышали. | Она замолчала, потому что её не слышали."
+              explain: "Hablaba tan bajo que apenas la oía. — Она говорила так тихо, что я её едва слышал."
+              noaudio:
+                q: "Что значит «Hablaba tan bajo que apenas la oía»?"
+                options: "Она говорила так тихо, что я её едва слышал. | Она говорила громко, и все её слышали. | Она замолчала, потому что её не слышали."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Compró el billete sin pensarlo dos veces."
+              ru: "Она купила билет не раздумывая."
+
+  - id: repaso_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · свёкор · особый"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Mi abuela cree en el destino."
+              options: "Моя бабушка верит в судьбу. | Пришло несколько друзей. | Мы оказались на одном курсе."
+              explain: "Mi abuela cree en el destino. — Моя бабушка верит в судьбу."
+              noaudio:
+                q: "Что значит «Mi abuela cree en el destino»?"
+                options: "Моя бабушка верит в судьбу. | Пришло несколько друзей. | Мы оказались на одном курсе."
+            - say: "Coincidimos en el mismo curso."
+              options: "Мы оказались на одном курсе. | У моего прадедушки была ферма. | Это очень особенный праздник."
+              explain: "Coincidimos en el mismo curso. — Мы оказались на одном курсе."
+              noaudio:
+                q: "Что значит «Coincidimos en el mismo curso»?"
+                options: "Мы оказались на одном курсе. | У моего прадедушки была ферма. | Это очень особенный праздник."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Моя свекровь живёт рядом с нами. Mi ___ vive cerca de nosotros."
+              a: suegra
+              format: "одно слово, начинается на «s…»"
+              explain: "Mi suegra vive cerca de nosotros. — Моя свекровь живёт рядом с нами."
+            - q: "В чём разница? ¿Cuál es la ___?"
+              a: diferencia
+              format: "одно слово, начинается на «d…»"
+              explain: "¿Cuál es la diferencia? — В чём разница?"
+            - q: "Пришло несколько друзей. Vinieron ___ amigos."
+              a: "unos cuantos"
+              format: "выражение: 2 слова, начинается на «u…»"
+              explain: "Vinieron unos cuantos amigos. — Пришло несколько друзей."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Mi bisabuelo tenía una granja."
+              ru: "У моего прадедушки была ферма."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "В моей группе испанского есть студент из США. En mi clase de español hay un estudiante ___."
+              a: norteamericano
+              format: "одно слово, начинается на «n…»"
+              explain: "En mi clase de español hay un estudiante norteamericano. — В моей группе испанского есть студент из США."
+            - q: "Мы молодожёны. Somos ___."
+              a: "recién casados"
+              format: "выражение: 2 слова, начинается на «r…»"
+              explain: "Somos recién casados. — Мы молодожёны."
+            - q: "Это очень особенный праздник. Es una fiesta muy ___."
+              a: especial
+              format: "одно слово, начинается на «e…»"
+              explain: "Es una fiesta muy especial. — Это очень особенный праздник."
+            - q: "Я никогда в жизни не курил. ___ he fumado."
+              a: "Jamás"
+              format: "одно слово, начинается на «j…»"
+              explain: "Jamás he fumado. — Я никогда в жизни не курил."
+
+  - id: reacciones
+    kind: dialogue
+    title: "¡Venga ya!"
+    goal: "удивиться, посочувствовать и не поверить рассказчику"
+    version: 2
+    allow: ["alegría"]
+    vocab:
+      - "😕 vaya, hombre [ба́йа о́мбрэ] — вот досада; ну надо же {note: \"Говорят и мужчине, и женщине: сочувствие или досада.\"} :: Vaya, hombre, se ha roto la taza. — Вот досада, чашка разбилась."
+      - "🙄 anda / venga [а́нда, бэ́нга] — да ну!; ну же, давай {note: \"«¡Venga ya!» и «¡Anda ya!» — «да ладно тебе, не верю».\"} :: Anda, dime la verdad. — Ну же, скажи правду."
+      - "📊 resultar [рэсульта́р] — оказаться; получиться :: La cena resultó muy bien. — Ужин удался."
+      - "✨ el milagro [мила́гро] — чудо :: ¡Es un milagro! — Это чудо!"
+      - "🚷 nunca más [ну́нка мас] — никогда больше :: No voy a volver nunca más. — Я больше никогда не вернусь."
+    blocks:
+      - "Очередь Ли. В выходные он готовил на свадьбе."
+      - learn: ["vaya, hombre", "anda / venga"]
+      - choose:
+          title: "Что это значит?"
+          rule: none
+          items:
+            - lines: ["Lucía: He perdido el móvil. — Vaya, hombre."]
+              q: "Что выразил собеседник?"
+              options: "Сочувствие. | Радость. | Недоверие."
+              explain: "Vaya, hombre — «вот незадача»."
+            - lines: ["Diego: He ganado un millón. — ¡Venga ya!"]
+              q: "Что выразил собеседник?"
+              options: "Он не верит. | Он завидует. | Он торопит."
+              explain: "¡Venga ya! — «да ладно тебе»."
+      - learn: [resultar, "el milagro", "nunca más"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "___ que somos vecinos. — Оказывается, мы соседи."
+              options: "Resulta | nunca más | milagro"
+              explain: "resultar — оказаться; получиться."
+            - q: "Aprobó sin estudiar: fue un ___. — Он сдал, не занимаясь: это было чудо."
+              options: "milagro | Venga | Vaya, hombre"
+              explain: "el milagro — чудо."
+            - q: "Le mentí una vez y ___ me creyó. — Я однажды ему соврал, и он больше никогда мне не верил."
+              options: "nunca más | Vaya, hombre | Resulta"
+              explain: "nunca más — никогда больше."
+      - dialogue:
+          id: sopa
+          title: "Суп для невесты"
+          lines:
+            - "Li: El sábado cociné para una boda. ¡Doscientas personas! | В субботу я готовил на свадьбе. Двести человек!"
+            - "Ana: ¡Venga ya! ¿Tú solo? | Да ладно! Один?"
+            - "Li: Con dos compañeros. Yo eché sal en la sopa. Mientras tanto, mi compañero también echó sal. Y luego, el otro. | С двумя коллегами. Я посолил суп. Тем временем посолил коллега. А потом и второй."
+            - "Carlos: ¡Vaya, hombre! | Вот досада!"
+            - "Li: Al probarla, estuve a punto de irme a casa. ¡Era agua de mar! | Когда я его попробовал, то чуть не ушёл домой. Морская вода!"
+            - "Ana: Anda, siempre exageras. | Да ну, вечно ты преувеличиваешь."
+            - "Li: No exagero. Entonces la novia se levantó y todos se callaron. | Не преувеличиваю. И тут невеста встала, и все замолчали."
+            - "Carlos: ¿Y qué dijo? | И что сказала?"
+            - "Li: «Está como la de mi abuela». Resultó que su abuela siempre cocinaba con demasiada sal. ¡La novia acabó llorando de alegría! | «Совсем как у моей бабушки». Оказалось, бабушка всегда пересаливала. Невеста даже расплакалась от радости!"
+            - "Ana: ¡Eso es un milagro! | Это просто чудо!"
+            - "Li: Sí. Pero nunca más echo sal sin preguntar. | Да. Но больше никогда не солю, не спросив."
+      - choose:
+          title: "Что произошло на свадьбе?"
+          source: sopa
+          items:
+            - q: "¿Por qué estaba salada la sopa?"
+              options: "Tres personas echaron sal. | La novia lo pidió. | Li no la probó nunca."
+              explain: "Yo eché sal… mi compañero también echó sal. Y luego, el otro."
+            - q: "¿Por qué le gustó la sopa a la novia?"
+              options: "Le recordaba a su abuela. | Le gusta el mar. | Era amiga de Li."
+              explain: "«Está como la de mi abuela»."
+            - q: "¿Qué ha aprendido Li?"
+              options: "A preguntar antes de echar sal. | A cocinar para doscientas personas. | A hacer sopa sin sal."
+              explain: "Nunca más echo sal sin preguntar."
+      - choose:
+          title: "Как отреагируете?"
+          free: true
+          skill: hilo_relato
+          rule: none
+          items:
+            - lines: ["Tom: ¡He hablado con el rey en el metro!"]
+              q: "Не верьте."
+              options: "¡Venga ya! | ¡Vaya, hombre! | Nunca más."
+              explain: "Недоверие — ¡Venga ya!"
+            - lines: ["Ana: Se me ha caído el móvil al agua."]
+              q: "Посочувствуйте."
+              options: "¡Vaya, hombre! | ¡Es un milagro! | ¡Venga ya, qué bien!"
+              explain: "Досада и сочувствие — ¡Vaya, hombre!"
+            - lines: ["Li: ¿Vas a comer otra vez en ese bar?"]
+              q: "Скажите: больше никогда."
+              options: "¡Nunca más! | ¡No me digas! | ¡Resulta que sí!"
+              explain: "Никогда больше — nunca más."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Оказывается, мы соседи. ___ que somos vecinos."
+              a: "Resulta | Resultó"
+              format: "одно слово"
+              explain: "Resulta que somos vecinos. — Оказывается, мы соседи."
+            - q: "Он сдал, не занимаясь: это было чудо. Aprobó sin estudiar: fue un ___."
+              a: milagro
+              format: "одно слово"
+              explain: "Aprobó sin estudiar: fue un milagro. — Он сдал, не занимаясь: это было чудо."
+            - q: "Я однажды ему соврал, и он больше никогда мне не верил. Le mentí una vez y ___ me creyó."
+              a: "nunca más"
+              format: "выражение: 2 слова"
+              explain: "Le mentí una vez y nunca más me creyó. — Я однажды ему соврал, и он больше никогда мне не верил."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Resulta que somos vecinos."
+              options: "Оказывается, мы соседи. | Мы хотим быть соседями. | Мы раньше были соседями."
+              explain: "Resulta que somos vecinos. — Оказывается, мы соседи."
+              noaudio:
+                q: "Что значит «Resulta que somos vecinos»?"
+                options: "Оказывается, мы соседи. | Мы хотим быть соседями. | Мы раньше были соседями."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "No voy a volver nunca más."
+              ru: "Я больше никогда не вернусь."
+
+  - id: escucha_sustos
+    kind: practice
+    supplemental: true
+    title: "На слух · Что стряслось"
+    goal: "узнать на слух слова о происшествиях и связки рассказа"
+    version: 2
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "¡Venga, que llegamos tarde!"
+              options: "Давай скорее, опаздываем! | Она купила билет не раздумывая. | Потерял ключи? Вот незадача."
+              explain: "¡Venga, que llegamos tarde! — Давай скорее, опаздываем!"
+              noaudio:
+                q: "Что значит «¡Venga, que llegamos tarde!»?"
+                options: "Давай скорее, опаздываем! | Она купила билет не раздумывая. | Потерял ключи? Вот незадача."
+            - say: "Tuvimos que abandonar el hotel de noche."
+              options: "Нам пришлось покинуть отель ночью. | В это мгновение зазвонил телефон. | Он сдал, не занимаясь: это было чудо."
+              explain: "Tuvimos que abandonar el hotel de noche. — Нам пришлось покинуть отель ночью."
+              noaudio:
+                q: "Что значит «Tuvimos que abandonar el hotel de noche»?"
+                options: "Нам пришлось покинуть отель ночью. | В это мгновение зазвонил телефон. | Он сдал, не занимаясь: это было чудо."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Aprobó sin estudiar: fue un milagro."
+              q: "Aprobó sin estudiar: fue un ___."
+              a: milagro
+              format: "одно слово"
+              noaudio:
+                q: "Он сдал, не занимаясь: это было чудо. Aprobó sin estudiar: fue un ___."
+                a: milagro
+                format: "одно слово"
+              explain: "Aprobó sin estudiar: fue un milagro. — Он сдал, не занимаясь: это было чудо."
+            - say: "Todo sucedió muy rápido."
+              q: "Todo ___ muy rápido."
+              a: "sucedió"
+              format: "одно слово"
+              noaudio:
+                q: "Всё произошло очень быстро. Todo ___ muy rápido."
+                a: "sucedió | ocurrió | pasó"
+                format: "одно слово"
+              explain: "Todo sucedió muy rápido. — Всё произошло очень быстро."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "Le mentí una vez y nunca más me creyó."
+              q: "Какое слово прозвучало?"
+              options: "nunca más | abandonar | Al cabo de"
+              noaudio:
+                q: "Я однажды ему соврал, и он больше никогда мне не верил. Le mentí una vez y ___ me creyó."
+                options: "nunca más | abandonar | Al cabo de"
+              explain: "Le mentí una vez y nunca más me creyó. — Я однажды ему соврал, и он больше никогда мне не верил."
+            - say: "Perdí el móvil y encima llovía."
+              q: "Какое слово прозвучало?"
+              options: "y encima | abandonar | sucedió"
+              noaudio:
+                q: "Я потерял телефон, и вдобавок шёл дождь. Perdí el móvil ___ llovía."
+                options: "y encima | abandonar | sucedió"
+              explain: "Perdí el móvil y encima llovía. — Я потерял телефон, и вдобавок шёл дождь."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "¿Has perdido las llaves? Vaya, hombre."
+              options: "Потерял ключи? Вот незадача. | Давай скорее, опаздываем! | Именно тогда пошёл дождь."
+              explain: "¿Has perdido las llaves? Vaya, hombre. — Потерял ключи? Вот незадача."
+              noaudio:
+                q: "Что значит «¿Has perdido las llaves? Vaya, hombre»?"
+                options: "Потерял ключи? Вот незадача. | Давай скорее, опаздываем! | Именно тогда пошёл дождь."
+            - say: "Al cabo de dos meses recibí una carta."
+              options: "Два месяца спустя я получил письмо. | В это мгновение зазвонил телефон. | Он сдал, не занимаясь: это было чудо."
+              explain: "Al cabo de dos meses recibí una carta. — Два месяца спустя я получил письмо."
+              noaudio:
+                q: "Что значит «Al cabo de dos meses recibí una carta»?"
+                options: "Два месяца спустя я получил письмо. | В это мгновение зазвонил телефон. | Он сдал, не занимаясь: это было чудо."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Fue entonces cuando empezó a llover."
+              q: "___ empezó a llover."
+              a: "Fue entonces cuando"
+              format: "выражение: 3 слова"
+              noaudio:
+                q: "Именно тогда пошёл дождь. ___ empezó a llover."
+                a: "Fue entonces cuando"
+                format: "выражение: 3 слова"
+              explain: "Fue entonces cuando empezó a llover. — Именно тогда пошёл дождь."
+            - say: "Compró el billete sin pensarlo dos veces."
+              q: "Compró el billete ___."
+              a: "sin pensarlo dos veces"
+              format: "выражение: 4 слова"
+              noaudio:
+                q: "Она купила билет не раздумывая. Compró el billete ___."
+                a: "sin pensarlo dos veces"
+                format: "выражение: 4 слова"
+              explain: "Compró el billete sin pensarlo dos veces. — Она купила билет не раздумывая."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Apenas he dormido."
+              a: "Apenas he dormido"
+              explain: "Apenas he dormido. — Я почти не спал."
+              noaudio:
+                q: "Напишите по-испански: «Я почти не спал»."
+                a: "Apenas he dormido"
+            - say: "Fue solo un instante."
+              a: "Fue solo un instante"
+              explain: "Fue solo un instante. — Это длилось одно мгновение."
+              noaudio:
+                q: "Напишите по-испански: «Это длилось одно мгновение»."
+                a: "Fue solo un instante"
+
+  - id: nota
+    kind: reading
+    title: "Lo sé todo"
+    goal: "прочитать рассказ, угадать развязку и проверить себя"
+    version: 2
+    blocks:
+      - "В этой истории две части. После первой попробуйте угадать конец."
+      - reading:
+          id: nota1
+          title: "Lo sé todo"
+          text: |
+            El lunes por la mañana Ernesto encontró una nota en su buzón. Era un papel blanco con tres palabras: «Lo sé todo». No había ningún nombre. Ernesto se volvió, miró a la derecha y a la izquierda, se guardó el papel en el bolsillo y subió las escaleras a toda prisa.
+
+            Aquella noche apenas durmió. ¿Quién lo sabía? ¿Y qué sabía? Se puso a hacer una lista. En enero había roto la taza favorita de su mujer y había dicho que había sido el gato. En marzo le había dicho a su jefe que estaba enfermo, pero se había ido al fútbol. Y encima, las flores de doña Carmen no las había roto el viento: había sido él con la bici.
+
+            El martes, sin pensarlo dos veces, se lo contó todo a su mujer. Ella se rio: «Esa taza nunca me gustó». El miércoles habló con su jefe. El jefe se quedó callado un instante y luego sonrió: «Ya lo sé. Yo también estaba en el estadio». El jueves compró flores nuevas para doña Carmen, y ella lo invitó a un café.
+
+            Al cabo de una semana, Ernesto era un hombre nuevo. Ya no tenía secretos y dormía como un niño. Fue entonces cuando alguien llamó a la puerta.
+          translation: |
+            В понедельник утром Эрнесто нашёл в почтовом ящике записку. Белый листок и три слова: «Я всё знаю». Никакого имени. Эрнесто обернулся, посмотрел направо и налево, сунул листок в карман и бегом поднялся по лестнице.
+
+            В ту ночь он почти не спал. Кто это знает? И что именно? Он принялся составлять список. В январе он разбил любимую чашку жены и сказал, что это кот. В марте он сказал начальнику, что болен, а сам ушёл на футбол. И вдобавок цветы доньи Кармен сломал не ветер: это он, велосипедом.
+
+            Во вторник он не раздумывая рассказал всё жене. Она рассмеялась: «Эта чашка мне никогда не нравилась». В среду он поговорил с начальником. Тот на мгновение замолчал, а потом улыбнулся: «Знаю. Я тоже был на стадионе». В четверг он купил донье Кармен новые цветы, и она пригласила его на кофе.
+
+            Неделю спустя Эрнесто был другим человеком. У него больше не было тайн, и спал он как младенец. Именно тогда кто-то постучал в дверь.
+      - choose:
+          title: "Что вы узнали об Эрнесто?"
+          source: nota1
+          items:
+            - q: "¿Por qué durmió mal Ernesto?"
+              options: "Tenía miedo por la nota. | Había mucho ruido. | Había perdido el trabajo."
+              explain: "Aquella noche apenas durmió. ¿Quién lo sabía? ¿Y qué sabía?"
+            - q: "¿Qué había hecho con la taza?"
+              options: "La había roto y no lo había dicho. | La había regalado. | La había comprado."
+              explain: "Había roto la taza favorita de su mujer y había dicho que había sido el gato."
+            - q: "¿Cómo sabía el jefe la verdad?"
+              options: "Había visto a Ernesto en el fútbol. | Había escrito la nota. | Se lo dijo doña Carmen."
+              explain: "«Ya lo sé. Yo también estaba en el estadio»."
+      - compose:
+          title: "Ваша развязка"
+          free: true
+          skill: hilo_relato
+          rule: none
+          items:
+            - q: "Кто написал записку и зачем? Предложите свой конец, две-три фразы."
+              format: "Era… Resultó que…"
+              words: [8, 60]
+              sentences: 2
+              checks:
+                - label: "кто пришёл"
+                  any: [era, fue, "llamó"]
+                - label: "ваша развязка в прошедшем"
+                  re: "\\b(resulto|habia|queria|escribio|dijo|sabia|estaba)\\b"
+              sample: "Era el cartero. Resultó que la nota era para otro vecino y quería pedirle perdón."
+              sample_ru: "Это был почтальон. Оказалось, записка предназначалась другому соседу, и он хотел извиниться."
+      - reading:
+          id: nota2
+          title: "El final"
+          text: |
+            Era Hugo, el hijo de los vecinos, de ocho años, con un cuaderno en la mano.
+
+            —Perdone, ¿usted encontró mi nota? —preguntó—. Es para el colegio. Teníamos que escribir el principio de una historia y dejarlo en un buzón. Ahora tengo que escribir el final, pero no se me ocurre nada. ¿Qué hizo usted al leerla?
+
+            Ernesto se rio hasta llorar. Luego abrió la puerta del todo. «Pasa y siéntate —le dijo—. No te lo vas a creer».
+          translation: |
+            Это был Уго, соседский сын восьми лет, с тетрадью в руке.
+
+            — Простите, это вы нашли мою записку? — спросил он. — Это для школы. Нам надо было написать начало истории и оставить в почтовом ящике. Теперь надо написать конец, а мне ничего не приходит в голову. Что вы сделали, когда её прочитали?
+
+            Эрнесто смеялся до слёз. Потом распахнул дверь. «Заходи и садись, — сказал он. — Ты не поверишь».
+      - choose:
+          title: "А что на самом деле?"
+          source: nota2
+          items:
+            - q: "¿Quién había escrito la nota?"
+              options: "Un niño, para la escuela. | El jefe de Ernesto. | Doña Carmen."
+              explain: "Perdone, ¿usted encontró mi nota? Es para el colegio."
+            - q: "¿Qué necesitaba Hugo?"
+              options: "El final de su historia. | El principio de su historia. | Un cuaderno nuevo."
+              explain: "Ahora tengo que escribir el final, pero no se me ocurre nada."
+            - q: "¿Qué va a hacer Ernesto?"
+              options: "Contarle lo que pasó. | Enfadarse con él. | Escribir otra nota."
+              explain: "«Pasa y siéntate. No te lo vas a creer»."
+      - write:
+          title: "Верните слова истории"
+          free: true
+          skill: hilo_relato
+          rule: none
+          format: "выражение"
+          items:
+            - q: "Durmió muy poco: ___ durmió."
+              a: apenas
+              explain: "Почти не — apenas."
+            - q: "Pasó una semana: ___ una semana, era otro hombre."
+              a: "al cabo de"
+              explain: "Спустя — al cabo de."
+      - choose:
+          title: "Послушайте"
+          free: true
+          skill: al_infinitivo
+          rule: none
+          items:
+            - say: "¿Qué hizo usted al leer la nota?"
+              options: "Что вы сделали, прочитав записку? | Что вы написали в записке? | Зачем вы прочитали записку?"
+              explain: "Al leer — когда прочитали."
+              noaudio:
+                q: "Что значит «¿Qué hizo usted al leer la nota?»?"
+                options: "Что вы сделали, прочитав записку? | Что вы написали в записке? | Зачем вы прочитали записку?"
+
+  - id: repaso_3
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · зять · обед"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Si ves a Lucía, dale recuerdos de mi parte."
+              options: "Если увидишь Лусию, передай ей от меня привет. | На севере Мексики есть пустыни. | Мой отец ждёт выхода на пенсию."
+              explain: "Si ves a Lucía, dale recuerdos de mi parte. — Если увидишь Лусию, передай ей от меня привет."
+              noaudio:
+                q: "Что значит «Si ves a Lucía, dale recuerdos de mi parte»?"
+                options: "Если увидишь Лусию, передай ей от меня привет. | На севере Мексики есть пустыни. | Мой отец ждёт выхода на пенсию."
+            - say: "En el norte de México hay desiertos."
+              options: "На севере Мексики есть пустыни. | Мой зять очень хорошо готовит. | Тогдашние машины были меньше."
+              explain: "En el norte de México hay desiertos. — На севере Мексики есть пустыни."
+              noaudio:
+                q: "Что значит «En el norte de México hay desiertos»?"
+                options: "На севере Мексики есть пустыни. | Мой зять очень хорошо готовит. | Тогдашние машины были меньше."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Встреча проходит в школе. El ___ es en la escuela."
+              a: encuentro
+              format: "одно слово, начинается на «e…»"
+              explain: "El encuentro es en la escuela. — Встреча проходит в школе."
+            - q: "Моя бабушка вдова. Mi abuela es ___."
+              a: viuda
+              format: "одно слово, начинается на «v…»"
+              explain: "Mi abuela es viuda. — Моя бабушка вдова."
+            - q: "Мой зять очень хорошо готовит. Mi ___ cocina muy bien."
+              a: yerno
+              format: "одно слово, начинается на «y…»"
+              explain: "Mi yerno cocina muy bien. — Мой зять очень хорошо готовит."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Mi padre espera la jubilación."
+              ru: "Мой отец ждёт выхода на пенсию."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Тогдашние машины были меньше. Los coches ___ eran más pequeños."
+              a: "de entonces"
+              format: "выражение: 2 слова, начинается на «d…»"
+              explain: "Los coches de entonces eran más pequeños. — Тогдашние машины были меньше."
+            - q: "Кстати, твоя книга у меня. ___, tengo tu libro."
+              a: "A propósito"
+              format: "выражение: 2 слова, начинается на «a…»"
+              explain: "A propósito, tengo tu libro. — Кстати, твоя книга у меня."
+            - q: "В Мексике есть очень древние пирамиды. En México hay ___ muy antiguas."
+              a: "pirámides"
+              format: "одно слово, начинается на «p…»"
+              explain: "En México hay pirámides muy antiguas. — В Мексике есть очень древние пирамиды."
+            - q: "В Мексике и Колумбии дневной обед называется almuerzo. En México y Colombia la comida del mediodía se llama ___."
+              a: almuerzo
+              format: "одно слово, начинается на «a…»"
+              explain: "En México y Colombia la comida del mediodía se llama almuerzo. — В Мексике и Колумбии дневной обед называется almuerzo."
+
+  - id: escribe
+    kind: practice
+    title: "Как рассказать историю"
+    goal: "написать историю из пяти шагов"
+    version: 2
+    allow: [ladrar, libre]
+    blocks:
+      - "У хорошей истории пять шагов. Вот они на примере Тома."
+      - table:
+          id: pasos
+          title: "Пять шагов истории"
+          rows:
+            - ["когда и где", "Una noche volví a casa muy cansado."]
+            - ["как было вокруг", "La puerta estaba abierta y no había luz."]
+            - ["что случилось", "De repente alguien encendió la luz."]
+            - ["что вы сделали", "Me puse a reír y dije una tontería."]
+            - ["чем кончилось", "Al final acabamos cenando juntos."]
+      - sort:
+          title: "Начало, поворот или конец?"
+          skill: hilo_relato
+          rule: pasos
+          groups:
+            начало: ["Un día, hace dos años…", "Era domingo y hacía sol."]
+            поворот: ["De repente oí un golpe.", "Fue entonces cuando lo vi."]
+            конец: ["Al final acabamos riendo.", "Nunca más he vuelto allí."]
+      - write:
+          title: "Сожмите фразы"
+          skill: al_infinitivo
+          rule: none
+          format: "предлог + инфинитив"
+          items:
+            - q: "Cuando abrí la puerta, vi un gato. → ___ la puerta, vi un gato."
+              a: "Al abrir"
+              explain: "Cuando abrí → al abrir."
+            - q: "Salí y no cerré la ventana. → Salí ___ la ventana."
+              a: "sin cerrar"
+              explain: "Не закрыв — sin cerrar."
+            - q: "Primero comimos y luego paseamos. → ___ comer, paseamos."
+              a: "Después de"
+              explain: "Después de comer."
+      - build:
+          title: "Соберите поворот"
+          skill: ponerse_a
+          rule: none
+          items:
+            - es: "En ese instante el perro se puso a ladrar."
+              ru: "В это мгновение собака залаяла."
+              extra: [estuvo]
+      - compose:
+          title: "Ваша история"
+          skill: [hilo_relato, ponerse_a, al_infinitivo]
+          rule: none
+          items:
+            - q: "Напишите забавный или нелепый случай из жизни, 70–100 слов: когда и где · что было вокруг · что вдруг случилось · что вы сделали · чем кончилось. Можно выдумать."
+              format: "Una vez… Era… De repente… Al final…"
+              words: [50, 160]
+              sentences: 5
+              checks:
+                - label: "поворот"
+                  any: ["de repente", entonces, "en ese instante", "en ese momento"]
+                - label: "al, sin, antes de + инфинитив"
+                  re: "\\b(al|sin|antes de|despues de) \\w+(ar|er|ir)\\w*\\b"
+                - label: "начал, чуть не, в итоге"
+                  re: "\\b(se puso a|me puse a|nos pusimos a|a punto de|acab\\w+ \\w+ndo)\\b"
+                - label: "конец"
+                  any: ["al final", "nunca más", "desde entonces", "por suerte"]
+              sample: "Una vez fui a una boda en un pueblo. Hacía mucho calor y yo no conocía a nadie. Al entrar en el restaurante, me senté en la primera mesa libre y me puse a comer. De repente una señora me preguntó: «¿Tú eres amigo del novio?». Le dije que sí. Entonces entraron los novios… ¡y no eran mis amigos! Estuve a punto de salir a toda prisa, pero la señora se murió de risa. Al final acabé bailando con ella."
+              sample_ru: "Однажды я поехал на свадьбу в деревню. Было очень жарко, и я никого не знал. Войдя в ресторан, я сел за первый свободный стол и принялся есть. Вдруг одна дама спросила: «Ты друг жениха?» Я сказал, что да. И тут вошли молодожёны… и это были не мои друзья! Я чуть не сбежал, но дама умирала со смеху. В итоге я с ней танцевал."
+
+  - id: drill
+    kind: practice
+    title: "Историю — по косточкам"
+    goal: "соединить обороты темы с прошедшими временами"
+    version: 2
+    allow: [ex, "marchó"]
+    blocks:
+      - review:
+          title: "Вспомним"
+          skills: [pluscuam, acabar_de]
+          n: 2
+      - choose:
+          title: "Выберите оборот"
+          skill: ponerse_a
+          rule: none
+          items:
+            - q: "Vi a mi ex en la calle y ___ de esconderme."
+              options: "estuve a punto | me puse | acabé"
+              explain: "Чуть не спрятался: estuve a punto de."
+            - q: "Se perdieron en el bosque y ___ durmiendo en el coche."
+              options: "acabaron | se pusieron | estuvieron a punto"
+              explain: "В итоге: acabaron durmiendo."
+            - q: "Cuando ___ a llover, estábamos en la playa."
+              options: "se puso | estuvo | acabó"
+              explain: "Начался дождь: se puso a llover."
+      - write:
+          title: "Одно действие раньше другого"
+          skill: pluscuam
+          rule: none
+          format: "форма глагола"
+          items:
+            - q: "Al llegar a casa, me di cuenta: (perder) ___ las llaves."
+              a: "había perdido"
+              explain: "Потерял раньше: había perdido."
+            - q: "Se rio porque yo (ponerse) ___ los zapatos de mi hermano."
+              a: "me había puesto"
+              explain: "Надел раньше: me había puesto."
+            - q: "Fue entonces cuando (ver, yo) ___ al gato."
+              a: vi
+              explain: "Поворот истории — indefinido."
+      - write:
+          title: "По-испански"
+          skill: al_infinitivo
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Он ушёл, не попрощавшись."
+              a: "Se fue sin despedirse | Él se fue sin despedirse | Salió sin despedirse | Se marchó sin despedirse"
+              explain: "Sin + инфинитив."
+            - q: "Увидев меня, она засмеялась."
+              a: "Al verme(,) se rio | Al verme(,) se puso a reír | Al verme(,) ella se rio | Al verme(,) empezó a reír"
+              explain: "Al verme."
+      - choose:
+          title: "Послушайте"
+          skill: hilo_relato
+          rule: none
+          items:
+            - say: "Al cabo de un rato, nos dimos cuenta de que no era el hotel."
+              options: "Через некоторое время мы поняли, что это не отель. | Мы сразу поняли, что это не тот отель. | Через некоторое время мы нашли отель."
+              explain: "Al cabo de un rato — спустя некоторое время."
+              noaudio:
+                q: "Что значит «Al cabo de un rato, nos dimos cuenta de que no era el hotel»?"
+                options: "Через некоторое время мы поняли, что это не отель. | Мы сразу поняли, что это не тот отель. | Через некоторое время мы нашли отель."
+            - say: "Ni siquiera se dio cuenta del error."
+              options: "Он даже не заметил ошибки. | Он сразу заметил ошибку. | Он едва не сделал ошибку."
+              explain: "Ni siquiera — даже не."
+              noaudio:
+                q: "Что значит «Ni siquiera se dio cuenta del error»?"
+                options: "Он даже не заметил ошибки. | Он сразу заметил ошибку. | Он едва не сделал ошибку."
+      - build:
+          title: "Соберите фразу"
+          skill: hilo_relato
+          rule: none
+          items:
+            - es: "Perdí el tren y encima se me rompió el paraguas."
+              ru: "Я опоздал на поезд, и вдобавок у меня сломался зонт."
+              extra: [apenas]
+
+  - id: repaso_4
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · торт · мадридец"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "El mundo hispano es muy grande."
+              options: "Испаноязычный мир очень большой. | Мой лучший друг мадридец, он родился в центре. | В Аргентине мы ели вкуснейший шоколадный торт."
+              explain: "El mundo hispano es muy grande. — Испаноязычный мир очень большой."
+              noaudio:
+                q: "Что значит «El mundo hispano es muy grande»?"
+                options: "Испаноязычный мир очень большой. | Мой лучший друг мадридец, он родился в центре. | В Аргентине мы ели вкуснейший шоколадный торт."
+            - say: "Mis bisabuelos emigraron a Argentina."
+              options: "Мои прадедушка с прабабушкой эмигрировали в Аргентину. | Паэлья — традиционное блюдо Валенсии. | Мой лучший друг мадридец, он родился в центре."
+              explain: "Mis bisabuelos emigraron a Argentina. — Мои прадедушка с прабабушкой эмигрировали в Аргентину."
+              noaudio:
+                q: "Что значит «Mis bisabuelos emigraron a Argentina»?"
+                options: "Мои прадедушка с прабабушкой эмигрировали в Аргентину. | Паэлья — традиционное блюдо Валенсии. | Мой лучший друг мадридец, он родился в центре."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "В Аргентине мы ели вкуснейший шоколадный торт. En Argentina comimos una ___ de chocolate riquísima."
+              a: torta
+              format: "одно слово, начинается на «t…»"
+              explain: "En Argentina comimos una torta de chocolate riquísima. — В Аргентине мы ели вкуснейший шоколадный торт."
+            - q: "Мой лучший друг мадридец, он родился в центре. Mi mejor amigo es ___, nació en el centro."
+              a: "madrileño"
+              format: "одно слово, начинается на «m…»"
+              explain: "Mi mejor amigo es madrileño, nació en el centro. — Мой лучший друг мадридец, он родился в центре."
+            - q: "Остальные из группы остались до трёх. El ___ de la clase se quedó hasta las tres."
+              a: resto
+              format: "одно слово, начинается на «r…»"
+              explain: "El resto de la clase se quedó hasta las tres. — Остальные из группы остались до трёх."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Паэлья — традиционное блюдо Валенсии. La paella es un plato ___ de Valencia."
+              a: "típico"
+              format: "одно слово, начинается на «t…»"
+              explain: "La paella es un plato típico de Valencia. — Паэлья — традиционное блюдо Валенсии."
+
+  - id: mision
+    kind: practice
+    title: "La peor anécdota"
+    goal: "рассказать свой случай и поддержать чужой рассказ"
+    version: 2
+    allow: ["encerré", "encerró", "vagón"]
+    blocks:
+      - mission:
+          id: concurso
+          title: "Худшая история вечера"
+          text: "В баре конкурс: побеждает самая нелепая история. С вами за столиком Карлос. Сначала послушайте его, потом расскажите свою. Ваша история такая: в самолёте вы сели не на своё место, заснули и проснулись в Риме, а летели в Париж."
+      - chat:
+          id: carlos
+          title: "За столиком"
+          with: "Carlos"
+          skill: hilo_relato
+          turns:
+            - say: "¿Sabes? Una vez me encerré en el baño de un tren. ¡Tres horas! | Знаешь? Однажды я заперся в туалете поезда. На три часа!"
+              task: "Удивитесь."
+              choose: "¡No me digas! | ¡Nunca más! | Al cabo de tres horas."
+              explain: "Удивление — ¡No me digas!"
+            - say: "Y encima, tenía la maleta en otro vagón. | И вдобавок чемодан был в другом вагоне."
+              task: "Посочувствуйте."
+              choose: "¡Vaya, hombre! | ¡Qué bien! | ¡Es un milagro!"
+              explain: "Сочувствие — ¡Vaya, hombre!"
+            - say: "Al final me abrió una niña de seis años. Venga, ahora tú. ¿Qué te pasó? | В итоге мне открыла девочка шести лет. Давай, теперь ты. Что с тобой случилось?"
+              task: "Начните с самого странного: однажды вы проснулись в Риме."
+              write: "Me desperté en Roma | ¡Me desperté en Roma! | Un día me desperté en Roma | Una vez me desperté en Roma"
+              format: "одна фраза"
+            - say: "¡Venga ya! ¿Y adónde ibas? | Да ладно! А куда ты летел?"
+              build: "Iba a París y me senté sin mirar el billete."
+              ru: "Я летел в Париж и сел, не посмотрев на билет."
+              extra: [mirando]
+            - say: "¿Y no te diste cuenta en todo el viaje? | И за всю дорогу ничего не показалось странным?"
+              task: "Скажите, что вы спали и ничего не слышали."
+              write: "No, estaba dormido | No, dormía y no oí nada | No, me dormí y no oí nada | No, estaba dormida | No, estaba durmiendo"
+              format: "No, …"
+            - say: "¿Y qué hiciste al salir del avión? | И что было после выхода из самолёта?"
+              task: "Придумайте, что вы сделали и чем всё кончилось."
+              compose:
+                format: "Me puse a… y acabé…"
+                words: [5, 45]
+                checks:
+                  - label: "начал или в итоге"
+                    re: "\\b(me puse a|acab\\w+|estuve a punto|al final)\\b"
+                sample: "Me puse a reír, comí una pizza enorme y acabé pasando el fin de semana en Roma."
+                sample_ru: "Я расхохотался, съел огромную пиццу и в итоге провёл выходные в Риме."
+            - say: "¡Has ganado! La mía es una tontería al lado de la tuya. | Победа твоя! Моя история — ерунда рядом с твоей."
+      - compose:
+          title: "Сообщение друзьям"
+          free: true
+          skill: [hilo_relato, al_infinitivo]
+          rule: none
+          items:
+            - q: "Перескажите друзьям историю Карлоса или свою, 60–90 слов. Начните с фразы, после которой захочется читать дальше."
+              format: "No os lo vais a creer: …"
+              words: [40, 150]
+              sentences: 4
+              checks:
+                - label: "завязка: когда и где"
+                  any: ["una vez", "un día", ayer, "el año pasado", hace]
+                - label: "al, sin, antes de + инфинитив"
+                  re: "\\b(al|sin|antes de|despues de) \\w+(ar|er|ir)\\w*\\b"
+                - label: "поворот или конец"
+                  any: ["de repente", entonces, "al final", "y encima", "al cabo de", "resultó"]
+              sample: "No os lo vais a creer: una vez Carlos se encerró en el baño de un tren. Al entrar, cerró la puerta y se rompió la llave. Se puso a gritar, pero nadie lo oía. Y encima, su maleta estaba en otro vagón. Al cabo de tres horas, una niña de seis años abrió la puerta sin decir nada. Carlos acabó comprándole un helado."
+              sample_ru: "Вы не поверите: однажды Карлос заперся в туалете поезда. Войдя, он закрыл дверь, и ключ сломался. Он принялся кричать, но никто его не слышал. И вдобавок чемодан был в другом вагоне. Через три часа девочка шести лет молча открыла дверь. В итоге Карлос купил ей мороженое."
+
+  - id: quiz
+    kind: quiz
+    title: "Тест: No te lo vas a creer"
+    goal: "проверить цели темы: сжать фразы, рассказать историю, отреагировать"
+    version: 2
+    check: soft
+    blocks:
+      - "Это тест по теме «No te lo vas a creer»: пятнадцать заданий."
+      - cando:
+          - "рассказать случай: Al abrir la puerta, vi…"
+          - "сказать «начал», «чуть не», «в итоге»: me puse a, estuve a punto de, acabé riendo"
+          - "связать рассказ: mientras tanto, al cabo de, y encima"
+          - "отреагировать: ¡No me digas!, ¡Vaya, hombre!"
+      - write:
+          title: "Диктант"
+          skill: al_infinitivo
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Al volver a casa, oí un golpe en la cocina."
+              a: "Al volver a casa, oí un golpe en la cocina"
+              explain: "Al volver a casa, oí un golpe en la cocina. — Вернувшись домой, я услышал стук на кухне."
+              noaudio:
+                q: "Напишите по-испански: «Вернувшись домой, я услышал стук на кухне»."
+                a: "Al volver a casa, oí un golpe en la cocina"
+      - choose:
+          title: "Послушайте"
+          rule: none
+          items:
+            - say: "Estuve a punto de perder el avión."
+              options: "Я чуть не опоздал на самолёт. | Я опоздал на самолёт. | Я ждал самолёт."
+              explain: "Estuve a punto de — чуть не."
+              noaudio:
+                q: "Что значит «Estuve a punto de perder el avión»?"
+                options: "Я чуть не опоздал на самолёт. | Я опоздал на самолёт. | Я ждал самолёт."
+              skill: ponerse_a
+            - say: "Lo dijo en broma, pero ella se enfadó."
+              options: "Он сказал это в шутку, а она рассердилась. | Он пошутил, и она рассмеялась. | Она сказала это всерьёз, и он рассердился."
+              explain: "En broma — в шутку."
+              noaudio:
+                q: "Что значит «Lo dijo en broma, pero ella se enfadó»?"
+                options: "Он сказал это в шутку, а она рассердилась. | Он пошутил, и она рассмеялась. | Она сказала это всерьёз, и он рассердился."
+              skill: bromas
+            - say: "Ni siquiera me dio las gracias."
+              options: "Он даже не сказал мне спасибо. | Он сразу меня поблагодарил. | Я даже не поблагодарил его."
+              explain: "Ni siquiera — даже не."
+              noaudio:
+                q: "Что значит «Ni siquiera me dio las gracias»?"
+                options: "Он даже не сказал мне спасибо. | Он сразу меня поблагодарил. | Я даже не поблагодарил его."
+              skill: hilo_relato
+      - write:
+          title: "Вставьте форму"
+          rule: none
+          format: "форма глагола"
+          items:
+            - q: "Al (ver) ___ la nota, se puso nervioso."
+              a: ver
+              explain: "После al — инфинитив."
+              skill: al_infinitivo
+            - q: "Vio al perro y (ponerse) ___ a correr."
+              a: "se puso"
+              explain: "Вдруг начал: se puso a."
+              skill: ponerse_a
+            - q: "Llegamos tarde y acabamos (cenar) ___ en un bar."
+              a: cenando
+              explain: "Acabar + герундий."
+              skill: ponerse_a
+      - write:
+          title: "Скажите по-испански"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Мне ничего не приходит в голову."
+              a: "No se me ocurre nada | A mí no se me ocurre nada"
+              explain: "Se me ocurre."
+              skill: bromas
+            - q: "Он вышел, не закрыв дверь."
+              a: "Salió sin cerrar la puerta | Él salió sin cerrar la puerta | Se fue sin cerrar la puerta"
+              explain: "Sin + инфинитив."
+              skill: al_infinitivo
+      - build:
+          title: "Соберите фразу"
+          skill: hilo_relato
+          rule: none
+          items:
+            - es: "Al cabo de una semana recibimos una carta."
+              ru: "Через неделю мы получили письмо."
+              extra: [apenas]
+    quiz:
+      - q: "Una vez ___ la cena, salimos a pasear."
+        options: "terminada | terminado | terminando"
+        explain: "La cena → terminada."
+        skill: al_infinitivo
+      - q: "Cantó delante de todos muy mal: hizo el ___."
+        options: "ridículo | milagro | golpe"
+        explain: "Hacer el ridículo — выставить себя на посмешище."
+        skill: bromas
+      - q: "Yo hacía la cena. ___, él veía la tele."
+        options: "Mientras tanto | Sin pensarlo dos veces | Nunca más"
+        explain: "Тем временем — mientras tanto."
+        skill: hilo_relato
+      - q: "«Me volví». Что сделал рассказчик?"
+        options: "Обернулся. | Вернулся домой. | Сошёл с ума."
+        explain: "Volverse — обернуться."
+        skill: hilo_relato
+      - q: "— He encontrado mil euros en la calle. — ¡Venga ya!"
+        options: "Я тебе не верю. | Мне тебя жаль. | Пойдём скорее."
+        explain: "¡Venga ya! — недоверие."
+        skill: bromas

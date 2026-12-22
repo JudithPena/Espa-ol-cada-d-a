@@ -61,6 +61,7 @@ FEATURES = {
     "superlative": "абсолютная степень на -ísimo (carísimo, riquísimo, facilísimo)",
     # B1
     "clitics": "местоимения, слитые с инфинитивом, герундием и императивом (contarte, diciéndolo, dímelo)",
+    "participle_agreement": "согласованное причастие (terminada la cena, está cerrada, son conocidos)",
     "future": "futuro simple (hablaré, tendrá, habrá)",
     "subjunctive": "presente de subjuntivo и отрицательный императив (hable, tengas, no corras)",
     "imperfect_subjunctive": "imperfecto de subjuntivo на -ra (fuera, pudiera, quisiera)",
