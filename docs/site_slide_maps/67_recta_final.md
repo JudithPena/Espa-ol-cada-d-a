@@ -330,7 +330,7 @@
 ## Урок `recta_final/fin` — «¡Enhorabuena! Уровень B1»
 
 - **Цель:** увидеть, чему вы научились на уровне B1, и выбрать, что делать дальше.
-- **Длина:** 12 шагов, около 5 минут. **Новая лексика:** paso a paso, ¡quién lo diría!.
+- **Длина:** 13 шагов, около 5 минут. **Новая лексика:** paso a paso, ¡quién lo diría!.
 - **Интерактив:** выбор 4, ввод 3, пары 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 3 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
@@ -341,11 +341,12 @@
 | 4 | M: пары | Найдите пары по памяти: 2 пар (paso a paso — шаг за шагом…) | — |
 | 5 | C~: выбор на слух | на слух «¡Quién lo diría!» → Кто бы мог подумать! | — |
 | 6 | C~: выбор на слух | на слух «Vamos paso a paso.» → Идём шаг за шагом. | — |
-| 7 | T: cando + list |  | — |
+| 7 | T: cando |  | — |
 | 8 | I: ввод | ¿Ya hablas español? ___Ты уже говоришь по-испански? Кто бы … → ¡quién lo diría! | — |
-| 9 | C: выбор | Vecino: Dicen que ya habla usted español. → ¡Quién lo diría! Paso a paso. | — |
-| 10 | C: выбор | Señora: ¿Necesita usted algo? → No, gracias. Pero vuelva mañana. | — |
-| 11 | I: ввод | Идём шаг за шагом. Vamos ___ a paso. → paso | — |
-| 12 | I: ввод | Дон Антонио танцует. Кто бы мог подумать! Don Antonio baila… → Quién | — |
+| 9 | T: header + list | Что дальше? | — |
+| 10 | C: выбор | Dicen que ya habla usted español. → ¡Quién lo diría! Paso a paso. | — |
+| 11 | C: выбор | ¿Necesita usted algo? → No, gracias. Pero vuelva mañana. | — |
+| 12 | I: ввод | Идём шаг за шагом. Vamos ___ a paso. → paso | — |
+| 13 | I: ввод | Дон Антонио танцует. Кто бы мог подумать! Don Antonio baila… → Quién | — |
 
-Сигнатура: `T(text) W×2 M C~×2 T(cando+list) I C×2 I×2`
+Сигнатура: `T(text) W×2 M C~×2 T(cando) I T(header+list) C×2 I×2`
