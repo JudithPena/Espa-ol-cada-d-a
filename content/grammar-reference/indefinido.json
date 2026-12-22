@@ -1,10 +1,236 @@
 {
- "id":"indefinido","category":"tenses","title":"Pretérito Indefinido","subtitle":"Простое прошедшее · событие или ограниченный период","units":[58,59,62,64],
- "blocks":[
-  {"id":"regular","title":"1. Правильные глаголы","type":"paradigm","tense":"indefinido","verbs":["hablar","comer","vivir"],"labels":["-ar · hablar","-er · comer","-ir · vivir"],"note":"Окончания -er и -ir полностью совпадают. В правильных формах yo и él / ella / usted ударение на окончании: hablé, habló; comí, comió."},
-  {"id":"spelling","title":"2. Орфография в yo: -car, -gar, -zar","type":"table","columns":["Тип","Изменение перед -é","Примеры"],"rows":[["-car","c → qu",{"es":"buscar → busqué · sacar → saqué · tocar → toqué","special":true}],["-gar","g → gu",{"es":"llegar → llegué · pagar → pagué · jugar → jugué","special":true}],["-zar","z → c",{"es":"empezar → empecé · cruzar → crucé · almorzar → almorcé","special":true}]],"note":"Это орфографическое изменение в первом лице ед. числа, чтобы сохранить произношение согласного."},
-  {"id":"stems","title":"3. Отклоняющиеся глаголы на -ir","type":"table","columns":["Тип","3-е лицо ед. / мн.","Глаголы"],"rows":[["e → i",{"es":"pidió · pidieron","special":true},{"es":"pedir, repetir, servir, seguir, sentir, preferir, mentir, vestirse, elegir, reírse"}],["o → u",{"es":"durmió · durmieron","special":true},{"es":"dormir · morir → murió / murieron","ru":"спать · умирать"}]],"note":"Изменение e → i или o → u только в третьем лице у этих глаголов. Reír: rio, rieron (без тильды в rio по действующей орфографии)."},
-  {"id":"markers","title":"4. Маркеры времени","type":"table","columns":["По-испански","Перевод"],"rows":[[{"es":"ayer / anteayer"},"вчера / позавчера"],[{"es":"anoche"},"вчера вечером, прошлой ночью"],[{"es":"el lunes / el año pasado"},"в понедельник / в прошлом году"],[{"es":"la semana pasada"},"на прошлой неделе"],[{"es":"en 1995 / en mayo"},"в 1995 / в мае"],[{"es":"hace tres años"},"три года назад"],[{"es":"una vez / dos veces"},"однажды / дважды"],[{"es":"veinte años / de repente"},"двадцать лет (закрытый срок) / вдруг"]],"note":"Ориентиры на ограниченную рамку, не абсолютные правила: Ayer hacía frío — вчера было холодно (фон); Viví allí veinte años — прожил там двадцать лет (срок завершён)."},
-  {"id":"irregular","title":"5. Основные неправильные глаголы A–Z","type":"verbs","wide":true,"tense":"indefinido","verbs":["andar","caber","conducir","dar","decir","estar","haber","hacer","ir","leer","oír","poder","poner","producir","querer","saber","ser","tener","traducir","traer","venir","ver"],"note":"У сильных основ (tuv-, hic-/hiz-, pud-, pus-, vin-, dij- и др.) окончания -e, -iste, -o, -imos, -isteis, -ieron без тильды в yo и él. После j — -eron: dijeron, trajeron, condujeron. Dar и ver: di/dio, vi/vio без тильды. Ser и ir совпадают. Hubo — безличная форма, только 3-е лицо ед. числа."}
- ]
+ "kind": "tense",
+ "id": "indefinido",
+ "title": "Pretérito indefinido",
+ "example": [
+  "Ayer trabajé en casa.",
+  "Вчера я работал дома."
+ ],
+ "when": "Вчера, в прошлом году",
+ "units": [
+  58,
+  59,
+  62,
+  64
+ ],
+ "lead": "Pretérito indefinido рассказывает, что произошло и закончилось. Период, о котором вы говорите, уже прошёл.",
+ "uses": [
+  [
+   "Событие в прошлом",
+   "Ayer trabajé en casa.",
+   "Вчера я работал дома."
+  ],
+  [
+   "События друг за другом",
+   "Llegué a casa, cené y leí un poco.",
+   "Я пришёл домой, поужинал и немного почитал."
+  ],
+  [
+   "Срок, который закончился",
+   "Viví allí veinte años.",
+   "Я прожил там двадцать лет."
+  ]
+ ],
+ "markers": [
+  [
+   "ayer",
+   "вчера"
+  ],
+  [
+   "anteayer",
+   "позавчера"
+  ],
+  [
+   "anoche",
+   "вчера вечером"
+  ],
+  [
+   "la semana pasada",
+   "на прошлой неделе"
+  ],
+  [
+   "el año pasado",
+   "в прошлом году"
+  ],
+  [
+   "en 1995",
+   "в 1995 году"
+  ],
+  [
+   "hace tres años",
+   "три года назад"
+  ],
+  [
+   "de repente",
+   "вдруг"
+  ]
+ ],
+ "markersNote": "Это подсказки, а не строгое правило. После ayer бывает и описание: Ayer hacía frío.",
+ "form": {
+  "text": "Уберите **-ar**, **-er** или **-ir** и добавьте окончание. У глаголов на -er и -ir окончания одинаковые.",
+  "verbs": [
+   "hablar",
+   "comer",
+   "vivir"
+  ],
+  "note": "Знак ударения меняет смысл: hablo значит «я говорю», а habló значит «он или она говорил(а)»."
+ },
+ "groups": [
+  {
+   "id": "stem",
+   "title": "Другая основа",
+   "sample": "tuve, hice, dije",
+   "text": "У этих глаголов своя основа и свои окончания: -e, -iste, -o, -imos, -isteis, -ieron. Знака ударения в них нет.",
+   "model": "tener",
+   "lists": [
+    {
+     "title": "В основе u",
+     "verbs": [
+      "tener",
+      "estar",
+      "poder",
+      "poner",
+      "saber",
+      "andar",
+      "caber",
+      "haber",
+      "proponer",
+      "suponer"
+     ]
+    },
+    {
+     "title": "В основе i",
+     "verbs": [
+      "hacer",
+      "querer",
+      "venir",
+      "satisfacer"
+     ]
+    },
+    {
+     "title": "В основе j",
+     "verbs": [
+      "decir",
+      "traer",
+      "conducir",
+      "traducir",
+      "producir"
+     ]
+    }
+   ],
+   "note": "У глаголов с j окончание -eron: dijeron, trajeron. У hacer в третьем лице пишется z: hizo."
+  },
+  {
+   "id": "short",
+   "title": "Короткие формы",
+   "sample": "fui, di, vi",
+   "text": "У ser и ir формы одинаковые. Смысл понятен из фразы: Fui al cine значит «я ходил в кино».",
+   "table": [
+    "ser",
+    "dar",
+    "ver"
+   ],
+   "headings": [
+    "ser, ir",
+    "dar",
+    "ver"
+   ],
+   "note": "Эти формы пишутся без знака ударения."
+  },
+  {
+   "id": "third",
+   "title": "Гласная в третьем лице",
+   "sample": "pidió, durmió",
+   "text": "У части глаголов на -ir гласная меняется только в формах él и ellos: e на i, o на u.",
+   "model": "pedir",
+   "person": 2,
+   "lists": [
+    {
+     "title": "e → i",
+     "verbs": [
+      "pedir",
+      "repetir",
+      "servir",
+      "seguir",
+      "conseguir",
+      "sentir",
+      "preferir",
+      "mentir",
+      "vestirse",
+      "elegir",
+      "corregir",
+      "reírse",
+      "freír"
+     ]
+    },
+    {
+     "title": "o → u",
+     "verbs": [
+      "dormir",
+      "morir"
+     ]
+    }
+   ],
+   "note": "Rio и frio пишутся без знака ударения."
+  },
+  {
+   "id": "y",
+   "title": "Появляется y",
+   "sample": "leyó, oyó, construyó",
+   "text": "Между гласными вместо i пишется y в формах él и ellos: leyó, leyeron.",
+   "model": "leer",
+   "person": 2,
+   "lists": [
+    {
+     "verbs": [
+      "leer",
+      "oír",
+      "caer",
+      "construir",
+      "incluir",
+      "huir"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spelling",
+   "title": "Написание в форме yo",
+   "sample": "busqué, llegué, empecé",
+   "text": "Перед é меняется буква, чтобы звук остался прежним. Дальше всё обычно: buscaste, buscó.",
+   "lists": [
+    {
+     "title": "c → qu",
+     "verbs": [
+      "buscar",
+      "sacar",
+      "tocar"
+     ]
+    },
+    {
+     "title": "g → gu",
+     "verbs": [
+      "llegar",
+      "pagar",
+      "jugar"
+     ]
+    },
+    {
+     "title": "z → c",
+     "verbs": [
+      "empezar",
+      "comenzar",
+      "cruzar",
+      "almorzar"
+     ]
+    }
+   ]
+  }
+ ],
+ "mistake": {
+  "wrong": "Ayer tení un problema.",
+  "right": "Ayer tuve un problema.",
+  "ru": "Вчера у меня была проблема.",
+  "why": "У tener в этом времени другая основа: tuv-."
+ }
 }

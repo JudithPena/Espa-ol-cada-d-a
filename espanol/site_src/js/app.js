@@ -38,7 +38,7 @@ function dataValidate(ref, value) {
     const expected = LESSONS.filter(L => L._data?.url === ref.url).map(L => L.id);
     valid &&= array(value.lessons) && value.lessons.length === expected.length && value.lessons.every((L, i) => L.id === expected[i] && array(L.words) && array(L.blocks) && array(L.quiz) && array(L.sentences));
   } else if (ref.kind === "grammar") valid &&= COURSE.grammar.some(u => u.id === value.id && u._data?.url === ref.url) && array(value.sections) && array(value.exercises) && value.exercises.every(g => array(g.questions));
-  else if (ref.kind === "reference") valid &&= array(value.cards) && array(value.categories) && array(value.people) && value.people.length === 6 && value.verbs && value.tenseNames && value.cards.every(c=>typeof c.id === "string" && array(c.blocks));
+  else if (ref.kind === "reference") valid &&= array(value.cards) && array(value.verbGroups) && array(value.people) && value.people.length === 6 && value.verbs && value.tenseNames && value.cards.every(c=>typeof c.id === "string" && (array(c.groups) || array(c.sides)));
   else if (ref.kind === "text") valid &&= array(value.blocks) && value.blocks.length > 0;
   else if (ref.kind === "video") valid &&= array(value.segments) && (!value.interactive ||
     (array(value.player?.cues) && (typeof value.player.src === "string" ||
@@ -448,9 +448,8 @@ document.addEventListener("click", e => {
   if ("refreshData" in d) return location.reload();
   if (d.tab) dataLeave();
   if ("refOpen" in d) { dataLeave();return refGo(d.refOpen); }
-  if ("refJump" in d) return refJump(d.refJump);
-  if ("refFull" in d) return refFullScreen(el);
-  if ("refPrint" in d) return window.print();
+  if (d.refTense) return refShowTense(d.refTense);
+  if ("refPrint" in d) return refPrintPage();
   if (d.bookJump) return el.classList.contains("book-term-link") ? bookPopover(el, d.bookJump) : bookJump(d.bookJump);
   if ("bookCopy" in d) return bookCopyBlock(el);
   if (d.bookRate != null) return bookSetAudioRate(el);
@@ -638,7 +637,6 @@ document.addEventListener("click", e => {
 });
 document.addEventListener("input", e => {
   if (e.target.id === "ref-search") { refQuery=e.target.value;return refFilter(); }
-  if (e.target.id === "ref-person") return refChangePerson(e.target.value);
   if (e.target.dataset.ggap != null && G) {
     const response = gResponse(G.steps[G.at]);
     if (!response.checked) {

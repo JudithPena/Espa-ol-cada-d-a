@@ -1,130 +1,205 @@
-/* Read-only reference: the course state/XP/access rules are not part of this module. */
+/* Справочник грамматики: только чтение. Прогресс, замки и оценки сюда не входят.
+   Адреса: #grammar-reference, /presente (время), /ser-o-estar (сравнение), /verbos (все глаголы), /verbo-querer. */
 const refData = () => COURSE.grammarReference || {};
 const refAvailable = () => !!(refData().available || refData().cards?.length);
-let refPerson = 0, refQuery = "";
-try { const n = Number(localStorage.getItem("ecd-reference-person")); if (Number.isInteger(n) && n >= 0 && n < 6) refPerson = n; } catch (_) {}
+let refQuery = "", refTense = "presente";
 const refNormalize = s => String(s ?? "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim();
 const refMatches = (text, query) => refNormalize(text).includes(refNormalize(query));
 const refCard = () => refData().cards?.find(c => c.id === view.reference);
-const REF_PRONOUNS = ["me","te","se","nos","os","se"];
-function refForm(verb, tense, person, allImpersonal = false, data = refData()) {
-  const v = data.verbs?.[verb]; if (!v) return null;
-  if (v.impersonal) {
-    if (!allImpersonal && person !== 2) return null;
-    const es=v[tense]?.[0];return es?{es, parts:[[es,"special"]]}:null;
-  }
-  if (verb === "haber-aux") { const es = v.presente[person]; return {es,parts:[[es,"special"]]}; }
-  const reflexive = verb.endsWith("se"), inf = reflexive ? verb.slice(0,-2) : verb;
-  const ending = inf.slice(-2).replace("ír","ir"), stem = inf.slice(0,-2);
-  const prefix = reflexive ? REF_PRONOUNS[person] + " " : "";
+const refVerbId = () => { const v = String(view.reference || ""); return v.startsWith("verbo-") && refIsVerb(v.slice(6)) ? v.slice(6) : null; };
+const refIsVerb = v => v !== "haber-aux" && Object.hasOwn(refData().verbs || {}, v);
+const refVerbs = () => Object.keys(refData().verbs).filter(refIsVerb);
+const REF_PRONOUNS = ["me", "te", "se", "nos", "os", "se"];
+
+/* Чем форма отличается от обычной: выделяем только изменившиеся буквы, а у коротких слов — всё слово. */
+function refDiff(normal, form, letters = false) {
+  let a = 0, z = 0;
+  while (a < normal.length && a < form.length && normal[a] === form[a]) a++;
+  if (a < 2 && !letters) return [[form, "special"]];
+  while (z < normal.length - a && z < form.length - a && normal[normal.length - 1 - z] === form[form.length - 1 - z]) z++;
+  let end = form.length - z;
+  const mid = form.slice(a, end), next = form[end];
+  if ((mid === "i" && next === "e") || (mid === "z" && next === "c")) end++;
+  return [[form.slice(0, a), "plain"], [form.slice(a, end), "special"], [form.slice(end), "plain"]].filter(p => p[0]);
+}
+function refForm(verb, tense, person, data = refData()) {
+  const v = data.verbs?.[verb];
+  if (!v) return null;
+  if (v.impersonal) return person === 2 ? {es: v[tense][0], parts: [[v[tense][0], "special"]]} : null;
+  if (verb === "haber-aux") return {es: v.presente[person], parts: [[v.presente[person], "plain"]]};
+  const reflexive = verb.endsWith("se"), inf = reflexive ? verb.slice(0, -2) : verb;
+  const ending = inf.slice(-2).replace("ír", "ir"), stem = inf.slice(0, -2), prefix = reflexive ? REF_PRONOUNS[person] + " " : "";
+  const lead = prefix ? [[prefix, "plain"]] : [];
   if (tense === "perfecto") {
-    const aux = data.verbs["haber-aux"].presente[person];
-    const suffix = ending === "ar" ? "ado" : "ido", part = v.part || stem + suffix;
-    const parts = [[prefix + aux + " ", "plain"]];
-    if (refNormalize(part) === refNormalize(stem + suffix)) parts.push([part.slice(0,-3),"plain"],[part.slice(-3),"ending"]);
-    else parts.push([part,"special"]);
-    return {es:prefix + aux + " " + part,parts};
+    const aux = data.verbs["haber-aux"].presente[person] + " ", normal = stem + (ending === "ar" ? "ado" : "ido"), part = v.part || normal;
+    const parts = part === normal ? [[stem, "plain"], [part.slice(stem.length), "ending"]] : [[part, "special"]];
+    return {es: prefix + aux + part, parts: [...lead, [aux, "plain"], ...parts]};
   }
-  const suffix = data.regularEndings?.[tense]?.[ending]?.[person];
-  if (!suffix) {const es=v[tense]?.[person];return es?{es,parts:[[es,"special"]]}:null;}
-  const normal = stem + suffix, form = v[tense]?.[person] || normal;
-  const parts = [[prefix,"plain"]];
-  if (form === normal) parts.push([stem,"plain"],[suffix,"ending"]);
-  else if (form.endsWith(suffix)) parts.push([form.slice(0,-suffix.length),"special"],[suffix,"ending"]);
-  else parts.push([form,"special"]);
-  return {es:prefix + form,parts};
+  const suffix = data.regularEndings[tense][ending][person], normal = stem + suffix, form = v[tense]?.[person] || normal;
+  if (form === normal) return {es: prefix + form, parts: [...lead, [stem, "plain"], [suffix, "ending"]]};
+  // Своя основа прошедшего (tuve, hizo, dijeron): выделяем основу, окончания у всех таких глаголов общие.
+  const strong = tense === "indefinido" && !/[éí]$/.test(v[tense][0]) && v[tense][0].endsWith("e") && data.strongEndings[person];
+  if (strong) { const tail = form.endsWith(strong) ? strong : "eron"; return {es: prefix + form, parts: [...lead, [form.slice(0, -tail.length), "special"], [tail, "plain"]]}; }
+  return {es: prefix + form, parts: [...lead, ...(v.group === "whole" ? [[form, "special"]] : refDiff(normal, form, v.group === "vowel"))]};
 }
-function refTextParts(parts) {
-  return parts.map(([text,kind]) => {
-    const highlighted = esc(text).replace(/[áéíóúÁÉÍÓÚ]/g, c=>`<span class="ref-accent">${c}</span>`);
-    return kind === "plain" ? highlighted : `<span class="ref-${esc(kind)}">${highlighted}</span>`;
-  }).join("");
-}
+// Окончание вроде «-ado» не отрываем от дефиса при переносе строки.
+const refText = s => esc(s).replace(/(^|[\s*(])(-[a-záéíóú]+)/g, '$1<span class="ref-nb">$2</span>').replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+const refParts = parts => parts.map(([text, kind]) => kind === "plain" ? esc(text) : `<span class="ref-${kind}">${esc(text)}</span>`).join("");
+/* Нажатие на испанский текст произносит его; без записи и голоса в браузере остаётся обычный текст. */
 function refSpeak(text, markup = null) {
-  const exact = !!audioId(text), possible = exact || canSay(text);
-  const label = exact ? "Запись" : possible ? "Синтез речи (записи нет)" : "Озвучка недоступна";
   const body = markup ?? esc(text);
-  return possible ? `<button type="button" class="ref-say" data-say="${esc(text)}" aria-label="${esc(text)} — ${label}" title="${label}"><span lang="es">${body}</span><span class="ref-audio" aria-hidden="true">${exact ? "▶" : "♪"}</span></button>` : `<span class="ref-say-unavailable"><span lang="es">${body}</span><span class="ref-audio" role="img" title="${label}" aria-label="${label}">—</span></span>`;
+  return canSay(text) ? `<button type="button" class="ref-say" lang="es" data-say="${esc(text)}" title="Послушать">${body}</button>` : `<span lang="es">${body}</span>`;
 }
-function refCell(cell) {
-  if (cell == null) return '<span class="muted" role="img" aria-label="Не употребляется">—</span>';
-  if (typeof cell === "string") return esc(cell);
-  let rendered;
-  if (cell.parts) rendered = refSpeak(cell.es,refTextParts(cell.parts));
-  else {
-    const parts = String(cell.es ?? "").split(/( · | \/ | → )/);
-    rendered = parts.map((s,i) => i%2 ? esc(s) : s.includes("+") ? `<span lang="es">${esc(s)}</span>` : refSpeak(s,refTextParts([[s,cell.special?"special":"plain"]]))).join("");
-  }
-  return rendered + (cell.ru ? `<small class="ref-translation">${esc(cell.ru)}</small>` : "");
+const refExample = (es, ru) => `<p class="ref-ex">${refSpeak(es)}<span>${esc(ru)}</span></p>`;
+
+/* Шесть форм столбиком. Строка подсвечена, если особенная только часть форм. */
+function refForms(verb, tense) {
+  const forms = refData().people.map((p, i) => [p, refForm(verb, tense, i)]).filter(f => f[1]);
+  const special = f => f[1].parts.some(p => p[1] === "special"), n = forms.filter(special).length, mixed = n > 0 && n < forms.length;
+  return `<dl class="ref-forms${n ? " has-special" : ""}">${forms.map(f => `<div${mixed && special(f) ? ' class="ref-mark"' : ""}><dt lang="es">${refData().verbs[verb].impersonal ? "" : esc(f[0])}</dt><dd>${refSpeak(f[1].es, refParts(f[1].parts))}</dd></div>`).join("")}</dl>`;
 }
-function refVerbCell(verb) { const v=refData().verbs[verb]; return {es:v.label || verb,ru:v.ru}; }
-function refTableData(block) {
-  const d = refData(), people = d.people;
-  if (block.type === "table") return {columns:block.columns, rows:block.rows};
-  if (block.type === "paradigm") return {columns:["Лицо",...(block.labels || block.verbs.map(v=>d.verbs[v].label || v))], rows:people.map((p,i)=>[p,...block.verbs.map(v=>refForm(v,block.tense,i))]), rowPeople:true};
-  if (block.type === "verbs") return {columns:["Инфинитив",...people], rows:block.verbs.map(v=>[refVerbCell(v),...people.map((_,i)=>refForm(v,block.tense,i))]), columnPeople:true};
-  return {columns:["Инфинитив",...block.tenses.map(t=>d.tenseNames[t])], rows:block.verbs.map(v=>[refVerbCell(v),...block.tenses.map(t=>refForm(v,t,refPerson,true))])};
+function refTable(verbs, tense, headings) {
+  const d = refData();
+  const special = verbs.some(v => d.people.some((_, i) => refForm(v, tense, i).parts.some(p => p[1] === "special")));
+  return `<table class="ref-table${special ? " has-special" : ""}"><thead><tr><td></td>${verbs.map((v, i) => `<th scope="col"><span lang="es">${esc(headings?.[i] || v)}</span><small>${esc(headings?.[i]?.includes(",") ? "быть; идти" : d.verbs[v].ru.split(",")[0])}</small></th>`).join("")}</tr></thead>
+    <tbody>${d.people.map((p, i) => `<tr><th scope="row" lang="es">${esc(p)}</th>${verbs.map(v => { const f = refForm(v, tense, i); return `<td>${refSpeak(f.es, refParts(f.parts))}</td>`; }).join("")}</tr>`).join("")}</tbody></table>`;
 }
-function refRowSearch(row) { return row.map(cell => typeof cell === "string" ? cell : cell ? `${cell.es || ""} ${cell.ru || ""}` : "").join(" "); }
-function refBlockHTML(block, card) {
-  const {columns,rows,rowPeople,columnPeople}=refTableData(block);
-  const personAttr=i=>i===refPerson ? ' class="ref-current-person"' : "";
-  const keywords=block.type === "comparison" ? "" : `${block.title} ${block.note || ""} ${columns.join(" ")}`;
-  return `<section class="ref-block${block.wide ? ' ref-wide' : ''}${rows.length>12?' ref-long':''}" id="ref-block-${esc(block.id)}" data-ref-section data-ref-keywords="${esc(keywords)}"><h3>${esc(block.title)}</h3>
-    <div class="ref-scroll" tabindex="0" role="region" aria-label="${esc(block.title)} — таблица"><table class="ref-table" aria-label="${esc(block.title)}"><thead><tr>${columns.map((c,i)=>`<th scope="col"${columnPeople && i>0?personAttr(i-1):""}>${esc(c)}</th>`).join("")}</tr></thead><tbody>${rows.map((row,i)=>`<tr data-ref-row data-ref-search="${esc(block.type==='comparison'?refRowSearch(row.slice(0,1)):refRowSearch(row))}"${rowPeople?personAttr(i):""}>${row.map((c,j)=>j===0?`<th scope="row">${refCell(c)}</th>`:`<td${columnPeople?personAttr(j-1):""}>${refCell(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${block.note?`<p class="ref-note">${esc(block.note)}</p>`:""}</section>`;
+const refPick = spec => spec.verbs || refVerbs().filter(v => refData().verbs[v][spec.change ? "change" : "group"] === (spec.change || spec.group));
+function refVerbLink(verb, form = null) {
+  return `<button type="button" class="ref-verb" data-ref-open="verbo-${esc(verb)}"><b lang="es">${esc(verb)}</b>${form ? `<span lang="es">${refParts(form.parts)}</span>` : ""}<small>${esc(refData().verbs[verb].ru)}</small></button>`;
 }
-function grammarDirections(active) {
-  if (!refAvailable()) return "";
-  return `<nav class="ref-directions" aria-label="Разделы грамматики"><button class="btn ${active==='course'?'':'ghost'}" data-tab="grammar"${active==='course'?' aria-current="page"':''}>Грамматический курс</button><button class="btn ${active==='reference'?'':'ghost'}" data-ref-open=""${active==='reference'?' aria-current="page"':''}>Справочник грамматики</button></nav>`;
+function refGroupForm(verb, group, tense) {
+  const v = refData().verbs[verb];
+  if (group.show === "part") { const es = v.part2 ? `${v.part} / ${v.part2}` : v.part; return {es, parts: [[es, "special"]]}; }
+  return refForm(verb, tense, v.impersonal ? 2 : group.person ?? 0);
+}
+function refGroup(group, tense, open) {
+  const lists = (group.lists || []).map(l => ({title: l.title, verbs: refPick(l)})), all = lists.flatMap(l => l.verbs);
+  const links = verbs => `<div class="ref-verbs">${verbs.map(v => refVerbLink(v, refGroupForm(v, group, tense))).join("")}</div>`;
+  const body = lists.map(l => `${l.title ? `<h4 lang="es">${esc(l.title)}</h4>` : ""}${links(l.verbs)}`).join("");
+  // Длинный список не показываем сразу: сначала образец или шесть самых нужных глаголов.
+  const more = all.length <= 8 || (!group.model && lists.length > 1) ? body
+    : group.model ? `<details class="ref-more"><summary>Все такие глаголы: ${all.length}</summary>${body}</details>`
+      : `${links(all.slice(0, 6))}<details class="ref-more"><summary>Ещё глаголы: ${all.length - 6}</summary>${links(all.slice(6))}</details>`;
+  return `<details class="ref-group"${open ? " open" : ""}><summary><span><b>${esc(group.title)}</b><span lang="es">${esc(group.sample)}</span></span>${uiIcon("next")}</summary>
+    <div class="ref-group-body"><p>${refText(group.text)}</p>${group.model ? refForms(group.model, tense) : ""}${group.table ? refTable(group.table, tense, group.headings) : ""}${(group.examples || []).map(e => refExample(...e)).join("")}${group.note ? `<p class="ref-note">${refText(group.note)}</p>` : ""}${more}</div></details>`;
+}
+function refPractice(units) {
+  const found = units.map(n => COURSE.grammar?.find(u => u.number === n)).filter(Boolean);
+  return found.length ? `<details class="ref-practice"><summary><span><b>Потренировать</b><span>${found.length} ${plural(found.length, "урок", "урока", "уроков")} по этой теме</span></span>${uiIcon("next")}</summary>
+    <div>${found.map(u => `<button type="button" data-grammar="${esc(u.id)}">${u.number}. <span lang="es">${esc(u.title)}</span></button>`).join("")}</div></details>` : "";
+}
+const refHead = (n, title) => `<h2 class="ref-h"><span aria-hidden="true">${n}</span>${title}</h2>`;
+const refBack = (id, label) => `<button class="btn ghost sm back" data-ref-open="${id}">← ${label}</button>`;
+const refTools = () => '<p class="ref-tools"><button type="button" class="btn ghost sm" data-ref-print>Печать</button></p>';
+
+function refTenseView(card) {
+  const form = card.form;
+  const how = form.participles
+    ? `<div class="ref-build">${refForms("haber-aux", "presente")}<ul>${form.participles.map(v => { const p = refForm(v, "perfecto", 0).parts.slice(-2); return `<li lang="es">${esc(v)} → <b>${refParts(p)}</b></li>`; }).join("")}</ul></div>`
+    : refTable(form.verbs, card.id);
+  return `${refBack("", "Справочник")}<header class="ref-title"><h1 lang="es">${esc(card.title)}</h1><p>${esc(card.lead)}</p></header>
+    <section class="ref-box">${refHead(1, "Когда говорим")}<div class="ref-uses">${card.uses.map(([label, es, ru]) => `<div><h3>${esc(label)}</h3>${refExample(es, ru)}</div>`).join("")}</div>
+      <details class="ref-more"><summary>Слова-подсказки</summary><ul class="ref-markers">${card.markers.map(([es, ru]) => `<li>${refSpeak(es)}<span>${esc(ru)}</span></li>`).join("")}</ul><p class="ref-note">${esc(card.markersNote)}</p></details></section>
+    <div class="ref-cols"><div>
+      <section class="ref-box">${refHead(2, "Как образовать")}<p>${refText(form.text)}</p>${how}<p class="ref-note">${refText(form.note)}</p></section>
+      <section class="ref-box ref-mistake">${refHead(4, "Частая ошибка")}<p class="ref-wrong"><s lang="es">${esc(card.mistake.wrong)}</s></p><p class="ref-right">${refSpeak(card.mistake.right)}</p><p>${esc(card.mistake.ru)} ${esc(card.mistake.why)}</p></section>
+    </div><div>
+      <section class="ref-box">${refHead(3, "Особые глаголы")}<div class="ref-groups">${card.groups.map((g, i) => refGroup(g, card.id, i === 0)).join("")}</div></section>
+      ${refPractice(card.units)}
+    </div></div>${refTools()}`;
+}
+function refChoiceView(card) {
+  const side = s => `<section class="ref-box"><h2 lang="es">${esc(s.title)}</h2><p>${esc(s.when)}</p>${s.examples.map(e => refExample(...e)).join("")}
+    <button type="button" class="ref-link" data-ref-open="${esc(s.link || `verbo-${s.verb}`)}">${s.link ? `<span lang="es">${esc(refData().tenseNames[s.link])}</span>` : `<span>Все формы <span lang="es">${esc(s.verb)}</span></span>`}${uiIcon("next")}</button></section>`;
+  return `${refBack("", "Справочник")}<header class="ref-title"><h1>${esc(card.title)}</h1></header>
+    <section class="ref-short"><h2>Коротко</h2><p>${esc(card.lead)}</p></section><div class="ref-sides">${card.sides.map(side).join("")}</div>
+    ${card.together ? `<section class="ref-box ref-mistake"><h2>${esc(card.together.title)}</h2>${refExample(card.together.es, card.together.ru)}<p>${esc(card.together.text)}</p></section>` : ""}
+    ${card.pairs ? `<section class="ref-box"><h2>${esc(card.pairs.title)}</h2><div class="ref-pairs">${card.pairs.rows.map(r => `<div>${refExample(r[0], r[1])}${refExample(r[2], r[3])}</div>`).join("")}</div></section>` : ""}
+    ${card.note ? `<section class="ref-box"><h2>Обратите внимание</h2><p>${esc(card.note)}</p></section>` : ""}${refPractice(card.units)}${refTools()}`;
+}
+function refVerbView(verb) {
+  const d = refData(), v = d.verbs[verb], tenses = Object.keys(d.tenseNames);
+  const similar = refVerbs().filter(x => x !== verb && (v.change ? d.verbs[x].change === v.change : d.verbs[x].group === v.group && v.group !== "whole"));
+  const group = d.verbGroups.find(g => g.id === v.group), text = [v.impersonal ? "" : d.changes[v.change], v.note || (v.change ? "" : group.text)].filter(Boolean).join(" ");
+  return `${refBack("verbos", "Все глаголы")}<section class="ref-short ref-verb-head"><div><h1 lang="es">${esc(verb)}</h1><p>${esc(v.ru)}</p></div>${text ? `<p>${esc(text)}</p>` : ""}</section>
+    <div class="ref-chips" role="group" aria-label="Время">${tenses.map(t => `<button type="button" lang="es" data-ref-tense="${t}" aria-pressed="${t === refTense}">${esc(d.tenseNames[t])}</button>`).join("")}</div>
+    <div class="ref-tenses">${tenses.map(t => `<section class="ref-box${t === refTense ? " is-on" : ""}" data-ref-panel="${t}"><h2 lang="es">${esc(d.tenseNames[t])}</h2>${refForms(verb, t)}</section>`).join("")}</div>
+    <section class="ref-box ref-mistake"><h2>Примеры</h2><div class="ref-uses">${v.examples.map(e => refExample(...e)).join("")}</div></section>
+    ${similar.length ? `<section class="ref-list"><h2>${v.change ? "Так же в Presente" : group.id === "regular" ? "Другие обычные глаголы" : "Из той же группы"}</h2><div class="ref-tiles">${similar.slice(0, 6).map(x => refVerbLink(x)).join("")}</div></section>` : ""}${refTools()}`;
+}
+const refSearch = () => `<label class="bk-search ref-search">${uiIcon("search")}<input id="ref-search" type="search" value="${esc(refQuery)}" placeholder="querer, quiero или хотеть" aria-label="Найти глагол или тему" autocomplete="off"></label><p class="ref-status" role="status" id="ref-status"></p><div id="ref-results" class="ref-list" hidden></div>`;
+function refVerbsView() {
+  const d = refData();
+  return `${refBack("", "Справочник")}<header class="ref-title"><h1>Глаголы</h1><p>Найдите глагол и посмотрите все его формы.</p></header>${refSearch()}
+    <div id="ref-sections">${d.verbGroups.map(g => `<section class="ref-list"><h2>${esc(g.title)}</h2><p>${esc(g.text)}</p><div class="ref-tiles">${refPick({group: g.id}).map(v => refVerbLink(v)).join("")}</div></section>`).join("")}</div>`;
+}
+const refLink = (id, title, text, es = false) => `<button type="button" class="ref-row" data-ref-open="${esc(id)}"><span><b${es ? ' lang="es"' : ""}>${esc(title)}</b><span>${esc(text)}</span></span>${uiIcon("next")}</button>`;
+function refHomeView() {
+  const d = refData(), of = kind => d.cards.filter(c => c.kind === kind);
+  return `<button class="btn ghost sm back" data-tab="grammar">← Грамматика</button>${sectionCover("reference", "<h2>Справочник</h2><p>Откройте тему и вспомните правило за минуту.</p>")}${refSearch()}
+    <div id="ref-sections"><section class="ref-list"><h2>Времена</h2><div class="ref-times">${of("tense").map(c => `<button type="button" class="ref-time" data-ref-open="${c.id}"><b lang="es">${esc(c.title)}</b><span lang="es">${esc(c.example[0])}</span><span>${esc(c.example[1])}</span><small>${esc(c.when)}</small></button>`).join("")}</div></section>
+    <section class="ref-list"><h2>Что выбрать</h2><div class="ref-rows">${of("choice").map(c => refLink(c.id, c.title, c.subtitle)).join("")}</div></section>
+    <section class="ref-list"><h2>Самые нужные глаголы</h2><div class="ref-tiles">${d.mainVerbs.map(v => refVerbLink(v)).join("")}</div><button type="button" class="ref-link" data-ref-open="verbos">Все глаголы: ${refVerbs().length}${uiIcon("next")}</button></section></div>
+    <details class="ref-sources"><summary>Источники</summary><p>Формы и правила сверены с материалами Королевской академии испанского языка.</p><ul>${d.sources.map(u => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(decodeURIComponent(u.replace("https://", "")))}</a></li>`).join("")}</ul></details>`;
 }
 function refView() {
-  const d=refData(); if (!Array.isArray(d.cards)) return '<p class="muted">Справочник пока недоступен.</p>';
-  const card=refCard(); if (!card) view.reference=null;
-  const search=`<label for="ref-search" class="ref-label">${card?'Поиск в таблицах':'Поиск по справочнику'}</label><input id="ref-search" type="search" class="search" value="${esc(refQuery)}" placeholder="Глагол, перевод или правило" autocomplete="off"><p class="ref-status" role="status" id="ref-status"></p>`;
-  const person=`<label class="ref-label" for="ref-person">Грамматическое лицо</label><select id="ref-person" class="ref-select">${d.people.map((p,i)=>`<option value="${i}"${i===refPerson?' selected':''}>${esc(p)}</option>`).join("")}</select>`;
-  const hero=`<div class="ref-kicker">Справочник грамматики</div><h2>${card?esc(card.title):"Таблицы и правила"}</h2><p>${card?esc(card.subtitle):"Быстрое повторение без замков и оценки. Выберите тему."}</p>`;
-  const head=`<button class="btn ghost sm back" ${card?'data-ref-open=""':'data-tab="grammar"'}>← ${card?'Все карты':'Грамматика'}</button>${card?`<div class="ref-hero">${hero}</div>`:sectionCover("reference",hero)}`;
-  if (!card) {
-    return `<article class="ref-page">${head}${grammarDirections('reference')}${search}<div class="ref-catalog">${d.categories.map(c=>{const cards=d.cards.filter(k=>k.category===c.id);if(!cards.length)return "";return `<section data-ref-category><h3>${esc(c.title)}</h3><div class="menu">${cards.map(k=>{const ids=k.blocks.flatMap(b=>b.verbs||[]);const hay=JSON.stringify(k)+ids.map(v=>JSON.stringify(d.verbs[v])).join(" ");return `<button class="mcard ref-card" data-ref-open="${esc(k.id)}" data-ref-card data-ref-search="${esc(hay)}"><span class="mi" aria-hidden="true">${k.category==='comparison'?'⇄':'▤'}</span><span><b>${esc(k.title)}</b><small>${esc(k.subtitle)}</small></span><span aria-hidden="true">›</span></button>`;}).join("")}</div></section>`;}).join("")}</div></article>`;
-  }
-  const unitLinks=card.units.map(n=>COURSE.grammar?.find(u=>u.number===n)).filter(Boolean).map(u=>`<button class="btn ghost sm" data-grammar="${esc(u.id)}">${u.number}. ${esc(u.title)}</button>`).join("");
-  return `<article class="ref-page" data-ref-map="${esc(card.id)}">${head}<div class="ref-actions"><div>${search}</div><div>${person}</div><div class="ref-tools"><button class="btn ghost sm" data-ref-full aria-pressed="false">Во весь экран</button><button class="btn ghost sm" data-ref-print>Печать / PDF</button></div></div><div class="ref-legend"><span class="ref-ending">Обычное окончание</span><span class="ref-special">Особая форма / основа</span><span class="ref-accent">Ти́льда (ударение)</span><span>▶ запись · ♪ синтез · — нет озвучки</span></div><nav class="ref-jumps" aria-label="Блоки карты">${card.blocks.map(b=>`<button class="btn ghost sm" data-ref-jump="${esc(b.id)}">${esc(b.title)}</button>`).join("")}</nav><div class="ref-content">${card.blocks.map(b=>refBlockHTML(b,card)).join("")}</div>${unitLinks?`<section class="ref-related"><h3>Связанные юниты курса</h3><div>${unitLinks}</div></section>`:""}<details class="ref-sources"><summary>Нормативные источники</summary>${d.sources.map(u=>`<p><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u)}</a></p>`).join("")}</details></article>`;
+  if (!Array.isArray(refData().cards)) return '<p class="muted">Справочник пока недоступен.</p>';
+  const card = refCard(), verb = refVerbId();
+  if (!card && !verb && view.reference !== "verbos") view.reference = null;
+  const body = card ? (card.kind === "tense" ? refTenseView(card) : refChoiceView(card)) : verb ? refVerbView(verb) : view.reference ? refVerbsView() : refHomeView();
+  return `<article class="ref-page">${body}</article>`;
+}
+
+/* Поиск: глагол по инфинитиву, любой форме или переводу; тема по названию и словам-подсказкам. Точные совпадения выше. */
+let refIndexFor = null, refIndex = [];
+function refBuildIndex() {
+  const d = refData();
+  if (refIndexFor === d) return refIndex;
+  refIndexFor = d;
+  refIndex = [
+    ...refVerbs().map(v => ({verb: v, words: [v, ...Object.keys(d.tenseNames).flatMap(t => d.people.map((_, i) => refForm(v, t, i)?.es).filter(Boolean)), d.verbs[v].part, d.verbs[v].part2, ...d.verbs[v].ru.split(", ")].filter(Boolean).map(refNormalize)})),
+    ...d.cards.map(c => ({card: c, words: [c.title, c.subtitle, c.when, ...(c.markers || []).flat(), ...(c.sides || []).map(s => s.title)].filter(Boolean).map(refNormalize)})),
+  ];
+  return refIndex;
+}
+function refFind(query) {
+  const q = refNormalize(query);
+  if (!q) return [];
+  const score = item => Math.min(...item.words.map((w, i) => w === q ? (i ? 1 : 0) : w.startsWith(q) ? 2 : w.split(" ").some(p => p.startsWith(q)) ? 3 : q.length > 3 && w.includes(q) ? 4 : 9));
+  return refBuildIndex().map(item => ({...item, score: score(item)})).filter(x => x.score < 9).sort((a, b) => a.score - b.score);
 }
 function refFilter() {
   if (view.tab !== "grammar-reference") return;
-  const root=document.querySelector(".ref-page"); if (!root) return;
-  let count=0;
-  root.querySelectorAll("[data-ref-card]").forEach(el=>{el.hidden=!refMatches(el.dataset.refSearch,refQuery);if(!el.hidden)count++;});
-  root.querySelectorAll("[data-ref-category]").forEach(el=>{el.hidden=![...el.querySelectorAll("[data-ref-card]")].some(c=>!c.hidden);});
-  root.querySelectorAll("[data-ref-section]").forEach(section=>{
-    const all=!!section.dataset.refKeywords && refMatches(section.dataset.refKeywords,refQuery);let visible=0;
-    section.querySelectorAll("[data-ref-row]").forEach(row=>{row.hidden=!!refQuery&&!all&&!refMatches(row.dataset.refSearch,refQuery);if(!row.hidden)visible++;});
-    section.hidden=visible===0;count+=visible;
-  });
-  const status=root.querySelector("#ref-status"); if(status)status.textContent=refQuery?`Найдено: ${count}`:"";
+  const results = document.querySelector("#ref-results");
+  if (!results) return;
+  const found = refFind(refQuery), verbs = found.filter(x => x.verb), cards = found.filter(x => x.card), busy = !!refNormalize(refQuery);
+  results.hidden = !busy;
+  document.querySelector("#ref-sections").hidden = busy;
+  const shown = verbs.slice(0, 24);
+  results.innerHTML = (shown.length ? `<div class="ref-tiles">${shown.map(x => refVerbLink(x.verb)).join("")}</div>` : "")
+    + (cards.length ? `<div class="ref-rows">${cards.map(x => refLink(x.card.id, x.card.title, x.card.subtitle || x.card.when)).join("")}</div>` : "");
+  document.querySelector("#ref-status").textContent = !busy ? "" : found.length ? `Найдено: ${found.length}` : "Ничего не нашлось. Попробуйте начальную форму глагола или перевод.";
 }
-function refChangePerson(value) {
-  const n=Number(value);if(!Number.isInteger(n)||n<0||n>=6)return;
-  refPerson=n;try{localStorage.setItem("ecd-reference-person",String(n));}catch(_){}
-  const card=refCard(), content=document.querySelector(".ref-content");if(card&&content){content.innerHTML=card.blocks.map(b=>refBlockHTML(b,card)).join("");refFilter();}
+/* На телефоне видно одно время, на широком экране — все четыре. */
+function refShowTense(tense) {
+  refTense = tense;
+  document.querySelectorAll("[data-ref-tense]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.refTense === tense)));
+  document.querySelectorAll("[data-ref-panel]").forEach(p => p.classList.toggle("is-on", p.dataset.refPanel === tense));
+}
+function refPrintPage() {
+  const closed = [...document.querySelectorAll(".ref-page details:not([open])")];
+  closed.forEach(d => { d.open = true; });
+  window.addEventListener("afterprint", () => closed.forEach(d => { d.open = false; }), {once: true});
+  window.print();
 }
 function refGo(id = null) {
-  refQuery="";view.tab="grammar-reference";view.grammar=null;view.reference=id||null;render();window.scrollTo(0,0);
+  refQuery = ""; refTense = "presente"; view.tab = "grammar-reference"; view.grammar = null; view.reference = id || null; render(); window.scrollTo(0, 0);
 }
-function refHash() { return view.tab==="grammar-reference" ? "#grammar-reference"+(view.reference?"/"+encodeURIComponent(view.reference):"") : ""; }
+function refHash() { return view.tab === "grammar-reference" ? "#grammar-reference" + (view.reference ? "/" + encodeURIComponent(view.reference) : "") : ""; }
 function refSync() {
-  const hash=typeof location==="undefined"?"":location.hash||"";
-  if(hash!=="#grammar-reference"&&!hash.startsWith("#grammar-reference/"))return false;
-  let id=null;try{id=decodeURIComponent(hash.split("/")[1]||"")||null;}catch(_){}
-  refQuery="";view.tab="grammar-reference";view.grammar=null;view.reference=id;return true;
+  const hash = typeof location === "undefined" ? "" : location.hash || "";
+  if (hash !== "#grammar-reference" && !hash.startsWith("#grammar-reference/")) return false;
+  let id = null; try { id = decodeURIComponent(hash.split("/")[1] || "") || null; } catch (_) {}
+  refQuery = ""; refTense = "presente"; view.tab = "grammar-reference"; view.grammar = null; view.reference = id; return true;
 }
-function refJump(id) { const section=document.getElementById(`ref-block-${id}`);if(!section)return;if(section.hidden){refQuery="";const input=document.querySelector("#ref-search");if(input)input.value="";refFilter();}section.scrollIntoView({block:"start",behavior:"instant"});const heading=section.querySelector("h3");heading.tabIndex=-1;heading.focus({preventScroll:true}); }
-function refFullScreen(button) {
-  const page=button.closest(".ref-page");if(!page)return;
-  if(document.fullscreenElement===page){document.exitFullscreen?.();return;}
-  if(page.classList.contains("ref-expanded")){page.classList.remove("ref-expanded");button.setAttribute("aria-pressed","false");return;}
-  const fallback=()=>{page.classList.add("ref-expanded");button.setAttribute("aria-pressed","true");};
-  if(page.requestFullscreen)page.requestFullscreen().then(()=>button.setAttribute("aria-pressed","true"),fallback);else fallback();
-}
-document.addEventListener("fullscreenchange",()=>{const button=document.querySelector("[data-ref-full]"); if(button)button.setAttribute("aria-pressed",String(!!document.fullscreenElement));});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){const page=document.querySelector(".ref-expanded");if(page){page.classList.remove("ref-expanded");page.querySelector("[data-ref-full]")?.setAttribute("aria-pressed","false");}}});

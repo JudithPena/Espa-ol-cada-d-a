@@ -5,29 +5,48 @@ const vm=require('node:vm');
 const root='content/grammar-reference/';
 const read=id=>JSON.parse(fs.readFileSync(root+id+'.json','utf8'));
 const data=read('catalog'); data.cards=data.cards.map(read);data.verbs=read('verbs');
-const ctx={COURSE:{grammarReference:data,grammar:[]},view:{tab:'grammar-reference',reference:'comparacion'},
+const ctx={COURSE:{grammarReference:data,grammar:[{id:'u48',number:48,title:'Trabajo, como, vivo'}]},view:{tab:'grammar-reference',reference:null},
   esc:s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]),
-  audioId:()=>null,canSay:()=>false,document:{addEventListener(){},querySelector(){return null;}},localStorage:{getItem:()=>null,setItem(){}}};
+  canSay:t=>!!t,uiIcon:()=>'<svg></svg>',plural:(n,one,few,many)=>many,sectionCover:(art,card)=>card,
+  document:{querySelector:()=>null,querySelectorAll:()=>[]}};
 vm.createContext(ctx);vm.runInContext(fs.readFileSync('espanol/site_src/js/grammar_reference.js','utf8'),ctx);
-test('six-person four-tense paradigms use correct forms and never invent personal haber',()=>{
-  const examples={hablar:['hablo','he hablado','hablé','hablaba'],comer:['como','he comido','comí','comía'],vivir:['vivo','he vivido','viví','vivía'],ser:['soy','he sido','fui','era'],estar:['estoy','he estado','estuve','estaba'],ir:['voy','he ido','fui','iba'],tener:['tengo','he tenido','tuve','tenía'],hacer:['hago','he hecho','hice','hacía'],poder:['puedo','he podido','pude','podía'],querer:['quiero','he querido','quise','quería'],decir:['digo','he dicho','dije','decía'],venir:['vengo','he venido','vine','venía'],saber:['sé','he sabido','supe','sabía'],conocer:['conozco','he conocido','conocí','conocía'],poner:['pongo','he puesto','puse','ponía'],ver:['veo','he visto','vi','veía'],dar:['doy','he dado','di','daba'],haber:['hay','ha habido','hubo','había']};
-  const t=['presente','perfecto','indefinido','imperfecto'];
-  for(const [verb,forms] of Object.entries(examples)) for(let i=0;i<t.length;i++){
-    assert.equal(ctx.refForm(verb,t[i],0,true).es,forms[i],verb+' '+t[i]);
-    for(let p=0;p<6;p++){const f=ctx.refForm(verb,t[i],p,true);assert.ok(f.es);assert.equal(f.parts.map(x=>x[0]).join(''),f.es);}
+const run=code=>vm.runInContext(code,ctx), page=id=>{ctx.view.reference=id;return ctx.refView();};
+const marked=(verb,tense,person)=>[...ctx.refForm(verb,tense,person).parts].filter(p=>p[1]==='special').map(p=>p[0]).join('');
+
+test('every verb has correct parts in all four tenses',()=>{
+  const examples={hablar:['hablo','he hablado','hablé','hablaba'],vivir:['vivo','he vivido','viví','vivía'],ser:['soy','he sido','fui','era'],estar:['estoy','he estado','estuve','estaba'],ir:['voy','he ido','fui','iba'],tener:['tengo','he tenido','tuve','tenía'],hacer:['hago','he hecho','hice','hacía'],querer:['quiero','he querido','quise','quería'],decir:['digo','he dicho','dije','decía'],ver:['veo','he visto','vi','veía'],levantarse:['me levanto','me he levantado','me levanté','me levantaba']};
+  const tenses=['presente','perfecto','indefinido','imperfecto'];
+  for(const [verb,forms] of Object.entries(examples)) tenses.forEach((t,i)=>assert.equal(ctx.refForm(verb,t,0).es,forms[i]));
+  for(const verb of run('refVerbs()')) for(const t of tenses) for(let p=0;p<6;p++){
+    const f=ctx.refForm(verb,t,p); if(!f){assert.ok(data.verbs[verb].impersonal&&p!==2);continue;}
+    assert.equal(f.parts.map(x=>x[0]).join(''),f.es,verb+' '+t);
   }
-  assert.equal(ctx.refForm('haber','indefinido',0),null);
-  assert.equal(ctx.refForm('haber','indefinido',2).es,'hubo');
-  assert.equal(ctx.refForm('levantarse','perfecto',3).es,'nos hemos levantado');
-  assert.equal(ctx.refForm('levantarse','imperfecto',5).es,'se levantaban');
-  assert.equal(ctx.refForm('ser','imperfecto',3).es,'éramos');
-  assert.equal(ctx.refForm('ir','indefinido',5).es,'fueron');
-  assert.equal(ctx.refForm('querer','presente',4).es,'queréis');
 });
-test('search ignores diacritics, comparison supports changing person, and all maps render tables',()=>{
-  assert.ok(vm.runInContext(`refMatches('oír слышать','oir')`,ctx));assert.ok(vm.runInContext(`refMatches('tener иметь','иметь')`,ctx));
-  for(const card of data.cards){ctx.view.reference=card.id;const html=ctx.refView();assert.match(html,/class="ref-table"/);assert.match(html,/data-ref-print/);assert.match(html,/data-ref-full/);}
-  ctx.view.reference='comparacion';ctx.refChangePerson(5);assert.match(ctx.refView(),/fueron/);
-  assert.match(ctx.refView(),/data-ref-map="comparacion"/);assert.equal(ctx.refHash(),'#grammar-reference/comparacion');
-  ctx.location={hash:'#grammar-reference/perfecto'};assert.equal(ctx.refSync(),true);assert.equal(ctx.view.reference,'perfecto');
+test('only the letters that changed are highlighted',()=>{
+  for(const [verb,tense,person,letters] of [['querer','presente',0,'ie'],['pensar','presente',0,'ie'],['querer','presente',3,''],['poder','presente',1,'ue'],['pedir','presente',0,'i'],['conocer','presente',0,'zc'],['hacer','presente',0,'g'],['tener','indefinido',0,'tuv'],['hacer','indefinido',2,'hiz'],['decir','indefinido',5,'dij'],['leer','indefinido',2,'y'],['ser','presente',0,'soy'],['hacer','perfecto',0,'hecho']])
+    assert.equal(marked(verb,tense,person),letters,`${verb} ${tense} ${person}`);
+});
+test('all pages render, tense names are Spanish only, and links lead to existing pages',()=>{
+  const ids=[null,'verbos',...data.cards.map(c=>c.id),...run('refVerbs()').map(v=>'verbo-'+v)], known=new Set(['',...ids]);
+  for(const id of ids){
+    const html=page(id);
+    assert.equal(ctx.view.reference,id);assert.doesNotMatch(html,/undefined|\[object|>null</,id);
+    for(const m of html.matchAll(/data-ref-open="([^"]*)"/g)) assert.ok(known.has(m[1]),`${id} → ${m[1]}`);
+  }
+  const verb=page('verbo-querer');
+  for(const name of Object.values(data.tenseNames)) assert.ok(verb.includes(`<h2 lang="es">${name}</h2>`));
+  assert.doesNotMatch(verb+page(null),/Настоящее|Что случилось|Как было раньше/);
+  assert.match(page('presente'),/data-grammar="u48"/);
+  // Старые и неизвестные адреса открывают главную справочника.
+  for(const id of ['comparacion','verbo-zzz','verbo-toString','verbo-haber-aux']){page(id);assert.equal(ctx.view.reference,null);}
+});
+test('search finds a verb by any form or translation and ignores accents',()=>{
+  const first=q=>{const r=ctx.refFind(q)[0];return r&&(r.verb||r.card.id);};
+  for(const [q,id] of [['quiero','querer'],['oir','oír'],['хотеть','querer'],['busqué','buscar'],['hecho','hacer'],['me levanto','levantarse'],['Pretérito perfecto','perfecto'],['вчера','indefinido']]) assert.equal(first(q),id,q);
+  assert.deepEqual([...ctx.refFind('fui')].map(x=>x.verb).sort(),['ir','ser']);
+  assert.equal(ctx.refFind('zzz').length,0);assert.equal(ctx.refFind('  ').length,0);
+});
+test('addresses survive reload',()=>{
+  ctx.view.reference='verbo-oír';assert.equal(ctx.refHash(),'#grammar-reference/'+encodeURIComponent('verbo-oír'));
+  ctx.location={hash:ctx.refHash()};ctx.view.reference=null;assert.equal(ctx.refSync(),true);assert.equal(ctx.view.reference,'verbo-oír');
 });
