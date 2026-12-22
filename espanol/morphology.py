@@ -85,7 +85,7 @@ VERBS: dict[str, dict] = {
     **{
         v: _v(stem="ie")
         for v in (
-            "querer pensar empezar comenzar cerrar entender perder preferir sentir "
+            "fregar querer pensar empezar comenzar cerrar entender perder preferir sentir "
             "despertar sentar nevar merendar recomendar mentir divertir calentar "
             "confesar negar acertar apretar atravesar encerrar enterrar helar temblar regar gobernar tropezar "
             "tender defender atender encender extender descender convertir sugerir referir digerir herir hervir advertir"
@@ -95,7 +95,7 @@ VERBS: dict[str, dict] = {
     **{
         v: _v(stem="ue")
         for v in (
-            "dormir costar contar encontrar recordar probar acostar llover doler "
+            "soler sonar dormir costar contar encontrar recordar probar acostar llover doler "
             "soñar mover almorzar jugar volar mostrar "
             "morder soltar colgar descolgar demostrar aprobar comprobar renovar forzar esforzar apostar tronar rodar"
         ).split()

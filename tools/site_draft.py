@@ -18,6 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from espanol.site_audio import CAST
 from espanol import morphology as morph  # noqa: E402
 from espanol.course import FEATURES, load_course, parse_vocab  # noqa: E402
 from espanol.lexicon import generated_forms  # noqa: E402
@@ -464,7 +465,9 @@ class Draft:
             pairs = [x for b in body for x in split(b, " ; ")]
             L.extra.setdefault("allow", [])
             for x in pairs:
-                L.extra["allow"] += [w.lower() for w in spanish_words(x.split(" — ")[0])]
+                es = x.split(" — ")[0]
+                L.extra["allow"] += [w.lower() for w in spanish_words(es)]
+                L.extra["allow"] += [f for w in re.findall(r"[^\W\d_]+/a\b", es) for g in morph.adjective_forms(w) for f in (g, morph.plural(g))]
             L.blocks.append({"table": {"title": get(0, "Слова к тексту"), "rows": [split(x, " — ") for x in pairs]}})
         elif word == "dialogue":
             d = {"id": get(0), **({"title": get(1)} if get(1) else {}), **({"hidden": True} if get(2) == "hidden" else {}), "lines": body}
@@ -769,6 +772,15 @@ def compile_draft(d: Draft, drafts: dict[int, Draft]) -> str:
         head["blocks"] = L.blocks
         if L.quiz:
             head["quiz"] = L.quiz
+        asked = [re.sub(r"\W+", " ", it["q"]).strip().lower() for b in L.blocks for kind in ("choose", "write") if isinstance(b, dict) and kind in b
+                 for it in b[kind]["items"] if it.get("q") and not it.get("say") and not it.get("lines")]
+        for b in L.blocks:
+            for ln in (b.get("dialogue") or {}).get("lines") or [] if isinstance(b, dict) else []:
+                who = str(ln).split(":")[0].strip()
+                if who not in CAST:
+                    print(f"  {L.id}: у персонажа {who} нет голоса в site_audio.CAST")
+        for twice in {a for a in asked if asked.count(a) > 1}:
+            print(f"  {L.id}: вопрос повторяется — «{twice}»")
         out.append(emit([head], 2) + "\n")
     return "\n".join(out).rstrip() + "\n"
 

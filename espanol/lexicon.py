@@ -45,6 +45,9 @@ def generated_forms(item: VocabItem, features: frozenset[str] | set[str]) -> set
         for core in item.cores:
             for form in morph.adjective_forms(core):
                 out.add(morph.plural(form))
+    elif item.pos == "word" and "clitics" in features:
+        # culpable → culpables, inocente → inocentes: прилагательные без рода записаны одним словом
+        out.update(morph.plural(core) for core in item.cores if core.endswith(("ble", "nte", "al", "il", "ista", "az", "or")))
     if "superlative" in features and (item.pos == "adj" or (item.pos == "word" and len(item.cores) == 1
                                                              and " " not in item.cores[0] and item.cores[0].isalpha())):
         # -ísimo от прилагательных (caro/a → carísimo) и неизменяемых слов вроде fácil, grande, mucho
@@ -54,7 +57,8 @@ def generated_forms(item: VocabItem, features: frozenset[str] | set[str]) -> set
         for inf in item.cores:
             info = morph.verb_info(inf)
             feature = _PRESENT_FEATURE.get(morph.present_group(inf, info))
-            if feature in features:
+            # Особые формы (huyo, digo) до B1 вводит таблица урока; с B1 ученик узнаёт их у любого глагола
+            if feature in features or "clitics" in features:
                 out.update(morph.present(inf, info))
             if "reflexive" in features:
                 out.update(morph.reflexive_infinitives(inf))
