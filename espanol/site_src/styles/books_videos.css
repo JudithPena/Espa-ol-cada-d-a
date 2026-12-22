@@ -241,11 +241,26 @@ main > .wrap:has(> .bk) { max-width: 1192px; }
 .bk-fan img:nth-child(2) { transform: translateX(-26px) rotate(-9deg); }
 .bk-fan img:nth-child(3) { transform: translateX(26px) rotate(9deg); }
 
+.bk-series button:has(.bk-sart) { padding: 0 0 16px; overflow: hidden; }
+.bk-series button:has(.bk-sart) > :not(.bk-sart) { margin-inline: 14px; }
+.bk-sart { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.bk-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.bk-tag { padding: 3px 10px; border-radius: 14px; background: var(--surface); color: var(--ink); font-size: 14px; font-weight: 800; line-height: 1.4; }
+.bk-shead { display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden; border-radius: 26px; background: #112c59; color: #fff; }
+.bk-shead img { display: block; width: 100%; height: 200px; object-fit: cover; object-position: 50% 30%; }
+.bk-shead > div { align-self: center; padding: 20px 22px 24px; }
+.bk-shead h1 { color: #fff; }
+.bk-shead .bk-kicker { margin: 0 0 6px; color: #ffda97; font-weight: 750; }
+.bk-shead .bk-tag { background: #ffffff24; color: #fff; }
+
 /* Полка: уровни, поиск, обложки */
 .bk-filter { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
 .bk-levels { display: flex; flex-wrap: wrap; gap: 8px; }
 .bk-levels button { min-height: 46px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 24px; background: var(--surface); font-weight: 750; }
-.bk-levels span { font-weight: 600; }
+.bk-levels button { display: inline-flex; align-items: center; gap: 8px; }
+@media (max-width: 639px) { .bk-levels { gap: 6px; } .bk-levels button { padding: 0 9px 0 11px; } }
+.bk-levels span { min-width: 26px; padding: 2px 7px; border-radius: 13px; background: var(--accent-soft); color: var(--ink); font-size: 14px; font-weight: 650; line-height: 22px; text-align: center; }
+.bk-levels [aria-pressed="true"] span { background: color-mix(in srgb, var(--on-accent) 22%, transparent); color: inherit; }
 .bk-levels [aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
 .bk-search { display: flex; align-items: center; gap: 10px; width: 100%; padding: 0 16px; border: 1.5px solid var(--line); border-radius: 24px; background: var(--surface); }
 .bk-search:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
@@ -283,6 +298,8 @@ button.bk-node:hover { border-color: var(--good); }
 .bk-route li:not(.bk-gap) { flex-wrap: wrap; padding-block: 10px; }
 .bk-route .bk-row { flex-basis: calc(100% - 56px); }
 .bk-route .bk-go { margin-left: 56px; }
+.bk-route li.bk-level { min-height: 0; padding: 16px 12px 6px; }
+.bk-level h3 { padding: 4px 14px; border-radius: 16px; background: var(--sun-soft); font: 800 15px/1.5 var(--body); }
 .bk-gap { padding: 10px 12px 10px 66px; color: var(--muted); font-size: 14px; }
 .bk-volumes li > * { display: flex; align-items: center; gap: 14px; width: 100%; height: 100%; padding: 10px; border: 0; border-radius: 18px; background: none; color: var(--ink); text-align: left; }
 .bk-volumes li + li { margin-top: 4px; }
@@ -401,6 +418,9 @@ body > .book-popover .book-popover-close { width: 44px; height: 44px; margin: -6
   .bk-more { grid-column: auto; gap: 20px; }
   .bk-status { max-width: 520px; }
   .bk-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .bk-shead { grid-template-columns: 300px minmax(0, 1fr); }
+  .bk-shead img { height: 100%; min-height: 225px; }
+  .bk-shead > div { padding: 28px 32px; }
   .bk-series ul { gap: 16px; }
   .bk-series button { padding: 22px 18px 20px; }
   .bk-series b { font-size: 18px; }

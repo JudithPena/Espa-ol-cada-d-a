@@ -274,7 +274,8 @@ test('series place appears next to the title and old level links keep working', 
       series:{id:'lola',title:'Lola Lago, detective',number:2}}]},
     plural:(n,one)=>one};
   vm.createContext(context); vm.runInContext(catalog,context);
-  assert.match(context.booksView(), />Una nota falsa<\/b><small><span lang="es">Lola Lago, detective<\/span>, книга&nbsp;2/);
+  // На полке уровня книги серии нет, она находится поиском.
+  assert.match(context.bookCardsView(context.COURSE.books), />Una nota falsa<\/b><small><span lang="es">Lola Lago, detective<\/span>, книга&nbsp;2/);
   assert.match(context.booksView(), /Lola Lago, detective/);
   assert.match(context.bookChaptersView(), /<h1 lang="es">Una nota falsa<\/h1>/);
   context.bookRoute(['books','A1','nota','7']);
@@ -928,10 +929,12 @@ test('series route spans levels, skips collection members and counts only availa
   s.bookRoute(['books','series','demo']);
   assert.equal(s.bookHash(), '#books/series/demo');
   assert.equal(s.view.tab, 'book-series');
-  assert.match(s.bookSeriesShelf(), /A &amp; B/);
+  assert.match(s.bookSeriesShelf(), /A &amp; B.*>A1<.*>A2<.*>B1</s);
+  // Книги серии видны только в серии, на полках уровней их нет; поиск их находит.
+  assert.deepEqual(Array.from(vm.runInContext("['A1','A2','B1'].map(l => bookShelfBooks(l).length)", s)), [0, 0, 0]);
   const html = s.bookSeriesRouteView();
   assert.match(html, /Прочитано 1 из 3/);
-  assert.match(html, /Title 1.*уровень A1.*Title 2.*уровень A2.*Книга 3 пока недоступна.*Title 4.*уровень B1/s);
+  assert.match(html, /Уровень A1<.*Title 1.*Уровень A2<.*Title 2.*Книга 3 пока недоступна.*Уровень B1<.*Title 4/s);
   assert.doesNotMatch(html, /data-book-id="v3"/);
   assert.match(html, /data-series-resume="v2"/);
   s.bookRoute(['books','series','demo','v2','two']);

@@ -325,11 +325,26 @@ main > .wrap:has(> .bk) { max-width: 1192px; }
 .bk-fan img:nth-child(2) { transform: translateX(-26px) rotate(-9deg); }
 .bk-fan img:nth-child(3) { transform: translateX(26px) rotate(9deg); }
 
+.bk-series button:has(.bk-sart) { padding: 0 0 16px; overflow: hidden; }
+.bk-series button:has(.bk-sart) > :not(.bk-sart) { margin-inline: 14px; }
+.bk-sart { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.bk-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.bk-tag { padding: 3px 10px; border-radius: 14px; background: var(--surface); color: var(--ink); font-size: 14px; font-weight: 800; line-height: 1.4; }
+.bk-shead { display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden; border-radius: 26px; background: #112c59; color: #fff; }
+.bk-shead img { display: block; width: 100%; height: 200px; object-fit: cover; object-position: 50% 30%; }
+.bk-shead > div { align-self: center; padding: 20px 22px 24px; }
+.bk-shead h1 { color: #fff; }
+.bk-shead .bk-kicker { margin: 0 0 6px; color: #ffda97; font-weight: 750; }
+.bk-shead .bk-tag { background: #ffffff24; color: #fff; }
+
 /* Полка: уровни, поиск, обложки */
 .bk-filter { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
 .bk-levels { display: flex; flex-wrap: wrap; gap: 8px; }
 .bk-levels button { min-height: 46px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 24px; background: var(--surface); font-weight: 750; }
-.bk-levels span { font-weight: 600; }
+.bk-levels button { display: inline-flex; align-items: center; gap: 8px; }
+@media (max-width: 639px) { .bk-levels { gap: 6px; } .bk-levels button { padding: 0 9px 0 11px; } }
+.bk-levels span { min-width: 26px; padding: 2px 7px; border-radius: 13px; background: var(--accent-soft); color: var(--ink); font-size: 14px; font-weight: 650; line-height: 22px; text-align: center; }
+.bk-levels [aria-pressed="true"] span { background: color-mix(in srgb, var(--on-accent) 22%, transparent); color: inherit; }
 .bk-levels [aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
 .bk-search { display: flex; align-items: center; gap: 10px; width: 100%; padding: 0 16px; border: 1.5px solid var(--line); border-radius: 24px; background: var(--surface); }
 .bk-search:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
@@ -367,6 +382,8 @@ button.bk-node:hover { border-color: var(--good); }
 .bk-route li:not(.bk-gap) { flex-wrap: wrap; padding-block: 10px; }
 .bk-route .bk-row { flex-basis: calc(100% - 56px); }
 .bk-route .bk-go { margin-left: 56px; }
+.bk-route li.bk-level { min-height: 0; padding: 16px 12px 6px; }
+.bk-level h3 { padding: 4px 14px; border-radius: 16px; background: var(--sun-soft); font: 800 15px/1.5 var(--body); }
 .bk-gap { padding: 10px 12px 10px 66px; color: var(--muted); font-size: 14px; }
 .bk-volumes li > * { display: flex; align-items: center; gap: 14px; width: 100%; height: 100%; padding: 10px; border: 0; border-radius: 18px; background: none; color: var(--ink); text-align: left; }
 .bk-volumes li + li { margin-top: 4px; }
@@ -485,6 +502,9 @@ body > .book-popover .book-popover-close { width: 44px; height: 44px; margin: -6
   .bk-more { grid-column: auto; gap: 20px; }
   .bk-status { max-width: 520px; }
   .bk-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .bk-shead { grid-template-columns: 300px minmax(0, 1fr); }
+  .bk-shead img { height: 100%; min-height: 225px; }
+  .bk-shead > div { padding: 28px 32px; }
   .bk-series ul { gap: 16px; }
   .bk-series button { padding: 22px 18px 20px; }
   .bk-series b { font-size: 18px; }
@@ -5744,8 +5764,13 @@ const bookCover = (book, cls, lazy = false) => book.cover
   : `<span class="${cls} bk-nocover" aria-hidden="true">${esc(book.story?.icon || book.icon || "📖")}</span>`;
 const bookReadable = book => book.kind !== "collection" && Boolean(book.story || book.chapters.length);
 const bookFinished = stats => stats.total > 0 && stats.read === stats.total;
-// Полка уровня: рассказы сборников стоят не на ней, а внутри своего сборника.
-const bookShelfBooks = level => (COURSE.books || []).filter(b => b.level === level && !b.collection);
+const bookLevelBooks = level => (COURSE.books || []).filter(b => b.level === level && !b.collection);
+// Полка уровня: книги серий стоят только в своей серии, рассказы сборников — внутри сборника.
+const bookShelfBooks = level => bookLevelBooks(level).filter(b => !b.series || b.kind === "collection");
+// Общая картинка серии. У серии без картинки остаётся веер обложек.
+const BOOK_SERIES_ART = ["el-mediterraneo", "hotel-veramar", "lola-lago-detective", "pepa-villa"];
+const bookSeriesArt = id => BOOK_SERIES_ART.includes(id) ? `academy/series-${id}.webp` : "";
+const bookLevelTags = books => `<span class="bk-tags">${[...new Set(books.map(b => b.level))].map(level => `<span class="bk-tag">${esc(level)}</span>`).join("")}</span>`;
 function booksView() {
   return `<div class="bk">${bookBack("Главная", 'data-tab="home"')}<h1>Разбор книг</h1>${bookNowCard()}${bookSeriesShelf()}${bookShelfView()}</div>`;
 }
@@ -5770,7 +5795,7 @@ function bookNow() {
   const fresh = book => bookReadable(book) && !bookReadingStats(book).started;
   const from = BOOK_LEVELS.indexOf(last?.level || bookReaderLevel());
   const book = (last?.series && !last.collection && bookSeriesGroups().get(last.series.id)?.find(b => b.series.number > last.series.number && fresh(b)))
-    || BOOK_LEVELS.slice(from).flatMap(bookShelfBooks).find(b => fresh(b) && (!b.series || b.series.number === 1));
+    || BOOK_LEVELS.slice(from).flatMap(bookLevelBooks).find(b => fresh(b) && (!b.series || b.series.number === 1));
   return book ? {book, stats: bookReadingStats(book), kicker: last ? "Что читать дальше" : "С чего начать"} : null;
 }
 function bookResumeLabel(book, position) {
@@ -5788,11 +5813,11 @@ function bookNowCard() {
 }
 function bookSeriesShelf() {
   const cards = Array.from(bookSeriesGroups().values(), books => {
-    const {id, title} = books[0].series, levels = [...new Set(books.map(b => b.level))];
+    const {id, title} = books[0].series, art = bookSeriesArt(id);
     const covers = books.filter(b => b.cover).slice(0, 3).map(b => `<img src="${esc(b.cover)}" alt="" decoding="async">`).join("");
     const read = books.filter(b => bookFinished(bookReadingStats(b))).length;
-    return `<li><button data-book-series="${esc(id)}"><span class="bk-fan" aria-hidden="true">${covers}</span><b lang="es">${esc(title)}</b>
-      <small>${books.length} ${plural(books.length, "книга", "книги", "книг")}, ${levels.length > 1 ? `от&nbsp;${esc(levels[0])} до&nbsp;${esc(levels.at(-1))}` : `уровень ${esc(levels[0])}`}</small>${read ? `<small class="bk-done">Прочитано ${read} из ${books.length}</small>` : ""}</button></li>`;
+    return `<li><button data-book-series="${esc(id)}">${art ? `<img class="bk-sart" src="${art}" alt="" decoding="async">` : `<span class="bk-fan" aria-hidden="true">${covers}</span>`}<b lang="es">${esc(title)}</b>
+      <small>${books.length} ${plural(books.length, "книга", "книги", "книг")}</small>${bookLevelTags(books)}${read ? `<small class="bk-done">Прочитано ${read} из ${books.length}</small>` : ""}</button></li>`;
   });
   return cards.length ? `<section class="bk-series"><h2>Серии</h2><ul>${cards.join("")}</ul></section>` : "";
 }
@@ -5804,8 +5829,8 @@ function bookShelfView() {
   const current = bookShelfLevel();
   if (!current) return '<p class="muted">Книг пока нет.</p>';
   const chips = BOOK_LEVELS.map(level => [level, bookShelfBooks(level).length]).filter(([, count]) => count)
-    .map(([level, count]) => `<button type="button" data-book-level="${level}" aria-pressed="${level === current}" aria-label="${level}, ${count} ${plural(count, "книга", "книги", "книг")}">${level} <span>${count}</span></button>`).join("");
-  return `<section class="bk-shelf" data-book-shelf><h2>Все книги</h2><div class="bk-filter"><div class="bk-levels" role="group" aria-label="Уровень">${chips}</div>
+    .map(([level, count]) => `<button type="button" data-book-level="${level}" aria-pressed="${level === current}" aria-label="${level}, ${count} ${plural(count, "книга", "книги", "книг")}">${level}<span>${count}</span></button>`).join("");
+  return `<section class="bk-shelf" data-book-shelf><h2>Отдельные книги</h2><div class="bk-filter"><div class="bk-levels" role="group" aria-label="Уровень">${chips}</div>
     <label class="bk-search">${uiIcon("search")}<input id="book-shelf-search" type="search" placeholder="Название или автор" aria-label="Найти книгу на любом уровне" autocomplete="off"></label></div>
     <p class="bk-found muted" role="status" data-book-found></p><div data-book-grid>${bookCardsView(bookShelfBooks(current))}</div></section>`;
 }
@@ -5968,19 +5993,21 @@ function bookSeriesGroups() {
 function bookSeriesRouteView() {
   const books = bookSeriesGroups().get(view.bookSeries);
   if (!books) return booksView();
-  let previous = 0;
+  let previous = 0, level = "";
   const read = books.filter(b => bookFinished(bookReadingStats(b))).length;
   const rows = books.map(book => {
     const {number} = book.series, start = previous + 1;
     const gap = number > start ? `<li class="bk-gap">${number === start + 1 ? `Книга ${start} пока недоступна` : `Книги ${start}–${number - 1} пока недоступны`}</li>` : "";
     previous = number;
+    const heading = book.level !== level ? `<li class="bk-level"><h3>Уровень ${esc(book.level)}</h3></li>` : "";
+    level = book.level;
     const state = bookReading(book), stats = bookReadingStats(book, state), done = bookFinished(stats);
     const resume = !done && bookResumePosition(book, state), label = bookReadingLabel(book, stats);
-    return `${gap}<li class="${done ? "is-done" : resume ? "is-now" : ""}"><span class="bk-node" aria-hidden="true">${done ? uiIcon("check") : number}</span>
-      <button class="bk-row" data-book-id="${esc(book.id)}">${bookCover(book, "bk-thumb", true)}<span><b lang="es">${esc(book.title)}</b><small>Книга ${number}, уровень ${esc(book.level)}</small><small class="${done ? "bk-done" : label ? "bk-reading" : ""}">${label || bookSize(book)}</small></span></button>
+    return `${gap}${heading}<li class="${done ? "is-done" : resume ? "is-now" : ""}"><span class="bk-node" aria-hidden="true">${done ? uiIcon("check") : number}</span>
+      <button class="bk-row" data-book-id="${esc(book.id)}">${bookCover(book, "bk-thumb", true)}<span><b lang="es">${esc(book.title)}</b><small>Книга ${number}</small><small class="${done ? "bk-done" : label ? "bk-reading" : ""}">${label || bookSize(book)}</small></span></button>
       ${resume ? `<button class="bk-go" data-series-resume="${esc(book.id)}">${bookResumeLabel(book, resume)}</button>` : ""}</li>`;
   }).join("");
-  return `<div class="bk">${bookBack("Все книги", 'data-book-nav="levels"')}<h1 lang="es">${esc(books[0].series.title)}</h1>
+  return `<div class="bk">${bookBack("Все книги", 'data-book-nav="levels"')}<section class="bk-shead">${bookSeriesArt(view.bookSeries) ? `<img src="${bookSeriesArt(view.bookSeries)}" alt="" fetchpriority="high">` : ""}<div><p class="bk-kicker">Серия, ${books.length} ${plural(books.length, "книга", "книги", "книг")}</p><h1 lang="es">${esc(books[0].series.title)}</h1>${bookLevelTags(books)}</div></section>
     <section class="bk-panel"><header><h2>Книги по порядку</h2><span>Прочитано ${read} из ${books.length}</span></header><ol class="bk-route">${rows}</ol></section></div>`;
 }
 function bookSeriesGo(id) {
