@@ -1,119 +1,178 @@
-"""Manual review edition, isolated from the channel and its schedule."""
-import json, os, re, time
-from pathlib import Path
-from html import escape
+"""Уроки канала после финала A1: дополнение A0–A1 (151–181) и уровень A2 (182–400).
+
+Содержание — в bonus_compact.json и bonus_a2.json рядом с этим файлом. Уроки выходят в канал по общему
+расписанию сразу после последнего урока из content/units (см. publisher.py) и не участвуют в курсе:
+словарь, интервальные повторения, колоды бота и сайт о них не знают. Номера идут подряд за курсом канала.
+
+id урока («mas/b01_01», «a2/01_01») хранится в state/state.json: после публикации его не меняем.
+"""
+
+from __future__ import annotations
+
+import json
+import re
 from copy import copy
-from . import cards, tts
-from .course import Unit, parse_lesson
-from .rich import RichRenderer, RichMedia, details
-from .render import Renderer, LABELS, KIND_ES
+from dataclasses import dataclass
+from html import escape
+from pathlib import Path
+
+from . import cards
+from .course import Course, Lesson, Unit, parse_lesson
+from .render import KIND_ES, LABELS, Renderer
+from .rich import RichMedia, RichMessage, RichRenderer, details
 
 
-def load():
-    return json.loads(Path(__file__).with_name('bonus_a2.json').read_text(encoding='utf8'))
+@dataclass(frozen=True)
+class Series:
+    key: str      # первая часть id урока
+    file: str
+    lesson: int   # номер последнего урока перед серией
+    unit: int     # номер последней темы перед серией
+    pending: str = ""  # урок, чьи новые слова не идут в очередь повторения
 
-class Labels:
+
+SERIES = (Series("mas", "bonus_compact.json", 150, 23, "Б11.03"),
+          Series("a2", "bonus_a2.json", 181, 34))
+
+
+def load(series: Series) -> list[dict]:
+    return json.loads(Path(__file__).with_name(series.file).read_text(encoding="utf-8"))
+
+
+def lesson_id(series: Series, code: str) -> str:
+    return f"{series.key}/{code.lower().replace('б', 'b').replace('.', '_')}"
+
+
+class _Labels:
+    """Подписи для RichRenderer без словаря курса: по-русски в A0, по-испански с A1."""
     _voice = Renderer._voice
-    def __init__(self,course):
-        self.course=course
-    def _label(self,key,lesson):
-        return LABELS[key][int(lesson.level in ('A1','A2'))].replace('🇷🇺', '🌐')
 
-def render_all():
-    from .__main__ import build,load_settings
-    course,_,_=build(load_settings())
-    rr=RichRenderer(Labels(course),images=True)
-    pending=[]
-    old=[]
-    number=181
-    for m in load():
-        u=Unit('bonus'+str(m['n']),34+m['n'],m['level'],m['name'],[m['goal']])
-        for j,p in enumerate(m['posts']):
-            l=parse_lesson(p,u,p['id'])
-            code=p['id']
-            number+=1
-            title=f"Lección {number} · {l.level} · Tema {u.number}"
-            media=[RichMedia('cover','photo',draw=lambda l=l,title=title:cards.cover(title,l.title,l.unit.title,l.kind_emoji))]
-            kind=KIND_ES.get(l.kind,l.kind_label) if l.level in ('A1','A2') else l.kind_label
-            out=['<figure><img src="tg://photo?id=cover"/></figure>',
-                 f'<p>🇪🇸 <b>Lección {number}</b> · {l.level} · Tema {u.number}. {u.title}</p>',
-                 f'<h2>{l.kind_emoji} {kind} · {l.title}</h2>']
-            offset=0
-            for b in l.blocks:
-                part=copy(l)
-                start=len(media)
-                if b.type=='words':
-                    part.vocab=l.vocab[offset:] if offset else l.vocab[:p.get('split')]
-                html=rr._block(b,part,media,{})
-                if b.type=='words':
-                    for pos,item in enumerate(media[start:],1):
-                        if item.kind=='photo':
-                            new_id='card'+str(pos+offset)
-                            html=html.replace('?id='+item.id+'"','?id='+new_id+'"')
-                            item.id=new_id
-                    offset+=len(part.vocab)
-                for item in media[start:]:
-                    if item.kind=='audio':
-                        item.title=title+' · '+l.title
-                out.append(html)
-            if code=='Б11.03':
-                pending.extend(l.vocab)
+    def __init__(self, course: Course):
+        self.course = course
+
+    def _label(self, key: str, lesson: Lesson) -> str:
+        return LABELS[key][int(lesson.level != "A0")].replace("🇷🇺", "🌐")
+
+
+def _render_series(series: Series, course: Course) -> list[tuple[Lesson, RichMessage]]:
+    rich = RichRenderer(_Labels(course), images=True)
+    out, pending, old, number = [], [], [], series.lesson
+    for module in load(series):
+        unit = Unit(f"{series.key}{module['n']}", series.unit + module["n"], module["level"],
+                    module["name"], [module["goal"]])
+        for position, post in enumerate(module["posts"]):
+            lesson = parse_lesson(post, unit, post["id"])
+            number += 1
+            lesson.id, lesson.index = lesson_id(series, post["id"]), number
+            unit.lessons.append(lesson)
+            html, media = _article(rich, lesson, post, first=position == 0)
+            keep_out = post["id"] == series.pending
+            if keep_out:
+                pending.extend(lesson.vocab)
             if old:
-                out.append('<h3>🔁 '+('Вспомним' if l.level=='A0' else 'Repaso')+'</h3>')
-                picks=pending[:8]
-                del pending[:len(picks)]
-                for w in old[len(old)%7::max(1,len(old)//7)]:
-                    if len(picks)>=8:break
-                    if all(x.es!=w.es for x in picks):picks.append(w)
-                for k,w in enumerate(picks):
-                    es='<i>'+escape(w.es)+'</i>'
-                    ru=escape(w.ru)
-                    out.append(details(es if k%2 else ru,'<p>'+(ru if k%2 else es)+'</p>'))
-            if code!='Б11.03':pending.extend(l.vocab)
-            old.extend(l.vocab)
-            out.append(f'<p>#EspañolCadaDía #{l.level} #{l.kind_tag.lstrip("#")}</p>')
-            yield m,j,code,''.join(out),media
+                html += _recall(lesson, old, pending)
+            if not keep_out:
+                pending.extend(lesson.vocab)
+            old.extend(lesson.vocab)
+            html += f"<p>#EspañolCadaDía #{lesson.level} #{lesson.kind_tag.lstrip('#')}</p>"
+            out.append((lesson, RichMessage(html, media)))
+    return out
 
-def send(args, settings):
-    from .telegram import TelegramAPI
-    match=re.fullmatch(r'compact:(\d+)-(\d+)',args.ref)
-    target=os.environ.get('TELEGRAM_REVIEW_CHAT_ID','').strip()
-    if not (match and args.chat=='auto' and args.rich and not args.edit and re.fullmatch('[1-9][0-9]+',target)):
-        raise ValueError('Only private review allowed')
-    first,last=map(int,match.groups())
-    modules=load()
-    assert 1<=first<=last<=sum(1+len(m['posts']) for m in modules)
-    api=TelegramAPI(settings.token,retries=1)
-    print("Checking bot identity",flush=True)
-    if api.get_me()['username'].lower()!='eduardo_maestro_bot':
-        raise ValueError('Review bot mismatch')
-    print("Checking private target",flush=True)
-    chat=api.call('getChat',{'chat_id':target})
-    if chat['type']!='private' or str(chat['id'])!=target:
-        raise ValueError('Not a personal review chat')
-    n=0
-    def receipt(result,label):
-        if not result.get('message_id') or str(result['chat']['id'])!=target:
-            raise ValueError('Missing receipt')
-        print(f'RECEIPT {n} {label} private',flush=True)
-        time.sleep(1.15)
-    for m,j,code,html,items in render_all():
-        if j==0:
-            n+=1
-            if first<=n<=last:
-                sep=f"🇪🇸 <b>Tema {34+m['n']} · {m['level']}</b>\n<b>{m['name']}</b>\n{m['goal']}."
-                receipt(api.send_message(target,sep,silent=True),'separator')
-        n+=1
-        if not first<=n<=last:continue
-        files={}
-        media=[]
-        for item in items:
-            if item.kind=='photo':
-                files[item.id]=(item.id+'.png',item.draw(),'image/png')
-                media.append((item.id,{'type':'photo'}))
-            else:
-                data=tts.synthesize(item.segments,pauses=item.pauses,rate='-12%')
-                files[item.id]=(item.id+'.mp3',data,'audio/mpeg')
-                media.append((item.id,dict(type='audio',title=item.title,performer='Español cada día',duration=tts.duration(data))))
-        receipt(api.send_rich_message(target,html,media,files,silent=True),code)
-    return 0
+
+def _article(rich: RichRenderer, lesson: Lesson, post: dict, first: bool) -> tuple[str, list[RichMedia]]:
+    unit = lesson.unit
+    title = f"Lección {lesson.number} · {lesson.level} · Tema {unit.number}"
+    kind = lesson.kind_label if lesson.level == "A0" else KIND_ES.get(lesson.kind, lesson.kind_label)
+    media = [RichMedia("cover", "photo", draw=lambda: cards.cover(
+        title, lesson.title, unit.title, lesson.kind_emoji))]
+    out = ['<figure><img src="tg://photo?id=cover"/></figure>',
+           f"<p>🇪🇸 <b>Lección {lesson.number}</b> · {lesson.level} · Tema {unit.number}. {unit.title}</p>",
+           f"<h2>{lesson.kind_emoji} {kind} · {lesson.title}</h2>"]
+    if first:
+        goal = unit.goals[0].rstrip(".")
+        out.append(f"<h3>🎯 В этой теме вы научитесь:</h3><ul><li>{goal[0].lower() + goal[1:]}</li></ul>")
+    shown = 0
+    for block in lesson.blocks:
+        part, start = copy(lesson), len(media)
+        if block.type == "words":  # слова урока могут идти двумя порциями: split — сколько в первой
+            part.vocab = lesson.vocab[shown:] if shown else lesson.vocab[:post.get("split")]
+        html = rich._block(block, part, media, {})
+        if block.type == "words":
+            for n, item in enumerate((m for m in media[start:] if m.kind == "photo"), 1):
+                new_id = f"card{n + shown}"
+                html = html.replace(f'?id={item.id}"', f'?id={new_id}"')
+                item.id = new_id
+            shown += len(part.vocab)
+        for item in media[start:]:
+            if item.kind == "audio":
+                item.title = f"{title} · {lesson.title}"
+        out.append(html)
+    return "".join(out), media
+
+
+def _recall(lesson: Lesson, old: list, pending: list) -> str:
+    """Восемь слов на повторение: сначала ещё не повторявшиеся, затем давние."""
+    picks = pending[:8]
+    del pending[:len(picks)]
+    for w in old[len(old) % 7::max(1, len(old) // 7)]:
+        if len(picks) >= 8:
+            break
+        if all(x.es != w.es for x in picks):
+            picks.append(w)
+    out = [f"<h3>🔁 {'Вспомним' if lesson.level == 'A0' else 'Repaso'}</h3>"]
+    for n, w in enumerate(picks):
+        es, ru = f"<i>{escape(w.es)}</i>", escape(w.ru)
+        out.append(details(es, f"<p>{ru}</p>") if n % 2 else details(ru, f"<p>{es}</p>"))
+    return "".join(out)
+
+
+class ExtraLessons:
+    """Готовые статьи всех уроков после курса — по порядку выхода."""
+
+    def __init__(self, course: Course):
+        self.items = [pair for series in SERIES for pair in _render_series(series, course)]
+        self.lessons = [lesson for lesson, _ in self.items]
+        self._by_ref = {}
+        for lesson, message in self.items:
+            self._by_ref[lesson.id] = self._by_ref[str(lesson.number)] = (lesson, message)
+
+    def get(self, ref: str | int) -> Lesson | None:
+        found = self._by_ref.get(str(ref))
+        return found[0] if found else None
+
+    def message(self, lesson: Lesson) -> RichMessage | None:
+        found = self._by_ref.get(lesson.id)
+        return found[1] if found else None
+
+
+def problems(extra: ExtraLessons, course: Course) -> list[str]:
+    """Проверка перед публикацией: номера и id, лимиты Telegram, голоса, картинки, скрытый текст аудирования."""
+    from .rich import rich_problems
+
+    out = []
+    if extra.lessons and extra.lessons[0].number != len(course.lessons):
+        out.append(f"Уроки после курса: первый номер {extra.lessons[0].number}, а курс кончается "
+                   f"на {len(course.lessons) - 1}")
+    ids = [lesson.id for lesson in extra.lessons]
+    out += [f"Уроки после курса: повторяется id {i}" for i in sorted({i for i in ids if ids.count(i) > 1})]
+    for before, after in zip(extra.lessons, extra.lessons[1:]):
+        if after.number != before.number + 1:
+            out.append(f"Уроки после курса: за {before.number} идёт {after.number}")
+    for lesson, message in extra.items:
+        where = f"Урок {lesson.number} ({lesson.id})"
+        out += [f"{where}: {p}" for p in rich_problems(message)]
+        if re.search(r"\*\*|(?<![\w/=])_|_(?![\w/=])", re.sub(r"<[^>]+>", " ", message.html)):
+            out.append(f"{where}: незакрытая разметка _ или **")
+        out += [f"{where}: нет картинки к слову «{w.es}»" for w in lesson.vocab
+                if not (w.emoji or cards.picture(w.es, w.ru))]
+        for block in lesson.blocks:
+            if block.type not in ("dialogue", "reading"):
+                continue
+            if lesson.kind == "listening" and not block.data.get("hidden"):
+                out.append(f"{where}: в аудировании текст должен быть под спойлером (hidden: true)")
+            if block.type == "dialogue":
+                speakers = {speaker for speaker, _, _ in block.data["lines"]}
+                if speakers != set(block.data["voices"]):
+                    out.append(f"{where}: голоса и говорящие расходятся: "
+                               f"{sorted(speakers ^ set(block.data['voices']))}")
+    return out

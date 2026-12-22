@@ -40,6 +40,7 @@ def build(settings):
 
 
 def make_publisher(settings, course, renderer, need_api: bool = True):
+    from .bonus_compact import ExtraLessons
     from .publisher import Publisher
 
     api = None
@@ -51,6 +52,7 @@ def make_publisher(settings, course, renderer, need_api: bool = True):
         course, renderer, api, settings.chat_id, settings.state_file, tz=settings.timezone,
         posts_per_day=settings.posts_per_day, audio=settings.audio, tts_rate=settings.tts_rate,
         voices=settings.voices, delay=settings.delay, recordings=settings.content_dir / "audio",
+        extra=ExtraLessons(course),
     )
 
 
@@ -134,7 +136,11 @@ def cmd_validate(args, settings) -> int:
         problems += validate(course, lexicon, renderer, settings.content_dir, scopes=scopes)
         if run_channel:
             from .scenario import channel_issues
+            from .bonus_compact import ExtraLessons, problems as extra_problems
             problems += [str(issue) for issue in channel_issues(course)]
+            extra = ExtraLessons(course)
+            problems += extra_problems(extra, course)
+            print(f"Уроков после курса (дополнение A0–A1 и A2): {len(extra.lessons)}")
 
     if run_site:
         from .site_template import TEMPLATE_PATH, assemble_site_template, ensure_site_template
@@ -200,7 +206,7 @@ def cmd_preview(args, settings) -> int:
         messages = render_video(load_video(settings, course, args.ref), lexicon, renderer)
     else:
         publisher = make_publisher(settings, course, renderer, need_api=False)
-        messages = publisher.render(course.lesson(args.ref), rich=args.rich)
+        messages = publisher.render(publisher.lesson(args.ref), rich=args.rich)
     for i, message in enumerate(messages, 1):
         body = message.html if args.html and hasattr(message, "html") else describe(message)
         print(f"\n——— сообщение {i} ———\n{body}")
@@ -249,8 +255,8 @@ def cmd_status(args, settings) -> int:
     publisher = make_publisher(settings, course, renderer, need_api=False)
     state = publisher.state()
     lesson, sent = publisher.next_lesson(state)
-    done = len(state.published_ids() & {lesson.id for lesson in course.lessons})
-    print(f"Опубликовано: {done} из {len(course.lessons)}")
+    done = len(state.published_ids() & {lesson.id for lesson in publisher.lessons})
+    print(f"Опубликовано: {done} из {len(publisher.lessons)}")
     if state.published:
         print(f"Последний: {state.published[-1]['id']} ({state.published[-1]['at']})")
     if lesson:
@@ -290,11 +296,8 @@ def cmd_publish(args, settings) -> int:
 
 
 def cmd_send(args, settings) -> int:
-    if args.ref.startswith(("bonus:", "compact:")):
-        if args.ref.startswith("compact:"):
-            from .bonus_compact import send
-        else:
-            from .bonus import send
+    if args.ref.startswith("bonus:"):
+        from .bonus import send
         try:
             return send(args, settings)
         except Exception as exc:
@@ -329,7 +332,7 @@ def cmd_send(args, settings) -> int:
         publisher.send(render_video(video, lexicon, renderer), chat)
         print(f"Отправлен {video.label} ({video.id}) в {where}")
         return 0
-    lesson = course.lesson(args.ref)
+    lesson = publisher.lesson(args.ref)
     if args.edit:
         publisher.edit_rich(chat, args.edit, lesson)
         print(f"Пост {args.edit} переписан: урок {lesson.number} ({lesson.id}) в {where}")

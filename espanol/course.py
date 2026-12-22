@@ -589,6 +589,7 @@ def _parse_block(btype: str, value: Any, w: str) -> Block:
             "title": value.get("title"),
             "text": str(value["text"]).strip(),
             "translation": str(value.get("translation") or "").strip(),
+            **({"hidden": True} if value.get("hidden") else {}),  # канал: на слух — текст под спойлером
         })
     raise ContentError(f"{w}: не обработан")  # pragma: no cover
 

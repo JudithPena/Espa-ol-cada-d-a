@@ -10,32 +10,32 @@
 
 ## Сейчас
 
-- Готово тем: **19 из 19**. Уроков A2: **142**, новых слов и выражений: **473**.
+- Готово тем: **19 из 19**. Уроков A2: **466**, новых слов и выражений: **1053**.
 - Все темы уровня готовы.
 
 ## Темы
 
 | № | Тема | Что в ней | Уроков | Слов | Статус |
 |---|---|---|---|---|---|
-| 24 | El español y yo | desde / desde hace / hace… que; para / porque; saber / conocer; me cuesta; анкета и алфавит | 9 | 37 | ✅ готово |
-| 25 | ¿Qué hiciste ayer? | pretérito indefinido: правильные глаголы, ir / ser, hacer, estar, tener; выходные | 8 | 30 | ✅ готово |
-| 26 | Una vida | биография; годы и сотни; a los 20 años; hace dos años; pude, quise, vine, dije | 8 | 34 | ✅ готово |
-| 27 | Hoy y ayer | perfecto и indefinido; ya, todavía no; неправильные причастия; опыт и подробности | 7 | 19 | ✅ готово |
-| 28 | De viaje | вокзал, аэропорт, гостиница; lo, la, los, las; ir / irse; предлоги пути | 8 | 40 | ✅ готово |
-| 29 | En el mercado + КТ-1 | количества и меры; algo / nada, alguno / ninguno; ¿Me pone…?; контрольная точка 1 | 9 | 38 | ✅ готово |
-| 30 | Cuando era pequeño | pretérito imperfecto: формы, привычки; antes / ahora; ya no, todavía | 7 | 26 | ✅ готово |
-| 31 | Cómo era | imperfecto в описании; más / menos… que, tan… como, mejor / peor | 8 | 31 | ✅ готово |
-| 32 | ¿Qué pasó? | indefinido и imperfecto вместе; cuando, de repente, entonces, al final; estaba + герундий | 7 | 26 | ✅ готово |
-| 33 | ¿Quedamos? | предложить, согласиться, отказаться: ¿Te apetece…?, ¿Por qué no…?, es que… | 7 | 21 | ✅ готово |
-| 34 | Te lo recomiendo | императив (tú, usted); le / les, se lo; рецепты и советы | 7 | 25 | ✅ готово |
-| 35 | Por la ciudad + КТ-2 | дорога, разрешение и просьба: ¿Puedo…?, ¿Te importa…?; se безличное; контрольная точка 2 | 9 | 24 | ✅ готово |
-| 36 | Me encuentro mal | симптомы и советы: me gustaría, podrías, deberías; врач и аптека | 7 | 19 | ✅ готово |
-| 37 | De compras | el más…, -ísimo; este / ese без существительного; el mío / la mía; обмен покупки | 8 | 21 | ✅ готово |
-| 38 | Mi trabajo, mis estudios | empezar a, dejar de, volver a, seguir + герундий; desde… hasta, durante; резюме | 7 | 21 | ✅ готово |
-| 39 | La gente | ser / estar с прилагательными; parecerse, llevarse bien; me parece; характер и чувства | 7 | 21 | ✅ готово |
-| 40 | Planes y deseos | pensar + инфинитив, me gustaría; si + настоящее; планы и праздники | 7 | 18 | ✅ готово |
-| 41 | El mundo hispano | повторение времён; se dice, se come; Испания и Америка | 7 | 18 | ✅ готово |
-| 42 | Итог A2 | рассказ о поездке 100–120 слов и итог уровня (check: control) | 5 | 4 | ✅ готово |
+| 24 | El español y yo | desde / desde hace / hace… que; para / porque; saber / conocer; me cuesta; анкета и алфавит | 23 | 76 | ✅ готово |
+| 25 | ¿Qué hiciste ayer? | pretérito indefinido: правильные глаголы, ir / ser, hacer, estar, tener; выходные | 22 | 69 | ✅ готово |
+| 26 | Una vida | биография; годы и сотни; a los 20 años; hace dos años; pude, quise, vine, dije | 25 | 74 | ✅ готово |
+| 27 | Hoy y ayer | perfecto и indefinido; ya, todavía no; неправильные причастия; опыт и подробности | 28 | 65 | ✅ готово |
+| 28 | De viaje | вокзал, аэропорт, гостиница; lo, la, los, las; ir / irse; предлоги пути | 28 | 80 | ✅ готово |
+| 29 | En el mercado + КТ-1 | количества и меры; algo / nada, alguno / ninguno; ¿Me pone…?; контрольная точка 1 | 34 | 102 | ✅ готово |
+| 30 | Cuando era pequeño | pretérito imperfecto: формы, привычки; antes / ahora; ya no, todavía | 26 | 58 | ✅ готово |
+| 31 | Cómo era | imperfecto в описании; más / menos… que, tan… como, mejor / peor | 26 | 55 | ✅ готово |
+| 32 | ¿Qué pasó? | indefinido и imperfecto вместе; cuando, de repente, entonces, al final; estaba + герундий | 23 | 50 | ✅ готово |
+| 33 | ¿Quedamos? | предложить, согласиться, отказаться: ¿Te apetece…?, ¿Por qué no…?, es que… | 23 | 37 | ✅ готово |
+| 34 | Te lo recomiendo | императив (tú, usted); le / les, se lo; рецепты и советы | 20 | 41 | ✅ готово |
+| 35 | Por la ciudad + КТ-2 | дорога, разрешение и просьба: ¿Puedo…?, ¿Te importa…?; se безличное; контрольная точка 2 | 27 | 54 | ✅ готово |
+| 36 | Me encuentro mal | симптомы и советы: me gustaría, podrías, deberías; врач и аптека | 25 | 63 | ✅ готово |
+| 37 | De compras | el más…, -ísimo; este / ese без существительного; el mío / la mía; обмен покупки | 26 | 59 | ✅ готово |
+| 38 | Mi trabajo, mis estudios | empezar a, dejar de, volver a, seguir + герундий; desde… hasta, durante; резюме | 23 | 43 | ✅ готово |
+| 39 | La gente | ser / estar с прилагательными; parecerse, llevarse bien; me parece; характер и чувства | 24 | 53 | ✅ готово |
+| 40 | Planes y deseos | pensar + инфинитив, me gustaría; si + настоящее; планы и праздники | 20 | 34 | ✅ готово |
+| 41 | El mundo hispano | повторение времён; se dice, se come; Испания и Америка | 22 | 36 | ✅ готово |
+| 42 | Итог A2 | рассказ о поездке 100–120 слов и итог уровня (check: control) | 21 | 4 | ✅ готово |
 
 «Готово» значит: `python -m espanol validate` без ошибок, тесты курса проходят, каждый урок темы пройден в браузере
 на 320, 390 и 430 px в трёх режимах (верно, с ошибками, без звука), карта экранов записана, тема отправлена в ветку.
@@ -82,6 +82,7 @@
 | 13.11.2026 | Тема 41 «El mundo hispano» (7 уроков): испанский Испании и Мексики на слух (coche / carro, móvil / celular, vosotros / ustedes), se come / se celebra / ¿cómo se dice?, география (en el norte, al sur de…, millones de habitantes), все времена A2 вместе, текст Диего о Мексике, миссия «Презентация страны» с Томом. |
 | 13.11.2026 | Тема 42 «Итог A2» (5 уроков): большое повторение — выходные в Саламанке (вокзал, гостиница, дорога, аптека, магазин, звонок Диего), текст Ирины о Кордове, итоговый проект «Рассказ о поездке» (разговор с Диего и письмо 100–120 слов, в балл не входит), итоговый тест A2 (check: control, 27 заданий: слух, диктант, формы, выбор, чтение, сборка; порог 80 %), финал уровня. Уровень A2 собран целиком: 19 тем. |
 | 13.11.2026 | По слову автора A2 влит в основную ветку `ccr-f4c9bfd6-txio5n` и выложен на основной сайт; перед отправкой — `validate`, полный `pytest` (582 passed) и тесты движка на слитом состоянии. |
+| 22.12.2026 | Исправления A2: правдоподобные варианты в «Вспоминаем», docena — дюжина, согласованные даты и имена. |
 
 ## Что не проверено
 

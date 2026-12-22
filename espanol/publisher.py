@@ -13,7 +13,7 @@ import time
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Callable
+from typing import TYPE_CHECKING, Callable
 from zoneinfo import ZoneInfo
 
 from . import tts
@@ -22,6 +22,9 @@ from .markup import strip_tags
 from .render import AudioMessage, Message, PollMessage, Renderer, TextMessage
 from .rich import RichMessage, RichRenderer, describe_rich, drop_media
 from .telegram import TelegramAPI
+
+if TYPE_CHECKING:
+    from .bonus_compact import ExtraLessons
 
 log = logging.getLogger(__name__)
 
@@ -83,7 +86,7 @@ class Publisher:
                  state_path: Path, tz: str = "Europe/Moscow", posts_per_day: int = 1,
                  audio: bool = True, tts_rate: str = "-10%", voices: dict | None = None,
                  delay: float = 1.5, synth: Callable[..., bytes] | None = None,
-                 recordings: Path | None = None):
+                 recordings: Path | None = None, extra: "ExtraLessons | None" = None):
         self.course = course
         self.renderer = renderer
         self.api = api
@@ -97,19 +100,28 @@ class Publisher:
         self.delay = delay
         self.synth = synth or tts.synthesize
         self.recordings = recordings
+        self.extra = extra  # уроки после курса: выходят, когда опубликованы все уроки course
 
     def state(self) -> State:
         return State.load(self.state_path)
 
+    @property
+    def lessons(self) -> list[Lesson]:
+        """Все уроки в порядке выхода: курс, затем уроки после него."""
+        return [*self.course.lessons, *(self.extra.lessons if self.extra else [])]
+
+    def lesson(self, ref: str | int) -> Lesson:
+        return (self.extra.get(ref) if self.extra else None) or self.course.lesson(ref)
+
     def next_lesson(self, state: State) -> tuple[Lesson | None, int]:
         if state.current:
             try:
-                return self.course.lesson(state.current["id"]), int(state.current.get("sent", 0))
+                return self.lesson(state.current["id"]), int(state.current.get("sent", 0))
             except KeyError:
                 log.warning("урок %s из state не найден — начинаю следующий", state.current["id"])
                 state.current = None
         done = state.published_ids()
-        for lesson in self.course.lessons:
+        for lesson in self.lessons:
             if lesson.id not in done:
                 return lesson, 0
         return None, 0
@@ -143,6 +155,9 @@ class Publisher:
         return f"✅ Опубликован урок {lesson.number}: {lesson.kind_label} · {lesson.title} ({lesson.id})"
 
     def render(self, lesson: Lesson, rich: bool = False) -> list[Message]:
+        article = self.extra.message(lesson) if self.extra else None
+        if article:
+            return [article]
         if rich or self.course.is_rich(lesson):
             return RichRenderer(self.renderer).render(lesson)
         return self.renderer.render(lesson)

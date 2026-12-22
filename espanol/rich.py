@@ -184,6 +184,8 @@ class RichRenderer:
             if d["translation"]:
                 translation = details(strip_tags(self.r._label("translation", lesson)),
                                       paragraphs(to_html(d["translation"])))
+            if d.get("hidden"):  # на слух: сначала запись, текст спрятан
+                return title + audio + details(strip_tags(self.r._label("hidden_text", lesson)), text) + translation
             return title + text + audio + translation
         raise ValueError(t)  # pragma: no cover
 
