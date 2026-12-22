@@ -806,7 +806,7 @@ button.glesson:hover, .gstage:not(:disabled):hover { background: var(--accent-so
 /* ---------- главная: «Открытка» */
 main:has(.home) { position: relative; margin-top: -65px; padding-top: 0; }   /* картина уходит под шапку */
 main > .wrap:has(> .home) { max-width: 1192px; }
-:root:has(.home) .top { border: 0; background: none; pointer-events: none; }
+:root:has(.home) .top { position: relative; border: 0; background: none; pointer-events: none; }
 :root:has(.home) .brand { flex: none; max-width: 100%; padding: 0 20px; border-radius: 24px; background: var(--surface); box-shadow: 0 4px 14px #18203d2e; pointer-events: auto; }
 .home { --photo: 430px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: calc(var(--photo) - 150px); }
 .home-photo { position: absolute; inset: 0 0 auto; width: 100%; height: var(--photo); object-fit: cover; object-position: 62% 50%; }
