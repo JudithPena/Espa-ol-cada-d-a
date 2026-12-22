@@ -1,5 +1,5 @@
 /* Справочник грамматики: только чтение. Прогресс, замки и оценки сюда не входят.
-   Адреса: #grammar-reference, /presente (время), /ser-o-estar (сравнение), /verbos (все глаголы), /verbo-querer. */
+   Адреса: #grammar-reference, /presente (время), /ser-o-estar (сравнение), /articulos (тема), /verbos (все глаголы), /verbo-querer. */
 const refData = () => COURSE.grammarReference || {};
 const refAvailable = () => !!(refData().available || refData().cards?.length);
 let refQuery = "", refTense = "presente";
@@ -93,6 +93,7 @@ const refHead = (n, title) => `<h2 class="ref-h"><span aria-hidden="true">${n}</
 const refBack = (id, label) => `<button class="btn ghost sm back" data-ref-open="${id}">← ${label}</button>`;
 const refTools = () => '<p class="ref-tools"><button type="button" class="btn ghost sm" data-ref-print>Печать</button></p>';
 
+const refMistake = (m, head) => `<section class="ref-box ref-mistake">${head}<p class="ref-wrong"><s lang="es">${esc(m.wrong)}</s></p><p class="ref-right">${refSpeak(m.right)}</p><p>${esc(m.ru)} ${esc(m.why)}</p></section>`;
 function refTenseView(card) {
   const form = card.form;
   const how = form.participles
@@ -103,9 +104,24 @@ function refTenseView(card) {
       <details class="ref-more"><summary>Слова-подсказки</summary><ul class="ref-markers">${card.markers.map(([es, ru]) => `<li>${refSpeak(es)}<span>${esc(ru)}</span></li>`).join("")}</ul><p class="ref-note">${esc(card.markersNote)}</p></details></section>
     <div class="ref-cols"><div>
       <section class="ref-box">${refHead(2, "Как образовать")}<p>${refText(form.text)}</p>${how}<p class="ref-note">${refText(form.note)}</p></section>
-      <section class="ref-box ref-mistake">${refHead(4, "Частая ошибка")}<p class="ref-wrong"><s lang="es">${esc(card.mistake.wrong)}</s></p><p class="ref-right">${refSpeak(card.mistake.right)}</p><p>${esc(card.mistake.ru)} ${esc(card.mistake.why)}</p></section>
+      ${refMistake(card.mistake, refHead(4, "Частая ошибка"))}
     </div><div>
       <section class="ref-box">${refHead(3, "Особые глаголы")}<div class="ref-groups">${card.groups.map((g, i) => refGroup(g, card.id, i === 0)).join("")}</div></section>
+      ${refPractice(card.units)}
+    </div></div>${refTools()}`;
+}
+/* Тема не про глагол (артикли): случаи, таблица форм, раскрывающиеся правила. */
+function refTopicView(card) {
+  const f = card.form;
+  return `${refBack("", "Справочник")}<header class="ref-title"><h1>${esc(card.title)}</h1></header>
+    <section class="ref-short"><h2>Коротко</h2><p>${esc(card.lead)}</p></section>
+    <section class="ref-box">${refHead(1, "Как выбрать")}<div class="ref-uses ref-cases">${card.uses.map(u => `<div><h3${u.ru ? "" : ' lang="es"'}>${esc(u.title)}</h3><p>${esc(u.text)}</p>${u.examples.map(e => refExample(...e)).join("")}</div>`).join("")}</div><p class="ref-note">${refText(card.usesNote)}</p></section>
+    <div class="ref-cols"><div>
+      <section class="ref-box">${refHead(2, "Формы")}<p>${refText(f.text)}</p><table class="ref-table ref-pairs-table"><thead><tr><td></td>${f.heads.map(h => `<th scope="col" lang="es">${esc(h)}</th>`).join("")}</tr></thead>
+        <tbody>${f.rows.map(([label, ...forms]) => `<tr><th scope="row">${esc(label)}</th>${forms.map(es => { const [a, ...rest] = es.split(" "); return `<td>${refSpeak(es, `<span class="ref-ending">${esc(a)}</span> ${esc(rest.join(" "))}`)}</td>`; }).join("")}</tr>`).join("")}</tbody></table><p class="ref-note">${refText(f.note)}</p></section>
+      ${refMistake(card.mistake, refHead(4, "Частая ошибка"))}
+    </div><div>
+      <section class="ref-box">${refHead(3, "Особые случаи")}<div class="ref-groups">${card.groups.map((g, i) => refGroup(g, null, i === 0)).join("")}</div></section>
       ${refPractice(card.units)}
     </div></div>${refTools()}`;
 }
@@ -128,7 +144,7 @@ function refVerbView(verb) {
     <section class="ref-box ref-mistake"><h2>Примеры</h2><div class="ref-uses">${v.examples.map(e => refExample(...e)).join("")}</div></section>
     ${similar.length ? `<section class="ref-list"><h2>${v.change ? "Так же в Presente" : group.id === "regular" ? "Другие обычные глаголы" : "Из той же группы"}</h2><div class="ref-tiles">${similar.slice(0, 6).map(x => refVerbLink(x)).join("")}</div></section>` : ""}${refTools()}`;
 }
-const refSearch = () => `<label class="bk-search ref-search">${uiIcon("search")}<input id="ref-search" type="search" value="${esc(refQuery)}" placeholder="querer, quiero или хотеть" aria-label="Найти глагол или тему" autocomplete="off"></label><p class="ref-status" role="status" id="ref-status"></p><div id="ref-results" class="ref-list" hidden></div>`;
+const refSearch = () => `<label class="bk-search ref-search">${uiIcon("search")}<input id="ref-search" type="search" value="${esc(refQuery)}" placeholder="querer, quiero или артикль" aria-label="Найти глагол или тему" autocomplete="off"></label><p class="ref-status" role="status" id="ref-status"></p><div id="ref-results" class="ref-list" hidden></div>`;
 function refVerbsView() {
   const d = refData();
   return `${refBack("", "Справочник")}<header class="ref-title"><h1>Глаголы</h1><p>Найдите глагол и посмотрите все его формы.</p></header>${refSearch()}
@@ -139,15 +155,15 @@ function refHomeView() {
   const d = refData(), of = kind => d.cards.filter(c => c.kind === kind);
   return `<button class="btn ghost sm back" data-tab="grammar">← Грамматика</button>${sectionCover("reference", "<h2>Справочник</h2><p>Откройте тему и вспомните правило за минуту.</p>")}${refSearch()}
     <div id="ref-sections"><section class="ref-list"><h2>Времена</h2><div class="ref-times">${of("tense").map(c => `<button type="button" class="ref-time" data-ref-open="${c.id}"><b lang="es">${esc(c.title)}</b><span lang="es">${esc(c.example[0])}</span><span>${esc(c.example[1])}</span><small>${esc(c.when)}</small></button>`).join("")}</div></section>
-    <section class="ref-list"><h2>Что выбрать</h2><div class="ref-rows">${of("choice").map(c => refLink(c.id, c.title, c.subtitle)).join("")}</div></section>
+    <section class="ref-list"><h2>Что выбрать</h2><div class="ref-rows">${d.cards.filter(c => c.kind !== "tense").map(c => refLink(c.id, c.title, c.subtitle)).join("")}</div></section>
     <section class="ref-list"><h2>Самые нужные глаголы</h2><div class="ref-tiles">${d.mainVerbs.map(v => refVerbLink(v)).join("")}</div><button type="button" class="ref-link" data-ref-open="verbos">Все глаголы: ${refVerbs().length}${uiIcon("next")}</button></section></div>
-    <details class="ref-sources"><summary>Источники</summary><p>Формы и правила сверены с материалами Королевской академии испанского языка.</p><ul>${d.sources.map(u => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(decodeURIComponent(u.replace("https://", "")))}</a></li>`).join("")}</ul></details>`;
+    <details class="ref-sources"><summary>Источники</summary><p>Формы и правила глаголов сверены с материалами Королевской академии испанского языка. Страница об артиклях собрана по урокам 4–10.</p><ul>${d.sources.map(u => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(decodeURIComponent(u.replace("https://", "")))}</a></li>`).join("")}</ul></details>`;
 }
 function refView() {
   if (!Array.isArray(refData().cards)) return '<p class="muted">Справочник пока недоступен.</p>';
   const card = refCard(), verb = refVerbId();
   if (!card && !verb && view.reference !== "verbos") view.reference = null;
-  const body = card ? (card.kind === "tense" ? refTenseView(card) : refChoiceView(card)) : verb ? refVerbView(verb) : view.reference ? refVerbsView() : refHomeView();
+  const body = card ? ({tense: refTenseView, topic: refTopicView}[card.kind] || refChoiceView)(card) : verb ? refVerbView(verb) : view.reference ? refVerbsView() : refHomeView();
   return `<article class="ref-page">${body}</article>`;
 }
 
@@ -159,7 +175,7 @@ function refBuildIndex() {
   refIndexFor = d;
   refIndex = [
     ...refVerbs().map(v => ({verb: v, words: [v, ...Object.keys(d.tenseNames).flatMap(t => d.people.map((_, i) => refForm(v, t, i)?.es).filter(Boolean)), d.verbs[v].part, d.verbs[v].part2, ...d.verbs[v].ru.split(", ")].filter(Boolean).map(refNormalize)})),
-    ...d.cards.map(c => ({card: c, words: [c.title, c.subtitle, c.when, ...(c.markers || []).flat(), ...(c.sides || []).map(s => s.title)].filter(Boolean).map(refNormalize)})),
+    ...d.cards.map(c => ({card: c, words: [c.title, c.subtitle, c.when, ...(c.markers || []).flat(), ...(c.sides || []).map(s => s.title), ...(c.keywords || [])].filter(Boolean).map(refNormalize)})),
   ];
   return refIndex;
 }
@@ -177,8 +193,9 @@ function refFilter() {
   results.hidden = !busy;
   document.querySelector("#ref-sections").hidden = busy;
   const shown = verbs.slice(0, 24);
-  results.innerHTML = (shown.length ? `<div class="ref-tiles">${shown.map(x => refVerbLink(x.verb)).join("")}</div>` : "")
-    + (cards.length ? `<div class="ref-rows">${cards.map(x => refLink(x.card.id, x.card.title, x.card.subtitle || x.card.when)).join("")}</div>` : "");
+  const tiles = shown.length ? `<div class="ref-tiles">${shown.map(x => refVerbLink(x.verb)).join("")}</div>` : "";
+  const rows = cards.length ? `<div class="ref-rows">${cards.map(x => refLink(x.card.id, x.card.title, x.card.subtitle || x.card.when)).join("")}</div>` : "";
+  results.innerHTML = found[0]?.card ? rows + tiles : tiles + rows; // выше то, что подошло точнее
   document.querySelector("#ref-status").textContent = !busy ? "" : found.length ? `Найдено: ${found.length}` : "Ничего не нашлось. Попробуйте начальную форму глагола или перевод.";
 }
 /* На телефоне видно одно время, на широком экране — все четыре. */

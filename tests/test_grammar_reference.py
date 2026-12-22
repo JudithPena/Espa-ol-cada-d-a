@@ -18,6 +18,10 @@ def test_reference_pages_keep_one_structure(data):
     assert tuple(c['id'] for c in data['cards'] if c['kind'] == 'tense') == TENSES
     assert {c['id'] for c in data['cards'] if c['kind'] == 'choice'} == {
         'perfecto-o-indefinido', 'indefinido-o-imperfecto', 'ser-o-estar', 'saber-o-conocer'}
+    articles = cards['articulos']
+    assert articles['kind'] == 'topic' and articles['units'] == list(range(4, 11)) and len(articles['uses']) == 3
+    assert [row[1:] for row in articles['form']['rows']] == [
+        ['un libro', 'el libro'], ['una mesa', 'la mesa'], ['unos libros', 'los libros'], ['unas mesas', 'las mesas']]
     # Названия времён — только испанские: так попросил автор.
     assert [cards[t]['title'] for t in TENSES] == [data['tenseNames'][t] for t in TENSES] == [
         'Presente', 'Pretérito perfecto', 'Pretérito indefinido', 'Pretérito imperfecto']
@@ -75,7 +79,7 @@ def test_every_reference_file_is_used():
 
 def test_audio_covers_key_forms_and_stays_within_the_file_limit(data):
     texts = reference_audio_texts(data)
-    assert {'he hablado', 'hablábamos', 'fueron', 'ha habido', 'nos hemos levantado', 'quisieron', 'querer'} <= texts
+    assert {'he hablado', 'hablábamos', 'fueron', 'ha habido', 'nos hemos levantado', 'quisieron', 'querer', 'unas mesas', 'Me gusta el café.'} <= texts
     assert 'Antes leía mucho.' not in texts  # existing curated recording
-    # На Cloudflare Pages почти нет свободных мест под файлы, поэтому больше нельзя.
-    assert len(reference_audio_texts(data, include_curated=True)) <= 856
+    # Озвучка лежит в R2, места хватает; число держим явным, чтобы записи не прибавлялись незаметно.
+    assert len(reference_audio_texts(data, include_curated=True)) <= 890
