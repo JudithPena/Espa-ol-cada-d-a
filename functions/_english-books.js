@@ -145,6 +145,9 @@ function passage(block, index, count) {
 function cover(book, lazy = false) {
   const sherlockWork = sherlockNovels.find(novel => novel.id === book.id);
   if (sherlockWork) return sherlockCover(sherlockWork, lazy);
+  if (!book.cover) {
+    return `<div class="english-book-cover english-book-cover-text" aria-hidden="true"><span>${esc(book.level)}</span><strong>${esc(book.title)}</strong></div>`;
+  }
   return `<img class="english-book-cover" src="${asset(book, book.cover)}" alt="${esc(book.title)} book cover" width="720" height="1080"${lazy ? ' loading="lazy"' : ""}>`;
 }
 
@@ -213,8 +216,9 @@ function chapterCover(book, image, thumbnail = false) {
 }
 
 function chapterList(book, readings) {
-  return book.parts.map((part, index) => {
-    const end = book.parts[index + 1]?.first ?? Infinity;
+  const parts = book.parts?.length ? book.parts : [{title: "Contents", first: 1}];
+  return parts.map((part, index) => {
+    const end = parts[index + 1]?.first ?? Infinity;
     return `<section class="chapter-group"><h2>${esc(part.title)}</h2>
       <ol class="chapter-list" start="${part.first}">${book.chapters.filter(chapter => chapter.number >= part.first && chapter.number < end).map(entry => {
         const image = readings.find(chapter => chapter.number === entry.number)?.cover;
@@ -318,6 +322,11 @@ export const englishBooksCSS = `
 .reader-source-figure { margin: 1em auto; }
 .reader-source-figure img { display: block; max-width: 100%; height: auto; margin-inline: auto; }
 .english-book-cover { display: block; height: auto; max-width: 100%; border-radius: 8px; }
+.english-book-cover-text { display: flex; flex-direction: column; justify-content: space-between; aspect-ratio: 2 / 3; padding: 10px 8px; background: linear-gradient(155deg, #1e3a8a, #0f172a); color: #f8fafc; font-family: Georgia, serif; box-sizing: border-box; overflow: hidden; }
+.english-book-cover-text span { font: 700 10px/1 system-ui, sans-serif; letter-spacing: .06em; opacity: .85; text-transform: uppercase; }
+.english-book-cover-text strong { font-size: clamp(9px, 1.4vw, 15px); line-height: 1.15; overflow-wrap: anywhere; }
+.english-book-card .english-book-cover-text { padding: 6px 5px; }
+.english-book-card .english-book-cover-text strong { font-size: 8px; }
 .english-book-hero { display: grid; grid-template-columns: minmax(0, 170px) minmax(0, 1fr); grid-template-areas: "cover info"; gap: 20px; align-items: center; padding: 16px; margin: 0; }
 .english-book-hero .english-book-cover { grid-area: cover; }
 .english-book-hero > div { grid-area: info; }
