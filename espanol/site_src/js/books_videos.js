@@ -559,34 +559,147 @@ function mountStudyVideo(root, {cues, src, duration, youtube}) {
   };
 }
 
+/* ---------- «Разбор книг»: раздел с полкой, маршрут серии, страница книги */
+const bookBack = (label, data) => `<button class="ac-back" ${data}>${uiIcon("back")}${label}</button>`;
+const bookCover = (book, cls, lazy = false) => book.cover
+  ? `<img class="${cls}" src="${esc(book.cover)}" alt="" decoding="async"${lazy ? ' loading="lazy"' : ""}>`
+  : `<span class="${cls} bk-nocover" aria-hidden="true">${esc(book.story?.icon || book.icon || "📖")}</span>`;
+const bookReadable = book => book.kind !== "collection" && Boolean(book.story || book.chapters.length);
+const bookFinished = stats => stats.total > 0 && stats.read === stats.total;
+// Полка уровня: рассказы сборников стоят не на ней, а внутри своего сборника.
+const bookShelfBooks = level => (COURSE.books || []).filter(b => b.level === level && !b.collection);
 function booksView() {
-  const title = '<h2 class="book-folio-title">📚 Разбор книг</h2>';
-  const featured = bookFolioActive() ? BOOK_LEVELS.map(level => (COURSE.books || []).find(b => b.level === level && !b.collection && !b.series && b.kind !== "collection" && b.cover && (b.story || b.chapters?.length || b.kind === "collection"))).filter(Boolean) : [];
-  return `<button class="btn ghost sm back" data-tab="home">← Главная</button>${bookFolioActive() ? `<div class="book-folio-library-head"><p class="book-folio-kicker">Библиотека · Español cada día</p>${title}</div>` : title}
-    ${bookContinueShelf()}${bookSeriesShelf()}${bookCollectionsShelf()}
-    <section class="library-section"><h3>По уровням</h3><div class="levels">${BOOK_LEVELS.map(level => { const n = (COURSE.books || []).filter(b => b.level === level && !b.collection).length; return `<button class="lvl" data-book-level="${level}"><b>${level}</b><small>${n} ${plural(n, "книга", "книги", "книг")}</small></button>`; }).join("")}</div></section>${featured.length ? `<section class="book-folio-featured"><h3>Книги библиотеки</h3>${bookCardsView(featured)}</section>` : ""}`;
+  return `<div class="bk">${bookBack("Главная", 'data-tab="home"')}<h1>Разбор книг</h1>${bookNowCard()}${bookSeriesShelf()}${bookShelfView()}</div>`;
 }
-function bookFolioActive() {
-  return typeof view !== "undefined" && BOOK_TABS.includes(view.tab);
+function bookReaderLevel() {
+  const course = typeof lastLevel === "function" && lastLevel();
+  return course === "A2" ? "A2" : "A1";
 }
-let bookLayoutPreference = "folio";
-function bookLayout() {
-  try {
-    const saved = localStorage.getItem("ecd-book-layout");
-    if (saved === "folio" || saved === "sequential") bookLayoutPreference = saved;
-  } catch (_) {}
-  return bookLayoutPreference;
+function bookSeriesPlace(book) {
+  return book.series && !book.collection ? `<span lang="es">${esc(book.series.title)}</span>, книга&nbsp;${book.series.number}` : "";
 }
-function bookLayoutControls() {
-  const mode = bookLayout();
-  return `<div class="book-folio-layout" role="group" aria-label="Режим чтения"><span class="book-folio-layout-label">Чтение:</span><button type="button" class="btn ghost" data-book-layout="folio" aria-pressed="${mode === "folio"}">Книжное фолио</button><button type="button" class="btn ghost" data-book-layout="sequential" aria-pressed="${mode === "sequential"}">Последовательно</button></div>`;
+/* Что открыть сейчас: последняя начатая книга, после дочитанной — продолжение серии или соседняя по уровню, новичку — первая книга его уровня. */
+function bookNow() {
+  const opened = (COURSE.books || []).filter(bookReadable).map(book => {
+    const state = bookReading(book);
+    let updatedAt = 0;
+    try { updatedAt = Number(localStorage.getItem("book-updated:" + book.id)) || 0; } catch {}
+    return {book, state, updatedAt, stats: bookReadingStats(book, state), position: bookResumePosition(book, state)};
+  }).filter(item => item.stats.started).sort((a, b) => b.updatedAt - a.updatedAt);
+  const current = opened.find(item => item.position);
+  if (current) return {...current, kicker: "Вы читаете"};
+  const last = opened[0]?.book;
+  const fresh = book => bookReadable(book) && !bookReadingStats(book).started;
+  const from = BOOK_LEVELS.indexOf(last?.level || bookReaderLevel());
+  const book = (last?.series && !last.collection && bookSeriesGroups().get(last.series.id)?.find(b => b.series.number > last.series.number && fresh(b)))
+    || BOOK_LEVELS.slice(from).flatMap(bookShelfBooks).find(b => fresh(b) && (!b.series || b.series.number === 1));
+  return book ? {book, stats: bookReadingStats(book), kicker: last ? "Что читать дальше" : "С чего начать"} : null;
 }
-function bookSetLayout(mode) {
-  if (!bookFolioActive() || view.tab !== "book" || !["folio", "sequential"].includes(mode)) return;
-  bookLayoutPreference = mode;
-  try { localStorage.setItem("ecd-book-layout", mode); } catch (_) {}
-  document.documentElement.dataset.bookLayout = mode;
-  document.querySelectorAll("button[data-book-layout]").forEach(btn => btn.setAttribute("aria-pressed", String(btn.dataset.bookLayout === mode)));
+function bookResumeLabel(book, position) {
+  const chapter = book.chapters.find(c => c.id === position.chapter);
+  return chapter ? `Читать главу ${esc(chapter.number)}` : "Читать дальше";
+}
+function bookNowCard() {
+  const now = bookNow();
+  if (!now) return "";
+  const {book, stats, position, kicker} = now;
+  return `<section class="bk-now" aria-label="${kicker}"><img class="bk-art" src="academy/books.webp" alt="" fetchpriority="high"><div class="bk-about">
+    <div class="bk-title">${bookCover(book, "bk-cover")}<div><p class="bk-kicker">${kicker}, ${esc(book.level)}</p><h2 lang="es">${esc(book.title)}</h2><p>${bookSeriesPlace(book) || esc(book.author)}</p></div></div>
+    ${position && !book.story ? `<div class="bk-progress">${bookReadingMeter(stats)}<span>${stats.read} из ${stats.total} ${stats.total === 1 ? "главы" : "глав"}</span></div>` : ""}
+    <button class="btn" ${position ? "data-series-resume" : "data-start-volume"}="${esc(book.id)}">${position ? bookResumeLabel(book, position) : "Начать читать"}</button></div></section>`;
+}
+function bookSeriesShelf() {
+  const cards = Array.from(bookSeriesGroups().values(), books => {
+    const {id, title} = books[0].series, levels = [...new Set(books.map(b => b.level))];
+    const covers = books.filter(b => b.cover).slice(0, 3).map(b => `<img src="${esc(b.cover)}" alt="" decoding="async">`).join("");
+    const read = books.filter(b => bookFinished(bookReadingStats(b))).length;
+    return `<li><button data-book-series="${esc(id)}"><span class="bk-fan" aria-hidden="true">${covers}</span><b lang="es">${esc(title)}</b>
+      <small>${books.length} ${plural(books.length, "книга", "книги", "книг")}, ${levels.length > 1 ? `от&nbsp;${esc(levels[0])} до&nbsp;${esc(levels.at(-1))}` : `уровень ${esc(levels[0])}`}</small>${read ? `<small class="bk-done">Прочитано ${read} из ${books.length}</small>` : ""}</button></li>`;
+  });
+  return cards.length ? `<section class="bk-series"><h2>Серии</h2><ul>${cards.join("")}</ul></section>` : "";
+}
+function bookShelfLevel() {
+  const levels = BOOK_LEVELS.filter(level => bookShelfBooks(level).length);
+  return [view.bookLevel, bookNow()?.book.level].find(level => levels.includes(level)) || levels[0];
+}
+function bookShelfView() {
+  const current = bookShelfLevel();
+  if (!current) return '<p class="muted">Книг пока нет.</p>';
+  const chips = BOOK_LEVELS.map(level => [level, bookShelfBooks(level).length]).filter(([, count]) => count)
+    .map(([level, count]) => `<button type="button" data-book-level="${level}" aria-pressed="${level === current}" aria-label="${level}, ${count} ${plural(count, "книга", "книги", "книг")}">${level} <span>${count}</span></button>`).join("");
+  return `<section class="bk-shelf" data-book-shelf><h2>Все книги</h2><div class="bk-filter"><div class="bk-levels" role="group" aria-label="Уровень">${chips}</div>
+    <label class="bk-search">${uiIcon("search")}<input id="book-shelf-search" type="search" placeholder="Название или автор" aria-label="Найти книгу на любом уровне" autocomplete="off"></label></div>
+    <p class="bk-found muted" role="status" data-book-found></p><div data-book-grid>${bookCardsView(bookShelfBooks(current))}</div></section>`;
+}
+// Уровень и поиск меняют только сетку: поле ввода остаётся на месте и не теряет фокус.
+function bookFillShelf(level, query = "") {
+  const grid = document.querySelector("[data-book-grid]");
+  if (!grid) return;
+  const q = query.trim().toLocaleLowerCase();
+  const books = q ? (COURSE.books || []).filter(b => `${b.title} ${b.author} ${b.series?.title || ""}`.toLocaleLowerCase().includes(q)) : bookShelfBooks(level);
+  grid.innerHTML = bookCardsView(books, Boolean(q));
+  document.querySelector("[data-book-found]").textContent = !q ? "" : books.length ? `Найдено на всех уровнях: ${books.length}` : "Ничего не нашлось. Попробуйте другое слово из названия или имя автора.";
+  document.querySelectorAll("button[data-book-level]").forEach(chip => chip.setAttribute("aria-pressed", String(!q && chip.dataset.bookLevel === level)));
+}
+function bookPickLevel(level) {
+  view.tab = "book-level"; view.bookLevel = level;
+  document.querySelector("#book-shelf-search").value = "";
+  bookFillShelf(level);
+  // Выбор уровня не добавляет шагов «Назад»: он уточняет адрес открытой страницы.
+  navRestoring = true;
+  try { navSync(); } finally { navRestoring = false; }
+}
+function bookFilterShelf(input) {
+  bookFillShelf(bookShelfLevel(), input.value);
+}
+function bookShowShelf() {
+  const shelf = document.querySelector("[data-book-shelf]");
+  if (shelf) window.scrollTo(0, Math.max(0, window.scrollY + shelf.getBoundingClientRect().top - bookReadingOffset()));
+}
+function bookSize(book) {
+  if (book.kind === "collection") return `${book.books.length} ${plural(book.books.length, "рассказ", "рассказа", "рассказов")}`;
+  if (book.story) return "Один рассказ";
+  if (book.kind === "story") return "Скоро";
+  const count = (book.chapter_catalog || book.chapters).length;
+  return `${count} ${plural(count, "глава", "главы", "глав")}`;
+}
+function bookCardsView(books, levels = false) {
+  return `<ul class="bk-grid">${books.map((book, index) => {
+    const stats = bookReadingStats(book), complete = bookFinished(stats), label = bookReadingLabel(book, stats);
+    const status = complete ? `<small class="bk-done">${label}</small>` : label ? `${book.story ? "" : bookReadingMeter(stats)}<small class="bk-reading">${label}</small>` : `<small>${bookSize(book)}</small>`;
+    return `<li><button class="book-card" data-book-id="${esc(book.id)}">${bookCover(book, "book-cover", index >= 5)}<b lang="es">${esc(book.title)}</b><small>${levels ? `${esc(book.level)}, ` : ""}${bookSeriesPlace(book) || esc(book.author)}</small>${status}</button></li>`;
+  }).join("")}</ul>`;
+}
+/* Состояние чтения и кнопки на карточке книги: перерисовываются целиком после каждой отметки. */
+function bookStatus(book, state = bookReading(book)) {
+  const stats = bookReadingStats(book, state), label = bookReadingLabel(book, stats, true);
+  const position = book.kind === "collection" ? null : bookResumePosition(book, state);
+  const allRead = bookAllTextsRead(book, state);
+  const main = position ? `<button class="btn" type="button" data-book-resume>${bookResumeLabel(book, position)}</button>`
+    : !book.story && bookReadable(book) ? `<button class="btn" type="button" data-start-volume="${esc(book.id)}">${allRead ? "Читать сначала" : "Начать читать"}</button>` : "";
+  const all = !book.story && bookHasReadableTexts(book) ? `<button class="btn ghost" type="button" data-book-toggle-all aria-pressed="${allRead}">${bookToggleAllLabel(book, allRead)}</button>` : "";
+  return `${label ? `<div class="bk-progress">${book.story ? "" : bookReadingMeter(stats)}<span>${label}</span></div>` : ""}${main || all ? `<div class="bk-actions">${main}${all}</div>` : ""}`;
+}
+function bookIntro(book, state) {
+  const volumes = book.series && !book.collection ? bookSeriesGroups().get(book.series.id) || [] : [];
+  const whole = volumes.length > 1 && volumes.at(-1).series.number === volumes.length;
+  const parent = book.collection && bookById(book.collection);
+  const kicker = volumes.length ? `${bookSeriesPlace(book)}${whole ? `&nbsp;из&nbsp;${volumes.length}` : ""}` : parent ? `<span lang="es">${esc(parent.title)}</span>` : book.kind === "collection" ? "Сборник рассказов" : book.kind === "story" ? "Рассказ" : "";
+  return `<section class="bk-intro">${bookCover(book, "book-cover-large")}<div class="bk-copy"><div class="bk-title">${kicker ? `<p class="bk-kicker">${kicker}</p>` : ""}<h1 lang="es">${esc(book.title)}</h1><p>${esc(book.author)}, уровень&nbsp;${esc(book.level)}${bookPublisherLevel(book)}</p></div>
+    <div class="bk-more">${book.annotation ? `<p class="book-annotation">${esc(book.annotation)}</p>` : ""}<div class="bk-status" data-book-status>${book.kind === "story" && !book.story ? "<p>Разбор готовится</p>" : bookStatus(book, state)}</div></div></div></section>`;
+}
+// Куда ведёт «Назад» со страницы книги: в сборник, в открытый маршрут серии или на полку её уровня.
+function bookParentBack(book) {
+  if (book.collection) return bookBack("Рассказы сборника", `data-book-id="${esc(book.collection)}"`);
+  if (view.bookSeries) return bookBack("Вся серия", `data-book-series="${esc(view.bookSeries)}"`);
+  return bookBack("Все книги", 'data-book-nav="level"');
+}
+function bookCollectionView(book) {
+  const members = book.books.map(bookById).filter(Boolean);
+  return `<div class="bk">${bookParentBack(book)}${bookIntro(book)}<section class="bk-shelf"><h2>Рассказы сборника</h2>${bookCardsView(members)}</section></div>`;
+}
+function bookStoryOverview(book) {
+  return `<div class="bk">${bookParentBack(book)}${bookIntro(book)}</div>`;
 }
 const BOOK_LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
 const bookById = id => (COURSE.books || []).find(b => b.id === id);
@@ -609,7 +722,7 @@ function bookSaveReading(book, state) {
   catch { bookSessionReading.set(book.id, state); }
 }
 const bookTextKey = (book, chapter) => book.story ? "story" : chapter.id;
-const BOOK_READ_LABEL = "✓ Прочитано";
+const BOOK_READ_LABEL = "Прочитано";
 function bookReadingStats(book, state = bookReading(book)) {
   if (book.kind === "collection") {
     const members = book.books.map(bookById).filter(Boolean).map(b => bookReadingStats(b));
@@ -627,8 +740,8 @@ function bookReadingLabel(book, {read, total, started}, overview = false) {
   const noun = book.kind === "collection" ? (total === 1 ? "рассказа" : "рассказов") : (total === 1 ? "главы" : "глав");
   return `${overview ? "Прочитано " : ""}${read} из ${total} ${noun}`;
 }
-function bookReadingMeter({read, total}, visible) {
-  return `<progress class="book-reading-meter" value="${read}" max="${Math.max(total, 1)}" aria-hidden="true" ${visible ? "" : "hidden"}></progress>`;
+function bookReadingMeter({read, total}) {
+  return `<progress class="book-reading-meter" value="${read}" max="${Math.max(total, 1)}" aria-hidden="true"></progress>`;
 }
 function bookResumePosition(book, state = bookReading(book)) {
   const {chapter, block} = state.position || {};
@@ -656,59 +769,12 @@ function bookToggleAllLabel(book, allRead) {
   if (book.kind === "collection") return allRead ? "Снять отметку со всего сборника" : "Отметить весь сборник прочитанным";
   return allRead ? "Снять отметку со всей книги" : "Отметить всю книгу прочитанной";
 }
-function bookReadingOverview(book, state) {
-  const stats = bookReadingStats(book, state), label = bookReadingLabel(book, stats, true);
-  const showToggleAll = !book.story && bookHasReadableTexts(book);
-  const allRead = showToggleAll && bookAllTextsRead(book, state);
-  const resumeBtn = book.kind === "collection" ? "" : `<button class="btn book-resume" type="button" data-book-resume ${bookResumePosition(book, state) ? "" : "hidden"}>Продолжить чтение</button>`;
-  const toggleAllBtn = showToggleAll ? `<button class="btn ghost book-toggle-all" type="button" data-book-toggle-all aria-pressed="${allRead}">${bookToggleAllLabel(book, allRead)}</button>` : "";
-  const actions = resumeBtn || toggleAllBtn ? `<div class="book-reading-actions">${resumeBtn}${toggleAllBtn}</div>` : "";
-  return `<div class="book-reading-overview"><p class="book-reading-label${label === BOOK_READ_LABEL ? " book-complete-badge" : ""}" role="status" data-book-reading-summary ${label ? "" : "hidden"}>${label}</p>${book.story ? "" : bookReadingMeter(stats, label && label !== BOOK_READ_LABEL)}</div>${actions}`;
-}
-const bookPublisherLevel = book => book.publisher_level ? ` · ${esc(book.publisher_level)} по каталогу издателя` : "";
-function bookCardsView(books) {
-  return `<div class="menu${bookFolioActive() ? " book-folio-shelf" : ""}">${books.map((b, index) => {
-    const count = (b.chapter_catalog || b.chapters).length;
-    const label = b.kind === "collection" ? `${b.books.length} рассказов` : b.story ? "рассказ" : b.kind === "story" ? "Скоро" : `${count} ${plural(count, "глава", "главы", "глав")}`;
-    const stats = bookReadingStats(b), reading = bookReadingLabel(b, stats);
-    const complete = reading === BOOK_READ_LABEL;
-    const progress = complete ? `<span class="book-complete-badge">${reading}</span>` : reading ? `<small class="book-reading-label">${reading}</small>${b.story ? "" : bookReadingMeter(stats, true)}` : "";
-    return `<button class="mcard book-card${complete ? " book-read" : ""}" data-book-id="${esc(b.id)}">${b.cover ? `<img class="book-cover" src="${esc(b.cover)}" alt="" decoding="async"${index >= 2 ? ' loading="lazy"' : ""}>` : `<span class="mi" aria-hidden="true">${esc(b.story?.icon || b.icon || "📖")}</span>`}<span><b>${esc(bookTitle(b))}</b><small>${b.series && !b.collection ? esc(b.series.title) + " · " : ""}${esc(b.author)} · ${label}${bookPublisherLevel(b)}</small>${progress}</span><span aria-hidden="true">›</span></button>`;
-  }).join("")}</div>`;
-}
-function bookLevelView() {
-  const books = (COURSE.books || []).filter(b => b.level === view.bookLevel && !b.collection);
-  const title = `<h2 class="book-folio-title">Книги · ${esc(view.bookLevel)}</h2>`;
-  const filter = bookFolioActive() && books.length ? `<label class="book-folio-filter" for="book-shelf-search">Найти книгу на этом уровне<input id="book-shelf-search" type="search" placeholder="Название или автор" autocomplete="off"></label><p class="book-folio-filter-status" role="status">Найдено: ${books.length}</p>` : "";
-  return `<button class="btn ghost sm back" data-book-nav="levels">← Все уровни</button>${bookFolioActive() ? `<div class="book-folio-library-head"><p class="book-folio-kicker">Библиотека · ${esc(view.bookLevel)}</p>${title}</div>` : title}${filter}${books.length ? bookCardsView(books) : '<p class="muted">На этом уровне пока нет книг.</p>'}`;
-}
-function bookFilterShelf(input) {
-  const q = input.value.trim().toLocaleLowerCase();
-  const cards = document.querySelectorAll("main .book-folio-shelf .book-card");
-  let n = 0;
-  cards.forEach(card => { card.hidden = Boolean(q && !card.textContent.toLocaleLowerCase().includes(q)); if (!card.hidden) n++; });
-  const status = document.querySelector(".book-folio-filter-status");
-  if (status) status.textContent = `Найдено: ${n}`;
-}
-function bookCollectionView(book) {
-  const members = book.books.map(bookById).filter(Boolean);
-  return `<button class="btn ghost sm back" data-book-nav="level">← Книги уровня ${esc(book.level)}</button><section class="book-overview"><div class="book-intro">${book.cover ? `<img class="book-cover-large" src="${esc(book.cover)}" alt="">` : ""}<div class="book-intro-copy"><h2>${esc(book.title)}</h2><p class="muted">${esc(book.author)} · ${esc(book.level)}</p>${book.annotation ? `<p class="book-annotation">${esc(book.annotation)}</p>` : ""}${bookReadingOverview(book)}</div></div></section><h3>Рассказы сборника</h3>${bookCardsView(members)}`;
-}
-function bookStoryOverview(book, reading) {
-  const back = book.collection ? `<button class="btn ghost sm back" data-book-id="${esc(book.collection)}">← Рассказы сборника</button>` : view.bookSeries ? `<button class="btn ghost sm back" data-book-series="${esc(view.bookSeries)}">← Маршрут серии</button>` : `<button class="btn ghost sm back" data-book-nav="level">← Книги уровня ${esc(book.level)}</button>`;
-  const title = esc(bookTitle(book)), author = esc(book.author);
-  const heading = book.story ? `<p>${title} · ${author}</p>` : `<h2>${title}</h2><p class="muted">${author}</p>`;
-  const status = book.story ? bookReadingOverview(book, reading) : '<p class="muted">Разбор готовится</p>';
-  return `${back}<section class="book-overview"><div class="book-intro">${book.cover ? `<img class="book-cover-large" src="${esc(book.cover)}" alt="">` : ""}<div class="book-intro-copy">${heading}${book.annotation ? `<p class="book-annotation">${esc(book.annotation)}</p>` : ""}${status}</div></div></section>${bookSeriesView(book)}`;
-}
+const bookPublisherLevel = book => book.publisher_level && book.publisher_level !== book.level ? ` · ${esc(book.publisher_level)} по каталогу издателя` : "";
 function bookChapterLabel(chapter) {
   const raw = typeof chapter.title === "string" ? chapter.title.trim() : "";
   const placeholder = /^(?:sin t[ií]tulo|sin nombre|untitled|no title|без названия|без заголовка|нет названия|n\/a|none|null|[-—])\.?$/i.test(raw);
   const title = placeholder ? "" : raw;
   return `Глава ${chapter.number}${title ? `. ${title}` : ""}`;
-}
-function bookTitle(book) {
-  return `${book.series ? `${book.series.number}. ` : ""}${book.title}`;
 }
 function bookSeriesGroups() {
   const groups = new Map();
@@ -721,81 +787,23 @@ function bookSeriesGroups() {
   for (const books of groups.values()) books.sort((a, b) => a.series.number - b.series.number);
   return groups;
 }
-function bookSeriesSummary(books) {
-  const read = books.filter(b => {
-    const stats = bookReadingStats(b);
-    return stats.total > 0 && stats.read === stats.total;
-  }).length;
-  const total = books.length;
-  return `<span class="series-count">Прочитано книг — ${read} из ${total} · ${Math.round(100 * read / total)}%</span>${bookReadingMeter({read, total}, true)}`;
-}
-function bookContinueShelf() {
-  const items = (COURSE.books || []).filter(b => b.kind !== "collection").map(book => {
-    const state = bookReading(book);
-    let updatedAt = 0;
-    try { updatedAt = Number(localStorage.getItem("book-updated:" + book.id)) || 0; } catch {}
-    return {book, state, updatedAt, position:bookResumePosition(book, state)};
-  }).filter(item => item.position).sort((a,b) => b.updatedAt - a.updatedAt);
-  if (!items.length) return "";
-  const {book, state, position} = items[0];
-  const chapter = book.chapters.find(c => c.id === position.chapter);
-  const stats = bookReadingStats(book, state);
-  return `<section class="library-section"><h3>Продолжить чтение</h3>
-    <button class="library-resume" data-series-resume="${esc(book.id)}">
-      ${book.cover ? `<img src="${esc(book.cover)}" alt="">` : ""}
-      <span><small>${book.series ? esc(book.series.title) + " · " : ""}${esc(book.level)}</small>
-      <b lang="es">${esc(bookTitle(book))}</b>
-      <small>${chapter ? "Глава " + esc(chapter.number) + " из " + stats.total : "Вернуться к рассказу"}</small>
-      ${book.story ? "" : bookReadingMeter(stats,true)}</span><span aria-hidden="true">→</span>
-    </button></section>`;
-}
-function bookSeriesShelf() {
-  const cards = Array.from(bookSeriesGroups().values(), books => {
-    const first = books[0], levels = [...new Set(books.map(b => b.level))];
-    const covers = books.filter(b => b.cover).slice(0,3).reverse().map(b => `<img src="${esc(b.cover)}" alt="">`).join("");
-    return `<button class="library-series" data-book-series="${esc(first.series.id)}">
-      <span class="library-stack">${covers}</span>
-      <span><b lang="es">${esc(first.series.title)}</b>
-      <small>${books.length} ${plural(books.length, "книга", "книги", "книг")} · ${levels.map(l => esc(l)).join(" → ")}</small>
-      ${bookSeriesSummary(books)}</span></button>`;
-  });
-  return cards.length ? `<section class="library-section"><h3>Серии книг</h3><div class="library-shelf">${cards.join("")}</div></section>` : "";
-}
-function bookCollectionsShelf() {
-  const collections = (COURSE.books || []).filter(b => b.kind === "collection");
-  if (!collections.length) return "";
-  return `<section class="library-section"><h3>Сборники рассказов</h3><div class="library-shelf">${collections.map(b => `
-    <button class="library-collection" data-book-id="${esc(b.id)}">
-      ${b.cover ? `<img src="${esc(b.cover)}" alt="" loading="lazy">` : ""}
-      <span><b lang="es">${esc(b.title)}</b><small>${esc(b.level)} · ${b.books.length} ${plural(b.books.length,"рассказ","рассказа","рассказов")}</small></span>
-    </button>`).join("")}</div></section>`;
-}
 function bookSeriesRouteView() {
   const books = bookSeriesGroups().get(view.bookSeries);
   if (!books) return booksView();
-  let previous = 0, level;
+  let previous = 0;
+  const read = books.filter(b => bookFinished(bookReadingStats(b))).length;
   const rows = books.map(book => {
-    const {number} = book.series;
-    const start = previous + 1;
-    const gap = number > start ? `<p class="series-gap">${number === start + 1 ? "Книга " + start + " пока недоступна" : "Книги " + start + "–" + (number - 1) + " пока недоступны"}</p>` : "";
-    const heading = book.level !== level ? `<h3 class="series-level">Уровень ${esc(book.level)}</h3>` : "";
+    const {number} = book.series, start = previous + 1;
+    const gap = number > start ? `<li class="bk-gap">${number === start + 1 ? `Книга ${start} пока недоступна` : `Книги ${start}–${number - 1} пока недоступны`}</li>` : "";
     previous = number;
-    level = book.level;
-    const state = bookReading(book), stats = bookReadingStats(book, state);
-    const done = stats.total > 0 && stats.read === stats.total;
-    const resume = !done && bookResumePosition(book, state);
-    return `${gap}${heading}<article class="series-step${done ? " is-done" : resume ? " is-reading" : ""}">
-      <span class="series-node" aria-hidden="true">${done ? "✓" : number}</span>
-      ${book.cover ? `<img src="${esc(book.cover)}" loading="lazy" alt="">` : ""}
-      <div><button class="series-title" data-book-id="${esc(book.id)}"><small>Книга ${number}</small>
-        <b lang="es">${esc(book.title)}</b></button>
-        ${done ? `<span class="book-complete-badge">${BOOK_READ_LABEL}</span>` : stats.started ? `<small>${bookReadingLabel(book, stats)}</small>${book.story ? "" : bookReadingMeter(stats, true)}` : ""}
-        ${resume ? `<button class="btn sm" data-series-resume="${esc(book.id)}">Продолжить чтение</button>` : ""}
-      </div></article>`;
+    const state = bookReading(book), stats = bookReadingStats(book, state), done = bookFinished(stats);
+    const resume = !done && bookResumePosition(book, state), label = bookReadingLabel(book, stats);
+    return `${gap}<li class="${done ? "is-done" : resume ? "is-now" : ""}"><span class="bk-node" aria-hidden="true">${done ? uiIcon("check") : number}</span>
+      <button class="bk-row" data-book-id="${esc(book.id)}">${bookCover(book, "bk-thumb", true)}<span><b lang="es">${esc(book.title)}</b><small>Книга ${number}, уровень ${esc(book.level)}</small><small class="${done ? "bk-done" : label ? "bk-reading" : ""}">${label || bookSize(book)}</small></span></button>
+      ${resume ? `<button class="bk-go" data-series-resume="${esc(book.id)}">${bookResumeLabel(book, resume)}</button>` : ""}</li>`;
   }).join("");
-  return `<button class="btn ghost sm back" data-book-nav="levels">← Все книги</button>
-    <p class="book-folio-kicker">Маршрут чтения</p><h2 lang="es">${esc(books[0].series.title)}</h2>
-    <div class="series-summary">${bookSeriesSummary(books)}</div><div class="series-path">${rows}</div>`;
+  return `<div class="bk">${bookBack("Все книги", 'data-book-nav="levels"')}<h1 lang="es">${esc(books[0].series.title)}</h1>
+    <section class="bk-panel"><header><h2>Книги по порядку</h2><span>Прочитано ${read} из ${books.length}</span></header><ol class="bk-route">${rows}</ol></section></div>`;
 }
 function bookSeriesGo(id) {
   bookRoute(["books", "series", id]);
@@ -805,54 +813,43 @@ function bookSeriesGo(id) {
 function bookSeriesView(book) {
   if (!book.series || book.collection) return "";
   const books = bookSeriesGroups().get(book.series.id) || [];
-  const index = books.indexOf(book);
-  if (index < 0 || books.length < 2) return "";
-  const side = (b,label) => b ? `<button data-book-id="${esc(b.id)}"><small>${label}</small>
-    <b lang="es">${esc(b.title)}</b><small>Книга ${b.series.number} · ${esc(b.level)}</small></button>` : "<span></span>";
-  const steps = books.map(b => {
-    const stats = bookReadingStats(b);
-    const done = stats.total > 0 && stats.read === stats.total;
-    return `<button data-book-id="${esc(b.id)}" ${b === book ? 'aria-current="page" disabled' : ""}
-      aria-label="Книга ${b.series.number}. ${esc(b.title)}, ${esc(b.level)}${done ? ", прочитано" : ""}">
-      <span class="${done ? "volume-done" : ""}">${done ? "✓" : b.series.number}</span><small>${esc(b.level)}</small></button>`;
+  if (!books.includes(book) || books.length < 2) return "";
+  const cards = books.map(b => {
+    const done = bookFinished(bookReadingStats(b)), here = b === book;
+    const inner = `${bookCover(b, "bk-volume", true)}<span><b lang="es">${b.series.number}. ${esc(b.title)}</b><small${done ? ' class="bk-done"' : ""}>${here ? "Вы здесь, " : ""}${esc(b.level)}${done ? ", прочитано" : ""}</small></span>`;
+    return here ? `<li aria-current="true"><div>${inner}</div></li>` : `<li><button data-book-id="${esc(b.id)}">${inner}</button></li>`;
   }).join("");
-  return `<nav class="volume-nav" aria-label="Книги этой серии">
-    <button class="volume-all" data-book-series="${esc(book.series.id)}"><b>${esc(book.series.title)}</b><span>Вся серия →</span></button>
-    <div class="volume-steps">${steps}</div>
-    <div class="volume-sides">${side(books[index-1],"← Предыдущая")}${side(books[index+1],"Следующая →")}</div>
-  </nav>`;
+  return `<section class="bk-panel bk-volumes"><header><h2>Серия <span lang="es">${esc(book.series.title)}</span></h2></header><ul>${cards}</ul></section>`;
 }
 function bookNextVolumeView(book, state) {
   if (!book.series || book.collection) return "";
   const next = bookSeriesGroups().get(book.series.id)?.find(b => b.series.number === book.series.number + 1);
   if (!next) return "";
-  const stats = bookReadingStats(book,state);
-  const resume = bookResumePosition(next);
-  const available = resume || next.story || next.chapters.length;
-  return `<section class="volume-next" data-next-volume ${stats.total && stats.read === stats.total ? "" : "hidden"}>
-    <h3>Книга прочитана!</h3><p>Следующая книга серии</p>
-    <button class="library-resume" ${available ? "data-start-volume" : "data-book-id"}="${esc(next.id)}">
-      ${next.cover ? `<img src="${esc(next.cover)}" alt="">` : ""}
-      <span><small>Книга ${next.series.number} · ${esc(next.level)}</small><b lang="es">${esc(next.title)}</b>
-      <strong>${resume ? "Продолжить чтение" : available ? "Начать чтение" : "Открыть книгу"} →</strong></span>
-    </button></section>`;
+  const resume = bookResumePosition(next), available = resume || bookReadable(next);
+  return `<section class="bk-next" data-next-volume ${bookFinished(bookReadingStats(book, state)) ? "" : "hidden"}>${bookCover(next, "bk-thumb")}
+    <div><p>Книга прочитана! Следующая в серии:</p><h2 lang="es">${esc(next.title)}</h2><p>Книга ${next.series.number}, уровень ${esc(next.level)}</p></div>
+    <button class="btn" ${available ? "data-start-volume" : "data-book-id"}="${esc(next.id)}">${resume ? "Читать дальше" : available ? "Начать читать" : "Открыть книгу"}</button></section>`;
+}
+function bookChaptersList(book, state = bookReading(book)) {
+  const catalog = book.chapter_catalog || book.chapters;
+  const available = new Set(book.chapters.map(c => c.id));
+  const current = bookResumePosition(book, state)?.chapter ?? (bookReadingStats(book, state).read ? null : book.chapters[0]?.id);
+  return catalog.map(chapter => {
+    const label = esc(bookChapterLabel(chapter)), number = esc(chapter.number);
+    if (!available.has(chapter.id)) return `<li class="is-soon"><span class="bk-node" aria-hidden="true">${number}</span><div class="bk-row"><span><b>${label}</b><small>Скоро</small></span></div></li>`;
+    const read = state.read.includes(chapter.id), now = chapter.id === current;
+    return `<li class="${read ? "is-done" : now ? "is-now" : ""}"><button class="bk-node" type="button" data-book-toggle-read="${esc(chapter.id)}" aria-pressed="${read}" aria-label="Отметка о прочтении. ${label}" title="${read ? "Снять отметку о прочтении" : "Отметить прочитанной"}">${read ? uiIcon("check") : number}</button>
+      <button class="bk-row" data-book-chapter="${esc(chapter.id)}"><span><b>${label}</b>${read ? '<small class="bk-done">Прочитана</small>' : ""}</span>${now ? '<span class="bk-go">Читать</span>' : ""}</button></li>`;
+  }).join("");
 }
 function bookChaptersView() {
-  const b = bookById(view.book);
-  if (!b) return booksView();
-  if (b.kind === "collection") return bookCollectionView(b);
-  if (b.kind === "story") return bookStoryOverview(b);
-  const catalog = b.chapter_catalog || b.chapters;
-  const available = new Set(b.chapters.map(c => c.id));
-  const state = bookReading(b);
-  const cards = catalog.map(c => {
-    const ready = available.has(c.id), label = esc(bookChapterLabel(c));
-    const read = ready && state.read.includes(c.id);
-    const status = ready ? `<span class="book-complete-badge"${read ? "" : " hidden"}>${BOOK_READ_LABEL}</span>` : '<small class="book-chapter-soon">Скоро</small>';
-    const card = `<button class="mcard book-chapter-card${read ? " book-read" : ""}" ${ready ? `data-book-chapter="${esc(c.id)}"` : 'disabled'}><span class="mi" aria-hidden="true">${esc(c.icon || "📖")}</span><span class="book-chapter-label"><b>${label}</b>${status}</span><span class="book-chapter-arrow" aria-hidden="true">${ready ? "›" : ""}</span></button>`;
-    return `<div class="book-chapter-row">${card}${ready ? `<button class="book-read-toggle" type="button" data-book-toggle-read="${esc(c.id)}" aria-label="Отметка о прочтении. ${label}" aria-pressed="${read}" title="${read ? "Снять отметку о прочтении" : "Отметить прочитанной"}"><span aria-hidden="true">✓</span></button>` : ""}</div>`;
-  }).join("");
-  return `${b.collection ? `<button class="btn ghost sm back" data-book-id="${esc(b.collection)}">← Рассказы сборника</button>` : view.bookSeries ? `<button class="btn ghost sm back" data-book-series="${esc(view.bookSeries)}">← Маршрут серии</button>` : `<button class="btn ghost sm back" data-book-nav="level">← Книги уровня ${esc(b.level)}</button>`}<section class="book-overview"><div class="book-intro">${b.cover ? `<img class="book-cover-large" src="${esc(b.cover)}" alt="">` : ""}<div class="book-intro-copy"><h2>${esc(bookTitle(b))}</h2><p class="muted">${b.series ? esc(b.series.title) + " · " : ""}${esc(b.author)}${bookPublisherLevel(b)}</p>${b.annotation ? `<p class="book-annotation">${esc(b.annotation)}</p>` : ""}${bookReadingOverview(b, state)}</div></div></section>${bookSeriesView(b)}<h3>Главы</h3>${catalog.length ? `<div class="menu">${cards}</div>` : '<p class="muted">Опубликованных глав пока нет.</p>'}`;
+  const book = bookById(view.book);
+  if (!book) return booksView();
+  if (book.kind === "collection") return bookCollectionView(book);
+  if (book.kind === "story") return bookStoryOverview(book);
+  const state = bookReading(book), count = (book.chapter_catalog || book.chapters).length;
+  return `<div class="bk">${bookParentBack(book)}${bookIntro(book, state)}
+    <section class="bk-panel bk-chapters"><header><h2>Главы</h2>${book.chapters.length ? "<span>Кружок отмечает главу прочитанной</span>" : ""}</header>${count ? `<ol data-book-chapters>${bookChaptersList(book, state)}</ol>` : '<p class="muted">Опубликованных глав пока нет.</p>'}</section>${bookSeriesView(book)}</div>`;
 }
 // Переход по разделу книг: меняет экран, а запись в историю (адрес #books/…) делает navSync() в render().
 function bookGo(level = null, book = null, chapter = null, block = null) {
@@ -919,75 +916,38 @@ function bookSetRead(book, key, read, next) {
   bookSaveReading(book, state);
   return state;
 }
-function bookRefreshReadingOverview(book, state) {
-  const summary = document.querySelector("[data-book-reading-summary]");
-  if (summary) {
-    const stats = bookReadingStats(book, state), label = bookReadingLabel(book, stats, true);
-    const complete = label === BOOK_READ_LABEL;
-    summary.textContent = label;
-    summary.hidden = !label;
-    summary.classList.toggle("book-complete-badge", complete);
-    const meter = summary.parentElement.querySelector(".book-reading-meter");
-    if (meter) {
-      meter.value = stats.read;
-      meter.hidden = !label || complete;
-    }
-  }
-  const resume = document.querySelector("[data-book-resume]");
-  if (resume) resume.hidden = !bookResumePosition(book, state);
-  const toggleAll = document.querySelector("[data-book-toggle-all]");
-  if (toggleAll) {
-    const allRead = bookAllTextsRead(book, state);
-    toggleAll.setAttribute("aria-pressed", String(allRead));
-    toggleAll.textContent = bookToggleAllLabel(book, allRead);
-  }
+// После отметки обновляются карточка книги и дорожка глав; фокус остаётся на нажатой кнопке.
+function bookRefreshReading(book, state, focus) {
+  const status = document.querySelector("[data-book-status]"), chapters = document.querySelector("[data-book-chapters]");
+  if (status) status.innerHTML = bookStatus(book, state);
+  if (chapters) chapters.innerHTML = bookChaptersList(book, state);
+  if (focus) document.querySelector(focus)?.focus({preventScroll: true});
 }
 function bookToggleBookRead() {
   const book = bookById(view.book);
   if (view.tab !== "book-chapters" || !book || book.story || !bookHasReadableTexts(book)) return;
-  if (book.kind === "collection") {
-    const read = !bookAllTextsRead(book);
-    for (const member of book.books.map(bookById).filter(Boolean)) {
-      const keys = member.story ? ["story"] : member.chapters.map(c => c.id);
-      if (!keys.length) continue;
-      const state = bookReading(member);
-      state.read = read ? keys : [];
-      if (read) state.position = null;
-      bookSaveReading(member, state);
-    }
-    if (typeof render === "function") render();
-    return;
+  const members = book.kind === "collection" ? book.books.map(bookById).filter(Boolean) : [book];
+  const read = !bookAllTextsRead(book);
+  for (const member of members) {
+    const keys = member.story ? ["story"] : member.chapters.map(c => c.id);
+    if (!keys.length) continue;
+    const state = bookReading(member);
+    state.read = read ? keys : [];
+    if (read) state.position = null;
+    bookSaveReading(member, state);
   }
-  const state = bookReading(book);
-  const read = !bookAllTextsRead(book, state);
-  state.read = read ? book.chapters.map(c => c.id) : [];
-  if (read) state.position = null;
-  bookSaveReading(book, state);
-  document.querySelectorAll(".book-chapter-row [data-book-toggle-read]").forEach(btn => {
-    btn.setAttribute("aria-pressed", String(read));
-    btn.title = read ? "Снять отметку о прочтении" : "Отметить прочитанной";
-    const card = btn.closest(".book-chapter-row")?.querySelector(".book-chapter-card");
-    if (card) {
-      card.classList.toggle("book-read", read);
-      const badge = card.querySelector(".book-complete-badge");
-      if (badge) badge.hidden = !read;
-    }
-  });
-  bookRefreshReadingOverview(book, state);
+  if (book.kind === "collection" && typeof render === "function") {
+    render();
+    document.querySelector("[data-book-toggle-all]")?.focus({preventScroll: true});
+  } else bookRefreshReading(book, bookReading(book), "[data-book-toggle-all]");
 }
 function bookToggleRead(button) {
   const book = bookById(view.book), id = button.dataset.bookToggleRead;
   if (view.tab !== "book-chapters" || !book?.chapters.some(c => c.id === id)) return;
-  const read = button.getAttribute("aria-pressed") !== "true";
-  const state = bookSetRead(book, id, read);
-  button.setAttribute("aria-pressed", String(read));
-  button.title = read ? "Снять отметку о прочтении" : "Отметить прочитанной";
-  const card = button.closest(".book-chapter-row").querySelector(".book-chapter-card");
-  card.classList.toggle("book-read", read);
-  card.querySelector(".book-complete-badge").hidden = !read;
-  bookRefreshReadingOverview(book, state);
+  const state = bookSetRead(book, id, button.getAttribute("aria-pressed") !== "true");
+  bookRefreshReading(book, state, `[data-book-toggle-read="${CSS.escape(id)}"]`);
 }
-function bookFinishReading(button) {
+function bookFinishReading() {
   const book = bookById(view.book), chapter = bookCurrentText();
   if (view.tab !== "book" || !chapter) return;
   const key = bookTextKey(book, chapter);
@@ -995,23 +955,11 @@ function bookFinishReading(button) {
   const next = book.story ? undefined : bookNextChapter(book, chapter);
   const state = bookSetRead(book, key, read, next);
   if (next) return bookGo(book.level, book.id, next.id);
-  bookRefreshReadingOverview(book, state);
-  if (book.series && !book.collection) {
-    const suggestion = document.querySelector("[data-next-volume]");
-    const stats = bookReadingStats(book, state);
-    if (suggestion) suggestion.hidden = !stats.total || stats.read !== stats.total;
-  }
-  const status = document.querySelector("[data-book-finish-status]");
-  status.textContent = read ? (book.story ? "✓ Рассказ прочитан" : "✓ Глава прочитана") : "";
-  if (book.story) {
-    button.textContent = read ? "Снять отметку о прочтении" : "Отметить прочитанным";
-    button.classList.toggle("ghost", read);
-  }
-  else {
-    button.hidden = true;
-    document.querySelector("[data-book-current-read]").hidden = false;
-    document.querySelector("[data-book-finish] [data-book-nav]")?.focus({preventScroll: true});
-  }
+  bookRefreshReading(book, state);
+  const badge = document.querySelector("[data-book-current-read]");
+  if (badge) badge.hidden = !read;
+  document.querySelector("[data-book-finish-area]").innerHTML = bookFinishView(book, chapter, state);
+  document.querySelector("[data-book-finish] button")?.focus({preventScroll: true});
 }
 function bookReadingOffset() {
   return Math.max(0, document.querySelector(".top")?.getBoundingClientRect().bottom || 0) + 16;
@@ -1052,7 +1000,7 @@ function bookScrollToPart(block) {
   const blocks = document.querySelectorAll('[data-book-panel="analysis"] .book-block');
   const section = blocks[Math.min(block, blocks.length - 1)];
   if (!section) return;
-  const heading = section.querySelector("h3");
+  const heading = section.querySelector("h2");
   heading.tabIndex = -1;
   heading.focus({preventScroll: true});
   window.scrollTo(0, Math.max(0, window.scrollY + section.getBoundingClientRect().top - bookReadingOffset()));
@@ -1168,7 +1116,7 @@ function bookMarks(block, lang) {
 function bookNote(note, link = null) {
   if (typeof note === "string") return esc(note);
   const back = link ? `<button type="button" class="book-note-index" data-book-jump="book-word-${esc(link.key)}" aria-label="${link.number} — вернуться к слову">${link.number}</button>` : "";
-  return `${back}<strong>${esc(note.term)}</strong> — ${esc(note.explanation)}`;
+  return `${back}<span><strong lang="es">${esc(note.term)}</strong> <span>${esc(note.explanation)}</span></span>`;
 }
 function bookPronouns(pronouns) {
   if (typeof pronouns === "string") return `<p>${esc(pronouns)}</p>`;
@@ -1183,7 +1131,7 @@ function bookReflectionValue(key) {
 }
 function bookExercises(chapter) {
   if (!chapter.exercises?.length) return "";
-  return `<h3>Задания из книги</h3>${chapter.exercises.map(ex => `<section class="book-exercise"><p lang="es">${esc(ex.instruction)}</p>${ex.passage ? `<p class="book-exercise-passage" lang="es">${esc(ex.passage)}</p>` : ""}${(ex.images || []).map(bookFigure).join("")}${ex.questions.map((q, i) => q.kind === "reflection" ? `<fieldset class="book-question" data-book-exercise="${esc(ex.id)}" data-book-question="${i}"><legend lang="es">${esc(q.prompt)}</legend><p class="muted">Поделитесь своей версией: здесь нет единственного правильного ответа.</p><textarea class="book-reflection" aria-label="Ваш ответ" lang="es">${esc(bookReflectionValue(bookReflectionKey(chapter, ex, i)))}</textarea><button class="btn ghost" type="button" data-book-save-reflection>Сохранить ответ</button><div class="book-feedback" role="status" aria-live="polite"></div></fieldset>` : `<fieldset class="book-question" data-book-exercise="${esc(ex.id)}" data-book-question="${i}"><legend lang="es">${esc(q.prompt)}</legend><div class="book-choices">${q.options.map((option, j) => `<button class="btn ghost" type="button" data-book-choice="${j}" aria-pressed="false" lang="es"><span>${esc(option)}</span><span class="book-choice-status" data-book-choice-status></span></button>`).join("")}</div><button type="button" class="btn book-check" data-book-check disabled>Проверить</button><div class="book-feedback" role="status" aria-live="polite"></div></fieldset>`).join("")}</section>`).join("")}`;
+  return `<h2>Задания из книги</h2>${chapter.exercises.map(ex => `<section class="book-exercise"><p lang="es">${esc(ex.instruction)}</p>${ex.passage ? `<p class="book-exercise-passage" lang="es">${esc(ex.passage)}</p>` : ""}${(ex.images || []).map(bookFigure).join("")}${ex.questions.map((q, i) => q.kind === "reflection" ? `<fieldset class="book-question" data-book-exercise="${esc(ex.id)}" data-book-question="${i}"><legend lang="es">${esc(q.prompt)}</legend><p class="muted">Поделитесь своей версией: здесь нет единственного правильного ответа.</p><textarea class="book-reflection" aria-label="Ваш ответ" lang="es">${esc(bookReflectionValue(bookReflectionKey(chapter, ex, i)))}</textarea><button class="btn ghost" type="button" data-book-save-reflection>Сохранить ответ</button><div class="book-feedback" role="status" aria-live="polite"></div></fieldset>` : `<fieldset class="book-question" data-book-exercise="${esc(ex.id)}" data-book-question="${i}"><legend lang="es">${esc(q.prompt)}</legend><div class="book-choices">${q.options.map((option, j) => `<button class="btn ghost" type="button" data-book-choice="${j}" aria-pressed="false" lang="es"><span>${esc(option)}</span><span class="book-choice-status" data-book-choice-status></span></button>`).join("")}</div><button type="button" class="btn book-check" data-book-check disabled>Проверить</button><div class="book-feedback" role="status" aria-live="polite"></div></fieldset>`).join("")}</section>`).join("")}`;
 }
 function bookSetPanel(name, focus = false) {
   if (typeof closeBookPopover === "function") closeBookPopover();
@@ -1204,6 +1152,15 @@ function closeBookPopover() {
     btn.classList.remove("is-open");
     btn.removeAttribute?.("aria-expanded");
   });
+  document.querySelectorAll?.(".book-note-item.is-open").forEach(item => item.classList.remove("is-open"));
+}
+// Разбор стоит рядом с текстом (широкий экран): пояснение подсвечивается в колонке, прокручивается только она.
+function bookShowBeside(note) {
+  const card = note.closest?.("[data-book-lexicon]");
+  if (!card || getComputedStyle(card).position !== "sticky") return false;
+  card.scrollTop += note.getBoundingClientRect().top - card.getBoundingClientRect().top - Math.max(0, (card.clientHeight - note.offsetHeight) / 2);
+  const box = note.getBoundingClientRect();
+  return box.top >= bookReadingOffset() - 16 && box.bottom <= window.innerHeight;
 }
 function bookPopover(trigger, targetId) {
   const root = document.querySelector?.("[data-book-chapter-view]");
@@ -1211,6 +1168,9 @@ function bookPopover(trigger, targetId) {
   if (!root || !target || !root.contains(target) || !trigger) return;
   if (trigger.classList?.contains("is-open")) { closeBookPopover(); return; }
   closeBookPopover();
+  trigger.classList?.add("is-open");
+  target.classList?.add("is-open");
+  if (bookShowBeside(target)) return;
   const key = String(targetId || "").replace(/^book-note-/, "");
   const [bIdx, nIdx] = key.split("-").map(Number);
   const chapter = typeof bookCurrentText === "function" ? bookCurrentText() : null;
@@ -1224,7 +1184,6 @@ function bookPopover(trigger, targetId) {
   pop.setAttribute("aria-label", term ? `Разбор слова: ${term}` : "Разбор слова");
   pop.innerHTML = `<div class="book-popover-head">${num ? `<span class="book-popover-num">${esc(num)}</span>` : ""}<strong class="book-popover-term" lang="es">${esc(term)}</strong><button type="button" class="book-popover-close" data-book-popover-close aria-label="Закрыть подсказку">×</button></div><p class="book-popover-body">${esc(explanation)}</p>`;
   document.body.appendChild(pop);
-  trigger.classList?.add("is-open");
   trigger.setAttribute?.("aria-expanded", "true");
   const rects = trigger.getClientRects?.();
   const rect = (rects && rects.length ? rects[0] : null) || trigger.getBoundingClientRect?.() || {top: 120, bottom: 144, left: 40, width: 80};
@@ -1261,17 +1220,13 @@ function bookJump(targetId) {
   setTimeout(() => flash.classList.remove("book-jump-highlight"), 1700);
 }
 function bookFinishView(book, chapter, state) {
-  const read = state.read.includes(bookTextKey(book, chapter));
-  const next = book.story ? undefined : bookNextChapter(book, chapter);
-  const status = read ? (book.story ? "✓ Рассказ прочитан" : "✓ Глава прочитана") : "";
-  const action = book.story && read ? "Снять отметку о прочтении" : next ? "Прочитано · следующая глава →" : "Отметить прочитанным";
-  return `<footer class="book-finish" data-book-finish>
-    <p class="book-reading-label" data-book-finish-status role="status">${status}</p>
-    <div class="book-finish-actions">
-      <button type="button" class="btn${book.story && read ? " ghost" : ""}" data-book-mark-read ${read && !book.story ? "hidden" : ""}>${!book.story && !next ? "Отметить прочитанной" : action}</button>
-      ${next && read ? `<button type="button" class="btn" data-book-chapter="${esc(next.id)}">Следующая глава →</button>` : ""}
-      ${!book.story && !next ? '<button type="button" class="btn ghost" data-book-nav="chapters">К главам книги</button>' : ""}
-    </div>${!next ? bookNextVolumeView(book, state) : ""}</footer>`;
+  const read = state.read.includes(bookTextKey(book, chapter)), next = book.story ? undefined : bookNextChapter(book, chapter);
+  const text = read ? (book.story ? "Рассказ прочитан" : "Глава прочитана") : next ? `Дочитали? Дальше глава ${esc(next.number)}.` : book.story ? "Дочитали рассказ?" : "Дочитали главу?";
+  const mark = (label, ghost) => `<button type="button" class="btn${ghost ? " ghost" : ""}" data-book-mark-read>${label}</button>`;
+  const button = book.story ? (read ? mark("Снять отметку о прочтении", true) : mark("Отметить прочитанным"))
+    : !read ? mark(next ? "Прочитано, читать дальше" : "Отметить прочитанной")
+    : next ? `<button type="button" class="btn" data-book-chapter="${esc(next.id)}">Следующая глава</button>` : '<button type="button" class="btn" data-book-nav="chapters">Главы книги</button>';
+  return `<footer class="bk-finish" data-book-finish><p role="status" data-book-finish-status>${text}</p>${button}</footer>${next ? "" : bookNextVolumeView(book, state)}`;
 }
 function bookCopyFallback(text) {
   if (typeof document === "undefined") return false;
@@ -1344,27 +1299,26 @@ function bookSetAudioRate(button) {
     btn.setAttribute("aria-pressed", String(btn === button));
   });
 }
+function bookPartView(block, index, total) {
+  const links = bookLexicon(block, index), notes = bookNoteOrder(block, links);
+  const copy = typeof ownerAccess !== "undefined" && ownerAccess ? `<button type="button" class="btn ghost sm book-copy-btn" data-book-copy="${index}" aria-label="Скопировать текст части ${index + 1} без номеров" title="Скопировать текст без номеров">📋 Скопировать</button>` : "";
+  const items = notes.map(({note, link}) => `<li class="book-note-item"${link ? ` id="book-note-${esc(link.key)}" tabindex="-1"` : ""}>${bookNote(note, link)}</li>`).join("");
+  const pronouns = block.pronouns && (!Array.isArray(block.pronouns) || block.pronouns.length) ? `<details class="book-pronouns"><summary>Местоимения в этой части</summary>${bookPronouns(block.pronouns)}</details>` : "";
+  return `<section class="book-block"><div class="book-page"><div class="book-part-head"><h2 class="book-part">Часть ${index + 1} из ${total}</h2>${copy}</div>${bookAudio(block, index)}${bookOriginal(block, links)}
+    <details class="book-translation"><summary>Перевод</summary><p>${bookText(block.ru, bookMarks(block, "ru"))}</p></details></div>
+    ${items || pronouns ? `<aside class="book-lexicon" aria-label="Разбор части ${index + 1}"><div class="book-lexicon-card" tabindex="0" data-book-lexicon>${items ? `<h3>Разбор</h3><ul>${items}</ul>` : ""}${pronouns}</div></aside>` : ""}</section>`;
+}
 function bookView() {
-  const b = bookById(view.book), chapter = b?.story || b?.chapters.find(c => c.id === view.bookChapter);
-  if (!chapter) return b ? bookChaptersView() : booksView();
-  const reading = bookReading(b);
-  const isOwner = typeof ownerAccess !== "undefined" && ownerAccess;
-  const hasExercises = Boolean(chapter.exercises?.length);
+  const book = bookById(view.book), chapter = book?.story || book?.chapters.find(c => c.id === view.bookChapter);
+  if (!chapter) return book ? bookChaptersView() : booksView();
+  const state = bookReading(book), hasExercises = Boolean(chapter.exercises?.length);
   const total = (chapter.exercises || []).flatMap(ex => ex.questions).filter(q => q.kind !== "reflection").length;
-  const folio = bookFolioActive();
-  const head = b.story ? bookStoryOverview(b, reading)
-    : `<button class="btn ghost sm back" data-book-nav="chapters">← Главы книги</button><p${folio ? ' class="book-folio-chapter-heading"' : ""}>${esc(bookTitle(b))} · ${esc(bookChapterLabel(chapter))}</p><span class="book-complete-badge book-current-read" data-book-current-read ${reading.read.includes(chapter.id) ? "" : "hidden"}>${BOOK_READ_LABEL}</span>`;
-  return `<div data-book-chapter-view>${head}${folio ? bookLayoutControls() : ""}
-    ${hasExercises ? `<div class="book-tabs" role="tablist" aria-label="Содержание главы"><button type="button" class="btn ghost" id="book-tab-analysis" role="tab" aria-controls="book-panel-analysis" aria-selected="true" data-book-panel-tab="analysis">Разбор</button><button type="button" class="btn ghost" id="book-tab-exercises" role="tab" aria-controls="book-panel-exercises" aria-selected="false" tabindex="-1" data-book-panel-tab="exercises">Упражнения</button></div>` : ""}
-    <div class="book-panel" data-book-panel="analysis" ${hasExercises ? 'id="book-panel-analysis" role="tabpanel" aria-labelledby="book-tab-analysis" tabindex="0"' : ""}>${chapter.blocks.map((block, index) => {
-      const links = bookLexicon(block, index);
-      const notes = bookNoteOrder(block, links);
-      const copyBtn = isOwner ? `<button type="button" class="btn ghost sm book-copy-btn" data-book-copy="${index}" aria-label="Скопировать текст части ${index + 1} без номеров" title="Скопировать текст без номеров">📋 Скопировать</button>` : "";
-      const original = `${bookOriginal(block, links)}<details><summary>Перевод</summary><p>${bookText(block.ru, bookMarks(block, "ru"))}</p></details>`;
-      const lexicon = `<h4>Разбор</h4><ul>${notes.map(({note, link}) => `<li${link ? ` class="book-note-item" id="book-note-${esc(link.key)}" tabindex="-1"` : ""}>${bookNote(note, link)}</li>`).join("")}</ul>${block.pronouns && (!Array.isArray(block.pronouns) || block.pronouns.length) ? `<details class="book-pronouns"><summary>Мини-разбор местоимений</summary>${bookPronouns(block.pronouns)}</details>` : ""}`;
-      const content = folio ? `<div class="book-folio-spread"><div class="book-folio-reading">${original}</div><aside class="book-folio-lexicon" aria-label="Разбор лексики и местоимений">${lexicon}</aside></div>` : original + lexicon;
-      return `<section class="vseg book-block"><div class="book-part-head"><h3 class="book-part">Часть ${index + 1} из ${chapter.blocks.length}</h3>${copyBtn}</div>${bookAudio(block, index)}${content}</section>`;
-    }).join("")}${bookFinishView(b, chapter, reading)}</div>
+  const tab = (name, label, on) => `<button type="button" id="book-tab-${name}" role="tab" aria-controls="book-panel-${name}" aria-selected="${on}"${on ? "" : ' tabindex="-1"'} data-book-panel-tab="${name}">${label}</button>`;
+  const tabs = hasExercises ? `<div class="book-tabs" role="tablist" aria-label="Содержание главы">${tab("analysis", "Разбор", true)}${tab("exercises", "Упражнения", false)}</div>` : "";
+  const head = book.story ? `${bookParentBack(book)}${bookIntro(book, state)}${tabs}`
+    : `${bookBack("Главы книги", 'data-book-nav="chapters"')}<header class="bk-head"><div><p lang="es">${esc(book.title)}</p><h1>${esc(bookChapterLabel(chapter))}</h1><p class="bk-done" data-book-current-read ${state.read.includes(chapter.id) ? "" : "hidden"}>${BOOK_READ_LABEL}</p></div>${tabs}</header>`;
+  return `<div class="bk" data-book-chapter-view>${head}
+    <div class="book-panel" data-book-panel="analysis" ${hasExercises ? 'id="book-panel-analysis" role="tabpanel" aria-labelledby="book-tab-analysis" tabindex="0"' : ""}>${chapter.blocks.map((block, index) => bookPartView(block, index, chapter.blocks.length)).join("")}<div data-book-finish-area>${bookFinishView(book, chapter, state)}</div></div>
     ${hasExercises ? `<div class="book-panel" data-book-panel="exercises" id="book-panel-exercises" role="tabpanel" aria-labelledby="book-tab-exercises" tabindex="0" hidden>${total ? `<p data-book-progress role="status" aria-live="polite">Выполнено: 0 из ${total}</p>` : ""}${bookExercises(chapter)}</div>` : ""}</div>`;
 }
 

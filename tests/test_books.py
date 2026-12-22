@@ -13,8 +13,8 @@ def test_books_hide_chapter_availability_badges_but_keep_chapter_navigation():
     # Book and anthology lists, their full chapter catalogs and unpublished
     # chapter labels remain intact, only the redundant availability counter goes.
     assert 'bookCardsView(members)' in template
-    assert 'const catalog = b.chapter_catalog || b.chapters;' in template
-    assert 'book-chapter-soon' in template
+    assert 'const catalog = book.chapter_catalog || book.chapters;' in template
+    assert '<small>Скоро</small>' in template
     assert 'data-book-chapter=' in template
     assert 'book-annotation' in template
 
@@ -29,7 +29,7 @@ def test_book_reading_views_do_not_show_redundant_analysis_heading():
     assert 'function bookView()' in template
     assert 'data-book-nav="chapters"' in template
     assert 'data-book-nav="level"' in template
-    assert 'esc(bookTitle(b))' in template
+    assert 'esc(book.title)' in template
     assert 'esc(bookChapterLabel(chapter))' in template
     assert 'book-annotation' in template
 

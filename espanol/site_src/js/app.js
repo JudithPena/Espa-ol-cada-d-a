@@ -141,17 +141,6 @@ function render() {
   if (view.tab !== "book") pendingBookResume = null;
   if (view.tab !== "grammar") pendingGrammarResume = null;
   if (pendingBookRoute && dataLoaded.has(COURSE.resources.books.url)) bookRoute(pendingBookRoute);
-  const folio = !S && !G && bookFolioActive();
-  const rootData = document.documentElement.dataset;
-  if (rootData) {
-    if (folio) {
-      rootData.bookFolio = "books";
-      rootData.bookLayout = bookLayout();
-    } else {
-      delete rootData.bookFolio;
-      delete rootData.bookLayout;
-    }
-  }
   if (dataWait(dataRefs(), render)) { if (!pendingBookRoute) navSync(); return; }
   if (pendingGrammarResume) {
     const unitId = pendingGrammarResume;
@@ -281,7 +270,7 @@ function renderView() {
   }
   const body = { home: homeView, course: courseView, grammar: grammarView, "grammar-reference":refView, videos: videosView,
     video: videoView,
-    books: booksView, "book-series": bookSeriesRouteView, "book-level": bookLevelView, "book-chapters": bookChaptersView, book: bookView, stats: statsView }[view.tab]();
+    books: booksView, "book-series": bookSeriesRouteView, "book-level": booksView, "book-chapters": bookChaptersView, book: bookView, stats: statsView }[view.tab]();
   app.innerHTML = `${topBar()}<main><div class="wrap">${body}</div></main>${tabsBar()}`;
   if (view.tab === "grammar-reference") refFilter();
   if (view.tab === "video") {
@@ -465,7 +454,6 @@ document.addEventListener("click", e => {
   if (d.bookJump) return el.classList.contains("book-term-link") ? bookPopover(el, d.bookJump) : bookJump(d.bookJump);
   if ("bookCopy" in d) return bookCopyBlock(el);
   if (d.bookRate != null) return bookSetAudioRate(el);
-  if (d.bookLayout) return bookSetLayout(d.bookLayout);
   if ("bookMarkRead" in d) return bookFinishReading(el);
   if ("bookToggleRead" in d) return bookToggleRead(el);
   if ("bookToggleAll" in d) return bookToggleBookRead(el);
@@ -589,11 +577,11 @@ document.addEventListener("click", e => {
     const pos = book && bookResumePosition(book);
     if (pos) return bookGo(book.level, book.id, pos.chapter, pos.block);
   }
-  if (d.bookLevel) return bookGo(d.bookLevel);
+  if (d.bookLevel) return bookPickLevel(d.bookLevel);
   if (d.bookId) return bookGo(bookById(d.bookId)?.level || view.bookLevel, d.bookId);
   if (d.bookChapter) return bookGo(view.bookLevel, view.book, d.bookChapter);
   if (d.bookNav === "levels") return bookGo();
-  if (d.bookNav === "level") return bookGo(view.bookLevel);
+  if (d.bookNav === "level") { bookGo(view.bookLevel); return bookShowShelf(); }
   if (d.bookNav === "chapters") return bookGo(view.bookLevel, view.book);
   if (d.video) return videoGo(d.video);
   if (d.tab === "videos") return videoGo();

@@ -245,12 +245,11 @@ button.glesson:hover, .gstage:not(:disabled):hover { background: var(--accent-so
 .ghero-art img { display: block; width: 84px; height: 84px; border-radius: 16px; }
 
 /* Верхняя панель держит те же края, что и страница под ней. */
-:root:has(.home, .progress-page, .vid) { --page: 1192px; }
+:root:has(.home, .progress-page, .vid, .bk) { --page: 1192px; }
 :root:has(.academy) { --page: 990px; }
 :root:has(.ac-topic) { --page: 1192px; }
 :root:has(.groute) { --page: 720px; }
 :root:has(.ref-page) { --page: 1280px; }
-:root[data-book-folio] { --page: 1120px; }
 @media (min-width: 720px) { :root:has(.groute) { --page: 960px; } }
 @media (min-width: 1100px) { :root:has(.groute) { --page: 1240px; } :root:has(.groute-unit) { --page: 1080px; } }
 .top .wrap { max-width: var(--page, 640px); }

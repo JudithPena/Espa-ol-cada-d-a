@@ -4,7 +4,9 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const { loadSiteTemplate } = require('../tools/site_template.cjs');
 const source = loadSiteTemplate();
-const readerSource = source.slice(source.indexOf('const studyWordPattern'), source.indexOf('function courseView()'));
+// Общие помощники сайта, которых нет в вырезанном куске: иконка и склонение.
+const stubs = 'var uiIcon = name => `<svg data-icon="${name}"></svg>`; if (typeof plural === "undefined") var plural = (n, one, few, many) => n === 1 ? one : n < 5 ? few : many;';
+const readerSource = stubs + source.slice(source.indexOf('const studyWordPattern'), source.indexOf('function courseView()'));
 const ctx = { esc: s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'})[c]) };
 vm.createContext(ctx); vm.runInContext(readerSource, ctx);
 test('video captions keep a phrase in one button and distinguish later occurrences', () => {
@@ -27,7 +29,7 @@ test('overlaps choose the longest at a given position and remain unnested', () =
 });
 test('markup in original, marks and structured notes is escaped', () => {
   assert.equal(ctx.bookText('<b>gato</b>', ['gato']), '&lt;b&gt;<strong>gato</strong>&lt;/b&gt;');
-  assert.equal(ctx.bookNote({term:'<img>', explanation:'& unsafe'}), '<strong>&lt;img&gt;</strong> — &amp; unsafe');
+  assert.equal(ctx.bookNote({term:'<img>', explanation:'& unsafe'}), '<span><strong lang="es">&lt;img&gt;</strong> <span>&amp; unsafe</span></span>');
   assert.equal(ctx.bookNote('<b>legacy</b>'), '&lt;b&gt;legacy&lt;/b&gt;');
 });
 test('structured notes and legacy marks coexist', () => {
@@ -66,7 +68,7 @@ test('each book block has its own closed pronoun disclosure without an exclusive
 });
 
 test('catalog groups books by level and chapters by book, including empty levels', () => {
-  const catalogSource = source.slice(source.indexOf('function booksView()'), source.indexOf('function bookText('));
+  const catalogSource = stubs + source.slice(source.indexOf('/* ---------- «Разбор книг»: раздел с полкой'), source.indexOf('function bookText('));
   const chapters = [{id:'1', number:1, title:'Первый'}, {id:'2', number:2, title:'Второй'}];
   const cat = {esc:ctx.esc, plural: (n,one,few,many) => n === 1 ? one : n < 5 ? few : many,
     view:{bookLevel:'B2', book:'first'}, COURSE:{books:[
@@ -74,11 +76,12 @@ test('catalog groups books by level and chapters by book, including empty levels
       {id:'second',title:'Другая',author:'Автор',level:'B2',vocabulary_min_level:'B2',chapters:[]},
       {id:'third',title:'Лёгкая',author:'Автор',level:'A1',vocabulary_min_level:'A1',chapters:[]} ]}};
   vm.createContext(cat); vm.runInContext(catalogSource, cat);
-  assert.equal((cat.booksView().match(/data-book-level=/g) || []).length, 6);
-  assert.equal((cat.bookLevelView().match(/data-book-id=/g) || []).length, 2);
+  // Пустые уровни не показываются, старая ссылка на пустой уровень открывает ближайший непустой.
+  assert.deepEqual([...cat.booksView().matchAll(/data-book-level="(\w+)"/g)].map(m => m[1]), ['A1', 'B2']);
+  assert.equal((cat.booksView().match(/data-book-id=/g) || []).length, 2);
   assert.equal((cat.bookChaptersView().match(/data-book-chapter=/g) || []).length, 2);
-  cat.view.bookLevel='A1'; assert.equal((cat.bookLevelView().match(/data-book-id=/g) || []).length, 1);
-  cat.view.bookLevel='C2'; assert.match(cat.bookLevelView(), /На этом уровне пока нет книг/);
+  cat.view.bookLevel='A1'; assert.equal((cat.booksView().match(/data-book-id=/g) || []).length, 1);
+  cat.view.bookLevel='C2'; assert.match(cat.booksView(), /data-book-level="\w+" aria-pressed="true"/);
   cat.location = {hash:'#books/B2/first/2'}; assert.equal(cat.bookSync(), true);
   assert.equal(cat.view.tab, 'book'); assert.equal(cat.view.bookChapter, '2');
   cat.location.hash = '#books/B2/first/draft'; cat.bookSync();
@@ -222,7 +225,7 @@ test('chapters with exercises open on analysis and keep both panels mounted', ()
   chapter.exercises = [];
   const empty = ctx.bookView();
   assert.doesNotMatch(empty,/role="tablist"|id="book-panel-exercises"|data-book-check/);
-  assert.match(empty,/class="vseg book-block"/);
+  assert.match(empty,/class="book-block"/);
 });
 
 test('chapter labels omit missing titles and technical placeholders without inventing names', () => {
@@ -238,19 +241,19 @@ test('reading parts show sequential numbers without editorial titles', () => {
     COURSE:{books:[{id:'vacaciones',title:'Lola Lago - Vacaciones al sol',chapters:[chapter]}]}};
   vm.createContext(context); vm.runInContext(readerSource, context);
   const html = context.bookView();
-  assert.deepEqual([...html.matchAll(/<h3 class="book-part">([^<]+)<\/h3>/g)].map(m=>m[1]),
+  assert.deepEqual([...html.matchAll(/<h2 class="book-part">([^<]+)<\/h2>/g)].map(m=>m[1]),
     ['Часть 1 из 3', 'Часть 2 из 3', 'Часть 3 из 3']);
-  assert.match(html, /Lola Lago - Vacaciones al sol · Глава 1<\/p>/);
+  assert.match(html, /Lola Lago - Vacaciones al sol<\/p><h1>Глава 1<\/h1>/);
   assert.doesNotMatch(html, /role="tablist"|Sin título|Untitled|Старый подзаголовок/);
   assert.equal((html.match(/<summary>Перевод<\/summary>/g) || []).length, 3);
   assert.equal((html.match(/<details class="book-pronouns">/g) || []).length, 1);
   chapter.number = 2;
-  assert.match(context.bookView(), /Глава 2<\/p>/);
+  assert.match(context.bookView(), /<h1>Глава 2<\/h1>/);
   assert.match(context.bookView(), /Часть 1 из 3/);
 });
 
-test('chapter cards use stable individual icons and escape labels and icon text', () => {
-  const catalog = source.slice(source.indexOf('function booksView()'),source.indexOf('function bookText('));
+test('chapter cards show their numbers and escape labels', () => {
+  const catalog = stubs + source.slice(source.indexOf('/* ---------- «Разбор книг»: раздел с полкой'), source.indexOf('function bookText('));
   const context = {esc:ctx.esc, view:{book:'test'}, COURSE:{books:[{id:'test',title:'Test',author:'Author',level:'A1',chapters:[
     {id:'one',number:1,title:'Sin título',icon:'☀️'},
     {id:'two',number:2,title:'<img>',icon:'<svg>'},
@@ -258,27 +261,22 @@ test('chapter cards use stable individual icons and escape labels and icon text'
   ]}]}};
   vm.createContext(context); vm.runInContext(catalog,context);
   const html = context.bookChaptersView();
-  assert.match(html, /aria-hidden="true">☀️<\/span>/);
+  assert.match(html, /data-book-toggle-read="one"[^>]*>1<\/button>/);
   assert.match(html, />Глава 1<\/b>/);
   assert.match(html, />Глава 2\. &lt;img&gt;<\/b>/);
-  assert.match(html, /aria-hidden="true">&lt;svg&gt;<\/span>/);
-  assert.match(html, /aria-hidden="true">📖<\/span>/);
-  assert.doesNotMatch(html, /Sin título|<img>|<svg>|Глава 3\./);
+  assert.doesNotMatch(html, /Sin título|<img>|<svg>|☀️|Глава 3\./);
 });
 
-test('series numbers appear in titles without changing unnumbered books', () => {
-  assert.equal(ctx.bookTitle({title:'Vacaciones al sol',series:{number:1}}), '1. Vacaciones al sol');
-  assert.equal(ctx.bookTitle({title:'Una nota falsa',series:{number:2}}), '2. Una nota falsa');
-  assert.equal(ctx.bookTitle({title:'Other book'}), 'Other book');
-  const catalog = source.slice(source.indexOf('function booksView()'), source.indexOf('function bookText('));
+test('series place appears next to the title and old level links keep working', () => {
+  const catalog = stubs + source.slice(source.indexOf('/* ---------- «Разбор книг»: раздел с полкой'), source.indexOf('function bookText('));
   const context = {esc:ctx.esc, view:{bookLevel:'A2',book:'nota'},
     COURSE:{books:[{id:'nota',title:'Una nota falsa',author:'Author',level:'A2',chapters:[{id:'7',number:7,title:''}],
       series:{id:'lola',title:'Lola Lago, detective',number:2}}]},
     plural:(n,one)=>one};
   vm.createContext(context); vm.runInContext(catalog,context);
-  assert.match(context.bookLevelView(), />2\. Una nota falsa<\/b>/);
-  assert.match(context.bookLevelView(), /Lola Lago, detective/);
-  assert.match(context.bookChaptersView(), /<h2>2\. Una nota falsa<\/h2>/);
+  assert.match(context.booksView(), />Una nota falsa<\/b><small><span lang="es">Lola Lago, detective<\/span>, книга&nbsp;2/);
+  assert.match(context.booksView(), /Lola Lago, detective/);
+  assert.match(context.bookChaptersView(), /<h1 lang="es">Una nota falsa<\/h1>/);
   context.bookRoute(['books','A1','nota','7']);
   assert.equal(context.view.tab,'book');
   assert.equal(context.view.bookLevel,'A2');
@@ -289,7 +287,7 @@ test('series numbers appear in titles without changing unnumbered books', () => 
 test('book text preserves single dialogue line breaks and real paragraph breaks', () => {
   const text = 'Un párrafo.\n\n— ¿Dónde estás?\n— Estoy aquí.\nDice, sonriendo.\n— Entonces ven conmigo.\n\nOtra escena.';
   assert.equal(ctx.bookText(text,['aquí']), text.replace('aquí','<strong>aquí</strong>'));
-  assert.match(source,/\.book-block p\s*\{[^}]*white-space:\s*pre-line/);
+  assert.match(source,/\.book-page > p\[lang="es"\]\s*\{[^}]*white-space:\s*pre-line/);
   const chapter = JSON.parse(fs.readFileSync('content/books/lola-lago-nota-falsa/chapters/001.json','utf8'));
   const html = ctx.bookText(chapter.blocks[3].es,ctx.bookMarks(chapter.blocks[3],'es'));
   assert.match(html,/–¿Y…\? –pregunta Lola\.\n–Que/);
@@ -303,17 +301,17 @@ test('story without chapters opens straight from its card and shows no chapter l
   const cat = {esc:ctx.esc, plural:(n,one,few,many) => n === 1 ? one : n < 5 ? few : many,
     view:{bookLevel:'A2'}, COURSE:{books:[{...meta, chapters:[], story}]}};
   vm.createContext(cat); vm.runInContext(readerSource, cat);
-  const card = cat.bookLevelView();
+  const card = cat.booksView();
   assert.match(card, /data-book-id="los-tres-cerditos"/); assert.match(card, /рассказ/);
   assert.match(card, /class="book-cover"/); assert.ok(card.includes(`src="${meta.cover}"`));
   cat.COURSE.books[0].cover = null;
-  assert.match(cat.bookLevelView(), /🐷/);
+  assert.match(cat.booksView(), /🐷/);
   assert.doesNotMatch(card, /глав/);
   cat.location = {hash:'#books/A2/los-tres-cerditos'}; assert.equal(cat.bookSync(), true);
   assert.equal(cat.view.tab, 'book'); assert.equal(cat.view.bookChapter, null);
   const html = cat.bookView();
-  assert.doesNotMatch(html, /Глава/); assert.match(html, /data-book-nav="level"/); assert.match(html, /Los tres cerditos y el Lobo · Cuento popular/);
-  assert.equal((html.match(/class="vseg book-block"/g) || []).length, story.blocks.length);
+  assert.doesNotMatch(html, /Глава/); assert.match(html, /data-book-nav="level"/); assert.match(html, /<h1 lang="es">Los tres cerditos y el Lobo<\/h1><p>Cuento popular/);
+  assert.equal((html.match(/class="book-block"/g) || []).length, story.blocks.length);
   assert.equal((html.match(/<details class="book-pronouns">/g) || []).length, story.blocks.length);
   assert.equal((html.match(/class="book-figure"/g) || []).length, 5);
   assert.equal(cat.bookHash(), '#books/A2/los-tres-cerditos');
@@ -339,7 +337,7 @@ test('block illustrations are placed before their line and keep highlights intac
 });
 
 test('complete contents show unavailable chapters but route only to published analysis', () => {
-  const catalogSource = source.slice(source.indexOf('function booksView()'), source.indexOf('function bookText('));
+  const catalogSource = stubs + source.slice(source.indexOf('/* ---------- «Разбор книг»: раздел с полкой'), source.indexOf('function bookText('));
   const dir = 'content/books/harry-potter-piedra/chapters';
   const raw = fs.readdirSync(dir).filter(f => f.endsWith('.json')).map(f => JSON.parse(fs.readFileSync(`${dir}/${f}`, 'utf8')));
   const meta = JSON.parse(fs.readFileSync('content/books/harry-potter-piedra/book.json', 'utf8'));
@@ -347,11 +345,11 @@ test('complete contents show unavailable chapters but route only to published an
   const cat = {esc:ctx.esc, plural:(n,one,few,many) => n === 1 ? one : n < 5 ? few : many,
     view:{bookLevel:'B2',book:book.id}, COURSE:{books:[book]}};
   vm.createContext(cat); vm.runInContext(catalogSource, cat);
-  assert.match(cat.bookLevelView(), /17 глав/);
+  assert.match(cat.booksView(), /17 глав/);
   const html = cat.bookChaptersView();
-  assert.equal((html.match(/class="mcard book-chapter-card"/g) || []).length, 17);
+  assert.equal((html.match(/class="bk-node"/g) || []).length, 17);
   assert.equal((html.match(/data-book-chapter=/g) || []).length, 2);
-  assert.equal((html.match(/ disabled>/g) || []).length, 15);
+  assert.equal((html.match(/data-book-toggle-read=/g) || []).length, 2);
   assert.equal((html.match(/>Скоро</g) || []).length, 15);
   assert.doesNotMatch(html, /Доступно /);
   assert.match(html, /Глава 6\. El viaje desde el andén nueve y tres cuartos/);
@@ -366,11 +364,11 @@ test('complete contents show unavailable chapters but route only to published an
   book.chapters.push(raw.find(c => c.id === '3'));
   cat.location.hash = `#books/B2/${book.id}/3`; cat.bookSync();
   assert.equal(cat.view.tab, 'book'); assert.equal(cat.view.bookChapter, '3');
-  assert.equal((cat.bookChaptersView().match(/ disabled>/g) || []).length, 14);
+  assert.equal((cat.bookChaptersView().match(/>Скоро</g) || []).length, 14);
 });
 
 test('unavailable titles and large cover attributes remain escaped', () => {
-  const catalogSource = source.slice(source.indexOf('function booksView()'), source.indexOf('function bookText('));
+  const catalogSource = stubs + source.slice(source.indexOf('/* ---------- «Разбор книг»: раздел с полкой'), source.indexOf('function bookText('));
   const cat = {esc:ctx.esc, view:{book:'test'}, COURSE:{books:[{id:'test',title:'<Title>',author:'<Author>',
     level:'B2', cover:'cover" onerror="bad', chapters:[], chapter_catalog:[{id:'1',number:1,title:'<script>',icon:'<img>',status:'draft'}]}]}};
   vm.createContext(cat); vm.runInContext(catalogSource, cat);
@@ -381,17 +379,17 @@ test('unavailable titles and large cover attributes remain escaped', () => {
 });
 
 test('anthology is one B1 card with eight ordered readers and working old links', () => {
-  const catalogSource = source.slice(source.indexOf('function booksView()'), source.indexOf('function bookText('));
+  const catalogSource = stubs + source.slice(source.indexOf('/* ---------- «Разбор книг»: раздел с полкой'), source.indexOf('function bookText('));
   const books = fs.readdirSync('content/books').map(id => JSON.parse(fs.readFileSync(`content/books/${id}/book.json`, 'utf8'))).map(b => ({...b,chapters:[],chapter_catalog:[]}));
   const parent = books.find(b => b.id === 'olly-richards-short-stories-beginners');
   const members = parent.books.map(id => books.find(b => b.id === id));
   const cat = {esc:ctx.esc, plural:(_,a)=>a,view:{bookLevel:'B1',book:parent.id},COURSE:{books}};
   vm.createContext(cat);vm.runInContext(catalogSource,cat);
-  const level = cat.bookLevelView();
+  const level = cat.booksView();
   assert.match(level, new RegExp(`data-book-id="${parent.id}"`));
   for (const b of members) assert.ok(!level.includes(`data-book-id="${b.id}"`));
   cat.view.bookLevel = 'A2';
-  assert.ok(!cat.bookLevelView().includes('olly-richards'));
+  assert.ok(!cat.booksView().includes('olly-richards'));
   cat.bookRoute(['books','B1',parent.id]);
   const html = cat.bookChaptersView();
   assert.match(html,/Рассказы сборника/);
@@ -524,7 +522,7 @@ test('all catalogued works have concise original spoiler-free introductions', ()
 });
 
 test('cover and annotation render together in regular book, anthology and standalone story', () => {
-  const catalogSource = source.slice(source.indexOf('function booksView()'), source.indexOf('function courseView()'));
+  const catalogSource = stubs + source.slice(source.indexOf('/* ---------- «Разбор книг»: раздел с полкой'), source.indexOf('function courseView()'));
   const sandbox = {
     esc: ctx.esc, plural: (n, a, b, c) => n === 1 ? a : n < 5 ? b : c,
     view: {bookLevel:'B1', book:'normal', bookChapter:null},
@@ -540,13 +538,13 @@ test('cover and annotation render together in regular book, anthology and standa
     annotation:'Три персонажа отправляются в путь.',chapters:[],story:{blocks:[{title:'Начало',es:'Había una vez.',ru:'Жили-были.',notes:[],pronouns:[]}]}};
   sandbox.COURSE.books=[normal,collection,story];
   const chapters = sandbox.bookChaptersView();
-  assert.match(chapters, /class="book-intro"/);
+  assert.match(chapters, /class="bk-intro"/);
   assert.match(chapters, /class="book-cover-large" src="cover.webp"/);
   assert.match(chapters, /class="book-annotation"/);
   assert.match(chapters, /История о путешествии &lt;без спойлеров&gt; &amp; загадке/);
   assert.doesNotMatch(chapters, /<без спойлеров>/);
   assert.ok(chapters.indexOf('cover.webp') < chapters.indexOf('book-annotation'));
-  assert.ok(chapters.indexOf('book-annotation') < chapters.indexOf('<h3>Главы</h3>'));
+  assert.ok(chapters.indexOf('book-annotation') < chapters.indexOf('<h2>Главы</h2>'));
   sandbox.view.book='collection';
   const anthology=sandbox.bookChaptersView();
   assert.match(anthology, /class="book-cover-large" src="all.webp"/);
@@ -557,8 +555,6 @@ test('cover and annotation render together in regular book, anthology and standa
   assert.match(standalone, /class="book-cover-large" src="story.webp"/);
   assert.match(standalone, /Три персонажа отправляются в путь/);
   assert.ok(standalone.indexOf('book-annotation') < standalone.indexOf('Había una vez'));
-  assert.ok(source.includes('@media (min-width: 530px)'));
-  assert.ok(source.includes('book-intro:has(.book-cover-large)'));
 });
 
 test('a forthcoming anthology story opens its cover and annotation with a link back', () => {
@@ -575,11 +571,11 @@ test('a forthcoming anthology story opens its cover and annotation with a link b
   assert.match(html, /class="book-cover-large" src="next.webp"/);
   assert.match(html, /Аннотация сказки\./);
   assert.match(html, /data-book-id="tales"/);
-  assert.doesNotMatch(html, /<h3>Главы|data-book-mark-read|book-block/);
+  assert.doesNotMatch(html, /<h2>Главы|data-book-mark-read|book-block/);
 });
 
 test('source metadata supports unillustrated chapters without an annotation layout regression', () => {
-  const catalogSource = source.slice(source.indexOf('function booksView()'), source.indexOf('function bookText('));
+  const catalogSource = stubs + source.slice(source.indexOf('/* ---------- «Разбор книг»: раздел с полкой'), source.indexOf('function bookText('));
   const sandbox={esc:ctx.esc,plural:(_,a)=>a,COURSE:{books:[{id:'legacy',title:'Тест',author:'Автор',level:'A1',
     chapters:[],chapter_catalog:[],annotation:'Короткое описание тестовой книги.'}]},view:{book:'legacy'}};
   vm.createContext(sandbox); vm.runInContext(catalogSource,sandbox);
@@ -602,14 +598,15 @@ test('reading position, explicit completion, and unpublished chapters are tracke
   assert.deepEqual(JSON.parse(storage.get('book-reading:novel')), {read:[], position:{chapter:'1', block:1}});
   assert.match(sandbox.bookChaptersView(), /Прочитано 0 из 3 глав/);
   assert.match(sandbox.bookChaptersView(), /<progress class="book-reading-meter" value="0" max="3"/);
-  assert.match(sandbox.bookChaptersView(), /class="book-complete-badge" hidden>✓ Прочитано/);
-  assert.match(sandbox.bookFinishView(book, chapters[0], sandbox.bookReading(book)), /Прочитано · следующая глава/);
-  assert.match(sandbox.bookLevelView(), /0 из 3 глав/);
+  assert.doesNotMatch(sandbox.bookChaptersView(), />Прочитана</);
+  assert.match(sandbox.bookChaptersView(), /data-book-resume>Читать главу 1</);
+  assert.match(sandbox.bookFinishView(book, chapters[0], sandbox.bookReading(book)), /Прочитано, читать дальше/);
+  assert.match(sandbox.booksView(), /0 из 3 глав/);
   sandbox.bookSetRead(book, '1', true, sandbox.bookNextChapter(book, chapters[0]));
   assert.match(sandbox.bookChaptersView(), /data-book-toggle-read="1"[^>]*aria-pressed="true"/);
-  assert.match(sandbox.bookChaptersView(), /class="mcard book-chapter-card book-read" data-book-chapter="1".*class="book-complete-badge">✓ Прочитано/);
+  assert.match(sandbox.bookChaptersView(), /class="is-done">.*data-book-chapter="1".*>Прочитана</s);
   assert.match(sandbox.bookChaptersView(), /Прочитано 1 из 3 глав/);
-  assert.match(sandbox.bookLevelView(), /<progress class="book-reading-meter" value="1" max="3"/);
+  assert.match(sandbox.booksView(), /<progress class="book-reading-meter" value="1" max="3"/);
   const reloaded = vm.createContext({...sandbox});
   vm.runInContext(readerSource, reloaded);
   // Opening the contents after a reload only fetches chapter metadata.
@@ -619,14 +616,14 @@ test('reading position, explicit completion, and unpublished chapters are tracke
   reloaded.bookSetRead(book, '2', true);
   assert.equal(reloaded.bookNextChapter(book, chapters[1]), undefined);
   assert.equal(reloaded.bookResumePosition(book), null);
-  assert.doesNotMatch(reloaded.bookLevelView(), /✓ Прочитано/);
+  assert.doesNotMatch(reloaded.booksView(), />Прочитано</);
   assert.doesNotMatch(reloaded.bookChaptersView(), /data-book-toggle-read="3"/);
   book.chapters.push(chapters[2]);
   reloaded.bookSetRead(book, '3', true);
-  assert.match(reloaded.bookLevelView(), /class="mcard book-card book-read".*class="book-complete-badge">✓ Прочитано/);
-  assert.doesNotMatch(reloaded.bookLevelView(), /book-reading-meter/);
+  assert.match(reloaded.booksView(), /class="book-card".*class="bk-done">Прочитано</);
+  assert.doesNotMatch(reloaded.booksView(), /book-reading-meter/);
   reloaded.bookSetRead(book, '1', false);
-  assert.match(reloaded.bookLevelView(), /2 из 3 глав/);
+  assert.match(reloaded.booksView(), /2 из 3 глав/);
 });
 
 test('whole-book toggle marks all published chapters read and clears them on second toggle', () => {
@@ -650,7 +647,7 @@ test('whole-book toggle marks all published chapters read and clears them on sec
   sandbox.bookToggleBookRead();
   assert.deepEqual(JSON.parse(storage.get('book-reading:novel')), {read:['1', '2'], position:null});
   assert.match(sandbox.bookChaptersView(), /data-book-toggle-all aria-pressed="true">Снять отметку со всей книги</);
-  assert.match(sandbox.bookLevelView(), /class="mcard book-card book-read".*class="book-complete-badge">✓ Прочитано/);
+  assert.match(sandbox.booksView(), /class="book-card".*class="bk-done">Прочитано</);
   sandbox.bookToggleBookRead();
   assert.deepEqual(JSON.parse(storage.get('book-reading:novel')), {read:[], position:null});
   assert.match(sandbox.bookChaptersView(), /data-book-toggle-all aria-pressed="false">Отметить всю книгу прочитанной</);
@@ -841,30 +838,6 @@ test('per-section book audio player renders only for blocks with audio and updat
   assert.deepEqual(buttons.map(b => b.attrs['aria-pressed']), ['true', 'false', 'false']);
 });
 
-test('book folio is limited to Spanish book routes', () => {
-  const s = { esc: ctx.esc, view: {}, localStorage: { getItem: () => null } };
-  vm.createContext(s); vm.runInContext(readerSource, s);
-  for (const tab of ['books','book-level','book-chapters','book']) {
-    s.view.tab = tab; assert.equal(s.bookFolioActive(), true, tab);
-  }
-  for (const tab of ['home','course','grammar','review','words','stats','videos','video','video-level','video-series','english']) {
-    s.view.tab = tab; assert.equal(s.bookFolioActive(), false, tab);
-  }
-});
-
-test('book folio switches layout without re-rendering or touching reading progress', () => {
-  const store = new Map(), buttons = ['folio','sequential'].map(mode => ({ dataset:{bookLayout:mode}, setAttribute(k,v){this[k]=v;} }));
-  const s = { esc:ctx.esc, view:{tab:'book'}, localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)},
-    document:{documentElement:{dataset:{}},querySelectorAll:()=>buttons} };
-  vm.createContext(s); vm.runInContext(readerSource,s);
-  assert.match(s.bookLayoutControls(), /data-book-layout="folio" aria-pressed="true"/);
-  s.bookSetLayout('sequential'); assert.equal(s.bookLayout(),'sequential');
-  assert.equal(s.document.documentElement.dataset.bookLayout,'sequential');
-  assert.deepEqual(buttons.map(b=>b['aria-pressed']),['false','true']);
-  assert.deepEqual([...store.keys()],['ecd-book-layout']);
-  s.view.tab='course'; s.bookSetLayout('folio'); assert.equal(s.bookLayout(),'sequential');
-});
-
 test('reading position binary search returns the same part with logarithmic layout reads', () => {
   let reads=0;
   const blocks=Array.from({length:128}, (_,i)=>({getBoundingClientRect(){reads++;return {top:i*100-6000};}}));
@@ -877,14 +850,14 @@ test('reading position binary search returns the same part with logarithmic layo
 test('only initial shelf covers are eager and all keep their original URLs', () => {
   const s={esc:ctx.esc,view:{tab:'book-level'},plural:()=> 'глав',COURSE:{books:[]}};
   vm.createContext(s);vm.runInContext(readerSource,s);
-  const books=Array.from({length:5},(_,i)=>({id:`b${i}`,title:`Book ${i}`,author:'Author',chapters:[],cover:`i/${i}.webp`}));
+  const books=Array.from({length:7},(_,i)=>({id:`b${i}`,title:`Book ${i}`,author:'Author',chapters:[],cover:`i/${i}.webp`}));
   const html=s.bookCardsView(books);
-  for(let i=0;i<5;i++)assert.match(html,new RegExp(`src="i/${i}\\.webp"`));
-  assert.equal((html.match(/loading="lazy"/g)||[]).length,3);
-  assert.equal((html.match(/decoding="async"/g)||[]).length,5);
+  for(let i=0;i<7;i++)assert.match(html,new RegExp(`src="i/${i}\\.webp"`));
+  assert.equal((html.match(/loading="lazy"/g)||[]).length,2);
+  assert.equal((html.match(/decoding="async"/g)||[]).length,7);
 });
 
-test('featured books on the levels screen open directly even when view.bookLevel is null', () => {
+test('books on the shelf open directly even when view.bookLevel is null', () => {
   const story = {id:'hombre', title:'El hombre', author:'Autor', level:'A1', cover:'a.webp', story:{blocks:[]}, chapters:[]};
   const novel = {id:'crimen', title:'El crimen', author:'Autor', level:'A2', cover:'b.webp', chapters:[{id:'1', number:1, blocks:[]}]};
   const s = {esc:ctx.esc, plural:(_, one, few) => few, COURSE:{books:[story, novel]}, view:{tab:'books', bookLevel:null},
@@ -892,7 +865,9 @@ test('featured books on the levels screen open directly even when view.bookLevel
   vm.createContext(s); vm.runInContext(readerSource, s);
   const html = s.booksView();
   assert.match(html, /data-book-id="hombre"/);
-  assert.match(html, /data-book-id="crimen"/);
+  s.view.bookLevel = 'A2';
+  assert.match(s.booksView(), /data-book-id="crimen"/);
+  s.view.bookLevel = null;
   s.bookGo(null, 'hombre');
   assert.equal(s.view.tab, 'book');
   assert.equal(s.view.bookLevel, 'A1');
@@ -903,9 +878,39 @@ test('featured books on the levels screen open directly even when view.bookLevel
   assert.equal(s.view.book, 'crimen');
 });
 
-test('folio lexicon column matches reading block height and scrolls vertically on overflow', () => {
-  assert.match(source, /@container book-folio \(min-width:700px\)\{[^}]*\.book-folio-spread\{[^}]*position:relative/);
-  assert.match(source, /\.book-folio-lexicon\{[^}]*grid-column:2;grid-row:1;position:absolute;inset:0;[^}]*overflow-y:auto/);
+test('lexicon column never outgrows the reading page and scrolls inside', () => {
+  assert.match(source, /\.book-lexicon \{ contain: size; \}/);
+  assert.match(source, /\.book-lexicon-card \{ position: sticky;[^}]*max-height: min\(100%[^}]*overflow-y: auto/);
+});
+
+test('the top card resumes, then suggests the next volume, and starts a newcomer at the course level', () => {
+  const novel = (id, level, series) => ({id, level, title:'T '+id, author:'Autor', series, chapters:[{id:'1', number:1}, {id:'2', number:2}]});
+  const books = [novel('b','B1'), novel('v2','A2',{id:'s', title:'Serie', number:2}), novel('v1','A1',{id:'s', title:'Serie', number:1}), novel('a2','A2')];
+  let level = 'A0';
+  const s = {view:{tab:'books'}, COURSE:{books}, esc:ctx.esc, lastLevel:() => level};
+  vm.createContext(s); vm.runInContext(readerSource, s);
+  assert.match(s.bookNowCard(), /С чего начать, A1.*data-start-volume="v1"/s);
+  level = 'A2';
+  assert.match(s.bookNowCard(), /data-start-volume="a2"/);
+  s.bookSaveReading(books[2], {read:['1'], position:null});
+  assert.match(s.bookNowCard(), /Вы читаете, A1.*data-series-resume="v1">Читать главу 2</s);
+  s.bookSaveReading(books[2], {read:['1','2'], position:null});
+  assert.match(s.bookNowCard(), /Что читать дальше, A2.*data-start-volume="v2"/s);
+});
+
+test('search covers every level and keeps the field, clearing it returns the chosen level', () => {
+  const books = [{id:'uno', level:'A1', title:'El tren', author:'Ana', chapters:[]}, {id:'dos', level:'B1', title:'La playa', author:'Luis', chapters:[]}];
+  const grid = {}, found = {}, chips = ['A1','B1'].map(l => ({dataset:{bookLevel:l}, setAttribute(k, v) { this[k] = v; }}));
+  const s = {view:{tab:'books'}, COURSE:{books}, esc:ctx.esc,
+    document:{querySelector:q => q === '[data-book-grid]' ? grid : found, querySelectorAll:() => chips}};
+  vm.createContext(s); vm.runInContext(readerSource, s);
+  s.bookFilterShelf({value:' LUIS '});
+  assert.match(grid.innerHTML, /data-book-id="dos".*B1, Luis/s); assert.doesNotMatch(grid.innerHTML, /"uno"/);
+  assert.match(found.textContent, /: 1$/);
+  assert.deepEqual(chips.map(c => c['aria-pressed']), ['false', 'false']);
+  s.bookFilterShelf({value:'zzz'}); assert.match(found.textContent, /Ничего не нашлось/);
+  s.bookFilterShelf({value:''}); assert.match(grid.innerHTML, /"uno"/); assert.equal(found.textContent, '');
+  assert.deepEqual(chips.map(c => c['aria-pressed']), ['true', 'false']);
 });
 
 
@@ -917,7 +922,7 @@ test('series route spans levels, skips collection members and counts only availa
   const books = [volume(4,'B1'), volume(2,'A2'), volume(1,'A1'), {...volume(3,'A2'), collection:'stories'}];
   const s = {view:{}, COURSE:{books}, esc:ctx.esc, plural:()=> 'книги'};
   vm.createContext(s);
-  vm.runInContext(source.slice(source.indexOf('function booksView()'), source.indexOf('function bookText(')), s);
+  vm.runInContext(stubs + source.slice(source.indexOf('/* ---------- «Разбор книг»: раздел с полкой'), source.indexOf('function bookText(')), s);
   s.bookSaveReading(books[2], {read:['one','two']});
   s.bookSaveReading(books[1], {read:['one']});
   s.bookRoute(['books','series','demo']);
@@ -925,8 +930,8 @@ test('series route spans levels, skips collection members and counts only availa
   assert.equal(s.view.tab, 'book-series');
   assert.match(s.bookSeriesShelf(), /A &amp; B/);
   const html = s.bookSeriesRouteView();
-  assert.match(html, /1 из 3 · 33%/);
-  assert.match(html, /Уровень A1.*Title 1.*Уровень A2.*Title 2.*Книга 3 пока недоступна.*Уровень B1.*Title 4/s);
+  assert.match(html, /Прочитано 1 из 3/);
+  assert.match(html, /Title 1.*уровень A1.*Title 2.*уровень A2.*Книга 3 пока недоступна.*Title 4.*уровень B1/s);
   assert.doesNotMatch(html, /data-book-id="v3"/);
   assert.match(html, /data-series-resume="v2"/);
   s.bookRoute(['books','series','demo','v2','two']);
@@ -945,12 +950,12 @@ test('combined preview shows a resume card, adjacent books and completion sugges
     series:{id:'demo', title:'Demo', number:i+1}, chapters:[{id:'1',number:1},{id:'2',number:2}]}));
   const s = {view:{tab:'books'}, COURSE:{books}, esc:ctx.esc, plural:()=> 'книги'};
   vm.createContext(s); vm.runInContext(readerSource,s);
-  assert.equal(s.bookContinueShelf(),'');
+  assert.match(s.bookNowCard(),/С чего начать.*data-start-volume="vol0"/s);
   s.bookSaveReading(books[1],{read:['1']});
-  assert.match(s.bookContinueShelf(),/data-series-resume="vol1"/);
+  assert.match(s.bookNowCard(),/data-series-resume="vol1"/);
   const nav = s.bookSeriesView(books[1]);
-  assert.match(nav,/aria-current="page"/);
-  assert.match(nav,/Предыдущая.*Title 0.*Следующая.*Title 2/s);
+  assert.match(nav,/aria-current="true"><div>.*2\. Title 1/);
+  assert.match(nav,/data-book-id="vol0".*Вы здесь.*data-book-id="vol2"/s);
   assert.match(s.bookNextVolumeView(books[1],{read:['1']}),/data-next-volume hidden/);
   const done = s.bookNextVolumeView(books[1],{read:['1','2']});
   assert.doesNotMatch(done,/data-next-volume hidden/);
