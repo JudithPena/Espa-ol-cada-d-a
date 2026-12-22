@@ -1159,8 +1159,8 @@ function bookShowBeside(note) {
   const card = note.closest?.("[data-book-lexicon]");
   if (!card || getComputedStyle(card).position !== "sticky") return false;
   card.scrollTop += note.getBoundingClientRect().top - card.getBoundingClientRect().top - Math.max(0, (card.clientHeight - note.offsetHeight) / 2);
-  const box = note.getBoundingClientRect();
-  return box.top >= bookReadingOffset() - 16 && box.bottom <= window.innerHeight;
+  const box = note.getBoundingClientRect(), bar = document.querySelector(".tabs");   // нижняя панель сайта закрывает низ экрана
+  return box.top >= bookReadingOffset() - 16 && box.bottom <= (bar ? bar.getBoundingClientRect().top : window.innerHeight);
 }
 function bookPopover(trigger, targetId) {
   const root = document.querySelector?.("[data-book-chapter-view]");

@@ -532,7 +532,7 @@ body > .book-popover .book-popover-close { width: 44px; height: 44px; margin: -6
   .book-block:has(> .book-lexicon) { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 20px; }
   .book-block:has(> .book-lexicon) .book-page { min-height: 380px; padding: 36px; }
   .book-lexicon { contain: size; }
-  .book-lexicon-card { position: sticky; top: 82px; max-height: min(100%, calc(100vh - 98px)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .book-lexicon-card { position: sticky; top: 82px; max-height: min(100%, calc(100vh - 164px)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 }
 .book-popover { position: absolute; z-index: 60; box-sizing: border-box; width: max-content; max-width: min(320px, calc(100vw - 24px)); padding: 10px 12px; border: 1.5px solid var(--accent); border-radius: 14px; background: var(--surface); color: var(--ink); box-shadow: 0 12px 28px #15244329, 0 2px 6px #15244314; font-size: 14px; line-height: 1.45; animation: book-popover-in .14s ease-out; }
 .book-popover::after { content: ""; position: absolute; left: var(--arrow-x, 50%); width: 10px; height: 10px; background: var(--surface); border-right: 1.5px solid var(--accent); border-bottom: 1.5px solid var(--accent); transform: translateX(-50%) rotate(45deg); }
@@ -6134,8 +6134,8 @@ function bookShowBeside(note) {
   const card = note.closest?.("[data-book-lexicon]");
   if (!card || getComputedStyle(card).position !== "sticky") return false;
   card.scrollTop += note.getBoundingClientRect().top - card.getBoundingClientRect().top - Math.max(0, (card.clientHeight - note.offsetHeight) / 2);
-  const box = note.getBoundingClientRect();
-  return box.top >= bookReadingOffset() - 16 && box.bottom <= window.innerHeight;
+  const box = note.getBoundingClientRect(), bar = document.querySelector(".tabs");   // нижняя панель сайта закрывает низ экрана
+  return box.top >= bookReadingOffset() - 16 && box.bottom <= (bar ? bar.getBoundingClientRect().top : window.innerHeight);
 }
 function bookPopover(trigger, targetId) {
   const root = document.querySelector?.("[data-book-chapter-view]");
