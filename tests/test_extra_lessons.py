@@ -84,3 +84,15 @@ def test_lesson_by_number_and_id(course, renderer, tmp_path, extra):
     assert pub.lesson("8") is course.lesson(8)
     with pytest.raises(KeyError):
         pub.lesson("401")
+
+
+def test_published_extra_lesson_can_be_rewritten(course, renderer, tmp_path, extra):
+    """«Тест урока в личку» с номером поста: исправленный урок после курса заменяет вышедший пост."""
+    from test_publisher import FakeAPI
+
+    api = FakeAPI()
+    pub = Publisher(course, renderer, api, "@test", tmp_path / "state.json", delay=0, extra=extra,
+                    synth=lambda segments, **_: b"\xff\xf3\x64\xc0" + bytes(140))
+    pub.edit_rich("@test", 77, pub.lesson("182"))
+    message_id, html = api.edited
+    assert message_id == 77 and "Lección 182" in html
