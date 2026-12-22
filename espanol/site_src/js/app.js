@@ -551,9 +551,10 @@ document.addEventListener("click", e => {
   if (d.gvalue != null && G) return gPickValue(d.gvalue);
   if (d.gpick != null && G) return gPick(+d.gpick);
   if (d.gchar && G) return gInsertChar(el);
-  if (d.gsec != null) { document.getElementById(`gsec-${d.gsec}`)?.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"}); return; }
+  if (d.gsec != null) return gToggleSection(+d.gsec);
+  if (d.gcurrent) return gOpenCurrent(d.gcurrent);
   if (d.grammar) { view.grammar = d.grammar; view.tab = "grammar"; render(); window.scrollTo(0, 0); return; }
-  if ("grammarList" in d) { gSave(); G = null; view.grammar = null; view.tab = "grammar"; render(); window.scrollTo(0, 0); return; }
+  if ("grammarList" in d) { gSave(); G = null; view.gLast = view.grammar; view.gsec = null; view.grammar = null; view.tab = "grammar"; render(); window.scrollTo(0, 0); return; }
   if (d.gretry) {
     grammarAttempts.delete(`${view.grammar}/${d.gretry}`);
     grammarDrafts.delete(`${view.grammar}/${d.gretry}`);

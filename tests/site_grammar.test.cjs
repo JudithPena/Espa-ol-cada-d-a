@@ -1402,8 +1402,8 @@ test('grammar list gives each theme a distinct icon and marks only fully complet
  const html=run('grammarView()');
  assert.equal((html.match(/gcompleted-badge/g)||[]).length,1);
  assert.ok(html.includes(`Пройдено тем: 1 из ${units.length}`));
- assert.match(html,/class="mcard gcomplete" data-grammar="001_el_hijo_la_hija"/);
- assert.match(html,/class="mcard " data-grammar="002_el_libro_la_mesa"/);
+ assert.match(html,/class="glesson gcomplete" data-grammar="001_el_hijo_la_hija"/);
+ assert.match(html,/class="glesson gcurrent" data-grammar="002_el_libro_la_mesa"/);
  run('delete P.grammarRead[COURSE.grammar[0].id+"/summary"];');
  assert.ok(!run('grammarView()').includes('gcompleted-badge'));
 });
@@ -1463,24 +1463,43 @@ test('opening grammar from home always shows the list while preserving the saved
  }
 });
 
+test('current lesson card resumes a saved session, starts a new unit and opens a half-done one',()=>{
+ const run=context([unit,unit2]);
+ run('view.grammar=null;view.tab="grammar";window.scrollTo=()=>{};');
+ assert.ok(run('grammarView()').includes(`data-gcurrent="${unit.id}">Начать урок`));
+ run(`gOpenCurrent('${unit.id}')`);
+ assert.equal(run('G.unit'),unit.id);
+ run('gMove(1);gExit();view.grammar=null;');
+ const at=JSON.parse(run('JSON.stringify(gSaved())')).at;
+ assert.ok(at>0);
+ assert.ok(run('grammarView()').includes(`data-gcurrent="${unit.id}">Продолжить`));
+ run(`gOpenCurrent('${unit.id}')`);
+ assert.equal(run('G.at'),at);
+ // Сессии нет, но часть шагов пройдена: открываем шаги, а не начинаем урок заново.
+ run(`G=null;store.set(G_SESSION_KEY,'null');view.grammar=null;P.grammar[grammarKey(COURSE.grammar[0],COURSE.grammar[0].sections[0].check)]={correct:1,total:3};`);
+ assert.ok(run('grammarView()').includes('Открыть урок'));
+ run(`gOpenCurrent('${unit.id}')`);
+ assert.equal(run('G'),null);assert.equal(run('view.grammar'),unit.id);
+});
+
 test('theory, exercises and recap remain identifiable even before unlocking',()=>{
  const units=allUnits;
  for(const u of units){
   const run=context([u]);run(`view.grammar=${JSON.stringify(u.id)};`);
   const html=run('grammarView()');
-  const cards=html.match(/<button class="mcard gstage-card[\s\S]*?<\/button>/g);
+  const cards=html.match(/<button class="gstage[ "][\s\S]*?<\/button>/g);
   assert.equal(cards.length,u.learningOrder.length);
   for(const [i,route] of u.learningOrder.entries()){
    const card=cards[i],theory=route.startsWith('section:'),practice=route.startsWith('exercise:');
    assert.ok(card.includes(`data-gstart="${route}"`));
    assert.ok(card.includes(`data-gkind="${theory?'theory':practice?'practice':'recap'}"`));
-   assert.ok(card.includes(theory?'Теория':practice?'Упражнение':'Памятка'));
-   assert.ok(card.includes(theory?'📖':practice?'✍️':'📌'));
+   assert.ok(card.includes(theory?'Теория':practice?'Практика':'Памятка'));
+   assert.ok(card.includes(run(`gIcon('${theory?'theory':practice?'practice':'recap'}')`)));
    if(i>0){assert.ok(card.includes('disabled aria-disabled="true"'));assert.ok(card.includes('Сначала пройди предыдущий раздел'));}
   }
   run(`P.grammar[grammarKey(COURSE.grammar[0],COURSE.grammar[0].sections[0].check)]={correct:1,total:3};`);
-  const first=run('grammarView()').match(/<button class="mcard gstage-card[\s\S]*?<\/button>/)[0];
-  assert.ok(first.includes('gcomplete')&&first.includes('📖')&&first.includes('✓ Пройдено'));
+  const first=run('grammarView()').match(/<button class="gstage[ "][\s\S]*?<\/button>/)[0];
+  assert.ok(first.includes('gcomplete')&&first.includes('Теория')&&first.includes('>Пройдено<'));
  }
 });
 
@@ -2919,9 +2938,11 @@ test('grammar list is split into Murphy-style sections with locked «скоро�
  assert.ok(html.includes('Пройдено тем: 0 из 2 · ещё 1 тема скоро'));
  assert.ok(html.includes('id="gsec-0"')&&html.includes('id="gsec-1"')&&html.includes('data-gsec="1"'));
  assert.ok(html.indexOf('Род и число')<html.indexOf(`data-grammar="${unit.id}"`));
- assert.ok(html.indexOf('Будущее время',html.indexOf('gsec-1'))<html.indexOf('67. <span lang="es">Trabajaré'));
- const soon=html.slice(html.indexOf('class="mcard gsoon"'));
- assert.ok(!soon.slice(0,soon.indexOf('</div>')).includes('data-grammar'));
+ assert.ok(html.indexOf('Будущее время',html.indexOf('gsec-1'))<html.indexOf('<b lang="es">Trabajaré'));
+ const soon=html.slice(html.indexOf('class="glesson gsoon"'));
+ assert.ok(!soon.slice(0,soon.indexOf('</li>')).includes('data-grammar'));
+ assert.equal((html.match(/aria-expanded="true"/g)||[]).length,1);
+ assert.match(html,/id="gsec-panel-1" hidden/);
  // Юнит без раздела не теряется.
  run(`COURSE.grammarSections=[COURSE.grammarSections[1]];`);
  assert.ok(run('grammarView()').includes(`data-grammar="${unit.id}"`)&&run('grammarView()').includes('Другое'));

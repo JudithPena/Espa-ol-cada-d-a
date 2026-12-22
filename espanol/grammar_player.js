@@ -869,58 +869,118 @@ function gUnitComplete(unit) {
   const routes=gRoutes(unit);
   return routes.length>0 && routes.every(route=>gRouteDone(unit,route));
 }
-function gUnitCard(u) {
-  const done=gUnitComplete(u);
-  return `<button class="mcard ${done?'gcomplete':''}" data-grammar="${esc(u.id)}"><span class="mi" aria-hidden="true">${G_UNIT_ICONS[u.id] || '📖'}</span><span><b>${u.number}. ${esc(u.title)}</b><small>${esc(u.subtitle)}</small>${done?'<span class="gcompleted-badge"><span aria-hidden="true">✓</span> Пройдено</span>':''}</span><span aria-hidden="true">›</span></button>`;
+const G_ICONS = {
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  next: '<path d="M9 6l6 6-6 6"/>',
+  theory: '<path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13"/>',
+  practice: '<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',
+  recap: '<path d="M6 4h12v16l-6-4-6 4z"/>',
+};
+const gIcon = name => `<svg class="gi" aria-hidden="true" viewBox="0 0 24 24">${G_ICONS[name]}</svg>`;
+/* Незаконченная сессия урока, к которой можно вернуться кнопкой «Продолжить». */
+function gResumable(unit) {
+  const saved = gSaved();
+  return !!unit && saved?.unit === unit.id && !saved.ended && !!saved.steps?.[saved.at];
 }
-function gSoonCard(p) {
-  return `<div class="mcard gsoon" aria-disabled="true"><span class="mi" aria-hidden="true">🔒</span><span><b>${p.number}. <span lang="es">${esc(p.title)}</span></b><small>${esc(p.subtitle)}</small><span class="gsoon-badge">скоро</span></span></div>`;
+function gUnitProgress(unit) {
+  const routes = gRoutes(unit);
+  return {done: routes.filter(r => gRouteDone(unit, r)).length, total: routes.length};
+}
+/* Урок, который предлагаем продолжить: сохранённая сессия → последний начатый → первый непройденный после последнего пройденного. */
+function gCurrentUnit(units) {
+  const open = units.filter(u => !gUnitComplete(u));
+  const started = open.filter(u => gUnitProgress(u).done).at(-1);
+  const afterDone = units.slice(units.findLastIndex(gUnitComplete) + 1)[0];
+  return open.find(gResumable) || started || afterDone || open[0] || null;
 }
 /* Разделы как у Мёрфи (content/grammar/sections.json): готовые юниты и «скоро» по темам. */
-function gListView(units) {
-  const head = `<button class="btn ghost sm back" data-tab="home">← Главная</button><h2>📐 Грамматика</h2>${typeof grammarDirections === "function" ? grammarDirections("course") : ""}`;
-  const sections = COURSE.grammarSections;
-  const doneCount = units.filter(gUnitComplete).length;
-  if (!sections?.length) return `${head}<p class="muted">Пройдено тем: ${doneCount} из ${units.length}</p><div class="menu">${units.map(gUnitCard).join("")}</div>`;
+function gSections(units) {
   const byId = new Map(units.map(u => [u.id, u])), listed = new Set();
-  const groups = sections.map(s => ({...s, items: s.units.map(e => {
+  const groups = (COURSE.grammarSections || []).map(s => ({...s, items: s.units.map(e => {
     if (!e.id) return {soon: e};
     const u = byId.get(e.id); if (u) listed.add(u.id); return u ? {unit: u} : null;
   }).filter(Boolean)}));
   const rest = units.filter(u => !listed.has(u.id));
-  if (rest.length) groups.push({title: "Другое", es: "", items: rest.map(u => ({unit: u}))});
+  if (rest.length) groups.push({title: groups.length ? "Другое" : "Все уроки", es: "", items: rest.map(u => ({unit: u}))});
+  return groups;
+}
+const gSectionIndex = (groups, unit) => groups.findIndex(g => g.items.some(i => i.unit && i.unit.id === unit?.id));
+function gHero(unit, kicker, actions, tag) {
+  const {done, total} = gUnitProgress(unit);
+  return `<section class="ghero" aria-label="Текущий урок"><div class="ghero-text"><p class="ghero-kicker">${kicker}</p><${tag}>${esc(unit.title)}</${tag}><p>${esc(unit.subtitle)}</p></div><span class="ghero-art" aria-hidden="true">${G_UNIT_ICONS[unit.id] || '📖'}</span>
+    <div class="ghero-progress"><progress max="${total}" value="${done}" aria-label="Пройдено шагов урока"></progress><span>${done} из ${total}</span></div><div class="ghero-actions">${actions}</div></section>`;
+}
+function gUnitRow(u, current) {
+  const done = gUnitComplete(u);
+  return `<li><button class="glesson${done ? ' gcomplete' : ''}${current ? ' gcurrent' : ''}" data-grammar="${esc(u.id)}"><span class="gdot">${u.number}</span><span><b>${esc(u.title)}</b><small>${esc(u.subtitle)}</small>${done ? '<span class="gsr gcompleted-badge">Пройдено</span>' : ''}</span>${gIcon(done ? 'check' : 'next')}</button></li>`;
+}
+function gSoonRow(p) {
+  return `<li class="glesson gsoon"><span class="gdot">${p.number}</span><span><b lang="es">${esc(p.title)}</b><small>${esc(p.subtitle)} · скоро</small></span></li>`;
+}
+function gListView(units) {
+  const groups = gSections(units), current = gCurrentUnit(units);
+  const doneCount = units.filter(gUnitComplete).length;
   const soon = groups.reduce((n, g) => n + g.items.filter(i => i.soon).length, 0);
-  const toc = `<details class="gtoc-wrap"><summary>Содержание · ${groups.length} ${plural(groups.length, "раздел", "раздела", "разделов")}</summary><nav class="gtoc" aria-label="Разделы грамматики">${groups.map((g, i) => {
-    const ready = g.items.filter(x => x.unit).length;
-    return `<button class="gtoc-item ${ready ? '' : 'gtoc-soon'}" data-gsec="${i}"><span class="gtoc-n">${i + 1}</span><span>${esc(g.title)}</span></button>`;
-  }).join("")}</nav></details>`;
+  // Открыт раздел, который выбрал ученик; иначе — раздел урока, откуда он вернулся, или текущего урока.
+  const open = view.gsec ?? Math.max(0, gSectionIndex(groups, units.find(u => u.id === view.gLast) || current));
+  const reference = typeof refAvailable === "function" && refAvailable() ? '<button class="btn ghost sm" data-ref-open="">Справочник</button>' : "";
+  const {done = 0} = current ? gUnitProgress(current) : {};
+  const label = gResumable(current) ? "Продолжить" : done ? "Открыть урок" : "Начать урок";
+  const hero = current ? gHero(current, `Раздел ${gSectionIndex(groups, current) + 1}, урок ${current.number}`, `<button class="btn" data-gcurrent="${esc(current.id)}">${label}</button>`, "h3")
+    : units.length ? '<section class="ghero"><div class="ghero-text"><h3>Вся грамматика пройдена</h3><p>Любой урок можно открыть и повторить.</p></div></section>' : "";
   const body = groups.map((g, i) => {
-    const ready = g.items.filter(x => x.unit), done = ready.filter(x => gUnitComplete(x.unit)).length;
-    const count = !ready.length ? 'скоро' : ready.length === g.items.length ? `${done} из ${ready.length} пройдено` : `готово ${ready.length} из ${g.items.length} · пройдено ${done}`;
-    return `<section class="gsec" id="gsec-${i}"><h3 class="gsec-title"><span class="gsec-n">${i + 1}</span><span>${esc(g.title)}${g.es ? `<small lang="es">${esc(g.es)}</small>` : ''}<span class="gsec-count">${count}</span></span></h3><div class="menu">${g.items.map(x => x.unit ? gUnitCard(x.unit) : gSoonCard(x.soon)).join("")}</div></section>`;
+    const ready = g.items.filter(x => x.unit), done = ready.filter(x => gUnitComplete(x.unit)).length, isOpen = i === open;
+    const count = ready.length ? `${done} из ${ready.length}` : 'скоро';
+    return `<section class="gsec" id="gsec-${i}"><h3 class="gsec-h"><button data-gsec="${i}" aria-expanded="${isOpen}" aria-controls="gsec-panel-${i}"><span>${i + 1}. ${esc(g.title)}</span><span class="gsec-count${ready.length && done === ready.length ? ' gsec-done' : ''}">${count}</span></button></h3>
+      <div class="gsec-panel" id="gsec-panel-${i}"${isOpen ? '' : ' hidden'}><p class="gsec-name" aria-hidden="true">${i + 1}. ${esc(g.title)}</p>${g.es ? `<p class="gsec-es" lang="es">${esc(g.es)}</p>` : ''}<ol class="gtrack">${g.items.map(x => x.unit ? gUnitRow(x.unit, x.unit === current) : gSoonRow(x.soon)).join("")}</ol></div></section>`;
   }).join("");
-  return `${head}<p class="muted">Пройдено тем: ${doneCount} из ${units.length}${soon ? ` · ещё ${soon} ${plural(soon, "тема", "темы", "тем")} скоро` : ''}</p>${toc}${body}`;
+  return `<div class="groute"><button class="btn ghost sm back" data-tab="home">← Главная</button><header class="groute-head"><div><h2>Грамматика</h2><p class="muted">Пройдено тем: ${doneCount} из ${units.length}${soon ? ` · ещё ${soon} ${plural(soon, "тема", "темы", "тем")} скоро` : ''}</p></div>${reference}</header><div class="groute-body">${hero}<div class="gsecs" style="--gsecs:${groups.length}">${body}</div></div></div>`;
+}
+/* Раздел раскрываем на месте, без перерисовки: фокус остаётся на кнопке, а сама она — там же на экране.
+   На широком экране разделы стоят списком рядом с уроками, поэтому один из них открыт всегда. */
+function gToggleSection(index) {
+  const button = document.querySelector(`[data-gsec="${index}"]`);
+  if (!button) return;
+  const wasOpen = button.getAttribute("aria-expanded") === "true", wide = matchMedia("(min-width: 720px)").matches;
+  if (wasOpen && wide) return;
+  const top = button.getBoundingClientRect().top;
+  view.gsec = wasOpen ? -1 : index;
+  document.querySelectorAll("[data-gsec]").forEach(b => {
+    const open = +b.dataset.gsec === view.gsec;
+    b.setAttribute("aria-expanded", String(open));
+    document.getElementById(b.getAttribute("aria-controls")).hidden = !open;
+  });
+  if (!wide) window.scrollBy({top: button.getBoundingClientRect().top - top, behavior: "instant"});
+}
+/* Кнопка на карточке текущего урока: сразу в урок, а если он начат без сохранённой сессии — на страницу его шагов. */
+function gOpenCurrent(id) {
+  const unit = COURSE.grammar?.find(u => u.id === id);
+  if (!unit) return;
+  const resume = gResumable(unit);
+  if (!resume && gUnitProgress(unit).done) { view.grammar = id; render(); window.scrollTo(0, 0); return; }
+  const start = () => gStart(id, "all", resume);
+  if (unit._data && !gUnitHydrated(unit) && dataWait([unit._data], start)) return;
+  start();
+}
+function gStageRow(unit, route, current) {
+  const kind = route.startsWith('section:') ? 'theory' : route.startsWith('exercise:') ? 'practice' : 'recap';
+  const item = kind === 'theory' ? unit.sections[+route.split(":")[1]] : kind === 'practice' ? unit.exercises.find(g => route === `exercise:${g.id}`) : null;
+  const group = kind === 'theory' ? item.check : item, best = group && P.grammar?.[grammarKey(unit, group)];
+  const open = gRouteOpen(unit, route), done = gRouteDone(unit, route), n = item?.questions?.length;
+  const label = {theory: group ? 'Теория и мини-проверка' : 'Теория', practice: 'Практика', recap: 'Памятка'}[kind];
+  const detail = best ? ` · ${best.correct} из ${best.total}` : kind === 'practice' ? ` · ${n} ${plural(n, "задание", "задания", "заданий")}` : '';
+  return `<li><button class="gstage${done ? ' gcomplete' : ''}${current ? ' gcurrent' : ''}${open ? '' : ' glocked'}" data-gkind="${kind}" data-gstart="${esc(route)}"${current ? ' aria-current="step"' : ''}${open ? '' : ' disabled aria-disabled="true"'}><span class="gdot">${gIcon(done ? 'check' : kind)}</span><span><small>${current ? 'Сейчас · ' : ''}${label}${detail}</small><b>${esc(item ? item.title : "Что запомнить")}</b>${done ? '<span class="gsr">Пройдено</span>' : open ? '' : '<span class="gsr">Сначала пройди предыдущий раздел</span>'}</span>${gIcon(open ? 'next' : 'lock')}</button></li>`;
 }
 function grammarView() {
   const units = COURSE.grammar || [], unit = units.find(u => u.id === view.grammar);
   if (!unit) return gListView(units);
-  const saved = gSaved(), resume = saved?.unit === unit.id && !saved.ended && saved.steps?.[saved.at];
-  const row = (route, title, subtitle, group) => {
-    const best = group && P.grammar?.[grammarKey(unit, group)];
-    const open = gRouteOpen(unit,route), done = gRouteDone(unit,route);
-    const kind=route.startsWith('section:')?'theory':route.startsWith('exercise:')?'practice':'recap';
-    const icon={theory:'📖',practice:'✍️',recap:'📌'}[kind];
-    const label=kind==='theory' ? (group?'Теория + мини-проверка':'Теория') : kind==='practice'?'Упражнение':'Памятка';
-    return `<button class="mcard gstage-card ${done?'gcomplete':''} ${open ? '' : 'glocked'}" data-gkind="${kind}" data-gstart="${esc(route)}" ${open ? '' : 'disabled aria-disabled="true"'}><span class="mi" aria-hidden="true">${icon}</span><span><span class="gstage-label">${label}</span><b>${esc(title)}</b><small>${done?'✓ Пройдено · ':''}${best ? `${best.correct} из ${best.total} · ` : ""}${esc(subtitle)}</small>${open?'':'<span class="gstage-lock">Сначала пройди предыдущий раздел</span>'}</span><span aria-hidden="true">${open ? '›' : '🔒'}</span></button>`;
-  };
-  return `<button class="btn ghost sm back" data-grammar-list>← Все уроки грамматики</button><span class="eyebrow gunit-eyebrow">Unidad ${unit.number} · ${esc(unit.level)}</span><h2>${esc(unit.title)}</h2><p class="muted">${esc(unit.subtitle)}</p>
-    <div class="gactions">${resume ? '<button class="btn" data-gresume>Продолжить урок</button>' : ""}<button class="btn ${resume ? "ghost" : ""}" data-gstart="all">${resume ? "Начать сначала" : "Пройти весь урок"}</button></div>
-    ${unit.learningOrder ? `<h3 class="sech">Теория и практика по порядку</h3><div class="menu">${gRoutes(unit).map(r=>{
-      if(r==="summary") return row(r,"Что запомнить","Правила с примерами");
-      if(r.startsWith("section:")){const s=unit.sections[+r.split(":")[1]];return row(r,s.title,"Правило → мини-проверка",s.check);}
-      const g=unit.exercises.find(g=>r===`exercise:${g.id}`);return row(r,g.title,`${g.questions.length} заданий · практика`,g);
-    }).join("")}</div>` : `<h3 class="sech">Теория и мини-проверки</h3><div class="menu">${unit.sections.map((s, i) => row(`section:${i}`, s.title, "Правило → мини-проверка", s.check)).join("")}${row("summary", "Что запомнить", "Правила с примерами")}</div>
-    <h3 class="sech">Упражнения</h3><div class="menu">${unit.exercises.map(g => row(`exercise:${g.id}`, g.title, `${g.questions.length} ${plural(g.questions.length,"задание","задания","заданий")} · по одному на экран`, g)).join("")}</div>`}`;
+  view.gLast = unit.id; view.gsec = null;
+  const resume = gResumable(unit), routes = gRoutes(unit), section = gSectionIndex(gSections(units), unit) + 1;
+  const current = routes.find(r => gRouteOpen(unit, r) && !gRouteDone(unit, r));
+  const actions = `${resume ? '<button class="btn" data-gresume>Продолжить урок</button>' : ""}<button class="btn${resume ? " ghost" : ""}" data-gstart="all">${resume ? "Начать сначала" : "Пройти весь урок"}</button>`;
+  return `<div class="groute groute-unit"><button class="btn ghost sm back" data-grammar-list>← Все уроки грамматики</button><div class="groute-body">${gHero(unit, `Раздел ${section}, урок ${unit.number} · ${esc(unit.level)}`, actions, "h2")}
+    <section class="gstages"><h3 class="gsr">Шаги урока</h3><ol class="gtrack">${routes.map(r => gStageRow(unit, r, r === current)).join("")}</ol></section></div></div>`;
 }
 function gTheoryText(text) {
   return esc(text).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, (_, token) => {
