@@ -373,7 +373,7 @@ class Draft:
             if line.startswith(": "):
                 flush()
                 key, _, rest = line[2:].partition(" ")
-                cur.extra[key] = [x.strip() for x in rest.split(",")]
+                cur.extra.setdefault(key, []).extend(x.strip() for x in rest.split(","))
                 continue
             if head is not None:
                 buf.append(line)

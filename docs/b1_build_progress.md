@@ -9,8 +9,8 @@
 
 ## Сейчас
 
-- Готово тем: **2 из 25**. Уроков B1: **39**, новых слов и выражений: **72**.
-- В работе: тема 45 — ¿Qué tiempo hará?
+- Готово тем: **3 из 25**. Уроков B1: **60**, новых слов и выражений: **115**.
+- В работе: тема 46 — ¿Quién habrá sido?
 
 ## Темы
 
@@ -18,8 +18,8 @@
 |---|---|---|---|---|---|
 | 43 | ¡Cuánto tiempo! | pluscuamperfecto; `acabar de`, `estuve` + герундий | 20 | 38 | ✅ готово |
 | 44 | No te lo vas a creer | `al` / `sin` / `antes de` + инфинитив, `una vez` + причастие; `ponerse a`, `estar a punto de` | 19 | 34 | ✅ готово |
-| 45 | ¿Qué tiempo hará? | futuro simple; `si` + настоящее → будущее; `hubo / habrá` | — | — | ⏭ следующая |
-| 46 | ¿Quién habrá sido? | будущее для догадки, futuro perfecto; `deber de` | — | — | ⬜ не начата |
+| 45 | ¿Qué tiempo hará? | futuro simple; `si` + настоящее → будущее; `hubo / habrá` | 21 | 43 | ✅ готово |
+| 46 | ¿Quién habrá sido? | будущее для догадки, futuro perfecto; `deber de` | — | — | ⏭ следующая |
 | 47 | La mudanza | дополнение впереди с повтором; `¡Vaya…!` | — | — | ⬜ не начата |
 | 48 | Averías y chapuzas | condicional: просьба, совет, `yo que tú` | — | — | ⬜ не начата |
 | 49 | ¡Que te mejores! | presente de subjuntivo: правильные; `que…`, `ojalá` | — | — | ⬜ не начата |
@@ -48,6 +48,7 @@
 |---|---|
 | 22.12.2026 | Подготовка: формы futuro, subjuntivo и глаголов с местоимениями, сборщик черновиков, справочник и карта слов в docs, замок B1 на основном сайте. Тема 43 «¡Cuánto tiempo!» (20 уроков). |
 | 22.12.2026 | Тема 44 «No te lo vas a creer» (19 уроков): al / sin / una vez, ponerse a, рассказ из пяти шагов; согласованное причастие в проверке слов. |
+| 22.12.2026 | Тема 45 «¿Qué tiempo hará?» (21 урок): futuro simple, si + настоящее, hubo / había / habrá. |
 
 ## Порядок работы над темой
 
