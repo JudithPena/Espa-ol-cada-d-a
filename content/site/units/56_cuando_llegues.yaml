@@ -1,0 +1,2280 @@
+id: cuando_llegues
+number: 56
+level: B1
+title: "Cuando llegues, avísame — дорога через всю страну"
+goals:
+  - "договориться о будущем: cuando llegues, avísame"
+  - "понять объявления на вокзале и в аэропорту"
+  - "рассказать о задержке и изменить маршрут"
+  - "собраться в дорогу и записать путевые заметки"
+
+# План B1, тема 56: subjuntivo времени (B1-8): cuando, en cuanto, hasta que, antes de que, después de que; «будущее — привычка»; aún / aun; desde, hasta, hacia (B1-1).
+# Сюжет: Том едет из Кадиса в Астурию на свадьбу кузена, а на железной дороге забастовка. Везёт огромный термос с супом.
+# Карта экранов: docs/site_slide_maps/56_cuando_llegues.md
+lessons:
+  - id: llamame
+    kind: dialogue
+    title: "Llámame cuando llegues"
+    goal: "понять, как провожают Тома"
+    version: 2
+    forms: [cuanto]
+    allow: [billetes, sevilla, "cádiz", asturias]
+    vocab:
+      - "📣 avisar [абиса́р] — предупредить, сообщить :: Avísame con tiempo. — Предупреди меня заранее."
+      - "🫙 el termo [тэ́рмо] — термос :: Lleva un termo de café. — Он берёт с собой термос с кофе."
+      - "🌂 por si acaso [пор си ака́со] — на всякий случай :: Llévate el paraguas, por si acaso. — Возьми зонт на всякий случай."
+      - "🗺 planear [планэа́р] — планировать :: Lo planeó todo en una hora. — Он всё спланировал за час."
+    blocks:
+      - "Май, Кадис. Том едет на свадьбу кузена в Астурию — через всю страну. Провожает Ана. Послушайте."
+      - dialogue:
+          id: despedida
+          hidden: true
+          lines:
+            - "Ana: Llámame cuando llegues a Sevilla. | Позвони мне, когда приедешь в Севилью."
+            - "Tom: Vale. Y cuando llegue a Madrid, también. | Хорошо. И когда приеду в Мадрид — тоже."
+            - "Ana: ¿Lo has planeado todo? | Ты всё спланировал?"
+            - "Tom: Tres trenes, once horas y una boda. ¿Qué puede salir mal? | Три поезда, одиннадцать часов и одна свадьба. Что может пойти не так?"
+            - "Ana: ¿Y eso? | А это что?"
+            - "Tom: Un termo. Con caldo de Li. Cinco litros. | Термос. С бульоном Ли. Пять литров."
+            - "Ana: ¡¿Para quién?! | Для кого?!"
+            - "Tom: Por si acaso. | На всякий случай."
+            - "Ana: Avísame en cuanto subas al tren. Y no te duermas. | Сообщи, как только сядешь в поезд. И не засни."
+            - "Tom: Ana, yo nunca me duermo en los trenes. | Ана, я никогда не засыпаю в поездах."
+      - choose:
+          title: "Что взял с собой Том?"
+          source: despedida
+          items:
+            - q: "¿Cuántos trenes tiene que coger?"
+              options: "Tres. | Uno. | Once."
+              explain: "Tres trenes, once horas y una boda."
+            - q: "¿Qué comida lleva Tom?"
+              options: "Sopa. | Fruta. | Queso."
+              explain: "Con caldo de Li. Cinco litros."
+            - q: "¿Cuándo tiene que escribir a Ana?"
+              options: "Nada más subir al tren. | Después de la boda. | Antes de salir de casa."
+              explain: "Avísame en cuanto subas al tren."
+      - learn: [avisar, "el termo", "por si acaso", planear]
+      - match:
+          title: "Соедините пары"
+          free: true
+          rule: none
+          pairs: ["avisar — предупредить, сообщить", "el termo — термос", "por si acaso — на всякий случай", "planear — планировать"]
+      - text:
+          id: notice
+          slide: new
+          text: "Ана говорит: _Llámame cuando **llegues**_ — «когда приедешь». По-русски это будущее. По-испански после **cuando** о будущем — **subjuntivo**, а не futuro."
+      - choose:
+          title: "Когда это будет?"
+          free: true
+          rule: notice
+          items:
+            - q: "Llámame cuando llegues."
+              options: "Он ещё не приехал. | Он всегда звонит, когда приезжает."
+              explain: "Cuando + llegues — будущее."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Нас никто не предупредил. Nadie nos ___."
+              a: "avisó"
+              format: "одно слово"
+              explain: "Nadie nos avisó. — Нас никто не предупредил."
+            - q: "Термос весит три кило. El ___ pesa tres kilos."
+              a: termo
+              format: "одно слово"
+              explain: "El termo pesa tres kilos. — Термос весит три кило."
+            - q: "На всякий случай у меня два билета. Por si ___, tengo dos billetes."
+              a: acaso
+              format: "одно слово"
+              explain: "Por si acaso, tengo dos billetes. — На всякий случай у меня два билета."
+            - q: "Мы планируем поездку. Estamos ___ un viaje."
+              a: "planeando | preparando"
+              format: "одно слово"
+              explain: "Estamos planeando un viaje. — Мы планируем поездку."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "El termo pesa tres kilos."
+              options: "Термос весит три кило. | Термос стоит три евро. | В термосе три литра."
+              explain: "El termo pesa tres kilos. — Термос весит три кило."
+              noaudio:
+                q: "Что значит «El termo pesa tres kilos»?"
+                options: "Термос весит три кило. | Термос стоит три евро. | В термосе три литра."
+            - say: "Lo planeó todo en una hora."
+              options: "Он всё спланировал за час. | Он час ничего не делал. | Он изменил план за час."
+              explain: "Lo planeó todo en una hora. — Он всё спланировал за час."
+              noaudio:
+                q: "Что значит «Lo planeó todo en una hora»?"
+                options: "Он всё спланировал за час. | Он час ничего не делал. | Он изменил план за час."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Avísame con tiempo."
+              ru: "Предупреди меня заранее."
+
+  - id: cuando_llegues
+    kind: grammar
+    title: "Cuando llegues, avísame"
+    goal: "договориться о будущем"
+    version: 2
+    allow: [piloto, quijote, "capítulo", "cádiz"]
+    blocks:
+      - examples:
+          title: "Когда это случится"
+          items:
+            - "Cuando **llegues**, avísame. — Когда приедешь, сообщи."
+            - "Cuando **tenga** dinero, viajaré. — Когда у меня будут деньги, я поеду путешествовать."
+            - "En cuanto **pueda**, te llamo. — Как только смогу, позвоню."
+      - compare:
+          id: ru_es
+          title: "По-русски и по-испански"
+          cards:
+            - head: "по-русски"
+              say: false
+              label: "будущее в обеих частях"
+              tone: blue
+              ex: ["Когда **приеду**, позвоню. — приеду — позвоню"]
+            - head: "по-испански"
+              say: false
+              label: "после cuando — subjuntivo"
+              tone: sun
+              ex: ["Cuando **llegue**, llamaré. — llegue — llamaré"]
+      - note:
+          id: no_futuro
+          text: "После **cuando** о будущем futuro не ставят: не _cuando llegarás_, а _cuando **llegues**_. Futuro бывает только в вопросе: _¿Cuándo **llegarás**?_ — и там есть ударение."
+      - choose:
+          title: "Выберите форму"
+          skill: cuando_subj
+          rule: no_futuro
+          items:
+            - q: "Cuando ___ mayor, seré piloto. (я)"
+              options: "sea | seré | soy"
+              explain: "Будущее после cuando → sea."
+            - q: "Te escribiré cuando ___ la dirección. (я)"
+              options: "sepa | sabré | sé"
+              explain: "Cuando → sepa."
+            - q: "¿Cuándo ___ a Madrid? (ты)"
+              options: "llegarás | llegues | llegar"
+              explain: "Вопрос — futuro."
+            - q: "En cuanto ___ la película, nos vamos."
+              options: "termine | terminará | terminar"
+              explain: "En cuanto → termine."
+      - write:
+          title: "Впишите форму"
+          skill: cuando_subj
+          rule: ru_es
+          format: "одно слово"
+          items:
+            - q: "Cuando (tener, nosotros) ___ tiempo, iremos a Cádiz."
+              a: tengamos
+              explain: "Tengo → tengamos."
+            - q: "Avísame cuando (salir, tú) ___ de casa."
+              a: salgas
+              explain: "Salgo → salgas."
+              mistakes:
+                salirás: "После cuando futuro не ставят: **salgas**."
+            - q: "En cuanto (ver, yo) ___ a Tom, se lo digo."
+              a: vea
+              explain: "Veo → vea."
+            - q: "Cuando (volver, ellos) ___, haremos una fiesta."
+              a: vuelvan
+              explain: "Vuelven → vuelvan."
+      - choose:
+          title: "Послушайте"
+          skill: cuando_subj
+          rule: ru_es
+          items:
+            - say: "Cuando salga el sol, nos vamos."
+              options: "Мы поедем, когда взойдёт солнце. | Мы уехали на рассвете. | Мы всегда выезжаем на рассвете."
+              explain: "Salga — будущее."
+              noaudio:
+                q: "Что значит «Cuando salga el sol, nos vamos»?"
+                options: "Мы поедем, когда взойдёт солнце. | Мы уехали на рассвете. | Мы всегда выезжаем на рассвете."
+            - say: "Escríbeme en cuanto llegues."
+              options: "Напиши мне, как только приедешь. | Напиши мне, когда приехать. | Ты пишешь мне, когда приезжаешь."
+              explain: "En cuanto + llegues."
+              noaudio:
+                q: "Что значит «Escríbeme en cuanto llegues»?"
+                options: "Напиши мне, как только приедешь. | Напиши мне, когда приехать. | Ты пишешь мне, когда приезжаешь."
+      - build:
+          title: "Соберите фразу"
+          skill: cuando_subj
+          rule: ru_es
+          items:
+            - es: "Cuando seas mayor, lo entenderás."
+              ru: "Когда вырастешь, поймёшь."
+              extra: ["serás"]
+            - es: "En cuanto pueda, voy a verte."
+              ru: "Как только смогу, приеду к тебе."
+              extra: ["podré"]
+      - write:
+          title: "По-испански"
+          skill: cuando_subj
+          rule: no_futuro
+          format: "фраза по-испански"
+          items:
+            - q: "Позвони мне, когда приедешь."
+              a: "Llámame cuando llegues | Cuando llegues, llámame | Llámame en cuanto llegues"
+              explain: "Cuando + llegues."
+            - q: "Когда у меня будет время, я тебе напишу."
+              a: "Cuando tenga tiempo, te escribiré | Cuando tenga tiempo, te escribo | Te escribiré cuando tenga tiempo | Cuando tenga tiempo te escribiré"
+              explain: "Cuando + tenga."
+      - compose:
+          title: "Когда-нибудь"
+          skill: cuando_subj
+          rule: ru_es
+          items:
+            - q: "Закончите три мысли о себе: когда у меня будет отпуск; когда я выучу испанский; когда мне будет 80 лет."
+              format: "Cuando tenga…"
+              words: [10, 50]
+              sentences: 3
+              checks:
+                - label: "cuando + subjuntivo"
+                  re: "\\bcuando (\\w+ )?(tenga|sepa|hable|cumpla|sea|este|aprenda|empiece|llegue|termine|pueda|vaya)\\b"
+                - label: "что будет"
+                  re: "\\b\\w+(re|ras|ra|remos|ran)\\b|\\bvoy a\\b"
+              sample: "Cuando tenga vacaciones, dormiré tres días. Cuando sepa español, leeré el Quijote… o al menos el primer capítulo. Y cuando tenga ochenta años, aprenderé a bailar, porque ya no me dará vergüenza."
+              sample_ru: "Когда у меня будет отпуск, я буду спать три дня. Когда выучу испанский, прочту «Дон Кихота»… или хотя бы первую главу. А когда мне будет восемьдесят, научусь танцевать: стесняться уже не буду."
+
+  - id: vocab_estacion
+    kind: vocab
+    title: "Hay huelga"
+    goal: "разобраться на вокзале"
+    version: 2
+    allow: [aplazado, "larguísima", espera, ventanilla, trabajadores, posibilidad, vuelo, viajamos, viajar]
+    vocab:
+      - "✊ la huelga [уэ́льга] — забастовка :: Hay huelga de trenes. — Забастовка на железной дороге."
+      - "🛤 la vía [би́а] — путь (на вокзале) :: Sale de la vía cinco. — Отправляется с пятого пути."
+      - "🧳 la consigna [конси́гна] — камера хранения :: Dejé la maleta en la consigna. — Я оставил чемодан в камере хранения."
+      - "⏳ retrasar [рэтраса́р] — задерживать, откладывать {note: \"Опаздывать самому — retrasarse: el tren se retrasa.\"} :: La lluvia retrasó el vuelo. — Дождь задержал рейс."
+      - "🔀 la combinación [комбинаθьо́н] — удобная стыковка, пересадка :: Hay buena combinación con el autobús. — Удобная пересадка на автобус."
+      - "🛏 viajar en litera [бьяха́р эн литэ́ра] — ехать в купе, на спальном месте {forms: [viajar en litera, viajamos en litera, viaja, viajaba, viajabais, viajaban, viajabas, viajad, viajado, viajamos, viajan, viajando, viajaron, viajaría, viajaríais, viajaríamos, viajarían, viajarías, viajas, viajaste, viajasteis, viaje, viajen, viajo, viajábamos, viajáis, viajé, viajó], note: \"La litera — «полка», «койка».\"} :: Me encanta viajar en litera. — Обожаю ездить в купе."
+      - "⏱ de un momento a otro [дэ ун момэ́нто а о́тро] — с минуты на минуту :: Llegará de un momento a otro. — Он приедет с минуты на минуту."
+      - "♾ interminable [интэрмина́бле] — бесконечный :: Una espera interminable. — Бесконечное ожидание."
+    blocks:
+      - "Севилья, полдень. Табло погасло. Том узнаёт новое слово раньше, чем успевает выпить кофе."
+      - learn: ["la huelga", "la vía", "la consigna", retrasar]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["la huelga — забастовка", "la vía — путь (на вокзале)", "la consigna — камера хранения", "retrasar — задерживать, откладывать"]
+      - learn: ["la combinación", "viajar en litera", "de un momento a otro", interminable]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "No hay ___ hasta mañana. — Стыковки до завтра нет."
+              options: "combinación | consigna | vías"
+              explain: "la combinación — удобная стыковка, пересадка."
+            - q: "___ toda la noche. — Мы всю ночь ехали в спальном вагоне."
+              options: "Viajamos en litera | de un momento a otro | retrasado"
+              explain: "viajar en litera — ехать в купе, на спальном месте."
+            - q: "Va a llover ___. — Вот-вот пойдёт дождь."
+              options: "de un momento a otro | Viajamos en litera | vías"
+              explain: "de un momento a otro — с минуты на минуту."
+            - q: "La cola era ___. — Очередь была бесконечной."
+              options: "interminable | vías | Viajamos en litera"
+              explain: "interminable — бесконечный."
+      - dialogue:
+          id: ventanilla
+          title: "У окошка"
+          lines:
+            - "Tom: Buenos días. ¿De qué vía sale el tren de Madrid? | Добрый день. С какого пути отправляется мадридский поезд?"
+            - "Empleado: De ninguna. Hay huelga. | Ни с какого. Забастовка."
+            - "Tom: ¿Y cuándo saldrá? | А когда он отправится?"
+            - "Empleado: Cuando termine la huelga. | Когда кончится забастовка."
+            - "Tom: ¿Y cuándo terminará? | А когда она кончится?"
+            - "Empleado: De un momento a otro. O el jueves. | С минуты на минуту. Или в четверг."
+            - "Tom: ¿Hay combinación en autobús? | А автобусом можно?"
+            - "Empleado: Había. Sale en cuatro minutos. | Можно было. Отходит через четыре минуты."
+            - "Tom: ¡Mi termo está en la consigna! | Мой термос в камере хранения!"
+            - "Empleado: Entonces, tres. | Тогда — через три."
+      - choose:
+          title: "Почему Том опаздывает?"
+          source: ventanilla
+          skill: estacion_vocab
+          items:
+            - q: "¿Por qué no sale el tren?"
+              options: "Los trabajadores protestan. | Está roto. | Ha salido ya."
+              explain: "De ninguna. Hay huelga."
+            - q: "¿Qué otra posibilidad tiene Tom?"
+              options: "Ir en autobús. | Ir en avión. | Ir andando."
+              explain: "¿Hay combinación en autobús? — Sale en cuatro minutos."
+            - q: "¿Qué tiene que recoger?"
+              options: "El termo. | El billete. | A Ana."
+              explain: "¡Mi termo está en la consigna!"
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Врачи бастуют. Los médicos están en ___."
+              a: huelga
+              format: "одно слово"
+              explain: "Los médicos están en huelga. — Врачи бастуют."
+            - q: "Не переходите через пути. No crucen las ___."
+              a: "vías"
+              format: "одно слово"
+              explain: "No crucen las vías. — Не переходите через пути."
+            - q: "Камера хранения закрывается в десять. La ___ cierra a las diez."
+              a: consigna
+              format: "одно слово"
+              explain: "La consigna cierra a las diez. — Камера хранения закрывается в десять."
+            - q: "Стыковки до завтра нет. No hay ___ hasta mañana."
+              a: "combinación"
+              format: "одно слово"
+              explain: "No hay combinación hasta mañana. — Стыковки до завтра нет."
+            - q: "Очередь была бесконечной. La cola era ___."
+              a: "interminable | larguísima"
+              format: "одно слово"
+              explain: "La cola era interminable. — Очередь была бесконечной."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Llegará de un momento a otro."
+              ru: "Он приедет с минуты на минуту."
+      - write:
+          title: "Одним словом"
+          free: true
+          skill: estacion_vocab
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Aquí guardan las maletas: en la ___."
+              a: consigna
+              explain: "Камера хранения — la consigna."
+            - q: "Los trabajadores no trabajan y protestan: hay ___."
+              a: huelga
+              explain: "Забастовка — la huelga."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "La lluvia retrasó el vuelo."
+              options: "Дождь задержал рейс. | Рейс отменили из-за ветра. | Самолёт прилетел раньше."
+              explain: "La lluvia retrasó el vuelo. — Дождь задержал рейс."
+              noaudio:
+                q: "Что значит «La lluvia retrasó el vuelo»?"
+                options: "Дождь задержал рейс. | Рейс отменили из-за ветра. | Самолёт прилетел раньше."
+            - say: "Me encanta viajar en litera."
+              options: "Обожаю ездить в купе. | Мы проспали всю дорогу. | Я не люблю ездить ночью."
+              explain: "Me encanta viajar en litera. — Обожаю ездить в купе."
+              noaudio:
+                q: "Что значит «Me encanta viajar en litera»?"
+                options: "Обожаю ездить в купе. | Мы проспали всю дорогу. | Я не люблю ездить ночью."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Me encanta viajar en litera."
+              ru: "Обожаю ездить в купе."
+
+  - id: escucha_estacion
+    kind: practice
+    supplemental: true
+    title: "На слух · Вокзал"
+    goal: "узнать на слух слова вокзала и сборов"
+    version: 2
+    allow: ["larguísima", vuelo, el, la, a, de, en, hasta, los, las, un, "están", viajamos, viaje]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Los médicos están en huelga."
+              options: "Врачи бастуют. | Термос весит три кило. | Свадьбу отложили."
+              explain: "Los médicos están en huelga. — Врачи бастуют."
+              noaudio:
+                q: "Что значит «Los médicos están en huelga»?"
+                options: "Врачи бастуют. | Термос весит три кило. | Свадьбу отложили."
+            - say: "Estamos planeando un viaje."
+              options: "Мы планируем поездку. | Вот-вот пойдёт дождь. | Термос весит три кило."
+              explain: "Estamos planeando un viaje. — Мы планируем поездку."
+              noaudio:
+                q: "Что значит «Estamos planeando un viaje»?"
+                options: "Мы планируем поездку. | Вот-вот пойдёт дождь. | Термос весит три кило."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Va a llover de un momento a otro."
+              q: "Va a llover ___."
+              a: "de un momento a otro"
+              format: "выражение: 5 слов"
+              noaudio:
+                q: "Вот-вот пойдёт дождь. Va a llover ___."
+                a: "de un momento a otro"
+                format: "выражение: 5 слов"
+              explain: "Va a llover de un momento a otro. — Вот-вот пойдёт дождь."
+            - say: "La cola era interminable."
+              q: "La cola era ___."
+              a: interminable
+              format: "одно слово"
+              noaudio:
+                q: "Очередь была бесконечной. La cola era ___."
+                a: "interminable | larguísima"
+                format: "одно слово"
+              explain: "La cola era interminable. — Очередь была бесконечной."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "Han retrasado la boda."
+              q: "Какое слово прозвучало?"
+              options: "retrasado | termo | huelga"
+              noaudio:
+                q: "Свадьбу отложили. Han ___ la boda."
+                options: "retrasado | termo | huelga"
+              explain: "Han retrasado la boda. — Свадьбу отложили."
+            - say: "No hay combinación hasta mañana."
+              q: "Какое слово прозвучало?"
+              options: "combinación | Viajamos en litera | interminable"
+              noaudio:
+                q: "Стыковки до завтра нет. No hay ___ hasta mañana."
+                options: "combinación | Viajamos en litera | interminable"
+              explain: "No hay combinación hasta mañana. — Стыковки до завтра нет."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Viajamos en litera toda la noche."
+              options: "Мы всю ночь ехали в спальном вагоне. | Очередь была бесконечной. | На всякий случай у меня два билета."
+              explain: "Viajamos en litera toda la noche. — Мы всю ночь ехали в спальном вагоне."
+              noaudio:
+                q: "Что значит «Viajamos en litera toda la noche»?"
+                options: "Мы всю ночь ехали в спальном вагоне. | Очередь была бесконечной. | На всякий случай у меня два билета."
+            - say: "Nadie nos avisó."
+              options: "Нас никто не предупредил. | Термос весит три кило. | Не переходите через пути."
+              explain: "Nadie nos avisó. — Нас никто не предупредил."
+              noaudio:
+                q: "Что значит «Nadie nos avisó»?"
+                options: "Нас никто не предупредил. | Термос весит три кило. | Не переходите через пути."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "El termo pesa tres kilos."
+              q: "El ___ pesa tres kilos."
+              a: termo
+              format: "одно слово"
+              noaudio:
+                q: "Термос весит три кило. El ___ pesa tres kilos."
+                a: termo
+                format: "одно слово"
+              explain: "El termo pesa tres kilos. — Термос весит три кило."
+            - say: "No crucen las vías."
+              q: "No crucen las ___."
+              a: "vías"
+              format: "одно слово"
+              noaudio:
+                q: "Не переходите через пути. No crucen las ___."
+                a: "vías"
+                format: "одно слово"
+              explain: "No crucen las vías. — Не переходите через пути."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "La lluvia retrasó el vuelo."
+              a: "La lluvia retrasó el vuelo"
+              explain: "La lluvia retrasó el vuelo. — Дождь задержал рейс."
+              noaudio:
+                q: "Напишите по-испански: «Дождь задержал рейс»."
+                a: "La lluvia retrasó el vuelo"
+            - say: "Dejé la maleta en la consigna."
+              a: "Dejé la maleta en la consigna"
+              explain: "Dejé la maleta en la consigna. — Я оставил чемодан в камере хранения."
+              noaudio:
+                q: "Напишите по-испански: «Я оставил чемодан в камере хранения»."
+                a: "Dejé la maleta en la consigna"
+
+  - id: costumbre
+    kind: grammar
+    title: "Cuando llego / cuando llegue"
+    goal: "отличить привычку от планов"
+    version: 2
+    forms: ["aún", aun, hacia, siempre]
+    allow: ["gijón", asturias, lejos, sevilla, "cádiz", viaja, "viajará", viaje, viajo]
+    blocks:
+      - compare:
+          id: habito_futuro
+          title: "Привычка и будущее"
+          cards:
+            - head: "всегда так"
+              say: false
+              label: "обычная форма"
+              tone: blue
+              ex:
+                - "Cuando **llego** a casa, ceno. — Когда прихожу домой, ужинаю."
+                - "Siempre que **viajo**, me pierdo. — Всякий раз, как я путешествую, я теряюсь."
+            - head: "ещё будет"
+              say: false
+              label: subjuntivo
+              tone: sun
+              ex:
+                - "Cuando **llegue** a casa, cenaré. — Когда приду домой, поужинаю."
+                - "En cuanto **viaje**, te avisaré. — Как только поеду, сообщу."
+      - note:
+          id: tri_vremeni
+          text: "Прошлое — тоже обычная форма: _Cuando **llegué**, cené_. Subjuntivo нужен, только если действие **ещё не случилось**."
+      - choose:
+          title: "Привычка или план?"
+          skill: cuando_costumbre
+          rule: habito_futuro
+          items:
+            - say: "Cuando voy a Sevilla, como en ese bar."
+              options: "Он всегда так делает. | Он собирается так сделать."
+              explain: "Voy — привычка."
+              noaudio:
+                q: "Что значит «Cuando voy a Sevilla, como en ese bar»?"
+                options: "Он всегда так делает. | Он собирается так сделать."
+            - say: "Cuando vaya a Sevilla, comeré en ese bar."
+              options: "Он собирается так сделать. | Он всегда так делает."
+              explain: "Vaya — будущее."
+              noaudio:
+                q: "Что значит «Cuando vaya a Sevilla, comeré en ese bar»?"
+                options: "Он собирается так сделать. | Он всегда так делает."
+      - choose:
+          title: "Выберите форму"
+          skill: cuando_costumbre
+          rule: tri_vremeni
+          items:
+            - q: "Siempre que ___, se marea. (он)"
+              options: "viaja | viaje | viajará"
+              explain: "Siempre que — всякий раз, привычка."
+            - q: "Mañana, cuando ___, me llamas. (ты)"
+              options: "te despiertes | te despiertas | te despertarás"
+              explain: "Завтра → subjuntivo."
+            - q: "Ayer, cuando ___, no había nadie. (я)"
+              options: "llegué | llegue | llego"
+              explain: "Прошлое — llegué."
+      - table:
+          id: desde_hasta
+          slide: new
+          title: "Когда и откуда"
+          rows:
+            - ["**desde que**", "с тех пор как", "Desde que vive aquí, está contento."]
+            - ["**siempre que**", "всякий раз, когда", "Siempre que llueve, se va la luz."]
+            - ["**desde… hasta…**", "от… до…", "desde Cádiz hasta Gijón"]
+            - ["**hacia**", "к, в сторону; около", "hacia el norte, hacia las cinco"]
+      - table:
+          id: aun
+          slide: new
+          title: "Одна буква с ударением"
+          rows:
+            - ["**aún**", "todavía, ещё", "**Aún** no ha llegado."]
+            - ["**aun**", "incluso, даже", "**Aun** cansado, cantaba."]
+      - write:
+          title: "Впишите"
+          skill: cuando_costumbre
+          rule: desde_hasta
+          format: "одно слово"
+          items:
+            - q: "___ que tiene perro, anda mucho. (с тех пор как)"
+              a: "Desde"
+              explain: "Desde que — с тех пор как."
+            - q: "Llegaré ___ las seis, más o menos."
+              a: "hacia | sobre"
+              explain: "Около шести — hacia las seis."
+            - q: "Fuimos desde Cádiz ___ Gijón."
+              a: hasta
+              explain: "Desde… hasta."
+      - choose:
+          title: "Aún или aun?"
+          skill: cuando_costumbre
+          rule: aun
+          items:
+            - q: "___ no sabemos a qué hora sale."
+              options: "Aún | Aun"
+              explain: "«Ещё» — aún."
+            - q: "___ con dinero, no encontrarás hotel."
+              options: "Aun | Aún"
+              explain: "«Даже» — aun."
+      - build:
+          title: "Соберите фразу"
+          skill: cuando_costumbre
+          rule: habito_futuro
+          items:
+            - es: "Siempre que viene, trae pasteles."
+              ru: "Всякий раз, как он приходит, он приносит пирожные."
+              extra: [venga]
+            - es: "Aún no hemos salido de Sevilla."
+              ru: "Мы ещё не выехали из Севильи."
+              extra: [aun]
+      - write:
+          title: "По-испански"
+          skill: cuando_costumbre
+          rule: habito_futuro
+          format: "фраза по-испански"
+          items:
+            - q: "Когда приду домой, поужинаю."
+              a: "Cuando llegue a casa, cenaré | Cuando llegue a casa, voy a cenar | Cenaré cuando llegue a casa | Cuando llegue a casa cenaré"
+              explain: "План → llegue."
+            - q: "Когда я прихожу домой, я ужинаю."
+              a: "Cuando llego a casa, ceno | Ceno cuando llego a casa | Cuando llego a casa ceno"
+              explain: "Привычка → llego."
+      - compose:
+          title: "Обычно и в этот раз"
+          skill: cuando_costumbre
+          rule: tri_vremeni
+          items:
+            - q: "Расскажите, что вы обычно делаете, когда приезжаете в новый город, и что сделаете, когда приедете в Мадрид."
+              format: "Cuando llego… Cuando llegue…"
+              words: [10, 50]
+              sentences: 2
+              checks:
+                - label: "привычка"
+                  re: "\\b(cuando|siempre que) (llego|voy|viajo|visito|estoy)\\b"
+                - label: "план"
+                  re: "\\b(cuando|en cuanto) (llegue|vaya|este|viaje|baje)\\b"
+              sample: "Cuando llego a una ciudad nueva, busco el mercado y me pierdo un rato. Cuando llegue a Madrid, iré primero al restaurante de Li. Aún no sé dónde está, pero huele desde lejos."
+              sample_ru: "Когда я приезжаю в новый город, я ищу рынок и немного теряюсь. Когда приеду в Мадрид, первым делом пойду в ресторан Ли. Я ещё не знаю, где он, но пахнет издалека."
+
+  - id: vocab_ruta
+    kind: vocab
+    title: "En camino"
+    goal: "отправиться в путь и найти ночлег"
+    version: 2
+    allow:
+      - pastor
+      - convento
+      - ovejas
+      - turistas
+      - salida
+      - costa
+      - ventanilla
+      - autostop
+      - guio
+      - "mérida"
+      - asturias
+      - donde
+      - viaja
+      - viaje
+      - ponerse
+      - ponga
+      - puso
+      - dirige
+      - dirigirse
+      - aloja
+      - alojamos
+      - alojarse
+      - "alojó"
+      - tarda
+      - tardamos
+      - tardar
+      - tardo
+      - "tardó"
+    vocab:
+      - "🚩 ponerse en marcha [понэ́рсэ эн ма́рча] — тронуться в путь {forms: [nos ponemos en marcha, se puso en marcha, ponerse en marcha, pon, pondría, pondríais, pondríamos, pondrían, pondrías, pone, poned, ponemos, ponen, pones, ponga, pongan, pongo, poniendo, ponéis, ponía, poníais, poníamos, ponían, ponías, puesto, puse, pusieron, pusimos, pusiste, pusisteis, puso]} :: Nos ponemos en marcha a las seis. — Мы выезжаем в шесть."
+      - "🧭 dirigirse a [дирихи́рсэ а] — направляться в; обращаться к {forms: [se dirige a, diríjase a, dirigirse a, se dirigen a, se dirigió a, dirige, dirigen, diriges, dirigid, dirigido, dirigiendo, dirigieron, dirigimos, dirigiría, dirigiríais, dirigiríamos, dirigirían, dirigirías, dirigiste, dirigisteis, dirigió, dirigí, dirigía, dirigíais, dirigíamos, dirigían, dirigías, dirigís, dirija, dirijan, dirijo]} :: Se dirige a la salida. — Он направляется к выходу."
+      - "🛣 recorrer [рэкоррэ́р] — объехать, обойти :: Recorrimos toda la costa. — Мы объехали всё побережье."
+      - "🏨 alojarse en [алоха́рсэ эн] — остановиться (на ночлег) в {forms: [nos alojamos en, se alojó en, alojarse en, me alojo en, te alojas en, aloja, alojaba, alojabais, alojaban, alojabas, alojad, alojado, alojamos, alojan, alojando, alojaron, alojaría, alojaríais, alojaríamos, alojarían, alojarías, alojas, alojaste, alojasteis, aloje, alojen, alojo, alojábamos, alojáis, alojé, alojó]} :: Nos alojamos en un pueblo. — Мы остановились в деревне."
+      - "⛺️ la tienda de campaña [тье́нда дэ кампа́нья] — палатка {forms: [tienda de campaña]} :: Dormimos en una tienda de campaña. — Мы спали в палатке."
+      - "🔦 guiar [гьяр] — вести, направлять :: Un pastor nos guio. — Нас вёл пастух."
+      - "👣 de paso [дэ па́со] — проездом, по пути :: Estoy aquí de paso. — Я здесь проездом."
+      - "⌛️ tardar en [тарда́р эн] — тратить время на, долго не… {forms: [tardamos, tardó, tardar en, tarda en, tarda, tarda, tardaba, tardabais, tardaban, tardabas, tardad, tardado, tardamos, tardan, tardando, tardaron, tardaría, tardaríais, tardaríamos, tardarían, tardarías, tardas, tardaste, tardasteis, tarde, tarden, tardo, tardábamos, tardáis, tardé, tardó]} :: Tardamos dos horas en llegar. — Мы добирались два часа."
+    blocks:
+      - "Автобус до Мерида, дальше — как повезёт. Том купил карту. Бумажную."
+      - learn: ["ponerse en marcha", "dirigirse a", recorrer, "alojarse en"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs:
+            - "ponerse en marcha — тронуться в путь"
+            - "dirigirse a — направляться в; обращаться к"
+            - "recorrer — объехать, обойти"
+            - "alojarse en — остановиться (на ночлег) в"
+      - learn: ["la tienda de campaña", guiar, "de paso", "tardar en"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "La tienda de ___ pesa poco. — Палатка лёгкая."
+              options: "campaña | recorrer | de paso"
+              explain: "la tienda de campaña — палатка."
+            - q: "El perro ___ a su dueño. — Собака вела хозяина."
+              options: "guiaba | recorrer | marcha"
+              explain: "guiar — вести, направлять."
+            - q: "Compra pan, ___. — Купи заодно хлеба."
+              options: "de paso | Tardó | Diríjase"
+              explain: "de paso — проездом, по пути."
+            - q: "___ un año *en* contestar. — Он ответил только через год."
+              options: "Tardó | Se alojó en | Diríjase"
+              explain: "tardar en — тратить время на, долго не…."
+      - dialogue:
+          id: autostop
+          title: "На обочине"
+          lines:
+            - "Guía: ¡Suba! ¿Adónde se dirige? | Садитесь! Куда направляетесь?"
+            - "Tom: A Asturias. A una boda. Pero hoy, donde pueda dormir. | В Астурию. На свадьбу. Но сегодня — туда, где можно поспать."
+            - "Guía: Yo voy a Mérida. Tardo una hora en llegar. | Я еду в Мериду. Доберусь за час."
+            - "Tom: ¡Perfecto! ¿Vive allí? | Отлично! Вы там живёте?"
+            - "Guía: No, estoy de paso. Llevo ovejas. | Нет, проездом. Везу овец."
+            - "Tom: ¿Sí? ¿Dónde? | Да? И где они?"
+            - "Guía: Detrás de usted. | За вами."
+            - "Tom: … ¡Buenos días! | … Добрый день!"
+            - "Guía: ¿Tiene dónde alojarse? | Вам есть где остановиться?"
+            - "Tom: Tengo una tienda de campaña y cinco litros de caldo. | У меня есть палатка и пять литров бульона."
+            - "Guía: Entonces se aloja en mi casa. Ponga el caldo delante. | Тогда ночуете у меня. Бульон поставьте вперёд."
+      - choose:
+          title: "Кто подвёз Тома?"
+          source: autostop
+          skill: ruta_vocab
+          items:
+            - q: "¿Con quién viaja Tom?"
+              options: "Con unos animales. | Con otros turistas. | Solo."
+              explain: "Llevo ovejas. — Detrás de usted."
+            - q: "¿Cuánto tiempo es el viaje a Mérida?"
+              options: "Una hora. | Once horas. | Cinco minutos."
+              explain: "Tardo una hora en llegar."
+            - q: "¿Por qué lo invitan a dormir?"
+              options: "Lleva algo rico. | Tiene mucho dinero. | Es guía."
+              explain: "Se aloja en mi casa. Ponga el caldo delante."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Автобус тронулся. El autobús se puso en ___."
+              a: marcha
+              format: "одно слово"
+              explain: "El autobús se puso en marcha. — Автобус тронулся."
+            - q: "Хочу обойти север пешком. Quiero ___ el norte a pie."
+              a: recorrer
+              format: "одно слово"
+              explain: "Quiero recorrer el norte a pie. — Хочу обойти север пешком."
+            - q: "Палатка лёгкая. La tienda de ___ pesa poco."
+              a: "campaña"
+              format: "одно слово"
+              explain: "La tienda de campaña pesa poco. — Палатка лёгкая."
+            - q: "Купи заодно хлеба. Compra pan, ___."
+              a: "de paso"
+              format: "выражение: 2 слова"
+              explain: "Compra pan, de paso. — Купи заодно хлеба."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Tardamos dos horas en llegar."
+              ru: "Мы добирались два часа."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Nos alojamos en un pueblo."
+              ru: "Мы остановились в деревне."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Diríjase a la ventanilla tres."
+              ru: "Обратитесь в третье окошко."
+      - write:
+          title: "Дополните"
+          free: true
+          skill: ruta_vocab
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "El tren tarda tres horas ___ llegar."
+              a: en
+              explain: "Tardar en + инфинитив."
+            - q: "No vivo aquí: estoy de ___."
+              a: paso
+              explain: "Проездом — de paso."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Se dirige a la salida."
+              options: "Он направляется к выходу. | Он ищет запасной выход. | Он не может выйти."
+              explain: "Se dirige a la salida. — Он направляется к выходу."
+              noaudio:
+                q: "Что значит «Se dirige a la salida»?"
+                options: "Он направляется к выходу. | Он ищет запасной выход. | Он не может выйти."
+            - say: "El perro guiaba a su dueño."
+              options: "Собака вела хозяина. | Хозяин нёс собаку. | Собака потерялась."
+              explain: "El perro guiaba a su dueño. — Собака вела хозяина."
+              noaudio:
+                q: "Что значит «El perro guiaba a su dueño»?"
+                options: "Собака вела хозяина. | Хозяин нёс собаку. | Собака потерялась."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "La tienda de campaña pesa poco."
+              ru: "Палатка лёгкая."
+
+  - id: repaso_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · жалость · считать"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [el, la, a, de, quejas, "tendrás", un, tiene, ley, aprobado, pone]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "No hay quejas; por lo tanto, seguimos."
+              options: "Жалоб нет, поэтому продолжаем. | Премьер-министр говорил пять минут. | Ты решишься ему это сказать?"
+              explain: "No hay quejas; por lo tanto, seguimos. — Жалоб нет, поэтому продолжаем."
+              noaudio:
+                q: "Что значит «No hay quejas; por lo tanto, seguimos»?"
+                options: "Жалоб нет, поэтому продолжаем. | Премьер-министр говорил пять минут. | Ты решишься ему это сказать?"
+            - say: "¿Tendrás el valor de decírselo?"
+              options: "Ты решишься ему это сказать? | Эта песня меня печалит. | Правительство одобрило закон."
+              explain: "¿Tendrás el valor de decírselo? — Ты решишься ему это сказать?"
+              noaudio:
+                q: "Что значит «¿Tendrás el valor de decírselo?»?"
+                options: "Ты решишься ему это сказать? | Эта песня меня печалит. | Правительство одобрило закон."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Очевидно, что ты ему нравишься. Es ___ que le gustas."
+              a: obvio
+              format: "одно слово, начинается на «o…»"
+              explain: "Es obvio que le gustas. — Очевидно, что ты ему нравишься."
+            - q: "Премьер-министр говорил пять минут. El ___ habló cinco minutos."
+              a: "primer ministro"
+              format: "выражение: 2 слова, начинается на «p…»"
+              explain: "El primer ministro habló cinco minutos. — Премьер-министр говорил пять минут."
+            - q: "Как жаль, билетов нет! ¡Qué ___, no hay entradas!"
+              a: "lástima | pena"
+              format: "одно слово, начинается на «l…»"
+              explain: "¡Qué lástima, no hay entradas! — Как жаль, билетов нет!"
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Un gesto expresa más que mil palabras."
+              ru: "Жест выражает больше, чем тысяча слов."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "А ты что думаешь? ¿Tú qué ___?"
+              a: opinas
+              format: "одно слово, начинается на «o…»"
+              explain: "¿Tú qué opinas? — А ты что думаешь?"
+            - q: "Эта песня меня печалит. Esta canción me pone ___."
+              a: triste
+              format: "одно слово, начинается на «t…»"
+              explain: "Esta canción me pone triste. — Эта песня меня печалит."
+            - q: "У него большой плюс: он бесплатный. Tiene una gran ___: es gratis."
+              a: ventaja
+              format: "одно слово, начинается на «v…»"
+              explain: "Tiene una gran ventaja: es gratis. — У него большой плюс: он бесплатный."
+            - q: "Правительство одобрило закон. El ___ ha aprobado la ley."
+              a: gobierno
+              format: "одно слово, начинается на «g…»"
+              explain: "El gobierno ha aprobado la ley. — Правительство одобрило закон."
+
+  - id: carteles
+    kind: reading
+    title: "Señores viajeros"
+    goal: "прочитать объявления и понять, что изменилось"
+    version: 2
+    allow:
+      - con
+      - destino
+      - a
+      - procedencia
+      - de
+      - tener
+      - su
+      - "disposición"
+      - el
+      - maquinista
+      - maquinistas
+      - rogar
+      - personal
+      - personales
+      - la
+      - queja
+      - quejas
+      - propio
+      - propios
+      - propia
+      - propias
+      - convertirse
+      - en
+      - "máquina"
+      - "máquinas"
+      - portugal
+      - enfrente
+      - espera
+      - vuelo
+      - "irlandés"
+      - quieran
+      - "gijón"
+      - "parís"
+      - viajeros
+      - avisos
+      - badajoz
+      - salamanca
+      - "mérida"
+      - ovejas
+      - viaja
+      - viajan
+      - tenga
+      - tengo
+      - tienen
+      - rogamos
+      - "convertirá"
+    vocab:
+      - "✅ en regla [эн рэ́гла] — в порядке (о документах) :: Tengo los papeles en regla. — Документы у меня в порядке."
+      - "🛃 la aduana [адуа́на] — таможня :: Pasamos la aduana sin problemas. — Мы прошли таможню без проблем."
+      - "🔁 la escala [эска́ла] — пересадка (самолёт), остановка :: Un vuelo con escala en París. — Рейс с пересадкой в Париже."
+      - "🎁 aprovechar [апробэча́р] — воспользоваться, использовать :: Aprovecha el buen tiempo. — Пользуйся хорошей погодой."
+    blocks:
+      - "Мерида, вокзал, семь утра. Половина объявлений устарела, вторая половина противоречит первой."
+      - learn: ["en regla", "la aduana", "la escala", aprovechar]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs:
+            - "en regla — в порядке (о документах)"
+            - "la aduana — таможня"
+            - "la escala — пересадка (самолёт), остановка"
+            - "aprovechar — воспользоваться, использовать"
+      - reading:
+          id: avisos
+          title: "Avisos en la estación de Mérida"
+          text: |
+            **AVISO 1.** Por la huelga, los trenes **con destino a** Madrid saldrán cuando haya maquinista. Rogamos a los señores viajeros que no molesten al personal hasta que el personal lo sepa.
+
+            **AVISO 2.** El tren **con procedencia de** Badajoz llegará a la vía 2, y no a la 4. En cuanto llegue, se convertirá en el tren con destino a Salamanca. Los viajeros que quieran volver a Badajoz pueden quedarse sentados: volverán mañana.
+
+            **AVISO 3.** Los señores viajeros **tienen a su disposición** una sala de espera, dos máquinas de café y un libro de quejas. La máquina de la izquierda no funciona. El libro de quejas está lleno; en cuanto compremos otro, les avisaremos.
+
+            **AVISO 4.** Si viaja a Portugal, tenga sus papeles **en regla** antes de subir. No hay **aduana**, pero la policía puede preguntar. Los animales viajan con billete propio. Las ovejas, no.
+
+            **Escrito a mano, debajo:** *Aprovechen la espera: en el bar de enfrente hay un irlandés que reparte sopa.*
+          translation: |
+            ОБЪЯВЛЕНИЕ 1. Из-за забастовки поезда до Мадрида будут отправляться, когда появится машинист. Просим пассажиров не беспокоить персонал, пока персонал сам не узнает.
+
+            ОБЪЯВЛЕНИЕ 2. Поезд из Бадахоса прибудет на 2-й путь, а не на 4-й. Как только прибудет, он станет поездом до Саламанки. Желающие вернуться в Бадахос могут не вставать: вернутся завтра.
+
+            ОБЪЯВЛЕНИЕ 3. В распоряжении пассажиров — зал ожидания, два кофейных автомата и книга жалоб. Левый автомат не работает. Книга жалоб заполнена; как только купим новую, сообщим.
+
+            ОБЪЯВЛЕНИЕ 4. Если едете в Португалию, приведите документы в порядок до посадки. Таможни нет, но полиция может спросить. Животные ездят по отдельному билету. Овцы — нет.
+
+            Приписано от руки внизу: «Проводите ожидание с пользой: в баре напротив один ирландец раздаёт суп».
+      - table:
+          title: "Слова из объявлений"
+          rows:
+            - ["con destino a", "направлением в"]
+            - ["con procedencia de", "прибывающий из"]
+            - ["tener a su disposición", "иметь в распоряжении"]
+            - ["el maquinista", "машинист"]
+            - [rogar, "просить (официально)"]
+            - ["el personal", "персонал"]
+            - ["la queja", "жалоба"]
+            - ["propio/a", "собственный"]
+            - ["convertirse en", "превратиться в"]
+      - choose:
+          title: "Что изменилось?"
+          source: avisos
+          skill: estacion_vocab
+          items:
+            - q: "¿Cuándo saldrán los trenes a Madrid?"
+              options: "Cuando haya alguien para llevarlos. | A las siete. | Mañana."
+              explain: "Saldrán cuando haya maquinista."
+            - q: "¿Adónde irá el tren de la vía 2?"
+              options: "A Salamanca. | A Madrid. | A Portugal."
+              explain: "Se convertirá en el tren con destino a Salamanca."
+            - q: "¿Por qué no se puede escribir una queja?"
+              options: "No quedan páginas en el libro. | No hay libro. | Está prohibido."
+              explain: "El libro de quejas está lleno."
+            - q: "¿Quién necesita billete?"
+              options: "Los animales, menos las ovejas. | Las ovejas. | Nadie."
+              explain: "Los animales viajan con billete propio. Las ovejas, no."
+            - q: "¿Quién reparte sopa?"
+              options: "Tom. | El maquinista. | La policía."
+              explain: "Hay un irlandés que reparte sopa."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Всё в порядке. Todo está ___."
+              a: "en regla | en orden"
+              format: "выражение: 2 слова"
+              explain: "Todo está en regla. — Всё в порядке."
+            - q: "На таможне открыли термос. En la ___ abrieron el termo."
+              a: aduana
+              format: "одно слово"
+              explain: "En la aduana abrieron el termo. — На таможне открыли термос."
+            - q: "У нас была пересадка в Риме. Hicimos ___ en Roma."
+              a: escala
+              format: "одно слово"
+              explain: "Hicimos escala en Roma. — У нас была пересадка в Риме."
+            - q: "Я использовал ожидание, чтобы поспать. ___ la espera para dormir."
+              a: "Aproveché"
+              format: "одно слово"
+              explain: "Aproveché la espera para dormir. — Я использовал ожидание, чтобы поспать."
+      - choose:
+          title: "Куда и откуда?"
+          free: true
+          skill: estacion_vocab
+          rule: none
+          items:
+            - say: "El tren con destino a Gijón está en la vía uno."
+              options: "Поезд до Хихона — на первом пути. | Поезд из Хихона — на первом пути. | Поезд до Хихона ушёл."
+              explain: "Con destino a — направлением в."
+              noaudio:
+                q: "Что значит «El tren con destino a Gijón está en la vía uno»?"
+                options: "Поезд до Хихона — на первом пути. | Поезд из Хихона — на первом пути. | Поезд до Хихона ушёл."
+            - say: "El avión con procedencia de Lisboa acaba de llegar."
+              options: "Самолёт из Лиссабона только что прибыл. | Самолёт в Лиссабон только что улетел. | Самолёт из Лиссабона опаздывает."
+              explain: "Con procedencia de — из."
+              noaudio:
+                q: "Что значит «El avión con procedencia de Lisboa acaba de llegar»?"
+                options: "Самолёт из Лиссабона только что прибыл. | Самолёт в Лиссабон только что улетел. | Самолёт из Лиссабона опаздывает."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Un vuelo con escala en París."
+              options: "Рейс с пересадкой в Париже. | Рейс в Париж задержали. | Прямой рейс до Парижа."
+              explain: "Un vuelo con escala en París. — Рейс с пересадкой в Париже."
+              noaudio:
+                q: "Что значит «Un vuelo con escala en París»?"
+                options: "Рейс с пересадкой в Париже. | Рейс в Париж задержали. | Прямой рейс до Парижа."
+            - say: "Todo está en regla."
+              options: "Всё в порядке. | Порядка здесь нет. | Правило изменилось."
+              explain: "Todo está en regla. — Всё в порядке."
+              noaudio:
+                q: "Что значит «Todo está en regla»?"
+                options: "Всё в порядке. | Порядка здесь нет. | Правило изменилось."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Tengo los papeles en regla."
+              ru: "Документы у меня в порядке."
+
+  - id: hasta_que
+    kind: grammar
+    title: "Hasta que venga"
+    goal: "сказать «пока не», «прежде чем», «после того как»"
+    version: 2
+    allow: [anochezca, anochece, "espérate", espera, a, de, el, la, en, pon, tarde]
+    blocks:
+      - table:
+          id: soyuzy
+          title: "Три новых союза"
+          rows:
+            - ["**hasta que** + subjuntivo", "пока не", "Esperaré **hasta que vengas**."]
+            - ["**antes de que** + subjuntivo", "прежде чем, пока не", "Vámonos **antes de que llueva**."]
+            - ["**después de que** + subjuntivo", "после того как", "Cenamos **después de que lleguen**."]
+      - compare:
+          id: odin_dva
+          title: "Один человек или двое"
+          cards:
+            - head: "один"
+              say: false
+              label: "предлог + инфинитив"
+              tone: blue
+              ex: ["Llámame antes de **salir**. — Позвони мне перед выходом.", "Trabajó hasta **cansarse**. — Он работал, пока не устал."]
+            - head: "двое"
+              say: false
+              label: "que + subjuntivo"
+              tone: sun
+              ex:
+                - "Llámame antes de que **salga** el tren. — Позвони, пока не ушёл поезд."
+                - "Espera hasta que **vuelva**. — Подожди, пока я не вернусь."
+      - note:
+          id: antes_siempre
+          text: "**Antes de que** — всегда с subjuntivo, даже в прошлом рассказе. А **hasta que** и **después de que** ведут себя как **cuando**: о будущем — subjuntivo, о привычке и прошлом — обычная форма."
+      - choose:
+          title: "Выберите"
+          skill: hasta_que
+          rule: odin_dva
+          items:
+            - q: "Come algo antes de ___. (ты сам)"
+              options: "irte | que te vayas | te vas"
+              explain: "Один человек — инфинитив."
+            - q: "Come algo antes de que ___ el autobús."
+              options: "llegue | llega | llegar"
+              explain: "Двое → llegue."
+            - q: "No abras hasta que yo ___."
+              options: "vuelva | vuelvo | volver"
+              explain: "Будущее → vuelva."
+            - q: "Siempre espero hasta que ___ el bar."
+              options: "cierra | cierre | cerrar"
+              explain: "Siempre — привычка."
+      - write:
+          title: "Впишите форму"
+          skill: hasta_que
+          rule: soyuzy
+          format: "одно слово"
+          items:
+            - q: "Me quedo hasta que (parar) ___ de llover."
+              a: pare
+              explain: "Parar → pare."
+            - q: "Vámonos antes de que (ser) ___ tarde."
+              a: sea
+              explain: "Antes de que → sea."
+            - q: "Hablaremos después de que (comer, vosotros) ___."
+              a: "comáis"
+              explain: "Comer → comáis."
+      - choose:
+          title: "Послушайте"
+          skill: hasta_que
+          rule: soyuzy
+          items:
+            - say: "Cierra la ventana antes de que entre el gato."
+              options: "Закрой окно, пока не залез кот. | Закрой окно, когда кот войдёт. | Кот вошёл, закрой окно."
+              explain: "Antes de que entre."
+              noaudio:
+                q: "Что значит «Cierra la ventana antes de que entre el gato»?"
+                options: "Закрой окно, пока не залез кот. | Закрой окно, когда кот войдёт. | Кот вошёл, закрой окно."
+            - say: "No me moveré hasta que me digas la verdad."
+              options: "Я не сдвинусь, пока не скажешь правду. | Я уйду, если скажешь правду. | Я не верю, что ты скажешь правду."
+              explain: "Hasta que + digas."
+              noaudio:
+                q: "Что значит «No me moveré hasta que me digas la verdad»?"
+                options: "Я не сдвинусь, пока не скажешь правду. | Я уйду, если скажешь правду. | Я не верю, что ты скажешь правду."
+      - build:
+          title: "Соберите фразу"
+          skill: hasta_que
+          rule: soyuzy
+          items:
+            - es: "Espérame aquí hasta que vuelva."
+              ru: "Жди меня здесь, пока я не вернусь."
+              extra: ["volveré"]
+            - es: "Quiero llegar antes de que anochezca."
+              ru: "Хочу приехать до темноты."
+              extra: [anochece]
+      - write:
+          title: "По-испански"
+          skill: hasta_que
+          rule: odin_dva
+          format: "фраза по-испански"
+          items:
+            - q: "Подожди, пока я не приду."
+              a: "Espera hasta que llegue | Espera hasta que venga | Espérame hasta que llegue | Espera hasta que yo llegue | Espérate hasta que llegue"
+              explain: "Hasta que + llegue."
+            - q: "Позвони мне, прежде чем выйдешь."
+              a: "Llámame antes de salir | Antes de salir, llámame"
+              explain: "Один человек — инфинитив."
+      - compose:
+          title: "Перед отъездом"
+          skill: hasta_que
+          rule: soyuzy
+          items:
+            - q: "Вы уезжаете на неделю и оставляете другу кота. Дайте три указания: до чего, пока что, после чего."
+              format: "No le abras hasta que…"
+              words: [10, 50]
+              sentences: 3
+              checks:
+                - label: "hasta que / antes de que"
+                  re: "\\b(hasta que|antes de que)\\b"
+                - label: "ещё один союз времени"
+                  re: "\\b(cuando|en cuanto|despues de que|despues de|antes de)\\b"
+                - label: "приказ"
+                  re: "\\b(no \\w+|\\w+(lo|la|le|me)|come|cierra|abre|pon|dale|llama)\\b"
+              sample: "No le des de comer hasta que se siente. Cierra las ventanas antes de que anochezca, porque sale a cantar. Cuando se duerma, no te muevas: se enfada. Y llámame después de que coma."
+              sample_ru: "Не корми его, пока не сядет. Закрой окна до темноты, потому что он уходит петь. Когда уснёт, не шевелись: сердится. И позвони мне, после того как он поест."
+
+  - id: vocab_vuelo
+    kind: vocab
+    title: "Tomamos tierra"
+    goal: "понять бортовые объявления и сложиться в дорогу"
+    version: 2
+    allow:
+      - suave
+      - pista
+      - vacas
+      - "cinturón"
+      - azafata
+      - piloto
+      - "tráfico"
+      - vale
+      - avioneta
+      - a
+      - de
+      - tener
+      - el
+      - la
+      - en
+      - viajeros
+      - viajan
+      - viaje
+      - ten
+      - tengan
+      - tuvo
+      - asegurarse
+      - merece
+      - merecer
+      - "mereció"
+      - estar
+      - "estaré"
+      - "está"
+    vocab:
+      - "🛬 el aterrizaje [атэрриθа́хэ] — приземление, посадка :: El aterrizaje fue suave. — Посадка была мягкой."
+      - "🛫 aterrizar [атэрриθа́р] — приземляться :: Aterrizamos en diez minutos. — Мы приземляемся через десять минут."
+      - "🔐 asegurarse de [асэгура́рсэ дэ] — убедиться в, проверить {forms: [asegúrate de, me aseguré de, asegurarse de, asegúrese de, asegura, aseguraba, asegurabais, aseguraban, asegurabas, asegurad, asegurado, aseguramos, aseguran, asegurando, aseguraron, aseguraría, aseguraríais, aseguraríamos, asegurarían, asegurarías, aseguras, aseguraste, asegurasteis, asegure, aseguren, aseguro, asegurábamos, aseguráis, aseguré, aseguró]} :: Asegúrate de cerrar el gas. — Убедись, что закрыл газ."
+      - "📎 tener en cuenta [тэнэ́р эн куэ́нта] — учитывать, иметь в виду {forms: [ten en cuenta, tuvo en cuenta, tener en cuenta, tenga en cuenta, ten, tendría, tendríais, tendríamos, tendrían, tendrías, tened, tenemos, tenga, tengan, tengo, tenido, teniendo, tenéis, tenía, teníais, teníamos, tenían, tenías, tiene, tienen, tienes, tuve, tuvieron, tuvimos, tuviste, tuvisteis, tuvo]} :: Ten en cuenta el tráfico. — Учитывай пробки."
+      - "💎 merecer la pena [мэрэθэ́р ла пэ́на] — стоить того {forms: [merece la pena, mereció, merecer la pena, merece, mereced, merecemos, merecen, merecería, mereceríais, mereceríamos, merecerían, merecerías, mereces, merecido, mereciendo, merecieron, merecimos, mereciste, merecisteis, mereció, merecéis, merecí, merecía, merecíais, merecíamos, merecían, merecías, merezca, merezcan, merezco], note: \"В Латинской Америке чаще vale la pena.\"} :: Merece la pena esperar. — Стоит подождать."
+      - "🏠 estar de vuelta [эста́р дэ буэ́льта] — вернуться {forms: [estaré de vuelta, está de vuelta, estar de vuelta, estés de vuelta, estaba, estabais, estaban, estabas, estad, estado, estamos, estando, estaría, estaríais, estaríamos, estarían, estarías, estoy, estuve, estuvieron, estuvimos, estuviste, estuvisteis, estuvo, está, estábamos, estáis, están, estás, esté, estén]} :: Estaré de vuelta el lunes. — Я вернусь в понедельник."
+    blocks:
+      - "В Саламанке Тому предложили дешёвый самолёт. Маленький. Очень маленький."
+      - learn: ["el aterrizaje", aterrizar, "asegurarse de"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["el aterrizaje — приземление, посадка", "aterrizar — приземляться", "asegurarse de — убедиться в, проверить"]
+      - learn: ["tener en cuenta", "merecer la pena", "estar de vuelta"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["tener en cuenta — учитывать, иметь в виду", "merecer la pena — стоить того", "estar de vuelta — вернуться"]
+      - dialogue:
+          id: avioneta
+          title: "Маленький самолёт"
+          lines:
+            - "Locutor: Bienvenidos. Asegúrense de que el cinturón está cerrado. | Добро пожаловать. Убедитесь, что ремень застёгнут."
+            - "Tom: ¿Es usted la azafata? | Вы стюард?"
+            - "Locutor: Soy el piloto. Y la azafata. Tengan en cuenta que somos cuatro. | Я пилот. И стюард. Учтите, нас всего четверо."
+            - "Tom: ¿Merece la pena mirar por la ventana? | Стоит смотреть в окно?"
+            - "Locutor: Hasta que lleguemos a las montañas, sí. | Пока не долетим до гор — да."
+            - "Tom: ¿Y después? | А потом?"
+            - "Locutor: Después, cierre los ojos. | А потом закройте глаза."
+            - "Tom: ¿Cuándo aterrizamos? | Когда приземляемся?"
+            - "Locutor: En cuanto se vayan las vacas de la pista. | Как только с полосы уйдут коровы."
+      - choose:
+          title: "Каким был полёт?"
+          source: avioneta
+          skill: ruta_vocab
+          items:
+            - q: "¿Cuántas personas viajan?"
+              options: "Cuatro. | Cien. | Dos."
+              explain: "Tengan en cuenta que somos cuatro."
+            - q: "¿Quién sirve a los viajeros?"
+              options: "El mismo piloto. | Una azafata. | Tom."
+              explain: "Soy el piloto. Y la azafata."
+            - q: "¿Por qué no pueden bajar todavía?"
+              options: "Hay animales en la pista. | Hay huelga. | Hace viento."
+              explain: "En cuanto se vayan las vacas de la pista."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "При посадке я закрываю глаза. Cierro los ojos en el ___."
+              a: aterrizaje
+              format: "одно слово"
+              explain: "Cierro los ojos en el aterrizaje. — При посадке я закрываю глаза."
+            - q: "Самолёт не смог приземлиться. El avión no pudo ___."
+              a: aterrizar
+              format: "одно слово"
+              explain: "El avión no pudo aterrizar. — Самолёт не смог приземлиться."
+            - q: "Поездка того стоила. El viaje ___ la pena."
+              a: "mereció | valió"
+              format: "одно слово"
+              explain: "El viaje mereció la pena. — Поездка того стоила."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Asegúrate de cerrar el gas."
+              ru: "Убедись, что закрыл газ."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Ten en cuenta el tráfico."
+              ru: "Учитывай пробки."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Estaré de vuelta el lunes."
+              ru: "Я вернусь в понедельник."
+      - write:
+          title: "Скажите иначе"
+          free: true
+          skill: ruta_vocab
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "El avión toca el suelo: el avión ___."
+              a: aterriza
+              explain: "Приземляется — aterriza."
+            - q: "Es caro, pero es precioso: ___ la pena."
+              a: "merece | vale"
+              explain: "Стоит того — merece la pena."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Cierro los ojos en el aterrizaje."
+              options: "При посадке я закрываю глаза. | Я не сплю в самолёте. | Приземление было страшным."
+              explain: "Cierro los ojos en el aterrizaje. — При посадке я закрываю глаза."
+              noaudio:
+                q: "Что значит «Cierro los ojos en el aterrizaje»?"
+                options: "При посадке я закрываю глаза. | Я не сплю в самолёте. | Приземление было страшным."
+            - say: "No tuvo en cuenta la hora."
+              options: "Он не учёл время. | Он пришёл вовремя. | Он не знал, который час."
+              explain: "No tuvo en cuenta la hora. — Он не учёл время."
+              noaudio:
+                q: "Что значит «No tuvo en cuenta la hora»?"
+                options: "Он не учёл время. | Он пришёл вовремя. | Он не знал, который час."
+
+  - id: repaso_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · довод · налог"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [con, a, de, el, la, en, barato, los, asustes, tengo, un, flojo]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "De todas formas, gracias."
+              options: "В любом случае спасибо. | Мы голосуем в четверг. | Сомневаюсь, что это он."
+              explain: "De todas formas, gracias. — В любом случае спасибо."
+              noaudio:
+                q: "Что значит «De todas formas, gracias»?"
+                options: "В любом случае спасибо. | Мы голосуем в четверг. | Сомневаюсь, что это он."
+            - say: "Es un argumento muy flojo."
+              options: "Это очень слабый довод. | Мы голосуем в четверг. | Сомневаюсь, что это он."
+              explain: "Es un argumento muy flojo. — Это очень слабый довод."
+              noaudio:
+                q: "Что значит «Es un argumento muy flojo»?"
+                options: "Это очень слабый довод. | Мы голосуем в четверг. | Сомневаюсь, что это он."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Снова повышают налоги. Suben los ___ otra vez."
+              a: impuestos
+              format: "одно слово, начинается на «i…»"
+              explain: "Suben los impuestos otra vez. — Снова повышают налоги."
+            - q: "Мы голосуем в четверг. Vamos a ___ el jueves."
+              a: votar
+              format: "одно слово, начинается на «v…»"
+              explain: "Vamos a votar el jueves. — Мы голосуем в четверг."
+            - q: "Хочу удивить маму. Quiero ___ a mi madre."
+              a: sorprender
+              format: "одно слово, начинается на «s…»"
+              explain: "Quiero sorprender a mi madre. — Хочу удивить маму."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "En comparación con Madrid, es barato."
+              ru: "По сравнению с Мадридом здесь дёшево."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Мы вышли из кино разочарованные. Salimos del cine ___."
+              a: decepcionados
+              format: "одно слово, начинается на «d…»"
+              explain: "Salimos del cine decepcionados. — Мы вышли из кино разочарованные."
+            - q: "Не пугай детей. No ___ a los niños."
+              a: asustes
+              format: "одно слово, начинается на «a…»"
+              explain: "No asustes a los niños. — Не пугай детей."
+            - q: "Сомневаюсь, что это он. ___ que sea él."
+              a: "Dudo"
+              format: "одно слово, начинается на «d…»"
+              explain: "Dudo que sea él. — Сомневаюсь, что это он."
+            - q: "У меня ощущение, что я тебя знаю. Tengo la ___ de conocerte."
+              a: "sensación | impresión"
+              format: "одно слово, начинается на «s…»"
+              explain: "Tengo la sensación de conocerte. — У меня ощущение, что я тебя знаю."
+
+  - id: escucha_ruta
+    kind: practice
+    supplemental: true
+    title: "На слух · В пути"
+    goal: "узнать на слух слова о дороге, ночлеге и полёте"
+    version: 2
+    allow: [espera, ventanilla, convento, a, de, su, el, la, en, "dueño", los, vuelta, tengo, un, "está", puso, "alojó"]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Hicimos escala en Roma."
+              options: "У нас была пересадка в Риме. | Он остановился в монастыре. | На таможне открыли термос."
+              explain: "Hicimos escala en Roma. — У нас была пересадка в Риме."
+              noaudio:
+                q: "Что значит «Hicimos escala en Roma»?"
+                options: "У нас была пересадка в Риме. | Он остановился в монастыре. | На таможне открыли термос."
+            - say: "Quiero recorrer el norte a pie."
+              options: "Хочу обойти север пешком. | На таможне открыли термос. | Он остановился в монастыре."
+              explain: "Quiero recorrer el norte a pie. — Хочу обойти север пешком."
+              noaudio:
+                q: "Что значит «Quiero recorrer el norte a pie»?"
+                options: "Хочу обойти север пешком. | На таможне открыли термос. | Он остановился в монастыре."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "El perro guiaba a su dueño."
+              q: "El perro ___ a su dueño."
+              a: guiaba
+              format: "одно слово"
+              noaudio:
+                q: "Собака вела хозяина. El perro ___ a su dueño."
+                a: "guiaba | llevaba"
+                format: "одно слово"
+              explain: "El perro guiaba a su dueño. — Собака вела хозяина."
+            - say: "El autobús se puso en marcha."
+              q: "El autobús se puso en ___."
+              a: marcha
+              format: "одно слово"
+              noaudio:
+                q: "Автобус тронулся. El autobús se puso en ___."
+                a: marcha
+                format: "одно слово"
+              explain: "El autobús se puso en marcha. — Автобус тронулся."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "Todo está en regla."
+              q: "Какое слово прозвучало?"
+              options: "en regla | recorrer | escala"
+              noaudio:
+                q: "Всё в порядке. Todo está ___."
+                options: "en regla | recorrer | escala"
+              explain: "Todo está en regla. — Всё в порядке."
+            - say: "Aproveché la espera para dormir."
+              q: "Какое слово прозвучало?"
+              options: "Aproveché | escala | Se alojó en"
+              noaudio:
+                q: "Я использовал ожидание, чтобы поспать. ___ la espera para dormir."
+                options: "Aproveché | escala | Se alojó en"
+              explain: "Aproveché la espera para dormir. — Я использовал ожидание, чтобы поспать."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "La tienda de campaña pesa poco."
+              options: "Палатка лёгкая. | Он уже вернулся. | Всё в порядке."
+              explain: "La tienda de campaña pesa poco. — Палатка лёгкая."
+              noaudio:
+                q: "Что значит «La tienda de campaña pesa poco»?"
+                options: "Палатка лёгкая. | Он уже вернулся. | Всё в порядке."
+            - say: "Ya está de vuelta."
+              options: "Он уже вернулся. | Автобус тронулся. | Собака вела хозяина."
+              explain: "Ya está de vuelta. — Он уже вернулся."
+              noaudio:
+                q: "Что значит «Ya está de vuelta»?"
+                options: "Он уже вернулся. | Автобус тронулся. | Собака вела хозяина."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Se alojó en un convento."
+              q: "___ un convento."
+              a: "Se alojó en"
+              format: "выражение: 3 слова"
+              noaudio:
+                q: "Он остановился в монастыре. ___ un convento."
+                a: "Se alojó en | Durmió en"
+                format: "выражение: 3 слова"
+              explain: "Se alojó en un convento. — Он остановился в монастыре."
+            - say: "Diríjase a la ventanilla tres."
+              q: "___ a la ventanilla tres."
+              a: "Diríjase"
+              format: "одно слово"
+              noaudio:
+                q: "Обратитесь в третье окошко. ___ a la ventanilla tres."
+                a: "Diríjase"
+                format: "одно слово"
+              explain: "Diríjase a la ventanilla tres. — Обратитесь в третье окошко."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Aprovecha el buen tiempo."
+              a: "Aprovecha el buen tiempo"
+              explain: "Aprovecha el buen tiempo. — Пользуйся хорошей погодой."
+              noaudio:
+                q: "Напишите по-испански: «Пользуйся хорошей погодой»."
+                a: "Aprovecha el buen tiempo"
+            - say: "Tengo los papeles en regla."
+              a: "Tengo los papeles en regla"
+              explain: "Tengo los papeles en regla. — Документы у меня в порядке."
+              noaudio:
+                q: "Напишите по-испански: «Документы у меня в порядке»."
+                a: "Tengo los papeles en regla"
+
+  - id: vocab_playa
+    kind: vocab
+    title: "Un día de mar"
+    goal: "насладиться остановкой у моря"
+    version: 2
+    allow: [maravilla, irlandeses, agujero, nublado, pescar, "relájate", minuto, crema, a, de, el, la, en, viaje, pone, tiene, tienen, estamos, "está", disfruta, disfrutamos, disfrutar]
+    vocab:
+      - "🌅 disfrutar de [дисфрута́р дэ] — наслаждаться {forms: [disfruta del, disfrutamos de, disfrutar de, disfruto de, disfrutar del, disfruta, disfrutaba, disfrutabais, disfrutaban, disfrutabas, disfrutad, disfrutado, disfrutamos, disfrutan, disfrutando, disfrutaron, disfrutaría, disfrutaríais, disfrutaríamos, disfrutarían, disfrutarías, disfrutas, disfrutaste, disfrutasteis, disfrute, disfruten, disfruto, disfrutábamos, disfrutáis, disfruté, disfrutó]} :: Disfruta del viaje. — Наслаждайся поездкой."
+      - "🧴 broncearse [бронθэа́рсэ] — загорать {forms: [se broncea, broncearme, broncearse]} :: Se broncea en diez minutos. — Она загорает за десять минут."
+      - "🛶 el bote [бо́тэ] — шлюпка, лодка :: Alquilamos un bote. — Мы взяли напрокат лодку."
+    blocks:
+      - "Побережье. До свадьбы двое суток, автобус завтра. Том решил, что это знак."
+      - learn: ["disfrutar de", broncearse, "el bote"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["disfrutar de — наслаждаться", "broncearse — загорать", "el bote — шлюпка, лодка"]
+      - table:
+          id: sol
+          title: "Как загорают"
+          rows:
+            - ["tomar el sol", "загорать (самое обычное)"]
+            - [broncearse, "покрываться загаром"]
+            - ["tomar baños de sol", "принимать солнечные ванны (в старых книгах и рекламе)"]
+      - choose:
+          title: "Что это значит?"
+          skill: ruta_vocab
+          rule: sol
+          items:
+            - say: "Le gusta tomar baños de sol."
+              options: "Она любит загорать. | Она любит принимать ванну. | Она любит солнечную ванную."
+              explain: "Tomar baños de sol — загорать."
+              noaudio:
+                q: "Что значит «Le gusta tomar baños de sol»?"
+                options: "Она любит загорать. | Она любит принимать ванну. | Она любит солнечную ванную."
+            - say: "Se broncea muy rápido."
+              options: "Он быстро загорает. | Он быстро плавает. | Он быстро сгорает на работе."
+              explain: "Broncearse — покрываться загаром."
+              noaudio:
+                q: "Что значит «Se broncea muy rápido»?"
+                options: "Он быстро загорает. | Он быстро плавает. | Он быстро сгорает на работе."
+      - dialogue:
+          id: bote
+          title: "Двое в лодке"
+          lines:
+            - "Tom: ¡Qué maravilla! Hay que disfrutar del mar. | Какая красота! Надо наслаждаться морем."
+            - "Marina: ¿Has traído crema? Te vas a quemar. | Ты взял крем? Сгоришь ведь."
+            - "Tom: Los irlandeses no nos bronceamos. Pasamos del blanco al rojo. | Мы, ирландцы, не загораем. Мы переходим из белого в красное."
+            - "Marina: Tom, hay agua en el bote. | Том, в лодке вода."
+            - "Tom: Claro, estamos en el mar. | Конечно, мы же в море."
+            - "Marina: Dentro del bote. | Внутри лодки."
+            - "Tom: ¡Rápido! ¡El termo! | Быстро! Термос!"
+            - "Marina: ¿Para guardarlo? | Чтобы спасти?"
+            - "Tom: ¡Para sacar el agua! | Чтобы вычерпывать воду!"
+      - choose:
+          title: "Что случилось в море?"
+          source: bote
+          skill: ruta_vocab
+          items:
+            - q: "¿Por qué Tom no toma el sol?"
+              options: "Se pone rojo. | No le gusta el mar. | Está nublado."
+              explain: "Pasamos del blanco al rojo."
+            - q: "¿Qué problema tienen?"
+              options: "Entra agua en el bote. | Han perdido el termo. | No hay viento."
+              explain: "Tom, hay agua en el bote."
+            - q: "¿Para qué usa Tom el termo?"
+              options: "Para quitar el agua. | Para beber caldo. | Para pescar."
+              explain: "¡Para sacar el agua!"
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Мы наслаждались каждой минутой. ___ cada minuto."
+              a: "Disfrutamos de"
+              format: "выражение: 2 слова"
+              explain: "Disfrutamos de cada minuto. — Мы наслаждались каждой минутой."
+            - q: "Я не хочу загорать. No quiero ___."
+              a: "broncearme | tomar el sol"
+              format: "одно слово"
+              explain: "No quiero broncearme. — Я не хочу загорать."
+            - q: "В лодке дыра. El ___ tiene un agujero."
+              a: bote
+              format: "одно слово"
+              explain: "El bote tiene un agujero. — В лодке дыра."
+      - write:
+          title: "Впишите"
+          free: true
+          skill: ruta_vocab
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Relájate y ___ del viaje. (disfrutar)"
+              a: disfruta
+              explain: "Приказ → disfruta."
+            - q: "Cuando (llegar, nosotros) ___ a la playa, me baño."
+              a: lleguemos
+              explain: "Будущее → lleguemos."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "No quiero broncearme."
+              options: "Я не хочу загорать. | Я не хочу купаться. | Я люблю загорать."
+              explain: "No quiero broncearme. — Я не хочу загорать."
+              noaudio:
+                q: "Что значит «No quiero broncearme»?"
+                options: "Я не хочу загорать. | Я не хочу купаться. | Я люблю загорать."
+            - say: "Alquilamos un bote."
+              options: "Мы взяли напрокат лодку. | Мы купили старую лодку. | Лодку у нас украли."
+              explain: "Alquilamos un bote. — Мы взяли напрокат лодку."
+              noaudio:
+                q: "Что значит «Alquilamos un bote»?"
+                options: "Мы взяли напрокат лодку. | Мы купили старую лодку. | Лодку у нас украли."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Disfrutamos de cada minuto."
+              ru: "Мы наслаждались каждой минутой."
+
+  - id: repaso_3
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · даже · жест"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: ["decisión", con, a, de, su, el, la, hizo, tengo, "bebé", un, humor, estoy, "está", pone]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "El sol me pone de buen humor."
+              options: "От солнца у меня поднимается настроение. | Они приняли трудное решение. | Ему нужна поддержка семьи."
+              explain: "El sol me pone de buen humor. — От солнца у меня поднимается настроение."
+              noaudio:
+                q: "Что значит «El sol me pone de buen humor»?"
+                options: "От солнца у меня поднимается настроение. | Они приняли трудное решение. | Ему нужна поддержка семьи."
+            - say: "Estoy de acuerdo con Li."
+              options: "Я согласен с Ли. | Он подал ей знак рукой. | Собака ревнует к малышу."
+              explain: "Estoy de acuerdo con Li. — Я согласен с Ли."
+              noaudio:
+                q: "Что значит «Estoy de acuerdo con Li»?"
+                options: "Я согласен с Ли. | Он подал ей знак рукой. | Собака ревнует к малышу."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "У меня есть вопрос (сомнение). Tengo una ___."
+              a: duda
+              format: "одно слово, начинается на «d…»"
+              explain: "Tengo una duda. — У меня есть вопрос (сомнение)."
+            - q: "Собака ревнует к малышу. El perro está ___ del bebé."
+              a: celoso
+              format: "одно слово, начинается на «c…»"
+              explain: "El perro está celoso del bebé. — Собака ревнует к малышу."
+            - q: "Ему нужна поддержка семьи. Necesita el ___ de su familia."
+              a: apoyo
+              format: "одно слово, начинается на «a…»"
+              explain: "Necesita el apoyo de su familia. — Ему нужна поддержка семьи."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "La asociación de vecinos se reúne hoy."
+              ru: "Объединение жителей собирается сегодня."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Это несправедливость! ¡Es una ___!"
+              a: injusticia
+              format: "одно слово, начинается на «i…»"
+              explain: "¡Es una injusticia! — Это несправедливость!"
+            - q: "Пришли все, даже дедушка. Vinieron todos, ___ el abuelo."
+              a: incluso
+              format: "одно слово, начинается на «i…»"
+              explain: "Vinieron todos, incluso el abuelo. — Пришли все, даже дедушка."
+            - q: "Они приняли трудное решение. ___ una decisión difícil."
+              a: "Adoptaron"
+              format: "одно слово, начинается на «a…»"
+              explain: "Adoptaron una decisión difícil. — Они приняли трудное решение."
+            - q: "Он подал ей знак рукой. Le hizo un ___ con la mano."
+              a: gesto
+              format: "одно слово, начинается на «g…»"
+              explain: "Le hizo un gesto con la mano. — Он подал ей знак рукой."
+
+  - id: diario
+    kind: reading
+    title: "El diario de Tom"
+    goal: "прочитать дневник Тома и проследить маршрут"
+    version: 2
+    allow:
+      - el
+      - violinista
+      - violinistas
+      - cubo
+      - cubos
+      - existir
+      - las
+      - plazas
+      - la
+      - oveja
+      - ovejas
+      - traje
+      - trajes
+      - iglesia
+      - iglesias
+      - salamanca
+      - asturias
+      - "músico"
+      - enseguida
+      - "cádiz"
+      - "mérida"
+      - litros
+      - billetes
+      - costa
+      - con
+      - a
+      - de
+      - su
+      - en
+      - "viajó"
+      - "tardará"
+      - "tardó"
+      - tiene
+      - merece
+      - estaba
+      - "está"
+      - existen
+    blocks:
+      - "Том вёл записи на обороте свадебного приглашения. Приглашение он всё-таки довёз."
+      - reading:
+          id: ruta_tom
+          title: "De Cádiz a Asturias en cinco días"
+          text: |
+            **Lunes, Cádiz.** Salgo con tres billetes, un traje y cinco litros de caldo. Ana me ha dicho: «Avísame cuando llegues». No sabe la suerte que tiene: tardará cinco días en recibir el mensaje.
+
+            **Martes, Mérida.** Huelga. He dormido en casa de un señor que lleva ovejas. Una de ellas me despertó a las cinco. Desayunamos caldo. Su mujer dice que, **siempre que** hay huelga, conocen a alguien interesante. El año pasado, a un violinista. He preguntado si también viajó con las ovejas. «No —me ha dicho—. Él iba delante».
+
+            **Miércoles, Salamanca.** He **recorrido** la plaza tres veces: de día, de noche y con hambre. Un avión de cuatro plazas me ha llevado hasta la costa. El **aterrizaje** ha sido… un aterrizaje. **En cuanto** pueda volver a hablar, lo contaré.
+
+            **Jueves, el mar.** Pensaba dormir en la playa **hasta** la hora del autobús, pero me encontré con Marina, que estaba **de paso**. Alquilamos un bote. Ahora sé que un termo de cinco litros saca más agua que un cubo. **Merece la pena** llevar caldo a todas partes.
+
+            **Viernes, Asturias.** Llegué a la iglesia rojo como un tomate, con un traje que olía a oveja y a mar. La boda había terminado hacía diez minutos. Mi primo me abrazó y me dijo: «Menos mal. El cocinero está en huelga. ¿Qué llevas en ese termo?». **Desde que** existen las bodas, nadie ha brindado con tanto caldo.
+
+            P. D. Ana: he llegado.
+          translation: |
+            Понедельник, Кадис. Выезжаю с тремя билетами, костюмом и пятью литрами бульона. Ана сказала: «Сообщи, когда приедешь». Она не знает, как ей повезло: ждать сообщения ей пять дней.
+
+            Вторник, Мерида. Забастовка. Ночевал у человека, который возит овец. Одна из них разбудила меня в пять. Позавтракали бульоном. Его жена говорит, что всякий раз, когда бастуют, они знакомятся с кем-нибудь интересным. В прошлом году — со скрипачом. Я спросил, ехал ли он тоже с овцами. «Нет, — сказала она. — Он ехал впереди».
+
+            Среда, Саламанка. Обошёл площадь трижды: днём, ночью и голодным. Четырёхместный самолёт довёз меня до побережья. Посадка была… посадкой. Как только снова смогу говорить, расскажу.
+
+            Четверг, море. Собирался поспать на пляже до автобуса, но встретил Марину, которая была здесь проездом. Мы взяли лодку. Теперь я знаю, что пятилитровый термос вычерпывает больше воды, чем ведро. Бульон стоит возить с собой везде.
+
+            Пятница, Астурия. Я добрался до церкви красный как помидор, в костюме, пахнущем овцой и морем. Свадьба закончилась десять минут назад. Кузен обнял меня и сказал: «Слава богу. Повар бастует. Что у тебя в термосе?» С тех пор как существуют свадьбы, никто ещё не чокался таким количеством бульона.
+
+            P. S. Ана, я приехал.
+      - table:
+          title: "Слова к дневнику"
+          rows:
+            - ["el violinista", "скрипач"]
+            - ["el cubo", "ведро"]
+            - [existir, "существовать"]
+            - ["las plazas", "места (в транспорте)"]
+            - ["la oveja", "овца"]
+            - ["el traje", "костюм"]
+            - ["la iglesia", "церковь"]
+      - choose:
+          title: "Проследите маршрут"
+          source: ruta_tom
+          skill: cuando_costumbre
+          items:
+            - q: "¿Dónde durmió Tom el martes?"
+              options: "En casa del hombre de las ovejas. | En un hotel. | En la estación."
+              explain: "He dormido en casa de un señor que lleva ovejas."
+            - q: "¿Cómo viajó desde Salamanca?"
+              options: "En avión. | En tren. | En autobús."
+              explain: "Un avión de cuatro plazas me ha llevado hasta la costa."
+            - q: "¿Qué hizo con el termo en el mar?"
+              options: "Sacar agua del bote. | Lo perdió. | Se lo regaló a Marina."
+              explain: "Un termo de cinco litros saca más agua que un cubo."
+            - q: "¿Llegó a tiempo a la boda?"
+              options: "No, había terminado. | Sí, justo a tiempo. | No llegó nunca."
+              explain: "La boda había terminado hacía diez minutos."
+            - q: "¿Por qué se alegró su primo?"
+              options: "No había comida. | Faltaba un músico. | Quería el traje."
+              explain: "El cocinero está en huelga. ¿Qué llevas en ese termo?"
+      - write:
+          title: "Дополните пересказ"
+          free: true
+          skill: cuando_costumbre
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Siempre que (haber) ___ huelga, conocen a alguien."
+              a: hay
+              explain: "Привычка → hay."
+            - q: "En cuanto Tom (poder) ___ hablar, lo contará."
+              a: pueda
+              explain: "Будущее → pueda."
+            - q: "Cuando Tom (llegar) ___, la boda ya había terminado."
+              a: "llegó"
+              explain: "Прошлое → llegó."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          skill: ruta_vocab
+          rule: none
+          items:
+            - es: "Tardó cinco días en llegar a la boda."
+              ru: "Он добирался на свадьбу пять дней."
+              extra: [por]
+
+  - id: escribe
+    kind: practice
+    title: "El diario de un viaje"
+    goal: "записать день пути, который пошёл не по плану"
+    version: 2
+    allow: [churros, bilbao, espera, cancelaron, aeropuerto, a, de, su, el, la, en, las, viaje, viajo, tardamos, "tardé", merece, merecer, "mereció", estaba, disfrutamos, "disfruté"]
+    blocks:
+      - "Лучшие страницы путевых дневников — про то, что сорвалось."
+      - table:
+          id: diario_plan
+          title: "Как рассказать о дороге"
+          rows:
+            - ["план", "Pensaba llegar a las cinco."]
+            - ["что пошло не так", "Pero había huelga y retrasaron el tren."]
+            - ["что сделал", "Aproveché la espera para recorrer el centro."]
+            - ["кого встретил", "Conocí a una señora que también estaba de paso."]
+            - ["что дальше", "En cuanto llegue, os llamaré."]
+      - choose:
+          title: "Как точнее?"
+          skill: cuando_subj
+          rule: diario_plan
+          items:
+            - q: "Как только приеду, напишу."
+              options: "En cuanto llegue, escribiré. | En cuanto llegaré, escribiré. | En cuanto llego, escribí."
+              explain: "Будущее → llegue."
+            - q: "Когда я приехал, шёл дождь."
+              options: "Cuando llegué, llovía. | Cuando llegue, llovía. | Cuando llego, llovía."
+              explain: "Прошлое → llegué."
+      - write:
+          title: "Допишите"
+          skill: ruta_vocab
+          rule: diario_plan
+          format: "одно слово"
+          items:
+            - q: "___ la espera para comer algo. (воспользовался)"
+              a: "Aproveché"
+              explain: "Aprovechar → aproveché."
+            - q: "El viaje mereció la ___."
+              a: pena
+              explain: "Merecer la pena."
+      - build:
+          title: "Соберите фразу"
+          skill: hasta_que
+          rule: none
+          items:
+            - es: "Me quedaré aquí hasta que salga el sol."
+              ru: "Останусь здесь, пока не взойдёт солнце."
+              extra: ["saldrá"]
+      - compose:
+          title: "Страница дневника"
+          skill: [cuando_subj, ruta_vocab, estacion_vocab]
+          rule: none
+          items:
+            - q: "Опишите один день пути, который пошёл не по плану, 70–100 слов: куда и как вы ехали · что случилось · как вы использовали время · кого встретили · что будет, когда доберётесь."
+              format: "Lunes. Pensaba…"
+              words: [50, 160]
+              sentences: 5
+              checks:
+                - label: "транспорт и маршрут"
+                  any: [tren, "autobús", "avión", coche, "estación", aeropuerto, billete, "vía"]
+                - label: "что пошло не так"
+                  any: [huelga, retraso, "retrasó", retrasaron, "perdí", perdimos, esperar, "esperé", espera, cancelaron, "se rompió", "tardé", tardamos]
+                - label: "прошлое"
+                  re: "\\b\\w+(e|i|o|amos|imos|aron|ieron|aba|ia)\\b"
+                - label: "как использовали время"
+                  any: ["aproveché", aprovechamos, "recorrí", recorrimos, "disfruté", disfrutamos, "dormí", "comí", "conocí"]
+                - label: "планы с cuando / en cuanto"
+                  re: "\\b(cuando|en cuanto|hasta que|antes de que) (\\w+ )?\\w+(e|en|es|a|an|as|emos|amos)\\b"
+              sample: "Lunes. Pensaba llegar a Bilbao a las cinco, pero retrasaron el tren tres horas. Dejé la maleta en la consigna y aproveché la espera para recorrer el centro. En una plaza conocí a una señora que esperaba el mismo tren. Me contó que ella siempre pierde el primero, por si acaso. Comimos churros y perdimos también el segundo. Ahora viajo en litera, encima de ella. En cuanto lleguemos, me presentará a su nieto. No sé si merece la pena, pero sonríe mucho."
+              sample_ru: "Понедельник. Я собирался приехать в Бильбао в пять, но поезд задержали на три часа. Я оставил чемодан в камере хранения и использовал ожидание, чтобы обойти центр. На площади познакомился с сеньорой, которая ждала тот же поезд. Она рассказала, что на первый всегда опаздывает — на всякий случай. Мы поели чуррос и опоздали и на второй. Теперь я еду в купе, на полке над ней. Как только приедем, она познакомит меня с внуком. Не знаю, стоит ли оно того, но она много улыбается."
+
+  - id: drill
+    kind: practice
+    title: "Cuando…"
+    goal: "выбрать между привычкой, прошлым и будущим"
+    version: 2
+    allow: ["calefacción", "jerséis", a, de, la, en, las, hasta, haga, "sé", hace, hizo, saber, comer, "está", pongo, tardado, tardamos, tardar]
+    blocks:
+      - review:
+          title: "Вспомним"
+          skills: [no_creo_que, alegro_que, no_sino]
+          n: 3
+      - choose:
+          title: "Выберите форму"
+          skill: cuando_costumbre
+          rule: none
+          items:
+            - q: "Cuando ___ frío, me pongo dos jerséis. (всегда)"
+              options: "hace | haga | hará"
+              explain: "Привычка → hace."
+            - q: "Cuando ___ frío, encenderé la calefacción."
+              options: "haga | hace | hará"
+              explain: "Будущее → haga."
+            - q: "Cuando ___ frío, encendimos la calefacción."
+              options: "hizo | haga | hace"
+              explain: "Прошлое → hizo."
+      - write:
+          title: "Дополните"
+          skill: cuando_subj
+          rule: none
+          format: "форма глагола"
+          items:
+            - q: "En cuanto lo (saber, yo) ___, te lo digo."
+              a: sepa
+              explain: "Sé → sepa."
+            - q: "No te vayas hasta que (hablar, nosotros) ___."
+              a: hablemos
+              explain: "Hablar → hablemos."
+            - q: "Antes de que (empezar) ___ la película, compra agua."
+              a: empiece
+              explain: "Empieza → empiece."
+      - write:
+          title: "Инфинитив или que?"
+          skill: hasta_que
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Lávate las manos antes de (comer) ___."
+              a: comer
+              explain: "Один человек — инфинитив."
+      - choose:
+          title: "Послушайте"
+          skill: estacion_vocab
+          rule: none
+          items:
+            - say: "Está a punto de salir de la vía tres."
+              options: "Он вот-вот отправится с третьего пути. | Он отправился в три. | Он прибыл на третий путь."
+              explain: "La vía — путь."
+              noaudio:
+                q: "Что значит «Está a punto de salir de la vía tres»?"
+                options: "Он вот-вот отправится с третьего пути. | Он отправился в три. | Он прибыл на третий путь."
+      - write:
+          title: "По-испански"
+          skill: cuando_subj
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Как только узнаю, скажу тебе."
+              a: "En cuanto lo sepa, te lo digo | En cuanto lo sepa, te lo diré | En cuanto sepa algo, te lo digo | En cuanto lo sepa te lo digo | En cuanto lo sepa, te aviso | En cuanto lo sepa, te avisaré"
+              explain: "En cuanto + sepa."
+            - q: "Мы добирались три часа."
+              a: "Tardamos tres horas en llegar | Hemos tardado tres horas en llegar"
+              explain: "Tardar en."
+      - build:
+          title: "Соберите фразу"
+          skill: cuando_costumbre
+          rule: none
+          items:
+            - es: "Desde que vivo aquí, duermo mejor."
+              ru: "С тех пор как живу здесь, я сплю лучше."
+              extra: [viva]
+
+  - id: repaso_4
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · голос · сердить"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [con, a, su, la, contrario, enfada, aguantas, un, come, voto, justo, vegetariano]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Me enfada que mientas."
+              options: "Меня злит, что ты врёшь. | Я считаю, что это справедливо. | Как ты терпишь этот шум?"
+              explain: "Me enfada que mientas. — Меня злит, что ты врёшь."
+              noaudio:
+                q: "Что значит «Me enfada que mientas»?"
+                options: "Меня злит, что ты врёшь. | Я считаю, что это справедливо. | Как ты терпишь этот шум?"
+            - say: "Considero que es justo."
+              options: "Я считаю, что это справедливо. | Как ты терпишь этот шум? | Меня злит, что ты врёшь."
+              explain: "Considero que es justo. — Я считаю, что это справедливо."
+              noaudio:
+                q: "Что значит «Considero que es justo»?"
+                options: "Я считаю, что это справедливо. | Как ты терпишь этот шум? | Меня злит, что ты врёшь."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Как ты терпишь этот шум? ¿Cómo ___ este ruido?"
+              a: "soportas | aguantas"
+              format: "одно слово, начинается на «s…»"
+              explain: "¿Cómo soportas este ruido? — Как ты терпишь этот шум?"
+            - q: "Он защищает брата. ___ a su hermano."
+              a: "Defiende"
+              format: "одно слово, начинается на «d…»"
+              explain: "Defiende a su hermano. — Он защищает брата."
+            - q: "Мы победили с перевесом в один голос. Hemos ganado por un ___."
+              a: voto
+              format: "одно слово, начинается на «v…»"
+              explain: "Hemos ganado por un voto. — Мы победили с перевесом в один голос."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Es vegetariano, es decir, no come carne."
+              ru: "Он вегетарианец, то есть не ест мяса."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Экономика района зависит от туризма. La ___ del barrio depende del turismo."
+              a: "economía"
+              format: "одно слово, начинается на «e…»"
+              explain: "La economía del barrio depende del turismo. — Экономика района зависит от туризма."
+            - q: "Давай спокойно это обсудим. Vamos a hablarlo con ___."
+              a: calma
+              format: "одно слово, начинается на «c…»"
+              explain: "Vamos a hablarlo con calma. — Давай спокойно это обсудим."
+            - q: "Дорого. Но что есть, то есть: очень хорошо. Es caro. ___, es muy bueno."
+              a: "Eso sí"
+              format: "выражение: 2 слова, начинается на «e…»"
+              explain: "Es caro. Eso sí, es muy bueno. — Дорого. Но что есть, то есть: очень хорошо."
+            - q: "Я думаю наоборот. Pienso ___."
+              a: "lo contrario"
+              format: "выражение: 2 слова, начинается на «l…»"
+              explain: "Pienso lo contrario. — Я думаю наоборот."
+
+  - id: mision
+    kind: practice
+    title: "El tren no sale"
+    goal: "перестроить маршрут после отмены поезда"
+    version: 2
+    allow:
+      - zaragoza
+      - equipaje
+      - cancelado
+      - cancelaron
+      - valencia
+      - "sebastián"
+      - con
+      - a
+      - de
+      - su
+      - el
+      - la
+      - en
+      - vale
+      - las
+      - hacia
+      - cambio
+      - hasta
+      - los
+      - retraso
+      - quedo
+      - un
+      - tomo
+      - "están"
+      - viaje
+      - tarda
+      - tardes
+      - tardo
+      - ten
+    blocks:
+      - mission:
+          id: cambio_ruta
+          title: "Отмена"
+          text: "Вы на вокзале в Валенсии, поезд до Сан-Себастьяна отменён, завтра утром у вас там встреча. Узнайте варианты, выберите один и предупредите тех, кто ждёт."
+      - chat:
+          id: informacion
+          title: "Справочное бюро"
+          with: "Empleado"
+          skill: estacion_vocab
+          turns:
+            - say: "Buenas tardes. Su tren no sale: hay huelga. | Добрый день. Ваш поезд не отправится: забастовка."
+              task: "Спросите, когда отправится следующий."
+              write: "¿Cuándo sale el próximo? | ¿Cuándo sale el siguiente? | ¿Cuándo saldrá el próximo? | ¿Cuándo saldrá el siguiente? | ¿Y cuándo sale el próximo? | ¿Cuándo sale el próximo tren? | ¿Cuándo saldrá el próximo tren?"
+              format: "В вопросе — sale или saldrá."
+            - say: "Cuando termine la huelga. Mañana, quizás. | Когда закончится забастовка. Может быть, завтра."
+              task: "Спросите про другой транспорт."
+              choose: "¿Hay combinación en autobús? | ¿Hay consigna en autobús? | ¿Hay aduana en autobús?"
+              explain: "Combinación — стыковка."
+            - say: "Sí, con un cambio en Zaragoza. Sale a las once de la noche. | Да, с пересадкой в Сарагосе. Отходит в одиннадцать вечера."
+              build: "¿Cuánto tarda en llegar?"
+              ru: "Сколько он идёт?"
+              extra: [por]
+            - say: "Ocho horas. Llega a las siete, si no llueve. | Восемь часов. Прибывает в семь, если не будет дождя."
+              task: "Решите, едете ли вы, и скажите, что сделаете с багажом до вечера."
+              compose:
+                format: "Vale… dejaré…"
+                words: [5, 40]
+                checks:
+                  - label: "решение"
+                    any: [vale, cojo, tomo, "me quedo", prefiero, billete, compro, voy]
+                  - label: "багаж"
+                    any: [maleta, consigna, mochila, equipaje]
+                sample: "Vale, deme un billete. Dejaré la maleta en la consigna hasta que salga el autobús."
+                sample_ru: "Хорошо, дайте билет. Оставлю чемодан в камере хранения до отправления автобуса."
+            - say: "Muy bien. ¿Algo más? | Отлично. Что-нибудь ещё?"
+              task: "Попросите сообщить вам, как только закончится забастовка."
+              write: "Avíseme en cuanto termine la huelga | Avíseme cuando termine la huelga | En cuanto termine la huelga, avíseme | Cuando termine la huelga, avíseme | ¿Me avisa cuando termine la huelga? | ¿Me avisa en cuanto termine la huelga?"
+              format: "En cuanto + termine."
+            - say: "¡A usted y a mí! Buen viaje. | И вас, и меня! Счастливого пути."
+      - compose:
+          title: "Сообщение тем, кто ждёт"
+          free: true
+          skill: [cuando_subj, hasta_que]
+          rule: none
+          items:
+            - q: "Напишите коллеге, который встречает вас утром, 50–80 слов: что случилось · как вы теперь едете · когда будете · что делать, если вы опоздаете (hasta que, antes de que) · когда сообщите новости."
+              format: "Hola, … Hay huelga…"
+              words: [35, 130]
+              sentences: 4
+              checks:
+                - label: "что случилось"
+                  any: [huelga, retraso, retrasado, "no sale", cancelado, cancelaron]
+                - label: "новый маршрут"
+                  any: ["autobús", "avión", coche, "combinación", cambio]
+                - label: "союзы времени"
+                  re: "\\b(cuando|en cuanto|hasta que|antes de que) (\\w+ ){0,2}\\w+(e|en|es|a|an|as|emos|amos)\\b"
+                - label: "сообщить"
+                  any: [aviso, "avisaré", llamo, "llamaré", escribo, "escribiré"]
+              sample: "Hola, Javier: Hay huelga y mi tren no sale. Voy en autobús, con un cambio en Zaragoza, y llegaré hacia las siete. En cuanto baje, te llamo. Si tardo, empezad sin mí, pero no decidáis nada hasta que llegue. Los papeles están en regla: te los mando ahora, por si acaso. No vengas a buscarme antes de que te avise: prefiero que duermas. ¡Y ten café preparado!"
+              sample_ru: "Привет, Хавьер! Забастовка, мой поезд не идёт. Еду автобусом с пересадкой в Сарагосе, буду около семи. Как только выйду, позвоню. Если задержусь, начинайте без меня, но ничего не решайте, пока я не приеду. Документы в порядке: высылаю сейчас, на всякий случай. Не приезжай за мной, пока не сообщу: лучше поспи. И приготовь кофе!"
+
+  - id: quiz
+    kind: quiz
+    title: "Тест: Cuando llegues, avísame"
+    goal: "проверить цели темы: время, вокзал, дорога"
+    version: 2
+    check: soft
+    allow: [bilbao, junto, jersey, con, destino, a, de, el, la, en, vale, las, hasta, los, paso, un, al, tardamos, "tardará", merece, merecer]
+    blocks:
+      - "Это тест по теме «Cuando llegues, avísame»: пятнадцать заданий."
+      - cando:
+          - "договориться о будущем: cuando llegues, avísame"
+          - "отличить привычку от плана: cuando llego / cuando llegue"
+          - "сказать «пока не» и «прежде чем»: hasta que venga, antes de que llueva"
+          - "разобраться на вокзале: la vía, la consigna, la huelga"
+      - write:
+          title: "Диктант"
+          skill: cuando_subj
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Llámame en cuanto llegues a casa."
+              a: "Llámame en cuanto llegues a casa"
+              explain: "Llámame en cuanto llegues a casa. — Позвони мне, как только придёшь домой."
+              noaudio:
+                q: "Напишите по-испански: «Позвони мне, как только придёшь домой»."
+                a: "Llámame en cuanto llegues a casa"
+      - choose:
+          title: "Послушайте"
+          rule: none
+          items:
+            - say: "Cuando voy a la playa, me quemo."
+              options: "Он всегда сгорает на пляже. | Он сгорел вчера. | Он собирается на пляж."
+              explain: "Voy — привычка."
+              noaudio:
+                q: "Что значит «Cuando voy a la playa, me quemo»?"
+                options: "Он всегда сгорает на пляже. | Он сгорел вчера. | Он собирается на пляж."
+              skill: cuando_costumbre
+            - say: "No salgas hasta que te avise."
+              options: "Не выходи, пока я не сообщу. | Выйди и предупреди меня. | Не выходи, я уже иду."
+              explain: "Hasta que + avise."
+              noaudio:
+                q: "Что значит «No salgas hasta que te avise»?"
+                options: "Не выходи, пока я не сообщу. | Выйди и предупреди меня. | Не выходи, я уже иду."
+              skill: hasta_que
+            - say: "El tren con destino a Bilbao tardará una hora."
+              options: "Поезд до Бильбао задержится на час. | Поезд из Бильбао придёт в час. | До Бильбао час езды."
+              explain: "Con destino a — направлением в."
+              noaudio:
+                q: "Что значит «El tren con destino a Bilbao tardará una hora»?"
+                options: "Поезд до Бильбао задержится на час. | Поезд из Бильбао придёт в час. | До Бильбао час езды."
+              skill: estacion_vocab
+      - write:
+          title: "Вставьте форму"
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Cuando (ser, yo) ___ mayor, viviré en el campo."
+              a: sea
+              explain: "Будущее → sea."
+              skill: cuando_subj
+            - q: "Vámonos antes de que (cerrar, ellos) ___."
+              a: cierren
+              explain: "Antes de que → cierren."
+              skill: hasta_que
+            - q: "Siempre que (llover) ___, me duermo."
+              a: llueve
+              explain: "Привычка → llueve."
+              skill: cuando_costumbre
+      - write:
+          title: "Скажите по-испански"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Когда приедешь, позвони мне."
+              a: "Cuando llegues, llámame | Llámame cuando llegues | Cuando llegues llámame"
+              explain: "Cuando + llegues."
+              skill: cuando_subj
+            - q: "Стоит подождать."
+              a: "Merece la pena esperar | Vale la pena esperar | Merece la pena que esperemos"
+              explain: "Merecer la pena."
+              skill: ruta_vocab
+      - build:
+          title: "Соберите фразу"
+          skill: ruta_vocab
+          rule: none
+          items:
+            - es: "Tardamos dos horas en encontrar el hotel."
+              ru: "Мы два часа искали отель."
+              extra: [por]
+    quiz:
+      - q: "Dejé las maletas en la ___."
+        options: "consigna | aduana | escala"
+        explain: "Камера хранения."
+        skill: estacion_vocab
+      - q: "___ no ha llegado el autobús."
+        options: "Aún | Aun | Hasta"
+        explain: "«Ещё» — aún."
+        skill: cuando_costumbre
+      - q: "Llévate un jersey, ___."
+        options: "por si acaso | de paso | en regla"
+        explain: "На всякий случай."
+        skill: ruta_vocab
+      - q: "Dormimos en una ___ junto al río."
+        options: "tienda de campaña | vía | huelga"
+        explain: "Палатка."
+        skill: ruta_vocab
+      - q: "Los trenes no salen porque hay ___."
+        options: "huelga | consigna | combinación"
+        explain: "Забастовка."
+        skill: estacion_vocab
