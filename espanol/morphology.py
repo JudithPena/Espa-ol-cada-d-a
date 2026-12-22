@@ -95,7 +95,7 @@ VERBS: dict[str, dict] = {
     **{
         v: _v(stem="ue")
         for v in (
-            "soler sonar dormir costar contar encontrar recordar probar acostar llover doler "
+            "soler sonar remover conmover promover dormir costar contar encontrar recordar probar acostar llover doler "
             "soñar mover almorzar jugar volar mostrar "
             "morder soltar colgar descolgar demostrar aprobar comprobar renovar forzar esforzar apostar tronar rodar"
         ).split()
