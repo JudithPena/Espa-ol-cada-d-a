@@ -50,6 +50,7 @@ def _html(text: str | None) -> str:
 # Бот на Cloudflare: вход через Telegram и хранение прогресса учеников сайта (bot/src/site.js).
 SITE_API = "https://espanol-cada-dia-bot.zhurnal.workers.dev"
 ART = Path(__file__).resolve().parent.parent / "content" / "art"
+WORD_ART = json.loads((ART / "palabras.json").read_text(encoding="utf-8"))
 # Cover illustrations by course topic number, reusing the vocabulary artwork.
 ACADEMY_ART = (
     "espana hola como_te_llamas escuela reloj universidad mochila oficina familia "
@@ -135,6 +136,8 @@ def _art_file(slug: str) -> str:
 
 def art_uri(es: str) -> str | None:
     """Картинка слова из content/art (лист из нейросети, нарезанный на части) как data-URI."""
+    if picture := WORD_ART["cards"].get(es):
+        return _art_file(f"palabras/{picture}")
     slug = ART_SLUGS.get(es)
     path = ART / f"{slug}.webp" if slug else None
     if not path or not path.exists():
@@ -214,6 +217,13 @@ def _word(item: VocabItem, card: WordCard | None, unknown=lambda text: []) -> di
         data["noteMain"] = _html(main)
     if more:
         data["noteMore"] = [[t, _html(x)] for t, x in more]
+    # Дополнительные значения и сочетания не входят в задания и интервальное повторение.
+    if extra := WORD_ART["related"].get(data["es"]):
+        src = _art_file("palabras/" + extra["art"])
+        caption = f'<i lang="es">{_html(extra["es"])}</i> — {_html(extra["ru"])}'
+        picture = (f'<img loading="lazy" src="{src}" alt="" width="144" height="144" '
+                   'style="display:block;max-width:100%;object-fit:contain;margin:8px auto;border-radius:12px">')
+        data.setdefault("noteMore", []).append(["По теме", picture + caption])
     return data
 
 
