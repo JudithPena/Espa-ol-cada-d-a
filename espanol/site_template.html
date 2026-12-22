@@ -2909,9 +2909,10 @@ const KEY = siteAccount ? `espanol-cada-dia.v1.${siteAccount}` : "espanol-cada-d
 // с сайта 22.12.2026): страница их не меняет и не показывает, но хранит, чтобы не портить старые записи и копии на сервере.
 // resetAt — время последнего сброса (мс): запись, сброшенная позже, при синхронизации побеждает целиком.
 // reports — ответы ввода, которые ученик считает верными («Мой ответ тоже верный?»), не больше 50.
-const fresh = () => ({ schema: 2, resetAt: 0, done: {}, ver: {}, skills: {}, ctl: {}, grammar: {}, grammarRead: {}, xp: 0, days: {}, streak: { n: 0, best: 0, last: "" }, words: {}, reports: [], goal: 30, openAll: false, sound: true });
-// Запись прогресса в хранилище и на сервере — схема 2, сжатая: записи уроков, слов и навыков — массивами, дни — рядом
-// чисел опыта. В памяти страница держит прежние объекты; pack/unpack работают только на границе (браузер, сервер).
+const fresh = () => ({ schema: 3, resetAt: 0, done: {}, ver: {}, skills: {}, ctl: {}, grammar: {}, grammarRead: {}, xp: 0, days: {}, streak: { n: 0, best: 0, last: "" }, words: {}, reports: [], goal: 30, openAll: false, sound: true });
+// Запись прогресса в хранилище и на сервере — схема 3. В памяти страница держит обычные объекты; pack/unpack работают
+// только на границе (браузер, сервер). Уроки, слова и грамматика — строками в поле z (packZ, unpackZ ниже); чего в курсе
+// нет или что в строку не ложится, остаётся в прежних полях в виде схемы 2: записи массивами, дни — рядом чисел опыта.
 // Запись без schema — прежний формат (объекты), читается как есть. Поле, которого нет в массиве, хранится объектом.
 const dn = s => s ? dayNum(s) : 0, nd = n => n ? numDay(n) : "";
 const fits = (o, keys) => o && typeof o === "object" && !Array.isArray(o) && Object.keys(o).every(k => keys.includes(k));
@@ -2926,8 +2927,8 @@ const packs = {
 };
 // Версия урока, у которой звёзды, точность и дата те же, что у прохождения (обычный случай), — одним числом v.
 const sameRun = (o, d) => d && fits(o, ["v", "stars", "acc", "at"]) && o.stars === d.stars && o.acc === d.acc && o.at === d.at && Number.isInteger(o.v);
-function pack(p) {
-  const out = { ...p, schema: 2 };
+function pack2(p) {
+  const out = { ...p };
   for (const [field, [keys, to]] of Object.entries(packs))
     out[field] = Object.fromEntries(Object.entries(p[field] || {}).map(([k, o]) => [k,
       field === "ver" && sameRun(o, (p.done || {})[k]) ? o.v : fits(o, keys) && (field !== "done" || o.joined === undefined || o.joined === true) ? to(o) : o]));
@@ -2936,13 +2937,115 @@ function pack(p) {
     out.days = [days[0], ...Array.from({ length: days[days.length - 1] - days[0] + 1 }, (_, k) => p.days[numDay(days[0] + k)] || 0)];
   return out;
 }
-function unpack(r) {
-  if (!r || typeof r !== "object" || (r.schema || 1) < 2) return r;
+function unpack2(r) {
   const out = { ...r };
   for (const [field, [, , from]] of Object.entries(packs))
     out[field] = Object.fromEntries(Object.entries(r[field] || {}).map(([k, a]) => [k, Array.isArray(a) ? from(a)
       : field === "ver" && typeof a === "number" ? { v: a, stars: out.done[k]?.stars, acc: out.done[k]?.acc, at: out.done[k]?.at } : a]));
   if (Array.isArray(r.days)) out.days = Object.fromEntries(r.days.slice(1).map((x, k) => [numDay(r.days[0] + k), x]).filter(([, x]) => x));
+  return out;
+}
+// Поле z: строка на раздел, записи по порядку времени. Запись — ключ (хеш из 6 знаков: слова и уроки берём из самого
+// курса, поэтому их текст не храним) и числа переменной длины; время и срок — разницей с предыдущей записью.
+// Все уроки и слова A0–B1 и вся грамматика — около 70 КБ вместо 250. Хеш, которого в курсе нет (запись новее страницы),
+// живёт в памяти ключом «#хеш» и уходит обратно без изменений.
+const Z64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+function zHash(key) {
+  let a = 2166136261, b = 5381;
+  for (let i = 0; i < key.length; i++) { const c = key.charCodeAt(i); a = Math.imul(a ^ c, 16777619); b = Math.imul(b, 33) + c | 0; }
+  a ^= a >>> 15; b ^= b >>> 13;
+  let out = "";
+  for (let i = 0; i < 3; i++) out += Z64[a >>> i * 6 & 63] + Z64[b >>> i * 6 & 63];
+  return out;
+}
+let zMaps = null;   // хеш → id урока и хеш → слово; два ключа с одним хешем: второй хранится текстом
+function zKeys(kind) {
+  if (!zMaps) {
+    zMaps = { lesson: new Map(), word: new Map() };
+    const add = (map, key) => { const h = zHash(key); if (!map.has(h)) map.set(h, key); };
+    for (const L of COURSE.lessons || []) { add(zMaps.lesson, L.id); for (const w of L.words || []) add(zMaps.word, w.es); }
+  }
+  return zMaps[kind];
+}
+const zInt = n => { let v = n < 0 ? -n * 2 - 1 : n * 2, out = ""; do { const d = v % 32; v = Math.floor(v / 32); out += Z64[d + (v ? 32 : 0)]; } while (v); return out; };
+// Разделы: какие ключи, сколько чисел в записи, какие из них — разницей с предыдущей; первое число — время (по нему порядок).
+const zTables = {
+  // v у прохождения — версия урока с тем же результатом (обычный случай), отдельной записи в ver тогда нет.
+  done: { keys: "lesson", delta: [1, 0, 0], fields: [...packs.done[0], "v"],
+    to: o => [dn(o.at), (o.stars || 0) + 4 * (o.placement ? 2 : o.joined ? 1 : 0) + 16 * (o.v || 0), o.acc || 0],
+    from: ([at, x, acc]) => ({ ...packs.done[2]([x % 4, acc, at, (x >> 2) % 4]), v: x >> 4 }), ok: o => (o.stars || 0) < 4 && (o.joined === undefined || o.joined === true) },
+  ver: { keys: "lesson", delta: [1, 0, 0, 0], fields: packs.ver[0],
+    to: o => [dn(o.at), (o.stars || 0) + 4 * (o.v || 0), o.acc || 0, o.noaudio || 0],
+    from: ([at, x, acc, noaudio]) => packs.ver[2]([x >> 2, x % 4, acc, at, noaudio]), ok: o => (o.stars || 0) < 4 },
+  words: { keys: "word", delta: [1, 1, 0], fields: packs.words[0],
+    to: o => [o.t || 0, o.due || 0, o.s || 0], from: ([t, due, s]) => packs.words[2]([s, due, t]), ok: () => true },
+};
+function packTable(records, T) {
+  const map = zKeys(T.keys), rows = [], rest = {};
+  for (const [key, o] of Object.entries(records || {})) {
+    const h = /^#[\w-]{6}$/.test(key) ? key.slice(1) : zHash(key), known = key === "#" + h || map.get(h) === key;
+    const row = known && fits(o, T.fields) && T.ok(o) ? T.to(o) : null;
+    if (row && row.every(n => Number.isInteger(n) && n >= 0 && n < 2 ** 40)) rows.push([h, row]); else rest[key] = o;
+  }
+  rows.sort((x, y) => x[1][0] - y[1][0] || (x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0));
+  let prev = T.delta.map(() => 0), text = "";
+  for (const [h, row] of rows) { text += h + row.map((n, k) => zInt(T.delta[k] ? n - prev[k] : n)).join(""); prev = row; }
+  return [text, rest];
+}
+function unpackTable(text, T) {
+  const map = zKeys(T.keys), out = {};
+  let at = 0, prev = T.delta.map(() => 0);
+  const int = () => { let v = 0, m = 1, d; do { d = Z64.indexOf(text[at++]); if (d < 0) throw new Error("progress"); v += d % 32 * m; m *= 32; } while (d > 31); return v % 2 ? -(v + 1) / 2 : v / 2; };
+  while (at < text.length) {
+    const h = text.slice(at, at += 6);
+    prev = T.delta.map((d, k) => int() + (d ? prev[k] : 0));
+    out[map.get(h) || "#" + h] = T.from(prev);
+  }
+  return out;
+}
+// Грамматика: ключи «юнит/задание» собраны по юнитам, внутри — «задание верно всего …» и список прочитанных экранов.
+function packUnits(records, to) {
+  const units = {}, rest = {};
+  for (const [key, o] of Object.entries(records || {})) {
+    const cut = key.indexOf("/"), unit = key.slice(0, cut), id = key.slice(cut + 1), row = cut > 0 && id && !/\s/.test(id) ? to(o) : null;
+    if (row) (units[unit] = units[unit] || []).push([id, ...row].join(" ")); else rest[key] = o;
+  }
+  return [Object.fromEntries(Object.entries(units).map(([u, list]) => [u, list.join(" ")])), rest];
+}
+function unpackUnits(units, size, from) {
+  const out = {};
+  for (const [unit, text] of Object.entries(units || {})) {
+    const parts = text.split(" ");
+    for (let i = 0; i < parts.length; i += size) out[`${unit}/${parts[i]}`] = from(parts.slice(i + 1, i + size).map(Number));
+  }
+  return out;
+}
+const scoreRow = o => fits(o, ["correct", "total"]) && Number.isInteger(o.correct) && Number.isInteger(o.total) ? [o.correct, o.total] : null;
+function pack(p) {
+  const { z: _, ...left } = p, z = {}, ver = { ...p.ver }, done = { ...p.done };
+  for (const [id, d] of Object.entries(done)) if (ver[id] && sameRun(ver[id], d)) { done[id] = { ...d, v: ver[id].v }; delete ver[id]; }
+  [z.done, left.done] = packTable(done, zTables.done);
+  for (const id of Object.keys(left.done)) { left.done[id] = p.done[id]; if (p.ver?.[id]) ver[id] = p.ver[id]; }
+  [z.ver, left.ver] = packTable(ver, zTables.ver);
+  [z.words, left.words] = packTable(p.words, zTables.words);
+  [z.grammar, left.grammar] = packUnits(p.grammar, scoreRow);
+  [z.read, left.grammarRead] = packUnits(p.grammarRead, o => o === true ? [] : null);
+  return { ...pack2(left), schema: 3, z };
+}
+function unpackZ(z) {
+  const out = { done: unpackTable(z.done || "", zTables.done), ver: unpackTable(z.ver || "", zTables.ver), words: unpackTable(z.words || "", zTables.words),
+    grammar: unpackUnits(z.grammar, 3, ([correct, total]) => ({ correct, total })), grammarRead: unpackUnits(z.read, 1, () => true) };
+  for (const [id, { v, ...d }] of Object.entries(out.done)) { out.done[id] = d; if (v) out.ver[id] = { v, stars: d.stars, acc: d.acc, at: d.at }; }
+  return out;
+}
+function unpack(r) {
+  if (!r || typeof r !== "object" || (r.schema || 1) < 2) return r;
+  const { z, ...rest } = r, out = unpack2(rest);
+  if (!z || typeof z !== "object") return out;
+  const old = unpackZ(z);
+  // Страница прежней версии (открытая вкладка) поле z не читает, но хранит: её запись — схема 2 — дополняем им.
+  if (r.schema < 3) return mergeProgress(out, { ...old, resetAt: r.resetAt });
+  for (const [field, records] of Object.entries(old)) out[field] = { ...records, ...(out[field] || {}) };
   return out;
 }
 let P = fresh();
@@ -2992,7 +3095,7 @@ function mergeProgress(a, b) {
   out.xp = Math.max(a.xp || 0, b.xp || 0, Object.values(out.days).reduce((x, y) => x + (+y || 0), 0));
   const rep = [...(b.reports || []), ...(a.reports || [])];
   out.reports = rep.filter((r, k) => rep.findIndex(x => x.k === r.k && x.a === r.a) === k).slice(-50);
-  out.resetAt = ra; out.schema = 2;
+  out.resetAt = ra; out.schema = 3;
   // Версии уроков, навыки и попытки итогов: из двух записей берём «бо́льшую», поэтому повтор ничего не меняет.
   const better = (x, y, cmp) => { const o = { ...(y || {}) }; for (const [k, v] of Object.entries(x || {})) if (!o[k] || cmp(v, o[k]) >= 0) o[k] = v; return o; };
   out.ver = better(a.ver, b.ver, (x, y) => (x.v || 0) - (y.v || 0) || Number(!!y.noaudio) - Number(!!x.noaudio) || (x.acc || 0) - (y.acc || 0) || (x.stars || 0) - (y.stars || 0) || String(x.at || "").localeCompare(String(y.at || "")));

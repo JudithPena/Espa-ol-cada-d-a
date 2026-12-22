@@ -4,7 +4,7 @@
 темы 43–67 по [плану](b1_course_plan.md), объём полный, правила — по-русски.
 
 - **Ветка:** `claude/loving-lovelace-8uzwhc`. Предпросмотр (все уроки открыты): <https://claude-loving-lovelace-8uzwhc.espanolcadadia.pages.dev>
-- **На основном сайте** темы B1 под замком (`site_open_units` в `content/site/course.yaml`): открывает автор.
+- **На основном сайте** B1 открыт с 22 декабря 2026 по слову автора (`site_open_units: null` в `content/site/course.yaml`).
 - **Слова:** [карта](b1_vocab_map.md) — какая запись справочника в какой теме; `b1_vocab_coverage.json` — в каком уроке она введена на деле.
 
 ## Сейчас

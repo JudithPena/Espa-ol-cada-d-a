@@ -257,21 +257,60 @@ test('ENG-01, ENG-02, ENG-05, ENG-12: сброс не отменяется ст�
     done: {...old.done, 'saludos/vocab2': {stars: 1, acc: 0, at: '2026-11-02', joined: true}}, words: {hola: {s: 3, due: 20500, t: 29380000}},
     skills: {greeting_time: {s: 2, due: 20500, ok: 3, err: 1, n: 2, last: '2026-11-02', seen: ['a#1.1', 'b#2.2']}}})})`);
   const packed = J(run, `pack(${JSON.stringify(rich)})`);
-  assert.equal(packed.schema, 2);
-  assert.ok(Array.isArray(packed.done['saludos/vocab1']) && Array.isArray(packed.days));
-  assert.deepEqual(J(run, `unpack(${JSON.stringify(packed)})`), {...rich, schema: 2});
+  assert.equal(packed.schema, 3);
+  assert.ok(Array.isArray(packed.days) && typeof packed.z.done === 'string' && !Object.keys(packed.done).length);
+  assert.deepEqual(J(run, `unpack(${JSON.stringify(packed)})`), {...rich, schema: 3});
   assert.deepEqual(J(run, `unpack(${JSON.stringify(old)})`), old, 'прежний формат — как есть');
   const storage = new Map([['espanol-cada-dia.v1', JSON.stringify(packed)]]);
   const run2 = context(site, storage);
   assert.equal(run2('P.done["saludos/vocab1"].stars'), 3);
   assert.equal(run2('P.words.hola.t'), 29380000);
   assert.equal(run2('P.days["2026-11-01"]'), 120);
-  // Размер: 1000 слов, 300 уроков и 180 навыков — сжатая запись заметно меньше прежней (после A0–A2 ≈ 67 КБ вместо 115).
-  const big = J(run, `(() => { const p = fresh(); for (let i = 0; i < 300; i++) { p.done["unit/lesson" + i] = {stars: 3, acc: 92, at: "2026-11-13"};
-    p.ver["unit/lesson" + i] = {v: 2, stars: 3, acc: 92, at: "2026-11-13"}; } for (let i = 0; i < 1000; i++) p.words["palabra" + i] = {s: 4, due: 20800, t: 29380000};
-    for (let i = 0; i < 180; i++) p.skills["skill_" + i] = {s: 3, due: 20800, ok: 12, err: 3, n: 6, last: "2026-11-13", seen: ["unit/lesson1#3.1", "unit/lesson2#5.2"]};
-    return [JSON.stringify(p).length, JSON.stringify(pack(p)).length]; })()`);
-  assert.ok(big[1] < big[0] * 0.65, String(big));
+});
+
+test('Запись прогресса, схема 3: весь курс и вся грамматика — без потерь и с запасом до предела сервера', () => {
+  const run = context(site);
+  const full = J(run, `(() => { const p = fresh(); const at = k => numDay(20700 + Math.floor(k / 4));
+    LESSONS.forEach((L, i) => { const d = {stars: 1 + i % 3, acc: 60 + i % 41, at: at(i)};
+      p.done[L.id] = i % 50 === 7 ? {...d, placement: true} : i % 50 === 8 ? {...d, joined: true} : d;
+      if (i % 50 !== 7) p.ver[L.id] = i % 9 ? {v: L.version || 1, ...d} : {v: 2, stars: 1, acc: 50, at: at(i + 40), noaudio: 1};
+      L.words.forEach((w, k) => { p.words[w.es] = i % 5 ? {s: 0, due: 0, t: 29800000 + i * 380} : {s: k % 6, due: 20700 + (i * 7 + k) % 400, t: 29800000 + i * 390 + k}; }); });
+    Object.keys(COURSE.skills || {}).forEach((s, k) => { p.skills[s] = {s: 3, due: 20800, ok: 12, err: 3, n: 6, last: at(k), seen: [1, 2, 3, 4, 5, 6].map(n => keyHash(s + n))}; });
+    for (let u = 1; u <= 130; u++) for (let g = 1; g <= 8; g++) { p.grammar[String(u).padStart(3, "0") + "_unidad_de_ejemplo/" + u + "." + g] = {correct: g, total: 8};
+      p.grammarRead[String(u).padStart(3, "0") + "_unidad_de_ejemplo/section:" + g] = true; }
+    return p; })()`);
+  const packed = J(run, `pack(${JSON.stringify(full)})`);
+  assert.deepEqual(J(run, `unpack(${JSON.stringify(packed)})`), full);
+  assert.deepEqual(J(run, `pack(unpack(${JSON.stringify(packed)}))`), packed, 'повторная запись не меняется');
+  assert.ok(!Object.keys(packed.done).length && !Object.keys(packed.words).length, 'у ключей курса нет совпавших хешей');
+  const size = Buffer.byteLength(JSON.stringify(packed));
+  assert.ok(size < 128 * 1024, `запись ${size} байт — больше половины предела сервера (MAX_BODY)`);
+  if (process.env.PROGRESS_SIZE) console.log('запись прогресса, байт:', size, 'без сжатия:', Buffer.byteLength(JSON.stringify(full)));
+});
+
+test('Запись прогресса, схема 3: чужие ключи, странные значения и открытая вкладка прежней версии ничего не теряют', () => {
+  const run = context(site);
+  const id = run('LESSONS[0].id'), es = run('LESSONS.find(L => L.words.length).words[0].es');
+  const odd = {...J(run, 'fresh()'), done: {[id]: {stars: 7, acc: 90, at: '2026-11-01'}, 'gone/lesson': {stars: 2, acc: 80, at: '2026-11-01'}},
+    ver: {[id]: {v: 2, stars: 7, acc: 90, at: '2026-11-01'}, 'gone/lesson': {v: 1, stars: 2, acc: 80, at: '2026-11-01'}},
+    words: {[es]: {s: 1, due: 2.5}, 'слово вне курса': {s: 2, due: 20800, t: 29800000}, 'с полем': {s: 1, due: 1, x: 1}, '#abc-_9': {s: 4, due: 20900, t: 29800001}},
+    grammar: {'001_a/1.1': {correct: 3, total: 4}, 'без косой': {correct: 1, total: 2}, '001_a/1.2': {correct: 1, total: 2, x: 1}}, grammarRead: {'001_a/section:0': true}};
+  assert.deepEqual(J(run, `unpack(pack(${JSON.stringify(odd)}))`), odd);
+  // Запись новее страницы: незнакомый хеш остаётся и уходит обратно тем же.
+  const small = context({...site, lessons: site.lessons.slice(0, 5)});
+  const newer = J(run, `(() => { const p = fresh(); LESSONS.slice(0, 40).forEach(L => { p.done[L.id] = {stars: 3, acc: 95, at: "2026-12-01"}; L.words.forEach(w => { p.words[w.es] = {s: 0, due: 0, t: 29800000}; }); }); return pack(p); })()`);
+  assert.deepEqual(J(small, `pack(unpack(${JSON.stringify(newer)}))`), newer);
+  // Прежняя страница: свои поля в схеме 2 и непрочитанное z. Новая собирает и то и другое, свежий ответ в слове побеждает.
+  const second = run('LESSONS[1].id');
+  const old = {...newer, schema: 2, done: {'gone/lesson': [2, 80, 20800]}, words: {[es]: [3, 20900, 29900000]}};
+  const joined = J(run, `unpack(${JSON.stringify(old)})`);
+  assert.equal(Object.keys(joined.done).length, 41);
+  assert.ok(joined.done[second] && joined.done['gone/lesson'].stars === 2);
+  assert.equal(joined.words[es].s, 3);
+  assert.equal(joined.schema, 3);
+  // Битая строка не ломает загрузку страницы.
+  const broken = context(site, new Map([['espanol-cada-dia.v1', JSON.stringify({...newer, z: {done: 'AAAAAA!'}})]]));
+  assert.equal(broken('typeof P.done'), 'object');
 });
 
 test('ENG-01: сброс уходит на сервер сразу, ответ 409 — принять запись сервера', async () => {
@@ -716,7 +755,7 @@ test('приёмка 12: constructions are repeated by schedule — intervals gr
   assert.ok(rev.length >= 1 && rev.length <= 2 && !rev.includes('Как дела у Лусии?'), rev.join());
 });
 
-test('finishing a scripted lesson keeps the old progress format and adds the version record', () => {
+test('finishing a scripted lesson saves the progress and adds the version record', () => {
   const storage = new Map(), run = context(site, storage);
   const i = idx(run, 'saludos/vocab1');
   run(`startLesson(${i}); S.firstTry = 9; S.outcomes = Array.from({length: 10}, (_, k) => ({outcome: k < 9 ? "first" : "bad", skill: []})); finish()`);
@@ -724,7 +763,7 @@ test('finishing a scripted lesson keeps the old progress format and adds the ver
   assert.equal(P.done['saludos/vocab1'].stars, 3);
   assert.ok(P.words['buenos días'] && P.words['hasta mañana']);
   assert.ok(P.ver['saludos/vocab1'].v >= 1);
-  assert.ok(JSON.parse(storage.get('espanol-cada-dia.v1')).done['saludos/vocab1']);
+  assert.ok(J(run, `unpack(${storage.get('espanol-cada-dia.v1')})`).done['saludos/vocab1']);
 });
 
 test('context lines play in the character voice', () => {
