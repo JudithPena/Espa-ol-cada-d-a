@@ -9,8 +9,8 @@
 
 ## Сейчас
 
-- Готово тем: **19 из 25**. Уроков B1: **422**, новых слов и выражений: **999**.
-- В работе: тема 62 — Me dijo que llamaría.
+- Готово тем: **20 из 25**. Уроков B1: **444**, новых слов и выражений: **1045**.
+- В работе: тема 63 — ¡Cómo has cambiado!
 
 ## Темы
 
@@ -35,8 +35,8 @@
 | 59 | No sé si me acuerdo | косвенный вопрос; глаголы с предлогами | 24 | 60 | ✅ готово |
 | 60 | El lugar donde nace el río | `el que`, `en el que`, `con quien`, `cuyo` | 22 | 57 | ✅ готово |
 | 61 | El planeta que dejamos | `ir / venir / andar / seguir` + герундий, `soler`; `re-, des-, -ción` | 23 | 66 | ✅ готово |
-| 62 | Me dijo que llamaría | косвенная речь и согласование времён | — | — | ⏭ следующая |
-| 63 | ¡Cómo has cambiado! | `ponerse, quedarse, hacerse, volverse`; `ser / estar`; `in-, im-, ir-` | — | — | ⬜ не начата |
+| 62 | Me dijo que llamaría | косвенная речь и согласование времён | 22 | 46 | ✅ готово |
+| 63 | ¡Cómo has cambiado! | `ponerse, quedarse, hacerse, volverse`; `ser / estar`; `in-, im-, ir-` | — | — | ⏭ следующая |
 | 64 | Érase una vez un país | `desde, hasta, hacia`, `dentro de`; `ser` + причастие (узнавание) | — | — | ⬜ не начата |
 | 65 | ¡Arriba el telón! | `ver / oír` + инфинитив; `se` взаимное | — | — | ⬜ не начата |
 | 66 | Ojalá pudieras venir | просьба в косвенной речи; `quisiera`, `ojalá pudiera` | — | — | ⬜ не начата |
@@ -63,6 +63,7 @@
 | 22.12.2026 | Тема 59 «No sé si me acuerdo» (24 урока, контрольная точка 3): косвенный вопрос, глаголы с предлогом, recordar и acordarse, школа, экзамены и запись на курс. |
 | 22.12.2026 | Тема 60 «El lugar donde nace el río» (22 урока): относительные местоимения с предлогами, cuyo, горы, море, растения и животные. |
 | 22.12.2026 | Тема 61 «El planeta que dejamos» (23 урока): ir, seguir, andar + герундий, cada vez más, приставки re- и des-, экология и опыты. |
+| 22.12.2026 | Тема 62 «Me dijo que…» (22 урока): пересказ чужих слов и вопросов, сдвиг времён, serían las diez, звонки, письма, новости. |
 
 ## Порядок работы над темой
 
