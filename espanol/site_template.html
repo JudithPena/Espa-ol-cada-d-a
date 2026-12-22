@@ -1130,11 +1130,7 @@ button.st-tile:hover b { text-decoration: underline; text-decoration-thickness: 
 /* Композиция по типу слова (ТЗ автора 5 ноября): предмет или человек с картинкой — картинка 96 px рядом со словом;
    действие и выражение с картинкой — картинка крупнее, над словом; без картинки — значок слева. */
 .wcard { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 18px; display: grid; gap: 12px; box-shadow: var(--shadow); }
-.whead { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; }
-.wcard.big .whead { grid-template-columns: minmax(0, 1fr); }
 .wcard .emo { font-size: 42px; line-height: 1; width: 56px; text-align: center; }
-.wcard .wpic { width: 96px; height: 96px; border-radius: 16px; background: #f9f4ea; object-fit: cover; display: block; }
-.wcard.big .pic { max-width: 180px; }
 .wbody { display: grid; gap: 2px; min-width: 0; }
 .wcard .word.long { font-size: 21px; }
 .aud { display: flex; gap: 6px; flex-wrap: wrap; margin-top: -2px; }
@@ -1324,8 +1320,6 @@ button.st-tile:hover b { text-decoration: underline; text-decoration-thickness: 
 .player { grid-template-columns: minmax(0, 1fr); }   /* длинное название урока в .pctx не раздвигает экран */
 .pbody .wrap { grid-template-columns: minmax(0, 1fr); }   /* и длинное слово на карточке (encantado/a) — тоже */
 .wcard .word, .wcard .pron { overflow-wrap: anywhere; }
-@media (max-width: 360px) { .wcard.compact .word { font-size: 19px; } }
-.pctx { font-size: 12px; font-weight: 700; color: var(--muted); padding-bottom: 6px; margin-top: -6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .prompt .q.qtext { font-family: var(--body); font-weight: 700; font-size: 20px; }
 .qpic { width: 140px; height: 140px; border-radius: 18px; background: #f9f4ea; justify-self: center; object-fit: cover; }
 .mini-dlg { display: grid; gap: 6px; }
@@ -1381,8 +1375,6 @@ button.st-tile:hover b { text-decoration: underline; text-decoration-thickness: 
 /* итог урока */
 .result { text-align: center; display: grid; gap: 18px; justify-items: center; padding-top: 24px; }
 /* Доводка A0–A1: шапка с целью, источник в задании, звук, итог задания и итоги контроля */
-.ptop .wrap.pctx { display: block; }
-.pctx .pgoal { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pfoot.shown { background: var(--sunken); border-color: transparent; }
 .pfoot.shown .fb h3 { color: var(--ink); }
 /* Аудит MYTHOS, этап Э8. UX-01: зоны нажатия в уроке не меньше 40–44 px — рисунок прежний, растёт область нажатия
@@ -1399,10 +1391,6 @@ button.st-tile:hover b { text-decoration: underline; text-decoration-thickness: 
 .dlg-head { min-height: 44px; align-items: center; }
 .dlg-tr, .btn.sm { min-height: 40px; }
 .tok { min-width: 44px; min-height: 44px; }
-.pctx { font-size: 13px; }
-.pctx-b { display: block; width: 100%; min-height: 40px; border: 0; background: none; padding: 0; margin: 0; font: inherit; color: inherit;
-          text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
-.pctx.full .pctx-b, .pctx.full .pgoal { white-space: normal; overflow: visible; }
 .pfoot .fb { max-height: max(72px, calc(33dvh - 90px)); overflow-y: auto; }
 @media (max-height: 699px) {
   .ptop .wrap { padding-block: 6px; }
@@ -1454,13 +1442,6 @@ button.st-tile:hover b { text-decoration: underline; text-decoration-thickness: 
 .panel.topics li { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 10px; border-radius: 10px; background: var(--good-soft); }
 .panel.topics li.mid { background: var(--sun-soft); }
 .panel.topics li.weak { background: var(--bad-soft); }
-@media (min-width: 900px) {
-  /* На ПК источник — боковой панелью рядом с вопросом, раскрыт сразу */
-  .pbody .wrap:has(> .prompt > .srcbox) { max-width: 1040px; }
-  .prompt:has(> .srcbox) { display: grid; grid-template-columns: minmax(0, 1fr) 360px; column-gap: 18px; align-items: start; }
-  .prompt:has(> .srcbox) > .srcbox { grid-column: 2; grid-row: 1 / span 6; position: sticky; top: 8px; }
-  .prompt:has(> .srcbox) > :not(.srcbox) { grid-column: 1; }
-}
 .result .medal { font-size: 64px; }
 .result .stars-big { font-size: 34px; color: var(--sun); letter-spacing: 4px; }
 .result .cells { width: 100%; }
@@ -1473,212 +1454,348 @@ button.st-tile:hover b { text-decoration: underline; text-decoration-thickness: 
 .confirm { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
 @media (min-width: 560px) { .opts.grid2 { grid-template-columns: 1fr 1fr; } }
+/* Вид урока (A0–B1, повторение, тест темы). Экран делится на задание (.prompt) и ответ (.answers).
+   Меньше 1000px — «Сцена»: задание на тёмно-синем поле, ответ под ним на светлом.
+   От 1000px — «Карточка»: обе части на одной белой карточке в середине окна.
+   Порог 1000px повторяет WIDE в course_engine.js. Плеер грамматики (.gplayer) эти правила не затрагивают. */
+[data-lesson-view], .result {
+  --stage:#112c59; --stage-key:#ffd27a;
+  /* Исходные цвета темы: внутри сцены они подменяются, а светлые вставки на ней возвращают их обратно. */
+  --l-bg:var(--bg); --l-surface:var(--surface); --l-sunken:var(--sunken); --l-ink:var(--ink); --l-muted:var(--muted);
+  --l-line:var(--line); --l-accent:var(--accent); --l-accent-soft:var(--accent-soft); --l-on-accent:var(--on-accent);
+}
+html[data-theme=dark] :is([data-lesson-view],.result) { --stage:#13294f; }
+@media (prefers-color-scheme:dark) { html:not([data-theme=light]) :is([data-lesson-view],.result) { --stage:#13294f; } }
 
-/* ECD Design 2.0 · Stage 7.3. The approved Stage 7.2 folio, scoped to A0/A1.
-   Map additions live in layout.css; review sessions and A2 retain their original UI. */
-.course-folio { --ecd-paper:#faf9f4; --ecd-border:#d1daed; --ecd-title:#2346c4; --ecd-inkblue:#18358e; }
-html[data-theme=dark] .course-folio { --ecd-paper:#171d35; --ecd-border:#374366; --ecd-title:#b8c8ff; --ecd-inkblue:#c9d5ff; }
-@media (prefers-color-scheme:dark) {
-  html:not([data-theme=light]) .course-folio { --ecd-paper:#171d35; --ecd-border:#374366; --ecd-title:#b8c8ff; --ecd-inkblue:#c9d5ff; }
-}
-.player.course-folio { grid-template-rows:auto minmax(0,1fr) auto; background:var(--bg); }
-.course-folio .ptop { background:#2346c4; color:#f7f9ff; border-bottom:4px solid #18358e; }
-.course-folio .ptop .wrap { max-width:840px; gap:12px; padding-block:10px; }
-.course-folio .ptop .wrap.pctx { padding-block:0 7px; }
-.course-folio .ptop .x { color:#fff; border-radius:8px; margin:0; min-width:44px; min-height:44px; }
-.course-folio .ptop .bar { height:8px; background:#ffffff42; }
-.course-folio .ptop .bar i { background:#f4d37b; transition:none; }
-.course-folio .pcount { color:#fff; font-size:13px; white-space:nowrap; }
-.course-folio .pctx-b { color:#fff; min-height:44px; font-weight:800; }
-.course-folio .pgoal { color:#e6edff; font-weight:600; }
-.course-folio .ptop :focus-visible { outline-color:#fff; }
-.course-folio .pbody { min-height:0; scrollbar-gutter:stable; }
-.course-folio .pbody:focus-visible { outline-offset:-3px; }
-.course-folio .pbody .wrap { max-width:800px; gap:clamp(12px,2vw,24px); padding-block:clamp(20px,4vw,44px) 32px; min-width:0; container:course-folio / inline-size; }
-.course-folio .pbody .wrap > * { min-width:0; overflow-wrap:anywhere; }
-.course-folio .pbody .kicker { color:var(--ecd-title); font-size:12px; letter-spacing:.095em; display:block; line-height:1.55; }
-.course-folio .pbody h2 { font-size:clamp(22px,3vw,32px); line-height:1.25; text-wrap:pretty; }
-.course-folio .pfoot { background:var(--surface); border-top:1px solid var(--ecd-border); }
-.course-folio .pfoot .wrap { max-width:800px; padding-block:12px; gap:12px; }
-.course-folio .pfoot.good { background:var(--good-soft); }
-.course-folio .pfoot.bad { background:var(--bad-soft); }
-.course-folio .pfoot.almost { background:var(--sun-soft); }
-.course-folio .pfoot.shown { background:var(--sunken); }
-.course-folio .pfoot .fb { max-height:max(80px,calc(36dvh - 116px)); padding:2px; line-height:1.45; }
-.course-folio .fb h3 { font-family:var(--body); font-size:19px; font-weight:800; }
-.course-folio .fb .ex { font-size:15px; color:var(--ink); }
-.course-folio .btn { min-height:48px; border-radius:10px; box-shadow:none; font-weight:800; line-height:1.3; }
-.course-folio .btn.good { background:var(--accent); color:var(--on-accent); }
-.course-folio .btn.ghost { background:transparent; border-color:var(--ecd-border); }
-.course-folio .btn:active:not(:disabled) { transform:scale(.985); }
-.course-folio :focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+/* ---------- общее для обоих видов */
+.player[data-lesson-view] { grid-template-rows:auto minmax(0,1fr) auto; }
+[data-lesson-view] :is(.prompt,.answers,.prompt > *,.answers > *,.theory > *,.bubble,.opt,.mt,.tok,.sg,.scard) { min-width:0; overflow-wrap:anywhere; }
+[data-lesson-view] :focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+[data-lesson-view] .pbody { min-height:0; }
+[data-lesson-view] .pbody:focus-visible { outline-offset:-3px; }
 
-.course-folio .wcard { background:var(--ecd-paper); border:1px solid var(--ecd-border); border-top:5px solid var(--accent); border-radius:4px 4px 16px 16px; box-shadow:none; padding:16px; gap:12px; min-width:0; }
-.course-folio .wcard .word { color:var(--ecd-inkblue); font-size:clamp(25px,4.3vw,42px); line-height:1.18; }
-.course-folio .wcard .word.long { font-size:clamp(23px,3vw,32px); }
-.course-folio .wpic { width:clamp(76px,18vw,132px); height:clamp(76px,18vw,132px); object-fit:contain; border-radius:8px; }
-.course-folio .pic { max-width:min(100%,300px); object-fit:contain; border-radius:12px; }
-.course-folio .wcard .tr { font-size:clamp(20px,2.4vw,27px); border-top:1px solid var(--ecd-border); line-height:1.35; }
-.course-folio .wcard .trap { padding:14px 16px; font-size:16px; background:var(--sun-soft); border-radius:8px; }
-.course-folio .aud button,.course-folio .wcard summary { min-height:44px; border-radius:8px; font-size:14px; }
-.course-folio .folio-art { position:relative; display:block; padding:0; min-width:0; max-width:100%; border:0; background:transparent; border-radius:12px; cursor:zoom-in; }
-.course-folio .folio-art-big { width:min(100%,190px); justify-self:center; }
-.course-folio .folio-art-qpic { justify-self:center; }
-.course-folio .folio-art-qpic .qpic { max-width:100%; object-fit:contain; }
-.course-folio .folio-art-rowpic { display:inline-block; vertical-align:middle; }
-.course-folio .folio-art-rowpic > span { width:18px; height:18px; right:1px; bottom:1px; font-size:15px; border-radius:5px; }
-.course-folio .wcard.big .folio-art .pic { width:100%; max-width:100%; }
-.course-folio .folio-art > span { position:absolute; right:6px; bottom:6px; display:grid; place-items:center; width:30px; height:30px; border:1px solid var(--ecd-border); border-radius:8px; background:var(--surface); color:var(--ecd-title); font-size:23px; line-height:1; }
-/* The query measures usable content width, not device width. Compact is the safe default. */
-@container course-folio (min-width:700px) {
-  .course-folio .wcard { padding:32px; gap:16px; }
-  .course-folio .wcard.big { grid-template-columns:minmax(0,43%) minmax(0,1fr); column-gap:24px; align-items:start; }
-  .course-folio .wcard.big > .folio-art { grid-column:1; grid-row:1/span 6; align-self:start; width:100%; }
-  .course-folio .wcard.big > :not(.folio-art) { grid-column:2; min-width:0; }
-}
-.course-folio .folio-art-dialog { margin:auto; padding:16px; width:min(560px,calc(100% - 32px)); max-height:calc(100dvh - 32px); overflow:auto; border:1px solid var(--ecd-border); border-radius:12px; background:var(--surface); color:var(--ink); }
-.course-folio .folio-art-dialog[open] { display:grid; gap:12px; justify-items:center; }
-.course-folio .folio-art-dialog .btn { justify-self:end; }
-.course-folio .folio-art-dialog img { max-width:100%; width:min(100%,480px); max-height:calc(100dvh - 125px); object-fit:contain; border-radius:8px; }
-.course-folio .folio-art-dialog::backdrop { background:#101a37b8; }
+[data-lesson-view] .ptop .wrap { max-width:1180px; gap:8px; padding:8px 12px; }
+[data-lesson-view] .x { flex:none; width:44px; height:44px; margin:0; border-radius:50%; color:inherit; }
+[data-lesson-view] .ptop .bar { height:10px; margin-inline:4px; border-radius:9px; overflow:hidden; background:var(--sunken); }
+[data-lesson-view] .ptop .bar i { display:block; height:100%; border-radius:9px; background:var(--accent); }
+[data-lesson-view] .pcount { flex:none; display:inline-flex; align-items:center; gap:7px; min-height:44px; padding:0 6px; border:0; border-radius:12px; background:none; color:inherit; font:750 15px var(--body); font-variant-numeric:tabular-nums; white-space:nowrap; }
+[data-lesson-view] .pcount::after { content:""; width:7px; height:7px; margin-top:-4px; border:solid; border-width:0 2px 2px 0; transform:rotate(45deg); }
+[data-lesson-view] .ctx-open .pcount::after { margin-top:4px; transform:rotate(225deg); }
+[data-lesson-view] .ptop .pctx { display:none; padding-block:0 10px; font-size:15px; font-weight:700; line-height:1.4; }
+[data-lesson-view] .ctx-open .pctx { display:block; }
+[data-lesson-view] .pgoal { display:block; font-weight:500; }
+[data-lesson-view] .ptop .presume { flex-wrap:wrap; gap:0 8px; padding-block:0 8px; font-size:15px; }
 
-.course-folio .theory { gap:20px; font-size:clamp(16px,1.5vw,18px); line-height:1.6; }
-.course-folio .theory h3 { font-size:clamp(18px,2vw,23px); color:var(--ecd-inkblue); padding-top:12px; border-top:1px solid var(--ecd-border); margin-top:0; }
-.course-folio .theory :is(.box,.cmp-card,.sent,ol.steps li) { box-shadow:none; border-radius:10px; min-width:0; overflow-wrap:anywhere; }
-.course-folio .theory .box { padding:16px 20px; }
-.course-folio .theory .cmp-card { border:1px solid var(--ecd-border); }
-.course-folio .theory :is(.cmp-head,.pair .pw) { font-size:clamp(19px,3vw,26px); overflow-wrap:anywhere; min-height:44px; }
-.course-folio .theory :is(.exw,summary) { min-height:44px; }
-.course-folio .tbl table { table-layout:auto; max-width:100%; font-size:15px; overflow-wrap:anywhere; }
-.course-folio .tbl td { padding:10px 8px; min-width:0; }
-.course-folio .theory .dlg { gap:12px; min-width:0; }
-.course-folio .dlg-panel { padding:8px 0; gap:8px; flex-wrap:wrap; }
-.course-folio .dlg-panel button { min-height:44px; border-radius:8px; }
-.course-folio .dlg-speed { border-radius:8px; }
-.course-folio .dlg-speed button { min-width:44px; }
-.course-folio .msg { max-width:100%; min-width:0; gap:4px 8px; }
-.course-folio .msg .bubble { background:var(--surface); border:1px solid var(--ecd-border); gap:8px; min-width:0; }
-.course-folio .msg.r .bubble { background:var(--accent-soft); }
-.course-folio .msg.t1 .who { color:color-mix(in srgb,var(--sun) 36%,var(--ink)); }
-.course-folio .msg.on .bubble { outline:2px solid var(--accent); outline-offset:1px; padding:8px 10px; background:var(--accent-soft); }
-.course-folio .msg.on .who { font-weight:800; color:var(--accent); }
-.course-folio .lplay { width:44px; height:44px; margin:0; border-radius:8px; }
-.course-folio .bubble .es { font-size:17px; overflow-wrap:anywhere; }
-.course-folio .prompt { gap:16px; }
-.course-folio .prompt .q { font-size:clamp(19px,2.4vw,28px); line-height:1.4; font-family:var(--body); overflow-wrap:anywhere; }
-.course-folio .opt { border:1.5px solid var(--ecd-border); border-radius:10px; box-shadow:none; min-height:58px; grid-template-columns:32px minmax(0,1fr); font-size:17px; gap:12px; overflow-wrap:anywhere; }
-.course-folio .opt.right { border-color:var(--good); }
-.course-folio .opt.wrong { border-color:var(--bad); }
-.course-folio .field { border:2px solid var(--ecd-border); border-radius:10px; min-height:56px; }
-.course-folio .chars { display:flex; flex-wrap:wrap; gap:6px; }
-.course-folio .chars button { min-width:40px; min-height:44px; }
-.course-folio :is(.mt,.tok,.sg) { box-shadow:none; border-radius:10px; min-height:52px; overflow-wrap:anywhere; }
-.course-folio .listen.off .two { grid-template-columns:minmax(0,1fr); gap:8px; }
-.course-folio .srcbox { border-radius:10px; min-width:0; overflow-wrap:anywhere; }
-.course-folio :is(.srcbox summary,.linkbtn) { min-height:44px; }
-.course-folio :is(.prompt,.theory,.dlg,.reading,.conv,.whead,.wbody,.opts,.match,.mcol,.bank,.answer-line,.sgroups,.sg,.scard,.mf,.slot,.wbox,.cofield,.cosample,.cocheck,.two,.row2) { min-width:0; overflow-wrap:anywhere; }
-.course-folio :is(.opt,.mt,.tok,.sg,.scard,.slot,.field,.cofield) { max-width:100%; }
-.course-folio :is(.cofield,.field) { width:100%; }
-.course-folio .reading { padding:clamp(12px,2vw,22px); border:1px solid var(--ecd-border); border-radius:10px; box-shadow:none; }
-.course-folio :is(.mission,.cardsbox,.cosample,.scard,.answer-line,.mf) { box-shadow:none; border-radius:10px; }
-.course-folio .mission > .lbl { color:color-mix(in srgb,var(--sun) 36%,var(--ink)); }
-.course-folio .msg.t2:not(.on) .who { color:color-mix(in srgb,var(--good) 66%,var(--ink)); }
-.course-folio .reading > .row { flex-wrap:wrap; }
-.course-folio :is(.cmp-head,.cmp-text,.cmp-label,.pair,.pairs,.cards,.sent,.exw,.tb,.cond,.tbl th,.tbl td) { min-width:0; overflow-wrap:anywhere; }
-.course-folio .tbl { max-width:100%; }
-.course-folio .tbl table { table-layout:fixed; }
-.course-folio .tbl td { overflow-wrap:anywhere; }
-.course-folio .tbl :is(img,button) { max-width:100%; }
-.course-folio .ptop .pctx-b { max-width:100%; }
-/* Source and response form one composition. On narrow containers, retain their
-   original DOM order and stack, regardless of the viewport or surrounding shell. */
-.course-folio .prompt:has(> .srcbox) { display:grid; grid-template-columns:minmax(0,1fr); }
-.course-folio .prompt:has(> .srcbox) > * { grid-column:auto; grid-row:auto; position:static; }
-.course-folio .opts.grid2 { grid-template-columns:minmax(0,1fr); }
-@container course-folio (min-width:700px) {
-  .course-folio .opts.grid2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .course-folio .prompt:has(> .srcbox) { grid-template-columns:minmax(0,1fr) minmax(0,42%); align-items:start; column-gap:20px; }
-  .course-folio .prompt:has(> .srcbox) > .srcbox { grid-column:2; grid-row:1/span 8; }
-  .course-folio .prompt:has(> .srcbox) > :not(.srcbox) { grid-column:1; }
-}
-@container course-folio (max-width:430px) {
-  .course-folio .cmp.small .cmp-row { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .course-folio .cmp.small .cmp-row.n1 { grid-template-columns:minmax(0,1fr); }
-  .course-folio .cmp.big .cmp-row.hasex { grid-template-columns:minmax(0,1fr); }
-  .course-folio .sgroups { grid-template-columns:repeat(2,minmax(0,1fr)); }
-}
-.course-folio.result { max-width:840px; gap:20px; padding-block:32px; min-width:0; }
-.course-folio.result .panel { border-radius:10px; box-shadow:none; padding:clamp(14px,3vw,24px); }
-.course-folio.result .medal { font-size:48px; }
-.course-folio.result .cell { border-radius:8px; min-width:0; overflow-wrap:anywhere; }
-.course-folio.result .cell b { font-size:clamp(17px,3vw,24px); }
-.course-folio.result h2 { text-wrap:pretty; font-size:clamp(22px,3vw,30px); }
-@media (max-width:420px) {
-  .course-folio .cmp.small .cmp-row.n3 { grid-template-columns:repeat(2,minmax(0,1fr)); }
-}
-@media (max-height:700px) {
-  .course-folio .pbody .wrap { padding-block:14px 20px; gap:12px; }
-  .course-folio .ptop .wrap { padding-block:4px; }
-}
-@media (hover:hover) {
-  .course-folio :is(.opt,.mt):not(:disabled):hover { border-color:var(--accent); }
-  .course-folio .btn:not(:disabled):hover { filter:brightness(.96); }
-}
-@media (prefers-reduced-motion:no-preference) {
-  .course-folio .fb h3 { animation:folio-appear .16s ease-out both; }
-  .course-folio :is(.opt,.btn) { transition:transform .12s ease-out; }
-}
-@keyframes folio-appear { from { transform:translateY(3px); opacity:.72; } to { transform:translateY(0); opacity:1; } }
-@media (prefers-reduced-motion:reduce) {
-  .course-folio .btn:active:not(:disabled) { transform:none; }
-}
+[data-lesson-view] .kicker { display:block; font-size:15px; font-weight:750; line-height:1.4; letter-spacing:0; text-transform:none; color:var(--accent); }
+[data-lesson-view] .pbody h2 { font-size:clamp(22px,2.6vw,28px); line-height:1.25; text-wrap:balance; }
+[data-lesson-view] .prompt { gap:14px; }
+[data-lesson-view] .prompt .q { font:750 22px/1.35 var(--body); text-wrap:pretty; }
+[data-lesson-view] .prompt .q.qtext { display:block; }
+[data-lesson-view] .slead { font-size:20px; font-weight:700; line-height:1.4; }
+[data-lesson-view][data-lesson-view=theory] .prompt:not(:last-child) .slead { font-size:18px; }
+[data-lesson-view] .answers { display:grid; gap:16px; align-content:start; }
 
-/* Academia: reading, listening and recall */
-.player[data-academy-player] .ptop { background:var(--surface); border-bottom:1px solid var(--line); }
-.player[data-academy-player] .ptop :is(.x,.pctx-b) { color:var(--ink); }
-.player[data-academy-player] .ptop .pgoal { color:var(--muted); }
-.player[data-academy-player] .ptop :focus-visible { outline-color:var(--accent); }
-.player[data-academy-player] .ptop .bar { background:var(--sunken); height:7px; border-radius:10px; }
-.player[data-academy-player] .ptop .bar i { background:var(--accent); }
-.player[data-academy-player] .pcount { font-weight:800; color:var(--accent); }
-.player[data-academy-player] .pbody .wrap { padding-top:18px; }
-.player[data-academy-player] .kicker { color:var(--accent); font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.08em; }
-.player[data-academy-player] .wcard { border:1px solid var(--line); border-radius:22px; background:var(--surface); padding:clamp(16px,3vw,28px); box-shadow:0 8px 24px #152d6009; }
-.player[data-academy-player] .wcard .word { font-size:clamp(24px,4vw,36px); color:var(--ink); line-height:1.2; }
-.player[data-academy-player] .wcard .sec:not(.trap) { background:var(--accent-soft); padding:16px; border-radius:14px; }
-.player[data-academy-player] .wcard .sec [lang=es] { font-weight:800; font-size:18px; }
-.player[data-academy-player] .aud button { border-radius:24px; min-height:44px; }
-.player[data-academy-player] .ac-translation { border-block:1px solid var(--line); padding:0; }
-.player[data-academy-player] .ac-translation summary { font-size:14px; cursor:pointer; font-weight:800; color:var(--accent); display:flex; align-items:center; justify-content:space-between; min-height:44px; }
+/* звук */
+[data-lesson-view] .listen { gap:8px; padding:4px 0; }
+[data-lesson-view] .listen .row2 { flex-wrap:wrap; justify-content:center; gap:14px; }
+[data-lesson-view] .play.big { width:84px; height:84px; padding:0 0 0 5px; background:var(--accent); color:var(--on-accent); font-size:32px; }
+[data-lesson-view] .play.slow { width:auto; height:44px; margin:0; padding:0 18px; border-radius:24px; background:var(--accent-soft); color:var(--accent); font:750 15px var(--body); }
+[data-lesson-view] .linkbtn { min-height:44px; font-size:15px; font-weight:650; color:var(--muted); }
+[data-lesson-view] .listen.off { padding:18px; border-radius:20px; background:var(--sunken); }
+[data-lesson-view] .listen.off .two { display:flex; flex-wrap:wrap; }
+[data-lesson-view] .listen.off .btn { flex:1 1 200px; }
+
+/* варианты */
+[data-lesson-view] .opts { gap:10px; }
+[data-lesson-view] .opt { grid-template-columns:32px minmax(0,1fr); gap:14px; min-height:64px; padding:10px 18px; border:2px solid var(--line); border-radius:20px; background:var(--surface); box-shadow:none; font-size:18px; font-weight:700; line-height:1.35; color:var(--ink); }
+[data-lesson-view] .opt .k { width:32px; height:32px; border:0; border-radius:50%; background:var(--sunken); color:var(--ink); font-size:14px; font-weight:750; }
+[data-lesson-view] .opt { scroll-margin-block:12px; }
+[data-lesson-view] .opt.right { border-color:var(--good); background:var(--good-soft); }
+[data-lesson-view] .opt.wrong { border-color:var(--bad); background:var(--bad-soft); }
+[data-lesson-view] .opt.right .k { background:var(--good); color:var(--surface); font-size:17px; }
+[data-lesson-view] .opt.wrong .k { background:var(--bad); color:var(--surface); font-size:17px; }
+[data-lesson-view] .opts.locked .opt:not(.right,.wrong) { opacity:.6; }
+[data-lesson-view] .opts.grid3 { grid-template-columns:minmax(0,1fr); }
+
+/* пары, группы, фраза */
+[data-lesson-view] .mcol { grid-auto-rows:1fr; align-content:stretch; }
+[data-lesson-view] .mt { min-height:62px; padding:8px 10px; hyphens:manual; border-radius:18px; box-shadow:none; font-size:16px; line-height:1.3; }
+[data-lesson-view] .mt.ok { border-color:transparent; }
+[data-lesson-view] .answer-line { min-height:74px; padding:10px; border:2px dashed var(--line); border-radius:20px; }
+[data-lesson-view] .tok { min-height:50px; padding:8px 18px; border-radius:16px; box-shadow:none; font-size:18px; }
+[data-lesson-view] .answer-line .tok { border-color:transparent; background:var(--accent); color:var(--on-accent); }
+[data-lesson-view] .bank { justify-content:flex-start; min-height:50px; }
+[data-lesson-view] .scard { padding:16px 26px; border-radius:20px; background:var(--surface); box-shadow:none; }
+[data-lesson-view] .scount { font-size:15px; }
+[data-lesson-view] .sg { min-height:112px; padding:16px; border:2px solid var(--line); border-radius:20px; box-shadow:none; }
+[data-lesson-view] .sg-items i { font-size:15px; padding:3px 10px; }
+[data-lesson-view] .slot { border-radius:12px; padding:8px 12px; }
+
+/* письмо */
+[data-lesson-view] .wbox { gap:14px; }
+[data-lesson-view] .field { min-height:64px; padding:12px 20px; border:2px solid var(--line); border-radius:20px; font-size:20px; font-weight:700; }
+[data-lesson-view] .field::placeholder { font-weight:500; }
+[data-lesson-view] .field:focus { border-color:var(--accent); outline:2px solid color-mix(in srgb,var(--accent) 35%,transparent); outline-offset:1px; }
+[data-lesson-view] .cofield { min-height:130px; font-size:18px; font-weight:600; }
+[data-lesson-view] .chars button { flex:1 1 40px; min-width:40px; max-width:56px; height:46px; border:0; border-radius:14px; background:var(--sunken); color:var(--ink); padding:0; }
+[data-lesson-view] :is(.wwhy,.whint,.cosample) { border-radius:18px; padding:12px 16px; }
+[data-lesson-view] .cosample .lbl { font-size:14px; letter-spacing:0; text-transform:none; }
+
+/* слово */
+[data-lesson-view] .wcard { padding:0; border:0; border-radius:0; background:none; box-shadow:none; gap:14px; }
+[data-lesson-view] .wcard .word { font-size:clamp(28px,4vw,36px); }
+[data-lesson-view] .wcard .word.long { font-size:clamp(23px,3vw,28px); }
+[data-lesson-view] .wcard .pron { font-size:17px; }
+[data-lesson-view] .wcard .tr { padding:0; border:0; font-size:21px; font-weight:750; line-height:1.35; }
+[data-lesson-view] .aud { gap:10px; margin:0; }
+[data-lesson-view] .aud button { height:auto; min-height:46px; padding:0 20px; border-radius:24px; font:750 15px var(--body); }
+[data-lesson-view] .ac-translation { padding:0; }
+.ac-translation summary { display:flex; align-items:center; justify-content:space-between; min-height:44px; font-size:15px; font-weight:750; color:var(--accent); cursor:pointer; }
 .ac-translation summary::after { content:"+"; font-size:22px; }
 .ac-translation[open] summary::after { content:"−"; }
-.player[data-academy-player] .wcard .ac-translation .tr { border:none; padding:0 0 12px; }
-.player[data-academy-player] .theory .rule { border-radius:16px; border:none; background:var(--accent-soft); padding:18px; }
-.player[data-academy-player] .theory .tbl { border-radius:16px; background:var(--surface); border:1px solid var(--line); }
-.player[data-academy-player] .tbl caption { padding:14px; background:var(--accent-soft); color:var(--ink); text-align:left; font-weight:800; }
-.ac-practice,.ac-form,.ac-line { border:0; background:none; color:var(--accent); min-height:44px; padding:3px 6px; font-weight:800; }
-.ac-form { text-align:left; padding:0; color:var(--ink); width:100%; }
+[data-lesson-view] .wcard .sec { padding:14px 18px; border-radius:18px; background:var(--accent-soft); font-size:16px; }
+[data-lesson-view] .wcard .sec [lang=es] { font-size:18px; font-weight:800; }
+[data-lesson-view] .wcard .sec > b { font-size:14px; letter-spacing:0; text-transform:none; }
+[data-lesson-view] .wcard .trap { background:var(--sun-soft); }
+[data-lesson-view] .wcard .more summary { min-height:44px; font-size:15px; }
+[data-lesson-view=word] .prompt { justify-items:center; }
+[data-lesson-view=word] .emo { font-size:96px; line-height:1.1; }
+[data-lesson-view] .pic { width:auto; max-width:100%; margin:0; aspect-ratio:1; object-fit:contain; border-radius:22px; }
+[data-lesson-view] .qpic { max-width:100%; border-radius:22px; }
+[data-lesson-view] .folio-art { position:relative; display:block; min-width:0; max-width:100%; padding:0; border:0; border-radius:22px; background:transparent; cursor:zoom-in; }
+[data-lesson-view] .folio-art-qpic { justify-self:center; }
+[data-lesson-view] .folio-art-rowpic { display:inline-block; vertical-align:middle; }
+[data-lesson-view] .folio-art > span { position:absolute; right:8px; bottom:8px; display:grid; place-items:center; width:32px; height:32px; border-radius:50%; background:#fff; color:#2346c4; font-size:20px; line-height:1; }
+[data-lesson-view] .folio-art-rowpic > span { right:0; bottom:4px; width:20px; height:20px; font-size:14px; }
+.folio-art-dialog { margin:auto; padding:16px; width:min(560px,calc(100% - 32px)); max-height:calc(100dvh - 32px); overflow:auto; border:0; border-radius:28px; background:var(--surface); color:var(--ink); }
+.folio-art-dialog[open] { display:grid; gap:12px; justify-items:center; }
+.folio-art-dialog .btn { justify-self:end; }
+.folio-art-dialog img { width:min(100%,480px); max-height:calc(100dvh - 125px); object-fit:contain; border-radius:20px; }
+.folio-art-dialog::backdrop { background:#101a37b8; }
+
+/* объяснение */
+[data-lesson-view] .theory { gap:18px; font-size:17px; line-height:1.55; }
+[data-lesson-view] .theory h3 { font-size:20px; margin:4px 0 0; }
+[data-lesson-view] .theory :is(.box,.cmp-card,.sent,.pair,.tb,.mission,.more-box,ol.steps li) { border-radius:18px; box-shadow:none; }
+[data-lesson-view] .theory :is(.box,.sent,.mission) { padding:16px 18px; }
+[data-lesson-view] .theory .box.rule { background:var(--accent-soft); }
+[data-lesson-view] .theory :is(.lbl,.cardsbox > .lbl) { font-size:15px; font-weight:750; letter-spacing:0; text-transform:none; }
+[data-lesson-view] .theory :is(.exw,summary,.cmp-head,.dlg-head) { min-height:44px; }
+[data-lesson-view] .theory .exw { border-radius:12px; padding:5px 12px; }
+[data-lesson-view] .tbl { border-radius:18px; background:var(--surface); }
+[data-lesson-view] .tbl table { font-size:16px; border-radius:18px; overflow-wrap:anywhere; }
+[data-lesson-view] .tbl :is(td,th) { padding:12px 14px; }
+[data-lesson-view] .tbl caption { padding:14px; background:var(--accent-soft); }
+[data-lesson-view] .tbl:has(.ac-form) td { vertical-align:middle; }
+[data-lesson-view] .theory .exl { padding:0; }
+[data-lesson-view] .cmp-card:is(.blue,.sun,.mint,.rose) .exw, [data-lesson-view] .cardsbox.tip .exw { background:var(--l-surface); }
+[data-lesson-view] .more-box { position:relative; padding:4px 16px; }
+[data-lesson-view] .more-box summary { display:block; padding:12px 28px 12px 0; font-size:16px; line-height:1.35; }
+[data-lesson-view] .more-box summary::after { content:"+"; position:absolute; top:10px; right:18px; font-size:22px; line-height:1.35; }
+[data-lesson-view] .more-box[open] summary::after { content:"−"; }
+[data-lesson-view] .cmp.small .cmp-card { background:var(--surface); }
+[data-lesson-view] .reading .text { padding:18px; border:0; border-radius:20px; font-size:18px; line-height:1.6; }
+[data-lesson-view] .reading .tr { font-size:16px; }
+.ac-practice, .ac-form, .ac-line { min-height:44px; padding:3px 0; border:0; background:none; color:var(--accent); font-weight:800; }
+.ac-form { width:100%; text-align:left; color:var(--ink); }
+.ac-form { overflow-wrap:normal; }
 .ac-form strong { color:var(--accent); font-weight:900; }
 .ac-form[aria-expanded=false]::after { content:"••••"; letter-spacing:.15em; color:var(--accent); }
 .ac-form:hover { text-decoration:underline; }
-.ac-practice { display:block; font-size:14px; padding-inline:0; }
-.player[data-academy-player] .dlg-lines { gap:14px; }
-.player[data-academy-player] .msg .bubble { padding:11px 14px; border-radius:4px 18px 18px; background:var(--surface); }
-.player[data-academy-player] .msg.r .bubble { border-radius:18px 4px 18px 18px; background:var(--accent-soft); }
-.player[data-academy-player] .msg .bubble .es { font-size:17px; line-height:1.45; }
-.player[data-academy-player] .msg .bubble small { margin-top:7px; }
-.ac-line { display:none; grid-column:1/-1; justify-self:start; font-size:13px; margin:2px 0 -7px; padding-inline:0; }
-.hide-tr .ac-line,.hide-tr .bubble.ac-translated small { display:block; }
-.player[data-academy-player] .opt { box-shadow:none; border-radius:15px; }
-.player[data-academy-player] .opt .k { border-radius:50%; }
-.player[data-academy-player] .pfoot .btn { border-radius:24px; box-shadow:none; }
-.result[data-academy-result] .cells { background:var(--accent-soft); border-radius:18px; padding:14px 0; }
-.result[data-academy-result] .cell { border:none; background:transparent; }
-.result[data-academy-result] .goal { border-radius:16px; background:var(--good-soft); border:0; }
-.result[data-academy-result] .btn { border-radius:24px; }
-@media(max-width:400px) {
-  .player[data-academy-player] .wcard .wpic { width:76px; height:76px; }
+.ac-practice { display:block; font-size:15px; }
+.ac-line { display:none; grid-column:1/-1; justify-self:start; margin:0 0 -7px; font-size:14px; }
+.hide-tr .ac-line, .hide-tr .bubble.ac-translated small { display:block; }
+
+/* разговор */
+[data-lesson-view] .dlg-panel { flex-wrap:wrap; gap:8px; padding:6px 0; }
+[data-lesson-view] .dlg-panel :is(.dlg-play,.dlg-tr,.dlg-speed) { height:46px; border-radius:24px; }
+[data-lesson-view] .dlg-play { padding:0 20px; background:var(--accent); color:var(--on-accent); font-size:15px; }
+[data-lesson-view] .dlg-speed button { height:100%; min-width:46px; font-size:14px; }
+[data-lesson-view] .dlg-tr { padding:0 16px; border:0; background:var(--accent-soft); color:var(--accent); font-size:15px; }
+[data-lesson-view] .dlg-tr[aria-pressed=true] { background:var(--accent); color:var(--on-accent); }
+[data-lesson-view] .theory div.dlg-head { min-height:20px; }
+[data-lesson-view] .theory div.dlg-head:not(:has(.dlg-now:not(:empty))) { display:none; }
+[data-lesson-view] .dlg-lines { gap:14px; }
+[data-lesson-view] .mini-dlg { gap:12px; }
+[data-lesson-view] .msg { grid-template-columns:44px minmax(0,1fr); gap:3px 10px; max-width:94%; }
+[data-lesson-view] .msg.r { grid-template-columns:minmax(0,1fr) 44px; }
+[data-lesson-view] .ava { width:44px; height:44px; }
+[data-lesson-view] .msg .who { font-size:14px; font-weight:750; color:var(--muted); }
+[data-lesson-view] .msg .bubble { gap:2px 8px; padding:12px 12px 12px 18px; border:2px solid transparent; border-radius:22px 22px 22px 6px; background:var(--surface); color:var(--ink); }
+[data-lesson-view] .msg.r .bubble { border-radius:22px 22px 6px 22px; background:var(--accent-soft); }
+[data-lesson-view] .mini-dlg .msg .bubble { display:grid; grid-template-columns:minmax(0,1fr) auto; }
+[data-lesson-view] .mini-dlg .bubble .tr { grid-column:1; }
+[data-lesson-view] .msg.gap .bubble { min-width:88px; border:2px dashed var(--line); background:transparent; }
+[data-lesson-view] .msg.on .bubble { border-color:var(--accent); }
+[data-lesson-view] .bubble .es { font-size:18px; font-weight:700; line-height:1.4; padding:0; }
+[data-lesson-view] .bubble small, [data-lesson-view] .conv .bubble .tr { font-size:15px; }
+[data-lesson-view] .lplay { width:44px; height:44px; margin:-8px -6px -8px 0; font-size:14px; }
+
+/* источник задания */
+[data-lesson-view] .srcbox { gap:4px; padding:10px 14px; border:0; border-radius:20px; background:var(--surface); }
+[data-lesson-view] .srcbox .btn.sm { min-height:44px; padding:8px 16px; border-radius:24px; font-size:15px; }
+[data-lesson-view] .srcbox details.src summary { min-height:44px; font-size:15px; font-weight:750; }
+[data-lesson-view] .srcbox .reading .text { padding:0; background:none; font-size:17px; }
+
+/* подвал: кнопка и разбор ответа */
+[data-lesson-view] .pfoot { border:0; background:none; }
+[data-lesson-view] .pfoot .wrap { gap:12px; padding-block:12px 16px; }
+[data-lesson-view] .btn { min-height:54px; border-radius:28px; box-shadow:none; font-size:17px; font-weight:750; line-height:1.25; }
+[data-lesson-view] .btn.good { background:var(--accent); color:var(--on-accent); }
+[data-lesson-view] .btn.ghost { border:2px solid var(--line); background:transparent; }
+[data-lesson-view] .btn.sm { min-height:44px; font-size:15px; }
+[data-lesson-view] .btn:active:not(:disabled) { transform:scale(.985); }
+[data-lesson-view] .pfoot .two { display:flex; gap:10px; }
+[data-lesson-view] .pfoot .two .btn { flex:1 1 0; padding-inline:16px; }
+[data-lesson-view] .pfoot .fb { max-height:max(96px,34dvh); padding:16px 20px; border-radius:22px; background:var(--sunken); line-height:1.45; }
+[data-lesson-view] .pfoot.good .fb { background:var(--good-soft); }
+[data-lesson-view] .pfoot.bad .fb { background:var(--bad-soft); }
+[data-lesson-view] .pfoot.almost .fb { background:var(--sun-soft); }
+[data-lesson-view] .fb h3 { font:600 19px/1.3 var(--display); }
+[data-lesson-view] .fb .ex { font-size:16px; color:var(--ink); }
+[data-lesson-view] .fb .ans { font-size:17px; }
+
+/* итог */
+.result { gap:0; justify-items:stretch; }
+.result :is(.rtop,.rbody) { display:grid; gap:14px; justify-items:center; min-width:0; }
+.result .rbody > * { width:100%; }
+.result h2 { font-size:clamp(26px,4vw,36px); text-wrap:balance; }
+.result .rtop p { margin:0; font-size:17px; color:var(--ink); }
+.result .medal { font-size:64px; line-height:1.1; }
+.result .stars-big { color:var(--stage-key); }
+.result .cell { padding:0; border:0; background:none; }
+.result .cell b { font-size:26px; }
+.result .cell span { font-size:15px; color:inherit; font-weight:600; }
+.result .panel { border:0; border-radius:20px; box-shadow:none; padding:18px; text-align:left; }
+.result .panel.goal { background:var(--good-soft); }
+.result .btn { min-height:54px; border-radius:28px; box-shadow:none; font-size:17px; }
+.result .btn.ghost { border:2px solid var(--line); background:transparent; }
+.result .btn.sm { width:auto; min-height:44px; font-size:15px; }
+
+/* ---------- «Сцена»: телефон и планшет */
+@media (max-width:999px) {
+  /* Синий фон самого плеера закрывает и вырез экрана, и оттягивание прокрутки сверху. */
+  .player[data-lesson-view] { background:linear-gradient(var(--stage),var(--stage)) top/100% 45% no-repeat,var(--bg); }
+  [data-lesson-view] .ptop { background:var(--stage); color:#fff; }
+  [data-lesson-view] .ptop .bar { background:#ffffff33; }
+  [data-lesson-view] .ptop .bar i { background:var(--stage-key); }
+  [data-lesson-view] .ptop :focus-visible, [data-lesson-view] .prompt :focus-visible { outline-color:var(--stage-key); }
+  [data-lesson-view] .ptop .linkbtn { color:var(--stage-key); }
+  [data-lesson-view] .pbody { background:var(--bg); }
+  [data-lesson-view] .pbody .wrap { display:flex; flex-direction:column; gap:0; max-width:none; min-height:100%; padding:0; }
+  [data-lesson-view] :is(.prompt,.answers), [data-lesson-view] .pfoot .wrap, [data-lesson-view] .ptop :is(.pctx,.presume), .result :is(.rtop,.rbody) { max-width:none; padding-inline:max(20px,calc(50% - 320px)); }
+  [data-lesson-view] .prompt, .result .rtop {
+    --ink:#fff; --muted:#c8d4ee; --accent:var(--stage-key); --on-accent:#112c59; --accent-soft:#ffffff24; --line:#ffffff4d; --surface:#ffffff1c; --sunken:#ffffff1c;
+    background:var(--stage); color:#fff; border-radius:0 0 32px 32px;
+  }
+  [data-lesson-view] .prompt { flex:none; min-height:34dvh; padding-block:14px 30px; align-content:center; }
+  [data-lesson-view] .prompt:last-child { flex:1 0 auto; }
+  [data-lesson-view=match] .prompt, [data-lesson-view=chatlog] .prompt, [data-lesson-view=theory] .prompt:not(:last-child) { min-height:0; padding-top:10px; }
+  [data-lesson-view]:is([data-lesson-view=write],[data-lesson-view=compose],[data-lesson-view=mf],[data-lesson-view=sort],[data-lesson-view=build]) .prompt { min-height:24dvh; }
+  [data-lesson-view] .answers { padding-block:20px 16px; }
+  [data-lesson-view] .pfoot { background:var(--bg); }
+  [data-lesson-view] .prompt > :is(.kicker,h2,.q,.slead):not(.x) { text-align:start; }
+  [data-lesson-view] .prompt:has(> .listen:not(.off)) { justify-items:center; }
+  [data-lesson-view] .prompt:has(> .listen:not(.off)) > :is(.kicker,.q) { text-align:center; }
+  [data-lesson-view] .prompt:has(> .listen:not(.off)) > :is(.srcbox,.conv,.mini-dlg) { width:100%; }
+  /* светлые вставки на сцене — обычные цвета темы */
+  [data-lesson-view] .prompt :is(.bubble,.scard,.srcbox:has(details[open]),.listen.off) {
+    --ink:var(--l-ink); --muted:var(--l-muted); --accent:var(--l-accent); --on-accent:var(--l-on-accent); --accent-soft:var(--l-accent-soft); --line:var(--l-line); --surface:var(--l-surface); --sunken:var(--l-sunken);
+    background:var(--l-surface); color:var(--l-ink);
+  }
+  [data-lesson-view] .prompt .srcbox:has(details[open]) .bubble { background:var(--l-sunken); }
+  [data-lesson-view] .prompt .srcbox:has(details[open]) .msg.r .bubble { background:var(--l-accent-soft); }
+  [data-lesson-view] .prompt .msg.gap .bubble { background:transparent; color:#fff; border-color:#ffffff80; }
+  [data-lesson-view] .prompt .srcbox .btn { color:var(--ink); }
+  [data-lesson-view] .pic { max-height:min(34dvh,340px); }
+  [data-lesson-view] .qpic { width:min(150px,20dvh); height:min(150px,20dvh); }
+  .wrap.result { max-width:none; min-height:100dvh; padding:0; align-content:start; }
+  .result .rtop { padding-block:calc(28px + env(safe-area-inset-top,0px)) 32px; }
+  .result .rbody { padding-block:22px 32px; }
 }
+@media (min-width:560px) and (max-width:999px) {
+  [data-lesson-view] .prompt .q { font-size:26px; }
+  [data-lesson-view] .slead { font-size:23px; }
+  [data-lesson-view] .answers { padding-top:28px; }
+  [data-lesson-view] .pfoot .wrap { padding-bottom:28px; }
+}
+@media (min-width:561px) { [data-lesson-view] .cmp.big .cmp-row.n3 > :last-child { grid-column:1/-1; } }
+@media (max-width:379px) {
+  [data-lesson-view] .chars { gap:4px; }
+  [data-lesson-view] .chars button { flex-basis:34px; min-width:34px; }
+  [data-lesson-view] .dlg-tr { margin-left:0; }
+}
+@media (max-width:559px) {
+  [data-lesson-view] .opts.grid2 { grid-template-columns:minmax(0,1fr); }
+  [data-lesson-view] .sgroups { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+/* Низкий экран и открытая клавиатура: поле задания не держит высоту, иначе ответ уходит под прокрутку. */
+@media (max-width:999px) and (max-height:700px) {
+  [data-lesson-view][data-lesson-view] .prompt { min-height:0; gap:10px; padding-block:6px 20px; }
+  [data-lesson-view] .prompt .q { font-size:20px; }
+  [data-lesson-view] .play.big { width:68px; height:68px; font-size:26px; }
+  [data-lesson-view] .answers { padding-block:14px 10px; gap:12px; }
+  [data-lesson-view] .opt { min-height:56px; padding-block:7px; }
+  [data-lesson-view] .pfoot .wrap { gap:8px; padding-block:8px 10px; }
+  [data-lesson-view] .pfoot .fb { max-height:max(72px,calc(33dvh - 80px)); padding:10px 16px; }
+  [data-lesson-view] .btn { min-height:48px; }
+}
+
+/* ---------- «Карточка»: компьютер */
+@media (min-width:1000px) {
+  /* Карточка и подвал стоят вместе в середине окна. Место под разбор ответа держим заранее, чтобы карточка
+     не прыгала, когда он появится. */
+  .player[data-lesson-view] { grid-template-rows:auto minmax(12px,1fr) minmax(0,auto) minmax(150px,auto) minmax(12px,1fr); }
+  .player[data-lesson-view]:is([data-lesson-view=word],[data-lesson-view=theory],[data-lesson-view=intro],[data-lesson-view=chatlog]) { grid-template-rows:auto minmax(12px,1fr) minmax(0,auto) auto minmax(12px,1fr); }
+  [data-lesson-view] .pbody { grid-row:3; padding:6px 24px; scrollbar-width:thin; scrollbar-gutter:stable both-edges; }
+  [data-lesson-view] .pfoot { grid-row:4; }
+  [data-lesson-view] .ptop .bar { background:color-mix(in srgb,var(--line) 70%,var(--sunken)); }
+  [data-lesson-view] .pbody .wrap {
+    width:100%; max-width:760px; gap:26px; padding:36px 40px; border-radius:28px; background:var(--l-surface); box-shadow:0 10px 34px rgb(24 32 61 / .08);
+    --surface:var(--l-bg); --bg:var(--l-surface);
+  }
+  [data-lesson-view] .pfoot .wrap { max-width:760px; padding:16px 0; }
+  [data-lesson-view] .prompt .q { font-size:28px; }
+  [data-lesson-view] .slead { font-size:22px; }
+  [data-lesson-view] :is(.opt.right,.opt.wrong) .k { color:var(--l-surface); }
+  [data-lesson-view] .prompt:has(> .listen:not(.off)) { justify-items:center; text-align:center; }
+  [data-lesson-view] .prompt:has(> .listen:not(.off)) .q { justify-content:center; }
+  [data-lesson-view] .opts.grid2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  [data-lesson-view] .opts.grid3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  [data-lesson-view] .opts.grid3 .opt { padding-inline:14px; gap:10px; }
+  [data-lesson-view] .msg:not(.r) .bubble { background:var(--l-sunken); }
+  [data-lesson-view] .msg.gap .bubble { background:transparent; }
+  [data-lesson-view=word] .pbody .wrap { grid-template-columns:280px minmax(0,1fr); gap:36px; align-items:center; }
+  [data-lesson-view=word] .pic { width:280px; }
+  [data-lesson-view=word] .emo { font-size:128px; }
+  /* источник рядом с вопросом */
+  [data-lesson-view] .pbody .wrap:has(> .prompt > .srcbox) { max-width:1080px; grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-rows:repeat(9,auto) 1fr; gap:0 36px; }
+  [data-lesson-view]:has(.prompt > .srcbox) .pfoot .wrap { max-width:1080px; }
+  [data-lesson-view] .prompt:has(> .srcbox) { display:contents; }
+  [data-lesson-view] .prompt:has(> .srcbox) > * { grid-column:1; margin-bottom:16px; }
+  [data-lesson-view] .prompt:has(> .srcbox) > .srcbox { grid-column:2; grid-row:1/11; align-self:start; position:sticky; top:0; margin:0; padding:16px 18px; }
+  [data-lesson-view] .prompt:has(> .srcbox) .q { font-size:24px; }
+  [data-lesson-view] .wrap:has(> .prompt > .srcbox) > .answers { grid-column:1; }
+  [data-lesson-view] .wrap:has(> .prompt > .srcbox) .opts { grid-template-columns:minmax(0,1fr); }
+  [data-lesson-view] .srcbox details.src[open] { max-height:calc(100dvh - 430px); min-height:180px; scrollbar-width:thin; }
+  .wrap.result { max-width:760px; margin-block:max(24px,6dvh); padding:40px; gap:26px; border-radius:28px; background:var(--surface); box-shadow:0 10px 34px rgb(24 32 61 / .08); }
+  .result .stars-big { color:var(--sun); }
+}
+@media (min-width:1000px) and (max-height:700px) {
+  [data-lesson-view] .pbody .wrap { padding-block:24px; gap:18px; }
+  .player[data-lesson-view] { grid-template-rows:auto minmax(4px,1fr) minmax(0,auto) minmax(110px,auto) minmax(4px,1fr); }
+}
+
+@media (hover:hover) {
+  [data-lesson-view] :is(.opt,.mt,.tok,.sg):not(:disabled):hover { border-color:var(--accent); }
+  [data-lesson-view] .btn:not(:disabled):hover { filter:brightness(.96); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  [data-lesson-view] .fb h3 { animation:stage-appear .16s ease-out both; }
+  [data-lesson-view] :is(.opt,.btn,.mt) { transition:transform .12s ease-out,border-color .12s; }
+  [data-lesson-view] :is(.opt,.mt):active:not(:disabled) { transform:scale(.985); }
+}
+@keyframes stage-appear { from { transform:translateY(3px); opacity:.7; } to { transform:none; opacity:1; } }
 /* самостоятельные уроки грамматики */
 .grammar-section { margin: 20px 0; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
 .grammar-section h3 { margin: 0 0 12px; }
@@ -3384,7 +3501,7 @@ function say(text, { slow = false, queue = false, pitch = 1, voice = null } = {}
   } catch (e) {}
 }
 const playBtn = (text, cls = "") => `<button class="play ${cls}" data-say="${esc(text)}" ${grammarRecordingId(text) ? 'title="ElevenLabs · Daniel"' : ""} aria-label="Послушать">▶</button>`;
-const slowBtn = text => `<button class="play slow" data-slow data-say="${esc(text)}" aria-label="Послушать медленно">🐢</button>`;
+const slowBtn = text => `<button class="play slow" data-slow data-say="${esc(text)}" aria-label="Медленно — послушать ещё раз">Медленно</button>`;
 
 /* ================================================================ диалог (общий компонент для всех уровней) */
 // Блок урока {t: "dialogue", title, hidden, cast: {имя: {v: голос, g: пол}}, lines: [[имя, es, ru, озвучка]]}.
@@ -3403,7 +3520,8 @@ const avaHTML = slug => `<span class="ava" aria-hidden="true">${AVATARS[slug] ? 
 function dialogueHTML(b, sel = false) {
   const names = [...new Set(b.lines.map(l => l[0]))];
   return `<section class="dlg hide-tr${sel ? " sel" : ""}" data-dlg>
-    <button class="dlg-head" data-dlg-pick aria-pressed="${sel}"><span class="ttl">${b.title || "Диалог"}</span><span class="dlg-now" aria-live="polite"></span></button>
+    ${b.titled ? `<div class="dlg-head"><span class="dlg-now" aria-live="polite"></span></div>`   // название — в верхней части экрана, выбирать не из чего
+      : `<button class="dlg-head" data-dlg-pick aria-pressed="${sel}"><span class="ttl">${b.title || "Диалог"}</span><span class="dlg-now" aria-live="polite"></span></button>`}
     <div ${b.hidden ? "hidden data-hidden-text " : ""}class="dlg-lines">${b.lines.map(([who, es, ru, sp], k) => {
       const c = b.cast?.[who] || { v: "", g: "f", a: "" }, n = names.indexOf(who);
       return `<div class="msg t${n % 4}${n % 2 ? " r" : ""}" data-say-line="${esc(sp)}" data-voice="${esc(c.v)}" data-g="${c.g}">
@@ -4405,7 +4523,8 @@ function srcPanel(st) {
       ${done && b.t === "dialogue" ? `<button class="btn ghost sm" data-src-tr aria-pressed="false">Перевод</button>` : ""}
     </details></aside>`;
 }
-const WIDE = matchMedia?.("(min-width: 900px)"), SHORT = matchMedia?.("(max-height: 699px)");
+// Тот же порог, что у вида «Карточка» в styles/lesson_stage.css: рядом с вопросом источник стоит только там.
+const WIDE = matchMedia?.("(min-width: 1000px)"), SHORT = matchMedia?.("(max-height: 699px)");
 
 /* ================================================================ звук в заданиях на слух */
 // Задание на слух нельзя засчитать, если его нельзя послушать. Нет записи и испанского голоса, запись не загрузилась
@@ -6703,14 +6822,14 @@ function placementResult({ scope, score, passed, review }) {
   const label = scope.whole ? "Уровень " : "Тема ";
   const next = LESSONS.findIndex((_, i) => i > scope.targets.at(-1) && !isDone(i));
   return `<div class="wrap result">
-    <span class="eyebrow">${label}${scope.whole ? scope.key : topicNumber(scope.units[0])} · Проверка знаний</span>
+    <div class="rtop"><span class="eyebrow">${label}${scope.whole ? scope.key : topicNumber(scope.units[0])} · Проверка знаний</span>
     <h2>${passed ? "Тест сдан" : "Попробуйте ещё раз"}</h2>
     <p class="verdict">${Number((score * 100).toFixed(1))} % · нужно ${PASS * 100} %</p>
-    <p>${passed ? (scope.whole ? "Уровень зачтён по тесту. Экзамен и аудирование можно подтвердить отдельно." : "Уроки зачтены. Их можно пройти в любое время.") : "Прогресс не изменился. Можно повторить материал или пересдать тест."}</p>
+    <p>${passed ? (scope.whole ? "Уровень зачтён по тесту. Экзамен и аудирование можно подтвердить отдельно." : "Уроки зачтены. Их можно пройти в любое время.") : "Прогресс не изменился. Можно повторить материал или пересдать тест."}</p></div><div class="rbody">
     ${passed && next >= 0 && isOpen(next) ? `<button class="btn wide" data-lesson="${next}">Продолжить ${levelOf(next)} · ${esc(LESSONS[next].title)}</button>` : ""}
     ${!passed ? `<button class="btn wide" data-placement="${scope.key}">Пересдать тест</button>` : ""}
     <button class="btn ghost wide" data-placement-map="${scope.units[0]}">На карту ${scope.level}</button>
-    ${review.length ? `<h3>Что повторить</h3>${review.map(n => `<button class="btn ghost wide" data-placement-map="${n}">${topicNumber(n)}. ${esc(COURSE.units.find(u => u.number === n).title)}</button>`).join("")}` : ""}
+    ${review.length ? `<h3>Что повторить</h3>${review.map(n => `<button class="btn ghost wide" data-placement-map="${n}">${topicNumber(n)}. ${esc(COURSE.units.find(u => u.number === n).title)}</button>`).join("")}` : ""}</div>
   </div>`;
 }
 
@@ -6890,13 +7009,15 @@ const compareHTML = b => `<div class="cmp ${b.style === "small" ? "small" : "big
 // Пункты с эмодзи — шкала: значок на линии, мысль и плитки примеров рядом.
 const stepsHTML = st => `<ol class="tline">${st.map(c => `<li${c.icon ? "" : ' class="noicon"'}><span class="ti" aria-hidden="true">${c.icon ? esc(c.icon) : ""}</span><div class="tb">${c.html ? `<span>${c.html}</span>` : ""}${pairsHTML(c.pairs)}${exChips(c.ex)}</div></li>`).join("")}</ol>`;
 function blockHTML(b) {
-  const box = (cls, lbl, html) => `<div class="box ${cls}"><span class="lbl">${lbl}</span>${html}</div>`;
+  // titled: подпись или название блока уже стоит в верхней части экрана (theoryStage).
+  const lbl = text => b.titled ? "" : `<span class="lbl">${text}</span>`;
+  const box = (cls, text, html) => `<div class="box ${cls}">${lbl(text)}${html}</div>`;
   switch (b.t) {
     case "text": return b.items ? stepsOl(b.items) : b.cards ? cardsHTML(b.cards) : `<p>${b.html}</p>`;
     case "header": return `<h3>${b.html}</h3>`;
     case "rule": return b.items ? box("rule", "Правило", stepsOl(b.items)) : box("rule", "Правило", b.html);
-    case "tip": return b.items ? `<div class="cardsbox tip"><span class="lbl">💡 Подсказка</span>${stepsOl(b.items)}</div>` : b.cards ? `<div class="cardsbox tip"><span class="lbl">💡 Подсказка</span>${cardsHTML(b.cards)}</div>` : box("tip", "Подсказка", b.html);
-    case "note": return b.items ? `<div class="cardsbox"><span class="lbl">👀 Обратите внимание</span>${stepsOl(b.items)}</div>` : b.cards ? `<div class="cardsbox"><span class="lbl">👀 Обратите внимание</span>${cardsHTML(b.cards)}</div>` : box("note", "Обратите внимание", b.html);
+    case "tip": return b.items ? `<div class="cardsbox tip">${lbl("💡 Подсказка")}${stepsOl(b.items)}</div>` : b.cards ? `<div class="cardsbox tip">${lbl("💡 Подсказка")}${cardsHTML(b.cards)}</div>` : box("tip", "Подсказка", b.html);
+    case "note": return b.items ? `<div class="cardsbox">${lbl("👀 Обратите внимание")}${stepsOl(b.items)}</div>` : b.cards ? `<div class="cardsbox">${lbl("👀 Обратите внимание")}${cardsHTML(b.cards)}</div>` : box("note", "Обратите внимание", b.html);
     case "latam": return box("latam", "🌎 В Латинской Америке", b.html);
     case "culture": return box("culture", "Культура", b.html);
     case "task": return box("task", "Задание", b.html);
@@ -6916,14 +7037,14 @@ function blockHTML(b) {
       return `<div class="tbl"><table><caption>${b.title || `${esc(b.verb)}${b.ru ? " — " + b.ru : ""}`}${practice ? '<button class="ac-practice" data-practice>Скрыть формы</button>' : ""}</caption>${b.forms.map((f, k) => `<tr><td class="muted">${who[k]}</td><td class="es">${form(f)}</td><td style="width:44px">${playBtn(f)}</td></tr>`).join("")}</table></div>`;
     }
     case "dialogue": return dialogueHTML(b);
-    case "reading": return `<div class="reading hide-tr" data-dlg><div class="row"><span class="ttl es">${b.title || "Текст"}</span>
+    case "reading": return `<div class="reading hide-tr" data-dlg><div class="row">${b.titled ? "" : `<span class="ttl es">${b.title || "Текст"}</span>`}
         <span class="row" style="gap:8px">${playBtn(b.say)}<button class="btn ghost sm" data-toggle-tr>Перевод</button></span></div>
         <div class="text">${b.html}</div>${b.tr ? `<div class="tr">${b.tr}</div>` : ""}</div>`;
   }
   return "";
 }
 
-// Карточка слова: картинка (рядом или над словом — по типу слова) или значок, слово, транскрипция, «Слушать» и
+// Карточка слова: картинка или значок (wordArt — в верхней части экрана), слово, транскрипция, «Слушать» и
 // «Медленно», перевод. «На заметку» — только важное (noteMain), остальное свёрнуто в «Подробнее» (noteMore).
 // ECD 2.0: only real A0/A1 lessons and their results; other study modes retain their UI.
 function courseFolio(session = S) {
@@ -6942,18 +7063,13 @@ function questionPic(es) {
   return courseFolio() && w?.img ? folioArtwork(w.img, "qpic") : wordPic(es);
 }
 
+const wordArt = w => w.img ? folioArtwork(w.img, "pic", w.es) : `<span class="emo" aria-hidden="true">${esc(w.emoji)}</span>`;
 function wordCard(w) {
-  const compact = w.img && !w.imgBig && ["noun", "adj", "word", "num"].includes(w.pos) && w.es.length <= 20;
-  const kind = !w.img ? "emo" : compact ? "compact" : "big";
   const more = w.noteMore || [];
   const pilot = courseFolio();
-  const artwork = cls => folioArtwork(w.img, cls, w.es);
-  return `<div class="wcard ${kind}">
-    ${kind === "big" ? artwork("pic") : ""}
-    <div class="whead">${kind === "compact" ? artwork("wpic") : kind === "emo" ? `<span class="emo" aria-hidden="true">${esc(w.emoji)}</span>` : ""}
-      <div class="wbody"><span class="word${w.es.length > 18 ? " long" : ""}">${esc(w.es).replace(/\//g, "/<wbr>")}</span>${w.pron ? `<span class="pron">[${esc(w.pron)}]</span>` : ""}
-      </div></div>
-    ${canSay(w.say) ? `<div class="aud"><button data-say="${esc(w.say)}" aria-label="${pilot ? "Слушать — послушать" : "Послушать"}">▶ Слушать</button><button data-slow data-say="${esc(w.say)}" aria-label="${pilot ? "Медленно — послушать медленно" : "Послушать медленно"}">🐢 Медленно</button></div>` : ""}
+  return `<div class="wcard">
+    <div class="wbody"><span class="word${w.es.length > 18 ? " long" : ""}">${esc(w.es).replace(/\//g, "/<wbr>")}</span>${w.pron ? `<span class="pron">[${esc(w.pron)}]</span>` : ""}</div>
+    ${canSay(w.say) ? `<div class="aud"><button data-say="${esc(w.say)}" aria-label="${pilot ? "Слушать — послушать" : "Послушать"}">▶ Слушать</button><button data-slow data-say="${esc(w.say)}" aria-label="${pilot ? "Медленно — послушать медленно" : "Послушать медленно"}">Медленно</button></div>` : ""}
     ${S?.kind === "lesson" ? `<details class="ac-translation" open><summary>Перевод</summary><div class="tr">${esc(w.ru)}</div></details>` : `<div class="tr">${esc(w.ru)}</div>`}
     ${w.ex?.length ? `<div class="sec"><b>Пример</b><div lang="es">${esc(w.ex[0][0])}</div><div>${esc(w.ex[0][1])}</div></div>` : ""}
     ${w.noteMain ? `<div class="sec trap"><b>На заметку</b><div>${w.noteMain}</div></div>` : ""}
@@ -6961,20 +7077,50 @@ function wordCard(w) {
   </div>`;
 }
 
+// Экран урока — две части: сверху задание (.prompt), под ним ответ или объяснение (.answers). На телефоне и планшете
+// верхняя часть — тёмная сцена, на компьютере обе части лежат на одной карточке (styles/lesson_stage.css).
+const stage = (ask, body = "") => `<div class="prompt">${ask}</div>${body ? `<div class="answers">${body}</div>` : ""}`;
+
+// Объяснение: в верхнюю часть уходят подпись, название и короткая вводная фраза, остальное остаётся ниже.
+const THEORY_LABELS = { rule: "Правило", tip: "Подсказка", note: "Обратите внимание", culture: "Культура", dialogue: "Разговор", reading: "Чтение",
+  mission: "Миссия", cando: "Теперь вы умеете", examples: "Примеры", conjugation: "Формы глагола" };
+function theoryStage(blocks) {
+  let [b, ...rest] = blocks, title = "", lead = "";
+  const plainText = h => String(h || "").replace(/<[^>]*>/g, ""), plain = h => plainText(h).length;
+  const later = !["dialogue", "reading"].includes(b.t) && ["text", "header"].includes(b.t) ? rest.find(x => ["dialogue", "reading"].includes(x.t)) : null;
+  const label = THEORY_LABELS[(later || (b.t === "header" && rest[0]) || b).t] || "Объяснение";
+  if (b.t === "header") { title = b.html; b = null; }
+  else if (b.t === "mission") { title = b.title || ""; lead = b.html; b = null; }
+  else if (b.title && ["dialogue", "reading", "table", "compare", "examples"].includes(b.t) && !(b.t === "dialogue" && rest.some(x => x.t === "dialogue"))) {
+    title = b.title; b = b.t === "dialogue" ? { ...b, titled: true } : { ...b, title: "", titled: true };
+  } else if (["text", "tip", "note", "rule"].includes(b.t) && !b.items) {
+    // Соседние фразы без примеров держим вместе: абзац урока разбит на карточки по предложениям.
+    const cards = [...(b.cards || [b])];
+    while (cards[0]?.html && !cards[0].pairs?.length && !cards[0].ex?.length && plain(lead) + plain(cards[0].html) <= 190) {
+      const next = cards.shift().html, stop = lead && /[\p{L}\d»)]$/u.test(plainText(lead)) && /^[«"¿¡]?\p{Lu}/u.test(plainText(next));
+      lead += `${stop ? "." : ""}${lead ? " " : ""}${next}`;
+    }
+    if (lead) b = cards.length ? { ...b, cards } : null;
+  }
+  const own = b && THEORY_LABELS[b.t] === label && !["dialogue", "reading"].includes(b.t);
+  const body = b || rest.length ? theoryHTML([...(b ? [own ? { ...b, titled: true } : b] : []), ...rest]) : "";
+  return stage(`<span class="kicker">${label}</span>${title ? `<h2>${title}</h2>` : ""}${lead ? `<div class="theory slead"><p>${lead}</p></div>` : ""}`, body);
+}
+
 function stepBody(st) {
   const L = S.kind === "lesson" ? LESSONS[S.li] : null;
   switch (st.type) {
     case "intro": {
-      return `<span class="kicker">Урок ${lessonNumber(L)} · Тема ${topicNumber(L.unit)}</span><h2>${esc(L.title)}</h2>
-        <div class="theory leadin">${st.lead.map(blockHTML).join("")}</div>`;
+      return stage(`<span class="kicker">Урок ${lessonNumber(L)} · Тема ${topicNumber(L.unit)}</span><h2>${esc(L.title)}</h2>`,
+        `<div class="theory leadin">${st.lead.map(blockHTML).join("")}</div>`);
     }
-    case "word": return `<span class="kicker">Новое слово${st.portionSize>1?` · ${st.within} из ${st.portionSize}`:""}</span>${wordCard(st.word)}`;
-    case "theory": return theoryHTML(st.blocks);
+    case "word": return stage(wordArt(st.word), `<span class="kicker">Новое слово${st.portionSize>1?` · ${st.within} из ${st.portionSize}`:""}</span>${wordCard(st.word)}`);
+    case "theory": return theoryStage(st.blocks);
     case "mc": {
       const s = S.state, locked = s.result ? "locked" : "";
       let prompt;
-      if (st.mode === "quiz") prompt = `${srcPanel(st)}<span class="kicker">Тест</span><div class="q" style="font-family:var(--body);font-weight:700;font-size:20px">${esc(st.q)}</div>`;
-      else if (st.mode === "ex") prompt = `<span class="kicker">${st.title || "Упражнение"}</span><div class="q" style="font-family:var(--body);font-weight:700;font-size:20px">${st.q}</div>`;
+      if (st.mode === "quiz") prompt = `${srcPanel(st)}<span class="kicker">Тест</span><div class="q qtext">${esc(st.q)}</div>`;
+      else if (st.mode === "ex") prompt = `<span class="kicker">${st.title || "Упражнение"}</span><div class="q qtext">${st.q}</div>`;
       else if (st.mode === "rec") prompt = `<span class="kicker">Что значит</span><div class="q"><span>${esc(st.word.emoji)} ${esc(st.word.es)}</span>${playBtn(st.say)}</div>`;
       else if (st.mode === "prod") prompt = `<span class="kicker">Как по-испански</span><div class="q">${esc(st.word.ru)}</div>`;
       else if (st.mode === "choose") prompt = `${srcPanel(st)}${kickerOf(st, st.say ? "Послушайте и выберите" : st.lines?.length ? "Что ответить?" : "Выберите ответ")}
@@ -6982,70 +7128,68 @@ function stepBody(st) {
         ${st.say ? listenHTML(st.say) : ""}
         ${st.q && !st.lines?.length ? `<div class="q qtext">${st.q}</div>` : ""}`;
       else prompt = `<span class="kicker">Послушайте и выберите</span><div class="listen"><div class="row2">${playBtn(st.say, "big")}${slowBtn(st.say)}</div></div>`;
-      if (st.mode === "choose" && st.say && !audioOK(st) && !s.result) return `<div class="prompt">${prompt}</div>`;   // без звука варианты не показываем: угадывать нечего
-      const long = (st.plain || st.options).some(o => o.length > 24);
-      return `<div class="prompt">${prompt}</div>
-        <div class="opts ${long ? "" : "grid2"} ${locked}" role="group">${st.options.map((o, k) => {
+      if (st.mode === "choose" && st.say && !audioOK(st) && !s.result) return stage(prompt);   // без звука варианты не показываем: угадывать нечего
+      // Колонки — только когда ряд выходит полным: три коротких варианта в ряд, два или четыре — парами.
+      const n = st.options.length, len = Math.max(...(st.plain || st.options).map(o => o.length));
+      const cols = n === 3 && len <= 14 ? "grid3" : n % 2 === 0 && len <= 24 ? "grid2" : "";
+      return stage(prompt, `<div class="opts ${cols} ${locked}" role="group">${st.options.map((o, k) => {
           let cls = "";
           if (s.result) cls = k === st.correct ? "right" : k === s.pick ? "wrong" : "";
           const mark = s.result && k === st.correct ? "✓" : s.result && k === s.pick ? "✗" : k + 1;
           return `<button class="opt ${cls}" data-opt="${k}" aria-pressed="${s.pick === k}" ${s.result ? "disabled" : ""}><span class="k">${mark}</span><span>${st.html ? o : esc(o)}</span></button>`;
-        }).join("")}</div>`;
+        }).join("")}</div>`);
     }
     case "build": {
       const s = S.state;
-      return `<div class="prompt">${srcPanel(st)}${kickerOf(st, "Соберите фразу")}${convHTML(st)}<div class="q" style="font-size:19px">${st.task || esc(st.ru)}</div></div>
-        <div class="answer-line">${(s.cands?.[0] || tokens(st)).slice(0, s.n).map(w => `<span class="tok">${esc(w)}</span>`).join("")}</div>
-        <div class="bank">${s.tiles.map((t, k) => `<button class="tok ${s.used[k] ? "used" : ""} ${s.flash === k ? "bad" : ""} ${s.hint === k ? "hint" : ""}" data-pick="${k}" ${s.result || s.used[k] ? "disabled" : ""}>${esc(t)}</button>`).join("")}</div>`;
+      return stage(`${srcPanel(st)}${kickerOf(st, "Соберите фразу")}${convHTML(st)}<div class="q qtext">${st.task || esc(st.ru)}</div>`,
+        `<div class="answer-line">${(s.cands?.[0] || tokens(st)).slice(0, s.n).map(w => `<span class="tok">${esc(w)}</span>`).join("")}</div>
+        <div class="bank">${s.tiles.map((t, k) => `<button class="tok ${s.used[k] ? "used" : ""} ${s.flash === k ? "bad" : ""} ${s.hint === k ? "hint" : ""}" data-pick="${k}" ${s.result || s.used[k] ? "disabled" : ""}>${esc(t)}</button>`).join("")}</div>`);
     }
     case "mf":
-      if (!st.noaudioUsed && !audioOK(st) && !S.state.result) return `<div class="prompt"><span class="kicker">Мастер фраз</span>${listenHTML(st.es)}</div>`;
-      return `<div class="prompt"><span class="kicker">${st.noaudioUsed ? "🔇 Без звука · " : ""}Мастер фраз</span>${st.noaudioUsed ? `<div class="q qtext">Соберите по-испански: ${esc(st.ru)}</div>` : ""}</div>
-        ${st.noaudioUsed ? "" : `<div class="listen"><div class="row2">${playBtn(st.es, "big")}${slowBtn(st.es)}</div></div>`}
-        ${mfSlots(st, S.state)}
-        ${S.state.result ? "" : `<input class="field letter" id="letter" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Первая буква слова" aria-label="Первая буква следующего слова">`}`;
+      if (!st.noaudioUsed && !audioOK(st) && !S.state.result) return stage(`<span class="kicker">Мастер фраз</span>${listenHTML(st.es)}`);
+      return stage(`<span class="kicker">${st.noaudioUsed ? "🔇 Без звука · " : ""}Мастер фраз</span>${st.noaudioUsed ? `<div class="q qtext">Соберите по-испански: ${esc(st.ru)}</div>` : `<div class="listen"><div class="row2">${playBtn(st.es, "big")}${slowBtn(st.es)}</div></div>`}`,
+        `${mfSlots(st, S.state)}
+        ${S.state.result ? "" : `<input class="field letter" id="letter" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Первая буква слова" aria-label="Первая буква следующего слова">`}`);
     case "write": {
       const s = S.state, done = !!s.result, cls = done ? (s.result === "good" ? "right" : ["helped", "partial"].includes(s.result) ? "almost" : "wrong") : s.flash ? "wrong" : "";
       const chars = ["á", "é", "í", "ó", "ú", "ü", "ñ"];
       const head = `${srcPanel(st)}${kickerOf(st, st.say ? "Послушайте и напишите" : "Напишите")}${st.img ? questionPic(st.img) : ""}${convHTML(st)}
           ${st.say ? listenHTML(st.say) : ""}
           ${st.q ? `<div class="q qtext">${st.q}</div>` : ""}`;
-      if (st.say && !audioOK(st) && !done) return `<div class="prompt">${head}</div>`;
-      return `<div class="prompt">${head}</div>
-        <div class="wbox"><input class="field wfield ${cls}" id="wans" type="text" value="${esc(s.value || "")}" ${done ? "disabled" : ""}
+      if (st.say && !audioOK(st) && !done) return stage(head);
+      return stage(head, `<div class="wbox"><input class="field wfield ${cls}" id="wans" type="text" value="${esc(s.value || "")}" ${done ? "disabled" : ""}
             autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="es" enterkeyhint="done"
             ${st.as ? `inputmode="${{ phone: "tel", number: "numeric" }[st.as] || "decimal"}"` : ""}
             placeholder="${esc(st.format || "Ответ")}" aria-label="${esc(st.format || "Ответ")}">
           ${done || !st.chars ? "" : `<div class="chars" role="group" aria-label="Испанские буквы">${chars.map(c => `<button type="button" data-wchar="${c}" aria-label="Вставить ${c}">${c}</button>`).join("")}</div>`}
           ${s.why && !done ? `<div class="wwhy" role="status">${whyHTML(s.why)} Попробуйте ещё раз.</div>${ruleHTML(st)}` : ""}
-          ${done ? "" : writeHintHTML(st, s)}</div>`;
+          ${done ? "" : writeHintHTML(st, s)}</div>`);
     }
     case "match": {
       const s = S.state, cell = (side, k) => {
         const p = st.pairs[k], ok = s.done.includes(k), sel = s.sel?.side === side && s.sel.k === k, bad = s.bad && s.bad[side] === k;
         return `<button class="mt${ok ? " ok" : ""}${bad ? " bad" : ""}" data-m="${side}:${k}" aria-pressed="${sel}" ${ok || s.result ? "disabled" : ""}>${ok ? "✓ " : bad ? "✗ " : ""}${esc(p[side === "l" ? 0 : 1])}</button>`;
       };
-      return `<div class="prompt">${srcPanel(st)}${kickerOf(st, "Соедините пары")}</div>
-        <div class="match"><div class="mcol">${s.left.map(k => cell("l", k)).join("")}</div><div class="mcol">${s.right.map(k => cell("r", k)).join("")}</div></div>`;
+      return stage(`${srcPanel(st)}${kickerOf(st, "Соедините пары")}`, `<div class="match"><div class="mcol">${s.left.map(k => cell("l", k)).join("")}</div><div class="mcol">${s.right.map(k => cell("r", k)).join("")}</div></div>`);
     }
     case "sort": {
       const s = S.state, cur = s.order[s.k];
-      return `<div class="prompt">${srcPanel(st)}${kickerOf(st, "Распределите по группам")}</div>
-        ${cur && !s.result ? `<div class="scard"><span>${esc(cur[0][0])}</span>${cur[0][1] && canSay(cur[0][1]) ? playBtn(cur[0][1]) : ""}</div><div class="scount" role="status">${s.k + 1} из ${s.order.length}${s.flash != null ? " · ✗ не в эту группу" : ""}</div>` : ""}
-        <div class="sgroups">${st.groups.map(([name], g) => `<button class="sg${s.flash === g ? " bad" : ""}${s.hint === g ? " hint" : ""}" data-sg="${g}" ${s.result ? "disabled" : ""}>
-          <b>${name}${s.hint === g ? " 👈" : ""}</b><span class="sg-items">${s.placed[g].map(x => `<i>${esc(x)}</i>`).join("")}</span></button>`).join("")}</div>`;
+      return stage(`${srcPanel(st)}${kickerOf(st, "Распределите по группам")}
+        ${cur && !s.result ? `<div class="scard"><span>${esc(cur[0][0])}</span>${cur[0][1] && canSay(cur[0][1]) ? playBtn(cur[0][1]) : ""}</div><div class="scount" role="status">${s.k + 1} из ${s.order.length}${s.flash != null ? " · ✗ не в эту группу" : ""}</div>` : ""}`,
+        `<div class="sgroups">${st.groups.map(([name], g) => `<button class="sg${s.flash === g ? " bad" : ""}${s.hint === g ? " hint" : ""}" data-sg="${g}" ${s.result ? "disabled" : ""}>
+          <b>${name}${s.hint === g ? " 👈" : ""}</b><span class="sg-items">${s.placed[g].map(x => `<i>${esc(x)}</i>`).join("")}</span></button>`).join("")}</div>`);
     }
     case "compose":
-      return `<div class="prompt">${srcPanel(st)}${kickerOf(st, "Напишите своими словами")}${convHTML(st)}${st.q ? `<div class="q qtext">${st.q}</div>` : ""}</div>${composeHTML(st)}`;
+      return stage(`${srcPanel(st)}${kickerOf(st, "Напишите своими словами")}${convHTML(st)}${st.q ? `<div class="q qtext">${st.q}</div>` : ""}`, composeHTML(st));
     case "chatlog":
-      return `<div class="prompt"><span class="kicker">💬 ${st.chat.title || "Разговор"} · весь разговор</span></div>${convHTML(st, true)}
-        <p class="muted">Прочитайте разговор целиком. ${(S.chats?.[st.chat.id] || []).some(r => r?.model) ? "Там, где ответ не получился, стоит образец." : "Все ответы — ваши."}</p>`;
+      return stage(`<span class="kicker">💬 ${st.chat.title || "Разговор"} · весь разговор</span>
+        <p class="muted">Прочитайте разговор целиком. ${(S.chats?.[st.chat.id] || []).some(r => r?.model) ? "Там, где ответ не получился, стоит образец." : "Все ответы — ваши."}</p>`, convHTML(st, true));
     case "deferred":
-      return `<div class="prompt"><span class="kicker">🔇 Без звука</span><div class="q qtext">Это задание проверяет понимание на слух. Оно отложено до звука и в итог урока не входит.</div></div>
-        <button class="btn ghost wide" data-audio-on>🔊 Звук снова есть</button>`;
+      return stage(`<span class="kicker">🔇 Без звука</span><div class="q qtext">Это задание проверяет понимание на слух. Оно отложено до звука и в итог урока не входит.</div>`,
+        `<button class="btn ghost wide" data-audio-on>🔊 Звук снова есть</button>`);
     case "task":
-      return `<div class="prompt"><span class="kicker">${st.title ? st.title : "Упражнение"}</span><div class="q" style="font-family:var(--body);font-weight:700;font-size:20px">${st.q}</div></div>
-        ${st.a ? `<div class="box"><span class="lbl">Ответ</span><span class="spoiler" role="button" tabindex="0">${st.a}</span></div>` : ""}`;
+      return stage(`<span class="kicker">${st.title ? st.title : "Упражнение"}</span><div class="q qtext">${st.q}</div>`,
+        st.a ? `<div class="box"><span class="lbl">Ответ</span><span class="spoiler" role="button" tabindex="0">${st.a}</span></div>` : "");
   }
   return "";
 }
@@ -7188,14 +7332,16 @@ function playerView() {
   }
   const L = S.kind === "lesson" ? LESSONS[S.li] : null;
   // Шапка вместо титульного слайда: уровень, тема, номер и название урока, цель — одной-двумя строками.
+  // На первом шаге она раскрыта, дальше открывается нажатием на счётчик шагов.
   const ctx = L ? `${esc(levelOf(S.li) || "")} · Тема ${topicNumber(L.unit)} · Урок ${lessonNumber(L)} · ${esc(L.title)}${L.goal ? `<span class="pgoal">🎯 ${esc(L.goal)}</span>` : ""}` : S.kind === "placement" ? `Тест · ${S.scope.level} · Тема ${topicNumber(LESSONS[st.li].unit)} · порог ${PASS * 100} %` : "Повторение";
   const total = S.steps.length, pct = Math.round(S.at / total * 100);
   const pilot = courseFolio();
-  const resumeBar = S.resumed ? `<div class="note" role="status">Продолжаем с шага ${S.at + 1} из ${total}. <button class="linkbtn" data-restart-lesson>Начать сначала</button></div>` : "";
-  return `<div class="player${pilot ? " course-folio" : ""}"${L ? ' data-academy-player' : ""}>
-    <div class="ptop"><div class="wrap"><button class="x" data-quit aria-label="Выйти из урока">×</button>${prevIndex() >= 0 ? '<button class="x prev" data-prev aria-label="Назад">←</button>' : ""}<div class="bar"><i style="width:${pct}%"></i></div><span class="pcount">${S.at + 1}/${total}</span></div>
-      <div class="wrap pctx"><button class="pctx-b" data-ctx aria-expanded="false"${pilot ? "" : ' aria-label="Тема, урок и цель — показать полностью"'}>${ctx}</button></div></div>
-    <div class="pbody"${pilot ? ' tabindex="0" role="region" aria-label="Материал урока"' : ""}><div class="wrap">${resumeBar}${stepBody(st)}</div></div>
+  const resumeBar = S.resumed ? `<div class="wrap presume" role="status">Продолжаем с шага ${S.at + 1} из ${total}. <button class="linkbtn" data-restart-lesson>Начать сначала</button></div>` : "";
+  const open = S.at === 0;
+  return `<div class="player${pilot ? " course-folio" : ""}" data-lesson-view="${st.type}">
+    <div class="ptop${open ? " ctx-open" : ""}"><div class="wrap"><button class="x" data-quit aria-label="Выйти из урока">×</button>${prevIndex() >= 0 ? '<button class="x prev" data-prev aria-label="Назад">←</button>' : ""}<div class="bar"><i style="width:${pct}%"></i></div><button class="pcount" data-ctx aria-expanded="${open}" aria-controls="pctx" aria-label="Шаг ${S.at + 1} из ${total}. Тема и цель урока">${S.at + 1} из ${total}</button></div>
+      <div class="wrap pctx" id="pctx">${ctx}</div>${resumeBar}</div>
+    <div class="pbody"${pilot ? ' tabindex="0" role="region" aria-label="Материал урока"' : ""}><div class="wrap">${stepBody(st)}</div></div>
     ${stepFoot(st)}${pilot ? `\n    <dialog class="folio-art-dialog" aria-label="Иллюстрация"><button type="button" class="btn ghost" data-folio-art-close autofocus>Закрыть</button><img alt="Иллюстрация"></dialog>` : ""}
   </div>`;
 }
@@ -7209,8 +7355,8 @@ function resultView() {
   const home = `<button class="btn ghost wide" data-home>К темам курса</button>`;
   const pilotClass = courseFolio() ? " course-folio" : "";
   // Ничего не оценено (все задания на слух отложены): урок не засчитан, это не ошибка ученика.
-  if (!r.graded) return `<div class="wrap result${pilotClass}"><span class="medal">🔇</span><h2>${lesson ? "Урок не засчитан" : "Тренировка не засчитана"}</h2>
-    <p class="muted">Здесь нечего было проверить без звука: задания на слух отложены. Пройдите урок, когда звук заработает.</p>${again}${home}</div>`;
+  if (!r.graded) return `<div class="wrap result${pilotClass}"><div class="rtop"><span class="medal">🔇</span><h2>${lesson ? "Урок не засчитан" : "Тренировка не засчитана"}</h2>
+    <p class="muted">Здесь нечего было проверить без звука: задания на слух отложены. Пройдите урок, когда звук заработает.</p></div><div class="rbody">${again}${home}</div></div>`;
   const control = r.check && lesson;
   // «По темам» (UX-05): темы с ошибками — сразу, темы без ошибок — свёрнутым списком, если их больше трёх.
   const topicRow = t => `<li class="${!t.wrong ? "ok" : t.weak ? "weak" : "mid"}"><span>${!t.wrong ? "✓" : t.weak ? "✗" : "↻"} ${esc(t.title)} — верно ${t.n - t.wrong} из ${t.n}</span>${t.wrong && t.li >= 0 ? `<button class="btn ghost sm" data-lesson="${t.li}" data-free>Урок ${lessonNumber(LESSONS[t.li])}</button>` : ""}</li>`;
@@ -7223,11 +7369,12 @@ function resultView() {
   const title = !lesson ? "Тренировка закончена!" : failed ? "Нужно повторить" : r.check === "control" ? `${esc(L.title)}: сдано!` : `Урок ${lessonNumber(L)} пройден!`;
   const lead = failed ? `<p class="verdict">Результат ${pct}&nbsp;% — нужно ${PASS * 100}&nbsp;%. ${r.check === "control" ? "Следующий урок откроется, когда итог будет сдан." : "Урок засчитан, но эти темы стоит повторить."}</p>`
     : control ? `<p class="verdict">Результат ${pct}&nbsp;% (нужно ${PASS * 100}&nbsp;%).</p>` : "";
-  return `<div class="wrap result${failed ? " retry" : ""}${pilotClass}"${lesson ? " data-academy-result" : ""}>
-    <span class="medal">${failed ? "💪" : r.stars === 3 ? "🏆" : r.stars === 2 ? "🎉" : "💪"}</span>
+  return `<div class="wrap result${failed ? " retry" : ""}${pilotClass}">
+    <div class="rtop"><span class="medal">${failed ? "💪" : r.stars === 3 ? "🏆" : r.stars === 2 ? "🎉" : "💪"}</span>
     <h2>${title}</h2>${lesson && L.goal && !(r.passed && !failed) ? `<p class="muted rgoal">🎯 ${esc(L.goal)}</p>` : ""}${lead}
     ${failed || !r.acc ? "" : `<span class="stars-big" aria-label="${r.stars} из 3">${"★".repeat(r.stars)}${"☆".repeat(3 - r.stars)}</span>`}
-    <div class="cells"><div class="cell"><b>${Math.round(r.acc * 100)}%</b><span>с первой попытки</span></div></div>
+    <div class="cells"><div class="cell"><b>${Math.round(r.acc * 100)}%</b><span>с первой попытки</span></div></div></div>
+    <div class="rbody">
     ${r.noaudio && lesson && r.passed ? `<div class="panel noaudio"><b>🔇 Пройдено без звука</b><span class="muted">Задания на слух не проверены: пройдите урок со звуком, чтобы подтвердить аудирование.</span></div>` : ""}
     ${topicsHTML}
     ${lesson && r.passed && !failed && !confirmed ? `<div class="panel goal"><b>${r.acc?"Тренирую":"Вы познакомились с темой"}</b><span>${esc(L.goal || L.title)}</span><span>${mastered(r.li) ? "Ранее подтверждённый результат сохранён." : "Для подтверждения цели нужно верно ответить с первой попытки минимум на 70 % заданий и выполнить задания на слух."}</span>
@@ -7236,7 +7383,7 @@ function resultView() {
     ${r.learned.length ? `<div class="panel learned"><b>Новые слова урока</b><span class="muted">${r.learned.map(w => esc(w.es)).join(", ")}</span></div>` : ""}
     ${failed ? again : ""}
     ${nextI != null ? `<button class="btn wide" data-lesson="${nextI}">Следующий урок: ${esc(LESSONS[nextI].title)}</button>` : ""}
-    ${home}
+    ${home}</div>
   </div>`;
 }
 
@@ -7488,6 +7635,7 @@ window.addEventListener("popstate", e => {
   try { render(); } finally { navRestoring = false; }
   window.scrollTo(0, 0);
 });
+let lessonShown = null;   // занятие и шаг, которые сейчас на экране
 function renderView() {
   if (typeof closeBookPopover === "function") closeBookPopover();
   document.documentElement.classList.toggle("grammar-playing", !!G);
@@ -7502,11 +7650,15 @@ function renderView() {
   document.documentElement.classList.toggle("no-tts", !TTS.ok);
   if (S && S.kind === "result") { app.innerHTML = resultView(); window.scrollTo(0, 0); return; }
   if (S) {
-    app.innerHTML = playerView(); $(".pbody")?.scrollTo(0, 0); $("#letter")?.focus();
+    // Экран перерисовывается и внутри шага (пары, фраза, ответ): прокрутку сбрасываем только на новом шаге.
+    const same = lessonShown?.s === S && lessonShown.at === S.at, top = same ? $(".pbody")?.scrollTop || 0 : 0;
+    lessonShown = { s: S, at: S.at };
+    app.innerHTML = playerView(); $(".pbody")?.scrollTo(0, top); $("#letter")?.focus();
+    if (same && S.state?.result) [".opt.wrong", ".opt.right"].forEach(sel => $(sel)?.scrollIntoView({ block: "nearest" }));   // верный ответ виден всегда
     if (S.steps[S.at]?.type === "write" && !S.state.result) focusWrite();
     // Перевод по нажатию — в карточках и объяснениях, а в заданиях только после ответа, чтобы не подсказывать.
     const st = S.steps[S.at];
-    if (["intro", "word", "theory", "task"].includes(st.type)) wrapWords($(".pbody .theory") || $(".pbody"));
+    if (["intro", "word", "theory", "task"].includes(st.type)) { const parts = document.querySelectorAll(".pbody .theory"); parts.length ? parts.forEach(wrapWords) : wrapWords($(".pbody")); }
     if (S.state?.result) wrapWords($(".pfoot .fb"));
     return;
   }
@@ -7685,7 +7837,7 @@ document.addEventListener("click", e => {
     return;
   }
   if ("gcheatRecall" in d || d.gcheatBlock != null) return gCheatAction(el);
-  if ("ctx" in d) { const open = el.closest(".pctx").classList.toggle("full"); return el.setAttribute("aria-expanded", String(open)); }
+  if ("ctx" in d) { const open = el.closest(".ptop").classList.toggle("ctx-open"); return el.setAttribute("aria-expanded", String(open)); }
   if ("retryData" in d) return dataRetry?.();
   if ("refreshData" in d) return location.reload();
   if (d.tab) dataLeave();

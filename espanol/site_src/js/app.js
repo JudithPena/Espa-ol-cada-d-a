@@ -246,6 +246,7 @@ window.addEventListener("popstate", e => {
   try { render(); } finally { navRestoring = false; }
   window.scrollTo(0, 0);
 });
+let lessonShown = null;   // занятие и шаг, которые сейчас на экране
 function renderView() {
   if (typeof closeBookPopover === "function") closeBookPopover();
   document.documentElement.classList.toggle("grammar-playing", !!G);
@@ -260,11 +261,15 @@ function renderView() {
   document.documentElement.classList.toggle("no-tts", !TTS.ok);
   if (S && S.kind === "result") { app.innerHTML = resultView(); window.scrollTo(0, 0); return; }
   if (S) {
-    app.innerHTML = playerView(); $(".pbody")?.scrollTo(0, 0); $("#letter")?.focus();
+    // Экран перерисовывается и внутри шага (пары, фраза, ответ): прокрутку сбрасываем только на новом шаге.
+    const same = lessonShown?.s === S && lessonShown.at === S.at, top = same ? $(".pbody")?.scrollTop || 0 : 0;
+    lessonShown = { s: S, at: S.at };
+    app.innerHTML = playerView(); $(".pbody")?.scrollTo(0, top); $("#letter")?.focus();
+    if (same && S.state?.result) [".opt.wrong", ".opt.right"].forEach(sel => $(sel)?.scrollIntoView({ block: "nearest" }));   // верный ответ виден всегда
     if (S.steps[S.at]?.type === "write" && !S.state.result) focusWrite();
     // Перевод по нажатию — в карточках и объяснениях, а в заданиях только после ответа, чтобы не подсказывать.
     const st = S.steps[S.at];
-    if (["intro", "word", "theory", "task"].includes(st.type)) wrapWords($(".pbody .theory") || $(".pbody"));
+    if (["intro", "word", "theory", "task"].includes(st.type)) { const parts = document.querySelectorAll(".pbody .theory"); parts.length ? parts.forEach(wrapWords) : wrapWords($(".pbody")); }
     if (S.state?.result) wrapWords($(".pfoot .fb"));
     return;
   }
@@ -443,7 +448,7 @@ document.addEventListener("click", e => {
     return;
   }
   if ("gcheatRecall" in d || d.gcheatBlock != null) return gCheatAction(el);
-  if ("ctx" in d) { const open = el.closest(".pctx").classList.toggle("full"); return el.setAttribute("aria-expanded", String(open)); }
+  if ("ctx" in d) { const open = el.closest(".ptop").classList.toggle("ctx-open"); return el.setAttribute("aria-expanded", String(open)); }
   if ("retryData" in d) return dataRetry?.();
   if ("refreshData" in d) return location.reload();
   if (d.tab) dataLeave();

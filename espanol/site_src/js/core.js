@@ -485,7 +485,7 @@ function say(text, { slow = false, queue = false, pitch = 1, voice = null } = {}
   } catch (e) {}
 }
 const playBtn = (text, cls = "") => `<button class="play ${cls}" data-say="${esc(text)}" ${grammarRecordingId(text) ? 'title="ElevenLabs · Daniel"' : ""} aria-label="Послушать">▶</button>`;
-const slowBtn = text => `<button class="play slow" data-slow data-say="${esc(text)}" aria-label="Послушать медленно">🐢</button>`;
+const slowBtn = text => `<button class="play slow" data-slow data-say="${esc(text)}" aria-label="Медленно — послушать ещё раз">Медленно</button>`;
 
 /* ================================================================ диалог (общий компонент для всех уровней) */
 // Блок урока {t: "dialogue", title, hidden, cast: {имя: {v: голос, g: пол}}, lines: [[имя, es, ru, озвучка]]}.
@@ -504,7 +504,8 @@ const avaHTML = slug => `<span class="ava" aria-hidden="true">${AVATARS[slug] ? 
 function dialogueHTML(b, sel = false) {
   const names = [...new Set(b.lines.map(l => l[0]))];
   return `<section class="dlg hide-tr${sel ? " sel" : ""}" data-dlg>
-    <button class="dlg-head" data-dlg-pick aria-pressed="${sel}"><span class="ttl">${b.title || "Диалог"}</span><span class="dlg-now" aria-live="polite"></span></button>
+    ${b.titled ? `<div class="dlg-head"><span class="dlg-now" aria-live="polite"></span></div>`   // название — в верхней части экрана, выбирать не из чего
+      : `<button class="dlg-head" data-dlg-pick aria-pressed="${sel}"><span class="ttl">${b.title || "Диалог"}</span><span class="dlg-now" aria-live="polite"></span></button>`}
     <div ${b.hidden ? "hidden data-hidden-text " : ""}class="dlg-lines">${b.lines.map(([who, es, ru, sp], k) => {
       const c = b.cast?.[who] || { v: "", g: "f", a: "" }, n = names.indexOf(who);
       return `<div class="msg t${n % 4}${n % 2 ? " r" : ""}" data-say-line="${esc(sp)}" data-voice="${esc(c.v)}" data-g="${c.g}">
