@@ -14,6 +14,7 @@ on:
       - "espanol/**"
       - "functions/**"
       - "tools/pack_sherlock_readings.py"
+      - "tools/site_audio_r2.py"
       - ".github/workflows/site.yml"
   workflow_dispatch:
 
@@ -78,6 +79,17 @@ jobs:
             python -m espanol site --preview --audio-cache .cache/site-audio -o _site/index.html | tee build.log
           fi
           grep "Озвучка сайта" build.log >> "$GITHUB_STEP_SUMMARY" || true
+
+      # Озвучка в R2 (tools/site_audio_r2.py): так сайт не упирается в 20 000 файлов Pages. Если R2 не готов, записи остаются в сайте.
+      - name: Озвучка в R2
+        env:
+          ENVIRONMENT: ${{ github.ref_name == 'ccr-f4c9bfd6-txio5n' && 'production' || 'preview' }}
+        if: steps.check.outputs.ready == 'true' && github.ref_name != 'codex/split-static-learning-data'
+        run: |
+          set -euo pipefail
+          pip install -q "boto3>=1.35,<2"
+          python -m tools.site_audio_r2 sync --site _site --project "$PROJECT" --environment "$ENVIRONMENT" | tee r2.log
+          cat r2.log >> "$GITHUB_STEP_SUMMARY"
 
       - name: Проверить бюджет Cloudflare после копирования аудио
         if: steps.check.outputs.ready == 'true'
