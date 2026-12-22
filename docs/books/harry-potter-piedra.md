@@ -494,7 +494,6 @@ En plena tormenta, un gigante llamado Hagrid rompe la puerta de la cabaña donde
 - **sin esfuerzo** — без усилий, легко.
   - Levantó la maleta sin esfuerzo. — Он без труда поднял чемодан.
 - **apagarse** (*se apagó*) — стихать (о звуке). Основное значение — «гаснуть»; здесь шум бури стал тише. Раньше apagar — «выключить»; здесь с se — «стихнуть» о звуке.
-  - La pantalla se apagó de repente. — Экран вдруг погас.
 - **desparramarse en (algo)** (*Se desparramó en*) — развалиться, плюхнуться. Буквально «рассыпаться, растечься»; о человеке — шутливо.
 - **la bola de grasa** (*bola de grasa*) — «шар жира», жиртрест. Грубое обзывательство; la grasa — «жир».
 - **agazapado** (*estaba agazapada*) — притаившийся, присевший и сжавшийся. От agazaparse.
@@ -1022,7 +1021,7 @@ Harry se despierta convencido de que todo ha sido un sueño, pero Hagrid sigue a
 
 - **la nuez** (*una nuez blanda*) — (грецкий) орех. Мн. ч. nueces: z → c.
 - **el murmullo** (*El suave murmullo*) — гул, бормотание.
-  - Cuando entró el jefe, se oyó un murmullo en la sala. — Когда вошёл начальник, по залу пробежал шёпот.
+  - Se oía el murmullo del público antes del concierto. — Перед концертом слышался гул публики.
 - **la charla** (*murmullo de las charlas*) — разговор, беседа. Ещё «небольшая лекция».
   - Tuvimos una charla muy agradable en el tren. — Мы очень приятно поболтали в поезде.
 - **saludar con la mano** (*Lo saludaban con la mano*) — помахать рукой в знак приветствия.
@@ -1107,9 +1106,9 @@ Harry se despierta convencido de que todo ha sido un sueño, pero Hagrid sigue a
 - **el centenar** (*Un centenar de gnomos*) — сотня. Примерное число; точное — cien.
   - Vino un centenar de personas. — Пришла сотня человек.
 - **el taburete** (*en altos taburetes*) — табурет. Барный стул тоже taburete.
-- **guiar a (alguien)** (*guiaban a la gente*) — вести, направлять. Presente с тильдой: guío, guía.
+- **guiar a (alguien)** (*guiaban a la gente*) — вести, направлять. Presente со знаком ударения: guío, guía.
 - **la caja de seguridad** — банковская ячейка, сейф.
-- **vaciar (algo)** (*comenzó a vaciar*) — опустошать, выкладывать всё. Presente с тильдой: vacío, vacía.
+- **vaciar (algo)** (*comenzó a vaciar*) — опустошать, выкладывать всё. Presente со знаком ударения: vacío, vacía.
   - Vacía la lavadora antes de salir. — Вынь всё из стиральной машины, прежде чем уйти.
 - **desparramar (algo)** (*desparramando un puñado*) — рассыпать, раскидать.
 - **el carbón** (*carbones brillantes*) — уголь.
@@ -1120,7 +1119,7 @@ Harry se despierta convencido de que todo ha sido un sueño, pero Hagrid sigue a
 - **darse importancia** (*dándose importancia*) — важничать.
   - Se da importancia porque sale en la tele. — Он важничает, потому что его показывают по телевизору.
 - **la antorcha** (*iluminado con antorchas*) — факел.
-- **el raíl** (*unos raíles*) — рельс. Встречается и rail без тильды.
+- **el raíl** (*unos raíles*) — рельс. Встречается и rail без знака ударения.
 - **silbar** (*Griphook silbó*) — свистеть.
   - Mi padre silba mientras cocina. — Мой отец насвистывает, когда готовит.
 - **el carro** (*un pequeño carro*) — тележка, вагонетка. В Латинской Америке carro — автомобиль.
@@ -1366,7 +1365,7 @@ Harry se despierta convencido de que todo ha sido un sueño, pero Hagrid sigue a
 
 **Стр. 37**
 
-- **dijo, devolviéndosela a Hagrid** (местоимения) — La = la carta. Se заменяет le и заранее указывает на a Hagrid. Тильда появилась, потому что к герундию прибавились два местоимения, а ударение осталось на месте.
+- **dijo, devolviéndosela a Hagrid** (местоимения) — La = la carta. Se заменяет le и заранее указывает на a Hagrid. Знак ударения появился, потому что к герундию прибавились два местоимения, а ударение осталось на месте.
 - **Voy a hacer que alguien los acompañe** (времена) — Hacer que + subjuntivo: «распоряжусь, чтобы кто-нибудь проводил». Los = Хагрида и Гарри. При обращении на usted так говорят и о собеседниках: «вас».
 - **A Harry le escocían los ojos** (местоимения) — Подлежащее — los ojos, поэтому множественное число. Le дублирует a Harry: «у Гарри щипало глаза». В следующем los mantuvo уже los = глаза, прямое дополнение.
 - **para que dejaran de temblarle las rodillas** (местоимения) — Подлежащее — las rodillas, стоит в конце. Le = Хагриду: чьи колени, показывает местоимение, а не притяжательное. Subjuntivo после para que.
@@ -1433,7 +1432,6 @@ Harry pasa el final del verano casi solo, porque su familia lo ignora por miedo.
 - **salir corriendo** (*salió corriendo*) — выбежать, броситься бежать. Salir + герундий показывает, как именно уходят.
   - En cuanto sonó el timbre, los niños salieron corriendo. — Как только прозвенел звонок, дети выбежали.
 - **demostrar** (*demostrar que lo escuchaba*) — показать, дать понять. O > ue: demuestra.
-  - Tienes que demostrar que puedes hacerlo solo. — Ты должен доказать, что можешь сделать это сам.
 - **el gruñido** (*Otro gruñido*) — ворчание, бурчание. От глагола gruñir.
 - **interpretar** (*Harry interpretó*) — истолковать, понять как.
 - **querer decir** (*quería decir sí*) — значить, означать. Устойчивое сочетание, о «хотеть» речи нет. Quiero decir… — «то есть, я имею в виду…». Раньше, в главе 3, было значение «иметь в виду».
@@ -1863,7 +1861,7 @@ Harry pasa el final del verano casi solo, porque su familia lo ignora por miedo.
 
 **Стр. 50**
 
-- **Te la cambio por uno de éstos** (местоимения) — Te = Рону, la = la carne en conserva (la empanada тут ни при чём), uno de éstos = один из пирожных. Настоящее время — предложение: «давай меняться».
+- **Te la cambio por uno de éstos** (местоимения) — Te = Рону, la = la carne en conserva (la empanada тут ни при чём), uno de éstos = одно из пирожных. Настоящее время — предложение: «давай меняться».
 
 **Стр. 51**
 
@@ -1939,7 +1937,6 @@ Los nuevos alumnos llegan al castillo y la profesora McGonagall les explica que 
 - **arreglárselas para (infinitivo)** (*se las arreglan*) — справляться, ухитряться что-то сделать. Las ни к чему конкретному не относится: это застывшая часть выражения.
   - No sé cómo te las arreglas para llegar siempre puntual. — Не знаю, как ты ухитряешься всегда приходить вовремя.
 - **la prueba** (*Una prueba*) — испытание, проверка. Другое частое значение — доказательство.
-  - La policía no tiene pruebas contra él. — У полиции нет против него доказательств.
 - **el informe** (*un informe del colegio*) — отчёт; здесь: письмо-докладная из школы.
   - Tengo que entregar el informe antes del viernes. — Мне нужно сдать отчёт до пятницы.
 - **mantener los ojos fijos en (algo)** (*Mantuvo los ojos fijos en*) — не сводить глаз с чего-либо.
@@ -1980,7 +1977,6 @@ Los nuevos alumnos llegan al castillo y la profesora McGonagall les explica que 
 - **raído** (*raído y muy sucio*) — потёртый, изношенный. О ткани и одежде.
   - Llevaba un abrigo raído en los codos. — На нём было пальто, протёртое на локтях.
 - **admitir (algo)** (*no lo habría admitido*) — допустить, впустить. Другое значение — признавать.
-  - Admitió que no había leído el contrato. — Он признал, что не читал договор.
 - **la rasgadura** (*Una rasgadura cerca del*) — прореха, разрыв. От rasgar — рвать ткань, бумагу.
 - **juzgar por (algo)** (*no juzgues por lo que*) — судить по чему-либо.
   - No juzgues un restaurante por la fachada. — Не суди о ресторане по фасаду.
@@ -2673,7 +2669,6 @@ Los alumnos de Gryffindor y Slytherin tienen su primera clase de vuelo. Neville 
 - **la grosería** (*escribir groserías*) — ругательство, грубость.
 - **la tiza** — мел.
 - **maldecir** (*maldiciendo*) — ругаться, сыпать проклятиями. Спрягается почти как decir: maldigo, maldije.
-  - Maldijo su mala suerte y volvió a empezar. — Он проклял своё невезение и начал заново.
 - **encararse con (alguien)** (*encararse con*) — встать лицом к лицу, дать отпор.
   - Se encaró con el jefe delante de todos. — Он при всех открыто выступил против начальника.
 
@@ -3017,7 +3012,6 @@ Harry recibe por correo un regalo inesperado: una escoba magnífica, y Draco se 
 - **impaciente** (*se puso tan impaciente*) — нетерпеливый.
   - Los clientes se pusieron impacientes después de una hora de espera. — Через час ожидания клиенты начали терять терпение.
 - **pinchar** (*la pinchó con su varita*) — ткнуть, уколоть. О колесе — «проколоть»: he pinchado.
-  - Pincha la carne con el tenedor. — Наколи мясо на вилку.
 - **reñir a (alguien)** (*lo reñía*) — отчитывать, ругать кого-либо. Характерно для Испании; в Америке чаще retar, regañar. В значении «ссориться» — reñir con.
   - Mi madre me riñó por llegar tarde. — Мама отругала меня за опоздание.
 - **arremangarse** (*se arremangó las mangas*) — засучить рукава. Обычно говорят просто arremangarse, без las mangas.
@@ -3705,6 +3699,8 @@ Llega el invierno y Harry se queda en el colegio durante las vacaciones, igual q
 - **desgarrador** (*Un grito desgarrador*) — душераздирающий. От desgarrar — разрывать.
 - **espantoso** — ужасный, жуткий.
   - Hace un calor espantoso. — Стоит ужасная жара.
+- **apagarse** (*que se apagó*) — погаснуть. Раньше, в главе 4, было значение «стихать (о звуке)».
+  - La pantalla se apagó de repente. — Экран вдруг погас.
 - **resonar en (algo)** (*resonando en*) — звучать, отдаваться. Чередование: resuena.
 - **andar + gerundio** (*andaba dando vueltas*) — постоянно (где-то) что-либо делать. Разговорный оттенок: действие тянется без ясной цели. Вспомогательный глагол при gerundio, а не «ходить».
   - Anda buscando trabajo desde enero. — Он с января всё ищет работу.
@@ -3746,7 +3742,7 @@ Llega el invierno y Harry se queda en el colegio durante las vacaciones, igual q
 - **desordenado** (*muy desordenado*) — растрёпанный; неопрятный.
   - Tu habitación está muy desordenada. — В твоей комнате большой беспорядок.
 - **nudoso** (*rodillas nudosas*) — узловатый. От el nudo — узел.
-- **alcanzar a (alguien)** (*y alcanzarlos*) — дотянуться до кого-либо, добраться. Раньше, в главе 6, было значение «передать, протянуть что-либо кому-либо».
+- **alcanzar a (alguien)** (*y alcanzarlos*) — настичь кого-либо, добраться до кого-либо. Раньше, в главе 6, было значение «передать, протянуть что-либо кому-либо».
   - Corrí, pero no pude alcanzar a mi hermano. — Я побежал, но не смог догнать брата.
 - **mitad ... y mitad ...** (*mitad alegría y mitad*) — наполовину… наполовину…
   - Es mitad español y mitad ruso. — Он наполовину испанец, наполовину русский.
