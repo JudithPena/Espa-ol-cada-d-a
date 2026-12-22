@@ -1,0 +1,2945 @@
+id: aprender
+number: 59
+level: B1
+title: "No sé si me acuerdo — учёба и память"
+goals:
+  - "спросить косвенно: no sé si, me pregunta cuándo"
+  - "рассказать об учёбе и оценках"
+  - "записаться на курс и узнать условия"
+  - "вспомнить свой школьный провал с юмором"
+
+# План B1, тема 59 и контрольная точка 3: косвенный вопрос (B1-3), управление глаголов (B1-19), decidí quedarme (B1-1), acordarse / recordar.
+# Сюжет: конец июня. Ирина готовится к экзамену по испанскому, Ана сдаёт сессию. Пабло «помогает».
+# Карта экранов: docs/site_slide_maps/59_aprender.md
+lessons:
+  - id: noche_antes
+    kind: dialogue
+    title: "La noche antes"
+    goal: "понять, что забыла Ирина"
+    version: 2
+    forms: [preguntaste, convertirse, acordado, acordaba, "álgebra", "geometría"]
+    allow: [hojas, exactamente, memoria, pizza]
+    vocab:
+      - "📝 los apuntes [апу́нтэс] — конспекты :: He perdido los apuntes. — Я потерял конспекты."
+      - "📶 el nivel [нибэ́ль] — уровень :: ¿Qué nivel tienes? — Какой у тебя уровень?"
+      - "🧠 memorizar [мэмориθа́р] — запоминать, заучивать :: Memorizo diez palabras al día. — Я запоминаю десять слов в день."
+      - "📘 el manual [мануа́ль] — учебник, руководство :: El manual pesa dos kilos. — Учебник весит два кило."
+    blocks:
+      - "Конец июня, полночь, кухня. Завтра у Ирины экзамен по испанскому, у Аны — последний экзамен сессии. Послушайте."
+      - dialogue:
+          id: cocina_noche
+          hidden: true
+          lines:
+            - "Irina: Ana, no sé si me acuerdo de algo. | Ана, я не знаю, помню ли я хоть что-нибудь."
+            - "Ana: ¿De qué, exactamente? | О чём именно?"
+            - "Irina: Del español. He memorizado el manual y ya no sé cómo me llamo. | Об испанском. Я выучила учебник и уже не знаю, как меня зовут."
+            - "Ana: Llevas una hora hablando en español. | Ты уже час говоришь по-испански."
+            - "Irina: ¿De verdad? | Правда?"
+            - "Pablo: Yo os ayudo. ¿Dónde están los apuntes? | Я вам помогу. Где конспекты?"
+            - "Ana: No sé dónde los he puesto. | Не знаю, куда я их положила."
+            - "Pablo: ¿Son unas hojas con tomate? | Это такие листки в помидорах?"
+            - "Ana: ¡Pablo! ¿Qué has hecho? | Пабло! Что ты сделал?"
+            - "Pablo: Preguntaste si había algo para poner la pizza. | Ты спросила, есть ли на что положить пиццу."
+      - choose:
+          title: "Что случилось на кухне?"
+          source: cocina_noche
+          items:
+            - q: "¿Qué le preocupa a Irina?"
+              options: "Olvidarlo todo. | Llegar tarde. | No tener hambre."
+              explain: "No sé si me acuerdo de algo."
+            - q: "¿Por qué dice Ana que Irina no tiene un problema?"
+              options: "Irina habla muy bien. | El examen es fácil. | Queda mucho tiempo."
+              explain: "Llevas una hora hablando en español."
+            - q: "¿Dónde están las hojas de Ana?"
+              options: "Debajo de la pizza. | En la nevera. | En la cama."
+              explain: "Preguntaste si había algo para poner la pizza."
+      - learn: ["los apuntes", "el nivel", memorizar, "el manual"]
+      - match:
+          title: "Соедините пары"
+          free: true
+          rule: none
+          pairs: ["los apuntes — конспекты", "el nivel — уровень", "memorizar — запоминать, заучивать", "el manual — учебник, руководство"]
+      - text:
+          id: notice
+          slide: new
+          text: "Ана говорит: _No sé **dónde** los he puesto_ — вопрос спрятан внутри фразы. Знаков «¿?» нет, а ударение на **dónde** осталось."
+      - choose:
+          title: "Это вопрос?"
+          free: true
+          rule: notice
+          items:
+            - q: "No sé dónde están."
+              options: "Вопрос внутри фразы. | Прямой вопрос."
+              explain: "Знаков вопроса нет, но dónde — с ударением."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Дашь мне свои конспекты? ¿Me dejas tus ___?"
+              a: apuntes
+              format: "одно слово"
+              explain: "¿Me dejas tus apuntes? — Дашь мне свои конспекты?"
+            - q: "Уровень воды в реке поднялся. El ___ del río ha subido."
+              a: nivel
+              format: "одно слово"
+              explain: "El nivel del río ha subido. — Уровень воды в реке поднялся."
+            - q: "Он выучил это наизусть за час. Lo ___ en una hora."
+              a: "memorizó | aprendió de memoria"
+              format: "одно слово"
+              explain: "Lo memorizó en una hora. — Он выучил это наизусть за час."
+            - q: "Прочти инструкцию, прежде чем включать. Lee el ___ antes de encenderlo."
+              a: manual
+              format: "одно слово"
+              explain: "Lee el manual antes de encenderlo. — Прочти инструкцию, прежде чем включать."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "El nivel del río ha subido."
+              options: "Уровень воды в реке поднялся. | Река очень длинная. | Воды в реке стало меньше."
+              explain: "El nivel del río ha subido. — Уровень воды в реке поднялся."
+              noaudio:
+                q: "Что значит «El nivel del río ha subido»?"
+                options: "Уровень воды в реке поднялся. | Река очень длинная. | Воды в реке стало меньше."
+            - say: "Lee el manual antes de encenderlo."
+              options: "Прочти инструкцию, прежде чем включать. | Включи его и прочти инструкцию. | Инструкции к нему нет."
+              explain: "Lee el manual antes de encenderlo. — Прочти инструкцию, прежде чем включать."
+              noaudio:
+                q: "Что значит «Lee el manual antes de encenderlo»?"
+                options: "Прочти инструкцию, прежде чем включать. | Включи его и прочти инструкцию. | Инструкции к нему нет."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "¿Me dejas tus apuntes?"
+              ru: "Дашь мне свои конспекты?"
+
+  - id: no_se_si
+    kind: grammar
+    title: "No sé si, no sé cuándo"
+    goal: "спросить косвенно"
+    version: 2
+    allow: ["bolígrafo", dura]
+    vocab:
+      - "🔍 distinguir [дистинги́р] — различать {note: \"Я различаю — distingo.\"} :: No distingo la b de la v. — Я не различаю b и v."
+      - "🥇 dominar [домина́р] — владеть в совершенстве {note: \"Tratar de + инфинитив — «стараться».\"} :: Domina cuatro idiomas. — Она в совершенстве владеет четырьмя языками."
+    blocks:
+      - table:
+          id: kosv
+          title: "Из прямого вопроса в косвенный"
+          rows:
+            - ["¿**Dónde** vive?", "No sé **dónde** vive."]
+            - ["¿**Cuándo** empieza?", "Me pregunta **cuándo** empieza."]
+            - ["¿**Quién** viene?", "Dime **quién** viene."]
+            - ["¿Viene Ana?", "No sé **si** viene Ana."]
+      - note:
+          id: si_udar
+          text: "Есть вопросительное слово — оно остаётся, **с ударением**. Нет — ставим **si**: «ли». Subjuntivo тут не нужен: _no sé si **viene**_. А «если» — тоже _si_, различает смысл."
+      - choose:
+          title: "Выберите"
+          skill: no_se_si
+          rule: si_udar
+          items:
+            - q: "No sé ___ hay clase mañana."
+              options: "si | que | cuándo que"
+              explain: "«Есть ли» — si."
+            - q: "Dime ___ te llamas."
+              options: "cómo | como | si"
+              explain: "Вопросительное слово — с ударением."
+            - q: "Me pregunta ___ cuesta el curso."
+              options: "cuánto | cuanto | si"
+              explain: "Вопросительное слово — с ударением."
+      - write:
+          title: "Превратите вопрос"
+          skill: no_se_si
+          rule: kosv
+          format: "1–3 слова"
+          items:
+            - q: "¿Tienes tiempo? → Quiere saber ___ tienes tiempo."
+              a: si
+              explain: "Без вопросительного слова — si."
+            - q: "¿Dónde es el examen? → No sé ___ es el examen."
+              a: "dónde"
+              explain: "Dónde остаётся с ударением."
+            - q: "¿Qué hora es? → Pregunta ___ es."
+              a: "qué hora"
+              explain: "Qué hora."
+      - table:
+          id: inf
+          slide: new
+          title: "Не знаю, что делать"
+          rows:
+            - ["no sé **qué hacer**", "не знаю, что делать"]
+            - ["no sé **dónde ponerlo**", "не знаю, куда это положить"]
+            - ["no sé **si ir**", "не знаю, идти ли"]
+      - choose:
+          title: "Послушайте"
+          skill: no_se_si
+          rule: inf
+          items:
+            - say: "No sé qué decirle."
+              options: "Не знаю, что ему сказать. | Не знаю, что он сказал. | Не знаю, скажет ли он."
+              explain: "Qué + инфинитив."
+              noaudio:
+                q: "Что значит «No sé qué decirle»?"
+                options: "Не знаю, что ему сказать. | Не знаю, что он сказал. | Не знаю, скажет ли он."
+            - say: "Pregúntale si quiere cenar."
+              options: "Спроси его, хочет ли он ужинать. | Спроси, что он хочет на ужин. | Если захочет, пусть ужинает."
+              explain: "Si — «ли»."
+              noaudio:
+                q: "Что значит «Pregúntale si quiere cenar»?"
+                options: "Спроси его, хочет ли он ужинать. | Спроси, что он хочет на ужин. | Если захочет, пусть ужинает."
+      - learn: [distinguir, dominar]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["distinguir — различать", "dominar — владеть в совершенстве"]
+      - write:
+          title: "Впишите слово"
+          rule: none
+          items:
+            - q: "Он умеет отличить хорошее вино. Sabe ___ un buen vino."
+              a: distinguir
+              format: "одно слово"
+              explain: "Sabe distinguir un buen vino. — Он умеет отличить хорошее вино."
+            - q: "Я стараюсь владеть собой. Trato de ___ mis nervios."
+              a: dominar
+              format: "одно слово"
+              explain: "Trato de dominar mis nervios. — Я стараюсь владеть собой."
+      - build:
+          title: "Соберите фразу"
+          skill: no_se_si
+          rule: kosv
+          items:
+            - es: "Quiero saber cuánto dura el curso."
+              ru: "Хочу знать, сколько длится курс."
+              extra: [si]
+            - es: "No sé si me van a llamar."
+              ru: "Не знаю, позвонят ли мне."
+              extra: [que]
+      - write:
+          title: "По-испански"
+          skill: no_se_si
+          rule: si_udar
+          format: "фраза по-испански"
+          items:
+            - q: "Я не знаю, где он живёт."
+              a: "No sé dónde vive | Yo no sé dónde vive | No sé dónde vive él"
+              explain: "Dónde с ударением."
+            - q: "Я не знаю, придёт ли он."
+              a: "No sé si viene | No sé si vendrá | No sé si va a venir | Yo no sé si viene"
+              explain: "Si — «ли»."
+      - compose:
+          title: "Чего вы не знаете"
+          skill: no_se_si
+          rule: kosv
+          items:
+            - q: "Вы едете на экзамен в незнакомый город. Перечислите три вещи, которых не знаете."
+              format: "No sé si…"
+              words: [8, 45]
+              sentences: 3
+              checks:
+                - label: "косвенный вопрос с si"
+                  re: "\\b(no se|quiero saber|no recuerdo|me pregunto) si\\b"
+                - label: "косвенный вопрос со словом"
+                  re: "\\b(no se|quiero saber|no recuerdo|me pregunto|tampoco se) (a |en |de |con )?(donde|cuando|como|que|quien|cuanto|cuantos|cuantas|cual)\\b"
+              sample: "No sé dónde está la escuela ni a qué hora empieza el examen. No sé si hay que llevar bolígrafo o te lo dan. Y me pregunto quién me va a despertar."
+              sample_ru: "Не знаю, где школа и во сколько начинается экзамен. Не знаю, надо ли приносить ручку или её выдают. И интересно, кто меня разбудит."
+
+  - id: vocab_materias
+    kind: vocab
+    title: "¿Qué estudiaste?"
+    goal: "назвать учебные предметы"
+    version: 2
+    allow: [patio, salamanca, restar, aula, obras, ciencia, plantas, accidente, "económicas"]
+    vocab:
+      - "📚 la materia [матэ́рья] — учебный предмет {note: \"В Испании чаще la asignatura.\"} :: ¿Cuál es tu materia preferida? — Какой у тебя любимый предмет?"
+      - "🧲 la física [фи́сика] — физика :: La física lo explica casi todo. — Физика объясняет почти всё."
+      - "🧪 la química [ки́мика] — химия :: En Química quemé una mesa. — На химии я сжёг стол."
+      - "🧬 la biología [бьолохи́а] — биология :: Estudia Biología en Salamanca. — Он изучает биологию в Саламанке."
+      - "🦉 la filosofía [философи́а] — философия :: En Filosofía nadie hablaba. — На философии все молчали."
+      - "🛋 la psicología [псиколохи́а] — психология :: Mi prima estudia Psicología. — Кузина изучает психологию."
+      - "🔢 el cálculo [ка́лькуло] — расчёт, вычисление :: Un error de cálculo. — Ошибка в расчётах."
+      - "➕ sumar [сума́р] — складывать, прибавлять :: Suma los tres números. — Сложи три числа."
+    blocks:
+      - "Перерыв. Ирина и Ана вспоминают школу — каждая свою."
+      - learn: ["la materia", "la física", "la química", "la biología"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["la materia — учебный предмет", "la física — физика", "la química — химия", "la biología — биология"]
+      - learn: ["la filosofía", "la psicología", "el cálculo", sumar]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Se lo tomó con ___. — Он отнёсся к этому философски."
+              options: "filosofía | Física | cálculo"
+              explain: "la filosofía — философия."
+            - q: "Usó la ___ con el niño. — С ребёнком он применил психологию."
+              options: "psicología | Física | materia"
+              explain: "la psicología — психология."
+            - q: "Se me da mal el ___. — Мне плохо даётся счёт."
+              options: "cálculo | Física | biología"
+              explain: "el cálculo — расчёт, вычисление."
+            - q: "Sabe ___, pero no restar. — Он умеет складывать, но не вычитать."
+              options: "sumar | Física | química"
+              explain: "sumar — складывать, прибавлять."
+      - dialogue:
+          id: recuerdos
+          title: "Школьные истории"
+          lines:
+            - "Ana: ¿Cuál era tu materia preferida? | Какой у тебя был любимый предмет?"
+            - "Irina: Historia. ¿Y la tuya? | История. А у тебя?"
+            - "Ana: Química. Hasta el accidente. | Химия. До того случая."
+            - "Irina: ¿Qué accidente? | Какого случая?"
+            - "Ana: Un error de cálculo. Tuvimos que dar Biología en el patio dos meses. | Ошибка в расчётах. Два месяца биология была у нас во дворе."
+            - "Pablo: Yo solo aprobé Filosofía. | А я сдал только философию."
+            - "Irina: ¿Sí? ¿Qué preguntaron? | Да? А что спросили?"
+            - "Pablo: «¿Por qué?». Y escribí: «¿Por qué no?». | «Почему?» А я написал: «А почему нет?»"
+      - choose:
+          title: "Кто что помнит?"
+          source: recuerdos
+          skill: estudios_b1
+          items:
+            - q: "¿Por qué tuvieron clase en el patio?"
+              options: "Ana estropeó el aula. | Hacía calor. | Estaban de obras."
+              explain: "Hasta el accidente… Un error de cálculo."
+            - q: "¿Qué materia le gustaba a Irina?"
+              options: "Historia. | Filosofía. | Química."
+              explain: "Historia. ¿Y la tuya?"
+            - q: "¿Cómo aprobó Pablo Filosofía?"
+              options: "Con una respuesta corta. | Estudiando mucho. | Con los apuntes de Ana."
+              explain: "Y escribí: «¿Por qué no?»."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Это трудный предмет. Es una ___ difícil."
+              a: "materia | asignatura"
+              format: "одно слово"
+              explain: "Es una materia difícil. — Это трудный предмет."
+            - q: "Между ними химия. Entre ellos hay ___."
+              a: "química"
+              format: "одно слово"
+              explain: "Entre ellos hay química. — Между ними химия."
+            - q: "Он отнёсся к этому философски. Se lo tomó con ___."
+              a: "filosofía"
+              format: "одно слово"
+              explain: "Se lo tomó con filosofía. — Он отнёсся к этому философски."
+            - q: "Мне плохо даётся счёт. Se me da mal el ___."
+              a: "cálculo"
+              format: "одно слово"
+              explain: "Se me da mal el cálculo. — Мне плохо даётся счёт."
+      - choose:
+          title: "Узнайте предмет"
+          free: true
+          skill: estudios_b1
+          rule: none
+          items:
+            - q: "el álgebra"
+              options: "алгебра | алфавит | гербарий"
+              explain: "El álgebra — алгебра."
+            - q: "la geometría"
+              options: "геометрия | география | геология"
+              explain: "La geometría — геометрия."
+            - q: "las económicas"
+              options: "экономика (как предмет) | домоводство | бухгалтерия"
+              explain: "Económicas — экономический факультет, предмет."
+      - write:
+          title: "Одним словом"
+          free: true
+          skill: estudios_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Dos y dos son cuatro: eso es ___."
+              a: sumar
+              explain: "Складывать — sumar."
+            - q: "La ciencia de los animales y las plantas: la ___."
+              a: "biología"
+              explain: "Биология — la biología."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Suspendí Física."
+              options: "Я провалил физику. | Я сдал физику. | Физика мне нравится."
+              explain: "Suspendí Física. — Я провалил физику."
+              noaudio:
+                q: "Что значит «Suspendí Física»?"
+                options: "Я провалил физику. | Я сдал физику. | Физика мне нравится."
+            - say: "Se lo tomó con filosofía."
+              options: "Он отнёсся к этому философски. | Он изучал философию. | Философия ему надоела."
+              explain: "Se lo tomó con filosofía. — Он отнёсся к этому философски."
+              noaudio:
+                q: "Что значит «Se lo tomó con filosofía»?"
+                options: "Он отнёсся к этому философски. | Он изучал философию. | Философия ему надоела."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Sabe sumar, pero no restar."
+              ru: "Он умеет складывать, но не вычитать."
+
+  - id: escucha_materias
+    kind: practice
+    supplemental: true
+    title: "На слух · Предметы и конспекты"
+    goal: "узнать на слух школьные слова"
+    version: 2
+    allow: [restar, el, la, a, de, en, con, los, da, subido, un, sabe, "tomó", lo]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Lo memorizó en una hora."
+              options: "Он выучил это наизусть за час. | Он умеет складывать, но не вычитать. | Он отнёсся к этому философски."
+              explain: "Lo memorizó en una hora. — Он выучил это наизусть за час."
+              noaudio:
+                q: "Что значит «Lo memorizó en una hora»?"
+                options: "Он выучил это наизусть за час. | Он умеет складывать, но не вычитать. | Он отнёсся к этому философски."
+            - say: "Suspendí Física."
+              options: "Я провалил физику. | Мне плохо даётся счёт. | Между ними химия."
+              explain: "Suspendí Física. — Я провалил физику."
+              noaudio:
+                q: "Что значит «Suspendí Física»?"
+                options: "Я провалил физику. | Мне плохо даётся счёт. | Между ними химия."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Sabe sumar, pero no restar."
+              q: "Sabe ___, pero no restar."
+              a: sumar
+              format: "одно слово"
+              noaudio:
+                q: "Он умеет складывать, но не вычитать. Sabe ___, pero no restar."
+                a: sumar
+                format: "одно слово"
+              explain: "Sabe sumar, pero no restar. — Он умеет складывать, но не вычитать."
+            - say: "Lee el manual antes de encenderlo."
+              q: "Lee el ___ antes de encenderlo."
+              a: manual
+              format: "одно слово"
+              noaudio:
+                q: "Прочти инструкцию, прежде чем включать. Lee el ___ antes de encenderlo."
+                a: manual
+                format: "одно слово"
+              explain: "Lee el manual antes de encenderlo. — Прочти инструкцию, прежде чем включать."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "La biología del mar."
+              q: "Какое слово прозвучало?"
+              options: "biología | apuntes | filosofía"
+              noaudio:
+                q: "Морская биология. La ___ del mar."
+                options: "biología | apuntes | filosofía"
+              explain: "La biología del mar. — Морская биология."
+            - say: "Se me da mal el cálculo."
+              q: "Какое слово прозвучало?"
+              options: "cálculo | química | materia"
+              noaudio:
+                q: "Мне плохо даётся счёт. Se me da mal el ___."
+                options: "cálculo | química | materia"
+              explain: "Se me da mal el cálculo. — Мне плохо даётся счёт."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Se lo tomó con filosofía."
+              options: "Он отнёсся к этому философски. | Он умеет складывать, но не вычитать. | Он выучил это наизусть за час."
+              explain: "Se lo tomó con filosofía. — Он отнёсся к этому философски."
+              noaudio:
+                q: "Что значит «Se lo tomó con filosofía»?"
+                options: "Он отнёсся к этому философски. | Он умеет складывать, но не вычитать. | Он выучил это наизусть за час."
+            - say: "Entre ellos hay química."
+              options: "Между ними химия. | Мне плохо даётся счёт. | Это трудный предмет."
+              explain: "Entre ellos hay química. — Между ними химия."
+              noaudio:
+                q: "Что значит «Entre ellos hay química»?"
+                options: "Между ними химия. | Мне плохо даётся счёт. | Это трудный предмет."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "El nivel del río ha subido."
+              q: "El ___ del río ha subido."
+              a: nivel
+              format: "одно слово"
+              noaudio:
+                q: "Уровень воды в реке поднялся. El ___ del río ha subido."
+                a: nivel
+                format: "одно слово"
+              explain: "El nivel del río ha subido. — Уровень воды в реке поднялся."
+            - say: "Usó la psicología con el niño."
+              q: "Usó la ___ con el niño."
+              a: "psicología"
+              format: "одно слово"
+              noaudio:
+                q: "С ребёнком он применил психологию. Usó la ___ con el niño."
+                a: "psicología"
+                format: "одно слово"
+              explain: "Usó la psicología con el niño. — С ребёнком он применил психологию."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Un error de cálculo."
+              a: "Un error de cálculo"
+              explain: "Un error de cálculo. — Ошибка в расчётах."
+              noaudio:
+                q: "Напишите по-испански: «Ошибка в расчётах»."
+                a: "Un error de cálculo"
+            - say: "He perdido los apuntes."
+              a: "He perdido los apuntes"
+              explain: "He perdido los apuntes. — Я потерял конспекты."
+              noaudio:
+                q: "Напишите по-испански: «Я потерял конспекты»."
+                a: "He perdido los apuntes"
+
+  - id: verbos_prep
+    kind: grammar
+    title: "Pensar en, acordarse de"
+    goal: "выбрать предлог после глагола"
+    version: 2
+    allow: ["páginas", infancia, olor, despertadores, conmigo, tradujo, tradujeron, tradujieron, "convirtió", depender, depende, traducir, alumnos, relacionar, relacionas]
+    vocab:
+      - "😓 me cuesta (trabajo) [мэ куэ́ста траба́хо] — мне трудно {forms: [me cuesta, me cuestan, le cuesta, me costó]} :: Me cuesta madrugar. — Мне трудно рано вставать."
+      - "🔗 relacionar con [рэлаθьона́р кон] — связывать с {forms: [relaciono, relacionas, relacionar con, relacionar, relaciona, relacionaba, relacionabais, relacionaban, relacionabas, relacionad, relacionado, relacionamos, relacionan, relacionando, relacionaron, relacionaría, relacionaríais, relacionaríamos, relacionarían, relacionarías, relacionas, relacionaste, relacionasteis, relacione, relacionen, relaciono, relacionábamos, relacionáis, relacioné, relacionó]} :: Relaciono ese olor con mi infancia. — Этот запах я связываю с детством."
+    blocks:
+      - table:
+          id: upr
+          title: "Глагол и предлог"
+          rows:
+            - ["pensar **en**", "думать о", "Pienso **en** ti."]
+            - ["acordarse **de**", "помнить о", "Me acuerdo **de** todo."]
+            - ["soñar **con**", "мечтать о", "Sueño **con** el mar."]
+            - ["depender **de**", "зависеть от", "Depende **de** ti."]
+            - ["contar **con**", "рассчитывать на", "Cuenta **conmigo**."]
+            - ["convertirse **en**", "превратиться в", "Se convirtió **en** agua."]
+      - note:
+          id: uchit_vmeste
+          text: "Русский предлог не помогает: «думать **о**» — _pensar **en**_, «мечтать **о**» — _soñar **con**_. Учите глагол сразу с предлогом."
+      - choose:
+          title: "Выберите предлог"
+          skill: verbo_prep
+          rule: upr
+          items:
+            - q: "Todo depende ___ la nota."
+              options: "de | en | con"
+              explain: "Depender de."
+            - q: "Sueño ___ unas vacaciones."
+              options: "con | de | en"
+              explain: "Soñar con."
+            - q: "¿En qué estás pensando? — ___ el examen."
+              options: "En | De | Con"
+              explain: "Pensar en."
+      - compare:
+          id: bez_predloga
+          title: "С предлогом и без"
+          slide: new
+          cards:
+            - head: "без предлога"
+              say: false
+              label: "глагол + инфинитив"
+              tone: blue
+              ex: ["**Decidí quedarme**. — Я решил остаться.", "**Necesito dormir**. — Мне нужно поспать."]
+            - head: "с предлогом"
+              say: false
+              label: "глагол + предлог + инфинитив"
+              tone: sun
+              ex: ["**Empecé a** estudiar. — Я начал учиться.", "**Traté de** dormir. — Я пытался уснуть.", "**Dejé de** fumar. — Я бросил курить."]
+      - choose:
+          title: "Нужен ли предлог?"
+          skill: verbo_prep
+          rule: bez_predloga
+          items:
+            - q: "«Мы решили выйти»."
+              options: "Decidimos salir. | Decidimos a salir. | Decidimos de salir."
+              explain: "Decidir — без предлога."
+      - write:
+          title: "Впишите предлог"
+          skill: verbo_prep
+          rule: upr
+          format: "de / en / con / a"
+          items:
+            - q: "Cuento ___ vosotros."
+              a: con
+              explain: "Contar con."
+            - q: "Empezó ___ llorar."
+              a: a
+              explain: "Empezar a."
+            - q: "Trata ___ entenderlo."
+              a: de
+              explain: "Tratar de."
+      - learn: ["me cuesta (trabajo)", "relacionar con"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["me cuesta (trabajo) — мне трудно", "relacionar con — связывать с"]
+      - write:
+          title: "Впишите слово"
+          rule: none
+          items:
+            - q: "Мне трудно его понять. Me ___ trabajo entenderlo."
+              a: cuesta
+              format: "одно слово"
+              explain: "Me cuesta trabajo entenderlo. — Мне трудно его понять."
+            - q: "С чем ты это связываешь? ¿Con qué lo ___?"
+              a: relacionas
+              format: "одно слово"
+              explain: "¿Con qué lo relacionas? — С чем ты это связываешь?"
+      - table:
+          id: traduje
+          slide: new
+          title: "Особое прошедшее: traducir"
+          rows:
+            - [yo, "tradu**je**"]
+            - ["él, ella", "tradu**jo**"]
+            - [ellos, "tradu**jeron**"]
+            - ["так же", "decir → di**je**, conducir → condu**je**"]
+      - write:
+          title: "Впишите прошедшее"
+          skill: verbo_prep
+          rule: traduje
+          format: "одно слово"
+          items:
+            - q: "Ayer (traducir, yo) ___ dos páginas."
+              a: traduje
+              explain: "Traducir → traduje."
+            - q: "Los alumnos (traducir) ___ la canción."
+              a: tradujeron
+              explain: "-jeron, без i."
+              mistakes:
+                tradujieron: "После j буквы i нет: **tradujeron**."
+      - choose:
+          title: "Послушайте"
+          skill: verbo_prep
+          rule: upr
+          items:
+            - say: "No me acuerdo de su nombre."
+              options: "Я не помню, как его зовут. | Он не помнит моего имени. | Я не согласен с этим именем."
+              explain: "Acordarse de."
+              noaudio:
+                q: "Что значит «No me acuerdo de su nombre»?"
+                options: "Я не помню, как его зовут. | Он не помнит моего имени. | Я не согласен с этим именем."
+      - build:
+          title: "Соберите фразу"
+          skill: verbo_prep
+          rule: upr
+          items:
+            - es: "Me cuesta pensar en otra cosa."
+              ru: "Мне трудно думать о другом."
+              extra: [de]
+      - write:
+          title: "По-испански"
+          skill: verbo_prep
+          rule: upr
+          format: "фраза по-испански"
+          items:
+            - q: "Я думаю о тебе."
+              a: "Pienso en ti | Estoy pensando en ti"
+              explain: "Pensar en."
+            - q: "Это зависит от погоды."
+              a: "Depende del tiempo | Eso depende del tiempo | Esto depende del tiempo"
+              explain: "Depender de."
+      - compose:
+          title: "О чём вы думаете"
+          skill: verbo_prep
+          rule: upr
+          items:
+            - q: "Расскажите, о чём вы думаете по утрам, о чём мечтаете и что вам трудно даётся."
+              format: "Pienso en… Sueño con…"
+              words: [8, 45]
+              sentences: 3
+              checks:
+                - label: "pensar en"
+                  re: "\\bpiens(o|a) (\\w+ )?en\\b"
+                - label: "soñar con"
+                  re: "\\bsue.o con\\b"
+                - label: "трудно"
+                  re: "\\bme cuestan?\\b"
+              sample: "Por la mañana pienso en el desayuno y en nada más. Sueño con una casa sin despertadores. Me cuesta hablar antes del primer café, y después también."
+              sample_ru: "По утрам я думаю о завтраке и больше ни о чём. Мечтаю о доме без будильников. Мне трудно говорить до первого кофе — и после тоже."
+
+  - id: vocab_escuela
+    kind: vocab
+    title: "De Primaria a Bachillerato"
+    goal: "назвать ступени образования"
+    version: 2
+    allow: [gratuita, papel, "cádiz", dura, principio, final]
+    vocab:
+      - "🎓 la educación [эдукаθьо́н] — образование; воспитание :: La educación es gratuita. — Образование бесплатное."
+      - "🧒 primario/a [прима́рьо, прима́рья] — начальный; основной {note: \"В Испании ступень называют просто Primaria.\"} :: La escuela primaria empieza a los seis años. — Начальная школа начинается в шесть лет."
+      - "🏫 la Secundaria [сэкунда́рья] — средняя школа (12–16 лет) :: Mi hijo está en Secundaria. — Сын учится в средней школе."
+      - "🥈 secundario/a [сэкунда́рьо, сэкунда́рья] — второстепенный; средний :: Un papel secundario. — Второстепенная роль."
+      - "🎒 el Bachillerato [бачийера́то] — старшие классы (16–18 лет) :: El Bachillerato dura dos años. — Старшая школа длится два года."
+      - "📆 el trimestre [тримэ́стрэ] — четверть, триместр :: El curso tiene tres trimestres. — В учебном году три триместра."
+      - "🗓 el semestre [сэмэ́стрэ] — семестр :: Este semestre tengo cinco exámenes. — В этом семестре у меня пять экзаменов."
+      - "🐣 inicial [иниθья́ль] — начальный :: El nivel inicial es A1. — Начальный уровень — A1."
+    blocks:
+      - "Ирина чертит таблицу: российская школа слева, испанская справа. Ничего не совпадает."
+      - learn: ["la educación", "primario/a", "la Secundaria", "secundario/a"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs:
+            - "la educación — образование; воспитание"
+            - "primario/a — начальный; основной"
+            - "la Secundaria — средняя школа (12–16 лет)"
+            - "secundario/a — второстепенный; средний"
+      - learn: ["el Bachillerato", "el trimestre", "el semestre", inicial]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Hizo el ___ en Cádiz. — Он окончил старшие классы в Кадисе."
+              options: "Bachillerato | trimestre | semestre"
+              explain: "el Bachillerato — старшие классы (16–18 лет)."
+            - q: "Aprobé el segundo ___. — Я сдал второй триместр."
+              options: "trimestre | Bachillerato | educación"
+              explain: "el trimestre — четверть, триместр."
+            - q: "El ___ acaba en junio. — Семестр заканчивается в июне."
+              options: "semestre | educación | Secundaria"
+              explain: "el semestre — семестр."
+            - q: "La letra ___ va en rojo. — Начальная буква выделена красным."
+              options: "inicial | secundario | primario"
+              explain: "inicial — начальный."
+      - dialogue:
+          id: tabla
+          title: "Две школы"
+          lines:
+            - "Irina: Entonces, ¿la escuela primaria dura seis años? | Значит, начальная школа длится шесть лет?"
+            - "Ana: Sí. Luego, cuatro de Secundaria y dos de Bachillerato. | Да. Потом четыре года средней и два старшей."
+            - "Irina: Y el curso, ¿se divide en semestres? | А год делится на семестры?"
+            - "Ana: En trimestres. En la universidad, en semestres. | На триместры. А в университете — на семестры."
+            - "Irina: ¿Y la educación es gratuita? | А образование бесплатное?"
+            - "Ana: Sí. Los libros, no. | Да. Учебники — нет."
+            - "Pablo: Yo hice Secundaria dos veces. | А я прошёл среднюю школу дважды."
+            - "Ana: No, Pablo. Solo te perdías por los pasillos. | Нет, Пабло. Ты просто терялся в коридорах."
+      - choose:
+          title: "Сравните школы"
+          source: tabla
+          skill: estudios_b1
+          items:
+            - q: "¿Cuántos años hay entre el principio y el final de la escuela?"
+              options: "Doce. | Diez. | Seis."
+              explain: "Seis, cuatro y dos."
+            - q: "¿Cómo se divide el año en la universidad?"
+              options: "En dos partes. | En tres partes. | En cuatro partes."
+              explain: "En la universidad, en semestres."
+            - q: "¿Qué hay que pagar?"
+              options: "Los libros. | Las clases. | Los exámenes."
+              explain: "Los libros, no."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Он работает в сфере образования. Trabaja en ___."
+              a: "educación"
+              format: "одно слово"
+              explain: "Trabaja en educación. — Он работает в сфере образования."
+            - q: "В средней школе я завалил три предмета. En ___ suspendí tres."
+              a: "Secundaria"
+              format: "одно слово"
+              explain: "En Secundaria suspendí tres. — В средней школе я завалил три предмета."
+            - q: "Он окончил старшие классы в Кадисе. Hizo el ___ en Cádiz."
+              a: "Bachillerato"
+              format: "одно слово"
+              explain: "Hizo el Bachillerato en Cádiz. — Он окончил старшие классы в Кадисе."
+            - q: "Начальная буква выделена красным. La letra ___ va en rojo."
+              a: inicial
+              format: "одно слово"
+              explain: "La letra inicial va en rojo. — Начальная буква выделена красным."
+      - write:
+          title: "Одним словом"
+          free: true
+          skill: estudios_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Tres meses de clase: un ___."
+              a: trimestre
+              explain: "Триместр — el trimestre."
+            - q: "No es lo más importante, es ___."
+              a: secundario
+              explain: "Второстепенный — secundario."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Es un color primario."
+              options: "Это основной цвет. | У начальной школы новый цвет. | Это мой любимый цвет."
+              explain: "Es un color primario. — Это основной цвет."
+              noaudio:
+                q: "Что значит «Es un color primario»?"
+                options: "Это основной цвет. | У начальной школы новый цвет. | Это мой любимый цвет."
+            - say: "El semestre acaba en junio."
+              options: "Семестр заканчивается в июне. | Семестр начался в июне. | В июне экзаменов нет."
+              explain: "El semestre acaba en junio. — Семестр заканчивается в июне."
+              noaudio:
+                q: "Что значит «El semestre acaba en junio»?"
+                options: "Семестр заканчивается в июне. | Семестр начался в июне. | В июне экзаменов нет."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "El Bachillerato dura dos años."
+              ru: "Старшая школа длится два года."
+
+  - id: repaso_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · вести · заявка"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [el, la, a, en, con, "dueño", "compañía", tengo, un, ventanilla, viajamos, su, "decisión", lo, encargo]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Viajamos en litera toda la noche."
+              options: "Мы всю ночь ехали в спальном вагоне. | У меня для тебя поручение. | На таможне открыли термос."
+              explain: "Viajamos en litera toda la noche. — Мы всю ночь ехали в спальном вагоне."
+              noaudio:
+                q: "Что значит «Viajamos en litera toda la noche»?"
+                options: "Мы всю ночь ехали в спальном вагоне. | У меня для тебя поручение. | На таможне открыли термос."
+            - say: "He mandado la solicitud."
+              options: "Я отправил заявку. | Это маленькая компания. | У меня получилось."
+              explain: "He mandado la solicitud. — Я отправил заявку."
+              noaudio:
+                q: "Что значит «He mandado la solicitud»?"
+                options: "Я отправил заявку. | Это маленькая компания. | У меня получилось."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Это маленькая компания. Es una ___ pequeña."
+              a: "compañía"
+              format: "одно слово, начинается на «c…»"
+              explain: "Es una compañía pequeña. — Это маленькая компания."
+            - q: "На таможне открыли термос. En la ___ abrieron el termo."
+              a: aduana
+              format: "одно слово, начинается на «a…»"
+              explain: "En la aduana abrieron el termo. — На таможне открыли термос."
+            - q: "У меня для тебя поручение. Tengo un ___ para ti."
+              a: encargo
+              format: "одно слово, начинается на «e…»"
+              explain: "Tengo un encargo para ti. — У меня для тебя поручение."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "El perro guiaba a su dueño."
+              ru: "Собака вела хозяина."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Это трудное решение. Es una ___ difícil."
+              a: "decisión"
+              format: "одно слово, начинается на «d…»"
+              explain: "Es una decisión difícil. — Это трудное решение."
+            - q: "Он сотрудничает с журналом. ___ una revista."
+              a: "Colabora con"
+              format: "выражение: 2 слова, начинается на «c…»"
+              explain: "Colabora con una revista. — Он сотрудничает с журналом."
+            - q: "У меня получилось. Lo he ___."
+              a: logrado
+              format: "одно слово, начинается на «l…»"
+              explain: "Lo he logrado. — У меня получилось."
+            - q: "Обратитесь в третье окошко. ___ a la ventanilla tres."
+              a: "Diríjase"
+              format: "одно слово, начинается на «d…»"
+              explain: "Diríjase a la ventanilla tres. — Обратитесь в третье окошко."
+
+  - id: sistema
+    kind: reading
+    title: "De cero a diez"
+    goal: "понять, как устроены испанская школа и оценки"
+    version: 2
+    allow:
+      - obligatorio
+      - obligatorios
+      - obligatoria
+      - obligatorias
+      - el
+      - sobresaliente
+      - sobresalientes
+      - existir
+      - dios
+      - la
+      - biblioteca
+      - bibliotecas
+      - "geografía"
+      - "geografías"
+      - los
+      - estudios
+      - construir
+      - cincos
+      - ochos
+      - rusa
+      - cero
+      - mundo
+      - calcula
+      - comentarios
+      - final
+      - existe
+      - construido
+    vocab:
+      - "👍 el notable [нота́бле] — «хорошо» (7–8 из 10) {note: \"Как прилагательное — «заметный».\"} :: Saqué un notable. — Я получил «хорошо»."
+      - "✅ el aprobado [апроба́до] — «зачтено», «удовлетворительно» :: Con un aprobado me basta. — Мне хватит и тройки."
+      - "❌ el suspenso [суспэ́нсо] — «неудовлетворительно», двойка :: Me han puesto un suspenso. — Мне поставили двойку."
+      - "🏁 la nota final [но́та фина́ль] — итоговая оценка {forms: [nota final, notas finales]} :: La nota final es un siete. — Итоговая оценка — семь."
+    blocks:
+      - "Ана написала для мамы Ирины короткую справку. С комментариями автора."
+      - learn: ["el notable", "el aprobado", "el suspenso", "la nota final"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs:
+            - "el notable — «хорошо» (7–8 из 10)"
+            - "el aprobado — «зачтено», «удовлетворительно»"
+            - "el suspenso — «неудовлетворительно», двойка"
+            - "la nota final — итоговая оценка"
+      - reading:
+          id: notas_es
+          title: "La escuela española, explicada a una madre rusa"
+          text: |
+            **Primero.** En España los niños empiezan la escuela **primaria** a los seis años y la terminan a los doce. Después va la **Secundaria**, cuatro años obligatorios: ahí aprenden biología, geografía y a contestar. A los dieciséis, el que quiere deja los estudios, y el que no sabe qué quiere hace **Bachillerato**.
+
+            **Segundo: las notas.** Van de cero a diez. De cero a cuatro, es un **suspenso**: hay que repetir el examen. Cinco es un **aprobado**; hay gente que ha construido su vida sobre un cinco. Seis es «bien». Siete y ocho, **notable**. Nueve y diez, sobresaliente. El diez existe, pero algunos profesores dicen que es solo para Dios.
+
+            Señora, si su hija le dice que ha sacado un cinco, no la abrace: en su país es la mejor nota, aquí es la que se saca cuando se estudia en el autobús.
+
+            **Tercero.** Los exámenes son en junio. Durante ese mes, los estudiantes viven en la biblioteca, comen de pie y no saben qué día es. En julio salen las **notas finales**. En agosto nadie se acuerda de nada, y en septiembre todo **vuelve a empezar**.
+
+            *P. D. Irina no saca cincos. Irina saca ochos y dice que son un fracaso. Dígale usted algo.*
+          translation: |
+            Первое. В Испании дети идут в начальную школу в шесть лет и заканчивают её в двенадцать. Потом средняя школа, четыре обязательных года: там учат биологию, географию и огрызаться. В шестнадцать кто хочет — бросает учёбу, а кто не знает, чего хочет, идёт в старшие классы.
+
+            Второе: оценки. От нуля до десяти. От нуля до четырёх — «неудовлетворительно»: экзамен надо пересдавать. Пять — «удовлетворительно»; есть люди, которые построили на пятёрке всю жизнь. Шесть — «неплохо». Семь и восемь — «хорошо». Девять и десять — «отлично». Десятка существует, но некоторые учителя говорят, что она только для Бога.
+
+            Сеньора, если дочь скажет вам, что получила пятёрку, не обнимайте её: в вашей стране это лучшая оценка, а здесь её получают, когда учат в автобусе.
+
+            Третье. Экзамены — в июне. Весь месяц студенты живут в библиотеке, едят стоя и не знают, какой сегодня день. В июле объявляют итоговые оценки. В августе никто ничего не помнит, а в сентябре всё начинается сначала.
+
+            P. S. Ирина не получает пятёрок. Ирина получает восьмёрки и говорит, что это провал. Скажите ей хоть вы что-нибудь.
+      - table:
+          title: "Слова к справке"
+          rows:
+            - ["obligatorio/a", "обязательный"]
+            - ["el sobresaliente", "«отлично»"]
+            - [existir, "существовать"]
+            - ["Dios", "Бог"]
+            - ["la biblioteca", "библиотека"]
+            - ["la geografía", "география"]
+            - ["los estudios", "учёба"]
+            - [construir, "строить"]
+      - choose:
+          title: "Что вы узнали о школе?"
+          source: notas_es
+          skill: estudios_b1
+          items:
+            - q: "¿Qué parte de la escuela no es obligatoria?"
+              options: "El Bachillerato. | La Primaria. | La Secundaria."
+              explain: "A los dieciséis, el que quiere deja los estudios."
+            - q: "¿Qué nota es un siete?"
+              options: "Un notable. | Un aprobado. | Un suspenso."
+              explain: "Siete y ocho, notable."
+            - q: "¿Por qué no hay que alegrarse de un cinco?"
+              options: "En España es una nota baja. | Es un error. | Es la nota de otro."
+              explain: "Es la que se saca cuando se estudia en el autobús."
+            - q: "¿Cuándo se saben las notas finales?"
+              options: "En julio. | En junio. | En septiembre."
+              explain: "En julio salen las notas finales."
+            - q: "¿Qué le parece a Irina un ocho?"
+              options: "Poco. | Mucho. | Normal."
+              explain: "Irina saca ochos y dice que son un fracaso."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Три «хорошо» и девятка. Tres ___ y un nueve."
+              a: notables
+              format: "одно слово"
+              explain: "Tres notables y un nueve. — Три «хорошо» и девятка."
+            - q: "По химии у меня «удовлетворительно». Tengo un ___ en Química."
+              a: aprobado
+              format: "одно слово"
+              explain: "Tengo un aprobado en Química. — По химии у меня «удовлетворительно»."
+            - q: "Две двойки — не конец света. Dos ___ no son el fin del mundo."
+              a: suspensos
+              format: "одно слово"
+              explain: "Dos suspensos no son el fin del mundo. — Две двойки — не конец света."
+            - q: "Как считается итоговая оценка? ¿Cómo se calcula la ___?"
+              a: "nota final"
+              format: "выражение: 2 слова"
+              explain: "¿Cómo se calcula la nota final? — Как считается итоговая оценка?"
+      - write:
+          title: "Какая это оценка?"
+          free: true
+          skill: matricula_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Un ocho en España es un ___."
+              a: notable
+              explain: "7–8 — notable."
+            - q: "Un tres en España es un ___."
+              a: suspenso
+              explain: "0–4 — suspenso."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Con un aprobado me basta."
+              options: "Мне хватит и тройки. | Мне нужна пятёрка. | Я не сдам этот экзамен."
+              explain: "Con un aprobado me basta. — Мне хватит и тройки."
+              noaudio:
+                q: "Что значит «Con un aprobado me basta»?"
+                options: "Мне хватит и тройки. | Мне нужна пятёрка. | Я не сдам этот экзамен."
+            - say: "¿Cómo se calcula la nota final?"
+              options: "Как считается итоговая оценка? | Когда объявят оценки? | Кто поставил эту оценку?"
+              explain: "¿Cómo se calcula la nota final? — Как считается итоговая оценка?"
+              noaudio:
+                q: "Что значит «¿Cómo se calcula la nota final?»?"
+                options: "Как считается итоговая оценка? | Когда объявят оценки? | Кто поставил эту оценку?"
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Dos suspensos no son el fin del mundo."
+              ru: "Две двойки — не конец света."
+
+  - id: recordar
+    kind: grammar
+    title: "Recuerdo, me acuerdo de"
+    goal: "вспомнить — двумя способами"
+    version: 2
+    allow: [maestra, mochila, "acuérdate", "recuérdame", blanco, el, la, los]
+    vocab:
+      - "🧠 la mente [мэ́нтэ] — ум, сознание :: Tengo la mente en blanco. — У меня в голове пусто."
+      - "💡 el sentido [сэнти́до] — смысл; чувство :: Esto no tiene sentido. — Это не имеет смысла."
+    blocks:
+      - compare:
+          id: dva_glagola
+          title: "Одно и то же, но с разной грамматикой"
+          cards:
+            - head: "recordar + что"
+              say: false
+              label: "без se, без предлога"
+              tone: blue
+              ex: ["**Recuerdo** tu cara. — Я помню твоё лицо.", "No **recuerdo** dónde vive. — Не помню, где он живёт."]
+            - head: "acordarse de + что"
+              say: false
+              label: "с se и с de"
+              tone: sun
+              ex: ["**Me acuerdo de** tu cara. — Я помню твоё лицо.", "No **me acuerdo de** dónde vive. — Не помню, где он живёт."]
+      - note:
+          id: eshche
+          text: "**Recordar** умеет ещё одно — «напоминать»: _Me **recuerdas** a mi hermano_ — «ты напоминаешь мне брата»; _**Recuérdame** que compre pan_ — «напомни мне купить хлеб»."
+      - choose:
+          title: "Выберите"
+          skill: recordar_acordarse
+          rule: dva_glagola
+          items:
+            - q: "No ___ su nombre."
+              options: "recuerdo | me acuerdo | me recuerdo"
+              explain: "Без de — recuerdo."
+            - q: "¿Te ___ de mí?"
+              options: "acuerdas | recuerdas | recordar"
+              explain: "Te… de — acuerdas."
+            - q: "Esta canción me ___ a mi abuela."
+              options: "recuerda | acuerda | se acuerda"
+              explain: "Напоминает — me recuerda a."
+      - write:
+          title: "Дополните"
+          skill: recordar_acordarse
+          rule: dva_glagola
+          format: "одно слово"
+          items:
+            - q: "Me ___ de todo lo que dijiste. (помню)"
+              a: acuerdo
+              explain: "Me acuerdo de."
+            - q: "No ___ qué hicimos ayer. (мы не помним, без se)"
+              a: recordamos
+              explain: "Recordar без se."
+            - q: "¡___ de llamar a mamá! (не забудь, ты)"
+              a: "Acuérdate"
+              explain: "Acordarse → acuérdate."
+      - learn: ["la mente", "el sentido"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["la mente — ум, сознание", "el sentido — смысл; чувство"]
+      - write:
+          title: "Впишите слово"
+          rule: none
+          items:
+            - q: "Мне пришла в голову мысль. Me vino a la ___ una idea."
+              a: "mente | cabeza"
+              format: "одно слово"
+              explain: "Me vino a la mente una idea. — Мне пришла в голову мысль."
+            - q: "У него есть чувство юмора. Tiene ___ del humor."
+              a: sentido
+              format: "одно слово"
+              explain: "Tiene sentido del humor. — У него есть чувство юмора."
+      - choose:
+          title: "Послушайте"
+          skill: recordar_acordarse
+          rule: eshche
+          items:
+            - say: "Recuérdame que llame a Tom."
+              options: "Напомни мне позвонить Тому. | Я помню, что Том звонил. | Том напомнил мне позвонить."
+              explain: "Recuérdame que + subjuntivo."
+              noaudio:
+                q: "Что значит «Recuérdame que llame a Tom»?"
+                options: "Напомни мне позвонить Тому. | Я помню, что Том звонил. | Том напомнил мне позвонить."
+            - say: "Me recuerdas a tu padre."
+              options: "Ты напоминаешь мне своего отца. | Ты помнишь моего отца. | Твой отец меня помнит."
+              explain: "Recordar a — напоминать."
+              noaudio:
+                q: "Что значит «Me recuerdas a tu padre»?"
+                options: "Ты напоминаешь мне своего отца. | Ты помнишь моего отца. | Твой отец меня помнит."
+      - build:
+          title: "Соберите фразу"
+          skill: recordar_acordarse
+          rule: dva_glagola
+          items:
+            - es: "No me acuerdo de dónde aparqué."
+              ru: "Не помню, где я припарковался."
+              extra: [recuerdo]
+      - write:
+          title: "По-испански"
+          skill: recordar_acordarse
+          rule: dva_glagola
+          format: "фраза по-испански"
+          items:
+            - q: "Ты меня помнишь?"
+              a: "¿Te acuerdas de mí? | ¿Me recuerdas? | ¿Tú te acuerdas de mí?"
+              explain: "Te acuerdas de mí."
+            - q: "Я этого не помню."
+              a: "No me acuerdo de eso | No recuerdo eso | No lo recuerdo | No me acuerdo de esto | No me acuerdo"
+              explain: "Me acuerdo de / recuerdo."
+      - compose:
+          title: "Первый день в школе"
+          skill: recordar_acordarse
+          rule: dva_glagola
+          items:
+            - q: "Что вы помните о первом дне в школе и чего не помните? Используйте оба глагола."
+              format: "Me acuerdo de… No recuerdo…"
+              words: [8, 45]
+              sentences: 2
+              checks:
+                - label: "acordarse de"
+                  re: "\\bme acuerdo de\\b"
+                - label: recordar
+                  re: "\\brecuerdo\\b"
+              sample: "Me acuerdo de la mochila: era más grande que yo. Me acuerdo de las flores y de los zapatos nuevos, que me apretaban. No recuerdo qué dijo la maestra, pero recuerdo que lloré menos que mi madre."
+              sample_ru: "Помню портфель: он был больше меня. Помню цветы и новые туфли, которые жали. Не помню, что сказала учительница, но помню, что плакала меньше мамы."
+
+  - id: vocab_apuntarse
+    kind: vocab
+    title: "Quería apuntarme"
+    goal: "записаться на курс"
+    version: 2
+    allow:
+      - plazas
+      - "natación"
+      - puntual
+      - resultado
+      - resultados
+      - oficial
+      - alumno
+      - quien
+      - inscrito
+      - inscribo
+      - dieron
+      - depende
+      - papel
+      - final
+      - el
+      - la
+      - los
+      - apuntarme
+      - apuntarse
+      - apuntas
+      - apunto
+      - matricula
+      - matricularme
+      - matricularse
+      - matriculo
+      - "matriculó"
+      - ingresar
+      - "ingresó"
+    vocab:
+      - "✍️ apuntarse a [апунта́рсэ а] — записаться на {forms: [me apunto a, te apuntas a, apuntarse a, apuntarme a, me he apuntado a, apuntarme, apunta, apuntaba, apuntabais, apuntaban, apuntabas, apuntad, apuntado, apuntamos, apuntan, apuntando, apuntaron, apuntaría, apuntaríais, apuntaríamos, apuntarían, apuntarías, apuntas, apuntaste, apuntasteis, apunte, apunten, apunto, apuntábamos, apuntáis, apunté, apuntó]} :: Me apunto a un curso de baile. — Я записываюсь на курсы танцев."
+      - "🧾 la matrícula [матри́кула] — запись, плата за обучение {note: \"У машины la matrícula — номерной знак.\"} :: La matrícula cuesta cien euros. — Запись стоит сто евро."
+      - "🎓 matricularse en [матрикула́рсэ эн] — записаться, поступить на {forms: [se matriculó en, matricularme en, matricularse en, me matriculo en, matricula, matriculaba, matriculabais, matriculaban, matriculabas, matriculad, matriculado, matriculamos, matriculan, matriculando, matricularon, matricularía, matricularíais, matricularíamos, matricularían, matricularías, matriculas, matriculaste, matriculasteis, matricule, matriculen, matriculo, matriculábamos, matriculáis, matriculé, matriculó]} :: Se matriculó en Biología. — Она поступила на биологию."
+      - "🖊 inscribir [инскриби́р] — записать, зачислить {note: \"О себе — inscribirse. Причастие — inscrito.\"} :: Inscribí a mi hijo en natación. — Я записал сына на плавание."
+      - "🚪 ingresar en [ингрэса́р эн] — поступать в {forms: [ingresó en, ingresar en, ingresa, ingresaba, ingresabais, ingresaban, ingresabas, ingresad, ingresado, ingresamos, ingresan, ingresando, ingresaron, ingresaría, ingresaríais, ingresaríamos, ingresarían, ingresarías, ingresas, ingresaste, ingresasteis, ingrese, ingresen, ingreso, ingresábamos, ingresáis, ingresé, ingresó], note: \"Ещё: ingresar dinero — «внести на счёт», ingresar en el hospital.\"} :: Ingresó en la universidad a los veinte. — Он поступил в университет в двадцать."
+      - "💶 la beca [бэ́ка] — стипендия :: Le dieron una beca. — Ему дали стипендию."
+      - "📃 el certificado [θэртифика́до] — справка, свидетельство :: Necesito un certificado de nivel. — Мне нужен сертификат об уровне."
+      - "🏅 el diploma [дипло́ма] — диплом, грамота :: Colgó el diploma en la cocina. — Он повесил диплом на кухне."
+    blocks:
+      - "Утро, секретариат языковой школы. Ирина хочет записаться на следующий уровень ещё до результата. Для уверенности."
+      - learn: ["apuntarse a", "la matrícula", "matricularse en", inscribir]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "¿___ la cena? — Пойдёшь с нами на ужин?"
+              options: "Te apuntas a | matricularme en | matrícula"
+              explain: "apuntarse a — записаться на."
+            - q: "Se abre la ___ en julio. — Запись открывается в июле."
+              options: "matrícula | Te apuntas a | inscribir"
+              explain: "la matrícula — запись, плата за обучение."
+            - q: "Quiero ___ un curso. — Хочу записаться на курс."
+              options: "matricularme en | Te apuntas a | inscribir"
+              explain: "matricularse en — записаться, поступить на."
+            - q: "¿Puedo ___ a dos personas? — Можно записать двоих?"
+              options: "inscribir | Te apuntas a | matricularme en"
+              explain: "inscribir — записать, зачислить."
+      - learn: ["ingresar en", "la beca", "el certificado", "el diploma"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["ingresar en — поступать в", "la beca — стипендия", "el certificado — справка, свидетельство", "el diploma — диплом, грамота"]
+      - dialogue:
+          id: secretaria_esc
+          title: "В секретариате"
+          lines:
+            - "Irina: Buenos días. Quería apuntarme a un curso. No sé si hay plazas. | Добрый день. Я хотела записаться на курс. Не знаю, есть ли места."
+            - "Secretaria: ¿De qué nivel? | Какого уровня?"
+            - "Irina: Depende. ¿Cuándo salen los resultados del examen de hoy? | Смотря как. Когда будут результаты сегодняшнего экзамена?"
+            - "Secretaria: En tres semanas. ¿Ya lo ha hecho? | Через три недели. Вы его уже сдали?"
+            - "Irina: No. Empieza en diez minutos. | Нет. Он начинается через десять минут."
+            - "Secretaria: … La matrícula son noventa euros. Le damos un certificado. | … Запись — девяносто евро. Выдадим сертификат."
+            - "Irina: ¿Hay becas? | А стипендии есть?"
+            - "Secretaria: Hay una. Para quien llegue puntual al examen. ¡Corra! | Есть одна. Для тех, кто придёт на экзамен вовремя. Бегите!"
+      - choose:
+          title: "Что узнала Ирина?"
+          source: secretaria_esc
+          skill: matricula_b1
+          items:
+            - q: "¿Por qué no sabe Irina a qué nivel apuntarse?"
+              options: "Todavía no ha hecho el examen. | No le gusta el curso. | No hay plazas."
+              explain: "Empieza en diez minutos."
+            - q: "¿Cuándo sabrá el resultado?"
+              options: "En tres semanas. | Hoy. | En julio."
+              explain: "En tres semanas."
+            - q: "¿Qué recibe el alumno al final del curso?"
+              options: "Un papel oficial. | Una beca. | Noventa euros."
+              explain: "Le damos un certificado."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Запись открывается в июле. Se abre la ___ en julio."
+              a: "matrícula"
+              format: "одно слово"
+              explain: "Se abre la matrícula en julio. — Запись открывается в июле."
+            - q: "Можно записать двоих? ¿Puedo ___ a dos personas?"
+              a: inscribir
+              format: "одно слово"
+              explain: "¿Puedo inscribir a dos personas? — Можно записать двоих?"
+            - q: "Он живёт на стипендию. Vive de la ___."
+              a: beca
+              format: "одно слово"
+              explain: "Vive de la beca. — Он живёт на стипендию."
+            - q: "Ему дали грамоту за пунктуальность. Le dieron un ___ por llegar puntual."
+              a: diploma
+              format: "одно слово"
+              explain: "Le dieron un diploma por llegar puntual. — Ему дали грамоту за пунктуальность."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Me apunto a un curso de baile."
+              ru: "Я записываюсь на курсы танцев."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Se matriculó en Biología."
+              ru: "Она поступила на биологию."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Ingresó en la universidad a los veinte."
+              ru: "Он поступил в университет в двадцать."
+      - write:
+          title: "Скажите иначе"
+          free: true
+          skill: matricula_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Es el dinero que dan para estudiar: la ___."
+              a: beca
+              explain: "Стипендия — la beca."
+            - q: "Quiero hacer un curso: me ___ mañana."
+              a: "apunto | matriculo | inscribo"
+              explain: "Записываюсь — me apunto."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Se abre la matrícula en julio."
+              options: "Запись открывается в июле. | В июле школа закрыта. | Плата в июле выше."
+              explain: "Se abre la matrícula en julio. — Запись открывается в июле."
+              noaudio:
+                q: "Что значит «Se abre la matrícula en julio»?"
+                options: "Запись открывается в июле. | В июле школа закрыта. | Плата в июле выше."
+            - say: "Necesito un certificado de nivel."
+              options: "Мне нужен сертификат об уровне. | У меня есть сертификат. | Мне нужно повысить уровень."
+              explain: "Necesito un certificado de nivel. — Мне нужен сертификат об уровне."
+              noaudio:
+                q: "Что значит «Necesito un certificado de nivel»?"
+                options: "Мне нужен сертификат об уровне. | У меня есть сертификат. | Мне нужно повысить уровень."
+
+  - id: repaso_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · путь · тема"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [el, la, a, de, las, dejar, estoy, aplazado, espera, su, dispuesto]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Me he propuesto dejar de fumar."
+              options: "Я решил бросить курить. | Напиши тему письма. | Не переходите через пути."
+              explain: "Me he propuesto dejar de fumar. — Я решил бросить курить."
+              noaudio:
+                q: "Что значит «Me he propuesto dejar de fumar»?"
+                options: "Я решил бросить курить. | Напиши тему письма. | Не переходите через пути."
+            - say: "No crucen las vías."
+              options: "Не переходите через пути. | Он всю жизнь упорно трудился. | Он преодолел свой страх."
+              explain: "No crucen las vías. — Не переходите через пути."
+              noaudio:
+                q: "Что значит «No crucen las vías»?"
+                options: "Не переходите через пути. | Он всю жизнь упорно трудился. | Он преодолел свой страх."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Он преодолел свой страх. Ha ___ su miedo."
+              a: superado
+              format: "одно слово, начинается на «s…»"
+              explain: "Ha superado su miedo. — Он преодолел свой страх."
+            - q: "Вам удобно в понедельник? ¿Le ___ el lunes?"
+              a: conviene
+              format: "одно слово, начинается на «c…»"
+              explain: "¿Le conviene el lunes? — Вам удобно в понедельник?"
+            - q: "Я очень стараюсь. ___ mucho."
+              a: "Me esfuerzo"
+              format: "выражение: 2 слова, начинается на «m…»"
+              explain: "Me esfuerzo mucho. — Я очень стараюсь."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Aproveché la espera para dormir."
+              ru: "Я использовал ожидание, чтобы поспать."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Напиши тему письма. Escribe el ___ del correo."
+              a: asunto
+              format: "одно слово, начинается на «a…»"
+              explain: "Escribe el asunto del correo. — Напиши тему письма."
+            - q: "Свадьбу отложили. Han ___ la boda."
+              a: "retrasado | aplazado"
+              format: "одно слово, начинается на «r…»"
+              explain: "Han retrasado la boda. — Свадьбу отложили."
+            - q: "Я готов учиться. Estoy ___ aprender."
+              a: "dispuesto a"
+              format: "выражение: 2 слова, начинается на «d…»"
+              explain: "Estoy dispuesto a aprender. — Я готов учиться."
+            - q: "Он всю жизнь упорно трудился. Trabajó ___ toda su vida."
+              a: duramente
+              format: "одно слово, начинается на «d…»"
+              explain: "Trabajó duramente toda su vida. — Он всю жизнь упорно трудился."
+
+  - id: terminos
+    kind: grammar
+    title: "El idioma del manual"
+    goal: "понять испанский учебник испанского"
+    version: 2
+    allow:
+      - sujeto
+      - sujetos
+      - objeto
+      - indirecto
+      - indicativo
+      - imperativo
+      - imperativos
+      - compuesto
+      - compuestos
+      - participio
+      - participios
+      - "terminación"
+      - reflexivo
+      - reflexivos
+      - conjugar
+      - conjuga
+      - comillas
+      - "exclamación"
+      - exclamaciones
+      - diminutivo
+      - diminutivos
+      - "énfasis"
+      - claves
+      - subraya
+      - "página"
+      - principio
+      - femenino
+      - masculino
+      - dificultad
+      - casita
+      - perrito
+      - "señal"
+      - verbo
+      - verbos
+      - verbal
+      - subjuntivo
+      - el
+      - la
+      - estudios
+    vocab:
+      - "⚧ el género [хэ́нэро] — род; жанр :: «Agua» es de género femenino. — Agua — женского рода."
+      - "❗️ el signo [си́гно] — знак :: El signo de pregunta va al principio y al final. — Знак вопроса ставят в начале и в конце."
+      - "⬇️ inferior [инфэрьо́р] — нижний; низший :: Está en la parte inferior de la página. — Это внизу страницы."
+    blocks:
+      - "Ирина открывает учебник: правила — на испанском. Половину слов она знала, даже не замечая."
+      - table:
+          id: slova_uchebnika
+          title: "Слова из учебника"
+          rows:
+            - ["el sujeto, el objeto indirecto", "подлежащее, косвенное дополнение"]
+            - ["el indicativo, el subjuntivo, el imperativo", "три наклонения"]
+            - ["un tiempo verbal compuesto", "сложное время: he hecho"]
+            - ["el participio, la terminación", "причастие, окончание"]
+            - ["un verbo reflexivo", "возвратный глагол: lavarse"]
+            - [conjugar, "спрягать"]
+            - ["las comillas, la exclamación", "кавычки, восклицание"]
+            - ["el diminutivo, el énfasis", "уменьшительное слово, эмфаза (выделение)"]
+            - ["las claves", "ключи, ответы в конце книги"]
+            - ["tres grados de dificultad", "три степени сложности"]
+      - choose:
+          title: "Что просит задание?"
+          skill: estudios_b1
+          rule: slova_uchebnika
+          items:
+            - q: "«Conjuga el verbo en imperativo»."
+              options: "Поставь глагол в приказную форму. | Найди глагол в тексте. | Замени глагол синонимом."
+              explain: "Conjugar — спрягать, imperativo — приказ."
+            - q: "«Subraya el sujeto»."
+              options: "Подчеркни подлежащее. | Подчеркни глагол. | Подчеркни предлог."
+              explain: "El sujeto — подлежащее."
+            - q: "«Pon las palabras entre comillas»."
+              options: "Поставь слова в кавычки. | Поставь слова в скобки. | Поставь слова через запятую."
+              explain: "Las comillas — кавычки."
+            - q: "«Las claves están en la página 90»."
+              options: "Ответы на странице 90. | Правила на странице 90. | Ключи от класса у вахтёра."
+              explain: "Las claves — ответы."
+      - choose:
+          title: "Что это?"
+          skill: estudios_b1
+          rule: slova_uchebnika
+          items:
+            - q: "«hablado, escrito»"
+              options: "participios | diminutivos | sujetos"
+              explain: "Причастия."
+            - q: "«casita, perrito»"
+              options: "diminutivos | participios | exclamaciones"
+              explain: "Уменьшительные."
+            - q: "«he comido, había salido»"
+              options: "tiempos compuestos | imperativos | sujetos"
+              explain: "Haber + причастие — сложные времена."
+            - q: "«ducharse, vestirse»"
+              options: "verbos reflexivos | participios | comillas"
+              explain: "Возвратные глаголы."
+      - learn: ["el género", "el signo", inferior]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["el género — род; жанр", "el signo — знак", "inferior — нижний; низший"]
+      - write:
+          title: "Впишите слово"
+          rule: none
+          items:
+            - q: "Какой жанр кино тебе нравится? ¿Qué ___ de películas te gusta?"
+              a: "género"
+              format: "одно слово"
+              explain: "¿Qué género de películas te gusta? — Какой жанр кино тебе нравится?"
+            - q: "Это хороший знак. Es un buen ___."
+              a: "signo | señal"
+              format: "одно слово"
+              explain: "Es un buen signo. — Это хороший знак."
+            - q: "Его уровень ниже моего. Tiene un nivel ___ al mío."
+              a: inferior
+              format: "одно слово"
+              explain: "Tiene un nivel inferior al mío. — Его уровень ниже моего."
+      - choose:
+          title: "Послушайте"
+          skill: estudios_b1
+          rule: none
+          items:
+            - say: "¿De qué género es «mano»?"
+              options: "Какого рода слово mano? | Какая это рука? | Что значит слово mano?"
+              explain: "Género — род: la mano."
+              noaudio:
+                q: "Что значит «¿De qué género es «mano»?»?"
+                options: "Какого рода слово mano? | Какая это рука? | Что значит слово mano?"
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Está en la parte inferior de la página."
+              ru: "Это внизу страницы."
+      - write:
+          title: "Ответьте учебнику"
+          skill: estudios_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "«Problema» es de género ___. (masculino / femenino)"
+              a: masculino
+              explain: "El problema."
+            - q: "El participio de «escribir» es ___."
+              a: escrito
+              explain: "Escribir → escrito."
+      - choose:
+          title: "Послушайте"
+          rule: none
+          items:
+            - say: "Es un buen signo."
+              options: "Это хороший знак. | Это плохой знак. | Это странный вопрос."
+              explain: "Es un buen signo. — Это хороший знак."
+              noaudio:
+                q: "Что значит «Es un buen signo»?"
+                options: "Это хороший знак. | Это плохой знак. | Это странный вопрос."
+            - say: "Tiene un nivel inferior al mío."
+              options: "Его уровень ниже моего. | Он знает больше меня. | Мы одного уровня."
+              explain: "Tiene un nivel inferior al mío. — Его уровень ниже моего."
+              noaudio:
+                q: "Что значит «Tiene un nivel inferior al mío»?"
+                options: "Его уровень ниже моего. | Он знает больше меня. | Мы одного уровня."
+
+  - id: vocab_clase
+    kind: vocab
+    title: "En el aula y fuera de ella"
+    goal: "говорить о том, как и где учатся"
+    version: 2
+    allow: [osos, piano, aula, dura, escrito, pizarra, oral, escrita, pausa, "preparé", distancia, el, la, los, estudios]
+    vocab:
+      - "📖 la sala de lectura [са́ла дэ лекту́ра] — читальный зал {forms: [sala de lectura]} :: En la sala de lectura no se habla. — В читальном зале не разговаривают."
+      - "🖍 la tiza [ти́θа] — мел :: No queda tiza. — Мел закончился."
+      - "🎤 la conferencia [конфэрэ́нθья] — лекция, доклад :: La conferencia dura una hora. — Лекция длится час."
+      - "📄 el control [контро́ль] — контрольная; контроль :: Mañana hay control de Matemáticas. — Завтра контрольная по математике."
+      - "🗣 oralmente [оральмэ́нтэ] — устно :: Respondió oralmente. — Он ответил устно."
+      - "💻 la enseñanza a distancia [энсэнья́нθа а диста́нθья] — дистанционное обучение {forms: [enseñanza a distancia, enseñanza]} :: Prefiero la enseñanza a distancia. — Я предпочитаю дистанционное обучение."
+      - "👤 ausente [аусэ́нтэ] — отсутствующий :: Hoy hay tres ausentes. — Сегодня трое отсутствуют."
+    blocks:
+      - "Коридор перед аудиторией. Двадцать человек повторяют неправильные глаголы одновременно."
+      - learn: ["la sala de lectura", "la tiza", "la conferencia", "el control"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["la sala de lectura — читальный зал", "la tiza — мел", "la conferencia — лекция, доклад", "el control — контрольная; контроль"]
+      - learn: [oralmente, "la enseñanza a distancia", ausente]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Se puede hacer ___ o por escrito. — Можно сделать устно или письменно."
+              options: "oralmente | ausente | sala de lectura"
+              explain: "oralmente — устно."
+            - q: "La ___ no es para todos. — Дистанционное обучение подходит не всем."
+              options: "enseñanza a distancia | tiza | conferencia"
+              explain: "la enseñanza a distancia — дистанционное обучение."
+            - q: "Estaba ___, mirando la ventana. — Он отсутствующе смотрел в окно."
+              options: "ausente | oralmente | control"
+              explain: "ausente — отсутствующий."
+      - dialogue:
+          id: pasillo_ex
+          title: "Перед дверью"
+          lines:
+            - "Profesora: ¿Hay alguien ausente? | Есть отсутствующие?"
+            - "Irina: No sé si contestar a eso. | Не знаю, как на это отвечать."
+            - "Profesora: Primero, el control escrito. Después, oralmente, de dos en dos. | Сначала письменная работа. Потом устно, по двое."
+            - "Irina: Yo recibí clases particulares, pero de mi amigo Pablo. | Я брала частные уроки, но у моего друга Пабло."
+            - "Profesora: ¿Es profesor? | Он преподаватель?"
+            - "Irina: No. Pero corrige mucho. | Нет. Но много поправляет."
+            - "Profesora: ¿Alguna pregunta más? | Ещё вопросы?"
+            - "Irina: Sí. ¿Por qué tiene tiza en la nariz? | Да. Почему у вас мел на носу?"
+            - "Profesora: Porque llevo treinta años enseñando. | Потому что я преподаю тридцать лет."
+      - choose:
+          title: "Как пройдёт экзамен?"
+          source: pasillo_ex
+          skill: estudios_b1
+          items:
+            - q: "¿Qué parte va primero?"
+              options: "La escrita. | La oral. | La pausa."
+              explain: "Primero, el control escrito."
+            - q: "¿Con quién estudió Irina en casa?"
+              options: "Con un amigo. | Con una profesora. | Sola."
+              explain: "Clases particulares, pero de mi amigo Pablo."
+            - q: "¿Cuánto tiempo lleva enseñando la profesora?"
+              options: "Treinta años. | Trece años. | Tres años."
+              explain: "Llevo treinta años enseñando."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "У него мел на пиджаке. Tenía ___ en la chaqueta."
+              a: tiza
+              format: "одно слово"
+              explain: "Tenía tiza en la chaqueta. — У него мел на пиджаке."
+            - q: "Он прочёл лекцию о медведях. Dio una ___ sobre los osos."
+              a: conferencia
+              format: "одно слово"
+              explain: "Dio una conferencia sobre los osos. — Он прочёл лекцию о медведях."
+            - q: "Я не подготовился к контрольной. No preparé el ___."
+              a: "control | examen"
+              format: "одно слово"
+              explain: "No preparé el control. — Я не подготовился к контрольной."
+            - q: "Он отсутствующе смотрел в окно. Estaba ___, mirando la ventana."
+              a: ausente
+              format: "одно слово"
+              explain: "Estaba ausente, mirando la ventana. — Он отсутствующе смотрел в окно."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "En la sala de lectura no se habla."
+              ru: "В читальном зале не разговаривают."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Prefiero la enseñanza a distancia."
+              ru: "Я предпочитаю дистанционное обучение."
+      - write:
+          title: "Одним словом"
+          free: true
+          skill: estudios_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "No por escrito, sino hablando: ___."
+              a: oralmente
+              explain: "Устно — oralmente."
+            - q: "Lo que usa el profesor para escribir en la pizarra: la ___."
+              a: tiza
+              explain: "Мел — la tiza."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Dio una conferencia sobre los osos."
+              options: "Он прочёл лекцию о медведях. | Он написал книгу о медведях. | Медведи испортили лекцию."
+              explain: "Dio una conferencia sobre los osos. — Он прочёл лекцию о медведях."
+              noaudio:
+                q: "Что значит «Dio una conferencia sobre los osos»?"
+                options: "Он прочёл лекцию о медведях. | Он написал книгу о медведях. | Медведи испортили лекцию."
+            - say: "Hoy hay tres ausentes."
+              options: "Сегодня трое отсутствуют. | Все сегодня на месте. | Три человека опоздали."
+              explain: "Hoy hay tres ausentes. — Сегодня трое отсутствуют."
+              noaudio:
+                q: "Что значит «Hoy hay tres ausentes»?"
+                options: "Сегодня трое отсутствуют. | Все сегодня на месте. | Три человека опоздали."
+
+  - id: repaso_3
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · отдел · неудача"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [el, los, a, de, en, dan, un, tomar, "está", viaje, convento, "alojó", estamos, ventas, total]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Se me dan bien los números."
+              options: "Мне хорошо даются цифры. | Он остановился в монастыре. | На юге высокая безработица."
+              explain: "Se me dan bien los números. — Мне хорошо даются цифры."
+              noaudio:
+                q: "Что значит «Se me dan bien los números»?"
+                options: "Мне хорошо даются цифры. | Он остановился в монастыре. | На юге высокая безработица."
+            - say: "Se alojó en un convento."
+              options: "Он остановился в монастыре. | Она руководит отделом продаж. | Мне хорошо даются цифры."
+              explain: "Se alojó en un convento. — Он остановился в монастыре."
+              noaudio:
+                q: "Что значит «Se alojó en un convento»?"
+                options: "Он остановился в монастыре. | Она руководит отделом продаж. | Мне хорошо даются цифры."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Она руководит отделом продаж. Dirige el ___ de ventas."
+              a: departamento
+              format: "одно слово, начинается на «d…»"
+              explain: "Dirige el departamento de ventas. — Она руководит отделом продаж."
+            - q: "Директор на совещании. El director está ___."
+              a: reunido
+              format: "одно слово, начинается на «r…»"
+              explain: "El director está reunido. — Директор на совещании."
+            - q: "Это был полный провал. Fue un ___ total."
+              a: fracaso
+              format: "одно слово, начинается на «f…»"
+              explain: "Fue un fracaso total. — Это был полный провал."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "El desempleo es alto en el sur."
+              ru: "На юге высокая безработица."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Постоянный контракт. Un contrato ___."
+              a: fijo
+              format: "одно слово, начинается на «f…»"
+              explain: "Un contrato fijo. — Постоянный контракт."
+            - q: "Я ездил на конгресс в Лиссабон. Fui a un ___ en Lisboa."
+              a: congreso
+              format: "одно слово, начинается на «c…»"
+              explain: "Fui a un congreso en Lisboa. — Я ездил на конгресс в Лиссабон."
+            - q: "Я не хочу загорать. No quiero ___."
+              a: "broncearme | tomar el sol"
+              format: "одно слово, начинается на «b…»"
+              explain: "No quiero broncearme. — Я не хочу загорать."
+            - q: "Мы планируем поездку. Estamos ___ un viaje."
+              a: "planeando | preparando"
+              format: "одно слово, начинается на «p…»"
+              explain: "Estamos planeando un viaje. — Мы планируем поездку."
+
+  - id: escucha_matricula
+    kind: practice
+    supplemental: true
+    title: "На слух · Школа и запись на курс"
+    goal: "узнать на слух слова об обучении"
+    version: 2
+    allow: [dura, el, la, los, dieron, osos, distancia, a, en, beca, dio, "tenía", un, ingresar]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "El certificado tarda un mes."
+              options: "Сертификат делают месяц. | Запись открывается в июле. | У него мел на пиджаке."
+              explain: "El certificado tarda un mes. — Сертификат делают месяц."
+              noaudio:
+                q: "Что значит «El certificado tarda un mes»?"
+                options: "Сертификат делают месяц. | Запись открывается в июле. | У него мел на пиджаке."
+            - say: "El semestre acaba en junio."
+              options: "Семестр заканчивается в июне. | Это второстепенная проблема. | Он прочёл лекцию о медведях."
+              explain: "El semestre acaba en junio. — Семестр заканчивается в июне."
+              noaudio:
+                q: "Что значит «El semestre acaba en junio»?"
+                options: "Семестр заканчивается в июне. | Это второстепенная проблема. | Он прочёл лекцию о медведях."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "En Secundaria suspendí tres."
+              q: "En ___ suspendí tres."
+              a: "Secundaria"
+              format: "одно слово"
+              noaudio:
+                q: "В средней школе я завалил три предмета. En ___ suspendí tres."
+                a: "Secundaria"
+                format: "одно слово"
+              explain: "En Secundaria suspendí tres. — В средней школе я завалил три предмета."
+            - say: "Es un problema secundario."
+              q: "Es un problema ___."
+              a: secundario
+              format: "одно слово"
+              noaudio:
+                q: "Это второстепенная проблема. Es un problema ___."
+                a: secundario
+                format: "одно слово"
+              explain: "Es un problema secundario. — Это второстепенная проблема."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "Se abre la matrícula en julio."
+              q: "Какое слово прозвучало?"
+              options: "matrícula | secundario | semestre"
+              noaudio:
+                q: "Запись открывается в июле. Se abre la ___ en julio."
+                options: "matrícula | secundario | semestre"
+              explain: "Se abre la matrícula en julio. — Запись открывается в июле."
+            - say: "Dio una conferencia sobre los osos."
+              q: "Какое слово прозвучало?"
+              options: "conferencia | certificado | Secundaria"
+              noaudio:
+                q: "Он прочёл лекцию о медведях. Dio una ___ sobre los osos."
+                options: "conferencia | certificado | Secundaria"
+              explain: "Dio una conferencia sobre los osos. — Он прочёл лекцию о медведях."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Es un color primario."
+              options: "Это основной цвет. | Он живёт на стипендию. | Сертификат делают месяц."
+              explain: "Es un color primario. — Это основной цвет."
+              noaudio:
+                q: "Что значит «Es un color primario»?"
+                options: "Это основной цвет. | Он живёт на стипендию. | Сертификат делают месяц."
+            - say: "Es difícil ingresar en esa escuela."
+              options: "В эту школу трудно поступить. | Он прочёл лекцию о медведях. | Запись открывается в июле."
+              explain: "Es difícil ingresar en esa escuela. — В эту школу трудно поступить."
+              noaudio:
+                q: "Что значит «Es difícil ingresar en esa escuela»?"
+                options: "В эту школу трудно поступить. | Он прочёл лекцию о медведях. | Запись открывается в июле."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Tenía tiza en la chaqueta."
+              q: "Tenía ___ en la chaqueta."
+              a: tiza
+              format: "одно слово"
+              noaudio:
+                q: "У него мел на пиджаке. Tenía ___ en la chaqueta."
+                a: tiza
+                format: "одно слово"
+              explain: "Tenía tiza en la chaqueta. — У него мел на пиджаке."
+            - say: "La enseñanza a distancia no es para todos."
+              q: "La ___ no es para todos."
+              a: "enseñanza a distancia"
+              format: "выражение: 3 слова"
+              noaudio:
+                q: "Дистанционное обучение подходит не всем. La ___ no es para todos."
+                a: "enseñanza a distancia"
+                format: "выражение: 3 слова"
+              explain: "La enseñanza a distancia no es para todos. — Дистанционное обучение подходит не всем."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Le dieron una beca."
+              a: "Le dieron una beca"
+              explain: "Le dieron una beca. — Ему дали стипендию."
+              noaudio:
+                q: "Напишите по-испански: «Ему дали стипендию»."
+                a: "Le dieron una beca"
+            - say: "La conferencia dura una hora."
+              a: "La conferencia dura una hora"
+              explain: "La conferencia dura una hora. — Лекция длится час."
+              noaudio:
+                q: "Напишите по-испански: «Лекция длится час»."
+                a: "La conferencia dura una hora"
+
+  - id: vocab_notas
+    kind: vocab
+    title: "Cometí tres errores"
+    goal: "рассказать об успехах и ошибках"
+    version: 2
+    allow: [deberes, "máxima", "inglés", hoja, "faltó", faltar, fallar, "fallé", "falló", anterior, concreta, escalera, papel, el, la, los, matricula, superado, superar, "superé"]
+    vocab:
+      - "💥 cometer [комэтэ́р] — совершать (ошибку) :: He cometido un error. — Я совершил ошибку."
+      - "🐢 atrasarse [атраса́рсэ] — отставать {forms: [me he atrasado, se atrasa, atrasarse, te atrases]} :: Me he atrasado con los deberes. — Я отстал с домашними заданиями."
+      - "📈 progresar [прогрэса́р] — делать успехи :: Has progresado muchísimo. — Ты сделал огромные успехи."
+      - "🏆 superar una asignatura [супэра́р у́на асигнату́ра] — сдать предмет {forms: [superado la asignatura, superar esa asignatura, superar una asignatura, supera, superaba, superabais, superaban, superabas, superad, superado, superamos, superan, superando, superaron, superaría, superaríais, superaríamos, superarían, superarías, superas, superaste, superasteis, supere, superen, supero, superábamos, superáis, superé, superó]} :: He superado la asignatura. — Я сдал этот предмет."
+      - "🔢 la calificación [калификаθьо́н] — оценка, балл :: La calificación máxima es diez. — Высший балл — десять."
+      - "💡 los conocimientos [коноθимье́нтос] — знания :: Tiene buenos conocimientos de inglés. — У него хорошие знания английского."
+      - "🚀 avanzado/a [абанθа́до, абанθа́да] — продвинутый :: Es un curso avanzado. — Это продвинутый курс."
+      - "🎯 específico/a [эспэθи́фико, эспэθи́фика] — конкретный, специальный :: Dame un ejemplo específico. — Приведи конкретный пример."
+    blocks:
+      - "Экзамен позади. Кафе напротив школы. Ана тоже свободна. Подсчёт ошибок."
+      - learn: [cometer, atrasarse, progresar, "superar una asignatura"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["cometer — совершать (ошибку)", "atrasarse — отставать", "progresar — делать успехи", "superar una asignatura — сдать предмет"]
+      - learn: ["la calificación", "los conocimientos", "avanzado/a", "específico/a"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Mejoró sus ___. — Он улучшил оценки."
+              options: "calificaciones | conocimientos | superar esa asignatura"
+              explain: "la calificación — оценка, балл."
+            - q: "Los ___ no ocupan lugar. — Знания места не занимают."
+              options: "conocimientos | calificaciones | cometemos"
+              explain: "los conocimientos — знания."
+            - q: "Estás más ___ que yo. — Ты продвинулась дальше меня."
+              options: "avanzada | específica | cometemos"
+              explain: "avanzado/a — продвинутый."
+            - q: "Es una pregunta muy ___. — Это очень конкретный вопрос."
+              options: "específica | avanzada | calificaciones"
+              explain: "específico/a — конкретный, специальный."
+      - dialogue:
+          id: cuentas
+          title: "Подсчёт ошибок"
+          lines:
+            - "Irina: He cometido tres errores. Seguros. | Я сделала три ошибки. Точно."
+            - "Ana: ¿Cómo lo sabes? | Откуда ты знаешь?"
+            - "Irina: Me he acordado de las respuestas en la escalera. | Вспомнила ответы на лестнице."
+            - "Ana: Has progresado muchísimo. Hace un año decías «yo querer café». | Ты сделала огромные успехи. Год назад ты говорила «я хотеть кофе»."
+            - "Irina: ¿Y tú? ¿Has superado la asignatura? | А ты? Сдала предмет?"
+            - "Ana: No sé qué calificación me van a poner. La pregunta era muy específica. | Не знаю, какую мне поставят оценку. Вопрос был очень конкретный."
+            - "Irina: ¿Cuál? | Какой?"
+            - "Ana: «Explique todo lo que sabe». | «Изложите всё, что знаете»."
+            - "Irina: ¿Y qué hiciste? | И что ты сделала?"
+            - "Ana: Pedí más papel. | Попросила ещё бумаги."
+      - choose:
+          title: "Как прошли экзамены?"
+          source: cuentas
+          skill: matricula_b1
+          items:
+            - q: "¿Cuándo recordó Irina las respuestas?"
+              options: "Después del examen. | Durante el examen. | La noche anterior."
+              explain: "Me he acordado de las respuestas en la escalera."
+            - q: "¿Cómo hablaba Irina hace un año?"
+              options: "Con muchos errores. | Muy bien. | No hablaba."
+              explain: "«Yo querer café»."
+            - q: "¿Por qué pidió Ana más papel?"
+              options: "Tenía mucho que escribir. | Se equivocó. | Perdió una hoja."
+              explain: "«Explique todo lo que sabe»."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Все мы совершаем ошибки. Todos ___ errores."
+              a: "cometemos | hacemos"
+              format: "одно слово"
+              explain: "Todos cometemos errores. — Все мы совершаем ошибки."
+            - q: "Без разговора прогресса не будет. No ___ si no hablas."
+              a: progresas
+              format: "одно слово"
+              explain: "No progresas si no hablas. — Без разговора прогресса не будет."
+            - q: "Он улучшил оценки. Mejoró sus ___."
+              a: "calificaciones | notas"
+              format: "одно слово"
+              explain: "Mejoró sus calificaciones. — Он улучшил оценки."
+            - q: "Ты продвинулась дальше меня. Estás más ___ que yo."
+              a: avanzada
+              format: "одно слово"
+              explain: "Estás más avanzada que yo. — Ты продвинулась дальше меня."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Me he atrasado con los deberes."
+              ru: "Я отстал с домашними заданиями."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "He superado la asignatura."
+              ru: "Я сдал этот предмет."
+      - choose:
+          title: "Как скажут в Испании?"
+          free: true
+          skill: matricula_b1
+          rule: none
+          items:
+            - q: "В Мексике: «Fallé el examen»."
+              options: "Suspendí el examen. | Superé el examen. | Hice el examen."
+              explain: "Fallar un examen — «провалить», в Испании suspender."
+            - q: "В Мексике: «Falló a las clases»."
+              options: "Faltó a clase. | Llegó a clase. | Dio clase."
+              explain: "Fallar a las clases — «пропускать», в Испании faltar a clase."
+      - write:
+          title: "Скажите иначе"
+          free: true
+          skill: matricula_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Hice dos errores → ___ dos errores."
+              a: "Cometí"
+              explain: "Cometer un error."
+            - q: "Hablas mucho mejor que antes: has ___."
+              a: "progresado | mejorado"
+              explain: "Успехи — progresar."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Mi reloj se atrasa."
+              options: "Мои часы отстают. | Мои часы спешат. | Я опоздал на час."
+              explain: "Mi reloj se atrasa. — Мои часы отстают."
+              noaudio:
+                q: "Что значит «Mi reloj se atrasa»?"
+                options: "Мои часы отстают. | Мои часы спешат. | Я опоздал на час."
+            - say: "Los conocimientos no ocupan lugar."
+              options: "Знания места не занимают. | У него много книг. | Знаниям нужно время."
+              explain: "Los conocimientos no ocupan lugar. — Знания места не занимают."
+              noaudio:
+                q: "Что значит «Los conocimientos no ocupan lugar»?"
+                options: "Знания места не занимают. | У него много книг. | Знаниям нужно время."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Dame un ejemplo específico."
+              ru: "Приведи конкретный пример."
+
+  - id: examen_peor
+    kind: reading
+    title: "Mi peor examen"
+    goal: "прочитать историю Ирины и посмеяться"
+    version: 2
+    allow:
+      - el
+      - "mediodía"
+      - "mediodías"
+      - "bolígrafo"
+      - "bolígrafos"
+      - la
+      - risa
+      - risas
+      - ofrecer
+      - caramelo
+      - caramelos
+      - cantina
+      - cantinas
+      - "gramática"
+      - "gramáticas"
+      - dieron
+      - "moscú"
+      - entonces
+      - regla
+      - oral
+      - preparo
+      - salamanca
+      - tinta
+      - "consiguió"
+      - perfectamente
+      - valladolid
+      - depende
+      - ingreso
+      - "ofrecí"
+      - acabar
+      - "acabó"
+    vocab:
+      - "🦄 la excepción [эксθэпθьо́н] — исключение :: Es una excepción a la regla. — Это исключение из правила."
+      - "🎓 acabar la carrera [акаба́р ла каррэ́ра] — окончить вуз, получить диплом {forms: [acabó la carrera, acabe la carrera, acabar la carrera, acaba, acababa, acababais, acababan, acababas, acabad, acabado, acabamos, acaban, acabando, acabaron, acabaría, acabaríais, acabaríamos, acabarían, acabarías, acabas, acabaste, acabasteis, acabe, acaben, acabo, acabábamos, acabáis, acabé, acabó]} :: Acabó la carrera en junio. — Она окончила университет в июне."
+      - "📜 graduarse [градуа́рсэ] — окончить, получить диплом {forms: [se graduó, me gradúo, graduarse]} :: Se graduó el año pasado. — Он окончил учёбу в прошлом году."
+      - "🚪 el examen de ingreso [экса́мэн дэ ингрэ́со] — вступительный экзамен {forms: [examen de ingreso, exámenes de ingreso]} :: El examen de ingreso es oral. — Вступительный экзамен устный."
+    blocks:
+      - "Чтобы успокоить Ану, Ирина рассказала, как сдавала испанский в первый раз. Ана записала."
+      - learn: ["la excepción", "acabar la carrera", graduarse, "el examen de ingreso"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs:
+            - "la excepción — исключение"
+            - "acabar la carrera — окончить вуз, получить диплом"
+            - "graduarse — окончить, получить диплом"
+            - "el examen de ingreso — вступительный экзамен"
+      - reading:
+          id: casada
+          title: "«Estoy muy casada»"
+          text: |
+            Fue en Moscú, hace siete años. Yo quería entrar en un curso de verano en Salamanca y había un **examen de ingreso**, oral, con una profesora de Valladolid. Llevaba tres meses estudiando. **Domino** la gramática, pensaba. No sabía que la gramática también me dominaba a mí.
+
+            Entré. Había dormido dos horas. La profesora me preguntó cómo estaba. Yo quería decir que estaba cansada, pero me comí una letra: «Estoy muy casada». Ella sonrió y me preguntó con quién. Yo pensé: qué pregunta tan rara. Contesté la verdad: «Con todo. Con el trabajo, con el metro, con el invierno…».
+
+            Luego quiso saber si tenía hambre, porque era mediodía. Yo dije que sí, que tenía mucho **hombre**. La profesora dejó el bolígrafo. «¿Mucho hombre?», repitió. «Muchísimo —dije yo—. Desde las seis de la mañana. Pero no importa, después voy a la cantina y me como uno».
+
+            No recuerdo qué más me preguntó. Me acuerdo de que lloraba. Yo no sabía si de risa o de pena, y le ofrecí un caramelo. Al salir, me dio la mano y dijo: «Señorita, ha **cometido** usted once errores en cuatro minutos. Pero en treinta años nadie me ha contestado sin miedo. Usted es la **excepción**».
+
+            Me dieron la beca. Desde entonces distingo perfectamente entre «cansada» y «casada». Entre «hombre» y «hambre», depende del día.
+          translation: |
+            Это было в Москве, семь лет назад. Я хотела попасть на летний курс в Саламанку, и был вступительный экзамен, устный, с преподавательницей из Вальядолида. Я училась три месяца. «Грамматикой я владею», — думала я. Я не знала, что грамматика тоже владеет мной.
+
+            Я вошла. Я проспала два часа. Преподавательница спросила, как у меня дела. Я хотела сказать, что устала (cansada), но проглотила букву: «Я очень замужем» (casada). Она улыбнулась и спросила, за кем. Я подумала: какой странный вопрос. И ответила честно: «За всем. За работой, за метро, за зимой…»
+
+            Потом она захотела узнать, голодна ли я (hambre), ведь был полдень. Я сказала, что да, у меня очень много мужчины (hombre). Преподавательница отложила ручку. «Много мужчины?» — повторила она. «Очень много, — сказала я. — С шести утра. Но ничего, потом пойду в столовую и съем одного».
+
+            Не помню, о чём ещё она спрашивала. Помню, что она плакала. Я не знала, от смеха или от жалости, и предложила ей конфету. Когда я уходила, она пожала мне руку и сказала: «Сеньорита, вы сделали одиннадцать ошибок за четыре минуты. Но за тридцать лет никто не отвечал мне без страха. Вы — исключение».
+
+            Мне дали стипендию. С тех пор я прекрасно различаю cansada и casada. А hombre и hambre — смотря какой день.
+      - table:
+          title: "Слова к рассказу"
+          rows:
+            - ["el mediodía", "полдень"]
+            - ["el bolígrafo", "ручка"]
+            - ["la risa", "смех"]
+            - [ofrecer, "предлагать (ofrecí)"]
+            - ["el caramelo", "конфета"]
+            - ["la cantina", "столовая"]
+            - ["la gramática", "грамматика"]
+            - [dieron, "дали"]
+            - ["Moscú", "Москва"]
+            - [entonces, "тогда"]
+      - choose:
+          title: "Почему это лучший худший экзамен?"
+          source: casada
+          skill: recordar_acordarse
+          items:
+            - q: "¿Qué quería decir Irina con «casada»?"
+              options: "Que tenía sueño. | Que tenía marido. | Que estaba contenta."
+              explain: "Yo quería decir que estaba cansada."
+            - q: "¿Por qué dejó la profesora el bolígrafo?"
+              options: "No creía lo que oía. | Se le acabó la tinta. | El examen había terminado."
+              explain: "«¿Mucho hombre?», repitió."
+            - q: "¿Qué no sabía Irina?"
+              options: "Por qué lloraba la profesora. | Cómo se llamaba. | Dónde estaba la cantina."
+              explain: "Yo no sabía si de risa o de pena."
+            - q: "¿Qué le gustó a la profesora?"
+              options: "Que hablaba sin miedo. | Que no cometía errores. | Que le dio un caramelo."
+              explain: "En treinta años nadie me ha contestado sin miedo."
+            - q: "¿Cómo terminó la historia?"
+              options: "Consiguió lo que quería. | Tuvo que repetir el examen. | Dejó el español."
+              explain: "Me dieron la beca."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Все без исключения. Todos, sin ___."
+              a: "excepción"
+              format: "одно слово"
+              explain: "Todos, sin excepción. — Все без исключения."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Acabó la carrera en junio."
+              ru: "Она окончила университет в июне."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Se graduó el año pasado."
+              ru: "Он окончил учёбу в прошлом году."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "El examen de ingreso es oral."
+              ru: "Вступительный экзамен устный."
+      - write:
+          title: "Косвенно"
+          free: true
+          skill: no_se_si
+          rule: none
+          format: "1–2 слова"
+          items:
+            - q: "«¿Con quién?» → Le preguntó ___ quién estaba casada."
+              a: con
+              explain: "Con quién."
+            - q: "«¿Tiene hambre?» → Quiso saber ___ tenía hambre."
+              a: si
+              explain: "«Ли» — si."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Todos, sin excepción."
+              options: "Все без исключения. | Все, кроме одного. | Исключений очень много."
+              explain: "Todos, sin excepción. — Все без исключения."
+              noaudio:
+                q: "Что значит «Todos, sin excepción»?"
+                options: "Все без исключения. | Все, кроме одного. | Исключений очень много."
+            - say: "Se graduó el año pasado."
+              options: "Он окончил учёбу в прошлом году. | Он поступил в прошлом году. | Он учится последний год."
+              explain: "Se graduó el año pasado. — Он окончил учёбу в прошлом году."
+              noaudio:
+                q: "Что значит «Se graduó el año pasado»?"
+                options: "Он окончил учёбу в прошлом году. | Он поступил в прошлом году. | Он учится последний год."
+
+  - id: escucha_notas
+    kind: practice
+    supplemental: true
+    title: "На слух · Оценки и дипломы"
+    goal: "узнать на слух слова об оценках и успехах"
+    version: 2
+    allow: [final, la, los, calcula, concreta, a, en, nota, un, que, "estás", acabe]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Mejoró sus calificaciones."
+              options: "Он улучшил оценки. | Все без исключения. | В июне я получаю диплом."
+              explain: "Mejoró sus calificaciones. — Он улучшил оценки."
+              noaudio:
+                q: "Что значит «Mejoró sus calificaciones»?"
+                options: "Он улучшил оценки. | Все без исключения. | В июне я получаю диплом."
+            - say: "No progresas si no hablas."
+              options: "Без разговора прогресса не будет. | Ты продвинулась дальше меня. | Как считается итоговая оценка?"
+              explain: "No progresas si no hablas. — Без разговора прогресса не будет."
+              noaudio:
+                q: "Что значит «No progresas si no hablas»?"
+                options: "Без разговора прогресса не будет. | Ты продвинулась дальше меня. | Как считается итоговая оценка?"
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Todos, sin excepción."
+              q: "Todos, sin ___."
+              a: "excepción"
+              format: "одно слово"
+              noaudio:
+                q: "Все без исключения. Todos, sin ___."
+                a: "excepción"
+                format: "одно слово"
+              explain: "Todos, sin excepción. — Все без исключения."
+            - say: "Cuando acabe la carrera, viajaré."
+              q: "Cuando ___, viajaré."
+              a: "acabe la carrera"
+              format: "выражение: 3 слова"
+              noaudio:
+                q: "Когда окончу университет, поеду путешествовать. Cuando ___, viajaré."
+                a: "acabe la carrera | termine la carrera"
+                format: "выражение: 3 слова"
+              explain: "Cuando acabe la carrera, viajaré. — Когда окончу университет, поеду путешествовать."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "Los conocimientos no ocupan lugar."
+              q: "Какое слово прозвучало?"
+              options: "conocimientos | acabe la carrera | calificaciones"
+              noaudio:
+                q: "Знания места не занимают. Los ___ no ocupan lugar."
+                options: "conocimientos | acabe la carrera | calificaciones"
+              explain: "Los conocimientos no ocupan lugar. — Знания места не занимают."
+            - say: "¿Cómo se calcula la nota final?"
+              q: "Какое слово прозвучало?"
+              options: "nota final | excepción | específica"
+              noaudio:
+                q: "Как считается итоговая оценка? ¿Cómo se calcula la ___?"
+                options: "nota final | excepción | específica"
+              explain: "¿Cómo se calcula la nota final? — Как считается итоговая оценка?"
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Mi reloj se atrasa."
+              options: "Мои часы отстают. | Он улучшил оценки. | В июне я получаю диплом."
+              explain: "Mi reloj se atrasa. — Мои часы отстают."
+              noaudio:
+                q: "Что значит «Mi reloj se atrasa»?"
+                options: "Мои часы отстают. | Он улучшил оценки. | В июне я получаю диплом."
+            - say: "Me gradúo en junio."
+              options: "В июне я получаю диплом. | Этот предмет трудно сдать. | Ты продвинулась дальше меня."
+              explain: "Me gradúo en junio. — В июне я получаю диплом."
+              noaudio:
+                q: "Что значит «Me gradúo en junio»?"
+                options: "В июне я получаю диплом. | Этот предмет трудно сдать. | Ты продвинулась дальше меня."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Estás más avanzada que yo."
+              q: "Estás más ___ que yo."
+              a: avanzada
+              format: "одно слово"
+              noaudio:
+                q: "Ты продвинулась дальше меня. Estás más ___ que yo."
+                a: avanzada
+                format: "одно слово"
+              explain: "Estás más avanzada que yo. — Ты продвинулась дальше меня."
+            - say: "Es una pregunta muy específica."
+              q: "Es una pregunta muy ___."
+              a: "específica"
+              format: "одно слово"
+              noaudio:
+                q: "Это очень конкретный вопрос. Es una pregunta muy ___."
+                a: "específica | concreta"
+                format: "одно слово"
+              explain: "Es una pregunta muy específica. — Это очень конкретный вопрос."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "La nota final es un siete."
+              a: "La nota final es un siete"
+              explain: "La nota final es un siete. — Итоговая оценка — семь."
+              noaudio:
+                q: "Напишите по-испански: «Итоговая оценка — семь»."
+                a: "La nota final es un siete"
+            - say: "Me han puesto un suspenso."
+              a: "Me han puesto un suspenso"
+              explain: "Me han puesto un suspenso. — Мне поставили двойку."
+              noaudio:
+                q: "Напишите по-испански: «Мне поставили двойку»."
+                a: "Me han puesto un suspenso"
+
+  - id: escribe
+    kind: practice
+    title: "Mi peor examen"
+    goal: "рассказать о своём провале так, чтобы было смешно"
+    version: 2
+    allow: [preparado, "platón", paloma, "página", sobresaliente, oral, guerra, el, la, quien, matricula]
+    blocks:
+      - "Смешная история про экзамен состоит из трёх частей: чего вы ждали, что вышло и что сказал экзаменатор."
+      - table:
+          id: examen_plan
+          title: "План рассказа"
+          rows:
+            - ["когда и где", "Fue en junio, en el Bachillerato."]
+            - ["ожидание", "Llevaba dos días estudiando y pensaba que lo sabía todo."]
+            - ["вопрос", "Me preguntaron cuándo empezó la guerra."]
+            - ["провал", "No me acordaba de nada. Contesté: «Un lunes»."]
+            - ["финал", "Me pusieron un suspenso, pero el profesor se rio."]
+      - choose:
+          title: "Как точнее?"
+          skill: no_se_si
+          rule: examen_plan
+          items:
+            - q: "Он спросил, готов ли я."
+              options: "Me preguntó si estaba preparado. | Me preguntó que estaba preparado. | Me preguntó estaba preparado."
+              explain: "«Ли» — si."
+            - q: "Я не помнил ни одной даты."
+              options: "No me acordaba de ninguna fecha. | No me recordaba de ninguna fecha. | No acordaba ninguna fecha."
+              explain: "Acordarse de."
+      - write:
+          title: "Допишите"
+          skill: matricula_b1
+          rule: examen_plan
+          format: "одно слово"
+          items:
+            - q: "___ cinco errores en una frase. (совершил)"
+              a: "Cometí"
+              explain: "Cometer un error."
+            - q: "Saqué un ___: un ocho."
+              a: notable
+              explain: "7–8 — notable."
+      - build:
+          title: "Соберите фразу"
+          skill: no_se_si
+          rule: none
+          items:
+            - es: "No sabía si reír o llorar."
+              ru: "Я не знал, смеяться мне или плакать."
+              extra: [que]
+      - compose:
+          title: "Ваш рассказ"
+          skill: [no_se_si, recordar_acordarse, matricula_b1]
+          rule: none
+          items:
+            - q: "Расскажите о своём худшем экзамене, 80–110 слов: где и когда · сколько готовились · что вас спросили (косвенно) · что вы забыли и что ответили · какую оценку получили · что помните до сих пор."
+              format: "Fue en…"
+              words: [55, 170]
+              sentences: 6
+              checks:
+                - label: "косвенный вопрос"
+                  re: "\\b(pregunt\\w+|sabia|se|saber) (si|donde|cuando|como|que|quien|cuanto|cuantos|cual|por que)\\b"
+                - label: "память"
+                  re: "\\b(me acord\\w+ de|me acuerdo de|recuerdo|recordaba|olvid\\w+)\\b"
+                - label: "оценка или результат"
+                  any: [suspenso, aprobado, notable, sobresaliente, "suspendí", "aprobé", nota, diez, cinco, cuatro, siete, ocho]
+                - label: "прошлое"
+                  re: "\\b(fue|era|estaba|tenia|habia)\\b"
+                - label: "ошибка или ответ"
+                  any: [error, errores, "contesté", "respondí", dije, "escribí"]
+              sample: "Fue en la universidad, en un examen oral de Filosofía. Llevaba tres noches estudiando y tomando café. El profesor me preguntó qué pensaba Platón del amor. No me acordaba de nada. Miré la ventana, vi una paloma y dije: «Platón pensaba que el amor es como una paloma: viene, se come tu bocadillo y se va». El profesor me preguntó dónde lo había leído. Contesté que no recordaba la página. Me puso un notable y escribió al lado: «Yo también estuve casado». Todavía recuerdo la cara de la paloma."
+              sample_ru: "Это было в университете, на устном экзамене по философии. Я три ночи учил и пил кофе. Профессор спросил, что Платон думал о любви. Я ничего не помнил. Я посмотрел в окно, увидел голубя и сказал: «Платон думал, что любовь как голубь: прилетает, съедает твой бутерброд и улетает». Профессор спросил, где я это прочёл. Я ответил, что не помню страницы. Он поставил мне «хорошо» и приписал рядом: «Я тоже был женат». До сих пор помню лицо этого голубя."
+
+  - id: drill
+    kind: practice
+    title: "Si, qué, dónde"
+    goal: "закрепить косвенный вопрос и предлоги"
+    version: 2
+    allow: ["cádiz", clave, vale, la, los, verbo, a, de, en, con, donde, haga, "sé", hacer, hago, un, al, cuesta, que, lo, apuntarme, matricula]
+    blocks:
+      - review:
+          title: "Вспомним"
+          skills: [para_que, llevar_gerundio, por_para]
+          n: 3
+      - choose:
+          title: "Выберите"
+          skill: no_se_si
+          rule: none
+          items:
+            - q: "No recuerdo ___ lo puse."
+              options: "dónde | donde | si que"
+              explain: "Вопросительное слово — с ударением."
+            - q: "Pregunta ___ queda pan."
+              options: "si | que | qué"
+              explain: "«Осталось ли» — si."
+            - q: "No sé qué ___."
+              options: "hacer | haga | hago si"
+              explain: "Qué + инфинитив."
+      - write:
+          title: "Впишите предлог"
+          skill: verbo_prep
+          rule: none
+          format: "de / en / con / a"
+          items:
+            - q: "Siempre pienso ___ lo mismo."
+              a: en
+              explain: "Pensar en."
+            - q: "No me acuerdo ___ la clave."
+              a: de
+              explain: "Acordarse de."
+            - q: "Soñé ___ un examen."
+              a: con
+              explain: "Soñar con."
+      - choose:
+          title: "Recordar или acordarse?"
+          skill: recordar_acordarse
+          rule: none
+          items:
+            - q: "¿___ de cuando vivíamos en Cádiz?"
+              options: "Te acuerdas | Recuerdas | Te recuerdas"
+              explain: "De → te acuerdas."
+      - choose:
+          title: "Послушайте"
+          skill: matricula_b1
+          rule: none
+          items:
+            - say: "No sé si apuntarme al curso."
+              options: "Не знаю, записываться ли на курс. | Не знаю, на какой курс я записан. | Не знаю, есть ли курс."
+              explain: "Si + инфинитив."
+              noaudio:
+                q: "Что значит «No sé si apuntarme al curso»?"
+                options: "Не знаю, записываться ли на курс. | Не знаю, на какой курс я записан. | Не знаю, есть ли курс."
+      - write:
+          title: "По-испански"
+          skill: no_se_si
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Спроси его, сколько это стоит."
+              a: "Pregúntale cuánto cuesta | Pregúntale cuánto es | Pregúntale cuánto vale | Pregúntale cuánto cuesta esto"
+              explain: "Cuánto с ударением."
+            - q: "Я решил(а) остаться."
+              a: "Decidí quedarme | He decidido quedarme | Me decidí a quedarme"
+              explain: "Decidir — без предлога."
+      - build:
+          title: "Соберите фразу"
+          skill: verbo_prep
+          rule: none
+          items:
+            - es: "Me cuesta acordarme de los nombres."
+              ru: "Мне трудно запоминать имена."
+              extra: [recordar]
+
+  - id: repaso_4
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · проект · условие"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [plazo, el, la, a, con, las, un, tiene, "larguísima", su]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "El avión no pudo aterrizar."
+              options: "Самолёт не смог приземлиться. | У него есть способность слушать. | Поговори со своим начальником."
+              explain: "El avión no pudo aterrizar. — Самолёт не смог приземлиться."
+              noaudio:
+                q: "Что значит «El avión no pudo aterrizar»?"
+                options: "Самолёт не смог приземлиться. | У него есть способность слушать. | Поговори со своим начальником."
+            - say: "No era mi intención."
+              options: "Я не хотел, это вышло случайно. | Самолёт не смог приземлиться. | Поговори со своим начальником."
+              explain: "No era mi intención. — Я не хотел, это вышло случайно."
+              noaudio:
+                q: "Что значит «No era mi intención»?"
+                options: "Я не хотел, это вышло случайно. | Самолёт не смог приземлиться. | Поговори со своим начальником."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "У него есть способность слушать. Tiene ___ para escuchar."
+              a: capacidad
+              format: "одно слово, начинается на «c…»"
+              explain: "Tiene capacidad para escuchar. — У него есть способность слушать."
+            - q: "Каковы условия? ¿Cuáles son las ___?"
+              a: condiciones
+              format: "одно слово, начинается на «c…»"
+              explain: "¿Cuáles son las condiciones? — Каковы условия?"
+            - q: "Поговори со своим начальником. Habla con tu ___."
+              a: superior
+              format: "одно слово, начинается на «s…»"
+              explain: "Habla con tu superior. — Поговори со своим начальником."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Es un proyecto a largo plazo."
+              ru: "Это долгосрочный проект."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Очередь была бесконечной. La cola era ___."
+              a: "interminable | larguísima"
+              format: "одно слово, начинается на «i…»"
+              explain: "La cola era interminable. — Очередь была бесконечной."
+            - q: "Какова ваша профессиональная сфера? ¿Cuál es su ___?"
+              a: "campo profesional"
+              format: "выражение: 2 слова, начинается на «c…»"
+              explain: "¿Cuál es su campo profesional? — Какова ваша профессиональная сфера?"
+            - q: "Это интересная должность. Es un ___ interesante."
+              a: puesto
+              format: "одно слово, начинается на «p…»"
+              explain: "Es un puesto interesante. — Это интересная должность."
+            - q: "Она распределяет работу между всеми. ___ el trabajo entre todos."
+              a: "Distribuye"
+              format: "одно слово, начинается на «d…»"
+              explain: "Distribuye el trabajo entre todos. — Она распределяет работу между всеми."
+
+  - id: mision
+    kind: practice
+    title: "Lo que no dice el anuncio"
+    goal: "записаться на курс и узнать всё, чего нет в объявлении"
+    version: 2
+    allow:
+      - intermedio
+      - quisiera
+      - academia
+      - aparte
+      - faltas
+      - falta
+      - distancia
+      - el
+      - la
+      - los
+      - quien
+      - entonces
+      - vale
+      - a
+      - de
+      - en
+      - "vergüenza"
+      - "así"
+      - donde
+      - "sé"
+      - las
+      - dan
+      - beca
+      - dio
+      - un
+      - sabe
+      - saber
+      - al
+      - como
+      - su
+      - cuesta
+      - que
+      - apuntado
+      - apuntarme
+      - apuntarse
+      - apunto
+      - matricula
+      - matriculado
+      - matricularme
+      - matriculo
+    blocks:
+      - mission:
+          id: curso_julio
+          title: "Курс в июле"
+          text: "В объявлении написано только: «Испанский. Июль. Весело». Позвоните в школу, узнайте остальное и решите, записываться ли."
+      - chat:
+          id: secretaria_julio
+          title: "Секретарь школы"
+          with: "Secretaria"
+          skill: matricula_b1
+          turns:
+            - say: "Academia Olmo, buenos días. | Академия «Ольмо», добрый день."
+              task: "Поздоровайтесь и скажите, что хотите записаться, и на какой уровень."
+              compose:
+                format: "Buenos días. Quería apuntarme…"
+                words: [5, 35]
+                checks:
+                  - label: "записаться"
+                    re: "\\b(apuntarme|matricularme|inscribirme|curso)\\b"
+                  - label: "уровень"
+                    any: [nivel, inicial, avanzado, intermedio, "B1", "A2", "B2"]
+                sample: "Buenos días. Quería apuntarme al curso de julio, nivel B1."
+                sample_ru: "Добрый день. Я хотел бы записаться на июльский курс, уровень B1."
+            - say: "Muy bien. ¿Qué quiere saber? | Отлично. Что вы хотите узнать?"
+              task: "Скажите, что хотите знать, сколько стоит запись."
+              write: "Quiero saber cuánto cuesta la matrícula | Quería saber cuánto cuesta la matrícula | Quisiera saber cuánto cuesta la matrícula | Me gustaría saber cuánto cuesta la matrícula | ¿Cuánto cuesta la matrícula?"
+              format: "Cuánto с ударением."
+            - say: "Ochenta euros. El manual va aparte. | Восемьдесят евро. Учебник отдельно."
+              task: "Спросите, дают ли сертификат."
+              choose: "¿Sabe si dan un certificado? | ¿Sabe que dan un certificado? | ¿Sabe cuándo un certificado?"
+              explain: "«Дают ли» — si."
+            - say: "Sí, si no falta a más de tres clases. | Да, если пропустите не больше трёх занятий."
+              build: "No sé si puedo ir los viernes."
+              ru: "Не знаю, смогу ли я приходить по пятницам."
+              extra: [que]
+            - say: "Los viernes hay enseñanza a distancia: desde la playa, si quiere. | По пятницам — дистанционно: хоть с пляжа."
+              task: "Скажите, что записываетесь."
+              write: "Me apunto | Pues me apunto | Entonces me apunto | Vale, me apunto | Me matriculo | Perfecto, me apunto"
+              format: "Apuntarse: me apunto."
+            - say: "¡Perfecto! ¿Cómo se escribe su nombre? | Отлично! Как пишется ваше имя?"
+      - compose:
+          title: "Сообщение другу"
+          free: true
+          skill: [no_se_si, matricula_b1]
+          rule: none
+          items:
+            - q: "Друг тоже хочет на курс и просит всё разузнать. Напишите ему, 60–90 слов: что вы узнали (цена, уровень, сертификат) · чего ещё не знаете · о чём пусть спросит сам · что решили вы."
+              format: "Hola: He llamado…"
+              words: [40, 145]
+              sentences: 4
+              checks:
+                - label: "косвенный вопрос"
+                  re: "\\b(no se|pregunta|preguntar|preguntales|saber|sabe|recuerdo) (si|donde|cuando|como|que|quien|cuanto|cuantos|cual|a que hora)\\b"
+                - label: "условия"
+                  any: ["matrícula", manual, certificado, nivel, euros, beca]
+                - label: "дистанционно, занятия"
+                  any: [distancia, clase, clases, viernes, examen, control, profesor, profesora]
+                - label: "решение"
+                  re: "\\b(me apunto|me he apuntado|me matriculo|me he matriculado|decidido|apuntate)\\b"
+              sample: "Hola, Tom: He llamado a la academia. La matrícula cuesta ochenta euros y el manual va aparte. Dan un certificado si no faltas a más de tres clases. Los viernes hay enseñanza a distancia. No recuerdo a qué hora empiezan las clases y no sé quién es el profesor. Pregunta también si hay becas: a mí me dio vergüenza. Yo ya me he apuntado. Me cuesta estudiar sola en julio, así que ¡cuento contigo!"
+              sample_ru: "Привет, Том! Я позвонила в академию. Запись стоит восемьдесят евро, учебник отдельно. Дают сертификат, если пропустишь не больше трёх занятий. По пятницам — дистанционно. Не помню, во сколько начинаются занятия, и не знаю, кто преподаватель. Спроси ещё, есть ли стипендии: я постеснялась. Я уже записалась. Мне трудно заниматься одной в июле, так что рассчитываю на тебя!"
+
+  - id: quiz
+    kind: quiz
+    title: "Тест: No sé si me acuerdo"
+    goal: "проверить цели темы: косвенный вопрос, учёба, запись"
+    version: 2
+    check: soft
+    allow: [principiantes, dieron, el, la, los, estudios, verbo, a, de, en, con, "sé", hacer, las, dado, beca, "tenía", un, al, "sueño", estoy, su, apuntar, apuntarme, apuntes, matricula]
+    blocks:
+      - "Это тест по теме «No sé si me acuerdo»: пятнадцать заданий. После него — контрольная точка."
+      - cando:
+          - "спросить косвенно: no sé si viene, dime dónde vives"
+          - "выбрать предлог: pensar en, acordarse de, soñar con"
+          - "рассказать об оценках: un notable, un suspenso"
+          - "записаться на курс: quería apuntarme"
+      - write:
+          title: "Диктант"
+          skill: no_se_si
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "No sé dónde he puesto los apuntes."
+              a: "No sé dónde he puesto los apuntes"
+              explain: "No sé dónde he puesto los apuntes. — Не знаю, куда я положил конспекты."
+              noaudio:
+                q: "Напишите по-испански: «Не знаю, куда я положил конспекты»."
+                a: "No sé dónde he puesto los apuntes"
+      - choose:
+          title: "Послушайте"
+          rule: none
+          items:
+            - say: "Me preguntó si tenía beca."
+              options: "Он спросил, есть ли у меня стипендия. | Он попросил у меня стипендию. | Он сказал, что у него есть стипендия."
+              explain: "Si — «ли»."
+              noaudio:
+                q: "Что значит «Me preguntó si tenía beca»?"
+                options: "Он спросил, есть ли у меня стипендия. | Он попросил у меня стипендию. | Он сказал, что у него есть стипендия."
+              skill: no_se_si
+            - say: "No me acuerdo de ti."
+              options: "Я тебя не помню. | Ты меня не помнишь. | Я с тобой не согласен."
+              explain: "Acordarse de."
+              noaudio:
+                q: "Что значит «No me acuerdo de ti»?"
+                options: "Я тебя не помню. | Ты меня не помнишь. | Я с тобой не согласен."
+              skill: recordar_acordarse
+            - say: "He sacado un notable."
+              options: "Я получил «хорошо». | Я провалил экзамен. | Я получил «отлично»."
+              explain: "Notable — 7–8."
+              noaudio:
+                q: "Что значит «He sacado un notable»?"
+                options: "Я получил «хорошо». | Я провалил экзамен. | Я получил «отлично»."
+              skill: matricula_b1
+      - write:
+          title: "Вставьте слово"
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "¿Cuándo es? → Dime ___ es."
+              a: "cuándo"
+              explain: "Cuándo остаётся с ударением."
+              skill: no_se_si
+            - q: "Estoy pensando ___ ti."
+              a: en
+              explain: "Pensar en."
+              skill: verbo_prep
+            - q: "Todos ___ errores. (совершаем)"
+              a: "cometemos | hacemos"
+              explain: "Cometer un error."
+              skill: matricula_b1
+      - write:
+          title: "Скажите по-испански"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Я не знаю, что делать."
+              a: "No sé qué hacer | Yo no sé qué hacer"
+              explain: "Qué + инфинитив."
+              skill: no_se_si
+            - q: "Я мечтаю о море."
+              a: "Sueño con el mar | Yo sueño con el mar"
+              explain: "Soñar con."
+              skill: verbo_prep
+      - build:
+          title: "Соберите фразу"
+          skill: matricula_b1
+          rule: none
+          items:
+            - es: "Quería apuntarme al curso de julio."
+              ru: "Я хотел бы записаться на июльский курс."
+              extra: [apuntar]
+    quiz:
+      - q: "La ___ explica por qué caen las cosas."
+        options: "física | filosofía | psicología"
+        explain: "Физика."
+        skill: estudios_b1
+      - q: "Tres meses de clase son un ___."
+        options: "trimestre | semestre | grado"
+        explain: "Триместр."
+        skill: estudios_b1
+      - q: "Me han dado una ___ para estudiar en Lisboa."
+        options: "beca | tiza | conferencia"
+        explain: "Стипендия."
+        skill: matricula_b1
+      - q: "No ___ su cara."
+        options: "recuerdo | me acuerdo | acuerdo"
+        explain: "Без de — recuerdo."
+        skill: recordar_acordarse
+      - q: "Este curso no es para principiantes: es ___."
+        options: "avanzado | inicial | ausente"
+        explain: "Продвинутый."
+        skill: matricula_b1
+
+  - id: control_3
+    kind: quiz
+    title: "Контрольная точка 3 · Весна"
+    goal: "проверить главное из тем 55–59"
+    version: 2
+    check: soft
+    allow:
+      - paciencia
+      - empresa
+      - billetes
+      - abrazo
+      - perfecto
+      - "doña"
+      - mercedes
+      - jubile
+      - europa
+      - picos
+      - vende
+      - vender
+      - termo
+      - el
+      - la
+      - los
+      - verbo
+      - a
+      - de
+      - en
+      - cambio
+      - con
+      - hasta
+      - sitio
+      - "sé"
+      - hace
+      - hecho
+      - da
+      - deja
+      - deje
+      - hago
+      - dan
+      - doy
+      - cierto
+      - llevo
+      - un
+      - quedamos
+      - tiene
+      - sabe
+      - aprobado
+      - estar
+      - estoy
+      - "está"
+      - viajar
+      - viajo
+      - su
+      - que
+      - oportunidad
+      - lo
+    blocks:
+      - "Ещё пять тем позади. Восемнадцать заданий. Результат покажет, к чему стоит вернуться."
+      - cando:
+          - "усомниться и опровергнуть: no creo que, no es verdad que"
+          - "договориться о будущем: cuando llegues, antes de que llueva"
+          - "описать то, что ищете, и объяснить цель"
+          - "спросить косвенно и сказать, сколько времени вы что-то делаете"
+      - reading:
+          id: carta_tom
+          title: "Una postal de Tom"
+          text: |
+            Hola, Marina: Llevo un mes trabajando y todavía no me han echado. Contesto el teléfono de una empresa de clips. Buscaban a alguien con mucha paciencia, y aquí estoy. No creo que sea el trabajo de mi vida, pero me gusta. Doña Mercedes dice que me deja su silla cuando se jubile.
+
+            Lucía encontró un vestido que le queda perfecto e Irina ha hecho el examen; aún no sabe si ha aprobado. Te escribo para que vengas en agosto: vamos a los Picos de Europa. Avísanos antes de que compremos los billetes. No sé si hay sitio para el termo. Un abrazo, Tom.
+          translation: |
+            Привет, Марина! Я работаю уже месяц, и меня ещё не уволили. Отвечаю на звонки в компании, которая делает скрепки. Искали кого-нибудь терпеливого — и вот он я. Не думаю, что это работа моей жизни, но мне нравится. Донья Мерседес говорит, что оставит мне свой стул, когда выйдет на пенсию.
+
+            Лусия нашла платье, которое сидит идеально, а Ирина сдала экзамен, но ещё не знает результата. Пишу, чтобы ты приехала в августе: мы идём в Пикос-де-Эуропа. Сообщи нам, пока мы не купили билеты. Не знаю, есть ли место для термоса. Обнимаю, Том.
+      - choose:
+          title: "Что пишет Том?"
+          source: carta_tom
+          items:
+            - q: "¿Desde cuándo trabaja Tom?"
+              options: "Desde hace un mes. | Desde ayer. | Desde agosto."
+              explain: "Llevo un mes trabajando."
+              skill: llevar_gerundio
+            - q: "¿Cuándo tendrá Tom la silla de doña Mercedes?"
+              options: "Cuando ella deje de trabajar. | Cuando compre una. | Ya la tiene."
+              explain: "Me deja su silla cuando se jubile."
+              skill: cuando_subj
+            - q: "¿Para qué escribe Tom?"
+              options: "Para invitar a Marina. | Para pedir dinero. | Para vender el termo."
+              explain: "Te escribo para que vengas en agosto."
+              skill: para_que
+      - write:
+          title: "Диктант"
+          free: true
+          skill: hasta_que
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Avísanos antes de que compremos los billetes."
+              a: "Avísanos antes de que compremos los billetes"
+              explain: "Avísanos antes de que compremos los billetes. — Сообщи нам, пока мы не купили билеты."
+              noaudio:
+                q: "Напишите по-испански: «Сообщи нам, пока мы не купили билеты»."
+                a: "Avísanos antes de que compremos los billetes"
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "No creo que tarden mucho."
+              options: "Не думаю, что они задержатся надолго. | Думаю, что они опоздают. | Они никогда не опаздывают."
+              explain: "No creo que + tarden."
+              noaudio:
+                q: "Что значит «No creo que tarden mucho»?"
+                options: "Не думаю, что они задержатся надолго. | Думаю, что они опоздают. | Они никогда не опаздывают."
+              skill: no_creo_que
+            - say: "Busco a alguien que sepa conducir."
+              options: "Ищу кого-нибудь, кто умеет водить. | Я нашёл того, кто умеет водить. | Я учусь водить."
+              explain: "Que sepa — ищет."
+              noaudio:
+                q: "Что значит «Busco a alguien que sepa conducir»?"
+                options: "Ищу кого-нибудь, кто умеет водить. | Я нашёл того, кто умеет водить. | Я учусь водить."
+              skill: que_abrigue
+      - write:
+          title: "Вставьте форму"
+          free: true
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "No es cierto que (haber) ___ huelga."
+              a: haya
+              explain: "Отрицание → haya."
+              skill: es_cierto_que
+            - q: "Siempre que (viajar, yo) ___, pierdo algo."
+              a: viajo
+              explain: "Привычка → viajo."
+              skill: cuando_costumbre
+            - q: "Aquí no hay nada que me (quedar) ___ bien."
+              a: quede
+              explain: "No hay nada que → quede."
+              skill: no_hay_que
+            - q: "No sé ___ vive Ana. (где)"
+              a: "dónde"
+              explain: "Косвенный вопрос — с ударением."
+              skill: no_se_si
+      - write:
+          title: "Скажите по-испански"
+          free: true
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Спасибо, что пришли. (vosotros)"
+              a: "Gracias por venir | Gracias por haber venido | Muchas gracias por venir"
+              explain: "За что? — por."
+              skill: por_para
+            - q: "Я согласен (согласна) с тобой."
+              a: "Estoy de acuerdo contigo | Yo estoy de acuerdo contigo"
+              explain: "Estar de acuerdo con."
+              skill: debate_vocab
+      - build:
+          title: "Соберите фразу"
+          free: true
+          skill: no_sino
+          rule: none
+          items:
+            - es: "No es un problema, sino una oportunidad."
+              ru: "Это не проблема, а возможность."
+              extra: [pero]
+    quiz:
+      - q: "Está lloviendo; ___, nos quedamos en casa."
+        options: "por lo tanto | en cambio | a pesar de"
+        explain: "Вывод."
+        skill: conectores_b1
+        free: true
+      - q: "Esperaré ___ que vuelvas."
+        options: "hasta | para | sin"
+        explain: "Пока не — hasta que."
+        skill: hasta_que
+        free: true
+      - q: "¿Qué hago? — Haz ___ quieras."
+        options: "lo que | el que | que lo"
+        explain: "Что хочешь."
+        skill: lo_que_quieras
+        free: true
+      - q: "Pienso mucho ___ ti."
+        options: "en | de | con"
+        explain: "Pensar en."
+        skill: verbo_prep
+        free: true
+      - q: "Se me ___ bien los números."
+        options: "dan | da | doy"
+        explain: "Los números → dan."
+        skill: cualidades_b1
+        free: true
