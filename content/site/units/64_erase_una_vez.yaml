@@ -1,0 +1,2900 @@
+id: erase_una_vez
+number: 64
+level: B1
+title: "Érase una vez un país — прогулка по истории"
+goals:
+  - "рассказать, когда что было: с какого года, до какого, примерно когда"
+  - "понять рассказ гида: кем построено и основано"
+  - "говорить о королевствах, войнах, вере и свободе"
+  - "провести экскурсию по своему городу"
+
+# План B1, тема 64 и контрольная точка 4: предлоги времени (B1-1), ser + причастие, повтор согласования времён (B1-13).
+# Сюжет: конец ноября. Ирина, историк по образованию, ведёт друзей по Толедо. За ними ходит настоящий гид и записывает.
+# Карта экранов: docs/site_slide_maps/64_erase_una_vez.md
+lessons:
+  - id: campana
+    kind: dialogue
+    title: "La campana rota"
+    goal: "понять, что случилось с колоколом"
+    version: 2
+    forms: ["árabes"]
+    allow:
+      - construir
+      - construye
+      - construyo
+      - "construyó"
+      - construyeron
+      - construido
+      - construida
+      - construidos
+      - construidas
+      - construyendo
+      - "érase"
+      - toledo
+      - novela
+      - capital
+      - propio
+      - sonido
+      - "según"
+      - metros
+      - enorme
+      - rota
+      - suena
+      - paquita
+      - principio
+    vocab:
+      - "🔔 la campana [кампа́на] — колокол :: La campana suena a las doce. — Колокол звонит в двенадцать."
+      - "🗼 la torre [то́ррэ] — башня :: La torre mide noventa metros. — Высота башни девяносто метров."
+      - "📆 actualmente [актуальмэ́нтэ] — в настоящее время, сейчас {note: \"Не «актуально» и не «на самом деле».\"} :: Actualmente vive en Toledo. — Сейчас он живёт в Толедо."
+      - "▶️ el inicio [ини́θьо] — начало :: Al inicio nadie lo creía. — Вначале никто в это не верил."
+    blocks:
+      - "Конец ноября, Толедо, девять утра. Туман. Ирина ведёт группу. Послушайте."
+      - dialogue:
+          id: toledo_1
+          hidden: true
+          lines:
+            - "Irina: En esa torre hay una campana enorme. Está rota. | В той башне огромный колокол. Он треснул."
+            - "Tom: ¿Quién la rompió? | Кто его разбил?"
+            - "Irina: Nadie. Sonó tan fuerte que se rompió sola. | Никто. Он зазвонил так громко, что треснул сам."
+            - "Pablo: Como mi tía. | Как моя тётя."
+            - "Irina: Fue construida en el siglo dieciocho. Dicen que la oyeron hasta en Madrid. | Его сделали в восемнадцатом веке. Говорят, слышно было даже в Мадриде."
+            - "Señora: A mí nadie me avisó. | Меня никто не предупредил."
+            - "Irina: Paquita, usted nació en 1956. | Пакита, вы родились в 1956-м."
+            - "Señora: Por eso. | Вот именно."
+      - choose:
+          title: "Что рассказала Ирина?"
+          source: toledo_1
+          items:
+            - q: "¿Por qué se rompió?"
+              options: "Por su propio sonido. | Por una guerra. | Por el frío."
+              explain: "Sonó tan fuerte que se rompió sola."
+            - q: "¿De qué siglo es?"
+              options: "Del dieciocho. | Del ocho. | Del veinte."
+              explain: "Fue construida en el siglo dieciocho."
+            - q: "¿Hasta dónde se oyó, según la gente?"
+              options: "Hasta la capital. | Hasta el mar. | Hasta el río."
+              explain: "Dicen que la oyeron hasta en Madrid."
+      - learn: ["la campana", "la torre", actualmente, "el inicio"]
+      - match:
+          title: "Соедините пары"
+          free: true
+          rule: none
+          pairs: ["la campana — колокол", "la torre — башня", "actualmente — в настоящее время, сейчас", "el inicio — начало"]
+      - text:
+          id: notice
+          slide: new
+          text: "Ирина говорит: _**Fue construida** en el siglo dieciocho_ — «был построен» (**construir** — строить), **ser** + причастие. Так говорят гиды, учебники и таблички на стенах."
+      - choose:
+          title: "Кто строил?"
+          free: true
+          rule: notice
+          items:
+            - q: "La torre fue construida por un rey."
+              options: "Построил король. | Башня построила короля."
+              explain: "Por — «кем»."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Слышны колокола. Se oyen las ___."
+              a: campanas
+              format: "одно слово"
+              explain: "Se oyen las campanas. — Слышны колокола."
+            - q: "Мы поднялись на башню. Subimos a la ___."
+              a: torre
+              format: "одно слово"
+              explain: "Subimos a la torre. — Мы поднялись на башню."
+            - q: "Сейчас это музей. ___ es un museo."
+              a: "Actualmente | Hoy en día"
+              format: "одно слово"
+              explain: "Actualmente es un museo. — Сейчас это музей."
+            - q: "Начало романа. El ___ de la novela."
+              a: "inicio | principio"
+              format: "одно слово"
+              explain: "El inicio de la novela. — Начало романа."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Subimos a la torre."
+              options: "Мы поднялись на башню. | Мы спустились с башни. | Башня закрыта."
+              explain: "Subimos a la torre. — Мы поднялись на башню."
+              noaudio:
+                q: "Что значит «Subimos a la torre»?"
+                options: "Мы поднялись на башню. | Мы спустились с башни. | Башня закрыта."
+            - say: "Al inicio nadie lo creía."
+              options: "Вначале никто в это не верил. | В конце все поверили. | Он не верит никому."
+              explain: "Al inicio nadie lo creía. — Вначале никто в это не верил."
+              noaudio:
+                q: "Что значит «Al inicio nadie lo creía»?"
+                options: "Вначале никто в это не верил. | В конце все поверили. | Он не верит никому."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Actualmente vive en Toledo."
+              ru: "Сейчас он живёт в Толедо."
+
+  - id: fue_fundada
+    kind: grammar
+    title: "Fue fundada por los romanos"
+    goal: "понять и сказать «был построен»"
+    version: 2
+    allow:
+      - construidos
+      - romanos
+      - palacio
+      - monjes
+      - inaugurado
+      - novela
+      - arquitecto
+      - gimnasio
+      - gratis
+      - sufrir
+      - "sufría"
+      - ruso
+      - rota
+      - descubierto
+      - pastor
+      - "construyó"
+      - construido
+      - construida
+    vocab:
+      - "🏛 fundar [фунда́р] — основывать :: Fundaron la ciudad en el siglo dos. — Город основали во втором веке."
+      - "🏺 conservar [консэрба́р] — сохранять :: Se conserva muy bien. — Это очень хорошо сохранилось."
+    blocks:
+      - table:
+          id: ser_part
+          title: "ser + причастие + por"
+          rows:
+            - ["La ciudad **fue fundada**", "город был основан"]
+            - ["El puente **fue construido**", "мост был построен"]
+            - ["Las cartas **fueron escritas**", "письма были написаны"]
+            - ["**por** los romanos", "римлянами"]
+      - compare:
+          id: tri_sposoba
+          title: "Как скажут гид, книга и сосед"
+          cards:
+            - head: "гид, книга"
+              say: false
+              label: "ser + причастие"
+              tone: blue
+              ex:
+                - "El palacio **fue destruido** en 1812. — Дворец был разрушен в 1812 году."
+                - "**Fue construido por** un rey. — Был построен королём."
+            - head: "сосед"
+              say: false
+              label: "se или они"
+              tone: sun
+              ex: ["**Se construyó** en 1900. — Построили в 1900 году.", "Lo **destruyeron**. — Его разрушили."]
+      - note:
+          id: soglas
+          text: "Причастие согласуется с подлежащим: _la torr**e** fue construid**a**_, _los puent**es** fueron construid**os**_. Сравните с **estar**: _**fue** cerrada_ — «её закрыли», _**está** cerrada_ — «она закрыта»."
+      - choose:
+          title: "Выберите"
+          skill: ser_participio
+          rule: ser_part
+          items:
+            - q: "La catedral fue ___ en el siglo trece."
+              options: "construida | construido | construyó"
+              explain: "La catedral → construida."
+            - q: "Los libros fueron ___ por monjes."
+              options: "escritos | escrito | escribieron"
+              explain: "Los libros → escritos."
+            - q: "El museo ___ inaugurado por la reina."
+              options: "fue | estuvo | se fue"
+              explain: "Действие → fue."
+      - choose:
+          title: "Ser или estar?"
+          skill: ser_participio
+          rule: soglas
+          items:
+            - q: "La ventana ___ rota desde ayer."
+              options: "está | fue | es"
+              explain: "Состояние → está."
+            - q: "La ventana ___ rota por un niño."
+              options: "fue | está | estaba de"
+              explain: "Действие с por → fue."
+      - write:
+          title: "Впишите причастие"
+          skill: ser_participio
+          rule: ser_part
+          format: "одно слово"
+          items:
+            - q: "Esta carta fue (escribir) ___ en 1790."
+              a: escrita
+              explain: "La carta → escrita."
+            - q: "Los puentes fueron (destruir) ___ en la guerra."
+              a: destruidos
+              explain: "Los puentes → destruidos."
+            - q: "La novela fue (traducir) ___ al ruso."
+              a: traducida
+              explain: "La novela → traducida."
+      - learn: [fundar, conservar]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["fundar — основывать", "conservar — сохранять"]
+      - write:
+          title: "Впишите слово"
+          rule: none
+          items:
+            - q: "Этот бар основал мой дед. Mi abuelo ___ este bar."
+              a: "fundó"
+              format: "одно слово"
+              explain: "Mi abuelo fundó este bar. — Этот бар основал мой дед."
+            - q: "Я храню все твои письма. ___ todas tus cartas."
+              a: "Conservo | Guardo"
+              format: "одно слово"
+              explain: "Conservo todas tus cartas. — Я храню все твои письма."
+      - choose:
+          title: "Послушайте"
+          skill: ser_participio
+          rule: ser_part
+          items:
+            - say: "Fue descubierto por un pastor."
+              options: "Его обнаружил пастух. | Он обнаружил пастуха. | Пастух пропал."
+              explain: "Fue descubierto por — обнаружен кем."
+              noaudio:
+                q: "Что значит «Fue descubierto por un pastor»?"
+                options: "Его обнаружил пастух. | Он обнаружил пастуха. | Пастух пропал."
+      - build:
+          title: "Соберите фразу"
+          skill: ser_participio
+          rule: ser_part
+          items:
+            - es: "El puente fue construido por los romanos."
+              ru: "Мост был построен римлянами."
+              extra: [construida]
+      - write:
+          title: "По-испански"
+          skill: ser_participio
+          rule: ser_part
+          format: "фраза по-испански"
+          items:
+            - q: "Дом был построен в 1900 году. (год — цифрами)"
+              a: "La casa fue construida en 1900 | La casa se construyó en 1900 | Esta casa fue construida en 1900"
+              explain: "Fue construida."
+      - compose:
+          title: "История одного здания"
+          skill: ser_participio
+          rule: ser_part
+          items:
+            - q: "Расскажите историю дома, школы или бара: когда построен, кем, что с ним было потом."
+              format: "La escuela fue…"
+              words: [8, 45]
+              sentences: 3
+              checks:
+                - label: "пассив"
+                  re: "\\bfue(ron)? \\w+(ad|id|t|ch|st|rt)(o|a|os|as)\\b"
+                - label: "когда"
+                  re: "\\b(en|siglo|desde|hace) (el )?(siglo|\\d{3,4}|los anos|los años|\\w+ años)\\b"
+              sample: "Mi escuela fue construida en 1936 por un arquitecto que odiaba las ventanas. Fue cerrada dos veces: una por la guerra y otra por las ratas. Ahora es un gimnasio y la gente paga por sufrir donde yo sufría gratis."
+              sample_ru: "Моя школа была построена в 1936 году архитектором, который ненавидел окна. Её закрывали дважды: один раз из-за войны, другой — из-за крыс. Теперь это спортзал, и люди платят, чтобы мучиться там, где я мучился бесплатно."
+
+  - id: vocab_epocas
+    kind: vocab
+    title: "Antes de Cristo"
+    goal: "назвать эпоху и примерную дату"
+    version: 2
+    allow: [paz, fecha, exacta, exacto, roma, estrechas, castillos, "época", capital, antigua, "línea", punto, carreteras, "murió", principio, pasteles, romanos]
+    vocab:
+      - "🕰 el periodo [пэрьо́до] — период :: Un periodo de paz. — Мирный период."
+      - "🏛 romano/a [рома́но, рома́на] — римский; римлянин :: Un puente romano. — Римский мост."
+      - "🏰 medieval [мэдьеба́ль] — средневековый :: Una ciudad medieval. — Средневековый город."
+      - "⏪ antes de Cristo [а́нтэс дэ кри́сто] — до нашей эры {forms: [antes de cristo], note: \"Сокращённо a. C.\"} :: En el siglo dos antes de Cristo. — Во втором веке до нашей эры."
+      - "🏺 la civilización [θибилиθаθьо́н] — цивилизация :: Una civilización antigua. — Древняя цивилизация."
+      - "≈ aproximado/a [апроксима́до, апроксима́да] — примерный :: Es una fecha aproximada. — Это примерная дата."
+      - "➡️ a partir de [а парти́р дэ] — начиная с {forms: [a partir de, a partir del]} :: A partir de mañana, no fumo. — С завтрашнего дня не курю."
+      - "📰 el acontecimiento [аконтэθимье́нто] — событие :: Fue un gran acontecimiento. — Это было большое событие."
+    blocks:
+      - "Остановка у римского моста. Ирина рисует на запотевшем стекле линию времени."
+      - learn: ["el periodo", "romano/a", medieval, "antes de Cristo"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["el periodo — период", "romano/a — римский; римлянин", "medieval — средневековый", "antes de Cristo — до нашей эры"]
+      - learn: ["la civilización", "aproximado/a", "a partir de", "el acontecimiento"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Echo de menos la ___. — Я скучаю по цивилизации."
+              options: "civilización | periodo | acontecimientos"
+              explain: "la civilización — цивилизация."
+            - q: "Dime un precio ___. — Назови примерную цену."
+              options: "aproximado | romanos | periodo"
+              explain: "aproximado/a — примерный."
+            - q: "___ 1561, la capital fue Madrid. — С 1561 года столицей был Мадрид."
+              options: "A partir de | antes de Cristo | civilización"
+              explain: "a partir de — начиная с."
+            - q: "Los ___ del año. — События года."
+              options: "acontecimientos | civilización | periodo"
+              explain: "el acontecimiento — событие."
+      - dialogue:
+          id: linea
+          title: "Линия времени"
+          lines:
+            - "Irina: Esto es Roma: siglo dos antes de Cristo. | Вот Рим: второй век до нашей эры."
+            - "Pablo: ¿Fecha exacta? | Точная дата?"
+            - "Irina: Aproximada. | Примерная."
+            - "Pablo: ¿A qué hora, más o menos? | А во сколько примерно?"
+            - "Irina: Aquí empieza el periodo medieval. | Вот тут начинается средневековый период."
+            - "Tom: ¿Y este punto? | А эта точка?"
+            - "Irina: Un acontecimiento importante. | Важное событие."
+            - "Tom: ¿Una guerra? | Война?"
+            - "Irina: La comida. A partir de la una y media. | Обед. Начиная с половины второго."
+            - "Pablo: ¡Por fin, una civilización! | Наконец-то цивилизация!"
+      - choose:
+          title: "Что на линии?"
+          source: linea
+          skill: historia_b1
+          items:
+            - q: "¿Qué hay al principio de la línea?"
+              options: "Los romanos. | Los reyes. | La comida."
+              explain: "Esto es Roma."
+            - q: "¿Es exacta la fecha?"
+              options: "No, es más o menos. | Sí, muy exacta. | No hay fecha."
+              explain: "Aproximada."
+            - q: "¿Cuál es el «acontecimiento importante»?"
+              options: "Comer. | Una guerra. | Una boda."
+              explain: "La comida."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Это был худший период в моей жизни. Fue el peor ___ de mi vida."
+              a: periodo
+              format: "одно слово"
+              explain: "Fue el peor periodo de mi vida. — Это был худший период в моей жизни."
+            - q: "Средневековые улицы узкие. Las calles ___ son estrechas."
+              a: medievales
+              format: "одно слово"
+              explain: "Las calles medievales son estrechas. — Средневековые улицы узкие."
+            - q: "Я скучаю по цивилизации. Echo de menos la ___."
+              a: "civilización"
+              format: "одно слово"
+              explain: "Echo de menos la civilización. — Я скучаю по цивилизации."
+            - q: "Назови примерную цену. Dime un precio ___."
+              a: aproximado
+              format: "одно слово"
+              explain: "Dime un precio aproximado. — Назови примерную цену."
+            - q: "События года. Los ___ del año."
+              a: acontecimientos
+              format: "одно слово"
+              explain: "Los acontecimientos del año. — События года."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "En el siglo dos antes de Cristo."
+              ru: "Во втором веке до нашей эры."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "A partir de mañana, no fumo."
+              ru: "С завтрашнего дня не курю."
+      - write:
+          title: "Одним словом"
+          free: true
+          skill: historia_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "De la época de los castillos: ___."
+              a: medieval
+              explain: "Средневековый — medieval."
+            - q: "No es exacto, es ___."
+              a: aproximado
+              explain: "Примерный — aproximado."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Los romanos hacían buenas carreteras."
+              options: "Римляне строили хорошие дороги. | Римляне любили дорогу. | Дороги ведут в Рим."
+              explain: "Los romanos hacían buenas carreteras. — Римляне строили хорошие дороги."
+              noaudio:
+                q: "Что значит «Los romanos hacían buenas carreteras»?"
+                options: "Римляне строили хорошие дороги. | Римляне любили дорогу. | Дороги ведут в Рим."
+            - say: "A partir de mañana, no fumo."
+              options: "С завтрашнего дня не курю. | С завтрашнего дня не пью. | Завтра куплю сигареты."
+              explain: "A partir de mañana, no fumo. — С завтрашнего дня не курю."
+              noaudio:
+                q: "Что значит «A partir de mañana, no fumo»?"
+                options: "С завтрашнего дня не курю. | С завтрашнего дня не пью. | Завтра куплю сигареты."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Un puente romano."
+              ru: "Римский мост."
+
+  - id: escucha_epocas
+    kind: practice
+    supplemental: true
+    title: "На слух · Эпохи"
+    goal: "узнать на слух слова экскурсии"
+    version: 2
+    allow: [toledo, capital, romanos, estrechas, carreteras, el, la, a, partir, de, en, los, las, "hacían", un, al, lo, es, son, fue, actualmente]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Subimos a la torre."
+              options: "Мы поднялись на башню. | Назови примерную цену. | Сейчас это музей."
+              explain: "Subimos a la torre. — Мы поднялись на башню."
+              noaudio:
+                q: "Что значит «Subimos a la torre»?"
+                options: "Мы поднялись на башню. | Назови примерную цену. | Сейчас это музей."
+            - say: "A partir de 1561, la capital fue Madrid."
+              options: "С 1561 года столицей был Мадрид. | Римляне строили хорошие дороги. | Он умер в 44 году до нашей эры."
+              explain: "A partir de 1561, la capital fue Madrid. — С 1561 года столицей был Мадрид."
+              noaudio:
+                q: "Что значит «A partir de 1561, la capital fue Madrid»?"
+                options: "С 1561 года столицей был Мадрид. | Римляне строили хорошие дороги. | Он умер в 44 году до нашей эры."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Los romanos hacían buenas carreteras."
+              q: "Los ___ hacían buenas carreteras."
+              a: romanos
+              format: "одно слово"
+              noaudio:
+                q: "Римляне строили хорошие дороги. Los ___ hacían buenas carreteras."
+                a: romanos
+                format: "одно слово"
+              explain: "Los romanos hacían buenas carreteras. — Римляне строили хорошие дороги."
+            - say: "Dime un precio aproximado."
+              q: "Dime un precio ___."
+              a: aproximado
+              format: "одно слово"
+              noaudio:
+                q: "Назови примерную цену. Dime un precio ___."
+                a: aproximado
+                format: "одно слово"
+              explain: "Dime un precio aproximado. — Назови примерную цену."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "Actualmente es un museo."
+              q: "Какое слово прозвучало?"
+              options: "Actualmente | A partir de | aproximado"
+              noaudio:
+                q: "Сейчас это музей. ___ es un museo."
+                options: "Actualmente | A partir de | aproximado"
+              explain: "Actualmente es un museo. — Сейчас это музей."
+            - say: "Se oyen las campanas."
+              q: "Какое слово прозвучало?"
+              options: "campanas | periodo | A partir de"
+              noaudio:
+                q: "Слышны колокола. Se oyen las ___."
+                options: "campanas | periodo | A partir de"
+              explain: "Se oyen las campanas. — Слышны колокола."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Echo de menos la civilización."
+              options: "Я скучаю по цивилизации. | Мы поднялись на башню. | Римляне строили хорошие дороги."
+              explain: "Echo de menos la civilización. — Я скучаю по цивилизации."
+              noaudio:
+                q: "Что значит «Echo de menos la civilización»?"
+                options: "Я скучаю по цивилизации. | Мы поднялись на башню. | Римляне строили хорошие дороги."
+            - say: "Las calles medievales son estrechas."
+              options: "Средневековые улицы узкие. | Назови примерную цену. | Я скучаю по цивилизации."
+              explain: "Las calles medievales son estrechas. — Средневековые улицы узкие."
+              noaudio:
+                q: "Что значит «Las calles medievales son estrechas»?"
+                options: "Средневековые улицы узкие. | Назови примерную цену. | Я скучаю по цивилизации."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Fue el peor periodo de mi vida."
+              q: "Fue el peor ___ de mi vida."
+              a: periodo
+              format: "одно слово"
+              noaudio:
+                q: "Это был худший период в моей жизни. Fue el peor ___ de mi vida."
+                a: periodo
+                format: "одно слово"
+              explain: "Fue el peor periodo de mi vida. — Это был худший период в моей жизни."
+            - say: "Los acontecimientos del año."
+              q: "Los ___ del año."
+              a: acontecimientos
+              format: "одно слово"
+              noaudio:
+                q: "События года. Los ___ del año."
+                a: acontecimientos
+                format: "одно слово"
+              explain: "Los acontecimientos del año. — События года."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Al inicio nadie lo creía."
+              a: "Al inicio nadie lo creía"
+              explain: "Al inicio nadie lo creía. — Вначале никто в это не верил."
+              noaudio:
+                q: "Напишите по-испански: «Вначале никто в это не верил»."
+                a: "Al inicio nadie lo creía"
+            - say: "Actualmente vive en Toledo."
+              a: "Actualmente vive en Toledo"
+              explain: "Actualmente vive en Toledo. — Сейчас он живёт в Толедо."
+              noaudio:
+                q: "Напишите по-испански: «Сейчас он живёт в Толедо»."
+                a: "Actualmente vive en Toledo"
+
+  - id: vocab_reino
+    kind: vocab
+    title: "Un reino en cada colina"
+    goal: "рассказать, кто и чем правил"
+    version: 2
+    allow:
+      - castilla
+      - castillo
+      - comercio
+      - mitad
+      - defiende
+      - visigodos
+      - comunidad
+      - luchas
+      - mandar
+      - unidas
+      - presidente
+      - edificio
+      - compara
+      - edad
+      - "según"
+      - paquita
+      - pertenece
+      - pertenecer
+      - "perteneció"
+    vocab:
+      - "👑 el reino [рэ́йно] — королевство :: El reino de Castilla. — Королевство Кастилия."
+      - "🏛 gobernar [гобэрна́р] — править, управлять {note: \"Чередование: gobierno, gobierna.\"} :: Gobernó cuarenta años. — Он правил сорок лет."
+      - "🗝 pertenecer a [пэртэнэθэ́р а] — принадлежать {forms: [pertenece a, pertenece, pertenecer a, pertenecía a, pertenecía, perteneció a, pertenece, perteneced, pertenecemos, pertenecen, pertenecería, perteneceríais, perteneceríamos, pertenecerían, pertenecerías, perteneces, pertenecido, perteneciendo, pertenecieron, pertenecimos, perteneciste, pertenecisteis, perteneció, pertenecéis, pertenecí, pertenecía, pertenecíais, pertenecíamos, pertenecían, pertenecías, pertenezca, pertenezcan, pertenezco], note: \"Как conocer: pertenezco.\"} :: El castillo pertenece a una familia. — Замок принадлежит одной семье."
+      - "💪 poderoso/a [подэро́со, подэро́са] — могущественный, мощный :: Una reina poderosa. — Могущественная королева."
+      - "💰 la riqueza [рикэ́θа] — богатство :: La riqueza venía del comercio. — Богатство приносила торговля."
+      - "🗺 el territorio [тэррито́рьо] — территория :: Perdieron la mitad del territorio. — Они потеряли половину территории."
+      - "🌱 el origen [ори́хэн] — происхождение, начало :: ¿Cuál es el origen de esa palabra? — Каково происхождение этого слова?"
+      - "🏳️ la nación [наθьо́н] — нация, государство :: El presidente habló a la nación. — Президент обратился к нации."
+    blocks:
+      - "Смотровая площадка. Внизу река, вокруг стены. Сеньора Пакита считает ступеньки вслух."
+      - learn: ["el reino", gobernar, "pertenecer a", "poderoso/a"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["el reino — королевство", "gobernar — править, управлять", "pertenecer a — принадлежать", "poderoso/a — могущественный, мощный"]
+      - learn: ["la riqueza", "el territorio", "el origen", "la nación"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "La mayor ___ es el tiempo. — Главное богатство — время."
+              options: "riqueza | Naciones | origen"
+              explain: "la riqueza — богатство."
+            - q: "Mi gato defiende su ___. — Мой кот защищает свою территорию."
+              options: "territorio | riqueza | origen"
+              explain: "el territorio — территория."
+            - q: "Es de ___ árabe. — Оно арабского происхождения."
+              options: "origen | riqueza | Naciones"
+              explain: "el origen — происхождение, начало."
+            - q: "Las ___ Unidas. — Организация Объединённых Наций."
+              options: "Naciones | riqueza | reino"
+              explain: "la nación — нация, государство."
+      - text:
+          id: corte
+          slide: new
+          text: "На табличках вы увидите слово **la Corte** — королевский двор: король, его семья, советники. Когда двор переехал в Мадрид, Мадрид стал столицей."
+      - dialogue:
+          id: mirador
+          title: "Кто тут правил"
+          lines:
+            - "Irina: Aquí gobernaron los visigodos. Era un reino poderoso. | Здесь правили вестготы. Это было могущественное королевство."
+            - "Pablo: ¿Y por qué se acabó? | А почему оно закончилось?"
+            - "Irina: Porque los reyes se mataban entre ellos. | Потому что короли убивали друг друга."
+            - "Señora: Como en la comunidad de vecinos. | Как у нас в товариществе жильцов."
+            - "Irina: Luego la ciudad perteneció a los árabes casi cuatro siglos. | Потом город почти четыре века принадлежал арабам."
+            - "Tom: ¿«Paquita» es de origen árabe? | «Пакита» — арабского происхождения?"
+            - "Señora: Es de origen de mi padre. | Моего папы происхождения."
+      - choose:
+          title: "Кто правил Толедо?"
+          source: mirador
+          skill: historia_b1
+          items:
+            - q: "¿Por qué cayó el reino de los visigodos, según Irina?"
+              options: "Había luchas entre reyes. | Faltaba comida. | Era pequeño."
+              explain: "Los reyes se mataban entre ellos."
+            - q: "¿Cuánto tiempo fue árabe la ciudad?"
+              options: "Casi cuatrocientos años. | Cuarenta años. | Mil años."
+              explain: "Casi cuatro siglos."
+            - q: "¿Con qué compara la señora la historia?"
+              options: "Con su edificio. | Con una película. | Con su familia."
+              explain: "Como en la comunidad de vecinos."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Эта кухня — моё королевство. Esta cocina es mi ___."
+              a: reino
+              format: "одно слово"
+              explain: "Esta cocina es mi reino. — Эта кухня — моё королевство."
+            - q: "Кто у вас дома главный? ¿Quién ___ en tu casa?"
+              a: gobierna
+              format: "одно слово"
+              explain: "¿Quién gobierna en tu casa? — Кто у вас дома главный?"
+            - q: "Это самая могущественная семья. Es la familia más ___."
+              a: poderosa
+              format: "одно слово"
+              explain: "Es la familia más poderosa. — Это самая могущественная семья."
+            - q: "Главное богатство — время. La mayor ___ es el tiempo."
+              a: riqueza
+              format: "одно слово"
+              explain: "La mayor riqueza es el tiempo. — Главное богатство — время."
+            - q: "Оно арабского происхождения. Es de ___ árabe."
+              a: origen
+              format: "одно слово"
+              explain: "Es de origen árabe. — Оно арабского происхождения."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "El castillo pertenece a una familia."
+              ru: "Замок принадлежит одной семье."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "El presidente habló a la nación."
+              ru: "Президент обратился к нации."
+      - write:
+          title: "Одним словом"
+          free: true
+          skill: historia_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "El país de un rey: un ___."
+              a: reino
+              explain: "Королевство — el reino."
+            - q: "Mandar en un país: ___."
+              a: gobernar
+              explain: "Править — gobernar."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Mi gato defiende su territorio."
+              options: "Мой кот защищает свою территорию. | Кот ушёл с нашего двора. | Кот не выходит из дома."
+              explain: "Mi gato defiende su territorio. — Мой кот защищает свою территорию."
+              noaudio:
+                q: "Что значит «Mi gato defiende su territorio»?"
+                options: "Мой кот защищает свою территорию. | Кот ушёл с нашего двора. | Кот не выходит из дома."
+            - say: "¿Quién gobierna en tu casa?"
+              options: "Кто у вас дома главный? | Кто готовит у вас дома? | Кто живёт у вас дома?"
+              explain: "¿Quién gobierna en tu casa? — Кто у вас дома главный?"
+              noaudio:
+                q: "Что значит «¿Quién gobierna en tu casa?»?"
+                options: "Кто у вас дома главный? | Кто готовит у вас дома? | Кто живёт у вас дома?"
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Perdieron la mitad del territorio."
+              ru: "Они потеряли половину территории."
+
+  - id: repaso_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · обычно · скромный"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [el, la, a, de, en, con, garaje, un, come, como, solo, tarde, lo, "convirtió", es, "energía", eres]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "El garaje se convirtió en un bar."
+              options: "Гараж превратился в бар. | Он говорит неуверенно. | Это последствие недосыпа."
+              explain: "El garaje se convirtió en un bar. — Гараж превратился в бар."
+              noaudio:
+                q: "Что значит «El garaje se convirtió en un bar»?"
+                options: "Гараж превратился в бар. | Он говорит неуверенно. | Это последствие недосыпа."
+            - say: "Llegó tarde, como de costumbre."
+              options: "Он опоздал, как обычно. | Производство энергии. | Гараж превратился в бар."
+              explain: "Llegó tarde, como de costumbre. — Он опоздал, как обычно."
+              noaudio:
+                q: "Что значит «Llegó tarde, como de costumbre»?"
+                options: "Он опоздал, как обычно. | Производство энергии. | Гараж превратился в бар."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Производство энергии. ___ de energía."
+              a: "Producción"
+              format: "одно слово, начинается на «p…»"
+              explain: "Producción de energía. — Производство энергии."
+            - q: "Ты безответственный человек. Eres un ___."
+              a: irresponsable
+              format: "одно слово, начинается на «i…»"
+              explain: "Eres un irresponsable. — Ты безответственный человек."
+            - q: "Не анализируй так много. No lo ___ tanto."
+              a: analices
+              format: "одно слово, начинается на «a…»"
+              explain: "No lo analices tanto. — Не анализируй так много."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Es la consecuencia de no dormir."
+              ru: "Это последствие недосыпа."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Он говорит неуверенно. Habla con ___."
+              a: inseguridad
+              format: "одно слово, начинается на «i…»"
+              explain: "Habla con inseguridad. — Он говорит неуверенно."
+            - q: "Скромный дом. Una casa ___."
+              a: modesta
+              format: "одно слово, начинается на «m…»"
+              explain: "Una casa modesta. — Скромный дом."
+            - q: "Он очень нерешителен: заказывает по часу. Es muy ___: tarda una hora en pedir."
+              a: indeciso
+              format: "одно слово, начинается на «i…»"
+              explain: "Es muy indeciso: tarda una hora en pedir. — Он очень нерешителен: заказывает по часу."
+            - q: "Он ест только овощи. Solo come ___."
+              a: "vegetales | verdura"
+              format: "одно слово, начинается на «v…»"
+              explain: "Solo come vegetales. — Он ест только овощи."
+
+  - id: desde_hasta
+    kind: grammar
+    title: "Desde, hasta, hacia"
+    goal: "назвать срок"
+    version: 2
+    allow: [batalla, capital, concierto, exactamente, luz, payasos, siglos, toledo, "tendrá", tener, tengo, tiene]
+    vocab:
+      - "📜 a lo largo de [а ло ла́рго дэ] — на протяжении, в течение {forms: [a lo largo de, a lo largo del], note: \"Ещё — «вдоль»: a lo largo del río.\"} :: A lo largo de la historia. — На протяжении истории."
+      - "📍 tener lugar [тэнэ́р луга́р] — происходить, состояться {forms: [tuvo lugar, tendrá lugar, tener lugar, tiene lugar, tuvieron lugar, ten, tendría, tendríais, tendríamos, tendrían, tendrías, tened, tenemos, tenga, tengan, tengo, tenido, teniendo, tenéis, tenía, teníais, teníamos, tenían, tenías, tiene, tienen, tienes, tuve, tuvieron, tuvimos, tuviste, tuvisteis, tuvo]} :: La batalla tuvo lugar aquí. — Битва произошла здесь."
+    blocks:
+      - table:
+          id: kogda
+          title: "Предлоги времени"
+          rows:
+            - ["**desde** 1085", "с 1085 года"]
+            - ["**desde hace** mil años", "уже тысячу лет"]
+            - ["**hasta** 1561", "до 1561 года"]
+            - ["**de** 1577 **a** 1614", "с 1577 по 1614"]
+            - ["**hacia** 1200", "около 1200 года"]
+            - ["**para** el lunes", "к понедельнику"]
+            - ["**dentro de** un año", "через год"]
+            - ["**durante** la guerra", "во время войны"]
+      - note:
+          id: par
+          text: "**A partir de** = **desde**, но начало подчёркнуто: «именно с этого дня». **Hacia** — приблизительно: _**hacia** las cinco_ — «часов в пять»."
+      - choose:
+          title: "Выберите"
+          skill: desde_hasta
+          rule: kogda
+          items:
+            - q: "Vivió allí ___ 1577 a 1614."
+              options: "de | desde que | hasta"
+              explain: "De … a … — с … по …."
+            - q: "La iglesia es de ___ 1200, no se sabe exactamente."
+              options: "hacia | hasta | para"
+              explain: "Примерно → hacia."
+            - q: "El trabajo tiene que estar ___ el viernes."
+              options: "para | hacia de | desde"
+              explain: "К сроку → para."
+      - choose:
+          title: "Послушайте"
+          skill: desde_hasta
+          rule: par
+          items:
+            - say: "Volveré dentro de un año."
+              options: "Я вернусь через год. | Я вернулся год назад. | Я вернусь на год."
+              explain: "Dentro de — через."
+              noaudio:
+                q: "Что значит «Volveré dentro de un año»?"
+                options: "Я вернусь через год. | Я вернулся год назад. | Я вернусь на год."
+            - say: "Llegaron hacia las diez."
+              options: "Они приехали часов в десять. | Они приехали после десяти. | Они ехали до десяти."
+              explain: "Hacia — примерно."
+              noaudio:
+                q: "Что значит «Llegaron hacia las diez»?"
+                options: "Они приехали часов в десять. | Они приехали после десяти. | Они ехали до десяти."
+      - write:
+          title: "Впишите предлог"
+          skill: desde_hasta
+          rule: kogda
+          format: "1–2 слова"
+          items:
+            - q: "Madrid es la capital ___ 1561. (с)"
+              a: "desde | a partir de"
+              explain: "С года → desde."
+            - q: "Trabajé ___ las tres de la mañana. (до)"
+              a: hasta
+              explain: "До → hasta."
+            - q: "No nos vemos ___ hace diez años. (уже)"
+              a: desde
+              explain: "Desde hace + срок."
+      - learn: ["a lo largo de", "tener lugar"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["a lo largo de — на протяжении, в течение", "tener lugar — происходить, состояться"]
+      - write:
+          title: "Впишите слово"
+          rule: none
+          items:
+            - q: "Концерт состоится в мае. El concierto ___ en mayo."
+              a: "tendrá lugar"
+              format: "выражение: 2 слова"
+              explain: "El concierto tendrá lugar en mayo. — Концерт состоится в мае."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "A lo largo de la historia."
+              ru: "На протяжении истории."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Llovió a lo largo de todo el día."
+              ru: "Дождь шёл в течение всего дня."
+      - build:
+          title: "Соберите фразу"
+          skill: desde_hasta
+          rule: kogda
+          items:
+            - es: "La capital fue Toledo hasta 1561."
+              ru: "Столицей был Толедо — до 1561 года."
+              extra: [desde]
+      - write:
+          title: "По-испански"
+          skill: desde_hasta
+          rule: kogda
+          format: "фраза по-испански"
+          items:
+            - q: "Я живу здесь с 2010 года."
+              a: "Vivo aquí desde 2010 | Llevo aquí desde 2010 | Llevo viviendo aquí desde 2010 | Vivo aquí desde el 2010"
+              explain: "Desde."
+            - q: "Мы ждали до пяти."
+              a: "Esperamos hasta las cinco | Hemos esperado hasta las cinco | Estuvimos esperando hasta las cinco"
+              explain: "Hasta."
+      - compose:
+          title: "Три даты"
+          skill: desde_hasta
+          rule: kogda
+          items:
+            - q: "Расскажите свою жизнь тремя датами: с какого года, до какого, примерно когда."
+              format: "Desde 1995…"
+              words: [8, 45]
+              sentences: 3
+              checks:
+                - label: "с какого времени"
+                  re: "\\b(desde|a partir de)\\b"
+                - label: "до какого"
+                  re: "\\b(hasta|de \\d{4} a \\d{4}|dentro de|para)\\b"
+                - label: "примерно или в течение"
+                  re: "\\b(hacia|a lo largo de|durante)\\b"
+              sample: "Desde 1995 tengo miedo a los payasos. Hasta los doce años dormí con la luz encendida. Hacia 2010 me casé con uno; a partir de ese día duermo muy bien."
+              sample_ru: "С 1995 года я боюсь клоунов. До двенадцати лет я спала с включённым светом. Году в 2010-м я вышла за одного из них замуж; с этого дня сплю прекрасно."
+
+  - id: vocab_batalla
+    kind: vocab
+    title: "La batalla y el puente"
+    goal: "рассказать о войне и мире"
+    version: 2
+    allow: [espada, tierra, bisabuelo, "sueño", caballos, cuchillo, paraguas, "avión", "jubiló", contra, juntos, batalla, "tenían"]
+    vocab:
+      - "⚔️ la batalla [бата́йа] — сражение, битва :: Ganaron la batalla. — Они выиграли сражение."
+      - "🪖 el soldado [сольда́до] — солдат :: Los soldados tenían hambre. — Солдаты были голодны."
+      - "🛡 el ejército [эхэ́рθито] — армия, войско :: Un ejército de diez mil hombres. — Десятитысячное войско."
+      - "🎖 el / la militar [эль, милита́р] — военный :: Su padre es militar. — Его отец — военный."
+      - "🔥 el frente [фрэ́нтэ] — фронт; перед {note: \"el frente — фронт, la frente — лоб.\"} :: Escribía desde el frente. — Он писал с фронта."
+      - "💣 la bomba [бо́мба] — бомба; насос {note: \"pasarlo bomba — отлично провести время.\"} :: Cayó una bomba en la plaza. — На площадь упала бомба."
+      - "✊ luchar [луча́р] — бороться, сражаться :: Lucharon por su tierra. — Они сражались за свою землю."
+      - "🚶 retirarse [рэтира́рсэ] — отступать, уходить {forms: [se retiró, retirarse, se retiraron, me retiro]} :: El ejército se retiró de noche. — Войско отступило ночью."
+    blocks:
+      - "Том нашёл в канаве ржавую железку и уверен, что это меч. Гид в синей куртке впервые улыбается."
+      - learn: ["la batalla", "el soldado", "el ejército", "el / la militar"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["la batalla — сражение, битва", "el soldado — солдат", "el ejército — армия, войско", "el / la militar — военный"]
+      - learn: ["el frente", "la bomba", luchar, retirarse]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "La fiesta fue la ___. — Вечеринка была огонь."
+              options: "bomba | frente | soldado"
+              explain: "la bomba — бомба; насос."
+            - q: "___ contra el sueño. — Я борюсь со сном."
+              options: "Lucho | Se retiró | soldado"
+              explain: "luchar — бороться, сражаться."
+            - q: "___ a los sesenta. — Он ушёл на покой в шестьдесят."
+              options: "Se retiró | Lucho | batalla"
+              explain: "retirarse — отступать, уходить."
+      - dialogue:
+          id: espada
+          title: "Меч Тома"
+          lines:
+            - "Tom: ¡Es la espada de un soldado! | Это меч солдата!"
+            - "Pablo: ¿De qué ejército? | Какого войска?"
+            - "Irina: Tom, es un paraguas. | Том, это зонтик."
+            - "Tom: ¿Medieval? | Средневековый?"
+            - "Irina: De los años noventa. Pero la batalla fue aquí de verdad. | Девяностых годов. Но битва здесь действительно была."
+            - "Señora: ¿Quién ganó? | Кто победил?"
+            - "Irina: Los que tenían pan. Los otros se retiraron. | Те, у кого был хлеб. Остальные отступили."
+            - "Señora: Siempre es igual: no se puede luchar con hambre. | Всегда одно и то же: на голодный желудок не повоюешь."
+      - choose:
+          title: "Что нашёл Том?"
+          source: espada
+          skill: guerra_fe
+          items:
+            - q: "¿Qué era la «espada»?"
+              options: "Un paraguas viejo. | Un cuchillo. | Una espada de verdad."
+              explain: "Tom, es un paraguas."
+            - q: "¿Por qué ganaron los que ganaron?"
+              options: "Tenían comida. | Eran más. | Tenían caballos."
+              explain: "Los que tenían pan."
+            - q: "¿Qué hicieron los otros?"
+              options: "Se fueron. | Pidieron pan. | Cruzaron el puente."
+              explain: "Los otros se retiraron."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Это была долгая битва. Fue una ___ larga."
+              a: batalla
+              format: "одно слово"
+              explain: "Fue una batalla larga. — Это была долгая битва."
+            - q: "Мой прадед был солдатом. Mi bisabuelo fue ___."
+              a: soldado
+              format: "одно слово"
+              explain: "Mi bisabuelo fue soldado. — Мой прадед был солдатом."
+            - q: "Войско перешло реку. El ___ cruzó el río."
+              a: "ejército"
+              format: "одно слово"
+              explain: "El ejército cruzó el río. — Войско перешло реку."
+            - q: "Вечеринка была огонь. La fiesta fue la ___."
+              a: bomba
+              format: "одно слово"
+              explain: "La fiesta fue la bomba. — Вечеринка была огонь."
+            - q: "Я борюсь со сном. ___ contra el sueño."
+              a: "Lucho"
+              format: "одно слово"
+              explain: "Lucho contra el sueño. — Я борюсь со сном."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Su padre es militar."
+              ru: "Его отец — военный."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Escribía desde el frente."
+              ru: "Он писал с фронта."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "El ejército se retiró de noche."
+              ru: "Войско отступило ночью."
+      - write:
+          title: "Одним словом"
+          free: true
+          skill: guerra_fe
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Muchos soldados juntos: un ___."
+              a: "ejército"
+              explain: "Войско — el ejército."
+            - q: "No quiso seguir y se ___. (отступил)"
+              a: "retiró"
+              explain: "Отступил — se retiró."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Un avión militar."
+              options: "Военный самолёт. | Самолёт опоздал. | Военные ждут самолёта."
+              explain: "Un avión militar. — Военный самолёт."
+              noaudio:
+                q: "Что значит «Un avión militar»?"
+                options: "Военный самолёт. | Самолёт опоздал. | Военные ждут самолёта."
+            - say: "Lucho contra el sueño."
+              options: "Я борюсь со сном. | Мне приснился сон. | Я плохо сплю."
+              explain: "Lucho contra el sueño. — Я борюсь со сном."
+              noaudio:
+                q: "Что значит «Lucho contra el sueño»?"
+                options: "Я борюсь со сном. | Мне приснился сон. | Я плохо сплю."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Lucharon por su tierra."
+              ru: "Они сражались за свою землю."
+
+  - id: vocab_fe
+    kind: vocab
+    title: "Tres religiones, una calle"
+    goal: "рассказать о вере и свободе"
+    version: 2
+    allow: [musulmanes, cristianos, expulsaron, religiones, trigo, guitarra, castilla, tierra, misa, sabios, juntos, paz, total, hubo, "traducían", construir, tengo, tuvo]
+    vocab:
+      - "🕯 la fe [фэ] — вера :: Perdió la fe. — Он утратил веру."
+      - "🙏 rezar [рэθа́р] — молиться :: Mi abuela reza cada noche. — Моя бабушка молится каждый вечер."
+      - "⛪️ el cura [ку́ра] — священник {note: \"el cura — священник, la cura — лечение.\"} :: Los casó el cura del pueblo. — Их обвенчал деревенский священник."
+      - "🕎 el judío / la judía [худи́о, худи́а] — еврей / еврейка; еврейский {note: \"las judías — ещё и «фасоль».\"} :: El barrio judío. — Еврейский квартал."
+      - "🕊 la libertad [либэрта́д] — свобода :: Pedían libertad. — Они требовали свободы."
+      - "🤝 unirse [уни́рсэ] — объединяться, присоединяться {forms: [se unieron, te unes a, unirse, unirse a, me uno, se unió a]} :: Los dos reinos se unieron. — Два королевства объединились."
+      - "🗡 cruel [круэль] — жестокий :: Un rey cruel. — Жестокий король."
+      - "🌾 el campesino / la campesina [кампэси́но, кампэси́на] — крестьянин / крестьянка :: Los campesinos pagaban con trigo. — Крестьяне платили пшеницей."
+    blocks:
+      - "Еврейский квартал. Улочка шириной в один рюкзак. На плитках под ногами — маленькие синие знаки."
+      - learn: ["la fe", rezar, "el cura", "el judío / la judía"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["la fe — вера", "rezar — молиться", "el cura — священник", "el judío / la judía — еврей / еврейка; еврейский"]
+      - learn: ["la libertad", unirse, cruel, "el campesino / la campesina"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Con total ___. — Совершенно свободно."
+              options: "libertad | fe | judía"
+              explain: "la libertad — свобода."
+            - q: "¿___ nosotros? — Присоединишься к нам?"
+              options: "Te unes a | Rezamos | libertad"
+              explain: "unirse — объединяться, присоединяться."
+            - q: "No seas tan ___. — Не будь таким жестоким."
+              options: "cruel | fe | Rezamos"
+              explain: "cruel — жестокий."
+            - q: "Una ___ de Castilla. — Крестьянка из Кастилии."
+              options: "campesina | libertad | cura"
+              explain: "el campesino / la campesina — крестьянин / крестьянка."
+      - dialogue:
+          id: juderia
+          title: "Синие плитки"
+          lines:
+            - "Irina: Aquí vivían judíos, cristianos y musulmanes. | Здесь жили евреи, христиане и мусульмане."
+            - "Tom: ¿En paz? | В мире?"
+            - "Irina: A veces. Traducían libros juntos. En una mesa, tres religiones. | Иногда. Вместе переводили книги. Три религии за одним столом."
+            - "Pablo: ¿Y después? | А потом?"
+            - "Irina: En 1492 los reyes expulsaron a los judíos. Fue una decisión cruel. | В 1492 году короли изгнали евреев. Это было жестокое решение."
+            - "Señora: ¿Y las casas? | А дома?"
+            - "Irina: Algunas familias se llevaron la llave. La conservan todavía. | Некоторые семьи унесли ключ с собой. И хранят его до сих пор."
+            - "Señora: … Yo también me llevaría la llave. | … Я бы тоже ключ забрала."
+      - choose:
+          title: "Что было на этой улице?"
+          source: juderia
+          skill: guerra_fe
+          items:
+            - q: "¿Qué hacían juntos los sabios de las tres religiones?"
+              options: "Traducir. | Luchar. | Construir puentes."
+              explain: "Traducían libros juntos."
+            - q: "¿Qué pasó en 1492?"
+              options: "Una parte de la gente tuvo que irse. | Hubo una fiesta. | Cayó una bomba."
+              explain: "Los reyes expulsaron a los judíos."
+            - q: "¿Qué guardan todavía algunas familias?"
+              options: "La llave de su casa. | Un libro. | Una foto."
+              explain: "Se llevaron la llave. La conservan todavía."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Я в тебя верю. Tengo ___ en ti."
+              a: fe
+              format: "одно слово"
+              explain: "Tengo fe en ti. — Я в тебя верю."
+            - q: "Священник играет на гитаре. El ___ toca la guitarra."
+              a: cura
+              format: "одно слово"
+              explain: "El cura toca la guitarra. — Священник играет на гитаре."
+            - q: "Еврейская семья. Una familia ___."
+              a: "judía"
+              format: "одно слово"
+              explain: "Una familia judía. — Еврейская семья."
+            - q: "Совершенно свободно. Con total ___."
+              a: libertad
+              format: "одно слово"
+              explain: "Con total libertad. — Совершенно свободно."
+            - q: "Не будь таким жестоким. No seas tan ___."
+              a: cruel
+              format: "одно слово"
+              explain: "No seas tan cruel. — Не будь таким жестоким."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Los dos reinos se unieron."
+              ru: "Два королевства объединились."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Tengo fe en ti."
+              ru: "Я в тебя верю."
+      - write:
+          title: "Одним словом"
+          free: true
+          skill: guerra_fe
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Trabaja la tierra: es un ___."
+              a: campesino
+              explain: "Крестьянин — el campesino."
+            - q: "El que dice la misa: el ___."
+              a: cura
+              explain: "Священник — el cura."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Con total libertad."
+              options: "Совершенно свободно. | Свобода дороже всего. | Мы хотим на свободу."
+              explain: "Con total libertad. — Совершенно свободно."
+              noaudio:
+                q: "Что значит «Con total libertad»?"
+                options: "Совершенно свободно. | Свобода дороже всего. | Мы хотим на свободу."
+            - say: "Los dos reinos se unieron."
+              options: "Два королевства объединились. | Два короля поссорились. | Королевства воевали."
+              explain: "Los dos reinos se unieron. — Два королевства объединились."
+              noaudio:
+                q: "Что значит «Los dos reinos se unieron»?"
+                options: "Два королевства объединились. | Два короля поссорились. | Королевства воевали."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Los campesinos pagaban con trigo."
+              ru: "Крестьяне платили пшеницей."
+
+  - id: repaso_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · рост · ценить"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [fecha, el, la, a, de, con, ayuda, tengo, un, pelo, sueldo, es, ser, "energía", barba, listo]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "¿Qué va a ser, el pelo o la barba?"
+              options: "Стрижёмся или бреемся? | Я очень ценю твою помощь. | Он умный, но ленивый."
+              explain: "¿Qué va a ser, el pelo o la barba? — Стрижёмся или бреемся?"
+              noaudio:
+                q: "Что значит «¿Qué va a ser, el pelo o la barba?»?"
+                options: "Стрижёмся или бреемся? | Я очень ценю твою помощь. | Он умный, но ленивый."
+            - say: "Es un experimento con agua."
+              options: "Это опыт с водой. | Он умный, но ленивый. | Изменили дату."
+              explain: "Es un experimento con agua. — Это опыт с водой."
+              noaudio:
+                q: "Что значит «Es un experimento con agua»?"
+                options: "Это опыт с водой. | Он умный, но ленивый. | Изменили дату."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Есть разные варианты. Hay ___ opciones."
+              a: "diversas | varias"
+              format: "одно слово, начинается на «d…»"
+              explain: "Hay diversas opciones. — Есть разные варианты."
+            - q: "Товарищеский матч. Un partido ___."
+              a: amistoso
+              format: "одно слово, начинается на «a…»"
+              explain: "Un partido amistoso. — Товарищеский матч."
+            - q: "Я очень ценю твою помощь. ___ mucho tu ayuda."
+              a: "Aprecio"
+              format: "одно слово, начинается на «a…»"
+              explain: "Aprecio mucho tu ayuda. — Я очень ценю твою помощь."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Es una mujer muy constante."
+              ru: "Она очень упорная женщина."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Я попросил прибавку к зарплате. Pedí un ___ de sueldo."
+              a: aumento
+              format: "одно слово, начинается на «a…»"
+              explain: "Pedí un aumento de sueldo. — Я попросил прибавку к зарплате."
+            - q: "Он умный, но ленивый. Es listo, pero ___."
+              a: vago
+              format: "одно слово, начинается на «v…»"
+              explain: "Es listo, pero vago. — Он умный, но ленивый."
+            - q: "Сегодня у меня нет сил. Hoy no tengo ___."
+              a: "energía"
+              format: "одно слово, начинается на «e…»"
+              explain: "Hoy no tengo energía. — Сегодня у меня нет сил."
+            - q: "Изменили дату. ___ la fecha."
+              a: "Modificaron | Cambiaron"
+              format: "одно слово, начинается на «m…»"
+              explain: "Modificaron la fecha. — Изменили дату."
+
+  - id: escucha_batalla
+    kind: practice
+    supplemental: true
+    title: "На слух · Королевства и вера"
+    goal: "узнать на слух слова о власти, войне и вере"
+    version: 2
+    allow: [castilla, unidas, batalla, bisabuelo, "avión", guitarra, total, el, la, a, de, con, los, las, un, cura, es, fue]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Se retiró a los sesenta."
+              options: "Он ушёл на покой в шестьдесят. | Священник играет на гитаре. | Эта кухня — моё королевство."
+              explain: "Se retiró a los sesenta. — Он ушёл на покой в шестьдесят."
+              noaudio:
+                q: "Что значит «Se retiró a los sesenta»?"
+                options: "Он ушёл на покой в шестьдесят. | Священник играет на гитаре. | Эта кухня — моё королевство."
+            - say: "Mi bisabuelo fue soldado."
+              options: "Мой прадед был солдатом. | Это была долгая битва. | Священник играет на гитаре."
+              explain: "Mi bisabuelo fue soldado. — Мой прадед был солдатом."
+              noaudio:
+                q: "Что значит «Mi bisabuelo fue soldado»?"
+                options: "Мой прадед был солдатом. | Это была долгая битва. | Священник играет на гитаре."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Fue una batalla larga."
+              q: "Fue una ___ larga."
+              a: batalla
+              format: "одно слово"
+              noaudio:
+                q: "Это была долгая битва. Fue una ___ larga."
+                a: batalla
+                format: "одно слово"
+              explain: "Fue una batalla larga. — Это была долгая битва."
+            - say: "Una campesina de Castilla."
+              q: "Una ___ de Castilla."
+              a: campesina
+              format: "одно слово"
+              noaudio:
+                q: "Крестьянка из Кастилии. Una ___ de Castilla."
+                a: campesina
+                format: "одно слово"
+              explain: "Una campesina de Castilla. — Крестьянка из Кастилии."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "El ejército cruzó el río."
+              q: "Какое слово прозвучало?"
+              options: "ejército | libertad | soldado"
+              noaudio:
+                q: "Войско перешло реку. El ___ cruzó el río."
+                options: "ejército | libertad | soldado"
+              explain: "El ejército cruzó el río. — Войско перешло реку."
+            - say: "Con total libertad."
+              q: "Какое слово прозвучало?"
+              options: "libertad | ejército | soldado"
+              noaudio:
+                q: "Совершенно свободно. Con total ___."
+                options: "libertad | ejército | soldado"
+              explain: "Con total libertad. — Совершенно свободно."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Un avión militar."
+              options: "Военный самолёт. | Я в тебя верю. | Совершенно свободно."
+              explain: "Un avión militar. — Военный самолёт."
+              noaudio:
+                q: "Что значит «Un avión militar»?"
+                options: "Военный самолёт. | Я в тебя верю. | Совершенно свободно."
+            - say: "Las Naciones Unidas."
+              options: "Организация Объединённых Наций. | Мой прадед был солдатом. | Священник играет на гитаре."
+              explain: "Las Naciones Unidas. — Организация Объединённых Наций."
+              noaudio:
+                q: "Что значит «Las Naciones Unidas»?"
+                options: "Организация Объединённых Наций. | Мой прадед был солдатом. | Священник играет на гитаре."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "El cura toca la guitarra."
+              q: "El ___ toca la guitarra."
+              a: cura
+              format: "одно слово"
+              noaudio:
+                q: "Священник играет на гитаре. El ___ toca la guitarra."
+                a: cura
+                format: "одно слово"
+              explain: "El cura toca la guitarra. — Священник играет на гитаре."
+            - say: "Esta cocina es mi reino."
+              q: "Esta cocina es mi ___."
+              a: reino
+              format: "одно слово"
+              noaudio:
+                q: "Эта кухня — моё королевство. Esta cocina es mi ___."
+                a: reino
+                format: "одно слово"
+              explain: "Esta cocina es mi reino. — Эта кухня — моё королевство."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Perdió la fe."
+              a: "Perdió la fe"
+              explain: "Perdió la fe. — Он утратил веру."
+              noaudio:
+                q: "Напишите по-испански: «Он утратил веру»."
+                a: "Perdió la fe"
+            - say: "Pedían libertad."
+              a: "Pedían libertad"
+              explain: "Pedían libertad. — Они требовали свободы."
+              noaudio:
+                q: "Напишите по-испански: «Они требовали свободы»."
+                a: "Pedían libertad"
+
+  - id: excursion
+    kind: reading
+    title: "La guía sin paraguas"
+    goal: "прочитать об экскурсии, которую никто не заказывал"
+    version: 2
+    allow:
+      - la
+      - desconocida
+      - desconocidas
+      - el
+      - "micrófono"
+      - "micrófonos"
+      - chiste
+      - chistes
+      - acercarse
+      - medir
+      - factura
+      - facturas
+      - rodilla
+      - rodillas
+      - piedra
+      - piedras
+      - nota
+      - notas
+      - servir
+      - para
+      - metros
+      - curiosidad
+      - principio
+      - toledo
+      - papel
+      - primavera
+      - palabras
+      - construir
+      - "construyó"
+      - construido
+      - paraguas
+      - tengo
+      - "tenía"
+      - "tenían"
+      - tiene
+      - "acercó"
+      - "acerqué"
+      - mide
+      - "servía"
+    vocab:
+      - "🧩 formar [форма́р] — образовывать, составлять :: Los dos ríos forman un lago. — Две реки образуют озеро."
+      - "⛓ el esclavo / la esclava [эскла́бо, эскла́ба] — раб / рабыня :: Los esclavos no tenían nombre. — У рабов не было имени."
+    blocks:
+      - "Вечером гид в синей куртке написал статью для местной газеты. Ирина узнала о ней последней."
+      - learn: [formar, "el esclavo / la esclava"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["formar — образовывать, составлять", "el esclavo / la esclava — раб / рабыня"]
+      - reading:
+          id: articulo
+          title: "Tres horas detrás de una desconocida"
+          text: |
+            Llevo veintidós años trabajando de guía en Toledo. Tengo un paraguas amarillo, un micrófono y once chistes. El sábado vi a una mujer joven que hablaba delante del puente **romano** sin paraguas, sin micrófono y sin chistes. Seis personas la escuchaban. Una de ellas tenía el pelo verde. Me acerqué para reírme un poco. Me quedé tres horas.
+
+            No decía fechas: decía quién tenía frío. «Este puente **fue construido** por **esclavos** —explicó—. Nadie sabe cómo se llamaban. Vamos a cruzarlo despacio». Y lo cruzamos despacio. Yo he pasado por ahí ocho mil veces y siempre he dicho que mide ciento noventa y cuatro metros. Nunca había dicho lo otro.
+
+            En la catedral se quedó callada. Una señora mayor le preguntó si no iba a explicar nada. «Estoy esperando a que se vayan las palabras», contestó. En el barrio **judío** se puso de rodillas y tocó una piedra. Ahí dejé de tomar notas.
+
+            Al final le pregunté dónde trabajaba. Me dijo que en una oficina, con facturas, y que había estudiado Historia en su país, pero que aquí ese papel no servía para nada. Le di mi paraguas. No llovía. Se lo di porque en primavera me **retiro**, y alguien tiene que llevarlo.
+          translation: |
+            Я двадцать два года работаю гидом в Толедо. У меня жёлтый зонт, микрофон и одиннадцать шуток. В субботу я увидел молодую женщину, которая говорила перед римским мостом без зонта, без микрофона и без шуток. Её слушали шесть человек. У одного из них были зелёные волосы. Я подошёл, чтобы немного посмеяться. И остался на три часа.
+
+            Она не называла даты — она говорила, кому было холодно. «Этот мост построили рабы, — объяснила она. — Никто не знает, как их звали. Давайте перейдём его медленно». И мы перешли его медленно. Я проходил там восемь тысяч раз и всегда говорил, что длина его сто девяносто четыре метра. О другом не говорил никогда.
+
+            В соборе она замолчала. Пожилая сеньора спросила её, не собирается ли она что-нибудь объяснить. «Жду, пока уйдут слова», — ответила она. В еврейском квартале она встала на колени и потрогала камень. На этом месте я перестал записывать.
+
+            В конце я спросил, где она работает. Она сказала, что в офисе, со счетами, и что у себя в стране училась на историка, но здесь этот диплом ни на что не годится. Я отдал ей свой зонт. Дождя не было. Отдал потому, что весной ухожу на покой, а нести его кто-то должен.
+      - table:
+          title: "Слова к статье"
+          rows:
+            - ["la desconocida", "незнакомка"]
+            - ["el micrófono", "микрофон"]
+            - ["el chiste", "шутка"]
+            - [acercarse, "подходить"]
+            - [medir, "иметь длину (mide)"]
+            - ["la factura", "счёт"]
+            - ["la rodilla", "колено"]
+            - ["la piedra", "камень"]
+            - ["la nota", "заметка"]
+            - ["servir para", "годиться для"]
+      - choose:
+          title: "Что увидел гид?"
+          source: articulo
+          skill: historia_b1
+          items:
+            - q: "¿Por qué se acercó el guía al principio?"
+              options: "Por curiosidad y para reírse. | Para ayudar. | Porque llovía."
+              explain: "Me acerqué para reírme un poco."
+            - q: "¿Qué contaba Irina que él no contaba?"
+              options: "Quién construyó el puente. | Cuánto mide. | De qué siglo es."
+              explain: "Fue construido por esclavos."
+            - q: "¿Qué hizo Irina en la catedral?"
+              options: "No habló. | Contó un chiste. | Se fue."
+              explain: "Se quedó callada."
+            - q: "¿En qué trabaja Irina ahora?"
+              options: "En una oficina. | En un museo. | De guía."
+              explain: "Me dijo que en una oficina, con facturas."
+            - q: "¿Por qué le dio el guía su paraguas?"
+              options: "Quiere que ella siga su trabajo. | Llovía. | Ella no tenía."
+              explain: "En primavera me retiro, y alguien tiene que llevarlo."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Мы составили группу. ___ un grupo."
+              a: "Formamos"
+              format: "одно слово"
+              explain: "Formamos un grupo. — Мы составили группу."
+            - q: "Я тебе не раб. No soy tu ___."
+              a: esclavo
+              format: "одно слово"
+              explain: "No soy tu esclavo. — Я тебе не раб."
+      - write:
+          title: "Впишите причастие"
+          free: true
+          skill: ser_participio
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "El puente fue (construir) ___ por esclavos."
+              a: construido
+              explain: "El puente → construido."
+      - write:
+          title: "Перескажите"
+          free: true
+          skill: el_guia_dijo
+          rule: none
+          format: "1–2 слова"
+          items:
+            - q: "«He estudiado Historia». → Dijo que (estudiar) ___ Historia."
+              a: "había estudiado"
+              explain: "Шаг назад."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Formamos un grupo."
+              options: "Мы составили группу. | Группа ушла вперёд. | Нас шестеро."
+              explain: "Formamos un grupo. — Мы составили группу."
+              noaudio:
+                q: "Что значит «Formamos un grupo»?"
+                options: "Мы составили группу. | Группа ушла вперёд. | Нас шестеро."
+            - say: "Los esclavos no tenían nombre."
+              options: "У рабов не было имени. | У рабов отняли землю. | Имена рабов известны."
+              explain: "Los esclavos no tenían nombre. — У рабов не было имени."
+              noaudio:
+                q: "Что значит «Los esclavos no tenían nombre»?"
+                options: "У рабов не было имени. | У рабов отняли землю. | Имена рабов известны."
+
+  - id: vocab_mar
+    kind: vocab
+    title: "Navegar hacia lo desconocido"
+    goal: "рассказать об экспедициях"
+    version: 2
+    allow: ["méxico", "científico", escritor, equipo, internet, barcos, mapa, puerto, moderno, lisboa, manda, descubierto, "temían", aquello, la, el, para, tener]
+    vocab:
+      - "⛵️ navegar [набэга́р] — плавать на корабле; сидеть в интернете :: Navegaron setenta días. — Они плыли семьдесят дней."
+      - "⚓️ el marinero [маринэ́ро] — моряк :: Los marineros tenían miedo. — Моряки боялись."
+      - "👨‍✈️ el capitán [капита́н] — капитан :: El capitán no dormía. — Капитан не спал."
+      - "🧭 la expedición [экспэдиθьо́н] — экспедиция :: Una expedición de tres barcos. — Экспедиция из трёх кораблей."
+      - "🔭 el descubrimiento [дэскубримье́нто] — открытие :: Un descubrimiento científico. — Научное открытие."
+      - "🗡 la conquista [конки́ста] — завоевание {forms: [conquista, conquistador, conquistadores], note: \"Завоеватель — el conquistador.\"} :: La conquista de México. — Завоевание Мексики."
+      - "🪶 indígena [инди́хэна] — коренной (о народах) {forms: [indígena, indígenas], note: \"Слово indio многие считают обидным.\"} :: Los pueblos indígenas. — Коренные народы."
+      - "🌎 latinoamericano/a [латиноамэрика́но, латиноамэрика́на] — латиноамериканский :: Música latinoamericana. — Латиноамериканская музыка."
+    blocks:
+      - "Кафе у собора. На стене — старая карта, на которой нет половины мира. Марина звонит по видео: она в музее в Лиссабоне."
+      - learn: [navegar, "el marinero", "el capitán", "la expedición"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["navegar — плавать на корабле; сидеть в интернете", "el marinero — моряк", "el capitán — капитан", "la expedición — экспедиция"]
+      - learn: ["el descubrimiento", "la conquista", "indígena", "latinoamericano/a"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Este bar ha sido un ___. — Этот бар стал настоящим открытием."
+              options: "descubrimiento | conquista | expedición"
+              explain: "el descubrimiento — открытие."
+            - q: "Escribió sobre la ___. — Он писал о завоевании."
+              options: "conquista | capitán | marineros"
+              explain: "la conquista — завоевание."
+            - q: "Una lengua ___. — Язык коренного народа."
+              options: "indígena | marineros | Navego"
+              explain: "indígena — коренной (о народах)."
+            - q: "Un escritor ___. — Латиноамериканский писатель."
+              options: "latinoamericano | conquista | indígena"
+              explain: "latinoamericano/a — латиноамериканский."
+      - dialogue:
+          id: museo_mar
+          title: "Звонок из музея"
+          lines:
+            - "Marina: Estoy delante de un barco. Es más pequeño que mi autobús. | Я стою перед кораблём. Он меньше моего автобуса."
+            - "Tom: ¿Y navegaron en eso? | И они на этом плавали?"
+            - "Marina: Setenta días. Los marineros pensaban que nunca volverían. | Семьдесят дней. Моряки думали, что никогда не вернутся."
+            - "Irina: Muchos no volvieron. Y para los pueblos indígenas aquello no fue un descubrimiento. | Многие не вернулись. А для коренных народов это было не открытие."
+            - "Marina: Aquí lo pone: «Ya estábamos». | Тут так и написано: «Мы уже были здесь»."
+            - "Pablo: ¿Y qué comían los marineros? | А что ели моряки?"
+            - "Marina: Pan con bichos. | Хлеб с букашками."
+            - "Pablo: Yo habría descubierto la cocina en el primer puerto. | Я бы в первом же порту открыл кухню."
+      - choose:
+          title: "Что увидела Марина?"
+          source: museo_mar
+          skill: historia_b1
+          items:
+            - q: "¿Cómo era el barco?"
+              options: "Muy pequeño. | Muy moderno. | Muy bonito."
+              explain: "Es más pequeño que mi autobús."
+            - q: "¿Qué temían los marineros?"
+              options: "No volver nunca. | Tener hambre. | Perder el barco."
+              explain: "Pensaban que nunca volverían."
+            - q: "¿Por qué no era un «descubrimiento» para todos?"
+              options: "Allí ya vivía gente. | Era un error. | No había mapa."
+              explain: "«Ya estábamos»."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Я сижу в интернете. ___ por internet."
+              a: "Navego"
+              format: "одно слово"
+              explain: "Navego por internet. — Я сижу в интернете."
+            - q: "Деревня моряков. Un pueblo de ___."
+              a: marineros
+              format: "одно слово"
+              explain: "Un pueblo de marineros. — Деревня моряков."
+            - q: "Он капитан команды. Es el ___ del equipo."
+              a: "capitán"
+              format: "одно слово"
+              explain: "Es el capitán del equipo. — Он капитан команды."
+            - q: "Он отправился с первой экспедицией. Salió con la primera ___."
+              a: "expedición"
+              format: "одно слово"
+              explain: "Salió con la primera expedición. — Он отправился с первой экспедицией."
+            - q: "Язык коренного народа. Una lengua ___."
+              a: "indígena"
+              format: "одно слово"
+              explain: "Una lengua indígena. — Язык коренного народа."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Un descubrimiento científico."
+              ru: "Научное открытие."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Escribió sobre la conquista."
+              ru: "Он писал о завоевании."
+      - write:
+          title: "Одним словом"
+          free: true
+          skill: historia_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Manda en el barco: el ___."
+              a: "capitán"
+              explain: "Капитан — el capitán."
+            - q: "Viajar en barco: ___."
+              a: navegar
+              explain: "Плавать — navegar."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Este bar ha sido un descubrimiento."
+              options: "Этот бар стал настоящим открытием. | Бар открылся вчера. | Этот бар закрыли."
+              explain: "Este bar ha sido un descubrimiento. — Этот бар стал настоящим открытием."
+              noaudio:
+                q: "Что значит «Este bar ha sido un descubrimiento»?"
+                options: "Этот бар стал настоящим открытием. | Бар открылся вчера. | Этот бар закрыли."
+            - say: "Música latinoamericana."
+              options: "Латиноамериканская музыка. | Латинская школа. | Американская музыка."
+              explain: "Música latinoamericana. — Латиноамериканская музыка."
+              noaudio:
+                q: "Что значит «Música latinoamericana»?"
+                options: "Латиноамериканская музыка. | Латинская школа. | Американская музыка."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Un escritor latinoamericano."
+              ru: "Латиноамериканский писатель."
+
+  - id: el_guia_dijo
+    kind: grammar
+    title: "Explicó que había sido un palacio"
+    goal: "пересказать экскурсию"
+    version: 2
+    allow: [palacio, duque, restaurado, tajo, pintor, castillo, capital, "cárcel", construir, construyeron, construido, romanos, la, el]
+    vocab:
+      - "📜 nombrar [номбра́р] — назначать; называть :: La nombraron directora. — Её назначили директором."
+    blocks:
+      - examples:
+          title: "Как пересказать гида"
+          items:
+            - "«El palacio **fue** una cárcel». → Explicó que el palacio **había sido** una cárcel. — Он объяснил, что дворец был тюрьмой."
+            - "«Aquí **vive** un duque». → Dijo que allí **vivía** un duque. — Сказал, что там живёт герцог."
+            - "«**Será** restaurado». → Contó que **sería** restaurado. — Рассказал, что его отреставрируют."
+      - table:
+          id: povtor
+          title: "Повторяем сдвиг"
+          rows:
+            - ["presente → **imperfecto**", "vive → vivía"]
+            - ["indefinido, perfecto → **había** + причастие", "fue → había sido"]
+            - ["futuro → **condicional**", "será → sería"]
+      - note:
+          id: vsegda_vechno
+          text: "Если правда не изменилась до сих пор, настоящее можно оставить: _Dijo que el río **se llama** Tajo_."
+      - choose:
+          title: "Перескажите"
+          skill: el_guia_dijo
+          rule: povtor
+          items:
+            - q: "«La torre se cayó en 1890». → Contó que la torre ___ en 1890."
+              options: "se había caído | se cae | se caería"
+              explain: "Indefinido → había + причастие."
+            - q: "«Es una iglesia». → Explicó que ___ una iglesia."
+              options: "era | sería fue | ha sido"
+              explain: "Presente → imperfecto."
+            - q: "«La abriremos en mayo». → Dijo que la ___ en mayo."
+              options: "abrirían | abrieron | abren"
+              explain: "Futuro → condicional."
+      - write:
+          title: "Впишите форму"
+          skill: el_guia_dijo
+          rule: povtor
+          format: "1–2 слова"
+          items:
+            - q: "«Los romanos construyeron el puente». → Dijo que los romanos (construir) ___ el puente."
+              a: "habían construido"
+              explain: "Construyeron → habían construido."
+            - q: "«No queda nada». → Contó que no (quedar) ___ nada."
+              a: quedaba
+              explain: "Queda → quedaba."
+      - learn: [nombrar]
+      - write:
+          title: "Впишите слово"
+          rule: none
+          items:
+            - q: "Он никого не назвал. No ___ a nadie."
+              a: "nombró | mencionó"
+              format: "одно слово"
+              explain: "No nombró a nadie. — Он никого не назвал."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "La nombraron directora."
+              ru: "Её назначили директором."
+      - choose:
+          title: "Послушайте"
+          skill: el_guia_dijo
+          rule: povtor
+          items:
+            - say: "Contó que allí había vivido un pintor."
+              options: "Он рассказал, что там жил художник. | Он рассказал, что там живёт художник. | Он рассказал художнику о доме."
+              explain: "Había vivido — раньше."
+              noaudio:
+                q: "Что значит «Contó que allí había vivido un pintor»?"
+                options: "Он рассказал, что там жил художник. | Он рассказал, что там живёт художник. | Он рассказал художнику о доме."
+      - build:
+          title: "Соберите фразу"
+          skill: el_guia_dijo
+          rule: povtor
+          items:
+            - es: "Dijo que la ciudad había sido la capital."
+              ru: "Он сказал, что город был столицей."
+              extra: [es]
+      - write:
+          title: "По-испански"
+          skill: el_guia_dijo
+          rule: povtor
+          format: "фраза по-испански"
+          items:
+            - q: "Он объяснил, что это была тюрьма."
+              a: "Explicó que había sido una cárcel | Explicó que era una cárcel | Nos explicó que era una cárcel | Nos explicó que había sido una cárcel"
+              explain: "Había sido / era."
+      - compose:
+          title: "Что рассказал гид"
+          skill: el_guia_dijo
+          rule: povtor
+          items:
+            - q: "Перескажите три факта, которые вы услышали от гида, — можно сомнительных."
+              format: "El guía nos contó que…"
+              words: [10, 50]
+              sentences: 3
+              checks:
+                - label: "пересказ"
+                  re: "\\b(dijo|explico|conto|comento) que\\b"
+                - label: "сдвиг"
+                  re: "\\b(habia|habian|era|eran|estaba|vivia|tenia|seria|serian|quedaba|podia|costaba)\\b(.|\\n)*\\b(habia|habian|era|eran|estaba|vivia|tenia|seria|serian|quedaba|podia|costaba)\\b"
+              sample: "El guía nos contó que en ese castillo había vivido una reina con cuarenta gatos. Dijo que los gatos gobernaban mejor que ella. También explicó que el castillo sería un hotel, pero que nadie quería limpiar."
+              sample_ru: "Гид рассказал, что в этом замке жила королева с сорока кошками. Сказал, что кошки правили лучше неё. Ещё он объяснил, что замок станет отелем, но убирать никто не хочет."
+
+  - id: repaso_3
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · спасать · частота"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [la, el, a, de, en, los, "hacía", solo, "está", fondo, empresa, "corazón", es, soy, mundo, amarga]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Es de buen corazón."
+              options: "У него доброе сердце. | Частота движения поездов. | Река загрязнена."
+              explain: "Es de buen corazón. — У него доброе сердце."
+              noaudio:
+                q: "Что значит «Es de buen corazón»?"
+                options: "У него доброе сердце. | Частота движения поездов. | Река загрязнена."
+            - say: "En el fondo es bueno."
+              options: "В глубине души он добрый. | Я очень неуклюже танцую. | У него доброе сердце."
+              explain: "En el fondo es bueno. — В глубине души он добрый."
+              noaudio:
+                q: "Что значит «En el fondo es bueno»?"
+                options: "В глубине души он добрый. | Я очень неуклюже танцую. | У него доброе сердце."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Никто не спасёт мир в одиночку. Nadie va a ___ el mundo solo."
+              a: salvar
+              format: "одно слово, начинается на «s…»"
+              explain: "Nadie va a salvar el mundo solo. — Никто не спасёт мир в одиночку."
+            - q: "Я очень неуклюже танцую. Soy muy ___ bailando."
+              a: torpe
+              format: "одно слово, начинается на «t…»"
+              explain: "Soy muy torpe bailando. — Я очень неуклюже танцую."
+            - q: "Мой дедушка делал изобретения. Mi abuelo hacía ___."
+              a: inventos
+              format: "одно слово, начинается на «i…»"
+              explain: "Mi abuelo hacía inventos. — Мой дедушка делал изобретения."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Hoy en día todo va rápido."
+              ru: "Сегодня всё происходит быстро."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Частота движения поездов. La ___ de los trenes."
+              a: frecuencia
+              format: "одно слово, начинается на «f…»"
+              explain: "La frecuencia de los trenes. — Частота движения поездов."
+            - q: "Он отравляет мне существование. Me amarga la ___."
+              a: existencia
+              format: "одно слово, начинается на «e…»"
+              explain: "Me amarga la existencia. — Он отравляет мне существование."
+            - q: "Компания по переработке отходов. Una empresa de ___."
+              a: reciclaje
+              format: "одно слово, начинается на «r…»"
+              explain: "Una empresa de reciclaje. — Компания по переработке отходов."
+            - q: "Река загрязнена. El río está ___."
+              a: contaminado
+              format: "одно слово, начинается на «c…»"
+              explain: "El río está contaminado. — Река загрязнена."
+
+  - id: toledo
+    kind: reading
+    title: "Una ciudad en siete puertas"
+    goal: "прочитать историю Толедо и понять, что в ней главное"
+    version: 2
+    allow:
+      - entero
+      - enteros
+      - entera
+      - enteras
+      - el
+      - circo
+      - circos
+      - recto
+      - rectos
+      - recta
+      - rectas
+      - durar
+      - la
+      - costumbre
+      - costumbres
+      - estrella
+      - estrellas
+      - ajedrez
+      - ajedreces
+      - "traducción"
+      - traducciones
+      - expulsar
+      - tragedia
+      - tragedias
+      - suerte
+      - suertes
+      - santo
+      - santos
+      - griego
+      - griegos
+      - aquel
+      - aquellas
+      - los
+      - visigodos
+      - pintor
+      - pintores
+      - sexta
+      - "séptima"
+      - ii
+      - vi
+      - toledo
+      - medicina
+      - jardines
+      - muerte
+      - luz
+      - extranjera
+      - extranjero
+      - principio
+      - alfonso
+      - felipe
+      - greco
+      - creta
+      - italia
+      - europa
+      - antiguo
+      - siete
+      - "protegía"
+      - "quédate"
+      - "piérdete"
+      - capital
+      - construyeron
+      - suena
+      - romanos
+      - roma
+      - siglos
+      - musulmanes
+      - cristianos
+      - para
+      - tener
+      - "tenía"
+      - duraron
+      - expulsados
+    blocks:
+      - "Ирина решила написать собственный путеводитель. Без дат не вышло, но она старалась."
+      - reading:
+          id: toledo_txt
+          title: "Una ciudad en siete puertas"
+          text: |
+            **Primera puerta: Roma.** Los romanos llegaron en el siglo dos **antes de Cristo**. Encontraron una colina, un río que la rodeaba casi entera y gente que no los había invitado. Construyeron un puente, un circo y calles rectas. Las calles rectas no duraron. **Segunda puerta: los visigodos.** En el siglo seis hicieron de Toledo la capital de su **reino**. No sabían leer mucho, pero sabían dónde poner una capital.
+
+            **Tercera puerta: los árabes.** **A partir de** 711, y durante casi cuatro siglos, la ciudad habló árabe. Trajeron jardines, agua en las casas y la costumbre de hacer calles en las que uno se pierde. **Cuarta puerta: los tres idiomas.** En 1085 entró el rey Alfonso VI. **A lo largo de** los siglos doce y trece, cristianos, judíos y musulmanes tradujeron aquí libros de medicina, de estrellas y de ajedrez. Media Europa estudió con aquellas traducciones.
+
+            **Quinta puerta: la que se cerró.** En 1492 los judíos fueron expulsados de España. Muchas de sus casas siguen aquí. Ellos, no. **Sexta puerta: el silencio.** En 1561 el rey Felipe II se llevó la Corte a Madrid. Toledo se despertó y ya no era la capital. Al principio fue una tragedia; después se vio que era una suerte: como nadie tenía dinero para tirar lo viejo, lo viejo se **conservó**.
+
+            Hacia 1577 llegó un pintor de Creta que venía de Italia. Pensaba quedarse poco. Pintaba santos muy largos con ojos llenos de lluvia. Aquí nadie sabía decir su nombre, así que lo llamaron El Greco, «el Griego». Se quedó hasta su muerte, en 1614. A veces pienso en él: un extranjero al que cambiaron el nombre y que, a pesar de todo, encontró su luz.
+
+            **Séptima puerta: la tuya.** Los turistas entran a las diez y se van a las seis. Quédate hasta las siete. Suena una **campana**, se apaga la última tienda, y la ciudad vuelve a tener dos mil años. No hagas fotos. Piérdete. Es para lo que la hicieron.
+          translation: |
+            Первые ворота: Рим. Римляне пришли во втором веке до нашей эры. Они нашли холм, реку, которая огибала его почти целиком, и людей, которые их не звали. Построили мост, цирк и прямые улицы. Прямые улицы не сохранились. Вторые ворота: вестготы. В шестом веке они сделали Толедо столицей своего королевства. Читали они неважно, но где ставить столицу — знали.
+
+            Третьи ворота: арабы. С 711 года и почти четыре столетия город говорил по-арабски. Они принесли сады, воду в домах и привычку строить улицы, на которых теряешься. Четвёртые ворота: три языка. В 1085 году вошёл король Альфонсо VI. На протяжении двенадцатого и тринадцатого веков христиане, евреи и мусульмане переводили здесь книги о медицине, звёздах и шахматах. По этим переводам училась половина Европы.
+
+            Пятые ворота: те, что закрылись. В 1492 году евреи были изгнаны из Испании. Многие их дома всё ещё здесь. Их самих — нет. Шестые ворота: тишина. В 1561 году король Филипп II перевёз двор в Мадрид. Толедо проснулся — и уже не был столицей. Сначала это была трагедия; потом стало ясно, что это везение: раз ни у кого не было денег сносить старое, старое сохранилось.
+
+            Около 1577 года приехал художник с Крита, по дороге из Италии. Он думал остаться ненадолго. Писал очень вытянутых святых с глазами, полными дождя. Здесь никто не мог выговорить его имя, и его прозвали Эль Греко, «Грек». Он остался до самой смерти, в 1614-м. Иногда я о нём думаю: чужестранец, которому поменяли имя и который, несмотря ни на что, нашёл свой свет.
+
+            Седьмые ворота: твои. Туристы приходят в десять и уходят в шесть. Останься до семи. Звонит колокол, гаснет последний магазин, и городу снова две тысячи лет. Не фотографируй. Потеряйся. Для этого его и строили.
+      - table:
+          title: "Слова к путеводителю"
+          rows:
+            - ["entero/a", "целый"]
+            - ["el circo", "цирк"]
+            - ["recto/a", "прямой"]
+            - [durar, "длиться, сохраняться"]
+            - ["la costumbre", "привычка"]
+            - ["la estrella", "звезда"]
+            - ["el ajedrez", "шахматы"]
+            - ["la traducción", "перевод"]
+            - [expulsar, "изгонять"]
+            - ["la tragedia", "трагедия"]
+            - ["la suerte", "удача"]
+            - ["el santo", "святой"]
+            - ["el griego", "грек"]
+            - ["aquel, aquellas", "тот, те"]
+            - ["los visigodos", "вестготы"]
+            - ["el pintor", "художник"]
+      - choose:
+          title: "Что в истории главное?"
+          source: toledo_txt
+          skill: historia_b1
+          items:
+            - q: "¿Qué hicieron los visigodos con la ciudad?"
+              options: "La convirtieron en su capital. | La destruyeron. | La vendieron."
+              explain: "Hicieron de Toledo la capital de su reino."
+            - q: "¿Por qué son tan difíciles las calles?"
+              options: "Es una costumbre de los árabes. | Por la guerra. | Por los romanos."
+              explain: "La costumbre de hacer calles en las que uno se pierde."
+            - q: "¿Qué hizo famosa a la ciudad en los siglos doce y trece?"
+              options: "Las traducciones. | Las batallas. | El oro."
+              explain: "Media Europa estudió con aquellas traducciones."
+            - q: "¿Por qué se conservó lo antiguo?"
+              options: "Faltaba dinero para tirarlo. | Lo protegía el rey. | A nadie le importaba el dinero."
+              explain: "Nadie tenía dinero para tirar lo viejo."
+            - q: "¿Por qué piensa Irina en El Greco?"
+              options: "También ella es extranjera. | También ella pinta. | Es su abuelo."
+              explain: "Un extranjero al que cambiaron el nombre y que encontró su luz."
+      - write:
+          title: "Назовите срок"
+          free: true
+          skill: desde_hasta
+          rule: none
+          format: "1–3 слова"
+          items:
+            - q: "El Greco vivió en Toledo ___ 1614. (до)"
+              a: hasta
+              explain: "До → hasta."
+            - q: "La ciudad habló árabe ___ 711. (начиная с)"
+              a: "a partir de | desde"
+              explain: "A partir de."
+      - write:
+          title: "Впишите причастие"
+          free: true
+          skill: ser_participio
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Los judíos fueron (expulsar) ___ en 1492."
+              a: expulsados
+              explain: "Los judíos → expulsados."
+      - choose:
+          title: "Послушайте"
+          free: true
+          skill: historia_b1
+          rule: none
+          items:
+            - say: "Llegó hacia 1577 y se quedó."
+              options: "Он приехал году в 1577-м и остался. | Он приехал и уехал в 1577-м. | Он прожил здесь до 1577-го."
+              explain: "Hacia — примерно."
+              noaudio:
+                q: "Что значит «Llegó hacia 1577 y se quedó»?"
+                options: "Он приехал году в 1577-м и остался. | Он приехал и уехал в 1577-м. | Он прожил здесь до 1577-го."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          skill: ser_participio
+          rule: none
+          items:
+            - es: "La ciudad fue la capital de un reino."
+              ru: "Город был столицей королевства."
+              extra: [estuvo]
+
+  - id: escucha_toledo
+    kind: practice
+    supplemental: true
+    title: "На слух · Экспедиции и города"
+    goal: "узнать на слух слова о путешествиях и сроках"
+    version: 2
+    allow: [concierto, la, el, "méxico", escritor, equipo, internet, a, de, en, con, "capitán", un, "salió", es, soy, por, "tendrá"]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Navego por internet."
+              options: "Я сижу в интернете. | Язык коренного народа. | Мы составили группу."
+              explain: "Navego por internet. — Я сижу в интернете."
+              noaudio:
+                q: "Что значит «Navego por internet»?"
+                options: "Я сижу в интернете. | Язык коренного народа. | Мы составили группу."
+            - say: "Una lengua indígena."
+              options: "Язык коренного народа. | Я сижу в интернете. | Мы составили группу."
+              explain: "Una lengua indígena. — Язык коренного народа."
+              noaudio:
+                q: "Что значит «Una lengua indígena»?"
+                options: "Язык коренного народа. | Я сижу в интернете. | Мы составили группу."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "El concierto tendrá lugar en mayo."
+              q: "El concierto ___ en mayo."
+              a: "tendrá lugar"
+              format: "выражение: 2 слова"
+              noaudio:
+                q: "Концерт состоится в мае. El concierto ___ en mayo."
+                a: "tendrá lugar"
+                format: "выражение: 2 слова"
+              explain: "El concierto tendrá lugar en mayo. — Концерт состоится в мае."
+            - say: "Formamos un grupo."
+              q: "___ un grupo."
+              a: "Formamos"
+              format: "одно слово"
+              noaudio:
+                q: "Мы составили группу. ___ un grupo."
+                a: "Formamos"
+                format: "одно слово"
+              explain: "Formamos un grupo. — Мы составили группу."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "Un pueblo de marineros."
+              q: "Какое слово прозвучало?"
+              options: "marineros | tendrá lugar | capitán"
+              noaudio:
+                q: "Деревня моряков. Un pueblo de ___."
+                options: "marineros | tendrá lugar | capitán"
+              explain: "Un pueblo de marineros. — Деревня моряков."
+            - say: "Un escritor latinoamericano."
+              q: "Какое слово прозвучало?"
+              options: "latinoamericano | descubrimiento | expedición"
+              noaudio:
+                q: "Латиноамериканский писатель. Un escritor ___."
+                options: "latinoamericano | descubrimiento | expedición"
+              explain: "Un escritor latinoamericano. — Латиноамериканский писатель."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Este bar ha sido un descubrimiento."
+              options: "Этот бар стал настоящим открытием. | Дождь шёл в течение всего дня. | Концерт состоится в мае."
+              explain: "Este bar ha sido un descubrimiento. — Этот бар стал настоящим открытием."
+              noaudio:
+                q: "Что значит «Este bar ha sido un descubrimiento»?"
+                options: "Этот бар стал настоящим открытием. | Дождь шёл в течение всего дня. | Концерт состоится в мае."
+            - say: "No soy tu esclavo."
+              options: "Я тебе не раб. | Деревня моряков. | Я сижу в интернете."
+              explain: "No soy tu esclavo. — Я тебе не раб."
+              noaudio:
+                q: "Что значит «No soy tu esclavo»?"
+                options: "Я тебе не раб. | Деревня моряков. | Я сижу в интернете."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Es el capitán del equipo."
+              q: "Es el ___ del equipo."
+              a: "capitán"
+              format: "одно слово"
+              noaudio:
+                q: "Он капитан команды. Es el ___ del equipo."
+                a: "capitán"
+                format: "одно слово"
+              explain: "Es el capitán del equipo. — Он капитан команды."
+            - say: "Salió con la primera expedición."
+              q: "Salió con la primera ___."
+              a: "expedición"
+              format: "одно слово"
+              noaudio:
+                q: "Он отправился с первой экспедицией. Salió con la primera ___."
+                a: "expedición"
+                format: "одно слово"
+              explain: "Salió con la primera expedición. — Он отправился с первой экспедицией."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Música latinoamericana."
+              a: "Música latinoamericana"
+              explain: "Música latinoamericana. — Латиноамериканская музыка."
+              noaudio:
+                q: "Напишите по-испански: «Латиноамериканская музыка»."
+                a: "Música latinoamericana"
+            - say: "La conquista de México."
+              a: "La conquista de México"
+              explain: "La conquista de México. — Завоевание Мексики."
+              noaudio:
+                q: "Напишите по-испански: «Завоевание Мексики»."
+                a: "La conquista de México"
+
+  - id: escribe
+    kind: practice
+    title: "Mi ciudad en tres puertas"
+    goal: "написать историю своего города"
+    version: 2
+    allow: [maestro, maestra, ladrones, dentista, odian, suena, hospital, patatas, "jardín", entera, romanos, batalla, la, el, para, pintor, los, pertenece]
+    blocks:
+      - "Город — это не список дат. Выберите три момента и одного человека, которого никто не помнит."
+      - table:
+          id: gorod_plan
+          title: "План рассказа"
+          rows:
+            - ["начало", "Fue fundada hacia 1700 por unos campesinos."]
+            - ["перелом", "A partir de 1890 llegó el tren."]
+            - ["беда", "Durante la guerra fue destruida casi entera."]
+            - ["человек", "Un maestro conservó los libros en su casa."]
+            - ["теперь", "Actualmente nadie recuerda su nombre."]
+      - choose:
+          title: "Как точнее?"
+          skill: ser_participio
+          rule: gorod_plan
+          items:
+            - q: "Город был основан моряками."
+              options: "La ciudad fue fundada por marineros. | La ciudad fue fundado por marineros. | La ciudad está fundar por marineros."
+              explain: "La ciudad → fundada."
+            - q: "С 1890 года здесь ходит поезд."
+              options: "Hay tren desde 1890. | Hay tren hasta 1890. | Hay tren para 1890."
+              explain: "С → desde."
+      - write:
+          title: "Допишите"
+          skill: desde_hasta
+          rule: gorod_plan
+          format: "1–2 слова"
+          items:
+            - q: "Vivieron aquí ___ 1920 a 1935."
+              a: "de | desde"
+              explain: "De … a …."
+            - q: "___ la guerra, la escuela fue un hospital. (во время)"
+              a: "Durante"
+              explain: "Durante."
+      - build:
+          title: "Соберите фразу"
+          skill: historia_b1
+          rule: none
+          items:
+            - es: "La torre pertenece a la ciudad desde 1950."
+              ru: "Башня принадлежит городу с 1950 года."
+              extra: [hasta]
+      - compose:
+          title: "История вашего города"
+          skill: [ser_participio, desde_hasta, historia_b1]
+          rule: none
+          items:
+            - q: "Расскажите историю своего города или деревни, 90–120 слов: когда и кем основан (или что о нём говорят) · один перелом · одно трудное время · один забытый человек · что там сейчас."
+              format: "Mi ciudad fue fundada…"
+              words: [60, 190]
+              sentences: 6
+              checks:
+                - label: "пассив"
+                  re: "\\bfue(ron)? \\w+(ad|id|t|ch|st|rt)(o|a|os|as)\\b"
+                - label: "сроки"
+                  re: "\\b(desde|hasta|hacia|a partir de|durante|a lo largo de|en el siglo|en \\d{4})\\b(.|\\n)*\\b(desde|hasta|hacia|a partir de|durante|a lo largo de|en el siglo|en \\d{4})\\b"
+                - label: "эпоха или власть"
+                  any: [siglo, rey, reina, reino, guerra, batalla, romanos, medieval, soldados, "ejército", conquista, periodo, campesinos, origen, "civilización"]
+                - label: "человек"
+                  re: "\\b(un|una) (hombre|mujer|maestro|maestra|cura|medico|medica|marinero|campesin\\w|soldado|capitan|pintor|pintora|zapatero|senor|señor|señora|profesor|profesora|nino|niño|niña|poeta|jud\\w+)\\b"
+                - label: "теперь"
+                  any: [actualmente, ahora, hoy, "todavía"]
+              sample: "Mi ciudad fue fundada en el siglo dieciocho por unos soldados que esperaban una batalla. La batalla nunca llegó, así que hicieron casas. A partir de 1870 pasó el tren y llegaron los médicos, los ladrones y el primer dentista, que a veces era lo mismo. Durante la guerra fue destruida casi entera. Una maestra escondió la campana de la escuela en su jardín y no se lo dijo a nadie. La encontraron en 1998, debajo de unas patatas. Actualmente suena cada mañana a las ocho. Los niños la odian. Nadie sabe cómo se llamaba la maestra."
+              sample_ru: "Мой город был основан в восемнадцатом веке солдатами, которые ждали сражения. Сражение так и не случилось, и они построили дома. С 1870 года пошли поезда, и приехали врачи, воры и первый зубной, что иногда было одно и то же. Во время войны город был разрушен почти полностью. Одна учительница спрятала школьный колокол у себя в саду и никому не сказала. Его нашли в 1998-м под картошкой. Сейчас он звонит каждое утро в восемь. Дети его ненавидят. Как звали учительницу, никто не знает."
+
+  - id: drill
+    kind: practice
+    title: "Fue, desde, dijo"
+    goal: "закрепить пассив, сроки и пересказ"
+    version: 2
+    allow:
+      - "murió"
+      - muerto
+      - construyeron
+      - construido
+      - construidas
+      - romanos
+      - batalla
+      - la
+      - el
+      - los
+      - hacia
+      - a
+      - en
+      - hasta
+      - hecho
+      - puente
+      - hacer
+      - hizo
+      - las
+      - guerra
+      - quedarse
+      - tuvo
+      - estar
+      - "está"
+      - ponerse
+      - estamos
+      - que
+      - lo
+      - es
+      - ser
+      - fue
+      - por
+      - estuvo
+    blocks:
+      - review:
+          title: "Вспомним"
+          skills: [hacerse_volverse, ponerse_quedarse, ser_estar_b1]
+          n: 3
+      - choose:
+          title: "Выберите"
+          skill: ser_participio
+          rule: none
+          items:
+            - q: "Las casas ___ construidas en 1920."
+              options: "fueron | fue | estuvo"
+              explain: "Las casas → fueron."
+            - q: "El vino es ___ por mi tío."
+              options: "hecho | hecha | hacer"
+              explain: "El vino → hecho."
+      - write:
+          title: "Впишите предлог"
+          skill: desde_hasta
+          rule: none
+          format: "1–2 слова"
+          items:
+            - q: "No abren ___ las diez. (до)"
+              a: hasta
+              explain: "Hasta."
+            - q: "La cena es ___ las nueve, más o menos. (примерно в)"
+              a: "hacia | sobre"
+              explain: "Hacia — примерно."
+      - write:
+          title: "Перескажите"
+          skill: el_guia_dijo
+          rule: none
+          format: "1–2 слова"
+          items:
+            - q: "«El rey murió aquí». → Dijo que el rey (morir) ___ allí."
+              a: "había muerto"
+              explain: "Murió → había muerto."
+      - choose:
+          title: "Послушайте"
+          skill: guerra_fe
+          rule: none
+          items:
+            - say: "El ejército se retiró sin luchar."
+              options: "Войско отступило без боя. | Войско сражалось до конца. | Войско вернулось с победой."
+              explain: "Retirarse, luchar."
+              noaudio:
+                q: "Что значит «El ejército se retiró sin luchar»?"
+                options: "Войско отступило без боя. | Войско сражалось до конца. | Войско вернулось с победой."
+      - write:
+          title: "По-испански"
+          skill: desde_hasta
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Мы закрыты до понедельника."
+              a: "Estamos cerrados hasta el lunes | Está cerrado hasta el lunes | Cerramos hasta el lunes | Cerrado hasta el lunes"
+              explain: "Hasta."
+            - q: "Мост был построен римлянами."
+              a: "El puente fue construido por los romanos | El puente lo construyeron los romanos | Este puente fue construido por los romanos"
+              explain: "Fue construido por."
+      - build:
+          title: "Соберите фразу"
+          skill: historia_b1
+          rule: none
+          items:
+            - es: "La batalla tuvo lugar cerca del río."
+              ru: "Битва произошла у реки."
+              extra: [hizo]
+
+  - id: repaso_4
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · цикл · этап"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [luz, el, los, a, de, con, un, tiene, "estás", es, fue, redujo, reyes, trajeron, por]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Con el tiempo todo se olvida."
+              options: "Со временем всё забывается. | Какая странная причёска! | Волхвы принесли мне уголь."
+              explain: "Con el tiempo todo se olvida. — Со временем всё забывается."
+              noaudio:
+                q: "Что значит «Con el tiempo todo se olvida»?"
+                options: "Со временем всё забывается. | Какая странная причёска! | Волхвы принесли мне уголь."
+            - say: "¿Por qué estás tan callada?"
+              options: "Почему ты такая тихая? | Это был трудный этап. | У него хорошая техника."
+              explain: "¿Por qué estás tan callada? — Почему ты такая тихая?"
+              noaudio:
+                q: "Что значит «¿Por qué estás tan callada?»?"
+                options: "Почему ты такая тихая? | Это был трудный этап. | У него хорошая техника."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Круг замкнулся. Se cierra el ___."
+              a: ciclo
+              format: "одно слово, начинается на «c…»"
+              explain: "Se cierra el ciclo. — Круг замкнулся."
+            - q: "У него хорошая техника. Tiene buena ___."
+              a: "técnica"
+              format: "одно слово, начинается на «t…»"
+              explain: "Tiene buena técnica. — У него хорошая техника."
+            - q: "Ты выглядишь уставшим. ___ cansado."
+              a: "Te ves"
+              format: "выражение: 2 слова, начинается на «t…»"
+              explain: "Te ves cansado. — Ты выглядишь уставшим."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Los Reyes me trajeron carbón."
+              ru: "Волхвы принесли мне уголь."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Очень тощий кот. Un gato muy ___."
+              a: flaco
+              format: "одно слово, начинается на «f…»"
+              explain: "Un gato muy flaco. — Очень тощий кот."
+            - q: "Какая странная причёска! ¡Qué ___ tan raro!"
+              a: peinado
+              format: "одно слово, начинается на «p…»"
+              explain: "¡Qué peinado tan raro! — Какая странная причёска!"
+            - q: "Он сократил расход света. ___ el gasto de luz."
+              a: "Redujo | Bajó"
+              format: "одно слово, начинается на «r…»"
+              explain: "Redujo el gasto de luz. — Он сократил расход света."
+            - q: "Это был трудный этап. Fue una ___ difícil."
+              a: etapa
+              format: "одно слово, начинается на «e…»"
+              explain: "Fue una etapa difícil. — Это был трудный этап."
+
+  - id: mision
+    kind: practice
+    title: "Una visita guiada"
+    goal: "провести экскурсию по своему городу"
+    version: 2
+    allow:
+      - hubo
+      - burro
+      - novias
+      - barcos
+      - siguiente
+      - edificio
+      - favorita
+      - rico
+      - guiada
+      - construyo
+      - construida
+      - siglos
+      - la
+      - el
+      - los
+      - hacia
+      - a
+      - partir
+      - de
+      - en
+      - "capitán"
+      - hasta
+      - visita
+      - hace
+      - hizo
+      - guerra
+      - quedo
+      - "llevó"
+      - tuvo
+      - un
+      - tiene
+      - "está"
+      - estaba
+      - que
+      - lo
+      - es
+      - ser
+      - era
+      - fue
+      - actualmente
+      - chat
+      - por
+      - parecer
+      - vez
+      - pertenece
+      - "pertenecía"
+    blocks:
+      - mission:
+          id: visita
+          title: "Экскурсия на двадцать минут"
+          text: "К вам приехали двое друзей из Толедо. Поезд через два часа. Покажите им одно место и расскажите его историю."
+      - chat:
+          id: turista_tol
+          title: "Гостья из Толедо"
+          with: "Lucía"
+          skill: historia_b1
+          turns:
+            - say: "¡Qué ciudad tan bonita! ¿Qué es ese edificio? | Какой красивый город! Что это за здание?"
+              task: "Скажите, что это и когда построено."
+              compose:
+                format: ""
+                words: [5, 35]
+                checks:
+                  - label: "пассив или se"
+                    re: "\\b(fue|fueron) \\w+(ad|id|t|ch|st|rt)(o|a|os|as)\\b|\\bse (construyo|hizo|abrio|fundo)\\b|\\bes (de|del)\\b"
+                  - label: "когда"
+                    re: "\\b(siglo|en \\d{4}|hacia|desde|hace|antes de)\\b"
+                sample: "Es una torre medieval. Fue construida en el siglo catorce."
+                sample_ru: "Это средневековая башня. Её построили в четырнадцатом веке."
+            - say: "¿Y a quién pertenecía? | А кому она принадлежала?"
+              task: "Скажите: могущественной семье."
+              choose: "Pertenecía a una familia muy poderosa. | Pertenecía a una familia muy aproximada. | Pertenecía a una familia antes de Cristo."
+              explain: "Poderoso — могущественный."
+            - say: "¿Hubo batallas aquí? | Здесь бывали сражения?"
+              task: "Скажите: да, но войско отступило."
+              write: "Sí, pero el ejército se retiró | Sí, pero se retiró el ejército | Sí, pero el ejército se fue"
+              format: "Retirarse — отступать."
+            - say: "¡Menos mal! ¿Y ahora qué es? | Слава богу! А сейчас тут что?"
+              build: "Actualmente es un museo muy pequeño."
+              ru: "Сейчас это совсем маленький музей."
+              extra: [estaba]
+            - say: "¿Y cuál es tu historia favorita? | А какая твоя любимая история?"
+              task: "Расскажите одну историю об этом месте двумя фразами."
+              compose:
+                format: ""
+                words: [8, 50]
+                sentences: 2
+                checks:
+                  - label: "рассказ"
+                    re: "\\b(dicen|cuentan|una vez|habia|vivia|era|un dia|se dice|contaban)\\b"
+                sample: "Dicen que aquí vivía un capitán que nunca había visto el mar. Cada noche preguntaba si ya habían llegado los barcos."
+                sample_ru: "Говорят, тут жил капитан, который никогда не видел моря. Каждый вечер он спрашивал, не пришли ли корабли."
+            - say: "¡Me quedo! ¿A qué hora sale el siguiente tren? | Остаюсь! Во сколько следующий поезд?"
+      - compose:
+          title: "Аудиогид"
+          free: true
+          skill: [ser_participio, desde_hasta, historia_b1]
+          rule: none
+          items:
+            - q: "Музей просит вас наговорить текст для аудиогида, 70–100 слов: что перед нами · когда и кем создано · что тут произошло · что изменилось со временем · на что посмотреть напоследок."
+              format: "Delante de usted está…"
+              words: [45, 155]
+              sentences: 5
+              checks:
+                - label: "пассив"
+                  re: "\\bfue(ron)? \\w+(ad|id|t|ch|st|rt)(o|a|os|as)\\b"
+                - label: "сроки"
+                  re: "\\b(desde|hasta|hacia|a partir de|durante|a lo largo de|siglo|en \\d{4})\\b"
+                - label: "событие"
+                  re: "\\b(tuvo lugar|vivio|vivia|llego|llegaron|murio|lucharon|encontraron|se retiro|gano|perdio|escondio|cayo|gobernó|goberno|entro|entraron)\\b"
+                - label: "теперь"
+                  any: [actualmente, ahora, hoy, "todavía", conserva]
+                - label: "обращение"
+                  re: "\\b(mire|miren|fijese|suba|toque|escuche|observe|no olvide|no se vaya|acerquese|pase|siga)\\b"
+              sample: "Delante de usted hay una puerta. No tiene casa: la casa fue destruida en 1812. La puerta fue construida hacia 1600 por un zapatero que quería parecer más rico de lo que era. A lo largo de dos siglos entraron por ella novias, soldados y un burro. En la guerra, el ejército se retiró de la ciudad y se llevó todo, menos la puerta. Actualmente no pertenece a nadie. Mire la llave: todavía está puesta. No se vaya sin abrirla."
+              sample_ru: "Перед вами дверь. Дома у неё нет: дом был разрушен в 1812 году. Дверь сделал около 1600 года сапожник, который хотел казаться богаче, чем был. На протяжении двух веков через неё проходили невесты, солдаты и осёл. В войну войско отступило из города и унесло всё, кроме двери. Сейчас она никому не принадлежит. Посмотрите на ключ: он всё ещё в замке. Не уходите, не открыв её."
+
+  - id: quiz
+    kind: quiz
+    title: "Тест: Érase una vez un país"
+    goal: "проверить цели темы: сроки, пассив, история"
+    version: 2
+    check: soft
+    allow:
+      - "érase"
+      - presos
+      - castillo
+      - fecha
+      - exacta
+      - suena
+      - construido
+      - romanos
+      - batalla
+      - la
+      - el
+      - los
+      - hacia
+      - a
+      - partir
+      - de
+      - en
+      - hasta
+      - sitio
+      - las
+      - guerra
+      - tener
+      - tuvo
+      - un
+      - que
+      - final
+      - es
+      - ser
+      - fue
+      - por
+      - vez
+      - pertenece
+      - pertenecer
+    blocks:
+      - "Это тест по теме «Érase una vez un país»: пятнадцать заданий. После него — последняя контрольная точка перед экзаменом."
+      - cando:
+          - "сказать «был построен»: fue construido por"
+          - "назвать срок: desde, hasta, hacia, a partir de"
+          - "пересказать экскурсию: explicó que había sido"
+          - "говорить о королевствах, войнах и вере"
+      - write:
+          title: "Диктант"
+          skill: ser_participio
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "La ciudad fue fundada por los romanos."
+              a: "La ciudad fue fundada por los romanos"
+              explain: "La ciudad fue fundada por los romanos. — Город был основан римлянами."
+              noaudio:
+                q: "Напишите по-испански: «Город был основан римлянами»."
+                a: "La ciudad fue fundada por los romanos"
+      - choose:
+          title: "Послушайте"
+          rule: none
+          items:
+            - say: "Fue un rey muy cruel."
+              options: "Это был очень жестокий король. | Это был могущественный король. | Король был очень болен."
+              explain: "Cruel — жестокий."
+              noaudio:
+                q: "Что значит «Fue un rey muy cruel»?"
+                options: "Это был очень жестокий король. | Это был могущественный король. | Король был очень болен."
+              skill: guerra_fe
+            - say: "Se quedaron hasta el final."
+              options: "Они остались до конца. | Они ушли до конца. | Они остались в конце концов."
+              explain: "Hasta — до."
+              noaudio:
+                q: "Что значит «Se quedaron hasta el final»?"
+                options: "Они остались до конца. | Они ушли до конца. | Они остались в конце концов."
+              skill: desde_hasta
+            - say: "Contó que había sido soldado."
+              options: "Он рассказал, что был солдатом. | Он рассказал о солдате. | Он хочет стать солдатом."
+              explain: "Había sido."
+              noaudio:
+                q: "Что значит «Contó que había sido soldado»?"
+                options: "Он рассказал, что был солдатом. | Он рассказал о солдате. | Он хочет стать солдатом."
+              skill: el_guia_dijo
+      - write:
+          title: "Вставьте слово"
+          rule: none
+          format: "1–2 слова"
+          items:
+            - q: "La torre fue (destruir) ___ en la guerra."
+              a: destruida
+              explain: "La torre → destruida."
+              skill: ser_participio
+            - q: "Vivo aquí ___ 2015. (с)"
+              a: desde
+              explain: "Desde."
+              skill: desde_hasta
+            - q: "«Aquí vive un rey». → Dijo que allí (vivir) ___ un rey."
+              a: "vivía"
+              explain: "Vive → vivía."
+              skill: el_guia_dijo
+      - write:
+          title: "Скажите по-испански"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Письма были написаны моим дедом."
+              a: "Las cartas fueron escritas por mi abuelo | Las cartas las escribió mi abuelo"
+              explain: "Fueron escritas por."
+              skill: ser_participio
+            - q: "Замок принадлежит моей семье."
+              a: "El castillo pertenece a mi familia | El castillo es de mi familia"
+              explain: "Pertenecer a."
+              skill: historia_b1
+      - build:
+          title: "Соберите фразу"
+          skill: desde_hasta
+          rule: none
+          items:
+            - es: "A partir de mañana seré otra persona."
+              ru: "С завтрашнего дня я стану другим человеком."
+              extra: [hasta]
+    quiz:
+      - q: "Los ___ cruzaron el mar sin dormir."
+        options: "marineros | curas | campesinos"
+        explain: "Моряки."
+        skill: historia_b1
+      - q: "La ___ suena a las ocho."
+        options: "campana | fe | riqueza"
+        explain: "Колокол."
+        skill: historia_b1
+      - q: "Los presos piden ___."
+        options: "libertad | batalla | conquista"
+        explain: "Свобода."
+        skill: guerra_fe
+      - q: "Es una fecha ___, no exacta."
+        options: "aproximada | poderosa | romana"
+        explain: "Примерная."
+        skill: historia_b1
+      - q: "La boda tuvo ___ en la catedral."
+        options: "lugar | sitio | parte"
+        explain: "Tener lugar — состояться."
+        skill: historia_b1
+
+  - id: control_4
+    kind: quiz
+    title: "Контрольная точка 4 · Лето и осень"
+    goal: "проверить главное из тем 60–64"
+    version: 2
+    check: soft
+    allow:
+      - ira
+      - querida
+      - facturas
+      - nerviosa
+      - plantas
+      - riega
+      - paquita
+      - responsable
+      - primavera
+      - pintor
+      - sopa
+      - papel
+      - piano
+      - propia
+      - enfermo
+      - ruso
+      - imposible
+      - paraguas
+      - la
+      - el
+      - para
+      - los
+      - a
+      - de
+      - en
+      - con
+      - ducha
+      - ayuda
+      - hasta
+      - existe
+      - "guía"
+      - hace
+      - las
+      - quedarse
+      - un
+      - al
+      - solo
+      - estar
+      - "está"
+      - ponerse
+      - su
+      - puso
+      - quien
+      - cuesta
+      - que
+      - patio
+      - escrito
+      - escrita
+      - cuyo
+      - es
+      - ser
+      - fue
+      - "prometió"
+      - por
+      - rica
+      - vez
+    blocks:
+      - "Пять тем позади, экзамен всё ближе. Восемнадцать заданий."
+      - cando:
+          - "описать место и людей: en el que, con quien, cuyo"
+          - "сказать «постепенно» и «всё ещё»: va subiendo, sigue lloviendo"
+          - "пересказать чужие слова и вопросы"
+          - "рассказать, как всё изменилось и когда это было"
+      - reading:
+          id: carta_irina
+          title: "Una carta de Irina a su madre"
+          text: |
+            Querida mamá: Me preguntaste si seguía trabajando con facturas. Sí, pero solo hasta marzo. ¿Te acuerdas del guía cuyo paraguas te enseñé? Se retira en primavera y dijo que hablaría de mí con su jefe. Ayer me llamaron. Me puse tan nerviosa que contesté en ruso.
+
+            Cada vez me cuesta menos vivir aquí. Pablo se ha vuelto más responsable: ya riega las plantas y no solo se ducha con ellas. En el patio, el piano sigue dando tomates, en noviembre. Nadie entiende por qué. La señora Paquita dice que es por la música. Te quiere, Ira.
+          translation: |
+            Дорогая мама! Ты спрашивала, работаю ли я всё ещё со счетами. Да, но только до марта. Помнишь гида, чей зонт я тебе показывала? Весной он уходит на покой, и он сказал, что поговорит обо мне со своим начальником. Вчера мне позвонили. Я так разволновалась, что ответила по-русски.
+
+            Жить здесь мне всё легче. Пабло стал ответственнее: он уже поливает растения, а не просто принимает с ними душ. Во дворе пианино всё ещё даёт помидоры — в ноябре. Никто не понимает почему. Сеньора Пакита говорит, что из-за музыки. Целую, Ира.
+      - choose:
+          title: "Что пишет Ирина?"
+          source: carta_irina
+          items:
+            - q: "¿Hasta cuándo trabajará Irina con facturas?"
+              options: "Hasta la primavera. | Hasta mañana. | Para siempre."
+              explain: "Solo hasta marzo."
+              skill: desde_hasta
+            - q: "¿Qué prometió el guía?"
+              options: "Hablar con su jefe. | Darle dinero. | Escribir a su madre."
+              explain: "Dijo que hablaría de mí con su jefe."
+              skill: dijo_futuro
+            - q: "¿Cómo ha cambiado Pablo?"
+              options: "Ayuda más en casa. | Se ha ido. | Se ha puesto enfermo."
+              explain: "Se ha vuelto más responsable."
+              skill: hacerse_volverse
+      - write:
+          title: "Диктант"
+          free: true
+          skill: cuyo
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Es un pintor cuyo nombre nadie recuerda."
+              a: "Es un pintor cuyo nombre nadie recuerda"
+              explain: "Es un pintor cuyo nombre nadie recuerda. — Это художник, имени которого никто не помнит."
+              noaudio:
+                q: "Напишите по-испански: «Это художник, имени которого никто не помнит»."
+                a: "Es un pintor cuyo nombre nadie recuerda"
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Me preguntó si había vivido allí."
+              options: "Он спросил, жил ли я там. | Он сказал, что жил там. | Он спросил, где я живу."
+              explain: "Si + había vivido."
+              noaudio:
+                q: "Что значит «Me preguntó si había vivido allí»?"
+                options: "Он спросил, жил ли я там. | Он сказал, что жил там. | Он спросил, где я живу."
+              skill: pregunto_si
+            - say: "El agua sigue subiendo."
+              options: "Вода всё прибывает. | Вода уже спала. | Вода скоро поднимется."
+              explain: "Seguir + герундий."
+              noaudio:
+                q: "Что значит «El agua sigue subiendo»?"
+                options: "Вода всё прибывает. | Вода уже спала. | Вода скоро поднимется."
+              skill: seguir_llevar
+      - write:
+          title: "Вставьте слово"
+          free: true
+          rule: none
+          format: "1–3 слова"
+          items:
+            - q: "La casa en ___ nací ya no existe."
+              a: "la que | que"
+              explain: "La casa → en la que."
+              skill: en_el_que
+            - q: "Los precios van (subir) ___ poco a poco."
+              a: subiendo
+              explain: "Ir + герундий."
+              skill: ir_gerundio
+            - q: "«He perdido la llave». → Dijo que (perder) ___ la llave."
+              a: "había perdido"
+              explain: "He perdido → había perdido."
+              skill: dijo_que
+            - q: "Al verlo, ___ rojo. (он покраснел)"
+              a: "se puso"
+              explain: "На время → se puso."
+              skill: ponerse_quedarse
+      - write:
+          title: "Скажите по-испански"
+          free: true
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Это невозможно."
+              a: "Es imposible | Eso es imposible | Esto es imposible"
+              explain: "Im- перед p."
+              skill: prefijos_neg
+            - q: "Человек, с которым я говорил, — врач."
+              a: "El hombre con el que hablé es médico | El hombre con quien hablé es médico | La persona con la que hablé es médico | La persona con quien hablé es médico | La persona con la que hablé es médica"
+              explain: "Con el que / con quien."
+              skill: con_quien
+      - build:
+          title: "Соберите фразу"
+          free: true
+          skill: ser_participio
+          rule: none
+          items:
+            - es: "Este libro fue escrito por una mujer."
+              ru: "Эта книга была написана женщиной."
+              extra: [escrita]
+    quiz:
+      - q: "¡Qué rica ___ la sopa!"
+        options: "está | es | hace"
+        explain: "Вкусная → está."
+        skill: ser_estar_b1
+        free: true
+      - q: "Hay que ___ el vidrio y el papel."
+        options: "reciclar | malgastar | contaminar"
+        explain: "Перерабатывать."
+        skill: planeta_b1
+        free: true
+      - q: "Llamo, pero siempre está ___."
+        options: "comunicando | navegando | rezando"
+        explain: "Занято."
+        skill: llamada_b1
+        free: true
+      - q: "La casa está ___ de árboles."
+        options: "rodeada | ubicada | situada"
+        explain: "Окружена."
+        skill: lugar_b1
+        free: true
+      - q: "Es muy ___: olvidó su propia boda."
+        options: "despistado | tolerante | modesto"
+        explain: "Рассеянный."
+        skill: caracter_b1
+        free: true

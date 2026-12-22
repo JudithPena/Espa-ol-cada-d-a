@@ -446,6 +446,8 @@ class Draft:
         elif word in ("note", "tip", "rule"):
             d = {"id": get(0), **({"slide": "new"} if get(1) == "new" else {}), "text": "\n".join(body)}
             L.blocks.append({word: d})
+        elif word == "list":
+            L.blocks.append({"list": list(body)})
         elif word == "more":
             L.blocks.append({"more": {"title": get(0), "text": " ".join(body)}})
         elif word == "table":
@@ -809,7 +811,7 @@ def compile_draft(d: Draft, drafts: dict[int, Draft]) -> str:
         if L.supplemental:
             head["supplemental"] = True
         head.update({"title": L.title, "goal": L.goal, "version": 2})
-        if L.kind == "quiz":
+        if L.kind in ("quiz", "final"):
             head["check"] = L.extra.get("check", ["soft"])[0]
         for k, v in L.extra.items():
             if k in ("forms", "allow", "unlocks"):
