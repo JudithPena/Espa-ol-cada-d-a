@@ -33,11 +33,7 @@
 /* Композиция по типу слова (ТЗ автора 5 ноября): предмет или человек с картинкой — картинка 96 px рядом со словом;
    действие и выражение с картинкой — картинка крупнее, над словом; без картинки — значок слева. */
 .wcard { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 18px; display: grid; gap: 12px; box-shadow: var(--shadow); }
-.whead { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; }
-.wcard.big .whead { grid-template-columns: minmax(0, 1fr); }
 .wcard .emo { font-size: 42px; line-height: 1; width: 56px; text-align: center; }
-.wcard .wpic { width: 96px; height: 96px; border-radius: 16px; background: #f9f4ea; object-fit: cover; display: block; }
-.wcard.big .pic { max-width: 180px; }
 .wbody { display: grid; gap: 2px; min-width: 0; }
 .wcard .word.long { font-size: 21px; }
 .aud { display: flex; gap: 6px; flex-wrap: wrap; margin-top: -2px; }
@@ -227,8 +223,6 @@
 .player { grid-template-columns: minmax(0, 1fr); }   /* длинное название урока в .pctx не раздвигает экран */
 .pbody .wrap { grid-template-columns: minmax(0, 1fr); }   /* и длинное слово на карточке (encantado/a) — тоже */
 .wcard .word, .wcard .pron { overflow-wrap: anywhere; }
-@media (max-width: 360px) { .wcard.compact .word { font-size: 19px; } }
-.pctx { font-size: 12px; font-weight: 700; color: var(--muted); padding-bottom: 6px; margin-top: -6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .prompt .q.qtext { font-family: var(--body); font-weight: 700; font-size: 20px; }
 .qpic { width: 140px; height: 140px; border-radius: 18px; background: #f9f4ea; justify-self: center; object-fit: cover; }
 .mini-dlg { display: grid; gap: 6px; }
@@ -284,8 +278,6 @@
 /* итог урока */
 .result { text-align: center; display: grid; gap: 18px; justify-items: center; padding-top: 24px; }
 /* Доводка A0–A1: шапка с целью, источник в задании, звук, итог задания и итоги контроля */
-.ptop .wrap.pctx { display: block; }
-.pctx .pgoal { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pfoot.shown { background: var(--sunken); border-color: transparent; }
 .pfoot.shown .fb h3 { color: var(--ink); }
 /* Аудит MYTHOS, этап Э8. UX-01: зоны нажатия в уроке не меньше 40–44 px — рисунок прежний, растёт область нажатия
@@ -302,10 +294,6 @@
 .dlg-head { min-height: 44px; align-items: center; }
 .dlg-tr, .btn.sm { min-height: 40px; }
 .tok { min-width: 44px; min-height: 44px; }
-.pctx { font-size: 13px; }
-.pctx-b { display: block; width: 100%; min-height: 40px; border: 0; background: none; padding: 0; margin: 0; font: inherit; color: inherit;
-          text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
-.pctx.full .pctx-b, .pctx.full .pgoal { white-space: normal; overflow: visible; }
 .pfoot .fb { max-height: max(72px, calc(33dvh - 90px)); overflow-y: auto; }
 @media (max-height: 699px) {
   .ptop .wrap { padding-block: 6px; }
@@ -357,13 +345,6 @@
 .panel.topics li { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 10px; border-radius: 10px; background: var(--good-soft); }
 .panel.topics li.mid { background: var(--sun-soft); }
 .panel.topics li.weak { background: var(--bad-soft); }
-@media (min-width: 900px) {
-  /* На ПК источник — боковой панелью рядом с вопросом, раскрыт сразу */
-  .pbody .wrap:has(> .prompt > .srcbox) { max-width: 1040px; }
-  .prompt:has(> .srcbox) { display: grid; grid-template-columns: minmax(0, 1fr) 360px; column-gap: 18px; align-items: start; }
-  .prompt:has(> .srcbox) > .srcbox { grid-column: 2; grid-row: 1 / span 6; position: sticky; top: 8px; }
-  .prompt:has(> .srcbox) > :not(.srcbox) { grid-column: 1; }
-}
 .result .medal { font-size: 64px; }
 .result .stars-big { font-size: 34px; color: var(--sun); letter-spacing: 4px; }
 .result .cells { width: 100%; }
@@ -376,209 +357,3 @@
 .confirm { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
 @media (min-width: 560px) { .opts.grid2 { grid-template-columns: 1fr 1fr; } }
-
-/* ECD Design 2.0 · Stage 7.3. The approved Stage 7.2 folio, scoped to A0/A1.
-   Map additions live in layout.css; review sessions and A2 retain their original UI. */
-.course-folio { --ecd-paper:#faf9f4; --ecd-border:#d1daed; --ecd-title:#2346c4; --ecd-inkblue:#18358e; }
-html[data-theme=dark] .course-folio { --ecd-paper:#171d35; --ecd-border:#374366; --ecd-title:#b8c8ff; --ecd-inkblue:#c9d5ff; }
-@media (prefers-color-scheme:dark) {
-  html:not([data-theme=light]) .course-folio { --ecd-paper:#171d35; --ecd-border:#374366; --ecd-title:#b8c8ff; --ecd-inkblue:#c9d5ff; }
-}
-.player.course-folio { grid-template-rows:auto minmax(0,1fr) auto; background:var(--bg); }
-.course-folio .ptop { background:#2346c4; color:#f7f9ff; border-bottom:4px solid #18358e; }
-.course-folio .ptop .wrap { max-width:840px; gap:12px; padding-block:10px; }
-.course-folio .ptop .wrap.pctx { padding-block:0 7px; }
-.course-folio .ptop .x { color:#fff; border-radius:8px; margin:0; min-width:44px; min-height:44px; }
-.course-folio .ptop .bar { height:8px; background:#ffffff42; }
-.course-folio .ptop .bar i { background:#f4d37b; transition:none; }
-.course-folio .pcount { color:#fff; font-size:13px; white-space:nowrap; }
-.course-folio .pctx-b { color:#fff; min-height:44px; font-weight:800; }
-.course-folio .pgoal { color:#e6edff; font-weight:600; }
-.course-folio .ptop :focus-visible { outline-color:#fff; }
-.course-folio .pbody { min-height:0; scrollbar-gutter:stable; }
-.course-folio .pbody:focus-visible { outline-offset:-3px; }
-.course-folio .pbody .wrap { max-width:800px; gap:clamp(12px,2vw,24px); padding-block:clamp(20px,4vw,44px) 32px; min-width:0; container:course-folio / inline-size; }
-.course-folio .pbody .wrap > * { min-width:0; overflow-wrap:anywhere; }
-.course-folio .pbody .kicker { color:var(--ecd-title); font-size:12px; letter-spacing:.095em; display:block; line-height:1.55; }
-.course-folio .pbody h2 { font-size:clamp(22px,3vw,32px); line-height:1.25; text-wrap:pretty; }
-.course-folio .pfoot { background:var(--surface); border-top:1px solid var(--ecd-border); }
-.course-folio .pfoot .wrap { max-width:800px; padding-block:12px; gap:12px; }
-.course-folio .pfoot.good { background:var(--good-soft); }
-.course-folio .pfoot.bad { background:var(--bad-soft); }
-.course-folio .pfoot.almost { background:var(--sun-soft); }
-.course-folio .pfoot.shown { background:var(--sunken); }
-.course-folio .pfoot .fb { max-height:max(80px,calc(36dvh - 116px)); padding:2px; line-height:1.45; }
-.course-folio .fb h3 { font-family:var(--body); font-size:19px; font-weight:800; }
-.course-folio .fb .ex { font-size:15px; color:var(--ink); }
-.course-folio .btn { min-height:48px; border-radius:10px; box-shadow:none; font-weight:800; line-height:1.3; }
-.course-folio .btn.good { background:var(--accent); color:var(--on-accent); }
-.course-folio .btn.ghost { background:transparent; border-color:var(--ecd-border); }
-.course-folio .btn:active:not(:disabled) { transform:scale(.985); }
-.course-folio :focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
-
-.course-folio .wcard { background:var(--ecd-paper); border:1px solid var(--ecd-border); border-top:5px solid var(--accent); border-radius:4px 4px 16px 16px; box-shadow:none; padding:16px; gap:12px; min-width:0; }
-.course-folio .wcard .word { color:var(--ecd-inkblue); font-size:clamp(25px,4.3vw,42px); line-height:1.18; }
-.course-folio .wcard .word.long { font-size:clamp(23px,3vw,32px); }
-.course-folio .wpic { width:clamp(76px,18vw,132px); height:clamp(76px,18vw,132px); object-fit:contain; border-radius:8px; }
-.course-folio .pic { max-width:min(100%,300px); object-fit:contain; border-radius:12px; }
-.course-folio .wcard .tr { font-size:clamp(20px,2.4vw,27px); border-top:1px solid var(--ecd-border); line-height:1.35; }
-.course-folio .wcard .trap { padding:14px 16px; font-size:16px; background:var(--sun-soft); border-radius:8px; }
-.course-folio .aud button,.course-folio .wcard summary { min-height:44px; border-radius:8px; font-size:14px; }
-.course-folio .folio-art { position:relative; display:block; padding:0; min-width:0; max-width:100%; border:0; background:transparent; border-radius:12px; cursor:zoom-in; }
-.course-folio .folio-art-big { width:min(100%,190px); justify-self:center; }
-.course-folio .folio-art-qpic { justify-self:center; }
-.course-folio .folio-art-qpic .qpic { max-width:100%; object-fit:contain; }
-.course-folio .folio-art-rowpic { display:inline-block; vertical-align:middle; }
-.course-folio .folio-art-rowpic > span { width:18px; height:18px; right:1px; bottom:1px; font-size:15px; border-radius:5px; }
-.course-folio .wcard.big .folio-art .pic { width:100%; max-width:100%; }
-.course-folio .folio-art > span { position:absolute; right:6px; bottom:6px; display:grid; place-items:center; width:30px; height:30px; border:1px solid var(--ecd-border); border-radius:8px; background:var(--surface); color:var(--ecd-title); font-size:23px; line-height:1; }
-/* The query measures usable content width, not device width. Compact is the safe default. */
-@container course-folio (min-width:700px) {
-  .course-folio .wcard { padding:32px; gap:16px; }
-  .course-folio .wcard.big { grid-template-columns:minmax(0,43%) minmax(0,1fr); column-gap:24px; align-items:start; }
-  .course-folio .wcard.big > .folio-art { grid-column:1; grid-row:1/span 6; align-self:start; width:100%; }
-  .course-folio .wcard.big > :not(.folio-art) { grid-column:2; min-width:0; }
-}
-.course-folio .folio-art-dialog { margin:auto; padding:16px; width:min(560px,calc(100% - 32px)); max-height:calc(100dvh - 32px); overflow:auto; border:1px solid var(--ecd-border); border-radius:12px; background:var(--surface); color:var(--ink); }
-.course-folio .folio-art-dialog[open] { display:grid; gap:12px; justify-items:center; }
-.course-folio .folio-art-dialog .btn { justify-self:end; }
-.course-folio .folio-art-dialog img { max-width:100%; width:min(100%,480px); max-height:calc(100dvh - 125px); object-fit:contain; border-radius:8px; }
-.course-folio .folio-art-dialog::backdrop { background:#101a37b8; }
-
-.course-folio .theory { gap:20px; font-size:clamp(16px,1.5vw,18px); line-height:1.6; }
-.course-folio .theory h3 { font-size:clamp(18px,2vw,23px); color:var(--ecd-inkblue); padding-top:12px; border-top:1px solid var(--ecd-border); margin-top:0; }
-.course-folio .theory :is(.box,.cmp-card,.sent,ol.steps li) { box-shadow:none; border-radius:10px; min-width:0; overflow-wrap:anywhere; }
-.course-folio .theory .box { padding:16px 20px; }
-.course-folio .theory .cmp-card { border:1px solid var(--ecd-border); }
-.course-folio .theory :is(.cmp-head,.pair .pw) { font-size:clamp(19px,3vw,26px); overflow-wrap:anywhere; min-height:44px; }
-.course-folio .theory :is(.exw,summary) { min-height:44px; }
-.course-folio .tbl table { table-layout:auto; max-width:100%; font-size:15px; overflow-wrap:anywhere; }
-.course-folio .tbl td { padding:10px 8px; min-width:0; }
-.course-folio .theory .dlg { gap:12px; min-width:0; }
-.course-folio .dlg-panel { padding:8px 0; gap:8px; flex-wrap:wrap; }
-.course-folio .dlg-panel button { min-height:44px; border-radius:8px; }
-.course-folio .dlg-speed { border-radius:8px; }
-.course-folio .dlg-speed button { min-width:44px; }
-.course-folio .msg { max-width:100%; min-width:0; gap:4px 8px; }
-.course-folio .msg .bubble { background:var(--surface); border:1px solid var(--ecd-border); gap:8px; min-width:0; }
-.course-folio .msg.r .bubble { background:var(--accent-soft); }
-.course-folio .msg.t1 .who { color:color-mix(in srgb,var(--sun) 36%,var(--ink)); }
-.course-folio .msg.on .bubble { outline:2px solid var(--accent); outline-offset:1px; padding:8px 10px; background:var(--accent-soft); }
-.course-folio .msg.on .who { font-weight:800; color:var(--accent); }
-.course-folio .lplay { width:44px; height:44px; margin:0; border-radius:8px; }
-.course-folio .bubble .es { font-size:17px; overflow-wrap:anywhere; }
-.course-folio .prompt { gap:16px; }
-.course-folio .prompt .q { font-size:clamp(19px,2.4vw,28px); line-height:1.4; font-family:var(--body); overflow-wrap:anywhere; }
-.course-folio .opt { border:1.5px solid var(--ecd-border); border-radius:10px; box-shadow:none; min-height:58px; grid-template-columns:32px minmax(0,1fr); font-size:17px; gap:12px; overflow-wrap:anywhere; }
-.course-folio .opt.right { border-color:var(--good); }
-.course-folio .opt.wrong { border-color:var(--bad); }
-.course-folio .field { border:2px solid var(--ecd-border); border-radius:10px; min-height:56px; }
-.course-folio .chars { display:flex; flex-wrap:wrap; gap:6px; }
-.course-folio .chars button { min-width:40px; min-height:44px; }
-.course-folio :is(.mt,.tok,.sg) { box-shadow:none; border-radius:10px; min-height:52px; overflow-wrap:anywhere; }
-.course-folio .listen.off .two { grid-template-columns:minmax(0,1fr); gap:8px; }
-.course-folio .srcbox { border-radius:10px; min-width:0; overflow-wrap:anywhere; }
-.course-folio :is(.srcbox summary,.linkbtn) { min-height:44px; }
-.course-folio :is(.prompt,.theory,.dlg,.reading,.conv,.whead,.wbody,.opts,.match,.mcol,.bank,.answer-line,.sgroups,.sg,.scard,.mf,.slot,.wbox,.cofield,.cosample,.cocheck,.two,.row2) { min-width:0; overflow-wrap:anywhere; }
-.course-folio :is(.opt,.mt,.tok,.sg,.scard,.slot,.field,.cofield) { max-width:100%; }
-.course-folio :is(.cofield,.field) { width:100%; }
-.course-folio .reading { padding:clamp(12px,2vw,22px); border:1px solid var(--ecd-border); border-radius:10px; box-shadow:none; }
-.course-folio :is(.mission,.cardsbox,.cosample,.scard,.answer-line,.mf) { box-shadow:none; border-radius:10px; }
-.course-folio .mission > .lbl { color:color-mix(in srgb,var(--sun) 36%,var(--ink)); }
-.course-folio .msg.t2:not(.on) .who { color:color-mix(in srgb,var(--good) 66%,var(--ink)); }
-.course-folio .reading > .row { flex-wrap:wrap; }
-.course-folio :is(.cmp-head,.cmp-text,.cmp-label,.pair,.pairs,.cards,.sent,.exw,.tb,.cond,.tbl th,.tbl td) { min-width:0; overflow-wrap:anywhere; }
-.course-folio .tbl { max-width:100%; }
-.course-folio .tbl table { table-layout:fixed; }
-.course-folio .tbl td { overflow-wrap:anywhere; }
-.course-folio .tbl :is(img,button) { max-width:100%; }
-.course-folio .ptop .pctx-b { max-width:100%; }
-/* Source and response form one composition. On narrow containers, retain their
-   original DOM order and stack, regardless of the viewport or surrounding shell. */
-.course-folio .prompt:has(> .srcbox) { display:grid; grid-template-columns:minmax(0,1fr); }
-.course-folio .prompt:has(> .srcbox) > * { grid-column:auto; grid-row:auto; position:static; }
-.course-folio .opts.grid2 { grid-template-columns:minmax(0,1fr); }
-@container course-folio (min-width:700px) {
-  .course-folio .opts.grid2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .course-folio .prompt:has(> .srcbox) { grid-template-columns:minmax(0,1fr) minmax(0,42%); align-items:start; column-gap:20px; }
-  .course-folio .prompt:has(> .srcbox) > .srcbox { grid-column:2; grid-row:1/span 8; }
-  .course-folio .prompt:has(> .srcbox) > :not(.srcbox) { grid-column:1; }
-}
-@container course-folio (max-width:430px) {
-  .course-folio .cmp.small .cmp-row { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .course-folio .cmp.small .cmp-row.n1 { grid-template-columns:minmax(0,1fr); }
-  .course-folio .cmp.big .cmp-row.hasex { grid-template-columns:minmax(0,1fr); }
-  .course-folio .sgroups { grid-template-columns:repeat(2,minmax(0,1fr)); }
-}
-.course-folio.result { max-width:840px; gap:20px; padding-block:32px; min-width:0; }
-.course-folio.result .panel { border-radius:10px; box-shadow:none; padding:clamp(14px,3vw,24px); }
-.course-folio.result .medal { font-size:48px; }
-.course-folio.result .cell { border-radius:8px; min-width:0; overflow-wrap:anywhere; }
-.course-folio.result .cell b { font-size:clamp(17px,3vw,24px); }
-.course-folio.result h2 { text-wrap:pretty; font-size:clamp(22px,3vw,30px); }
-@media (max-width:420px) {
-  .course-folio .cmp.small .cmp-row.n3 { grid-template-columns:repeat(2,minmax(0,1fr)); }
-}
-@media (max-height:700px) {
-  .course-folio .pbody .wrap { padding-block:14px 20px; gap:12px; }
-  .course-folio .ptop .wrap { padding-block:4px; }
-}
-@media (hover:hover) {
-  .course-folio :is(.opt,.mt):not(:disabled):hover { border-color:var(--accent); }
-  .course-folio .btn:not(:disabled):hover { filter:brightness(.96); }
-}
-@media (prefers-reduced-motion:no-preference) {
-  .course-folio .fb h3 { animation:folio-appear .16s ease-out both; }
-  .course-folio :is(.opt,.btn) { transition:transform .12s ease-out; }
-}
-@keyframes folio-appear { from { transform:translateY(3px); opacity:.72; } to { transform:translateY(0); opacity:1; } }
-@media (prefers-reduced-motion:reduce) {
-  .course-folio .btn:active:not(:disabled) { transform:none; }
-}
-
-/* Academia: reading, listening and recall */
-.player[data-academy-player] .ptop { background:var(--surface); border-bottom:1px solid var(--line); }
-.player[data-academy-player] .ptop :is(.x,.pctx-b) { color:var(--ink); }
-.player[data-academy-player] .ptop .pgoal { color:var(--muted); }
-.player[data-academy-player] .ptop :focus-visible { outline-color:var(--accent); }
-.player[data-academy-player] .ptop .bar { background:var(--sunken); height:7px; border-radius:10px; }
-.player[data-academy-player] .ptop .bar i { background:var(--accent); }
-.player[data-academy-player] .pcount { font-weight:800; color:var(--accent); }
-.player[data-academy-player] .pbody .wrap { padding-top:18px; }
-.player[data-academy-player] .kicker { color:var(--accent); font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.08em; }
-.player[data-academy-player] .wcard { border:1px solid var(--line); border-radius:22px; background:var(--surface); padding:clamp(16px,3vw,28px); box-shadow:0 8px 24px #152d6009; }
-.player[data-academy-player] .wcard .word { font-size:clamp(24px,4vw,36px); color:var(--ink); line-height:1.2; }
-.player[data-academy-player] .wcard .sec:not(.trap) { background:var(--accent-soft); padding:16px; border-radius:14px; }
-.player[data-academy-player] .wcard .sec [lang=es] { font-weight:800; font-size:18px; }
-.player[data-academy-player] .aud button { border-radius:24px; min-height:44px; }
-.player[data-academy-player] .ac-translation { border-block:1px solid var(--line); padding:0; }
-.player[data-academy-player] .ac-translation summary { font-size:14px; cursor:pointer; font-weight:800; color:var(--accent); display:flex; align-items:center; justify-content:space-between; min-height:44px; }
-.ac-translation summary::after { content:"+"; font-size:22px; }
-.ac-translation[open] summary::after { content:"−"; }
-.player[data-academy-player] .wcard .ac-translation .tr { border:none; padding:0 0 12px; }
-.player[data-academy-player] .theory .rule { border-radius:16px; border:none; background:var(--accent-soft); padding:18px; }
-.player[data-academy-player] .theory .tbl { border-radius:16px; background:var(--surface); border:1px solid var(--line); }
-.player[data-academy-player] .tbl caption { padding:14px; background:var(--accent-soft); color:var(--ink); text-align:left; font-weight:800; }
-.ac-practice,.ac-form,.ac-line { border:0; background:none; color:var(--accent); min-height:44px; padding:3px 6px; font-weight:800; }
-.ac-form { text-align:left; padding:0; color:var(--ink); width:100%; }
-.ac-form strong { color:var(--accent); font-weight:900; }
-.ac-form[aria-expanded=false]::after { content:"••••"; letter-spacing:.15em; color:var(--accent); }
-.ac-form:hover { text-decoration:underline; }
-.ac-practice { display:block; font-size:14px; padding-inline:0; }
-.player[data-academy-player] .dlg-lines { gap:14px; }
-.player[data-academy-player] .msg .bubble { padding:11px 14px; border-radius:4px 18px 18px; background:var(--surface); }
-.player[data-academy-player] .msg.r .bubble { border-radius:18px 4px 18px 18px; background:var(--accent-soft); }
-.player[data-academy-player] .msg .bubble .es { font-size:17px; line-height:1.45; }
-.player[data-academy-player] .msg .bubble small { margin-top:7px; }
-.ac-line { display:none; grid-column:1/-1; justify-self:start; font-size:13px; margin:2px 0 -7px; padding-inline:0; }
-.hide-tr .ac-line,.hide-tr .bubble.ac-translated small { display:block; }
-.player[data-academy-player] .opt { box-shadow:none; border-radius:15px; }
-.player[data-academy-player] .opt .k { border-radius:50%; }
-.player[data-academy-player] .pfoot .btn { border-radius:24px; box-shadow:none; }
-.result[data-academy-result] .cells { background:var(--accent-soft); border-radius:18px; padding:14px 0; }
-.result[data-academy-result] .cell { border:none; background:transparent; }
-.result[data-academy-result] .goal { border-radius:16px; background:var(--good-soft); border:0; }
-.result[data-academy-result] .btn { border-radius:24px; }
-@media(max-width:400px) {
-  .player[data-academy-player] .wcard .wpic { width:76px; height:76px; }
-}

@@ -119,6 +119,34 @@ test('ECD stage 7.3 folio includes all displayed A0/A1 lessons and results, not 
   }
 });
 
+test('lesson screen is split into task and answer, and explanations keep all their text', () => {
+  const run = context(site, {speech: true});
+  const lost = J(run, `(() => {
+    const words = h => h.replace(/<span class="(lbl|ttl[^"]*)">.*?<\\/span>/g, " ").replace(/<[^>]*>/g, " ").match(/[\\p{L}\\d]+/gu) || [];
+    const out = [];
+    LESSONS.forEach(L => { P.done[L.id] = {stars: 3}; });
+    LESSONS.forEach((L, li) => { startLesson(li); for (const st of S.steps.filter(s => s.type === "theory")) {
+      const html = theoryStage(st.blocks), have = {};
+      if (!html.startsWith('<div class="prompt"><span class="kicker">')) out.push([L.id, "нет верхней части"]);
+      for (const w of words(html)) have[w] = (have[w] || 0) + 1;
+      const miss = words(theoryHTML(st.blocks)).filter(w => !have[w] || have[w]-- <= 0);
+      if (miss.length) out.push([L.id, miss.slice(0, 5)]);
+    } });
+    return out;
+  })()`);
+  assert.deepEqual(lost, []);
+  run(`startLesson(${idx(run, 'saludos/vocab1')})`);
+  for (const type of ['word', 'theory', 'mc', 'match', 'build', 'write', 'sort']) {
+    const at = run(`S.steps.findIndex(s => s.type === ${JSON.stringify(type)})`);
+    assert.ok(at >= 0, type);
+    run(`S.at = ${at}; S.state = null`);
+    const html = run('playerView()');
+    assert.match(html, new RegExp(`data-lesson-view="${type}"`));
+    assert.match(html, /class="prompt">[\s\S]*class="answers">/, type);
+    assert.match(html, /data-ctx aria-expanded="(true|false)"/);
+  }
+});
+
 test('ECD course map keeps lesson order, indices, and access, with scoped topic navigation', () => {
   const run = context(site);
   for (const level of ['A0','A1','A2']) {

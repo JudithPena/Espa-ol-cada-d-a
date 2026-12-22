@@ -5,7 +5,7 @@ import json
 ROOT = Path(__file__).resolve().parent.parent / "content" / "grammar-reference"
 # Записываем примеры, инфинитивы и самые нужные формы; остальные формы читает голос браузера.
 # Число записей проверяет tests/test_grammar_reference.py.
-FULL_AUDIO_TENSES = ("presente", "perfecto", "indefinido", "imperfecto")
+FULL_AUDIO_TENSES = ("presente", "perfecto", "indefinido", "imperfecto", "futuro")
 
 
 def group_verbs(verbs: dict, spec: dict) -> list[str]:
@@ -85,6 +85,8 @@ def reference_form(data, verb, tense, person):
     if tense == 'perfecto':
         part = spec.get('part', stem + ('ado' if ending == 'ar' else 'ido'))
         return prefix + data['verbs']['haber-aux']['presente'][person] + ' ' + part
+    if tense == 'futuro':  # окончание прибавляем к целому глаголу или к особой основе fut
+        return prefix + spec.get('fut', stem + ending) + data['regularEndings'][tense][ending][person]
     if tense in spec:
         return prefix + spec[tense][person]
     return prefix + stem + data['regularEndings'][tense][ending][person]
@@ -142,6 +144,8 @@ def reference_audio_texts(data, include_curated=False):
         else:
             texts.add(reference_form(data, verb, 'presente', 0))
             # Обычную форму на él читает голос браузера.
+            if 'fut' in spec:
+                texts.add(reference_form(data, verb, 'futuro', 0))
             if 'indefinido' in spec:
                 texts.add(reference_form(data, verb, 'indefinido', 2))
     # Exact existing human/curated recordings are published via split_site instead.

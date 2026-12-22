@@ -16,14 +16,14 @@ function placementResult({ scope, score, passed, review }) {
   const label = scope.whole ? "Уровень " : "Тема ";
   const next = LESSONS.findIndex((_, i) => i > scope.targets.at(-1) && !isDone(i));
   return `<div class="wrap result">
-    <span class="eyebrow">${label}${scope.whole ? scope.key : topicNumber(scope.units[0])} · Проверка знаний</span>
+    <div class="rtop"><span class="eyebrow">${label}${scope.whole ? scope.key : topicNumber(scope.units[0])} · Проверка знаний</span>
     <h2>${passed ? "Тест сдан" : "Попробуйте ещё раз"}</h2>
     <p class="verdict">${Number((score * 100).toFixed(1))} % · нужно ${PASS * 100} %</p>
-    <p>${passed ? (scope.whole ? "Уровень зачтён по тесту. Экзамен и аудирование можно подтвердить отдельно." : "Уроки зачтены. Их можно пройти в любое время.") : "Прогресс не изменился. Можно повторить материал или пересдать тест."}</p>
+    <p>${passed ? (scope.whole ? "Уровень зачтён по тесту. Экзамен и аудирование можно подтвердить отдельно." : "Уроки зачтены. Их можно пройти в любое время.") : "Прогресс не изменился. Можно повторить материал или пересдать тест."}</p></div><div class="rbody">
     ${passed && next >= 0 && isOpen(next) ? `<button class="btn wide" data-lesson="${next}">Продолжить ${levelOf(next)} · ${esc(LESSONS[next].title)}</button>` : ""}
     ${!passed ? `<button class="btn wide" data-placement="${scope.key}">Пересдать тест</button>` : ""}
     <button class="btn ghost wide" data-placement-map="${scope.units[0]}">На карту ${scope.level}</button>
-    ${review.length ? `<h3>Что повторить</h3>${review.map(n => `<button class="btn ghost wide" data-placement-map="${n}">${topicNumber(n)}. ${esc(COURSE.units.find(u => u.number === n).title)}</button>`).join("")}` : ""}
+    ${review.length ? `<h3>Что повторить</h3>${review.map(n => `<button class="btn ghost wide" data-placement-map="${n}">${topicNumber(n)}. ${esc(COURSE.units.find(u => u.number === n).title)}</button>`).join("")}` : ""}</div>
   </div>`;
 }
 
@@ -203,13 +203,15 @@ const compareHTML = b => `<div class="cmp ${b.style === "small" ? "small" : "big
 // Пункты с эмодзи — шкала: значок на линии, мысль и плитки примеров рядом.
 const stepsHTML = st => `<ol class="tline">${st.map(c => `<li${c.icon ? "" : ' class="noicon"'}><span class="ti" aria-hidden="true">${c.icon ? esc(c.icon) : ""}</span><div class="tb">${c.html ? `<span>${c.html}</span>` : ""}${pairsHTML(c.pairs)}${exChips(c.ex)}</div></li>`).join("")}</ol>`;
 function blockHTML(b) {
-  const box = (cls, lbl, html) => `<div class="box ${cls}"><span class="lbl">${lbl}</span>${html}</div>`;
+  // titled: подпись или название блока уже стоит в верхней части экрана (theoryStage).
+  const lbl = text => b.titled ? "" : `<span class="lbl">${text}</span>`;
+  const box = (cls, text, html) => `<div class="box ${cls}">${lbl(text)}${html}</div>`;
   switch (b.t) {
     case "text": return b.items ? stepsOl(b.items) : b.cards ? cardsHTML(b.cards) : `<p>${b.html}</p>`;
     case "header": return `<h3>${b.html}</h3>`;
     case "rule": return b.items ? box("rule", "Правило", stepsOl(b.items)) : box("rule", "Правило", b.html);
-    case "tip": return b.items ? `<div class="cardsbox tip"><span class="lbl">💡 Подсказка</span>${stepsOl(b.items)}</div>` : b.cards ? `<div class="cardsbox tip"><span class="lbl">💡 Подсказка</span>${cardsHTML(b.cards)}</div>` : box("tip", "Подсказка", b.html);
-    case "note": return b.items ? `<div class="cardsbox"><span class="lbl">👀 Обратите внимание</span>${stepsOl(b.items)}</div>` : b.cards ? `<div class="cardsbox"><span class="lbl">👀 Обратите внимание</span>${cardsHTML(b.cards)}</div>` : box("note", "Обратите внимание", b.html);
+    case "tip": return b.items ? `<div class="cardsbox tip">${lbl("💡 Подсказка")}${stepsOl(b.items)}</div>` : b.cards ? `<div class="cardsbox tip">${lbl("💡 Подсказка")}${cardsHTML(b.cards)}</div>` : box("tip", "Подсказка", b.html);
+    case "note": return b.items ? `<div class="cardsbox">${lbl("👀 Обратите внимание")}${stepsOl(b.items)}</div>` : b.cards ? `<div class="cardsbox">${lbl("👀 Обратите внимание")}${cardsHTML(b.cards)}</div>` : box("note", "Обратите внимание", b.html);
     case "latam": return box("latam", "🌎 В Латинской Америке", b.html);
     case "culture": return box("culture", "Культура", b.html);
     case "task": return box("task", "Задание", b.html);
@@ -229,14 +231,14 @@ function blockHTML(b) {
       return `<div class="tbl"><table><caption>${b.title || `${esc(b.verb)}${b.ru ? " — " + b.ru : ""}`}${practice ? '<button class="ac-practice" data-practice>Скрыть формы</button>' : ""}</caption>${b.forms.map((f, k) => `<tr><td class="muted">${who[k]}</td><td class="es">${form(f)}</td><td style="width:44px">${playBtn(f)}</td></tr>`).join("")}</table></div>`;
     }
     case "dialogue": return dialogueHTML(b);
-    case "reading": return `<div class="reading hide-tr" data-dlg><div class="row"><span class="ttl es">${b.title || "Текст"}</span>
+    case "reading": return `<div class="reading hide-tr" data-dlg><div class="row">${b.titled ? "" : `<span class="ttl es">${b.title || "Текст"}</span>`}
         <span class="row" style="gap:8px">${playBtn(b.say)}<button class="btn ghost sm" data-toggle-tr>Перевод</button></span></div>
         <div class="text">${b.html}</div>${b.tr ? `<div class="tr">${b.tr}</div>` : ""}</div>`;
   }
   return "";
 }
 
-// Карточка слова: картинка (рядом или над словом — по типу слова) или значок, слово, транскрипция, «Слушать» и
+// Карточка слова: картинка или значок (wordArt — в верхней части экрана), слово, транскрипция, «Слушать» и
 // «Медленно», перевод. «На заметку» — только важное (noteMain), остальное свёрнуто в «Подробнее» (noteMore).
 // ECD 2.0: only real A0/A1 lessons and their results; other study modes retain their UI.
 function courseFolio(session = S) {
@@ -255,18 +257,13 @@ function questionPic(es) {
   return courseFolio() && w?.img ? folioArtwork(w.img, "qpic") : wordPic(es);
 }
 
+const wordArt = w => w.img ? folioArtwork(w.img, "pic", w.es) : `<span class="emo" aria-hidden="true">${esc(w.emoji)}</span>`;
 function wordCard(w) {
-  const compact = w.img && !w.imgBig && ["noun", "adj", "word", "num"].includes(w.pos) && w.es.length <= 20;
-  const kind = !w.img ? "emo" : compact ? "compact" : "big";
   const more = w.noteMore || [];
   const pilot = courseFolio();
-  const artwork = cls => folioArtwork(w.img, cls, w.es);
-  return `<div class="wcard ${kind}">
-    ${kind === "big" ? artwork("pic") : ""}
-    <div class="whead">${kind === "compact" ? artwork("wpic") : kind === "emo" ? `<span class="emo" aria-hidden="true">${esc(w.emoji)}</span>` : ""}
-      <div class="wbody"><span class="word${w.es.length > 18 ? " long" : ""}">${esc(w.es).replace(/\//g, "/<wbr>")}</span>${w.pron ? `<span class="pron">[${esc(w.pron)}]</span>` : ""}
-      </div></div>
-    ${canSay(w.say) ? `<div class="aud"><button data-say="${esc(w.say)}" aria-label="${pilot ? "Слушать — послушать" : "Послушать"}">▶ Слушать</button><button data-slow data-say="${esc(w.say)}" aria-label="${pilot ? "Медленно — послушать медленно" : "Послушать медленно"}">🐢 Медленно</button></div>` : ""}
+  return `<div class="wcard">
+    <div class="wbody"><span class="word${w.es.length > 18 ? " long" : ""}">${esc(w.es).replace(/\//g, "/<wbr>")}</span>${w.pron ? `<span class="pron">[${esc(w.pron)}]</span>` : ""}</div>
+    ${canSay(w.say) ? `<div class="aud"><button data-say="${esc(w.say)}" aria-label="${pilot ? "Слушать — послушать" : "Послушать"}">▶ Слушать</button><button data-slow data-say="${esc(w.say)}" aria-label="${pilot ? "Медленно — послушать медленно" : "Послушать медленно"}">Медленно</button></div>` : ""}
     ${S?.kind === "lesson" ? `<details class="ac-translation" open><summary>Перевод</summary><div class="tr">${esc(w.ru)}</div></details>` : `<div class="tr">${esc(w.ru)}</div>`}
     ${w.ex?.length ? `<div class="sec"><b>Пример</b><div lang="es">${esc(w.ex[0][0])}</div><div>${esc(w.ex[0][1])}</div></div>` : ""}
     ${w.noteMain ? `<div class="sec trap"><b>На заметку</b><div>${w.noteMain}</div></div>` : ""}
@@ -274,20 +271,50 @@ function wordCard(w) {
   </div>`;
 }
 
+// Экран урока — две части: сверху задание (.prompt), под ним ответ или объяснение (.answers). На телефоне и планшете
+// верхняя часть — тёмная сцена, на компьютере обе части лежат на одной карточке (styles/lesson_stage.css).
+const stage = (ask, body = "") => `<div class="prompt">${ask}</div>${body ? `<div class="answers">${body}</div>` : ""}`;
+
+// Объяснение: в верхнюю часть уходят подпись, название и короткая вводная фраза, остальное остаётся ниже.
+const THEORY_LABELS = { rule: "Правило", tip: "Подсказка", note: "Обратите внимание", culture: "Культура", dialogue: "Разговор", reading: "Чтение",
+  mission: "Миссия", cando: "Теперь вы умеете", examples: "Примеры", conjugation: "Формы глагола" };
+function theoryStage(blocks) {
+  let [b, ...rest] = blocks, title = "", lead = "";
+  const plainText = h => String(h || "").replace(/<[^>]*>/g, ""), plain = h => plainText(h).length;
+  const later = !["dialogue", "reading"].includes(b.t) && ["text", "header"].includes(b.t) ? rest.find(x => ["dialogue", "reading"].includes(x.t)) : null;
+  const label = THEORY_LABELS[(later || (b.t === "header" && rest[0]) || b).t] || "Объяснение";
+  if (b.t === "header") { title = b.html; b = null; }
+  else if (b.t === "mission") { title = b.title || ""; lead = b.html; b = null; }
+  else if (b.title && ["dialogue", "reading", "table", "compare", "examples"].includes(b.t) && !(b.t === "dialogue" && rest.some(x => x.t === "dialogue"))) {
+    title = b.title; b = b.t === "dialogue" ? { ...b, titled: true } : { ...b, title: "", titled: true };
+  } else if (["text", "tip", "note", "rule"].includes(b.t) && !b.items) {
+    // Соседние фразы без примеров держим вместе: абзац урока разбит на карточки по предложениям.
+    const cards = [...(b.cards || [b])];
+    while (cards[0]?.html && !cards[0].pairs?.length && !cards[0].ex?.length && plain(lead) + plain(cards[0].html) <= 190) {
+      const next = cards.shift().html, stop = lead && /[\p{L}\d»)]$/u.test(plainText(lead)) && /^[«"¿¡]?\p{Lu}/u.test(plainText(next));
+      lead += `${stop ? "." : ""}${lead ? " " : ""}${next}`;
+    }
+    if (lead) b = cards.length ? { ...b, cards } : null;
+  }
+  const own = b && THEORY_LABELS[b.t] === label && !["dialogue", "reading"].includes(b.t);
+  const body = b || rest.length ? theoryHTML([...(b ? [own ? { ...b, titled: true } : b] : []), ...rest]) : "";
+  return stage(`<span class="kicker">${label}</span>${title ? `<h2>${title}</h2>` : ""}${lead ? `<div class="theory slead"><p>${lead}</p></div>` : ""}`, body);
+}
+
 function stepBody(st) {
   const L = S.kind === "lesson" ? LESSONS[S.li] : null;
   switch (st.type) {
     case "intro": {
-      return `<span class="kicker">Урок ${lessonNumber(L)} · Тема ${topicNumber(L.unit)}</span><h2>${esc(L.title)}</h2>
-        <div class="theory leadin">${st.lead.map(blockHTML).join("")}</div>`;
+      return stage(`<span class="kicker">Урок ${lessonNumber(L)} · Тема ${topicNumber(L.unit)}</span><h2>${esc(L.title)}</h2>`,
+        `<div class="theory leadin">${st.lead.map(blockHTML).join("")}</div>`);
     }
-    case "word": return `<span class="kicker">Новое слово${st.portionSize>1?` · ${st.within} из ${st.portionSize}`:""}</span>${wordCard(st.word)}`;
-    case "theory": return theoryHTML(st.blocks);
+    case "word": return stage(wordArt(st.word), `<span class="kicker">Новое слово${st.portionSize>1?` · ${st.within} из ${st.portionSize}`:""}</span>${wordCard(st.word)}`);
+    case "theory": return theoryStage(st.blocks);
     case "mc": {
       const s = S.state, locked = s.result ? "locked" : "";
       let prompt;
-      if (st.mode === "quiz") prompt = `${srcPanel(st)}<span class="kicker">Тест</span><div class="q" style="font-family:var(--body);font-weight:700;font-size:20px">${esc(st.q)}</div>`;
-      else if (st.mode === "ex") prompt = `<span class="kicker">${st.title || "Упражнение"}</span><div class="q" style="font-family:var(--body);font-weight:700;font-size:20px">${st.q}</div>`;
+      if (st.mode === "quiz") prompt = `${srcPanel(st)}<span class="kicker">Тест</span><div class="q qtext">${esc(st.q)}</div>`;
+      else if (st.mode === "ex") prompt = `<span class="kicker">${st.title || "Упражнение"}</span><div class="q qtext">${st.q}</div>`;
       else if (st.mode === "rec") prompt = `<span class="kicker">Что значит</span><div class="q"><span>${esc(st.word.emoji)} ${esc(st.word.es)}</span>${playBtn(st.say)}</div>`;
       else if (st.mode === "prod") prompt = `<span class="kicker">Как по-испански</span><div class="q">${esc(st.word.ru)}</div>`;
       else if (st.mode === "choose") prompt = `${srcPanel(st)}${kickerOf(st, st.say ? "Послушайте и выберите" : st.lines?.length ? "Что ответить?" : "Выберите ответ")}
@@ -295,70 +322,68 @@ function stepBody(st) {
         ${st.say ? listenHTML(st.say) : ""}
         ${st.q && !st.lines?.length ? `<div class="q qtext">${st.q}</div>` : ""}`;
       else prompt = `<span class="kicker">Послушайте и выберите</span><div class="listen"><div class="row2">${playBtn(st.say, "big")}${slowBtn(st.say)}</div></div>`;
-      if (st.mode === "choose" && st.say && !audioOK(st) && !s.result) return `<div class="prompt">${prompt}</div>`;   // без звука варианты не показываем: угадывать нечего
-      const long = (st.plain || st.options).some(o => o.length > 24);
-      return `<div class="prompt">${prompt}</div>
-        <div class="opts ${long ? "" : "grid2"} ${locked}" role="group">${st.options.map((o, k) => {
+      if (st.mode === "choose" && st.say && !audioOK(st) && !s.result) return stage(prompt);   // без звука варианты не показываем: угадывать нечего
+      // Колонки — только когда ряд выходит полным: три коротких варианта в ряд, два или четыре — парами.
+      const n = st.options.length, len = Math.max(...(st.plain || st.options).map(o => o.length));
+      const cols = n === 3 && len <= 14 ? "grid3" : n % 2 === 0 && len <= 24 ? "grid2" : "";
+      return stage(prompt, `<div class="opts ${cols} ${locked}" role="group">${st.options.map((o, k) => {
           let cls = "";
           if (s.result) cls = k === st.correct ? "right" : k === s.pick ? "wrong" : "";
           const mark = s.result && k === st.correct ? "✓" : s.result && k === s.pick ? "✗" : k + 1;
           return `<button class="opt ${cls}" data-opt="${k}" aria-pressed="${s.pick === k}" ${s.result ? "disabled" : ""}><span class="k">${mark}</span><span>${st.html ? o : esc(o)}</span></button>`;
-        }).join("")}</div>`;
+        }).join("")}</div>`);
     }
     case "build": {
       const s = S.state;
-      return `<div class="prompt">${srcPanel(st)}${kickerOf(st, "Соберите фразу")}${convHTML(st)}<div class="q" style="font-size:19px">${st.task || esc(st.ru)}</div></div>
-        <div class="answer-line">${(s.cands?.[0] || tokens(st)).slice(0, s.n).map(w => `<span class="tok">${esc(w)}</span>`).join("")}</div>
-        <div class="bank">${s.tiles.map((t, k) => `<button class="tok ${s.used[k] ? "used" : ""} ${s.flash === k ? "bad" : ""} ${s.hint === k ? "hint" : ""}" data-pick="${k}" ${s.result || s.used[k] ? "disabled" : ""}>${esc(t)}</button>`).join("")}</div>`;
+      return stage(`${srcPanel(st)}${kickerOf(st, "Соберите фразу")}${convHTML(st)}<div class="q qtext">${st.task || esc(st.ru)}</div>`,
+        `<div class="answer-line">${(s.cands?.[0] || tokens(st)).slice(0, s.n).map(w => `<span class="tok">${esc(w)}</span>`).join("")}</div>
+        <div class="bank">${s.tiles.map((t, k) => `<button class="tok ${s.used[k] ? "used" : ""} ${s.flash === k ? "bad" : ""} ${s.hint === k ? "hint" : ""}" data-pick="${k}" ${s.result || s.used[k] ? "disabled" : ""}>${esc(t)}</button>`).join("")}</div>`);
     }
     case "mf":
-      if (!st.noaudioUsed && !audioOK(st) && !S.state.result) return `<div class="prompt"><span class="kicker">Мастер фраз</span>${listenHTML(st.es)}</div>`;
-      return `<div class="prompt"><span class="kicker">${st.noaudioUsed ? "🔇 Без звука · " : ""}Мастер фраз</span>${st.noaudioUsed ? `<div class="q qtext">Соберите по-испански: ${esc(st.ru)}</div>` : ""}</div>
-        ${st.noaudioUsed ? "" : `<div class="listen"><div class="row2">${playBtn(st.es, "big")}${slowBtn(st.es)}</div></div>`}
-        ${mfSlots(st, S.state)}
-        ${S.state.result ? "" : `<input class="field letter" id="letter" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Первая буква слова" aria-label="Первая буква следующего слова">`}`;
+      if (!st.noaudioUsed && !audioOK(st) && !S.state.result) return stage(`<span class="kicker">Мастер фраз</span>${listenHTML(st.es)}`);
+      return stage(`<span class="kicker">${st.noaudioUsed ? "🔇 Без звука · " : ""}Мастер фраз</span>${st.noaudioUsed ? `<div class="q qtext">Соберите по-испански: ${esc(st.ru)}</div>` : `<div class="listen"><div class="row2">${playBtn(st.es, "big")}${slowBtn(st.es)}</div></div>`}`,
+        `${mfSlots(st, S.state)}
+        ${S.state.result ? "" : `<input class="field letter" id="letter" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Первая буква слова" aria-label="Первая буква следующего слова">`}`);
     case "write": {
       const s = S.state, done = !!s.result, cls = done ? (s.result === "good" ? "right" : ["helped", "partial"].includes(s.result) ? "almost" : "wrong") : s.flash ? "wrong" : "";
       const chars = ["á", "é", "í", "ó", "ú", "ü", "ñ"];
       const head = `${srcPanel(st)}${kickerOf(st, st.say ? "Послушайте и напишите" : "Напишите")}${st.img ? questionPic(st.img) : ""}${convHTML(st)}
           ${st.say ? listenHTML(st.say) : ""}
           ${st.q ? `<div class="q qtext">${st.q}</div>` : ""}`;
-      if (st.say && !audioOK(st) && !done) return `<div class="prompt">${head}</div>`;
-      return `<div class="prompt">${head}</div>
-        <div class="wbox"><input class="field wfield ${cls}" id="wans" type="text" value="${esc(s.value || "")}" ${done ? "disabled" : ""}
+      if (st.say && !audioOK(st) && !done) return stage(head);
+      return stage(head, `<div class="wbox"><input class="field wfield ${cls}" id="wans" type="text" value="${esc(s.value || "")}" ${done ? "disabled" : ""}
             autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="es" enterkeyhint="done"
             ${st.as ? `inputmode="${{ phone: "tel", number: "numeric" }[st.as] || "decimal"}"` : ""}
             placeholder="${esc(st.format || "Ответ")}" aria-label="${esc(st.format || "Ответ")}">
           ${done || !st.chars ? "" : `<div class="chars" role="group" aria-label="Испанские буквы">${chars.map(c => `<button type="button" data-wchar="${c}" aria-label="Вставить ${c}">${c}</button>`).join("")}</div>`}
           ${s.why && !done ? `<div class="wwhy" role="status">${whyHTML(s.why)} Попробуйте ещё раз.</div>${ruleHTML(st)}` : ""}
-          ${done ? "" : writeHintHTML(st, s)}</div>`;
+          ${done ? "" : writeHintHTML(st, s)}</div>`);
     }
     case "match": {
       const s = S.state, cell = (side, k) => {
         const p = st.pairs[k], ok = s.done.includes(k), sel = s.sel?.side === side && s.sel.k === k, bad = s.bad && s.bad[side] === k;
         return `<button class="mt${ok ? " ok" : ""}${bad ? " bad" : ""}" data-m="${side}:${k}" aria-pressed="${sel}" ${ok || s.result ? "disabled" : ""}>${ok ? "✓ " : bad ? "✗ " : ""}${esc(p[side === "l" ? 0 : 1])}</button>`;
       };
-      return `<div class="prompt">${srcPanel(st)}${kickerOf(st, "Соедините пары")}</div>
-        <div class="match"><div class="mcol">${s.left.map(k => cell("l", k)).join("")}</div><div class="mcol">${s.right.map(k => cell("r", k)).join("")}</div></div>`;
+      return stage(`${srcPanel(st)}${kickerOf(st, "Соедините пары")}`, `<div class="match"><div class="mcol">${s.left.map(k => cell("l", k)).join("")}</div><div class="mcol">${s.right.map(k => cell("r", k)).join("")}</div></div>`);
     }
     case "sort": {
       const s = S.state, cur = s.order[s.k];
-      return `<div class="prompt">${srcPanel(st)}${kickerOf(st, "Распределите по группам")}</div>
-        ${cur && !s.result ? `<div class="scard"><span>${esc(cur[0][0])}</span>${cur[0][1] && canSay(cur[0][1]) ? playBtn(cur[0][1]) : ""}</div><div class="scount" role="status">${s.k + 1} из ${s.order.length}${s.flash != null ? " · ✗ не в эту группу" : ""}</div>` : ""}
-        <div class="sgroups">${st.groups.map(([name], g) => `<button class="sg${s.flash === g ? " bad" : ""}${s.hint === g ? " hint" : ""}" data-sg="${g}" ${s.result ? "disabled" : ""}>
-          <b>${name}${s.hint === g ? " 👈" : ""}</b><span class="sg-items">${s.placed[g].map(x => `<i>${esc(x)}</i>`).join("")}</span></button>`).join("")}</div>`;
+      return stage(`${srcPanel(st)}${kickerOf(st, "Распределите по группам")}
+        ${cur && !s.result ? `<div class="scard"><span>${esc(cur[0][0])}</span>${cur[0][1] && canSay(cur[0][1]) ? playBtn(cur[0][1]) : ""}</div><div class="scount" role="status">${s.k + 1} из ${s.order.length}${s.flash != null ? " · ✗ не в эту группу" : ""}</div>` : ""}`,
+        `<div class="sgroups">${st.groups.map(([name], g) => `<button class="sg${s.flash === g ? " bad" : ""}${s.hint === g ? " hint" : ""}" data-sg="${g}" ${s.result ? "disabled" : ""}>
+          <b>${name}${s.hint === g ? " 👈" : ""}</b><span class="sg-items">${s.placed[g].map(x => `<i>${esc(x)}</i>`).join("")}</span></button>`).join("")}</div>`);
     }
     case "compose":
-      return `<div class="prompt">${srcPanel(st)}${kickerOf(st, "Напишите своими словами")}${convHTML(st)}${st.q ? `<div class="q qtext">${st.q}</div>` : ""}</div>${composeHTML(st)}`;
+      return stage(`${srcPanel(st)}${kickerOf(st, "Напишите своими словами")}${convHTML(st)}${st.q ? `<div class="q qtext">${st.q}</div>` : ""}`, composeHTML(st));
     case "chatlog":
-      return `<div class="prompt"><span class="kicker">💬 ${st.chat.title || "Разговор"} · весь разговор</span></div>${convHTML(st, true)}
-        <p class="muted">Прочитайте разговор целиком. ${(S.chats?.[st.chat.id] || []).some(r => r?.model) ? "Там, где ответ не получился, стоит образец." : "Все ответы — ваши."}</p>`;
+      return stage(`<span class="kicker">💬 ${st.chat.title || "Разговор"} · весь разговор</span>
+        <p class="muted">Прочитайте разговор целиком. ${(S.chats?.[st.chat.id] || []).some(r => r?.model) ? "Там, где ответ не получился, стоит образец." : "Все ответы — ваши."}</p>`, convHTML(st, true));
     case "deferred":
-      return `<div class="prompt"><span class="kicker">🔇 Без звука</span><div class="q qtext">Это задание проверяет понимание на слух. Оно отложено до звука и в итог урока не входит.</div></div>
-        <button class="btn ghost wide" data-audio-on>🔊 Звук снова есть</button>`;
+      return stage(`<span class="kicker">🔇 Без звука</span><div class="q qtext">Это задание проверяет понимание на слух. Оно отложено до звука и в итог урока не входит.</div>`,
+        `<button class="btn ghost wide" data-audio-on>🔊 Звук снова есть</button>`);
     case "task":
-      return `<div class="prompt"><span class="kicker">${st.title ? st.title : "Упражнение"}</span><div class="q" style="font-family:var(--body);font-weight:700;font-size:20px">${st.q}</div></div>
-        ${st.a ? `<div class="box"><span class="lbl">Ответ</span><span class="spoiler" role="button" tabindex="0">${st.a}</span></div>` : ""}`;
+      return stage(`<span class="kicker">${st.title ? st.title : "Упражнение"}</span><div class="q qtext">${st.q}</div>`,
+        st.a ? `<div class="box"><span class="lbl">Ответ</span><span class="spoiler" role="button" tabindex="0">${st.a}</span></div>` : "");
   }
   return "";
 }
@@ -501,14 +526,16 @@ function playerView() {
   }
   const L = S.kind === "lesson" ? LESSONS[S.li] : null;
   // Шапка вместо титульного слайда: уровень, тема, номер и название урока, цель — одной-двумя строками.
+  // На первом шаге она раскрыта, дальше открывается нажатием на счётчик шагов.
   const ctx = L ? `${esc(levelOf(S.li) || "")} · Тема ${topicNumber(L.unit)} · Урок ${lessonNumber(L)} · ${esc(L.title)}${L.goal ? `<span class="pgoal">🎯 ${esc(L.goal)}</span>` : ""}` : S.kind === "placement" ? `Тест · ${S.scope.level} · Тема ${topicNumber(LESSONS[st.li].unit)} · порог ${PASS * 100} %` : "Повторение";
   const total = S.steps.length, pct = Math.round(S.at / total * 100);
   const pilot = courseFolio();
-  const resumeBar = S.resumed ? `<div class="note" role="status">Продолжаем с шага ${S.at + 1} из ${total}. <button class="linkbtn" data-restart-lesson>Начать сначала</button></div>` : "";
-  return `<div class="player${pilot ? " course-folio" : ""}"${L ? ' data-academy-player' : ""}>
-    <div class="ptop"><div class="wrap"><button class="x" data-quit aria-label="Выйти из урока">×</button>${prevIndex() >= 0 ? '<button class="x prev" data-prev aria-label="Назад">←</button>' : ""}<div class="bar"><i style="width:${pct}%"></i></div><span class="pcount">${S.at + 1}/${total}</span></div>
-      <div class="wrap pctx"><button class="pctx-b" data-ctx aria-expanded="false"${pilot ? "" : ' aria-label="Тема, урок и цель — показать полностью"'}>${ctx}</button></div></div>
-    <div class="pbody"${pilot ? ' tabindex="0" role="region" aria-label="Материал урока"' : ""}><div class="wrap">${resumeBar}${stepBody(st)}</div></div>
+  const resumeBar = S.resumed ? `<div class="wrap presume" role="status">Продолжаем с шага ${S.at + 1} из ${total}. <button class="linkbtn" data-restart-lesson>Начать сначала</button></div>` : "";
+  const open = S.at === 0;
+  return `<div class="player${pilot ? " course-folio" : ""}" data-lesson-view="${st.type}">
+    <div class="ptop${open ? " ctx-open" : ""}"><div class="wrap"><button class="x" data-quit aria-label="Выйти из урока">×</button>${prevIndex() >= 0 ? '<button class="x prev" data-prev aria-label="Назад">←</button>' : ""}<div class="bar"><i style="width:${pct}%"></i></div><button class="pcount" data-ctx aria-expanded="${open}" aria-controls="pctx" aria-label="Шаг ${S.at + 1} из ${total}. Тема и цель урока">${S.at + 1} из ${total}</button></div>
+      <div class="wrap pctx" id="pctx">${ctx}</div>${resumeBar}</div>
+    <div class="pbody"${pilot ? ' tabindex="0" role="region" aria-label="Материал урока"' : ""}><div class="wrap">${stepBody(st)}</div></div>
     ${stepFoot(st)}${pilot ? `\n    <dialog class="folio-art-dialog" aria-label="Иллюстрация"><button type="button" class="btn ghost" data-folio-art-close autofocus>Закрыть</button><img alt="Иллюстрация"></dialog>` : ""}
   </div>`;
 }
@@ -522,8 +549,8 @@ function resultView() {
   const home = `<button class="btn ghost wide" data-home>К темам курса</button>`;
   const pilotClass = courseFolio() ? " course-folio" : "";
   // Ничего не оценено (все задания на слух отложены): урок не засчитан, это не ошибка ученика.
-  if (!r.graded) return `<div class="wrap result${pilotClass}"><span class="medal">🔇</span><h2>${lesson ? "Урок не засчитан" : "Тренировка не засчитана"}</h2>
-    <p class="muted">Здесь нечего было проверить без звука: задания на слух отложены. Пройдите урок, когда звук заработает.</p>${again}${home}</div>`;
+  if (!r.graded) return `<div class="wrap result${pilotClass}"><div class="rtop"><span class="medal">🔇</span><h2>${lesson ? "Урок не засчитан" : "Тренировка не засчитана"}</h2>
+    <p class="muted">Здесь нечего было проверить без звука: задания на слух отложены. Пройдите урок, когда звук заработает.</p></div><div class="rbody">${again}${home}</div></div>`;
   const control = r.check && lesson;
   // «По темам» (UX-05): темы с ошибками — сразу, темы без ошибок — свёрнутым списком, если их больше трёх.
   const topicRow = t => `<li class="${!t.wrong ? "ok" : t.weak ? "weak" : "mid"}"><span>${!t.wrong ? "✓" : t.weak ? "✗" : "↻"} ${esc(t.title)} — верно ${t.n - t.wrong} из ${t.n}</span>${t.wrong && t.li >= 0 ? `<button class="btn ghost sm" data-lesson="${t.li}" data-free>Урок ${lessonNumber(LESSONS[t.li])}</button>` : ""}</li>`;
@@ -536,11 +563,12 @@ function resultView() {
   const title = !lesson ? "Тренировка закончена!" : failed ? "Нужно повторить" : r.check === "control" ? `${esc(L.title)}: сдано!` : `Урок ${lessonNumber(L)} пройден!`;
   const lead = failed ? `<p class="verdict">Результат ${pct}&nbsp;% — нужно ${PASS * 100}&nbsp;%. ${r.check === "control" ? "Следующий урок откроется, когда итог будет сдан." : "Урок засчитан, но эти темы стоит повторить."}</p>`
     : control ? `<p class="verdict">Результат ${pct}&nbsp;% (нужно ${PASS * 100}&nbsp;%).</p>` : "";
-  return `<div class="wrap result${failed ? " retry" : ""}${pilotClass}"${lesson ? " data-academy-result" : ""}>
-    <span class="medal">${failed ? "💪" : r.stars === 3 ? "🏆" : r.stars === 2 ? "🎉" : "💪"}</span>
+  return `<div class="wrap result${failed ? " retry" : ""}${pilotClass}">
+    <div class="rtop"><span class="medal">${failed ? "💪" : r.stars === 3 ? "🏆" : r.stars === 2 ? "🎉" : "💪"}</span>
     <h2>${title}</h2>${lesson && L.goal && !(r.passed && !failed) ? `<p class="muted rgoal">🎯 ${esc(L.goal)}</p>` : ""}${lead}
     ${failed || !r.acc ? "" : `<span class="stars-big" aria-label="${r.stars} из 3">${"★".repeat(r.stars)}${"☆".repeat(3 - r.stars)}</span>`}
-    <div class="cells"><div class="cell"><b>${Math.round(r.acc * 100)}%</b><span>с первой попытки</span></div></div>
+    <div class="cells"><div class="cell"><b>${Math.round(r.acc * 100)}%</b><span>с первой попытки</span></div></div></div>
+    <div class="rbody">
     ${r.noaudio && lesson && r.passed ? `<div class="panel noaudio"><b>🔇 Пройдено без звука</b><span class="muted">Задания на слух не проверены: пройдите урок со звуком, чтобы подтвердить аудирование.</span></div>` : ""}
     ${topicsHTML}
     ${lesson && r.passed && !failed && !confirmed ? `<div class="panel goal"><b>${r.acc?"Тренирую":"Вы познакомились с темой"}</b><span>${esc(L.goal || L.title)}</span><span>${mastered(r.li) ? "Ранее подтверждённый результат сохранён." : "Для подтверждения цели нужно верно ответить с первой попытки минимум на 70 % заданий и выполнить задания на слух."}</span>
@@ -549,7 +577,7 @@ function resultView() {
     ${r.learned.length ? `<div class="panel learned"><b>Новые слова урока</b><span class="muted">${r.learned.map(w => esc(w.es)).join(", ")}</span></div>` : ""}
     ${failed ? again : ""}
     ${nextI != null ? `<button class="btn wide" data-lesson="${nextI}">Следующий урок: ${esc(LESSONS[nextI].title)}</button>` : ""}
-    ${home}
+    ${home}</div>
   </div>`;
 }
 

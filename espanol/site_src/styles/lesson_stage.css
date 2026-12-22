@@ -1,0 +1,345 @@
+/* Вид урока (A0–B1, повторение, тест темы). Экран делится на задание (.prompt) и ответ (.answers).
+   Меньше 1000px — «Сцена»: задание на тёмно-синем поле, ответ под ним на светлом.
+   От 1000px — «Карточка»: обе части на одной белой карточке в середине окна.
+   Порог 1000px повторяет WIDE в course_engine.js. Плеер грамматики (.gplayer) эти правила не затрагивают. */
+[data-lesson-view], .result {
+  --stage:#112c59; --stage-key:#ffd27a;
+  /* Исходные цвета темы: внутри сцены они подменяются, а светлые вставки на ней возвращают их обратно. */
+  --l-bg:var(--bg); --l-surface:var(--surface); --l-sunken:var(--sunken); --l-ink:var(--ink); --l-muted:var(--muted);
+  --l-line:var(--line); --l-accent:var(--accent); --l-accent-soft:var(--accent-soft); --l-on-accent:var(--on-accent);
+}
+html[data-theme=dark] :is([data-lesson-view],.result) { --stage:#13294f; }
+@media (prefers-color-scheme:dark) { html:not([data-theme=light]) :is([data-lesson-view],.result) { --stage:#13294f; } }
+
+/* ---------- общее для обоих видов */
+.player[data-lesson-view] { grid-template-rows:auto minmax(0,1fr) auto; }
+[data-lesson-view] :is(.prompt,.answers,.prompt > *,.answers > *,.theory > *,.bubble,.opt,.mt,.tok,.sg,.scard) { min-width:0; overflow-wrap:anywhere; }
+[data-lesson-view] .tbl :is(td,th) { overflow-wrap:break-word; }   /* колонка не уже самого длинного слова */
+[data-lesson-view] :focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+[data-lesson-view] .pbody { min-height:0; }
+[data-lesson-view] .pbody:focus-visible { outline-offset:-3px; }
+
+[data-lesson-view] .ptop .wrap { max-width:1180px; gap:8px; padding:8px 12px; }
+[data-lesson-view] .x { flex:none; width:44px; height:44px; margin:0; border-radius:50%; color:inherit; }
+[data-lesson-view] .ptop .bar { height:10px; margin-inline:4px; border-radius:9px; overflow:hidden; background:var(--sunken); }
+[data-lesson-view] .ptop .bar i { display:block; height:100%; border-radius:9px; background:var(--accent); }
+[data-lesson-view] .pcount { flex:none; display:inline-flex; align-items:center; gap:7px; min-height:44px; padding:0 6px; border:0; border-radius:12px; background:none; color:inherit; font:750 15px var(--body); font-variant-numeric:tabular-nums; white-space:nowrap; }
+[data-lesson-view] .pcount::after { content:""; width:7px; height:7px; margin-top:-4px; border:solid; border-width:0 2px 2px 0; transform:rotate(45deg); }
+[data-lesson-view] .ctx-open .pcount::after { margin-top:4px; transform:rotate(225deg); }
+[data-lesson-view] .ptop .pctx { display:none; padding-block:0 10px; font-size:15px; font-weight:700; line-height:1.4; }
+[data-lesson-view] .ctx-open .pctx { display:block; }
+[data-lesson-view] .pgoal { display:block; font-weight:500; }
+[data-lesson-view] .ptop .presume { flex-wrap:wrap; gap:0 8px; padding-block:0 8px; font-size:15px; }
+
+[data-lesson-view] .kicker { display:block; font-size:15px; font-weight:750; line-height:1.4; letter-spacing:0; text-transform:none; color:var(--accent); }
+[data-lesson-view] .pbody h2 { font-size:clamp(22px,2.6vw,28px); line-height:1.25; text-wrap:balance; }
+[data-lesson-view] .prompt { gap:14px; }
+[data-lesson-view] .prompt .q { font:750 22px/1.35 var(--body); text-wrap:pretty; }
+[data-lesson-view] .prompt .q.qtext { display:block; }
+[data-lesson-view] .slead { font-size:20px; font-weight:700; line-height:1.4; }
+[data-lesson-view][data-lesson-view=theory] .prompt:not(:last-child) .slead { font-size:18px; }
+[data-lesson-view] .answers { display:grid; gap:16px; align-content:start; }
+
+/* звук */
+[data-lesson-view] .listen { gap:8px; padding:4px 0; }
+[data-lesson-view] .listen .row2 { flex-wrap:wrap; justify-content:center; gap:14px; }
+[data-lesson-view] .play.big { width:84px; height:84px; padding:0 0 0 5px; background:var(--accent); color:var(--on-accent); font-size:32px; }
+[data-lesson-view] .play.slow { width:auto; height:44px; margin:0; padding:0 18px; border-radius:24px; background:var(--accent-soft); color:var(--accent); font:750 15px var(--body); }
+[data-lesson-view] .linkbtn { min-height:44px; font-size:15px; font-weight:650; color:var(--muted); }
+[data-lesson-view] .listen.off { padding:18px; border-radius:20px; background:var(--sunken); }
+[data-lesson-view] .listen.off .two { display:flex; flex-wrap:wrap; }
+[data-lesson-view] .listen.off .btn { flex:1 1 200px; }
+
+/* варианты */
+[data-lesson-view] .opts { gap:10px; }
+[data-lesson-view] .opt { grid-template-columns:32px minmax(0,1fr); gap:14px; min-height:64px; padding:10px 18px; border:2px solid var(--line); border-radius:20px; background:var(--surface); box-shadow:none; font-size:18px; font-weight:700; line-height:1.35; color:var(--ink); }
+[data-lesson-view] .opt .k { width:32px; height:32px; border:0; border-radius:50%; background:var(--sunken); color:var(--ink); font-size:14px; font-weight:750; }
+[data-lesson-view] .opt { scroll-margin-block:12px; }
+[data-lesson-view] .opt.right { border-color:var(--good); background:var(--good-soft); }
+[data-lesson-view] .opt.wrong { border-color:var(--bad); background:var(--bad-soft); }
+[data-lesson-view] .opt.right .k { background:var(--good); color:var(--surface); font-size:17px; }
+[data-lesson-view] .opt.wrong .k { background:var(--bad); color:var(--surface); font-size:17px; }
+[data-lesson-view] .opts.locked .opt:not(.right,.wrong) { opacity:.6; }
+[data-lesson-view] .opts.grid3 { grid-template-columns:minmax(0,1fr); }
+
+/* пары, группы, фраза */
+[data-lesson-view] .mcol { grid-auto-rows:1fr; align-content:stretch; }
+[data-lesson-view] .mt { min-height:62px; padding:8px 10px; hyphenate-limit-chars:12 5 4; border-radius:18px; box-shadow:none; font-size:16px; line-height:1.3; }
+[data-lesson-view] .mt.ok { border-color:transparent; }
+[data-lesson-view] .answer-line { min-height:74px; padding:10px; border:2px dashed var(--line); border-radius:20px; }
+[data-lesson-view] .tok { min-height:50px; padding:8px 18px; border-radius:16px; box-shadow:none; font-size:18px; }
+[data-lesson-view] .answer-line .tok { border-color:transparent; background:var(--accent); color:var(--on-accent); }
+[data-lesson-view] .bank { justify-content:flex-start; min-height:50px; }
+[data-lesson-view] .scard { padding:16px 26px; border-radius:20px; background:var(--surface); box-shadow:none; }
+[data-lesson-view] .scount { font-size:15px; }
+[data-lesson-view] .sg { min-height:112px; padding:16px 12px; border:2px solid var(--line); border-radius:20px; box-shadow:none; hyphens:auto; hyphenate-limit-chars:9 4 3; }
+[data-lesson-view] .sg-items i { font-size:15px; padding:3px 10px; }
+[data-lesson-view] .slot { border-radius:12px; padding:8px 12px; }
+
+/* письмо */
+[data-lesson-view] .wbox { gap:14px; }
+[data-lesson-view] .field { min-height:64px; padding:12px 20px; border:2px solid var(--line); border-radius:20px; font-size:20px; font-weight:700; }
+[data-lesson-view] .field::placeholder { font-weight:500; }
+[data-lesson-view] .field:focus { border-color:var(--accent); outline:2px solid color-mix(in srgb,var(--accent) 35%,transparent); outline-offset:1px; }
+[data-lesson-view] .cofield { min-height:130px; font-size:18px; font-weight:600; }
+[data-lesson-view] .chars button { flex:1 1 40px; min-width:40px; max-width:56px; height:46px; border:0; border-radius:14px; background:var(--sunken); color:var(--ink); padding:0; }
+[data-lesson-view] :is(.wwhy,.whint,.cosample) { border-radius:18px; padding:12px 16px; }
+[data-lesson-view] .cosample .lbl { font-size:14px; letter-spacing:0; text-transform:none; }
+
+/* слово */
+[data-lesson-view] .wcard { padding:0; border:0; border-radius:0; background:none; box-shadow:none; gap:14px; }
+[data-lesson-view] .wcard .word { font-size:clamp(28px,4vw,36px); }
+[data-lesson-view] .wcard .word.long { font-size:clamp(23px,3vw,28px); }
+[data-lesson-view] .wcard .pron { font-size:17px; }
+[data-lesson-view] .wcard .tr { padding:0; border:0; font-size:21px; font-weight:750; line-height:1.35; }
+[data-lesson-view] .aud { gap:10px; margin:0; }
+[data-lesson-view] .aud button { height:auto; min-height:46px; padding:0 20px; border-radius:24px; font:750 15px var(--body); }
+[data-lesson-view] .ac-translation { padding:0; }
+.ac-translation summary { display:flex; align-items:center; justify-content:space-between; min-height:44px; font-size:15px; font-weight:750; color:var(--accent); cursor:pointer; }
+.ac-translation summary::after { content:"+"; font-size:22px; }
+.ac-translation[open] summary::after { content:"−"; }
+[data-lesson-view] .wcard .sec { padding:14px 18px; border-radius:18px; background:var(--accent-soft); font-size:16px; }
+[data-lesson-view] .wcard .sec [lang=es] { font-size:18px; font-weight:800; }
+[data-lesson-view] .wcard .sec > b { font-size:14px; letter-spacing:0; text-transform:none; }
+[data-lesson-view] .wcard .trap { background:var(--sun-soft); }
+[data-lesson-view] .wcard .more summary { min-height:44px; font-size:15px; }
+[data-lesson-view=word] .prompt { justify-items:center; }
+[data-lesson-view=word] .emo { font-size:96px; line-height:1.1; }
+[data-lesson-view] .pic { width:auto; max-width:100%; margin:0; aspect-ratio:1; object-fit:contain; border-radius:22px; }
+[data-lesson-view] .qpic { max-width:100%; border-radius:22px; }
+[data-lesson-view] .folio-art { position:relative; display:block; min-width:0; max-width:100%; padding:0; border:0; border-radius:22px; background:transparent; cursor:zoom-in; }
+[data-lesson-view] .folio-art-qpic { justify-self:center; }
+[data-lesson-view] .folio-art-rowpic { display:inline-block; vertical-align:middle; }
+[data-lesson-view] .folio-art > span { position:absolute; right:8px; bottom:8px; display:grid; place-items:center; width:32px; height:32px; border-radius:50%; background:#fff; color:#2346c4; font-size:20px; line-height:1; }
+[data-lesson-view] .folio-art-rowpic > span { right:0; bottom:4px; width:20px; height:20px; font-size:14px; }
+.folio-art-dialog { margin:auto; padding:16px; width:min(560px,calc(100% - 32px)); max-height:calc(100dvh - 32px); overflow:auto; border:0; border-radius:28px; background:var(--surface); color:var(--ink); }
+.folio-art-dialog[open] { display:grid; gap:12px; justify-items:center; }
+.folio-art-dialog .btn { justify-self:end; }
+.folio-art-dialog img { width:min(100%,480px); max-height:calc(100dvh - 125px); object-fit:contain; border-radius:20px; }
+.folio-art-dialog::backdrop { background:#101a37b8; }
+
+/* объяснение */
+[data-lesson-view] .theory { gap:18px; font-size:17px; line-height:1.55; }
+[data-lesson-view] .theory h3 { font-size:20px; margin:4px 0 0; }
+[data-lesson-view] .theory :is(.box,.cmp-card,.sent,.pair,.tb,.mission,.more-box,ol.steps li) { border-radius:18px; box-shadow:none; }
+[data-lesson-view] .theory :is(.box,.sent,.mission) { padding:16px 18px; }
+[data-lesson-view] .theory .box.rule { background:var(--accent-soft); }
+[data-lesson-view] .theory :is(.lbl,.cardsbox > .lbl) { font-size:15px; font-weight:750; letter-spacing:0; text-transform:none; }
+[data-lesson-view] .theory :is(.exw,summary,.cmp-head,.dlg-head) { min-height:44px; }
+[data-lesson-view] .theory .exw { border-radius:12px; padding:5px 12px; }
+[data-lesson-view] .tbl { border-radius:18px; background:var(--surface); }
+[data-lesson-view] .tbl table { font-size:16px; border-radius:18px; overflow-wrap:anywhere; }
+[data-lesson-view] .tbl :is(td,th) { padding:12px 14px; }
+[data-lesson-view] .tbl caption { padding:14px; background:var(--accent-soft); }
+[data-lesson-view] .tbl:has(.ac-form) td { vertical-align:middle; }
+[data-lesson-view] .theory .exl { padding:0; }
+[data-lesson-view] .cmp-card:is(.blue,.sun,.mint,.rose) .exw, [data-lesson-view] .cardsbox.tip .exw { background:var(--l-surface); }
+[data-lesson-view] .more-box { position:relative; padding:4px 16px; }
+[data-lesson-view] .more-box summary { display:block; padding:12px 28px 12px 0; font-size:16px; line-height:1.35; }
+[data-lesson-view] .more-box summary::after { content:"+"; position:absolute; top:10px; right:18px; font-size:22px; line-height:1.35; }
+[data-lesson-view] .more-box[open] summary::after { content:"−"; }
+[data-lesson-view] .cmp.small .cmp-card { background:var(--surface); }
+[data-lesson-view] .reading .text { padding:18px; border:0; border-radius:20px; font-size:18px; line-height:1.6; }
+[data-lesson-view] .reading .tr { font-size:16px; }
+.ac-practice, .ac-form, .ac-line { min-height:44px; padding:3px 0; border:0; background:none; color:var(--accent); font-weight:800; }
+.ac-form { width:100%; text-align:left; color:var(--ink); }
+.ac-form { overflow-wrap:normal; }
+.ac-form strong { color:var(--accent); font-weight:900; }
+.ac-form[aria-expanded=false]::after { content:"••••"; letter-spacing:.15em; color:var(--accent); }
+.ac-form:hover { text-decoration:underline; }
+.ac-practice { display:block; font-size:15px; }
+.ac-line { display:none; grid-column:1/-1; justify-self:start; margin:0 0 -7px; font-size:14px; }
+.hide-tr .ac-line, .hide-tr .bubble.ac-translated small { display:block; }
+
+/* разговор */
+[data-lesson-view] .dlg-panel { flex-wrap:wrap; gap:8px; padding:6px 0; }
+[data-lesson-view] .dlg-panel :is(.dlg-play,.dlg-tr,.dlg-speed) { height:46px; border-radius:24px; }
+[data-lesson-view] .dlg-play { padding:0 20px; background:var(--accent); color:var(--on-accent); font-size:15px; }
+[data-lesson-view] .dlg-speed button { height:100%; min-width:46px; font-size:14px; }
+[data-lesson-view] .dlg-tr { padding:0 16px; border:0; background:var(--accent-soft); color:var(--accent); font-size:15px; }
+[data-lesson-view] .dlg-tr[aria-pressed=true] { background:var(--accent); color:var(--on-accent); }
+[data-lesson-view] .theory div.dlg-head { min-height:20px; }
+[data-lesson-view] .theory div.dlg-head:not(:has(.dlg-now:not(:empty))) { display:none; }
+[data-lesson-view] .dlg-lines { gap:14px; }
+[data-lesson-view] .mini-dlg { gap:12px; }
+[data-lesson-view] .msg { grid-template-columns:44px minmax(0,1fr); gap:3px 10px; max-width:94%; }
+[data-lesson-view] .msg.r { grid-template-columns:minmax(0,1fr) 44px; }
+[data-lesson-view] .ava { width:44px; height:44px; }
+[data-lesson-view] .msg .who { font-size:14px; font-weight:750; color:var(--muted); }
+[data-lesson-view] .msg .bubble { gap:2px 8px; padding:12px 12px 12px 18px; border:2px solid transparent; border-radius:22px 22px 22px 6px; background:var(--surface); color:var(--ink); }
+[data-lesson-view] .msg.r .bubble { border-radius:22px 22px 6px 22px; background:var(--accent-soft); }
+[data-lesson-view] .mini-dlg .msg .bubble { display:grid; grid-template-columns:minmax(0,1fr) auto; }
+[data-lesson-view] .mini-dlg .bubble .tr { grid-column:1; }
+[data-lesson-view] .msg.gap .bubble { min-width:88px; border:2px dashed var(--line); background:transparent; }
+[data-lesson-view] .msg.on .bubble { border-color:var(--accent); }
+[data-lesson-view] .bubble .es { font-size:18px; font-weight:700; line-height:1.4; padding:0; }
+[data-lesson-view] .bubble small, [data-lesson-view] .conv .bubble .tr { font-size:15px; }
+[data-lesson-view] .lplay { width:44px; height:44px; margin:-8px -6px -8px 0; font-size:14px; }
+
+/* источник задания */
+[data-lesson-view] .srcbox { gap:4px; padding:10px 14px; border:0; border-radius:20px; background:var(--surface); }
+[data-lesson-view] .srcbox .btn.sm { min-height:44px; padding:8px 16px; border-radius:24px; font-size:15px; }
+[data-lesson-view] .srcbox details.src summary { min-height:44px; font-size:15px; font-weight:750; }
+[data-lesson-view] .srcbox .reading .text { padding:0; background:none; font-size:17px; }
+
+/* подвал: кнопка и разбор ответа */
+[data-lesson-view] .pfoot { border:0; background:none; }
+[data-lesson-view] .pfoot .wrap { gap:12px; padding-block:12px 16px; }
+[data-lesson-view] .btn { min-height:54px; border-radius:28px; box-shadow:none; font-size:17px; font-weight:750; line-height:1.25; }
+[data-lesson-view] .btn.good { background:var(--accent); color:var(--on-accent); }
+[data-lesson-view] .btn.ghost { border:2px solid var(--line); background:transparent; }
+[data-lesson-view] .btn.sm { min-height:44px; font-size:15px; }
+[data-lesson-view] .btn:active:not(:disabled) { transform:scale(.985); }
+[data-lesson-view] .pfoot .two { display:flex; gap:10px; }
+[data-lesson-view] .pfoot .two .btn { flex:1 1 0; padding-inline:16px; }
+[data-lesson-view] .pfoot .fb { max-height:max(96px,34dvh); padding:16px 20px; border-radius:22px; background:var(--sunken); line-height:1.45; }
+[data-lesson-view] .pfoot.good .fb { background:var(--good-soft); }
+[data-lesson-view] .pfoot.bad .fb { background:var(--bad-soft); }
+[data-lesson-view] .pfoot.almost .fb { background:var(--sun-soft); }
+[data-lesson-view] .fb h3 { font:600 19px/1.3 var(--display); }
+[data-lesson-view] .fb .ex { font-size:16px; color:var(--ink); }
+[data-lesson-view] .fb .ans { font-size:17px; }
+
+/* итог */
+.result { gap:0; justify-items:stretch; }
+.result :is(.rtop,.rbody) { display:grid; gap:14px; justify-items:center; min-width:0; }
+.result .rbody > * { width:100%; }
+.result h2 { font-size:clamp(26px,4vw,36px); text-wrap:balance; }
+.result .rtop p { margin:0; font-size:17px; color:var(--ink); }
+.result .medal { font-size:64px; line-height:1.1; }
+.result .stars-big { color:var(--stage-key); }
+.result .cell { padding:0; border:0; background:none; }
+.result .cell b { font-size:26px; }
+.result .cell span { font-size:15px; color:inherit; font-weight:600; }
+.result .panel { border:0; border-radius:20px; box-shadow:none; padding:18px; text-align:left; }
+.result .panel.goal { background:var(--good-soft); }
+.result .btn { min-height:54px; border-radius:28px; box-shadow:none; font-size:17px; }
+.result .btn.ghost { border:2px solid var(--line); background:transparent; }
+.result .btn.sm { width:auto; min-height:44px; font-size:15px; }
+
+/* ---------- «Сцена»: телефон и планшет */
+@media (max-width:999px) {
+  /* Синий фон самого плеера закрывает и вырез экрана, и оттягивание прокрутки сверху. */
+  .player[data-lesson-view] { background:linear-gradient(var(--stage),var(--stage)) top/100% 45% no-repeat,var(--bg); }
+  [data-lesson-view] .ptop { background:var(--stage); color:#fff; }
+  [data-lesson-view] .ptop .bar { background:#ffffff33; }
+  [data-lesson-view] .ptop .bar i { background:var(--stage-key); }
+  [data-lesson-view] .ptop :focus-visible, [data-lesson-view] .prompt :focus-visible { outline-color:var(--stage-key); }
+  [data-lesson-view] .ptop .linkbtn { color:var(--stage-key); }
+  [data-lesson-view] .pbody { background:var(--bg); }
+  [data-lesson-view] .pbody .wrap { display:flex; flex-direction:column; gap:0; max-width:none; min-height:100%; padding:0; }
+  [data-lesson-view] :is(.prompt,.answers), [data-lesson-view] .pfoot .wrap, [data-lesson-view] .ptop :is(.pctx,.presume), .result :is(.rtop,.rbody) { max-width:none; padding-inline:max(20px,calc(50% - 320px)); }
+  [data-lesson-view] .prompt, .result .rtop {
+    --ink:#fff; --muted:#c8d4ee; --accent:var(--stage-key); --on-accent:#112c59; --accent-soft:#ffffff24; --line:#ffffff4d; --surface:#ffffff1c; --sunken:#ffffff1c;
+    background:var(--stage); color:#fff; border-radius:0 0 32px 32px;
+  }
+  [data-lesson-view] .prompt { flex:none; min-height:34dvh; padding-block:14px 30px; align-content:center; }
+  [data-lesson-view] .prompt:last-child { flex:1 0 auto; }
+  /* письмо: поле и буквы стоят выше, чтобы их не закрыла экранная клавиатура */
+  [data-lesson-view=write] .prompt, [data-lesson-view=compose] .prompt { min-height:0; padding-top:18px; }
+  [data-lesson-view=match] .prompt, [data-lesson-view=chatlog] .prompt, [data-lesson-view=theory] .prompt:not(:last-child) { min-height:0; padding-top:10px; }
+  [data-lesson-view]:is([data-lesson-view=mf],[data-lesson-view=sort],[data-lesson-view=build]) .prompt { min-height:24dvh; }
+  [data-lesson-view] .answers { padding-block:20px 16px; }
+  [data-lesson-view] .pfoot { background:var(--bg); }
+  [data-lesson-view] .prompt > :is(.kicker,h2,.q,.slead):not(.x) { text-align:start; }
+  [data-lesson-view] .prompt:has(> .listen:not(.off)) { justify-items:center; }
+  [data-lesson-view] .prompt:has(> .listen:not(.off)) > :is(.kicker,.q) { text-align:center; }
+  [data-lesson-view] .prompt:has(> .listen:not(.off)) > :is(.srcbox,.conv,.mini-dlg) { width:100%; }
+  /* светлые вставки на сцене — обычные цвета темы */
+  [data-lesson-view] .prompt :is(.bubble,.scard,.srcbox:has(details[open]),.listen.off) {
+    --ink:var(--l-ink); --muted:var(--l-muted); --accent:var(--l-accent); --on-accent:var(--l-on-accent); --accent-soft:var(--l-accent-soft); --line:var(--l-line); --surface:var(--l-surface); --sunken:var(--l-sunken);
+    background:var(--l-surface); color:var(--l-ink);
+  }
+  [data-lesson-view] .prompt .srcbox:has(details[open]) .bubble { background:var(--l-sunken); }
+  [data-lesson-view] .prompt .srcbox:has(details[open]) .msg.r .bubble { background:var(--l-accent-soft); }
+  [data-lesson-view] .prompt .msg.gap .bubble { background:transparent; color:#fff; border-color:#ffffff80; }
+  [data-lesson-view] .prompt .srcbox .btn { color:var(--ink); }
+  [data-lesson-view] .pic { max-height:min(34dvh,340px); }
+  [data-lesson-view] .qpic { width:min(150px,20dvh); height:min(150px,20dvh); }
+  .wrap.result { max-width:none; min-height:100dvh; padding:0; align-content:start; }
+  .result .rtop { padding-block:calc(28px + env(safe-area-inset-top,0px)) 32px; }
+  .result .rbody { padding-block:22px 32px; }
+}
+@media (min-width:560px) and (max-width:999px) {
+  [data-lesson-view] .prompt .q { font-size:26px; }
+  [data-lesson-view] .slead { font-size:23px; }
+  [data-lesson-view] .answers { padding-top:28px; }
+  [data-lesson-view] .pfoot .wrap { padding-bottom:28px; }
+}
+@media (min-width:561px) { [data-lesson-view] .cmp.big .cmp-row.n3 > :last-child { grid-column:1/-1; } }
+@media (max-width:379px) {
+  [data-lesson-view] .dlg-tr { margin-left:0; }
+}
+@media (max-width:559px) {
+  [data-lesson-view] .opts.grid2 { grid-template-columns:minmax(0,1fr); }
+  [data-lesson-view] .sgroups { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+/* Низкий экран: задание не держит высоту, иначе ответ уходит под прокрутку. */
+@media (max-width:999px) and (max-height:700px) {
+  [data-lesson-view][data-lesson-view] .prompt { min-height:0; gap:10px; padding-block:6px 20px; }
+  [data-lesson-view] .prompt .q { font-size:20px; }
+  [data-lesson-view] .play.big { width:68px; height:68px; font-size:26px; }
+  [data-lesson-view] .answers { padding-block:14px 10px; gap:12px; }
+  [data-lesson-view] .opt { min-height:56px; padding-block:7px; }
+  [data-lesson-view] .pfoot .wrap { gap:8px; padding-block:8px 10px; }
+  [data-lesson-view] .pfoot .fb { max-height:max(72px,calc(33dvh - 80px)); padding:10px 16px; }
+  [data-lesson-view] .btn { min-height:48px; }
+}
+
+/* ---------- «Карточка»: компьютер */
+@media (min-width:1000px) {
+  /* Карточка и подвал стоят вместе в середине окна. Под ними — запас на разбор ответа (::after), чтобы карточка
+     не прыгала, когда он появится. Если карточка не помещается, запас сжимается первым. */
+  .player[data-lesson-view] { display:flex; flex-direction:column; }
+  [data-lesson-view] :is(.ptop,.pfoot) { flex:none; }
+  [data-lesson-view] .pbody { flex:0 1 auto; margin-top:auto; padding:6px 24px; scrollbar-width:thin; scrollbar-gutter:stable both-edges; }
+  .player[data-lesson-view]::after { content:""; flex:0 9999 150px; min-height:0; margin-bottom:auto; }
+  .player[data-lesson-view]:has(> .pfoot)::after { flex-basis:64px; }
+  .player[data-lesson-view]:is(:has(.pfoot .fb),[data-lesson-view=word],[data-lesson-view=theory],[data-lesson-view=intro],[data-lesson-view=chatlog])::after { flex-basis:12px; }
+  [data-lesson-view] .ptop .bar { background:color-mix(in srgb,var(--line) 70%,var(--sunken)); }
+  [data-lesson-view] .pbody .wrap {
+    width:100%; max-width:760px; gap:26px; padding:36px 40px; border-radius:28px; background:var(--l-surface); box-shadow:0 10px 34px rgb(24 32 61 / .08);
+    --surface:var(--l-bg); --bg:var(--l-surface);
+  }
+  [data-lesson-view] .pfoot .wrap { max-width:760px; padding:16px 0; }
+  [data-lesson-view] .prompt .q { font-size:28px; }
+  [data-lesson-view] .slead { font-size:22px; }
+  [data-lesson-view] :is(.opt.right,.opt.wrong) .k { color:var(--l-surface); }
+  [data-lesson-view] .prompt:has(> .listen:not(.off)) { justify-items:center; text-align:center; }
+  [data-lesson-view] .prompt:has(> .listen:not(.off)) .q { justify-content:center; }
+  [data-lesson-view] .opts.grid2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  [data-lesson-view] .opts.grid3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  [data-lesson-view] .opts.grid3 .opt { padding-inline:14px; gap:10px; }
+  [data-lesson-view] .msg:not(.r) .bubble { background:var(--l-sunken); }
+  [data-lesson-view] .msg.gap .bubble { background:transparent; }
+  [data-lesson-view=word] .pbody .wrap { grid-template-columns:280px minmax(0,1fr); gap:36px; align-items:center; }
+  [data-lesson-view=word] .pic { width:280px; }
+  [data-lesson-view=word] .emo { font-size:128px; }
+  /* источник рядом с вопросом */
+  [data-lesson-view] .pbody .wrap:has(> .prompt > .srcbox) { max-width:1080px; grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-rows:repeat(9,auto) 1fr; gap:0 36px; }
+  [data-lesson-view]:has(.prompt > .srcbox) .pfoot .wrap { max-width:1080px; }
+  [data-lesson-view] .prompt:has(> .srcbox) { display:contents; }
+  [data-lesson-view] .prompt:has(> .srcbox) > * { grid-column:1; margin-bottom:16px; }
+  [data-lesson-view] .prompt:has(> .srcbox) > .srcbox { grid-column:2; grid-row:1/11; align-self:start; position:sticky; top:0; margin:0; padding:16px 18px; }
+  [data-lesson-view] .prompt:has(> .srcbox) .q { font-size:24px; }
+  [data-lesson-view] .wrap:has(> .prompt > .srcbox) > .answers { grid-column:1; }
+  [data-lesson-view] .wrap:has(> .prompt > .srcbox) .opts { grid-template-columns:minmax(0,1fr); }
+  [data-lesson-view] .srcbox details.src[open] { max-height:calc(100dvh - 430px); min-height:180px; scrollbar-width:thin; }
+  [data-lesson-view] .srcbox details.src.long[open] { max-height:max(300px,calc(100dvh - 290px)); }   /* рассказ B1 перечитывают целиком */
+  .wrap.result { max-width:760px; margin-block:max(24px,6dvh); padding:40px; gap:26px; border-radius:28px; background:var(--surface); box-shadow:0 10px 34px rgb(24 32 61 / .08); }
+  .result .stars-big { color:var(--sun); }
+}
+@media (min-width:1000px) and (max-height:700px) {
+  [data-lesson-view] .pbody .wrap { padding-block:24px; gap:18px; }
+}
+
+@media (hover:hover) {
+  [data-lesson-view] :is(.opt,.mt,.tok,.sg):not(:disabled):hover { border-color:var(--accent); }
+  [data-lesson-view] .btn:not(:disabled):hover { filter:brightness(.96); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  [data-lesson-view] .fb h3 { animation:stage-appear .16s ease-out both; }
+  [data-lesson-view] :is(.opt,.btn,.mt) { transition:transform .12s ease-out,border-color .12s; }
+  [data-lesson-view] :is(.opt,.mt):active:not(:disabled) { transform:scale(.985); }
+}
+@keyframes stage-appear { from { transform:translateY(3px); opacity:.7; } to { transform:none; opacity:1; } }

@@ -303,7 +303,8 @@ def test_site_template_modular_sources():
         site_module_paths,
     )
 
-    assert len(CSS_MODULES) == 7
+    assert len(CSS_MODULES) == 8
+    assert CSS_MODULES.index("styles/lesson_stage.css") == CSS_MODULES.index("styles/lesson.css") + 1
     assert "styles/book_popover.css" in CSS_MODULES
     assert len(JS_MODULES) == 8
     assert "styles/grammar_reference.css" in CSS_MODULES and "js/grammar_reference.js" in JS_MODULES

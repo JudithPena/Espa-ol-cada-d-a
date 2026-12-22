@@ -5,7 +5,8 @@
 - `styles/books_videos.css` — стили раздела книг и видеоразборов
 - `styles/book_popover.css` — общая подсказка к слову в книжном разделе
 - `styles/layout.css`       — верхняя панель, нижние вкладки, кнопки, главная, карта курса
-- `styles/lesson.css`       — плеер урока A0–A2, карточка слова, теория, диалог, упражнения
+- `styles/lesson.css`       — плеер урока, карточка слова, теория, диалог, упражнения
+- `styles/lesson_stage.css` — вид урока: «Сцена» на телефоне и планшете, «Карточка» на компьютере
 - `styles/grammar.css`      — самостоятельный раздел грамматики, схемы дистанции, комиксы, карты-памятки
 - `js/core.js`              — утилиты, прогресс в localStorage, вход через Telegram, TTS озвучка, диалоги
 - `js/course_engine.js`     — генерация шагов, сценарий урока, навыки SRS, звук в заданиях, ход урока
@@ -29,6 +30,7 @@ CSS_MODULES: tuple[str, ...] = (
     "styles/book_popover.css",
     "styles/layout.css",
     "styles/lesson.css",
+    "styles/lesson_stage.css",
     "styles/grammar.css",
     "styles/grammar_reference.css",
 )

@@ -841,7 +841,8 @@ function srcPanel(st) {
       ${done && b.t === "dialogue" ? `<button class="btn ghost sm" data-src-tr aria-pressed="false">Перевод</button>` : ""}
     </details></aside>`;
 }
-const WIDE = matchMedia?.("(min-width: 900px)"), SHORT = matchMedia?.("(max-height: 699px)");
+// Тот же порог, что у вида «Карточка» в styles/lesson_stage.css: рядом с вопросом источник стоит только там.
+const WIDE = matchMedia?.("(min-width: 1000px)"), SHORT = matchMedia?.("(max-height: 699px)");
 
 /* ================================================================ звук в заданиях на слух */
 // Задание на слух нельзя засчитать, если его нельзя послушать. Нет записи и испанского голоса, запись не загрузилась

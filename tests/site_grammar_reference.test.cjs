@@ -13,9 +13,9 @@ vm.createContext(ctx);vm.runInContext(fs.readFileSync('espanol/site_src/js/gramm
 const run=code=>vm.runInContext(code,ctx), page=id=>{ctx.view.reference=id;return ctx.refView();};
 const marked=(verb,tense,person)=>[...ctx.refForm(verb,tense,person).parts].filter(p=>p[1]==='special').map(p=>p[0]).join('');
 
-test('every verb has correct parts in all four tenses',()=>{
-  const examples={hablar:['hablo','he hablado','hablé','hablaba'],vivir:['vivo','he vivido','viví','vivía'],ser:['soy','he sido','fui','era'],estar:['estoy','he estado','estuve','estaba'],ir:['voy','he ido','fui','iba'],tener:['tengo','he tenido','tuve','tenía'],hacer:['hago','he hecho','hice','hacía'],querer:['quiero','he querido','quise','quería'],decir:['digo','he dicho','dije','decía'],ver:['veo','he visto','vi','veía'],levantarse:['me levanto','me he levantado','me levanté','me levantaba']};
-  const tenses=['presente','perfecto','indefinido','imperfecto'];
+test('every verb has correct parts in every tense',()=>{
+  const examples={hablar:['hablo','he hablado','hablé','hablaba','hablaré'],vivir:['vivo','he vivido','viví','vivía','viviré'],ser:['soy','he sido','fui','era','seré'],estar:['estoy','he estado','estuve','estaba','estaré'],ir:['voy','he ido','fui','iba','iré'],tener:['tengo','he tenido','tuve','tenía','tendré'],hacer:['hago','he hecho','hice','hacía','haré'],querer:['quiero','he querido','quise','quería','querré'],decir:['digo','he dicho','dije','decía','diré'],ver:['veo','he visto','vi','veía','veré'],levantarse:['me levanto','me he levantado','me levanté','me levantaba','me levantaré']};
+  const tenses=['presente','perfecto','indefinido','imperfecto','futuro'];
   for(const [verb,forms] of Object.entries(examples)) tenses.forEach((t,i)=>assert.equal(ctx.refForm(verb,t,0).es,forms[i]));
   for(const verb of run('refVerbs()')) for(const t of tenses) for(let p=0;p<6;p++){
     const f=ctx.refForm(verb,t,p); if(!f){assert.ok(data.verbs[verb].impersonal&&p!==2);continue;}
@@ -23,7 +23,7 @@ test('every verb has correct parts in all four tenses',()=>{
   }
 });
 test('only the letters that changed are highlighted',()=>{
-  for(const [verb,tense,person,letters] of [['querer','presente',0,'ie'],['pensar','presente',0,'ie'],['querer','presente',3,''],['poder','presente',1,'ue'],['pedir','presente',0,'i'],['conocer','presente',0,'zc'],['hacer','presente',0,'g'],['tener','indefinido',0,'tuv'],['hacer','indefinido',2,'hiz'],['decir','indefinido',5,'dij'],['leer','indefinido',2,'y'],['ser','presente',0,'soy'],['hacer','perfecto',0,'hecho']])
+  for(const [verb,tense,person,letters] of [['querer','presente',0,'ie'],['pensar','presente',0,'ie'],['querer','presente',3,''],['poder','presente',1,'ue'],['pedir','presente',0,'i'],['conocer','presente',0,'zc'],['hacer','presente',0,'g'],['tener','indefinido',0,'tuv'],['hacer','indefinido',2,'hiz'],['decir','indefinido',5,'dij'],['leer','indefinido',2,'y'],['ser','presente',0,'soy'],['hacer','perfecto',0,'hecho'],['tener','futuro',0,'tendr'],['hablar','futuro',0,'']])
     assert.equal(marked(verb,tense,person),letters,`${verb} ${tense} ${person}`);
 });
 test('all pages render, tense names are Spanish only, and links lead to existing pages',()=>{
@@ -42,7 +42,8 @@ test('all pages render, tense names are Spanish only, and links lead to existing
 });
 test('search finds a verb by any form or translation and ignores accents',()=>{
   const first=q=>{const r=ctx.refFind(q)[0];return r&&(r.verb||r.card.id);};
-  for(const [q,id] of [['quiero','querer'],['oir','oír'],['хотеть','querer'],['busqué','buscar'],['hecho','hacer'],['me levanto','levantarse'],['Pretérito perfecto','perfecto'],['вчера','indefinido'],['артикль','articulos'],['el','articulos'],['una','articulos'],['del','articulos'],['местоимения','pronombres'],['lo','pronombres'],['se','pronombres'],['ему','pronombres'],['предлоги','preposiciones'],['en','preposiciones'],['contigo','preposiciones'],['por','por-o-para']]) assert.equal(first(q),id,q);
+  for(const [q,id] of [['quiero','querer'],['oir','oír'],['хотеть','querer'],['busqué','buscar'],['hecho','hacer'],['me levanto','levantarse'],['Pretérito perfecto','perfecto'],['вчера','indefinido'],['артикль','articulos'],['el','articulos'],['una','articulos'],['del','articulos'],['местоимения','pronombres'],['lo','pronombres'],['se','pronombres'],['ему','pronombres'],['предлоги','preposiciones'],['en','preposiciones'],['contigo','preposiciones'],['por','por-o-para'],['будущее','futuro'],['tendré','tener'],['haré','voy-a-o-hare'],['podré','poder']]) assert.equal(first(q),id,q);
+  assert.ok(ctx.refFind('haré').slice(0,2).some(x=>x.verb==='hacer'));
   assert.deepEqual([...ctx.refFind('fui')].map(x=>x.verb).sort(),['ir','ser']);
   assert.equal(ctx.refFind('zzz').length,0);assert.equal(ctx.refFind('  ').length,0);
 });
