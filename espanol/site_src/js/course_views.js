@@ -133,8 +133,8 @@ function skillsPanel() {
   const units = COURSE.units.map(U => [U, LESSONS.map((L, i) => i).filter(i => LESSONS[i].unit === U.number && LESSONS[i].goal && mastered(i))]).filter(([, ls]) => ls.length);
   const old = LESSONS.filter((_, i) => isOutdated(i) && LESSONS[i].goal).length;
   if (!units.length && !old) return "";
-  return `<section class="panel"><h2>Что вы уже умеете</h2><div class="skills">${units.map(([U, ls]) =>
-    `<div><b>${U.level} · Тема ${topicNumber(U.number)}. ${esc(U.title)}</b><ul>${ls.map(i => `<li>✓ ${esc(LESSONS[i].goal)}${P.ver[LESSONS[i].id]?.noaudio ? ` <small class="muted">(без звука — пройти со звуком)</small>` : ""}</li>`).join("")}</ul></div>`).join("")}</div>
+  return `<section class="panel"><h2>Что вы уже умеете</h2>${units.length ? `<div class="skills">${units.reverse().map(([U, ls], k) =>
+    `<details${k ? "" : " open"}><summary><b>${esc(U.title)}</b><small>${U.level} · ${ls.length} ${plural(ls.length, "умение", "умения", "умений")}</small></summary><ul>${ls.map(i => `<li>${uiIcon("check")}<span>${esc(LESSONS[i].goal)}</span></li>`).join("")}</ul></details>`).join("")}</div>` : ""}
     ${old ? `<span class="muted">Ещё ${old} ${plural(old, "урок обновлён", "урока обновлены", "уроков обновлены")}: эти умения подтвердятся после новой версии.</span>` : ""}</section>`;
 }
 // Спорные ответы ввода, отмеченные учеником: вопрос, его ответ и принятый образец — чтобы дополнить ответы курса.
@@ -148,21 +148,26 @@ function reportsPanel() {
 function practicePanel() {
   const items = LESSONS.filter((L,i)=>isCurrent(i) && !mastered(i) && L.goal);
   if (!items.length) return "";
-  return `<details class="panel"><summary>Тренирую · ${items.length}</summary>${items.map(L=>`<button class="btn ghost wide" data-lesson="${LESSONS.indexOf(L)}">${esc(L.goal)}${P.ver[L.id]?.noaudio?" · со звуком":""}</button>`).join("")}</details>`;
+  const row = L => `<li><button data-lesson="${LESSONS.indexOf(L)}"><span><span class="st-goal">${esc(L.goal)}</span>${P.ver[L.id]?.noaudio ? "<small>Задания на слух не проверены</small>" : ""}</span>${uiIcon("next")}</button></li>`;
+  return `<section class="panel"><h2>Стоит потренировать</h2><p class="muted">Пройдите эти уроки ещё раз</p><ul class="st-train">${items.slice(0, 4).map(row).join("")}</ul>
+    ${items.length > 4 ? `<details class="st-more"><summary>Ещё ${items.length - 4}</summary><ul class="st-train">${items.slice(4).map(row).join("")}</ul></details>` : ""}</section>`;
 }
 function statsView() {
   const credited = LESSONS.filter(L => P.done[L.id]?.placement).length;
   const doneN = LESSONS.filter((_, i) => isDone(i)).length, learned = Object.keys(P.words).length;
   const current = LESSONS.filter((_, i) => isCurrent(i)).length;
-  return `<section class="panel"><h2>Ваш прогресс</h2>
-    <div class="stats">
-      <div class="stat"><b>${doneN}<small class="muted" style="font-size:14px"> / ${LESSONS.length}</small></b><span>уроков пройдено${credited ? `, по тесту — ${credited}` : ""}${current < doneN - credited ? `, из них в новой версии ${current}` : ""}</span></div>
-      <div class="stat"><b>${learned}</b><span>слов встретилось</span></div>
-    </div></section>
-  ${practicePanel()}${skillsPanel()}
-  ${reportsPanel()}
-  ${accountPanel()}
-  <section class="panel settings"><h2>Настройки</h2>
+  const here = levelOf(hereLesson()), grammar = COURSE.grammar || [], gDone = grammar.filter(gUnitComplete).length;
+  const notes = [credited ? `По тесту зачтено: ${credited}` : "", current < doneN - credited ? `В новой версии пройдено: ${current}` : ""].filter(Boolean);
+  const stop = lv => { const s = levelStats(lv); return `<li${lv === here ? ' class="st-here"' : ""}><button data-level="${lv}"><img src="academy/${LEVEL_NAMES[lv] ? lv : "A2"}-card.webp" alt="" data-pic="${lv}"><span class="st-stop"><b>${lv}</b>${lv === here ? "<em>вы здесь</em>" : ""}<span>${LEVEL_NAMES[lv] || ""}</span>
+      <span class="st-bar"><progress max="${s.n}" value="${s.done}" aria-hidden="true"></progress><small>${s.done} из ${s.n}</small></span></span></button></li>`; };
+  const training = practicePanel(), able = skillsPanel(), reports = reportsPanel();
+  return `<div class="progress-page"><h1>Ваш прогресс</h1>
+  <section class="st-route"><h2>${plural(doneN, "Пройден", "Пройдено", "Пройдено")} ${doneN}&nbsp;${plural(doneN, "урок", "урока", "уроков")} из&nbsp;${LESSONS.length}</h2>${notes.length ? `<p>${notes.join(". ")}</p>` : ""}
+    <ol>${LEVELS.filter(lv => { const s = levelStats(lv); return s.n && !s.closed; }).map(stop).join("")}</ol></section>
+  <div class="st-tiles"><button class="st-tile" data-tab="grammar"><span><b>Грамматика</b><span><strong>${gDone}</strong> из ${grammar.length} ${plural(grammar.length, "урока", "уроков", "уроков")}</span><progress max="${grammar.length || 1}" value="${gDone}" aria-hidden="true"></progress></span><span class="home-tiles" aria-hidden="true"></span></button>
+    <div class="st-tile st-words"><span><b>Слов встретилось</b><span><strong>${learned}</strong></span></span><span class="st-letter" lang="es" aria-hidden="true">ñ</span></div></div>
+  <div class="st-main">${able}${training}${able || training ? "" : '<section class="panel"><h2>Что вы уже умеете</h2><p class="muted">Пройдите первый урок, и здесь появится, чему вы научились.</p></section>'}${reports}</div>
+  <section class="panel settings"><h2>Аккаунт и настройки</h2>${accountPanel()}
     ${siteAccount && ownerAccess ? `<form class="row" method="post" action="/english/">
       <span id="course-edition">Версия курса</span>
       <span class="seg edition-control" role="group" aria-labelledby="course-edition">
@@ -173,7 +178,7 @@ function statsView() {
     <div class="row"><span>Звуки ответов</span><button class="switch" data-sound aria-pressed="${P.sound !== false}" aria-label="Звуки ответов"></button></div>
     <div class="row"><span>Автовоспроизведение диалогов</span><button class="switch" data-auto-dlg aria-pressed="${P.autoDlg !== false}" aria-label="Автовоспроизведение диалогов"></button></div>
     <div class="row"><span>Сбросить прогресс</span>${view.confirmReset ? `<span class="confirm"><button class="btn bad" data-reset="yes">Да, сбросить</button><button class="btn ghost" data-reset="no">Отмена</button></span>` : `<button class="btn ghost" data-reset="ask">Сбросить</button>`}</div>
-  </section>`;
+  </section></div>`;
 }
 
 /* ================================================================ отрисовка: занятие */

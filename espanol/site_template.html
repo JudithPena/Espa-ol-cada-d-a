@@ -634,14 +634,10 @@ main > .wrap:has(> .course-folio-map) { max-width:872px; }
   .course-folio-map .path .step > :last-child:not(.t):not(.node) { grid-column:2; justify-self:start; }
 }
 
-/* ---------- вкладка «Прогресс» */
+/* ---------- панели */
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px; display: grid; gap: 12px; }
 .panel + .panel { margin-top: 14px; }
 .panel h2 { font-size: 18px; }
-.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.stat { background: var(--sunken); border-radius: var(--r); padding: 12px 14px; }
-.stat b { display: block; font-family: var(--display); font-size: 22px; font-variant-numeric: tabular-nums; }
-.stat span { font-size: 13px; color: var(--muted); font-weight: 600; }
 .search { width: 100%; min-height: 48px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font: inherit; color: var(--ink); }
 .settings { display: grid; gap: 10px; }
 .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
@@ -794,7 +790,7 @@ button.glesson:hover, .gstage:not(:disabled):hover { background: var(--accent-so
 .ghero-art img { display: block; width: 84px; height: 84px; border-radius: 16px; }
 
 /* Верхняя панель держит те же края, что и страница под ней. */
-:root:has(.home) { --page: 1192px; }
+:root:has(.home, .progress-page) { --page: 1192px; }
 :root:has(.academy) { --page: 990px; }
 :root:has(.groute) { --page: 720px; }
 :root:has(.ref-page) { --page: 1280px; }
@@ -867,6 +863,103 @@ main > .wrap:has(> .home) { max-width: 1192px; }
   .home .home-doors { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .home-doors li:nth-child(3) { grid-column: auto; }
 }
+/* ---------- вкладка «Прогресс»: путь по уровням, числа, умения, настройки */
+main > .wrap:has(> .progress-page) { max-width: 1192px; }
+.progress-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 4px; }
+.progress-page h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.2; }
+.progress-page h2 { font-size: 20px; line-height: 1.25; }
+.progress-page p { margin: 0; }
+.progress-page .panel { margin: 0; padding: 20px; border: 0; border-radius: 22px; }
+.progress-page :is(ol, ul) { margin: 0; padding: 0; list-style: none; }
+.progress-page .btn.ghost { min-height: 46px; padding: 8px 20px; border-radius: 24px; font-size: 15px; }
+.progress-page progress { display: block; flex: 1; width: 100%; min-width: 0; height: 6px; border: 0; border-radius: 6px; overflow: hidden; appearance: none; background: color-mix(in srgb, var(--accent) 22%, transparent); }
+.progress-page progress::-webkit-progress-bar { background: transparent; }
+.progress-page progress::-webkit-progress-value { background: var(--accent); }
+.progress-page progress::-moz-progress-bar { background: var(--accent); }
+.st-route { padding: 22px 12px; border-radius: 26px; background: #112c59; color: #fff; }
+.progress-page .st-route h2 { margin: 0 8px; font-size: 17px; }
+.st-route p { padding: 6px 8px 0; color: #e4eafa; font-size: 14px; }
+.st-route ol { display: grid; gap: 6px; margin-top: 12px; }
+.st-route li { position: relative; min-width: 0; }
+.st-route li:not(:last-child)::before { content: ""; position: absolute; left: 42px; top: 50%; height: calc(100% + 6px); width: 4px; background: #5a7199; }
+.st-route button { position: relative; display: flex; align-items: center; gap: 16px; width: 100%; padding: 8px; border: 0; border-radius: 18px; background: none; color: #fff; text-align: left; }
+.st-route :focus-visible { outline-color: #fff; }
+.st-route button:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.st-route img { flex: none; width: 72px; height: 72px; border: 4px solid #5a7199; border-radius: 50%; object-fit: cover; object-position: 50% 60%; }
+.st-route [data-pic="A1"] { object-position: 82% 50%; }
+.st-route [data-pic="A2"] { object-position: 36% 60%; }
+.st-here img { border-color: #ffce79; }
+.st-stop { flex: 1; min-width: 0; }
+.st-stop b { font-family: var(--display); font-size: 24px; line-height: 1.2; }
+.st-stop em { margin-left: 10px; color: #ffda97; font-size: 14px; font-style: normal; font-weight: 750; }
+.st-stop > span { display: block; color: #e4eafa; font-size: 15px; }
+.st-stop > .st-bar { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+.st-bar small { color: #fff; font-size: 14px; font-weight: 700; }
+.st-route progress { height: 8px; background: #41567a; }
+.st-route progress::-webkit-progress-value { background: #ffce79; }
+.st-route progress::-moz-progress-bar { background: #ffce79; }
+.st-tiles, .st-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; }
+.st-main { gap: 16px; }
+.st-tile { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 108px; padding: 16px 20px; border: 0; border-radius: 22px; background: var(--accent-soft); color: var(--ink); text-align: left; }
+.st-tile > span:first-child { flex: 1; min-width: 0; }
+.st-tile b { display: block; font-size: 16px; }
+.st-tile > span > span { display: block; margin-top: 4px; font-size: 15px; }
+.st-tile strong { font-family: var(--display); font-size: 30px; line-height: 1.15; }
+.st-tile progress { margin-top: 10px; }
+button.st-tile:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.st-words { background: var(--sun-soft); }
+.st-letter { display: grid; place-items: center; flex: none; width: 72px; height: 72px; border-radius: 50%; background: var(--sun); color: #18203d; font-family: var(--display); font-size: 30px; font-weight: 700; }
+.skills details { border-top: 1px solid var(--line); }
+.skills summary, .st-more summary { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 0; cursor: pointer; list-style: none; }
+.skills summary::-webkit-details-marker, .st-more summary::-webkit-details-marker { display: none; }
+.skills summary b { flex: 1; min-width: 0; font-size: 17px; line-height: 1.35; overflow-wrap: anywhere; }
+.skills summary small { color: var(--good); font-size: 14px; font-weight: 750; white-space: nowrap; }
+.skills summary::after, .st-more summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: 0 5px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: translateY(-3px) rotate(45deg); }
+.skills [open] > summary::after, .st-more[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+.skills ul { display: grid; gap: 12px; padding: 2px 0 20px; }
+.skills li { display: flex; gap: 12px; line-height: 1.4; }
+.skills li .gi { flex: none; margin-top: 1px; color: var(--good); }
+.skills li span, .st-goal { display: block; min-width: 0; overflow-wrap: anywhere; }
+.skills li span::first-letter, .st-goal::first-letter { text-transform: uppercase; }
+.st-train button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px 0; border: 0; border-top: 1px solid var(--line); background: none; color: var(--ink); text-align: left; line-height: 1.35; }
+.st-train button > span { flex: 1; min-width: 0; }
+.st-train button:hover .st-goal { text-decoration: underline; text-underline-offset: 4px; }
+.st-train small { display: block; margin-top: 2px; color: var(--muted); font-size: 14px; }
+.st-train .gi { flex: none; color: var(--accent); }
+.st-more summary { min-height: 48px; border-top: 1px solid var(--line); color: var(--accent); font-weight: 750; }
+.progress-page .settings { gap: 0; }
+.settings h2 { margin-bottom: 14px; }
+.settings .row { min-height: 60px; padding: 7px 0; border-top: 1px solid var(--line); }
+.settings .row:last-child { padding-bottom: 0; }
+.st-login { display: grid; gap: 12px; padding-bottom: 18px; }
+.st-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (min-width: 640px) {
+  .progress-page { gap: 20px; }
+  .progress-page h2 { font-size: 22px; }
+  .progress-page .panel { padding: 28px; }
+  .st-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .st-main { gap: 20px; }
+  .st-route { padding: 34px 20px 24px; }
+  .progress-page .st-route h2 { margin: 0 14px; font-size: 24px; }
+  .st-route p { padding-inline: 14px; }
+  .st-route ol { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; margin-top: 16px; }
+  .st-route li:not(:last-child)::before { left: 50%; top: 78px; width: 100%; height: 4px; }
+  .st-route button { flex-direction: column; padding: 14px; text-align: center; }
+  .st-route img { width: 132px; height: 132px; border-width: 6px; }
+  .st-stop { width: 100%; }
+  .st-stop b { font-size: 30px; }
+}
+@media (min-width: 1000px) {
+  .progress-page { grid-template: "title title" auto "route route" auto "main tiles" auto "main account" 1fr / minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; }
+  .progress-page h1 { grid-area: title; }
+  .st-route { grid-area: route; }
+  .st-main { grid-area: main; }
+  .st-tiles { grid-area: tiles; grid-template-columns: minmax(0, 1fr); }
+  .progress-page .settings { grid-area: account; }
+  .st-route img { width: 150px; height: 150px; }
+  .st-route li:not(:last-child)::before { top: 87px; }
+}
+@media (max-width: 359px) { .skills summary { flex-wrap: wrap; gap: 2px 12px; } .skills summary b { flex-basis: calc(100% - 40px); } .skills summary small { order: 1; width: 100%; } }
 @media (max-width: 359px) { .ghero-art img { width: 56px; height: 56px; border-radius: 12px; } .ghero { gap: 12px; padding: 18px; } }
 /* ---------- урок */
 .player { position: fixed; inset: 0; z-index: 6; background: var(--bg); padding-top: env(safe-area-inset-top, 0px); display: grid; grid-template-rows: auto 1fr auto; }
@@ -1135,8 +1228,7 @@ main > .wrap:has(> .home) { max-width: 1192px; }
 .more-box > div { padding: 4px 0 6px; }
 .why .theory { max-height: 38vh; overflow-y: auto; margin-top: 6px; font-size: 15px; }
 .panel.goal { text-align: left; width: 100%; background: var(--good-soft); border-color: transparent; }
-.skills { display: grid; gap: 10px; }
-.skills ul { margin: 4px 0 0; padding: 0; list-style: none; display: grid; gap: 2px; font-size: 15px; }
+
 .lw { border-bottom: 1.5px dotted var(--muted); cursor: pointer; }
 .lw:hover { color: var(--accent); border-bottom-color: var(--accent); }
 .sheet-wrap { position: fixed; inset: 0; z-index: 30; background: rgb(10 14 30 / .45); display: flex; align-items: flex-end; }
@@ -2729,10 +2821,10 @@ function mountLogin() {
 function accountPanel() {
   if (!API) return "";
   const name = store.get(NAME_KEY);
-  if (token) return `<section class="panel"><h2>Аккаунт</h2><span>✅ Прогресс сохраняется в Telegram${name ? `: ${esc(name)}` : ""}</span>${ownerAccess ? '<p class="muted">🔓 Режим автора: все существующие уроки и упражнения открыты.</p>' : ""}
-    <div class="two"><button class="btn ghost" data-sync>Сохранить сейчас</button><button class="btn ghost" data-logout>Выйти</button></div></section>`;
-  if (location.hostname !== MAIN_HOST) return `<section class="panel"><h2>Аккаунт</h2><span class="muted">Вход через Telegram работает на основном сайте.</span></section>`;
-  return `<section class="panel"><h2>Сохранить прогресс</h2><span>Войдите через Telegram: прогресс не пропадёт, даже если очистить данные браузера.</span><div id="tglogin"></div></section>`;
+  if (token) return `<div class="st-login"><span>Прогресс сохраняется в Telegram${name ? `: ${esc(name)}` : ""}</span>${ownerAccess ? '<p class="muted">Режим автора: все существующие уроки и упражнения открыты.</p>' : ""}
+    <div class="st-buttons"><button class="btn ghost" data-sync>Сохранить сейчас</button><button class="btn ghost" data-logout>Выйти</button></div></div>`;
+  if (location.hostname !== MAIN_HOST) return `<div class="st-login"><span class="muted">Вход через Telegram работает на основном сайте.</span></div>`;
+  return `<div class="st-login"><b>Сохраните прогресс</b><span>Войдите через Telegram: прогресс не пропадёт, даже если очистить данные браузера.</span><div id="tglogin"></div></div>`;
 }
 addEventListener("pagehide", () => { push(false, true); });
 document.addEventListener("visibilitychange", () => {
@@ -4338,9 +4430,13 @@ function nextLesson(lv) {
   const ci = currentIndex(), ids = LESSONS.flatMap((_, i) => levelOf(i) === lv ? [i] : []);
   return lv === levelOf(ci) ? ci : ids.find(i => !isDone(i) && isOpen(i)) ?? ids.find(i => !isDone(i)) ?? ids[0];
 }
+/* Урок «вы здесь»: на уровне, который ученик открывал последним, иначе первый непройденный. */
+function hereLesson() {
+  const last = lastLevel(), chosen = last && nextLesson(last);
+  return chosen != null && isOpen(chosen) && !isDone(chosen) ? chosen : currentIndex();
+}
 function homeHero() {
-  const last = lastLevel(), chosen = last && nextLesson(last), here = chosen != null && isOpen(chosen) && !isDone(chosen);
-  const i = here ? chosen : currentIndex(), L = LESSONS[i];
+  const i = hereLesson(), L = LESSONS[i];
   if (!L) return "";
   const lv = levelOf(i), topics = COURSE.units.filter(u => u.level === lv && LESSONS.some(l => l.unit === u.number));
   const ids = LESSONS.flatMap((l, k) => l.unit === L.unit ? [k] : []), stats = levelStats(lv);
@@ -6232,8 +6328,8 @@ function skillsPanel() {
   const units = COURSE.units.map(U => [U, LESSONS.map((L, i) => i).filter(i => LESSONS[i].unit === U.number && LESSONS[i].goal && mastered(i))]).filter(([, ls]) => ls.length);
   const old = LESSONS.filter((_, i) => isOutdated(i) && LESSONS[i].goal).length;
   if (!units.length && !old) return "";
-  return `<section class="panel"><h2>Что вы уже умеете</h2><div class="skills">${units.map(([U, ls]) =>
-    `<div><b>${U.level} · Тема ${topicNumber(U.number)}. ${esc(U.title)}</b><ul>${ls.map(i => `<li>✓ ${esc(LESSONS[i].goal)}${P.ver[LESSONS[i].id]?.noaudio ? ` <small class="muted">(без звука — пройти со звуком)</small>` : ""}</li>`).join("")}</ul></div>`).join("")}</div>
+  return `<section class="panel"><h2>Что вы уже умеете</h2>${units.length ? `<div class="skills">${units.reverse().map(([U, ls], k) =>
+    `<details${k ? "" : " open"}><summary><b>${esc(U.title)}</b><small>${U.level} · ${ls.length} ${plural(ls.length, "умение", "умения", "умений")}</small></summary><ul>${ls.map(i => `<li>${uiIcon("check")}<span>${esc(LESSONS[i].goal)}</span></li>`).join("")}</ul></details>`).join("")}</div>` : ""}
     ${old ? `<span class="muted">Ещё ${old} ${plural(old, "урок обновлён", "урока обновлены", "уроков обновлены")}: эти умения подтвердятся после новой версии.</span>` : ""}</section>`;
 }
 // Спорные ответы ввода, отмеченные учеником: вопрос, его ответ и принятый образец — чтобы дополнить ответы курса.
@@ -6247,21 +6343,26 @@ function reportsPanel() {
 function practicePanel() {
   const items = LESSONS.filter((L,i)=>isCurrent(i) && !mastered(i) && L.goal);
   if (!items.length) return "";
-  return `<details class="panel"><summary>Тренирую · ${items.length}</summary>${items.map(L=>`<button class="btn ghost wide" data-lesson="${LESSONS.indexOf(L)}">${esc(L.goal)}${P.ver[L.id]?.noaudio?" · со звуком":""}</button>`).join("")}</details>`;
+  const row = L => `<li><button data-lesson="${LESSONS.indexOf(L)}"><span><span class="st-goal">${esc(L.goal)}</span>${P.ver[L.id]?.noaudio ? "<small>Задания на слух не проверены</small>" : ""}</span>${uiIcon("next")}</button></li>`;
+  return `<section class="panel"><h2>Стоит потренировать</h2><p class="muted">Пройдите эти уроки ещё раз</p><ul class="st-train">${items.slice(0, 4).map(row).join("")}</ul>
+    ${items.length > 4 ? `<details class="st-more"><summary>Ещё ${items.length - 4}</summary><ul class="st-train">${items.slice(4).map(row).join("")}</ul></details>` : ""}</section>`;
 }
 function statsView() {
   const credited = LESSONS.filter(L => P.done[L.id]?.placement).length;
   const doneN = LESSONS.filter((_, i) => isDone(i)).length, learned = Object.keys(P.words).length;
   const current = LESSONS.filter((_, i) => isCurrent(i)).length;
-  return `<section class="panel"><h2>Ваш прогресс</h2>
-    <div class="stats">
-      <div class="stat"><b>${doneN}<small class="muted" style="font-size:14px"> / ${LESSONS.length}</small></b><span>уроков пройдено${credited ? `, по тесту — ${credited}` : ""}${current < doneN - credited ? `, из них в новой версии ${current}` : ""}</span></div>
-      <div class="stat"><b>${learned}</b><span>слов встретилось</span></div>
-    </div></section>
-  ${practicePanel()}${skillsPanel()}
-  ${reportsPanel()}
-  ${accountPanel()}
-  <section class="panel settings"><h2>Настройки</h2>
+  const here = levelOf(hereLesson()), grammar = COURSE.grammar || [], gDone = grammar.filter(gUnitComplete).length;
+  const notes = [credited ? `По тесту зачтено: ${credited}` : "", current < doneN - credited ? `В новой версии пройдено: ${current}` : ""].filter(Boolean);
+  const stop = lv => { const s = levelStats(lv); return `<li${lv === here ? ' class="st-here"' : ""}><button data-level="${lv}"><img src="academy/${LEVEL_NAMES[lv] ? lv : "A2"}-card.webp" alt="" data-pic="${lv}"><span class="st-stop"><b>${lv}</b>${lv === here ? "<em>вы здесь</em>" : ""}<span>${LEVEL_NAMES[lv] || ""}</span>
+      <span class="st-bar"><progress max="${s.n}" value="${s.done}" aria-hidden="true"></progress><small>${s.done} из ${s.n}</small></span></span></button></li>`; };
+  const training = practicePanel(), able = skillsPanel(), reports = reportsPanel();
+  return `<div class="progress-page"><h1>Ваш прогресс</h1>
+  <section class="st-route"><h2>${plural(doneN, "Пройден", "Пройдено", "Пройдено")} ${doneN}&nbsp;${plural(doneN, "урок", "урока", "уроков")} из&nbsp;${LESSONS.length}</h2>${notes.length ? `<p>${notes.join(". ")}</p>` : ""}
+    <ol>${LEVELS.filter(lv => { const s = levelStats(lv); return s.n && !s.closed; }).map(stop).join("")}</ol></section>
+  <div class="st-tiles"><button class="st-tile" data-tab="grammar"><span><b>Грамматика</b><span><strong>${gDone}</strong> из ${grammar.length} ${plural(grammar.length, "урока", "уроков", "уроков")}</span><progress max="${grammar.length || 1}" value="${gDone}" aria-hidden="true"></progress></span><span class="home-tiles" aria-hidden="true"></span></button>
+    <div class="st-tile st-words"><span><b>Слов встретилось</b><span><strong>${learned}</strong></span></span><span class="st-letter" lang="es" aria-hidden="true">ñ</span></div></div>
+  <div class="st-main">${able}${training}${able || training ? "" : '<section class="panel"><h2>Что вы уже умеете</h2><p class="muted">Пройдите первый урок, и здесь появится, чему вы научились.</p></section>'}${reports}</div>
+  <section class="panel settings"><h2>Аккаунт и настройки</h2>${accountPanel()}
     ${siteAccount && ownerAccess ? `<form class="row" method="post" action="/english/">
       <span id="course-edition">Версия курса</span>
       <span class="seg edition-control" role="group" aria-labelledby="course-edition">
@@ -6272,7 +6373,7 @@ function statsView() {
     <div class="row"><span>Звуки ответов</span><button class="switch" data-sound aria-pressed="${P.sound !== false}" aria-label="Звуки ответов"></button></div>
     <div class="row"><span>Автовоспроизведение диалогов</span><button class="switch" data-auto-dlg aria-pressed="${P.autoDlg !== false}" aria-label="Автовоспроизведение диалогов"></button></div>
     <div class="row"><span>Сбросить прогресс</span>${view.confirmReset ? `<span class="confirm"><button class="btn bad" data-reset="yes">Да, сбросить</button><button class="btn ghost" data-reset="no">Отмена</button></span>` : `<button class="btn ghost" data-reset="ask">Сбросить</button>`}</div>
-  </section>`;
+  </section></div>`;
 }
 
 /* ================================================================ отрисовка: занятие */

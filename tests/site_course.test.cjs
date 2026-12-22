@@ -1402,6 +1402,19 @@ test('Every vocabulary card has spaced practice; new runs are limited to three c
   assert.equal(seen.size,new Set(site.lessons.flatMap(l=>l.words.map(w=>w.es))).size);
 });
 
+test('progress page shows the route by level, grammar and a hint for a new student', () => {
+  const run = context({...site, videos: []});
+  assert.match(run('statsView()'), /Пройдите первый урок/);
+  run('for (let i = 0; i < 3; i++) { const L = LESSONS[i]; P.done[L.id] = {stars: 3, acc: 95}; P.ver[L.id] = {v: L.version || 1, stars: 3, acc: i ? 95 : 40}; }');
+  const html = run('statsView()');
+  assert.match(html, /Пройдено 3&nbsp;урока из&nbsp;/);
+  assert.match(html, /class="st-here"><button data-level="A0"/);
+  assert.match(html, /<details open><summary>/);
+  assert.match(html, /Стоит потренировать[\s\S]*data-lesson="0"/);
+  assert.match(html, /data-tab="grammar"/);
+  assert.match(html, /data-reset="ask"/);
+});
+
 test('points, day streaks and daily word review are gone, old records stay intact', () => {
   const run = context({...site, videos: []});
   run('P.xp = 120; P.days = {"2026-12-20": 40}; P.streak = {n: 3, best: 5, last: "2026-12-20"}; P.words.hola = {s: 2, due: 1, t: 1}');
@@ -1419,7 +1432,7 @@ test('No unsupported mastery claims, A1 gate and A2 return are explicit',()=>{
   run("startLesson(0);S.outcomes=S.steps.filter(isGraded).map(s=>({outcome:'bad'}));finish()");
   assert.equal(run("isDone(0)&&isOpen(1)&&!mastered(0)"),true);
   assert.doesNotMatch(run("resultView()"),/Теперь вы можете/);
-  assert.match(run("practicePanel()"),/Тренирую/);
+  assert.match(run("practicePanel()"),/Стоит потренировать/);
   assert.match(run("resultView()"), /Потренироваться · 2 задания/);
   run("startExtraPractice()");
   assert.equal(run("S.kind==='review' && S.steps.length===2 && S.steps.every(isGraded)"), true);

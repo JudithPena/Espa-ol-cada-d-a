@@ -111,14 +111,10 @@ main > .wrap:has(> .course-folio-map) { max-width:872px; }
   .course-folio-map .path .step > :last-child:not(.t):not(.node) { grid-column:2; justify-self:start; }
 }
 
-/* ---------- вкладка «Прогресс» */
+/* ---------- панели */
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px; display: grid; gap: 12px; }
 .panel + .panel { margin-top: 14px; }
 .panel h2 { font-size: 18px; }
-.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.stat { background: var(--sunken); border-radius: var(--r); padding: 12px 14px; }
-.stat b { display: block; font-family: var(--display); font-size: 22px; font-variant-numeric: tabular-nums; }
-.stat span { font-size: 13px; color: var(--muted); font-weight: 600; }
 .search { width: 100%; min-height: 48px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font: inherit; color: var(--ink); }
 .settings { display: grid; gap: 10px; }
 .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
@@ -271,7 +267,7 @@ button.glesson:hover, .gstage:not(:disabled):hover { background: var(--accent-so
 .ghero-art img { display: block; width: 84px; height: 84px; border-radius: 16px; }
 
 /* Верхняя панель держит те же края, что и страница под ней. */
-:root:has(.home) { --page: 1192px; }
+:root:has(.home, .progress-page) { --page: 1192px; }
 :root:has(.academy) { --page: 990px; }
 :root:has(.groute) { --page: 720px; }
 :root:has(.ref-page) { --page: 1280px; }
@@ -344,4 +340,101 @@ main > .wrap:has(> .home) { max-width: 1192px; }
   .home .home-doors { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .home-doors li:nth-child(3) { grid-column: auto; }
 }
+/* ---------- вкладка «Прогресс»: путь по уровням, числа, умения, настройки */
+main > .wrap:has(> .progress-page) { max-width: 1192px; }
+.progress-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 4px; }
+.progress-page h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.2; }
+.progress-page h2 { font-size: 20px; line-height: 1.25; }
+.progress-page p { margin: 0; }
+.progress-page .panel { margin: 0; padding: 20px; border: 0; border-radius: 22px; }
+.progress-page :is(ol, ul) { margin: 0; padding: 0; list-style: none; }
+.progress-page .btn.ghost { min-height: 46px; padding: 8px 20px; border-radius: 24px; font-size: 15px; }
+.progress-page progress { display: block; flex: 1; width: 100%; min-width: 0; height: 6px; border: 0; border-radius: 6px; overflow: hidden; appearance: none; background: color-mix(in srgb, var(--accent) 22%, transparent); }
+.progress-page progress::-webkit-progress-bar { background: transparent; }
+.progress-page progress::-webkit-progress-value { background: var(--accent); }
+.progress-page progress::-moz-progress-bar { background: var(--accent); }
+.st-route { padding: 22px 12px; border-radius: 26px; background: #112c59; color: #fff; }
+.progress-page .st-route h2 { margin: 0 8px; font-size: 17px; }
+.st-route p { padding: 6px 8px 0; color: #e4eafa; font-size: 14px; }
+.st-route ol { display: grid; gap: 6px; margin-top: 12px; }
+.st-route li { position: relative; min-width: 0; }
+.st-route li:not(:last-child)::before { content: ""; position: absolute; left: 42px; top: 50%; height: calc(100% + 6px); width: 4px; background: #5a7199; }
+.st-route button { position: relative; display: flex; align-items: center; gap: 16px; width: 100%; padding: 8px; border: 0; border-radius: 18px; background: none; color: #fff; text-align: left; }
+.st-route :focus-visible { outline-color: #fff; }
+.st-route button:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.st-route img { flex: none; width: 72px; height: 72px; border: 4px solid #5a7199; border-radius: 50%; object-fit: cover; object-position: 50% 60%; }
+.st-route [data-pic="A1"] { object-position: 82% 50%; }
+.st-route [data-pic="A2"] { object-position: 36% 60%; }
+.st-here img { border-color: #ffce79; }
+.st-stop { flex: 1; min-width: 0; }
+.st-stop b { font-family: var(--display); font-size: 24px; line-height: 1.2; }
+.st-stop em { margin-left: 10px; color: #ffda97; font-size: 14px; font-style: normal; font-weight: 750; }
+.st-stop > span { display: block; color: #e4eafa; font-size: 15px; }
+.st-stop > .st-bar { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+.st-bar small { color: #fff; font-size: 14px; font-weight: 700; }
+.st-route progress { height: 8px; background: #41567a; }
+.st-route progress::-webkit-progress-value { background: #ffce79; }
+.st-route progress::-moz-progress-bar { background: #ffce79; }
+.st-tiles, .st-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; }
+.st-main { gap: 16px; }
+.st-tile { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 108px; padding: 16px 20px; border: 0; border-radius: 22px; background: var(--accent-soft); color: var(--ink); text-align: left; }
+.st-tile > span:first-child { flex: 1; min-width: 0; }
+.st-tile b { display: block; font-size: 16px; }
+.st-tile > span > span { display: block; margin-top: 4px; font-size: 15px; }
+.st-tile strong { font-family: var(--display); font-size: 30px; line-height: 1.15; }
+.st-tile progress { margin-top: 10px; }
+button.st-tile:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.st-words { background: var(--sun-soft); }
+.st-letter { display: grid; place-items: center; flex: none; width: 72px; height: 72px; border-radius: 50%; background: var(--sun); color: #18203d; font-family: var(--display); font-size: 30px; font-weight: 700; }
+.skills details { border-top: 1px solid var(--line); }
+.skills summary, .st-more summary { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 0; cursor: pointer; list-style: none; }
+.skills summary::-webkit-details-marker, .st-more summary::-webkit-details-marker { display: none; }
+.skills summary b { flex: 1; min-width: 0; font-size: 17px; line-height: 1.35; overflow-wrap: anywhere; }
+.skills summary small { color: var(--good); font-size: 14px; font-weight: 750; white-space: nowrap; }
+.skills summary::after, .st-more summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: 0 5px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: translateY(-3px) rotate(45deg); }
+.skills [open] > summary::after, .st-more[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+.skills ul { display: grid; gap: 12px; padding: 2px 0 20px; }
+.skills li { display: flex; gap: 12px; line-height: 1.4; }
+.skills li .gi { flex: none; margin-top: 1px; color: var(--good); }
+.skills li span, .st-goal { display: block; min-width: 0; overflow-wrap: anywhere; }
+.skills li span::first-letter, .st-goal::first-letter { text-transform: uppercase; }
+.st-train button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px 0; border: 0; border-top: 1px solid var(--line); background: none; color: var(--ink); text-align: left; line-height: 1.35; }
+.st-train button > span { flex: 1; min-width: 0; }
+.st-train button:hover .st-goal { text-decoration: underline; text-underline-offset: 4px; }
+.st-train small { display: block; margin-top: 2px; color: var(--muted); font-size: 14px; }
+.st-train .gi { flex: none; color: var(--accent); }
+.st-more summary { min-height: 48px; border-top: 1px solid var(--line); color: var(--accent); font-weight: 750; }
+.progress-page .settings { gap: 0; }
+.settings h2 { margin-bottom: 14px; }
+.settings .row { min-height: 60px; padding: 7px 0; border-top: 1px solid var(--line); }
+.settings .row:last-child { padding-bottom: 0; }
+.st-login { display: grid; gap: 12px; padding-bottom: 18px; }
+.st-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (min-width: 640px) {
+  .progress-page { gap: 20px; }
+  .progress-page h2 { font-size: 22px; }
+  .progress-page .panel { padding: 28px; }
+  .st-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .st-main { gap: 20px; }
+  .st-route { padding: 34px 20px 24px; }
+  .progress-page .st-route h2 { margin: 0 14px; font-size: 24px; }
+  .st-route p { padding-inline: 14px; }
+  .st-route ol { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; margin-top: 16px; }
+  .st-route li:not(:last-child)::before { left: 50%; top: 78px; width: 100%; height: 4px; }
+  .st-route button { flex-direction: column; padding: 14px; text-align: center; }
+  .st-route img { width: 132px; height: 132px; border-width: 6px; }
+  .st-stop { width: 100%; }
+  .st-stop b { font-size: 30px; }
+}
+@media (min-width: 1000px) {
+  .progress-page { grid-template: "title title" auto "route route" auto "main tiles" auto "main account" 1fr / minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; }
+  .progress-page h1 { grid-area: title; }
+  .st-route { grid-area: route; }
+  .st-main { grid-area: main; }
+  .st-tiles { grid-area: tiles; grid-template-columns: minmax(0, 1fr); }
+  .progress-page .settings { grid-area: account; }
+  .st-route img { width: 150px; height: 150px; }
+  .st-route li:not(:last-child)::before { top: 87px; }
+}
+@media (max-width: 359px) { .skills summary { flex-wrap: wrap; gap: 2px 12px; } .skills summary b { flex-basis: calc(100% - 40px); } .skills summary small { order: 1; width: 100%; } }
 @media (max-width: 359px) { .ghero-art img { width: 56px; height: 56px; border-radius: 12px; } .ghero { gap: 12px; padding: 18px; } }

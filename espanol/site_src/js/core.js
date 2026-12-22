@@ -210,10 +210,10 @@ function mountLogin() {
 function accountPanel() {
   if (!API) return "";
   const name = store.get(NAME_KEY);
-  if (token) return `<section class="panel"><h2>Аккаунт</h2><span>✅ Прогресс сохраняется в Telegram${name ? `: ${esc(name)}` : ""}</span>${ownerAccess ? '<p class="muted">🔓 Режим автора: все существующие уроки и упражнения открыты.</p>' : ""}
-    <div class="two"><button class="btn ghost" data-sync>Сохранить сейчас</button><button class="btn ghost" data-logout>Выйти</button></div></section>`;
-  if (location.hostname !== MAIN_HOST) return `<section class="panel"><h2>Аккаунт</h2><span class="muted">Вход через Telegram работает на основном сайте.</span></section>`;
-  return `<section class="panel"><h2>Сохранить прогресс</h2><span>Войдите через Telegram: прогресс не пропадёт, даже если очистить данные браузера.</span><div id="tglogin"></div></section>`;
+  if (token) return `<div class="st-login"><span>Прогресс сохраняется в Telegram${name ? `: ${esc(name)}` : ""}</span>${ownerAccess ? '<p class="muted">Режим автора: все существующие уроки и упражнения открыты.</p>' : ""}
+    <div class="st-buttons"><button class="btn ghost" data-sync>Сохранить сейчас</button><button class="btn ghost" data-logout>Выйти</button></div></div>`;
+  if (location.hostname !== MAIN_HOST) return `<div class="st-login"><span class="muted">Вход через Telegram работает на основном сайте.</span></div>`;
+  return `<div class="st-login"><b>Сохраните прогресс</b><span>Войдите через Telegram: прогресс не пропадёт, даже если очистить данные браузера.</span><div id="tglogin"></div></div>`;
 }
 addEventListener("pagehide", () => { push(false, true); });
 document.addEventListener("visibilitychange", () => {

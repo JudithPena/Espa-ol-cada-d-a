@@ -45,9 +45,13 @@ function nextLesson(lv) {
   const ci = currentIndex(), ids = LESSONS.flatMap((_, i) => levelOf(i) === lv ? [i] : []);
   return lv === levelOf(ci) ? ci : ids.find(i => !isDone(i) && isOpen(i)) ?? ids.find(i => !isDone(i)) ?? ids[0];
 }
+/* Урок «вы здесь»: на уровне, который ученик открывал последним, иначе первый непройденный. */
+function hereLesson() {
+  const last = lastLevel(), chosen = last && nextLesson(last);
+  return chosen != null && isOpen(chosen) && !isDone(chosen) ? chosen : currentIndex();
+}
 function homeHero() {
-  const last = lastLevel(), chosen = last && nextLesson(last), here = chosen != null && isOpen(chosen) && !isDone(chosen);
-  const i = here ? chosen : currentIndex(), L = LESSONS[i];
+  const i = hereLesson(), L = LESSONS[i];
   if (!L) return "";
   const lv = levelOf(i), topics = COURSE.units.filter(u => u.level === lv && LESSONS.some(l => l.unit === u.number));
   const ids = LESSONS.flatMap((l, k) => l.unit === L.unit ? [k] : []), stats = levelStats(lv);
