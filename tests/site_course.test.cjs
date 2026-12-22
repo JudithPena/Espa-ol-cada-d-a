@@ -143,7 +143,7 @@ test('lesson screen is split into task and answer, and explanations keep all the
     const html = run('playerView()');
     assert.match(html, new RegExp(`data-lesson-view="${type}"`));
     assert.match(html, /class="prompt">[\s\S]*class="answers">/, type);
-    assert.match(html, /data-ctx aria-expanded="(true|false)"/);
+    assert.match(html, /class="ptitle" data-ctx aria-expanded="(true|false)" aria-controls="pctx"><small>A0 · Тема \d+ · Урок \d+<\/small><b>[^<]+<\/b>/);
   }
 });
 
@@ -180,8 +180,8 @@ test('приёмка 1, 2, 12: a scripted lesson opens with useful content — n
   const i = idx(run, 'presentarse/vocab');
   run(`startLesson(${i})`);
   const html = run('playerView()');
-  assert.match(html, /A0 · Тема 3 · Урок \d+ · Как тебя зовут\?/);
-  assert.match(html, /class="pgoal"/);
+  assert.match(html, /<small>A0 · Тема 3 · Урок \d+<\/small><b>Как тебя зовут\?<\/b>/);
+  assert.match(html, /id="pctx"><b>Цель:<\/b> представиться/);
 });
 
 test('typed answers: accents soft, meaning accents and ñ strict, article and punctuation hints', () => {
@@ -1539,7 +1539,7 @@ test('No unsupported mastery claims, A1 gate and A2 return are explicit',()=>{
   run("P=fresh();startLesson(390);S.outcomes=S.steps.filter(isGraded).map(s=>({outcome:'first'}));S.firstTry=S.outcomes.length;finish();view.level=null");
   assert.match(run("courseView()"),/data-lesson="391"/);
   assert.match(run("courseView()"),/Тема 1 из 19 · Урок 2 из 23/);
-  assert.match(run("startLesson(390);playerView()"), /A2 · Тема 1 · Урок 1 · Языковой обмен/);
+  assert.match(run("startLesson(390);playerView()"), /<small>A2 · Тема 1 · Урок 1<\/small><b>Языковой обмен/);
   run("S.outcomes=[{outcome:'bad'}];S.firstTry=0;finish()");
   assert.doesNotMatch(run("resultView()"), /Теперь вы можете/);
   assert.equal(run("mastered(390)"),true);
