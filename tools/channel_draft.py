@@ -343,10 +343,10 @@ def verb_forms(inf: str) -> set[str]:
 
 
 def forms_of(words: list[str]) -> set[str]:
-    """Слово из подсказки 💡 и его обычные формы: táper → táperes, calvo → calva, prometer → prometido."""
+    """Слово из подсказки 💡 и его обычные формы: aplicación → aplicaciones, calvo → calva, prometer → prometido."""
     out = set()
     for word in {w.lower() for w in words}:
-        out |= {word, word + "s", word + "es"}
+        out |= {word, word + "s", morph.plural(word)}
         if word.endswith("o"):
             out |= {word[:-1] + end for end in ("a", "os", "as")}
         if len(word) > 3 and morph.is_verb(word[:-2] if word.endswith("se") else word):
