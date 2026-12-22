@@ -12,6 +12,15 @@ const UI_ICONS = {
   home: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',
   course: '<path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2zM9 4v14M15 6v14"/>',
   stats: '<path d="M4 20h16M7 16v-4M12 16V7M17 16v-7"/>',
+  play: '<path d="M8 5l11 7-11 7z"/>',
+  pause: '<path d="M8.500 5v14M15.500 5v14"/>',
+  repeat: '<path d="M4 5v5h5"/><path d="M4.500 10a8 8 0 1 1-.5 4"/>',
+  captions: '<rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M7 11h6M16 11h1M7 15h2M12 15h5"/>',
+  speed: '<path d="M4 17a8.500 8.500 0 1 1 16 0"/><path d="M12 15l4-5"/>',
+  sound: '<path d="M4 9.500v5h3.500L12 18V6L7.500 9.500z"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>',
+  silent: '<path d="M4 9.500v5h3.500L12 18V6L7.500 9.500z"/><path d="M16 9.500l5 5M21 9.500l-5 5"/>',
+  expand: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
+  close: '<path d="M6 6l12 12M18 6L6 18"/>',
   video: '<rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M10 9l5 3-5 3z"/>',
 };
 const uiIcon = name => `<svg class="gi" aria-hidden="true" viewBox="0 0 24 24">${UI_ICONS[name]}</svg>`;

@@ -88,110 +88,165 @@ h2 + .btn.wide, h2 + .muted { margin-top: 10px; display: flex; }
 .vseg summary { cursor: pointer; font-weight: 700; color: var(--accent); }
 .vseg ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 15px; }
 
-.mcard.video-episode-card { grid-template-columns: 2.5rem minmax(0, 1fr) 1rem; gap: 12px; min-height: 70px; }
-.video-episode-number { text-align: center; color: var(--accent); font-size: 1.2rem; font-weight: 800; font-variant-numeric: tabular-nums; }
-.video-episode-card:disabled { opacity: 1; cursor: default; color: var(--muted); background: var(--sunken); box-shadow: none; }
-.video-episode-card:disabled .video-episode-number { color: inherit; }
+/* ---------- «Разбор видео»: карточка сериала, подсказки, серии */
+main > .wrap:has(> .vid) { max-width: 1192px; }
+.vid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-width: 0; }
+.vid > .ac-back { grid-area: auto; }
+.vid > h1, .vid > header h1 { font-size: clamp(25px, 6.500vw, 36px); line-height: 1.2; overflow-wrap: anywhere; }
+.vid .vid-place { margin: 0 0 4px; color: var(--muted); font-size: 15px; font-weight: 700; }
+.vid > header h1 + .vid-place { margin: 6px 0 0; font-weight: 500; }
+.vid-hero { display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden; border-radius: 26px; background: #112c59; color: #e4eafa; }
+.vid-hero img { display: block; width: 100%; height: 190px; object-fit: cover; object-position: 46% 50%; }
+.vid-about { display: grid; gap: 14px; padding: 20px 22px 22px; }
+.vid-about h2 { margin-top: -8px; color: #fff; font-size: clamp(24px, 4vw, 38px); line-height: 1.15; overflow-wrap: anywhere; }
+.vid-about p { margin: 0; font-size: 16px; line-height: 1.45; }
+.vid-about .vid-kicker { color: #ffda97; font-size: 15px; font-weight: 750; }
+.vid-about b { color: #fff; }
+.vid-about .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; border-radius: 30px; background: #ffce79; color: #142944; box-shadow: none; }
+.vid-about .btn:hover { background: #ffe4ab; }
+.vid-about .btn:focus-visible { outline-color: #fff; }
+.vid-about .gi { width: 20px; height: 20px; }
+.vid ul { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; }
+.vid .vid-tips { gap: 16px; padding: 20px; border-radius: 22px; background: var(--sun-soft); }
+.vid-tips li { display: flex; align-items: center; gap: 14px; font-size: 15px; line-height: 1.35; }
+.vid-tips .gi { flex: none; box-sizing: border-box; width: 46px; height: 46px; padding: 11px; border-radius: 50%; background: #e8a020; color: #18203d; }
+.vid-tips b { display: block; font-size: 16px; }
+.vid-list { padding: 20px 8px 12px; border-radius: 22px; background: var(--surface); }
+.vid-list header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 0 12px 12px; }
+.vid-list header span { color: var(--muted); font-size: 14px; }
+.vid-list h2 { font-size: 20px; }
+.vid-list h3 { margin: 18px 12px 6px; color: var(--muted); font-size: 16px; }
+.vid-list li > button, .vid-soon li { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 10px; border: 0; border-radius: 18px; color: var(--ink); text-align: left; overflow-wrap: anywhere; }
+.vid-list li > button { background: var(--accent-soft); }
+.vid-list li + li > button { margin-top: 8px; }
+.vid-list li span:nth-child(2) { flex: 1; min-width: 0; }
+.vid-list b { display: block; font-size: 17px; line-height: 1.3; }
+.vid-list small { display: block; margin-top: 2px; font-size: 14px; }
+.vid-soon li, .vid-soon .vid-number { color: var(--muted); }
+.vid-number { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 800; }
+.vid-number .gi { width: 20px; height: 20px; }
+.vid-soon .vid-number { background: var(--sunken); }
+.vid-list .vid-go { flex: none; padding: 10px 18px; border-radius: 22px; background: var(--accent); color: var(--on-accent); font-size: 15px; font-weight: 800; }
+.vid-list button:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+@media (max-width: 359px) { .vid-list .vid-go { padding-inline: 12px; } .vid-list li > button { gap: 10px; } }
+@media (min-width: 640px) {
+  .vid { gap: 20px; }
+  .vid-hero { grid-template-columns: minmax(0, 1.100fr) minmax(0, 1fr); }
+  .vid-hero img { order: 1; height: 100%; min-height: 330px; object-position: 43% 50%; }
+  .vid-about { align-content: center; justify-items: start; gap: 18px; padding: clamp(28px, 4vw, 48px); }
+  .vid-about .btn { padding-inline: 30px; }
+  .vid .vid-tips { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding: 26px; }
+  .vid-list { padding: 28px 18px 18px; }
+  .vid .vid-soon { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
+}
+@media (min-width: 1000px) {
+  .vid-hero img { min-height: 380px; object-position: 44% 50%; }
+  .vid .vid-soon { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 
-.study-video { margin-top: 10px; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
-.study-video-stage { background: #121721; }
-.study-video-frame { position: relative; width: 100%; }
+/* ---------- плеер: корень включает и карточку слова, поэтому она видна и на весь экран */
+.study-video { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; min-width: 0; }
+.study-video-box { overflow: hidden; border-radius: 24px; background: #112c59; color: #fff; }
+.study-video-frame { position: relative; width: 100%; background: #0a1328; }
 .study-video-screen video { display: block; width: 100%; aspect-ratio: 16 / 9; cursor: pointer; }
 .study-video-playback {
   position: absolute; inset: auto 0 0; color-scheme: dark;
-  display: grid; padding: 12px 8px 4px; color: #fff;
+  display: grid; padding: 18px 8px 4px; color: #fff;
   background: linear-gradient(transparent, rgb(8 12 19 / 92%) 46%);
 }
 .study-video-playback-actions { display: flex; align-items: center; gap: 2px; }
-.study-video-playback .study-video-icon { flex: none; font-size: 21px; }
-.study-video-time {
-  margin-inline-end: auto; white-space: nowrap; font-size: .8125rem; font-variant-numeric: tabular-nums;
-}
-.study-video-volume, .study-video-seek {
-  margin: 0; min-width: 0; accent-color: #e4ebff;
-}
+.study-video-time { margin-inline-end: auto; white-space: nowrap; font-size: .875rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.study-video-volume, .study-video-seek { margin: 0; min-width: 0; accent-color: #ffce79; }
 .study-video-volume { width: clamp(3rem, 10vw, 6rem); margin-inline-end: 6px; }
-.study-video-seek { width: 100%; height: 22px; }
+.study-video-seek { width: calc(100% - 16px); height: 24px; margin-inline: 8px; }
 .study-video-speed {
-  box-sizing: border-box; min-height: 36px; max-width: 4.65rem; padding: 0 2px;
-  border: 0; border-radius: 6px; background: transparent; color: #fff; font: inherit; font-size: .8125rem;
+  box-sizing: border-box; min-height: 44px; width: 4.400rem; padding: 0 4px;
+  border: 0; border-radius: 8px; background: transparent; color: #fff; font: inherit; font-size: .9375rem; font-weight: 800;
 }
 .study-video-speed option { background: #151d2a; }
-@media (pointer: coarse), (max-width: 32rem) {
-  .study-video-volume { display: none; }
-}
-.study-video-controls { display: flex; flex-direction: column; background: #121721; }
-.study-video-bar { position: relative; min-height: 44px; }
-.study-video-icon {
-  display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 8px;
-  background: transparent; color: #fff; font: 26px/1 "Segoe UI Symbol", sans-serif; cursor: pointer;
-}
-.study-video-bar > .study-video-icon { position: absolute; top: 50%; transform: translateY(-50%); }
-.study-video-bar > [data-replay-cue] { inset-inline-start: 4px; }
-.study-video-bar > [data-study-fullscreen] { inset-inline-end: 4px; }
-.study-video-icon:hover:enabled { background: rgb(255 255 255 / 14%); }
-.study-video-icon:disabled { opacity: .35; cursor: default; }
-.study-video-icon:focus-visible { outline: 2px solid #ffdc93; outline-offset: -3px; }
+@media (pointer: coarse), (max-width: 32rem) { .study-video-volume { display: none; } }
+.study-video-icon { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #fff; }
+.study-video-icon .gi { width: 24px; height: 24px; }
+.study-video-icon:hover:enabled, .study-video-replay:hover:enabled { background: rgb(255 255 255 / 14%); }
+.study-video-icon:disabled, .study-video-replay:disabled { opacity: .45; cursor: default; }
+.study-video :is(.study-video-icon, .study-video-replay, .study-video-speed, .study-video-seek, .study-video-word):focus-visible { outline: 2px solid #ffdc93; outline-offset: -2px; }
+.study-video-bar { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; padding: 14px 12px 20px; }
 .study-video-captions {
-  padding: 3px 3.1rem; pointer-events: none; text-align: center;
-  color: #fff; font-size: clamp(1rem, 3.5vw, 1.35rem); font-weight: 700; line-height: 1.35;
-  white-space: pre-wrap; overflow-wrap: anywhere;
+  flex: 1 0 100%; min-height: 132px; text-align: center;   /* место под три строки: кнопка не прыгает между репликами */
+  font-size: 19px; font-weight: 700; line-height: 44px; white-space: pre-wrap; overflow-wrap: anywhere;
 }
 .study-video-word {
-  min-height: 34px; padding: 2px 2px; border: 0; border-radius: 5px; background: transparent;
-  color: inherit; font: inherit; cursor: pointer; pointer-events: auto; touch-action: manipulation;
+  min-height: 44px; padding: 0 3px; border: 0; border-radius: 10px; background: transparent;
+  color: inherit; font: inherit; line-height: 1.3; cursor: pointer; touch-action: manipulation;
   max-inline-size: 100%; overflow-wrap: anywhere;
 }
-.study-video-word[aria-pressed="true"] { color: #1c2639; background: #ffdc93; }
-.study-video-word:focus-visible { outline: 2px solid #ffdc93; outline-offset: 1px; }
-.study-video-status { margin: 0; padding: 12px 16px; }
+.study-video-glue { white-space: nowrap; }
+.study-video-glue .study-video-word { white-space: normal; }
+.study-video-word:hover { background: rgb(255 255 255 / 14%); }
+.study-video-word[aria-pressed="true"] { color: #142944; background: #ffce79; }
+.study-video-replay { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px; border: 1.5px solid #8ea2c6; border-radius: 24px; background: none; color: #fff; font-size: 15px; font-weight: 750; }
+.study-video-replay .gi { width: 20px; height: 20px; }
+.study-video-status { margin: 0; padding: 0 20px 18px; color: #e4eafa; text-align: center; }
 .study-video [hidden] { display: none; }
-.study-video-popup {
-  position: relative;
-  width: max-content; max-width: min(25rem, calc(100% - 16px));
-  margin: 6px 0 10px; padding: 7px 12px; border: 1px solid #46546b;
-  border-radius: 12px; background: #242e3e; color: #fff; box-shadow: 0 3px 10px #0005; overflow-anchor: none;
+.study-video-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-width: 0; }
+.study-video-word-card { min-height: 196px; padding: 20px; border-radius: 22px; background: var(--sun-soft); scroll-margin-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+.study-video-hint { margin: 0; font-size: 16px; line-height: 1.45; }
+.study-video-popup:not([hidden]) + .study-video-hint { display: none; }
+.study-video-definition { display: grid; gap: 6px; min-width: 0; font-size: 16px; line-height: 1.45; overflow-wrap: anywhere; }
+.study-video-definition [data-study-surface] { font-family: var(--display); font-size: 22px; line-height: 1.25; }
+.study-video-definition strong { margin-bottom: 4px; font-size: 18px; line-height: 1.35; }
+.study-video-definition i { font-style: normal; font-weight: 750; }
+.study-video-next { padding: 20px; border-radius: 22px; background: var(--surface); overflow-wrap: anywhere; }
+.study-video-next h2 { margin-bottom: 6px; font-size: 18px; }
+.study-video-next b { font-size: 17px; }
+.study-video-next p { margin: 4px 0 14px; color: var(--muted); font-size: 15px; }
+.study-video-next .btn { min-height: 46px; padding: 0 20px; border-radius: 24px; font-size: 15px; box-shadow: none; }
+@media (min-width: 640px) {
+  .study-video { gap: 20px; }
+  .study-video-bar { padding: 20px 28px; }
+  .study-video-captions { min-height: 88px; font-size: 24px; }
+  .study-video-side { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; align-items: start; }
+  .study-video-word-card, .study-video-next { padding: 26px; }
 }
-.study-video-popup::after {
-  content: ""; position: absolute; left: var(--study-popup-arrow, 50%); top: -5px;
-  width: 8px; height: 8px; border: solid #46546b; border-width: 1px 0 0 1px;
-  background: inherit; transform: translateX(-50%) rotate(45deg); pointer-events: none;
+@media (min-width: 1000px) {
+  .study-video { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .study-video-side { grid-template-columns: minmax(0, 1fr); }
 }
-.study-video-definition { display: grid; gap: 2px; min-width: 0; line-height: 1.2; overflow-wrap: anywhere; }
-.study-video-definition strong { font-size: 1rem; }
-.study-video-definition span { color: #bfcada; font-size: .875rem; }
-.study-video-definition [data-study-grammar] { color: #cbd6e6; font-size: .78rem; }
-.study-video-note { margin: 6px 0; }
 .study-video-online iframe, .study-video-online [data-study-youtube] {
   display: block; width: 100%; height: auto; min-height: 200px; aspect-ratio: 16 / 9; border: 0;
 }
-.study-video-source { display: inline-block; margin: 10px 16px; }
+.study-video-source { display: block; padding: 0 20px 20px; color: #ffda97; text-align: center; }
+/* Весь экран: видео, строка перевода, субтитры. */
 .study-video-expanded {
-  --surface: #0e131b; --sunken: #222b38; --ink: #f2f5fc; --muted: #b8c2d1;
-  --line: #465263; --accent: #bac8ff; --on-accent: #10182a;
-  color: var(--ink); color-scheme: dark;
-  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto auto;
-  overflow: auto;
-  overscroll-behavior: contain; margin: 0; border: 0; border-radius: 0;
+  --study-popup-space: 4.5rem;
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) var(--study-popup-space) auto auto; gap: 0;
+  align-items: stretch; overflow: auto; overscroll-behavior: contain; margin: 0; background: #0e131b; color: #fff; color-scheme: dark;
 }
 .study-video-expanded::backdrop { background: #0e131b; }
-.study-video-expanded .study-video-stage { display: contents; }
-.study-video-expanded .study-video-screen {
-  display: grid; place-items: center; min-height: 0; container-type: size;
-}
-.study-video-expanded .study-video-controls {
-  --study-popup-space: 3.75rem;
-  position: relative; padding-block-start: var(--study-popup-space); background: #151d2a;
-}
-.study-video-expanded .study-video-captions {
-  font-size: clamp(1.35rem, min(3.05vw, 6.4dvh), 3.5rem);
-  line-height: 1.2; min-height: 1.6em; padding: .2em 3.1rem;
-}
+.study-video-expanded :is(.study-video-box, .study-video-stage, .study-video-side, .study-video-word-card) { display: contents; }
+.study-video-expanded :is(.study-video-next, .study-video-hint) { display: none; }
+.study-video-expanded .study-video-screen { grid-area: 1 / 1; display: grid; place-items: center; min-height: 0; container-type: size; }
+.study-video-expanded .study-video-bar { grid-area: 3 / 1; min-height: 60px; padding: 4px 3.400rem 8px; background: #112c59; }
+.study-video-expanded .study-video-details { grid-area: 4 / 1; background: #112c59; }
+.study-video-expanded .study-video-captions { min-height: 1.6em; font-size: clamp(1.350rem, min(3.050vw, 6.400dvh), 3.500rem); line-height: 1.35; }
+.study-video-expanded .study-video-word { min-height: 0; }
+@media (pointer: coarse) { .study-video-expanded .study-video-word { min-height: 40px; } }
+.study-video-expanded .study-video-replay { position: absolute; inset-inline-start: 4px; top: 50%; width: 44px; height: 44px; min-height: 0; padding: 0; border: 0; transform: translateY(-50%); }
+.study-video-expanded .study-video-replay .gi { width: 26px; height: 26px; }
+.study-video-expanded .study-video-replay span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.study-video-expanded .study-video-bar > [data-study-fullscreen] { position: absolute; inset-inline-end: 4px; top: 50%; transform: translateY(-50%); }
 .study-video-expanded .study-video-popup {
-  position: absolute; z-index: 1; inset-inline-start: 0; inset-block-start: calc(var(--study-popup-space) - 4px);
-  transform: translateY(-100%); margin-block: 0; padding-block: 5px;
+  grid-area: 2 / 1; align-self: end; position: relative; z-index: 1;
+  width: max-content; max-width: min(28rem, calc(100% - 16px)); margin-bottom: 9px; padding: 8px 14px;
+  border: 1px solid #8ea2c6; border-radius: 14px; background: #24427a; box-shadow: 0 3px 10px #0005;
 }
-.study-video-expanded .study-video-popup::after { top: auto; bottom: -5px; transform: translateX(-50%) rotate(225deg); }
+.study-video-expanded .study-video-popup::after {
+  content: ""; position: absolute; left: var(--study-popup-arrow, 50%); bottom: -5px; width: 8px; height: 8px;
+  border: solid #8ea2c6; border-width: 0 1px 1px 0; background: inherit; transform: translateX(-50%) rotate(45deg);
+}
+.study-video-expanded .study-video-definition { gap: 2px; font-size: .875rem; line-height: 1.3; }
+.study-video-expanded .study-video-definition [data-study-surface] { display: none; }   /* слово и так выделено над переводом */
+.study-video-expanded .study-video-definition strong { margin: 0; font-size: 1rem; }
 .study-video-expanded .study-video-details:has(.study-video-status[hidden]) { display: none; }
 .study-video-expanded .study-video-screen > :is(.study-video-frame, iframe, [data-study-youtube]) {
   width: min(100%, max(12rem, calc(177.78dvh - 12rem)));
@@ -199,10 +254,6 @@ h2 + .btn.wide, h2 + .muted { margin-top: 10px; display: flex; }
 }
 .study-video-viewport { position: fixed; inset: 0; z-index: 100; }
 .study-video-viewport-open { overflow: hidden; }
-@media (max-width: 26rem) {
-  .study-video-expanded .study-video-controls { --study-popup-space: 4.5rem; }
-}
-@media (pointer: coarse) { .study-video-word { min-height: 40px; } }
 
 .book-block { line-height: 1.65; }
 .book-block p { white-space: pre-line; }
@@ -768,7 +819,7 @@ button.glesson:hover, .gstage:not(:disabled):hover { background: var(--accent-so
 .ghero-art img { display: block; width: 84px; height: 84px; border-radius: 16px; }
 
 /* Верхняя панель держит те же края, что и страница под ней. */
-:root:has(.home, .progress-page) { --page: 1192px; }
+:root:has(.home, .progress-page, .vid) { --page: 1192px; }
 :root:has(.academy) { --page: 990px; }
 :root:has(.ac-topic) { --page: 1192px; }
 :root:has(.groute) { --page: 720px; }
@@ -4490,6 +4541,15 @@ const UI_ICONS = {
   home: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',
   course: '<path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2zM9 4v14M15 6v14"/>',
   stats: '<path d="M4 20h16M7 16v-4M12 16V7M17 16v-7"/>',
+  play: '<path d="M8 5l11 7-11 7z"/>',
+  pause: '<path d="M8.500 5v14M15.500 5v14"/>',
+  repeat: '<path d="M4 5v5h5"/><path d="M4.500 10a8 8 0 1 1-.5 4"/>',
+  captions: '<rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M7 11h6M16 11h1M7 15h2M12 15h5"/>',
+  speed: '<path d="M4 17a8.500 8.500 0 1 1 16 0"/><path d="M12 15l4-5"/>',
+  sound: '<path d="M4 9.500v5h3.500L12 18V6L7.500 9.500z"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>',
+  silent: '<path d="M4 9.500v5h3.500L12 18V6L7.500 9.500z"/><path d="M16 9.500l5 5M21 9.500l-5 5"/>',
+  expand: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
+  close: '<path d="M6 6l12 12M18 6L6 18"/>',
   video: '<rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M10 9l5 3-5 3z"/>',
 };
 const uiIcon = name => `<svg class="gi" aria-hidden="true" viewBox="0 0 24 24">${UI_ICONS[name]}</svg>`;
@@ -4939,89 +4999,77 @@ function refFullScreen(button) {
 document.addEventListener("fullscreenchange",()=>{const button=document.querySelector("[data-ref-full]"); if(button)button.setAttribute("aria-pressed",String(!!document.fullscreenElement));});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){const page=document.querySelector(".ref-expanded");if(page){page.classList.remove("ref-expanded");page.querySelector("[data-ref-full]")?.setAttribute("aria-pressed","false");}}});
 const VIDEO_TABS = ["videos", "video-level", "video-series", "video"];
-const allVideosBack = '<button class="btn ghost sm back" data-tab="videos">← Все уровни</button>';
 const videoById = id => COURSE.videos.find(video => video.id === id);
 const videoSeries = () => COURSE.videoSeries || [];
 const videoSeriesById = id => videoSeries().find(series => series.id === id);
 const videoSeriesFor = id => videoSeries().find(series => series.episodes.some(episode => episode.video === id));
-const standaloneVideos = level => COURSE.videos.filter(video => video.level === level && !videoSeriesFor(video.id));
+const standaloneVideos = () => COURSE.videos.filter(video => !videoSeriesFor(video.id));
 
-function videoRoute(level, seriesId, videoId) {
-  const video = videoById(videoId);
-  const series = video ? videoSeriesFor(video.id) : videoSeriesById(seriesId);
-  view.videoLevel = series?.level || video?.level || (level === "A0" || BOOK_LEVELS.includes(level) ? level : null);
-  view.videoSeries = series?.id || null;
-  view.video = video?.id || null;
-  view.tab = video ? "video" : series ? "video-series" : view.videoLevel ? "video-level" : "videos";
+/* Раздел умещается на одной странице: старые адреса уровней и сериалов из истории открывают её же. */
+function videoRoute(videoId) {
+  view.video = videoById(videoId)?.id || null;
+  view.tab = view.video ? "video" : "videos";
 }
 
-function videoGo(level, series, video) {
-  videoRoute(level, series, video);
+function videoGo(video) {
+  videoRoute(video);
   render();
   window.scrollTo(0, 0);
 }
 
 function restoreVideoRoute(state) {
-  if (!VIDEO_TABS.includes(state.tab)) return;
-  videoRoute(state.tab === "videos" ? null : state.videoLevel,
-    state.tab === "video-series" || state.tab === "video" ? state.videoSeries : null,
-    state.tab === "video" ? state.video : null);
+  if (VIDEO_TABS.includes(state.tab)) videoRoute(state.tab === "video" ? state.video : null);
+}
+
+const videoMinutes = video => video?.minutes ? `${video.minutes} ${plural(video.minutes, "минута", "минуты", "минут")}` : "";
+const videoBack = (label, tab) => `<button class="ac-back" data-tab="${tab}">${uiIcon("back")}${label}</button>`;
+
+function videoSeriesHero(series, index) {
+  const {title, video} = series.episodes[index], minutes = videoMinutes(videoById(video));
+  return `<section class="vid-hero"><img src="academy/video.webp" alt="" fetchpriority="high"><div class="vid-about">
+    <p class="vid-kicker">Сериал, уровень ${esc(series.level)}</p><h2 lang="es">${esc(series.title)}</h2>
+    ${series.description ? `<p>${esc(series.description)}</p>` : ""}
+    <p>Серия ${index + 1}: <b lang="es">${esc(title)}</b>${minutes ? `, ${minutes}` : ""}</p>
+    <button class="btn" data-video="${esc(video)}">${uiIcon("play")}Смотреть серию</button></div></section>`;
+}
+
+function videoTips() {
+  const tip = (icon, title, text) => `<li>${uiIcon(icon)}<span><b>${title}</b>${text}</span></li>`;
+  return `<ul class="vid-tips">${tip("captions", "Нажмите на слово", "Покажем перевод и грамматику")}${tip("repeat", "Не расслышали?", "Повторите реплику одной кнопкой")}${tip("speed", "Слишком быстро?", "Замедлите видео")}</ul>`;
+}
+
+function videoEpisodes(series) {
+  const row = ({title, video}, index) => {
+    const text = note => `<span class="vid-number">${index + 1}</span><span><b lang="es">${esc(title)}</b>${note ? `<small>${note}</small>` : ""}</span>`;
+    return video ? `<li><button data-video="${esc(video)}">${text(videoMinutes(videoById(video)))}<span class="vid-go">Смотреть</span></button></li>` : `<li>${text("")}</li>`;
+  };
+  const rows = open => series.episodes.map((episode, index) => !!episode.video === open ? row(episode, index) : "").join("");
+  const count = series.episodes.filter(episode => episode.video).length, soon = rows(false);
+  return `<section class="vid-list"><header><h2>Серии</h2><span>${count === 1 ? "Открыта" : "Открыто"} ${count} из ${series.episodes.length}</span></header>
+    <ul>${rows(true)}</ul>${soon ? `<h3>Пока недоступны</h3><ul class="vid-soon">${soon}</ul>` : ""}</section>`;
 }
 
 function videosView() {
-  const series = videoSeries();
-  const levels = [...COURSE.videos, ...series].some(item => item.level === "A0") ? ["A0", ...BOOK_LEVELS] : BOOK_LEVELS;
-  const cards = levels.map(level => {
-    const count = standaloneVideos(level).length + series.filter(item => item.level === level).length;
-    if (!count) return `<div class="lvl soon" aria-label="Уровень ${level}, пока нет видео"><b>${level}</b><small>пока нет</small></div>`;
-    return `<button class="lvl" data-video-level="${level}"><b>${level}</b><small>${count} ${plural(count, "материал", "материала", "материалов")}</small></button>`;
+  const alone = standaloneVideos();
+  const series = videoSeries().map((item, index) => {
+    const first = item.episodes.findIndex(episode => episode.video);
+    return `${first < 0 ? `<h2 lang="es">${esc(item.title)}</h2>` : videoSeriesHero(item, first)}${index ? "" : videoTips()}${videoEpisodes(item)}`;
   }).join("");
-  return `<button class="btn ghost sm back" data-tab="home">← Главная</button><h2>🎬 Разбор видео</h2>
-    <p class="muted">Выберите уровень</p><div class="levels">${cards}</div>`;
-}
-
-function videoSeriesAvailability(series) {
-  return `${series.episodes.filter(episode => episode.video).length} из ${series.episodes.length} серий можно посмотреть`;
-}
-
-function videoLevelView() {
-  const level = view.videoLevel;
-  const series = videoSeries().filter(item => item.level === level).map(item =>
-    `<button class="mcard" data-video-series="${esc(item.id)}"><span class="mi" aria-hidden="true">🎬</span><span><b lang="es">${esc(item.title)}</b><small>${videoSeriesAvailability(item)}</small></span><span aria-hidden="true">›</span></button>`);
-  const videos = standaloneVideos(level).map(video => {
-    const title = video.interactive ? video.title : `№${video.n}. ${video.title}`;
+  const cards = alone.map(video => {
     const count = video.segments.length;
     const detail = video.interactive ? "Интерактивные субтитры" : `${count} ${plural(count, "фраза", "фразы", "фраз")}`;
-    return `<button class="mcard" data-video="${esc(video.id)}"><span class="mi" aria-hidden="true">🎬</span><span><b>${esc(title)}</b><small>${detail}</small></span><span aria-hidden="true">›</span></button>`;
-  });
-  const cards = series.concat(videos).join("");
-  return `${allVideosBack}<h2>Видео · ${esc(level)}</h2>${cards ? `<div class="menu">${cards}</div>` : '<p class="muted">На этом уровне пока нет видео.</p>'}`;
-}
-
-function videoLevelBack(level) {
-  return level ? `<button class="btn ghost sm back" data-video-level="${esc(level)}">← Видео уровня ${esc(level)}</button>` : allVideosBack;
-}
-
-function videoSeriesView() {
-  const series = videoSeriesById(view.videoSeries);
-  const episodes = series.episodes.map(({title, video}, index) => {
-    const number = String(index + 1).padStart(2, "0");
-    const status = video ? "Смотреть серию" : "Пока недоступна";
-    return `<button type="button" class="mcard video-episode-card" ${video ? `data-video="${esc(video)}"` : "disabled"}>
-      <span class="video-episode-number">${number}</span><span><b lang="es">${esc(title)}</b><small>${status}</small></span>
-      <span aria-hidden="true">${video ? "›" : ""}</span></button>`;
+    return `<li><button data-video="${esc(video.id)}"><span class="vid-number">${uiIcon("play")}</span><span><b>${esc(video.interactive ? video.title : `№${video.n}. ${video.title}`)}</b><small>${esc(video.level)}, ${detail}</small></span><span class="vid-go">Смотреть</span></button></li>`;
   }).join("");
-  return `${videoLevelBack(series.level)}<h2 lang="es">${esc(series.title)}</h2>
-    <p class="muted">${esc(series.level)} · ${videoSeriesAvailability(series)}</p><div class="menu">${episodes}</div>`;
+  return `<div class="vid">${videoBack("Главная", "home")}<h1>Разбор видео</h1>${series}
+    ${cards ? `<section class="vid-list"><header><h2>${series ? "Другие видео" : "Все видео"}</h2></header><ul>${cards}</ul></section>` : ""}
+    ${series || cards ? "" : '<p class="muted">Видео пока нет.</p>'}</div>`;
 }
 
 function videoView() {
   const v = videoById(view.video);
   if (!v) { videoRoute(); return videosView(); }
-  const series = videoSeriesFor(v.id);
-  const back = series ? `<button class="btn ghost sm back" data-video-series="${esc(series.id)}">← Все серии</button>` : videoLevelBack(v.level);
-  if (v.interactive) return studyVideoView(v, back);
-  return `${back}<h2>№${v.n}. ${esc(v.title)}</h2>
+  if (v.interactive) return studyVideoView(v, videoSeriesFor(v.id));
+  return `${videoBack("Все видео", "videos")}<h2>№${v.n}. ${esc(v.title)}</h2>
     <a class="btn wide" href="${esc(v.url)}" target="_blank" rel="noopener">▶ Смотреть видео</a>
     ${v.segments.map(s => `<section class="vseg">
       <div class="es">${playBtn(s.es)} ${esc(s.es)}</div>
@@ -5033,27 +5081,40 @@ function videoView() {
 
 const studyWordPattern = /\p{L}[\p{L}\p{M}]*/gu;
 
-function studyVideoView(lesson, back) {
+function studyVideoNext(series, index) {
+  const next = series?.episodes[index + 1];
+  if (!next) return "";
+  const button = next.video ? `<button class="btn ghost" data-video="${esc(next.video)}">Смотреть</button>` : '<button class="btn ghost" data-tab="videos">Все серии</button>';
+  return `<section class="study-video-next"><h2>Следующая серия</h2><b lang="es">${esc(next.title)}</b>
+    <p>${next.video ? videoMinutes(videoById(next.video)) : "Пока недоступна"}</p>${button}</section>`;
+}
+
+/* Корень плеера включает карточку слова: на весь экран открывается он целиком, и перевод остаётся виден. */
+function studyVideoView(lesson, series) {
   const {poster, automatic, youtube} = lesson.player;
+  const index = series ? series.episodes.findIndex(episode => episode.video === lesson.id) : -1;
   const fullscreen = `<button type="button" class="study-video-icon" data-study-fullscreen
-    aria-label="Во весь экран с субтитрами" title="Во весь экран с субтитрами"><span aria-hidden="true">⛶</span></button>`;
-  return `${back}
-    <h2 lang="es">${esc(lesson.title)}</h2>
-    ${automatic ? '<p class="muted study-video-note">Субтитры и перевод подготовлены автоматически.</p>' : ""}
+    aria-label="Во весь экран с субтитрами" title="Во весь экран с субтитрами">${uiIcon("expand")}</button>`;
+  return `<div class="vid">${videoBack(series ? "Все серии" : "Все видео", "videos")}
+    <header>${series ? `<p class="vid-place"><span lang="es">${esc(series.title)}</span>, серия ${index + 1} из ${series.episodes.length}</p>` : ""}
+    <h1 lang="es">${esc(series ? series.episodes[index].title : lesson.title)}</h1>
+    ${automatic ? '<p class="vid-place">Субтитры и перевод подготовлены автоматически.</p>' : ""}</header>
     <section class="study-video${youtube ? " study-video-online" : ""}" data-study-video aria-label="Учебный видеоплеер">
-      <div class="study-video-stage">
+      <div class="study-video-box"><div class="study-video-stage">
         <div class="study-video-screen">
           ${youtube ? '<div data-study-youtube></div>' : `
           <div class="study-video-frame">
             <video playsinline disablepictureinpicture preload="metadata"
               aria-label="Учебная сцена"${poster ? ` poster="${esc(poster)}"` : ""}></video>
             <div class="study-video-playback" role="group" aria-label="Управление видео">
+              <input class="study-video-seek" type="range" min="0" max="0" step="0.01" value="0" disabled
+                data-study-seek aria-label="Перемотка">
               <div class="study-video-playback-actions">
                 <button type="button" class="study-video-icon" data-study-play disabled
-                  aria-label="Воспроизвести" title="Воспроизвести"><span aria-hidden="true">▶</span></button>
+                  aria-label="Воспроизвести" title="Воспроизвести">${uiIcon("play")}</button>
                 <span class="study-video-time" data-study-time aria-hidden="true">0:00 / 0:00</span>
                 <button type="button" class="study-video-icon" data-study-mute
-                  aria-label="Выключить звук" title="Выключить звук"><span aria-hidden="true">🔊&#xfe0e;</span></button>
+                  aria-label="Выключить звук" title="Выключить звук">${uiIcon("sound")}</button>
                 <input class="study-video-volume" type="range" min="0" max="1" step="0.01" value="1"
                   data-study-volume aria-label="Громкость">
                 <select class="study-video-speed" data-study-speed aria-label="Скорость воспроизведения"
@@ -5063,32 +5124,35 @@ function studyVideoView(lesson, back) {
                 </select>
                 ${fullscreen}
               </div>
-              <input class="study-video-seek" type="range" min="0" max="0" step="0.01" value="0" disabled
-                data-study-seek aria-label="Перемотка">
             </div>
           </div>`}
         </div>
-        <div class="study-video-controls">
-          <div class="study-video-bar">
-            <button type="button" class="study-video-icon" data-replay-cue disabled
-              aria-label="Повторить реплику" title="Повторить реплику"><span aria-hidden="true">↺</span></button>
-            <div class="study-video-captions" lang="es" aria-label="Испанские субтитры"></div>
-            ${youtube ? fullscreen : ""}
-          </div>
-          <div class="study-video-popup" role="group" aria-label="Перевод и грамматика" hidden>
-            <div id="study-video-definition" class="study-video-definition" aria-live="polite">
-              <strong data-study-translation></strong>
-              <span lang="es" data-study-lemma></span>
-              <span data-study-grammar></span>
-            </div>
-          </div>
+        <div class="study-video-bar">
+          <div class="study-video-captions" lang="es" aria-label="Испанские субтитры"></div>
+          <button type="button" class="study-video-replay" data-replay-cue disabled
+            title="Повторить реплику">${uiIcon("repeat")}<span>Повторить реплику</span></button>
+          ${youtube ? fullscreen : ""}
         </div>
       </div>
       <div class="study-video-details">
         <p class="study-video-status" role="status">Загружаем видео…</p>
         ${youtube ? `<a class="study-video-source" href="https://www.youtube.com/watch?v=${esc(youtube)}" target="_blank" rel="noopener">Открыть на YouTube</a>` : ""}
+      </div></div>
+      <div class="study-video-side">
+        <div class="study-video-word-card">
+          <div class="study-video-popup" role="group" aria-label="Перевод и грамматика" hidden>
+            <div id="study-video-definition" class="study-video-definition" aria-live="polite">
+              <b lang="es" data-study-surface></b>
+              <strong data-study-translation></strong>
+              <span data-study-base>Словарная форма: <i lang="es" data-study-lemma></i></span>
+              <span data-study-grammar></span>
+            </div>
+          </div>
+          <p class="study-video-hint">Нажмите на слово в субтитрах. Здесь появятся перевод и грамматика.</p>
+        </div>
+        ${studyVideoNext(series, index)}
       </div>
-    </section>`;
+    </section></div>`;
 }
 
 function studyCaption(cue) {
@@ -5103,7 +5167,9 @@ function studyCaption(cue) {
     html += `<button type="button" class="study-video-word" aria-pressed="false" data-study-word="${esc(key)}">${esc(surface)}</button>`;
     at = start + surface.length;
   }
-  return html + esc(es.slice(at));
+  // Знак препинания не отрываем от слова: иначе запятая уходит на новую строку одна.
+  return (html + esc(es.slice(at))).replace(/([^\s<>]*)(<button[^>]*>[^<]*<\/button>)([^\s<>]*)/g,
+    (all, before, button, after) => before || after ? `<span class="study-video-glue">${all}</span>` : all);
 }
 
 let studyYouTubeApi;
@@ -5130,7 +5196,6 @@ function loadStudyYouTube() {
 
 function studyVideoFullscreen(root, signal) {
   const button = root.querySelector("[data-study-fullscreen]");
-  const icon = button.querySelector("span");
   let viewport = false;
 
   function update() {
@@ -5141,7 +5206,8 @@ function studyVideoFullscreen(root, signal) {
     const label = expanded ? "Выйти из полного экрана" : "Во весь экран с субтитрами";
     button.setAttribute("aria-label", label);
     button.title = label;
-    icon.textContent = expanded ? "×" : "⛶";
+    button.innerHTML = uiIcon(expanded ? "close" : "expand");
+    root.dispatchEvent(new Event("study-video-resize"));
   }
   function leaveViewport() {
     if (!viewport) return;
@@ -5207,7 +5273,7 @@ function mountStudyVideoControls(root, video, play, signal) {
     playButton.disabled = !video.readyState || !!video.error;
     playButton.setAttribute("aria-label", label);
     playButton.title = label;
-    playButton.firstElementChild.textContent = paused ? "▶" : "❚❚";
+    playButton.innerHTML = uiIcon(paused ? "play" : "pause");
   }
   function updateTime(at) {
     const label = `${studyVideoTime(at)} / ${studyVideoTime(Number(seek.max))}`;
@@ -5229,7 +5295,7 @@ function mountStudyVideoControls(root, video, play, signal) {
     const label = silent ? "Включить звук" : "Выключить звук";
     mute.setAttribute("aria-label", label);
     mute.title = label;
-    mute.firstElementChild.textContent = silent ? "🔇\ufe0e" : "🔊\ufe0e";
+    mute.innerHTML = uiIcon(silent ? "silent" : "sound");
     volume.value = video.muted ? 0 : video.volume;
   }
   function togglePlay() {
@@ -5271,10 +5337,11 @@ function mountStudyVideoControls(root, video, play, signal) {
 
 function mountStudyVideo(root, {cues, src, duration, youtube}) {
   const video = root.querySelector("video");
-  const controls = root.querySelector(".study-video-controls");
   const captions = root.querySelector(".study-video-captions");
   const popup = root.querySelector(".study-video-popup");
   const translation = popup.querySelector("[data-study-translation]");
+  const surface = popup.querySelector("[data-study-surface]");
+  const base = popup.querySelector("[data-study-base]");
   const lemma = popup.querySelector("[data-study-lemma]");
   const grammar = popup.querySelector("[data-study-grammar]");
   const status = root.querySelector(".study-video-status");
@@ -5286,8 +5353,9 @@ function mountStudyVideo(root, {cues, src, duration, youtube}) {
   studyVideoFullscreen(root, controller.signal);
 
   function positionPopup() {
-    if (!selected) return;
-    const bounds = controls.getBoundingClientRect();
+    popup.style.marginLeft = "";   // стрелка и сдвиг нужны только на весь экран, на странице карточка стоит на месте
+    if (!selected || !root.classList.contains("study-video-expanded")) return;
+    const bounds = root.getBoundingClientRect();
     const word = selected.getBoundingClientRect();
     const center = word.left + word.width / 2 - bounds.left;
     const width = popup.offsetWidth;
@@ -5296,7 +5364,8 @@ function mountStudyVideo(root, {cues, src, duration, youtube}) {
     popup.style.setProperty("--study-popup-arrow", `${Math.max(10, Math.min(center - start, width - 10))}px`);
   }
   const resize = new ResizeObserver(positionPopup);
-  resize.observe(controls);
+  resize.observe(root);
+  root.addEventListener("study-video-resize", positionPopup, {signal: controller.signal});
   controller.signal.addEventListener("abort", () => resize.disconnect(), {once: true});
 
   function clearPopup() {
@@ -5345,7 +5414,9 @@ function mountStudyVideo(root, {cues, src, duration, youtube}) {
     selected.setAttribute("aria-pressed", "true");
     selected.setAttribute("aria-describedby", "study-video-definition");
     popup.hidden = false;
+    surface.textContent = button.textContent;
     lemma.textContent = entry[0];
+    base.hidden = entry[0].toLowerCase() === button.textContent.toLowerCase();
     translation.textContent = entry[1];
     grammar.textContent = entry[2];
     positionPopup();
@@ -5379,7 +5450,11 @@ function mountStudyVideo(root, {cues, src, duration, youtube}) {
     finishHover();
   });
   captions.addEventListener("focusin", event => inspect(event.target.closest("[data-study-word]")));
-  captions.addEventListener("click", event => inspect(event.target.closest("[data-study-word]")));
+  captions.addEventListener("click", event => {
+    const button = event.target.closest("[data-study-word]");
+    inspect(button);
+    if (button && !popup.hidden && !root.classList.contains("study-video-expanded")) popup.parentElement.scrollIntoView({block: "nearest"});
+  });
   replay.addEventListener("click", () => {
     if (!cue || video?.error) return;
     if (video) video.currentTime = cue.start;
@@ -7035,14 +7110,12 @@ function render() {
 const NAV_STATE_KEY = "espanol_nav_state";
 let navCur = null, navRestoring = false, navSkipPop = false, pendingGrammarResume = null;
 function navKey() {
-  const inVideoCatalog = VIDEO_TABS.includes(view.tab);
   return { tab: view.tab, academyTopic: view.tab === "course" ? view.academyTopic ?? null : null, level: view.level || null, grammar: view.grammar || null,
     reference: view.tab === "grammar-reference" ? view.reference || null : null,
-    video: inVideoCatalog ? view.video || null : null, videoLevel: inVideoCatalog ? view.videoLevel || null : null,
-    videoSeries: inVideoCatalog ? view.videoSeries || null : null,
+    video: view.tab === "video" ? view.video || null : null,
     bookSeries: view.bookSeries || null, bookLevel: view.bookLevel || null, book: view.book || null, bookChapter: view.bookChapter || null, mode: G ? "grammar" : S ? "lesson" : "" };
 }
-const NAV_KEYS = ["tab", "academyTopic", "level", "grammar", "reference", "video", "videoLevel", "videoSeries", "bookSeries", "bookLevel", "book", "bookChapter", "mode"];
+const NAV_KEYS = ["tab", "academyTopic", "level", "grammar", "reference", "video", "bookSeries", "bookLevel", "book", "bookChapter", "mode"];
 const navSame = (a, b) => !!a && !!b && NAV_KEYS.every(k => (a[k] || null) === (b[k] || null));
 const navUrl = () => location.pathname + location.search + (refHash() || bookHash());
 function navSave(key) {
@@ -7132,7 +7205,7 @@ function renderView() {
     return;
   }
   const body = { home: homeView, course: courseView, grammar: grammarView, "grammar-reference":refView, videos: videosView,
-    "video-level": videoLevelView, "video-series": videoSeriesView, video: videoView,
+    video: videoView,
     books: booksView, "book-series": bookSeriesRouteView, "book-level": bookLevelView, "book-chapters": bookChaptersView, book: bookView, stats: statsView }[view.tab]();
   app.innerHTML = `${topBar()}<main><div class="wrap">${body}</div></main>${tabsBar()}`;
   if (view.tab === "grammar-reference") refFilter();
@@ -7447,9 +7520,7 @@ document.addEventListener("click", e => {
   if (d.bookNav === "levels") return bookGo();
   if (d.bookNav === "level") return bookGo(view.bookLevel);
   if (d.bookNav === "chapters") return bookGo(view.bookLevel, view.book);
-  if (d.videoLevel) return videoGo(d.videoLevel);
-  if (d.videoSeries) return videoGo(null, d.videoSeries);
-  if (d.video) return videoGo(null, null, d.video);
+  if (d.video) return videoGo(d.video);
   if (d.tab === "videos") return videoGo();
   if (d.tab) { if (d.tab === "books") return bookGo(); if (d.tab === "course") { view.academyTopic = null; view.level = lastLevel(); } if (d.tab === "grammar") view.grammar = null; view.tab = d.tab; view.confirmReset = false; render(); window.scrollTo(0, 0); return; }
   if (d.placement != null) return startPlacement(d.placement);

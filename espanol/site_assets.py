@@ -146,7 +146,8 @@ def study_videos(directory: Path, resources: Resources) -> list[dict]:
         if poster.is_file():
             player['poster'] = resources.write('v', poster.read_bytes(), 'webp')
         videos.append({'id': f'lesson-{path.stem}', 'title': lesson['title'], 'level': lesson['level'],
-                       'interactive': True, 'segments': [], 'player': player})
+                       'interactive': True, 'segments': [], 'player': player,
+                       **({'minutes': max(1, round(duration / 60))} if duration else {})})
     return videos
 
 
@@ -168,7 +169,9 @@ def study_video_series(directory: Path, videos: list[dict]) -> list[dict]:
             episode_ids.add(lesson)
             video = f'lesson-{lesson}'
             episodes.append({'title': episode_title, 'video': video if video in available else None})
-        series.append({'id': path.stem, 'title': title, 'level': level, 'episodes': episodes})
+        description = catalog.get('description', '').strip()
+        series.append({'id': path.stem, 'title': title, 'level': level, 'episodes': episodes,
+                       **({'description': description} if description else {})})
     return series
 
 

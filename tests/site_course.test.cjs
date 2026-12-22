@@ -34,6 +34,24 @@ test('the former review and dictionary tabs return to the home page', () => {
   assert.doesNotMatch(run('courseView()'), /data-review/);
 });
 
+test('video section: one page with the series, episodes from data and the word card inside the player', () => {
+  const cues = [{start: 1, end: 2, es: "Hola.", ru: "Привет.", spans: [["Hola", "hola", "привет", "Приветствие."]]}];
+  const run = context({...site, videos: [
+    {id: "lesson-a", title: "Serie · 01. Uno", level: "A2", interactive: true, segments: [], minutes: 24, player: {cues, src: "x.mp4"}},
+    {id: "lesson-b", title: "Aparte", level: "A1", interactive: true, segments: [], player: {cues, youtube: "abc"}}],
+    videoSeries: [{id: "s", title: "Serie", level: "A2", description: "Про друзей", episodes: [{title: "Uno", video: "lesson-a"}, {title: "Dos", video: null}]}]});
+  const page = run('videosView()');
+  assert.match(page, /<h1>Разбор видео<\/h1>[\s\S]*Сериал, уровень A2[\s\S]*Про друзей[\s\S]*24 минуты[\s\S]*Открыта 1 из 2[\s\S]*Пока недоступны[\s\S]*Dos[\s\S]*Другие видео[\s\S]*Aparte/);
+  run('view.video = "lesson-a"');
+  const episode = run('videoView()');
+  assert.match(episode, /серия 1 из 2[\s\S]*<h1 lang="es">Uno<\/h1>[\s\S]*data-study-video[\s\S]*Повторить реплику[\s\S]*data-study-surface[\s\S]*Следующая серия[\s\S]*Dos[\s\S]*Пока недоступна[\s\S]*<\/section><\/div>$/);
+  run('view.video = "lesson-b"');
+  assert.match(run('videoView()'), /<h1 lang="es">Aparte<\/h1>[\s\S]*data-study-youtube/);
+  assert.doesNotMatch(run('videoView()'), /Следующая серия/);
+  for (const tab of ["videos", "video-level", "video-series"]) assert.equal(run(`restoreVideoRoute({tab: "${tab}", videoLevel: "A2", videoSeries: "s"}); view.tab`), "videos");
+  assert.equal(run('restoreVideoRoute({tab: "video", video: "lesson-a"}); view.tab + view.video'), "videolesson-a");
+});
+
 test('home card offers the same lesson as the course page and lists every open level', () => {
   const run = context({...site, videos: []});
   assert.match(run('homeView()'), /<button class="btn" data-lesson="0">Начать урок</);

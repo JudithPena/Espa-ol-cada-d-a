@@ -185,14 +185,12 @@ function render() {
 const NAV_STATE_KEY = "espanol_nav_state";
 let navCur = null, navRestoring = false, navSkipPop = false, pendingGrammarResume = null;
 function navKey() {
-  const inVideoCatalog = VIDEO_TABS.includes(view.tab);
   return { tab: view.tab, academyTopic: view.tab === "course" ? view.academyTopic ?? null : null, level: view.level || null, grammar: view.grammar || null,
     reference: view.tab === "grammar-reference" ? view.reference || null : null,
-    video: inVideoCatalog ? view.video || null : null, videoLevel: inVideoCatalog ? view.videoLevel || null : null,
-    videoSeries: inVideoCatalog ? view.videoSeries || null : null,
+    video: view.tab === "video" ? view.video || null : null,
     bookSeries: view.bookSeries || null, bookLevel: view.bookLevel || null, book: view.book || null, bookChapter: view.bookChapter || null, mode: G ? "grammar" : S ? "lesson" : "" };
 }
-const NAV_KEYS = ["tab", "academyTopic", "level", "grammar", "reference", "video", "videoLevel", "videoSeries", "bookSeries", "bookLevel", "book", "bookChapter", "mode"];
+const NAV_KEYS = ["tab", "academyTopic", "level", "grammar", "reference", "video", "bookSeries", "bookLevel", "book", "bookChapter", "mode"];
 const navSame = (a, b) => !!a && !!b && NAV_KEYS.every(k => (a[k] || null) === (b[k] || null));
 const navUrl = () => location.pathname + location.search + (refHash() || bookHash());
 function navSave(key) {
@@ -282,7 +280,7 @@ function renderView() {
     return;
   }
   const body = { home: homeView, course: courseView, grammar: grammarView, "grammar-reference":refView, videos: videosView,
-    "video-level": videoLevelView, "video-series": videoSeriesView, video: videoView,
+    video: videoView,
     books: booksView, "book-series": bookSeriesRouteView, "book-level": bookLevelView, "book-chapters": bookChaptersView, book: bookView, stats: statsView }[view.tab]();
   app.innerHTML = `${topBar()}<main><div class="wrap">${body}</div></main>${tabsBar()}`;
   if (view.tab === "grammar-reference") refFilter();
@@ -597,9 +595,7 @@ document.addEventListener("click", e => {
   if (d.bookNav === "levels") return bookGo();
   if (d.bookNav === "level") return bookGo(view.bookLevel);
   if (d.bookNav === "chapters") return bookGo(view.bookLevel, view.book);
-  if (d.videoLevel) return videoGo(d.videoLevel);
-  if (d.videoSeries) return videoGo(null, d.videoSeries);
-  if (d.video) return videoGo(null, null, d.video);
+  if (d.video) return videoGo(d.video);
   if (d.tab === "videos") return videoGo();
   if (d.tab) { if (d.tab === "books") return bookGo(); if (d.tab === "course") { view.academyTopic = null; view.level = lastLevel(); } if (d.tab === "grammar") view.grammar = null; view.tab = d.tab; view.confirmReset = false; render(); window.scrollTo(0, 0); return; }
   if (d.placement != null) return startPlacement(d.placement);

@@ -1,87 +1,75 @@
 const VIDEO_TABS = ["videos", "video-level", "video-series", "video"];
-const allVideosBack = '<button class="btn ghost sm back" data-tab="videos">← Все уровни</button>';
 const videoById = id => COURSE.videos.find(video => video.id === id);
 const videoSeries = () => COURSE.videoSeries || [];
 const videoSeriesById = id => videoSeries().find(series => series.id === id);
 const videoSeriesFor = id => videoSeries().find(series => series.episodes.some(episode => episode.video === id));
-const standaloneVideos = level => COURSE.videos.filter(video => video.level === level && !videoSeriesFor(video.id));
+const standaloneVideos = () => COURSE.videos.filter(video => !videoSeriesFor(video.id));
 
-function videoRoute(level, seriesId, videoId) {
-  const video = videoById(videoId);
-  const series = video ? videoSeriesFor(video.id) : videoSeriesById(seriesId);
-  view.videoLevel = series?.level || video?.level || (level === "A0" || BOOK_LEVELS.includes(level) ? level : null);
-  view.videoSeries = series?.id || null;
-  view.video = video?.id || null;
-  view.tab = video ? "video" : series ? "video-series" : view.videoLevel ? "video-level" : "videos";
+/* Раздел умещается на одной странице: старые адреса уровней и сериалов из истории открывают её же. */
+function videoRoute(videoId) {
+  view.video = videoById(videoId)?.id || null;
+  view.tab = view.video ? "video" : "videos";
 }
 
-function videoGo(level, series, video) {
-  videoRoute(level, series, video);
+function videoGo(video) {
+  videoRoute(video);
   render();
   window.scrollTo(0, 0);
 }
 
 function restoreVideoRoute(state) {
-  if (!VIDEO_TABS.includes(state.tab)) return;
-  videoRoute(state.tab === "videos" ? null : state.videoLevel,
-    state.tab === "video-series" || state.tab === "video" ? state.videoSeries : null,
-    state.tab === "video" ? state.video : null);
+  if (VIDEO_TABS.includes(state.tab)) videoRoute(state.tab === "video" ? state.video : null);
+}
+
+const videoMinutes = video => video?.minutes ? `${video.minutes} ${plural(video.minutes, "минута", "минуты", "минут")}` : "";
+const videoBack = (label, tab) => `<button class="ac-back" data-tab="${tab}">${uiIcon("back")}${label}</button>`;
+
+function videoSeriesHero(series, index) {
+  const {title, video} = series.episodes[index], minutes = videoMinutes(videoById(video));
+  return `<section class="vid-hero"><img src="academy/video.webp" alt="" fetchpriority="high"><div class="vid-about">
+    <p class="vid-kicker">Сериал, уровень ${esc(series.level)}</p><h2 lang="es">${esc(series.title)}</h2>
+    ${series.description ? `<p>${esc(series.description)}</p>` : ""}
+    <p>Серия ${index + 1}: <b lang="es">${esc(title)}</b>${minutes ? `, ${minutes}` : ""}</p>
+    <button class="btn" data-video="${esc(video)}">${uiIcon("play")}Смотреть серию</button></div></section>`;
+}
+
+function videoTips() {
+  const tip = (icon, title, text) => `<li>${uiIcon(icon)}<span><b>${title}</b>${text}</span></li>`;
+  return `<ul class="vid-tips">${tip("captions", "Нажмите на слово", "Покажем перевод и грамматику")}${tip("repeat", "Не расслышали?", "Повторите реплику одной кнопкой")}${tip("speed", "Слишком быстро?", "Замедлите видео")}</ul>`;
+}
+
+function videoEpisodes(series) {
+  const row = ({title, video}, index) => {
+    const text = note => `<span class="vid-number">${index + 1}</span><span><b lang="es">${esc(title)}</b>${note ? `<small>${note}</small>` : ""}</span>`;
+    return video ? `<li><button data-video="${esc(video)}">${text(videoMinutes(videoById(video)))}<span class="vid-go">Смотреть</span></button></li>` : `<li>${text("")}</li>`;
+  };
+  const rows = open => series.episodes.map((episode, index) => !!episode.video === open ? row(episode, index) : "").join("");
+  const count = series.episodes.filter(episode => episode.video).length, soon = rows(false);
+  return `<section class="vid-list"><header><h2>Серии</h2><span>${count === 1 ? "Открыта" : "Открыто"} ${count} из ${series.episodes.length}</span></header>
+    <ul>${rows(true)}</ul>${soon ? `<h3>Пока недоступны</h3><ul class="vid-soon">${soon}</ul>` : ""}</section>`;
 }
 
 function videosView() {
-  const series = videoSeries();
-  const levels = [...COURSE.videos, ...series].some(item => item.level === "A0") ? ["A0", ...BOOK_LEVELS] : BOOK_LEVELS;
-  const cards = levels.map(level => {
-    const count = standaloneVideos(level).length + series.filter(item => item.level === level).length;
-    if (!count) return `<div class="lvl soon" aria-label="Уровень ${level}, пока нет видео"><b>${level}</b><small>пока нет</small></div>`;
-    return `<button class="lvl" data-video-level="${level}"><b>${level}</b><small>${count} ${plural(count, "материал", "материала", "материалов")}</small></button>`;
+  const alone = standaloneVideos();
+  const series = videoSeries().map((item, index) => {
+    const first = item.episodes.findIndex(episode => episode.video);
+    return `${first < 0 ? `<h2 lang="es">${esc(item.title)}</h2>` : videoSeriesHero(item, first)}${index ? "" : videoTips()}${videoEpisodes(item)}`;
   }).join("");
-  return `<button class="btn ghost sm back" data-tab="home">← Главная</button><h2>🎬 Разбор видео</h2>
-    <p class="muted">Выберите уровень</p><div class="levels">${cards}</div>`;
-}
-
-function videoSeriesAvailability(series) {
-  return `${series.episodes.filter(episode => episode.video).length} из ${series.episodes.length} серий можно посмотреть`;
-}
-
-function videoLevelView() {
-  const level = view.videoLevel;
-  const series = videoSeries().filter(item => item.level === level).map(item =>
-    `<button class="mcard" data-video-series="${esc(item.id)}"><span class="mi" aria-hidden="true">🎬</span><span><b lang="es">${esc(item.title)}</b><small>${videoSeriesAvailability(item)}</small></span><span aria-hidden="true">›</span></button>`);
-  const videos = standaloneVideos(level).map(video => {
-    const title = video.interactive ? video.title : `№${video.n}. ${video.title}`;
+  const cards = alone.map(video => {
     const count = video.segments.length;
     const detail = video.interactive ? "Интерактивные субтитры" : `${count} ${plural(count, "фраза", "фразы", "фраз")}`;
-    return `<button class="mcard" data-video="${esc(video.id)}"><span class="mi" aria-hidden="true">🎬</span><span><b>${esc(title)}</b><small>${detail}</small></span><span aria-hidden="true">›</span></button>`;
-  });
-  const cards = series.concat(videos).join("");
-  return `${allVideosBack}<h2>Видео · ${esc(level)}</h2>${cards ? `<div class="menu">${cards}</div>` : '<p class="muted">На этом уровне пока нет видео.</p>'}`;
-}
-
-function videoLevelBack(level) {
-  return level ? `<button class="btn ghost sm back" data-video-level="${esc(level)}">← Видео уровня ${esc(level)}</button>` : allVideosBack;
-}
-
-function videoSeriesView() {
-  const series = videoSeriesById(view.videoSeries);
-  const episodes = series.episodes.map(({title, video}, index) => {
-    const number = String(index + 1).padStart(2, "0");
-    const status = video ? "Смотреть серию" : "Пока недоступна";
-    return `<button type="button" class="mcard video-episode-card" ${video ? `data-video="${esc(video)}"` : "disabled"}>
-      <span class="video-episode-number">${number}</span><span><b lang="es">${esc(title)}</b><small>${status}</small></span>
-      <span aria-hidden="true">${video ? "›" : ""}</span></button>`;
+    return `<li><button data-video="${esc(video.id)}"><span class="vid-number">${uiIcon("play")}</span><span><b>${esc(video.interactive ? video.title : `№${video.n}. ${video.title}`)}</b><small>${esc(video.level)}, ${detail}</small></span><span class="vid-go">Смотреть</span></button></li>`;
   }).join("");
-  return `${videoLevelBack(series.level)}<h2 lang="es">${esc(series.title)}</h2>
-    <p class="muted">${esc(series.level)} · ${videoSeriesAvailability(series)}</p><div class="menu">${episodes}</div>`;
+  return `<div class="vid">${videoBack("Главная", "home")}<h1>Разбор видео</h1>${series}
+    ${cards ? `<section class="vid-list"><header><h2>${series ? "Другие видео" : "Все видео"}</h2></header><ul>${cards}</ul></section>` : ""}
+    ${series || cards ? "" : '<p class="muted">Видео пока нет.</p>'}</div>`;
 }
 
 function videoView() {
   const v = videoById(view.video);
   if (!v) { videoRoute(); return videosView(); }
-  const series = videoSeriesFor(v.id);
-  const back = series ? `<button class="btn ghost sm back" data-video-series="${esc(series.id)}">← Все серии</button>` : videoLevelBack(v.level);
-  if (v.interactive) return studyVideoView(v, back);
-  return `${back}<h2>№${v.n}. ${esc(v.title)}</h2>
+  if (v.interactive) return studyVideoView(v, videoSeriesFor(v.id));
+  return `${videoBack("Все видео", "videos")}<h2>№${v.n}. ${esc(v.title)}</h2>
     <a class="btn wide" href="${esc(v.url)}" target="_blank" rel="noopener">▶ Смотреть видео</a>
     ${v.segments.map(s => `<section class="vseg">
       <div class="es">${playBtn(s.es)} ${esc(s.es)}</div>
@@ -93,27 +81,40 @@ function videoView() {
 
 const studyWordPattern = /\p{L}[\p{L}\p{M}]*/gu;
 
-function studyVideoView(lesson, back) {
+function studyVideoNext(series, index) {
+  const next = series?.episodes[index + 1];
+  if (!next) return "";
+  const button = next.video ? `<button class="btn ghost" data-video="${esc(next.video)}">Смотреть</button>` : '<button class="btn ghost" data-tab="videos">Все серии</button>';
+  return `<section class="study-video-next"><h2>Следующая серия</h2><b lang="es">${esc(next.title)}</b>
+    <p>${next.video ? videoMinutes(videoById(next.video)) : "Пока недоступна"}</p>${button}</section>`;
+}
+
+/* Корень плеера включает карточку слова: на весь экран открывается он целиком, и перевод остаётся виден. */
+function studyVideoView(lesson, series) {
   const {poster, automatic, youtube} = lesson.player;
+  const index = series ? series.episodes.findIndex(episode => episode.video === lesson.id) : -1;
   const fullscreen = `<button type="button" class="study-video-icon" data-study-fullscreen
-    aria-label="Во весь экран с субтитрами" title="Во весь экран с субтитрами"><span aria-hidden="true">⛶</span></button>`;
-  return `${back}
-    <h2 lang="es">${esc(lesson.title)}</h2>
-    ${automatic ? '<p class="muted study-video-note">Субтитры и перевод подготовлены автоматически.</p>' : ""}
+    aria-label="Во весь экран с субтитрами" title="Во весь экран с субтитрами">${uiIcon("expand")}</button>`;
+  return `<div class="vid">${videoBack(series ? "Все серии" : "Все видео", "videos")}
+    <header>${series ? `<p class="vid-place"><span lang="es">${esc(series.title)}</span>, серия ${index + 1} из ${series.episodes.length}</p>` : ""}
+    <h1 lang="es">${esc(series ? series.episodes[index].title : lesson.title)}</h1>
+    ${automatic ? '<p class="vid-place">Субтитры и перевод подготовлены автоматически.</p>' : ""}</header>
     <section class="study-video${youtube ? " study-video-online" : ""}" data-study-video aria-label="Учебный видеоплеер">
-      <div class="study-video-stage">
+      <div class="study-video-box"><div class="study-video-stage">
         <div class="study-video-screen">
           ${youtube ? '<div data-study-youtube></div>' : `
           <div class="study-video-frame">
             <video playsinline disablepictureinpicture preload="metadata"
               aria-label="Учебная сцена"${poster ? ` poster="${esc(poster)}"` : ""}></video>
             <div class="study-video-playback" role="group" aria-label="Управление видео">
+              <input class="study-video-seek" type="range" min="0" max="0" step="0.01" value="0" disabled
+                data-study-seek aria-label="Перемотка">
               <div class="study-video-playback-actions">
                 <button type="button" class="study-video-icon" data-study-play disabled
-                  aria-label="Воспроизвести" title="Воспроизвести"><span aria-hidden="true">▶</span></button>
+                  aria-label="Воспроизвести" title="Воспроизвести">${uiIcon("play")}</button>
                 <span class="study-video-time" data-study-time aria-hidden="true">0:00 / 0:00</span>
                 <button type="button" class="study-video-icon" data-study-mute
-                  aria-label="Выключить звук" title="Выключить звук"><span aria-hidden="true">🔊&#xfe0e;</span></button>
+                  aria-label="Выключить звук" title="Выключить звук">${uiIcon("sound")}</button>
                 <input class="study-video-volume" type="range" min="0" max="1" step="0.01" value="1"
                   data-study-volume aria-label="Громкость">
                 <select class="study-video-speed" data-study-speed aria-label="Скорость воспроизведения"
@@ -123,32 +124,35 @@ function studyVideoView(lesson, back) {
                 </select>
                 ${fullscreen}
               </div>
-              <input class="study-video-seek" type="range" min="0" max="0" step="0.01" value="0" disabled
-                data-study-seek aria-label="Перемотка">
             </div>
           </div>`}
         </div>
-        <div class="study-video-controls">
-          <div class="study-video-bar">
-            <button type="button" class="study-video-icon" data-replay-cue disabled
-              aria-label="Повторить реплику" title="Повторить реплику"><span aria-hidden="true">↺</span></button>
-            <div class="study-video-captions" lang="es" aria-label="Испанские субтитры"></div>
-            ${youtube ? fullscreen : ""}
-          </div>
-          <div class="study-video-popup" role="group" aria-label="Перевод и грамматика" hidden>
-            <div id="study-video-definition" class="study-video-definition" aria-live="polite">
-              <strong data-study-translation></strong>
-              <span lang="es" data-study-lemma></span>
-              <span data-study-grammar></span>
-            </div>
-          </div>
+        <div class="study-video-bar">
+          <div class="study-video-captions" lang="es" aria-label="Испанские субтитры"></div>
+          <button type="button" class="study-video-replay" data-replay-cue disabled
+            title="Повторить реплику">${uiIcon("repeat")}<span>Повторить реплику</span></button>
+          ${youtube ? fullscreen : ""}
         </div>
       </div>
       <div class="study-video-details">
         <p class="study-video-status" role="status">Загружаем видео…</p>
         ${youtube ? `<a class="study-video-source" href="https://www.youtube.com/watch?v=${esc(youtube)}" target="_blank" rel="noopener">Открыть на YouTube</a>` : ""}
+      </div></div>
+      <div class="study-video-side">
+        <div class="study-video-word-card">
+          <div class="study-video-popup" role="group" aria-label="Перевод и грамматика" hidden>
+            <div id="study-video-definition" class="study-video-definition" aria-live="polite">
+              <b lang="es" data-study-surface></b>
+              <strong data-study-translation></strong>
+              <span data-study-base>Словарная форма: <i lang="es" data-study-lemma></i></span>
+              <span data-study-grammar></span>
+            </div>
+          </div>
+          <p class="study-video-hint">Нажмите на слово в субтитрах. Здесь появятся перевод и грамматика.</p>
+        </div>
+        ${studyVideoNext(series, index)}
       </div>
-    </section>`;
+    </section></div>`;
 }
 
 function studyCaption(cue) {
@@ -163,7 +167,9 @@ function studyCaption(cue) {
     html += `<button type="button" class="study-video-word" aria-pressed="false" data-study-word="${esc(key)}">${esc(surface)}</button>`;
     at = start + surface.length;
   }
-  return html + esc(es.slice(at));
+  // Знак препинания не отрываем от слова: иначе запятая уходит на новую строку одна.
+  return (html + esc(es.slice(at))).replace(/([^\s<>]*)(<button[^>]*>[^<]*<\/button>)([^\s<>]*)/g,
+    (all, before, button, after) => before || after ? `<span class="study-video-glue">${all}</span>` : all);
 }
 
 let studyYouTubeApi;
@@ -190,7 +196,6 @@ function loadStudyYouTube() {
 
 function studyVideoFullscreen(root, signal) {
   const button = root.querySelector("[data-study-fullscreen]");
-  const icon = button.querySelector("span");
   let viewport = false;
 
   function update() {
@@ -201,7 +206,8 @@ function studyVideoFullscreen(root, signal) {
     const label = expanded ? "Выйти из полного экрана" : "Во весь экран с субтитрами";
     button.setAttribute("aria-label", label);
     button.title = label;
-    icon.textContent = expanded ? "×" : "⛶";
+    button.innerHTML = uiIcon(expanded ? "close" : "expand");
+    root.dispatchEvent(new Event("study-video-resize"));
   }
   function leaveViewport() {
     if (!viewport) return;
@@ -267,7 +273,7 @@ function mountStudyVideoControls(root, video, play, signal) {
     playButton.disabled = !video.readyState || !!video.error;
     playButton.setAttribute("aria-label", label);
     playButton.title = label;
-    playButton.firstElementChild.textContent = paused ? "▶" : "❚❚";
+    playButton.innerHTML = uiIcon(paused ? "play" : "pause");
   }
   function updateTime(at) {
     const label = `${studyVideoTime(at)} / ${studyVideoTime(Number(seek.max))}`;
@@ -289,7 +295,7 @@ function mountStudyVideoControls(root, video, play, signal) {
     const label = silent ? "Включить звук" : "Выключить звук";
     mute.setAttribute("aria-label", label);
     mute.title = label;
-    mute.firstElementChild.textContent = silent ? "🔇\ufe0e" : "🔊\ufe0e";
+    mute.innerHTML = uiIcon(silent ? "silent" : "sound");
     volume.value = video.muted ? 0 : video.volume;
   }
   function togglePlay() {
@@ -331,10 +337,11 @@ function mountStudyVideoControls(root, video, play, signal) {
 
 function mountStudyVideo(root, {cues, src, duration, youtube}) {
   const video = root.querySelector("video");
-  const controls = root.querySelector(".study-video-controls");
   const captions = root.querySelector(".study-video-captions");
   const popup = root.querySelector(".study-video-popup");
   const translation = popup.querySelector("[data-study-translation]");
+  const surface = popup.querySelector("[data-study-surface]");
+  const base = popup.querySelector("[data-study-base]");
   const lemma = popup.querySelector("[data-study-lemma]");
   const grammar = popup.querySelector("[data-study-grammar]");
   const status = root.querySelector(".study-video-status");
@@ -346,8 +353,9 @@ function mountStudyVideo(root, {cues, src, duration, youtube}) {
   studyVideoFullscreen(root, controller.signal);
 
   function positionPopup() {
-    if (!selected) return;
-    const bounds = controls.getBoundingClientRect();
+    popup.style.marginLeft = "";   // стрелка и сдвиг нужны только на весь экран, на странице карточка стоит на месте
+    if (!selected || !root.classList.contains("study-video-expanded")) return;
+    const bounds = root.getBoundingClientRect();
     const word = selected.getBoundingClientRect();
     const center = word.left + word.width / 2 - bounds.left;
     const width = popup.offsetWidth;
@@ -356,7 +364,8 @@ function mountStudyVideo(root, {cues, src, duration, youtube}) {
     popup.style.setProperty("--study-popup-arrow", `${Math.max(10, Math.min(center - start, width - 10))}px`);
   }
   const resize = new ResizeObserver(positionPopup);
-  resize.observe(controls);
+  resize.observe(root);
+  root.addEventListener("study-video-resize", positionPopup, {signal: controller.signal});
   controller.signal.addEventListener("abort", () => resize.disconnect(), {once: true});
 
   function clearPopup() {
@@ -405,7 +414,9 @@ function mountStudyVideo(root, {cues, src, duration, youtube}) {
     selected.setAttribute("aria-pressed", "true");
     selected.setAttribute("aria-describedby", "study-video-definition");
     popup.hidden = false;
+    surface.textContent = button.textContent;
     lemma.textContent = entry[0];
+    base.hidden = entry[0].toLowerCase() === button.textContent.toLowerCase();
     translation.textContent = entry[1];
     grammar.textContent = entry[2];
     positionPopup();
@@ -439,7 +450,11 @@ function mountStudyVideo(root, {cues, src, duration, youtube}) {
     finishHover();
   });
   captions.addEventListener("focusin", event => inspect(event.target.closest("[data-study-word]")));
-  captions.addEventListener("click", event => inspect(event.target.closest("[data-study-word]")));
+  captions.addEventListener("click", event => {
+    const button = event.target.closest("[data-study-word]");
+    inspect(button);
+    if (button && !popup.hidden && !root.classList.contains("study-video-expanded")) popup.parentElement.scrollIntoView({block: "nearest"});
+  });
   replay.addEventListener("click", () => {
     if (!cue || video?.error) return;
     if (video) video.currentTime = cue.start;

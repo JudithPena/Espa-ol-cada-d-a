@@ -12,9 +12,11 @@ test('video captions keep a phrase in one button and distinguish later occurrenc
     es: '¿Está claro? «Está claro».',
     spans: [['Está claro'], ['Está claro']],
   });
-  assert.match(html, /^¿<button[^>]+data-study-word="0">Está claro<\/button>\? «<button[^>]+data-study-word="1">Está claro<\/button>»\.$/);
+  const glue = /<\/?span[^>]*>/g;
+  assert.match(html, /<span class="study-video-glue">¿<button[^>]+>Está claro<\/button>\?<\/span> <span/);
+  assert.match(html.replace(glue, ""), /^¿<button[^>]+data-study-word="0">Está claro<\/button>\? «<button[^>]+data-study-word="1">Está claro<\/button>»\.$/);
   const legacy = ctx.studyCaption({es: '¿Está claro?'});
-  assert.match(legacy, /data-study-word="está">Está<\/button> <button[^>]+data-study-word="claro">claro<\/button>\?$/);
+  assert.match(legacy.replace(glue, ""), /data-study-word="está">Está<\/button> <button[^>]+data-study-word="claro">claro<\/button>\?$/);
 });
 test('all whole-word occurrences and multiple marks are highlighted', () => {
   assert.equal(ctx.bookText('gato, gato y gatos; corazón.', ['gato','corazón']), '<strong>gato</strong>, <strong>gato</strong> y gatos; <strong>corazón</strong>.');
