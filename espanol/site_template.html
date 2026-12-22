@@ -165,6 +165,12 @@ main > .wrap:has(> .vid) { max-width: 1192px; }
 }
 .study-video-speed option { background: #151d2a; }
 @media (pointer: coarse), (max-width: 32rem) { .study-video-volume { display: none; } }
+@media (max-width: 359px) {
+  .study-video-playback { grid-template-columns: minmax(0, 1fr); padding-inline: 2px; }
+  .study-video-playback-actions { gap: 0; }
+  .study-video-time { font-size: .75rem; }
+  .study-video-speed { width: 3.600rem; padding: 0; font-size: .875rem; }
+}
 .study-video-icon { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #fff; }
 .study-video-icon .gi { width: 24px; height: 24px; }
 .study-video-icon:hover:enabled, .study-video-replay:hover:enabled { background: rgb(255 255 255 / 14%); }
