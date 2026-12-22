@@ -160,6 +160,8 @@ def _compose_issues(it: dict, where: str) -> list[str]:
         out.append(f"{where}: у письма нет ни одного условия (checks, words, sentences) — проверять нечего")
     if not all(compose_passes(it, it["sample"])):
         out.append(f"{where}: образец не выполняет собственные условия — «{plain(it['sample'])[:50]}»")
+    if it["simple"] and not all(compose_passes(it, it["simple"])):
+        out.append(f"{where}: простой образец не выполняет условия письма — «{plain(it['simple'])[:50]}»")
     return out
 
 
@@ -371,7 +373,7 @@ def _visible(block) -> str:
 
 
 SCREEN_MAX, SCREEN_MIN = 900, 25
-READING_MAX = 2600      # с B1 рассказ читают целиком, с прокруткой: до 400 слов на экране с текстом
+READING_MAX = 3300      # с B1 рассказ читают целиком, с прокруткой: в B1 до 400 слов, в B2 до 500
 
 
 def screen_warnings(course: Course) -> list[Issue]:

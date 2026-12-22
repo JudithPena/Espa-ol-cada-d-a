@@ -207,18 +207,20 @@ def split_site(site: dict, output: Path, *, books_only: bool = False, video_less
         ref = resources.json(f'd/levels/{level.lower()}', {'lessons': lessons}, 'level')
         shell['resources']['units'][str(unit_num)] = ref
         shell['resources']['levels'].setdefault(level, ref)
+    reference_audio = {}
     for lesson in shell['lessons']:
         lesson['_data'] = shell['resources']['units'][str(lesson['unit'])]
         lesson['words'] = []
+        # Список записей живых голосов нужен только внутри урока: он уже лежит в файле темы.
+        reference_audio.update(lesson.pop('recordedAudio', {}))
         # Карте нужны только непустые отметки soft/control. В файле темы остаётся полный урок.
         if lesson.get('check') == '':
             del lesson['check']
         for key in ('blocks', 'quiz', 'sentences'):
             lesson.pop(key)
     grammar_audio = Path(__file__).resolve().parent.parent / 'content' / 'grammar' / 'audio'
-    reference_audio = {}
-    for lesson in shell['lessons']:
-        reference_audio.update(lesson.get('recordedAudio', {}))
+    if reference_audio:   # странице до загрузки урока достаточно знать, что записи есть
+        shell['resources']['recorded'] = True
     for unit in shell['grammar']:
         recording = grammar_audio / f'{unit["id"]}.mp3'
         if recording.is_file():

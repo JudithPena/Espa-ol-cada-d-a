@@ -42,6 +42,8 @@ AUDIO_KINDS = {"phonetics", "vocab", "dialogue", "listening", "reading"}
 
 ARTICLES = {"el": "m", "la": "f", "los": "m", "las": "f", "un": "m", "una": "f", "el/la": "mf"}
 POS_VALUES = {"noun", "verb", "adj", "phrase", "word", "num"}
+# Регистр слова: пометка на карточке (уроки сайта с B2). Без пометки слово нейтральное.
+REGISTERS = ("разговорное", "сленг", "грубое", "книжное", "официальное")
 
 # Грамматические темы, после которых валидатор «знает» производные формы.
 FEATURES = {
@@ -65,6 +67,8 @@ FEATURES = {
     "future": "futuro simple (hablaré, tendrá, habrá)",
     "subjunctive": "presente de subjuntivo и отрицательный императив (hable, tengas, no corras)",
     "imperfect_subjunctive": "imperfecto de subjuntivo на -ra (fuera, pudiera, quisiera)",
+    # B2
+    "imperfect_subjunctive_se": "imperfecto de subjuntivo на -se (fuese, pudiese, hubiese)",
 }
 
 BLOCK_TYPES = {
@@ -146,6 +150,7 @@ class VocabItem:
     gender: str | None = None
     srs: bool = True
     clue: str = ""  # загадка для викторины, если слово похоже на русское (content/clues.yaml)
+    reg: str = ""  # сайт, с B2: где слово уместно (REGISTERS) — пометка на карточке
     lesson: "Lesson | None" = field(default=None, repr=False)
 
     @property
@@ -385,6 +390,9 @@ def parse_vocab(raw: Any, where: str) -> VocabItem:
         pos = str(data["pos"])
         if pos not in POS_VALUES:
             raise ContentError(f"{where}: неизвестная часть речи {pos!r} у {es!r}")
+    reg = str(data.get("reg") or "")
+    if reg and reg not in REGISTERS:
+        raise ContentError(f"{where}: регистр {reg!r} у {es!r} — бывает только {', '.join(REGISTERS)}")
     ex = data.get("ex") or data.get("example")
     example = None
     if isinstance(ex, dict):
@@ -404,6 +412,7 @@ def parse_vocab(raw: Any, where: str) -> VocabItem:
         plural_override=data.get("pl"),
         gender=gender,
         srs=bool(data.get("srs", True)),
+        reg=reg,
     )
 
 
@@ -719,7 +728,8 @@ _NO_ACCENTS = str.maketrans("áéíóúÁÉÍÓÚ", "aeiouAEIOU")
 
 def _compose_item(it: Any, w: str) -> dict:
     """Пункт направляемого письма: q — задание, checks — признаки (label + any / all / starts / re, if — условие),
-    words: [мин, макс], sentences — минимум предложений, sample — образец, sample_ru — его перевод."""
+    words: [мин, макс], sentences — минимум предложений, sample — образец, sample_ru — его перевод;
+    simple, simple_ru — второй образец попроще (длинные письма B2)."""
     if not isinstance(it, dict) or not str(it.get("q") or "").strip():
         raise ContentError(f"{w}: у письма нужен q (задание)")
     checks = []
@@ -754,7 +764,8 @@ def _compose_item(it: Any, w: str) -> dict:
         raise ContentError(f"{w}: у письма нужен образец (sample)")
     return {"q": str(it["q"]).strip(), "format": str(it.get("format") or "").strip(), "words": words,
             "sentences": int(it.get("sentences") or 0), "checks": checks, "sample": sample,
-            "sample_ru": str(it.get("sample_ru") or "").strip(), "explain": str(it.get("explain") or "").strip(),
+            "sample_ru": str(it.get("sample_ru") or "").strip(),
+            "simple": str(it.get("simple") or "").strip(), "simple_ru": str(it.get("simple_ru") or "").strip(), "explain": str(it.get("explain") or "").strip(),
             "meta": _item_meta(it, w)}
 
 

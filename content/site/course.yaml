@@ -9,11 +9,11 @@ bot: Eduardo_maestro_bot
 names:
   female: [Ana, María, Lucía, Elena, Sofía, Marta, Laura, Carmen, Isabel, Paula, Clara,
            Julia, Olga, Irina, Natalia, Rosa, Sara, Inés, Beatriz, Raquel,
-           Marina, Pilar, Teresa, Silvia, Patricia, Nuria, Alicia, Andrea, Rocío, Manuela, Valeria]
+           Marina, Pilar, Teresa, Silvia, Patricia, Nuria, Alicia, Andrea, Rocío, Manuela, Valeria, Daryna, Adela]
   male: [Pablo, Carlos, Javier, Diego, Juan, Daniel, Antonio, Miguel, Luis, Jorge, Alberto,
          Manuel, Iván, Sergio, Andrés, Tomás, Pedro, Álex, Hugo, Mario, Óscar, Raúl,
          Pierre, Tom, Marco, Li, Fernando, Rafael, Ramón, Enrique, Eduardo, Víctor, Nacho, Paco,
-         Gonzalo, Adrián, Rubén, Roberto, Martín, Felipe, Emilio, Vicente, Ignacio, Mateo, Ernesto, Lucas, Joaquín]
+         Gonzalo, Adrián, Rubén, Roberto, Martín, Felipe, Emilio, Vicente, Ignacio, Mateo, Ernesto, Lucas, Joaquín, Anselmo]
 
 roles:
   Camarero: m
@@ -56,7 +56,8 @@ places: [Lisboa, Muxía, Vigo, Santiago, Zaragoza, Murcia, Santander, Oviedo, Le
          Cancún, Roma, París, Londres, Berlín, Picasso, Cervantes, Prado, Retiro, Mallorca,
          Tenerife, Ibiza, Andalucía, Galicia,
          Alhambra, Canarias, Giralda, Sagrada, Palma,
-         Europa, Latinoamérica, América, Caribe, Teide, Segovia, Mezquita]   # A2: достопримечательности в текстах о поездках
+         Europa, Latinoamérica, América, Caribe, Teide, Segovia, Mezquita,   # A2: достопримечательности в текстах о поездках
+         Valdeniebla, Valdés, Olmos, Ferrer, Universo]   # B2: отель «Универсо» в деревне Вальденьебла и его герои
 
 # Латиница, которая не является испанскими словами.
 meta_words: [Telegram, OK, emoji, CEFR, DELE, YouTube, Dreaming, Spanish,
@@ -76,5 +77,6 @@ settings:
   # Список id уроков; all — все уроки.
   rich_posts: all
   # Темы, открытые на основном сайте (номера тем, например [0, 1, 2]); остальные под замком «скоро откроется».
-  # null — открыты все: с 22 декабря 2026 на сайте A0–B1 целиком. Предпросмотр (ветки claude/**) открыт всегда.
-  site_open_units: null
+  # null — открыты все. С 22 декабря 2026 на сайте A0–B1 целиком; темы B2 (68–97) откроет автор, когда уровень будет готов.
+  # Предпросмотр (ветки claude/**) открыт всегда.
+  site_open_units: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67]

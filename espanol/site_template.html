@@ -1147,6 +1147,7 @@ button.st-tile:hover b { text-decoration: underline; text-decoration-thickness: 
 .sheet .pic { max-width: 150px; }
 .wcard .word { font-family: var(--display); font-size: 26px; font-weight: 600; line-height: 1.15; overflow-wrap: break-word; text-wrap: balance; }
 .wcard .pron { color: var(--muted); font-size: 15px; font-weight: 600; }
+.wcard .reg { justify-self: start; margin-top: 6px; padding: 3px 10px; border-radius: 999px; background: var(--sun-soft); font-size: 14px; font-weight: 700; }
 .wcard .tr { font-size: 19px; font-weight: 700; padding-top: 12px; border-top: 1px dashed var(--line); }
 .wcard .sec { font-size: 15px; display: grid; gap: 4px; }
 .wcard .sec > b { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
@@ -3402,7 +3403,7 @@ const nowMin = () => Math.floor(Date.now() / 6e4);
 // Голос телефона — только запасной и только если в телефоне есть испанский голос: иначе он читает
 // испанский русским голосом, и лучше промолчать.
 const AUDIO = COURSE.audio || {};
-const HAS_AUDIO = Object.keys(AUDIO).length > 0 || LESSONS.some(lesson => lesson.recordedAudio);
+const HAS_AUDIO = Object.keys(AUDIO).length > 0 || !!COURSE.resources?.recorded || LESSONS.some(lesson => lesson.recordedAudio);
 const SPEECH = "speechSynthesis" in window;
 const TTS = { ok: HAS_AUDIO || SPEECH, voice: null };
 const clean = t => String(t ?? "").replace(/\s+/g, " ").trim();
@@ -3890,7 +3891,7 @@ function blockSteps(b, li) {
 // они не идут (skillPool берёт только blockSteps): ответ свой у каждого ученика, а разговор без своих ходов не понять.
 function composeStep(b, it, li) {
   return { type: "compose", title: b.title, q: it.q, format: it.format, words: it.words, sentences: it.sentences, checks: it.checks || [],
-           sample: it.sample, sampleRu: it.sampleRu, explain: it.explain, key: `${LESSONS[li]?.id}|co|${norm(String(it.q).replace(/<[^>]*>/g, " "))}`, ...refsOf(it, li, b) };
+           sample: it.sample, sampleRu: it.sampleRu, simple: it.simple, simpleRu: it.simpleRu, explain: it.explain, key: `${LESSONS[li]?.id}|co|${norm(String(it.q).replace(/<[^>]*>/g, " "))}`, ...refsOf(it, li, b) };
 }
 function openSteps(b, li, k) {
   if (b.t === "compose") return b.items.map(it => composeStep(b, it, li));
@@ -3981,6 +3982,7 @@ function composeGive() {
   s.fb = wNorm(s.value) ? composeChecks(st, s.value) : null; s.passed = false;
   answer(false, st, { revealed: true, requeue: false });
 }
+const sampleHTML = (label, es, ru, note = "") => `<div class="cosample"><span class="lbl">${label}</span><div class="row2"><span class="es">${esc(es)}</span>${canSay(es) ? playBtn(es) : ""}</div>${ru ? `<span class="tr">${ru}</span>` : ""}${note}</div>`;
 function composeHTML(st) {
   const s = S.state, done = !!s.result, chars = ["á", "é", "í", "ó", "ú", "ü", "ñ", "¿", "¡"];
   const list = s.fb ? `<ul class="cocheck" role="status">${s.fb.map(c => `<li class="${c.ok ? "ok" : "no"}">${c.ok ? "✓" : "○"} ${c.label}</li>`).join("")}</ul>` : "";
@@ -3990,8 +3992,9 @@ function composeHTML(st) {
     ${done ? "" : `<div class="chars" role="group" aria-label="Испанские буквы и знаки">${chars.map(c => `<button type="button" data-wchar="${c}" aria-label="Вставить ${c}">${c}</button>`).join("")}</div>`}
     ${s.fb && !done ? `<div class="wwhy" role="status">Почти готово. Дополните текст: не хватает отмеченного ○.</div>` : ""}${list}
     ${unk.length ? `<p class="counk">Этих слов нет в курсе — проверьте, что они написаны верно: <b>${unk.map(esc).join(", ")}</b></p>` : ""}
-    ${done ? `<div class="cosample"><span class="lbl">Образец</span><div class="row2"><span class="es">${esc(st.sample)}</span>${canSay(st.sample) ? playBtn(st.sample) : ""}</div>${st.sampleRu ? `<span class="tr">${st.sampleRu}</span>` : ""}
-      <span class="muted">Ваш вариант может быть другим: сравните, какие слова и конструкции совпали.</span></div>` : ""}</div>`;
+    ${done && st.simple ? sampleHTML("Образец попроще", st.simple, st.simpleRu) : ""}
+    ${done ? sampleHTML(st.simple ? "Образец посильнее" : "Образец", st.sample, st.sampleRu,
+      '<span class="muted">Ваш вариант может быть другим: сравните, какие слова и конструкции совпали.</span>') : ""}</div>`;
 }
 // Задание к источнику (диалогу, тексту, миссии своего урока): без него не ответить, поэтому оно не уходит
 // ни в конец урока, ни в повторение. У ещё не перестроенных уроков — прежняя метка ctx.
@@ -4964,7 +4967,7 @@ function stepTitle(L) { return `${L.emoji} ${L.kindLabel}${L.words.length ? " ·
 const rowNote = L => L.goal ? esc(L.goal) : stepTitle(L);
 
 const LEVELS = ["A0", "A1", "A2", "B1", "B2", "C1"];   // C2 в курсе не будет (решение автора 13.11.2026)
-const LEVEL_NAMES = {A0: "Первые шаги", A1: "Повседневная жизнь", A2: "Свободнее по-испански", B1: "Уверенный разговор"};
+const LEVEL_NAMES = {A0: "Первые шаги", A1: "Повседневная жизнь", A2: "Свободнее по-испански", B1: "Уверенный разговор", B2: "Говорить обо всём"};
 const levelOf = i => COURSE.units.find(u => u.number === LESSONS[i].unit)?.level;
 function levelStats(lv) {
   const idx = LESSONS.map((L, i) => levelOf(i) === lv ? i : -1).filter(i => i >= 0);
@@ -7092,7 +7095,7 @@ function wordCard(w) {
   const more = w.noteMore || [];
   const pilot = courseFolio();
   return `<div class="wcard">
-    <div class="wbody"><span class="word${w.es.length > 18 ? " long" : ""}">${esc(w.es).replace(/\//g, "/<wbr>")}</span>${w.pron ? `<span class="pron">[${esc(w.pron)}]</span>` : ""}</div>
+    <div class="wbody"><span class="word${w.es.length > 18 ? " long" : ""}">${esc(w.es).replace(/\//g, "/<wbr>")}</span>${w.pron ? `<span class="pron">[${esc(w.pron)}]</span>` : ""}${w.reg ? `<span class="reg">${esc(w.reg)}</span>` : ""}</div>
     ${canSay(w.say) ? `<div class="aud"><button data-say="${esc(w.say)}" aria-label="${pilot ? "Слушать — послушать" : "Послушать"}">▶ Слушать</button><button data-slow data-say="${esc(w.say)}" aria-label="${pilot ? "Медленно — послушать медленно" : "Послушать медленно"}">Медленно</button></div>` : ""}
     ${S?.kind === "lesson" ? `<details class="ac-translation" open><summary>Перевод</summary><div class="tr">${esc(w.ru)}</div></details>` : `<div class="tr">${esc(w.ru)}</div>`}
     ${w.ex?.length ? `<div class="sec"><b>Пример</b><div lang="es">${esc(w.ex[0][0])}</div><div>${esc(w.ex[0][1])}</div></div>` : ""}

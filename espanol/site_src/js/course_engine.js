@@ -184,7 +184,7 @@ function blockSteps(b, li) {
 // они не идут (skillPool берёт только blockSteps): ответ свой у каждого ученика, а разговор без своих ходов не понять.
 function composeStep(b, it, li) {
   return { type: "compose", title: b.title, q: it.q, format: it.format, words: it.words, sentences: it.sentences, checks: it.checks || [],
-           sample: it.sample, sampleRu: it.sampleRu, explain: it.explain, key: `${LESSONS[li]?.id}|co|${norm(String(it.q).replace(/<[^>]*>/g, " "))}`, ...refsOf(it, li, b) };
+           sample: it.sample, sampleRu: it.sampleRu, simple: it.simple, simpleRu: it.simpleRu, explain: it.explain, key: `${LESSONS[li]?.id}|co|${norm(String(it.q).replace(/<[^>]*>/g, " "))}`, ...refsOf(it, li, b) };
 }
 function openSteps(b, li, k) {
   if (b.t === "compose") return b.items.map(it => composeStep(b, it, li));
@@ -275,6 +275,7 @@ function composeGive() {
   s.fb = wNorm(s.value) ? composeChecks(st, s.value) : null; s.passed = false;
   answer(false, st, { revealed: true, requeue: false });
 }
+const sampleHTML = (label, es, ru, note = "") => `<div class="cosample"><span class="lbl">${label}</span><div class="row2"><span class="es">${esc(es)}</span>${canSay(es) ? playBtn(es) : ""}</div>${ru ? `<span class="tr">${ru}</span>` : ""}${note}</div>`;
 function composeHTML(st) {
   const s = S.state, done = !!s.result, chars = ["á", "é", "í", "ó", "ú", "ü", "ñ", "¿", "¡"];
   const list = s.fb ? `<ul class="cocheck" role="status">${s.fb.map(c => `<li class="${c.ok ? "ok" : "no"}">${c.ok ? "✓" : "○"} ${c.label}</li>`).join("")}</ul>` : "";
@@ -284,8 +285,9 @@ function composeHTML(st) {
     ${done ? "" : `<div class="chars" role="group" aria-label="Испанские буквы и знаки">${chars.map(c => `<button type="button" data-wchar="${c}" aria-label="Вставить ${c}">${c}</button>`).join("")}</div>`}
     ${s.fb && !done ? `<div class="wwhy" role="status">Почти готово. Дополните текст: не хватает отмеченного ○.</div>` : ""}${list}
     ${unk.length ? `<p class="counk">Этих слов нет в курсе — проверьте, что они написаны верно: <b>${unk.map(esc).join(", ")}</b></p>` : ""}
-    ${done ? `<div class="cosample"><span class="lbl">Образец</span><div class="row2"><span class="es">${esc(st.sample)}</span>${canSay(st.sample) ? playBtn(st.sample) : ""}</div>${st.sampleRu ? `<span class="tr">${st.sampleRu}</span>` : ""}
-      <span class="muted">Ваш вариант может быть другим: сравните, какие слова и конструкции совпали.</span></div>` : ""}</div>`;
+    ${done && st.simple ? sampleHTML("Образец попроще", st.simple, st.simpleRu) : ""}
+    ${done ? sampleHTML(st.simple ? "Образец посильнее" : "Образец", st.sample, st.sampleRu,
+      '<span class="muted">Ваш вариант может быть другим: сравните, какие слова и конструкции совпали.</span>') : ""}</div>`;
 }
 // Задание к источнику (диалогу, тексту, миссии своего урока): без него не ответить, поэтому оно не уходит
 // ни в конец урока, ни в повторение. У ещё не перестроенных уроков — прежняя метка ctx.

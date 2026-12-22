@@ -362,7 +362,7 @@ const nowMin = () => Math.floor(Date.now() / 6e4);
 // Голос телефона — только запасной и только если в телефоне есть испанский голос: иначе он читает
 // испанский русским голосом, и лучше промолчать.
 const AUDIO = COURSE.audio || {};
-const HAS_AUDIO = Object.keys(AUDIO).length > 0 || LESSONS.some(lesson => lesson.recordedAudio);
+const HAS_AUDIO = Object.keys(AUDIO).length > 0 || !!COURSE.resources?.recorded || LESSONS.some(lesson => lesson.recordedAudio);
 const SPEECH = "speechSynthesis" in window;
 const TTS = { ok: HAS_AUDIO || SPEECH, voice: null };
 const clean = t => String(t ?? "").replace(/\s+/g, " ").trim();

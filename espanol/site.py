@@ -61,7 +61,9 @@ ACADEMY_ART = (
     "gafas trabajar hermano ventana vino encantado "
     # B1, темы 43–67
     "mucho_gusto divertido hasta_manana llave salon lampara enfermo lejos cocinero nevera nervioso camarero "
-    "responde cerca armario ingeniero libro verde azul movil pelo puerta escuchar novio profesor"
+    "responde cerca armario ingeniero libro verde azul movil pelo puerta escuchar novio profesor "
+    # B2, темы 68–97: обложку добавляем вместе с темой
+    "piso"
 ).split()
 ART_SLUGS = {
     "la casa": "casa", "el café": "cafe", "el taxi": "taxi", "el hotel": "hotel", "la música": "musica",
@@ -197,6 +199,8 @@ def _word(item: VocabItem, card: WordCard | None, unknown=lambda text: []) -> di
         "es": plain(item.es), "ru": plain(item.ru), "pron": item.pron, "emoji": item.emoji,
         "pos": item.pos, "say": item.speech, "srs": item.srs,
     }
+    if item.reg:
+        data["reg"] = item.reg
     if img := art_uri(data["es"]):
         data["img"] = img
         if ART_SLUGS.get(data["es"]) in ART_BIG:
@@ -604,6 +608,7 @@ def _compose_item(it) -> dict:
             "checks": [{"label": _html(c["label"]), **{k: [plain(x) for x in c[k]] for k in ("any", "all", "starts", "if") if c[k]},
                         **({"re": c["re"]} if c["re"] else {})} for c in it["checks"]],
             "sample": plain(it["sample"]), "sampleRu": _html(it["sample_ru"]), "explain": _html(it["explain"]),
+            **({"simple": plain(it["simple"]), "simpleRu": _html(it["simple_ru"])} if it["simple"] else {}),
             **_task_meta(it.get("meta") or {})}
 
 

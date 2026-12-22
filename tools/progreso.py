@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Обновляет журнал работы над уровнем курса: progreso.md (A2) или docs/b1_build_progress.md (с ключом --b1).
+"""Обновляет журнал работы над уровнем курса: progreso.md (A2) или docs/b1_build_progress.md (с ключом --b1; --b2 — B2).
 
     python tools/progreso.py                      — пересчитать таблицу тем и счётчики по курсу
     python tools/progreso.py "Тема 29 «…» (8 уроков)."   — и дописать строку в журнал с сегодняшней датой
-    python tools/progreso.py --b1 "Тема 43 …"      — то же для B1; список тем берётся из docs/b1_course_plan.md
+    python tools/progreso.py --b1 "Тема 43 …"      — то же для B1 (--b2 — для B2); список тем берётся из docs/b1_course_plan.md
 
 Таблица тем и строка «Сейчас» собираются из content/site (число уроков и слов — фактические); строки журнала
 и остальные разделы файла сохраняются как есть.
@@ -41,11 +41,13 @@ PLAN = [
     (42, "Итог A2", "рассказ о поездке 100–120 слов и итог уровня (check: control)"),
 ]
 
-args = [a for a in sys.argv[1:] if a != "--b1"]
-LEVEL, path = ("B1", ROOT / "docs" / "b1_build_progress.md") if "--b1" in sys.argv else ("A2", ROOT / "progreso.md")
-if LEVEL == "B1":
-    rows_ = re.findall(r"^\| (\d\d) \| ([^|]+) \| ([^|]+) \| (?:\d+|—) \| \d+ \|", (ROOT / "docs" / "b1_course_plan.md").read_text(encoding="utf-8"), re.M)
-    PLAN = [(int(n), title.split(" — ")[0].strip(), what.strip()) for n, title, what in rows_]
+args = [a for a in sys.argv[1:] if a not in ("--b1", "--b2")]
+LEVEL = "B2" if "--b2" in sys.argv else "B1" if "--b1" in sys.argv else "A2"
+path = ROOT / "progreso.md" if LEVEL == "A2" else ROOT / "docs" / f"{LEVEL.lower()}_build_progress.md"
+if LEVEL != "A2":
+    rows_ = re.findall(r"^\| (\d\d) \| ([^|]+) \| ([^|]+) \| (?:\d+|—) \| \d+ \|", (ROOT / "docs" / f"{LEVEL.lower()}_course_plan.md").read_text(encoding="utf-8"), re.M)
+    clean = lambda s: s.replace("🆕", "").replace("**", "").strip()
+    PLAN = [(int(n), clean(title.split(" — ")[0]), clean(what)) for n, title, what in rows_]
 
 text = path.read_text(encoding="utf-8")
 course = load_course(ROOT / "content" / "site")
