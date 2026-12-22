@@ -1,6 +1,7 @@
 import { loginPage } from "./_site-login.js";
 import { englishPage } from "./_english-preview.js";
 import { englishBookAssets } from "./_english-books.js";
+import { siteAudio } from "./_site-audio.js";
 
 const BOT_API = "https://espanol-cada-dia-bot.zhurnal.workers.dev";
 const SITE_ORIGIN = "https://espanolcadadia.pages.dev";
@@ -49,7 +50,7 @@ export async function onRequest(context) {
   const assetPath = pathname.replace(/%([a-f\d]{2})/gi, (_, hex) => String.fromCharCode(Number.parseInt(hex, 16)));
   const englishAssetRequest = assetPath.replaceAll("\\", "/").toLowerCase().startsWith(englishBookAssets);
   const english = englishPageRequest || englishAssetRequest;
-  if (env.SITE_ACCESS_REQUIRED !== "1") return english ? json({status: "not-found"}, 404) : context.next();
+  if (env.SITE_ACCESS_REQUIRED !== "1") return english ? json({status: "not-found"}, 404) : await siteAudio(request, env) || context.next();
   const home = pathname === "/" || pathname === "/index.html";
   const readPage = request.method === "GET" || request.method === "HEAD";
   const englishPreferred = home && readPage && (request.headers.get("Cookie") || "")
@@ -92,7 +93,7 @@ export async function onRequest(context) {
       }
       if (englishPreferred && owner) return editionRedirect(englishPath, 302);
     }
-    const original = await context.next();
+    const original = await siteAudio(request, env) || await context.next();
     const response = new Response(original.body, original);
     for (const [key, value] of Object.entries(privateHeaders)) response.headers.set(key, value);
     if (response.headers.get("Content-Type")?.includes("text/html")) {
