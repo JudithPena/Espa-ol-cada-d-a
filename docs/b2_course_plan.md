@@ -369,7 +369,7 @@
 | 7 | `repaso_uno` | Вспоминаем | — | ввод |
 | 8 | `carta` | Текст 1: письмо нотариуса (1) | no obstante, visto que, a más tardar | найти, о чём письмо умалчивает; что бы спросили вы |
 | 9 | `vocab_papeles` | Кто за что отвечает (1) | la burocracia, el lío, entrar en vigor, declarar, establecer, de antemano, un sinfín de, hacerse cargo de | объяснить порядок действий; своя фраза |
-| 10 | `un_doceavo` | Доли: `un doceavo`, `un cuarentavo` | el absurdo | посчитать доли сорока двух кандидатов |
+| 10 | `un_doceavo` | Доли: `un doceavo`, `un cuarentavo` | el absurdo | поделить сорок номеров на двенадцать и на сорок наследников |
 | 11 | `repaso_dos` | Вспоминаем | — | ввод |
 | 12 | `despacho` | Диалог 2: продать или оставить (4) | — | найти доводы, затем самому ответить на возражения |
 | 13 | `siete_anos` | Текст 2: «Семь лет бумаг», 450 слов (1) | — | вывод и отношение автора; личный ответ |
