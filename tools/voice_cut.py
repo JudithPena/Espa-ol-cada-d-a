@@ -62,7 +62,7 @@ def pauses(marks: list[float], quiet: list[tuple[float, float]]) -> list[tuple[f
         for i, (x, y) in enumerate(quiet):
             away = max(x - mark, mark - y, 0.0)
             before = [v for j, v in best.items() if j < i]
-            if away < 1.2 and before:
+            if away < 3 and before:
                 score, chosen = max(before, key=lambda v: v[0])
                 step[i] = (score + min(y - x, 0.6) - 0.5 * away, chosen + [(x, y)])
         if not step:
@@ -98,7 +98,7 @@ def cut(item: dict, out: Path) -> list[dict]:
         run("ffmpeg", "-v", "error", "-y", "-i", str(raw), "-ss", f"{a:.3f}", *to,
             "-af", f"volume={gain:.2f}dB,alimiter=limit=0.89:level=false", "-ar", "44100", "-b:a", "128k", str(out / name))
         clips.append({"voice_id": item["voice"]["voice_id"], "text": text, "file": name,
-                      "check": text in notes})
+                      "from": round(a, 2), "to": round(b or words[-1]["end"] + 1, 2), "check": text in notes})
     return clips
 
 
