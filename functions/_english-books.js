@@ -27,6 +27,8 @@ import chapter25 from "../content/english-books/the-screaming-staircase/chapter-
 import chapter26 from "../content/english-books/the-screaming-staircase/chapter-26.json" with {type: "json"};
 import killingMoon from "../content/english-books/killing-moon/book.json" with {type: "json"};
 import killingMoonChapters from "../content/english-books/killing-moon/readings.json" with {type: "json"};
+import rueMorgue from "../content/english-books/the-murders-in-the-rue-morgue/book.json" with {type: "json"};
+import rueMorgueChapters from "../content/english-books/the-murders-in-the-rue-morgue/readings.json" with {type: "json"};
 import studyInScarlet from "../content/english-books/a-study-in-scarlet/book.json" with {type: "json"};
 import signOfTheFour from "../content/english-books/the-sign-of-the-four/book.json" with {type: "json"};
 
@@ -41,6 +43,7 @@ const lockwoodChapters = [chapter01, chapter02, chapter03, chapter04, chapter05,
   chapter09, chapter10, chapter11, chapter12, chapter13, chapter14, chapter15, chapter16,
   chapter17, chapter18, chapter19, chapter20, chapter21, chapter22, chapter23, chapter24, chapter25, chapter26];
 const catalog = [
+  {book: rueMorgue, readings: rueMorgueChapters},
   {book: lockwood, readings: lockwoodChapters},
   {book: killingMoon, readings: killingMoonChapters},
   {book: studyInScarlet},
