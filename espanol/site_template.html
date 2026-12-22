@@ -5578,7 +5578,7 @@ function bookNowCard() {
   const now = bookNow();
   if (!now) return "";
   const {book, stats, position, kicker} = now;
-  return `<section class="bk-now" aria-label="${kicker}"><img class="bk-art" src="academy/books.webp" alt="" fetchpriority="high"><div class="bk-about">
+  return `<section class="bk-now" aria-label="${kicker}"><img class="bk-art" src="academy/books-room.webp" alt="" fetchpriority="high"><div class="bk-about">
     <div class="bk-title">${bookCover(book, "bk-cover")}<div><p class="bk-kicker">${kicker}, ${esc(book.level)}</p><h2 lang="es">${esc(book.title)}</h2><p>${bookSeriesPlace(book) || esc(book.author)}</p></div></div>
     ${position && !book.story ? `<div class="bk-progress">${bookReadingMeter(stats)}<span>${stats.read} из ${stats.total} ${stats.total === 1 ? "главы" : "глав"}</span></div>` : ""}
     <button class="btn" ${position ? "data-series-resume" : "data-start-volume"}="${esc(book.id)}">${position ? bookResumeLabel(book, position) : "Начать читать"}</button></div></section>`;
