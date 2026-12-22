@@ -663,7 +663,7 @@ main > .wrap:has(> .course-folio-map) { max-width:872px; }
 /* Academia: level overview and topic syllabus */
 main > .wrap:has(> .academy) { max-width:990px; }
 .academy { display:grid; gap:20px; min-width:0; padding-bottom:30px; }
-.ac-header,.ac-caption,.ac-progress,.ac-intro { display:flex; justify-content:space-between; gap:12px; align-items:center; }
+.ac-header,.ac-caption,.ac-progress { display:flex; justify-content:space-between; gap:12px; align-items:center; }
 .ac-header { flex-wrap:wrap; }
 .academy h1 { font-size:clamp(23px,4vw,34px); color:var(--ink); line-height:1.25; }
 .ac-header nav { display:flex; padding:3px; border-radius:24px; background:var(--sunken); }
@@ -672,13 +672,13 @@ main > .wrap:has(> .academy) { max-width:990px; }
 .ac-cover { overflow:hidden; background:#112c59; color:white; display:grid; border-radius:22px; position:relative; isolation:isolate; }
 .ac-cover img { display:block; width:100%; aspect-ratio:2.4; object-fit:cover; }
 .ac-cover > div { padding:18px 22px 22px; }
-.ac-cover small,.ac-intro small { display:block; text-transform:uppercase; font-size:11px; font-weight:800; letter-spacing:.11em; }
+.ac-cover small { display:block; text-transform:uppercase; font-size:11px; font-weight:800; letter-spacing:.11em; }
 .ac-cover small { color:#ffda97; }
 .ac-cover h2 { font-size:clamp(21px,3vw,32px); line-height:1.25; margin:8px 0 5px; overflow-wrap:anywhere; }
 .ac-cover p { margin:0 0 17px; color:#e4eafa; font-size:14px; }
 .ac-cover .btn { background:#ffce79; color:#142944; padding:12px 22px; box-shadow:none; gap:20px; border-radius:28px; margin:0; }
 .ac-cover .btn:hover { background:#ffe4ab; }
-.ac-progress,.ac-caption span,.ac-count,.ac-intro p { color:var(--muted); font-size:13px; font-weight:600; }
+.ac-progress,.ac-caption span,.ac-count { color:var(--muted); font-size:13px; font-weight:600; }
 .ac-progress b { color:var(--ink); }
 .academy progress { display:block; border:0; border-radius:10px; height:6px; width:100%; overflow:hidden; appearance:none; background:var(--sunken); }
 .academy progress::-webkit-progress-bar { background:var(--sunken); }
@@ -686,7 +686,7 @@ main > .wrap:has(> .academy) { max-width:990px; }
 .academy progress::-moz-progress-bar { background:var(--accent); }
 .ac-progress progress { min-width:0; flex:1; }
 .ac-caption { margin-top:6px; }
-.ac-caption h2,.ac-topic h2 { font-size:19px; }
+.ac-caption h2 { font-size:19px; }
 .ac-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
 .ac-grid button { min-width:0; display:flex; flex-direction:column; align-items:stretch; text-align:left; padding:0 0 15px; border-radius:18px; border:1px solid var(--line); background:var(--surface); overflow:hidden; color:var(--ink); }
 .ac-grid button:is(:hover,[aria-current]) { border-color:var(--accent); }
@@ -700,23 +700,6 @@ main > .wrap:has(> .academy) { max-width:990px; }
 .ac-grid b { font-size:16px; line-height:1.32; padding:14px 14px 9px; overflow-wrap:anywhere; }
 .ac-count { margin:auto 14px 9px; }
 .ac-grid progress { width:calc(100% - 28px); margin-inline:14px; height:4px; }
-.ac-topic:not([hidden]) { display:grid; gap:18px; min-width:0; margin:auto; max-width:780px; width:100%; }
-.ac-back { min-height:44px; background:none; border:0; padding:0; color:var(--accent); font-weight:800; justify-self:start; }
-.ac-intro { border-radius:18px; padding:22px; background:#f7ebd8; color:#163155; }
-.ac-intro h1 { color:inherit; margin-top:6px; overflow-wrap:anywhere; }
-.ac-intro p { color:#324863; margin:12px 0 8px; }
-.ac-intro img { mix-blend-mode:multiply; filter:brightness(1.08); width:30%; max-width:160px; }
-.ac-intro > div { min-width:0; flex:1; }
-.ac-topic .goals { margin:0; color:var(--ink); gap:8px; font-size:15px; }
-.ac-topic .path { margin:0; border-radius:18px; background:var(--surface); border:1px solid var(--line); }
-.ac-topic .path li + li { border-top:1px solid var(--line); }
-.ac-topic .path .step { padding:16px; grid-template-columns:42px minmax(0,1fr) auto; border-radius:16px; overflow-wrap:anywhere; }
-.ac-topic .step .node { width:42px; height:42px; border-radius:13px; border:none; box-shadow:none; font-size:19px; }
-.ac-topic .step.current { background:var(--accent-soft); }
-.ac-topic .step.done .node { background:var(--good-soft); color:var(--good); }
-.ac-topic .step:hover { background:var(--accent-soft); }
-.ac-topic .map-state { font-size:14px; color:var(--muted); }
-.ac-topic .step .stars { color:color-mix(in srgb,var(--sun) 50%,var(--ink)); }
 @media(min-width:620px) {
   .ac-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
   .ac-cover img { position:absolute; inset:0; height:100%; z-index:-2; object-position:center; }
@@ -727,10 +710,6 @@ main > .wrap:has(> .academy) { max-width:990px; }
   .ac-header button { min-width:68px; }
 }
 @media(max-width:475px) {
-  .ac-topic .path .step { grid-template-columns:40px minmax(0,1fr); gap:5px 12px; padding:13px; }
-  .ac-topic .step > :nth-child(3) { grid-column:2; justify-self:start; }
-  .ac-topic .step.open .map-state { display:none; }
-  .ac-intro { padding:16px; }
   .ac-grid { gap:11px; }
   .ac-grid b { padding-inline:11px; font-size:15px; }
   .ac-header button { padding:0 9px; min-width:42px; }
@@ -741,13 +720,12 @@ main > .wrap:has(> .academy) { max-width:990px; }
 }
 
 .academy .ac-header button { min-width:44px; min-height:44px; }
-.academy .ac-cover small,.academy .ac-intro small,.academy .ac-progress,.academy .ac-caption span,.academy .ac-count { font-size:14px; }
-.academy .ac-start,.milestones { display:grid; gap:10px; }
-.academy .ac-start span,.academy .ac-split { color:var(--muted); font-size:15px; margin:0; }
-.academy .ac-start .btn, .milestones .btn { white-space:normal; height:auto; min-height:46px; overflow-wrap:anywhere; }
-.academy .ac-cover .placement { color:var(--ink); background:var(--surface); border-radius:12px; padding:12px; margin-top:12px; }
-.academy .ac-cover .placement p { color:inherit; }
-.academy .ac-cover .placement .btn { background:var(--accent); color:var(--on-accent); }
+.academy .ac-cover small,.academy .ac-progress,.academy .ac-caption span,.academy .ac-count { font-size:14px; }
+.milestones { display:grid; gap:10px; }
+.ac-next .btn, .milestones .btn { white-space:normal; height:auto; min-height:46px; overflow-wrap:anywhere; }
+.academy :is(.ac-cover,.ac-next) .placement { color:var(--ink); background:var(--surface); border-radius:12px; padding:12px; margin-top:12px; }
+.academy :is(.ac-cover,.ac-next) .placement p { color:inherit; }
+.academy :is(.ac-cover,.ac-next) .placement .btn { background:var(--accent); color:var(--on-accent); }
 
 /* ---------- общий стиль «Маршрут»: карточка текущего урока, строки с кружком, дорожка */
 .gsr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -792,6 +770,7 @@ button.glesson:hover, .gstage:not(:disabled):hover { background: var(--accent-so
 /* Верхняя панель держит те же края, что и страница под ней. */
 :root:has(.home, .progress-page) { --page: 1192px; }
 :root:has(.academy) { --page: 990px; }
+:root:has(.ac-topic) { --page: 1192px; }
 :root:has(.groute) { --page: 720px; }
 :root:has(.ref-page) { --page: 1280px; }
 :root[data-book-folio] { --page: 1120px; }
@@ -863,6 +842,106 @@ main > .wrap:has(> .home) { max-width: 1192px; }
   .home .home-doors { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .home-doors li:nth-child(3) { grid-column: auto; }
 }
+/* ---------- страница темы: карточка, цели, дорожка уроков, тест */
+main > .wrap:has(.ac-topic) { max-width: 1192px; }
+.ac-topic { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-width: 0; }
+.ac-topic h2 { font-size: 20px; line-height: 1.3; }
+.ac-back { display: inline-flex; align-items: center; gap: 6px; justify-self: start; min-height: 44px; padding: 0; border: 0; background: none; color: var(--accent); font-size: 16px; font-weight: 750; }
+.ac-back:hover { text-decoration: underline; text-underline-offset: 4px; }
+.ac-hero { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 18px 16px; border-radius: 26px; }
+.ac-hero h1 { color: #fff; font-size: clamp(21px, 5.900vw, 34px); line-height: 1.2; overflow-wrap: anywhere; }
+.ac-hero .ghero-art img { width: 84px; height: 84px; border: 4px solid #ffce79; border-radius: 50%; background: #faf4f2; object-fit: contain; }
+.ac-next { grid-column: 1 / -1; display: grid; gap: 14px; }
+.ac-next p { margin: 0; font-size: 16px; line-height: 1.4; }
+.ac-next p b { color: #fff; overflow-wrap: anywhere; }
+.ac-lessons, .ac-topic > .ac-fold { min-width: 0; margin: 0; border: 0; border-radius: 22px; background: var(--surface); }
+.ac-lessons { padding: 20px 8px 10px; }
+.ac-lessons-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; padding: 0 12px 10px; }
+.ac-lessons-head span { color: var(--muted); font-size: 14px; }
+.ac-topic > .ac-fold { padding: 0 20px; }
+.ac-fold summary { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 0; cursor: pointer; list-style: none; }
+.ac-fold summary::-webkit-details-marker { display: none; }
+.ac-fold summary h2 { flex: 1; min-width: 0; font-size: 17px; }
+.ac-topic > .placement summary { font: 600 17px/1.3 var(--display); }
+.ac-fold summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: 0 5px 0 auto; border: solid var(--muted); border-width: 0 2px 2px 0; transform: translateY(-3px) rotate(45deg); }
+.ac-fold[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+.ac-goals ul { display: grid; gap: 12px; margin: 0; padding: 2px 0 24px; list-style: none; }
+.ac-goals li { display: flex; gap: 12px; line-height: 1.4; }
+.ac-goals li::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: var(--sun); }
+.ac-goals li span { min-width: 0; overflow-wrap: anywhere; }
+.ac-goals li span::first-letter, .ac-topic .goal-line::first-letter { text-transform: uppercase; }
+.ac-topic .path { margin: 0; }
+.ac-topic .path li { position: relative; }
+.ac-topic .path li:not(:last-child)::before, .ac-topic .path li + li::after { content: ""; position: absolute; left: 30px; top: 50%; bottom: 0; width: 4px; background: var(--line); }
+.ac-topic .path li + li::after { top: 0; bottom: 50%; }
+.ac-topic .path li:has(> .done):not(:last-child)::before, .ac-topic .path li:has(> .done) + li::after { background: var(--good); }
+.ac-topic .path .step { z-index: 1; display: flex; align-items: center; gap: 14px; padding: 12px 10px; border-radius: 18px; overflow-wrap: anywhere; }
+.ac-topic .path .step::after { content: none; }
+.ac-topic .step .node { flex: none; width: 44px; height: 44px; border: 0; background: var(--sunken); color: var(--muted); font-size: 16px; font-weight: 800; box-shadow: none; filter: none; opacity: 1; }
+.ac-topic .step.done .node { background: var(--good); color: var(--surface); }
+.ac-topic .step.open .node { background: var(--accent-soft); color: var(--accent); }
+.ac-topic .step.current .node { background: var(--accent); color: var(--on-accent); }
+.ac-topic .step.current { background: var(--accent-soft); }
+.ac-topic .step .t { flex: 1; }
+.ac-topic .step .t b { font-size: 17px; font-weight: 750; }
+.ac-topic .step .t small { display: block; margin-top: 3px; font-size: 14px; font-weight: 500; line-height: 1.35; }
+.ac-topic .step .t .goal-line { font-size: 15px; }
+.ac-topic .step .t .meta-line { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; }
+.ac-topic .step.current .t small { color: var(--ink); }
+.ac-topic .step .t .upd { color: var(--accent); font-weight: 700; }
+.ac-topic .step:hover { background: none; }
+.ac-topic .step.current:hover { background: var(--accent-soft); }
+.ac-topic .step:hover .t b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.ac-topic .step .go { flex: none; padding: 10px 18px; border-radius: 22px; font-size: 15px; }
+.ac-topic .step > .gi, .ac-topic .map-state { flex: none; color: var(--accent); font-size: 14px; font-weight: 750; }
+.ac-topic .locked .map-state { color: var(--muted); }
+.ac-topic .step .stars { display: flex; flex: none; gap: 2px; color: var(--sun); }
+.ac-topic .stars span { display: grid; }
+.ac-topic .stars .gi { width: 18px; height: 18px; fill: currentColor; }
+.ac-topic .stars .off { color: var(--muted); }
+.ac-topic .stars .off .gi { fill: none; }
+@media (max-width: 639px) {
+  .ac-topic .step.locked .goal-line { display: none; }
+  .ac-topic .step.done > :last-child { display: none; }
+}
+@media (max-width: 359px) {
+  .ac-hero .ghero-art img { width: 64px; height: 64px; border-radius: 50%; }
+  .ac-topic .path .step.current { flex-wrap: wrap; }
+  .ac-topic .step.current .t { flex-basis: calc(100% - 58px); }
+  .ac-topic .step.current .go { margin-left: 58px; }
+}
+@media (min-width: 640px) {
+  .ac-topic { gap: 20px; }
+  .ac-topic h2 { font-size: 22px; }
+  .ac-hero { gap: 18px 30px; padding: 32px; }
+  .ac-hero .ghero-art { grid-row: 1 / 4; }
+  .ac-hero .ghero-art img { width: 168px; height: 168px; border-width: 6px; }
+  .ac-hero .ghero-progress, .ac-next { grid-column: 2; }
+  .ac-next { justify-items: start; }
+  .ac-topic > .ac-fold { padding: 0 28px; }
+  .ac-lessons { padding: 28px 14px 16px; }
+  .ac-lessons-head { padding-inline: 14px; }
+  .ac-topic .path .step { gap: 18px; padding: 13px 14px; }
+  .ac-topic .path li:not(:last-child)::before, .ac-topic .path li + li::after { left: 34px; }
+  .ac-topic .phone-mark { display: none; }
+}
+@media (min-width: 640px) and (max-width: 999px) {
+  .ac-next:has(> p + .btn:last-child) { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 20px; }
+  .ac-next > p:has(+ .btn:last-child) { order: 1; }
+}
+@media (min-width: 1000px) {
+  .ac-topic { grid-template: "back back" auto "list hero" auto "list goals" auto "list test" 1fr / minmax(0, 1fr) 380px; align-items: start; }
+  .ac-back { grid-area: back; }
+  .ac-hero { grid-area: hero; grid-template-columns: minmax(0, 1fr); padding: 28px; }
+  .ac-hero > * { grid-area: auto !important; }
+  .ac-hero h1 { font-size: 28px; }
+  .ac-hero .ghero-art img { width: 150px; height: 150px; }
+  .ac-next { justify-items: stretch; }
+  .ac-goals { grid-area: goals; }
+  .ac-lessons { grid-area: list; }
+  .ac-topic > .placement { grid-area: test; }
+}
+
 /* ---------- вкладка «Прогресс»: путь по уровням, числа, умения, настройки */
 main > .wrap:has(> .progress-page) { max-width: 1192px; }
 .progress-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 4px; }
@@ -4389,6 +4468,8 @@ const UI_ICONS = {
   check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
   lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
   next: '<path d="M9 6l6 6-6 6"/>',
+  back: '<path d="M15 6l-6 6 6 6"/>',
+  star: '<path d="M12 3.2l2.700 5.600 6.100.8-4.500 4.300 1.100 6.100L12 17.100 6.600 20l1.100-6.100L3.200 9.600l6.100-.8z"/>',
   theory: '<path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13"/>',
   practice: '<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',
   recap: '<path d="M6 4h12v16l-6-4-6 4z"/>',
@@ -6234,6 +6315,7 @@ const stepCount = L => {
   const n = LESSON_STEPS[L.n-1];
   return n ? " · ≈ " + n + " " + plural(n,"шаг","шага","шагов") : "";
 };
+const stepsAbout = L => { const n = LESSON_STEPS[L.n-1]; return n ? `Около ${n} ${n % 10 === 1 && n % 100 !== 11 ? "шага" : "шагов"}` : ""; };
 // Расчёт по картам сценариев, до индивидуальных повторов и попыток.
 const LESSON_STEPS = [30,27,4,21,9,33,30,4,16,30,13,32,2,4,12,9,6,15,12,18,29,13,4,30,13,10,2,7,4,5,6,5,9,17,23,28,5,11,27,10,18,1,4,10,14,4,6,9,16,22,18,4,14,20,16,36,24,4,4,6,13,11,5,6,8,17,22,19,4,25,34,5,18,8,12,4,4,10,6,4,5,15,18,25,32,21,24,4,15,12,15,1,3,4,11,6,4,4,5,6,15,24,22,28,20,8,4,21,14,2,1,12,4,6,4,5,6,15,28,40,5,16,5,12,8,12,2,12,5,4,5,10,15,24,18,26,20,19,27,23,3,11,4,7,26,23,9,3,7,9,4,5,14,26,22,21,18,3,14,26,9,25,22,4,20,9,10,5,9,4,5,14,27,17,22,13,5,8,25,21,6,9,8,8,5,8,4,5,14,27,29,25,26,8,27,5,26,23,9,14,9,3,3,8,4,5,15,12,20,23,23,25,22,25,14,3,7,25,23,9,22,9,5,11,9,4,2,5,14,21,23,21,24,8,19,6,18,25,26,9,9,6,8,12,4,3,5,14,25,26,26,8,4,21,5,19,7,2,4,17,7,6,4,8,4,5,14,20,19,27,8,28,7,6,10,8,26,10,9,3,4,1,6,5,14,11,23,14,1,28,26,5,8,29,26,9,2,4,7,4,8,5,14,27,23,27,11,4,20,25,9,4,8,25,8,7,9,4,5,14,19,23,14,5,19,16,4,25,9,8,22,18,8,6,8,7,8,4,5,14,24,21,30,21,5,11,1,1,5,4,5,14,11,21,14,3,4,18,8,9,4,8,1,5,14,14,15,2,8,6,21,13,7,9,3,4,3,5,14,36,15,2,6,5,9,2,2,5,32,11,24,21,22,25,33,23,20,20,2,24,23,9,2,22,9,26,9,25,9,26,9,8,16,28,33,32,24,17,8,23,15,6,21,25,9,9,8,24,6,22,9,22,9,8,17,32,34,32,25,8,9,30,22,16,8,8,22,24,9,25,6,9,9,7,22,4,27,9,9,17,24,23,27,8,27,5,15,8,15,22,4,22,9,9,4,8,25,21,9,7,9,8,24,5,20,9,7,17,33,29,33,8,28,35,6,8,27,19,5,8,24,22,9,6,9,8,22,5,22,9,9,5,6,25,8,17,29,32,32,26,8,32,20,5,15,8,25,25,10,6,25,9,9,8,25,25,7,9,28,9,9,8,7,25,26,9,12,9,17,27,26,28,8,31,29,6,8,22,15,5,8,25,25,8,9,9,8,5,26,25,9,6,9,8,11,16,26,27,8,24,29,5,8,25,8,5,20,14,8,6,25,9,8,6,29,29,9,5,9,8,11,16,30,22,26,8,10,24,20,8,5,15,25,9,4,8,25,8,25,9,9,4,8,11,16,26,21,8,27,4,21,9,5,15,8,5,14,25,5,9,8,6,25,9,5,8,11,16,25,30,8,20,5,26,8,24,4,15,8,25,6,25,9,9,7,8,11,16,24,21,22,8,24,6,19,8,15,8,14,25,9,4,8,25,25,6,9,9,8,7,19,11,7,16,28,28,21,20,21,15,6,8,14,25,25,6,9,26,9,9,6,6,25,26,9,4,20,9,4,16,23,25,17,17,8,18,8,15,14,8,27,6,25,9,26,9,4,9,4,25,19,5,9,11,7,16,25,19,8,23,21,5,8,14,14,5,8,25,9,8,4,25,21,9,6,7,8,11,16,25,24,21,8,20,7,16,8,14,28,8,9,8,28,6,25,9,9,8,5,25,11,9,16,23,20,8,15,5,22,8,14,7,14,8,26,5,25,9,9,6,8,11,16,25,18,8,23,15,6,8,16,8,7,15,28,9,4,8,20,7,4,8,20,5,16,20,6,6,6,16,8,8,8,14,4,2,4,8,6,4,10,4,7,2,30,14];
 function checkpointStatus(ids) {
@@ -6295,30 +6377,34 @@ function courseView() {
     if (old.length) html += `<button class="btn ghost wide" data-lesson="${old[0]}">Урок обновлён — пройти новую версию · ${esc(LESSONS[old[0]].title)}</button>`;
   } else {
     const {u:U, ids:idx, done} = selected;
-    const first = idx.find(i => !isDone(i)) ?? idx[0];
+    const first = idx.find(i => !isDone(i)) ?? idx[0], all = done === idx.length;
+    const extra = idx.filter(i => LESSONS[i].supplemental).length, main = idx.length - extra;
+    const stars = n => `<span class="stars" role="img" aria-label="${n} из 3">${[1,2,3].map(k => `<span${k > n ? ' class="off"' : ""}>${uiIcon("star")}</span>`).join("")}</span>`;
+    const row = (i, k) => {
+      const L = LESSONS[i], d = P.done[L.id], open = isOpen(i);
+      const recommended = i === first && !d;
+      const cls = d ? "done" : recommended && open ? "current" : open ? "open" : "locked";
+      const right = d?.placement ? `<span class="map-state">Зачёт</span>` : d ? stars(d.stars) : recommended && open ? `<span class="go">Начать</span>` : open ? uiIcon("next") : `<span class="map-state" role="img" aria-label="Закрыт">${uiIcon("lock")}</span>`;
+      const prevL = LESSONS[i - 1], gate = !d && !open && prevL?.check === "control" && !P.done[prevL.id];
+      const note = isOutdated(i) ? "Урок обновлён. Пройти новую версию"
+        : d && P.ver[L.id]?.noaudio ? "Пройден без звука. Пройти со звуком"
+        : gate ? `Откроется после итога «${esc(prevL.title)}»: нужно ${PASS * 100} %`
+        : L.check === "control" && !d && P.ctl[L.id] ? `Лучший результат ${P.ctl[L.id].best} %, нужно ${PASS * 100} %` : "";
+      return `<li><button class="step ${cls}" data-lesson="${i}"${recommended && open ? ' aria-current="step"' : ""}><span class="node">${d ? uiIcon("check") : k + 1}</span>
+          <span class="t"><b>${esc(briefTitle(L))}</b><small class="goal-line">${rowNote(L)}</small><small class="meta-line">${d ? `<span class="phone-mark">${right}</span>` : ""}<span>${[L.supplemental ? "Тренировка" : "", stepsAbout(L)].filter(Boolean).join(", ").replace(", О", ", о")}</span></small>${note ? `<small class="upd">${note}</small>` : ""}</span>${right}</button></li>`;
+    };
+    const wide = matchMedia?.("(min-width: 640px)").matches;
     html += `<section class="ac-topic" id="unit-${U.number}">
-      <button class="ac-back" data-ac-back>← Все темы ${lv}</button>
-      <div class="ac-intro"><div><small>${lv} · Тема ${topics.indexOf(selected)+1} из ${topics.length}</small><h1>${esc(U.title)}</h1>
-      <p>${done} из ${idx.length} уроков</p>${progress(done,idx.length,U.title)}</div>${image(U)}</div>
-      <div class="ac-start">${entry(first,done===idx.length?"Повторить":done?"Продолжить":"Начать урок")}
-        <span>${esc(briefTitle(LESSONS[first]))}${stepCount(LESSONS[first])}</span></div>
-      <p class="ac-split">Основные уроки · ${idx.filter(i=>!LESSONS[i].supplemental).length} &nbsp; Тренировки · ${idx.filter(i=>LESSONS[i].supplemental).length}</p>
-      ${U.goals.length ? `<h2>Чему вы научитесь</h2><ul class="goals">${U.goals.map(g => `<li>${esc(g)}</li>`).join("")}</ul>` : ""}
-      ${placementOffer(String(U.number)).replace("тему "+U.number+" по тесту","эту тему по тесту")}
-      <h2>Уроки</h2>
-      <ol class="path">${idx.map(i => {
-        const L = LESSONS[i], d = P.done[L.id], open = isOpen(i);
-        const recommended = i === first && !d;
-        const cls = d ? "done" : recommended && open ? "current" : open ? "open" : "locked";
-        const right = d?.placement ? `<span class="map-state">Зачёт</span>` : d ? `<span class="stars" aria-label="${d.stars} из 3">${"★".repeat(d.stars)}${"☆".repeat(3 - d.stars)}</span>` : recommended && open ? `<span class="go">Начать</span>` : open ? `<span class="map-state">›</span>` : `<span class="map-state">🔒 Закрыт</span>`;
-        const prevL = LESSONS[i - 1], gate = !d && !open && prevL?.check === "control" && !P.done[prevL.id];
-        const note = isOutdated(i) ? `<small class="upd">🆕 Урок обновлён — пройти новую версию</small>`
-          : d && P.ver[L.id]?.noaudio ? `<small class="upd">🔇 Пройден без звука — аудирование не подтверждено</small>`
-          : gate ? `<small class="upd">🔒 Откроется после итога «${esc(prevL.title)}»: нужно ${PASS * 100} %</small>`
-          : L.check === "control" && !d && P.ctl[L.id] ? `<small class="upd">Лучший результат ${P.ctl[L.id].best} %, нужно ${PASS * 100} %</small>` : "";
-        return `<li><button class="step ${cls}" data-lesson="${i}"${recommended && open ? ' aria-current="step"' : ""}><span class="node">${d ? "✓" : L.emoji}</span>
-          <span class="t"><b>${idx.indexOf(i)+1}. ${esc(briefTitle(L))}</b><small>${L.supplemental?"Тренировка · ":""}${stepCount(L).replace(/^ · /, "")}</small><small>${rowNote(L)}</small>${note}</span>${right}</button></li>`;
-      }).join("")}</ol></section>`;
+      <button class="ac-back" data-ac-back>${uiIcon("back")}Все темы ${lv}</button>
+      <section class="ghero ac-hero" aria-label="Тема"><span class="ghero-art">${image(U)}</span>
+        <div class="ac-name"><p class="ghero-kicker">${lv}, тема ${topics.indexOf(selected)+1} из ${topics.length}</p><h1>${esc(U.title)}</h1></div>
+        <div class="ghero-progress">${progress(done,idx.length,U.title)}<span>${done} из ${idx.length}</span></div>
+        <div class="ac-next">${isOpen(first) ? `<p>${all ? "Тема пройдена. Можно повторить" : done ? "Дальше" : "Начните с урока"} ${all || done ? "урок " : ""}${idx.indexOf(first)+1}: <b>${esc(briefTitle(LESSONS[first]))}</b></p>` : ""}
+          ${entry(first,all?"Повторить":done?"Продолжить":"Начать урок")}</div></section>
+      ${U.goals.length ? `<details class="ac-fold ac-goals"${wide ? " open" : ""}><summary><h2>Чему вы научитесь</h2></summary><ul>${U.goals.map(g => `<li><span>${esc(g)}</span></li>`).join("")}</ul></details>` : ""}
+      <section class="ac-lessons"><div class="ac-lessons-head"><h2>Уроки</h2><span>${main} ${plural(main,"основной","основных","основных")}${extra ? `, ${extra} ${plural(extra,"тренировка","тренировки","тренировок")}` : ""}</span></div>
+        <ol class="path">${idx.map(row).join("")}</ol></section>
+      ${placementOffer(String(U.number)).replace("Пропустить тему "+U.number+" по тесту","Пройти тему тестом").replace('class="placement"','class="placement ac-fold"')}</section>`;
   }
   return `<div class="academy">${html}</div>`;
 }

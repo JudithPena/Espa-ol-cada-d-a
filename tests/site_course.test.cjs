@@ -1340,6 +1340,18 @@ test('course map: no channel shortcut, placement tests and legacy credit remain 
   assert.equal(run('isDone(0) && !isCurrent(0) && !isOutdated(0) && isOpen(1)'), true);
 });
 
+test('topic page: card with the next lesson, route states and separate lines for goal and steps', () => {
+  const run = context(site);
+  run('for (let i = 0; i < 9; i++) P.done[LESSONS[i].id] = {stars: i === 8 ? 2 : 3, acc: 95, at: dayStr()}; view.level = "A0"; view.academyTopic = String(LESSONS[9].unit)');
+  const html = run('courseView()');
+  assert.match(html, /class="ghero ac-hero"[\s\S]*?Дальше урок \d+: <b>/);
+  assert.match(html, /class="step done"[\s\S]*?class="stars" role="img" aria-label="3 из 3"/);
+  assert.equal((html.match(/aria-current="step"/g) || []).length, 1);
+  assert.match(html, /class="step locked"[\s\S]*?aria-label="Закрыт"/);
+  assert.match(html, /<small class="goal-line">[^<]+<\/small><small class="meta-line">(<span class="phone-mark">.*?<\/span>)?<span>Около \d+ шаг(а|ов)<\/span><\/small>/);
+  assert.match(run('view.academyTopic = String(LESSONS.at(-1).unit); view.level = LESSONS.at(-1).level || "A2"; courseView()'), /class="ac-next">\s*<button/);
+});
+
 test('placement: failed attempt, retry and saved topic credit without fictitious rewards', () => {
   const run = context(site);
   assert.match(run('view.academyTopic = "0"; courseView()'), /data-placement="0"/);

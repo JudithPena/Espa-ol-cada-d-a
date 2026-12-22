@@ -39,6 +39,7 @@ const stepCount = L => {
   const n = LESSON_STEPS[L.n-1];
   return n ? " · ≈ " + n + " " + plural(n,"шаг","шага","шагов") : "";
 };
+const stepsAbout = L => { const n = LESSON_STEPS[L.n-1]; return n ? `Около ${n} ${n % 10 === 1 && n % 100 !== 11 ? "шага" : "шагов"}` : ""; };
 // Расчёт по картам сценариев, до индивидуальных повторов и попыток.
 const LESSON_STEPS = [30,27,4,21,9,33,30,4,16,30,13,32,2,4,12,9,6,15,12,18,29,13,4,30,13,10,2,7,4,5,6,5,9,17,23,28,5,11,27,10,18,1,4,10,14,4,6,9,16,22,18,4,14,20,16,36,24,4,4,6,13,11,5,6,8,17,22,19,4,25,34,5,18,8,12,4,4,10,6,4,5,15,18,25,32,21,24,4,15,12,15,1,3,4,11,6,4,4,5,6,15,24,22,28,20,8,4,21,14,2,1,12,4,6,4,5,6,15,28,40,5,16,5,12,8,12,2,12,5,4,5,10,15,24,18,26,20,19,27,23,3,11,4,7,26,23,9,3,7,9,4,5,14,26,22,21,18,3,14,26,9,25,22,4,20,9,10,5,9,4,5,14,27,17,22,13,5,8,25,21,6,9,8,8,5,8,4,5,14,27,29,25,26,8,27,5,26,23,9,14,9,3,3,8,4,5,15,12,20,23,23,25,22,25,14,3,7,25,23,9,22,9,5,11,9,4,2,5,14,21,23,21,24,8,19,6,18,25,26,9,9,6,8,12,4,3,5,14,25,26,26,8,4,21,5,19,7,2,4,17,7,6,4,8,4,5,14,20,19,27,8,28,7,6,10,8,26,10,9,3,4,1,6,5,14,11,23,14,1,28,26,5,8,29,26,9,2,4,7,4,8,5,14,27,23,27,11,4,20,25,9,4,8,25,8,7,9,4,5,14,19,23,14,5,19,16,4,25,9,8,22,18,8,6,8,7,8,4,5,14,24,21,30,21,5,11,1,1,5,4,5,14,11,21,14,3,4,18,8,9,4,8,1,5,14,14,15,2,8,6,21,13,7,9,3,4,3,5,14,36,15,2,6,5,9,2,2,5,32,11,24,21,22,25,33,23,20,20,2,24,23,9,2,22,9,26,9,25,9,26,9,8,16,28,33,32,24,17,8,23,15,6,21,25,9,9,8,24,6,22,9,22,9,8,17,32,34,32,25,8,9,30,22,16,8,8,22,24,9,25,6,9,9,7,22,4,27,9,9,17,24,23,27,8,27,5,15,8,15,22,4,22,9,9,4,8,25,21,9,7,9,8,24,5,20,9,7,17,33,29,33,8,28,35,6,8,27,19,5,8,24,22,9,6,9,8,22,5,22,9,9,5,6,25,8,17,29,32,32,26,8,32,20,5,15,8,25,25,10,6,25,9,9,8,25,25,7,9,28,9,9,8,7,25,26,9,12,9,17,27,26,28,8,31,29,6,8,22,15,5,8,25,25,8,9,9,8,5,26,25,9,6,9,8,11,16,26,27,8,24,29,5,8,25,8,5,20,14,8,6,25,9,8,6,29,29,9,5,9,8,11,16,30,22,26,8,10,24,20,8,5,15,25,9,4,8,25,8,25,9,9,4,8,11,16,26,21,8,27,4,21,9,5,15,8,5,14,25,5,9,8,6,25,9,5,8,11,16,25,30,8,20,5,26,8,24,4,15,8,25,6,25,9,9,7,8,11,16,24,21,22,8,24,6,19,8,15,8,14,25,9,4,8,25,25,6,9,9,8,7,19,11,7,16,28,28,21,20,21,15,6,8,14,25,25,6,9,26,9,9,6,6,25,26,9,4,20,9,4,16,23,25,17,17,8,18,8,15,14,8,27,6,25,9,26,9,4,9,4,25,19,5,9,11,7,16,25,19,8,23,21,5,8,14,14,5,8,25,9,8,4,25,21,9,6,7,8,11,16,25,24,21,8,20,7,16,8,14,28,8,9,8,28,6,25,9,9,8,5,25,11,9,16,23,20,8,15,5,22,8,14,7,14,8,26,5,25,9,9,6,8,11,16,25,18,8,23,15,6,8,16,8,7,15,28,9,4,8,20,7,4,8,20,5,16,20,6,6,6,16,8,8,8,14,4,2,4,8,6,4,10,4,7,2,30,14];
 function checkpointStatus(ids) {
@@ -100,30 +101,34 @@ function courseView() {
     if (old.length) html += `<button class="btn ghost wide" data-lesson="${old[0]}">Урок обновлён — пройти новую версию · ${esc(LESSONS[old[0]].title)}</button>`;
   } else {
     const {u:U, ids:idx, done} = selected;
-    const first = idx.find(i => !isDone(i)) ?? idx[0];
+    const first = idx.find(i => !isDone(i)) ?? idx[0], all = done === idx.length;
+    const extra = idx.filter(i => LESSONS[i].supplemental).length, main = idx.length - extra;
+    const stars = n => `<span class="stars" role="img" aria-label="${n} из 3">${[1,2,3].map(k => `<span${k > n ? ' class="off"' : ""}>${uiIcon("star")}</span>`).join("")}</span>`;
+    const row = (i, k) => {
+      const L = LESSONS[i], d = P.done[L.id], open = isOpen(i);
+      const recommended = i === first && !d;
+      const cls = d ? "done" : recommended && open ? "current" : open ? "open" : "locked";
+      const right = d?.placement ? `<span class="map-state">Зачёт</span>` : d ? stars(d.stars) : recommended && open ? `<span class="go">Начать</span>` : open ? uiIcon("next") : `<span class="map-state" role="img" aria-label="Закрыт">${uiIcon("lock")}</span>`;
+      const prevL = LESSONS[i - 1], gate = !d && !open && prevL?.check === "control" && !P.done[prevL.id];
+      const note = isOutdated(i) ? "Урок обновлён. Пройти новую версию"
+        : d && P.ver[L.id]?.noaudio ? "Пройден без звука. Пройти со звуком"
+        : gate ? `Откроется после итога «${esc(prevL.title)}»: нужно ${PASS * 100} %`
+        : L.check === "control" && !d && P.ctl[L.id] ? `Лучший результат ${P.ctl[L.id].best} %, нужно ${PASS * 100} %` : "";
+      return `<li><button class="step ${cls}" data-lesson="${i}"${recommended && open ? ' aria-current="step"' : ""}><span class="node">${d ? uiIcon("check") : k + 1}</span>
+          <span class="t"><b>${esc(briefTitle(L))}</b><small class="goal-line">${rowNote(L)}</small><small class="meta-line">${d ? `<span class="phone-mark">${right}</span>` : ""}<span>${[L.supplemental ? "Тренировка" : "", stepsAbout(L)].filter(Boolean).join(", ").replace(", О", ", о")}</span></small>${note ? `<small class="upd">${note}</small>` : ""}</span>${right}</button></li>`;
+    };
+    const wide = matchMedia?.("(min-width: 640px)").matches;
     html += `<section class="ac-topic" id="unit-${U.number}">
-      <button class="ac-back" data-ac-back>← Все темы ${lv}</button>
-      <div class="ac-intro"><div><small>${lv} · Тема ${topics.indexOf(selected)+1} из ${topics.length}</small><h1>${esc(U.title)}</h1>
-      <p>${done} из ${idx.length} уроков</p>${progress(done,idx.length,U.title)}</div>${image(U)}</div>
-      <div class="ac-start">${entry(first,done===idx.length?"Повторить":done?"Продолжить":"Начать урок")}
-        <span>${esc(briefTitle(LESSONS[first]))}${stepCount(LESSONS[first])}</span></div>
-      <p class="ac-split">Основные уроки · ${idx.filter(i=>!LESSONS[i].supplemental).length} &nbsp; Тренировки · ${idx.filter(i=>LESSONS[i].supplemental).length}</p>
-      ${U.goals.length ? `<h2>Чему вы научитесь</h2><ul class="goals">${U.goals.map(g => `<li>${esc(g)}</li>`).join("")}</ul>` : ""}
-      ${placementOffer(String(U.number)).replace("тему "+U.number+" по тесту","эту тему по тесту")}
-      <h2>Уроки</h2>
-      <ol class="path">${idx.map(i => {
-        const L = LESSONS[i], d = P.done[L.id], open = isOpen(i);
-        const recommended = i === first && !d;
-        const cls = d ? "done" : recommended && open ? "current" : open ? "open" : "locked";
-        const right = d?.placement ? `<span class="map-state">Зачёт</span>` : d ? `<span class="stars" aria-label="${d.stars} из 3">${"★".repeat(d.stars)}${"☆".repeat(3 - d.stars)}</span>` : recommended && open ? `<span class="go">Начать</span>` : open ? `<span class="map-state">›</span>` : `<span class="map-state">🔒 Закрыт</span>`;
-        const prevL = LESSONS[i - 1], gate = !d && !open && prevL?.check === "control" && !P.done[prevL.id];
-        const note = isOutdated(i) ? `<small class="upd">🆕 Урок обновлён — пройти новую версию</small>`
-          : d && P.ver[L.id]?.noaudio ? `<small class="upd">🔇 Пройден без звука — аудирование не подтверждено</small>`
-          : gate ? `<small class="upd">🔒 Откроется после итога «${esc(prevL.title)}»: нужно ${PASS * 100} %</small>`
-          : L.check === "control" && !d && P.ctl[L.id] ? `<small class="upd">Лучший результат ${P.ctl[L.id].best} %, нужно ${PASS * 100} %</small>` : "";
-        return `<li><button class="step ${cls}" data-lesson="${i}"${recommended && open ? ' aria-current="step"' : ""}><span class="node">${d ? "✓" : L.emoji}</span>
-          <span class="t"><b>${idx.indexOf(i)+1}. ${esc(briefTitle(L))}</b><small>${L.supplemental?"Тренировка · ":""}${stepCount(L).replace(/^ · /, "")}</small><small>${rowNote(L)}</small>${note}</span>${right}</button></li>`;
-      }).join("")}</ol></section>`;
+      <button class="ac-back" data-ac-back>${uiIcon("back")}Все темы ${lv}</button>
+      <section class="ghero ac-hero" aria-label="Тема"><span class="ghero-art">${image(U)}</span>
+        <div class="ac-name"><p class="ghero-kicker">${lv}, тема ${topics.indexOf(selected)+1} из ${topics.length}</p><h1>${esc(U.title)}</h1></div>
+        <div class="ghero-progress">${progress(done,idx.length,U.title)}<span>${done} из ${idx.length}</span></div>
+        <div class="ac-next">${isOpen(first) ? `<p>${all ? "Тема пройдена. Можно повторить" : done ? "Дальше" : "Начните с урока"} ${all || done ? "урок " : ""}${idx.indexOf(first)+1}: <b>${esc(briefTitle(LESSONS[first]))}</b></p>` : ""}
+          ${entry(first,all?"Повторить":done?"Продолжить":"Начать урок")}</div></section>
+      ${U.goals.length ? `<details class="ac-fold ac-goals"${wide ? " open" : ""}><summary><h2>Чему вы научитесь</h2></summary><ul>${U.goals.map(g => `<li><span>${esc(g)}</span></li>`).join("")}</ul></details>` : ""}
+      <section class="ac-lessons"><div class="ac-lessons-head"><h2>Уроки</h2><span>${main} ${plural(main,"основной","основных","основных")}${extra ? `, ${extra} ${plural(extra,"тренировка","тренировки","тренировок")}` : ""}</span></div>
+        <ol class="path">${idx.map(row).join("")}</ol></section>
+      ${placementOffer(String(U.number)).replace("Пропустить тему "+U.number+" по тесту","Пройти тему тестом").replace('class="placement"','class="placement ac-fold"')}</section>`;
   }
   return `<div class="academy">${html}</div>`;
 }
