@@ -500,7 +500,12 @@ class Draft:
             for b in body:
                 f = split(b)
                 if f[0].startswith("~"):
-                    items.append(dictation(f[0][1:].strip(), f[1], f[2] if len(f) > 2 else ""))
+                    it = dictation(f[0][1:].strip(), f[1], f[2] if len(f) > 2 else "")
+                    if len(f) > 3 and f[3]:
+                        it["skill"] = f[3]
+                    if len(f) > 4 and f[4]:   # другие верные переводы — для режима без звука
+                        it["noaudio"]["a"] += f" | {f[4]}"
+                    items.append(it)
                     continue
                 it = {"q": f[0], "a": f[1]}
                 if len(f) > 2 and f[2]:

@@ -1,0 +1,2715 @@
+id: telon
+number: 65
+level: B1
+title: "¡Arriba el telón! — премьера без главного актёра"
+goals:
+  - "рассказать, что вы видели и слышали: la vi entrar, los oí cantar"
+  - "сказать, что двое делают друг другу: se miraron, se escriben"
+  - "говорить о театре, кино, книгах и музыке"
+  - "посоветовать фильм или книгу, не раскрывая конца"
+
+# План B1, тема 65: ver / oír + инфинитив, parecer + инфинитив (B1-4), взаимное se (B1-14).
+# Сюжет: декабрь. Театральный кружок ставит пьесу о привидении. За день до премьеры пропадает главный актёр.
+# Карта экранов: docs/site_slide_maps/65_telon.md
+lessons:
+  - id: ensayo_general
+    kind: dialogue
+    title: "¿Alguien ha visto a Víctor?"
+    goal: "понять, кто пропал и кто его заменит"
+    version: 2
+    allow: ["telón", escena, "víctor", protagonista, mago, papel, ducha, enfermo, nota, desastre, propios]
+    vocab:
+      - "🎭 ensayar [энсайа́р] — репетировать :: Ensayamos los martes. — Мы репетируем по вторникам."
+      - "🎬 el escenario [эсθэна́рьо] — сцена (подмостки) {note: \"Сцена из пьесы — la escena.\"} :: Subió al escenario. — Он вышел на сцену."
+      - "🎤 la actuación [актуаθьо́н] — выступление, игра :: Su actuación fue un desastre. — Его выступление было провальным."
+      - "🎭 actuar [актуа́р] — играть (на сцене); действовать :: Actúa muy bien. — Она прекрасно играет."
+    blocks:
+      - "Декабрь, зал школы, девять вечера. Завтра премьера. Режиссёр — Ана. Послушайте."
+      - dialogue:
+          id: sala_teatro
+          hidden: true
+          lines:
+            - "Ana: ¿Alguien ha visto a Víctor? | Кто-нибудь видел Виктора?"
+            - "Lucía: Lo vi salir hace una hora. Llevaba una maleta. | Я видела, как он вышел час назад. С чемоданом."
+            - "Ana: ¿Una maleta? ¡Es el protagonista! | С чемоданом? Он же играет главную роль!"
+            - "Irina: Lo oí hablar por teléfono. Decía: «Mamá, tengo miedo». | Я слышала, как он говорил по телефону. Он говорил: «Мама, мне страшно»."
+            - "Ana: Mañana hay ciento veinte personas. ¿Quién se sabe el papel? | Завтра придут сто двадцать человек. Кто знает роль?"
+            - "Pablo: Tom se lo sabe. Lo oigo decirlo en la ducha. | Том знает. Я слышу, как он читает её в душе."
+            - "Tom: Eso no es el papel. Es la lista de la compra. | Это не роль. Это список покупок."
+            - "Ana: ¿Tienes un traje negro? | У тебя есть чёрный костюм?"
+            - "Tom: Tengo uno que era de un mago… | Есть один, он принадлежал фокуснику…"
+            - "Ana: Contratado. | Ты принят."
+      - choose:
+          title: "Что случилось за день до премьеры?"
+          source: sala_teatro
+          items:
+            - q: "¿Por qué se fue Víctor?"
+              options: "Tenía miedo. | Estaba enfermo. | Tenía trabajo."
+              explain: "Decía: «Mamá, tengo miedo»."
+            - q: "¿Cómo sabe Lucía que se ha ido?"
+              options: "Lo vio con sus propios ojos. | Se lo dijo él. | Leyó una nota."
+              explain: "Lo vi salir hace una hora."
+            - q: "¿Por qué elige Ana a Tom?"
+              options: "Tiene el traje. | Se sabe el papel. | Es el más guapo."
+              explain: "¿Tienes un traje negro?"
+      - learn: [ensayar, "el escenario", "la actuación", actuar]
+      - match:
+          title: "Соедините пары"
+          free: true
+          rule: none
+          pairs: ["ensayar — репетировать", "el escenario — сцена (подмостки)", "la actuación — выступление, игра", "actuar — играть (на сцене); действовать"]
+      - text:
+          id: notice
+          slide: new
+          text: "Лусия говорит: _**Lo vi salir**_ — «я видела, как он вышел». По-русски нужно целое предложение с «как», по-испански хватает инфинитива."
+      - choose:
+          title: "Кто что делал?"
+          free: true
+          rule: notice
+          items:
+            - q: "La oí llorar."
+              options: "Плакала она, слышал я. | Плакал я, слышала она."
+              explain: "La — она; oí — я."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Надо больше репетировать. Hay que ___ más."
+              a: ensayar
+              format: "одно слово"
+              explain: "Hay que ensayar más. — Надо больше репетировать."
+            - q: "Сцена очень маленькая. El ___ es muy pequeño."
+              a: escenario
+              format: "одно слово"
+              explain: "El escenario es muy pequeño. — Сцена очень маленькая."
+            - q: "Выступление начинается в восемь. La ___ empieza a las ocho."
+              a: "actuación"
+              format: "одно слово"
+              explain: "La actuación empieza a las ocho. — Выступление начинается в восемь."
+            - q: "Надо действовать быстро. Hay que ___ rápido."
+              a: actuar
+              format: "одно слово"
+              explain: "Hay que actuar rápido. — Надо действовать быстро."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "El escenario es muy pequeño."
+              options: "Сцена очень маленькая. | Сцена находится на улице. | Она спустилась со сцены."
+              explain: "El escenario es muy pequeño. — Сцена очень маленькая."
+              noaudio:
+                q: "Что значит «El escenario es muy pequeño»?"
+                options: "Сцена очень маленькая. | Сцена находится на улице. | Она спустилась со сцены."
+            - say: "Hay que actuar rápido."
+              options: "Надо действовать быстро. | Надо играть лучше. | Он слишком быстро говорит."
+              explain: "Hay que actuar rápido. — Надо действовать быстро."
+              noaudio:
+                q: "Что значит «Hay que actuar rápido»?"
+                options: "Надо действовать быстро. | Надо играть лучше. | Он слишком быстро говорит."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "La actuación empieza a las ocho."
+              ru: "Выступление начинается в восемь."
+
+  - id: vi_entrar
+    kind: grammar
+    title: "La vi entrar"
+    goal: "рассказать, что видели и слышали"
+    version: 2
+    allow: [escalera, "público", saltar, anoche, paquita, principio, amor, lento]
+    vocab:
+      - "🎶 silbar [сильба́р] — свистеть, насвистывать :: Lo oí silbar en la escalera. — Я слышал, как он насвистывал на лестнице."
+      - "🏁 el comienzo [комье́нθо] — начало :: El comienzo fue lento. — Начало было медленным."
+    blocks:
+      - table:
+          id: videt
+          title: "ver, oír + кто + что делал"
+          rows:
+            - ["**La vi entrar.**", "Я видел, как она вошла."]
+            - ["**Los oímos cantar.**", "Мы слышали, как они поют (пели)."]
+            - ["**Vi a Tom salir.**", "Я видел, как вышел Том."]
+            - ["**Oí llegar** el tren.", "Я слышал, как подошёл поезд."]
+      - compare:
+          id: tselikom
+          title: "Целиком или в процессе"
+          cards:
+            - head: "инфинитив"
+              say: false
+              label: "видел действие целиком"
+              tone: blue
+              ex:
+                - "La vi **cruzar** la calle. — Я видел, как она перешла улицу."
+            - head: "герундий"
+              say: false
+              label: "застал в процессе"
+              tone: sun
+              ex:
+                - "La vi **cruzando** la calle. — Я видел, как она переходила улицу."
+      - note:
+          id: kto
+          text: "Тот, кого видим, — дополнение: _**lo, la, los, las**_ или _**a** Tom_. Не «_que entró_», а сразу инфинитив: _vi **a Ana llorar**_."
+      - choose:
+          title: "Выберите"
+          skill: vi_entrar
+          rule: videt
+          items:
+            - q: "¿Has visto a mi gato? — Sí, ___ saltar por la ventana."
+              options: "lo he visto | le he dicho | se ha visto a"
+              explain: "Кот → lo he visto saltar."
+            - q: "Anoche ___ discutir a los vecinos."
+              options: "oí | oí que | oí a"
+              explain: "Oír + инфинитив."
+            - q: "La vi ___ del autobús."
+              options: "bajar | bajó | que baja"
+              explain: "Ver + инфинитив."
+      - write:
+          title: "Соедините"
+          skill: vi_entrar
+          rule: kto
+          format: "1–2 слова"
+          items:
+            - q: "Ella salió. Yo la vi. → La vi ___."
+              a: salir
+              explain: "Ver + инфинитив."
+            - q: "Ellos cantaban. Yo los oí. → Los oí ___."
+              a: "cantar | cantando"
+              explain: "Oír + инфинитив."
+            - q: "Pablo se cayó. Todos lo vimos. → Todos vimos a Pablo ___."
+              a: "caerse | caer"
+              explain: "Caerse."
+      - learn: [silbar, "el comienzo"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["silbar — свистеть, насвистывать", "el comienzo — начало"]
+      - write:
+          title: "Впишите слово"
+          rule: none
+          items:
+            - q: "Публика освистала. El público ___."
+              a: "silbó"
+              format: "одно слово"
+              explain: "El público silbó. — Публика освистала."
+            - q: "С самого начала. Desde el ___."
+              a: "comienzo | principio"
+              format: "одно слово"
+              explain: "Desde el comienzo. — С самого начала."
+      - choose:
+          title: "Послушайте"
+          skill: vi_entrar
+          rule: videt
+          items:
+            - say: "No te oí llegar."
+              options: "Я не слышал, как ты пришёл. | Ты не слышал, как я пришёл. | Я не знал, что ты придёшь."
+              explain: "Te — ты; oí — я."
+              noaudio:
+                q: "Что значит «No te oí llegar»?"
+                options: "Я не слышал, как ты пришёл. | Ты не слышал, как я пришёл. | Я не знал, что ты придёшь."
+            - say: "¿Me viste bailar?"
+              options: "Ты видел, как я танцую? | Ты танцевал со мной? | Я видел, как ты танцевал?"
+              explain: "Me — я; viste — ты."
+              noaudio:
+                q: "Что значит «¿Me viste bailar?»?"
+                options: "Ты видел, как я танцую? | Ты танцевал со мной? | Я видел, как ты танцевал?"
+      - build:
+          title: "Соберите фразу"
+          skill: vi_entrar
+          rule: videt
+          items:
+            - es: "Nunca lo había visto llorar."
+              ru: "Я никогда не видел, чтобы он плакал."
+              extra: ["lloró"]
+      - write:
+          title: "По-испански"
+          skill: vi_entrar
+          rule: videt
+          format: "фраза по-испански"
+          items:
+            - q: "Я видел, как она вошла."
+              a: "La vi entrar | La he visto entrar | Yo la vi entrar"
+              explain: "La vi entrar."
+            - q: "Я слышу, как поют соседи."
+              a: "Oigo cantar a los vecinos | Oigo a los vecinos cantar | Oigo a mis vecinos cantar | Oigo cantar a mis vecinos"
+              explain: "Oigo cantar a…."
+      - compose:
+          title: "Ночь под окном"
+          skill: vi_entrar
+          rule: videt
+          items:
+            - q: "Вы не спали и смотрели в окно. Расскажите полиции, что видели и слышали."
+              format: "Vi a un hombre…"
+              words: [8, 45]
+              sentences: 3
+              checks:
+                - label: "ver + инфинитив"
+                  re: "\\b(vi|he visto|vimos) (a )?(\\w+ ){0,4}\\w+(ar|er|ir)(se|lo|la|le|me)?\\b|\\b(lo|la|los|las) (vi|he visto|vimos) \\w+(ar|er|ir|ndo)(se)?\\b"
+                - label: "oír + инфинитив"
+                  re: "\\b(oi|he oido|oimos) (\\w+ ){0,4}\\w+(ar|er|ir|ndo)(se|lo|la)?\\b"
+              sample: "A las tres vi a un hombre bajar por la ventana del segundo. Lo oí silbar una canción de amor. Después vi a la señora Paquita tirarle un zapato. Lo oí caer, al hombre, no al zapato."
+              sample_ru: "В три часа я видел, как из окна второго этажа спускался мужчина. Я слышал, как он насвистывал песню о любви. Потом видел, как сеньора Пакита бросила в него ботинок. Слышал, как он упал — мужчина, а не ботинок."
+
+  - id: vocab_teatro
+    kind: vocab
+    title: "Dos localidades, por favor"
+    goal: "купить билет и занять место"
+    version: 2
+    allow: [lorca, yerma, arte, rota, "guiñó", cuadro, programa, texto, cocina, salida]
+    vocab:
+      - "🎟 la localidad [локалида́д] — место, билет (в театр); населённый пункт :: No quedan localidades. — Билетов нет."
+      - "💺 la butaca [бута́ка] — кресло (в зале) :: La butaca doce está rota. — Двенадцатое кресло сломано."
+      - "🧾 el taquillero / la taquillera [такийе́ро, такийе́ра] — кассир / кассирша :: El taquillero me guiñó un ojo. — Кассир мне подмигнул."
+      - "📜 la obra [о́бра] — пьеса, произведение {note: \"Ещё obra — «стройка, ремонт».\"} :: Es una obra de Lorca. — Это пьеса Лорки."
+      - "🎭 representar [рэпрэсэнта́р] — ставить, играть; представлять :: Representan «Yerma». — Дают «Йерму»."
+      - "⏱ la duración [дураθьо́н] — продолжительность :: La duración es de dos horas. — Продолжительность — два часа."
+      - "🆓 gratuito/a [гратуи́то, гратуи́та] — бесплатный :: La entrada es gratuita. — Вход бесплатный."
+      - "📡 en directo [эн дирэ́кто] — в прямом эфире, вживую {forms: [en directo]} :: Lo vi en directo. — Я видел это в прямом эфире."
+    blocks:
+      - "Касса — стол в коридоре. Кассир — Уго с первого этажа, девять лет."
+      - learn: ["la localidad", "la butaca", "el taquillero / la taquillera", "la obra"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs:
+            - "la localidad — место, билет (в театр); населённый пункт"
+            - "la butaca — кресло (в зале)"
+            - "el taquillero / la taquillera — кассир / кассирша"
+            - "la obra — пьеса, произведение"
+      - learn: [representar, "la duración", "gratuito/a", "en directo"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "¿Qué ___ este cuadro? — Что изображает эта картина?"
+              options: "representa | butaca | duración"
+              explain: "representar — ставить, играть; представлять."
+            - q: "Una película de corta ___. — Короткометражный фильм."
+              options: "duración | localidad | obra"
+              explain: "la duración — продолжительность."
+            - q: "Un curso ___. — Бесплатный курс."
+              options: "gratuito | obra | duración"
+              explain: "gratuito/a — бесплатный."
+            - q: "Música ___. — Живая музыка."
+              options: "en directo | butaca | representa"
+              explain: "en directo — в прямом эфире, вживую."
+      - dialogue:
+          id: taquilla
+          title: "У кассы"
+          lines:
+            - "Señora: Dos localidades, joven. | Два места, молодой человек."
+            - "Hugo: ¿Butaca o silla de cocina? | Кресло или кухонный табурет?"
+            - "Señora: ¿Es gratuita la entrada? | А вход бесплатный?"
+            - "Hugo: Sí. La salida cuesta un euro. | Да. Выход — один евро."
+            - "Vecino: ¿Qué duración tiene la obra? | Сколько длится пьеса?"
+            - "Hugo: Una hora, si nadie se olvida del texto. | Час, если никто не забудет текст."
+            - "Vecino: ¿Y si se olvidan? | А если забудут?"
+            - "Hugo: Más corta. | Короче."
+      - choose:
+          title: "Что сказал кассир?"
+          source: taquilla
+          skill: teatro_b1
+          items:
+            - q: "¿Cuánto se paga por entrar?"
+              options: "Nada. | Un euro. | Dos euros."
+              explain: "La entrada es gratuita."
+            - q: "¿Qué hay que pagar?"
+              options: "La salida. | La silla. | El programa."
+              explain: "La salida cuesta un euro."
+            - q: "¿Cuándo será más corta la obra?"
+              options: "Si se olvidan del texto. | Si llueve. | Si no viene nadie."
+              explain: "Una hora, si nadie se olvida del texto… Más corta."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Населённый пункт на севере. Una ___ del norte."
+              a: localidad
+              format: "одно слово"
+              explain: "Una localidad del norte. — Населённый пункт на севере."
+            - q: "Дед спит в своём кресле. Mi abuelo duerme en su ___."
+              a: butaca
+              format: "одно слово"
+              explain: "Mi abuelo duerme en su butaca. — Дед спит в своём кресле."
+            - q: "Произведение искусства. Una ___ de arte."
+              a: obra
+              format: "одно слово"
+              explain: "Una obra de arte. — Произведение искусства."
+            - q: "Что изображает эта картина? ¿Qué ___ este cuadro?"
+              a: representa
+              format: "одно слово"
+              explain: "¿Qué representa este cuadro? — Что изображает эта картина?"
+            - q: "Короткометражный фильм. Una película de corta ___."
+              a: "duración"
+              format: "одно слово"
+              explain: "Una película de corta duración. — Короткометражный фильм."
+            - q: "Бесплатный курс. Un curso ___."
+              a: "gratuito | gratis"
+              format: "одно слово"
+              explain: "Un curso gratuito. — Бесплатный курс."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "La taquillera tiene nueve años."
+              ru: "Кассирше девять лет."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Lo vi en directo."
+              ru: "Я видел это в прямом эфире."
+      - write:
+          title: "Одним словом"
+          free: true
+          skill: teatro_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "No cuesta nada: es ___."
+              a: "gratuito | gratis"
+              explain: "Бесплатный — gratuito."
+            - q: "Me siento en la ___ número doce."
+              a: butaca
+              explain: "Кресло — la butaca."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Una obra de arte."
+              options: "Произведение искусства. | Новая постановка. | Ремонт закончен."
+              explain: "Una obra de arte. — Произведение искусства."
+              noaudio:
+                q: "Что значит «Una obra de arte»?"
+                options: "Произведение искусства. | Новая постановка. | Ремонт закончен."
+            - say: "Música en directo."
+              options: "Живая музыка. | Музыка в записи. | Громкая музыка."
+              explain: "Música en directo. — Живая музыка."
+              noaudio:
+                q: "Что значит «Música en directo»?"
+                options: "Живая музыка. | Музыка в записи. | Громкая музыка."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "La duración es de dos horas."
+              ru: "Продолжительность — два часа."
+
+  - id: escucha_teatro
+    kind: practice
+    supplemental: true
+    title: "На слух · В театре"
+    goal: "узнать на слух слова театра"
+    version: 2
+    allow: [yerma, arte, el, la, a, de, en, las, un, su, que, es]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "El escenario es muy pequeño."
+              options: "Сцена очень маленькая. | Дед спит в своём кресле. | Короткометражный фильм."
+              explain: "El escenario es muy pequeño. — Сцена очень маленькая."
+              noaudio:
+                q: "Что значит «El escenario es muy pequeño»?"
+                options: "Сцена очень маленькая. | Дед спит в своём кресле. | Короткометражный фильм."
+            - say: "Una localidad del norte."
+              options: "Населённый пункт на севере. | Дед спит в своём кресле. | Надо больше репетировать."
+              explain: "Una localidad del norte. — Населённый пункт на севере."
+              noaudio:
+                q: "Что значит «Una localidad del norte»?"
+                options: "Населённый пункт на севере. | Дед спит в своём кресле. | Надо больше репетировать."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Una película de corta duración."
+              q: "Una película de corta ___."
+              a: "duración"
+              format: "одно слово"
+              noaudio:
+                q: "Короткометражный фильм. Una película de corta ___."
+                a: "duración"
+                format: "одно слово"
+              explain: "Una película de corta duración. — Короткометражный фильм."
+            - say: "La actuación empieza a las ocho."
+              q: "La ___ empieza a las ocho."
+              a: "actuación"
+              format: "одно слово"
+              noaudio:
+                q: "Выступление начинается в восемь. La ___ empieza a las ocho."
+                a: "actuación"
+                format: "одно слово"
+              explain: "La actuación empieza a las ocho. — Выступление начинается в восемь."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "Mi abuelo duerme en su butaca."
+              q: "Какое слово прозвучало?"
+              options: "butaca | en directo | gratuito"
+              noaudio:
+                q: "Дед спит в своём кресле. Mi abuelo duerme en su ___."
+                options: "butaca | en directo | gratuito"
+              explain: "Mi abuelo duerme en su butaca. — Дед спит в своём кресле."
+            - say: "Hay que actuar rápido."
+              q: "Какое слово прозвучало?"
+              options: "actuar | obra | ensayar"
+              noaudio:
+                q: "Надо действовать быстро. Hay que ___ rápido."
+                options: "actuar | obra | ensayar"
+              explain: "Hay que actuar rápido. — Надо действовать быстро."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Música en directo."
+              options: "Живая музыка. | Сцена очень маленькая. | Короткометражный фильм."
+              explain: "Música en directo. — Живая музыка."
+              noaudio:
+                q: "Что значит «Música en directo»?"
+                options: "Живая музыка. | Сцена очень маленькая. | Короткометражный фильм."
+            - say: "Un curso gratuito."
+              options: "Бесплатный курс. | Живая музыка. | Сцена очень маленькая."
+              explain: "Un curso gratuito. — Бесплатный курс."
+              noaudio:
+                q: "Что значит «Un curso gratuito»?"
+                options: "Бесплатный курс. | Живая музыка. | Сцена очень маленькая."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Una obra de arte."
+              q: "Una ___ de arte."
+              a: obra
+              format: "одно слово"
+              noaudio:
+                q: "Произведение искусства. Una ___ de arte."
+                a: obra
+                format: "одно слово"
+              explain: "Una obra de arte. — Произведение искусства."
+            - say: "Hay que ensayar más."
+              q: "Hay que ___ más."
+              a: ensayar
+              format: "одно слово"
+              noaudio:
+                q: "Надо больше репетировать. Hay que ___ más."
+                a: ensayar
+                format: "одно слово"
+              explain: "Hay que ensayar más. — Надо больше репетировать."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Actúa muy bien."
+              a: "Actúa muy bien"
+              explain: "Actúa muy bien. — Она прекрасно играет."
+              noaudio:
+                q: "Напишите по-испански: «Она прекрасно играет»."
+                a: "Actúa muy bien"
+            - say: "Representan «Yerma»."
+              a: "Representan «Yerma»"
+              explain: "Representan «Yerma». — Дают «Йерму»."
+              noaudio:
+                q: "Напишите по-испански: «Дают «Йерму»»."
+                a: "Representan «Yerma»"
+
+  - id: vocab_cuento
+    kind: vocab
+    title: "La bruja, el ángel y el diablo"
+    goal: "узнать героев пьесы"
+    version: 2
+    allow: [uuuh, pobre, pura, momento, "páginas", don, papel, escoba, vuela, "ángeles", texto]
+    vocab:
+      - "👻 el fantasma [фанта́сма] — призрак :: En la casa vive un fantasma. — В доме живёт призрак."
+      - "🧙‍♀️ la bruja [бру́ха] — ведьма :: La bruja tiene un gato. — У ведьмы есть кот."
+      - "👼 el ángel [а́нхэль] — ангел :: Duerme como un ángel. — Он спит как ангел."
+      - "😈 el diablo [дья́бло] — дьявол, чёрт {note: \"Полностью: Más sabe el diablo por viejo que por diablo.\"} :: Un pobre diablo. — Бедолага (букв. «бедный чёрт»)."
+      - "✨ la magia [ма́хья] — магия, волшебство :: Es pura magia. — Это чистая магия."
+      - "🪄 mágico/a [ма́хико, ма́хика] — волшебный :: Una palabra mágica. — Волшебное слово."
+      - "💭 imaginario/a [имахина́рьо, имахина́рья] — воображаемый :: Tiene un amigo imaginario. — У него воображаемый друг."
+      - "🌈 la imaginación [имахинаθьо́н] — воображение :: Tienes mucha imaginación. — У тебя богатое воображение."
+    blocks:
+      - "Пьеса называется «Призрак со второго этажа». Роли раздавали по росту и по костюмам, которые нашлись дома."
+      - learn: ["el fantasma", "la bruja", "el ángel", "el diablo"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["el fantasma — призрак", "la bruja — ведьма", "el ángel — ангел", "el diablo — дьявол, чёрт"]
+      - learn: ["la magia", "mágico/a", "imaginario/a", "la imaginación"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Aquí no hay ___, hay trabajo. — Тут нет волшебства, есть работа."
+              options: "magia | ángel | imaginación"
+              explain: "la magia — магия, волшебство."
+            - q: "Fue un momento ___. — Это был волшебный миг."
+              options: "mágico | imaginario | ángel"
+              explain: "mágico/a — волшебный."
+            - q: "Un país ___. — Воображаемая страна."
+              options: "imaginario | mágico | ángel"
+              explain: "imaginario/a — воображаемый."
+            - q: "Usa la ___. — Включи воображение."
+              options: "imaginación | ángel | diablo"
+              explain: "la imaginación — воображение."
+      - dialogue:
+          id: reparto
+          title: "Кто кого играет"
+          lines:
+            - "Ana: Lucía, eres la bruja. Pablo, el ángel. | Лусия, ты ведьма. Пабло, ты ангел."
+            - "Pablo: ¿Con el pelo verde? | С зелёными волосами?"
+            - "Ana: Los ángeles son imaginarios. Usa la imaginación. | Ангелы воображаемые. Включи воображение."
+            - "Vecino: ¿Y yo? | А я?"
+            - "Ana: Usted es el diablo, don Antonio. | Вы дьявол, дон Антонио."
+            - "Vecino: ¿Qué tengo que hacer? | Что я должен делать?"
+            - "Ana: Quejarse del ruido. | Жаловаться на шум."
+            - "Tom: ¿Y el fantasma? ¿Qué dice? | А призрак? Что он говорит?"
+            - "Ana: «¡Uuuh!». Y tres páginas más. | «У-у-у!» И ещё три страницы."
+      - choose:
+          title: "Кто кого играет?"
+          source: reparto
+          skill: teatro_b1
+          items:
+            - q: "¿Qué hace el diablo en la obra?"
+              options: "Lo mismo que don Antonio en la vida. | Baila. | Nada."
+              explain: "Quejarse del ruido."
+            - q: "¿Por qué duda Pablo?"
+              options: "Por el color de su pelo. | Por el texto. | Por el miedo."
+              explain: "¿Con el pelo verde?"
+            - q: "¿Es largo el papel de Tom?"
+              options: "Sí, tres páginas. | No, una palabra. | No se sabe."
+              explain: "Y tres páginas más."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Я не верю в привидения. No creo en ___."
+              a: fantasmas
+              format: "одно слово"
+              explain: "No creo en fantasmas. — Я не верю в привидения."
+            - q: "Моя соседка — ведьма. Mi vecina es una ___."
+              a: bruja
+              format: "одно слово"
+              explain: "Mi vecina es una bruja. — Моя соседка — ведьма."
+            - q: "Ты ангел. Eres un ___."
+              a: "ángel"
+              format: "одно слово"
+              explain: "Eres un ángel. — Ты ангел."
+            - q: "Тут нет волшебства, есть работа. Aquí no hay ___, hay trabajo."
+              a: magia
+              format: "одно слово"
+              explain: "Aquí no hay magia, hay trabajo. — Тут нет волшебства, есть работа."
+            - q: "Это был волшебный миг. Fue un momento ___."
+              a: "mágico"
+              format: "одно слово"
+              explain: "Fue un momento mágico. — Это был волшебный миг."
+            - q: "Включи воображение. Usa la ___."
+              a: "imaginación"
+              format: "одно слово"
+              explain: "Usa la imaginación. — Включи воображение."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Tiene un amigo imaginario."
+              ru: "У него воображаемый друг."
+      - write:
+          title: "Одним словом"
+          free: true
+          skill: teatro_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Vuela en una escoba: la ___."
+              a: bruja
+              explain: "Ведьма — la bruja."
+            - q: "No existe de verdad: es ___."
+              a: imaginario
+              explain: "Воображаемый — imaginario."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "No creo en fantasmas."
+              options: "Я не верю в привидения. | Призраки меня любят. | Призраков никто не видел."
+              explain: "No creo en fantasmas. — Я не верю в привидения."
+              noaudio:
+                q: "Что значит «No creo en fantasmas»?"
+                options: "Я не верю в привидения. | Призраки меня любят. | Призраков никто не видел."
+            - say: "Un pobre diablo."
+              options: "Бедолага (букв. «бедный чёрт»). | Очень хитрый человек. | Богатый человек."
+              explain: "Un pobre diablo. — Бедолага (букв. «бедный чёрт»)."
+              noaudio:
+                q: "Что значит «Un pobre diablo»?"
+                options: "Бедолага (букв. «бедный чёрт»). | Очень хитрый человек. | Богатый человек."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Eres un ángel."
+              ru: "Ты ангел."
+
+  - id: repaso_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · фронт · колокол"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [el, la, a, partir, de, en, los, frente, las, un, quedamos, "está", su, que, es, "refería", "dejé", suena]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Le dejé un recado a su madre."
+              options: "Я попросил его маму передать. | Каково происхождение этого слова? | Он подписан на три газеты."
+              explain: "Le dejé un recado a su madre. — Я попросил его маму передать."
+              noaudio:
+                q: "Что значит «Le dejé un recado a su madre»?"
+                options: "Я попросил его маму передать. | Каково происхождение этого слова? | Он подписан на три газеты."
+            - say: "A partir de mañana, no fumo."
+              options: "С завтрашнего дня не курю. | Колокол звонит в двенадцать. | Он подписан на три газеты."
+              explain: "A partir de mañana, no fumo. — С завтрашнего дня не курю."
+              noaudio:
+                q: "Что значит «A partir de mañana, no fumo»?"
+                options: "С завтрашнего дня не курю. | Колокол звонит в двенадцать. | Он подписан на три газеты."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Две реки образуют озеро. Los dos ríos ___ un lago."
+              a: forman
+              format: "одно слово, начинается на «f…»"
+              explain: "Los dos ríos forman un lago. — Две реки образуют озеро."
+            - q: "Он подписан на три газеты. Está ___ tres periódicos."
+              a: "suscrito a"
+              format: "выражение: 2 слова, начинается на «s…»"
+              explain: "Está suscrito a tres periódicos. — Он подписан на три газеты."
+            - q: "Колокол звонит в двенадцать. La ___ suena a las doce."
+              a: campana
+              format: "одно слово, начинается на «c…»"
+              explain: "La campana suena a las doce. — Колокол звонит в двенадцать."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "¿Cuál es el origen de esa palabra?"
+              ru: "Каково происхождение этого слова?"
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Он писал с фронта. Escribía desde el ___."
+              a: frente
+              format: "одно слово, начинается на «f…»"
+              explain: "Escribía desde el frente. — Он писал с фронта."
+            - q: "Я имел в виду не тебя. No me ___ a ti."
+              a: "refería"
+              format: "одно слово, начинается на «r…»"
+              explain: "No me refería a ti. — Я имел в виду не тебя."
+            - q: "Мы договорились, что вино принесёт он. ___ que él traería el vino."
+              a: "Quedamos en"
+              format: "выражение: 2 слова, начинается на «q…»"
+              explain: "Quedamos en que él traería el vino. — Мы договорились, что вино принесёт он."
+            - q: "Они плыли семьдесят дней. ___ setenta días."
+              a: "Navegaron"
+              format: "одно слово, начинается на «n…»"
+              explain: "Navegaron setenta días. — Они плыли семьдесят дней."
+
+  - id: parece_saber
+    kind: grammar
+    title: "Parece saberlo todo"
+    goal: "сказать «кажется» — без que"
+    version: 2
+    allow: [paloma, "ficción", "razón", fiebre, prisa, hombro, dormido]
+    vocab:
+      - "🎼 interpretar [интэрпрэта́р] — исполнять, играть; толковать :: Interpreta al diablo. — Он играет дьявола."
+      - "🌍 la realidad [рэалида́д] — реальность {note: \"En realidad — «на самом деле».\"} :: La realidad supera a la ficción. — Реальность превосходит вымысел."
+    blocks:
+      - table:
+          id: parecer_inf
+          title: "Короче, чем с que"
+          rows:
+            - ["Parece que lo sabe.", "**Parece saberlo.**"]
+            - ["Creo que tengo fiebre.", "**Creo tener** fiebre."]
+            - ["Siente que no puede venir.", "**Siente no poder** venir."]
+      - note:
+          id: odin_chelovek
+          text: "Инфинитив можно ставить, когда человек один: _**creo** (я) **tener** (я) razón_. Если людей двое — только **que**: _creo que **tienes** razón_. С **parecer** — о нём же: _**parece** (он) **estar** (он) dormido_."
+      - choose:
+          title: "Как сказать иначе?"
+          skill: parece_saber
+          rule: parecer_inf
+          items:
+            - q: "Parece que está cansada. → Parece ___ cansada."
+              options: "estar | está | que estar"
+              explain: "Parecer + инфинитив."
+            - q: "Creo que tengo razón. → Creo ___ razón."
+              options: "tener | tengo | teniendo"
+              explain: "Creer + инфинитив."
+      - choose:
+          title: "Можно ли без que?"
+          skill: parece_saber
+          rule: odin_chelovek
+          items:
+            - q: "«Я думаю, что ты прав»."
+              options: "Creo que tienes razón. | Creo tener razón. | Creo tienes razón."
+              explain: "Двое → que."
+            - q: "«Кажется, он спит»."
+              options: "Parece dormir. | Parece duerme. | Parece que dormir."
+              explain: "Один → инфинитив."
+      - write:
+          title: "Скажите короче"
+          skill: parece_saber
+          rule: parecer_inf
+          format: "одно слово"
+          items:
+            - q: "Parece que no entiende nada. → Parece no ___ nada."
+              a: entender
+              explain: "Parecer + инфинитив."
+            - q: "Parecía que esperaba a alguien. → Parecía ___ a alguien."
+              a: esperar
+              explain: "Parecer + инфинитив."
+      - learn: [interpretar, "la realidad"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["interpretar — исполнять, играть; толковать", "la realidad — реальность"]
+      - write:
+          title: "Впишите слово"
+          rule: none
+          items:
+            - q: "Не знаю, как это понимать. No sé cómo ___ eso."
+              a: interpretar
+              format: "одно слово"
+              explain: "No sé cómo interpretar eso. — Не знаю, как это понимать."
+            - q: "На самом деле я не знаю. En ___, no lo sé."
+              a: realidad
+              format: "одно слово"
+              explain: "En realidad, no lo sé. — На самом деле я не знаю."
+      - choose:
+          title: "Послушайте"
+          skill: parece_saber
+          rule: parecer_inf
+          items:
+            - say: "Parece no tener prisa."
+              options: "Кажется, он не спешит. | Кажется, у него нет денег. | Кажется, пора спешить."
+              explain: "Parecer + инфинитив."
+              noaudio:
+                q: "Что значит «Parece no tener prisa»?"
+                options: "Кажется, он не спешит. | Кажется, у него нет денег. | Кажется, пора спешить."
+      - build:
+          title: "Соберите фразу"
+          skill: parece_saber
+          rule: parecer_inf
+          items:
+            - es: "Nadie parecía darse cuenta de nada."
+              ru: "Казалось, никто ничего не замечал."
+              extra: [que]
+      - write:
+          title: "По-испански"
+          skill: parece_saber
+          rule: parecer_inf
+          format: "фраза по-испански"
+          items:
+            - q: "Кажется, она всё знает."
+              a: "Parece saberlo todo | Parece que lo sabe todo | Parece que ella lo sabe todo"
+              explain: "Parece saberlo todo."
+      - compose:
+          title: "Незнакомец в баре"
+          skill: parece_saber
+          rule: parecer_inf
+          items:
+            - q: "За соседним столиком сидит странный человек. Опишите: чем он кажется занят, кого, похоже, ждёт."
+              format: "Parece esperar…"
+              words: [8, 40]
+              sentences: 2
+              checks:
+                - label: "parecer + инфинитив"
+                  re: "\\bparec(e|ia) (no )?\\w+(ar|er|ir)(se|lo|la|le|los|las)?\\b"
+                - label: "ещё раз parecer"
+                  re: "\\bparec(e|ia|en)\\b(.|\\n)*\\bparec(e|ia|en)\\b"
+              sample: "Parece esperar a alguien, porque ha pedido dos cafés y habla con uno. Lleva un paraguas dentro del bar y no parece darse cuenta de que tiene una paloma en el hombro."
+              sample_ru: "Он, похоже, кого-то ждёт: заказал два кофе и разговаривает с одним. В баре он сидит под зонтом и, кажется, не замечает, что на плече у него голубь."
+
+  - id: vocab_musica
+    kind: vocab
+    title: "El coro y el arpa"
+    goal: "рассказать о музыке и успехе"
+    version: 2
+    allow: [disco, compuesto, antigua, junta, "portugués", portugal, paquita, compuso, cocina, don, tener, tiene, tuvo]
+    vocab:
+      - "🥁 el ritmo [ри́тмо] — ритм :: Tiene ritmo. — У него есть чувство ритма."
+      - "🎶 el coro [ко́ро] — хор :: Canto en un coro. — Я пою в хоре."
+      - "🎻 el arpa (f) [а́рпа ф] — арфа {note: \"Женского рода: el arpa antigua — как el agua fría.\"} :: Toca el arpa. — Она играет на арфе."
+      - "🎼 componer [компонэ́р] — сочинять (музыку) {note: \"Как poner: compongo, compuso.\"} :: Compuso una canción. — Он сочинил песню."
+      - "⏺ grabar [граба́р] — записывать :: Graban un disco. — Они записывают диск."
+      - "📼 la grabación [грабаθьо́н] — запись :: La grabación se oye mal. — Запись плохо слышно."
+      - "🏆 tener éxito [тэнэ́р э́ксито] — иметь успех {forms: [tuvo éxito, tener éxito, tendrá éxito, tiene éxito, ten, tendría, tendríais, tendríamos, tendrían, tendrías, tened, tenemos, tenga, tengan, tengo, tenido, teniendo, tenéis, tenía, teníais, teníamos, tenían, tenías, tiene, tienen, tienes, tuve, tuvieron, tuvimos, tuviste, tuvisteis, tuvo], note: \"Éxito — «успех»; «выход» — salida.\"} :: La obra tuvo éxito. — Пьеса имела успех."
+      - "🌟 la fama [фа́ма] — слава, известность :: La fama no me interesa. — Слава меня не интересует."
+    blocks:
+      - "Музыку для спектакля пишет дон Антонио. У него барабаны, у Пакиты — кастрюля, у Марины — арфа по видеосвязи."
+      - learn: ["el ritmo", "el coro", "el arpa (f)", componer]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["el ritmo — ритм", "el coro — хор", "el arpa (f) — арфа", "componer — сочинять (музыку)"]
+      - learn: [grabar, "la grabación", "tener éxito", "la fama"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "¿Puedo ___ la clase? — Можно записать урок?"
+              options: "grabar | Compone | fama"
+              explain: "grabar — записывать."
+            - q: "Perdí la ___. — Я потерял запись."
+              options: "grabación | ritmo | coro"
+              explain: "la grabación — запись."
+            - q: "No ___. — Успеха это не имело."
+              options: "tuvo éxito | ritmo | coro"
+              explain: "tener éxito — иметь успех."
+            - q: "Tiene ___ de raro. — Он слывёт странным."
+              options: "fama | grabación | ritmo"
+              explain: "la fama — слава, известность."
+      - dialogue:
+          id: musica_obra
+          title: "Репетиция оркестра"
+          lines:
+            - "Vecino: He compuesto una canción para el fantasma. | Я сочинил песню для призрака."
+            - "Ana: ¿Con arpa? | С арфой?"
+            - "Marina: ¡Aquí estoy! ¿Me oís? | Я тут! Вы меня слышите?"
+            - "Señora: Se oye el arpa y un camarero portugués. | Слышно арфу и португальского официанта."
+            - "Vecino: Paquita, siga el ritmo. | Пакита, держите ритм."
+            - "Señora: El ritmo me sigue a mí. | Это ритм держится за меня."
+            - "Ana: ¿Lo estás grabando, Hugo? | Ты записываешь, Уго?"
+            - "Hugo: Sí. La grabación ya tiene éxito: la han visto cuatro personas. | Да. Запись уже имеет успех: её посмотрели четверо."
+      - choose:
+          title: "Как идёт репетиция?"
+          source: musica_obra
+          skill: teatro_b1
+          items:
+            - q: "¿Quién escribió la canción?"
+              options: "Don Antonio. | Marina. | La señora."
+              explain: "He compuesto una canción para el fantasma."
+            - q: "¿Dónde está Marina?"
+              options: "En un café de Portugal. | En la sala. | En su casa."
+              explain: "Se oye el arpa y un camarero portugués."
+            - q: "¿Cuánta gente ha visto la grabación?"
+              options: "Muy poca. | Muchísima. | Nadie."
+              explain: "La han visto cuatro personas."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Я не выдерживаю твоего темпа. No puedo seguir tu ___."
+              a: ritmo
+              format: "одно слово"
+              explain: "No puedo seguir tu ritmo. — Я не выдерживаю твоего темпа."
+            - q: "Старинная арфа. Un ___ antigua."
+              a: arpa
+              format: "одно слово"
+              explain: "Un arpa antigua. — Старинная арфа."
+            - q: "Она сочиняет на кухне. ___ en la cocina."
+              a: "Compone"
+              format: "одно слово"
+              explain: "Compone en la cocina. — Она сочиняет на кухне."
+            - q: "Можно записать урок? ¿Puedo ___ la clase?"
+              a: grabar
+              format: "одно слово"
+              explain: "¿Puedo grabar la clase? — Можно записать урок?"
+            - q: "Я потерял запись. Perdí la ___."
+              a: "grabación"
+              format: "одно слово"
+              explain: "Perdí la grabación. — Я потерял запись."
+            - q: "Он слывёт странным. Tiene ___ de raro."
+              a: fama
+              format: "одно слово"
+              explain: "Tiene fama de raro. — Он слывёт странным."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Canto en un coro."
+              ru: "Я пою в хоре."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "La obra tuvo éxito."
+              ru: "Пьеса имела успех."
+      - write:
+          title: "Одним словом"
+          free: true
+          skill: teatro_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Mucha gente que canta junta: un ___."
+              a: coro
+              explain: "Хор — el coro."
+            - q: "La obra gustó mucho: tuvo ___."
+              a: "éxito"
+              explain: "Успех — el éxito."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Compone en la cocina."
+              options: "Она сочиняет на кухне. | Она поёт на кухне. | Она готовит под музыку."
+              explain: "Compone en la cocina. — Она сочиняет на кухне."
+              noaudio:
+                q: "Что значит «Compone en la cocina»?"
+                options: "Она сочиняет на кухне. | Она поёт на кухне. | Она готовит под музыку."
+            - say: "Tiene fama de raro."
+              options: "Он слывёт странным. | Он хочет прославиться. | Он очень известен."
+              explain: "Tiene fama de raro. — Он слывёт странным."
+              noaudio:
+                q: "Что значит «Tiene fama de raro»?"
+                options: "Он слывёт странным. | Он хочет прославиться. | Он очень известен."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "No tuvo éxito."
+              ru: "Успеха это не имело."
+
+  - id: vocab_libro
+    kind: vocab
+    title: "Un ejemplar, dos lectores"
+    goal: "рассказать о книге"
+    version: 2
+    allow: [novela, sombra, dedicatoria, queso, texto, "vídeo", falso, descubre, lectores, arte, don, tengo]
+    vocab:
+      - "🪶 el verso [бэ́рсо] — стих, стихотворная строка :: Recuerdo un verso. — Я помню одну строчку."
+      - "✒️ el poeta / la poeta [поэ́та, поэ́та] — поэт / поэтесса :: Un poeta sin dinero. — Поэт без денег."
+      - "📰 publicar [публика́р] — опубликовать :: Publicó su primer libro. — Он опубликовал первую книгу."
+      - "📖 editar [эдита́р] — издавать; редактировать :: Edita libros de cocina. — Она издаёт кулинарные книги."
+      - "📕 el ejemplar [эхэмпла́р] — экземпляр {forms: [ejemplares]} :: Vendió tres ejemplares. — Он продал три экземпляра."
+      - "🔖 el capítulo [капи́туло] — глава; серия :: Solo un capítulo más. — Ещё только одна глава."
+      - "🔁 releer [рэлеэ́р] — перечитывать :: Releo esa novela cada verano. — Я перечитываю этот роман каждое лето."
+      - "📝 el ensayo [энса́йо] — эссе; репетиция :: Un ensayo sobre el tiempo. — Эссе о времени."
+    blocks:
+      - "Ирина приносит на репетицию стопку книг: призраку нужен образ. Призрак просит бутерброд."
+      - learn: ["el verso", "el poeta / la poeta", publicar, editar]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["el verso — стих, стихотворная строка", "el poeta / la poeta — поэт / поэтесса", "publicar — опубликовать", "editar — издавать; редактировать"]
+      - learn: ["el ejemplar", "el capítulo", releer, "el ensayo"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Un ___ con dedicatoria. — Экземпляр с автографом."
+              options: "ejemplar | poeta | capítulo"
+              explain: "el ejemplar — экземпляр."
+            - q: "Me dormí en el segundo ___. — Я уснул на второй серии."
+              options: "capítulo | poeta | verso"
+              explain: "el capítulo — глава; серия."
+            - q: "Lo ___ tres veces. — Я перечитал это трижды."
+              options: "releí | publicar | editar"
+              explain: "releer — перечитывать."
+            - q: "El ___ es a las siete. — Репетиция в семь."
+              options: "ensayo | ejemplar | verso"
+              explain: "el ensayo — эссе; репетиция."
+      - dialogue:
+          id: libros_i
+          title: "Поэт с третьего этажа"
+          lines:
+            - "Irina: Este poeta publicó un solo libro. Vendió seis ejemplares. | Этот поэт опубликовал одну-единственную книгу. Продал шесть экземпляров."
+            - "Tom: ¿A quién? | Кому?"
+            - "Irina: A su madre. | Маме."
+            - "Tom: Léeme un verso. | Прочти строчку."
+            - "Irina: «Soy un fantasma que busca su sombra en la nevera». | «Я призрак, что ищет свою тень в холодильнике»."
+            - "Tom: ¡Soy yo! ¿Hay más? | Это же я! Есть ещё?"
+            - "Irina: Un capítulo sobre el queso. | Глава о сыре."
+            - "Tom: Lo leeré y lo releeré. ¿Quién lo editó? | Прочту и перечитаю. А кто его издал?"
+            - "Vecino: Yo. En 1981. ¿De dónde lo has sacado? | Я. В 1981-м. Ты где его достала?"
+      - choose:
+          title: "Чья это книга?"
+          source: libros_i
+          skill: arte_b1
+          items:
+            - q: "¿Quién compró los seis libros?"
+              options: "La madre del poeta. | Irina. | Los vecinos."
+              explain: "A su madre."
+            - q: "¿Por qué le gusta a Tom?"
+              options: "Se reconoce en el texto. | Es corto. | Es barato."
+              explain: "¡Soy yo!"
+            - q: "¿Qué se descubre al final?"
+              options: "Don Antonio conoce muy bien el libro. | El libro es falso. | El poeta es Tom."
+              explain: "Yo. En 1981."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Он пишет стихами. Escribe en ___."
+              a: verso
+              format: "одно слово"
+              explain: "Escribe en verso. — Он пишет стихами."
+            - q: "Никто не захотел это печатать. Nadie lo quiso ___."
+              a: publicar
+              format: "одно слово"
+              explain: "Nadie lo quiso publicar. — Никто не захотел это печатать."
+            - q: "Мне нужно смонтировать видео. Tengo que ___ el vídeo."
+              a: editar
+              format: "одно слово"
+              explain: "Tengo que editar el vídeo. — Мне нужно смонтировать видео."
+            - q: "Экземпляр с автографом. Un ___ con dedicatoria."
+              a: ejemplar
+              format: "одно слово"
+              explain: "Un ejemplar con dedicatoria. — Экземпляр с автографом."
+            - q: "Я уснул на второй серии. Me dormí en el segundo ___."
+              a: "capítulo"
+              format: "одно слово"
+              explain: "Me dormí en el segundo capítulo. — Я уснул на второй серии."
+            - q: "Я перечитал это трижды. Lo ___ tres veces."
+              a: "releí"
+              format: "одно слово"
+              explain: "Lo releí tres veces. — Я перечитал это трижды."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Un poeta sin dinero."
+              ru: "Поэт без денег."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "El ensayo es a las siete."
+              ru: "Репетиция в семь."
+      - write:
+          title: "Одним словом"
+          free: true
+          skill: arte_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Leer otra vez: ___."
+              a: releer
+              explain: "Перечитывать — releer."
+            - q: "Una parte de una novela: un ___."
+              a: "capítulo"
+              explain: "Глава — el capítulo."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Nadie lo quiso publicar."
+              options: "Никто не захотел это печатать. | Никто не захотел это читать. | Это напечатали все газеты."
+              explain: "Nadie lo quiso publicar. — Никто не захотел это печатать."
+              noaudio:
+                q: "Что значит «Nadie lo quiso publicar»?"
+                options: "Никто не захотел это печатать. | Никто не захотел это читать. | Это напечатали все газеты."
+            - say: "El ensayo es a las siete."
+              options: "Репетиция в семь. | Репетиция закончилась. | Репетиции сегодня нет."
+              explain: "El ensayo es a las siete. — Репетиция в семь."
+              noaudio:
+                q: "Что значит «El ensayo es a las siete»?"
+                options: "Репетиция в семь. | Репетиция закончилась. | Репетиции сегодня нет."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Me dormí en el segundo capítulo."
+              ru: "Я уснул на второй серии."
+
+  - id: repaso_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · язык · окошко"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [antigua, el, la, a, en, un, tierra, ventanilla, su, es, actualmente, "situación", cuerpo, por, mensaje, toledo, "científico"]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "No escribas todo en mayúsculas."
+              options: "Не пиши всё заглавными. | Короткое сообщение. | Древняя цивилизация."
+              explain: "No escribas todo en mayúsculas. — Не пиши всё заглавными."
+              noaudio:
+                q: "Что значит «No escribas todo en mayúsculas»?"
+                options: "Не пиши всё заглавными. | Короткое сообщение. | Древняя цивилизация."
+            - say: "Un descubrimiento científico."
+              options: "Научное открытие. | Древняя цивилизация. | Нынешнее положение."
+              explain: "Un descubrimiento científico. — Научное открытие."
+              noaudio:
+                q: "Что значит «Un descubrimiento científico»?"
+                options: "Научное открытие. | Древняя цивилизация. | Нынешнее положение."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Древняя цивилизация. Una ___ antigua."
+              a: "civilización"
+              format: "одно слово, начинается на «c…»"
+              explain: "Una civilización antigua. — Древняя цивилизация."
+            - q: "Нынешнее положение. La situación ___."
+              a: actual
+              format: "одно слово, начинается на «a…»"
+              explain: "La situación actual. — Нынешнее положение."
+            - q: "Опусти стекло. Baja la ___."
+              a: ventanilla
+              format: "одно слово, начинается на «v…»"
+              explain: "Baja la ventanilla. — Опусти стекло."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Lucharon por su tierra."
+              ru: "Они сражались за свою землю."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Я потерял наушник. He perdido un ___."
+              a: auricular
+              format: "одно слово, начинается на «a…»"
+              explain: "He perdido un auricular. — Я потерял наушник."
+            - q: "Язык тела. El ___ del cuerpo."
+              a: lenguaje
+              format: "одно слово, начинается на «l…»"
+              explain: "El lenguaje del cuerpo. — Язык тела."
+            - q: "Сейчас он живёт в Толедо. ___ vive en Toledo."
+              a: "Actualmente"
+              format: "одно слово, начинается на «a…»"
+              explain: "Actualmente vive en Toledo. — Сейчас он живёт в Толедо."
+            - q: "Короткое сообщение. Un mensaje ___."
+              a: "breve | corto"
+              format: "одно слово, начинается на «b…»"
+              explain: "Un mensaje breve. — Короткое сообщение."
+
+  - id: escucha_libro
+    kind: practice
+    supplemental: true
+    title: "На слух · Герои, музыка, книги"
+    goal: "узнать на слух слова пьесы, музыки и книг"
+    version: 2
+    allow: [cocina, pura, momento, la, a, de, en, tuvo, un, tiene, como, es, fue, fantasmas, eres]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "No puedo seguir tu ritmo."
+              options: "Я не выдерживаю твоего темпа. | Она сочиняет на кухне. | Я не верю в привидения."
+              explain: "No puedo seguir tu ritmo. — Я не выдерживаю твоего темпа."
+              noaudio:
+                q: "Что значит «No puedo seguir tu ritmo»?"
+                options: "Я не выдерживаю твоего темпа. | Она сочиняет на кухне. | Я не верю в привидения."
+            - say: "No tuvo éxito."
+              options: "Успеха это не имело. | Она сочиняет на кухне. | Он слывёт странным."
+              explain: "No tuvo éxito. — Успеха это не имело."
+              noaudio:
+                q: "Что значит «No tuvo éxito»?"
+                options: "Успеха это не имело. | Она сочиняет на кухне. | Он слывёт странным."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Mi vecina es una bruja."
+              q: "Mi vecina es una ___."
+              a: bruja
+              format: "одно слово"
+              noaudio:
+                q: "Моя соседка — ведьма. Mi vecina es una ___."
+                a: bruja
+                format: "одно слово"
+              explain: "Mi vecina es una bruja. — Моя соседка — ведьма."
+            - say: "No creo en fantasmas."
+              q: "No creo en ___."
+              a: fantasmas
+              format: "одно слово"
+              noaudio:
+                q: "Я не верю в привидения. No creo en ___."
+                a: fantasmas
+                format: "одно слово"
+              explain: "No creo en fantasmas. — Я не верю в привидения."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "Eres un ángel."
+              q: "Какое слово прозвучало?"
+              options: "ángel | ritmo | Compone"
+              noaudio:
+                q: "Ты ангел. Eres un ___."
+                options: "ángel | ritmo | Compone"
+              explain: "Eres un ángel. — Ты ангел."
+            - say: "Aquí no hay magia, hay trabajo."
+              q: "Какое слово прозвучало?"
+              options: "magia | ritmo | Compone"
+              noaudio:
+                q: "Тут нет волшебства, есть работа. Aquí no hay ___, hay trabajo."
+                options: "magia | ritmo | Compone"
+              explain: "Aquí no hay magia, hay trabajo. — Тут нет волшебства, есть работа."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Compone en la cocina."
+              options: "Она сочиняет на кухне. | Это был волшебный миг. | Успеха это не имело."
+              explain: "Compone en la cocina. — Она сочиняет на кухне."
+              noaudio:
+                q: "Что значит «Compone en la cocina»?"
+                options: "Она сочиняет на кухне. | Это был волшебный миг. | Успеха это не имело."
+            - say: "Fue un momento mágico."
+              options: "Это был волшебный миг. | Она сочиняет на кухне. | Успеха это не имело."
+              explain: "Fue un momento mágico. — Это был волшебный миг."
+              noaudio:
+                q: "Что значит «Fue un momento mágico»?"
+                options: "Это был волшебный миг. | Она сочиняет на кухне. | Успеха это не имело."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Tiene fama de raro."
+              q: "Tiene ___ de raro."
+              a: fama
+              format: "одно слово"
+              noaudio:
+                q: "Он слывёт странным. Tiene ___ de raro."
+                a: fama
+                format: "одно слово"
+              explain: "Tiene fama de raro. — Он слывёт странным."
+            - say: "Perdí la grabación."
+              q: "Perdí la ___."
+              a: "grabación"
+              format: "одно слово"
+              noaudio:
+                q: "Я потерял запись. Perdí la ___."
+                a: "grabación"
+                format: "одно слово"
+              explain: "Perdí la grabación. — Я потерял запись."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Es pura magia."
+              a: "Es pura magia"
+              explain: "Es pura magia. — Это чистая магия."
+              noaudio:
+                q: "Напишите по-испански: «Это чистая магия»."
+                a: "Es pura magia"
+            - say: "Duerme como un ángel."
+              a: "Duerme como un ángel"
+              explain: "Duerme como un ángel. — Он спит как ангел."
+              noaudio:
+                q: "Напишите по-испански: «Он спит как ангел»."
+                a: "Duerme como un ángel"
+
+  - id: escena
+    kind: reading
+    title: "El fantasma del segundo"
+    goal: "прочитать сцену из пьесы"
+    version: 2
+    allow:
+      - asustar
+      - la
+      - luz
+      - luces
+      - pausa
+      - pausas
+      - vivo
+      - vivos
+      - viva
+      - vivas
+      - al
+      - "revés"
+      - entonces
+      - perfectamente
+      - enfermera
+      - enfermeras
+      - escena
+      - escenas
+      - uuuh
+      - urgencias
+      - muerto
+      - sopa
+      - camisa
+      - don
+      - segunda
+      - cocina
+      - tiene
+      - asusta
+      - asustado
+      - trata
+      - tratarse
+    vocab:
+      - "💬 tratarse de [трата́рсэ дэ] — речь идёт о; касаться {forms: [se trata de, trata de, tratarse de, trata la obra, trata, trataba, tratabais, trataban, tratabas, tratad, tratado, tratamos, tratan, tratando, trataron, trataría, trataríais, trataríamos, tratarían, tratarías, tratas, trataste, tratasteis, trate, traten, trato, tratábamos, tratáis, traté, trató], note: \"О книге, фильме: trata de.\"} :: Se trata de un error. — Речь идёт об ошибке."
+      - "💭 el pensamiento [пэнсамье́нто] — мысль :: Me lees el pensamiento. — Ты читаешь мои мысли."
+    blocks:
+      - "Сцена вторая. Полночь, кухня. Призрак сидит на холодильнике. Входит новая жиличка."
+      - learn: ["tratarse de", "el pensamiento"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["tratarse de — речь идёт о; касаться", "el pensamiento — мысль"]
+      - reading:
+          id: escena_2
+          title: "Escena segunda"
+          text: |
+            *(La cocina, de noche. Entra LA NUEVA VECINA con una caja. EL FANTASMA la mira desde encima de la nevera.)* EL FANTASMA: Uuuh. LA VECINA: Buenas noches. ¿Me ayuda con la caja? EL FANTASMA: Perdone, soy un **fantasma**. LA VECINA: Y yo, enfermera. ¿La coge por ese lado?
+
+            EL FANTASMA: ¿No me tiene miedo? LA VECINA: Trabajo en urgencias. EL FANTASMA: He asustado a cuatro familias. A la última la **vi salir** por la ventana. LA VECINA: Es un primero. EL FANTASMA: Es un segundo. LA VECINA: Entonces corrían de verdad. ¿Quiere sopa?
+
+            EL FANTASMA: No puedo comer. LA VECINA: ¿Y qué hace en la nevera? EL FANTASMA: Me gusta la luz. Cuando la abren, durante un segundo, **parece ser** de día. *(Pausa.)* LA VECINA: ¿Cuánto tiempo lleva aquí? EL FANTASMA: Desde 1931. Estoy esperando a alguien. No recuerdo a quién.
+
+            LA VECINA: Eso les pasa a muchos vivos. EL FANTASMA: ¿Y qué hacen? LA VECINA: Ver la televisión. *(Se sienta. Él baja de la nevera y se sienta a su lado. **Se miran**.)* EL FANTASMA: ¿Me ve de verdad? LA VECINA: Perfectamente. Lleva la camisa al revés. EL FANTASMA: Noventa años, y nadie me lo había dicho.
+
+            *(LA VECINA abre la nevera y la deja abierta. Luz.)* LA VECINA: Así puede leer. EL FANTASMA: Va a gastar mucho. LA VECINA: Sí. Buenas noches, vecino. *(Sale. El fantasma se queda en la luz. Se oye un **arpa**. También se oye a don Antonio, que se queja.)*
+          translation: |
+            (Кухня, ночь. Входит НОВАЯ СОСЕДКА с коробкой. ПРИЗРАК смотрит на неё с холодильника.) ПРИЗРАК: У-у-у. СОСЕДКА: Добрый вечер. Поможете с коробкой? ПРИЗРАК: Простите, я призрак. СОСЕДКА: А я медсестра. Возьмёте с той стороны?
+
+            ПРИЗРАК: Вы меня не боитесь? СОСЕДКА: Я работаю в неотложке. ПРИЗРАК: Я напугал четыре семьи. Последняя, я сам видел, вышла через окно. СОСЕДКА: Тут первый этаж. ПРИЗРАК: Второй. СОСЕДКА: Тогда они и правда спешили. Супа хотите?
+
+            ПРИЗРАК: Я не могу есть. СОСЕДКА: А что вы делаете в холодильнике? ПРИЗРАК: Мне нравится свет. Когда его открывают, на секунду кажется, что наступил день. (Пауза.) СОСЕДКА: Давно вы тут? ПРИЗРАК: С 1931 года. Я жду кого-то. Не помню кого.
+
+            СОСЕДКА: У многих живых то же самое. ПРИЗРАК: И что они делают? СОСЕДКА: Смотрят телевизор. (Садится. Он слезает с холодильника и садится рядом. Они смотрят друг на друга.) ПРИЗРАК: Вы меня правда видите? СОСЕДКА: Прекрасно. У вас рубашка наизнанку. ПРИЗРАК: Девяносто лет — и никто мне не сказал.
+
+            (СОСЕДКА открывает холодильник и оставляет открытым. Свет.) СОСЕДКА: Так вам будет видно читать. ПРИЗРАК: Много нагорит. СОСЕДКА: Да. Спокойной ночи, сосед. (Уходит. Призрак остаётся в свете. Слышна арфа. Слышно и дона Антонио, который жалуется.)
+      - table:
+          title: "Слова к сцене"
+          rows:
+            - [asustar, "пугать"]
+            - ["la luz", "свет"]
+            - ["la pausa", "пауза"]
+            - ["vivo/a", "живой"]
+            - ["al revés", "наизнанку"]
+            - [entonces, "тогда"]
+            - [perfectamente, "прекрасно"]
+            - ["la enfermera", "медсестра"]
+            - ["la escena", "сцена (часть пьесы)"]
+      - choose:
+          title: "О чём эта сцена?"
+          source: escena_2
+          skill: teatro_b1
+          items:
+            - q: "¿Por qué no se asusta la vecina?"
+              options: "Ha visto cosas peores. | No lo ve. | Es una bruja."
+              explain: "Trabajo en urgencias."
+            - q: "¿Qué le gusta al fantasma de la nevera?"
+              options: "La luz. | La comida. | El frío."
+              explain: "Cuando la abren, parece ser de día."
+            - q: "¿Qué ha olvidado el fantasma?"
+              options: "A quién espera. | Su nombre. | Dónde está."
+              explain: "Estoy esperando a alguien. No recuerdo a quién."
+            - q: "¿Qué le dice por fin la vecina?"
+              options: "Que lleva mal puesta la ropa. | Que se vaya. | Que está muerto."
+              explain: "Lleva la camisa al revés."
+            - q: "¿Qué hace ella al irse?"
+              options: "Le deja la luz. | Cierra la puerta con llave. | Apaga todo."
+              explain: "Abre la nevera y la deja abierta."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "О чём пьеса? ¿De qué ___ la obra?"
+              a: trata
+              format: "одно слово"
+              explain: "¿De qué trata la obra? — О чём пьеса?"
+            - q: "Грустная мысль. Un ___ triste."
+              a: pensamiento
+              format: "одно слово"
+              explain: "Un pensamiento triste. — Грустная мысль."
+      - write:
+          title: "Скажите короче"
+          free: true
+          skill: parece_saber
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Parece que es de día. → Parece ___ de día."
+              a: ser
+              explain: "Parecer + инфинитив."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "¿De qué trata la obra?"
+              options: "О чём пьеса? | Как называется пьеса? | Кто написал пьесу?"
+              explain: "¿De qué trata la obra? — О чём пьеса?"
+              noaudio:
+                q: "Что значит «¿De qué trata la obra?»?"
+                options: "О чём пьеса? | Как называется пьеса? | Кто написал пьесу?"
+            - say: "Me lees el pensamiento."
+              options: "Ты читаешь мои мысли. | Ты думаешь слишком громко. | Ты читаешь очень быстро."
+              explain: "Me lees el pensamiento. — Ты читаешь мои мысли."
+              noaudio:
+                q: "Что значит «Me lees el pensamiento»?"
+                options: "Ты читаешь мои мысли. | Ты думаешь слишком громко. | Ты читаешь очень быстро."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          skill: vi_entrar
+          rule: none
+          items:
+            - es: "Los vi salir por la ventana."
+              ru: "Я видел, как они вышли через окно."
+              extra: [salieron]
+
+  - id: se_miraron
+    kind: grammar
+    title: "Se miraron el uno al otro"
+    goal: "сказать «друг друга»"
+    version: 2
+    allow: [teruel, abrazar, abrazaron, abrazado, "técnico", principio, roto, dieron, la, al]
+    vocab:
+      - "🤝 el uno al otro [у́но аль о́тро] — друг друга {forms: [el uno al otro, la una a la otra, los unos a los otros]} :: Se miraron el uno al otro. — Они посмотрели друг на друга."
+      - "💘 el / la amante [эль, ама́нтэ] — любовник, любовница; любитель :: Era un gran amante del cine. — Он был большим любителем кино."
+    blocks:
+      - table:
+          id: vzaimno
+          title: "Взаимное se"
+          rows:
+            - ["Ana mira a Tom. Tom mira a Ana. → **Se miran.**", "Они смотрят друг на друга."]
+            - ["**Nos** escribimos.", "Мы переписываемся."]
+            - ["¿**Os** conocéis?", "Вы знакомы?"]
+            - ["**Se** quieren.", "Они любят друг друга."]
+      - note:
+          id: uno_otro
+          text: "Если неясно, «себя» или «друг друга», добавляют **el uno al otro**: _Se miran **el uno al otro**_. Предлог — по глаголу: _se ríen **el uno del otro**_, _bailan **el uno con el otro**_. О женщинах — **la una a la otra**."
+      - choose:
+          title: "Что это значит?"
+          skill: se_reciproco
+          rule: vzaimno
+          items:
+            - q: "Nos vemos los jueves."
+              options: "Мы видимся по четвергам. | Мы видим себя по четвергам. | Нас видят по четвергам."
+              explain: "Взаимное nos."
+            - q: "Se escribieron durante años."
+              options: "Они переписывались годами. | Он писал себе годами. | Им писали годами."
+              explain: "Взаимное se."
+      - write:
+          title: "Впишите местоимение"
+          skill: se_reciproco
+          rule: vzaimno
+          format: "одно слово"
+          items:
+            - q: "Mi hermana y yo ___ llamamos cada día."
+              a: nos
+              explain: "Мы → nos."
+            - q: "¿Desde cuándo ___ conocéis vosotros?"
+              a: os
+              explain: "Вы → os."
+            - q: "Los dos vecinos no ___ hablan."
+              a: se
+              explain: "Они → se."
+      - learn: ["el uno al otro", "el / la amante"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["el uno al otro — друг друга", "el / la amante — любовник, любовница; любитель"]
+      - write:
+          title: "Впишите слово"
+          rule: none
+          items:
+            - q: "Влюблённые из Теруэля. Los ___ de Teruel."
+              a: amantes
+              format: "одно слово"
+              explain: "Los amantes de Teruel. — Влюблённые из Теруэля."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Se miraron el uno al otro."
+              ru: "Они посмотрели друг на друга."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Se ayudan el uno al otro."
+              ru: "Они помогают друг другу."
+      - choose:
+          title: "Послушайте"
+          skill: se_reciproco
+          rule: vzaimno
+          items:
+            - say: "Se dieron la mano."
+              options: "Они пожали друг другу руки. | Ему дали руку. | Они подняли руки."
+              explain: "Взаимное se."
+              noaudio:
+                q: "Что значит «Se dieron la mano»?"
+                options: "Они пожали друг другу руки. | Ему дали руку. | Они подняли руки."
+      - build:
+          title: "Соберите фразу"
+          skill: se_reciproco
+          rule: vzaimno
+          items:
+            - es: "Nos conocimos en un ensayo."
+              ru: "Мы познакомились на репетиции."
+              extra: [os]
+      - write:
+          title: "По-испански"
+          skill: se_reciproco
+          rule: vzaimno
+          format: "фраза по-испански"
+          items:
+            - q: "Они обнялись."
+              a: "Se abrazaron | Se han abrazado | Ellos se abrazaron"
+              explain: "Взаимное se."
+            - q: "Мы очень любим друг друга."
+              a: "Nos queremos mucho | Nosotros nos queremos mucho"
+              explain: "Взаимное nos."
+      - compose:
+          title: "Как они познакомились"
+          skill: se_reciproco
+          rule: vzaimno
+          items:
+            - q: "Расскажите в трёх-четырёх фразах, как познакомились ваши друзья или родители."
+              format: "Se conocieron…"
+              words: [8, 50]
+              sentences: 3
+              checks:
+                - label: "взаимное se"
+                  re: "\\b(se|nos) \\w+(aron|ieron|amos|imos|aban|ian|an|en)\\b(.|\\n)*\\b(se|nos) \\w+(aron|ieron|amos|imos|aban|ian|an|en)\\b"
+              sample: "Mis padres se conocieron en un ascensor roto. Al principio no se hablaron. A las dos horas se contaron toda la vida. Cuando llegó el técnico, se miraron el uno al otro y le pidieron cinco minutos más."
+              sample_ru: "Мои родители познакомились в сломанном лифте. Сначала они молчали. Через два часа рассказали друг другу всю жизнь. Когда пришёл мастер, они переглянулись и попросили ещё пять минут."
+
+  - id: vocab_cine
+    kind: vocab
+    title: "Terror, acción y extraterrestres"
+    goal: "обсудить кино"
+    version: 2
+    allow: ["almería", griega, ciencia, educado, dentista, rusa, comedia, planeta, pura, rodando, rodar, noticias, dura, opina, arte, "ficción", la, al, entonces, tiene]
+    vocab:
+      - "🎥 filmar [фильма́р] — снимать (фильм) {note: \"В Испании чаще rodar.\"} :: Filmaron en Almería. — Снимали в Альмерии."
+      - "🚀 la ficción [фикθьо́н] — вымысел, художественная выдумка :: Es pura ficción. — Это чистый вымысел."
+      - "👽 el extraterrestre [экстратэррэ́стрэ] — инопланетянин :: Los extraterrestres no llamaron. — Инопланетяне не позвонили."
+      - "😱 el terror [тэрро́р] — ужас :: No veo películas de terror. — Я не смотрю фильмы ужасов."
+      - "📺 el episodio [эписо́дьо] — эпизод, серия :: El último episodio es malo. — Последняя серия плохая."
+      - "🖼 la imagen [има́хэн] — изображение, образ {forms: [imagen, imágenes], note: \"Множественное — imágenes.\"} :: La imagen se ve mal. — Изображение плохое."
+      - "💥 la acción [акθьо́н] — действие :: Hay mucha acción. — Там много действия."
+      - "🎭 la tragedia [трахэ́дья] — трагедия :: Es una tragedia griega. — Это греческая трагедия."
+    blocks:
+      - "После репетиции — кино у Аны дома. Выбирают фильм сорок минут. Фильм длится девяносто."
+      - learn: [filmar, "la ficción", "el extraterrestre", "el terror"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["filmar — снимать (фильм)", "la ficción — вымысел, художественная выдумка", "el extraterrestre — инопланетянин", "el terror — ужас"]
+      - learn: ["el episodio", "la imagen", "la acción", "la tragedia"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Fue un ___ triste. — Это был грустный эпизод."
+              options: "episodio | ficción | imagen"
+              explain: "el episodio — эпизод, серия."
+            - q: "Cuida su ___. — Он заботится о своём имидже."
+              options: "imagen | tragedia | extraterrestre"
+              explain: "la imagen — изображение, образ."
+            - q: "Una buena ___. — Хороший поступок."
+              options: "acción | tragedia | imagen"
+              explain: "la acción — действие."
+            - q: "No hagas de esto una ___. — Не делай из этого трагедию."
+              options: "tragedia | acción | ficción"
+              explain: "la tragedia — трагедия."
+      - dialogue:
+          id: eleccion
+          title: "Сорок минут выбора"
+          lines:
+            - "Pablo: Una de terror. | Фильм ужасов."
+            - "Lucía: No. Una de extraterrestres. | Нет. Про инопланетян."
+            - "Irina: Una tragedia rusa. Dura cuatro horas. | Русскую трагедию. Четыре часа."
+            - "Tom: ¿Tiene acción? | А действие там есть?"
+            - "Irina: Un hombre cierra una ventana. | Мужчина закрывает окно."
+            - "Ana: He filmado el ensayo de hoy. ¿Lo vemos? | Я сняла сегодняшнюю репетицию. Посмотрим?"
+            - "Pablo: ¿Es ficción? | Это вымысел?"
+            - "Ana: Todavía no. | Пока нет."
+            - "Lucía: Entonces es de terror. | Значит, это фильм ужасов."
+      - choose:
+          title: "Что они выбрали?"
+          source: eleccion
+          skill: arte_b1
+          items:
+            - q: "¿Qué pasa en la película de Irina?"
+              options: "Muy poco. | Demasiado. | Una guerra."
+              explain: "Un hombre cierra una ventana."
+            - q: "¿Qué propone ver Ana?"
+              options: "El ensayo. | Una comedia. | Las noticias."
+              explain: "He filmado el ensayo de hoy."
+            - q: "¿Qué opina Lucía del ensayo?"
+              options: "Que da miedo. | Que es largo. | Que es bueno."
+              explain: "Entonces es de terror."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Он снимает свой первый фильм. Está ___ su primera película."
+              a: "filmando | rodando"
+              format: "одно слово"
+              explain: "Está filmando su primera película. — Он снимает свой первый фильм."
+            - q: "Очень вежливый инопланетянин. Un ___ muy educado."
+              a: extraterrestre
+              format: "одно слово"
+              explain: "Un extraterrestre muy educado. — Очень вежливый инопланетянин."
+            - q: "Он в ужасе от зубного. Le tiene ___ al dentista."
+              a: terror
+              format: "одно слово"
+              explain: "Le tiene terror al dentista. — Он в ужасе от зубного."
+            - q: "Это был грустный эпизод. Fue un ___ triste."
+              a: episodio
+              format: "одно слово"
+              explain: "Fue un episodio triste. — Это был грустный эпизод."
+            - q: "Хороший поступок. Una buena ___."
+              a: "acción"
+              format: "одно слово"
+              explain: "Una buena acción. — Хороший поступок."
+            - q: "Не делай из этого трагедию. No hagas de esto una ___."
+              a: tragedia
+              format: "одно слово"
+              explain: "No hagas de esto una tragedia. — Не делай из этого трагедию."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "La imagen se ve mal."
+              ru: "Изображение плохое."
+      - write:
+          title: "Одним словом"
+          free: true
+          skill: arte_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Viene de otro planeta: un ___."
+              a: extraterrestre
+              explain: "Инопланетянин — el extraterrestre."
+            - q: "Una película que da mucho miedo es de ___."
+              a: terror
+              explain: "Ужасы — el terror."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Cuida su imagen."
+              options: "Он заботится о своём имидже. | Он заботится о здоровье. | Он часто фотографируется."
+              explain: "Cuida su imagen. — Он заботится о своём имидже."
+              noaudio:
+                q: "Что значит «Cuida su imagen»?"
+                options: "Он заботится о своём имидже. | Он заботится о здоровье. | Он часто фотографируется."
+            - say: "Una película de ciencia ficción."
+              options: "Научно-фантастический фильм. | Документальный фильм. | Фильм о любви."
+              explain: "Una película de ciencia ficción. — Научно-фантастический фильм."
+              noaudio:
+                q: "Что значит «Una película de ciencia ficción»?"
+                options: "Научно-фантастический фильм. | Документальный фильм. | Фильм о любви."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Una película de ciencia ficción."
+              ru: "Научно-фантастический фильм."
+
+  - id: repaso_3
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · вера · найти"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [la, el, a, de, "capitán", los, un, cura, es, saluda, byrne, batalla, castilla, castillo, pertenece]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "¿Han localizado la maleta?"
+              options: "Чемодан нашли? | Жестокий король. | Королевство Кастилия."
+              explain: "¿Han localizado la maleta? — Чемодан нашли?"
+              noaudio:
+                q: "Что значит «¿Han localizado la maleta?»?"
+                options: "Чемодан нашли? | Жестокий король. | Королевство Кастилия."
+            - say: "Los casó el cura del pueblo."
+              options: "Их обвенчал деревенский священник. | С уважением, Том Бёрн. | Десятитысячное войско."
+              explain: "Los casó el cura del pueblo. — Их обвенчал деревенский священник."
+              noaudio:
+                q: "Что значит «Los casó el cura del pueblo»?"
+                options: "Их обвенчал деревенский священник. | С уважением, Том Бёрн. | Десятитысячное войско."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Королевство Кастилия. El ___ de Castilla."
+              a: reino
+              format: "одно слово, начинается на «r…»"
+              explain: "El reino de Castilla. — Королевство Кастилия."
+            - q: "С уважением, Том Бёрн. Le saluda ___, Tom Byrne."
+              a: atentamente
+              format: "одно слово, начинается на «a…»"
+              explain: "Le saluda atentamente, Tom Byrne. — С уважением, Том Бёрн."
+            - q: "Они выиграли сражение. Ganaron la ___."
+              a: batalla
+              format: "одно слово, начинается на «b…»"
+              explain: "Ganaron la batalla. — Они выиграли сражение."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Un ejército de diez mil hombres."
+              ru: "Десятитысячное войско."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Капитан не спал. El ___ no dormía."
+              a: "capitán"
+              format: "одно слово, начинается на «c…»"
+              explain: "El capitán no dormía. — Капитан не спал."
+            - q: "Он утратил веру. Perdió la ___."
+              a: fe
+              format: "одно слово, начинается на «f…»"
+              explain: "Perdió la fe. — Он утратил веру."
+            - q: "Замок принадлежит одной семье. El castillo ___ una familia."
+              a: "pertenece a"
+              format: "выражение: 2 слова, начинается на «p…»"
+              explain: "El castillo pertenece a una familia. — Замок принадлежит одной семье."
+            - q: "Жестокий король. Un rey ___."
+              a: cruel
+              format: "одно слово, начинается на «c…»"
+              explain: "Un rey cruel. — Жестокий король."
+
+  - id: vocab_arte
+    kind: vocab
+    title: "Un retrato original"
+    goal: "описать картину и того, кто её создал"
+    version: 2
+    allow: [mundo, entero, novela, cuadro, vigilar, emociona, dibuja, tercer, don, arte, la, al, tiene]
+    vocab:
+      - "🗃 la colección [колекθьо́н] — коллекция :: Tiene una colección de relojes. — У него коллекция часов."
+      - "💌 dedicar [дэдика́р] — посвящать :: Le dedicó la canción. — Он посвятил ей песню."
+      - "🛠 crear [крэа́р] — создавать :: Creó un mundo entero. — Он создал целый мир."
+      - "🎨 creativo/a [крэати́бо, крэати́ба] — творческий :: Es una persona muy creativa. — Она очень творческий человек."
+      - "💡 original [орихина́ль] — оригинальный :: Es una idea original. — Это оригинальная идея."
+      - "👗 el estilo [эсти́ло] — стиль :: Tiene mucho estilo. — У неё есть стиль."
+      - "🥲 sentimental [сэнтимэнта́ль] — сентиментальный :: Me pongo sentimental. — Я становлюсь сентиментальным."
+    blocks:
+      - "В фойе — выставка: портреты жильцов, нарисованные детьми. Узнают себя не все."
+      - learn: ["la colección", dedicar, crear, "creativo/a"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["la colección — коллекция", "dedicar — посвящать", "crear — создавать", "creativo/a — творческий"]
+      - learn: [original, "el estilo", sentimental]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "El cuadro ___ está en Madrid. — Подлинник картины в Мадриде."
+              options: "original | sentimental | crea"
+              explain: "original — оригинальный."
+            - q: "No es mi ___. — Это не в моём стиле."
+              options: "estilo | colección | crea"
+              explain: "el estilo — стиль."
+            - q: "Una novela ___. — Сентиментальный роман."
+              options: "sentimental | original | crea"
+              explain: "sentimental — сентиментальный."
+      - dialogue:
+          id: exposicion
+          title: "Выставка в фойе"
+          lines:
+            - "Vecino: ¿Quién es este señor con tres ojos? | Кто этот сеньор с тремя глазами?"
+            - "Hugo: Es un retrato de usted. Lo creó mi hermana. | Это ваш портрет. Его создала моя сестра."
+            - "Vecino: Muy original. ¿Por qué tres? | Очень оригинально. А почему три?"
+            - "Hugo: Uno es para mirar por la ventana. | Один — чтобы смотреть в окно."
+            - "Señora: ¿Y yo? ¿Dónde está el mío? | А я? Где мой?"
+            - "Hugo: Ese. El del vestido verde. | Вон тот. В зелёном платье."
+            - "Señora: … ¿Quién se lo ha contado? | … Кто ей рассказал?"
+            - "Hugo: Nadie. Es su estilo: dibuja a la gente por dentro. | Никто. Это её стиль: она рисует людей изнутри."
+            - "Señora: Me estoy poniendo sentimental. Que alguien diga algo feo. | Я становлюсь сентиментальной. Скажите кто-нибудь гадость."
+      - choose:
+          title: "Что на портретах?"
+          source: exposicion
+          skill: arte_b1
+          items:
+            - q: "¿Para qué sirve el tercer ojo de don Antonio?"
+              options: "Para vigilar la calle. | Para leer. | Para dormir."
+              explain: "Uno es para mirar por la ventana."
+            - q: "¿Por qué se emociona la señora?"
+              options: "Se reconoce de joven. | No le gusta el retrato. | Es su cumpleaños."
+              explain: "El del vestido verde."
+            - q: "¿Qué pide al final?"
+              options: "Que digan algo malo. | Que le den el retrato. | Que se vayan."
+              explain: "Que alguien diga algo feo."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Осенняя коллекция. La ___ de otoño."
+              a: "colección"
+              format: "одно слово"
+              explain: "La colección de otoño. — Осенняя коллекция."
+            - q: "Подпишете мне книгу? ¿Me ___ el libro?"
+              a: dedica
+              format: "одно слово"
+              explain: "¿Me dedica el libro? — Подпишете мне книгу?"
+            - q: "Творческая работа. Un trabajo ___."
+              a: creativo
+              format: "одно слово"
+              explain: "Un trabajo creativo. — Творческая работа."
+            - q: "Это не в моём стиле. No es mi ___."
+              a: estilo
+              format: "одно слово"
+              explain: "No es mi estilo. — Это не в моём стиле."
+            - q: "Сентиментальный роман. Una novela ___."
+              a: sentimental
+              format: "одно слово"
+              explain: "Una novela sentimental. — Сентиментальный роман."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Creó un mundo entero."
+              ru: "Он создал целый мир."
+      - write:
+          title: "Одним словом"
+          free: true
+          skill: arte_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Un cuadro de la cara de alguien: un ___."
+              a: retrato
+              explain: "Портрет — el retrato."
+            - q: "Siempre tiene ideas nuevas: es muy ___."
+              a: "creativo | creativa | original"
+              explain: "Творческий — creativo."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "¿Me dedica el libro?"
+              options: "Подпишете мне книгу? | Кому посвящена книга? | Вы мне купите книгу?"
+              explain: "¿Me dedica el libro? — Подпишете мне книгу?"
+              noaudio:
+                q: "Что значит «¿Me dedica el libro?»?"
+                options: "Подпишете мне книгу? | Кому посвящена книга? | Вы мне купите книгу?"
+            - say: "El cuadro original está en Madrid."
+              options: "Подлинник картины в Мадриде. | Копия картины в Мадриде. | Эту картину продали."
+              explain: "El cuadro original está en Madrid. — Подлинник картины в Мадриде."
+              noaudio:
+                q: "Что значит «El cuadro original está en Madrid»?"
+                options: "Подлинник картины в Мадриде. | Копия картины в Мадриде. | Эту картину продали."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "No es mi estilo."
+              ru: "Это не в моём стиле."
+
+  - id: resena_perejil
+    kind: reading
+    title: "Una noche con paloma"
+    goal: "прочитать отзыв и понять, чем кончилась премьера"
+    version: 2
+    allow:
+      - el
+      - protagonista
+      - protagonistas
+      - escaparse
+      - la
+      - "fábrica"
+      - "fábricas"
+      - "público"
+      - "públicos"
+      - respirar
+      - bolsillo
+      - bolsillos
+      - posarse
+      - luz
+      - luces
+      - duro
+      - duros
+      - dura
+      - duras
+      - saludar
+      - queso
+      - quesos
+      - dar
+      - una
+      - vuelta
+      - anterior
+      - teatro
+      - teatros
+      - uuuh
+      - "irlandés"
+      - clips
+      - "bolígrafo"
+      - bata
+      - paloma
+      - "pájaro"
+      - "inventó"
+      - "crítico"
+      - manolo
+      - momento
+      - terrible
+      - texto
+      - escena
+      - segundos
+      - cocina
+      - salida
+      - al
+      - segunda
+      - "tenía"
+      - tiene
+      - tienen
+      - trata
+      - escapado
+      - "posó"
+      - "saludó"
+      - dio
+    blocks:
+      - "Наутро в газете вышла рецензия. Подпись — «Perejil». Да, тот самый."
+      - reading:
+          id: resena_txt
+          title: "«El fantasma del segundo», en el escenario de una escuela"
+          text: |
+            Voy a decir la verdad: fui por el queso que ponen en la entrada. **Se trata de** un grupo de vecinos que **representan** una obra escrita por ellos mismos. El protagonista se había escapado el día anterior y en su lugar actuaba un irlandés que trabaja en una fábrica de clips. Me senté en una silla de cocina, al lado de una señora en bata, y saqué el bolígrafo rojo.
+
+            El **comienzo** fue terrible. El fantasma **parecía no saber** dónde estaba la nevera. El ángel tenía el pelo verde. El diablo se quejaba del ruido con tanta verdad que un señor del público le pidió perdón. En la segunda escena, el fantasma dijo «uuuh» y se quedó en blanco. Uno, dos, tres segundos. **Lo vi mirar** al suelo. Todos dejamos de respirar.
+
+            Entonces pasó. De su bolsillo salió una paloma. Nadie la esperaba; él, tampoco. Dio una vuelta por la sala, muy despacio, y se posó encima de la nevera, justo en la **luz**. El fantasma la miró y dijo, en voz baja, algo que no está en el texto: «Era a ti a quien esperaba». No se oía nada. Después **oí llorar** a la señora de la bata. Después me **oí llorar** a mí.
+
+            ¿Es una gran obra? No. Las sillas son duras, el **arpa** llega tarde y por teléfono, y el final no lo voy a contar. Pero he visto en teatros muy caros a actores con mucha **fama** que no se miraban **el uno al otro** ni una vez. Aquí se miraban todos.
+
+            Vayan. Entrada **gratuita**; la salida, un euro. Yo pagué dos veces. *P. D. El fantasma no saludó al final: estaba buscando a la paloma. Si alguien la ve, se llama Manolo.*
+          translation: |
+            Скажу правду: я пошёл ради сыра, который подают на входе. Речь идёт о группе соседей, которые играют пьесу собственного сочинения. Исполнитель главной роли накануне сбежал, и вместо него играл ирландец, который работает на фабрике скрепок. Я сел на кухонный табурет рядом с сеньорой в халате и достал красную ручку.
+
+            Начало было ужасным. Призрак, казалось, не знал, где холодильник. У ангела были зелёные волосы. Дьявол жаловался на шум так правдиво, что один зритель попросил прощения. Во второй сцене призрак сказал «у-у-у» — и всё забыл. Секунда, две, три. Я видел, как он смотрит в пол. Мы все перестали дышать.
+
+            И тут это случилось. Из его кармана вылетел голубь. Никто его не ждал; он сам тоже. Голубь сделал круг по залу, очень медленно, и сел на холодильник, прямо в свет. Призрак посмотрел на него и тихо сказал то, чего нет в тексте: «Это тебя я ждал». Не было слышно ни звука. Потом я услышал, как плачет сеньора в халате. Потом услышал, как плачу я сам.
+
+            Великая ли это пьеса? Нет. Стулья жёсткие, арфа запаздывает и звучит по телефону, а конец я рассказывать не буду. Но в очень дорогих театрах я видел знаменитых актёров, которые ни разу не взглянули друг на друга. А здесь все друг на друга смотрели.
+
+            Сходите. Вход бесплатный, выход — один евро. Я заплатил дважды. P. S. Призрак не вышел на поклон: искал голубя. Если кто его увидит — его зовут Маноло.
+      - table:
+          title: "Слова к отзыву"
+          rows:
+            - ["el protagonista", "исполнитель главной роли"]
+            - [escaparse, "сбежать"]
+            - ["la fábrica", "фабрика"]
+            - ["el público", "зрители"]
+            - [respirar, "дышать"]
+            - ["el bolsillo", "карман"]
+            - [posarse, "садиться (о птице)"]
+            - ["la luz", "свет"]
+            - ["duro/a", "жёсткий"]
+            - [saludar, "здороваться, кланяться"]
+            - ["el queso", "сыр"]
+            - ["dar una vuelta", "сделать круг"]
+            - [anterior, "предыдущий"]
+            - ["el teatro", "театр"]
+      - choose:
+          title: "Понравилось ли критику?"
+          source: resena_txt
+          skill: teatro_b1
+          items:
+            - q: "¿Para qué fue el crítico al teatro?"
+              options: "Para comer queso. | Para ver al irlandés. | Para llorar."
+              explain: "Fui por el queso que ponen en la entrada."
+            - q: "¿Cuál fue el peor momento?"
+              options: "El fantasma olvidó el texto. | Se cayó la nevera. | Se fue la luz."
+              explain: "El fantasma dijo «uuuh» y se quedó en blanco."
+            - q: "¿Qué salvó la obra?"
+              options: "Un pájaro. | El arpa. | El diablo."
+              explain: "De su bolsillo salió una paloma."
+            - q: "¿Qué hizo Tom con el texto?"
+              options: "Inventó una frase. | Lo leyó. | Lo rompió."
+              explain: "Dijo algo que no está en el texto."
+            - q: "¿Qué tiene esta obra y no tienen los teatros caros?"
+              options: "Los actores se miran. | Sillas cómodas. | Fama."
+              explain: "Aquí se miraban todos."
+      - write:
+          title: "Соедините"
+          free: true
+          skill: vi_entrar
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "La señora lloraba y yo la oí. → La oí ___."
+              a: "llorar | llorando"
+              explain: "Oír + инфинитив."
+            - q: "El fantasma miraba al suelo. Lo vi ___ al suelo."
+              a: "mirar | mirando"
+              explain: "Ver + инфинитив."
+      - choose:
+          title: "Послушайте"
+          free: true
+          skill: se_reciproco
+          rule: none
+          items:
+            - say: "No se miraron ni una vez."
+              options: "Они ни разу не взглянули друг на друга. | Они смотрели только на себя. | Никто не посмотрел на них."
+              explain: "Взаимное se."
+              noaudio:
+                q: "Что значит «No se miraron ni una vez»?"
+                options: "Они ни разу не взглянули друг на друга. | Они смотрели только на себя. | Никто не посмотрел на них."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          skill: vi_entrar
+          rule: none
+          items:
+            - es: "Todos vimos salir la paloma."
+              ru: "Мы все видели, как вылетел голубь."
+              extra: ["salió"]
+
+  - id: escucha_cine
+    kind: practice
+    supplemental: true
+    title: "На слух · Кино и портреты"
+    goal: "узнать на слух слова о кино и искусстве"
+    version: 2
+    allow: [cuadro, "ficción", novela, la, al, ciencia, dentista, el, una, a, de, en, un, tiene, "está", su, pongo, original, es]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Está filmando su primera película."
+              options: "Он снимает свой первый фильм. | Научно-фантастический фильм. | Подлинник картины в Мадриде."
+              explain: "Está filmando su primera película. — Он снимает свой первый фильм."
+              noaudio:
+                q: "Что значит «Está filmando su primera película»?"
+                options: "Он снимает свой первый фильм. | Научно-фантастический фильм. | Подлинник картины в Мадриде."
+            - say: "Le tiene terror al dentista."
+              options: "Он в ужасе от зубного. | Сентиментальный роман. | Это не в моём стиле."
+              explain: "Le tiene terror al dentista. — Он в ужасе от зубного."
+              noaudio:
+                q: "Что значит «Le tiene terror al dentista»?"
+                options: "Он в ужасе от зубного. | Сентиментальный роман. | Это не в моём стиле."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Una película de ciencia ficción."
+              q: "Una película de ciencia ___."
+              a: "ficción"
+              format: "одно слово"
+              noaudio:
+                q: "Научно-фантастический фильм. Una película de ciencia ___."
+                a: "ficción"
+                format: "одно слово"
+              explain: "Una película de ciencia ficción. — Научно-фантастический фильм."
+            - say: "Un pensamiento triste."
+              q: "Un ___ triste."
+              a: pensamiento
+              format: "одно слово"
+              noaudio:
+                q: "Грустная мысль. Un ___ triste."
+                a: pensamiento
+                format: "одно слово"
+              explain: "Un pensamiento triste. — Грустная мысль."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "Cuida su imagen."
+              q: "Какое слово прозвучало?"
+              options: "imagen | terror | estilo"
+              noaudio:
+                q: "Он заботится о своём имидже. Cuida su ___."
+                options: "imagen | terror | estilo"
+              explain: "Cuida su imagen. — Он заботится о своём имидже."
+            - say: "Una novela sentimental."
+              q: "Какое слово прозвучало?"
+              options: "sentimental | episodio | ficción"
+              noaudio:
+                q: "Сентиментальный роман. Una novela ___."
+                options: "sentimental | episodio | ficción"
+              explain: "Una novela sentimental. — Сентиментальный роман."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "El cuadro original está en Madrid."
+              options: "Подлинник картины в Мадриде. | Он снимает свой первый фильм. | Он заботится о своём имидже."
+              explain: "El cuadro original está en Madrid. — Подлинник картины в Мадриде."
+              noaudio:
+                q: "Что значит «El cuadro original está en Madrid»?"
+                options: "Подлинник картины в Мадриде. | Он снимает свой первый фильм. | Он заботится о своём имидже."
+            - say: "No es mi estilo."
+              options: "Это не в моём стиле. | Подпишете мне книгу? | Осенняя коллекция."
+              explain: "No es mi estilo. — Это не в моём стиле."
+              noaudio:
+                q: "Что значит «No es mi estilo»?"
+                options: "Это не в моём стиле. | Подпишете мне книгу? | Осенняя коллекция."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "No crea problemas."
+              q: "No ___ problemas."
+              a: crea
+              format: "одно слово"
+              noaudio:
+                q: "Она не создаёт проблем. No ___ problemas."
+                a: crea
+                format: "одно слово"
+              explain: "No crea problemas. — Она не создаёт проблем."
+            - say: "¿Me dedica el libro?"
+              q: "¿Me ___ el libro?"
+              a: dedica
+              format: "одно слово"
+              noaudio:
+                q: "Подпишете мне книгу? ¿Me ___ el libro?"
+                a: dedica
+                format: "одно слово"
+              explain: "¿Me dedica el libro? — Подпишете мне книгу?"
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "La imagen se ve mal."
+              a: "La imagen se ve mal"
+              explain: "La imagen se ve mal. — Изображение плохое."
+              noaudio:
+                q: "Напишите по-испански: «Изображение плохое»."
+                a: "La imagen se ve mal"
+            - say: "Me pongo sentimental."
+              a: "Me pongo sentimental"
+              explain: "Me pongo sentimental. — Я становлюсь сентиментальным."
+              noaudio:
+                q: "Напишите по-испански: «Я становлюсь сентиментальным»."
+                a: "Me pongo sentimental"
+
+  - id: escribe
+    kind: practice
+    title: "Sin contar el final"
+    goal: "написать отзыв и не выдать конец"
+    version: 2
+    allow:
+      - serie
+      - palomitas
+      - "público"
+      - recomiendo
+      - recomendar
+      - vedla
+      - leedlo
+      - feliz
+      - pura
+      - mitad
+      - novela
+      - odian
+      - terrible
+      - arte
+      - la
+      - al
+      - el
+      - una
+      - teatro
+      - tener
+      - "tenéis"
+      - tiene
+      - tuvo
+      - trata
+      - tratar
+    blocks:
+      - "Хороший отзыв заставляет прийти, а плохой — рассказывает, чем кончилось."
+      - table:
+          id: otzyv_plan
+          title: "План отзыва"
+          rows:
+            - ["о чём", "Trata de una vecina que no tiene miedo."]
+            - ["начало", "Al comienzo no pasa casi nada."]
+            - ["что запомнилось", "Nunca había visto llorar a un fantasma."]
+            - ["игра", "El actor parece no actuar."]
+            - ["кому советую", "Os la recomiendo si os gusta reír y llorar."]
+      - choose:
+          title: "Как точнее?"
+          skill: vi_entrar
+          rule: otzyv_plan
+          items:
+            - q: "Я видел, как публика встала."
+              options: "Vi levantarse al público. | Vi que levantarse el público. | Vi al público se levantó."
+              explain: "Ver + инфинитив."
+            - q: "Кажется, она не играет."
+              options: "Parece no actuar. | Parece no actúa. | Parece que no actuar."
+              explain: "Parecer + инфинитив."
+      - write:
+          title: "Допишите"
+          skill: arte_b1
+          rule: otzyv_plan
+          format: "одно слово"
+          items:
+            - q: "La película ___ de dos hermanos. (рассказывает о)"
+              a: "trata | habla"
+              explain: "Tratar de."
+            - q: "La obra tuvo mucho ___. (успех)"
+              a: "éxito"
+              explain: "Tener éxito."
+      - build:
+          title: "Соберите фразу"
+          skill: se_reciproco
+          rule: none
+          items:
+            - es: "Los dos hermanos se odian y se quieren."
+              ru: "Братья ненавидят и любят друг друга."
+              extra: [os]
+      - compose:
+          title: "Ваш отзыв"
+          skill: [vi_entrar, arte_b1, teatro_b1]
+          rule: none
+          items:
+            - q: "Напишите отзыв о фильме, книге, сериале или спектакле, 80–110 слов: что это и о чём · как начинается · что вы почувствовали или увидели в зале · что понравилось и что нет · кому советуете — и ни слова о конце."
+              format: "Se trata de…"
+              words: [55, 170]
+              sentences: 6
+              checks:
+                - label: "о чём"
+                  re: "\\b(trata de|se trata de|habla de|cuenta|la historia de)\\b"
+                - label: "что это"
+                  any: ["película", libro, obra, novela, serie, "capítulo", "capítulos", episodio, episodios, teatro, concierto]
+                - label: "видел, слышал или кажется"
+                  re: "\\b(vi|oi|he visto|he oido|vimos|oimos|parece|parecia|parecen|lo vi|la vi) (\\w+ ){0,4}\\w+(ar|er|ir|ndo)(se|lo|la|le)?\\b"
+                - label: "оценка"
+                  any: ["gustó", gusta, "encantó", encanta, original, sentimental, aburrido, aburrida, magia, "mágico", "éxito", "imaginación", terrible, mejor, peor]
+                - label: "совет"
+                  re: "\\b(recomiendo|os aconsejo|te aconsejo|vedla|leedlo|leedla|vedlo|id|no os la perdais|no os lo perdais|vayan|vaya|hay que ver\\w*|hay que leer\\w*)\\b"
+              sample: "Es una película pequeña que nadie ha visto. Trata de un taxista que lleva a su madre por todos los lugares donde fue feliz. Al comienzo no pasa nada: llueve y discuten. Los actores parecen ser madre e hijo de verdad. Hay un episodio en un hotel cerrado que es pura magia. Lo malo es la música: se oye demasiado. En el cine éramos siete, y a mitad de la película oí llorar al señor de las palomitas. El final no os lo cuento. Os la recomiendo si tenéis madre, coche o las dos cosas."
+              sample_ru: "Это маленький фильм, который никто не видел. Он о таксисте, который возит маму по всем местам, где она была счастлива. Сначала ничего не происходит: идёт дождь, они спорят. Актёры и правда кажутся матерью и сыном. Есть эпизод в закрытом отеле — чистое волшебство. Плоха только музыка: слишком громкая. В зале нас было семеро, и в середине фильма я услышал, как плачет продавец попкорна. Концовку не рассказываю. Советую, если у вас есть мама, машина или и то и другое."
+
+  - id: drill
+    kind: practice
+    title: "Lo vi, lo oí, parece"
+    goal: "закрепить инфинитив после видеть, слышать, казаться"
+    version: 2
+    allow: ["sueño", besaron, novios, autor, al, el, a, con, hasta, los, corriendo, "oído", tener, tiene, saber, salir, que, lo, es, ser, parece, parecer]
+    blocks:
+      - review:
+          title: "Вспомним"
+          skills: [ser_participio, desde_hasta, el_guia_dijo]
+          n: 3
+      - choose:
+          title: "Выберите"
+          skill: vi_entrar
+          rule: none
+          items:
+            - q: "Te vi ___ con el director."
+              options: "hablar | hablas | hablaste"
+              explain: "Ver + инфинитив."
+            - q: "¿Quién canta? Oigo ___ a alguien."
+              options: "cantar | canta | que cantar"
+              explain: "Oír + инфинитив."
+      - write:
+          title: "Скажите короче"
+          skill: parece_saber
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Parece que tiene sueño. → Parece ___ sueño."
+              a: tener
+              explain: "Parecer + инфинитив."
+      - write:
+          title: "Впишите местоимение"
+          skill: se_reciproco
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Ana y yo ___ vemos cada martes."
+              a: nos
+              explain: "Мы → nos."
+            - q: "Los novios ___ besaron."
+              a: se
+              explain: "Они → se."
+      - choose:
+          title: "Послушайте"
+          skill: vi_entrar
+          rule: none
+          items:
+            - say: "Lo oímos bajar corriendo."
+              options: "Мы слышали, как он сбежал вниз. | Он слышал, как мы бежим. | Мы побежали вниз."
+              explain: "Lo — он; oímos — мы."
+              noaudio:
+                q: "Что значит «Lo oímos bajar corriendo»?"
+                options: "Мы слышали, как он сбежал вниз. | Он слышал, как мы бежим. | Мы побежали вниз."
+      - write:
+          title: "По-испански"
+          skill: se_reciproco
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Вы знакомы? (vosotros)"
+              a: "¿Os conocéis? | ¿Vosotros os conocéis?"
+              explain: "Взаимное os."
+            - q: "Я не слышал, как он вышел."
+              a: "No lo oí salir | No le oí salir | No lo he oído salir | No le he oído salir"
+              explain: "Oír + инфинитив."
+      - build:
+          title: "Соберите фразу"
+          skill: parece_saber
+          rule: none
+          items:
+            - es: "Nadie parece conocer al autor."
+              ru: "Кажется, никто не знает автора."
+              extra: [conoce]
+
+  - id: repaso_4
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · через · тариф"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [la, el, una, a, de, con, saludos, llevo, un, su, que, lo, "faltó", es, rellenar, paz]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Me faltó rellenar un impreso."
+              options: "Мне осталось заполнить один бланк. | Звоню уже час, и всё занято. | Работу надо сдать в понедельник."
+              explain: "Me faltó rellenar un impreso. — Мне осталось заполнить один бланк."
+              noaudio:
+                q: "Что значит «Me faltó rellenar un impreso»?"
+                options: "Мне осталось заполнить один бланк. | Звоню уже час, и всё занято. | Работу надо сдать в понедельник."
+            - say: "Mira a través de la ventana."
+              options: "Он смотрит через окно. | Я перепутал его с братом. | Средневековый город."
+              explain: "Mira a través de la ventana. — Он смотрит через окно."
+              noaudio:
+                q: "Что значит «Mira a través de la ventana»?"
+                options: "Он смотрит через окно. | Я перепутал его с братом. | Средневековый город."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Я перепутал его с братом. Lo ___ con su hermano."
+              a: "confundí"
+              format: "одно слово, начинается на «c…»"
+              explain: "Lo confundí con su hermano. — Я перепутал его с братом."
+            - q: "Мирный период. Un ___ de paz."
+              a: periodo
+              format: "одно слово, начинается на «p…»"
+              explain: "Un periodo de paz. — Мирный период."
+            - q: "Её назначили директором. La ___ directora."
+              a: nombraron
+              format: "одно слово, начинается на «n…»"
+              explain: "La nombraron directora. — Её назначили директором."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Hay que entregar el trabajo el lunes."
+              ru: "Работу надо сдать в понедельник."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Ночью другой тариф. De noche hay otra ___."
+              a: tarifa
+              format: "одно слово, начинается на «t…»"
+              explain: "De noche hay otra tarifa. — Ночью другой тариф."
+            - q: "Средневековый город. Una ciudad ___."
+              a: medieval
+              format: "одно слово, начинается на «m…»"
+              explain: "Una ciudad medieval. — Средневековый город."
+            - q: "Передайте привет вашей маме. ___ mis saludos a su madre."
+              a: "Transmita"
+              format: "одно слово, начинается на «t…»"
+              explain: "Transmita mis saludos a su madre. — Передайте привет вашей маме."
+            - q: "Звоню уже час, и всё занято. Llevo una hora llamando y ___."
+              a: comunica
+              format: "одно слово, начинается на «c…»"
+              explain: "Llevo una hora llamando y comunica. — Звоню уже час, и всё занято."
+
+  - id: mision
+    kind: practice
+    title: "Una película para esta noche"
+    goal: "посоветовать фильм и не проболтаться"
+    version: 2
+    allow:
+      - convencido
+      - palomitas
+      - muerto
+      - claro
+      - comparte
+      - don
+      - gratis
+      - consejo
+      - arte
+      - la
+      - vivos
+      - al
+      - comedia
+      - dura
+      - el
+      - una
+      - teatro
+      - a
+      - de
+      - en
+      - con
+      - segundo
+      - traed
+      - ah
+      - los
+      - vengan
+      - vale
+      - queja
+      - las
+      - trata
+      - un
+      - tiene
+      - cuenta
+      - solo
+      - "está"
+      - gratuita
+      - "están"
+      - que
+      - lo
+      - final
+      - es
+      - enero
+      - chat
+      - por
+      - parece
+      - vez
+    blocks:
+      - mission:
+          id: consejo
+          title: "Вечер, диван, сорок минут выбора"
+          text: "Друг выбирает, что посмотреть. Вы только что видели прекрасный фильм. Уговорите его, но не выдайте конец: он будет выпытывать."
+      - chat:
+          id: amigo_cine
+          title: "Друг на диване"
+          with: "Álex"
+          skill: arte_b1
+          turns:
+            - say: "¿De qué trata? | О чём он?"
+              task: "Скажите, о чём фильм, одной фразой."
+              compose:
+                format: ""
+                words: [5, 35]
+                checks:
+                  - label: "о чём"
+                    re: "\\b(trata de|habla de|cuenta|es la historia|es sobre|se trata de)\\b"
+                sample: "Trata de un fantasma que tiene miedo de los vivos."
+                sample_ru: "О призраке, который боится живых."
+            - say: "¿Es de terror? Yo lloro con las de terror. | Это ужасы? Я на ужасах плачу."
+              task: "Успокойте: нет, скорее сентиментальный."
+              choose: "No, es más bien sentimental. | No, es más bien gratuita. | No, es más bien una butaca."
+              explain: "Sentimental."
+            - say: "¿Y al final se casan? | А в конце они поженятся?"
+              task: "Откажитесь: «Конец я тебе не расскажу»."
+              write: "No te voy a contar el final | El final no te lo cuento | No te cuento el final | El final no te lo voy a contar | No te contaré el final | El final no te lo contaré"
+              format: "El final no te lo cuento."
+            - say: "¡Solo dime si se mueren! | Скажи только, умрут ли они!"
+              build: "Es un fantasma, ya está muerto."
+              ru: "Он призрак, он уже умер."
+              extra: [morir]
+            - say: "¡Ah, claro! ¿Y qué es lo mejor? | А, точно! А что там лучшее?"
+              task: "Скажите, что вы видели или слышали: на экране или в зале."
+              compose:
+                format: ""
+                words: [5, 40]
+                checks:
+                  - label: "увидел, услышал"
+                    re: "\\b(vi|oi|he visto|he oido|vimos|se ve|se oye|parece|nunca habia visto|habia visto)"
+                sample: "Nunca había visto bailar a un fantasma. Y en el cine oí reír a mi abuelo por primera vez."
+                sample_ru: "Я никогда не видел, как танцует призрак. И в кино я впервые услышал, как смеётся мой дедушка."
+            - say: "Vale, me has convencido. ¿Dónde están las palomitas? | Ладно, уговорил. Где попкорн?"
+      - compose:
+          title: "Афиша на двери подъезда"
+          free: true
+          skill: [teatro_b1, arte_b1]
+          rule: none
+          items:
+            - q: "Театральный кружок просит вас написать афишу для следующего спектакля, 60–90 слов: что за пьеса и о чём · кто играет · где, когда и сколько длится · почему нельзя пропустить · одна деталь, но не конец."
+              format: "El sábado, a las ocho…"
+              words: [40, 145]
+              sentences: 5
+              checks:
+                - label: "о чём"
+                  re: "\\b(trata de|se trata de|habla de|cuenta|la historia de)\\b"
+                - label: "пьеса и сцена"
+                  any: [obra, escenario, "actuación", teatro, representamos, representan, butacas, localidades, comedia, tragedia]
+                - label: "когда"
+                  any: ["sábado", domingo, viernes, lunes, martes, "miércoles", jueves, ocho, siete, nueve, seis, diciembre, enero]
+                - label: "сколько длится или стоит"
+                  any: ["duración", dura, hora, horas, minutos, gratuita, gratis, euro, euros]
+                - label: "приглашение"
+                  re: "\\b(ven|venid|vengan|no te|no os|no se|trae|traed|traigan|os esperamos|le esperamos)\\b"
+              sample: "El sábado a las ocho volvemos al escenario. La obra se llama «La bruja no paga el alquiler» y trata de una bruja que comparte piso con tres estudiantes. Actúan los vecinos del segundo, que llevan un mes sin dormir. La duración es de una hora; si don Antonio se queja, de hora y media. La entrada es gratuita, pero traigan una silla. Hay música en directo, magia de verdad y un gato que no quiere actuar. El final no lo sabemos ni nosotros. ¡Vengan!"
+              sample_ru: "В субботу в восемь мы снова на сцене. Пьеса называется «Ведьма не платит за квартиру» и рассказывает о ведьме, которая снимает жильё с тремя студентами. Играют соседи со второго этажа, которые уже месяц не спят. Продолжительность — час; если дон Антонио станет жаловаться — полтора. Вход бесплатный, но захватите стул. Живая музыка, настоящее волшебство и кот, который не хочет играть. Чем кончится, не знаем и мы сами. Приходите!"
+
+  - id: quiz
+    kind: quiz
+    title: "Тест: ¡Arriba el telón!"
+    goal: "проверить цели темы: видел, казалось, друг друга, искусство"
+    version: 2
+    check: soft
+    allow:
+      - "telón"
+      - estrenamos
+      - tercera
+      - arte
+      - la
+      - al
+      - el
+      - una
+      - teatro
+      - a
+      - de
+      - en
+      - con
+      - los
+      - trata
+      - tratar
+      - tener
+      - tuvo
+      - un
+      - saber
+      - gratuita
+      - "capítulo"
+      - su
+      - salir
+      - que
+      - lo
+      - es
+      - "mágica"
+      - por
+      - parece
+      - parecer
+      - vez
+    blocks:
+      - "Это тест по теме «¡Arriba el telón!»: пятнадцать заданий."
+      - cando:
+          - "сказать, что видели и слышали: la vi entrar"
+          - "сказать «кажется» короче: parece saberlo"
+          - "сказать «друг друга»: se miraron"
+          - "рассказать о пьесе, книге, фильме"
+      - write:
+          title: "Диктант"
+          skill: vi_entrar
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Los oí cantar en el escenario."
+              a: "Los oí cantar en el escenario"
+              explain: "Los oí cantar en el escenario. — Я слышал, как они пели на сцене."
+              noaudio:
+                q: "Напишите по-испански: «Я слышал, как они пели на сцене»."
+                a: "Los oí cantar en el escenario"
+      - choose:
+          title: "Послушайте"
+          rule: none
+          items:
+            - say: "La vimos salir con una maleta."
+              options: "Мы видели, как она вышла с чемоданом. | Она видела, как мы вышли с чемоданом. | Она забыла чемодан."
+              explain: "La — она; vimos — мы."
+              noaudio:
+                q: "Что значит «La vimos salir con una maleta»?"
+                options: "Мы видели, как она вышла с чемоданом. | Она видела, как мы вышли с чемоданом. | Она забыла чемодан."
+              skill: vi_entrar
+            - say: "Se conocen desde niños."
+              options: "Они знают друг друга с детства. | Он знает этих детей. | Их знают все дети."
+              explain: "Взаимное se."
+              noaudio:
+                q: "Что значит «Se conocen desde niños»?"
+                options: "Они знают друг друга с детства. | Он знает этих детей. | Их знают все дети."
+              skill: se_reciproco
+            - say: "La obra no tuvo éxito."
+              options: "Пьеса не имела успеха. | Пьеса не имела конца. | В театре не было выхода."
+              explain: "Tener éxito — иметь успех."
+              noaudio:
+                q: "Что значит «La obra no tuvo éxito»?"
+                options: "Пьеса не имела успеха. | Пьеса не имела конца. | В театре не было выхода."
+              skill: teatro_b1
+      - write:
+          title: "Вставьте слово"
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "El niño cruzó. Lo vi. → Lo vi ___."
+              a: cruzar
+              explain: "Ver + инфинитив."
+              skill: vi_entrar
+            - q: "Parece que duerme. → Parece ___."
+              a: dormir
+              explain: "Parecer + инфинитив."
+              skill: parece_saber
+            - q: "Mi amigo y yo ___ escribimos cartas."
+              a: nos
+              explain: "Взаимное nos."
+              skill: se_reciproco
+      - write:
+          title: "Скажите по-испански"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Они посмотрели друг на друга."
+              a: "Se miraron | Se miraron el uno al otro | Se han mirado | Ellos se miraron | Se miraron uno al otro"
+              explain: "Взаимное se."
+              skill: se_reciproco
+            - q: "О чём этот фильм?"
+              a: "¿De qué trata la película? | ¿De qué trata esta película? | ¿De qué va la película? | ¿De qué va esta película?"
+              explain: "Tratar de."
+              skill: arte_b1
+      - build:
+          title: "Соберите фразу"
+          skill: arte_b1
+          rule: none
+          items:
+            - es: "Leo este capítulo por tercera vez."
+              ru: "Я читаю эту главу в третий раз."
+              extra: [tres]
+    quiz:
+      - q: "Mañana estrenamos: hoy hay que ___."
+        options: "ensayar | silbar | publicar"
+        explain: "Репетировать."
+        skill: teatro_b1
+      - q: "Canto en el ___ de la iglesia."
+        options: "coro | verso | retrato"
+        explain: "Хор."
+        skill: teatro_b1
+      - q: "Vendió tres ___ de su libro."
+        options: "ejemplares | episodios | extraterrestres"
+        explain: "Экземпляры."
+        skill: arte_b1
+      - q: "La entrada es ___: no se paga."
+        options: "gratuita | mágica | sentimental"
+        explain: "Бесплатная."
+        skill: teatro_b1
+      - q: "En la casa vieja vive un ___."
+        options: "fantasma | escenario | ritmo"
+        explain: "Призрак."
+        skill: teatro_b1
