@@ -1,0 +1,2402 @@
+id: al_volante
+number: 50
+level: B1
+title: "¡No corras tanto! — за рулём"
+goals:
+  - "запретить и предупредить: не беги, не трогай, не паркуйтесь здесь"
+  - "объяснить дорогу и вовремя подсказать водителю"
+  - "рассказать о пробке, поломке и штрафе"
+  - "понять правила и написать памятку"
+
+# План B1, тема 50: отрицательный императив (A2-14), чередования и особые основы subjuntivo (B1-7), правописание c/qu, g/gu, z/c (B1-17).
+# Сюжет: Диего сдаёт на права, инструктор кричит, город стоит в пробке.
+# Карта экранов: docs/site_slide_maps/50_al_volante.md
+lessons:
+  - id: clase
+    kind: dialogue
+    title: "¡Frena, frena!"
+    goal: "понять урок вождения"
+    version: 2
+    allow: [curva, pisa, deprisa, velocidad, volante, golpe]
+    vocab:
+      - "🚗 la autoescuela [аутоэскуэ́ла] — автошкола :: Voy a la autoescuela por la tarde. — После обеда я хожу в автошколу."
+      - "🦶 el freno [фрэ́но] — тормоз :: Los frenos no funcionan bien. — Тормоза плохо работают."
+      - "🛑 frenar [фрэна́р] — тормозить :: El autobús frenó de golpe. — Автобус резко затормозил."
+      - "🦋 distraerse [дистраэ́рсэ] — отвлекаться {forms: [me distraigo, se distrajo, distraerse]} :: Me distraigo con el móvil. — Я отвлекаюсь на телефон."
+    blocks:
+      - "Мадрид, восемь утра. На машине большая буква L: ученик. Ученика зовут Диего, инструктора — Пако. Да, тот самый Пако. Послушайте."
+      - dialogue:
+          id: volante
+          hidden: true
+          lines:
+            - "Fontanero: Muy bien, Diego. Primera, segunda… ¡No corras tanto! | Очень хорошо, Диего. Первая, вторая… Не гони так!"
+            - "Diego: ¡Pero si voy a veinte! | Да я же еду двадцать!"
+            - "Fontanero: Hay niños. Frena un poco. ¡No frenes de golpe! | Тут дети. Притормози. Не тормози резко!"
+            - "Diego: Perdón. | Извините."
+            - "Fontanero: No me mires a mí, mira la calle. | Не смотри на меня, смотри на дорогу."
+            - "Diego: ¿Y ahora? | А теперь?"
+            - "Fontanero: Gira a la derecha. ¡A la otra derecha! | Поверни направо. На другое право!"
+            - "Diego: ¿Le puedo hacer una pregunta? ¿No era usted fontanero? | Можно вопрос? Вы разве не сантехник?"
+            - "Fontanero: Por las tardes. ¡No te distraigas! | Во второй половине дня. Не отвлекайся!"
+      - choose:
+          title: "Как идёт урок?"
+          source: volante
+          items:
+            - q: "¿A qué velocidad va Diego?"
+              options: "Muy despacio. | Muy deprisa. | A cien por hora."
+              explain: "¡Pero si voy a veinte!"
+            - q: "¿Adónde tiene que mirar Diego?"
+              options: "A la calle. | A Paco. | Al móvil."
+              explain: "No me mires a mí, mira la calle."
+            - q: "¿En qué trabaja Paco por las tardes?"
+              options: "Es fontanero. | Es conductor de autobús. | Es médico."
+              explain: "¿No era usted fontanero? — Por las tardes."
+      - learn: ["la autoescuela", "el freno", frenar, distraerse]
+      - match:
+          title: "Соедините пары"
+          free: true
+          rule: none
+          pairs: ["la autoescuela — автошкола", "el freno — тормоз", "frenar — тормозить", "distraerse — отвлекаться"]
+      - text:
+          id: notice
+          slide: new
+          text: "Пако приказывает двумя способами: _**mira** la calle_ — «смотри», но _**no** me **mires**_ — «не смотри». Запрет строится на формах из прошлой темы: _descanses, corras, frenes_."
+      - choose:
+          title: "Приказ или запрет?"
+          free: true
+          rule: notice
+          items:
+            - q: "¡Frena un poco!"
+              options: "Приказ. | Запрет."
+              explain: "Frena — «тормози»."
+            - q: "¡No frenes de golpe!"
+              options: "Запрет. | Приказ."
+              explain: "No frenes — «не тормози»."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Автошкола напротив банка. La ___ está enfrente del banco."
+              a: autoescuela
+              format: "одно слово"
+              explain: "La autoescuela está enfrente del banco. — Автошкола напротив банка."
+            - q: "Нажимай на тормоз плавно. Pisa el ___ despacio."
+              a: freno
+              format: "одно слово"
+              explain: "Pisa el freno despacio. — Нажимай на тормоз плавно."
+            - q: "Надо тормозить до поворота. Tienes que ___ antes de la curva."
+              a: frenar
+              format: "одно слово"
+              explain: "Tienes que frenar antes de la curva. — Надо тормозить до поворота."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "El autobús frenó de golpe."
+              options: "Автобус резко затормозил. | Автобус остановился на остановке. | Автобус не смог затормозить."
+              explain: "El autobús frenó de golpe. — Автобус резко затормозил."
+              noaudio:
+                q: "Что значит «El autobús frenó de golpe»?"
+                options: "Автобус резко затормозил. | Автобус остановился на остановке. | Автобус не смог затормозить."
+            - say: "Se distrajo un segundo y perdió el autobús."
+              options: "Он отвлёкся на секунду и упустил автобус. | Он отвлёкся и уронил телефон. | Он опоздал на секунду."
+              explain: "Se distrajo un segundo y perdió el autobús. — Он отвлёкся на секунду и упустил автобус."
+              noaudio:
+                q: "Что значит «Se distrajo un segundo y perdió el autobús»?"
+                options: "Он отвлёкся на секунду и упустил автобус. | Он отвлёкся и уронил телефон. | Он опоздал на секунду."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Voy a la autoescuela por la tarde."
+              ru: "После обеда я хожу в автошколу."
+
+  - id: no_corras
+    kind: grammar
+    title: "No corras, no frenes"
+    goal: "запретить что-нибудь на «ты»"
+    version: 2
+    allow: [asiento, conductor, respira, lados]
+    blocks:
+      - compare:
+          id: si_no
+          title: "Делай и не делай"
+          cards:
+            - head: "да"
+              say: false
+              label: "императив"
+              tone: blue
+              ex: ["**Corre.** — Беги.", "**Frena.** — Тормози.", "**Ven.** — Иди сюда."]
+            - head: "нет"
+              say: false
+              label: "no + subjuntivo"
+              tone: sun
+              ex: ["**No corras.** — Не беги.", "**No frenes.** — Не тормози.", "**No vengas.** — Не приходи."]
+      - note:
+          id: tu
+          text: "На «ты» запрет — это **no** + форма на **-es** (глаголы на -ar) или **-as** (на -er, -ir). Корень как у **yo**: _pongo → no **pong**as_, _digo → no **dig**as_."
+      - write:
+          title: "Запретите"
+          skill: no_corras
+          rule: tu
+          format: "одно слово"
+          items:
+            - q: "No (hablar) ___ con el conductor."
+              a: hables
+              explain: "Hablar → hables."
+              mistakes:
+                habla: "Habla — это приказ «говори». Запрет: no **hables**."
+            - q: "No (abrir) ___ la puerta."
+              a: abras
+              explain: "Abrir → abras."
+            - q: "No (poner) ___ los pies en el asiento."
+              a: pongas
+              explain: "Pongo → pongas."
+            - q: "No (hacer) ___ ruido."
+              a: hagas
+              explain: "Hago → hagas."
+            - q: "No (salir) ___ todavía."
+              a: salgas
+              explain: "Salgo → salgas."
+      - examples:
+          title: "Местоимения меняют место"
+          items:
+            - "Mír**ame**. → No **me** mires. — Смотри на меня. → Не смотри на меня."
+            - "Tóca**lo**. → No **lo** toques. — Потрогай. → Не трогай."
+            - "Siénta**te**. → No **te** sientes. — Садись. → Не садись."
+      - note:
+          id: lugar
+          text: "В приказе короткое слово приклеено сзади, в запрете стоит **отдельно и впереди**: _no **te** distraigas_."
+      - choose:
+          title: "Выберите запрет"
+          skill: no_corras
+          rule: lugar
+          items:
+            - q: "Llámame. →"
+              options: "No me llames. | No llámame. | No llamesme."
+              explain: "Me — перед глаголом."
+            - q: "Cómpralo. →"
+              options: "No lo compres. | No cómpralo. | No compreslo."
+              explain: "Lo — перед глаголом."
+            - q: "Levántate. →"
+              options: "No te levantes. | No levántate. | No te levantas nunca."
+              explain: "Te — перед глаголом."
+      - choose:
+          title: "Послушайте"
+          skill: no_corras
+          rule: si_no
+          items:
+            - say: "No aparques aquí."
+              options: "Не паркуйся здесь. | Ты здесь не паркуешься. | Припаркуйся здесь."
+              explain: "No aparques — запрет."
+              noaudio:
+                q: "Что значит «No aparques aquí»?"
+                options: "Не паркуйся здесь. | Ты здесь не паркуешься. | Припаркуйся здесь."
+            - say: "No te preocupes, no pasa nada."
+              options: "Не волнуйся, ничего страшного. | Ты не волнуешься, и зря. | Он не волнуется."
+              explain: "No te preocupes — «не волнуйся»."
+              noaudio:
+                q: "Что значит «No te preocupes, no pasa nada»?"
+                options: "Не волнуйся, ничего страшного. | Ты не волнуешься, и зря. | Он не волнуется."
+      - write:
+          title: "Наоборот"
+          skill: no_corras
+          rule: lugar
+          format: "no + …"
+          items:
+            - q: "Corre. → ___"
+              a: "No corras"
+              explain: "Correr → no corras."
+            - q: "Míralo. → ___"
+              a: "No lo mires"
+              explain: "Lo впереди: no lo mires."
+            - q: "Espérame. → ___"
+              a: "No me esperes"
+              explain: "Me впереди: no me esperes."
+      - build:
+          title: "Соберите фразу"
+          skill: no_corras
+          rule: lugar
+          items:
+            - es: "No te olvides de las llaves."
+              ru: "Не забудь ключи."
+              extra: [olvidas]
+            - es: "No le digas nada a mi madre."
+              ru: "Ничего не говори моей маме."
+              extra: [dices]
+      - compose:
+          title: "Советы новичку"
+          skill: no_corras
+          rule: si_no
+          items:
+            - q: "Друг впервые садится за руль. Напишите ему три запрета и один приказ."
+              format: "No… No te…"
+              words: [8, 45]
+              sentences: 3
+              checks:
+                - label: "запрет"
+                  re: "\\bno (te |lo |la |me |le )?\\w+(es|as)\\b"
+              sample: "No corras y no mires el móvil. No te pongas nervioso. No escuches a tu padre. Respira y mira bien a los dos lados."
+              sample_ru: "Не гони и не смотри в телефон. Не нервничай. Не слушай отца. Дыши и смотри внимательно в обе стороны."
+
+  - id: vocab_coche
+    kind: vocab
+    title: "Más cerca, más lejos"
+    goal: "понять команды водителю и рассказать о манёвре"
+    version: 2
+    allow: [volante, sitio, peatones, donde, "máquina", contrarios, acera, deprisa, garaje, acercarse, acerques]
+    vocab:
+      - "🕹 manejar [манэха́р] — управлять, обращаться с {note: \"В Латинской Америке manejar — «водить машину».\"} :: No sabe manejar esta máquina. — Он не умеет обращаться с этой машиной."
+      - "🧳 el maletero [малетэ́ро] — багажник :: Las maletas están en el maletero. — Чемоданы в багажнике."
+      - "➡️ acercarse a [аθэрка́рсэ а] — приближаться, подходить к {forms: [se acerca a, te acerques al, me acerqué a, acerca, acercaba, acercabais, acercaban, acercabas, acercad, acercado, acercamos, acercan, acercando, acercaron, acercaría, acercaríais, acercaríamos, acercarían, acercarías, acercas, acercaste, acercasteis, acerco, acercábamos, acercáis, acercó, acerque, acerquen, acerqué]} :: Se acerca a la ventana. — Он подходит к окну."
+      - "↔️ apartarse [апарта́рсэ] — отойти, посторониться {forms: [apártate, se apartó]} :: ¡Apártate, viene un coche! — Отойди, едет машина!"
+      - "✋ soltar [сольта́р] — отпустить {note: \"Чередование: suelto, suelta.\"} :: No sueltes el volante. — Не отпускай руль."
+      - "🫸 empujar [эмпуха́р] — толкать :: Empujamos el coche hasta la gasolinera. — Мы дотолкали машину до заправки."
+      - "⏸ detenerse [дэтэнэ́рсэ] — остановиться {forms: [se detuvo, te detengas, detenerse]} :: El tren se detuvo en medio del campo. — Поезд остановился посреди поля."
+      - "💥 chocar [чока́р] — столкнуться, врезаться :: Chocó con un árbol. — Он врезался в дерево."
+    blocks:
+      - "Второй урок: парковка. Соседи вышли на балконы."
+      - learn: [manejar, "el maletero", "acercarse a", apartarse]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["manejar — управлять, обращаться с", "el maletero — багажник", "acercarse a — приближаться, подходить к", "apartarse — отойти, посторониться"]
+      - learn: [soltar, empujar, detenerse, chocar]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "___ al gato, no le gusta. — Отпусти кота, ему не нравится."
+              options: "Suelta | empujes | chocado"
+              explain: "soltar — отпустить."
+            - q: "¡No me ___! — Не толкай меня!"
+              options: "empujes | Suelta | chocado"
+              explain: "empujar — толкать."
+            - q: "No ___ aquí. — Не останавливайся здесь."
+              options: "te detengas | manejan | chocado"
+              explain: "detenerse — остановиться."
+            - q: "Dos coches han ___ en la plaza. — На площади столкнулись две машины."
+              options: "chocado | manejan | empujes"
+              explain: "chocar — столкнуться, врезаться."
+      - dialogue:
+          id: aparcar
+          title: "Парковка с болельщиками"
+          lines:
+            - "Fontanero: Ahora, aparca entre esos dos coches. | Теперь паркуйся между теми двумя машинами."
+            - "Diego: ¿Ahí? ¡Ahí no cabe ni una bici! | Туда? Туда и велосипед не влезет!"
+            - "Fontanero: Despacio. Acércate un poco más. No sueltes el freno. | Медленно. Подъезжай ещё чуть-чуть. Не отпускай тормоз."
+            - "Vecina: ¡A la izquierda, hijo, a la izquierda! | Левее, сынок, левее!"
+            - "Vecino: ¡No le hagas caso! ¡A la derecha! | Не слушай её! Правее!"
+            - "Diego: ¡Apártense, por favor! ¡Voy a chocar! | Отойдите, пожалуйста! Я сейчас врежусь!"
+            - "Fontanero: Muy bien. Perfecto. Un poco más… Para. | Очень хорошо. Отлично. Ещё чуть-чуть… Стоп."
+            - "Diego: ¿Ya está? ¿He aparcado? | Всё? Я припарковался?"
+            - "Fontanero: Sí. En la acera, pero has aparcado. | Да. На тротуаре, но припарковался."
+      - choose:
+          title: "Как прошла парковка?"
+          source: aparcar
+          skill: coche_vocab
+          items:
+            - q: "¿Por qué tiene miedo Diego?"
+              options: "Hay muy poco sitio. | No tiene frenos. | Llueve mucho."
+              explain: "¡Ahí no cabe ni una bici!"
+            - q: "¿Qué hacen los vecinos?"
+              options: "Dan consejos contrarios. | Empujan el coche. | Llaman a la policía."
+              explain: "«¡A la izquierda!» — «¡A la derecha!»"
+            - q: "¿Dónde ha aparcado al final?"
+              options: "Donde andan los peatones. | Entre los dos coches. | En un garaje."
+              explain: "En la acera, pero has aparcado."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "В этот багажник влезает велосипед. En este ___ cabe una bici."
+              a: maletero
+              format: "одно слово"
+              explain: "En este maletero cabe una bici. — В этот багажник влезает велосипед."
+            - q: "Отпусти кота, ему не нравится. ___ al gato, no le gusta."
+              a: "Suelta"
+              format: "одно слово"
+              explain: "Suelta al gato, no le gusta. — Отпусти кота, ему не нравится."
+            - q: "Не толкай меня! ¡No me ___!"
+              a: empujes
+              format: "одно слово"
+              explain: "¡No me empujes! — Не толкай меня!"
+            - q: "На площади столкнулись две машины. Dos coches han ___ en la plaza."
+              a: chocado
+              format: "одно слово"
+              explain: "Dos coches han chocado en la plaza. — На площади столкнулись две машины."
+      - choose:
+          title: "Что крикнуть?"
+          free: true
+          skill: coche_vocab
+          rule: none
+          items:
+            - q: "Viene un coche y tu amigo está en medio de la calle:"
+              options: "¡Apártate! | ¡Acércate! | ¡Empuja!"
+              explain: "«Отойди!»"
+            - q: "Tu hijo quiere tocar un perro que no conoces:"
+              options: "¡No te acerques! | ¡No te detengas! | ¡Suéltalo!"
+              explain: "«Не подходи!»"
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "El tren se detuvo en medio del campo."
+              options: "Поезд остановился посреди поля. | Поезд приехал в поле утром. | Поезд медленно ехал по полю."
+              explain: "El tren se detuvo en medio del campo. — Поезд остановился посреди поля."
+              noaudio:
+                q: "Что значит «El tren se detuvo en medio del campo»?"
+                options: "Поезд остановился посреди поля. | Поезд приехал в поле утром. | Поезд медленно ехал по полю."
+            - say: "Se apartó para dejarme pasar."
+              options: "Он посторонился, чтобы меня пропустить. | Он отошёл, чтобы не видеть меня. | Он прошёл мимо и не поздоровался."
+              explain: "Se apartó para dejarme pasar. — Он посторонился, чтобы меня пропустить."
+              noaudio:
+                q: "Что значит «Se apartó para dejarme pasar»?"
+                options: "Он посторонился, чтобы меня пропустить. | Он отошёл, чтобы не видеть меня. | Он прошёл мимо и не поздоровался."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Empujamos el coche hasta la gasolinera."
+              ru: "Мы дотолкали машину до заправки."
+
+  - id: escucha_clase
+    kind: practice
+    supplemental: true
+    title: "На слух · Команды водителю"
+    goal: "узнать на слух слова о машине и манёврах"
+    version: 2
+    allow: [curva, pisa, deprisa, el, la, a, de, en, con, segundo, cabe, acerques]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Pisa el freno despacio."
+              options: "Нажимай на тормоз плавно. | В Мексике водят очень быстро. | Не останавливайся здесь."
+              explain: "Pisa el freno despacio. — Нажимай на тормоз плавно."
+              noaudio:
+                q: "Что значит «Pisa el freno despacio»?"
+                options: "Нажимай на тормоз плавно. | В Мексике водят очень быстро. | Не останавливайся здесь."
+            - say: "No te acerques al perro."
+              options: "Не подходи к собаке. | Нажимай на тормоз плавно. | Не толкай меня!"
+              explain: "No te acerques al perro. — Не подходи к собаке."
+              noaudio:
+                q: "Что значит «No te acerques al perro»?"
+                options: "Не подходи к собаке. | Нажимай на тормоз плавно. | Не толкай меня!"
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Se distrajo un segundo y perdió el autobús."
+              q: "___ un segundo y perdió el autobús."
+              a: "Se distrajo"
+              format: "выражение: 2 слова"
+              noaudio:
+                q: "Он отвлёкся на секунду и упустил автобус. ___ un segundo y perdió el autobús."
+                a: "Se distrajo"
+                format: "выражение: 2 слова"
+              explain: "Se distrajo un segundo y perdió el autobús. — Он отвлёкся на секунду и упустил автобус."
+            - say: "En México manejan muy deprisa."
+              q: "En México ___ muy deprisa."
+              a: manejan
+              format: "одно слово"
+              noaudio:
+                q: "В Мексике водят очень быстро. En México ___ muy deprisa."
+                a: "manejan | conducen"
+                format: "одно слово"
+              explain: "En México manejan muy deprisa. — В Мексике водят очень быстро."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "¡No me empujes!"
+              q: "Какое слово прозвучало?"
+              options: "empujes | manejan | freno"
+              noaudio:
+                q: "Не толкай меня! ¡No me ___!"
+                options: "empujes | manejan | freno"
+              explain: "¡No me empujes! — Не толкай меня!"
+            - say: "La autoescuela está enfrente del banco."
+              q: "Какое слово прозвучало?"
+              options: "autoescuela | te acerques al | maletero"
+              noaudio:
+                q: "Автошкола напротив банка. La ___ está enfrente del banco."
+                options: "autoescuela | te acerques al | maletero"
+              explain: "La autoescuela está enfrente del banco. — Автошкола напротив банка."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Suelta al gato, no le gusta."
+              options: "Отпусти кота, ему не нравится. | В Мексике водят очень быстро. | На площади столкнулись две машины."
+              explain: "Suelta al gato, no le gusta. — Отпусти кота, ему не нравится."
+              noaudio:
+                q: "Что значит «Suelta al gato, no le gusta»?"
+                options: "Отпусти кота, ему не нравится. | В Мексике водят очень быстро. | На площади столкнулись две машины."
+            - say: "Tienes que frenar antes de la curva."
+              options: "Надо тормозить до поворота. | Отпусти кота, ему не нравится. | Нажимай на тормоз плавно."
+              explain: "Tienes que frenar antes de la curva. — Надо тормозить до поворота."
+              noaudio:
+                q: "Что значит «Tienes que frenar antes de la curva»?"
+                options: "Надо тормозить до поворота. | Отпусти кота, ему не нравится. | Нажимай на тормоз плавно."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "En este maletero cabe una bici."
+              q: "En este ___ cabe una bici."
+              a: maletero
+              format: "одно слово"
+              noaudio:
+                q: "В этот багажник влезает велосипед. En este ___ cabe una bici."
+                a: maletero
+                format: "одно слово"
+              explain: "En este maletero cabe una bici. — В этот багажник влезает велосипед."
+            - say: "Se apartó para dejarme pasar."
+              q: "___ para dejarme pasar."
+              a: "Se apartó"
+              format: "выражение: 2 слова"
+              noaudio:
+                q: "Он посторонился, чтобы меня пропустить. ___ para dejarme pasar."
+                a: "Se apartó"
+                format: "выражение: 2 слова"
+              explain: "Se apartó para dejarme pasar. — Он посторонился, чтобы меня пропустить."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Chocó con un árbol."
+              a: "Chocó con un árbol"
+              explain: "Chocó con un árbol. — Он врезался в дерево."
+              noaudio:
+                q: "Напишите по-испански: «Он врезался в дерево»."
+                a: "Chocó con un árbol"
+            - say: "Voy a la autoescuela por la tarde."
+              a: "Voy a la autoescuela por la tarde"
+              explain: "Voy a la autoescuela por la tarde. — После обеда я хожу в автошколу."
+              noaudio:
+                q: "Напишите по-испански: «После обеда я хожу в автошколу»."
+                a: "Voy a la autoescuela por la tarde"
+
+  - id: no_aparquen
+    kind: grammar
+    title: "No aparquen aquí"
+    goal: "запретить на «вы» и не ошибиться в написании"
+    version: 2
+    allow: [queridos, palomas, acera, horno, qu, gu, gue, bicicletas]
+    blocks:
+      - table:
+          id: personas
+          title: "Запрет на все лица"
+          rows:
+            - ["tú", "no habl**es**, no com**as**"]
+            - [usted, "no habl**e**, no com**a**"]
+            - [vosotros, "no habl**éis**, no com**áis**"]
+            - [ustedes, "no habl**en**, no com**an**"]
+      - choose:
+          title: "Кому запрещают?"
+          skill: no_aparquen
+          rule: personas
+          items:
+            - say: "No crucen ahora."
+              options: "Нескольким людям на «вы». | Одному на «ты». | Друзьям на «ты»."
+              explain: "Crucen — ustedes."
+              noaudio:
+                q: "Что значит «No crucen ahora»?"
+                options: "Нескольким людям на «вы». | Одному на «ты». | Друзьям на «ты»."
+            - say: "No toque nada, por favor."
+              options: "Одному на «вы». | Одному на «ты». | Нескольким людям."
+              explain: "Toque — usted."
+              noaudio:
+                q: "Что значит «No toque nada, por favor»?"
+                options: "Одному на «вы». | Одному на «ты». | Нескольким людям."
+            - say: "No gritéis tanto."
+              options: "Нескольким на «ты». | Одному на «вы». | Одному на «ты»."
+              explain: "Gritéis — vosotros."
+              noaudio:
+                q: "Что значит «No gritéis tanto»?"
+                options: "Нескольким на «ты». | Одному на «вы». | Одному на «ты»."
+      - note:
+          id: letras
+          slide: new
+          text: "Звук корня не меняется, а буква — да, потому что дальше идёт **e**: _to**c**ar → no to**qu**es_, _lle**g**ar → no lle**gu**es_, _cru**z**ar → no cru**c**es_. И наоборот, перед **a**: _co**g**er → no co**j**as_."
+      - write:
+          title: "Впишите запрет"
+          skill: no_aparquen
+          rule: letras
+          format: "одно слово"
+          items:
+            - q: "No (tocar, tú) ___ el horno."
+              a: toques
+              explain: "c → qu перед e."
+              mistakes:
+                toces: "Прочтите вслух: «тосес». Звук «к» перед e пишется **qu**: toques."
+            - q: "No (llegar, tú) ___ tarde."
+              a: llegues
+              explain: "g → gu перед e."
+              mistakes:
+                lleges: "«Ге» пишется **gue**: llegues."
+            - q: "No (cruzar, usted) ___ con el semáforo en rojo."
+              a: cruce
+              explain: "z → c перед e."
+            - q: "No (aparcar, ustedes) ___ en la acera."
+              a: aparquen
+              explain: "c → qu перед e."
+            - q: "No (coger, vosotros) ___ el metro hoy."
+              a: "cojáis"
+              explain: "g → j перед a."
+      - choose:
+          title: "Выберите правильное написание"
+          skill: no_aparquen
+          rule: letras
+          items:
+            - q: "No ___ la ventana de noche. (abrir, tú)"
+              options: "abras | abres | abra yo"
+              explain: "-ir → a."
+            - q: "No ___ fotos aquí. (sacar, usted)"
+              options: "saque | sace | saca"
+              explain: "c → qu."
+            - q: "No ___ todavía. (empezar, vosotros)"
+              options: "empecéis | empezéis | empezáis"
+              explain: "z → c."
+      - build:
+          title: "Соберите фразу"
+          skill: no_aparquen
+          rule: personas
+          items:
+            - es: "No aparquen delante de la puerta."
+              ru: "Не паркуйтесь перед дверью."
+              extra: [aparcan]
+            - es: "No se preocupe, señora."
+              ru: "Не волнуйтесь, сеньора."
+              extra: [preocupa]
+      - write:
+          title: "Напишите объявление"
+          skill: no_aparquen
+          rule: letras
+          format: "no + …"
+          items:
+            - q: "Не трогайте картины. (ustedes)"
+              a: "No toquen los cuadros | No toquen los cuadros, por favor | Por favor, no toquen los cuadros"
+              explain: "Tocar → toquen."
+            - q: "Не шумите! (vosotros)"
+              a: "No hagáis ruido | ¡No hagáis ruido!"
+              explain: "Hacer → hagáis."
+      - compose:
+          title: "Объявление в подъезде"
+          skill: no_aparquen
+          rule: personas
+          items:
+            - q: "Напишите соседям объявление с тремя запретами. На «вы», вежливо, но твёрдо."
+              format: "Queridos vecinos: No…"
+              words: [10, 50]
+              sentences: 3
+              checks:
+                - label: "запрет на «вы»"
+                  re: "\\bno (se |lo |la |le |los |las )?\\w+(en|an)\\b"
+              sample: "Queridos vecinos: No dejen las bicicletas en la entrada. No hagan ruido después de las once. Y, por favor, no den de comer a las palomas: ya son más gordas que mi perro."
+              sample_ru: "Дорогие соседи! Не оставляйте велосипеды у входа. Не шумите после одиннадцати. И, пожалуйста, не кормите голубей: они уже толще моей собаки."
+
+  - id: vocab_calle
+    kind: vocab
+    title: "Calle arriba"
+    goal: "описать улицу и показать на ней нужное место"
+    version: 2
+    allow:
+      - el
+      - navegador
+      - navegadores
+      - roncar
+      - hacer
+      - caso
+      - quejarse
+      - dar
+      - la
+      - vuelta
+      - peatones
+      - derecho
+      - flecha
+      - atasco
+      - ronca
+      - quejan
+      - prohibido
+      - despierte
+      - avenida
+      - mar
+      - acera
+      - hace
+      - hecho
+      - "dé"
+    vocab:
+      - "🚶 la acera [аθэ́ра] — тротуар :: Camina por la acera. — Иди по тротуару."
+      - "🏚 el callejón [кайехо́н] — переулок {note: \"Un callejón sin salida — и «тупик», и «безвыходное положение».\"} :: El bar está en un callejón. — Бар находится в переулке."
+      - "🪧 el letrero [летрэ́ро] — вывеска, табличка :: El letrero dice «cerrado». — На табличке написано «закрыто»."
+      - "🏛 la fachada [фача́да] — фасад :: La fachada es del siglo dieciocho. — Фасад восемнадцатого века."
+      - "🏘 la zona residencial [θо́на рэсидэнθья́ль] — спальный район :: Viven en una zona residencial. — Они живут в спальном районе."
+      - "🧹 el barrendero / la barrendera [баррэндэ́ро, баррэндэ́ра] — дворник :: El barrendero trabaja de noche. — Дворник работает ночью."
+      - "🧑‍🤝‍🧑 el ciudadano / la ciudadana [θьудада́но, θьудада́на] — гражданин, горожанин :: Es un derecho de todos los ciudadanos. — Это право всех граждан."
+      - "☝️ señalar [сэньяла́р] — показывать, указывать :: Señaló la casa con el dedo. — Он показал на дом пальцем."
+    blocks:
+      - "На третьем уроке Пако пересел назад и уснул. Диего едет по навигатору, а навигатор едет куда хочет."
+      - learn: ["la acera", "el callejón", "el letrero", "la fachada"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Hay motos aparcadas en la ___. — На тротуаре стоят мотоциклы."
+              options: "acera | callejón | letrero"
+              explain: "la acera — тротуар."
+            - q: "Es un ___ sin salida. — Это тупик."
+              options: "callejón | letrero | fachada"
+              explain: "el callejón — переулок."
+            - q: "No veo el ___ de la calle. — Не вижу таблички с названием улицы."
+              options: "letrero | fachada | callejón"
+              explain: "el letrero — вывеска, табличка."
+            - q: "Están pintando la ___. — Фасад красят."
+              options: "fachada | acera | letrero"
+              explain: "la fachada — фасад."
+      - learn: ["la zona residencial", "el barrendero / la barrendera", "el ciudadano / la ciudadana", "señalar"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs:
+            - "la zona residencial — спальный район"
+            - "el barrendero / la barrendera — дворник"
+            - "el ciudadano / la ciudadana — гражданин, горожанин"
+            - "señalar — показывать, указывать"
+      - reading:
+          id: callejon
+          title: "El navegador sabe más"
+          text: |
+            «Gire a la izquierda», dijo el navegador. A la izquierda había una **fachada** amarilla y ninguna calle. Diego paró al lado de una **barrendera**. —Perdone, ¿la avenida del Mar? Ella **señaló** el móvil. —¿Le ha hecho caso a ese? Todos los días me trae a alguien.
+
+            —Mire, esto es un **callejón** sin salida. No siga recto. Dé la vuelta, y en el **letrero** de la farmacia, a la derecha. Y despierte al señor de atrás: ronca tanto que se quejan los **ciudadanos**.
+          translation: |
+            «Поверните налево», — сказал навигатор. Слева был жёлтый фасад и никакой улицы. Диего остановился рядом с дворничихой. — Простите, а проспект Мар? Она показала на телефон. — Вы его послушали? Он мне каждый день кого-нибудь привозит.
+
+            — Смотрите, это тупик. Прямо не езжайте. Развернитесь, а у вывески аптеки — направо. И разбудите сеньора сзади: он так храпит, что жалуются горожане.
+      - table:
+          title: "Слова к тексту"
+          rows:
+            - ["el navegador", "навигатор"]
+            - [roncar, "храпеть"]
+            - ["hacer caso", "слушаться"]
+            - [quejarse, "жаловаться"]
+            - ["dar la vuelta", "развернуться"]
+      - choose:
+          title: "Куда попал Диего?"
+          source: callejon
+          skill: calle_vocab
+          items:
+            - q: "¿Por qué no pudo girar Diego?"
+              options: "No había calle. | Había un atasco. | Estaba prohibido."
+              explain: "Había una fachada amarilla y ninguna calle."
+            - q: "¿Qué le aconseja la barrendera?"
+              options: "Dar la vuelta. | Seguir recto. | Esperar."
+              explain: "No siga recto. Dé la vuelta."
+            - q: "¿Qué hace Paco?"
+              options: "Duerme. | Mira el mapa. | Habla con la barrendera."
+              explain: "Despierte al señor de atrás: ronca tanto…"
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "На тротуаре стоят мотоциклы. Hay motos aparcadas en la ___."
+              a: acera
+              format: "одно слово"
+              explain: "Hay motos aparcadas en la acera. — На тротуаре стоят мотоциклы."
+            - q: "Это тупик. Es un ___ sin salida."
+              a: "callejón"
+              format: "одно слово"
+              explain: "Es un callejón sin salida. — Это тупик."
+            - q: "Не вижу таблички с названием улицы. No veo el ___ de la calle."
+              a: letrero
+              format: "одно слово"
+              explain: "No veo el letrero de la calle. — Не вижу таблички с названием улицы."
+            - q: "Стрелка указывает на выход. La flecha ___ la salida."
+              a: "señala | indica"
+              format: "одно слово"
+              explain: "La flecha señala la salida. — Стрелка указывает на выход."
+      - write:
+          title: "Где это?"
+          free: true
+          skill: calle_vocab
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Los peatones andan por la ___."
+              a: acera
+              explain: "Пешеходы — по тротуару."
+            - q: "No hay salida: es un ___ sin salida."
+              a: "callejón"
+              explain: "Тупик — callejón sin salida."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Están pintando la fachada."
+              options: "Фасад красят. | Фасад снесли. | Фасад красивый и старый."
+              explain: "Están pintando la fachada. — Фасад красят."
+              noaudio:
+                q: "Что значит «Están pintando la fachada»?"
+                options: "Фасад красят. | Фасад снесли. | Фасад красивый и старый."
+            - say: "Los ciudadanos piden más parques."
+              options: "Горожане просят больше парков. | Горожане просят построить парковку. | В парке много горожан."
+              explain: "Los ciudadanos piden más parques. — Горожане просят больше парков."
+              noaudio:
+                q: "Что значит «Los ciudadanos piden más parques»?"
+                options: "Горожане просят больше парков. | Горожане просят построить парковку. | В парке много горожан."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Viven en una zona residencial."
+              ru: "Они живут в спальном районе."
+
+  - id: repaso_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · вред · хоть бы"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [el, la, a, de, "causó", peligro, paciente, haga]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "El paciente está fuera de peligro."
+              options: "Пациент вне опасности. | В квартире есть все удобства. | Хоть бы завтра было солнце!"
+              explain: "El paciente está fuera de peligro. — Пациент вне опасности."
+              noaudio:
+                q: "Что значит «El paciente está fuera de peligro»?"
+                options: "Пациент вне опасности. | В квартире есть все удобства. | Хоть бы завтра было солнце!"
+            - say: "Mi empresa se trasladó a las afueras."
+              options: "Моя фирма переехала на окраину. | Мы переплачиваем за расположение. | Я предпочитаю светлую комнату."
+              explain: "Mi empresa se trasladó a las afueras. — Моя фирма переехала на окраину."
+              noaudio:
+                q: "Что значит «Mi empresa se trasladó a las afueras»?"
+                options: "Моя фирма переехала на окраину. | Мы переплачиваем за расположение. | Я предпочитаю светлую комнату."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Спальня маленькая, зато терраса просторная. El dormitorio es pequeño, pero la terraza es ___."
+              a: "amplia | espaciosa | grande"
+              format: "одно слово, начинается на «a…»"
+              explain: "El dormitorio es pequeño, pero la terraza es amplia. — Спальня маленькая, зато терраса просторная."
+            - q: "Сдаю квартиру без мебели. Alquilo un piso sin ___."
+              a: amueblar
+              format: "одно слово, начинается на «a…»"
+              explain: "Alquilo un piso sin amueblar. — Сдаю квартиру без мебели."
+            - q: "Кот опрокинул вазу. El gato ha tirado el ___."
+              a: florero
+              format: "одно слово, начинается на «f…»"
+              explain: "El gato ha tirado el florero. — Кот опрокинул вазу."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Pagamos más por la ubicación."
+              ru: "Мы переплачиваем за расположение."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "В квартире есть все удобства. El piso tiene todas las ___."
+              a: comodidades
+              format: "одно слово, начинается на «c…»"
+              explain: "El piso tiene todas las comodidades. — В квартире есть все удобства."
+            - q: "Я предпочитаю светлую комнату. Prefiero una habitación bien ___."
+              a: iluminada
+              format: "одно слово, начинается на «i…»"
+              explain: "Prefiero una habitación bien iluminada. — Я предпочитаю светлую комнату."
+            - q: "Гроза причинила большой ущерб. La tormenta causó muchos ___."
+              a: "daños"
+              format: "одно слово, начинается на «d…»"
+              explain: "La tormenta causó muchos daños. — Гроза причинила большой ущерб."
+            - q: "Хоть бы завтра было солнце! ¡___ haga sol mañana!"
+              a: "Ojalá"
+              format: "одно слово, начинается на «o…»"
+              explain: "¡Ojalá haga sol mañana! — Хоть бы завтра было солнце!"
+
+  - id: bici
+    kind: reading
+    title: "Ciclista, este texto es para ti"
+    goal: "прочитать памятку и понять, что можно и чего нельзя"
+    version: 2
+    allow:
+      - el
+      - ciclista
+      - ciclistas
+      - carril
+      - bici
+      - avisar
+      - "peatón"
+      - peatones
+      - timbre
+      - timbres
+      - auricular
+      - auriculares
+      - casco
+      - cascos
+      - asustar
+      - la
+      - paloma
+      - palomas
+      - lectura
+      - lecturas
+      - "sonreír"
+      - pedalear
+      - oscuro
+      - oscuros
+      - oscura
+      - oscuras
+      - querido
+      - queridos
+      - querida
+      - queridas
+      - paciencia
+      - "mantén"
+      - deprisa
+      - velocidad
+      - autor
+      - "romántico"
+      - acera
+      - da
+      - asustes
+      - "sonríe"
+    vocab:
+      - "🚦 el límite [ли́митэ] — предел, ограничение :: El límite es de treinta por hora. — Ограничение — тридцать в час."
+      - "❗️ obligatorio/a [облигато́рьо, облигато́рья] — обязательный :: El casco es obligatorio. — Шлем обязателен."
+      - "🚫 saltarse [сальта́рсэ] — пропустить; проехать (на красный) {forms: [se saltó, te saltes, saltarse]} :: Se saltó un semáforo en rojo. — Он проехал на красный."
+      - "📏 la distancia [диста́нθья] — расстояние, дистанция :: ¿Qué distancia hay hasta Toledo? — Какое расстояние до Толедо?"
+    blocks:
+      - "После третьего урока Диего купил велосипед. Мэрия выдаёт велосипедистам такую памятку."
+      - learn: ["el límite", "obligatorio/a", saltarse, "la distancia"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs:
+            - "el límite — предел, ограничение"
+            - "obligatorio/a — обязательный"
+            - "saltarse — пропустить; проехать (на красный)"
+            - "la distancia — расстояние, дистанция"
+      - reading:
+          id: norma
+          title: "Diez minutos para leer, muchos años para pedalear"
+          text: |
+            Querido ciclista: la ciudad también es tuya. Pero no solo tuya. Por eso te pedimos dos minutos de lectura.
+
+            **En la calle.** Ve por el carril bici. Si no hay, ve por la calle, a la derecha, pero no vayas por la acera: la acera es de los peatones, de los niños y de los perros. **No te saltes** los semáforos. El rojo es rojo también para las bicis. Deja siempre un metro y medio de **distancia** con los coches aparcados: las puertas se abren sin avisar.
+
+            **De noche.** La luz es **obligatoria**: blanca delante, roja detrás. No lleves ropa oscura. «Yo te veo» no quiere decir «tú me ves».
+
+            **En los parques.** El **límite** es de diez kilómetros por hora. No asustes a las palomas; a los abuelos, tampoco. Toca el timbre, sonríe y da las gracias.
+
+            **Y siempre.** No uses el móvil, no escuches música con los dos auriculares y no lleves a tu novia delante. En las películas queda muy bonito. En Urgencias, no tanto.
+          translation: |
+            Дорогой велосипедист! Город и твой тоже. Но не только твой. Поэтому просим две минуты на чтение.
+
+            На улице. Езжай по велодорожке. Если её нет — по дороге, справа, но не по тротуару: тротуар для пешеходов, детей и собак. Не проезжай на красный. Красный — красный и для велосипедов. Всегда держи полтора метра дистанции от припаркованных машин: двери открываются без предупреждения.
+
+            Ночью. Свет обязателен: белый спереди, красный сзади. Не носи тёмную одежду. «Я тебя вижу» не значит «ты меня видишь».
+
+            В парках. Предел — десять километров в час. Не пугай голубей и дедушек тоже. Позвони в звонок, улыбнись и поблагодари.
+
+            И всегда. Не пользуйся телефоном, не слушай музыку в обоих наушниках и не вози девушку на раме. В кино это красиво. В травмопункте — не очень.
+      - table:
+          title: "Слова к памятке"
+          rows:
+            - ["el ciclista", "велосипедист"]
+            - ["el carril bici", "велодорожка"]
+            - [avisar, "предупреждать"]
+            - ["el peatón", "пешеход"]
+            - ["el timbre", "звонок"]
+            - ["el auricular", "наушник"]
+            - ["el casco", "шлем"]
+            - [asustar, "пугать"]
+            - ["la paloma", "голубь"]
+            - ["la lectura", "чтение"]
+            - ["sonreír", "улыбаться"]
+            - [pedalear, "крутить педали"]
+            - ["oscuro/a", "тёмный"]
+            - ["querido/a", "дорогой"]
+      - choose:
+          title: "Что можно и чего нельзя?"
+          source: norma
+          skill: calle_vocab
+          items:
+            - q: "¿Por dónde va el ciclista si no hay carril bici?"
+              options: "Por la calle, a la derecha. | Por la acera. | Por el parque."
+              explain: "Si no hay, ve por la calle, a la derecha."
+            - q: "¿Por qué hay que dejar un metro y medio?"
+              options: "Alguien puede abrir una puerta. | Los coches salen muy deprisa. | Hay peatones."
+              explain: "Las puertas se abren sin avisar."
+            - q: "¿Qué es obligatorio por la noche?"
+              options: "Llevar luz. | Llevar casco rojo. | Ir por la acera."
+              explain: "La luz es obligatoria."
+            - q: "¿A qué velocidad se puede ir por el parque?"
+              options: "A diez por hora o menos. | A treinta por hora. | No se puede ir en bici."
+              explain: "El límite es de diez kilómetros por hora."
+            - q: "¿Qué piensa el autor de llevar a la novia delante?"
+              options: "Es romántico, pero peligroso. | Es obligatorio en las películas. | Es muy cómodo."
+              explain: "En las películas queda muy bonito. En Urgencias, no tanto."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "У моего терпения есть предел. Mi paciencia tiene un ___."
+              a: "límite"
+              format: "одно слово"
+              explain: "Mi paciencia tiene un límite. — У моего терпения есть предел."
+            - q: "Собрание необязательное. La reunión no es ___."
+              a: obligatoria
+              format: "одно слово"
+              explain: "La reunión no es obligatoria. — Собрание необязательное."
+            - q: "Не пропускай завтрак. No ___ el desayuno."
+              a: "te saltes"
+              format: "выражение: 2 слова"
+              explain: "No te saltes el desayuno. — Не пропускай завтрак."
+            - q: "Держи дистанцию. Mantén la ___."
+              a: distancia
+              format: "одно слово"
+              explain: "Mantén la distancia. — Держи дистанцию."
+      - write:
+          title: "Как в памятке"
+          free: true
+          skill: no_corras
+          rule: none
+          format: "no + …"
+          items:
+            - q: "Нельзя ехать по тротуару. (ir, tú) → ___ por la acera."
+              a: "No vayas"
+              explain: "Ir → vayas."
+            - q: "Нельзя пользоваться телефоном. (usar, tú) → ___ el móvil."
+              a: "No uses"
+              explain: "Usar → uses."
+      - choose:
+          title: "Послушайте"
+          free: true
+          skill: no_corras
+          rule: none
+          items:
+            - say: "No lleves ropa oscura."
+              options: "Не носи тёмную одежду. | Ты не носишь тёмное. | Носи что-нибудь тёмное."
+              explain: "No lleves — запрет."
+              noaudio:
+                q: "Что значит «No lleves ropa oscura»?"
+                options: "Не носи тёмную одежду. | Ты не носишь тёмное. | Носи что-нибудь тёмное."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "No te saltes el desayuno."
+              ru: "Не пропускай завтрак."
+
+  - id: vocab_normas
+    kind: vocab
+    title: "Una multa de recuerdo"
+    goal: "объяснить, за что вас оштрафовали"
+    version: 2
+    allow: ["cinturón", precavido, muerde, peligro, "camión", paso, peatones, conductora, "sé", cuidado, deprisa, mitad, acera, sirve, vale, excusa, luces, el, la, hace, hecho, fijarse, "fijé"]
+    vocab:
+      - "🧾 la multa [му́льта] — штраф :: Me han puesto una multa. — Мне выписали штраф."
+      - "👮 multar [мульта́р] — штрафовать :: Multan a los que aparcan en la acera. — Штрафуют тех, кто паркуется на тротуаре."
+      - "🛡 la seguridad [сэгурида́д] — безопасность :: Es por su seguridad. — Это ради вашей безопасности."
+      - "🦉 prudente [прудэ́нтэ] — осторожный, благоразумный :: Es una conductora muy prudente. — Она очень осторожный водитель."
+      - "📢 advertir [адбэрти́р] — предупреждать {note: \"Чередование: advierto, advirtió.\"} :: Te advierto que muerde. — Предупреждаю: он кусается."
+      - "🚧 impedir [импэди́р] — мешать, препятствовать {note: \"Чередование: impido, impide.\"} :: Un camión impide el paso. — Грузовик загораживает проезд."
+      - "🔍 fijarse en [фиха́рсэ эн] — обратить внимание на {forms: [fíjate en, me fijé en, te fijes en, fija, fijaba, fijabais, fijaban, fijabas, fijad, fijado, fijamos, fijan, fijando, fijaron, fijaría, fijaríais, fijaríamos, fijarían, fijarías, fijas, fijaste, fijasteis, fije, fijen, fijo, fijábamos, fijáis, fijé, fijó]} :: Fíjate en ese letrero. — Обрати внимание на ту табличку."
+      - "🎯 directamente [дирэктамэ́нтэ] — прямо, напрямую :: Fue directamente a casa. — Он пошёл прямо домой."
+    blocks:
+      - "Диего вернулся к машине. Под дворником — бумажка. Это не реклама пиццы."
+      - learn: ["la multa", multar, "la seguridad", prudente]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["la multa — штраф", "multar — штрафовать", "la seguridad — безопасность", "prudente — осторожный, благоразумный"]
+      - learn: [advertir, impedir, "fijarse en", directamente]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Nos ___ del peligro. — Нас предупредили об опасности."
+              options: "advirtieron | impide | multaron"
+              explain: "advertir — предупреждать."
+            - q: "Nadie te lo ___. — Никто тебе не мешает."
+              options: "impide | advirtieron | multaron"
+              explain: "impedir — мешать, препятствовать."
+            - q: "No me ___ en la hora. — Я не обратил внимания на время."
+              options: "fijé | multaron | impide"
+              explain: "fijarse en — обратить внимание на."
+            - q: "Habla ___ con el jefe. — Поговори напрямую с начальником."
+              options: "directamente | prudente | fijé"
+              explain: "directamente — прямо, напрямую."
+      - dialogue:
+          id: multa
+          title: "Разговор с полицейской"
+          lines:
+            - "Policía: Buenas tardes. ¿Es suyo este coche? | Добрый день. Это ваша машина?"
+            - "Diego: Depende. ¿Qué ha hecho? | Смотря по обстоятельствам. Что она натворила?"
+            - "Policía: Está en la acera. Impide el paso a los peatones. | Стоит на тротуаре. Мешает пешеходам."
+            - "Diego: No me fijé en el letrero. | Я не обратил внимания на табличку."
+            - "Policía: Hay tres letreros. Y uno está encima de su coche. | Табличек три. Одна прямо над вашей машиной."
+            - "Diego: ¿No puede advertirme y ya está? Soy muy prudente. | А нельзя просто предупредить? Я очень осторожный."
+            - "Policía: Le advierto: son noventa euros. | Предупреждаю: девяносто евро."
+            - "Diego: ¿Y si pago directamente hoy? | А если заплатить прямо сегодня?"
+            - "Policía: Cuarenta y cinco. Y no aparque más aquí. | Сорок пять. И больше здесь не паркуйтесь."
+      - choose:
+          title: "Почему штраф?"
+          source: multa
+          skill: calle_vocab
+          items:
+            - q: "¿Qué problema hay con el coche?"
+              options: "No deja pasar a la gente. | No tiene luces. | Va muy deprisa."
+              explain: "Impide el paso a los peatones."
+            - q: "¿Por qué no vale la excusa de Diego?"
+              options: "Hay tres letreros. | No hay letreros. | El coche no es suyo."
+              explain: "Hay tres letreros. Y uno está encima de su coche."
+            - q: "¿Cuánto paga si lo hace hoy?"
+              options: "La mitad. | Noventa euros. | Nada."
+              explain: "Noventa → cuarenta y cinco."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Он заплатил штраф двести евро. Pagó una ___ de doscientos euros."
+              a: multa
+              format: "одно слово"
+              explain: "Pagó una multa de doscientos euros. — Он заплатил штраф двести евро."
+            - q: "Его оштрафовали дважды за день. Lo ___ dos veces en un día."
+              a: multaron
+              format: "одно слово"
+              explain: "Lo multaron dos veces en un día. — Его оштрафовали дважды за день."
+            - q: "Нас предупредили об опасности. Nos ___ del peligro."
+              a: advirtieron
+              format: "одно слово"
+              explain: "Nos advirtieron del peligro. — Нас предупредили об опасности."
+            - q: "Я не обратил внимания на время. No me ___ en la hora."
+              a: "fijé"
+              format: "одно слово"
+              explain: "No me fijé en la hora. — Я не обратил внимания на время."
+      - write:
+          title: "По-другому"
+          free: true
+          skill: calle_vocab
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Conduce con mucho cuidado: es muy ___."
+              a: prudente
+              explain: "Осторожный — prudente."
+            - q: "Tuvo que pagar porque aparcó mal: le pusieron una ___."
+              a: multa
+              explain: "Штраф — la multa."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Un camión impide el paso."
+              options: "Грузовик загораживает проезд. | Грузовик ждёт на площади. | Грузовик помогает нам переехать."
+              explain: "Un camión impide el paso. — Грузовик загораживает проезд."
+              noaudio:
+                q: "Что значит «Un camión impide el paso»?"
+                options: "Грузовик загораживает проезд. | Грузовик ждёт на площади. | Грузовик помогает нам переехать."
+            - say: "Habla directamente con el jefe."
+              options: "Поговори напрямую с начальником. | Начальник хочет поговорить с тобой. | Не говори об этом начальнику."
+              explain: "Habla directamente con el jefe. — Поговори напрямую с начальником."
+              noaudio:
+                q: "Что значит «Habla directamente con el jefe»?"
+                options: "Поговори напрямую с начальником. | Начальник хочет поговорить с тобой. | Не говори об этом начальнику."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Es por su seguridad."
+              ru: "Это ради вашей безопасности."
+
+  - id: escucha_calle
+    kind: practice
+    supplemental: true
+    title: "На слух · Улица и правила"
+    goal: "узнать на слух слова об улице, правилах и штрафах"
+    version: 2
+    allow: [acera, el, la, flecha, "cinturón", peligro, "sé", a, de, en, con, zona, los]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Sé prudente: hay niebla."
+              options: "Будь осторожен: туман. | На тротуаре стоят мотоциклы. | Никто тебе не мешает."
+              explain: "Sé prudente: hay niebla. — Будь осторожен: туман."
+              noaudio:
+                q: "Что значит «Sé prudente: hay niebla»?"
+                options: "Будь осторожен: туман. | На тротуаре стоят мотоциклы. | Никто тебе не мешает."
+            - say: "Hay motos aparcadas en la acera."
+              options: "На тротуаре стоят мотоциклы. | Нас предупредили об опасности. | Горожане просят больше парков."
+              explain: "Hay motos aparcadas en la acera. — На тротуаре стоят мотоциклы."
+              noaudio:
+                q: "Что значит «Hay motos aparcadas en la acera»?"
+                options: "На тротуаре стоят мотоциклы. | Нас предупредили об опасности. | Горожане просят больше парков."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "El cinturón de seguridad es obligatorio."
+              q: "El cinturón de ___ es obligatorio."
+              a: seguridad
+              format: "одно слово"
+              noaudio:
+                q: "Ремень безопасности обязателен. El cinturón de ___ es obligatorio."
+                a: seguridad
+                format: "одно слово"
+              explain: "El cinturón de seguridad es obligatorio. — Ремень безопасности обязателен."
+            - say: "No veo el letrero de la calle."
+              q: "No veo el ___ de la calle."
+              a: letrero
+              format: "одно слово"
+              noaudio:
+                q: "Не вижу таблички с названием улицы. No veo el ___ de la calle."
+                a: letrero
+                format: "одно слово"
+              explain: "No veo el letrero de la calle. — Не вижу таблички с названием улицы."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "La flecha señala la salida."
+              q: "Какое слово прозвучало?"
+              options: "señala | impide | prudente"
+              noaudio:
+                q: "Стрелка указывает на выход. La flecha ___ la salida."
+                options: "señala | impide | prudente"
+              explain: "La flecha señala la salida. — Стрелка указывает на выход."
+            - say: "Están pintando la fachada."
+              q: "Какое слово прозвучало?"
+              options: "fachada | letrero | callejón"
+              noaudio:
+                q: "Фасад красят. Están pintando la ___."
+                options: "fachada | letrero | callejón"
+              explain: "Están pintando la fachada. — Фасад красят."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Nadie te lo impide."
+              options: "Никто тебе не мешает. | На тротуаре стоят мотоциклы. | Стрелка указывает на выход."
+              explain: "Nadie te lo impide. — Никто тебе не мешает."
+              noaudio:
+                q: "Что значит «Nadie te lo impide»?"
+                options: "Никто тебе не мешает. | На тротуаре стоят мотоциклы. | Стрелка указывает на выход."
+            - say: "Los ciudadanos piden más parques."
+              options: "Горожане просят больше парков. | На тротуаре стоят мотоциклы. | Это очень тихий жилой район."
+              explain: "Los ciudadanos piden más parques. — Горожане просят больше парков."
+              noaudio:
+                q: "Что значит «Los ciudadanos piden más parques»?"
+                options: "Горожане просят больше парков. | На тротуаре стоят мотоциклы. | Это очень тихий жилой район."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Nos advirtieron del peligro."
+              q: "Nos ___ del peligro."
+              a: advirtieron
+              format: "одно слово"
+              noaudio:
+                q: "Нас предупредили об опасности. Nos ___ del peligro."
+                a: advirtieron
+                format: "одно слово"
+              explain: "Nos advirtieron del peligro. — Нас предупредили об опасности."
+            - say: "Es una zona residencial muy tranquila."
+              q: "Es una ___ muy tranquila."
+              a: "zona residencial"
+              format: "выражение: 2 слова"
+              noaudio:
+                q: "Это очень тихий жилой район. Es una ___ muy tranquila."
+                a: "zona residencial | zona"
+                format: "выражение: 2 слова"
+              explain: "Es una zona residencial muy tranquila. — Это очень тихий жилой район."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Señaló la casa con el dedo."
+              a: "Señaló la casa con el dedo"
+              explain: "Señaló la casa con el dedo. — Он показал на дом пальцем."
+              noaudio:
+                q: "Напишите по-испански: «Он показал на дом пальцем»."
+                a: "Señaló la casa con el dedo"
+            - say: "El bar está en un callejón."
+              a: "El bar está en un callejón"
+              explain: "El bar está en un callejón. — Бар находится в переулке."
+              noaudio:
+                q: "Напишите по-испански: «Бар находится в переулке»."
+                a: "El bar está en un callejón"
+
+  - id: repaso_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · рвать · ребро"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [el, a, de, en, destruyen]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Estoy a régimen desde el lunes."
+              options: "Я на диете с понедельника. | На верхней полке стоят бокалы. | Мы разбили половину посуды."
+              explain: "Estoy a régimen desde el lunes. — Я на диете с понедельника."
+              noaudio:
+                q: "Что значит «Estoy a régimen desde el lunes»?"
+                options: "Я на диете с понедельника. | На верхней полке стоят бокалы. | Мы разбили половину посуды."
+            - say: "Fuimos a Urgencias a las tres."
+              options: "Мы поехали в травмопункт в три часа. | Мы разбили половину посуды. | Теперь в деревне есть водопровод."
+              explain: "Fuimos a Urgencias a las tres. — Мы поехали в травмопункт в три часа."
+              noaudio:
+                q: "Что значит «Fuimos a Urgencias a las tres»?"
+                options: "Мы поехали в травмопункт в три часа. | Мы разбили половину посуды. | Теперь в деревне есть водопровод."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Мы разбили половину посуды. Hemos roto media ___."
+              a: vajilla
+              format: "одно слово, начинается на «v…»"
+              explain: "Hemos roto media vajilla. — Мы разбили половину посуды."
+            - q: "Он меняет простыни каждую неделю. Cambia las ___ cada semana."
+              a: "sábanas"
+              format: "одно слово, начинается на «s…»"
+              explain: "Cambia las sábanas cada semana. — Он меняет простыни каждую неделю."
+            - q: "Его дважды вырвало. Ha ___ dos veces."
+              a: vomitado
+              format: "одно слово, начинается на «v…»"
+              explain: "Ha vomitado dos veces. — Его дважды вырвало."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Ahora el pueblo ya tiene agua corriente."
+              ru: "Теперь в деревне есть водопровод."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Наркотики разрушают семьи. Las ___ destruyen familias."
+              a: drogas
+              format: "одно слово, начинается на «d…»"
+              explain: "Las drogas destruyen familias. — Наркотики разрушают семьи."
+            - q: "Он сломал ребро. Se ha roto una ___."
+              a: costilla
+              format: "одно слово, начинается на «c…»"
+              explain: "Se ha roto una costilla. — Он сломал ребро."
+            - q: "У нас собственный сад. Tenemos un jardín ___."
+              a: privado
+              format: "одно слово, начинается на «p…»"
+              explain: "Tenemos un jardín privado. — У нас собственный сад."
+            - q: "На верхней полке стоят бокалы. En el ___ de arriba hay copas."
+              a: estante
+              format: "одно слово, начинается на «e…»"
+              explain: "En el estante de arriba hay copas. — На верхней полке стоят бокалы."
+
+  - id: no_me_lo_digas
+    kind: grammar
+    title: "No me lo digas"
+    goal: "запретить с двумя местоимениями и чередованием"
+    version: 2
+    allow: [el, dar, la, das, des]
+    blocks:
+      - table:
+          id: cambios
+          title: "Чередование остаётся на месте"
+          rows:
+            - [cerrar, "no c**ie**rres → no cerréis"]
+            - [volver, "no v**ue**lvas → no volváis"]
+            - [pedir, "no p**i**das → no p**i**dáis"]
+            - [seguir, "no s**i**gas → no s**i**gáis"]
+            - [dormir, "no d**ue**rmas → no d**u**rmáis"]
+      - note:
+          id: ir_cambia
+          text: "У **-ar** и **-er** корень меняется там же, где в настоящем: _cierras → no cierres_, но _cerráis → no cerréis_. У глаголов на **-ir** корень меняется **и у vosotros**: _no p**i**dáis, no d**u**rmáis, no m**i**ntáis_."
+      - write:
+          title: "Впишите запрет"
+          skill: no_me_lo_digas
+          rule: cambios
+          format: "одно слово"
+          items:
+            - q: "No (cerrar, tú) ___ la puerta."
+              a: cierres
+              explain: "Cerrar → cierras → cierres."
+            - q: "No (volver, tú) ___ tarde."
+              a: vuelvas
+              explain: "Volver → vuelves → vuelvas."
+            - q: "No (pedir, vosotros) ___ más postres."
+              a: "pidáis"
+              explain: "-ir: i и у vosotros."
+            - q: "No (seguir, usted) ___ recto."
+              a: siga
+              explain: "Seguir → sigo → siga."
+            - q: "No (mentir, tú) ___."
+              a: mientas
+              explain: "Mentir → mientes → mientas."
+      - examples:
+          title: "Два коротких слова"
+          items:
+            - "Dí**melo**. → No **me lo** digas. — Скажи мне. → Не говори мне."
+            - "Dá**sela**. → No **se la** des. — Дай её ему. → Не давай её ему."
+            - "Cuénta**noslo**. → No **nos lo** cuentes. — Расскажи нам. → Не рассказывай нам."
+      - note:
+          id: orden
+          text: "Порядок тот же — сначала «кому», потом «что», — но оба слова стоят **перед** глаголом и отдельно."
+      - choose:
+          title: "Выберите запрет"
+          skill: no_me_lo_digas
+          rule: orden
+          items:
+            - q: "Préstaselo. →"
+              options: "No se lo prestes. | No préstaselo. | No lo se prestes."
+              explain: "Se lo — перед глаголом."
+            - q: "Dímelo. →"
+              options: "No me lo digas. | No me lo dices. | No digas melo."
+              explain: "Me lo + digas."
+            - q: "Enséñasela. →"
+              options: "No se la enseñes. | No la se enseñes. | No se la enseñas."
+              explain: "Se la + enseñes."
+      - write:
+          title: "Наоборот"
+          skill: no_me_lo_digas
+          rule: orden
+          format: "no + …"
+          items:
+            - q: "Dámelo. → ___"
+              a: "No me lo des"
+              explain: "Dar → des."
+            - q: "Cómpraselo. → ___"
+              a: "No se lo compres"
+              explain: "Comprar → compres."
+            - q: "Repítelo. → ___"
+              a: "No lo repitas"
+              explain: "Repetir → repitas."
+      - choose:
+          title: "Послушайте"
+          skill: no_me_lo_digas
+          rule: orden
+          items:
+            - say: "No se lo cuentes a nadie."
+              options: "Никому этого не рассказывай. | Ты никому этого не расскажешь? | Расскажи это всем."
+              explain: "No se lo cuentes — запрет."
+              noaudio:
+                q: "Что значит «No se lo cuentes a nadie»?"
+                options: "Никому этого не рассказывай. | Ты никому этого не расскажешь? | Расскажи это всем."
+            - say: "No os durmáis en el cine."
+              options: "Не засните в кино. | Вы не спите в кино. | Они уснули в кино."
+              explain: "No os durmáis — vosotros."
+              noaudio:
+                q: "Что значит «No os durmáis en el cine»?"
+                options: "Не засните в кино. | Вы не спите в кино. | Они уснули в кино."
+      - build:
+          title: "Соберите фразу"
+          skill: no_me_lo_digas
+          rule: orden
+          items:
+            - es: "No me lo digas dos veces."
+              ru: "Не говори мне это дважды."
+              extra: [dices]
+            - es: "No se la dejes a tu hermano."
+              ru: "Не одалживай её своему брату."
+              extra: [dejas]
+      - compose:
+          title: "Секрет"
+          skill: no_me_lo_digas
+          rule: orden
+          items:
+            - q: "Вы доверяете другу секрет: готовите сюрприз общей подруге. Напишите три запрета."
+              format: "No se lo… No…"
+              words: [8, 45]
+              sentences: 3
+              checks:
+                - label: "запрет с местоимением"
+                  re: "\\bno (se|me|te|le|lo|la) (lo |la |los |las )?\\w+(es|as)\\b"
+              sample: "Es un secreto: no se lo digas a Lucía. No la llames hoy, porque te va a preguntar. Si pregunta, no te rías. Y no te comas la tarta: es para ella."
+              sample_ru: "Это секрет: не говори Лусии. Не звони ей сегодня, она станет спрашивать. Если спросит, не смейся. И не съешь торт: он для неё."
+
+  - id: vocab_camino
+    kind: vocab
+    title: "No tiene pérdida"
+    goal: "объяснить дорогу так, чтобы дошли"
+    version: 2
+    allow: [puente, mancha, ovejas, gasolinera, servilleta, vuelta, dibujo, mitad, dura, el, la, da]
+    vocab:
+      - "🧭 no tiene pérdida [но тье́нэ пэ́рдида] — не заблудишься {forms: [no tiene pérdida]} :: Sigue recto, no tiene pérdida. — Иди прямо, не заблудишься."
+      - "🛣 camino de [ками́но дэ] — по дороге в, на пути к :: La vi camino de casa. — Я видел её по дороге домой."
+      - "⏳ a mitad de camino [а мита́д дэ ками́но] — на полпути :: Empezó a llover a mitad de camino. — На полпути начался дождь."
+      - "🌍 por todas partes [пор то́дас па́ртэс] — повсюду :: Hay turistas por todas partes. — Повсюду туристы."
+      - "🕳 en ninguna parte [эн нингу́на па́ртэ] — нигде {forms: [en ninguna parte, ninguna parte]} :: No lo encuentro en ninguna parte. — Нигде не могу его найти."
+      - "🚌 el trayecto [трайе́кто] — путь, маршрут :: El trayecto dura una hora. — Дорога занимает час."
+      - "⛰ la subida [суби́да] — подъём :: La subida es muy dura. — Подъём очень тяжёлый."
+      - "🛷 la bajada [баха́да] — спуск :: En la bajada, frena. — На спуске тормози."
+    blocks:
+      - "Диего едет к Ли в гости. Адрес — на салфетке, рисунок — руки Ли."
+      - learn: ["no tiene pérdida", "camino de", "a mitad de camino", "por todas partes"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Es la segunda calle: ___. — Вторая улица: мимо не пройдёшь."
+              options: "no tiene pérdida | camino de | por todas partes"
+              explain: "no tiene pérdida — не заблудишься."
+            - q: "Compré pan ___ la oficina. — Я купил хлеб по дороге на работу."
+              options: "camino de | no tiene pérdida | por todas partes"
+              explain: "camino de — по дороге в, на пути к."
+            - q: "Nos encontramos ___. — Мы встретились на полпути."
+              options: "a mitad de camino | camino de | no tiene pérdida"
+              explain: "a mitad de camino — на полпути."
+            - q: "He buscado las llaves ___. — Я искал ключи повсюду."
+              options: "por todas partes | a mitad de camino | no tiene pérdida"
+              explain: "por todas partes — повсюду."
+      - learn: ["en ninguna parte", "el trayecto", "la subida", "la bajada"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["en ninguna parte — нигде", "el trayecto — путь, маршрут", "la subida — подъём", "la bajada — спуск"]
+      - dialogue:
+          id: mapa
+          title: "Салфетка Ли"
+          lines:
+            - "Diego: Li, estoy camino de tu casa, pero no veo el puente. | Ли, я еду к тебе, но моста не вижу."
+            - "Li: ¿Qué puente? Eso es una servilleta. Es una mancha de café. | Какой мост? Это же салфетка. Там пятно от кофе."
+            - "Diego: ¡Llevo media hora buscándolo por todas partes! | Я полчаса ищу его повсюду!"
+            - "Li: ¿Dónde estás? | Ты где?"
+            - "Diego: En una subida muy larga. Hay ovejas. | На очень длинном подъёме. Тут овцы."
+            - "Li: ¿Ovejas? Da la vuelta. No sigas por ahí. | Овцы? Разворачивайся. Дальше не езжай."
+            - "Diego: ¿Y luego? | А потом?"
+            - "Li: Baja, y a mitad de camino hay una gasolinera. Yo vivo enfrente. No tiene pérdida. | Спускайся, на полпути будет заправка. Я живу напротив. Не заблудишься."
+            - "Diego: Eso dijiste la última vez. | Ты и в прошлый раз так сказала."
+      - choose:
+          title: "Где Диего?"
+          source: mapa
+          skill: calle_vocab
+          items:
+            - q: "¿Qué era el «puente» del dibujo?"
+              options: "Una mancha. | Una gasolinera. | Una calle."
+              explain: "Es una mancha de café."
+            - q: "¿Dónde está Diego?"
+              options: "Fuera de la ciudad. | Delante de la casa de Li. | En un puente."
+              explain: "En una subida muy larga. Hay ovejas."
+            - q: "¿Dónde vive Li?"
+              options: "Enfrente de una gasolinera. | Al lado del puente. | Cerca de las ovejas."
+              explain: "Hay una gasolinera. Yo vivo enfrente."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Мы встретились на полпути. Nos encontramos ___."
+              a: "a mitad de camino | a medio camino"
+              format: "выражение: 4 слова"
+              explain: "Nos encontramos a mitad de camino. — Мы встретились на полпути."
+            - q: "Я искал ключи повсюду. He buscado las llaves ___."
+              a: "por todas partes | en todas partes"
+              format: "выражение: 3 слова"
+              explain: "He buscado las llaves por todas partes. — Я искал ключи повсюду."
+            - q: "Я читаю по дороге. Leo durante el ___."
+              a: "trayecto | viaje"
+              format: "одно слово"
+              explain: "Leo durante el trayecto. — Я читаю по дороге."
+            - q: "Рост цен огромный. La ___ de los precios es enorme."
+              a: subida
+              format: "одно слово"
+              explain: "La subida de los precios es enorme. — Рост цен огромный."
+      - write:
+          title: "Скажите иначе"
+          free: true
+          skill: calle_vocab
+          rule: none
+          format: "выражение"
+          items:
+            - q: "No está aquí ni allí: no está en ___ parte."
+              a: ninguna
+              explain: "En ninguna parte — нигде."
+            - q: "Lo vi cuando iba a casa: lo vi ___ de casa."
+              a: camino
+              explain: "Camino de casa — по дороге домой."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Compré pan camino de la oficina."
+              options: "Я купил хлеб по дороге на работу. | По дороге домой я купил хлеб и молоко. | Я забыл хлеб в офисе."
+              explain: "Compré pan camino de la oficina. — Я купил хлеб по дороге на работу."
+              noaudio:
+                q: "Что значит «Compré pan camino de la oficina»?"
+                options: "Я купил хлеб по дороге на работу. | По дороге домой я купил хлеб и молоко. | Я забыл хлеб в офисе."
+            - say: "Empezó a llover a mitad de camino."
+              options: "На полпути начался дождь. | Дождь закончился на полпути. | Дождь шёл всю дорогу."
+              explain: "Empezó a llover a mitad de camino. — На полпути начался дождь."
+              noaudio:
+                q: "Что значит «Empezó a llover a mitad de camino»?"
+                options: "На полпути начался дождь. | Дождь закончился на полпути. | Дождь шёл всю дорогу."
+            - say: "La subida de los precios es enorme."
+              options: "Рост цен огромный. | Цены немного упали. | Подъём занял весь день."
+              explain: "La subida de los precios es enorme. — Рост цен огромный."
+              noaudio:
+                q: "Что значит «La subida de los precios es enorme»?"
+                options: "Рост цен огромный. | Цены немного упали. | Подъём занял весь день."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Sigue recto, no tiene pérdida."
+              ru: "Иди прямо, не заблудишься."
+
+  - id: repaso_3
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · глухой · лечение"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [el, la, dura, a, de, en, los, nariz]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "He comprado ropa de cama nueva."
+              options: "Я купил новое постельное бельё. | У тебя идёт кровь из носа. | Немедленно вызовите врача."
+              explain: "He comprado ropa de cama nueva. — Я купил новое постельное бельё."
+              noaudio:
+                q: "Что значит «He comprado ropa de cama nueva»?"
+                options: "Я купил новое постельное бельё. | У тебя идёт кровь из носа. | Немедленно вызовите врача."
+            - say: "Tengo la tensión alta."
+              options: "У меня высокое давление. | Дедушка немного глухой. | В мансарду не ходит лифт."
+              explain: "Tengo la tensión alta. — У меня высокое давление."
+              noaudio:
+                q: "Что значит «Tengo la tensión alta»?"
+                options: "У меня высокое давление. | Дедушка немного глухой. | В мансарду не ходит лифт."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "У тебя идёт кровь из носа. Te ___ la nariz."
+              a: sangra
+              format: "одно слово, начинается на «s…»"
+              explain: "Te sangra la nariz. — У тебя идёт кровь из носа."
+            - q: "Немедленно вызовите врача. Llame ___ a un médico."
+              a: inmediatamente
+              format: "одно слово, начинается на «i…»"
+              explain: "Llame inmediatamente a un médico. — Немедленно вызовите врача."
+            - q: "Дедушка немного глухой. Mi abuelo está un poco ___."
+              a: sordo
+              format: "одно слово, начинается на «s…»"
+              explain: "Mi abuelo está un poco sordo. — Дедушка немного глухой."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Los niños corren por el corredor."
+              ru: "Дети бегают по коридору."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "На Рождество мы все толстеем. En Navidad todos ___."
+              a: engordamos
+              format: "одно слово, начинается на «e…»"
+              explain: "En Navidad todos engordamos. — На Рождество мы все толстеем."
+            - q: "Лечение длится две недели. El ___ dura dos semanas."
+              a: tratamiento
+              format: "одно слово, начинается на «t…»"
+              explain: "El tratamiento dura dos semanas. — Лечение длится две недели."
+            - q: "В мансарду не ходит лифт. El ___ no tiene ascensor."
+              a: "ático"
+              format: "одно слово, начинается на «á…»"
+              explain: "El ático no tiene ascensor. — В мансарду не ходит лифт."
+            - q: "Меня укачивает на кораблях. ___ en los barcos."
+              a: "Me mareo"
+              format: "выражение: 2 слова, начинается на «m…»"
+              explain: "Me mareo en los barcos. — Меня укачивает на кораблях."
+
+  - id: atasco
+    kind: reading
+    title: "Cuatro horas en la M-30"
+    goal: "прочитать рассказ о пробке и понять, почему автор не жалуется"
+    version: 2
+    allow:
+      - merendar
+      - la
+      - rueda
+      - ruedas
+      - el
+      - techo
+      - techos
+      - furgoneta
+      - furgonetas
+      - avanzar
+      - "mecánico"
+      - "mecánicos"
+      - sitio
+      - sitios
+      - "próximo"
+      - "próximos"
+      - "próxima"
+      - "próximas"
+      - evitar
+      - "cometió"
+      - "discutían"
+      - carretera
+      - conductores
+      - barato
+      - evita
+      - cojas
+      - conductor
+      - hacer
+      - atasco
+      - "hacían"
+      - dimos
+      - dio
+      - merendaban
+      - merienda
+      - avanzamos
+    vocab:
+      - "🚙 el atasco [ата́ско] — пробка :: Hay un atasco enorme. — Огромная пробка."
+      - "⏰ las horas punta [о́рас пу́нта] — часы пик :: Evita las horas punta. — Избегай часов пик."
+      - "🛞 pincharse [пинча́рсэ] — проколоться (о шине) {forms: [se nos pinchó, se ha pinchado, pincharse]} :: Se nos pinchó una rueda. — У нас прокололось колесо."
+      - "🔧 el taller [тайе́р] — мастерская :: El coche está en el taller. — Машина в мастерской."
+    blocks:
+      - "Пятница, шесть вечера, кольцевая Мадрида. Рассказывает Диего."
+      - learn: ["el atasco", "las horas punta", pincharse, "el taller"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["el atasco — пробка", "las horas punta — часы пик", "pincharse — проколоться (о шине)", "el taller — мастерская"]
+      - reading:
+          id: m30
+          title: "Mi primer viaje solo"
+          text: |
+            Aprobé el viernes por la mañana. Por la tarde cogí el coche de mi madre para ir a la playa. «No salgas en **horas punta**», me dijo ella. «No te preocupes», le dije yo. Eran las seis.
+
+            A las seis y diez entré en la M-30. A las seis y cuarto me detuve. A las siete seguía allí. El **atasco** llegaba hasta el cielo. Delante de mí, una familia sacó una mesa y empezó a merendar. Detrás, un señor tocaba la guitarra en el techo de su furgoneta.
+
+            A las ocho avanzamos veinte metros y **se me pinchó** una rueda. «¡No te bajes!», gritó alguien. «¡Bájate, que no se mueve nadie!», gritó otro. En dos minutos había cinco personas ayudándome. La señora de la merienda me dio tortilla. El de la guitarra sacó herramientas del maletero. Era Paco.
+
+            —¿También es usted mecánico? —pregunté. —Los fines de semana —dijo. Cambió la rueda en diez minutos. —Lleva la otra al **taller**. Al mío no, está cerrado.
+
+            A las diez, por fin, se movieron los coches. Nadie tenía prisa ya. Nos dimos los teléfonos y nos fuimos cada uno por su lado. No llegué a la playa. Pero el próximo viernes hemos quedado todos a las seis, en el mismo sitio. En otro bar, no: en la M-30.
+          translation: |
+            Я сдал в пятницу утром. А после обеда взял мамину машину, чтобы поехать на пляж. «Не выезжай в часы пик», — сказала она. «Не волнуйся», — сказал я. Было шесть часов.
+
+            В шесть десять я выехал на М-30. В шесть пятнадцать остановился. В семь всё ещё стоял. Пробка тянулась до небес. Передо мной семья достала стол и начала полдничать. Сзади какой-то сеньор играл на гитаре на крыше фургона.
+
+            В восемь мы продвинулись на двадцать метров, и у меня прокололось колесо. «Не выходи!» — крикнул кто-то. «Выходи, всё равно никто не едет!» — крикнул другой. Через две минуты мне помогали пять человек. Сеньора с полдника дала мне тортилью. Тот, что с гитарой, достал из багажника инструменты. Это был Пако.
+
+            — Вы ещё и механик? — спросил я. — По выходным, — сказал он. Он поменял колесо за десять минут. — Второе отвези в мастерскую. Только не в мою, она закрыта.
+
+            В десять машины наконец тронулись. Никто уже не спешил. Мы обменялись телефонами и разъехались. До пляжа я не добрался. Но в следующую пятницу мы все договорились встретиться в шесть, на том же месте. Не в баре: на М-30.
+      - table:
+          title: "Слова к рассказу"
+          rows:
+            - [merendar, "полдничать"]
+            - ["la rueda", "колесо"]
+            - ["el techo", "крыша (машины)"]
+            - ["la furgoneta", "фургон"]
+            - [avanzar, "продвигаться"]
+            - ["el mecánico", "механик"]
+            - ["el sitio", "место"]
+            - ["próximo/a", "следующий"]
+            - [evitar, "избегать"]
+      - choose:
+          title: "Что случилось с Диего?"
+          source: m30
+          skill: calle_vocab
+          items:
+            - q: "¿Qué error cometió Diego?"
+              options: "Salió a la peor hora. | No llevaba dinero. | Se equivocó de carretera."
+              explain: "«No salgas en horas punta»… Eran las seis."
+            - q: "¿Qué hacían los conductores en el atasco?"
+              options: "Merendaban y tocaban música. | Dormían. | Discutían."
+              explain: "Una familia… empezó a merendar… un señor tocaba la guitarra."
+            - q: "¿Quién cambió la rueda?"
+              options: "Paco. | Diego. | La señora de la tortilla."
+              explain: "El de la guitarra sacó herramientas… Era Paco."
+            - q: "¿Adónde tiene que llevar la rueda vieja?"
+              options: "A un taller. | A casa de Paco. | A la playa."
+              explain: "Lleva la otra al taller. Al mío no, está cerrado."
+            - q: "¿Qué van a hacer el próximo viernes?"
+              options: "Verse otra vez en el atasco. | Ir juntos a la playa. | Cenar en un bar."
+              explain: "En otro bar, no: en la M-30."
+      - write:
+          title: "Скажите иначе"
+          free: true
+          skill: no_corras
+          rule: none
+          format: "no + …"
+          items:
+            - q: "Mamá: «Es mejor no salir ahora» → «___ ahora»."
+              a: "No salgas"
+              explain: "Salir → salgas."
+            - q: "Un conductor: «Es mejor no bajarse» → «___». (tú)"
+              a: "No te bajes"
+              explain: "Bajarse → no te bajes."
+      - choose:
+          title: "Послушайте"
+          free: true
+          skill: calle_vocab
+          rule: none
+          items:
+            - say: "No cojas la M-30 en horas punta."
+              options: "Не езди по М-30 в часы пик. | В часы пик на М-30 свободно. | Ты никогда не ездишь по М-30."
+              explain: "No cojas — запрет."
+              noaudio:
+                q: "Что значит «No cojas la M-30 en horas punta»?"
+                options: "Не езди по М-30 в часы пик. | В часы пик на М-30 свободно. | Ты никогда не ездишь по М-30."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Я опоздал из-за пробки. Llegué tarde por el ___."
+              a: atasco
+              format: "одно слово"
+              explain: "Llegué tarde por el atasco. — Я опоздал из-за пробки."
+            - q: "В часы пик метро переполнено. En ___ el metro va lleno."
+              a: "horas punta"
+              format: "выражение: 2 слова"
+              explain: "En horas punta el metro va lleno. — В часы пик метро переполнено."
+            - q: "Прокололось заднее колесо. ___ la rueda de atrás."
+              a: "Se ha pinchado | Se pinchó"
+              format: "выражение: 3 слова"
+              explain: "Se ha pinchado la rueda de atrás. — Прокололось заднее колесо."
+            - q: "Я знаю недорогую мастерскую. Conozco un ___ barato."
+              a: taller
+              format: "одно слово"
+              explain: "Conozco un taller barato. — Я знаю недорогую мастерскую."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Llegué tarde por el atasco."
+              ru: "Я опоздал из-за пробки."
+
+  - id: escucha_camino
+    kind: practice
+    supplemental: true
+    title: "На слух · Дорога и пробки"
+    goal: "узнать на слух слова о дороге, пробках и поломках"
+    version: 2
+    allow: [el, la, atasco, rueda, barato, a, de, en, taller, los]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Es la segunda calle: no tiene pérdida."
+              options: "Вторая улица: мимо не пройдёшь. | В часы пик метро переполнено. | Я знаю недорогую мастерскую."
+              explain: "Es la segunda calle: no tiene pérdida. — Вторая улица: мимо не пройдёшь."
+              noaudio:
+                q: "Что значит «Es la segunda calle: no tiene pérdida»?"
+                options: "Вторая улица: мимо не пройдёшь. | В часы пик метро переполнено. | Я знаю недорогую мастерскую."
+            - say: "Se ha pinchado la rueda de atrás."
+              options: "Прокололось заднее колесо. | Спуск занял десять минут. | Я знаю недорогую мастерскую."
+              explain: "Se ha pinchado la rueda de atrás. — Прокололось заднее колесо."
+              noaudio:
+                q: "Что значит «Se ha pinchado la rueda de atrás»?"
+                options: "Прокололось заднее колесо. | Спуск занял десять минут. | Я знаю недорогую мастерскую."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "He buscado las llaves por todas partes."
+              q: "He buscado las llaves ___."
+              a: "por todas partes"
+              format: "выражение: 3 слова"
+              noaudio:
+                q: "Я искал ключи повсюду. He buscado las llaves ___."
+                a: "por todas partes | en todas partes"
+                format: "выражение: 3 слова"
+              explain: "He buscado las llaves por todas partes. — Я искал ключи повсюду."
+            - say: "En horas punta el metro va lleno."
+              q: "En ___ el metro va lleno."
+              a: "horas punta"
+              format: "выражение: 2 слова"
+              noaudio:
+                q: "В часы пик метро переполнено. En ___ el metro va lleno."
+                a: "horas punta"
+                format: "выражение: 2 слова"
+              explain: "En horas punta el metro va lleno. — В часы пик метро переполнено."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "No estaba en ninguna parte."
+              q: "Какое слово прозвучало?"
+              options: "en ninguna parte | no tiene pérdida | por todas partes"
+              noaudio:
+                q: "Его нигде не было. No estaba ___."
+                options: "en ninguna parte | no tiene pérdida | por todas partes"
+              explain: "No estaba en ninguna parte. — Его нигде не было."
+            - say: "Llegué tarde por el atasco."
+              q: "Какое слово прозвучало?"
+              options: "atasco | Se ha pinchado | camino de"
+              noaudio:
+                q: "Я опоздал из-за пробки. Llegué tarde por el ___."
+                options: "atasco | Se ha pinchado | camino de"
+              explain: "Llegué tarde por el atasco. — Я опоздал из-за пробки."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Compré pan camino de la oficina."
+              options: "Я купил хлеб по дороге на работу. | Я знаю недорогую мастерскую. | Прокололось заднее колесо."
+              explain: "Compré pan camino de la oficina. — Я купил хлеб по дороге на работу."
+              noaudio:
+                q: "Что значит «Compré pan camino de la oficina»?"
+                options: "Я купил хлеб по дороге на работу. | Я знаю недорогую мастерскую. | Прокололось заднее колесо."
+            - say: "Leo durante el trayecto."
+              options: "Я читаю по дороге. | Его нигде не было. | Я опоздал из-за пробки."
+              explain: "Leo durante el trayecto. — Я читаю по дороге."
+              noaudio:
+                q: "Что значит «Leo durante el trayecto»?"
+                options: "Я читаю по дороге. | Его нигде не было. | Я опоздал из-за пробки."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "La subida de los precios es enorme."
+              q: "La ___ de los precios es enorme."
+              a: subida
+              format: "одно слово"
+              noaudio:
+                q: "Рост цен огромный. La ___ de los precios es enorme."
+                a: subida
+                format: "одно слово"
+              explain: "La subida de los precios es enorme. — Рост цен огромный."
+            - say: "Conozco un taller barato."
+              q: "Conozco un ___ barato."
+              a: taller
+              format: "одно слово"
+              noaudio:
+                q: "Я знаю недорогую мастерскую. Conozco un ___ barato."
+                a: taller
+                format: "одно слово"
+              explain: "Conozco un taller barato. — Я знаю недорогую мастерскую."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "En la bajada, frena."
+              a: "En la bajada, frena"
+              explain: "En la bajada, frena. — На спуске тормози."
+              noaudio:
+                q: "Напишите по-испански: «На спуске тормози»."
+                a: "En la bajada, frena"
+            - say: "Hay un atasco enorme."
+              a: "Hay un atasco enorme"
+              explain: "Hay un atasco enorme. — Огромная пробка."
+              noaudio:
+                q: "Напишите по-испански: «Огромная пробка»."
+                a: "Hay un atasco enorme"
+
+  - id: examen
+    kind: dialogue
+    title: "El examen de Diego"
+    goal: "понять, почему Диего сдал с третьего раза"
+    version: 2
+    allow: [arranque, motor, sufrir, stop, acera, inspector, gu, el, hacer, dar, la, "sé", hace, haciendo, hizo]
+    blocks:
+      - "Вернёмся на день назад. Экзамен. Сзади сидит экзаменатор, сеньор с блокнотом и без улыбки."
+      - dialogue:
+          id: examen_dgt
+          hidden: true
+          lines:
+            - "Inspector: Arranque, por favor. No tenga prisa. | Трогайтесь, пожалуйста. Не спешите."
+            - "Diego: ¿Con música o sin música? | С музыкой или без?"
+            - "Inspector: Sin. Gire a la derecha y no se salte el stop. | Без. Поверните направо и не проскочите «стоп»."
+            - "Diego: Hay una señora en la acera. ¿Me paro? | На тротуаре сеньора. Остановиться?"
+            - "Inspector: ¿Quiere cruzar? | Она хочет перейти?"
+            - "Diego: No lo sé. Es mi madre. Me está haciendo fotos. | Не знаю. Это моя мама. Она меня фотографирует."
+            - "Inspector: No la salude. Siga recto. | Не здоровайтесь. Езжайте прямо."
+            - "Diego: ¡Un gato! | Кот!"
+            - "Inspector: Muy bien, ha frenado a tiempo. Aparque ahí. No apague el motor todavía. | Очень хорошо, вовремя затормозили. Припаркуйтесь там. Мотор пока не глушите."
+            - "Diego: ¿He aprobado? | Я сдал?"
+            - "Inspector: Sí. Pero no se lo diga a su madre: déjela sufrir cinco minutos más. | Да. Но маме не говорите: пусть помучается ещё пять минут."
+      - choose:
+          title: "Как прошёл экзамен?"
+          source: examen_dgt
+          items:
+            - q: "¿Quién estaba en la acera?"
+              options: "La madre de Diego. | Una profesora. | Una policía."
+              explain: "Es mi madre. Me está haciendo fotos."
+            - q: "¿Qué hizo bien Diego?"
+              options: "Paró antes de tocar al gato. | Saludó a su madre. | Puso música."
+              explain: "Muy bien, ha frenado a tiempo."
+            - q: "¿Qué broma hace el inspector?"
+              options: "Quiere esperar para dar la noticia. | Quiere hacer otra foto. | Quiere repetir el examen."
+              explain: "No se lo diga a su madre: déjela sufrir cinco minutos más."
+      - write:
+          title: "Команды экзаменатора"
+          free: true
+          skill: no_aparquen
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "No (tener, usted) ___ prisa."
+              a: tenga
+              explain: "Tengo → tenga."
+            - q: "No la (saludar, usted) ___."
+              a: salude
+              explain: "Saludar → salude."
+            - q: "No (apagar, usted) ___ el motor."
+              a: apague
+              explain: "g → gu перед e."
+      - choose:
+          title: "Что скажете на его месте?"
+          free: true
+          skill: no_aparquen
+          rule: none
+          items:
+            - lines: ["Diego: ¿Me paro aquí?"]
+              q: "Скажите, чтобы не останавливался. (на «вы»)"
+              options: "No se pare. | No te pares. | No se para."
+              explain: "Usted: no se pare."
+            - lines: ["Diego: ¿Se lo digo a mi madre?"]
+              q: "Запретите. (на «вы»)"
+              options: "No se lo diga. | No dígaselo. | No se lo dice."
+              explain: "Usted: no se lo diga."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          skill: no_me_lo_digas
+          rule: none
+          items:
+            - es: "No se lo diga todavía a su madre."
+              ru: "Пока не говорите об этом маме."
+              extra: [dice]
+
+  - id: escribe
+    kind: practice
+    title: "Consejos para conducir en mi ciudad"
+    goal: "написать памятку для приезжих"
+    version: 2
+    allow: [claxon, motivo, "tranvías", estadio, "fíes", cuidado, sitio, acera, el, navegador, caso, la, atasco, "cinturón", puente, dura, cojas, hagas]
+    blocks:
+      - "Каждый город водит по-своему. Напишите то, чего не прочтёшь в правилах."
+      - table:
+          id: guia
+          title: "Памятка из пяти строк"
+          rows:
+            - ["часы", "No cojas el coche en horas punta: el atasco dura dos horas."]
+            - ["парковка", "No aparques en la acera: te pondrán una multa."]
+            - ["осторожно", "Fíjate en las bicis: salen por todas partes."]
+            - ["секрет", "Si buscas sitio, ve directamente detrás del mercado."]
+            - ["утешение", "Y no te preocupes: aquí todos se pierden."]
+      - choose:
+          title: "Какой запрет яснее?"
+          skill: no_corras
+          rule: guia
+          items:
+            - q: "Чтобы не парковались на тротуаре:"
+              options: "No aparques en la acera. | No aparcas en la acera. | No es aparcar."
+              explain: "Запрет — no aparques."
+            - q: "Чтобы не волновались:"
+              options: "No te preocupes. | No te preocupas. | No preocuparte tú."
+              explain: "No te preocupes."
+      - write:
+          title: "Допишите памятку"
+          skill: no_corras
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "No (tocar) ___ el claxon sin motivo."
+              a: toques
+              explain: "Tocar → toques."
+            - q: "No (olvidarse) te ___ del cinturón."
+              a: olvides
+              explain: "No te olvides."
+            - q: "No (creer) ___ al navegador."
+              a: creas
+              explain: "Creer → creas."
+      - build:
+          title: "Соберите фразу"
+          skill: no_corras
+          rule: none
+          items:
+            - es: "No te fíes de los semáforos de mi calle."
+              ru: "Не доверяй светофорам на моей улице."
+              extra: ["fías"]
+      - compose:
+          title: "Ваша памятка"
+          skill: [no_corras, calle_vocab]
+          rule: none
+          items:
+            - q: "Друг приедет в ваш город на машине. Напишите ему памятку, 60–90 слов: когда лучше не ехать · где не парковаться и почему · на что обратить внимание · одно хорошее место для стоянки · успокойте его."
+              format: "Si vienes en coche a… no…"
+              words: [45, 140]
+              sentences: 4
+              checks:
+                - label: "запреты"
+                  re: "\\bno (te |lo |la |me )?\\w+(es|as)\\b"
+                - label: "пробки или время"
+                  any: [atasco, "horas punta", "por la mañana", "por la tarde", "a las"]
+                - label: "штраф, парковка"
+                  any: [multa, aparca, aparques, aparcar, sitio, acera]
+                - label: "внимание"
+                  any: ["fíjate", cuidado, ojo, mira, prudente, despacio]
+              sample: "Si vienes en coche a mi ciudad, no llegues entre las ocho y las diez: son horas punta y el atasco empieza en el puente. No aparques en el centro, porque te pondrán una multa en cinco minutos. Fíjate en los tranvías: ellos siempre pasan primero. Hay sitio gratis detrás del estadio y desde allí se llega a pie. No hagas caso al navegador: le gustan los callejones sin salida. Y no te preocupes: si te pierdes, llámame."
+              sample_ru: "Если приедешь в мой город на машине, не приезжай между восемью и десятью: это часы пик, и пробка начинается на мосту. Не паркуйся в центре: через пять минут выпишут штраф. Обрати внимание на трамваи: они всегда едут первыми. За стадионом есть бесплатные места, оттуда можно дойти пешком. Не слушай навигатор: он любит тупики. И не волнуйся: если заблудишься, звони."
+
+  - id: drill
+    kind: practice
+    title: "Можно, нельзя, хоть бы"
+    goal: "различить приказ, запрет, пожелание и совет"
+    version: 2
+    allow: [pisa, acera, el, hacer, caso, la, a, de, en, digas, hagas]
+    blocks:
+      - review:
+          title: "Вспомним"
+          skills: [que_deseo, ojala, en_tu_lugar]
+          n: 3
+      - choose:
+          title: "Выберите форму"
+          skill: no_corras
+          rule: none
+          items:
+            - q: "___ el freno, Diego, que hay niños."
+              options: "Pisa | Pises | Pisas"
+              explain: "Приказ на «ты» — pisa."
+            - q: "No ___ el freno todavía."
+              options: "sueltes | suelta | sueltas"
+              explain: "Запрет — sueltes."
+            - q: "¡Que ___ buen viaje!"
+              options: "tengas | tienes | ten"
+              explain: "Пожелание — tengas."
+      - write:
+          title: "Приказ или запрет"
+          skill: no_aparquen
+          rule: none
+          format: "форма глагола"
+          items:
+            - q: "(Venir, tú) ___ aquí, por favor."
+              a: "Ven"
+              explain: "Приказ: ven."
+            - q: "No (venir, tú) ___ mañana: no estoy."
+              a: vengas
+              explain: "Запрет: vengas."
+            - q: "(Esperar, ustedes) ___ en la acera, por favor."
+              a: "Esperen"
+              explain: "Приказ на «вы»: esperen."
+            - q: "No (esperar, ustedes) ___ más: hoy no hay tren."
+              a: esperen
+              explain: "Запрет на «вы»: форма та же, что и приказ."
+      - write:
+          title: "Уберите запрет"
+          skill: no_me_lo_digas
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "No me lo digas. → ___"
+              a: "Dímelo"
+              explain: "Приказ: местоимения сзади."
+            - q: "No te vayas. → ___"
+              a: "Vete"
+              explain: "Irse → vete."
+      - write:
+          title: "По-испански"
+          skill: no_me_lo_digas
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Не говори ему этого."
+              a: "No se lo digas | No se lo digas a él | No le digas eso | No le digas esto"
+              explain: "Se lo + digas."
+            - q: "Не останавливайтесь здесь! (ustedes)"
+              a: "¡No se paren aquí! | ¡No se detengan aquí! | ¡No paren aquí!"
+              explain: "No se paren aquí."
+      - choose:
+          title: "Послушайте"
+          skill: no_me_lo_digas
+          rule: none
+          items:
+            - say: "No le hagas caso, está de broma."
+              options: "Не слушай его, он шутит. | Он тебя не слушает и шутит. | Не шути с ним."
+              explain: "Hacer caso — слушаться."
+              noaudio:
+                q: "Что значит «No le hagas caso, está de broma»?"
+                options: "Не слушай его, он шутит. | Он тебя не слушает и шутит. | Не шути с ним."
+      - build:
+          title: "Соберите фразу"
+          skill: no_corras
+          rule: none
+          items:
+            - es: "Ojalá no me pongan una multa."
+              ru: "Хоть бы мне не выписали штраф."
+              extra: [ponen]
+
+  - id: repaso_4
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · слепой · висящий"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [el, la, a, en, con, propio, "dueño", hielo, "guía"]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "El perro guía a un hombre ciego."
+              options: "Собака ведёт слепого. | Я поскользнулся на льду. | Дом старый, но крепкий."
+              explain: "El perro guía a un hombre ciego. — Собака ведёт слепого."
+              noaudio:
+                q: "Что значит «El perro guía a un hombre ciego»?"
+                options: "Собака ведёт слепого. | Я поскользнулся на льду. | Дом старый, но крепкий."
+            - say: "Las fotos están colgadas en el pasillo."
+              options: "Фотографии висят в коридоре. | Собака похожа на хозяина. | Хочу собственную квартиру."
+              explain: "Las fotos están colgadas en el pasillo. — Фотографии висят в коридоре."
+              noaudio:
+                q: "Что значит «Las fotos están colgadas en el pasillo»?"
+                options: "Фотографии висят в коридоре. | Собака похожа на хозяина. | Хочу собственную квартиру."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Дом старый, но крепкий. La casa es vieja, pero ___."
+              a: "sólida"
+              format: "одно слово, начинается на «s…»"
+              explain: "La casa es vieja, pero sólida. — Дом старый, но крепкий."
+            - q: "Хочу собственную квартиру. Quiero mi ___ piso."
+              a: propio
+              format: "одно слово, начинается на «p…»"
+              explain: "Quiero mi propio piso. — Хочу собственную квартиру."
+            - q: "Вам надо лежать три дня. Tiene que ___ tres días."
+              a: "guardar cama"
+              format: "выражение: 2 слова, начинается на «g…»"
+              explain: "Tiene que guardar cama tres días. — Вам надо лежать три дня."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Necesito más perchas para las camisas."
+              ru: "Мне нужно больше вешалок для рубашек."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Я поскользнулся на льду. ___ en el hielo."
+              a: "Me resbalé"
+              format: "выражение: 2 слова, начинается на «m…»"
+              explain: "Me resbalé en el hielo. — Я поскользнулся на льду."
+            - q: "Том тащил диван в одиночку. Tom ___ con el sofá él solo."
+              a: "cargó"
+              format: "одно слово, начинается на «c…»"
+              explain: "Tom cargó con el sofá él solo. — Том тащил диван в одиночку."
+            - q: "Собака похожа на хозяина. El perro se parece a su ___."
+              a: "dueño"
+              format: "одно слово, начинается на «d…»"
+              explain: "El perro se parece a su dueño. — Собака похожа на хозяина."
+            - q: "Его должен осмотреть специалист. Tiene que verlo un ___."
+              a: especialista
+              format: "одно слово, начинается на «e…»"
+              explain: "Tiene que verlo un especialista. — Его должен осмотреть специалист."
+
+  - id: mision
+    kind: practice
+    title: "De copiloto"
+    goal: "довести водителя до места и предупредить об опасностях"
+    version: 2
+    allow: [copiloto, avenida, "tráfico", aparcamiento, portugal, sitio, acera, el, la, atasco, vale, a, de, en, entonces, "ahí"]
+    blocks:
+      - mission:
+          id: copiloto
+          title: "Вы — штурман"
+          text: "За рулём Том, он в городе впервые. Едете на вокзал, поезд через сорок минут. Подсказывайте дорогу, предупреждайте и не давайте паниковать."
+      - chat:
+          id: tom
+          title: "Том за рулём"
+          with: "Tom"
+          skill: no_corras
+          turns:
+            - say: "¿Y ahora? ¿Sigo recto? | А теперь? Прямо?"
+              task: "Скажите, чтобы прямо не ехал."
+              write: "No sigas recto | No, no sigas recto | ¡No sigas recto! | No vayas recto"
+              format: "Seguir → no sigas."
+            - say: "Vale. ¿Entonces a la derecha? | Ладно. Тогда направо?"
+              build: "Sí, gira en el letrero de la farmacia."
+              ru: "Да, поверни у вывески аптеки."
+              extra: [gires]
+            - say: "¡El semáforo está en rojo y tenemos prisa! | Светофор красный, а мы спешим!"
+              task: "Запретите проезжать на красный."
+              choose: "¡No te lo saltes! | ¡Sáltatelo! | ¡No te lo saltas!"
+              explain: "Saltarse → no te lo saltes."
+            - say: "Tranquilo, tranquilo. ¡Mira qué atasco! | Спокойно, спокойно. Смотри, какая пробка!"
+              task: "Успокойте Тома и предложите другой путь."
+              compose:
+                format: "No te preocupes…"
+                words: [5, 40]
+                checks:
+                  - label: "успокоить"
+                    re: "\\bno (te )?(preocupes|pongas|corras|grites|enfades|pares|tengas)\\b"
+                  - label: "путь"
+                    any: [calle, gira, izquierda, derecha, metro, "a pie", "callejón", sigue, coge, vamos]
+                sample: "No te preocupes, hay otra calle. Gira a la izquierda por el callejón y luego sigue recto."
+                sample_ru: "Не волнуйся, есть другая улица. Поверни налево в переулок и потом прямо."
+            - say: "¡La estación! ¿Aparco aquí, en la acera? | Вокзал! Паркуюсь тут, на тротуаре?"
+              task: "Запретите парковаться здесь."
+              write: "No aparques aquí | ¡No aparques aquí! | No, no aparques aquí | No aparques en la acera | No aparques ahí"
+              format: "Aparcar → no aparques."
+            - say: "Vale, vale. ¡Gracias! Sin ti estaría en Portugal. | Ладно, ладно. Спасибо! Без тебя я бы был уже в Португалии."
+      - compose:
+          title: "Сообщение другу, который едет следом"
+          free: true
+          skill: [no_corras, calle_vocab]
+          rule: none
+          items:
+            - q: "Ирина едет на своей машине через час. Предупредите её, 50–80 слов: где пробка · как лучше ехать · чего не делать · где поставить машину."
+              format: "Irina, ya hemos llegado… No…"
+              words: [35, 130]
+              sentences: 4
+              checks:
+                - label: "запреты"
+                  re: "\\bno (te |lo |la |me )?\\w+(es|as)\\b"
+                - label: "пробка"
+                  any: [atasco, coches, "horas punta", "tráfico"]
+                - label: "дорога"
+                  any: [gira, sigue, coge, ve, izquierda, derecha, recto]
+                - label: "стоянка"
+                  any: [aparca, aparques, aparcar, aparcamiento, sitio, acera]
+              sample: "Irina, ya hemos llegado. No vengas por la avenida: hay un atasco enorme. Gira en el letrero de la farmacia y sigue recto por el callejón. No corras: en la bajada hay un colegio y una policía muy simpática que pone multas. No aparques en la acera de la estación. Hay sitio detrás del mercado, no tiene pérdida. ¡Y no te preocupes, el tren también llega tarde!"
+              sample_ru: "Ирина, мы уже доехали. Не езжай по проспекту: огромная пробка. Поверни у вывески аптеки и прямо по переулку. Не гони: на спуске школа и очень милая полицейская, которая выписывает штрафы. Не паркуйся на тротуаре у вокзала. Место есть за рынком, не заблудишься. И не волнуйся: поезд тоже опаздывает!"
+
+  - id: quiz
+    kind: quiz
+    title: "Тест: ¡No corras tanto!"
+    goal: "проверить цели темы: запреты, дорога, машина"
+    version: 2
+    check: soft
+    allow: [cuidado, casco, acera, qu, gu, el, la, atasco, a, en, con, digas, los, acerca, acercas, acerques]
+    blocks:
+      - "Это тест по теме «¡No corras tanto!»: пятнадцать заданий."
+      - cando:
+          - "запретить на «ты»: no corras, no te preocupes"
+          - "запретить на «вы»: no aparquen aquí, no se pare"
+          - "сказать «не говори мне этого»: no me lo digas"
+          - "объяснить дорогу и предупредить: no tiene pérdida, hay un atasco"
+      - write:
+          title: "Диктант"
+          skill: no_corras
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "No aparques en la acera."
+              a: "No aparques en la acera"
+              explain: "No aparques en la acera. — Не паркуйся на тротуаре."
+              noaudio:
+                q: "Напишите по-испански: «Не паркуйся на тротуаре»."
+                a: "No aparques en la acera"
+      - choose:
+          title: "Послушайте"
+          rule: none
+          items:
+            - say: "No se lo digas a Diego."
+              options: "Не говори этого Диего. | Диего тебе этого не скажет. | Скажи это Диего."
+              explain: "No se lo digas — запрет."
+              noaudio:
+                q: "Что значит «No se lo digas a Diego»?"
+                options: "Не говори этого Диего. | Диего тебе этого не скажет. | Скажи это Диего."
+              skill: no_me_lo_digas
+            - say: "El coche chocó con un árbol en la bajada."
+              options: "На спуске машина врезалась в дерево. | На подъёме машина остановилась. | Дерево упало на машину."
+              explain: "Chocar — врезаться, bajada — спуск."
+              noaudio:
+                q: "Что значит «El coche chocó con un árbol en la bajada»?"
+                options: "На спуске машина врезалась в дерево. | На подъёме машина остановилась. | Дерево упало на машину."
+              skill: coche_vocab
+            - say: "Me han multado por saltarme un semáforo."
+              options: "Меня оштрафовали за проезд на красный. | Меня похвалили за осторожность. | Я остановился на светофоре."
+              explain: "Multar — штрафовать."
+              noaudio:
+                q: "Что значит «Me han multado por saltarme un semáforo»?"
+                options: "Меня оштрафовали за проезд на красный. | Меня похвалили за осторожность. | Я остановился на светофоре."
+              skill: calle_vocab
+      - write:
+          title: "Вставьте форму"
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "No (llegar, tú) ___ tarde."
+              a: llegues
+              explain: "g → gu перед e."
+              skill: no_corras
+            - q: "No (tocar, ustedes) ___ los cuadros."
+              a: toquen
+              explain: "c → qu перед e."
+              skill: no_aparquen
+            - q: "No (dormirse) os ___ ahora."
+              a: "durmáis"
+              explain: "-ir: u у vosotros."
+              skill: no_me_lo_digas
+      - write:
+          title: "Скажите по-испански"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Не волнуйся."
+              a: "No te preocupes | No te preocupes, por favor | No te preocupes tanto | Tranquilo | Tranquila"
+              explain: "Preocuparse → no te preocupes."
+              skill: no_corras
+            - q: "Не смотрите на меня. (usted)"
+              a: "No me mire | No me mire usted"
+              explain: "Mirar → no me mire."
+              skill: no_aparquen
+      - build:
+          title: "Соберите фразу"
+          skill: no_me_lo_digas
+          rule: none
+          items:
+            - es: "No me lo cuentes otra vez."
+              ru: "Не рассказывай мне это снова."
+              extra: [cuentas]
+    quiz:
+      - q: "A las ocho hay muchos coches: es hora ___."
+        options: "punta | alta | grande"
+        explain: "Час пик — hora punta."
+        skill: calle_vocab
+      - q: "¡Cuidado! No te ___ al perro."
+        options: "acerques | acercas | acerca"
+        explain: "Запрет — acerques."
+        skill: no_corras
+      - q: "Las maletas van en el ___."
+        options: "maletero | letrero | freno"
+        explain: "Багажник."
+        skill: coche_vocab
+      - q: "Sigue recto, no tiene ___."
+        options: "pérdida | distancia | límite"
+        explain: "Не заблудишься."
+        skill: calle_vocab
+      - q: "El casco es ___: sin él, multa."
+        options: "obligatorio | prudente | mudo"
+        explain: "Обязателен."
+        skill: calle_vocab

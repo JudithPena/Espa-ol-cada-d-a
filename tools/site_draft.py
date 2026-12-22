@@ -256,6 +256,7 @@ class Lesson:
     def __init__(self, lid, kind, title, goal):
         self.id, self.kind, self.title, self.goal = lid, kind, title, goal
         self.cards: list[Card] = []
+        self.verbs: list[str] = []
         self.blocks: list = []
         self.quiz: list = []
         self.extra: dict = {}
@@ -469,6 +470,7 @@ class Draft:
                 L.extra["allow"] += [w.lower() for w in spanish_words(es)]
                 if m := re.fullmatch(r"(?:el|la) ([^\W\d_]+)", es.strip()):
                     L.extra["allow"].append(morph.plural(m.group(1)).lower())
+                L.verbs.append(es)
                 L.extra["allow"] += [f for w in re.findall(r"[^\W\d_]+/a\b", es) for g in morph.adjective_forms(w) for f in (g, morph.plural(g))]
             L.blocks.append({"table": {"title": get(0, "Слова к тексту"), "rows": [split(x, " — ") for x in pairs]}})
         elif word == "dialogue":
@@ -736,6 +738,16 @@ def recall_pool(number: int, drafts: dict[int, "Draft"], plan: list[tuple[int, i
 KIND = {"listen": "practice", "recall": "practice", "words": "vocab", "writing": "practice"}
 
 
+def _verb_forms(es: str, number: int) -> list[str]:
+    """Формы глагола, с которого начинается запись: «asustar» → asusté, asustes; «acercarse a» → me acerco, acerques."""
+    word = re.sub(r"^(?:no |me |te |se |le )+", "", es.strip().lower()).split(" ")[0]
+    if not morph.is_verb(word):
+        return []
+    known = set(FEATURES) - ({"imperfect_subjunctive"} if number < 66 else set()) - ({"subjunctive"} if number < 49 else set())
+    item = parse_vocab(f"{word} — глагол", "глоссарий")
+    return sorted(generated_forms(item, known) | {word, morph.split_verb(word)[0]})
+
+
 def _allowed_before(number: int) -> list[str]:
     """Слова из allow прошлых тем B1: их ученик уже видел с переводом."""
     out: dict[str, None] = {}
@@ -775,6 +787,7 @@ def compile_draft(d: Draft, drafts: dict[int, Draft]) -> str:
     # Слово с переводом рядом (глоссарий, пример к карточке) остаётся разрешённым в следующих уроках темы,
     # а в тренировках «Вспоминаем» и «На слух» — и из прошлых тем B1
     met: list[str] = []
+    verbs: list[str] = []   # формы глаголов из глоссария и из карточек-выражений (acercarse a → acércate, acerques)
     before = _allowed_before(int(u["number"]))
     for L in d.lessons:
         if L.quiz and any(isinstance(b, dict) and ("dialogue" in b or "reading" in b) for b in L.blocks):
@@ -782,6 +795,9 @@ def compile_draft(d: Draft, drafts: dict[int, Draft]) -> str:
                 it.setdefault("free", True)
         said = set(re.findall(r"[^\W\d_]+", json.dumps([L.blocks, L.quiz], ensure_ascii=False, default=str).lower()))
         carry = [w for w in met + (before if L.kind in ("recall", "listen", "quiz", "practice") else []) if w in said]
+        for es in [*L.verbs, *(c.es for c in L.cards if " " in c.es)]:
+            verbs += [f for f in _verb_forms(es, int(u["number"])) if f not in verbs]
+        carry += [f for f in verbs if f in said and f not in carry]
         met += [w for w in L.extra.get("allow", []) if w not in met]
         if carry:
             L.extra["allow"] = list(dict.fromkeys([*L.extra.get("allow", []), *carry]))
