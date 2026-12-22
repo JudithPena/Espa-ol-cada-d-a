@@ -14,6 +14,7 @@ html[data-theme=dark] :is([data-lesson-view],.result) { --stage:#13294f; }
 /* ---------- общее для обоих видов */
 .player[data-lesson-view] { grid-template-rows:auto minmax(0,1fr) auto; }
 [data-lesson-view] :is(.prompt,.answers,.prompt > *,.answers > *,.theory > *,.bubble,.opt,.mt,.tok,.sg,.scard) { min-width:0; overflow-wrap:anywhere; }
+[data-lesson-view] .tbl :is(td,th) { overflow-wrap:break-word; }   /* колонка не уже самого длинного слова */
 [data-lesson-view] :focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
 [data-lesson-view] .pbody { min-height:0; }
 [data-lesson-view] .pbody:focus-visible { outline-offset:-3px; }
@@ -63,7 +64,7 @@ html[data-theme=dark] :is([data-lesson-view],.result) { --stage:#13294f; }
 
 /* пары, группы, фраза */
 [data-lesson-view] .mcol { grid-auto-rows:1fr; align-content:stretch; }
-[data-lesson-view] .mt { min-height:62px; padding:8px 10px; hyphens:manual; border-radius:18px; box-shadow:none; font-size:16px; line-height:1.3; }
+[data-lesson-view] .mt { min-height:62px; padding:8px 10px; hyphenate-limit-chars:12 5 4; border-radius:18px; box-shadow:none; font-size:16px; line-height:1.3; }
 [data-lesson-view] .mt.ok { border-color:transparent; }
 [data-lesson-view] .answer-line { min-height:74px; padding:10px; border:2px dashed var(--line); border-radius:20px; }
 [data-lesson-view] .tok { min-height:50px; padding:8px 18px; border-radius:16px; box-shadow:none; font-size:18px; }
@@ -71,7 +72,7 @@ html[data-theme=dark] :is([data-lesson-view],.result) { --stage:#13294f; }
 [data-lesson-view] .bank { justify-content:flex-start; min-height:50px; }
 [data-lesson-view] .scard { padding:16px 26px; border-radius:20px; background:var(--surface); box-shadow:none; }
 [data-lesson-view] .scount { font-size:15px; }
-[data-lesson-view] .sg { min-height:112px; padding:16px; border:2px solid var(--line); border-radius:20px; box-shadow:none; }
+[data-lesson-view] .sg { min-height:112px; padding:16px 12px; border:2px solid var(--line); border-radius:20px; box-shadow:none; hyphens:auto; hyphenate-limit-chars:9 4 3; }
 [data-lesson-view] .sg-items i { font-size:15px; padding:3px 10px; }
 [data-lesson-view] .slot { border-radius:12px; padding:8px 12px; }
 
@@ -234,8 +235,10 @@ html[data-theme=dark] :is([data-lesson-view],.result) { --stage:#13294f; }
   }
   [data-lesson-view] .prompt { flex:none; min-height:34dvh; padding-block:14px 30px; align-content:center; }
   [data-lesson-view] .prompt:last-child { flex:1 0 auto; }
+  /* письмо: поле и буквы стоят выше, чтобы их не закрыла экранная клавиатура */
+  [data-lesson-view=write] .prompt, [data-lesson-view=compose] .prompt { min-height:0; padding-top:18px; }
   [data-lesson-view=match] .prompt, [data-lesson-view=chatlog] .prompt, [data-lesson-view=theory] .prompt:not(:last-child) { min-height:0; padding-top:10px; }
-  [data-lesson-view]:is([data-lesson-view=write],[data-lesson-view=compose],[data-lesson-view=mf],[data-lesson-view=sort],[data-lesson-view=build]) .prompt { min-height:24dvh; }
+  [data-lesson-view]:is([data-lesson-view=mf],[data-lesson-view=sort],[data-lesson-view=build]) .prompt { min-height:24dvh; }
   [data-lesson-view] .answers { padding-block:20px 16px; }
   [data-lesson-view] .pfoot { background:var(--bg); }
   [data-lesson-view] .prompt > :is(.kicker,h2,.q,.slead):not(.x) { text-align:start; }
@@ -265,15 +268,13 @@ html[data-theme=dark] :is([data-lesson-view],.result) { --stage:#13294f; }
 }
 @media (min-width:561px) { [data-lesson-view] .cmp.big .cmp-row.n3 > :last-child { grid-column:1/-1; } }
 @media (max-width:379px) {
-  [data-lesson-view] .chars { gap:4px; }
-  [data-lesson-view] .chars button { flex-basis:34px; min-width:34px; }
   [data-lesson-view] .dlg-tr { margin-left:0; }
 }
 @media (max-width:559px) {
   [data-lesson-view] .opts.grid2 { grid-template-columns:minmax(0,1fr); }
   [data-lesson-view] .sgroups { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
-/* Низкий экран и открытая клавиатура: поле задания не держит высоту, иначе ответ уходит под прокрутку. */
+/* Низкий экран: задание не держит высоту, иначе ответ уходит под прокрутку. */
 @media (max-width:999px) and (max-height:700px) {
   [data-lesson-view][data-lesson-view] .prompt { min-height:0; gap:10px; padding-block:6px 20px; }
   [data-lesson-view] .prompt .q { font-size:20px; }
@@ -287,12 +288,14 @@ html[data-theme=dark] :is([data-lesson-view],.result) { --stage:#13294f; }
 
 /* ---------- «Карточка»: компьютер */
 @media (min-width:1000px) {
-  /* Карточка и подвал стоят вместе в середине окна. Место под разбор ответа держим заранее, чтобы карточка
-     не прыгала, когда он появится. */
-  .player[data-lesson-view] { grid-template-rows:auto minmax(12px,1fr) minmax(0,auto) minmax(150px,auto) minmax(12px,1fr); }
-  .player[data-lesson-view]:is([data-lesson-view=word],[data-lesson-view=theory],[data-lesson-view=intro],[data-lesson-view=chatlog]) { grid-template-rows:auto minmax(12px,1fr) minmax(0,auto) auto minmax(12px,1fr); }
-  [data-lesson-view] .pbody { grid-row:3; padding:6px 24px; scrollbar-width:thin; scrollbar-gutter:stable both-edges; }
-  [data-lesson-view] .pfoot { grid-row:4; }
+  /* Карточка и подвал стоят вместе в середине окна. Под ними — запас на разбор ответа (::after), чтобы карточка
+     не прыгала, когда он появится. Если карточка не помещается, запас сжимается первым. */
+  .player[data-lesson-view] { display:flex; flex-direction:column; }
+  [data-lesson-view] :is(.ptop,.pfoot) { flex:none; }
+  [data-lesson-view] .pbody { flex:0 1 auto; margin-top:auto; padding:6px 24px; scrollbar-width:thin; scrollbar-gutter:stable both-edges; }
+  .player[data-lesson-view]::after { content:""; flex:0 9999 150px; min-height:0; margin-bottom:auto; }
+  .player[data-lesson-view]:has(> .pfoot)::after { flex-basis:64px; }
+  .player[data-lesson-view]:is(:has(.pfoot .fb),[data-lesson-view=word],[data-lesson-view=theory],[data-lesson-view=intro],[data-lesson-view=chatlog])::after { flex-basis:12px; }
   [data-lesson-view] .ptop .bar { background:color-mix(in srgb,var(--line) 70%,var(--sunken)); }
   [data-lesson-view] .pbody .wrap {
     width:100%; max-width:760px; gap:26px; padding:36px 40px; border-radius:28px; background:var(--l-surface); box-shadow:0 10px 34px rgb(24 32 61 / .08);
@@ -322,12 +325,12 @@ html[data-theme=dark] :is([data-lesson-view],.result) { --stage:#13294f; }
   [data-lesson-view] .wrap:has(> .prompt > .srcbox) > .answers { grid-column:1; }
   [data-lesson-view] .wrap:has(> .prompt > .srcbox) .opts { grid-template-columns:minmax(0,1fr); }
   [data-lesson-view] .srcbox details.src[open] { max-height:calc(100dvh - 430px); min-height:180px; scrollbar-width:thin; }
+  [data-lesson-view] .srcbox details.src.long[open] { max-height:max(300px,calc(100dvh - 290px)); }   /* рассказ B1 перечитывают целиком */
   .wrap.result { max-width:760px; margin-block:max(24px,6dvh); padding:40px; gap:26px; border-radius:28px; background:var(--surface); box-shadow:0 10px 34px rgb(24 32 61 / .08); }
   .result .stars-big { color:var(--sun); }
 }
 @media (min-width:1000px) and (max-height:700px) {
   [data-lesson-view] .pbody .wrap { padding-block:24px; gap:18px; }
-  .player[data-lesson-view] { grid-template-rows:auto minmax(4px,1fr) minmax(0,auto) minmax(110px,auto) minmax(4px,1fr); }
 }
 
 @media (hover:hover) {
