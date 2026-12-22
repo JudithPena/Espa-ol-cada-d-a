@@ -1,0 +1,2380 @@
+id: manos_en_la_masa
+number: 51
+level: B1
+title: "Con las manos en la masa — готовим вместе"
+goals:
+  - "понять рецепт и объяснить, как готовят блюдо"
+  - "назвать овощи, фрукты, орехи и выпечку"
+  - "говорить о количестве: половина, треть, щепотка, по вкусу"
+  - "заменить то, чего нет дома, и спасти блюдо"
+
+# План B1, тема 51: se pasivo с согласованием (B1-14), дроби (B1-18), род плодов и деревьев (B1-19).
+# Сюжет: Ли учит друзей готовить: овощи, бульон, выпечка. Пабло сжигает всё, кроме воды.
+# Карта экранов: docs/site_slide_maps/51_manos_en_la_masa.md
+lessons:
+  - id: clase_li
+    kind: dialogue
+    title: "Hoy cocinamos nosotros"
+    goal: "понять первый урок Ли"
+    version: 2
+    forms: ["cuánta", "cuántas"]
+    allow: [empanada, horno, "añade", saco]
+    vocab:
+      - "🫓 la masa [ма́са] — тесто; масса {note: \"Con las manos en la masa — «с поличным».\"} :: La masa está lista. — Тесто готово."
+      - "🌾 la harina [ари́на] — мука :: Falta un poco de harina. — Не хватает немного муки."
+      - "🥣 la mezcla [мэ́θкла] — смесь :: Pon la mezcla en el horno. — Поставь смесь в духовку."
+      - "🥄 remover [рэмобэ́р] — помешивать {note: \"Чередование: remuevo, remueve.\"} :: Remueve la sopa cada cinco minutos. — Помешивай суп каждые пять минут."
+    blocks:
+      - "Воскресенье, кухня Ли. Ученики в фартуках: Ана, Пабло и Том. Ли уже жалеет. Послушайте."
+      - dialogue:
+          id: empanada
+          hidden: true
+          lines:
+            - "Li: Hoy hacemos empanada. Primero, la masa. | Сегодня делаем эмпанаду. Сначала тесто."
+            - "Tom: ¿Cuánta harina se pone? | Сколько кладут муки?"
+            - "Li: Medio kilo. ¡Medio, Tom! ¡Eso es un saco! | Полкило. Пол, Том! Это же мешок!"
+            - "Ana: ¿Y ahora? | А теперь?"
+            - "Li: Se añade el agua poco a poco y se remueve la mezcla con las manos. | Понемногу добавляют воду и мешают смесь руками."
+            - "Pablo: ¿Con las manos? ¿Con estas? | Руками? Вот этими?"
+            - "Li: Limpias, Pablo. | Чистыми, Пабло."
+            - "Ana: Li, mi masa se mueve sola. | Ли, моё тесто само шевелится."
+            - "Li: Eso es el gato. ¡No lo metas en el horno! | Это кот. Не ставь его в духовку!"
+      - choose:
+          title: "Что происходит на кухне?"
+          source: empanada
+          items:
+            - q: "¿Qué error hizo Tom?"
+              options: "Trajo demasiado. | Olvidó el agua. | Rompió el horno."
+              explain: "¡Medio, Tom! ¡Eso es un saco!"
+            - q: "¿Con qué se trabaja?"
+              options: "Con las manos. | Con un cuchillo. | Con el gato."
+              explain: "«¿Con las manos? ¿Con estas?» — «Limpias, Pablo»."
+            - q: "¿Qué se mueve al lado de Ana?"
+              options: "El gato. | La sopa. | Tom."
+              explain: "Eso es el gato. ¡No lo metas en el horno!"
+      - learn: ["la masa", "la harina", "la mezcla", remover]
+      - match:
+          title: "Соедините пары"
+          free: true
+          rule: none
+          pairs: ["la masa — тесто; масса", "la harina — мука", "la mezcla — смесь", "remover — помешивать"]
+      - text:
+          id: notice
+          slide: new
+          text: "Ли не говорит «ты кладёшь» или «я кладу». Она говорит: _**se pone**, **se añade**, **se remueve**_ — «кладут», «добавляют», «помешивают». Так звучат рецепты."
+      - choose:
+          title: "Кто это делает?"
+          free: true
+          rule: notice
+          items:
+            - q: "Se añade el agua."
+              options: "Неважно кто: так делают. | Только Ли. | Вода сама."
+              explain: "Se añade — «добавляют»."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Дай тесту отдохнуть час. Deja descansar la ___ una hora."
+              a: masa
+              format: "одно слово"
+              explain: "Deja descansar la masa una hora. — Дай тесту отдохнуть час."
+            - q: "У тебя мука на носу. Tienes ___ en la nariz."
+              a: harina
+              format: "одно слово"
+              explain: "Tienes harina en la nariz. — У тебя мука на носу."
+            - q: "Это смесь мёда и лимона. Es una ___ de miel y limón."
+              a: mezcla
+              format: "одно слово"
+              explain: "Es una mezcla de miel y limón. — Это смесь мёда и лимона."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "La masa está lista."
+              options: "Тесто готово. | Тесто ещё сырое. | Тесто стоит в холодильнике."
+              explain: "La masa está lista. — Тесто готово."
+              noaudio:
+                q: "Что значит «La masa está lista»?"
+                options: "Тесто готово. | Тесто ещё сырое. | Тесто стоит в холодильнике."
+            - say: "Es una mezcla de miel y limón."
+              options: "Это смесь мёда и лимона. | Здесь нет ни мёда, ни лимона. | Мёд дороже лимона."
+              explain: "Es una mezcla de miel y limón. — Это смесь мёда и лимона."
+              noaudio:
+                q: "Что значит «Es una mezcla de miel y limón»?"
+                options: "Это смесь мёда и лимона. | Здесь нет ни мёда, ни лимона. | Мёд дороже лимона."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Remueve la sopa cada cinco minutos."
+              ru: "Помешивай суп каждые пять минут."
+
+  - id: se_pela
+    kind: grammar
+    title: "Se pela, se cortan"
+    goal: "рассказать, как готовят"
+    version: 2
+    allow: ["sartén", trozos, "añaden", "freír", "fríen", ajos, "añade"]
+    blocks:
+      - compare:
+          id: uno_varios
+          title: "Один предмет и несколько"
+          cards:
+            - head: "один"
+              say: false
+              label: "se + él"
+              tone: blue
+              ex: ["**Se pela** la patata. — Картофелину чистят.", "**Se corta** el queso. — Сыр режут."]
+            - head: "много"
+              say: false
+              label: "se + ellos"
+              tone: sun
+              ex: ["**Se pelan** las patatas. — Картошку чистят.", "**Se cortan** los tomates. — Помидоры режут."]
+      - note:
+          id: acuerdo
+          text: "По-русски мы говорим «режут» обо всём. По-испански глагол смотрит на предмет: один — **se corta**, много — **se cortan**."
+      - choose:
+          title: "Выберите форму"
+          skill: se_pela
+          rule: acuerdo
+          items:
+            - q: "___ las cebollas en trozos pequeños."
+              options: "Se cortan | Se corta | Se cortamos"
+              explain: "Las cebollas — много."
+            - q: "___ el aceite en la sartén."
+              options: "Se pone | Se ponen | Se pongo"
+              explain: "El aceite — один."
+            - q: "___ los huevos con la leche."
+              options: "Se mezclan | Se mezcla | Mezclan se"
+              explain: "Los huevos — много."
+      - write:
+          title: "Впишите форму"
+          skill: se_pela
+          rule: acuerdo
+          format: "se + глагол"
+          items:
+            - q: "(Pelar) ___ las patatas."
+              a: "Se pelan"
+              explain: "Las patatas → se pelan."
+              mistakes:
+                "se pela": "Картофелин много: **se pelan**."
+            - q: "(Lavar) ___ el arroz tres veces."
+              a: "Se lava"
+              explain: "El arroz → se lava."
+            - q: "(Freír) ___ los ajos dos minutos."
+              a: "Se fríen"
+              explain: "Freír → se fríen."
+            - q: "(Servir) ___ la sopa muy caliente."
+              a: "Se sirve"
+              explain: "Servir → se sirve."
+      - table:
+          id: recetas
+          title: "Три способа дать рецепт"
+          rows:
+            - ["всем вообще", "**Se cortan** los tomates."]
+            - ["другу", "**Corta** los tomates. **No** los **cortes** muy grandes."]
+            - ["читателю книги", "**Corte** los tomates."]
+      - choose:
+          title: "Кому говорят?"
+          skill: se_pela
+          rule: recetas
+          items:
+            - say: "Se cortan los tomates."
+              options: "Всем вообще. | Другу. | Читателю на «вы»."
+              explain: "Se + глагол — общее правило."
+              noaudio:
+                q: "Что значит «Se cortan los tomates»?"
+                options: "Всем вообще. | Другу. | Читателю на «вы»."
+            - say: "Corta los tomates."
+              options: "Другу. | Всем вообще. | Читателю на «вы»."
+              explain: "Corta — приказ на «ты»."
+              noaudio:
+                q: "Что значит «Corta los tomates»?"
+                options: "Другу. | Всем вообще. | Читателю на «вы»."
+      - build:
+          title: "Соберите фразу"
+          skill: se_pela
+          rule: acuerdo
+          items:
+            - es: "Se añaden dos huevos y se remueve todo."
+              ru: "Добавляют два яйца и всё перемешивают."
+              extra: ["añade"]
+            - es: "Primero se lavan las verduras."
+              ru: "Сначала моют овощи."
+              extra: [lava]
+      - write:
+          title: "Из приказа в рецепт"
+          skill: se_pela
+          rule: recetas
+          format: "se + глагол"
+          items:
+            - q: "Pela los ajos. → ___ los ajos."
+              a: "Se pelan"
+              explain: "Los ajos → se pelan."
+            - q: "Pon el agua en el fuego. → ___ el agua en el fuego."
+              a: "Se pone"
+              explain: "El agua → se pone."
+      - compose:
+          title: "Мой завтрак"
+          skill: se_pela
+          rule: recetas
+          items:
+            - q: "Объясните, как готовят ваш обычный завтрак. Три-четыре шага, через se."
+              format: "Primero se… Después se…"
+              words: [12, 60]
+              sentences: 3
+              checks:
+                - label: "se + глагол"
+                  re: "\\bse \\w+(a|e|an|en)\\b"
+                - label: "порядок"
+                  any: [primero, "después", luego, "al final"]
+              sample: "Primero se corta el pan y se pone en la tostadora. Después se pelan dos tomates y se mezclan con aceite y sal. Al final se pone todo encima del pan y se come de pie, porque es tarde."
+              sample_ru: "Сначала режут хлеб и кладут в тостер. Потом чистят два помидора и смешивают с маслом и солью. В конце всё кладут на хлеб и едят стоя, потому что уже поздно."
+
+  - id: vocab_cocinar
+    kind: vocab
+    title: "Hervir, cocer, enfriar"
+    goal: "назвать, что делают с продуктами"
+    version: 2
+    allow: [tapa, "paño", huele, quemado, rellena, cuidado, olla, "añade"]
+    vocab:
+      - "♨️ hervir [эрби́р] — кипеть; кипятить {note: \"Чередование: hiervo, hierve.\"} :: El agua ya hierve. — Вода уже кипит."
+      - "🍲 cocer [коθэ́р] — варить {note: \"Чередование: cuezo, cueces, cuece.\"} :: Cuece los huevos diez minutos. — Вари яйца десять минут."
+      - "🧊 enfriar [энфрья́р] — остудить {note: \"Ударение: enfrío, enfría.\"} :: Deja enfriar la tarta. — Дай торту остыть."
+      - "🫕 tapar [тапа́р] — накрывать :: Tapa la olla y espera. — Накрой кастрюлю и жди."
+      - "➕ agregar [агрэга́р] — добавлять :: Agrega la sal al final. — Добавь соль в конце."
+      - "✂️ dividir [дибиди́р] — делить :: Divide la masa en dos partes. — Раздели тесто на две части."
+      - "🔥 quemarse [кэма́рсэ] — подгореть; обжечься {forms: [se ha quemado, te vas a quemar, se quema, me quemé]} :: Se ha quemado el arroz. — Рис подгорел."
+    blocks:
+      - "Пабло спросил, чем hervir отличается от cocer. Ли поставила две кастрюли."
+      - learn: [hervir, cocer, enfriar, tapar]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Hay que ___ la leche. — Молоко надо вскипятить."
+              options: "hervir | tapa | Enfría"
+              explain: "hervir — кипеть; кипятить."
+            - q: "La pasta se ___ sin tapa. — Макароны варят без крышки."
+              options: "cuece | Enfría | tapa"
+              explain: "cocer — варить."
+            - q: "___ el vino en la nevera. — Охлади вино в холодильнике."
+              options: "Enfría | cuece | hervir"
+              explain: "enfriar — остудить."
+            - q: "Se ___ con un paño limpio. — Накрывают чистым полотенцем."
+              options: "tapa | hervir | cuece"
+              explain: "tapar — накрывать."
+      - learn: [agregar, dividir, quemarse]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["agregar — добавлять", "dividir — делить", "quemarse — подгореть; обжечься"]
+      - dialogue:
+          id: olla
+          title: "Пабло у плиты"
+          lines:
+            - "Pablo: Li, el agua hierve. ¿Qué hago? | Ли, вода кипит. Что делать?"
+            - "Li: Agrega la sal y la pasta. Y no la tapes. | Добавь соль и макароны. И не накрывай."
+            - "Pablo: ¿Cuánto tiempo se cuece? | Сколько варить?"
+            - "Li: Nueve minutos. Remueve de vez en cuando. | Девять минут. Время от времени помешивай."
+            - "Tom: Huele a quemado. | Пахнет горелым."
+            - "Pablo: ¡Imposible! ¡Si solo hay agua! | Не может быть! Там же только вода!"
+            - "Li: Pablo, eso no es la pasta. Es el paño. | Пабло, это не макароны. Это полотенце."
+            - "Tom: Es la primera persona que quema el agua. | Он первый человек, у которого подгорела вода."
+      - choose:
+          title: "Что пошло не так?"
+          source: olla
+          skill: cocina_b1
+          items:
+            - q: "¿Cuándo se echa la pasta?"
+              options: "Cuando el agua hierve. | Cuando el agua está fría. | Al final."
+              explain: "El agua hierve… Agrega la sal y la pasta."
+            - q: "¿Qué se ha quemado?"
+              options: "Un paño. | La pasta. | El agua."
+              explain: "Eso no es la pasta. Es el paño."
+            - q: "¿Qué no hay que hacer con la pasta?"
+              options: "Taparla. | Removerla. | Cocerla."
+              explain: "Y no la tapes."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Молоко надо вскипятить. Hay que ___ la leche."
+              a: hervir
+              format: "одно слово"
+              explain: "Hay que hervir la leche. — Молоко надо вскипятить."
+            - q: "Макароны варят без крышки. La pasta se ___ sin tapa."
+              a: cuece
+              format: "одно слово"
+              explain: "La pasta se cuece sin tapa. — Макароны варят без крышки."
+            - q: "Охлади вино в холодильнике. ___ el vino en la nevera."
+              a: "Enfría"
+              format: "одно слово"
+              explain: "Enfría el vino en la nevera. — Охлади вино в холодильнике."
+            - q: "Добавляют стакан молока. Se ___ un vaso de leche."
+              a: "agrega | añade"
+              format: "одно слово"
+              explain: "Se agrega un vaso de leche. — Добавляют стакан молока."
+      - write:
+          title: "Что надо сделать?"
+          free: true
+          skill: cocina_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "La sopa está demasiado caliente: hay que ___ un poco."
+              a: "enfriarla | esperar"
+              explain: "Остудить — enfriar."
+            - q: "Somos cuatro y hay una pizza: hay que ___ en cuatro partes."
+              a: "dividirla | cortarla"
+              explain: "Разделить — dividir."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Dividimos la cuenta entre cuatro."
+              options: "Мы разделили счёт на четверых. | Счёт заплатили четыре раза. | Каждый заплатил за своё."
+              explain: "Dividimos la cuenta entre cuatro. — Мы разделили счёт на четверых."
+              noaudio:
+                q: "Что значит «Dividimos la cuenta entre cuatro»?"
+                options: "Мы разделили счёт на четверых. | Счёт заплатили четыре раза. | Каждый заплатил за своё."
+            - say: "Se ha quemado el arroz."
+              options: "Рис подгорел. | Рис ещё сырой. | Рис уже остыл."
+              explain: "Se ha quemado el arroz. — Рис подгорел."
+              noaudio:
+                q: "Что значит «Se ha quemado el arroz»?"
+                options: "Рис подгорел. | Рис ещё сырой. | Рис уже остыл."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Agrega la sal al final."
+              ru: "Добавь соль в конце."
+
+  - id: escucha_cocina
+    kind: practice
+    supplemental: true
+    title: "На слух · Команды на кухне"
+    goal: "узнать на слух действия повара"
+    version: 2
+    allow: [tapa, "paño", quemado, cuidado, el, la, a, de, en, con, nariz, miel]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Hay que hervir la leche."
+              options: "Молоко надо вскипятить. | Добавляют стакан молока. | Это смесь мёда и лимона."
+              explain: "Hay que hervir la leche. — Молоко надо вскипятить."
+              noaudio:
+                q: "Что значит «Hay que hervir la leche»?"
+                options: "Молоко надо вскипятить. | Добавляют стакан молока. | Это смесь мёда и лимона."
+            - say: "Es una mezcla de miel y limón."
+              options: "Это смесь мёда и лимона. | Дай тесту отдохнуть час. | Молоко надо вскипятить."
+              explain: "Es una mezcla de miel y limón. — Это смесь мёда и лимона."
+              noaudio:
+                q: "Что значит «Es una mezcla de miel y limón»?"
+                options: "Это смесь мёда и лимона. | Дай тесту отдохнуть час. | Молоко надо вскипятить."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Enfría el vino en la nevera."
+              q: "___ el vino en la nevera."
+              a: "Enfría"
+              format: "одно слово"
+              noaudio:
+                q: "Охлади вино в холодильнике. ___ el vino en la nevera."
+                a: "Enfría"
+                format: "одно слово"
+              explain: "Enfría el vino en la nevera. — Охлади вино в холодильнике."
+            - say: "La pasta se cuece sin tapa."
+              q: "La pasta se ___ sin tapa."
+              a: cuece
+              format: "одно слово"
+              noaudio:
+                q: "Макароны варят без крышки. La pasta se ___ sin tapa."
+                a: cuece
+                format: "одно слово"
+              explain: "La pasta se cuece sin tapa. — Макароны варят без крышки."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "¡Cuidado! Te vas a quemar."
+              q: "Какое слово прозвучало?"
+              options: "Te vas a quemar | mezcla | masa"
+              noaudio:
+                q: "Осторожно! Обожжёшься. ¡Cuidado! ___."
+                options: "Te vas a quemar | mezcla | masa"
+              explain: "¡Cuidado! Te vas a quemar. — Осторожно! Обожжёшься."
+            - say: "Se agrega un vaso de leche."
+              q: "Какое слово прозвучало?"
+              options: "agrega | masa | Enfría"
+              noaudio:
+                q: "Добавляют стакан молока. Se ___ un vaso de leche."
+                options: "agrega | masa | Enfría"
+              explain: "Se agrega un vaso de leche. — Добавляют стакан молока."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Deja descansar la masa una hora."
+              options: "Дай тесту отдохнуть час. | Макароны варят без крышки. | Молоко надо вскипятить."
+              explain: "Deja descansar la masa una hora. — Дай тесту отдохнуть час."
+              noaudio:
+                q: "Что значит «Deja descansar la masa una hora»?"
+                options: "Дай тесту отдохнуть час. | Макароны варят без крышки. | Молоко надо вскипятить."
+            - say: "Se tapa con un paño limpio."
+              options: "Накрывают чистым полотенцем. | Это смесь мёда и лимона. | Макароны варят без крышки."
+              explain: "Se tapa con un paño limpio. — Накрывают чистым полотенцем."
+              noaudio:
+                q: "Что значит «Se tapa con un paño limpio»?"
+                options: "Накрывают чистым полотенцем. | Это смесь мёда и лимона. | Макароны варят без крышки."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Tienes harina en la nariz."
+              q: "Tienes ___ en la nariz."
+              a: harina
+              format: "одно слово"
+              noaudio:
+                q: "У тебя мука на носу. Tienes ___ en la nariz."
+                a: harina
+                format: "одно слово"
+              explain: "Tienes harina en la nariz. — У тебя мука на носу."
+            - say: "Dividimos la cuenta entre cuatro."
+              q: "___ la cuenta entre cuatro."
+              a: "Dividimos"
+              format: "одно слово"
+              noaudio:
+                q: "Мы разделили счёт на четверых. ___ la cuenta entre cuatro."
+                a: "Dividimos"
+                format: "одно слово"
+              explain: "Dividimos la cuenta entre cuatro. — Мы разделили счёт на четверых."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Se ha quemado el arroz."
+              a: "Se ha quemado el arroz"
+              explain: "Se ha quemado el arroz. — Рис подгорел."
+              noaudio:
+                q: "Напишите по-испански: «Рис подгорел»."
+                a: "Se ha quemado el arroz"
+            - say: "Agrega la sal al final."
+              a: "Agrega la sal al final"
+              explain: "Agrega la sal al final. — Добавь соль в конце."
+              noaudio:
+                q: "Напишите по-испански: «Добавь соль в конце»."
+                a: "Agrega la sal al final"
+
+  - id: vocab_verduras
+    kind: vocab
+    title: "Lo verde de la vida"
+    goal: "назвать овощи на рынке"
+    version: 2
+    allow: [rodajas, dulce, fina, congelados, valen, entera, diente, frijoles]
+    vocab:
+      - "🍆 la berenjena [бэрэнхэ́на] — баклажан :: Las berenjenas se cortan en rodajas. — Баклажаны режут кружочками."
+      - "🥒 el calabacín [калабаθи́н] — кабачок :: Hice una crema de calabacín. — Я сделал крем-суп из кабачка."
+      - "🎃 la calabaza [калаба́θа] — тыква :: La sopa de calabaza es dulce. — Тыквенный суп сладкий."
+      - "🥬 la col [коль] — капуста :: Mi abuela hace sopa de col. — Моя бабушка варит капустный суп."
+      - "🫛 los guisantes [гиса́нтэс] — горошек :: Arroz con guisantes, por favor. — Рис с горошком, пожалуйста."
+      - "🫘 las judías [худи́ас] — фасоль {note: \"В Мексике — los frijoles.\"} :: Las judías verdes se cuecen poco. — Стручковую фасоль варят недолго."
+      - "🌿 el perejil [пэрэхи́ль] — петрушка :: Al final se pone un poco de perejil. — В конце кладут немного петрушки."
+      - "🧄 la cabeza de ajo [кабэ́θа дэ а́хо] — головка чеснока {note: \"Un diente de ajo — «зубчик».\"} :: Se añade una cabeza de ajo entera. — Добавляют целую головку чеснока."
+    blocks:
+      - "Рынок, восемь утра. Ли выбирает баклажаны, как другие — украшения."
+      - learn: ["la berenjena", "el calabacín", "la calabaza", "la col"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["la berenjena — баклажан", "el calabacín — кабачок", "la calabaza — тыква", "la col — капуста"]
+      - learn: ["los guisantes", "las judías", "el perejil", "la cabeza de ajo"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Los ___ congelados también valen. — Замороженный горошек тоже подойдёт."
+              options: "guisantes | berenjena | judías"
+              explain: "los guisantes — горошек."
+            - q: "Comemos ___ los jueves. — По четвергам мы едим фасоль."
+              options: "judías | calabaza | col"
+              explain: "las judías — фасоль."
+            - q: "En el mercado te regalan el ___. — На рынке петрушку дают бесплатно."
+              options: "perejil | judías | guisantes"
+              explain: "el perejil — петрушка."
+            - q: "Compra dos ___. — Купи две головки чеснока."
+              options: "cabezas de ajo | calabacines | guisantes"
+              explain: "la cabeza de ajo — головка чеснока."
+      - dialogue:
+          id: puesto
+          title: "У прилавка"
+          lines:
+            - "Vecina: ¿Qué le pongo, Li? | Что вам, Ли?"
+            - "Li: Dos berenjenas, un calabacín y una cabeza de ajo. | Два баклажана, кабачок и головку чеснока."
+            - "Vecina: ¿Judías? Están buenísimas. | Фасоль? Отличная."
+            - "Li: Medio kilo. ¿Y la calabaza, está dulce? | Полкило. А тыква сладкая?"
+            - "Vecina: Como mi nieta. ¿Se la corto? | Как моя внучка. Порезать?"
+            - "Li: No, me la llevo entera. ¡Pablo, cógela tú! | Нет, возьму целиком. Пабло, бери ты!"
+            - "Pablo: ¿Entera? ¡Pesa más que yo! | Целиком? Она тяжелее меня!"
+            - "Vecina: Tenga, un poco de perejil. El perejil no se cobra. | Держите петрушку. За петрушку денег не берут."
+      - choose:
+          title: "Что купила Ли?"
+          source: puesto
+          skill: productos_b1
+          items:
+            - q: "¿Qué no compra Li?"
+              options: "Guisantes. | Ajo. | Calabaza."
+              explain: "Berenjenas, calabacín, ajo, judías, calabaza."
+            - q: "¿Quién lleva la calabaza?"
+              options: "Pablo. | La vendedora. | Li."
+              explain: "¡Pablo, cógela tú!"
+            - q: "¿Cuánto cuesta el perejil?"
+              options: "Nada. | Medio euro. | Más que la calabaza."
+              explain: "El perejil no se cobra."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Ненавижу баклажаны. Odio la ___."
+              a: berenjena
+              format: "одно слово"
+              explain: "Odio la berenjena. — Ненавижу баклажаны."
+            - q: "Это тыква на шесть кило. Es una ___ de seis kilos."
+              a: calabaza
+              format: "одно слово"
+              explain: "Es una calabaza de seis kilos. — Это тыква на шесть кило."
+            - q: "Замороженный горошек тоже подойдёт. Los ___ congelados también valen."
+              a: guisantes
+              format: "одно слово"
+              explain: "Los guisantes congelados también valen. — Замороженный горошек тоже подойдёт."
+            - q: "На рынке петрушку дают бесплатно. En el mercado te regalan el ___."
+              a: perejil
+              format: "одно слово"
+              explain: "En el mercado te regalan el perejil. — На рынке петрушку дают бесплатно."
+      - choose:
+          title: "Что лишнее?"
+          free: true
+          skill: productos_b1
+          rule: none
+          items:
+            - q: "Для сладкого пирога:"
+              options: "la col | la calabaza | la harina"
+              explain: "Капуста — не для сладкого."
+            - q: "Зелёное:"
+              options: "la berenjena | los guisantes | el perejil"
+              explain: "Баклажан фиолетовый."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "La col se corta muy fina."
+              options: "Капусту режут очень тонко. | Капусту варят целиком. | Капусту сегодня не режут."
+              explain: "La col se corta muy fina. — Капусту режут очень тонко."
+              noaudio:
+                q: "Что значит «La col se corta muy fina»?"
+                options: "Капусту режут очень тонко. | Капусту варят целиком. | Капусту сегодня не режут."
+            - say: "Comemos judías los jueves."
+              options: "По четвергам мы едим фасоль. | Мы едим фасоль каждый день. | В четверг мы не едим."
+              explain: "Comemos judías los jueves. — По четвергам мы едим фасоль."
+              noaudio:
+                q: "Что значит «Comemos judías los jueves»?"
+                options: "По четвергам мы едим фасоль. | Мы едим фасоль каждый день. | В четверг мы не едим."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Hice una crema de calabacín."
+              ru: "Я сделал крем-суп из кабачка."
+
+  - id: repaso_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · пробка · решать"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [el, la, a, de, en, muerde, dura, atasco, acerca]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Llevaba una especie de sombrero."
+              options: "На нём было что-то вроде шляпы. | Во всём районе пропало электричество. | Предупреждаю: он кусается."
+              explain: "Llevaba una especie de sombrero. — На нём было что-то вроде шляпы."
+              noaudio:
+                q: "Что значит «Llevaba una especie de sombrero»?"
+                options: "На нём было что-то вроде шляпы. | Во всём районе пропало электричество. | Предупреждаю: он кусается."
+            - say: "Se acerca a la ventana."
+              options: "Он подходит к окну. | Предупреждаю: он кусается. | Подъём очень тяжёлый."
+              explain: "Se acerca a la ventana. — Он подходит к окну."
+              noaudio:
+                q: "Что значит «Se acerca a la ventana»?"
+                options: "Он подходит к окну. | Предупреждаю: он кусается. | Подъём очень тяжёлый."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Это ради вашей безопасности. Es por su ___."
+              a: seguridad
+              format: "одно слово, начинается на «s…»"
+              explain: "Es por su seguridad. — Это ради вашей безопасности."
+            - q: "Во всём районе пропало электричество. Se fue la ___ en todo el barrio."
+              a: "electricidad | luz"
+              format: "одно слово, начинается на «e…»"
+              explain: "Se fue la electricidad en todo el barrio. — Во всём районе пропало электричество."
+            - q: "Предупреждаю: он кусается. Te ___ que muerde."
+              a: advierto
+              format: "одно слово, начинается на «a…»"
+              explain: "Te advierto que muerde. — Предупреждаю: он кусается."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "La subida es muy dura."
+              ru: "Подъём очень тяжёлый."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Огромная пробка. Hay un ___ enorme."
+              a: atasco
+              format: "одно слово, начинается на «a…»"
+              explain: "Hay un atasco enorme. — Огромная пробка."
+            - q: "Слезами ничего не решишь. Llorar no ___ nada."
+              a: "resuelve | soluciona"
+              format: "одно слово, начинается на «r…»"
+              explain: "Llorar no resuelve nada. — Слезами ничего не решишь."
+            - q: "После обеда я хожу в автошколу. Voy a la ___ por la tarde."
+              a: autoescuela
+              format: "одно слово, начинается на «a…»"
+              explain: "Voy a la autoescuela por la tarde. — После обеда я хожу в автошколу."
+            - q: "В отпуске мне надо отключиться от дел. En vacaciones necesito ___."
+              a: desconectar
+              format: "одно слово, начинается на «d…»"
+              explain: "En vacaciones necesito desconectar. — В отпуске мне надо отключиться от дел."
+
+  - id: un_tercio
+    kind: grammar
+    title: "Medio, un tercio, tres cuartos"
+    goal: "назвать половину, треть и три четверти"
+    version: 2
+    allow: [mitad, tercio, tercios, cuartos, quinto, suficiente, gramos, "añade", "añaden"]
+    vocab:
+      - "👌 bastar [баста́р] — хватать, быть достаточным :: Con dos huevos basta. — Двух яиц хватит."
+      - "📦 sobrar [собра́р] — оставаться, быть лишним :: Sobra comida para mañana. — Еды останется и на завтра."
+    blocks:
+      - table:
+          id: partes
+          title: "Доли"
+          rows:
+            - ["½", "medio kilo, media hora, la mitad de la masa"]
+            - ["⅓", "un tercio"]
+            - ["⅔", "dos tercios"]
+            - ["¼", "un cuarto de kilo"]
+            - ["¾", "tres cuartos de hora"]
+            - ["⅕", "un quinto"]
+      - note:
+          id: medio
+          text: "**Medio / media** — без _un_: _medi**o** kilo, medi**a** taza_. После целого — **y medio**: _un kilo **y medio**, dos tazas **y media**_. «Половина чего-то» — **la mitad de**."
+      - choose:
+          title: "Выберите"
+          skill: fracciones
+          rule: medio
+          items:
+            - q: "Pon ___ taza de aceite."
+              options: "media | medio | la mitad"
+              explain: "La taza → media."
+            - q: "Se cuece una hora y ___."
+              options: "media | medio | mitad"
+              explain: "La hora → media."
+            - q: "Se guarda ___ de la masa en la nevera."
+              options: "la mitad | medio | media"
+              explain: "«Половина чего-то» — la mitad de."
+      - choose:
+          title: "Послушайте и выберите долю"
+          skill: fracciones
+          rule: partes
+          items:
+            - say: "tres cuartos de litro"
+              options: "¾ литра | ¼ литра | ⅓ литра"
+              explain: "Tres cuartos — три четверти."
+              noaudio:
+                q: "Что значит «tres cuartos de litro»?"
+                options: "¾ литра | ¼ литра | ⅓ литра"
+            - say: "dos tercios de la mezcla"
+              options: "⅔ смеси | ⅓ смеси | ¾ смеси"
+              explain: "Dos tercios — две трети."
+              noaudio:
+                q: "Что значит «dos tercios de la mezcla»?"
+                options: "⅔ смеси | ⅓ смеси | ¾ смеси"
+      - write:
+          title: "Запишите словами"
+          skill: fracciones
+          rule: partes
+          format: "доля"
+          items:
+            - q: "½ kilo de harina → ___ kilo de harina"
+              a: medio
+              explain: "Medio kilo."
+            - q: "⅓ de la pizza → un ___ de la pizza"
+              a: tercio
+              explain: "Un tercio."
+            - q: "¼ de hora → un ___ de hora"
+              a: cuarto
+              explain: "Un cuarto de hora."
+            - q: "1 ½ kilos → un kilo y ___"
+              a: medio
+              explain: "Un kilo y medio."
+      - learn: [bastar, sobrar]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["bastar — хватать, быть достаточным", "sobrar — оставаться, быть лишним"]
+      - choose:
+          title: "Хватит или останется?"
+          skill: fracciones
+          rule: none
+          items:
+            - q: "Necesitas dos huevos y tienes seis:"
+              options: "Sobran cuatro. | Faltan cuatro. | Basta con cuatro."
+              explain: "Лишние — sobran."
+            - q: "Necesitas media taza y tienes media taza:"
+              options: "Basta. | Sobra. | Falta."
+              explain: "Как раз хватит — basta."
+      - write:
+          title: "Впишите слово"
+          rule: none
+          items:
+            - q: "Достаточно половины чашки. ___ con media taza."
+              a: "Basta | Es suficiente"
+              format: "одно слово"
+              explain: "Basta con media taza. — Достаточно половины чашки."
+            - q: "Осталась треть теста. Ha ___ un tercio de la masa."
+              a: sobrado
+              format: "одно слово"
+              explain: "Ha sobrado un tercio de la masa. — Осталась треть теста."
+      - build:
+          title: "Соберите фразу"
+          skill: fracciones
+          rule: medio
+          items:
+            - es: "Se añade un kilo y medio de harina."
+              ru: "Добавляют полтора килограмма муки."
+              extra: [mitad]
+            - es: "Con un cuarto de litro basta."
+              ru: "Четверти литра достаточно."
+              extra: [medio]
+      - compose:
+          title: "На сколько человек?"
+          skill: fracciones
+          rule: partes
+          items:
+            - q: "Рецепт на шестерых: 600 граммов муки, 3 яйца, 300 миллилитров молока. Вас трое. Скажите, сколько чего взять и что останется."
+              format: "Se pone la mitad de…"
+              words: [8, 50]
+              sentences: 2
+              checks:
+                - label: "доля"
+                  re: "\\b(medio|media|mitad|tercio|cuarto|cuartos)\\b"
+                - label: "что делают"
+                  any: ["se pone", "se ponen", "se añade", "se añaden", basta, bastan, sobra, sobran]
+              sample: "Se pone la mitad de todo: trescientos gramos de harina y un cuarto de litro de leche, más o menos. Con un huevo y medio basta. El medio huevo que sobra es para el gato."
+              sample_ru: "Кладут половину всего: триста граммов муки и примерно четверть литра молока. Полутора яиц хватит. Оставшиеся пол-яйца — коту."
+
+  - id: vocab_frutas
+    kind: vocab
+    title: "Del árbol al plato"
+    goal: "назвать фрукты и орехи — и деревья, на которых они растут"
+    version: 2
+    allow: [almendros, naranjos, manzanos, mermelada, maduros, "turrón", sombra, cuidado, nogal, cacahuate, manzano, naranjo, ciruelo, almendro, cerezo, albaricoquero, cereza]
+    vocab:
+      - "🍑 el albaricoque [альбарико́кэ] — абрикос {note: \"Исключение: и плод, и форма мужского рода; дерево — el albaricoquero.\"} :: Mermelada de albaricoque. — Абрикосовый джем."
+      - "🟣 la ciruela [θируэ́ла] — слива {note: \"Дерево — el ciruelo.\"} :: Las ciruelas son buenas para la digestión. — Сливы полезны для пищеварения."
+      - "🍓 la frambuesa [фрамбуэ́са] — малина :: Las frambuesas se estropean pronto. — Малина быстро портится."
+      - "🥥 el coco [ко́ко] — кокос :: El coco es difícil de abrir. — Кокос трудно открыть."
+      - "🌰 la almendra [альмэ́ндра] — миндаль {note: \"Дерево — el almendro.\"} :: La tarta lleva almendras. — В торте миндаль."
+      - "🌰 la nuez [нуэθ] — грецкий орех {note: \"Дерево — el nogal.\"} :: Pan con nueces y miel. — Хлеб с орехами и мёдом."
+      - "🥜 el cacahuete [какауэ́тэ] — арахис {note: \"В Мексике — el cacahuate.\"} :: Es alérgico a los cacahuetes. — У него аллергия на арахис."
+      - "🍇 las frutas secas [фру́тас сэ́кас] — сухофрукты :: Desayuna yogur con frutas secas. — На завтрак она ест йогурт с сухофруктами."
+    blocks:
+      - "Ли готовит десерт. Том уверен, что миндаль растёт в пакетах."
+      - learn: ["el albaricoque", "la ciruela", "la frambuesa", "el coco"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["el albaricoque — абрикос", "la ciruela — слива", "la frambuesa — малина", "el coco — кокос"]
+      - learn: ["la almendra", "la nuez", "el cacahuete", "las frutas secas"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Echa un poco de ___ encima. — Посыпь сверху миндалём."
+              options: "almendra | coco | albaricoques"
+              explain: "la almendra — миндаль."
+            - q: "Rompe la ___ con cuidado. — Аккуратно расколи орех."
+              options: "nuez | almendra | frutas secas"
+              explain: "la nuez — грецкий орех."
+            - q: "Un ___ no es una nuez. — Арахис — это не орех."
+              options: "cacahuete | nuez | frambuesa"
+              explain: "el cacahuete — арахис."
+            - q: "En Navidad comemos ___ y turrón. — На Рождество мы едим сухофрукты и туррон."
+              options: "frutas secas | frambuesa | albaricoques"
+              explain: "las frutas secas — сухофрукты."
+      - compare:
+          id: arbol
+          title: "Плод и дерево"
+          slide: new
+          cards:
+            - head: "плод"
+              say: false
+              label: "чаще женский род"
+              tone: sun
+              ex: ["**la** manzan**a** — яблоко", "**la** naranj**a** — апельсин", "**la** cirue**la** — слива"]
+            - head: "дерево"
+              say: false
+              label: "мужской род"
+              tone: blue
+              ex: ["**el** manzan**o** — яблоня", "**el** naranj**o** — апельсиновое дерево", "**el** ciruel**o** — слива (дерево)"]
+      - note:
+          id: regla
+          text: "Меняется одна буква: **-a** — на тарелке, **-o** — в саду. Так же: _la almendra / el almendro_, _la cereza / el cerezo_."
+      - choose:
+          title: "Плод или дерево?"
+          skill: arbol_fruta
+          rule: regla
+          items:
+            - q: "El naranjo da sombra."
+              options: "Дерево. | Плод."
+              explain: "Naranjo — апельсиновое дерево."
+            - q: "Pela la naranja, por favor."
+              options: "Плод. | Дерево."
+              explain: "Naranja — апельсин."
+      - write:
+          title: "Назовите дерево"
+          skill: arbol_fruta
+          rule: regla
+          format: "el + слово"
+          items:
+            - q: "la manzana → el ___"
+              a: manzano
+              explain: "-a → -o."
+            - q: "la almendra → el ___"
+              a: almendro
+              explain: "-a → -o."
+            - q: "la ciruela → el ___"
+              a: ciruelo
+              explain: "-a → -o."
+      - write:
+          title: "Впишите слово"
+          rule: none
+          items:
+            - q: "Эти абрикосы неспелые. Estos ___ no están maduros."
+              a: albaricoques
+              format: "одно слово"
+              explain: "Estos albaricoques no están maduros. — Эти абрикосы неспелые."
+            - q: "Хочу малиновое мороженое. Quiero un helado de ___."
+              a: frambuesa
+              format: "одно слово"
+              explain: "Quiero un helado de frambuesa. — Хочу малиновое мороженое."
+            - q: "Посыпь сверху миндалём. Echa un poco de ___ encima."
+              a: almendra
+              format: "одно слово"
+              explain: "Echa un poco de almendra encima. — Посыпь сверху миндалём."
+            - q: "Арахис — это не орех. Un ___ no es una nuez."
+              a: cacahuete
+              format: "одно слово"
+              explain: "Un cacahuete no es una nuez. — Арахис — это не орех."
+      - choose:
+          title: "Послушайте"
+          rule: none
+          items:
+            - say: "Me comí una ciruela verde."
+              options: "Я съел зелёную сливу. | Я съел спелую сливу. | Сливы сегодня зелёные."
+              explain: "Me comí una ciruela verde. — Я съел зелёную сливу."
+              noaudio:
+                q: "Что значит «Me comí una ciruela verde»?"
+                options: "Я съел зелёную сливу. | Я съел спелую сливу. | Сливы сегодня зелёные."
+            - say: "Pan con nueces y miel."
+              options: "Хлеб с орехами и мёдом. | Хлеб без орехов и сахара. | Мёд с орехами кончился."
+              explain: "Pan con nueces y miel. — Хлеб с орехами и мёдом."
+              noaudio:
+                q: "Что значит «Pan con nueces y miel»?"
+                options: "Хлеб с орехами и мёдом. | Хлеб без орехов и сахара. | Мёд с орехами кончился."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Me encanta la leche de coco."
+              ru: "Обожаю кокосовое молоко."
+
+  - id: escucha_mercado
+    kind: practice
+    supplemental: true
+    title: "На слух · Рынок"
+    goal: "узнать на слух овощи, фрукты и орехи"
+    version: 2
+    allow: ["añade", cuidado, dulce, fina, congelados, valen, entera, "turrón", la, a, de, en, con, los]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Un cacahuete no es una nuez."
+              options: "Арахис — это не орех. | Ненавижу баклажаны. | Я съел зелёную сливу."
+              explain: "Un cacahuete no es una nuez. — Арахис — это не орех."
+              noaudio:
+                q: "Что значит «Un cacahuete no es una nuez»?"
+                options: "Арахис — это не орех. | Ненавижу баклажаны. | Я съел зелёную сливу."
+            - say: "Compra dos calabacines."
+              options: "Купи два кабачка. | Я съел зелёную сливу. | Ненавижу баклажаны."
+              explain: "Compra dos calabacines. — Купи два кабачка."
+              noaudio:
+                q: "Что значит «Compra dos calabacines»?"
+                options: "Купи два кабачка. | Я съел зелёную сливу. | Ненавижу баклажаны."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "La col se corta muy fina."
+              q: "La ___ se corta muy fina."
+              a: col
+              format: "одно слово"
+              noaudio:
+                q: "Капусту режут очень тонко. La ___ se corta muy fina."
+                a: col
+                format: "одно слово"
+              explain: "La col se corta muy fina. — Капусту режут очень тонко."
+            - say: "Comemos judías los jueves."
+              q: "Comemos ___ los jueves."
+              a: "judías"
+              format: "одно слово"
+              noaudio:
+                q: "По четвергам мы едим фасоль. Comemos ___ los jueves."
+                a: "judías"
+                format: "одно слово"
+              explain: "Comemos judías los jueves. — По четвергам мы едим фасоль."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "Me comí una ciruela verde."
+              q: "Какое слово прозвучало?"
+              options: "ciruela | judías | calabaza"
+              noaudio:
+                q: "Я съел зелёную сливу. Me comí una ___ verde."
+                options: "ciruela | judías | calabaza"
+              explain: "Me comí una ciruela verde. — Я съел зелёную сливу."
+            - say: "Odio la berenjena."
+              q: "Какое слово прозвучало?"
+              options: "berenjena | cacahuete | calabacines"
+              noaudio:
+                q: "Ненавижу баклажаны. Odio la ___."
+                options: "berenjena | cacahuete | calabacines"
+              explain: "Odio la berenjena. — Ненавижу баклажаны."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Los guisantes congelados también valen."
+              options: "Замороженный горошек тоже подойдёт. | Капусту режут очень тонко. | На Рождество мы едим сухофрукты и туррон."
+              explain: "Los guisantes congelados también valen. — Замороженный горошек тоже подойдёт."
+              noaudio:
+                q: "Что значит «Los guisantes congelados también valen»?"
+                options: "Замороженный горошек тоже подойдёт. | Капусту режут очень тонко. | На Рождество мы едим сухофрукты и туррон."
+            - say: "Rompe la nuez con cuidado."
+              options: "Аккуратно расколи орех. | Это тыква на шесть кило. | Хочу малиновое мороженое."
+              explain: "Rompe la nuez con cuidado. — Аккуратно расколи орех."
+              noaudio:
+                q: "Что значит «Rompe la nuez con cuidado»?"
+                options: "Аккуратно расколи орех. | Это тыква на шесть кило. | Хочу малиновое мороженое."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "En Navidad comemos frutas secas y turrón."
+              q: "En Navidad comemos ___ y turrón."
+              a: "frutas secas"
+              format: "выражение: 2 слова"
+              noaudio:
+                q: "На Рождество мы едим сухофрукты и туррон. En Navidad comemos ___ y turrón."
+                a: "frutas secas"
+                format: "выражение: 2 слова"
+              explain: "En Navidad comemos frutas secas y turrón. — На Рождество мы едим сухофрукты и туррон."
+            - say: "Quiero un helado de frambuesa."
+              q: "Quiero un helado de ___."
+              a: frambuesa
+              format: "одно слово"
+              noaudio:
+                q: "Хочу малиновое мороженое. Quiero un helado de ___."
+                a: frambuesa
+                format: "одно слово"
+              explain: "Quiero un helado de frambuesa. — Хочу малиновое мороженое."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "La sopa de calabaza es dulce."
+              a: "La sopa de calabaza es dulce"
+              explain: "La sopa de calabaza es dulce. — Тыквенный суп сладкий."
+              noaudio:
+                q: "Напишите по-испански: «Тыквенный суп сладкий»."
+                a: "La sopa de calabaza es dulce"
+            - say: "Se añade una cabeza de ajo entera."
+              a: "Se añade una cabeza de ajo entera"
+              explain: "Se añade una cabeza de ajo entera. — Добавляют целую головку чеснока."
+              noaudio:
+                q: "Напишите по-испански: «Добавляют целую головку чеснока»."
+                a: "Se añade una cabeza de ajo entera"
+
+  - id: repaso_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · фен · штраф"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [trozos, el, la, a, de, en, con, treinta, "máquina", los, pegamento]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "No es caro, lo que pasa es que no me gusta."
+              options: "Это не дорого, просто мне не нравится. | На табличке написано «закрыто». | Звонить бесполезно: не отвечают."
+              explain: "No es caro, lo que pasa es que no me gusta. — Это не дорого, просто мне не нравится."
+              noaudio:
+                q: "Что значит «No es caro, lo que pasa es que no me gusta»?"
+                options: "Это не дорого, просто мне не нравится. | На табличке написано «закрыто». | Звонить бесполезно: не отвечают."
+            - say: "Me han puesto una multa."
+              options: "Мне выписали штраф. | Ограничение — тридцать в час. | В гостинице есть фен?"
+              explain: "Me han puesto una multa. — Мне выписали штраф."
+              noaudio:
+                q: "Что значит «Me han puesto una multa»?"
+                options: "Мне выписали штраф. | Ограничение — тридцать в час. | В гостинице есть фен?"
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Не работает, потому что не включён в розетку. No funciona porque no está ___."
+              a: enchufado
+              format: "одно слово, начинается на «e…»"
+              explain: "No funciona porque no está enchufado. — Не работает, потому что не включён в розетку."
+            - q: "В гостинице есть фен? ¿Hay ___ en el hotel?"
+              a: secador
+              format: "одно слово, начинается на «s…»"
+              explain: "¿Hay secador en el hotel? — В гостинице есть фен?"
+            - q: "Холодильник — бытовой прибор. La nevera es un ___."
+              a: "electrodoméstico"
+              format: "одно слово, начинается на «e…»"
+              explain: "La nevera es un electrodoméstico. — Холодильник — бытовой прибор."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "El límite es de treinta por hora."
+              ru: "Ограничение — тридцать в час."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Он не умеет обращаться с этой машиной. No sabe ___ esta máquina."
+              a: manejar
+              format: "одно слово, начинается на «m…»"
+              explain: "No sabe manejar esta máquina. — Он не умеет обращаться с этой машиной."
+            - q: "Склей кусочки клеем. ___ los trozos con pegamento."
+              a: "Pega"
+              format: "одно слово, начинается на «p…»"
+              explain: "Pega los trozos con pegamento. — Склей кусочки клеем."
+            - q: "На табличке написано «закрыто». El ___ dice «cerrado»."
+              a: letrero
+              format: "одно слово, начинается на «l…»"
+              explain: "El letrero dice «cerrado». — На табличке написано «закрыто»."
+            - q: "Звонить бесполезно: не отвечают. Es ___ llamar: no contestan."
+              a: "inútil"
+              format: "одно слово, начинается на «i…»"
+              explain: "Es inútil llamar: no contestan. — Звонить бесполезно: не отвечают."
+
+  - id: vocab_dulces
+    kind: vocab
+    title: "Algo dulce"
+    goal: "назвать выпечку и её состав"
+    version: 2
+    allow: [mojo, "melón", "plátano", "plátanos", "recién", sorpresas, bajita, fina, usan, usa, subido, dulce, maduros]
+    vocab:
+      - "🍰 el bizcocho [биθко́чо] — бисквит :: Mi madre hace un bizcocho riquísimo. — Мама делает вкуснейший бисквит."
+      - "🥯 el bollo [бо́йо] — сдобная булочка :: Un café y un bollo, por favor. — Кофе и булочку, пожалуйста."
+      - "🧁 la magdalena [магдале́на] — кекс, мадлен :: Mojo la magdalena en la leche. — Я макаю кекс в молоко."
+      - "🍇 las pasas [па́сас] — изюм :: No me gustan las pasas. — Я не люблю изюм."
+      - "🟤 la canela [канэ́ла] — корица :: Se echa un poco de canela. — Добавляют немного корицы."
+      - "🍌 maduro/a [маду́ро, маду́ра] — спелый; зрелый :: El plátano está muy maduro. — Банан очень спелый."
+      - "☕️ el grano [гра́но] — зерно :: Compro el café en grano. — Я покупаю кофе в зёрнах."
+      - "🍞 la rebanada [рэбана́да] — ломоть, кусок (хлеба) :: Dos rebanadas de pan con aceite. — Два ломтя хлеба с маслом."
+    blocks:
+      - "Воскресное утро. Из пекарни внизу пахнет так, что Ана забыла о диете."
+      - learn: ["el bizcocho", "el bollo", "la magdalena", "las pasas"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "El ___ ha subido mucho. — Бисквит хорошо поднялся."
+              options: "bizcocho | magdalenas | pasas"
+              explain: "el bizcocho — бисквит."
+            - q: "Los ___ están recién hechos. — Булочки только что из печи."
+              options: "bollos | bizcocho | magdalenas"
+              explain: "el bollo — сдобная булочка."
+            - q: "Hicimos doce ___. — Мы сделали двенадцать кексов."
+              options: "magdalenas | bizcocho | bollos"
+              explain: "la magdalena — кекс, мадлен."
+            - q: "Quita las ___ del bollo. — Он выковыривает изюм из булки."
+              options: "pasas | magdalenas | bollos"
+              explain: "las pasas — изюм."
+      - learn: ["la canela", "maduro/a", "el grano", "la rebanada"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["la canela — корица", "maduro/a — спелый; зрелый", "el grano — зерно", "la rebanada — ломоть, кусок (хлеба)"]
+      - reading:
+          id: panaderia
+          title: "El secreto de la panadería"
+          text: |
+            En mi calle hay una panadería sin nombre. A las siete, la cola llega hasta la esquina. La gente pide **bollos**, **magdalenas** y, sobre todo, el **bizcocho** de plátano. Una vez le pregunté a la dueña cuál era su secreto.
+
+            «Los plátanos —me dijo en voz baja—. Se usan muy **maduros**, negros. Los que nadie quiere». Luego puso un poco de **canela** y me miró. «Y otra cosa: nunca pongas **pasas**. La vida ya tiene bastantes sorpresas».
+          translation: |
+            На моей улице есть пекарня без названия. В семь очередь доходит до угла. Люди берут булочки, кексы и, главное, банановый бисквит. Однажды я спросила хозяйку, в чём её секрет.
+
+            «Бананы, — сказала она тихо. — Берут очень спелые, чёрные. Те, что никому не нужны». Потом добавила корицы и посмотрела на меня. «И ещё: никогда не клади изюм. В жизни и так хватает сюрпризов».
+      - choose:
+          title: "В чём секрет?"
+          source: panaderia
+          skill: productos_b1
+          items:
+            - q: "¿Qué compra sobre todo la gente?"
+              options: "El bizcocho de plátano. | Las magdalenas de pasas. | El café."
+              explain: "Sobre todo, el bizcocho de plátano."
+            - q: "¿Qué plátanos se usan?"
+              options: "Los muy maduros. | Los verdes. | Los más caros."
+              explain: "Se usan muy maduros, negros."
+            - q: "¿Qué no le gusta a la dueña?"
+              options: "Las pasas. | La canela. | La cola."
+              explain: "Nunca pongas pasas."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Булочки только что из печи. Los ___ están recién hechos."
+              a: bollos
+              format: "одно слово"
+              explain: "Los bollos están recién hechos. — Булочки только что из печи."
+            - q: "Рис с молоком и корицей. Arroz con leche y ___."
+              a: canela
+              format: "одно слово"
+              explain: "Arroz con leche y canela. — Рис с молоком и корицей."
+            - q: "Выбери спелую дыню. Elige un melón ___."
+              a: maduro
+              format: "одно слово"
+              explain: "Elige un melón maduro. — Выбери спелую дыню."
+            - q: "Отрежь тонкий ломтик. Corta una ___ fina."
+              a: rebanada
+              format: "одно слово"
+              explain: "Corta una rebanada fina. — Отрежь тонкий ломтик."
+      - write:
+          title: "Чего не хватает?"
+          free: true
+          skill: productos_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Arroz con leche y un poco de ___."
+              a: canela
+              explain: "Корица — la canela."
+            - q: "Para el desayuno, dos ___ de pan con tomate."
+              a: rebanadas
+              explain: "Ломтики хлеба — rebanadas."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "El bizcocho ha subido mucho."
+              options: "Бисквит хорошо поднялся. | Бисквит сгорел. | Бисквит не поднялся."
+              explain: "El bizcocho ha subido mucho. — Бисквит хорошо поднялся."
+              noaudio:
+                q: "Что значит «El bizcocho ha subido mucho»?"
+                options: "Бисквит хорошо поднялся. | Бисквит сгорел. | Бисквит не поднялся."
+            - say: "Quita las pasas del bollo."
+              options: "Он выковыривает изюм из булки. | Он кладёт изюм в булку. | В булке нет изюма."
+              explain: "Quita las pasas del bollo. — Он выковыривает изюм из булки."
+              noaudio:
+                q: "Что значит «Quita las pasas del bollo»?"
+                options: "Он выковыривает изюм из булки. | Он кладёт изюм в булку. | В булке нет изюма."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Mojo la magdalena en la leche."
+              ru: "Я макаю кекс в молоко."
+
+  - id: vocab_despensa
+    kind: vocab
+    title: "¿Qué hay en el armario?"
+    goal: "проверить запасы и годность продуктов"
+    version: 2
+    allow: [paella, trozo, fino, dentro, horno, tirar, congelado]
+    vocab:
+      - "📅 caducar [кадука́р] — истекать (о сроке годности) :: El yogur caduca mañana. — Срок йогурта истекает завтра."
+      - "🧊 congelar [конхэла́р] — замораживать :: Congela lo que sobra. — Заморозь то, что останется."
+      - "🥩 crudo/a [кру́до, кру́да] — сырой :: La carne está cruda por dentro. — Мясо внутри сырое."
+      - "🧀 los productos lácteos [проду́ктос ла́ктэос] — молочные продукты :: No como productos lácteos. — Я не ем молочное."
+      - "🦐 los mariscos [мари́скос] — морепродукты :: Paella de mariscos para cuatro. — Паэлья с морепродуктами на четверых."
+      - "🦃 el pavo [па́бо] — индейка :: El pavo se hace en el horno. — Индейку готовят в духовке."
+      - "🥓 el salchichón [сальчичо́н] — сухая колбаса :: Corta el salchichón muy fino. — Режь колбасу очень тонко."
+      - "🍜 los fideos [фидэ́ос] — вермишель :: Sopa de pollo con fideos. — Куриный суп с вермишелью."
+    blocks:
+      - "Ли открыла шкаф Пабло. Пабло отвернулся."
+      - learn: [caducar, congelar, "crudo/a", "los productos lácteos"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["caducar — истекать (о сроке годности)", "congelar — замораживать", "crudo/a — сырой", "los productos lácteos — молочные продукты"]
+      - learn: ["los mariscos", "el pavo", "el salchichón", "los fideos"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Es alérgica a los ___. — У неё аллергия на морепродукты."
+              options: "mariscos | fideos | salchichón"
+              explain: "los mariscos — морепродукты."
+            - q: "Un bocadillo de ___, por favor. — Бутерброд с индейкой, пожалуйста."
+              options: "pavo | mariscos | salchichón"
+              explain: "el pavo — индейка."
+            - q: "Solo queda un trozo de ___. — Остался только кусок колбасы."
+              options: "salchichón | fideos | pavo"
+              explain: "el salchichón — сухая колбаса."
+            - q: "Los ___ se cuecen en tres minutos. — Вермишель варится три минуты."
+              options: "fideos | mariscos | pavo"
+              explain: "los fideos — вермишель."
+      - dialogue:
+          id: armario_pablo
+          title: "Ревизия"
+          lines:
+            - "Li: Pablo, este yogur caducó en verano. | Пабло, этот йогурт просрочен с лета."
+            - "Pablo: ¿De qué año? | Какого года?"
+            - "Li: Prefiero no mirarlo. ¿Y esto? ¿Fideos? | Лучше не смотреть. А это? Вермишель?"
+            - "Pablo: Fideos, salchichón y un pavo congelado. | Вермишель, колбаса и замороженная индейка."
+            - "Li: ¿Un pavo entero? ¿Desde cuándo? | Целая индейка? С каких пор?"
+            - "Pablo: Es de la Navidad pasada. Me lo regaló mi madre. No sé cocinarlo. | С прошлого Рождества. Мама подарила. Я не умею её готовить."
+            - "Li: Hoy vas a aprender. | Сегодня научишься."
+            - "Pablo: ¿Y si queda crudo? | А если выйдет сырой?"
+            - "Li: Lo congelamos otra vez y viene tu madre. | Заморозим обратно и позовём твою маму."
+      - choose:
+          title: "Что в шкафу у Пабло?"
+          source: armario_pablo
+          skill: productos_b1
+          items:
+            - q: "¿Qué hay que tirar?"
+              options: "El yogur. | El pavo. | Los fideos."
+              explain: "Este yogur caducó en verano."
+            - q: "¿Por qué no ha comido el pavo?"
+              options: "No sabe prepararlo. | Está crudo. | No le gusta."
+              explain: "No sé cocinarlo."
+            - q: "¿De quién es el regalo?"
+              options: "De su madre. | De Li. | De un vecino."
+              explain: "Me lo regaló mi madre."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Молоко просрочено с марта. La leche ___ en marzo."
+              a: "caducó"
+              format: "одно слово"
+              explain: "La leche caducó en marzo. — Молоко просрочено с марта."
+            - q: "Хлеб можно замораживать. El pan se puede ___."
+              a: congelar
+              format: "одно слово"
+              explain: "El pan se puede congelar. — Хлеб можно замораживать."
+            - q: "Я не люблю сырую рыбу. El pescado ___ no me gusta."
+              a: crudo
+              format: "одно слово"
+              explain: "El pescado crudo no me gusta. — Я не люблю сырую рыбу."
+            - q: "Вермишель варится три минуты. Los ___ se cuecen en tres minutos."
+              a: fideos
+              format: "одно слово"
+              explain: "Los fideos se cuecen en tres minutos. — Вермишель варится три минуты."
+      - write:
+          title: "Одним словом"
+          free: true
+          skill: productos_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "No está cocinado: está ___."
+              a: "crudo | cruda"
+              explain: "Сырой — crudo."
+            - q: "La fecha del yogur ya pasó: el yogur ha ___."
+              a: caducado
+              explain: "Просрочен — ha caducado."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Es alérgica a los mariscos."
+              options: "У неё аллергия на морепродукты. | Она обожает морепродукты. | Она не ест молочное."
+              explain: "Es alérgica a los mariscos. — У неё аллергия на морепродукты."
+              noaudio:
+                q: "Что значит «Es alérgica a los mariscos»?"
+                options: "У неё аллергия на морепродукты. | Она обожает морепродукты. | Она не ест молочное."
+            - say: "Corta el salchichón muy fino."
+              options: "Режь колбасу очень тонко. | Не режь колбасу. | Режь колбасу толстыми кусками."
+              explain: "Corta el salchichón muy fino. — Режь колбасу очень тонко."
+              noaudio:
+                q: "Что значит «Corta el salchichón muy fino»?"
+                options: "Режь колбасу очень тонко. | Не режь колбасу. | Режь колбасу толстыми кусками."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "El pavo se hace en el horno."
+              ru: "Индейку готовят в духовке."
+
+  - id: repaso_3
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · ведро · свеча"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [mitad, el, velas, la, a, de, en, zona, fundido, "botón", "máquina", golpe]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Este botón se utiliza para parar la máquina."
+              options: "Эта кнопка служит, чтобы остановить машину. | Они живут в спальном районе. | Кто тебе установил антенну?"
+              explain: "Este botón se utiliza para parar la máquina. — Эта кнопка служит, чтобы остановить машину."
+              noaudio:
+                q: "Что значит «Este botón se utiliza para parar la máquina»?"
+                options: "Эта кнопка служит, чтобы остановить машину. | Они живут в спальном районе. | Кто тебе установил антенну?"
+            - say: "Empezó a llover a mitad de camino."
+              options: "На полпути начался дождь. | Поставь под кран ведро. | Кто тебе установил антенну?"
+              explain: "Empezó a llover a mitad de camino. — На полпути начался дождь."
+              noaudio:
+                q: "Что значит «Empezó a llover a mitad de camino»?"
+                options: "На полпути начался дождь. | Поставь под кран ведро. | Кто тебе установил антенну?"
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Он проехал на красный. ___ un semáforo en rojo."
+              a: "Se saltó"
+              format: "выражение: 2 слова, начинается на «s…»"
+              explain: "Se saltó un semáforo en rojo. — Он проехал на красный."
+            - q: "Они живут в спальном районе. Viven en una ___."
+              a: "zona residencial"
+              format: "выражение: 2 слова, начинается на «z…»"
+              explain: "Viven en una zona residencial. — Они живут в спальном районе."
+            - q: "Автобус резко затормозил. El autobús ___ de golpe."
+              a: "frenó"
+              format: "одно слово, начинается на «f…»"
+              explain: "El autobús frenó de golpe. — Автобус резко затормозил."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Cenamos a la luz de las velas."
+              ru: "Мы ужинали при свечах."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "В ванной перегорела лампочка. Se ha fundido la ___ del baño."
+              a: bombilla
+              format: "одно слово, начинается на «b…»"
+              explain: "Se ha fundido la bombilla del baño. — В ванной перегорела лампочка."
+            - q: "Поставь под кран ведро. Pon un ___ debajo del grifo."
+              a: cubo
+              format: "одно слово, начинается на «c…»"
+              explain: "Pon un cubo debajo del grifo. — Поставь под кран ведро."
+            - q: "Кто тебе установил антенну? ¿Quién te ___ la antena?"
+              a: "instaló | ha instalado"
+              format: "одно слово, начинается на «i…»"
+              explain: "¿Quién te instaló la antena? — Кто тебе установил антенну?"
+            - q: "Одолжишь мне свои инструменты? ¿Me dejas tus ___?"
+              a: herramientas
+              format: "одно слово, начинается на «h…»"
+              explain: "¿Me dejas tus herramientas? — Одолжишь мне свои инструменты?"
+
+  - id: vocab_medidas
+    kind: vocab
+    title: "Una cucharada, un pedazo"
+    goal: "отмерить продукты без весов"
+    version: 2
+    allow: [pimienta, zumo, economista, medidas, exactas, cucharadita, pensamientos, ojo, saco, trozos, tapa, olla]
+    vocab:
+      - "🥄 la cucharada [кучара́да] — столовая ложка (мера) :: Dos cucharadas de azúcar. — Две ложки сахара."
+      - "🥄 la cucharilla [кучари́йа] — чайная ложка :: Remueve con la cucharilla. — Помешай чайной ложкой."
+      - "🧀 el pedazo [пэда́θо] — кусок :: Dame un pedazo de queso. — Дай мне кусок сыра."
+      - "🍽 el platillo [плати́йо] — блюдце {note: \"В Мексике el platillo — «блюдо, кушанье».\"} :: La taza va en el platillo. — Чашку ставят на блюдце."
+      - "🍲 la olla [о́йа] — кастрюля :: La olla está llena de sopa. — Кастрюля полна супа."
+      - "🎒 el saco [са́ко] — мешок {note: \"В Латинской Америке el saco — «пиджак».\"} :: Un saco de patatas pesa diez kilos. — Мешок картошки весит десять кило."
+      - "🧂 al gusto [аль гу́сто] — по вкусу :: Sal y pimienta al gusto. — Соль и перец по вкусу."
+      - "📦 contener [контэнэ́р] — содержать {note: \"Спрягается как tener: contiene.\"} :: Puede contener cacahuetes. — Может содержать арахис."
+    blocks:
+      - "Весов у Ли нет. «Весы — для аптекарей», — говорит она."
+      - learn: ["la cucharada", "la cucharilla", "el pedazo", "el platillo"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Echa una ___ de miel. — Добавь ложку мёда."
+              options: "cucharada | pedazos | cucharilla"
+              explain: "la cucharada — столовая ложка (мера)."
+            - q: "Falta una ___. — Не хватает одной чайной ложки."
+              options: "cucharilla | platillo | pedazos"
+              explain: "la cucharilla — чайная ложка."
+            - q: "Se cortó en ___. — Нарезали на куски."
+              options: "pedazos | cucharada | platillo"
+              explain: "el pedazo — кусок."
+            - q: "Pon la leche del gato en un ___. — Налей коту молока в блюдце."
+              options: "platillo | cucharilla | pedazos"
+              explain: "el platillo — блюдце."
+      - learn: ["la olla", "el saco", "al gusto", contener]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["la olla — кастрюля", "el saco — мешок", "al gusto — по вкусу", "contener — содержать"]
+      - dialogue:
+          id: ojo
+          title: "«На глаз»"
+          lines:
+            - "Tom: ¿Cuánta sal se echa? | Сколько класть соли?"
+            - "Li: Al gusto. | По вкусу."
+            - "Tom: ¿Al gusto de quién? | По чьему вкусу?"
+            - "Li: Al tuyo. Una cucharadita. | По твоему. Чайную ложечку."
+            - "Tom: ¿Y aceite? ¿Dos cucharadas? | А масла? Две ложки?"
+            - "Li: Hasta oír cantar la olla. | Пока не услышишь, как поёт кастрюля."
+            - "Tom: Li, soy economista. Necesito números. | Ли, я экономист. Мне нужны числа."
+            - "Li: Vale: aceite, un pedazo de verano. Sal, tres pensamientos. | Ладно: масла — кусочек лета. Соли — три мысли."
+      - choose:
+          title: "Понял ли Том?"
+          source: ojo
+          skill: cocina_b1
+          items:
+            - q: "¿Por qué no entiende Tom la receta?"
+              options: "Li no da medidas exactas. | Está en chino. | Es muy larga."
+              explain: "«Al gusto… Hasta oír cantar la olla…»"
+            - q: "¿Cuánta sal se echa?"
+              options: "Muy poca. | Un saco. | Dos cucharadas grandes."
+              explain: "Una cucharadita."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Добавь ложку мёда. Echa una ___ de miel."
+              a: cucharada
+              format: "одно слово"
+              explain: "Echa una cucharada de miel. — Добавь ложку мёда."
+            - q: "Нарезали на куски. Se cortó en ___."
+              a: "pedazos | trozos"
+              format: "одно слово"
+              explain: "Se cortó en pedazos. — Нарезали на куски."
+            - q: "Накрой кастрюлю. Tapa la ___."
+              a: olla
+              format: "одно слово"
+              explain: "Tapa la olla. — Накрой кастрюлю."
+            - q: "В этом соке много сахара. Este zumo ___ mucho azúcar."
+              a: "contiene | lleva"
+              format: "одно слово"
+              explain: "Este zumo contiene mucho azúcar. — В этом соке много сахара."
+      - choose:
+          title: "Чем отмерить?"
+          free: true
+          skill: cocina_b1
+          rule: none
+          items:
+            - q: "Azúcar para un café:"
+              options: "una cucharilla | un saco | una olla"
+              explain: "Сахар в кофе — чайная ложка."
+            - q: "Patatas para un restaurante:"
+              options: "un saco | un platillo | una cucharada"
+              explain: "Много — мешок."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Pon la leche del gato en un platillo."
+              options: "Налей коту молока в блюдце. | Кот опрокинул чашку. | Кот не пьёт молоко."
+              explain: "Pon la leche del gato en un platillo. — Налей коту молока в блюдце."
+              noaudio:
+                q: "Что значит «Pon la leche del gato en un platillo»?"
+                options: "Налей коту молока в блюдце. | Кот опрокинул чашку. | Кот не пьёт молоко."
+            - say: "Falta una cucharilla."
+              options: "Не хватает одной чайной ложки. | Ложек больше, чем нужно. | Не хватает большой ложки."
+              explain: "Falta una cucharilla. — Не хватает одной чайной ложки."
+              noaudio:
+                q: "Что значит «Falta una cucharilla»?"
+                options: "Не хватает одной чайной ложки. | Ложек больше, чем нужно. | Не хватает большой ложки."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Sal y pimienta al gusto."
+              ru: "Соль и перец по вкусу."
+
+  - id: receta
+    kind: reading
+    title: "Empanada de Li"
+    goal: "прочитать рецепт целиком и приготовить по порядку"
+    version: 2
+    allow:
+      - el
+      - relleno
+      - rellenos
+      - la
+      - lata
+      - latas
+      - "atún"
+      - atunes
+      - tibio
+      - tibios
+      - tibia
+      - tibias
+      - templado
+      - templados
+      - templada
+      - templadas
+      - bandeja
+      - bandejas
+      - ingrediente
+      - ingredientes
+      - grado
+      - grados
+      - cucharadita
+      - trozos
+      - "sartén"
+      - horno
+      - "paño"
+      - lentejas
+      - lados
+      - "fríen"
+      - "freír"
+      - pega
+      - empanada
+      - "añade"
+      - "añaden"
+      - tapa
+      - olla
+      - mitad
+      - tercio
+      - tercios
+      - cuartos
+    vocab:
+      - "➡️ a continuación [а континуаθьо́н] — затем, далее :: A continuación, se añaden los huevos. — Затем добавляют яйца."
+      - "🔁 en lugar de [эн луга́р дэ] — вместо :: Pon miel en lugar de azúcar. — Положи мёд вместо сахара."
+      - "🥬 las legumbres [легу́мбрэс] — бобовые {note: \"Это именно бобовые; «овощи» — las verduras.\"} :: Las legumbres se comen dos veces por semana. — Бобовые едят два раза в неделю."
+    blocks:
+      - "Рецепт, который Ли диктовала полчаса. Записала Ана, поэтому тут есть числа."
+      - learn: ["a continuación", "en lugar de", "las legumbres"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["a continuación — затем, далее", "en lugar de — вместо", "las legumbres — бобовые"]
+      - reading:
+          id: empanada_li
+          title: "Empanada para seis (o para Tom)"
+          text: |
+            **Ingredientes para la masa:** medio kilo de harina, un cuarto de litro de agua, media taza de aceite y una cucharadita de sal. **Para el relleno:** dos cebollas, una berenjena, un calabacín, dos latas de atún y un huevo.
+
+            **La masa.** Se mezclan la harina y la sal en una olla grande. Se añade el agua tibia y, a continuación, el aceite. Se trabaja la masa diez minutos con las manos, hasta que no se pega. Se tapa con un paño y se deja descansar una hora. Durante esa hora no se abre la olla. Pablo, no se abre.
+
+            **El relleno.** Las verduras se lavan, se pelan y se cortan en trozos pequeños. Se fríen veinte minutos en la sartén y se dejan enfriar. Entonces se agrega el atún. En lugar de atún, se pueden poner legumbres: también queda muy rico.
+
+            **El final.** Se divide la masa en dos partes: dos tercios para abajo y un tercio para arriba. Se pone la parte grande en la bandeja, encima el relleno, y se tapa con la otra. Se cierra bien por los lados, como una carta de amor. Se pinta con el huevo y se mete en el horno: tres cuartos de hora a ciento ochenta grados.
+
+            Se come templada, con los amigos y con las manos. Si sobra algo, es que no has invitado a Tom.
+          translation: |
+            Для теста: полкило муки, четверть литра воды, полчашки масла и чайная ложка соли. Для начинки: две луковицы, баклажан, кабачок, две банки тунца и яйцо.
+
+            Тесто. В большой кастрюле смешивают муку и соль. Добавляют тёплую воду, а затем масло. Тесто месят руками десять минут, пока не перестанет липнуть. Накрывают полотенцем и дают отдохнуть час. В течение этого часа кастрюлю не открывают. Пабло, не открывают.
+
+            Начинка. Овощи моют, чистят и режут мелко. Жарят на сковороде двадцать минут и дают остыть. Затем добавляют тунец. Вместо тунца можно положить бобовые: тоже очень вкусно.
+
+            Финал. Тесто делят на две части: две трети — вниз, одна треть — наверх. Большую часть кладут на противень, сверху начинку, и накрывают второй. Хорошо защипывают края, как любовное письмо. Смазывают яйцом и ставят в духовку: три четверти часа при ста восьмидесяти градусах.
+
+            Едят тёплой, с друзьями и руками. Если что-то осталось — значит, вы не позвали Тома.
+      - table:
+          title: "Слова к рецепту"
+          rows:
+            - ["el relleno", "начинка"]
+            - ["la lata", "консервная банка"]
+            - ["el atún", "тунец"]
+            - ["tibio/a", "тёплый, чуть тёплый"]
+            - ["templado/a", "тёплый"]
+            - ["la bandeja", "противень, поднос"]
+            - ["el ingrediente", "ингредиент"]
+            - ["el grado", "градус"]
+      - choose:
+          title: "Как готовят эмпанаду?"
+          source: empanada_li
+          skill: cocina_b1
+          items:
+            - q: "¿Qué se hace mientras descansa la masa?"
+              options: "No se toca. | Se remueve. | Se mete en el horno."
+              explain: "Durante esa hora no se abre la olla."
+            - q: "¿Cuándo se agrega el atún?"
+              options: "Cuando las verduras están frías. | Antes de freír las verduras. | Al final de todo."
+              explain: "Se dejan enfriar. Entonces se agrega el atún."
+            - q: "¿Qué parte de la masa va arriba?"
+              options: "La pequeña. | La grande. | La mitad."
+              explain: "Dos tercios para abajo y un tercio para arriba."
+            - q: "¿Cuánto tiempo está en el horno?"
+              options: "Cuarenta y cinco minutos. | Media hora. | Tres horas y cuarto."
+              explain: "Tres cuartos de hora."
+            - q: "¿Qué quiere decir la última frase?"
+              options: "Que Tom come mucho. | Que Tom no come pescado. | Que la empanada es pequeña."
+              explain: "Si sobra algo, es que no has invitado a Tom."
+      - write:
+          title: "Рецепт по памяти"
+          free: true
+          skill: se_pela
+          rule: none
+          format: "se + глагол"
+          items:
+            - q: "(Mezclar) ___ la harina y la sal."
+              a: "Se mezclan"
+              explain: "Два продукта → se mezclan."
+            - q: "(Dejar) ___ descansar la masa."
+              a: "Se deja"
+              explain: "La masa → se deja."
+            - q: "(Cortar) ___ las verduras."
+              a: "Se cortan"
+              explain: "Las verduras → se cortan."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Затем накрывают кастрюлю. ___, se tapa la olla."
+              a: "A continuación | Después"
+              format: "выражение: 2 слова"
+              explain: "A continuación, se tapa la olla. — Затем накрывают кастрюлю."
+            - q: "Вместо Тома пришла Ана. Vino Ana ___ Tom."
+              a: "en lugar de | en vez de"
+              format: "выражение: 3 слова"
+              explain: "Vino Ana en lugar de Tom. — Вместо Тома пришла Ана."
+            - q: "Чечевица — бобовое. Las lentejas son ___."
+              a: legumbres
+              format: "одно слово"
+              explain: "Las lentejas son legumbres. — Чечевица — бобовое."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Pon miel en lugar de azúcar."
+              options: "Положи мёд вместо сахара. | Не клади ни мёд, ни сахар. | Положи сахар вместо мёда."
+              explain: "Pon miel en lugar de azúcar. — Положи мёд вместо сахара."
+              noaudio:
+                q: "Что значит «Pon miel en lugar de azúcar»?"
+                options: "Положи мёд вместо сахара. | Не клади ни мёд, ни сахар. | Положи сахар вместо мёда."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "A continuación, se añaden los huevos."
+              ru: "Затем добавляют яйца."
+
+  - id: escucha_receta
+    kind: practice
+    supplemental: true
+    title: "На слух · Диктуют рецепт"
+    goal: "узнать на слух меры, продукты и порядок действий"
+    version: 2
+    allow: ["añade", olla, fina, "melón", subido, trozo, el, la, a, de, en, con, los]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Un bocadillo de pavo, por favor."
+              options: "Бутерброд с индейкой, пожалуйста. | Он выковыривает изюм из булки. | Вермишель варится три минуты."
+              explain: "Un bocadillo de pavo, por favor. — Бутерброд с индейкой, пожалуйста."
+              noaudio:
+                q: "Что значит «Un bocadillo de pavo, por favor»?"
+                options: "Бутерброд с индейкой, пожалуйста. | Он выковыривает изюм из булки. | Вермишель варится три минуты."
+            - say: "Se añade azúcar al gusto."
+              options: "Сахар добавляют по вкусу. | Отрежь тонкий ломтик. | Остался только кусок колбасы."
+              explain: "Se añade azúcar al gusto. — Сахар добавляют по вкусу."
+              noaudio:
+                q: "Что значит «Se añade azúcar al gusto»?"
+                options: "Сахар добавляют по вкусу. | Отрежь тонкий ломтик. | Остался только кусок колбасы."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "El bizcocho ha subido mucho."
+              q: "El ___ ha subido mucho."
+              a: bizcocho
+              format: "одно слово"
+              noaudio:
+                q: "Бисквит хорошо поднялся. El ___ ha subido mucho."
+                a: bizcocho
+                format: "одно слово"
+              explain: "El bizcocho ha subido mucho. — Бисквит хорошо поднялся."
+            - say: "Los productos lácteos van en la nevera."
+              q: "Los ___ van en la nevera."
+              a: "productos lácteos"
+              format: "выражение: 2 слова"
+              noaudio:
+                q: "Молочные продукты хранят в холодильнике. Los ___ van en la nevera."
+                a: "productos lácteos"
+                format: "выражение: 2 слова"
+              explain: "Los productos lácteos van en la nevera. — Молочные продукты хранят в холодильнике."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "Corta una rebanada fina."
+              q: "Какое слово прозвучало?"
+              options: "rebanada | bizcocho | mariscos"
+              noaudio:
+                q: "Отрежь тонкий ломтик. Corta una ___ fina."
+                options: "rebanada | bizcocho | mariscos"
+              explain: "Corta una rebanada fina. — Отрежь тонкий ломтик."
+            - say: "Es alérgica a los mariscos."
+              q: "Какое слово прозвучало?"
+              options: "mariscos | bizcocho | salchichón"
+              noaudio:
+                q: "У неё аллергия на морепродукты. Es alérgica a los ___."
+                options: "mariscos | bizcocho | salchichón"
+              explain: "Es alérgica a los mariscos. — У неё аллергия на морепродукты."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Se cortó en pedazos."
+              options: "Нарезали на куски. | Бисквит хорошо поднялся. | Накрой кастрюлю."
+              explain: "Se cortó en pedazos. — Нарезали на куски."
+              noaudio:
+                q: "Что значит «Se cortó en pedazos»?"
+                options: "Нарезали на куски. | Бисквит хорошо поднялся. | Накрой кастрюлю."
+            - say: "Elige un melón maduro."
+              options: "Выбери спелую дыню. | Накрой кастрюлю. | Нарезали на куски."
+              explain: "Elige un melón maduro. — Выбери спелую дыню."
+              noaudio:
+                q: "Что значит «Elige un melón maduro»?"
+                options: "Выбери спелую дыню. | Накрой кастрюлю. | Нарезали на куски."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Quita las pasas del bollo."
+              q: "Quita las ___ del bollo."
+              a: pasas
+              format: "одно слово"
+              noaudio:
+                q: "Он выковыривает изюм из булки. Quita las ___ del bollo."
+                a: pasas
+                format: "одно слово"
+              explain: "Quita las pasas del bollo. — Он выковыривает изюм из булки."
+            - say: "Solo queda un trozo de salchichón."
+              q: "Solo queda un trozo de ___."
+              a: "salchichón"
+              format: "одно слово"
+              noaudio:
+                q: "Остался только кусок колбасы. Solo queda un trozo de ___."
+                a: "salchichón"
+                format: "одно слово"
+              explain: "Solo queda un trozo de salchichón. — Остался только кусок колбасы."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Sopa de pollo con fideos."
+              a: "Sopa de pollo con fideos"
+              explain: "Sopa de pollo con fideos. — Куриный суп с вермишелью."
+              noaudio:
+                q: "Напишите по-испански: «Куриный суп с вермишелью»."
+                a: "Sopa de pollo con fideos"
+            - say: "La olla está llena de sopa."
+              a: "La olla está llena de sopa"
+              explain: "La olla está llena de sopa. — Кастрюля полна супа."
+              noaudio:
+                q: "Напишите по-испански: «Кастрюля полна супа»."
+                a: "La olla está llena de sopa"
+
+  - id: almendra
+    kind: reading
+    title: "Cómo llegó la almendra a la tarta"
+    goal: "прочитать историю одного торта"
+    version: 2
+    allow:
+      - la
+      - cruz
+      - cruces
+      - dorado
+      - dorados
+      - dorada
+      - doradas
+      - redondo
+      - redondos
+      - redonda
+      - redondas
+      - el
+      - pastelero
+      - pasteleros
+      - "pastelería"
+      - "pastelerías"
+      - distinguir
+      - molido
+      - molidos
+      - molida
+      - molidas
+      - cantidad
+      - cantidades
+      - burro
+      - burros
+      - donde
+      - hacia
+      - "mediterráneo"
+      - gramos
+      - agujero
+      - cura
+      - tacos
+      - horno
+      - "olía"
+      - "añade"
+      - tapa
+      - huele
+      - quemado
+      - frijoles
+      - almendros
+      - almendro
+      - huelen
+      - oler
+    vocab:
+      - "👃 oler a [оле́р а] — пахнуть (чем-то) {forms: [huele a, huelen a, olía a, oler a, huela, huelan, huele, huelen, hueles, huelo, oled, olemos, olería, oleríais, oleríamos, olerían, olerías, olido, oliendo, olieron, olimos, oliste, olisteis, olió, oléis, olí, olía, olíais, olíamos, olían, olías], note: \"Все формы с h, кроме olemos, oléis: huelo, hueles.\"} :: La casa huele a canela. — Дом пахнет корицей."
+      - "🫘 los frijoles [фрихо́лес] — фасоль (в Латинской Америке) :: En México se comen frijoles todos los días. — В Мексике фасоль едят каждый день."
+    blocks:
+      - "Самый известный торт Галисии делают без муки. Почему?"
+      - learn: ["oler a", "los frijoles"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["oler a — пахнуть (чем-то)", "los frijoles — фасоль (в Латинской Америке)"]
+      - reading:
+          id: santiago
+          title: "Una tarta sin harina"
+          text: |
+            En las pastelerías de Santiago hay una tarta que reconoce todo el mundo: es redonda, dorada y lleva una cruz blanca de azúcar encima. Es la tarta de Santiago. Se hace con tres cosas: almendras, huevos y azúcar. Sin harina, sin leche y sin prisa.
+
+            Pero en Galicia llueve mucho, y al almendro no le gusta la lluvia. Entonces, ¿de dónde venían las almendras? Del sur y de la costa del Mediterráneo, donde los almendros están en flor en febrero. Llegaban en barco y en burro, y eran carísimas. Por eso la tarta se comía solo en las casas ricas y en las fiestas de la universidad.
+
+            La cruz es mucho más joven. Se cuenta que la puso un pastelero, hacia 1924, para distinguir su tarta de las otras. La idea gustó tanto que hoy se pone en todas.
+
+            ¿Y en casa? Se mezclan doscientos cincuenta gramos de almendra molida con la misma cantidad de azúcar y cuatro huevos. Se añade un poco de canela y se mete todo en el horno media hora. La cocina **huele a** fiesta. Y si se rompe al sacarla, no pasa nada: se echa más azúcar encima. El azúcar lo tapa todo.
+          translation: |
+            В кондитерских Сантьяго есть торт, который узнают все: круглый, золотистый, с белым сахарным крестом сверху. Это торт Сантьяго. Его делают из трёх продуктов: миндаля, яиц и сахара. Без муки, без молока и без спешки.
+
+            Но в Галисии много дождей, а миндальное дерево дождя не любит. Откуда же брался миндаль? С юга и со средиземноморского побережья, где миндаль цветёт в феврале. Его везли на кораблях и ослах, и стоил он очень дорого. Поэтому торт ели только в богатых домах и на университетских праздниках.
+
+            А крест гораздо моложе. Рассказывают, что его придумал один кондитер около 1924 года, чтобы его торт не путали с другими. Идея так понравилась, что теперь крест есть на всех.
+
+            А дома? Смешивают двести пятьдесят граммов молотого миндаля с таким же количеством сахара и четырьмя яйцами. Добавляют немного корицы и ставят в духовку на полчаса. Кухня пахнет праздником. А если торт сломается, когда его достают, не беда: сверху сыплют ещё сахара. Сахар всё скроет.
+      - table:
+          title: "Слова к тексту"
+          rows:
+            - ["la cruz", "крест"]
+            - ["dorado/a", "золотистый"]
+            - ["redondo/a", "круглый"]
+            - ["el pastelero", "кондитер"]
+            - ["la pastelería", "кондитерская"]
+            - [distinguir, "отличать"]
+            - ["molido/a", "молотый"]
+            - ["la cantidad", "количество"]
+            - ["el burro", "осёл"]
+            - [donde, "где"]
+            - [hacia, "около, примерно"]
+      - choose:
+          title: "Что вы узнали о торте?"
+          source: santiago
+          skill: productos_b1
+          items:
+            - q: "¿Qué no lleva la tarta de Santiago?"
+              options: "Harina. | Almendras. | Huevos."
+              explain: "Sin harina, sin leche y sin prisa."
+            - q: "¿Por qué eran caras las almendras en Galicia?"
+              options: "Venían de lejos. | Eran muy grandes. | Nadie las quería."
+              explain: "Del sur y de la costa… Llegaban en barco y en burro."
+            - q: "¿Para qué puso el pastelero la cruz?"
+              options: "Para tener una tarta diferente. | Para tapar un agujero. | Porque era cura."
+              explain: "La puso un pastelero… Hoy se pone en todas."
+            - q: "¿Qué se hace si la tarta se rompe?"
+              options: "Se pone más azúcar. | Se tira. | Se hace otra."
+              explain: "Se echa más azúcar encima. El azúcar lo tapa todo."
+      - choose:
+          title: "Плод или дерево?"
+          free: true
+          skill: arbol_fruta
+          rule: none
+          items:
+            - q: "Los ___ están en flor en febrero."
+              options: "almendros | almendras | almendra"
+              explain: "Цветут деревья — almendros."
+            - q: "La tarta lleva ___ molida."
+              options: "almendra | almendro | almendros"
+              explain: "В торте плод — almendra."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Твои руки пахнут чесноком. Tus manos ___ ajo."
+              a: "huelen a"
+              format: "выражение: 2 слова"
+              explain: "Tus manos huelen a ajo. — Твои руки пахнут чесноком."
+            - q: "Такос с фасолью и сыром. Tacos con ___ y queso."
+              a: frijoles
+              format: "одно слово"
+              explain: "Tacos con frijoles y queso. — Такос с фасолью и сыром."
+      - choose:
+          title: "Послушайте"
+          free: true
+          skill: cocina_b1
+          rule: none
+          items:
+            - say: "La cocina huele a quemado."
+              options: "На кухне пахнет горелым. | Кухня сгорела. | На кухне пахнет пирогом."
+              explain: "Oler a — пахнуть чем-то."
+              noaudio:
+                q: "Что значит «La cocina huele a quemado»?"
+                options: "На кухне пахнет горелым. | Кухня сгорела. | На кухне пахнет пирогом."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          skill: se_pela
+          rule: none
+          items:
+            - es: "La tarta se hace con almendras, huevos y azúcar."
+              ru: "Торт делают из миндаля, яиц и сахара."
+              extra: [hacen]
+
+  - id: repaso_4
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · смета · починка"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [el, la, a, en, los, volante, acera, rueda, hacer]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Sigue recto, no tiene pérdida."
+              options: "Иди прямо, не заблудишься. | Починка стоит дороже кофеварки. | У нас прокололось колесо."
+              explain: "Sigue recto, no tiene pérdida. — Иди прямо, не заблудишься."
+              noaudio:
+                q: "Что значит «Sigue recto, no tiene pérdida»?"
+                options: "Иди прямо, не заблудишься. | Починка стоит дороже кофеварки. | У нас прокололось колесо."
+            - say: "Se nos pinchó una rueda."
+              options: "У нас прокололось колесо. | Друзья не подводят. | Я потерял зажигалку в поезде."
+              explain: "Se nos pinchó una rueda. — У нас прокололось колесо."
+              noaudio:
+                q: "Что значит «Se nos pinchó una rueda»?"
+                options: "У нас прокололось колесо. | Друзья не подводят. | Я потерял зажигалку в поезде."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Друзья не подводят. Los amigos no ___."
+              a: fallan
+              format: "одно слово, начинается на «f…»"
+              explain: "Los amigos no fallan. — Друзья не подводят."
+            - q: "Починка стоит дороже кофеварки. El ___ cuesta más que la cafetera."
+              a: arreglo
+              format: "одно слово, начинается на «a…»"
+              explain: "El arreglo cuesta más que la cafetera. — Починка стоит дороже кофеварки."
+            - q: "Обрати внимание на ту табличку. ___ ese letrero."
+              a: "Fíjate en"
+              format: "выражение: 2 слова, начинается на «f…»"
+              explain: "Fíjate en ese letrero. — Обрати внимание на ту табличку."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "El tren se detuvo en medio del campo."
+              ru: "Поезд остановился посреди поля."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Иди по тротуару. Camina por la ___."
+              a: acera
+              format: "одно слово, начинается на «a…»"
+              explain: "Camina por la acera. — Иди по тротуару."
+            - q: "Я потерял зажигалку в поезде. Perdí mi ___ en el tren."
+              a: encendedor
+              format: "одно слово, начинается на «e…»"
+              explain: "Perdí mi encendedor en el tren. — Я потерял зажигалку в поезде."
+            - q: "Не могли бы вы составить мне смету? ¿Me podría hacer un ___?"
+              a: presupuesto
+              format: "одно слово, начинается на «p…»"
+              explain: "¿Me podría hacer un presupuesto? — Не могли бы вы составить мне смету?"
+            - q: "Не отпускай руль. No ___ el volante."
+              a: sueltes
+              format: "одно слово, начинается на «s…»"
+              explain: "No sueltes el volante. — Не отпускай руль."
+
+  - id: escribe
+    kind: practice
+    title: "La receta de mi casa"
+    goal: "записать семейный рецепт"
+    version: 2
+    allow: [nata, madera, setas, bosque, "fríe", "añade", "sartén", trozos, "añaden", tapa, olla, gramos, el, la]
+    blocks:
+      - "Хороший рецепт — это и порядок действий, и голос того, кто готовит."
+      - table:
+          id: receta_familiar
+          title: "План рецепта"
+          rows:
+            - ["откуда блюдо", "Esta sopa la hacía mi abuela los domingos."]
+            - ["что нужно", "Se necesitan medio kilo de patatas y dos cebollas."]
+            - ["шаги", "Primero se pelan… A continuación, se añade…"]
+            - ["секрет", "El secreto: no se tapa la olla."]
+            - ["замена", "En lugar de carne, se pueden poner judías."]
+      - choose:
+          title: "Как точнее?"
+          skill: se_pela
+          rule: receta_familiar
+          items:
+            - q: "Картошку чистят и режут."
+              options: "Las patatas se pelan y se cortan. | Las patatas se pela y se corta. | Las patatas pelan y cortan."
+              explain: "Много → se pelan, se cortan."
+            - q: "Вместо сливок — йогурт."
+              options: "En lugar de nata, yogur. | A continuación de nata, yogur. | Al gusto de nata, yogur."
+              explain: "En lugar de — «вместо»."
+      - write:
+          title: "Впишите"
+          skill: cocina_b1
+          rule: none
+          format: "одно-два слова"
+          items:
+            - q: "La sopa se ___ media hora. (cocer)"
+              a: cuece
+              explain: "Cocer → cuece."
+            - q: "Se ___ sal al gusto. (agregar)"
+              a: agrega
+              explain: "Agregar → agrega."
+      - build:
+          title: "Соберите фразу"
+          skill: cocina_b1
+          rule: none
+          items:
+            - es: "Se remueve todo con una cuchara de madera."
+              ru: "Всё перемешивают деревянной ложкой."
+              extra: [remueven]
+      - compose:
+          title: "Ваш рецепт"
+          skill: [se_pela, fracciones, cocina_b1]
+          rule: none
+          items:
+            - q: "Запишите рецепт из вашей семьи, 60–100 слов: откуда это блюдо · что нужно и сколько · четыре шага через se · секрет · чем можно заменить один продукт."
+              format: "Este plato lo hacía… Se necesita…"
+              words: [45, 150]
+              sentences: 5
+              checks:
+                - label: "se + глагол, несколько шагов"
+                  re: "\\bse \\w+(a|e|an|en)\\b(.|\\n)*\\bse \\w+(a|e|an|en)\\b(.|\\n)*\\bse \\w+(a|e|an|en)\\b"
+                - label: "количество"
+                  re: "\\b(medio|media|kilo|kilos|litro|cuarto|cucharada|cucharadas|vaso|taza|tazas|dos|tres|cuatro|cinco|gramos)\\b"
+                - label: "порядок"
+                  any: [primero, "después", luego, "a continuación", "al final"]
+                - label: "замена или секрет"
+                  any: ["en lugar de", "en vez de", secreto, "se puede", "se pueden"]
+              sample: "Este plato lo hacía mi abuela cuando volvíamos del bosque. Se necesitan medio kilo de setas, tres patatas y una cebolla. Primero se lavan las setas y se cortan en trozos grandes. Después se fríe la cebolla y se añaden las setas. A continuación, se agregan las patatas y se tapa la sartén veinte minutos. Al final se pone un poco de nata. En lugar de nata, se puede poner yogur. El secreto: no se remueve demasiado."
+              sample_ru: "Это блюдо бабушка готовила, когда мы возвращались из леса. Нужно полкило грибов, три картофелины и луковица. Сначала грибы моют и крупно режут. Потом жарят лук и добавляют грибы. Затем кладут картошку и накрывают сковороду на двадцать минут. В конце добавляют немного сливок. Вместо сливок можно йогурт. Секрет: не мешать слишком много."
+
+  - id: drill
+    kind: practice
+    title: "Одну чистят, много чистят"
+    goal: "закрепить se, доли и запреты на кухне"
+    version: 2
+    allow: [horno, "añade", "añaden", tapa, olla, el, la, a, de, en, treinta, cuarto, digas, los]
+    blocks:
+      - review:
+          title: "Вспомним"
+          skills: [no_corras, no_me_lo_digas, estar_participio]
+          n: 3
+      - choose:
+          title: "Выберите форму"
+          skill: se_pela
+          rule: none
+          items:
+            - q: "En España se ___ mucho pescado."
+              options: "come | comen | comes"
+              explain: "Pescado — один."
+            - q: "Los fideos se ___ en tres minutos."
+              options: "cuecen | cuece | cocen"
+              explain: "Los fideos → se cuecen."
+            - q: "¿Cómo se ___ esta fruta en español?"
+              options: "llama | llaman | llamas"
+              explain: "Esta fruta → se llama."
+      - write:
+          title: "Доли"
+          skill: fracciones
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "La tarta tiene cuatro partes. He comido una: he comido un ___."
+              a: cuarto
+              explain: "¼ — un cuarto."
+            - q: "Dos horas y treinta minutos: dos horas y ___."
+              a: media
+              explain: "La hora → media."
+      - write:
+          title: "Запретите на кухне"
+          skill: no_corras
+          rule: none
+          format: "no + …"
+          items:
+            - q: "(tapar, tú) ___ la olla: la pasta se cuece sin tapa."
+              a: "No tapes"
+              explain: "Tapar → tapes."
+            - q: "(abrir, tú) ___ el horno: el bizcocho va a bajar."
+              a: "No abras"
+              explain: "Abrir → abras."
+      - choose:
+          title: "Послушайте"
+          skill: cocina_b1
+          rule: none
+          items:
+            - say: "La masa ya está dividida en tres partes."
+              options: "Тесто уже разделено на три части. | Тесто надо разделить на три части. | Осталась треть теста."
+              explain: "Está dividida — уже сделано."
+              noaudio:
+                q: "Что значит «La masa ya está dividida en tres partes»?"
+                options: "Тесто уже разделено на три части. | Тесто надо разделить на три части. | Осталась треть теста."
+      - write:
+          title: "По-испански"
+          skill: se_pela
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Картошку моют и чистят."
+              a: "Las patatas se lavan y se pelan | Se lavan y se pelan las patatas | Se lavan las patatas y se pelan"
+              explain: "Las patatas → se lavan, se pelan."
+            - q: "Полтора кило муки."
+              a: "Un kilo y medio de harina | Kilo y medio de harina"
+              explain: "Un kilo y medio."
+      - build:
+          title: "Соберите фразу"
+          skill: se_pela
+          rule: none
+          items:
+            - es: "Las almendras se añaden al final."
+              ru: "Миндаль добавляют в конце."
+              extra: ["añade"]
+
+  - id: mision
+    kind: practice
+    title: "Paella por teléfono"
+    goal: "приготовить блюдо по телефону и заменить то, чего нет"
+    version: 2
+    allow: [paella, socarrat, "fríe", asustes, quemado, doble, "añade", tapa, huele, el, la, a, de, en, con, cuarto, cucharada, los, oler]
+    blocks:
+      - mission:
+          id: telefono
+          title: "Ли на проводе"
+          text: "Через два часа придут гости. Вы готовите паэлью по телефону, а половины продуктов нет. Ли подсказывает."
+      - chat:
+          id: li
+          title: "Ли, шеф-повар"
+          with: "Li"
+          skill: cocina_b1
+          turns:
+            - say: "A ver, ¿qué tienes en casa? | Ну-ка, что у тебя дома?"
+              task: "Скажите, что есть и чего не хватает: назовите три продукта."
+              compose:
+                format: "Tengo… Me falta…"
+                words: [5, 35]
+                checks:
+                  - label: "что есть"
+                    any: [tengo, hay, queda, quedan]
+                  - label: "чего нет"
+                    any: ["no tengo", falta, faltan, "no hay", sin]
+                sample: "Tengo arroz, tomates y un pollo. No tengo mariscos ni guisantes."
+                sample_ru: "Есть рис, помидоры и курица. Нет ни морепродуктов, ни горошка."
+            - say: "No pasa nada. En lugar de mariscos, pon pollo. | Ничего. Вместо морепродуктов положи курицу."
+              task: "Спросите, сколько кладут риса."
+              write: "¿Cuánto arroz se pone? | ¿Cuánto arroz pongo? | ¿Y cuánto arroz se pone? | ¿Cuánto arroz se echa? | ¿Cuánto arroz se añade?"
+              format: "¿Cuánto arroz se pone?"
+            - say: "Medio kilo. Y el doble de agua. | Полкило. А воды вдвое больше."
+              build: "El agua ya hierve. ¿La tapo?"
+              ru: "Вода уже кипит. Накрыть?"
+              extra: [hierven]
+            - say: "¡No, no! La paella no se tapa nunca. | Нет-нет! Паэлью никогда не накрывают."
+              task: "Спросите, надо ли её помешивать."
+              choose: "¿Y se remueve? | ¿Y se remueven? | ¿Y me remuevo?"
+              explain: "La paella → se remueve."
+            - say: "¡Tampoco! No la toques. Dieciocho minutos. ¿Huele bien? | Тоже нет! Не трогай её. Восемнадцать минут. Хорошо пахнет?"
+              task: "Скажите, что пахнет горелым."
+              write: "Huele a quemado | No, huele a quemado | Li, huele a quemado | Huele un poco a quemado"
+              format: "Oler a: huele a quemado."
+            - say: "¡Perfecto! Eso se llama socarrat y es lo mejor de la paella. | Отлично! Это называется сокаррат, самое вкусное в паэлье."
+      - compose:
+          title: "Рецепт для подруги"
+          free: true
+          skill: [se_pela, cocina_b1]
+          rule: none
+          items:
+            - q: "Гости в восторге. Подруга просит рецепт. Напишите ей, 50–80 слов: что нужно · как готовят (через se) · чем вы заменили морепродукты · чего делать нельзя."
+              format: "Se necesitan… Primero se…"
+              words: [35, 130]
+              sentences: 4
+              checks:
+                - label: "se + глагол"
+                  re: "\\bse \\w+(a|e|an|en)\\b(.|\\n)*\\bse \\w+(a|e|an|en)\\b"
+                - label: "количество"
+                  re: "\\b(medio|media|kilo|litro|cuarto|cucharada|vaso|dos|tres|minutos)\\b"
+                - label: "замена"
+                  any: ["en lugar de", "en vez de"]
+                - label: "запрет"
+                  re: "\\b(no (la |lo |se )?\\w+(es|as|a|e)|nunca)\\b"
+              sample: "Se necesitan medio kilo de arroz, un pollo y dos tomates. Primero se corta el pollo y se fríe con los tomates. Después se añade el agua y, cuando hierve, se echa el arroz. En lugar de mariscos, yo puse pollo y judías. Se cuece dieciocho minutos. No la tapes y no la remuevas. Si huele un poco a quemado, no te asustes: es lo mejor."
+              sample_ru: "Нужно полкило риса, курица и два помидора. Сначала режут курицу и жарят с помидорами. Потом добавляют воду, а когда закипит — рис. Вместо морепродуктов я положила курицу и фасоль. Варят восемнадцать минут. Не накрывай и не мешай. Если немного пахнет горелым, не пугайся: это самое вкусное."
+
+  - id: quiz
+    kind: quiz
+    title: "Тест: Con las manos en la masa"
+    goal: "проверить цели темы: рецепт, продукты, доли"
+    version: 2
+    check: soft
+    allow: [crece, naranjo, "añade", tapa, huele, mitad, tercio, cuartos, almendros, almendro, el, la, a, de, en, con, sirve, cucharadas, los, miel, oler]
+    blocks:
+      - "Это тест по теме «Con las manos en la masa»: пятнадцать заданий."
+      - cando:
+          - "объяснить рецепт: se pelan las patatas, se añade el agua"
+          - "назвать доли: medio kilo, un tercio, tres cuartos de hora"
+          - "отличить плод от дерева: la almendra, el almendro"
+          - "сказать «вместо»: en lugar de azúcar, miel"
+      - write:
+          title: "Диктант"
+          skill: se_pela
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Se cuecen los huevos diez minutos."
+              a: "Se cuecen los huevos diez minutos"
+              explain: "Se cuecen los huevos diez minutos. — Яйца варят десять минут."
+              noaudio:
+                q: "Напишите по-испански: «Яйца варят десять минут»."
+                a: "Se cuecen los huevos diez minutos"
+      - choose:
+          title: "Послушайте"
+          rule: none
+          items:
+            - say: "Agrega la harina y no dejes de remover."
+              options: "Добавь муку и не переставай мешать. | Не добавляй муку, пока мешаешь. | Перестань мешать и добавь муку."
+              explain: "Agregar — добавлять, remover — мешать."
+              noaudio:
+                q: "Что значит «Agrega la harina y no dejes de remover»?"
+                options: "Добавь муку и не переставай мешать. | Не добавляй муку, пока мешаешь. | Перестань мешать и добавь муку."
+              skill: cocina_b1
+            - say: "tres cuartos de hora"
+              options: "45 минут | 15 минут | 3 часа 15 минут"
+              explain: "Tres cuartos de hora — сорок пять минут."
+              noaudio:
+                q: "Что значит «tres cuartos de hora»?"
+                options: "45 минут | 15 минут | 3 часа 15 минут"
+              skill: fracciones
+            - say: "La leche caduca el lunes."
+              options: "Срок молока истекает в понедельник. | Молоко привезут в понедельник. | Молоко скисло в понедельник."
+              explain: "Caducar — истекать."
+              noaudio:
+                q: "Что значит «La leche caduca el lunes»?"
+                options: "Срок молока истекает в понедельник. | Молоко привезут в понедельник. | Молоко скисло в понедельник."
+              skill: productos_b1
+      - write:
+          title: "Вставьте форму"
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Se (lavar) ___ las berenjenas."
+              a: lavan
+              explain: "Las berenjenas → se lavan."
+              skill: se_pela
+            - q: "La sopa se (servir) ___ caliente."
+              a: sirve
+              explain: "La sopa → se sirve."
+              skill: se_pela
+            - q: "La naranja crece en el ___."
+              a: naranjo
+              explain: "Дерево — el naranjo."
+              skill: arbol_fruta
+      - write:
+          title: "Скажите по-испански"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Полкило муки, пожалуйста."
+              a: "Medio kilo de harina, por favor | Medio kilo de harina | Por favor, medio kilo de harina | Póngame medio kilo de harina"
+              explain: "Medio — без un."
+              skill: fracciones
+            - q: "Дом пахнет корицей."
+              a: "La casa huele a canela | Huele a canela la casa | La casa huele a canela | En casa huele a canela"
+              explain: "Oler a."
+              skill: cocina_b1
+      - build:
+          title: "Соберите фразу"
+          skill: cocina_b1
+          rule: none
+          items:
+            - es: "Pon miel en lugar de azúcar."
+              ru: "Положи мёд вместо сахара."
+              extra: ["continuación"]
+    quiz:
+      - q: "Los ___ están en flor."
+        options: "almendros | almendras | nueces"
+        explain: "Цветут деревья."
+        skill: arbol_fruta
+      - q: "El agua ya ___: echa la pasta."
+        options: "hierve | enfría | tapa"
+        explain: "Кипит — hierve."
+        skill: cocina_b1
+      - q: "Corta dos ___ de pan."
+        options: "rebanadas | cucharadas | cabezas"
+        explain: "Ломти хлеба."
+        skill: productos_b1
+      - q: "¿Cuánta sal? — ___."
+        options: "Al gusto | A continuación | En lugar"
+        explain: "По вкусу."
+        skill: cocina_b1
+      - q: "Una taza y ___ de leche."
+        options: "media | medio | mitad"
+        explain: "La taza → media."
+        skill: fracciones

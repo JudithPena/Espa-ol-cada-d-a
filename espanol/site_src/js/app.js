@@ -82,7 +82,7 @@ function dataApply(ref, value) {
       LESSONS[i].words = list;
       list.forEach(w => { if (!WORDS.has(w.es)) WORDS.set(w.es, {...w, li: i}); });
     });
-    Object.assign(AUDIO, value.audio); Object.assign(AVATARS, value.avatars);
+    Object.assign(AUDIO, value.audio); Object.assign(AVATARS, value.avatars); Object.assign(FORMS, value.forms);
     TTS.ok = HAS_AUDIO || Object.keys(AUDIO).length > 0 || SPEECH;
   } else if (ref.kind === "level") {
     const byId = new Map(LESSONS.map(meta => [meta.id, meta]));

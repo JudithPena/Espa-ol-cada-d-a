@@ -20,6 +20,7 @@ import re
 import shutil
 from pathlib import Path
 
+from . import morphology as morph
 from .course import FEATURES, GRADED_BLOCKS, RULE_TARGETS, SOURCE_BLOCKS, Block, Course, Lesson, QuizItem, VocabItem
 from .lexicon import _FUNCTION_WORDS, generated_forms
 from .markup import checkable, plain, to_html
@@ -57,7 +58,10 @@ ACADEMY_ART = (
     "joven casa contento plaza restaurante guitarra buenas_tardes cocina dinero "
     "buenos_dias taxi medico ordenador paella muy_bien estudiante hasta_luego abuelo "
     "buenas_noches hotel jamon hijo habitacion periodista cafe musica balcon hospital "
-    "gafas trabajar hermano ventana vino encantado"
+    "gafas trabajar hermano ventana vino encantado "
+    # B1, темы 43–67
+    "mucho_gusto divertido hasta_manana llave salon lampara enfermo lejos cocinero nevera nervioso camarero "
+    "responde cerca armario ingeniero libro verde azul movil pelo puerta escuchar novio profesor"
 ).split()
 ART_SLUGS = {
     "la casa": "casa", "el café": "cafe", "el taxi": "taxi", "el hotel": "hotel", "la música": "musica",
@@ -849,7 +853,29 @@ def word_forms(course: Course) -> dict[str, str]:
                 for form in block.data["forms"]:
                     for word in spanish_words(form):
                         forms.setdefault(word.lower(), plain(verb.es))
+    _add_clitic_forms(course, forms)
     return forms
+
+
+def _add_clitic_forms(course: Course, forms: dict[str, str]) -> None:
+    """Глаголы со слитыми местоимениями из текстов курса: «contarte» → «contar» (перевод по нажатию)."""
+    from .lexicon import clitic_hosts, lesson_texts
+
+    hosts: dict[str, str] = {}
+    for item in course.items:
+        if item.pos == "verb":
+            for host in clitic_hosts(item, set(FEATURES)):
+                hosts.setdefault(host, plain(item.es))
+    start = next((n for n, lesson in enumerate(course.lessons) if "clitics" in lesson.unlocks), len(course.lessons))
+    for lesson in course.lessons[start:]:
+        for _, text in lesson_texts(lesson):
+            for word in spanish_words(text):
+                low = word.lower()
+                if low in forms:
+                    continue
+                verb = next((hosts[h] for h in morph.split_clitics(low) if h in hosts), None)
+                if verb:
+                    forms[low] = verb
 
 
 def word_phrases(course: Course) -> list[list]:

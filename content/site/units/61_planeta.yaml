@@ -1,0 +1,2709 @@
+id: planeta
+number: 61
+level: B1
+title: "El planeta que dejamos — двор, огород и мусор"
+goals:
+  - "рассказать, что меняется постепенно: va subiendo, cada vez más"
+  - "обсудить загрязнение, переработку и экономию"
+  - "описать опыт: что сделали и что получилось"
+  - "предложить дому план и объяснить последствия"
+
+# План B1, тема 61: перифразы с герундием (B1-16), приставки re- и des-, суффикс -ción (B1-19).
+# Сюжет: сентябрь. Двор превращают в огород, школьники ставят опыт, сеньора Пакита проверяет контейнеры.
+# Карта экранов: docs/site_slide_maps/61_planeta.md
+lessons:
+  - id: patio
+    kind: dialogue
+    title: "¿Quién ha tirado esto?"
+    goal: "понять, что задумали соседи"
+    version: 2
+    allow: [perfectos, perfecta, paquita, doctora, pardo, "plástico", piano, papel, madera, patio, instrumento, botella, plantar, lechugas, aparcamiento]
+    vocab:
+      - "🗑 el contenedor [контэнэдо́р] — контейнер :: El contenedor amarillo es para el plástico. — Жёлтый контейнер — для пластика."
+      - "🍾 el vidrio [би́дрьо] — стекло :: Una botella de vidrio. — Стеклянная бутылка."
+      - "♻️ reciclar [рэθикла́р] — перерабатывать, сортировать :: En casa reciclamos todo. — Дома мы всё сортируем."
+      - "🏭 contaminar [контамина́р] — загрязнять :: Los coches contaminan mucho. — Машины сильно загрязняют воздух."
+    blocks:
+      - "Сентябрь, двор дома. Посреди двора — гора мусора и сеньора Пакита в перчатках. Послушайте."
+      - dialogue:
+          id: patio_d
+          hidden: true
+          lines:
+            - "Señora: ¿Quién ha tirado un piano en el papel? | Кто выбросил пианино в бумагу?"
+            - "Vecino: Es de madera, Paquita. | Оно деревянное, Пакита."
+            - "Señora: Cada vez hay más basura y menos patio. | Мусора всё больше, а двора всё меньше."
+            - "Ana: ¿Y si hacemos un huerto aquí? | А что, если тут сделать огород?"
+            - "Vecino: ¿Con el piano? | С пианино?"
+            - "Ana: Dentro del piano. Tomates y lechugas. | Внутри пианино. Помидоры и салат."
+            - "Señora: Yo voy a mirar cada bolsa. Cada una. | А я буду проверять каждый пакет. Каждый."
+            - "Vecino: Paquita, llevas haciéndolo desde 1990. | Пакита, ты это делаешь с 1990 года."
+      - choose:
+          title: "Что решили соседи?"
+          source: patio_d
+          items:
+            - q: "¿Qué hay en la basura del papel?"
+              options: "Un instrumento. | Un tomate. | Un coche."
+              explain: "¿Quién ha tirado un piano en el papel?"
+            - q: "¿Qué quiere hacer Ana en el patio?"
+              options: "Plantar verduras. | Un aparcamiento. | Una fiesta."
+              explain: "¿Y si hacemos un huerto aquí?"
+            - q: "¿Qué hace la señora desde hace muchos años?"
+              options: "Mira la basura de los demás. | Toca el piano. | Vende tomates."
+              explain: "Llevas haciéndolo desde 1990."
+      - learn: ["el contenedor", "el vidrio", reciclar, contaminar]
+      - match:
+          title: "Соедините пары"
+          free: true
+          rule: none
+          pairs: ["el contenedor — контейнер", "el vidrio — стекло", "reciclar — перерабатывать, сортировать", "contaminar — загрязнять"]
+      - text:
+          id: notice
+          slide: new
+          text: "Пакита говорит: _**Cada vez** hay **más** basura y **menos** patio_ — «мусора всё больше, а двора всё меньше». **Cada vez** + más, menos, mejor, peor."
+      - choose:
+          title: "Больше или меньше?"
+          free: true
+          rule: notice
+          items:
+            - q: "Cada vez hay menos árboles."
+              options: "Деревьев всё меньше. | Деревьев всё больше. | Деревьев нет."
+              explain: "Cada vez menos — всё меньше."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Контейнеры полны. Los ___ están llenos."
+              a: contenedores
+              format: "одно слово"
+              explain: "Los contenedores están llenos. — Контейнеры полны."
+            - q: "Стекло — в зелёный. El ___ va en el verde."
+              a: vidrio
+              format: "одно слово"
+              explain: "El vidrio va en el verde. — Стекло — в зелёный."
+            - q: "Это можно переработать? ¿Se puede ___ esto?"
+              a: reciclar
+              format: "одно слово"
+              explain: "¿Se puede reciclar esto? — Это можно переработать?"
+            - q: "Река загрязнена. El río está ___."
+              a: contaminado
+              format: "одно слово"
+              explain: "El río está contaminado. — Река загрязнена."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "El vidrio va en el verde."
+              options: "Стекло — в зелёный. | Стекло — в жёлтый. | Стекло разбилось."
+              explain: "El vidrio va en el verde. — Стекло — в зелёный."
+              noaudio:
+                q: "Что значит «El vidrio va en el verde»?"
+                options: "Стекло — в зелёный. | Стекло — в жёлтый. | Стекло разбилось."
+            - say: "El río está contaminado."
+              options: "Река загрязнена. | Река высохла. | Вода в реке чистая."
+              explain: "El río está contaminado. — Река загрязнена."
+              noaudio:
+                q: "Что значит «El río está contaminado»?"
+                options: "Река загрязнена. | Река высохла. | Вода в реке чистая."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "El contenedor amarillo es para el plástico."
+              ru: "Жёлтый контейнер — для пластика."
+
+  - id: va_creciendo
+    kind: grammar
+    title: "Va subiendo"
+    goal: "сказать «постепенно»"
+    version: 2
+    allow: [reglas, creciendo, crecen, lluvias, zapateros, chistes, dolor, vete, invitados]
+    vocab:
+      - "📈 aumentar [аумэнта́р] — увеличиваться, увеличивать :: El ruido va aumentando. — Шум нарастает."
+      - "📉 disminuir [дисминуи́р] — уменьшаться {note: \"Как distribuir: disminuye.\"} :: Las lluvias disminuyen. — Дождей становится меньше."
+    blocks:
+      - examples:
+          title: "Шаг за шагом"
+          items:
+            - "Los tomates **van creciendo**. — Помидоры потихоньку растут."
+            - "**Voy entendiendo** el problema. — Я начинаю понимать проблему."
+            - "**Ve preparando** la cena. — Начинай пока готовить ужин."
+      - table:
+          id: ir_ger
+          title: "ir + герундий"
+          rows:
+            - ["сейчас, в этот миг", "**está** subiendo"]
+            - ["постепенно, шаг за шагом", "**va** subiendo"]
+            - ["всё больше", "**cada vez** sube **más**"]
+      - note:
+          id: ir_note
+          text: "**Ir** + герундий показывает постепенность: _La gente **va llegando**_ — «народ потихоньку подходит». По-русски это слова «постепенно», «понемногу», «всё»."
+      - choose:
+          title: "Сейчас или постепенно?"
+          skill: ir_gerundio
+          rule: ir_ger
+          items:
+            - q: "Los precios ___ subiendo poco a poco."
+              options: "van | están siendo | son"
+              explain: "Постепенно → van subiendo."
+            - q: "Mira, ahora mismo ___ lloviendo."
+              options: "está | va | anda | es"
+              explain: "Прямо сейчас → está lloviendo."
+      - write:
+          title: "Дополните"
+          skill: ir_gerundio
+          rule: ir_ger
+          format: "одно слово"
+          items:
+            - q: "Ya voy (entender) ___ las reglas."
+              a: entendiendo
+              explain: "Ir + герундий."
+            - q: "El tiempo (ir) ___ mejorando."
+              a: va
+              explain: "El tiempo → va."
+            - q: "Los invitados fueron (llegar) ___ ."
+              a: llegando
+              explain: "Fueron llegando — постепенно подходили."
+      - choose:
+          title: "Послушайте"
+          skill: ir_gerundio
+          rule: ir_note
+          items:
+            - say: "Vete haciendo la maleta."
+              options: "Начинай собирать чемодан. | Ты уже собрал чемодан. | Уходи с чемоданом."
+              explain: "Ir + герундий: начинай пока."
+              noaudio:
+                q: "Что значит «Vete haciendo la maleta»?"
+                options: "Начинай собирать чемодан. | Ты уже собрал чемодан. | Уходи с чемоданом."
+            - say: "Cada vez hablas mejor."
+              options: "Ты говоришь всё лучше. | Иногда ты говоришь хорошо. | В этот раз ты сказал лучше."
+              explain: "Cada vez mejor — всё лучше."
+              noaudio:
+                q: "Что значит «Cada vez hablas mejor»?"
+                options: "Ты говоришь всё лучше. | Иногда ты говоришь хорошо. | В этот раз ты сказал лучше."
+      - learn: [aumentar, disminuir]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["aumentar — увеличиваться, увеличивать", "disminuir — уменьшаться"]
+      - write:
+          title: "Впишите слово"
+          rule: none
+          items:
+            - q: "Цены растут. ___ los precios."
+              a: "Aumentan | Suben"
+              format: "одно слово"
+              explain: "Aumentan los precios. — Цены растут."
+            - q: "Боль постепенно утихает. El dolor va ___."
+              a: disminuyendo
+              format: "одно слово"
+              explain: "El dolor va disminuyendo. — Боль постепенно утихает."
+      - build:
+          title: "Соберите фразу"
+          skill: ir_gerundio
+          rule: ir_ger
+          items:
+            - es: "Vamos aprendiendo de los errores."
+              ru: "Мы понемногу учимся на ошибках."
+              extra: [aprender]
+            - es: "Cada vez hay menos agua."
+              ru: "Воды всё меньше."
+              extra: [siempre]
+      - write:
+          title: "По-испански"
+          skill: ir_gerundio
+          rule: ir_note
+          format: "фраза по-испански"
+          items:
+            - q: "Становится всё холоднее."
+              a: "Cada vez hace más frío | Va haciendo más frío | Hace cada vez más frío"
+              explain: "Cada vez más."
+            - q: "Я понемногу начинаю понимать."
+              a: "Voy entendiendo | Ya voy entendiendo | Voy comprendiendo | Voy entendiendo poco a poco | Voy entendiendo un poco"
+              explain: "Voy entendiendo."
+      - compose:
+          title: "Что меняется"
+          skill: ir_gerundio
+          rule: ir_ger
+          items:
+            - q: "Скажите, что вокруг вас меняется постепенно: город, цены, ваш испанский. Три фразы."
+              format: "Mi ciudad va…"
+              words: [8, 45]
+              sentences: 3
+              checks:
+                - label: "ir + герундий"
+                  re: "\\b(voy|vas|va|vamos|van) \\w+ndo\\b"
+                - label: "cada vez"
+                  re: "\\bcada vez\\b"
+              sample: "Mi barrio va cambiando: ya no quedan zapateros. Los precios suben y cada vez como menos queso. Eso sí, mi español va mejorando: ya entiendo los chistes, pero no me río."
+              sample_ru: "Мой район понемногу меняется: сапожников уже не осталось. Цены растут, и сыра я ем всё меньше. Зато мой испанский улучшается: шутки я уже понимаю, но не смеюсь."
+
+  - id: vocab_reciclar
+    kind: vocab
+    title: "El amarillo, el azul y el verde"
+    goal: "рассортировать мусор и мысли"
+    version: 2
+    allow: [empresa, "pañales", juventud, luz, vinagre, olor, ronda, mundo, peligroso, redujo, reduzco]
+    vocab:
+      - "🌍 el medio ambiente [мэ́дьо амбье́нтэ] — окружающая среда {forms: [medio ambiente]} :: Cuidamos el medio ambiente. — Мы заботимся об окружающей среде."
+      - "♻️ el reciclaje [рэθикла́хэ] — переработка отходов :: El reciclaje empieza en casa. — Переработка начинается дома."
+      - "🥤 reciclable [рэθикла́бле] — пригодный для переработки :: Este vaso es reciclable. — Этот стаканчик можно переработать."
+      - "🔁 reutilizar [рэутилиθа́р] — использовать повторно :: Reutilizo las bolsas. — Я использую пакеты повторно."
+      - "🚿 malgastar [мальгаста́р] — тратить впустую :: No malgastes el agua. — Не трать воду впустую."
+      - "📉 reducir [рэдуθи́р] — сокращать {note: \"Как traducir: reduzco, redujo.\"} :: Hay que reducir la basura. — Надо сокращать количество мусора."
+      - "🧽 eliminar [элимина́р] — устранять, убирать :: El vinagre elimina el olor. — Уксус устраняет запах."
+      - "🛟 salvar [сальба́р] — спасать :: Han salvado al perro. — Собаку спасли."
+    blocks:
+      - "Ана повесила во дворе таблицу «Что куда». Под ней уже четыре поправки от Пакиты."
+      - learn: ["el medio ambiente", "el reciclaje", reciclable, reutilizar]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs:
+            - "el medio ambiente — окружающая среда"
+            - "el reciclaje — переработка отходов"
+            - "reciclable — пригодный для переработки"
+            - "reutilizar — использовать повторно"
+      - learn: [malgastar, reducir, eliminar, salvar]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "___ mi juventud. — Я растратил молодость впустую."
+              options: "Malgasté | Redujo | eliminaron"
+              explain: "malgastar — тратить впустую."
+            - q: "___ el gasto de luz. — Он сократил расход света."
+              options: "Redujo | Malgasté | eliminaron"
+              explain: "reducir — сокращать."
+            - q: "Nos ___ en la primera ronda. — Мы вылетели в первом туре."
+              options: "eliminaron | Redujo | Malgasté"
+              explain: "eliminar — устранять, убирать."
+            - q: "Nadie va a ___ el mundo solo. — Никто не спасёт мир в одиночку."
+              options: "salvar | reutilizar | Redujo"
+              explain: "salvar — спасать."
+      - dialogue:
+          id: cartel_ana
+          title: "Куда это?"
+          lines:
+            - "Pablo: ¿El sofá es reciclable? | Диван перерабатывается?"
+            - "Señora: Tu sofá, no. Es peligroso para el medio ambiente. | Твой — нет. Он опасен для окружающей среды."
+            - "Pablo: Entonces lo reutilizo. | Тогда я использую его повторно."
+            - "Ana: ¿Cómo? | Как?"
+            - "Pablo: Durmiendo. | Буду спать."
+            - "Ana: Tenemos que reducir la basura, Pablo, no moverla. | Надо сокращать мусор, Пабло, а не перемещать."
+            - "Señora: Y no malgastar el agua. En el segundo B se duchan cantando. | И не тратить воду впустую. В квартире 2 «Б» моются с песнями."
+            - "Pablo: ¿Y eso es malo? | А это плохо?"
+            - "Señora: Cantan mal. | Поют плохо."
+      - choose:
+          title: "Что спасёт планету?"
+          source: cartel_ana
+          skill: planeta_b1
+          items:
+            - q: "¿Qué hará Pablo con el sofá?"
+              options: "Seguir durmiendo en él. | Tirarlo. | Venderlo."
+              explain: "Lo reutilizo. — Durmiendo."
+            - q: "¿Qué le molesta a la señora del segundo B?"
+              options: "Cómo cantan. | El olor. | La basura."
+              explain: "Cantan mal."
+            - q: "¿Qué quiere Ana?"
+              options: "Menos basura. | Más contenedores. | Un sofá nuevo."
+              explain: "Tenemos que reducir la basura."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Это вредно для окружающей среды. Es malo para el ___."
+              a: "medio ambiente"
+              format: "выражение: 2 слова"
+              explain: "Es malo para el medio ambiente. — Это вредно для окружающей среды."
+            - q: "Подгузники не перерабатываются. Los pañales no son ___."
+              a: reciclables
+              format: "одно слово"
+              explain: "Los pañales no son reciclables. — Подгузники не перерабатываются."
+            - q: "Я растратил молодость впустую. ___ mi juventud."
+              a: "Malgasté"
+              format: "одно слово"
+              explain: "Malgasté mi juventud. — Я растратил молодость впустую."
+            - q: "Он сократил расход света. ___ el gasto de luz."
+              a: "Redujo | Bajó"
+              format: "одно слово"
+              explain: "Redujo el gasto de luz. — Он сократил расход света."
+            - q: "Никто не спасёт мир в одиночку. Nadie va a ___ el mundo solo."
+              a: salvar
+              format: "одно слово"
+              explain: "Nadie va a salvar el mundo solo. — Никто не спасёт мир в одиночку."
+      - write:
+          title: "Скажите иначе"
+          free: true
+          skill: planeta_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Usar otra vez es ___."
+              a: reutilizar
+              explain: "Использовать повторно — reutilizar."
+            - q: "Apaga la luz: no la ___."
+              a: malgastes
+              explain: "Не трать зря — no malgastes."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Una empresa de reciclaje."
+              options: "Компания по переработке отходов. | Эта компания закрылась. | Мусор вывозит город."
+              explain: "Una empresa de reciclaje. — Компания по переработке отходов."
+              noaudio:
+                q: "Что значит «Una empresa de reciclaje»?"
+                options: "Компания по переработке отходов. | Эта компания закрылась. | Мусор вывозит город."
+            - say: "Nos eliminaron en la primera ronda."
+              options: "Мы вылетели в первом туре. | Мы победили в первом туре. | Нас позвали на первый тур."
+              explain: "Nos eliminaron en la primera ronda. — Мы вылетели в первом туре."
+              noaudio:
+                q: "Что значит «Nos eliminaron en la primera ronda»?"
+                options: "Мы вылетели в первом туре. | Мы победили в первом туре. | Нас позвали на первый тур."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "El reciclaje empieza en casa."
+              ru: "Переработка начинается дома."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Reutilizo las bolsas."
+              ru: "Я использую пакеты повторно."
+
+  - id: escucha_reciclar
+    kind: practice
+    supplemental: true
+    title: "На слух · Мусор и контейнеры"
+    goal: "узнать на слух слова о переработке"
+    version: 2
+    allow: ["pañales", juventud, luz, vinagre, olor, ronda, mundo, redujo, el, la, a, de, en, los, al, solo, "están", es, son]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Los pañales no son reciclables."
+              options: "Подгузники не перерабатываются. | Я растратил молодость впустую. | Никто не спасёт мир в одиночку."
+              explain: "Los pañales no son reciclables. — Подгузники не перерабатываются."
+              noaudio:
+                q: "Что значит «Los pañales no son reciclables»?"
+                options: "Подгузники не перерабатываются. | Я растратил молодость впустую. | Никто не спасёт мир в одиночку."
+            - say: "El vidrio va en el verde."
+              options: "Стекло — в зелёный. | Это можно переработать? | Река загрязнена."
+              explain: "El vidrio va en el verde. — Стекло — в зелёный."
+              noaudio:
+                q: "Что значит «El vidrio va en el verde»?"
+                options: "Стекло — в зелёный. | Это можно переработать? | Река загрязнена."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Se puede reutilizar."
+              q: "Se puede ___."
+              a: reutilizar
+              format: "одно слово"
+              noaudio:
+                q: "Это можно использовать ещё раз. Se puede ___."
+                a: "reutilizar | volver a usar"
+                format: "одно слово"
+              explain: "Se puede reutilizar. — Это можно использовать ещё раз."
+            - say: "Los contenedores están llenos."
+              q: "Los ___ están llenos."
+              a: contenedores
+              format: "одно слово"
+              noaudio:
+                q: "Контейнеры полны. Los ___ están llenos."
+                a: contenedores
+                format: "одно слово"
+              explain: "Los contenedores están llenos. — Контейнеры полны."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "Nadie va a salvar el mundo solo."
+              q: "Какое слово прозвучало?"
+              options: "salvar | Redujo | reciclar"
+              noaudio:
+                q: "Никто не спасёт мир в одиночку. Nadie va a ___ el mundo solo."
+                options: "salvar | Redujo | reciclar"
+              explain: "Nadie va a salvar el mundo solo. — Никто не спасёт мир в одиночку."
+            - say: "Nos eliminaron en la primera ronda."
+              q: "Какое слово прозвучало?"
+              options: "eliminaron | reciclar | vidrio"
+              noaudio:
+                q: "Мы вылетели в первом туре. Nos ___ en la primera ronda."
+                options: "eliminaron | reciclar | vidrio"
+              explain: "Nos eliminaron en la primera ronda. — Мы вылетели в первом туре."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Es malo para el medio ambiente."
+              options: "Это вредно для окружающей среды. | Компания по переработке отходов. | Никто не спасёт мир в одиночку."
+              explain: "Es malo para el medio ambiente. — Это вредно для окружающей среды."
+              noaudio:
+                q: "Что значит «Es malo para el medio ambiente»?"
+                options: "Это вредно для окружающей среды. | Компания по переработке отходов. | Никто не спасёт мир в одиночку."
+            - say: "Malgasté mi juventud."
+              options: "Я растратил молодость впустую. | Никто не спасёт мир в одиночку. | Это вредно для окружающей среды."
+              explain: "Malgasté mi juventud. — Я растратил молодость впустую."
+              noaudio:
+                q: "Что значит «Malgasté mi juventud»?"
+                options: "Я растратил молодость впустую. | Никто не спасёт мир в одиночку. | Это вредно для окружающей среды."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Redujo el gasto de luz."
+              q: "___ el gasto de luz."
+              a: "Redujo"
+              format: "одно слово"
+              noaudio:
+                q: "Он сократил расход света. ___ el gasto de luz."
+                a: "Redujo | Bajó"
+                format: "одно слово"
+              explain: "Redujo el gasto de luz. — Он сократил расход света."
+            - say: "¿Se puede reciclar esto?"
+              q: "¿Se puede ___ esto?"
+              a: reciclar
+              format: "одно слово"
+              noaudio:
+                q: "Это можно переработать? ¿Se puede ___ esto?"
+                a: reciclar
+                format: "одно слово"
+              explain: "¿Se puede reciclar esto? — Это можно переработать?"
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Han salvado al perro."
+              a: "Han salvado al perro"
+              explain: "Han salvado al perro. — Собаку спасли."
+              noaudio:
+                q: "Напишите по-испански: «Собаку спасли»."
+                a: "Han salvado al perro"
+            - say: "El vinagre elimina el olor."
+              a: "El vinagre elimina el olor"
+              explain: "El vinagre elimina el olor. — Уксус устраняет запах."
+              noaudio:
+                q: "Напишите по-испански: «Уксус устраняет запах»."
+                a: "El vinagre elimina el olor"
+
+  - id: palabras_nuevas
+    kind: grammar
+    title: "Rehacer y deshacer"
+    goal: "собрать новое слово из старого"
+    version: 2
+    allow:
+      - "invitación"
+      - piel
+      - "región"
+      - "energía"
+      - crema
+      - fuerzas
+      - investigar
+      - "investigación"
+      - "contaminación"
+      - "celebración"
+      - deshacer
+      - rehacer
+      - releer
+      - desordenado
+      - deshecho
+      - desaparecer
+      - produzco
+      - "solución"
+      - soluciones
+      - horno
+      - calor
+    vocab:
+      - "🏭 producir [продуθи́р] — производить {note: \"Как traducir: produzco, produjo.\"} :: Esta región produce vino. — Этот край производит вино."
+      - "📦 la producción [продукθьо́н] — производство :: La producción ha bajado. — Производство упало."
+      - "🛡 proteger [протэхэ́р] — защищать, охранять {note: \"Я защищаю — protejo.\"} :: Protege tu piel del sol. — Защищай кожу от солнца."
+      - "☂️ la protección [протэкθьо́н] — защита :: Crema de protección alta. — Крем с высокой защитой."
+      - "🔋 recuperar [рэкупэра́р] — возвращать, восстанавливать :: He recuperado las llaves. — Я вернул себе ключи."
+    blocks:
+      - table:
+          id: prefijos_t
+          title: "Две приставки"
+          rows:
+            - ["**re-** снова", "**re**hacer, **re**leer, **re**utilizar, **re**ciclar"]
+            - ["**des-** обратно, наоборот", "**des**hacer, **des**aparecer, **des**cansar"]
+      - table:
+          id: cion
+          slide: new
+          title: "Глагол → существительное"
+          rows:
+            - ["contaminar → la contamina**ción**", "загрязнение"]
+            - ["proteger → la protec**ción**", "защита"]
+            - ["producir → la produc**ción**", "производство"]
+            - ["investigar → la investiga**ción**", "исследование"]
+      - note:
+          id: zhenskiy
+          text: "Все слова на **-ción** — женского рода: _**la** solución_. Во множественном ударение то же, а значок исчезает: _las soluciones_."
+      - choose:
+          title: "Что это значит?"
+          skill: prefijos
+          rule: prefijos_t
+          items:
+            - q: "deshacer la maleta"
+              options: "разобрать чемодан | собрать чемодан | потерять чемодан"
+              explain: "Des- — обратное действие."
+            - q: "releer un libro"
+              options: "перечитать книгу | дочитать книгу | бросить книгу"
+              explain: "Re- — снова."
+            - q: desordenado
+              options: "в беспорядке | в порядке | убранный заново"
+              explain: "Des- + ordenado."
+      - write:
+          title: "Образуйте слово"
+          skill: prefijos
+          rule: cion
+          format: "одно слово"
+          items:
+            - q: "celebrar → la ___"
+              a: "celebración"
+              explain: "-ar → -ación."
+            - q: "invitar → la ___"
+              a: "invitación"
+              explain: "-ar → -ación."
+            - q: "hacer otra vez → ___"
+              a: rehacer
+              explain: "Re- + hacer."
+      - learn: [producir, "la producción", proteger]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["producir — производить", "la producción — производство", "proteger — защищать, охранять"]
+      - learn: ["la protección", recuperar]
+      - write:
+          title: "Впишите слово"
+          rule: none
+          items:
+            - q: "Он производит много шума. ___ mucho ruido."
+              a: "Produce | Hace"
+              format: "одно слово"
+              explain: "Produce mucho ruido. — Он производит много шума."
+            - q: "Производство энергии. ___ de energía."
+              a: "Producción"
+              format: "одно слово"
+              explain: "Producción de energía. — Производство энергии."
+            - q: "Деревья защищают нас от жары. Los árboles nos ___ del calor."
+              a: protegen
+              format: "одно слово"
+              explain: "Los árboles nos protegen del calor. — Деревья защищают нас от жары."
+            - q: "Медведям нужна защита. Los osos necesitan ___."
+              a: "protección"
+              format: "одно слово"
+              explain: "Los osos necesitan protección. — Медведям нужна защита."
+            - q: "Мне нужно восстановить силы. Necesito ___ fuerzas."
+              a: recuperar
+              format: "одно слово"
+              explain: "Necesito recuperar fuerzas. — Мне нужно восстановить силы."
+      - choose:
+          title: "Послушайте"
+          skill: prefijos
+          rule: none
+          items:
+            - say: "Hay que rehacer el informe."
+              options: "Отчёт надо переделать. | Отчёт надо выбросить. | Отчёт уже сделан."
+              explain: "Rehacer — переделать."
+              noaudio:
+                q: "Что значит «Hay que rehacer el informe»?"
+                options: "Отчёт надо переделать. | Отчёт надо выбросить. | Отчёт уже сделан."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Necesito recuperar fuerzas."
+              ru: "Мне нужно восстановить силы."
+      - write:
+          title: "По-испански"
+          skill: prefijos
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Я ещё не разобрал чемодан."
+              a: "Todavía no he deshecho la maleta | No he deshecho la maleta todavía | Aún no he deshecho la maleta"
+              explain: "Deshacer → deshecho."
+      - compose:
+          title: "Переделать и отменить"
+          skill: prefijos
+          rule: prefijos_t
+          items:
+            - q: "Что в своей жизни вы бы хотели переделать, а что — разобрать или распаковать?"
+              format: "Quiero rehacer…"
+              words: [8, 40]
+              sentences: 2
+              checks:
+                - label: "re- или des-"
+                  re: "\\b(rehacer|rehago|releer|reutilizar|reciclar|recuperar|reducir|deshacer|deshago|deshecho|desaparecer|descansar)\\b"
+                - label: "ещё раз"
+                  re: "\\b(re|des)\\w+(.|\\n)*\\b(re|des)\\w+"
+                - label: "слово на -ción"
+                  re: "\\w+cion(es)?\\b"
+              sample: "Quiero rehacer mi habitación y deshacer una caja que lleva tres años cerrada. Creo que dentro está la solución a todo, o el horno de mi tía."
+              sample_ru: "Хочу переделать комнату и разобрать коробку, которая три года стоит закрытой. Думаю, внутри решение всех проблем — или тётина духовка."
+
+  - id: repaso_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · акула · ближний"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [el, a, de, los, hizo, deja, "propósito", un, tiene, "está", que, oportunidad, lo, "kilómetros", es]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Una tienda de artículos de oficina."
+              options: "Магазин канцтоваров. | Он сделал это нарочно. | Это прекрасное место."
+              explain: "Una tienda de artículos de oficina. — Магазин канцтоваров."
+              noaudio:
+                q: "Что значит «Una tienda de artículos de oficina»?"
+                options: "Магазин канцтоваров. | Он сделал это нарочно. | Это прекрасное место."
+            - say: "Hay que bajar los costes."
+              options: "Надо снизить расходы. | Дай мне ещё один шанс. | Это прекрасное место."
+              explain: "Hay que bajar los costes. — Надо снизить расходы."
+              noaudio:
+                q: "Что значит «Hay que bajar los costes»?"
+                options: "Надо снизить расходы. | Дай мне ещё один шанс. | Это прекрасное место."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Это прекрасное место. Es un lugar muy ___."
+              a: bello
+              format: "одно слово, начинается на «b…»"
+              explain: "Es un lugar muy bello. — Это прекрасное место."
+            - q: "Он сделал это нарочно. Lo hizo a ___."
+              a: "propósito"
+              format: "одно слово, начинается на «p…»"
+              explain: "Lo hizo a propósito. — Он сделал это нарочно."
+            - q: "Дай мне ещё один шанс. Dame otra ___."
+              a: oportunidad
+              format: "одно слово, начинается на «o…»"
+              explain: "Dame otra oportunidad. — Дай мне ещё один шанс."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "El pueblo más cercano está a diez kilómetros."
+              ru: "Ближайшая деревня в десяти километрах."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Завтра я рано встаю. Mañana ___."
+              a: "madrugo | me levanto temprano"
+              format: "одно слово, начинается на «m…»"
+              explain: "Mañana madrugo. — Завтра я рано встаю."
+            - q: "Акула никогда не перестаёт двигаться. El ___ nunca deja de moverse."
+              a: "tiburón"
+              format: "одно слово, начинается на «t…»"
+              explain: "El tiburón nunca deja de moverse. — Акула никогда не перестаёт двигаться."
+            - q: "Он занимает важную должность. ___ un puesto importante."
+              a: "Ocupa"
+              format: "одно слово, начинается на «o…»"
+              explain: "Ocupa un puesto importante. — Он занимает важную должность."
+            - q: "В Испании пятьдесят провинций. España tiene cincuenta ___."
+              a: provincias
+              format: "одно слово, начинается на «p…»"
+              explain: "España tiene cincuenta provincias. — В Испании пятьдесят провинций."
+
+  - id: vocab_energia
+    kind: vocab
+    title: "Petróleo, carbón y paciencia"
+    goal: "обсудить, откуда берётся энергия"
+    version: 2
+    allow: [solar, luz, natural, ventaja, gasolina, "según", reyes, contra, ambiente, "tosían", gratis, trajeron, salud, paciencia, don, "energía"]
+    vocab:
+      - "⚡️ la energía [энэрхи́а] — энергия :: La energía solar es barata. — Солнечная энергия дешёвая."
+      - "🛢 el petróleo [пэтро́лео] — нефть :: El petróleo sube cada mes. — Нефть дорожает каждый месяц."
+      - "⚫️ el carbón [карбо́н] — уголь {note: \"В Испании уголь дарят детям, которые плохо себя вели.\"} :: Antes se usaba carbón. — Раньше пользовались углём."
+      - "🔩 el hierro [йе́рро] — железо :: Una puerta de hierro. — Железная дверь."
+      - "🌫 la atmósfera [атмо́сфэра] — атмосфера :: La atmósfera está sucia. — Атмосфера загрязнена."
+      - "🏗 industrial [индустрья́ль] — промышленный :: Una ciudad industrial. — Промышленный город."
+      - "🌷 artificial [артифиθья́ль] — искусственный :: Flores artificiales. — Искусственные цветы."
+      - "📏 la medida [мэди́да] — мера; размер :: Han tomado medidas contra el ruido. — Приняли меры против шума."
+    blocks:
+      - "Собрание дома: на крышу хотят поставить солнечные панели. Сеньор с третьего этажа против солнца."
+      - learn: ["la energía", "el petróleo", "el carbón", "el hierro"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["la energía — энергия", "el petróleo — нефть", "el carbón — уголь", "el hierro — железо"]
+      - learn: ["la atmósfera", industrial, artificial, "la medida"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "En el bar había buena ___. — В баре была хорошая атмосфера."
+              options: "atmósfera | hierro | medida"
+              explain: "la atmósfera — атмосфера."
+            - q: "Vive en un barrio ___. — Он живёт в промышленном районе."
+              options: "industrial | artificial | medida"
+              explain: "industrial — промышленный."
+            - q: "La luz ___ me cansa. — Искусственный свет меня утомляет."
+              options: "artificial | industrial | petróleo"
+              explain: "artificial — искусственный."
+            - q: "Un traje a ___. — Костюм, сшитый по мерке."
+              options: "medida | atmósfera | hierro"
+              explain: "la medida — мера; размер."
+      - dialogue:
+          id: tejado
+          title: "Собрание о крыше"
+          lines:
+            - "Ana: La energía solar no contamina la atmósfera. | Солнечная энергия не загрязняет атмосферу."
+            - "Vecino: ¿Y de noche? | А ночью?"
+            - "Ana: De noche dormimos, don Antonio. | Ночью мы спим, дон Антонио."
+            - "Vecino: Yo no. Yo leo. Con luz artificial. | Я не сплю. Я читаю. При искусственном свете."
+            - "Señora: En mi pueblo había carbón y nadie se quejaba. | В моей деревне был уголь, и никто не жаловался."
+            - "Ana: Porque no podían hablar: tosían. | Потому что не могли говорить: кашляли."
+            - "Señora: Es verdad. | И то правда."
+            - "Vecino: Pido una medida: que los tomates no suban a mi balcón. | Требую принять меру: чтобы помидоры не лезли на мой балкон."
+      - choose:
+          title: "Что решают на собрании?"
+          source: tejado
+          skill: ciencia_b1
+          items:
+            - q: "¿Qué ventaja tiene la energía solar, según Ana?"
+              options: "Es limpia. | Funciona de noche. | Es gratis."
+              explain: "No contamina la atmósfera."
+            - q: "¿Qué hace don Antonio por la noche?"
+              options: "Lee. | Duerme. | Riega."
+              explain: "Yo no. Yo leo."
+            - q: "¿Por qué nadie se quejaba en el pueblo?"
+              options: "Tosían. | Estaban contentos. | No había problemas."
+              explain: "Porque no podían hablar: tosían."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Сегодня у меня нет сил. Hoy no tengo ___."
+              a: "energía"
+              format: "одно слово"
+              explain: "Hoy no tengo energía. — Сегодня у меня нет сил."
+            - q: "Волхвы принесли мне уголь. Los Reyes me trajeron ___."
+              a: "carbón"
+              format: "одно слово"
+              explain: "Los Reyes me trajeron carbón. — Волхвы принесли мне уголь."
+            - q: "В баре была хорошая атмосфера. En el bar había buena ___."
+              a: "atmósfera | ambiente"
+              format: "одно слово"
+              explain: "En el bar había buena atmósfera. — В баре была хорошая атмосфера."
+            - q: "Искусственный свет меня утомляет. La luz ___ me cansa."
+              a: artificial
+              format: "одно слово"
+              explain: "La luz artificial me cansa. — Искусственный свет меня утомляет."
+      - write:
+          title: "Одним словом"
+          free: true
+          skill: ciencia_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "No es natural, es ___."
+              a: artificial
+              explain: "Искусственный — artificial."
+            - q: "La gasolina se hace de ___."
+              a: "petróleo"
+              explain: "Нефть — el petróleo."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Tiene una salud de hierro."
+              options: "У неё железное здоровье. | Ей нужно к врачу. | У неё железная дверь."
+              explain: "Tiene una salud de hierro. — У неё железное здоровье."
+              noaudio:
+                q: "Что значит «Tiene una salud de hierro»?"
+                options: "У неё железное здоровье. | Ей нужно к врачу. | У неё железная дверь."
+            - say: "Un traje a medida."
+              options: "Костюм, сшитый по мерке. | Костюм слишком дорогой. | Костюм ему не по размеру."
+              explain: "Un traje a medida. — Костюм, сшитый по мерке."
+              noaudio:
+                q: "Что значит «Un traje a medida»?"
+                options: "Костюм, сшитый по мерке. | Костюм слишком дорогой. | Костюм ему не по размеру."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Han tomado medidas contra el ruido."
+              ru: "Приняли меры против шума."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "El petróleo sube cada mes."
+              ru: "Нефть дорожает каждый месяц."
+
+  - id: vocab_experimento
+    kind: vocab
+    title: "El experimento"
+    goal: "описать школьный опыт"
+    version: 2
+    allow: [resultado, resultados, trompeta, piano, instrumento, guitarra, "sótano", "creció", obtuve, crecer, proyecto, "energía", "investigación"]
+    vocab:
+      - "🧪 el experimento [экспэримэ́нто] — эксперимент, опыт :: El experimento salió mal. — Опыт не удался."
+      - "🔬 el laboratorio [лаборато́рьо] — лаборатория :: El laboratorio está en el sótano. — Лаборатория в подвале."
+      - "📊 analizar [аналиθа́р] — анализировать :: Analizamos los resultados. — Мы анализируем результаты."
+      - "📚 la investigación [имбэстигаθьо́н] — исследование; расследование :: Una investigación de cinco años. — Пятилетнее исследование."
+      - "🧐 el experto / la experta [экспэ́рто, экспэ́рта] — эксперт :: Pregunta a un experto. — Спроси эксперта."
+      - "▶️ iniciar [иниθья́р] — начинать {note: \"Книжное; в речи empezar.\"} :: Inician el viaje el lunes. — Они начинают путешествие в понедельник."
+      - "🏅 obtener [обтэнэ́р] — получать {note: \"Как tener: obtengo, obtuve.\"} :: Obtuvo un buen resultado. — Он получил хороший результат."
+      - "💥 el efecto [эфэ́кто] — эффект, действие :: La música no tiene efecto. — Музыка не действует."
+    blocks:
+      - "Дети с первого этажа ставят опыт на Дне соседей: помидор с музыкой и помидор без музыки."
+      - learn: ["el experimento", "el laboratorio", analizar, "la investigación"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs:
+            - "el experimento — эксперимент, опыт"
+            - "el laboratorio — лаборатория"
+            - "analizar — анализировать"
+            - "la investigación — исследование; расследование"
+      - learn: ["el experto / la experta", iniciar, obtener, "el efecto"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Es ___ en tomates. — Она эксперт по помидорам."
+              options: "experta | laboratorio | efecto"
+              explain: "el experto / la experta — эксперт."
+            - q: "___ el proyecto en mayo. — Мы начали проект в мае."
+              options: "Iniciamos | analices | obtener"
+              explain: "iniciar — начинать."
+            - q: "Para ___ energía, come. — Чтобы получить энергию, ешь."
+              options: "obtener | Iniciamos | analices"
+              explain: "obtener — получать."
+            - q: "El café me hace ___. — Кофе на меня действует."
+              options: "efecto | experimento | laboratorio"
+              explain: "el efecto — эффект, действие."
+      - dialogue:
+          id: tomate_musica
+          title: "Помидор и Моцарт"
+          lines:
+            - "Ana: ¿Cuál es el experimento? | В чём опыт?"
+            - "Hugo: Un tomate escucha música y el otro no. | Один помидор слушает музыку, а другой нет."
+            - "Ana: ¿Y qué resultado habéis obtenido? | И какой результат получили?"
+            - "Hugo: El de la música creció menos. | Тот, что с музыкой, вырос меньше."
+            - "Ana: ¿Qué música le ponéis? | А что вы ему ставите?"
+            - "Hugo: Mi hermana toca la trompeta. | Моя сестра играет на трубе."
+            - "Ana: Ya. ¿Habéis analizado el otro? | Понятно. А второй проанализировали?"
+            - "Hugo: Sí. Estaba muy rico. | Да. Он был очень вкусный."
+      - choose:
+          title: "Что показал опыт?"
+          source: tomate_musica
+          skill: ciencia_b1
+          items:
+            - q: "¿Qué tomate creció menos?"
+              options: "El que oía música. | El que no oía nada. | Los dos igual."
+              explain: "El de la música creció menos."
+            - q: "¿Qué pasó con el segundo tomate?"
+              options: "Se lo comieron. | Se perdió. | Creció mucho."
+              explain: "Estaba muy rico."
+            - q: "¿Qué instrumento se usó?"
+              options: "Una trompeta. | Un piano. | Una guitarra."
+              explain: "Mi hermana toca la trompeta."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Это опыт с водой. Es un ___ con agua."
+              a: experimento
+              format: "одно слово"
+              explain: "Es un experimento con agua. — Это опыт с водой."
+            - q: "Он работает в лаборатории. Trabaja en un ___."
+              a: laboratorio
+              format: "одно слово"
+              explain: "Trabaja en un laboratorio. — Он работает в лаборатории."
+            - q: "Полиция продолжает расследование. La policía sigue con la ___."
+              a: "investigación"
+              format: "одно слово"
+              explain: "La policía sigue con la investigación. — Полиция продолжает расследование."
+            - q: "Она эксперт по помидорам. Es ___ en tomates."
+              a: experta
+              format: "одно слово"
+              explain: "Es experta en tomates. — Она эксперт по помидорам."
+            - q: "Кофе на меня действует. El café me hace ___."
+              a: efecto
+              format: "одно слово"
+              explain: "El café me hace efecto. — Кофе на меня действует."
+      - write:
+          title: "Скажите иначе"
+          free: true
+          skill: ciencia_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Sabe mucho de esto: es un ___."
+              a: experto
+              explain: "Эксперт — un experto."
+            - q: "Allí hacen experimentos: el ___."
+              a: laboratorio
+              explain: "Лаборатория — el laboratorio."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "No lo analices tanto."
+              options: "Не анализируй так много. | Ты плохо это изучил. | Не говори об этом никому."
+              explain: "No lo analices tanto. — Не анализируй так много."
+              noaudio:
+                q: "Что значит «No lo analices tanto»?"
+                options: "Не анализируй так много. | Ты плохо это изучил. | Не говори об этом никому."
+            - say: "El café me hace efecto."
+              options: "Кофе на меня действует. | Кофе мне надоел. | Я пью кофе без сахара."
+              explain: "El café me hace efecto. — Кофе на меня действует."
+              noaudio:
+                q: "Что значит «El café me hace efecto»?"
+                options: "Кофе на меня действует. | Кофе мне надоел. | Я пью кофе без сахара."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Obtuvo un buen resultado."
+              ru: "Он получил хороший результат."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Iniciamos el proyecto en mayo."
+              ru: "Мы начали проект в мае."
+
+  - id: repaso_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · холм · усилие"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [madera, el, la, a, de, en, informe, un, tiene, "está", "páginas", "consiguió", lo, es]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Aquí el agua es muy honda."
+              options: "Здесь очень глубоко. | Коллега Лусии. | Деревня стоит на холме."
+              explain: "Aquí el agua es muy honda. — Здесь очень глубоко."
+              noaudio:
+                q: "Что значит «Aquí el agua es muy honda»?"
+                options: "Здесь очень глубоко. | Коллега Лусии. | Деревня стоит на холме."
+            - say: "Un colega de Lucía."
+              options: "Коллега Лусии. | Деревня стоит на холме. | Здесь очень глубоко."
+              explain: "Un colega de Lucía. — Коллега Лусии."
+              noaudio:
+                q: "Что значит «Un colega de Lucía»?"
+                options: "Коллега Лусии. | Деревня стоит на холме. | Здесь очень глубоко."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Он чувствует себя невидимкой. Se siente ___."
+              a: invisible
+              format: "одно слово, начинается на «i…»"
+              explain: "Se siente invisible. — Он чувствует себя невидимкой."
+            - q: "Деревня стоит на холме. El pueblo está en una ___."
+              a: colina
+              format: "одно слово, начинается на «c…»"
+              explain: "El pueblo está en una colina. — Деревня стоит на холме."
+            - q: "Это очень длинная горная цепь. Es una ___ muy larga."
+              a: cordillera
+              format: "одно слово, начинается на «c…»"
+              explain: "Es una cordillera muy larga. — Это очень длинная горная цепь."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "El veterinario le miró la pata."
+              ru: "Ветеринар осмотрел ему лапу."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Он добился этого без усилий. Lo consiguió sin ___."
+              a: esfuerzo
+              format: "одно слово, начинается на «e…»"
+              explain: "Lo consiguió sin esfuerzo. — Он добился этого без усилий."
+            - q: "Дерево не тонет. La madera ___."
+              a: flota
+              format: "одно слово, начинается на «f…»"
+              explain: "La madera flota. — Дерево не тонет."
+            - q: "Он получает пособие по безработице. Cobra el ___."
+              a: paro
+              format: "одно слово, начинается на «p…»"
+              explain: "Cobra el paro. — Он получает пособие по безработице."
+            - q: "В отчёте сто страниц. El ___ tiene cien páginas."
+              a: informe
+              format: "одно слово, начинается на «i…»"
+              explain: "El informe tiene cien páginas. — В отчёте сто страниц."
+
+  - id: escucha_ciencia
+    kind: practice
+    supplemental: true
+    title: "На слух · Энергия и опыт"
+    goal: "узнать на слух слова о науке и энергии"
+    version: 2
+    allow: ["energía", reyes, trajeron, proyecto, el, la, a, de, en, con, los, tengo, un, come, "está", lo, es]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Un país sin petróleo."
+              options: "Страна без нефти. | Производство энергии. | Мы начали проект в мае."
+              explain: "Un país sin petróleo. — Страна без нефти."
+              noaudio:
+                q: "Что значит «Un país sin petróleo»?"
+                options: "Страна без нефти. | Производство энергии. | Мы начали проект в мае."
+            - say: "Produce mucho ruido."
+              options: "Он производит много шума. | Волхвы принесли мне уголь. | Мы начали проект в мае."
+              explain: "Produce mucho ruido. — Он производит много шума."
+              noaudio:
+                q: "Что значит «Produce mucho ruido»?"
+                options: "Он производит много шума. | Волхвы принесли мне уголь. | Мы начали проект в мае."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "No lo analices tanto."
+              q: "No lo ___ tanto."
+              a: analices
+              format: "одно слово"
+              noaudio:
+                q: "Не анализируй так много. No lo ___ tanto."
+                a: analices
+                format: "одно слово"
+              explain: "No lo analices tanto. — Не анализируй так много."
+            - say: "Hoy no tengo energía."
+              q: "Hoy no tengo ___."
+              a: "energía"
+              format: "одно слово"
+              noaudio:
+                q: "Сегодня у меня нет сил. Hoy no tengo ___."
+                a: "energía"
+                format: "одно слово"
+              explain: "Hoy no tengo energía. — Сегодня у меня нет сил."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "Es un experimento con agua."
+              q: "Какое слово прозвучало?"
+              options: "experimento | Producción | protección"
+              noaudio:
+                q: "Это опыт с водой. Es un ___ con agua."
+                options: "experimento | Producción | protección"
+              explain: "Es un experimento con agua. — Это опыт с водой."
+            - say: "Es experta en tomates."
+              q: "Какое слово прозвучало?"
+              options: "experta | experimento | Producción"
+              noaudio:
+                q: "Она эксперт по помидорам. Es ___ en tomates."
+                options: "experta | experimento | Producción"
+              explain: "Es experta en tomates. — Она эксперт по помидорам."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Los Reyes me trajeron carbón."
+              options: "Волхвы принесли мне уголь. | Он производит много шума. | Чтобы получить энергию, ешь."
+              explain: "Los Reyes me trajeron carbón. — Волхвы принесли мне уголь."
+              noaudio:
+                q: "Что значит «Los Reyes me trajeron carbón»?"
+                options: "Волхвы принесли мне уголь. | Он производит много шума. | Чтобы получить энергию, ешь."
+            - say: "Iniciamos el proyecto en mayo."
+              options: "Мы начали проект в мае. | Не анализируй так много. | Сегодня у меня нет сил."
+              explain: "Iniciamos el proyecto en mayo. — Мы начали проект в мае."
+              noaudio:
+                q: "Что значит «Iniciamos el proyecto en mayo»?"
+                options: "Мы начали проект в мае. | Не анализируй так много. | Сегодня у меня нет сил."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Para obtener energía, come."
+              q: "Para ___ energía, come."
+              a: obtener
+              format: "одно слово"
+              noaudio:
+                q: "Чтобы получить энергию, ешь. Para ___ energía, come."
+                a: "obtener | conseguir"
+                format: "одно слово"
+              explain: "Para obtener energía, come. — Чтобы получить энергию, ешь."
+            - say: "Producción de energía."
+              q: "___ de energía."
+              a: "Producción"
+              format: "одно слово"
+              noaudio:
+                q: "Производство энергии. ___ de energía."
+                a: "Producción"
+                format: "одно слово"
+              explain: "Producción de energía. — Производство энергии."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Pregunta a un experto."
+              a: "Pregunta a un experto"
+              explain: "Pregunta a un experto. — Спроси эксперта."
+              noaudio:
+                q: "Напишите по-испански: «Спроси эксперта»."
+                a: "Pregunta a un experto"
+            - say: "La atmósfera está sucia."
+              a: "La atmósfera está sucia"
+              explain: "La atmósfera está sucia. — Атмосфера загрязнена."
+              noaudio:
+                q: "Напишите по-испански: «Атмосфера загрязнена»."
+                a: "La atmósfera está sucia"
+
+  - id: sigue_igual
+    kind: grammar
+    title: "Sigue lloviendo"
+    goal: "сказать «всё ещё», «продолжает», «вечно ходит и…»"
+    version: 2
+    allow: ["tonterías", escalera, trompeta, pepe, "cádiz", apagones, "apagón", "continúa", continuar, enero, riegas, suya, paquita]
+    vocab:
+      - "➿ constante [конста́нтэ] — постоянный, непрерывный :: Un ruido constante. — Постоянный шум."
+      - "🔁 frecuente [фрэкуэ́нтэ] — частый :: Es un error frecuente. — Это частая ошибка."
+      - "📻 la frecuencia [фрэкуэ́нθья] — частота :: ¿Con qué frecuencia riegas? — Как часто ты поливаешь?"
+      - "🏠 habitual [абитуа́ль] — обычный, привычный :: En su sitio habitual. — На своём обычном месте."
+    blocks:
+      - table:
+          id: sledovat
+          title: "Глагол + герундий"
+          rows:
+            - ["**seguir**, **continuar** + герундий", "всё ещё, продолжать: _**Sigue** lloviendo_"]
+            - ["**seguir sin** + инфинитив", "всё ещё не: _**Sigue sin** funcionar_"]
+            - ["**andar** + герундий", "ходит и…, то и дело: _**Anda** diciendo tonterías_"]
+            - ["**llevar** + герундий", "уже столько-то времени: _**Lleva** un mes buscando_"]
+      - note:
+          id: venir
+          text: "**Venir** + герундий — «уже давно, с тех пор и доныне»: _**Vienen** protest**ando** desde enero_ — «они протестуют с января»."
+      - choose:
+          title: "Выберите"
+          skill: seguir_llevar
+          rule: sledovat
+          items:
+            - q: "¿Todavía ___ viviendo en Cádiz?"
+              options: "sigues | vas | llevas"
+              explain: "Всё ещё → sigues."
+            - q: "El ascensor sigue ___ funcionar."
+              options: "sin | no | con"
+              explain: "Всё ещё не → sigue sin + инфинитив."
+            - q: "Paquita ___ mirando las bolsas de todos."
+              options: "anda | lleva | es"
+              explain: "То и дело → anda mirando."
+      - write:
+          title: "Дополните"
+          skill: seguir_llevar
+          rule: sledovat
+          format: "одно слово"
+          items:
+            - q: "Seguimos (esperar) ___ una respuesta."
+              a: esperando
+              explain: "Seguir + герундий."
+            - q: "(Seguir, yo) ___ pensando lo mismo."
+              a: "Sigo"
+              explain: "Yo → sigo."
+            - q: "Continúa (subir) ___ el nivel del mar."
+              a: subiendo
+              explain: "Continuar + герундий."
+      - choose:
+          title: "Послушайте"
+          skill: seguir_llevar
+          rule: sledovat
+          items:
+            - say: "Sigo sin entenderlo."
+              options: "Я всё ещё этого не понимаю. | Я продолжаю это понимать. | Я ухожу, не поняв."
+              explain: "Seguir sin + инфинитив."
+              noaudio:
+                q: "Что значит «Sigo sin entenderlo»?"
+                options: "Я всё ещё этого не понимаю. | Я продолжаю это понимать. | Я ухожу, не поняв."
+            - say: "Anda diciendo que se va."
+              options: "Он всем говорит, что уезжает. | Он уже сказал, что уехал. | Скажи ему, чтобы уезжал."
+              explain: "Andar + герундий."
+              noaudio:
+                q: "Что значит «Anda diciendo que se va»?"
+                options: "Он всем говорит, что уезжает. | Он уже сказал, что уехал. | Скажи ему, чтобы уезжал."
+      - learn: [constante, frecuente, "la frecuencia", habitual]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["constante — постоянный, непрерывный", "frecuente — частый", "la frecuencia — частота", "habitual — обычный, привычный"]
+      - write:
+          title: "Впишите слово"
+          rule: none
+          items:
+            - q: "Она очень упорная женщина. Es una mujer muy ___."
+              a: constante
+              format: "одно слово"
+              explain: "Es una mujer muy constante. — Она очень упорная женщина."
+            - q: "Отключения света — частое дело. Los apagones son ___."
+              a: frecuentes
+              format: "одно слово"
+              explain: "Los apagones son frecuentes. — Отключения света — частое дело."
+            - q: "Частота движения поездов. La ___ de los trenes."
+              a: frecuencia
+              format: "одно слово"
+              explain: "La frecuencia de los trenes. — Частота движения поездов."
+            - q: "Это постоянный клиент. Es un cliente ___."
+              a: habitual
+              format: "одно слово"
+              explain: "Es un cliente habitual. — Это постоянный клиент."
+      - build:
+          title: "Соберите фразу"
+          skill: seguir_llevar
+          rule: sledovat
+          items:
+            - es: "La gente sigue tirando basura al río."
+              ru: "Люди продолжают бросать мусор в реку."
+              extra: [tirar]
+      - write:
+          title: "По-испански"
+          skill: seguir_llevar
+          rule: sledovat
+          format: "фраза по-испански"
+          items:
+            - q: "Всё ещё идёт дождь."
+              a: "Sigue lloviendo | Todavía está lloviendo | Todavía llueve | Aún llueve | Aún está lloviendo | Continúa lloviendo"
+              explain: "Sigue lloviendo."
+            - q: "Телефон всё ещё не работает."
+              a: "El teléfono sigue sin funcionar | El teléfono todavía no funciona | El móvil sigue sin funcionar | Todavía no funciona el teléfono | El móvil todavía no funciona"
+              explain: "Sigue sin + инфинитив."
+      - compose:
+          title: "Сосед"
+          skill: seguir_llevar
+          rule: sledovat
+          items:
+            - q: "Опишите соседа или родственника: что он всё ещё делает, чего всё ещё не сделал и что вечно ходит и говорит."
+              format: "Mi vecino sigue…"
+              words: [8, 45]
+              sentences: 3
+              checks:
+                - label: seguir
+                  re: "\\bsig(o|ue|uen)\\b"
+                - label: "andar или llevar"
+                  re: "\\b(anda|andan|lleva|llevan) (\\w+ ){0,4}\\w+ndo\\b"
+              sample: "Mi vecino sigue tocando la trompeta a las siete. Sigue sin devolverme la escalera y anda diciendo que es suya. Lleva seis años viviendo aquí y todavía me llama Pepe. No me llamo Pepe."
+              sample_ru: "Мой сосед всё ещё играет на трубе в семь утра. Он до сих пор не вернул мне лестницу и всем рассказывает, что она его. Он живёт тут шесть лет и всё ещё зовёт меня Пепе. Меня зовут не Пепе."
+
+  - id: vocab_cambio
+    kind: vocab
+    title: "Una cosa lleva a otra"
+    goal: "объяснить, что к чему ведёт"
+    version: 2
+    allow: [abejas, sueldo, fuego, incendio, accidente, trompeta, guitarra, instrumento, "sueño", fecha, plan, paciencia, dura, lento, cambios, destruye, doctora, afecta, afectar]
+    vocab:
+      - "➡️ la consecuencia [консэкуэ́нθья] — последствие :: Tendrá consecuencias. — Это будет иметь последствия."
+      - "💣 destruir [дэструи́р] — разрушать {note: \"Как disminuir: destruye.\"} :: El fuego destruyó el bosque. — Огонь уничтожил лес."
+      - "🎯 afectar a [афэкта́р а] — влиять, затрагивать {forms: [afecta, afectaba, afectabais, afectaban, afectabas, afectad, afectado, afectamos, afectan, afectando, afectaron, afectaría, afectaríais, afectaríamos, afectarían, afectarías, afectas, afectaste, afectasteis, afecte, afecten, afecto, afectábamos, afectáis, afecté, afectó]} :: El ruido afecta al sueño. — Шум влияет на сон."
+      - "⚠️ el riesgo [рье́сго] — риск :: Hay riesgo de incendio. — Есть риск пожара."
+      - "📈 el aumento [аумэ́нто] — рост, увеличение :: Un aumento de dos grados. — Рост на два градуса."
+      - "🌋 producirse [продуθи́рсэ] — происходить, возникать {forms: [se produjo, se producen, producirse, se produce]} :: Se produjo un accidente. — Произошла авария."
+      - "🔧 modificar [модифика́р] — изменять :: Hay que modificar el plan. — Надо изменить план."
+      - "⏳ el proceso [проθэ́со] — процесс :: Es un proceso lento. — Это медленный процесс."
+    blocks:
+      - "Биолог из университета согласилась поговорить с детьми. Дети согласились не перебивать. Оба обещания нарушены."
+      - learn: ["la consecuencia", destruir, "afectar a", "el riesgo"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["la consecuencia — последствие", "destruir — разрушать", "afectar a — влиять, затрагивать", "el riesgo — риск"]
+      - learn: ["el aumento", producirse, modificar, "el proceso"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Pedí un ___ de sueldo. — Я попросил прибавку к зарплате."
+              options: "aumento | riesgo | proceso"
+              explain: "el aumento — рост, увеличение."
+            - q: "___ cambios. — Происходят перемены."
+              options: "Se producen | Modificaron | destruyas"
+              explain: "producirse — происходить, возникать."
+            - q: "___ la fecha. — Изменили дату."
+              options: "Modificaron | destruyas | Se producen"
+              explain: "modificar — изменять."
+            - q: "El ___ dura meses. — Процесс длится месяцами."
+              options: "proceso | aumento | consecuencia"
+              explain: "el proceso — процесс."
+      - dialogue:
+          id: biologa
+          title: "Биолог и первый этаж"
+          lines:
+            - "Doctora: Un aumento de dos grados tiene muchas consecuencias. | Рост на два градуса имеет много последствий."
+            - "Hugo: ¿Afecta a los tomates? | Помидоры затрагивает?"
+            - "Doctora: Claro. Y a las abejas. | Конечно. И пчёл."
+            - "Hugo: ¿Y a mi hermana? | А мою сестру?"
+            - "Doctora: También. ¿Por qué? | Тоже. А что?"
+            - "Hugo: ¿Hay riesgo de que siga tocando la trompeta? | Есть риск, что она и дальше будет играть на трубе?"
+            - "Doctora: Eso es otro proceso, más lento. | Это другой процесс, более медленный."
+            - "Hugo: ¿Se puede modificar? | Его можно изменить?"
+            - "Doctora: Regálale una guitarra. | Подари ей гитару."
+      - choose:
+          title: "О чём спрашивает мальчик?"
+          source: biologa
+          skill: ciencia_b1
+          items:
+            - q: "¿Qué cambia por dos grados más?"
+              options: "Muchas cosas. | Nada. | Solo el mar."
+              explain: "Tiene muchas consecuencias."
+            - q: "¿Qué le preocupa al niño?"
+              options: "La música de su hermana. | El frío. | El huerto."
+              explain: "¿Hay riesgo de que siga tocando la trompeta?"
+            - q: "¿Qué le aconseja la doctora?"
+              options: "Cambiar el instrumento. | Tener paciencia. | Irse de casa."
+              explain: "Regálale una guitarra."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Это последствие недосыпа. Es la ___ de no dormir."
+              a: consecuencia
+              format: "одно слово"
+              explain: "Es la consecuencia de no dormir. — Это последствие недосыпа."
+            - q: "Не уничтожай это письмо. No ___ esa carta."
+              a: destruyas
+              format: "одно слово"
+              explain: "No destruyas esa carta. — Не уничтожай это письмо."
+            - q: "Забастовка затрагивает всех. La huelga ___ a todos."
+              a: afecta
+              format: "одно слово"
+              explain: "La huelga afecta a todos. — Забастовка затрагивает всех."
+            - q: "Он любит риск. Le gusta el ___."
+              a: riesgo
+              format: "одно слово"
+              explain: "Le gusta el riesgo. — Он любит риск."
+            - q: "Процесс длится месяцами. El ___ dura meses."
+              a: proceso
+              format: "одно слово"
+              explain: "El proceso dura meses. — Процесс длится месяцами."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Se produjo un accidente."
+              ru: "Произошла авария."
+      - write:
+          title: "Скажите иначе"
+          free: true
+          skill: ciencia_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Si no duermes, esto es lo que pasa: es la ___."
+              a: consecuencia
+              explain: "Последствие — la consecuencia."
+            - q: "Cambiar un poco es ___."
+              a: modificar
+              explain: "Изменять — modificar."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Pedí un aumento de sueldo."
+              options: "Я попросил прибавку к зарплате. | Мне снизили зарплату. | Зарплату задержали."
+              explain: "Pedí un aumento de sueldo. — Я попросил прибавку к зарплате."
+              noaudio:
+                q: "Что значит «Pedí un aumento de sueldo»?"
+                options: "Я попросил прибавку к зарплате. | Мне снизили зарплату. | Зарплату задержали."
+            - say: "El fuego destruyó el bosque."
+              options: "Огонь уничтожил лес. | Лес спас деревню. | В лесу начался пожар."
+              explain: "El fuego destruyó el bosque. — Огонь уничтожил лес."
+              noaudio:
+                q: "Что значит «El fuego destruyó el bosque»?"
+                options: "Огонь уничтожил лес. | Лес спас деревню. | В лесу начался пожар."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Hay que modificar el plan."
+              ru: "Надо изменить план."
+
+  - id: repaso_3
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · лист · джунгли"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [empresa, sueldo, el, la, a, de, en, los, subido, las, echaron, hago, "opción", encarga, hojas, es]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "¿Quién se encarga de esto?"
+              options: "Кто этим занимается? | Мне повысили зарплату. | Завтра нерабочий день."
+              explain: "¿Quién se encarga de esto? — Кто этим занимается?"
+              noaudio:
+                q: "Что значит «¿Quién se encarga de esto?»?"
+                options: "Кто этим занимается? | Мне повысили зарплату. | Завтра нерабочий день."
+            - say: "Realizamos encargos especiales."
+              options: "Мы выполняем особые заказы. | Джунгли никогда не спят. | Её уволили по телефону."
+              explain: "Realizamos encargos especiales. — Мы выполняем особые заказы."
+              noaudio:
+                q: "Что значит «Realizamos encargos especiales»?"
+                options: "Мы выполняем особые заказы. | Джунгли никогда не спят. | Её уволили по телефону."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Джунгли никогда не спят. La ___ nunca duerme."
+              a: selva
+              format: "одно слово, начинается на «s…»"
+              explain: "La selva nunca duerme. — Джунгли никогда не спят."
+            - q: "Мне повысили зарплату. Me han subido el ___."
+              a: "salario | sueldo"
+              format: "одно слово, начинается на «s…»"
+              explain: "Me han subido el salario. — Мне повысили зарплату."
+            - q: "Обучение оплачивает компания. La empresa paga la ___."
+              a: "formación"
+              format: "одно слово, начинается на «f…»"
+              explain: "La empresa paga la formación. — Обучение оплачивает компания."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Las hojas caen en otoño."
+              ru: "Листья опадают осенью."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Завтра нерабочий день. Mañana no es ___."
+              a: laborable
+              format: "одно слово, начинается на «l…»"
+              explain: "Mañana no es laborable. — Завтра нерабочий день."
+            - q: "Другого варианта нет. No hay otra ___."
+              a: "opción"
+              format: "одно слово, начинается на «o…»"
+              explain: "No hay otra opción. — Другого варианта нет."
+            - q: "Её уволили по телефону. La ___ por teléfono."
+              a: "despidieron | echaron"
+              format: "одно слово, начинается на «d…»"
+              explain: "La despidieron por teléfono. — Её уволили по телефону."
+            - q: "По воскресеньям я хожу в походы. Hago ___ los domingos."
+              a: senderismo
+              format: "одно слово, начинается на «s…»"
+              explain: "Hago senderismo los domingos. — По воскресеньям я хожу в походы."
+
+  - id: entrevista_bio
+    kind: reading
+    title: "«No hay que ser perfecto»"
+    goal: "прочитать интервью с биологом"
+    version: 2
+    allow:
+      - la
+      - abeja
+      - abejas
+      - picar
+      - desaparecer
+      - de
+      - golpe
+      - causa
+      - causas
+      - el
+      - campo
+      - campos
+      - almendra
+      - almendras
+      - cereza
+      - cerezas
+      - ser
+      - humano
+      - naturaleza
+      - naturalezas
+      - esperanza
+      - esperanzas
+      - silencioso
+      - silenciosos
+      - silenciosa
+      - silenciosas
+      - insectos
+      - clima
+      - fantasmas
+      - cuerpo
+      - admira
+      - edificio
+      - piano
+      - productos
+      - calor
+      - varias
+      - intentan
+      - nota
+      - salida
+      - perfectos
+      - perfecta
+      - paquita
+      - doctora
+      - pardo
+      - lento
+      - afecta
+      - picado
+      - desapareciendo
+    vocab:
+      - "🌈 diverso/a [дибэ́рсо, дибэ́рса] — разнообразный, различный :: Un barrio muy diverso. — Очень разнообразный район."
+      - "🌌 existir [эксисти́р] — существовать :: ¿Existen los fantasmas? — Привидения существуют?"
+      - "🧍 humano/a [ума́но, ума́на] — человеческий; человечный :: El cuerpo humano. — Человеческое тело."
+      - "🪫 la necesidad [нэθэсида́д] — необходимость, потребность :: No hay necesidad de gritar. — Нет необходимости кричать."
+    blocks:
+      - "Интервью для стенгазеты дома. Вопросы — дети, ответы — доктор Элена Пардо, орфография — Ирина."
+      - learn: ["diverso/a", existir, "humano/a", "la necesidad"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs:
+            - "diverso/a — разнообразный, различный"
+            - "existir — существовать"
+            - "humano/a — человеческий; человечный"
+            - "la necesidad — необходимость, потребность"
+      - reading:
+          id: bio_text
+          title: "Entrevista a la doctora Elena Pardo"
+          text: |
+            **—¿A qué se dedica usted?** —Llevo veinte años estudiando las abejas de una sierra que nadie visita. Es un trabajo silencioso: ellas no preguntan cuándo termino. **—¿Le han picado mucho?** —Cuarenta y tres veces. Las primeras las recuerdo por su nombre.
+
+            **—¿Qué está pasando con las abejas?** —Que **van desapareciendo**. No de golpe: poco a poco, y por eso nadie lo nota. Hay **diversas** causas: el calor, los productos que se usan en el campo, la falta de flores. Cada año encuentro menos. Es como una fiesta de la que la gente se va sin despedirse.
+
+            **—¿Y eso nos afecta?** —¿Te gustan las manzanas? **—Sí.** —Pues sin abejas casi no **existirían**. Ni las almendras, ni las cerezas. El ser **humano** piensa que la naturaleza es el sitio al que va los domingos. No: es el sitio del que viene su desayuno.
+
+            **—¿Qué podemos hacer? Somos siete y vivimos en un primero.** —Muchísimo. Poned flores en el balcón, de las normales, nada de cosas raras. No compréis sin **necesidad**. Y no intentéis ser perfectos: prefiero a mil personas que lo hagan regular que a una que lo haga perfecto y no hable de otra cosa.
+
+            **—¿Tiene esperanza?** —Este verano, por primera vez en seis años, he visto abejas en un sitio donde ya no quedaban. ¿Sabes dónde? En un piano viejo lleno de tomates. **—¡Es el nuestro!** —Ya lo sé. Por eso he venido.
+          translation: |
+            — Чем вы занимаетесь? — Двадцать лет изучаю пчёл в горах, куда никто не ездит. Тихая работа: они не спрашивают, когда я закончу. — Вас часто жалили? — Сорок три раза. Первые случаи помню поимённо.
+
+            — Что происходит с пчёлами? — Они постепенно исчезают. Не разом: понемногу, поэтому никто не замечает. Причины разные: жара, средства, которые применяют в полях, нехватка цветов. С каждым годом я нахожу всё меньше. Это как праздник, с которого гости уходят не прощаясь.
+
+            — А нас это затрагивает? — Яблоки любишь? — Да. — Так вот, без пчёл их бы почти не существовало. Ни миндаля, ни черешни. Человек думает, что природа — это место, куда он ездит по воскресеньям. Нет: это место, откуда берётся его завтрак.
+
+            — Что мы можем сделать? Нас семеро, и живём мы на первом этаже. — Очень много. Поставьте на балкон цветы, самые обычные, ничего диковинного. Не покупайте без необходимости. И не старайтесь быть идеальными: лучше тысяча человек, которые делают это кое-как, чем один, который делает идеально и ни о чём другом не говорит.
+
+            — У вас есть надежда? — Этим летом, впервые за шесть лет, я видела пчёл там, где их уже не оставалось. Знаешь где? В старом пианино, полном помидоров. — Это же наше! — Знаю. Потому и пришла.
+      - table:
+          title: "Слова к интервью"
+          rows:
+            - ["la abeja", "пчела"]
+            - [picar, "жалить"]
+            - [desaparecer, "исчезать"]
+            - ["de golpe", "разом, вдруг"]
+            - ["la causa", "причина"]
+            - ["el campo", "поле, деревня"]
+            - ["la almendra", "миндаль"]
+            - ["la cereza", "черешня"]
+            - ["el ser humano", "человек"]
+            - ["la naturaleza", "природа"]
+            - ["la esperanza", "надежда"]
+            - ["silencioso/a", "тихий"]
+      - choose:
+          title: "Что вы узнали?"
+          source: bio_text
+          skill: ciencia_b1
+          items:
+            - q: "¿Qué estudia la doctora?"
+              options: "Unos insectos. | Las montañas. | El clima."
+              explain: "Llevo veinte años estudiando las abejas."
+            - q: "¿Por qué nadie nota el problema?"
+              options: "Porque es lento. | Porque es pequeño. | Porque no es verdad."
+              explain: "Poco a poco, y por eso nadie lo nota."
+            - q: "¿Qué pasaría sin abejas?"
+              options: "Habría muy poca fruta. | Habría más flores. | Nada."
+              explain: "Sin abejas las manzanas casi no existirían."
+            - q: "¿Qué piensa de la gente perfecta?"
+              options: "Prefiere a muchos que lo intentan. | La admira. | Quiere conocerla."
+              explain: "Prefiero a mil personas que lo hagan regular."
+            - q: "¿Por qué vino al edificio?"
+              options: "Por el piano con tomates. | Por la música. | Por la señora Paquita."
+              explain: "Ya lo sé. Por eso he venido."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Есть разные варианты. Hay ___ opciones."
+              a: "diversas | varias"
+              format: "одно слово"
+              explain: "Hay diversas opciones. — Есть разные варианты."
+            - q: "Другого выхода не существует. No ___ otra salida."
+              a: "existe | hay"
+              format: "одно слово"
+              explain: "No existe otra salida. — Другого выхода не существует."
+            - q: "Он очень человечный начальник. Es un jefe muy ___."
+              a: humano
+              format: "одно слово"
+              explain: "Es un jefe muy humano. — Он очень человечный начальник."
+            - q: "Он покупает без необходимости. Compra sin ___."
+              a: necesidad
+              format: "одно слово"
+              explain: "Compra sin necesidad. — Он покупает без необходимости."
+      - write:
+          title: "Дополните пересказ"
+          free: true
+          skill: ir_gerundio
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Las abejas van (desaparecer) ___."
+              a: desapareciendo
+              explain: "Ir + герундий."
+            - q: "Cada ___ hay menos flores."
+              a: vez
+              explain: "Cada vez menos."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Es un jefe muy humano."
+              options: "Он очень человечный начальник. | Начальник всегда занят. | Этот человек — мой начальник."
+              explain: "Es un jefe muy humano. — Он очень человечный начальник."
+              noaudio:
+                q: "Что значит «Es un jefe muy humano»?"
+                options: "Он очень человечный начальник. | Начальник всегда занят. | Этот человек — мой начальник."
+            - say: "Compra sin necesidad."
+              options: "Он покупает без необходимости. | Ему нужны деньги. | Он ничего не покупает."
+              explain: "Compra sin necesidad. — Он покупает без необходимости."
+              noaudio:
+                q: "Что значит «Compra sin necesidad»?"
+                options: "Он покупает без необходимости. | Ему нужны деньги. | Он ничего не покупает."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "No hay necesidad de gritar."
+              ru: "Нет необходимости кричать."
+
+  - id: vocab_futuro
+    kind: vocab
+    title: "Hoy en día"
+    goal: "рассказать, как живут сейчас и как можно иначе"
+    version: 2
+    allow: [rueda, norma, regla, crema, moneda, gravedad, pepita, barba, bombilla, "avión", "código", actualmente, antigua, "según", reparto, mayores, introdujo, introduzco, la, de, el]
+    vocab:
+      - "📱 hoy en día [ой эн ди́а] — в наши дни, сегодня {forms: [hoy en día]} :: Hoy en día nadie escribe cartas. — В наши дни никто не пишет писем."
+      - "🏡 el nivel de vida [нибэ́ль дэ би́да] — уровень жизни {forms: [nivel de vida]} :: El nivel de vida ha subido. — Уровень жизни вырос."
+      - "💡 el invento [имбэ́нто] — изобретение :: La rueda es un gran invento. — Колесо — великое изобретение."
+      - "📥 introducir [интродуθи́р] — вводить, вставлять {note: \"Как traducir: introduzco, introdujo.\"} :: Introduzca la moneda. — Опустите монету."
+      - "🖌 aplicar [аплика́р] — применять; наносить :: Aplicamos la misma regla a todos. — Мы применяем ко всем одно правило."
+      - "🚶 avanzar [абанθа́р] — продвигаться вперёд :: La cola no avanza. — Очередь не движется."
+      - "🛠 la técnica [тэ́кника] — техника, приём :: Es una técnica muy antigua. — Это очень древняя техника."
+      - "🧩 el sistema [систэ́ма] — система :: El sistema no funciona. — Система не работает."
+    blocks:
+      - "На пианино созрели первые помидоры. Четыре штуки. На двадцать квартир."
+      - learn: ["hoy en día", "el nivel de vida", "el invento", introducir]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["hoy en día — в наши дни, сегодня", "el nivel de vida — уровень жизни", "el invento — изобретение", "introducir — вводить, вставлять"]
+      - learn: [aplicar, avanzar, "la técnica", "el sistema"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "___ la crema dos veces al día. — Наносите крем дважды в день."
+              options: "Aplique | avanzando | Introdujeron"
+              explain: "aplicar — применять; наносить."
+            - q: "Vamos ___. — Мы понемногу продвигаемся."
+              options: "avanzando | Aplique | Introdujeron"
+              explain: "avanzar — продвигаться вперёд."
+            - q: "Tiene buena ___. — У него хорошая техника."
+              options: "técnica | inventos | nivel de vida"
+              explain: "la técnica — техника, приём."
+            - q: "Cada uno tiene su ___. — У каждого своя система."
+              options: "sistema | nivel de vida | inventos"
+              explain: "el sistema — система."
+      - dialogue:
+          id: cuatro_tomates
+          title: "Четыре помидора"
+          lines:
+            - "Ana: ¡Cuatro tomates! ¿Cómo los repartimos? | Четыре помидора! Как разделим?"
+            - "Vecino: Hay que aplicar un sistema. | Надо применить систему."
+            - "Señora: El mío: primero, los mayores. | Мою: сначала старшие."
+            - "Pablo: Hoy en día se vota. | В наши дни голосуют."
+            - "Vecino: Llevamos una hora y no avanzamos. | Мы тут уже час и не продвигаемся."
+            - "Irina: ¿Dónde están los tomates? | А где помидоры?"
+            - "Pablo: … Buen sistema, la gravedad. Se han caído. | … Хорошая система — гравитация. Они упали."
+            - "Señora: Pablo, tienes una pepita en la barba. | Пабло, у тебя семечко в бороде."
+      - choose:
+          title: "Кому достались помидоры?"
+          source: cuatro_tomates
+          skill: ciencia_b1
+          items:
+            - q: "¿Quién debe comer primero, según la señora?"
+              options: "La gente mayor. | Los niños. | Quien riega."
+              explain: "Primero, los mayores."
+            - q: "¿Cuánto tiempo llevan discutiendo?"
+              options: "Una hora. | Un día. | Diez minutos."
+              explain: "Llevamos una hora y no avanzamos."
+            - q: "¿Qué ha pasado con los tomates?"
+              options: "Se los ha comido Pablo. | Se han caído. | Los ha guardado Ana."
+              explain: "Pablo, tienes una pepita en la barba."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Мой дедушка делал изобретения. Mi abuelo hacía ___."
+              a: inventos
+              format: "одно слово"
+              explain: "Mi abuelo hacía inventos. — Мой дедушка делал изобретения."
+            - q: "Ввели новое правило. ___ una norma nueva."
+              a: "Introdujeron"
+              format: "одно слово"
+              explain: "Introdujeron una norma nueva. — Ввели новое правило."
+            - q: "Наносите крем дважды в день. ___ la crema dos veces al día."
+              a: "Aplique"
+              format: "одно слово"
+              explain: "Aplique la crema dos veces al día. — Наносите крем дважды в день."
+            - q: "Мы понемногу продвигаемся. Vamos ___."
+              a: avanzando
+              format: "одно слово"
+              explain: "Vamos avanzando. — Мы понемногу продвигаемся."
+            - q: "У каждого своя система. Cada uno tiene su ___."
+              a: sistema
+              format: "одно слово"
+              explain: "Cada uno tiene su sistema. — У каждого своя система."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Hoy en día nadie escribe cartas."
+              ru: "В наши дни никто не пишет писем."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "El nivel de vida ha subido."
+              ru: "Уровень жизни вырос."
+      - write:
+          title: "Одним словом"
+          free: true
+          skill: ciencia_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "La bombilla, el avión, el teléfono: un gran ___."
+              a: invento
+              explain: "Изобретение — el invento."
+            - q: "Para entrar, ___ el código. (введите)"
+              a: "introduzca | escriba | marque"
+              explain: "Introducir → introduzca."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "La cola no avanza."
+              options: "Очередь не движется. | Очередь очень длинная. | Очереди уже нет."
+              explain: "La cola no avanza. — Очередь не движется."
+              noaudio:
+                q: "Что значит «La cola no avanza»?"
+                options: "Очередь не движется. | Очередь очень длинная. | Очереди уже нет."
+            - say: "Cada uno tiene su sistema."
+              options: "У каждого своя система. | Систему надо менять. | У нас одна система."
+              explain: "Cada uno tiene su sistema. — У каждого своя система."
+              noaudio:
+                q: "Что значит «Cada uno tiene su sistema»?"
+                options: "У каждого своя система. | Систему надо менять. | У нас одна система."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Es una técnica muy antigua."
+              ru: "Это очень древняя техника."
+
+  - id: sin_plastico
+    kind: reading
+    title: "Una semana sin plástico"
+    goal: "прочитать дневник опыта и сравнить план с жизнью"
+    version: 2
+    allow:
+      - el
+      - "plástico"
+      - "plásticos"
+      - "vacío"
+      - "vacíos"
+      - "vacía"
+      - "vacías"
+      - los
+      - romanos
+      - la
+      - regla
+      - reglas
+      - sombrero
+      - sombreros
+      - sobre
+      - marcha
+      - inventar
+      - medicamento
+      - medicamentos
+      - caber
+      - "conclusión"
+      - conclusiones
+      - saludar
+      - "mágica"
+      - aceite
+      - cepillo
+      - posible
+      - notas
+      - planta
+      - conchi
+      - inventaron
+      - obtuvieron
+      - perfectos
+      - paquita
+      - resultado
+      - continuar
+      - de
+      - desaparece
+      - desapareciendo
+      - inventado
+      - cabe
+      - "cabía"
+      - saludado
+    vocab:
+      - "🔄 el ciclo [θи́кло] — цикл :: El ciclo del agua. — Круговорот воды."
+      - "🗓 la rutina [рути́на] — рутина, распорядок :: Necesito cambiar de rutina. — Мне нужно сменить распорядок."
+      - "🥬 el vegetal [бэхэта́ль] — растение; растительный :: Aceite vegetal. — Растительное масло."
+      - "🧮 la fórmula [фо́рмула] — формула; рецепт :: No hay una fórmula mágica. — Волшебной формулы нет."
+    blocks:
+      - "Лусия и Том решили прожить неделю без пластика. Дневник вели по очереди."
+      - learn: ["el ciclo", "la rutina", "el vegetal", "la fórmula"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["el ciclo — цикл", "la rutina — рутина, распорядок", "el vegetal — растение; растительный", "la fórmula — формула; рецепт"]
+      - reading:
+          id: diario_plastico
+          title: "Una semana sin plástico"
+          text: |
+            **Lunes (Lucía).** Hoy empezamos. He tirado todo lo que era de plástico y ahora la cocina está vacía. Tom me ha preguntado con qué vamos a beber. Con las manos, como los romanos. **Martes (Tom).** Los romanos tenían vasos. Lo he mirado.
+
+            **Miércoles (Lucía).** Un problema: tirar el plástico también es tirar plástico. He ido al **contenedor** y lo he **recuperado** todo. La señora Paquita me miraba desde la ventana. No me ha saludado: ha tomado notas. Nueva regla: **reutilizar** antes de **reciclar**, reciclar antes de tirar.
+
+            **Jueves (Tom).** Voy entendiendo el sistema. En el mercado, el señor de las verduras me puso los tomates en el sombrero. Llovía. He inventado la sopa fría sobre la marcha. **Viernes (Lucía).** He lavado la misma bolsa cuatro veces. Ya tiene nombre: Conchi.
+
+            **Sábado (Tom).** No todo es posible: el cepillo de dientes, los medicamentos, las gafas de Lucía. No somos perfectos, pero la bolsa de basura de esta semana cabe en un zapato. La de la semana pasada no cabía en el ascensor.
+
+            **Domingo (Lucía).** Conclusión: el plástico no desaparece, pero puede ir desapareciendo de tu cocina. Se cierra el **ciclo**. Seguimos la semana que viene. Conchi también.
+          translation: |
+            Понедельник (Лусия). Сегодня начинаем. Я выбросила всё пластиковое, и теперь кухня пустая. Том спросил, из чего мы будем пить. Из ладоней, как римляне. Вторник (Том). У римлян были стаканы. Я проверил.
+
+            Среда (Лусия). Проблема: выбросить пластик — это тоже выбросить пластик. Я пошла к контейнеру и всё достала обратно. Сеньора Пакита смотрела на меня из окна. Не поздоровалась: записывала. Новое правило: сначала использовать повторно, потом сортировать, и только потом выбрасывать.
+
+            Четверг (Том). Понемногу понимаю систему. На рынке продавец овощей насыпал мне помидоры в шляпу. Шёл дождь. Я на ходу изобрёл холодный суп. Пятница (Лусия). Я выстирала один и тот же пакет четыре раза. У него уже есть имя: Кончи.
+
+            Суббота (Том). Не всё возможно: зубная щётка, лекарства, очки Лусии. Мы не идеальны, но мусор за эту неделю помещается в ботинок. А за прошлую не влезал в лифт.
+
+            Воскресенье (Лусия). Вывод: пластик не исчезает, но может понемногу исчезать с вашей кухни. Круг замкнулся. На следующей неделе продолжаем. Кончи — тоже.
+      - table:
+          title: "Слова к дневнику"
+          rows:
+            - ["el plástico", "пластик"]
+            - ["vacío/a", "пустой"]
+            - ["los romanos", "римляне"]
+            - ["la regla", "правило"]
+            - ["el sombrero", "шляпа"]
+            - ["sobre la marcha", "на ходу"]
+            - [inventar, "изобретать"]
+            - ["el medicamento", "лекарство"]
+            - [caber, "помещаться (cabe)"]
+            - ["la conclusión", "вывод"]
+            - [saludar, "здороваться"]
+      - choose:
+          title: "Удался ли опыт?"
+          source: diario_plastico
+          skill: planeta_b1
+          items:
+            - q: "¿Qué error cometieron el lunes?"
+              options: "Tirar todo lo que tenían. | Comprar vasos. | No empezar."
+              explain: "Tirar el plástico también es tirar plástico."
+            - q: "¿Qué regla inventaron?"
+              options: "Primero, volver a usar. | Primero, reciclar. | Primero, tirar."
+              explain: "Reutilizar antes de reciclar."
+            - q: "¿Quién es Conchi?"
+              options: "Una bolsa. | Una vecina. | Una planta."
+              explain: "He lavado la misma bolsa cuatro veces. Ya tiene nombre."
+            - q: "¿Qué resultado obtuvieron?"
+              options: "Mucha menos basura. | Una cocina vacía. | Nada."
+              explain: "La bolsa de basura de esta semana cabe en un zapato."
+            - q: "¿Qué harán después?"
+              options: "Continuar. | Volver a lo de antes. | Comprar plástico."
+              explain: "Seguimos la semana que viene."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Круг замкнулся. Se cierra el ___."
+              a: ciclo
+              format: "одно слово"
+              explain: "Se cierra el ciclo. — Круг замкнулся."
+            - q: "Это мой утренний распорядок. Es mi ___ de la mañana."
+              a: rutina
+              format: "одно слово"
+              explain: "Es mi rutina de la mañana. — Это мой утренний распорядок."
+            - q: "Он ест только овощи. Solo come ___."
+              a: "vegetales | verdura"
+              format: "одно слово"
+              explain: "Solo come vegetales. — Он ест только овощи."
+            - q: "Он нашёл формулу. Encontró la ___."
+              a: "fórmula"
+              format: "одно слово"
+              explain: "Encontró la fórmula. — Он нашёл формулу."
+      - write:
+          title: "Дополните"
+          free: true
+          skill: ir_gerundio
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Tom va (entender) ___ el sistema."
+              a: entendiendo
+              explain: "Ir + герундий."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Es mi rutina de la mañana."
+              options: "Это мой утренний распорядок. | Утром я никуда не хожу. | Мне нравится моё утро."
+              explain: "Es mi rutina de la mañana. — Это мой утренний распорядок."
+              noaudio:
+                q: "Что значит «Es mi rutina de la mañana»?"
+                options: "Это мой утренний распорядок. | Утром я никуда не хожу. | Мне нравится моё утро."
+            - say: "No hay una fórmula mágica."
+              options: "Волшебной формулы нет. | Формула очень сложная. | Он забыл формулу."
+              explain: "No hay una fórmula mágica. — Волшебной формулы нет."
+              noaudio:
+                q: "Что значит «No hay una fórmula mágica»?"
+                options: "Волшебной формулы нет. | Формула очень сложная. | Он забыл формулу."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "No hay una fórmula mágica."
+              ru: "Волшебной формулы нет."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Se cierra el ciclo."
+              ru: "Круг замкнулся."
+
+  - id: escucha_cambio
+    kind: practice
+    supplemental: true
+    title: "На слух · Перемены"
+    goal: "узнать на слух слова о последствиях и переменах"
+    version: 2
+    allow: [accidente, dura, cambios, la, de, el, humano, salida, norma, actualmente, antigua, a, en, existe, un, tiene, es, afecta]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Es la consecuencia de no dormir."
+              options: "Это последствие недосыпа. | Не уничтожай это письмо. | У него хорошая техника."
+              explain: "Es la consecuencia de no dormir. — Это последствие недосыпа."
+              noaudio:
+                q: "Что значит «Es la consecuencia de no dormir»?"
+                options: "Это последствие недосыпа. | Не уничтожай это письмо. | У него хорошая техника."
+            - say: "Un alto nivel de vida."
+              options: "Высокий уровень жизни. | Ввели новое правило. | Процесс длится месяцами."
+              explain: "Un alto nivel de vida. — Высокий уровень жизни."
+              noaudio:
+                q: "Что значит «Un alto nivel de vida»?"
+                options: "Высокий уровень жизни. | Ввели новое правило. | Процесс длится месяцами."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Hoy en día todo va rápido."
+              q: "___ todo va rápido."
+              a: "Hoy en día"
+              format: "выражение: 3 слова"
+              noaudio:
+                q: "Сегодня всё происходит быстро. ___ todo va rápido."
+                a: "Hoy en día | Actualmente"
+                format: "выражение: 3 слова"
+              explain: "Hoy en día todo va rápido. — Сегодня всё происходит быстро."
+            - say: "No existe otra salida."
+              q: "No ___ otra salida."
+              a: existe
+              format: "одно слово"
+              noaudio:
+                q: "Другого выхода не существует. No ___ otra salida."
+                a: "existe | hay"
+                format: "одно слово"
+              explain: "No existe otra salida. — Другого выхода не существует."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "Tiene buena técnica."
+              q: "Какое слово прозвучало?"
+              options: "técnica | Introdujeron | Hoy en día"
+              noaudio:
+                q: "У него хорошая техника. Tiene buena ___."
+                options: "técnica | Introdujeron | Hoy en día"
+              explain: "Tiene buena técnica. — У него хорошая техника."
+            - say: "Se producen cambios."
+              q: "Какое слово прозвучало?"
+              options: "Se producen | Introdujeron | Hoy en día"
+              noaudio:
+                q: "Происходят перемены. ___ cambios."
+                options: "Se producen | Introdujeron | Hoy en día"
+              explain: "Se producen cambios. — Происходят перемены."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Introdujeron una norma nueva."
+              options: "Ввели новое правило. | Высокий уровень жизни. | У него хорошая техника."
+              explain: "Introdujeron una norma nueva. — Ввели новое правило."
+              noaudio:
+                q: "Что значит «Introdujeron una norma nueva»?"
+                options: "Ввели новое правило. | Высокий уровень жизни. | У него хорошая техника."
+            - say: "La huelga afecta a todos."
+              options: "Забастовка затрагивает всех. | Другого выхода не существует. | Сегодня всё происходит быстро."
+              explain: "La huelga afecta a todos. — Забастовка затрагивает всех."
+              noaudio:
+                q: "Что значит «La huelga afecta a todos»?"
+                options: "Забастовка затрагивает всех. | Другого выхода не существует. | Сегодня всё происходит быстро."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Es un jefe muy humano."
+              q: "Es un jefe muy ___."
+              a: humano
+              format: "одно слово"
+              noaudio:
+                q: "Он очень человечный начальник. Es un jefe muy ___."
+                a: humano
+                format: "одно слово"
+              explain: "Es un jefe muy humano. — Он очень человечный начальник."
+            - say: "El proceso dura meses."
+              q: "El ___ dura meses."
+              a: proceso
+              format: "одно слово"
+              noaudio:
+                q: "Процесс длится месяцами. El ___ dura meses."
+                a: proceso
+                format: "одно слово"
+              explain: "El proceso dura meses. — Процесс длится месяцами."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Se produjo un accidente."
+              a: "Se produjo un accidente"
+              explain: "Se produjo un accidente. — Произошла авария."
+              noaudio:
+                q: "Напишите по-испански: «Произошла авария»."
+                a: "Se produjo un accidente"
+            - say: "Es una técnica muy antigua."
+              a: "Es una técnica muy antigua"
+              explain: "Es una técnica muy antigua. — Это очень древняя техника."
+              noaudio:
+                q: "Напишите по-испански: «Это очень древняя техника»."
+                a: "Es una técnica muy antigua"
+
+  - id: vocab_espacio
+    kind: vocab
+    title: "Medios y espacio"
+    goal: "договорить то, что ещё не названо"
+    version: 2
+    allow: [transporte, alcalde, amarga, "según", "ningún", luz, bancos, estimado, estimada, patio, la, de, el, los]
+    vocab:
+      - "🌌 el espacio [эспа́θьо] — пространство, место; космос :: No hay espacio para otra silla. — Для ещё одного стула места нет."
+      - "💶 los medios [мэ́дьос] — средства {note: \"Los medios — ещё и СМИ.\"} :: No tenemos medios. — У нас нет средств."
+      - "🌱 la existencia [эксистэ́нθья] — существование :: Nadie sabía de su existencia. — Никто не знал о его существовании."
+    blocks:
+      - "Письмо в мэрию: двору нужно место, деньги и терпение. Терпения просят немного."
+      - learn: ["el espacio", "los medios", "la existencia"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["el espacio — пространство, место; космос", "los medios — средства", "la existencia — существование"]
+      - dialogue:
+          id: carta_ay
+          title: "Письмо в мэрию"
+          lines:
+            - "Irina: «Estimado señor alcalde: Pedimos espacio para seis árboles». | «Уважаемый господин мэр! Просим место для шести деревьев»."
+            - "Señora: Diez. | Десяти."
+            - "Irina: «Para diez árboles. No disponemos de medios». | «Для десяти деревьев. Средств у нас нет»."
+            - "Pablo: Pon que seguimos sin recibir respuesta desde 1990. | Напиши, что мы всё ещё не получили ответа с 1990 года."
+            - "Señora: Es que en 1990 escribí yo. | Так это я в 1990-м писала."
+            - "Irina: ¿Y qué pedía? | И о чём вы просили?"
+            - "Señora: Diez árboles. | О десяти деревьях."
+      - choose:
+          title: "О чём пишут?"
+          source: carta_ay
+          skill: planeta_b1
+          items:
+            - q: "¿Qué falta en el patio, según la carta?"
+              options: "Árboles y dinero. | Agua. | Vecinos."
+              explain: "Pedimos espacio para diez árboles. No disponemos de medios."
+            - q: "¿Cuándo escribió la señora por primera vez?"
+              options: "En 1990. | Ayer. | Este año."
+              explain: "En 1990 escribí yo."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Полёт в космос. Un viaje al ___."
+              a: espacio
+              format: "одно слово"
+              explain: "Un viaje al espacio. — Полёт в космос."
+            - q: "Транспортные средства. ___ de transporte."
+              a: "Medios"
+              format: "одно слово"
+              explain: "Medios de transporte. — Транспортные средства."
+            - q: "Он отравляет мне существование. Me amarga la ___."
+              a: existencia
+              format: "одно слово"
+              explain: "Me amarga la existencia. — Он отравляет мне существование."
+      - write:
+          title: "Дополните"
+          free: true
+          skill: seguir_llevar
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Seguimos ___ recibir respuesta."
+              a: sin
+              explain: "Seguir sin + инфинитив."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Un viaje al espacio."
+              options: "Полёт в космос. | Полёт отменили. | В космосе холодно."
+              explain: "Un viaje al espacio. — Полёт в космос."
+              noaudio:
+                q: "Что значит «Un viaje al espacio»?"
+                options: "Полёт в космос. | Полёт отменили. | В космосе холодно."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "No hay espacio para otra silla."
+              ru: "Для ещё одного стула места нет."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Nadie sabía de su existencia."
+              ru: "Никто не знал о его существовании."
+      - compose:
+          title: "Письмо мэру"
+          free: true
+          skill: [planeta_b1, seguir_llevar]
+          rule: none
+          items:
+            - q: "Напишите мэру короткое письмо: чего не хватает вашему двору, что всё ещё не решено и что вы просите."
+              format: "Estimado señor alcalde:"
+              words: [15, 60]
+              sentences: 3
+              checks:
+                - label: "обращение"
+                  re: "\\bestimad[oa]\\b"
+                - label: "проблема"
+                  any: [sigue, siguen, seguimos, falta, faltan, contamina, basura, ruido, contenedor, contenedores, espacio]
+                - label: "просьба"
+                  re: "\\b(pedimos|pido|queremos|necesitamos|rogamos|solicitamos|quiero|necesito)\\b"
+              sample: "Estimado señor alcalde: En nuestro patio hay tres contenedores y ningún árbol. La luz sigue sin funcionar desde marzo. Pedimos dos bancos, un árbol y una respuesta."
+              sample_ru: "Уважаемый господин мэр! В нашем дворе три контейнера и ни одного дерева. Свет не работает с марта. Просим две скамейки, одно дерево и один ответ."
+
+  - id: escribe
+    kind: practice
+    title: "Un plan para mi edificio"
+    goal: "предложить план и объяснить последствия"
+    version: 2
+    allow: [propongo, bombillas, bombilla, escalera, luz, doble, pijama, botellas, "plástico", plantar, plantando, edificio, papel, patio, "energía", plan, la, de, el]
+    blocks:
+      - "Хороший план говорит не «надо беречь природу», а «кто, что и с какого дня»."
+      - table:
+          id: plan_t
+          title: "План предложения"
+          rows:
+            - ["проблема", "Cada vez hay más basura y menos espacio."]
+            - ["причина", "Seguimos tirando el vidrio con el papel."]
+            - ["мера 1", "Propongo poner un contenedor en el patio."]
+            - ["цель", "…para que nadie tenga que bajar a la calle."]
+            - ["последствие", "Así iremos reduciendo la basura."]
+      - choose:
+          title: "Как точнее?"
+          skill: ir_gerundio
+          rule: plan_t
+          items:
+            - q: "Мусора понемногу станет меньше."
+              options: "La basura irá disminuyendo. | La basura estará disminuida. | La basura anda disminuir."
+              explain: "Ir + герундий."
+            - q: "Мы всё ещё не сортируем стекло."
+              options: "Seguimos sin reciclar el vidrio. | Seguimos no reciclando sin vidrio. | Seguimos sin reciclando el vidrio."
+              explain: "Seguir sin + инфинитив."
+      - write:
+          title: "Допишите"
+          skill: planeta_b1
+          rule: plan_t
+          format: "одно слово"
+          items:
+            - q: "Podemos ___ las bolsas en vez de tirarlas. (использовать повторно)"
+              a: reutilizar
+              explain: "Reutilizar."
+            - q: "Si no hacemos nada, habrá ___. (последствия)"
+              a: consecuencias
+              explain: "Consecuencias."
+      - build:
+          title: "Соберите фразу"
+          skill: ir_gerundio
+          rule: none
+          items:
+            - es: "Poco a poco iremos plantando más árboles."
+              ru: "Понемногу мы будем сажать всё больше деревьев."
+              extra: [plantar]
+      - compose:
+          title: "План для дома"
+          skill: [ir_gerundio, seguir_llevar, planeta_b1]
+          rule: none
+          items:
+            - q: "Предложите соседям план, 80–110 слов: в чём проблема и что меняется · почему так происходит · две меры и зачем они · что будет, если ничего не делать · что понемногу изменится."
+              format: "Vecinos: Cada vez hay…"
+              words: [55, 170]
+              sentences: 6
+              checks:
+                - label: "перемена"
+                  re: "\\bcada vez\\b|\\b(va|van|ira|iran|iremos|vamos) \\w+ndo\\b"
+                - label: "всё ещё"
+                  re: "\\b(sigue|siguen|seguimos|seguir)\\b"
+                - label: "меры"
+                  re: "\\b(propongo|podemos|hay que|vamos a|necesitamos|quiero que|es necesario)\\b"
+                - label: "цель"
+                  re: "\\bpara (que )?\\w+"
+                - label: "последствие"
+                  any: [consecuencia, consecuencias, "si no", riesgo, "habrá", tendremos, "por eso"]
+                - label: "экология"
+                  any: [basura, reciclar, reutilizar, vidrio, "plástico", "energía", agua, luz, contenedor, contenedores, "árboles", reducir, contaminar]
+              sample: "Vecinos: Cada vez gastamos más luz en la escalera y seguimos sin saber por qué. Yo sí lo sé: las bombillas son de 1985 y están encendidas día y noche, como mi tío. Propongo dos medidas. Primero, cambiar las bombillas para reducir el gasto. Segundo, poner un contenedor de vidrio en el patio para que nadie baje las botellas en pijama. Si no hacemos nada, tendremos que pagar el doble y yo seguiré escribiendo cartas. Con este plan, el gasto irá disminuyendo y mis cartas también."
+              sample_ru: "Соседи! Мы тратим всё больше света на лестнице и всё ещё не знаем почему. Я-то знаю: лампочки 1985 года и горят день и ночь, как мой дядя. Предлагаю две меры. Во-первых, сменить лампочки, чтобы сократить расход. Во-вторых, поставить во дворе контейнер для стекла, чтобы никто не выносил бутылки в пижаме. Если ничего не делать, придётся платить вдвое больше, а я продолжу писать письма. С этим планом расход понемногу уменьшится — и мои письма тоже."
+
+  - id: drill
+    kind: practice
+    title: "Va, sigue, anda, lleva"
+    goal: "выбрать глагол перед герундием"
+    version: 2
+    allow: [lavadora, aparecer, luz, desaparecer, la, el, los, a, en, con, hace, des, hacer, haciendo, estar, estamos, quien, que, cuyo, es]
+    blocks:
+      - review:
+          title: "Вспомним"
+          skills: [en_el_que, con_quien, cuyo]
+          n: 3
+      - choose:
+          title: "Выберите"
+          skill: ir_gerundio
+          rule: none
+          items:
+            - q: "Poco a poco la gente ___ llegando."
+              options: "va | es | hace"
+              explain: "Постепенно → va llegando."
+      - choose:
+          title: "Выберите"
+          skill: seguir_llevar
+          rule: none
+          items:
+            - q: "¿Todavía ___ buscando piso?"
+              options: "sigues | vas | eres"
+              explain: "Всё ещё → sigues."
+            - q: "La lavadora sigue sin ___."
+              options: "funcionar | funcionando | funciona"
+              explain: "Seguir sin + инфинитив."
+      - write:
+          title: "Дополните"
+          skill: ir_gerundio
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Los días se van (hacer) ___ más cortos."
+              a: haciendo
+              explain: "Ir + герундий."
+            - q: "Cada ___ entiendo más."
+              a: vez
+              explain: "Cada vez más."
+      - write:
+          title: "Соберите слово"
+          skill: prefijos
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "proteger → la ___"
+              a: "protección"
+              explain: "Proteger → protección."
+            - q: "aparecer, но наоборот → ___"
+              a: desaparecer
+              explain: "Des- + aparecer."
+      - choose:
+          title: "Послушайте"
+          skill: planeta_b1
+          rule: none
+          items:
+            - say: "No malgastes la luz."
+              options: "Не трать свет зря. | Не выключай свет. | Свет не работает."
+              explain: "Malgastar — тратить впустую."
+              noaudio:
+                q: "Что значит «No malgastes la luz»?"
+                options: "Не трать свет зря. | Не выключай свет. | Свет не работает."
+      - write:
+          title: "По-испански"
+          skill: seguir_llevar
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Мы всё ещё ждём."
+              a: "Seguimos esperando | Todavía estamos esperando | Aún estamos esperando | Todavía esperamos | Aún esperamos"
+              explain: "Seguimos esperando."
+      - build:
+          title: "Соберите фразу"
+          skill: seguir_llevar
+          rule: none
+          items:
+            - es: "El río sigue estando muy contaminado."
+              ru: "Река всё ещё очень загрязнена."
+              extra: [estar]
+
+  - id: repaso_4
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · куст · бухта"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [la, de, el, a, en, con, hace, dentro, bosque, un, tiene, merece, barco, experiencia, oportunidad, es, mueve]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Una casa en medio del bosque."
+              options: "Дом посреди леса. | Огромное дерево. | В пещере холодно."
+              explain: "Una casa en medio del bosque. — Дом посреди леса."
+              noaudio:
+                q: "Что значит «Una casa en medio del bosque»?"
+                options: "Дом посреди леса. | Огромное дерево. | В пещере холодно."
+            - say: "No dispongo de coche."
+              options: "Машины у меня в распоряжении нет. | В кусте что-то шевелится. | Очаровательная деревушка."
+              explain: "No dispongo de coche. — Машины у меня в распоряжении нет."
+              noaudio:
+                q: "Что значит «No dispongo de coche»?"
+                options: "Машины у меня в распоряжении нет. | В кусте что-то шевелится. | Очаровательная деревушка."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Очаровательная деревушка. Un pueblo con ___."
+              a: encanto
+              format: "одно слово, начинается на «e…»"
+              explain: "Un pueblo con encanto. — Очаровательная деревушка."
+            - q: "В пещере холодно. Dentro de la ___ hace frío."
+              a: cueva
+              format: "одно слово, начинается на «c…»"
+              explain: "Dentro de la cueva hace frío. — В пещере холодно."
+            - q: "Здесь ценят опыт. Aquí se ___ la experiencia."
+              a: valora
+              format: "одно слово, начинается на «v…»"
+              explain: "Aquí se valora la experiencia. — Здесь ценят опыт."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "El barco entró en la bahía."
+              ru: "Корабль вошёл в бухту."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Огромное дерево. Un árbol ___."
+              a: inmenso
+              format: "одно слово, начинается на «i…»"
+              explain: "Un árbol inmenso. — Огромное дерево."
+            - q: "В кусте что-то шевелится. Algo se mueve en el ___."
+              a: arbusto
+              format: "одно слово, начинается на «a…»"
+              explain: "Algo se mueve en el arbusto. — В кусте что-то шевелится."
+            - q: "У него большой трудовой опыт. Tiene mucha experiencia ___."
+              a: laboral
+              format: "одно слово, начинается на «l…»"
+              explain: "Tiene mucha experiencia laboral. — У него большой трудовой опыт."
+            - q: "Он заслуживает шанса. ___ una oportunidad."
+              a: "Merece"
+              format: "одно слово, начинается на «m…»"
+              explain: "Merece una oportunidad. — Он заслуживает шанса."
+
+  - id: mision
+    kind: practice
+    title: "El patio de todos"
+    goal: "убедить соседа и предложить план"
+    version: 2
+    allow:
+      - "súper"
+      - sombra
+      - aire
+      - abejas
+      - crecen
+      - volante
+      - riega
+      - plantando
+      - plantar
+      - tierra
+      - don
+      - botellas
+      - guantes
+      - pianos
+      - principio
+      - regar
+      - "contaminación"
+      - "plástico"
+      - paquita
+      - patio
+      - ambiente
+      - la
+      - de
+      - el
+      - los
+      - a
+      - en
+      - con
+      - "así"
+      - hacer
+      - dentro
+      - las
+      - un
+      - comer
+      - al
+      - como
+      - tarde
+      - su
+      - que
+      - lo
+      - ciencia
+      - es
+      - "será"
+    blocks:
+      - mission:
+          id: patio_mision
+          title: "Двадцать квартир, один двор"
+          text: "Вашему двору дали 500 евро на одно улучшение. Дон Антонио с третьего этажа хочет стоянку, вы — огород. Уговорите его и напишите план для всех."
+      - chat:
+          id: antonio
+          title: "Дон Антонио, третий этаж"
+          with: "Vecino"
+          skill: planeta_b1
+          turns:
+            - say: "Un huerto… ¿Para qué? En el súper hay tomates. | Огород… Зачем? В супермаркете есть помидоры."
+              task: "Объясните, зачем двору огород."
+              compose:
+                format: "Para… / Para que…"
+                words: [5, 35]
+                checks:
+                  - label: "цель или причина"
+                    re: "\\b(para|para que|porque|así|asi)\\b"
+                  - label: "польза"
+                    any: ["niños", abejas, "árboles", contamina, "contaminación", flores, "medio ambiente", sombra, aire, verde, vecinos, comer, tomates]
+                sample: "Para que los niños vean de dónde vienen los tomates y para que vuelvan las abejas."
+                sample_ru: "Чтобы дети увидели, откуда берутся помидоры, и чтобы вернулись пчёлы."
+            - say: "¿Y dónde aparco yo? | А я где машину поставлю?"
+              task: "Скажите: машин в городе всё больше."
+              write: "Cada vez hay más coches en la ciudad | Cada vez hay más coches | En la ciudad cada vez hay más coches | Hay cada vez más coches en la ciudad | Hay cada vez más coches"
+              format: "Cada vez más."
+            - say: "Eso es verdad. El mío lleva un año sin moverse. | Это правда. Моя год стоит без движения."
+              task: "Предложите использовать машину по-новому."
+              choose: "Podemos reutilizarlo: dentro crecen flores. | Podemos malgastarlo: dentro crecen flores. | Podemos contaminarlo: dentro crecen flores."
+              explain: "Reutilizar — использовать повторно."
+            - say: "¿Flores en mi coche? … ¿De qué color? | Цветы в моей машине? … Какого цвета?"
+              build: "Iremos plantando las que usted quiera."
+              ru: "Будем понемногу сажать те, какие захотите."
+              extra: [plantar]
+            - say: "Rojas. Como el coche. ¿Y si nadie las riega? | Красные. Как машина. А если никто не будет поливать?"
+              task: "Скажите, кто и как часто будет поливать."
+              compose:
+                format: ""
+                words: [4, 30]
+                checks:
+                  - label: "кто и когда"
+                    any: [yo, nosotros, vecinos, "niños", "señora", "Paquita", cada, veces, "día", "días", semana, lunes, "mañana", tarde, todos]
+                sample: "Yo las riego los lunes y la señora Paquita, todos los demás días."
+                sample_ru: "Я поливаю по понедельникам, а сеньора Пакита — во все остальные дни."
+            - say: "De acuerdo. Pero el volante no me lo toquen. | Согласен. Но руль не трогать."
+      - compose:
+          title: "План двора"
+          free: true
+          skill: [ir_gerundio, planeta_b1, ciencia_b1]
+          rule: none
+          items:
+            - q: "Напишите объявление для всех жильцов, 60–90 слов: что решили · что купите на 500 евро · какие правила для мусора и воды · что понемногу изменится."
+              format: "Vecinos: Hemos decidido…"
+              words: [40, 145]
+              sentences: 5
+              checks:
+                - label: "решение"
+                  re: "\\b(hemos decidido|vamos a|haremos|pondremos|plantaremos|habra|ponemos)\\b"
+                - label: "деньги"
+                  any: [euros, gastar, gasto, comprar, compraremos, medios]
+                - label: "правила"
+                  re: "\\b(no \\w+|hay que|por favor|prohibido|se puede|se pueden)\\b"
+                - label: "постепенно"
+                  re: "\\b(va|van|ira|iran|iremos|vamos) \\w+ndo\\b|\\bcada vez\\b"
+                - label: "экология"
+                  any: [agua, basura, reciclar, reutilizar, vidrio, contenedor, "plástico", huerto, "árboles", flores]
+              sample: "Vecinos: Hemos decidido hacer un huerto en el patio. Con los quinientos euros compraremos tierra, dos árboles y una mesa. El coche de don Antonio será el primer jardín con volante de la ciudad. Por favor, reutilicen las botellas para regar y no malgasten el agua. El vidrio, en su contenedor; los pianos, no. Al principio parecerá poco, pero cada mes habrá más verde y menos ruido. La gente irá bajando, ya lo verán. Primer trabajo: el sábado a las diez. Traigan guantes."
+              sample_ru: "Соседи! Мы решили сделать во дворе огород. На пятьсот евро купим землю, два дерева и стол. Машина дона Антонио станет первым в городе садом с рулём. Пожалуйста, используйте бутылки для полива и не тратьте воду зря. Стекло — в свой контейнер; пианино — нет. Сначала покажется, что это мало, но с каждым месяцем будет больше зелени и меньше шума. Люди понемногу начнут спускаться, вот увидите. Первая работа — в субботу в десять. Захватите перчатки."
+
+  - id: quiz
+    kind: quiz
+    title: "Тест: El planeta que dejamos"
+    goal: "проверить цели темы: постепенно, всё ещё, экология и опыт"
+    version: 2
+    check: soft
+    allow: [solar, luz, fuego, "plástico", enfermo, "contaminación", creciendo, llover, la, de, el, los, a, en, medidas, bosque, tiene, salir, "salió", que, ciencia, es]
+    blocks:
+      - "Это тест по теме «El planeta que dejamos»: пятнадцать заданий."
+      - cando:
+          - "сказать «постепенно»: va subiendo, cada vez más"
+          - "сказать «всё ещё»: sigue lloviendo, sigue sin funcionar"
+          - "говорить о мусоре: reciclar, reutilizar, reducir"
+          - "описать опыт и последствия"
+      - write:
+          title: "Диктант"
+          skill: ir_gerundio
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Los tomates van creciendo poco a poco."
+              a: "Los tomates van creciendo poco a poco"
+              explain: "Los tomates van creciendo poco a poco. — Помидоры понемногу растут."
+              noaudio:
+                q: "Напишите по-испански: «Помидоры понемногу растут»."
+                a: "Los tomates van creciendo poco a poco"
+      - choose:
+          title: "Послушайте"
+          rule: none
+          items:
+            - say: "Sigue sin llover."
+              options: "Дождя всё ещё нет. | Дождь всё идёт. | Дождь скоро кончится."
+              explain: "Seguir sin + инфинитив."
+              noaudio:
+                q: "Что значит «Sigue sin llover»?"
+                options: "Дождя всё ещё нет. | Дождь всё идёт. | Дождь скоро кончится."
+              skill: seguir_llevar
+            - say: "El vidrio va en el contenedor verde."
+              options: "Стекло — в зелёный контейнер. | Зелёное стекло — отдельно. | В контейнере разбилось стекло."
+              explain: "El vidrio — стекло."
+              noaudio:
+                q: "Что значит «El vidrio va en el contenedor verde»?"
+                options: "Стекло — в зелёный контейнер. | Зелёное стекло — отдельно. | В контейнере разбилось стекло."
+              skill: planeta_b1
+            - say: "El experimento salió mal."
+              options: "Опыт не удался. | Опыт прошёл отлично. | Опыт ещё идёт."
+              explain: "Salir mal."
+              noaudio:
+                q: "Что значит «El experimento salió mal»?"
+                options: "Опыт не удался. | Опыт прошёл отлично. | Опыт ещё идёт."
+              skill: ciencia_b1
+      - write:
+          title: "Вставьте форму"
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "El enfermo va (mejorar) ___."
+              a: mejorando
+              explain: "Ir + герундий."
+              skill: ir_gerundio
+            - q: "Seguimos (vivir) ___ en el mismo piso."
+              a: viviendo
+              explain: "Seguir + герундий."
+              skill: seguir_llevar
+            - q: "contaminar → la ___"
+              a: "contaminación"
+              explain: "-ar → -ación."
+              skill: prefijos
+      - write:
+          title: "Скажите по-испански"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Шума всё больше."
+              a: "Cada vez hay más ruido | Hay cada vez más ruido"
+              explain: "Cada vez más."
+              skill: ir_gerundio
+            - q: "Она всё ещё работает здесь."
+              a: "Sigue trabajando aquí | Ella sigue trabajando aquí | Todavía trabaja aquí | Aún trabaja aquí | Ella todavía trabaja aquí"
+              explain: "Sigue + герундий."
+              skill: seguir_llevar
+      - build:
+          title: "Соберите фразу"
+          skill: planeta_b1
+          rule: none
+          items:
+            - es: "Hay que reducir la basura."
+              ru: "Надо сокращать количество мусора."
+              extra: [reduce]
+    quiz:
+      - q: "La luz ___ es más barata."
+        options: "solar | frecuente | humana"
+        explain: "Солнечная."
+        skill: ciencia_b1
+      - q: "El fuego ___ el bosque."
+        options: "destruyó | obtuvo | aplicó"
+        explain: "Уничтожил."
+        skill: ciencia_b1
+      - q: "Usar otra vez es ___."
+        options: "reutilizar | malgastar | contaminar"
+        explain: "Использовать повторно."
+        skill: planeta_b1
+      - q: "No dormir tiene malas ___."
+        options: "consecuencias | medidas | fórmulas"
+        explain: "Последствия."
+        skill: ciencia_b1
+      - q: "Una flor de plástico es ___."
+        options: "artificial | reciclable | constante"
+        explain: "Искусственная."
+        skill: ciencia_b1

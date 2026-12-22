@@ -1,0 +1,2805 @@
+id: como_has_cambiado
+number: 63
+level: B1
+title: "¡Cómo has cambiado! — внешность и характер"
+goals:
+  - "рассказать, как человек изменился: se puso, se quedó, se hizo, se volvió"
+  - "описать внешность и характер без штампов"
+  - "объяснить парикмахеру, чего вы хотите"
+  - "сравнить друга тогда и теперь"
+
+# План B1, тема 63: глаголы изменения и ser / estar со сменой смысла (B1-15), приставки отрицания (B1-19).
+# Сюжет: ноябрь. Соседи находят коробку старых фотографий. Пабло решается на новую причёску.
+# Карта экранов: docs/site_slide_maps/63_como_has_cambiado.md
+lessons:
+  - id: caja_fotos
+    kind: dialogue
+    title: "¿Ese eres tú?"
+    goal: "понять, кто на старых фотографиях"
+    version: 2
+    allow: [paquita, don, "batería", "según", edad, nerviosa, guardad, fotos, "sótano", acostumbrarse, acostumbro]
+    vocab:
+      - "⏳ con el tiempo [кон эль тье́мпо] — со временем {forms: [con el tiempo]} :: Con el tiempo todo se olvida. — Со временем всё забывается."
+      - "🪞 la apariencia [апарье́нθья] — внешность, внешний вид :: La apariencia no lo es todo. — Внешность — это ещё не всё."
+      - "👀 verse [бэ́рсэ] — выглядеть; видеть себя {forms: [te ves, me veo, se ve, verse, se ven], note: \"В Испании чаще tienes buena cara, estás bien.\"} :: Te ves cansado. — Ты выглядишь уставшим."
+      - "🔄 acostumbrarse a [акостумбра́рсэ а] — привыкать к {forms: [me acostumbro al, te acostumbrarás a, acostumbrarse a, me acostumbré a, se acostumbró a, acostumbrarme a, me he acostumbrado a, acostumbra, acostumbraba, acostumbrabais, acostumbraban, acostumbrabas, acostumbrad, acostumbrado, acostumbramos, acostumbran, acostumbrando, acostumbraron, acostumbraría, acostumbraríais, acostumbraríamos, acostumbrarían, acostumbrarías, acostumbras, acostumbraste, acostumbrasteis, acostumbre, acostumbren, acostumbro, acostumbrábamos, acostumbráis, acostumbré, acostumbró]} :: No me acostumbro al ruido. — Я не могу привыкнуть к шуму."
+    blocks:
+      - "Ноябрь. В подвале дома нашли коробку с надписью «Fiestas, 1968–1995». Соседи собрались вокруг. Послушайте."
+      - dialogue:
+          id: sotano
+          hidden: true
+          lines:
+            - "Ana: ¡Mirad este! ¡Qué pelo! ¿Quién es? | Смотрите на этого! Какие волосы! Кто это?"
+            - "Señora: Ese es don Antonio. | Это дон Антонио."
+            - "Ana: ¿Don Antonio? ¿El que se queja del ruido? | Дон Антонио? Тот, что жалуется на шум?"
+            - "Señora: Tenía veinte años y tocaba la batería. | Ему было двадцать, и он играл на барабанах."
+            - "Vecino: Se me cayó el pelo de tanto oíros a vosotros. | У меня волосы выпали оттого, что я вас всех слушаю."
+            - "Pablo: ¿Y esta chica tan guapa del vestido verde? | А эта красивая девушка в зелёном платье?"
+            - "Señora: … Esa se hizo mayor. | … Эта повзрослела."
+            - "Lucía: Paquita, es usted. | Пакита, это вы."
+            - "Señora: Me he puesto roja. Guardad eso. | Я покраснела. Уберите это."
+      - choose:
+          title: "Кто на снимках?"
+          source: sotano
+          items:
+            - q: "¿A qué se dedicaba don Antonio de joven?"
+              options: "A la música. | Al teatro. | Al deporte."
+              explain: "Tocaba la batería."
+            - q: "¿Por qué, según él, no tiene pelo?"
+              options: "Por el ruido de los vecinos. | Por la edad. | Por la música."
+              explain: "De tanto oíros a vosotros."
+            - q: "¿Quién es la chica del vestido verde?"
+              options: "La señora Paquita. | Su hermana. | Lucía."
+              explain: "Paquita, es usted."
+      - learn: ["con el tiempo", "la apariencia", verse, "acostumbrarse a"]
+      - match:
+          title: "Соедините пары"
+          free: true
+          rule: none
+          pairs: ["con el tiempo — со временем", "la apariencia — внешность, внешний вид", "verse — выглядеть; видеть себя", "acostumbrarse a — привыкать к"]
+      - text:
+          id: notice
+          slide: new
+          text: "Пакита говорит: _**Me he puesto** roja_ — «покраснела» (это пройдёт) — и _Esa **se hizo** mayor_ — «повзрослела» (это навсегда). По-русски оба раза одно слово, по-испански глаголы разные."
+      - choose:
+          title: "Пройдёт или навсегда?"
+          free: true
+          rule: notice
+          items:
+            - q: "Se puso nerviosa."
+              options: "На время. | Навсегда."
+              explain: "Ponerse — быстро и ненадолго."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Он очень следит за внешностью. Cuida mucho su ___."
+              a: apariencia
+              format: "одно слово"
+              explain: "Cuida mucho su apariencia. — Он очень следит за внешностью."
+            - q: "Я плохо выгляжу на фотографиях. Me ___ mal en las fotos."
+              a: veo
+              format: "одно слово"
+              explain: "Me veo mal en las fotos. — Я плохо выгляжу на фотографиях."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Con el tiempo aprendí a callarme."
+              ru: "Со временем я научился молчать."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "No me acostumbro al ruido."
+              ru: "Я не могу привыкнуть к шуму."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Cuida mucho su apariencia."
+              options: "Он очень следит за внешностью. | Он ничего не делает со своей внешностью. | Ему не нравится его лицо."
+              explain: "Cuida mucho su apariencia. — Он очень следит за внешностью."
+              noaudio:
+                q: "Что значит «Cuida mucho su apariencia»?"
+                options: "Он очень следит за внешностью. | Он ничего не делает со своей внешностью. | Ему не нравится его лицо."
+            - say: "Te ves cansado."
+              options: "Ты выглядишь уставшим. | Ты выглядишь лучше. | Ты видишь усталых людей."
+              explain: "Te ves cansado. — Ты выглядишь уставшим."
+              noaudio:
+                q: "Что значит «Te ves cansado»?"
+                options: "Ты выглядишь уставшим. | Ты выглядишь лучше. | Ты видишь усталых людей."
+
+  - id: ponerse
+    kind: grammar
+    title: "Se puso rojo y se quedó callado"
+    goal: "сказать «стал» — на время и в итоге"
+    version: 2
+    allow: ["aplaudí", calvo, viudo, viuda, "murió", embarazada, discurso, enfermo, enferma, nervioso, nerviosa, pongas]
+    vocab:
+      - "🤐 callado/a [кайа́до, кайа́да] — молчаливый, притихший :: ¿Por qué estás tan callada? — Почему ты такая тихая?"
+    blocks:
+      - compare:
+          id: na_vremya
+          title: "Быстро прошло или так и осталось"
+          cards:
+            - head: ponerse
+              say: false
+              label: "вдруг и ненадолго"
+              tone: sun
+              ex: ["**Se puso** rojo. — Он покраснел.", "**Me puse** enferma. — Я заболела.", "**Se pone** nervioso. — Он начинает нервничать."]
+            - head: quedarse
+              say: false
+              label: "так и остался, после чего-то"
+              tone: blue
+              ex: ["**Se quedó** solo. — Он остался один.", "**Me quedé** dormido. — Я уснул.", "**Se quedó** sin trabajo. — Он остался без работы."]
+      - table:
+          id: s_chem
+          title: "С чем сочетаются"
+          rows:
+            - ["ponerse +", "contento, triste, nervioso, rojo, enfermo, guapo, de mal humor"]
+            - ["quedarse +", "solo, dormido, viudo, calvo, embarazada, sin dinero"]
+      - note:
+          id: estar_note
+          text: "Результат обоих — **estar**: _se puso triste → **está** triste_; _se quedó solo → **está** solo_. Ни с тем, ни с другим не говорят _médico_ или _español_: для этого есть **hacerse**."
+      - choose:
+          title: "Выберите"
+          skill: ponerse_quedarse
+          rule: na_vremya
+          items:
+            - q: "Cuando la vio, ___ rojo."
+              options: "se puso | se quedó de | se hizo"
+              explain: "Покраснел → se puso."
+            - q: "Estaba tan cansado que ___ dormido."
+              options: "se quedó | se puso | se hizo"
+              explain: "Уснул → se quedó."
+            - q: "Su marido murió y ___ viuda."
+              options: "se quedó | se puso | se volvió"
+              explain: "Осталась → se quedó."
+      - write:
+          title: "Впишите глагол"
+          skill: ponerse_quedarse
+          rule: s_chem
+          format: "1–2 слова"
+          items:
+            - q: "Comí pescado malo y ___ enfermo. (yo)"
+              a: "me puse"
+              explain: "Заболел → me puse."
+            - q: "Han gastado todo y ___ sin dinero. (ellos)"
+              a: "se han quedado | se quedaron"
+              explain: "Остались → se quedaron."
+            - q: "No te ___ nervioso. (tú)"
+              a: pongas
+              explain: "No te pongas — не нервничай."
+      - learn: ["callado/a"]
+      - write:
+          title: "Впишите слово"
+          rule: none
+          items:
+            - q: "Он замолчал. Se quedó ___."
+              a: callado
+              format: "одно слово"
+              explain: "Se quedó callado. — Он замолчал."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "¿Por qué estás tan callada?"
+              ru: "Почему ты такая тихая?"
+      - choose:
+          title: "Послушайте"
+          skill: ponerse_quedarse
+          rule: na_vremya
+          items:
+            - say: "Se quedó calvo a los treinta."
+              options: "Он облысел в тридцать лет. | Он постригся в тридцать лет. | Ему тридцать, и он не лысый."
+              explain: "Quedarse calvo."
+              noaudio:
+                q: "Что значит «Se quedó calvo a los treinta»?"
+                options: "Он облысел в тридцать лет. | Он постригся в тридцать лет. | Ему тридцать, и он не лысый."
+            - say: "Me pongo de mal humor si no como."
+              options: "Если я не ем, у меня портится настроение. | Я не ем, когда злюсь. | Мне не нравится эта еда."
+              explain: "Ponerse de mal humor."
+              noaudio:
+                q: "Что значит «Me pongo de mal humor si no como»?"
+                options: "Если я не ем, у меня портится настроение. | Я не ем, когда злюсь. | Мне не нравится эта еда."
+      - build:
+          title: "Соберите фразу"
+          skill: ponerse_quedarse
+          rule: na_vremya
+          items:
+            - es: "Nos quedamos sin palabras."
+              ru: "Мы остались без слов."
+              extra: [pusimos]
+      - write:
+          title: "По-испански"
+          skill: ponerse_quedarse
+          rule: na_vremya
+          format: "фраза по-испански"
+          items:
+            - q: "Она погрустнела."
+              a: "Se puso triste | Ella se puso triste | Se ha puesto triste"
+              explain: "Ponerse triste."
+            - q: "Я уснул в автобусе. (муж. или жен.)"
+              a: "Me quedé dormido en el autobús | Me quedé dormida en el autobús | Me he quedado dormido en el autobús | Me he quedado dormida en el autobús | Me dormí en el autobús"
+              explain: "Quedarse dormido."
+      - compose:
+          title: "Самый неловкий день"
+          skill: ponerse_quedarse
+          rule: na_vremya
+          items:
+            - q: "Расскажите о неловком моменте: что случилось, какими вы стали и чем кончилось."
+              format: "Me puse…"
+              words: [8, 45]
+              sentences: 3
+              checks:
+                - label: ponerse
+                  re: "\\bme pus(e|o)\\b|\\bme he puesto\\b|\\bse pus(o|ieron)\\b|\\bnos pusimos\\b"
+                - label: quedarse
+                  re: "\\b(me quede|me he quedado|se quedo|se quedaron|nos quedamos)\\b"
+              sample: "En la boda de mi prima me quedé dormido durante el discurso del novio. Me desperté y aplaudí. No había terminado. Me puse rojo y todos se quedaron callados."
+              sample_ru: "На свадьбе кузины я уснул во время речи жениха. Проснулся и захлопал. Он ещё не закончил. Я покраснел, а все замолчали."
+
+  - id: vocab_fisico
+    kind: vocab
+    title: "Ni flaco ni grueso"
+    goal: "описать внешность"
+    version: 2
+    allow: [bigote, seco, "champú", "engaña", gordo, delgado, pobre, plan, sentada, don, parece, parecer, pareces, "parecía", tener, tengo, "tenía", tiene]
+    vocab:
+      - "📏 la estatura [эстату́ра] — рост (человека) {note: \"regular — «средний»; ещё говорят mediana estatura.\"} :: Es de baja estatura. — Он невысокого роста."
+      - "🥢 flaco/a [фла́ко, фла́ка] — худой, тощий :: Un gato muy flaco. — Очень тощий кот."
+      - "😍 atractivo/a [атракти́бо, атракти́ба] — привлекательный :: No es guapo, pero es atractivo. — Он не красавец, но привлекательный."
+      - "🎂 parecer más joven de lo que es [парэθэ́р мас хо́бэн дэ ло кэ эс] — выглядеть моложе своих лет {forms: [pareces más joven de lo que eres, parece más joven de lo que es, parece, pareced, parecemos, parecen, parecería, pareceríais, pareceríamos, parecerían, parecerías, pareces, parecido, pareciendo, parecieron, parecimos, pareciste, parecisteis, pareció, parecéis, parecí, parecía, parecíais, parecíamos, parecían, parecías, parezca, parezcan, parezco]} :: Pareces más joven de lo que eres. — Ты выглядишь моложе своих лет."
+      - "🔢 no tener más que [но тэнэ́р мас кэ] — иметь только, не больше {forms: [no tenía más que, no tengo más que, no tiene más que]} :: No tenía más que veinte años. — Ему было всего двадцать лет."
+      - "🌀 el pelo rizado natural [пэ́ло риθа́до натура́ль] — от природы вьющиеся волосы {forms: [pelo rizado natural]} :: Tiene el pelo rizado natural. — У неё вьются волосы от природы."
+      - "💇 el cabello [кабэ́йо] — волосы (на голове) :: Champú para cabello seco. — Шампунь для сухих волос."
+    blocks:
+      - "Соседи подписывают фотографии. Каждое описание приходится согласовывать с описанным."
+      - learn: ["la estatura", "flaco/a", "atractivo/a", "parecer más joven de lo que es"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs:
+            - "la estatura — рост (человека)"
+            - "flaco/a — худой, тощий"
+            - "atractivo/a — привлекательный"
+            - "parecer más joven de lo que es — выглядеть моложе своих лет"
+      - learn: ["no tener más que", "el pelo rizado natural", "el cabello"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "No ___ más que una pregunta. — У меня только один вопрос."
+              options: "tengo | joven | flaco"
+              explain: "no tener más que — иметь только, не больше."
+            - q: "¿Tu ___ es rizado natural? — Твои волосы вьются от природы?"
+              options: "pelo | estatura | cabello"
+              explain: "el pelo rizado natural — от природы вьющиеся волосы."
+            - q: "Tenía el ___ largo. — У него были длинные волосы."
+              options: "cabello | estatura | atractivo"
+              explain: "el cabello — волосы (на голове)."
+      - dialogue:
+          id: pies_foto
+          title: "Подписи к снимкам"
+          lines:
+            - "Irina: «1974. Hombre grueso con bigote». | «1974. Полный мужчина с усами»."
+            - "Vecino: Yo no era grueso. Era el jersey. | Я не был полным. Это свитер."
+            - "Irina: «Mujer atractiva, de baja estatura». | «Привлекательная женщина невысокого роста»."
+            - "Señora: Estaba sentada. | Я сидела."
+            - "Irina: «Niño flaco con el pelo rizado natural». | «Худой мальчик с кудрявыми волосами»."
+            - "Vecino: Ese es el perro. | Это собака."
+            - "Irina: Perdón. La foto es muy vieja. | Простите. Снимок очень старый."
+            - "Señora: No tenía más que tres años, pobre. Y parecía más joven de lo que era. | Ему было всего три года, бедняге. А выглядел моложе."
+      - choose:
+          title: "Что исправили?"
+          source: pies_foto
+          skill: aspecto_b1
+          items:
+            - q: "¿Qué dice don Antonio de su foto?"
+              options: "Que la ropa engaña. | Que no es él. | Que le gusta."
+              explain: "Yo no era grueso. Era el jersey."
+            - q: "¿Por qué parece baja la señora?"
+              options: "No estaba de pie. | Es la verdad. | La foto es mala."
+              explain: "Estaba sentada."
+            - q: "¿Quién es el «niño» de la foto?"
+              options: "Un perro. | Don Antonio. | Pablo."
+              explain: "Ese es el perro."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Женщина среднего роста. Una mujer de ___ regular."
+              a: estatura
+              format: "одно слово"
+              explain: "Una mujer de estatura regular. — Женщина среднего роста."
+            - q: "В молодости он был худым. De joven era ___."
+              a: "flaco | delgado"
+              format: "одно слово"
+              explain: "De joven era flaco. — В молодости он был худым."
+            - q: "Очень привлекательный план. Es un plan muy ___."
+              a: atractivo
+              format: "одно слово"
+              explain: "Es un plan muy atractivo. — Очень привлекательный план."
+            - q: "У него были длинные волосы. Tenía el ___ largo."
+              a: "cabello | pelo"
+              format: "одно слово"
+              explain: "Tenía el cabello largo. — У него были длинные волосы."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Pareces más joven de lo que eres."
+              ru: "Ты выглядишь моложе своих лет."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "No tenía más que veinte años."
+              ru: "Ему было всего двадцать лет."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Tiene el pelo rizado natural."
+              ru: "У неё вьются волосы от природы."
+      - write:
+          title: "Одним словом"
+          free: true
+          skill: aspecto_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "El pelo de la cabeza: el ___."
+              a: cabello
+              explain: "Волосы — el cabello."
+            - q: "No es alto ni bajo: es de ___ regular."
+              a: estatura
+              explain: "Рост — la estatura."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "De joven era flaco."
+              options: "В молодости он был худым. | Он сильно похудел. | Он был молодым и сильным."
+              explain: "De joven era flaco. — В молодости он был худым."
+              noaudio:
+                q: "Что значит «De joven era flaco»?"
+                options: "В молодости он был худым. | Он сильно похудел. | Он был молодым и сильным."
+            - say: "No tengo más que una pregunta."
+              options: "У меня только один вопрос. | У меня нет вопросов. | У меня много вопросов."
+              explain: "No tengo más que una pregunta. — У меня только один вопрос."
+              noaudio:
+                q: "Что значит «No tengo más que una pregunta»?"
+                options: "У меня только один вопрос. | У меня нет вопросов. | У меня много вопросов."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "No tengo más que una pregunta."
+              ru: "У меня только один вопрос."
+
+  - id: escucha_fisico
+    kind: practice
+    supplemental: true
+    title: "На слух · Внешность"
+    goal: "узнать на слух слова о внешности"
+    version: 2
+    allow: [fotos, delgado, plan, el, a, de, en, con, las, tengo, un, pelo, su, que, lo, es, era, natural, "acostumbrarás", parece]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Con el tiempo aprendí a callarme."
+              options: "Со временем я научился молчать. | Он очень следит за внешностью. | Она выглядит моложе своих лет."
+              explain: "Con el tiempo aprendí a callarme. — Со временем я научился молчать."
+              noaudio:
+                q: "Что значит «Con el tiempo aprendí a callarme»?"
+                options: "Со временем я научился молчать. | Он очень следит за внешностью. | Она выглядит моложе своих лет."
+            - say: "No tengo más que una pregunta."
+              options: "У меня только один вопрос. | Очень привлекательный план. | У него были длинные волосы."
+              explain: "No tengo más que una pregunta. — У меня только один вопрос."
+              noaudio:
+                q: "Что значит «No tengo más que una pregunta»?"
+                options: "У меня только один вопрос. | Очень привлекательный план. | У него были длинные волосы."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Es un plan muy atractivo."
+              q: "Es un plan muy ___."
+              a: atractivo
+              format: "одно слово"
+              noaudio:
+                q: "Очень привлекательный план. Es un plan muy ___."
+                a: atractivo
+                format: "одно слово"
+              explain: "Es un plan muy atractivo. — Очень привлекательный план."
+            - say: "Parece más joven de lo que es."
+              q: "Parece más ___ de lo que es."
+              a: joven
+              format: "одно слово"
+              noaudio:
+                q: "Она выглядит моложе своих лет. Parece más ___ de lo que es."
+                a: joven
+                format: "одно слово"
+              explain: "Parece más joven de lo que es. — Она выглядит моложе своих лет."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "Me veo mal en las fotos."
+              q: "Какое слово прозвучало?"
+              options: "veo | flaco | cabello"
+              noaudio:
+                q: "Я плохо выгляжу на фотографиях. Me ___ mal en las fotos."
+                options: "veo | flaco | cabello"
+              explain: "Me veo mal en las fotos. — Я плохо выгляжу на фотографиях."
+            - say: "Una mujer de estatura regular."
+              q: "Какое слово прозвучало?"
+              options: "estatura | atractivo | cabello"
+              noaudio:
+                q: "Женщина среднего роста. Una mujer de ___ regular."
+                options: "estatura | atractivo | cabello"
+              explain: "Una mujer de estatura regular. — Женщина среднего роста."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Cuida mucho su apariencia."
+              options: "Он очень следит за внешностью. | Я плохо выгляжу на фотографиях. | Она выглядит моложе своих лет."
+              explain: "Cuida mucho su apariencia. — Он очень следит за внешностью."
+              noaudio:
+                q: "Что значит «Cuida mucho su apariencia»?"
+                options: "Он очень следит за внешностью. | Я плохо выгляжу на фотографиях. | Она выглядит моложе своих лет."
+            - say: "Te acostumbrarás a todo."
+              options: "Ты ко всему привыкнешь. | Женщина среднего роста. | У меня только один вопрос."
+              explain: "Te acostumbrarás a todo. — Ты ко всему привыкнешь."
+              noaudio:
+                q: "Что значит «Te acostumbrarás a todo»?"
+                options: "Ты ко всему привыкнешь. | Женщина среднего роста. | У меня только один вопрос."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "¿Tu pelo es rizado natural?"
+              q: "¿Tu ___ es rizado natural?"
+              a: pelo
+              format: "одно слово"
+              noaudio:
+                q: "Твои волосы вьются от природы? ¿Tu ___ es rizado natural?"
+                a: pelo
+                format: "одно слово"
+              explain: "¿Tu pelo es rizado natural? — Твои волосы вьются от природы?"
+            - say: "De joven era flaco."
+              q: "De joven era ___."
+              a: flaco
+              format: "одно слово"
+              noaudio:
+                q: "В молодости он был худым. De joven era ___."
+                a: "flaco | delgado"
+                format: "одно слово"
+              explain: "De joven era flaco. — В молодости он был худым."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Te ves cansado."
+              a: "Te ves cansado"
+              explain: "Te ves cansado. — Ты выглядишь уставшим."
+              noaudio:
+                q: "Напишите по-испански: «Ты выглядишь уставшим»."
+                a: "Te ves cansado"
+            - say: "Es de baja estatura."
+              a: "Es de baja estatura"
+              explain: "Es de baja estatura. — Он невысокого роста."
+              noaudio:
+                q: "Напишите по-испански: «Он невысокого роста»."
+                a: "Es de baja estatura"
+
+  - id: vocab_caracter
+    kind: vocab
+    title: "Es majo, pero…"
+    goal: "описать характер — с одним «но»"
+    version: 2
+    allow: [sombreros, sombrero, difunto, golpe, trabajador, movimiento, listo, don, "simpático", tiene, era, es, seas, ser, sois, soy]
+    vocab:
+      - "💛 ser de buen corazón [сэр дэ буэн кораθо́н] — быть добрым {forms: [es de buen corazón, ser de buen corazón, de buen corazón, era, erais, eran, eras, eres, es, fue, fueron, fui, fuimos, fuiste, fuisteis, sea, sean, sed, sería, seríais, seríamos, serían, serías, sido, siendo, sois, somos, son, soy, sé, éramos]} :: Es de buen corazón. — У него доброе сердце."
+      - "🙂 majo/a [ма́хо, ма́ха] — славный, приятный (о людях) {note: \"Очень испанское слово: в Америке так не говорят.\"} :: Tus amigos son muy majos. — Твои друзья очень славные."
+      - "🛋 vago/a [ба́го, ба́га] — ленивый :: Es listo, pero vago. — Он умный, но ленивый."
+      - "💬 hablador/a [абладо́р, абладо́ра] — разговорчивый, болтливый :: Es una niña muy habladora. — Она очень разговорчивая девочка."
+      - "🌾 modesto/a [модэ́сто, модэ́ста] — скромный :: Una casa modesta. — Скромный дом."
+      - "🪨 estúpido/a [эсту́пидо, эсту́пида] — глупый, дурацкий {note: \"Грубее, чем tonto.\"} :: ¡Qué pregunta tan estúpida! — Какой глупый вопрос!"
+      - "🤕 torpe [то́рпэ] — неуклюжий :: Soy muy torpe bailando. — Я очень неуклюже танцую."
+      - "🙃 despistado/a [дэсписта́до, дэсписта́да] — рассеянный {note: \"Distraído — почти то же.\"} :: Soy tan despistado que olvidé tu boda. — Я такой рассеянный, что забыл о твоей свадьбе."
+    blocks:
+      - "Игра на вечер: описать соседа тремя словами, чтобы остальные угадали. Обижаться нельзя."
+      - learn: ["ser de buen corazón", "majo/a", "vago/a", "hablador/a"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["ser de buen corazón — быть добрым", "majo/a — славный, приятный (о людях)", "vago/a — ленивый", "hablador/a — разговорчивый, болтливый"]
+      - learn: ["modesto/a", "estúpido/a", torpe, "despistado/a"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Es famoso, pero ___. — Он знаменит, но скромен."
+              options: "modesto | vaga | majo"
+              explain: "modesto/a — скромный."
+            - q: "No soy ___. — Я не дурак."
+              options: "estúpido | majo | hablador"
+              explain: "estúpido/a — глупый, дурацкий."
+            - q: "Un movimiento ___. — Неловкое движение."
+              options: "torpe | majo | hablador"
+              explain: "torpe — неуклюжий."
+            - q: "Está muy ___ hoy. — Она сегодня очень рассеянна."
+              options: "despistada | modesto | estúpido"
+              explain: "despistado/a — рассеянный."
+      - dialogue:
+          id: adivina
+          title: "Угадай соседа"
+          lines:
+            - "Lucía: Es de buen corazón, hablador y muy torpe. | Добрый, разговорчивый и очень неуклюжий."
+            - "Ana: ¡Es Pablo! | Это Пабло!"
+            - "Pablo: Yo no soy torpe. ¡Mi pie! | Я не неуклюжий. Моя нога!"
+            - "Irina: Este es muy majo, pero despistado. Una vez salió a la calle con dos sombreros. | Этот очень славный, но рассеянный. Однажды вышел на улицу в двух шляпах."
+            - "Tom: Hacía frío. | Было холодно."
+            - "Señora: El mío es modesto, trabajador y guapo. | Мой — скромный, трудолюбивый и красивый."
+            - "Ana: ¿Quién? | Кто?"
+            - "Señora: Mi difunto marido. Vosotros sois todos unos vagos. | Мой покойный муж. А вы все лентяи."
+      - choose:
+          title: "Кого описали?"
+          source: adivina
+          skill: caracter_b1
+          items:
+            - q: "¿Por qué dice Pablo «¡Mi pie!»?"
+              options: "Acaba de darse un golpe. | Está contento. | Tiene hambre."
+              explain: "Yo no soy torpe. ¡Mi pie!"
+            - q: "¿Qué le pasó una vez a Tom?"
+              options: "Llevaba dos sombreros. | Perdió el sombrero. | Salió sin zapatos."
+              explain: "Salió a la calle con dos sombreros."
+            - q: "¿De quién habla la señora?"
+              options: "De su marido. | De don Antonio. | De Pablo."
+              explain: "Mi difunto marido."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Какой он славный! ¡Qué ___ es!"
+              a: "majo | simpático"
+              format: "одно слово"
+              explain: "¡Qué majo es! — Какой он славный!"
+            - q: "Не ленись. No seas ___."
+              a: vaga
+              format: "одно слово"
+              explain: "No seas vaga. — Не ленись."
+            - q: "Мой таксист был болтлив. Mi taxista era ___."
+              a: hablador
+              format: "одно слово"
+              explain: "Mi taxista era hablador. — Мой таксист был болтлив."
+            - q: "Он знаменит, но скромен. Es famoso, pero ___."
+              a: modesto
+              format: "одно слово"
+              explain: "Es famoso, pero modesto. — Он знаменит, но скромен."
+            - q: "Неловкое движение. Un movimiento ___."
+              a: torpe
+              format: "одно слово"
+              explain: "Un movimiento torpe. — Неловкое движение."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Es de buen corazón."
+              ru: "У него доброе сердце."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Soy tan despistado que olvidé tu boda."
+              ru: "Я такой рассеянный, что забыл о твоей свадьбе."
+      - write:
+          title: "Скажите иначе"
+          free: true
+          skill: caracter_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "No quiere trabajar nunca: es un ___."
+              a: vago
+              explain: "Лентяй — vago."
+            - q: "Habla sin parar: es muy ___."
+              a: "hablador | habladora"
+              explain: "Болтливый — hablador."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "¡Qué pregunta tan estúpida!"
+              options: "Какой глупый вопрос! | Какой трудный вопрос! | Это глупый ответ."
+              explain: "¡Qué pregunta tan estúpida! — Какой глупый вопрос!"
+              noaudio:
+                q: "Что значит «¡Qué pregunta tan estúpida!»?"
+                options: "Какой глупый вопрос! | Какой трудный вопрос! | Это глупый ответ."
+            - say: "Es famoso, pero modesto."
+              options: "Он знаменит, но скромен. | Он хочет стать знаменитым. | Он известен своей скромностью."
+              explain: "Es famoso, pero modesto. — Он знаменит, но скромен."
+              noaudio:
+                q: "Что значит «Es famoso, pero modesto»?"
+                options: "Он знаменит, но скромен. | Он хочет стать знаменитым. | Он известен своей скромностью."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Mi tía es de buen corazón."
+              ru: "У моей тёти доброе сердце."
+
+  - id: repaso_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · тон · кормить"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [el, la, a, de, en, un, al, dinosaurio, junto, recuerdo, camping, es, noticia, majo, por, "enteré"]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Me enteré de la noticia por Ana."
+              options: "Я узнал эту новость от Аны. | Это далёкое воспоминание. | Мой начальник — динозавр."
+              explain: "Me enteré de la noticia por Ana. — Я узнал эту новость от Аны."
+              noaudio:
+                q: "Что значит «Me enteré de la noticia por Ana»?"
+                options: "Я узнал эту новость от Аны. | Это далёкое воспоминание. | Мой начальник — динозавр."
+            - say: "El camping se ubica junto al río."
+              options: "Кемпинг расположен у реки. | Это далёкое воспоминание. | Я узнал эту новость от Аны."
+              explain: "El camping se ubica junto al río. — Кемпинг расположен у реки."
+              noaudio:
+                q: "Что значит «El camping se ubica junto al río»?"
+                options: "Кемпинг расположен у реки. | Это далёкое воспоминание. | Я узнал эту новость от Аны."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Посёлок на сто жителей. Una ___ de cien habitantes."
+              a: "población"
+              format: "одно слово, начинается на «p…»"
+              explain: "Una población de cien habitantes. — Посёлок на сто жителей."
+            - q: "Включается автоответчик. Salta el ___."
+              a: "contestador automático"
+              format: "выражение: 2 слова, начинается на «c…»"
+              explain: "Salta el contestador automático. — Включается автоответчик."
+            - q: "Каково значение слова majo? ¿Cuál es el ___ de «majo»?"
+              a: significado
+              format: "одно слово, начинается на «s…»"
+              explain: "¿Cuál es el significado de «majo»? — Каково значение слова majo?"
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Alimenta a tres gatos."
+              ru: "Она кормит трёх кошек."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Мой начальник — динозавр. Mi jefe es un ___."
+              a: dinosaurio
+              format: "одно слово, начинается на «d…»"
+              explain: "Mi jefe es un dinosaurio. — Мой начальник — динозавр."
+            - q: "Это далёкое воспоминание. Es un recuerdo ___."
+              a: lejano
+              format: "одно слово, начинается на «l…»"
+              explain: "Es un recuerdo lejano. — Это далёкое воспоминание."
+            - q: "Не говори со мной таким тоном. No me hables en ese ___."
+              a: tono
+              format: "одно слово, начинается на «t…»"
+              explain: "No me hables en ese tono. — Не говори со мной таким тоном."
+            - q: "Границей служит река. El río es la ___."
+              a: frontera
+              format: "одно слово, начинается на «f…»"
+              explain: "El río es la frontera. — Границей служит река."
+
+  - id: hacerse
+    kind: grammar
+    title: "Se hizo médico, se volvió loco"
+    goal: "сказать «стал» — навсегда"
+    version: 2
+    allow: [loco, rico, rica, "tacaña", vegetariano, hielo, garaje, actriz, circo, abogada, "antipático", cocinero, "convirtió", serio, tiene, es, ser, convertido, convertirse]
+    vocab:
+      - "🦋 convertirse en [комбэрти́рсэ эн] — превращаться в {forms: [se convirtió en, convertirse en, se ha convertido en, se convierte en, convertid, convertido, convertimos, convertiría, convertiríais, convertiríamos, convertirían, convertirías, convertiste, convertisteis, convertí, convertía, convertíais, convertíamos, convertían, convertías, convertís, convierta, conviertan, convierte, convierten, conviertes, convierto, convirtiendo, convirtieron, convirtió]} :: El garaje se convirtió en un bar. — Гараж превратился в бар."
+      - "🔁 transformarse [трансформа́рсэ] — преображаться, превращаться :: El barrio se ha transformado. — Район преобразился."
+      - "🪜 la etapa [эта́па] — этап :: Fue una etapa difícil. — Это был трудный этап."
+    blocks:
+      - compare:
+          id: navsegda
+          title: "Сам дорос или жизнь изменила"
+          cards:
+            - head: hacerse
+              say: false
+              label: "профессия, вера, возраст: шаг за шагом"
+              tone: blue
+              ex: ["**Se hizo** médico. — Он стал врачом.", "**Se hizo** rico. — Он разбогател.", "**Nos hacemos** mayores. — Мы стареем."]
+            - head: volverse
+              say: false
+              label: "характер изменился, часто к худшему"
+              tone: sun
+              ex:
+                - "**Se volvió** loco. — Он сошёл с ума."
+                - "**Se ha vuelto** muy serio. — Он стал очень серьёзным."
+                - "**Se volvió** tacaña. — Она стала скупой."
+      - table:
+          id: eshche_stat
+          title: "И ещё два «стать»"
+          rows:
+            - ["llegar a ser", "дослужиться, добиться: **llegó a ser** directora"]
+            - ["convertirse en + сущ.", "превратиться в: **se convirtió en** un amigo"]
+      - note:
+          id: ser_note
+          text: "Результат здесь — **ser**: _se hizo médico → **es** médico_; _se volvió serio → **es** serio_. Сравните с **ponerse** — там результат **estar**."
+      - choose:
+          title: "Выберите"
+          skill: hacerse_volverse
+          rule: navsegda
+          items:
+            - q: "Estudió mucho y ___ abogada."
+              options: "se hizo | se puso | se quedó"
+              explain: "Профессия → se hizo."
+            - q: "Desde que tiene dinero, ___ muy antipático."
+              options: "se ha vuelto | se ha puesto un | se ha quedado"
+              explain: "Характер → se ha vuelto."
+            - q: "Empezó de camarero y ___ director."
+              options: "llegó a ser | se puso | se quedó"
+              explain: "Добился → llegó a ser."
+      - write:
+          title: "Впишите глагол"
+          skill: hacerse_volverse
+          rule: navsegda
+          format: "1–3 слова"
+          items:
+            - q: "Mi hermano ___ vegetariano en 2019."
+              a: "se hizo"
+              explain: "Убеждения → se hizo."
+            - q: "Con los años ___ más serio. (он, volverse)"
+              a: "se volvió | se ha vuelto"
+              explain: "Характер → se volvió."
+            - q: "Con el tiempo ___ amigos. (мы, hacerse)"
+              a: "nos hicimos"
+              explain: "Постепенно → nos hicimos."
+      - learn: ["convertirse en", transformarse, "la etapa"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["convertirse en — превращаться в", "transformarse — преображаться, превращаться", "la etapa — этап"]
+      - write:
+          title: "Впишите слово"
+          rule: none
+          items:
+            - q: "Когда она поёт, она преображается. Cuando canta, se ___."
+              a: transforma
+              format: "одно слово"
+              explain: "Cuando canta, se transforma. — Когда она поёт, она преображается."
+            - q: "Начинается новый этап. Empieza una nueva ___."
+              a: etapa
+              format: "одно слово"
+              explain: "Empieza una nueva etapa. — Начинается новый этап."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "El garaje se convirtió en un bar."
+              ru: "Гараж превратился в бар."
+      - choose:
+          title: "Послушайте"
+          skill: hacerse_volverse
+          rule: navsegda
+          items:
+            - say: "Se hizo rica vendiendo flores."
+              options: "Она разбогатела, продавая цветы. | Она продаёт богатым цветы. | Она стала цветочницей."
+              explain: "Hacerse rico."
+              noaudio:
+                q: "Что значит «Se hizo rica vendiendo flores»?"
+                options: "Она разбогатела, продавая цветы. | Она продаёт богатым цветы. | Она стала цветочницей."
+            - say: "¿Te has vuelto loco?"
+              options: "Ты с ума сошёл? | Ты вернулся? | Ты его разозлил?"
+              explain: "Volverse loco."
+              noaudio:
+                q: "Что значит «¿Te has vuelto loco?»?"
+                options: "Ты с ума сошёл? | Ты вернулся? | Ты его разозлил?"
+      - build:
+          title: "Соберите фразу"
+          skill: hacerse_volverse
+          rule: eshche_stat
+          items:
+            - es: "Llegó a ser el mejor cocinero del país."
+              ru: "Он стал лучшим поваром страны."
+              extra: [puso]
+      - write:
+          title: "По-испански"
+          skill: hacerse_volverse
+          rule: navsegda
+          format: "фраза по-испански"
+          items:
+            - q: "Моя сестра стала врачом."
+              a: "Mi hermana se hizo médica | Mi hermana se ha hecho médica | Mi hermana se hizo médico"
+              explain: "Hacerse + профессия."
+            - q: "Он стал очень серьёзным."
+              a: "Se ha vuelto muy serio | Se volvió muy serio | Él se ha vuelto muy serio"
+              explain: "Volverse + характер."
+      - compose:
+          title: "Кто кем стал"
+          skill: hacerse_volverse
+          rule: navsegda
+          items:
+            - q: "Что стало с тремя вашими одноклассниками?"
+              format: "Uno se hizo…"
+              words: [8, 45]
+              sentences: 3
+              checks:
+                - label: "hacerse или llegar a ser"
+                  re: "\\b(se hizo|se hicieron|se ha hecho|llego a ser|se convirtio en|se ha convertido en)\\b"
+                - label: volverse
+                  re: "\\b(se volvio|se ha vuelto|se volvieron)\\b"
+              sample: "El peor de la clase se hizo profesor y ahora pone suspensos. La más callada llegó a ser actriz. Y mi mejor amigo se volvió muy serio cuando abrió un circo."
+              sample_ru: "Худший ученик стал учителем и теперь ставит двойки. Самая тихая стала актрисой. А мой лучший друг стал очень серьёзным, когда открыл цирк."
+
+  - id: vocab_barberia
+    kind: vocab
+    title: "¿Qué va a ser, el pelo o la barba?"
+    goal: "объяснить мастеру, чего вы хотите"
+    version: 2
+    allow: [barba, barbero, tijeras, rubio, taza, labios, raya, cortar, "pregúntele", tiene, tienen, es, ser]
+    vocab:
+      - "💈 la barbería [барбэри́а] — барбершоп, мужская парикмахерская :: Han abierto una barbería. — Открылась барберия."
+      - "💇 el peinado [пэйна́до] — причёска :: ¡Qué peinado tan raro! — Какая странная причёска!"
+      - "🎨 teñirse [тэньи́рсэ] — краситься (о волосах) {forms: [se tiñe, teñirme, teñirse, me tiño, me teñí, se tiñó, teñido], note: \"Чередование: me tiño.\"} :: Se tiñe el pelo de rojo. — Она красит волосы в рыжий."
+      - "✂️ ¿qué va a ser? [кэ ба а сэр] — что будем делать? что желаете? {forms: [qué va a ser], note: \"Так спрашивают и в баре.\"} :: ¿Qué va a ser, el pelo o la barba? — Стрижёмся или бреемся?"
+      - "💅 la manicura [манику́ра] — маникюр :: Me hago la manicura en casa. — Я делаю маникюр дома."
+      - "💄 el pintalabios [пинтала́бьос] — губная помада :: Un pintalabios rojo. — Красная помада."
+    blocks:
+      - "Пабло увидел своё фото 2019 года и записался в барберию «Dos hermanos». Братья не разговаривают друг с другом."
+      - learn: ["la barbería", "el peinado", "teñirse"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["la barbería — барбершоп, мужская парикмахерская", "el peinado — причёска", "teñirse — краситься (о волосах)"]
+      - learn: ["¿qué va a ser?", "la manicura", "el pintalabios"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["¿qué va a ser? — что будем делать? что желаете?", "la manicura — маникюр", "el pintalabios — губная помада"]
+      - text:
+          id: raya
+          text: "Что ещё спросит мастер: _¿Con **la raya** a la derecha o en medio?_ — «пробор справа или посередине?» — и _¿El **pelo arriba** o abajo?_ — «зачёсываем вверх или вниз?»."
+      - dialogue:
+          id: barberos
+          title: "Два брата"
+          lines:
+            - "Hugo: Buenas. ¿Qué va a ser, el pelo o la barba? | Здравствуйте. Стрижёмся или бреемся?"
+            - "Pablo: El pelo. Quiero un peinado como este de la foto. | Стрижёмся. Хочу причёску как на этой фотографии."
+            - "Hugo: ¿Este es usted? | Это вы?"
+            - "Pablo: Hace seis años. | Шесть лет назад."
+            - "Hugo: Dígale a mi hermano que me pase las tijeras. | Скажите моему брату, чтобы передал мне ножницы."
+            - "Raúl: Dígale que las tiene en la mano. | Скажите ему, что они у него в руке."
+            - "Pablo: Dice que las tiene usted en la mano. | Он говорит, они у вас в руке."
+            - "Hugo: Dígale que gracias. | Скажите ему спасибо."
+            - "Pablo: ¿Cuánto tiempo llevan sin hablarse? | Сколько вы уже не разговариваете?"
+            - "Raúl: Pregúntele a él. | Спросите его."
+      - choose:
+          title: "Что в барберии?"
+          source: barberos
+          skill: aspecto_b1
+          items:
+            - q: "¿Cómo quiere quedar Pablo?"
+              options: "Como hace seis años. | Como el barbero. | Rubio."
+              explain: "Un peinado como este de la foto… Hace seis años."
+            - q: "¿Dónde estaban las tijeras?"
+              options: "En la mano de Hugo. | En la mesa. | En el suelo."
+              explain: "Dígale que las tiene en la mano."
+            - q: "¿Qué problema hay entre los hermanos?"
+              options: "No se hablan. | No tienen clientes. | No saben cortar."
+              explain: "¿Cuánto tiempo llevan sin hablarse?"
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Барберия закрывается в два. La ___ cierra a las dos."
+              a: "barbería"
+              format: "одно слово"
+              explain: "La barbería cierra a las dos. — Барберия закрывается в два."
+            - q: "Мне нравится твоя новая причёска. Me gusta tu nuevo ___."
+              a: peinado
+              format: "одно слово"
+              explain: "Me gusta tu nuevo peinado. — Мне нравится твоя новая причёска."
+            - q: "Я хочу покраситься. Quiero ___."
+              a: "teñirme"
+              format: "одно слово"
+              explain: "Quiero teñirme. — Я хочу покраситься."
+            - q: "Маникюр стоит пятнадцать евро. La ___ cuesta quince euros."
+              a: manicura
+              format: "одно слово"
+              explain: "La manicura cuesta quince euros. — Маникюр стоит пятнадцать евро."
+            - q: "На чашке помада. Hay ___ en la taza."
+              a: pintalabios
+              format: "одно слово"
+              explain: "Hay pintalabios en la taza. — На чашке помада."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "¿Qué va a ser, el pelo o la barba?"
+              ru: "Стрижёмся или бреемся?"
+      - write:
+          title: "Одним словом"
+          free: true
+          skill: aspecto_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Me corto el pelo y la barba en la ___."
+              a: "barbería"
+              explain: "Барберия — la barbería."
+            - q: "Se lo pone en los labios: el ___."
+              a: pintalabios
+              explain: "Помада — el pintalabios."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "¡Qué peinado tan raro!"
+              options: "Какая странная причёска! | Какая старая причёска! | Кто тебя так постриг?"
+              explain: "¡Qué peinado tan raro! — Какая странная причёска!"
+              noaudio:
+                q: "Что значит «¡Qué peinado tan raro!»?"
+                options: "Какая странная причёска! | Какая старая причёска! | Кто тебя так постриг?"
+            - say: "Quiero teñirme."
+              options: "Я хочу покраситься. | Я хочу постричься. | Я уже покрасилась."
+              explain: "Quiero teñirme. — Я хочу покраситься."
+              noaudio:
+                q: "Что значит «Quiero teñirme»?"
+                options: "Я хочу покраситься. | Я хочу постричься. | Я уже покрасилась."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Hay pintalabios en la taza."
+              ru: "На чашке помада."
+
+  - id: prefijos_neg
+    kind: grammar
+    title: "Injusto, imposible, irresponsable"
+    goal: "превратить слово в противоположное"
+    version: 2
+    allow:
+      - in
+      - imp
+      - irr
+      - il
+      - impaciente
+      - justo
+      - legal
+      - ilegal
+      - regular
+      - irregular
+      - imposible
+      - posible
+      - paciente
+      - honesto
+      - deshonesto
+      - desordenado
+      - ordenado
+      - inseguro
+      - seguro
+      - responsable
+      - acto
+      - desastre
+      - verbo
+      - es
+      - fue
+      - soy
+    vocab:
+      - "⚖️ injusto/a [инху́сто, инху́ста] — несправедливый :: Es una decisión injusta. — Это несправедливое решение."
+      - "🙈 irresponsable [иррэспонса́бле] — безответственный :: Eres un irresponsable. — Ты безответственный человек."
+      - "🗂 organizado, desorganizado [органиθа́до дэсорганиθа́до] — организованный, неорганизованный {forms: [organizada, organizado, desorganizado, desorganizada, organizados]} :: Es una persona muy organizada. — Она очень организованный человек."
+      - "🤷 indeciso/a [индэθи́со, индэθи́са] — нерешительный :: Es muy indeciso: tarda una hora en pedir. — Он очень нерешителен: заказывает по часу."
+    blocks:
+      - table:
+          id: neg_t
+          title: "Приставка «не»"
+          rows:
+            - ["**in-**", "justo → **in**justo, seguro → **in**seguro"]
+            - ["**im-** перед p, b", "posible → **im**posible, paciente → **im**paciente"]
+            - ["**ir-** перед r", "responsable → **ir**responsable, regular → **ir**regular"]
+            - ["**i-** перед l", "legal → **i**legal"]
+            - ["**des-**", "ordenado → **des**ordenado, honesto → **des**honesto"]
+      - note:
+          id: poryadok
+          text: "Приставка подстраивается под следующую букву: _in + p → **imp**_, _in + r → **irr**_, _in + l → **il**_. Так языку удобнее."
+      - learn: ["injusto/a", irresponsable, "organizado, desorganizado", "indeciso/a"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs:
+            - "injusto/a — несправедливый"
+            - "irresponsable — безответственный"
+            - "organizado, desorganizado — организованный, неорганизованный"
+            - "indeciso/a — нерешительный"
+      - write:
+          title: "Впишите слово"
+          rule: none
+          items:
+            - q: "Жизнь несправедлива. La vida es ___."
+              a: injusta
+              format: "одно слово"
+              explain: "La vida es injusta. — Жизнь несправедлива."
+            - q: "Это был безответственный поступок. Fue un acto ___."
+              a: irresponsable
+              format: "одно слово"
+              explain: "Fue un acto irresponsable. — Это был безответственный поступок."
+            - q: "Я сплошная катастрофа, очень неорганизованный. Soy un desastre, muy ___."
+              a: desorganizado
+              format: "одно слово"
+              explain: "Soy un desastre, muy desorganizado. — Я сплошная катастрофа, очень неорганизованный."
+            - q: "Я всё ещё в нерешительности. Sigo ___."
+              a: indecisa
+              format: "одно слово"
+              explain: "Sigo indecisa. — Я всё ещё в нерешительности."
+      - choose:
+          title: "Выберите"
+          skill: prefijos_neg
+          rule: neg_t
+          items:
+            - q: "No es justo: es ___."
+              options: "injusto | desjusto | imjusto"
+              explain: "In- → injusto."
+            - q: "No es legal: es ___."
+              options: "ilegal | inlegal | deslegal"
+              explain: "Перед l — i-: ilegal."
+            - q: "No es responsable: es ___."
+              options: "irresponsable | inresponsable | desresponsable"
+              explain: "Перед r — ir-."
+      - write:
+          title: "Скажите наоборот"
+          skill: prefijos_neg
+          rule: poryadok
+          format: "одно слово"
+          items:
+            - q: "posible → ___"
+              a: imposible
+              explain: "Im- перед p."
+            - q: "seguro → ___"
+              a: inseguro
+              explain: "In- → inseguro."
+            - q: "ordenado → ___"
+              a: desordenado
+              explain: "Des- → desordenado."
+      - choose:
+          title: "Послушайте"
+          skill: prefijos_neg
+          rule: neg_t
+          items:
+            - say: "Es un verbo irregular."
+              options: "Это неправильный глагол. | Это правильный глагол. | Это редкий глагол."
+              explain: "Irregular — неправильный."
+              noaudio:
+                q: "Что значит «Es un verbo irregular»?"
+                options: "Это неправильный глагол. | Это правильный глагол. | Это редкий глагол."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Es una decisión injusta."
+              ru: "Это несправедливое решение."
+      - write:
+          title: "По-испански"
+          skill: prefijos_neg
+          rule: neg_t
+          format: "фраза по-испански"
+          items:
+            - q: "Это невозможно."
+              a: "Es imposible | Eso es imposible | Esto es imposible"
+              explain: "Imposible."
+            - q: "Это несправедливо."
+              a: "Es injusto | Eso es injusto | Esto es injusto | No es justo | Eso no es justo"
+              explain: "Injusto."
+      - compose:
+          title: "Плохой начальник"
+          skill: prefijos_neg
+          rule: neg_t
+          items:
+            - q: "Опишите худшего в мире начальника. Минимум три слова с приставкой отрицания."
+              format: "Mi jefe es…"
+              words: [8, 45]
+              sentences: 3
+              checks:
+                - label: "отрицательные приставки"
+                  re: "\\b(injust\\w+|imposible\\w*|impaciente\\w*|irresponsable\\w*|desorganizad\\w+|desordenad\\w+|indecis\\w+|insegur\\w+|ilegal\\w*|deshonest\\w+|irregular\\w*|inutil\\w*|incapa\\w+)\\b(.|\\n)*\\b(injust\\w+|imposible\\w*|impaciente\\w*|irresponsable\\w*|desorganizad\\w+|desordenad\\w+|indecis\\w+|insegur\\w+|ilegal\\w*|deshonest\\w+|irregular\\w*|inutil\\w*|incapa\\w+)\\b"
+                - label: "пример"
+                  any: [porque, siempre, nunca, "una vez", cuando]
+              sample: "Mi jefe es desorganizado: perdió la oficina el primer día. Es impaciente, siempre pregunta por el informe antes de pedirlo. Y es tan indeciso que lleva seis años a punto de despedirme."
+              sample_ru: "Мой начальник неорганизованный: в первый же день он потерял офис. Он нетерпелив: всегда спрашивает про отчёт раньше, чем его закажет. И такой нерешительный, что уже шесть лет вот-вот меня уволит."
+
+  - id: repaso_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · крыса · связь"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [el, la, a, de, en, "señal", las, dan, tengo, un, su, es, son, cortado, bello]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Hable después de la señal."
+              options: "Говорите после сигнала. | У меня в гостиной аквариум. | Bonito и bello — синонимы."
+              explain: "Hable después de la señal. — Говорите после сигнала."
+              noaudio:
+                q: "Что значит «Hable después de la señal»?"
+                options: "Говорите после сигнала. | У меня в гостиной аквариум. | Bonito и bello — синонимы."
+            - say: "«Bonito» y «bello» son sinónimos."
+              options: "Bonito и bello — синонимы. | Говорите после сигнала. | Он не упомянул твоего имени."
+              explain: "«Bonito» y «bello» son sinónimos. — Bonito и bello — синонимы."
+              noaudio:
+                q: "Что значит ««Bonito» y «bello» son sinónimos»?"
+                options: "Bonito и bello — синонимы. | Говорите после сигнала. | Он не упомянул твоего имени."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Запутанная история. Una historia ___."
+              a: confusa
+              format: "одно слово, начинается на «c…»"
+              explain: "Una historia confusa. — Запутанная история."
+            - q: "Он не упомянул твоего имени. No ___ tu nombre."
+              a: "mencionó"
+              format: "одно слово, начинается на «m…»"
+              explain: "No mencionó tu nombre. — Он не упомянул твоего имени."
+            - q: "Она боится крыс. Le dan miedo las ___."
+              a: ratas
+              format: "одно слово, начинается на «r…»"
+              explain: "Le dan miedo las ratas. — Она боится крыс."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Tengo un acuario en el salón."
+              ru: "У меня в гостиной аквариум."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Укажите ваш адрес. Escriba su ___."
+              a: domicilio
+              format: "одно слово, начинается на «d…»"
+              explain: "Escriba su domicilio. — Укажите ваш адрес."
+            - q: "Связь прервалась. Se ha cortado la ___."
+              a: "comunicación"
+              format: "одно слово, начинается на «c…»"
+              explain: "Se ha cortado la comunicación. — Связь прервалась."
+            - q: "Средиземноморская кухня. La cocina ___."
+              a: "mediterránea"
+              format: "одно слово, начинается на «m…»"
+              explain: "La cocina mediterránea. — Средиземноморская кухня."
+            - q: "Корень проблемы. La ___ del problema."
+              a: "raíz"
+              format: "одно слово, начинается на «r…»"
+              explain: "La raíz del problema. — Корень проблемы."
+
+  - id: barberia
+    kind: reading
+    title: "El pelo verde"
+    goal: "прочитать, что вышло из новой причёски"
+    version: 2
+    allow:
+      - el
+      - barbero
+      - barberos
+      - las
+      - tijeras
+      - rubio
+      - rubios
+      - rubia
+      - rubias
+      - la
+      - ceniza
+      - cenizas
+      - trigo
+      - trigos
+      - olivo
+      - olivos
+      - juntarse
+      - a
+      - vez
+      - abrazarse
+      - "histórico"
+      - "históricos"
+      - "histórica"
+      - "históricas"
+      - "ningún"
+      - entonces
+      - paquita
+      - completamente
+      - mezclar
+      - avergonzado
+      - doble
+      - plantas
+      - cruzaban
+      - "reírse"
+      - "teñir"
+      - enfadado
+      - acostumbrada
+      - acostumbrado
+      - "acostumbraré"
+      - tener
+      - tengo
+      - "tenía"
+      - era
+      - es
+      - fueron
+      - ser
+      - juntaban
+      - abrazaron
+    vocab:
+      - "🪑 acostumbrado/a a [акостумбра́до а] — привыкший к {forms: [acostumbrado a, acostumbrada al, acostumbrado al, acostumbrada a, acostumbrados a, acostumbrado, acostumbrada]} :: Estoy acostumbrado a madrugar. — Я привык рано вставать."
+      - "🔁 de costumbre [дэ косту́мбрэ] — обычно; как обычно {forms: [de costumbre, como de costumbre]} :: Llegó tarde, como de costumbre. — Он опоздал, как обычно."
+    blocks:
+      - "Пабло рассказывает сам. Он настаивает, что так и было задумано."
+      - learn: ["acostumbrado/a a", "de costumbre"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["acostumbrado/a a — привыкший к", "de costumbre — обычно; как обычно"]
+      - reading:
+          id: pelo_verde
+          title: "Me acostumbraré"
+          text: |
+            Yo quería volver a tener veintiséis años. Le enseñé la foto al barbero y le dije: «Así, por favor». Él miró la foto, me miró a mí y volvió a mirar la foto, como un médico. «El **peinado** se puede hacer —dijo—. Lo de la cara, no». Me puse un poco triste, pero me senté.
+
+            En la foto yo era más rubio. «¿Se quiere **teñir**?», preguntó el otro hermano, que hasta entonces no había dicho nada. Fueron las primeras palabras que cruzaban en tres años, y las dijeron sobre mi cabeza. «Rubio ceniza», dijo uno. «Rubio trigo», dijo el otro. Se pusieron a discutir. Yo me quedé callado, **como de costumbre** cuando hay tijeras.
+
+            Cada uno preparó su color y los dos me los pusieron a la vez, uno por la derecha y otro por la izquierda. En el centro, donde se juntaban, el pelo **se volvió** verde. Verde de verdad. Verde aceituna. Los dos hermanos se quedaron mirando mi cabeza en silencio. Después, el mayor empezó a reírse. Y el pequeño también. Se abrazaron. Lloraban.
+
+            No me cobraron. Me regalaron un café y me contaron que habían dejado de hablarse por una silla. Salí a la calle con un hermano a cada lado y la cabeza como un olivo. En casa, Ana se quedó sin palabras. Irina dijo que me veía «histórico». La señora Paquita me miró despacio y dijo: «Por fin te encuentro entre las plantas».
+
+            No estoy **acostumbrado** todavía. Pero he pensado una cosa: hace seis años tenía el pelo rubio y ningún hermano. Ahora tengo el pelo verde y dos.
+          translation: |
+            Я хотел, чтобы мне снова было двадцать шесть. Я показал парикмахеру фото и сказал: «Вот так, пожалуйста». Он посмотрел на фото, на меня и снова на фото — как врач. «Причёску сделать можно, — сказал он. — А вот с лицом — нет». Мне стало немного грустно, но я сел.
+
+            На фото я был светлее. «Хотите покраситься?» — спросил второй брат, который до тех пор ничего не говорил. Это были первые слова, которыми они обменялись за три года, и сказаны они были над моей головой. «Пепельный блонд», — сказал один. «Пшеничный блонд», — сказал другой. Они заспорили. А я молчал, как обычно, когда рядом ножницы.
+
+            Каждый приготовил свой цвет, и оба нанесли их одновременно: один справа, другой слева. Посередине, где цвета встретились, волосы стали зелёными. По-настоящему зелёными. Оливковыми. Братья молча уставились на мою голову. Потом старший засмеялся. И младший тоже. Они обнялись. Они плакали.
+
+            Денег с меня не взяли. Угостили кофе и рассказали, что перестали разговаривать из-за стула. Я вышел на улицу с братом по каждую сторону и с головой как олива. Дома Ана потеряла дар речи. Ирина сказала, что я выгляжу «исторически». Сеньора Пакита медленно меня оглядела и сказала: «Наконец-то я тебя найду среди растений».
+
+            Я ещё не привык. Но я вот что подумал: шесть лет назад у меня были светлые волосы и ни одного брата. А теперь волосы зелёные, зато братьев двое.
+      - table:
+          title: "Слова к рассказу"
+          rows:
+            - ["el barbero", "парикмахер, барбер"]
+            - ["las tijeras", "ножницы"]
+            - ["rubio/a", "светловолосый"]
+            - ["la ceniza", "пепел"]
+            - ["el trigo", "пшеница"]
+            - ["el olivo", "олива"]
+            - [juntarse, "соединяться"]
+            - ["a la vez", "одновременно"]
+            - [abrazarse, "обниматься"]
+            - ["histórico/a", "исторический"]
+            - ["ningún", "ни один"]
+            - [entonces, "тогда"]
+      - choose:
+          title: "Почему Пабло не жалеет?"
+          source: pelo_verde
+          skill: aspecto_b1
+          items:
+            - q: "¿Qué no puede hacer el barbero?"
+              options: "Cambiarle la cara. | Cortarle el pelo. | Teñirlo."
+              explain: "Lo de la cara, no."
+            - q: "¿Por qué se puso verde el pelo?"
+              options: "Por mezclar dos colores. | Por el sol. | Pablo lo pidió."
+              explain: "En el centro, donde se juntaban, el pelo se volvió verde."
+            - q: "¿Qué hicieron los hermanos al final?"
+              options: "Volvieron a ser amigos. | Cerraron la barbería. | Cobraron el doble."
+              explain: "Se abrazaron."
+            - q: "¿Por qué se habían enfadado?"
+              options: "Por un mueble. | Por dinero. | Por un cliente."
+              explain: "Habían dejado de hablarse por una silla."
+            - q: "¿Cómo se siente Pablo?"
+              options: "Contento, a pesar de todo. | Muy enfadado. | Avergonzado."
+              explain: "Ahora tengo el pelo verde y dos."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Estoy acostumbrado a madrugar."
+              ru: "Я привык рано вставать."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "В обычный час. A la hora ___."
+              a: "de costumbre"
+              format: "выражение: 2 слова"
+              explain: "A la hora de costumbre. — В обычный час."
+      - write:
+          title: "Выберите «стал»"
+          free: true
+          skill: ponerse_quedarse
+          rule: none
+          format: "1–2 слова"
+          items:
+            - q: "Ana ___ sin palabras. (осталась)"
+              a: "se quedó"
+              explain: "Quedarse sin palabras."
+            - q: "Pablo ___ un poco triste. (погрустнел)"
+              a: "se puso"
+              explain: "Ponerse triste."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "A la hora de costumbre."
+              options: "В обычный час. | В другой час. | Это плохая привычка."
+              explain: "A la hora de costumbre. — В обычный час."
+              noaudio:
+                q: "Что значит «A la hora de costumbre»?"
+                options: "В обычный час. | В другой час. | Это плохая привычка."
+            - say: "No está acostumbrada al frío."
+              options: "Она не привыкла к холоду. | Она не любит холод. | Ей сегодня холодно."
+              explain: "No está acostumbrada al frío. — Она не привыкла к холоду."
+              noaudio:
+                q: "Что значит «No está acostumbrada al frío»?"
+                options: "Она не привыкла к холоду. | Она не любит холод. | Ей сегодня холодно."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          skill: hacerse_volverse
+          rule: none
+          items:
+            - es: "El pelo se volvió completamente verde."
+              ru: "Волосы стали совершенно зелёными."
+              extra: ["quedó"]
+
+  - id: vocab_virtudes
+    kind: vocab
+    title: "Una cualidad y un defecto"
+    goal: "назвать сильные и слабые стороны"
+    version: 2
+    allow: [don, plantas, favores, amable, alumno, edad, defecto, enseguida, ninguna, acepta, sensato, el, las, la, a, tengo, tiene, eres, es]
+    vocab:
+      - "💎 la cualidad [куалида́д] — качество (человека) {note: \"Качество вещи — la calidad.\"} :: Su mejor cualidad es el humor. — Его лучшее качество — юмор."
+      - "🧘 la paciencia [паθье́нθья] — терпение :: Tiene mucha paciencia. — У неё много терпения."
+      - "🕊 tolerante [толера́нтэ] — терпимый :: Son gente tolerante. — Они люди терпимые."
+      - "📣 comunicativo/a [комуникати́бо, комуникати́ба] — общительный :: Es poco comunicativa. — Она не очень общительна."
+      - "🦅 independiente [индэпэндье́нтэ] — независимый, самостоятельный :: Los gatos son independientes. — Кошки независимы."
+      - "⚡️ activo, pasivo [акти́бо паси́бо] — активный, пассивный {forms: [activa, activo, pasivo, pasiva, activos, pasivos]} :: Mi abuela es muy activa. — Моя бабушка очень активная."
+      - "🥹 sensible [сэнси́бле] — чувствительный {note: \"Не «разумный»: разумный — sensato.\"} :: Es un niño muy sensible. — Он очень чувствительный ребёнок."
+      - "🎩 el caballero [кабайе́ро] — джентльмен, кавалер; рыцарь :: Es todo un caballero. — Он настоящий джентльмен."
+    blocks:
+      - "Ана готовит анкеты для театрального кружка. Вопрос первый: «Назовите ваше лучшее качество». Отвечают честно. Почти."
+      - learn: ["la cualidad", "la paciencia", tolerante, "comunicativo/a"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["la cualidad — качество (человека)", "la paciencia — терпение", "tolerante — терпимый", "comunicativo/a — общительный"]
+      - learn: [independiente, "activo, pasivo", sensible, "el caballero"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Vive sola, es muy ___. — Она живёт одна, очень самостоятельная."
+              options: "independiente | tolerante | sensibles"
+              explain: "independiente — независимый, самостоятельный."
+            - q: "Un alumno ___. — Пассивный ученик."
+              options: "pasivo | tolerante | independiente"
+              explain: "activo, pasivo — активный, пассивный."
+            - q: "Tengo los dientes ___. — У меня чувствительные зубы."
+              options: "sensibles | tolerante | independiente"
+              explain: "sensible — чувствительный."
+            - q: "Ropa de ___. — Мужская одежда."
+              options: "caballero | cualidad | paciencia"
+              explain: "el caballero — джентльмен, кавалер; рыцарь."
+      - dialogue:
+          id: encuesta
+          title: "Анкета"
+          lines:
+            - "Ana: ¿Cuál es tu mejor cualidad? | Какое у тебя лучшее качество?"
+            - "Pablo: La paciencia. ¿Falta mucho? | Терпение. Долго ещё?"
+            - "Ana: ¿Eres comunicativo? | Ты общительный?"
+            - "Pablo: Hablo hasta con las plantas. Ahora más. | Я говорю даже с растениями. Теперь ещё больше."
+            - "Ana: Don Antonio, ¿usted es activo o pasivo? | Дон Антонио, вы активный или пассивный?"
+            - "Vecino: Depende de quién haga ruido. | Смотря кто шумит."
+            - "Ana: Y es todo un caballero. | И настоящий джентльмен."
+            - "Vecino: Eso no lo escribas. Van a pedirme favores. | Этого не пиши. Начнут просить об услугах."
+      - choose:
+          title: "Кто что о себе сказал?"
+          source: encuesta
+          skill: caracter_b1
+          items:
+            - q: "¿Es verdad lo que dice Pablo de su paciencia?"
+              options: "No, pregunta enseguida si falta mucho. | Sí, espera callado. | No se sabe."
+              explain: "La paciencia. ¿Falta mucho?"
+            - q: "¿Cuándo se vuelve activo don Antonio?"
+              options: "Cuando hay ruido. | Por la mañana. | Nunca."
+              explain: "Depende de quién haga ruido."
+            - q: "¿Qué no quiere que escriba Ana?"
+              options: "Que es amable. | Su edad. | Su nombre."
+              explain: "Van a pedirme favores."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "У него нет ни одного достоинства. No tiene ninguna ___."
+              a: cualidad
+              format: "одно слово"
+              explain: "No tiene ninguna cualidad. — У него нет ни одного достоинства."
+            - q: "У меня кончается терпение. Se me acaba la ___."
+              a: paciencia
+              format: "одно слово"
+              explain: "Se me acaba la paciencia. — У меня кончается терпение."
+            - q: "Ищем общительного человека. Buscamos a alguien ___."
+              a: "comunicativo | abierto"
+              format: "одно слово"
+              explain: "Buscamos a alguien comunicativo. — Ищем общительного человека."
+            - q: "Она живёт одна, очень самостоятельная. Vive sola, es muy ___."
+              a: independiente
+              format: "одно слово"
+              explain: "Vive sola, es muy independiente. — Она живёт одна, очень самостоятельная."
+            - q: "У меня чувствительные зубы. Tengo los dientes ___."
+              a: sensibles
+              format: "одно слово"
+              explain: "Tengo los dientes sensibles. — У меня чувствительные зубы."
+      - write:
+          title: "Скажите иначе"
+          free: true
+          skill: caracter_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Sabe esperar: tiene ___."
+              a: paciencia
+              explain: "Терпение — la paciencia."
+            - q: "Acepta a todo el mundo: es ___."
+              a: tolerante
+              explain: "Терпимый — tolerante."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Mi abuela es muy activa."
+              options: "Моя бабушка очень активная. | Моей бабушке пора отдохнуть. | Бабушка очень добрая."
+              explain: "Mi abuela es muy activa. — Моя бабушка очень активная."
+              noaudio:
+                q: "Что значит «Mi abuela es muy activa»?"
+                options: "Моя бабушка очень активная. | Моей бабушке пора отдохнуть. | Бабушка очень добрая."
+            - say: "Tengo los dientes sensibles."
+              options: "У меня чувствительные зубы. | Зубы белые. | Зубы болят всю ночь."
+              explain: "Tengo los dientes sensibles. — У меня чувствительные зубы."
+              noaudio:
+                q: "Что значит «Tengo los dientes sensibles»?"
+                options: "У меня чувствительные зубы. | Зубы белые. | Зубы болят всю ночь."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Es todo un caballero."
+              ru: "Он настоящий джентльмен."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "No es muy tolerante con el ruido."
+              ru: "Он не слишком терпим к шуму."
+
+  - id: escucha_caracter
+    kind: practice
+    supplemental: true
+    title: "На слух · Характер"
+    goal: "узнать на слух слова о характере"
+    version: 2
+    allow: [desastre, la, a, alumno, ninguna, de, un, tiene, "está", "corazón", es, soy, era, paciencia, majo, eres]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Es famoso, pero modesto."
+              options: "Он знаменит, но скромен. | Мой таксист был болтлив. | Ищем общительного человека."
+              explain: "Es famoso, pero modesto. — Он знаменит, но скромен."
+              noaudio:
+                q: "Что значит «Es famoso, pero modesto»?"
+                options: "Он знаменит, но скромен. | Мой таксист был болтлив. | Ищем общительного человека."
+            - say: "¡Qué majo es!"
+              options: "Какой он славный! | Пассивный ученик. | Мой таксист был болтлив."
+              explain: "¡Qué majo es! — Какой он славный!"
+              noaudio:
+                q: "Что значит «¡Qué majo es!»?"
+                options: "Какой он славный! | Пассивный ученик. | Мой таксист был болтлив."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Buscamos a alguien comunicativo."
+              q: "Buscamos a alguien ___."
+              a: comunicativo
+              format: "одно слово"
+              noaudio:
+                q: "Ищем общительного человека. Buscamos a alguien ___."
+                a: "comunicativo | abierto"
+                format: "одно слово"
+              explain: "Buscamos a alguien comunicativo. — Ищем общительного человека."
+            - say: "Soy un desastre, muy desorganizado."
+              q: "Soy un desastre, muy ___."
+              a: desorganizado
+              format: "одно слово"
+              noaudio:
+                q: "Я сплошная катастрофа, очень неорганизованный. Soy un desastre, muy ___."
+                a: desorganizado
+                format: "одно слово"
+              explain: "Soy un desastre, muy desorganizado. — Я сплошная катастрофа, очень неорганизованный."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "Un alumno pasivo."
+              q: "Какое слово прозвучало?"
+              options: "pasivo | comunicativo | irresponsable"
+              noaudio:
+                q: "Пассивный ученик. Un alumno ___."
+                options: "pasivo | comunicativo | irresponsable"
+              explain: "Un alumno pasivo. — Пассивный ученик."
+            - say: "Está muy despistada hoy."
+              q: "Какое слово прозвучало?"
+              options: "despistada | paciencia | cualidad"
+              noaudio:
+                q: "Она сегодня очень рассеянна. Está muy ___ hoy."
+                options: "despistada | paciencia | cualidad"
+              explain: "Está muy despistada hoy. — Она сегодня очень рассеянна."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Mi tía es de buen corazón."
+              options: "У моей тёти доброе сердце. | Он знаменит, но скромен. | Ищем общительного человека."
+              explain: "Mi tía es de buen corazón. — У моей тёти доброе сердце."
+              noaudio:
+                q: "Что значит «Mi tía es de buen corazón»?"
+                options: "У моей тёти доброе сердце. | Он знаменит, но скромен. | Ищем общительного человека."
+            - say: "No tiene ninguna cualidad."
+              options: "У него нет ни одного достоинства. | Она сегодня очень рассеянна. | Ищем общительного человека."
+              explain: "No tiene ninguna cualidad. — У него нет ни одного достоинства."
+              noaudio:
+                q: "Что значит «No tiene ninguna cualidad»?"
+                options: "У него нет ни одного достоинства. | Она сегодня очень рассеянна. | Ищем общительного человека."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Mi taxista era hablador."
+              q: "Mi taxista era ___."
+              a: hablador
+              format: "одно слово"
+              noaudio:
+                q: "Мой таксист был болтлив. Mi taxista era ___."
+                a: hablador
+                format: "одно слово"
+              explain: "Mi taxista era hablador. — Мой таксист был болтлив."
+            - say: "Se me acaba la paciencia."
+              q: "Se me acaba la ___."
+              a: paciencia
+              format: "одно слово"
+              noaudio:
+                q: "У меня кончается терпение. Se me acaba la ___."
+                a: paciencia
+                format: "одно слово"
+              explain: "Se me acaba la paciencia. — У меня кончается терпение."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Eres un irresponsable."
+              a: "Eres un irresponsable"
+              explain: "Eres un irresponsable. — Ты безответственный человек."
+              noaudio:
+                q: "Напишите по-испански: «Ты безответственный человек»."
+                a: "Eres un irresponsable"
+            - say: "Mi abuela es muy activa."
+              a: "Mi abuela es muy activa"
+              explain: "Mi abuela es muy activa. — Моя бабушка очень активная."
+              noaudio:
+                q: "Напишите по-испански: «Моя бабушка очень активная»."
+                a: "Mi abuela es muy activa"
+
+  - id: ser_estar_b1
+    kind: grammar
+    title: "Es listo o está listo"
+    goal: "не перепутать два смысла одного слова"
+    version: 2
+    allow:
+      - lista
+      - listo
+      - "plátano"
+      - sopa
+      - colegio
+      - "rápido"
+      - peligroso
+      - dentista
+      - mayores
+      - inteligente
+      - "riquísima"
+      - rica
+      - rico
+      - aburrido
+      - aburrida
+      - inseguro
+      - el
+      - la
+      - a
+      - tiene
+      - era
+      - es
+      - ser
+      - soy
+    vocab:
+      - "😟 inseguro/a [инсэгу́ро, инсэгу́ра] — неуверенный; небезопасный :: Es una persona insegura. — Она неуверенный в себе человек."
+      - "🌫 la inseguridad [инсэгурида́д] — неуверенность :: Habla con inseguridad. — Он говорит неуверенно."
+    blocks:
+      - table:
+          id: dva_smysla
+          title: "Одно слово, два глагола"
+          rows:
+            - [listo, "**es** listo — умный · **está** listo — готов"]
+            - [aburrido, "**es** aburrido — скучный · **está** aburrido — скучает"]
+            - [rico, "**es** rico — богатый · **está** rico — вкусный"]
+            - [malo, "**es** malo — плохой, злой · **está** malo — болеет"]
+            - [verde, "**es** verde — зелёный · **está** verde — незрелый"]
+            - [callado, "**es** callado — молчаливый · **está** callado — молчит сейчас"]
+      - note:
+          id: proverka_se
+          text: "**Ser** — какой он вообще, **estar** — в каком состоянии сейчас. Поэтому шутка: _Ser rico es bueno; estar rico es peligroso_ — для пирога."
+      - choose:
+          title: "Ser или estar?"
+          skill: ser_estar_b1
+          rule: dva_smysla
+          items:
+            - q: "La cena ___ lista, ¡a la mesa!"
+              options: "está | es"
+              explain: "Готов → está."
+            - q: "Este profesor ___ aburrido: todos duermen."
+              options: "es | está"
+              explain: "Скучный → es."
+            - q: "El plátano ___ verde, no te lo comas."
+              options: "está | es"
+              explain: "Незрелый → está."
+            - q: "¡Qué ___ esta sopa!"
+              options: "rica está | rica es"
+              explain: "Вкусная → está rica."
+      - write:
+          title: "Впишите es или está"
+          skill: ser_estar_b1
+          rule: proverka_se
+          format: "одно слово"
+          items:
+            - q: "Mi hijo no va al colegio: ___ malo."
+              a: "está"
+              explain: "Болеет → está."
+            - q: "Aprende rápido, ___ muy lista."
+              a: es
+              explain: "Умная → es."
+            - q: "Su familia tiene tres casas: ___ rica."
+              a: es
+              explain: "Богатая → es."
+      - learn: ["inseguro/a", "la inseguridad"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["inseguro/a — неуверенный; небезопасный", "la inseguridad — неуверенность"]
+      - write:
+          title: "Впишите слово"
+          rule: none
+          items:
+            - q: "Этот район небезопасен. Este barrio es ___."
+              a: "inseguro | peligroso"
+              format: "одно слово"
+              explain: "Este barrio es inseguro. — Этот район небезопасен."
+            - q: "Жить в неуверенности утомительно. Vivir con ___ cansa."
+              a: inseguridad
+              format: "одно слово"
+              explain: "Vivir con inseguridad cansa. — Жить в неуверенности утомительно."
+      - choose:
+          title: "Послушайте"
+          skill: ser_estar_b1
+          rule: dva_smysla
+          items:
+            - say: "Estoy aburrida."
+              options: "Мне скучно. | Я скучная. | Мне это надоело слушать."
+              explain: "Estar aburrido — скучать."
+              noaudio:
+                q: "Что значит «Estoy aburrida»?"
+                options: "Мне скучно. | Я скучная. | Мне это надоело слушать."
+            - say: "¿Estás listo?"
+              options: "Ты готов? | Ты умный? | Ты в списке?"
+              explain: "Estar listo — готов."
+              noaudio:
+                q: "Что значит «¿Estás listo?»?"
+                options: "Ты готов? | Ты умный? | Ты в списке?"
+      - build:
+          title: "Соберите фразу"
+          skill: ser_estar_b1
+          rule: dva_smysla
+          items:
+            - es: "Es muy callado, pero hoy está hablador."
+              ru: "Он молчун, но сегодня разговорчив."
+              extra: [estar]
+      - write:
+          title: "По-испански"
+          skill: ser_estar_b1
+          rule: dva_smysla
+          format: "фраза по-испански"
+          items:
+            - q: "Суп очень вкусный."
+              a: "La sopa está muy rica | La sopa está muy buena | La sopa está riquísima | Está muy rica la sopa"
+              explain: "Estar rico."
+            - q: "Он умный."
+              a: "Es listo | Él es listo | Es inteligente | Es muy listo"
+              explain: "Ser listo."
+      - compose:
+          title: "Два смысла"
+          skill: ser_estar_b1
+          rule: dva_smysla
+          items:
+            - q: "Опишите одного человека: какой он вообще и какой он сегодня. Используйте ser и estar."
+              format: "Mi hijo es… pero hoy está…"
+              words: [8, 40]
+              sentences: 2
+              checks:
+                - label: ser
+                  re: "\\b(es|era|soy) (\\w+ )?\\w+"
+                - label: estar
+                  re: "\\b(esta|estaba|estoy) (\\w+ )?\\w+"
+              sample: "Mi hijo es muy listo, pero nunca está listo a tiempo. Es callado con los mayores y hoy está callado con todos, porque no quiere ir al dentista."
+              sample_ru: "Мой сын очень умный, но никогда не готов вовремя. Со взрослыми он молчун, а сегодня молчит со всеми: не хочет к зубному."
+
+  - id: vocab_confianza
+    kind: vocab
+    title: "En el fondo te aprecio"
+    goal: "рассказать о дружбе и доверии"
+    version: 2
+    allow: [falso, firma, memoria, "cariño", odio, autor, dirigida, "confío", enfadados, enfadado, querido, don, impaciente, el, la, a, "tenía", tiene, eres, es, soy, fiarse, "fías", "fío"]
+    vocab:
+      - "🤝 fiarse de [фья́рсэ дэ] — доверять, полагаться на {forms: [me fío de, te fías de, fiarse de, se fía de, fíate de, me fiaba de, fiaba, fiabais, fiaban, fiabas, fiad, fiado, fiamos, fiando, fiaron, fiaría, fiaríais, fiaríamos, fiarían, fiarías, fiaste, fiasteis, fiábamos, fiáis, fié, fió, fía, fían, fías, fíe, fíen, fío]} :: No me fío de él. — Я ему не доверяю."
+      - "💚 apreciar [апрэθья́р] — ценить, уважать :: Aprecio mucho tu ayuda. — Я очень ценю твою помощь."
+      - "✅ verdadero/a [бэрдадэ́ро, бэрдадэ́ра] — настоящий, истинный :: Un amigo verdadero. — Настоящий друг."
+      - "🙂 amistoso/a [амисто́со, амисто́са] — дружеский :: Un partido amistoso. — Товарищеский матч."
+      - "🎭 la personalidad [пэрсоналида́д] — личность, индивидуальность :: Tiene mucha personalidad. — Он яркая личность."
+      - "🌊 en el fondo [эн эль фо́ндо] — в глубине души, по сути {forms: [en el fondo]} :: En el fondo es bueno. — В глубине души он добрый."
+    blocks:
+      - "Конец вечера. Коробка почти пуста. На дне — письмо без подписи: «Дорогой друг, ты невыносим»."
+      - learn: ["fiarse de", apreciar, "verdadero/a"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["fiarse de — доверять, полагаться на", "apreciar — ценить, уважать", "verdadero/a — настоящий, истинный"]
+      - learn: ["amistoso/a", "la personalidad", "en el fondo"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["amistoso/a — дружеский", "la personalidad — личность, индивидуальность", "en el fondo — в глубине души, по сути"]
+      - dialogue:
+          id: carta_caja
+          title: "Письмо со дна коробки"
+          lines:
+            - "Lucía: «Querido amigo: Eres impaciente, desorganizado y cantas mal». | «Дорогой друг! Ты нетерпелив, неорганизован и плохо поёшь»."
+            - "Tom: ¡Qué bonito! | Как мило!"
+            - "Lucía: «Pero en el fondo te aprecio. No me fío de nadie más». | «Но в глубине души я тебя ценю. Больше никому не доверяю»."
+            - "Pablo: ¿Quién la firma? | Кто подписал?"
+            - "Lucía: Nadie. | Никто."
+            - "Señora: Es la letra de mi marido. | Это почерк моего мужа."
+            - "Vecino: Y el amigo soy yo. No me la dio nunca. | А друг — это я. Он мне его так и не отдал."
+            - "Señora: Tenía mucha personalidad. Y mala memoria. | Он был яркая личность. И с плохой памятью."
+      - choose:
+          title: "О чём письмо?"
+          source: carta_caja
+          skill: caracter_b1
+          items:
+            - q: "¿A quién iba dirigida la carta?"
+              options: "A don Antonio. | A la señora. | A Pablo."
+              explain: "Y el amigo soy yo."
+            - q: "¿Qué sentía de verdad el autor?"
+              options: "Cariño. | Odio. | Miedo."
+              explain: "En el fondo te aprecio."
+            - q: "¿Por qué no llegó la carta?"
+              options: "Olvidó entregarla. | La rompió. | Estaban enfadados."
+              explain: "Tenía mala memoria."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Я тебя ценю, но ухожу. Te ___, pero me voy."
+              a: "aprecio | valoro"
+              format: "одно слово"
+              explain: "Te aprecio, pero me voy. — Я тебя ценю, но ухожу."
+            - q: "Верно или неверно? ¿___ o falso?"
+              a: "Verdadero"
+              format: "одно слово"
+              explain: "¿Verdadero o falso? — Верно или неверно?"
+            - q: "Он говорил со мной дружески. Me habló en tono ___."
+              a: amistoso
+              format: "одно слово"
+              explain: "Me habló en tono amistoso. — Он говорил со мной дружески."
+            - q: "У моего кота есть характер. Mi gato tiene ___."
+              a: personalidad
+              format: "одно слово"
+              explain: "Mi gato tiene personalidad. — У моего кота есть характер."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "No me fío de él."
+              ru: "Я ему не доверяю."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "En el fondo es bueno."
+              ru: "В глубине души он добрый."
+      - write:
+          title: "Скажите иначе"
+          free: true
+          skill: caracter_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "No confío en él: no me ___ de él."
+              a: "fío"
+              explain: "Fiarse de → me fío."
+            - q: "Un amigo de verdad: un amigo ___."
+              a: verdadero
+              explain: "Настоящий — verdadero."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "¿Te fías de mí?"
+              options: "Ты мне доверяешь? | Ты меня боишься? | Ты на меня сердишься?"
+              explain: "¿Te fías de mí? — Ты мне доверяешь?"
+              noaudio:
+                q: "Что значит «¿Te fías de mí?»?"
+                options: "Ты мне доверяешь? | Ты меня боишься? | Ты на меня сердишься?"
+            - say: "Un partido amistoso."
+              options: "Товарищеский матч. | Важный матч. | Последний матч."
+              explain: "Un partido amistoso. — Товарищеский матч."
+              noaudio:
+                q: "Что значит «Un partido amistoso»?"
+                options: "Товарищеский матч. | Важный матч. | Последний матч."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "En el fondo me gusta."
+              ru: "По сути, мне это нравится."
+
+  - id: repaso_3
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · дно · вдали"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [el, la, a, de, en, con, ayuda, los, un, "está", lejos, su, estaba, fondo, que, lo, viento, es, "estómago", "azúcar"]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Se oye un tren a lo lejos."
+              options: "Вдалеке слышен поезд. | Благодарю вас за помощь. | У меня бабочки в животе."
+              explain: "Se oye un tren a lo lejos. — Вдалеке слышен поезд."
+              noaudio:
+                q: "Что значит «Se oye un tren a lo lejos»?"
+                options: "Вдалеке слышен поезд. | Благодарю вас за помощь. | У меня бабочки в животе."
+            - say: "Le agradezco su ayuda."
+              options: "Благодарю вас за помощь. | Дни недели — со строчной. | Северо-западный ветер."
+              explain: "Le agradezco su ayuda. — Благодарю вас за помощь."
+              noaudio:
+                q: "Что значит «Le agradezco su ayuda»?"
+                options: "Благодарю вас за помощь. | Дни недели — со строчной. | Северо-западный ветер."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "У меня бабочки в животе. Siento ___ en el estómago."
+              a: mariposas
+              format: "одно слово, начинается на «m…»"
+              explain: "Siento mariposas en el estómago. — У меня бабочки в животе."
+            - q: "Северо-западный ветер. Viento del ___."
+              a: noroeste
+              format: "одно слово, начинается на «n…»"
+              explain: "Viento del noroeste. — Северо-западный ветер."
+            - q: "Звоню, чтобы подтвердить запись. Llamo para ___ la cita."
+              a: confirmar
+              format: "одно слово, начинается на «c…»"
+              explain: "Llamo para confirmar la cita. — Звоню, чтобы подтвердить запись."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "En el fondo del vaso quedaba azúcar."
+              ru: "На дне стакана остался сахар."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Дни недели — со строчной. Los días van con ___."
+              a: "minúscula"
+              format: "одно слово, начинается на «m…»"
+              explain: "Los días van con minúscula. — Дни недели — со строчной."
+            - q: "Он сказал мне, что без работы. Me ___ que estaba en paro."
+              a: "comentó"
+              format: "одно слово, начинается на «c…»"
+              explain: "Me comentó que estaba en paro. — Он сказал мне, что без работы."
+            - q: "Это дикое животное, а не кот. Es un animal ___, no un gato."
+              a: salvaje
+              format: "одно слово, начинается на «s…»"
+              explain: "Es un animal salvaje, no un gato. — Это дикое животное, а не кот."
+            - q: "Он окружён книгами. Está ___ de libros."
+              a: rodeado
+              format: "одно слово, начинается на «r…»"
+              explain: "Está rodeado de libros. — Он окружён книгами."
+
+  - id: retrato
+    kind: reading
+    title: "Los Silenciosos"
+    goal: "прочитать портрет человека, который изменился дважды"
+    version: 2
+    allow:
+      - la
+      - "batería"
+      - "baterías"
+      - el
+      - "según"
+      - golpear
+      - digamos
+      - separarse
+      - cura
+      - curas
+      - escoba
+      - escobas
+      - odiar
+      - furioso
+      - furiosos
+      - furiosa
+      - furiosas
+      - regadera
+      - regaderas
+      - pared
+      - paredes
+      - suiza
+      - paquita
+      - impaciente
+      - don
+      - falso
+      - banco
+      - garaje
+      - patio
+      - tijeras
+      - principio
+      - cambios
+      - tercer
+      - muerte
+      - "murió"
+      - fotos
+      - rico
+      - "convirtió"
+      - las
+      - a
+      - tengo
+      - tiene
+      - era
+      - es
+      - fue
+      - siendo
+      - convertirse
+      - golpea
+      - golpeaba
+      - "separó"
+      - odiaba
+    blocks:
+      - "На одной из фотографий — четверо парней с инструментами. На барабане надпись «Los Silenciosos». Ирина расспросила дона Антонио."
+      - reading:
+          id: antonio_txt
+          title: "El batería del tercero"
+          text: |
+            En la foto, don Antonio no tiene más que veinte años y el **cabello** hasta los hombros. Está gritando. El grupo se llamaba Los Silenciosos y, según la señora Paquita, era el nombre más falso de España. Tocaban los sábados en un **garaje**. Él golpeaba la batería, digamos, sin pedir permiso.
+
+            En 1979 el grupo se separó. Uno **se hizo** cura; otro, rico; el tercero se fue a vivir a Suiza y ya no se supo más. Antonio **se convirtió en** empleado de banco. Se cortó el pelo él mismo, en el baño, con las tijeras del pescado. Era una nueva **etapa**: se casó con Carmen, que era tranquila y **de buen corazón**, y vendió la batería.
+
+            Durante treinta años no hizo ruido. Cuando Carmen murió, se quedó solo en el tercero y se volvió otro: callado, **impaciente**, el vecino que golpea la pared con la escoba. Todos pensábamos que odiaba la música. Nadie le preguntó. «Es que oía a los chicos del segundo tocar la batería —me dijo— y lo hacían mal. Lo hacían *tan* mal».
+
+            Este septiembre alguien llenó su coche de flores rojas. Al principio se puso furioso. Después bajó a regarlas. Luego bajó sin regadera. Un día le oí decir «buenos días» dos veces a la misma persona. El sábado pasado los chicos del segundo dejaron la batería en el patio cinco minutos. Solo cinco.
+
+            No tengo palabras para describir lo que pasó. La señora Paquita sí: «Ese es el del pelo. Ese es Antonio». Tiene setenta y cuatro años. Dice que la gente no cambia: que se guarda en una caja y, **con el tiempo**, alguien la abre.
+          translation: |
+            На фото дону Антонио всего двадцать, и волосы у него до плеч. Он кричит. Группа называлась «Молчаливые», и, по словам сеньоры Пакиты, это было самое лживое название в Испании. По субботам они играли в гараже. По барабанам он бил, скажем так, не спрашивая разрешения.
+
+            В 1979-м группа распалась. Один стал священником, другой разбогател, третий уехал в Швейцарию, и о нём больше не слышали. Антонио стал банковским служащим. Он постригся сам, в ванной, ножницами для рыбы. Начался новый этап: он женился на Кармен, спокойной и доброй, и продал барабаны.
+
+            Тридцать лет он не шумел. Когда Кармен умерла, он остался один на своём третьем этаже и стал другим: молчаливым, нетерпеливым — сосед, который стучит в стену метлой. Мы все думали, что он ненавидит музыку. Никто его не спрашивал. «Просто я слышал, как парни со второго играют на барабанах, — сказал он мне, — и играют плохо. Так плохо».
+
+            В сентябре кто-то заполнил его машину красными цветами. Сначала он пришёл в ярость. Потом спустился их полить. Потом спустился без лейки. Однажды я слышала, как он дважды сказал «добрый день» одному и тому же человеку. А в прошлую субботу парни со второго оставили барабаны во дворе на пять минут. Всего на пять.
+
+            У меня нет слов, чтобы описать, что было дальше. А у сеньоры Пакиты есть: «Вот он, тот, с волосами. Вот это Антонио». Ему семьдесят четыре года. Он говорит, что люди не меняются: они лежат в коробке, а со временем кто-нибудь её открывает.
+      - table:
+          title: "Слова к портрету"
+          rows:
+            - ["la batería", "ударная установка"]
+            - ["el batería", "барабанщик"]
+            - ["según", "по словам"]
+            - [golpear, "бить, стучать"]
+            - [digamos, "скажем так"]
+            - [separarse, "распасться"]
+            - ["el cura", "священник"]
+            - ["la escoba", "метла"]
+            - [odiar, "ненавидеть"]
+            - ["furioso/a", "в ярости"]
+            - ["la regadera", "лейка"]
+            - ["la pared", "стена"]
+            - ["Suiza", "Швейцария"]
+      - choose:
+          title: "Каким он был и каким стал?"
+          source: antonio_txt
+          skill: hacerse_volverse
+          items:
+            - q: "¿Por qué era raro el nombre del grupo?"
+              options: "Hacían mucho ruido. | Era muy largo. | Era extranjero."
+              explain: "Era el nombre más falso de España."
+            - q: "¿Cuándo dejó Antonio la música?"
+              options: "Al empezar una vida nueva. | Cuando murió Carmen. | En septiembre."
+              explain: "Era una nueva etapa… vendió la batería."
+            - q: "¿Por qué golpeaba la pared?"
+              options: "Los chicos tocaban mal. | Odiaba la música. | Quería dormir."
+              explain: "Lo hacían tan mal."
+            - q: "¿Qué empezó a cambiarlo?"
+              options: "Unas flores en su coche. | Una carta. | Un viaje."
+              explain: "Alguien llenó su coche de flores rojas."
+            - q: "¿Qué piensa él de los cambios?"
+              options: "Que uno sigue siendo el mismo. | Que todo cambia. | Que es tarde."
+              explain: "Dice que la gente no cambia: que se guarda en una caja."
+      - write:
+          title: "Выберите «стал»"
+          free: true
+          skill: hacerse_volverse
+          rule: none
+          format: "1–3 слова"
+          items:
+            - q: "Uno ___ rico."
+              a: "se hizo"
+              explain: "Разбогател → se hizo."
+            - q: "Después de la muerte de Carmen, ___ callado."
+              a: "se volvió"
+              explain: "Характер → se volvió."
+      - write:
+          title: "Выберите «стал»"
+          free: true
+          skill: ponerse_quedarse
+          rule: none
+          format: "1–2 слова"
+          items:
+            - q: "Al ver las flores, ___ furioso."
+              a: "se puso"
+              explain: "Вдруг → se puso."
+      - choose:
+          title: "Послушайте"
+          free: true
+          skill: hacerse_volverse
+          rule: none
+          items:
+            - say: "Se convirtió en empleado de banco."
+              options: "Он стал банковским служащим. | Он нанял служащего. | Он ограбил банк."
+              explain: "Convertirse en."
+              noaudio:
+                q: "Что значит «Se convirtió en empleado de banco»?"
+                options: "Он стал банковским служащим. | Он нанял служащего. | Он ограбил банк."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          skill: ponerse_quedarse
+          rule: none
+          items:
+            - es: "Se quedó solo en el tercer piso."
+              ru: "Он остался один на третьем этаже."
+              extra: ["volvió"]
+
+  - id: escucha_retrato
+    kind: practice
+    supplemental: true
+    title: "На слух · Перемены и дружба"
+    goal: "узнать на слух слова о переменах и дружбе"
+    version: 2
+    allow: [taza, el, las, la, a, falso, de, en, un, tiene, fondo, es, ser, "fías"]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Te aprecio, pero me voy."
+              options: "Я тебя ценю, но ухожу. | Я хочу покраситься. | Здравствуйте, что желаете?"
+              explain: "Te aprecio, pero me voy. — Я тебя ценю, но ухожу."
+              noaudio:
+                q: "Что значит «Te aprecio, pero me voy»?"
+                options: "Я тебя ценю, но ухожу. | Я хочу покраситься. | Здравствуйте, что желаете?"
+            - say: "Hay pintalabios en la taza."
+              options: "На чашке помада. | Я тебя ценю, но ухожу. | Я хочу покраситься."
+              explain: "Hay pintalabios en la taza. — На чашке помада."
+              noaudio:
+                q: "Что значит «Hay pintalabios en la taza»?"
+                options: "На чашке помада. | Я тебя ценю, но ухожу. | Я хочу покраситься."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Mi gato tiene personalidad."
+              q: "Mi gato tiene ___."
+              a: personalidad
+              format: "одно слово"
+              noaudio:
+                q: "У моего кота есть характер. Mi gato tiene ___."
+                a: personalidad
+                format: "одно слово"
+              explain: "Mi gato tiene personalidad. — У моего кота есть характер."
+            - say: "Buenas, ¿qué va a ser?"
+              q: "Buenas, ___"
+              a: "¿qué va a ser?"
+              format: "выражение: 4 слова"
+              noaudio:
+                q: "Здравствуйте, что желаете? Buenas, ___"
+                a: "¿qué va a ser?"
+                format: "выражение: 4 слова"
+              explain: "Buenas, ¿qué va a ser? — Здравствуйте, что желаете?"
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "¿Verdadero o falso?"
+              q: "Какое слово прозвучало?"
+              options: "Verdadero | barbería | En el fondo"
+              noaudio:
+                q: "Верно или неверно? ¿___ o falso?"
+                options: "Verdadero | barbería | En el fondo"
+              explain: "¿Verdadero o falso? — Верно или неверно?"
+            - say: "Me gusta tu nuevo peinado."
+              q: "Какое слово прозвучало?"
+              options: "peinado | amistoso | Te fías de"
+              noaudio:
+                q: "Мне нравится твоя новая причёска. Me gusta tu nuevo ___."
+                options: "peinado | amistoso | Te fías de"
+              explain: "Me gusta tu nuevo peinado. — Мне нравится твоя новая причёска."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "¿Te fías de mí?"
+              options: "Ты мне доверяешь? | На чашке помада. | Верно или неверно?"
+              explain: "¿Te fías de mí? — Ты мне доверяешь?"
+              noaudio:
+                q: "Что значит «¿Te fías de mí?»?"
+                options: "Ты мне доверяешь? | На чашке помада. | Верно или неверно?"
+            - say: "Me habló en tono amistoso."
+              options: "Он говорил со мной дружески. | Барберия закрывается в два. | У моего кота есть характер."
+              explain: "Me habló en tono amistoso. — Он говорил со мной дружески."
+              noaudio:
+                q: "Что значит «Me habló en tono amistoso»?"
+                options: "Он говорил со мной дружески. | Барберия закрывается в два. | У моего кота есть характер."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "La barbería cierra a las dos."
+              q: "La ___ cierra a las dos."
+              a: "barbería"
+              format: "одно слово"
+              noaudio:
+                q: "Барберия закрывается в два. La ___ cierra a las dos."
+                a: "barbería"
+                format: "одно слово"
+              explain: "La barbería cierra a las dos. — Барберия закрывается в два."
+            - say: "Empieza una nueva etapa."
+              q: "Empieza una nueva ___."
+              a: etapa
+              format: "одно слово"
+              noaudio:
+                q: "Начинается новый этап. Empieza una nueva ___."
+                a: etapa
+                format: "одно слово"
+              explain: "Empieza una nueva etapa. — Начинается новый этап."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Un amigo verdadero."
+              a: "Un amigo verdadero"
+              explain: "Un amigo verdadero. — Настоящий друг."
+              noaudio:
+                q: "Напишите по-испански: «Настоящий друг»."
+                a: "Un amigo verdadero"
+            - say: "En el fondo es bueno."
+              a: "En el fondo es bueno"
+              explain: "En el fondo es bueno. — В глубине души он добрый."
+              noaudio:
+                q: "Напишите по-испански: «В глубине души он добрый»."
+                a: "En el fondo es bueno"
+
+  - id: escribe
+    kind: practice
+    title: "Entonces y ahora"
+    goal: "описать человека тогда и теперь"
+    version: 2
+    allow: ["público", barba, serio, seria, "atrás", moto, gafas, entonces, plan, golpe, impaciente, el, la, a, vez, parece, "tenía", tiene, era, es, fue, ser, siendo]
+    blocks:
+      - "Хороший портрет — это не список прилагательных, а две сцены: одна тогда, одна теперь."
+      - table:
+          id: portret_plan
+          title: "План портрета"
+          rows:
+            - ["тогда", "De joven era flaco, hablador y muy torpe."]
+            - ["сцена", "Una vez perdió un zapato bailando."]
+            - ["что случилось", "Se hizo médico y se volvió serio."]
+            - ["теперь", "Ahora parece más joven de lo que es."]
+            - ["что не изменилось", "En el fondo sigue siendo el mismo."]
+      - choose:
+          title: "Как точнее?"
+          skill: hacerse_volverse
+          rule: portret_plan
+          items:
+            - q: "Она стала учительницей."
+              options: "Se hizo profesora. | Se puso profesora. | Se quedó profesora."
+              explain: "Профессия → hacerse."
+            - q: "Он стал серьёзнее. (характер)"
+              options: "Se volvió más serio. | Se quedó más serio de. | Llegó más serio."
+              explain: "Характер → volverse."
+      - write:
+          title: "Допишите"
+          skill: ponerse_quedarse
+          rule: portret_plan
+          format: "1–2 слова"
+          items:
+            - q: "Cuando nació su hija, ___ sin dormir un año."
+              a: "se quedó"
+              explain: "Остался → se quedó."
+            - q: "Todavía ___ rojo cuando habla en público. (se…)"
+              a: "se pone"
+              explain: "Краснеет → se pone."
+      - build:
+          title: "Соберите фразу"
+          skill: caracter_b1
+          rule: none
+          items:
+            - es: "En el fondo sigue siendo un niño."
+              ru: "В глубине души он всё ещё ребёнок."
+              extra: [estar]
+      - compose:
+          title: "Ваш портрет"
+          skill: [ponerse_quedarse, hacerse_volverse, caracter_b1]
+          rule: none
+          items:
+            - q: "Опишите человека, который изменился (или вас), 80–110 слов: каким был внешне и по характеру · одна сцена из прошлого · что его изменило и каким он стал · какой он теперь · что осталось прежним."
+              format: "Cuando lo conocí, era…"
+              words: [55, 170]
+              sentences: 6
+              checks:
+                - label: "тогда"
+                  re: "\\b(era|tenia|llevaba|parecia|hablaba)\\b"
+                - label: "стал"
+                  re: "\\b(se hizo|se volvio|se puso|se quedo|se convirtio|llego a ser|se ha vuelto|se ha hecho|me hice|me volvi|me quede|me puse)\\b(.|\\n)*\\b(se hizo|se volvio|se puso|se quedo|se convirtio|llego a ser|se ha vuelto|se ha hecho|me hice|me volvi|me quede|me puse)\\b"
+                - label: "внешность"
+                  any: [pelo, cabello, flaco, flaca, grueso, estatura, ojos, barba, peinado, alto, alta, bajo, baja, joven, gafas, atractivo, atractiva]
+                - label: "характер"
+                  any:
+                    - vago
+                    - vaga
+                    - hablador
+                    - habladora
+                    - callado
+                    - callada
+                    - majo
+                    - maja
+                    - torpe
+                    - despistado
+                    - despistada
+                    - sensible
+                    - impaciente
+                    - paciencia
+                    - modesto
+                    - serio
+                    - seria
+                    - tolerante
+                    - independiente
+                    - comunicativo
+                    - comunicativa
+                - label: "теперь"
+                  any: [ahora, hoy, "todavía", sigue, fondo]
+              sample: "Cuando conocí a mi amigo Luis, no tenía más que dieciocho años y una barba de tres pelos. Era hablador, vago y muy despistado: una vez fue a un examen en otra ciudad. Todos nos reímos y él se puso rojo. Luego se quedó sin trabajo, vendió la moto y abrió una barbería. Se volvió más serio y se hizo mayor de golpe. Ahora tiene la barba larga y tres empleados. Pero en el fondo es el mismo: el sábado me cortó el pelo y se olvidó de la parte de atrás."
+              sample_ru: "Когда я познакомился со своим другом Луисом, ему было всего восемнадцать, и борода у него была в три волоска. Он был болтливый, ленивый и очень рассеянный: однажды поехал на экзамен в другой город. Все смеялись, а он покраснел. Потом он остался без работы, продал мотоцикл и открыл барберию. Стал серьёзнее и разом повзрослел. Теперь у него длинная борода и трое подчинённых. Но по сути он прежний: в субботу постриг меня и забыл про затылок."
+
+  - id: drill
+    kind: practice
+    title: "Cuatro maneras de cambiar"
+    goal: "выбрать из четырёх «стал»"
+    version: 2
+    allow:
+      - fama
+      - insoportable
+      - pescador
+      - paciente
+      - barberos
+      - noticia
+      - "convirtió"
+      - impaciente
+      - la
+      - a
+      - de
+      - en
+      - con
+      - los
+      - des
+      - hizo
+      - hicieron
+      - quedarse
+      - al
+      - estar
+      - "está"
+      - ponerse
+      - puso
+      - que
+      - es
+      - ser
+      - convertido
+      - convertirse
+      - fiarse
+      - "fío"
+    blocks:
+      - review:
+          title: "Вспомним"
+          skills: [dijo_que, dijo_futuro, pregunto_si]
+          n: 3
+      - choose:
+          title: "Выберите"
+          skill: ponerse_quedarse
+          rule: none
+          items:
+            - q: "Al oír la noticia, ___ muy contenta."
+              options: "se puso | se hizo | se volvió"
+              explain: "Настроение → se puso."
+            - q: "Vendieron la casa y ___ sin nada."
+              options: "se quedaron | se pusieron | se hicieron"
+              explain: "Остались → se quedaron."
+      - choose:
+          title: "Выберите"
+          skill: hacerse_volverse
+          rule: none
+          items:
+            - q: "Con la fama ___ insoportable."
+              options: "se volvió | se puso de | se quedó"
+              explain: "Характер → se volvió."
+            - q: "Mi abuelo ___ pescador a los quince años."
+              options: "se hizo | se puso | se volvió de"
+              explain: "Профессия → se hizo."
+      - choose:
+          title: "Ser или estar?"
+          skill: ser_estar_b1
+          rule: none
+          items:
+            - q: "No molestes al niño: ___ malo."
+              options: "está | es"
+              explain: "Болеет → está."
+      - write:
+          title: "Скажите наоборот"
+          skill: prefijos_neg
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "paciente → ___"
+              a: impaciente
+              explain: "Im- перед p."
+            - q: "organizado → ___"
+              a: desorganizado
+              explain: "Des-."
+      - choose:
+          title: "Послушайте"
+          skill: caracter_b1
+          rule: none
+          items:
+            - say: "No me fío de los barberos."
+              options: "Я не доверяю парикмахерам. | Мне не платят парикмахеры. | Я не хожу к парикмахеру."
+              explain: "Fiarse de — доверять."
+              noaudio:
+                q: "Что значит «No me fío de los barberos»?"
+                options: "Я не доверяю парикмахерам. | Мне не платят парикмахеры. | Я не хожу к парикмахеру."
+      - write:
+          title: "По-испански"
+          skill: hacerse_volverse
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Он стал моим лучшим другом."
+              a: "Se convirtió en mi mejor amigo | Se ha convertido en mi mejor amigo | Se hizo mi mejor amigo"
+              explain: "Convertirse en."
+      - build:
+          title: "Соберите фразу"
+          skill: ponerse_quedarse
+          rule: none
+          items:
+            - es: "Me quedé dormido viendo la película."
+              ru: "Я уснул, пока смотрел фильм."
+              extra: [puse]
+
+  - id: repaso_4
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · над · ветка"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [el, las, la, a, gafas, de, en, maravilla, un, al, que, es, gol, fue, por]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "El desayuno es una maravilla."
+              options: "Завтрак — просто чудо. | Это был невероятный гол. | Слишком много рекламы."
+              explain: "El desayuno es una maravilla. — Завтрак — просто чудо."
+              noaudio:
+                q: "Что значит «El desayuno es una maravilla»?"
+                options: "Завтрак — просто чудо. | Это был невероятный гол. | Слишком много рекламы."
+            - say: "Hay demasiada publicidad."
+              options: "Слишком много рекламы. | Это был невероятный гол. | Тюлени спят на пляже."
+              explain: "Hay demasiada publicidad. — Слишком много рекламы."
+              noaudio:
+                q: "Что значит «Hay demasiada publicidad»?"
+                options: "Слишком много рекламы. | Это был невероятный гол. | Тюлени спят на пляже."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Сообщаем вам, что вы выиграли. Le ___ que ha ganado."
+              a: comunicamos
+              format: "одно слово, начинается на «c…»"
+              explain: "Le comunicamos que ha ganado. — Сообщаем вам, что вы выиграли."
+            - q: "Это был невероятный гол. Fue un gol ___."
+              a: "espectacular | increíble"
+              format: "одно слово, начинается на «e…»"
+              explain: "Fue un gol espectacular. — Это был невероятный гол."
+            - q: "Сломалась ветка. Se rompió una ___."
+              a: rama
+              format: "одно слово, начинается на «r…»"
+              explain: "Se rompió una rama. — Сломалась ветка."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Me miró por encima de las gafas."
+              ru: "Он посмотрел на меня поверх очков."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Мы поднялись на вершину в двенадцать. Subimos al ___ a las doce."
+              a: pico
+              format: "одно слово, начинается на «p…»"
+              explain: "Subimos al pico a las doce. — Мы поднялись на вершину в двенадцать."
+            - q: "Не хватает запятой. Falta una ___."
+              a: coma
+              format: "одно слово, начинается на «c…»"
+              explain: "Falta una coma. — Не хватает запятой."
+            - q: "Пришла посылка. Ha llegado un ___."
+              a: "paquete postal"
+              format: "выражение: 2 слова, начинается на «p…»"
+              explain: "Ha llegado un paquete postal. — Пришла посылка."
+            - q: "Тюлени спят на пляже. Las ___ duermen en la playa."
+              a: focas
+              format: "одно слово, начинается на «f…»"
+              explain: "Las focas duermen en la playa. — Тюлени спят на пляже."
+
+  - id: mision
+    kind: practice
+    title: "Veinte años después"
+    goal: "узнать старого друга и описать его"
+    version: 2
+    allow:
+      - calvo
+      - piloto
+      - responsable
+      - "fermín"
+      - hombros
+      - volado
+      - barba
+      - gafas
+      - "rápido"
+      - calvos
+      - serio
+      - el
+      - la
+      - a
+      - de
+      - en
+      - con
+      - hasta
+      - los
+      - hecho
+      - hizo
+      - hice
+      - quedo
+      - cierto
+      - "tenía"
+      - pelo
+      - puso
+      - fondo
+      - que
+      - lo
+      - "estás"
+      - "corazón"
+      - es
+      - ser
+      - soy
+      - era
+      - chat
+      - majo
+      - por
+      - parece
+      - pareces
+      - "tenías"
+      - eras
+      - eres
+      - "abrazó"
+    blocks:
+      - mission:
+          id: encuentro
+          title: "Встреча выпускников"
+          text: "Двадцать лет спустя вы пришли на встречу выпускников. К вам подходит незнакомый лысый мужчина и обнимает. Постарайтесь его вспомнить — и вежливо сказать, как он изменился."
+      - chat:
+          id: companero_clase
+          title: "Незнакомец с вашего курса"
+          with: "Vecino"
+          skill: aspecto_b1
+          turns:
+            - say: "¡No me lo creo! ¡Estás igual! | Глазам не верю! Ты совсем не изменился!"
+              task: "Ответьте вежливо и скажите, что он выглядит моложе своих лет."
+              compose:
+                format: ""
+                words: [4, 30]
+                checks:
+                  - label: "комплимент"
+                    re: "\\b(pareces|parece) mas joven\\b|\\bte veo (muy )?bien\\b|\\bestas (muy )?(bien|igual|guapo)\\b"
+                sample: "¡Hola! ¡Pareces más joven de lo que eres!"
+                sample_ru: "Привет! Ты выглядишь моложе своих лет!"
+            - say: "¿No me reconoces? ¡Me quedé calvo! | Не узнаёшь? Я облысел!"
+              task: "Скажите, что помните его с длинными волосами."
+              choose: "Es que tenías el cabello largo. | Es que tenías la manicura larga. | Es que eras de cabello rápido."
+              explain: "El cabello — волосы."
+            - say: "¡Hasta los hombros! ¿Y te acuerdas de cómo era yo? | До плеч! А помнишь, каким я был?"
+              task: "Скажите: ты был очень рассеянным."
+              write: "Eras muy despistado | Tú eras muy despistado | Eras muy distraído | Eras despistado"
+              format: "Despistado — рассеянный."
+            - say: "¡Es verdad! Ahora soy piloto. | Точно! Теперь я пилот."
+              build: "¿Cómo que te has hecho piloto?"
+              ru: "Как это ты стал пилотом?"
+              extra: [puesto]
+            - say: "Con el tiempo uno se vuelve responsable. ¿Y tú? ¿Has cambiado? | Со временем становишься ответственным. А ты? Изменился?"
+              task: "Скажите, что в вас изменилось и что нет."
+              compose:
+                format: ""
+                words: [6, 40]
+                checks:
+                  - label: "изменение"
+                    re: "\\b(me he vuelto|me volvi|me he hecho|me hice|me he quedado|me quede|he cambiado|ya no)\\b"
+                  - label: "прежнее"
+                    any: [sigo, fondo, "todavía", igual, mismo, misma, siempre]
+                sample: "Me he vuelto más tranquilo, pero en el fondo sigo igual de vago."
+                sample_ru: "Я стал спокойнее, но в глубине души всё такой же ленивый."
+            - say: "¡Ese es mi amigo! Oye… ¿cómo te llamabas? | Узнаю друга! Слушай… а как тебя звали?"
+      - compose:
+          title: "Сообщение в чат курса"
+          free: true
+          skill: [hacerse_volverse, caracter_b1, aspecto_b1]
+          rule: none
+          items:
+            - q: "Напишите в чат тем, кто не пришёл, 60–90 слов: кого вы встретили · как он выглядел раньше и как теперь · кем он стал · каким стал по характеру · что в нём не изменилось."
+              format: "¡Hola a todos! ¿Os acordáis de…?"
+              words: [40, 145]
+              sentences: 5
+              checks:
+                - label: "стал"
+                  re: "\\b(se hizo|se volvio|se puso|se quedo|se convirtio|llego a ser|se ha vuelto|se ha hecho|se ha quedado)\\b"
+                - label: "раньше"
+                  re: "\\b(era|tenia|llevaba|parecia)\\b"
+                - label: "внешность"
+                  any: [pelo, cabello, calvo, flaco, grueso, barba, ojos, gafas, peinado, joven, estatura, atractivo]
+                - label: "характер"
+                  any: [despistado, vago, hablador, callado, majo, torpe, serio, responsable, irresponsable, organizado, desorganizado, tranquilo, "corazón"]
+                - label: "прежнее"
+                  any: [sigue, fondo, "todavía", igual, mismo]
+              sample: "¡Hola a todos! ¿Os acordáis de Fermín, el que tenía el pelo hasta los hombros y llegaba siempre a otra clase? Se quedó calvo y se hizo piloto. Sí, piloto. Era flaco y ahora es más grueso, pero parece más joven de lo que es. Se ha vuelto muy organizado: lleva tres relojes. En el fondo sigue igual de majo y de despistado. Me abrazó diez minutos y me llamó Carlos. Yo no me llamo Carlos. Por cierto, ¿alguien ha volado con él?"
+              sample_ru: "Всем привет! Помните Фермина, у которого волосы были до плеч и который вечно приходил не на ту пару? Он облысел и стал пилотом. Да, пилотом. Он был тощим, теперь потолще, но выглядит моложе своих лет. Стал очень организованным: носит трое часов. А по сути всё такой же славный и рассеянный. Обнимал меня десять минут и называл Карлосом. Меня зовут не Карлос. Кстати, кто-нибудь с ним летал?"
+
+  - id: quiz
+    kind: quiz
+    title: "Тест: ¡Cómo has cambiado!"
+    goal: "проверить цели темы: перемены, внешность, характер"
+    version: 2
+    check: soft
+    allow:
+      - rubio
+      - abogada
+      - justo
+      - lista
+      - preparada
+      - listo
+      - rico
+      - rica
+      - in
+      - impaciente
+      - el
+      - la
+      - a
+      - de
+      - en
+      - con
+      - hecho
+      - hizo
+      - paella
+      - quedarse
+      - un
+      - pelo
+      - estar
+      - "está"
+      - ponerse
+      - puso
+      - fondo
+      - "estás"
+      - es
+      - ser
+      - paciencia
+      - majo
+      - acostumbras
+      - convierte
+      - "fía"
+      - "fías"
+    blocks:
+      - "Это тест по теме «¡Cómo has cambiado!»: пятнадцать заданий."
+      - cando:
+          - "сказать «стал» четырьмя способами: ponerse, quedarse, hacerse, volverse"
+          - "различить es listo и está listo"
+          - "описать внешность и характер"
+          - "объясниться в парикмахерской"
+      - write:
+          title: "Диктант"
+          skill: ponerse_quedarse
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Se puso rojo y se quedó callado."
+              a: "Se puso rojo y se quedó callado"
+              explain: "Se puso rojo y se quedó callado. — Он покраснел и замолчал."
+              noaudio:
+                q: "Напишите по-испански: «Он покраснел и замолчал»."
+                a: "Se puso rojo y se quedó callado"
+      - choose:
+          title: "Послушайте"
+          rule: none
+          items:
+            - say: "Se ha vuelto muy impaciente."
+              options: "Он стал очень нетерпеливым. | Он вернулся очень уставшим. | Он очень терпелив."
+              explain: "Volverse — характер."
+              noaudio:
+                q: "Что значит «Se ha vuelto muy impaciente»?"
+                options: "Он стал очень нетерпеливым. | Он вернулся очень уставшим. | Он очень терпелив."
+              skill: hacerse_volverse
+            - say: "La paella está rica."
+              options: "Паэлья вкусная. | Паэлья дорогая. | Паэлья готова."
+              explain: "Estar rico."
+              noaudio:
+                q: "Что значит «La paella está rica»?"
+                options: "Паэлья вкусная. | Паэлья дорогая. | Паэлья готова."
+              skill: ser_estar_b1
+            - say: "Es muy majo, pero torpe."
+              options: "Он славный, но неуклюжий. | Он славный, но ленивый. | Он красивый, но скучный."
+              explain: "Majo, torpe."
+              noaudio:
+                q: "Что значит «Es muy majo, pero torpe»?"
+                options: "Он славный, но неуклюжий. | Он славный, но ленивый. | Он красивый, но скучный."
+              skill: caracter_b1
+      - write:
+          title: "Выберите «стал»"
+          rule: none
+          format: "1–2 слова"
+          items:
+            - q: "Mi prima ___ abogada."
+              a: "se hizo | se ha hecho"
+              explain: "Профессия → se hizo."
+              skill: hacerse_volverse
+            - q: "Leyó la carta y ___ triste."
+              a: "se puso"
+              explain: "Настроение → se puso."
+              skill: ponerse_quedarse
+            - q: "justo → ___"
+              a: injusto
+              explain: "In- → injusto."
+              skill: prefijos_neg
+      - write:
+          title: "Скажите по-испански"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Я остался без денег."
+              a: "Me quedé sin dinero | Me he quedado sin dinero"
+              explain: "Quedarse sin."
+              skill: ponerse_quedarse
+            - q: "Ты готова?"
+              a: "¿Estás lista? | ¿Estás preparada?"
+              explain: "Estar lista."
+              skill: ser_estar_b1
+      - build:
+          title: "Соберите фразу"
+          skill: aspecto_b1
+          rule: none
+          items:
+            - es: "Me gusta mucho tu nuevo peinado."
+              ru: "Мне очень нравится твоя новая причёска."
+              extra: [nueva]
+    quiz:
+      - q: "No quiere trabajar: es un ___."
+        options: "vago | majo | modesto"
+        explain: "Лентяй."
+        skill: caracter_b1
+      - q: "Con ese ruido se me acaba la ___."
+        options: "paciencia | cualidad | etapa"
+        explain: "Терпение."
+        skill: caracter_b1
+      - q: "Se ___ el pelo de rubio."
+        options: "tiñe | fía | convierte"
+        explain: "Красит."
+        skill: aspecto_b1
+      - q: "¿Te ___ de él? — No, miente mucho."
+        options: "fías | acostumbras | transformas"
+        explain: "Доверяешь."
+        skill: caracter_b1
+      - q: "En el ___ es buena persona."
+        options: "fondo | tiempo | cabello"
+        explain: "В глубине души."
+        skill: caracter_b1

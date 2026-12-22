@@ -1,0 +1,2129 @@
+id: que_tiempo_hara
+number: 45
+level: B1
+title: "¿Qué tiempo hará? — погода и стихия"
+goals:
+  - "понять прогноз погоды и рассказать, что будет завтра"
+  - "предсказать и пообещать: lloverá, te llamaré"
+  - "поставить условие: si hace sol, iremos a la playa"
+  - "рассказать о стихийном бедствии: hubo una tormenta, no había luz"
+
+# План B1, тема 45: futuro simple (A2-15), si + настоящее → будущее (A2-16), hubo / había / habrá (A2-18).
+# Сюжет: Ирина и Диего едут в Галисию, а прогноз меняется каждый час. Тексты: радио, ночь без света.
+# Карта экранов: docs/site_slide_maps/45_que_tiempo_hara.md
+lessons:
+  - id: galicia
+    kind: dialogue
+    title: "¿Lloverá en Galicia?"
+    goal: "понять спор о прогнозе погоды"
+    version: 2
+    unlocks: [future]
+    vocab:
+      - "🎲 la probabilidad [пробабилида́д] — вероятность :: Hay mucha probabilidad de lluvia. — Вероятность дождя высокая."
+      - "🌤 despejado/a [дэспэха́до, дэспэха́да] — ясный, безоблачный :: Hoy el cielo está despejado. — Сегодня небо ясное."
+      - "📅 mañana será martes [манья́на сэра́ ма́ртэс] — завтра будет вторник :: Hoy es lunes y mañana será martes. — Сегодня понедельник, а завтра будет вторник."
+    blocks:
+      - "Через три дня Ирина и Диего едут в Галисию. Диего смотрит прогноз каждый час. Послушайте разговор без текста."
+      - dialogue:
+          id: pronostico
+          hidden: true
+          lines:
+            - "Diego: Irina, mira: el sábado lloverá en Galicia. | Ирина, смотри: в субботу в Галисии будет дождь."
+            - "Irina: Esta mañana has dicho que hará sol. | Утром ты сказал, что будет солнечно."
+            - "Diego: Eso era a las ocho. Ahora son las once. | Это было в восемь. А сейчас одиннадцать."
+            - "Irina: En Galicia siempre llueve un poco. Llevaremos el paraguas y ya está. | В Галисии всегда немного льёт. Возьмём зонт, и всё."
+            - "Diego: Pero también habrá mucho viento. La probabilidad es del ochenta por ciento. | Но будет ещё и сильный ветер. Вероятность — восемьдесят процентов."
+            - "Irina: Diego, ya tenemos los billetes. Si llueve, iremos a un museo. | Диего, билеты уже куплены. Если пойдёт дождь, сходим в музей."
+            - "Diego: ¿Y si hace mal tiempo todo el fin de semana? | А если все выходные будет плохая погода?"
+            - "Irina: Comeremos marisco todo el fin de semana. | Будем все выходные есть морепродукты."
+            - "Diego: Espera… Ahora dice que el domingo el cielo estará despejado. | Постой… Теперь пишут, что в воскресенье небо будет ясным."
+            - "Irina: ¿Ves? Apaga el móvil. Mañana será otro día. | Вот видишь? Выключи телефон. Завтра будет новый день."
+      - choose:
+          title: "О чём они спорят?"
+          source: pronostico
+          items:
+            - q: "¿Qué miedo tiene Diego?"
+              options: "Tiene miedo del mal tiempo. | No quiere comer marisco. | Ha perdido los billetes."
+              explain: "El sábado lloverá en Galicia… también habrá mucho viento."
+            - q: "¿Qué quiere hacer Irina si llueve?"
+              options: "Visitar un museo. | Volver a Madrid. | Cambiar los billetes."
+              explain: "Si llueve, iremos a un museo."
+            - q: "¿Qué dice el móvil al final?"
+              options: "Que el domingo hará buen tiempo. | Que lloverá el domingo. | Que habrá viento el domingo."
+              explain: "Утром обещали дождь, а теперь — ясное воскресенье: «¿Ves?»"
+      - learn: ["la probabilidad", "despejado/a", "mañana será martes"]
+      - match:
+          title: "Соедините пары"
+          free: true
+          rule: none
+          pairs: ["la probabilidad — вероятность", "despejado/a — ясный, безоблачный", "mañana será martes — завтра будет вторник"]
+      - text:
+          id: notice
+          slide: new
+          text: "Чтобы сказать, что будет, Диего не всегда берёт _va a llover_. У испанского есть и будущее в одно слово: **llover**á, **estar**á, **comer**emos — окончание прибавляется прямо к инфинитиву."
+      - choose:
+          title: "О чём речь: было или будет?"
+          free: true
+          rule: notice
+          items:
+            - say: "El sábado lloverá en el norte."
+              options: "Будет дождь. | Был дождь. | Идёт дождь."
+              explain: "Lloverá — будущее."
+              noaudio:
+                q: "Что значит «El sábado lloverá en el norte»?"
+                options: "Будет дождь. | Был дождь. | Идёт дождь."
+            - say: "El sábado llovió en el norte."
+              options: "Был дождь. | Будет дождь. | Идёт дождь."
+              explain: "Llovió — прошедшее."
+              noaudio:
+                q: "Что значит «El sábado llovió en el norte»?"
+                options: "Был дождь. | Будет дождь. | Идёт дождь."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Вероятность снега очень низкая. La ___ de nieve es muy baja."
+              a: probabilidad
+              format: "одно слово"
+              explain: "La probabilidad de nieve es muy baja. — Вероятность снега очень низкая."
+            - q: "Завтра нас ждёт ясная ночь. Mañana tendremos una noche ___."
+              a: despejada
+              format: "одно слово"
+              explain: "Mañana tendremos una noche despejada. — Завтра нас ждёт ясная ночь."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Hoy es lunes y mañana será martes."
+              ru: "Сегодня понедельник, а завтра будет вторник."
+
+  - id: futuro
+    kind: grammar
+    title: "Lloverá, tendremos, habrá"
+    goal: "сказать, что произойдёт"
+    version: 2
+    blocks:
+      - conjugation:
+          id: viajar_f
+          verb: viajar
+          title: "Будущее: инфинитив + окончание"
+          forms: ["viajaré", "viajarás", "viajará", viajaremos, "viajaréis", "viajarán"]
+      - note:
+          id: igual
+          text: "Окончания одни для всех глаголов: _hablar**é**, comer**é**, vivir**é**_. Ударение стоит на окончании, поэтому нужна тильда — везде, кроме _-emos_: _viajar**emos**_."
+      - choose:
+          title: "Кто это сделает?"
+          skill: futuro
+          rule: viajar_f
+          items:
+            - q: "«Llegaremos a las ocho»."
+              options: "Мы приедем. | Они приедут. | Вы приедете."
+              explain: "-emos — nosotros."
+            - q: "«¿Comerás con nosotros?»"
+              options: "Ты поешь. | Он поест. | Я поем."
+              explain: "-ás — tú."
+            - q: "«Mis padres lo pagarán todo»."
+              options: "Они заплатят. | Я заплачу. | Он заплатит."
+              explain: "-án — ellos."
+      - write:
+          title: "Поставьте в будущее"
+          skill: futuro
+          rule: viajar_f
+          format: "одно слово"
+          items:
+            - q: "Mañana (llamar, yo) ___ al hotel."
+              a: "llamaré"
+              explain: "Yo → -é."
+              mistakes:
+                llamare: "Ударение на окончании: llamar**é**."
+            - q: "Esta noche (nevar) ___ en la montaña."
+              a: "nevará"
+              explain: "Безличное: 3-е лицо, nevará."
+              mistakes:
+                nieva: "Nieva — «идёт снег» сейчас. Инфинитив + окончание: **nevará**."
+            - q: "En Galicia (comer, nosotros) ___ marisco."
+              a: comeremos
+              explain: "Nosotros → -emos, без тильды."
+      - table:
+          id: irregulares
+          slide: new
+          title: "Одиннадцать глаголов меняют основу"
+          rows:
+            - ["tener, poner, salir, venir", "**tendr**é, **pondr**é, **saldr**é, **vendr**é"]
+            - ["poder, saber, haber, querer", "**podr**é, **sabr**é, **habr**é, **querr**é"]
+            - ["hacer, decir", "**har**é, **dir**é"]
+            - [valer, "**valdr**á"]
+      - choose:
+          title: "Выберите форму"
+          skill: futuro
+          rule: irregulares
+          items:
+            - q: "Mañana ___ mucho frío."
+              options: "hará | hacerá | hizo"
+              explain: "Hacer → har-."
+            - q: "¿A qué hora ___ vosotros?"
+              options: "saldréis | saliréis | saldrán"
+              explain: "Salir → saldr-: saldréis."
+            - q: "No ___ tiempo de ver la catedral."
+              options: "tendremos | teneremos | tendramos"
+              explain: "Tener → tendr-."
+      - write:
+          title: "Вставьте глагол"
+          skill: futuro
+          rule: irregulares
+          format: "одно слово"
+          items:
+            - q: "El lunes (haber) ___ tormentas en el norte."
+              a: "habrá"
+              explain: "Haber → habrá: одна форма и для многих гроз."
+              mistakes:
+                habrán: "О наличии — всегда ед. ч.: **habrá** tormentas."
+            - q: "Te lo (decir, yo) ___ mañana."
+              a: "diré"
+              explain: "Decir → dir-."
+            - q: "Mis amigos (venir) ___ el domingo."
+              a: "vendrán"
+              explain: "Venir → vendr-."
+      - compare:
+          id: voy_ire
+          title: "Два способа сказать о будущем"
+          slide: new
+          cards:
+            - head: "voy a llamar"
+              say: false
+              label: "решено, вот-вот"
+              tone: blue
+              ex: ["**Voy a llamar** al hotel. — Сейчас позвоню в отель."]
+            - head: "llamaré"
+              say: false
+              label: "прогноз, обещание"
+              tone: sun
+              ex:
+                - "No te preocupes: **llamaré** mañana. — Не волнуйся: я завтра позвоню."
+      - choose:
+          title: "Что сказать?"
+          skill: futuro
+          rule: voy_ire
+          items:
+            - lines: ["Olga: ¿Me escribirás desde Galicia?"]
+              q: "Пообещайте."
+              options: "Sí, te escribiré todos los días. | Sí, te escribía todos los días. | Sí, te he escrito."
+              explain: "Обещание — futuro."
+      - build:
+          title: "Соберите фразу"
+          skill: futuro
+          rule: irregulares
+          items:
+            - es: "Mañana hará sol en toda España."
+              ru: "Завтра во всей Испании будет солнечно."
+              extra: [hace]
+      - compose:
+          title: "Через десять лет"
+          skill: futuro
+          rule: viajar_f
+          items:
+            - q: "Что изменится в вашей жизни через десять лет? Напишите три предсказания."
+              format: "Dentro de diez años…"
+              words: [8, 50]
+              sentences: 2
+              checks:
+                - label: "глагол в будущем"
+                  re: "\\b\\w+(are|ere|ire|dre|bre|ara|era|ira|dra|bra|aremos|eremos|iremos|dremos|bremos|aran|eran|iran|dran|bran|hare|hara|haremos|dire|dira)\\b"
+              sample: "Dentro de diez años viviré cerca del mar. Tendré un perro enorme. Hablaré español de maravilla."
+              sample_ru: "Через десять лет я буду жить у моря. У меня будет огромная собака. Я буду прекрасно говорить по-испански."
+
+  - id: vocab_cielo
+    kind: vocab
+    title: "El cielo de esta tarde"
+    goal: "рассказать, как меняется небо"
+    version: 2
+    vocab:
+      - "☁️ nublarse [нубла́рсэ] — заволакиваться тучами :: El cielo se está nublando. — Небо заволакивает."
+      - "🌫 cubierto/a [кубье́рто, кубье́рта] — затянутый тучами; покрытый :: El cielo está cubierto. — Небо затянуто."
+      - "🌥 aclararse [аклара́рсэ] — проясняться :: El cielo se aclara poco a poco. — Небо понемногу проясняется."
+      - "🧹 despejarse [дэспэха́рсэ] — проясняться, расчищаться :: Por la tarde el cielo se despejará. — К вечеру небо расчистится."
+      - "🌈 el arco iris [а́рко и́рис] — радуга :: ¡Mira, un arco iris! — Смотри, радуга!"
+      - "🌳 la sombra [со́мбра] — тень :: Vamos a la sombra, hace calor. — Пойдём в тень, жарко."
+      - "✨ brillar [брийа́р] — сиять, блестеть :: El sol brilla sobre el mar. — Солнце сияет над морем."
+      - "😎 ¡Vaya tiempo tan bueno! [ба́йа тье́мпо тан буэ́но] — Какая чудесная погода! :: ¡Vaya tiempo tan bueno! ¿Vamos al parque? — Какая чудесная погода! Идём в парк?"
+    blocks:
+      - "Диего снимает небо из окна и подписывает каждую фотографию."
+      - learn: [nublarse, "cubierto/a", aclararse, despejarse]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs:
+            - "nublarse — заволакиваться тучами"
+            - "cubierto/a — затянутый тучами; покрытый"
+            - "aclararse — проясняться"
+            - "despejarse — проясняться, расчищаться"
+      - learn: ["el arco iris", "la sombra", brillar, "¡Vaya tiempo tan bueno!"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Después de la lluvia salió el ___. — После дождя появилась радуга."
+              options: "arco iris | sombra | cubierto"
+              explain: "el arco iris — радуга."
+            - q: "Dejé el coche a la ___. — Я оставил машину в тени."
+              options: "sombra | arco iris | se ha despejado"
+              explain: "la sombra — тень."
+            - q: "Esta noche las estrellas ___ mucho. — Этой ночью звёзды ярко блестят."
+              options: "brillan | se aclara | se nublará"
+              explain: "brillar — сиять, блестеть."
+            - q: "___ hace hoy! — Какая чудесная сегодня погода!"
+              options: "¡Vaya tiempo tan bueno | sombra | brillan"
+              explain: "¡Vaya tiempo tan bueno! — Какая чудесная погода!."
+      - reading:
+          id: ventana
+          title: "Fotos desde mi ventana"
+          text: |
+            **9:00.** El cielo está **cubierto** y no hay ni una **sombra** en la calle. **11:00.** Llueve. Mi gato mira la ventana, muy serio. **13:00.** ¡Por fin **se ha despejado**! El sol **brilla** y los niños salen al parque.
+
+            **14:30.** ¡Un **arco iris** encima del supermercado! **16:00.** Otra vez **se nubla**. **18:00.** ¡Vaya tiempo tan bueno! Mi vecina toma el sol en el balcón. Y yo, con el paraguas en la mano, no sé qué hacer.
+          translation: |
+            9:00. Небо затянуто, на улице ни одной тени. 11:00. Дождь. Мой кот очень серьёзно смотрит в окно. 13:00. Наконец расчистилось! Солнце сияет, дети выходят в парк.
+
+            14:30. Радуга над супермаркетом! 16:00. Снова заволакивает. 18:00. Какая чудесная погода! Соседка загорает на балконе. А я с зонтом в руке и не знаю, что делать.
+      - choose:
+          title: "Что было за окном?"
+          source: ventana
+          skill: tiempo_cielo
+          items:
+            - q: "¿Qué tiempo hacía a las nueve?"
+              options: "Estaba nublado. | Llovía. | Hacía sol."
+              explain: "El cielo está cubierto."
+            - q: "¿Cuándo salió el arco iris?"
+              options: "Después de la lluvia. | Por la mañana temprano. | Por la noche."
+              explain: "11:00. Llueve… 14:30. ¡Un arco iris encima del supermercado!"
+            - q: "¿Cuál es el problema de Diego?"
+              options: "El tiempo cambia todo el día. | Llueve sin parar. | Hace mucho calor."
+              explain: "13:00 se ha despejado… 16:00 otra vez se nubla… 18:00 ¡Vaya tiempo tan bueno!"
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "После обеда на побережье станет облачно. Por la tarde ___ en la costa."
+              a: "se nublará | nublará"
+              format: "выражение: 2 слова"
+              explain: "Por la tarde se nublará en la costa. — После обеда на побережье станет облачно."
+            - q: "День начался с пасмурного неба. El día empezó con el cielo ___."
+              a: cubierto
+              format: "одно слово"
+              explain: "El día empezó con el cielo cubierto. — День начался с пасмурного неба."
+            - q: "Если погода прояснится, мы выйдем. Si el tiempo ___, saldremos."
+              a: "se aclara | aclara"
+              format: "выражение: 2 слова"
+              explain: "Si el tiempo se aclara, saldremos. — Если погода прояснится, мы выйдем."
+            - q: "Наконец небо расчистилось. Por fin ___ el cielo."
+              a: "se ha despejado | despejado"
+              format: "выражение: 3 слова"
+              explain: "Por fin se ha despejado el cielo. — Наконец небо расчистилось."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Dejé el coche a la sombra."
+              options: "Я оставил машину в тени. | Я оставил машину на солнце. | Рядом с моей машиной тень."
+              explain: "Dejé el coche a la sombra. — Я оставил машину в тени."
+              noaudio:
+                q: "Что значит «Dejé el coche a la sombra»?"
+                options: "Я оставил машину в тени. | Я оставил машину на солнце. | Рядом с моей машиной тень."
+            - say: "El sol brilla sobre el mar."
+              options: "Солнце сияет над морем. | Солнце садится в море. | Море сегодня холодное."
+              explain: "El sol brilla sobre el mar. — Солнце сияет над морем."
+              noaudio:
+                q: "Что значит «El sol brilla sobre el mar»?"
+                options: "Солнце сияет над морем. | Солнце садится в море. | Море сегодня холодное."
+      - choose:
+          title: "Как сказать о погоде?"
+          free: true
+          skill: tiempo_cielo
+          rule: none
+          items:
+            - q: "На небе ни облака:"
+              options: "El cielo está despejado. | El cielo está cubierto. | El cielo se nubla."
+              explain: "Despejado — ясный."
+            - q: "Небо целиком в тучах:"
+              options: "El cielo está cubierto. | El cielo está despejado. | El cielo se aclara."
+              explain: "Cubierto — затянутый."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Después de la lluvia salió el arco iris."
+              ru: "После дождя появилась радуга."
+
+  - id: escucha_cielo
+    kind: practice
+    supplemental: true
+    title: "На слух · Небо меняется"
+    goal: "узнать на слух слова о небе"
+    version: 2
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "¡Vaya tiempo tan bueno hace hoy!"
+              options: "Какая чудесная сегодня погода! | Этой ночью звёзды ярко блестят. | Вероятность снега очень низкая."
+              explain: "¡Vaya tiempo tan bueno hace hoy! — Какая чудесная сегодня погода!"
+              noaudio:
+                q: "Что значит «¡Vaya tiempo tan bueno hace hoy!»?"
+                options: "Какая чудесная сегодня погода! | Этой ночью звёзды ярко блестят. | Вероятность снега очень низкая."
+            - say: "Dejé el coche a la sombra."
+              options: "Я оставил машину в тени. | Завтра нас ждёт ясная ночь. | Какая чудесная сегодня погода!"
+              explain: "Dejé el coche a la sombra. — Я оставил машину в тени."
+              noaudio:
+                q: "Что значит «Dejé el coche a la sombra»?"
+                options: "Я оставил машину в тени. | Завтра нас ждёт ясная ночь. | Какая чудесная сегодня погода!"
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Por fin se ha despejado el cielo."
+              q: "Por fin ___ el cielo."
+              a: "se ha despejado"
+              format: "выражение: 3 слова"
+              noaudio:
+                q: "Наконец небо расчистилось. Por fin ___ el cielo."
+                a: "se ha despejado | despejado"
+                format: "выражение: 3 слова"
+              explain: "Por fin se ha despejado el cielo. — Наконец небо расчистилось."
+            - say: "Después de la lluvia salió el arco iris."
+              q: "Después de la lluvia salió el ___."
+              a: "arco iris"
+              format: "выражение: 2 слова"
+              noaudio:
+                q: "После дождя появилась радуга. Después de la lluvia salió el ___."
+                a: "arco iris"
+                format: "выражение: 2 слова"
+              explain: "Después de la lluvia salió el arco iris. — После дождя появилась радуга."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "Esta noche las estrellas brillan mucho."
+              q: "Какое слово прозвучало?"
+              options: "brillan | se nublará | sombra"
+              noaudio:
+                q: "Этой ночью звёзды ярко блестят. Esta noche las estrellas ___ mucho."
+                options: "brillan | se nublará | sombra"
+              explain: "Esta noche las estrellas brillan mucho. — Этой ночью звёзды ярко блестят."
+            - say: "Si el tiempo se aclara, saldremos."
+              q: "Какое слово прозвучало?"
+              options: "se aclara | sombra | se ha despejado"
+              noaudio:
+                q: "Если погода прояснится, мы выйдем. Si el tiempo ___, saldremos."
+                options: "se aclara | sombra | se ha despejado"
+              explain: "Si el tiempo se aclara, saldremos. — Если погода прояснится, мы выйдем."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Hoy es viernes, así que mañana será sábado."
+              options: "Сегодня пятница, значит, завтра будет суббота. | Вероятность снега очень низкая. | День начался с пасмурного неба."
+              explain: "Hoy es viernes, así que mañana será sábado. — Сегодня пятница, значит, завтра будет суббота."
+              noaudio:
+                q: "Что значит «Hoy es viernes, así que mañana será sábado»?"
+                options: "Сегодня пятница, значит, завтра будет суббота. | Вероятность снега очень низкая. | День начался с пасмурного неба."
+            - say: "La probabilidad de nieve es muy baja."
+              options: "Вероятность снега очень низкая. | Какая чудесная сегодня погода! | После дождя появилась радуга."
+              explain: "La probabilidad de nieve es muy baja. — Вероятность снега очень низкая."
+              noaudio:
+                q: "Что значит «La probabilidad de nieve es muy baja»?"
+                options: "Вероятность снега очень низкая. | Какая чудесная сегодня погода! | После дождя появилась радуга."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Por la tarde se nublará en la costa."
+              q: "Por la tarde ___ en la costa."
+              a: "se nublará"
+              format: "выражение: 2 слова"
+              noaudio:
+                q: "После обеда на побережье станет облачно. Por la tarde ___ en la costa."
+                a: "se nublará | nublará"
+                format: "выражение: 2 слова"
+              explain: "Por la tarde se nublará en la costa. — После обеда на побережье станет облачно."
+            - say: "El día empezó con el cielo cubierto."
+              q: "El día empezó con el cielo ___."
+              a: cubierto
+              format: "одно слово"
+              noaudio:
+                q: "День начался с пасмурного неба. El día empezó con el cielo ___."
+                a: cubierto
+                format: "одно слово"
+              explain: "El día empezó con el cielo cubierto. — День начался с пасмурного неба."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "El sol brilla sobre el mar."
+              a: "El sol brilla sobre el mar"
+              explain: "El sol brilla sobre el mar. — Солнце сияет над морем."
+              noaudio:
+                q: "Напишите по-испански: «Солнце сияет над морем»."
+                a: "El sol brilla sobre el mar"
+            - say: "Hoy el cielo está despejado."
+              a: "Hoy el cielo está despejado"
+              explain: "Hoy el cielo está despejado. — Сегодня небо ясное."
+              noaudio:
+                q: "Напишите по-испански: «Сегодня небо ясное»."
+                a: "Hoy el cielo está despejado"
+
+  - id: si_hace_sol
+    kind: grammar
+    title: "Si hace sol, iremos a la playa"
+    goal: "поставить условие: если… то…"
+    version: 2
+    allow: [faro]
+    blocks:
+      - "План Ирины на субботу зависит от неба."
+      - examples:
+          title: "План Ирины"
+          items:
+            - "**Si hace** sol, **iremos** a la playa. — Если будет солнечно, пойдём на пляж."
+            - "**Si llueve**, **veremos** la catedral. — Если пойдёт дождь, посмотрим собор."
+            - "**Si** no **llegamos** tarde, **cenaremos** en el puerto. — Если не опоздаем, поужинаем в порту."
+      - note:
+          id: si_regla
+          text: "По-русски после «если» стоит будущее, а по-испански — **настоящее**: _si **hace** sol_. Будущее — только во второй части: _**iremos**_. Порядок частей свободный: _Iremos a la playa si hace sol_."
+      - choose:
+          title: "Где ошибка?"
+          skill: si_futuro
+          rule: si_regla
+          items:
+            - q: "Как сказать «если пойдёт дождь»?"
+              options: "Si llueve, no saldremos. | Si lloverá, no saldremos. | Si llueve, no salíamos."
+              explain: "После si — настоящее."
+            - q: "Как сказать «если будет время»?"
+              options: "Te llamaré si tengo tiempo. | Te llamaré si tendré tiempo. | Te llamo si tendré tiempo."
+              explain: "Si tengo… te llamaré."
+      - write:
+          title: "Поставьте глаголы"
+          skill: si_futuro
+          rule: si_regla
+          format: "одно слово"
+          items:
+            - q: "Si (hacer) ___ viento, no iremos en barco."
+              a: hace
+              explain: "После si — настоящее: hace."
+              mistakes:
+                hará: "После si будущего нет: si **hace** viento."
+            - q: "Si perdemos el tren, (dormir, nosotros) ___ en la estación."
+              a: dormiremos
+              explain: "Вторая часть — будущее."
+            - q: "Si (venir, tú) ___ a Galicia, te enseñaré el faro."
+              a: vienes
+              explain: "Si vienes…"
+      - choose:
+          title: "Что произойдёт?"
+          skill: si_futuro
+          rule: si_regla
+          items:
+            - say: "Si el cielo se aclara, subiremos al monte."
+              options: "Если прояснится, поднимемся на гору. | Когда прояснилось, мы поднялись на гору. | Мы поднимемся на гору, даже если пойдёт дождь."
+              explain: "Si se aclara — если прояснится."
+              noaudio:
+                q: "Что значит «Si el cielo se aclara, subiremos al monte»?"
+                options: "Если прояснится, поднимемся на гору. | Когда прояснилось, мы поднялись на гору. | Мы поднимемся на гору, даже если пойдёт дождь."
+            - say: "Si no llamas, me preocuparé."
+              options: "Если не позвонишь, я буду волноваться. | Если позвонишь, я не буду волноваться. | Ты не позвонил, и я волновалась."
+              explain: "Si no llamas…"
+              noaudio:
+                q: "Что значит «Si no llamas, me preocuparé»?"
+                options: "Если не позвонишь, я буду волноваться. | Если позвонишь, я не буду волноваться. | Ты не позвонил, и я волновалась."
+      - text:
+          id: oferta
+          slide: new
+          text: "Во второй части может стоять и императив или настоящее: _Si llueve, **coge** el paraguas_ — «возьми зонт»; _Si quieres, **vamos** juntos_ — «пойдём вместе»."
+      - build:
+          title: "Соберите фразу"
+          skill: si_futuro
+          rule: si_regla
+          items:
+            - es: "Si hace sol, iremos a la playa."
+              ru: "Если будет солнечно, пойдём на пляж."
+              extra: ["hará"]
+            - es: "Te esperaré si llegas tarde."
+              ru: "Я подожду тебя, если ты опоздаешь."
+              extra: ["llegarás"]
+      - match:
+          title: "Соедините части"
+          skill: si_futuro
+          rule: si_regla
+          pairs:
+            - "Si tienes frío, — ponte el abrigo."
+            - "Si estudias mucho, — aprobarás el examen."
+            - "Si no hay autobús, — iremos en taxi."
+            - "Si vienes a casa, — te haré una tortilla."
+      - compose:
+          title: "Планы на выходные"
+          skill: si_futuro
+          rule: si_regla
+          items:
+            - q: "Напишите план на выходные с двумя условиями: что вы сделаете, если будет хорошая погода, и что — если плохая."
+              format: "Si… , … Si… , …"
+              words: [10, 50]
+              sentences: 2
+              checks:
+                - label: "два условия с si"
+                  any: [si]
+                - label: "глагол в будущем"
+                  re: "\\b\\w+(are|ere|ire|dre|bre|aremos|eremos|iremos|dremos|bremos|hare|haremos)\\b"
+              sample: "Si hace buen tiempo, iré al campo con mis amigos. Si llueve, me quedaré en casa y veré una serie."
+              sample_ru: "Если будет хорошая погода, поеду с друзьями за город. Если пойдёт дождь, останусь дома и посмотрю сериал."
+
+  - id: vocab_tormenta
+    kind: vocab
+    title: "Truenos y rayos"
+    goal: "описать грозу и холодную погоду"
+    version: 2
+    allow: [vela, velas, gallega]
+    vocab:
+      - "🔊 el trueno [труэ́но] — гром :: Mi perro tiene miedo a los truenos. — Моя собака боится грома."
+      - "⚡ el rayo [ра́йо] — молния; луч :: Un rayo cayó en el árbol. — Молния попала в дерево."
+      - "🌬 soplar [сопла́р] — дуть :: El viento sopla del norte. — Ветер дует с севера."
+      - "🪁 ventoso/a [бэнто́со, бэнто́са] — ветреный :: Fue un día frío y ventoso. — Был холодный и ветреный день."
+      - "🔥 intenso/a [интэ́нсо, интэ́нса] — сильный, интенсивный :: La lluvia será intensa. — Дождь будет сильным."
+      - "🧊 helar [эла́р] — морозить; подмораживать {note: \"Чередование: hiela, но helaba.\"} :: Esta noche va a helar. — Ночью подморозит."
+      - "🥶 temblar [тэмбла́р] — дрожать {note: \"Чередование: tiemblo, tiembla.\"} :: Tiemblo de frío. — Я дрожу от холода."
+      - "⛄ la bola de nieve [бо́ла дэ нье́бэ] — снежок :: Los niños tiran bolas de nieve. — Дети кидаются снежками."
+    blocks:
+      - "Радио Галисии предупреждает: вечером будет гроза. Ирина закрывает окна."
+      - learn: ["el trueno", "el rayo", soplar, "ventoso/a"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Oímos un ___ muy fuerte. — Мы услышали очень сильный раскат грома."
+              options: "trueno | rayo | Sopla"
+              explain: "el trueno — гром."
+            - q: "Un ___ de sol entró por la ventana. — В окно проник луч солнца."
+              options: "rayo | trueno | Sopla"
+              explain: "el rayo — молния; луч."
+            - q: "___ mucho viento en la playa. — На пляже дует сильный ветер."
+              options: "Sopla | trueno | rayo"
+              explain: "soplar — дуть."
+            - q: "La costa gallega es muy ___. — Галисийское побережье очень ветреное."
+              options: "ventosa | trueno | rayo"
+              explain: "ventoso/a — ветреный."
+      - learn: ["intenso/a", helar, temblar, "la bola de nieve"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["intenso/a — сильный, интенсивный", "helar — морозить; подмораживать", "temblar — дрожать", "la bola de nieve — снежок"]
+      - dialogue:
+          id: tormenta
+          title: "Перед грозой"
+          lines:
+            - "Diego: ¿Has oído eso? | Ты слышала?"
+            - "Irina: Es un trueno. La tormenta está cerca. | Это гром. Гроза близко."
+            - "Diego: Primero el rayo, luego el trueno. Uno, dos, tres… ¡Está a un kilómetro! | Сначала молния, потом гром. Раз, два, три… До неё километр!"
+            - "Irina: Estás temblando, Diego. | Ты дрожишь, Диего."
+            - "Diego: Es por el frío. Sopla mucho viento. | Это от холода. Ветер сильный."
+            - "Irina: Claro, el frío. Cierra la ventana, que la lluvia será intensa. | Ну да, от холода. Закрой окно, дождь будет сильный."
+            - "Diego: ¿Y si se va la luz? | А если пропадёт свет?"
+            - "Irina: Tengo dos velas y una tortilla. No necesitamos más. | У меня две свечи и тортилья. Больше нам ничего не нужно."
+      - choose:
+          title: "Что происходит?"
+          source: tormenta
+          skill: tiempo_cielo
+          items:
+            - q: "¿Cómo sabe Diego que la tormenta está cerca?"
+              options: "Cuenta entre el rayo y el trueno. | Lo ha oído en la radio. | Lo dice su móvil."
+              explain: "Primero el rayo, luego el trueno. Uno, dos, tres… ¡Está a un kilómetro!"
+            - q: "¿Por qué tiembla Diego de verdad?"
+              options: "Tiene miedo. | Está enfermo. | Ha perdido el abrigo."
+              explain: "«Es por el frío». — «Claro, el frío». Ирина ему не верит."
+            - q: "¿Está preocupada Irina?"
+              options: "No, tiene todo lo necesario. | Sí, no tiene velas. | Sí, tiene hambre."
+              explain: "Tengo dos velas y una tortilla. No necesitamos más."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Мы услышали очень сильный раскат грома. Oímos un ___ muy fuerte."
+              a: trueno
+              format: "одно слово"
+              explain: "Oímos un trueno muy fuerte. — Мы услышали очень сильный раскат грома."
+            - q: "На пляже дует сильный ветер. ___ mucho viento en la playa."
+              a: "Sopla"
+              format: "одно слово"
+              explain: "Sopla mucho viento en la playa. — На пляже дует сильный ветер."
+            - q: "Ночью подморозило, и на улицах опасно. Anoche ___ y las calles están peligrosas."
+              a: "heló"
+              format: "одно слово"
+              explain: "Anoche heló y las calles están peligrosas. — Ночью подморозило, и на улицах опасно."
+            - q: "Собака дрожала под кроватью. El perro ___ debajo de la cama."
+              a: temblaba
+              format: "одно слово"
+              explain: "El perro temblaba debajo de la cama. — Собака дрожала под кроватью."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
+            - say: "Un rayo de sol entró por la ventana."
+              q: "Un ___ de sol entró por la ventana."
+              a: rayo
+              format: "одно слово"
+              noaudio:
+                q: "В окно проник луч солнца. Un ___ de sol entró por la ventana."
+                a: rayo
+                format: "одно слово"
+              explain: "Un rayo de sol entró por la ventana. — В окно проник луч солнца."
+            - say: "Sintió un dolor intenso."
+              q: "Sintió un dolor ___."
+              a: intenso
+              format: "одно слово"
+              noaudio:
+                q: "Он почувствовал сильную боль. Sintió un dolor ___."
+                a: intenso
+                format: "одно слово"
+              explain: "Sintió un dolor intenso. — Он почувствовал сильную боль."
+      - write:
+          title: "Другими словами"
+          free: true
+          skill: tiempo_cielo
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Hace mucho viento: es un día ___."
+              a: ventoso
+              explain: "El viento → ventoso."
+            - q: "Después del rayo se oye el ___."
+              a: trueno
+              explain: "После молнии — гром."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Mi perro tiene miedo a los truenos."
+              ru: "Моя собака боится грома."
+
+  - id: hubo
+    kind: grammar
+    title: "Hubo, había, habrá"
+    goal: "сказать, что было, что происходило и что будет"
+    version: 2
+    allow: [terremoto]
+    blocks:
+      - "Три новости одной газеты: о вчерашнем дне, о прошлом веке и о завтрашнем дне."
+      - examples:
+          title: "Три заголовка"
+          items:
+            - "Ayer **hubo** una tormenta. — Вчера была гроза."
+            - "Antes **había** más nieve. — Раньше снега было больше."
+            - "Mañana **habrá** niebla. — Завтра будет туман."
+      - table:
+          id: hay
+          title: "Как меняется hay"
+          rows:
+            - ["**hay**", "есть, имеется"]
+            - ["**hubo**", "случилось и закончилось: _hubo un accidente_"]
+            - ["**había**", "имелось, было вокруг: _había mucha gente_"]
+            - ["**habrá**", "будет: _habrá lluvia_"]
+            - ["**ha habido**", "случилось сегодня, на этой неделе"]
+      - note:
+          id: uno
+          text: "Форма всегда одна, даже если предметов много: _**hubo** dos accidentes_, _**había** diez personas_, _**habrá** tormentas_."
+      - choose:
+          title: "Выберите форму"
+          skill: hubo_habra
+          rule: hay
+          items:
+            - q: "Ayer ___ un terremoto en Granada."
+              options: "hubo | hubieron | habrá"
+              explain: "Событие вчера: hubo."
+            - q: "Cuando entré, no ___ nadie en casa."
+              options: "había | habían | habrá"
+              explain: "Обстановка: no había nadie."
+            - q: "Mañana ___ nieve en la montaña."
+              options: "habrá | hubo | hará"
+              explain: "Будет снег: habrá."
+      - write:
+          title: "Впишите hubo, había или habrá"
+          skill: hubo_habra
+          rule: hay
+          format: "одно слово"
+          items:
+            - q: "El sábado ___ una fiesta en mi calle y no pude dormir."
+              a: hubo
+              explain: "Событие: hubo una fiesta."
+            - q: "En aquella época no ___ móviles."
+              a: "había"
+              explain: "Как было раньше: había."
+            - q: "Según la radio, esta noche ___ tormentas."
+              a: "habrá"
+              explain: "Прогноз: habrá, ед. ч."
+              mistakes:
+                habrán: "Форма одна: **habrá** tormentas."
+      - choose:
+          title: "Послушайте"
+          skill: hubo_habra
+          rule: uno
+          items:
+            - say: "Hubo dos accidentes en la carretera."
+              options: "На дороге было две аварии. | На дороге будет две аварии. | Из-за аварии дорогу закрыли."
+              explain: "Hubo — случилось."
+              noaudio:
+                q: "Что значит «Hubo dos accidentes en la carretera»?"
+                options: "На дороге было две аварии. | На дороге будет две аварии. | Из-за аварии дорогу закрыли."
+            - say: "No habrá clase el viernes."
+              options: "В пятницу занятий не будет. | В пятницу занятий не было. | В пятницу будет урок."
+              explain: "No habrá — не будет."
+              noaudio:
+                q: "Что значит «No habrá clase el viernes»?"
+                options: "В пятницу занятий не будет. | В пятницу занятий не было. | В пятницу будет урок."
+      - build:
+          title: "Соберите фразу"
+          skill: hubo_habra
+          rule: hay
+          items:
+            - es: "Ayer hubo una tormenta muy fuerte."
+              ru: "Вчера была очень сильная гроза."
+              extra: ["habrá"]
+      - choose:
+          title: "Hubo или estuvo?"
+          skill: hubo_habra
+          rule: hay
+          items:
+            - q: "Ayer ___ un concierto en la plaza."
+              options: "hubo | estuvo | fue"
+              explain: "Имело место — hubo."
+            - q: "El concierto ___ muy bien."
+              options: "estuvo | hubo | había"
+              explain: "Каким был концерт — estuvo muy bien."
+      - compose:
+          title: "Вчера и завтра"
+          skill: hubo_habra
+          rule: hay
+          items:
+            - q: "Напишите две новости о вашем городе: что вчера случилось и что будет завтра. Можно выдумать."
+              format: "Ayer hubo… Mañana habrá…"
+              words: [6, 40]
+              sentences: 2
+              checks:
+                - label: hubo
+                  any: [hubo]
+                - label: "habrá"
+                  any: ["habrá"]
+              sample: "Ayer hubo un concierto en el parque y mucha gente bailó. Mañana habrá un mercado de libros en la plaza."
+              sample_ru: "Вчера в парке был концерт, и многие танцевали. Завтра на площади будет книжный рынок."
+
+  - id: repaso_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · умный · думать"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Es muy lista."
+              options: "Она очень умная. Ya estoy listo. — Я уже готов. | Меня очень беспокоит здоровье дедушки. | Иногда мы ссоримся, но любим друг друга."
+              explain: "Es muy lista. — Она очень умная. Ya estoy listo. — Я уже готов."
+              noaudio:
+                q: "Что значит «Es muy lista»?"
+                options: "Она очень умная. Ya estoy listo. — Я уже готов. | Меня очень беспокоит здоровье дедушки. | Иногда мы ссоримся, но любим друг друга."
+            - say: "En una pareja, la confianza es muy importante."
+              options: "В паре очень важно доверие. | Меня очень беспокоит здоровье дедушки. | Да ведь сегодня воскресенье!"
+              explain: "En una pareja, la confianza es muy importante. — В паре очень важно доверие."
+              noaudio:
+                q: "Что значит «En una pareja, la confianza es muy importante»?"
+                options: "В паре очень важно доверие. | Меня очень беспокоит здоровье дедушки. | Да ведь сегодня воскресенье!"
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Это был довольно неприятный момент для всех. Fue un momento bastante ___ para todos."
+              a: desagradable
+              format: "одно слово, начинается на «d…»"
+              explain: "Fue un momento bastante desagradable para todos. — Это был довольно неприятный момент для всех."
+            - q: "Где встречаешь Новый год? ¿Dónde pasas la ___?"
+              a: "Nochevieja"
+              format: "одно слово, начинается на «n…»"
+              explain: "¿Dónde pasas la Nochevieja? — Где встречаешь Новый год?"
+            - q: "Меня очень беспокоит здоровье дедушки. Me ___ mucho la salud de mi abuelo."
+              a: preocupa
+              format: "одно слово, начинается на «p…»"
+              explain: "Me preocupa mucho la salud de mi abuelo. — Меня очень беспокоит здоровье дедушки."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Pienso ir a Mallorca en verano."
+              ru: "Летом я собираюсь на Майорку."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Да ведь сегодня воскресенье! ¡___ hoy es domingo!"
+              a: "Pero si"
+              format: "выражение: 2 слова, начинается на «p…»"
+              explain: "¡Pero si hoy es domingo! — Да ведь сегодня воскресенье!"
+            - q: "Иногда мы ссоримся, но любим друг друга. A veces ___, pero nos queremos."
+              a: discutimos
+              format: "одно слово, начинается на «d…»"
+              explain: "A veces discutimos, pero nos queremos. — Иногда мы ссоримся, но любим друг друга."
+            - q: "Тот мужчина вёл себя очень невоспитанно в очереди. Ese señor fue muy ___ en la cola."
+              a: maleducado
+              format: "одно слово, начинается на «m…»"
+              explain: "Ese señor fue muy maleducado en la cola. — Тот мужчина вёл себя очень невоспитанно в очереди."
+            - q: "Это глупость. Eso es una ___."
+              a: "tontería"
+              format: "одно слово, начинается на «t…»"
+              explain: "Eso es una tontería. — Это глупость."
+
+  - id: radio
+    kind: reading
+    title: "El tiempo en la radio"
+    goal: "понять прогноз и решить, куда ехать"
+    version: 2
+    allow: [el, oeste, la, fuerza, a, partir, de, en, cambio, con, cuidado, "mediterráneo", tengan, conduzca, lleven]
+    vocab:
+      - "🌡 cálido/a [ка́лидо, ка́лида] — тёплый, жаркий :: El sur tendrá un día cálido. — На юге будет тёплый день."
+      - "⚖️ moderado/a [модэра́до, модэра́да] — умеренный :: El viento será moderado. — Ветер будет умеренным."
+      - "🎈 la presión [прэсьо́н] — давление :: La presión está bajando. — Давление падает."
+      - "🔢 grado centígrado [гра́до θэнти́градо] — градус Цельсия {forms: [centígrados]} :: Estamos a treinta grados centígrados. — Сейчас тридцать градусов по Цельсию."
+    blocks:
+      - "Утренний выпуск. Прочитайте прогноз для всей Испании: на севере и на юге завтра разные времена года."
+      - learn: ["cálido/a", "moderado/a", "la presión", "grado centígrado"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["cálido/a — тёплый, жаркий", "moderado/a — умеренный", "la presión — давление", "grado centígrado — градус Цельсия"]
+      - reading:
+          id: parte
+          title: "El tiempo para mañana"
+          text: |
+            Buenos días. Son las ocho y este es el tiempo para mañana, sábado.
+
+            En el norte el cielo estará cubierto por la mañana y habrá lluvias intensas en la costa de Galicia. El viento soplará del oeste con fuerza moderada. La presión subirá poco a poco, así que por la tarde el cielo se despejará. Las temperaturas no pasarán de los quince grados centígrados.
+
+            En el centro tendremos un día frío y ventoso. De noche helará en las montañas: si viaja usted en coche, conduzca con cuidado. En Madrid veremos el sol a partir del mediodía.
+
+            En el Mediterráneo y en el sur, en cambio, el día será cálido y tranquilo. En Málaga estaremos a veinticuatro grados y el sol brillará todo el día.
+
+            ¿Y el domingo? Todavía no lo sabemos. Hay un cincuenta por ciento de probabilidad de sol. El otro cincuenta ya lo conocen ustedes. ¡Que tengan un buen día!
+          translation: |
+            Доброе утро. Восемь часов, вот погода на завтра, субботу.
+
+            На севере утром небо будет затянуто, на побережье Галисии ожидаются сильные дожди. Ветер западный, умеренный. Давление будет понемногу расти, поэтому во второй половине дня небо расчистится. Температура не выше пятнадцати градусов.
+
+            В центре нас ждёт холодный и ветреный день. Ночью в горах подморозит: если вы едете на машине, ведите осторожно. В Мадриде солнце покажется после полудня.
+
+            На Средиземном море и на юге, напротив, день будет тёплым и тихим. В Малаге двадцать четыре градуса, и солнце будет сиять весь день.
+
+            А в воскресенье? Пока неизвестно. Вероятность солнца — пятьдесят процентов. Про остальные пятьдесят вы и сами знаете. Хорошего дня!
+      - table:
+          title: "Слова к прогнозу"
+          rows:
+            - ["el oeste", "запад"]
+            - ["la fuerza", "сила"]
+            - ["a partir de", "начиная с"]
+            - ["en cambio", "зато, напротив"]
+            - ["con cuidado", "осторожно"]
+      - choose:
+          title: "Поняли прогноз?"
+          source: parte
+          skill: tiempo_cielo
+          items:
+            - q: "¿Cuándo es mejor pasear por la costa de Galicia?"
+              options: "Por la tarde. | Por la mañana. | De noche."
+              explain: "Por la tarde el cielo se despejará."
+            - q: "¿Dónde hay que conducir con cuidado?"
+              options: "En las montañas del centro. | En Málaga. | En la costa del sur."
+              explain: "De noche helará en las montañas: si viaja usted en coche…"
+            - q: "¿Qué ciudad tendrá el mejor día?"
+              options: "Málaga. | Madrid. | Santiago."
+              explain: "En Málaga estaremos a veinticuatro grados y el sol brillará todo el día."
+            - q: "¿Qué dice la radio del domingo?"
+              options: "Que no es seguro. | Que lloverá. | Que hará sol."
+              explain: "Todavía no lo sabemos."
+      - choose:
+          title: "Послушайте прогноз"
+          free: true
+          rule: none
+          items:
+            - say: "En Canarias el clima es cálido todo el año."
+              options: "На Канарах круглый год тёплый климат. | На Канарах бывает холодно весь год. | На Канарах жарко только летом."
+              explain: "En Canarias el clima es cálido todo el año. — На Канарах круглый год тёплый климат."
+              noaudio:
+                q: "Что значит «En Canarias el clima es cálido todo el año»?"
+                options: "На Канарах круглый год тёплый климат. | На Канарах бывает холодно весь год. | На Канарах жарко только летом."
+            - say: "La presión está bajando."
+              options: "Давление падает. | Давление растёт. | Температура падает."
+              explain: "La presión está bajando. — Давление падает."
+              noaudio:
+                q: "Что значит «La presión está bajando»?"
+                options: "Давление падает. | Давление растёт. | Температура падает."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "На Канарах круглый год тёплый климат. En Canarias el clima es ___ todo el año."
+              a: "cálido"
+              format: "одно слово"
+              explain: "En Canarias el clima es cálido todo el año. — На Канарах круглый год тёплый климат."
+            - q: "Сегодня умеренная температура. Hoy tenemos temperaturas ___."
+              a: moderadas
+              format: "одно слово"
+              explain: "Hoy tenemos temperaturas moderadas. — Сегодня умеренная температура."
+            - q: "При высоком давлении будет солнечно. Con las altas ___ tendremos sol."
+              a: presiones
+              format: "одно слово"
+              explain: "Con las altas presiones tendremos sol. — При высоком давлении будет солнечно."
+      - compose:
+          title: "Прогноз для вашего города"
+          free: true
+          skill: [futuro, tiempo_cielo]
+          rule: none
+          items:
+            - q: "Вы ведёте выпуск погоды. Расскажите о завтрашнем дне в вашем городе: небо, температура, ветер, совет слушателям. Четыре фразы."
+              format: "Mañana en… el cielo…"
+              words: [18, 80]
+              sentences: 3
+              checks:
+                - label: "глаголы в будущем"
+                  re: "\\b(hara|habra|estara|sera|tendremos|llovera|nevara|soplara|subira|bajara|brillara)\\b"
+                - label: "температура"
+                  any: [grados, calor, "frío", temperatura, temperaturas]
+                - label: "совет с si или императив"
+                  re: "\\b(si|coja|lleve|no olvide|ponganse|cojan|lleven|coge|lleva)\\b"
+              sample: "Mañana en Odesa el cielo estará cubierto por la mañana, pero por la tarde se despejará. Estaremos a diez grados. El viento soplará del mar. Si salen de casa, lleven un paraguas."
+              sample_ru: "Завтра в Одессе утром небо будет затянуто, но после обеда расчистится. Температура десять градусов. Ветер с моря. Если выходите из дома, возьмите зонт."
+
+  - id: vocab_horas
+    kind: vocab
+    title: "De la madrugada al anochecer"
+    goal: "назвать время суток по свету"
+    version: 2
+    allow: [huele, pescador, pescadores, faro, pescar]
+    vocab:
+      - "🕓 la madrugada [мадруга́да] — предрассветные часы :: Volvimos a las tres de la madrugada. — Мы вернулись в три часа ночи."
+      - "🌅 amanecer [аманэθэ́р] — светать; рассвет :: En verano amanece a las seis. — Летом светает в шесть."
+      - "🌇 el atardecer [атардэθэ́р] — закат, предвечерье :: El atardecer en la playa es precioso. — Закат на пляже прекрасен."
+      - "🌆 el anochecer [аночэθэ́р] — сумерки, наступление ночи :: Llegaremos al anochecer. — Мы приедем с наступлением темноты."
+      - "🌕 la luna llena [лу́на йе́на] — полнолуние, полная луна :: Esta noche hay luna llena. — Сегодня полнолуние."
+      - "🌌 estrellado/a [эстрэйа́до, эстрэйа́да] — звёздный :: Mira el cielo estrellado. — Посмотри на звёздное небо."
+      - "💡 iluminar [илумина́р] — освещать :: La luna ilumina el camino. — Луна освещает дорогу."
+      - "💧 húmedo/a [у́мэдо, у́мэда] — влажный, сырой :: El aire es muy húmedo aquí. — Воздух здесь очень влажный."
+    blocks:
+      - "Диего не спится. Он гуляет по Виго и записывает, как меняется свет."
+      - learn: ["la madrugada", amanecer, "el atardecer", "el anochecer"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs:
+            - "la madrugada — предрассветные часы"
+            - "amanecer — светать; рассвет"
+            - "el atardecer — закат, предвечерье"
+            - "el anochecer — сумерки, наступление ночи"
+      - learn: ["la luna llena", "estrellado/a", iluminar, "húmedo/a"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Con ___ duermo muy mal. — В полнолуние я плохо сплю."
+              options: "luna llena | atardecer | anochecer"
+              explain: "la luna llena — полнолуние, полная луна."
+            - q: "Fue una noche tranquila y ___. — Это была тихая звёздная ночь."
+              options: "estrellada | húmeda | luna llena"
+              explain: "estrellado/a — звёздный."
+            - q: "El faro ___ el puerto. — Маяк освещает порт."
+              options: "ilumina | amanecer | luna llena"
+              explain: "iluminar — освещать."
+            - q: "La ropa todavía está ___. — Одежда ещё влажная."
+              options: "húmeda | estrellada | anochecer"
+              explain: "húmedo/a — влажный, сырой."
+      - reading:
+          id: noche
+          title: "Una noche en Vigo"
+          text: |
+            Son las cuatro de la **madrugada** y no puedo dormir. Salgo a la calle. El aire es **húmedo** y huele a mar. Hay **luna llena**: **ilumina** los barcos del puerto.
+
+            Al **amanecer** llegan los primeros pescadores. Un señor mayor me mira y me pregunta: «¿No duermes, chico?». Le digo que no. «Yo tampoco —dice—. Ven, te invito a un café». Volví al hotel a las nueve. Dormí hasta el **atardecer**.
+          translation: |
+            Четыре часа ночи, не спится. Я выхожу на улицу. Воздух влажный и пахнет морем. Полнолуние: луна освещает корабли в порту.
+
+            На рассвете приходят первые рыбаки. Пожилой мужчина смотрит на меня и спрашивает: «Не спится, парень?» Я говорю, что нет. «Мне тоже, — отвечает он. — Пойдём, угощу кофе». Я вернулся в гостиницу в девять. И спал до заката.
+      - choose:
+          title: "Как прошла ночь?"
+          source: noche
+          items:
+            - q: "¿Por qué salió Diego de noche?"
+              options: "No podía dormir. | Quería pescar. | Tenía una cita."
+              explain: "Son las cuatro de la madrugada y no puedo dormir."
+            - q: "¿Quién lo invitó a un café?"
+              options: "Un pescador. | Irina. | El camarero del hotel."
+              explain: "Al amanecer llegan los primeros pescadores. Un señor mayor… «te invito a un café»."
+            - q: "¿Cuándo se despertó Diego por fin?"
+              options: "Al final de la tarde. | A las nueve. | Al amanecer."
+              explain: "Dormí hasta el atardecer."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Перед рассветом на улице никого. De ___ no hay nadie en la calle."
+              a: madrugada
+              format: "одно слово"
+              explain: "De madrugada no hay nadie en la calle. — Перед рассветом на улице никого."
+            - q: "Мы вышли на рассвете. Salimos al ___."
+              a: amanecer
+              format: "одно слово"
+              explain: "Salimos al amanecer. — Мы вышли на рассвете."
+            - q: "Погуляем на закате. Pasearemos al ___."
+              a: atardecer
+              format: "одно слово"
+              explain: "Pasearemos al atardecer. — Погуляем на закате."
+            - q: "С наступлением темноты зажигают огни. Al ___ encienden las luces."
+              a: anochecer
+              format: "одно слово"
+              explain: "Al anochecer encienden las luces. — С наступлением темноты зажигают огни."
+      - sort:
+          title: "Свет или темнота?"
+          free: true
+          skill: tiempo_cielo
+          rule: none
+          groups:
+            светло: ["el mediodía", "el amanecer", "el atardecer"]
+            темно: ["la medianoche", "la noche estrellada", "el anochecer"]
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "El faro ilumina el puerto."
+              options: "Маяк освещает порт. | Маяк стоит далеко от порта. | Порт сегодня закрыт."
+              explain: "El faro ilumina el puerto. — Маяк освещает порт."
+              noaudio:
+                q: "Что значит «El faro ilumina el puerto»?"
+                options: "Маяк освещает порт. | Маяк стоит далеко от порта. | Порт сегодня закрыт."
+            - say: "Con luna llena duermo muy mal."
+              options: "В полнолуние я плохо сплю. | В полнолуние я люблю гулять. | Когда луны нет, я хорошо сплю."
+              explain: "Con luna llena duermo muy mal. — В полнолуние я плохо сплю."
+              noaudio:
+                q: "Что значит «Con luna llena duermo muy mal»?"
+                options: "В полнолуние я плохо сплю. | В полнолуние я люблю гулять. | Когда луны нет, я хорошо сплю."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Volvimos a las tres de la madrugada."
+              ru: "Мы вернулись в три часа ночи."
+
+  - id: repaso_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · жаркий · весёлый"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Dije que sí sin pensarlo dos veces."
+              options: "Я согласился не раздумывая. | Как ты празднуешь день рождения? | Она очень весёлая девушка."
+              explain: "Dije que sí sin pensarlo dos veces. — Я согласился не раздумывая."
+              noaudio:
+                q: "Что значит «Dije que sí sin pensarlo dos veces»?"
+                options: "Я согласился не раздумывая. | Как ты празднуешь день рождения? | Она очень весёлая девушка."
+            - say: "Me volví y no vi a nadie."
+              options: "Я обернулся и никого не увидел. | Она очень весёлая девушка. | Я согласился не раздумывая."
+              explain: "Me volví y no vi a nadie. — Я обернулся и никого не увидел."
+              noaudio:
+                q: "Что значит «Me volví y no vi a nadie»?"
+                options: "Я обернулся и никого не увидел. | Она очень весёлая девушка. | Я согласился не раздумывая."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Она очень весёлая девушка. Es una chica muy ___."
+              a: alegre
+              format: "одно слово, начинается на «a…»"
+              explain: "Es una chica muy alegre. — Она очень весёлая девушка."
+            - q: "Июль — очень жаркий месяц в Севилье. Julio es un mes muy ___ en Sevilla."
+              a: caluroso
+              format: "одно слово, начинается на «c…»"
+              explain: "Julio es un mes muy caluroso en Sevilla. — Июль — очень жаркий месяц в Севилье."
+            - q: "Если завтра будет солнечный день, пойдём на пляж. Si mañana hace un día ___, vamos a la playa."
+              a: soleado
+              format: "одно слово, начинается на «s…»"
+              explain: "Si mañana hace un día soleado, vamos a la playa. — Если завтра будет солнечный день, пойдём на пляж."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Hoy estás muy callado, qué raro."
+              ru: "Сегодня ты очень молчаливый, как странно."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Мой дядя обожает розыгрыши. A mi tío le encanta ___."
+              a: "gastar bromas"
+              format: "выражение: 2 слова, начинается на «g…»"
+              explain: "A mi tío le encanta gastar bromas. — Мой дядя обожает розыгрыши."
+            - q: "Почему ты сердишься? ¿Por qué estás ___?"
+              a: enfadado
+              format: "одно слово, начинается на «e…»"
+              explain: "¿Por qué estás enfadado? — Почему ты сердишься?"
+            - q: "В новогоднюю ночь едим двенадцать виноградин. En Nochevieja comemos doce ___."
+              a: uvas
+              format: "одно слово, начинается на «u…»"
+              explain: "En Nochevieja comemos doce uvas. — В новогоднюю ночь едим двенадцать виноградин."
+            - q: "Как ты празднуешь день рождения? ¿Cómo ___ tu cumpleaños?"
+              a: celebras
+              format: "одно слово, начинается на «c…»"
+              explain: "¿Cómo celebras tu cumpleaños? — Как ты празднуешь день рождения?"
+
+  - id: vocab_desastres
+    kind: vocab
+    title: "Cuando la naturaleza se enfada"
+    goal: "рассказать о стихийном бедствии"
+    version: 2
+    allow: [el, tejado, la, bombera, "causó", barro, segundos]
+    vocab:
+      - "🆘 el desastre [дэса́стрэ] — бедствие, катастрофа :: Fue un desastre natural. — Это было стихийное бедствие."
+      - "🌊 la inundación [инундаθьо́н] — наводнение :: En noviembre hubo una inundación. — В ноябре было наводнение."
+      - "🌀 el huracán [урака́н] — ураган :: El huracán llegó de noche. — Ураган пришёл ночью."
+      - "📉 el terremoto [тэррэмо́то] — землетрясение :: Hubo un terremoto en Japón. — В Японии было землетрясение."
+      - "🚁 rescatar [рэската́р] — спасать :: Los bomberos rescataron a la familia. — Пожарные спасли семью."
+      - "🧱 resistir [рэсисти́р] — выдерживать :: La casa resistió el viento. — Дом выдержал ветер."
+      - "🛏 cubrir [кубри́р] — накрывать, покрывать {note: \"Причастие неправильное: cubierto.\"} :: La nieve cubre el camino. — Снег покрывает дорогу."
+      - "😨 tremendo/a [трэмэ́ндо, трэмэ́нда] — ужасный, огромный :: ¡Qué susto tan tremendo! — Какой страшный испуг!"
+    blocks:
+      - "В новостях — репортаж спасателей. Они рассказывают, чего боятся и что делают первым делом."
+      - learn: ["el desastre", "la inundación", "el huracán", "el terremoto"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["el desastre — бедствие, катастрофа", "la inundación — наводнение", "el huracán — ураган", "el terremoto — землетрясение"]
+      - learn: [rescatar, resistir, cubrir, "tremendo/a"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Van a ___ a los turistas en barco. — Туристов будут спасать на лодке."
+              options: "rescatar | Cubrí | resistirá"
+              explain: "rescatar — спасать."
+            - q: "Este puente ___ un terremoto. — Этот мост выдержит землетрясение."
+              options: "resistirá | Cubrí | rescatar"
+              explain: "resistir — выдерживать."
+            - q: "___ a la niña con una manta. — Я накрыл девочку одеялом."
+              options: "Cubrí | rescatar | resistirá"
+              explain: "cubrir — накрывать, покрывать."
+            - q: "Oímos un ruido ___. — Мы услышали ужасный грохот."
+              options: "tremendo | terremoto | resistirá"
+              explain: "tremendo/a — ужасный, огромный."
+      - reading:
+          id: bomberos
+          title: "Habla una bombera"
+          text: |
+            Me llamo Nuria y soy bombera desde hace doce años. La gente cree que apagamos fuegos, pero el agua nos da más trabajo. El año pasado hubo una **inundación tremenda** en un pueblo de la costa. **Rescatamos** a treinta personas y a un caballo.
+
+            Una señora no quería salir. «Mi casa **resistió** un **huracán**», decía. Tenía razón: la casa resistió. Pero ella estuvo toda la noche en el tejado, y yo la **cubrí** con mi chaqueta. Todavía me escribe por Navidad.
+          translation: |
+            Меня зовут Нурия, я пожарная уже двенадцать лет. Все думают, что мы тушим огонь, но больше работы нам даёт вода. В прошлом году в прибрежном посёлке было ужасное наводнение. Мы спасли тридцать человек и одного коня.
+
+            Одна дама не хотела выходить. «Мой дом выдержал ураган», — говорила она. И была права: дом выстоял. Но она всю ночь просидела на крыше, и я накрыла её своей курткой. Она до сих пор пишет мне на Рождество.
+      - table:
+          title: "Слова к тексту"
+          rows:
+            - ["el tejado", "крыша"]
+            - ["la bombera", "пожарная"]
+      - choose:
+          title: "Что рассказала Нурия?"
+          source: bomberos
+          skill: hubo_habra
+          items:
+            - q: "¿Qué le da más trabajo a Nuria?"
+              options: "El agua. | El fuego. | Los animales."
+              explain: "El agua nos da más trabajo."
+            - q: "¿Por qué no quería salir la señora?"
+              options: "Creía que la casa era segura. | Tenía miedo de los bomberos. | Buscaba su caballo."
+              explain: "«Mi casa resistió un huracán», decía."
+            - q: "¿Qué hizo Nuria por ella?"
+              options: "Le dio su chaqueta. | Le dio una manta. | La llevó a su casa."
+              explain: "Yo la cubrí con mi chaqueta."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Поездка вышла катастрофой. El viaje fue un ___."
+              a: desastre
+              format: "одно слово"
+              explain: "El viaje fue un desastre. — Поездка вышла катастрофой."
+            - q: "После наводнения не было чистой воды. Después de la ___ no había agua limpia."
+              a: "inundación"
+              format: "одно слово"
+              explain: "Después de la inundación no había agua limpia. — После наводнения не было чистой воды."
+            - q: "На Карибах ураганы бывают каждую осень. En el Caribe hay ___ cada otoño."
+              a: huracanes
+              format: "одно слово"
+              explain: "En el Caribe hay huracanes cada otoño. — На Карибах ураганы бывают каждую осень."
+            - q: "Землетрясение длилось десять секунд. El ___ duró diez segundos."
+              a: terremoto
+              format: "одно слово"
+              explain: "El terremoto duró diez segundos. — Землетрясение длилось десять секунд."
+      - write:
+          title: "О чём речь?"
+          free: true
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "La tierra tembló diez segundos. Fue un ___."
+              a: terremoto
+              explain: "Земля дрожала — terremoto."
+            - q: "El agua entró en todas las casas. Fue una ___."
+              a: "inundación"
+              explain: "Вода в домах — inundación."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Este puente resistirá un terremoto."
+              options: "Этот мост выдержит землетрясение. | Этот мост не выдержал ветра. | Мост построят после землетрясения."
+              explain: "Este puente resistirá un terremoto. — Этот мост выдержит землетрясение."
+              noaudio:
+                q: "Что значит «Este puente resistirá un terremoto»?"
+                options: "Этот мост выдержит землетрясение. | Этот мост не выдержал ветра. | Мост построят после землетрясения."
+            - say: "Los bomberos rescataron a la familia."
+              options: "Пожарные спасли семью. | Семья вызвала пожарных. | Пожарные не успели."
+              explain: "Los bomberos rescataron a la familia. — Пожарные спасли семью."
+              noaudio:
+                q: "Что значит «Los bomberos rescataron a la familia»?"
+                options: "Пожарные спасли семью. | Семья вызвала пожарных. | Пожарные не успели."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "La nieve cubre el camino."
+              ru: "Снег покрывает дорогу."
+
+  - id: frases_tiempo
+    kind: dialogue
+    title: "¿Nos vamos o nos quedamos?"
+    goal: "обсудить погоду и принять решение"
+    version: 2
+    allow: ["capitán", seca, convence, seguramente]
+    vocab:
+      - "💦 la humedad [умэда́д] — влажность :: Aquí hay mucha humedad. — Здесь высокая влажность."
+      - "📏 estable [эста́бле] — устойчивый, стабильный :: El tiempo será estable toda la semana. — Всю неделю погода будет устойчивой."
+      - "🏔 cubierto/a de [кубье́рто дэ] — покрытый чем-то :: El monte está cubierto de nieve. — Гора покрыта снегом."
+      - "⚪ la bola [бо́ла] — шар, шарик :: El perro juega con una bola. — Собака играет с шариком."
+    blocks:
+      - "Суббота, утро, Виго. За окном серо. Осталось решить, ехать ли на острова."
+      - learn: ["la humedad", estable, "cubierto/a de", "la bola"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Con esta ___ no se seca la ropa. — При такой влажности бельё не сохнет."
+              options: "humedad | bolas | cubierta de"
+              explain: "la humedad — влажность."
+            - q: "Busco un trabajo ___. — Я ищу постоянную работу."
+              options: "estable | humedad | bolas"
+              explain: "estable — устойчивый, стабильный."
+            - q: "La mesa estaba ___ libros. — Стол был завален книгами."
+              options: "cubierta de | bolas | estable"
+              explain: "cubierto/a de — покрытый чем-то."
+            - q: "Quiero dos ___ de helado. — Мне два шарика мороженого."
+              options: "bolas | humedad | estable"
+              explain: "la bola — шар, шарик."
+      - dialogue:
+          id: islas
+          title: "Ехать или нет?"
+          lines:
+            - "Diego: Hay mucha humedad y el monte está cubierto de niebla. Yo me quedo. | Влажность высокая, гора в тумане. Я остаюсь."
+            - "Irina: Diego, el barco sale a las diez. Según el capitán, el tiempo será estable. | Диего, катер отходит в десять. Капитан говорит, погода будет устойчивой."
+            - "Diego: ¿Y si se equivoca? | А если он ошибается?"
+            - "Irina: Si se equivoca, te invitaré a cenar. Y si tiene razón, me invitarás tú. | Если ошибается, я приглашу тебя на ужин. А если прав — пригласишь ты."
+            - "Diego: Vale… ¿Habrá sitio en el barco? | Ладно… А места на катере будут?"
+            - "Irina: Sí, somos los únicos. | Да, кроме нас никого."
+            - "Diego: ¡Por algo será! | Наверное, не просто так!"
+            - "Irina: Si subes ahora, te compraré un helado de tres bolas. | Если сядешь сейчас, куплю тебе мороженое в три шарика."
+            - "Diego: ¿Por qué no lo has dicho antes? ¡Vamos! | Что ж ты раньше не сказала? Поехали!"
+      - choose:
+          title: "О чём они договорились?"
+          source: islas
+          skill: si_futuro
+          items:
+            - q: "¿Qué pasará si el capitán tiene razón?"
+              options: "Diego pagará la cena. | Irina pagará la cena. | No habrá cena."
+              explain: "Si tiene razón, me invitarás tú."
+            - q: "¿Por qué no hay más gente en el barco?"
+              options: "Seguramente por el mal tiempo. | Porque es muy caro. | Porque ha salido ya."
+              explain: "«Somos los únicos». — «¡Por algo será!»"
+            - q: "¿Qué convence a Diego?"
+              options: "Un helado. | El capitán. | El móvil."
+              explain: "Te compraré un helado de tres bolas. — ¡Vamos!"
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "При такой влажности бельё не сохнет. Con esta ___ no se seca la ropa."
+              a: humedad
+              format: "одно слово"
+              explain: "Con esta humedad no se seca la ropa. — При такой влажности бельё не сохнет."
+            - q: "Я ищу постоянную работу. Busco un trabajo ___."
+              a: estable
+              format: "одно слово"
+              explain: "Busco un trabajo estable. — Я ищу постоянную работу."
+            - q: "Стол был завален книгами. La mesa estaba ___ libros."
+              a: "cubierta de"
+              format: "выражение: 2 слова"
+              explain: "La mesa estaba cubierta de libros. — Стол был завален книгами."
+      - choose:
+          title: "Что ответите?"
+          free: true
+          skill: si_futuro
+          rule: none
+          items:
+            - lines: ["Irina: ¿Y si llueve?"]
+              q: "Предложите музей."
+              options: "Si llueve, iremos al museo. | Si lloverá, iremos al museo. | Llovió y fuimos al museo."
+              explain: "Si + настоящее, потом будущее."
+            - lines: ["Diego: ¿Me llamarás esta noche?"]
+              q: "Пообещайте."
+              options: "Sí, te llamaré a las nueve. | Sí, te llamé a las nueve. | Sí, te llamaba."
+              explain: "Обещание — futuro."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Busco un trabajo estable."
+              options: "Я ищу постоянную работу. | Я нашёл хорошую работу. | Моя работа меня не устраивает."
+              explain: "Busco un trabajo estable. — Я ищу постоянную работу."
+              noaudio:
+                q: "Что значит «Busco un trabajo estable»?"
+                options: "Я ищу постоянную работу. | Я нашёл хорошую работу. | Моя работа меня не устраивает."
+            - say: "El monte está cubierto de nieve."
+              options: "Гора покрыта снегом. | На горе нет снега. | Гору не видно из-за тумана."
+              explain: "El monte está cubierto de nieve. — Гора покрыта снегом."
+              noaudio:
+                q: "Что значит «El monte está cubierto de nieve»?"
+                options: "Гора покрыта снегом. | На горе нет снега. | Гору не видно из-за тумана."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Aquí hay mucha humedad."
+              ru: "Здесь высокая влажность."
+
+  - id: escucha_desastres
+    kind: practice
+    supplemental: true
+    title: "На слух · Гроза и новости"
+    goal: "узнать на слух слова о стихии и времени суток"
+    version: 2
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Este puente resistirá un terremoto."
+              options: "Этот мост выдержит землетрясение. | Туристов будут спасать на лодке. | Он попал мне снежком в голову."
+              explain: "Este puente resistirá un terremoto. — Этот мост выдержит землетрясение."
+              noaudio:
+                q: "Что значит «Este puente resistirá un terremoto»?"
+                options: "Этот мост выдержит землетрясение. | Туристов будут спасать на лодке. | Он попал мне снежком в голову."
+            - say: "Me dio en la cabeza con una bola de nieve."
+              options: "Он попал мне снежком в голову. | Этот мост выдержит землетрясение. | Это была тихая звёздная ночь."
+              explain: "Me dio en la cabeza con una bola de nieve. — Он попал мне снежком в голову."
+              noaudio:
+                q: "Что значит «Me dio en la cabeza con una bola de nieve»?"
+                options: "Он попал мне снежком в голову. | Этот мост выдержит землетрясение. | Это была тихая звёздная ночь."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Cubrí a la niña con una manta."
+              q: "___ a la niña con una manta."
+              a: "Cubrí"
+              format: "одно слово"
+              noaudio:
+                q: "Я накрыл девочку одеялом. ___ a la niña con una manta."
+                a: "Cubrí"
+                format: "одно слово"
+              explain: "Cubrí a la niña con una manta. — Я накрыл девочку одеялом."
+            - say: "Al anochecer encienden las luces."
+              q: "Al ___ encienden las luces."
+              a: anochecer
+              format: "одно слово"
+              noaudio:
+                q: "С наступлением темноты зажигают огни. Al ___ encienden las luces."
+                a: anochecer
+                format: "одно слово"
+              explain: "Al anochecer encienden las luces. — С наступлением темноты зажигают огни."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "Anoche heló y las calles están peligrosas."
+              q: "Какое слово прозвучало?"
+              options: "heló | Cubrí | temblaba"
+              noaudio:
+                q: "Ночью подморозило, и на улицах опасно. Anoche ___ y las calles están peligrosas."
+                options: "heló | Cubrí | temblaba"
+              explain: "Anoche heló y las calles están peligrosas. — Ночью подморозило, и на улицах опасно."
+            - say: "Oímos un ruido tremendo."
+              q: "Какое слово прозвучало?"
+              options: "tremendo | huracanes | resistirá"
+              noaudio:
+                q: "Мы услышали ужасный грохот. Oímos un ruido ___."
+                options: "tremendo | huracanes | resistirá"
+              explain: "Oímos un ruido tremendo. — Мы услышали ужасный грохот."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Después de la inundación no había agua limpia."
+              options: "После наводнения не было чистой воды. | Этот мост выдержит землетрясение. | С наступлением темноты зажигают огни."
+              explain: "Después de la inundación no había agua limpia. — После наводнения не было чистой воды."
+              noaudio:
+                q: "Что значит «Después de la inundación no había agua limpia»?"
+                options: "После наводнения не было чистой воды. | Этот мост выдержит землетрясение. | С наступлением темноты зажигают огни."
+            - say: "El perro temblaba debajo de la cama."
+              options: "Собака дрожала под кроватью. | Это была тихая звёздная ночь. | В полнолуние я плохо сплю."
+              explain: "El perro temblaba debajo de la cama. — Собака дрожала под кроватью."
+              noaudio:
+                q: "Что значит «El perro temblaba debajo de la cama»?"
+                options: "Собака дрожала под кроватью. | Это была тихая звёздная ночь. | В полнолуние я плохо сплю."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "En el Caribe hay huracanes cada otoño."
+              q: "En el Caribe hay ___ cada otoño."
+              a: huracanes
+              format: "одно слово"
+              noaudio:
+                q: "На Карибах ураганы бывают каждую осень. En el Caribe hay ___ cada otoño."
+                a: huracanes
+                format: "одно слово"
+              explain: "En el Caribe hay huracanes cada otoño. — На Карибах ураганы бывают каждую осень."
+            - say: "Con luna llena duermo muy mal."
+              q: "Con ___ duermo muy mal."
+              a: "luna llena"
+              format: "выражение: 2 слова"
+              noaudio:
+                q: "В полнолуние я плохо сплю. Con ___ duermo muy mal."
+                a: "luna llena"
+                format: "выражение: 2 слова"
+              explain: "Con luna llena duermo muy mal. — В полнолуние я плохо сплю."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Esta noche va a helar."
+              a: "Esta noche va a helar"
+              explain: "Esta noche va a helar. — Ночью подморозит."
+              noaudio:
+                q: "Напишите по-испански: «Ночью подморозит»."
+                a: "Esta noche va a helar"
+            - say: "¡Qué susto tan tremendo!"
+              a: "¡Qué susto tan tremendo!"
+              explain: "¡Qué susto tan tremendo! — Какой страшный испуг!"
+              noaudio:
+                q: "Напишите по-испански: «Какой страшный испуг!»."
+                a: "¡Qué susto tan tremendo!"
+
+  - id: apagon
+    kind: reading
+    title: "La noche sin luz"
+    goal: "прочитать репортаж и собрать картину событий"
+    version: 2
+    allow: [la, panadera, vela, el, segundo, pescador, alcalde, "señal", peligro]
+    blocks:
+      - "Газета «La Voz de la Costa», утренний номер. Посёлок пережил самую длинную ночь за сорок лет."
+      - reading:
+          id: noche_luz
+          title: "La noche sin luz"
+          text: |
+            Eran las seis de la tarde cuando el cielo se puso negro. En el pueblo de Muxía viven cinco mil personas, y ayer todas miraban por la ventana. «Mi abuela siempre decía: si los gatos se esconden, habrá tormenta», cuenta Manuela, la panadera. Ayer no había ni un gato en la calle.
+
+            A las ocho empezó a soplar un viento tremendo. A las nueve menos diez cayó un rayo cerca del puerto y se fue la luz. Hubo un momento de silencio. Luego se oyeron los truenos, y después… la guitarra de don Ramón. «No veía nada —explica—, pero para tocar no necesito ver».
+
+            Los vecinos salieron de sus casas con velas. En la panadería de Manuela había pan caliente y sitio para todos. Alguien trajo queso y alguien, vino. Los niños contaban los segundos entre los rayos y los truenos. A medianoche había más de cien personas en la calle, y la luna llena iluminaba la plaza.
+
+            De madrugada los bomberos rescataron dos barcos y a un pescador muy enfadado. Al amanecer salió un arco iris, y a las siete y cuarto volvió la luz. Todos la apagaron otra vez. «Aquella noche fue un desastre para el puerto —dice el alcalde—, pero el pueblo jamás ha estado tan junto. El año que viene, el mismo día, apagaremos las luces a las nueve. Y habrá pan para todos».
+          translation: |
+            Было шесть вечера, когда небо почернело. В посёлке Мушия живёт пять тысяч человек, и вчера все смотрели в окно. «Бабушка всегда говорила: если кошки прячутся, будет гроза», — рассказывает Мануэла, хозяйка пекарни. Вчера на улице не было ни одной кошки.
+
+            В восемь поднялся ужасный ветер. Без десяти девять рядом с портом ударила молния, и свет погас. Наступила минута тишины. Потом послышался гром, а затем… гитара дона Рамона. «Я ничего не видел, — объясняет он, — но чтобы играть, мне видеть не нужно».
+
+            Соседи вышли из домов со свечами. В пекарне Мануэлы был горячий хлеб и место для всех. Кто-то принёс сыр, кто-то — вино. Дети считали секунды между молнией и громом. К полуночи на улице было больше ста человек, и полная луна освещала площадь.
+
+            Перед рассветом пожарные спасли два судна и одного очень сердитого рыбака. На рассвете появилась радуга, а в четверть восьмого дали свет. Все его снова выключили. «Для порта та ночь была катастрофой, — говорит мэр, — но никогда ещё посёлок не был так дружен. На следующий год в этот же день в девять мы погасим огни. И хлеба хватит на всех».
+      - table:
+          title: "Слова к репортажу"
+          rows:
+            - ["la panadera", "хозяйка пекарни"]
+            - ["la vela", "свеча"]
+            - ["el segundo", "секунда"]
+            - ["el pescador", "рыбак"]
+            - ["el alcalde", "мэр"]
+      - choose:
+          title: "Что произошло в Мушии?"
+          source: noche_luz
+          skill: hubo_habra
+          items:
+            - q: "¿Por qué se fue la luz?"
+              options: "Cayó un rayo cerca. | La apagó el alcalde. | Se rompió una lámpara."
+              explain: "Cayó un rayo cerca del puerto y se fue la luz."
+            - q: "¿Qué señal vio la gente antes de la tormenta?"
+              options: "No había gatos en la calle. | Había luna llena. | Salió un arco iris."
+              explain: "«Si los gatos se esconden, habrá tormenta»… Ayer no había ni un gato."
+            - q: "¿Dónde se reunió la gente?"
+              options: "En la panadería y en la calle. | En el puerto. | En la iglesia."
+              explain: "En la panadería de Manuela había pan caliente y sitio para todos."
+            - q: "¿Por qué apagaron la luz por la mañana?"
+              options: "Les había gustado la noche. | Tenían sueño. | Había peligro."
+              explain: "El pueblo jamás ha estado tan junto."
+            - q: "¿Qué harán el año que viene?"
+              options: "Apagarán las luces a propósito. | Comprarán velas nuevas. | Rescatarán barcos."
+              explain: "El año que viene, el mismo día, apagaremos las luces a las nueve."
+      - sort:
+          title: "Расставьте по времени"
+          free: true
+          skill: hubo_habra
+          rule: none
+          groups:
+            "до полуночи": ["Cayó un rayo.", "Don Ramón tocó la guitarra.", "Los vecinos salieron con velas."]
+            "после полуночи": ["Rescataron dos barcos.", "Salió un arco iris.", "Volvió la luz."]
+      - write:
+          title: "Слова репортажа"
+          free: true
+          skill: tiempo_cielo
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Después de la lluvia vieron un ___ iris."
+              a: arco
+              explain: "El arco iris — радуга."
+            - q: "La luna llena ___ la plaza."
+              a: "iluminaba | iluminó"
+              explain: "Освещала — iluminaba."
+      - choose:
+          title: "Послушайте"
+          free: true
+          skill: hubo_habra
+          rule: none
+          items:
+            - say: "El año que viene habrá pan para todos."
+              options: "В следующем году хлеба хватит на всех. | В прошлом году хлеба не хватило. | В этом году хлеб был у всех."
+              explain: "Habrá — будет."
+              noaudio:
+                q: "Что значит «El año que viene habrá pan para todos»?"
+                options: "В следующем году хлеба хватит на всех. | В прошлом году хлеба не хватило. | В этом году хлеб был у всех."
+
+  - id: repaso_3
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · пара · врать"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "No quiero hacer el ridículo."
+              options: "Я не хочу выглядеть смешно. | Я не люблю людей, которые врут. | Моё желание — путешествовать по миру."
+              explain: "No quiero hacer el ridículo. — Я не хочу выглядеть смешно."
+              noaudio:
+                q: "Что значит «No quiero hacer el ridículo»?"
+                options: "Я не хочу выглядеть смешно. | Я не люблю людей, которые врут. | Моё желание — путешествовать по миру."
+            - say: "No me gusta la gente que miente."
+              options: "Я не люблю людей, которые врут. | Я не хочу выглядеть смешно. | Я живу со своим партнёром."
+              explain: "No me gusta la gente que miente. — Я не люблю людей, которые врут."
+              noaudio:
+                q: "Что значит «No me gusta la gente que miente»?"
+                options: "Я не люблю людей, которые врут. | Я не хочу выглядеть смешно. | Я живу со своим партнёром."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Я живу со своим партнёром. Vivo con mi ___."
+              a: pareja
+              format: "одно слово, начинается на «p…»"
+              explain: "Vivo con mi pareja. — Я живу со своим партнёром."
+            - q: "Мой лучший друг рыжий и с зелёными глазами. Mi mejor amigo es ___ y tiene ojos verdes."
+              a: pelirrojo
+              format: "одно слово, начинается на «p…»"
+              explain: "Mi mejor amigo es pelirrojo y tiene ojos verdes. — Мой лучший друг рыжий и с зелёными глазами."
+            - q: "Моё желание — путешествовать по миру. Mi ___ es viajar por el mundo."
+              a: deseo
+              format: "одно слово, начинается на «d…»"
+              explain: "Mi deseo es viajar por el mundo. — Моё желание — путешествовать по миру."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "¡Bienvenidos a nuestra casa! Pasad, por favor."
+              ru: "Добро пожаловать в наш дом! Проходите, пожалуйста."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Город прекрасный, и, к тому же, еда недорогая. La ciudad es preciosa y, ___, la comida es barata."
+              a: "además"
+              format: "одно слово, начинается на «a…»"
+              explain: "La ciudad es preciosa y, además, la comida es barata. — Город прекрасный, и, к тому же, еда недорогая."
+            - q: "Она очень щедрая с друзьями. Es muy ___ con sus amigos."
+              a: generosa
+              format: "одно слово, начинается на «g…»"
+              explain: "Es muy generosa con sus amigos. — Она очень щедрая с друзьями."
+            - q: "Возможно, мы поедем в Валенсию в эти длинные выходные. ___ vamos a Valencia este puente."
+              a: "Quizás"
+              format: "одно слово, начинается на «q…»"
+              explain: "Quizás vamos a Valencia este puente. — Возможно, мы поедем в Валенсию в эти длинные выходные."
+            - q: "В Испании Сочельник отмечают семейным ужином. En España la ___ se celebra con una cena familiar."
+              a: "Nochebuena"
+              format: "одно слово, начинается на «n…»"
+              explain: "En España la Nochebuena se celebra con una cena familiar. — В Испании Сочельник отмечают семейным ужином."
+
+  - id: escribe
+    kind: practice
+    title: "Un mensaje antes del viaje"
+    goal: "предупредить друзей о погоде и предложить план"
+    version: 2
+    allow: [traed, coged]
+    blocks:
+      - "Друзья приезжают к вам в выходные. Сначала соберите сообщение из готовых частей."
+      - table:
+          id: plan
+          title: "Сообщение перед поездкой"
+          rows:
+            - ["погода", "El sábado lloverá, pero el domingo hará sol."]
+            - ["условие", "Si llueve, nos quedaremos en casa."]
+            - ["совет", "Traed el paraguas y un jersey."]
+            - ["обещание", "Os esperaré en la estación."]
+      - choose:
+          title: "Что не подходит к плану?"
+          skill: si_futuro
+          rule: plan
+          items:
+            - q: "Вы пишете о погоде в субботу:"
+              options: "El sábado hará mucho frío. | El sábado hacía mucho frío. | El sábado hizo mucho frío."
+              explain: "О будущем — hará."
+            - q: "Вы даёте обещание:"
+              options: "Os llamaré al salir de casa. | Os llamaba al salir de casa. | Os he llamado ayer."
+              explain: "Обещание — futuro."
+      - write:
+          title: "Исправьте ошибку"
+          skill: si_futuro
+          rule: none
+          format: "правильная форма"
+          items:
+            - q: "Si hará sol, comeremos fuera. → Si ___ sol, comeremos fuera."
+              a: hace
+              explain: "После si — настоящее."
+            - q: "Mañana habrán tormentas. → Mañana ___ tormentas."
+              a: "habrá"
+              explain: "Форма одна: habrá."
+      - build:
+          title: "Соберите фразы"
+          skill: futuro
+          rule: plan
+          items:
+            - es: "Os esperaré en la estación a las diez."
+              ru: "Я буду ждать вас на вокзале в десять."
+              extra: [espero]
+            - es: "Si hace frío, encenderemos la calefacción."
+              ru: "Если будет холодно, включим отопление."
+              extra: ["hará"]
+      - compose:
+          title: "Ваше сообщение"
+          skill: [futuro, si_futuro, tiempo_cielo]
+          rule: none
+          items:
+            - q: "Напишите друзьям, 60–90 слов: какая будет погода в субботу и в воскресенье · два плана — на хорошую и на плохую погоду · что взять с собой · где вы их встретите."
+              format: "¡Hola, chicos! El sábado… Si…, …"
+              words: [45, 140]
+              sentences: 4
+              checks:
+                - label: "погода в будущем"
+                  re: "\\b(hara|habra|llovera|nevara|estara|tendremos|sera|soplara)\\b"
+                - label: "условие с si"
+                  any: [si]
+                - label: "что взять"
+                  any: [traed, coged, traer, paraguas, abrigo, jersey, "bañador", botas]
+                - label: "обещание"
+                  re: "\\b(os|te) (esperare|llamare|recogere|buscare|escribire|esperaremos)\\b"
+              sample: "¡Hola, chicos! El sábado hará frío y habrá niebla por la mañana, pero por la tarde el cielo se despejará. El domingo tendremos sol. Si hace buen tiempo, iremos al lago y comeremos allí. Si llueve, visitaremos el museo y por la noche haremos una tortilla enorme. Traed un jersey y botas. Os esperaré en la estación a las once. ¡Lo pasaremos muy bien!"
+              sample_ru: "Привет, ребята! В субботу утром будет холодно и туманно, но после обеда небо расчистится. В воскресенье нас ждёт солнце. Если погода будет хорошая, поедем на озеро и поедим там. Если пойдёт дождь, сходим в музей, а вечером сделаем огромную тортилью. Возьмите свитер и ботинки. Буду ждать вас на вокзале в одиннадцать. Отлично проведём время!"
+
+  - id: drill
+    kind: practice
+    title: "Было, есть, будет"
+    goal: "не путать прошедшее, настоящее и будущее"
+    version: 2
+    allow: [cima]
+    blocks:
+      - review:
+          title: "Вспомним"
+          skills: [al_infinitivo, pluscuam]
+          n: 2
+      - choose:
+          title: "Какое время?"
+          skill: futuro
+          rule: none
+          items:
+            - q: "El año que viene mis padres ___ a Canarias."
+              options: "irán | iban | fueron"
+              explain: "El año que viene — будущее."
+            - q: "El invierno pasado ___ mucho."
+              options: "nevó | nevará | nieva"
+              explain: "Прошлой зимой — nevó."
+            - q: "Cuando llegamos a la cima, ya ___ la niebla."
+              options: "se había ido | se irá | se va"
+              explain: "Туман ушёл раньше: se había ido."
+      - write:
+          title: "Прогноз и условие"
+          skill: si_futuro
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Si (tener, tú) ___ frío, cerraré la ventana."
+              a: tienes
+              explain: "После si — настоящее."
+            - q: "Mañana (salir) ___ el sol a las siete."
+              a: "saldrá"
+              explain: "Salir → saldrá."
+            - q: "El domingo no (poder, nosotros) ___ ir a la playa."
+              a: podremos
+              explain: "Poder → podremos."
+            - q: "Ayer (haber) ___ un accidente en la carretera."
+              a: hubo
+              explain: "Событие вчера: hubo."
+      - write:
+          title: "По-испански"
+          skill: futuro
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Завтра будет холодно."
+              a: "Mañana hará frío | Hará frío mañana | Mañana va a hacer frío"
+              explain: "Hacer frío → hará frío."
+            - q: "Я позвоню тебе вечером."
+              a: "Te llamaré por la noche | Te llamaré esta noche | Esta noche te llamaré | Por la noche te llamaré | Te llamaré por la tarde | Yo te llamaré esta noche"
+              explain: "Обещание — futuro."
+      - choose:
+          title: "Послушайте"
+          skill: futuro
+          rule: none
+          items:
+            - say: "No sé si vendrá Marco."
+              options: "Не знаю, придёт ли Марко. | Если Марко придёт, я узнаю. | Марко не знает, приходить ли ему."
+              explain: "Si здесь — «ли», и после него будущее возможно."
+              noaudio:
+                q: "Что значит «No sé si vendrá Marco»?"
+                options: "Не знаю, придёт ли Марко. | Если Марко придёт, я узнаю. | Марко не знает, приходить ли ему."
+            - say: "Si viene Marco, te llamaré."
+              options: "Если Марко придёт, я тебе позвоню. | Марко придёт и позвонит тебе. | Не знаю, позвонит ли Марко."
+              explain: "Si — «если», после него настоящее."
+              noaudio:
+                q: "Что значит «Si viene Marco, te llamaré»?"
+                options: "Если Марко придёт, я тебе позвоню. | Марко придёт и позвонит тебе. | Не знаю, позвонит ли Марко."
+      - note:
+          id: si_li
+          text: "Два разных _si_: «если» — после него только настоящее (_si viene_); «ли» — будущее можно (_no sé si vendrá_)."
+      - choose:
+          title: "«Если» или «ли»?"
+          skill: si_futuro
+          rule: si_li
+          items:
+            - q: "Pregúntale si ___ mañana."
+              options: "vendrá | vino | venía"
+              explain: "«Придёт ли» — будущее возможно."
+      - build:
+          title: "Соберите фразу"
+          skill: futuro
+          rule: none
+          items:
+            - es: "No sé si hará sol el domingo."
+              ru: "Не знаю, будет ли в воскресенье солнце."
+              extra: [hay]
+
+  - id: repaso_4
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · чудо · юмор"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Hola, cariño, ¿cómo fue tu día?"
+              options: "Привет, дорогой/дорогая, как прошёл твой день? | Наша дружба очень важна для меня. | Я хотел пойти на пляж; однако начался дождь."
+              explain: "Hola, cariño, ¿cómo fue tu día? — Привет, дорогой/дорогая, как прошёл твой день?"
+              noaudio:
+                q: "Что значит «Hola, cariño, ¿cómo fue tu día?»?"
+                options: "Привет, дорогой/дорогая, как прошёл твой день? | Наша дружба очень важна для меня. | Я хотел пойти на пляж; однако начался дождь."
+            - say: "Cuando llegó del aeropuerto, abrazó a toda la familia."
+              options: "Когда он приехал из аэропорта, он обнял всю семью. | Наша дружба очень важна для меня. | Я хотел пойти на пляж; однако начался дождь."
+              explain: "Cuando llegó del aeropuerto, abrazó a toda la familia. — Когда он приехал из аэропорта, он обнял всю семью."
+              noaudio:
+                q: "Что значит «Cuando llegó del aeropuerto, abrazó a toda la familia»?"
+                options: "Когда он приехал из аэропорта, он обнял всю семью. | Наша дружба очень важна для меня. | Я хотел пойти на пляж; однако начался дождь."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Это чудо! ¡Es un ___!"
+              a: milagro
+              format: "одно слово, начинается на «m…»"
+              explain: "¡Es un milagro! — Это чудо!"
+            - q: "Я хотел пойти на пляж; однако начался дождь. Quería ir a la playa; ___, empezó a llover."
+              a: "sin embargo"
+              format: "выражение: 2 слова, начинается на «s…»"
+              explain: "Quería ir a la playa; sin embargo, empezó a llover. — Я хотел пойти на пляж; однако начался дождь."
+            - q: "Дом покинули много лет назад. ___ la casa hace años."
+              a: "Abandonaron"
+              format: "одно слово, начинается на «a…»"
+              explain: "Abandonaron la casa hace años. — Дом покинули много лет назад."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Me molesta mucho el ruido por la noche."
+              ru: "Мне очень мешает шум по ночам."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Наша дружба очень важна для меня. Nuestra ___ es muy importante para mí."
+              a: amistad
+              format: "одно слово, начинается на «a…»"
+              explain: "Nuestra amistad es muy importante para mí. — Наша дружба очень важна для меня."
+            - q: "Что случилось? ¿Qué ha ___?"
+              a: sucedido
+              format: "одно слово, начинается на «s…»"
+              explain: "¿Qué ha sucedido? — Что случилось?"
+            - q: "Он мне отлично заходит, потому что у него прекрасное чувство юмора. Me cae genial porque tiene mucho sentido del ___."
+              a: humor
+              format: "одно слово, начинается на «h…»"
+              explain: "Me cae genial porque tiene mucho sentido del humor. — Он мне отлично заходит, потому что у него прекрасное чувство юмора."
+            - q: "Она очень искренняя подруга. Es una amiga muy ___."
+              a: sincera
+              format: "одно слово, начинается на «s…»"
+              explain: "Es una amiga muy sincera. — Она очень искренняя подруга."
+
+  - id: mision
+    kind: practice
+    title: "¿Vamos al monte?"
+    goal: "решить по прогнозу, ехать ли, и предупредить друзей"
+    version: 2
+    allow: [llevad, traed]
+    blocks:
+      - mission:
+          id: sierra
+          title: "Поход под вопросом"
+          text: "В воскресенье вы с друзьями собирались в горы под Мадридом. Прогноз: утром ясно и +8, после трёх часов — гроза и сильный ветер, ночью заморозки. Решите, ехать ли и во сколько вернуться."
+      - choose:
+          title: "Что говорит прогноз?"
+          source: sierra
+          skill: tiempo_cielo
+          items:
+            - q: "¿Cuándo es seguro caminar?"
+              options: "Por la mañana. | Por la tarde. | Por la noche."
+              explain: "Утром ясно, гроза — после трёх."
+            - q: "¿Qué ropa hay que llevar?"
+              options: "Ropa de abrigo. | Un bañador. | Unas sandalias."
+              explain: "Утром +8, ночью заморозки."
+      - chat:
+          id: ana_monte
+          title: "Звонок Аны"
+          with: "Ana"
+          skill: si_futuro
+          turns:
+            - say: "¡Hola! ¿Has visto el tiempo del domingo? | Привет! Прогноз на воскресенье уже посмотрели?"
+              task: "Скажите, что утром небо будет ясным."
+              write: "Sí, por la mañana el cielo estará despejado | Sí. Por la mañana estará despejado | Por la mañana el cielo estará despejado | Sí, por la mañana hará sol | Sí, estará despejado por la mañana"
+              format: "прогноз на утро"
+            - say: "¿Y por la tarde? | А после обеда?"
+              build: "Por la tarde habrá una tormenta."
+              ru: "После обеда будет гроза."
+              extra: [hubo]
+            - say: "¡Vaya, hombre! ¿Entonces no vamos? | Вот досада! Значит, не едем?"
+              task: "Ответьте от себя: ехать или нет и при каком условии."
+              compose:
+                format: "Si…, …"
+                words: [4, 35]
+                checks:
+                  - label: "условие с si"
+                    any: [si]
+                  - label: "глагол в будущем"
+                    re: "\\b\\w+(are|ere|ire|dre|aremos|eremos|iremos|dremos|bremos|hare|haremos)\\b"
+                sample: "Sí, vamos. Si salimos a las ocho, volveremos antes de las tres."
+                sample_ru: "Едем. Если выйдем в восемь, вернёмся до трёх."
+            - say: "Me parece bien. ¿Qué llevo? | Хорошо. Что мне взять?"
+              task: "Посоветуйте взять тёплую куртку."
+              write: "Lleva una chaqueta | Lleva un abrigo | Lleva una cazadora | Coge una chaqueta | Trae una chaqueta | Coge un abrigo"
+              format: "lleva…"
+            - say: "Vale. Pablo pregunta si iremos en coche. | Ладно. Пабло спрашивает, поедем ли мы на машине."
+              task: "Скажите, что поедете поездом."
+              choose: "No, iremos en tren. | No, fuimos en tren. | No, si iremos en tren."
+              explain: "Планы — futuro: iremos."
+            - say: "¡Perfecto! Si llegas tarde, te esperaré en el andén. | Отлично! Если опоздаешь, я подожду тебя на платформе."
+      - compose:
+          title: "Сообщение всей группе"
+          free: true
+          skill: [futuro, si_futuro]
+          rule: none
+          items:
+            - q: "Напишите в общий чат, 50–80 слов: какая будет погода утром и днём · во сколько и где встречаетесь · что взять · что сделаете, если погода испортится раньше."
+              format: "¡Hola a todos! El domingo…"
+              words: [40, 130]
+              sentences: 4
+              checks:
+                - label: "погода"
+                  re: "\\b(hara|habra|estara|llovera|soplara|helara)\\b"
+                - label: "встреча"
+                  any: [quedamos, "nos vemos", "estación", "a las"]
+                - label: "условие с si"
+                  any: [si]
+                - label: "что взять"
+                  any: [traed, llevad, abrigo, chaqueta, botas, agua, comida]
+              sample: "¡Hola a todos! El domingo por la mañana el cielo estará despejado, pero hará frío: ocho grados. Quedamos a las ocho en la estación. Llevad botas, una chaqueta y agua. Por la tarde habrá una tormenta, así que volveremos antes de las tres. Si el tiempo cambia antes, comeremos en el pueblo y cogeremos el primer tren."
+              sample_ru: "Всем привет! В воскресенье утром небо будет ясным, но будет холодно: восемь градусов. Встречаемся в восемь на вокзале. Возьмите ботинки, куртку и воду. После обеда будет гроза, поэтому вернёмся до трёх. Если погода испортится раньше, поедим в посёлке и сядем на первый поезд."
+
+  - id: quiz
+    kind: quiz
+    title: "Тест: ¿Qué tiempo hará?"
+    goal: "проверить цели темы: прогноз, условие, стихия"
+    version: 2
+    check: soft
+    blocks:
+      - "Это тест по теме «¿Qué tiempo hará?»: пятнадцать заданий."
+      - cando:
+          - "рассказать, какая будет погода: lloverá, habrá niebla"
+          - "поставить условие: si hace sol, iremos"
+          - "сказать, что было и что будет: hubo, había, habrá"
+          - "назвать явления и время суток: el trueno, la inundación, al amanecer"
+      - write:
+          title: "Диктант"
+          skill: futuro
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Mañana el cielo estará cubierto."
+              a: "Mañana el cielo estará cubierto"
+              explain: "Mañana el cielo estará cubierto. — Завтра небо будет затянуто."
+              noaudio:
+                q: "Напишите по-испански: «Завтра небо будет затянуто»."
+                a: "Mañana el cielo estará cubierto"
+      - choose:
+          title: "Послушайте"
+          rule: none
+          items:
+            - say: "Si se aclara el cielo, saldremos a pasear."
+              options: "Если прояснится, пойдём гулять. | Прояснилось, и мы пошли гулять. | Мы гуляем, даже если пасмурно."
+              explain: "Si se aclara — если прояснится."
+              noaudio:
+                q: "Что значит «Si se aclara el cielo, saldremos a pasear»?"
+                options: "Если прояснится, пойдём гулять. | Прояснилось, и мы пошли гулять. | Мы гуляем, даже если пасмурно."
+              skill: si_futuro
+            - say: "Hubo una inundación y los bomberos rescataron a dos niños."
+              options: "Было наводнение, и пожарные спасли двух детей. | Был пожар, и дети вызвали пожарных. | Будет наводнение, и пожарные готовы."
+              explain: "Hubo una inundación — случилось наводнение."
+              noaudio:
+                q: "Что значит «Hubo una inundación y los bomberos rescataron a dos niños»?"
+                options: "Было наводнение, и пожарные спасли двух детей. | Был пожар, и дети вызвали пожарных. | Будет наводнение, и пожарные готовы."
+              skill: hubo_habra
+            - say: "Salimos de madrugada, con luna llena."
+              options: "Мы вышли до рассвета, в полнолуние. | Мы вышли на закате, луны не было. | Мы вернулись в полдень."
+              explain: "De madrugada — до рассвета."
+              noaudio:
+                q: "Что значит «Salimos de madrugada, con luna llena»?"
+                options: "Мы вышли до рассвета, в полнолуние. | Мы вышли на закате, луны не было. | Мы вернулись в полдень."
+              skill: tiempo_cielo
+      - write:
+          title: "Вставьте форму"
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "El lunes (tener, nosotros) ___ sol en toda la costa."
+              a: tendremos
+              explain: "Tener → tendr-."
+              skill: futuro
+            - q: "Si (llover) ___, no iremos al monte."
+              a: llueve
+              explain: "После si — настоящее."
+              mistakes:
+                lloverá: "После si будущего нет: si **llueve**."
+              skill: si_futuro
+            - q: "Cuando llegué, no (haber) ___ nadie en la playa."
+              a: "había"
+              explain: "Обстановка — había."
+              skill: hubo_habra
+      - write:
+          title: "Скажите по-испански"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Завтра будет солнечно."
+              a: "Mañana hará sol | Hará sol mañana | Mañana va a hacer sol"
+              explain: "Hacer sol → hará sol."
+              skill: futuro
+            - q: "Вчера была гроза."
+              a: "Ayer hubo una tormenta | Hubo una tormenta ayer | Ayer hubo tormenta"
+              explain: "Событие — hubo."
+              skill: hubo_habra
+      - build:
+          title: "Соберите фразу"
+          skill: si_futuro
+          rule: none
+          items:
+            - es: "Si tienes tiempo, te enseñaré la ciudad."
+              ru: "Если у тебя есть время, я покажу тебе город."
+              extra: ["tendrás"]
+    quiz:
+      - q: "¿Qué ___ mañana por la noche?"
+        options: "haremos | haceremos | hacíamos"
+        explain: "Hacer → har-: haremos."
+        skill: futuro
+      - q: "Después de la tormenta salió el ___."
+        options: "arco iris | trueno | anochecer"
+        explain: "После дождя — радуга."
+        skill: tiempo_cielo
+      - q: "El perro ___ de miedo debajo de la mesa."
+        options: "tiembla | sopla | brilla"
+        explain: "Дрожит — tiembla."
+        skill: tiempo_cielo
+      - q: "En aquella época ___ huracanes todos los años."
+        options: "había | hubieron | habrá"
+        explain: "Повторялось раньше — había."
+        skill: hubo_habra
+      - q: "«El cielo está despejado». Нужен ли зонт?"
+        options: "Нет, небо ясное. | Да, скоро дождь. | Да, всё небо в тучах."
+        explain: "Despejado — безоблачный."
+        skill: tiempo_cielo

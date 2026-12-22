@@ -1,0 +1,2550 @@
+id: ojala
+number: 66
+level: B1
+title: "¡Ojalá! — последний вечер года"
+goals:
+  - "пересказать просьбу: me pide que vaya, me pidió que fuera"
+  - "сказать «вот бы…» о несбыточном и вежливое «я бы хотел»"
+  - "говорить о спорте, играх и праздниках"
+  - "пригласить, уговорить и вежливо отказаться"
+
+# План B1, тема 66: просьба в прошлом, ojalá + imperfecto de subjuntivo, quisiera — только частые формы (B1-10, B1-13).
+# Сюжет: 31 декабря. Днём забег San Silvestre в костюмах, ночью двенадцать виноградин во дворе.
+# Карта экранов: docs/site_slide_maps/66_ojala.md
+lessons:
+  - id: invitacion
+    kind: dialogue
+    title: "¿Correr? ¡Ni hablar!"
+    goal: "понять, кого и как уговорили бежать"
+    version: 2
+    unlocks: [imperfect_subjunctive]
+    allow: [san, silvestre, diciembre, churros, chocolate, "kilómetros", "doña", paquita, "sofá", zapatillas, carrera, oportunidad, cita, gratis, madrugar, tener, tengo, "tenía", tiene]
+    vocab:
+      - "🤝 tener un compromiso [тэнэ́р ун компроми́со] — быть занятым, иметь договорённость {forms: [tengo un compromiso, tenía un compromiso, tener un compromiso, ten, tendría, tendríais, tendríamos, tendrían, tendrías, tened, tenemos, tenga, tengan, tengo, tenido, teniendo, tenéis, tenía, teníais, teníamos, tenían, tenías, tiene, tienen, tienes, tuve, tuvieron, tuvimos, tuviste, tuvisteis, tuvo], note: \"Не «компромисс», а обещание или встреча.\"} :: Lo siento, tengo un compromiso. — Простите, я уже договорился о встрече."
+      - "🙅 ni hablar [ни абла́р] — ни за что, и речи быть не может {forms: [ni hablar]} :: ¿Madrugar? ¡Ni hablar! — Рано вставать? Ни за что!"
+      - "✋ ¡qué va! [кэ ба] — да ну, вовсе нет {forms: [qué va]} :: ¿Estás cansado? — ¡Qué va! — Ты устал? — Да ну, вовсе нет!"
+      - "🎯 la ocasión [окасьо́н] — случай, повод :: Es una buena ocasión para hablar. — Это хороший повод поговорить."
+    blocks:
+      - "28 декабря. В подъезде висит лист: «San Silvestre, 31 de diciembre. ¿Quién corre?» Записался один дон Антонио — думал, что это жалоба. Послушайте."
+      - dialogue:
+          id: portal_66
+          hidden: true
+          lines:
+            - "Lucía: La jefa me pidió que buscara un equipo para la carrera. ¿Vienes? | Начальница попросила меня собрать команду на забег. Пойдёшь?"
+            - "Pablo: ¿Correr? ¡Ni hablar! | Бежать? Ни за что!"
+            - "Lucía: Son solo cinco kilómetros. | Всего пять километров."
+            - "Pablo: Además, tengo un compromiso. | И потом, у меня встреча."
+            - "Lucía: ¿Con quién? | С кем?"
+            - "Pablo: Con el sofá. | С диваном."
+            - "Señora: Es una buena ocasión para usar las zapatillas que te regalé. | Хороший повод надеть кроссовки, которые я тебе подарила."
+            - "Pablo: Ojalá pudiera, doña Paquita, pero… | Рад бы, донья Пакита, но…"
+            - "Lucía: Al final hay chocolate con churros. Gratis. | В конце дают шоколад с чуррос. Бесплатно."
+            - "Pablo: ¿A qué hora salimos? | Во сколько выходим?"
+      - choose:
+          title: "Почему Пабло согласился?"
+          source: portal_66
+          items:
+            - q: "¿Para qué busca gente Lucía?"
+              options: "Para una carrera. | Para una cena. | Para el teatro."
+              explain: "La jefa me pidió que buscara un equipo para la carrera."
+            - q: "¿Es verdad que Pablo está ocupado?"
+              options: "No, quiere descansar. | Sí, trabaja. | Sí, tiene una cita."
+              explain: "¿Con quién? — Con el sofá."
+            - q: "¿Qué lo hace cambiar de idea?"
+              options: "La comida. | Las zapatillas. | La señora."
+              explain: "Al final hay chocolate con churros. Gratis."
+      - learn: ["tener un compromiso", "ni hablar", "¡qué va!", "la ocasión"]
+      - match:
+          title: "Соедините пары"
+          free: true
+          rule: none
+          pairs:
+            - "tener un compromiso — быть занятым, иметь договорённость"
+            - "ni hablar — ни за что, и речи быть не может"
+            - "¡qué va! — да ну, вовсе нет"
+            - "la ocasión — случай, повод"
+      - text:
+          id: notice
+          slide: new
+          text: "Лусия говорит: _La jefa me **pidió** que **buscara** un equipo_. Просьба уже в прошлом — и после **que** стоит новая форма: **buscara**. А Пабло вздыхает: _Ojalá **pudiera**_ — «рад бы, да не могу»."
+      - choose:
+          title: "Когда просили?"
+          free: true
+          rule: notice
+          items:
+            - q: "Me pidió que buscara un equipo."
+              options: "Раньше, в прошлом. | Просит сейчас. | Попросит завтра."
+              explain: "Pidió … que buscara — просьба в прошлом."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "О деньгах и речи быть не может. De dinero, ___."
+              a: "ni hablar"
+              format: "выражение: 2 слова"
+              explain: "De dinero, ni hablar. — О деньгах и речи быть не может."
+            - q: "Дорого? Вовсе нет! Это бесплатно. ¿Caro? ___ Es gratis."
+              a: "¡Qué va!"
+              format: "выражение: 2 слова"
+              explain: "¿Caro? ¡Qué va! Es gratis. — Дорого? Вовсе нет! Это бесплатно."
+            - q: "Мы упустили случай. Perdimos la ___."
+              a: "ocasión | oportunidad"
+              format: "одно слово"
+              explain: "Perdimos la ocasión. — Мы упустили случай."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Lo siento, tengo un compromiso."
+              ru: "Простите, я уже договорился о встрече."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Esa tarde tenía un compromiso."
+              options: "В тот вечер у меня была назначена встреча. | Вечером я был свободен. | Вечером мы пришли к согласию."
+              explain: "Esa tarde tenía un compromiso. — В тот вечер у меня была назначена встреча."
+              noaudio:
+                q: "Что значит «Esa tarde tenía un compromiso»?"
+                options: "В тот вечер у меня была назначена встреча. | Вечером я был свободен. | Вечером мы пришли к согласию."
+            - say: "Perdimos la ocasión."
+              options: "Мы упустили случай. | Мы потеряли надежду. | Мы опоздали на встречу."
+              explain: "Perdimos la ocasión. — Мы упустили случай."
+              noaudio:
+                q: "Что значит «Perdimos la ocasión»?"
+                options: "Мы упустили случай. | Мы потеряли надежду. | Мы опоздали на встречу."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Es una buena ocasión para hablar."
+              ru: "Это хороший повод поговорить."
+
+  - id: pidio_que
+    kind: grammar
+    title: "Me pidió que fuera"
+    goal: "пересказать просьбу из прошлого"
+    version: 2
+    allow: [piano, paciencia, fuese, tener, tuviera, tuvieron]
+    vocab:
+      - "🎪 entretener [энтрэтэнэ́р] — развлекать; задерживать {note: \"Как tener: entretengo.\"} :: Entretiene a los niños. — Он развлекает детей."
+      - "🏃 alcanzar [альканθа́р] — догонять, достигать; дотягиваться :: No lo alcancé. — Я его не догнал."
+    blocks:
+      - compare:
+          id: sdvig_pros
+          title: "Просят сейчас или просили тогда"
+          cards:
+            - head: "просьба сейчас"
+              say: false
+              label: "que + presente de subjuntivo"
+              tone: blue
+              ex: ["Me **pide** que **vaya**. — Он просит меня прийти.", "Quiere que **lo llame**. — Она хочет, чтобы я ему позвонил."]
+            - head: "просьба в прошлом"
+              say: false
+              label: "que + новая форма на -ra"
+              tone: sun
+              ex:
+                - "Me **pidió** que **fuera**. — Он попросил меня прийти."
+                - "Quería que **lo llamara**. — Она хотела, чтобы я ему позвонил."
+      - table:
+          id: forma_ra
+          title: "Как получить форму на -ra"
+          rows:
+            - ["ellos habla**ron** →", "habla**ra**, habla**ras**, habláramos, habla**ran**"]
+            - ["ellos comie**ron** →", "comie**ra**"]
+            - ["ellos fue**ron** →", "fue**ra** (ir и ser)"]
+            - ["ellos hicie**ron** →", "hicie**ra**"]
+            - ["ellos tuvie**ron** →", "tuvie**ra**"]
+            - ["ellos pudie**ron** →", "pudie**ra**"]
+            - ["ellos vinie**ron** →", "vinie**ra**"]
+      - note:
+          id: recept_ra
+          text: "Возьмите форму **ellos** в indefinido, уберите **-ron**, добавьте **-ra**: _dijeron → dije**ra**_. Исключений нет: все странности уже есть в **ellos**. На B1 хватит десятка частых форм. Есть и второй вариант, на **-se** (_fuese_) — узнавайте его, но говорить можно всегда на **-ra**."
+      - choose:
+          title: "Выберите форму"
+          skill: pidio_que
+          rule: sdvig_pros
+          items:
+            - q: "Mi madre me pidió que ___ pan."
+              options: "comprara | compre | compraba"
+              explain: "Pidió → comprara."
+            - q: "Mi madre me pide que ___ pan."
+              options: "compre | comprara | compro"
+              explain: "Pide → compre."
+            - q: "Quería que nosotros ___ con él."
+              options: "fuéramos | vamos | iremos"
+              explain: "Quería → fuéramos."
+      - write:
+          title: "Поставьте форму"
+          skill: pidio_que
+          rule: forma_ra
+          format: "одно слово"
+          items:
+            - q: "ellos hicieron → que yo ___"
+              a: hiciera
+              explain: "Hicieron → hiciera."
+            - q: "ellos vinieron → que tú ___"
+              a: vinieras
+              explain: "Vinieron → vinieras."
+            - q: "ellos dijeron → que ella ___"
+              a: dijera
+              explain: "Dijeron → dijera."
+            - q: "Me pidió que (tener) ___ paciencia. (yo)"
+              a: tuviera
+              explain: "Tuvieron → tuviera."
+      - learn: [entretener, alcanzar]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["entretener — развлекать; задерживать", "alcanzar — догонять, достигать; дотягиваться"]
+      - write:
+          title: "Впишите слово"
+          rule: none
+          items:
+            - q: "Больше тебя не задерживаю. No te ___ más."
+              a: entretengo
+              format: "одно слово"
+              explain: "No te entretengo más. — Больше тебя не задерживаю."
+            - q: "Я не дотягиваюсь до верхней тарелки. No ___ el plato de arriba."
+              a: alcanzo
+              format: "одно слово"
+              explain: "No alcanzo el plato de arriba. — Я не дотягиваюсь до верхней тарелки."
+      - choose:
+          title: "Послушайте"
+          skill: pidio_que
+          rule: sdvig_pros
+          items:
+            - say: "Me dijo que no la esperara."
+              options: "Она сказала, чтобы я её не ждал. | Она сказала, что не ждёт меня. | Она сказала, что я не ждал."
+              explain: "Que no la esperara — просьба."
+              noaudio:
+                q: "Что значит «Me dijo que no la esperara»?"
+                options: "Она сказала, чтобы я её не ждал. | Она сказала, что не ждёт меня. | Она сказала, что я не ждал."
+            - say: "Nos pide que corramos."
+              options: "Он просит нас бежать. | Он просил нас бежать. | Мы просим его бежать."
+              explain: "Pide → corramos: сейчас."
+              noaudio:
+                q: "Что значит «Nos pide que corramos»?"
+                options: "Он просит нас бежать. | Он просил нас бежать. | Мы просим его бежать."
+      - build:
+          title: "Соберите фразу"
+          skill: pidio_que
+          rule: forma_ra
+          items:
+            - es: "Me pidieron que hiciera la cena."
+              ru: "Меня попросили приготовить ужин."
+              extra: [haga]
+      - write:
+          title: "По-испански"
+          skill: pidio_que
+          rule: sdvig_pros
+          format: "фраза по-испански"
+          items:
+            - q: "Он попросил меня прийти."
+              a: "Me pidió que fuera | Me pidió que viniera | Me ha pedido que vaya | Me pidió que fuese"
+              explain: "Pidió → que fuera / viniera."
+            - q: "Она хотела, чтобы я позвонил."
+              a: "Quería que llamara | Quería que yo llamara | Ella quería que llamara | Quería que la llamara | Quería que lo llamara | Quería que le llamara"
+              explain: "Quería → que llamara."
+      - compose:
+          title: "Что от вас хотели"
+          skill: pidio_que
+          rule: sdvig_pros
+          items:
+            - q: "Вспомните три просьбы, которые вам досталось услышать в детстве: кто и о чём просил."
+              format: "Mi abuela siempre me pedía que…"
+              words: [8, 50]
+              sentences: 3
+              checks:
+                - label: "просьба в прошлом"
+                  re: "\\b(pidi\\w+|pedia\\w*|queria\\w*|dijo|decia\\w*|quiso) que (\\w+ ){0,3}\\w{2,}(ara|era|ase|ese)(s|n|mos)?\\b"
+                - label: "ещё одна"
+                  re: "que (\\w+ ){0,3}\\w{2,}(ara|era|ase|ese)(s|n|mos)?\\b(.|\\n)*que (\\w+ ){0,3}\\w{2,}(ara|era|ase|ese)(s|n|mos)?\\b"
+              sample: "Mi abuela me pedía que comiera más. Mi madre quería que tocara el piano. El vecino solo quería que no lo tocara."
+              sample_ru: "Бабушка просила, чтобы я ел побольше. Мама хотела, чтобы я играл на пианино. А сосед хотел только, чтобы я на нём не играл."
+
+  - id: vocab_carrera
+    kind: vocab
+    title: "Un equipo de cinco kilómetros"
+    goal: "рассказать о соревнованиях и болельщиках"
+    version: 2
+    allow:
+      - ajedrez
+      - "fútbol"
+      - "récord"
+      - estrella
+      - hielo
+      - mojada
+      - plata
+      - carrera
+      - participar
+      - "kilómetros"
+      - equivocada
+      - ninguno
+      - deporte
+      - don
+      - entera
+      - contra
+      - "equivoqué"
+      - es
+      - ser
+      - "éramos"
+      - tomar
+      - "tomé"
+    vocab:
+      - "📣 ser aficionado/a a [сэр афиθьона́до а] — увлекаться, быть любителем {forms: [soy aficionado al, aficionado al, aficionada al, aficionado a, aficionada a, aficionado, aficionada, aficionados, era, erais, eran, eras, eres, es, fue, fueron, fui, fuimos, fuiste, fuisteis, sea, sean, sed, sería, seríais, seríamos, serían, serías, sido, siendo, sois, somos, son, soy, sé, éramos]} :: Soy aficionado al ajedrez. — Я увлекаюсь шахматами."
+      - "🏁 la competición [компэтиθьо́н] — соревнование :: La competición empieza a las cinco. — Соревнование начинается в пять."
+      - "🏆 el campeonato [кампэона́то] — чемпионат :: Ganaron el campeonato. — Они выиграли чемпионат."
+      - "🏟 la pista [пи́ста] — площадка, трек, дорожка {note: \"Ещё pista — «подсказка».\"} :: La pista está mojada. — Дорожка мокрая."
+      - "🙋 tomar parte en [тома́р па́ртэ эн] — принимать участие в {forms: [tomé parte en, tomar parte en, tomar parte, toman parte en, toma, tomaba, tomabais, tomaban, tomabas, tomad, tomado, tomamos, toman, tomando, tomaron, tomaría, tomaríais, tomaríamos, tomarían, tomarías, tomas, tomaste, tomasteis, tome, tomen, tomo, tomábamos, tomáis, tomé, tomó]} :: Tomé parte en la carrera. — Я участвовал в забеге."
+      - "🌍 mundial [мундья́ль] — мировой {note: \"el Mundial — чемпионат мира.\"} :: Es un récord mundial. — Это мировой рекорд."
+      - "🥇 la medalla [мэда́йа] — медаль :: Ganó una medalla de plata. — Она завоевала серебряную медаль."
+      - "🇪🇸 la selección [сэлекθьо́н] — сборная; отбор :: Juega en la selección. — Он играет в сборной."
+    blocks:
+      - "Команда называется «Los del portal». Тренер — сеньора Пакита: у неё есть свисток и стул."
+      - learn: ["ser aficionado/a a", "la competición", "el campeonato", "la pista"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs:
+            - "ser aficionado/a a — увлекаться, быть любителем"
+            - "la competición — соревнование"
+            - "el campeonato — чемпионат"
+            - "la pista — площадка, трек, дорожка"
+      - learn: ["tomar parte en", mundial, "la medalla", "la selección"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "¿Vas a ___ parte? — Ты будешь участвовать?"
+              options: "tomar | aficionada | medalla"
+              explain: "tomar parte en — принимать участие в."
+            - q: "Una estrella ___. — Мировая звезда."
+              options: "mundial | aficionada | pista"
+              explain: "mundial — мировой."
+            - q: "Lleva la ___ de su abuela. — Она носит бабушкин медальон."
+              options: "medalla | selección | pista"
+              explain: "la medalla — медаль."
+            - q: "Hoy juega la ___. — Сегодня играет сборная."
+              options: "selección | competición | medalla"
+              explain: "la selección — сборная; отбор."
+      - dialogue:
+          id: entreno
+          title: "Первая тренировка"
+          lines:
+            - "Señora: ¿Quién es aficionado al deporte? | Кто увлекается спортом?"
+            - "Tom: Yo. Lo veo todos los domingos. | Я. Смотрю каждое воскресенье."
+            - "Señora: Digo hacerlo. | Я говорю — заниматься."
+            - "Irina: En la escuela gané una medalla. | Я в школе завоевала медаль."
+            - "Pablo: ¿En qué competición? | На каком соревновании?"
+            - "Irina: Ajedrez. Éramos dos. | Шахматы. Нас было двое."
+            - "Vecino: Yo estuve a punto de entrar en la selección. | Я чуть не попал в сборную."
+            - "Lucía: ¿De verdad? | Правда?"
+            - "Vecino: Sí. Me equivoqué de puerta. | Да. Дверью ошибся."
+      - choose:
+          title: "Кто тут спортсмен?"
+          source: entreno
+          skill: deporte_b1
+          items:
+            - q: "¿Qué deporte hace Tom?"
+              options: "Ninguno, solo lo mira. | Fútbol. | Ajedrez."
+              explain: "Lo veo todos los domingos."
+            - q: "¿Cuánta gente jugó contra Irina?"
+              options: "Una persona. | Dos personas. | Una escuela entera."
+              explain: "Éramos dos."
+            - q: "¿Por qué casi entró don Antonio en la selección?"
+              options: "Abrió la puerta equivocada. | Corría muy bien. | Lo invitaron."
+              explain: "Me equivoqué de puerta."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Она большая любительница футбола. Es muy ___ al fútbol."
+              a: aficionada
+              format: "одно слово"
+              explain: "Es muy aficionada al fútbol. — Она большая любительница футбола."
+            - q: "Мне не нравится соревноваться. No me gusta la ___."
+              a: "competición"
+              format: "одно слово"
+              explain: "No me gusta la competición. — Мне не нравится соревноваться."
+            - q: "Чемпионат Испании. El ___ de España."
+              a: campeonato
+              format: "одно слово"
+              explain: "El campeonato de España. — Чемпионат Испании."
+            - q: "Каток. Una ___ de hielo."
+              a: pista
+              format: "одно слово"
+              explain: "Una pista de hielo. — Каток."
+            - q: "Она носит бабушкин медальон. Lleva la ___ de su abuela."
+              a: medalla
+              format: "одно слово"
+              explain: "Lleva la medalla de su abuela. — Она носит бабушкин медальон."
+            - q: "Сегодня играет сборная. Hoy juega la ___."
+              a: "selección"
+              format: "одно слово"
+              explain: "Hoy juega la selección. — Сегодня играет сборная."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Tomé parte en la carrera."
+              ru: "Я участвовал в забеге."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Es un récord mundial."
+              ru: "Это мировой рекорд."
+      - write:
+          title: "Одним словом"
+          free: true
+          skill: deporte_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "El que gana recibe una ___."
+              a: medalla
+              explain: "Медаль — la medalla."
+            - q: "El equipo de un país: la ___."
+              a: "selección"
+              explain: "Сборная — la selección."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Una pista de hielo."
+              options: "Каток. | Гоночный трек. | Холодная дорога."
+              explain: "Una pista de hielo. — Каток."
+              noaudio:
+                q: "Что значит «Una pista de hielo»?"
+                options: "Каток. | Гоночный трек. | Холодная дорога."
+            - say: "No me gusta la competición."
+              options: "Мне не нравится соревноваться. | Соревнование отменили. | Я люблю побеждать."
+              explain: "No me gusta la competición. — Мне не нравится соревноваться."
+              noaudio:
+                q: "Что значит «No me gusta la competición»?"
+                options: "Мне не нравится соревноваться. | Соревнование отменили. | Я люблю побеждать."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "La competición empieza a las cinco."
+              ru: "Соревнование начинается в пять."
+
+  - id: escucha_carrera
+    kind: practice
+    supplemental: true
+    title: "На слух · Команда подъезда"
+    goal: "узнать на слух слова о забеге"
+    version: 2
+    allow: [gratis, "fútbol", "récord", mojada, participar, el, la, a, de, mundial, "tenía", un, tomar, al, "está", tarde, su, es]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "No me gusta la competición."
+              options: "Мне не нравится соревноваться. | Она носит бабушкин медальон. | О деньгах и речи быть не может."
+              explain: "No me gusta la competición. — Мне не нравится соревноваться."
+              noaudio:
+                q: "Что значит «No me gusta la competición»?"
+                options: "Мне не нравится соревноваться. | Она носит бабушкин медальон. | О деньгах и речи быть не может."
+            - say: "Es muy aficionada al fútbol."
+              options: "Она большая любительница футбола. | Мне не нравится соревноваться. | О деньгах и речи быть не может."
+              explain: "Es muy aficionada al fútbol. — Она большая любительница футбола."
+              noaudio:
+                q: "Что значит «Es muy aficionada al fútbol»?"
+                options: "Она большая любительница футбола. | Мне не нравится соревноваться. | О деньгах и речи быть не может."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Lleva la medalla de su abuela."
+              q: "Lleva la ___ de su abuela."
+              a: medalla
+              format: "одно слово"
+              noaudio:
+                q: "Она носит бабушкин медальон. Lleva la ___ de su abuela."
+                a: medalla
+                format: "одно слово"
+              explain: "Lleva la medalla de su abuela. — Она носит бабушкин медальон."
+            - say: "El campeonato de España."
+              q: "El ___ de España."
+              a: campeonato
+              format: "одно слово"
+              noaudio:
+                q: "Чемпионат Испании. El ___ de España."
+                a: campeonato
+                format: "одно слово"
+              explain: "El campeonato de España. — Чемпионат Испании."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "¿Caro? ¡Qué va! Es gratis."
+              q: "Какое слово прозвучало?"
+              options: "¡Qué va! | pista | ni hablar"
+              noaudio:
+                q: "Дорого? Вовсе нет! Это бесплатно. ¿Caro? ___ Es gratis."
+                options: "¡Qué va! | pista | ni hablar"
+              explain: "¿Caro? ¡Qué va! Es gratis. — Дорого? Вовсе нет! Это бесплатно."
+            - say: "Hoy juega la selección."
+              q: "Какое слово прозвучало?"
+              options: "selección | campeonato | competición"
+              noaudio:
+                q: "Сегодня играет сборная. Hoy juega la ___."
+                options: "selección | campeonato | competición"
+              explain: "Hoy juega la selección. — Сегодня играет сборная."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Perdimos la ocasión."
+              options: "Мы упустили случай. | Сегодня играет сборная. | Ты будешь участвовать?"
+              explain: "Perdimos la ocasión. — Мы упустили случай."
+              noaudio:
+                q: "Что значит «Perdimos la ocasión»?"
+                options: "Мы упустили случай. | Сегодня играет сборная. | Ты будешь участвовать?"
+            - say: "Esa tarde tenía un compromiso."
+              options: "В тот вечер у меня была назначена встреча. | Мне не нравится соревноваться. | О деньгах и речи быть не может."
+              explain: "Esa tarde tenía un compromiso. — В тот вечер у меня была назначена встреча."
+              noaudio:
+                q: "Что значит «Esa tarde tenía un compromiso»?"
+                options: "В тот вечер у меня была назначена встреча. | Мне не нравится соревноваться. | О деньгах и речи быть не может."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "¿Vas a tomar parte?"
+              q: "¿Vas a ___ parte?"
+              a: tomar
+              format: "одно слово"
+              noaudio:
+                q: "Ты будешь участвовать? ¿Vas a ___ parte?"
+                a: "tomar | participar"
+                format: "одно слово"
+              explain: "¿Vas a tomar parte? — Ты будешь участвовать?"
+            - say: "De dinero, ni hablar."
+              q: "De dinero, ___."
+              a: "ni hablar"
+              format: "выражение: 2 слова"
+              noaudio:
+                q: "О деньгах и речи быть не может. De dinero, ___."
+                a: "ni hablar"
+                format: "выражение: 2 слова"
+              explain: "De dinero, ni hablar. — О деньгах и речи быть не может."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "La pista está mojada."
+              a: "La pista está mojada"
+              explain: "La pista está mojada. — Дорожка мокрая."
+              noaudio:
+                q: "Напишите по-испански: «Дорожка мокрая»."
+                a: "La pista está mojada"
+            - say: "Es un récord mundial."
+              a: "Es un récord mundial"
+              explain: "Es un récord mundial. — Это мировой рекорд."
+              noaudio:
+                q: "Напишите по-испански: «Это мировой рекорд»."
+                a: "Es un récord mundial"
+
+  - id: vocab_deporte
+    kind: vocab
+    title: "Al aire libre"
+    goal: "рассказать, каким спортом вы занимаетесь"
+    version: 2
+    allow:
+      - patinaje
+      - "artístico"
+      - "bañera"
+      - "máscara"
+      - "portería"
+      - peces
+      - hielo
+      - orgulloso
+      - piscina
+      - concierto
+      - tartas
+      - tele
+      - exige
+      - contra
+      - don
+      - "marqué"
+      - "rápida"
+      - silencio
+      - deporte
+      - tengo
+      - es
+      - fue
+      - fuimos
+      - tomo
+      - marcado
+      - marcar
+      - "marcó"
+      - probar
+      - "probó"
+      - prueba
+    vocab:
+      - "🌳 al aire libre [аль а́йрэ ли́брэ] — на свежем воздухе {forms: [al aire libre]} :: Cenamos al aire libre. — Мы ужинаем на свежем воздухе."
+      - "⚽️ marcar un gol [марка́р ун голь] — забить гол {forms: [marcó un gol, marcar un gol, marcaron un gol, marca, marcaba, marcabais, marcaban, marcabas, marcad, marcado, marcamos, marcan, marcando, marcaron, marcaría, marcaríais, marcaríamos, marcarían, marcarías, marcas, marcaste, marcasteis, marco, marcábamos, marcáis, marcó, marque, marquen, marqué]} :: Marcó un gol en el último minuto. — Он забил гол на последней минуте."
+      - "🏊 el nadador / la nadadora [нададо́р, нададо́ра] — пловец / пловчиха :: Es una nadadora rápida. — Она быстрая пловчиха."
+      - "🤿 el buceo [буθэ́о] — подводное плавание, дайвинг :: Hago un curso de buceo. — Я прохожу курс дайвинга."
+      - "⛸ los patines [пати́нэс] — коньки; ролики {forms: [patines, unos patines, los patines], note: \"Фигурное катание — el patinaje artístico.\"} :: Unos patines viejos. — Старые коньки."
+      - "🎣 la pesca [пэ́ска] — рыбалка :: La pesca exige silencio. — Рыбалка требует тишины."
+      - "🏅 el concurso [конку́рсо] — конкурс :: Ganó un concurso de tartas. — Она выиграла конкурс тортов."
+      - "🍀 probar suerte [проба́р суэ́ртэ] — попытать счастья {forms: [probar suerte, probó suerte, pruebo suerte, probaba, probabais, probaban, probabas, probad, probado, probamos, probando, probaron, probaría, probaríais, probaríamos, probarían, probarías, probaste, probasteis, probábamos, probáis, probé, probó, prueba, prueban, pruebas, pruebe, prueben, pruebo], note: \"Чередование: pruebo.\"} :: Voy a probar suerte. — Попытаю счастья."
+    blocks:
+      - "Лусия раздаёт анкеты: «Ваш спорт». Ответы пришлось уточнять."
+      - learn: ["al aire libre", "marcar un gol", "el nadador / la nadadora", "el buceo"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs:
+            - "al aire libre — на свежем воздухе"
+            - "marcar un gol — забить гол"
+            - "el nadador / la nadadora — пловец / пловчиха"
+            - "el buceo — подводное плавание, дайвинг"
+      - learn: ["los patines", "la pesca", "el concurso", "probar suerte"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "¿Dónde están mis ___? — Где мои коньки?"
+              options: "patines | nadadores | buceo"
+              explain: "los patines — коньки; ролики."
+            - q: "Fuimos de ___. — Мы ездили на рыбалку."
+              options: "pesca | concurso | nadadores"
+              explain: "la pesca — рыбалка."
+            - q: "Es un ___ de la tele. — Это телевикторина."
+              options: "concurso | buceo | nadadores"
+              explain: "el concurso — конкурс."
+            - q: "___ suerte en Madrid. — Он попытал счастья в Мадриде."
+              options: "Probó | aire | marcado"
+              explain: "probar suerte — попытать счастья."
+      - dialogue:
+          id: anketa_sport
+          title: "Анкета"
+          lines:
+            - "Lucía: Tom, aquí pones «buceo». | Том, ты тут пишешь «дайвинг»."
+            - "Tom: Sí. En la bañera. | Да. В ванне."
+            - "Lucía: Eso no es buceo. | Это не дайвинг."
+            - "Tom: Con máscara. | С маской."
+            - "Lucía: Pablo: «Un día marqué un gol». ¿Solo uno? | Пабло: «Однажды я забил гол». Только один?"
+            - "Pablo: Y fue en nuestra portería. | И то в свои ворота."
+            - "Vecino: Yo prefiero la pesca. Los peces no hablan. | Я предпочитаю рыбалку. Рыбы не разговаривают."
+            - "Señora: Yo tengo unos patines. De 1961. | А у меня есть коньки. 1961 года."
+            - "Lucía: ¿Y todavía…? | И вы до сих пор?.."
+            - "Señora: Prueba tú suerte, si quieres. Yo, al aire libre, solo tomo café. | Хочешь — сама попытай счастья. Я на свежем воздухе только кофе пью."
+      - choose:
+          title: "Чем они занимаются?"
+          source: anketa_sport
+          skill: deporte_b1
+          items:
+            - q: "¿Dónde hace «buceo» Tom?"
+              options: "En el baño. | En el mar. | En la piscina."
+              explain: "En la bañera."
+            - q: "¿Por qué no está orgulloso Pablo de su gol?"
+              options: "Lo marcó contra su equipo. | Nadie lo vio. | Fue feo."
+              explain: "Fue en nuestra portería."
+            - q: "¿Por qué le gusta la pesca a don Antonio?"
+              options: "Hay silencio. | Le gusta el pescado. | Está cerca."
+              explain: "Los peces no hablan."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Концерт под открытым небом. Un concierto al ___ libre."
+              a: aire
+              format: "одно слово"
+              explain: "Un concierto al aire libre. — Концерт под открытым небом."
+            - q: "Я ни разу не забил гол. Nunca he ___ un gol."
+              a: "marcado | metido"
+              format: "одно слово"
+              explain: "Nunca he marcado un gol. — Я ни разу не забил гол."
+            - q: "Пловцы входят в воду. Los ___ entran al agua."
+              a: nadadores
+              format: "одно слово"
+              explain: "Los nadadores entran al agua. — Пловцы входят в воду."
+            - q: "Подводное плавание меня пугает. El ___ me da miedo."
+              a: buceo
+              format: "одно слово"
+              explain: "El buceo me da miedo. — Подводное плавание меня пугает."
+            - q: "Где мои коньки? ¿Dónde están mis ___?"
+              a: patines
+              format: "одно слово"
+              explain: "¿Dónde están mis patines? — Где мои коньки?"
+            - q: "Мы ездили на рыбалку. Fuimos de ___."
+              a: pesca
+              format: "одно слово"
+              explain: "Fuimos de pesca. — Мы ездили на рыбалку."
+            - q: "Он попытал счастья в Мадриде. ___ suerte en Madrid."
+              a: "Probó"
+              format: "одно слово"
+              explain: "Probó suerte en Madrid. — Он попытал счастья в Мадриде."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Ganó un concurso de tartas."
+              ru: "Она выиграла конкурс тортов."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Cenamos al aire libre."
+              ru: "Мы ужинаем на свежем воздухе."
+      - write:
+          title: "Одним словом"
+          free: true
+          skill: deporte_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Nada muy bien: es un gran ___."
+              a: nadador
+              explain: "Пловец — el nadador."
+            - q: "Para el hielo necesitas unos ___."
+              a: patines
+              explain: "Коньки — los patines."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Fuimos de pesca."
+              options: "Мы ездили на рыбалку. | Мы купили рыбу. | Мы ездили на море."
+              explain: "Fuimos de pesca. — Мы ездили на рыбалку."
+              noaudio:
+                q: "Что значит «Fuimos de pesca»?"
+                options: "Мы ездили на рыбалку. | Мы купили рыбу. | Мы ездили на море."
+            - say: "El buceo me da miedo."
+              options: "Подводное плавание меня пугает. | Мне нравится нырять. | Я боюсь темноты."
+              explain: "El buceo me da miedo. — Подводное плавание меня пугает."
+              noaudio:
+                q: "Что значит «El buceo me da miedo»?"
+                options: "Подводное плавание меня пугает. | Мне нравится нырять. | Я боюсь темноты."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Voy a probar suerte."
+              ru: "Попытаю счастья."
+
+  - id: repaso_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · место · эпизод"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [el, la, a, en, con, los, escalera, un, original, lo, "acción", es, mundo, plan, novela, entero, una]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Es una idea original."
+              options: "Это оригинальная идея. | Инопланетяне не позвонили. | Там много действия."
+              explain: "Es una idea original. — Это оригинальная идея."
+              noaudio:
+                q: "Что значит «Es una idea original»?"
+                options: "Это оригинальная идея. | Инопланетяне не позвонили. | Там много действия."
+            - say: "Creó un mundo entero."
+              options: "Он создал целый мир. | Инопланетяне не позвонили. | Там много действия."
+              explain: "Creó un mundo entero. — Он создал целый мир."
+              noaudio:
+                q: "Что значит «Creó un mundo entero»?"
+                options: "Он создал целый мир. | Инопланетяне не позвонили. | Там много действия."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Инопланетяне не позвонили. Los ___ no llamaron."
+              a: extraterrestres
+              format: "одно слово, начинается на «e…»"
+              explain: "Los extraterrestres no llamaron. — Инопланетяне не позвонили."
+            - q: "Там много действия. Hay mucha ___."
+              a: "acción"
+              format: "одно слово, начинается на «a…»"
+              explain: "Hay mucha acción. — Там много действия."
+            - q: "Билетов нет. No quedan ___."
+              a: localidades
+              format: "одно слово, начинается на «l…»"
+              explain: "No quedan localidades. — Билетов нет."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "No es muy tolerante con el ruido."
+              ru: "Он не слишком терпим к шуму."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Я перечитываю этот роман каждое лето. ___ esa novela cada verano."
+              a: "Releo"
+              format: "одно слово, начинается на «r…»"
+              explain: "Releo esa novela cada verano. — Я перечитываю этот роман каждое лето."
+            - q: "Я слышал, как он насвистывал на лестнице. Lo oí ___ en la escalera."
+              a: silbar
+              format: "одно слово, начинается на «s…»"
+              explain: "Lo oí silbar en la escalera. — Я слышал, как он насвистывал на лестнице."
+            - q: "Очень привлекательный план. Es un plan muy ___."
+              a: atractivo
+              format: "одно слово, начинается на «a…»"
+              explain: "Es un plan muy atractivo. — Очень привлекательный план."
+            - q: "Последняя серия плохая. El último ___ es malo."
+              a: episodio
+              format: "одно слово, начинается на «e…»"
+              explain: "El último episodio es malo. — Последняя серия плохая."
+
+  - id: ojala_pudiera
+    kind: grammar
+    title: "Ojalá pudiera"
+    goal: "сказать «вот бы» — с надеждой и без"
+    version: 2
+    allow: ["fácil", feliz, contigo, igual, tenga, tengo, tuviera, era, es, fuera, sea, "será", "sería"]
+    vocab:
+      - "🤷 da lo mismo [да ло ми́смо] — всё равно, без разницы {forms: [da lo mismo, me da lo mismo, daba lo mismo], note: \"Ещё: me da igual.\"} :: Me da lo mismo. — Мне всё равно."
+      - "😎 guay [гуай] — классный, здорово {note: \"Разговорное, только в Испании.\"} :: ¡Qué guay! — Как здорово!"
+    blocks:
+      - compare:
+          id: nadezhda
+          title: "Может сбыться или вряд ли"
+          cards:
+            - head: "надежда есть"
+              say: false
+              label: "ojalá + presente de subjuntivo"
+              tone: blue
+              ex: ["Ojalá **venga**. — Хоть бы пришёл.", "Ojalá no **llueva**. — Только бы не было дождя."]
+            - head: "вряд ли или не так, как есть"
+              say: false
+              label: "ojalá + форма на -ra"
+              tone: sun
+              ex:
+                - "Ojalá **viniera**. — Вот бы он пришёл (но вряд ли)."
+                - "Ojalá **tuviera** tiempo. — Было бы у меня время (но его нет)."
+      - table:
+          id: chastye_ra
+          title: "Самые нужные"
+          rows:
+            - ["Ojalá **pudiera**.", "Рад бы, да не могу."]
+            - ["Ojalá **fuera** viernes.", "Вот бы сегодня была пятница."]
+            - ["Ojalá **estuvieras** aquí.", "Вот бы ты был здесь."]
+            - ["Ojalá lo **supiera**.", "Если бы я знал!"]
+            - ["Ojalá **hiciera** sol.", "Вот бы солнце."]
+      - note:
+          id: si_viera
+          text: "Ту же форму вы встретите после **si**: _**Si viera** el mar, sería feliz_ — «если бы я увидел море, был бы счастлив». Пока просто узнавайте: разберём это на B2."
+      - choose:
+          title: "С надеждой или без?"
+          skill: ojala_pudiera
+          rule: nadezhda
+          items:
+            - q: "Hoy es lunes. Ojalá ___ viernes."
+              options: "fuera | sea | es"
+              explain: "Не так, как есть → fuera."
+            - q: "El examen es mañana. Ojalá ___ fácil."
+              options: "sea | es | será"
+              explain: "Ещё может сбыться → sea."
+            - q: "No tengo coche. Ojalá ___ uno."
+              options: "tuviera | tenga de | tengo"
+              explain: "Не так, как есть → tuviera."
+      - choose:
+          title: "Что это значит?"
+          skill: ojala_pudiera
+          rule: si_viera
+          items:
+            - q: "Si viera a Tom, se lo diría."
+              options: "Если бы я увидел Тома, сказал бы ему. | Когда я увидел Тома, я ему сказал. | Если увижу Тома, скажу ему."
+              explain: "Si viera… diría — «если бы»."
+      - write:
+          title: "Впишите форму"
+          skill: ojala_pudiera
+          rule: chastye_ra
+          format: "одно слово"
+          items:
+            - q: "Ojalá (poder) ___ ir contigo, pero trabajo. (yo)"
+              a: pudiera
+              explain: "Pudieron → pudiera."
+            - q: "Ojalá (estar) ___ aquí mi abuela."
+              a: estuviera
+              explain: "Estuvieron → estuviera."
+            - q: "Ojalá (saber) ___ cantar. (yo)"
+              a: supiera
+              explain: "Supieron → supiera."
+      - learn: ["da lo mismo", guay]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["da lo mismo — всё равно, без разницы", "guay — классный, здорово"]
+      - write:
+          title: "Впишите слово"
+          rule: none
+          items:
+            - q: "Чай или кофе? — Всё равно. ¿Té o café? — ___ lo mismo."
+              a: "Da"
+              format: "одно слово"
+              explain: "¿Té o café? — Da lo mismo. — Чай или кофе? — Всё равно."
+            - q: "Это классное место. Es un sitio muy ___."
+              a: guay
+              format: "одно слово"
+              explain: "Es un sitio muy guay. — Это классное место."
+      - choose:
+          title: "Послушайте"
+          skill: ojala_pudiera
+          rule: nadezhda
+          items:
+            - say: "Ojalá estuvieras aquí."
+              options: "Вот бы ты был здесь. | Хорошо, что ты здесь. | Надеюсь, ты будешь здесь."
+              explain: "Ojalá + форма на -ra: тебя тут нет."
+              noaudio:
+                q: "Что значит «Ojalá estuvieras aquí»?"
+                options: "Вот бы ты был здесь. | Хорошо, что ты здесь. | Надеюсь, ты будешь здесь."
+            - say: "Ojalá ganemos."
+              options: "Хоть бы мы выиграли. | Вот бы мы тогда выиграли. | Мы точно выиграем."
+              explain: "Ojalá + presente: ещё возможно."
+              noaudio:
+                q: "Что значит «Ojalá ganemos»?"
+                options: "Хоть бы мы выиграли. | Вот бы мы тогда выиграли. | Мы точно выиграем."
+      - build:
+          title: "Соберите фразу"
+          skill: ojala_pudiera
+          rule: chastye_ra
+          items:
+            - es: "Ojalá tuviera más tiempo libre."
+              ru: "Вот бы у меня было больше свободного времени."
+              extra: [tengo]
+      - write:
+          title: "По-испански"
+          skill: ojala_pudiera
+          rule: chastye_ra
+          format: "фраза по-испански"
+          items:
+            - q: "Вот бы сегодня была пятница!"
+              a: "¡Ojalá fuera viernes! | ¡Ojalá hoy fuera viernes! | ¡Ojalá fuera viernes hoy! | ¡Ojalá que fuera viernes!"
+              explain: "Ojalá fuera."
+            - q: "Рад бы, да не могу."
+              a: "Ojalá pudiera | Ojalá pudiera, pero no puedo | Ojalá yo pudiera"
+              explain: "Ojalá pudiera."
+      - compose:
+          title: "Вот бы"
+          skill: ojala_pudiera
+          rule: nadezhda
+          items:
+            - q: "Загадайте три желания: два несбыточных и одно вполне возможное."
+              format: "Ojalá…"
+              words: [8, 45]
+              sentences: 3
+              checks:
+                - label: "несбыточное"
+                  re: "\\bojala (\\w+ ){0,3}\\w{2,}(ara|era)(s|n|mos)?\\b"
+                - label: "три раза ojalá"
+                  re: "\\bojala\\b(.|\\n)*\\bojala\\b(.|\\n)*\\bojala\\b"
+              sample: "Ojalá los gatos pudieran hablar. Ojalá el mío no pudiera, porque sabe demasiado. Y ojalá mañana haga sol."
+              sample_ru: "Вот бы кошки умели говорить. Вот бы моя не умела: она слишком много знает. И хоть бы завтра было солнце."
+
+  - id: vocab_fiesta
+    kind: vocab
+    title: "El patio adornado"
+    goal: "подготовить праздник и поздравить соседей"
+    version: 2
+    allow: [piano, patio, navidad, "doña", paquita, feliz, naturales, firma, fecha, sello, suena, dulces, enero, luces, don, paciencia, tomates, "máscara", "tenía", tiene, tienes, es, son, "sé"]
+    vocab:
+      - "🎉 celebrarse [θэлебра́рсэ] — проходить, отмечаться {forms: [se celebra, celebrarse, se celebró, se celebran, se celebrará]} :: La fiesta se celebra en el patio. — Праздник проходит во дворе."
+      - "🎄 adornado/a [адорна́до, адорна́да] — украшенный :: Un árbol adornado. — Наряженная ёлка."
+      - "💌 la felicitación [фэлиθитаθьо́н] — поздравление, открытка :: Recibí tres felicitaciones. — Я получил три открытки."
+      - "🎭 la máscara [ма́скара] — маска :: Se quitó la máscara. — Он снял маску."
+      - "🎡 la feria [фэ́рья] — ярмарка :: Vamos a la feria. — Мы идём на ярмарку."
+      - "😇 el santo / la santa [са́нто, са́нта] — святой / святая; именины :: Hoy es mi santo. — Сегодня мои именины."
+      - "👫 en compañía de [эн компаньи́а дэ] — в компании, вместе с {forms: [en compañía de, en compañía]} :: Cenó en compañía de su gato. — Он поужинал в компании своего кота."
+      - "🧺 toda clase de [то́да кла́сэ дэ] — всевозможные, всякого рода {forms: [toda clase de]} :: Había toda clase de dulces. — Там были всевозможные сладости."
+    blocks:
+      - "30 декабря. Двор украшают всем домом. Пианино с помидорами обмотали гирляндой."
+      - learn: [celebrarse, "adornado/a", "la felicitación", "la máscara"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["celebrarse — проходить, отмечаться", "adornado/a — украшенный", "la felicitación — поздравление, открытка", "la máscara — маска"]
+      - learn: ["la feria", "el santo / la santa", "en compañía de", "toda clase de"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "La ___ del libro. — Книжная ярмарка."
+              options: "feria | máscara | santo"
+              explain: "la feria — ярмарка."
+            - q: "Tienes la paciencia de un ___. — У тебя ангельское терпение."
+              options: "santo | felicitación | feria"
+              explain: "el santo / la santa — святой / святая; именины."
+            - q: "Todo es mejor en ___. — В компании всё лучше."
+              options: "compañía | clase | felicitación"
+              explain: "en compañía de — в компании, вместе с."
+            - q: "Vende toda ___ de cosas. — Он продаёт всякую всячину."
+              options: "clase | compañía | santo"
+              explain: "toda clase de — всевозможные, всякого рода."
+      - dialogue:
+          id: patio_66
+          title: "Гирлянда и пианино"
+          lines:
+            - "Li: ¿Dónde se celebra la fiesta? | Где проходит праздник?"
+            - "Señora: Aquí, al lado del piano. Está adornado. | Здесь, у пианино. Оно украшено."
+            - "Li: ¿Con tomates? | Помидорами?"
+            - "Señora: Son naturales. | Они натуральные."
+            - "Hugo: Doña Paquita, ha llegado una felicitación. No tiene nombre. | Донья Пакита, пришла открытка. Без имени."
+            - "Señora: A ver… «Feliz año a la chica del vestido verde». | Ну-ка… «С Новым годом девушку в зелёном платье»."
+            - "Hugo: ¿Quién la ha escrito? | Кто это написал?"
+            - "Señora: No lo sé. Pero ese hombre escribe «verde» con be. | Не знаю. Но этот человек пишет «verde» через «b»."
+            - "Vecino: … Es que tenía frío en la mano. | … Просто рука замёрзла."
+      - choose:
+          title: "Кто написал открытку?"
+          source: patio_66
+          skill: fiesta_b1
+          items:
+            - q: "¿Qué hay de especial en el piano?"
+              options: "Da tomates. | Es nuevo. | Suena solo."
+              explain: "¿Con tomates? — Son naturales."
+            - q: "¿Qué le falta a la felicitación?"
+              options: "La firma. | La fecha. | El sello."
+              explain: "No tiene nombre."
+            - q: "¿Quién la escribió?"
+              options: "Don Antonio. | Hugo. | Li."
+              explain: "Es que tenía frío en la mano."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Это отмечают в январе. ___ en enero."
+              a: "Se celebra"
+              format: "выражение: 2 слова"
+              explain: "Se celebra en enero. — Это отмечают в январе."
+            - q: "Улица украшена. La calle está ___."
+              a: adornada
+              format: "одно слово"
+              explain: "La calle está adornada. — Улица украшена."
+            - q: "Рождественская открытка. Una ___ de Navidad."
+              a: "felicitación"
+              format: "одно слово"
+              explain: "Una felicitación de Navidad. — Рождественская открытка."
+            - q: "На нём была маска кота. Llevaba una ___ de gato."
+              a: "máscara"
+              format: "одно слово"
+              explain: "Llevaba una máscara de gato. — На нём была маска кота."
+            - q: "Книжная ярмарка. La ___ del libro."
+              a: feria
+              format: "одно слово"
+              explain: "La feria del libro. — Книжная ярмарка."
+            - q: "У тебя ангельское терпение. Tienes la paciencia de un ___."
+              a: santo
+              format: "одно слово"
+              explain: "Tienes la paciencia de un santo. — У тебя ангельское терпение."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Cenó en compañía de su gato."
+              ru: "Он поужинал в компании своего кота."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Había toda clase de dulces."
+              ru: "Там были всевозможные сладости."
+      - write:
+          title: "Одним словом"
+          free: true
+          skill: fiesta_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Me la pongo en la cara: una ___."
+              a: "máscara"
+              explain: "Маска — la máscara."
+            - q: "Con luces y flores: un patio ___."
+              a: adornado
+              explain: "Украшенный — adornado."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Hoy es mi santo."
+              options: "Сегодня мои именины. | Сегодня мой день рождения. | Сегодня выходной."
+              explain: "Hoy es mi santo. — Сегодня мои именины."
+              noaudio:
+                q: "Что значит «Hoy es mi santo»?"
+                options: "Сегодня мои именины. | Сегодня мой день рождения. | Сегодня выходной."
+            - say: "Todo es mejor en compañía."
+              options: "В компании всё лучше. | Одному лучше. | Моя компания лучшая."
+              explain: "Todo es mejor en compañía. — В компании всё лучше."
+              noaudio:
+                q: "Что значит «Todo es mejor en compañía»?"
+                options: "В компании всё лучше. | Одному лучше. | Моя компания лучшая."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "La fiesta se celebra en el patio."
+              ru: "Праздник проходит во дворе."
+
+  - id: mensajes
+    kind: reading
+    title: "Once respuestas y media"
+    goal: "прочитать приглашение и ответы на него"
+    version: 2
+    allow:
+      - el
+      - disfraz
+      - disfraces
+      - la
+      - meta
+      - metas
+      - manta
+      - mantas
+      - apuntarse
+      - queja
+      - quejas
+      - borrar
+      - "vergüenza"
+      - "vergüenzas"
+      - cartel
+      - carteles
+      - "pingüino"
+      - "pingüinos"
+      - paloma
+      - palomas
+      - se
+      - me
+      - da
+      - bien
+      - queso
+      - quesos
+      - querido
+      - queridos
+      - querida
+      - queridas
+      - san
+      - silvestre
+      - don
+      - moto
+      - bicicletas
+      - bicicleta
+      - "víctor"
+      - lisboa
+      - deportista
+      - zapatillas
+      - manolo
+      - enfermo
+      - "escapó"
+      - "rápido"
+      - novela
+      - sopa
+      - teatro
+      - patio
+      - tengo
+      - tiene
+      - era
+      - es
+      - fue
+      - soy
+      - "sé"
+      - apunto
+    vocab:
+      - "➕ aparte de [апа́ртэ дэ] — помимо, кроме {forms: [aparte de]} :: Aparte de ti, nadie lo sabe. — Кроме тебя, никто не знает."
+      - "🧠 el interés [интэрэ́с] — интерес {note: \"Множественное — intereses.\"} :: Lo leí con mucho interés. — Я прочитал это с большим интересом."
+    blocks:
+      - "Лусия разослала приглашение соседям и друзьям. Ответы пришли за час. Кроме одного."
+      - learn: ["aparte de", "el interés"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["aparte de — помимо, кроме", "el interés — интерес"]
+      - reading:
+          id: chat_66
+          title: "Los del portal"
+          text: |
+            Lucía: Queridos todos: el 31 corremos la San Silvestre y después cenamos en el patio. Mi jefa me pidió que buscara diez personas. **Aparte de** nosotros cinco, faltan cinco. Hay que venir con disfraz. No hace falta correr rápido; hace falta llegar.
+
+            Li: Me encantaría, pero esa noche tengo cuarenta cenas. Ojalá **pudiera**. Os mando la sopa. Va en moto y corre más que vosotros. Carlos: ¿Correr? **¡Ni hablar!** Pero os espero en la meta con mantas. Me apunto a cenar. Don Antonio: Yo pensaba que era una queja. Ahora me da vergüenza borrar mi nombre.
+
+            Marina: Estamos en Lisboa, pero Álex quiere que vayamos. Le pedí que mirara los trenes y ha comprado dos bicicletas. Llegaremos, no sé en qué año. Víctor: Hola. Soy el que se fue del teatro. Quisiera pedir perdón. ¿Puedo correr con vosotros? Correr se me da bien.
+
+            Tom: Yo voy, pero no sé si estaré de humor. Hace tres semanas que busco a Manolo. He puesto carteles, he dejado pan, le he leído el capítulo del queso. Ojalá **estuviera** aquí. Lucía: Tom, ven. Las palomas también celebran el año nuevo.
+
+            La jefa: Lucía, he leído todo con mucho **interés**. Te pedí que buscaras un equipo, no una novela. Me apunto. Voy de pingüino.
+          translation: |
+            Лусия: Дорогие все! 31-го мы бежим «Сан-Сильвестре», а потом ужинаем во дворе. Начальница попросила меня найти десять человек. Кроме нас пятерых, нужно ещё пятеро. Приходить в костюме. Бежать быстро не обязательно — обязательно добежать.
+
+            Ли: Я бы с радостью, но в этот вечер у меня сорок ужинов. Рад бы, да не могу. Присылаю суп. Он поедет на мотоцикле и бежит быстрее вас. Карлос: Бежать? Ни за что! Но жду вас на финише с одеялами. На ужин записываюсь. Дон Антонио: Я думал, что это жалоба. А теперь стыдно вычёркивать своё имя.
+
+            Марина: Мы в Лиссабоне, но Алекс хочет, чтобы мы приехали. Я попросила его посмотреть поезда, а он купил два велосипеда. Доедем, не знаю, в каком году. Виктор: Привет. Я тот, кто сбежал из театра. Хочу попросить прощения. Можно бежать с вами? Бегать у меня получается.
+
+            Том: Я приду, но не знаю, будет ли у меня настроение. Я три недели ищу Маноло. Развесил объявления, оставлял хлеб, читал ему главу про сыр. Вот бы он был здесь. Лусия: Том, приходи. Голуби тоже встречают Новый год.
+
+            Начальница: Лусия, я прочла всё с большим интересом. Я просила тебя найти команду, а не роман. Записываюсь. Я буду пингвином.
+      - table:
+          title: "Слова к переписке"
+          rows:
+            - ["el disfraz", "маскарадный костюм"]
+            - ["la meta", "финиш"]
+            - ["la manta", "одеяло"]
+            - [apuntarse, "записываться"]
+            - ["la queja", "жалоба"]
+            - [borrar, "стирать"]
+            - ["la vergüenza", "стыд"]
+            - ["el cartel", "объявление, плакат"]
+            - ["el pingüino", "пингвин"]
+            - ["la paloma", "голубь"]
+            - ["se me da bien", "у меня хорошо получается"]
+            - ["el queso", "сыр"]
+            - ["querido/a", "дорогой"]
+      - choose:
+          title: "Кто придёт и почему?"
+          source: chat_66
+          skill: fiesta_b1
+          items:
+            - q: "¿Por qué no viene Li?"
+              options: "Tiene que trabajar. | No le gusta correr. | Está enfermo."
+              explain: "Esa noche tengo cuarenta cenas."
+            - q: "¿Qué hará Carlos?"
+              options: "Esperar al final con mantas. | Correr muy despacio. | Traer la sopa."
+              explain: "Os espero en la meta con mantas."
+            - q: "¿Qué le pidió Marina a Álex?"
+              options: "Que buscara trenes. | Que comprara bicicletas. | Que corriera."
+              explain: "Le pedí que mirara los trenes."
+            - q: "¿Por qué corre bien Víctor?"
+              options: "Ya se escapó una vez. | Es deportista. | Tiene zapatillas nuevas."
+              explain: "Soy el que se fue del teatro… Correr se me da bien."
+            - q: "¿Qué opina la jefa del chat?"
+              options: "Le ha gustado. | Le parece mal. | No lo ha leído."
+              explain: "He leído todo con mucho interés… Me apunto."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Она не только поёт, но и танцует. ___ de cantar, baila."
+              a: "Aparte"
+              format: "одно слово"
+              explain: "Aparte de cantar, baila. — Она не только поёт, но и танцует."
+            - q: "Его ничто не интересует. No tiene ___ por nada."
+              a: "interés"
+              format: "одно слово"
+              explain: "No tiene interés por nada. — Его ничто не интересует."
+      - write:
+          title: "Перескажите просьбу"
+          free: true
+          skill: pidio_que
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "«Busca un equipo». → La jefa me pidió que ___ un equipo."
+              a: buscara
+              explain: "Pidió → buscara."
+            - q: "«Mira los trenes». → Marina le pidió que ___ los trenes."
+              a: mirara
+              explain: "Pidió → mirara."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Aparte de ti, nadie lo sabe."
+              options: "Кроме тебя, никто не знает. | Никто не знает, где ты. | Ты единственный, кто не знает."
+              explain: "Aparte de ti, nadie lo sabe. — Кроме тебя, никто не знает."
+              noaudio:
+                q: "Что значит «Aparte de ti, nadie lo sabe»?"
+                options: "Кроме тебя, никто не знает. | Никто не знает, где ты. | Ты единственный, кто не знает."
+            - say: "No tiene interés por nada."
+              options: "Его ничто не интересует. | Он всем интересуется. | Он никому не интересен."
+              explain: "No tiene interés por nada. — Его ничто не интересует."
+              noaudio:
+                q: "Что значит «No tiene interés por nada»?"
+                options: "Его ничто не интересует. | Он всем интересуется. | Он никому не интересен."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          skill: ojala_pudiera
+          rule: none
+          items:
+            - es: "Ojalá la paloma estuviera aquí."
+              ru: "Вот бы голубь был здесь."
+              extra: ["está"]
+
+  - id: escucha_fiesta
+    kind: practice
+    supplemental: true
+    title: "На слух · Спорт и праздник"
+    goal: "узнать на слух слова о спорте и празднике"
+    version: 2
+    allow: [paciencia, "máscara", tele, "rápida", navidad, enero, la, se, a, de, en, concurso, un, tienes, "están", es, gol, una, marcado, "probó"]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "¿Dónde están mis patines?"
+              options: "Где мои коньки? | Пловцы входят в воду. | Мы ездили на рыбалку."
+              explain: "¿Dónde están mis patines? — Где мои коньки?"
+              noaudio:
+                q: "Что значит «¿Dónde están mis patines?»?"
+                options: "Где мои коньки? | Пловцы входят в воду. | Мы ездили на рыбалку."
+            - say: "Tienes la paciencia de un santo."
+              options: "У тебя ангельское терпение. | Он попытал счастья в Мадриде. | Он продаёт всякую всячину."
+              explain: "Tienes la paciencia de un santo. — У тебя ангельское терпение."
+              noaudio:
+                q: "Что значит «Tienes la paciencia de un santo»?"
+                options: "У тебя ангельское терпение. | Он попытал счастья в Мадриде. | Он продаёт всякую всячину."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Una felicitación de Navidad."
+              q: "Una ___ de Navidad."
+              a: "felicitación"
+              format: "одно слово"
+              noaudio:
+                q: "Рождественская открытка. Una ___ de Navidad."
+                a: "felicitación"
+                format: "одно слово"
+              explain: "Una felicitación de Navidad. — Рождественская открытка."
+            - say: "Nunca he marcado un gol."
+              q: "Nunca he ___ un gol."
+              a: marcado
+              format: "одно слово"
+              noaudio:
+                q: "Я ни разу не забил гол. Nunca he ___ un gol."
+                a: "marcado | metido"
+                format: "одно слово"
+              explain: "Nunca he marcado un gol. — Я ни разу не забил гол."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "Aparte de cantar, baila."
+              q: "Какое слово прозвучало?"
+              options: "Aparte | Se celebra | máscara"
+              noaudio:
+                q: "Она не только поёт, но и танцует. ___ de cantar, baila."
+                options: "Aparte | Se celebra | máscara"
+              explain: "Aparte de cantar, baila. — Она не только поёт, но и танцует."
+            - say: "Llevaba una máscara de gato."
+              q: "Какое слово прозвучало?"
+              options: "máscara | Se celebra | patines"
+              noaudio:
+                q: "На нём была маска кота. Llevaba una ___ de gato."
+                options: "máscara | Se celebra | patines"
+              explain: "Llevaba una máscara de gato. — На нём была маска кота."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Vende toda clase de cosas."
+              options: "Он продаёт всякую всячину. | Он попытал счастья в Мадриде. | Рождественская открытка."
+              explain: "Vende toda clase de cosas. — Он продаёт всякую всячину."
+              noaudio:
+                q: "Что значит «Vende toda clase de cosas»?"
+                options: "Он продаёт всякую всячину. | Он попытал счастья в Мадриде. | Рождественская открытка."
+            - say: "Probó suerte en Madrid."
+              options: "Он попытал счастья в Мадриде. | У тебя ангельское терпение. | Рождественская открытка."
+              explain: "Probó suerte en Madrid. — Он попытал счастья в Мадриде."
+              noaudio:
+                q: "Что значит «Probó suerte en Madrid»?"
+                options: "Он попытал счастья в Мадриде. | У тебя ангельское терпение. | Рождественская открытка."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Se celebra en enero."
+              q: "___ en enero."
+              a: "Se celebra"
+              format: "выражение: 2 слова"
+              noaudio:
+                q: "Это отмечают в январе. ___ en enero."
+                a: "Se celebra"
+                format: "выражение: 2 слова"
+              explain: "Se celebra en enero. — Это отмечают в январе."
+            - say: "Es un concurso de la tele."
+              q: "Es un ___ de la tele."
+              a: concurso
+              format: "одно слово"
+              noaudio:
+                q: "Это телевикторина. Es un ___ de la tele."
+                a: concurso
+                format: "одно слово"
+              explain: "Es un concurso de la tele. — Это телевикторина."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Se quitó la máscara."
+              a: "Se quitó la máscara"
+              explain: "Se quitó la máscara. — Он снял маску."
+              noaudio:
+                q: "Напишите по-испански: «Он снял маску»."
+                a: "Se quitó la máscara"
+            - say: "Es una nadadora rápida."
+              a: "Es una nadadora rápida"
+              explain: "Es una nadadora rápida. — Она быстрая пловчиха."
+              noaudio:
+                q: "Напишите по-испански: «Она быстрая пловчиха»."
+                a: "Es una nadadora rápida"
+
+  - id: repaso_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · славный · маникюр"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [el, la, se, a, los, las, tengo, al, "está", cuesta, que, es, acostumbrada, era, majo, una]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Se miraron el uno al otro."
+              options: "Они посмотрели друг на друга. | Барберия закрывается в два. | Мы репетируем по вторникам."
+              explain: "Se miraron el uno al otro. — Они посмотрели друг на друга."
+              noaudio:
+                q: "Что значит «Se miraron el uno al otro»?"
+                options: "Они посмотрели друг на друга. | Барберия закрывается в два. | Мы репетируем по вторникам."
+            - say: "¡Qué majo es!"
+              options: "Какой он славный! | Мы репетируем по вторникам. | Она не привыкла к холоду."
+              explain: "¡Qué majo es! — Какой он славный!"
+              noaudio:
+                q: "Что значит «¡Qué majo es!»?"
+                options: "Какой он славный! | Мы репетируем по вторникам. | Она не привыкла к холоду."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Мой таксист был болтлив. Mi taxista era ___."
+              a: hablador
+              format: "одно слово, начинается на «h…»"
+              explain: "Mi taxista era hablador. — Мой таксист был болтлив."
+            - q: "Мы репетируем по вторникам. ___ los martes."
+              a: "Ensayamos"
+              format: "одно слово, начинается на «e…»"
+              explain: "Ensayamos los martes. — Мы репетируем по вторникам."
+            - q: "Она не привыкла к холоду. No está ___ frío."
+              a: "acostumbrada al"
+              format: "выражение: 2 слова, начинается на «a…»"
+              explain: "No está acostumbrada al frío. — Она не привыкла к холоду."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "La barbería cierra a las dos."
+              ru: "Барберия закрывается в два."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "У меня чувствительные зубы. Tengo los dientes ___."
+              a: sensibles
+              format: "одно слово, начинается на «s…»"
+              explain: "Tengo los dientes sensibles. — У меня чувствительные зубы."
+            - q: "Она живёт одна, очень самостоятельная. Vive sola, es muy ___."
+              a: independiente
+              format: "одно слово, начинается на «i…»"
+              explain: "Vive sola, es muy independiente. — Она живёт одна, очень самостоятельная."
+            - q: "У меня только один вопрос. No ___ más que una pregunta."
+              a: tengo
+              format: "одно слово, начинается на «t…»"
+              explain: "No tengo más que una pregunta. — У меня только один вопрос."
+            - q: "Маникюр стоит пятнадцать евро. La ___ cuesta quince euros."
+              a: manicura
+              format: "одно слово, начинается на «m…»"
+              explain: "La manicura cuesta quince euros. — Маникюр стоит пятнадцать евро."
+
+  - id: quisiera
+    kind: grammar
+    title: "Quisiera pedirle un favor"
+    goal: "попросить и пожелать совсем вежливо"
+    version: 2
+    allow: [certificado, queridos, trompeta, tambor, favor, dulce, vinieses, dame, reservar, el, la, me, bien, era, es]
+    vocab:
+      - "🎨 a mi gusto [а ми гу́сто] — на мой вкус, по своему вкусу {forms: [a mi gusto, a tu gusto, a su gusto]} :: Demasiado dulce a mi gusto. — На мой вкус, слишком сладко."
+    blocks:
+      - table:
+          id: vezhlivo
+          title: "От прямого к вежливому"
+          rows:
+            - ["Quiero un café.", "Хочу кофе. (прямо)"]
+            - ["Querría un café.", "Я бы хотел кофе. (вежливо)"]
+            - ["**Quisiera** un café.", "Я хотел бы кофе. (очень вежливо)"]
+            - ["**Me gustaría que** vinieras.", "Мне бы хотелось, чтобы ты пришёл."]
+      - note:
+          id: dvoe_quisiera
+          text: "Один человек — инфинитив: _**Quisiera hablar** con usted_. Двое — **que** и форма на **-ra**: _**Me gustaría que** me **ayudaras**_. После _me gustaría_ и _quisiera_ форма всегда на **-ra**, даже если речь о завтра."
+      - choose:
+          title: "Выберите"
+          skill: quisiera_b1
+          rule: dvoe_quisiera
+          items:
+            - q: "Quisiera ___ una mesa para dos."
+              options: "reservar | que reserve | reservara"
+              explain: "Один человек → инфинитив."
+            - q: "Me gustaría que ___ a mis padres."
+              options: "conocieras | conoces | conocer"
+              explain: "Двое → que conocieras."
+            - q: "Buenos días, ___ hablar con la directora."
+              options: "quisiera | quise | quería que"
+              explain: "Очень вежливо → quisiera."
+      - choose:
+          title: "Что вежливее?"
+          skill: quisiera_b1
+          rule: vezhlivo
+          items:
+            - q: "В официальном письме просим справку."
+              options: "Quisiera pedir un certificado. | Quiero un certificado. | Dame un certificado."
+              explain: "Quisiera — вежливее всего."
+      - write:
+          title: "Впишите форму"
+          skill: quisiera_b1
+          rule: dvoe_quisiera
+          format: "одно слово"
+          items:
+            - q: "Me gustaría que (venir) ___ a la fiesta. (tú)"
+              a: vinieras
+              explain: "Vinieron → vinieras."
+            - q: "Nos gustaría que usted (cantar) ___ algo."
+              a: cantara
+              explain: "Cantaron → cantara."
+      - learn: ["a mi gusto"]
+      - write:
+          title: "Впишите слово"
+          rule: none
+          items:
+            - q: "Сделай на свой вкус. Hazlo a tu ___."
+              a: gusto
+              format: "одно слово"
+              explain: "Hazlo a tu gusto. — Сделай на свой вкус."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Demasiado dulce a mi gusto."
+              ru: "На мой вкус, слишком сладко."
+      - choose:
+          title: "Послушайте"
+          skill: quisiera_b1
+          rule: vezhlivo
+          items:
+            - say: "Quisiera cambiar estos patines."
+              options: "Я хотел бы поменять эти коньки. | Он хочет подарить коньки. | Я поменял эти коньки."
+              explain: "Quisiera — вежливая просьба."
+              noaudio:
+                q: "Что значит «Quisiera cambiar estos patines»?"
+                options: "Я хотел бы поменять эти коньки. | Он хочет подарить коньки. | Я поменял эти коньки."
+            - say: "Me gustaría que te quedaras."
+              options: "Мне бы хотелось, чтобы ты остался. | Мне бы хотелось остаться. | Мне понравилось, что ты остался."
+              explain: "Que te quedaras — ты."
+              noaudio:
+                q: "Что значит «Me gustaría que te quedaras»?"
+                options: "Мне бы хотелось, чтобы ты остался. | Мне бы хотелось остаться. | Мне понравилось, что ты остался."
+      - build:
+          title: "Соберите фразу"
+          skill: quisiera_b1
+          rule: dvoe_quisiera
+          items:
+            - es: "Me gustaría que me dijeras la verdad."
+              ru: "Мне бы хотелось, чтобы ты сказал мне правду."
+              extra: [dices]
+      - write:
+          title: "По-испански"
+          skill: quisiera_b1
+          rule: vezhlivo
+          format: "фраза по-испански"
+          items:
+            - q: "Я хотел бы поговорить с вами. (usted)"
+              a: "Quisiera hablar con usted | Querría hablar con usted | Me gustaría hablar con usted"
+              explain: "Quisiera + инфинитив."
+            - q: "Мне бы хотелось, чтобы ты пришёл."
+              a: "Me gustaría que vinieras | Me gustaría que vinieses | Quisiera que vinieras"
+              explain: "Me gustaría que vinieras."
+      - compose:
+          title: "Очень вежливая записка"
+          skill: quisiera_b1
+          rule: dvoe_quisiera
+          items:
+            - q: "Соседи играют на трубе по ночам. Напишите им самую вежливую записку на свете."
+              format: "Queridos vecinos: …"
+              words: [10, 55]
+              sentences: 3
+              checks:
+                - label: "quisiera или me gustaría"
+                  re: "\\b(quisiera|quisieramos|me gustaria|nos gustaria)\\b"
+                - label: "que + форма на -ra"
+                  re: "\\bque (\\w+ ){0,4}\\w{2,}(ara|era)(s|n|mos|is)?\\b"
+              sample: "Queridos vecinos: Tocan ustedes la trompeta muy bien. Quisiera pedirles un pequeño favor. Me gustaría que tocaran por la tarde, cuando yo toco el tambor."
+              sample_ru: "Дорогие соседи! Вы прекрасно играете на трубе. Я хотел бы попросить о маленьком одолжении. Мне бы хотелось, чтобы вы играли днём, когда я играю на барабане."
+
+  - id: vocab_juegos
+    kind: vocab
+    title: "Mil piezas y falta una"
+    goal: "рассказать об играх и коллекциях"
+    version: 2
+    allow: [torero, ajedrez, piezas, pieza, marido, "prestó", prestado, luz, emocionada, gafas, puzle, contra, tipo, juego, paquita, letras, patio, el, la, se, me, bien, era, es, fue]
+    vocab:
+      - "✏️ el crucigrama [круθигра́ма] — кроссворд {forms: [crucigrama, crucigramas]} :: Hago el crucigrama del domingo. — Я решаю воскресный кроссворд."
+      - "🧩 el rompecabezas [ромпэкабэ́θас] — пазл, головоломка {note: \"Дословно «ломает головы».\"} :: Un rompecabezas de mil piezas. — Пазл из тысячи деталей."
+      - "♟ el tablero [табле́ро] — доска (игровая) {note: \"Чаще juego de mesa.\"} :: El tablero de ajedrez. — Шахматная доска."
+      - "🗃 coleccionar [колекθьона́р] — коллекционировать :: Colecciona llaves viejas. — Он коллекционирует старые ключи."
+      - "🐂 la corrida de toros [корри́да дэ то́рос] — коррида {forms: [corrida de toros, corridas de toros], note: \"Тореадор — el torero.\"} :: Nunca he visto una corrida de toros. — Я никогда не видел корриду."
+    blocks:
+      - "До забега три часа. Чтобы не нервничать, играют на кухне у сеньоры Пакиты."
+      - learn: ["el crucigrama", "el rompecabezas"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["el crucigrama — кроссворд", "el rompecabezas — пазл, головоломка"]
+      - learn: ["el tablero", coleccionar, "la corrida de toros"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["el tablero — доска (игровая)", "coleccionar — коллекционировать", "la corrida de toros — коррида"]
+      - dialogue:
+          id: piezas
+          title: "Последняя деталь"
+          lines:
+            - "Irina: ¿Qué es este rompecabezas? | Что это за пазл?"
+            - "Señora: El mar. Mil piezas azules. | Море. Тысяча синих деталей."
+            - "Pablo: ¿Cuánto tiempo lleva? | И давно вы его собираете?"
+            - "Señora: Desde que se fue mi marido. Falta una. | С тех пор как не стало мужа. Одной не хватает."
+            - "Vecino: Yo hago crucigramas. «Seis letras: lo que se pierde y no se busca». | А я решаю кроссворды. «Шесть букв: теряют, но не ищут»."
+            - "Señora: Tiempo. | Время."
+            - "Vecino: … Paquita, ¿esta pieza azul es suya? Estaba en mi libro. | … Пакита, эта синяя деталь — ваша? Она лежала у меня в книге."
+            - "Señora: ¿Desde cuándo? | Давно?"
+            - "Vecino: Me la prestó él. El libro, digo. | Он мне одолжил. Книгу, то есть."
+            - "Señora: Póngala usted. Yo no veo bien ahora. | Поставьте вы. Я сейчас плохо вижу."
+      - choose:
+          title: "Что нашлось?"
+          source: piezas
+          skill: fiesta_b1
+          items:
+            - q: "¿Por qué no estaba terminado el rompecabezas?"
+              options: "Faltaba una pieza. | Era muy difícil. | Era muy grande."
+              explain: "Falta una."
+            - q: "¿Dónde estaba la pieza?"
+              options: "En un libro prestado. | En el patio. | En la cocina."
+              explain: "Estaba en mi libro… Me la prestó él."
+            - q: "¿Por qué «no ve bien» la señora?"
+              options: "Está emocionada. | No lleva gafas. | No hay luz."
+              explain: "Póngala usted. Yo no veo bien ahora."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Очень трудный кроссворд. Un ___ muy difícil."
+              a: crucigrama
+              format: "одно слово"
+              explain: "Un crucigrama muy difícil. — Очень трудный кроссворд."
+            - q: "Это головоломка. Esto es un ___."
+              a: "rompecabezas | puzle"
+              format: "одно слово"
+              explain: "Esto es un rompecabezas. — Это головоломка."
+            - q: "Настольная игра. Un juego de ___."
+              a: tablero
+              format: "одно слово"
+              explain: "Un juego de tablero. — Настольная игра."
+            - q: "Ты что-нибудь собираешь? ¿___ algo?"
+              a: "Coleccionas"
+              format: "одно слово"
+              explain: "¿Coleccionas algo? — Ты что-нибудь собираешь?"
+            - q: "Они против корриды. Están en contra de las ___ de toros."
+              a: corridas
+              format: "одно слово"
+              explain: "Están en contra de las corridas de toros. — Они против корриды."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Hago el crucigrama del domingo."
+              ru: "Я решаю воскресный кроссворд."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Colecciona llaves viejas."
+              ru: "Он коллекционирует старые ключи."
+      - write:
+          title: "Одним словом"
+          free: true
+          skill: fiesta_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Mil piezas y una imagen: un ___."
+              a: "rompecabezas | puzle"
+              explain: "Пазл — el rompecabezas."
+            - q: "Guardar cosas del mismo tipo: ___."
+              a: coleccionar
+              explain: "Коллекционировать — coleccionar."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Colecciona llaves viejas."
+              options: "Он коллекционирует старые ключи. | Он потерял старые ключи. | Он делает старые ключи."
+              explain: "Colecciona llaves viejas. — Он коллекционирует старые ключи."
+              noaudio:
+                q: "Что значит «Colecciona llaves viejas»?"
+                options: "Он коллекционирует старые ключи. | Он потерял старые ключи. | Он делает старые ключи."
+            - say: "Un juego de tablero."
+              options: "Настольная игра. | Доска для записей. | Игра с мячом."
+              explain: "Un juego de tablero. — Настольная игра."
+              noaudio:
+                q: "Что значит «Un juego de tablero»?"
+                options: "Настольная игра. | Доска для записей. | Игра с мячом."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Nunca he visto una corrida de toros."
+              ru: "Я никогда не видел корриду."
+
+  - id: repaso_3
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · глупый · призрак"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [el, la, me, a, de, en, ojo, un, tiene, "está", su, es, soy, desastre, "guiñó", disco, una]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "La vida es injusta."
+              options: "Жизнь несправедлива. | Кассир мне подмигнул. | У него коллекция часов."
+              explain: "La vida es injusta. — Жизнь несправедлива."
+              noaudio:
+                q: "Что значит «La vida es injusta»?"
+                options: "Жизнь несправедлива. | Кассир мне подмигнул. | У него коллекция часов."
+            - say: "En la casa vive un fantasma."
+              options: "В доме живёт призрак. | Жизнь несправедлива. | Они записывают диск."
+              explain: "En la casa vive un fantasma. — В доме живёт призрак."
+              noaudio:
+                q: "Что значит «En la casa vive un fantasma»?"
+                options: "В доме живёт призрак. | Жизнь несправедлива. | Они записывают диск."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Я сплошная катастрофа, очень неорганизованный. Soy un desastre, muy ___."
+              a: desorganizado
+              format: "одно слово, начинается на «d…»"
+              explain: "Soy un desastre, muy desorganizado. — Я сплошная катастрофа, очень неорганизованный."
+            - q: "Я не дурак. No soy ___."
+              a: "estúpido | tonto"
+              format: "одно слово, начинается на «e…»"
+              explain: "No soy estúpido. — Я не дурак."
+            - q: "Он очень следит за внешностью. Cuida mucho su ___."
+              a: apariencia
+              format: "одно слово, начинается на «a…»"
+              explain: "Cuida mucho su apariencia. — Он очень следит за внешностью."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "El taquillero me guiñó un ojo."
+              ru: "Кассир мне подмигнул."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "У него коллекция часов. Tiene una ___ de relojes."
+              a: "colección"
+              format: "одно слово, начинается на «c…»"
+              explain: "Tiene una colección de relojes. — У него коллекция часов."
+            - q: "Они записывают диск. ___ un disco."
+              a: "Graban"
+              format: "одно слово, начинается на «g…»"
+              explain: "Graban un disco. — Они записывают диск."
+            - q: "Она сегодня очень рассеянна. Está muy ___ hoy."
+              a: "despistada | distraída"
+              format: "одно слово, начинается на «d…»"
+              explain: "Está muy despistada hoy. — Она сегодня очень рассеянна."
+            - q: "Он опубликовал первую книгу. ___ su primer libro."
+              a: "Publicó"
+              format: "одно слово, начинается на «p…»"
+              explain: "Publicó su primer libro. — Он опубликовал первую книгу."
+
+  - id: escucha_juegos
+    kind: practice
+    supplemental: true
+    title: "На слух · Игры и отговорки"
+    goal: "узнать на слух слова об играх и мелочах"
+    version: 2
+    allow: [contra, el, da, puzle, juego, a, de, en, sitio, las, un, "están", lo, es]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "No te entretengo más."
+              options: "Больше тебя не задерживаю. | Очень трудный кроссворд. | Чай или кофе? — Всё равно."
+              explain: "No te entretengo más. — Больше тебя не задерживаю."
+              noaudio:
+                q: "Что значит «No te entretengo más»?"
+                options: "Больше тебя не задерживаю. | Очень трудный кроссворд. | Чай или кофе? — Всё равно."
+            - say: "¿Coleccionas algo?"
+              options: "Ты что-нибудь собираешь? | Очень трудный кроссворд. | Они против корриды."
+              explain: "¿Coleccionas algo? — Ты что-нибудь собираешь?"
+              noaudio:
+                q: "Что значит «¿Coleccionas algo?»?"
+                options: "Ты что-нибудь собираешь? | Очень трудный кроссворд. | Они против корриды."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "No alcanzo el plato de arriba."
+              q: "No ___ el plato de arriba."
+              a: alcanzo
+              format: "одно слово"
+              noaudio:
+                q: "Я не дотягиваюсь до верхней тарелки. No ___ el plato de arriba."
+                a: alcanzo
+                format: "одно слово"
+              explain: "No alcanzo el plato de arriba. — Я не дотягиваюсь до верхней тарелки."
+            - say: "Un crucigrama muy difícil."
+              q: "Un ___ muy difícil."
+              a: crucigrama
+              format: "одно слово"
+              noaudio:
+                q: "Очень трудный кроссворд. Un ___ muy difícil."
+                a: crucigrama
+                format: "одно слово"
+              explain: "Un crucigrama muy difícil. — Очень трудный кроссворд."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "Es un sitio muy guay."
+              q: "Какое слово прозвучало?"
+              options: "guay | alcanzo | entretengo"
+              noaudio:
+                q: "Это классное место. Es un sitio muy ___."
+                options: "guay | alcanzo | entretengo"
+              explain: "Es un sitio muy guay. — Это классное место."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "¿Té o café? — Da lo mismo."
+              options: "Чай или кофе? — Всё равно. | Очень трудный кроссворд. | Больше тебя не задерживаю."
+              explain: "¿Té o café? — Da lo mismo. — Чай или кофе? — Всё равно."
+              noaudio:
+                q: "Что значит «¿Té o café? — Da lo mismo»?"
+                options: "Чай или кофе? — Всё равно. | Очень трудный кроссворд. | Больше тебя не задерживаю."
+            - say: "Un juego de tablero."
+              options: "Настольная игра. | Это классное место. | Ты что-нибудь собираешь?"
+              explain: "Un juego de tablero. — Настольная игра."
+              noaudio:
+                q: "Что значит «Un juego de tablero»?"
+                options: "Настольная игра. | Это классное место. | Ты что-нибудь собираешь?"
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Están en contra de las corridas de toros."
+              q: "Están en contra de las ___ de toros."
+              a: corridas
+              format: "одно слово"
+              noaudio:
+                q: "Они против корриды. Están en contra de las ___ de toros."
+                a: corridas
+                format: "одно слово"
+              explain: "Están en contra de las corridas de toros. — Они против корриды."
+            - say: "Esto es un rompecabezas."
+              q: "Esto es un ___."
+              a: rompecabezas
+              format: "одно слово"
+              noaudio:
+                q: "Это головоломка. Esto es un ___."
+                a: "rompecabezas | puzle"
+                format: "одно слово"
+              explain: "Esto es un rompecabezas. — Это головоломка."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "¡Qué guay!"
+              a: "¡Qué guay!"
+              explain: "¡Qué guay! — Как здорово!"
+              noaudio:
+                q: "Напишите по-испански: «Как здорово!»."
+                a: "¡Qué guay!"
+
+  - id: san_silvestre
+    kind: reading
+    title: "Los últimos seremos los últimos"
+    goal: "прочитать, как прошёл последний вечер года"
+    version: 2
+    allow:
+      - el
+      - "pingüino"
+      - "pingüinos"
+      - silbato
+      - silbatos
+      - disparo
+      - disparos
+      - huir
+      - "camión"
+      - camiones
+      - la
+      - limpieza
+      - limpiezas
+      - "semáforo"
+      - "semáforos"
+      - cielo
+      - cielos
+      - sudor
+      - sudores
+      - meta
+      - metas
+      - escoba
+      - escobas
+      - campanada
+      - campanadas
+      - uva
+      - uvas
+      - nochevieja
+      - nocheviejas
+      - tender
+      - mano
+      - aplaudir
+      - entonces
+      - me
+      - lo
+      - hubieras
+      - dicho
+      - quitar
+      - san
+      - silvestre
+      - aplaudiendo
+      - don
+      - paquita
+      - manolo
+      - "víctor"
+      - piano
+      - sopa
+      - bicicletas
+      - portugal
+      - nervioso
+      - "rápido"
+      - "kilómetro"
+      - contra
+      - grados
+      - dormidos
+      - escapa
+      - entrena
+      - rindieron
+      - dulces
+      - abrigo
+      - momento
+      - fantasmas
+      - patio
+      - seguid
+      - deporte
+      - paloma
+      - se
+      - da
+      - bien
+      - "tenía"
+      - tiene
+      - era
+      - es
+      - "sé"
+      - "éramos"
+      - huyendo
+      - "tendió"
+      - quitado
+    blocks:
+      - "Рассказывает Лусия. Она бежала с телефоном, поэтому всё записано точно."
+      - reading:
+          id: noche_66
+          title: "La noche de San Silvestre"
+          text: |
+            A las seis de la tarde éramos nueve en la salida: un pingüino, un piano con piernas, dos fantasmas, don Antonio (de don Antonio) y la señora Paquita en su silla, con un silbato. Víctor nos **pidió que** no lo **miráramos** antes de salir, porque se ponía nervioso. Sonó el disparo. Víctor salió tan rápido que ganó a los de la **selección**. Lleva toda la vida huyendo. Nunca le habían dado una **medalla** por eso.
+
+            Nosotros íbamos los últimos, detrás de un camión de limpieza. En el kilómetro dos, Pablo se sentó. «Seguid sin mí», dijo. Irina le contó que en esa calle, en 1808, unos vecinos habían luchado con sillas y sopa caliente contra un **ejército**. «¿Y ganaron?», preguntó Pablo. «No. Pero no se sentaron». Pablo se levantó.
+
+            En el kilómetro cuatro, Tom se paró en medio de la calle y miró al cielo. Encima de un semáforo había una paloma gris. «¡Manolo!», gritó. La paloma lo miró. A su lado había otra, más pequeña. Tom se quedó callado un momento. «Ojalá me lo **hubieras dicho**», le dijo después, y siguió corriendo. Dice que era sudor. Hacía dos grados.
+
+            Llegamos a la meta a las ocho menos diez. Ya habían quitado la meta. La señora Paquita había pedido a los del camión que **esperaran**, y allí estaban, aplaudiendo con las escobas. Don Antonio llegó el último. Llevaba en brazos la silla de ella. «Alguien tenía que traerla», dijo.
+
+            Cenamos en el patio, con abrigo, sopa y toda clase de dulces. A las doce menos cinco llegaron dos bicicletas de Portugal. Venían en un camión, con Marina y Álex dormidos encima. Sonaron las campanadas y nos comimos las doce uvas; Pablo, veinticuatro. Entonces la señora Paquita, que en cuarenta años no había bajado al patio en Nochevieja, le tendió la mano a don Antonio. «¿Baila?». «No sé». «Me **da lo mismo**», dijo ella.
+          translation: |
+            В шесть вечера нас на старте было девятеро: пингвин, пианино на ногах, два призрака, дон Антонио (в костюме дона Антонио) и сеньора Пакита на стуле, со свистком. Виктор попросил нас не смотреть на него перед стартом: он нервничал. Раздался выстрел. Виктор рванул так, что обогнал ребят из сборной. Он всю жизнь убегает. Медали ему за это ещё не давали.
+
+            Мы бежали последними, прямо перед уборочной машиной. На втором километре Пабло сел. «Бегите без меня», — сказал он. Ирина рассказала ему, что на этой улице в 1808 году соседи сражались стульями и горячим супом против целого войска. «И победили?» — спросил Пабло. «Нет. Но они не садились». Пабло встал.
+
+            На четвёртом километре Том остановился посреди улицы и посмотрел в небо. На светофоре сидел серый голубь. «Маноло!» — крикнул он. Голубь посмотрел на него. Рядом сидела голубка, поменьше. Том помолчал. «Мог бы и сказать», — произнёс он потом и побежал дальше. Говорит, это был пот. Было два градуса.
+
+            До финиша мы добрались без десяти восемь. Финиш уже убрали. Сеньора Пакита попросила уборщиков подождать, и вот они стояли и аплодировали мётлами. Дон Антонио пришёл последним. Он нёс в руках её стул. «Кто-то же должен был его принести», — сказал он.
+
+            Ужинали мы во дворе, в пальто, с супом и всевозможными сладостями. Без пяти двенадцать прибыли два велосипеда из Португалии. Они ехали в грузовике, а на них спали Марина и Алекс. Пробили часы, и мы съели по двенадцать виноградин; Пабло — двадцать четыре. И тогда сеньора Пакита, которая сорок лет не спускалась во двор в новогоднюю ночь, протянула дону Антонио руку. «Танцуете?» — «Не умею». — «Мне всё равно», — сказала она.
+      - table:
+          title: "Слова к рассказу"
+          rows:
+            - ["el pingüino", "пингвин"]
+            - ["el silbato", "свисток"]
+            - ["el disparo", "выстрел"]
+            - [huir, "убегать (huyendo)"]
+            - ["el camión", "грузовик"]
+            - ["la limpieza", "уборка"]
+            - ["el semáforo", "светофор"]
+            - ["el cielo", "небо"]
+            - ["el sudor", "пот"]
+            - ["la meta", "финиш"]
+            - ["la escoba", "метла"]
+            - ["la campanada", "удар часов"]
+            - ["la uva", "виноградина"]
+            - ["la Nochevieja", "новогодняя ночь"]
+            - ["tender la mano", "протянуть руку"]
+            - [aplaudir, "аплодировать"]
+            - [entonces, "тогда"]
+            - ["me lo hubieras dicho", "если бы ты мне сказал"]
+            - [quitar, "убирать"]
+      - choose:
+          title: "Как прошёл вечер?"
+          source: noche_66
+          skill: fiesta_b1
+          items:
+            - q: "¿Por qué corre tan bien Víctor?"
+              options: "Siempre se escapa de todo. | Entrena mucho. | Es de la selección."
+              explain: "Lleva toda la vida huyendo."
+            - q: "¿Qué historia hizo levantarse a Pablo?"
+              options: "La de unos vecinos que no se rindieron. | La de un rey. | La de Víctor."
+              explain: "No. Pero no se sentaron."
+            - q: "¿Por qué no volvió Manolo con Tom?"
+              options: "Ya tiene compañía. | No lo reconoció. | Tenía miedo."
+              explain: "A su lado había otra, más pequeña."
+            - q: "¿Por qué estaban los del camión en la meta?"
+              options: "La señora se lo había pedido. | Limpiaban la calle. | Querían correr."
+              explain: "Había pedido a los del camión que esperaran."
+            - q: "¿Qué hizo la señora por primera vez en cuarenta años?"
+              options: "Bajar al patio esa noche. | Comer uvas. | Hablar con don Antonio."
+              explain: "En cuarenta años no había bajado al patio en Nochevieja."
+      - write:
+          title: "Перескажите просьбу"
+          free: true
+          skill: pidio_que
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "«Esperad». → Les pidió que ___."
+              a: esperaran
+              explain: "Esperaron → esperaran."
+            - q: "«No me miréis». → Nos pidió que no lo ___."
+              a: "miráramos"
+              explain: "Miraron → miráramos."
+      - choose:
+          title: "Послушайте"
+          free: true
+          skill: pidio_que
+          rule: none
+          items:
+            - say: "Nos pidió que no lo miráramos."
+              options: "Он попросил нас на него не смотреть. | Он сказал, что не смотрит на нас. | Мы попросили его не смотреть."
+              explain: "Pidió → que no lo miráramos."
+              noaudio:
+                q: "Что значит «Nos pidió que no lo miráramos»?"
+                options: "Он попросил нас на него не смотреть. | Он сказал, что не смотрит на нас. | Мы попросили его не смотреть."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          skill: deporte_b1
+          rule: none
+          items:
+            - es: "Nunca le habían dado una medalla."
+              ru: "Ему никогда не давали медали."
+              extra: [damos]
+
+  - id: escribe
+    kind: practice
+    title: "Ojalá pudiera, pero…"
+    goal: "отказаться так, чтобы вас позвали снова"
+    version: 2
+    allow: [jurado, tortilla, tortillas, huevos, disfraces, dentista, broma, querida, invitarme, contigo, aburre, carrera, "máscara", el, la, se, me, da, lo, tener, tengo, era, es, fuera, fui]
+    blocks:
+      - "Хороший отказ состоит из четырёх частей. Плохой — из слова «нет»."
+      - table:
+          id: otkaz_plan
+          title: "План вежливого отказа"
+          rows:
+            - ["спасибо", "¡Qué guay! Gracias por invitarme."]
+            - ["сожаление", "Ojalá pudiera ir, pero no puedo."]
+            - ["причина", "Ese día tengo un compromiso."]
+            - ["другая встреча", "¿Y si quedamos la semana que viene?"]
+      - choose:
+          title: "Как вежливее?"
+          skill: quisiera_b1
+          rule: otkaz_plan
+          items:
+            - q: "Вас зовут на рыбалку, а вы не хотите."
+              options: "Ojalá pudiera, pero tengo un compromiso. | Ni hablar, la pesca me aburre. | Da lo mismo, no voy."
+              explain: "Ojalá pudiera — мягкий отказ."
+            - q: "Вы просите друга прийти пораньше."
+              options: "Me gustaría que vinieras antes. | Vienes antes y ya está. | Quiero que vienes antes."
+              explain: "Me gustaría que vinieras."
+      - write:
+          title: "Допишите"
+          skill: ojala_pudiera
+          rule: otkaz_plan
+          format: "1–2 слова"
+          items:
+            - q: "___ pudiera ir contigo. (вот бы)"
+              a: "Ojalá"
+              explain: "Ojalá pudiera."
+            - q: "Lo siento, tengo un ___. (уже договорился)"
+              a: compromiso
+              explain: "Tener un compromiso."
+      - build:
+          title: "Соберите фразу"
+          skill: pidio_que
+          rule: none
+          items:
+            - es: "Mi hermana me pidió que la ayudara."
+              ru: "Сестра попросила меня помочь ей."
+              extra: [ayude]
+      - compose:
+          title: "Две записки"
+          skill: [quisiera_b1, ojala_pudiera, fiesta_b1]
+          rule: none
+          items:
+            - q: "Напишите одним текстом два сообщения, 80–110 слов. Первое — приглашение: что празднуете, где и когда, что взять, почему стоит прийти. Второе — ваш отказ на чужое приглашение: спасибо, сожаление, причина, другое предложение."
+              format: "¡Hola! El sábado…"
+              words: [55, 170]
+              sentences: 6
+              checks:
+                - label: "приглашение"
+                  re: "\\b(ven|venid|te invito|os invito|te espero|os espero|os esperamos|me gustaria que|vienes|venis)\\b"
+                - label: "праздник или игра"
+                  any: [fiesta, celebra, celebramos, "cumpleaños", feria, carrera, concurso, "competición", partido, tablero, santo, "máscara"]
+                - label: "когда"
+                  any: ["sábado", domingo, viernes, lunes, martes, "miércoles", jueves, "mañana", noche, tarde]
+                - label: "отказ"
+                  re: "\\b(ojala pudiera|me encantaria|me gustaria ir|no puedo|no podre|compromiso)\\b"
+                - label: "форма на -ra"
+                  re: "\\b(ojala|que|si) (\\w+ ){0,3}\\w{2,}(ara|era)(s|n|mos)?\\b|\\bquisiera\\b"
+                - label: "другое предложение"
+                  re: "\\b(otro dia|y si|la semana que viene|la proxima vez|el mes que viene|quedamos|podemos|podriamos)\\b"
+              sample: "¡Hola! El sábado se celebra en mi casa el concurso mundial de tortillas. Empieza a las ocho, al aire libre si no llueve. Trae huevos y una máscara: el jurado no puede saber quién cocina. Me gustaría que vinieras, porque el año pasado fui solo y quedé segundo. — Querida Carmen: Gracias por invitarme a tu fiesta de disfraces. ¡Qué guay! Ojalá pudiera ir, pero ese día tengo un compromiso con el dentista. No es broma, ojalá lo fuera. ¿Y si quedamos la semana que viene? Llevaré tortilla. Tengo mucha."
+              sample_ru: "Привет! В субботу у меня дома проходит чемпионат мира по тортильям. Начало в восемь, на свежем воздухе, если не будет дождя. Захвати яйца и маску: жюри не должно знать, кто готовит. Мне бы хотелось, чтобы ты пришёл: в прошлом году я участвовал один и занял второе место. — Дорогая Кармен! Спасибо, что позвала меня на маскарад. Как здорово! Рад бы прийти, но в этот день у меня встреча с зубным. Это не шутка, хотел бы я, чтобы была шутка. А что если встретимся на следующей неделе? Я принесу тортилью. У меня её много."
+
+  - id: drill
+    kind: practice
+    title: "Fuera, pudiera, quisiera"
+    goal: "закрепить форму на -ra"
+    version: 2
+    allow: [tarjeta, la, se, me, a, de, con, tengo, saber, solo, lejos, tarde, que, es, ser, parece, fuera, fueron]
+    blocks:
+      - review:
+          title: "Вспомним"
+          skills: [vi_entrar, parece_saber, se_reciproco]
+          n: 3
+      - choose:
+          title: "Выберите форму"
+          skill: pidio_que
+          rule: none
+          items:
+            - q: "Nos dijo que no ___ ruido."
+              options: "hiciéramos | hagamos | hacemos"
+              explain: "Dijo → que no hiciéramos."
+            - q: "Te pido que no ___ tarde."
+              options: "llegues | llegaras | llegas"
+              explain: "Pido — сейчас → llegues."
+      - write:
+          title: "Впишите форму"
+          skill: pidio_que
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Me pidió que (venir) ___ solo. (yo)"
+              a: viniera
+              explain: "Vinieron → viniera."
+            - q: "Quería que le (decir) ___ la verdad. (nosotros)"
+              a: "dijéramos"
+              explain: "Dijeron → dijéramos."
+      - choose:
+          title: "С надеждой или без?"
+          skill: ojala_pudiera
+          rule: none
+          items:
+            - q: "Vivo lejos del mar. Ojalá ___ más cerca."
+              options: "viviera | viva de | vivo"
+              explain: "Не так, как есть → viviera."
+      - write:
+          title: "Впишите форму"
+          skill: ojala_pudiera
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Ojalá (ser) ___ verano. Tengo frío."
+              a: fuera
+              explain: "Fueron → fuera."
+      - choose:
+          title: "Послушайте"
+          skill: quisiera_b1
+          rule: none
+          items:
+            - say: "Quisiera pagar con tarjeta."
+              options: "Я хотел бы заплатить картой. | Он заплатил картой. | Я потерял карту."
+              explain: "Quisiera."
+              noaudio:
+                q: "Что значит «Quisiera pagar con tarjeta»?"
+                options: "Я хотел бы заплатить картой. | Он заплатил картой. | Я потерял карту."
+      - write:
+          title: "По-испански"
+          skill: quisiera_b1
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Мне бы хотелось, чтобы ты остался."
+              a: "Me gustaría que te quedaras | Quisiera que te quedaras"
+              explain: "Me gustaría que te quedaras."
+      - build:
+          title: "Соберите фразу"
+          skill: ojala_pudiera
+          rule: none
+          items:
+            - es: "Ojalá estuvieras aquí con nosotros."
+              ru: "Вот бы ты был здесь с нами."
+              extra: ["estarás"]
+
+  - id: repaso_4
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · арфа · магия"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [la, se, me, a, de, en, trata, un, tiene, gratuita, pongo, es, antigua, ninguna, "acostumbrarás", pura, "almería"]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Se trata de un error."
+              options: "Речь идёт об ошибке. | Это чистая магия. | Снимали в Альмерии."
+              explain: "Se trata de un error. — Речь идёт об ошибке."
+              noaudio:
+                q: "Что значит «Se trata de un error»?"
+                options: "Речь идёт об ошибке. | Это чистая магия. | Снимали в Альмерии."
+            - say: "Te acostumbrarás a todo."
+              options: "Ты ко всему привыкнешь. | Снимали в Альмерии. | Речь идёт об ошибке."
+              explain: "Te acostumbrarás a todo. — Ты ко всему привыкнешь."
+              noaudio:
+                q: "Что значит «Te acostumbrarás a todo»?"
+                options: "Ты ко всему привыкнешь. | Снимали в Альмерии. | Речь идёт об ошибке."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Когда она поёт, она преображается. Cuando canta, se ___."
+              a: transforma
+              format: "одно слово, начинается на «t…»"
+              explain: "Cuando canta, se transforma. — Когда она поёт, она преображается."
+            - q: "Снимали в Альмерии. ___ en Almería."
+              a: "Filmaron"
+              format: "одно слово, начинается на «f…»"
+              explain: "Filmaron en Almería. — Снимали в Альмерии."
+            - q: "Старинная арфа. Un ___ antigua."
+              a: arpa
+              format: "одно слово, начинается на «a…»"
+              explain: "Un arpa antigua. — Старинная арфа."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "La entrada es gratuita."
+              ru: "Вход бесплатный."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Я становлюсь сентиментальным. Me pongo ___."
+              a: sentimental
+              format: "одно слово, начинается на «s…»"
+              explain: "Me pongo sentimental. — Я становлюсь сентиментальным."
+            - q: "У него нет ни одного достоинства. No tiene ninguna ___."
+              a: cualidad
+              format: "одно слово, начинается на «c…»"
+              explain: "No tiene ninguna cualidad. — У него нет ни одного достоинства."
+            - q: "Это чистая магия. Es pura ___."
+              a: magia
+              format: "одно слово, начинается на «m…»"
+              explain: "Es pura magia. — Это чистая магия."
+            - q: "У него воображаемый друг. Tiene un amigo ___."
+              a: imaginario
+              format: "одно слово, начинается на «i…»"
+              explain: "Tiene un amigo imaginario. — У него воображаемый друг."
+
+  - id: mision
+    kind: practice
+    title: "Esta noche, a las doce"
+    goal: "пригласить, уговорить и отказаться"
+    version: 2
+    allow:
+      - "sofá"
+      - uvas
+      - sucio
+      - querido
+      - piano
+      - sopa
+      - peces
+      - bigote
+      - congele
+      - grados
+      - contigo
+      - dulces
+      - manuel
+      - igual
+      - jugar
+      - invitados
+      - patio
+      - enero
+      - el
+      - la
+      - se
+      - me
+      - da
+      - bien
+      - nochevieja
+      - lo
+      - a
+      - de
+      - en
+      - con
+      - hasta
+      - los
+      - cero
+      - haga
+      - hacer
+      - cojas
+      - las
+      - tengo
+      - llevo
+      - un
+      - quedamos
+      - tengas
+      - comer
+      - que
+      - es
+      - era
+      - "prometí"
+      - chat
+      - por
+      - vez
+      - para
+      - una
+      - fuera
+      - sea
+    blocks:
+      - mission:
+          id: nochevieja
+          title: "Два приглашения на один вечер"
+          text: "31 декабря. Вы устраиваете праздник и зовёте друга, а он сопротивляется. Одновременно вам пишет дядя: он зовёт вас на зимнюю рыбалку. Друга надо уговорить, дяде — отказать."
+      - chat:
+          id: amigo_perez
+          title: "Друг, который не любит праздники"
+          with: "Diego"
+          skill: fiesta_b1
+          turns:
+            - say: "Hola. Me dijiste que te llamara. ¿Qué pasa? | Привет. Ты просил, чтобы я позвонил. Что случилось?"
+              task: "Пригласите его: что за праздник, где и во сколько."
+              compose:
+                format: ""
+                words: [6, 40]
+                checks:
+                  - label: "приглашение"
+                    re: "\\b(ven|te invito|me gustaria que|quieres venir|vienes|quisiera invitarte|quisiera que|te espero|puedes venir)\\b"
+                  - label: "когда или где"
+                    any: [noche, casa, patio, ocho, nueve, diez, once, doce, hoy, "sábado"]
+                sample: "Me gustaría que vinieras a mi casa esta noche. Celebramos el año nuevo a las diez."
+                sample_ru: "Мне бы хотелось, чтобы ты пришёл сегодня ко мне. Встречаем Новый год в десять."
+            - say: "Es que tengo un compromiso. | Дело в том, что у меня встреча."
+              task: "Вы ему не верите: «Да ну! С диваном?»"
+              choose: "¡Qué va! ¿Con el sofá? | ¡Qué guay! ¿Con el sofá? | ¡Da lo mismo! ¿Con el sofá?"
+              explain: "¡Qué va! — «да ну!»."
+            - say: "Me conoces muy bien. ¿Tengo que bailar? | Ты хорошо меня знаешь. А танцевать придётся?"
+              task: "Скажите: «Можешь делать что хочешь, мне всё равно»."
+              write: "Puedes hacer lo que quieras, me da lo mismo | Haz lo que quieras, me da lo mismo | Puedes hacer lo que quieras, me da igual | Haz lo que quieras, me da igual | Me da lo mismo, haz lo que quieras"
+              format: "Me da lo mismo — мне всё равно."
+            - say: "Bueno… ¿Y qué hay de comer? | Ну-у… А что из еды?"
+              build: "Hay toda clase de dulces."
+              ru: "Есть всевозможные сладости."
+              extra: [clases]
+            - say: "Eso es jugar sucio. Voy. ¿Qué llevo? | Это нечестная игра. Иду. Что взять?"
+              task: "Попросите принести что-нибудь: одну нормальную вещь и одну странную."
+              compose:
+                format: ""
+                words: [4, 35]
+                checks:
+                  - label: "просьба"
+                    re: "\\b(trae|traete|me gustaria que|quisiera que|puedes traer|podrias traer|necesito|necesitamos)\\b"
+                sample: "Trae doce uvas para ti y unos patines para mi tía."
+                sample_ru: "Принеси двенадцать виноградин себе и коньки для моей тёти."
+            - say: "No voy a preguntar. ¡Hasta luego! | Спрашивать не буду. До встречи!"
+      - compose:
+          title: "Ответ дяде"
+          free: true
+          skill: [ojala_pudiera, quisiera_b1, pidio_que]
+          rule: none
+          items:
+            - q: "Дядя Мануэль просил вас поехать с ним на рыбалку в новогоднюю ночь. Ответьте, 60–90 слов: поблагодарите · перескажите, о чём он просил · откажитесь мягко и назовите причину · пожелайте чего-нибудь · предложите другой день."
+              format: "Querido tío: …"
+              words: [40, 145]
+              sentences: 5
+              checks:
+                - label: "просьба дяди"
+                  re: "\\b(pediste|pedias|querias|dijiste) que (\\w+ ){0,3}\\w{2,}(ara|era)(s|n|mos)?\\b"
+                - label: "мягкий отказ"
+                  re: "\\b(ojala pudiera|me encantaria|no puedo|no podre|lo siento)\\b"
+                - label: "причина"
+                  any: [compromiso, porque, trabajo, fiesta, "frío", invitado, invitados, invitada, "prometí"]
+                - label: "пожелание"
+                  re: "\\b(ojala|que) (\\w+ ){0,3}(pesques|tengas|pases|sea|vaya|haga|encuentres|te lo pases|te diviertas|cojas|disfrutes|estuviera|estuvieras|fuera|pudiera)\\b"
+                - label: "другой день"
+                  re: "\\b(otro dia|y si|en enero|en verano|en primavera|la semana que viene|el mes que viene|la proxima vez|quedamos|podemos|podriamos)\\b"
+              sample: "Querido tío Manuel: Gracias por pensar en mí. Me pediste que fuera contigo de pesca esta noche y que llevara la sopa. Ojalá pudiera, pero tengo un compromiso: he invitado a doce personas y a un piano. Además, a seis grados bajo cero los peces también se quedan en casa. Que tengas mucha suerte y que no se te congele el bigote. ¿Y si quedamos en verano? Llevaré la sopa. Y una silla para la tía."
+              sample_ru: "Дорогой дядя Мануэль! Спасибо, что подумал обо мне. Ты просил, чтобы я поехал с тобой сегодня ночью на рыбалку и захватил суп. Рад бы, но у меня встреча: я пригласил двенадцать человек и пианино. К тому же при минус шести рыбы тоже сидят дома. Удачи тебе, и пусть у тебя не замёрзнут усы. А что если встретимся летом? Суп захвачу. И стул для тёти."
+
+  - id: quiz
+    kind: quiz
+    title: "Тест: ¡Ojalá!"
+    goal: "проверить цели темы: просьбы, желания, праздник"
+    version: 2
+    check: soft
+    allow: [luces, igual, patio, deporte, el, la, me, da, lo, a, en, con, mundial, concurso, tener, tengo, un, "está", que, es, soy, marcar, "jardín", tuviera, fuera, probar]
+    blocks:
+      - "Это тест по теме «¡Ojalá!»: пятнадцать заданий. Дальше — финишная прямая."
+      - cando:
+          - "пересказать просьбу: me pidió que fuera"
+          - "сказать «вот бы»: ojalá pudiera"
+          - "попросить вежливо: quisiera"
+          - "пригласить, уговорить и отказаться"
+      - write:
+          title: "Диктант"
+          skill: pidio_que
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Me pidió que lo ayudara."
+              a: "Me pidió que lo ayudara"
+              explain: "Me pidió que lo ayudara. — Он попросил меня помочь ему."
+              noaudio:
+                q: "Напишите по-испански: «Он попросил меня помочь ему»."
+                a: "Me pidió que lo ayudara"
+      - choose:
+          title: "Послушайте"
+          rule: none
+          items:
+            - say: "Ojalá pudiera ir con vosotros."
+              options: "Рад бы пойти с вами, но не могу. | Я могу пойти с вами. | Я не хочу идти с вами."
+              explain: "Ojalá pudiera — не могу."
+              noaudio:
+                q: "Что значит «Ojalá pudiera ir con vosotros»?"
+                options: "Рад бы пойти с вами, но не могу. | Я могу пойти с вами. | Я не хочу идти с вами."
+              skill: ojala_pudiera
+            - say: "Quisiera dos localidades."
+              options: "Я хотел бы два билета. | Я потерял два билета. | Он хочет поменять билеты."
+              explain: "Quisiera."
+              noaudio:
+                q: "Что значит «Quisiera dos localidades»?"
+                options: "Я хотел бы два билета. | Я потерял два билета. | Он хочет поменять билеты."
+              skill: quisiera_b1
+            - say: "¿Correr? ¡Ni hablar!"
+              options: "Бегать? Ни за что! | Бегать и молчать! | Бегать? С радостью!"
+              explain: "Ni hablar — ни за что."
+              noaudio:
+                q: "Что значит «¿Correr? ¡Ni hablar!»?"
+                options: "Бегать? Ни за что! | Бегать и молчать! | Бегать? С радостью!"
+              skill: fiesta_b1
+      - write:
+          title: "Впишите форму"
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Mi padre quería que yo (estudiar) ___ más."
+              a: estudiara
+              explain: "Quería → estudiara."
+              skill: pidio_que
+            - q: "Me pide que (ir) ___ con él. (yo)"
+              a: vaya
+              explain: "Pide — сейчас → vaya."
+              skill: pidio_que
+            - q: "Ojalá (tener) ___ un jardín. No tengo. (yo)"
+              a: tuviera
+              explain: "Не так, как есть → tuviera."
+              skill: ojala_pudiera
+      - write:
+          title: "Скажите по-испански"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Мне всё равно."
+              a: "Me da lo mismo | Me da igual"
+              explain: "Da lo mismo."
+              skill: fiesta_b1
+            - q: "Вот бы ты был здесь!"
+              a: "¡Ojalá estuvieras aquí! | ¡Ojalá tú estuvieras aquí!"
+              explain: "Ojalá estuvieras."
+              skill: ojala_pudiera
+      - build:
+          title: "Соберите фразу"
+          skill: quisiera_b1
+          rule: none
+          items:
+            - es: "Me gustaría que vinieras a cenar."
+              ru: "Мне бы хотелось, чтобы ты пришёл на ужин."
+              extra: [vienes]
+    quiz:
+      - q: "Juega en la ___ española."
+        options: "selección | felicitación | ocasión"
+        explain: "Сборная."
+        skill: deporte_b1
+      - q: "Soy ___ a la pesca."
+        options: "aficionado | adornado | mundial"
+        explain: "Увлекаюсь."
+        skill: deporte_b1
+      - q: "El patio está ___ con luces."
+        options: "adornado | aficionado | gratuito"
+        explain: "Украшен."
+        skill: fiesta_b1
+      - q: "No puedo, tengo un ___."
+        options: "compromiso | concurso | campeonato"
+        explain: "Встреча."
+        skill: fiesta_b1
+      - q: "Voy a ___ suerte en el concurso."
+        options: "probar | alcanzar | marcar"
+        explain: "Попытать счастья."
+        skill: deporte_b1

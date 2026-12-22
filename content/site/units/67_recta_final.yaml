@@ -1,0 +1,1746 @@
+id: recta_final
+number: 67
+level: B1
+title: "Una caja para dentro de veinte años — итог B1"
+goals:
+  - "рассказать связную историю о прошлом"
+  - "говорить о будущем и строить догадки"
+  - "желать, просить и сомневаться: subjuntivo"
+  - "пересказать чужие слова"
+  - "сдать экзамен B1"
+
+# План B1, тема 67: повторение по четырём линиям, проект «Мой год», экзамен (check: control, 30 заданий, порог 80 %).
+# Сюжет: 6 января. Сеньора Пакита освободила коробку от старых фотографий и хочет наполнить её снова — на двадцать лет вперёд.
+# Карта экранов: docs/site_slide_maps/67_recta_final.md
+lessons:
+  - id: caja
+    kind: dialogue
+    title: "La caja vacía"
+    goal: "понять, что соседи кладут в коробку и зачем"
+    version: 2
+    allow: [entonces, factura, queja, pluma, manolo, "doña", paquita, fotos, "vacía", marzo]
+    blocks:
+      - "6 января. Во дворе снег, на пианино — последний помидор. Сеньора Пакита выносит пустую коробку. Послушайте."
+      - dialogue:
+          id: caja_67
+          hidden: true
+          lines:
+            - "Señora: He vaciado la caja de las fotos. Quiero que la llenemos otra vez. | Я освободила коробку от фотографий. Хочу, чтобы мы наполнили её снова."
+            - "Pablo: ¿Con qué? | Чем?"
+            - "Señora: Con este año. La abriremos dentro de veinte. | Этим годом. Откроем через двадцать лет."
+            - "Tom: ¿Y si para entonces no estamos todos? | А если к тому времени нас будет меньше?"
+            - "Señora: Por eso hay que escribirlo bien. | Поэтому надо хорошо всё записать."
+            - "Irina: Yo pondré una factura. En marzo dejo la oficina. | Я положу счёт. В марте я ухожу из офиса."
+            - "Vecino: Yo, mi queja número cien. Nunca la mandé. | Я — свою сотую жалобу. Я её так и не отправил."
+            - "Tom: Yo, una pluma de Manolo. | Я — перо Маноло."
+            - "Ana: ¿Y usted, doña Paquita? ¿Qué pone? | А вы, донья Пакита? Что положите?"
+            - "Señora: Yo pongo la caja. | Я кладу коробку."
+      - choose:
+          title: "Что они придумали?"
+          source: caja_67
+          items:
+            - q: "¿Qué quiere la señora?"
+              options: "Que los vecinos llenen la caja. | Que tiren las fotos. | Que le compren una caja."
+              explain: "Quiero que la llenemos otra vez."
+              skill: quiero_que
+            - q: "¿Cuándo la abrirán?"
+              options: "Dentro de veinte años. | En marzo. | Hace veinte años."
+              explain: "La abriremos dentro de veinte."
+              skill: desde_hasta
+            - q: "¿Qué hará Irina en marzo?"
+              options: "Cambiar de trabajo. | Pagar una factura. | Irse a su país."
+              explain: "En marzo dejo la oficina."
+              skill: futuro
+            - q: "¿Qué pasó con la queja número cien?"
+              options: "No la mandó. | La perdió. | La leyó la señora."
+              explain: "Nunca la mandé."
+              skill: hilo_relato
+      - table:
+          id: chetyre_linii
+          slide: new
+          title: "Четыре линии уровня B1"
+          rows:
+            - ["прошлое", "Cuando llegué, ya **se había ido**."]
+            - ["будущее и догадки", "**Estará** en casa. Lo **habrá olvidado**."]
+            - ["желания и сомнения", "Quiero que **vengas**. No creo que **llueva**."]
+            - ["чужие слова", "Me dijo que **vendría** y me pidió que **esperara**."]
+      - note:
+          id: kak_idti
+          text: "Дальше — по уроку на каждую линию, длинное письмо, ваш рассказ о годе и экзамен. Если линия даётся тяжело, под заданиями есть ссылка на урок, где она разобрана."
+      - write:
+          title: "Диктант"
+          free: true
+          skill: futuro
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "La abriremos dentro de veinte años."
+              a: "La abriremos dentro de veinte años"
+              explain: "La abriremos dentro de veinte años. — Мы откроем её через двадцать лет."
+              noaudio:
+                q: "Напишите по-испански: «Мы откроем её через двадцать лет»."
+                a: "La abriremos dentro de veinte años"
+      - choose:
+          title: "К какой линии это относится?"
+          free: true
+          rule: chetyre_linii
+          items:
+            - q: "Me preguntó si tenía hambre."
+              options: "Чужие слова. | Догадка. | Желание."
+              explain: "Preguntó si… — пересказ вопроса."
+              skill: pregunto_si
+            - q: "Serían las cinco cuando llamó."
+              options: "Догадка. | Пересказ. | Сомнение."
+              explain: "Serían — «было, наверное»."
+              skill: serian_las
+            - q: "Me alegro de que estés aquí."
+              options: "Чувство и subjuntivo. | Прошлое. | Пересказ."
+              explain: "Me alegro de que + subjuntivo."
+              skill: alegro_que
+      - build:
+          title: "Соберите фразу"
+          free: true
+          skill: quiero_que
+          rule: none
+          items:
+            - es: "Quiero que lo escribas todo."
+              ru: "Я хочу, чтобы ты записал всё."
+              extra: [escribes]
+
+  - id: pasado
+    kind: practice
+    title: "Primera línea: lo que pasó"
+    goal: "повторить времена прошлого в одном рассказе"
+    version: 2
+    allow:
+      - pluscuamperfecto
+      - pasaporte
+      - "señal"
+      - nieve
+      - queso
+      - "extraño"
+      - anoche
+      - papel
+      - "línea"
+      - acababa
+      - viento
+      - el
+      - hacia
+      - la
+      - a
+      - de
+      - en
+      - construir
+      - sitio
+      - paso
+      - hace
+      - las
+      - "hacía"
+      - dejado
+      - un
+      - al
+      - comida
+      - estar
+      - "está"
+      - estaba
+      - fondo
+      - salir
+      - que
+      - "ningún"
+      - lo
+      - es
+      - ser
+      - era
+      - fue
+      - sentado
+      - por
+      - "sonó"
+      - "parecía"
+      - para
+      - construido
+      - cocina
+      - dormido
+      - una
+      - se
+      - me
+      - broma
+      - fui
+    blocks:
+      - "Пабло пишет для коробки. Он решил начать с самого начала — с чемоданов в первом уроке уровня."
+      - table:
+          id: vremena_67
+          slide: new
+          title: "Четыре времени рассказа"
+          rows:
+            - ["что случилось", "indefinido: Una noche **llamó** alguien."]
+            - ["что было вокруг", "imperfecto: **Llovía** y yo **dormía**."]
+            - ["что было ещё раньше", "pluscuamperfecto: **Había perdido** la llave."]
+            - ["одно в другом", "**Al abrir** la puerta, lo entendí."]
+      - reading:
+          id: pablo_67
+          title: "Papel número uno, de Pablo"
+          text: "Hace un año yo no sabía dónde estaba mi pasaporte. Lo **había puesto** en la nevera para no perderlo. Una noche, mientras **buscaba** queso, lo **encontré**. Al verlo, pensé que era una señal. No fui a ningún sitio. Pero esa misma semana conocí a todos mis vecinos, porque bajé a contárselo."
+          translation: "Год назад я не знал, где мой паспорт. Я положил его в холодильник, чтобы не потерять. Однажды ночью, пока искал сыр, я его нашёл. Увидев его, я решил, что это знак. Никуда я не поехал. Зато на той же неделе познакомился со всеми соседями, потому что спустился им об этом рассказать."
+      - choose:
+          title: "Что случилось с паспортом?"
+          source: pablo_67
+          items:
+            - q: "¿Por qué estaba el pasaporte en la nevera?"
+              options: "Pablo lo había guardado allí. | Era una broma. | Se cayó."
+              explain: "Lo había puesto en la nevera para no perderlo."
+              skill: pluscuam
+            - q: "¿Qué hacía Pablo cuando lo encontró?"
+              options: "Buscaba comida. | Dormía. | Hacía la maleta."
+              explain: "Mientras buscaba queso, lo encontré."
+              skill: fondo_hechos
+      - choose:
+          title: "Выберите форму"
+          free: true
+          rule: vremena_67
+          items:
+            - q: "Cuando llegamos al cine, la película ya ___."
+              options: "había empezado | empezaría | empieza"
+              explain: "Ещё раньше → había empezado."
+              skill: pluscuam
+            - q: "___ de casa, vi a un extraño en la puerta."
+              options: "Al salir | Al salí | Saliendo que"
+              explain: "Al + инфинитив."
+              skill: al_infinitivo
+            - q: "Anoche, mientras ___, sonó el teléfono."
+              options: "dormía | dormí | he dormido"
+              explain: "Фон → dormía."
+              skill: fondo_hechos
+      - write:
+          title: "Впишите форму"
+          free: true
+          rule: vremena_67
+          format: "1–2 слова"
+          items:
+            - q: "No pude entrar: (perder) ___ las llaves. (yo)"
+              a: "había perdido"
+              explain: "Раньше → había perdido."
+              skill: pluscuam
+            - q: "Este barrio fue (construir) ___ en 1920."
+              a: construido
+              explain: "El barrio → construido."
+              skill: ser_participio
+            - q: "La tienda ya está (cerrar) ___."
+              a: cerrada
+              explain: "Состояние: la tienda → cerrada."
+              skill: estar_participio
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Acababa de acostarme cuando llamaste."
+              options: "Я только что лёг, когда ты позвонил. | Я лягу, когда ты позвонишь. | Я не ложился, пока ты не позвонил."
+              explain: "Acababa de + инфинитив — «только что»."
+              noaudio:
+                q: "Что значит «Acababa de acostarme cuando llamaste»?"
+                options: "Я только что лёг, когда ты позвонил. | Я лягу, когда ты позвонишь. | Я не ложился, пока ты не позвонил."
+              skill: acabar_de
+      - build:
+          title: "Соберите фразу"
+          free: true
+          skill: pluscuam
+          rule: none
+          items:
+            - es: "Nunca había visto tanta nieve."
+              ru: "Я никогда не видел столько снега."
+              extra: [vi]
+      - write:
+          title: "По-испански"
+          free: true
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Когда я пришёл, все уже ушли."
+              a: "Cuando llegué, todos ya se habían ido | Cuando llegué, ya se habían ido todos | Cuando llegué, todos se habían ido ya | Cuando llegué, ya todos se habían ido"
+              explain: "Llegué → ya se habían ido."
+              skill: pluscuam
+      - compose:
+          title: "Одна ночь этого года"
+          free: true
+          skill: hilo_relato
+          rule: vremena_67
+          items:
+            - q: "Расскажите об одной ночи или одном дне этого года: что было вокруг, что случилось, что произошло ещё раньше."
+              format: "Una noche…"
+              words: [20, 80]
+              sentences: 4
+              checks:
+                - label: "фон"
+                  re: "\\b(era|eran|estaba|estaban|hacia|llovia|habia|tenia|dormia|iba|queria)\\b"
+                - label: "событие"
+                  re: "\\b(llego|llegue|llamo|llame|vi|oi|encontre|perdi|sali|entre|abri|cai|paso|empezo|me desperte|dije|dijo|fui|fue|vino|conoci)\\b"
+                - label: "ещё раньше"
+                  re: "\\b(habia|habias|habiamos|habian) (\\w+(ado|ido|to|cho|so)|\\w+do)\\b"
+              sample: "Una noche de abril hacía mucho viento. Me desperté y oí un ruido en la cocina. Había dejado la ventana abierta y había entrado un gato. Estaba sentado en mi silla y parecía esperar la cena. Se quedó tres meses."
+              sample_ru: "Одной апрельской ночью дул сильный ветер. Я проснулся и услышал шум на кухне. Я оставил окно открытым, и вошёл кот. Он сидел на моём стуле и, казалось, ждал ужина. Он остался на три месяца."
+
+  - id: repaso_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · пазл · моряк"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [el, la, a, de, en, los, concurso, un, al, su, patio, es, soy, se, ajedrez, piezas]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Soy aficionado al ajedrez."
+              options: "Я увлекаюсь шахматами. | Праздник проходит во дворе. | Кто у вас дома главный?"
+              explain: "Soy aficionado al ajedrez. — Я увлекаюсь шахматами."
+              noaudio:
+                q: "Что значит «Soy aficionado al ajedrez»?"
+                options: "Я увлекаюсь шахматами. | Праздник проходит во дворе. | Кто у вас дома главный?"
+            - say: "Un pueblo de marineros."
+              options: "Деревня моряков. | Пазл из тысячи деталей. | События года."
+              explain: "Un pueblo de marineros. — Деревня моряков."
+              noaudio:
+                q: "Что значит «Un pueblo de marineros»?"
+                options: "Деревня моряков. | Пазл из тысячи деталей. | События года."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Это самая могущественная семья. Es la familia más ___."
+              a: poderosa
+              format: "одно слово, начинается на «p…»"
+              explain: "Es la familia más poderosa. — Это самая могущественная семья."
+            - q: "Он писал о завоевании. Escribió sobre la ___."
+              a: conquista
+              format: "одно слово, начинается на «c…»"
+              explain: "Escribió sobre la conquista. — Он писал о завоевании."
+            - q: "Пазл из тысячи деталей. Un ___ de mil piezas."
+              a: rompecabezas
+              format: "одно слово, начинается на «r…»"
+              explain: "Un rompecabezas de mil piezas. — Пазл из тысячи деталей."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "La fiesta se celebra en el patio."
+              ru: "Праздник проходит во дворе."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Она выиграла конкурс тортов. Ganó un ___ de tartas."
+              a: concurso
+              format: "одно слово, начинается на «c…»"
+              explain: "Ganó un concurso de tartas. — Она выиграла конкурс тортов."
+            - q: "Кто у вас дома главный? ¿Quién ___ en tu casa?"
+              a: gobierna
+              format: "одно слово, начинается на «g…»"
+              explain: "¿Quién gobierna en tu casa? — Кто у вас дома главный?"
+            - q: "Мой кот защищает свою территорию. Mi gato defiende su ___."
+              a: territorio
+              format: "одно слово, начинается на «t…»"
+              explain: "Mi gato defiende su territorio. — Мой кот защищает свою территорию."
+            - q: "События года. Los ___ del año."
+              a: acontecimientos
+              format: "одно слово, начинается на «a…»"
+              explain: "Los acontecimientos del año. — События года."
+
+  - id: futuro
+    kind: practice
+    title: "Segunda línea: lo que será"
+    goal: "повторить будущее, догадки и условные советы"
+    version: 2
+    allow:
+      - paloma
+      - plantas
+      - metro
+      - "lotería"
+      - gafas
+      - "línea"
+      - segunda
+      - el
+      - la
+      - a
+      - de
+      - en
+      - con
+      - caja
+      - hacer
+      - dentro
+      - las
+      - dejar
+      - dejes
+      - dejado
+      - "tendrás"
+      - un
+      - pelo
+      - come
+      - viaje
+      - es
+      - son
+      - "será"
+      - era
+      - "estaría"
+      - "estará"
+      - estuvo
+      - una
+      - se
+      - me
+    blocks:
+      - "Том пишет себе самому — тому, которому будет на двадцать лет больше. Почерк у обоих плохой."
+      - table:
+          id: budushchee_67
+          slide: new
+          title: "Не только о будущем"
+          rows:
+            - ["план, прогноз", "**Abriremos** la caja en 2046."]
+            - ["догадка о сейчас", "**Estará** durmiendo."]
+            - ["догадка о том, что уже случилось", "Se **habrá perdido**."]
+            - ["догадка о прошлом", "**Serían** las tres."]
+            - ["совет, вежливость", "Yo, en tu lugar, **llamaría**."]
+      - choose:
+          title: "Выберите форму"
+          rule: budushchee_67
+          items:
+            - q: "No contesta. ___ en el metro."
+              options: "Estará | Estuvo | Estaría de"
+              explain: "Догадка о сейчас → estará."
+              skill: futuro_duda
+            - q: "Son las diez y no ha llegado: ___ el tren."
+              options: "habrá perdido | perdía | perderá de"
+              explain: "Догадка о случившемся → habrá perdido."
+              skill: futuro_perfecto
+            - q: "Yo, en tu lugar, ___ la verdad."
+              options: "diría | diré | dije"
+              explain: "Совет → condicional."
+              skill: en_tu_lugar
+      - choose:
+          title: "Что это значит?"
+          rule: budushchee_67
+          items:
+            - q: "Serían las doce cuando volvió."
+              options: "Было часов двенадцать, когда он вернулся. | В двенадцать он вернётся. | Он вернулся бы в двенадцать."
+              explain: "Serían — догадка о прошлом."
+              skill: serian_las
+            - q: "¿Quién será a estas horas?"
+              options: "Интересно, кто это в такой час? | Кто придёт в этот час? | Кем он станет?"
+              explain: "Será — догадка."
+              skill: futuro_duda
+      - write:
+          title: "Впишите форму"
+          rule: budushchee_67
+          format: "1–2 слова"
+          items:
+            - q: "Dentro de un año (hablar) ___ mejor. (nosotros)"
+              a: hablaremos
+              explain: "Будущее → hablaremos."
+              skill: futuro
+            - q: "Si me toca la lotería, (hacer) ___ un viaje. (yo)"
+              a: "haré"
+              explain: "Si + presente, futuro → haré."
+              skill: si_futuro
+            - q: "No encuentro las gafas. ¿Dónde las (dejar) ___? (yo, догадка)"
+              a: "habré dejado"
+              explain: "Догадка → habré dejado."
+              skill: futuro_perfecto
+      - choose:
+          title: "Послушайте"
+          rule: none
+          items:
+            - say: "Mañana lloverá en todo el país."
+              options: "Завтра дождь будет по всей стране. | Вчера дождь шёл по всей стране. | Завтра дождя нигде не будет."
+              explain: "Lloverá — прогноз."
+              noaudio:
+                q: "Что значит «Mañana lloverá en todo el país»?"
+                options: "Завтра дождь будет по всей стране. | Вчера дождь шёл по всей стране. | Завтра дождя нигде не будет."
+              skill: tiempo_cielo
+      - build:
+          title: "Соберите фразу"
+          skill: condicional_cortes
+          rule: none
+          items:
+            - es: "¿Podría decirme qué hora es?"
+              ru: "Не могли бы вы сказать, который час?"
+              extra: [puede]
+      - write:
+          title: "По-испански"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Он, наверное, дома."
+              a: "Estará en casa | Él estará en casa"
+              explain: "Догадка → estará."
+              skill: futuro_duda
+            - q: "На твоём месте я бы подождал."
+              a: "Yo, en tu lugar, esperaría | En tu lugar, yo esperaría | En tu lugar esperaría | Yo en tu lugar esperaría"
+              explain: "En tu lugar + condicional."
+              skill: en_tu_lugar
+      - compose:
+          title: "Письмо себе через двадцать лет"
+          skill: [futuro, futuro_duda]
+          rule: budushchee_67
+          items:
+            - q: "Напишите себе будущему: что вы сделаете за это время, где вы, наверное, сейчас (тогда), и один совет."
+              format: "Hola. Dentro de veinte años…"
+              words: [20, 80]
+              sentences: 4
+              checks:
+                - label: "будущее"
+                  re: "\\b\\w{2,}(are|aras|ara|aremos|aran|ere|eras|era|eremos|eran|ire|iras|ira|iremos|iran|dre|dras|dra|dremos|dran|hare|haras|hara)\\b"
+                - label: "догадка"
+                  re: "\\b(estaras|seras|tendras|habras|viviras|estara|sera|sabras|querras|podras|hablaras|llevaras)\\b"
+                - label: "совет"
+                  re: "\\b(yo en tu lugar|deberias|te aconsejo|no te olvides|no olvides|no dejes|llama|come|duerme|no vendas|cuida|escribe|sigue|no pierdas|recuerda)\\b"
+              sample: "Hola, Tom. Dentro de veinte años leerás esto con gafas. Tendrás menos pelo y más plantas. Vivirás cerca del mar, y una paloma te conocerá. Yo, en tu lugar, llamaría a mamá ahora mismo."
+              sample_ru: "Привет, Том. Через двадцать лет ты прочтёшь это в очках. У тебя, наверное, меньше волос и больше растений. Ты живёшь у моря, и тебя знает один голубь. На твоём месте я бы прямо сейчас позвонил маме."
+
+  - id: deseos_67
+    kind: practice
+    title: "Tercera línea: lo que quiero"
+    goal: "повторить subjuntivo: желания, чувства, сомнения"
+    version: 2
+    allow:
+      - boca
+      - paz
+      - regalo
+      - finas
+      - bombilla
+      - queridos
+      - piano
+      - "línea"
+      - tercera
+      - "razón"
+      - nervioso
+      - nerviosa
+      - llena
+      - saludamos
+      - moje
+      - el
+      - la
+      - a
+      - de
+      - en
+      - con
+      - caja
+      - digas
+      - "así"
+      - da
+      - hacer
+      - las
+      - "hagáis"
+      - tener
+      - tengas
+      - tienes
+      - sabe
+      - solo
+      - viaje
+      - pone
+      - portal
+      - que
+      - lo
+      - es
+      - haya
+      - por
+      - pongas
+      - una
+      - "fácil"
+      - sea
+      - se
+      - favor
+      - me
+    blocks:
+      - "Лусия пишет список желаний для всего подъезда. Каждое кончается глаголом, который не хочет стоять спокойно."
+      - table:
+          id: subj_67
+          slide: new
+          title: "Когда нужен subjuntivo"
+          rows:
+            - ["желание, просьба", "**Quiero que** vengas."]
+            - ["чувство", "**Me alegro de que** estés aquí."]
+            - ["сомнение", "**No creo que** sea fácil."]
+            - ["оценка", "**Es normal que** tengas miedo."]
+            - ["пожелание", "**¡Que** descanses!"]
+            - ["запрет", "**No** te vayas."]
+      - note:
+          id: kogda_net
+          text: "Один и тот же человек — инфинитив: _quiero **ir**_. Уверенность — индикатив: _creo que **es** fácil_, _es verdad que **es** fácil_."
+      - choose:
+          title: "Выберите форму"
+          rule: subj_67
+          items:
+            - q: "Me molesta que ___ con la boca llena."
+              options: "hables | hablas | hablarás"
+              explain: "Чувство → hables."
+              skill: me_pone
+            - q: "Creo que ___ razón."
+              options: "tienes | tengas | tener"
+              explain: "Уверенность → tienes."
+              skill: no_creo_que
+            - q: "Es una pena que no ___ venir."
+              options: "puedas | puedes | podrás"
+              explain: "Оценка → puedas."
+              skill: es_normal_que
+      - choose:
+          title: "Инфинитив или que?"
+          rule: kogda_net
+          items:
+            - q: "Quiero ___ en paz. (я сам)"
+              options: "dormir | que duerma | que duermo"
+              explain: "Один человек → инфинитив."
+              skill: quiero_que
+            - q: "Quiero que mis vecinos ___."
+              options: "duerman | duermen | dormir"
+              explain: "Двое → subjuntivo."
+              skill: quiero_que
+      - write:
+          title: "Впишите форму"
+          rule: subj_67
+          format: "одно слово"
+          items:
+            - q: "Espero que te (gustar) ___ el regalo."
+              a: guste
+              explain: "Espero que → guste."
+              skill: quiero_que
+            - q: "¡Que (tener) ___ buen viaje! (tú)"
+              a: tengas
+              explain: "Пожелание → tengas."
+              skill: que_deseo
+            - q: "No (hacer) ___ ruido, por favor. (vosotros)"
+              a: "hagáis"
+              explain: "Запрет → no hagáis."
+              skill: no_corras
+      - choose:
+          title: "Послушайте"
+          rule: none
+          items:
+            - say: "No me lo digas."
+              options: "Не говори мне этого. | Ты мне этого не говоришь. | Скажи мне это."
+              explain: "No + subjuntivo — запрет."
+              noaudio:
+                q: "Что значит «No me lo digas»?"
+                options: "Не говори мне этого. | Ты мне этого не говоришь. | Скажи мне это."
+              skill: no_me_lo_digas
+            - say: "Me alegro de que hayas venido."
+              options: "Я рад, что ты пришёл. | Я рад, что ты придёшь. | Я был рад прийти."
+              explain: "Hayas venido — уже случилось."
+              noaudio:
+                q: "Что значит «Me alegro de que hayas venido»?"
+                options: "Я рад, что ты пришёл. | Я рад, что ты придёшь. | Я был рад прийти."
+              skill: que_hayas
+      - build:
+          title: "Соберите фразу"
+          skill: no_creo_que
+          rule: none
+          items:
+            - es: "No creo que lo sepa nadie."
+              ru: "Не думаю, что кто-нибудь это знает."
+              extra: [sabe]
+      - write:
+          title: "По-испански"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Я хочу, чтобы ты остался."
+              a: "Quiero que te quedes | Yo quiero que te quedes"
+              explain: "Quiero que + subjuntivo."
+              skill: quiero_que
+            - q: "Не волнуйся! (tú)"
+              a: "No te preocupes | No te pongas nervioso | No te pongas nerviosa"
+              explain: "No te preocupes."
+              skill: no_corras
+      - compose:
+          title: "Пожелания подъезду"
+          skill: [que_deseo, alegro_que]
+          rule: subj_67
+          items:
+            - q: "Напишите соседям записку в коробку: чему вы рады, чего хотите, чего пусть не делают."
+              format: "Queridos vecinos: …"
+              words: [20, 80]
+              sentences: 4
+              checks:
+                - label: "чувство"
+                  re: "\\b(me alegro de que|me alegra que|me gusta que|me encanta que|es una pena que|me da pena que|me molesta que)\\b"
+                - label: "желание"
+                  re: "\\b(quiero que|espero que|ojala|os pido que|que (tengais|seais|durmais|encontreis|esteis|haya))\\b"
+                - label: "запрет"
+                  re: "\\bno (os |lo |la |me )?\\w+(eis|ais)\\b|\\bno quiero que\\b"
+              sample: "Queridos vecinos: Me alegro de que las paredes sean finas, porque así nunca ceno solo. Espero que la caja no se moje. Quiero que alguien riegue el piano. Y no cambiéis la bombilla del portal: así nos saludamos con la mano."
+              sample_ru: "Дорогие соседи! Я рад, что стены тонкие: так я никогда не ужинаю в одиночестве. Надеюсь, коробка не промокнет. Хочу, чтобы кто-нибудь поливал пианино. И не меняйте лампочку в подъезде: так мы здороваемся за руку."
+
+  - id: repaso_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · да ну · коньки"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [el, libre, a, en, los, dulce, un, al, aire, "estás", es, concierto, "tendrá", una]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Demasiado dulce a mi gusto."
+              options: "На мой вкус, слишком сладко. | Я получил три открытки. | Ты устал? — Да ну, вовсе нет!"
+              explain: "Demasiado dulce a mi gusto. — На мой вкус, слишком сладко."
+              noaudio:
+                q: "Что значит «Demasiado dulce a mi gusto»?"
+                options: "На мой вкус, слишком сладко. | Я получил три открытки. | Ты устал? — Да ну, вовсе нет!"
+            - say: "Cenamos al aire libre."
+              options: "Мы ужинаем на свежем воздухе. | Я получил три открытки. | На мой вкус, слишком сладко."
+              explain: "Cenamos al aire libre. — Мы ужинаем на свежем воздухе."
+              noaudio:
+                q: "Что значит «Cenamos al aire libre»?"
+                options: "Мы ужинаем на свежем воздухе. | Я получил три открытки. | На мой вкус, слишком сладко."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Ты устал? — Да ну, вовсе нет! ¿Estás cansado? — ¡___!"
+              a: "Qué va"
+              format: "выражение: 2 слова, начинается на «q…»"
+              explain: "¿Estás cansado? — ¡Qué va! — Ты устал? — Да ну, вовсе нет!"
+            - q: "Он развлекает детей. ___ a los niños."
+              a: "Entretiene"
+              format: "одно слово, начинается на «e…»"
+              explain: "Entretiene a los niños. — Он развлекает детей."
+            - q: "Старые коньки. ___ viejos."
+              a: "Unos patines"
+              format: "выражение: 2 слова, начинается на «u…»"
+              explain: "Unos patines viejos. — Старые коньки."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "¿Te unes a nosotros?"
+              ru: "Присоединишься к нам?"
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Я получил три открытки. Recibí tres ___."
+              a: felicitaciones
+              format: "одно слово, начинается на «f…»"
+              explain: "Recibí tres felicitaciones. — Я получил три открытки."
+            - q: "Еврейская семья. Una familia ___."
+              a: "judía"
+              format: "одно слово, начинается на «j…»"
+              explain: "Una familia judía. — Еврейская семья."
+            - q: "Назови примерную цену. Dime un precio ___."
+              a: aproximado
+              format: "одно слово, начинается на «a…»"
+              explain: "Dime un precio aproximado. — Назови примерную цену."
+            - q: "Концерт состоится в мае. El concierto ___ en mayo."
+              a: "tendrá lugar"
+              format: "выражение: 2 слова, начинается на «t…»"
+              explain: "El concierto tendrá lugar en mayo. — Концерт состоится в мае."
+
+  - id: frases_67
+    kind: practice
+    title: "Cuando abráis esta caja"
+    goal: "повторить subjuntivo после cuando, para que, que"
+    version: 2
+    allow:
+      - chino
+      - letra
+      - "balcón"
+      - apartamento
+      - instrucciones
+      - sentaos
+      - buscad
+      - haced
+      - "abráis"
+      - "estéis"
+      - "queráis"
+      - "encontréis"
+      - probad
+      - bebedlo
+      - "tiréis"
+      - el
+      - la
+      - a
+      - de
+      - en
+      - con
+      - hasta
+      - caja
+      - digas
+      - los
+      - tenga
+      - "sé"
+      - dentro
+      - las
+      - tengo
+      - un
+      - comer
+      - estar
+      - lejos
+      - que
+      - lo
+      - es
+      - soy
+      - por
+      - para
+      - una
+      - sea
+      - se
+      - me
+    blocks:
+      - "Ана пишет инструкцию для тех, кто откроет коробку. Соседи поправляют через плечо."
+      - table:
+          id: soyuzy_67
+          slide: new
+          title: "Слова, за которыми стоит subjuntivo"
+          rows:
+            - ["когда (в будущем)", "**Cuando** abráis la caja, sentaos."]
+            - ["пока не", "No la abráis **hasta que** estéis todos."]
+            - ["чтобы (другой)", "La escondemos **para que** nadie la tire."]
+            - ["какой-нибудь", "Buscad a alguien **que sepa** leer mi letra."]
+            - ["что угодно", "Haced **lo que queráis**."]
+            - ["вот бы", "**Ojalá pudiera** estar allí."]
+      - choose:
+          title: "Выберите форму"
+          rule: soyuzy_67
+          items:
+            - q: "Cuando ___ mayor, viviré en el campo."
+              options: "sea | soy | seré"
+              explain: "Cuando о будущем → sea."
+              skill: cuando_subj
+            - q: "Cuando ___ a mi abuela, siempre comemos demasiado."
+              options: "visitamos | visitemos | visitaremos"
+              explain: "Привычка → индикатив."
+              skill: cuando_costumbre
+            - q: "Tengo un amigo que ___ chino."
+              options: "habla | hable | hablar"
+              explain: "Он есть → habla."
+              skill: que_abrigue
+            - q: "Necesito un amigo que ___ chino."
+              options: "hable | habla | hablará de"
+              explain: "Ещё не нашёл → hable."
+              skill: que_abrigue
+      - write:
+          title: "Впишите форму"
+          rule: soyuzy_67
+          format: "одно слово"
+          items:
+            - q: "Te lo repito para que no lo (olvidar) ___."
+              a: olvides
+              explain: "Para que → olvides."
+              skill: para_que
+            - q: "No me iré hasta que me (decir) ___ la verdad. (tú)"
+              a: digas
+              explain: "Hasta que о будущем → digas."
+              skill: hasta_que
+            - q: "Puedes comer lo que (querer) ___."
+              a: quieras
+              explain: "Что угодно → quieras."
+              skill: lo_que_quieras
+            - q: "Ojalá (estar) ___ aquí mi padre. Vive muy lejos."
+              a: estuviera
+              explain: "Не так, как есть → estuviera."
+              skill: ojala_pudiera
+      - choose:
+          title: "Послушайте"
+          rule: none
+          items:
+            - say: "No hay nadie que lo entienda."
+              options: "Нет никого, кто бы его понимал. | Есть тот, кто его понимает. | Он никого не понимает."
+              explain: "No hay nadie que + subjuntivo."
+              noaudio:
+                q: "Что значит «No hay nadie que lo entienda»?"
+                options: "Нет никого, кто бы его понимал. | Есть тот, кто его понимает. | Он никого не понимает."
+              skill: no_hay_que
+      - build:
+          title: "Соберите фразу"
+          skill: cuando_subj
+          rule: none
+          items:
+            - es: "Llámame en cuanto llegues a casa."
+              ru: "Позвони мне, как только доберёшься домой."
+              extra: [llegas]
+      - write:
+          title: "По-испански"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Когда приедешь, позвони мне."
+              a: "Cuando llegues, llámame | Llámame cuando llegues | Cuando vengas, llámame | Llámame cuando vengas"
+              explain: "Cuando о будущем → llegues."
+              skill: cuando_subj
+            - q: "Я ищу квартиру, в которой был бы балкон."
+              a: "Busco un piso que tenga balcón | Busco un piso con balcón | Busco un apartamento que tenga balcón | Busco una casa que tenga balcón"
+              explain: "Que tenga — ещё не нашёл."
+              skill: que_abrigue
+      - compose:
+          title: "Инструкция"
+          skill: [cuando_subj, para_que]
+          rule: soyuzy_67
+          items:
+            - q: "Вы кладёте в коробку один предмет. Напишите инструкцию к нему для тех, кто найдёт: когда и как пользоваться, зачем он нужен."
+              format: "Cuando encontréis esto…"
+              words: [20, 80]
+              sentences: 3
+              checks:
+                - label: "cuando, hasta que"
+                  re: "\\b(cuando|hasta que|en cuanto) (\\w+ ){0,2}\\w+(a|e|as|es|an|en|ais|eis|amos|emos)\\b"
+                - label: "para que"
+                  re: "\\bpara que\\b"
+                - label: "просьба или запрет"
+                  re: "\\b(no (lo|la|los|las|os)? ?\\w+(ais|eis|as|es)|\\w+(ad|ed|id|adlo|edlo|idlo|adla|edla|idla))\\b"
+              sample: "Cuando encontréis esta llave, no la tiréis. No sé qué puerta abre. La guardo para que alguien la busque por mí. Probad en todas las casas viejas hasta que una se abra. Si dentro hay café, bebedlo: es mío."
+              sample_ru: "Когда найдёте этот ключ, не выбрасывайте его. Я не знаю, какую дверь он открывает. Храню его, чтобы кто-нибудь поискал её вместо меня. Пробуйте во всех старых домах, пока одна не откроется. Если внутри есть кофе — пейте: это мой."
+
+  - id: voz_67
+    kind: practice
+    title: "Cuarta línea: lo que dijeron"
+    goal: "повторить пересказ слов, вопросов и просьб"
+    version: 2
+    allow: [entonces, "línea", cuarta, sal, casada, la, a, de, donde, "tenía", tienes, al, como, "está", su, estaba, quien, que, lo, es, era, siguiente, "prometió", por, fuera, me]
+    blocks:
+      - "Дон Антонио вёл журнал жалоб десять лет. Теперь он переписывает его в косвенной речи — «так вежливее»."
+      - table:
+          id: rech_67
+          slide: new
+          title: "Три вида чужих слов"
+          rows:
+            - ["слова", "«**Vivo** aquí» → Dijo que **vivía** allí."]
+            - ["слова о прошлом", "«**He llamado**» → Dijo que **había llamado**."]
+            - ["слова о будущем", "«**Volveré**» → Dijo que **volvería**."]
+            - ["вопрос", "«¿**Tienes** sal?» → Preguntó si **tenía** sal."]
+            - ["просьба", "«**Ven**» → Me pidió que **fuera**."]
+      - choose:
+          title: "Перескажите"
+          rule: rech_67
+          items:
+            - q: "«No oigo nada». → Dijo que no ___ nada."
+              options: "oía | oye que | oirá"
+              explain: "Presente → imperfecto."
+              skill: dijo_que
+            - q: "«¿Dónde vives?» → Me preguntó dónde ___."
+              options: "vivía | viva | viviré"
+              explain: "Presente → imperfecto."
+              skill: pregunto_si
+            - q: "«Baja la música». → Me pidió que ___ la música."
+              options: "bajara | baje de | bajaba"
+              explain: "Просьба в прошлом → bajara."
+              skill: pidio_que
+      - write:
+          title: "Перескажите"
+          rule: rech_67
+          format: "1–2 слова"
+          items:
+            - q: "«Lo he visto». → Dijo que lo (ver) ___."
+              a: "había visto"
+              explain: "Perfecto → había visto."
+              skill: dijo_que
+            - q: "«Iré mañana». → Dijo que (ir) ___ al día siguiente."
+              a: "iría"
+              explain: "Futuro → condicional."
+              skill: dijo_futuro
+            - q: "«¿Tienes hambre?» → Me preguntó ___ tenía hambre."
+              a: si
+              explain: "Вопрос да / нет → si."
+              skill: pregunto_si
+            - q: "«Espérame». → Me pide que lo (esperar) ___."
+              a: espere
+              explain: "Pide — сейчас → espere."
+              skill: dice_que
+      - choose:
+          title: "Послушайте"
+          rule: none
+          items:
+            - say: "Me dijo que no gritara."
+              options: "Он сказал мне не кричать. | Он сказал, что не кричал. | Он сказал, что я не кричу."
+              explain: "Que no gritara — просьба."
+              noaudio:
+                q: "Что значит «Me dijo que no gritara»?"
+                options: "Он сказал мне не кричать. | Он сказал, что не кричал. | Он сказал, что я не кричу."
+              skill: pidio_que
+            - say: "Nos preguntaron cuánto costaba."
+              options: "Нас спросили, сколько это стоит. | Мы спросили, сколько это стоит. | Нам сказали, сколько это стоит."
+              explain: "Preguntaron cuánto…"
+              noaudio:
+                q: "Что значит «Nos preguntaron cuánto costaba»?"
+                options: "Нас спросили, сколько это стоит. | Мы спросили, сколько это стоит. | Нам сказали, сколько это стоит."
+              skill: pregunto_si
+      - build:
+          title: "Соберите фразу"
+          skill: dijo_futuro
+          rule: none
+          items:
+            - es: "Prometió que no lo haría más."
+              ru: "Он пообещал, что больше так не будет."
+              extra: ["hará"]
+      - write:
+          title: "По-испански"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Она сказала, что устала."
+              a: "Dijo que estaba cansada | Ella dijo que estaba cansada | Me dijo que estaba cansada"
+              explain: "Está → estaba."
+              skill: dijo_que
+            - q: "Он спросил, замужем ли я."
+              a: "Me preguntó si estaba casada | Preguntó si estaba casada | Me preguntó si yo estaba casada"
+              explain: "Preguntó si…"
+              skill: pregunto_si
+      - compose:
+          title: "Журнал жалоб"
+          skill: [dijo_que, pregunto_si, pidio_que]
+          rule: rech_67
+          items:
+            - q: "Перескажите спор с соседом или кассиром: что вы сказали, что спросили в ответ, о чём попросили."
+              format: "Le dije que…"
+              words: [20, 80]
+              sentences: 4
+              checks:
+                - label: "слова"
+                  re: "\\b(dije|dijo|conteste|contesto|dijeron|explico|explique) que\\b"
+                - label: "вопрос"
+                  re: "\\b(pregunto|pregunte|preguntaron)( \\w+)? ?(si|que|donde|cuando|como|por que|quien|cuanto)\\b"
+                - label: "просьба"
+                  re: "\\b(pidio|pedi|dijo|dije|pidieron) que (\\w+ ){0,3}\\w{2,}(ara|era)(s|n|mos)?\\b"
+              sample: "Le dije a mi vecino que su perro cantaba por la noche. Me preguntó qué cantaba. Le contesté que no conocía la canción. Entonces me pidió que la grabara, porque a él nunca le había cantado."
+              sample_ru: "Я сказал соседу, что его собака поёт по ночам. Он спросил, что она поёт. Я ответил, что песню не знаю. Тогда он попросил меня её записать: ему она никогда не пела."
+
+  - id: repaso_3
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · бомба · помимо"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [la, a, de, da, un, sabe, lo, es, soy, "avión", fue, bisabuelo, castilla, escritor, una, me]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Me da lo mismo."
+              options: "Мне всё равно. | Вечеринка была огонь. | Крестьянка из Кастилии."
+              explain: "Me da lo mismo. — Мне всё равно."
+              noaudio:
+                q: "Что значит «Me da lo mismo»?"
+                options: "Мне всё равно. | Вечеринка была огонь. | Крестьянка из Кастилии."
+            - say: "Aparte de ti, nadie lo sabe."
+              options: "Кроме тебя, никто не знает. | Мой прадед был солдатом. | Крестьянка из Кастилии."
+              explain: "Aparte de ti, nadie lo sabe. — Кроме тебя, никто не знает."
+              noaudio:
+                q: "Что значит «Aparte de ti, nadie lo sabe»?"
+                options: "Кроме тебя, никто не знает. | Мой прадед был солдатом. | Крестьянка из Кастилии."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Мой прадед был солдатом. Mi bisabuelo fue ___."
+              a: soldado
+              format: "одно слово, начинается на «s…»"
+              explain: "Mi bisabuelo fue soldado. — Мой прадед был солдатом."
+            - q: "Он коллекционирует старые ключи. ___ llaves viejas."
+              a: "Colecciona"
+              format: "одно слово, начинается на «c…»"
+              explain: "Colecciona llaves viejas. — Он коллекционирует старые ключи."
+            - q: "Латиноамериканский писатель. Un escritor ___."
+              a: latinoamericano
+              format: "одно слово, начинается на «l…»"
+              explain: "Un escritor latinoamericano. — Латиноамериканский писатель."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Ganó una medalla de plata."
+              ru: "Она завоевала серебряную медаль."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Крестьянка из Кастилии. Una ___ de Castilla."
+              a: campesina
+              format: "одно слово, начинается на «c…»"
+              explain: "Una campesina de Castilla. — Крестьянка из Кастилии."
+            - q: "Вечеринка была огонь. La fiesta fue la ___."
+              a: bomba
+              format: "одно слово, начинается на «b…»"
+              explain: "La fiesta fue la bomba. — Вечеринка была огонь."
+            - q: "Военный самолёт. Un avión ___."
+              a: militar
+              format: "одно слово, начинается на «m…»"
+              explain: "Un avión militar. — Военный самолёт."
+            - q: "Я тебе не раб. No soy tu ___."
+              a: esclavo
+              format: "одно слово, начинается на «e…»"
+              explain: "No soy tu esclavo. — Я тебе не раб."
+
+  - id: lectura
+    kind: reading
+    title: "A quien abra esta caja"
+    goal: "прочитать письмо сеньоры Пакиты и понять, зачем нужна коробка"
+    version: 2
+    allow:
+      - la
+      - humedad
+      - humedades
+      - el
+      - paso
+      - pasos
+      - plantar
+      - planchar
+      - quemar
+      - ajeno
+      - ajenos
+      - ajena
+      - ajenas
+      - pluma
+      - plumas
+      - entonces
+      - edificio
+      - edificios
+      - barba
+      - barbas
+      - "batería"
+      - "baterías"
+      - "quizá"
+      - perejil
+      - perejiles
+      - hubo
+      - francisca
+      - piano
+      - "irlandés"
+      - camisas
+      - "crítico"
+      - pieza
+      - pasaporte
+      - factura
+      - gafas
+      - momento
+      - teatro
+      - "murió"
+      - enamoraban
+      - escalera
+      - "doña"
+      - paquita
+      - tomates
+      - mudarse
+      - vivieron
+      - "siéntate"
+      - quejarme
+      - tercero
+      - "regué"
+      - regado
+      - regar
+      - "vacía"
+      - "razón"
+      - "planté"
+      - "quemó"
+    blocks:
+      - "Последнее письмо легло сверху. Сеньора Пакита писала его три вечера и никому не показала. Вам — можно."
+      - reading:
+          id: carta_paquita
+          title: "A quien abra esta caja"
+          text: |
+            A quien abra esta caja: No sé quién eres. Quizá seas Hugo, con barba. Quizá seas alguien que ha comprado la casa y busca de dónde viene la humedad. Siéntate. No tengas prisa: nosotros ya hemos esperado veinte años.
+
+            Yo vivía en el segundo A. Durante mucho tiempo creí que en esta casa no había nadie. Oía pasos, puertas, la batería de los chicos, pero no conocía a nadie. Mi marido decía que un edificio es un libro que nadie abre. Cuando murió, planté un árbol en la calle y dejé de abrir la puerta. Pensaba que ya lo había leído todo.
+
+            Entonces llegaron ellos. Uno guardaba el pasaporte en la nevera. Otra me preguntó si necesitaba algo y, como le dije que no, volvió al día siguiente. Un irlandés me pidió que le enseñara a planchar y me quemó tres camisas. No me gustaban. Hacían ruido, cocinaban mal, se enamoraban en la escalera. Me quejé tanto que un día me di cuenta de que esperaba el momento de quejarme.
+
+            Este año he viajado en coche con un perro ajeno, he cenado con un crítico que vende perejil, he llorado en un teatro sentada en una silla de cocina y he bailado con un hombre que no sabe bailar. Él dice que sí sabe. No le creas. He encontrado un vestido que había regalado y una pieza que había perdido. No he encontrado las gafas, pero seguro que están en la nevera.
+
+            Te dejamos cosas que no valen nada: una pluma, una factura, un poco de pelo verde. No las vendas. Son para que sepas que aquí hubo gente. Ahora haz tres cosas. Riega el árbol. Sube al tercero y pregunta si alguien necesita algo. Y si te dicen que no, vuelve mañana.
+
+            Francisca, la del segundo. *P. D. Si el piano todavía da tomates, llama a un médico. Al piano, no.*
+          translation: |
+            Тому, кто откроет эту коробку. Я не знаю, кто ты. Может быть, ты Уго, уже с бородой. А может, ты купил этот дом и ищешь, откуда сырость. Садись. Не спеши: мы-то уже подождали двадцать лет.
+
+            Я жила во втором А. Долгое время я думала, что в этом доме никого нет. Слышала шаги, двери, барабаны ребят — но никого не знала. Муж говорил, что дом — это книга, которую никто не открывает. Когда он умер, я посадила на улице дерево и перестала открывать дверь. Думала, что уже всё прочитала.
+
+            И тогда появились они. Один держал паспорт в холодильнике. Другая спросила, не нужно ли мне чего, и, раз я ответила «нет», пришла и на следующий день. Один ирландец попросил научить его гладить и сжёг мне три рубашки. Они мне не нравились. Шумели, плохо готовили, влюблялись на лестнице. Я столько жаловалась, что однажды поняла: я жду минуты, когда можно будет пожаловаться.
+
+            В этом году я ездила на машине с чужой собакой, ужинала с критиком, который торгует петрушкой, плакала в театре, сидя на кухонном табурете, и танцевала с мужчиной, который не умеет танцевать. Он говорит, что умеет. Не верь. Я нашла платье, которое когда-то отдала, и деталь, которую потеряла. Очков не нашла, но они наверняка в холодильнике.
+
+            Мы оставляем тебе вещи, которые ничего не стоят: перо, счёт, немного зелёных волос. Не продавай их. Они для того, чтобы ты знал: здесь были люди. А теперь сделай три вещи. Полей дерево. Поднимись на третий этаж и спроси, не нужно ли кому-нибудь чего-нибудь. И если скажут «нет» — приходи завтра.
+
+            Франсиска со второго этажа. P. S. Если пианино всё ещё даёт помидоры, вызови врача. Не пианино.
+      - table:
+          title: "Слова к письму"
+          rows:
+            - ["la humedad", "сырость"]
+            - ["el paso", "шаг"]
+            - [plantar, "сажать"]
+            - [planchar, "гладить"]
+            - [quemar, "сжечь"]
+            - ["ajeno/a", "чужой"]
+            - ["la pluma", "перо"]
+            - [entonces, "тогда"]
+            - ["el edificio", "дом, здание"]
+            - ["la barba", "борода"]
+            - ["la batería", "ударная установка"]
+            - ["quizá", "может быть"]
+            - ["el perejil", "петрушка"]
+            - [hubo, "были, было"]
+      - choose:
+          title: "О чём письмо?"
+          source: carta_paquita
+          items:
+            - q: "¿Por qué creía la señora que no había nadie?"
+              options: "No conocía a sus vecinos. | La casa estaba vacía. | No oía nada."
+              explain: "Oía pasos, puertas… pero no conocía a nadie."
+              skill: fondo_hechos
+            - q: "¿Qué hizo cuando murió su marido?"
+              options: "Se cerró a los demás. | Se fue de casa. | Compró un perro."
+              explain: "Planté un árbol y dejé de abrir la puerta."
+              skill: hilo_relato
+            - q: "¿De qué se dio cuenta un día?"
+              options: "Necesitaba a sus vecinos. | Quería mudarse. | Tenía razón."
+              explain: "Esperaba el momento de quejarme."
+              skill: hilo_relato
+            - q: "¿Para qué dejan esas cosas?"
+              options: "Para que se sepa que vivieron allí. | Para venderlas. | Para limpiar la casa."
+              explain: "Son para que sepas que aquí hubo gente."
+              skill: para_que
+            - q: "¿Qué hay que hacer si un vecino dice que no necesita nada?"
+              options: "Volver otro día. | No molestarlo más. | Escribirle."
+              explain: "Si te dicen que no, vuelve mañana."
+              skill: dijo_que
+      - write:
+          title: "Перескажите письмо"
+          free: true
+          rule: none
+          format: "1–2 слова"
+          items:
+            - q: "«¿Necesita algo?» → Le preguntó si (necesitar) ___ algo."
+              a: necesitaba
+              explain: "Necesita → necesitaba."
+              skill: pregunto_si
+            - q: "«Enséñeme a planchar». → Le pidió que le (enseñar) ___ a planchar."
+              a: "enseñara"
+              explain: "Просьба в прошлом → enseñara."
+              skill: pidio_que
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Quizá seas alguien que ha comprado la casa."
+              options: "Может быть, ты тот, кто купил дом. | Ты точно купишь этот дом. | Кто-то, наверное, купит твой дом."
+              explain: "Quizá + subjuntivo."
+              noaudio:
+                q: "Что значит «Quizá seas alguien que ha comprado la casa»?"
+                options: "Может быть, ты тот, кто купил дом. | Ты точно купишь этот дом. | Кто-то, наверное, купит твой дом."
+              skill: no_creo_que
+      - build:
+          title: "Соберите фразу"
+          free: true
+          skill: para_que
+          rule: none
+          items:
+            - es: "Son para que sepas que aquí hubo gente."
+              ru: "Они для того, чтобы ты знал: здесь были люди."
+              extra: [sabes]
+      - compose:
+          title: "Ответ через двадцать лет"
+          free: true
+          skill: hilo_relato
+          rule: none
+          items:
+            - q: "Вы открыли коробку в 2046 году. Ответьте сеньоре Паките: кто вы, что вы сделали из трёх её просьб и что изменилось."
+              format: "Querida doña Paquita: …"
+              words: [25, 100]
+              sentences: 4
+              checks:
+                - label: "кто вы"
+                  re: "\\b(soy|me llamo|vivo|trabajo|compre|he comprado)\\b"
+                - label: "просьбы"
+                  any: ["árbol", tercero, "pregunté", "regué", regado, "he regado", "subí", "he subido", vecino, vecina, vecinos]
+                - label: "что изменилось"
+                  re: "\\b(ahora|ya no|todavia|sigue|siguen|cada vez|se ha|se han|hay)\\b"
+              sample: "Querida doña Paquita: Soy la nueva vecina del segundo. Encontré la caja buscando la humedad. He regado el árbol, aunque ya es más alto que la casa. Subí al tercero y pregunté si alguien necesitaba algo. Me dijeron que no. Mañana vuelvo. El piano sigue dando tomates; los hemos cenado todos juntos."
+              sample_ru: "Дорогая донья Пакита! Я новая соседка со второго этажа. Нашла коробку, когда искала сырость. Дерево полила, хотя оно уже выше дома. Поднялась на третий и спросила, не нужно ли кому чего. Мне сказали «нет». Завтра приду снова. Пианино всё ещё даёт помидоры; мы съели их все вместе."
+
+  - id: proyecto
+    kind: practice
+    title: "Mi año"
+    goal: "рассказать о своём годе: письмом и вслух"
+    version: 2
+    allow:
+      - entonces
+      - aquel
+      - papel
+      - ascensor
+      - orgulloso
+      - valiente
+      - "quizá"
+      - mojado
+      - piscina
+      - entera
+      - rodillas
+      - correcta
+      - "bañaban"
+      - "apunté"
+      - despistado
+      - cuarto
+      - futuro
+      - la
+      - el
+      - paso
+      - hacia
+      - a
+      - de
+      - en
+      - con
+      - caja
+      - donde
+      - haga
+      - hace
+      - hecho
+      - las
+      - deje
+      - hice
+      - dejado
+      - dio
+      - "tenía"
+      - un
+      - tengas
+      - al
+      - como
+      - solo
+      - viaje
+      - su
+      - estaba
+      - quien
+      - que
+      - lo
+      - es
+      - soy
+      - era
+      - fue
+      - nadar
+      - plan
+      - mayores
+      - prisa
+      - sentado
+      - chat
+      - por
+      - seas
+      - vez
+      - una
+      - tuviera
+      - se
+      - me
+      - fui
+    blocks:
+      - "Последний листок в коробке — ваш. Сначала разговор-разминка, потом рассказ. В экзамен он не входит, зато через двадцать лет именно он будет интереснее всего."
+      - table:
+          id: plan_goda
+          slide: new
+          title: "План рассказа «Мой год»"
+          rows:
+            - ["начало", "Hace un año yo no sabía que…"]
+            - ["одна сцена", "Una noche, mientras…, …"]
+            - ["кто изменился", "Me he vuelto más…"]
+            - ["чужие слова", "Mi hermana me dijo que…"]
+            - ["чего жду", "Cuando termine el invierno, …"]
+            - ["пожелание", "Ojalá… / Espero que…"]
+      - chat:
+          id: hugo_grande
+          title: "Уго через двадцать лет"
+          with: "Carlos"
+          skill: hilo_relato
+          turns:
+            - say: "Buenos días. Soy Hugo. He abierto la caja y falta su papel. ¿Cómo era usted entonces? | Добрый день. Я Уго. Я открыл коробку, и в ней не хватает вашего листка. Каким вы тогда были?"
+              task: "Опишите себя в этом году: характер, работа, привычки."
+              compose:
+                format: ""
+                words: [6, 45]
+                checks:
+                  - label: "описание"
+                    re: "\\b(era|tenia|vivia|trabajaba|estudiaba|estaba|llevaba|me gustaba|queria)\\b"
+                sample: "Era bastante despistado. Vivía en un cuarto piso sin ascensor y estudiaba español por las noches."
+                sample_ru: "Я был довольно рассеянным. Жил на пятом этаже без лифта и по ночам учил испанский."
+            - say: "¿Y qué fue lo mejor de aquel año? | А что было лучшим в том году?"
+              task: "Назовите одно событие: что случилось."
+              compose:
+                format: "Lo mejor fue que…"
+                words: [5, 45]
+                checks:
+                  - label: "событие"
+                    re: "\\blo mejor\\b|\\b(fue|fui|conoci|encontre|viaje|aprendi|nacio|empece|compre|gane|cambie|termine)\\b"
+                sample: "Lo mejor fue que conocí a mis vecinos."
+                sample_ru: "Лучшим было то, что я познакомился с соседями."
+            - say: "Aquí dice que alguien le dio un consejo. ¿Qué le dijo? | Тут написано, что кто-то дал вам совет. Что он вам сказал?"
+              task: "Перескажите совет или просьбу."
+              compose:
+                format: "Me dijo que…"
+                words: [5, 45]
+                checks:
+                  - label: "пересказ"
+                    re: "\\b(me dijo|me pidio|me aconsejo|me explico|me dijeron) que\\b"
+                sample: "Me dijo que no tuviera prisa y que comiera sentado."
+                sample_ru: "Он сказал, чтобы я не спешил и ел сидя."
+            - say: "¿Y qué esperaba del futuro? | А чего вы ждали от будущего?"
+              task: "Назовите надежду или желание."
+              compose:
+                format: ""
+                words: [4, 45]
+                checks:
+                  - label: "желание"
+                    re: "\\b(ojala|esperaba|queria|quiero que|espero|cuando|me gustaria|pensaba)\\b"
+                sample: "Quería que mi hija aprendiera a nadar y que lloviera menos."
+                sample_ru: "Я хотел, чтобы дочка научилась плавать и чтобы дождей было поменьше."
+            - say: "Gracias. Escríbalo todo: lo pondré encima. | Спасибо. Запишите всё: я положу сверху."
+      - compose:
+          title: "Мой год"
+          skill: hilo_relato
+          rule: none
+          items:
+            - q: "Напишите рассказ «Mi año», 120–150 слов: каким было начало года · одна сцена, в которой что-то случилось · как вы изменились · чьи-то слова, которые вы запомнили · чего ждёте от следующего года · пожелание тому, кто это прочтёт."
+              format: "Hace un año…"
+              words: [90, 230]
+              sentences: 8
+              checks:
+                - label: "фон"
+                  re: "\\b(era|estaba|tenia|vivia|trabajaba|llovia|hacia|habia|sabia|queria)\\b"
+                - label: "событие"
+                  re: "\\b(llego|llegue|llamo|llame|encontre|perdi|sali|abri|paso|empece|empezo|conoci|decidi|compre|fui|me cai|vi|oi)\\b"
+                - label: "перемена"
+                  re: "\\b(me he vuelto|me volvi|me he hecho|me hice|me quede|me he quedado|me puse|me he acostumbrado|he aprendido|he cambiado|ya no|deje de|he dejado de|cada vez)\\b"
+                - label: "чужие слова"
+                  re: "\\b(dijo|dijeron|pregunto|preguntaron|pidio|pidieron|explico|aconsejo) (que|si|donde|como|cuando|por que)\\b"
+                - label: "будущее"
+                  re: "\\b(cuando|\\w{2,}(are|aremos|ere|eremos|ire|iremos|dre|dremos)|hare|voy a|vamos a)\\b"
+                - label: "пожелание"
+                  re: "\\b(ojala|espero que|quiero que|te deseo|que (tengas|seas|encuentres|te vaya|duermas|nunca|no te))\\b"
+              sample: "Hace un año yo no sabía nadar y no se lo había dicho a nadie. En verano, mis amigos querían que fuéramos al mar. Yo siempre tenía un compromiso. Un sábado, mientras todos se bañaban, una niña de seis años se sentó a mi lado y me preguntó si el agua me había hecho algo. Le dije que no. «Entonces ven», dijo. Fui. Me quedé donde el agua me llegaba a las rodillas y me puse muy orgulloso. En septiembre me apunté a clases con cuatro señoras mayores. Me he vuelto más valiente, o quizá solo más mojado. La profesora me dijo que no luchara con el agua, que ella siempre gana. Todavía nado como una silla. Cuando llegue el verano, cruzaré la piscina entera. Es pequeña. A quien lea esto: espero que tengas a tu lado a alguien de seis años que te haga la pregunta correcta."
+              sample_ru: "Год назад я не умел плавать и никому об этом не говорил. Летом друзья хотели, чтобы мы поехали на море. У меня всегда была назначена какая-нибудь встреча. В одну субботу, пока все купались, рядом со мной села девочка шести лет и спросила, не сделала ли мне вода чего-нибудь плохого. Я сказал, что нет. «Тогда пойдём», — сказала она. Я пошёл. Остался там, где вода была по колено, и очень собой гордился. В сентябре записался на занятия с четырьмя пожилыми сеньорами. Я стал смелее, а может, просто мокрее. Преподавательница сказала, чтобы я не боролся с водой: она всегда побеждает. Я пока плаваю как стул. Когда придёт лето, я переплыву весь бассейн. Он маленький. Тому, кто это прочтёт: надеюсь, рядом с тобой есть кто-нибудь шести лет, кто задаст правильный вопрос."
+
+  - id: repaso_4
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · башня · начало"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [la, el, "murió", a, de, en, con, "compañía", los, "hacían", su, "salió", es, carreteras, romanos, novela, una, "rápida"]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Murió en el 44 antes de Cristo."
+              options: "Он умер в 44 году до нашей эры. | Он поужинал в компании своего кота. | Римляне строили хорошие дороги."
+              explain: "Murió en el 44 antes de Cristo. — Он умер в 44 году до нашей эры."
+              noaudio:
+                q: "Что значит «Murió en el 44 antes de Cristo»?"
+                options: "Он умер в 44 году до нашей эры. | Он поужинал в компании своего кота. | Римляне строили хорошие дороги."
+            - say: "Cenó en compañía de su gato."
+              options: "Он поужинал в компании своего кота. | Римляне строили хорошие дороги. | Он умер в 44 году до нашей эры."
+              explain: "Cenó en compañía de su gato. — Он поужинал в компании своего кота."
+              noaudio:
+                q: "Что значит «Cenó en compañía de su gato»?"
+                options: "Он поужинал в компании своего кота. | Римляне строили хорошие дороги. | Он умер в 44 году до нашей эры."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Она быстрая пловчиха. Es una ___ rápida."
+              a: nadadora
+              format: "одно слово, начинается на «n…»"
+              explain: "Es una nadadora rápida. — Она быстрая пловчиха."
+            - q: "Мы идём на ярмарку. Vamos a la ___."
+              a: feria
+              format: "одно слово, начинается на «f…»"
+              explain: "Vamos a la feria. — Мы идём на ярмарку."
+            - q: "Он отправился с первой экспедицией. Salió con la primera ___."
+              a: "expedición"
+              format: "одно слово, начинается на «e…»"
+              explain: "Salió con la primera expedición. — Он отправился с первой экспедицией."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "El inicio de la novela."
+              ru: "Начало романа."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Мы молимся каждое воскресенье. ___ todos los domingos."
+              a: "Rezamos"
+              format: "одно слово, начинается на «r…»"
+              explain: "Rezamos todos los domingos. — Мы молимся каждое воскресенье."
+            - q: "Римляне строили хорошие дороги. Los ___ hacían buenas carreteras."
+              a: romanos
+              format: "одно слово, начинается на «r…»"
+              explain: "Los romanos hacían buenas carreteras. — Римляне строили хорошие дороги."
+            - q: "Мы поднялись на башню. Subimos a la ___."
+              a: torre
+              format: "одно слово, начинается на «t…»"
+              explain: "Subimos a la torre. — Мы поднялись на башню."
+            - q: "Я храню все твои письма. ___ todas tus cartas."
+              a: "Conservo | Guardo"
+              format: "одно слово, начинается на «c…»"
+              explain: "Conservo todas tus cartas. — Я храню все твои письма."
+
+  - id: examen
+    kind: final
+    title: "Итоговый тест B1"
+    goal: "проверить весь уровень: слух, чтение и формы"
+    version: 2
+    check: control
+    allow: [cuide, fiebre, pobre, sopa, enfermo, terraza, casado, "tímido", queridos, pintura, instrumento, negocio, paquita, "víctor", marzo, locos, nervioso, tranquilo, la, el, futuro]
+    blocks:
+      - "Итоговый тест уровня B1: слух, чтение и формы — тридцать заданий. Чтобы завершить уровень, нужно 80 %. Ошибки здесь не переспрашиваются, а в конце вы увидите темы, к которым стоит вернуться."
+      - text:
+          id: slukh
+          slide: new
+          text: "**Слух.** Лусия и Карлос говорят о Викторе. Послушайте разговор два раза: текста нет."
+      - dialogue:
+          id: victor_enfermo
+          title: "Где Виктор?"
+          hidden: true
+          lines:
+            - "Lucía: Carlos, ¿sabes algo de Víctor? Ayer no vino a ensayar. | Карлос, ты знаешь что-нибудь о Викторе? Вчера он не пришёл на репетицию."
+            - "Carlos: Estará en casa. Me dijo que tenía fiebre. | Наверное, дома. Он сказал мне, что у него температура."
+            - "Lucía: ¡Pobre! ¿Ha ido al médico? | Бедный! Он был у врача?"
+            - "Carlos: No lo sé. Ana le pidió que la llamara, pero todavía no ha llamado. | Не знаю. Ана попросила, чтобы он ей позвонил, но он пока не звонил."
+            - "Lucía: Cuando cierre la tienda, pasaré por su casa. ¿Le llevo algo? | Когда закрою магазин, зайду к нему. Отнести ему что-нибудь?"
+            - "Carlos: Yo, en tu lugar, le llevaría sopa. | На твоём месте я бы отнёс ему супа."
+            - "Lucía: ¿Y si no abre? | А если он не откроет?"
+            - "Carlos: Abrirá. La sopa es de Li. | Откроет. Суп-то от Ли."
+      - choose:
+          title: "Что вы поняли?"
+          source: victor_enfermo
+          items:
+            - q: "¿Dónde cree Carlos que está Víctor?"
+              options: "En su casa. | En el médico. | En la tienda."
+              explain: "Carlos: Estará en casa."
+              skill: futuro_duda
+            - q: "¿Qué le dijo Víctor a Carlos?"
+              options: "Que estaba enfermo. | Que iba a ensayar. | Que no quería sopa."
+              explain: "Me dijo que tenía fiebre."
+              skill: dijo_que
+            - q: "¿Qué le pidió Ana a Víctor?"
+              options: "Que la llamara. | Que fuera al médico. | Que cerrara la tienda."
+              explain: "Ana le pidió que la llamara."
+              skill: pidio_que
+            - q: "¿Cuándo irá Lucía a verlo?"
+              options: "Después del trabajo. | Antes del trabajo. | Mañana por la mañana."
+              explain: "Cuando cierre la tienda, pasaré por su casa."
+              skill: cuando_subj
+            - q: "¿Qué le aconseja Carlos?"
+              options: "Llevarle comida. | No ir. | Llamar a Li."
+              explain: "Yo, en tu lugar, le llevaría sopa."
+              skill: en_tu_lugar
+      - write:
+          title: "Диктант"
+          free: true
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Cuando llegué, la tienda ya había cerrado."
+              a: "Cuando llegué, la tienda ya había cerrado"
+              explain: "Cuando llegué, la tienda ya había cerrado. — Когда я пришёл, магазин уже закрылся."
+              noaudio:
+                q: "Напишите по-испански: «Когда я пришёл, магазин уже закрылся»."
+                a: "Cuando llegué, la tienda ya había cerrado | Cuando llegué, la tienda ya se había cerrado | Cuando llegué, ya había cerrado la tienda | Cuando llegué, la tienda ya estaba cerrada | Cuando vine, la tienda ya había cerrado | Al llegar, la tienda ya había cerrado"
+              skill: pluscuam
+            - say: "No creo que vuelva antes del lunes."
+              a: "No creo que vuelva antes del lunes"
+              explain: "No creo que vuelva antes del lunes. — Не думаю, что он вернётся до понедельника."
+              noaudio:
+                q: "Напишите по-испански: «Не думаю, что он вернётся до понедельника»."
+                a: "No creo que vuelva antes del lunes | No creo que (él) vuelva antes del lunes | No creo que vuelva hasta el lunes | No pienso que vuelva antes del lunes"
+              skill: no_creo_que
+      - write:
+          title: "Вставьте форму"
+          free: true
+          rule: none
+          format: "одно или два слова"
+          items:
+            - q: "Espero que (tener) ___ mucha suerte. (tú)"
+              a: tengas
+              explain: "Espero que + subjuntivo."
+              skill: quiero_que
+            - q: "La carta fue (escribir) ___ en 1950."
+              a: escrita
+              explain: "La carta → escrita."
+              skill: ser_participio
+            - q: "«Te llamaré». → Dijo que me (llamar) ___."
+              a: "llamaría"
+              explain: "Futuro → condicional."
+              skill: dijo_futuro
+            - q: "Busco un piso que (tener) ___ terraza."
+              a: tenga
+              explain: "Ещё не нашёл → tenga."
+              skill: que_abrigue
+            - q: "Llevo tres años (estudiar) ___ español."
+              a: estudiando
+              explain: "Llevar + срок + герундий."
+              skill: llevar_gerundio
+            - q: "No me (decir) ___ que es tarde. (tú)"
+              a: digas
+              explain: "Запрет → no me digas."
+              skill: no_corras
+            - q: "La casa en ___ vivo es muy vieja."
+              a: "la que | que"
+              explain: "La casa → en la que."
+              skill: en_el_que
+            - q: "Me preguntó ___ estaba casado."
+              a: si
+              explain: "Вопрос да / нет → si."
+              skill: pregunto_si
+      - choose:
+          title: "Выберите вариант"
+          free: true
+          rule: none
+          items:
+            - q: "Se ___ rojo cuando la vio."
+              options: "puso | hizo | volvió"
+              explain: "Вдруг и ненадолго → se puso."
+              skill: ponerse_quedarse
+            - q: "Te lo explico para que lo ___."
+              options: "entiendas | entiendes | entender"
+              explain: "Para que + subjuntivo."
+              skill: para_que
+            - q: "Muchas gracias ___ venir."
+              options: "por | para | de"
+              explain: "Gracias por."
+              skill: por_para
+            - q: "No es tonto, ___ tímido."
+              options: "sino | pero | aunque"
+              explain: "Не…, а… → sino."
+              skill: no_sino
+            - q: "Me molesta que la gente ___ tarde."
+              options: "llegue | llega | llegará"
+              explain: "Чувство + que → subjuntivo."
+              skill: me_pone
+            - q: "¿Las llaves? ___ dejé en la mesa."
+              options: "Las | Les | Se"
+              explain: "Дополнение впереди → las."
+              skill: objeto_delante
+            - q: "Ojalá ___ ir, pero esta tarde trabajo."
+              options: "pudiera | pueda | puedo"
+              explain: "Не могу → pudiera."
+              skill: ojala_pudiera
+            - q: "Tranquilo, la cena ya está ___."
+              options: "hecha | hecho | haciendo"
+              explain: "La cena → hecha."
+              skill: estar_participio
+      - text:
+          id: chtenie
+          slide: new
+          text: "**Чтение.** Марина пишет соседям из Лиссабона."
+      - reading:
+          id: marina_67
+          title: "Carta de Marina"
+          text: |
+            Queridos vecinos: Os escribo desde la librería. Ayer la dueña me preguntó si quería quedármela. Pensé que era una broma, pero dejó las llaves encima de la mesa y se fue a comer. Tiene setenta años y busca a alguien que la cuide: a la librería, no a ella.
+
+            Álex dice que estamos locos. También dice que ya ha comprado pintura azul. Abriremos en marzo, cuando terminen las obras. No creo que ganemos mucho dinero, pero hay cuatro gatos, y los cuatro leen mejor que nosotros. Ojalá estuvierais aquí. Si venís, traed el arpa: se me olvidó en casa de Paquita. Un abrazo, Marina.
+          translation: |
+            Дорогие соседи! Пишу вам из книжного. Вчера хозяйка спросила, не хочу ли я взять его себе. Я подумала, что это шутка, но она оставила ключи на столе и ушла обедать. Ей семьдесят лет, и она ищет кого-нибудь, кто бы о нём заботился: о магазине, не о ней.
+
+            Алекс говорит, что мы сошли с ума. Ещё он говорит, что уже купил синюю краску. Откроемся в марте, когда закончится ремонт. Не думаю, что мы много заработаем, зато у нас четыре кота, и все четверо читают лучше нас. Вот бы вы были здесь. Если приедете, привезите арфу: я забыла её у Пакиты. Обнимаю, Марина.
+      - choose:
+          title: "Что пишет Марина?"
+          source: marina_67
+          items:
+            - q: "¿Qué le propuso la dueña?"
+              options: "Quedarse con la librería. | Comer con ella. | Comprar un gato."
+              explain: "Me preguntó si quería quedármela."
+              skill: pregunto_si
+            - q: "¿Qué piensa Álex en realidad?"
+              options: "Está de acuerdo. | No quiere hacerlo. | Prefiere volver."
+              explain: "Ya ha comprado pintura azul."
+              skill: hilo_relato
+            - q: "¿Cuándo abrirán?"
+              options: "Después de las obras. | Antes de las obras. | Cuando lleguen los vecinos."
+              explain: "En marzo, cuando terminen las obras."
+              skill: cuando_subj
+            - q: "¿Qué le parece a Marina el negocio?"
+              options: "Dará poco dinero. | Dará mucho dinero. | Es una broma."
+              explain: "No creo que ganemos mucho dinero."
+              skill: no_creo_que
+            - q: "¿Qué deben llevar los vecinos?"
+              options: "Un instrumento. | Pintura. | Libros."
+              explain: "Traed el arpa."
+              skill: dice_que
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "La vi salir con una maleta."
+              ru: "Я видел, как она вышла с чемоданом."
+              extra: ["salió"]
+              skill: vi_entrar
+            - es: "Es normal que estés nervioso."
+              ru: "Нормально, что ты нервничаешь."
+              extra: ["estás"]
+              skill: es_normal_que
+
+  - id: fin
+    kind: finale
+    title: "¡Enhorabuena! Уровень B1"
+    goal: "увидеть, чему вы научились на уровне B1, и выбрать, что делать дальше"
+    version: 2
+    allow: [don, enhorabuena, paso]
+    vocab:
+      - "👣 paso a paso [па́со а па́со] — шаг за шагом {forms: [paso a paso]} :: Lo aprendí paso a paso. — Я выучил это шаг за шагом."
+      - "😮 ¡quién lo diría! [кьен ло дири́а] — кто бы мог подумать! {forms: [quién lo diría]} :: ¿Ya hablas español? ¡Quién lo diría! — Ты уже говоришь по-испански? Кто бы мог подумать!"
+    blocks:
+      - "**¡Enhorabuena!** Вы прошли уровень **B1**: двадцать пять тем, 548 уроков и 1248 новых слов и выражений. Коробка закрыта и лежит под деревом на улице Ольмо. Всё, что в ней написано, вы теперь можете прочитать — и ответить."
+      - learn: ["paso a paso", "¡quién lo diría!"]
+      - choose:
+          title: "Узнайте выражение на слух"
+          rule: none
+          items:
+            - say: "¡Quién lo diría!"
+              options: "Кто бы мог подумать! | Кто это сказал? | Кто бы это сделал!"
+              explain: "¡Quién lo diría! — удивление."
+              noaudio:
+                q: "Что значит «¡Quién lo diría!»?"
+                options: "Кто бы мог подумать! | Кто это сказал? | Кто бы это сделал!"
+            - say: "Vamos paso a paso."
+              options: "Идём шаг за шагом. | Мы проходим мимо. | Мы идём быстро."
+              explain: "Paso a paso."
+              noaudio:
+                q: "Что значит «Vamos paso a paso»?"
+                options: "Идём шаг за шагом. | Мы проходим мимо. | Мы идём быстро."
+      - cando:
+          - "рассказать историю с предысторией: _Cuando llegué, ya se había ido._"
+          - "строить догадки и планы: _Estará en casa. Lo habrá olvidado._"
+          - "желать, просить, сомневаться: _Quiero que vengas. No creo que llueva._"
+          - "пересказать чужие слова и просьбы: _Me dijo que vendría y me pidió que esperara._"
+          - "спорить и соглашаться, не обижая: _No es que no me guste, sino que…_"
+          - "рассказать о себе, работе, здоровье, природе, книгах и истории своего города"
+          - "вежливо попросить, пригласить и отказаться: _Quisiera… Ojalá pudiera, pero…_"
+      - header:
+          slide: new
+          text: Что дальше?
+      - list:
+          - "🔁 **Повторяйте**: вернитесь к урокам «Вспоминаем» и «На слух» — слова уровня придут в них снова."
+          - "📚 **Читайте**: рассказы и адаптированные романы уровня B1, «Разбор книг» на главной."
+          - "🎬 **Смотрите**: сериалы с испанскими субтитрами; «Разбор видео» на главной."
+          - "✍️ **Пишите**: пять фраз в день о том, что случилось, — лучшая тренировка прошедших времён."
+          - "📝 **Проверьте уровень**: Институт Сервантеса проводит международный экзамен DELE B1. Этот курс — хорошая подготовка, но сам по себе он не сертификат."
+      - choose:
+          title: "Последнее задание"
+          rule: none
+          items:
+            - lines: ["Vecino: Dicen que ya habla usted español."]
+              options: "¡Quién lo diría! Paso a paso. | ¡Ni hablar! Es mundial. | Lo siento mucho."
+              explain: "Удивиться и признаться, как вы этого добились."
+            - lines: ["Señora: ¿Necesita usted algo?"]
+              options: "No, gracias. Pero vuelva mañana. | Que se mejore. | Me pidió que fuera."
+              explain: "Как в письме: «вернитесь завтра»."
+      - write:
+          title: "Впишите слово"
+          rule: none
+          items:
+            - q: "Идём шаг за шагом. Vamos ___ a paso."
+              a: paso
+              format: "одно слово"
+              explain: "Vamos paso a paso. — Идём шаг за шагом."
+            - q: "Дон Антонио танцует. Кто бы мог подумать! Don Antonio baila. ¡___ lo diría!"
+              a: "Quién"
+              format: "одно слово"
+              explain: "Don Antonio baila. ¡Quién lo diría! — Дон Антонио танцует. Кто бы мог подумать!"

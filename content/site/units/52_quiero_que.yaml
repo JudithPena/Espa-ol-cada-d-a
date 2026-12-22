@@ -1,0 +1,2368 @@
+id: quiero_que
+number: 52
+level: B1
+title: "Quiero que me ayudes — жизнь с братом"
+goals:
+  - "попросить, потребовать и запретить: quiero que me ayudes"
+  - "передать чужую просьбу: dice que vengas"
+  - "поссориться, извиниться и помириться"
+  - "договориться о правилах в доме"
+
+# План B1, тема 52: subjuntivo после желания, просьбы и запрета (B1-8); dice que viene / venga; pedir и preguntar (A2-20); dejar que, hacer + инфинитив (A2-17).
+# Сюжет: младший брат Алекс живёт у Пабло месяц: беспорядок, посуда, правила на холодильнике.
+# Карта экранов: docs/site_slide_maps/52_quiero_que.md
+lessons:
+  - id: nevera
+    kind: dialogue
+    title: "Solo un mes"
+    goal: "понять, о чём спорят братья"
+    version: 2
+    allow: ["decoración", ordenada, queja, quejarse, quejas]
+    vocab:
+      - "🗂 el orden [о́рдэн] — порядок {note: \"Мужского рода; la orden — «приказ».\"} :: Me gusta el orden. — Я люблю порядок."
+      - "🌪 el desorden [дэсо́рдэн] — беспорядок :: ¡Qué desorden! — Какой беспорядок!"
+      - "😤 quejarse de [кэха́рсэ дэ] — жаловаться на {forms: [se queja de, te quejes del, se quejan de, me quejo de, queja, quejaba, quejabais, quejaban, quejabas, quejad, quejado, quejamos, quejan, quejando, quejaron, quejaría, quejaríais, quejaríamos, quejarían, quejarías, quejas, quejaste, quejasteis, queje, quejen, quejo, quejábamos, quejáis, quejé, quejó]} :: Se queja de todo. — Он жалуется на всё."
+      - "⏰ de una vez [дэ у́на бэθ] — наконец, уже :: ¡Cállate de una vez! — Замолчи уже наконец!"
+    blocks:
+      - "Февраль. К Пабло на месяц приехал младший брат Алекс, ему девятнадцать. Прошло три дня. Послушайте."
+      - dialogue:
+          id: hermanos
+          hidden: true
+          lines:
+            - "Pablo: Álex, ¿qué es esto? | Алекс, что это?"
+            - "Álex: Un calcetín. | Носок."
+            - "Pablo: ¿En la nevera? | В холодильнике?"
+            - "Álex: Es que hacía calor. | Просто было жарко."
+            - "Pablo: Quiero que lo saques de ahí. Y quiero que laves los platos de una vez. | Я хочу, чтобы ты его оттуда вынул. И чтобы наконец вымыл посуду."
+            - "Álex: ¡Siempre te quejas de algo! Pareces mamá. | Вечно ты на что-нибудь жалуешься! Ты как мама."
+            - "Pablo: ¡Me gusta el orden! | Я люблю порядок!"
+            - "Álex: Pablo, había tres cajas de la mudanza en el baño. | Пабло, в ванной стояли три коробки с переезда."
+            - "Pablo: Eso no es desorden. Eso es… decoración. | Это не беспорядок. Это… декор."
+      - choose:
+          title: "О чём спорят братья?"
+          source: hermanos
+          items:
+            - q: "¿Qué ha encontrado Pablo en la nevera?"
+              options: "Un calcetín. | Los platos sucios. | Una caja."
+              explain: "Un calcetín. — ¿En la nevera?"
+            - q: "¿Qué tiene que hacer Álex?"
+              options: "Lavar los platos. | Sacar las cajas. | Llamar a su madre."
+              explain: "Quiero que laves los platos."
+            - q: "¿Es Pablo una persona ordenada?"
+              options: "No tanto como dice. | Sí, muchísimo. | Sí, como su madre."
+              explain: "Había tres cajas de la mudanza en el baño."
+      - learn: ["el orden", "el desorden", "quejarse de", "de una vez"]
+      - match:
+          title: "Соедините пары"
+          free: true
+          rule: none
+          pairs: ["el orden — порядок", "el desorden — беспорядок", "quejarse de — жаловаться на", "de una vez — наконец, уже"]
+      - text:
+          id: notice
+          slide: new
+          text: "Пабло говорит: _**Quiero** lavar_ — «хочу помыть» сам. Но: _**Quiero que laves**_ — «хочу, чтобы **ты** помыл». Появился другой человек — появились **que** и subjuntivo."
+      - choose:
+          title: "Кто будет мыть?"
+          free: true
+          rule: notice
+          items:
+            - q: "Quiero lavar el coche."
+              options: "Тот, кто говорит. | Тот, с кем говорят."
+              explain: "Quiero + инфинитив: сам."
+            - q: "Quiero que laves el coche."
+              options: "Тот, с кем говорят. | Тот, кто говорит."
+              explain: "Quiero que + laves: ты."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Всё в порядке. Todo está en ___."
+              a: orden
+              format: "одно слово"
+              explain: "Todo está en orden. — Всё в порядке."
+            - q: "Извини за беспорядок. Perdona el ___."
+              a: desorden
+              format: "одно слово"
+              explain: "Perdona el desorden. — Извини за беспорядок."
+            - q: "Реши уже наконец. Decídelo ___."
+              a: "de una vez | ya"
+              format: "выражение: 3 слова"
+              explain: "Decídelo de una vez. — Реши уже наконец."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Se queja de todo."
+              options: "Он жалуется на всё. | Он ни на что не жалуется. | Все жалуются на него."
+              explain: "Se queja de todo. — Он жалуется на всё."
+              noaudio:
+                q: "Что значит «Se queja de todo»?"
+                options: "Он жалуется на всё. | Он ни на что не жалуется. | Все жалуются на него."
+            - say: "¡Cállate de una vez!"
+              options: "Замолчи уже наконец! | Говори уже наконец! | Позвони мне один раз!"
+              explain: "¡Cállate de una vez! — Замолчи уже наконец!"
+              noaudio:
+                q: "Что значит «¡Cállate de una vez!»?"
+                options: "Замолчи уже наконец! | Говори уже наконец! | Позвони мне один раз!"
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Perdona el desorden."
+              ru: "Извини за беспорядок."
+
+  - id: quiero_que
+    kind: grammar
+    title: "Quiero que vengas"
+    goal: "сказать, чего вы хотите от другого"
+    version: 2
+    blocks:
+      - compare:
+          id: uno_dos
+          title: "Один человек или двое"
+          cards:
+            - head: "хочу сам"
+              say: false
+              label: "инфинитив"
+              tone: blue
+              ex: ["Quiero **descansar**. — Хочу отдохнуть.", "Prefiero **pagar** yo. — Предпочитаю заплатить сам."]
+            - head: "хочу от другого"
+              say: false
+              label: "que + subjuntivo"
+              tone: sun
+              ex: ["Quiero **que descanses**. — Хочу, чтобы ты отдохнул.", "Prefiero **que pagues** tú. — Лучше заплати ты."]
+      - table:
+          id: verbos
+          title: "После каких слов"
+          rows:
+            - ["желание", "quiero que, prefiero que, espero que"]
+            - ["просьба", "te pido que, necesito que"]
+            - ["совет", "te aconsejo que"]
+            - ["запрет", "te prohíbo que"]
+      - note:
+          id: mismo
+          text: "По-русски «чтобы» может быть и о себе. По-испански о себе — **только инфинитив**: не _quiero que yo vaya_, а _quiero **ir**_."
+      - choose:
+          title: "Выберите продолжение"
+          skill: quiero_que
+          rule: mismo
+          items:
+            - q: "Quiero ___ contigo. (я сам)"
+              options: "hablar | que hable | que hables"
+              explain: "О себе — инфинитив."
+            - q: "Quiero que ___ la verdad. (ты)"
+              options: "digas | dices | decir"
+              explain: "О другом — subjuntivo."
+            - q: "Mi madre prefiere que ___ en casa. (мы)"
+              options: "comamos | comemos | comer"
+              explain: "Nosotros → comamos."
+            - q: "Espero ___ pronto. (я сам)"
+              options: "volver | que vuelva | vuelvo"
+              explain: "О себе — инфинитив."
+      - write:
+          title: "Впишите форму"
+          skill: quiero_que
+          rule: verbos
+          format: "одно слово"
+          items:
+            - q: "Te pido que (bajar, tú) ___ la música."
+              a: bajes
+              explain: "Bajar → bajes."
+              mistakes:
+                bajas: "После te pido que — subjuntivo: **bajes**."
+            - q: "Necesito que me (ayudar, vosotros) ___."
+              a: "ayudéis"
+              explain: "Ayudar → ayudéis."
+            - q: "Esperamos que (venir, usted) ___ a la fiesta."
+              a: venga
+              explain: "Vengo → venga."
+            - q: "Te prohíbo que (tocar, tú) ___ mi guitarra."
+              a: toques
+              explain: "c → qu перед e."
+      - choose:
+          title: "Послушайте"
+          skill: quiero_que
+          rule: uno_dos
+          items:
+            - say: "Quiere que cocinemos nosotros."
+              options: "Он хочет, чтобы готовили мы. | Он хочет готовить с нами. | Он готовит, а мы хотим есть."
+              explain: "Quiere que cocinemos — готовить будем мы."
+              noaudio:
+                q: "Что значит «Quiere que cocinemos nosotros»?"
+                options: "Он хочет, чтобы готовили мы. | Он хочет готовить с нами. | Он готовит, а мы хотим есть."
+            - say: "Prefiero ir sola."
+              options: "Я лучше пойду одна. | Лучше иди одна. | Я пошла не одна."
+              explain: "Prefiero + инфинитив — о себе."
+              noaudio:
+                q: "Что значит «Prefiero ir sola»?"
+                options: "Я лучше пойду одна. | Лучше иди одна. | Я пошла не одна."
+      - build:
+          title: "Соберите фразу"
+          skill: quiero_que
+          rule: verbos
+          items:
+            - es: "Quiero que me escuches un momento."
+              ru: "Хочу, чтобы ты меня минутку послушал."
+              extra: [escuchas]
+            - es: "Espero que no sea demasiado tarde."
+              ru: "Надеюсь, ещё не слишком поздно."
+              extra: [es]
+      - write:
+          title: "По-испански"
+          skill: quiero_que
+          rule: mismo
+          format: "фраза по-испански"
+          items:
+            - q: "Я хочу, чтобы ты пришёл."
+              a: "Quiero que vengas | Yo quiero que vengas | Quiero que vengas tú"
+              explain: "Quiero que + vengas."
+            - q: "Я хочу прийти."
+              a: "Quiero venir | Yo quiero venir | Quiero ir | Yo quiero ir"
+              explain: "О себе — инфинитив."
+      - compose:
+          title: "Чего вы хотите?"
+          skill: quiero_que
+          rule: uno_dos
+          items:
+            - q: "К вам на неделю приезжает родственник. Скажите, чего вы от него ждёте и чего хотите сами."
+              format: "Quiero que… Prefiero…"
+              words: [8, 50]
+              sentences: 3
+              checks:
+                - label: "о другом"
+                  re: "\\b(quiero|prefiero|espero|necesito|pido) que (\\w+ ){0,3}\\w+"
+                - label: "о себе"
+                  re: "\\b(quiero|prefiero|espero|necesito) \\w+(ar|er|ir)(me|te|lo|la|os)?\\b"
+              sample: "Quiero que te sientas como en casa. Prefiero que no fumes y que no toques el ordenador. Yo quiero descansar los domingos, así que espero que duermas mucho."
+              sample_ru: "Хочу, чтобы ты чувствовал себя как дома. Лучше не кури и не трогай компьютер. По воскресеньям я хочу отдыхать, так что надеюсь, ты будешь много спать."
+
+  - id: vocab_casa
+    kind: vocab
+    title: "El polvo no se quita solo"
+    goal: "назвать домашние дела и разделить их"
+    version: 2
+    allow: [plantas, "plástico", techo, mantel, secar, tareas, secas, quitar, quitas, tender, tendiendo, tiendo]
+    vocab:
+      - "🧽 quitar el polvo [кита́р эль по́льбо] — вытереть пыль {forms: [quitaste el polvo, quitar el polvo, quita, quitaba, quitabais, quitaban, quitabas, quitad, quitado, quitamos, quitan, quitando, quitaron, quitaría, quitaríais, quitaríamos, quitarían, quitarías, quitas, quitaste, quitasteis, quite, quiten, quito, quitábamos, quitáis, quité, quitó]} :: Hay que quitar el polvo. — Надо вытереть пыль."
+      - "🧺 tender la ropa [тэндэ́р ла ро́па] — развесить бельё {forms: [tiende la ropa, tendiendo la ropa, tender la ropa, tended, tendemos, tendería, tenderíais, tenderíamos, tenderían, tenderías, tendido, tendiendo, tendieron, tendimos, tendiste, tendisteis, tendió, tendéis, tendí, tendía, tendíais, tendíamos, tendían, tendías, tienda, tiendan, tiende, tienden, tiendes, tiendo]} :: Tiende la ropa en la terraza. — Развесь бельё на террасе."
+      - "🪴 regar [рэга́р] — поливать {note: \"Чередование: riego, riegas.\"} :: ¿Has regado las plantas? — Ты полил цветы?"
+      - "🏠 doméstico/a [домэ́стико, домэ́стика] — домашний, бытовой :: Las tareas domésticas no se acaban nunca. — Домашние дела никогда не кончаются."
+      - "👣 ensuciar [энсуθья́р] — пачкать :: No ensucies el suelo. — Не пачкай пол."
+      - "🟤 la mancha [ма́нча] — пятно :: La mancha no sale. — Пятно не отстирывается."
+      - "🍷 manchar [манча́р] — посадить пятно :: He manchado la camisa. — Я посадил пятно на рубашку."
+      - "🧑‍🍳 el ama de casa [а́ма дэ ка́са] — домохозяйка {note: \"El перед ударным a, но род женский: una buena ama de casa.\"} :: Mi abuela era ama de casa. — Бабушка была домохозяйкой."
+    blocks:
+      - "Братья сели составлять список. Первым пунктом Алекс вписал «отдых»."
+      - learn: ["quitar el polvo", "tender la ropa", regar, "doméstico/a"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["quitar el polvo — вытереть пыль", "tender la ropa — развесить бельё", "regar — поливать", "doméstico/a — домашний, бытовой"]
+      - learn: [ensuciar, "la mancha", manchar, "el ama de casa"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "El perro ha ___ el sofá. — Собака испачкала диван."
+              options: "ensuciado | Manchó | Riego"
+              explain: "ensuciar — пачкать."
+            - q: "Tienes una ___ de vino. — У тебя пятно от вина."
+              options: "mancha | ama de casa | tendiendo"
+              explain: "la mancha — пятно."
+            - q: "___ el mantel de café. — Он залил скатерть кофе."
+              options: "Manchó | ensuciado | Riego"
+              explain: "manchar — посадить пятно."
+            - q: "Ser ___ también es un trabajo. — Быть домохозяйкой — тоже работа."
+              options: "ama de casa | mancha | tendiendo"
+              explain: "el ama de casa — домохозяйка."
+      - dialogue:
+          id: lista
+          title: "Делим обязанности"
+          lines:
+            - "Pablo: Tú quitas el polvo y yo tiendo la ropa. | Ты вытираешь пыль, я развешиваю бельё."
+            - "Álex: ¿Y las plantas? | А цветы?"
+            - "Pablo: Quiero que las riegues los lunes. | Хочу, чтобы ты поливал их по понедельникам."
+            - "Álex: Pablo, son de plástico. | Пабло, они пластиковые."
+            - "Pablo: ¡¿Qué?! ¡Llevo tres meses regándolas! | Что?! Я их три месяца поливаю!"
+            - "Álex: Por eso hay una mancha en la pared. | Вот откуда пятно на стене."
+            - "Pablo: Eso lo ensuciaste tú. | Это ты испачкал."
+            - "Álex: Yo solo he manchado el techo. | Я испачкал только потолок."
+      - choose:
+          title: "Что решили братья?"
+          source: lista
+          skill: conducta_vocab
+          items:
+            - q: "¿Qué va a hacer Álex?"
+              options: "Quitar el polvo. | Tender la ropa. | Pintar el techo."
+              explain: "Tú quitas el polvo y yo tiendo la ropa."
+            - q: "¿Qué no sabía Pablo de las plantas?"
+              options: "No son de verdad. | Necesitan sol. | Son de Álex."
+              explain: "Pablo, son de plástico."
+            - q: "¿Qué ha manchado Álex?"
+              options: "El techo. | La pared. | La ropa."
+              explain: "Yo solo he manchado el techo."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Он развешивает бельё. Está ___ la ropa."
+              a: tendiendo
+              format: "одно слово"
+              explain: "Está tendiendo la ropa. — Он развешивает бельё."
+            - q: "Я поливаю сад по вторникам. ___ el jardín los martes."
+              a: "Riego | Yo riego"
+              format: "одно слово"
+              explain: "Riego el jardín los martes. — Я поливаю сад по вторникам."
+            - q: "Собака испачкала диван. El perro ha ___ el sofá."
+              a: ensuciado
+              format: "одно слово"
+              explain: "El perro ha ensuciado el sofá. — Собака испачкала диван."
+            - q: "Он залил скатерть кофе. ___ el mantel de café."
+              a: "Manchó"
+              format: "одно слово"
+              explain: "Manchó el mantel de café. — Он залил скатерть кофе."
+      - write:
+          title: "Что надо сделать?"
+          free: true
+          skill: conducta_vocab
+          rule: none
+          format: "инфинитив"
+          items:
+            - q: "La ropa está mojada: hay que ___."
+              a: tenderla
+              explain: "Развесить — tender."
+            - q: "Las plantas están secas: hay que ___."
+              a: regarlas
+              explain: "Полить — regar."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Las tareas domésticas no se acaban nunca."
+              options: "Домашние дела никогда не кончаются. | Домашние животные много спят. | Домашние дела — это просто."
+              explain: "Las tareas domésticas no se acaban nunca. — Домашние дела никогда не кончаются."
+              noaudio:
+                q: "Что значит «Las tareas domésticas no se acaban nunca»?"
+                options: "Домашние дела никогда не кончаются. | Домашние животные много спят. | Домашние дела — это просто."
+            - say: "Mi abuela era ama de casa."
+              options: "Бабушка была домохозяйкой. | Бабушка купила дом. | Бабушка была хозяйкой гостиницы."
+              explain: "Mi abuela era ama de casa. — Бабушка была домохозяйкой."
+              noaudio:
+                q: "Что значит «Mi abuela era ama de casa»?"
+                options: "Бабушка была домохозяйкой. | Бабушка купила дом. | Бабушка была хозяйкой гостиницы."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "La mancha no sale."
+              ru: "Пятно не отстирывается."
+
+  - id: escucha_casa
+    kind: practice
+    supplemental: true
+    title: "На слух · Домашние дела"
+    goal: "узнать на слух слова о порядке и уборке"
+    version: 2
+    allow: [mantel, el, la, a, de, en, los, hecho, mancha, quejes, tendiendo]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Ser ama de casa también es un trabajo."
+              options: "Быть домохозяйкой — тоже работа. | Я поливаю сад по вторникам. | Когда ты в последний раз вытирал пыль?"
+              explain: "Ser ama de casa también es un trabajo. — Быть домохозяйкой — тоже работа."
+              noaudio:
+                q: "Что значит «Ser ama de casa también es un trabajo»?"
+                options: "Быть домохозяйкой — тоже работа. | Я поливаю сад по вторникам. | Когда ты в последний раз вытирал пыль?"
+            - say: "Riego el jardín los martes."
+              options: "Я поливаю сад по вторникам. | Он залил скатерть кофе. | Собака испачкала диван."
+              explain: "Riego el jardín los martes. — Я поливаю сад по вторникам."
+              noaudio:
+                q: "Что значит «Riego el jardín los martes»?"
+                options: "Я поливаю сад по вторникам. | Он залил скатерть кофе. | Собака испачкала диван."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Está tendiendo la ropa."
+              q: "Está ___ la ropa."
+              a: tendiendo
+              format: "одно слово"
+              noaudio:
+                q: "Он развешивает бельё. Está ___ la ropa."
+                a: tendiendo
+                format: "одно слово"
+              explain: "Está tendiendo la ropa. — Он развешивает бельё."
+            - say: "Perdona el desorden."
+              q: "Perdona el ___."
+              a: desorden
+              format: "одно слово"
+              noaudio:
+                q: "Извини за беспорядок. Perdona el ___."
+                a: desorden
+                format: "одно слово"
+              explain: "Perdona el desorden. — Извини за беспорядок."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "El perro ha ensuciado el sofá."
+              q: "Какое слово прозвучало?"
+              options: "ensuciado | orden | mancha"
+              noaudio:
+                q: "Собака испачкала диван. El perro ha ___ el sofá."
+                options: "ensuciado | orden | mancha"
+              explain: "El perro ha ensuciado el sofá. — Собака испачкала диван."
+            - say: "Todo está en orden."
+              q: "Какое слово прозвучало?"
+              options: "orden | ensuciado | mancha"
+              noaudio:
+                q: "Всё в порядке. Todo está en ___."
+                options: "orden | ensuciado | mancha"
+              explain: "Todo está en orden. — Всё в порядке."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Es un animal doméstico."
+              options: "Это домашнее животное. | Извини за беспорядок. | Он развешивает бельё."
+              explain: "Es un animal doméstico. — Это домашнее животное."
+              noaudio:
+                q: "Что значит «Es un animal doméstico»?"
+                options: "Это домашнее животное. | Извини за беспорядок. | Он развешивает бельё."
+            - say: "No te quejes del café, lo has hecho tú."
+              options: "Не жалуйся на кофе, ты сам его сварил. | Быть домохозяйкой — тоже работа. | Когда ты в последний раз вытирал пыль?"
+              explain: "No te quejes del café, lo has hecho tú. — Не жалуйся на кофе, ты сам его сварил."
+              noaudio:
+                q: "Что значит «No te quejes del café, lo has hecho tú»?"
+                options: "Не жалуйся на кофе, ты сам его сварил. | Быть домохозяйкой — тоже работа. | Когда ты в последний раз вытирал пыль?"
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Tienes una mancha de vino."
+              q: "Tienes una ___ de vino."
+              a: mancha
+              format: "одно слово"
+              noaudio:
+                q: "У тебя пятно от вина. Tienes una ___ de vino."
+                a: mancha
+                format: "одно слово"
+              explain: "Tienes una mancha de vino. — У тебя пятно от вина."
+            - say: "Manchó el mantel de café."
+              q: "___ el mantel de café."
+              a: "Manchó"
+              format: "одно слово"
+              noaudio:
+                q: "Он залил скатерть кофе. ___ el mantel de café."
+                a: "Manchó"
+                format: "одно слово"
+              explain: "Manchó el mantel de café. — Он залил скатерть кофе."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Me gusta el orden."
+              a: "Me gusta el orden"
+              explain: "Me gusta el orden. — Я люблю порядок."
+              noaudio:
+                q: "Напишите по-испански: «Я люблю порядок»."
+                a: "Me gusta el orden"
+            - say: "¡Cállate de una vez!"
+              a: "¡Cállate de una vez!"
+              explain: "¡Cállate de una vez! — Замолчи уже наконец!"
+              noaudio:
+                q: "Напишите по-испански: «Замолчи уже наконец!»."
+                a: "¡Cállate de una vez!"
+
+  - id: dice_que
+    kind: grammar
+    title: "Mamá dice que vengas"
+    goal: "передать новость и просьбу"
+    version: 2
+    allow: [bufanda, "fotógrafo", gastes, "sonriáis", "bolígrafo", cuidado, "sonreír", "sonreíd", levantaos]
+    blocks:
+      - "Телефон Алекса разрядился, и мама звонит Пабло. Пабло — переводчик."
+      - compare:
+          id: noticia_orden
+          title: "Новость и просьба"
+          cards:
+            - head: "новость"
+              say: false
+              label: "dice que + обычная форма"
+              tone: blue
+              ex: ["Mamá dice que **viene**. — Мама говорит, что приедет.", "Dice que **compra** pan. — Говорит, что купит хлеб."]
+            - head: "просьба"
+              say: false
+              label: "dice que + subjuntivo"
+              tone: sun
+              ex: ["Mamá dice que **vengas**. — Мама говорит, чтобы ты пришёл.", "Dice que **compres** pan. — Говорит, чтобы ты купил хлеб."]
+      - note:
+          id: chto_chtoby
+          text: "По-русски разницу делают «что» и «чтобы». По-испански союз один — **que**, а разницу делает **форма глагола**."
+      - choose:
+          title: "Новость или просьба?"
+          skill: dice_que
+          rule: chto_chtoby
+          items:
+            - say: "Dice que vienes mañana."
+              options: "Новость: ты придёшь завтра. | Просьба: приходи завтра."
+              explain: "Vienes — обычная форма."
+              noaudio:
+                q: "Что значит «Dice que vienes mañana»?"
+                options: "Новость: ты придёшь завтра. | Просьба: приходи завтра."
+            - say: "Dice que vengas mañana."
+              options: "Просьба: приходи завтра. | Новость: ты придёшь завтра."
+              explain: "Vengas — subjuntivo."
+              noaudio:
+                q: "Что значит «Dice que vengas mañana»?"
+                options: "Просьба: приходи завтра. | Новость: ты придёшь завтра."
+            - say: "Dice que cierre la puerta."
+              options: "Просьба: закрой дверь. | Новость: он закрыл дверь."
+              explain: "Cierre — subjuntivo."
+              noaudio:
+                q: "Что значит «Dice que cierre la puerta»?"
+                options: "Просьба: закрой дверь. | Новость: он закрыл дверь."
+      - write:
+          title: "Передайте просьбу"
+          skill: dice_que
+          rule: noticia_orden
+          format: "одно слово"
+          items:
+            - q: "«Llámame». → Mamá dice que la (llamar) ___."
+              a: llames
+              explain: "Приказ → llames."
+              mistakes:
+                llamas: "«Llamas» — новость: «что ты звонишь». Просьба — **llames**."
+            - q: "«Come algo». → Dice que (comer) ___ algo."
+              a: comas
+              explain: "Come → que comas."
+            - q: "«No gastes tanto». → Dice que no (gastar) ___ tanto."
+              a: gastes
+              explain: "No gastes → que no gastes."
+      - table:
+          id: pedir_preguntar
+          slide: new
+          title: "Pedir и preguntar"
+          rows:
+            - ["**pedir** — просить", "Me **pide que** le ayude. / Me **pide** dinero."]
+            - ["**preguntar** — спрашивать", "Me **pregunta si** tengo tiempo. / Me **pregunta** la hora."]
+      - choose:
+          title: "Pedir или preguntar?"
+          skill: dice_que
+          rule: pedir_preguntar
+          items:
+            - q: "Álex me ___ que le preste dinero."
+              options: "pide | pregunta | dice si"
+              explain: "Просит — pide que."
+            - q: "Álex me ___ si tengo dinero."
+              options: "pregunta | pide | pide que"
+              explain: "Спрашивает — pregunta si."
+            - q: "Les ___ la cuenta."
+              options: "pedimos | preguntamos | decimos"
+              explain: "Просим счёт — pedimos."
+      - table:
+          id: cortos
+          slide: new
+          title: "Короткие приказы, которые вы услышите"
+          rows:
+            - ["¡Levanta**os**!", "Встаньте! (vosotros)"]
+            - ["¡Sonreí**d**!", "Улыбнитесь! (vosotros)"]
+            - ["¡Habl**en** más bajo!", "Говорите тише! (ustedes)"]
+            - ["¡Pása**le** tu bolígrafo!", "Передай ему свою ручку!"]
+            - ["No se preocupe.", "Не беспокойтесь. (в учебниках встречается и ¡No tenga cuidado!)"]
+      - choose:
+          title: "Кто что сказал?"
+          skill: dice_que
+          rule: cortos
+          items:
+            - say: "¡Sonreíd!"
+              options: "Фотограф друзьям. | Официант одному гостю. | Врач больному."
+              explain: "Sonreíd — vosotros."
+              noaudio:
+                q: "Что значит «¡Sonreíd!»?"
+                options: "Фотограф друзьям. | Официант одному гостю. | Врач больному."
+            - say: "¡Hablen más bajo!"
+              options: "Библиотекарь посетителям. | Мама одному сыну. | Друг другу."
+              explain: "Hablen — ustedes."
+              noaudio:
+                q: "Что значит «¡Hablen más bajo!»?"
+                options: "Библиотекарь посетителям. | Мама одному сыну. | Друг другу."
+      - write:
+          title: "Передайте приказ"
+          skill: dice_que
+          rule: cortos
+          format: "одно слово"
+          items:
+            - q: "«¡Sonreíd!» → El fotógrafo dice que (sonreír, vosotros) ___."
+              a: "sonriáis"
+              explain: "Sonreír → sonriáis."
+            - q: "«¡Levantaos!» → Dice que os ___."
+              a: "levantéis"
+              explain: "Levantarse → os levantéis."
+      - build:
+          title: "Соберите фразу"
+          skill: dice_que
+          rule: noticia_orden
+          items:
+            - es: "Mamá dice que te pongas la bufanda."
+              ru: "Мама говорит, чтобы ты надел шарф."
+              extra: [pones]
+            - es: "Me ha pedido que no se lo diga a nadie."
+              ru: "Он попросил никому этого не говорить."
+              extra: [digo]
+      - compose:
+          title: "Передай Алексу"
+          skill: dice_que
+          rule: noticia_orden
+          items:
+            - q: "Мама сказала Пабло: «Еду в субботу. Пусть Алекс помоет окна, купит рыбу и подстрижётся». Передайте это Алексу."
+              format: "Mamá dice que…"
+              words: [8, 45]
+              sentences: 2
+              checks:
+                - label: "новость о маме"
+                  re: "\\bdice que (\\w+ ){0,3}(viene|llega|va a venir|vendra|llegara)\\b"
+                - label: "просьба к Алексу"
+                  re: "\\b(laves|limpies|compres|cortes|vayas)\\b"
+              sample: "Mamá dice que viene el sábado. Dice que limpies las ventanas y que compres pescado. Y que te cortes el pelo, por favor."
+              sample_ru: "Мама говорит, что приедет в субботу. Говорит, чтобы ты помыл окна и купил рыбу. И чтобы подстригся, пожалуйста."
+
+  - id: vocab_conducta
+    kind: vocab
+    title: "Pórtate bien"
+    goal: "говорить о поведении"
+    version: 2
+    allow: [osos, despertador, perezoso, obediente, ordenado, hace, hacer]
+    vocab:
+      - "😇 portarse [порта́рсэ] — вести себя {forms: [se porta, se han portado, pórtate, portarse]} :: ¿Se porta bien tu hermano? — Твой брат хорошо себя ведёт?"
+      - "🎩 comportarse [компорта́рсэ] — вести себя (официальнее) {forms: [se comporta, comportarse, comportarte]} :: Se comporta como un niño. — Он ведёт себя как ребёнок."
+      - "📋 el comportamiento [компортамье́нто] — поведение :: Su comportamiento no es normal. — Его поведение ненормально."
+      - "📖 la conducta [конду́кта] — поведение :: Tiene mala conducta en clase. — Он плохо ведёт себя на уроках."
+      - "🙄 la mala educación [ма́ла эдукаθьо́н] — невоспитанность :: Es de mala educación gritar. — Кричать невежливо."
+      - "👂 hacer caso [аθэ́р ка́со] — слушаться, обращать внимание {forms: [hace caso, hazle caso, hacer caso, hagas caso, haces caso, hace, haced, hacemos, hacen, haces, haciendo, hacéis, hacía, hacíais, hacíamos, hacían, hacías, haga, hagan, hago, haría, haríais, haríamos, harían, harías, haz, hecho, hice, hicieron, hicimos, hiciste, hicisteis, hizo]} :: No me hace caso. — Он меня не слушает."
+      - "🫡 obedecer [обэдэθэ́р] — подчиняться, слушаться {note: \"Я слушаюсь — obedezco.\"} :: El perro obedece solo a Ana. — Собака слушается только Ану."
+      - "🦥 la pereza [пэрэ́θа] — лень :: ¡Qué pereza! — Как лень!"
+    blocks:
+      - "Мама позвонила в третий раз. Теперь — с вопросами."
+      - learn: [portarse, comportarse, "el comportamiento", "la conducta"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Los niños ___ muy bien. — Дети вели себя очень хорошо."
+              options: "se han portado | comportarse | comportamiento"
+              explain: "portarse — вести себя."
+            - q: "Hay que saber ___. — Надо уметь себя вести."
+              options: "comportarse | se han portado | conducta"
+              explain: "comportarse — вести себя (официальнее)."
+            - q: "Estudia el ___ de los osos. — Она изучает поведение медведей."
+              options: "comportamiento | conducta | comportarse"
+              explain: "el comportamiento — поведение."
+            - q: "Una ___ así no se perdona. — Такое поведение не прощают."
+              options: "conducta | se han portado | comportarse"
+              explain: "la conducta — поведение."
+      - learn: ["la mala educación", "hacer caso", obedecer, "la pereza"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["la mala educación — невоспитанность", "hacer caso — слушаться, обращать внимание", "obedecer — подчиняться, слушаться", "la pereza — лень"]
+      - dialogue:
+          id: mama
+          title: "Мама спрашивает"
+          lines:
+            - "Madre: ¿Se porta bien tu hermano? | Брат хорошо себя ведёт?"
+            - "Pablo: Se comporta como… Álex. | Он ведёт себя как… Алекс."
+            - "Madre: ¿Te hace caso? | Слушается тебя?"
+            - "Pablo: Mamá, ese chico no obedece ni al despertador. | Мама, этот парень даже будильника не слушается."
+            - "Madre: Tú eras igual. Te daba pereza hasta desayunar. | Ты был такой же. Тебе даже завтракать было лень."
+            - "Pablo: ¡Eso no es verdad! | Неправда!"
+            - "Madre: Hijo, gritar es de mala educación. | Сынок, кричать невежливо."
+            - "Pablo: Perdona, mamá. | Прости, мама."
+            - "Álex: ¡Pablo sí que obedece! | Вот Пабло — слушается!"
+      - choose:
+          title: "Что мы узнали о братьях?"
+          source: mama
+          skill: conducta_vocab
+          items:
+            - q: "¿Cómo se porta Álex?"
+              options: "No hace caso a nadie. | Obedece siempre. | Grita mucho."
+              explain: "Ese chico no obedece ni al despertador."
+            - q: "¿Cómo era Pablo de pequeño?"
+              options: "Muy perezoso. | Muy obediente. | Muy ordenado."
+              explain: "Te daba pereza hasta desayunar."
+            - q: "¿A quién obedece Pablo?"
+              options: "A su madre. | A Álex. | A nadie."
+              explain: "Perdona, mamá. — ¡Pablo sí que obedece!"
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Надо уметь себя вести. Hay que saber ___."
+              a: comportarse
+              format: "одно слово"
+              explain: "Hay que saber comportarse. — Надо уметь себя вести."
+            - q: "Она изучает поведение медведей. Estudia el ___ de los osos."
+              a: comportamiento
+              format: "одно слово"
+              explain: "Estudia el comportamiento de los osos. — Она изучает поведение медведей."
+            - q: "Он всегда слушался дедушку. Siempre ___ a su abuelo."
+              a: "obedecía"
+              format: "одно слово"
+              explain: "Siempre obedecía a su abuelo. — Он всегда слушался дедушку."
+            - q: "Мне лень готовить. Me da ___ cocinar."
+              a: pereza
+              format: "одно слово"
+              explain: "Me da pereza cocinar. — Мне лень готовить."
+      - write:
+          title: "Скажите иначе"
+          free: true
+          skill: conducta_vocab
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Come con la boca abierta: es de mala ___."
+              a: "educación"
+              explain: "Невоспитанность — mala educación."
+            - q: "No quiere hacer nada: tiene ___."
+              a: pereza
+              explain: "Лень — la pereza."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Los niños se han portado muy bien."
+              options: "Дети вели себя очень хорошо. | Дети вели себя ужасно. | Детям было очень хорошо."
+              explain: "Los niños se han portado muy bien. — Дети вели себя очень хорошо."
+              noaudio:
+                q: "Что значит «Los niños se han portado muy bien»?"
+                options: "Дети вели себя очень хорошо. | Дети вели себя ужасно. | Детям было очень хорошо."
+            - say: "Hazle caso a tu madre."
+              options: "Слушайся маму. | Мама никогда тебя не слушает. | Расскажи всё маме."
+              explain: "Hazle caso a tu madre. — Слушайся маму."
+              noaudio:
+                q: "Что значит «Hazle caso a tu madre»?"
+                options: "Слушайся маму. | Мама никогда тебя не слушает. | Расскажи всё маме."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Tiene mala conducta en clase."
+              ru: "Он плохо ведёт себя на уроках."
+
+  - id: repaso_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · кокос · желать"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [el, a, de, con, huelo, "añade", entera]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Se añade una cabeza de ajo entera."
+              options: "Добавляют целую головку чеснока. | Куриный суп с вермишелью. | Мне нужен немедленный ответ."
+              explain: "Se añade una cabeza de ajo entera. — Добавляют целую головку чеснока."
+              noaudio:
+                q: "Что значит «Se añade una cabeza de ajo entera»?"
+                options: "Добавляют целую головку чеснока. | Куриный суп с вермишелью. | Мне нужен немедленный ответ."
+            - say: "Os deseamos un feliz año."
+              options: "Желаем вам счастливого года. | Может содержать арахис. | Мне нужен немедленный ответ."
+              explain: "Os deseamos un feliz año. — Желаем вам счастливого года."
+              noaudio:
+                q: "Что значит «Os deseamos un feliz año»?"
+                options: "Желаем вам счастливого года. | Может содержать арахис. | Мне нужен немедленный ответ."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Я не ем молочное. No como ___."
+              a: "productos lácteos"
+              format: "выражение: 2 слова, начинается на «p…»"
+              explain: "No como productos lácteos. — Я не ем молочное."
+            - q: "У вас есть на что-нибудь аллергия? ¿Es usted ___ a algo?"
+              a: "alérgico"
+              format: "одно слово, начинается на «a…»"
+              explain: "¿Es usted alérgico a algo? — У вас есть на что-нибудь аллергия?"
+            - q: "Куриный суп с вермишелью. Sopa de pollo con ___."
+              a: fideos
+              format: "одно слово, начинается на «f…»"
+              explain: "Sopa de pollo con fideos. — Куриный суп с вермишелью."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Con este catarro no huelo nada."
+              ru: "С этим насморком я не чувствую запахов."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Что тебе выписал врач? ¿Qué te ___ el médico?"
+              a: "recetó | ha recetado"
+              format: "одно слово, начинается на «r…»"
+              explain: "¿Qué te recetó el médico? — Что тебе выписал врач?"
+            - q: "Мне нужен немедленный ответ. Necesito una respuesta ___."
+              a: inmediata
+              format: "одно слово, начинается на «i…»"
+              explain: "Necesito una respuesta inmediata. — Мне нужен немедленный ответ."
+            - q: "Кокос трудно открыть. El ___ es difícil de abrir."
+              a: coco
+              format: "одно слово, начинается на «c…»"
+              explain: "El coco es difícil de abrir. — Кокос трудно открыть."
+            - q: "Может содержать арахис. Puede ___ cacahuetes."
+              a: contener
+              format: "одно слово, начинается на «c…»"
+              explain: "Puede contener cacahuetes. — Может содержать арахис."
+
+  - id: notas
+    kind: reading
+    title: "La guerra de la nevera"
+    goal: "прочитать переписку на холодильнике и понять, кто победил"
+    version: 2
+    allow: [los, cubiertos, el, "champú", "champús", las, zapatillas, adulto, adultos, cumplir, tareas, la, guerra, guerras, caramelos, sorpresa, dile, "á", haga, cumplido, deja, dejar]
+    vocab:
+      - "🍕 repartir [рэпарти́р] — распределять, раздавать :: Vamos a repartir las tareas. — Давай распределим обязанности."
+      - "🏃 ¡hoy no paras! [ой но па́рас] — у тебя сегодня ни минуты покоя! :: ¡Hoy no paras! ¡Siéntate un poco! — Ты сегодня ни минуты не посидел! Присядь!"
+      - "🕊 dejar en paz [дэха́р эн паθ] — оставить в покое {forms: [déjame en paz, deja en paz, déjalo en paz, dejar en paz, déjame en paz, deja, dejaba, dejabais, dejaban, dejabas, dejad, dejado, dejamos, dejan, dejando, dejaron, dejaría, dejaríais, dejaríamos, dejarían, dejarías, dejas, dejaste, dejasteis, deje, dejen, dejo, dejábamos, dejáis, dejé, dejó]} :: ¡Déjame en paz! — Оставь меня в покое!"
+      - "🤝 la promesa [промэ́са] — обещание :: Una promesa es una promesa. — Обещание есть обещание."
+    blocks:
+      - "Братья больше не спорят вслух. Они пишут."
+      - learn: [repartir, "¡hoy no paras!", "dejar en paz", "la promesa"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs:
+            - "repartir — распределять, раздавать"
+            - "¡hoy no paras! — у тебя сегодня ни минуты покоя!"
+            - "dejar en paz — оставить в покое"
+            - "la promesa — обещание"
+      - reading:
+          id: guerra
+          title: "Notas de febrero"
+          text: |
+            **Lunes.** *Álex: quiero que laves los platos antes de salir. Gracias. P.* — *Pablo: los platos están lavados. Los cubiertos no estaban en la nota. Á.*
+
+            **Martes.** *Tenemos que **repartir** las tareas. Yo cocino y tú sacas la basura. Es fácil: la basura es lo que huele. P.* — *Huelen dos cosas. ¿Saco también tus zapatillas? Á.*
+
+            **Miércoles.** *Te prohíbo que uses mi champú. P.* — *No es champú, es para limpiar cristales. Lo pone detrás. Ahora entiendo tu pelo. Á.*
+
+            **Jueves.** *Necesito que me prestes veinte euros. Es una **promesa**: te los devuelvo mañana. Á.* — *La última promesa fue en 2019. P.*
+
+            **Viernes.** *Mamá dice que la llames. Dice también que nos comportemos como adultos. P.* — *Dile que hoy no puedo, estoy ocupado. **¡Déjame en paz!** Á.* — *¿Ocupado en qué? P.*
+
+            **Sábado.** La nota era grande y estaba escrita con tomate, en un plato. *Feliz cumpleaños, hermano. **Hoy no paras** en la oficina, así que he cocinado yo. Quiero que te sientes y que no toques nada. Los platos los lavo yo. Todos. Con cubiertos. Á.*
+          translation: |
+            Понедельник. «Алекс, хочу, чтобы ты мыл посуду перед уходом. Спасибо. П.» — «Пабло, тарелки вымыты. Про приборы в записке не было. А.»
+
+            Вторник. «Нам нужно распределить обязанности. Я готовлю, ты выносишь мусор. Это просто: мусор — то, что пахнет. П.» — «Пахнут две вещи. Кроссовки твои тоже вынести? А.»
+
+            Среда. «Запрещаю тебе пользоваться моим шампунем. П.» — «Это не шампунь, это средство для стёкол. Сзади написано. Теперь понятно, что у тебя с волосами. А.»
+
+            Четверг. «Мне нужно, чтобы ты одолжил мне двадцать евро. Обещаю: завтра верну. А.» — «Последнее обещание было в 2019-м. П.»
+
+            Пятница. «Мама говорит, чтобы ты ей позвонил. И чтобы мы вели себя как взрослые. П.» — «Скажи, что сегодня не могу, занят. Оставь меня в покое! А.» — «Чем это занят? П.»
+
+            Суббота. Записка была большая и написана кетчупом на тарелке. «С днём рождения, брат. У тебя сегодня на работе ни минуты покоя, поэтому готовил я. Хочу, чтобы ты сел и ничего не трогал. Посуду помою я. Всю. С приборами. А.»
+      - table:
+          title: "Слова к запискам"
+          rows:
+            - ["los cubiertos", "приборы"]
+            - ["el champú", "шампунь"]
+            - ["las zapatillas", "кроссовки"]
+            - ["el adulto", "взрослый"]
+            - [cumplir, "выполнять"]
+            - ["las tareas", "дела, задания"]
+            - ["la guerra", "война"]
+      - choose:
+          title: "Что было в записках?"
+          source: guerra
+          skill: quiero_que
+          items:
+            - q: "¿Qué no lavó Álex el lunes?"
+              options: "Los cubiertos. | Los platos. | Nada."
+              explain: "Los cubiertos no estaban en la nota."
+            - q: "¿Por qué tiene Pablo un pelo raro?"
+              options: "Usa un producto para cristales. | No se lava. | Álex le cortó el pelo."
+              explain: "No es champú, es para limpiar cristales."
+            - q: "¿Qué pide la madre?"
+              options: "Que Álex la llame. | Que Pablo vuelva a casa. | Dinero."
+              explain: "Mamá dice que la llames."
+            - q: "¿Por qué estaba ocupado Álex el viernes?"
+              options: "Preparaba una sorpresa. | Trabajaba en la oficina. | Buscaba dinero."
+              explain: "«¿Ocupado en qué?» — в субботу всё стало ясно."
+            - q: "¿Qué quiere Álex que haga Pablo el sábado?"
+              options: "Que se siente. | Que cocine. | Que lave los platos."
+              explain: "Quiero que te sientes y que no toques nada."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Он раздал конфеты всем. ___ los caramelos entre todos."
+              a: "Repartió"
+              format: "одно слово"
+              explain: "Repartió los caramelos entre todos. — Он раздал конфеты всем."
+            - q: "Оставь кота в покое. Deja en ___ al gato."
+              a: paz
+              format: "одно слово"
+              explain: "Deja en paz al gato. — Оставь кота в покое."
+            - q: "Он не выполнил обещание. No ha cumplido su ___."
+              a: promesa
+              format: "одно слово"
+              explain: "No ha cumplido su promesa. — Он не выполнил обещание."
+      - write:
+          title: "Передайте просьбы"
+          free: true
+          skill: dice_que
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Pablo dice que Álex (sacar) ___ la basura."
+              a: saque
+              explain: "c → qu: saque."
+            - q: "Álex pide que Pablo le (prestar) ___ dinero."
+              a: preste
+              explain: "Prestar → preste."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "¡Hoy no paras! ¡Siéntate un poco!"
+              options: "Ты сегодня ни минуты не посидел! Присядь! | Сегодня ты никуда не идёшь! | Не останавливайся, иди!"
+              explain: "¡Hoy no paras! ¡Siéntate un poco! — Ты сегодня ни минуты не посидел! Присядь!"
+              noaudio:
+                q: "Что значит «¡Hoy no paras! ¡Siéntate un poco!»?"
+                options: "Ты сегодня ни минуты не посидел! Присядь! | Сегодня ты никуда не идёшь! | Не останавливайся, иди!"
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Vamos a repartir las tareas."
+              ru: "Давай распределим обязанности."
+
+  - id: dejar_que
+    kind: grammar
+    title: "Déjame dormir"
+    goal: "разрешить, не дать и заставить"
+    version: 2
+    allow: [informe, repita, el, la, hace, hacen, hacer, haces, "hacía", "hacían", hicieron, hizo, deja, dejaba, dejaban, dejan, dejar, dejes]
+    vocab:
+      - "⌛️ hacer esperar [аθэ́р эспэра́р] — заставить ждать {forms: [hizo esperar, hecho esperar, hacer esperar, hagas esperar, hace, haced, hacemos, hacen, haces, haciendo, hacéis, hacía, hacíais, hacíamos, hacían, hacías, haga, hagan, hago, haría, haríais, haríamos, harían, harías, haz, hecho, hice, hicieron, hicimos, hiciste, hicisteis, hizo]} :: Perdona, te he hecho esperar. — Прости, я заставил тебя ждать."
+    blocks:
+      - table:
+          id: dos
+          title: "Два глагола, две модели"
+          rows:
+            - ["разрешить", "Mamá me **deja salir**.", "Mamá **deja que salga**."]
+            - ["не разрешить", "No me **deja salir**.", "No **deja que salga**."]
+            - ["заставить", "Me **hizo esperar**."]
+            - ["рассмешить, довести", "Me **hace reír**. Me **hizo llorar**."]
+      - note:
+          id: dejar
+          text: "**Dejar** — и так, и так: _me deja **salir**_ и _deja **que salga**_. **Hacer** — просто с инфинитивом: _me hizo **repetir**_ — «заставил меня повторить»."
+      - choose:
+          title: "Разрешил или заставил?"
+          skill: dejar_hacer
+          rule: dos
+          items:
+            - say: "El jefe me hizo repetir el informe."
+              options: "Начальник заставил меня переделать отчёт. | Начальник разрешил мне переделать отчёт. | Начальник переделал мой отчёт."
+              explain: "Me hizo + инфинитив — заставил."
+              noaudio:
+                q: "Что значит «El jefe me hizo repetir el informe»?"
+                options: "Начальник заставил меня переделать отчёт. | Начальник разрешил мне переделать отчёт. | Начальник переделал мой отчёт."
+            - say: "Mi hermano no me deja dormir."
+              options: "Брат не даёт мне спать. | Брат сам не спит. | Брат велит мне спать."
+              explain: "No me deja — «не даёт»."
+              noaudio:
+                q: "Что значит «Mi hermano no me deja dormir»?"
+                options: "Брат не даёт мне спать. | Брат сам не спит. | Брат велит мне спать."
+      - write:
+          title: "Выберите форму глагола"
+          skill: dejar_hacer
+          rule: dejar
+          format: "одно слово"
+          items:
+            - q: "Déjame (hablar) ___ a mí."
+              a: hablar
+              explain: "Dejar + me + инфинитив."
+            - q: "Deja que (hablar) ___ ella."
+              a: hable
+              explain: "Deja que + subjuntivo."
+            - q: "Esa película me hizo (llorar) ___."
+              a: llorar
+              explain: "Hacer + инфинитив."
+            - q: "No dejes que el niño (salir) ___ sin abrigo."
+              a: salga
+              explain: "Salgo → salga."
+      - learn: ["hacer esperar"]
+      - write:
+          title: "Впишите слово"
+          rule: none
+          items:
+            - q: "Врач заставил нас ждать два часа. El médico nos ___ dos horas."
+              a: "hizo esperar"
+              format: "выражение: 2 слова"
+              explain: "El médico nos hizo esperar dos horas. — Врач заставил нас ждать два часа."
+      - choose:
+          title: "Что подходит?"
+          skill: dejar_hacer
+          rule: dos
+          items:
+            - q: "Этот комик очень смешной."
+              options: "Me hace reír. | Me deja reír. | Me pide reír."
+              explain: "Рассмешить — hacer reír."
+            - q: "Родители разрешают ей ездить одной."
+              options: "Dejan que viaje sola. | Hacen que viaja sola. | Le piden viajar sola."
+              explain: "Разрешить — dejar que."
+      - build:
+          title: "Соберите фразу"
+          skill: dejar_hacer
+          rule: dejar
+          items:
+            - es: "Deja que te lo explique."
+              ru: "Дай мне тебе это объяснить."
+              extra: [explico]
+            - es: "Me hizo repetirlo tres veces."
+              ru: "Он заставил меня повторить это трижды."
+              extra: [repita]
+      - write:
+          title: "По-испански"
+          skill: dejar_hacer
+          rule: dos
+          format: "фраза по-испански"
+          items:
+            - q: "Дай мне поспать!"
+              a: "¡Déjame dormir! | ¡Deja que duerma! | ¡Déjame dormir un poco!"
+              explain: "Déjame + инфинитив."
+            - q: "Ты меня смешишь."
+              a: "Me haces reír | Tú me haces reír"
+              explain: "Me haces reír."
+      - compose:
+          title: "Чего вам не разрешали?"
+          skill: dejar_hacer
+          rule: dos
+          items:
+            - q: "Что вам в детстве разрешали, чего не разрешали и что заставляли делать? Три фразы."
+              format: "Mis padres no me dejaban… Me hacían…"
+              words: [8, 50]
+              sentences: 3
+              checks:
+                - label: "разрешали"
+                  re: "\\bdejaba(n)? \\w+"
+                - label: "заставляли"
+                  re: "\\b(hacia|hacian|hizo|hicieron) \\w+(ar|er|ir)\\b"
+              sample: "Mis padres no me dejaban ver la tele por la noche. Mi abuela me dejaba dormir con el perro. Mi hermano mayor me hacía lavar su bicicleta."
+              sample_ru: "Родители не разрешали мне смотреть телевизор вечером. Бабушка разрешала спать с собакой. Старший брат заставлял мыть его велосипед."
+
+  - id: vocab_exigir
+    kind: vocab
+    title: "Exijo, insisto, sugiero"
+    goal: "просить мягко и требовать твёрдо"
+    version: 2
+    allow: ["explicación", jazz, adecuado, firmar, ordeno, el, las, la, deje, insistes, insistir, "insistió", insisto, negarse, niego, obliga, obligar, trata, tratar, "traté"]
+    vocab:
+      - "🔁 insistir en [инсисти́р эн] — настаивать на {forms: [insistió en, insistes, insiste en, insisto en, insisto, insista, insistan, insiste, insisten, insistes, insistid, insistido, insistiendo, insistieron, insistimos, insistiría, insistiríais, insistiríamos, insistirían, insistirías, insististe, insististeis, insistió, insisto, insistí, insistía, insistíais, insistíamos, insistían, insistías, insistís]} :: Insistió en pagar. — Он настоял на том, чтобы заплатить."
+      - "🙅 negarse a [нэга́рсэ а] — отказываться {forms: [se niega a, me niego a, se negó a, negaba, negabais, negaban, negabas, negad, negado, negamos, negando, negaron, negaría, negaríais, negaríamos, negarían, negarías, negaste, negasteis, negué, negábamos, negáis, negó, niega, niegan, niegas, niego, niegue, nieguen]} :: Se niega a fregar. — Он отказывается мыть посуду."
+      - "✊ exigir [эксихи́р] — требовать {note: \"Я требую — exijo.\"} :: Exijo una explicación. — Я требую объяснений."
+      - "💡 sugerir [сухэри́р] — предлагать, советовать {note: \"Чередование: sugiero, sugiere.\"} :: Sugiero que cenemos antes. — Предлагаю сначала поужинать."
+      - "⛓ obligar a [облига́р а] — заставлять, обязывать {forms: [obliga a, obligaron a, obligar a, obligo a, obliga, obligaba, obligabais, obligaban, obligabas, obligad, obligado, obligamos, obligan, obligando, obligaron, obligaría, obligaríais, obligaríamos, obligarían, obligarías, obligas, obligaste, obligasteis, obligo, obligue, obliguen, obligué, obligábamos, obligáis, obligó]} :: Nadie te obliga a venir. — Никто не заставляет тебя приходить."
+      - "✅ permitir [пэрмити́р] — разрешать :: ¿Me permite una pregunta? — Разрешите вопрос?"
+      - "👔 apropiado/a [апропья́до, апропья́да] — подходящий, уместный :: Esa ropa no es apropiada para la boda. — Эта одежда не подходит для свадьбы."
+      - "🎯 tratar de [трата́р дэ] — пытаться {forms: [trata de, traté de, tratar de, trato de, trata, trataba, tratabais, trataban, tratabas, tratad, tratado, tratamos, tratan, tratando, trataron, trataría, trataríais, trataríamos, tratarían, tratarías, tratas, trataste, tratasteis, trate, traten, trato, tratábamos, tratáis, traté, trató], note: \"Ещё: tratar bien / mal — «хорошо / плохо обращаться», tratar a un enfermo — «лечить».\"} :: Trata de entenderme. — Постарайся меня понять."
+    blocks:
+      - "Дело дошло до переговоров. Посредник — Лусия. За столом три стула и пицца."
+      - learn: ["insistir en", "negarse a", exigir, sugerir]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Si ___, me quedo. — Если ты настаиваешь, останусь."
+              options: "insistes | Me niego a | sugieres"
+              explain: "insistir en — настаивать на."
+            - q: "___ contestar. — Я отказываюсь отвечать."
+              options: "Me niego a | insistes | sugieres"
+              explain: "negarse a — отказываться."
+            - q: "El jefe ___ que lleguemos a las ocho. — Начальник требует, чтобы мы приходили в восемь."
+              options: "exige | sugieres | Me niego a"
+              explain: "exigir — требовать."
+            - q: "¿Qué me ___? — Что ты мне предлагаешь?"
+              options: "sugieres | exige | Me niego a"
+              explain: "sugerir — предлагать, советовать."
+      - learn: ["obligar a", permitir, "apropiado/a", "tratar de"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["obligar a — заставлять, обязывать", "permitir — разрешать", "apropiado/a — подходящий, уместный", "tratar de — пытаться"]
+      - dialogue:
+          id: negociacion
+          title: "Переговоры"
+          lines:
+            - "Lucía: A ver, uno por uno. Pablo, ¿qué pides? | Так, по одному. Пабло, чего ты просишь?"
+            - "Pablo: Exijo que no deje ropa en la cocina. | Требую, чтобы он не оставлял одежду на кухне."
+            - "Lucía: «Exijo» no es muy apropiado. Trata de decirlo mejor. | «Требую» не очень уместно. Постарайся сказать получше."
+            - "Pablo: Sugiero que deje la ropa en su habitación. | Предлагаю, чтобы он оставлял одежду в своей комнате."
+            - "Álex: No tengo habitación. Duermo en el pasillo, con las perchas. | У меня нет комнаты. Я сплю в коридоре с вешалками."
+            - "Lucía: Pablo… | Пабло…"
+            - "Álex: Y me obliga a escuchar jazz por la mañana. | И он заставляет меня по утрам слушать джаз."
+            - "Pablo: ¡Me niego a hablar del jazz! | Я отказываюсь обсуждать джаз!"
+            - "Lucía: Insisto: come un poco de pizza, Pablo. | Я настаиваю: съешь пиццы, Пабло."
+      - choose:
+          title: "Как идут переговоры?"
+          source: negociacion
+          skill: quiero_que
+          items:
+            - q: "¿Qué le molesta a Pablo?"
+              options: "La ropa en la cocina. | El jazz. | La pizza."
+              explain: "Exijo que no deje ropa en la cocina."
+            - q: "¿Por qué no puede Álex guardar su ropa?"
+              options: "No tiene habitación. | No tiene ropa. | No quiere."
+              explain: "Duermo en el pasillo, con las perchas."
+            - q: "¿De qué no quiere hablar Pablo?"
+              options: "De la música. | De la cocina. | De Lucía."
+              explain: "¡Me niego a hablar del jazz!"
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Начальник требует, чтобы мы приходили в восемь. El jefe ___ que lleguemos a las ocho."
+              a: exige
+              format: "одно слово"
+              explain: "El jefe exige que lleguemos a las ocho. — Начальник требует, чтобы мы приходили в восемь."
+            - q: "Что ты мне предлагаешь? ¿Qué me ___?"
+              a: "sugieres | propones"
+              format: "одно слово"
+              explain: "¿Qué me sugieres? — Что ты мне предлагаешь?"
+            - q: "Здесь не разрешается курить. Aquí no se ___ fumar."
+              a: permite
+              format: "одно слово"
+              explain: "Aquí no se permite fumar. — Здесь не разрешается курить."
+            - q: "Я ищу подходящий момент. Busco el momento ___."
+              a: "apropiado | adecuado"
+              format: "одно слово"
+              explain: "Busco el momento apropiado. — Я ищу подходящий момент."
+      - write:
+          title: "Скажите мягче"
+          free: true
+          skill: quiero_que
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Exijo que vengas. → ___ que vengas. (sugerir)"
+              a: "Sugiero"
+              explain: "Sugerir → sugiero."
+            - q: "Te ordeno que pares. → Te ___ que pares. (pedir)"
+              a: pido
+              explain: "Pedir → pido."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Insistió en pagar."
+              options: "Он настоял на том, чтобы заплатить. | Он отказался платить. | Он предложил заплатить завтра."
+              explain: "Insistió en pagar. — Он настоял на том, чтобы заплатить."
+              noaudio:
+                q: "Что значит «Insistió en pagar»?"
+                options: "Он настоял на том, чтобы заплатить. | Он отказался платить. | Он предложил заплатить завтра."
+            - say: "Traté de llamarte."
+              options: "Я пытался тебе позвонить. | Я больше не буду тебе звонить. | Ты пытался мне позвонить."
+              explain: "Traté de llamarte. — Я пытался тебе позвонить."
+              noaudio:
+                q: "Что значит «Traté de llamarte»?"
+                options: "Я пытался тебе позвонить. | Я больше не буду тебе звонить. | Ты пытался мне позвонить."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Nadie te obliga a venir."
+              ru: "Никто не заставляет тебя приходить."
+
+  - id: escucha_conducta
+    kind: practice
+    supplemental: true
+    title: "На слух · Поведение и требования"
+    goal: "узнать на слух слова о поведении и просьбах"
+    version: 2
+    allow: [los, el, las, firmar, a, de, "así", caso, obliga, obligaron, "traté"]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Una conducta así no se perdona."
+              options: "Такое поведение не прощают. | Здесь не разрешается курить. | Дети вели себя очень хорошо."
+              explain: "Una conducta así no se perdona. — Такое поведение не прощают."
+              noaudio:
+                q: "Что значит «Una conducta así no se perdona»?"
+                options: "Такое поведение не прощают. | Здесь не разрешается курить. | Дети вели себя очень хорошо."
+            - say: "Traté de llamarte."
+              options: "Я пытался тебе позвонить. | Меня заставили подписать. | Я ищу подходящий момент."
+              explain: "Traté de llamarte. — Я пытался тебе позвонить."
+              noaudio:
+                q: "Что значит «Traté de llamarte»?"
+                options: "Я пытался тебе позвонить. | Меня заставили подписать. | Я ищу подходящий момент."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Los niños se han portado muy bien."
+              q: "Los niños ___ muy bien."
+              a: "se han portado"
+              format: "выражение: 3 слова"
+              noaudio:
+                q: "Дети вели себя очень хорошо. Los niños ___ muy bien."
+                a: "se han portado | se portaron"
+                format: "выражение: 3 слова"
+              explain: "Los niños se han portado muy bien. — Дети вели себя очень хорошо."
+            - say: "¡Qué mala educación!"
+              q: "¡Qué ___!"
+              a: "mala educación"
+              format: "выражение: 2 слова"
+              noaudio:
+                q: "Какая невоспитанность! ¡Qué ___!"
+                a: "mala educación"
+                format: "выражение: 2 слова"
+              explain: "¡Qué mala educación! — Какая невоспитанность!"
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "¿Qué me sugieres?"
+              q: "Какое слово прозвучало?"
+              options: "sugieres | permite | exige"
+              noaudio:
+                q: "Что ты мне предлагаешь? ¿Qué me ___?"
+                options: "sugieres | permite | exige"
+              explain: "¿Qué me sugieres? — Что ты мне предлагаешь?"
+            - say: "Me obligaron a firmar."
+              q: "Какое слово прозвучало?"
+              options: "obligaron a | Traté de | permite"
+              noaudio:
+                q: "Меня заставили подписать. Me ___ firmar."
+                options: "obligaron a | Traté de | permite"
+              explain: "Me obligaron a firmar. — Меня заставили подписать."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Aquí no se permite fumar."
+              options: "Здесь не разрешается курить. | Меня заставили подписать. | Я пытался тебе позвонить."
+              explain: "Aquí no se permite fumar. — Здесь не разрешается курить."
+              noaudio:
+                q: "Что значит «Aquí no se permite fumar»?"
+                options: "Здесь не разрешается курить. | Меня заставили подписать. | Я пытался тебе позвонить."
+            - say: "El jefe exige que lleguemos a las ocho."
+              options: "Начальник требует, чтобы мы приходили в восемь. | Такое поведение не прощают. | Здесь не разрешается курить."
+              explain: "El jefe exige que lleguemos a las ocho. — Начальник требует, чтобы мы приходили в восемь."
+              noaudio:
+                q: "Что значит «El jefe exige que lleguemos a las ocho»?"
+                options: "Начальник требует, чтобы мы приходили в восемь. | Такое поведение не прощают. | Здесь не разрешается курить."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Hazle caso a tu madre."
+              q: "___ a tu madre."
+              a: "Hazle caso"
+              format: "выражение: 2 слова"
+              noaudio:
+                q: "Слушайся маму. ___ a tu madre."
+                a: "Hazle caso"
+                format: "выражение: 2 слова"
+              explain: "Hazle caso a tu madre. — Слушайся маму."
+            - say: "Hay que saber comportarse."
+              q: "Hay que saber ___."
+              a: comportarse
+              format: "одно слово"
+              noaudio:
+                q: "Надо уметь себя вести. Hay que saber ___."
+                a: comportarse
+                format: "одно слово"
+              explain: "Hay que saber comportarse. — Надо уметь себя вести."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Nadie te obliga a venir."
+              a: "Nadie te obliga a venir"
+              explain: "Nadie te obliga a venir. — Никто не заставляет тебя приходить."
+              noaudio:
+                q: "Напишите по-испански: «Никто не заставляет тебя приходить»."
+                a: "Nadie te obliga a venir"
+            - say: "Sugiero que cenemos antes."
+              a: "Sugiero que cenemos antes"
+              explain: "Sugiero que cenemos antes. — Предлагаю сначала поужинать."
+              noaudio:
+                q: "Напишите по-испански: «Предлагаю сначала поужинать»."
+                a: "Sugiero que cenemos antes"
+
+  - id: repaso_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · лечь · вместо"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [secas, el, la, a, de, en, con, miel, deja]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Pon miel en lugar de azúcar."
+              options: "Положи мёд вместо сахара. | Хлеб с орехами и мёдом. | Кофе и булочку, пожалуйста."
+              explain: "Pon miel en lugar de azúcar. — Положи мёд вместо сахара."
+              noaudio:
+                q: "Что значит «Pon miel en lugar de azúcar»?"
+                options: "Положи мёд вместо сахара. | Хлеб с орехами и мёдом. | Кофе и булочку, пожалуйста."
+            - say: "Desayuna yogur con frutas secas."
+              options: "На завтрак она ест йогурт с сухофруктами. | Заморозь то, что останется. | Кофе и булочку, пожалуйста."
+              explain: "Desayuna yogur con frutas secas. — На завтрак она ест йогурт с сухофруктами."
+              noaudio:
+                q: "Что значит «Desayuna yogur con frutas secas»?"
+                options: "На завтрак она ест йогурт с сухофруктами. | Заморозь то, что останется. | Кофе и булочку, пожалуйста."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Я прилёг на пляже и уснул. ___ en la playa y me dormí."
+              a: "Me tumbé | Me acosté"
+              format: "выражение: 2 слова, начинается на «m…»"
+              explain: "Me tumbé en la playa y me dormí. — Я прилёг на пляже и уснул."
+            - q: "Кофе и булочку, пожалуйста. Un café y un ___, por favor."
+              a: bollo
+              format: "одно слово, начинается на «b…»"
+              explain: "Un café y un bollo, por favor. — Кофе и булочку, пожалуйста."
+            - q: "На неё напал приступ смеха. Le dio un ___ de risa."
+              a: ataque
+              format: "одно слово, начинается на «a…»"
+              explain: "Le dio un ataque de risa. — На неё напал приступ смеха."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Pan con nueces y miel."
+              ru: "Хлеб с орехами и мёдом."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Дай торту остыть. Deja ___ la tarta."
+              a: enfriar
+              format: "одно слово, начинается на «e…»"
+              explain: "Deja enfriar la tarta. — Дай торту остыть."
+            - q: "Он был без сознания две минуты. ___ dos minutos."
+              a: "Estuvo inconsciente"
+              format: "выражение: 2 слова, начинается на «e…»"
+              explain: "Estuvo inconsciente dos minutos. — Он был без сознания две минуты."
+            - q: "Вода уже кипит. El agua ya ___."
+              a: hierve
+              format: "одно слово, начинается на «h…»"
+              explain: "El agua ya hierve. — Вода уже кипит."
+            - q: "Заморозь то, что останется. ___ lo que sobra."
+              a: "Congela"
+              format: "одно слово, начинается на «c…»"
+              explain: "Congela lo que sobra. — Заморозь то, что останется."
+
+  - id: vocab_pelea
+    kind: vocab
+    title: "La gran discusión"
+    goal: "рассказать о ссоре"
+    version: 2
+    allow: [juguete, acento, burla, disculpa, castigo, el, la, burlarse, burlas, burles, echa, echar, echaron]
+    vocab:
+      - "💬 la discusión [дискусьо́н] — спор, ссора :: Tuvimos una discusión tonta. — У нас была глупая ссора."
+      - "🥊 pelearse [пэлеа́рсэ] — подраться, поссориться {forms: [se pelearon, me he peleado, se pelean, pelearse, peleaos]} :: Se pelearon por un juguete. — Они подрались из-за игрушки."
+      - "🤬 insultar [инсульта́р] — оскорблять :: No me insultes. — Не оскорбляй меня."
+      - "🗯 el insulto [инсу́льто] — оскорбление :: «Pareces mamá» no es un insulto. — «Ты как мама» — не оскорбление."
+      - "😏 burlarse de [бурла́рсэ дэ] — насмехаться над {forms: [se burlan de, te burles de, se burla de, burlarse de, burla, burlaba, burlabais, burlaban, burlabas, burlad, burlado, burlamos, burlan, burlando, burlaron, burlaría, burlaríais, burlaríamos, burlarían, burlarías, burlas, burlaste, burlasteis, burle, burlen, burlo, burlábamos, burláis, burlé, burló]} :: Se burlan de mi acento. — Они смеются над моим акцентом."
+      - "💔 ofender [офэндэ́р] — обидеть :: No quería ofenderte. — Я не хотел тебя обидеть."
+      - "👉 la culpa [ку́льпа] — вина :: No es culpa mía. — Это не моя вина."
+      - "🚪 echar de [эча́р дэ] — выгнать из {forms: [echado del, echaron de, echar de, echa, echaba, echabais, echaban, echabas, echad, echado, echamos, echan, echando, echaron, echaría, echaríais, echaríamos, echarían, echarías, echas, echaste, echasteis, eche, echen, echo, echábamos, echáis, eché, echó]} :: Me han echado del grupo. — Меня выгнали из группы."
+    blocks:
+      - "В воскресенье всё взорвалось. Причина — последний йогурт."
+      - learn: ["la discusión", pelearse, insultar, "el insulto"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["la discusión — спор, ссора", "pelearse — подраться, поссориться", "insultar — оскорблять", "el insulto — оскорбление"]
+      - learn: ["burlarse de", ofender, "la culpa", "echar de"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "No ___ tu hermano. — Не смейся над братом."
+              options: "te burles de | echaron de | culpa"
+              explain: "burlarse de — насмехаться над."
+            - q: "Tus palabras la ___. — Твои слова её обидели."
+              options: "ofendieron | insultó | Me he peleado"
+              explain: "ofender — обидеть."
+            - q: "Todos tenemos un poco de ___. — Мы все немного виноваты."
+              options: "culpa | insulto | discusión"
+              explain: "la culpa — вина."
+            - q: "Lo ___ casa. — Его выгнали из дома."
+              options: "echaron de | te burles de | insultó"
+              explain: "echar de — выгнать из."
+      - dialogue:
+          id: yogur
+          title: "Последний йогурт"
+          lines:
+            - "Pablo: ¿Quién se ha comido mi yogur? | Кто съел мой йогурт?"
+            - "Álex: No tenía tu nombre. | На нём не было твоего имени."
+            - "Pablo: ¡Sí lo tenía! | Было!"
+            - "Álex: Pone «Pablo» en todo. ¡Hasta en el gato del vecino! | У тебя на всём написано «Пабло». Даже на соседском коте!"
+            - "Pablo: ¿Te burlas de mí? | Ты надо мной смеёшься?"
+            - "Álex: No, pero vives como un viejo de ochenta años. | Нет, но ты живёшь как восьмидесятилетний старик."
+            - "Pablo: ¡Y tú como un niño de tres! | А ты как трёхлетний ребёнок!"
+            - "Álex: ¡Pues me voy! | Тогда я ухожу!"
+            - "Pablo: ¡Nadie te echa! | Никто тебя не выгоняет!"
+            - "Álex: ¡Me voy yo! | Я сам ухожу!"
+      - choose:
+          title: "Из-за чего поссорились?"
+          source: yogur
+          skill: pelea_vocab
+          items:
+            - q: "¿Cómo empezó la discusión?"
+              options: "Por un yogur. | Por el gato. | Por la edad."
+              explain: "¿Quién se ha comido mi yogur?"
+            - q: "¿Qué escribe Pablo en sus cosas?"
+              options: "Su nombre. | «Yogur». | Insultos."
+              explain: "Pone «Pablo» en todo."
+            - q: "¿Quién decide que Álex se va?"
+              options: "Álex mismo. | Pablo. | Su madre."
+              explain: "¡Me voy yo!"
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Спор длился час. La ___ duró una hora."
+              a: "discusión"
+              format: "одно слово"
+              explain: "La discusión duró una hora. — Спор длился час."
+            - q: "Я поссорился с лучшим другом. ___ con mi mejor amigo."
+              a: "Me he peleado | Me peleé"
+              format: "выражение: 3 слова"
+              explain: "Me he peleado con mi mejor amigo. — Я поссорился с лучшим другом."
+            - q: "Он оскорбил его при всех. Lo ___ delante de todos."
+              a: "insultó"
+              format: "одно слово"
+              explain: "Lo insultó delante de todos. — Он оскорбил его при всех."
+            - q: "Мы все немного виноваты. Todos tenemos un poco de ___."
+              a: culpa
+              format: "одно слово"
+              explain: "Todos tenemos un poco de culpa. — Мы все немного виноваты."
+      - choose:
+          title: "Обидно или нет?"
+          free: true
+          skill: pelea_vocab
+          rule: none
+          items:
+            - q: "«Vives como un viejo»."
+              options: "Es una burla. | Es una promesa. | Es una disculpa."
+              explain: "Насмешка — burlarse."
+            - q: "«No quería ofenderte»."
+              options: "Es una disculpa. | Es un insulto. | Es un castigo."
+              explain: "Извинение."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Tus palabras la ofendieron."
+              options: "Твои слова её обидели. | Её слова обидели тебя. | Она забыла твои слова."
+              explain: "Tus palabras la ofendieron. — Твои слова её обидели."
+              noaudio:
+                q: "Что значит «Tus palabras la ofendieron»?"
+                options: "Твои слова её обидели. | Её слова обидели тебя. | Она забыла твои слова."
+            - say: "Lo echaron de casa."
+              options: "Его выгнали из дома. | Он ушёл из дома сам. | Он вернулся домой."
+              explain: "Lo echaron de casa. — Его выгнали из дома."
+              noaudio:
+                q: "Что значит «Lo echaron de casa»?"
+                options: "Его выгнали из дома. | Он ушёл из дома сам. | Он вернулся домой."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "«Pareces mamá» no es un insulto."
+              ru: "«Ты как мама» — не оскорбление."
+
+  - id: vocab_perdon
+    kind: vocab
+    title: "Hacer las paces"
+    goal: "извиниться так, чтобы простили"
+    version: 2
+    allow: ["propósito", duro, jazz, suegra, retraso, paces, escalera, el, la, disculpa, castigo, hizo, tratar, trato]
+    vocab:
+      - "🙏 la disculpa [диску́льпа] — извинение {note: \"Pedir disculpas — «просить прощения».\"} :: Le debo una disculpa. — Я должен перед вами извиниться."
+      - "🫶 disculpar [дискульпа́р] — извинить :: Disculpe, ¿está libre? — Извините, свободно?"
+      - "😖 la molestia [моле́стья] — беспокойство, неудобство :: Perdone la molestia. — Простите за беспокойство."
+      - "👨‍🏫 castigar [кастига́р] — наказывать :: Me castigaron sin tele. — Меня наказали: оставили без телевизора."
+      - "🧹 el castigo [касти́го] — наказание :: ¡Qué castigo tan duro! — Какое суровое наказание!"
+      - "✋ ¡déjalo! [дэ́хало] — брось!, оставь! {forms: [déjalo]} :: ¡Déjalo, no importa! — Брось, не важно!"
+      - "🎩 tratar de tú, de usted [трата́р дэ ту дэ устэ́д] — обращаться на «ты», на «вы» {forms: [tráteme de tú, trato de usted, tratar de tú, tratar de usted, trata, trataba, tratabais, trataban, tratabas, tratad, tratado, tratamos, tratan, tratando, trataron, trataría, trataríais, trataríamos, tratarían, tratarías, tratas, trataste, tratasteis, trate, traten, trato, tratábamos, tratáis, traté, trató]} :: Tráteme de tú, por favor. — Обращайтесь ко мне на «ты», пожалуйста."
+    blocks:
+      - "Через два часа Алекс сидел на лестнице с чемоданом. Пабло вышел и сел рядом."
+      - learn: ["la disculpa", disculpar, "la molestia", castigar]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["la disculpa — извинение", "disculpar — извинить", "la molestia — беспокойство, неудобство", "castigar — наказывать"]
+      - learn: ["el castigo", "¡déjalo!", "tratar de tú, de usted"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["el castigo — наказание", "¡déjalo! — брось!, оставь!", "tratar de tú, de usted — обращаться на «ты», на «вы»"]
+      - dialogue:
+          id: escalera
+          title: "На лестнице"
+          lines:
+            - "Pablo: Te debo una disculpa. Era solo un yogur. | Я должен извиниться. Это был всего лишь йогурт."
+            - "Álex: No, déjalo. La culpa es mía. | Да брось. Это я виноват."
+            - "Pablo: Vuelve a casa. No quiero que te vayas así. | Возвращайся. Не хочу, чтобы ты уходил вот так."
+            - "Álex: ¿Y el castigo? | А наказание?"
+            - "Pablo: Una semana sin jazz. | Неделя без джаза."
+            - "Álex: ¡Eso no es un castigo! | Это же не наказание!"
+            - "Pablo: Para mí, sí. | Для меня — да."
+            - "Álex: Pablo… en la maleta está tu yogur. No me lo había comido. | Пабло… в чемодане твой йогурт. Я его не съел."
+            - "Pablo: ¿Y dónde estaba? | А где он был?"
+            - "Álex: Lo escondí para verte la cara. | Я его спрятал, чтобы посмотреть на твоё лицо."
+      - choose:
+          title: "Как помирились?"
+          source: escalera
+          skill: pelea_vocab
+          items:
+            - q: "¿Quién pide perdón primero?"
+              options: "Pablo. | Álex. | Nadie."
+              explain: "Te debo una disculpa."
+            - q: "¿Qué castigo propone Pablo?"
+              options: "Una semana sin su música. | Una semana sin yogur. | Fregar un mes."
+              explain: "Una semana sin jazz."
+            - q: "¿Dónde estaba el yogur?"
+              options: "En la maleta de Álex. | En la nevera. | En casa del vecino."
+              explain: "En la maleta está tu yogur."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Он не принял моих извинений. No aceptó mis ___."
+              a: disculpas
+              format: "одно слово"
+              explain: "No aceptó mis disculpas. — Он не принял моих извинений."
+            - q: "Извини за опоздание. ___ el retraso."
+              a: "Disculpa | Perdona"
+              format: "одно слово"
+              explain: "Disculpa el retraso. — Извини за опоздание."
+            - q: "Никакого беспокойства. No es ninguna ___."
+              a: molestia
+              format: "одно слово"
+              explain: "No es ninguna molestia. — Никакого беспокойства."
+            - q: "Не наказывай его, он не нарочно. No lo ___, no lo hizo a propósito."
+              a: castigues
+              format: "одно слово"
+              explain: "No lo castigues, no lo hizo a propósito. — Не наказывай его, он не нарочно."
+            - q: "Мыть посуду месяц — вот твоё наказание. Fregar un mes: ese es tu ___."
+              a: castigo
+              format: "одно слово"
+              explain: "Fregar un mes: ese es tu castigo. — Мыть посуду месяц — вот твоё наказание."
+      - write:
+          title: "Извинитесь"
+          free: true
+          skill: pelea_vocab
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Siento llegar tarde. Le pido ___."
+              a: "disculpas | perdón"
+              explain: "Pedir disculpas."
+            - q: "La ___ es mía: no miré la hora."
+              a: culpa
+              explain: "Моя вина — la culpa es mía."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "¡Déjalo, no importa!"
+              options: "Брось, не важно! | Оставь это на столе! | Не бросай меня!"
+              explain: "¡Déjalo, no importa! — Брось, не важно!"
+              noaudio:
+                q: "Что значит «¡Déjalo, no importa!»?"
+                options: "Брось, не важно! | Оставь это на столе! | Не бросай меня!"
+            - say: "A mi suegra la trato de usted."
+              options: "С тёщей я на «вы». | Свекровь говорит мне «вы». | Мы с тёщей на «ты»."
+              explain: "A mi suegra la trato de usted. — С тёщей я на «вы»."
+              noaudio:
+                q: "Что значит «A mi suegra la trato de usted»?"
+                options: "С тёщей я на «вы». | Свекровь говорит мне «вы». | Мы с тёщей на «ты»."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Perdone la molestia."
+              ru: "Простите за беспокойство."
+
+  - id: repaso_3
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · пот · смесь"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [el, la, a, de, en, con, huele, relajante, horno]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Se puso pálido de miedo."
+              options: "Он побледнел от страха. | Поставь смесь в духовку. | Помешай чайной ложкой."
+              explain: "Se puso pálido de miedo. — Он побледнел от страха."
+              noaudio:
+                q: "Что значит «Se puso pálido de miedo»?"
+                options: "Он побледнел от страха. | Поставь смесь в духовку. | Помешай чайной ложкой."
+            - say: "Pon la mezcla en el horno."
+              options: "Поставь смесь в духовку. | Пот тёк у него по лицу. | Чашку ставят на блюдце."
+              explain: "Pon la mezcla en el horno. — Поставь смесь в духовку."
+              noaudio:
+                q: "Что значит «Pon la mezcla en el horno»?"
+                options: "Поставь смесь в духовку. | Пот тёк у него по лицу. | Чашку ставят на блюдце."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Пот тёк у него по лицу. El ___ le caía por la cara."
+              a: sudor
+              format: "одно слово, начинается на «s…»"
+              explain: "El sudor le caía por la cara. — Пот тёк у него по лицу."
+            - q: "Помешай чайной ложкой. Remueve con la ___."
+              a: cucharilla
+              format: "одно слово, начинается на «c…»"
+              explain: "Remueve con la cucharilla. — Помешай чайной ложкой."
+            - q: "Он разделся и лёг в постель. ___ y se metió en la cama."
+              a: "Se desnudó"
+              format: "выражение: 2 слова, начинается на «s…»"
+              explain: "Se desnudó y se metió en la cama. — Он разделся и лёг в постель."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Me dieron un masaje relajante."
+              ru: "Мне сделали расслабляющий массаж."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Дом пахнет корицей. La casa ___ canela."
+              a: "huele a"
+              format: "выражение: 2 слова, начинается на «h…»"
+              explain: "La casa huele a canela. — Дом пахнет корицей."
+            - q: "Чашку ставят на блюдце. La taza va en el ___."
+              a: platillo
+              format: "одно слово, начинается на «p…»"
+              explain: "La taza va en el platillo. — Чашку ставят на блюдце."
+            - q: "Два ломтя хлеба с маслом. Dos ___ de pan con aceite."
+              a: rebanadas
+              format: "одно слово, начинается на «r…»"
+              explain: "Dos rebanadas de pan con aceite. — Два ломтя хлеба с маслом."
+            - q: "Еды останется и на завтра. ___ comida para mañana."
+              a: "Sobra"
+              format: "одно слово, начинается на «s…»"
+              explain: "Sobra comida para mañana. — Еды останется и на завтра."
+
+  - id: carta
+    kind: reading
+    title: "Querida Elena"
+    goal: "прочитать два письма в рубрику советов и ответ"
+    version: 2
+    allow:
+      - el
+      - sobre
+      - sobres
+      - los
+      - reproches
+      - enfadarse
+      - publicar
+      - harto
+      - hartos
+      - harta
+      - hartas
+      - querido
+      - queridos
+      - querida
+      - queridas
+      - ordenar
+      - adulto
+      - adultos
+      - autores
+      - "relación"
+      - "perú"
+      - "hayáis"
+      - "escribídmelo"
+      - vuestras
+      - tareas
+      - las
+      - la
+      - quite
+      - hace
+      - hacer
+      - hago
+      - hecho
+      - hizo
+      - deja
+      - enfade
+      - publico
+      - ordene
+    vocab:
+      - "👩‍🍼 la niñera / el niñero [нинье́ра, нинье́ро] — няня :: Buscamos una niñera para las tardes. — Ищем няню на вторую половину дня."
+      - "🧸 la guardería [гуардэри́а] — ясли, детский сад :: El niño va a la guardería. — Малыш ходит в ясли."
+    blocks:
+      - "Рубрика «Дорогая Елена» выходит в районной газете по средам. В эту среду пришло сразу два письма."
+      - learn: ["la niñera / el niñero", "la guardería"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["la niñera / el niñero — няня", "la guardería — ясли, детский сад"]
+      - reading:
+          id: elena
+          title: "Dos cartas y una respuesta"
+          text: |
+            **Querida Elena:** Vivo con mi hermano pequeño desde hace un mes. Le pido que ordene, y él se ríe. Le sugiero que cocine, y pide una pizza. Mi casa parece una **guardería**, y yo, la **niñera**. Quiero que se porte como un adulto, pero no quiero que se enfade y se vaya. ¿Qué hago? *Un hermano cansado*
+
+            **Querida Elena:** Vivo con mi hermano mayor desde hace un mes. Me exige que quite el polvo de los libros que no lee. No deja que abra las ventanas ni que toque su sofá. Pone su nombre en los yogures. Pero ayer me vio triste y me hizo una tortilla. Estaba quemada. Quiero que esté contento, y no sé cómo decírselo. *Un hermano harto*
+
+            **Queridos hermanos:** He recibido vuestras cartas el mismo día, con el mismo sobre y con la misma mancha de tomate. Os aconsejo tres cosas. La primera: que os leáis el uno al otro; ya está hecho, porque publico las dos. La segunda: que repartáis las tareas y no los reproches. Y la tercera: que compréis más yogures.
+
+            Discutir no es malo. Lo malo es que nadie diga: «Quiero que te quedes». Escribídmelo cuando se lo hayáis dicho. *Elena*
+          translation: |
+            Дорогая Елена! Я уже месяц живу с младшим братом. Прошу его прибраться — он смеётся. Предлагаю приготовить ужин — он заказывает пиццу. Мой дом похож на детский сад, а я — на няню. Хочу, чтобы он вёл себя как взрослый, но не хочу, чтобы он обиделся и ушёл. Что делать? Уставший брат
+
+            Дорогая Елена! Я уже месяц живу со старшим братом. Он требует, чтобы я вытирал пыль с книг, которых он не читает. Не разрешает открывать окна и трогать его диван. Подписывает йогурты своим именем. Но вчера он увидел, что мне грустно, и сделал мне омлет. Подгоревший. Я хочу, чтобы ему было хорошо, и не знаю, как ему это сказать. Брат, которому надоело
+
+            Дорогие братья! Я получила ваши письма в один день, в одинаковых конвертах и с одинаковым пятном от кетчупа. Советую три вещи. Первая: прочтите друг друга; уже сделано, потому что я печатаю оба письма. Вторая: поделите обязанности, а не упрёки. И третья: покупайте больше йогуртов.
+
+            Ссориться не страшно. Плохо, когда никто не говорит: «Я хочу, чтобы ты остался». Напишите мне, когда скажете это друг другу. Елена
+      - table:
+          title: "Слова к письмам"
+          rows:
+            - ["el sobre", "конверт"]
+            - ["los reproches", "упрёки"]
+            - [enfadarse, "обидеться, рассердиться"]
+            - [publicar, "публиковать"]
+            - ["harto/a", "сытый по горло"]
+            - ["querido/a", "дорогой"]
+            - [ordenar, "прибираться"]
+            - ["el adulto", "взрослый"]
+      - choose:
+          title: "Что вы поняли из писем?"
+          source: elena
+          skill: quiero_que
+          items:
+            - q: "¿Qué relación tienen los autores de las cartas?"
+              options: "Son hermanos y viven juntos. | Son vecinos. | No se conocen."
+              explain: "Vivo con mi hermano pequeño… Vivo con mi hermano mayor…"
+            - q: "¿Qué no le deja hacer el mayor al pequeño?"
+              options: "Abrir las ventanas. | Leer. | Pedir pizza."
+              explain: "No deja que abra las ventanas ni que toque su sofá."
+            - q: "¿Cómo supo Elena que vivían en la misma casa?"
+              options: "Por el sobre y la mancha. | Se lo dijo una vecina. | Por la dirección."
+              explain: "Con el mismo sobre y con la misma mancha de tomate."
+            - q: "¿Por qué dice Elena que el primer consejo «ya está hecho»?"
+              options: "Los dos leerán el periódico. | Ya han hablado. | Ella los ha llamado."
+              explain: "Ya está hecho, porque publico las dos."
+            - q: "¿Qué quieren los dos de verdad?"
+              options: "Seguir juntos y llevarse bien. | Vivir solos. | Que Elena les busque piso."
+              explain: "No quiero que se enfade y se vaya… Quiero que esté contento."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Моя няня была из Перу. Mi ___ era de Perú."
+              a: "niñera"
+              format: "одно слово"
+              explain: "Mi niñera era de Perú. — Моя няня была из Перу."
+            - q: "Ясли в августе закрыты. La ___ cierra en agosto."
+              a: "guardería"
+              format: "одно слово"
+              explain: "La guardería cierra en agosto. — Ясли в августе закрыты."
+      - write:
+          title: "Кто чего хочет?"
+          free: true
+          skill: quiero_que
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "El mayor quiere que su hermano (ordenar) ___ la casa."
+              a: ordene
+              explain: "Ordenar → ordene."
+            - q: "El pequeño quiere que su hermano (estar) ___ contento."
+              a: "esté"
+              explain: "Estar → esté."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Buscamos una niñera para las tardes."
+              options: "Ищем няню на вторую половину дня. | Няня ищет работу по вечерам. | Мы нашли няню на утро."
+              explain: "Buscamos una niñera para las tardes. — Ищем няню на вторую половину дня."
+              noaudio:
+                q: "Что значит «Buscamos una niñera para las tardes»?"
+                options: "Ищем няню на вторую половину дня. | Няня ищет работу по вечерам. | Мы нашли няню на утро."
+            - say: "La guardería cierra en agosto."
+              options: "Ясли в августе закрыты. | Ясли закрываются в пять. | Ясли открываются в августе."
+              explain: "La guardería cierra en agosto. — Ясли в августе закрыты."
+              noaudio:
+                q: "Что значит «La guardería cierra en agosto»?"
+                options: "Ясли в августе закрыты. | Ясли закрываются в пять. | Ясли открываются в августе."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          skill: quiero_que
+          rule: none
+          items:
+            - es: "No quiero que se enfade y se vaya."
+              ru: "Не хочу, чтобы он обиделся и ушёл."
+              extra: [va]
+
+  - id: escucha_pelea
+    kind: practice
+    supplemental: true
+    title: "На слух · Ссора и примирение"
+    goal: "узнать на слух слова о ссоре и извинениях"
+    version: 2
+    allow: [el, disculpa, castigo, "propósito", duro, retraso, a, de, con, hizo, hago, echaron]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Lo insultó delante de todos."
+              options: "Он оскорбил его при всех. | Твои слова её обидели. | Он не принял моих извинений."
+              explain: "Lo insultó delante de todos. — Он оскорбил его при всех."
+              noaudio:
+                q: "Что значит «Lo insultó delante de todos»?"
+                options: "Он оскорбил его при всех. | Твои слова её обидели. | Он не принял моих извинений."
+            - say: "No aceptó mis disculpas."
+              options: "Он не принял моих извинений. | Он оскорбил его при всех. | Не наказывай его, он не нарочно."
+              explain: "No aceptó mis disculpas. — Он не принял моих извинений."
+              noaudio:
+                q: "Что значит «No aceptó mis disculpas»?"
+                options: "Он не принял моих извинений. | Он оскорбил его при всех. | Не наказывай его, он не нарочно."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "No lo castigues, no lo hizo a propósito."
+              q: "No lo ___, no lo hizo a propósito."
+              a: castigues
+              format: "одно слово"
+              noaudio:
+                q: "Не наказывай его, он не нарочно. No lo ___, no lo hizo a propósito."
+                a: castigues
+                format: "одно слово"
+              explain: "No lo castigues, no lo hizo a propósito. — Не наказывай его, он не нарочно."
+            - say: "Déjalo, ya lo hago yo."
+              q: "___, ya lo hago yo."
+              a: "Déjalo"
+              format: "одно слово"
+              noaudio:
+                q: "Оставь, я сам сделаю. ___, ya lo hago yo."
+                a: "Déjalo | Déjalo ya"
+                format: "одно слово"
+              explain: "Déjalo, ya lo hago yo. — Оставь, я сам сделаю."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "Lo echaron de casa."
+              q: "Какое слово прозвучало?"
+              options: "echaron de | insultó | Me he peleado"
+              noaudio:
+                q: "Его выгнали из дома. Lo ___ casa."
+                options: "echaron de | insultó | Me he peleado"
+              explain: "Lo echaron de casa. — Его выгнали из дома."
+            - say: "Fregar un mes: ese es tu castigo."
+              q: "Какое слово прозвучало?"
+              options: "castigo | insulto | disculpas"
+              noaudio:
+                q: "Мыть посуду месяц — вот твоё наказание. Fregar un mes: ese es tu ___."
+                options: "castigo | insulto | disculpas"
+              explain: "Fregar un mes: ese es tu castigo. — Мыть посуду месяц — вот твоё наказание."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Me he peleado con mi mejor amigo."
+              options: "Я поссорился с лучшим другом. | Он не принял моих извинений. | Это было хуже оскорбления."
+              explain: "Me he peleado con mi mejor amigo. — Я поссорился с лучшим другом."
+              noaudio:
+                q: "Что значит «Me he peleado con mi mejor amigo»?"
+                options: "Я поссорился с лучшим другом. | Он не принял моих извинений. | Это было хуже оскорбления."
+            - say: "No es ninguna molestia."
+              options: "Никакого беспокойства. | Не смейся над братом. | Оставь, я сам сделаю."
+              explain: "No es ninguna molestia. — Никакого беспокойства."
+              noaudio:
+                q: "Что значит «No es ninguna molestia»?"
+                options: "Никакого беспокойства. | Не смейся над братом. | Оставь, я сам сделаю."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Fue peor que un insulto."
+              q: "Fue peor que un ___."
+              a: insulto
+              format: "одно слово"
+              noaudio:
+                q: "Это было хуже оскорбления. Fue peor que un ___."
+                a: insulto
+                format: "одно слово"
+              explain: "Fue peor que un insulto. — Это было хуже оскорбления."
+            - say: "Disculpa el retraso."
+              q: "___ el retraso."
+              a: "Disculpa"
+              format: "одно слово"
+              noaudio:
+                q: "Извини за опоздание. ___ el retraso."
+                a: "Disculpa | Perdona"
+                format: "одно слово"
+              explain: "Disculpa el retraso. — Извини за опоздание."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "No quería ofenderte."
+              a: "No quería ofenderte"
+              explain: "No quería ofenderte. — Я не хотел тебя обидеть."
+              noaudio:
+                q: "Напишите по-испански: «Я не хотел тебя обидеть»."
+                a: "No quería ofenderte"
+            - say: "¡Qué castigo tan duro!"
+              a: "¡Qué castigo tan duro!"
+              explain: "¡Qué castigo tan duro! — Какое суровое наказание!"
+              noaudio:
+                q: "Напишите по-испански: «Какое суровое наказание!»."
+                a: "¡Qué castigo tan duro!"
+
+  - id: escribe
+    kind: practice
+    title: "Las normas de la casa"
+    goal: "написать правила, с которыми согласятся все"
+    version: 2
+    allow: [normas, finas, plantas, queridos, bienvenidos, encuentre, saludos, permitido, los, el, las, la, quito, hacer, "hacéis", "hagáis", dejar, dejo, "dejéis", obligo, enfado]
+    blocks:
+      - "Правила работают, когда в них есть не только запреты."
+      - table:
+          id: normas
+          title: "Из чего состоят хорошие правила"
+          rows:
+            - ["просьба", "Os pido que saquéis la basura por la noche."]
+            - ["запрет", "No dejéis ropa en la cocina."]
+            - ["разрешение", "Podéis invitar a amigos los viernes."]
+            - ["причина", "Prefiero que habléis bajo: las paredes son finas."]
+            - ["шутка", "El último yogur es mío. Siempre."]
+      - choose:
+          title: "Как сказать мягче?"
+          skill: quiero_que
+          rule: normas
+          items:
+            - q: "Не кричите ночью!"
+              options: "Os pido que no gritéis por la noche. | Os obligo a no gritar. | Gritáis siempre."
+              explain: "Просьба — os pido que."
+            - q: "Помой посуду!"
+              options: "¿Te importa lavar los platos? | Exijo que laves los platos. | Lavas mal los platos."
+              explain: "Вопрос мягче приказа."
+      - write:
+          title: "Допишите правила"
+          skill: quiero_que
+          rule: normas
+          format: "форма глагола"
+          items:
+            - q: "Os pido que (apagar) ___ la luz al salir."
+              a: "apaguéis"
+              explain: "g → gu перед e."
+            - q: "Prefiero que no (fumar, vosotros) ___ en el balcón."
+              a: "fuméis"
+              explain: "Fumar → fuméis."
+      - build:
+          title: "Соберите фразу"
+          skill: quiero_que
+          rule: none
+          items:
+            - es: "Os pido que no hagáis ruido por la noche."
+              ru: "Прошу вас не шуметь ночью."
+              extra: ["hacéis"]
+      - compose:
+          title: "Ваши правила"
+          skill: [quiero_que, dejar_hacer, conducta_vocab]
+          rule: none
+          items:
+            - q: "Вы делите квартиру с двумя людьми. Напишите правила, 60–90 слов: поприветствуйте · две просьбы (os pido que, prefiero que) · один запрет · одно разрешение · кто что делает по дому · закончите шуткой или добрым словом."
+              format: "Queridos compañeros: Os pido que…"
+              words: [45, 140]
+              sentences: 5
+              checks:
+                - label: "просьбы"
+                  re: "\\b(pido|prefiero|quiero|necesito|sugiero|espero) que (\\w+ ){0,3}\\w+"
+                - label: "запрет"
+                  re: "\\b(no (os |lo |la )?\\w+(eis|ais)\\b|prohib\\w+|no se permite)"
+                - label: "разрешение"
+                  any: ["podéis", "se puede", dejo, permitido]
+                - label: "домашние дела"
+                  any: [basura, platos, polvo, ropa, limpiar, fregar, regar, cocina, "baño"]
+                - label: "конец"
+                  any: [gracias, saludos, abrazo, beso, bienvenidos]
+              sample: "Queridos compañeros: ¡Bienvenidos! Os pido que saquéis la basura por la noche y que no dejéis platos en el fregadero. Prefiero que no uséis mi taza azul: es un recuerdo. No fuméis en casa, por favor. Podéis invitar a amigos los viernes, pero no a treinta. Yo quito el polvo y riego las plantas; vosotros os repartís la cocina y el baño. Y si alguien se come mi yogur, que me lo diga: no me enfado… mucho. ¡Gracias y un abrazo!"
+              sample_ru: "Дорогие соседи! Добро пожаловать! Прошу выносить мусор вечером и не оставлять тарелки в раковине. Лучше не пользуйтесь моей синей чашкой: это память. Дома, пожалуйста, не курите. По пятницам можно приглашать друзей, но не тридцать человек. Я вытираю пыль и поливаю цветы, вы делите между собой кухню и ванную. А если кто-то съест мой йогурт, пусть скажет: я не рассержусь… сильно. Спасибо, обнимаю!"
+
+  - id: drill
+    kind: practice
+    title: "Сам или другой?"
+    goal: "выбрать между инфинитивом, обычной формой и subjuntivo"
+    version: 2
+    allow: [dile, la, a, en, hasta, digas, tenga, hace, hacer, dejar, dejes]
+    blocks:
+      - review:
+          title: "Вспомним"
+          skills: [se_pela, no_me_lo_digas, ojala]
+          n: 3
+      - choose:
+          title: "Выберите форму"
+          skill: quiero_que
+          rule: none
+          items:
+            - q: "Necesito ___ un poco. (я сам)"
+              options: "descansar | que descanse | descanso"
+              explain: "О себе — инфинитив."
+            - q: "Necesito que ___ un poco. (ты)"
+              options: "descanses | descansas | descansar"
+              explain: "О другом — subjuntivo."
+            - q: "Dice que ___ hambre. (он)"
+              options: "tiene | tenga | tener"
+              explain: "Новость — обычная форма."
+            - q: "Dice que ___ la mesa. (ты, просьба)"
+              options: "pongas | pones | poner"
+              explain: "Просьба — subjuntivo."
+      - write:
+          title: "Дополните"
+          skill: dejar_hacer
+          rule: none
+          format: "форма глагола"
+          items:
+            - q: "No me dejes (dormir) ___ hasta tarde."
+              a: dormir
+              explain: "Dejar + me + инфинитив."
+            - q: "No dejes que me (dormir) ___ en clase."
+              a: duerma
+              explain: "Dejar que + subjuntivo."
+            - q: "Mi vecino me hace (reír) ___."
+              a: "reír"
+              explain: "Hacer + инфинитив."
+      - choose:
+          title: "Pedir или preguntar?"
+          skill: dice_que
+          rule: none
+          items:
+            - q: "Le voy a ___ que nos ayude."
+              options: "pedir | preguntar | decir si"
+              explain: "Просьба — pedir que."
+            - q: "Le voy a ___ si puede ayudarnos."
+              options: "preguntar | pedir | decir"
+              explain: "Вопрос — preguntar si."
+      - write:
+          title: "По-испански"
+          skill: quiero_que
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Мама хочет, чтобы мы ей позвонили."
+              a: "Mamá quiere que la llamemos | Mi madre quiere que la llamemos"
+              explain: "Quiere que + llamemos."
+            - q: "Скажи ему, чтобы он пришёл."
+              a: "Dile que venga | Dile que venga él | Dígale que venga"
+              explain: "Dile que + venga."
+      - choose:
+          title: "Послушайте"
+          skill: dice_que
+          rule: none
+          items:
+            - say: "Dice que no me preocupe."
+              options: "Он говорит, чтобы я не волновался. | Он говорит, что я не волнуюсь. | Он говорит, что сам не волнуется."
+              explain: "No me preocupe — просьба."
+              noaudio:
+                q: "Что значит «Dice que no me preocupe»?"
+                options: "Он говорит, чтобы я не волновался. | Он говорит, что я не волнуюсь. | Он говорит, что сам не волнуется."
+      - build:
+          title: "Соберите фразу"
+          skill: quiero_que
+          rule: none
+          items:
+            - es: "Prefiero que me lo digas ahora."
+              ru: "Лучше скажи мне это сейчас."
+              extra: [dices]
+
+  - id: repaso_4
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · немой · фасоль"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [el, las, la, jazz, a, de, quemado, hice]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Se ha quemado el arroz."
+              options: "Рис подгорел. | Стакан стоит вверх дном. | Всего доброго, сеньора!"
+              explain: "Se ha quemado el arroz. — Рис подгорел."
+              noaudio:
+                q: "Что значит «Se ha quemado el arroz»?"
+                options: "Рис подгорел. | Стакан стоит вверх дном. | Всего доброго, сеньора!"
+            - say: "¡Que le vaya bien, señora!"
+              options: "Всего доброго, сеньора! | К вечеру погода ухудшилась. | Стакан стоит вверх дном."
+              explain: "¡Que le vaya bien, señora! — Всего доброго, сеньора!"
+              noaudio:
+                q: "Что значит «¡Que le vaya bien, señora!»?"
+                options: "Всего доброго, сеньора! | К вечеру погода ухудшилась. | Стакан стоит вверх дном."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "К вечеру погода ухудшилась. El tiempo ___ por la tarde."
+              a: "empeoró"
+              format: "одно слово, начинается на «e…»"
+              explain: "El tiempo empeoró por la tarde. — К вечеру погода ухудшилась."
+            - q: "Он похудел на пять кило. Ha ___ cinco kilos."
+              a: adelgazado
+              format: "одно слово, начинается на «a…»"
+              explain: "Ha adelgazado cinco kilos. — Он похудел на пять кило."
+            - q: "Он вывихнул руку, играя в теннис. ___ la mano jugando al tenis."
+              a: "Se torció"
+              format: "выражение: 2 слова, начинается на «s…»"
+              explain: "Se torció la mano jugando al tenis. — Он вывихнул руку, играя в теннис."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Vimos una película muda de 1920."
+              ru: "Мы посмотрели немой фильм 1920 года."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Я сделал крем-суп из кабачка. Hice una crema de ___."
+              a: "calabacín"
+              format: "одно слово, начинается на «c…»"
+              explain: "Hice una crema de calabacín. — Я сделал крем-суп из кабачка."
+            - q: "Стручковую фасоль варят недолго. Las ___ verdes se cuecen poco."
+              a: "judías"
+              format: "одно слово, начинается на «j…»"
+              explain: "Las judías verdes se cuecen poco. — Стручковую фасоль варят недолго."
+            - q: "Стакан стоит вверх дном. El vaso está ___."
+              a: "boca abajo"
+              format: "выражение: 2 слова, начинается на «b…»"
+              explain: "El vaso está boca abajo. — Стакан стоит вверх дном."
+            - q: "Она расслабляется под джаз. ___ escuchando jazz."
+              a: "Se relaja | Descansa"
+              format: "выражение: 2 слова, начинается на «s…»"
+              explain: "Se relaja escuchando jazz. — Она расслабляется под джаз."
+
+  - id: mision
+    kind: practice
+    title: "Un compañero nuevo"
+    goal: "договориться с соседом по квартире о правилах"
+    version: 2
+    allow: [trompeta, tortuga, educada, paloma, permitido, trato, tareas, saludo, los, el, las, la, a, de, en, vale, hecho, dejado, deje, dejo, niego]
+    blocks:
+      - mission:
+          id: companero
+          title: "Новый сосед"
+          text: "К вам в квартиру въезжает Рубен. Он играет на трубе, не любит мыть посуду и держит черепаху. Договоритесь о правилах."
+      - chat:
+          id: ruben
+          title: "Рубен с чемоданами"
+          with: "Vecino"
+          skill: quiero_que
+          turns:
+            - say: "¡Hola! ¿Dónde pongo la trompeta? | Привет! Куда поставить трубу?"
+              task: "Попросите его не играть ночью. (te pido que…)"
+              write: "Te pido que no toques por la noche | Te pido que no toques de noche | Te pido que no toques la trompeta por la noche | Te pido que no la toques por la noche"
+              format: "Te pido que + no toques."
+            - say: "Bueno… ¿Y por la mañana? | Ну… А утром?"
+              build: "Prefiero que toques por la tarde."
+              ru: "Лучше играй после обеда."
+              extra: [tocas]
+            - say: "Vale. Yo no friego, te lo digo ya. | Ладно. Я посуду не мою, сразу говорю."
+              task: "Предложите поделить дела."
+              choose: "Sugiero que repartamos las tareas. | Sugiero que repartimos las tareas. | Me niego a repartir la pizza."
+              explain: "Sugiero que + repartamos."
+            - say: "Puedo sacar la basura. ¿Y mi tortuga? | Могу выносить мусор. А моя черепаха?"
+              task: "Разрешите или запретите черепаху и поставьте условие."
+              compose:
+                format: "Te dejo… pero quiero que…"
+                words: [5, 40]
+                checks:
+                  - label: "разрешение или запрет"
+                    re: "\\b(dejo|puede|puedes|permito|no quiero|vale|de acuerdo|si)\\b"
+                  - label: "условие"
+                    re: "\\b(que|pero|si) (\\w+ ){0,4}\\w+"
+                sample: "Puede quedarse, pero quiero que duerma en tu habitación."
+                sample_ru: "Она может остаться, но я хочу, чтобы она спала в твоей комнате."
+            - say: "Trato hecho. ¡Se llama Paloma y es muy educada! | Договорились. Её зовут Палома, и она очень воспитанная!"
+      - compose:
+          title: "Сообщение хозяйке квартиры"
+          free: true
+          skill: [quiero_que, dice_que]
+          rule: none
+          items:
+            - q: "Хозяйка волнуется. Напишите ей, 50–80 слов: кто въехал · о чём вы его попросили · что он говорит и о чём просит сам · что вы ему разрешили · успокойте её."
+              format: "Buenas tardes: …"
+              words: [35, 130]
+              sentences: 4
+              checks:
+                - label: "просьба к соседу"
+                  re: "\\b(pedido|pido|quiero|prefiero|dicho) que (\\w+ ){0,3}\\w+"
+                - label: "его слова"
+                  re: "\\b(dice que|pide que|me ha pedido|quiere que)\\b"
+                - label: "разрешение"
+                  any: [dejo, puede, dejado, permitido, permito]
+                - label: "успокоить"
+                  re: "\\bno se preocupe\\b|\\btodo esta\\b|\\btranquila\\b"
+              sample: "Buenas tardes: El nuevo compañero se llama Rubén y toca la trompeta. Le he pedido que no toque por la noche. Dice que está de acuerdo y que sacará la basura. También me ha pedido que le deje tener una tortuga. Le he dicho que puede, pero que duerma en su habitación. No se preocupe por los muebles: la tortuga es muy educada. Un saludo."
+              sample_ru: "Добрый день! Нового соседа зовут Рубен, он играет на трубе. Я попросил его не играть ночью. Он говорит, что согласен и будет выносить мусор. Ещё он попросил разрешить ему черепаху. Я сказал, что можно, но пусть она спит в его комнате. За мебель не волнуйтесь: черепаха очень воспитанная. Всего доброго."
+
+  - id: quiz
+    kind: quiz
+    title: "Тест: Quiero que me ayudes"
+    goal: "проверить цели темы: желание, просьба, дом, ссора"
+    version: 2
+    check: soft
+    allow: [dile, el, la, disculpa, castigo, a, de, en, digas, gritar, hace, mancha, hacer, hizo, caso, deja, dejar, negarse, niega, burlarse, burles]
+    blocks:
+      - "Это тест по теме «Quiero que me ayudes»: пятнадцать заданий."
+      - cando:
+          - "сказать, чего вы хотите от другого: quiero que vengas"
+          - "передать просьбу: dice que la llames"
+          - "разрешить и заставить: déjame dormir, me hizo esperar"
+          - "извиниться: te debo una disculpa"
+      - write:
+          title: "Диктант"
+          skill: quiero_que
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Quiero que me digas la verdad."
+              a: "Quiero que me digas la verdad"
+              explain: "Quiero que me digas la verdad. — Я хочу, чтобы ты сказал мне правду."
+              noaudio:
+                q: "Напишите по-испански: «Я хочу, чтобы ты сказал мне правду»."
+                a: "Quiero que me digas la verdad"
+      - choose:
+          title: "Послушайте"
+          rule: none
+          items:
+            - say: "Mamá dice que saques la basura."
+              options: "Мама говорит, чтобы ты вынес мусор. | Мама говорит, что вынесла мусор. | Мама говорит, что ты выносишь мусор."
+              explain: "Saques — просьба."
+              noaudio:
+                q: "Что значит «Mamá dice que saques la basura»?"
+                options: "Мама говорит, чтобы ты вынес мусор. | Мама говорит, что вынесла мусор. | Мама говорит, что ты выносишь мусор."
+              skill: dice_que
+            - say: "Se niega a pedir disculpas."
+              options: "Он отказывается извиняться. | Он согласен извиниться. | Он ждёт извинений."
+              explain: "Negarse a — отказываться."
+              noaudio:
+                q: "Что значит «Se niega a pedir disculpas»?"
+                options: "Он отказывается извиняться. | Он согласен извиниться. | Он ждёт извинений."
+              skill: pelea_vocab
+            - say: "El profesor nos hizo esperar en el pasillo."
+              options: "Учитель заставил нас ждать в коридоре. | Учитель ждал нас в коридоре. | Учитель разрешил нам выйти в коридор."
+              explain: "Hacer esperar — заставить ждать."
+              noaudio:
+                q: "Что значит «El profesor nos hizo esperar en el pasillo»?"
+                options: "Учитель заставил нас ждать в коридоре. | Учитель ждал нас в коридоре. | Учитель разрешил нам выйти в коридор."
+              skill: dejar_hacer
+      - write:
+          title: "Вставьте форму"
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Te pido que no (gritar) ___."
+              a: grites
+              explain: "Gritar → grites."
+              skill: quiero_que
+            - q: "Quiero (salir, yo) ___ un rato."
+              a: salir
+              explain: "О себе — инфинитив."
+              skill: quiero_que
+            - q: "Deja que (hablar) ___ tu hermana."
+              a: hable
+              explain: "Deja que + subjuntivo."
+              skill: dejar_hacer
+      - write:
+          title: "Скажите по-испански"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Скажи ему, чтобы он позвонил мне."
+              a: "Dile que me llame | Dígale que me llame"
+              explain: "Dile que + me llame."
+              skill: dice_que
+            - q: "Это моя вина."
+              a: "Es culpa mía | La culpa es mía | Es mi culpa"
+              explain: "Culpa mía."
+              skill: pelea_vocab
+      - build:
+          title: "Соберите фразу"
+          skill: quiero_que
+          rule: none
+          items:
+            - es: "Prefiero que no se lo digas a nadie."
+              ru: "Лучше никому этого не говори."
+              extra: [dices]
+    quiz:
+      - q: "Te ___ que me ayudes."
+        options: "pido | pregunto | digo si"
+        explain: "Просьба — pedir que."
+        skill: dice_que
+      - q: "Hay ropa en el suelo y platos en la cama. ¡Qué ___!"
+        options: "desorden | orden | castigo"
+        explain: "Беспорядок."
+        skill: conducta_vocab
+      - q: "La camisa blanca tiene una ___ de vino."
+        options: "mancha | molestia | promesa"
+        explain: "Пятно."
+        skill: conducta_vocab
+      - q: "No escucha a nadie: no hace ___."
+        options: "caso | culpa | orden"
+        explain: "Hacer caso — слушаться."
+        skill: conducta_vocab
+      - q: "«No te burles de mí». Что он просит?"
+        options: "Не смеяться над ним. | Не кричать на него. | Не ждать его."
+        explain: "Burlarse de — смеяться над."
+        skill: pelea_vocab

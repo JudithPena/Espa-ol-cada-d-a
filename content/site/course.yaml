@@ -8,10 +8,12 @@ bot: Eduardo_maestro_bot
 # Имена и роли в диалогах: разрешены в любом уроке, по ним выбирается голос озвучки.
 names:
   female: [Ana, María, Lucía, Elena, Sofía, Marta, Laura, Carmen, Isabel, Paula, Clara,
-           Julia, Olga, Irina, Natalia, Rosa, Sara, Inés, Beatriz, Raquel]
+           Julia, Olga, Irina, Natalia, Rosa, Sara, Inés, Beatriz, Raquel,
+           Marina, Pilar, Teresa, Silvia, Patricia, Nuria, Alicia, Andrea, Rocío, Manuela, Valeria]
   male: [Pablo, Carlos, Javier, Diego, Juan, Daniel, Antonio, Miguel, Luis, Jorge, Alberto,
          Manuel, Iván, Sergio, Andrés, Tomás, Pedro, Álex, Hugo, Mario, Óscar, Raúl,
-         Pierre, Tom, Marco, Li]
+         Pierre, Tom, Marco, Li, Fernando, Rafael, Ramón, Enrique, Eduardo, Víctor, Nacho, Paco,
+         Gonzalo, Adrián, Rubén, Roberto, Martín, Felipe, Emilio, Vicente, Ignacio, Mateo, Ernesto, Lucas, Joaquín]
 
 roles:
   Camarero: m
@@ -26,12 +28,29 @@ roles:
   Profesor: m
   Secretaria: f
   Empleado: m
+  Jefa: f
+  Vecina: f
+  Locutora: f
+  Directora: f
+  Guía: f
+  Policía: f
+  Clienta: f
+  Doctora: f
+  Vecino: m
+  Jefe: m
+  Fontanero: m
+  Locutor: m
+  Inspector: m
+  Casero: m
+  Cliente: m
+  Periodista: m
+  Mecánico: m
   Megafonía: f
   Abuela: f
   Turista: m
 
 # Фамилии и географические названия (кроме стран — их проходят как слова).
-places: [García, López, Martínez, Ruiz, Gómez, Sánchez, Fernández, Pérez, Torres, Romero,
+places: [Lisboa, Muxía, Vigo, Santiago, Zaragoza, Murcia, Santander, Oviedo, León, Burgos, Segovia, García, López, Martínez, Ruiz, Gómez, Sánchez, Fernández, Pérez, Torres, Romero,
          Navarro, Molina, Madrid, Barcelona, Sevilla, Valencia, Granada, Málaga, Bilbao,
          Salamanca, Toledo, Córdoba, Kiev, Leópolis, Odesa, Aires, Lima, Bogotá,
          Cancún, Roma, París, Londres, Berlín, Picasso, Cervantes, Prado, Retiro, Mallorca,
@@ -41,7 +60,7 @@ places: [García, López, Martínez, Ruiz, Gómez, Sánchez, Fernández, Pérez,
 
 # Латиница, которая не является испанскими словами.
 meta_words: [Telegram, OK, emoji, CEFR, DELE, YouTube, Dreaming, Spanish,
-             pretérito, presente, indefinido, imperfecto, imperativo, condicional, internet]   # названия времён в объяснениях A2
+             pretérito, presente, indefinido, imperfecto, imperativo, condicional, subjuntivo, internet, qu, gu, gue]   # названия времён в объяснениях A2
 
 settings:
   srs:
@@ -56,6 +75,6 @@ settings:
   # Уроки, которые уходят в канал постом-статьёй (картинки, аудио и ответы внутри поста).
   # Список id уроков; all — все уроки.
   rich_posts: all
-  # Темы, открытые на основном сайте (номера тем); остальные под замком «скоро откроется».
-  # Открываем по одной, когда тема проработана. Предпросмотр (ветки claude/**) открыт целиком.
-  site_open_units: null  # null — открыты все темы
+  # Темы, открытые на основном сайте (номера тем, например [0, 1, 2]); остальные под замком «скоро откроется».
+  # null — открыты все: с 22 декабря 2026 на сайте A0–B1 целиком. Предпросмотр (ветки claude/**) открыт всегда.
+  site_open_units: null

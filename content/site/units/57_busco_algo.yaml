@@ -1,0 +1,2765 @@
+id: busco_algo
+number: 57
+level: B1
+title: "Busco un abrigo que abrigue — рынок и магазины"
+goals:
+  - "описать вещь, которую ищете"
+  - "сказать, что подходящего ничего нет"
+  - "разобраться в ткани, размере и способе оплаты"
+  - "поторговаться, вернуть покупку и рассказать историю вещи"
+
+# План B1, тема 57: subjuntivo о неизвестном предмете и отрицании (B1-8), lo que quieras, -ísimo.
+# Сюжет: блошиный рынок и торговый центр в один день. Лусия ищет платье, Том — костюм для собеседования.
+# Карта экранов: docs/site_slide_maps/57_busco_algo.md
+lessons:
+  - id: mercadillo
+    kind: dialogue
+    title: "¿Qué se le ofrece?"
+    goal: "понять, что ищут Лусия и Том"
+    version: 2
+    allow: [mago, paloma, incluida, artista, "pájaro", bolsillo, vendedora, mercadillo, ofrece]
+    vocab:
+      - "👔 la prenda [прэ́нда] — предмет одежды, вещь :: Es una prenda de invierno. — Это зимняя вещь."
+      - "🧥 abrigar [абрига́р] — греть (об одежде) :: Este jersey abriga mucho. — Этот свитер очень тёплый."
+      - "📻 anticuado/a [антикуа́до, антикуа́да] — устаревший, старомодный :: Este traje está anticuado. — Этот костюм вышел из моды."
+      - "🙋 ¿qué se le ofrece? [кэ сэ ле офрэ́θэ] — что вы желаете? {forms: [qué se le ofrece]} :: Buenos días, ¿qué se le ofrece? — Добрый день, что вы желаете?"
+    blocks:
+      - "Май, воскресенье, блошиный рынок. Лусия ищет платье на свадьбу, Том — костюм для собеседования. Послушайте."
+      - dialogue:
+          id: puesto_ropa
+          hidden: true
+          lines:
+            - "Vecina: ¿Qué se le ofrece, guapa? | Что желаешь, красавица?"
+            - "Lucía: Busco un vestido que no sea caro. | Ищу платье, но чтоб не дорогое."
+            - "Tom: Y yo, un abrigo que abrigue. | А я — пальто, которое греет."
+            - "Lucía: Tom, buscas un traje. | Том, ты ищешь костюм."
+            - "Tom: Un traje que abrigue. | Костюм, который греет."
+            - "Vecina: Tengo este. Era de un mago. | Есть вот этот. Принадлежал фокуснику."
+            - "Tom: Está un poco anticuado, ¿no? | Он немного старомодный, нет?"
+            - "Vecina: Pero es una prenda muy especial. Mire en el bolsillo. | Зато вещь особенная. Загляните в карман."
+            - "Tom: ¡Hay una paloma! | Там голубь!"
+            - "Vecina: Va incluida en el precio. | Включён в стоимость."
+      - choose:
+          title: "Что предлагают Тому?"
+          source: puesto_ropa
+          items:
+            - q: "¿Qué tipo de vestido quiere Lucía?"
+              options: "Uno barato. | Uno de invierno. | Uno especial."
+              explain: "Busco un vestido que no sea caro."
+            - q: "¿De quién era el traje?"
+              options: "De un artista. | De un novio. | De la vendedora."
+              explain: "Era de un mago."
+            - q: "¿Qué encuentra Tom en el bolsillo?"
+              options: "Un pájaro. | Dinero. | Un pañuelo."
+              explain: "¡Hay una paloma!"
+      - learn: ["la prenda", abrigar, "anticuado/a", "¿qué se le ofrece?"]
+      - match:
+          title: "Соедините пары"
+          free: true
+          rule: none
+          pairs:
+            - "la prenda — предмет одежды, вещь"
+            - "abrigar — греть (об одежде)"
+            - "anticuado/a — устаревший, старомодный"
+            - "¿qué se le ofrece? — что вы желаете?"
+      - text:
+          id: notice
+          slide: new
+          text: "Лусия говорит: _Busco un vestido que **sea** barato_. Платья ещё нет: она его только представляет. Поэтому не _es_, а **sea**. А продавщица уже держит вещь в руках: _Tengo un traje que **es** especial_."
+      - choose:
+          title: "Есть или ищем?"
+          free: true
+          rule: notice
+          items:
+            - q: "Busco un traje que abrigue."
+              options: "Костюма ещё нет. | Костюм уже у него."
+              explain: "Abrigue — искомая вещь."
+            - q: "Tengo un traje que abriga."
+              options: "Костюм уже есть. | Костюма ещё нет."
+              explain: "Abriga — известная вещь."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Я беру с собой только три вещи. Solo llevo tres ___."
+              a: prendas
+              format: "одно слово"
+              explain: "Solo llevo tres prendas. — Я беру с собой только три вещи."
+            - q: "Совсем не греет. No ___ nada."
+              a: "abriga | calienta"
+              format: "одно слово"
+              explain: "No abriga nada. — Совсем не греет."
+            - q: "Он человек старомодный. Es un hombre ___."
+              a: anticuado
+              format: "одно слово"
+              explain: "Es un hombre anticuado. — Он человек старомодный."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Buenos días, ¿qué se le ofrece?"
+              ru: "Добрый день, что вы желаете?"
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "No abriga nada."
+              options: "Совсем не греет. | Он слишком тёплый. | Он мне не нравится."
+              explain: "No abriga nada. — Совсем не греет."
+              noaudio:
+                q: "Что значит «No abriga nada»?"
+                options: "Совсем не греет. | Он слишком тёплый. | Он мне не нравится."
+            - say: "Es un hombre anticuado."
+              options: "Он человек старомодный. | Он очень молодой человек. | Эта мебель старая."
+              explain: "Es un hombre anticuado. — Он человек старомодный."
+              noaudio:
+                q: "Что значит «Es un hombre anticuado»?"
+                options: "Он человек старомодный. | Он очень молодой человек. | Эта мебель старая."
+
+  - id: busco_que
+    kind: grammar
+    title: "Busco un abrigo que abrigue"
+    goal: "описать вещь, которой пока нет"
+    version: 2
+    allow: [chino, pique, zumos, lana, seda, trompeta, idealmente]
+    blocks:
+      - compare:
+          id: tengo_busco
+          title: "Знаю и ищу"
+          cards:
+            - head: "вещь известна"
+              say: false
+              label: "обычная форма"
+              tone: blue
+              ex:
+                - "Tengo un piso que **tiene** terraza. — У меня есть квартира с террасой."
+                - "Conozco a alguien que **habla** chino. — Я знаю того, кто говорит по-китайски."
+            - head: "вещь ищем"
+              say: false
+              label: subjuntivo
+              tone: sun
+              ex:
+                - "Busco un piso que **tenga** terraza. — Ищу квартиру, где была бы терраса."
+                - "Busco a alguien que **hable** chino. — Ищу кого-нибудь, кто говорит по-китайски."
+      - table:
+          id: nada
+          slide: new
+          title: "Чего-то нет или есть ли?"
+          rows:
+            - ["no hay nada que", "**No hay nada que me guste.**", "Нет ничего, что мне бы понравилось."]
+            - ["no conozco a nadie que", "**No conozco a nadie que cante** peor.", "Не знаю никого, кто пел бы хуже."]
+            - ["¿hay algo que…?", "¿**Hay algo que no pique**?", "Есть что-нибудь неострое?"]
+      - note:
+          id: proverka
+          text: "Проверка: можно ли показать пальцем? _Вот квартира, она с террасой_ — **tiene**. Не можем, ещё ищем или такого нет — **tenga**."
+      - choose:
+          title: "Выберите форму"
+          skill: que_abrigue
+          rule: proverka
+          items:
+            - q: "Busco un hotel que ___ cerca del mar."
+              options: "esté | está | estar"
+              explain: "Ищем → esté."
+            - q: "Este es el hotel que ___ cerca del mar."
+              options: "está | esté | estar"
+              explain: "Вот он → está."
+            - q: "Necesito a alguien que ___ conducir."
+              options: "sepa | sabe | saber"
+              explain: "Ищем человека → sepa."
+      - choose:
+          title: "Нет такого"
+          skill: no_hay_que
+          rule: nada
+          items:
+            - q: "No hay nadie que lo ___."
+              options: "entienda | entiende | entender"
+              explain: "No hay nadie que → entienda."
+            - q: "No tengo nada que ___ bien con esta falda."
+              options: "quede | queda | quedar"
+              explain: "No tengo nada que → quede."
+      - write:
+          title: "Впишите форму"
+          skill: que_abrigue
+          rule: tengo_busco
+          format: "одно слово"
+          items:
+            - q: "Quiero un perro que no (comer) ___ mucho."
+              a: coma
+              explain: "Собаки ещё нет → coma."
+            - q: "Busco unos zapatos que no (ser) ___ caros."
+              a: sean
+              explain: "Son → sean."
+              mistakes:
+                son: "Туфли ещё не найдены: **sean**."
+            - q: "Aquí no hay nada que me (gustar) ___."
+              a: guste
+              explain: "No hay nada que → guste."
+            - q: "Tengo un amigo que (vivir) ___ en Lisboa."
+              a: vive
+              explain: "Друг известен → vive."
+      - text:
+          id: los_hay
+          text: "Если выбор есть, продавец скажет: _¿Hay zumos? — Sí, **los hay de pera** y de manzana_ — «есть грушевый и яблочный»."
+      - choose:
+          title: "Послушайте"
+          skill: que_abrigue
+          rule: tengo_busco
+          items:
+            - say: "Busco una maleta que no pese."
+              options: "Мне нужен лёгкий чемодан. | Мой чемодан не тяжёлый. | Чемодан слишком тяжёлый."
+              explain: "Que no pese — ищет."
+              noaudio:
+                q: "Что значит «Busco una maleta que no pese»?"
+                options: "Мне нужен лёгкий чемодан. | Мой чемодан не тяжёлый. | Чемодан слишком тяжёлый."
+            - say: "Los hay de lana y de seda."
+              options: "Есть и шерстяные, и шёлковые. | Нет ни шерсти, ни шёлка. | Они там из шерсти."
+              explain: "Los hay de… — «есть такие-то»."
+              noaudio:
+                q: "Что значит «Los hay de lana y de seda»?"
+                options: "Есть и шерстяные, и шёлковые. | Нет ни шерсти, ни шёлка. | Они там из шерсти."
+      - build:
+          title: "Соберите фразу"
+          skill: no_hay_que
+          rule: nada
+          items:
+            - es: "No conozco a nadie que baile tan mal."
+              ru: "Не знаю никого, кто танцует так плохо."
+              extra: [baila]
+            - es: "Busco un trabajo que me guste."
+              ru: "Ищу работу, которая бы мне нравилась."
+              extra: [gusta]
+      - write:
+          title: "По-испански"
+          skill: que_abrigue
+          rule: tengo_busco
+          format: "фраза по-испански"
+          items:
+            - q: "Я ищу пальто, которое было бы недорогим."
+              a: "Busco un abrigo que no sea caro | Busco un abrigo que sea barato | Busco un abrigo que no sea muy caro | Quiero un abrigo que no sea caro"
+              explain: "Que no sea caro."
+            - q: "Нет ничего, что мне нравится."
+              a: "No hay nada que me guste | No hay nada que me guste aquí"
+              explain: "No hay nada que + guste."
+      - compose:
+          title: "Идеальный сосед"
+          skill: [que_abrigue, no_hay_que]
+          rule: tengo_busco
+          items:
+            - q: "Напишите объявление: ищете соседа по квартире. Каким он должен быть? Три условия."
+              format: "Busco a alguien que…"
+              words: [8, 45]
+              sentences: 3
+              checks:
+                - label: "искомый человек"
+                  re: "\\b(busco|necesito|quiero) (\\w+ ){1,4}que\\b"
+                - label: "условия"
+                  re: "\\bque (\\w+ ){0,2}\\w*(a|e|an|en)\\b(.|\\n)*\\b(y|que|pero)\\b"
+              sample: "Busco a alguien que no fume, que sepa cocinar y que no toque la trompeta. También necesito que le gusten los gatos. Hasta ahora no he encontrado a nadie que friegue los platos."
+              sample_ru: "Ищу человека, который не курит, умеет готовить и не играет на трубе. Ещё нужно, чтобы он любил кошек. Пока не нашёл никого, кто мыл бы посуду."
+
+  - id: vocab_ropa
+    kind: vocab
+    title: "De la bata a los pantis"
+    goal: "назвать одежду, которую не видно в офисе"
+    version: 2
+    allow: [capa, bolsa, palo, herrero, "botón", lana, seda, "algodón", agujero, aire, interior, sandalias, paloma, leotardos, entrevista]
+    vocab:
+      - "🥻 la bata [ба́та] — халат :: Abrió la puerta en bata. — Он открыл дверь в халате."
+      - "🦺 el chaleco [чале́ко] — жилет :: Un chaleco de lana gris. — Серый шерстяной жилет."
+      - "🌧 el impermeable [импэрмэа́бле] — дождевик, плащ :: Coge el impermeable, llueve. — Возьми дождевик, идёт дождь."
+      - "👞 el calzado [кальθа́до] — обувь :: Tienda de calzado. — Обувной магазин."
+      - "🔨 el zapatero [θапатэ́ро] — сапожник {note: \"В исходной поговорке — herrero, «кузнец»; вариант с zapatero тоже встречается.\"} :: El zapatero me arregló las botas. — Сапожник починил мне сапоги."
+      - "🩲 los calzoncillos [кальθонθи́йос] — трусы (мужские) :: Tres calzoncillos, nueve euros. — Трое мужских трусов — девять евро."
+      - "🩲 las bragas [бра́гас] — трусы (женские) :: Unas bragas de algodón. — Хлопковые трусы."
+      - "🦵 los pantis [па́нтис] — колготки :: Se me han roto los pantis. — У меня порвались колготки."
+    blocks:
+      - "Прилавок у входа: «Всё по три евро». Лусия роется, Том держит голубя."
+      - learn: ["la bata", "el chaleco", "el impermeable", "el calzado"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["la bata — халат", "el chaleco — жилет", "el impermeable — дождевик, плащ", "el calzado — обувь"]
+      - learn: ["el zapatero", "los calzoncillos", "las bragas", "los pantis"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "En casa del ___, cuchillo de palo. — Сапожник без сапог (букв. «в доме кузнеца — деревянный нож»)."
+              options: "zapatero | bata | calzado"
+              explain: "el zapatero — сапожник."
+            - q: "Salió a la calle en ___. — Он вышел на улицу в трусах."
+              options: "calzoncillos | impermeable | bragas"
+              explain: "los calzoncillos — трусы (мужские)."
+            - q: "Las ___ están en el cajón. — Трусы в ящике."
+              options: "bragas | calzoncillos | pantis"
+              explain: "las bragas — трусы (женские)."
+            - q: "Los ___ son negros. — Колготки чёрные."
+              options: "pantis | bata | calzoncillos"
+              explain: "los pantis — колготки."
+      - dialogue:
+          id: tres_euros
+          title: "Всё по три евро"
+          lines:
+            - "Lucía: ¡Mira, una bata de seda! | Смотри, шёлковый халат!"
+            - "Tom: No puedo ir a la entrevista en bata. | Не могу же я пойти на собеседование в халате."
+            - "Lucía: ¿Y este chaleco? | А этот жилет?"
+            - "Tom: Tiene un agujero. | В нём дыра."
+            - "Vecina: Es para el aire. ¿Y calzado? Tengo unas botas de zapatero. | Это для воздуха. А обувь? Есть сапоги от сапожника."
+            - "Tom: Solo hay una. | Тут только один."
+            - "Vecina: El señor tenía una sola pierna. | У сеньора была одна нога."
+            - "Lucía: Tom, necesitas calzoncillos nuevos, no botas. | Том, тебе нужны новые трусы, а не сапоги."
+            - "Tom: ¡Lucía! ¡Está aquí la paloma! | Лусия! При голубе!"
+      - choose:
+          title: "Что нашли на прилавке?"
+          source: tres_euros
+          skill: ropa_b1
+          items:
+            - q: "¿Por qué no compra Tom el chaleco?"
+              options: "Está roto. | Es caro. | Es de mujer."
+              explain: "Tiene un agujero."
+            - q: "¿Qué problema tienen las botas?"
+              options: "Falta una. | Son pequeñas. | Están sucias."
+              explain: "Solo hay una."
+            - q: "¿Qué le aconseja Lucía a Tom?"
+              options: "Comprar ropa interior. | Llevar la bata. | Vender la paloma."
+              explain: "Necesitas calzoncillos nuevos, no botas."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "На враче белый халат. El médico lleva una ___ blanca."
+              a: bata
+              format: "одно слово"
+              explain: "El médico lleva una bata blanca. — На враче белый халат."
+            - q: "На жилете не хватает пуговицы. Le falta un botón al ___."
+              a: chaleco
+              format: "одно слово"
+              explain: "Le falta un botón al chaleco. — На жилете не хватает пуговицы."
+            - q: "Горная обувь дорогая. El ___ de montaña es caro."
+              a: calzado
+              format: "одно слово"
+              explain: "El calzado de montaña es caro. — Горная обувь дорогая."
+            - q: "Он вышел на улицу в трусах. Salió a la calle en ___."
+              a: calzoncillos
+              format: "одно слово"
+              explain: "Salió a la calle en calzoncillos. — Он вышел на улицу в трусах."
+      - write:
+          title: "Одним словом"
+          free: true
+          skill: ropa_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Los zapatos, las botas y las sandalias son ___."
+              a: calzado
+              explain: "Обувь — el calzado."
+            - q: "Me lo pongo cuando llueve: el ___."
+              a: impermeable
+              explain: "Дождевик — el impermeable."
+      - choose:
+          title: "Что это?"
+          free: true
+          skill: ropa_b1
+          rule: none
+          items:
+            - q: "la capa — в сказке её носит волшебник"
+              options: "плащ, накидка | шапка | сапог"
+              explain: "La capa — накидка без рукавов."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "El médico lleva una bata blanca."
+              options: "На враче белый халат. | Врач снял халат. | Врач купил белую рубашку."
+              explain: "El médico lleva una bata blanca. — На враче белый халат."
+              noaudio:
+                q: "Что значит «El médico lleva una bata blanca»?"
+                options: "На враче белый халат. | Врач снял халат. | Врач купил белую рубашку."
+            - say: "El zapatero me arregló las botas."
+              options: "Сапожник починил мне сапоги. | Я сам починил сапоги. | Сапожник продал мне сапоги."
+              explain: "El zapatero me arregló las botas. — Сапожник починил мне сапоги."
+              noaudio:
+                q: "Что значит «El zapatero me arregló las botas»?"
+                options: "Сапожник починил мне сапоги. | Я сам починил сапоги. | Сапожник продал мне сапоги."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Se me han roto los pantis."
+              ru: "У меня порвались колготки."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Las bragas están en el cajón."
+              ru: "Трусы в ящике."
+
+  - id: escucha_ropa
+    kind: practice
+    supplemental: true
+    title: "На слух · На рынке"
+    goal: "узнать на слух одежду и слова с рынка"
+    version: 2
+    allow: [ofrece, lana, "botón", el, la, a, de, en, los, las, llevo, un, al, solo, "están"]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Salió a la calle en calzoncillos."
+              options: "Он вышел на улицу в трусах. | Он человек старомодный. | Что вы желаете, сеньора?"
+              explain: "Salió a la calle en calzoncillos. — Он вышел на улицу в трусах."
+              noaudio:
+                q: "Что значит «Salió a la calle en calzoncillos»?"
+                options: "Он вышел на улицу в трусах. | Он человек старомодный. | Что вы желаете, сеньора?"
+            - say: "Las bragas están en el cajón."
+              options: "Трусы в ящике. | Горная обувь дорогая. | Колготки чёрные."
+              explain: "Las bragas están en el cajón. — Трусы в ящике."
+              noaudio:
+                q: "Что значит «Las bragas están en el cajón»?"
+                options: "Трусы в ящике. | Горная обувь дорогая. | Колготки чёрные."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Es un hombre anticuado."
+              q: "Es un hombre ___."
+              a: anticuado
+              format: "одно слово"
+              noaudio:
+                q: "Он человек старомодный. Es un hombre ___."
+                a: anticuado
+                format: "одно слово"
+              explain: "Es un hombre anticuado. — Он человек старомодный."
+            - say: "El calzado de montaña es caro."
+              q: "El ___ de montaña es caro."
+              a: calzado
+              format: "одно слово"
+              noaudio:
+                q: "Горная обувь дорогая. El ___ de montaña es caro."
+                a: calzado
+                format: "одно слово"
+              explain: "El calzado de montaña es caro. — Горная обувь дорогая."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "Le falta un botón al chaleco."
+              q: "Какое слово прозвучало?"
+              options: "chaleco | bragas | calzado"
+              noaudio:
+                q: "На жилете не хватает пуговицы. Le falta un botón al ___."
+                options: "chaleco | bragas | calzado"
+              explain: "Le falta un botón al chaleco. — На жилете не хватает пуговицы."
+            - say: "Mi impermeable es amarillo."
+              q: "Какое слово прозвучало?"
+              options: "impermeable | calzoncillos | anticuado"
+              noaudio:
+                q: "У меня жёлтый дождевик. Mi ___ es amarillo."
+                options: "impermeable | calzoncillos | anticuado"
+              explain: "Mi impermeable es amarillo. — У меня жёлтый дождевик."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Solo llevo tres prendas."
+              options: "Я беру с собой только три вещи. | Он человек старомодный. | Он вышел на улицу в трусах."
+              explain: "Solo llevo tres prendas. — Я беру с собой только три вещи."
+              noaudio:
+                q: "Что значит «Solo llevo tres prendas»?"
+                options: "Я беру с собой только три вещи. | Он человек старомодный. | Он вышел на улицу в трусах."
+            - say: "El médico lleva una bata blanca."
+              options: "На враче белый халат. | Он человек старомодный. | Что вы желаете, сеньора?"
+              explain: "El médico lleva una bata blanca. — На враче белый халат."
+              noaudio:
+                q: "Что значит «El médico lleva una bata blanca»?"
+                options: "На враче белый халат. | Он человек старомодный. | Что вы желаете, сеньора?"
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "No abriga nada."
+              q: "No ___ nada."
+              a: abriga
+              format: "одно слово"
+              noaudio:
+                q: "Совсем не греет. No ___ nada."
+                a: "abriga | calienta"
+                format: "одно слово"
+              explain: "No abriga nada. — Совсем не греет."
+            - say: "¿Qué se le ofrece, señora?"
+              q: "___, señora?"
+              a: "¿Qué se le ofrece"
+              format: "выражение: 4 слова"
+              noaudio:
+                q: "Что вы желаете, сеньора? ___, señora?"
+                a: "¿Qué se le ofrece | Qué desea"
+                format: "выражение: 4 слова"
+              explain: "¿Qué se le ofrece, señora? — Что вы желаете, сеньора?"
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Un chaleco de lana gris."
+              a: "Un chaleco de lana gris"
+              explain: "Un chaleco de lana gris. — Серый шерстяной жилет."
+              noaudio:
+                q: "Напишите по-испански: «Серый шерстяной жилет»."
+                a: "Un chaleco de lana gris"
+            - say: "Se me han roto los pantis."
+              a: "Se me han roto los pantis"
+              explain: "Se me han roto los pantis. — У меня порвались колготки."
+              noaudio:
+                q: "Напишите по-испански: «У меня порвались колготки»."
+                a: "Se me han roto los pantis"
+
+  - id: vocab_tela
+    kind: vocab
+    title: "¿De qué es?"
+    goal: "узнать ткань и состав"
+    version: 2
+    allow: [pica, camiseta, blusa, bolso, suave, etiqueta, rayas, oveja, vaca, planta, manolo, moderno, metros, lana, seda, "algodón"]
+    vocab:
+      - "🧵 la tela [тэ́ла] — ткань :: ¿De qué tela es? — Из какой это ткани?"
+      - "☁️ el algodón [альгодо́н] — хлопок :: Camiseta de algodón. — Футболка из хлопка."
+      - "🐑 la lana [ла́на] — шерсть :: Un jersey de lana. — Шерстяной свитер."
+      - "🎀 la seda [сэ́да] — шёлк :: Un pañuelo de seda. — Шёлковый платок."
+      - "👜 el cuero [куэ́ро] — кожа (материал) :: Un bolso de cuero. — Кожаная сумка."
+      - "🪟 transparente [транспарэ́нтэ] — прозрачный :: Una blusa casi transparente. — Почти прозрачная блузка."
+      - "🦓 rayado/a [райа́до, райа́да] — в полоску {note: \"В Испании чаще говорят de rayas; rayado — ещё и «поцарапанный».\"} :: Una camisa rayada. — Рубашка в полоску."
+      - "🏷 la composición [компосиθьо́н] — состав :: Mira la composición en la etiqueta. — Посмотри состав на этикетке."
+    blocks:
+      - "Лусия читает этикетки, как романы. Том — только цену."
+      - learn: ["la tela", "el algodón", "la lana", "la seda"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Necesito dos metros de ___. — Мне нужно два метра ткани."
+              options: "tela | algodón | lana"
+              explain: "la tela — ткань."
+            - q: "El ___ no pica. — Хлопок не колется."
+              options: "algodón | lana | tela"
+              explain: "el algodón — хлопок."
+            - q: "La ___ se lava en frío. — Шерсть стирают в холодной воде."
+              options: "lana | seda | algodón"
+              explain: "la lana — шерсть."
+            - q: "La ___ es muy suave. — Шёлк очень мягкий."
+              options: "seda | tela | lana"
+              explain: "la seda — шёлк."
+      - learn: ["el cuero", transparente, "rayado/a", "la composición"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["el cuero — кожа (материал)", "transparente — прозрачный", "rayado/a — в полоску", "la composición — состав"]
+      - dialogue:
+          id: etiqueta
+          title: "Что на этикетке"
+          lines:
+            - "Lucía: «Composición: cien por cien seda». ¡Por doce euros! | «Состав: сто процентов шёлк». За двенадцать евро!"
+            - "Tom: No creo que sea seda. | Не думаю, что это шёлк."
+            - "Lucía: ¿Tú sabes de telas? | Ты разбираешься в тканях?"
+            - "Tom: Sé leer. Aquí pone «Hecho en casa de Manolo». | Я умею читать. Тут написано: «Сделано дома у Маноло»."
+            - "Lucía: ¿Y este bolso de cuero? | А эта кожаная сумка?"
+            - "Tom: Lucía, es transparente. | Лусия, она прозрачная."
+            - "Lucía: Cuero moderno. | Современная кожа."
+            - "Tom: ¿Y la vaca? ¿También era transparente? | А корова? Тоже была прозрачная?"
+      - choose:
+          title: "Что не так с вещами?"
+          source: etiqueta
+          skill: ropa_b1
+          items:
+            - q: "¿Por qué duda Tom de la seda?"
+              options: "Es demasiado barata. | Es muy cara. | No le gusta el color."
+              explain: "Por doce euros… Hecho en casa de Manolo."
+            - q: "¿Cómo es el bolso?"
+              options: "Se ve todo lo que hay dentro. | Es de rayas. | Es de lana."
+              explain: "Es transparente."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Мне нужно два метра ткани. Necesito dos metros de ___."
+              a: tela
+              format: "одно слово"
+              explain: "Necesito dos metros de tela. — Мне нужно два метра ткани."
+            - q: "Шерсть стирают в холодной воде. La ___ se lava en frío."
+              a: lana
+              format: "одно слово"
+              explain: "La lana se lava en frío. — Шерсть стирают в холодной воде."
+            - q: "Шёлк очень мягкий. La ___ es muy suave."
+              a: seda
+              format: "одно слово"
+              explain: "La seda es muy suave. — Шёлк очень мягкий."
+            - q: "Состав: шерсть и шёлк. La ___: lana y seda."
+              a: "composición"
+              format: "одно слово"
+              explain: "La composición: lana y seda. — Состав: шерсть и шёлк."
+      - write:
+          title: "Из чего?"
+          free: true
+          skill: ropa_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Viene de la oveja y abriga: la ___."
+              a: lana
+              explain: "Шерсть — la lana."
+            - q: "Es una planta blanca y suave: el ___."
+              a: "algodón"
+              explain: "Хлопок — el algodón."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "La lana se lava en frío."
+              options: "Шерсть стирают в холодной воде. | Шерсть нельзя стирать. | Шерсть сохнет медленно."
+              explain: "La lana se lava en frío. — Шерсть стирают в холодной воде."
+              noaudio:
+                q: "Что значит «La lana se lava en frío»?"
+                options: "Шерсть стирают в холодной воде. | Шерсть нельзя стирать. | Шерсть сохнет медленно."
+            - say: "El cuero huele bien."
+              options: "Кожа приятно пахнет. | Кожаная сумка дорогая. | Кожа плохо пахнет."
+              explain: "El cuero huele bien. — Кожа приятно пахнет."
+              noaudio:
+                q: "Что значит «El cuero huele bien»?"
+                options: "Кожа приятно пахнет. | Кожаная сумка дорогая. | Кожа плохо пахнет."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Una camisa rayada."
+              ru: "Рубашка в полоску."
+
+  - id: repaso_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · грудка · отбивная"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [el, la, a, de, en, con, seca, los, paso, usa, las, tengo, un, enormes, "ópera", estoy, "está"]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Nos ponemos en marcha a las seis."
+              options: "Мы выезжаем в шесть. | Мы пошли по совету Тома. | Грудка суховата."
+              explain: "Nos ponemos en marcha a las seis. — Мы выезжаем в шесть."
+              noaudio:
+                q: "Что значит «Nos ponemos en marcha a las seis»?"
+                options: "Мы выезжаем в шесть. | Мы пошли по совету Тома. | Грудка суховата."
+            - say: "Con unas copas de más, canta ópera."
+              options: "Выпив лишнего, он поёт оперу. | Было приятно с вами познакомиться. | Удобная пересадка на автобус."
+              explain: "Con unas copas de más, canta ópera. — Выпив лишнего, он поёт оперу."
+              noaudio:
+                q: "Что значит «Con unas copas de más, canta ópera»?"
+                options: "Выпив лишнего, он поёт оперу. | Было приятно с вами познакомиться. | Удобная пересадка на автобус."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Эти отбивные огромные. Estas ___ son enormes."
+              a: chuletas
+              format: "одно слово, начинается на «c…»"
+              explain: "Estas chuletas son enormes. — Эти отбивные огромные."
+            - q: "Мы пошли по совету Тома. Fuimos por ___ de Tom."
+              a: "recomendación | consejo"
+              format: "одно слово, начинается на «r…»"
+              explain: "Fuimos por recomendación de Tom. — Мы пошли по совету Тома."
+            - q: "Я здесь проездом. Estoy aquí ___."
+              a: "de paso"
+              format: "выражение: 2 слова, начинается на «d…»"
+              explain: "Estoy aquí de paso. — Я здесь проездом."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "La pechuga está un poco seca."
+              ru: "Грудка суховата."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Было приятно с вами познакомиться. Fue un ___ conocerle."
+              a: placer
+              format: "одно слово, начинается на «p…»"
+              explain: "Fue un placer conocerle. — Было приятно с вами познакомиться."
+            - q: "Документы у меня в порядке. Tengo los papeles ___."
+              a: "en regla"
+              format: "выражение: 2 слова, начинается на «e…»"
+              explain: "Tengo los papeles en regla. — Документы у меня в порядке."
+            - q: "Настоящий повар обходится без часов. Un ___ cocinero no usa reloj."
+              a: "auténtico"
+              format: "одно слово, начинается на «a…»"
+              explain: "Un auténtico cocinero no usa reloj. — Настоящий повар обходится без часов."
+            - q: "Удобная пересадка на автобус. Hay buena ___ con el autobús."
+              a: "combinación"
+              format: "одно слово, начинается на «c…»"
+              explain: "Hay buena combinación con el autobús. — Удобная пересадка на автобус."
+
+  - id: lo_que_quieras
+    kind: grammar
+    title: "Lo que quieras"
+    goal: "предоставить выбор"
+    version: 2
+    forms: [donde]
+    allow: [quien, portal]
+    blocks:
+      - table:
+          id: quieras
+          title: "Как хочешь"
+          rows:
+            - ["lo que quieras", "что хочешь"]
+            - ["donde quieras", "где хочешь"]
+            - ["cuando quieras", "когда хочешь"]
+            - ["como quieras", "как хочешь"]
+            - ["el que quieras", "какой хочешь"]
+      - compare:
+          id: znayu_vybor
+          title: "Знаю и оставляю выбор"
+          cards:
+            - head: "я знаю что"
+              say: false
+              label: "обычная форма"
+              tone: blue
+              ex: ["Haz lo que **quieres**. — Делай то, что (я знаю) ты хочешь.", "Voy donde **vive** Ana. — Иду туда, где живёт Ана."]
+            - head: "выбирай сам"
+              say: false
+              label: subjuntivo
+              tone: sun
+              ex: ["Haz lo que **quieras**. — Делай что хочешь.", "Voy donde **digas**. — Пойду, куда скажешь."]
+      - note:
+          id: vezhlivost
+          text: "**Como quieras** может звучать и вежливо, и обиженно — решает интонация. На рынке услышите и такое: _Aquí estoy, **para lo que necesite**_ — «обращайтесь, если что понадобится»."
+      - choose:
+          title: "Что ответить?"
+          skill: lo_que_quieras
+          rule: quieras
+          items:
+            - q: "¿Qué pedimos?"
+              options: "Lo que quieras. | Cuando quieras. | Donde quieras."
+              explain: "«Что хочешь» — lo que quieras."
+            - q: "¿A qué hora quedamos?"
+              options: "Cuando quieras. | Lo que quieras. | El que quieras."
+              explain: "«Когда хочешь» — cuando quieras."
+            - q: "¿Dónde nos sentamos?"
+              options: "Donde quieras. | Como quieras. | Lo que quieras."
+              explain: "«Где хочешь» — donde quieras."
+      - choose:
+          title: "Послушайте"
+          skill: lo_que_quieras
+          rule: vezhlivost
+          items:
+            - say: "Ven cuando puedas."
+              options: "Приходи, когда сможешь. | Ты приходишь, когда можешь. | Когда ты смог прийти?"
+              explain: "Puedas — выбор за ним."
+              noaudio:
+                q: "Что значит «Ven cuando puedas»?"
+                options: "Приходи, когда сможешь. | Ты приходишь, когда можешь. | Когда ты смог прийти?"
+            - say: "Para lo que necesites, estoy aquí."
+              options: "Если что понадобится, я здесь. | Мне нужно, чтобы ты был здесь. | Здесь есть всё нужное."
+              explain: "Para lo que necesites."
+              noaudio:
+                q: "Что значит «Para lo que necesites, estoy aquí»?"
+                options: "Если что понадобится, я здесь. | Мне нужно, чтобы ты был здесь. | Здесь есть всё нужное."
+      - write:
+          title: "Впишите форму"
+          skill: lo_que_quieras
+          rule: quieras
+          format: "одно слово"
+          items:
+            - q: "Coge el que más te (gustar) ___."
+              a: guste
+              explain: "Выбор → guste."
+            - q: "Pague como (querer, usted) ___."
+              a: quiera
+              explain: "Quiere → quiera."
+            - q: "Haré lo que tú (decir) ___."
+              a: digas
+              explain: "Digo → digas."
+      - build:
+          title: "Соберите фразу"
+          skill: lo_que_quieras
+          rule: quieras
+          items:
+            - es: "Puedes venir con quien quieras."
+              ru: "Можешь прийти с кем хочешь."
+              extra: [quieres]
+            - es: "Coge lo que necesites de la nevera."
+              ru: "Возьми из холодильника, что тебе нужно."
+              extra: [necesitas]
+      - write:
+          title: "По-испански"
+          skill: lo_que_quieras
+          rule: quieras
+          format: "фраза по-испански"
+          items:
+            - q: "Делай что хочешь."
+              a: "Haz lo que quieras | Haz lo que te guste"
+              explain: "Lo que quieras."
+            - q: "Позвони мне, когда захочешь."
+              a: "Llámame cuando quieras | Cuando quieras, llámame"
+              explain: "Cuando quieras."
+      - compose:
+          title: "Хозяин квартиры"
+          skill: lo_que_quieras
+          rule: quieras
+          items:
+            - q: "К вам приехал друг, а вы уходите на работу. Разрешите ему всё: есть, спать, гулять."
+              format: "Come lo que…"
+              words: [8, 45]
+              sentences: 3
+              checks:
+                - label: "выбор за гостем"
+                  re: "\\b(lo que|cuando|donde|como|el que|todo lo que|con quien) (\\w+ )?(quieras|puedas|necesites|encuentres|digas|te guste|te apetezca)\\b"
+                - label: "ещё раз"
+                  re: "\\b(quieras|puedas|necesites|encuentres|digas|guste|apetezca)\\b(.|\\n)*\\b(quieras|puedas|necesites|encuentres|digas|guste|apetezca)\\b"
+              sample: "Come lo que encuentres en la nevera. Duerme donde quieras: en la cama, en el sofá o con el gato. Sal cuando quieras, pero vuelve antes de que cierren el portal. Y para lo que necesites, llámame."
+              sample_ru: "Ешь что найдёшь в холодильнике. Спи где хочешь: на кровати, на диване или с котом. Выходи когда хочешь, но вернись, пока не закрыли подъезд. А если что понадобится, звони."
+
+  - id: vocab_detalle
+    kind: vocab
+    title: "Me aprieta aquí"
+    goal: "сказать, что жмёт и что сломалось"
+    version: 2
+    allow: ["puño", "botón", "lápiz", ancho, ajenos, "revés", "cometió", hombros, cortina, fina]
+    vocab:
+      - "👟 calzar [кальθа́р] — носить (размер обуви) :: Calzo un cuarenta. — Я ношу сороковой размер."
+      - "😖 apretar [апрэта́р] — жать, давить; нажимать {note: \"Чередование: aprieto, aprieta.\"} :: Me aprietan los zapatos. — Мне жмут туфли."
+      - "🎗 atar [ата́р] — завязывать, привязывать :: Átate los zapatos. — Завяжи шнурки."
+      - "👟 el cordón [кордо́н] — шнурок :: Se me ha roto un cordón. — У меня порвался шнурок."
+      - "👠 el tacón [тако́н] — каблук :: Zapatos de tacón. — Туфли на каблуке."
+      - "📍 la punta [пу́нта] — носок (обуви), кончик :: Me aprietan en la punta. — Мне жмут в носке."
+      - "🤐 la cremallera / el cierre [крэмайе́ра, θье́ррэ] — молния (застёжка) {note: \"В Испании — la cremallera, в Америке — el cierre.\"} :: Se ha roto la cremallera. — Сломалась молния."
+      - "📏 la cintura [θинту́ра] — талия :: Me queda ancho de cintura. — Мне широко в талии."
+    blocks:
+      - "Примерочная — занавеска между двумя фургонами. Том застрял в пиджаке."
+      - learn: [calzar, apretar, atar, "el cordón"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["calzar — носить (размер обуви)", "apretar — жать, давить; нажимать", "atar — завязывать, привязывать", "el cordón — шнурок"]
+      - learn: ["el tacón", "la punta", "la cremallera / el cierre", "la cintura"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Se le rompió el ___. — У неё сломался каблук."
+              options: "tacón | cintura | cordones"
+              explain: "el tacón — каблук."
+            - q: "La ___ del lápiz está rota. — Кончик карандаша сломан."
+              options: "punta | cintura | cremallera"
+              explain: "la punta — носок (обуви), кончик."
+            - q: "La ___ no sube. — Молния не застёгивается."
+              options: "cremallera | tacón | cintura"
+              explain: "la cremallera / el cierre — молния (застёжка)."
+            - q: "Tiene la ___ muy fina. — У неё очень тонкая талия."
+              options: "cintura | cremallera | cordones"
+              explain: "la cintura — талия."
+      - dialogue:
+          id: cortina
+          title: "За занавеской"
+          lines:
+            - "Lucía: ¿Qué tal te queda? | Ну как, сидит?"
+            - "Tom: Me aprieta en los hombros y me sobra en la cintura. | Жмёт в плечах и болтается в талии."
+            - "Lucía: Súbete la cremallera. | Застегни молнию."
+            - "Tom: No sube. | Не застёгивается."
+            - "Vecina: ¿Qué número calza, joven? | Какой размер обуви носите, юноша?"
+            - "Tom: Un cuarenta y cinco. ¿Por qué? | Сорок пятый. А что?"
+            - "Vecina: Porque lleva los zapatos de mi marido. | А то, что на вас туфли моего мужа."
+            - "Tom: ¡Por eso me apretaban en la punta! | Вот почему они жали в носке."
+      - choose:
+          title: "Как сидит костюм?"
+          source: cortina
+          skill: ropa_b1
+          items:
+            - q: "¿Dónde le queda ancho el traje?"
+              options: "En la cintura. | En los hombros. | En los brazos."
+              explain: "Me sobra en la cintura."
+            - q: "¿Qué no funciona?"
+              options: "La cremallera. | El botón. | El tacón."
+              explain: "Súbete la cremallera. — No sube."
+            - q: "¿Qué error cometió Tom?"
+              options: "Se puso unos zapatos ajenos. | Se puso el traje al revés. | Perdió sus zapatos."
+              explain: "Lleva los zapatos de mi marido."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Какой у вас размер обуви? ¿Qué número ___?"
+              a: "calza | usa"
+              format: "одно слово"
+              explain: "¿Qué número calza? — Какой у вас размер обуви?"
+            - q: "Нажми эту кнопку. ___ este botón."
+              a: "Aprieta"
+              format: "одно слово"
+              explain: "Aprieta este botón. — Нажми эту кнопку."
+            - q: "Шнурки красные. Los ___ son rojos."
+              a: cordones
+              format: "одно слово"
+              explain: "Los cordones son rojos. — Шнурки красные."
+            - q: "У неё очень тонкая талия. Tiene la ___ muy fina."
+              a: cintura
+              format: "одно слово"
+              explain: "Tiene la cintura muy fina. — У неё очень тонкая талия."
+      - write:
+          title: "Что случилось?"
+          free: true
+          skill: ropa_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Los zapatos son pequeños: me ___."
+              a: aprietan
+              explain: "Жмут — aprietan."
+            - q: "Llevas los zapatos sin ___: te vas a caer. (atar)"
+              a: atar
+              explain: "Завязать — atar."
+      - choose:
+          title: "Что это?"
+          free: true
+          skill: ropa_b1
+          rule: none
+          items:
+            - q: "el puño de la camisa — там, где кончается рукав"
+              options: "манжета | воротник | карман"
+              explain: "El puño — ещё и «кулак»."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Ató al perro a un árbol."
+              options: "Он привязал собаку к дереву. | Собака спит под деревом. | Он искал собаку в лесу."
+              explain: "Ató al perro a un árbol. — Он привязал собаку к дереву."
+              noaudio:
+                q: "Что значит «Ató al perro a un árbol»?"
+                options: "Он привязал собаку к дереву. | Собака спит под деревом. | Он искал собаку в лесу."
+            - say: "Me aprietan en la punta."
+              options: "Мне жмут в носке. | Мне жмут в пятке. | Они мне велики."
+              explain: "Me aprietan en la punta. — Мне жмут в носке."
+              noaudio:
+                q: "Что значит «Me aprietan en la punta»?"
+                options: "Мне жмут в носке. | Мне жмут в пятке. | Они мне велики."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Se ha roto la cremallera."
+              ru: "Сломалась молния."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Se le rompió el tacón."
+              ru: "У неё сломался каблук."
+
+  - id: vocab_coser
+    kind: vocab
+    title: "Hecho a mano"
+    goal: "перешить, заказать и починить"
+    version: 2
+    allow: ["botón", forro, "máquina", arquitecto, barco, ancha, modista, bolsillos, cintura, paloma, bolso]
+    vocab:
+      - "🪡 coser [косэ́р] — шить :: Mi abuela cosía de noche. — Бабушка шила по ночам."
+      - "📐 ajustar [ахуста́р] — подгонять, ушивать :: Hay que ajustar la cintura. — Надо ушить в талии."
+      - "👕 doblar [добла́р] — складывать; подгибать; поворачивать :: Dobla las camisas. — Сложи рубашки."
+      - "✏️ diseñar [дисэнья́р] — создавать дизайн, проектировать :: Diseña zapatos. — Она придумывает обувь."
+      - "🧦 estropeado/a [эстропэа́до, эстропэа́да] — испорченный, изношенный :: El forro está estropeado. — Подкладка изношена."
+      - "📞 encargar [энкарга́р] — заказывать :: He encargado una tarta. — Я заказал торт."
+      - "📦 el pedido [пэди́до] — заказ :: Su pedido está listo. — Ваш заказ готов."
+      - "🤲 hecho a mano [э́чо а ма́но] — ручной работы {forms: [hecho a mano, hecha a mano, hechos a mano]} :: Un bolso hecho a mano. — Сумка ручной работы."
+    blocks:
+      - "У соседнего прилавка старая швейная машинка и портниха, которая слышала весь разговор."
+      - learn: [coser, ajustar, doblar, "diseñar"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "¿Sabes ___ un botón? — Ты умеешь пришивать пуговицу?"
+              options: "coser | Dobló | diseñó"
+              explain: "coser — шить."
+            - q: "Me lo ___ en un día. — Мне это ушили за день."
+              options: "ajustaron | diseñó | Dobló"
+              explain: "ajustar — подгонять, ушивать."
+            - q: "___ el papel en cuatro. — Он сложил листок вчетверо."
+              options: "Dobló | diseñó | coser"
+              explain: "doblar — складывать; подгибать; поворачивать."
+            - q: "Lo ___ un arquitecto. — Это спроектировал архитектор."
+              options: "diseñó | ajustaron | coser"
+              explain: "diseñar — создавать дизайн, проектировать."
+      - learn: ["estropeado/a", encargar, "el pedido", "hecho a mano"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["estropeado/a — испорченный, изношенный", "encargar — заказывать", "el pedido — заказ", "hecho a mano — ручной работы"]
+      - dialogue:
+          id: modista
+          title: "Портниха"
+          lines:
+            - "Señora: Joven, ese traje se puede ajustar. | Юноша, этот костюм можно подогнать."
+            - "Tom: ¿De verdad? ¿Para el martes? | Правда? Ко вторнику?"
+            - "Señora: Para el martes coso hasta un barco. | Ко вторнику я и корабль сошью."
+            - "Lucía: El forro está estropeado. | Подкладка изношена."
+            - "Señora: Pongo otro. ¿Qué hago con los bolsillos? | Поставлю другую. А с карманами что?"
+            - "Tom: Déjelos. Son de la paloma. | Оставьте. Это для голубя."
+            - "Señora: Hago de todo: diseño, coso y doblo. Todo hecho a mano. | Я делаю всё: придумываю, шью и складываю. Всё вручную."
+            - "Tom: ¿Y cómo recojo el pedido? | А как забрать заказ?"
+            - "Señora: Grite «paloma» debajo de mi ventana. | Крикните «голубь» под моим окном."
+      - choose:
+          title: "Что сделает портниха?"
+          source: modista
+          skill: ropa_b1
+          items:
+            - q: "¿Cuándo estará listo el traje?"
+              options: "El martes. | Mañana. | En verano."
+              explain: "¿Para el martes? — Para el martes coso hasta un barco."
+            - q: "¿Qué hay que cambiar dentro del traje?"
+              options: "El forro. | Los botones. | Los bolsillos."
+              explain: "El forro está estropeado. — Pongo otro."
+            - q: "¿Cómo avisará Tom de que ha llegado?"
+              options: "Gritando. | Por teléfono. | Con una carta."
+              explain: "Grite «paloma» debajo de mi ventana."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Ты умеешь пришивать пуговицу? ¿Sabes ___ un botón?"
+              a: coser
+              format: "одно слово"
+              explain: "¿Sabes coser un botón? — Ты умеешь пришивать пуговицу?"
+            - q: "Он сложил листок вчетверо. ___ el papel en cuatro."
+              a: "Dobló"
+              format: "одно слово"
+              explain: "Dobló el papel en cuatro. — Он сложил листок вчетверо."
+            - q: "Машинка сломана. La máquina está ___."
+              a: "estropeada | rota"
+              format: "одно слово"
+              explain: "La máquina está estropeada. — Машинка сломана."
+            - q: "Мой заказ не пришёл. Mi ___ no ha llegado."
+              a: pedido
+              format: "одно слово"
+              explain: "Mi pedido no ha llegado. — Мой заказ не пришёл."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Un bolso hecho a mano."
+              ru: "Сумка ручной работы."
+      - write:
+          title: "Скажите иначе"
+          free: true
+          skill: ropa_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Se me ha caído un botón: ¿me lo puedes ___?"
+              a: coser
+              explain: "Пришить — coser."
+            - q: "La chaqueta es ancha: hay que ___."
+              a: "ajustarla | ajustar"
+              explain: "Ушить — ajustar."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Dobló el papel en cuatro."
+              options: "Он сложил листок вчетверо. | Он порвал листок. | Он написал четыре письма."
+              explain: "Dobló el papel en cuatro. — Он сложил листок вчетверо."
+              noaudio:
+                q: "Что значит «Dobló el papel en cuatro»?"
+                options: "Он сложил листок вчетверо. | Он порвал листок. | Он написал четыре письма."
+            - say: "Mi pedido no ha llegado."
+              options: "Мой заказ не пришёл. | Мой заказ был слишком дорогой. | Заказ пришёл вчера."
+              explain: "Mi pedido no ha llegado. — Мой заказ не пришёл."
+              noaudio:
+                q: "Что значит «Mi pedido no ha llegado»?"
+                options: "Мой заказ не пришёл. | Мой заказ был слишком дорогой. | Заказ пришёл вчера."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "He encargado una tarta."
+              ru: "Я заказал торт."
+
+  - id: repaso_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · шлюпка · нежный"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [pica, la, a, de, en, con, las, un, merluza, "están"]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Dormimos en una tienda de campaña."
+              options: "Мы спали в палатке. | Мягкий хлеб, сегодняшний. | Хек в кляре с салатом."
+              explain: "Dormimos en una tienda de campaña. — Мы спали в палатке."
+              noaudio:
+                q: "Что значит «Dormimos en una tienda de campaña»?"
+                options: "Мы спали в палатке. | Мягкий хлеб, сегодняшний. | Хек в кляре с салатом."
+            - say: "Merluza a la romana con ensalada."
+              options: "Хек в кляре с салатом. | Мягкий хлеб, сегодняшний. | Мы взяли напрокат лодку."
+              explain: "Merluza a la romana con ensalada. — Хек в кляре с салатом."
+              noaudio:
+                q: "Что значит «Merluza a la romana con ensalada»?"
+                options: "Хек в кляре с салатом. | Мягкий хлеб, сегодняшний. | Мы взяли напрокат лодку."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Я оставил чемодан в камере хранения. Dejé la maleta en la ___."
+              a: consigna
+              format: "одно слово, начинается на «c…»"
+              explain: "Dejé la maleta en la consigna. — Я оставил чемодан в камере хранения."
+            - q: "Мы объехали всё побережье. ___ toda la costa."
+              a: "Recorrimos"
+              format: "одно слово, начинается на «r…»"
+              explain: "Recorrimos toda la costa. — Мы объехали всё побережье."
+            - q: "Мы взяли напрокат лодку. Alquilamos un ___."
+              a: bote
+              format: "одно слово, начинается на «b…»"
+              explain: "Alquilamos un bote. — Мы взяли напрокат лодку."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Una sardina cuesta menos que un café."
+              ru: "Сардина стоит дешевле кофе."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Фрикадельки очень вкусные. Las albóndigas están ___."
+              a: "sabrosas | riquísimas"
+              format: "одно слово, начинается на «s…»"
+              explain: "Las albóndigas están sabrosas. — Фрикадельки очень вкусные."
+            - q: "Горчица очень острая. La ___ pica mucho."
+              a: mostaza
+              format: "одно слово, начинается на «m…»"
+              explain: "La mostaza pica mucho. — Горчица очень острая."
+            - q: "Мягкий хлеб, сегодняшний. Un pan ___, de hoy."
+              a: tierno
+              format: "одно слово, начинается на «t…»"
+              explain: "Un pan tierno, de hoy. — Мягкий хлеб, сегодняшний."
+            - q: "Надо немного разнообразить. Hay que ___ un poco."
+              a: "variar | cambiar"
+              format: "одно слово, начинается на «v…»"
+              explain: "Hay que variar un poco. — Надо немного разнообразить."
+
+  - id: escucha_tela
+    kind: practice
+    supplemental: true
+    title: "На слух · Ткань, крой, починка"
+    goal: "узнать на слух ткани и слова портнихи"
+    version: 2
+    allow: [lana, seda, "algodón", pica, suave, metros, el, la, a, de, en, huele, los, hecho, un, "está"]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "El cuero huele bien."
+              options: "Кожа приятно пахнет. | Состав: шерсть и шёлк. | Всё сделано вручную."
+              explain: "El cuero huele bien. — Кожа приятно пахнет."
+              noaudio:
+                q: "Что значит «El cuero huele bien»?"
+                options: "Кожа приятно пахнет. | Состав: шерсть и шёлк. | Всё сделано вручную."
+            - say: "Se le rompió el tacón."
+              options: "У неё сломался каблук. | Всё сделано вручную. | Состав: шерсть и шёлк."
+              explain: "Se le rompió el tacón. — У неё сломался каблук."
+              noaudio:
+                q: "Что значит «Se le rompió el tacón»?"
+                options: "У неё сломался каблук. | Всё сделано вручную. | Состав: шерсть и шёлк."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Los cordones son rojos."
+              q: "Los ___ son rojos."
+              a: cordones
+              format: "одно слово"
+              noaudio:
+                q: "Шнурки красные. Los ___ son rojos."
+                a: cordones
+                format: "одно слово"
+              explain: "Los cordones son rojos. — Шнурки красные."
+            - say: "El algodón no pica."
+              q: "El ___ no pica."
+              a: "algodón"
+              format: "одно слово"
+              noaudio:
+                q: "Хлопок не колется. El ___ no pica."
+                a: "algodón"
+                format: "одно слово"
+              explain: "El algodón no pica. — Хлопок не колется."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "La seda es muy suave."
+              q: "Какое слово прозвучало?"
+              options: "seda | tela | ajustaron"
+              noaudio:
+                q: "Шёлк очень мягкий. La ___ es muy suave."
+                options: "seda | tela | ajustaron"
+              explain: "La seda es muy suave. — Шёлк очень мягкий."
+            - say: "Todo está hecho a mano."
+              q: "Какое слово прозвучало?"
+              options: "hecho a mano | algodón | composición"
+              noaudio:
+                q: "Всё сделано вручную. Todo está ___."
+                options: "hecho a mano | algodón | composición"
+              explain: "Todo está hecho a mano. — Всё сделано вручную."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Necesito dos metros de tela."
+              options: "Мне нужно два метра ткани. | Это спроектировал архитектор. | Мы заказали это в интернете."
+              explain: "Necesito dos metros de tela. — Мне нужно два метра ткани."
+              noaudio:
+                q: "Что значит «Necesito dos metros de tela»?"
+                options: "Мне нужно два метра ткани. | Это спроектировал архитектор. | Мы заказали это в интернете."
+            - say: "Dobló el papel en cuatro."
+              options: "Он сложил листок вчетверо. | Это спроектировал архитектор. | У неё сломался каблук."
+              explain: "Dobló el papel en cuatro. — Он сложил листок вчетверо."
+              noaudio:
+                q: "Что значит «Dobló el papel en cuatro»?"
+                options: "Он сложил листок вчетверо. | Это спроектировал архитектор. | У неё сломался каблук."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Lo encargamos por internet."
+              q: "Lo ___ por internet."
+              a: encargamos
+              format: "одно слово"
+              noaudio:
+                q: "Мы заказали это в интернете. Lo ___ por internet."
+                a: "encargamos | pedimos"
+                format: "одно слово"
+              explain: "Lo encargamos por internet. — Мы заказали это в интернете."
+            - say: "La composición: lana y seda."
+              q: "La ___: lana y seda."
+              a: "composición"
+              format: "одно слово"
+              noaudio:
+                q: "Состав: шерсть и шёлк. La ___: lana y seda."
+                a: "composición"
+                format: "одно слово"
+              explain: "La composición: lana y seda. — Состав: шерсть и шёлк."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Diseña zapatos."
+              a: "Diseña zapatos"
+              explain: "Diseña zapatos. — Она придумывает обувь."
+              noaudio:
+                q: "Напишите по-испански: «Она придумывает обувь»."
+                a: "Diseña zapatos"
+            - say: "Un pañuelo de seda."
+              a: "Un pañuelo de seda"
+              explain: "Un pañuelo de seda. — Шёлковый платок."
+              noaudio:
+                q: "Напишите по-испански: «Шёлковый платок»."
+                a: "Un pañuelo de seda"
+
+  - id: isimo
+    kind: grammar
+    title: "Larguísimo, feísimo"
+    goal: "оценить вещь — от «обычный» до «уродливейший»"
+    version: 2
+    allow: [sombrero, probador, depende, elegante, original, barrer, "facilísimo", "carísimas", "carísima", "feísimas", "larguísima", "riquísimo", "carísimo"]
+    vocab:
+      - "⚪️ corriente [коррье́нтэ] — обычный {note: \"El agua corriente — «водопровод».\"} :: Es un vestido corriente. — Это обычное платье."
+      - "👕 normal y corriente [норма́ль и коррье́нтэ] — самый обычный {forms: [normal y corriente, normales y corrientes]} :: Quiero una camisa normal y corriente. — Мне нужна самая обычная рубашка."
+      - "🤡 ridículo/a [риди́куло, риди́кула] — смешной, нелепый :: Con ese sombrero estás ridículo. — В этой шляпе ты смешон."
+      - "🎩 la elegancia [элега́нθья] — элегантность :: Se mueve con elegancia. — Он двигается элегантно."
+    blocks:
+      - table:
+          id: isimo_t
+          title: "Очень-очень"
+          rows:
+            - ["largo → largu**ísimo**", "длиннющий"]
+            - ["feo → fe**ísimo**", "ужасно некрасивый"]
+            - ["rico → riqu**ísimo**", "вкуснейший"]
+            - ["fácil → facil**ísimo**", "наилегчайший"]
+      - note:
+          id: isimo_n
+          text: "Убираем последнюю гласную и ставим **-ísimo**. Чтобы звук не изменился, **c → qu**, **g → gu**: _larg**o** → larg**u**ísimo_. Согласуется как обычное прилагательное: _caras → car**ísimas**_. С **muy** не сочетается."
+      - write:
+          title: "Усильте"
+          skill: ropa_b1
+          rule: isimo_n
+          format: "одно слово"
+          items:
+            - q: "un vestido muy largo → un vestido ___"
+              a: "larguísimo"
+              explain: "g → gu."
+            - q: "unas botas muy feas → unas botas ___"
+              a: "feísimas"
+              explain: "Botas → feísimas."
+            - q: "una tela muy cara → una tela ___"
+              a: "carísima"
+              explain: "Tela → carísima."
+      - learn: [corriente, "normal y corriente", "ridículo/a", "la elegancia"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["corriente — обычный", "ridículo/a — смешной, нелепый", "la elegancia — элегантность"]
+      - write:
+          title: "Впишите слово"
+          rule: none
+          items:
+            - q: "У него очень распространённое имя. Tiene un nombre muy ___."
+              a: corriente
+              format: "одно слово"
+              explain: "Tiene un nombre muy corriente. — У него очень распространённое имя."
+            - q: "Какая нелепая цена! ¡Qué precio tan ___!"
+              a: "ridículo"
+              format: "одно слово"
+              explain: "¡Qué precio tan ridículo! — Какая нелепая цена!"
+            - q: "Элегантность не зависит от цены. La ___ no depende del precio."
+              a: elegancia
+              format: "одно слово"
+              explain: "La elegancia no depende del precio. — Элегантность не зависит от цены."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Quiero una camisa normal y corriente."
+              ru: "Мне нужна самая обычная рубашка."
+      - choose:
+          title: "Что имеют в виду?"
+          skill: ropa_b1
+          rule: isimo_n
+          items:
+            - say: "Es un jersey feísimo."
+              options: "Свитер ужасно некрасивый. | Свитер очень красивый. | Свитер слишком длинный."
+              explain: "Feísimo — от feo."
+              noaudio:
+                q: "Что значит «Es un jersey feísimo»?"
+                options: "Свитер ужасно некрасивый. | Свитер очень красивый. | Свитер слишком длинный."
+            - say: "Quiero algo normal y corriente."
+              options: "Хочу что-нибудь самое обычное. | Хочу воды из-под крана. | Хочу что-нибудь необычное."
+              explain: "Normal y corriente."
+              noaudio:
+                q: "Что значит «Quiero algo normal y corriente»?"
+                options: "Хочу что-нибудь самое обычное. | Хочу воды из-под крана. | Хочу что-нибудь необычное."
+      - build:
+          title: "Соберите фразу"
+          skill: ropa_b1
+          rule: isimo_n
+          items:
+            - es: "La cola del probador es larguísima."
+              ru: "Очередь в примерочную длиннющая."
+              extra: [largo]
+      - write:
+          title: "По-испански"
+          skill: ropa_b1
+          rule: isimo_n
+          format: "фраза по-испански"
+          items:
+            - q: "Это платье очень дорогое. (одним словом)"
+              a: "Este vestido es carísimo | Es un vestido carísimo | Este vestido está carísimo | Ese vestido es carísimo"
+              explain: "Caro → carísimo."
+      - compose:
+          title: "Три наряда"
+          skill: ropa_b1
+          rule: isimo_n
+          items:
+            - q: "Подруга прислала фото трёх платьев. Оцените каждое, хоть раз с -ísimo."
+              format: "El primero es…"
+              words: [8, 45]
+              sentences: 3
+              checks:
+                - label: "-ísimo"
+                  re: "\\w+isim(o|a|os|as)\\b"
+                - label: "оценка"
+                  any: ["ridículo", "ridícula", corriente, elegante, elegancia, anticuado, bonito, feo, original, precioso, caro]
+                - label: "три платья"
+                  any: [primero, segundo, tercero, "último", rojo, azul, verde, negro, blanco]
+              sample: "El primero es precioso, pero larguísimo: vas a barrer la calle. El segundo es normal y corriente, de los que se llevan al médico. Y el tercero… es feísimo. Eso sí, nadie va a olvidarte."
+              sample_ru: "Первое прелестное, но длиннющее: будешь мести улицу. Второе самое обычное, в таких ходят к врачу. А третье… ужасно некрасивое. Но что есть, то есть: тебя никто не забудет."
+
+  - id: vocab_tienda
+    kind: vocab
+    title: "En el centro comercial"
+    goal: "купить вещь в торговом центре"
+    version: 2
+    allow: [juguetes, planta, solas, cuadro, talla, perfumes, cuidado, contra, "chocó", fondo, izquierda, carro, estar, estoy, "está", "están"]
+    vocab:
+      - "🏬 la sección [сэкθьо́н] — отдел :: ¿Dónde está la sección de zapatos? — Где отдел обуви?"
+      - "🪧 el mostrador [мострадо́р] — прилавок, стойка :: Pague en el mostrador. — Оплатите у стойки."
+      - "🧴 la perfumería [пэрфумэри́а] — отдел косметики и парфюмерии :: La perfumería está en la planta baja. — Парфюмерия на первом этаже."
+      - "🛒 el carrito [карри́то] — тележка :: El carrito va solo a la izquierda. — Тележка сама едет влево."
+      - "🛍 el comprador / la compradora [компрадо́р, компрадо́ра] — покупатель :: Los compradores hacen cola. — Покупатели стоят в очереди."
+      - "🏷 estar a la venta [эста́р а ла бэ́нта] — быть в продаже {forms: [están a la venta, está a la venta, estar a la venta, estaba, estabais, estaban, estabas, estad, estado, estamos, estando, estaría, estaríais, estaríamos, estarían, estarías, estoy, estuve, estuvieron, estuvimos, estuviste, estuvisteis, estuvo, está, estábamos, estáis, están, estás, esté, estén]} :: Las entradas ya están a la venta. — Билеты уже в продаже."
+      - "🚫 agotado/a [агота́до, агота́да] — распроданный; измотанный :: Esa talla está agotada. — Этот размер распродан."
+      - "🎁 envolver [эмбольбэ́р] — заворачивать {note: \"Чередование: envuelvo, envuelve.\"} :: ¿Se lo envuelvo para regalo? — Завернуть вам в подарок?"
+    blocks:
+      - "Час дня. Рынок закрылся. Друзья едут в торговый центр: там кондиционер и нет голубей. Почти."
+      - learn: ["la sección", "el mostrador", "la perfumería", "el carrito"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["la sección — отдел", "el mostrador — прилавок, стойка", "la perfumería — отдел косметики и парфюмерии", "el carrito — тележка"]
+      - learn: ["el comprador / la compradora", "estar a la venta", "agotado/a", envolver]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Ya hay ___ para el piso. — На квартиру уже есть покупатель."
+              options: "comprador | mostrador | perfumería"
+              explain: "el comprador / la compradora — покупатель."
+            - q: "Este cuadro no ___. — Эта картина не продаётся."
+              options: "está a la venta | perfumería | mostrador"
+              explain: "estar a la venta — быть в продаже."
+            - q: "Estoy ___. — Я совершенно без сил."
+              options: "agotado | sección | perfumería"
+              explain: "agotado/a — распроданный; измотанный."
+            - q: "___ el vaso en papel. — Он завернул стакан в бумагу."
+              options: "Envolvió | agotado | mostrador"
+              explain: "envolver — заворачивать."
+      - dialogue:
+          id: centro
+          title: "В торговом центре"
+          lines:
+            - "Lucía: Perdone, ¿la sección de fiesta? | Простите, где отдел нарядной одежды?"
+            - "Dependienta: Al fondo, después de la perfumería. | В глубине, после парфюмерии."
+            - "Lucía: ¿Tienen este vestido en la treinta y ocho? | Это платье есть в тридцать восьмом?"
+            - "Dependienta: Está agotado. Solo está a la venta en la treinta y dos. | Распродано. В продаже только тридцать второй."
+            - "Lucía: ¿Hay algún comprador para la treinta y dos? | А на тридцать второй есть покупатели?"
+            - "Dependienta: Los niños. | Дети."
+            - "Tom: ¡Lucía! ¡El carrito no para! | Лусия! Тележка не останавливается!"
+            - "Lucía: ¡Tom, cuidado con el mostrador de los perfumes! | Том, осторожно, прилавок с духами!"
+            - "Dependienta: … ¿Se lo envuelvo para regalo? | … Вам завернуть в подарок?"
+      - choose:
+          title: "Что произошло?"
+          source: centro
+          skill: compra_b1
+          items:
+            - q: "¿Por qué no compra Lucía el vestido?"
+              options: "No hay de su talla. | Es feo. | Es muy caro."
+              explain: "Está agotado."
+            - q: "¿Dónde está la ropa de fiesta?"
+              options: "Detrás de la perfumería. | En la entrada. | En otra planta."
+              explain: "Al fondo, después de la perfumería."
+            - q: "¿Contra qué chocó Tom?"
+              options: "Contra el mostrador. | Contra una puerta. | Contra una niña."
+              explain: "¡Cuidado con el mostrador de los perfumes!"
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Он работает в отделе игрушек. Trabaja en la ___ de juguetes."
+              a: "sección"
+              format: "одно слово"
+              explain: "Trabaja en la sección de juguetes. — Он работает в отделе игрушек."
+            - q: "Он уснул за прилавком. Se durmió detrás del ___."
+              a: mostrador
+              format: "одно слово"
+              explain: "Se durmió detrás del mostrador. — Он уснул за прилавком."
+            - q: "Наполни тележку. Llena el ___."
+              a: "carrito | carro"
+              format: "одно слово"
+              explain: "Llena el carrito. — Наполни тележку."
+            - q: "Я совершенно без сил. Estoy ___."
+              a: agotado
+              format: "одно слово"
+              explain: "Estoy agotado. — Я совершенно без сил."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Las entradas ya están a la venta."
+              ru: "Билеты уже в продаже."
+      - write:
+          title: "Одним словом"
+          free: true
+          skill: compra_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Ya no quedan: están ___."
+              a: "agotados | agotadas"
+              explain: "Распроданы — agotados."
+            - q: "Es un regalo. ¿Me lo puede ___?"
+              a: envolver
+              explain: "Завернуть — envolver."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Se durmió detrás del mostrador."
+              options: "Он уснул за прилавком. | Он спрятался за прилавком. | За прилавком никого не было."
+              explain: "Se durmió detrás del mostrador. — Он уснул за прилавком."
+              noaudio:
+                q: "Что значит «Se durmió detrás del mostrador»?"
+                options: "Он уснул за прилавком. | Он спрятался за прилавком. | За прилавком никого не было."
+            - say: "Ya hay comprador para el piso."
+              options: "На квартиру уже есть покупатель. | Квартиру уже продали мне. | Квартира никому не нужна."
+              explain: "Ya hay comprador para el piso. — На квартиру уже есть покупатель."
+              noaudio:
+                q: "Что значит «Ya hay comprador para el piso»?"
+                options: "На квартиру уже есть покупатель. | Квартиру уже продали мне. | Квартира никому не нужна."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "¿Se lo envuelvo para regalo?"
+              ru: "Завернуть вам в подарок?"
+
+  - id: vocab_dinero
+    kind: vocab
+    title: "¿Al contado o con tarjeta?"
+    goal: "расплатиться и не разориться"
+    version: 2
+    allow: ["inútil", plazos, arreglo, "céntimos", monedas, bolso, efectivo, "carísimo", costar, "costó", cuesta, cuestan, salen, salir, "salió"]
+    vocab:
+      - "💵 al contado [аль конта́до] — сразу всю сумму; наличными {forms: [al contado], note: \"Сейчас про купюры чаще говорят en efectivo.\"} :: Pagó el coche al contado. — Он заплатил за машину всю сумму сразу."
+      - "💳 el pago [па́го] — оплата, платёж :: El pago es con tarjeta. — Оплата картой."
+      - "🪙 el suelto [суэ́льто] — мелочь :: No tengo suelto. — У меня нет мелочи."
+      - "🏷 a precio fijo [а прэ́θьо фи́хо] — по твёрдой цене {forms: [a precio fijo]} :: Aquí se vende a precio fijo. — Здесь торгуют по твёрдой цене."
+      - "📉 el gasto [га́сто] — расход, трата :: Es un gasto inútil. — Это бесполезная трата."
+      - "🐷 el ahorro [ао́рро] — сбережение, экономия :: Perdió todos sus ahorros. — Он потерял все сбережения."
+      - "💰 costar una fortuna [коста́р у́на форту́на] — стоить целое состояние {forms: [cuesta una fortuna, costó una fortuna, costar una fortuna, cuestan una fortuna, costaba, costabais, costaban, costabas, costad, costado, costamos, costando, costaron, costaría, costaríais, costaríamos, costarían, costarías, costaste, costasteis, costábamos, costáis, costé, costó, cuesta, cuestan, cuestas, cueste, cuesten, cuesto]} :: Ese bolso cuesta una fortuna. — Эта сумка стоит целое состояние."
+      - "🧮 salir por [сали́р пор] — обойтись в (сумму) {forms: [salen por, salió por, sale por, sal, saldría, saldríais, saldríamos, saldrían, saldrías, sale, salen, sales, salga, salgan, salgo, salid, salido, saliendo, salieron, salimos, saliste, salisteis, salió, salí, salía, salíais, salíamos, salían, salías, salís], note: \"Ещё говорят quedar en: le quedan en veinticinco.\"} :: Las botas le salen por veinticinco. — Сапоги обойдутся вам в двадцать пять."
+    blocks:
+      - "У кассы Лусия считает мелочь, Том — в уме, сколько осталось до зарплаты."
+      - learn: ["al contado", "el pago", "el suelto", "a precio fijo"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["al contado — сразу всю сумму; наличными", "el pago — оплата, платёж", "el suelto — мелочь", "a precio fijo — по твёрдой цене"]
+      - learn: ["el gasto", "el ahorro", "costar una fortuna", "salir por"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Apunta todos los ___. — Он записывает все расходы."
+              options: "gastos | suelto | ahorro"
+              explain: "el gasto — расход, трата."
+            - q: "Es un ___ de tiempo. — Это экономия времени."
+              options: "ahorro | suelto | pago"
+              explain: "el ahorro — сбережение, экономия."
+            - q: "El arreglo ___. — Ремонт обошёлся в целое состояние."
+              options: "costó una fortuna | Al contado | salió por"
+              explain: "costar una fortuna — стоить целое состояние."
+            - q: "Al final ___ cien euros. — В итоге вышло сто евро."
+              options: "salió por | Al contado | costó una fortuna"
+              explain: "salir por — обойтись в (сумму)."
+      - dialogue:
+          id: caja
+          title: "У кассы"
+          lines:
+            - "Dependienta: El pago, ¿con tarjeta o al contado? | Оплата картой или наличными?"
+            - "Lucía: Al contado. ¿Le doy suelto? | Наличными. Дать мелочью?"
+            - "Dependienta: Si quiere… | Если хотите…"
+            - "Lucía: Uno, dos, tres… cuarenta y siete céntimos. | Один, два, три… сорок семь центов."
+            - "Tom: Lucía, el gasto más grande hoy va a ser mi tiempo. | Лусия, самым большим расходом сегодня будет моё время."
+            - "Dependienta: Los zapatos le quedan en treinta euros. | Туфли обойдутся вам в тридцать евро."
+            - "Tom: ¡Una fortuna! En el mercado eran tres. | Целое состояние! На рынке было три."
+            - "Lucía: En el mercado había solo uno. | На рынке был только один."
+      - choose:
+          title: "Как платит Лусия?"
+          source: caja
+          skill: compra_b1
+          items:
+            - q: "¿Cómo paga Lucía?"
+              options: "Con monedas. | Con tarjeta. | No paga."
+              explain: "Al contado. ¿Le doy suelto?"
+            - q: "¿Cuánto cuestan los zapatos?"
+              options: "Treinta euros. | Tres euros. | Cuarenta y siete céntimos."
+              explain: "Le quedan en treinta euros."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Сразу или в рассрочку? ¿___ o a plazos?"
+              a: "Al contado"
+              format: "выражение: 2 слова"
+              explain: "¿Al contado o a plazos? — Сразу или в рассрочку?"
+            - q: "Первый платёж в июне. El primer ___ es en junio."
+              a: pago
+              format: "одно слово"
+              explain: "El primer pago es en junio. — Первый платёж в июне."
+            - q: "У вас есть мелочь? ¿Tiene ___?"
+              a: "suelto | cambio"
+              format: "одно слово"
+              explain: "¿Tiene suelto? — У вас есть мелочь?"
+            - q: "Он записывает все расходы. Apunta todos los ___."
+              a: gastos
+              format: "одно слово"
+              explain: "Apunta todos los gastos. — Он записывает все расходы."
+            - q: "Это экономия времени. Es un ___ de tiempo."
+              a: ahorro
+              format: "одно слово"
+              explain: "Es un ahorro de tiempo. — Это экономия времени."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Aquí se vende a precio fijo."
+              ru: "Здесь торгуют по твёрдой цене."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Las botas le salen por veinticinco."
+              ru: "Сапоги обойдутся вам в двадцать пять."
+      - write:
+          title: "Скажите иначе"
+          free: true
+          skill: compra_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Es carísimo: cuesta una ___."
+              a: fortuna
+              explain: "Целое состояние — una fortuna."
+            - q: "Solo tengo un billete de cincuenta: no llevo ___."
+              a: "suelto | cambio"
+              explain: "Мелочь — el suelto."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "¿Al contado o a plazos?"
+              options: "Сразу или в рассрочку? | Наличными или картой? | Вам дать сдачу?"
+              explain: "¿Al contado o a plazos? — Сразу или в рассрочку?"
+              noaudio:
+                q: "Что значит «¿Al contado o a plazos?»?"
+                options: "Сразу или в рассрочку? | Наличными или картой? | Вам дать сдачу?"
+            - say: "Es un ahorro de tiempo."
+              options: "Это экономия времени. | Это потеря времени. | Он копит деньги."
+              explain: "Es un ahorro de tiempo. — Это экономия времени."
+              noaudio:
+                q: "Что значит «Es un ahorro de tiempo»?"
+                options: "Это экономия времени. | Это потеря времени. | Он копит деньги."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Ese bolso cuesta una fortuna."
+              ru: "Эта сумка стоит целое состояние."
+
+  - id: repaso_3
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · сидр · треска"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [el, a, de, en, con, un, siesta, asturias, vuelo]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "De postre hay fruta del tiempo."
+              options: "На десерт сезонные фрукты. | На Рождество едят треску. | Рейс с пересадкой в Париже."
+              explain: "De postre hay fruta del tiempo. — На десерт сезонные фрукты."
+              noaudio:
+                q: "Что значит «De postre hay fruta del tiempo»?"
+                options: "На десерт сезонные фрукты. | На Рождество едят треску. | Рейс с пересадкой в Париже."
+            - say: "Llévate el paraguas, por si acaso."
+              options: "Возьми зонт на всякий случай. | Рейс с пересадкой в Париже. | На десерт сезонные фрукты."
+              explain: "Llévate el paraguas, por si acaso. — Возьми зонт на всякий случай."
+              noaudio:
+                q: "Что значит «Llévate el paraguas, por si acaso»?"
+                options: "Возьми зонт на всякий случай. | Рейс с пересадкой в Париже. | На десерт сезонные фрукты."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Нас никто не предупредил. Nadie nos ___."
+              a: "avisó"
+              format: "одно слово, начинается на «a…»"
+              explain: "Nadie nos avisó. — Нас никто не предупредил."
+            - q: "Галисийское вино, пожалуйста. Un vino ___, por favor."
+              a: gallego
+              format: "одно слово, начинается на «g…»"
+              explain: "Un vino gallego, por favor. — Галисийское вино, пожалуйста."
+            - q: "На Рождество едят треску. En Navidad hay ___."
+              a: bacalao
+              format: "одно слово, начинается на «b…»"
+              explain: "En Navidad hay bacalao. — На Рождество едят треску."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Una botella de sidra de Asturias."
+              ru: "Бутылка сидра из Астурии."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Рейс с пересадкой в Париже. Un vuelo con ___ en París."
+              a: escala
+              format: "одно слово, начинается на «e…»"
+              explain: "Un vuelo con escala en París. — Рейс с пересадкой в Париже."
+            - q: "Никогда не садись за руль пьяным. Nunca conduzcas ___."
+              a: borracho
+              format: "одно слово, начинается на «b…»"
+              explain: "Nunca conduzcas borracho. — Никогда не садись за руль пьяным."
+            - q: "Убедись, что закрыл газ. ___ cerrar el gas."
+              a: "Asegúrate de"
+              format: "выражение: 2 слова, начинается на «a…»"
+              explain: "Asegúrate de cerrar el gas. — Убедись, что закрыл газ."
+            - q: "После косидо — сиеста. Después del ___, siesta."
+              a: cocido
+              format: "одно слово, начинается на «c…»"
+              explain: "Después del cocido, siesta. — После косидо — сиеста."
+
+  - id: devolucion
+    kind: reading
+    title: "No es mi talla, es mi vida"
+    goal: "прочитать спор о возврате и понять, чем он кончился"
+    version: 2
+    allow:
+      - el
+      - tique
+      - tiques
+      - los
+      - vaqueros
+      - caber
+      - las
+      - normas
+      - la
+      - "solución"
+      - soluciones
+      - propio
+      - propios
+      - propia
+      - propias
+      - "bolígrafo"
+      - "bolígrafos"
+      - ninguno
+      - que
+      - talla
+      - tallas
+      - bolsa
+      - entrevista
+      - adelgazar
+      - lavadora
+      - consigue
+      - sensato
+      - "probó"
+      - "está"
+      - "esté"
+      - "salió"
+      - quepo
+      - permitirme
+      - permitirse
+      - permito
+    vocab:
+      - "💎 el lujo [лу́хо] — роскошь :: Un hotel de lujo. — Роскошный отель."
+      - "🥂 permitirse un lujo [пэрмити́рсэ ун лу́хо] — позволить себе роскошь {forms: [me permito un lujo, nos podemos permitir ese lujo, permitirse un lujo, permitirme un lujo, permita, permitan, permite, permiten, permites, permitid, permitido, permitiendo, permitieron, permitimos, permitiría, permitiríais, permitiríamos, permitirían, permitirías, permitiste, permitisteis, permitió, permito, permití, permitía, permitíais, permitíamos, permitían, permitías, permitís]} :: Hoy me permito un lujo. — Сегодня я позволю себе роскошь."
+      - "⚖️ razonable [раθона́бле] — разумный :: Es un precio razonable. — Это разумная цена."
+      - "➕ de más [дэ мас] — лишний, сверх нужного {forms: [de más]} :: Me ha cobrado diez euros de más. — С меня взяли лишние десять евро."
+    blocks:
+      - "Лусия всё-таки купила платье тридцать второго размера. На следующее утро она вернулась. Том записал разговор."
+      - learn: ["el lujo", "permitirse un lujo", razonable, "de más"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["el lujo — роскошь", "permitirse un lujo — позволить себе роскошь", "razonable — разумный", "de más — лишний, сверх нужного"]
+      - reading:
+          id: dialogo_tienda
+          title: "Hablando en el mostrador"
+          text: |
+            —Buenos días. Quiero devolver este vestido. —¿Tiene algún problema? —Sí: yo. No quepo. —¿Se lo probó? —No. Pensaba adelgazar por el camino.
+
+            —¿Tiene el tique? —Lo tengo, pero está… en el agua. Mi amigo lavó los vaqueros. —Sin tique no puedo hacer nada que no esté en las normas. —¿Y qué dicen las normas? —Que sin tique no puedo hacer nada.
+
+            —Mire, busco una solución que sea **razonable**. No quiero el dinero. Quiero un vestido que me quede bien. —El que usted quiera, señora. De esa talla los hay en verde, en gris y con flores. —¿Hay alguno que no tenga flores? —El de las flores… no, perdón. No hay ninguno que no las tenga.
+
+            —Además, ayer me cobró cinco euros **de más**. —Era la bolsa. —¡¿Cinco euros por una bolsa?! —Es una bolsa **de lujo**, señora. Hecha a mano. —Yo no puedo **permitirme ese lujo**. ¡Póngame el vestido en la mano y quédese la bolsa!
+
+            Al final, la dependienta le devolvió todo el dinero, los cinco euros y, sin querer, su propio bolígrafo. «No conozco a nadie que discuta tan bien —le dijo—. ¿Busca trabajo?». Lucía salió sin vestido y con una entrevista. Yo sigo buscando la mía.
+          translation: |
+            — Добрый день. Хочу вернуть это платье. — С ним какая-то проблема? — Да: я. Я в него не влезаю. — Вы его мерили? — Нет. Думала похудеть по дороге.
+
+            — Чек у вас есть? — Есть, но он… в воде. Мой друг постирал джинсы. — Без чека я не могу сделать ничего, чего нет в правилах. — А что говорят правила? — Что без чека я ничего не могу сделать.
+
+            — Послушайте, я ищу разумное решение. Деньги мне не нужны. Я хочу платье, которое бы мне подошло. — Какое угодно, сеньора. В этом размере есть зелёные, серые и в цветочек. — А есть хоть одно без цветов? — То, что с цветами… нет, простите. Без цветов нет ни одного.
+
+            — К тому же вчера вы взяли с меня лишние пять евро. — Это за пакет. — Пять евро за пакет?! — Это роскошный пакет, сеньора. Ручной работы. — Я не могу позволить себе такую роскошь. Дайте мне платье в руки, а пакет оставьте себе!
+
+            В конце концов продавщица вернула ей все деньги, пять евро и, случайно, собственную ручку. «Не знаю никого, кто спорил бы так хорошо, — сказала она. — Вы не ищете работу?» Лусия вышла без платья, но с собеседованием. А я своё всё ещё ищу.
+      - table:
+          title: "Слова к разговору"
+          rows:
+            - ["el tique", "чек"]
+            - ["los vaqueros", "джинсы"]
+            - [caber, "помещаться (yo quepo)"]
+            - ["las normas", "правила"]
+            - ["la solución", "решение"]
+            - ["propio/a", "собственный"]
+            - ["el bolígrafo", "ручка"]
+            - ["ninguno que", "ни одного, который"]
+            - ["la talla", "размер"]
+      - choose:
+          title: "Чем кончился спор?"
+          source: dialogo_tienda
+          skill: compra_b1
+          items:
+            - q: "¿Por qué devuelve Lucía el vestido?"
+              options: "Es demasiado pequeño. | Está roto. | No le gusta el color."
+              explain: "Sí: yo. No quepo."
+            - q: "¿Dónde está el tique?"
+              options: "En la lavadora. | En la bolsa. | En la tienda."
+              explain: "Está en el agua. Mi amigo lavó los vaqueros."
+            - q: "¿Qué quiere Lucía?"
+              options: "Otro vestido. | Más dinero. | Una bolsa."
+              explain: "Quiero un vestido que me quede bien."
+            - q: "¿Por qué le cobraron cinco euros de más?"
+              options: "Por la bolsa. | Por error. | Por las flores."
+              explain: "Era la bolsa."
+            - q: "¿Qué consigue Lucía al final?"
+              options: "Una entrevista de trabajo. | Un vestido verde. | Una bolsa gratis."
+              explain: "Lucía salió sin vestido y con una entrevista."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Тишина — это роскошь. El silencio es un ___."
+              a: lujo
+              format: "одно слово"
+              explain: "El silencio es un lujo. — Тишина — это роскошь."
+            - q: "Будь благоразумен. Sé ___."
+              a: "razonable | sensato"
+              format: "одно слово"
+              explain: "Sé razonable. — Будь благоразумен."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Hoy me permito un lujo."
+              ru: "Сегодня я позволю себе роскошь."
+      - write:
+          title: "Кого ищут?"
+          free: true
+          skill: que_abrigue
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Lucía busca un vestido que le (quedar) ___ bien."
+              a: quede
+              explain: "Ищет → quede."
+            - q: "La dependienta no conoce a nadie que (discutir) ___ así."
+              a: discuta
+              explain: "No conozco a nadie que → discuta."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "El silencio es un lujo."
+              options: "Тишина — это роскошь. | В тишине скучно. | Здесь слишком тихо."
+              explain: "El silencio es un lujo. — Тишина — это роскошь."
+              noaudio:
+                q: "Что значит «El silencio es un lujo»?"
+                options: "Тишина — это роскошь. | В тишине скучно. | Здесь слишком тихо."
+            - say: "Me ha cobrado diez euros de más."
+              options: "С меня взяли лишние десять евро. | Мне вернули десять евро. | Я потерял десять евро."
+              explain: "Me ha cobrado diez euros de más. — С меня взяли лишние десять евро."
+              noaudio:
+                q: "Что значит «Me ha cobrado diez euros de más»?"
+                options: "С меня взяли лишние десять евро. | Мне вернули десять евро. | Я потерял десять евро."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Hay una silla de más."
+              ru: "Один стул лишний."
+
+  - id: vocab_estilo
+    kind: vocab
+    title: "Seguir la moda"
+    goal: "говорить о стиле и украшениях"
+    version: 2
+    allow:
+      - sandalias
+      - sombrero
+      - bolso
+      - antiguo
+      - naranja
+      - elegancia
+      - "ladrón"
+      - pega
+      - pegan
+      - descubre
+      - objeto
+      - el
+      - los
+      - la
+      - que
+      - seguir
+      - sigo
+      - sigue
+      - llama
+      - llamar
+      - llamas
+      - combina
+      - combinan
+      - combinar
+    vocab:
+      - "📸 seguir la moda [сэги́р ла мо́да] — следить за модой {forms: [sigo la moda, sigue la moda, seguir la moda, siguen la moda, seguid, seguido, seguimos, seguiría, seguiríais, seguiríamos, seguirían, seguirías, seguiste, seguisteis, seguí, seguía, seguíais, seguíamos, seguían, seguías, seguís, siga, sigan, sigo, sigue, siguen, sigues, siguiendo, siguieron, siguió]} :: No sigo la moda. — Я не слежу за модой."
+      - "👀 llamar la atención [йама́р ла атэнθьо́н] — привлекать внимание {forms: [llama la atención, llamar la atención, llaman la atención, llamó la atención, llama, llamaba, llamabais, llamaban, llamabas, llamad, llamado, llamamos, llaman, llamando, llamaron, llamaría, llamaríais, llamaríamos, llamarían, llamarías, llamas, llamaste, llamasteis, llame, llamen, llamo, llamábamos, llamáis, llamé, llamó], note: \"Ещё: llamar la atención a alguien — «сделать замечание».\"} :: Tu sombrero llama la atención. — Твоя шляпа привлекает внимание."
+      - "🎨 combinar con [комбина́р кон] — сочетаться с {forms: [combina, combinaba, combinabais, combinaban, combinabas, combinad, combinado, combinamos, combinan, combinando, combinaron, combinaría, combinaríais, combinaríamos, combinarían, combinarías, combinas, combinaste, combinasteis, combine, combinen, combino, combinábamos, combináis, combiné, combinó]} :: El bolso combina con los zapatos. — Сумка сочетается с туфлями."
+      - "💍 la joya [хо́йа] — драгоценность, украшение :: No llevo joyas. — Я не ношу украшений."
+      - "⌚️ el reloj de pulsera [рэло́х дэ пульсэ́ра] — наручные часы {forms: [reloj de pulsera]} :: Un reloj de pulsera antiguo. — Старинные наручные часы."
+      - "🎁 el objeto de regalo [обхэ́то дэ рэга́ло] — сувенир {forms: [objetos de regalo, objeto de regalo], note: \"Просто «сувенир» — un recuerdo.\"} :: Vende objetos de regalo. — Он торгует сувенирами."
+    blocks:
+      - "Вечер. Кафе напротив торгового центра. Лусия смотрит на прохожих, как в театре."
+      - learn: ["seguir la moda", "llamar la atención", "combinar con"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["seguir la moda — следить за модой", "llamar la atención — привлекать внимание", "combinar con — сочетаться с"]
+      - learn: ["la joya", "el reloj de pulsera", "el objeto de regalo"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["la joya — драгоценность, украшение", "el reloj de pulsera — наручные часы", "el objeto de regalo — сувенир"]
+      - dialogue:
+          id: terraza_moda
+          title: "Театр прохожих"
+          lines:
+            - "Lucía: Mira ese. Lleva calcetines con sandalias. | Посмотри на того. Носки с сандалиями."
+            - "Tom: Llama la atención. | Привлекает внимание."
+            - "Lucía: No combina con nada. | Ни с чем не сочетается."
+            - "Tom: A lo mejor no sigue la moda. | Может, он не следит за модой."
+            - "Lucía: ¡Y qué reloj de pulsera! ¡Es una joya! | А какие у него наручные часы! Настоящее сокровище!"
+            - "Tom: Lucía, es Pablo. | Лусия, это Пабло."
+            - "Lucía: … Ya decía yo que tenía elegancia. | … То-то я смотрю, в нём есть элегантность."
+            - "Tom: Viene hacia aquí. | Он идёт сюда."
+            - "Lucía: ¡Pablo! ¡Qué sandalias tan… cómodas! | Пабло! Какие… удобные сандалии!"
+      - choose:
+          title: "Кого обсуждают?"
+          source: terraza_moda
+          skill: ropa_b1
+          items:
+            - q: "¿Por qué se fija Lucía en el hombre?"
+              options: "Por los calcetines con sandalias. | Por el sombrero. | Por el traje."
+              explain: "Lleva calcetines con sandalias."
+            - q: "¿Qué le gusta a Lucía de él?"
+              options: "El reloj. | Los calcetines. | La camisa."
+              explain: "¡Es una joya!"
+            - q: "¿Qué descubre después?"
+              options: "Que es un amigo suyo. | Que es famoso. | Que es un ladrón."
+              explain: "Lucía, es Pablo."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "С оранжевым ничего не сочетается. Nada ___ con el naranja."
+              a: "combina | pega"
+              format: "одно слово"
+              explain: "Nada combina con el naranja. — С оранжевым ничего не сочетается."
+            - q: "Эта книга — сокровище. Este libro es una ___."
+              a: joya
+              format: "одно слово"
+              explain: "Este libro es una joya. — Эта книга — сокровище."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "No sigo la moda."
+              ru: "Я не слежу за модой."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Tu sombrero llama la atención."
+              ru: "Твоя шляпа привлекает внимание."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Un reloj de pulsera antiguo."
+              ru: "Старинные наручные часы."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Vende objetos de regalo."
+              ru: "Он торгует сувенирами."
+      - write:
+          title: "Скажите иначе"
+          free: true
+          skill: ropa_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Todos te miran: llamas la ___."
+              a: "atención"
+              explain: "Llamar la atención."
+            - q: "Esos colores no quedan bien juntos: no ___."
+              a: "combinan | pegan"
+              explain: "Не сочетаются — no combinan."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Nada combina con el naranja."
+              options: "С оранжевым ничего не сочетается. | Оранжевый — мой любимый цвет. | Оранжевый подходит ко всему."
+              explain: "Nada combina con el naranja. — С оранжевым ничего не сочетается."
+              noaudio:
+                q: "Что значит «Nada combina con el naranja»?"
+                options: "С оранжевым ничего не сочетается. | Оранжевый — мой любимый цвет. | Оранжевый подходит ко всему."
+            - say: "Este libro es una joya."
+              options: "Эта книга — сокровище. | Эта книга дорого стоит. | Книга лежит в сейфе."
+              explain: "Este libro es una joya. — Эта книга — сокровище."
+              noaudio:
+                q: "Что значит «Este libro es una joya»?"
+                options: "Эта книга — сокровище. | Эта книга дорого стоит. | Книга лежит в сейфе."
+
+  - id: vestido
+    kind: reading
+    title: "Un vestido de cuarenta años"
+    goal: "прочитать историю платья и понять, кому оно принадлежало"
+    version: 2
+    allow:
+      - la
+      - vendedora
+      - vendedoras
+      - caber
+      - el
+      - "centímetro"
+      - "centímetros"
+      - espejo
+      - espejos
+      - "ocasión"
+      - ocasiones
+      - bolsillo
+      - bolsillos
+      - plantar
+      - cara
+      - a
+      - criar
+      - quien
+      - olmo
+      - adecuada
+      - alemania
+      - cualquier
+      - museo
+      - "dueña"
+      - rio
+      - crio
+      - aquel
+      - perfecto
+      - nota
+      - seda
+      - "carísimo"
+      - los
+      - que
+      - estaba
+      - "está"
+      - quepa
+      - llamaba
+      - "plantó"
+    blocks:
+      - "Последний прилавок перед закрытием. Платье висело за занавеской, без ценника."
+      - reading:
+          id: vestido_verde
+          title: "El vestido verde"
+          text: |
+            Lucía lo vio cuando ya se iba. Era verde, de **seda**, largo hasta la rodilla. No **llamaba la atención**: había que mirarlo dos veces. «Este no **está a la venta** —dijo la vendedora—. Espera a alguien». «¿A quién?». «A alguien que quepa».
+
+            Le quedaba perfecto. Ni un centímetro **de más**, ni uno de menos. Mientras se miraba en el espejo, Lucía metió la mano en el bolsillo —porque aquel vestido, cosa rara, tenía bolsillos— y encontró un papel **doblado** en cuatro. Decía: «A quien lo encuentre: no lo guardes para una ocasión especial. Yo lo hice. P., 1984».
+
+            «¿Quién es P.?», preguntó. La vendedora se rio. Se lo había **cosido** ella misma a una amiga, **a mano**, en tres noches. La amiga tenía veintiocho años y un novio que iba a volver de Alemania en primavera. El vestido estaba listo en marzo. El novio volvió en mayo, casado.
+
+            «¿Y ella?». «Lo colgó en el armario, plantó cara a la vida y crio a dos hijas con otro que valía más. Pero el vestido no se lo puso nunca. Me lo dio el año pasado. “Búscale a alguien que baile”, me dijo».
+
+            Lucía pagó veinte euros y una promesa. El sábado siguiente, la calle Olmo estaba cerrada a los coches y había música. En el segundo A, una señora de sesenta y ocho años abrió la ventana para protestar por el ruido. Abajo, alguien bailaba de verde. La señora no protestó. Bajó en **bata**.
+          translation: |
+            Лусия увидела его, когда уже уходила. Зелёное, шёлковое, до колена. Внимания оно не привлекало: на него надо было посмотреть дважды. «Это не продаётся, — сказала продавщица. — Оно ждёт кое-кого». — «Кого?» — «Того, кто в него влезет».
+
+            Оно сидело идеально. Ни сантиметра лишнего, ни сантиметра недостающего. Глядя в зеркало, Лусия сунула руку в карман — потому что у этого платья, вещь редкая, были карманы — и нашла листок, сложенный вчетверо. Там было написано: «Тому, кто найдёт: не береги его для особого случая. Я берегла. П., 1984».
+
+            «Кто такая П.?» — спросила она. Продавщица рассмеялась. Она сама сшила его подруге, вручную, за три ночи. Подруге было двадцать восемь, и у неё был жених, который должен был вернуться из Германии весной. Платье было готово в марте. Жених вернулся в мае, женатый.
+
+            «А она?» — «Повесила его в шкаф, жизни не испугалась и вырастила двух дочерей с другим, который стоил большего. А платье так ни разу и не надела. В прошлом году отдала мне. „Найди ему кого-нибудь, кто танцует“, — сказала».
+
+            Лусия заплатила двадцать евро и дала обещание. В следующую субботу улица Олмо была закрыта для машин, играла музыка. На втором этаже, в квартире «А», сеньора шестидесяти восьми лет открыла окно, чтобы возмутиться шумом. Внизу кто-то танцевал в зелёном. Сеньора не возмутилась. Она спустилась — в халате.
+      - table:
+          title: "Слова к рассказу"
+          rows:
+            - ["la vendedora", "продавщица"]
+            - [caber, "помещаться (que quepa)"]
+            - ["el centímetro", "сантиметр"]
+            - ["el espejo", "зеркало"]
+            - ["la ocasión", "случай"]
+            - ["el bolsillo", "карман"]
+            - ["plantar cara a", "не испугаться, дать отпор"]
+            - [criar, "растить"]
+            - ["a quien", "тому, кто"]
+            - [olmo, "вяз"]
+      - choose:
+          title: "Что вы поняли?"
+          source: vestido_verde
+          skill: que_abrigue
+          items:
+            - q: "¿Por qué no se vendía el vestido?"
+              options: "Esperaban a la persona adecuada. | Estaba estropeado. | Era carísimo."
+              explain: "Espera a alguien. — A alguien que quepa."
+            - q: "¿Qué pide la nota?"
+              options: "Usar el vestido cualquier día. | Guardarlo bien. | Devolverlo."
+              explain: "No lo guardes para una ocasión especial."
+            - q: "¿Por qué P. nunca se puso el vestido?"
+              options: "Su novio se casó con otra. | No le quedaba bien. | Lo perdió."
+              explain: "El novio volvió en mayo, casado."
+            - q: "¿Qué quería P. para su vestido?"
+              options: "Una persona con ganas de bailar. | Un museo. | Una hija."
+              explain: "«Búscale a alguien que baile»."
+            - q: "¿Quién será la señora del segundo A?"
+              options: "P., la dueña del vestido. | La vendedora. | Una hija de P."
+              explain: "La nota la firma P.; la señora del segundo A baja al ver el vestido verde."
+      - write:
+          title: "Дополните пересказ"
+          free: true
+          skill: que_abrigue
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "La amiga quería a alguien que (bailar) ___."
+              a: baile
+              explain: "Ищем → baile."
+            - q: "Lucía encontró un vestido que le (quedar) ___ perfecto."
+              a: quedaba
+              explain: "Платье известно → quedaba."
+      - choose:
+          title: "Послушайте"
+          free: true
+          skill: ropa_b1
+          rule: none
+          items:
+            - say: "Se lo cosió a mano en tres noches."
+              options: "Она сшила его вручную за три ночи. | Она купила его за три ночи до свадьбы. | Ей шили его три месяца."
+              explain: "Coser a mano."
+              noaudio:
+                q: "Что значит «Se lo cosió a mano en tres noches»?"
+                options: "Она сшила его вручную за три ночи. | Она купила его за три ночи до свадьбы. | Ей шили его три месяца."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          skill: no_hay_que
+          rule: none
+          items:
+            - es: "No hay nadie que lo sepa todo."
+              ru: "Нет никого, кто знал бы всё."
+              extra: [sabe]
+
+  - id: escucha_compras
+    kind: practice
+    supplemental: true
+    title: "На слух · Покупаем"
+    goal: "узнать на слух слова магазина и оплаты"
+    version: 2
+    allow: ["carísimo", juguetes, talla, carro, arreglo, el, los, la, a, de, en, huele, un, tiene, al, como, pago, "está", "costó", "salió", llamar]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "El primer pago es en junio."
+              options: "Первый платёж в июне. | В итоге вышло сто евро. | Это экономия времени."
+              explain: "El primer pago es en junio. — Первый платёж в июне."
+              noaudio:
+                q: "Что значит «El primer pago es en junio»?"
+                options: "Первый платёж в июне. | В итоге вышло сто евро. | Это экономия времени."
+            - say: "¿Tiene suelto?"
+              options: "У вас есть мелочь? | Наполни тележку. | Я совершенно без сил."
+              explain: "¿Tiene suelto? — У вас есть мелочь?"
+              noaudio:
+                q: "Что значит «¿Tiene suelto?»?"
+                options: "У вас есть мелочь? | Наполни тележку. | Я совершенно без сил."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "El arreglo costó una fortuna."
+              q: "El arreglo ___."
+              a: "costó una fortuna"
+              format: "выражение: 3 слова"
+              noaudio:
+                q: "Ремонт обошёлся в целое состояние. El arreglo ___."
+                a: "costó una fortuna | fue carísimo"
+                format: "выражение: 3 слова"
+              explain: "El arreglo costó una fortuna. — Ремонт обошёлся в целое состояние."
+            - say: "Apunta todos los gastos."
+              q: "Apunta todos los ___."
+              a: gastos
+              format: "одно слово"
+              noaudio:
+                q: "Он записывает все расходы. Apunta todos los ___."
+                a: gastos
+                format: "одно слово"
+              explain: "Apunta todos los gastos. — Он записывает все расходы."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "Al final salió por cien euros."
+              q: "Какое слово прозвучало?"
+              options: "salió por | suelto | ahorro"
+              noaudio:
+                q: "В итоге вышло сто евро. Al final ___ cien euros."
+                options: "salió por | suelto | ahorro"
+              explain: "Al final salió por cien euros. — В итоге вышло сто евро."
+            - say: "Huele como una perfumería."
+              q: "Какое слово прозвучало?"
+              options: "perfumería | a precio fijo | sección"
+              noaudio:
+                q: "Пахнет, как в парфюмерном отделе. Huele como una ___."
+                options: "perfumería | a precio fijo | sección"
+              explain: "Huele como una perfumería. — Пахнет, как в парфюмерном отделе."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "No me gusta llamar la atención."
+              options: "Не люблю привлекать внимание. | Он работает в отделе игрушек. | Пахнет, как в парфюмерном отделе."
+              explain: "No me gusta llamar la atención. — Не люблю привлекать внимание."
+              noaudio:
+                q: "Что значит «No me gusta llamar la atención»?"
+                options: "Не люблю привлекать внимание. | Он работает в отделе игрушек. | Пахнет, как в парфюмерном отделе."
+            - say: "Trabaja en la sección de juguetes."
+              options: "Он работает в отделе игрушек. | Не люблю привлекать внимание. | Всё по одной цене: три евро."
+              explain: "Trabaja en la sección de juguetes. — Он работает в отделе игрушек."
+              noaudio:
+                q: "Что значит «Trabaja en la sección de juguetes»?"
+                options: "Он работает в отделе игрушек. | Не люблю привлекать внимание. | Всё по одной цене: три евро."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Llena el carrito."
+              q: "Llena el ___."
+              a: carrito
+              format: "одно слово"
+              noaudio:
+                q: "Наполни тележку. Llena el ___."
+                a: "carrito | carro"
+                format: "одно слово"
+              explain: "Llena el carrito. — Наполни тележку."
+            - say: "Es un ahorro de tiempo."
+              q: "Es un ___ de tiempo."
+              a: ahorro
+              format: "одно слово"
+              noaudio:
+                q: "Это экономия времени. Es un ___ de tiempo."
+                a: ahorro
+                format: "одно слово"
+              explain: "Es un ahorro de tiempo. — Это экономия времени."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Esa talla está agotada."
+              a: "Esa talla está agotada"
+              explain: "Esa talla está agotada. — Этот размер распродан."
+              noaudio:
+                q: "Напишите по-испански: «Этот размер распродан»."
+                a: "Esa talla está agotada"
+            - say: "Aquí se vende a precio fijo."
+              a: "Aquí se vende a precio fijo"
+              explain: "Aquí se vende a precio fijo. — Здесь торгуют по твёрдой цене."
+              noaudio:
+                q: "Напишите по-испански: «Здесь торгуют по твёрдой цене»."
+                a: "Aquí se vende a precio fijo"
+
+  - id: escribe
+    kind: practice
+    title: "La historia de una prenda"
+    goal: "рассказать историю одной вещи"
+    version: 2
+    allow: [codo, agujero, bufanda, "botón", irlanda, oveja, pica, hombros, lana, seda, "algodón", cintura, el, los, las, la, que, a]
+    blocks:
+      - "У каждого в шкафу висит вещь, которую нельзя выбросить."
+      - table:
+          id: prenda_plan
+          title: "План рассказа"
+          rows:
+            - ["что это", "Es un abrigo de lana gris, hecho a mano."]
+            - ["откуда", "Me lo cosió mi abuela en 1998."]
+            - ["как сидит", "Me aprieta un poco en los hombros."]
+            - ["почему не выбросить", "No hay nada que abrigue como él."]
+            - ["что с ним будет", "Se lo daré a alguien que lo quiera."]
+      - choose:
+          title: "Как точнее?"
+          skill: no_hay_que
+          rule: prenda_plan
+          items:
+            - q: "Нет ничего, что так греет."
+              options: "No hay nada que abrigue así. | No hay nada que abriga así. | Hay nada que abrigue así."
+              explain: "No hay nada que → abrigue."
+            - q: "Есть пальто, которое греет."
+              options: "Tengo un abrigo que abriga. | Tengo un abrigo que abrigue. | Busco un abrigo que abriga."
+              explain: "Вещь известна → abriga."
+      - write:
+          title: "Допишите"
+          skill: ropa_b1
+          rule: prenda_plan
+          format: "одно слово"
+          items:
+            - q: "Es una falda ___ a mano. (hacer)"
+              a: hecha
+              explain: "Falda → hecha."
+            - q: "Un jersey de ___, muy caliente. (шерсть)"
+              a: lana
+              explain: "De lana."
+      - build:
+          title: "Соберите фразу"
+          skill: que_abrigue
+          rule: none
+          items:
+            - es: "Busco unas botas que no me aprieten."
+              ru: "Ищу сапоги, которые бы мне не жали."
+              extra: [aprietan]
+      - compose:
+          title: "История вещи"
+          skill: [ropa_b1, que_abrigue]
+          rule: none
+          items:
+            - q: "Опишите вещь, с которой вы не можете расстаться, 70–100 слов: что это и из чего · откуда она у вас · что с ней случилось · почему ничего подобного нет · кому вы её отдадите."
+              format: "Tengo un… de…"
+              words: [50, 160]
+              sentences: 5
+              checks:
+                - label: "вещь и ткань"
+                  any: [lana, "algodón", seda, cuero, tela, vestido, abrigo, jersey, camisa, falda, chaqueta, botas, zapatos, pantalones, bufanda, chaleco]
+                - label: "прошлое"
+                  re: "\\b\\w+(o|io|e|aba|ia|aron|ieron)\\b"
+                - label: "ничего подобного"
+                  re: "\\bno (hay|tengo|conozco|encuentro|he encontrado) (a )?(nada|nadie|ningun|ninguna|otro|otra)\\b"
+                - label: "кому"
+                  re: "\\b(alguien|dare|daria|regalare|dejare)\\b"
+                - label: "как сидит или что сломано"
+                  any: [aprieta, aprietan, queda, quedan, roto, rota, estropeado, estropeada, cremallera, "botón", botones, agujero, cintura]
+              sample: "Tengo un jersey de lana verde que era de mi padre. Lo compró en Irlanda en 1990, en una tienda que olía a oveja. Me queda grande, tiene un agujero en el codo y la lana pica. Mi hermana lo cosió dos veces y mi perro lo rompió tres. Pero no hay nada que abrigue así. Cuando me lo pongo, oigo a mi padre decir: «Cierra la puerta, que entra frío». Un día se lo daré a alguien que tenga siempre las manos frías."
+              sample_ru: "У меня есть зелёный шерстяной свитер, который был папиным. Он купил его в Ирландии в 1990 году, в магазине, пахнувшем овцой. Мне он велик, на локте дыра, шерсть колется. Сестра зашивала его дважды, а собака рвала трижды. Но ничто так не греет. Когда я его надеваю, слышу, как папа говорит: «Закрой дверь, холод идёт». Когда-нибудь отдам его тому, у кого всегда холодные руки."
+
+  - id: drill
+    kind: practice
+    title: "¿Lo tienes o lo buscas?"
+    goal: "выбрать между известным и искомым"
+    version: 2
+    allow: ["ningún", los, las, que, a, en, con, hasta, tenga, dejar, dejo, tener, tengo, tiene, sabe, saber, pongo, combinar, combine]
+    blocks:
+      - review:
+          title: "Вспомним"
+          skills: [cuando_subj, hasta_que, no_creo_que]
+          n: 3
+      - choose:
+          title: "Выберите форму"
+          skill: que_abrigue
+          rule: none
+          items:
+            - q: "Vivo en una calle que ___ mucho ruido."
+              options: "tiene | tenga | tener"
+              explain: "Улица известна → tiene."
+            - q: "Quiero vivir en una calle que no ___ ruido."
+              options: "tenga | tiene | tener"
+              explain: "Ищем → tenga."
+            - q: "¿Conoces a alguien que ___ coser?"
+              options: "sepa | sabe | saber"
+              explain: "Есть ли такой? → sepa."
+      - write:
+          title: "Дополните"
+          skill: no_hay_que
+          rule: none
+          format: "форма глагола"
+          items:
+            - q: "No tengo nada que (combinar) ___ con esto."
+              a: combine
+              explain: "Combinar → combine."
+            - q: "No hay ningún bar que (abrir) ___ a las cinco."
+              a: abra
+              explain: "Abrir → abra."
+      - write:
+          title: "Как хочешь"
+          skill: lo_que_quieras
+          rule: none
+          format: "два-три слова"
+          items:
+            - q: "¿Qué me pongo? — Ponte ___."
+              a: "lo que quieras"
+              explain: "Lo que quieras."
+            - q: "¿Cuándo vuelvo? — Vuelve ___."
+              a: "cuando quieras"
+              explain: "Cuando quieras."
+      - choose:
+          title: "Послушайте"
+          skill: compra_b1
+          rule: none
+          items:
+            - say: "Se lo dejo en veinte, señora."
+              options: "Отдам вам за двадцать, сеньора. | Осталось двадцать штук, сеньора. | Я оставлю его вам в двадцать часов."
+              explain: "Dejar en — уступить за."
+              noaudio:
+                q: "Что значит «Se lo dejo en veinte, señora»?"
+                options: "Отдам вам за двадцать, сеньора. | Осталось двадцать штук, сеньора. | Я оставлю его вам в двадцать часов."
+      - write:
+          title: "По-испански"
+          skill: ropa_b1
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Туфли мне жмут."
+              a: "Los zapatos me aprietan | Me aprietan los zapatos | Me quedan pequeños los zapatos"
+              explain: "Me aprietan."
+            - q: "Мне нужна куртка, которая бы грела."
+              a: "Necesito una chaqueta que abrigue | Quiero una chaqueta que abrigue | Busco una chaqueta que abrigue | Necesito una cazadora que abrigue"
+              explain: "Que abrigue."
+      - build:
+          title: "Соберите фразу"
+          skill: no_hay_que
+          rule: none
+          items:
+            - es: "No encuentro nada que me quede bien."
+              ru: "Не могу найти ничего, что бы мне подошло."
+              extra: [queda]
+
+  - id: repaso_4
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · кувшин · поднос"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [suave, el, la, a, de, con, vuelta, cura, suegro, "cóbreme", "vacía", "está", viaje, tienen, disfruta, merece]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Merece la pena esperar."
+              options: "Стоит подождать. | Графин с вином пуст. | Я уронил поднос."
+              explain: "Merece la pena esperar. — Стоит подождать."
+              noaudio:
+                q: "Что значит «Merece la pena esperar»?"
+                options: "Стоит подождать. | Графин с вином пуст. | Я уронил поднос."
+            - say: "Fue una noche extraordinaria."
+              options: "Это был необыкновенный вечер. | Мой тесть — валенсиец. | Куриный бульон лечит всё."
+              explain: "Fue una noche extraordinaria. — Это был необыкновенный вечер."
+              noaudio:
+                q: "Что значит «Fue una noche extraordinaria»?"
+                options: "Это был необыкновенный вечер. | Мой тесть — валенсиец. | Куриный бульон лечит всё."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Мой тесть — валенсиец. Mi suegro es ___."
+              a: valenciano
+              format: "одно слово, начинается на «v…»"
+              explain: "Mi suegro es valenciano. — Мой тесть — валенсиец."
+            - q: "Наслаждайся поездкой. ___ viaje."
+              a: "Disfruta del"
+              format: "выражение: 2 слова, начинается на «d…»"
+              explain: "Disfruta del viaje. — Наслаждайся поездкой."
+            - q: "Посадка была мягкой. El ___ fue suave."
+              a: aterrizaje
+              format: "одно слово, начинается на «a…»"
+              explain: "El aterrizaje fue suave. — Посадка была мягкой."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "El caldo de pollo lo cura todo."
+              ru: "Куриный бульон лечит всё."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Графин с вином пуст. La ___ de vino está vacía."
+              a: jarra
+              format: "одно слово, начинается на «j…»"
+              explain: "La jarra de vino está vacía. — Графин с вином пуст."
+            - q: "Вы что-нибудь посоветуете? ¿Tienen alguna ___?"
+              a: sugerencia
+              format: "одно слово, начинается на «s…»"
+              explain: "¿Tienen alguna sugerencia? — Вы что-нибудь посоветуете?"
+            - q: "Возьмите, пожалуйста, сдачи не надо. ___, por favor, y quédese con la vuelta."
+              a: "Cóbrese | Cóbreme"
+              format: "одно слово, начинается на «c…»"
+              explain: "Cóbrese, por favor, y quédese con la vuelta. — Возьмите, пожалуйста, сдачи не надо."
+            - q: "Я уронил поднос. Se me cayó la ___."
+              a: bandeja
+              format: "одно слово, начинается на «b…»"
+              explain: "Se me cayó la bandeja. — Я уронил поднос."
+
+  - id: mision
+    kind: practice
+    title: "Regatear en el mercado"
+    goal: "описать вещь, примерить и поторговаться"
+    version: 2
+    allow:
+      - hombros
+      - guante
+      - gracioso
+      - trato
+      - enorme
+      - "atrás"
+      - funcione
+      - antiguo
+      - "botón"
+      - vendedora
+      - regatear
+      - ofrece
+      - lana
+      - seda
+      - talla
+      - el
+      - los
+      - ninguno
+      - que
+      - cara
+      - a
+      - hacia
+      - de
+      - en
+      - hasta
+      - treinta
+      - barato
+      - tenga
+      - vale
+      - hecho
+      - doy
+      - tengo
+      - un
+      - tiene
+      - al
+      - como
+      - pago
+      - solo
+      - tarde
+      - estaba
+      - cuesta
+      - cueste
+      - llamad
+    blocks:
+      - mission:
+          id: mercado_mision
+          title: "Последние два часа рынка"
+          text: "Завтра вы идёте на праздник в горную деревню. Нужна тёплая и нарядная вещь, в кошельке сорок евро. Найдите её и сбейте цену."
+      - chat:
+          id: vendedora
+          title: "Продавщица с рынка"
+          with: "Vecina"
+          skill: que_abrigue
+          turns:
+            - say: "¡Buenas! ¿Qué se le ofrece? | Добрый день! Что желаете?"
+              task: "Опишите, что ищете: вещь и два условия."
+              compose:
+                format: "Busco un… que…"
+                words: [5, 35]
+                checks:
+                  - label: "искомая вещь"
+                    re: "\\b(busco|necesito|quiero) (\\w+ ){1,4}que\\b"
+                  - label: "условие"
+                    any: [abrigue, sea, tenga, pese, cueste, quede, caro, cara, barato]
+                sample: "Busco una chaqueta que abrigue y que no sea muy cara."
+                sample_ru: "Ищу куртку, чтобы грела и была не очень дорогой."
+            - say: "Tengo este abrigo de lana. ¡Hecho a mano! | Есть вот это шерстяное пальто. Ручной работы!"
+              task: "Скажите, что оно вам жмёт в плечах."
+              write: "Me aprieta en los hombros | Me aprieta un poco en los hombros | Este abrigo me aprieta en los hombros | Me queda pequeño en los hombros"
+              format: "Me aprieta en los hombros."
+            - say: "¿Y este chaleco? Le queda como un guante. | А этот жилет? Сидит как влитой."
+              task: "Спросите, из чего он."
+              choose: "¿De qué tela es? | ¿De qué talla quiere? | ¿De más es?"
+              explain: "De qué tela — из какой ткани."
+            - say: "Lana y seda. Sesenta euros. A precio fijo. | Шерсть и шёлк. Шестьдесят евро. Цена твёрдая."
+              build: "No tengo nada que cueste tanto."
+              ru: "У меня нет ничего, что стоило бы столько."
+              extra: [cuesta]
+            - say: "¡Qué gracioso! Vale, cincuenta. | Какой шутник! Ладно, пятьдесят."
+              task: "Предложите свою цену и объясните почему."
+              compose:
+                format: "Le doy… porque…"
+                words: [5, 35]
+                checks:
+                  - label: "цена"
+                    re: "\\b(doy|treinta|treinta y cinco|cuarenta|contado|suelto)\\b"
+                  - label: "довод"
+                    any: [porque, anticuado, "botón", cremallera, estropeado, falta, roto, usado, contado, solo]
+                sample: "Le doy cuarenta al contado, porque le falta un botón."
+                sample_ru: "Даю сорок наличными: тут не хватает пуговицы."
+            - say: "¡Usted ha nacido para esto! Trato hecho. ¿Se lo envuelvo? | Вы рождены для этого! Договорились. Завернуть?"
+      - compose:
+          title: "Объявление"
+          free: true
+          skill: [que_abrigue, no_hay_que, ropa_b1]
+          rule: none
+          items:
+            - q: "Рынок закрыт, а подарок для друга вы не нашли. Напишите объявление в районный чат, 50–80 слов: что ищете (три условия) · что уже видели и почему не подошло · сколько можете заплатить · как с вами связаться."
+              format: "¡Hola, vecinos! Busco…"
+              words: [35, 130]
+              sentences: 4
+              checks:
+                - label: "искомая вещь"
+                  re: "\\b(busco|necesito|quiero) (\\w+ ){1,5}que\\b"
+                - label: "ничего не подошло"
+                  re: "\\bno (hay|he visto|he encontrado|encuentro|tengo) (nada|ninguno|ninguna|ningun)\\b"
+                - label: "деньги"
+                  any: [euros, pagar, pago, contado, precio, fortuna]
+                - label: "связь"
+                  any: [llamad, llamadme, escribid, escribidme, "cuando queráis", "teléfono", chat]
+              sample: "¡Hola, vecinos! Busco un reloj de pulsera antiguo que funcione, que no sea enorme y que no cueste una fortuna. Es para un amigo que siempre llega tarde. En el mercado no he encontrado nada que me guste: uno estaba estropeado y el otro andaba hacia atrás. Puedo pagar hasta cincuenta euros, al contado. Si alguien tiene uno en un cajón, llamadme cuando queráis. Vivo en el tercero B. ¡Gracias!"
+              sample_ru: "Привет, соседи! Ищу старинные наручные часы: чтобы ходили, не были огромными и не стоили целое состояние. Это для друга, который вечно опаздывает. На рынке я не нашёл ничего, что бы мне понравилось: одни были сломаны, другие шли назад. Могу заплатить до пятидесяти евро, наличными. Если у кого-то такие лежат в ящике, звоните когда угодно. Я живу на третьем, квартира «Б». Спасибо!"
+
+  - id: quiz
+    kind: quiz
+    title: "Тест: Busco un abrigo que abrigue"
+    goal: "проверить цели темы: искомая вещь, ткани, оплата"
+    version: 2
+    check: soft
+    allow: [bolso, pica, monedas, "algodón", la, que, a, de, venta, tenga, donde, tengo, llevo, un, como, pago, terraza, "está", cuesta, llamas]
+    blocks:
+      - "Это тест по теме «Busco un abrigo que abrigue»: пятнадцать заданий."
+      - cando:
+          - "описать искомое: busco un piso que tenga terraza"
+          - "сказать, что подходящего нет: no hay nada que me guste"
+          - "оставить выбор: lo que quieras, cuando quieras"
+          - "назвать ткань, размер и способ оплаты"
+      - write:
+          title: "Диктант"
+          skill: que_abrigue
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Busco unos zapatos que no me aprieten."
+              a: "Busco unos zapatos que no me aprieten"
+              explain: "Busco unos zapatos que no me aprieten. — Я ищу туфли, которые бы мне не жали."
+              noaudio:
+                q: "Напишите по-испански: «Я ищу туфли, которые бы мне не жали»."
+                a: "Busco unos zapatos que no me aprieten"
+      - choose:
+          title: "Послушайте"
+          rule: none
+          items:
+            - say: "No hay nadie que cosa como ella."
+              options: "Никто не шьёт так, как она. | Она ничего не шьёт. | Она шьёт, как все."
+              explain: "No hay nadie que…"
+              noaudio:
+                q: "Что значит «No hay nadie que cosa como ella»?"
+                options: "Никто не шьёт так, как она. | Она ничего не шьёт. | Она шьёт, как все."
+              skill: no_hay_que
+            - say: "Está agotado, pero puede encargarlo."
+              options: "Распродано, но можно заказать. | Есть, но дорого. | Заказ уже готов."
+              explain: "Agotado — распродано."
+              noaudio:
+                q: "Что значит «Está agotado, pero puede encargarlo»?"
+                options: "Распродано, но можно заказать. | Есть, но дорого. | Заказ уже готов."
+              skill: compra_b1
+            - say: "Siéntate donde quieras."
+              options: "Садись где хочешь. | Садись, если хочешь. | Где ты хочешь сидеть?"
+              explain: "Donde quieras."
+              noaudio:
+                q: "Что значит «Siéntate donde quieras»?"
+                options: "Садись где хочешь. | Садись, если хочешь. | Где ты хочешь сидеть?"
+              skill: lo_que_quieras
+      - write:
+          title: "Вставьте форму"
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Quiero un coche que (gastar) ___ poco."
+              a: gaste
+              explain: "Ищем → gaste."
+              skill: que_abrigue
+            - q: "Tengo un coche que (gastar) ___ poco."
+              a: gasta
+              explain: "Машина есть → gasta."
+              skill: que_abrigue
+            - q: "Aquí no hay nada que me (interesar) ___."
+              a: interese
+              explain: "No hay nada que → interese."
+              skill: no_hay_que
+      - write:
+          title: "Скажите по-испански"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Делай что хочешь."
+              a: "Haz lo que quieras | Haz lo que te guste | Haz lo que te apetezca"
+              explain: "Lo que quieras."
+              skill: lo_que_quieras
+            - q: "Из какой это ткани?"
+              a: "¿De qué tela es? | ¿De qué es? | ¿De qué tela es esto? | ¿Qué tela es?"
+              explain: "De qué tela."
+              skill: ropa_b1
+      - build:
+          title: "Соберите фразу"
+          skill: compra_b1
+          rule: none
+          items:
+            - es: "Este vestido no está a la venta."
+              ru: "Это платье не продаётся."
+              extra: [vende]
+    quiz:
+      - q: "Ese bolso cuesta una ___."
+        options: "fortuna | sección | prenda"
+        explain: "Целое состояние."
+        skill: compra_b1
+      - q: "La camisa es de ___: no pica."
+        options: "algodón | mostrador | tacón"
+        explain: "Хлопок."
+        skill: ropa_b1
+      - q: "No tengo monedas: no llevo ___."
+        options: "suelto | pago | gasto"
+        explain: "Мелочь."
+        skill: compra_b1
+      - q: "Todos te miran: llamas la ___."
+        options: "atención | moda | tela"
+        explain: "Привлекать внимание."
+        skill: ropa_b1
+      - q: "¿Conoces a alguien que ___ francés?"
+        options: "hable | habla | hablar"
+        explain: "Ищем → hable."
+        skill: que_abrigue

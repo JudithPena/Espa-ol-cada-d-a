@@ -9,6 +9,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Set
 from dataclasses import dataclass
 from functools import lru_cache
 
@@ -44,6 +45,9 @@ def generated_forms(item: VocabItem, features: frozenset[str] | set[str]) -> set
         for core in item.cores:
             for form in morph.adjective_forms(core):
                 out.add(morph.plural(form))
+    elif item.pos == "word" and "clitics" in features:
+        # culpable → culpables, inocente → inocentes: прилагательные без рода записаны одним словом
+        out.update(morph.plural(core) for core in item.cores if core.endswith(("ble", "nte", "al", "il", "ista", "az", "or")))
     if "superlative" in features and (item.pos == "adj" or (item.pos == "word" and len(item.cores) == 1
                                                              and " " not in item.cores[0] and item.cores[0].isalpha())):
         # -ísimo от прилагательных (caro/a → carísimo) и неизменяемых слов вроде fácil, grande, mucho
@@ -53,7 +57,8 @@ def generated_forms(item: VocabItem, features: frozenset[str] | set[str]) -> set
         for inf in item.cores:
             info = morph.verb_info(inf)
             feature = _PRESENT_FEATURE.get(morph.present_group(inf, info))
-            if feature in features:
+            # Особые формы (huyo, digo) до B1 вводит таблица урока; с B1 ученик узнаёт их у любого глагола
+            if feature in features or "clitics" in features:
                 out.update(morph.present(inf, info))
             if "reflexive" in features:
                 out.update(morph.reflexive_infinitives(inf))
@@ -61,6 +66,9 @@ def generated_forms(item: VocabItem, features: frozenset[str] | set[str]) -> set
                 out.add(morph.gerund(inf, info))
             if "participle" in features:
                 out.add(morph.participle(inf, info))
+            if "participle_agreement" in features:
+                part = morph.participle(inf, info)
+                out.update((part + "s", part[:-1] + "a", part[:-1] + "as"))
             if ("preterite_irregular" if morph.is_preterite_irregular(inf) else "preterite") in features:
                 out.update(morph.preterite(inf, info))
             if "imperfect" in features:
@@ -69,6 +77,12 @@ def generated_forms(item: VocabItem, features: frozenset[str] | set[str]) -> set
                 out.update(morph.imperative(inf, info))
             if "conditional" in features:
                 out.update(morph.conditional(inf))
+            if "future" in features:
+                out.update(morph.future(inf))
+            if "subjunctive" in features:
+                out.update(morph.subjunctive(inf, info))
+            if "imperfect_subjunctive" in features:
+                out.update(morph.imperfect_subjunctive(inf, info))
     return {f.lower() for f in out}
 
 
@@ -247,10 +261,50 @@ class Issue:
         return f"Урок {self.lesson.number} ({self.lesson.id}): {self.message}"
 
 
+def clitic_hosts(item: VocabItem, features: frozenset[str] | set[str]) -> set[str]:
+    """Формы глагола, к которым прикрепляются местоимения (без знаков ударения): contar, contando, cuenta, cuente.
+
+    У глагола внутри фразы (darse cuenta de, echar de menos) берём первое слово.
+    """
+    out: set[str] = set()
+    for core in item.cores:
+        inf = core.split()[0].lower() if core.split() else ""
+        if item.pos not in ("verb", "phrase") or not morph.is_verb(inf):
+            continue
+        info = morph.verb_info(inf)
+        out.add(morph.split_verb(inf)[0])
+        if "gerund" in features:
+            out.add(morph.gerund(inf, info))
+        if "imperative" in features:
+            out.update(morph.imperative(inf, info))
+    return {morph.strip_accents(f.lower()) for f in out}
+
+
+class KnownForms(Set):
+    """Формы, известные к уроку: общий словарь «форма → номер урока», а не копия множества на каждый урок."""
+
+    def __init__(self, first: dict[str, int], index: int):
+        self._first, self._index = first, index
+
+    def __contains__(self, form) -> bool:
+        return self._first.get(form, self._index + 1) <= self._index
+
+    def __iter__(self):
+        return (f for f, i in self._first.items() if i <= self._index)
+
+    def __len__(self) -> int:
+        return sum(i <= self._index for i in self._first.values())
+
+    @classmethod
+    def _from_iterable(cls, it):
+        return frozenset(it)
+
+
 class Lexicon:
     def __init__(self, course: Course):
         self.course = course
-        self.known_at: list[frozenset[str]] = []
+        self.known_at: list[KnownForms] = []
+        self._hosts: dict[str, int] = {}   # формы, к которым прикрепляются местоимения → номер урока
         self.features_at: list[frozenset[str]] = []
         self.first_seen: dict[str, Lesson] = {}
         # Слова, которые урок вводит явно (карточка, forms, спряжение), без форм, выведенных по грамматике:
@@ -261,30 +315,36 @@ class Lexicon:
         self._build()
 
     def _build(self) -> None:
-        known: set[str] = set()
+        first: dict[str, int] = {}
         features: set[str] = set()
         items: list[VocabItem] = []
-        for lesson in self.course.lessons:
-            before = set(known)
+        for index, lesson in enumerate(self.course.lessons):
+            known: set[str] = set()
             taught: set[str] = set()
             new_features = set(lesson.unlocks) - features
             features |= new_features
             if new_features:
                 for item in items:
                     known |= generated_forms(item, new_features)
+                    for host in clitic_hosts(item, features):
+                        self._hosts.setdefault(host, index)
             for item in lesson.vocab:
                 items.append(item)
                 taught |= item.base_forms()
                 known |= item.base_forms()
                 known |= generated_forms(item, features)
+                for host in clitic_hosts(item, features):
+                    self._hosts.setdefault(host, index)
             taught |= set(lesson.forms) | conjugation_forms(lesson)
             known |= set(lesson.forms)
             known |= conjugation_forms(lesson)
-            for form in known - before:
-                self.first_seen[form] = lesson
+            for form in known:
+                if form not in first:
+                    first[form] = index
+                    self.first_seen[form] = lesson
             for form in taught:
                 self.first_taught.setdefault(form, lesson)
-            self.known_at.append(frozenset(known))
+            self.known_at.append(KnownForms(first, index))
             self.features_at.append(frozenset(features))
 
     # ------------------------------------------------------------ проверки
@@ -297,7 +357,14 @@ class Lexicon:
             low in self.known_at[lesson.index]
             or low in self.course.meta_words
             or low in {a.lower() for a in lesson.allow}
+            or self.clitic_host(low, lesson) is not None
         )
+
+    def clitic_host(self, word: str, lesson: Lesson) -> str | None:
+        """Форма глагола, к которой прикреплены местоимения (contarte → contar), если такое слово уже понятно."""
+        if "clitics" not in self.features_at[lesson.index]:
+            return None
+        return next((h for h in morph.split_clitics(word) if self._hosts.get(h, lesson.index + 1) <= lesson.index), None)
 
     def unknown_words(self, text: str, lesson: Lesson) -> list[str]:
         return [w for w in spanish_words(checkable(text)) if not self.is_known(w, lesson)]

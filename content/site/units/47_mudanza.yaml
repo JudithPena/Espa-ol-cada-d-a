@@ -1,0 +1,2356 @@
+id: mudanza
+number: 47
+level: B1
+title: "La mudanza — переезд"
+goals:
+  - "рассказать о переезде и попросить друзей помочь"
+  - "описать квартиру: какая она и куда выходят окна"
+  - "сказать, куда что поставить: la lámpara la ponemos aquí"
+  - "понять объявление о жилье и расспросить хозяйку"
+
+# План B1, тема 47: дополнение впереди с повтором (B1-4, A2-2), восклицания ¡Vaya…!, ¡Qué… tan…!.
+# Сюжет: Пабло наконец съезжает от родителей. Друзья таскают коробки. Тексты: три объявления, письмо родителям.
+# Карта экранов: docs/site_slide_maps/47_mudanza.md
+lessons:
+  - id: furgoneta
+    kind: dialogue
+    title: "¿Dónde pongo esta caja?"
+    goal: "понять разговор друзей в день переезда"
+    version: 2
+    allow: [caja, cajas, treinta]
+    vocab:
+      - "🚚 la mudanza [муда́нθа] — переезд :: La mudanza es el sábado. — Переезд в субботу."
+      - "🙌 echar una mano [эча́р у́на ма́но] — помочь, подсобить {forms: [echa, echaba, echabais, echaban, echabas, echad, echado, echamos, echan, echando, echaron, echaría, echaríais, echaríamos, echarían, echarías, echas, echaste, echasteis, eche, echen, echo, echábamos, echáis, eché, echó]} :: ¿Me echas una mano? — Поможешь мне?"
+      - "📦 empaquetar [эмпакэта́р] — упаковывать :: Tardé dos días en empaquetar todo. — Я два дня всё упаковывал."
+      - "💪 cargar [карга́р] — грузить; таскать :: Cargamos los muebles en el coche. — Мы погрузили мебель в машину."
+    blocks:
+      - "Суббота, девять утра. Пабло тридцать лет, и сегодня он съезжает от родителей. Друзья уже у подъезда. Послушайте разговор."
+      - dialogue:
+          id: cajas
+          hidden: true
+          lines:
+            - "Pablo: ¡Gracias por venir! Todo está empaquetado. | Спасибо, что пришли! Всё упаковано."
+            - "Tom: ¿Todo esto es tuyo? ¡Hay cincuenta cajas! | Это всё твоё? Тут пятьдесят коробок!"
+            - "Pablo: Son treinta años de vida, Tom. ¿Me echas una mano con el sofá? | Это тридцать лет жизни, Том. Поможешь с диваном?"
+            - "Ana: Y esta caja, ¿dónde la pongo? | А эту коробку куда поставить?"
+            - "Pablo: Esa la lleva Tom. Pesa mucho: son libros. | Её понесёт Том. Она тяжёлая, там книги."
+            - "Ana: ¿Y la lámpara? | А лампа?"
+            - "Pablo: La lámpara la llevo yo. Es de mi abuela. | Лампу понесу я. Она бабушкина."
+            - "Tom: Pablo, aquí hay una caja de tu madre. Pone «sopa». | Пабло, тут коробка от твоей мамы. На ней написано «суп»."
+            - "Pablo: ¡Mamá! ¡Que me voy a otro barrio, no a otro planeta! | Мама! Я же уезжаю в другой район, а не на другую планету!"
+            - "Madre: La sopa la metes en la nevera, hijo. Y las llaves de casa no me las devuelves. | Суп поставишь в холодильник, сынок. А ключи от дома можешь не возвращать."
+      - choose:
+          title: "Что происходит?"
+          source: cajas
+          items:
+            - q: "¿Qué lleva Tom?"
+              options: "Una caja de libros. | La lámpara. | La sopa."
+              explain: "Esa la lleva Tom. Pesa mucho: son libros."
+            - q: "¿Por qué lleva Pablo la lámpara?"
+              options: "Es un recuerdo de su abuela. | Pesa mucho. | Está rota."
+              explain: "La lámpara la llevo yo. Es de mi abuela."
+            - q: "¿Qué le ha preparado su madre?"
+              options: "Comida. | Ropa. | Una fiesta."
+              explain: "Aquí hay una caja de tu madre. Pone «sopa»."
+      - learn: ["la mudanza", "echar una mano", empaquetar, cargar]
+      - match:
+          title: "Соедините пары"
+          free: true
+          rule: none
+          pairs: ["la mudanza — переезд", "echar una mano — помочь, подсобить", "empaquetar — упаковывать", "cargar — грузить; таскать"]
+      - text:
+          id: notice
+          slide: new
+          text: "Послушайте, как говорит Пабло: _**La lámpara la** llevo yo_. Он ставит лампу первой — о ней речь — и повторяет её коротким **la** перед глаголом."
+      - choose:
+          title: "О каком предмете речь?"
+          free: true
+          rule: notice
+          items:
+            - q: "«Esa la lleva Tom»."
+              options: "О коробке. | О диване. | О ключах."
+              explain: "La — женский род: la caja."
+            - q: "«Las llaves no me las devuelves»."
+              options: "О ключах. | О лампе. | О супе."
+              explain: "Las — las llaves."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Терпеть не могу переезды. Odio las ___."
+              a: mudanzas
+              format: "одно слово"
+              explain: "Odio las mudanzas. — Терпеть не могу переезды."
+            - q: "Все помогли Пабло. Todos le ___ a Pablo."
+              a: "echaron una mano | ayudaron"
+              format: "выражение: 3 слова"
+              explain: "Todos le echaron una mano a Pablo. — Все помогли Пабло."
+            - q: "Ты уже упаковал книги? ¿Ya has ___ los libros?"
+              a: empaquetado
+              format: "одно слово"
+              explain: "¿Ya has empaquetado los libros? — Ты уже упаковал книги?"
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Odio las mudanzas."
+              options: "Терпеть не могу переезды. | Мне нравится переезжать. | Переезд был весёлым."
+              explain: "Odio las mudanzas. — Терпеть не могу переезды."
+              noaudio:
+                q: "Что значит «Odio las mudanzas»?"
+                options: "Терпеть не могу переезды. | Мне нравится переезжать. | Переезд был весёлым."
+            - say: "Cargamos los muebles en el coche."
+              options: "Мы погрузили мебель в машину. | Мы купили мебель и машину. | Мебель не влезла в машину."
+              explain: "Cargamos los muebles en el coche. — Мы погрузили мебель в машину."
+              noaudio:
+                q: "Что значит «Cargamos los muebles en el coche»?"
+                options: "Мы погрузили мебель в машину. | Мы купили мебель и машину. | Мебель не влезла в машину."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Cargamos los muebles en el coche."
+              ru: "Мы погрузили мебель в машину."
+
+  - id: la_lampara
+    kind: grammar
+    title: "La lámpara la ponemos aquí"
+    goal: "поставить предмет в начало фразы"
+    version: 2
+    forms: [caja, cajas]
+    allow: [plantas]
+    blocks:
+      - examples:
+          title: "О чём речь?"
+          items:
+            - "**La caja la** lleva Tom. — Коробку несёт Том."
+            - "**El sofá lo** ponemos aquí. — Диван поставим сюда."
+            - "**Los libros los** quiero cerca. — Книги хочу поближе."
+      - note:
+          id: doble
+          text: "Сначала — предмет, о котором речь, потом **lo, la, los, las** и глагол. По-русски мы просто меняем порядок слов: «лампу понесу я». По-испански короткое слово обязательно: _La lámpara **la** llevo yo_, а не _La lámpara llevo yo_."
+      - choose:
+          title: "Чего не хватает?"
+          skill: objeto_delante
+          rule: doble
+          items:
+            - q: "El sofá ___ ponemos en el salón."
+              options: "lo | la | le"
+              explain: "El sofá → lo."
+            - q: "Las sillas ___ lleva Ana."
+              options: "las | la | los"
+              explain: "Las sillas → las."
+            - q: "La cama no ___ quiero en esta habitación."
+              options: "la | lo | se"
+              explain: "La cama → la."
+            - q: "Los platos ___ he guardado en la cocina."
+              options: "los | las | lo"
+              explain: "Los platos → los."
+      - write:
+          title: "Впишите короткое слово"
+          skill: objeto_delante
+          rule: doble
+          format: "lo, la, los или las"
+          items:
+            - q: "La mesa ___ compré en el mercado."
+              a: la
+              explain: "La mesa → la."
+            - q: "El espejo ___ colgamos en el baño."
+              a: lo
+              explain: "El espejo → lo."
+            - q: "Las llaves ___ tiene mi madre."
+              a: las
+              explain: "Las llaves → las."
+      - write:
+          title: "Начните с предмета"
+          skill: objeto_delante
+          rule: doble
+          format: "вся фраза"
+          items:
+            - q: "Pongo la lámpara aquí. → La lámpara…"
+              a: "La lámpara la pongo aquí | La lámpara la pongo yo aquí"
+              explain: "La lámpara + la + глагол."
+              mistakes:
+                "la lámpara pongo aquí": "Не хватает повтора: la lámpara **la** pongo aquí."
+            - q: "Ana lleva los libros. → Los libros…"
+              a: "Los libros los lleva Ana"
+              explain: "Los libros + los + глагол."
+              mistakes:
+                "los libros lleva ana": "Нужен повтор: los libros **los** lleva Ana."
+      - compare:
+          id: normal_del
+          title: "Два порядка"
+          slide: new
+          cards:
+            - head: "обычный порядок"
+              say: false
+              label: "просто факт"
+              tone: blue
+              ex: ["Compré **la mesa** ayer. — Вчера я купил стол."]
+            - head: "предмет впереди"
+              say: false
+              label: "о столе и речь"
+              tone: sun
+              ex: ["**La mesa la** compré ayer. — А стол я купил вчера."]
+      - choose:
+          title: "Что ответить?"
+          skill: objeto_delante
+          rule: normal_del
+          items:
+            - lines: ["Ana: ¿Y esta silla?"]
+              q: "Скажите, что вы поставите её на кухню."
+              options: "La silla la pongo en la cocina. | La silla pongo en la cocina. | La silla lo pongo en la cocina."
+              explain: "Предмет впереди — повтор la."
+            - lines: ["Tom: ¿Qué compraste ayer?"]
+              q: "Ответьте: стол."
+              options: "Compré una mesa. | Una mesa la compré. | La compré una mesa."
+              explain: "Вопрос о новом — обычный порядок, без повтора."
+      - choose:
+          title: "Послушайте"
+          skill: objeto_delante
+          rule: doble
+          items:
+            - say: "El cuadro lo pintó mi abuela."
+              options: "Картину написала моя бабушка. | Моя бабушка на картине. | Картину купила моя бабушка."
+              explain: "El cuadro lo pintó… — картину написала."
+              noaudio:
+                q: "Что значит «El cuadro lo pintó mi abuela»?"
+                options: "Картину написала моя бабушка. | Моя бабушка на картине. | Картину купила моя бабушка."
+      - build:
+          title: "Соберите фразу"
+          skill: objeto_delante
+          rule: doble
+          items:
+            - es: "Las cajas grandes las lleva Tom."
+              ru: "Большие коробки несёт Том."
+              extra: [la]
+            - es: "La sopa la metes en la nevera."
+              ru: "Суп поставь в холодильник."
+              extra: [lo]
+      - compose:
+          title: "Куда что поставим?"
+          skill: objeto_delante
+          rule: doble
+          items:
+            - q: "Вы въезжаете в новую комнату. Скажите, куда поставите три вещи. Начинайте с вещи."
+              format: "La cama la… El armario lo…"
+              words: [10, 50]
+              sentences: 2
+              checks:
+                - label: "повтор la / lo / las / los"
+                  re: "\\b(la|el|las|los) (\\w+ ){1,3}(la|lo|las|los) \\w+"
+              sample: "La cama la pongo debajo de la ventana. El escritorio lo quiero cerca de la puerta. Las plantas las dejo en el balcón."
+              sample_ru: "Кровать поставлю под окном. Письменный стол хочу у двери. Цветы оставлю на балконе."
+
+  - id: vocab_piso
+    kind: vocab
+    title: "¿Cómo es el piso?"
+    goal: "описать квартиру одним абзацем"
+    version: 2
+    allow: [mirad, vistas, cabe, tejados]
+    vocab:
+      - "🏟 espacioso/a [эспаθьо́со, эспаθьо́са] — просторный :: El salón es muy espacioso. — Гостиная очень просторная."
+      - "📐 amplio/a [а́мпльо, а́мплья] — просторный, широкий :: Es una casa amplia y tranquila. — Это просторный и тихий дом."
+      - "🛋 acogedor/a [акохэдо́р, акохэдо́ра] — уютный :: Tu casa es muy acogedora. — У тебя очень уютный дом."
+      - "💡 iluminado/a [илумина́до, илумина́да] — освещённый, светлый :: El piso está bien iluminado. — Квартира хорошо освещена."
+      - "🪑 confortable [конфорта́бле] — комфортный, удобный :: El sofá es viejo, pero confortable. — Диван старый, но удобный."
+      - "🪟 exterior [экстэрьо́р] — наружный; с окнами на улицу {forms: [exteriores]} :: Todas las habitaciones son exteriores. — Все комнаты выходят окнами на улицу."
+      - "🏘 dar al patio [дар аль па́тьо] — выходить во двор {forms: [da, daba, dabais, daban, dabas, dad, dado, dais, damos, dan, dando, daría, daríais, daríamos, darían, darías, das, den, di, dieron, dimos, dio, diste, disteis, doy, dábamos, dé], note: \"Dar a — «выходить на»: da al mar, da a la calle.\"} :: Mi ventana da al patio. — Моё окно выходит во двор."
+      - "🚪 privado/a [приба́до, приба́да] — частный, личный :: Es una playa privada. — Это частный пляж."
+    blocks:
+      - "Друзья поднялись на пятый этаж и огляделись."
+      - learn: ["espacioso/a", "amplio/a", "acogedor/a", "iluminado/a"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["espacioso/a — просторный", "amplio/a — просторный, широкий", "acogedor/a — уютный", "iluminado/a — освещённый, светлый"]
+      - learn: [confortable, exterior, "dar al patio", "privado/a"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Buscamos un hotel ___. — Мы ищем комфортный отель."
+              options: "confortable | exterior | patio"
+              explain: "confortable — комфортный, удобный."
+            - q: "Quiero un piso ___, con mucha luz. — Хочу квартиру с окнами на улицу, чтобы много света."
+              options: "exterior | confortable | acogedor"
+              explain: "exterior — наружный; с окнами на улицу."
+            - q: "Las habitaciones que dan al ___ son tranquilas. — Комнаты окнами во двор тихие."
+              options: "patio | acogedor | privado"
+              explain: "dar al patio — выходить во двор."
+            - q: "Tenemos un jardín ___. — У нас собственный сад."
+              options: "privado | iluminada | acogedor"
+              explain: "privado/a — частный, личный."
+      - dialogue:
+          id: vistas
+          title: "Первый взгляд"
+          lines:
+            - "Ana: ¡Qué salón tan espacioso! Y muy bien iluminado. | Какая просторная гостиная! И такая светлая."
+            - "Pablo: Es exterior. Da a una plaza. | Она выходит на улицу. На площадь."
+            - "Tom: ¿Y el dormitorio? | А спальня?"
+            - "Pablo: El dormitorio da al patio. Es pequeño, pero acogedor. | Спальня — во двор. Маленькая, но уютная."
+            - "Tom: ¿Acogedor? Pablo, aquí solo cabe la cama. | Уютная? Пабло, сюда только кровать и влезет."
+            - "Pablo: ¿Y qué más necesito? | А что мне ещё нужно?"
+            - "Ana: ¡Mirad! Hay una terraza privada, con vistas a los tejados. | Смотрите! Тут своя терраса, с видом на крыши."
+            - "Pablo: Por eso cogí el piso. | Поэтому я и взял квартиру."
+      - choose:
+          title: "Какая квартира у Пабло?"
+          source: vistas
+          skill: vivienda_b1
+          items:
+            - q: "¿Qué se ve desde el salón?"
+              options: "Una plaza. | Un patio. | El mar."
+              explain: "Es exterior. Da a una plaza."
+            - q: "¿Qué problema tiene el dormitorio?"
+              options: "Es muy pequeño. | Es muy ruidoso. | No tiene ventana."
+              explain: "Aquí solo cabe la cama."
+            - q: "¿Por qué eligió Pablo este piso?"
+              options: "Por la terraza. | Por el dormitorio. | Por el precio."
+              explain: "«Hay una terraza privada» — «Por eso cogí el piso»."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Ищу просторную кухню. Busco una cocina ___."
+              a: "espaciosa | amplia"
+              format: "одно слово"
+              explain: "Busco una cocina espaciosa. — Ищу просторную кухню."
+            - q: "Это маленький уютный бар. Es un bar pequeño y ___."
+              a: acogedor
+              format: "одно слово"
+              explain: "Es un bar pequeño y acogedor. — Это маленький уютный бар."
+            - q: "Я предпочитаю светлую комнату. Prefiero una habitación bien ___."
+              a: iluminada
+              format: "одно слово"
+              explain: "Prefiero una habitación bien iluminada. — Я предпочитаю светлую комнату."
+            - q: "Комнаты окнами во двор тихие. Las habitaciones que dan al ___ son tranquilas."
+              a: patio
+              format: "одно слово"
+              explain: "Las habitaciones que dan al patio son tranquilas. — Комнаты окнами во двор тихие."
+      - choose:
+          title: "О какой квартире речь?"
+          free: true
+          skill: vivienda_b1
+          rule: none
+          items:
+            - q: "Все окна — на улицу:"
+              options: "Es un piso exterior. | Da al patio. | Es un piso privado."
+              explain: "Exterior — окнами на улицу."
+            - q: "Окна во двор:"
+              options: "Da al patio. | Es exterior. | Está iluminado."
+              explain: "Dar a — выходить на."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Prefiero una habitación bien iluminada."
+              options: "Я предпочитаю светлую комнату. | Мне нужна большая кухня. | Я живу в тёмной комнате."
+              explain: "Prefiero una habitación bien iluminada. — Я предпочитаю светлую комнату."
+              noaudio:
+                q: "Что значит «Prefiero una habitación bien iluminada»?"
+                options: "Я предпочитаю светлую комнату. | Мне нужна большая кухня. | Я живу в тёмной комнате."
+            - say: "Todas las habitaciones son exteriores."
+              options: "Все комнаты выходят окнами на улицу. | В квартире нет комнат с окнами на улицу. | Все комнаты выходят во двор."
+              explain: "Todas las habitaciones son exteriores. — Все комнаты выходят окнами на улицу."
+              noaudio:
+                q: "Что значит «Todas las habitaciones son exteriores»?"
+                options: "Все комнаты выходят окнами на улицу. | В квартире нет комнат с окнами на улицу. | Все комнаты выходят во двор."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Mi ventana da al patio."
+              ru: "Моё окно выходит во двор."
+
+  - id: escucha_piso
+    kind: practice
+    supplemental: true
+    title: "На слух · Осматриваем квартиру"
+    goal: "узнать на слух слова о квартире"
+    version: 2
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Odio las mudanzas."
+              options: "Терпеть не могу переезды. | Это маленький уютный бар. | Ты уже упаковал книги?"
+              explain: "Odio las mudanzas. — Терпеть не могу переезды."
+              noaudio:
+                q: "Что значит «Odio las mudanzas»?"
+                options: "Терпеть не могу переезды. | Это маленький уютный бар. | Ты уже упаковал книги?"
+            - say: "Busco una cocina espaciosa."
+              options: "Ищу просторную кухню. | Терпеть не могу переезды. | Все помогли Пабло."
+              explain: "Busco una cocina espaciosa. — Ищу просторную кухню."
+              noaudio:
+                q: "Что значит «Busco una cocina espaciosa»?"
+                options: "Ищу просторную кухню. | Терпеть не могу переезды. | Все помогли Пабло."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Quiero un piso exterior, con mucha luz."
+              q: "Quiero un piso ___, con mucha luz."
+              a: exterior
+              format: "одно слово"
+              noaudio:
+                q: "Хочу квартиру с окнами на улицу, чтобы много света. Quiero un piso ___, con mucha luz."
+                a: exterior
+                format: "одно слово"
+              explain: "Quiero un piso exterior, con mucha luz. — Хочу квартиру с окнами на улицу, чтобы много света."
+            - say: "Prefiero una habitación bien iluminada."
+              q: "Prefiero una habitación bien ___."
+              a: iluminada
+              format: "одно слово"
+              noaudio:
+                q: "Я предпочитаю светлую комнату. Prefiero una habitación bien ___."
+                a: iluminada
+                format: "одно слово"
+              explain: "Prefiero una habitación bien iluminada. — Я предпочитаю светлую комнату."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "El dormitorio es pequeño, pero la terraza es amplia."
+              q: "Какое слово прозвучало?"
+              options: "amplia | exterior | privado"
+              noaudio:
+                q: "Спальня маленькая, зато терраса просторная. El dormitorio es pequeño, pero la terraza es ___."
+                options: "amplia | exterior | privado"
+              explain: "El dormitorio es pequeño, pero la terraza es amplia. — Спальня маленькая, зато терраса просторная."
+            - say: "Las habitaciones que dan al patio son tranquilas."
+              q: "Какое слово прозвучало?"
+              options: "patio | espaciosa | iluminada"
+              noaudio:
+                q: "Комнаты окнами во двор тихие. Las habitaciones que dan al ___ son tranquilas."
+                options: "patio | espaciosa | iluminada"
+              explain: "Las habitaciones que dan al patio son tranquilas. — Комнаты окнами во двор тихие."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Tom cargó con el sofá él solo."
+              options: "Том тащил диван в одиночку. | Терпеть не могу переезды. | Это маленький уютный бар."
+              explain: "Tom cargó con el sofá él solo. — Том тащил диван в одиночку."
+              noaudio:
+                q: "Что значит «Tom cargó con el sofá él solo»?"
+                options: "Том тащил диван в одиночку. | Терпеть не могу переезды. | Это маленький уютный бар."
+            - say: "Todos le echaron una mano a Pablo."
+              options: "Все помогли Пабло. | Ищу просторную кухню. | Ты уже упаковал книги?"
+              explain: "Todos le echaron una mano a Pablo. — Все помогли Пабло."
+              noaudio:
+                q: "Что значит «Todos le echaron una mano a Pablo»?"
+                options: "Все помогли Пабло. | Ищу просторную кухню. | Ты уже упаковал книги?"
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Es un bar pequeño y acogedor."
+              q: "Es un bar pequeño y ___."
+              a: acogedor
+              format: "одно слово"
+              noaudio:
+                q: "Это маленький уютный бар. Es un bar pequeño y ___."
+                a: acogedor
+                format: "одно слово"
+              explain: "Es un bar pequeño y acogedor. — Это маленький уютный бар."
+            - say: "¿Ya has empaquetado los libros?"
+              q: "¿Ya has ___ los libros?"
+              a: empaquetado
+              format: "одно слово"
+              noaudio:
+                q: "Ты уже упаковал книги? ¿Ya has ___ los libros?"
+                a: empaquetado
+                format: "одно слово"
+              explain: "¿Ya has empaquetado los libros? — Ты уже упаковал книги?"
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Es una playa privada."
+              a: "Es una playa privada"
+              explain: "Es una playa privada. — Это частный пляж."
+              noaudio:
+                q: "Напишите по-испански: «Это частный пляж»."
+                a: "Es una playa privada"
+            - say: "Mi ventana da al patio."
+              a: "Mi ventana da al patio"
+              explain: "Mi ventana da al patio. — Моё окно выходит во двор."
+              noaudio:
+                q: "Напишите по-испански: «Моё окно выходит во двор»."
+                a: "Mi ventana da al patio"
+
+  - id: vaya_piso
+    kind: grammar
+    title: "¡Vaya piso!"
+    goal: "выразить восторг и ужас одной фразой"
+    version: 2
+    allow: [vistas, huele, cuarto]
+    vocab:
+      - "🤩 ¡vaya piso! [ба́йа пи́со] — ну и квартира! {note: \"Восхищение или ужас — покажет голос.\"} :: ¡Vaya piso! ¡Es enorme! — Ну и квартира! Она огромная!"
+    blocks:
+      - learn: ["¡vaya piso!"]
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "¡Vaya piso! ¡Es enorme!"
+              ru: "Ну и квартира! Она огромная!"
+      - examples:
+          title: "Две модели"
+          items:
+            - "**¡Vaya** piso**!** — Ну и квартира!"
+            - "**¡Qué** piso **tan** bonito**!** — Какая красивая квартира!"
+            - "**¡Qué** día **más** largo**!** — Какой длинный день!"
+            - "**¡Qué** bien huele**!** — Как вкусно пахнет!"
+      - note:
+          id: modelo
+          text: "После **vaya** — существительное без артикля: _¡Vaya **coche**!_ После **qué** с прилагательным между словами встаёт **tan** или **más**: _¡Qué cocina **tan** pequeña!_ Оба слова на письме стоят между ¡ и !."
+      - choose:
+          title: "Соберите восклицание"
+          skill: vaya_que
+          rule: modelo
+          items:
+            - q: "¡___ terraza! ¡Se ve toda la ciudad!"
+              options: "Vaya | Tan | Muy"
+              explain: "Vaya + существительное."
+            - q: "¡Qué cocina ___ pequeña!"
+              options: "tan | muy | tanto"
+              explain: "Qué … tan + прилагательное."
+            - q: "¡Qué vecinos ___ simpáticos!"
+              options: "más | mucho | muy"
+              explain: "Qué … más / tan."
+      - choose:
+          title: "Восторг или ужас?"
+          skill: vaya_que
+          rule: modelo
+          items:
+            - say: "¡Vaya ruido! No se puede dormir."
+              options: "Возмущение. | Восхищение."
+              explain: "No se puede dormir — это жалоба."
+              noaudio:
+                q: "Что значит «¡Vaya ruido! No se puede dormir»?"
+                options: "Возмущение. | Восхищение."
+            - say: "¡Vaya vistas! Se ve el mar."
+              options: "Восхищение. | Возмущение."
+              explain: "Se ve el mar — радость."
+              noaudio:
+                q: "Что значит «¡Vaya vistas! Se ve el mar»?"
+                options: "Восхищение. | Возмущение."
+      - write:
+          title: "Воскликните"
+          skill: vaya_que
+          rule: modelo
+          format: "фраза по-испански"
+          items:
+            - q: "Ну и дом!"
+              a: "¡Vaya casa! | ¡Qué casa! | ¡Vaya casa tan grande!"
+              explain: "Vaya + существительное."
+            - q: "Какая уютная комната!"
+              a: "¡Qué habitación tan acogedora! | ¡Qué habitación más acogedora! | ¡Qué cuarto tan acogedor! | ¡Qué cuarto más acogedor!"
+              explain: "Qué … tan / más."
+            - q: "Какой длинный коридор!"
+              a: "¡Qué pasillo tan largo! | ¡Qué pasillo más largo! | ¡Vaya pasillo!"
+              explain: "Qué … tan largo."
+      - build:
+          title: "Соберите фразу"
+          skill: vaya_que
+          rule: modelo
+          items:
+            - es: "¡Qué lámpara tan antigua!"
+              ru: "Какая старинная лампа!"
+              extra: [muy]
+            - es: "¡Vaya sofá más incómodo!"
+              ru: "Ну и неудобный же диван!"
+              extra: [muy]
+      - choose:
+          title: "Что скажете?"
+          skill: vaya_que
+          rule: none
+          items:
+            - lines: ["Pablo: Mira, el baño no tiene puerta."]
+              q: "Возмутитесь."
+              options: "¡Vaya baño! | ¡Qué bien! | ¡Enhorabuena!"
+              explain: "Vaya с отрицательным смыслом."
+            - lines: ["Ana: He hecho una tarta de tres pisos."]
+              q: "Восхититесь."
+              options: "¡Vaya tarta! | ¡Vaya, hombre! | ¡Qué pena!"
+              explain: "¡Vaya tarta! — «вот это торт!»; ¡Vaya, hombre! — досада."
+      - compose:
+          title: "Первое впечатление"
+          skill: vaya_que
+          rule: modelo
+          items:
+            - q: "Вы вошли в квартиру мечты — или кошмара. Три восклицания и одно объяснение."
+              format: "¡Vaya…! ¡Qué… tan…!"
+              words: [6, 45]
+              sentences: 2
+              checks:
+                - label: vaya
+                  any: [vaya]
+                - label: "qué … tan / más"
+                  re: "\\bque \\w+ (tan|mas) \\w+"
+              sample: "¡Vaya terraza! ¡Qué cocina tan amplia! ¡Qué silencio! Se oyen los pájaros y no hay vecinos encima."
+              sample_ru: "Вот это терраса! Какая просторная кухня! Какая тишина! Слышно птиц, и сверху нет соседей."
+
+  - id: vocab_muebles
+    kind: vocab
+    title: "¿Cabe o no cabe?"
+    goal: "расставить мебель и вещи"
+    version: 2
+    vocab:
+      - "📏 caber [кабэ́р] — помещаться, влезать {note: \"Я помещаюсь — quepo.\"} :: El armario no cabe aquí. — Шкаф здесь не помещается."
+      - "🧩 colocar [колока́р] — ставить, размещать :: Coloca los vasos en la mesa. — Поставь стаканы на стол."
+      - "📚 el estante [эста́нтэ] — полка :: Los libros están en el estante. — Книги на полке."
+      - "🗄 el cajón [кахо́н] — ящик (выдвижной) :: Las cucharas están en el cajón. — Ложки в ящике."
+      - "🧥 la percha [пэ́рча] — вешалка :: Pon el abrigo en la percha. — Повесь пальто на вешалку."
+      - "🌙 la mesilla [мэси́йа] — прикроватный столик {note: \"Полностью — la mesilla de noche.\"} :: La mesilla está al lado de la cama. — Столик стоит у кровати."
+      - "🔥 la chimenea [чимэнэ́а] — камин :: En invierno encendemos la chimenea. — Зимой мы топим камин."
+      - "📍 el rincón [ринко́н] — угол (внутри комнаты) {note: \"El rincón — угол изнутри, la esquina — снаружи, на улице.\"} :: El sillón está en el rincón. — Кресло стоит в углу."
+    blocks:
+      - "Полдень. Половина мебели ещё на лестнице, и никто не знает, пройдёт ли шкаф."
+      - learn: [caber, colocar, "el estante", "el cajón"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "En esta maleta no ___ nada más. — В этот чемодан больше ничего не влезет."
+              options: "cabe | colocado | estante"
+              explain: "caber — помещаться, влезать."
+            - q: "Hemos ___ el sofá debajo de la ventana. — Мы поставили диван под окном."
+              options: "colocado | cabe | estante"
+              explain: "colocar — ставить, размещать."
+            - q: "En el ___ de arriba hay copas. — На верхней полке стоят бокалы."
+              options: "estante | cajón | cabe"
+              explain: "el estante — полка."
+            - q: "El ___ no se abre. — Ящик не открывается."
+              options: "cajón | estante | colocado"
+              explain: "el cajón — ящик (выдвижной)."
+      - learn: ["la percha", "la mesilla", "la chimenea", "el rincón"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["la percha — вешалка", "la mesilla — прикроватный столик", "la chimenea — камин", "el rincón — угол (внутри комнаты)"]
+      - dialogue:
+          id: armario
+          title: "Шкаф на лестнице"
+          lines:
+            - "Tom: El armario no cabe por la puerta. | Шкаф не проходит в дверь."
+            - "Pablo: Sí cabe. En casa de mis padres cabía. | Проходит. У родителей проходил."
+            - "Ana: ¿Y si quitamos los cajones? | А если вынуть ящики?"
+            - "Tom: Los cajones ya los he quitado. | Ящики я уже вынул."
+            - "Pablo: Pues entonces lo ponemos en el rincón del pasillo, con las perchas. | Ну тогда поставим его в углу коридора, с вешалками."
+            - "Ana: ¿Y la ropa? | А одежда?"
+            - "Pablo: La ropa la dejo en los estantes, encima de la chimenea. | Одежду положу на полки, над камином."
+            - "Tom: Pablo, ¿tú has vivido solo alguna vez? | Пабло, ты когда-нибудь жил один?"
+            - "Pablo: Desde hace tres horas. | Уже три часа."
+      - choose:
+          title: "Что решили?"
+          source: armario
+          skill: muebles_b1
+          items:
+            - q: "¿Por qué se queda el armario en el pasillo?"
+              options: "Es demasiado grande. | Es muy feo. | Está roto."
+              explain: "El armario no cabe por la puerta."
+            - q: "¿Qué había hecho ya Tom?"
+              options: "Había sacado los cajones. | Había roto la puerta. | Había comprado perchas."
+              explain: "Los cajones ya los he quitado."
+            - q: "¿Dónde va a guardar Pablo la ropa?"
+              options: "En los estantes. | En la mesilla. | En las cajas."
+              explain: "La ropa la dejo en los estantes, encima de la chimenea."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "В этот чемодан больше ничего не влезет. En esta maleta no ___ nada más."
+              a: cabe
+              format: "одно слово"
+              explain: "En esta maleta no cabe nada más. — В этот чемодан больше ничего не влезет."
+            - q: "На верхней полке стоят бокалы. En el ___ de arriba hay copas."
+              a: estante
+              format: "одно слово"
+              explain: "En el estante de arriba hay copas. — На верхней полке стоят бокалы."
+            - q: "Ящик не открывается. El ___ no se abre."
+              a: "cajón"
+              format: "одно слово"
+              explain: "El cajón no se abre. — Ящик не открывается."
+            - q: "Мне нужно больше вешалок для рубашек. Necesito más ___ para las camisas."
+              a: perchas
+              format: "одно слово"
+              explain: "Necesito más perchas para las camisas. — Мне нужно больше вешалок для рубашек."
+      - write:
+          title: "Где это лежит?"
+          free: true
+          skill: muebles_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Los tenedores están en el primer ___ de la cocina."
+              a: "cajón"
+              explain: "Выдвижной ящик — el cajón."
+            - q: "La lámpara de noche está en la ___."
+              a: mesilla
+              explain: "Столик у кровати — la mesilla."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Hemos colocado el sofá debajo de la ventana."
+              options: "Мы поставили диван под окном. | Мы купили диван и поставили его в угол. | Диван стоит у двери."
+              explain: "Hemos colocado el sofá debajo de la ventana. — Мы поставили диван под окном."
+              noaudio:
+                q: "Что значит «Hemos colocado el sofá debajo de la ventana»?"
+                options: "Мы поставили диван под окном. | Мы купили диван и поставили его в угол. | Диван стоит у двери."
+            - say: "Este es mi rincón favorito."
+              options: "Это мой любимый уголок. | В углу стоит мой любимый стул. | Этот ресторан на углу — мой любимый."
+              explain: "Este es mi rincón favorito. — Это мой любимый уголок."
+              noaudio:
+                q: "Что значит «Este es mi rincón favorito»?"
+                options: "Это мой любимый уголок. | В углу стоит мой любимый стул. | Этот ресторан на углу — мой любимый."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "El armario no cabe aquí."
+              ru: "Шкаф здесь не помещается."
+
+  - id: repaso_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · убийца · сбежать"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "¿Vives en el tercero? ¡No me digas!"
+              options: "Ты живёшь на третьем? Да ты что! | Оказывается, мы соседи. | Я потерял телефон, и вдобавок шёл дождь."
+              explain: "¿Vives en el tercero? ¡No me digas! — Ты живёшь на третьем? Да ты что!"
+              noaudio:
+                q: "Что значит «¿Vives en el tercero? ¡No me digas!»?"
+                options: "Ты живёшь на третьем? Да ты что! | Оказывается, мы соседи. | Я потерял телефон, и вдобавок шёл дождь."
+            - say: "El asesino era el médico."
+              options: "Убийцей был врач. | Оказывается, мы соседи. | Угадай, кто звонил!"
+              explain: "El asesino era el médico. — Убийцей был врач."
+              noaudio:
+                q: "Что значит «El asesino era el médico»?"
+                options: "Убийцей был врач. | Оказывается, мы соседи. | Угадай, кто звонил!"
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Признаю свою ошибку. ___ mi error."
+              a: "Admito"
+              format: "одно слово, начинается на «a…»"
+              explain: "Admito mi error. — Признаю свою ошибку."
+            - q: "Виновен он. Él es el ___."
+              a: culpable
+              format: "одно слово, начинается на «c…»"
+              explain: "Él es el culpable. — Виновен он."
+            - q: "Оказывается, мы соседи. ___ que somos vecinos."
+              a: "Resulta | Resultó"
+              format: "одно слово, начинается на «r…»"
+              explain: "Resulta que somos vecinos. — Оказывается, мы соседи."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Perdí el móvil y encima llovía."
+              ru: "Я потерял телефон, и вдобавок шёл дождь."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Они сбежали через террасу. ___ por la terraza."
+              a: "Escaparon"
+              format: "одно слово, начинается на «e…»"
+              explain: "Escaparon por la terraza. — Они сбежали через террасу."
+            - q: "В это мгновение зазвонил телефон. En ese ___ sonó el teléfono."
+              a: "instante | momento"
+              format: "одно слово, начинается на «i…»"
+              explain: "En ese instante sonó el teléfono. — В это мгновение зазвонил телефон."
+            - q: "Она спала. Тем временем собака съела торт. Ella dormía. ___, el perro se comió la tarta."
+              a: "Mientras tanto"
+              format: "выражение: 2 слова, начинается на «m…»"
+              explain: "Ella dormía. Mientras tanto, el perro se comió la tarta. — Она спала. Тем временем собака съела торт."
+            - q: "Угадай, кто звонил! ¡___ quién ha llamado!"
+              a: "Adivina"
+              format: "одно слово, начинается на «a…»"
+              explain: "¡Adivina quién ha llamado! — Угадай, кто звонил!"
+
+  - id: anuncios
+    kind: reading
+    title: "Se alquila piso"
+    goal: "сравнить объявления и выбрать жильё"
+    version: 2
+    allow: [quinto, quintos, quinta, quintas, el, estado, la, trompeta, tejado, "dueño", ideal, sirve, elijo]
+    vocab:
+      - "🏙 el ático [а́тико] — мансарда, последний этаж с террасой :: Vive en un ático con terraza. — Он живёт в мансарде с террасой."
+      - "🕳 el sótano [со́тано] — подвал :: En el sótano guardamos las bicis. — В подвале мы держим велосипеды."
+      - "🚰 el agua corriente [а́гуа коррье́нтэ] — водопровод :: La casa no tenía agua corriente. — В доме не было водопровода."
+      - "🏖 la villa [би́йа] — вилла, особняк :: Alquilaron una villa en la costa. — Они сняли виллу на побережье."
+      - "🛋 la sala de visitas [са́ла дэ биси́тас] — гостиная для гостей {note: \"Слово старое; сегодня говорят el salón.\"} :: Los esperamos en la sala de visitas. — Мы ждали их в гостиной."
+    blocks:
+      - "Прежде чем найти свою квартиру, Пабло прочитал сотню объявлений. Вот три из них."
+      - learn: ["el ático", "el sótano", "el agua corriente", "la villa", "la sala de visitas"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs:
+            - "el ático — мансарда, последний этаж с террасой"
+            - "el sótano — подвал"
+            - "el agua corriente — водопровод"
+            - "la villa — вилла, особняк"
+            - "la sala de visitas — гостиная для гостей"
+      - reading:
+          id: tres
+          title: "Tres anuncios"
+          text: |
+            **1. Ático en el centro.** 45 metros, un dormitorio, terraza privada. Muy bien iluminado. Quinto piso sin ascensor: ¡ideal para deportistas! No se admiten perros. 850 euros al mes, agua incluida.
+
+            **2. Piso acogedor cerca del metro.** 60 metros, dos dormitorios que dan al patio. Muebles de los años setenta en buen estado. La cocina la comparte usted con el dueño, un señor muy tranquilo que toca la trompeta. 500 euros.
+
+            **3. ¿Cansado del ruido?** Casa de pueblo a noventa kilómetros de Madrid. Cuatro dormitorios, chimenea, sótano y sala de visitas. El agua corriente llegará el año que viene. Gallinas incluidas. 200 euros al mes, o gratis si nos arregla el tejado.
+          translation: |
+            1. Мансарда в центре. 45 метров, одна спальня, своя терраса. Очень светлая. Пятый этаж без лифта: идеально для спортсменов! С собаками нельзя. 850 евро в месяц, вода включена.
+
+            2. Уютная квартира у метро. 60 метров, две спальни окнами во двор. Мебель семидесятых годов в хорошем состоянии. Кухню вы делите с хозяином, очень спокойным сеньором, который играет на трубе. 500 евро.
+
+            3. Устали от шума? Деревенский дом в девяноста километрах от Мадрида. Четыре спальни, камин, подвал и гостиная. Водопровод проведут в следующем году. Куры прилагаются. 200 евро в месяц или бесплатно, если почините нам крышу.
+      - table:
+          title: "Слова к объявлениям"
+          rows:
+            - ["quinto/a", "пятый"]
+            - ["el estado", "состояние"]
+            - ["la trompeta", "труба"]
+            - ["el tejado", "крыша"]
+            - ["el dueño", "хозяин"]
+            - [ideal, "идеальный"]
+      - choose:
+          title: "Что в объявлениях?"
+          source: tres
+          skill: vivienda_b1
+          items:
+            - q: "¿Qué anuncio no sirve para una persona con perro?"
+              options: "El primero. | El segundo. | El tercero."
+              explain: "«No se admiten perros» — anuncio 1."
+            - q: "¿Qué problema puede tener el piso 2?"
+              options: "La música del dueño. | Los perros. | Las escaleras."
+              explain: "Un señor muy tranquilo que toca la trompeta."
+            - q: "¿Qué no hay todavía en la casa 3?"
+              options: "Agua corriente. | Chimenea. | Gallinas."
+              explain: "El agua corriente llegará el año que viene."
+            - q: "¿Cómo se puede vivir gratis en la casa 3?"
+              options: "Arreglando el tejado. | Cuidando las gallinas. | Pagando el agua."
+              explain: "Gratis si nos arregla el tejado."
+      - choose:
+          title: "Кому какое жильё?"
+          free: true
+          skill: vivienda_b1
+          rule: none
+          items:
+            - q: "Una chica que hace deporte y no tiene animales:"
+              options: "El ático. | La casa de pueblo. | El piso 2."
+              explain: "Пятый этаж без лифта."
+            - q: "Una familia que busca silencio y sabe trabajar con las manos:"
+              options: "La casa de pueblo. | El ático. | El piso 2."
+              explain: "Тишина, четыре спальни и крыша под ремонт."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
+            - say: "El ático no tiene ascensor."
+              q: "El ___ no tiene ascensor."
+              a: "ático"
+              format: "одно слово"
+              noaudio:
+                q: "В мансарду не ходит лифт. El ___ no tiene ascensor."
+                a: "ático"
+                format: "одно слово"
+              explain: "El ático no tiene ascensor. — В мансарду не ходит лифт."
+            - say: "El sótano es muy húmedo."
+              q: "El ___ es muy húmedo."
+              a: "sótano"
+              format: "одно слово"
+              noaudio:
+                q: "Подвал очень сырой. El ___ es muy húmedo."
+                a: "sótano"
+                format: "одно слово"
+              explain: "El sótano es muy húmedo. — Подвал очень сырой."
+      - compose:
+          title: "Ваш выбор"
+          free: true
+          skill: vivienda_b1
+          rule: none
+          items:
+            - q: "Какое жильё из трёх выбрали бы вы? Объясните выбор и назовите один минус."
+              format: "Prefiero… porque…"
+              words: [12, 60]
+              sentences: 2
+              checks:
+                - label: "выбор"
+                  any: ["ático", piso, casa, primero, segundo, tercera, tercero, prefiero, elijo]
+                - label: "причина или минус"
+                  any: [porque, pero, aunque]
+              sample: "Prefiero el ático, porque me gusta la luz y no tengo perro. Es verdad que no hay ascensor, pero así haré deporte todos los días."
+              sample_ru: "Я предпочитаю мансарду, потому что люблю свет и у меня нет собаки. Правда, там нет лифта, зато буду каждый день заниматься спортом."
+
+  - id: vocab_cama
+    kind: vocab
+    title: "Sábanas y platos"
+    goal: "назвать постельное бельё и посуду"
+    version: 2
+    allow: [duro, laves, pili]
+    vocab:
+      - "🛏 el colchón [кольчо́н] — матрас :: El colchón es demasiado duro. — Матрас слишком жёсткий."
+      - "📄 la sábana [са́бана] — простыня :: Las sábanas están limpias. — Простыни чистые."
+      - "🧷 la funda [фу́нда] — наволочка; чехол :: La funda del sofá es azul. — Чехол дивана синий."
+      - "🧺 la ropa de cama [ро́па дэ ка́ма] — постельное бельё :: La ropa de cama está en el armario. — Постельное бельё в шкафу."
+      - "🟦 el cojín [кохи́н] — диванная подушка {note: \"El cojín — на диване, la almohada — в постели.\"} :: El gato duerme en el cojín. — Кот спит на подушке."
+      - "🍽 la vajilla [бахи́йа] — посуда, сервиз :: Es la vajilla de la abuela. — Это бабушкин сервиз."
+      - "🚰 el fregadero [фрэгадэ́ро] — раковина для посуды :: El fregadero está lleno de platos. — В раковине полно тарелок."
+      - "💐 el florero [флорэ́ро] — ваза для цветов :: Pon las flores en el florero. — Поставь цветы в вазу."
+    blocks:
+      - "Мама Пабло прислала ещё три коробки. На каждой — подробная опись."
+      - learn: ["el colchón", "la sábana", "la funda", "la ropa de cama"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["el colchón — матрас", "la sábana — простыня", "la funda — наволочка; чехол", "la ropa de cama — постельное бельё"]
+      - learn: ["el cojín", "la vajilla", "el fregadero", "el florero"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Quiero dos ___ para el sofá. — Хочу две подушки для дивана."
+              options: "cojines | florero | sábanas"
+              explain: "el cojín — диванная подушка."
+            - q: "Hemos roto media ___. — Мы разбили половину посуды."
+              options: "vajilla | colchón | ropa de cama"
+              explain: "la vajilla — посуда, сервиз."
+            - q: "Deja los vasos en el ___. — Оставь стаканы в раковине."
+              options: "fregadero | ropa de cama | florero"
+              explain: "el fregadero — раковина для посуды."
+            - q: "El gato ha tirado el ___. — Кот опрокинул вазу."
+              options: "florero | sábanas | cojines"
+              explain: "el florero — ваза для цветов."
+      - reading:
+          id: lista
+          title: "La lista de mamá"
+          text: |
+            **Caja 1. Ropa de cama:** cuatro **sábanas**, dos **fundas** de almohada, una manta. *Las sábanas blancas no las laves con los calcetines rojos. Ya sabes por qué.* **Caja 2. Vajilla:** seis platos, seis vasos y el **florero** de la tía Pili. *El florero es feo, pero ella viene en abril.*
+
+            **Caja 3. Para el salón:** dos **cojines** y una foto de la familia. *La foto la pones en la entrada.* P. D. Los platos sucios no viven en el **fregadero**.
+          translation: |
+            Коробка 1. Постельное бельё: четыре простыни, две наволочки, одеяло. Белые простыни не стирай с красными носками. Ты знаешь почему. Коробка 2. Посуда: шесть тарелок, шесть стаканов и ваза тёти Пили. Ваза некрасивая, но тётя приедет в апреле.
+
+            Коробка 3. Для гостиной: две подушки и семейная фотография. Фотографию поставь в прихожей. P. S. Грязные тарелки в раковине не живут.
+      - choose:
+          title: "Что написала мама?"
+          source: lista
+          skill: muebles_b1
+          items:
+            - q: "¿Qué pasó una vez con las sábanas?"
+              options: "Se pusieron de color rosa. | Se rompieron. | Se perdieron."
+              explain: "«No las laves con los calcetines rojos. Ya sabes por qué»."
+            - q: "¿Para qué manda la madre el florero?"
+              options: "Para la visita de la tía Pili. | Porque es muy bonito. | Porque no cabe en su casa."
+              explain: "El florero es feo, pero ella viene en abril."
+            - q: "¿Qué quiere decir la última frase?"
+              options: "Que hay que lavar los platos. | Que no hay fregadero. | Que los platos son viejos."
+              explain: "Los platos sucios no viven en el fregadero — «мой посуду сразу»."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Мы спали на матрасе на полу. Dormimos en un ___ en el suelo."
+              a: "colchón"
+              format: "одно слово"
+              explain: "Dormimos en un colchón en el suelo. — Мы спали на матрасе на полу."
+            - q: "Не хватает одной наволочки. Falta una ___ de almohada."
+              a: funda
+              format: "одно слово"
+              explain: "Falta una funda de almohada. — Не хватает одной наволочки."
+            - q: "Хочу две подушки для дивана. Quiero dos ___ para el sofá."
+              a: cojines
+              format: "одно слово"
+              explain: "Quiero dos cojines para el sofá. — Хочу две подушки для дивана."
+            - q: "Кот опрокинул вазу. El gato ha tirado el ___."
+              a: florero
+              format: "одно слово"
+              explain: "El gato ha tirado el florero. — Кот опрокинул вазу."
+      - write:
+          title: "Где это нужно?"
+          free: true
+          skill: muebles_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Dormimos encima de un ___."
+              a: "colchón"
+              explain: "Матрас — el colchón."
+            - q: "Lavamos los platos en el ___."
+              a: fregadero
+              explain: "Раковина на кухне — el fregadero."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Hemos roto media vajilla."
+              options: "Мы разбили половину посуды. | Мы купили половину сервиза. | Посуду никто не разбил."
+              explain: "Hemos roto media vajilla. — Мы разбили половину посуды."
+              noaudio:
+                q: "Что значит «Hemos roto media vajilla»?"
+                options: "Мы разбили половину посуды. | Мы купили половину сервиза. | Посуду никто не разбил."
+            - say: "El fregadero está lleno de platos."
+              options: "В раковине полно тарелок. | Тарелки стоят в шкафу. | Раковина пустая и чистая."
+              explain: "El fregadero está lleno de platos. — В раковине полно тарелок."
+              noaudio:
+                q: "Что значит «El fregadero está lleno de platos»?"
+                options: "В раковине полно тарелок. | Тарелки стоят в шкафу. | Раковина пустая и чистая."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "La ropa de cama está en el armario."
+              ru: "Постельное бельё в шкафу."
+
+  - id: repaso_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · судья · спустя"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Por lo que veo, no has dormido."
+              options: "Я вижу, ты не спал. | Сигнализация сработала в три. | Судья выслушивает всех."
+              explain: "Por lo que veo, no has dormido. — Я вижу, ты не спал."
+              noaudio:
+                q: "Что значит «Por lo que veo, no has dormido»?"
+                options: "Я вижу, ты не спал. | Сигнализация сработала в три. | Судья выслушивает всех."
+            - say: "Al cabo de dos meses recibí una carta."
+              options: "Два месяца спустя я получил письмо. | Сигнализация сработала в три. | Идти пешком в такой дождь — безумие."
+              explain: "Al cabo de dos meses recibí una carta. — Два месяца спустя я получил письмо."
+              noaudio:
+                q: "Что значит «Al cabo de dos meses recibí una carta»?"
+                options: "Два месяца спустя я получил письмо. | Сигнализация сработала в три. | Идти пешком в такой дождь — безумие."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Сигнализация сработала в три. La ___ sonó a las tres."
+              a: alarma
+              format: "одно слово, начинается на «a…»"
+              explain: "La alarma sonó a las tres. — Сигнализация сработала в три."
+            - q: "Жертве было семьдесят лет. La ___ tenía setenta años."
+              a: "víctima"
+              format: "одно слово, начинается на «v…»"
+              explain: "La víctima tenía setenta años. — Жертве было семьдесят лет."
+            - q: "Вор влез в окно. El ___ entró por la ventana."
+              a: "ladrón"
+              format: "одно слово, начинается на «l…»"
+              explain: "El ladrón entró por la ventana. — Вор влез в окно."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Rosa no pudo identificar las voces."
+              ru: "Роса не смогла опознать голоса."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Мне позвонили с незнакомого номера. Me llamó un número ___."
+              a: desconocido
+              format: "одно слово, начинается на «d…»"
+              explain: "Me llamó un número desconocido. — Мне позвонили с незнакомого номера."
+            - q: "Я не преувеличиваю: там была тысяча человек. No ___: había mil personas."
+              a: exagero
+              format: "одно слово, начинается на «e…»"
+              explain: "No exagero: había mil personas. — Я не преувеличиваю: там была тысяча человек."
+            - q: "Судья выслушивает всех. El ___ escucha a todos."
+              a: juez
+              format: "одно слово, начинается на «j…»"
+              explain: "El juez escucha a todos. — Судья выслушивает всех."
+            - q: "Идти пешком в такой дождь — безумие. Ir a pie con esta lluvia es una ___."
+              a: locura
+              format: "одно слово, начинается на «l…»"
+              explain: "Ir a pie con esta lluvia es una locura. — Идти пешком в такой дождь — безумие."
+
+  - id: se_la_di
+    kind: grammar
+    title: "A mi madre se la di"
+    goal: "назвать и вещь, и человека коротко"
+    version: 2
+    allow: [digas, portero, pili, "dueña"]
+    blocks:
+      - "Пабло не может найти запасные ключи. Он вспоминает, кому что отдал."
+      - examples:
+          title: "Кому и что"
+          items:
+            - "**A Pablo le** gusta la terraza. — Пабло нравится терраса."
+            - "**A mi madre le** di la llave. — Маме я дал ключ."
+            - "**La llave se la** di **a mi madre**. — Ключ я отдал маме."
+      - note:
+          id: le_se
+          text: "Человек впереди тоже повторяется: _**A mi madre le** di la llave_. А когда коротких слов два, первое — кому, второе — что, и **le** превращается в **se**: _le + la → **se la**_."
+      - choose:
+          title: "Выберите пару"
+          skill: objeto_delante
+          rule: le_se
+          items:
+            - q: "El florero ___ regaló la tía Pili (мне)."
+              options: "me lo | lo me | me la"
+              explain: "Кому + что: me lo."
+            - q: "La caja ___ di a Tom."
+              options: "se la | le la | la se"
+              explain: "Le + la → se la."
+            - q: "Las llaves ___ devolví a la dueña."
+              options: "se las | les las | se la"
+              explain: "Le + las → se las."
+      - write:
+          title: "Впишите два коротких слова"
+          skill: objeto_delante
+          rule: le_se
+          format: "два слова"
+          items:
+            - q: "Рецепт я отдал Ане. La receta ___ di a Ana."
+              a: "se la"
+              explain: "Le + la → se la."
+              mistakes:
+                "le la": "Два слова на l рядом не стоят: **se la**."
+            - q: "Диван нам подарил дядя. El sofá ___ regaló mi tío."
+              a: "nos lo"
+              explain: "Кому (nos) + что (lo)."
+            - q: "Книги я тебе верну завтра. Los libros ___ devuelvo mañana."
+              a: "te los"
+              explain: "Te + los."
+      - choose:
+          title: "Послушайте"
+          skill: objeto_delante
+          rule: le_se
+          items:
+            - say: "A Tom no le digas nada: se lo diré yo."
+              options: "Тому ничего не говори: я сам ему скажу. | Том ничего не говорит, но я знаю. | Скажи Тому, что я приду."
+              explain: "Se lo diré — скажу ему это."
+              noaudio:
+                q: "Что значит «A Tom no le digas nada: se lo diré yo»?"
+                options: "Тому ничего не говори: я сам ему скажу. | Том ничего не говорит, но я знаю. | Скажи Тому, что я приду."
+            - say: "La lámpara me la regaló mi abuela."
+              options: "Лампу подарила мне бабушка. | Лампу я подарил бабушке. | Бабушка купила лампу себе."
+              explain: "Me la — мне её."
+              noaudio:
+                q: "Что значит «La lámpara me la regaló mi abuela»?"
+                options: "Лампу подарила мне бабушка. | Лампу я подарил бабушке. | Бабушка купила лампу себе."
+      - build:
+          title: "Соберите фразу"
+          skill: objeto_delante
+          rule: le_se
+          items:
+            - es: "Las llaves se las di al portero."
+              ru: "Ключи я отдал вахтёру."
+              extra: [le]
+            - es: "El cojín se lo ha llevado el gato."
+              ru: "Подушку утащил кот."
+              extra: [la]
+      - write:
+          title: "По-русски и по-испански"
+          skill: objeto_delante
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Картину мне подарил Пабло."
+              a: "El cuadro me lo regaló Pablo | El cuadro me lo ha regalado Pablo | Me lo regaló Pablo"
+              explain: "El cuadro me lo…"
+            - q: "Коробку несёт Том."
+              a: "La caja la lleva Tom | A la caja la lleva Tom"
+              explain: "La caja la…"
+
+  - id: vocab_venta
+    kind: vocab
+    title: "Se vende casa"
+    goal: "понять разговор о покупке и продаже жилья"
+    version: 2
+    allow: [el, burro, construir, "construyó"]
+    vocab:
+      - "🏠 la vivienda [бибье́нда] — жильё :: La vivienda es muy cara en Madrid. — Жильё в Мадриде очень дорогое."
+      - "🗝 el dueño / la dueña [дуэ́ньо, дуэ́нья] — хозяин / хозяйка :: La dueña vive en el primero. — Хозяйка живёт на первом."
+      - "🏷 la venta [бэ́нта] — продажа :: La venta fue muy rápida. — Продажа прошла очень быстро."
+      - "📢 poner en venta [понэ́р эн бэ́нта] — выставить на продажу {forms: [pon, pondría, pondríais, pondríamos, pondrían, pondrías, pone, poned, ponemos, ponen, pones, ponga, pongan, pongo, poniendo, ponéis, ponía, poníais, poníamos, ponían, ponías, puesto, puse, pusieron, pusimos, pusiste, pusisteis, puso], note: \"estar en venta — быть в продаже.\"} :: Han puesto en venta el ático. — Мансарду выставили на продажу."
+      - "📃 la propiedad [пропьеда́д] — собственность :: Es propiedad de mi familia. — Это собственность моей семьи."
+      - "🌾 el terreno [тэррэ́но] — участок земли :: Compraron un terreno para construir. — Они купили участок под строительство."
+      - "🏗 la construcción [конструкθьо́н] — строительство; здание :: La construcción duró dos años. — Строительство длилось два года."
+      - "🎩 el portero / la portera [портэ́ро, портэ́ра] — вахтёр, консьерж {note: \"В футболе el portero — вратарь.\"} :: El portero conoce a todos. — Вахтёр знает всех."
+    blocks:
+      - "Сосед с первого этажа, агент по недвижимости, рассказывает Пабло, что происходит в доме."
+      - learn: ["la vivienda", "el dueño / la dueña", "la venta", "poner en venta"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Buscan una ___ cerca del trabajo. — Они ищут жильё рядом с работой."
+              options: "vivienda | dueño | venta"
+              explain: "la vivienda — жильё."
+            - q: "El perro se parece a su ___. — Собака похожа на хозяина."
+              options: "dueño | venta | vivienda"
+              explain: "el dueño / la dueña — хозяин / хозяйка."
+            - q: "Ganan más con la ___ de coches. — Они больше зарабатывают на продаже машин."
+              options: "venta | dueño | vivienda"
+              explain: "la venta — продажа."
+            - q: "Van a ___ la casa del abuelo. — Дедушкин дом собираются выставить на продажу."
+              options: "poner en venta | venta | vivienda"
+              explain: "poner en venta — выставить на продажу."
+      - learn: ["la propiedad", "el terreno", "la construcción", "el portero / la portera"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs:
+            - "la propiedad — собственность"
+            - "el terreno — участок земли"
+            - "la construcción — строительство; здание"
+            - "el portero / la portera — вахтёр, консьерж"
+      - reading:
+          id: edificio
+          title: "La historia de este edificio"
+          text: |
+            Este edificio tiene cien años. Antes aquí había un **terreno** con tres árboles y un burro. El **dueño** del burro no quería vender. «El terreno es **propiedad** de mi familia», decía. En 1920 perdió a las cartas, y empezó la **construcción**.
+
+            El primer **portero** fue… el hijo del señor del burro. Conocía a todos los vecinos y todos los secretos. Hoy no hay portero, y han **puesto en venta** su **vivienda** en el sótano. Es pequeña y oscura, pero tiene historia. ¿La compra usted?
+          translation: |
+            Этому дому сто лет. Раньше здесь был участок с тремя деревьями и ослом. Хозяин осла не хотел продавать. «Участок — собственность моей семьи», — говорил он. В 1920 году он проиграл в карты, и началось строительство.
+
+            Первым консьержем стал… сын хозяина осла. Он знал всех жильцов и все тайны. Сегодня консьержа нет, и его жильё в подвале выставили на продажу. Оно маленькое и тёмное, зато с историей. Не купите?
+      - table:
+          title: "Слово к тексту"
+          rows:
+            - ["el burro", "осёл"]
+      - choose:
+          title: "Что было раньше?"
+          source: edificio
+          skill: vivienda_b1
+          items:
+            - q: "¿Por qué se construyó el edificio?"
+              options: "El dueño perdió el terreno en un juego. | El burro murió. | El dueño necesitaba dinero."
+              explain: "En 1920 perdió a las cartas, y empezó la construcción."
+            - q: "¿Quién fue el primer portero?"
+              options: "El hijo del antiguo dueño. | El dueño del burro. | Un vecino."
+              explain: "El primer portero fue… el hijo del señor del burro."
+            - q: "¿Qué se vende ahora?"
+              options: "El piso del portero. | El terreno. | Todo el edificio."
+              explain: "Han puesto en venta su vivienda en el sótano."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Собака похожа на хозяина. El perro se parece a su ___."
+              a: "dueño"
+              format: "одно слово"
+              explain: "El perro se parece a su dueño. — Собака похожа на хозяина."
+            - q: "Они больше зарабатывают на продаже машин. Ganan más con la ___ de coches."
+              a: venta
+              format: "одно слово"
+              explain: "Ganan más con la venta de coches. — Они больше зарабатывают на продаже машин."
+            - q: "У неё три владения на побережье. Tiene tres ___ en la costa."
+              a: "propiedades | casas"
+              format: "одно слово"
+              explain: "Tiene tres propiedades en la costa. — У неё три владения на побережье."
+            - q: "Участок выходит к реке. El ___ da al río."
+              a: terreno
+              format: "одно слово"
+              explain: "El terreno da al río. — Участок выходит к реке."
+      - write:
+          title: "Другими словами"
+          free: true
+          skill: vivienda_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "La persona que tiene una casa es su ___."
+              a: "dueño | dueña"
+              explain: "Хозяин — el dueño."
+            - q: "La persona que vigila la entrada de un edificio es el ___."
+              a: portero
+              explain: "Консьерж — el portero."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Buscan una vivienda cerca del trabajo."
+              options: "Они ищут жильё рядом с работой. | Они ищут работу рядом с домом. | Они продают жильё рядом с работой."
+              explain: "Buscan una vivienda cerca del trabajo. — Они ищут жильё рядом с работой."
+              noaudio:
+                q: "Что значит «Buscan una vivienda cerca del trabajo»?"
+                options: "Они ищут жильё рядом с работой. | Они ищут работу рядом с домом. | Они продают жильё рядом с работой."
+            - say: "El terreno da al río."
+              options: "Участок выходит к реке. | Участок продан. | Участок далеко от воды."
+              explain: "El terreno da al río. — Участок выходит к реке."
+              noaudio:
+                q: "Что значит «El terreno da al río»?"
+                options: "Участок выходит к реке. | Участок продан. | Участок далеко от воды."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Han puesto en venta el ático."
+              ru: "Мансарду выставили на продажу."
+
+  - id: escucha_muebles
+    kind: practice
+    supplemental: true
+    title: "На слух · Мебель и посуда"
+    goal: "узнать на слух слова о мебели, белье и посуде"
+    version: 2
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Dormimos en un colchón en el suelo."
+              options: "Мы спали на матрасе на полу. | Собака похожа на хозяина. | Я оставил очки на столике."
+              explain: "Dormimos en un colchón en el suelo. — Мы спали на матрасе на полу."
+              noaudio:
+                q: "Что значит «Dormimos en un colchón en el suelo»?"
+                options: "Мы спали на матрасе на полу. | Собака похожа на хозяина. | Я оставил очки на столике."
+            - say: "El perro se parece a su dueño."
+              options: "Собака похожа на хозяина. | Мы спали на матрасе на полу. | Участок выходит к реке."
+              explain: "El perro se parece a su dueño. — Собака похожа на хозяина."
+              noaudio:
+                q: "Что значит «El perro se parece a su dueño»?"
+                options: "Собака похожа на хозяина. | Мы спали на матрасе на полу. | Участок выходит к реке."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Quiero dos cojines para el sofá."
+              q: "Quiero dos ___ para el sofá."
+              a: cojines
+              format: "одно слово"
+              noaudio:
+                q: "Хочу две подушки для дивана. Quiero dos ___ para el sofá."
+                a: cojines
+                format: "одно слово"
+              explain: "Quiero dos cojines para el sofá. — Хочу две подушки для дивана."
+            - say: "Cambia las sábanas cada semana."
+              q: "Cambia las ___ cada semana."
+              a: "sábanas"
+              format: "одно слово"
+              noaudio:
+                q: "Он меняет простыни каждую неделю. Cambia las ___ cada semana."
+                a: "sábanas"
+                format: "одно слово"
+              explain: "Cambia las sábanas cada semana. — Он меняет простыни каждую неделю."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "Ganan más con la venta de coches."
+              q: "Какое слово прозвучало?"
+              options: "venta | cojines | funda"
+              noaudio:
+                q: "Они больше зарабатывают на продаже машин. Ganan más con la ___ de coches."
+                options: "venta | cojines | funda"
+              explain: "Ganan más con la venta de coches. — Они больше зарабатывают на продаже машин."
+            - say: "Falta una funda de almohada."
+              q: "Какое слово прозвучало?"
+              options: "funda | cojines | venta"
+              noaudio:
+                q: "Не хватает одной наволочки. Falta una ___ de almohada."
+                options: "funda | cojines | venta"
+              explain: "Falta una funda de almohada. — Не хватает одной наволочки."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Van a poner en venta la casa del abuelo."
+              options: "Дедушкин дом собираются выставить на продажу. | Он меняет простыни каждую неделю. | Они ищут жильё рядом с работой."
+              explain: "Van a poner en venta la casa del abuelo. — Дедушкин дом собираются выставить на продажу."
+              noaudio:
+                q: "Что значит «Van a poner en venta la casa del abuelo»?"
+                options: "Дедушкин дом собираются выставить на продажу. | Он меняет простыни каждую неделю. | Они ищут жильё рядом с работой."
+            - say: "El gato ha tirado el florero."
+              options: "Кот опрокинул вазу. | Собака похожа на хозяина. | Участок выходит к реке."
+              explain: "El gato ha tirado el florero. — Кот опрокинул вазу."
+              noaudio:
+                q: "Что значит «El gato ha tirado el florero»?"
+                options: "Кот опрокинул вазу. | Собака похожа на хозяина. | Участок выходит к реке."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Buscan una vivienda cerca del trabajo."
+              q: "Buscan una ___ cerca del trabajo."
+              a: vivienda
+              format: "одно слово"
+              noaudio:
+                q: "Они ищут жильё рядом с работой. Buscan una ___ cerca del trabajo."
+                a: vivienda
+                format: "одно слово"
+              explain: "Buscan una vivienda cerca del trabajo. — Они ищут жильё рядом с работой."
+            - say: "He dejado las gafas en la mesilla."
+              q: "He dejado las gafas en la ___."
+              a: mesilla
+              format: "одно слово"
+              noaudio:
+                q: "Я оставил очки на столике. He dejado las gafas en la ___."
+                a: mesilla
+                format: "одно слово"
+              explain: "He dejado las gafas en la mesilla. — Я оставил очки на столике."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "La venta fue muy rápida."
+              a: "La venta fue muy rápida"
+              explain: "La venta fue muy rápida. — Продажа прошла очень быстро."
+              noaudio:
+                q: "Напишите по-испански: «Продажа прошла очень быстро»."
+                a: "La venta fue muy rápida"
+            - say: "La funda del sofá es azul."
+              a: "La funda del sofá es azul"
+              explain: "La funda del sofá es azul. — Чехол дивана синий."
+              noaudio:
+                q: "Напишите по-испански: «Чехол дивана синий»."
+                a: "La funda del sofá es azul"
+
+  - id: vocab_casa
+    kind: vocab
+    title: "Estar a gusto"
+    goal: "рассказать, хорошо ли вам дома"
+    version: 2
+    allow: [ah, perfecta]
+    vocab:
+      - "🏡 el hogar [ога́р] — дом, домашний очаг :: Mi hogar está aquí, contigo. — Мой дом здесь, с тобой."
+      - "🔑 propio/a [про́пьо, про́пья] — собственный :: Tiene su propia habitación. — У неё своя комната."
+      - "🪴 instalarse [инстала́рсэ] — обустроиться, поселиться :: Nos instalamos en mayo. — Мы обосновались в мае."
+      - "🚛 trasladarse a [траслада́рсэ а] — переезжать в {forms: [se trasladó a, se trasladan a, me traslado a, traslada, trasladaba, trasladabais, trasladaban, trasladabas, trasladad, trasladado, trasladamos, trasladan, trasladando, trasladaron, trasladaría, trasladaríais, trasladaríamos, trasladarían, trasladarías, trasladas, trasladaste, trasladasteis, traslade, trasladen, traslado, trasladábamos, trasladáis, trasladé, trasladó]} :: Se trasladan a Bilbao. — Они переезжают в Бильбао."
+      - "😌 estar a gusto [эста́р а гу́сто] — чувствовать себя хорошо, уютно {forms: [estaba, estabais, estaban, estabas, estad, estado, estamos, estando, estaría, estaríais, estaríamos, estarían, estarías, estoy, estuve, estuvieron, estuvimos, estuviste, estuvisteis, estuvo, está, estábamos, estáis, están, estás, esté, estén]} :: Aquí estoy muy a gusto. — Мне здесь очень хорошо."
+      - "🛁 la comodidad [комодида́д] — удобство :: Prefiero la comodidad a la moda. — Удобство для меня важнее моды."
+      - "🕊 la tranquilidad [транкилида́д] — спокойствие, покой :: Necesito tranquilidad para trabajar. — Для работы мне нужен покой."
+      - "🗺 la ubicación [убикаθьо́н] — расположение :: La ubicación es perfecta: al lado del metro. — Расположение идеальное: рядом с метро."
+    blocks:
+      - "Первый вечер в новой квартире. Пабло сидит на коробке, ест мамин суп и думает."
+      - learn: ["el hogar", "propio/a", instalarse, "trasladarse a"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["el hogar — дом, домашний очаг", "propio/a — собственный", "instalarse — обустроиться, поселиться", "trasladarse a — переезжать в"]
+      - learn: ["estar a gusto", "la comodidad", "la tranquilidad", "la ubicación"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Los niños ___ en su casa nueva. — Детям хорошо в новом доме."
+              options: "están a gusto | se trasladó a | ubicación"
+              explain: "estar a gusto — чувствовать себя хорошо, уютно."
+            - q: "El piso tiene todas las ___. — В квартире есть все удобства."
+              options: "comodidades | hogar | ubicación"
+              explain: "la comodidad — удобство."
+            - q: "Lo mejor del pueblo es la ___. — Лучшее в деревне — покой."
+              options: "tranquilidad | hogar | ubicación"
+              explain: "la tranquilidad — спокойствие, покой."
+            - q: "Pagamos más por la ___. — Мы переплачиваем за расположение."
+              options: "ubicación | tranquilidad | hogar"
+              explain: "la ubicación — расположение."
+      - reading:
+          id: primera
+          title: "La primera noche"
+          text: |
+            Son las diez de la noche. Ya **me he instalado**, más o menos: tengo una cama, una lámpara y treinta y siete cajas. La **ubicación** es buena, la **tranquilidad**, no tanto: el vecino de arriba baila salsa.
+
+            Estoy sentado en una caja y como sopa con una cuchara de plástico. No tengo muchas **comodidades**, pero es mi **propio** suelo, mi propia pared y mi propio ruido. **Estoy a gusto**. Creo que esto ya es un **hogar**. ¿Quién llama ahora? Ah, mi madre.
+          translation: |
+            Десять вечера. Я уже более-менее обустроился: у меня есть кровать, лампа и тридцать семь коробок. Расположение хорошее, а вот с покоем хуже: сосед сверху танцует сальсу.
+
+            Сижу на коробке и ем суп пластиковой ложкой. Удобств немного, но это мой собственный пол, моя собственная стена и мой собственный шум. Мне хорошо. Кажется, это уже дом. Кто там звонит? А, мама.
+      - choose:
+          title: "Как прошёл первый вечер?"
+          source: primera
+          items:
+            - q: "¿Qué le molesta a Pablo?"
+              options: "El ruido del vecino. | La ubicación. | La sopa."
+              explain: "La tranquilidad, no tanto: el vecino de arriba baila salsa."
+            - q: "¿Cómo está Pablo?"
+              options: "Contento. | Triste. | Enfadado con su madre."
+              explain: "Estoy a gusto. Creo que esto ya es un hogar."
+            - q: "¿Qué no tiene todavía?"
+              options: "Muchos muebles. | Una cama. | Una lámpara."
+              explain: "Tengo una cama, una lámpara y treinta y siete cajas."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Наконец у меня есть собственный дом. Por fin tengo mi propio ___."
+              a: hogar
+              format: "одно слово"
+              explain: "Por fin tengo mi propio hogar. — Наконец у меня есть собственный дом."
+            - q: "Хочу собственную квартиру. Quiero mi ___ piso."
+              a: propio
+              format: "одно слово"
+              explain: "Quiero mi propio piso. — Хочу собственную квартиру."
+            - q: "Ты уже обустроился? ¿Ya ___?"
+              a: "te has instalado | te instalaste"
+              format: "выражение: 3 слова"
+              explain: "¿Ya te has instalado? — Ты уже обустроился?"
+            - q: "Моя фирма переехала на окраину. Mi empresa ___ las afueras."
+              a: "se trasladó a | se ha trasladado a"
+              format: "выражение: 3 слова"
+              explain: "Mi empresa se trasladó a las afueras. — Моя фирма переехала на окраину."
+      - choose:
+          title: "Что важнее?"
+          free: true
+          skill: vivienda_b1
+          rule: none
+          items:
+            - q: "Рядом метро, магазины и парк. Что хорошо в этой квартире?"
+              options: "La ubicación. | La tranquilidad. | La vajilla."
+              explain: "Место — la ubicación."
+            - q: "Ни соседей, ни машин. Что хорошо в этом доме?"
+              options: "La tranquilidad. | La ubicación. | El florero."
+              explain: "Покой — la tranquilidad."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Los niños están a gusto en su casa nueva."
+              options: "Детям хорошо в новом доме. | Детям не нравится новый дом. | Дети хотят домой."
+              explain: "Los niños están a gusto en su casa nueva. — Детям хорошо в новом доме."
+              noaudio:
+                q: "Что значит «Los niños están a gusto en su casa nueva»?"
+                options: "Детям хорошо в новом доме. | Детям не нравится новый дом. | Дети хотят домой."
+            - say: "Prefiero la comodidad a la moda."
+              options: "Удобство для меня важнее моды. | Мода важнее удобства. | Удобная одежда вышла из моды."
+              explain: "Prefiero la comodidad a la moda. — Удобство для меня важнее моды."
+              noaudio:
+                q: "Что значит «Prefiero la comodidad a la moda»?"
+                options: "Удобство для меня важнее моды. | Мода важнее удобства. | Удобная одежда вышла из моды."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Tiene su propia habitación."
+              ru: "У неё своя комната."
+
+  - id: vocab_detalles
+    kind: vocab
+    title: "Detalles"
+    goal: "договориться о последних мелочах"
+    version: 2
+    allow: [clavo, sirve, pili, detalles]
+    vocab:
+      - "🖼 colgar un cuadro [кольга́р ун куа́дро] — повесить картину {forms: [colgamos este cuadro, colgar un cuadro, colgaba, colgabais, colgaban, colgabas, colgad, colgado, colgamos, colgando, colgaron, colgaría, colgaríais, colgaríamos, colgarían, colgarías, colgaste, colgasteis, colgué, colgábamos, colgáis, colgó, cuelga, cuelgan, cuelgas, cuelgo, cuelgue, cuelguen], note: \"Тот же глагол, что «положить трубку»: cuelgo, cuelgas.\"} :: ¿Dónde colgamos este cuadro? — Куда повесим эту картину?"
+      - "🪝 colgado/a [кольга́до, кольга́да] — висящий, повешенный :: El abrigo está colgado en la entrada. — Пальто висит у входа."
+      - "🪟 las persianas [пэрсья́нас] — жалюзи, рольставни {note: \"В Испании их опускают на ночь почти везде.\"} :: Baja las persianas, por favor. — Опусти жалюзи, пожалуйста."
+      - "🚬 el cenicero [θэниθэ́ро] — пепельница :: No fumo, pero tengo un cenicero. — Я не курю, но пепельница есть."
+      - "♨️ la estufa [эсту́фа] — печка, обогреватель :: La estufa calienta toda la casa. — Печка греет весь дом."
+      - "🚶 el corredor [коррэдо́р] — коридор :: Un corredor largo lleva a la cocina. — На кухню ведёт длинный коридор."
+      - "🏠 el tejado [тэха́до] — крыша :: Hay un gato en el tejado. — На крыше кот."
+      - "🧱 sólido/a [со́лидо, со́лида] — прочный, крепкий :: Es una mesa muy sólida. — Это очень прочный стол."
+    blocks:
+      - "Воскресенье. Осталось повесить картины и понять, зачем в квартире три пепельницы."
+      - learn: ["colgar un cuadro", "colgado/a", "las persianas", "el cenicero"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Necesito un clavo para ___. — Мне нужен гвоздь, чтобы повесить картину."
+              options: "colgar un cuadro | persianas | colgadas"
+              explain: "colgar un cuadro — повесить картину."
+            - q: "Las fotos están ___ en el pasillo. — Фотографии висят в коридоре."
+              options: "colgadas | colgar un cuadro | persianas"
+              explain: "colgado/a — висящий, повешенный."
+            - q: "Duermo con las ___ cerradas. — Я сплю с закрытыми жалюзи."
+              options: "persianas | cenicero | colgadas"
+              explain: "las persianas — жалюзи, рольставни."
+            - q: "Usamos el ___ para las llaves. — Мы используем пепельницу для ключей."
+              options: "cenicero | persianas | colgadas"
+              explain: "el cenicero — пепельница."
+      - learn: ["la estufa", "el corredor", "el tejado", "sólido/a"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["la estufa — печка, обогреватель", "el corredor — коридор", "el tejado — крыша", "sólido/a — прочный, крепкий"]
+      - dialogue:
+          id: cuadro
+          title: "Картина тёти Пили"
+          lines:
+            - "Ana: ¿Dónde cuelgo este cuadro? | Куда повесить эту картину?"
+            - "Pablo: ¿El de la tía Pili? En el corredor, detrás de la puerta. | Ту, что от тёти Пили? В коридор, за дверь."
+            - "Ana: Pero ahí no se ve. | Но там её не видно."
+            - "Pablo: Exacto. | Вот именно."
+            - "Tom: ¿Y para qué quieres tres ceniceros? ¡Si no fumas! | А зачем тебе три пепельницы? Ты же не куришь!"
+            - "Pablo: Me los regaló mi tío. Uno es para las llaves, otro para las monedas… | Мне их дядя подарил. Одна для ключей, другая для мелочи…"
+            - "Ana: ¿Y el tercero? | А третья?"
+            - "Pablo: El tercero lo ponemos en el tejado, para los pájaros. | Третью поставим на крышу, для птиц."
+      - choose:
+          title: "Что решили с вещами?"
+          source: cuadro
+          skill: objeto_delante
+          items:
+            - q: "¿Por qué quiere Pablo el cuadro detrás de la puerta?"
+              options: "No le gusta. | Es muy sólido. | Allí hay más luz."
+              explain: "«Ahí no se ve». — «Exacto»."
+            - q: "¿Quién le regaló los ceniceros?"
+              options: "Su tío. | Tom. | La tía Pili."
+              explain: "Me los regaló mi tío."
+            - q: "¿Para qué sirve el tercer cenicero?"
+              options: "Para los pájaros. | Para las llaves. | Para fumar."
+              explain: "El tercero lo ponemos en el tejado, para los pájaros."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Фотографии висят в коридоре. Las fotos están ___ en el pasillo."
+              a: colgadas
+              format: "одно слово"
+              explain: "Las fotos están colgadas en el pasillo. — Фотографии висят в коридоре."
+            - q: "Я сплю с закрытыми жалюзи. Duermo con las ___ cerradas."
+              a: persianas
+              format: "одно слово"
+              explain: "Duermo con las persianas cerradas. — Я сплю с закрытыми жалюзи."
+            - q: "Включи обогреватель, холодно. Enciende la ___, hace frío."
+              a: estufa
+              format: "одно слово"
+              explain: "Enciende la estufa, hace frío. — Включи обогреватель, холодно."
+            - q: "Крышу починили до зимы. Arreglaron el ___ antes del invierno."
+              a: tejado
+              format: "одно слово"
+              explain: "Arreglaron el tejado antes del invierno. — Крышу починили до зимы."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "¿Dónde colgamos este cuadro?"
+              options: "Куда повесим эту картину? | Кто нарисовал эту картину? | Сколько стоит эта картина?"
+              explain: "¿Dónde colgamos este cuadro? — Куда повесим эту картину?"
+              noaudio:
+                q: "Что значит «¿Dónde colgamos este cuadro?»?"
+                options: "Куда повесим эту картину? | Кто нарисовал эту картину? | Сколько стоит эта картина?"
+            - say: "La casa es vieja, pero sólida."
+              options: "Дом старый, но крепкий. | Дом новый и крепкий. | Старый дом скоро упадёт."
+              explain: "La casa es vieja, pero sólida. — Дом старый, но крепкий."
+              noaudio:
+                q: "Что значит «La casa es vieja, pero sólida»?"
+                options: "Дом старый, но крепкий. | Дом новый и крепкий. | Старый дом скоро упадёт."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Arreglaron el tejado antes del invierno."
+              ru: "Крышу починили до зимы."
+
+  - id: repaso_3
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · удар · едва"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Cuando me vio con el sombrero, se murió de risa."
+              options: "Когда она увидела меня в шляпе, она умерла со смеху. | Это портрет моей бабушки. | Та поездка была кошмаром."
+              explain: "Cuando me vio con el sombrero, se murió de risa. — Когда она увидела меня в шляпе, она умерла со смеху."
+              noaudio:
+                q: "Что значит «Cuando me vio con el sombrero, se murió de risa»?"
+                options: "Когда она увидела меня в шляпе, она умерла со смеху. | Это портрет моей бабушки. | Та поездка была кошмаром."
+            - say: "Se dio un golpe en la cabeza."
+              options: "Он ударился головой. | Собаку заперли на кухне. | Раздался взрыв."
+              explain: "Se dio un golpe en la cabeza. — Он ударился головой."
+              noaudio:
+                q: "Что значит «Se dio un golpe en la cabeza»?"
+                options: "Он ударился головой. | Собаку заперли на кухне. | Раздался взрыв."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Раздался взрыв. Se oyó una ___."
+              a: "explosión"
+              format: "одно слово, начинается на «e…»"
+              explain: "Se oyó una explosión. — Раздался взрыв."
+            - q: "Она говорила так тихо, что я её едва слышал. Hablaba tan bajo que ___ la oía."
+              a: "apenas | casi no"
+              format: "одно слово, начинается на «a…»"
+              explain: "Hablaba tan bajo que apenas la oía. — Она говорила так тихо, что я её едва слышал."
+            - q: "Есть два варианта. Hay dos ___."
+              a: posibilidades
+              format: "одно слово, начинается на «p…»"
+              explain: "Hay dos posibilidades. — Есть два варианта."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Aquel viaje fue una pesadilla."
+              ru: "Та поездка была кошмаром."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Это портрет моей бабушки. Es el ___ de mi abuela."
+              a: retrato
+              format: "одно слово, начинается на «r…»"
+              explain: "Es el retrato de mi abuela. — Это портрет моей бабушки."
+            - q: "Собаку заперли на кухне. ___ al perro en la cocina."
+              a: "Encerraron"
+              format: "одно слово, начинается на «e…»"
+              explain: "Encerraron al perro en la cocina. — Собаку заперли на кухне."
+            - q: "Преступник вышел через дверь. El ___ salió por la puerta."
+              a: criminal
+              format: "одно слово, начинается на «c…»"
+              explain: "El criminal salió por la puerta. — Преступник вышел через дверь."
+            - q: "Портрет пропал. Ha ___ el retrato."
+              a: desaparecido
+              format: "одно слово, начинается на «d…»"
+              explain: "Ha desaparecido el retrato. — Портрет пропал."
+
+  - id: primera_semana
+    kind: reading
+    title: "La primera semana"
+    goal: "прочитать письмо и понять, что автор не договаривает"
+    version: 2
+    allow: ["preocupéis", pili, queridos, rosas]
+    vocab:
+      - "🫙 vaciar [баθья́р] — опустошать, освобождать {note: \"Ударение: vacío, vacías, vacía.\"} :: Tengo que vaciar las cajas. — Мне надо разобрать коробки."
+      - "🪑 amueblar [амуэбла́р] — обставлять мебелью :: Amueblamos el piso poco a poco. — Мы понемногу обставляем квартиру."
+    blocks:
+      - "Неделю спустя Пабло пишет родителям. Не всё в письме сказано прямо."
+      - learn: [vaciar, amueblar]
+      - reading:
+          id: semana
+          title: "Queridos padres"
+          text: |
+            Queridos padres:
+
+            Ya llevo una semana en mi nuevo hogar y estoy muy a gusto. He vaciado casi todas las cajas: quedan solo veintiocho. El salón lo he amueblado con el sofá, dos sillas y una caja que hace de mesa. Queda muy moderno.
+
+            No os preocupéis por la comida. Cocino todos los días. El lunes hice pasta; el martes, pasta con tomate; el miércoles, pasta sin tomate, porque se me había olvidado comprarlo. La sopa de mamá la terminé el primer día.
+
+            La lavadora la entiendo bastante bien. Las sábanas blancas ahora son rosas, pero duermo igual. El florero de la tía Pili tuvo un pequeño accidente con el gato del vecino. Mamá, ¿sabes dónde se compra uno igual antes de abril?
+
+            El vecino de arriba baila salsa hasta las doce. Al principio me molestaba. El viernes subí a hablar con él y acabé bailando yo también. Se llama Rubén, tiene setenta años y da clases los jueves. Papá, te he apuntado.
+
+            Lo más raro es el silencio de la mañana. Nadie me dice: «Pablo, ¡que llegas tarde!». Ayer llegué tarde. ¿Puedo ir a comer el domingo? La vajilla ya la llevo yo: así la lavamos allí.
+
+            Un beso muy fuerte, Pablo
+          translation: |
+            Дорогие родители!
+
+            Я уже неделю в своём новом доме, и мне очень хорошо. Я разобрал почти все коробки: осталось всего двадцать восемь. Гостиную я обставил диваном, двумя стульями и коробкой вместо стола. Выглядит очень современно.
+
+            За еду не волнуйтесь. Я готовлю каждый день. В понедельник сварил макароны, во вторник — макароны с помидорами, в среду — макароны без помидоров, потому что забыл их купить. Мамин суп я съел в первый же день.
+
+            Со стиральной машиной я уже неплохо разобрался. Белые простыни теперь розовые, но спится на них так же. С вазой тёти Пили произошла небольшая авария по вине соседского кота. Мама, не знаешь, где можно купить такую же до апреля?
+
+            Сосед сверху до полуночи танцует сальсу. Сначала меня это раздражало. В пятницу я поднялся поговорить с ним и в итоге сам танцевал. Его зовут Рубен, ему семьдесят, и по четвергам он даёт уроки. Папа, я тебя записал.
+
+            Самое странное — тишина по утрам. Никто не говорит мне: «Пабло, опоздаешь!» Вчера я опоздал. Можно прийти в воскресенье пообедать? Посуду принесу с собой: заодно у вас и помоем.
+
+            Крепко целую, Пабло
+      - choose:
+          title: "Что на самом деле происходит у Пабло?"
+          source: semana
+          items:
+            - q: "¿Cómo está el salón de Pablo?"
+              options: "Casi vacío. | Lleno de muebles modernos. | Sin sofá."
+              explain: "Con el sofá, dos sillas y una caja que hace de mesa."
+            - q: "¿Qué tal cocina Pablo?"
+              options: "Solo sabe hacer pasta. | Muy bien y de todo. | No cocina nunca."
+              explain: "El lunes hice pasta; el martes, pasta con tomate; el miércoles, pasta sin tomate."
+            - q: "¿Qué le pasó al florero?"
+              options: "El gato lo rompió. | Se lo llevó la tía Pili. | Lo vendió."
+              explain: "Tuvo un pequeño accidente con el gato del vecino."
+            - q: "¿Para qué lleva la vajilla el domingo?"
+              options: "Para lavarla en casa de sus padres. | Para regalársela. | Porque sus padres no tienen platos."
+              explain: "La vajilla ya la llevo yo: así la lavamos allí."
+            - q: "¿Qué siente Pablo de verdad?"
+              options: "Está contento, pero echa de menos su casa. | Quiere volver mañana mismo. | Está enfadado con sus padres."
+              explain: "«Lo más raro es el silencio de la mañana»… «¿Puedo ir a comer el domingo?»"
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Он опустошил бутылку за минуту. ___ la botella en un minuto."
+              a: "Vació"
+              format: "одно слово"
+              explain: "Vació la botella en un minuto. — Он опустошил бутылку за минуту."
+            - q: "Сдаю квартиру без мебели. Alquilo un piso sin ___."
+              a: amueblar
+              format: "одно слово"
+              explain: "Alquilo un piso sin amueblar. — Сдаю квартиру без мебели."
+      - write:
+          title: "Верните короткое слово"
+          free: true
+          skill: objeto_delante
+          rule: none
+          format: "lo, la, los или las"
+          items:
+            - q: "La sopa de mamá ___ terminé el primer día."
+              a: la
+              explain: "La sopa → la."
+            - q: "El salón ___ he amueblado con un sofá."
+              a: lo
+              explain: "El salón → lo."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Tengo que vaciar las cajas."
+              options: "Мне надо разобрать коробки. | Мне надо купить коробки. | Коробки уже пустые."
+              explain: "Tengo que vaciar las cajas. — Мне надо разобрать коробки."
+              noaudio:
+                q: "Что значит «Tengo que vaciar las cajas»?"
+                options: "Мне надо разобрать коробки. | Мне надо купить коробки. | Коробки уже пустые."
+            - say: "Alquilo un piso sin amueblar."
+              options: "Сдаю квартиру без мебели. | Продаю мебель для квартиры. | Снимаю квартиру с мебелью."
+              explain: "Alquilo un piso sin amueblar. — Сдаю квартиру без мебели."
+              noaudio:
+                q: "Что значит «Alquilo un piso sin amueblar»?"
+                options: "Сдаю квартиру без мебели. | Продаю мебель для квартиры. | Снимаю квартиру с мебелью."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          skill: objeto_delante
+          rule: none
+          items:
+            - es: "La vajilla la llevo yo el domingo."
+              ru: "Посуду в воскресенье принесу я."
+              extra: [lo]
+
+  - id: escucha_casa
+    kind: practice
+    supplemental: true
+    title: "На слух · Первый вечер дома"
+    goal: "узнать на слух слова об уюте, доме и мелочах"
+    version: 2
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "El piso tiene todas las comodidades."
+              options: "В квартире есть все удобства. | Включи обогреватель, холодно. | Лучшее в деревне — покой."
+              explain: "El piso tiene todas las comodidades. — В квартире есть все удобства."
+              noaudio:
+                q: "Что значит «El piso tiene todas las comodidades»?"
+                options: "В квартире есть все удобства. | Включи обогреватель, холодно. | Лучшее в деревне — покой."
+            - say: "Usamos el cenicero para las llaves."
+              options: "Мы используем пепельницу для ключей. | Мы переплачиваем за расположение. | Мне нужен гвоздь, чтобы повесить картину."
+              explain: "Usamos el cenicero para las llaves. — Мы используем пепельницу для ключей."
+              noaudio:
+                q: "Что значит «Usamos el cenicero para las llaves»?"
+                options: "Мы используем пепельницу для ключей. | Мы переплачиваем за расположение. | Мне нужен гвоздь, чтобы повесить картину."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "¿Ya te has instalado?"
+              q: "¿Ya ___?"
+              a: "te has instalado"
+              format: "выражение: 3 слова"
+              noaudio:
+                q: "Ты уже обустроился? ¿Ya ___?"
+                a: "te has instalado | te instalaste"
+                format: "выражение: 3 слова"
+              explain: "¿Ya te has instalado? — Ты уже обустроился?"
+            - say: "Lo mejor del pueblo es la tranquilidad."
+              q: "Lo mejor del pueblo es la ___."
+              a: tranquilidad
+              format: "одно слово"
+              noaudio:
+                q: "Лучшее в деревне — покой. Lo mejor del pueblo es la ___."
+                a: tranquilidad
+                format: "одно слово"
+              explain: "Lo mejor del pueblo es la tranquilidad. — Лучшее в деревне — покой."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "Arreglaron el tejado antes del invierno."
+              q: "Какое слово прозвучало?"
+              options: "tejado | estufa | te has instalado"
+              noaudio:
+                q: "Крышу починили до зимы. Arreglaron el ___ antes del invierno."
+                options: "tejado | estufa | te has instalado"
+              explain: "Arreglaron el tejado antes del invierno. — Крышу починили до зимы."
+            - say: "La casa es vieja, pero sólida."
+              q: "Какое слово прозвучало?"
+              options: "sólida | propio | tejado"
+              noaudio:
+                q: "Дом старый, но крепкий. La casa es vieja, pero ___."
+                options: "sólida | propio | tejado"
+              explain: "La casa es vieja, pero sólida. — Дом старый, но крепкий."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Los niños están a gusto en su casa nueva."
+              options: "Детям хорошо в новом доме. | Дети бегают по коридору. | В квартире есть все удобства."
+              explain: "Los niños están a gusto en su casa nueva. — Детям хорошо в новом доме."
+              noaudio:
+                q: "Что значит «Los niños están a gusto en su casa nueva»?"
+                options: "Детям хорошо в новом доме. | Дети бегают по коридору. | В квартире есть все удобства."
+            - say: "Los niños corren por el corredor."
+              options: "Дети бегают по коридору. | Крышу починили до зимы. | Детям хорошо в новом доме."
+              explain: "Los niños corren por el corredor. — Дети бегают по коридору."
+              noaudio:
+                q: "Что значит «Los niños corren por el corredor»?"
+                options: "Дети бегают по коридору. | Крышу починили до зимы. | Детям хорошо в новом доме."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Pagamos más por la ubicación."
+              q: "Pagamos más por la ___."
+              a: "ubicación"
+              format: "одно слово"
+              noaudio:
+                q: "Мы переплачиваем за расположение. Pagamos más por la ___."
+                a: "ubicación"
+                format: "одно слово"
+              explain: "Pagamos más por la ubicación. — Мы переплачиваем за расположение."
+            - say: "Quiero mi propio piso."
+              q: "Quiero mi ___ piso."
+              a: propio
+              format: "одно слово"
+              noaudio:
+                q: "Хочу собственную квартиру. Quiero mi ___ piso."
+                a: propio
+                format: "одно слово"
+              explain: "Quiero mi propio piso. — Хочу собственную квартиру."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Es una mesa muy sólida."
+              a: "Es una mesa muy sólida"
+              explain: "Es una mesa muy sólida. — Это очень прочный стол."
+              noaudio:
+                q: "Напишите по-испански: «Это очень прочный стол»."
+                a: "Es una mesa muy sólida"
+            - say: "Hay un gato en el tejado."
+              a: "Hay un gato en el tejado"
+              explain: "Hay un gato en el tejado. — На крыше кот."
+              noaudio:
+                q: "Напишите по-испански: «На крыше кот»."
+                a: "Hay un gato en el tejado"
+
+  - id: escribe
+    kind: practice
+    title: "Se alquila habitación"
+    goal: "написать честное и привлекательное объявление"
+    version: 2
+    allow: [vistas, zona]
+    blocks:
+      - "Пабло решил сдать вторую комнату. Хорошее объявление честно говорит о минусах, но так, что всё равно хочется приехать."
+      - table:
+          id: anuncio
+          title: "Из чего состоит объявление"
+          rows:
+            - ["заголовок", "Habitación acogedora en un ático del centro"]
+            - ["описание", "Es exterior, está bien iluminada y da a una plaza."]
+            - ["удобства", "Hay lavadora, estufa y terraza."]
+            - ["честный минус", "No hay ascensor, pero las vistas son increíbles."]
+            - ["условия", "400 euros al mes, agua incluida."]
+      - choose:
+          title: "Как сказать мягче?"
+          skill: vivienda_b1
+          rule: anuncio
+          items:
+            - q: "Комната крошечная."
+              options: "Es pequeña, pero acogedora. | Es horrible y no cabe nada. | Es espaciosa y enorme."
+              explain: "Честно, но привлекательно."
+            - q: "До метро полчаса пешком."
+              options: "Está en una zona muy tranquila. | Está al lado del metro. | La ubicación es perfecta para todo."
+              explain: "Далеко от метро — зато тихо, и это правда."
+      - write:
+          title: "Допишите объявление"
+          skill: vivienda_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "La habitación ___ a un patio muy tranquilo."
+              a: da
+              explain: "Dar a — выходить на."
+            - q: "El piso está bien ___: tiene seis ventanas."
+              a: iluminado
+              explain: "Светлая — bien iluminado."
+      - build:
+          title: "Соберите фразы"
+          skill: objeto_delante
+          rule: none
+          items:
+            - es: "La cocina la compartimos entre dos."
+              ru: "Кухню мы делим на двоих."
+              extra: [lo]
+      - compose:
+          title: "Ваше объявление"
+          skill: vivienda_b1
+          rule: none
+          items:
+            - q: "Напишите объявление о комнате или квартире, 60–90 слов: заголовок · какая она и куда выходят окна · что в ней есть · один честный минус · цена и условия · как с вами связаться."
+              format: "Se alquila… Es… Da a…"
+              words: [45, 140]
+              sentences: 4
+              checks:
+                - label: "какая квартира"
+                  any: [espaciosa, espacioso, amplia, amplio, acogedor, acogedora, iluminada, iluminado, exterior, confortable, tranquila, tranquilo]
+                - label: "куда выходит или где находится"
+                  any: ["da a", "da al", cerca, centro, "al lado", "ubicación"]
+                - label: "что есть"
+                  any: [hay, tiene, terraza, lavadora, chimenea, muebles]
+                - label: "цена"
+                  any: [euros, mes, gratis]
+              sample: "Se alquila habitación en un ático del centro. Es pequeña, pero muy acogedora y está bien iluminada: da a una plaza con árboles. Tiene una cama, un armario con cinco cajones y una mesilla. La cocina y la terraza las compartimos. No hay ascensor, pero las vistas son increíbles. El vecino de arriba da clases de salsa los jueves: son gratis. Son 400 euros al mes, agua incluida. Llámame por la tarde. Pablo."
+              sample_ru: "Сдаётся комната в мансарде в центре. Она маленькая, но очень уютная и светлая: выходит на площадь с деревьями. В ней кровать, шкаф с пятью ящиками и столик. Кухня и терраса общие. Лифта нет, зато виды потрясающие. Сосед сверху по четвергам даёт уроки сальсы, бесплатно. 400 евро в месяц, вода включена. Звони после обеда. Пабло."
+
+  - id: drill
+    kind: practice
+    title: "Всё по местам"
+    goal: "повторить порядок слов, восклицания и догадки"
+    version: 2
+    blocks:
+      - review:
+          title: "Вспомним"
+          skills: [futuro_perfecto, futuro_duda, si_futuro]
+          n: 3
+      - choose:
+          title: "Выберите короткое слово"
+          skill: objeto_delante
+          rule: none
+          items:
+            - q: "A mis padres ___ gusta mi piso nuevo."
+              options: "les | los | se"
+              explain: "A mis padres → les."
+            - q: "El colchón ___ hemos comprado hoy."
+              options: "lo | la | le"
+              explain: "El colchón → lo."
+            - q: "Las persianas ___ bajo por la noche."
+              options: "las | la | les"
+              explain: "Las persianas → las."
+      - write:
+          title: "Впишите одно или два коротких слова"
+          skill: objeto_delante
+          rule: none
+          format: "lo, la, se la…"
+          items:
+            - q: "¿La llave? ___ di a tu hermano ayer."
+              a: "Se la"
+              explain: "Le + la → se la."
+            - q: "¿Los cojines? ___ he puesto en el sofá."
+              a: "Los"
+              explain: "Los cojines → los."
+            - q: "¿El florero? ___ regaló mi tía (мне)."
+              a: "Me lo"
+              explain: "Кому + что."
+      - write:
+          title: "Переезд Пабло"
+          skill: futuro_perfecto
+          rule: none
+          format: "форма глагола"
+          items:
+            - q: "No encuentro la lámpara. Tom la (dejar) ___ en el coche."
+              a: "habrá dejado"
+              explain: "Догадка о прошлом."
+            - q: "Si la mesa no (caber) ___, la venderemos."
+              a: cabe
+              explain: "После si — настоящее."
+            - q: "Cuando llegó mi madre, yo ya (vaciar) ___ las cajas."
+              a: "había vaciado"
+              explain: "Раньше другого прошлого."
+      - write:
+          title: "По-испански"
+          skill: vaya_que
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Какая просторная кухня!"
+              a: "¡Qué cocina tan espaciosa! | ¡Qué cocina más espaciosa! | ¡Qué cocina tan amplia! | ¡Qué cocina más amplia!"
+              explain: "Qué … tan / más."
+            - q: "Моё окно выходит во двор."
+              a: "Mi ventana da al patio | Mi ventana da a un patio"
+              explain: "Dar a."
+      - choose:
+          title: "Послушайте"
+          skill: objeto_delante
+          rule: none
+          items:
+            - say: "El sofá no cabe: lo habrán hecho para una casa más grande."
+              options: "Диван не влезает: его, наверное, делали для дома побольше. | Диван помещается, но дом слишком большой. | Диван сделают завтра."
+              explain: "No cabe — не помещается; habrán hecho — догадка."
+              noaudio:
+                q: "Что значит «El sofá no cabe: lo habrán hecho para una casa más grande»?"
+                options: "Диван не влезает: его, наверное, делали для дома побольше. | Диван помещается, но дом слишком большой. | Диван сделают завтра."
+      - build:
+          title: "Соберите фразу"
+          skill: objeto_delante
+          rule: none
+          items:
+            - es: "Esta caja se la llevas a la vecina."
+              ru: "Эту коробку отнеси соседке."
+              extra: [le]
+
+  - id: repaso_4
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · закон · следить"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Entonces se dio cuenta del error."
+              options: "И тогда она заметила ошибку. | Ты серьёзно или в шутку? | Потерял ключи? Вот незадача."
+              explain: "Entonces se dio cuenta del error. — И тогда она заметила ошибку."
+              noaudio:
+                q: "Что значит «Entonces se dio cuenta del error»?"
+                options: "И тогда она заметила ошибку. | Ты серьёзно или в шутку? | Потерял ключи? Вот незадача."
+            - say: "Le mentí una vez y nunca más me creyó."
+              options: "Я однажды ему соврал, и он больше никогда мне не верил. | И тогда она заметила ошибку. | Двое полицейских следят за домом."
+              explain: "Le mentí una vez y nunca más me creyó. — Я однажды ему соврал, и он больше никогда мне не верил."
+              noaudio:
+                q: "Что значит «Le mentí una vez y nunca más me creyó»?"
+                options: "Я однажды ему соврал, и он больше никогда мне не верил. | И тогда она заметила ошибку. | Двое полицейских следят за домом."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Двое полицейских следят за домом. Dos policías ___ la casa."
+              a: vigilan
+              format: "одно слово, начинается на «v…»"
+              explain: "Dos policías vigilan la casa. — Двое полицейских следят за домом."
+            - q: "Потерял ключи? Вот незадача. ¿Has perdido las llaves? ___."
+              a: "Vaya, hombre"
+              format: "выражение: 2 слова, начинается на «v…»"
+              explain: "¿Has perdido las llaves? Vaya, hombre. — Потерял ключи? Вот незадача."
+            - q: "Водить без прав незаконно. Es ___ conducir sin carnet."
+              a: ilegal
+              format: "одно слово, начинается на «i…»"
+              explain: "Es ilegal conducir sin carnet. — Водить без прав незаконно."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Моего начальника трудно рассмешить. Es difícil ___ a mi jefe."
+              a: "hacer reír"
+              format: "выражение: 2 слова, начинается на «h…»"
+              explain: "Es difícil hacer reír a mi jefe. — Моего начальника трудно рассмешить."
+            - q: "Закон для всех один. La ___ es igual para todos."
+              a: ley
+              format: "одно слово, начинается на «l…»"
+              explain: "La ley es igual para todos. — Закон для всех один."
+            - q: "Ты серьёзно или в шутку? ¿Hablas en serio o ___?"
+              a: "en broma"
+              format: "выражение: 2 слова, начинается на «e…»"
+              explain: "¿Hablas en serio o en broma? — Ты серьёзно или в шутку?"
+
+  - id: mision
+    kind: practice
+    title: "¿Lo alquila o no?"
+    goal: "осмотреть квартиру, расспросить хозяйку и расставить мебель"
+    version: 2
+    allow: [ortega, perfectamente]
+    blocks:
+      - mission:
+          id: visita
+          title: "Осмотр квартиры"
+          text: "Вы смотрите квартиру. Вам важны тишина, свет и место для большого рабочего стола. Хозяйка, сеньора Ортега, встречает вас у двери. Расспросите её и решите, берёте ли вы квартиру."
+      - chat:
+          id: ortega
+          title: "Хозяйка квартиры"
+          with: "Señora"
+          skill: vivienda_b1
+          turns:
+            - say: "Buenas tardes. Pase, pase. Este es el salón. | Добрый день. Проходите, проходите. Это гостиная."
+              task: "Похвалите гостиную."
+              choose: "¡Qué salón tan espacioso! | ¡Vaya, hombre! | ¡Qué salón muy espacioso!"
+              explain: "Qué … tan + прилагательное."
+            - say: "Gracias. Y está muy bien iluminado. | Спасибо. И очень светлая."
+              task: "Спросите, куда выходит спальня."
+              write: "¿Y el dormitorio, adónde da? | ¿Adónde da el dormitorio? | ¿A dónde da el dormitorio? | ¿El dormitorio da al patio? | ¿El dormitorio da a la calle?"
+              format: "¿… da…?"
+            - say: "Da al patio. Es muy tranquilo… de día. | Во двор. Там очень тихо… днём."
+              build: "¿Y por la noche hay ruido?"
+              ru: "А ночью шумно?"
+              extra: ["habrá"]
+            - say: "Bueno, hay un bar. Pero cierra a las doce. | Ну, там бар. Но он закрывается в двенадцать."
+              task: "Расскажите, какая у вас мебель и куда вы её поставите."
+              compose:
+                format: "La mesa la… / El escritorio lo…"
+                words: [5, 40]
+                checks:
+                  - label: "предмет впереди с повтором"
+                    re: "\\b(la|el|las|los|mi|mis) (\\w+ ){1,3}(la|lo|las|los) \\w+"
+                sample: "Tengo un escritorio muy grande. El escritorio lo pongo debajo de la ventana."
+                sample_ru: "У меня очень большой письменный стол. Стол поставлю под окном."
+            - say: "Ahí cabe perfectamente. ¿Tiene más preguntas? | Там он отлично поместится. Ещё вопросы?"
+              task: "Спросите, сколько это стоит в месяц."
+              write: "¿Cuánto cuesta al mes? | ¿Cuánto es al mes? | ¿Cuánto es el alquiler? | ¿Cuánto cuesta el alquiler? | ¿Cuánto pago al mes?"
+              format: "¿Cuánto…?"
+            - say: "Setecientos euros, agua incluida. ¿Le interesa? | Семьсот евро, вода включена. Вас устраивает?"
+      - compose:
+          title: "Сообщение другу"
+          free: true
+          skill: [vivienda_b1, objeto_delante]
+          rule: none
+          items:
+            - q: "Напишите другу, 50–80 слов: какая квартира · что понравилось и что нет · куда поставите две вещи · берёте или нет и почему."
+              format: "Acabo de ver un piso…"
+              words: [35, 130]
+              sentences: 4
+              checks:
+                - label: "какая квартира"
+                  any: [espacioso, amplio, acogedor, iluminado, tranquilo, exterior, "pequeño", grande]
+                - label: "минус"
+                  any: [pero, ruido, bar, caro, sin]
+                - label: "предмет впереди"
+                  re: "\\b(la|el|las|los|mi|mis) (\\w+ ){1,3}(la|lo|las|los) \\w+"
+                - label: "решение"
+                  any: ["lo alquilo", "lo cojo", "no lo", "me lo quedo", "voy a alquilar", "lo voy a alquilar"]
+              sample: "Acabo de ver un piso en el centro. El salón es muy espacioso y está bien iluminado. El dormitorio da al patio, pero abajo hay un bar que cierra a las doce. El escritorio lo pongo debajo de la ventana y la cama la pongo en el rincón. Son setecientos euros, agua incluida. Creo que lo cojo: duermo como una piedra y me gusta el bar. ¿Me echas una mano con la mudanza?"
+              sample_ru: "Я только что смотрел квартиру в центре. Гостиная очень просторная и светлая. Спальня выходит во двор, но внизу бар до двенадцати. Письменный стол поставлю под окном, а кровать — в угол. Семьсот евро, вода включена. Думаю, возьму: сплю я как камень, и бар мне нравится. Поможешь с переездом?"
+
+  - id: quiz
+    kind: quiz
+    title: "Тест: La mudanza"
+    goal: "проверить цели темы: жильё, мебель, порядок слов"
+    version: 2
+    check: soft
+    blocks:
+      - "Это тест по теме «La mudanza»: пятнадцать заданий."
+      - cando:
+          - "описать квартиру: es espacioso, da al patio"
+          - "сказать, куда что поставить: la lámpara la ponemos aquí"
+          - "сказать, кому отдали вещь: las llaves se las di al portero"
+          - "воскликнуть: ¡Vaya terraza!, ¡Qué piso tan bonito!"
+      - write:
+          title: "Диктант"
+          skill: objeto_delante
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Los libros los pongo en el estante."
+              a: "Los libros los pongo en el estante"
+              explain: "Los libros los pongo en el estante. — Книги поставлю на полку."
+              noaudio:
+                q: "Напишите по-испански: «Книги поставлю на полку»."
+                a: "Los libros los pongo en el estante"
+      - choose:
+          title: "Послушайте"
+          rule: none
+          items:
+            - say: "El dormitorio da al patio y es muy tranquilo."
+              options: "Спальня выходит во двор, там очень тихо. | Спальня выходит на улицу, там шумно. | Во дворе нет спален."
+              explain: "Da al patio — выходит во двор."
+              noaudio:
+                q: "Что значит «El dormitorio da al patio y es muy tranquilo»?"
+                options: "Спальня выходит во двор, там очень тихо. | Спальня выходит на улицу, там шумно. | Во дворе нет спален."
+              skill: vivienda_b1
+            - say: "El armario no cabe en este rincón."
+              options: "Шкаф не помещается в этот угол. | Шкаф стоит в этом углу. | В шкафу больше нет места."
+              explain: "No cabe — не помещается."
+              noaudio:
+                q: "Что значит «El armario no cabe en este rincón»?"
+                options: "Шкаф не помещается в этот угол. | Шкаф стоит в этом углу. | В шкафу больше нет места."
+              skill: muebles_b1
+            - say: "Han puesto en venta el ático."
+              options: "Мансарду выставили на продажу. | Мансарду уже продали. | Мансарду сдают."
+              explain: "Poner en venta — выставить на продажу."
+              noaudio:
+                q: "Что значит «Han puesto en venta el ático»?"
+                options: "Мансарду выставили на продажу. | Мансарду уже продали. | Мансарду сдают."
+              skill: vivienda_b1
+      - write:
+          title: "Вставьте короткое слово"
+          rule: none
+          format: "одно-два слова"
+          items:
+            - q: "La cama ___ ponemos debajo de la ventana."
+              a: la
+              explain: "La cama → la."
+              skill: objeto_delante
+            - q: "Las llaves ___ di a la dueña."
+              a: "se las"
+              explain: "Le + las → se las."
+              skill: objeto_delante
+            - q: "¡Qué cocina ___ pequeña!"
+              a: "tan | más"
+              explain: "Qué … tan / más."
+              skill: vaya_que
+      - write:
+          title: "Скажите по-испански"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Поможешь мне?"
+              a: "¿Me echas una mano? | ¿Me ayudas? | ¿Puedes ayudarme? | ¿Me puedes ayudar? | ¿Me puedes echar una mano?"
+              explain: "Echar una mano."
+              skill: muebles_b1
+            - q: "Диван несёт Том."
+              a: "El sofá lo lleva Tom | El sofá lo está llevando Tom"
+              explain: "El sofá lo…"
+              skill: objeto_delante
+      - build:
+          title: "Соберите фразу"
+          skill: vaya_que
+          rule: none
+          items:
+            - es: "¡Qué piso tan bien iluminado!"
+              ru: "Какая светлая квартира!"
+              extra: [muy]
+    quiz:
+      - q: "Las cucharas están en el ___ de la cocina."
+        options: "cajón | colchón | cojín"
+        explain: "Выдвижной ящик — el cajón."
+        skill: muebles_b1
+      - q: "El piso es pequeño, pero muy ___."
+        options: "acogedor | amplio | vacío"
+        explain: "Маленький, но уютный."
+        skill: vivienda_b1
+      - q: "«Aquí estoy muy a gusto». Что он говорит?"
+        options: "Что ему здесь хорошо. | Что здесь дорого. | Что он скоро уедет."
+        explain: "Estar a gusto — чувствовать себя хорошо."
+        skill: vivienda_b1
+      - q: "Pon el abrigo en la ___."
+        options: "percha | sábana | funda"
+        explain: "Вешалка — la percha."
+        skill: muebles_b1
+      - q: "El florero ___ regaló mi tía."
+        options: "me lo | lo me | me la"
+        explain: "Кому + что: me lo."
+        skill: objeto_delante

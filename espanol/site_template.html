@@ -1438,6 +1438,7 @@ button.st-tile:hover b { text-decoration: underline; text-decoration-thickness: 
 .srcbox > .btn { justify-self: start; }
 .srcbox details.src summary { cursor: pointer; font-weight: 800; font-size: 14px; color: var(--accent); min-height: 36px; display: flex; align-items: center; }
 .srcbox details.src[open] { max-height: 36vh; overflow-y: auto; }
+.srcbox details.src.long[open] { max-height: 60vh; }   /* рассказ B1: в окне 36vh его не перечитать */
 .srcbox .dlg { margin-top: 6px; }
 .srcbox p { margin: 6px 0; }
 .linkbtn { background: none; border: 0; padding: 6px 4px; font: inherit; font-size: 14px; font-weight: 700; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 40px; }
@@ -2917,9 +2918,10 @@ const KEY = siteAccount ? `espanol-cada-dia.v1.${siteAccount}` : "espanol-cada-d
 // с сайта 22.12.2026): страница их не меняет и не показывает, но хранит, чтобы не портить старые записи и копии на сервере.
 // resetAt — время последнего сброса (мс): запись, сброшенная позже, при синхронизации побеждает целиком.
 // reports — ответы ввода, которые ученик считает верными («Мой ответ тоже верный?»), не больше 50.
-const fresh = () => ({ schema: 2, resetAt: 0, done: {}, ver: {}, skills: {}, ctl: {}, grammar: {}, grammarRead: {}, xp: 0, days: {}, streak: { n: 0, best: 0, last: "" }, words: {}, reports: [], goal: 30, openAll: false, sound: true });
-// Запись прогресса в хранилище и на сервере — схема 2, сжатая: записи уроков, слов и навыков — массивами, дни — рядом
-// чисел опыта. В памяти страница держит прежние объекты; pack/unpack работают только на границе (браузер, сервер).
+const fresh = () => ({ schema: 3, resetAt: 0, done: {}, ver: {}, skills: {}, ctl: {}, grammar: {}, grammarRead: {}, xp: 0, days: {}, streak: { n: 0, best: 0, last: "" }, words: {}, reports: [], goal: 30, openAll: false, sound: true });
+// Запись прогресса в хранилище и на сервере — схема 3. В памяти страница держит обычные объекты; pack/unpack работают
+// только на границе (браузер, сервер). Уроки, слова и грамматика — строками в поле z (packZ, unpackZ ниже); чего в курсе
+// нет или что в строку не ложится, остаётся в прежних полях в виде схемы 2: записи массивами, дни — рядом чисел опыта.
 // Запись без schema — прежний формат (объекты), читается как есть. Поле, которого нет в массиве, хранится объектом.
 const dn = s => s ? dayNum(s) : 0, nd = n => n ? numDay(n) : "";
 const fits = (o, keys) => o && typeof o === "object" && !Array.isArray(o) && Object.keys(o).every(k => keys.includes(k));
@@ -2934,8 +2936,8 @@ const packs = {
 };
 // Версия урока, у которой звёзды, точность и дата те же, что у прохождения (обычный случай), — одним числом v.
 const sameRun = (o, d) => d && fits(o, ["v", "stars", "acc", "at"]) && o.stars === d.stars && o.acc === d.acc && o.at === d.at && Number.isInteger(o.v);
-function pack(p) {
-  const out = { ...p, schema: 2 };
+function pack2(p) {
+  const out = { ...p };
   for (const [field, [keys, to]] of Object.entries(packs))
     out[field] = Object.fromEntries(Object.entries(p[field] || {}).map(([k, o]) => [k,
       field === "ver" && sameRun(o, (p.done || {})[k]) ? o.v : fits(o, keys) && (field !== "done" || o.joined === undefined || o.joined === true) ? to(o) : o]));
@@ -2944,13 +2946,115 @@ function pack(p) {
     out.days = [days[0], ...Array.from({ length: days[days.length - 1] - days[0] + 1 }, (_, k) => p.days[numDay(days[0] + k)] || 0)];
   return out;
 }
-function unpack(r) {
-  if (!r || typeof r !== "object" || (r.schema || 1) < 2) return r;
+function unpack2(r) {
   const out = { ...r };
   for (const [field, [, , from]] of Object.entries(packs))
     out[field] = Object.fromEntries(Object.entries(r[field] || {}).map(([k, a]) => [k, Array.isArray(a) ? from(a)
       : field === "ver" && typeof a === "number" ? { v: a, stars: out.done[k]?.stars, acc: out.done[k]?.acc, at: out.done[k]?.at } : a]));
   if (Array.isArray(r.days)) out.days = Object.fromEntries(r.days.slice(1).map((x, k) => [numDay(r.days[0] + k), x]).filter(([, x]) => x));
+  return out;
+}
+// Поле z: строка на раздел, записи по порядку времени. Запись — ключ (хеш из 6 знаков: слова и уроки берём из самого
+// курса, поэтому их текст не храним) и числа переменной длины; время и срок — разницей с предыдущей записью.
+// Все уроки и слова A0–B1 и вся грамматика — около 70 КБ вместо 250. Хеш, которого в курсе нет (запись новее страницы),
+// живёт в памяти ключом «#хеш» и уходит обратно без изменений.
+const Z64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+function zHash(key) {
+  let a = 2166136261, b = 5381;
+  for (let i = 0; i < key.length; i++) { const c = key.charCodeAt(i); a = Math.imul(a ^ c, 16777619); b = Math.imul(b, 33) + c | 0; }
+  a ^= a >>> 15; b ^= b >>> 13;
+  let out = "";
+  for (let i = 0; i < 3; i++) out += Z64[a >>> i * 6 & 63] + Z64[b >>> i * 6 & 63];
+  return out;
+}
+let zMaps = null;   // хеш → id урока и хеш → слово; два ключа с одним хешем: второй хранится текстом
+function zKeys(kind) {
+  if (!zMaps) {
+    zMaps = { lesson: new Map(), word: new Map() };
+    const add = (map, key) => { const h = zHash(key); if (!map.has(h)) map.set(h, key); };
+    for (const L of COURSE.lessons || []) { add(zMaps.lesson, L.id); for (const w of L.words || []) add(zMaps.word, w.es); }
+  }
+  return zMaps[kind];
+}
+const zInt = n => { let v = n < 0 ? -n * 2 - 1 : n * 2, out = ""; do { const d = v % 32; v = Math.floor(v / 32); out += Z64[d + (v ? 32 : 0)]; } while (v); return out; };
+// Разделы: какие ключи, сколько чисел в записи, какие из них — разницей с предыдущей; первое число — время (по нему порядок).
+const zTables = {
+  // v у прохождения — версия урока с тем же результатом (обычный случай), отдельной записи в ver тогда нет.
+  done: { keys: "lesson", delta: [1, 0, 0], fields: [...packs.done[0], "v"],
+    to: o => [dn(o.at), (o.stars || 0) + 4 * (o.placement ? 2 : o.joined ? 1 : 0) + 16 * (o.v || 0), o.acc || 0],
+    from: ([at, x, acc]) => ({ ...packs.done[2]([x % 4, acc, at, (x >> 2) % 4]), v: x >> 4 }), ok: o => (o.stars || 0) < 4 && (o.joined === undefined || o.joined === true) },
+  ver: { keys: "lesson", delta: [1, 0, 0, 0], fields: packs.ver[0],
+    to: o => [dn(o.at), (o.stars || 0) + 4 * (o.v || 0), o.acc || 0, o.noaudio || 0],
+    from: ([at, x, acc, noaudio]) => packs.ver[2]([x >> 2, x % 4, acc, at, noaudio]), ok: o => (o.stars || 0) < 4 },
+  words: { keys: "word", delta: [1, 1, 0], fields: packs.words[0],
+    to: o => [o.t || 0, o.due || 0, o.s || 0], from: ([t, due, s]) => packs.words[2]([s, due, t]), ok: () => true },
+};
+function packTable(records, T) {
+  const map = zKeys(T.keys), rows = [], rest = {};
+  for (const [key, o] of Object.entries(records || {})) {
+    const h = /^#[\w-]{6}$/.test(key) ? key.slice(1) : zHash(key), known = key === "#" + h || map.get(h) === key;
+    const row = known && fits(o, T.fields) && T.ok(o) ? T.to(o) : null;
+    if (row && row.every(n => Number.isInteger(n) && n >= 0 && n < 2 ** 40)) rows.push([h, row]); else rest[key] = o;
+  }
+  rows.sort((x, y) => x[1][0] - y[1][0] || (x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0));
+  let prev = T.delta.map(() => 0), text = "";
+  for (const [h, row] of rows) { text += h + row.map((n, k) => zInt(T.delta[k] ? n - prev[k] : n)).join(""); prev = row; }
+  return [text, rest];
+}
+function unpackTable(text, T) {
+  const map = zKeys(T.keys), out = {};
+  let at = 0, prev = T.delta.map(() => 0);
+  const int = () => { let v = 0, m = 1, d; do { d = Z64.indexOf(text[at++]); if (d < 0) throw new Error("progress"); v += d % 32 * m; m *= 32; } while (d > 31); return v % 2 ? -(v + 1) / 2 : v / 2; };
+  while (at < text.length) {
+    const h = text.slice(at, at += 6);
+    prev = T.delta.map((d, k) => int() + (d ? prev[k] : 0));
+    out[map.get(h) || "#" + h] = T.from(prev);
+  }
+  return out;
+}
+// Грамматика: ключи «юнит/задание» собраны по юнитам, внутри — «задание верно всего …» и список прочитанных экранов.
+function packUnits(records, to) {
+  const units = {}, rest = {};
+  for (const [key, o] of Object.entries(records || {})) {
+    const cut = key.indexOf("/"), unit = key.slice(0, cut), id = key.slice(cut + 1), row = cut > 0 && id && !/\s/.test(id) ? to(o) : null;
+    if (row) (units[unit] = units[unit] || []).push([id, ...row].join(" ")); else rest[key] = o;
+  }
+  return [Object.fromEntries(Object.entries(units).map(([u, list]) => [u, list.join(" ")])), rest];
+}
+function unpackUnits(units, size, from) {
+  const out = {};
+  for (const [unit, text] of Object.entries(units || {})) {
+    const parts = text.split(" ");
+    for (let i = 0; i < parts.length; i += size) out[`${unit}/${parts[i]}`] = from(parts.slice(i + 1, i + size).map(Number));
+  }
+  return out;
+}
+const scoreRow = o => fits(o, ["correct", "total"]) && Number.isInteger(o.correct) && Number.isInteger(o.total) ? [o.correct, o.total] : null;
+function pack(p) {
+  const { z: _, ...left } = p, z = {}, ver = { ...p.ver }, done = { ...p.done };
+  for (const [id, d] of Object.entries(done)) if (ver[id] && sameRun(ver[id], d)) { done[id] = { ...d, v: ver[id].v }; delete ver[id]; }
+  [z.done, left.done] = packTable(done, zTables.done);
+  for (const id of Object.keys(left.done)) { left.done[id] = p.done[id]; if (p.ver?.[id]) ver[id] = p.ver[id]; }
+  [z.ver, left.ver] = packTable(ver, zTables.ver);
+  [z.words, left.words] = packTable(p.words, zTables.words);
+  [z.grammar, left.grammar] = packUnits(p.grammar, scoreRow);
+  [z.read, left.grammarRead] = packUnits(p.grammarRead, o => o === true ? [] : null);
+  return { ...pack2(left), schema: 3, z };
+}
+function unpackZ(z) {
+  const out = { done: unpackTable(z.done || "", zTables.done), ver: unpackTable(z.ver || "", zTables.ver), words: unpackTable(z.words || "", zTables.words),
+    grammar: unpackUnits(z.grammar, 3, ([correct, total]) => ({ correct, total })), grammarRead: unpackUnits(z.read, 1, () => true) };
+  for (const [id, { v, ...d }] of Object.entries(out.done)) { out.done[id] = d; if (v) out.ver[id] = { v, stars: d.stars, acc: d.acc, at: d.at }; }
+  return out;
+}
+function unpack(r) {
+  if (!r || typeof r !== "object" || (r.schema || 1) < 2) return r;
+  const { z, ...rest } = r, out = unpack2(rest);
+  if (!z || typeof z !== "object") return out;
+  const old = unpackZ(z);
+  // Страница прежней версии (открытая вкладка) поле z не читает, но хранит: её запись — схема 2 — дополняем им.
+  if (r.schema < 3) return mergeProgress(out, { ...old, resetAt: r.resetAt });
+  for (const [field, records] of Object.entries(old)) out[field] = { ...records, ...(out[field] || {}) };
   return out;
 }
 let P = fresh();
@@ -3000,7 +3104,7 @@ function mergeProgress(a, b) {
   out.xp = Math.max(a.xp || 0, b.xp || 0, Object.values(out.days).reduce((x, y) => x + (+y || 0), 0));
   const rep = [...(b.reports || []), ...(a.reports || [])];
   out.reports = rep.filter((r, k) => rep.findIndex(x => x.k === r.k && x.a === r.a) === k).slice(-50);
-  out.resetAt = ra; out.schema = 2;
+  out.resetAt = ra; out.schema = 3;
   // Версии уроков, навыки и попытки итогов: из двух записей берём «бо́льшую», поэтому повтор ничего не меняет.
   const better = (x, y, cmp) => { const o = { ...(y || {}) }; for (const [k, v] of Object.entries(x || {})) if (!o[k] || cmp(v, o[k]) >= 0) o[k] = v; return o; };
   out.ver = better(a.ver, b.ver, (x, y) => (x.v || 0) - (y.v || 0) || Number(!!y.noaudio) - Number(!!x.noaudio) || (x.acc || 0) - (y.acc || 0) || (x.stars || 0) - (y.stars || 0) || String(x.at || "").localeCompare(String(y.at || "")));
@@ -3147,7 +3251,7 @@ function passedSupplement(i) {
 }
 const isOpen = i => !unitClosed(i) && (ownerAccess || COURSE.preview || i === 0 || isDone(i - 1) || isDone(i) || levelStart(i) || passedSupplement(i));
 const courseLevelKey = KEY + ".courseLevel";
-const lastLevel = () => ["A0","A1","A2"].includes(store.get(courseLevelKey)) ? store.get(courseLevelKey) : null;
+const lastLevel = () => LEVELS.includes(store.get(courseLevelKey)) ? store.get(courseLevelKey) : null;
 const currentIndex = () => { const i = LESSONS.findIndex((_, k) => !isDone(k) && !passedSupplement(k)); return i < 0 ? LESSONS.length - 1 : i; };
 const knownPool = upto => [...WORDS.values()].filter(w => w.li <= upto);
 const nowMin = () => Math.floor(Date.now() / 6e4);
@@ -4295,7 +4399,7 @@ function srcPanel(st) {
     : `<p>${b.html}</p>`;
   return `<aside class="srcbox" aria-label="Источник задания">
     ${audible ? `<button class="btn ghost sm" data-src-play>▶ Слушать ещё раз</button>` : ""}
-    <details class="src" data-src${open ? " open" : ""}><summary>${b.t === "mission" ? "🎯" : "📖"} Показать ${what}${b.title ? ` «${b.title}»` : ""}</summary>
+    <details class="src${b.t === "reading" && b.html.length > 1400 ? " long" : ""}" data-src${open ? " open" : ""}><summary>${b.t === "mission" ? "🎯" : "📖"} Показать ${what}${b.title ? ` «${b.title}»` : ""}</summary>
       ${hidden ? `<p class="muted">Текст спрятан: сначала послушайте. Открыть его можно как подсказку.</p><button class="btn ghost sm" data-src-peek>Показать текст (подсказка)</button>` : ""}
       ${body}
       ${done && b.t === "dialogue" ? `<button class="btn ghost sm" data-src-tr aria-pressed="false">Перевод</button>` : ""}
@@ -4564,7 +4668,7 @@ function topics(outcomes) {
 }
 // Короткая проверка темы не заменяет итоговый экзамен уровня.
 function placementScope(key) {
-  const whole = ["A0", "A1", "A2"].includes(key);
+  const whole = LEVELS.includes(key);
   const indices = LESSONS.map((_, i) => i).filter(i => whole ? levelOf(i) === key : String(LESSONS[i].unit) === key);
   if (!indices.length || indices.some(unitClosed)) return null;
   const gate = whole ? -1 : indices.findIndex(i => LESSONS[i].check === "control");
@@ -4717,7 +4821,7 @@ function stepTitle(L) { return `${L.emoji} ${L.kindLabel}${L.words.length ? " ·
 const rowNote = L => L.goal ? esc(L.goal) : stepTitle(L);
 
 const LEVELS = ["A0", "A1", "A2", "B1", "B2", "C1"];   // C2 в курсе не будет (решение автора 13.11.2026)
-const LEVEL_NAMES = {A0: "Первые шаги", A1: "Повседневная жизнь", A2: "Свободнее по-испански"};
+const LEVEL_NAMES = {A0: "Первые шаги", A1: "Повседневная жизнь", A2: "Свободнее по-испански", B1: "Уверенный разговор"};
 const levelOf = i => COURSE.units.find(u => u.number === LESSONS[i].unit)?.level;
 function levelStats(lv) {
   const idx = LESSONS.map((L, i) => levelOf(i) === lv ? i : -1).filter(i => i >= 0);
@@ -6624,7 +6728,7 @@ const stepCount = L => {
 };
 const stepsAbout = L => { const n = LESSON_STEPS[L.n-1]; return n ? `Около ${n} ${n % 10 === 1 && n % 100 !== 11 ? "шага" : "шагов"}` : ""; };
 // Расчёт по картам сценариев, до индивидуальных повторов и попыток.
-const LESSON_STEPS = [30,27,4,21,9,33,30,4,16,30,13,32,2,4,12,9,6,15,12,18,29,13,4,30,13,10,2,7,4,5,6,5,9,17,23,28,5,11,27,10,18,1,4,10,14,4,6,9,16,22,18,4,14,20,16,36,24,4,4,6,13,11,5,6,8,17,22,19,4,25,34,5,18,8,12,4,4,10,6,4,5,15,18,25,32,21,24,4,15,12,15,1,3,4,11,6,4,4,5,6,15,24,22,28,20,8,4,21,14,2,1,12,4,6,4,5,6,15,28,40,5,16,5,12,8,12,2,12,5,4,5,10,15,24,18,26,20,19,27,23,3,11,4,7,26,23,9,3,7,9,4,5,14,26,22,21,18,3,14,26,9,25,22,4,20,9,10,5,9,4,5,14,27,17,22,13,5,8,25,21,6,9,8,8,5,8,4,5,14,27,29,25,26,8,27,5,26,23,9,14,9,3,3,8,4,5,15,12,20,23,23,25,22,25,14,3,7,25,23,9,22,9,5,11,9,4,2,5,14,21,23,21,24,8,19,6,18,25,26,9,9,6,8,12,4,3,5,14,25,26,26,8,4,21,5,19,7,2,4,17,7,6,4,8,4,5,14,20,19,27,8,28,7,6,10,8,26,10,9,3,4,1,6,5,14,11,23,14,1,28,26,5,8,29,26,9,2,4,7,4,8,5,14,27,23,27,11,4,20,25,9,4,8,25,8,7,9,4,5,14,19,23,14,5,19,16,4,25,9,8,22,18,8,6,8,7,8,4,5,14,24,21,30,21,5,11,1,1,5,4,5,14,11,21,14,3,4,18,8,9,4,8,1,5,14,14,15,2,8,6,21,13,7,9,3,4,3,5,14,36,15,2,6,5,9,2,2,5,32,11,24,21,22,25,33,23,20,20,2,24,23,9,2,22,9,26,9,25,9,26,9,8,16,28,33,32,24,17,8,23,15,6,21,25,9,9,8,24,6,22,9,22,9,8,17,32,34,32,25,8,9,30,22,16,8,8,22,24,9,25,6,9,9,7,22,4,27,9,9,17,24,23,27,8,27,5,15,8,15,22,4,22,9,9,4,8,25,21,9,7,9,8,24,5,20,9,7,17,33,29,33,8,28,35,6,8,27,19,5,8,24,22,9,6,9,8,22,5,22,9,9,5,6,25,8,17,29,32,32,26,8,32,20,5,15,8,25,25,10,6,25,9,9,8,25,25,7,9,28,9,9,8,7,25,26,9,12,9,17,27,26,28,8,31,29,6,8,22,15,5,8,25,25,8,9,9,8,5,26,25,9,6,9,8,11,16,26,27,8,24,29,5,8,25,8,5,20,14,8,6,25,9,8,6,29,29,9,5,9,8,11,16,30,22,26,8,10,24,20,8,5,15,25,9,4,8,25,8,25,9,9,4,8,11,16,26,21,8,27,4,21,9,5,15,8,5,14,25,5,9,8,6,25,9,5,8,11,16,25,30,8,20,5,26,8,24,4,15,8,25,6,25,9,9,7,8,11,16,24,21,22,8,24,6,19,8,15,8,14,25,9,4,8,25,25,6,9,9,8,7,19,11,7,16,28,28,21,20,21,15,6,8,14,25,25,6,9,26,9,9,6,6,25,26,9,4,20,9,4,16,23,25,17,17,8,18,8,15,14,8,27,6,25,9,26,9,4,9,4,25,19,5,9,11,7,16,25,19,8,23,21,5,8,14,14,5,8,25,9,8,4,25,21,9,6,7,8,11,16,25,24,21,8,20,7,16,8,14,28,8,9,8,28,6,25,9,9,8,5,25,11,9,16,23,20,8,15,5,22,8,14,7,14,8,26,5,25,9,9,6,8,11,16,25,18,8,23,15,6,8,16,8,7,15,28,9,4,8,20,7,4,8,20,5,16,20,6,6,6,16,8,8,8,14,4,2,4,8,6,4,10,4,7,2,30,14];
+const LESSON_STEPS = [30,27,4,21,9,33,30,4,16,30,13,32,2,4,12,9,6,15,12,18,29,13,4,30,13,10,2,7,4,5,6,5,9,17,23,28,5,11,27,10,18,1,4,10,14,4,6,9,16,22,18,4,14,20,16,36,24,4,4,6,13,11,5,6,8,17,22,19,4,25,34,5,18,8,12,4,4,10,6,4,5,15,18,25,32,21,24,4,15,12,15,1,3,4,11,6,4,4,5,6,15,24,22,28,20,8,4,21,14,2,1,12,4,6,4,5,6,15,28,40,5,16,5,12,8,12,2,12,5,4,5,10,15,24,18,26,20,19,27,23,3,11,4,7,26,23,9,3,7,9,4,5,14,26,22,21,18,3,14,26,9,25,22,4,20,9,10,5,9,4,5,14,27,17,22,13,5,8,25,21,6,9,8,8,5,8,4,5,14,27,29,25,26,8,27,5,26,23,9,14,9,3,3,8,4,5,15,12,20,23,23,25,22,25,14,3,7,25,23,9,22,9,5,11,9,4,2,5,14,21,23,21,24,8,19,6,18,25,26,9,9,6,8,12,4,3,5,14,25,26,26,8,4,21,5,19,7,2,4,17,7,6,4,8,4,5,14,20,19,27,8,28,7,6,10,8,26,10,9,3,4,1,6,5,14,11,23,14,1,28,26,5,8,29,26,9,2,4,7,4,8,5,14,27,23,27,11,4,20,25,9,4,8,25,8,7,9,4,5,14,19,23,14,5,19,16,4,25,9,8,22,18,8,6,8,7,8,4,5,14,24,21,30,21,5,11,1,1,5,4,5,14,11,21,14,3,4,18,8,9,4,8,1,5,14,14,15,2,8,6,21,13,7,9,3,4,3,5,14,36,15,2,6,5,9,2,2,5,32,11,24,21,22,25,33,23,20,20,2,24,23,9,2,22,9,26,9,25,9,26,9,8,16,28,33,32,24,17,8,23,15,6,21,25,9,9,8,24,6,22,9,22,9,8,17,32,34,32,25,8,9,30,22,16,8,8,22,24,9,25,6,9,9,7,22,4,27,9,9,17,24,23,27,8,27,5,15,8,15,22,4,22,9,9,4,8,25,21,9,7,9,8,24,5,20,9,7,17,33,29,33,8,28,35,6,8,27,19,5,8,24,22,9,6,9,8,22,5,22,9,9,5,6,25,8,17,29,32,32,26,8,32,20,5,15,8,25,25,10,6,25,9,9,8,25,25,7,9,28,9,9,8,7,25,26,9,12,9,17,27,26,28,8,31,29,6,8,22,15,5,8,25,25,8,9,9,8,5,26,25,9,6,9,8,11,16,26,27,8,24,29,5,8,25,8,5,20,14,8,6,25,9,8,6,29,29,9,5,9,8,11,16,30,22,26,8,10,24,20,8,5,15,25,9,4,8,25,8,25,9,9,4,8,11,16,26,21,8,27,4,21,9,5,15,8,5,14,25,5,9,8,6,25,9,5,8,11,16,25,30,8,20,5,26,8,24,4,15,8,25,6,25,9,9,7,8,11,16,24,21,22,8,24,6,19,8,15,8,14,25,9,4,8,25,25,6,9,9,8,7,19,11,7,16,28,28,21,20,21,15,6,8,14,25,25,6,9,26,9,9,6,6,25,26,9,4,20,9,4,16,23,25,17,17,8,18,8,15,14,8,27,6,25,9,26,9,4,9,4,25,19,5,9,11,7,16,25,19,8,23,21,5,8,14,14,5,8,25,9,8,4,25,21,9,6,7,8,11,16,25,24,21,8,20,7,16,8,14,28,8,9,8,28,6,25,9,9,8,5,25,11,9,16,23,20,8,15,5,22,8,14,7,14,8,26,5,25,9,9,6,8,11,16,25,18,8,23,15,6,8,16,8,7,15,28,9,4,8,20,7,4,8,20,5,16,20,6,6,6,16,8,8,8,14,4,2,4,8,6,4,10,4,7,2,30,14,22,15,35,12,15,33,17,10,16,33,28,10,12,16,10,9,14,10,10,16,21,15,35,12,19,35,10,10,36,10,27,12,12,10,7,11,6,9,16,16,18,35,12,13,35,13,10,21,34,10,35,25,12,10,10,8,14,10,10,16,22,17,35,12,13,35,10,9,35,10,35,12,28,11,10,9,11,10,8,16,22,17,35,12,17,35,10,21,35,10,13,35,12,35,33,10,18,12,7,13,8,8,16,31,14,35,12,15,34,10,25,36,15,12,33,12,10,35,10,18,12,7,12,10,8,16,19,22,22,35,22,12,35,10,21,35,12,14,10,35,35,10,36,11,12,7,12,10,7,16,22,18,35,12,18,35,10,24,35,12,10,18,36,10,24,12,10,8,13,10,8,16,21,16,32,12,35,10,22,35,12,10,35,35,10,34,21,12,17,10,7,11,8,16,22,16,35,12,19,36,10,23,17,35,12,10,35,30,10,19,12,7,13,10,7,16,23,20,35,12,22,35,10,24,20,35,12,10,35,14,10,25,12,7,12,10,8,16,20,15,34,12,35,10,19,35,35,12,10,26,14,36,37,10,18,12,7,11,10,8,16,18,23,22,35,12,15,35,10,25,20,35,10,12,33,36,27,10,21,25,12,7,12,10,8,16,22,16,37,12,18,38,10,25,15,27,10,12,22,10,10,7,11,10,8,16,22,19,37,12,34,10,14,37,36,10,12,22,36,37,10,24,27,10,12,7,11,10,8,16,22,16,36,12,22,37,10,26,20,37,10,12,28,37,10,25,37,12,7,10,10,8,16,22,22,38,12,24,35,10,25,20,37,10,24,32,10,12,39,24,12,7,11,10,8,16,19,23,18,36,12,40,10,20,36,10,25,36,12,36,10,26,11,12,7,9,10,8,16,22,20,37,12,27,10,36,37,10,12,26,37,10,25,38,25,12,18,7,10,10,8,16,22,21,38,12,38,10,21,38,15,10,19,37,12,18,10,19,6,7,8,10,8,16,21,17,34,12,38,10,22,28,25,10,19,37,12,21,28,10,11,12,7,10,10,8,16,22,20,38,12,38,10,21,38,38,10,12,18,38,14,10,11,12,7,9,10,8,16,19,22,20,39,12,38,10,18,39,39,10,12,18,19,38,10,33,10,12,7,9,10,8,16,22,21,39,12,40,10,21,39,19,12,10,17,28,10,10,10,7,9,10,8,16,11,14,10,15,16,10,15,15,10,11,8,10,33,13];
 function checkpointStatus(ids) {
   const exam = ids.find(i=>LESSONS[i].check==="control");
   const project = ids.find(i=>LESSONS[i].id==="fin_de_nivel/proyecto");
@@ -6657,7 +6761,7 @@ function courseView() {
     : `<button class="btn" data-lesson="${next}">К доступному уроку · ${esc(briefTitle(active))}</button>`;
   const image = u => `<img src="academy/topic-${u.number}.webp" alt="" loading="lazy">`;
   const progress = (done,total,label=lv) => `<progress aria-label="Пройдено уроков · ${esc(label)}" value="${done}" max="${total}"></progress>`;
-  const levels = ["A0","A1","A2"].filter(level => COURSE.units.some(u => u.level === level));
+  const levels = LEVELS.filter(level => COURSE.units.some(u => u.level === level));
   let html = "";
   if (!selected) {
     html = `<header class="ac-header"><h1>Мой курс</h1><nav aria-label="Выбор уровня">${levels.map(l => `<button data-level="${l}" ${l===lv?'aria-current="page"':""}>${l}</button>`).join("")}</nav></header>
@@ -7220,7 +7324,7 @@ function dataApply(ref, value) {
       LESSONS[i].words = list;
       list.forEach(w => { if (!WORDS.has(w.es)) WORDS.set(w.es, {...w, li: i}); });
     });
-    Object.assign(AUDIO, value.audio); Object.assign(AVATARS, value.avatars);
+    Object.assign(AUDIO, value.audio); Object.assign(AVATARS, value.avatars); Object.assign(FORMS, value.forms);
     TTS.ok = HAS_AUDIO || Object.keys(AUDIO).length > 0 || SPEECH;
   } else if (ref.kind === "level") {
     const byId = new Map(LESSONS.map(meta => [meta.id, meta]));

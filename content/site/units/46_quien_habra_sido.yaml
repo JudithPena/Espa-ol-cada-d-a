@@ -1,0 +1,1996 @@
+id: quien_habra_sido
+number: 46
+level: B1
+title: "¿Quién habrá sido? — пропавший портрет"
+goals:
+  - "предположить, что происходит: estará en casa, serán las ocho"
+  - "предположить, что произошло: habrá salido, se habrán equivocado"
+  - "рассказать о краже, расследовании и суде"
+  - "понять показания свидетелей и заметить противоречие"
+
+# План B1, тема 46: будущее для догадки и futuro perfecto (B1-10), deber de + инфинитив; повтор pluscuamperfecto.
+# Сюжет: из подъезда пропал портрет доньи Кармен, хозяйки дома. Соседи строят догадки, Лусия (юрист) ведёт расспросы.
+# Карта экранов: docs/site_slide_maps/46_quien_habra_sido.md
+lessons:
+  - id: portal
+    kind: dialogue
+    title: "¿Dónde está doña Carmen?"
+    goal: "понять разговор соседей у пустой стены"
+    version: 2
+    forms: [escalera]
+    vocab:
+      - "🫥 desaparecer [дэсапарэθэ́р] — исчезать, пропадать :: Ha desaparecido el retrato. — Портрет пропал."
+      - "🕵️ el robo [ро́бо] — кража :: Hubo un robo en el museo. — В музее была кража."
+      - "🦹 el ladrón / la ladrona [ладро́н, ладро́на] — вор / воровка :: El ladrón entró por la ventana. — Вор влез в окно."
+      - "👁 por lo visto [пор ло би́сто] — по всей видимости, похоже :: Por lo visto, nadie oyó nada. — Похоже, никто ничего не слышал."
+      - "🖼 el retrato [рэтра́то] — портрет :: Es el retrato de mi abuela. — Это портрет моей бабушки."
+    blocks:
+      - "Восемь утра, подъезд дома на улице Луны. Двадцать лет здесь висел портрет доньи Кармен. Сегодня на стене только гвоздь. Послушайте соседей."
+      - dialogue:
+          id: pared
+          hidden: true
+          lines:
+            - "Pablo: Buenos días, Lucía. ¿Y el retrato de doña Carmen? | Доброе утро, Лусия. А где портрет доньи Кармен?"
+            - "Lucía: ¡Ha desaparecido! Ayer por la noche estaba aquí. | Пропал! Вчера вечером он был здесь."
+            - "Vecina: ¡Un robo! ¡Hay un ladrón en la casa! | Кража! В доме вор!"
+            - "Pablo: ¿Quién querrá un retrato de doña Carmen? | Кому может понадобиться портрет доньи Кармен?"
+            - "Vecina: Será muy caro. | Наверное, он очень дорогой."
+            - "Lucía: No creo. Lo pintó su marido. | Не думаю. Его написал её муж."
+            - "Pablo: ¿Se habrá caído? | Может, упал?"
+            - "Lucía: No, no hay nada en el suelo. Por lo visto, alguien se lo ha llevado. | Нет, на полу ничего нет. Похоже, кто-то его унёс."
+            - "Vecina: Y doña Carmen no contesta. ¿Dónde estará? | А донья Кармен не отвечает. Где она может быть?"
+            - "Pablo: Estará en el mercado. Hoy es jueves. | На рынке, наверное. Сегодня четверг."
+            - "Lucía: Voy a hablar con todos los vecinos. Alguien habrá visto algo. | Поговорю со всеми соседями. Кто-нибудь наверняка что-то видел."
+      - choose:
+          title: "Что случилось?"
+          source: pared
+          items:
+            - q: "¿Qué ha pasado en la casa?"
+              options: "Falta un cuadro. | Falta dinero. | Falta una vecina."
+              explain: "Ayer por la noche estaba aquí."
+            - q: "¿Quién pintó el cuadro?"
+              options: "El marido de doña Carmen. | Un pintor famoso. | Lucía."
+              explain: "Lo pintó su marido."
+            - q: "¿Dónde está doña Carmen?"
+              options: "Nadie lo sabe. | En su casa. | En la policía."
+              explain: "Doña Carmen no contesta. ¿Dónde estará?"
+      - learn: [desaparecer, "el robo", "el ladrón / la ladrona", "por lo visto", "el retrato"]
+      - match:
+          title: "Соедините пары"
+          free: true
+          rule: none
+          pairs:
+            - "desaparecer — исчезать, пропадать"
+            - "el robo — кража"
+            - "el ladrón / la ladrona — вор / воровка"
+            - "por lo visto — по всей видимости, похоже"
+            - "el retrato — портрет"
+      - text:
+          id: notice
+          slide: new
+          text: "Пабло говорит **estará** en el mercado — но это не о завтрашнем дне. Он **предполагает**: «она, наверное, на рынке». Будущее время по-испански — ещё и время догадок."
+      - choose:
+          title: "Знает или предполагает?"
+          free: true
+          rule: notice
+          items:
+            - say: "Doña Carmen está en el mercado."
+              options: "Знает. | Предполагает."
+              explain: "Está — факт."
+              noaudio:
+                q: "Что значит «Doña Carmen está en el mercado»?"
+                options: "Знает. | Предполагает."
+            - say: "Doña Carmen estará en el mercado."
+              options: "Предполагает. | Знает."
+              explain: "Estará — «наверное, она там»."
+              noaudio:
+                q: "Что значит «Doña Carmen estará en el mercado»?"
+                options: "Предполагает. | Знает."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Кот пропал в понедельник. El gato ___ el lunes."
+              a: "desapareció"
+              format: "одно слово"
+              explain: "El gato desapareció el lunes. — Кот пропал в понедельник."
+            - q: "Кража произошла ночью. El ___ ocurrió de noche."
+              a: robo
+              format: "одно слово"
+              explain: "El robo ocurrió de noche. — Кража произошла ночью."
+            - q: "Воры не взяли деньги. Los ___ no se llevaron el dinero."
+              a: ladrones
+              format: "одно слово"
+              explain: "Los ladrones no se llevaron el dinero. — Воры не взяли деньги."
+            - q: "По всей видимости, дома никого нет. ___, no hay nadie en casa."
+              a: "Por lo visto | Por lo que veo"
+              format: "выражение: 3 слова"
+              explain: "Por lo visto, no hay nadie en casa. — По всей видимости, дома никого нет."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Ha desaparecido el retrato."
+              ru: "Портрет пропал."
+
+  - id: sera_el_cartero
+    kind: grammar
+    title: "Será el cartero"
+    goal: "предположить, что происходит сейчас"
+    version: 2
+    allow: [ducha]
+    blocks:
+      - compare:
+          id: hecho_duda
+          title: "Факт и догадка"
+          cards:
+            - head: "знаю"
+              say: false
+              label: "настоящее"
+              tone: blue
+              ex: ["**Son** las ocho. — Восемь часов.", "Ana **está** en casa. — Ана дома."]
+            - head: "предполагаю"
+              say: false
+              label: "будущее"
+              tone: sun
+              ex: ["**Serán** las ocho. — Сейчас, наверное, часов восемь.", "Ana **estará** en casa. — Ана, должно быть, дома."]
+      - note:
+          id: nota_sera
+          text: "По-русски мы добавляем «наверное», «должно быть». По-испански достаточно самой формы. Так же спрашивают себя: _¿Quién **será**?_ — «Кто бы это мог быть?»"
+      - choose:
+          title: "О чём говорят?"
+          skill: futuro_duda
+          rule: hecho_duda
+          items:
+            - say: "¿Qué hora será?"
+              options: "Интересно, который час. | В котором часу это будет? | Который час был тогда?"
+              explain: "Вопрос самому себе о настоящем."
+              noaudio:
+                q: "Что значит «¿Qué hora será?»?"
+                options: "Интересно, который час. | В котором часу это будет? | Который час был тогда?"
+            - say: "Tendrá unos cuarenta años."
+              options: "Ему, наверное, лет сорок. | Ему скоро исполнится сорок. | Ему было сорок."
+              explain: "Tendrá — догадка о возрасте."
+              noaudio:
+                q: "Что значит «Tendrá unos cuarenta años»?"
+                options: "Ему, наверное, лет сорок. | Ему скоро исполнится сорок. | Ему было сорок."
+            - say: "Mañana estaré en casa."
+              options: "Завтра я буду дома. | Наверное, я дома. | Я, должно быть, был дома."
+              explain: "Mañana — настоящее будущее."
+              noaudio:
+                q: "Что значит «Mañana estaré en casa»?"
+                options: "Завтра я буду дома. | Наверное, я дома. | Я, должно быть, был дома."
+      - write:
+          title: "Превратите факт в догадку"
+          skill: futuro_duda
+          rule: hecho_duda
+          format: "одно слово"
+          items:
+            - q: "Llaman a la puerta. (Ser) ___ el cartero."
+              a: "Será"
+              explain: "«Наверное, почтальон» — será."
+              mistakes:
+                es: "Es — вы уверены. Догадка — **será**."
+            - q: "No contesta: (estar) ___ en la ducha."
+              a: "estará"
+              explain: "«Должно быть, в душе»."
+            - q: "Esa casa tan grande (costar) ___ un millón."
+              a: "costará"
+              explain: "«Стоит, наверное, миллион»."
+            - q: "¿Por qué llora el niño? (Tener) ___ hambre."
+              a: "Tendrá"
+              explain: "Tener → tendrá."
+      - note:
+          id: deber_de
+          slide: new
+          text: "То же самое можно сказать глаголом: **deber de** + инфинитив. _**Debe de** estar en casa_ = _Estará en casa_. Без **de** смысл другой: _**Debes** estudiar_ — «ты должен учиться»."
+      - choose:
+          title: "Догадка или обязанность?"
+          skill: futuro_duda
+          rule: deber_de
+          items:
+            - q: "Deben de ser las diez."
+              options: "Догадка. | Обязанность."
+              explain: "Deber de + инфинитив — предположение."
+            - q: "Debes llamar a la policía."
+              options: "Обязанность. | Догадка."
+              explain: "Deber + инфинитив — «должен»."
+            - q: "Debe de tener mucho dinero."
+              options: "Догадка. | Обязанность."
+              explain: "«У него, должно быть, много денег»."
+      - write:
+          title: "Скажите иначе"
+          skill: futuro_duda
+          rule: deber_de
+          format: "deber de + инфинитив"
+          items:
+            - q: "Estará enfermo. → ___ enfermo."
+              a: "Debe de estar"
+              explain: "Estará → debe de estar."
+              mistakes:
+                "debe estar": "В речи так тоже говорят, но догадку точнее передаёт **debe de** estar."
+            - q: "Tendrán prisa. → ___ prisa."
+              a: "Deben de tener"
+              explain: "Ellos → deben de tener."
+      - build:
+          title: "Соберите фразу"
+          skill: futuro_duda
+          rule: hecho_duda
+          items:
+            - es: "¿Quién será a estas horas?"
+              ru: "Кто бы это мог быть в такой час?"
+              extra: [es]
+            - es: "Debe de estar en el mercado."
+              ru: "Она, должно быть, на рынке."
+              extra: ["estará"]
+      - compose:
+          title: "Человек в кафе"
+          skill: futuro_duda
+          rule: hecho_duda
+          items:
+            - q: "За соседним столиком сидит незнакомец: пьёт третий кофе, всё время смотрит на часы, рядом большой чемодан. Предположите, кто он и чего ждёт. Три фразы."
+              format: "Será… Tendrá… Estará…"
+              words: [8, 50]
+              sentences: 2
+              checks:
+                - label: "догадка будущим или deber de"
+                  re: "\\b(sera|estara|tendra|esperara|querra|vivira|trabajara|ira|debe de|vendra|viajara)\\b"
+              sample: "Será un turista. Estará nervioso porque su avión sale pronto. Debe de tener miedo a volar."
+              sample_ru: "Наверное, турист. Он, должно быть, нервничает: скоро самолёт. Он, видимо, боится летать."
+
+  - id: vocab_robo
+    kind: vocab
+    title: "En la comisaría"
+    goal: "рассказать о краже и о том, что делает полиция"
+    version: 2
+    allow: [el, juicio, panadero, llevarse, claro, claros, clara, claras, castigo]
+    vocab:
+      - "⚖️ el crimen [кри́мэн] — преступление :: Fue el crimen del siglo. — Это было преступление века."
+      - "🎭 el criminal / la criminal [кримина́ль, кримина́ль] — преступник, преступница :: El criminal salió por la puerta. — Преступник вышел через дверь."
+      - "✋ detener [дэтэнэ́р] — задержать, арестовать {note: \"Спрягается как tener: detengo, detuvo.\"} :: La policía detuvo al ladrón. — Полиция задержала вора."
+      - "👉 culpable [кульпа́бле] — виновный :: Él es el culpable. — Виновен он."
+      - "😇 inocente [иноθэ́нтэ] — невиновный; наивный :: Soy inocente. — Я невиновен."
+      - "👩‍⚖️ el juez / la jueza [хуэθ, хуэ́θа] — судья :: El juez escucha a todos. — Судья выслушивает всех."
+      - "🔒 la cárcel [ка́рθэль] — тюрьма :: Pasó dos años en la cárcel. — Он провёл два года в тюрьме."
+      - "📜 la ley [лей] — закон :: La ley es igual para todos. — Закон для всех один."
+    blocks:
+      - "Лусия — юрист, и к ней весь дом идёт с вопросами. Она начинает с простых слов."
+      - learn: ["el crimen", "el criminal / la criminal", detener, culpable]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["el crimen — преступление", "el criminal / la criminal — преступник, преступница", "detener — задержать, арестовать", "culpable — виновный"]
+      - learn: [inocente, "el juez / la jueza", "la cárcel", "la ley"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "El juez dijo que era ___. — Судья сказал, что он невиновен."
+              options: "inocente | culpable | detener"
+              explain: "inocente — невиновный; наивный."
+            - q: "La ___ lo mandó a la cárcel. — Судья отправила его в тюрьму."
+              options: "jueza | crimen | criminales"
+              explain: "el juez / la jueza — судья."
+            - q: "Salió de la ___ en mayo. — Он вышел из тюрьмы в мае."
+              options: "cárcel | crimen | ley"
+              explain: "la cárcel — тюрьма."
+            - q: "Es una ___ muy antigua. — Это очень старый закон."
+              options: "ley | crimen | cárcel"
+              explain: "la ley — закон."
+      - reading:
+          id: juicio
+          title: "El juicio más corto"
+          text: |
+            Un hombre entró en una panadería de noche y se llevó… veinte bocadillos. La policía lo **detuvo** en el parque: les daba pan a los pájaros. «Soy **culpable** —le dijo al **juez**—, pero tenían hambre». «¿Quiénes?», preguntó el juez. «Los pájaros».
+
+            La **ley** es clara: robar pan es un **crimen** pequeño, pero es un crimen. El juez no lo mandó a la **cárcel**. Tuvo que trabajar tres semanas en la misma panadería. Hoy es el panadero. Y por la mañana, los pájaros esperan en la puerta.
+          translation: |
+            Мужчина ночью залез в булочную и унёс… двадцать бутербродов. Полиция задержала его в парке: он кормил птиц хлебом. «Я виновен, — сказал он судье, — но они были голодные». «Кто?» — спросил судья. «Птицы».
+
+            Закон ясен: украсть хлеб — преступление маленькое, но преступление. Судья не отправил его в тюрьму. Он должен был три недели отработать в той же булочной. Сегодня он там пекарь. А по утрам у дверей ждут птицы.
+      - table:
+          title: "Слова к тексту"
+          rows:
+            - ["el juicio", "суд"]
+            - ["el panadero", "пекарь"]
+            - [llevarse, "унести"]
+            - ["claro/a", "ясный"]
+      - choose:
+          title: "Что решил судья?"
+          source: juicio
+          skill: delito
+          items:
+            - q: "¿Para quién era el pan?"
+              options: "Para los pájaros. | Para sus hijos. | Para el juez."
+              explain: "Les daba pan a los pájaros."
+            - q: "¿Qué castigo recibió?"
+              options: "Trabajar en la panadería. | Tres semanas de cárcel. | Pagar los bocadillos."
+              explain: "Tuvo que trabajar tres semanas en la misma panadería."
+            - q: "¿Qué hace ahora ese hombre?"
+              options: "Hace pan. | Está en la cárcel. | Vende pájaros."
+              explain: "Hoy es el panadero."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Украсть поцелуй — не преступление. Robar un beso no es un ___."
+              a: crimen
+              format: "одно слово"
+              explain: "Robar un beso no es un crimen. — Украсть поцелуй — не преступление."
+            - q: "Полиция ищет двух преступников. La policía busca a dos ___."
+              a: criminales
+              format: "одно слово"
+              explain: "La policía busca a dos criminales. — Полиция ищет двух преступников."
+            - q: "Виновных арестуют. Van a ___ a los culpables."
+              a: detener
+              format: "одно слово"
+              explain: "Van a detener a los culpables. — Виновных арестуют."
+            - q: "Я чувствую себя виноватым. Me siento ___."
+              a: culpable
+              format: "одно слово"
+              explain: "Me siento culpable. — Я чувствую себя виноватым."
+      - write:
+          title: "Кто это?"
+          free: true
+          skill: delito
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Escucha a todos y decide: es el ___."
+              a: juez
+              explain: "Решает судья — el juez."
+            - q: "No ha hecho nada malo: es ___."
+              a: inocente
+              explain: "Невиновен — inocente."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Me siento culpable."
+              options: "Я чувствую себя виноватым. | Я не считаю себя виноватым. | Во всём виноват я один."
+              explain: "Me siento culpable. — Я чувствую себя виноватым."
+              noaudio:
+                q: "Что значит «Me siento culpable»?"
+                options: "Я чувствую себя виноватым. | Я не считаю себя виноватым. | Во всём виноват я один."
+            - say: "Salió de la cárcel en mayo."
+              options: "Он вышел из тюрьмы в мае. | В мае его посадили в тюрьму. | Из тюрьмы он писал в мае."
+              explain: "Salió de la cárcel en mayo. — Он вышел из тюрьмы в мае."
+              noaudio:
+                q: "Что значит «Salió de la cárcel en mayo»?"
+                options: "Он вышел из тюрьмы в мае. | В мае его посадили в тюрьму. | Из тюрьмы он писал в мае."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "El juez dijo que era inocente."
+              ru: "Судья сказал, что он невиновен."
+
+  - id: escucha_robo
+    kind: practice
+    supplemental: true
+    title: "На слух · Дело ведёт Лусия"
+    goal: "узнать на слух слова о краже и законе"
+    version: 2
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "En la pared había un retrato antiguo."
+              options: "На стене висел старинный портрет. | Судья отправила его в тюрьму. | Полиция ищет двух преступников."
+              explain: "En la pared había un retrato antiguo. — На стене висел старинный портрет."
+              noaudio:
+                q: "Что значит «En la pared había un retrato antiguo»?"
+                options: "На стене висел старинный портрет. | Судья отправила его в тюрьму. | Полиция ищет двух преступников."
+            - say: "Robar un beso no es un crimen."
+              options: "Украсть поцелуй — не преступление. | На стене висел старинный портрет. | Полиция ищет двух преступников."
+              explain: "Robar un beso no es un crimen. — Украсть поцелуй — не преступление."
+              noaudio:
+                q: "Что значит «Robar un beso no es un crimen»?"
+                options: "Украсть поцелуй — не преступление. | На стене висел старинный портрет. | Полиция ищет двух преступников."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Es una ley muy antigua."
+              q: "Es una ___ muy antigua."
+              a: ley
+              format: "одно слово"
+              noaudio:
+                q: "Это очень старый закон. Es una ___ muy antigua."
+                a: ley
+                format: "одно слово"
+              explain: "Es una ley muy antigua. — Это очень старый закон."
+            - say: "El robo ocurrió de noche."
+              q: "El ___ ocurrió de noche."
+              a: robo
+              format: "одно слово"
+              noaudio:
+                q: "Кража произошла ночью. El ___ ocurrió de noche."
+                a: robo
+                format: "одно слово"
+              explain: "El robo ocurrió de noche. — Кража произошла ночью."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "El juez dijo que era inocente."
+              q: "Какое слово прозвучало?"
+              options: "inocente | culpable | crimen"
+              noaudio:
+                q: "Судья сказал, что он невиновен. El juez dijo que era ___."
+                options: "inocente | culpable | crimen"
+              explain: "El juez dijo que era inocente. — Судья сказал, что он невиновен."
+            - say: "Van a detener a los culpables."
+              q: "Какое слово прозвучало?"
+              options: "detener | robo | ley"
+              noaudio:
+                q: "Виновных арестуют. Van a ___ a los culpables."
+                options: "detener | robo | ley"
+              explain: "Van a detener a los culpables. — Виновных арестуют."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "La policía busca a dos criminales."
+              options: "Полиция ищет двух преступников. | На стене висел старинный портрет. | Судья отправила его в тюрьму."
+              explain: "La policía busca a dos criminales. — Полиция ищет двух преступников."
+              noaudio:
+                q: "Что значит «La policía busca a dos criminales»?"
+                options: "Полиция ищет двух преступников. | На стене висел старинный портрет. | Судья отправила его в тюрьму."
+            - say: "Los ladrones no se llevaron el dinero."
+              options: "Воры не взяли деньги. | Это очень старый закон. | Он вышел из тюрьмы в мае."
+              explain: "Los ladrones no se llevaron el dinero. — Воры не взяли деньги."
+              noaudio:
+                q: "Что значит «Los ladrones no se llevaron el dinero»?"
+                options: "Воры не взяли деньги. | Это очень старый закон. | Он вышел из тюрьмы в мае."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "La jueza lo mandó a la cárcel."
+              q: "La ___ lo mandó a la cárcel."
+              a: jueza
+              format: "одно слово"
+              noaudio:
+                q: "Судья отправила его в тюрьму. La ___ lo mandó a la cárcel."
+                a: "jueza | juez"
+                format: "одно слово"
+              explain: "La jueza lo mandó a la cárcel. — Судья отправила его в тюрьму."
+            - say: "Me siento culpable."
+              q: "Me siento ___."
+              a: culpable
+              format: "одно слово"
+              noaudio:
+                q: "Я чувствую себя виноватым. Me siento ___."
+                a: culpable
+                format: "одно слово"
+              explain: "Me siento culpable. — Я чувствую себя виноватым."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Soy inocente."
+              a: "Soy inocente"
+              explain: "Soy inocente. — Я невиновен."
+              noaudio:
+                q: "Напишите по-испански: «Я невиновен»."
+                a: "Soy inocente"
+            - say: "Pasó dos años en la cárcel."
+              a: "Pasó dos años en la cárcel"
+              explain: "Pasó dos años en la cárcel. — Он провёл два года в тюрьме."
+              noaudio:
+                q: "Напишите по-испански: «Он провёл два года в тюрьме»."
+                a: "Pasó dos años en la cárcel"
+
+  - id: habra_salido
+    kind: grammar
+    title: "Habrá salido"
+    goal: "предположить, что уже произошло"
+    version: 2
+    blocks:
+      - "Донья Кармен всё не отвечает. Соседи по очереди придумывают почему."
+      - examples:
+          title: "Догадки соседей"
+          items:
+            - "**Habrá salido** a comprar. — Наверное, вышла за покупками."
+            - "**Se habrá dormido**. — Должно быть, заснула."
+            - "**Habrán llamado** a la policía. — Полицию, наверное, уже вызвали."
+      - table:
+          id: haber_f
+          title: "Будущее от haber + причастие"
+          rows:
+            - [yo, "**habré** salido"]
+            - ["tú", "**habrás** salido"]
+            - ["él, ella, usted", "**habrá** salido"]
+            - [nosotros, "**habremos** salido"]
+            - [vosotros, "**habréis** salido"]
+            - ["ellos, ustedes", "**habrán** salido"]
+      - note:
+          id: cuatro
+          text: "Факт и догадка идут парами: _**ha** salido_ → _**habrá** salido_; _**está** en casa_ → _**estará** en casa_. То есть «наверное» прячется в самом глаголе."
+      - choose:
+          title: "Выберите догадку"
+          skill: futuro_perfecto
+          rule: cuatro
+          items:
+            - q: "El suelo está mojado. ___ por la noche."
+              options: "Habrá llovido | Lloverá | Llovía siempre"
+              explain: "Дождь уже прошёл: habrá llovido."
+            - q: "No encuentro las llaves. Las ___ en el coche."
+              options: "habré dejado | dejaré | habrá dejado"
+              explain: "Я — habré dejado."
+            - q: "Mis padres no están. ___ al cine."
+              options: "Habrán ido | Habrá ido | Irán"
+              explain: "Они ушли раньше: habrán ido."
+      - write:
+          title: "Предположите"
+          skill: futuro_perfecto
+          rule: haber_f
+          format: "два слова"
+          items:
+            - q: "Pablo no ha venido. (perder) ___ el autobús."
+              a: "Habrá perdido | Ha perdido"
+              explain: "Habrá + причастие."
+              mistakes:
+                perderá: "Perderá — о настоящем или будущем. Уже произошло — **habrá perdido**."
+            - q: "Los niños están muy callados. (romper) ___ algo."
+              a: "Habrán roto"
+              explain: "Причастие от romper — roto."
+            - q: "¿Por qué no me escribes? ¿(olvidarse, tú) ___ de mí?"
+              a: "Te habrás olvidado | Te has olvidado"
+              explain: "Tú → te habrás olvidado."
+      - table:
+          id: tres
+          slide: new
+          title: "Три догадки рядом"
+          rows:
+            - ["_**Está** en casa → **Estará** en casa._", "сейчас"]
+            - ["_**Ha salido** → **Habrá salido**._", "уже произошло"]
+            - ["_**Debe de haber salido**._", "то же самое с deber de"]
+      - choose:
+          title: "Послушайте"
+          skill: futuro_perfecto
+          rule: tres
+          items:
+            - say: "¿Quién habrá sido?"
+              options: "Кто бы это мог сделать? | Кто это будет делать? | Кто это сейчас?"
+              explain: "Habrá sido — о том, что уже случилось."
+              noaudio:
+                q: "Что значит «¿Quién habrá sido?»?"
+                options: "Кто бы это мог сделать? | Кто это будет делать? | Кто это сейчас?"
+            - say: "Se habrán equivocado de casa."
+              options: "Они, наверное, ошиблись домом. | Они ошибутся домом. | Мы ошиблись домом."
+              explain: "Se habrán equivocado — догадка о прошлом."
+              noaudio:
+                q: "Что значит «Se habrán equivocado de casa»?"
+                options: "Они, наверное, ошиблись домом. | Они ошибутся домом. | Мы ошиблись домом."
+      - build:
+          title: "Соберите фразу"
+          skill: futuro_perfecto
+          rule: haber_f
+          items:
+            - es: "Alguien habrá visto algo."
+              ru: "Кто-нибудь наверняка что-то видел."
+              extra: ["verá"]
+            - es: "Se habrá ido sin decir nada."
+              ru: "Наверное, он ушёл, ничего не сказав."
+              extra: ["irá"]
+      - compose:
+          title: "Почему её нет?"
+          skill: futuro_perfecto
+          rule: tres
+          items:
+            - q: "Подруга обещала прийти в семь. Сейчас восемь, телефон молчит. Напишите три догадки."
+              format: "Habrá… Se habrá…"
+              words: [6, 40]
+              sentences: 2
+              checks:
+                - label: "habrá + причастие"
+                  re: "\\bhabran? \\w+(ado|ido|to|cho|sto)\\b"
+              sample: "Se habrá quedado sin batería. Habrá perdido el metro. Habrá quedado con otra persona y no se acuerda de mí."
+              sample_ru: "Наверное, у неё села батарея. Опоздала на метро. Договорилась с кем-то другим и не помнит обо мне."
+
+  - id: vocab_suponer
+    kind: vocab
+    title: "Supongo que sí"
+    goal: "строить догадки и оценивать их"
+    version: 2
+    vocab:
+      - "🤔 suponer [супонэ́р] — предполагать, полагать {note: \"Спрягается как poner: supongo, supuse.\"} :: Supongo que volverá pronto. — Полагаю, она скоро вернётся."
+      - "🔀 la posibilidad [посибилида́д] — возможность :: Hay dos posibilidades. — Есть два варианта."
+      - "📈 probable [проба́бле] — вероятный :: Es probable, pero no es seguro. — Это вероятно, но не точно."
+      - "🔮 adivinar [адибина́р] — угадать :: ¡Adivina quién ha llamado! — Угадай, кто звонил!"
+      - "🎯 acertar [аθэрта́р] — попасть в точку, угадать {note: \"Чередование: acierto, но acertamos.\"} :: ¡Has acertado! — Ты угадал!"
+      - "👤 desconocido/a [дэсконоθи́до, дэсконоθи́да] — незнакомый; незнакомец :: Me llamó un número desconocido. — Мне позвонили с незнакомого номера."
+      - "🪞 reconocer [рэконоθэ́р] — узнать; признать :: No la reconocí con el pelo corto. — Я не узнал её с короткой стрижкой."
+      - "👓 por lo que veo [пор ло кэ бэ́о] — как я вижу, судя по всему :: Por lo que veo, no has dormido. — Я вижу, ты не спал."
+    blocks:
+      - "На доске в подъезде появился лист: «Есть идеи? Пишите!» К обеду он заполнен."
+      - learn: [suponer, "la posibilidad", probable, adivinar]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "___ que tienes razón. — Думаю, ты прав."
+              options: "Supongo | Adivinó | probable"
+              explain: "suponer — предполагать, полагать."
+            - q: "No veo otra ___. — Я не вижу другой возможности."
+              options: "posibilidad | Supongo | Adivinó"
+              explain: "la posibilidad — возможность."
+            - q: "Una respuesta ___ es «no». — Вероятный ответ — «нет»."
+              options: "probable | Adivinó | posibilidad"
+              explain: "probable — вероятный."
+            - q: "___ mi edad. — Он угадал мой возраст."
+              options: "Adivinó | Supongo | posibilidad"
+              explain: "adivinar — угадать."
+      - learn: [acertar, "desconocido/a", reconocer, "por lo que veo"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs:
+            - "acertar — попасть в точку, угадать"
+            - "desconocido/a — незнакомый; незнакомец"
+            - "reconocer — узнать; признать"
+            - "por lo que veo — как я вижу, судя по всему"
+      - reading:
+          id: hoja
+          title: "Las ideas de los vecinos"
+          text: |
+            **Primero B:** «**Supongo** que se lo ha llevado un turista. Ayer había un **desconocido** en el portal». **Segundo A:** «Hay otra **posibilidad**: el viento». **Tercero C:** «¿El viento dentro de casa? Es poco **probable**». **Cuarto A:** «Yo sé quién ha sido. Si **adivináis**, os invito a churros».
+
+            **Primero B:** «¿Has sido tú?». **Cuarto A:** «No habéis **acertado**». **Lucía:** «**Por lo que veo**, nadie sabe nada. **Reconozco** la letra del cuarto A, Pablo: ven a hablar conmigo».
+          translation: |
+            1 Б: «Полагаю, его унёс турист. Вчера в подъезде был незнакомец». 2 А: «Есть другой вариант: ветер». 3 В: «Ветер внутри дома? Маловероятно». 4 А: «А я знаю, кто это сделал. Если угадаете, угощаю чуррос».
+
+            1 Б: «Это ты?» 4 А: «Не угадали». Лусия: «Как я вижу, никто ничего не знает. Почерк 4 А я узнаю, Пабло: зайди ко мне поговорить».
+      - choose:
+          title: "Что написали соседи?"
+          source: hoja
+          skill: suponer_vocab
+          items:
+            - q: "¿A quién vieron ayer en el portal?"
+              options: "A una persona que nadie conoce. | A Pablo. | A doña Carmen."
+              explain: "Ayer había un desconocido en el portal."
+            - q: "¿Qué piensa el tercero C del viento?"
+              options: "Que no puede ser. | Que es la mejor idea. | Que rompió la puerta."
+              explain: "Es poco probable."
+            - q: "¿Quién escribió desde el cuarto A?"
+              options: "Pablo. | Lucía. | El ladrón."
+              explain: "Reconozco la letra del cuarto A, Pablo."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Думаю, ты прав. ___ que tienes razón."
+              a: "Supongo"
+              format: "одно слово"
+              explain: "Supongo que tienes razón. — Думаю, ты прав."
+            - q: "Он угадал мой возраст. ___ mi edad."
+              a: "Adivinó"
+              format: "одно слово"
+              explain: "Adivinó mi edad. — Он угадал мой возраст."
+            - q: "В подъезде стоял незнакомец. Había un ___ en el portal."
+              a: desconocido
+              format: "одно слово"
+              explain: "Había un desconocido en el portal. — В подъезде стоял незнакомец."
+            - q: "Должен признать, это была моя идея. Tengo que ___ que fue idea mía."
+              a: reconocer
+              format: "одно слово"
+              explain: "Tengo que reconocer que fue idea mía. — Должен признать, это была моя идея."
+      - write:
+          title: "Другими словами"
+          free: true
+          skill: suponer_vocab
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Creo que sí"
+              a: "___ que sí."
+              explain: supongo
+              mistakes:
+                "Suponer → supongo.": ""
+            - q: "No lo conozco: es un ___."
+              a: desconocido
+              explain: "Незнакомец."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Acerté ocho preguntas de diez."
+              options: "Я верно ответил на восемь вопросов из десяти. | Я ошибся в восьми вопросах из десяти. | В экзамене было восемь вопросов."
+              explain: "Acerté ocho preguntas de diez. — Я верно ответил на восемь вопросов из десяти."
+              noaudio:
+                q: "Что значит «Acerté ocho preguntas de diez»?"
+                options: "Я верно ответил на восемь вопросов из десяти. | Я ошибся в восьми вопросах из десяти. | В экзамене было восемь вопросов."
+            - say: "Es probable, pero no es seguro."
+              options: "Это вероятно, но не точно. | Это точно, сомнений нет. | Это невозможно."
+              explain: "Es probable, pero no es seguro. — Это вероятно, но не точно."
+              noaudio:
+                q: "Что значит «Es probable, pero no es seguro»?"
+                options: "Это вероятно, но не точно. | Это точно, сомнений нет. | Это невозможно."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "No la reconocí con el pelo corto."
+              ru: "Я не узнал её с короткой стрижкой."
+
+  - id: repaso_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · тень · молния"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Un rayo cayó en el árbol."
+              options: "Молния попала в дерево. | К вечеру небо расчистится. | В ноябре было наводнение."
+              explain: "Un rayo cayó en el árbol. — Молния попала в дерево."
+              noaudio:
+                q: "Что значит «Un rayo cayó en el árbol»?"
+                options: "Молния попала в дерево. | К вечеру небо расчистится. | В ноябре было наводнение."
+            - say: "En su juventud, mi abuelo jugaba al fútbol."
+              options: "В молодости дедушка играл в футбол. | Воздух здесь очень влажный. | Всю неделю погода будет устойчивой."
+              explain: "En su juventud, mi abuelo jugaba al fútbol. — В молодости дедушка играл в футбол."
+              noaudio:
+                q: "Что значит «En su juventud, mi abuelo jugaba al fútbol»?"
+                options: "В молодости дедушка играл в футбол. | Воздух здесь очень влажный. | Всю неделю погода будет устойчивой."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "К вечеру небо расчистится. Por la tarde el cielo se ___."
+              a: "despejará"
+              format: "одно слово, начинается на «d…»"
+              explain: "Por la tarde el cielo se despejará. — К вечеру небо расчистится."
+            - q: "Воздух здесь очень влажный. El aire es muy ___ aquí."
+              a: "húmedo"
+              format: "одно слово, начинается на «h…»"
+              explain: "El aire es muy húmedo aquí. — Воздух здесь очень влажный."
+            - q: "Вода двадцать градусов по Цельсию. El agua está a veinte ___."
+              a: "grados centígrados | grados"
+              format: "выражение: 2 слова, начинается на «g…»"
+              explain: "El agua está a veinte grados centígrados. — Вода двадцать градусов по Цельсию."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "El tiempo será estable toda la semana."
+              ru: "Всю неделю погода будет устойчивой."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Пойдём в тень, жарко. Vamos a la ___, hace calor."
+              a: sombra
+              format: "одно слово, начинается на «s…»"
+              explain: "Vamos a la sombra, hace calor. — Пойдём в тень, жарко."
+            - q: "Какой страшный испуг! ¡Qué susto tan ___!"
+              a: tremendo
+              format: "одно слово, начинается на «t…»"
+              explain: "¡Qué susto tan tremendo! — Какой страшный испуг!"
+            - q: "В ноябре было наводнение. En noviembre hubo una ___."
+              a: "inundación"
+              format: "одно слово, начинается на «i…»"
+              explain: "En noviembre hubo una inundación. — В ноябре было наводнение."
+            - q: "В Японии было землетрясение. Hubo un ___ en Japón."
+              a: terremoto
+              format: "одно слово, начинается на «t…»"
+              explain: "Hubo un terremoto en Japón. — В Японии было землетрясение."
+
+  - id: testigos
+    kind: reading
+    title: "Tres vecinos, tres historias"
+    goal: "прочитать показания и найти противоречие"
+    version: 2
+    allow: [cuidado, la, nota, marcos]
+    blocks:
+      - "Лусия записала рассказы трёх соседей. Один из них говорит неправду. Читайте внимательно: время важно."
+      - reading:
+          id: testigos
+          title: "¿Qué hizo usted anoche?"
+          text: |
+            **Marcos, segundo A.** «Anoche volví a casa a las once. El retrato estaba en su sitio: siempre le digo buenas noches a doña Carmen. En el portal no había nadie. Subí, vi una película y a la una me acosté. No oí nada».
+
+            **Rosa, primero B.** «Yo apenas duermo. A las doce oí un golpe y alguien dijo: “¡Cuidado!”. Eran dos voces, un hombre y una mujer. Supongo que eran los ladrones. Miré por la ventana y vi un taxi blanco con la luz encendida. No reconocí a nadie, porque no llevaba las gafas».
+
+            **Joaquín, cuarto B.** «Yo no estaba en casa. Había ido a cenar con mi hermano y volví a las dos. El ascensor no funcionaba y subí a pie. Doña Carmen estaba en la escalera, con una maleta pequeña. Le pregunté: “¿Se va de viaje?”. Me dijo que no con la cabeza y se fue. ¿El retrato? No lo sé, había poca luz».
+
+            Lucía leyó sus notas dos veces. Luego bajó al portal y miró el ascensor. En la puerta había un papel del lunes: «El ascensor funciona otra vez». Hoy era jueves.
+          translation: |
+            Маркос, 2 А. «Вчера я вернулся домой в одиннадцать. Портрет был на месте: я всегда говорю донье Кармен спокойной ночи. В подъезде никого не было. Я поднялся, посмотрел фильм и в час лёг. Ничего не слышал».
+
+            Роса, 1 Б. «Я почти не сплю. В двенадцать я услышала стук, и кто-то сказал: „Осторожно!“ Два голоса, мужчина и женщина. Полагаю, это были воры. Я посмотрела в окно и увидела белое такси с включённым светом. Никого не узнала: я была без очков».
+
+            Хоакин, 4 Б. «Меня не было дома. Я ужинал с братом и вернулся в два. Лифт не работал, я шёл пешком. На лестнице стояла донья Кармен с маленьким чемоданом. Я спросил: „Уезжаете?“ Она покачала головой и ушла. Портрет? Не знаю, было темно».
+
+            Лусия дважды перечитала записи. Потом спустилась в подъезд и посмотрела на лифт. На дверце висел листок от понедельника: «Лифт снова работает». А сегодня был четверг.
+      - table:
+          title: "Слова к показаниям"
+          rows:
+            - ["¡Cuidado!", "Осторожно!"]
+            - ["la nota", "запись"]
+      - choose:
+          title: "Что рассказали соседи?"
+          source: testigos
+          skill: delito
+          items:
+            - q: "¿A qué hora vieron el retrato por última vez?"
+              options: "A las once. | A las doce. | A las dos."
+              explain: "Marcos: «Volví a casa a las once. El retrato estaba en su sitio»."
+            - q: "¿Por qué no reconoció Rosa a nadie?"
+              options: "Veía mal. | Dormía. | Estaba lejos."
+              explain: "No llevaba las gafas."
+            - q: "¿A quién vio Joaquín en la escalera?"
+              options: "A doña Carmen. | A dos ladrones. | A Rosa."
+              explain: "Doña Carmen estaba en la escalera, con una maleta pequeña."
+            - q: "¿Quién no dice la verdad?"
+              options: "Joaquín: el ascensor funcionaba. | Marcos: no vio la película. | Rosa: no tiene ventana."
+              explain: "Joaquín: «El ascensor no funcionaba»… En la puerta: «El ascensor funciona otra vez»."
+      - write:
+          title: "Восстановите события"
+          free: true
+          skill: futuro_perfecto
+          rule: none
+          format: "глагол в прошедшем"
+          items:
+            - q: "Marcos dijo que (volver) ___ a las once."
+              a: "había vuelto | volvió"
+              explain: "Раньше разговора: había vuelto."
+            - q: "Joaquín (mentir) ___ sobre el ascensor."
+              a: "ha mentido | mintió"
+              explain: "Солгал: ha mentido или mintió."
+      - compose:
+          title: "Ваша версия"
+          free: true
+          skill: [futuro_perfecto, futuro_duda]
+          rule: none
+          items:
+            - q: "Что, по-вашему, случилось с портретом и где донья Кармен? Три фразы с догадками."
+              format: "Doña Carmen habrá… El retrato estará…"
+              words: [10, 60]
+              sentences: 2
+              checks:
+                - label: "догадка о прошлом: habrá + причастие"
+                  re: "\\bhabran? \\w+(ado|ido|to|cho|sto)\\b"
+                - label: "догадка о настоящем"
+                  re: "\\b(estara|sera|tendra|debe de|deben de|querra)\\b"
+              sample: "Doña Carmen se habrá llevado el retrato en un taxi. Joaquín la habrá ayudado. Ahora estará en casa de su hermana."
+              sample_ru: "Донья Кармен, наверное, увезла портрет на такси. Хоакин ей, должно быть, помог. Сейчас она, видимо, у сестры."
+      - choose:
+          title: "Послушайте"
+          free: true
+          skill: futuro_perfecto
+          rule: none
+          items:
+            - say: "Joaquín la habrá ayudado."
+              options: "Хоакин, наверное, ей помог. | Хоакин ей поможет. | Хоакин ей не помог."
+              explain: "Habrá ayudado — догадка о прошлом."
+              noaudio:
+                q: "Что значит «Joaquín la habrá ayudado»?"
+                options: "Хоакин, наверное, ей помог. | Хоакин ей поможет. | Хоакин ей не помог."
+
+  - id: vocab_huida
+    kind: vocab
+    title: "¡Alto, policía!"
+    goal: "рассказать о погоне"
+    version: 2
+    allow: [pum, propio, inspector]
+    vocab:
+      - "🏃 huir [уир] — бежать, скрываться {note: \"huyo, huyes, huyó: между гласными — y.\"} :: El ladrón huyó en una moto. — Вор скрылся на мотоцикле."
+      - "🚪 escapar [эскапа́р] — сбежать :: Escaparon por la terraza. — Они сбежали через террасу."
+      - "🚓 perseguir [пэрсэги́р] — преследовать :: La policía los persiguió hasta el puerto. — Полиция преследовала их до порта."
+      - "👀 vigilar [бихила́р] — следить, караулить :: Dos policías vigilan la casa. — Двое полицейских следят за домом."
+      - "🔦 registrar [рэхистра́р] — обыскивать :: Registraron el coche y no encontraron nada. — Машину обыскали и ничего не нашли."
+      - "🚨 la alarma [ала́рма] — сигнализация; тревога :: La alarma sonó a las tres. — Сигнализация сработала в три."
+      - "🌑 la oscuridad [оскурида́д] — темнота :: Vi dos ojos en la oscuridad. — Я увидел в темноте два глаза."
+      - "💣 la explosión [эксплосьо́н] — взрыв :: Se oyó una explosión. — Раздался взрыв."
+    blocks:
+      - "Роса обожает детективы. Пока Лусия думает, Роса пересказывает серию вчерашнего сериала."
+      - learn: [huir, escapar, perseguir, vigilar]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["huir — бежать, скрываться", "escapar — сбежать", "perseguir — преследовать", "vigilar — следить, караулить"]
+      - learn: [registrar, "la alarma", "la oscuridad", "la explosión"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "La policía ___ toda la casa. — Полиция обыскала весь дом."
+              options: "registró | persigue | vigilar"
+              explain: "registrar — обыскивать."
+            - q: "Se me olvidó apagar la ___. — Я забыл отключить сигнализацию."
+              options: "alarma | explosión | oscuridad"
+              explain: "la alarma — сигнализация; тревога."
+            - q: "Mi hijo tiene miedo a la ___. — Мой сын боится темноты."
+              options: "oscuridad | alarma | explosión"
+              explain: "la oscuridad — темнота."
+            - q: "La ___ rompió todos los cristales. — Взрывом выбило все стёкла."
+              options: "explosión | oscuridad | alarma"
+              explain: "la explosión — взрыв."
+      - dialogue:
+          id: serie
+          title: "Роса пересказывает серию"
+          lines:
+            - "Vecina: La alarma suena a las tres de la mañana. ¡Pum! Una explosión. | Сигнализация срабатывает в три часа ночи. Бум! Взрыв."
+            - "Pablo: ¿Y los ladrones? | А воры?"
+            - "Vecina: Huyen en la oscuridad. La policía los persigue por toda la ciudad. | Бегут в темноте. Полиция гонится за ними по всему городу."
+            - "Pablo: ¿Y los detienen? | И их ловят?"
+            - "Vecina: No, escapan en un barco. Pero el inspector registra la casa y encuentra… ¡un zapato! | Нет, они уходят на катере. Но инспектор обыскивает дом и находит… ботинок!"
+            - "Pablo: ¿Y de quién era? | И чей он был?"
+            - "Vecina: Del inspector. ¡Él era el ladrón! | Инспектора. Он и был вором!"
+            - "Pablo: Rosa, gracias por contarme el final. | Роса, спасибо, что рассказала конец."
+      - choose:
+          title: "Что было в серии?"
+          source: serie
+          skill: delito
+          items:
+            - q: "¿Cómo escaparon los ladrones?"
+              options: "Por el mar. | En un taxi. | En moto."
+              explain: "Escapan en un barco."
+            - q: "¿Qué encontró el inspector en la casa?"
+              options: "Su propio zapato. | Un retrato. | La alarma."
+              explain: "Encuentra… ¡un zapato! — Del inspector."
+            - q: "¿Por qué no está contento Pablo?"
+              options: "Ya sabe cómo termina la serie. | No le gustan las series. | Tiene miedo."
+              explain: "«Gracias por contarme el final» — он иронизирует."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "От проблем не убежишь. No puedes ___ de los problemas."
+              a: "huir | escapar"
+              format: "одно слово"
+              explain: "No puedes huir de los problemas. — От проблем не убежишь."
+            - q: "Собака гонится за кошкой. El perro ___ al gato."
+              a: persigue
+              format: "одно слово"
+              explain: "El perro persigue al gato. — Собака гонится за кошкой."
+            - q: "Полиция обыскала весь дом. La policía ___ toda la casa."
+              a: "registró"
+              format: "одно слово"
+              explain: "La policía registró toda la casa. — Полиция обыскала весь дом."
+            - q: "Мой сын боится темноты. Mi hijo tiene miedo a la ___."
+              a: oscuridad
+              format: "одно слово"
+              explain: "Mi hijo tiene miedo a la oscuridad. — Мой сын боится темноты."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
+            - say: "¿Puedes vigilar mi maleta un momento?"
+              q: "¿Puedes ___ mi maleta un momento?"
+              a: vigilar
+              format: "одно слово"
+              noaudio:
+                q: "Можешь присмотреть минутку за моим чемоданом? ¿Puedes ___ mi maleta un momento?"
+                a: vigilar
+                format: "одно слово"
+              explain: "¿Puedes vigilar mi maleta un momento? — Можешь присмотреть минутку за моим чемоданом?"
+            - say: "Se me olvidó apagar la alarma."
+              q: "Se me olvidó apagar la ___."
+              a: alarma
+              format: "одно слово"
+              noaudio:
+                q: "Я забыл отключить сигнализацию. Se me olvidó apagar la ___."
+                a: alarma
+                format: "одно слово"
+              explain: "Se me olvidó apagar la alarma. — Я забыл отключить сигнализацию."
+      - choose:
+          title: "Кто кого?"
+          free: true
+          skill: delito
+          rule: none
+          items:
+            - q: "La policía ___ al ladrón por las calles."
+              options: "persigue | huye | escapa"
+              explain: "Гонится — persigue."
+            - q: "El ladrón ___ de la policía."
+              options: "huye | vigila | registra"
+              explain: "Убегает — huye."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "¿Puedes vigilar mi maleta un momento?"
+              ru: "Можешь присмотреть минутку за моим чемоданом?"
+
+  - id: repaso_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · кроме · развод"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "En mi época los trenes eran muy lentos."
+              options: "В моё время поезда были очень медленными. | После развода Карлос сменил город. | Он целый год собирал деньги на поездку."
+              explain: "En mi época los trenes eran muy lentos. — В моё время поезда были очень медленными."
+              noaudio:
+                q: "Что значит «En mi época los trenes eran muy lentos»?"
+                options: "В моё время поезда были очень медленными. | После развода Карлос сменил город. | Он целый год собирал деньги на поездку."
+            - say: "En verano amanece a las seis."
+              options: "Летом светает в шесть. | После развода Карлос сменил город. | Ночью подморозит."
+              explain: "En verano amanece a las seis. — Летом светает в шесть."
+              noaudio:
+                q: "Что значит «En verano amanece a las seis»?"
+                options: "Летом светает в шесть. | После развода Карлос сменил город. | Ночью подморозит."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "После развода Карлос сменил город. Después del ___, Carlos cambió de ciudad."
+              a: divorcio
+              format: "одно слово, начинается на «d…»"
+              explain: "Después del divorcio, Carlos cambió de ciudad. — После развода Карлос сменил город."
+            - q: "Ветер будет умеренным. El viento será ___."
+              a: moderado
+              format: "одно слово, начинается на «m…»"
+              explain: "El viento será moderado. — Ветер будет умеренным."
+            - q: "Небо затянуто. El cielo está ___."
+              a: cubierto
+              format: "одно слово, начинается на «c…»"
+              explain: "El cielo está cubierto. — Небо затянуто."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Su nuera habla tres idiomas."
+              ru: "Её невестка говорит на трёх языках."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Он целый год собирал деньги на поездку. Tardó un año en ___ el dinero para el viaje."
+              a: juntar
+              format: "одно слово, начинается на «j…»"
+              explain: "Tardó un año en juntar el dinero para el viaje. — Он целый год собирал деньги на поездку."
+            - q: "Я работаю каждый день, кроме воскресенья. Trabajo todos los días ___ el domingo."
+              a: "excepto | menos"
+              format: "одно слово, начинается на «e…»"
+              explain: "Trabajo todos los días excepto el domingo. — Я работаю каждый день, кроме воскресенья."
+            - q: "После десяти лет брака они всё ещё очень влюблены. Después de diez años de ___ siguen muy enamorados."
+              a: matrimonio
+              format: "одно слово, начинается на «m…»"
+              explain: "Después de diez años de matrimonio siguen muy enamorados. — После десяти лет брака они всё ещё очень влюблены."
+            - q: "Ночью подморозит. Esta noche va a ___."
+              a: helar
+              format: "одно слово, начинается на «h…»"
+              explain: "Esta noche va a helar. — Ночью подморозит."
+
+  - id: vocab_verdad
+    kind: vocab
+    title: "La verdad, toda la verdad"
+    goal: "признаться, обвинить и доказать"
+    version: 2
+    allow: ["vergüenza", ayuda, venta]
+    vocab:
+      - "🙊 confesar [конфэса́р] — признаться, сознаться :: Tengo que confesarte una cosa. — Должен тебе кое в чём признаться."
+      - "✅ admitir [адмити́р] — признавать, допускать :: Admito mi error. — Признаю свою ошибку."
+      - "🧑‍⚖️ juzgar [хуθга́р] — судить {forms: [juzgues]} :: No me juzgues sin escucharme. — Не суди меня, не выслушав."
+      - "🪪 identificar [идэнтифика́р] — опознать, установить личность :: Rosa no pudo identificar las voces. — Роса не смогла опознать голоса."
+      - "📗 legal [лега́ль] — законный :: ¿Es legal aparcar aquí? — Здесь законно парковаться?"
+      - "📕 ilegal [илега́ль] — незаконный :: Es ilegal conducir sin carnet. — Водить без прав незаконно."
+      - "🚫 contra la ley [ко́нтра ла лей] — противозаконно :: Eso va contra la ley. — Это противозаконно."
+      - "🗝 encerrar [энθэрра́р] — запирать {note: \"Чередование: encierro, encierra.\"} :: Encerraron al perro en la cocina. — Собаку заперли на кухне."
+    blocks:
+      - "Хоакин краснеет. Лусия наливает ему кофе и ждёт. На юридическом её учили: молчание работает лучше вопросов."
+      - learn: [confesar, admitir, juzgar, identificar]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Al final el ladrón ___. — В конце концов вор сознался."
+              options: "confesó | juzgarán | admiten"
+              explain: "confesar — признаться, сознаться."
+            - q: "No ___ perros en este hotel. — В этот отель не пускают с собаками."
+              options: "admiten | confesó | identificó"
+              explain: "admitir — признавать, допускать."
+            - q: "Lo ___ en mayo. — Его будут судить в мае."
+              options: "juzgarán | confesó | admiten"
+              explain: "juzgar — судить."
+            - q: "La policía ___ al hombre de la foto. — Полиция установила личность мужчины с фотографии."
+              options: "identificó | juzgarán | admiten"
+              explain: "identificar — опознать, установить личность."
+      - learn: [legal, ilegal, "contra la ley", encerrar]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["legal — законный", "ilegal — незаконный", "contra la ley — противозаконно", "encerrar — запирать"]
+      - dialogue:
+          id: cafe
+          title: "Разговор за кофе"
+          lines:
+            - "Lucía: Joaquín, el ascensor funciona desde el lunes. | Хоакин, лифт работает с понедельника."
+            - "Joaquín: Vale, lo admito. Usé el ascensor. | Ладно, признаю. Я ехал на лифте."
+            - "Lucía: ¿Y el retrato? | А портрет?"
+            - "Joaquín: Es complicado. Doña Carmen me pidió ayuda y no puedo decir nada. | Это сложно. Донья Кармен попросила помочь, и я ничего не могу сказать."
+            - "Lucía: Encerrar un cuadro en un taxi no es ilegal, Joaquín. El retrato es de ella. | Увезти картину на такси — не преступление, Хоакин. Портрет ведь её."
+            - "Joaquín: ¡Claro que no va contra la ley! Pero me da vergüenza confesarlo. | Конечно, закон тут ни при чём! Но мне стыдно признаться."
+            - "Lucía: Nadie te va a juzgar. | Никто тебя не осудит."
+            - "Joaquín: Mañana lo sabrán todos. A las doce. En el portal. | Завтра все узнают. В двенадцать. В подъезде."
+      - choose:
+          title: "Что признал Хоакин?"
+          source: cafe
+          skill: delito
+          items:
+            - q: "¿En qué mintió Joaquín?"
+              options: "En lo del ascensor. | En la hora de la cena. | En el nombre de su hermano."
+              explain: "Vale, lo admito. Usé el ascensor."
+            - q: "¿De quién es el retrato?"
+              options: "De doña Carmen. | De Joaquín. | Del ayuntamiento."
+              explain: "El retrato es de ella."
+            - q: "¿Cuándo sabrán todos la verdad?"
+              options: "Al día siguiente. | Ese mismo día. | Nunca."
+              explain: "Mañana lo sabrán todos."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "В конце концов вор сознался. Al final el ladrón ___."
+              a: "confesó | lo confesó"
+              format: "одно слово"
+              explain: "Al final el ladrón confesó. — В конце концов вор сознался."
+            - q: "В этот отель не пускают с собаками. No ___ perros en este hotel."
+              a: "admiten | aceptan"
+              format: "одно слово"
+              explain: "No admiten perros en este hotel. — В этот отель не пускают с собаками."
+            - q: "Полиция установила личность мужчины с фотографии. La policía ___ al hombre de la foto."
+              a: "identificó"
+              format: "одно слово"
+              explain: "La policía identificó al hombre de la foto. — Полиция установила личность мужчины с фотографии."
+            - q: "Он запер портрет в шкафу. ___ el retrato en un armario."
+              a: "Encerró | Guardó"
+              format: "одно слово"
+              explain: "Encerró el retrato en un armario. — Он запер портрет в шкафу."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Es ilegal conducir sin carnet."
+              options: "Водить без прав незаконно. | Водить без прав опасно. | Чтобы водить, нужны права и опыт."
+              explain: "Es ilegal conducir sin carnet. — Водить без прав незаконно."
+              noaudio:
+                q: "Что значит «Es ilegal conducir sin carnet»?"
+                options: "Водить без прав незаконно. | Водить без прав опасно. | Чтобы водить, нужны права и опыт."
+            - say: "Lo juzgarán en mayo."
+              options: "Его будут судить в мае. | Его судили в мае. | В мае он станет судьёй."
+              explain: "Lo juzgarán en mayo. — Его будут судить в мае."
+              noaudio:
+                q: "Что значит «Lo juzgarán en mayo»?"
+                options: "Его будут судить в мае. | Его судили в мае. | В мае он станет судьёй."
+      - write:
+          title: "По-другому"
+          free: true
+          skill: delito
+          rule: none
+          format: "выражение"
+          items:
+            - q: "Es ilegal: va ___."
+              a: "contra la ley"
+              explain: "Противозаконно — contra la ley."
+            - q: "Dijo la verdad por fin: lo ___ todo."
+              a: "confesó | admitió | contó"
+              explain: "Сознался — confesó."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "¿Es legal aparcar aquí?"
+              ru: "Здесь законно парковаться?"
+
+  - id: escucha_huida
+    kind: practice
+    supplemental: true
+    title: "На слух · Погоня и признание"
+    goal: "узнать на слух слова о погоне, догадках и признании"
+    version: 2
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Al final el ladrón confesó."
+              options: "В конце концов вор сознался. | Полиция обыскала весь дом. | Взрывом выбило все стёкла."
+              explain: "Al final el ladrón confesó. — В конце концов вор сознался."
+              noaudio:
+                q: "Что значит «Al final el ladrón confesó»?"
+                options: "В конце концов вор сознался. | Полиция обыскала весь дом. | Взрывом выбило все стёкла."
+            - say: "La policía identificó al hombre de la foto."
+              options: "Полиция установила личность мужчины с фотографии. | Копировать книги противозаконно. | Должен признать, это была моя идея."
+              explain: "La policía identificó al hombre de la foto. — Полиция установила личность мужчины с фотографии."
+              noaudio:
+                q: "Что значит «La policía identificó al hombre de la foto»?"
+                options: "Полиция установила личность мужчины с фотографии. | Копировать книги противозаконно. | Должен признать, это была моя идея."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Copiar libros está contra la ley."
+              q: "Copiar libros está ___."
+              a: "contra la ley"
+              format: "выражение: 3 слова"
+              noaudio:
+                q: "Копировать книги противозаконно. Copiar libros está ___."
+                a: "contra la ley"
+                format: "выражение: 3 слова"
+              explain: "Copiar libros está contra la ley. — Копировать книги противозаконно."
+            - say: "Supongo que tienes razón."
+              q: "___ que tienes razón."
+              a: "Supongo"
+              format: "одно слово"
+              noaudio:
+                q: "Думаю, ты прав. ___ que tienes razón."
+                a: "Supongo"
+                format: "одно слово"
+              explain: "Supongo que tienes razón. — Думаю, ты прав."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "Encerró el retrato en un armario."
+              q: "Какое слово прозвучало?"
+              options: "Encerró | confesó | Supongo"
+              noaudio:
+                q: "Он запер портрет в шкафу. ___ el retrato en un armario."
+                options: "Encerró | confesó | Supongo"
+              explain: "Encerró el retrato en un armario. — Он запер портрет в шкафу."
+            - say: "Tengo que reconocer que fue idea mía."
+              q: "Какое слово прозвучало?"
+              options: "reconocer | registró | confesó"
+              noaudio:
+                q: "Должен признать, это была моя идея. Tengo que ___ que fue idea mía."
+                options: "reconocer | registró | confesó"
+              explain: "Tengo que reconocer que fue idea mía. — Должен признать, это была моя идея."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Había un desconocido en el portal."
+              options: "В подъезде стоял незнакомец. | Полиция обыскала весь дом. | Я не вижу другой возможности."
+              explain: "Había un desconocido en el portal. — В подъезде стоял незнакомец."
+              noaudio:
+                q: "Что значит «Había un desconocido en el portal»?"
+                options: "В подъезде стоял незнакомец. | Полиция обыскала весь дом. | Я не вижу другой возможности."
+            - say: "La explosión rompió todos los cristales."
+              options: "Взрывом выбило все стёкла. | Он запер портрет в шкафу. | Полиция обыскала весь дом."
+              explain: "La explosión rompió todos los cristales. — Взрывом выбило все стёкла."
+              noaudio:
+                q: "Что значит «La explosión rompió todos los cristales»?"
+                options: "Взрывом выбило все стёкла. | Он запер портрет в шкафу. | Полиция обыскала весь дом."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "El pájaro escapó de casa."
+              q: "El pájaro ___ de casa."
+              a: "escapó"
+              format: "одно слово"
+              noaudio:
+                q: "Птица улетела из дома. El pájaro ___ de casa."
+                a: "escapó | se escapó"
+                format: "одно слово"
+              explain: "El pájaro escapó de casa. — Птица улетела из дома."
+            - say: "No veo otra posibilidad."
+              q: "No veo otra ___."
+              a: posibilidad
+              format: "одно слово"
+              noaudio:
+                q: "Я не вижу другой возможности. No veo otra ___."
+                a: posibilidad
+                format: "одно слово"
+              explain: "No veo otra posibilidad. — Я не вижу другой возможности."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Admito mi error."
+              a: "Admito mi error"
+              explain: "Admito mi error. — Признаю свою ошибку."
+              noaudio:
+                q: "Напишите по-испански: «Признаю свою ошибку»."
+                a: "Admito mi error"
+            - say: "Encerraron al perro en la cocina."
+              a: "Encerraron al perro en la cocina"
+              explain: "Encerraron al perro en la cocina. — Собаку заперли на кухне."
+              noaudio:
+                q: "Напишите по-испански: «Собаку заперли на кухне»."
+                a: "Encerraron al perro en la cocina"
+
+  - id: vocab_novela
+    kind: vocab
+    title: "Una novela negra"
+    goal: "пересказать детектив"
+    version: 2
+    allow: [la, planta, el, inspector, sospecha]
+    vocab:
+      - "🔪 el asesinato [асэсина́то] — убийство :: El asesinato ocurrió en la biblioteca. — Убийство произошло в библиотеке."
+      - "🥷 el asesino / la asesina [асэси́но, асэси́на] — убийца :: El asesino era el médico. — Убийцей был врач."
+      - "☠️ asesinar [асэсина́р] — убивать :: Asesinaron al rey en 1605. — Короля убили в 1605 году."
+      - "🕯 la víctima [би́ктима] — жертва {note: \"Всегда женского рода, даже о мужчине.\"} :: La víctima tenía setenta años. — Жертве было семьдесят лет."
+      - "👊 golpear [гольпэа́р] — ударить, бить :: La golpearon en la cabeza. — Её ударили по голове."
+      - "😱 el horror [орро́р] — ужас :: ¡Qué horror! — Какой ужас!"
+    blocks:
+      - "Роса принесла Лусии свой любимый роман. На обложке — нож и чашка чая."
+      - learn: ["el asesinato", "el asesino / la asesina", asesinar]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["el asesinato — убийство", "el asesino / la asesina — убийца", "asesinar — убивать"]
+      - learn: ["la víctima", golpear, "el horror"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "La ___ conocía al ladrón. — Жертва знала вора."
+              options: "víctima | asesino | asesinato"
+              explain: "la víctima — жертва."
+            - q: "La lluvia ___ la ventana. — Дождь бьёт в окно."
+              options: "golpea | asesinó | asesinato"
+              explain: "golpear — ударить, бить."
+            - q: "Vio el ___ de la guerra. — Он видел ужас войны."
+              options: "horror | víctima | asesinato"
+              explain: "el horror — ужас."
+      - reading:
+          id: novela
+          title: "Té para dos"
+          text: |
+            Londres, 1932. Una señora muy rica muere después de tomar el té. La **víctima** tiene tres sobrinos, y los tres necesitan dinero. ¿Quién será el **asesino**? El inspector habla con todos. El primero dormía, el segundo jugaba al tenis y el tercero tocaba el piano.
+
+            «Un momento —dice el inspector—, el **asesinato** fue a las once de la noche. ¿Quién juega al tenis a las once de la noche?». ¡**Qué horror**! El sobrino huye, **golpea** al inspector y se cae en la piscina. Al final confiesa: había puesto algo en el té. Pero la tía… no había muerto. Nunca tomaba té: se lo daba a las plantas.
+          translation: |
+            Лондон, 1932 год. Очень богатая дама умирает после чая. У жертвы три племянника, и всем троим нужны деньги. Кто же убийца? Инспектор беседует со всеми. Первый спал, второй играл в теннис, третий играл на пианино.
+
+            «Минутку, — говорит инспектор, — убийство произошло в одиннадцать вечера. Кто же играет в теннис в одиннадцать вечера?» Какой ужас! Племянник бежит, бьёт инспектора и падает в бассейн. В конце концов он сознаётся: он что-то подсыпал в чай. Но тётя… не умерла. Она никогда не пила чай: она поливала им цветы.
+      - table:
+          title: "Слово к тексту"
+          rows:
+            - ["la planta", "растение, цветок в горшке"]
+            - ["el inspector", "инспектор"]
+      - choose:
+          title: "Кто преступник?"
+          source: novela
+          skill: delito
+          items:
+            - q: "¿Por qué sospecha el inspector del segundo sobrino?"
+              options: "Nadie juega al tenis de noche. | Era muy rico. | No tenía piscina."
+              explain: "¿Quién juega al tenis a las once de la noche?"
+            - q: "¿Qué le pasó a la tía?"
+              options: "Nada: no tomó el té. | Murió en la piscina. | Se fue a Londres."
+              explain: "La tía… no había muerto. Nunca tomaba té."
+            - q: "¿Qué hacía la tía con el té?"
+              options: "Se lo daba a las plantas. | Se lo daba a sus sobrinos. | Lo tomaba frío."
+              explain: "Se lo daba a las plantas."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Убийства никто не видел. Nadie vio el ___."
+              a: asesinato
+              format: "одно слово"
+              explain: "Nadie vio el asesinato. — Убийства никто не видел."
+            - q: "Кто же убийца? ¿Quién será el ___?"
+              a: asesino
+              format: "одно слово"
+              explain: "¿Quién será el asesino? — Кто же убийца?"
+            - q: "Жертва знала вора. La ___ conocía al ladrón."
+              a: "víctima"
+              format: "одно слово"
+              explain: "La víctima conocía al ladrón. — Жертва знала вора."
+            - q: "Дождь бьёт в окно. La lluvia ___ la ventana."
+              a: golpea
+              format: "одно слово"
+              explain: "La lluvia golpea la ventana. — Дождь бьёт в окно."
+      - write:
+          title: "Кто?"
+          free: true
+          skill: delito
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "La persona que muere en la novela es la ___."
+              a: "víctima"
+              explain: "Жертва — la víctima."
+            - q: "La persona que la mata es el ___."
+              a: asesino
+              explain: "Убийца — el asesino."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Asesinaron al rey en 1605."
+              options: "Короля убили в 1605 году. | Король погиб на войне в 1605 году. | Король убил врача в 1605 году."
+              explain: "Asesinaron al rey en 1605. — Короля убили в 1605 году."
+              noaudio:
+                q: "Что значит «Asesinaron al rey en 1605»?"
+                options: "Короля убили в 1605 году. | Король погиб на войне в 1605 году. | Король убил врача в 1605 году."
+            - say: "La lluvia golpea la ventana."
+              options: "Дождь бьёт в окно. | Ветер распахнул окно. | За окном перестал идти дождь."
+              explain: "La lluvia golpea la ventana. — Дождь бьёт в окно."
+              noaudio:
+                q: "Что значит «La lluvia golpea la ventana»?"
+                options: "Дождь бьёт в окно. | Ветер распахнул окно. | За окном перестал идти дождь."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "¿Quién será el asesino?"
+              ru: "Кто же убийца?"
+
+  - id: verdad
+    kind: reading
+    title: "El misterio del portal"
+    goal: "прочитать газетную заметку с разгадкой"
+    version: 2
+    allow: [el, misterio, taller, hasta, propia, "cármenes"]
+    blocks:
+      - "Пятница, вечер. Районная газета вышла с фотографией на первой странице."
+      - reading:
+          id: misterio
+          title: "El misterio del portal"
+          text: |
+            El jueves por la mañana, los vecinos de la calle Luna, número 8, encontraron vacía una pared del portal. El retrato de doña Carmen Ruiz, de ochenta y dos años, había desaparecido. «Pensamos en un robo, en un crimen, ¡hasta en un asesinato!», cuenta Rosa, del primero B. Una vecina quería llamar a la policía, y otra vigiló la puerta toda la mañana con un paraguas.
+
+            La respuesta estaba más cerca. La noche anterior, doña Carmen había salido de casa con su retrato, una maleta pequeña y su vecino Joaquín, que llevaba el cuadro. A medianoche los esperaba un taxi. ¿Adónde iban? Al taller de un pintor joven, en las afueras.
+
+            «Mi marido me pintó en 1965 —explica doña Carmen—. En el retrato tengo veintidós años y estoy muy seria. Toda la vida he querido cambiar esa cara. Al pasar por el portal, la gente me saludaba en la pared y a mí no me reconocía». El pintor trabajó toda la noche. Ahora, al lado de la chica seria, hay una señora de ochenta y dos años que se muere de risa.
+
+            El viernes a las doce, el retrato volvió a su pared. Había música, churros y casi cien personas. ¿Y por qué había mentido Joaquín? «Doña Carmen me pidió silencio —dice, muy rojo—. Además, soy yo el pintor joven. Bueno, joven… Tengo sesenta años, pero empecé a pintar en enero».
+          translation: |
+            В четверг утром жители дома 8 по улице Луны обнаружили в подъезде пустую стену. Портрет доньи Кармен Руис, восьмидесяти двух лет, исчез. «Мы думали о краже, о преступлении, даже об убийстве!» — рассказывает Роса из 1 Б. Одна соседка хотела звонить в полицию, а другая всё утро сторожила дверь с зонтом.
+
+            Разгадка была ближе. Накануне ночью донья Кармен вышла из дома со своим портретом, маленьким чемоданом и соседом Хоакином, который нёс картину. В полночь их ждало такси. Куда они ехали? В мастерскую молодого художника, на окраину.
+
+            «Муж написал меня в 1965 году, — объясняет донья Кармен. — На портрете мне двадцать два, и я очень серьёзная. Всю жизнь мне хотелось изменить это лицо. Люди в подъезде здоровались со мной на стене, а меня не узнавали». Художник работал всю ночь. Теперь рядом с серьёзной девушкой — дама восьмидесяти двух лет, которая умирает со смеху.
+
+            В пятницу в двенадцать портрет вернулся на стену. Были музыка, чуррос и почти сто человек. А почему солгал Хоакин? «Донья Кармен просила молчать, — говорит он, весь красный. — К тому же молодой художник — это я. Ну, молодой… Мне шестьдесят, но рисовать я начал в январе».
+      - table:
+          title: "Слова к статье"
+          rows:
+            - ["el misterio", "тайна"]
+            - ["el taller", "мастерская"]
+            - [hasta, "даже"]
+      - choose:
+          title: "Чем кончилась история?"
+          source: misterio
+          items:
+            - q: "¿Quién se llevó el retrato?"
+              options: "La propia doña Carmen. | Una vecina. | Un turista."
+              explain: "Doña Carmen había salido de casa con su retrato."
+            - q: "¿Qué no le gustaba de su retrato?"
+              options: "Su cara seria. | El color. | El sitio."
+              explain: "Estoy muy seria. Toda la vida he querido cambiar esa cara."
+            - q: "¿Cómo es el cuadro ahora?"
+              options: "Hay dos Cármenes: la joven y la mayor. | Solo está la joven. | Está vacío."
+              explain: "Al lado de la chica seria, hay una señora de ochenta y dos años."
+            - q: "¿Qué secreto tenía Joaquín?"
+              options: "Él había pintado la segunda parte. | Había robado el cuadro. | Había perdido la maleta."
+              explain: "Además, soy yo el pintor joven."
+            - q: "¿Por qué se ríe la señora del cuadro?"
+              options: "Así quiere verse doña Carmen. | El pintor se equivocó. | Es una vecina muy alegre."
+              explain: "Toda la vida he querido cambiar esa cara."
+      - choose:
+          title: "Кто был прав?"
+          free: true
+          skill: futuro_perfecto
+          rule: none
+          items:
+            - q: "Rosa: «Serán ladrones»."
+              options: "No acertó. | Acertó."
+              explain: "Воров не было."
+            - q: "Pablo: «Alguien se lo habrá llevado»."
+              options: "Acertó. | No acertó."
+              explain: "Унесла сама хозяйка."
+      - write:
+          title: "Слова статьи"
+          free: true
+          skill: delito
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "El retrato había ___ de la pared."
+              a: desaparecido
+              explain: "Исчез: había desaparecido."
+            - q: "La gente no ___ a doña Carmen por la calle."
+              a: "reconocía"
+              explain: "Не узнавали — no reconocía."
+      - choose:
+          title: "Послушайте"
+          free: true
+          skill: delito
+          rule: none
+          items:
+            - say: "Una vecina vigiló la puerta toda la mañana."
+              options: "Соседка всё утро караулила дверь. | Соседка всё утро открывала дверь. | Соседку всё утро искали."
+              explain: "Vigilar — караулить."
+              noaudio:
+                q: "Что значит «Una vecina vigiló la puerta toda la mañana»?"
+                options: "Соседка всё утро караулила дверь. | Соседка всё утро открывала дверь. | Соседку всё утро искали."
+
+  - id: repaso_3
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · оба · шар"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Los niños tiran bolas de nieve."
+              options: "Дети кидаются снежками. | За неделю до этого шёл снег. | Ты скучаешь по своему городу?"
+              explain: "Los niños tiran bolas de nieve. — Дети кидаются снежками."
+              noaudio:
+                q: "Что значит «Los niños tiran bolas de nieve»?"
+                options: "Дети кидаются снежками. | За неделю до этого шёл снег. | Ты скучаешь по своему городу?"
+            - say: "¿Echas de menos tu ciudad?"
+              options: "Ты скучаешь по своему городу? | Я нашёл эту квартиру случайно. | Вероятность дождя высокая."
+              explain: "¿Echas de menos tu ciudad? — Ты скучаешь по своему городу?"
+              noaudio:
+                q: "Что значит «¿Echas de menos tu ciudad?»?"
+                options: "Ты скучаешь по своему городу? | Я нашёл эту квартиру случайно. | Вероятность дождя высокая."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Вероятность дождя высокая. Hay mucha ___ de lluvia."
+              a: probabilidad
+              format: "одно слово, начинается на «p…»"
+              explain: "Hay mucha probabilidad de lluvia. — Вероятность дождя высокая."
+            - q: "У меня две сестры, и обе живут в Мадриде. Tengo dos hermanas y ___ viven en Madrid."
+              a: ambas
+              format: "одно слово, начинается на «a…»"
+              explain: "Tengo dos hermanas y ambas viven en Madrid. — У меня две сестры, и обе живут в Мадриде."
+            - q: "За неделю до этого шёл снег. La semana ___ había nevado."
+              a: anterior
+              format: "одно слово, начинается на «a…»"
+              explain: "La semana anterior había nevado. — За неделю до этого шёл снег."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "El señor García mantiene a cuatro hijos."
+              ru: "Сеньор Гарсия содержит четверых детей."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Сестра съехала от родителей в двадцать лет. Mi hermana ___ a los veinte años."
+              a: "se independizó | independizó"
+              format: "выражение: 2 слова, начинается на «s…»"
+              explain: "Mi hermana se independizó a los veinte años. — Сестра съехала от родителей в двадцать лет."
+            - q: "Собака играет с шариком. El perro juega con una ___."
+              a: bola
+              format: "одно слово, начинается на «b…»"
+              explain: "El perro juega con una bola. — Собака играет с шариком."
+            - q: "Сегодня понедельник, а завтра будет вторник. Hoy es lunes y ___ martes."
+              a: "mañana será | mañana es"
+              format: "выражение: 2 слова, начинается на «m…»"
+              explain: "Hoy es lunes y mañana será martes. — Сегодня понедельник, а завтра будет вторник."
+            - q: "Я нашёл эту квартиру случайно. Encontré este piso ___."
+              a: "por casualidad"
+              format: "выражение: 2 слова, начинается на «p…»"
+              explain: "Encontré este piso por casualidad. — Я нашёл эту квартиру случайно."
+
+  - id: escribe
+    kind: practice
+    title: "Mi versión"
+    goal: "написать свою версию странного происшествия"
+    version: 2
+    allow: [bollos, plumas, "versión"]
+    blocks:
+      - "Из школьной столовой пропали сто булочек. Дверь закрыта, окно открыто, на полу перья. Как написать об этом версию?"
+      - table:
+          id: version
+          title: "Версия: от факта к догадке"
+          rows:
+            - ["что известно", "El lunes desaparecieron cien bollos."]
+            - ["что видно", "Por lo que veo, la puerta está cerrada."]
+            - ["догадка", "Los habrá robado un pájaro."]
+            - ["почему", "Hay plumas en el suelo."]
+            - ["вывод", "Supongo que el culpable vive en un árbol."]
+      - choose:
+          title: "Факт или догадка?"
+          skill: futuro_perfecto
+          rule: version
+          items:
+            - q: "La ventana está abierta."
+              options: "Факт. | Догадка."
+              explain: "Está — видно всем."
+            - q: "El ladrón habrá entrado por la ventana."
+              options: "Догадка. | Факт."
+              explain: "Habrá entrado — предположение."
+            - q: "Deben de ser muchos pájaros."
+              options: "Догадка. | Факт."
+              explain: "Deber de — предположение."
+      - write:
+          title: "Сделайте догадкой"
+          skill: futuro_perfecto
+          rule: none
+          format: "форма глагола"
+          items:
+            - q: "Se han comido los bollos. → Se ___ comido los bollos."
+              a: "habrán"
+              explain: "Han → habrán."
+            - q: "Hay más de diez pájaros. → ___ más de diez pájaros."
+              a: "Habrá"
+              explain: "Hay → habrá."
+            - q: "Son las cinco. → ___ las cinco."
+              a: "Serán"
+              explain: "Son → serán."
+      - build:
+          title: "Соберите фразу"
+          skill: suponer_vocab
+          rule: version
+          items:
+            - es: "Por lo que veo, el ladrón tenía hambre."
+              ru: "Как я вижу, вор был голоден."
+              extra: [supongo]
+      - compose:
+          title: "Ваша версия"
+          skill: [futuro_perfecto, futuro_duda, suponer_vocab]
+          rule: none
+          items:
+            - q: "Придумайте странное происшествие дома или на работе и напишите версию, 60–90 слов: что пропало или случилось · что вы видите · две догадки · кто виноват · что вы сделаете."
+              format: "Ayer desapareció… Por lo que veo… Habrá…"
+              words: [45, 140]
+              sentences: 4
+              checks:
+                - label: "что случилось"
+                  re: "\\b(desaparec\\w+|robaron|robo|rompi\\w+|perdi\\w*|paso)\\b"
+                - label: "догадка о прошлом: habrá + причастие"
+                  re: "\\bhabran? \\w+(ado|ido|to|cho|sto)\\b"
+                - label: "догадка о настоящем"
+                  re: "\\b(sera|seran|estara|tendra|debe de|deben de)\\b"
+                - label: "ваше мнение"
+                  any: [supongo, "por lo visto", "por lo que veo", "es probable", creo]
+              sample: "Ayer desapareció mi bocadillo de la nevera de la oficina. Por lo que veo, el ladrón conoce bien la cocina: no ha roto nada. Se lo habrá comido alguien del segundo piso, porque allí nunca hay comida. Debe de tener mucha hambre: también falta mi yogur. Supongo que el culpable es mi jefe, porque hoy está muy callado. Mañana pondré un bocadillo con mucho picante y lo sabré."
+              sample_ru: "Вчера из холодильника в офисе пропал мой бутерброд. Как я вижу, вор хорошо знает кухню: он ничего не сломал. Его, наверное, съел кто-то со второго этажа, там никогда нет еды. Он, должно быть, очень голоден: йогурта тоже нет. Полагаю, виноват мой начальник: сегодня он очень молчаливый. Завтра положу очень острый бутерброд и всё узнаю."
+
+  - id: drill
+    kind: practice
+    title: "Знаю, помню, предполагаю"
+    goal: "выбрать между фактом, догадкой и прошедшим"
+    version: 2
+    allow: [seguramente]
+    blocks:
+      - review:
+          title: "Вспомним"
+          skills: [futuro, hubo_habra]
+          n: 2
+      - choose:
+          title: "Факт, догадка или план?"
+          skill: futuro_duda
+          rule: none
+          items:
+            - say: "Mañana llamaré al juez."
+              options: "План на завтра. | Догадка. | Факт из прошлого."
+              explain: "Mañana — обычное будущее."
+              noaudio:
+                q: "Что значит «Mañana llamaré al juez»?"
+                options: "План на завтра. | Догадка. | Факт из прошлого."
+            - say: "El juez estará en su despacho."
+              options: "Догадка о том, где он сейчас. | План на завтра. | Точный факт."
+              explain: "Без mañana — догадка."
+              noaudio:
+                q: "Что значит «El juez estará en su despacho»?"
+                options: "Догадка о том, где он сейчас. | План на завтра. | Точный факт."
+      - choose:
+          title: "Выберите форму"
+          skill: futuro_perfecto
+          rule: none
+          items:
+            - q: "No hay leche. ¿Quién se la ___?"
+              options: "habrá tomado | tomará | tomaba"
+              explain: "Уже случилось: habrá tomado."
+            - q: "Cuando llegó la policía, el ladrón ya ___."
+              options: "había huido | habrá huido | huirá"
+              explain: "Факт, раньше другого прошлого: había huido."
+            - q: "¿Oyes eso? ___ el vecino del tercero."
+              options: "Será | Habrá sido | Había sido"
+              explain: "Звук сейчас: será."
+      - write:
+          title: "Какое слово?"
+          skill: futuro_perfecto
+          rule: none
+          format: "форма глагола"
+          items:
+            - q: "No sé dónde está Ana. (salir) ___ a comprar."
+              a: "Habrá salido"
+              explain: "Догадка о прошлом."
+            - q: "Eran las tres cuando (sonar) ___ la alarma."
+              a: "sonó"
+              explain: "Событие: sonó."
+            - q: "¿Qué hora es? No llevo reloj… (ser) ___ las seis."
+              a: "Serán"
+              explain: "Часов шесть: serán."
+      - write:
+          title: "По-испански"
+          skill: futuro_duda
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Он, наверное, дома."
+              a: "Estará en casa | Debe de estar en casa | Él estará en casa | Él debe de estar en casa | Seguramente está en casa"
+              explain: "Estará или debe de estar."
+            - q: "Кто бы это мог быть?"
+              a: "¿Quién será? | ¿Quién podrá ser? | ¿Quién será este?"
+              explain: "Вопрос себе: ¿quién será?"
+      - build:
+          title: "Соберите фразу"
+          skill: futuro_perfecto
+          rule: none
+          items:
+            - es: "Habrán encontrado al ladrón en el puerto."
+              ru: "Вора, наверное, нашли в порту."
+              extra: ["habían"]
+
+  - id: repaso_4
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · кстати · детство"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Fue un día frío y ventoso."
+              options: "Был холодный и ветреный день. | Посмотри на звёздное небо. | Она была на седьмом месяце."
+              explain: "Fue un día frío y ventoso. — Был холодный и ветреный день."
+              noaudio:
+                q: "Что значит «Fue un día frío y ventoso»?"
+                options: "Был холодный и ветреный день. | Посмотри на звёздное небо. | Она была на седьмом месяце."
+            - say: "Por cierto, ¿has visto a Marco?"
+              options: "Кстати, ты видел Марко? | Посмотри на звёздное небо. | У Аны есть сестра-близнец."
+              explain: "Por cierto, ¿has visto a Marco? — Кстати, ты видел Марко?"
+              noaudio:
+                q: "Что значит «Por cierto, ¿has visto a Marco?»?"
+                options: "Кстати, ты видел Марко? | Посмотри на звёздное небо. | У Аны есть сестра-близнец."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "У меня хорошие воспоминания о детстве. Tengo buenos recuerdos de mi ___."
+              a: infancia
+              format: "одно слово, начинается на «i…»"
+              explain: "Tengo buenos recuerdos de mi infancia. — У меня хорошие воспоминания о детстве."
+            - q: "Доброе утро, дон Антонио. Buenos días, ___ Antonio."
+              a: don
+              format: "одно слово, начинается на «d…»"
+              explain: "Buenos días, don Antonio. — Доброе утро, дон Антонио."
+            - q: "Она была на седьмом месяце. Estaba ___ de siete meses."
+              a: embarazada
+              format: "одно слово, начинается на «e…»"
+              explain: "Estaba embarazada de siete meses. — Она была на седьмом месяце."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "La fiesta reunió a treinta personas."
+              ru: "Праздник собрал тридцать человек."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Дом выдержал ветер. La casa ___ el viento."
+              a: "resistió"
+              format: "одно слово, начинается на «r…»"
+              explain: "La casa resistió el viento. — Дом выдержал ветер."
+            - q: "У Аны есть сестра-близнец. Ana tiene una hermana ___."
+              a: gemela
+              format: "одно слово, начинается на «g…»"
+              explain: "Ana tiene una hermana gemela. — У Аны есть сестра-близнец."
+            - q: "Мы приедем с наступлением темноты. Llegaremos al ___."
+              a: anochecer
+              format: "одно слово, начинается на «a…»"
+              explain: "Llegaremos al anochecer. — Мы приедем с наступлением темноты."
+            - q: "Посмотри на звёздное небо. Mira el cielo ___."
+              a: estrellado
+              format: "одно слово, начинается на «e…»"
+              explain: "Mira el cielo estrellado. — Посмотри на звёздное небо."
+
+  - id: mision
+    kind: practice
+    title: "La bicicleta de Sara"
+    goal: "опросить свидетеля и написать версию"
+    version: 2
+    allow: [ah]
+    blocks:
+      - mission:
+          id: bici
+          title: "Дело о велосипеде"
+          text: "Из двора пропал красный велосипед Сары. Вы ведёте расследование. Первый свидетель — сосед с собакой, дон Рамон. Расспросите его."
+      - chat:
+          id: ramon
+          title: "Свидетель с собакой"
+          with: "Vecino"
+          skill: futuro_perfecto
+          turns:
+            - say: "Buenos días. ¿Es usted de la policía? | Доброе утро. Вы из полиции?"
+              task: "Скажите, что нет, вы друг Сары."
+              write: "No, soy amigo de Sara | No, soy amiga de Sara | No, soy un amigo de Sara | No, soy una amiga de Sara"
+              format: "No, soy…"
+            - say: "¡Ah! ¿Y qué ha pasado? | А! И что стряслось?"
+              build: "Ha desaparecido su bicicleta roja."
+              ru: "Пропал её красный велосипед."
+              extra: ["desaparecerá"]
+            - say: "¡Vaya! Yo saqué al perro a las diez y la bici estaba en el patio. | Надо же! Я выводил собаку в десять, велосипед стоял во дворе."
+              task: "Спросите, не видел ли он кого-нибудь незнакомого."
+              choose: "¿Vio a algún desconocido? | ¿Verá a algún desconocido? | ¿Es usted un desconocido?"
+              explain: "О вчерашнем вечере — indefinido: ¿vio…?"
+            - say: "Pues sí: un chico con gorra. Miraba mucho las ventanas. | Да: парень в кепке. Всё смотрел на окна."
+              task: "Ответьте от себя: предположите, кто это мог быть."
+              compose:
+                format: "Será… / Habrá…"
+                words: [3, 30]
+                checks:
+                  - label: "догадка"
+                    re: "\\b(sera|habra|debe de|seria|estaria)\\b"
+                sample: "Será un amigo de Sara. Habrá venido a buscarla."
+                sample_ru: "Наверное, друг Сары. Пришёл, должно быть, за ней."
+            - say: "Puede ser. Luego sonó un móvil y se fue a toda prisa. | Может быть. Потом зазвонил телефон, и он умчался."
+              task: "Спросите, во сколько это было."
+              write: "¿A qué hora fue? | ¿A qué hora se fue? | ¿Qué hora era? | ¿A qué hora fue eso?"
+              format: "¿A qué hora…?"
+            - say: "A las diez y cuarto. ¡Mire! ¿No es esa la bici de Sara? ¡Está detrás del árbol! | В четверть одиннадцатого. Смотрите! Не это ли велосипед Сары? Он за деревом!"
+      - compose:
+          title: "Сообщение Саре"
+          free: true
+          skill: [futuro_perfecto, suponer_vocab]
+          rule: none
+          items:
+            - q: "Велосипед нашёлся за деревом, на нём записка: «Gracias. H.». Напишите Саре, 50–80 слов: что вы узнали от соседа · где велосипед · кто, по-вашему, его взял и зачем · как вы думаете, кто такой H."
+              format: "Sara, tengo buenas noticias: …"
+              words: [35, 130]
+              sentences: 4
+              checks:
+                - label: "велосипед нашёлся"
+                  any: [bici, bicicleta]
+                - label: "догадка о прошлом"
+                  re: "\\bhabran? \\w+(ado|ido|to|cho|sto)\\b"
+                - label: "догадка о настоящем"
+                  re: "\\b(sera|estara|tendra|debe de)\\b"
+                - label: "что сказал свидетель"
+                  any: [vecino, "Ramón", vio, dice]
+              sample: "Sara, tengo buenas noticias: tu bici está en el patio, detrás del árbol. Hablé con don Ramón. Anoche, a las diez y cuarto, vio a un chico con gorra. Por lo visto, no era un ladrón: hay una nota que dice «Gracias. H.». Habrá necesitado la bici un momento y luego la habrá devuelto. ¿Quién será H.? Supongo que es Hugo, tu primo. Pregúntale."
+              sample_ru: "Сара, хорошие новости: твой велосипед во дворе, за деревом. Я поговорил с доном Рамоном. Вчера в четверть одиннадцатого он видел парня в кепке. Похоже, это был не вор: там записка «Спасибо. H.». Наверное, ему на минуту понадобился велосипед, а потом он его вернул. Кто же такой H.? Полагаю, это Уго, твой двоюродный брат. Спроси его."
+
+  - id: quiz
+    kind: quiz
+    title: "Тест: ¿Quién habrá sido?"
+    goal: "проверить цели темы: догадки, преступление и закон"
+    version: 2
+    check: soft
+    blocks:
+      - "Это тест по теме «¿Quién habrá sido?»: пятнадцать заданий."
+      - cando:
+          - "предположить о настоящем: estará en casa, debe de ser tarde"
+          - "предположить о прошлом: habrá salido"
+          - "рассказать о краже: el ladrón, detener, huir"
+          - "оценить догадку: supongo que, es probable, ¡has acertado!"
+      - write:
+          title: "Диктант"
+          skill: futuro_perfecto
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "El ladrón habrá entrado por la ventana."
+              a: "El ladrón habrá entrado por la ventana"
+              explain: "El ladrón habrá entrado por la ventana. — Вор, наверное, влез в окно."
+              noaudio:
+                q: "Напишите по-испански: «Вор, наверное, влез в окно»."
+                a: "El ladrón habrá entrado por la ventana"
+      - choose:
+          title: "Послушайте"
+          rule: none
+          items:
+            - say: "Tendrá unos treinta años."
+              options: "Ему, наверное, около тридцати. | Через год ему будет тридцать. | Ему было тридцать лет."
+              explain: "Tendrá — догадка о возрасте."
+              noaudio:
+                q: "Что значит «Tendrá unos treinta años»?"
+                options: "Ему, наверное, около тридцати. | Через год ему будет тридцать. | Ему было тридцать лет."
+              skill: futuro_duda
+            - say: "La policía persiguió al ladrón, pero escapó."
+              options: "Полиция гналась за вором, но он сбежал. | Полиция поймала вора. | Вор преследовал полицейского."
+              explain: "Perseguir — гнаться, escapar — сбежать."
+              noaudio:
+                q: "Что значит «La policía persiguió al ladrón, pero escapó»?"
+                options: "Полиция гналась за вором, но он сбежал. | Полиция поймала вора. | Вор преследовал полицейского."
+              skill: delito
+            - say: "Por lo visto, nadie reconoció la voz."
+              options: "Похоже, никто не узнал голос. | Все узнали этот голос. | Никто ничего не видел."
+              explain: "Reconocer — узнать."
+              noaudio:
+                q: "Что значит «Por lo visto, nadie reconoció la voz»?"
+                options: "Похоже, никто не узнал голос. | Все узнали этот голос. | Никто ничего не видел."
+              skill: suponer_vocab
+      - write:
+          title: "Вставьте форму"
+          rule: none
+          format: "форма глагола"
+          items:
+            - q: "No contesta. (Estar) ___ en una reunión."
+              a: "Estará"
+              explain: "Догадка о настоящем."
+              skill: futuro_duda
+            - q: "Mi hermano no ha llegado. (perder) ___ el tren."
+              a: "Habrá perdido"
+              explain: "Догадка о прошлом."
+              skill: futuro_perfecto
+            - q: "Deben de (ser) ___ las ocho."
+              a: ser
+              explain: "После deber de — инфинитив."
+              skill: futuro_duda
+      - write:
+          title: "Скажите по-испански"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Она, наверное, ушла."
+              a: "Habrá salido | Se habrá ido | Ella habrá salido | Debe de haber salido | Ella se habrá ido"
+              explain: "Habrá + причастие."
+              skill: futuro_perfecto
+            - q: "Полагаю, ты прав."
+              a: "Supongo que tienes razón | Yo supongo que tienes razón"
+              explain: "Supongo que…"
+              skill: suponer_vocab
+      - build:
+          title: "Соберите фразу"
+          skill: delito
+          rule: none
+          items:
+            - es: "La policía detuvo a dos hombres en el puerto."
+              ru: "Полиция задержала двух мужчин в порту."
+              extra: ["huyó"]
+    quiz:
+      - q: "La persona que roba es un ___."
+        options: "ladrón | juez | testigo"
+        explain: "Вор — ladrón."
+        skill: delito
+      - q: "¿Quién ___ a estas horas? Voy a abrir."
+        options: "será | habrá sido | había sido"
+        explain: "Стучат сейчас: será."
+        skill: futuro_duda
+      - q: "«Soy inocente». Что он говорит?"
+        options: "Что не виноват. | Что сознаётся. | Что видел вора."
+        explain: "Inocente — невиновный."
+        skill: delito
+      - q: "¡Has ___! Eran exactamente cien."
+        options: "acertado | huido | encerrado"
+        explain: "Угадал — has acertado."
+        skill: suponer_vocab
+      - q: "El suelo está mojado: ___ por la noche."
+        options: "habrá llovido | lloverá | llueve"
+        explain: "Уже случилось."
+        skill: futuro_perfecto

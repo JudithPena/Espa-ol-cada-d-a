@@ -3,8 +3,8 @@
 Модуль умеет образовывать формы слов, которые нужны валидатору словаря:
 множественное число существительных, род и число прилагательных,
 спряжение глаголов в настоящем времени (включая отклоняющиеся),
-герундий и причастие, а для A2 — pretérito indefinido, pretérito imperfecto
-и утвердительный императив. Правила покрывают лексику курса; для редких
+герундий и причастие, для A2 — pretérito indefinido, pretérito imperfecto
+и утвердительный императив, для B1 — futuro, subjuntivo и местоимения, слитые с глаголом. Правила покрывают лексику курса; для редких
 исключений в словаре можно указать формы явно.
 """
 
@@ -85,29 +85,48 @@ VERBS: dict[str, dict] = {
     **{
         v: _v(stem="ie")
         for v in (
-            "querer pensar empezar comenzar cerrar entender perder preferir sentir "
-            "despertar sentar nevar merendar recomendar mentir divertir calentar"
+            "fregar querer pensar empezar comenzar cerrar entender perder preferir sentir "
+            "despertar sentar nevar merendar recomendar mentir divertir calentar "
+            "confesar negar acertar apretar atravesar encerrar enterrar helar temblar regar gobernar tropezar "
+            "tender defender atender encender extender descender convertir sugerir referir digerir herir hervir advertir"
         ).split()
     },
     # o > ue, u > ue
     **{
         v: _v(stem="ue")
         for v in (
-            "dormir costar contar encontrar recordar probar acostar llover doler "
-            "soñar mover almorzar jugar volar mostrar"
+            "soler sonar remover conmover promover dormir costar contar encontrar recordar probar acostar llover doler "
+            "soñar mover almorzar jugar volar mostrar "
+            "morder soltar colgar descolgar demostrar aprobar comprobar renovar forzar esforzar apostar tronar rodar"
         ).split()
     },
     "poder": _v(stem="ue", gerund="pudiendo"),
     "volver": _v(stem="ue", participle="vuelto"),
     "devolver": _v(stem="ue", participle="devuelto"),
+    "envolver": _v(stem="ue", participle="envuelto"),
+    "resolver": _v(stem="ue", participle="resuelto"),
+    "torcer": _v(stem="ue", yo="tuerzo"),
+    "cocer": _v(stem="ue", yo="cuezo"),
+    "oler": _v(present="huelo hueles huele olemos oléis huelen", stem="ue"),
+    "avergonzar": _v(present="avergüenzo avergüenzas avergüenza avergonzamos avergonzáis avergüenzan", stem="ue"),
     "morir": _v(stem="ue", participle="muerto"),
     # e > i
-    **{v: _v(stem="i") for v in "pedir repetir servir vestir".split()},
+    **{v: _v(stem="i") for v in "pedir repetir servir vestir despedir impedir medir competir reñir teñir".split()},
+    **{v: _v(stem="i", yo=yo) for v, yo in (("conseguir", "consigo"), ("perseguir", "persigo"), ("corregir", "corrijo"))},
+    # знак ударения в корне: envío, sitúo, reúno, prohíbo
+    **{v: _v(accent="i") for v in "enviar vaciar ampliar confiar fiar guiar esquiar enfriar variar".split()},
+    **{v: _v(accent="u") for v in "actuar continuar situar graduar evaluar".split()},
+    "reunir": _v(present="reúno reúnes reúne reunimos reunís reúnen"),
+    "prohibir": _v(present="prohíbo prohíbes prohíbe prohibimos prohibís prohíben"),
+    "caber": _v(yo="quepo"),
+    "valer": _v(yo="valgo"),
     # неправильные причастия
     "escribir": _v(participle="escrito"),
     "abrir": _v(participle="abierto"),
     "romper": _v(participle="roto"),
     "descubrir": _v(participle="descubierto"),
+    "cubrir": _v(participle="cubierto"),
+    "imprimir": _v(participle="impreso"),
 }
 
 _VERB_RE = re.compile(r"^[a-záéíóúñü]*(ar|er|ir|ír)(se)?$")  # * — чтобы «ir» тоже был глаголом
@@ -208,9 +227,35 @@ def split_verb(infinitive: str) -> tuple[str, str, str, bool]:
     return base, conj, base[:-2], reflexive
 
 
+# Производные спрягаются как основной глагол: mantener → mantengo, mantuve, mantendré; suponer → supongo, supuse.
+_COMPOUND_ROOTS = ("tener", "poner", "venir", "hacer", "decir", "traer", "ducir")
+
+
+def compound_root(base: str) -> tuple[str, str] | None:
+    """mantener → («man», «tener»); introducir → («intro», «ducir»); сами tener, poner … — None."""
+    root = next((r for r in _COMPOUND_ROOTS if base.endswith(r) and base != r), None)
+    if root is None or base in VERBS and root != "ducir":
+        return None
+    return base[: -len(root)], root
+
+
 def verb_info(infinitive: str) -> dict:
-    base, _, _, _ = split_verb(infinitive)
-    return VERBS.get(base, {})
+    base, conj, stem, _ = split_verb(infinitive)
+    if base in VERBS:
+        return VERBS[base]
+    if (comp := compound_root(base)) and comp[1] != "ducir":
+        info = dict(VERBS[comp[1]])
+        return {k: comp[0] + v if k in ("yo", "participle") else v for k, v in info.items()}
+    if base.endswith("cer") or base.endswith("cir"):
+        # aparecer → aparezco, reducir → reduzco; vencer, convencer → venzo
+        return {"yo": base[:-3] + ("zco" if base[-4:-3] in tuple("aeiou") else "zo")}
+    if base.endswith(("ger", "gir")):
+        return {"yo": base[:-3] + "jo"}       # proteger → protejo
+    if base.endswith("guir"):
+        return {"yo": base[:-3] + "o"}        # distinguir → distingo
+    if base.endswith("uir"):                  # construir → construyo, construimos
+        return {"present": [stem + e for e in ("yo", "yes", "ye", "imos", "ís", "yen")]}
+    return {}
 
 
 def apply_stem_change(stem: str, change: str) -> str:
@@ -235,6 +280,8 @@ def present(infinitive: str, info: dict | None = None) -> list[str]:
     forms = []
     for person, ending in enumerate(ENDINGS[conj]):
         s = apply_stem_change(stem, change) if change and person in STEM_PERSONS else stem
+        if info.get("accent") and person in STEM_PERSONS:
+            s = s[:-1] + {"i": "í", "u": "ú"}[s[-1]]   # enviar → envío, situar → sitúo
         forms.append(s + ending)
     if info.get("yo"):
         forms[0] = info["yo"]
@@ -263,8 +310,8 @@ def gerund(infinitive: str, info: dict | None = None) -> str:
     _, conj, stem, _ = split_verb(infinitive)
     if conj == "ar":
         return stem + "ando"
-    if stem and stem[-1] in "aeiou":
-        return stem + "yendo"  # leer → leyendo
+    if stem and stem[-1] in "aeiou" and not stem.endswith(("gu", "qu")):
+        return stem + "yendo"  # leer → leyendo; но distinguir → distinguiendo
     change = info.get("stem")
     if conj == "ir" and change in ("ie", "i"):
         i = stem.rfind("e")
@@ -272,7 +319,7 @@ def gerund(infinitive: str, info: dict | None = None) -> str:
     elif conj == "ir" and change == "ue":
         i = stem.rfind("o")
         stem = stem[:i] + "u" + stem[i + 1:]  # dormir → durmiendo
-    return stem + "iendo"
+    return stem + ("endo" if stem.endswith("ñ") else "iendo")
 
 
 def participle(infinitive: str, info: dict | None = None) -> str:
@@ -322,13 +369,11 @@ IMPERFECT_FULL = {
 IMPERATIVE_TU = {
     "decir": "di", "hacer": "haz", "ir": "ve", "poner": "pon", "salir": "sal", "ser": "sé", "tener": "ten", "venir": "ven",
 }
-# Формы usted (настоящее сослагательного), которые не выводятся из формы yo.
-IMPERATIVE_USTED = {"ir": "vaya", "ser": "sea", "estar": "esté", "dar": "dé", "saber": "sepa", "haber": "haya", "ver": "vea"}
 
 
 def is_preterite_irregular(infinitive: str) -> bool:
     base = split_verb(infinitive)[0]
-    return base in PRETERITE_STEMS or base in PRETERITE_FULL
+    return base in PRETERITE_STEMS or base in PRETERITE_FULL or compound_root(base) is not None
 
 
 def _spell_e(stem: str) -> str:
@@ -361,9 +406,13 @@ def preterite(infinitive: str, info: dict | None = None) -> list[str]:
     base, conj, stem, _ = split_verb(infinitive)
     if base in PRETERITE_FULL:
         return list(PRETERITE_FULL[base])
-    if base in PRETERITE_STEMS:
-        st = PRETERITE_STEMS[base]
-        third = "hizo" if base == "hacer" else st + "o"
+    comp = compound_root(base)
+    if base in PRETERITE_STEMS or comp:
+        if base in PRETERITE_STEMS:
+            st = PRETERITE_STEMS[base]
+        else:
+            st = comp[0] + ("duj" if comp[1] == "ducir" else PRETERITE_STEMS[comp[1]])
+        third = st[:-1] + "zo" if base.endswith("hacer") else st + "o"
         plural3 = st + ("eron" if st.endswith("j") else "ieron")
         return [st + "e", st + "iste", third, st + "imos", st + "isteis", plural3]
     if base in ("reír", "sonreír", "freír"):
@@ -381,6 +430,8 @@ def preterite(infinitive: str, info: dict | None = None) -> list[str]:
                 s0 + ("ísteis" if strong else "isteis"), s0 + "yeron"]
     third = _third_stem(stem, conj, info.get("stem"))
     ends = PRETERITE_ENDINGS[conj]
+    if stem.endswith("ñ"):   # teñir → tiñó, tiñeron
+        return [stem + ends[0], stem + ends[1], third + "ó", stem + ends[3], stem + ends[4], third + "eron"]
     return [stem + ends[0], stem + ends[1], third + ends[2], stem + ends[3], stem + ends[4], third + ends[5]]
 
 
@@ -421,14 +472,88 @@ CONDITIONAL_STEMS = {"tener": "tendr", "poder": "podr", "querer": "querr", "sabe
 _CONDITIONAL_COMPOUNDS = ("poner", "tener", "venir", "hacer", "salir")
 
 
-def conditional(infinitive: str) -> list[str]:
-    """Шесть форм condicional simple: hablaría, comería, podría, tendría, oiría."""
+def future_stem(infinitive: str) -> str:
+    """Общая основа futuro и condicional: hablar-, tendr-, propondr-, oir-."""
     base = split_verb(infinitive)[0]
     stem = CONDITIONAL_STEMS.get(base)
     if stem is None:
         root = next((r for r in _CONDITIONAL_COMPOUNDS if base.endswith(r) and base != r), None)
         stem = base[: -len(root)] + CONDITIONAL_STEMS[root] if root else base.replace("ír", "ir")
-    return [stem + e for e in ("ía", "ías", "ía", "íamos", "íais", "ían")]
+    return stem
+
+
+def conditional(infinitive: str) -> list[str]:
+    """Шесть форм condicional simple: hablaría, comería, podría, tendría, oiría."""
+    return [future_stem(infinitive) + e for e in ("ía", "ías", "ía", "íamos", "íais", "ían")]
+
+
+# ---------------------------------------------------------------- B1: futuro, subjuntivo, слитные местоимения
+
+def future(infinitive: str) -> list[str]:
+    """Шесть форм futuro simple: hablaré, comerás, tendrá, haremos, diréis, podrán."""
+    return [future_stem(infinitive) + e for e in ("é", "ás", "á", "emos", "éis", "án")]
+
+
+SUBJUNCTIVE_FULL = {
+    "ser": "sea seas sea seamos seáis sean".split(), "ir": "vaya vayas vaya vayamos vayáis vayan".split(),
+    "estar": "esté estés esté estemos estéis estén".split(), "dar": "dé des dé demos deis den".split(),
+    "saber": "sepa sepas sepa sepamos sepáis sepan".split(), "haber": "haya hayas haya hayamos hayáis hayan".split(),
+    "ver": "vea veas vea veamos veáis vean".split(),
+    "reír": "ría rías ría riamos riais rían".split(), "sonreír": "sonría sonrías sonría sonriamos sonriais sonrían".split(),
+    "freír": "fría frías fría friamos friais frían".split(),
+}
+
+
+def subjunctive(infinitive: str, info: dict | None = None) -> list[str]:
+    """Шесть форм presente de subjuntivo: hable, comas, tenga, durmamos, pidáis, busquen."""
+    info = verb_info(infinitive) if info is None else info
+    base, conj, stem, _ = split_verb(infinitive)
+    if base in SUBJUNCTIVE_FULL:
+        return list(SUBJUNCTIVE_FULL[base])
+    yo = present(base, info)[0]
+    root = yo[:-1] if yo.endswith("o") else stem
+    if info.get("yo") and base not in ("torcer", "cocer"):
+        weak = root                                              # tengamos, conozcamos, sigamos
+    elif base == "oír" or base.endswith("uir") and info.get("present"):
+        weak = root                                              # oigamos, construyamos
+    else:
+        weak = _third_stem(stem, conj, info.get("stem"))         # pensemos, podamos; durmamos, pidamos
+        if base in ("torcer", "cocer"):
+            weak = stem[:-1] + "z"                               # torzamos
+    if conj == "ar":
+        strong_e, weak_e = _spell_e(root), _spell_e(weak)
+        if base == "avergonzar":
+            strong_e = "avergüenc"
+        return [strong_e + "e", strong_e + "es", strong_e + "e", weak_e + "emos", weak_e + "éis", strong_e + "en"]
+    return [root + "a", root + "as", root + "a", weak + "amos", weak + "áis", root + "an"]
+
+
+def imperfect_subjunctive(infinitive: str, info: dict | None = None) -> list[str]:
+    """Шесть форм imperfecto de subjuntivo на -ra: hablara, pudieras, fuera, viéramos."""
+    third = preterite(infinitive, info)[5][:-3]                  # hablaron → habla-, pudieron → pudie-
+    accented = third[:-1] + {"a": "á", "e": "é"}[third[-1]]
+    return [third + "ra", third + "ras", third + "ra", accented + "ramos", third + "rais", third + "ran"]
+
+
+def split_clitics(word: str) -> list[str]:
+    """Глагол без слитых местоимений и без знаков ударения: contarte → contar, dímelo → di, diciéndole → diciendo.
+
+    Возвращает все возможные разборы; годится ли разбор, решает тот, кто знает формы (форма должна быть
+    инфинитивом, герундием или утвердительным императивом пройденного глагола).
+    """
+    low, out = word.lower(), []
+    for tail in ("", "me", "te", "se", "nos", "os"):
+        for last in ("me", "te", "se", "nos", "os", "lo", "la", "los", "las", "le", "les"):
+            end = tail + last
+            if low.endswith(end) and len(low) - len(end) >= 2 and (not tail or last[0] == "l"):
+                verb = strip_accents(low[: -len(end)])
+                if verb not in out:
+                    out.append(verb)
+                if end in ("nos",) and verb + "s" not in out:
+                    out.append(verb + "s")                       # vámonos ← vamos
+                if end == "os" and verb[-1:] in "aei" and verb + "d" not in out:
+                    out.append(verb + "d")                       # levantaos ← levantad
+    return out
 
 
 def imperative(infinitive: str, info: dict | None = None) -> list[str]:
@@ -437,16 +562,9 @@ def imperative(infinitive: str, info: dict | None = None) -> list[str]:
     base, conj, stem, _ = split_verb(infinitive)
     pres = present(base, info)
     tu = IMPERATIVE_TU.get(base, pres[2])
-    if base in IMPERATIVE_USTED:
-        usted = IMPERATIVE_USTED[base]
-    else:
-        yo = pres[0]
-        root = yo[:-1] if yo.endswith("o") else stem
-        usted = (_spell_e(root) + "e") if conj == "ar" else root + "a"
-        if conj != "ar" and root.endswith("c") and not yo.endswith("zco"):
-            usted = root[:-1] + "za"   # vencer → venza
-        if conj != "ar" and root.endswith("gu"):
-            usted = root[:-1] + "a"    # seguir: sigo → siga
-    ustedes = {"dé": "den", "esté": "estén"}.get(usted, usted + "n")
+    if (comp := compound_root(base)) and comp[1] in ("tener", "poner", "venir"):
+        tu = comp[0] + {"tener": "tén", "poner": "pón", "venir": "vén"}[comp[1]]   # mantén, propón
+    subj = subjunctive(base, info)
+    usted, ustedes = subj[2], subj[5]
     vosotros = base[:-1] + "d"
     return [tu, usted, vosotros, ustedes]

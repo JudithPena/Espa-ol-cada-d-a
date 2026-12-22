@@ -1,0 +1,2425 @@
+id: que_te_mejores
+number: 49
+level: B1
+title: "¡Que te mejores! — травмы и пожелания"
+goals:
+  - "рассказать врачу, что случилось и что болит"
+  - "пожелать выздороветь, повеселиться, удачи — и ответить на пожелание"
+  - "понять назначения врача"
+  - "говорить о форме, питании и здоровых привычках"
+
+# План B1, тема 49: presente de subjuntivo правильных глаголов и haya, sea, esté, vaya (B1-7); пожелания que… и ojalá (B1-9).
+# Сюжет: Ана поскользнулась и попала в травмопункт; вся компания шлёт пожелания.
+# Карта экранов: docs/site_slide_maps/49_que_te_mejores.md
+lessons:
+  - id: caida
+    kind: dialogue
+    title: "Me he torcido el pie"
+    goal: "понять, что случилось с Аной"
+    version: 2
+    unlocks: [subjunctive]
+    allow: [doctora, doctor, hielo, aplaudieron, "aplaudió", elegante, respiro, cuidado, digas]
+    vocab:
+      - "🧊 resbalarse [рэсбала́рсэ] — поскользнуться {forms: [me resbalé, me he resbalado, resbalarme, resbalarse]} :: Me resbalé en el hielo. — Я поскользнулся на льду."
+      - "🦶 torcerse [торθэ́рсэ] — подвернуть, вывихнуть {forms: [me he torcido, se torció], note: \"Чередование: me tuerzo, te tuerces.\"} :: Me he torcido el pie. — Я подвернул ногу."
+      - "🏥 ir a Urgencias [ир а урхэ́нθьяс] — поехать в травмопункт, в неотложку {forms: [fuimos a Urgencias, vamos a Urgencias]} :: Fuimos a Urgencias a las tres. — Мы поехали в травмопункт в три часа."
+      - "📉 la caída [каи́да] — падение :: Fue una caída tonta. — Это было глупое падение."
+    blocks:
+      - "Декабрь, первый лёд. Ана шла на работу и смотрела в телефон. Ступенька смотрела на Ану. Послушайте разговор."
+      - dialogue:
+          id: hielo
+          hidden: true
+          lines:
+            - "Irina: Ana, ¿dónde estás? La reunión ha empezado. | Ана, ты где? Собрание началось."
+            - "Ana: Estoy en Urgencias. Me he resbalado en el hielo. | Я в травмопункте. Поскользнулась на льду."
+            - "Irina: ¡No me digas! ¿Te has roto algo? | Да ты что! Что-нибудь сломала?"
+            - "Ana: No lo sé. Creo que me he torcido el pie. Está como una pelota. | Не знаю. Кажется, подвернула ногу. Она как мяч."
+            - "Irina: ¿Y cómo fue la caída? | А как ты упала?"
+            - "Ana: Muy elegante. Había veinte personas en la parada y todas aplaudieron. | Очень элегантно. На остановке было человек двадцать, и все захлопали."
+            - "Irina: ¡Pobre! ¿Te duele mucho? | Бедная! Сильно болит?"
+            - "Ana: Solo cuando respiro. Espera, me llaman. | Только когда дышу. Подожди, меня вызывают."
+            - "Irina: ¡Que te mejores! ¡Y que tengas suerte con el médico! | Поправляйся! И удачи с врачом!"
+      - choose:
+          title: "Что случилось с Аной?"
+          source: hielo
+          items:
+            - q: "¿Por qué no está Ana en la reunión?"
+              options: "Está en el hospital. | Está en la parada. | Está de vacaciones."
+              explain: "Está como una pelota… Espera, me llaman."
+            - q: "¿Qué le duele?"
+              options: "El pie. | La mano. | La cabeza."
+              explain: "Está como una pelota."
+            - q: "¿Qué hizo la gente de la parada?"
+              options: "Aplaudió. | Llamó al médico. | Se fue."
+              explain: "Había veinte personas en la parada y todas aplaudieron."
+      - learn: [resbalarse, torcerse, "ir a Urgencias", "la caída"]
+      - match:
+          title: "Соедините пары"
+          free: true
+          rule: none
+          pairs: ["resbalarse — поскользнуться", "torcerse — подвернуть, вывихнуть", "ir a Urgencias — поехать в травмопункт, в неотложку", "la caída — падение"]
+      - text:
+          id: notice
+          slide: new
+          text: "_¡Que te mejores!_ вы говорите с первых тем. Ирина добавила: _¡Que **tengas** suerte!_ Это не «имеешь», а «чтобы имела»: пожелание. У таких форм своё имя — **subjuntivo**. Эта тема о них."
+      - choose:
+          title: "Факт или пожелание?"
+          free: true
+          rule: notice
+          items:
+            - q: "Tienes suerte."
+              options: "Факт: тебе везёт. | Пожелание: удачи тебе."
+              explain: "Tienes — обычное настоящее."
+            - q: "¡Que tengas suerte!"
+              options: "Пожелание: удачи тебе. | Факт: тебе везёт."
+              explain: "Que + tengas."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Я ношу ботинки, чтобы не поскользнуться. Llevo botas para no ___."
+              a: resbalarme
+              format: "одно слово"
+              explain: "Llevo botas para no resbalarme. — Я ношу ботинки, чтобы не поскользнуться."
+            - q: "Он вывихнул руку, играя в теннис. ___ la mano jugando al tenis."
+              a: "Se torció"
+              format: "выражение: 2 слова"
+              explain: "Se torció la mano jugando al tenis. — Он вывихнул руку, играя в теннис."
+            - q: "Он ушибся при падении. Se hizo daño en la ___."
+              a: "caída"
+              format: "одно слово"
+              explain: "Se hizo daño en la caída. — Он ушибся при падении."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Fuimos a Urgencias a las tres."
+              options: "Мы поехали в травмопункт в три часа. | Мы вышли из больницы в три. | В три нам позвонили из больницы."
+              explain: "Fuimos a Urgencias a las tres. — Мы поехали в травмопункт в три часа."
+              noaudio:
+                q: "Что значит «Fuimos a Urgencias a las tres»?"
+                options: "Мы поехали в травмопункт в три часа. | Мы вышли из больницы в три. | В три нам позвонили из больницы."
+            - say: "Se hizo daño en la caída."
+              options: "Он ушибся при падении. | После падения он сразу встал. | Он боится упасть."
+              explain: "Se hizo daño en la caída. — Он ушибся при падении."
+              noaudio:
+                q: "Что значит «Se hizo daño en la caída»?"
+                options: "Он ушибся при падении. | После падения он сразу встал. | Он боится упасть."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Me he torcido el pie."
+              ru: "Я подвернул ногу."
+
+  - id: que_descanses
+    kind: grammar
+    title: "¡Que descanses!"
+    goal: "пожелать что угодно одной моделью"
+    version: 2
+    allow: [aproveche, "lleguéis"]
+    vocab:
+      - "🎉 ¡que te diviertas! [кэ тэ дибье́ртас] — весело тебе провести время! {forms: [que te diviertas, que os divirtáis]} :: ¡Que te diviertas en la fiesta! — Повеселись на празднике!"
+      - "👋 ¡que te vaya bien! [кэ тэ ба́йа бьен] — всего хорошего!, удачи! {forms: [que te vaya bien, que le vaya bien]} :: Adiós, ¡que te vaya bien! — Пока, всего тебе хорошего!"
+    blocks:
+      - examples:
+          title: "Пожелания на каждый день"
+          items:
+            - "**¡Que descanses!** — Отдыхай хорошо! (на ночь)"
+            - "**¡Que comas bien!** — Хорошо тебе поесть!"
+            - "**¡Que tengas buen viaje!** — Хорошей поездки!"
+      - note:
+          id: modelo
+          text: "**Que** + глагол с «чужой» гласной: у **-ar** появляется **e** (_descans**as** → descans**es**_), у **-er** и **-ir** — **a** (_com**es** → com**as**_)."
+      - table:
+          id: formas
+          title: "Hablar, comer, vivir"
+          rows:
+            - [yo, "habl**e**, com**a**, viv**a**"]
+            - ["tú", "habl**es**, com**as**, viv**as**"]
+            - ["él, usted", "habl**e**, com**a**, viv**a**"]
+            - [nosotros, "habl**emos**, com**amos**, viv**amos**"]
+            - [vosotros, "habl**éis**, com**áis**, viv**áis**"]
+            - ["ellos, ustedes", "habl**en**, com**an**, viv**an**"]
+      - choose:
+          title: "Какая гласная?"
+          skill: que_deseo
+          rule: modelo
+          items:
+            - q: "¡Que ___ bien! (descansar, tú)"
+              options: "descanses | descansas | descanse yo"
+              explain: "Descansar → descanses."
+            - q: "¡Que ___ mucho! (vender, tú)"
+              options: "vendas | vendes | vende"
+              explain: "Vender → vendas."
+            - q: "¡Que ___ mil años! (vivir, usted)"
+              options: "viva | vive | vivo"
+              explain: "Vivir → viva."
+      - note:
+          id: base_yo
+          text: "Основу берут из формы **yo**: _tengo → **teng**as_, _salgo → **salg**a_, _conozco → **conozc**as_, _hago → **hag**as_. Поэтому «чудной» корень yo появляется сразу во всех лицах."
+      - write:
+          title: "Пожелайте"
+          skill: que_deseo
+          rule: base_yo
+          format: "одно слово"
+          items:
+            - q: "¡Que (tener, tú) ___ un buen día!"
+              a: tengas
+              explain: "Tengo → tengas."
+              mistakes:
+                tienes: "Tienes — факт. Пожелание — **tengas**."
+            - q: "¡Que (salir) ___ todo bien!"
+              a: salga
+              explain: "Salgo → salga."
+            - q: "¡Que (pasar, vosotros) ___ un buen fin de semana!"
+              a: "paséis"
+              explain: "Pasar → paséis."
+            - q: "¡Que (hacer) ___ sol!"
+              a: haga
+              explain: "Hago → haga."
+      - learn: ["¡que te diviertas!", "¡que te vaya bien!"]
+      - choose:
+          title: "Что пожелать?"
+          skill: que_deseo
+          rule: modelo
+          items:
+            - lines: ["Pablo: Me voy a la cama."]
+              q: "Пожелайте Пабло спокойного отдыха."
+              options: "¡Que descanses! | ¡Que te diviertas! | ¡Que aproveche!"
+              explain: "Перед сном — que descanses."
+            - lines: ["Irina: Esta noche voy a un concierto."]
+              q: "Пожелайте Ирине хорошо провести время."
+              options: "¡Que te diviertas! | ¡Que te mejores! | ¡Que descanses!"
+              explain: "Развлечение — que te diviertas."
+            - lines: ["Tom: Mañana empiezo a trabajar en otra ciudad."]
+              q: "Попрощайтесь с Томом."
+              options: "¡Que te vaya bien! | ¡Que aproveche! | ¡Que te mejores!"
+              explain: "Прощание — que te vaya bien."
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["¡que te diviertas! — весело тебе провести время!", "¡que te vaya bien! — всего хорошего!, удачи!"]
+      - build:
+          title: "Соберите фразу"
+          skill: que_deseo
+          rule: modelo
+          items:
+            - es: "¡Que tengas suerte en el examen!"
+              ru: "Удачи на экзамене!"
+              extra: [tienes]
+            - es: "¡Que lo paséis muy bien!"
+              ru: "Отлично вам провести время!"
+              extra: ["pasáis"]
+      - write:
+          title: "Пожелайте по-испански"
+          skill: que_deseo
+          rule: modelo
+          format: "фраза по-испански"
+          items:
+            - q: "Хорошей поездки! (на «ты»)"
+              a: "¡Que tengas buen viaje! | ¡Que tengas un buen viaje! | ¡Buen viaje!"
+              explain: "Que tengas buen viaje."
+              mistakes:
+                "¡que tienes buen viaje!": "После que в пожелании — **tengas**."
+            - q: "Удачи! (на «ты»)"
+              a: "¡Que tengas suerte! | ¡Que tengas mucha suerte! | ¡Suerte! | ¡Mucha suerte! | ¡Buena suerte!"
+              explain: "Que tengas suerte."
+      - choose:
+          title: "Послушайте"
+          skill: que_deseo
+          rule: modelo
+          items:
+            - say: "¡Que lleguéis bien!"
+              options: "Хорошо вам доехать! | Вы хорошо доехали! | Вы приехали рано!"
+              explain: "Que lleguéis — пожелание."
+              noaudio:
+                q: "Что значит «¡Que lleguéis bien!»?"
+                options: "Хорошо вам доехать! | Вы хорошо доехали! | Вы приехали рано!"
+
+  - id: vocab_sintomas
+    kind: vocab
+    title: "Tienes mala cara"
+    goal: "описать, как вы себя чувствуете"
+    version: 2
+    allow: [la, frente, frentes, nariz, narices, perfectamente, corriendo, suda, terrible, huelo]
+    vocab:
+      - "😷 tener mala cara [тэнэ́р ма́ла ка́ра] — плохо выглядеть {forms: [tienes buena cara, tienes mala cara, ten, tendría, tendríais, tendríamos, tendrían, tendrías, tened, tenemos, tenga, tengan, tengo, tenido, teniendo, tenéis, tenía, teníais, teníamos, tenían, tenías, tiene, tienen, tienes, tuve, tuvieron, tuvimos, tuviste, tuvisteis, tuvo], note: \"Речь о самочувствии, не о красоте.\"} :: Hoy tienes mala cara. — Ты сегодня плохо выглядишь."
+      - "👻 pálido/a [па́лидо, па́лида] — бледный :: Estás muy pálida, siéntate. — Ты очень бледная, сядь."
+      - "🎠 marearse [марэа́рсэ] — у кого кружится голова, укачивает {forms: [me mareo, te mareas]} :: Me mareo en los barcos. — Меня укачивает на кораблях."
+      - "🌀 el mareo [марэ́о] — головокружение, дурнота :: Tengo mareos por la mañana. — По утрам у меня кружится голова."
+      - "🤮 vomitar [бомита́р] — рвать, тошнить :: Ha vomitado dos veces. — Его дважды вырвало."
+      - "💧 el sudor [судо́р] — пот :: Tenía la camisa mojada de sudor. — Рубашка у него была мокрая от пота."
+      - "🥱 el cansancio [канса́нθьо] — усталость :: Es cansancio, no es gripe. — Это усталость, а не грипп."
+      - "🤧 el catarro [ката́рро] — простуда, насморк :: Tengo un catarro terrible. — У меня ужасная простуда."
+    blocks:
+      - "Пока Ана ждёт врача, рядом сидят люди с самыми разными лицами."
+      - learn: ["tener mala cara", "pálido/a", marearse, "el mareo"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "¡Qué bien! ___. — Как хорошо! Ты отлично выглядишь."
+              options: "Tienes buena cara | pálido | mareo"
+              explain: "tener mala cara — плохо выглядеть."
+            - q: "Se puso ___ de miedo. — Он побледнел от страха."
+              options: "pálido | mareo | Tienes buena cara"
+              explain: "pálido/a — бледный."
+            - q: "Si ___, abre la ventana. — Если закружится голова, открой окно."
+              options: "te mareas | pálido | mareo"
+              explain: "marearse — у кого кружится голова, укачивает."
+            - q: "El ___ pasó en cinco minutos. — Дурнота прошла за пять минут."
+              options: "mareo | Tienes buena cara | pálido"
+              explain: "el mareo — головокружение, дурнота."
+      - learn: [vomitar, "el sudor", "el cansancio", "el catarro"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["vomitar — рвать, тошнить", "el sudor — пот", "el cansancio — усталость", "el catarro — простуда, насморк"]
+      - reading:
+          id: sala
+          title: "La sala de espera"
+          text: |
+            A mi izquierda hay un chico muy **pálido**. Dice que **se marea** cuando ve sangre. Está aquí porque su novia se ha cortado un dedo. La novia está perfectamente. A mi derecha, una señora con un **catarro** enorme saluda a todos con la mano… y con la nariz.
+
+            Enfrente hay un hombre con la frente llena de **sudor**. «¿Tiene fiebre?», le pregunto. «No, es que he venido corriendo: mi coche está mal aparcado». Yo soy la única con un pie como una pelota. Todos me dicen: «**Tienes** muy **buena cara**».
+          translation: |
+            Слева от меня очень бледный парень. Говорит, ему становится дурно при виде крови. Он здесь, потому что его девушка порезала палец. Девушка в полном порядке. Справа сеньора с огромным насморком приветствует всех рукой… и носом.
+
+            Напротив мужчина со лбом, мокрым от пота. «У вас температура?» — спрашиваю. «Нет, просто я бежал: машина плохо припаркована». Только у меня нога как мяч. И все говорят мне: «Отлично выглядишь».
+      - table:
+          title: "Слова к тексту"
+          rows:
+            - ["la frente", "лоб"]
+            - ["la nariz", "нос"]
+            - [perfectamente, "отлично"]
+            - [corriendo, "бегом"]
+      - choose:
+          title: "Кто чем болен?"
+          source: sala
+          skill: sintomas_b1
+          items:
+            - q: "¿Por qué está pálido el chico?"
+              options: "Ha visto sangre. | Se ha cortado un dedo. | Tiene catarro."
+              explain: "Se marea cuando ve sangre."
+            - q: "¿Por qué suda el hombre de enfrente?"
+              options: "Ha corrido. | Tiene fiebre. | Hace calor."
+              explain: "He venido corriendo: mi coche está mal aparcado."
+            - q: "¿Quién necesita de verdad al médico?"
+              options: "Ana. | El chico pálido. | El hombre de enfrente."
+              explain: "Yo soy la única con un pie como una pelota."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Как хорошо! Ты отлично выглядишь. ¡Qué bien! ___."
+              a: "Tienes buena cara | Tienes muy buena cara"
+              format: "выражение: 3 слова"
+              explain: "¡Qué bien! Tienes buena cara. — Как хорошо! Ты отлично выглядишь."
+            - q: "Он побледнел от страха. Se puso ___ de miedo."
+              a: "pálido"
+              format: "одно слово"
+              explain: "Se puso pálido de miedo. — Он побледнел от страха."
+            - q: "Меня тошнит. Tengo ganas de ___."
+              a: vomitar
+              format: "одно слово"
+              explain: "Tengo ganas de vomitar. — Меня тошнит."
+            - q: "С этим насморком я не чувствую запахов. Con este ___ no huelo nada."
+              a: catarro
+              format: "одно слово"
+              explain: "Con este catarro no huelo nada. — С этим насморком я не чувствую запахов."
+      - write:
+          title: "Что с ним?"
+          free: true
+          skill: sintomas_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Ha trabajado doce horas: se duerme de ___."
+              a: cansancio
+              explain: "Усталость — el cansancio."
+            - q: "Está blanco como la leche: está muy ___."
+              a: "pálido"
+              explain: "Бледный — pálido."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Si te mareas, abre la ventana."
+              options: "Если закружится голова, открой окно. | Открой окно, здесь жарко. | Если укачало, выйди из машины."
+              explain: "Si te mareas, abre la ventana. — Если закружится голова, открой окно."
+              noaudio:
+                q: "Что значит «Si te mareas, abre la ventana»?"
+                options: "Если закружится голова, открой окно. | Открой окно, здесь жарко. | Если укачало, выйди из машины."
+            - say: "El sudor le caía por la cara."
+              options: "Пот тёк у него по лицу. | По лицу у него текли слёзы. | Он вытер пот со лба."
+              explain: "El sudor le caía por la cara. — Пот тёк у него по лицу."
+              noaudio:
+                q: "Что значит «El sudor le caía por la cara»?"
+                options: "Пот тёк у него по лицу. | По лицу у него текли слёзы. | Он вытер пот со лба."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Es cansancio, no es gripe."
+              ru: "Это усталость, а не грипп."
+
+  - id: ojala_sea
+    kind: grammar
+    title: "Ojalá no sea nada"
+    goal: "выразить надежду и пожелать себе и другим"
+    version: 2
+    allow: [plazas, la]
+    vocab:
+      - "🤞 ojalá [охала́] — хоть бы, дай бог {note: \"Можно и с que: ojalá que haga sol.\"} :: ¡Ojalá haga sol mañana! — Хоть бы завтра было солнце!"
+      - "💝 desear [дэсэа́р] — желать :: Te deseo mucha suerte. — Желаю тебе большой удачи."
+    blocks:
+      - "Врач ушёл смотреть снимок. Ана шепчет: «Ojalá…»"
+      - learn: ["ojalá", desear]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["ojalá — хоть бы, дай бог", "desear — желать"]
+      - examples:
+          title: "Надежды Аны"
+          items:
+            - "**Ojalá sea** un golpe y nada más. — Хоть бы просто ушиб."
+            - "**Ojalá haya** ascensor. — Хоть бы был лифт."
+            - "**Ojalá esté** libre el médico. — Хоть бы врач был свободен."
+            - "**Ojalá** me **vaya** pronto a casa. — Хоть бы скорее домой."
+      - table:
+          id: seis
+          slide: new
+          title: "Шесть глаголов со своей основой"
+          rows:
+            - [ser, "**sea**, seas, sea, seamos, seáis, sean"]
+            - [estar, "**esté**, estés, esté, estemos, estéis, estén"]
+            - [ir, "**vaya**, vayas, vaya, vayamos, vayáis, vayan"]
+            - [haber, "**haya**, hayas, haya, hayamos, hayáis, hayan"]
+            - [saber, "**sepa**, sepas, sepa, sepamos, sepáis, sepan"]
+            - [dar, "**dé**, des, dé, demos, deis, den"]
+      - note:
+          id: hay_haya
+          text: "_Hay_ → _ojalá **haya**_: «хоть бы был, были». Одна форма и для одного предмета, и для многих: _ojalá **haya** plazas_."
+      - write:
+          title: "Поставьте нужную форму"
+          skill: ojala
+          rule: seis
+          format: "одно слово"
+          items:
+            - q: "Ojalá (ser) ___ una broma."
+              a: sea
+              explain: "Ser → sea."
+            - q: "Ojalá (haber) ___ entradas para el sábado."
+              a: haya
+              explain: "Hay → haya."
+            - q: "Ojalá (estar, ellos) ___ en casa."
+              a: "estén"
+              explain: "Estar → estén."
+            - q: "Ojalá la profesora no lo (saber) ___."
+              a: sepa
+              explain: "Saber → sepa."
+      - choose:
+          title: "Выберите форму"
+          skill: ojala
+          rule: seis
+          items:
+            - q: "Ojalá mañana no ___ frío."
+              options: "haga | hace | hará"
+              explain: "После ojalá — subjuntivo."
+            - q: "Ojalá te ___ el trabajo."
+              options: "den | dan | darán"
+              explain: "Dar → den."
+            - q: "Ojalá ___ pronto."
+              options: "vuelvas | vuelves | volverás"
+              explain: "Volver → vuelvas."
+      - choose:
+          title: "Послушайте"
+          skill: ojala
+          rule: seis
+          items:
+            - say: "Ojalá no haya nadie en la consulta."
+              options: "Хоть бы в кабинете никого не было. | В кабинете никого нет. | Хоть бы врач пришёл."
+              explain: "No haya nadie — «чтобы никого не было»."
+              noaudio:
+                q: "Что значит «Ojalá no haya nadie en la consulta»?"
+                options: "Хоть бы в кабинете никого не было. | В кабинете никого нет. | Хоть бы врач пришёл."
+            - say: "Ojalá se vaya la niebla."
+              options: "Хоть бы туман рассеялся. | Туман уже рассеялся. | Опять пришёл туман."
+              explain: "Irse → se vaya."
+              noaudio:
+                q: "Что значит «Ojalá se vaya la niebla»?"
+                options: "Хоть бы туман рассеялся. | Туман уже рассеялся. | Опять пришёл туман."
+      - build:
+          title: "Соберите фразу"
+          skill: ojala
+          rule: seis
+          items:
+            - es: "Ojalá haya una farmacia cerca."
+              ru: "Хоть бы рядом была аптека."
+              extra: [hay]
+            - es: "Ojalá no sea demasiado tarde."
+              ru: "Хоть бы не было слишком поздно."
+              extra: [es]
+      - write:
+          title: "По-испански"
+          skill: ojala
+          rule: seis
+          format: "фраза по-испански"
+          items:
+            - q: "Хоть бы завтра было солнце!"
+              a: "¡Ojalá haga sol mañana! | ¡Ojalá mañana haga sol! | ¡Ojalá que haga sol mañana! | ¡Ojalá que mañana haga sol!"
+              explain: "Ojalá + haga."
+            - q: "Хоть бы это была шутка!"
+              a: "¡Ojalá sea una broma! | ¡Ojalá que sea una broma!"
+              explain: "Ojalá + sea."
+      - compose:
+          title: "Три надежды"
+          skill: [ojala, que_deseo]
+          rule: seis
+          items:
+            - q: "Напишите три надежды или пожелания на эту неделю: себе, другу и коллегам."
+              format: "Ojalá… ¡Que…!"
+              words: [6, 45]
+              sentences: 3
+              checks:
+                - label: "ojalá"
+                  any: ["ojalá"]
+                - label: "форма subjuntivo"
+                  re: "\\b(sea|sean|haya|este|esten|estes|vaya|vayan|haga|tenga|tengas|tengan|salga|pase|paseis|gane|den|llegue|llueva|encuentre|encuentres|duerma|duermas|descanses|descansen|apruebes|apruebe|venga|vuelva|termine|funcione)\\b"
+              sample: "Ojalá haga sol el sábado. Ojalá mi amiga encuentre trabajo. A mis compañeros: ¡que tengáis una semana tranquila y que nadie llame a las ocho de la mañana!"
+              sample_ru: "Хоть бы в субботу было солнце. Хоть бы подруга нашла работу. Коллегам: спокойной вам недели, и пусть никто не звонит в восемь утра!"
+
+  - id: escucha_sintomas
+    kind: practice
+    supplemental: true
+    title: "На слух · В приёмном покое"
+    goal: "узнать на слух слова о самочувствии"
+    version: 2
+    allow: [la, huelo, el, a, de, en, con, "caída", los]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Llevo botas para no resbalarme."
+              options: "Я ношу ботинки, чтобы не поскользнуться. | Он вывихнул руку, играя в теннис. | Если сильно болит, тебе надо в травмопункт."
+              explain: "Llevo botas para no resbalarme. — Я ношу ботинки, чтобы не поскользнуться."
+              noaudio:
+                q: "Что значит «Llevo botas para no resbalarme»?"
+                options: "Я ношу ботинки, чтобы не поскользнуться. | Он вывихнул руку, играя в теннис. | Если сильно болит, тебе надо в травмопункт."
+            - say: "Se torció la mano jugando al tenis."
+              options: "Он вывихнул руку, играя в теннис. | Дурнота прошла за пять минут. | Как хорошо! Ты отлично выглядишь."
+              explain: "Se torció la mano jugando al tenis. — Он вывихнул руку, играя в теннис."
+              noaudio:
+                q: "Что значит «Se torció la mano jugando al tenis»?"
+                options: "Он вывихнул руку, играя в теннис. | Дурнота прошла за пять минут. | Как хорошо! Ты отлично выглядишь."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "El sudor le caía por la cara."
+              q: "El ___ le caía por la cara."
+              a: sudor
+              format: "одно слово"
+              noaudio:
+                q: "Пот тёк у него по лицу. El ___ le caía por la cara."
+                a: sudor
+                format: "одно слово"
+              explain: "El sudor le caía por la cara. — Пот тёк у него по лицу."
+            - say: "Tengo ganas de vomitar."
+              q: "Tengo ganas de ___."
+              a: vomitar
+              format: "одно слово"
+              noaudio:
+                q: "Меня тошнит. Tengo ganas de ___."
+                a: vomitar
+                format: "одно слово"
+              explain: "Tengo ganas de vomitar. — Меня тошнит."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "Si te mareas, abre la ventana."
+              q: "Какое слово прозвучало?"
+              options: "te mareas | Se torció | sudor"
+              noaudio:
+                q: "Если закружится голова, открой окно. Si ___, abre la ventana."
+                options: "te mareas | Se torció | sudor"
+              explain: "Si te mareas, abre la ventana. — Если закружится голова, открой окно."
+            - say: "Si te duele mucho, tienes que ir a Urgencias."
+              q: "Какое слово прозвучало?"
+              options: "ir a Urgencias | Tienes buena cara | cansancio"
+              noaudio:
+                q: "Если сильно болит, тебе надо в травмопункт. Si te duele mucho, tienes que ___."
+                options: "ir a Urgencias | Tienes buena cara | cansancio"
+              explain: "Si te duele mucho, tienes que ir a Urgencias. — Если сильно болит, тебе надо в травмопункт."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Se durmió de cansancio."
+              options: "Он уснул от усталости. | Пот тёк у него по лицу. | Он побледнел от страха."
+              explain: "Se durmió de cansancio. — Он уснул от усталости."
+              noaudio:
+                q: "Что значит «Se durmió de cansancio»?"
+                options: "Он уснул от усталости. | Пот тёк у него по лицу. | Он побледнел от страха."
+            - say: "Con este catarro no huelo nada."
+              options: "С этим насморком я не чувствую запахов. | Если закружится голова, открой окно. | Я ношу ботинки, чтобы не поскользнуться."
+              explain: "Con este catarro no huelo nada. — С этим насморком я не чувствую запахов."
+              noaudio:
+                q: "Что значит «Con este catarro no huelo nada»?"
+                options: "С этим насморком я не чувствую запахов. | Если закружится голова, открой окно. | Я ношу ботинки, чтобы не поскользнуться."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "¡Qué bien! Tienes buena cara."
+              q: "¡Qué bien! ___."
+              a: "Tienes buena cara"
+              format: "выражение: 3 слова"
+              noaudio:
+                q: "Как хорошо! Ты отлично выглядишь. ¡Qué bien! ___."
+                a: "Tienes buena cara | Tienes muy buena cara"
+                format: "выражение: 3 слова"
+              explain: "¡Qué bien! Tienes buena cara. — Как хорошо! Ты отлично выглядишь."
+            - say: "Se puso pálido de miedo."
+              q: "Se puso ___ de miedo."
+              a: "pálido"
+              format: "одно слово"
+              noaudio:
+                q: "Он побледнел от страха. Se puso ___ de miedo."
+                a: "pálido"
+                format: "одно слово"
+              explain: "Se puso pálido de miedo. — Он побледнел от страха."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Fue una caída tonta."
+              a: "Fue una caída tonta"
+              explain: "Fue una caída tonta. — Это было глупое падение."
+              noaudio:
+                q: "Напишите по-испански: «Это было глупое падение»."
+                a: "Fue una caída tonta"
+            - say: "Me mareo en los barcos."
+              a: "Me mareo en los barcos"
+              explain: "Me mareo en los barcos. — Меня укачивает на кораблях."
+              noaudio:
+                q: "Напишите по-испански: «Меня укачивает на кораблях»."
+                a: "Me mareo en los barcos"
+
+  - id: vocab_urgencias
+    kind: vocab
+    title: "¿Es grave?"
+    goal: "понять, что говорит врач о травме"
+    version: 2
+    allow: [ay, "ahí", "esquí", tabaco, "causó", "operación", esquiando, despierta, bromear, doctora, la]
+    vocab:
+      - "👩‍⚕️ el especialista / la especialista [эспэθьяли́ста, эспэθьяли́ста] — специалист :: Tiene que verlo un especialista. — Его должен осмотреть специалист."
+      - "🩻 hacer una radiografía [аθэ́р у́на радьографи́а] — сделать рентген {forms: [hicieron una radiografía, hacer una radiografía, hace, haced, hacemos, hacen, haces, haciendo, hacéis, hacía, hacíais, hacíamos, hacían, hacías, haga, hagan, hago, haría, haríais, haríamos, harían, harías, haz, hecho, hice, hicieron, hicimos, hiciste, hicisteis, hizo]} :: Le van a hacer una radiografía. — Вам сделают рентген."
+      - "🍖 la costilla [кости́йа] — ребро :: Se ha roto una costilla. — Он сломал ребро."
+      - "👍 el pulgar [пульга́р] — большой палец :: Me he cortado el pulgar. — Я порезал большой палец."
+      - "🩸 sangrar [сангра́р] — кровоточить :: Te sangra la nariz. — У тебя идёт кровь из носа."
+      - "🤕 lesionarse [лесьона́рсэ] — получить травму {forms: [se ha lesionado, se lesionó]} :: El portero se ha lesionado. — Вратарь получил травму."
+      - "💥 el daño [да́ньо] — вред, ущерб :: La tormenta causó muchos daños. — Гроза причинила большой ущерб."
+      - "🚨 grave [гра́бэ] — тяжёлый, серьёзный :: No es nada grave. — Ничего серьёзного."
+    blocks:
+      - "Ану наконец пригласили в кабинет. На стене скелет в новогодней шапке."
+      - learn: ["el especialista / la especialista", "hacer una radiografía", "la costilla", "el pulgar"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["el especialista / la especialista — специалист", "hacer una radiografía — сделать рентген", "la costilla — ребро", "el pulgar — большой палец"]
+      - learn: [sangrar, lesionarse, "el daño", grave]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "La herida ya no ___. — Рана больше не кровоточит."
+              options: "sangra | Se lesionó | hicieron una radiografía"
+              explain: "sangrar — кровоточить."
+            - q: "___ el primer día de esquí. — Он травмировался в первый же день на лыжах."
+              options: "Se lesionó | sangra | pulgar"
+              explain: "lesionarse — получить травму."
+            - q: "El tabaco hace mucho ___. — Табак очень вреден."
+              options: "daño | costillas | pulgar"
+              explain: "el daño — вред, ущерб."
+            - q: "Tuvo un accidente muy ___. — Он попал в очень тяжёлую аварию."
+              options: "grave | daño | pulgar"
+              explain: "grave — тяжёлый, серьёзный."
+      - dialogue:
+          id: consulta
+          title: "В кабинете"
+          lines:
+            - "Doctora: A ver ese pie. ¿Le duele aquí? | Покажите ногу. Здесь больно?"
+            - "Ana: ¡Ay! Sí, ahí. | Ай! Да, вот тут."
+            - "Doctora: ¿Y el pulgar? | А большой палец?"
+            - "Ana: ¿El pulgar? El pulgar es de la mano. | Большой палец? Он же на руке."
+            - "Doctora: Solo quería ver si estaba despierta. Vamos a hacer una radiografía. | Просто проверяла, не спите ли вы. Сделаем рентген."
+            - "Ana: ¿Es grave? | Это серьёзно?"
+            - "Doctora: No lo creo. Si no sangra y puede hablar, no es grave. | Не думаю. Если крови нет и вы можете говорить, ничего серьёзного."
+            - "Ana: ¿Usted es especialista en huesos? | Вы специалист по костям?"
+            - "Doctora: Sí. Y también me caí ayer, en la misma parada. | Да. И я тоже вчера упала, на той же остановке."
+      - choose:
+          title: "Что сказала врач?"
+          source: consulta
+          skill: urgencias_vocab
+          items:
+            - q: "¿Para qué preguntó por el pulgar?"
+              options: "Para bromear. | Porque estaba roto. | Porque sangraba."
+              explain: "Solo quería ver si estaba despierta — врач шутит."
+            - q: "¿Qué le van a hacer a Ana?"
+              options: "Una radiografía. | Una operación. | Nada."
+              explain: "Vamos a hacer una radiografía."
+            - q: "¿Qué le pasó a la doctora?"
+              options: "Se cayó en el mismo sitio. | Se lesionó esquiando. | Perdió el autobús."
+              explain: "Me caí ayer, en la misma parada."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Она специалист по костям. Es ___ en huesos."
+              a: especialista
+              format: "одно слово"
+              explain: "Es especialista en huesos. — Она специалист по костям."
+            - q: "У меня болят рёбра, когда смеюсь. Me duelen las ___ al reír."
+              a: costillas
+              format: "одно слово"
+              explain: "Me duelen las costillas al reír. — У меня болят рёбра, когда смеюсь."
+            - q: "Он поднял большой палец: всё в порядке. Levantó el ___: todo iba bien."
+              a: pulgar
+              format: "одно слово"
+              explain: "Levantó el pulgar: todo iba bien. — Он поднял большой палец: всё в порядке."
+            - q: "Рана больше не кровоточит. La herida ya no ___."
+              a: sangra
+              format: "одно слово"
+              explain: "La herida ya no sangra. — Рана больше не кровоточит."
+      - write:
+          title: "Скажите врачу"
+          free: true
+          skill: urgencias_vocab
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Me he cortado y la herida ___ mucho."
+              a: sangra
+              explain: "Кровоточит — sangra."
+            - q: "¿Es algo ___, doctora?"
+              a: grave
+              explain: "Серьёзно — grave."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "El portero se ha lesionado."
+              options: "Вратарь получил травму. | Вратарь пропустил гол. | Вратарь вернулся после травмы."
+              explain: "El portero se ha lesionado. — Вратарь получил травму."
+              noaudio:
+                q: "Что значит «El portero se ha lesionado»?"
+                options: "Вратарь получил травму. | Вратарь пропустил гол. | Вратарь вернулся после травмы."
+            - say: "La tormenta causó muchos daños."
+              options: "Гроза причинила большой ущерб. | Грозы не было, но ветер был сильный. | Гроза прошла без последствий."
+              explain: "La tormenta causó muchos daños. — Гроза причинила большой ущерб."
+              noaudio:
+                q: "Что значит «La tormenta causó muchos daños»?"
+                options: "Гроза причинила большой ущерб. | Грозы не было, но ветер был сильный. | Гроза прошла без последствий."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Tuvo un accidente muy grave."
+              ru: "Он попал в очень тяжёлую аварию."
+
+  - id: repaso_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · дым · деталь"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [la, el, a, de, barato, los]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "La lluvia golpea la ventana."
+              options: "Дождь бьёт в окно. | От проблем не убежишь. | Тостер сжигает хлеб."
+              explain: "La lluvia golpea la ventana. — Дождь бьёт в окно."
+              noaudio:
+                q: "Что значит «La lluvia golpea la ventana»?"
+                options: "Дождь бьёт в окно. | От проблем не убежишь. | Тостер сжигает хлеб."
+            - say: "Falta una pieza."
+              options: "Не хватает детали. | От проблем не убежишь. | Дождь бьёт в окно."
+              explain: "Falta una pieza. — Не хватает детали."
+              noaudio:
+                q: "Что значит «Falta una pieza»?"
+                options: "Не хватает детали. | От проблем не убежишь. | Дождь бьёт в окно."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "От проблем не убежишь. No puedes ___ de los problemas."
+              a: "huir | escapar"
+              format: "одно слово, начинается на «h…»"
+              explain: "No puedes huir de los problemas. — От проблем не убежишь."
+            - q: "Мастер ничего не нашёл. El ___ no encontró nada."
+              a: "técnico"
+              format: "одно слово, начинается на «t…»"
+              explain: "El técnico no encontró nada. — Мастер ничего не нашёл."
+            - q: "Из кухни идёт дым. Sale ___ de la cocina."
+              a: humo
+              format: "одно слово, начинается на «h…»"
+              explain: "Sale humo de la cocina. — Из кухни идёт дым."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "La tostadora quema el pan."
+              ru: "Тостер сжигает хлеб."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Мой сын боится темноты. Mi hijo tiene miedo a la ___."
+              a: oscuridad
+              format: "одно слово, начинается на «o…»"
+              explain: "Mi hijo tiene miedo a la oscuridad. — Мой сын боится темноты."
+            - q: "Этот стол сделал столяр. El ___ hizo esta mesa."
+              a: carpintero
+              format: "одно слово, начинается на «c…»"
+              explain: "El carpintero hizo esta mesa. — Этот стол сделал столяр."
+            - q: "Сантехник придёт в девять. El ___ llega a las nueve."
+              a: fontanero
+              format: "одно слово, начинается на «f…»"
+              explain: "El fontanero llega a las nueve. — Сантехник придёт в девять."
+            - q: "Дешёвое обходится дорого. Lo barato ___."
+              a: "sale caro"
+              format: "выражение: 2 слова, начинается на «s…»"
+              explain: "Lo barato sale caro. — Дешёвое обходится дорого."
+
+  - id: urgencias
+    kind: reading
+    title: "Una noche en Urgencias"
+    goal: "прочитать рассказ медсестры и понять, кому было плохо"
+    version: 2
+    allow: [el, "oído", "oídos", seguidas, efectivamente, la, piedra, piedras, profundamente, "empujó", vengan, conductor, hielo, "ahí"]
+    vocab:
+      - "🧟 tener mal aspecto [тэнэ́р маль аспэ́кто] — плохо выглядеть {forms: [tiene mal aspecto, tenía mal aspecto, tener mal aspecto, ten, tendría, tendríais, tendríamos, tendrían, tendrías, tened, tenemos, tenga, tengan, tengo, tenido, teniendo, tenéis, tenía, teníais, teníamos, tenían, tenías, tiene, tienen, tienes, tuve, tuvieron, tuvimos, tuviste, tuvisteis, tuvo], note: \"Говорят и о людях, и о вещах.\"} :: Esta herida tiene mal aspecto. — Эта рана плохо выглядит."
+      - "😵 estar inconsciente [эста́р инконсθье́нтэ] — быть без сознания {forms: [estaba inconsciente, estuvo inconsciente, estar inconsciente, estaba, estabais, estaban, estabas, estad, estado, estamos, estando, estaría, estaríais, estaríamos, estarían, estarías, estoy, estuve, estuvieron, estuvimos, estuviste, estuvisteis, estuvo, está, estábamos, estáis, están, estás, esté, estén]} :: El hombre estaba inconsciente. — Мужчина был без сознания."
+      - "⏱ inmediatamente [инмэдьятамэ́нтэ] — немедленно :: Llame inmediatamente a un médico. — Немедленно вызовите врача."
+      - "🙃 boca abajo [бо́ка аба́хо] — лицом вниз; вверх дном {note: \"Наоборот — boca arriba.\"} :: Duerme boca abajo. — Он спит на животе."
+    blocks:
+      - "Медсестра Нурия двадцать лет дежурит ночами. Под утро она рассказывает Ане одну из историй."
+      - learn: ["tener mal aspecto", "estar inconsciente", inmediatamente, "boca abajo"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs:
+            - "tener mal aspecto — плохо выглядеть"
+            - "estar inconsciente — быть без сознания"
+            - "inmediatamente — немедленно"
+            - "boca abajo — лицом вниз; вверх дном"
+      - reading:
+          id: nuria
+          title: "El hombre del sofá"
+          text: |
+            Una noche de enero, a las cuatro, sonó el teléfono. Una mujer muy nerviosa gritaba: «¡Vengan **inmediatamente**! Mi marido está en el sofá, **boca abajo**. No se mueve y no contesta. Creo que **está inconsciente**».
+
+            Fuimos a toda prisa: el médico, el conductor y yo. Subimos cinco pisos a pie. El hombre, efectivamente, estaba boca abajo y **tenía muy mal aspecto**: la cara blanca, la boca abierta, un calcetín en la mano. El médico lo tocó. Nada. Le habló al oído. Nada. Entonces preguntó en voz alta: «Señora, ¿quedan churros?».
+
+            El hombre abrió un ojo. «¿Hay churros?», dijo. No estaba inconsciente. Había trabajado dos noches seguidas y dormía como una piedra. Pero la historia no termina ahí. La señora se levantó para abrazarlo, se mareó y se cayó encima de la mesa. A ella sí la llevamos al hospital: se había roto una costilla.
+
+            Al día siguiente vino el marido con flores y con una bolsa enorme de churros para todos. En la nota ponía: «¡Que descansen ustedes también!».
+          translation: |
+            Январской ночью, в четыре часа, зазвонил телефон. Очень взволнованная женщина кричала: «Приезжайте немедленно! Мой муж лежит на диване лицом вниз. Не двигается и не отвечает. Кажется, он без сознания».
+
+            Мы помчались туда: врач, водитель и я. Поднялись пешком на пятый этаж. Мужчина и правда лежал лицом вниз и выглядел очень плохо: лицо белое, рот открыт, в руке носок. Врач потрогал его. Ничего. Сказал ему на ухо. Ничего. Тогда он громко спросил: «Сеньора, чуррос остались?»
+
+            Мужчина открыл один глаз. «Есть чуррос?» — сказал он. Он не был без сознания. Он отработал две ночи подряд и спал как убитый. Но на этом история не кончается. Сеньора встала, чтобы его обнять, у неё закружилась голова, и она упала на стол. Вот её мы и отвезли в больницу: она сломала ребро.
+
+            На следующий день пришёл муж с цветами и огромным пакетом чуррос на всех. В записке было написано: «Отдыхайте и вы!»
+      - table:
+          title: "Слова к рассказу"
+          rows:
+            - ["el oído", "ухо"]
+            - [seguidas, "подряд"]
+            - [efectivamente, "действительно"]
+            - ["la piedra", "камень"]
+      - choose:
+          title: "Что произошло на самом деле?"
+          source: nuria
+          skill: urgencias_vocab
+          items:
+            - q: "¿Por qué no contestaba el hombre?"
+              options: "Dormía profundamente. | Estaba enfermo. | Estaba enfadado con su mujer."
+              explain: "Había trabajado dos noches seguidas y dormía como una piedra."
+            - q: "¿Qué lo despertó?"
+              options: "La palabra «churros». | El teléfono. | Su mujer."
+              explain: "«Señora, ¿quedan churros?» — El hombre abrió un ojo."
+            - q: "¿A quién llevaron al hospital?"
+              options: "A la mujer. | Al hombre. | Al conductor."
+              explain: "A ella sí la llevamos al hospital."
+            - q: "¿Por qué se cayó la señora?"
+              options: "Se mareó. | Se resbaló en el hielo. | La empujó su marido."
+              explain: "Se levantó para abrazarlo, se mareó y se cayó."
+      - choose:
+          title: "Послушайте"
+          free: true
+          skill: que_deseo
+          rule: none
+          items:
+            - say: "¡Que descansen ustedes también!"
+              options: "Отдыхайте и вы! | Вы тоже отдыхаете! | Они тоже устали!"
+              explain: "Que descansen — пожелание."
+              noaudio:
+                q: "Что значит «¡Que descansen ustedes también!»?"
+                options: "Отдыхайте и вы! | Вы тоже отдыхаете! | Они тоже устали!"
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Рыба выглядела очень плохо. El pescado tenía muy mal ___."
+              a: aspecto
+              format: "одно слово"
+              explain: "El pescado tenía muy mal aspecto. — Рыба выглядела очень плохо."
+            - q: "Он был без сознания две минуты. ___ dos minutos."
+              a: "Estuvo inconsciente"
+              format: "выражение: 2 слова"
+              explain: "Estuvo inconsciente dos minutos. — Он был без сознания две минуты."
+            - q: "Врач пришёл немедленно. El médico llegó ___."
+              a: "inmediatamente | enseguida"
+              format: "одно слово"
+              explain: "El médico llegó inmediatamente. — Врач пришёл немедленно."
+            - q: "Стакан стоит вверх дном. El vaso está ___."
+              a: "boca abajo"
+              format: "выражение: 2 слова"
+              explain: "El vaso está boca abajo. — Стакан стоит вверх дном."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "El médico llegó inmediatamente."
+              ru: "Врач пришёл немедленно."
+
+  - id: vocab_tratamiento
+    kind: vocab
+    title: "Guarde cama tres días"
+    goal: "понять назначения врача"
+    version: 2
+    allow: [relajante, paciente, tenga, miel, curan, doctora, la, el]
+    vocab:
+      - "💊 el tratamiento [тратамье́нто] — лечение :: El tratamiento dura dos semanas. — Лечение длится две недели."
+      - "📝 recetar [рэθэта́р] — выписать (лекарство) :: Me ha recetado un jarabe. — Он выписал мне сироп."
+      - "🛌 guardar cama [гуарда́р ка́ма] — соблюдать постельный режим {forms: [guardar cama, guardó cama, guarde cama, guarda, guardaba, guardabais, guardaban, guardabas, guardad, guardado, guardamos, guardan, guardando, guardaron, guardaría, guardaríais, guardaríamos, guardarían, guardarías, guardas, guardaste, guardasteis, guarde, guarden, guardo, guardábamos, guardáis, guardé, guardó]} :: Tiene que guardar cama tres días. — Вам надо лежать три дня."
+      - "💆 el masaje [маса́хэ] — массаж :: Necesito un masaje de espalda. — Мне нужен массаж спины."
+      - "🏥 operar [опэра́р] — оперировать :: Lo operaron el martes. — Его прооперировали во вторник."
+      - "🍯 el remedio [рэмэ́дьо] — средство {note: \"No hay más remedio — «ничего не поделаешь».\"} :: Es un remedio de mi abuela. — Это бабушкино средство."
+      - "🕊 fuera de peligro [фуэ́ра дэ пэли́гро] — вне опасности {forms: [está fuera de peligro, fuera de peligro]} :: El paciente está fuera de peligro. — Пациент вне опасности."
+      - "📉 empeorar [эмпэора́р] — ухудшаться :: Si empeora, vuelva mañana. — Если станет хуже, приходите завтра."
+    blocks:
+      - "Перелома нет. Но врач пишет долго, и Ана начинает волноваться."
+      - learn: ["el tratamiento", recetar, "guardar cama", "el masaje"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "¿Es caro el ___? — Лечение дорогое?"
+              options: "tratamiento | masaje | Guardó cama"
+              explain: "el tratamiento — лечение."
+            - q: "¿Qué te ___ el médico? — Что тебе выписал врач?"
+              options: "recetó | masaje | Guardó cama"
+              explain: "recetar — выписать (лекарство)."
+            - q: "___ una semana. — Он неделю пролежал в постели."
+              options: "Guardó cama | recetó | masaje"
+              explain: "guardar cama — соблюдать постельный режим."
+            - q: "Me dieron un ___ relajante. — Мне сделали расслабляющий массаж."
+              options: "masaje | tratamiento | Guardó cama"
+              explain: "el masaje — массаж."
+      - learn: [operar, "el remedio", "fuera de peligro", empeorar]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["operar — оперировать", "el remedio — средство", "fuera de peligro — вне опасности", "empeorar — ухудшаться"]
+      - dialogue:
+          id: receta
+          title: "Назначения"
+          lines:
+            - "Doctora: Buenas noticias: no está roto. No hay que operar. | Хорошие новости: не сломано. Оперировать не надо."
+            - "Ana: ¡Menos mal! ¿Y el tratamiento? | Слава богу! А лечение?"
+            - "Doctora: Le receto una crema y tres días en casa. | Выписываю мазь и три дня дома."
+            - "Ana: ¿Tengo que guardar cama? | Мне надо лежать?"
+            - "Doctora: Cama, sofá… lo que tenga más cerca de la tele. | Кровать, диван… что ближе к телевизору."
+            - "Ana: ¿Y un masaje? | А массаж?"
+            - "Doctora: Dentro de una semana. Si empeora, me llama. | Через неделю. Если станет хуже, звоните."
+            - "Ana: Mi abuela tiene un remedio: patatas calientes en el pie. | У моей бабушки есть средство: горячая картошка на ногу."
+            - "Doctora: Funciona mejor con un huevo encima. En el plato, claro. | Лучше помогает с яйцом сверху. На тарелке, конечно."
+      - choose:
+          title: "Что назначили Ане?"
+          source: receta
+          skill: urgencias_vocab
+          items:
+            - q: "¿Qué tiene que hacer Ana?"
+              options: "Quedarse en casa tres días. | Operarse. | Andar mucho."
+              explain: "Le receto una crema y tres días en casa."
+            - q: "¿Cuándo puede recibir un masaje?"
+              options: "En una semana. | Hoy mismo. | Nunca."
+              explain: "Dentro de una semana."
+            - q: "¿Qué piensa la doctora de las patatas?"
+              options: "Que es mejor comerlas. | Que curan el pie. | Que son peligrosas."
+              explain: "«Funciona mejor con un huevo encima. En el plato, claro»."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Лечение дорогое? ¿Es caro el ___?"
+              a: tratamiento
+              format: "одно слово"
+              explain: "¿Es caro el tratamiento? — Лечение дорогое?"
+            - q: "Что тебе выписал врач? ¿Qué te ___ el médico?"
+              a: "recetó | ha recetado"
+              format: "одно слово"
+              explain: "¿Qué te recetó el médico? — Что тебе выписал врач?"
+            - q: "Операция не нужна. No hace falta ___."
+              a: operar
+              format: "одно слово"
+              explain: "No hace falta operar. — Операция не нужна."
+            - q: "Опасность миновала. Ya ___."
+              a: "está fuera de peligro | no hay peligro"
+              format: "выражение: 4 слова"
+              explain: "Ya está fuera de peligro. — Опасность миновала."
+      - choose:
+          title: "Совет врача или бабушки?"
+          free: true
+          skill: urgencias_vocab
+          rule: none
+          items:
+            - q: "Le he recetado una crema."
+              options: "Врач. | Бабушка."
+              explain: "Recetar — выписывать рецепт."
+            - q: "El mejor remedio es la miel."
+              options: "Бабушка. | Врач."
+              explain: "Remedio — домашнее средство."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Guardó cama una semana."
+              options: "Он неделю пролежал в постели. | Он неделю убирал комнату. | Кровать заказали неделю назад."
+              explain: "Guardó cama una semana. — Он неделю пролежал в постели."
+              noaudio:
+                q: "Что значит «Guardó cama una semana»?"
+                options: "Он неделю пролежал в постели. | Он неделю убирал комнату. | Кровать заказали неделю назад."
+            - say: "Si empeora, vuelva mañana."
+              options: "Если станет хуже, приходите завтра. | Если станет лучше, не приходите. | Завтра будет хуже, чем сегодня."
+              explain: "Si empeora, vuelva mañana. — Если станет хуже, приходите завтра."
+              noaudio:
+                q: "Что значит «Si empeora, vuelva mañana»?"
+                options: "Если станет хуже, приходите завтра. | Если станет лучше, не приходите. | Завтра будет хуже, чем сегодня."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "El mejor remedio es dormir."
+              ru: "Лучшее средство — сон."
+
+  - id: escucha_urgencias
+    kind: practice
+    supplemental: true
+    title: "На слух · Диагноз и лечение"
+    goal: "узнать на слух слова о травмах и назначениях"
+    version: 2
+    allow: [la, "esquí", tabaco, el, a, de, en]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Es especialista en huesos."
+              options: "Она специалист по костям. | Табак очень вреден. | Мне сделали рентген стопы."
+              explain: "Es especialista en huesos. — Она специалист по костям."
+              noaudio:
+                q: "Что значит «Es especialista en huesos»?"
+                options: "Она специалист по костям. | Табак очень вреден. | Мне сделали рентген стопы."
+            - say: "El tabaco hace mucho daño."
+              options: "Табак очень вреден. | Она специалист по костям. | Опасность миновала."
+              explain: "El tabaco hace mucho daño. — Табак очень вреден."
+              noaudio:
+                q: "Что значит «El tabaco hace mucho daño»?"
+                options: "Табак очень вреден. | Она специалист по костям. | Опасность миновала."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Levantó el pulgar: todo iba bien."
+              q: "Levantó el ___: todo iba bien."
+              a: pulgar
+              format: "одно слово"
+              noaudio:
+                q: "Он поднял большой палец: всё в порядке. Levantó el ___: todo iba bien."
+                a: pulgar
+                format: "одно слово"
+              explain: "Levantó el pulgar: todo iba bien. — Он поднял большой палец: всё в порядке."
+            - say: "Me duelen las costillas al reír."
+              q: "Me duelen las ___ al reír."
+              a: costillas
+              format: "одно слово"
+              noaudio:
+                q: "У меня болят рёбра, когда смеюсь. Me duelen las ___ al reír."
+                a: costillas
+                format: "одно слово"
+              explain: "Me duelen las costillas al reír. — У меня болят рёбра, когда смеюсь."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "Tuvo un accidente muy grave."
+              q: "Какое слово прозвучало?"
+              options: "grave | operar | daño"
+              noaudio:
+                q: "Он попал в очень тяжёлую аварию. Tuvo un accidente muy ___."
+                options: "grave | operar | daño"
+              explain: "Tuvo un accidente muy grave. — Он попал в очень тяжёлую аварию."
+            - say: "No hace falta operar."
+              q: "Какое слово прозвучало?"
+              options: "operar | daño | sangra"
+              noaudio:
+                q: "Операция не нужна. No hace falta ___."
+                options: "operar | daño | sangra"
+              explain: "No hace falta operar. — Операция не нужна."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Me hicieron una radiografía del pie."
+              options: "Мне сделали рентген стопы. | Рана больше не кровоточит. | Она специалист по костям."
+              explain: "Me hicieron una radiografía del pie. — Мне сделали рентген стопы."
+              noaudio:
+                q: "Что значит «Me hicieron una radiografía del pie»?"
+                options: "Мне сделали рентген стопы. | Рана больше не кровоточит. | Она специалист по костям."
+            - say: "Se lesionó el primer día de esquí."
+              options: "Он травмировался в первый же день на лыжах. | Мне сделали расслабляющий массаж. | Он попал в очень тяжёлую аварию."
+              explain: "Se lesionó el primer día de esquí. — Он травмировался в первый же день на лыжах."
+              noaudio:
+                q: "Что значит «Se lesionó el primer día de esquí»?"
+                options: "Он травмировался в первый же день на лыжах. | Мне сделали расслабляющий массаж. | Он попал в очень тяжёлую аварию."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "La herida ya no sangra."
+              q: "La herida ya no ___."
+              a: sangra
+              format: "одно слово"
+              noaudio:
+                q: "Рана больше не кровоточит. La herida ya no ___."
+                a: sangra
+                format: "одно слово"
+              explain: "La herida ya no sangra. — Рана больше не кровоточит."
+            - say: "El tiempo empeoró por la tarde."
+              q: "El tiempo ___ por la tarde."
+              a: "empeoró"
+              format: "одно слово"
+              noaudio:
+                q: "К вечеру погода ухудшилась. El tiempo ___ por la tarde."
+                a: "empeoró"
+                format: "одно слово"
+              explain: "El tiempo empeoró por la tarde. — К вечеру погода ухудшилась."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "No es nada grave."
+              a: "No es nada grave"
+              explain: "No es nada grave. — Ничего серьёзного."
+              noaudio:
+                q: "Напишите по-испански: «Ничего серьёзного»."
+                a: "No es nada grave"
+            - say: "Lo operaron el martes."
+              a: "Lo operaron el martes"
+              explain: "Lo operaron el martes. — Его прооперировали во вторник."
+              noaudio:
+                q: "Напишите по-испански: «Его прооперировали во вторник»."
+                a: "Lo operaron el martes"
+
+  - id: mensajes
+    kind: practice
+    title: "Doce mensajes nuevos"
+    goal: "ответить на пожелания и пожелать в ответ"
+    version: 2
+    allow: [el, informe, informes, blando, bravo, caerse, aproveche, caigas, maravilla, "mandéis", caiga, igualmente, la, a, de, en, con, "caída"]
+    blocks:
+      - "Ана лежит на диване. За час пришло двенадцать сообщений."
+      - reading:
+          id: movil
+          title: "El móvil de Ana"
+          text: |
+            **Mamá:** ¡Que te mejores, hija! Ojalá no te duela. **Diego:** ¡Que descanses! Y que veas muchas series. **Li:** ¡Que comas bien! Te llevo una sopa. **Jefe:** Ana, que te mejores. ¿Puedes enviarme el informe hoy?
+
+            **Pablo:** ¡Que te vaya bien con el pie! Yo también me he caído, pero de la silla. **Desconocido:** ¡Bravo! Yo estaba en la parada. Ojalá te caigas otra vez… en un sitio más blando.
+          translation: |
+            Мама: Поправляйся, дочка! Хоть бы не болело. Диего: Отдыхай! И смотри побольше сериалов. Ли: Кушай хорошо! Принесу тебе суп. Начальник: Ана, выздоравливай. Можешь прислать отчёт сегодня?
+
+            Пабло: Удачи с ногой! Я тоже упал, но со стула. Незнакомец: Браво! Я был на остановке. Надеюсь, в следующий раз ты упадёшь… на что-нибудь помягче.
+      - table:
+          title: "Слова к сообщениям"
+          rows:
+            - ["el informe", "отчёт"]
+            - [blando, "мягкий"]
+            - [bravo, "браво"]
+            - [caerse, "упасть"]
+      - choose:
+          title: "Кто что пожелал?"
+          source: movil
+          skill: que_deseo
+          items:
+            - q: "¿Quién va a traer comida?"
+              options: "Li. | Diego. | La madre."
+              explain: "¡Que comas bien! Te llevo una sopa."
+            - q: "¿Quién no piensa solo en la salud de Ana?"
+              options: "El jefe. | Pablo. | Diego."
+              explain: "¿Puedes enviarme el informe hoy?"
+            - q: "¿Cómo sabe el desconocido lo de la caída?"
+              options: "La vio. | Se lo dijo Pablo. | La leyó en el periódico."
+              explain: "Yo estaba en la parada."
+      - choose:
+          title: "Что ответить?"
+          free: true
+          skill: que_deseo
+          rule: none
+          items:
+            - lines: ["Madre: ¡Que te mejores, hija!"]
+              q: "Ответьте за Ану."
+              options: "Gracias, mamá. | Igualmente, mamá. | ¡Que te mejores tú!"
+              explain: "На пожелание больному отвечают «спасибо»."
+            - lines: ["Diego: ¡Que pases un buen fin de semana!"]
+              q: "Ответьте тем же."
+              options: "¡Igualmente! | ¡Que aproveche! | De nada."
+              explain: "Igualmente — «и тебе того же»."
+            - lines: ["Camarero: ¡Que aproveche!"]
+              q: "Ответьте официанту."
+              options: "Gracias. | Igualmente, que coma. | ¡Que descanses!"
+              explain: "Официанту — просто «спасибо»."
+      - write:
+          title: "Ответьте на сообщения"
+          free: true
+          skill: que_deseo
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Диего едет отдыхать. ¡Que lo (pasar, tú) ___ muy bien!"
+              a: pases
+              explain: "Pasar → pases."
+            - q: "Ли открывает ресторан. ¡Que (tener, tú) ___ muchos clientes!"
+              a: tengas
+              explain: "Tengo → tengas."
+            - q: "Пабло упал со стула. ¡Que no te (doler) ___ mucho!"
+              a: duela
+              explain: "Doler → duele → duela."
+            - q: "Начальник уходит в отпуск. ¡Que (descansar, usted) ___ mucho!"
+              a: descanse
+              explain: "Descansar → descanse."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          skill: que_deseo
+          rule: none
+          items:
+            - es: "¡Que no te duela nada mañana!"
+              ru: "Пусть завтра у тебя ничего не болит!"
+              extra: [duele]
+            - es: "¡Que veas muchas series buenas!"
+              ru: "Смотри побольше хороших сериалов!"
+              extra: [ves]
+      - compose:
+          title: "Ответ всем сразу"
+          free: true
+          skill: que_deseo
+          rule: none
+          items:
+            - q: "Ответьте друзьям за Ану одним сообщением: поблагодарите, скажите, как дела, и пожелайте что-нибудь в ответ."
+              format: "Gracias a todos… ¡Que…!"
+              words: [12, 60]
+              sentences: 3
+              checks:
+                - label: "благодарность"
+                  any: [gracias]
+                - label: "пожелание"
+                  re: "\\bque (\\w+ ){0,2}\\w*(es|as|eis|ais|en|an|e|a)\\b"
+                - label: "самочувствие"
+                  any: [mejor, bien, duele, pie, cansada]
+              sample: "¡Gracias a todos! El pie está mejor y la sopa de Li es una maravilla. Solo me duele cuando me río, así que no me mandéis más fotos de Pablo en el suelo. ¡Que paséis un buen fin de semana y que nadie se caiga!"
+              sample_ru: "Всем спасибо! Ноге лучше, а суп Ли — чудо. Болит, только когда смеюсь, так что не присылайте больше фото Пабло на полу. Хороших вам выходных, и пусть никто не падает!"
+
+  - id: repaso_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · кран · сбой"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [la, el, a, de, en, clavo, sistema]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "La policía registró toda la casa."
+              options: "Полиция обыскала весь дом. | Убийства никто не видел. | В конце концов вор сознался."
+              explain: "La policía registró toda la casa. — Полиция обыскала весь дом."
+              noaudio:
+                q: "Что значит «La policía registró toda la casa»?"
+                options: "Полиция обыскала весь дом. | Убийства никто не видел. | В конце концов вор сознался."
+            - say: "Al final el ladrón confesó."
+              options: "В конце концов вор сознался. | Кухонный кран плохо закрывается. | Сохрани квитанцию за свет."
+              explain: "Al final el ladrón confesó. — В конце концов вор сознался."
+              noaudio:
+                q: "Что значит «Al final el ladrón confesó»?"
+                options: "В конце концов вор сознался. | Кухонный кран плохо закрывается. | Сохрани квитанцию за свет."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Мы собираемся делать ремонт на кухне. Vamos a ___ en la cocina."
+              a: "hacer reformas"
+              format: "выражение: 2 слова, начинается на «h…»"
+              explain: "Vamos a hacer reformas en la cocina. — Мы собираемся делать ремонт на кухне."
+            - q: "Вероятный ответ — «нет». Una respuesta ___ es «no»."
+              a: "probable | posible"
+              format: "одно слово, начинается на «p…»"
+              explain: "Una respuesta probable es «no». — Вероятный ответ — «нет»."
+            - q: "Кухонный кран плохо закрывается. El ___ de la cocina no cierra bien."
+              a: grifo
+              format: "одно слово, начинается на «g…»"
+              explain: "El grifo de la cocina no cierra bien. — Кухонный кран плохо закрывается."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "El agua ha estropeado el suelo."
+              ru: "Вода испортила пол."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Сохрани квитанцию за свет. Guarda el ___ de la luz."
+              a: recibo
+              format: "одно слово, начинается на «r…»"
+              explain: "Guarda el recibo de la luz. — Сохрани квитанцию за свет."
+            - q: "Убийства никто не видел. Nadie vio el ___."
+              a: asesinato
+              format: "одно слово, начинается на «a…»"
+              explain: "Nadie vio el asesinato. — Убийства никто не видел."
+            - q: "Это сбой системы. Es un ___ del sistema."
+              a: fallo
+              format: "одно слово, начинается на «f…»"
+              explain: "Es un fallo del sistema. — Это сбой системы."
+            - q: "Картина висит на гвозде. El cuadro cuelga de un ___."
+              a: clavo
+              format: "одно слово, начинается на «c…»"
+              explain: "El cuadro cuelga de un clavo. — Картина висит на гвозде."
+
+  - id: vocab_cuerpo
+    kind: vocab
+    title: "Me pica el ojo"
+    goal: "объяснить аптекарю, что именно не так"
+    version: 2
+    allow: ["infusión", pastilla, "farmacéutica", oreja, respirar, efecto, la, el, "oído"]
+    vocab:
+      - "🩺 la tensión [тэнсьо́н] — давление :: Tengo la tensión alta. — У меня высокое давление."
+      - "⚡️ el ataque [ата́кэ] — приступ; атака :: Tuvo un ataque de tos. — У него был приступ кашля."
+      - "🍽 la digestión [дихэстьо́н] — пищеварение :: Esta infusión ayuda a la digestión. — Этот травяной чай помогает пищеварению."
+      - "🤧 alérgico/a a [але́рхико а] — с аллергией на {forms: [alérgica a, alérgico a, alérgico, alérgica]} :: Soy alérgica a los gatos. — У меня аллергия на кошек."
+      - "💊 tragar [трага́р] — глотать :: Me duele al tragar. — Мне больно глотать."
+      - "🌶 picar [пика́р] — щипать, чесаться; мелко резать :: Me pican los ojos. — У меня щиплет глаза."
+      - "👂 el oído [ои́до] — ухо (внутри); слух {note: \"La oreja — снаружи, el oído — внутри.\"} :: Me duele el oído. — У меня болит ухо."
+      - "⏱ inmediato/a [инмэдья́то, инмэдья́та] — немедленный, мгновенный :: El efecto es inmediato. — Эффект мгновенный."
+    blocks:
+      - "Диего пошёл в аптеку за мазью для Аны. В очереди каждый рассказывает о своём теле."
+      - learn: ["la tensión", "el ataque", "la digestión", "alérgico/a a"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["la tensión — давление", "el ataque — приступ; атака", "la digestión — пищеварение", "alérgico/a a — с аллергией на"]
+      - learn: [tragar, picar, "el oído", "inmediato/a"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "No puedo ___ esta pastilla. — Не могу проглотить эту таблетку."
+              options: "tragar | pica | ataque"
+              explain: "tragar — глотать."
+            - q: "Esta salsa ___ mucho. — Этот соус очень острый."
+              options: "pica | tragar | alérgico"
+              explain: "picar — щипать, чесаться; мелко резать."
+            - q: "Tiene muy buen ___ para la música. — У него отличный музыкальный слух."
+              options: "oído | ataque | tensión"
+              explain: "el oído — ухо (внутри); слух."
+            - q: "Necesito una respuesta ___. — Мне нужен немедленный ответ."
+              options: "inmediata | pica | ataque"
+              explain: "inmediato/a — немедленный, мгновенный."
+      - dialogue:
+          id: farmacia
+          title: "В аптеке"
+          lines:
+            - "Farmacéutica: ¿Qué desea? | Что вам?"
+            - "Diego: Una crema para el pie de mi hermana. | Мазь для ноги моей сестры."
+            - "Farmacéutica: ¿Es alérgica a algo? | У неё есть на что-нибудь аллергия?"
+            - "Diego: A los lunes. | На понедельники."
+            - "Farmacéutica: Para eso no tengo nada. ¿Y usted? Tiene los ojos rojos. | От этого ничего нет. А вы? У вас красные глаза."
+            - "Diego: Me pican desde ayer. Y me duele al tragar. | Щиплет со вчерашнего дня. И глотать больно."
+            - "Farmacéutica: ¿Le duele el oído? | Ухо болит?"
+            - "Diego: Ahora que lo dice, sí. | Раз уж вы сказали — да."
+            - "Farmacéutica: Entonces es un catarro. Este jarabe es inmediato: se duerme en cinco minutos. | Тогда это простуда. Сироп действует мгновенно: заснёте за пять минут."
+      - choose:
+          title: "Что у Диего?"
+          source: farmacia
+          skill: sintomas_b1
+          items:
+            - q: "¿Para quién es la crema?"
+              options: "Para Ana. | Para Diego. | Para la farmacéutica."
+              explain: "Una crema para el pie de mi hermana."
+            - q: "¿Qué le pasa a Diego?"
+              options: "Tiene un catarro. | Es alérgico a los gatos. | Tiene la tensión alta."
+              explain: "Entonces es un catarro."
+            - q: "¿Qué efecto tiene el jarabe?"
+              options: "Da sueño. | Quita el hambre. | Pica mucho."
+              explain: "Se duerme en cinco minutos."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Мне измерили давление. Me tomaron la ___."
+              a: "tensión"
+              format: "одно слово"
+              explain: "Me tomaron la tensión. — Мне измерили давление."
+            - q: "У вас есть на что-нибудь аллергия? ¿Es usted ___ a algo?"
+              a: "alérgico"
+              format: "одно слово"
+              explain: "¿Es usted alérgico a algo? — У вас есть на что-нибудь аллергия?"
+            - q: "Не могу проглотить эту таблетку. No puedo ___ esta pastilla."
+              a: tragar
+              format: "одно слово"
+              explain: "No puedo tragar esta pastilla. — Не могу проглотить эту таблетку."
+            - q: "У него отличный музыкальный слух. Tiene muy buen ___ para la música."
+              a: "oído"
+              format: "одно слово"
+              explain: "Tiene muy buen oído para la música. — У него отличный музыкальный слух."
+      - write:
+          title: "Объясните аптекарю"
+          free: true
+          skill: sintomas_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "No puedo comer: me duele al ___."
+              a: tragar
+              explain: "Больно глотать — al tragar."
+            - q: "Con los gatos no puedo respirar: soy ___."
+              a: "alérgico | alérgica"
+              explain: "Аллергия — ser alérgico/a."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Le dio un ataque de risa."
+              options: "На неё напал приступ смеха. | Ей приснилось что-то смешное. | Она засмеялась и ушла."
+              explain: "Le dio un ataque de risa. — На неё напал приступ смеха."
+              noaudio:
+                q: "Что значит «Le dio un ataque de risa»?"
+                options: "На неё напал приступ смеха. | Ей приснилось что-то смешное. | Она засмеялась и ушла."
+            - say: "Esta salsa pica mucho."
+              options: "Этот соус очень острый. | Этот соус пахнет рыбой. | Этот соус очень сладкий."
+              explain: "Esta salsa pica mucho. — Этот соус очень острый."
+              noaudio:
+                q: "Что значит «Esta salsa pica mucho»?"
+                options: "Этот соус очень острый. | Этот соус пахнет рыбой. | Этот соус очень сладкий."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Tengo la tensión alta."
+              ru: "У меня высокое давление."
+
+  - id: vocab_forma
+    kind: vocab
+    title: "En forma"
+    goal: "рассказать, как вы следите за собой"
+    version: 2
+    allow: [osos, jazz, gramos, relajante, dieta, doctora, la, el]
+    vocab:
+      - "💪 mantenerse en forma [мантэнэ́рсэ эн фо́рма] — поддерживать форму {forms: [mantenerse en forma, se mantiene en forma, me mantengo en forma, mantendría, mantendríais, mantendríamos, mantendrían, mantendrías, mantened, mantenemos, mantenga, mantengan, mantengo, mantenido, manteniendo, mantenéis, mantenía, manteníais, manteníamos, mantenían, mantenías, mantiene, mantienen, mantienes, mantuve, mantuvieron, mantuvimos, mantuviste, mantuvisteis, mantuvo, mantén]} :: Nada para mantenerse en forma. — Она плавает, чтобы быть в форме."
+      - "📉 adelgazar [адэльгаθа́р] — похудеть :: Quiero adelgazar un poco. — Хочу немного похудеть."
+      - "📈 engordar [энгорда́р] — потолстеть, поправиться :: En Navidad todos engordamos. — На Рождество мы все толстеем."
+      - "🥦 alimentarse [алимэнта́рсэ] — питаться {forms: [se alimenta, se alimentan de, me alimento]} :: Se alimenta muy bien. — Он очень хорошо питается."
+      - "🥗 estar a régimen [эста́р а рэ́химэн] — сидеть на диете {forms: [estoy a régimen, está a régimen, estaba, estabais, estaban, estabas, estad, estado, estamos, estando, estaría, estaríais, estaríamos, estarían, estarías, estoy, estuve, estuvieron, estuvimos, estuviste, estuvisteis, estuvo, está, estábamos, estáis, están, estás, esté, estén]} :: Estoy a régimen desde el lunes. — Я на диете с понедельника."
+      - "🥓 la grasa [гра́са] — жир :: Esta carne tiene mucha grasa. — В этом мясе много жира."
+      - "🍟 poco saludable [по́ко салуда́бле] — нездоровый, вредный :: Es una comida poco saludable. — Это нездоровая еда."
+      - "🧘 relajarse [рэлаха́рсэ] — расслабиться {forms: [relajarme, se relaja, relájate]} :: Necesito relajarme un poco. — Мне надо немного расслабиться."
+    blocks:
+      - "Три дня на диване, шесть кастрюль супа и коробка конфет от начальника. Ана решает начать новую жизнь. С понедельника."
+      - learn: ["mantenerse en forma", adelgazar, engordar, alimentarse]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Mi abuelo se mantiene en ___: anda mucho. — Дедушка держит форму: много ходит."
+              options: "forma | engorda | adelgazado"
+              explain: "mantenerse en forma — поддерживать форму."
+            - q: "Ha ___ cinco kilos. — Он похудел на пять кило."
+              options: "adelgazado | engorda | se alimentan de"
+              explain: "adelgazar — похудеть."
+            - q: "El chocolate ___. — От шоколада толстеют."
+              options: "engorda | adelgazado | se alimentan de"
+              explain: "engordar — потолстеть, поправиться."
+            - q: "Los osos ___ fruta. — Медведи питаются фруктами."
+              options: "se alimentan de | adelgazado | engorda"
+              explain: "alimentarse — питаться."
+      - learn: ["estar a régimen", "la grasa", "poco saludable", relajarse]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["estar a régimen — сидеть на диете", "la grasa — жир", "poco saludable — нездоровый, вредный", "relajarse — расслабиться"]
+      - reading:
+          id: plan
+          title: "La nueva vida de Ana"
+          text: |
+            **Lunes.** Hoy empiezo. Voy a **alimentarme** bien: nada de **grasa**, nada de azúcar. Desayuno: una manzana. Comida: otra manzana. **Martes.** **Estoy a régimen** y de muy mal humor. Diego come patatas fritas a mi lado. Es una persona **poco saludable**.
+
+            **Miércoles.** Gimnasia en el sofá: levanto el pie bueno diez veces. **Jueves.** ¡He **adelgazado** doscientos gramos! Lo celebramos con una pizza. **Viernes.** La doctora dice que **me mantengo en forma** y que lo más sano es **relajarse**. Es la mejor doctora de Madrid.
+          translation: |
+            Понедельник. Сегодня начинаю. Буду хорошо питаться: никакого жира, никакого сахара. Завтрак: яблоко. Обед: ещё яблоко. Вторник. Я на диете и в очень плохом настроении. Диего рядом ест картошку фри. Нездоровый он человек.
+
+            Среда. Гимнастика на диване: поднимаю здоровую ногу десять раз. Четверг. Я похудела на двести граммов! Отпраздновали пиццей. Пятница. Врач говорит, что я в форме и что полезнее всего расслабиться. Лучший врач в Мадриде.
+      - choose:
+          title: "Как шла новая жизнь?"
+          source: plan
+          skill: forma_vocab
+          items:
+            - q: "¿Por qué está Ana de mal humor el martes?"
+              options: "Tiene hambre. | Le duele el pie. | Diego no la ayuda."
+              explain: "Estoy a régimen y de muy mal humor."
+            - q: "¿Cómo celebró Ana los doscientos gramos?"
+              options: "Comiendo pizza. | Con gimnasia. | Con una manzana."
+              explain: "Lo celebramos con una pizza."
+            - q: "¿Qué consejo le gustó más?"
+              options: "Descansar. | Comer manzanas. | Hacer deporte."
+              explain: "Lo más sano es relajarse. Es la mejor doctora de Madrid."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Дедушка держит форму: много ходит. Mi abuelo se mantiene en ___: anda mucho."
+              a: forma
+              format: "одно слово"
+              explain: "Mi abuelo se mantiene en forma: anda mucho. — Дедушка держит форму: много ходит."
+            - q: "Он похудел на пять кило. Ha ___ cinco kilos."
+              a: adelgazado
+              format: "одно слово"
+              explain: "Ha adelgazado cinco kilos. — Он похудел на пять кило."
+            - q: "Он не хочет десерт: он на диете. No quiere postre: ___."
+              a: "está a régimen | está a dieta"
+              format: "выражение: 3 слова"
+              explain: "No quiere postre: está a régimen. — Он не хочет десерт: он на диете."
+            - q: "Он ест без жира и без соли. Come sin ___ y sin sal."
+              a: grasa
+              format: "одно слово"
+              explain: "Come sin grasa y sin sal. — Он ест без жира и без соли."
+      - choose:
+          title: "Поможет или помешает?"
+          free: true
+          skill: forma_vocab
+          rule: none
+          items:
+            - q: "Quiere adelgazar. ¿Qué le aconsejas?"
+              options: "Andar una hora al día. | Comer más grasa. | Cenar dos veces."
+              explain: "Движение — в помощь."
+            - q: "Está muy nervioso. ¿Qué necesita?"
+              options: "Relajarse. | Engordar. | Correr al trabajo."
+              explain: "Успокоиться — relajarse."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "En Navidad todos engordamos."
+              options: "На Рождество мы все толстеем. | На Рождество мы все худеем. | На Рождество мы все отдыхаем."
+              explain: "En Navidad todos engordamos. — На Рождество мы все толстеем."
+              noaudio:
+                q: "Что значит «En Navidad todos engordamos»?"
+                options: "На Рождество мы все толстеем. | На Рождество мы все худеем. | На Рождество мы все отдыхаем."
+            - say: "Los osos se alimentan de fruta."
+              options: "Медведи питаются фруктами. | Медведи любят мёд и рыбу. | Медведи зимой ничего не едят."
+              explain: "Los osos se alimentan de fruta. — Медведи питаются фруктами."
+              noaudio:
+                q: "Что значит «Los osos se alimentan de fruta»?"
+                options: "Медведи питаются фруктами. | Медведи любят мёд и рыбу. | Медведи зимой ничего не едят."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Estoy a régimen desde el lunes."
+              ru: "Я на диете с понедельника."
+
+  - id: repaso_3
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · кража · судить"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [la, el, a, de, en]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Tengo una bicicleta eléctrica."
+              options: "У меня электрический велосипед. | Собака гонится за кошкой. | Врач убил своего брата."
+              explain: "Tengo una bicicleta eléctrica. — У меня электрический велосипед."
+              noaudio:
+                q: "Что значит «Tengo una bicicleta eléctrica»?"
+                options: "У меня электрический велосипед. | Собака гонится за кошкой. | Врач убил своего брата."
+            - say: "El médico asesinó a su hermano."
+              options: "Врач убил своего брата. | Поставь стирку на семь. | Кража произошла ночью."
+              explain: "El médico asesinó a su hermano. — Врач убил своего брата."
+              noaudio:
+                q: "Что значит «El médico asesinó a su hermano»?"
+                options: "Врач убил своего брата. | Поставь стирку на семь. | Кража произошла ночью."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Его будут судить в мае. Lo ___ en mayo."
+              a: "juzgarán"
+              format: "одно слово, начинается на «j…»"
+              explain: "Lo juzgarán en mayo. — Его будут судить в мае."
+            - q: "Это трудная ситуация. Es una ___ difícil."
+              a: "situación"
+              format: "одно слово, начинается на «s…»"
+              explain: "Es una situación difícil. — Это трудная ситуация."
+            - q: "Украсть поцелуй — не преступление. Robar un beso no es un ___."
+              a: crimen
+              format: "одно слово, начинается на «c…»"
+              explain: "Robar un beso no es un crimen. — Украсть поцелуй — не преступление."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "El perro persigue al gato."
+              ru: "Собака гонится за кошкой."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Кража произошла ночью. El ___ ocurrió de noche."
+              a: robo
+              format: "одно слово, начинается на «r…»"
+              explain: "El robo ocurrió de noche. — Кража произошла ночью."
+            - q: "Поставь стирку на семь. ___ la lavadora para las siete."
+              a: "Programa"
+              format: "одно слово, начинается на «p…»"
+              explain: "Programa la lavadora para las siete. — Поставь стирку на семь."
+            - q: "Прочитай инструкцию, прежде чем начать. Lee las ___ antes de empezar."
+              a: instrucciones
+              format: "одно слово, начинается на «i…»"
+              explain: "Lee las instrucciones antes de empezar. — Прочитай инструкцию, прежде чем начать."
+            - q: "Есть очень простое решение. Hay una ___ muy fácil."
+              a: "solución"
+              format: "одно слово, начинается на «s…»"
+              explain: "Hay una solución muy fácil. — Есть очень простое решение."
+
+  - id: vocab_sentidos
+    kind: vocab
+    title: "Ni ciego ni sordo"
+    goal: "говорить о чувствах, движениях и осторожных темах"
+    version: 2
+    allow: [sorpresa, cintura, estire, quite, destruyen, existe, mundial, lucha, paciente, "hábito", ah, tabaco, "guía", doctora, la, el]
+    vocab:
+      - "🔇 sordo/a [со́рдо, со́рда] — глухой :: Mi abuelo está un poco sordo. — Дедушка немного глухой."
+      - "🤐 mudo/a [му́до, му́да] — немой :: Se quedó mudo de sorpresa. — Он онемел от удивления."
+      - "🕶 ciego/a [θье́го, θье́га] — слепой :: El perro guía a un hombre ciego. — Собака ведёт слепого."
+      - "🛋 tumbarse [тумба́рсэ] — лечь, прилечь {forms: [me tumbé, túmbese, me tumbo]} :: Túmbese aquí, por favor. — Ложитесь сюда, пожалуйста."
+      - "🤸 estirar [эстира́р] — вытягивать, тянуть :: Estira las piernas después de correr. — Потяни ноги после бега."
+      - "👕 desnudarse [дэснуда́рсэ] — раздеваться {forms: [se desnudó, desnúdese]} :: Desnúdese de cintura para arriba. — Разденьтесь до пояса."
+      - "⛔️ la droga [дро́га] — наркотик :: Las drogas destruyen familias. — Наркотики разрушают семьи."
+      - "🎗 el sida [си́да] — СПИД :: Hoy existe tratamiento contra el sida. — Сегодня от СПИДа есть лечение."
+    blocks:
+      - "К пятнице Ана так заскучала, что включила телепередачу «Здоровье сегодня»."
+      - learn: ["sordo/a", "mudo/a", "ciego/a", tumbarse]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["sordo/a — глухой", "mudo/a — немой", "ciego/a — слепой", "tumbarse — лечь, прилечь"]
+      - learn: [estirar, desnudarse, "la droga", "el sida"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Voy a ___ un poco la espalda. — Я немного потяну спину."
+              options: "estirar | Me tumbé | Se desnudó"
+              explain: "estirar — вытягивать, тянуть."
+            - q: "___ y se metió en la cama. — Он разделся и лёг в постель."
+              options: "Se desnudó | estirar | Me tumbé"
+              explain: "desnudarse — раздеваться."
+            - q: "El tabaco también es una ___. — Табак — тоже наркотик."
+              options: "droga | sida | Me tumbé"
+              explain: "la droga — наркотик."
+            - q: "El 1 de diciembre es el Día Mundial de la Lucha contra el ___. — 1 декабря — Всемирный день борьбы со СПИДом."
+              options: "sida | droga | estirar"
+              explain: "el sida — СПИД."
+      - dialogue:
+          id: revision
+          title: "Дедушка на осмотре"
+          lines:
+            - "Doctora: Buenos días. Desnúdese de cintura para arriba, por favor. | Доброе утро. Разденьтесь до пояса, пожалуйста."
+            - "Señor García: ¿Cómo dice? | Как вы сказали?"
+            - "Doctora: ¡Que se quite la camisa! Y túmbese aquí. | Рубашку снимите! И ложитесь сюда."
+            - "Señor García: Ah, sí. Es que estoy un poco sordo. | А, да. Я просто немного глухой."
+            - "Doctora: Estire el brazo. ¿Fuma? | Вытяните руку. Курите?"
+            - "Señor García: Dejé el tabaco hace cuarenta años. Mi única droga es el café. | Бросил сорок лет назад. Мой единственный наркотик — кофе."
+            - "Doctora: Tiene usted un corazón de joven. | Сердце у вас как у молодого."
+            - "Señor García: Lo sé. El amor es ciego, pero no es sordo: mi mujer me llama cada cinco minutos. | Знаю. Любовь слепа, но не глуха: жена звонит мне каждые пять минут."
+      - choose:
+          title: "Что было на осмотре?"
+          source: revision
+          skill: sintomas_b1
+          items:
+            - q: "¿Por qué grita la doctora?"
+              options: "El paciente no oye bien. | Está enfadada. | Hay mucho ruido."
+              explain: "Es que estoy un poco sordo."
+            - q: "¿Qué hábito tiene el señor García?"
+              options: "Toma café. | Fuma. | Corre."
+              explain: "Mi única droga es el café."
+            - q: "¿Cómo está su corazón?"
+              options: "Muy bien. | Muy mal. | Roto por amor."
+              explain: "Tiene usted un corazón de joven."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Говори громче: она глухая. Habla más alto: es ___."
+              a: sorda
+              format: "одно слово"
+              explain: "Habla más alto: es sorda. — Говори громче: она глухая."
+            - q: "Любовь слепа. El amor es ___."
+              a: ciego
+              format: "одно слово"
+              explain: "El amor es ciego. — Любовь слепа."
+            - q: "Я немного потяну спину. Voy a ___ un poco la espalda."
+              a: estirar
+              format: "одно слово"
+              explain: "Voy a estirar un poco la espalda. — Я немного потяну спину."
+            - q: "Табак — тоже наркотик. El tabaco también es una ___."
+              a: droga
+              format: "одно слово"
+              explain: "El tabaco también es una droga. — Табак — тоже наркотик."
+      - write:
+          title: "Одним словом"
+          free: true
+          skill: sintomas_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "No oye nada: es ___."
+              a: "sordo | sorda"
+              explain: "Не слышит — sordo."
+            - q: "No ve nada: es ___."
+              a: "ciego | ciega"
+              explain: "Не видит — ciego."
+            - q: "No habla: es ___."
+              a: "mudo | muda"
+              explain: "Не говорит — mudo."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Me tumbé en la playa y me dormí."
+              options: "Я прилёг на пляже и уснул. | На пляже было слишком шумно, и я ушёл. | Я уснул дома, а не на пляже."
+              explain: "Me tumbé en la playa y me dormí. — Я прилёг на пляже и уснул."
+              noaudio:
+                q: "Что значит «Me tumbé en la playa y me dormí»?"
+                options: "Я прилёг на пляже и уснул. | На пляже было слишком шумно, и я ушёл. | Я уснул дома, а не на пляже."
+            - say: "Hoy existe tratamiento contra el sida."
+              options: "Сегодня от СПИДа есть лечение. | Этой болезни больше не существует. | От этой болезни нет лечения."
+              explain: "Hoy existe tratamiento contra el sida. — Сегодня от СПИДа есть лечение."
+              noaudio:
+                q: "Что значит «Hoy existe tratamiento contra el sida»?"
+                options: "Сегодня от СПИДа есть лечение. | Этой болезни больше не существует. | От этой болезни нет лечения."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Estira las piernas después de correr."
+              ru: "Потяни ноги после бега."
+
+  - id: invierno
+    kind: reading
+    title: "Cinco consejos para el invierno"
+    goal: "прочитать статью и отличить совет от шутки"
+    version: 2
+    allow:
+      - el
+      - astronauta
+      - astronautas
+      - virus
+      - "síntoma"
+      - "síntomas"
+      - la
+      - mitad
+      - mitades
+      - efecto
+      - efectos
+      - aun
+      - "así"
+      - seguramente
+      - sino
+      - pacientes
+      - "abríguese"
+      - alergia
+      - busque
+      - busquen
+      - "según"
+      - cene
+      - soledad
+      - hielo
+    blocks:
+      - "В журнале из приёмной Ана нашла статью. Автор — врач с сорокалетним стажем и хорошим чувством юмора."
+      - reading:
+          id: consejos
+          title: "Cinco consejos para no pasar el invierno en el médico"
+          text: |
+            Cada enero veo a los mismos pacientes con los mismos problemas. Por eso este año les doy mis consejos antes, y gratis.
+
+            **1. Abríguese, pero no como un astronauta.** El frío no da catarro: el catarro lo dan los virus. Lávese las manos y abra las ventanas diez minutos al día. Sí, en enero también.
+
+            **2. Mire al suelo, no al móvil.** La mitad de las personas que se tuercen un pie en invierno estaban leyendo un mensaje. El mensaje puede esperar. El hielo no.
+
+            **3. Coma de todo y cene poco.** No hace falta estar a régimen. En Navidad todos engordamos un poco, y no es una enfermedad: es una tradición. El problema no es lo que comemos entre la Nochebuena y los Reyes, sino lo que comemos entre los Reyes y la Nochebuena.
+
+            **4. Duerma.** El cansancio se parece mucho a la gripe: duele la cabeza, no hay ganas de nada y todo el mundo tiene mala cara. Un remedio con efecto inmediato: apagar la tele a las once.
+
+            **5. No busque sus síntomas en internet.** Un señor vino a verme muy pálido: había leído que tenía seis enfermedades, dos de ellas de caballo. Tenía hambre.
+
+            Y si aun así se ponen enfermos, ¡que se mejoren pronto! Yo estaré aquí, como cada enero, seguramente con catarro.
+          translation: |
+            Каждый январь я вижу одних и тех же пациентов с одними и теми же проблемами. Поэтому в этом году даю советы заранее и бесплатно.
+
+            1. Одевайтесь тепло, но не как космонавт. Простуда не от холода: она от вирусов. Мойте руки и открывайте окна на десять минут в день. Да, в январе тоже.
+
+            2. Смотрите под ноги, а не в телефон. Половина тех, кто зимой подворачивает ногу, читали сообщение. Сообщение подождёт. Лёд — нет.
+
+            3. Ешьте всё и ужинайте легко. Сидеть на диете не нужно. На Рождество мы все немного толстеем, и это не болезнь, а традиция. Дело не в том, что мы едим между Сочельником и Днём королей, а в том, что едим между Днём королей и Сочельником.
+
+            4. Спите. Усталость очень похожа на грипп: болит голова, ничего не хочется, и все плохо выглядят. Средство мгновенного действия: выключить телевизор в одиннадцать.
+
+            5. Не ищите свои симптомы в интернете. Ко мне пришёл очень бледный сеньор: он прочитал, что у него шесть болезней, две из них лошадиные. А он был голоден.
+
+            А если всё-таки заболеете — поправляйтесь скорее! Я буду здесь, как каждый январь, и наверняка с простудой.
+      - table:
+          title: "Слова к статье"
+          rows:
+            - ["el astronauta", "космонавт"]
+            - ["el virus", "вирус"]
+            - ["el síntoma", "симптом"]
+            - ["la mitad", "половина"]
+            - ["el efecto", "эффект"]
+            - ["aun así", "всё равно"]
+            - [seguramente, "наверняка"]
+            - [sino, "а"]
+      - choose:
+          title: "Что советует врач?"
+          source: consejos
+          skill: forma_vocab
+          items:
+            - q: "¿De dónde viene el catarro, según el médico?"
+              options: "De los virus. | Del frío. | De las ventanas abiertas."
+              explain: "El frío no da catarro: el catarro lo dan los virus."
+            - q: "¿Por qué se tuerce la gente el pie en invierno?"
+              options: "Mira el móvil. | Lleva malos zapatos. | Corre demasiado."
+              explain: "Estaban leyendo un mensaje."
+            - q: "¿Cuándo es un problema comer demasiado?"
+              options: "El resto del año. | En Nochebuena. | El día de Reyes."
+              explain: "…lo que comemos entre los Reyes y la Nochebuena."
+            - q: "¿A qué se parece el cansancio?"
+              options: "A la gripe. | Al hambre. | A la alergia."
+              explain: "El cansancio se parece mucho a la gripe."
+            - q: "¿Qué le pasaba de verdad al señor pálido?"
+              options: "No había comido. | Tenía seis enfermedades. | Había visto un caballo."
+              explain: "Tenía hambre."
+      - choose:
+          title: "Совет или шутка?"
+          free: true
+          skill: forma_vocab
+          rule: none
+          items:
+            - q: "«Lávese las manos»."
+              options: "Совет. | Шутка."
+              explain: "Настоящий совет."
+            - q: "«Dos de ellas de caballo»."
+              options: "Шутка. | Совет."
+              explain: "Лошадиных болезней у людей не бывает."
+      - write:
+          title: "Перескажите советы"
+          free: true
+          skill: forma_vocab
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Hay que ___ las manos."
+              a: lavarse
+              explain: "Lavarse las manos."
+            - q: "Para no engordar, hay que ___ poco."
+              a: cenar
+              explain: "Cene poco → cenar poco."
+      - compose:
+          title: "Ваш шестой совет"
+          free: true
+          skill: [forma_vocab, que_deseo]
+          rule: none
+          items:
+            - q: "Допишите статью: шестой совет, как пережить зиму, и пожелание читателям."
+              format: "6. … ¡Que…!"
+              words: [12, 60]
+              sentences: 2
+              checks:
+                - label: "совет"
+                  re: "\\b(hay que|debe|deberia|tome|coma|beba|duerma|salga|lleve|llame|cene|use|haga|ande|compre|vaya|tiene que|visite)\\b"
+                - label: "пожелание"
+                  re: "\\b(que|ojala) (\\w+ ){0,2}\\w*(en|an|e|a|es|as)\\b"
+              sample: "6. Llame a sus amigos. La soledad en invierno es peor que la gripe. Hay que verse, reírse y tomar chocolate caliente. ¡Que tengan un buen invierno y que no necesiten médicos!"
+              sample_ru: "6. Звоните друзьям. Одиночество зимой хуже гриппа. Надо видеться, смеяться и пить горячий шоколад. Хорошей вам зимы, и пусть врачи не понадобятся!"
+
+  - id: escucha_forma
+    kind: practice
+    supplemental: true
+    title: "На слух · Тело и форма"
+    goal: "узнать на слух слова о теле, форме и осмотре"
+    version: 2
+    allow: [la, el, "oído", efecto, mundial, lucha, a, de, en]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "El 1 de diciembre es el Día Mundial de la Lucha contra el sida."
+              options: "1 декабря — Всемирный день борьбы со СПИДом. | Он не хочет десерт: он на диете. | Дедушка держит форму: много ходит."
+              explain: "El 1 de diciembre es el Día Mundial de la Lucha contra el sida. — 1 декабря — Всемирный день борьбы со СПИДом."
+              noaudio:
+                q: "Что значит «El 1 de diciembre es el Día Mundial de la Lucha contra el sida»?"
+                options: "1 декабря — Всемирный день борьбы со СПИДом. | Он не хочет десерт: он на диете. | Дедушка держит форму: много ходит."
+            - say: "No quiere postre: está a régimen."
+              options: "Он не хочет десерт: он на диете. | Я веду не слишком здоровую жизнь. | У меня проблемы с пищеварением."
+              explain: "No quiere postre: está a régimen. — Он не хочет десерт: он на диете."
+              noaudio:
+                q: "Что значит «No quiere postre: está a régimen»?"
+                options: "Он не хочет десерт: он на диете. | Я веду не слишком здоровую жизнь. | У меня проблемы с пищеварением."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Me tumbé en la playa y me dormí."
+              q: "___ en la playa y me dormí."
+              a: "Me tumbé"
+              format: "выражение: 2 слова"
+              noaudio:
+                q: "Я прилёг на пляже и уснул. ___ en la playa y me dormí."
+                a: "Me tumbé | Me acosté"
+                format: "выражение: 2 слова"
+              explain: "Me tumbé en la playa y me dormí. — Я прилёг на пляже и уснул."
+            - say: "Tengo problemas de digestión."
+              q: "Tengo problemas de ___."
+              a: "digestión"
+              format: "одно слово"
+              noaudio:
+                q: "У меня проблемы с пищеварением. Tengo problemas de ___."
+                a: "digestión"
+                format: "одно слово"
+              explain: "Tengo problemas de digestión. — У меня проблемы с пищеварением."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "Tiene muy buen oído para la música."
+              q: "Какое слово прозвучало?"
+              options: "oído | sida | Me tumbé"
+              noaudio:
+                q: "У него отличный музыкальный слух. Tiene muy buen ___ para la música."
+                options: "oído | sida | Me tumbé"
+              explain: "Tiene muy buen oído para la música. — У него отличный музыкальный слух."
+            - say: "Llevo una vida poco saludable."
+              q: "Какое слово прозвучало?"
+              options: "poco saludable | está a régimen | digestión"
+              noaudio:
+                q: "Я веду не слишком здоровую жизнь. Llevo una vida ___."
+                options: "poco saludable | está a régimen | digestión"
+              explain: "Llevo una vida poco saludable. — Я веду не слишком здоровую жизнь."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Le dio un ataque de risa."
+              options: "На неё напал приступ смеха. | Я прилёг на пляже и уснул. | Мне нужен немедленный ответ."
+              explain: "Le dio un ataque de risa. — На неё напал приступ смеха."
+              noaudio:
+                q: "Что значит «Le dio un ataque de risa»?"
+                options: "На неё напал приступ смеха. | Я прилёг на пляже и уснул. | Мне нужен немедленный ответ."
+            - say: "Mi abuelo se mantiene en forma: anda mucho."
+              options: "Дедушка держит форму: много ходит. | Я веду не слишком здоровую жизнь. | Он не хочет десерт: он на диете."
+              explain: "Mi abuelo se mantiene en forma: anda mucho. — Дедушка держит форму: много ходит."
+              noaudio:
+                q: "Что значит «Mi abuelo se mantiene en forma: anda mucho»?"
+                options: "Дедушка держит форму: много ходит. | Я веду не слишком здоровую жизнь. | Он не хочет десерт: он на диете."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Come sin grasa y sin sal."
+              q: "Come sin ___ y sin sal."
+              a: grasa
+              format: "одно слово"
+              noaudio:
+                q: "Он ест без жира и без соли. Come sin ___ y sin sal."
+                a: grasa
+                format: "одно слово"
+              explain: "Come sin grasa y sin sal. — Он ест без жира и без соли."
+            - say: "Me tomaron la tensión."
+              q: "Me tomaron la ___."
+              a: "tensión"
+              format: "одно слово"
+              noaudio:
+                q: "Мне измерили давление. Me tomaron la ___."
+                a: "tensión"
+                format: "одно слово"
+              explain: "Me tomaron la tensión. — Мне измерили давление."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Me duele el oído."
+              a: "Me duele el oído"
+              explain: "Me duele el oído. — У меня болит ухо."
+              noaudio:
+                q: "Напишите по-испански: «У меня болит ухо»."
+                a: "Me duele el oído"
+            - say: "El efecto es inmediato."
+              a: "El efecto es inmediato"
+              explain: "El efecto es inmediato. — Эффект мгновенный."
+              noaudio:
+                q: "Напишите по-испански: «Эффект мгновенный»."
+                a: "El efecto es inmediato"
+
+  - id: escribe
+    kind: practice
+    title: "Un mensaje para un enfermo"
+    goal: "написать сообщение, от которого станет легче"
+    version: 2
+    allow: [esquiando, lleve, aproveche, recuperes, la, el, "así"]
+    blocks:
+      - "Хорошее сообщение больному короткое, тёплое и без лекций о здоровье."
+      - table:
+          id: mensaje
+          title: "Что в нём бывает"
+          rows:
+            - ["новость", "Me acaba de decir Diego que te has caído."]
+            - ["сочувствие", "¡Pobre! ¡Qué mala suerte!"]
+            - ["вопрос", "¿Te duele mucho? ¿Qué te ha dicho el médico?"]
+            - ["помощь", "Si necesitas algo, te lo llevo."]
+            - ["пожелание", "¡Que te mejores pronto! Ojalá nos veamos el sábado."]
+      - choose:
+          title: "Поможет или обидит?"
+          skill: que_deseo
+          rule: mensaje
+          items:
+            - q: "Больному подойдёт:"
+              options: "¿Quieres que te lleve sopa? | Te lo dije: mira al suelo. | Mi tío se cayó así y fue muy grave."
+              explain: "Предложение помощи лучше нравоучения."
+            - q: "В конце сообщения:"
+              options: "¡Que te mejores! | ¡Que aproveche! | ¡Que te diviertas!"
+              explain: "Больному желают выздороветь."
+      - write:
+          title: "Допишите"
+          skill: que_deseo
+          rule: mensaje
+          format: "одно слово"
+          items:
+            - q: "¡Que (dormir, tú) ___ bien y sin dolor!"
+              a: duermas
+              explain: "Dormir → duermo → duermas."
+            - q: "Ojalá (poder, tú) ___ andar pronto."
+              a: puedas
+              explain: "Poder → puedo → puedas."
+      - build:
+          title: "Соберите фразу"
+          skill: ojala
+          rule: mensaje
+          items:
+            - es: "Ojalá nos veamos el fin de semana."
+              ru: "Хоть бы увидеться на выходных."
+              extra: [vemos]
+      - compose:
+          title: "Ваше сообщение"
+          skill: [que_deseo, ojala]
+          rule: none
+          items:
+            - q: "Коллега сломал руку, катаясь на лыжах. Напишите ему или ей, 50–80 слов: вы узнали новость · посочувствуйте · спросите о самочувствии · предложите помощь · пожелайте выздоровления."
+              format: "Hola… Me han dicho que…"
+              words: [35, 120]
+              sentences: 4
+              checks:
+                - label: "сочувствие"
+                  any: [pobre, siento, "qué pena", "qué mala suerte", vaya]
+                - label: "вопрос"
+                  re: "\\b(como|te duele|que tal|que te ha|cuando|cuanto)\\b"
+                - label: "помощь"
+                  any: [ayudar, ayudo, llevo, necesitas, puedo, "llámame"]
+                - label: "пожелание"
+                  re: "\\b(que te mejores|ojala|que descanses|que te recuperes|que vuelvas)\\b"
+              sample: "Hola, Irina: Me han dicho que te has roto el brazo esquiando. ¡Qué mala suerte! ¿Cómo estás? ¿Te duele mucho? El trabajo lo hacemos nosotros, así que relájate. Si necesitas algo de la farmacia o del supermercado, te lo llevo por la tarde. También puedo escribir por ti: tengo muy mala letra, pero es gratis. ¡Que te mejores pronto! Ojalá vuelvas antes de la fiesta."
+              sample_ru: "Привет, Ирина! Мне сказали, что ты сломала руку на лыжах. Вот не повезло! Как ты? Сильно болит? Работу мы сделаем сами, так что расслабься. Если нужно что-то из аптеки или магазина, вечером привезу. Ещё могу писать за тебя: почерк у меня ужасный, зато бесплатно. Поправляйся скорее! Хоть бы ты вернулась до праздника."
+
+  - id: drill
+    kind: practice
+    title: "Факт, надежда, совет"
+    goal: "различить обычное настоящее, пожелание и condicional"
+    version: 2
+    allow: [la, el, a, en]
+    blocks:
+      - review:
+          title: "Вспомним"
+          skills: [en_tu_lugar, estar_participio, objeto_delante]
+          n: 3
+      - choose:
+          title: "Выберите форму"
+          skill: ojala
+          rule: none
+          items:
+            - q: "Mañana no ___ clase, seguro."
+              options: "hay | haya | hubo"
+              explain: "Факт — обычная форма."
+            - q: "Ojalá mañana no ___ clase."
+              options: "haya | hay | habrá"
+              explain: "После ojalá — haya."
+            - q: "Yo, en tu lugar, ___ a Urgencias."
+              options: "iría | vaya | iba"
+              explain: "Совет — condicional."
+      - write:
+          title: "Факт или пожелание?"
+          skill: que_deseo
+          rule: none
+          format: "форма глагола"
+          items:
+            - q: "Ana (descansar) ___ mucho estos días."
+              a: descansa
+              explain: "Факт: descansa."
+            - q: "¡Que (descansar, tú) ___!"
+              a: descanses
+              explain: "Пожелание: descanses."
+            - q: "Li (tener) ___ mucho trabajo."
+              a: tiene
+              explain: "Факт: tiene."
+            - q: "¡Que (tener, vosotros) ___ mucha suerte!"
+              a: "tengáis"
+              explain: "Пожелание: tengáis."
+      - write:
+          title: "По-испански"
+          skill: ojala
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Хоть бы врач был дома!"
+              a: "¡Ojalá el médico esté en casa! | ¡Ojalá esté el médico en casa! | ¡Ojalá esté en casa el médico! | ¡Ojalá que el médico esté en casa! | ¡Ojalá la médica esté en casa!"
+              explain: "Ojalá + esté."
+            - q: "Поправляйтесь! (на «вы», одному)"
+              a: "¡Que se mejore! | ¡Que se mejore usted! | ¡Que se mejore pronto!"
+              explain: "Usted → se mejore."
+      - choose:
+          title: "Послушайте"
+          skill: que_deseo
+          rule: none
+          items:
+            - say: "¡Que no se resbale, señora!"
+              options: "Не поскользнитесь, сеньора! | Сеньора не поскользнулась. | Сеньора поскользнулась?"
+              explain: "Que + subjuntivo — пожелание."
+              noaudio:
+                q: "Что значит «¡Que no se resbale, señora!»?"
+                options: "Не поскользнитесь, сеньора! | Сеньора не поскользнулась. | Сеньора поскользнулась?"
+            - say: "El tratamiento le va bien: ya no se marea."
+              options: "Лечение помогает: голова больше не кружится. | Лечение не помогает: голова кружится. | От лечения у него кружится голова."
+              explain: "Ya no se marea — «больше не кружится»."
+              noaudio:
+                q: "Что значит «El tratamiento le va bien: ya no se marea»?"
+                options: "Лечение помогает: голова больше не кружится. | Лечение не помогает: голова кружится. | От лечения у него кружится голова."
+      - build:
+          title: "Соберите фразу"
+          skill: ojala
+          rule: none
+          items:
+            - es: "Ojalá te receten algo más fuerte."
+              ru: "Хоть бы тебе выписали что-нибудь посильнее."
+              extra: [recetan]
+
+  - id: repaso_4
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · узнать · решить"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [la, el, a, de, en, plancha, pulmones, los]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Copiar libros está contra la ley."
+              options: "Копировать книги противозаконно. | Это очень практичный подарок. | Судья сказал, что он невиновен."
+              explain: "Copiar libros está contra la ley. — Копировать книги противозаконно."
+              noaudio:
+                q: "Что значит «Copiar libros está contra la ley»?"
+                options: "Копировать книги противозаконно. | Это очень практичный подарок. | Судья сказал, что он невиновен."
+            - say: "Por lo visto, no hay nadie en casa."
+              options: "По всей видимости, дома никого нет. | Копировать книги противозаконно. | Выключи утюг из розетки перед уходом."
+              explain: "Por lo visto, no hay nadie en casa. — По всей видимости, дома никого нет."
+              noaudio:
+                q: "Что значит «Por lo visto, no hay nadie en casa»?"
+                options: "По всей видимости, дома никого нет. | Копировать книги противозаконно. | Выключи утюг из розетки перед уходом."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Розетка за диваном. El ___ está detrás del sofá."
+              a: enchufe
+              format: "одно слово, начинается на «e…»"
+              explain: "El enchufe está detrás del sofá. — Розетка за диваном."
+            - q: "Это очень практичный подарок. Es un regalo muy ___."
+              a: "práctico"
+              format: "одно слово, начинается на «p…»"
+              explain: "Es un regalo muy práctico. — Это очень практичный подарок."
+            - q: "Должен признать, это была моя идея. Tengo que ___ que fue idea mía."
+              a: reconocer
+              format: "одно слово, начинается на «r…»"
+              explain: "Tengo que reconocer que fue idea mía. — Должен признать, это была моя идея."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Desenchufa la plancha antes de salir."
+              ru: "Выключи утюг из розетки перед уходом."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Дым вредит лёгким. El humo ___ los pulmones."
+              a: "daña"
+              format: "одно слово, начинается на «d…»"
+              explain: "El humo daña los pulmones. — Дым вредит лёгким."
+            - q: "Самолёт взлетел в шесть. El avión ___ a las seis."
+              a: "despegó"
+              format: "одно слово, начинается на «d…»"
+              explain: "El avión despegó a las seis. — Самолёт взлетел в шесть."
+            - q: "Судья сказал, что он невиновен. El juez dijo que era ___."
+              a: inocente
+              format: "одно слово, начинается на «i…»"
+              explain: "El juez dijo que era inocente. — Судья сказал, что он невиновен."
+            - q: "Проблему решили. Han ___ el problema."
+              a: solucionado
+              format: "одно слово, начинается на «s…»"
+              explain: "Han solucionado el problema. — Проблему решили."
+
+  - id: mision
+    kind: practice
+    title: "En la consulta"
+    goal: "рассказать врачу, что случилось, и ответить друзьям"
+    version: 2
+    allow: ["torcí", alergia, mandadme, "próxima", doctora, doctor, la, a, de, en, con, los]
+    blocks:
+      - mission:
+          id: medico
+          title: "Вы у врача"
+          text: "Вы упали с велосипеда. Болит рука, голова немного кружится. Врач задаёт вопросы. Потом вы ответите на сообщения друзей."
+      - chat:
+          id: doctora
+          title: "Врач травмопункта"
+          with: "Doctora"
+          skill: urgencias_vocab
+          turns:
+            - say: "Buenas tardes. ¿Qué le ha pasado? | Добрый день. Что с вами случилось?"
+              task: "Скажите, что вы упали с велосипеда."
+              write: "Me he caído de la bicicleta | Me he caído de la bici | Me caí de la bicicleta | Me caí de la bici"
+              format: "Me he caído de…"
+            - say: "¿Y qué le duele? | И что у вас болит?"
+              build: "Creo que me he torcido la mano."
+              ru: "Кажется, я вывихнул руку."
+              extra: ["torcí"]
+            - say: "¿Se ha mareado? ¿Ha vomitado? | Голова кружилась? Рвало?"
+              task: "Скажите: голова кружилась, но не рвало."
+              choose: "Me he mareado un poco, pero no he vomitado. | Me he mareado y he vomitado. | No me mareo nunca en los barcos."
+              explain: "Me he mareado…, pero no…"
+            - say: "Vamos a hacer una radiografía. ¿Es alérgico a algo? | Сделаем рентген. Есть на что-нибудь аллергия?"
+              task: "Ответьте на вопрос об аллергии и спросите, серьёзно ли это."
+              compose:
+                format: "No, no soy… ¿Es…?"
+                words: [4, 30]
+                checks:
+                  - label: "об аллергии"
+                    any: ["alérgico", "alérgica", alergia]
+                  - label: "вопрос, серьёзно ли"
+                    any: [grave, operar, roto, rota, malo]
+                sample: "No, no soy alérgica a nada. ¿Es grave, doctora?"
+                sample_ru: "Нет, аллергии ни на что нет. Это серьёзно, доктор?"
+            - say: "No es nada grave. Le receto una crema. ¡Que se mejore! | Ничего серьёзного. Выписываю мазь. Поправляйтесь!"
+      - compose:
+          title: "Сообщение в общий чат"
+          free: true
+          skill: [urgencias_vocab, que_deseo]
+          rule: none
+          items:
+            - q: "Друзья едут в горы без вас. Напишите, 50–80 слов: что случилось · что сказал врач · какое лечение · пожелайте им хорошей поездки · выразите надежду на следующий раз."
+              format: "Chicos, no puedo ir: …"
+              words: [35, 130]
+              sentences: 4
+              checks:
+                - label: "что случилось"
+                  re: "\\b(me he caido|me cai|me he torcido|me torci|me he resbalado|me resbale|me he roto|me lesione|me he lesionado)\\b"
+                - label: "врач и лечение"
+                  any: ["médico", "médica", doctora, doctor, crema, tratamiento, "guardar cama", "radiografía", recetado]
+                - label: "пожелание друзьям"
+                  re: "\\bque (\\w+ ){0,2}\\w*(eis|ais)\\b"
+                - label: "надежда"
+                  any: ["ojalá"]
+              sample: "Chicos, no puedo ir a la montaña: me he caído de la bici y me he torcido la mano. En Urgencias me han hecho una radiografía y no hay nada roto. La doctora me ha recetado una crema y tengo que descansar tres días. ¡Que lo paséis muy bien y que tengáis buen tiempo! Ojalá la próxima vez pueda ir con vosotros. Mandadme fotos, pero no muy bonitas."
+              sample_ru: "Ребята, не могу поехать в горы: упал с велосипеда и вывихнул руку. В травмопункте сделали рентген, перелома нет. Врач выписала мазь, и три дня надо отдыхать. Отлично вам провести время и хорошей погоды! Хоть бы в следующий раз получилось поехать с вами. Присылайте фотографии, только не слишком красивые."
+
+  - id: quiz
+    kind: quiz
+    title: "Тест: ¡Que te mejores!"
+    goal: "проверить цели темы: пожелания, травмы, лечение, форма"
+    version: 2
+    check: soft
+    allow: [paciente, sitio, "torcí", doctora, la, el, a, de, en, peligro]
+    blocks:
+      - "Это тест по теме «¡Que te mejores!»: пятнадцать заданий."
+      - cando:
+          - "пожелать: ¡que descanses!, ¡que tengas suerte!"
+          - "выразить надежду: ojalá no sea grave"
+          - "рассказать врачу: me he torcido el pie, me mareo"
+          - "понять назначения: el tratamiento, guardar cama"
+      - write:
+          title: "Диктант"
+          skill: ojala
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Ojalá no sea nada grave."
+              a: "Ojalá no sea nada grave"
+              explain: "Ojalá no sea nada grave. — Хоть бы ничего серьёзного."
+              noaudio:
+                q: "Напишите по-испански: «Хоть бы ничего серьёзного»."
+                a: "Ojalá no sea nada grave"
+      - choose:
+          title: "Послушайте"
+          rule: none
+          items:
+            - say: "¡Que tengáis un buen viaje!"
+              options: "Хорошей вам поездки! | Вы хорошо съездили! | У вас была хорошая поездка!"
+              explain: "Que tengáis — пожелание."
+              noaudio:
+                q: "Что значит «¡Que tengáis un buen viaje!»?"
+                options: "Хорошей вам поездки! | Вы хорошо съездили! | У вас была хорошая поездка!"
+              skill: que_deseo
+            - say: "La doctora le ha recetado unas gotas."
+              options: "Врач выписала ему капли. | Врач забыла про капли. | Врач сделала ему операцию."
+              explain: "Recetar — выписывать."
+              noaudio:
+                q: "Что значит «La doctora le ha recetado unas gotas»?"
+                options: "Врач выписала ему капли. | Врач забыла про капли. | Врач сделала ему операцию."
+              skill: urgencias_vocab
+            - say: "Me mareo cuando leo en el coche."
+              options: "Меня укачивает, когда читаю в машине. | Я люблю читать в машине. | Я сплю, когда едем в машине."
+              explain: "Marearse — укачивать."
+              noaudio:
+                q: "Что значит «Me mareo cuando leo en el coche»?"
+                options: "Меня укачивает, когда читаю в машине. | Я люблю читать в машине. | Я сплю, когда едем в машине."
+              skill: sintomas_b1
+      - write:
+          title: "Вставьте форму"
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "¡Que (dormir, tú) ___ bien!"
+              a: duermas
+              explain: "Dormir → duermas."
+              skill: que_deseo
+            - q: "Ojalá (haber) ___ sitio en la consulta."
+              a: haya
+              explain: "Hay → haya."
+              skill: ojala
+            - q: "¡Que te (ir) ___ bien en el trabajo nuevo!"
+              a: vaya
+              explain: "Ir → vaya."
+              skill: que_deseo
+      - write:
+          title: "Скажите по-испански"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Удачи тебе!"
+              a: "¡Que tengas suerte! | ¡Que tengas mucha suerte! | ¡Suerte! | ¡Mucha suerte! | ¡Buena suerte! | ¡Te deseo suerte! | ¡Te deseo mucha suerte!"
+              explain: "Que tengas suerte."
+              skill: que_deseo
+            - q: "Я подвернул(а) ногу."
+              a: "Me he torcido el pie | Me torcí el pie | Me he torcido un pie | Me torcí un pie"
+              explain: "Me he torcido el pie."
+              skill: urgencias_vocab
+      - build:
+          title: "Соберите фразу"
+          skill: ojala
+          rule: none
+          items:
+            - es: "Ojalá esté abierta la farmacia."
+              ru: "Хоть бы аптека была открыта."
+              extra: ["está"]
+    quiz:
+      - q: "Está blanco y se marea. Está muy ___."
+        options: "pálido | sordo | mudo"
+        explain: "Белый — бледный."
+        skill: sintomas_b1
+      - q: "No come pan porque está a ___."
+        options: "régimen | catarro | mareo"
+        explain: "Estar a régimen — сидеть на диете."
+        skill: forma_vocab
+      - q: "Se ha roto dos ___."
+        options: "costillas | tensiones | grasas"
+        explain: "Рёбра — las costillas."
+        skill: urgencias_vocab
+      - q: "El paciente ya está fuera de ___."
+        options: "peligro | forma | cama"
+        explain: "Вне опасности."
+        skill: urgencias_vocab
+      - q: "Ana va al teatro. Вы скажете:"
+        options: "¡Que te diviertas! | ¡Que te mejores! | ¡Que descanses!"
+        explain: "Пожелание хорошо провести время."
+        skill: que_deseo

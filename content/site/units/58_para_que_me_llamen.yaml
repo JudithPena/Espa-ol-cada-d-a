@@ -1,0 +1,2779 @@
+id: para_que_me_llamen
+number: 58
+level: B1
+title: "Para que me llamen — Том ищет работу"
+goals:
+  - "объяснить цель: зачем и для чего"
+  - "рассказать, сколько времени вы что-то делаете"
+  - "понять объявление о работе и описать свои сильные стороны"
+  - "пройти собеседование и написать письмо работодателю"
+
+# План B1, тема 58: para que + subjuntivo (B1-8), por / para (B1-1), llevar + герундий, суффиксы профессий (B1-19).
+# Сюжет: Том рассылает резюме и идёт на первое собеседование. В кармане пиджака всё ещё живёт голубь.
+# Карта экранов: docs/site_slide_maps/58_para_que_me_llamen.md
+lessons:
+  - id: tres_semanas
+    kind: dialogue
+    title: "Llevo tres semanas buscando"
+    goal: "понять, почему Тому не звонят"
+    version: 2
+    forms: ["currículums", clips, capaces, libres, colegas]
+    allow: [paloma, "páginas", bajado, reconozcan, estar, estoy]
+    vocab:
+      - "📧 el asunto [асу́нто] — тема (письма); дело :: Escribe el asunto del correo. — Напиши тему письма."
+      - "📉 el paro [па́ро] — безработица {note: \"Разговорно так называют и пособие.\"} :: El paro ha bajado. — Безработица снизилась."
+      - "🛋 estar en paro [эста́р эн па́ро] — быть без работы {forms: [estoy en paro, está en paro, estar en paro, estuve en paro, estaba, estabais, estaban, estabas, estad, estado, estamos, estando, estaría, estaríais, estaríamos, estarían, estarías, estoy, estuve, estuvieron, estuvimos, estuviste, estuvisteis, estuvo, está, estábamos, estáis, están, estás, esté, estén]} :: Estoy en paro desde marzo. — Я без работы с марта."
+      - "🚪 la oportunidad [опортунида́д] — возможность, шанс :: Es una gran oportunidad. — Это прекрасная возможность."
+    blocks:
+      - "Июнь. Тома уволили весной, и он ищет работу. Лусия смотрит его резюме. Послушайте."
+      - dialogue:
+          id: curriculo
+          hidden: true
+          lines:
+            - "Tom: Llevo tres semanas buscando trabajo. Nadie me llama. | Я ищу работу уже три недели. Никто не звонит."
+            - "Lucía: ¿Qué pones aquí? «Asunto: estoy en paro y triste». | Что ты тут пишешь? «Тема: я без работы и грущу»."
+            - "Tom: Lo pongo para que me llamen. | Я пишу это, чтобы мне позвонили."
+            - "Lucía: ¿Y la foto con la paloma? | А фото с голубем?"
+            - "Tom: Para que se rían. | Чтобы посмеялись."
+            - "Lucía: Tom, no has puesto el teléfono. | Том, ты не указал телефон."
+            - "Tom: ¿No? | Нет?"
+            - "Lucía: Has mandado treinta currículums sin teléfono. | Ты отправил тридцать резюме без телефона."
+            - "Tom: Entonces todavía tengo una oportunidad. | Тогда у меня ещё есть шанс."
+      - choose:
+          title: "Почему Тому не звонят?"
+          source: curriculo
+          items:
+            - q: "¿Cuánto tiempo hace que busca trabajo?"
+              options: "Tres semanas. | Treinta días. | Desde ayer."
+              explain: "Llevo tres semanas buscando trabajo."
+            - q: "¿Cuál es el mayor problema?"
+              options: "Falta el número de teléfono. | La foto es fea. | Hay pocas páginas."
+              explain: "No has puesto el teléfono."
+            - q: "¿Para qué puso la foto?"
+              options: "Para que se rían. | Para que lo reconozcan. | Por error."
+              explain: "Para que se rían."
+      - learn: ["el asunto", "el paro", "estar en paro", "la oportunidad"]
+      - match:
+          title: "Соедините пары"
+          free: true
+          rule: none
+          pairs: ["el asunto — тема (письма); дело", "el paro — безработица", "estar en paro — быть без работы", "la oportunidad — возможность, шанс"]
+      - text:
+          id: notice
+          slide: new
+          text: "Том говорит: _Lo pongo **para que** me **llamen**_ — «чтобы мне позвонили». Пишет он, звонят другие: двое — значит, **que** и subjuntivo."
+      - choose:
+          title: "Кто это сделает?"
+          free: true
+          rule: notice
+          items:
+            - q: "Escribo para recordar."
+              options: "Тот, кто пишет. | Кто-то другой."
+              explain: "Para + инфинитив: один человек."
+            - q: "Escribo para que me recuerden."
+              options: "Кто-то другой. | Тот, кто пишет."
+              explain: "Para que + recuerden: другие."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Это не моё дело. No es ___ mío."
+              a: asunto
+              format: "одно слово"
+              explain: "No es asunto mío. — Это не моё дело."
+            - q: "Он получает пособие по безработице. Cobra el ___."
+              a: paro
+              format: "одно слово"
+              explain: "Cobra el paro. — Он получает пособие по безработице."
+            - q: "Дай мне ещё один шанс. Dame otra ___."
+              a: oportunidad
+              format: "одно слово"
+              explain: "Dame otra oportunidad. — Дай мне ещё один шанс."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Cobra el paro."
+              options: "Он получает пособие по безработице. | Он против забастовки. | Он не хочет работать."
+              explain: "Cobra el paro. — Он получает пособие по безработице."
+              noaudio:
+                q: "Что значит «Cobra el paro»?"
+                options: "Он получает пособие по безработице. | Он против забастовки. | Он не хочет работать."
+            - say: "Dame otra oportunidad."
+              options: "Дай мне ещё один шанс. | Это твой последний шанс. | Дай мне ещё немного времени."
+              explain: "Dame otra oportunidad. — Дай мне ещё один шанс."
+              noaudio:
+                q: "Что значит «Dame otra oportunidad»?"
+                options: "Дай мне ещё один шанс. | Это твой последний шанс. | Дай мне ещё немного времени."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Estoy en paro desde marzo."
+              ru: "Я без работы с марта."
+
+  - id: para_que
+    kind: grammar
+    title: "Para que me llamen"
+    goal: "объяснить, зачем"
+    version: 2
+    allow: [despertadores, durmamos, aire, engordar, engorde, lento, lentamente, "esté"]
+    blocks:
+      - compare:
+          id: uno_dos
+          title: "Один человек или двое"
+          cards:
+            - head: "делаю для себя"
+              say: false
+              label: "para + инфинитив"
+              tone: blue
+              ex: ["Estudio **para aprobar**. — Учусь, чтобы сдать.", "Llamo **para saber** la hora. — Звоню, чтобы узнать время."]
+            - head: "делаю, чтобы другой…"
+              say: false
+              label: "para que + subjuntivo"
+              tone: sun
+              ex:
+                - "Estudio **para que** mi madre **esté** contenta. — Учусь, чтобы мама была довольна."
+                - "Llamo **para que** me **digas** la hora. — Звоню, чтобы ты сказал мне время."
+      - note:
+          id: vsegda
+          text: "**Para que** — всегда с subjuntivo: цель ещё не достигнута. Вопрос — **¿para qué?**, отдельно и с ударением."
+      - choose:
+          title: "Выберите"
+          skill: para_que
+          rule: uno_dos
+          items:
+            - q: "Te lo digo para que lo ___. (ты)"
+              options: "sepas | sabes | saber"
+              explain: "Para que → sepas."
+            - q: "Ha venido para ___ con nosotros. (он сам)"
+              options: "cenar | que cene | cena"
+              explain: "Один человек — инфинитив."
+            - q: "Abre la ventana para que ___ aire."
+              options: "entre | entra | entrar"
+              explain: "Воздух войдёт → entre."
+            - q: "¿___ sirve esto?"
+              options: "Para qué | Para que | Porque"
+              explain: "Вопрос — para qué."
+      - write:
+          title: "Впишите форму"
+          skill: para_que
+          rule: vsegda
+          format: "одно слово"
+          items:
+            - q: "Habla despacio para que te (entender, yo) ___."
+              a: entienda
+              explain: "Entiendo → entienda."
+            - q: "Te dejo la llave para que (poder, tú) ___ entrar."
+              a: puedas
+              explain: "Puedes → puedas."
+            - q: "Lo escribo para no (olvidar, yo) ___lo."
+              a: olvidar
+              explain: "Один человек — инфинитив."
+            - q: "Baja la música para que los niños (dormir) ___."
+              a: duerman
+              explain: "Duermen → duerman."
+      - choose:
+          title: "Послушайте"
+          skill: para_que
+          rule: uno_dos
+          items:
+            - say: "Te llamo para que no te preocupes."
+              options: "Звоню, чтобы ты не волновался. | Звоню, чтобы не волноваться самому. | Не звони, я не волнуюсь."
+              explain: "Para que no te preocupes — ты."
+              noaudio:
+                q: "Что значит «Te llamo para que no te preocupes»?"
+                options: "Звоню, чтобы ты не волновался. | Звоню, чтобы не волноваться самому. | Не звони, я не волнуюсь."
+            - say: "Te llamo para no preocuparme."
+              options: "Звоню, чтобы не волноваться самому. | Звоню, чтобы ты не волновался. | Ты звонишь, когда волнуешься."
+              explain: "Para + инфинитив — я сам."
+              noaudio:
+                q: "Что значит «Te llamo para no preocuparme»?"
+                options: "Звоню, чтобы не волноваться самому. | Звоню, чтобы ты не волновался. | Ты звонишь, когда волнуешься."
+      - build:
+          title: "Соберите фразу"
+          skill: para_que
+          rule: uno_dos
+          items:
+            - es: "Te lo cuento para que me ayudes."
+              ru: "Рассказываю тебе это, чтобы ты мне помог."
+              extra: [ayudas]
+            - es: "Hago ejercicio para no engordar."
+              ru: "Я занимаюсь спортом, чтобы не толстеть."
+              extra: [engorde]
+      - write:
+          title: "По-испански"
+          skill: para_que
+          rule: uno_dos
+          format: "фраза по-испански"
+          items:
+            - q: "Я говорю медленно, чтобы ты меня понял."
+              a: "Hablo despacio para que me entiendas | Hablo lento para que me entiendas | Hablo despacio para que me comprendas | Hablo lentamente para que me entiendas"
+              explain: "Para que + entiendas."
+            - q: "Я пришёл, чтобы помочь тебе."
+              a: "He venido para ayudarte | He venido a ayudarte | Vengo a ayudarte | Vengo para ayudarte"
+              explain: "Один человек — инфинитив."
+      - compose:
+          title: "Зачем?"
+          skill: para_que
+          rule: uno_dos
+          items:
+            - q: "Объясните три своих привычки: зачем вы это делаете. Хоть раз — ради другого человека."
+              format: "Me levanto… para…"
+              words: [8, 50]
+              sentences: 3
+              checks:
+                - label: "para + инфинитив"
+                  re: "\\bpara (no )?\\w+(ar|er|ir)(me|te|lo|la|se|los|las|nos)?\\b"
+                - label: "para que + subjuntivo"
+                  re: "\\bpara que (\\w+ ){0,4}\\w+"
+              sample: "Me levanto a las seis para desayunar en silencio. Escondo el chocolate para que mis hijos no lo encuentren. Y pongo tres despertadores para no llegar tarde, pero mi marido los apaga para que durmamos."
+              sample_ru: "Я встаю в шесть, чтобы позавтракать в тишине. Прячу шоколад, чтобы дети его не нашли. И ставлю три будильника, чтобы не опоздать, но муж их выключает, чтобы мы поспали."
+
+  - id: vocab_oferta
+    kind: vocab
+    title: "Se busca"
+    goal: "разобраться в условиях работы"
+    version: 2
+    allow: [sueldo, beca, yoga, catador, queso, quesos, experiencia, "mínima", ninguno, acepto, completa, convenir, "está"]
+    vocab:
+      - "🪑 el puesto [пуэ́сто] — должность, место; киоск :: Es un puesto interesante. — Это интересная должность."
+      - "💶 el salario [сала́рьо] — зарплата :: El salario es bajo. — Зарплата низкая."
+      - "📊 el salario medio [сала́рьо мэ́дьо] — средняя зарплата {forms: [salario medio]} :: ¿Cuál es el salario medio aquí? — Какая здесь средняя зарплата?"
+      - "🕘 la jornada [хорна́да] — рабочий день {note: \"jornada completa — полная ставка.\"} :: Trabajo media jornada. — Я работаю на полставки."
+      - "📜 la condición [кондиθьо́н] — условие :: ¿Cuáles son las condiciones? — Каковы условия?"
+      - "✍️ contratar [контрата́р] — нанимать :: Han contratado a Lucía. — Лусию взяли на работу."
+      - "📥 la solicitud [солиθиту́д] — заявка, заявление :: He mandado la solicitud. — Я отправил заявку."
+      - "🙋 solicitar [солиθита́р] — запрашивать, подавать заявку :: Solicité una beca. — Я подал заявку на стипендию."
+    blocks:
+      - "Лусия открыла сайт вакансий. Том открыл печенье."
+      - learn: ["el puesto", "el salario", "el salario medio", "la jornada"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["el puesto — должность, место; киоск", "el salario — зарплата", "el salario medio — средняя зарплата", "la jornada — рабочий день"]
+      - learn: ["la condición", contratar, "la solicitud", solicitar]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Acepto, pero con una ___. — Я согласен, но с одним условием."
+              options: "condición | salario medio | salario"
+              explain: "la condición — условие."
+            - q: "Nadie ___ en agosto. — В августе никто не нанимает."
+              options: "contrata | Solicita | salario medio"
+              explain: "contratar — нанимать."
+            - q: "Su ___ no ha llegado. — Ваша заявка не пришла."
+              options: "solicitud | condición | salario"
+              explain: "la solicitud — заявка, заявление."
+            - q: "___ más información. — Запроси больше информации."
+              options: "Solicita | contrata | puesto"
+              explain: "solicitar — запрашивать, подавать заявку."
+      - dialogue:
+          id: anuncio
+          title: "Вакансии"
+          lines:
+            - "Lucía: Mira: «Se busca catador de quesos. Media jornada». | Смотри: «Требуется дегустатор сыра. Полставки»."
+            - "Tom: ¡Mi puesto! ¿Y el salario? | Моё место! А зарплата?"
+            - "Lucía: «A convenir». O sea, queso. | «По договорённости». То есть сыром."
+            - "Tom: ¿Cuáles son las condiciones? | Какие условия?"
+            - "Lucía: «Experiencia mínima: diez años». | «Опыт от десяти лет»."
+            - "Tom: Llevo treinta y dos años comiendo queso. | Я тридцать два года ем сыр."
+            - "Lucía: Aquí contratan a un profesor de yoga para perros. | А тут нанимают преподавателя йоги для собак."
+            - "Tom: Manda la solicitud. ¡Manda las dos! | Отправляй заявку. Отправляй обе!"
+      - choose:
+          title: "Какие вакансии нашли?"
+          source: anuncio
+          skill: trabajo_b1
+          items:
+            - q: "¿Por qué le gusta a Tom el primer puesto?"
+              options: "Le encanta el queso. | Está bien pagado. | Está cerca."
+              explain: "Llevo treinta y dos años comiendo queso."
+            - q: "¿Cuántas horas se trabaja?"
+              options: "Media jornada. | Todo el día. | Los fines de semana."
+              explain: "«Media jornada»."
+            - q: "¿Qué hace Tom al final?"
+              options: "Pide los dos trabajos. | No pide ninguno. | Llama a la empresa."
+              explain: "¡Manda las dos!"
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "На одно место двадцать человек. Hay veinte personas para un ___."
+              a: puesto
+              format: "одно слово"
+              explain: "Hay veinte personas para un puesto. — На одно место двадцать человек."
+            - q: "Мне повысили зарплату. Me han subido el ___."
+              a: "salario | sueldo"
+              format: "одно слово"
+              explain: "Me han subido el salario. — Мне повысили зарплату."
+            - q: "Рабочий день — восемь часов. La ___ es de ocho horas."
+              a: jornada
+              format: "одно слово"
+              explain: "La jornada es de ocho horas. — Рабочий день — восемь часов."
+            - q: "В августе никто не нанимает. Nadie ___ en agosto."
+              a: contrata
+              format: "одно слово"
+              explain: "Nadie contrata en agosto. — В августе никто не нанимает."
+      - write:
+          title: "Одним словом"
+          free: true
+          skill: trabajo_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "El dinero que recibes cada mes: el ___."
+              a: "salario | sueldo"
+              explain: "Зарплата — el salario."
+            - q: "Trabajo cuatro horas al día: media ___."
+              a: jornada
+              explain: "Полставки — media jornada."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Acepto, pero con una condición."
+              options: "Я согласен, но с одним условием. | Я не согласен с условиями. | Условия меня не интересуют."
+              explain: "Acepto, pero con una condición. — Я согласен, но с одним условием."
+              noaudio:
+                q: "Что значит «Acepto, pero con una condición»?"
+                options: "Я согласен, но с одним условием. | Я не согласен с условиями. | Условия меня не интересуют."
+            - say: "Solicité una beca."
+              options: "Я подал заявку на стипендию. | Мне дали стипендию. | Я отказался от стипендии."
+              explain: "Solicité una beca. — Я подал заявку на стипендию."
+              noaudio:
+                q: "Что значит «Solicité una beca»?"
+                options: "Я подал заявку на стипендию. | Мне дали стипендию. | Я отказался от стипендии."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Su solicitud no ha llegado."
+              ru: "Ваша заявка не пришла."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Gana más que el salario medio."
+              ru: "Он зарабатывает больше средней зарплаты."
+
+  - id: escucha_oferta
+    kind: practice
+    supplemental: true
+    title: "На слух · Ищем работу"
+    goal: "узнать на слух слова вакансий и резюме"
+    version: 2
+    allow: [sueldo, beca, acepto, el, la, a, de, en, con, subido, un, tiene, "está", que]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Gana más que el salario medio."
+              options: "Он зарабатывает больше средней зарплаты. | Рабочий день — восемь часов. | На одно место двадцать человек."
+              explain: "Gana más que el salario medio. — Он зарабатывает больше средней зарплаты."
+              noaudio:
+                q: "Что значит «Gana más que el salario medio»?"
+                options: "Он зарабатывает больше средней зарплаты. | Рабочий день — восемь часов. | На одно место двадцать человек."
+            - say: "La jornada es de ocho horas."
+              options: "Рабочий день — восемь часов. | На одно место двадцать человек. | В августе никто не нанимает."
+              explain: "La jornada es de ocho horas. — Рабочий день — восемь часов."
+              noaudio:
+                q: "Что значит «La jornada es de ocho horas»?"
+                options: "Рабочий день — восемь часов. | На одно место двадцать человек. | В августе никто не нанимает."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "No es asunto mío."
+              q: "No es ___ mío."
+              a: asunto
+              format: "одно слово"
+              noaudio:
+                q: "Это не моё дело. No es ___ mío."
+                a: asunto
+                format: "одно слово"
+              explain: "No es asunto mío. — Это не моё дело."
+            - say: "Cobra el paro."
+              q: "Cobra el ___."
+              a: paro
+              format: "одно слово"
+              noaudio:
+                q: "Он получает пособие по безработице. Cobra el ___."
+                a: paro
+                format: "одно слово"
+              explain: "Cobra el paro. — Он получает пособие по безработице."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "Nadie contrata en agosto."
+              q: "Какое слово прозвучало?"
+              options: "contrata | puesto | asunto"
+              noaudio:
+                q: "В августе никто не нанимает. Nadie ___ en agosto."
+                options: "contrata | puesto | asunto"
+              explain: "Nadie contrata en agosto. — В августе никто не нанимает."
+            - say: "Acepto, pero con una condición."
+              q: "Какое слово прозвучало?"
+              options: "condición | solicitud | está en paro"
+              noaudio:
+                q: "Я согласен, но с одним условием. Acepto, pero con una ___."
+                options: "condición | solicitud | está en paro"
+              explain: "Acepto, pero con una condición. — Я согласен, но с одним условием."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Hay veinte personas para un puesto."
+              options: "На одно место двадцать человек. | В августе никто не нанимает. | Рабочий день — восемь часов."
+              explain: "Hay veinte personas para un puesto. — На одно место двадцать человек."
+              noaudio:
+                q: "Что значит «Hay veinte personas para un puesto»?"
+                options: "На одно место двадцать человек. | В августе никто не нанимает. | Рабочий день — восемь часов."
+            - say: "Dame otra oportunidad."
+              options: "Дай мне ещё один шанс. | Ваша заявка не пришла. | Мне повысили зарплату."
+              explain: "Dame otra oportunidad. — Дай мне ещё один шанс."
+              noaudio:
+                q: "Что значит «Dame otra oportunidad»?"
+                options: "Дай мне ещё один шанс. | Ваша заявка не пришла. | Мне повысили зарплату."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Mi vecino está en paro."
+              q: "Mi vecino ___."
+              a: "está en paro"
+              format: "выражение: 3 слова"
+              noaudio:
+                q: "Мой сосед без работы. Mi vecino ___."
+                a: "está en paro | no tiene trabajo"
+                format: "выражение: 3 слова"
+              explain: "Mi vecino está en paro. — Мой сосед без работы."
+            - say: "Me han subido el salario."
+              q: "Me han subido el ___."
+              a: salario
+              format: "одно слово"
+              noaudio:
+                q: "Мне повысили зарплату. Me han subido el ___."
+                a: "salario | sueldo"
+                format: "одно слово"
+              explain: "Me han subido el salario. — Мне повысили зарплату."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Solicité una beca."
+              a: "Solicité una beca"
+              explain: "Solicité una beca. — Я подал заявку на стипендию."
+              noaudio:
+                q: "Напишите по-испански: «Я подал заявку на стипендию»."
+                a: "Solicité una beca"
+            - say: "Han contratado a Lucía."
+              a: "Han contratado a Lucía"
+              explain: "Han contratado a Lucía. — Лусию взяли на работу."
+              noaudio:
+                q: "Напишите по-испански: «Лусию взяли на работу»."
+                a: "Han contratado a Lucía"
+
+  - id: por_para
+    kind: grammar
+    title: "¿Por o para?"
+    goal: "выбрать предлог"
+    version: 2
+    allow: [entrevista, consigue, bilbao, planta, plantas, moto, "está"]
+    vocab:
+      - "🎯 proponerse [пропонэ́рсэ] — поставить себе цель, намереваться {forms: [me he propuesto, se propone, proponerse, me propongo]} :: Me he propuesto dejar de fumar. — Я решил бросить курить."
+      - "🧭 el propósito [пропо́сито] — намерение, цель :: Tengo un propósito para este año. — У меня есть цель на этот год."
+    blocks:
+      - compare:
+          id: dva
+          title: "Причина и цель"
+          cards:
+            - head: por
+              say: false
+              label: "из-за чего, через что, за сколько"
+              tone: sun
+              ex:
+                - "Lo hago **por** ti. — Делаю это ради тебя, из-за тебя."
+                - "Gracias **por** venir. — Спасибо, что пришёл."
+                - "Lo vendo **por** diez euros. — Продаю за десять евро."
+            - head: para
+              say: false
+              label: "для чего, для кого, к какому сроку"
+              tone: blue
+              ex:
+                - "Lo hago **para** ti. — Делаю это для тебя (тебе)."
+                - "Es **para** el lunes. — Это к понедельнику."
+                - "**Para** mí, es caro. — По-моему, дорого."
+      - table:
+          id: por_ustoich
+          title: "Por в готовых выражениях"
+          rows:
+            - ["por la mañana", "утром"]
+            - ["por teléfono", "по телефону"]
+            - ["dos veces por semana", "два раза в неделю"]
+            - ["pasear por el parque", "гулять по парку"]
+            - ["está por hacer", "ещё не сделано"]
+      - note:
+          id: vopros
+          text: "Проверьте вопросом: _из-за чего? по чему? взамен чего?_ — **por**. _Для чего? кому? куда? к когда?_ — **para**."
+      - choose:
+          title: "Por или para?"
+          skill: por_para
+          rule: dva
+          items:
+            - q: "Este regalo es ___ Ana."
+              options: "para | por"
+              explain: "Кому? — para."
+            - q: "No salimos ___ la lluvia."
+              options: "por | para"
+              explain: "Из-за чего? — por."
+            - q: "Necesito el traje ___ el viernes."
+              options: "para | por"
+              explain: "К какому сроку? — para."
+            - q: "Cambié el coche ___ una moto."
+              options: "por | para"
+              explain: "Взамен чего? — por."
+      - choose:
+          title: "Послушайте"
+          skill: por_para
+          rule: dva
+          items:
+            - say: "Lo hice por mi hermano."
+              options: "Я сделал это ради брата. | Я сделал это вместе с братом. | Мне это сделал брат."
+              explain: "Por — ради, из-за."
+              noaudio:
+                q: "Что значит «Lo hice por mi hermano»?"
+                options: "Я сделал это ради брата. | Я сделал это вместе с братом. | Мне это сделал брат."
+            - say: "El tren para Bilbao sale ahora."
+              options: "Поезд в Бильбао отправляется. | Поезд едет через Бильбао. | Поезд пришёл из Бильбао."
+              explain: "Para — направление."
+              noaudio:
+                q: "Что значит «El tren para Bilbao sale ahora»?"
+                options: "Поезд в Бильбао отправляется. | Поезд едет через Бильбао. | Поезд пришёл из Бильбао."
+      - write:
+          title: "Впишите предлог"
+          skill: por_para
+          rule: vopros
+          format: "por / para"
+          items:
+            - q: "Trabaja ___ la noche."
+              a: por
+              explain: "Часть суток — por."
+            - q: "Estudia ___ médico."
+              a: para
+              explain: "Цель — para."
+            - q: "Te llamo ___ teléfono."
+              a: por
+              explain: "Способ связи — por."
+            - q: "___ mí, es un error."
+              a: "Para"
+              explain: "Мнение — para."
+      - learn: [proponerse, "el propósito"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["proponerse — поставить себе цель, намереваться", "el propósito — намерение, цель"]
+      - write:
+          title: "Впишите слово"
+          rule: none
+          items:
+            - q: "Когда он ставит себе цель, он её достигает. Cuando ___ algo, lo consigue."
+              a: "se propone"
+              format: "выражение: 2 слова"
+              explain: "Cuando se propone algo, lo consigue. — Когда он ставит себе цель, он её достигает."
+            - q: "Он сделал это нарочно. Lo hizo a ___."
+              a: "propósito"
+              format: "одно слово"
+              explain: "Lo hizo a propósito. — Он сделал это нарочно."
+      - build:
+          title: "Соберите фразу"
+          skill: por_para
+          rule: dva
+          items:
+            - es: "Gracias por llamarme para la entrevista."
+              ru: "Спасибо, что пригласили меня на собеседование."
+              extra: [porque]
+      - write:
+          title: "По-испански"
+          skill: por_para
+          rule: vopros
+          format: "фраза по-испански"
+          items:
+            - q: "Спасибо за помощь."
+              a: "Gracias por la ayuda | Gracias por tu ayuda | Gracias por su ayuda | Gracias por ayudarme | Muchas gracias por la ayuda"
+              explain: "За что? — por."
+            - q: "Это к понедельнику."
+              a: "Es para el lunes | Esto es para el lunes"
+              explain: "К сроку — para."
+      - compose:
+          title: "Подарок"
+          skill: por_para
+          rule: dva
+          items:
+            - q: "Вы купили кому-то подарок. Скажите, для кого он, за что (почему), за сколько и к какому дню."
+              format: "Es para… por…"
+              words: [8, 45]
+              sentences: 3
+              checks:
+                - label: "для кого, к сроку"
+                  re: "\\bpara\\b(.|\\n)*\\bpara\\b"
+                - label: "за что, за сколько"
+                  re: "\\bpor\\b(.|\\n)*\\bpor\\b"
+              sample: "El regalo es para mi vecina, por regar mis plantas todo el verano. Lo encontré en el mercado por doce euros. Lo necesito para el sábado, porque es su cumpleaños. Es una planta."
+              sample_ru: "Подарок для соседки — за то, что всё лето поливала мои цветы. Я нашла его на рынке за двенадцать евро. Он нужен к субботе, у неё день рождения. Это растение."
+
+  - id: vocab_persona
+    kind: vocab
+    title: "¿Qué se le da bien?"
+    goal: "рассказать о своих умениях"
+    version: 2
+    allow: [equipo, ventas, baile, cursos, ensayo, entrevista, "consiguió", empresa, estoy, "está"]
+    vocab:
+      - "🎯 se me da bien, mal [сэ мэ да бьен маль] — мне хорошо, плохо даётся {forms: [se me dan bien, se me da mal, se me da bien, se te da bien, se le da bien, se me dan mal]} :: Se me dan bien los números. — Мне хорошо даются цифры."
+      - "💪 capaz de [капа́θ дэ] — способный {forms: [capaz de, capaces de, capaz], note: \"Множественное — capaces.\"} :: Es capaz de todo. — Он способен на всё."
+      - "🧠 la capacidad [капаθида́д] — способность; вместимость :: Tiene capacidad para escuchar. — У него есть способность слушать."
+      - "🏋️ el esfuerzo [эсфуэ́рθо] — усилие :: Merece el esfuerzo. — Это стоит усилий."
+      - "🏃 esforzarse [эсфорθа́рсэ] — стараться, прилагать усилия {forms: [me esfuerzo, se esfuerza por, se esfuerza, esforzarse, esforzarme, se esfuerzan], note: \"Чередование: me esfuerzo.\"} :: Me esfuerzo mucho. — Я очень стараюсь."
+      - "🌅 madrugar [мадруга́р] — вставать рано :: Odio madrugar. — Ненавижу рано вставать."
+      - "🙌 dispuesto/a a [диспуэ́сто а] — готовый (на что-то) {forms: [dispuesto a, dispuesta a, dispuestos a, dispuestas a]} :: Estoy dispuesto a aprender. — Я готов учиться."
+      - "🎓 la formación [формаθьо́н] — образование, подготовка :: Tengo formación en ventas. — У меня подготовка в продажах."
+    blocks:
+      - "Лусия репетирует с Томом. Она — строгий начальник. Очень строгий."
+      - learn: ["se me da bien, mal", "capaz de", "la capacidad", "el esfuerzo"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "___ mentir. — Врать у меня плохо получается."
+              options: "Se me da mal | capaz de | esfuerzo"
+              explain: "se me da bien, mal — мне хорошо, плохо даётся."
+            - q: "No soy ___ decir que no. — Я не способен сказать «нет»."
+              options: "capaz de | Se me da mal | esfuerzo"
+              explain: "capaz de — способный."
+            - q: "Un cine con ___ para cien personas. — Кинотеатр на сто мест."
+              options: "capacidad | esfuerzo | Se me da mal"
+              explain: "la capacidad — способность; вместимость."
+            - q: "Lo consiguió sin ___. — Он добился этого без усилий."
+              options: "esfuerzo | capacidad | capaz de"
+              explain: "el esfuerzo — усилие."
+      - learn: [esforzarse, madrugar, "dispuesto/a a", "la formación"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs:
+            - "esforzarse — стараться, прилагать усилия"
+            - "madrugar — вставать рано"
+            - "dispuesto/a a — готовый (на что-то)"
+            - "la formación — образование, подготовка"
+      - dialogue:
+          id: ensayo
+          title: "Репетиция"
+          lines:
+            - "Lucía: Buenos días. ¿Qué se le da bien? | Добрый день. Что вам хорошо даётся?"
+            - "Tom: Se me da bien dormir. | Мне хорошо даётся спать."
+            - "Lucía: Tom. | Том."
+            - "Tom: Perdón. Se me dan bien los números y soy capaz de trabajar en equipo. | Простите. Мне хорошо даются цифры, и я способен работать в команде."
+            - "Lucía: ¿Está dispuesto a madrugar? | Вы готовы рано вставать?"
+            - "Tom: ¿Cuánto es «madrugar»? | А «рано» — это во сколько?"
+            - "Lucía: A las seis. | В шесть."
+            - "Tom: Me esforzaré por no llorar. | Я постараюсь не плакать."
+            - "Lucía: ¿Qué formación tiene? | Какое у вас образование?"
+            - "Tom: Economía. Y dos cursos de baile. | Экономика. И два курса танцев."
+            - "Lucía: Eso, no lo digas. | Вот этого не говори."
+      - choose:
+          title: "Готов ли Том?"
+          source: ensayo
+          skill: cualidades_b1
+          items:
+            - q: "¿Qué se le da bien a Tom, de verdad?"
+              options: "Los números. | Madrugar. | Mentir."
+              explain: "Se me dan bien los números."
+            - q: "¿Qué no le gusta nada?"
+              options: "Levantarse temprano. | Trabajar con gente. | Bailar."
+              explain: "Me esforzaré por no llorar."
+            - q: "¿Qué no debe contar en la entrevista?"
+              options: "Los cursos de baile. | La carrera de Economía. | Su edad."
+              explain: "Y dos cursos de baile. — Eso, no lo digas."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Врать у меня плохо получается. ___ mentir."
+              a: "Se me da mal | No sé"
+              format: "выражение: 4 слова"
+              explain: "Se me da mal mentir. — Врать у меня плохо получается."
+            - q: "Кинотеатр на сто мест. Un cine con ___ para cien personas."
+              a: capacidad
+              format: "одно слово"
+              explain: "Un cine con capacidad para cien personas. — Кинотеатр на сто мест."
+            - q: "Он добился этого без усилий. Lo consiguió sin ___."
+              a: esfuerzo
+              format: "одно слово"
+              explain: "Lo consiguió sin esfuerzo. — Он добился этого без усилий."
+            - q: "Завтра я рано встаю. Mañana ___."
+              a: "madrugo | me levanto temprano"
+              format: "одно слово"
+              explain: "Mañana madrugo. — Завтра я рано встаю."
+            - q: "Обучение оплачивает компания. La empresa paga la ___."
+              a: "formación"
+              format: "одно слово"
+              explain: "La empresa paga la formación. — Обучение оплачивает компания."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Me esfuerzo mucho."
+              ru: "Я очень стараюсь."
+      - write:
+          title: "Скажите иначе"
+          free: true
+          skill: cualidades_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Me levanto a las cinco todos los días: me toca ___."
+              a: madrugar
+              explain: "Вставать рано — madrugar."
+            - q: "Soy ___ de comer tres pizzas."
+              a: capaz
+              explain: "Способен — capaz de."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "No soy capaz de decir que no."
+              options: "Я не способен сказать «нет». | Он ни на что не способен. | Я могу сказать «нет»."
+              explain: "No soy capaz de decir que no. — Я не способен сказать «нет»."
+              noaudio:
+                q: "Что значит «No soy capaz de decir que no»?"
+                options: "Я не способен сказать «нет». | Он ни на что не способен. | Я могу сказать «нет»."
+            - say: "Estoy dispuesto a aprender."
+              options: "Я готов учиться. | Мне нравится учить других. | Я не хочу больше учиться."
+              explain: "Estoy dispuesto a aprender. — Я готов учиться."
+              noaudio:
+                q: "Что значит «Estoy dispuesto a aprender»?"
+                options: "Я готов учиться. | Мне нравится учить других. | Я не хочу больше учиться."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Estoy dispuesto a aprender."
+              ru: "Я готов учиться."
+
+  - id: repaso_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · шить · боюсь"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [el, la, a, de, hecho, las, un, al, "opinión", tarde, que]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "No sigo la moda."
+              options: "Я не слежу за модой. | Это зимняя вещь. | Бабушка шила по ночам."
+              explain: "No sigo la moda. — Я не слежу за модой."
+              noaudio:
+                q: "Что значит «No sigo la moda»?"
+                options: "Я не слежу за модой. | Это зимняя вещь. | Бабушка шила по ночам."
+            - say: "Me temo que es demasiado tarde."
+              options: "Боюсь, уже слишком поздно. | Бабушка шила по ночам. | Это необъективное мнение."
+              explain: "Me temo que es demasiado tarde. — Боюсь, уже слишком поздно."
+              noaudio:
+                q: "Что значит «Me temo que es demasiado tarde»?"
+                options: "Боюсь, уже слишком поздно. | Бабушка шила по ночам. | Это необъективное мнение."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Это необъективное мнение. No es una opinión ___."
+              a: objetiva
+              format: "одно слово, начинается на «o…»"
+              explain: "No es una opinión objetiva. — Это необъективное мнение."
+            - q: "Рубашка в полоску. Una camisa ___."
+              a: rayada
+              format: "одно слово, начинается на «r…»"
+              explain: "Una camisa rayada. — Рубашка в полоску."
+            - q: "Бабушка шила по ночам. Mi abuela ___ de noche."
+              a: "cosía"
+              format: "одно слово, начинается на «c…»"
+              explain: "Mi abuela cosía de noche. — Бабушка шила по ночам."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Ató al perro a un árbol."
+              ru: "Он привязал собаку к дереву."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Это обычное платье. Es un vestido ___."
+              a: corriente
+              format: "одно слово, начинается на «c…»"
+              explain: "Es un vestido corriente. — Это обычное платье."
+            - q: "Возьми дождевик, идёт дождь. Coge el ___, llueve."
+              a: impermeable
+              format: "одно слово, начинается на «i…»"
+              explain: "Coge el impermeable, llueve. — Возьми дождевик, идёт дождь."
+            - q: "Это зимняя вещь. Es una ___ de invierno."
+              a: prenda
+              format: "одно слово, начинается на «p…»"
+              explain: "Es una prenda de invierno. — Это зимняя вещь."
+            - q: "Поздно. Собственно, уже двенадцать. Es tarde. ___, ya son las doce."
+              a: "De hecho"
+              format: "выражение: 2 слова, начинается на «d…»"
+              explain: "Es tarde. De hecho, ya son las doce. — Поздно. Собственно, уже двенадцать."
+
+  - id: oferta
+    kind: reading
+    title: "Se busca persona con paciencia"
+    goal: "прочитать объявление и решить, подходит ли работа"
+    version: 2
+    allow:
+      - el
+      - clip
+      - clipes
+      - la
+      - grapadora
+      - grapadoras
+      - paciencia
+      - paciencias
+      - "atención"
+      - al
+      - cliente
+      - cantidad
+      - cantidades
+      - a
+      - cargo
+      - de
+      - jubilarse
+      - loro
+      - loros
+      - diga
+      - lo
+      - que
+      - ofrecer
+      - familiar
+      - planta
+      - revista
+      - seguros
+      - ventas
+      - entrevistas
+      - "enseñará"
+      - contratada
+      - empresa
+      - "hernández"
+      - mercedes
+      - "doña"
+      - "páginas"
+      - completa
+      - "está"
+      - jubilar
+      - ofrecemos
+      - colabora
+      - colaborar
+    vocab:
+      - "🏢 la compañía [компаньи́а] — компания, фирма :: Es una compañía pequeña. — Это маленькая компания."
+      - "📎 los artículos de oficina [арти́кулос дэ офиθи́на] — канцтовары, офисные товары {forms: [artículos de oficina]} :: Venden artículos de oficina. — Они продают канцтовары."
+      - "🏬 el departamento [дэпартамэ́нто] — отдел {note: \"В Америке — и «квартира».\"} :: Dirige el departamento de ventas. — Она руководит отделом продаж."
+      - "📅 laborable [лабора́бле] — рабочий (о дне) :: Abrimos los días laborables. — Мы работаем по будням."
+      - "🤝 colaborar con [колабора́р кон] — сотрудничать с {forms: [colabora con, colaborar, colaboran con, colaborar con, colabora, colaboraba, colaborabais, colaboraban, colaborabas, colaborad, colaborado, colaboramos, colaboran, colaborando, colaboraron, colaboraría, colaboraríais, colaboraríamos, colaborarían, colaborarías, colaboras, colaboraste, colaborasteis, colabore, colaboren, colaboro, colaborábamos, colaboráis, colaboré, colaboró]} :: Colabora con una revista. — Он сотрудничает с журналом."
+    blocks:
+      - "Это объявление Том читал вслух трижды, каждый раз другим голосом."
+      - learn: ["la compañía", "los artículos de oficina", "el departamento"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["la compañía — компания, фирма", "los artículos de oficina — канцтовары, офисные товары", "el departamento — отдел"]
+      - learn: [laborable, "colaborar con"]
+      - reading:
+          id: anuncio_clip
+          title: "Clips Hernández busca"
+          text: |
+            **Clips Hernández**, compañía familiar de **artículos de oficina** desde 1974, busca una persona para su **departamento** de atención al cliente. No, no es un trabajo aburrido. Usted no sabe la cantidad de gente que tiene problemas con una grapadora.
+
+            **Buscamos a alguien que** hable inglés y español, que tenga paciencia y que no cuelgue el teléfono, diga lo que diga el cliente. Nos gusta el sentido del humor. El humor del cliente nos gusta menos. Es importante que sepa escuchar **para que** la gente se calme sola: funciona nueve de cada diez veces.
+
+            **Ofrecemos:** contrato de un año, jornada completa los días **laborables**, de nueve a cinco, y viernes por la tarde libres. Salario: el normal, más todos los clips que necesite. **Formación** a cargo de la empresa: dos semanas con doña Mercedes, que lleva cuarenta y un años contestando ese teléfono y quiere jubilarse.
+
+            **Para solicitar el puesto**, no mande un currículum de ocho páginas. Mande una carta y cuéntenos una vez en que tuvo mucha paciencia. Las entrevistas serán en junio. No traiga animales: el año pasado hubo un problema con un loro.
+          translation: |
+            «Клипс Эрнандес», семейная компания канцтоваров с 1974 года, ищет сотрудника в отдел по работе с клиентами. Нет, работа не скучная. Вы не представляете, сколько у людей проблем со степлером.
+
+            Ищем того, кто говорит по-английски и по-испански, терпелив и не вешает трубку, что бы клиент ни сказал. Нам нравится чувство юмора. Юмор клиента нравится меньше. Важно уметь слушать, чтобы люди успокаивались сами: это помогает в девяти случаях из десяти.
+
+            Предлагаем: контракт на год, полный рабочий день по будням с девяти до пяти, свободные вечера пятницы. Зарплата: обычная плюс сколько угодно скрепок. Обучение за счёт компании: две недели с доньей Мерседес, которая сорок один год отвечает на этот телефон и хочет на пенсию.
+
+            Чтобы подать заявку, не присылайте резюме на восемь страниц. Пришлите письмо и расскажите, когда вам понадобилось много терпения. Собеседования — в июне. Не приводите животных: в прошлом году была история с попугаем.
+      - table:
+          title: "Слова к объявлению"
+          rows:
+            - ["el clip", "скрепка"]
+            - ["la grapadora", "степлер"]
+            - ["la paciencia", "терпение"]
+            - ["la atención al cliente", "работа с клиентами"]
+            - ["la cantidad", "количество"]
+            - ["a cargo de", "за счёт"]
+            - [jubilarse, "выйти на пенсию"]
+            - ["el loro", "попугай"]
+            - ["diga lo que diga", "что бы ни сказал"]
+            - [ofrecer, "предлагать"]
+      - choose:
+          title: "Подходит ли Тому эта работа?"
+          source: anuncio_clip
+          skill: trabajo_b1
+          items:
+            - q: "¿Qué hará la persona contratada?"
+              options: "Hablar con clientes por teléfono. | Vender en la calle. | Hacer clips."
+              explain: "Departamento de atención al cliente… que no cuelgue el teléfono."
+            - q: "¿Qué día se trabaja menos?"
+              options: "El viernes. | El lunes. | El sábado."
+              explain: "Viernes por la tarde libres."
+            - q: "¿Quién le enseñará el trabajo?"
+              options: "Una mujer que se va a jubilar. | El señor Hernández. | Nadie."
+              explain: "Dos semanas con doña Mercedes… quiere jubilarse."
+            - q: "¿Qué hay que mandar?"
+              options: "Una carta con una historia. | Un currículum largo. | Una foto."
+              explain: "Mande una carta y cuéntenos una vez en que tuvo mucha paciencia."
+            - q: "¿Qué puede ser un problema para Tom?"
+              options: "El animal que lleva en el traje. | El inglés. | La edad."
+              explain: "No traiga animales."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Он работает в страховой компании. Trabaja en una ___ de seguros."
+              a: "compañía | empresa"
+              format: "одно слово"
+              explain: "Trabaja en una compañía de seguros. — Он работает в страховой компании."
+            - q: "Мой отдел на третьем этаже. Mi ___ está en la tercera planta."
+              a: departamento
+              format: "одно слово"
+              explain: "Mi departamento está en la tercera planta. — Мой отдел на третьем этаже."
+            - q: "Завтра нерабочий день. Mañana no es ___."
+              a: laborable
+              format: "одно слово"
+              explain: "Mañana no es laborable. — Завтра нерабочий день."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Venden artículos de oficina."
+              ru: "Они продают канцтовары."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Colabora con una revista."
+              ru: "Он сотрудничает с журналом."
+      - write:
+          title: "Впишите форму"
+          free: true
+          skill: para_que
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Hay que escuchar para que la gente se (calmar) ___."
+              a: calme
+              explain: "Para que → calme."
+            - q: "Buscan a alguien que no (colgar) ___ el teléfono."
+              a: cuelgue
+              explain: "Cuelga → cuelgue."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Mañana no es laborable."
+              options: "Завтра нерабочий день. | Завтра рабочий день. | Завтра я не выхожу."
+              explain: "Mañana no es laborable. — Завтра нерабочий день."
+              noaudio:
+                q: "Что значит «Mañana no es laborable»?"
+                options: "Завтра нерабочий день. | Завтра рабочий день. | Завтра я не выхожу."
+            - say: "Dirige el departamento de ventas."
+              options: "Она руководит отделом продаж. | Она работает в отделе продаж. | Она продаёт квартиры."
+              explain: "Dirige el departamento de ventas. — Она руководит отделом продаж."
+              noaudio:
+                q: "Что значит «Dirige el departamento de ventas»?"
+                options: "Она руководит отделом продаж. | Она работает в отделе продаж. | Она продаёт квартиры."
+
+  - id: llevo_buscando
+    kind: grammar
+    title: "Llevo un mes buscando"
+    goal: "сказать, сколько времени это длится"
+    version: 2
+    allow: [conseguimos, oportunidad, juntos, "inglés", la, a, que]
+    vocab:
+      - "🏅 merecer [мэрэθэ́р] — заслуживать {forms: [te mereces, merece, merezco, me lo merezco], note: \"Я заслуживаю — merezco.\"} :: Te mereces unas vacaciones. — Ты заслужил отпуск."
+      - "🏁 lograr [логра́р] — добиться, суметь :: Lo he logrado. — У меня получилось."
+    blocks:
+      - examples:
+          title: "Уже столько времени"
+          items:
+            - "**Llevo** un mes **buscando** trabajo. — Я уже месяц ищу работу."
+            - "**Lleva** dos horas **hablando**. — Он говорит уже два часа."
+            - "**Llevamos** años sin **vernos**. — Мы годами не видимся."
+      - table:
+          id: llevar_f
+          title: "Llevar + время + герундий"
+          rows:
+            - ["делаю уже…", "**llevo** tres años **estudiando**"]
+            - ["не делаю уже…", "**llevo** tres años **sin fumar**"]
+            - ["сколько уже…?", "**¿Cuánto tiempo llevas** viviendo aquí?"]
+            - ["нахожусь уже…", "**llevo** una hora aquí"]
+      - note:
+          id: nastoyashchee
+          text: "По-русски «ищу уже месяц» — и по-испански настоящее: **llevo**. То же значат _busco trabajo **desde hace** un mes_ и _**hace** un mes **que** busco trabajo_. В прошлом — **llevaba**: _**llevaba** un mes buscando cuando me llamaron_."
+      - choose:
+          title: "Выберите"
+          skill: llevar_gerundio
+          rule: llevar_f
+          items:
+            - q: "Llevo dos años ___ español."
+              options: "estudiando | estudiar | sin estudiado"
+              explain: "Llevar + герундий."
+            - q: "Lleva una semana sin ___. (не курит)"
+              options: "fumar | fumando | fumado"
+              explain: "Sin + инфинитив."
+            - q: "___ una hora esperando cuando llegó."
+              options: "Llevaba | Llevo | Lleva"
+              explain: "В прошлом — llevaba."
+      - write:
+          title: "Скажите через llevar"
+          skill: llevar_gerundio
+          rule: nastoyashchee
+          format: "одно слово"
+          items:
+            - q: "Vivo aquí desde hace diez años. → ___ diez años viviendo aquí."
+              a: "Llevo"
+              explain: "Vivo → llevo viviendo."
+            - q: "Trabajan juntos desde hace un mes. → Llevan un mes ___ juntos."
+              a: trabajando
+              explain: "Trabajar → trabajando."
+            - q: "No comemos carne desde hace un año. → Llevamos un año sin ___ carne."
+              a: comer
+              explain: "Sin + инфинитив."
+      - learn: [merecer, lograr]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["merecer — заслуживать", "lograr — добиться, суметь"]
+      - write:
+          title: "Впишите слово"
+          rule: none
+          items:
+            - q: "Он заслуживает шанса. ___ una oportunidad."
+              a: "Merece"
+              format: "одно слово"
+              explain: "Merece una oportunidad. — Он заслуживает шанса."
+            - q: "Нам удалось войти. ___ entrar."
+              a: "Logramos | Conseguimos"
+              format: "одно слово"
+              explain: "Logramos entrar. — Нам удалось войти."
+      - choose:
+          title: "Послушайте"
+          skill: llevar_gerundio
+          rule: llevar_f
+          items:
+            - say: "Llevamos tres horas esperando."
+              options: "Мы ждём уже три часа. | Мы ждали до трёх часов. | Мы придём через три часа."
+              explain: "Llevamos… esperando."
+              noaudio:
+                q: "Что значит «Llevamos tres horas esperando»?"
+                options: "Мы ждём уже три часа. | Мы ждали до трёх часов. | Мы придём через три часа."
+            - say: "Lleva años sin llamarme."
+              options: "Он годами мне не звонит. | Он звонит мне каждый год. | Он позвонил мне через год."
+              explain: "Lleva… sin llamarme."
+              noaudio:
+                q: "Что значит «Lleva años sin llamarme»?"
+                options: "Он годами мне не звонит. | Он звонит мне каждый год. | Он позвонил мне через год."
+      - build:
+          title: "Соберите фразу"
+          skill: llevar_gerundio
+          rule: llevar_f
+          items:
+            - es: "¿Cuánto tiempo llevas viviendo en España?"
+              ru: "Сколько времени ты уже живёшь в Испании?"
+              extra: [vivir]
+            - es: "Llevaba dos días sin dormir."
+              ru: "Он уже два дня не спал."
+              extra: [durmiendo]
+      - write:
+          title: "По-испански"
+          skill: llevar_gerundio
+          rule: nastoyashchee
+          format: "фраза по-испански"
+          items:
+            - q: "Я уже год учу испанский."
+              a: "Llevo un año estudiando español | Llevo un año aprendiendo español | Estudio español desde hace un año | Hace un año que estudio español | Aprendo español desde hace un año"
+              explain: "Llevo + герундий."
+      - compose:
+          title: "О себе"
+          skill: llevar_gerundio
+          rule: llevar_f
+          items:
+            - q: "Скажите: сколько вы уже учите испанский, сколько живёте на нынешнем месте и чего давно не делаете."
+              format: "Llevo…"
+              words: [8, 45]
+              sentences: 2
+              checks:
+                - label: "делаю уже"
+                  re: "\\bllev(o|amos) (\\w+ ){1,6}\\w+ndo\\b"
+                - label: "не делаю"
+                  re: "\\bllev(o|amos) (\\w+ ){1,6}sin \\w+(ar|er|ir)\\w*\\b"
+              sample: "Llevo dos años estudiando español y catorce viviendo en la misma calle. Llevo una semana sin comer chocolate, pero la semana todavía no ha terminado."
+              sample_ru: "Я уже два года учу испанский и четырнадцать живу на одной и той же улице. Неделю не ем шоколад, но неделя ещё не кончилась."
+
+  - id: vocab_tareas
+    kind: vocab
+    title: "Un proyecto entre manos"
+    goal: "описать обязанности и задачи"
+    version: 2
+    allow:
+      - solos
+      - solas
+      - "páginas"
+      - "millón"
+      - "sueño"
+      - ventas
+      - rebajas
+      - exactamente
+      - peleas
+      - responsable
+      - paloma
+      - pareja
+      - plazo
+      - el
+      - la
+      - a
+      - de
+      - que
+      - encarga
+      - encargarse
+      - encargas
+      - encargo
+      - disponemos
+      - disponer
+      - dispongo
+    vocab:
+      - "🫡 encargarse de [энкарга́рсэ дэ] — заниматься, отвечать за {forms: [me encargo de, se encarga de, encargarse de, encárgate de, se encargan de, encarga, encargaba, encargabais, encargaban, encargabas, encargad, encargado, encargamos, encargan, encargando, encargaron, encargaría, encargaríais, encargaríamos, encargarían, encargarías, encargas, encargaste, encargasteis, encargo, encargue, encarguen, encargué, encargábamos, encargáis, encargó]} :: Me encargo de los pedidos. — Я отвечаю за заказы."
+      - "📋 el encargo [энка́рго] — поручение, заказ :: Tengo un encargo para ti. — У меня для тебя поручение."
+      - "📑 el informe [инфо́рмэ] — доклад, отчёт :: Escribe el informe del mes. — Она пишет отчёт за месяц."
+      - "📐 el proyecto [пройе́кто] — проект :: Es un proyecto a largo plazo. — Это долгосрочный проект."
+      - "🛠 realizar [рэалиθа́р] — осуществлять, выполнять {note: \"«Осознать» — darse cuenta, а не realizar.\"} :: Realizó su sueño. — Он осуществил свою мечту."
+      - "📦 distribuir [дистрибуи́р] — распределять, распространять {note: \"Формы: distribuyo, distribuye.\"} :: Distribuye el trabajo entre todos. — Она распределяет работу между всеми."
+      - "🗃 disponer de [диспонэ́р дэ] — располагать, иметь в распоряжении {forms: [disponemos de, dispongo de, disponer de, dispone de, dispondría, dispondríais, dispondríamos, dispondrían, dispondrías, dispone, disponed, disponemos, disponen, dispones, disponga, dispongan, dispongo, disponiendo, disponéis, disponía, disponíais, disponíamos, disponían, disponías, dispuesto, dispuse, dispusieron, dispusimos, dispusiste, dispusisteis, dispuso, dispón], note: \"Как poner: dispongo.\"} :: Disponemos de poco tiempo. — У нас мало времени."
+      - "🏆 superar [супэра́р] — превосходить; преодолевать :: Ha superado su miedo. — Он преодолел свой страх."
+    blocks:
+      - "Лусия уже работает: её взяли в тот самый магазин. Она объясняет Тому, чем занимается весь день."
+      - learn: ["encargarse de", "el encargo", "el informe", "el proyecto"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["encargarse de — заниматься, отвечать за", "el encargo — поручение, заказ", "el informe — доклад, отчёт", "el proyecto — проект"]
+      - learn: [realizar, distribuir, "disponer de", superar]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "___ encargos especiales. — Мы выполняем особые заказы."
+              options: "Realizamos | superaron | Distribuimos"
+              explain: "realizar — осуществлять, выполнять."
+            - q: "___ libros. — Мы распространяем книги."
+              options: "Distribuimos | superaron | Realizamos"
+              explain: "distribuir — распределять, распространять."
+            - q: "No ___ coche. — Машины у меня в распоряжении нет."
+              options: "dispongo de | se encarga de | encargo"
+              explain: "disponer de — располагать, иметь в распоряжении."
+            - q: "Las ventas ___ el millón. — Продажи превысили миллион."
+              options: "superaron | Realizamos | Distribuimos"
+              explain: "superar — превосходить; преодолевать."
+      - dialogue:
+          id: turno
+          title: "Будни Лусии"
+          lines:
+            - "Tom: ¿De qué te encargas exactamente? | Чем именно ты занимаешься?"
+            - "Lucía: De que nadie se pelee en rebajas. | Слежу, чтобы никто не дрался на распродаже."
+            - "Tom: ¿Y tu jefa? | А твоя начальница?"
+            - "Lucía: Distribuye los encargos. Hoy me ha dado un informe. | Распределяет поручения. Сегодня дала мне отчёт."
+            - "Tom: ¿Sobre qué? | О чём?"
+            - "Lucía: Sobre los calcetines solos. Disponemos de cuatrocientos. | Об одиноких носках. В нашем распоряжении четыреста штук."
+            - "Tom: ¿Y el proyecto? | И какой проект?"
+            - "Lucía: Encontrarles pareja. | Найти им пару."
+            - "Tom: Eso supera a la paloma. | Это круче голубя."
+      - choose:
+          title: "Чем занята Лусия?"
+          source: turno
+          skill: trabajo_b1
+          items:
+            - q: "¿Qué hace la jefa de Lucía?"
+              options: "Reparte el trabajo. | Vende calcetines. | Escribe informes."
+              explain: "Distribuye los encargos."
+            - q: "¿De qué trata el informe?"
+              options: "De calcetines sin pareja. | De peleas. | De animales."
+              explain: "Sobre los calcetines solos."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Он дал мне очень странное поручение. Me hizo un ___ muy raro."
+              a: encargo
+              format: "одно слово"
+              explain: "Me hizo un encargo muy raro. — Он дал мне очень странное поручение."
+            - q: "В отчёте сто страниц. El ___ tiene cien páginas."
+              a: informe
+              format: "одно слово"
+              explain: "El informe tiene cien páginas. — В отчёте сто страниц."
+            - q: "Проект остался лежать в ящике. El ___ se quedó en un cajón."
+              a: proyecto
+              format: "одно слово"
+              explain: "El proyecto se quedó en un cajón. — Проект остался лежать в ящике."
+            - q: "Мы выполняем особые заказы. ___ encargos especiales."
+              a: "Realizamos | Hacemos"
+              format: "одно слово"
+              explain: "Realizamos encargos especiales. — Мы выполняем особые заказы."
+            - q: "Продажи превысили миллион. Las ventas ___ el millón."
+              a: superaron
+              format: "одно слово"
+              explain: "Las ventas superaron el millón. — Продажи превысили миллион."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Disponemos de poco tiempo."
+              ru: "У нас мало времени."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Distribuye el trabajo entre todos."
+              ru: "Она распределяет работу между всеми."
+      - write:
+          title: "Скажите иначе"
+          free: true
+          skill: trabajo_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Yo soy responsable de esto: me ___ de esto."
+              a: encargo
+              explain: "Отвечаю за — me encargo de."
+            - q: "Tenemos dos coches: ___ de dos coches."
+              a: disponemos
+              explain: "Располагаем — disponemos de."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "¿Quién se encarga de esto?"
+              options: "Кто этим занимается? | Кому нужна помощь? | Кто сделал это поручение?"
+              explain: "¿Quién se encarga de esto? — Кто этим занимается?"
+              noaudio:
+                q: "Что значит «¿Quién se encarga de esto?»?"
+                options: "Кто этим занимается? | Кому нужна помощь? | Кто сделал это поручение?"
+            - say: "Ha superado su miedo."
+              options: "Он преодолел свой страх. | Ему всегда страшно. | Его страх вернулся."
+              explain: "Ha superado su miedo. — Он преодолел свой страх."
+              noaudio:
+                q: "Что значит «Ha superado su miedo»?"
+                options: "Он преодолел свой страх. | Ему всегда страшно. | Его страх вернулся."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Me encargo de los pedidos."
+              ru: "Я отвечаю за заказы."
+
+  - id: repaso_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · кожа · халат"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [el, la, a, de, en, las, tengo, un, "dirección", estoy, "está", su, bolso, forro]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Abrió la puerta en bata."
+              options: "Он открыл дверь в халате. | Подкладка изношена. | Сапожник починил мне сапоги."
+              explain: "Abrió la puerta en bata. — Он открыл дверь в халате."
+              noaudio:
+                q: "Что значит «Abrió la puerta en bata»?"
+                options: "Он открыл дверь в халате. | Подкладка изношена. | Сапожник починил мне сапоги."
+            - say: "El forro está estropeado."
+              options: "Подкладка изношена. | У меня не было выбора. | У меня нет мелочи."
+              explain: "El forro está estropeado. — Подкладка изношена."
+              noaudio:
+                q: "Что значит «El forro está estropeado»?"
+                options: "Подкладка изношена. | У меня не было выбора. | У меня нет мелочи."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Кожаная сумка. Un bolso de ___."
+              a: cuero
+              format: "одно слово, начинается на «c…»"
+              explain: "Un bolso de cuero. — Кожаная сумка."
+            - q: "Он ушёл в противоположную сторону. Se fue en dirección ___."
+              a: opuesta
+              format: "одно слово, начинается на «o…»"
+              explain: "Se fue en dirección opuesta. — Он ушёл в противоположную сторону."
+            - q: "Это разумная цена. Es un precio ___."
+              a: razonable
+              format: "одно слово, начинается на «r…»"
+              explain: "Es un precio razonable. — Это разумная цена."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "El zapatero me arregló las botas."
+              ru: "Сапожник починил мне сапоги."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "У меня нет мелочи. No tengo ___."
+              a: suelto
+              format: "одно слово, начинается на «s…»"
+              explain: "No tengo suelto. — У меня нет мелочи."
+            - q: "Я устал, короче, я пошёл. Estoy cansado, ___, me voy."
+              a: "o sea"
+              format: "выражение: 2 слова, начинается на «o…»"
+              explain: "Estoy cansado, o sea, me voy. — Я устал, короче, я пошёл."
+            - q: "Ваш заказ готов. Su ___ está listo."
+              a: pedido
+              format: "одно слово, начинается на «p…»"
+              explain: "Su pedido está listo. — Ваш заказ готов."
+            - q: "У меня не было выбора. No tuve ___."
+              a: "elección"
+              format: "одно слово, начинается на «e…»"
+              explain: "No tuve elección. — У меня не было выбора."
+
+  - id: escucha_tareas
+    kind: practice
+    supplemental: true
+    title: "На слух · Умения и задачи"
+    goal: "узнать на слух слова о навыках и обязанностях"
+    version: 2
+    allow: [ventas, "consiguió", empresa, el, la, a, de, lo, que, "millón", da, hizo, "sonreír", las, un, "están", viajar, merece, encargo, dispuestos]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Distribuimos libros."
+              options: "Мы распространяем книги. | Продажи превысили миллион. | Мы выполняем особые заказы."
+              explain: "Distribuimos libros. — Мы распространяем книги."
+              noaudio:
+                q: "Что значит «Distribuimos libros»?"
+                options: "Мы распространяем книги. | Продажи превысили миллион. | Мы выполняем особые заказы."
+            - say: "Se me da mal mentir."
+              options: "Врать у меня плохо получается. | Обучение оплачивает компания. | Вы готовы ездить в командировки?"
+              explain: "Se me da mal mentir. — Врать у меня плохо получается."
+              noaudio:
+                q: "Что значит «Se me da mal mentir»?"
+                options: "Врать у меня плохо получается. | Обучение оплачивает компания. | Вы готовы ездить в командировки?"
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "La empresa paga la formación."
+              q: "La empresa paga la ___."
+              a: "formación"
+              format: "одно слово"
+              noaudio:
+                q: "Обучение оплачивает компания. La empresa paga la ___."
+                a: "formación"
+                format: "одно слово"
+              explain: "La empresa paga la formación. — Обучение оплачивает компания."
+            - say: "¿Están dispuestos a viajar?"
+              q: "¿Están ___ viajar?"
+              a: "dispuestos a"
+              format: "выражение: 2 слова"
+              noaudio:
+                q: "Вы готовы ездить в командировки? ¿Están ___ viajar?"
+                a: "dispuestos a"
+                format: "выражение: 2 слова"
+              explain: "¿Están dispuestos a viajar? — Вы готовы ездить в командировки?"
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "Lo consiguió sin esfuerzo."
+              q: "Какое слово прозвучало?"
+              options: "esfuerzo | Distribuimos | formación"
+              noaudio:
+                q: "Он добился этого без усилий. Lo consiguió sin ___."
+                options: "esfuerzo | Distribuimos | formación"
+              explain: "Lo consiguió sin esfuerzo. — Он добился этого без усилий."
+            - say: "Me hizo un encargo muy raro."
+              q: "Какое слово прозвучало?"
+              options: "encargo | Distribuimos | Se esfuerza por"
+              noaudio:
+                q: "Он дал мне очень странное поручение. Me hizo un ___ muy raro."
+                options: "encargo | Distribuimos | Se esfuerza por"
+              explain: "Me hizo un encargo muy raro. — Он дал мне очень странное поручение."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Las ventas superaron el millón."
+              options: "Продажи превысили миллион. | Я не способен сказать «нет». | Мы распространяем книги."
+              explain: "Las ventas superaron el millón. — Продажи превысили миллион."
+              noaudio:
+                q: "Что значит «Las ventas superaron el millón»?"
+                options: "Продажи превысили миллион. | Я не способен сказать «нет». | Мы распространяем книги."
+            - say: "No soy capaz de decir que no."
+              options: "Я не способен сказать «нет». | Он добился этого без усилий. | Врать у меня плохо получается."
+              explain: "No soy capaz de decir que no. — Я не способен сказать «нет»."
+              noaudio:
+                q: "Что значит «No soy capaz de decir que no»?"
+                options: "Я не способен сказать «нет». | Он добился этого без усилий. | Врать у меня плохо получается."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Realizamos encargos especiales."
+              q: "___ encargos especiales."
+              a: "Realizamos"
+              format: "одно слово"
+              noaudio:
+                q: "Мы выполняем особые заказы. ___ encargos especiales."
+                a: "Realizamos | Hacemos"
+                format: "одно слово"
+              explain: "Realizamos encargos especiales. — Мы выполняем особые заказы."
+            - say: "Se esfuerza por sonreír."
+              q: "___ sonreír."
+              a: "Se esfuerza por"
+              format: "выражение: 3 слова"
+              noaudio:
+                q: "Он старается улыбаться. ___ sonreír."
+                a: "Se esfuerza por"
+                format: "выражение: 3 слова"
+              explain: "Se esfuerza por sonreír. — Он старается улыбаться."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Odio madrugar."
+              a: "Odio madrugar"
+              explain: "Odio madrugar. — Ненавижу рано вставать."
+              noaudio:
+                q: "Напишите по-испански: «Ненавижу рано вставать»."
+                a: "Odio madrugar"
+            - say: "Merece el esfuerzo."
+              a: "Merece el esfuerzo"
+              explain: "Merece el esfuerzo. — Это стоит усилий."
+              noaudio:
+                q: "Напишите по-испански: «Это стоит усилий»."
+                a: "Merece el esfuerzo"
+
+  - id: oficios
+    kind: grammar
+    title: "Obrero, vendedor, taxista"
+    goal: "узнать профессию по суффиксу"
+    version: 2
+    allow:
+      - experiencia
+      - bibliotecario
+      - dentista
+      - muela
+      - accidente
+      - escritor
+      - pintor
+      - secretaria
+      - vendedora
+      - panadera
+      - periodisto
+      - dentisto
+      - pinta
+      - antiguo
+      - pintar
+      - el
+      - la
+      - a
+      - de
+      - encarga
+      - encargaba
+    vocab:
+      - "👷 el obrero / la obrera [обрэ́ро, обрэ́ра] — рабочий :: Los obreros empiezan a las siete. — Рабочие начинают в семь."
+      - "🧰 el oficio [офи́θьо] — ремесло, профессия :: Es un oficio antiguo. — Это старинное ремесло."
+      - "👥 el / la colega [эль, коле́га] — коллега {note: \"Разговорно — «приятель».\"} :: Ceno con mis colegas. — Я ужинаю с коллегами."
+      - "⬆️ el superior [супэрьо́р] — начальник, вышестоящий :: Habla con tu superior. — Поговори со своим начальником."
+      - "⚖️ laboral [лабора́ль] — трудовой :: Un contrato laboral. — Трудовой договор."
+      - "🎯 el campo profesional [ка́мпо профэсьона́ль] — профессиональная сфера {forms: [campo profesional]} :: ¿Cuál es su campo profesional? — Какова ваша профессиональная сфера?"
+    blocks:
+      - table:
+          id: sufijos
+          title: "Суффиксы профессий"
+          rows:
+            - ["**-ero / -era**", "cocin**ero**, zapat**ero**, obr**era**"]
+            - ["**-or / -ora**", "pint**or**, vende**dora**, escrit**or**"]
+            - ["**-ista** (м. и ж.)", "el tax**ista**, la period**ista**"]
+            - ["**-ario / -aria**", "secret**aria**, bibliotec**ario**"]
+      - note:
+          id: ista
+          text: "**-ista** не меняется: _**el** dentista, **la** dentista_ — род видно по артиклю. Мужчина — не _dentisto_."
+      - write:
+          title: "Назовите профессию"
+          skill: trabajo_b1
+          rule: sufijos
+          format: "одно слово"
+          items:
+            - q: "Vende pan: es ___. (она)"
+              a: "vendedora | panadera"
+              explain: "Vender → vendedora."
+            - q: "Pinta casas: es ___. (он)"
+              a: pintor
+              explain: "Pintar → pintor."
+            - q: "Conduce un taxi: es ___."
+              a: taxista
+              explain: "Taxi → taxista."
+      - choose:
+          title: "Кто это?"
+          skill: trabajo_b1
+          rule: ista
+          items:
+            - q: "Mi hermana es ___."
+              options: "periodista | periodisto | periodistas"
+              explain: "-ista не меняется."
+            - q: "La ___ me sacó una muela."
+              options: "dentista | dentisto | denta"
+              explain: "La dentista."
+      - learn: ["el obrero / la obrera", "el oficio", "el / la colega"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["el obrero / la obrera — рабочий", "el oficio — ремесло, профессия", "el / la colega — коллега"]
+      - learn: ["el superior", laboral, "el campo profesional"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["el superior — начальник, вышестоящий", "laboral — трудовой", "el campo profesional — профессиональная сфера"]
+      - write:
+          title: "Впишите слово"
+          rule: none
+          items:
+            - q: "Он сын рабочего. Es hijo de un ___."
+              a: obrero
+              format: "одно слово"
+              explain: "Es hijo de un obrero. — Он сын рабочего."
+            - q: "Он перенял ремесло отца. Aprendió el ___ de su padre."
+              a: oficio
+              format: "одно слово"
+              explain: "Aprendió el oficio de su padre. — Он перенял ремесло отца."
+            - q: "Коллега Лусии. Un ___ de Lucía."
+              a: "colega | compañero"
+              format: "одно слово"
+              explain: "Un colega de Lucía. — Коллега Лусии."
+            - q: "У него большой трудовой опыт. Tiene mucha experiencia ___."
+              a: laboral
+              format: "одно слово"
+              explain: "Tiene mucha experiencia laboral. — У него большой трудовой опыт."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Habla con tu superior."
+              ru: "Поговори со своим начальником."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "¿Cuál es su campo profesional?"
+              ru: "Какова ваша профессиональная сфера?"
+      - choose:
+          title: "Послушайте"
+          skill: trabajo_b1
+          rule: none
+          items:
+            - say: "Es un accidente laboral."
+              options: "Это производственная травма. | Это лабораторный опыт. | Это обычная авария."
+              explain: "Laboral — трудовой."
+              noaudio:
+                q: "Что значит «Es un accidente laboral»?"
+                options: "Это производственная травма. | Это лабораторный опыт. | Это обычная авария."
+            - say: "Mi abuelo tenía un oficio."
+              options: "У дедушки было ремесло. | У дедушки был офис. | Дедушка был чиновником."
+              explain: "Oficio — ремесло."
+              noaudio:
+                q: "Что значит «Mi abuelo tenía un oficio»?"
+                options: "У дедушки было ремесло. | У дедушки был офис. | Дедушка был чиновником."
+      - choose:
+          title: "Послушайте"
+          rule: none
+          items:
+            - say: "Aprendió el oficio de su padre."
+              options: "Он перенял ремесло отца. | Он продал папину мастерскую. | Он работает вместе с отцом."
+              explain: "Aprendió el oficio de su padre. — Он перенял ремесло отца."
+              noaudio:
+                q: "Что значит «Aprendió el oficio de su padre»?"
+                options: "Он перенял ремесло отца. | Он продал папину мастерскую. | Он работает вместе с отцом."
+      - compose:
+          title: "Кто есть кто"
+          skill: trabajo_b1
+          rule: sufijos
+          items:
+            - q: "Расскажите о работе трёх людей из вашей семьи: кто они и чем занимаются."
+              format: "Mi abuelo era…"
+              words: [8, 45]
+              sentences: 3
+              checks:
+                - label: "профессия"
+                  re: "\\b\\w+(ero|era|or|ora|ista|ario|aria)\\b(.|\\n)*\\b\\w+(ero|era|or|ora|ista|ario|aria)\\b"
+                - label: "чем занимаются"
+                  re: "\\b(se encarga|se encargaba|trabaja|trabajaba|vende|vendia|hace|hacia|lleva|arregla|arreglaba|escribe|enseña|cura)\\b"
+              sample: "Mi abuelo era zapatero y arreglaba botas para todo el pueblo. Mi madre es dentista: se encarga de los dientes de mis amigos. Mi hermano es periodista y escribe sobre fútbol, pero no sabe jugar."
+              sample_ru: "Дедушка был сапожником и чинил сапоги всей деревне. Мама — стоматолог, занимается зубами моих друзей. Брат — журналист, пишет о футболе, хотя играть не умеет."
+
+  - id: entrevista
+    kind: vocab
+    title: "La entrevista"
+    goal: "пройти собеседование"
+    version: 2
+    allow:
+      - manolo
+      - paciencia
+      - espera
+      - experiencia
+      - "cádiz"
+      - asturias
+      - paloma
+      - litros
+      - importante
+      - horario
+      - "cucú"
+      - chaqueta
+      - convenir
+      - baile
+      - el
+      - la
+      - al
+      - cliente
+      - a
+      - de
+      - que
+      - estaba
+      - "está"
+      - tomarse
+      - "tomó"
+    vocab:
+      - "🪑 ocupar [окупа́р] — занимать :: ¿Está ocupado este sitio? — Это место занято?"
+      - "📆 convenir [комбэни́р] — подходить, быть удобным {note: \"Как venir: conviene.\"} :: ¿Le conviene el lunes? — Вам удобно в понедельник?"
+      - "💎 valorar [балора́р] — ценить :: Valoro mucho tu ayuda. — Я очень ценю твою помощь."
+      - "📌 fijo/a [фи́хо, фи́ха] — постоянный, неизменный :: Un contrato fijo. — Постоянный контракт."
+      - "🔀 la opción [опθьо́н] — вариант, возможность :: Es la mejor opción. — Это лучший вариант."
+      - "⚖️ la decisión [дэθисьо́н] — решение {note: \"Tomar una decisión — «принимать», а не «брать».\"} :: Es una decisión difícil. — Это трудное решение."
+      - "⏳ tomarse su tiempo [тома́рсэ су тье́мпо] — не торопиться {forms: [tómate tu tiempo, se toma su tiempo, tomarse su tiempo, tómese su tiempo, toma, tomaba, tomabais, tomaban, tomabas, tomad, tomado, tomamos, toman, tomando, tomaron, tomaría, tomaríais, tomaríamos, tomarían, tomarías, tomas, tomaste, tomasteis, tome, tomen, tomo, tomábamos, tomáis, tomé, tomó]} :: Tómate tu tiempo. — Не торопись."
+      - "🗣 reunido/a [рэуни́до, рэуни́да] — на совещании, собравшийся :: El director está reunido. — Директор на совещании."
+    blocks:
+      - "«Клипс Эрнандес», одиннадцать утра. Костюм подогнан. Голубь, кажется, остался дома."
+      - learn: [ocupar, convenir, valorar, "fijo/a"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "___ un puesto importante. — Он занимает важную должность."
+              options: "Ocupa | valora | conviene"
+              explain: "ocupar — занимать."
+            - q: "No me ___ ese horario. — Это расписание мне не подходит."
+              options: "conviene | Ocupa | valora"
+              explain: "convenir — подходить, быть удобным."
+            - q: "Aquí se ___ la experiencia. — Здесь ценят опыт."
+              options: "valora | Ocupa | conviene"
+              explain: "valorar — ценить."
+            - q: "No tiene trabajo ___. — У него нет постоянной работы."
+              options: "fijo | valora | conviene"
+              explain: "fijo/a — постоянный, неизменный."
+      - learn: ["la opción", "la decisión", "tomarse su tiempo", "reunido/a"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["la opción — вариант, возможность", "la decisión — решение", "tomarse su tiempo — не торопиться", "reunido/a — на совещании, собравшийся"]
+      - dialogue:
+          id: clips
+          title: "Собеседование"
+          lines:
+            - "Jefa: Perdone la espera, estaba reunida. ¿Por qué quiere ocupar este puesto? | Извините за ожидание, я была на совещании. Почему вы хотите занять эту должность?"
+            - "Tom: Porque llevo dos meses en paro y valoro mucho los clips. | Потому что я два месяца без работы и очень ценю скрепки."
+            - "Jefa: Cuénteme una vez en que tuvo paciencia. | Расскажите, когда вам понадобилось терпение."
+            - "Tom: Fui de Cádiz a Asturias en cinco días. Con cinco litros de caldo. | Я ехал из Кадиса в Астурию пять дней. С пятью литрами бульона."
+            - "Jefa: ¿Y qué hace si un cliente grita? | А что вы делаете, если клиент кричит?"
+            - "Tom: Espero. Todo el mundo se cansa. | Жду. Все устают."
+            - "Jefa: ¿Qué es ese ruido? | Что это за звук?"
+            - "Tom: ¿Qué ruido? | Какой звук?"
+            - "Jefa: Su chaqueta ha dicho «cucú». | Ваш пиджак сказал «ку-ку»."
+            - "Tom: … Tengo una opción mejor que mentir. Se llama Manolo. | … У меня есть вариант получше, чем врать. Его зовут Маноло."
+      - choose:
+          title: "Как прошло собеседование?"
+          source: clips
+          skill: cualidades_b1
+          items:
+            - q: "¿Qué historia elige Tom para mostrar su paciencia?"
+              options: "El viaje a la boda. | La espera de hoy. | Sus clases de baile."
+              explain: "Fui de Cádiz a Asturias en cinco días."
+            - q: "¿Qué hace Tom con los clientes que gritan?"
+              options: "No hace nada, espera. | Cuelga. | Grita también."
+              explain: "Espero. Todo el mundo se cansa."
+            - q: "¿Quién es Manolo?"
+              options: "La paloma. | Un amigo. | El jefe."
+              explain: "Su chaqueta ha dicho «cucú»."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Он занимает важную должность. ___ un puesto importante."
+              a: "Ocupa"
+              format: "одно слово"
+              explain: "Ocupa un puesto importante. — Он занимает важную должность."
+            - q: "Это расписание мне не подходит. No me ___ ese horario."
+              a: "conviene | viene bien"
+              format: "одно слово"
+              explain: "No me conviene ese horario. — Это расписание мне не подходит."
+            - q: "У него нет постоянной работы. No tiene trabajo ___."
+              a: fijo
+              format: "одно слово"
+              explain: "No tiene trabajo fijo. — У него нет постоянной работы."
+            - q: "Он принял решение. Tomó una ___."
+              a: "decisión"
+              format: "одно слово"
+              explain: "Tomó una decisión. — Он принял решение."
+            - q: "Вся семья была в сборе. Toda la familia estaba ___."
+              a: reunida
+              format: "одно слово"
+              explain: "Toda la familia estaba reunida. — Вся семья была в сборе."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Tómate tu tiempo."
+              ru: "Не торопись."
+      - write:
+          title: "Одним словом"
+          free: true
+          skill: trabajo_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "El jefe no puede ponerse al teléfono: está ___."
+              a: "reunido | ocupado"
+              explain: "На совещании — reunido."
+            - q: "Un trabajo para siempre: un trabajo ___."
+              a: fijo
+              explain: "Постоянный — fijo."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Aquí se valora la experiencia."
+              options: "Здесь ценят опыт. | Здесь ищут молодых. | Опыт тут не нужен."
+              explain: "Aquí se valora la experiencia. — Здесь ценят опыт."
+              noaudio:
+                q: "Что значит «Aquí se valora la experiencia»?"
+                options: "Здесь ценят опыт. | Здесь ищут молодых. | Опыт тут не нужен."
+            - say: "No hay otra opción."
+              options: "Другого варианта нет. | Я выбрал другой вариант. | Вариантов очень много."
+              explain: "No hay otra opción. — Другого варианта нет."
+              noaudio:
+                q: "Что значит «No hay otra opción»?"
+                options: "Другого варианта нет. | Я выбрал другой вариант. | Вариантов очень много."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Tomó una decisión."
+              ru: "Он принял решение."
+
+  - id: repaso_3
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · трусы · против"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [el, la, a, de, en, tengo, contra, su, "algodón", bolso, cuesta]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Ese bolso cuesta una fortuna."
+              options: "Эта сумка стоит целое состояние. | Он выразил несогласие и ушёл. | Идея вызывает сильное сопротивление."
+              explain: "Ese bolso cuesta una fortuna. — Эта сумка стоит целое состояние."
+              noaudio:
+                q: "Что значит «Ese bolso cuesta una fortuna»?"
+                options: "Эта сумка стоит целое состояние. | Он выразил несогласие и ушёл. | Идея вызывает сильное сопротивление."
+            - say: "Es muy social: conoce a todos."
+              options: "Он очень общительный: знает всех. | Идея вызывает сильное сопротивление. | Несмотря ни на что, мы друзья."
+              explain: "Es muy social: conoce a todos. — Он очень общительный: знает всех."
+              noaudio:
+                q: "Что значит «Es muy social: conoce a todos»?"
+                options: "Он очень общительный: знает всех. | Идея вызывает сильное сопротивление. | Несмотря ни на что, мы друзья."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Никто меня не поддержал. Nadie me ___."
+              a: "apoyó"
+              format: "одно слово, начинается на «a…»"
+              explain: "Nadie me apoyó. — Никто меня не поддержал."
+            - q: "Хлопковые трусы. Unas ___ de algodón."
+              a: bragas
+              format: "одно слово, начинается на «b…»"
+              explain: "Unas bragas de algodón. — Хлопковые трусы."
+            - q: "Это нелогичный ответ. No es una respuesta ___."
+              a: "lógica"
+              format: "одно слово, начинается на «l…»"
+              explain: "No es una respuesta lógica. — Это нелогичный ответ."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Hay mucha oposición a la idea."
+              ru: "Идея вызывает сильное сопротивление."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Я ничего не имею против. No tengo nada ___."
+              a: "en contra"
+              format: "выражение: 2 слова, начинается на «e…»"
+              explain: "No tengo nada en contra. — Я ничего не имею против."
+            - q: "Несмотря ни на что, мы друзья. A ___ de todo, somos amigos."
+              a: pesar
+              format: "одно слово, начинается на «p…»"
+              explain: "A pesar de todo, somos amigos. — Несмотря ни на что, мы друзья."
+            - q: "Он выразил несогласие и ушёл. Mostró su ___ y se fue."
+              a: desacuerdo
+              format: "одно слово, начинается на «d…»"
+              explain: "Mostró su desacuerdo y se fue. — Он выразил несогласие и ушёл."
+            - q: "Министр не ответил. El ___ no contestó."
+              a: ministro
+              format: "одно слово, начинается на «m…»"
+              explain: "El ministro no contestó. — Министр не ответил."
+
+  - id: dos_cartas
+    kind: reading
+    title: "Dos cartas de Tom"
+    goal: "сравнить слабое и сильное письмо"
+    version: 2
+    allow:
+      - suponer
+      - puntual
+      - estimado
+      - estimados
+      - estimada
+      - estimadas
+      - cordial
+      - parecido
+      - parecidos
+      - parecida
+      - parecidas
+      - la
+      - "atención"
+      - al
+      - cliente
+      - el
+      - saludo
+      - saludos
+      - oveja
+      - ovejas
+      - "doña"
+      - "lápiz"
+      - "irlandés"
+      - "inglés"
+      - rinde
+      - demuestra
+      - experiencia
+      - banco
+      - byrne
+      - "hernández"
+      - gafas
+      - hoja
+      - "enseñarme"
+      - clip
+      - paciencia
+      - a
+      - de
+      - lo
+      - que
+      - mercedes
+      - estoy
+      - "está"
+      - dispuesto
+      - "tomó"
+      - supongo
+    vocab:
+      - "🗂 seleccionar [сэлекθьона́р] — отбирать, выбирать :: Han seleccionado a tres personas. — Отобрали трёх человек."
+      - "🎯 la intención [интэнθьо́н] — намерение :: No era mi intención. — Я не хотел, это вышло случайно."
+      - "🧑‍🎓 las prácticas [пра́ктикас] — практика, стажировка :: Hice prácticas en un banco. — Я проходил практику в банке."
+      - "🏛 el congreso [конгрэ́со] — конгресс, конференция {note: \"В Испании el Congreso — ещё и парламент.\"} :: Fui a un congreso en Lisboa. — Я ездил на конгресс в Лиссабон."
+    blocks:
+      - "Перед собеседованием были письма. Первое Том написал ночью. Второе — после разговора с Лусией."
+      - learn: [seleccionar, "la intención", "las prácticas", "el congreso"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["seleccionar — отбирать, выбирать", "la intención — намерение", "las prácticas — практика, стажировка", "el congreso — конгресс, конференция"]
+      - reading:
+          id: cartas_tom
+          title: "Antes y después"
+          text: |
+            **Primera carta (23:50).** Hola: Estoy en paro y necesito dinero, por eso les escribo. No sé nada de clips, pero supongo que no es difícil. Tengo mucha experiencia en muchas cosas. Soy puntual, casi siempre. No me gusta madrugar, pero si no hay otra **opción**… Si me contratan, bien; si no, también. Un saludo, Tom.
+
+            **Lucía leyó la carta y no dijo nada.** Le devolvió la hoja con tres preguntas escritas a lápiz: «¿Por qué ellos? ¿Por qué tú? ¿Qué pasó una vez?». Tom **se tomó su tiempo**: una noche, dos cafés y un paseo.
+
+            **Segunda carta (08:15).** Estimada señora Hernández: Le escribo **para** solicitar el puesto de atención al cliente. Conozco sus clips desde hace años: con uno de ellos arreglé mis gafas en un **congreso**, y todavía las llevo. Soy irlandés, **llevo seis años viviendo** en España y he dado clases de inglés a niños de cinco años y a directores de banco. Los niños escuchaban más.
+
+            Me pide que le cuente una vez en que tuve paciencia. Este mayo crucé España en cinco días, durante una huelga, para llegar a la boda de mi primo. Dormí con ovejas, saqué agua de un bote y llegué tarde. Pero llegué. Creo que contestar un teléfono es algo parecido: no siempre se llega a tiempo, pero hay que llegar con algo caliente en las manos.
+
+            Estoy **dispuesto a** aprender todo lo que doña Mercedes quiera enseñarme. Puedo empezar cuando a ustedes les **convenga**. Reciba un cordial saludo, Tom Byrne. *Teléfono: esta vez, sí.*
+          translation: |
+            Первое письмо (23:50). Здравствуйте! Я без работы, и мне нужны деньги, поэтому пишу. О скрепках ничего не знаю, но, думаю, это несложно. У меня большой опыт во многом. Я пунктуален, почти всегда. Рано вставать не люблю, но если другого варианта нет… Возьмёте — хорошо, не возьмёте — тоже хорошо. Привет, Том.
+
+            Лусия прочла письмо и ничего не сказала. Вернула листок с тремя вопросами карандашом: «Почему они? Почему ты? Что однажды случилось?» Том не торопился: ночь, два кофе и одна прогулка.
+
+            Второе письмо (08:15). Уважаемая госпожа Эрнандес! Пишу, чтобы подать заявку на место в отделе по работе с клиентами. Я знаю ваши скрепки много лет: одной из них я починил очки на конференции и до сих пор их ношу. Я ирландец, шесть лет живу в Испании, преподавал английский пятилетним детям и директорам банков. Дети слушали внимательнее.
+
+            Вы просите рассказать, когда мне понадобилось терпение. В этом мае я за пять дней пересёк Испанию во время забастовки, чтобы попасть на свадьбу кузена. Ночевал с овцами, вычерпывал воду из лодки и опоздал. Но добрался. Мне кажется, отвечать на звонки — что-то похожее: не всегда успеваешь вовремя, но прийти надо с чем-нибудь тёплым в руках.
+
+            Я готов учиться всему, чему захочет научить меня донья Мерседес. Могу начать, когда вам будет удобно. С сердечным приветом, Том Бёрн. Телефон: на этот раз — есть.
+      - table:
+          title: "Слова к письмам"
+          rows:
+            - [suponer, "предполагать"]
+            - [puntual, "пунктуальный"]
+            - ["estimado/a", "уважаемый"]
+            - [cordial, "сердечный"]
+            - ["parecido/a", "похожий"]
+            - ["la atención al cliente", "работа с клиентами"]
+            - ["el saludo", "привет"]
+            - ["la oveja", "овца"]
+            - ["doña", "донья"]
+      - choose:
+          title: "Что изменилось?"
+          source: cartas_tom
+          skill: cualidades_b1
+          items:
+            - q: "¿Cuál es el principal error de la primera carta?"
+              options: "Solo habla de lo que él necesita. | Es muy larga. | Está en inglés."
+              explain: "Estoy en paro y necesito dinero, por eso les escribo."
+            - q: "¿Cómo ayudó Lucía?"
+              options: "Le hizo tres preguntas. | Escribió la carta. | Buscó otro anuncio."
+              explain: "«¿Por qué ellos? ¿Por qué tú? ¿Qué pasó una vez?»"
+            - q: "¿Para qué usó Tom un clip?"
+              options: "Para arreglar las gafas. | Para abrir una puerta. | Para una carta."
+              explain: "Con uno de ellos arreglé mis gafas."
+            - q: "¿Qué demuestra el viaje a la boda?"
+              options: "Que no se rinde. | Que es puntual. | Que le gustan los animales."
+              explain: "Llegué tarde. Pero llegué."
+            - q: "¿Qué añadió al final?"
+              options: "El teléfono. | Una foto. | El salario que quiere."
+              explain: "Teléfono: esta vez, sí."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Выбери лучшие фотографии. ___ las mejores fotos."
+              a: "Selecciona | Elige"
+              format: "одно слово"
+              explain: "Selecciona las mejores fotos. — Выбери лучшие фотографии."
+            - q: "Я намерен остаться. Tengo la ___ de quedarme."
+              a: "intención"
+              format: "одно слово"
+              explain: "Tengo la intención de quedarme. — Я намерен остаться."
+            - q: "Стажировка длится три месяца. Las ___ duran tres meses."
+              a: "prácticas"
+              format: "одно слово"
+              explain: "Las prácticas duran tres meses. — Стажировка длится три месяца."
+            - q: "Конгресс длится три дня. El ___ dura tres días."
+              a: congreso
+              format: "одно слово"
+              explain: "El congreso dura tres días. — Конгресс длится три дня."
+      - choose:
+          title: "Слабая или сильная?"
+          free: true
+          skill: cualidades_b1
+          rule: none
+          items:
+            - q: "«Tengo mucha experiencia en muchas cosas»."
+              options: "Слабая: ничего конкретного. | Сильная: опыт — это всегда хорошо."
+              explain: "Нет ни одного примера."
+            - q: "«He dado clases a niños de cinco años»."
+              options: "Сильная: это пример. | Слабая: дети тут ни при чём."
+              explain: "Конкретный случай показывает терпение."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Han seleccionado a tres personas."
+              options: "Отобрали трёх человек. | Уволили трёх человек. | Пришли три письма."
+              explain: "Han seleccionado a tres personas. — Отобрали трёх человек."
+              noaudio:
+                q: "Что значит «Han seleccionado a tres personas»?"
+                options: "Отобрали трёх человек. | Уволили трёх человек. | Пришли три письма."
+            - say: "Tengo la intención de quedarme."
+              options: "Я намерен остаться. | Я не намерен оставаться. | Я хотел бы уйти."
+              explain: "Tengo la intención de quedarme. — Я намерен остаться."
+              noaudio:
+                q: "Что значит «Tengo la intención de quedarme»?"
+                options: "Я намерен остаться. | Я не намерен оставаться. | Я хотел бы уйти."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Hice prácticas en un banco."
+              ru: "Я проходил практику в банке."
+
+  - id: vocab_fracaso
+    kind: vocab
+    title: "Caerse y levantarse"
+    goal: "рассказать о провале и о том, что было дальше"
+    version: 2
+    allow: [grapadora, "sueños", bajado, total, criticaron, rota, prometer, promete, realidad, banco, queso, el, la, al, a, de, lo, que, mercedes, renunciar, renuncie, renuncio, "renunció"]
+    vocab:
+      - "📉 fracasar [фракаса́р] — потерпеть неудачу, провалиться :: El proyecto fracasó. — Проект провалился."
+      - "💥 el fracaso [фрака́со] — неудача, провал :: Fue un fracaso total. — Это был полный провал."
+      - "🚪 despedir [дэспэди́р] — увольнять; провожать {note: \"Чередование: despido, despide.\"} :: Han despedido a diez personas. — Уволили десять человек."
+      - "📊 el desempleo [дэсэмпле́о] — безработица :: El desempleo es alto en el sur. — На юге высокая безработица."
+      - "🙅 renunciar a [рэнунθья́р а] — отказаться от {forms: [renunció al, renuncio a, renunciar a, renunció a, renuncia, renunciaba, renunciabais, renunciaban, renunciabas, renunciad, renunciado, renunciamos, renuncian, renunciando, renunciaron, renunciaría, renunciaríais, renunciaríamos, renunciarían, renunciarías, renuncias, renunciaste, renunciasteis, renuncie, renuncien, renuncio, renunciábamos, renunciáis, renuncié, renunció]} :: Renunció al puesto. — Он отказался от должности."
+      - "🧾 la deuda [дэ́уда] — долг :: Tiene deudas con el banco. — У него долги перед банком."
+      - "💸 el coste [ко́стэ] — стоимость, затраты :: El coste es demasiado alto. — Затраты слишком высоки."
+      - "🔨 duramente [дурамэ́нтэ] — упорно; сурово :: Trabajó duramente toda su vida. — Он всю жизнь упорно трудился."
+    blocks:
+      - "Донья Мерседес учит Тома. Первый урок — о людях, которые звонят не из-за степлера."
+      - learn: [fracasar, "el fracaso", despedir, "el desempleo"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["fracasar — потерпеть неудачу, провалиться", "el fracaso — неудача, провал", "despedir — увольнять; провожать", "el desempleo — безработица"]
+      - learn: ["renunciar a", "la deuda", "el coste", duramente]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "No ___ mis sueños. — Я не отказываюсь от своих мечтаний."
+              options: "renuncio a | deuda | Fracasé"
+              explain: "renunciar a — отказаться от."
+            - q: "Pagué la última ___. — Я выплатил последний долг."
+              options: "deuda | costes | fracaso"
+              explain: "la deuda — долг."
+            - q: "Hay que bajar los ___. — Надо снизить расходы."
+              options: "costes | deuda | desempleo"
+              explain: "el coste — стоимость, затраты."
+            - q: "La criticaron ___. — Её сурово критиковали."
+              options: "duramente | costes | deuda"
+              explain: "duramente — упорно; сурово."
+      - dialogue:
+          id: mercedes
+          title: "Звонок в 16:55"
+          lines:
+            - "Clienta: Su grapadora no funciona. ¡Nada funciona! | Ваш степлер не работает. Ничего не работает!"
+            - "Tom: Cuénteme. ¿Desde cuándo? | Расскажите. С каких пор?"
+            - "Clienta: Desde que me despidieron. | С тех пор как меня уволили."
+            - "Tom: Entiendo. Yo también he fracasado alguna vez. | Понимаю. Я тоже иногда терпел неудачу."
+            - "Clienta: ¿Y qué hizo? | И что вы сделали?"
+            - "Tom: Me comí un queso. Luego trabajé duramente. | Съел головку сыра. А потом упорно работал."
+            - "Clienta: Tengo deudas y una grapadora rota. | У меня долги и сломанный степлер."
+            - "Tom: La grapadora la arreglamos ahora mismo. Lo otro, poco a poco. No renuncie a nada antes del viernes. | Степлер починим прямо сейчас. Остальное — потихоньку. До пятницы ни от чего не отказывайтесь."
+            - "Clienta: ¿Por qué el viernes? | Почему до пятницы?"
+            - "Tom: Porque los viernes salgo antes y la puedo llamar. | По пятницам я освобождаюсь раньше и могу вам позвонить."
+      - choose:
+          title: "О чём был звонок?"
+          source: mercedes
+          skill: cualidades_b1
+          items:
+            - q: "¿Por qué llama la mujer, en realidad?"
+              options: "Ha perdido el trabajo. | Quiere otra grapadora. | Conoce a Tom."
+              explain: "Desde que me despidieron."
+            - q: "¿Qué le pide Tom?"
+              options: "Que no decida nada todavía. | Que compre queso. | Que llame a la jefa."
+              explain: "No renuncie a nada antes del viernes."
+            - q: "¿Qué promete Tom?"
+              options: "Llamarla el viernes. | Pagar sus deudas. | Buscarle trabajo."
+              explain: "Los viernes salgo antes y la puedo llamar."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Я дважды терпел неудачу, прежде чем получилось. ___ dos veces antes de lograrlo."
+              a: "Fracasé"
+              format: "одно слово"
+              explain: "Fracasé dos veces antes de lograrlo. — Я дважды терпел неудачу, прежде чем получилось."
+            - q: "Неудача тоже учит. Un ___ también enseña."
+              a: fracaso
+              format: "одно слово"
+              explain: "Un fracaso también enseña. — Неудача тоже учит."
+            - q: "Её уволили по телефону. La ___ por teléfono."
+              a: "despidieron | echaron"
+              format: "одно слово"
+              explain: "La despidieron por teléfono. — Её уволили по телефону."
+            - q: "Я выплатил последний долг. Pagué la última ___."
+              a: deuda
+              format: "одно слово"
+              explain: "Pagué la última deuda. — Я выплатил последний долг."
+            - q: "Её сурово критиковали. La criticaron ___."
+              a: duramente
+              format: "одно слово"
+              explain: "La criticaron duramente. — Её сурово критиковали."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Renunció al puesto."
+              ru: "Он отказался от должности."
+      - write:
+          title: "Скажите иначе"
+          free: true
+          skill: trabajo_b1
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Le han quitado el trabajo: lo han ___."
+              a: "despedido | echado"
+              explain: "Уволили — han despedido."
+            - q: "Debo dinero: tengo ___."
+              a: deudas
+              explain: "Долги — deudas."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Un fracaso también enseña."
+              options: "Неудача тоже учит. | Неудача — это навсегда. | Учитель боится неудач."
+              explain: "Un fracaso también enseña. — Неудача тоже учит."
+              noaudio:
+                q: "Что значит «Un fracaso también enseña»?"
+                options: "Неудача тоже учит. | Неудача — это навсегда. | Учитель боится неудач."
+            - say: "El coste es demasiado alto."
+              options: "Затраты слишком высоки. | Цена меня устраивает. | Затраты всё растут."
+              explain: "El coste es demasiado alto. — Затраты слишком высоки."
+              noaudio:
+                q: "Что значит «El coste es demasiado alto»?"
+                options: "Затраты слишком высоки. | Цена меня устраивает. | Затраты всё растут."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Pagué la última deuda."
+              ru: "Я выплатил последний долг."
+
+  - id: escucha_entrevista
+    kind: practice
+    supplemental: true
+    title: "На слух · Собеседование"
+    goal: "узнать на слух слова собеседования, писем и неудач"
+    version: 2
+    allow: [experiencia, el, la, a, de, que, criticaron, los, dura, las, tengo, tiene, "opción"]
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Aquí se valora la experiencia."
+              options: "Здесь ценят опыт. | Другого варианта нет. | Надо снизить расходы."
+              explain: "Aquí se valora la experiencia. — Здесь ценят опыт."
+              noaudio:
+                q: "Что значит «Aquí se valora la experiencia»?"
+                options: "Здесь ценят опыт. | Другого варианта нет. | Надо снизить расходы."
+            - say: "No tiene trabajo fijo."
+              options: "У него нет постоянной работы. | Конгресс длится три дня. | Её уволили по телефону."
+              explain: "No tiene trabajo fijo. — У него нет постоянной работы."
+              noaudio:
+                q: "Что значит «No tiene trabajo fijo»?"
+                options: "У него нет постоянной работы. | Конгресс длится три дня. | Её уволили по телефону."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "La criticaron duramente."
+              q: "La criticaron ___."
+              a: duramente
+              format: "одно слово"
+              noaudio:
+                q: "Её сурово критиковали. La criticaron ___."
+                a: duramente
+                format: "одно слово"
+              explain: "La criticaron duramente. — Её сурово критиковали."
+            - say: "El congreso dura tres días."
+              q: "El ___ dura tres días."
+              a: congreso
+              format: "одно слово"
+              noaudio:
+                q: "Конгресс длится три дня. El ___ dura tres días."
+                a: congreso
+                format: "одно слово"
+              explain: "El congreso dura tres días. — Конгресс длится три дня."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "No hay otra opción."
+              q: "Какое слово прозвучало?"
+              options: "opción | duramente | deuda"
+              noaudio:
+                q: "Другого варианта нет. No hay otra ___."
+                options: "opción | duramente | deuda"
+              explain: "No hay otra opción. — Другого варианта нет."
+            - say: "Las prácticas duran tres meses."
+              q: "Какое слово прозвучало?"
+              options: "prácticas | intención | congreso"
+              noaudio:
+                q: "Стажировка длится три месяца. Las ___ duran tres meses."
+                options: "prácticas | intención | congreso"
+              explain: "Las prácticas duran tres meses. — Стажировка длится три месяца."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Pagué la última deuda."
+              options: "Я выплатил последний долг. | Конгресс длится три дня. | Её уволили по телефону."
+              explain: "Pagué la última deuda. — Я выплатил последний долг."
+              noaudio:
+                q: "Что значит «Pagué la última deuda»?"
+                options: "Я выплатил последний долг. | Конгресс длится три дня. | Её уволили по телефону."
+            - say: "Hay que bajar los costes."
+              options: "Надо снизить расходы. | Начальник не спешит. | Я намерен остаться."
+              explain: "Hay que bajar los costes. — Надо снизить расходы."
+              noaudio:
+                q: "Что значит «Hay que bajar los costes»?"
+                options: "Надо снизить расходы. | Начальник не спешит. | Я намерен остаться."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Fracasé dos veces antes de lograrlo."
+              q: "___ dos veces antes de lograrlo."
+              a: "Fracasé"
+              format: "одно слово"
+              noaudio:
+                q: "Я дважды терпел неудачу, прежде чем получилось. ___ dos veces antes de lograrlo."
+                a: "Fracasé"
+                format: "одно слово"
+              explain: "Fracasé dos veces antes de lograrlo. — Я дважды терпел неудачу, прежде чем получилось."
+            - say: "Tengo la intención de quedarme."
+              q: "Tengo la ___ de quedarme."
+              a: "intención"
+              format: "одно слово"
+              noaudio:
+                q: "Я намерен остаться. Tengo la ___ de quedarme."
+                a: "intención"
+                format: "одно слово"
+              explain: "Tengo la intención de quedarme. — Я намерен остаться."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Tómate tu tiempo."
+              a: "Tómate tu tiempo"
+              explain: "Tómate tu tiempo. — Не торопись."
+              noaudio:
+                q: "Напишите по-испански: «Не торопись»."
+                a: "Tómate tu tiempo"
+            - say: "Es la mejor opción."
+              a: "Es la mejor opción"
+              explain: "Es la mejor opción. — Это лучший вариант."
+              noaudio:
+                q: "Напишите по-испански: «Это лучший вариант»."
+                a: "Es la mejor opción"
+
+  - id: escribe
+    kind: practice
+    title: "Mi carta de presentación"
+    goal: "написать письмо работодателю"
+    version: 2
+    allow:
+      - gil
+      - atentamente
+      - cordial
+      - estimado
+      - estimada
+      - catador
+      - quesos
+      - queso
+      - cuarto
+      - describir
+      - sabores
+      - sabor
+      - "hernández"
+      - saludo
+      - saludos
+      - "presentación"
+      - el
+      - la
+      - al
+      - a
+      - de
+      - lo
+      - que
+      - asturias
+      - estoy
+      - dispuesta
+      - dispuesto
+    blocks:
+      - "Хорошее письмо отвечает на три вопроса: почему они, почему вы и что однажды случилось."
+      - table:
+          id: carta_plan
+          title: "План письма"
+          rows:
+            - ["обращение", "Estimada señora Hernández:"]
+            - ["зачем пишу", "Le escribo para solicitar el puesto de…"]
+            - ["почему вы", "Llevo seis años trabajando con niños."]
+            - ["пример", "Una vez, durante una huelga…"]
+            - ["готовность", "Estoy dispuesto a empezar cuando les convenga."]
+            - ["прощание", "Reciba un cordial saludo,"]
+      - choose:
+          title: "Как точнее?"
+          skill: para_que
+          rule: carta_plan
+          items:
+            - q: "Пишу, чтобы подать заявку."
+              options: "Le escribo para solicitar el puesto. | Le escribo para que solicite el puesto. | Le escribo por solicitar el puesto."
+              explain: "Один человек → para + инфинитив."
+            - q: "Прилагаю письмо, чтобы вы меня узнали."
+              options: "Le mando la carta para que me conozca. | Le mando la carta para conocerme. | Le mando la carta para que me conoce."
+              explain: "Узнаете вы → para que me conozca."
+      - write:
+          title: "Допишите"
+          skill: llevar_gerundio
+          rule: carta_plan
+          format: "одно слово"
+          items:
+            - q: "___ tres años trabajando en una farmacia."
+              a: "Llevo"
+              explain: "Уже три года — llevo."
+            - q: "Se me ___ bien los idiomas."
+              a: dan
+              explain: "Los idiomas → dan."
+      - build:
+          title: "Соберите фразу"
+          skill: cualidades_b1
+          rule: none
+          items:
+            - es: "Estoy dispuesta a trabajar los fines de semana."
+              ru: "Я готова работать по выходным."
+              extra: [dispuesto]
+      - compose:
+          title: "Ваше письмо"
+          skill: [para_que, llevar_gerundio, cualidades_b1]
+          rule: none
+          items:
+            - q: "Напишите письмо на работу вашей мечты — хоть дегустатором сыра, — 80–110 слов: обращение · зачем пишете · опыт и сколько времени · один конкретный случай · что вы умеете и к чему готовы · прощание."
+              format: "Estimado señor… : Le escribo para…"
+              words: [55, 170]
+              sentences: 6
+              checks:
+                - label: "обращение"
+                  re: "\\bestimad[oa]s?\\b"
+                - label: "цель"
+                  re: "\\bpara (que )?\\w+"
+                - label: "сколько времени"
+                  re: "\\b(llevo|desde hace|hace \\w+ años|durante)\\b"
+                - label: "случай из прошлого"
+                  re: "\\b\\w+(e|i|o|io|aron|ieron|imos|amos)\\b(.|\\n)*\\b(una vez|cuando|año pasado|un dia|durante|ayer|mayo|verano|invierno)\\b|\\b(una vez|cuando|año pasado|un dia|durante|verano|invierno)\\b"
+                - label: "умения и готовность"
+                  any: ["se me da", "se me dan", capaz, dispuesto, dispuesta, "me esfuerzo", "formación", "sé", puedo]
+                - label: "прощание"
+                  any: [saludo, saludos, atentamente, gracias]
+              sample: "Estimado señor Ruiz: Le escribo para solicitar el puesto de catador de quesos. Llevo treinta años comiendo queso y nunca me he cansado. Una vez, en un pueblo de Asturias, reconocí tres quesos con los ojos cerrados y al cuarto lo llamé por su nombre: era el gato. Se me da bien describir los sabores y soy capaz de decir la verdad con educación. Tengo formación en cocina y estoy dispuesto a viajar y a madrugar. Le mando un queso de mi pueblo para que vea que hablo en serio. Reciba un cordial saludo, Andrés Gil."
+              sample_ru: "Уважаемый господин Руис! Пишу, чтобы подать заявку на место дегустатора сыра. Я ем сыр тридцать лет и ни разу не устал. Однажды в астурийской деревне я узнал три сыра с закрытыми глазами, а четвёртый назвал по имени: это был кот. Мне хорошо даётся описывать вкус, и я умею вежливо говорить правду. У меня кулинарная подготовка, я готов к поездкам и ранним подъёмам. Посылаю вам сыр из своей деревни, чтобы вы видели, что я говорю всерьёз. С сердечным приветом, Андрес Хиль."
+
+  - id: drill
+    kind: practice
+    title: "¿Para o para que?"
+    goal: "собрать вместе цель, время и subjuntivo"
+    version: 2
+    allow: [sevilla, ahorro, la, a, lo, que, cambio, los, dan, llevo, un, comer, estoy]
+    blocks:
+      - review:
+          title: "Вспомним"
+          skills: [que_abrigue, no_hay_que, cuando_subj]
+          n: 3
+      - choose:
+          title: "Выберите"
+          skill: para_que
+          rule: none
+          items:
+            - q: "Ahorro para ___ una casa."
+              options: "comprar | que compre | compro"
+              explain: "Один человек — инфинитив."
+            - q: "Ahorro para que mis hijos ___."
+              options: "estudien | estudian | estudiar"
+              explain: "Двое → estudien."
+      - choose:
+          title: "Por или para?"
+          skill: por_para
+          rule: none
+          items:
+            - q: "Te cambio mi bocadillo ___ tu manzana."
+              options: "por | para"
+              explain: "Взамен — por."
+            - q: "Salimos mañana ___ Sevilla."
+              options: "para | por"
+              explain: "Направление — para."
+      - write:
+          title: "Дополните"
+          skill: llevar_gerundio
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Llevamos una hora ___ (esperar)."
+              a: esperando
+              explain: "Llevar + герундий."
+            - q: "Lleva dos días sin ___ (comer)."
+              a: comer
+              explain: "Sin + инфинитив."
+      - choose:
+          title: "Послушайте"
+          skill: cualidades_b1
+          rule: none
+          items:
+            - say: "Se le dan mal los idiomas."
+              options: "Языки ему плохо даются. | Он плохо говорит о языках. | Ему дали плохой словарь."
+              explain: "Se le dan mal — плохо даются."
+              noaudio:
+                q: "Что значит «Se le dan mal los idiomas»?"
+                options: "Языки ему плохо даются. | Он плохо говорит о языках. | Ему дали плохой словарь."
+      - write:
+          title: "По-испански"
+          skill: para_que
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Я повторяю, чтобы ты не забыл."
+              a: "Lo repito para que no lo olvides | Te lo repito para que no lo olvides | Repito para que no lo olvides | Lo repito para que no te olvides | Te lo repito para que no te olvides"
+              explain: "Para que + olvides."
+            - q: "Я ищу работу, которая бы мне нравилась."
+              a: "Busco un trabajo que me guste | Busco trabajo que me guste | Estoy buscando un trabajo que me guste"
+              explain: "Ищем → guste."
+      - build:
+          title: "Соберите фразу"
+          skill: llevar_gerundio
+          rule: none
+          items:
+            - es: "Llevo toda la mañana llamándote."
+              ru: "Я тебе всё утро звоню."
+              extra: [llamarte]
+
+  - id: repaso_4
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · член · расход"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [el, la, a, de, antiguo, en, con, un, tiene, voto, "opción", inconvenientes, pusimos, sombrero, "inútil", "estás"]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Nos pusimos de acuerdo en la fecha."
+              options: "Мы договорились о дате. | Это бесполезная трата. | В этой шляпе ты смешон."
+              explain: "Nos pusimos de acuerdo en la fecha. — Мы договорились о дате."
+              noaudio:
+                q: "Что значит «Nos pusimos de acuerdo en la fecha»?"
+                options: "Мы договорились о дате. | Это бесполезная трата. | В этой шляпе ты смешон."
+            - say: "Un reloj de pulsera antiguo."
+              options: "Старинные наручные часы. | Это бесполезная трата. | В этой шляпе ты смешон."
+              explain: "Un reloj de pulsera antiguo. — Старинные наручные часы."
+              noaudio:
+                q: "Что значит «Un reloj de pulsera antiguo»?"
+                options: "Старинные наручные часы. | Это бесполезная трата. | В этой шляпе ты смешон."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Это бесполезная трата. Es un ___ inútil."
+              a: gasto
+              format: "одно слово, начинается на «g…»"
+              explain: "Es un gasto inútil. — Это бесполезная трата."
+            - q: "У каждого варианта есть минусы. Cada opción tiene ___."
+              a: "desventajas | inconvenientes"
+              format: "одно слово, начинается на «d…»"
+              explain: "Cada opción tiene desventajas. — У каждого варианта есть минусы."
+            - q: "Я не могу этого утверждать. No puedo ___."
+              a: afirmarlo
+              format: "одно слово, начинается на «a…»"
+              explain: "No puedo afirmarlo. — Я не могу этого утверждать."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Con ese sombrero estás ridículo."
+              ru: "В этой шляпе ты смешон."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Это политическая проблема. Es un problema ___."
+              a: "político"
+              format: "одно слово, начинается на «p…»"
+              explain: "Es un problema político. — Это политическая проблема."
+            - q: "У каждого члена один голос. Cada ___ tiene un voto."
+              a: miembro
+              format: "одно слово, начинается на «m…»"
+              explain: "Cada miembro tiene un voto. — У каждого члена один голос."
+            - q: "С оранжевым ничего не сочетается. Nada ___ con el naranja."
+              a: "combina | pega"
+              format: "одно слово, начинается на «c…»"
+              explain: "Nada combina con el naranja. — С оранжевым ничего не сочетается."
+            - q: "Сломалась молния. Se ha roto la ___."
+              a: cremallera
+              format: "одно слово, начинается на «c…»"
+              explain: "Se ha roto la cremallera. — Сломалась молния."
+
+  - id: mision
+    kind: practice
+    title: "El puesto es suyo"
+    goal: "пройти собеседование и написать письмо"
+    version: 2
+    allow:
+      - estimada
+      - confirmar
+      - despierto
+      - cordial
+      - saludo
+      - "bañador"
+      - vistas
+      - horario
+      - entrevista
+      - el
+      - la
+      - a
+      - de
+      - lo
+      - que
+      - en
+      - con
+      - hasta
+      - los
+      - tenga
+      - donde
+      - hace
+      - da
+      - las
+      - dan
+      - tengo
+      - llevo
+      - un
+      - solo
+      - estar
+      - estoy
+      - encargarme
+      - "encargaré"
+      - encargo
+      - dispuesta
+      - dispuesto
+    blocks:
+      - mission:
+          id: hotel
+          title: "Отель на берегу"
+          text: "Маленький отель у моря ищет администратора на лето. Завтра в девять видеозвонок с хозяйкой. Расскажите о себе и договоритесь об условиях."
+      - chat:
+          id: duena
+          title: "Хозяйка отеля"
+          with: "Jefa"
+          skill: cualidades_b1
+          turns:
+            - say: "Buenos días. ¿Por qué quiere trabajar aquí? | Добрый день. Почему вы хотите у нас работать?"
+              task: "Объясните причину и цель."
+              compose:
+                format: "Porque… / Quiero… para…"
+                words: [6, 40]
+                checks:
+                  - label: "причина или цель"
+                    re: "\\b(porque|para|para que|por)\\b"
+                  - label: "о себе"
+                    any: ["me gusta", "me encanta", quiero, "se me da", "se me dan", soy, tengo, puedo]
+                sample: "Porque me encanta hablar con la gente y quiero practicar español para trabajar aquí todo el año."
+                sample_ru: "Потому что люблю общаться с людьми и хочу практиковать испанский, чтобы работать здесь круглый год."
+            - say: "¿Cuánto tiempo lleva estudiando español? | Сколько времени вы учите испанский?"
+              task: "Скажите: уже два года."
+              write: "Llevo dos años estudiando español | Llevo dos años | Llevo dos años estudiando | Lo estudio desde hace dos años | Dos años | Estudio español desde hace dos años | Llevo dos años estudiándolo"
+              format: "Llevo + срок + герундий."
+            - say: "A veces los clientes llegan a las tres de la mañana. | Иногда гости приезжают в три часа ночи."
+              task: "Скажите, что готовы к этому."
+              choose: "Estoy dispuesto a trabajar de noche. | Estoy despedido de noche. | Estoy distribuido por la noche."
+              explain: "Dispuesto a — готов."
+            - say: "Muy bien. ¿Alguna pregunta? | Отлично. Вопросы есть?"
+              build: "¿Cuáles son la jornada y el salario?"
+              ru: "Каковы рабочий день и зарплата?"
+              extra: ["Cuál"]
+            - say: "Media jornada, mil euros y desayuno con vistas. ¿Cuándo puede empezar? | Полставки, тысяча евро и завтрак с видом. Когда можете начать?"
+              task: "Скажите: когда вам будет удобно."
+              write: "Cuando le convenga | Cuando les convenga | Cuando usted quiera | Cuando quiera | Cuando quieran | Cuando a usted le convenga | Cuando le venga bien"
+              format: "Cuando + subjuntivo."
+            - say: "El puesto es suyo. ¡Y traiga bañador! | Место ваше. И купальник захватите!"
+      - compose:
+          title: "Письмо после собеседования"
+          free: true
+          skill: [para_que, trabajo_b1]
+          rule: none
+          items:
+            - q: "Напишите хозяйке, 60–90 слов: поблагодарите · подтвердите условия · скажите, чем особенно готовы заниматься · задайте один вопрос · скажите, зачем пишете."
+              format: "Estimada señora: Gracias por…"
+              words: [40, 145]
+              sentences: 4
+              checks:
+                - label: "благодарность"
+                  re: "\\bgracias por\\b"
+                - label: "условия"
+                  any: [jornada, salario, contrato, condiciones, euros, horario, puesto]
+                - label: "обязанности или умения"
+                  any: [encargarme, "me encargaré", "me encargo", dispuesto, dispuesta, capaz, "se me da", "se me dan"]
+                - label: "цель письма"
+                  re: "\\bpara (que )?\\w+"
+                - label: "вопрос"
+                  re: "\\b(pregunta|preguntar|puedo|cuando|cuanto|donde|es posible|hay)\\b"
+              sample: "Estimada señora: Gracias por la entrevista de hoy. Le escribo para confirmar las condiciones: media jornada, mil euros y contrato hasta septiembre. Puedo encargarme de los clientes que llegan de noche, porque se me da bien estar despierto. Le mando también mis papeles para que los tenga antes del lunes. Solo tengo una pregunta: ¿puedo alojarme en el hotel la primera semana? Llevo tres días buscando piso y no hay nada que cueste menos de mi salario. Un cordial saludo."
+              sample_ru: "Уважаемая сеньора! Спасибо за сегодняшнее собеседование. Пишу, чтобы подтвердить условия: полставки, тысяча евро и контракт до сентября. Могу взять на себя гостей, которые приезжают ночью: бодрствовать у меня хорошо получается. Посылаю и документы, чтобы они были у вас до понедельника. Только один вопрос: можно ли первую неделю пожить в отеле? Я три дня ищу жильё, и нет ничего дешевле моей зарплаты. С сердечным приветом."
+
+  - id: quiz
+    kind: quiz
+    title: "Тест: Para que me llamen"
+    goal: "проверить цели темы: цель, срок, вакансия, умения"
+    version: 2
+    check: soft
+    allow: [el, la, al, a, de, lo, que, en, los, informe, hace, da, hago, dan, llevo, un, estar, estoy, encarga, dispuesto]
+    blocks:
+      - "Это тест по теме «Para que me llamen»: пятнадцать заданий."
+      - cando:
+          - "объяснить цель: para trabajar, para que me llamen"
+          - "выбрать por или para"
+          - "сказать, сколько уже: llevo un mes buscando"
+          - "рассказать о себе: se me dan bien los números, soy capaz de"
+      - write:
+          title: "Диктант"
+          skill: para_que
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Te lo digo para que lo sepas."
+              a: "Te lo digo para que lo sepas"
+              explain: "Te lo digo para que lo sepas. — Говорю тебе это, чтобы ты знал."
+              noaudio:
+                q: "Напишите по-испански: «Говорю тебе это, чтобы ты знал»."
+                a: "Te lo digo para que lo sepas"
+      - choose:
+          title: "Послушайте"
+          rule: none
+          items:
+            - say: "Lleva dos meses en paro."
+              options: "Он два месяца без работы. | Он два месяца работает. | Он уволится через два месяца."
+              explain: "Estar en paro."
+              noaudio:
+                q: "Что значит «Lleva dos meses en paro»?"
+                options: "Он два месяца без работы. | Он два месяца работает. | Он уволится через два месяца."
+              skill: trabajo_b1
+            - say: "Lo hago por mis hijos."
+              options: "Я делаю это ради детей. | Я делаю это вместо детей. | Мне это делают дети."
+              explain: "Por — ради."
+              noaudio:
+                q: "Что значит «Lo hago por mis hijos»?"
+                options: "Я делаю это ради детей. | Я делаю это вместо детей. | Мне это делают дети."
+              skill: por_para
+            - say: "Se me da mal cocinar."
+              options: "Готовить у меня плохо получается. | Мне плохо от этой еды. | Я не хочу готовить."
+              explain: "Se me da mal."
+              noaudio:
+                q: "Что значит «Se me da mal cocinar»?"
+                options: "Готовить у меня плохо получается. | Мне плохо от этой еды. | Я не хочу готовить."
+              skill: cualidades_b1
+      - write:
+          title: "Вставьте форму"
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Cierra la puerta para que no (entrar) ___ frío."
+              a: entre
+              explain: "Para que → entre."
+              skill: para_que
+            - q: "Llevo tres horas (escribir) ___."
+              a: escribiendo
+              explain: "Llevar + герундий."
+              skill: llevar_gerundio
+            - q: "Gracias ___ llamarme."
+              a: por
+              explain: "За что? — por."
+              skill: por_para
+      - write:
+          title: "Скажите по-испански"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Я уже месяц ищу работу."
+              a: "Llevo un mes buscando trabajo | Busco trabajo desde hace un mes | Hace un mes que busco trabajo"
+              explain: "Llevo + герундий."
+              skill: llevar_gerundio
+            - q: "Я звоню, чтобы ты мне помог."
+              a: "Te llamo para que me ayudes | Llamo para que me ayudes"
+              explain: "Para que + ayudes."
+              skill: para_que
+      - build:
+          title: "Соберите фразу"
+          skill: cualidades_b1
+          rule: none
+          items:
+            - es: "No soy capaz de decir que no."
+              ru: "Я не способен сказать «нет»."
+              extra: [capacidad]
+    quiz:
+      - q: "Trabajo cuatro horas al día: media ___."
+        options: "jornada | deuda | condición"
+        explain: "Полставки."
+        skill: trabajo_b1
+      - q: "Lo han ___ y ahora busca trabajo."
+        options: "despedido | contratado | valorado"
+        explain: "Уволили."
+        skill: trabajo_b1
+      - q: "Necesito el informe ___ el lunes."
+        options: "para | por | de"
+        explain: "К сроку — para."
+        skill: por_para
+      - q: "¿Quién se ___ de los pedidos?"
+        options: "encarga | esfuerza | propone"
+        explain: "Отвечает за — se encarga de."
+        skill: trabajo_b1
+      - q: "Estoy ___ a madrugar."
+        options: "dispuesto | fijo | reunido"
+        explain: "Готов — dispuesto a."
+        skill: cualidades_b1
