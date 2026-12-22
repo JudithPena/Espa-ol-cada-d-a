@@ -1,0 +1,1998 @@
+id: reencuentro
+number: 43
+level: B1
+title: "¡Cuánto tiempo! — встреча через годы"
+goals:
+  - "рассказать, что произошло раньше другого события в прошлом"
+  - "говорить о семье, браке, разводе и переменах в жизни"
+  - "сказать «только что» и «весь вечер проговорили»"
+  - "поддержать разговор со старым знакомым: кстати, а помнишь, передай привет"
+
+# План B1, тема 43: pluscuamperfecto (B1-12), acabar de и estuve + герундий (долги A2), don / doña.
+# Сюжет: языковая школа собирает прежнюю группу. Письмо Натальи Ольге, семейная фотография 1998 года.
+# Карта экранов: docs/site_slide_maps/43_reencuentro.md
+lessons:
+  - id: fiesta
+    kind: dialogue
+    title: "¿Qué ha sido de ti?"
+    goal: "понять на слух разговор двух старых знакомых"
+    version: 2
+    unlocks: [clitics]
+    forms: [casado, preguntar, pregunto, preguntas, pregunta, preguntan, "pregunté", "preguntó", preguntaron, preguntaba, preguntado, preguntando, "quiénes"]
+    vocab:
+      - "👥 el encuentro [энкуэ́нтро] — встреча :: El encuentro es en la escuela. — Встреча проходит в школе."
+      - "🧲 reunir [рэуни́р] — собирать вместе :: Elena quiere reunir a toda la clase. — Елена хочет собрать всю группу."
+      - "🎯 coincidir [койнθиди́р] — оказаться в одном месте, совпасть :: Coincidimos en el mismo curso. — Мы оказались на одном курсе."
+      - "🎲 por casualidad [пор касуалида́д] — случайно :: Nos encontramos por casualidad en el metro. — Мы случайно встретились в метро."
+    blocks:
+      - "Языковая школа собирает прежнюю группу. Ирина и Диего встречаются у входа. Послушайте два раза: текста пока нет."
+      - dialogue:
+          id: saludo
+          hidden: true
+          lines:
+            - "Irina: ¡Diego! ¡Cuánto tiempo! ¿Qué haces aquí? | Диего! Сколько лет, сколько зим! Что ты тут делаешь?"
+            - "Diego: ¡Irina! Elena me ha invitado al encuentro. Quiere reunir a toda la clase. | Ирина! Елена пригласила меня на встречу. Хочет собрать всю группу."
+            - "Irina: ¿Cuándo nos vimos por última vez? | Когда мы виделись в последний раз?"
+            - "Diego: Hace casi un año. Tú habías cambiado de trabajo y estabas muy contenta. | Почти год назад. Ты сменила работу и была очень довольна."
+            - "Irina: Es verdad. ¿Y Marco? No lo veo. | Правда. А Марко? Я его не вижу."
+            - "Diego: Cuando llegué, él ya se había ido. | Когда я пришёл, он уже ушёл."
+            - "Irina: ¡Qué pena! ¿Sabes que se ha casado? | Как жаль! Знаешь, что он женился?"
+            - "Diego: ¿En serio? ¿Con quién? | Серьёзно? На ком?"
+            - "Irina: Con Sofía. Habían coincidido en nuestra clase, pero casi no habían hablado. Un día se encontraron por casualidad en el metro. | На Софии. Они учились в нашей группе, но почти не разговаривали. А однажды случайно встретились в метро."
+            - "Diego: ¡Y se enamoraron! | И влюбились!"
+            - "Irina: Eso es. ¿Y tú, qué me cuentas? | Вот именно. А у тебя что нового?"
+            - "Diego: Pues había encontrado un trabajo muy bueno, pero la empresa ha cerrado. | Да я нашёл очень хорошую работу, но фирма закрылась."
+            - "Irina: Lo siento mucho. | Очень жаль."
+            - "Diego: No pasa nada. Ven, Tom está en la terraza. | Ничего. Пойдём, Том на террасе."
+      - choose:
+          title: "Что вы поняли?"
+          source: saludo
+          items:
+            - q: "¿Quién ha organizado el encuentro?"
+              options: "Elena, la profesora. | Diego. | Marco y Sofía."
+              explain: "Elena me ha invitado al encuentro. Quiere reunir a toda la clase."
+            - q: "¿Dónde está Marco?"
+              options: "Ya se ha ido. | En la terraza. | En el metro."
+              explain: "Cuando llegué, él ya se había ido."
+            - q: "¿Dónde se encontraron Marco y Sofía un día?"
+              options: "En el metro. | En la escuela. | En el trabajo."
+              explain: "Un día se encontraron… en el metro."
+            - q: "¿Qué ha pasado con el trabajo de Diego?"
+              options: "La empresa ha cerrado. | Ha encontrado uno mejor. | No le gustaba."
+              explain: "Había encontrado un trabajo muy bueno, pero la empresa ha cerrado."
+      - learn: ["el encuentro", reunir, coincidir, "por casualidad"]
+      - match:
+          title: "Соедините пары"
+          free: true
+          rule: none
+          pairs: ["el encuentro — встреча", "reunir — собирать вместе", "coincidir — оказаться в одном месте, совпасть", "por casualidad — случайно"]
+      - text:
+          id: notice
+          slide: new
+          text: "В разговоре два «этажа» прошлого. _Llegué_ — «пришёл». А что случилось ещё раньше, до этого, — **había** + причастие: _él ya **se había ido**_ — «он уже ушёл»."
+      - examples:
+          items:
+            - "Cuando **llegué**, Marco ya **se había ido**. — Когда я пришёл, Марко уже ушёл."
+            - "**Habían coincidido** en clase, pero casi no **habían hablado**. — Они учились вместе, но почти не разговаривали."
+      - choose:
+          title: "Что было раньше?"
+          free: true
+          rule: notice
+          items:
+            - q: "Cuando llegué, Marco ya se había ido."
+              options: "Марко ушёл. | Диего пришёл. | Одновременно."
+              explain: "Había ido — раньше, llegué — позже."
+            - say: "Cuando empezó la fiesta, Irina ya había cenado."
+              options: "Ирина поужинала до начала праздника. | Ирина поужинала на празднике. | Ирина поужинала после праздника."
+              explain: "Había cenado — раньше, empezó — позже."
+              noaudio:
+                q: "Что значит «Cuando empezó la fiesta, Irina ya había cenado»?"
+                options: "Ирина поужинала до начала праздника. | Ирина поужинала на празднике. | Ирина поужинала после праздника."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Это была очень весёлая встреча. Fue un ___ muy alegre."
+              a: encuentro
+              format: "одно слово"
+              explain: "Fue un encuentro muy alegre. — Это была очень весёлая встреча."
+            - q: "Праздник собрал тридцать человек. La fiesta ___ a treinta personas."
+              a: "reunió"
+              format: "одно слово"
+              explain: "La fiesta reunió a treinta personas. — Праздник собрал тридцать человек."
+            - q: "Я всегда оказываюсь с ней в одном автобусе. Siempre ___ con ella en el autobús."
+              a: coincido
+              format: "одно слово"
+              explain: "Siempre coincido con ella en el autobús. — Я всегда оказываюсь с ней в одном автобусе."
+            - q: "Я нашёл эту квартиру случайно. Encontré este piso ___."
+              a: "por casualidad"
+              format: "выражение: 2 слова"
+              explain: "Encontré este piso por casualidad. — Я нашёл эту квартиру случайно."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Nos encontramos por casualidad en el metro."
+              ru: "Мы случайно встретились в метро."
+
+  - id: ya_se_habia_ido
+    kind: grammar
+    title: "Cuando llegué, ya se había ido"
+    goal: "сказать, что одно событие случилось раньше другого"
+    version: 2
+    blocks:
+      - conjugation:
+          id: haber_imp
+          verb: haber
+          title: "Había + причастие"
+          forms: ["había", "habías", "había", "habíamos", "habíais", "habían"]
+      - examples:
+          items:
+            - "Yo ya **había comido**. — Я уже поел (до этого)."
+            - "¿**Habías estado** aquí antes? — Ты бывал здесь раньше?"
+            - "Nunca **habíamos visto** el mar. — Мы никогда раньше не видели моря."
+      - note:
+          id: participio
+          text: "Причастие здесь не меняется: _ella había **llegado**_, _ellos habían **llegado**_. Знакомые неправильные формы те же: _hecho, dicho, visto, escrito, vuelto, puesto, abierto, roto_. Местоимение стоит перед había: _**se** había ido_, _**lo** había visto_."
+      - choose:
+          title: "Выберите форму"
+          skill: pluscuam
+          rule: haber_imp
+          items:
+            - q: "Cuando llamaste, yo ya ___ de casa."
+              options: "había salido | he salido | había salida"
+              explain: "Раньше звонка: había salido. Причастие не меняется."
+            - q: "Mis padres nunca ___ en avión."
+              options: "habían viajado | había viajado | habían viajados"
+              explain: "Mis padres — они: habían viajado."
+            - q: "¿Tú ya ___ esta película?"
+              options: "habías visto | habías veído | había visto"
+              explain: "Tú habías; причастие от ver — visto."
+            - q: "Nosotros no ___ nada, pero ella estaba enfadada."
+              options: "habíamos dicho | habíamos decido | habían dicho"
+              explain: "Причастие от decir — dicho."
+      - write:
+          title: "Поставьте глагол"
+          skill: pluscuam
+          rule: haber_imp
+          format: "había + причастие"
+          items:
+            - q: "Cuando llegamos al cine, la película ya (empezar) ___."
+              a: "había empezado"
+              explain: "Фильм начался раньше, чем мы пришли."
+              mistakes:
+                "ha empezado": "Ha empezado — «уже начался» сейчас. Раньше прошлого события — **había empezado**."
+            - q: "Tenía hambre porque no (comer) ___ nada."
+              a: "había comido"
+              explain: "Не ел раньше, чем проголодался."
+              mistakes:
+                "he comido": "Речь о прошлом: **había** comido."
+            - q: "Encontré las llaves que (perder, yo) ___."
+              a: "había perdido"
+              explain: "Сначала потерял, потом нашёл."
+            - q: "Elena estaba contenta: sus alumnos (hacer) ___ los deberes."
+              a: "habían hecho"
+              explain: "Причастие от hacer — hecho."
+              mistakes:
+                "habían hacido": "Hacer — неправильное: **hecho**."
+      - text:
+          id: nunca
+          slide: new
+          text: "С **nunca** и **antes** эта форма говорит о первом разе: _Nunca **había comido** paella_ — «Я никогда раньше не ел паэлью» (а теперь попробовал)."
+      - choose:
+          title: "Что это значит?"
+          skill: pluscuam
+          rule: nunca
+          items:
+            - say: "Nunca había visto tanta nieve."
+              options: "Я никогда раньше не видел столько снега. | Я никогда не увижу столько снега. | Я часто видел столько снега."
+              explain: "Nunca había visto — до этого дня ни разу."
+              noaudio:
+                q: "Что значит «Nunca había visto tanta nieve»?"
+                options: "Я никогда раньше не видел столько снега. | Я никогда не увижу столько снега. | Я часто видел столько снега."
+            - say: "Cuando me desperté, mi hermana ya se había duchado."
+              options: "Когда я проснулся, сестра уже приняла душ. | Когда я проснулся, сестра принимала душ. | Я проснулся и пошёл в душ."
+              explain: "Se había duchado — раньше, чем я проснулся."
+              noaudio:
+                q: "Что значит «Cuando me desperté, mi hermana ya se había duchado»?"
+                options: "Когда я проснулся, сестра уже приняла душ. | Когда я проснулся, сестра принимала душ. | Я проснулся и пошёл в душ."
+      - build:
+          title: "Соберите фразу"
+          skill: pluscuam
+          rule: haber_imp
+          items:
+            - es: "Nunca había estado en España."
+              ru: "Я никогда раньше не был в Испании."
+              extra: [he]
+            - es: "Cuando volvió, ya habíamos cenado."
+              ru: "Когда он вернулся, мы уже поужинали."
+              extra: [hemos]
+      - compose:
+          title: "О себе"
+          skill: pluscuam
+          rule: nunca
+          items:
+            - q: "Вспомните что-нибудь, что вы сделали впервые: поездку, блюдо, фильм. Две фразы."
+              format: "El año pasado… Nunca antes había…"
+              words: [8, 45]
+              sentences: 2
+              checks:
+                - label: "есть nunca"
+                  any: [nunca]
+                - label: "есть había + причастие"
+                  re: "\\bhabia (\\w+(ado|ido)|visto|hecho|escrito|dicho)\\b"
+              sample: "El verano pasado nadé en el océano. Nunca antes había visto un mar tan azul."
+              sample_ru: "Прошлым летом я плавал в океане. Никогда раньше я не видел такого синего моря."
+
+  - id: vocab_familia
+    kind: vocab
+    title: "Новая родня"
+    goal: "назвать родственников мужа и жены и рассказать, кто на ком женат"
+    version: 2
+    vocab:
+      - "🤵 el yerno [йе́рно] — зять (муж дочери) :: Mi yerno cocina muy bien. — Мой зять очень хорошо готовит."
+      - "👰 la nuera [нуэ́ра] — невестка (жена сына) :: Mi nuera trabaja en un hospital. — Моя невестка работает в больнице."
+      - "👵 el suegro / la suegra [суэ́гро, суэ́гра] — свёкор, тесть / свекровь, тёща {note: \"Los suegros — родители мужа или жены.\"} :: Mi suegra vive cerca de nosotros. — Моя свекровь живёт рядом с нами."
+      - "💑 el matrimonio [матримо́ньо] — супружеская пара; брак :: Es un matrimonio muy simpático. — Это очень приятная супружеская пара."
+      - "👴 el bisabuelo / la bisabuela [бисабуэ́ло, бисабуэ́ла] — прадедушка / прабабушка :: Mi bisabuelo tenía una granja. — У моего прадедушки была ферма."
+      - "👯 el gemelo / la gemela [хэмэ́ло, хэмэ́ла] — близнец :: Mis primos son gemelos. — Мои двоюродные братья — близнецы."
+      - "🖤 viudo/a [бьу́до, бьу́да] — вдовец, вдова; овдовевший :: Mi abuela es viuda. — Моя бабушка вдова."
+      - "🤰 embarazada [эмбараθа́да] — беременная {note: \"Embarazada — только «беременная».\"} :: Mi hermana está embarazada. — Моя сестра беременна."
+    blocks:
+      - "Елена показывает фотографию: за год её семья выросла вдвое."
+      - learn: ["el yerno", "la nuera", "el suegro / la suegra", "el matrimonio"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "El ___ de Elena es italiano. — Зять Елены итальянец."
+              options: "yerno | suegros | nuera"
+              explain: "el yerno — зять (муж дочери)."
+            - q: "Su ___ habla tres idiomas. — Её невестка говорит на трёх языках."
+              options: "nuera | matrimonio | yerno"
+              explain: "la nuera — невестка (жена сына)."
+            - q: "Hoy comemos en casa de mis ___. — Сегодня мы обедаем у родителей мужа."
+              options: "suegros | yerno | matrimonio"
+              explain: "el suegro / la suegra — свёкор, тесть / свекровь, тёща."
+            - q: "Después de diez años de ___ siguen muy enamorados. — После десяти лет брака они всё ещё очень влюблены."
+              options: "matrimonio | suegros | yerno"
+              explain: "el matrimonio — супружеская пара; брак."
+      - learn: ["el bisabuelo / la bisabuela", "el gemelo / la gemela", "viudo/a", embarazada]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs:
+            - "el bisabuelo / la bisabuela — прадедушка / прабабушка"
+            - "el gemelo / la gemela — близнец"
+            - "viudo/a — вдовец, вдова; овдовевший"
+            - "embarazada — беременная"
+      - dialogue:
+          id: foto_elena
+          title: "Фотография Елены"
+          lines:
+            - "Tom: ¿Quiénes son, Elena? | Кто это, Елена?"
+            - "Profesora: Mi familia. Este es mi hijo con mi nuera. Está embarazada: ¡vamos a tener gemelos! | Моя семья. Это мой сын с невесткой. Она беременна: у нас будут близнецы!"
+            - "Tom: ¡Enhorabuena! ¿Y este señor? | Поздравляю! А этот господин?"
+            - "Profesora: Es el padre de mi nuera. Es viudo y vive con ellos. Es un suegro estupendo: mi hijo dice que cocina mejor que yo. | Это отец невестки. Он вдовец и живёт с ними. Прекрасный тесть: сын говорит, что он готовит лучше меня."
+            - "Tom: ¿Y la señora mayor? | А эта пожилая дама?"
+            - "Profesora: Mi madre. Dentro de tres meses va a ser bisabuela. | Моя мама. Через три месяца она станет прабабушкой."
+      - choose:
+          title: "Кто есть кто?"
+          source: foto_elena
+          skill: cambios_vida
+          items:
+            - q: "¿Por qué felicita Tom a Elena?"
+              options: "Porque va a tener dos nietos. | Porque su hijo se ha casado. | Porque su madre ha tenido gemelos."
+              explain: "Está embarazada: ¡vamos a tener gemelos!"
+            - q: "¿Quién vive con el hijo de Elena?"
+              options: "Su suegro. | Su bisabuela. | Su yerno."
+              explain: "Es el padre de mi nuera. Es viudo y vive con ellos."
+            - q: "¿Qué va a ser la madre de Elena?"
+              options: "Bisabuela. | Suegra. | Viuda."
+              explain: "Dentro de tres meses va a ser bisabuela."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Я не застал свою прабабушку. No conocí a mi ___."
+              a: bisabuela
+              format: "одно слово"
+              explain: "No conocí a mi bisabuela. — Я не застал свою прабабушку."
+            - q: "У Аны есть сестра-близнец. Ana tiene una hermana ___."
+              a: gemela
+              format: "одно слово"
+              explain: "Ana tiene una hermana gemela. — У Аны есть сестра-близнец."
+            - q: "Сосед — вдовец и живёт один. El vecino es ___ y vive solo."
+              a: viudo
+              format: "одно слово"
+              explain: "El vecino es viudo y vive solo. — Сосед — вдовец и живёт один."
+            - q: "Она была на седьмом месяце. Estaba ___ de siete meses."
+              a: embarazada
+              format: "одно слово"
+              explain: "Estaba embarazada de siete meses. — Она была на седьмом месяце."
+      - write:
+          title: "Кто это?"
+          free: true
+          skill: cambios_vida
+          rule: none
+          format: "одно слово с артиклем"
+          items:
+            - q: "El marido de mi hija es mi ___."
+              a: "yerno | el yerno"
+              explain: "Муж дочери — el yerno."
+            - q: "La mujer de mi hijo es mi ___."
+              a: "nuera | la nuera"
+              explain: "Жена сына — la nuera."
+            - q: "La madre de mi marido es mi ___."
+              a: "suegra | la suegra"
+              explain: "Мать мужа — la suegra."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "Después de diez años de matrimonio siguen muy enamorados."
+              options: "После десяти лет брака они всё ещё очень влюблены. | После десяти лет брака они развелись. | Они поженились десять лет назад и живут отдельно."
+              explain: "Después de diez años de matrimonio siguen muy enamorados. — После десяти лет брака они всё ещё очень влюблены."
+              noaudio:
+                q: "Что значит «Después de diez años de matrimonio siguen muy enamorados»?"
+                options: "После десяти лет брака они всё ещё очень влюблены. | После десяти лет брака они развелись. | Они поженились десять лет назад и живут отдельно."
+            - say: "El yerno de Elena es italiano."
+              options: "Зять Елены итальянец. | Невестка Елены итальянка. | Муж Елены итальянец."
+              explain: "El yerno de Elena es italiano. — Зять Елены итальянец."
+              noaudio:
+                q: "Что значит «El yerno de Elena es italiano»?"
+                options: "Зять Елены итальянец. | Невестка Елены итальянка. | Муж Елены итальянец."
+
+  - id: escucha_familia
+    kind: practice
+    supplemental: true
+    title: "На слух · Кто есть кто"
+    goal: "узнать на слух слова о семье"
+    version: 2
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "El yerno de Elena es italiano."
+              options: "Зять Елены итальянец. | У Аны есть сестра-близнец. | Сосед — вдовец и живёт один."
+              explain: "El yerno de Elena es italiano. — Зять Елены итальянец."
+              noaudio:
+                q: "Что значит «El yerno de Elena es italiano»?"
+                options: "Зять Елены итальянец. | У Аны есть сестра-близнец. | Сосед — вдовец и живёт один."
+            - say: "Después de diez años de matrimonio siguen muy enamorados."
+              options: "После десяти лет брака они всё ещё очень влюблены. | Её невестка говорит на трёх языках. | Праздник собрал тридцать человек."
+              explain: "Después de diez años de matrimonio siguen muy enamorados. — После десяти лет брака они всё ещё очень влюблены."
+              noaudio:
+                q: "Что значит «Después de diez años de matrimonio siguen muy enamorados»?"
+                options: "После десяти лет брака они всё ещё очень влюблены. | Её невестка говорит на трёх языках. | Праздник собрал тридцать человек."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "La fiesta reunió a treinta personas."
+              q: "La fiesta ___ a treinta personas."
+              a: "reunió"
+              format: "одно слово"
+              noaudio:
+                q: "Праздник собрал тридцать человек. La fiesta ___ a treinta personas."
+                a: "reunió"
+                format: "одно слово"
+              explain: "La fiesta reunió a treinta personas. — Праздник собрал тридцать человек."
+            - say: "El vecino es viudo y vive solo."
+              q: "El vecino es ___ y vive solo."
+              a: viudo
+              format: "одно слово"
+              noaudio:
+                q: "Сосед — вдовец и живёт один. El vecino es ___ y vive solo."
+                a: viudo
+                format: "одно слово"
+              explain: "El vecino es viudo y vive solo. — Сосед — вдовец и живёт один."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "Su nuera habla tres idiomas."
+              q: "Какое слово прозвучало?"
+              options: "nuera | yerno | viudo"
+              noaudio:
+                q: "Её невестка говорит на трёх языках. Su ___ habla tres idiomas."
+                options: "nuera | yerno | viudo"
+              explain: "Su nuera habla tres idiomas. — Её невестка говорит на трёх языках."
+            - say: "Encontré este piso por casualidad."
+              q: "Какое слово прозвучало?"
+              options: "por casualidad | matrimonio | encuentro"
+              noaudio:
+                q: "Я нашёл эту квартиру случайно. Encontré este piso ___."
+                options: "por casualidad | matrimonio | encuentro"
+              explain: "Encontré este piso por casualidad. — Я нашёл эту квартиру случайно."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Estaba embarazada de siete meses."
+              options: "Она была на седьмом месяце. | Я не застал свою прабабушку. | Сосед — вдовец и живёт один."
+              explain: "Estaba embarazada de siete meses. — Она была на седьмом месяце."
+              noaudio:
+                q: "Что значит «Estaba embarazada de siete meses»?"
+                options: "Она была на седьмом месяце. | Я не застал свою прабабушку. | Сосед — вдовец и живёт один."
+            - say: "Ana tiene una hermana gemela."
+              options: "У Аны есть сестра-близнец. | Я нашёл эту квартиру случайно. | Сосед — вдовец и живёт один."
+              explain: "Ana tiene una hermana gemela. — У Аны есть сестра-близнец."
+              noaudio:
+                q: "Что значит «Ana tiene una hermana gemela»?"
+                options: "У Аны есть сестра-близнец. | Я нашёл эту квартиру случайно. | Сосед — вдовец и живёт один."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Siempre coincido con ella en el autobús."
+              q: "Siempre ___ con ella en el autobús."
+              a: coincido
+              format: "одно слово"
+              noaudio:
+                q: "Я всегда оказываюсь с ней в одном автобусе. Siempre ___ con ella en el autobús."
+                a: coincido
+                format: "одно слово"
+              explain: "Siempre coincido con ella en el autobús. — Я всегда оказываюсь с ней в одном автобусе."
+            - say: "Fue un encuentro muy alegre."
+              q: "Fue un ___ muy alegre."
+              a: encuentro
+              format: "одно слово"
+              noaudio:
+                q: "Это была очень весёлая встреча. Fue un ___ muy alegre."
+                a: encuentro
+                format: "одно слово"
+              explain: "Fue un encuentro muy alegre. — Это была очень весёлая встреча."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Mi bisabuelo tenía una granja."
+              a: "Mi bisabuelo tenía una granja"
+              explain: "Mi bisabuelo tenía una granja. — У моего прадедушки была ферма."
+              noaudio:
+                q: "Напишите по-испански: «У моего прадедушки была ферма»."
+                a: "Mi bisabuelo tenía una granja"
+            - say: "Mi nuera trabaja en un hospital."
+              a: "Mi nuera trabaja en un hospital"
+              explain: "Mi nuera trabaja en un hospital. — Моя невестка работает в больнице."
+              noaudio:
+                q: "Напишите по-испански: «Моя невестка работает в больнице»."
+                a: "Mi nuera trabaja en un hospital"
+
+  - id: antes_o_despues
+    kind: grammar
+    title: "Llegué o había llegado"
+    goal: "выстроить события в прошлом по порядку"
+    version: 2
+    blocks:
+      - "Сравните две фразы Тома. Порядок событий в них разный."
+      - compare:
+          id: orden
+          title: "Два рассказа"
+          cards:
+            - head: "llegué y Ana se fue"
+              say: false
+              label: "сначала я пришёл, потом она ушла"
+              tone: blue
+              ex:
+                - "Cuando llegué, Ana **se fue**. — Когда я пришёл, Ана ушла (после меня)."
+            - head: "llegué, Ana ya se había ido"
+              say: false
+              label: "она ушла раньше, мы не встретились"
+              tone: sun
+              ex:
+                - "Cuando llegué, Ana ya **se había ido**. — Когда я пришёл, Ана уже ушла (до меня)."
+      - choose:
+          title: "Встретились или нет?"
+          skill: pluscuam
+          rule: orden
+          items:
+            - say: "Cuando llegué, Ana ya se había ido."
+              options: "Не встретились. | Встретились."
+              explain: "Se había ido — до моего прихода."
+              noaudio:
+                q: "Что значит «Cuando llegué, Ana ya se había ido»?"
+                options: "Не встретились. | Встретились."
+            - say: "Cuando llegué, Ana se fue."
+              options: "Встретились. | Не встретились."
+              explain: "Se fue — после моего прихода."
+              noaudio:
+                q: "Что значит «Cuando llegué, Ana se fue»?"
+                options: "Встретились. | Не встретились."
+      - choose:
+          title: "Выберите форму"
+          skill: pluscuam
+          rule: orden
+          items:
+            - q: "Fuimos a un restaurante que Pablo nos ___."
+              options: "había recomendado | recomendaba siempre mañana | va a recomendar"
+              explain: "Сначала посоветовал, потом мы пошли."
+            - q: "Marco parecía otra persona porque ___ mucho."
+              options: "había cambiado | cambiaba | cambia"
+              explain: "Он изменился до встречи."
+            - q: "Cuando terminó la clase, todos ___ a la calle."
+              options: "salieron | habían salido | salen"
+              explain: "Вышли после урока, по порядку: terminó → salieron."
+      - table:
+          id: tres
+          slide: new
+          title: "Три прошедших рядом"
+          rows:
+            - ["_Ayer **llamé** a Olga._", "событие: вчера позвонил"]
+            - ["_Olga **estaba** en el hospital._", "фон: где была в это время"]
+            - ["_Todavía no **había terminado** de trabajar._", "раньше этого: ещё не закончила"]
+      - write:
+          title: "Какое время?"
+          skill: pluscuam
+          rule: tres
+          format: "форма глагола"
+          items:
+            - q: "Ayer (perder, yo) ___ el autobús."
+              a: "perdí"
+              explain: "Событие вчера — indefinido."
+            - q: "Llegué tarde porque (perder, yo) ___ el autobús."
+              a: "había perdido"
+              explain: "Опоздал потому, что раньше упустил автобус."
+              mistakes:
+                perdí: "Понять можно, но точнее показать, что это было раньше: **había perdido**."
+            - q: "Cuando llegué, todos (estar) ___ en la terraza."
+              a: estaban
+              explain: "Фон — imperfecto."
+            - q: "Yo ya (quedar) ___ con Irina, por eso no fui con vosotros."
+              a: "había quedado"
+              explain: "Договорился раньше: había quedado."
+      - note:
+          id: quedado
+          text: "_Había quedado con Irina_ — «я (раньше) договорился встретиться с Ириной». Так вежливо отказываются: _Lo siento, ya **había quedado**._"
+      - build:
+          title: "Соберите фразу"
+          skill: pluscuam
+          rule: tres
+          items:
+            - es: "Lo siento, ya había quedado con una amiga."
+              ru: "Извини, я уже договорился с подругой."
+              extra: [he]
+      - choose:
+          title: "Что ответить?"
+          skill: pluscuam
+          rule: quedado
+          items:
+            - lines: ["Tom: ¿Por qué no viniste al cine ayer?"]
+              q: "Скажите: я уже договорился раньше."
+              options: "Porque ya había quedado. | Porque ya voy a quedar. | Porque ya quedaré mañana."
+              explain: "Договорённость была раньше приглашения."
+      - compose:
+          title: "Почему так вышло?"
+          skill: pluscuam
+          rule: tres
+          items:
+            - q: "Вы вчера опоздали на работу или на урок. Объясните, что случилось до этого. Две фразы."
+              format: "Ayer llegué tarde porque…"
+              words: [8, 45]
+              sentences: 2
+              checks:
+                - label: "прошедшее событие"
+                  re: "\\b(llegue|perdi|fui|tuve|me desperte|sali)\\b"
+                - label: "что было раньше: había…"
+                  re: "\\b(habia|habiamos)\\b"
+              sample: "Ayer llegué tarde a clase porque me había acostado a las tres. Además, había perdido las llaves."
+              sample_ru: "Вчера я опоздал на урок, потому что лёг в три. К тому же я потерял ключи."
+
+  - id: vocab_cambios
+    kind: vocab
+    title: "Перемены в жизни"
+    goal: "рассказать о разводе, переезде и выходе на пенсию"
+    version: 2
+    vocab:
+      - "💔 divorciarse [диборθья́рсэ] — разводиться :: Se divorciaron hace dos años. — Они развелись два года назад."
+      - "📄 el divorcio [дибо́рθьо] — развод :: El divorcio fue difícil para los niños. — Развод тяжело дался детям."
+      - "🏖 la jubilación [хубилаθьо́н] — выход на пенсию; пенсия :: Mi padre espera la jubilación. — Мой отец ждёт выхода на пенсию."
+      - "🗝 independizarse [индэпэндиθа́рсэ] — съехать от родителей, стать самостоятельным :: Pablo quiere independizarse este año. — Пабло хочет в этом году съехать от родителей."
+      - "🧳 emigrar [эмигра́р] — эмигрировать :: Mis bisabuelos emigraron a Argentina. — Мои прадедушка с прабабушкой эмигрировали в Аргентину."
+      - "🤲 mantener [мантэнэ́р] — содержать (семью); поддерживать :: Trabaja mucho para mantener a su familia. — Он много работает, чтобы содержать семью."
+      - "🔮 creer en el destino [крээ́р эн эль дэсти́но] — верить в судьбу {forms: [crea, crean, cree, creed, creemos, creen, creería, creeríais, creeríamos, creerían, creerías, crees, creo, creyendo, creyeron, creyó, creéis, creí, creía, creíais, creíamos, creían, creías, creído, creímos, creíste, creísteis], note: \"Знакомое el destino — место назначения; здесь это «судьба».\"} :: No creo en el destino. — Я не верю в судьбу."
+      - "🧸 la infancia [инфа́нθья] — детство :: Pasé la infancia en un pueblo. — Я провёл детство в деревне."
+    blocks:
+      - "На террасе вспоминают, у кого как изменилась жизнь."
+      - learn: [divorciarse, "el divorcio", "la jubilación", independizarse]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs:
+            - "divorciarse — разводиться"
+            - "el divorcio — развод"
+            - "la jubilación — выход на пенсию; пенсия"
+            - "independizarse — съехать от родителей, стать самостоятельным"
+      - learn: [emigrar, mantener, "creer en el destino", "la infancia"]
+      - choose:
+          title: "Послушайте"
+          rule: none
+          items:
+            - say: "Mis bisabuelos emigraron a Argentina."
+              options: "Мои прадедушка с прабабушкой эмигрировали в Аргентину. | Мои бабушка с дедушкой вернулись из Аргентины. | Мои прадедушка с прабабушкой ездили в Аргентину в отпуск."
+              explain: "Mis bisabuelos emigraron a Argentina. — Мои прадедушка с прабабушкой эмигрировали в Аргентину."
+              noaudio:
+                q: "Что значит «Mis bisabuelos emigraron a Argentina»?"
+                options: "Мои прадедушка с прабабушкой эмигрировали в Аргентину. | Мои бабушка с дедушкой вернулись из Аргентины. | Мои прадедушка с прабабушкой ездили в Аргентину в отпуск."
+            - say: "Trabaja mucho para mantener a su familia."
+              options: "Он много работает, чтобы содержать семью. | Он много работает и редко видит семью. | Он мало работает, поэтому семья ему помогает."
+              explain: "Trabaja mucho para mantener a su familia. — Он много работает, чтобы содержать семью."
+              noaudio:
+                q: "Что значит «Trabaja mucho para mantener a su familia»?"
+                options: "Он много работает, чтобы содержать семью. | Он много работает и редко видит семью. | Он мало работает, поэтому семья ему помогает."
+      - reading:
+          id: cambios
+          title: "¿Qué ha sido de…?"
+          text: |
+            Carlos y Marta **se divorciaron** en enero. Habían vivido juntos doce años. Después del divorcio, Carlos **se independizó** otra vez, a los cuarenta años: había vuelto a casa de sus padres y ya no podía más.
+
+            El señor García ha llegado a la **jubilación**. Durante treinta años había mantenido a una familia de seis personas. Ahora vive en el pueblo de su **infancia** y dice que es su **destino**: allí había conocido a su mujer.
+          translation: |
+            Карлос и Марта развелись в январе. Они прожили вместе двенадцать лет. После развода Карлос снова съехал от родителей — в сорок лет: он вернулся было к ним и больше не мог.
+
+            Сеньор Гарсия вышел на пенсию. Тридцать лет он содержал семью из шести человек. Теперь он живёт в деревне своего детства и говорит, что это судьба: там он когда-то познакомился с женой.
+      - choose:
+          title: "Что изменилось?"
+          source: cambios
+          skill: cambios_vida
+          items:
+            - q: "¿Dónde vivió Carlos después de separarse?"
+              options: "En casa de sus padres. | En el pueblo de su infancia. | Con el señor García."
+              explain: "Había vuelto a casa de sus padres y ya no podía más."
+            - q: "¿A cuántas personas mantenía el señor García?"
+              options: "A seis. | A doce. | A treinta."
+              explain: "Había mantenido a una familia de seis personas."
+            - q: "¿Por qué el pueblo es especial para él?"
+              options: "Porque allí conoció a su mujer. | Porque allí trabajó treinta años. | Porque allí viven sus padres."
+              explain: "Allí había conocido a su mujer."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Мои соседи хотят развестись. Mis vecinos quieren ___."
+              a: divorciarse
+              format: "одно слово"
+              explain: "Mis vecinos quieren divorciarse. — Мои соседи хотят развестись."
+            - q: "Выйдя на пенсию, мой тесть научился рисовать. Después de la ___, mi suegro aprendió a pintar."
+              a: "jubilación"
+              format: "одно слово"
+              explain: "Después de la jubilación, mi suegro aprendió a pintar. — Выйдя на пенсию, мой тесть научился рисовать."
+            - q: "Сестра съехала от родителей в двадцать лет. Mi hermana ___ a los veinte años."
+              a: "se independizó | independizó"
+              format: "выражение: 2 слова"
+              explain: "Mi hermana se independizó a los veinte años. — Сестра съехала от родителей в двадцать лет."
+            - q: "В шестидесятые многие уехали из страны. Mucha gente ___ en los años sesenta."
+              a: "emigró"
+              format: "одно слово"
+              explain: "Mucha gente emigró en los años sesenta. — В шестидесятые многие уехали из страны."
+      - choose:
+          title: "Какое слово подходит?"
+          free: true
+          rule: none
+          items:
+            - q: "Después del ___, Carlos cambió de ciudad. — После развода Карлос сменил город."
+              options: "divorcio | jubilación | infancia"
+              explain: "el divorcio — развод."
+            - q: "El señor García ___ a cuatro hijos. — Сеньор Гарсия содержит четверых детей."
+              options: "mantiene | se independizó | divorciarse"
+              explain: "mantener — содержать (семью); поддерживать."
+            - q: "Mi abuela ___. — Моя бабушка верит в судьбу."
+              options: "cree en el destino | divorcio | emigró"
+              explain: "creer en el destino — верить в судьбу."
+            - q: "Tengo buenos recuerdos de mi ___. — У меня хорошие воспоминания о детстве."
+              options: "infancia | jubilación | divorcio"
+              explain: "la infancia — детство."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Pasé la infancia en un pueblo."
+              ru: "Я провёл детство в деревне."
+
+  - id: acabo_de
+    kind: grammar
+    title: "Acabo de llegar"
+    goal: "сказать «только что» и «мы весь вечер проговорили»"
+    version: 2
+    blocks:
+      - "Ирина звонит с вечеринки сестре."
+      - dialogue:
+          id: llamada
+          title: "Звонок сестре"
+          lines:
+            - "Irina: ¡Hola! Acabo de salir de la fiesta. | Привет! Я только что ушла с праздника."
+            - "María: ¿Ahora? ¡Son las dos de la mañana! | Сейчас? Два часа ночи!"
+            - "Irina: Es que estuve hablando con Diego toda la noche. ¡Hacía un año que no nos veíamos! | Просто я весь вечер проговорила с Диего. Мы год не виделись!"
+            - "María: ¿Y qué tal está? | И как он?"
+            - "Irina: Bien. Acaba de perder el trabajo, pero no está triste. | Хорошо. Он только что потерял работу, но не грустит."
+      - choose:
+          title: "Что вы поняли?"
+          source: llamada
+          skill: acabar_de
+          items:
+            - q: "¿Dónde está Irina?"
+              options: "En la calle: ha salido de la fiesta hace un momento. | Todavía en la fiesta. | En casa de Diego."
+              explain: "Acabo de salir de la fiesta."
+            - q: "¿Qué hizo Irina toda la noche?"
+              options: "Habló con Diego. | Bailó. | Trabajó."
+              explain: "Estuve hablando con Diego toda la noche."
+      - table:
+          id: acabar
+          title: "Только что: acabar de + инфинитив"
+          rows:
+            - ["acab**o de** llegar", "я только что пришёл"]
+            - ["acab**as de** comer", "ты только что поел"]
+            - ["acab**a de** salir", "он только что вышел"]
+            - ["acab**amos de** empezar", "мы только что начали"]
+            - ["acab**an de** llamar", "они только что звонили"]
+      - choose:
+          title: "Сейчас или раньше?"
+          free: true
+          skill: acabar_de
+          rule: acabar
+          items:
+            - q: "¿Quieres un café? — No, gracias, ___ de tomar uno."
+              options: "acabo | acabé | acaba"
+              explain: "Я только что выпил: acabo de tomar."
+            - q: "Mis hermanos no tienen hambre: ___ de comer."
+              options: "acaban | acaba | acabamos"
+              explain: "Они: acaban de comer."
+            - say: "Tu madre acaba de llamar."
+              options: "Твоя мама только что звонила. | Твоя мама сейчас позвонит. | Твоя мама закончила работу."
+              explain: "Acaba de llamar — «только что позвонила»."
+              noaudio:
+                q: "Что значит «Tu madre acaba de llamar»?"
+                options: "Твоя мама только что звонила. | Твоя мама сейчас позвонит. | Твоя мама закончила работу."
+      - write:
+          title: "Скажите «только что»"
+          free: true
+          skill: acabar_de
+          rule: acabar
+          format: "acabar de + инфинитив"
+          items:
+            - q: "«Я только что пришёл»."
+              a: "Acabo de llegar | Yo acabo de llegar"
+              explain: "Acabo de + инфинитив."
+              mistakes:
+                "he llegado": "Так можно, но «только что» здесь точнее передать через **acabo de llegar**."
+            - q: "«Поезд только что ушёл» (salir)."
+              a: "El tren acaba de salir | Acaba de salir el tren"
+              explain: "El tren — он: acaba de salir."
+            - q: "«Мы только что поужинали»."
+              a: "Acabamos de cenar | Nosotros acabamos de cenar | Nosotras acabamos de cenar"
+              explain: "Acabamos de cenar."
+      - table:
+          id: estuve
+          slide: new
+          title: "Весь вечер: estuve + герундий"
+          rows:
+            - ["**estuve** hablando", "я (весь вечер) проговорил"]
+            - ["**estuviste** trabajando", "ты проработал"]
+            - ["**estuvo** lloviendo", "лил дождь"]
+            - ["**estuvimos** esperando", "мы прождали"]
+            - ["**estuvieron** bailando", "они протанцевали"]
+      - note:
+          id: estuve_nota
+          text: "_Estaba hablando_ — фон: «я разговаривал, когда…». _**Estuve** hablando dos horas_ — законченный отрезок: сколько это длилось. Рядом обычно срок: _toda la tarde, dos horas, hasta las tres_."
+      - choose:
+          title: "Estaba или estuve?"
+          free: true
+          skill: acabar_de
+          rule: estuve_nota
+          items:
+            - q: "Ayer ___ estudiando hasta las once."
+              options: "estuve | estaba | estoy"
+              explain: "Срок назван, занятие закончилось: estuve."
+            - q: "___ cenando cuando llamaste."
+              options: "Estaba | Estuve | Estoy"
+              explain: "Фон для звонка: estaba."
+      - write:
+          title: "Сколько это длилось?"
+          free: true
+          skill: acabar_de
+          rule: estuve
+          format: "estuve… + герундий"
+          items:
+            - q: "Ayer (nosotros, bailar) ___ toda la noche."
+              a: "estuvimos bailando"
+              explain: "Весь вечер — отрезок: estuvimos bailando."
+              mistakes:
+                "estábamos bailando": "С toda la noche о законченном вечере — **estuvimos** bailando."
+            - q: "El sábado (llover) ___ todo el día."
+              a: "estuvo lloviendo"
+              explain: "Весь день: estuvo lloviendo."
+            - q: "(yo, esperar) ___ una hora en la parada."
+              a: "Estuve esperando"
+              explain: "Час прождал: estuve esperando."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          skill: acabar_de
+          rule: estuve
+          items:
+            - es: "Estuvimos hablando hasta las tres."
+              ru: "Мы проговорили до трёх."
+              extra: ["estábamos"]
+
+  - id: repaso_1
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · хотя · язык"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [mejilla]
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "En España se suelen besar en la mejilla al saludar."
+              options: "В Испании при встрече обычно целуются в щёку. | В пятницу праздничный день, и у нас длинные выходные. | Осень на севере обычно бывает дождливой."
+              explain: "En España se suelen besar en la mejilla al saludar. — В Испании при встрече обычно целуются в щёку."
+              noaudio:
+                q: "Что значит «En España se suelen besar en la mejilla al saludar»?"
+                options: "В Испании при встрече обычно целуются в щёку. | В пятницу праздничный день, и у нас длинные выходные. | Осень на севере обычно бывает дождливой."
+            - say: "Salimos a pasear aunque hacía un poco de frío."
+              options: "Мы вышли погулять, хотя было немного прохладно. | Осень на севере обычно бывает дождливой. | Мой сосед румын и чудесно говорит по-испански."
+              explain: "Salimos a pasear aunque hacía un poco de frío. — Мы вышли погулять, хотя было немного прохладно."
+              noaudio:
+                q: "Что значит «Salimos a pasear aunque hacía un poco de frío»?"
+                options: "Мы вышли погулять, хотя было немного прохладно. | Осень на севере обычно бывает дождливой. | Мой сосед румын и чудесно говорит по-испански."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Осень на севере обычно бывает дождливой. El otoño en el norte suele ser ___."
+              a: lluvioso
+              format: "одно слово, начинается на «l…»"
+              explain: "El otoño en el norte suele ser lluvioso. — Осень на севере обычно бывает дождливой."
+            - q: "Испанский — язык двадцати стран. El español es la ___ de veinte países."
+              a: lengua
+              format: "одно слово, начинается на «l…»"
+              explain: "El español es la lengua de veinte países. — Испанский — язык двадцати стран."
+            - q: "На Рождество ужинаем всей семьёй. En ___ cenamos con toda la familia."
+              a: "Navidad"
+              format: "одно слово, начинается на «n…»"
+              explain: "En Navidad cenamos con toda la familia. — На Рождество ужинаем всей семьёй."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "El viernes es festivo y tenemos puente."
+              ru: "В пятницу праздничный день, и у нас длинные выходные."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "В Мексике официанта называют mesero. En México al camarero se le llama ___."
+              a: mesero
+              format: "одно слово, начинается на «m…»"
+              explain: "En México al camarero se le llama mesero. — В Мексике официанта называют mesero."
+            - q: "Мой сосед румын и чудесно говорит по-испански. Mi vecino es ___ y habla español de maravilla."
+              a: rumano
+              format: "одно слово, начинается на «r…»"
+              explain: "Mi vecino es rumano y habla español de maravilla. — Мой сосед румын и чудесно говорит по-испански."
+            - q: "В этом году хочу накопить денег. Este año quiero ___ dinero."
+              a: ahorrar
+              format: "одно слово, начинается на «a…»"
+              explain: "Este año quiero ahorrar dinero. — В этом году хочу накопить денег."
+            - q: "В воскресенье у нас семейный обед. El domingo tenemos una comida ___."
+              a: familiar
+              format: "одно слово, начинается на «f…»"
+              explain: "El domingo tenemos una comida familiar. — В воскресенье у нас семейный обед."
+
+  - id: carta
+    kind: reading
+    title: "Una carta para Olga"
+    goal: "понять письмо подруги и ответить на него"
+    version: 2
+    forms: [zapato]
+    vocab:
+      - "💍 recién casados [рэθье́н каса́дос] — молодожёны, только что поженившиеся {note: \"Recién + причастие — «только что»: recién casado, recién llegado.\"} :: Somos recién casados. — Мы молодожёны."
+      - "🥺 echar de menos [эча́р дэ мэ́нос] — скучать по {forms: [echa, echaba, echabais, echaban, echabas, echad, echado, echamos, echan, echando, echaron, echaría, echaríais, echaríamos, echarían, echarías, echas, echaste, echasteis, eche, echen, echo, echábamos, echáis, eché, echó]} :: Echo de menos a mi familia. — Я скучаю по семье."
+      - "👋 dale recuerdos de mi parte [да́ле рэкуэ́рдос дэ ми па́ртэ] — передай ему (ей) от меня привет :: Dale recuerdos a Sergio de mi parte. — Передай от меня привет Серхио."
+    blocks:
+      - learn: ["recién casados", "echar de menos", "dale recuerdos de mi parte"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs:
+            - "recién casados — молодожёны, только что поженившиеся"
+            - "echar de menos — скучать по"
+            - "dale recuerdos de mi parte — передай ему (ей) от меня привет"
+      - "Ольга получила письмо от Натальи, школьной подруги."
+      - reading:
+          id: natalia
+          title: "Una carta para Olga"
+          text: |
+            ¡Hola, Olga!
+
+            ¡Cuánto tiempo sin escribirte! La semana pasada encontré en casa de mi madre una foto de nuestra clase. En la foto tú estás muy seria y yo estoy sin un zapato, porque lo había perdido en el patio. ¿Te acuerdas? Estuve mirando la foto toda la tarde.
+
+            Este año han cambiado muchas cosas. Andrés y yo nos casamos en mayo. ¡Somos recién casados! Mi suegra, que se había quedado viuda muy joven, bailó más que nadie. En julio Andrés encontró trabajo en Valencia. ¡En tu ciudad! Cuando me lo dijo, yo ya había empezado a buscar un piso más grande en Kiev, así que tuve que cambiar todos los planes.
+
+            Acabamos de llegar y en la ciudad solo os conocemos a vosotros. Echo de menos a mi familia, pero estoy contenta. ¿Nos vemos este fin de semana? Tengo muchas cosas que contarte. Dale recuerdos a Sergio de mi parte.
+
+            Un abrazo, Natalia
+          translation: |
+            Привет, Ольга!
+
+            Сколько времени я тебе не писала! На прошлой неделе я нашла у мамы фотографию нашего класса. На ней ты очень серьёзная, а я без одной туфли, потому что потеряла её во дворе. Помнишь? Я весь вечер смотрела на эту фотографию.
+
+            В этом году многое изменилось. Мы с Андресом поженились в мае. Мы молодожёны! Моя свекровь, которая очень рано овдовела, танцевала больше всех. В июле Андрес нашёл работу в Валенсии. В твоём городе! Когда он мне это сказал, я уже начала искать квартиру побольше в Киеве, так что пришлось поменять все планы.
+
+            Мы только что приехали и в городе знаем только вас. Я скучаю по семье, но я довольна. Увидимся в эти выходные? Мне столько нужно тебе рассказать. Передавай от меня привет Серхио.
+
+            Обнимаю, Наталья
+      - choose:
+          title: "Поняли письмо?"
+          source: natalia
+          items:
+            - q: "¿Por qué está Natalia sin un zapato en la foto?"
+              options: "Lo había perdido. | Se lo había dado a Olga. | Lo había roto."
+              explain: "Estoy sin un zapato, porque lo había perdido en el patio."
+            - q: "¿Desde cuándo están casados Natalia y Andrés?"
+              options: "Desde mayo. | Desde julio. | Desde la semana pasada."
+              explain: "Andrés y yo nos casamos en mayo."
+            - q: "¿Qué hacía Natalia cuando Andrés encontró el trabajo?"
+              options: "Buscaba piso en Kiev. | Buscaba trabajo en Valencia. | Buscaba billetes de avión."
+              explain: "Yo ya había empezado a buscar un piso más grande en Kiev."
+            - q: "¿Qué quiere Natalia?"
+              options: "Ver a Olga el fin de semana. | Volver a Kiev. | Vivir con Olga."
+              explain: "¿Nos vemos este fin de semana?"
+            - q: "¿Cómo es la vida de la suegra de Natalia?"
+              options: "Perdió a su marido cuando era joven. | Acaba de casarse. | Nunca se casó."
+              explain: "Mi suegra, que se había quedado viuda muy joven, bailó más que nadie."
+      - write:
+          title: "Впишите слово из записи"
+          free: true
+          rule: none
+          items:
+            - say: "El hotel tiene una habitación para recién casados."
+              q: "El hotel tiene una habitación para ___."
+              a: "recién casados"
+              format: "выражение: 2 слова"
+              noaudio:
+                q: "В отеле есть номер для молодожёнов. El hotel tiene una habitación para ___."
+                a: "recién casados"
+                format: "выражение: 2 слова"
+              explain: "El hotel tiene una habitación para recién casados. — В отеле есть номер для молодожёнов."
+            - say: "¿Echas de menos tu ciudad?"
+              q: "¿___ tu ciudad?"
+              a: "Echas de menos"
+              format: "выражение: 3 слова"
+              noaudio:
+                q: "Ты скучаешь по своему городу? ¿___ tu ciudad?"
+                a: "Echas de menos"
+                format: "выражение: 3 слова"
+              explain: "¿Echas de menos tu ciudad? — Ты скучаешь по своему городу?"
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Если увидишь Лусию, передай ей от меня привет. Si ves a Lucía, ___."
+              a: "dale recuerdos de mi parte | dale recuerdos"
+              format: "выражение: 5 слов"
+              explain: "Si ves a Lucía, dale recuerdos de mi parte. — Если увидишь Лусию, передай ей от меня привет."
+      - compose:
+          title: "Ответ Наталье"
+          free: true
+          skill: [cambios_vida, pluscuam]
+          rule: none
+          items:
+            - q: "Ответьте Наталье от имени Ольги, 4–5 фраз: вы рады · вспомните что-нибудь из детства · предложите день и место встречи · передайте привет Андресу."
+              format: "¡Hola, Natalia! ¡Qué bien…! ¿Te acuerdas de…?"
+              words: [25, 90]
+              sentences: 3
+              checks:
+                - label: "вопрос или предложение встретиться"
+                  any: ["nos vemos", quedamos, podemos, "sábado", domingo]
+                - label: "привет Андресу"
+                  any: [recuerdos, besos, "un beso"]
+                - label: "прошедшее время"
+                  re: "\\b(\\w+(aba|aban|abamos|ia|ian)|fui|fue|habia|era|eramos)\\b"
+              sample: "¡Hola, Natalia! ¡Qué sorpresa! No sabía que os habíais casado. ¿Te acuerdas de tu zapato? ¡Lo encontró mi padre en un árbol! ¿Quedamos el sábado para comer en mi casa? Dale recuerdos a Andrés de mi parte. Un abrazo."
+              sample_ru: "Привет, Наталья! Какой сюрприз! Я не знала, что вы поженились. Помнишь свою туфлю? Её нашёл мой папа на дереве! Встретимся в субботу, пообедаем у меня? Передавай от меня привет Андресу. Обнимаю."
+
+  - id: vocab_epocas
+    kind: vocab
+    title: "В моё время"
+    goal: "сравнить своё поколение с другим"
+    version: 2
+    allow: [atrevido]
+    vocab:
+      - "📻 en mi época [эн ми э́пока] — в моё время :: En mi época no había móviles. — В моё время не было мобильных."
+      - "🧬 la generación [хэнэраθьо́н] — поколение :: Mi generación viajaba poco. — Моё поколение мало путешествовало."
+      - "🎒 la juventud [хубэнту́д] — молодёжь; молодость :: La juventud de hoy viaja más. — Нынешняя молодёжь больше путешествует."
+      - "🎞 de entonces [дэ энто́нθэс] — тогдашний, того времени :: Los coches de entonces eran más pequeños. — Тогдашние машины были меньше."
+      - "⏮ anterior [антэрьо́р] — предыдущий :: Mi piso anterior era más grande. — Моя предыдущая квартира была больше."
+      - "🚫 jamás [хама́с] — никогда (сильнее nunca) :: Jamás he fumado. — Я никогда в жизни не курил."
+      - "🐖 juntar [хунта́р] — собирать, складывать вместе :: Juntamos las mesas para comer todos. — Мы сдвинули столы, чтобы пообедать всем вместе."
+      - "🔗 la relación [рэлаθьо́н] — отношения, связь :: Tengo muy buena relación con mis suegros. — У меня очень хорошие отношения с родителями мужа."
+    blocks:
+      - "Дедушка Лусии, Антонио, начинает почти каждую фразу одинаково."
+      - learn: ["en mi época", "la generación", "la juventud", "de entonces"]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["en mi época — в моё время", "la generación — поколение", "la juventud — молодёжь; молодость", "de entonces — тогдашний, того времени"]
+      - learn: [anterior, "jamás", juntar, "la relación"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "La semana ___ había nevado. — За неделю до этого шёл снег."
+              options: "anterior | jamás | relación"
+              explain: "anterior — предыдущий."
+            - q: "No voy a olvidarlo ___. — Я никогда этого не забуду."
+              options: "jamás | anterior | En mi época"
+              explain: "jamás — никогда (сильнее nunca)."
+            - q: "Tardó un año en ___ el dinero para el viaje. — Он целый год собирал деньги на поездку."
+              options: "juntar | generación | de entonces"
+              explain: "juntar — собирать, складывать вместе."
+            - q: "Su ___ terminó hace un año. — Их отношения закончились год назад."
+              options: "relación | generación | juventud"
+              explain: "la relación — отношения, связь."
+      - dialogue:
+          id: abuelo
+          title: "Дедушка и внучка"
+          lines:
+            - "Lucía: Abuelo, ¿cómo conociste a la abuela? | Дедушка, как ты познакомился с бабушкой?"
+            - "Antonio: En un baile. En mi época no había internet, claro. La juventud de entonces bailaba todos los domingos. | На танцах. В моё время, конечно, не было интернета. Тогдашняя молодёжь танцевала каждое воскресенье."
+            - "Lucía: ¿Y te gustó desde el principio? | И она тебе понравилась сразу?"
+            - "Antonio: La había visto la semana anterior en el mercado, pero no me había atrevido a hablar con ella. | Я видел её за неделю до этого на рынке, но не осмелился заговорить."
+            - "Lucía: ¡Qué tímido! | Какой ты был скромный!"
+            - "Antonio: Pues sí. Después estuve dos meses juntando dinero para invitarla al cine. | Да. Потом я два месяца копил деньги, чтобы пригласить её в кино."
+            - "Lucía: ¡Dos meses! Mi generación queda por el móvil y ya está. | Два месяца! Моё поколение договаривается по телефону — и готово."
+            - "Antonio: Y jamás he olvidado aquella película. | И я никогда не забыл тот фильм."
+      - choose:
+          title: "Что рассказал дедушка?"
+          source: abuelo
+          items:
+            - q: "¿Dónde vio Antonio a su mujer por primera vez?"
+              options: "En el mercado. | En un baile. | En el cine."
+              explain: "La había visto la semana anterior en el mercado."
+            - q: "¿Para qué juntaba dinero?"
+              options: "Para invitarla al cine. | Para comprar un móvil. | Para casarse."
+              explain: "Estuve dos meses juntando dinero para invitarla al cine."
+            - q: "¿Qué dice Lucía de su generación?"
+              options: "Que queda por el móvil. | Que baila todos los domingos. | Que es muy tímida."
+              explain: "Mi generación queda por el móvil y ya está."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "В моё время поезда были очень медленными. ___ los trenes eran muy lentos."
+              a: "En mi época | En mis tiempos"
+              format: "выражение: 3 слова"
+              explain: "En mi época los trenes eran muy lentos. — В моё время поезда были очень медленными."
+            - q: "Это первое поколение с интернетом дома. Es la primera ___ con internet en casa."
+              a: "generación"
+              format: "одно слово"
+              explain: "Es la primera generación con internet en casa. — Это первое поколение с интернетом дома."
+            - q: "Фотографии того времени чёрно-белые. Las fotos ___ son en blanco y negro."
+              a: "de entonces"
+              format: "выражение: 2 слова"
+              explain: "Las fotos de entonces son en blanco y negro. — Фотографии того времени чёрно-белые."
+            - q: "Я никогда этого не забуду. No voy a olvidarlo ___."
+              a: "jamás | nunca"
+              format: "одно слово"
+              explain: "No voy a olvidarlo jamás. — Я никогда этого не забуду."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "La juventud de hoy viaja más."
+              options: "Нынешняя молодёжь больше путешествует. | В молодости дедушка много путешествовал. | Нынешняя молодёжь мало работает."
+              explain: "La juventud de hoy viaja más. — Нынешняя молодёжь больше путешествует."
+              noaudio:
+                q: "Что значит «La juventud de hoy viaja más»?"
+                options: "Нынешняя молодёжь больше путешествует. | В молодости дедушка много путешествовал. | Нынешняя молодёжь мало работает."
+            - say: "Tengo muy buena relación con mis suegros."
+              options: "У меня очень хорошие отношения с родителями мужа. | Мои родители и родители мужа не ладят. | Я плохо знаю родителей мужа."
+              explain: "Tengo muy buena relación con mis suegros. — У меня очень хорошие отношения с родителями мужа."
+              noaudio:
+                q: "Что значит «Tengo muy buena relación con mis suegros»?"
+                options: "У меня очень хорошие отношения с родителями мужа. | Мои родители и родители мужа не ладят. | Я плохо знаю родителей мужа."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Tardó un año en juntar el dinero para el viaje."
+              ru: "Он целый год собирал деньги на поездку."
+
+  - id: por_cierto
+    kind: dialogue
+    title: "Por cierto…"
+    goal: "перейти к новой теме и не закончить разговор раньше времени"
+    version: 2
+    vocab:
+      - "💡 por cierto [пор θье́рто] — кстати :: Por cierto, ¿qué tal tu hermana? — Кстати, как твоя сестра?"
+      - "🔁 a propósito [а пропо́сито] — кстати; а раз уж речь зашла {note: \"Другой смысл — «нарочно»: lo hizo a propósito.\"} :: A propósito, tengo tu libro. — Кстати, твоя книга у меня."
+      - "➖ excepto [эксθэ́пто] — кроме :: Vinieron todos excepto Marco. — Пришли все, кроме Марко."
+      - "🤏 unos cuantos / unas cuantas [у́нос куа́нтос, у́нас куа́нтас] — несколько :: Vinieron unos cuantos amigos. — Пришло несколько друзей."
+      - "✌️ ambos/as [а́мбос, ас] — оба, обе {forms: [ambas]} :: Ambos son de Italia. — Они оба из Италии."
+      - "🧩 el resto [рэ́сто] — остальное, остальные :: El resto de la clase se quedó hasta las tres. — Остальные из группы остались до трёх."
+    blocks:
+      - "Гости уже в пальто, но никто не уходит. Послушайте, как они цепляются за каждую мысль."
+      - learn: ["por cierto", "a propósito", excepto]
+      - match:
+          title: "Соедините пары"
+          rule: none
+          pairs: ["por cierto — кстати", "a propósito — кстати; а раз уж речь зашла", "excepto — кроме"]
+      - learn: ["unos cuantos / unas cuantas", "ambos/as", "el resto"]
+      - choose:
+          title: "Какое слово подходит?"
+          rule: none
+          items:
+            - q: "Tengo ___ fotos de aquella fiesta. — У меня есть несколько фотографий с того праздника."
+              options: "unas cuantas | A propósito | Por cierto"
+              explain: "unos cuantos / unas cuantas — несколько."
+            - q: "Tengo dos hermanas y ___ viven en Madrid. — У меня две сестры, и обе живут в Мадриде."
+              options: "ambas | resto | unas cuantas"
+              explain: "ambos/as — оба, обе."
+            - q: "He leído diez páginas; el ___, mañana. — Я прочёл десять страниц, остальное — завтра."
+              options: "resto | Por cierto | excepto"
+              explain: "el resto — остальное, остальные."
+      - dialogue:
+          id: puerta
+          title: "У двери"
+          lines:
+            - "Diego: Bueno, me voy, que es muy tarde. | Ну, я пошёл, уже очень поздно."
+            - "Irina: Yo también. Por cierto, ¿sabes algo de Iván? | Я тоже. Кстати, ты что-нибудь знаешь об Иване?"
+            - "Diego: Sí, ha vuelto a Kiev. Bueno, adiós. | Да, он вернулся в Киев. Ну, пока."
+            - "Tom: Adiós. A propósito, tengo unas cuantas fotos del curso anterior. ¿Las vemos? | Пока. Кстати, у меня есть несколько фотографий с прошлого курса. Посмотрим?"
+            - "Irina: ¡Mira! Aquí estamos todos excepto Marco. | Смотри! Тут мы все, кроме Марко."
+            - "Diego: Marco y Sofía… Ambos llegaban siempre tarde. | Марко и София… Оба всегда опаздывали."
+            - "Irina: ¿Y el resto de las fotos? | А остальные фотографии?"
+            - "Tom: En casa. ¿Tomamos un café y os las enseño? | Дома. Выпьем кофе, и я вам покажу?"
+            - "Diego: Son las dos… Vale, ¡pero solo uno! | Два часа… Ладно, но только одну чашку!"
+      - choose:
+          title: "Почему они не уходят?"
+          source: puerta
+          items:
+            - q: "¿Qué pasa con Iván?"
+              options: "Ha vuelto a Kiev. | Ha llegado tarde. | Se ha casado."
+              explain: "Sí, ha vuelto a Kiev."
+            - q: "¿Quién no está en la foto?"
+              options: "Marco. | Sofía. | Diego."
+              explain: "Aquí estamos todos excepto Marco."
+            - q: "¿Cómo termina la noche?"
+              options: "Van a tomar un café. | Todos se van a casa. | Van a buscar a Marco."
+              explain: "Vale, ¡pero solo uno!"
+      - choose:
+          title: "Что скажете?"
+          free: true
+          skill: charla
+          rule: none
+          items:
+            - lines: ["Irina: Este verano voy a Valencia."]
+              q: "Вы вспомнили, что там живёт Наталья."
+              options: "Por cierto, Natalia vive allí. | Excepto Natalia vive allí. | El resto, Natalia vive allí."
+              explain: "Новая мысль к слову — por cierto или a propósito."
+            - lines: ["Tom: ¿Vinieron todos tus amigos?"]
+              q: "Скажите: да, кроме Пабло."
+              options: "Sí, todos excepto Pablo. | Sí, por cierto Pablo. | Sí, ambos Pablo."
+              explain: "Кроме — excepto."
+            - lines: ["Diego: ¿Quién es más alto, tu padre o tu tío?"]
+              q: "Скажите: оба высокие."
+              options: "Ambos son altos. | Unos cuantos son altos. | El resto son altos."
+              explain: "Двое — ambos."
+      - write:
+          title: "Впишите слово"
+          free: true
+          rule: none
+          items:
+            - q: "Кстати, ты видел Марко? ___, ¿has visto a Marco?"
+              a: "Por cierto | A propósito"
+              format: "выражение: 2 слова"
+              explain: "Por cierto, ¿has visto a Marco? — Кстати, ты видел Марко?"
+            - q: "Я работаю каждый день, кроме воскресенья. Trabajo todos los días ___ el domingo."
+              a: "excepto | menos"
+              format: "одно слово"
+              explain: "Trabajo todos los días excepto el domingo. — Я работаю каждый день, кроме воскресенья."
+            - q: "У меня есть несколько фотографий с того праздника. Tengo ___ fotos de aquella fiesta."
+              a: "unas cuantas | unas"
+              format: "выражение: 2 слова"
+              explain: "Tengo unas cuantas fotos de aquella fiesta. — У меня есть несколько фотографий с того праздника."
+            - q: "У меня две сестры, и обе живут в Мадриде. Tengo dos hermanas y ___ viven en Madrid."
+              a: ambas
+              format: "одно слово"
+              explain: "Tengo dos hermanas y ambas viven en Madrid. — У меня две сестры, и обе живут в Мадриде."
+      - choose:
+          title: "Послушайте"
+          free: true
+          rule: none
+          items:
+            - say: "El resto de la clase se quedó hasta las tres."
+              options: "Остальные из группы остались до трёх. | Остальные из группы ушли в три часа дня. | Вся группа ушла раньше трёх."
+              explain: "El resto de la clase se quedó hasta las tres. — Остальные из группы остались до трёх."
+              noaudio:
+                q: "Что значит «El resto de la clase se quedó hasta las tres»?"
+                options: "Остальные из группы остались до трёх. | Остальные из группы ушли в три часа дня. | Вся группа ушла раньше трёх."
+      - build:
+          title: "Соберите фразу"
+          free: true
+          rule: none
+          items:
+            - es: "Vinieron todos excepto Marco."
+              ru: "Пришли все, кроме Марко."
+
+  - id: repaso_2
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · сосед · милый"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Mi compañera de piso es de Italia."
+              options: "Моя соседка по квартире из Италии. | В Мексике едят много кукурузы. | Он мне кажется очень симпатичным."
+              explain: "Mi compañera de piso es de Italia. — Моя соседка по квартире из Италии."
+              noaudio:
+                q: "Что значит «Mi compañera de piso es de Italia»?"
+                options: "Моя соседка по квартире из Италии. | В Мексике едят много кукурузы. | Он мне кажется очень симпатичным."
+            - say: "Diego tiene acento mexicano."
+              options: "У Диего мексиканский акцент. | Какая милая собака у твоей сестры! | Он мне кажется очень симпатичным."
+              explain: "Diego tiene acento mexicano. — У Диего мексиканский акцент."
+              noaudio:
+                q: "Что значит «Diego tiene acento mexicano»?"
+                options: "У Диего мексиканский акцент. | Какая милая собака у твоей сестры! | Он мне кажется очень симпатичным."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "В Мадриде мы посетили национальный музей искусства. En Madrid visitamos el museo ___ de arte."
+              a: nacional
+              format: "одно слово, начинается на «n…»"
+              explain: "En Madrid visitamos el museo nacional de arte. — В Мадриде мы посетили национальный музей искусства."
+            - q: "Он мне кажется очень симпатичным. Me ___ muy simpático."
+              a: parece
+              format: "одно слово, начинается на «p…»"
+              explain: "Me parece muy simpático. — Он мне кажется очень симпатичным."
+            - q: "Я мечтаю жить у моря. ___ con vivir en la playa."
+              a: "Sueño"
+              format: "одно слово, начинается на «s…»"
+              explain: "Sueño con vivir en la playa. — Я мечтаю жить у моря."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "No puedes imaginar lo contento que estoy."
+              ru: "Ты не можешь представить, как я рад."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Новая соседка — очень приятный человек. La nueva vecina es una persona muy ___."
+              a: agradable
+              format: "одно слово, начинается на «a…»"
+              explain: "La nueva vecina es una persona muy agradable. — Новая соседка — очень приятный человек."
+            - q: "Мы поспорили из-за очень глупой мелочи. Discutimos por una cosa muy ___."
+              a: tonta
+              format: "одно слово, начинается на «t…»"
+              explain: "Discutimos por una cosa muy tonta. — Мы поспорили из-за очень глупой мелочи."
+            - q: "Какая милая собака у твоей сестры! ¡Qué ___ es el perro de tu hermana!"
+              a: mono
+              format: "одно слово, начинается на «m…»"
+              explain: "¡Qué mono es el perro de tu hermana! — Какая милая собака у твоей сестры!"
+            - q: "В Мексике едят много кукурузы. En México se come mucho ___."
+              a: "maíz"
+              format: "одно слово, начинается на «m…»"
+              explain: "En México se come mucho maíz. — В Мексике едят много кукурузы."
+
+  - id: escucha_epocas
+    kind: practice
+    supplemental: true
+    title: "На слух · Раньше и теперь"
+    goal: "узнать на слух слова о прошлом и переменах"
+    version: 2
+    blocks:
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Su relación terminó hace un año."
+              options: "Их отношения закончились год назад. | У меня хорошие воспоминания о детстве. | В молодости дедушка играл в футбол."
+              explain: "Su relación terminó hace un año. — Их отношения закончились год назад."
+              noaudio:
+                q: "Что значит «Su relación terminó hace un año»?"
+                options: "Их отношения закончились год назад. | У меня хорошие воспоминания о детстве. | В молодости дедушка играл в футбол."
+            - say: "No voy a olvidarlo jamás."
+              options: "Я никогда этого не забуду. | Их отношения закончились год назад. | Кстати, ты видел Марко?"
+              explain: "No voy a olvidarlo jamás. — Я никогда этого не забуду."
+              noaudio:
+                q: "Что значит «No voy a olvidarlo jamás»?"
+                options: "Я никогда этого не забуду. | Их отношения закончились год назад. | Кстати, ты видел Марко?"
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Mi hermana se independizó a los veinte años."
+              q: "Mi hermana ___ a los veinte años."
+              a: "se independizó"
+              format: "выражение: 2 слова"
+              noaudio:
+                q: "Сестра съехала от родителей в двадцать лет. Mi hermana ___ a los veinte años."
+                a: "se independizó | independizó"
+                format: "выражение: 2 слова"
+              explain: "Mi hermana se independizó a los veinte años. — Сестра съехала от родителей в двадцать лет."
+            - say: "Mucha gente emigró en los años sesenta."
+              q: "Mucha gente ___ en los años sesenta."
+              a: "emigró"
+              format: "одно слово"
+              noaudio:
+                q: "В шестидесятые многие уехали из страны. Mucha gente ___ en los años sesenta."
+                a: "emigró"
+                format: "одно слово"
+              explain: "Mucha gente emigró en los años sesenta. — В шестидесятые многие уехали из страны."
+      - choose:
+          title: "Узнайте слово на слух"
+          rule: none
+          items:
+            - say: "En su juventud, mi abuelo jugaba al fútbol."
+              q: "Какое слово прозвучало?"
+              options: "juventud | relación | A propósito"
+              noaudio:
+                q: "В молодости дедушка играл в футбол. En su ___, mi abuelo jugaba al fútbol."
+                options: "juventud | relación | A propósito"
+              explain: "En su juventud, mi abuelo jugaba al fútbol. — В молодости дедушка играл в футбол."
+            - say: "Tengo buenos recuerdos de mi infancia."
+              q: "Какое слово прозвучало?"
+              options: "infancia | relación | A propósito"
+              noaudio:
+                q: "У меня хорошие воспоминания о детстве. Tengo buenos recuerdos de mi ___."
+                options: "infancia | relación | A propósito"
+              explain: "Tengo buenos recuerdos de mi infancia. — У меня хорошие воспоминания о детстве."
+      - choose:
+          title: "Послушайте и выберите перевод"
+          rule: none
+          items:
+            - say: "Por cierto, ¿has visto a Marco?"
+              options: "Кстати, ты видел Марко? | В молодости дедушка играл в футбол. | Их отношения закончились год назад."
+              explain: "Por cierto, ¿has visto a Marco? — Кстати, ты видел Марко?"
+              noaudio:
+                q: "Что значит «Por cierto, ¿has visto a Marco?»?"
+                options: "Кстати, ты видел Марко? | В молодости дедушка играл в футбол. | Их отношения закончились год назад."
+            - say: "La semana anterior había nevado."
+              options: "За неделю до этого шёл снег. | Кстати, ты видел Марко? | Их отношения закончились год назад."
+              explain: "La semana anterior había nevado. — За неделю до этого шёл снег."
+              noaudio:
+                q: "Что значит «La semana anterior había nevado»?"
+                options: "За неделю до этого шёл снег. | Кстати, ты видел Марко? | Их отношения закончились год назад."
+      - write:
+          title: "Впишите слово из записи"
+          rule: none
+          items:
+            - say: "Es la primera generación con internet en casa."
+              q: "Es la primera ___ con internet en casa."
+              a: "generación"
+              format: "одно слово"
+              noaudio:
+                q: "Это первое поколение с интернетом дома. Es la primera ___ con internet en casa."
+                a: "generación"
+                format: "одно слово"
+              explain: "Es la primera generación con internet en casa. — Это первое поколение с интернетом дома."
+            - say: "¿Vas a Valencia? A propósito, Natalia vive allí."
+              q: "¿Vas a Valencia? ___, Natalia vive allí."
+              a: "A propósito"
+              format: "выражение: 2 слова"
+              noaudio:
+                q: "Едешь в Валенсию? Кстати, там живёт Наталья. ¿Vas a Valencia? ___, Natalia vive allí."
+                a: "A propósito | Por cierto"
+                format: "выражение: 2 слова"
+              explain: "¿Vas a Valencia? A propósito, Natalia vive allí. — Едешь в Валенсию? Кстати, там живёт Наталья."
+      - write:
+          title: "Диктант"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "La juventud de hoy viaja más."
+              a: "La juventud de hoy viaja más"
+              explain: "La juventud de hoy viaja más. — Нынешняя молодёжь больше путешествует."
+              noaudio:
+                q: "Напишите по-испански: «Нынешняя молодёжь больше путешествует»."
+                a: "La juventud de hoy viaja más"
+            - say: "Vinieron todos excepto Marco."
+              a: "Vinieron todos excepto Marco"
+              explain: "Vinieron todos excepto Marco. — Пришли все, кроме Марко."
+              noaudio:
+                q: "Напишите по-испански: «Пришли все, кроме Марко»."
+                a: "Vinieron todos excepto Marco"
+
+  - id: foto
+    kind: reading
+    title: "Una foto de 1998"
+    goal: "прочитать рассказ о семье и понять то, что не сказано прямо"
+    version: 2
+    allow: [perdonar]
+    vocab:
+      - "🎩 don / doña [дон, до́нья] — дон / донья (уважительно, перед именем) {note: \"Ставится перед именем, а не фамилией: don Antonio, но señor García.\"} :: Doña Carmen vive en el tercero. — Донья Кармен живёт на третьем этаже."
+    blocks:
+      - learn: ["don / doña"]
+      - choose:
+          title: "Послушайте"
+          rule: none
+          items:
+            - say: "Doña Carmen vive en el tercero."
+              options: "Донья Кармен живёт на третьем этаже. | Донья Кармен живёт на первом этаже. | Дон Карлос живёт на третьем этаже."
+              explain: "Doña Carmen vive en el tercero. — Донья Кармен живёт на третьем этаже."
+              noaudio:
+                q: "Что значит «Doña Carmen vive en el tercero»?"
+                options: "Донья Кармен живёт на третьем этаже. | Донья Кармен живёт на первом этаже. | Дон Карлос живёт на третьем этаже."
+            - say: "Buenos días, don Antonio."
+              options: "Доброе утро, дон Антонио. | Добрый вечер, дон Антонио. | Доброе утро, донья Антония."
+              explain: "Buenos días, don Antonio. — Доброе утро, дон Антонио."
+              noaudio:
+                q: "Что значит «Buenos días, don Antonio»?"
+                options: "Доброе утро, дон Антонио. | Добрый вечер, дон Антонио. | Доброе утро, донья Антония."
+      - "Лусия нашла в доме бабушки старую фотографию и написала о ней."
+      - reading:
+          id: foto98
+          title: "Una foto de 1998"
+          text: |
+            En la foto hay once personas y un perro. Es el verano de 1998 y estamos en el pueblo, en casa de mis bisabuelos. Yo tengo cinco años y no miro a la cámara: miro la tarta.
+
+            En el centro está mi bisabuela, doña Pilar. Acababa de cumplir ochenta años. Se había quedado viuda muy joven y había mantenido ella sola a cuatro hijos. Nunca había salido de España, pero aquel día nos dijo: «El mes que viene me voy a Argentina». Todos se rieron, excepto mi abuelo Antonio.
+
+            Mi abuelo sabía una cosa que el resto de la familia no sabía. Doña Pilar tenía una hermana gemela, Rosa, que había emigrado a Buenos Aires en los años cuarenta. Habían discutido por un hombre y jamás se habían vuelto a escribir. Unas semanas antes de la foto había llegado una carta. Era muy corta: «Yo también he cumplido ochenta años. Ven».
+
+            Mi bisabuela estuvo tres meses en Argentina. Cuando volvió, no contó mucho. Puso una segunda foto al lado de la primera: dos señoras iguales, con el mismo vestido, en una terraza. Las dos miran la tarta.
+
+            Ahora ambas fotos están en mi mesa. Cuando discuto con alguien, las miro un momento. Y después llamo.
+          translation: |
+            На фотографии одиннадцать человек и собака. Лето 1998 года, мы в деревне, в доме моих прадедушки и прабабушки. Мне пять лет, и я смотрю не в камеру, а на торт.
+
+            В центре — моя прабабушка, донья Пилар. Ей только что исполнилось восемьдесят. Она рано овдовела и одна вырастила четверых детей. Она никогда не выезжала из Испании, но в тот день сказала нам: «В следующем месяце я уезжаю в Аргентину». Все засмеялись, кроме дедушки Антонио.
+
+            Дедушка знал то, чего не знали остальные. У доньи Пилар была сестра-близнец Роса, которая в сороковые годы эмигрировала в Буэнос-Айрес. Они поссорились из-за мужчины и больше никогда не писали друг другу. За несколько недель до фотографии пришло письмо. Очень короткое: «Мне тоже исполнилось восемьдесят. Приезжай».
+
+            Прабабушка пробыла в Аргентине три месяца. Вернувшись, она почти ничего не рассказала. Она поставила рядом с первой фотографией вторую: две одинаковые дамы в одинаковых платьях на террасе. Обе смотрят на торт.
+
+            Теперь обе фотографии стоят у меня на столе. Когда я с кем-нибудь ссорюсь, я смотрю на них минуту. А потом звоню.
+      - choose:
+          title: "Поняли рассказ?"
+          source: foto98
+          items:
+            - q: "¿Qué se celebraba el día de la foto?"
+              options: "El cumpleaños de doña Pilar. | La llegada de Rosa. | El cumpleaños de Lucía."
+              explain: "Acababa de cumplir ochenta años."
+            - q: "¿Por qué no se rio el abuelo Antonio?"
+              options: "Porque sabía por qué quería viajar su madre. | Porque no le gustaba Argentina. | Porque estaba enfadado con ella."
+              explain: "Mi abuelo sabía una cosa que el resto de la familia no sabía."
+            - q: "¿Por qué no se escribían las hermanas?"
+              options: "Habían discutido. | No sabían la dirección. | Rosa había muerto."
+              explain: "Habían discutido por un hombre y jamás se habían vuelto a escribir."
+            - q: "¿Qué quería decir Rosa con su carta?"
+              options: "Que ya no estaba enfadada. | Que estaba enferma. | Que quería volver a España."
+              explain: "«Yo también he cumplido ochenta años. Ven». Она зовёт сестру: ссора позади."
+            - q: "¿Por qué llama Lucía después de mirar las fotos?"
+              options: "Porque no quiere pasar años sin hablar con alguien. | Porque echa de menos Argentina. | Porque quiere pedir una tarta."
+              explain: "Cuando discuto con alguien, las miro un momento. Y después llamo."
+      - sort:
+          title: "Что было раньше фотографии, что — позже?"
+          free: true
+          skill: pluscuam
+          rule: none
+          groups:
+            "до фотографии": ["Rosa había emigrado.", "Había llegado una carta.", "Las hermanas habían discutido."]
+            "после фотографии": ["Doña Pilar viajó a Argentina.", "Puso una segunda foto.", "Las gemelas se encontraron."]
+      - write:
+          title: "Скажите точнее"
+          free: true
+          skill: cambios_vida
+          rule: none
+          format: "одно слово"
+          items:
+            - q: "Doña Pilar y Rosa nacieron el mismo día: eran ___."
+              a: "gemelas | hermanas gemelas"
+              explain: "Близнецы — gemelas."
+            - q: "El marido de doña Pilar había muerto: ella era ___."
+              a: viuda
+              explain: "Вдова — viuda."
+            - q: "Los padres de mi abuela son mis ___."
+              a: bisabuelos
+              explain: "Прадедушка и прабабушка — bisabuelos."
+      - choose:
+          title: "Don или señor?"
+          free: true
+          rule: none
+          items:
+            - q: "Buenas tardes, ___ García."
+              options: "señor | don | doña"
+              explain: "Перед фамилией — señor."
+            - q: "¿Está ___ Carmen en casa?"
+              options: "doña | señora de | don"
+              explain: "Перед именем женщины — doña."
+
+  - id: repaso_3
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · река · вулкан"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "El Día de Muertos se celebra en noviembre."
+              options: "День мёртвых празднуют в ноябре. | Я влюбилась в него в поездке. | Испаноязычных стран больше двадцати."
+              explain: "El Día de Muertos se celebra en noviembre. — День мёртвых празднуют в ноябре."
+              noaudio:
+                q: "Что значит «El Día de Muertos se celebra en noviembre»?"
+                options: "День мёртвых празднуют в ноябре. | Я влюбилась в него в поездке. | Испаноязычных стран больше двадцати."
+            - say: "El Teide es un volcán."
+              options: "Тейде — вулкан. | Я влюбилась в него в поездке. | Река течёт через центр города."
+              explain: "El Teide es un volcán. — Тейде — вулкан."
+              noaudio:
+                q: "Что значит «El Teide es un volcán»?"
+                options: "Тейде — вулкан. | Я влюбилась в него в поездке. | Река течёт через центр города."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Моя мама всегда беспокоится о нас. Mi madre siempre se ___ por nosotros."
+              a: preocupa
+              format: "одно слово, начинается на «p…»"
+              explain: "Mi madre siempre se preocupa por nosotros. — Моя мама всегда беспокоится о нас."
+            - q: "Испаноязычных стран больше двадцати. Hay más de veinte países ___."
+              a: hispanohablantes
+              format: "одно слово, начинается на «h…»"
+              explain: "Hay más de veinte países hispanohablantes. — Испаноязычных стран больше двадцати."
+            - q: "Река течёт через центр города. El ___ pasa por el centro de la ciudad."
+              a: "río"
+              format: "одно слово, начинается на «r…»"
+              explain: "El río pasa por el centro de la ciudad. — Река течёт через центр города."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Tienen una hija hermosa y muy alegre."
+              ru: "У них красивая и очень весёлая дочь."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Я влюбилась в него в поездке. Me ___ de él en un viaje."
+              a: "enamoré"
+              format: "одно слово, начинается на «e…»"
+              explain: "Me enamoré de él en un viaje. — Я влюбилась в него в поездке."
+            - q: "Дети ждут волхвов. Los niños esperan a los ___."
+              a: "Reyes Magos"
+              format: "выражение: 2 слова, начинается на «r…»"
+              explain: "Los niños esperan a los Reyes Magos. — Дети ждут волхвов."
+            - q: "Я еду на поезде, а остальные едут на машине. Yo voy en tren y los ___ vienen en coche."
+              a: "demás"
+              format: "одно слово, начинается на «d…»"
+              explain: "Yo voy en tren y los demás vienen en coche. — Я еду на поезде, а остальные едут на машине."
+            - q: "Позвони мне сегодня; если нет — позвоню я. Llámame esta tarde; ___, te llamo yo."
+              a: "si no"
+              format: "выражение: 2 слова, начинается на «s…»"
+              explain: "Llámame esta tarde; si no, te llamo yo. — Позвони мне сегодня; если нет — позвоню я."
+
+  - id: escribe
+    kind: practice
+    title: "Письмо старому другу"
+    goal: "написать человеку, которого давно не видели"
+    version: 2
+    blocks:
+      - "Три готовые фразы помогут начать, рассказать и закончить письмо."
+      - table:
+          id: marco
+          title: "Письмо другу"
+          rows:
+            - ["начать", "¡Hola, Marta! ¡Cuánto tiempo sin escribirte!"]
+            - ["рассказать", "Este año han cambiado muchas cosas. Acabo de…"]
+            - ["спросить", "¿Y tú, qué me cuentas? ¿Te acuerdas de…?"]
+            - ["закончить", "Dale recuerdos a tu familia de mi parte. Un abrazo,"]
+      - choose:
+          title: "Куда поставить?"
+          skill: charla
+          rule: marco
+          items:
+            - q: "Начало письма другу:"
+              options: "¡Cuánto tiempo sin escribirte! | Un abrazo, | Dale recuerdos a tu madre."
+              explain: "Сначала — почему пишете и как давно не писали."
+            - q: "Последняя строка перед подписью:"
+              options: "Un abrazo, | ¿Qué me cuentas? | ¡Hola!"
+              explain: "Перед именем — Un abrazo."
+      - write:
+          title: "Исправьте письмо"
+          skill: pluscuam
+          rule: none
+          format: "правильная форма"
+          items:
+            - q: "Cuando te llamé, ya (irse, tú) ___."
+              a: "te habías ido"
+              explain: "Раньше звонка: te habías ido."
+              mistakes:
+                "has ido": "Уйти — irse, и раньше звонка: **te habías ido**."
+            - q: "(yo, acabar) ___ de encontrar tu número."
+              a: "Acabo"
+              explain: "Только что нашёл: acabo de."
+            - q: "(yo, estar) ___ toda la semana pensando en ti."
+              a: "He estado | Estuve | Llevo"
+              explain: "Всю неделю: he estado или estuve pensando."
+      - build:
+          title: "Соберите фразу"
+          skill: charla
+          rule: marco
+          items:
+            - es: "Tengo muchas cosas que contarte."
+              ru: "Мне столько нужно тебе рассказать."
+            - es: "Dale recuerdos a tu hermana de mi parte."
+              ru: "Передай от меня привет своей сестре."
+      - compose:
+          title: "Ваше письмо"
+          skill: [pluscuam, cambios_vida]
+          rule: none
+          items:
+            - q: "Напишите человеку, которого давно не видели, 60–80 слов: почему пишете · что изменилось у вас · одно общее воспоминание · вопрос · привет семье."
+              format: "¡Hola…! ¡Cuánto tiempo…!"
+              words: [45, 130]
+              sentences: 4
+              checks:
+                - label: "что было раньше: había…"
+                  re: "\\bhabia(s|n|mos)?\\b"
+                - label: "только что или недавно"
+                  any: [acabo, hace, "este año", "este mes"]
+                - label: "вопрос"
+                  any: ["qué", "cómo", "cuándo", "te acuerdas", "dónde"]
+                - label: "привет"
+                  any: [recuerdos, abrazo, beso]
+              sample: "¡Hola, Marta! ¡Cuánto tiempo sin escribirte! Ayer encontré unas fotos de la universidad y estuve una hora mirándolas. ¿Te acuerdas de aquel viaje a Toledo? Habíamos perdido el autobús y volvimos en taxi. Este año he cambiado de trabajo y acabo de alquilar un piso cerca del parque. ¿Y tú, qué me cuentas? ¿Sigues en Bilbao? Dale recuerdos a tu familia de mi parte. Un abrazo."
+              sample_ru: "Привет, Марта! Сколько же я тебе не писал! Вчера я нашёл фотографии из университета и час их рассматривал. Помнишь ту поездку в Толедо? Мы упустили автобус и вернулись на такси. В этом году я сменил работу и только что снял квартиру рядом с парком. А ты что расскажешь? Ты всё ещё в Бильбао? Передавай от меня привет семье. Обнимаю."
+
+  - id: drill
+    kind: practice
+    title: "Все прошедшие вместе"
+    goal: "выбрать нужное прошедшее время в рассказе"
+    version: 2
+    blocks:
+      - review:
+          title: "Вспомним"
+          skills: [superlativo, tiempos_a2]
+          n: 2
+      - choose:
+          title: "Какая форма?"
+          skill: pluscuam
+          rule: none
+          items:
+            - q: "Cuando ___ a casa, mi madre ya se había acostado."
+              options: "volví | he vuelto | había vuelto siempre"
+              explain: "Событие-точка: volví."
+            - q: "De pequeña, Ana ___ cerca del mar."
+              options: "vivía | había vivida | vive"
+              explain: "Раньше, долго — imperfecto."
+            - q: "Nunca ___ a tanta gente en esta plaza antes de aquel día."
+              options: "había visto | veo | he viste"
+              explain: "До того дня — había visto."
+            - q: "Esta semana ___ a Diego tres veces."
+              options: "he visto | había visto | veía"
+              explain: "Неделя ещё идёт — he visto."
+      - write:
+          title: "Рассказ Тома"
+          skill: pluscuam
+          rule: none
+          format: "форма глагола"
+          items:
+            - q: "El sábado (ir, nosotros) ___ al encuentro de la escuela."
+              a: fuimos
+              explain: "Событие в субботу: fuimos."
+            - q: "Cuando llegamos, la fiesta ya (empezar) ___."
+              a: "había empezado"
+              explain: "Раньше нашего прихода."
+            - q: "Marco no estaba: (salir) ___ una hora antes."
+              a: "había salido | se había ido"
+              explain: "За час до этого: había salido."
+              mistakes:
+                salió: "«За час до того» — раньше: **había salido**."
+            - q: "(Hacer) ___ mucho calor y salimos a la terraza."
+              a: "Hacía"
+              explain: "Фон: hacía calor."
+            - q: "(Estar, nosotros) ___ hablando hasta las dos."
+              a: "Estuvimos"
+              explain: "До двух — отрезок: estuvimos hablando."
+      - write:
+          title: "По-испански"
+          skill: acabar_de
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Я только что нашёл твою фотографию."
+              a: "Acabo de encontrar tu foto | Yo acabo de encontrar tu foto | Acabo de encontrar una foto tuya"
+              explain: "Acabo de + инфинитив."
+            - q: "Мы проговорили всю ночь."
+              a: "Estuvimos hablando toda la noche | Hablamos toda la noche | Nosotros estuvimos hablando toda la noche"
+              explain: "Estuvimos + герундий."
+      - choose:
+          title: "Послушайте"
+          skill: pluscuam
+          rule: none
+          items:
+            - say: "Cuando nos conocimos, ella acababa de divorciarse."
+              options: "Когда мы познакомились, она только что развелась. | Когда мы познакомились, она собиралась замуж. | Мы познакомились и развелись."
+              explain: "Acababa de — «только что» в прошлом."
+              noaudio:
+                q: "Что значит «Cuando nos conocimos, ella acababa de divorciarse»?"
+                options: "Когда мы познакомились, она только что развелась. | Когда мы познакомились, она собиралась замуж. | Мы познакомились и развелись."
+            - say: "Habían quedado a las ocho, pero Tom llegó a las nueve."
+              options: "Договорились на восемь, а Том пришёл в девять. | Том пришёл в восемь, а остальные в девять. | Они договорились на девять."
+              explain: "Habían quedado — договорились раньше."
+              noaudio:
+                q: "Что значит «Habían quedado a las ocho, pero Tom llegó a las nueve»?"
+                options: "Договорились на восемь, а Том пришёл в девять. | Том пришёл в восемь, а остальные в девять. | Они договорились на девять."
+      - build:
+          title: "Соберите фразу"
+          skill: acabar_de
+          rule: none
+          items:
+            - es: "Cuando la conocí, acababa de llegar a España."
+              ru: "Когда я с ней познакомился, она только что приехала в Испанию."
+              extra: [acaba]
+
+  - id: repaso_4
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · мост · кроме"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    blocks:
+      - choose:
+          title: "Поймите реплику"
+          rule: none
+          items:
+            - say: "Además de español, estudio inglés."
+              options: "Кроме испанского, я учу английский. | Швейцарский шоколад известен во всём мире. | Отпуск на Майорке прошёл чудесно."
+              explain: "Además de español, estudio inglés. — Кроме испанского, я учу английский."
+              noaudio:
+                q: "Что значит «Además de español, estudio inglés»?"
+                options: "Кроме испанского, я учу английский. | Швейцарский шоколад известен во всём мире. | Отпуск на Майорке прошёл чудесно."
+            - say: "La cocina andaluza es famosa en todo el mundo."
+              options: "Андалусская кухня известна во всём мире. | Кроме испанского, я учу английский. | Я терпеть не могу стоять в очереди в банке."
+              explain: "La cocina andaluza es famosa en todo el mundo. — Андалусская кухня известна во всём мире."
+              noaudio:
+                q: "Что значит «La cocina andaluza es famosa en todo el mundo»?"
+                options: "Андалусская кухня известна во всём мире. | Кроме испанского, я учу английский. | Я терпеть не могу стоять в очереди в банке."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Швейцарский шоколад известен во всём мире. El chocolate ___ es famoso en todo el mundo."
+              a: suizo
+              format: "одно слово, начинается на «s…»"
+              explain: "El chocolate suizo es famoso en todo el mundo. — Швейцарский шоколад известен во всём мире."
+            - q: "У него хороший характер. Tiene buen ___."
+              a: "carácter"
+              format: "одно слово, начинается на «c…»"
+              explain: "Tiene buen carácter. — У него хороший характер."
+            - q: "Я терпеть не могу стоять в очереди в банке. ___ hacer cola en el banco."
+              a: "Odio"
+              format: "одно слово, начинается на «o…»"
+              explain: "Odio hacer cola en el banco. — Я терпеть не могу стоять в очереди в банке."
+      - build:
+          title: "Соберите фразу"
+          rule: none
+          items:
+            - es: "Las vacaciones en Mallorca fueron de maravilla."
+              ru: "Отпуск на Майорке прошёл чудесно."
+      - write:
+          title: "Вспомните слово"
+          rule: none
+          items:
+            - q: "Твои дети очень вежливые. Tus hijos son muy ___."
+              a: educados
+              format: "одно слово, начинается на «e…»"
+              explain: "Tus hijos son muy educados. — Твои дети очень вежливые."
+            - q: "В Испании около сорока восьми миллионов жителей. España tiene unos cuarenta y ocho ___ de habitantes."
+              a: millones
+              format: "одно слово, начинается на «m…»"
+              explain: "España tiene unos cuarenta y ocho millones de habitantes. — В Испании около сорока восьми миллионов жителей."
+            - q: "В декабре длинные выходные. En diciembre hay un ___."
+              a: puente
+              format: "одно слово, начинается на «p…»"
+              explain: "En diciembre hay un puente. — В декабре длинные выходные."
+            - q: "Гора Эверест — самая высокая гора на планете. El ___ es la montaña más alta del planeta."
+              a: "monte Everest"
+              format: "выражение: 2 слова, начинается на «m…»"
+              explain: "El monte Everest es la montaña más alta del planeta. — Гора Эверест — самая высокая гора на планете."
+
+  - id: mision
+    kind: practice
+    title: "Diez años después"
+    goal: "разговориться с человеком, которого не видели десять лет"
+    version: 2
+    blocks:
+      - mission:
+          id: lucas
+          title: "Десять лет спустя"
+          text: "Вы — Марина. В поезде Мадрид — Севилья вы случайно встречаете Рауля: десять лет назад вы вместе учились в университете. С тех пор вы переехали в Мадрид, а этой весной вышли замуж."
+      - chat:
+          id: raul
+          title: "В поезде"
+          with: "Raúl"
+          skill: pluscuam
+          turns:
+            - say: "¿Marina? ¡No me lo puedo creer! ¡Cuánto tiempo! | Марина? Не могу поверить! Сколько лет!"
+              task: "Обрадуйтесь встрече."
+              choose: "¡Raúl! ¡Qué casualidad! | ¡Raúl! ¡Qué pena! | Raúl, dale recuerdos."
+              explain: "Радость и удивление: ¡Qué casualidad!"
+            - say: "Pensaba que vivías en Kiev. ¿Qué haces aquí? | Я думал, ты живёшь в Киеве. Что ты тут делаешь?"
+              task: "Скажите, что вы переехали в Мадрид десять лет назад."
+              write: "Me mudé a Madrid hace diez años | Hace diez años me mudé a Madrid | Hace diez años que me mudé a Madrid | Vine a Madrid hace diez años"
+              format: "me mudé… hace…"
+            - say: "¿De verdad? Yo te llamé aquel verano, pero no contestabas. | Правда? Я звонил тебе тем летом, но ты не отвечала."
+              build: "Es que ya me había ido."
+              ru: "Просто я уже уехала."
+              extra: [he]
+            - say: "¿Y qué tal tu vida? ¿Te has casado? | А как жизнь? Ты вышла замуж?"
+              task: "Скажите: да, я только что вышла замуж."
+              write: "Sí, acabo de casarme | Sí, me acabo de casar | Acabo de casarme | Me acabo de casar"
+              format: "acabar de…"
+            - say: "¡Enhorabuena! Yo me divorcié el año pasado. | Поздравляю! А я развёлся в прошлом году."
+              task: "Посочувствуйте."
+              choose: "Vaya, lo siento mucho. | ¡Qué bien! ¡Enhorabuena! | Por cierto, yo también."
+              explain: "На плохую новость — lo siento."
+            - say: "No pasa nada, somos amigos. Por cierto, ¿sabes algo de Laura? | Ничего, мы друзья. Кстати, ты что-нибудь знаешь о Лауре?"
+              task: "Ответьте от себя: знаете или нет, что с ней стало."
+              compose:
+                format: "Sí, … / No, no sé nada: …"
+                words: [4, 35]
+                checks:
+                  - label: "ответ"
+                    any: ["sí", "no", creo]
+                  - label: "есть глагол"
+                    re: "\\b(se|sé|vive|trabaja|ha|habia|perdimos|perdi|tiene|fue|esta|es)\\b"
+                sample: "No, no sé nada de ella: no hemos hablado desde que se fue a Italia."
+                sample_ru: "Нет, ничего не знаю: мы не разговаривали с тех пор, как она уехала в Италию."
+            - say: "Mira, ya llegamos a Sevilla. ¿Quedamos un día? | Смотри, уже Севилья. Встретимся как-нибудь?"
+              task: "Согласитесь и передайте привет его родителям."
+              write: "Sí, claro. Dale recuerdos a tus padres de mi parte | Vale. Dales recuerdos a tus padres de mi parte | Sí, claro. Dales recuerdos a tus padres de mi parte | Sí. Dales recuerdos a tus padres"
+              format: "согласие и привет"
+            - say: "¡Hecho! ¡Hasta pronto, Marina! | Договорились! До скорого, Марина!"
+      - compose:
+          title: "Сообщение вечером"
+          free: true
+          skill: [pluscuam, cambios_vida]
+          rule: none
+          items:
+            - q: "Вечером напишите общей подруге Лауре о встрече, 50–80 слов: где и с кем вы встретились · что у него изменилось · о чём вы проговорили всю дорогу · что вы не видели его десять лет."
+              format: "Laura, ¡no te lo vas a creer! Hoy…"
+              words: [35, 120]
+              sentences: 4
+              checks:
+                - label: "кого встретили"
+                  any: ["Raúl"]
+                - label: "что было раньше: había…"
+                  re: "\\bhabia(s|n|mos)?\\b"
+                - label: "проговорили: estuvimos…"
+                  re: "\\b(estuvimos|estuve|hablamos)\\b"
+              sample: "Laura, ¡no te lo vas a creer! Hoy he encontrado a Raúl por casualidad en el tren a Sevilla. No lo había visto desde la universidad. Se divorció el año pasado, pero está bien y sigue siendo muy divertido. Estuvimos hablando todo el viaje. Por cierto, me ha preguntado por ti. ¿Quedamos los tres un día?"
+              sample_ru: "Лаура, ты не поверишь! Сегодня я случайно встретила Рауля в поезде до Севильи. Я не видела его с университета. Он развёлся в прошлом году, но у него всё хорошо, и он всё такой же весёлый. Мы проговорили всю дорогу. Кстати, он спрашивал о тебе. Встретимся как-нибудь втроём?"
+
+  - id: quiz
+    kind: quiz
+    title: "Тест: ¡Cuánto tiempo!"
+    goal: "проверить цели темы: события раньше других, перемены в жизни, разговор со старым знакомым"
+    version: 2
+    check: soft
+    blocks:
+      - "Это тест по теме «¡Cuánto tiempo!»: пятнадцать заданий."
+      - cando:
+          - "сказать, что случилось раньше другого события: ya se había ido"
+          - "рассказать о семье и переменах: el yerno, divorciarse, independizarse"
+          - "сказать «только что» и «мы проговорили весь вечер»"
+          - "повести разговор дальше: por cierto, a propósito, dale recuerdos"
+      - write:
+          title: "Диктант"
+          skill: pluscuam
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - say: "Cuando llegamos, el tren ya había salido."
+              a: "Cuando llegamos, el tren ya había salido"
+              explain: "Cuando llegamos, el tren ya había salido. — Когда мы пришли, поезд уже ушёл."
+              noaudio:
+                q: "Напишите по-испански: «Когда мы пришли, поезд уже ушёл»."
+                a: "Cuando llegamos, el tren ya había salido"
+      - choose:
+          title: "Послушайте"
+          rule: none
+          items:
+            - say: "Acaban de tener gemelos y están muy cansados."
+              options: "У них только что родились близнецы, и они очень устали. | Они только что поженились и очень устали. | У них давно есть близнецы, и они не устают."
+              explain: "Acaban de tener — «только что родились»."
+              noaudio:
+                q: "Что значит «Acaban de tener gemelos y están muy cansados»?"
+                options: "У них только что родились близнецы, и они очень устали. | Они только что поженились и очень устали. | У них давно есть близнецы, и они не устают."
+              skill: acabar_de
+            - say: "Todos se habían ido excepto Diego."
+              options: "Ушли все, кроме Диего. | Ушёл только Диего. | Диего ушёл раньше всех."
+              explain: "Excepto — кроме."
+              noaudio:
+                q: "Что значит «Todos se habían ido excepto Diego»?"
+                options: "Ушли все, кроме Диего. | Ушёл только Диего. | Диего ушёл раньше всех."
+              skill: pluscuam
+            - say: "Mi suegro se quedó viudo hace dos años."
+              options: "Мой тесть овдовел два года назад. | Мой зять развёлся два года назад. | Мой тесть женился два года назад."
+              explain: "Quedarse viudo — овдоветь."
+              noaudio:
+                q: "Что значит «Mi suegro se quedó viudo hace dos años»?"
+                options: "Мой тесть овдовел два года назад. | Мой зять развёлся два года назад. | Мой тесть женился два года назад."
+              skill: cambios_vida
+      - write:
+          title: "Вставьте форму"
+          rule: none
+          format: "форма глагола"
+          items:
+            - q: "No fui a la fiesta porque ya (quedar, yo) ___ con mis suegros."
+              a: "había quedado"
+              explain: "Договорился раньше."
+              skill: pluscuam
+            - q: "Nunca (nosotros, ver) ___ una playa tan bonita."
+              a: "habíamos visto"
+              explain: "До того дня — habíamos visto."
+              skill: pluscuam
+            - q: "Ayer (llover) ___ toda la tarde."
+              a: "estuvo lloviendo | llovió"
+              explain: "Весь вечер: estuvo lloviendo."
+              skill: acabar_de
+      - write:
+          title: "Скажите по-испански"
+          rule: none
+          format: "фраза по-испански"
+          items:
+            - q: "Я только что пообедал."
+              a: "Acabo de comer | Yo acabo de comer"
+              explain: "Acabo de + инфинитив."
+              skill: acabar_de
+            - q: "Они развелись в прошлом году."
+              a: "Se divorciaron el año pasado | El año pasado se divorciaron | Ellos se divorciaron el año pasado"
+              explain: "Divorciarse — возвратный."
+              skill: cambios_vida
+      - build:
+          title: "Соберите фразу"
+          skill: charla
+          rule: none
+          items:
+            - es: "Por cierto, dale recuerdos a tu hermana de mi parte."
+              ru: "Кстати, передай от меня привет своей сестре."
+              extra: [excepto]
+    quiz:
+      - q: "La mujer de mi hijo es mi ___."
+        options: "nuera | suegra | gemela"
+        explain: "Жена сына — la nuera."
+        skill: cambios_vida
+      - q: "Trabajé todo el fin de semana. — ¿Y ___ de la familia?"
+        options: "el resto | ambos | unos cuantos"
+        explain: "Остальные — el resto."
+        skill: charla
+      - q: "«Pablo quiere independizarse». Что он хочет?"
+        options: "Жить отдельно от родителей. | Уехать из страны. | Выйти на пенсию."
+        explain: "Independizarse — съехать от родителей."
+        skill: cambios_vida
+      - q: "Cuando la conocí, ella ___ de llegar a Madrid."
+        options: "acababa | acabó | acabaría"
+        explain: "«Только что» в прошлом — acababa de."
+        skill: acabar_de
+      - q: "Buenos días, ___ Antonio."
+        options: "don | señor | doña"
+        explain: "Перед именем — don."
+        skill: charla

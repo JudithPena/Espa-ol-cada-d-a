@@ -45,7 +45,7 @@ function stepTitle(L) { return `${L.emoji} ${L.kindLabel}${L.words.length ? " ·
 const rowNote = L => L.goal ? esc(L.goal) : stepTitle(L);
 
 const LEVELS = ["A0", "A1", "A2", "B1", "B2", "C1"];   // C2 в курсе не будет (решение автора 13.11.2026)
-const LEVEL_NAMES = {A0: "Первые шаги", A1: "Повседневная жизнь", A2: "Свободнее по-испански"};
+const LEVEL_NAMES = {A0: "Первые шаги", A1: "Повседневная жизнь", A2: "Свободнее по-испански", B1: "Уверенный разговор"};
 const levelOf = i => COURSE.units.find(u => u.number === LESSONS[i].unit)?.level;
 function levelStats(lv) {
   const idx = LESSONS.map((L, i) => levelOf(i) === lv ? i : -1).filter(i => i >= 0);

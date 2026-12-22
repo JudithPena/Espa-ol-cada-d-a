@@ -1369,7 +1369,7 @@ test('topic page: card with the next lesson, route states and separate lines for
   assert.equal((html.match(/aria-current="step"/g) || []).length, 1);
   assert.match(html, /class="step locked"[\s\S]*?aria-label="Закрыт"/);
   assert.match(html, /<small class="goal-line">[^<]+<\/small><small class="meta-line">(<span class="phone-mark">.*?<\/span>)?<span>Около \d+ шаг(а|ов)<\/span><\/small>/);
-  assert.match(run('view.academyTopic = String(LESSONS.at(-1).unit); view.level = LESSONS.at(-1).level || "A2"; courseView()'), /class="ac-next">\s*<button/);
+  assert.match(run('view.level = "A2"; view.academyTopic = String(LESSONS.filter(L => L.level === "A2").at(-1).unit); courseView()'), /class="ac-next">\s*<button/);
 });
 
 test('placement: failed attempt, retry and saved topic credit without fictitious rewards', () => {

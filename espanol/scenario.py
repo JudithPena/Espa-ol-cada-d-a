@@ -371,6 +371,7 @@ def _visible(block) -> str:
 
 
 SCREEN_MAX, SCREEN_MIN = 900, 25
+READING_MAX = 2600      # с B1 рассказ читают целиком, с прокруткой: до 400 слов на экране с текстом
 
 
 def screen_warnings(course: Course) -> list[Issue]:
@@ -383,7 +384,8 @@ def screen_warnings(course: Course) -> list[Issue]:
             # «Подробнее» свёрнуто и в длину экрана не входит.
             text = " ".join(_visible(b) for b in sc if b.type != "more")
             first = plain(str(sc[0].data))[:30] if isinstance(sc[0].data, str) else sc[0].type
-            if len(text) > SCREEN_MAX:
+            long_read = lesson.unit.level not in ("A0", "A1", "A2") and any(b.type == "reading" for b in sc)
+            if len(text) > (READING_MAX if long_read else SCREEN_MAX):
                 out.append(Issue(lesson, f"экран {n} ({first}…) — {len(text)} знаков: разделите (slide: new) или сократите"))
             if all(b.type == "header" for b in sc) or len(text) < SCREEN_MIN:
                 out.append(Issue(lesson, f"экран {n} ({first}) почти пустой: объедините с соседним"))

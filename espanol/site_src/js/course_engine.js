@@ -835,7 +835,7 @@ function srcPanel(st) {
     : `<p>${b.html}</p>`;
   return `<aside class="srcbox" aria-label="Источник задания">
     ${audible ? `<button class="btn ghost sm" data-src-play>▶ Слушать ещё раз</button>` : ""}
-    <details class="src" data-src${open ? " open" : ""}><summary>${b.t === "mission" ? "🎯" : "📖"} Показать ${what}${b.title ? ` «${b.title}»` : ""}</summary>
+    <details class="src${b.t === "reading" && b.html.length > 1400 ? " long" : ""}" data-src${open ? " open" : ""}><summary>${b.t === "mission" ? "🎯" : "📖"} Показать ${what}${b.title ? ` «${b.title}»` : ""}</summary>
       ${hidden ? `<p class="muted">Текст спрятан: сначала послушайте. Открыть его можно как подсказку.</p><button class="btn ghost sm" data-src-peek>Показать текст (подсказка)</button>` : ""}
       ${body}
       ${done && b.t === "dialogue" ? `<button class="btn ghost sm" data-src-tr aria-pressed="false">Перевод</button>` : ""}
@@ -1104,7 +1104,7 @@ function topics(outcomes) {
 }
 // Короткая проверка темы не заменяет итоговый экзамен уровня.
 function placementScope(key) {
-  const whole = ["A0", "A1", "A2"].includes(key);
+  const whole = LEVELS.includes(key);
   const indices = LESSONS.map((_, i) => i).filter(i => whole ? levelOf(i) === key : String(LESSONS[i].unit) === key);
   if (!indices.length || indices.some(unitClosed)) return null;
   const gate = whole ? -1 : indices.findIndex(i => LESSONS[i].check === "control");

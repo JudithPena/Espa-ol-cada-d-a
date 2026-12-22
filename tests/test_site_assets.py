@@ -51,7 +51,7 @@ def test_deployment_budgets_and_lazy_catalogs(deployed):
     }
     report = check_budget(out)
     assert report['html_bytes'] <= report['limits']['html_bytes']
-    assert set(shell['resources']['levels']) == {'A0', 'A1', 'A2'}   # A2 — с 12 ноября 2026
+    assert set(shell['resources']['levels']) == {'A0', 'A1', 'A2', 'B1'}   # B1 — с 22 декабря 2026
     assert all('blocks' not in L and 'quiz' not in L for L in shell['lessons'])
     assert all('questions' not in g for u in shell['grammar'] for g in u['exercises'])
     assert shell['books'] == []
@@ -82,7 +82,7 @@ def test_hydration_preserves_every_field_and_answer(deployed):
         for text in b['chapters'] + ([b['story']] if b.get('story') else []):
             data = read(out, text['_data']); text.clear(); text.update(data)
     common = read(out, shell.pop('resources')['common'])
-    shell['avatars'], shell['audio'] = common['avatars'], common['audio']
+    shell['avatars'], shell['audio'], shell['forms'] = common['avatars'], common['audio'], common['forms']
     # Same external URLs for byte-identical images (including existing g/ art).
     from espanol.grammar import write_theory_illustrations
     write_theory_illustrations(full['grammar'], out)

@@ -92,6 +92,9 @@ def _verb_forms(lexicon: Lexicon) -> dict[str, set[tuple[str, str]]]:
                 "imperfect": morph.imperfect(inf),
                 "conditional": morph.conditional(inf),
                 "imperative": morph.imperative(inf, info),
+                "future": morph.future(inf),
+                "subjunctive": morph.subjunctive(inf, info),
+                "imperfect_subjunctive": morph.imperfect_subjunctive(inf),
             }
             for tense, forms in tenses.items():
                 for f in forms:
@@ -100,7 +103,11 @@ def _verb_forms(lexicon: Lexicon) -> dict[str, set[tuple[str, str]]]:
 
 
 _TENSE_RU = {"preterite": "pretérito indefinido", "preterite_irregular": "pretérito indefinido", "imperfect": "imperfecto",
-             "conditional": "condicional", "imperative": "imperativo", "present": "настоящее время"}
+             "conditional": "condicional", "imperative": "imperativo", "future": "futuro", "subjunctive": "subjuntivo",
+             "imperfect_subjunctive": "imperfecto de subjuntivo", "present": "настоящее время"}
+
+
+_B1_TENSES = ("future", "subjunctive", "imperfect_subjunctive")
 
 
 def _tense_issues(lesson: Lesson, lexicon: Lexicon, forms: dict) -> list[tuple[str, str]]:
@@ -126,6 +133,9 @@ def _tense_issues(lesson: Lesson, lexicon: Lexicon, forms: dict) -> list[tuple[s
             if lexicon.is_known(b, lesson):
                 continue
             for inf, tense in sorted(forms.get(b, ())):
+                # Будущее и subjuntivo проверяем с B1, где их проходят
+                if tense in _B1_TENSES and lesson.unit.level in ("A0", "A1", "A2"):
+                    continue
                 if inf in lemmas and tense != "present":
                     out.append((f"tense|{b}", f"{where}: неверный вариант «{b}» — настоящая форма {inf} ({_TENSE_RU[tense]}), "
                                               f"ученик её ещё не проходил и запомнит как ошибку"))

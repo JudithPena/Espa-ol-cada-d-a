@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Обновляет progreso.md — журнал работы над курсом A2 на сайте.
+"""Обновляет журнал работы над уровнем курса: progreso.md (A2) или docs/b1_build_progress.md (с ключом --b1).
 
     python tools/progreso.py                      — пересчитать таблицу тем и счётчики по курсу
     python tools/progreso.py "Тема 29 «…» (8 уроков)."   — и дописать строку в журнал с сегодняшней датой
+    python tools/progreso.py --b1 "Тема 43 …"      — то же для B1; список тем берётся из docs/b1_course_plan.md
 
 Таблица тем и строка «Сейчас» собираются из content/site (число уроков и слов — фактические); строки журнала
 и остальные разделы файла сохраняются как есть.
@@ -40,10 +41,15 @@ PLAN = [
     (42, "Итог A2", "рассказ о поездке 100–120 слов и итог уровня (check: control)"),
 ]
 
-path = ROOT / "progreso.md"
+args = [a for a in sys.argv[1:] if a != "--b1"]
+LEVEL, path = ("B1", ROOT / "docs" / "b1_build_progress.md") if "--b1" in sys.argv else ("A2", ROOT / "progreso.md")
+if LEVEL == "B1":
+    rows_ = re.findall(r"^\| (\d\d) \| ([^|]+) \| ([^|]+) \| (?:\d+|—) \| \d+ \|", (ROOT / "docs" / "b1_course_plan.md").read_text(encoding="utf-8"), re.M)
+    PLAN = [(int(n), title.split(" — ")[0].strip(), what.strip()) for n, title, what in rows_]
+
 text = path.read_text(encoding="utf-8")
 course = load_course(ROOT / "content" / "site")
-stats = {u.number: (len(u.lessons), sum(len(lesson.vocab) for lesson in u.lessons)) for u in course.units if u.level == "A2"}
+stats = {u.number: (len(u.lessons), sum(len(lesson.vocab) for lesson in u.lessons)) for u in course.units if u.level == LEVEL}
 done = len(stats)
 nxt = max(stats) + 1 if stats else PLAN[0][0]
 titles = {n: t for n, t, _ in PLAN}
@@ -55,7 +61,7 @@ for n, title, what in PLAN:
     else:
         rows.append(f"| {n} | {title} | {what} | — | — | {'⏭ следующая' if n == nxt else '⬜ не начата'} |")
 table = "| № | Тема | Что в ней | Уроков | Слов | Статус |\n|---|---|---|---|---|---|\n" + "\n".join(rows) + "\n"
-now = (f"- Готово тем: **{done} из {len(PLAN)}**. Уроков A2: **{sum(v[0] for v in stats.values())}**, "
+now = (f"- Готово тем: **{done} из {len(PLAN)}**. Уроков {LEVEL}: **{sum(v[0] for v in stats.values())}**, "
        f"новых слов и выражений: **{sum(v[1] for v in stats.values())}**.\n"
        + (f"- В работе: тема {nxt} — {titles[nxt]}{'' if titles[nxt][-1:] in '?!.' else '.'}\n" if nxt in titles else "- Все темы уровня готовы.\n"))
 
@@ -64,17 +70,17 @@ def section(name: str, body: str, src: str) -> str:
     """Заменяет тело раздела «## name» до следующего заголовка (или до пояснения после таблицы)."""
     pattern = re.compile(rf"(## {re.escape(name)}\n\n)(.*?)(?=\n(?:## |«Готово»))", re.S)
     if not pattern.search(src):
-        sys.exit(f"в progreso.md нет раздела «{name}»")
+        sys.exit(f"в {path.name} нет раздела «{name}»")
     return pattern.sub(lambda m: m.group(1) + body, src, count=1)
 
 
 text = section("Сейчас", now, text)
 text = section("Темы", table, text)
-if len(sys.argv) > 1:
-    entry = f"| {datetime.date.today():%d.%m.%Y} | {' '.join(sys.argv[1:])} |\n"
+if args:
+    entry = f"| {datetime.date.today():%d.%m.%Y} | {' '.join(args)} |\n"
     m = re.search(r"(## Журнал\n\n\| Дата \| Что сделано \|\n\|---\|---\|\n(?:\|.*\n)*)", text)
     if not m:
-        sys.exit("в progreso.md нет таблицы журнала")
+        sys.exit(f"в {path.name} нет таблицы журнала")
     text = text[:m.end()] + entry + text[m.end():]
 path.write_text(text, encoding="utf-8")
-print(f"progreso.md: готово тем {done} из {len(PLAN)}")
+print(f"{path.name}: готово тем {done} из {len(PLAN)}")

@@ -249,7 +249,7 @@ function passedSupplement(i) {
 }
 const isOpen = i => !unitClosed(i) && (ownerAccess || COURSE.preview || i === 0 || isDone(i - 1) || isDone(i) || levelStart(i) || passedSupplement(i));
 const courseLevelKey = KEY + ".courseLevel";
-const lastLevel = () => ["A0","A1","A2"].includes(store.get(courseLevelKey)) ? store.get(courseLevelKey) : null;
+const lastLevel = () => LEVELS.includes(store.get(courseLevelKey)) ? store.get(courseLevelKey) : null;
 const currentIndex = () => { const i = LESSONS.findIndex((_, k) => !isDone(k) && !passedSupplement(k)); return i < 0 ? LESSONS.length - 1 : i; };
 const knownPool = upto => [...WORDS.values()].filter(w => w.li <= upto);
 const nowMin = () => Math.floor(Date.now() / 6e4);

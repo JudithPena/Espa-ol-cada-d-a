@@ -59,6 +59,11 @@ FEATURES = {
     "imperative": "утвердительный императив (tú, usted, vosotros, ustedes)",
     "conditional": "condicional simple (me gustaría, podrías, deberías, tendría)",
     "superlative": "абсолютная степень на -ísimo (carísimo, riquísimo, facilísimo)",
+    # B1
+    "clitics": "местоимения, слитые с инфинитивом, герундием и императивом (contarte, diciéndolo, dímelo)",
+    "future": "futuro simple (hablaré, tendrá, habrá)",
+    "subjunctive": "presente de subjuntivo и отрицательный императив (hable, tengas, no corras)",
+    "imperfect_subjunctive": "imperfecto de subjuntivo на -ra (fuera, pudiera, quisiera)",
 }
 
 BLOCK_TYPES = {

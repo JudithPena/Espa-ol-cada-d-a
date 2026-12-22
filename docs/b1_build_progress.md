@@ -1,0 +1,76 @@
+# Курс B1 на сайте: журнал
+
+Живой журнал работы над уровнем B1. С него начинается продолжение в новой сессии. Задача автора (22 декабря 2026): полностью разработать
+темы 43–67 по [плану](b1_course_plan.md), объём полный, правила — по-русски.
+
+- **Ветка:** `claude/loving-lovelace-8uzwhc`. Предпросмотр (все уроки открыты): <https://claude-loving-lovelace-8uzwhc.espanolcadadia.pages.dev>
+- **На основном сайте** темы B1 под замком (`site_open_units` в `content/site/course.yaml`): открывает автор.
+- **Слова:** [карта](b1_vocab_map.md) — какая запись справочника в какой теме; `b1_vocab_coverage.json` — в каком уроке она введена на деле.
+
+## Сейчас
+
+- Готово тем: **1 из 25**. Уроков B1: **20**, новых слов и выражений: **38**.
+- В работе: тема 44 — No te lo vas a creer.
+
+## Темы
+
+| № | Тема | Что в ней | Уроков | Слов | Статус |
+|---|---|---|---|---|---|
+| 43 | ¡Cuánto tiempo! | pluscuamperfecto; `acabar de`, `estuve` + герундий | 20 | 38 | ✅ готово |
+| 44 | No te lo vas a creer | `al` / `sin` / `antes de` + инфинитив, `una vez` + причастие; `ponerse a`, `estar a punto de` | — | — | ⏭ следующая |
+| 45 | ¿Qué tiempo hará? | futuro simple; `si` + настоящее → будущее; `hubo / habrá` | — | — | ⬜ не начата |
+| 46 | ¿Quién habrá sido? | будущее для догадки, futuro perfecto; `deber de` | — | — | ⬜ не начата |
+| 47 | La mudanza | дополнение впереди с повтором; `¡Vaya…!` | — | — | ⬜ не начата |
+| 48 | Averías y chapuzas | condicional: просьба, совет, `yo que tú` | — | — | ⬜ не начата |
+| 49 | ¡Que te mejores! | presente de subjuntivo: правильные; `que…`, `ojalá` | — | — | ⬜ не начата |
+| 50 | ¡No corras tanto! | отрицательный императив; неправильные формы subjuntivo | — | — | ⬜ не начата |
+| 51 | Con las manos en la masa | `se` пассивное и безличное; дроби; плод и дерево | — | — | ⬜ не начата |
+| 52 | Quiero que me ayudes | subjuntivo: желание, просьба, запрет; `dice que viene / venga` | — | — | ⬜ не начата |
+| 53 | Me alegro de que estés aquí | subjuntivo: эмоции и оценки или инфинитив | — | — | ⬜ не начата |
+| 54 | De mesa en mesa | `lo` + прилагательное; `¡Lo… que…!`, `¡Qué…!`; уменьшительные | — | — | ⬜ не начата |
+| 55 | No creo que sea verdad | subjuntivo: сомнение; связки; `-mente` | — | — | ⬜ не начата |
+| 56 | Cuando llegues, avísame | `cuando`, `en cuanto`, `hasta que`, `antes de que` | — | — | ⬜ не начата |
+| 57 | Busco un abrigo que abrigue | subjuntivo в определениях; `lo que quieras` | — | — | ⬜ не начата |
+| 58 | Para que me llamen | `para que`; `por / para`; профессии на `-dor, -ero, -ista` | — | — | ⬜ не начата |
+| 59 | No sé si me acuerdo | косвенный вопрос; глаголы с предлогами | — | — | ⬜ не начата |
+| 60 | El lugar donde nace el río | `el que`, `en el que`, `con quien`, `cuyo` | — | — | ⬜ не начата |
+| 61 | El planeta que dejamos | `ir / venir / andar / seguir` + герундий, `soler`; `re-, des-, -ción` | — | — | ⬜ не начата |
+| 62 | Me dijo que llamaría | косвенная речь и согласование времён | — | — | ⬜ не начата |
+| 63 | ¡Cómo has cambiado! | `ponerse, quedarse, hacerse, volverse`; `ser / estar`; `in-, im-, ir-` | — | — | ⬜ не начата |
+| 64 | Érase una vez un país | `desde, hasta, hacia`, `dentro de`; `ser` + причастие (узнавание) | — | — | ⬜ не начата |
+| 65 | ¡Arriba el telón! | `ver / oír` + инфинитив; `se` взаимное | — | — | ⬜ не начата |
+| 66 | Ojalá pudieras venir | просьба в косвенной речи; `quisiera`, `ojalá pudiera` | — | — | ⬜ не начата |
+| 67 | Итог B1 | повторение, проект, экзамен | — | — | ⬜ не начата |
+
+## Журнал
+
+| Дата | Что сделано |
+|---|---|
+| 22.12.2026 | Подготовка: формы futuro, subjuntivo и глаголов с местоимениями, сборщик черновиков, справочник и карта слов в docs, замок B1 на основном сайте. Тема 43 «¡Cuánto tiempo!» (20 уроков). |
+
+## Порядок работы над темой
+
+1. Черновик темы → `python tools/site_draft.py ЧЕРНОВИК` → `content/site/units/NN_<id>.yaml`, навыки, покрытие справочника.
+2. `python -m espanol validate --site` — без ошибок и без новых предупреждений.
+3. `python tools/site_ids_snapshot.py`, `node tools/site_map_gen.cjs --unit NN --write`.
+4. `python -m pytest -q tests/test_site_b1.py tests/test_site_a2.py tests/test_scenario.py tests/test_site.py`, `node --test tests/site_course.test.cjs`.
+5. `python -m espanol site --preview`, `node tools/site_walk.mjs --unit NN` — обычный проход, `--mistakes` и `--noaudio`.
+6. `python tools/progreso.py --b1 "Тема NN …"`, коммит, push.
+
+Источник правды — YAML: после сборки правки вносятся в него, черновик больше не нужен.
+
+## Формат черновика (`tools/site_draft.py`)
+
+Черновик избавляет от повторов: вариант «без звука», транскрипция, формы глагольных выражений, тренировки «На слух» и «Вспоминаем»
+собираются сами. Поля разделяет ` = `, варианты ответа — ` | `.
+
+| Строка | Что это |
+|---|---|
+| `@unit id \| 43 \| B1 \| Название`, `@goal …`, `@skill тег = название = урок`, `@rule урок = 27,31` | шапка темы, навыки, записи справочника, которые вводит правило |
+| `@recall 41:0 40:1` | откуда «Вспоминаем» берёт слова: тема и чётность; без строки — N−1 и N−3 |
+| `=== id \| вид \| заголовок \| цель` | урок; виды `words`, `writing`, `listen`, `recall` превращаются в `vocab` и `practice` |
+| `+249 👥 слово = перевод = пример = перевод = второй пример с *формой* = перевод [= f:формы] [= примечание]` | карточка; 249 — номер записи справочника |
+| `[learn 1-4]`, `[match 1-4]`, `[pick 5-8]`, `[gaps 1,3]`, `[part 2]`, `[build 4']`, `[hear]` | задания по карточкам урока; `'` — второй пример |
+| `[dialogue id \| название \| hidden]`, `[reading id \| название]` (`T` — абзац, `R` — перевод), `[ask …]` | источник и вопросы к нему |
+| `[choose]`, `[write]`, `[build]`, `[sort]`, `[compose]`, `[chat]`, `[quiz]` | задания; `~фраза` — на слух, `@Имя: реплика / вопрос` — реплика собеседника |
+| `[note]`, `[tip]`, `[text]`, `[table]`, `[compare]`, `[conj]`, `[examples]`, `[gloss]` | объяснения; `[gloss]` — слова к тексту, которых нет в карточках |
