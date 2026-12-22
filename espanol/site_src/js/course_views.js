@@ -525,16 +525,21 @@ function playerView() {
     if (st.srcOpen) S.state.srcOpen = true;   // повтор вопроса к источнику — с открытым источником
   }
   const L = S.kind === "lesson" ? LESSONS[S.li] : null;
-  // Шапка вместо титульного слайда: уровень, тема, номер и название урока, цель — одной-двумя строками.
-  // На первом шаге она раскрыта, дальше открывается нажатием на счётчик шагов.
-  const ctx = L ? `${esc(levelOf(S.li) || "")} · Тема ${topicNumber(L.unit)} · Урок ${lessonNumber(L)} · ${esc(L.title)}${L.goal ? `<span class="pgoal">🎯 ${esc(L.goal)}</span>` : ""}` : S.kind === "placement" ? `Тест · ${S.scope.level} · Тема ${topicNumber(LESSONS[st.li].unit)} · порог ${PASS * 100} %` : "Повторение";
+  // Шапка вместо титульного слайда: уровень, тема и номер, название урока, счётчик шагов и полоса прохождения.
+  // Цель раскрыта на первом шаге, дальше открывается нажатием на название. Списки испанских слов в скобках
+  // («Уборка (limpieza, planchar)») здесь не показываем: шапка видна во время заданий.
+  const brief = s => esc(s.replace(/\s*\([^()]*[a-záéíóúüñ][^()]*\)$/i, ""));
+  const [over, title] = L ? [`${esc(levelOf(S.li) || "")} · Тема ${topicNumber(L.unit)} · Урок ${lessonNumber(L)}`, brief(L.title)]
+    : S.kind === "placement" ? [`${S.scope.level} · Тема ${topicNumber(LESSONS[st.li].unit)} · порог ${PASS * 100} %`, "Проверка знаний"] : ["", "Повторение"];
   const total = S.steps.length, pct = Math.round(S.at / total * 100);
   const pilot = courseFolio();
   const resumeBar = S.resumed ? `<div class="wrap presume" role="status">Продолжаем с шага ${S.at + 1} из ${total}. <button class="linkbtn" data-restart-lesson>Начать сначала</button></div>` : "";
-  const open = S.at === 0;
+  const open = S.at === 0, heading = `${over ? `<small>${over}</small>` : ""}<b>${title}</b>`;
   return `<div class="player${pilot ? " course-folio" : ""}" data-lesson-view="${st.type}">
-    <div class="ptop${open ? " ctx-open" : ""}"><div class="wrap"><button class="x" data-quit aria-label="Выйти из урока">×</button>${prevIndex() >= 0 ? '<button class="x prev" data-prev aria-label="Назад">←</button>' : ""}<div class="bar"><i style="width:${pct}%"></i></div><button class="pcount" data-ctx aria-expanded="${open}" aria-controls="pctx" aria-label="Шаг ${S.at + 1} из ${total}. Тема и цель урока">${S.at + 1} из ${total}</button></div>
-      <div class="wrap pctx" id="pctx">${ctx}</div>${resumeBar}</div>
+    <div class="ptop${open ? " ctx-open" : ""}"><div class="wrap phead"><button class="x" data-quit aria-label="Выйти из урока">×</button>${prevIndex() >= 0 ? '<button class="x prev" data-prev aria-label="Назад">←</button>' : ""}
+        ${L?.goal ? `<button class="ptitle" data-ctx aria-expanded="${open}" aria-controls="pctx">${heading}</button>` : `<div class="ptitle">${heading}</div>`}
+        <span class="pcount" aria-label="Шаг ${S.at + 1} из ${total}"><b>${S.at + 1}</b> из ${total}</span></div>
+      ${L?.goal ? `<div class="wrap pctx pgoal" id="pctx"><b>Цель:</b> ${brief(L.goal)}</div>` : ""}${resumeBar}<div class="bar" aria-hidden="true"><i style="width:${pct}%"></i></div></div>
     <div class="pbody"${pilot ? ' tabindex="0" role="region" aria-label="Материал урока"' : ""}><div class="wrap">${stepBody(st)}</div></div>
     ${stepFoot(st)}${pilot ? `\n    <dialog class="folio-art-dialog" aria-label="Иллюстрация"><button type="button" class="btn ghost" data-folio-art-close autofocus>Закрыть</button><img alt="Иллюстрация"></dialog>` : ""}
   </div>`;
