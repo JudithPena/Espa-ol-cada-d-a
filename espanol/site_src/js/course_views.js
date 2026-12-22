@@ -539,7 +539,7 @@ function playerView() {
     <div class="ptop${open ? " ctx-open" : ""}"><div class="wrap phead"><button class="x" data-quit aria-label="Выйти из урока">×</button>${prevIndex() >= 0 ? '<button class="x prev" data-prev aria-label="Назад">←</button>' : ""}
         ${L?.goal ? `<button class="ptitle" data-ctx aria-expanded="${open}" aria-controls="pctx">${heading}</button>` : `<div class="ptitle">${heading}</div>`}
         <span class="pcount" aria-label="Шаг ${S.at + 1} из ${total}"><b>${S.at + 1}</b> из ${total}</span></div>
-      ${L?.goal ? `<div class="wrap pctx pgoal" id="pctx"><b>Цель:</b> ${brief(L.goal)}</div>` : ""}${resumeBar}<div class="bar" aria-hidden="true"><i style="width:${pct}%"></i></div></div>
+      ${L?.goal ? `<div class="wrap pctx" id="pctx"><b>Цель:</b> ${brief(L.goal)}</div>` : ""}${resumeBar}<div class="bar" aria-hidden="true"><i style="width:${pct}%"></i></div></div>
     <div class="pbody"${pilot ? ' tabindex="0" role="region" aria-label="Материал урока"' : ""}><div class="wrap">${stepBody(st)}</div></div>
     ${stepFoot(st)}${pilot ? `\n    <dialog class="folio-art-dialog" aria-label="Иллюстрация"><button type="button" class="btn ghost" data-folio-art-close autofocus>Закрыть</button><img alt="Иллюстрация"></dialog>` : ""}
   </div>`;

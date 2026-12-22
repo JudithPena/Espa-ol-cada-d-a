@@ -181,7 +181,7 @@ test('приёмка 1, 2, 12: a scripted lesson opens with useful content — n
   run(`startLesson(${i})`);
   const html = run('playerView()');
   assert.match(html, /<small>A0 · Тема 3 · Урок \d+<\/small><b>Как тебя зовут\?<\/b>/);
-  assert.match(html, /class="pgoal"/);
+  assert.match(html, /id="pctx"><b>Цель:<\/b> представиться/);
 });
 
 test('typed answers: accents soft, meaning accents and ñ strict, article and punctuation hints', () => {

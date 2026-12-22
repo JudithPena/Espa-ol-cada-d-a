@@ -298,6 +298,11 @@ html[data-theme=dark] :is([data-lesson-view],.result) { --stage:#13294f; }
   [data-lesson-view] .btn { min-height:48px; }
 }
 
+@media (min-width:600px) and (max-width:999px) {   /* планшет: цель — ровно под названием */
+  [data-lesson-view] .ptop :is(.pctx,.presume) { padding-left:70px; }
+  [data-lesson-view] .ptop:has(.prev) :is(.pctx,.presume) { padding-left:120px; }
+}
+
 /* ---------- «Карточка»: компьютер */
 @media (min-width:1000px) {
   /* Карточка и подвал стоят вместе в середине окна. Под ними — запас на разбор ответа (::after), чтобы карточка
