@@ -1,4 +1,5 @@
 import json
+from types import SimpleNamespace
 
 from espanol import __main__ as cli
 from espanol.botdata import bot_words, export, word_id
@@ -34,6 +35,9 @@ def test_send_auto_uses_review_chat_when_bot_has_webhook(monkeypatch, capsys):
             @staticmethod
             def latest_private_chat():
                 raise TelegramError("getUpdates: 409 Conflict: can't use getUpdates method while webhook is active")
+
+        def lesson(self, ref):
+            return SimpleNamespace(number=int(ref), id=ref)
 
         def render(self, lesson, rich=False):
             return []

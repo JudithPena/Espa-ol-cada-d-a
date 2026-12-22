@@ -60,9 +60,9 @@ def test_listening_text_is_only_inside_details(extra):
 def test_queue_continues_after_the_course(course, renderer, tmp_path, extra):
     done = [lesson.id for lesson in course.lessons]
     pub = make(course, renderer, tmp_path, extra, done[:-1])
-    assert pub.next_lesson(pub.load_state()).id == done[-1]
+    assert pub.next_lesson(pub.state())[0].id == done[-1]
     pub = make(course, renderer, tmp_path, extra, done)
-    first = pub.next_lesson(pub.load_state())
+    first, _ = pub.next_lesson(pub.state())
     assert first.number == 151
     assert "151" in pub.publish_next(dry_run=True)
     [message] = pub.render(first)
@@ -73,9 +73,9 @@ def test_queue_continues_after_the_course(course, renderer, tmp_path, extra):
 
 def test_interrupted_extra_lesson_resumes(course, renderer, tmp_path, extra):
     pub = make(course, renderer, tmp_path, extra, [lesson.id for lesson in course.lessons])
-    state = pub.load_state()
-    state.current = {"id": "a2/01_01", "step": 0}
-    assert pub.next_lesson(state).number == 182
+    state = pub.state()
+    state.current = {"id": "a2/01_01", "sent": 0}
+    assert pub.next_lesson(state)[0].number == 182
 
 
 def test_lesson_by_number_and_id(course, renderer, tmp_path, extra):
