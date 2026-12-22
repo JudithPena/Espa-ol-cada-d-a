@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Режет записи ElevenLabs на фразы курса.
 
-python tools/voice_cut.py ОТВЕТЫ.json ПАПКА
+python tools/voice_cut.py ОТВЕТЫ.json ПАПКА [--palabras]
 
 ОТВЕТЫ.json — список записей из ответа creative_get_flow_run_status (media): url, prompt, words, voice.
 Фразы в prompt разделены пустой строкой. Режем посередине тишины рядом с меткой первого слова следующей фразы,
-громкость выравниваем одним усилением на всю запись. В ПАПКЕ: <voice_id>-<generation>-NN.mp3 и clips.json.
+громкость выравниваем одним усилением на всю запись. --palabras — списки слов с метками ElevenLabs: паузы там короткие,
+границу ищем только между метками соседних слов. В ПАПКЕ: <voice_id>-<generation>-NN.mp3 и clips.json.
 """
 import difflib
 import json
@@ -13,6 +14,7 @@ import re
 import subprocess
 import sys
 import unicodedata
+from array import array
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -71,7 +73,34 @@ def pauses(marks: list[float], quiet: list[tuple[float, float]]) -> list[tuple[f
     return max(best.values(), key=lambda v: v[0])[1]
 
 
-def cut(item: dict, out: Path) -> list[dict]:
+def gaps(path: Path, bounds: list[tuple[dict, dict]]) -> list[tuple[float, float]]:
+    """Самое длинное тихое место у границы двух слов, не дальше середины каждого; нет тишины — самая тихая точка."""
+    pcm = array("h", subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-ac", "1", "-ar", "8000", "-f", "s16le", "-"],
+                                    capture_output=True, check=True).stdout)
+    level = [max(map(abs, pcm[i:i + 80]), default=0) for i in range(0, len(pcm), 80)]    # по 10 мс
+    out = []
+    for left, right in bounds:
+        a = int(max(left["end"] - 0.2, (left["start"] + left["end"]) / 2) * 100)
+        b = min(len(level), int(min(right["start"] + 0.2, (right["start"] + right["end"]) / 2) * 100) + 1)
+        runs, i = [], a
+        while i < b:
+            j = i
+            while j < b and level[j] < 500:
+                j += 1
+            if j - i >= 3:
+                runs.append((i, j))
+            i = max(j, i + 1)
+        low = min(range(a, b), key=level.__getitem__)
+        x, y = max(runs, key=lambda r: r[1] - r[0], default=(low, low + 1))
+        while x and level[x - 1] < 500:
+            x -= 1
+        while y < len(level) and level[y] < 500:
+            y += 1
+        out.append((x / 100, y / 100))
+    return out
+
+
+def cut(item: dict, out: Path, words_only: bool = False) -> list[dict]:
     raw = out / f"{item['generation_id']}.raw.mp3"
     if not raw.exists():
         run("curl", "-sS", "-f", "-m", "60", "-o", str(raw), item["url"])
@@ -82,15 +111,16 @@ def cut(item: dict, out: Path) -> list[dict]:
     quiet = silences(raw)
     log = run("ffmpeg", "-hide_banner", "-i", str(raw), "-af", "ebur128", "-f", "null", "-")
     gain = LOUD - float(re.findall(r"I:\s+(-?[\d.]+) LUFS", log)[-1])
-    marks, k = [], 0
+    marks, bounds, k = [], [], 0
     for line in lines[:-1]:
         k += len(line.split())
         marks.append((words[k - 1]["end"] + words[k]["start"]) / 2)
-    edges = pauses(marks, quiet)
-    notes = [line for line, (x, y) in zip(lines, edges) if y - x < 0.3]
+        bounds.append((words[k - 1], words[k]))
+    edges = gaps(raw, bounds) if words_only else pauses(marks, quiet)
+    notes = [line for line, (x, y) in zip(lines, edges) if y - x < (0.1 if words_only else 0.3)]
     start = [q[1] for q in quiet if q[0] < 0.02][:1]
-    begin = [max(0.0, (start or [0.0])[0] - HEAD)] + [max(a, b - HEAD) for a, b in edges]
-    finish = [min(b, a + TAIL) for a, b in edges] + [None]
+    begin = [max(0.0, (start or [0.0])[0] - HEAD)] + [max((a + b) / 2 if words_only else a, b - HEAD) for a, b in edges]
+    finish = [min((a + b) / 2 if words_only else b, a + TAIL) for a, b in edges] + [None]
     clips = []
     for n, (text, a, b) in enumerate(zip(lines, begin, finish), 1):
         name = f"{item['voice']['voice_id']}-{item['generation_id']}-{n:02d}.mp3"
@@ -110,7 +140,7 @@ def main() -> None:
         items = items["media"]
     out.mkdir(parents=True, exist_ok=True)
     with ThreadPoolExecutor(4) as pool:
-        clips = [c for part in pool.map(lambda item: cut(item, out), items) for c in part]
+        clips = [c for part in pool.map(lambda item: cut(item, out, "--palabras" in sys.argv), items) for c in part]
     (out / "clips.json").write_text(json.dumps(clips, ensure_ascii=False, indent=1), encoding="utf-8")
     print("фраз:", len(clips), "· без ясной паузы, проверить на слух:", [c["text"] for c in clips if c["check"]])
 
