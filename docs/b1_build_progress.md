@@ -9,8 +9,8 @@
 
 ## Сейчас
 
-- Готово тем: **9 из 25**. Уроков B1: **194**, новых слов и выражений: **433**.
-- В работе: тема 52 — Quiero que me ayudes.
+- Готово тем: **10 из 25**. Уроков B1: **216**, новых слов и выражений: **483**.
+- В работе: тема 53 — Me alegro de que estés aquí.
 
 ## Темы
 
@@ -25,8 +25,8 @@
 | 49 | ¡Que te mejores! | presente de subjuntivo: правильные; `que…`, `ojalá` | 23 | 60 | ✅ готово |
 | 50 | ¡No corras tanto! | отрицательный императив; неправильные формы subjuntivo | 22 | 44 | ✅ готово |
 | 51 | Con las manos en la masa | `se` пассивное и безличное; дроби; плод и дерево | 22 | 58 | ✅ готово |
-| 52 | Quiero que me ayudes | subjuntivo: желание, просьба, запрет; `dice que viene / venga` | — | — | ⏭ следующая |
-| 53 | Me alegro de que estés aquí | subjuntivo: эмоции и оценки или инфинитив | — | — | ⬜ не начата |
+| 52 | Quiero que me ayudes | subjuntivo: желание, просьба, запрет; `dice que viene / venga` | 22 | 50 | ✅ готово |
+| 53 | Me alegro de que estés aquí | subjuntivo: эмоции и оценки или инфинитив | — | — | ⏭ следующая |
 | 54 | De mesa en mesa | `lo` + прилагательное; `¡Lo… que…!`, `¡Qué…!`; уменьшительные | — | — | ⬜ не начата |
 | 55 | No creo que sea verdad | subjuntivo: сомнение; связки; `-mente` | — | — | ⬜ не начата |
 | 56 | Cuando llegues, avísame | `cuando`, `en cuanto`, `hasta que`, `antes de que` | — | — | ⬜ не начата |
@@ -53,6 +53,7 @@
 | 22.12.2026 | Темы 48 «Averías» (24 урока, с контрольной точкой 1) и 49 «¡Que te mejores!» (23 урока): condicional для просьбы и совета, estar + причастие; пожелания с que и ojalá. |
 | 22.12.2026 | Тема 50 «¡No corras tanto!» (22 урока): отрицательный императив, чередования и правописание в subjuntivo, улица и машина. |
 | 22.12.2026 | Тема 51 «Con las manos en la masa» (22 урока): se pela / se pelan, доли, плод и дерево, продукты и рецепты. |
+| 22.12.2026 | Тема 52 «Quiero que me ayudes» (22 урока): subjuntivo после желания и просьбы, dice que venga, dejar que, ссора и примирение. |
 
 ## Порядок работы над темой
 

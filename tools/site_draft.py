@@ -834,6 +834,11 @@ def write_skills(d: Draft):
     taken = set(re.findall(r"^(\w+):", text, re.M))
     if clash := [t for t, *_ in d.skills if t in taken]:
         raise SystemExit(f"навыки уже есть в skills.yaml у другой темы: {', '.join(clash)} — выберите другие имена")
+    # Навык вводит урок, где он впервые встретился в заданиях
+    order = [L.id for L in d.lessons]
+    used = {L.id: json.dumps([L.blocks, L.quiz], ensure_ascii=False, default=str) for L in d.lessons}
+    first = {tag: next((x for x in order if re.search(rf'"skill": "{tag}"', used[x])), lesson) for tag, _, lesson in d.skills}
+    d.skills = [(tag, title, min(lesson, first[tag], key=order.index)) for tag, title, lesson in d.skills]
     if d.skills:
         text += f"\n{mark}{d.unit['title']}\n" + "".join(f"{t}: {{title: {q(title)}, lesson: {d.unit['id']}/{lesson}}}\n" for t, title, lesson in d.skills)
     path.write_text(text, encoding="utf-8")
