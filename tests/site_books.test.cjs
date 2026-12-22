@@ -341,8 +341,11 @@ test('complete contents show unavailable chapters but route only to published an
   const catalogSource = stubs + source.slice(source.indexOf('/* ---------- «Разбор книг»: раздел с полкой'), source.indexOf('function bookText('));
   const dir = 'content/books/harry-potter-piedra/chapters';
   const raw = fs.readdirSync(dir).filter(f => f.endsWith('.json')).map(f => JSON.parse(fs.readFileSync(`${dir}/${f}`, 'utf8')));
+  assert.equal(raw.length, 17);
+  assert.equal(raw.filter(c => c.status === 'published').length, 17);
+  const simulated = raw.map(c => c.number <= 2 ? c : {...c, status: 'draft'});
   const meta = JSON.parse(fs.readFileSync('content/books/harry-potter-piedra/book.json', 'utf8'));
-  const book = {...meta, chapters:raw.filter(c => c.status === 'published'), chapter_catalog:raw};
+  const book = {...meta, chapters:simulated.filter(c => c.status === 'published'), chapter_catalog:simulated};
   const cat = {esc:ctx.esc, plural:(n,one,few,many) => n === 1 ? one : n < 5 ? few : many,
     view:{bookLevel:'B2',book:book.id}, COURSE:{books:[book]}};
   vm.createContext(cat); vm.runInContext(catalogSource, cat);
