@@ -2773,6 +2773,7 @@ main > .wrap:has(.ref-page) { max-width: 1192px; min-width: 0; }
 .ref-time:nth-child(2) { background: var(--sun-soft); }
 .ref-time:nth-child(3) { background: var(--good-soft); }
 .ref-time:nth-child(4) { background: var(--ref-t4); }
+.ref-time:nth-child(5) { background: color-mix(in srgb, #a66be0 20%, var(--surface)); }
 .ref-time b { display: block; margin-bottom: 12px; font: 700 18px/1.25 var(--display); }
 .ref-time span { display: block; font-size: 15px; line-height: 1.4; }
 .ref-time span[lang] { font-size: 17px; font-weight: 700; }
@@ -2804,6 +2805,7 @@ main > .wrap:has(.ref-page) { max-width: 1192px; min-width: 0; }
 .ref-pairs { display: grid; gap: 14px; }
 .ref-pairs > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
 .ref-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.ref-chips > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 .ref-chips button { min-height: 48px; padding: 6px 10px; border: 1.5px solid var(--line); border-radius: 24px; background: var(--surface); color: var(--ink); font: 750 15px/1.2 var(--body); cursor: pointer; }
 .ref-chips [aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
 .ref-tenses .ref-box { padding: 20px 8px 12px; }
@@ -2830,6 +2832,8 @@ main > .wrap:has(.ref-page) { max-width: 1192px; min-width: 0; }
   .ref-topic-table tbody td { font-size: 16px; }
 }
 @media (max-width: 379px) {
+  .ref-group .ref-forms > div { gap: 8px; }
+  .ref-group .ref-forms dt { width: 74px; font-size: 14px; }
   .ref-topic-table tr { grid-template-columns: 70px repeat(var(--ref-n), minmax(0, 1fr)); }
   .ref-topic-table thead td { display: block; }
   .ref-topic-table tbody th { grid-column: auto; padding: 10px 6px 10px 0; }
@@ -2846,6 +2850,7 @@ main > .wrap:has(.ref-page) { max-width: 1192px; min-width: 0; }
   .ref-times, .ref-sides, .ref-tenses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .ref-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .ref-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  :is(.ref-times, .ref-tenses) > :last-child:nth-child(odd) { grid-column: 1 / -1; }
   .ref-chips { display: none; }
   .ref-tenses .ref-box { padding: 22px 10px 14px; }
   .ref-tenses h2 { font-size: 18px; }
@@ -2859,7 +2864,10 @@ main > .wrap:has(.ref-page) { max-width: 1192px; min-width: 0; }
 @media (min-width: 1000px) {
   .ref-cols { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 20px; }
   .ref-cols > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-content: start; }
-  .ref-times, .ref-tenses { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  /* Пять времён: три сверху и два снизу. */
+  .ref-times, .ref-tenses { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  :is(.ref-times, .ref-tenses) > * { grid-column: span 2; }
+  :is(.ref-times, .ref-tenses) > :nth-child(n + 4), :is(.ref-times, .ref-tenses) > :last-child:nth-child(odd) { grid-column: span 3; }
   .ref-tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .ref-tenses .ref-forms > div { gap: 8px; padding-inline: 12px; }
   .ref-tenses .ref-forms dd { font-size: 16px; }
@@ -5040,6 +5048,10 @@ function refForm(verb, tense, person, data = refData()) {
     const parts = part === normal ? [[stem, "plain"], [part.slice(stem.length), "ending"]] : [[part, "special"]];
     return {es: prefix + aux + part, parts: [...lead, [aux, "plain"], ...parts]};
   }
+  if (tense === "futuro") { // окончание прибавляем к целому глаголу или к особой основе fut
+    const base = v.fut || stem + ending, tail = data.regularEndings.futuro[ending][person];
+    return {es: prefix + base + tail, parts: [...lead, [base, v.fut ? "special" : "plain"], [tail, v.fut ? "plain" : "ending"]]};
+  }
   const suffix = data.regularEndings[tense][ending][person], normal = stem + suffix, form = v[tense]?.[person] || normal;
   if (form === normal) return {es: prefix + form, parts: [...lead, [stem, "plain"], [suffix, "ending"]]};
   // Своя основа прошедшего (tuve, hizo, dijeron): выделяем основу, окончания у всех таких глаголов общие.
@@ -5174,7 +5186,7 @@ function refHomeView() {
     <div id="ref-sections"><section class="ref-list"><h2>Времена</h2><div class="ref-times">${of("tense").map(c => `<button type="button" class="ref-time" data-ref-open="${c.id}"><b lang="es">${esc(c.title)}</b><span lang="es">${esc(c.example[0])}</span><span>${esc(c.example[1])}</span><small>${esc(c.when)}</small></button>`).join("")}</div></section>
     <section class="ref-list"><h2>Что выбрать</h2><div class="ref-rows">${d.cards.filter(c => c.kind !== "tense").map(c => refLink(c.id, c.title, c.subtitle)).join("")}</div></section>
     <section class="ref-list"><h2>Самые нужные глаголы</h2><div class="ref-tiles">${d.mainVerbs.map(v => refVerbLink(v)).join("")}</div><button type="button" class="ref-link" data-ref-open="verbos">Все глаголы: ${refVerbs().length}${uiIcon("next")}</button></section></div>
-    <details class="ref-sources"><summary>Источники</summary><p>Формы и правила глаголов сверены с материалами Королевской академии испанского языка. Страницы об артиклях, местоимениях и предлогах собраны по урокам грамматики.</p><ul>${d.sources.map(u => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(decodeURIComponent(u.replace("https://", "")))}</a></li>`).join("")}</ul></details>`;
+    <details class="ref-sources"><summary>Источники</summary><p>Формы и правила глаголов сверены с материалами Королевской академии испанского языка. Страницы об артиклях, местоимениях, предлогах и будущем времени собраны по урокам грамматики.</p><ul>${d.sources.map(u => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(decodeURIComponent(u.replace("https://", "")))}</a></li>`).join("")}</ul></details>`;
 }
 function refView() {
   if (!Array.isArray(refData().cards)) return '<p class="muted">Справочник пока недоступен.</p>';
@@ -5215,7 +5227,7 @@ function refFilter() {
   results.innerHTML = found[0]?.card ? rows + tiles : tiles + rows; // выше то, что подошло точнее
   document.querySelector("#ref-status").textContent = !busy ? "" : found.length ? `Найдено: ${found.length}` : "Ничего не нашлось. Попробуйте начальную форму глагола или перевод.";
 }
-/* На телефоне видно одно время, на широком экране — все четыре. */
+/* На телефоне видно одно время, на широком экране — все. */
 function refShowTense(tense) {
   refTense = tense;
   document.querySelectorAll("[data-ref-tense]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.refTense === tense)));

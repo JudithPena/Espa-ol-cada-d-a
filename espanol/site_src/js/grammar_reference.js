@@ -35,6 +35,10 @@ function refForm(verb, tense, person, data = refData()) {
     const parts = part === normal ? [[stem, "plain"], [part.slice(stem.length), "ending"]] : [[part, "special"]];
     return {es: prefix + aux + part, parts: [...lead, [aux, "plain"], ...parts]};
   }
+  if (tense === "futuro") { // окончание прибавляем к целому глаголу или к особой основе fut
+    const base = v.fut || stem + ending, tail = data.regularEndings.futuro[ending][person];
+    return {es: prefix + base + tail, parts: [...lead, [base, v.fut ? "special" : "plain"], [tail, v.fut ? "plain" : "ending"]]};
+  }
   const suffix = data.regularEndings[tense][ending][person], normal = stem + suffix, form = v[tense]?.[person] || normal;
   if (form === normal) return {es: prefix + form, parts: [...lead, [stem, "plain"], [suffix, "ending"]]};
   // Своя основа прошедшего (tuve, hizo, dijeron): выделяем основу, окончания у всех таких глаголов общие.
@@ -169,7 +173,7 @@ function refHomeView() {
     <div id="ref-sections"><section class="ref-list"><h2>Времена</h2><div class="ref-times">${of("tense").map(c => `<button type="button" class="ref-time" data-ref-open="${c.id}"><b lang="es">${esc(c.title)}</b><span lang="es">${esc(c.example[0])}</span><span>${esc(c.example[1])}</span><small>${esc(c.when)}</small></button>`).join("")}</div></section>
     <section class="ref-list"><h2>Что выбрать</h2><div class="ref-rows">${d.cards.filter(c => c.kind !== "tense").map(c => refLink(c.id, c.title, c.subtitle)).join("")}</div></section>
     <section class="ref-list"><h2>Самые нужные глаголы</h2><div class="ref-tiles">${d.mainVerbs.map(v => refVerbLink(v)).join("")}</div><button type="button" class="ref-link" data-ref-open="verbos">Все глаголы: ${refVerbs().length}${uiIcon("next")}</button></section></div>
-    <details class="ref-sources"><summary>Источники</summary><p>Формы и правила глаголов сверены с материалами Королевской академии испанского языка. Страницы об артиклях, местоимениях и предлогах собраны по урокам грамматики.</p><ul>${d.sources.map(u => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(decodeURIComponent(u.replace("https://", "")))}</a></li>`).join("")}</ul></details>`;
+    <details class="ref-sources"><summary>Источники</summary><p>Формы и правила глаголов сверены с материалами Королевской академии испанского языка. Страницы об артиклях, местоимениях, предлогах и будущем времени собраны по урокам грамматики.</p><ul>${d.sources.map(u => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(decodeURIComponent(u.replace("https://", "")))}</a></li>`).join("")}</ul></details>`;
 }
 function refView() {
   if (!Array.isArray(refData().cards)) return '<p class="muted">Справочник пока недоступен.</p>';
@@ -210,7 +214,7 @@ function refFilter() {
   results.innerHTML = found[0]?.card ? rows + tiles : tiles + rows; // выше то, что подошло точнее
   document.querySelector("#ref-status").textContent = !busy ? "" : found.length ? `Найдено: ${found.length}` : "Ничего не нашлось. Попробуйте начальную форму глагола или перевод.";
 }
-/* На телефоне видно одно время, на широком экране — все четыре. */
+/* На телефоне видно одно время, на широком экране — все. */
 function refShowTense(tense) {
   refTense = tense;
   document.querySelectorAll("[data-ref-tense]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.refTense === tense)));

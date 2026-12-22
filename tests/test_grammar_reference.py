@@ -5,7 +5,7 @@ import pytest
 from espanol.grammar_reference import (ROOT, group_verbs, load_reference, reference_audio_texts,
                                        reference_examples, reference_form)
 
-TENSES = ('presente', 'perfecto', 'indefinido', 'imperfecto')
+TENSES = ('presente', 'perfecto', 'indefinido', 'imperfecto', 'futuro')
 
 
 @pytest.fixture(scope='module')
@@ -17,7 +17,8 @@ def test_reference_pages_keep_one_structure(data):
     cards = {c['id']: c for c in data['cards']}
     assert tuple(c['id'] for c in data['cards'] if c['kind'] == 'tense') == TENSES
     assert {c['id'] for c in data['cards'] if c['kind'] == 'choice'} == {
-        'perfecto-o-indefinido', 'indefinido-o-imperfecto', 'ser-o-estar', 'saber-o-conocer', 'por-o-para'}
+        'perfecto-o-indefinido', 'indefinido-o-imperfecto', 'ser-o-estar', 'saber-o-conocer', 'por-o-para',
+        'voy-a-o-hare'}
     articles = cards['articulos']
     assert articles['kind'] == 'topic' and articles['units'] == list(range(4, 11)) and len(articles['uses']) == 3
     assert [row[1:] for row in articles['form']['rows']] == [
@@ -30,7 +31,7 @@ def test_reference_pages_keep_one_structure(data):
     assert prepositions['form']['rows'][:2] == [['yo', 'para mí', 'conmigo'], ['tú', 'para ti', 'contigo']]
     # Названия времён — только испанские: так попросил автор.
     assert [cards[t]['title'] for t in TENSES] == [data['tenseNames'][t] for t in TENSES] == [
-        'Presente', 'Pretérito perfecto', 'Pretérito indefinido', 'Pretérito imperfecto']
+        'Presente', 'Pretérito perfecto', 'Pretérito indefinido', 'Pretérito imperfecto', 'Futuro simple']
     for t in TENSES:
         card = cards[t]
         assert 3 <= len(card['uses']) <= 4 and card['groups'] and card['units'] and card['lead'] and card['mistake']['why']
@@ -67,6 +68,13 @@ def test_forms_that_are_easy_to_break(data):
     assert form('dormir', 'indefinido', 5) == 'durmieron' and form('construir', 'indefinido', 2) == 'construyó'
     assert form('haber', 'indefinido', 0) is None and form('haber', 'indefinido', 2) == 'hubo'
     assert form('haber', 'perfecto', 2) == 'ha habido'
+    futures = dict(hablar='hablaré', volver='volveré', ir='iré', oír='oiré', reírse='me reiré', levantarse='me levantaré', tener='tendré',
+                   venir='vendré', poner='pondré', suponer='supondré', salir='saldré', valer='valdré', poder='podré', querer='querré',
+                   saber='sabré', caber='cabré', hacer='haré', decir='diré', satisfacer='satisfaré')
+    assert {v: form(v, 'futuro', 0) for v in futures} == futures
+    assert form('haber', 'futuro', 2) == 'habrá' and form('tener', 'futuro', 3) == 'tendremos' and form('ser', 'futuro', 5) == 'serán'
+    stems = {v for c in data['cards'] if c['id'] == 'futuro' for g in c['groups'] if g['id'] == 'stem' for part in g['lists'] for v in part['verbs']}
+    assert stems == {v for v, s in data['verbs'].items() if 'fut' in s}
     for verb in data['verbs']:
         if verb != 'haber-aux':
             assert all(form(verb, t, 2) for t in TENSES), verb
@@ -88,4 +96,4 @@ def test_audio_covers_key_forms_and_stays_within_the_file_limit(data):
     assert {'he hablado', 'hablábamos', 'fueron', 'ha habido', 'nos hemos levantado', 'quisieron', 'querer', 'unas mesas', 'Me gusta el café.'} <= texts
     assert 'Antes leía mucho.' not in texts  # existing curated recording
     # Озвучка лежит в R2, места хватает; число держим явным, чтобы записи не прибавлялись незаметно.
-    assert len(reference_audio_texts(data, include_curated=True)) <= 977
+    assert len(reference_audio_texts(data, include_curated=True)) <= 1103
