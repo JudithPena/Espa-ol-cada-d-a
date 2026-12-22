@@ -17,7 +17,7 @@ def test_reference_pages_keep_one_structure(data):
     cards = {c['id']: c for c in data['cards']}
     assert tuple(c['id'] for c in data['cards'] if c['kind'] == 'tense') == TENSES
     assert {c['id'] for c in data['cards'] if c['kind'] == 'choice'} == {
-        'perfecto-o-indefinido', 'indefinido-o-imperfecto', 'ser-o-estar', 'saber-o-conocer'}
+        'perfecto-o-indefinido', 'indefinido-o-imperfecto', 'ser-o-estar', 'saber-o-conocer', 'por-o-para'}
     articles = cards['articulos']
     assert articles['kind'] == 'topic' and articles['units'] == list(range(4, 11)) and len(articles['uses']) == 3
     assert [row[1:] for row in articles['form']['rows']] == [
@@ -25,6 +25,9 @@ def test_reference_pages_keep_one_structure(data):
     pronouns = cards['pronombres']
     assert pronouns['kind'] == 'topic' and len(pronouns['uses']) == 3 and len(pronouns['groups']) == 6
     assert [row[1:] for row in pronouns['form']['rows']][2::3] == [['lo, la', 'le', 'se'], ['los, las', 'les', 'se']]
+    prepositions = cards['preposiciones']
+    assert len(prepositions['uses']) == 4 and len(prepositions['groups']) == 6 and prepositions['link'] in cards
+    assert prepositions['form']['rows'][:2] == [['yo', 'para mí', 'conmigo'], ['tú', 'para ti', 'contigo']]
     # Названия времён — только испанские: так попросил автор.
     assert [cards[t]['title'] for t in TENSES] == [data['tenseNames'][t] for t in TENSES] == [
         'Presente', 'Pretérito perfecto', 'Pretérito indefinido', 'Pretérito imperfecto']
@@ -85,4 +88,4 @@ def test_audio_covers_key_forms_and_stays_within_the_file_limit(data):
     assert {'he hablado', 'hablábamos', 'fueron', 'ha habido', 'nos hemos levantado', 'quisieron', 'querer', 'unas mesas', 'Me gusta el café.'} <= texts
     assert 'Antes leía mucho.' not in texts  # existing curated recording
     # Озвучка лежит в R2, места хватает; число держим явным, чтобы записи не прибавлялись незаметно.
-    assert len(reference_audio_texts(data, include_curated=True)) <= 926
+    assert len(reference_audio_texts(data, include_curated=True)) <= 977

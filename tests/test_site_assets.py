@@ -56,7 +56,7 @@ def test_deployment_budgets_and_lazy_catalogs(deployed):
     assert all('questions' not in g for u in shell['grammar'] for g in u['exercises'])
     assert shell['books'] == []
     assert shell['grammarReference'] == {'available': True}
-    assert len(read(out, shell['resources']['reference'])['cards']) == 10
+    assert len(read(out, shell['resources']['reference'])['cards']) == 12
     assert all('blocks' not in t for b in read(out, shell['resources']['books']) for t in b['chapters'] + ([b['story']] if b.get('story') else []))
     assert 'data:image' not in (out / 'index.html').read_text()
     assert 'immutable' in (out / '_headers').read_text()

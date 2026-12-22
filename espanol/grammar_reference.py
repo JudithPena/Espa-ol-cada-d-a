@@ -107,6 +107,8 @@ def reference_examples(data):
         else:
             for side in card['sides']:
                 yield from side['examples']
+            if 'mistake' in card:
+                yield [card['mistake']['right'], card['mistake']['ru']]
             if 'together' in card:
                 yield [card['together']['es'], card['together']['ru']]
             for row in card.get('pairs', {}).get('rows', []):

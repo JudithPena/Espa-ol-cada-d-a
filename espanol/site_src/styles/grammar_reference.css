@@ -25,7 +25,7 @@ main > .wrap:has(.ref-page) { max-width: 1192px; min-width: 0; }
 .ref-box { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-content: start; padding: 20px; border-radius: 22px; background: var(--surface); }
 .ref-box h2, .ref-list h2 { font-size: 20px; line-height: 1.25; overflow-wrap: anywhere; }
 .ref-h { display: flex; align-items: center; gap: 12px; }
-.ref-h > span { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font: 800 16px/1 var(--body); }
+.ref-h > span[aria-hidden] { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font: 800 16px/1 var(--body); }
 .ref-page .ref-note { color: color-mix(in srgb, var(--ink) 78%, transparent); font-size: 15px; }
 .ref-uses { display: grid; gap: 16px; }
 .ref-uses h3 { margin-bottom: 2px; color: var(--accent); font: 750 15px/1.4 var(--body); }
