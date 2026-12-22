@@ -29,6 +29,10 @@ import killingMoon from "../content/english-books/killing-moon/book.json" with {
 import killingMoonChapters from "../content/english-books/killing-moon/readings.json" with {type: "json"};
 import rueMorgue from "../content/english-books/the-murders-in-the-rue-morgue/book.json" with {type: "json"};
 import rueMorgueChapters from "../content/english-books/the-murders-in-the-rue-morgue/readings.json" with {type: "json"};
+import newYorkers from "../content/english-books/new-yorkers/book.json" with {type: "json"};
+import newYorkersChapters from "../content/english-books/new-yorkers/readings.json" with {type: "json"};
+import karenSilkwood from "../content/english-books/the-death-of-karen-silkwood/book.json" with {type: "json"};
+import karenSilkwoodChapters from "../content/english-books/the-death-of-karen-silkwood/readings.json" with {type: "json"};
 import studyInScarlet from "../content/english-books/a-study-in-scarlet/book.json" with {type: "json"};
 import signOfTheFour from "../content/english-books/the-sign-of-the-four/book.json" with {type: "json"};
 
@@ -44,6 +48,8 @@ const lockwoodChapters = [chapter01, chapter02, chapter03, chapter04, chapter05,
   chapter17, chapter18, chapter19, chapter20, chapter21, chapter22, chapter23, chapter24, chapter25, chapter26];
 const catalog = [
   {book: rueMorgue, readings: rueMorgueChapters},
+  {book: newYorkers, readings: newYorkersChapters},
+  {book: karenSilkwood, readings: karenSilkwoodChapters},
   {book: lockwood, readings: lockwoodChapters},
   {book: killingMoon, readings: killingMoonChapters},
   {book: studyInScarlet},
