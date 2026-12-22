@@ -29,6 +29,23 @@ def silences(path: Path) -> list[tuple[float, float]]:
     return list(zip(starts, ends))
 
 
+def pauses(marks: list[float], quiet: list[tuple[float, float]]) -> list[tuple[float, float]]:
+    """Паузы между фразами сразу для всей записи: по порядку, длинные и близкие к меткам (метки сдвинуты до секунды)."""
+    best: dict[int, tuple[float, list]] = {-1: (0.0, [])}   # номер последней паузы -> (счёт, выбранные)
+    for mark in marks:
+        step = {}
+        for i, (x, y) in enumerate(quiet):
+            away = max(x - mark, mark - y, 0.0)
+            before = [v for j, v in best.items() if j < i]
+            if away < 1.2 and before:
+                score, chosen = max(before, key=lambda v: v[0])
+                step[i] = (score + min(y - x, 0.6) - 0.5 * away, chosen + [(x, y)])
+        if not step:
+            raise SystemExit(f"нет паузы около {mark:.2f} с")
+        best = step
+    return max(best.values(), key=lambda v: v[0])[1]
+
+
 def cut(item: dict, out: Path) -> list[dict]:
     raw = out / f"{item['generation_id']}.raw.mp3"
     if not raw.exists():
@@ -40,17 +57,12 @@ def cut(item: dict, out: Path) -> list[dict]:
     quiet = silences(raw)
     log = run("ffmpeg", "-hide_banner", "-i", str(raw), "-af", "ebur128", "-f", "null", "-")
     gain = LOUD - float(re.findall(r"I:\s+(-?[\d.]+) LUFS", log)[-1])
-    edges, k, notes = [], 0, []
+    marks, k = [], 0
     for line in lines[:-1]:
         k += len(line.split())
-        left, right, last = words[k - 1]["start"], words[k]["start"], words[k]["end"]
-        size = lambda q: q[1] - q[0]  # noqa: E731
-        near = [q for q in quiet if left < q[0] and q[1] < last]
-        if not near or size(max(near, key=size)) < 0.3:   # метки слов бывают сдвинуты до секунды
-            near = [q for q in quiet if left < q[0] < right + 0.8 and size(q) >= 0.4] or near
-        edges.append(max(near, key=size) if near else (words[k - 1]["end"], right))
-        if size(edges[-1]) < 0.3 or not near:
-            notes.append(line)
+        marks.append((words[k - 1]["end"] + words[k]["start"]) / 2)
+    edges = pauses(marks, quiet)
+    notes = [line for line, (x, y) in zip(lines, edges) if y - x < 0.3]
     start = [q[1] for q in quiet if q[0] < 0.02][:1]
     begin = [max(0.0, (start or [0.0])[0] - HEAD)] + [max(a, b - HEAD) for a, b in edges]
     finish = [min(b, a + TAIL) for a, b in edges] + [None]
