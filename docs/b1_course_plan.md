@@ -326,17 +326,17 @@
 | 1. `a`; `por / para`; `desde, hasta, hacia` | 58; `a` и инфинитив — 59; время — 64 | 111, 114 |
 | 2. `Lo`; восклицания | 54; первые `¡Vaya…!` — 47 | 33 |
 | 3. Косвенный вопрос; косвенная речь; косвенная просьба | 59; 62; 66 | 88, 89, 90 |
-| 4. Дополнение впереди; `ver / oír` + инфинитив; один субъект | 47; 65; 53 | 38, 86, 97 |
+| 4. Дополнение впереди; `ver / oír` + инфинитив; один субъект | 47; 65; 53 | 36 (повтор `le… a Pedro`); 86, 97. Для `ver / oír` готового юнита нет |
 | 5. Относительные местоимения, `cuyo` | 60 | 28, 29 |
 | 6. `Al`, `sin`, `antes de` + инфинитив; `una vez` + причастие | 44 | 93, 99 |
 | 7. Presente de subjuntivo: формы | 49; 50 | 79, 80, 81 |
 | 8. Subjuntivo: желание; эмоции; сомнение; время; предмет; цель | 52; 53; 55; 56; 57; 58 | 84, 85, 86, 87, 117, 118 |
-| 9. `Que` + subjuntivo, `ojalá` | 49; с imperfecto — 66 | 84 |
+| 9. `Que` + subjuntivo, `ojalá` | 49; с imperfecto — 66 | 84; формы imperfecto — 82, 83 |
 | 10. Будущее для догадки; futuro perfecto | 46 | 68 |
 | 11. Condicional | 48; будущее в прошедшем и догадка о прошлом — 62 | 71, 72 |
 | 12. Pluscuamperfecto | 43 | 66 |
 | 13. Согласование времён | 62; повтор — 64 | 88 |
-| 14. `Se`: пассивное, безличное; взаимное | 51; 65 | 122 |
+| 14. `Se`: пассивное, безличное; взаимное | 51; 65 | 122; 40 |
 | 15. Глаголы изменения; `ser / estar` со сменой смысла | 63 | 44 |
 | 16. `Soler`; перифразы с герундием | 61 | 96, 98 |
 | 17. Связки; `-mente`; правописание | 55; правописание — 50 | 106, 119, 121 |
@@ -355,9 +355,9 @@
 | 4 | `escucha_familia` | На слух: кто есть кто | — | тренировка |
 | 5 | `antes_o_despues` | Что было раньше: `llegué / había llegado` | — | восстановить порядок событий; своё письмо |
 | 6 | `vocab_cambios` | Перемены в жизни | divorciarse, divorcio, jubilación, independizarse, emigrar, mantener, destino, infancia | соединить решение и причину |
-| 7 | `carta` | Текст 1: письмо Натальи | recién, echar de menos, dale recuerdos de mi parte | ответить по тексту, около 150 слов |
+| 7 | `acabo_de` | `Acabo de llegar`, `estuvimos hablando` | — | «только что» или «весь вечер» |
 | 8 | `repaso_uno` | Вспоминаем: работа и учёба | — | ввод |
-| 9 | `acabo_de` | `Acabo de llegar`, `estuvimos hablando` | — | «только что» или «весь вечер» |
+| 9 | `carta` | Текст 1: письмо Натальи | recién, echar de menos, dale recuerdos de mi parte | ответить по тексту, около 150 слов |
 | 10 | `vocab_epocas` | В моё время | generación, juventud, en mi época, de entonces, anterior, jamás, juntar, relación | сравнить поколения |
 | 11 | `por_cierto` | Диалог 2: разговор, который не кончается | a propósito, por cierto, excepto, unos cuantos, ambos, el resto | выбрать уместную реплику |
 | 12 | `repaso_dos` | Вспоминаем: люди | — | ввод |
@@ -370,36 +370,47 @@
 | 19 | `mision` | Десять лет спустя | — | разговор из 7 шагов и сообщение вечером |
 | 20 | `quiz` | Тест темы | — | 12–14 заданий |
 
-Проба текста 1, чтобы оценить уровень (носителем не вычитан):
+Проба текста 1, чтобы оценить уровень (носителем не вычитана):
 
-> Querida Olga:
+> ¡Hola, Olga!
 >
-> ¡Cuánto tiempo sin escribirte! La semana pasada encontré en casa de mi madre una foto de nuestra clase. En la foto tú estás muy
-> seria y yo estoy sin un zapato, porque lo había perdido en el patio. ¿Te acuerdas? Estuve mirando la foto toda la tarde.
+> ¡Cuánto tiempo sin escribirte! La semana pasada encontré en casa de mi madre una foto de nuestra clase. En la foto tú estás
+> muy seria y yo estoy sin un zapato, porque lo había perdido en el patio. ¿Te acuerdas? Estuve mirando la foto toda la tarde.
 >
-> Este año han cambiado muchas cosas. Andrés y yo nos casamos en mayo. Mi suegra, que se había quedado viuda muy joven, bailó más
-> que nadie. En julio Andrés encontró trabajo en Valencia. ¡En tu ciudad! Cuando me lo dijo, yo ya había empezado a buscar un piso
-> más grande en Kiev, así que tuve que cambiar todos los planes.
+> Este año han cambiado muchas cosas. Andrés y yo nos casamos en mayo. ¡Somos recién casados! Mi suegra, que se había quedado
+> viuda muy joven, bailó más que nadie. En julio Andrés encontró trabajo en Valencia. ¡En tu ciudad! Cuando me lo dijo, yo ya
+> había empezado a buscar un piso más grande en Kiev, así que tuve que cambiar todos los planes.
 >
-> Acabamos de llegar y todavía no conocemos a nadie, excepto a los vecinos. Echo de menos a mi familia, pero estoy contenta.
-> ¿Nos vemos este fin de semana? Tengo muchas cosas que contarte. Dale recuerdos a Sergio de mi parte.
+> Acabamos de llegar y en la ciudad solo os conocemos a vosotros. Echo de menos a mi familia, pero estoy contenta. ¿Nos vemos
+> este fin de semana? Tengo muchas cosas que contarte. Dale recuerdos a Sergio de mi parte.
 >
 > Un abrazo,
 > Natalia
+
+Письмо проверено валидатором курса на словах A0–A2. Не хватает только `suegra` и `viuda` (вводит урок 3), `recién casados` и `dale` (этот урок),
+формы `zapato` (в курсе есть `zapatos`) и слитных местоимений `escribirte`, `contarte` — о них пункт 1 раздела 7.
 
 ## 7. Что подготовить в движке до первой темы
 
 | № | Что | Зачем |
 |---:|---|---|
-| 1 | Формы futuro и presente de subjuntivo, включая отрицательный императив, в `espanol/morphology.py` и `FEATURES` (`course.py`) | без них проверка «только пройденные слова» отвергнет уроки 45 и 49–58 |
+| 1 | Новые формы в `espanol/morphology.py` и `FEATURES` (`course.py`): местоимение, слитое с глаголом (`contarte`, `dale`), — к теме 43; futuro и `habrá` + причастие — к 45–46; presente de subjuntivo и отрицательный императив — к 49–50; частые формы imperfecto de subjuntivo (`fuera`, `pudiera`, `quisiera`, `viera`) — к 66 | проверка «только пройденные слова» сейчас их отвергает. Pluscuamperfecto она уже понимает |
 | 2 | Экран чтения на всю высоту | сейчас источник открывается панелью в 36 % высоты окна, для 250–300 слов мало |
 | 3 | Уровень B1 в списках, где зашиты `A0, A1, A2`: `core.js`, `course_engine.js`, `course_views.js`, `home.js`; имя и картина уровня | иначе B1 не появится в «Моём курсе» и прогрессе |
 | 4 | Замок `site_open_units: 0–42` на основном сайте | сейчас открыто всё: первая тема B1 стала бы видна сразу после слияния |
-| 5 | Уменьшить запись прогресса | по расчёту 124 КБ после A0–A2 и около 212 КБ после B1 без раздела грамматики; бот принимает до 256 КБ. Уже сейчас она больше 60 КБ, поэтому не отправляется при закрытии вкладки |
+| 5 | Уменьшить запись прогресса | по расчёту 124 КБ после A0–A2 и около 212 КБ после B1 без раздела грамматики; бот принимает до 256 КБ. Когда запись больше 60 КБ, страница отправляет её при закрытии вкладки обычным запросом, и он может оборваться |
 | 6 | `tools/progreso.py` и `tools/vocab_coverage.py`: уровень B1 и строгий счёт по карточкам; тесты `tests/test_site_b1.py` | видеть настоящий остаток слов и грамматики |
 
+**Связь с [планом платформы](a2_c2_platform_roadmap.md).** Там перед B1 стоит свой список Q1–Q10. Из него:
+
+- **до темы 43:** Q1 (экран чтения — пункт 2);
+- **по ходу уровня:** Q2 (плеер длинной записи), Q3 (письмо до 150 слов), Q7 (словарик к тексту), Q9 (навыки B1);
+- **уже сделано:** Q10 (озвучка лежит в отдельном хранилище);
+- **откладываем, это отдельные решения автора:** Q4 (проверка письма языковой моделью), Q5 (отправка преподавателю), Q6 (запись речи),
+  Q8 (сбор статистики). B1 строится без них.
+
 Лимиты сайта для B1 подходят: оболочка страницы 1,57 МБ из 2,0; A2 добавил 0,23 МБ, B1 добавит примерно 0,27. Для B2 её
-придётся разделить. Озвучка уже лежит в отдельном хранилище, в лимит файлов не входит.
+придётся разделить.
 
 ## 8. Порядок работы
 
