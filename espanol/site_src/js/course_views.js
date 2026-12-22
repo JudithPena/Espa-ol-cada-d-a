@@ -62,7 +62,7 @@ function courseView() {
   const selected = topics.find(t => String(t.u.number) === view.academyTopic);
   const stats = levelStats(lv);
   const ids = topics.flatMap(t => t.ids);
-  const next = lv === levelOf(ci) ? ci : ids.find(i => !isDone(i) && isOpen(i)) ?? ids.find(i => !isDone(i)) ?? ids[0];
+  const next = nextLesson(lv);
   const active = LESSONS[next];
   const topic = topics.find(t=>t.u.number===active.unit);
   const where = `Тема ${topics.indexOf(topic)+1} из ${topics.length} · Урок ${topic.ids.indexOf(next)+1} из ${topic.ids.length}`;
@@ -74,13 +74,12 @@ function courseView() {
   const image = u => `<img src="academy/topic-${u.number}.webp" alt="" loading="lazy">`;
   const progress = (done,total,label=lv) => `<progress aria-label="Пройдено уроков · ${esc(label)}" value="${done}" max="${total}"></progress>`;
   const levels = ["A0","A1","A2"].filter(level => COURSE.units.some(u => u.level === level));
-  const heading = {A0:"Первые шаги", A1:"Повседневная жизнь", A2:"Свободнее по-испански"};
   let html = "";
   if (!selected) {
     html = `<header class="ac-header"><h1>Мой курс</h1><nav aria-label="Выбор уровня">${levels.map(l => `<button data-level="${l}" ${l===lv?'aria-current="page"':""}>${l}</button>`).join("")}</nav></header>
       <section class="ac-cover">
         <img src="academy/${lv}.webp" alt="" fetchpriority="high">
-        <div><small>${lv} · ${heading[lv] || ""}</small>
+        <div><small>${lv} · ${LEVEL_NAMES[lv] || ""}</small>
           <h2>${esc(briefTitle(active))}</h2>
           <p>${where}</p>
           <p>${esc(active.goal || active.title)}${stepCount(active)}</p>

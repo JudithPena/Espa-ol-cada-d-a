@@ -34,6 +34,17 @@ test('the former review and dictionary tabs return to the home page', () => {
   assert.doesNotMatch(run('courseView()'), /data-review/);
 });
 
+test('home card offers the same lesson as the course page and lists every open level', () => {
+  const run = context({...site, videos: []});
+  assert.match(run('homeView()'), /<button class="btn" data-lesson="0">Начать урок</);
+  run('for (let i = 0; i < 3; i++) P.done[LESSONS[i].id] = {stars: 3, acc: 95};');
+  const html = run('homeView()');
+  assert.match(html, /data-lesson="3">Продолжить</);
+  assert.match(run('courseView()'), /data-lesson="3">Продолжить</);
+  assert.deepEqual(Array.from(html.matchAll(/data-level="([^"]+)"/g), m => m[1]), JSON.parse(run('JSON.stringify(LEVELS.filter(l => levelStats(l).n && !levelStats(l).closed))')));
+  for (const tab of ['grammar', 'books']) assert.ok(html.includes(`data-tab="${tab}"`));
+});
+
 test('legacy lesson keeps the old order: all words, explanation with its exercise, then practice', () => {
   const legacy = {n: 1, id: 't/legacy', unit: 1, level: 'A0', kind: 'vocab', kindLabel: 'Лексика', emoji: '📚', title: 'Legacy',
     goal: '', scripted: false, words: [word('la casa', 'дом'), word('el perro', 'собака'), word('el gato', 'кот')],

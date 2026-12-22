@@ -447,30 +447,10 @@ html.grammar-playing, html.grammar-playing body { overflow: hidden; }
 /* Маршрут грамматики: каталог разделов и страница урока. Телефон — раскрывающийся список,
    от 720px разделы стоят слева, а уроки открытого раздела — рядом. */
 main > .wrap:has(> .groute) { max-width: 720px; }
-.gsr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.gi { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .groute-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 18px; }
 .groute-head h2 { font-size: clamp(23px, 4vw, 32px); }
 .groute-head p { margin: 4px 0 0; font-size: 15px; }
 .groute-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
-.ghero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; padding: 22px; border-radius: 22px; background: #112c59; color: #fff; }
-.ghero h2, .ghero h3 { font-size: clamp(20px, 3vw, 26px); line-height: 1.25; overflow-wrap: anywhere; }
-.ghero p { margin: 6px 0 0; color: #e4eafa; font-size: 15px; }
-.ghero .ghero-kicker { margin: 0 0 6px; color: #ffda97; font-size: 14px; font-weight: 700; }
-.ghero-art { font-size: 38px; line-height: 1; }
-.ghero-progress, .ghero-actions { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; }
-.ghero-actions { flex-wrap: wrap; }
-.ghero-progress span { font-size: 14px; font-weight: 700; white-space: nowrap; }
-.ghero progress { flex: 1; min-width: 0; height: 8px; border: 0; border-radius: 8px; overflow: hidden; appearance: none; background: #41567a; }
-.ghero progress::-webkit-progress-bar { background: #41567a; }
-.ghero progress::-webkit-progress-value { background: #ffce79; }
-.ghero progress::-moz-progress-bar { background: #ffce79; }
-.ghero .btn { padding: 12px 22px; border-radius: 28px; background: #ffce79; color: #142944; box-shadow: none; }
-.ghero .btn:hover { background: #ffe4ab; }
-.ghero .btn.ghost { background: transparent; color: #fff; border: 1.5px solid #8ea2c6; }
-.ghero .btn.ghost:hover { background: #ffffff1a; }
-.ghero :focus-visible { outline-color: #fff; }
-
 .gsecs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-width: 0; }
 .gsec { min-width: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
 .gsec-h { font: inherit; text-wrap: wrap; }
@@ -482,23 +462,6 @@ main > .wrap:has(> .groute) { max-width: 720px; }
 .gsec-panel { padding: 0 8px 10px; }
 .gsec-name { display: none; }
 .gsec-es { margin: 0 8px 6px; color: var(--muted); font-size: 14px; font-style: italic; }
-
-.gtrack { list-style: none; margin: 0; padding: 0; }
-.gtrack > li { position: relative; }
-.gtrack > li:not(:last-child)::before { content: ""; position: absolute; left: 25px; top: 50%; width: 2px; height: 100%; background: var(--line); }
-.glesson, .gstage { position: relative; display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; min-height: 62px; padding: 8px; border: 0; border-radius: 12px; background: none; text-align: left; line-height: 1.35; }
-button.glesson:hover, .gstage:not(:disabled):hover { background: var(--accent-soft); }
-.glesson b, .gstage b { display: block; font-size: 16px; overflow-wrap: anywhere; }
-.glesson small, .gstage small { display: block; color: var(--muted); font-size: 14px; }
-.glesson > .gi, .gstage > .gi { color: var(--muted); }
-.gdot { display: grid; place-items: center; width: 36px; height: 36px; border: 2px solid var(--muted); border-radius: 50%; background: var(--surface); font-size: 14px; font-weight: 800; }
-.gcomplete .gdot { border-color: var(--good); background: var(--good); color: var(--on-accent); }
-.glesson.gcomplete > .gi { color: var(--good); }
-.gcurrent .gdot { border-color: var(--accent); background: var(--accent); color: var(--on-accent); box-shadow: 0 0 0 4px var(--accent-soft); }
-.gstage.gcurrent small { color: var(--accent); font-weight: 700; }
-.glocked .gdot, .gsoon .gdot { border-color: var(--sunken); background: var(--sunken); color: var(--muted); }
-.gstage.glocked, .glesson.gsoon { color: var(--muted); cursor: default; }
-.gstage { min-height: 70px; }
 
 @media (min-width: 720px) {
   main > .wrap:has(> .groute) { max-width: 960px; }

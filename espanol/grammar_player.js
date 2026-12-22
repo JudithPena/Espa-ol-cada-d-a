@@ -869,15 +869,6 @@ function gUnitComplete(unit) {
   const routes=gRoutes(unit);
   return routes.length>0 && routes.every(route=>gRouteDone(unit,route));
 }
-const G_ICONS = {
-  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
-  lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
-  next: '<path d="M9 6l6 6-6 6"/>',
-  theory: '<path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13"/>',
-  practice: '<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',
-  recap: '<path d="M6 4h12v16l-6-4-6 4z"/>',
-};
-const gIcon = name => `<svg class="gi" aria-hidden="true" viewBox="0 0 24 24">${G_ICONS[name]}</svg>`;
 /* Незаконченная сессия урока, к которой можно вернуться кнопкой «Продолжить». */
 function gResumable(unit) {
   const saved = gSaved();
@@ -907,13 +898,11 @@ function gSections(units) {
 }
 const gSectionIndex = (groups, unit) => groups.findIndex(g => g.items.some(i => i.unit && i.unit.id === unit?.id));
 function gHero(unit, kicker, actions, tag) {
-  const {done, total} = gUnitProgress(unit);
-  return `<section class="ghero" aria-label="Текущий урок"><div class="ghero-text"><p class="ghero-kicker">${kicker}</p><${tag}>${esc(unit.title)}</${tag}><p>${esc(unit.subtitle)}</p></div><span class="ghero-art" aria-hidden="true">${G_UNIT_ICONS[unit.id] || '📖'}</span>
-    <div class="ghero-progress"><progress max="${total}" value="${done}" aria-label="Пройдено шагов урока"></progress><span>${done} из ${total}</span></div><div class="ghero-actions">${actions}</div></section>`;
+  return heroCard({...gUnitProgress(unit), kicker, actions, tag, title: unit.title, text: unit.subtitle, art: G_UNIT_ICONS[unit.id] || '📖', label: "Пройдено шагов урока"});
 }
 function gUnitRow(u, current) {
   const done = gUnitComplete(u);
-  return `<li><button class="glesson${done ? ' gcomplete' : ''}${current ? ' gcurrent' : ''}" data-grammar="${esc(u.id)}"><span class="gdot">${u.number}</span><span><b>${esc(u.title)}</b><small>${esc(u.subtitle)}</small>${done ? '<span class="gsr gcompleted-badge">Пройдено</span>' : ''}</span>${gIcon(done ? 'check' : 'next')}</button></li>`;
+  return `<li><button class="glesson${done ? ' gcomplete' : ''}${current ? ' gcurrent' : ''}" data-grammar="${esc(u.id)}"><span class="gdot">${u.number}</span><span><b>${esc(u.title)}</b><small>${esc(u.subtitle)}</small>${done ? '<span class="gsr gcompleted-badge">Пройдено</span>' : ''}</span>${uiIcon(done ? 'check' : 'next')}</button></li>`;
 }
 function gSoonRow(p) {
   return `<li class="glesson gsoon"><span class="gdot">${p.number}</span><span><b lang="es">${esc(p.title)}</b><small>${esc(p.subtitle)} · скоро</small></span></li>`;
@@ -970,7 +959,7 @@ function gStageRow(unit, route, current) {
   const open = gRouteOpen(unit, route), done = gRouteDone(unit, route), n = item?.questions?.length;
   const label = {theory: group ? 'Теория и мини-проверка' : 'Теория', practice: 'Практика', recap: 'Памятка'}[kind];
   const detail = best ? ` · ${best.correct} из ${best.total}` : kind === 'practice' ? ` · ${n} ${plural(n, "задание", "задания", "заданий")}` : '';
-  return `<li><button class="gstage${done ? ' gcomplete' : ''}${current ? ' gcurrent' : ''}${open ? '' : ' glocked'}" data-gkind="${kind}" data-gstart="${esc(route)}"${current ? ' aria-current="step"' : ''}${open ? '' : ' disabled aria-disabled="true"'}><span class="gdot">${gIcon(done ? 'check' : kind)}</span><span><small>${current ? 'Сейчас · ' : ''}${label}${detail}</small><b>${esc(item ? item.title : "Что запомнить")}</b>${done ? '<span class="gsr">Пройдено</span>' : open ? '' : '<span class="gsr">Сначала пройди предыдущий раздел</span>'}</span>${gIcon(open ? 'next' : 'lock')}</button></li>`;
+  return `<li><button class="gstage${done ? ' gcomplete' : ''}${current ? ' gcurrent' : ''}${open ? '' : ' glocked'}" data-gkind="${kind}" data-gstart="${esc(route)}"${current ? ' aria-current="step"' : ''}${open ? '' : ' disabled aria-disabled="true"'}><span class="gdot">${uiIcon(done ? 'check' : kind)}</span><span><small>${current ? 'Сейчас · ' : ''}${label}${detail}</small><b>${esc(item ? item.title : "Что запомнить")}</b>${done ? '<span class="gsr">Пройдено</span>' : open ? '' : '<span class="gsr">Сначала пройди предыдущий раздел</span>'}</span>${uiIcon(open ? 'next' : 'lock')}</button></li>`;
 }
 function grammarView() {
   const units = COURSE.grammar || [], unit = units.find(u => u.id === view.grammar);

@@ -1494,7 +1494,7 @@ test('theory, exercises and recap remain identifiable even before unlocking',()=
    assert.ok(card.includes(`data-gstart="${route}"`));
    assert.ok(card.includes(`data-gkind="${theory?'theory':practice?'practice':'recap'}"`));
    assert.ok(card.includes(theory?'Теория':practice?'Практика':'Памятка'));
-   assert.ok(card.includes(run(`gIcon('${theory?'theory':practice?'practice':'recap'}')`)));
+   assert.ok(card.includes(run(`uiIcon('${theory?'theory':practice?'practice':'recap'}')`)));
    if(i>0){assert.ok(card.includes('disabled aria-disabled="true"'));assert.ok(card.includes('Сначала пройди предыдущий раздел'));}
   }
   run(`P.grammar[grammarKey(COURSE.grammar[0],COURSE.grammar[0].sections[0].check)]={correct:1,total:3};`);
