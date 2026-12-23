@@ -4,7 +4,7 @@
     python tools/channel_draft.py show 01.03 [02 …]     # показать пост (или всю тему) в виде черновика
     python tools/channel_draft.py check [01 02 …]       # проверить слова, повторы и полноту тем
     python tools/channel_draft.py cover                 # что из программы сайта ещё не встретилось
-    python tools/channel_draft.py pictures              # слова без рисунка: имя файла и перевод
+    python tools/channel_draft.py pictures [01 02 …]    # слова без рисунка: пост, имя файла, слово, перевод, пример
 
 Черновик. Тема начинается строкой «=== номер | название | чему научитесь», пост — «--- 01.03 kind | Заголовок».
 Дальше, пока не начнутся блоки, могут идти строки «skills: …» (навыки сайта из skills.yaml), «unlocks: …»
@@ -442,15 +442,15 @@ def check(modules: list[dict], wanted: set[int]) -> list[str]:
 EARLIER = {"señalar", "la rebanada", "el capítulo"}   # введены в A2 канала
 
 
-def pictures(modules: list[dict]) -> None:
+def pictures(modules: list[dict], wanted: set[int]) -> None:
     from espanol import cards
 
     for module in modules:
-        for post in module["posts"]:
+        for post in module["posts"] if module["n"] in wanted else ():
             for w in post["vocab"]:
                 if not cards.picture(w["es"], w["ru"]):
                     name = cards._ascii_slug(w["es"].lower().replace("ñ", "ny"))
-                    print(f"{post['id']}\t{name}.png\t{w['es']}\t{w['ru']}")
+                    print(post["id"], f"{name}.png", w["es"], w["ru"], w["example"], sep="\t")
 
 
 def main(args: list[str]) -> int:
@@ -475,10 +475,10 @@ def main(args: list[str]) -> int:
                 if post["id"] in rest or f"{module['n']:02}" in rest:
                     print(dump(post, site))
         return 0
-    if command == "pictures":
-        pictures(modules)
-        return 0
     wanted = {int(x) for x in rest} or {m["n"] for m in modules}
+    if command == "pictures":
+        pictures(modules, wanted)
+        return 0
     if command == "cover":
         wanted = set(range(1, SITE_LAST - SITE_FIRST + 2))
     found = check(modules, wanted)
