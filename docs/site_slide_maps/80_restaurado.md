@@ -116,7 +116,7 @@
 | 31 | C: выбор | Hay que pintar un techo muy alto. → Un andamio y una brocha. | — |
 | 32 | C: выбор | Quieres tirar una pared sin que te pongan una multa. → La licencia de obras. | — |
 | 33 | C: выбор | Se ha caído el café en la mesa. → Un trapo. | — |
-| 34 | I: ввод | Es un suelo blando que calienta los pies y esconde de todo:… → moqueta | — |
+| 34 | I: ввод | Cubre todo el suelo, de pared a pared, y esconde de todo: l… → moqueta | — |
 | 35 | I: ввод | Piedra blanca, muy cara, de estatuas y escaleras: el ___. → mármol | — |
 | 36 | C~: выбор на слух | на слух «Con una brocha gorda y mucha seguridad …» → Толстой кистью и с большой уверенностью… | — |
 | 37 | C~: выбор на слух | на слух «Contó los azulejos del baño: ciento doc…» → Он пересчитал плитки в ванной: сто двен… | — |
@@ -331,7 +331,7 @@
 | 32 | C: выбор | Hay una mancha en el techo, cada día más grande. → El agua se filtra. | — |
 | 33 | C: выбор | Un coche no pasa por la calle, y el Ayuntamiento hace algo. → La van a ensanchar. | — |
 | 34 | I: ввод | Una lavadora con un solo botón es de fácil ___. → manejo | — |
-| 35 | I: ввод | Por ahí se va el agua de la ducha y se pierden los anillos:… → rejilla | — |
+| 35 | I: ввод | Deja pasar el agua de la ducha, pero también los anillos: l… → rejilla | — |
 | 36 | C~: выбор на слух | на слух «El secreto se filtró antes que el agua:…» → Тайна просочилась раньше воды: внизу уж… | — |
 | 37 | C~: выбор на слух | на слух «Pidió ampliar las vacaciones, y le ampl…» → Он попросил продлить отпуск, а ему расш… | — |
 | 38 | I~: диктант | на слух «Se le cayó la llave por la rejilla, y l…» → rejilla | — |
@@ -570,7 +570,7 @@
 | 5 | C: выбор | ¿Cuánto hay de más en la factura? → 150 €. | — |
 | 6 | C: выбор | ¿Qué le dices de los 90 €? → Mirar el mural no estaba en el presupue… | — |
 | 7 | C: выбор | La rejilla está en la factura, pero no en la ducha. → Falta la rejilla. | — |
-| 8 | I: ввод | Le pagaré el resto cuando ___ terminado. → esté | — |
+| 8 | I: ввод | Le pagaré el resto cuando (estar) ___ terminado. → esté | — |
 | 9 | I: ввод | Quedamos ___ que la pared sería blanca, no gris. → en | — |
 | 10 | I: ввод | Esto no ___ en el presupuesto. → estaba | — |
 | 11 | B: сборка | Quedamos en que el viaje estaba incluido. | — |
@@ -625,11 +625,11 @@
 | 6 | I: ввод | Las dos guitarras han sido (devolver) ___ por los vecinos, … → devueltas | — |
 | 7 | I: ввод | El discurso ha ___ cambiado a última hora. → sido | — |
 | 8 | I: ввод | El techo ya había sido (pintar) ___ cuando cayó el agua. → pintado | — |
-| 9 | I: ввод | Has trabajado catorce horas y no puedes ni hablar: estás he… → polvo | — |
+| 9 | I: ввод | Has trabajado catorce horas y estás hecho ___, como el que … → polvo | — |
 | 10 | I: ввод | Se ha roto el coche, llueve y, para ___, es lunes. → colmo | — |
 | 11 | H: ход разговора (ввод) | Daryna: Léamela usted, por favor. Me tiemblan las manos. → написать: Su título ha sido reconocido. | — |
 | 12 | H: ход разговора (письмо) | Daryna: Otra vez. Despacio. → ответить от себя; образец: Su título ha sido reconocido. ¡Enhorabu… | — |
-| 13 | H: ход разговора (письмо) | Daryna: Veintidós años restaurando telas. Desde hoy, segú… → ответить от себя; образец: La oferta del museo sigue en pie. ¿Qué … | — |
+| 13 | H: ход разговора (письмо) | Daryna: Dieciocho años en un museo. Cuatro, en un cajón d… → ответить от себя; образец: La oferta del museo sigue en pie. ¿Qué … | — |
 | 14 | H: ход разговора (письмо) | Daryna: Terminar la cortina. Yo he esperado cuatro años; … → ответить от себя; образец: Martín está detrás de la puerta. ¿Lo ce… | — |
 | 15 | HL: лента разговора | весь разговор «La carta, en voz alta»; Daryna: Ya lo sé. Lleva media hora removiendo una sopa qu… | — |
 | 16 | B: сборка | Uno se olvida de que el papel también pesa. | — |

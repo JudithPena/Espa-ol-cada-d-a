@@ -461,7 +461,7 @@ lessons:
           rule: none
           format: "una palabra"
           items:
-            - q: "Es un suelo blando que calienta los pies y esconde de todo: la ___."
+            - q: "Cubre todo el suelo, de pared a pared, y esconde de todo: la ___."
               a: moqueta
               explain: "La moqueta."
             - q: "Piedra blanca, muy cara, de estatuas y escaleras: el ___."
@@ -1516,7 +1516,7 @@ lessons:
             - q: "Una lavadora con un solo botón es de fácil ___."
               a: "manejo | uso"
               explain: "De fácil manejo."
-            - q: "Por ahí se va el agua de la ducha y se pierden los anillos: la ___."
+            - q: "Deja pasar el agua de la ducha, pero también los anillos: la ___."
               a: rejilla
               explain: "La rejilla."
       - choose:
@@ -1805,14 +1805,14 @@ lessons:
               a: sabe
               explain: "Uno → sabe."
       - write:
-          title: "Completa"
+          title: "¿«Se» o «uno»?"
           skill: uno_una_b2
           rule: uno_o_se
           format: "una palabra"
           items:
             - q: "Aquí no ___ puede aparcar ni con los ojos cerrados."
-              a: "se | uno"
-              explain: "Poder no lleva «se» → no se puede; con experiencia propia, «uno»."
+              a: se
+              explain: "Poder no lleva «se» → no se puede."
             - q: "Cuando ___ se enamora a los ochenta, no pierde el tiempo."
               a: "uno | una"
               explain: "Enamorarse ya tiene «se» → uno."
@@ -2492,6 +2492,7 @@ lessons:
       - pescador
       - segundos
       - nota
+      - estado
       - "dueño"
       - los
       - gritar
@@ -2691,7 +2692,7 @@ lessons:
               extra: [estaba]
             - es: "Según los vecinos, el gallo no ha sido encontrado."
               ru: "По словам соседей, петуха не нашли."
-              extra: [sida]
+              extra: [estado]
       - chat:
           id: periodista_80
           title: "Una llamada con prisa"
@@ -2755,7 +2756,7 @@ lessons:
     title: "Que no lo vea Paco"
     goal: "написать заметку для газеты о находке"
     version: 2
-    allow: ["Soria", "Paco", "Gijón", "Bruno", la, "máquina", de, coser, el, hallazgo, hallazgos, circo, circos, declarar, las, comillas, halladas, titular, "está", declarad, declarado]
+    allow: ["Soria", "Paco", "Gijón", "Bruno", la, "máquina", de, coser, el, hallazgo, hallazgos, circo, circos, declarar, las, comillas, halladas, clara, titular, "está", declarad, declarado]
     blocks:
       - "La nota de Mateo sale el lunes en la página once, al lado de los precios de las ovejas. Ahora te toca a ti: ha sido encontrado algo."
       - table:
@@ -2805,7 +2806,7 @@ lessons:
                 - label: "una voz"
                   re: "\\b(declarad\\w+|declaracion\\w*|dijo|ha dicho|dice\\w*|explic\\w+|contad\\w+|cont\\w+)\\b"
                 - label: "qué pasará"
-                  re: "\\b(sera|seran|(?!primera|madera|manera|escalera|cartera|nevera|fuera|cualquiera|carretera|era|eran)\\w+(ara|era|ira|aran|eran|iran)|va a|van a)\\b"
+                  re: "\\b(sera|seran|(?!(?:para|cara|clara|rara|compara|prepara|separa|repara|dispara|mascara|camara|era|eran|primera|tercera|entera|madera|manera|escalera|cartera|nevera|cafetera|pulsera|acera|bandera|carretera|frontera|fuera|cualquiera|quisiera|pudiera|tuviera|hubiera|soltera|verdadera|espera|esperan|mira|miran|tira|tiran|gira|giran|mentira|respira|retira|piedra)\\b)\\w+(ara|era|ira|aran|eran|iran|dra|dran)|va a|van a)\\b"
               sample: |
                 Hallada una máquina de coser dentro de un piano
                 Una máquina de coser ha sido hallada esta semana dentro de un piano, en un colegio de Soria. Fue descubierta por la profesora de música, que llevaba veinte años quejándose del sonido.
@@ -2838,6 +2839,7 @@ lessons:
     version: 2
     allow:
       - figuraba
+      - figura
       - el
       - mostrador
       - mostradores
@@ -2871,6 +2873,7 @@ lessons:
       - come
       - arreglado
       - pago
+      - estar
       - "está"
       - estaba
       - estaban
@@ -2886,6 +2889,7 @@ lessons:
       - es
       - son
       - media
+      - aparece
       - silencio
       - amable
       - "estaría"
@@ -2912,6 +2916,7 @@ lessons:
       - frase
       - "qué"
       - le
+      - entra
       - hacemos
       - sin
       - di
@@ -2997,14 +3002,14 @@ lessons:
           rule: antes_de_pagar
           format: "una palabra"
           items:
-            - q: "Le pagaré el resto cuando ___ terminado."
+            - q: "Le pagaré el resto cuando (estar) ___ terminado."
               a: "esté"
               explain: "Cuando + futuro → esté."
             - q: "Quedamos ___ que la pared sería blanca, no gris."
               a: en
               explain: "Quedar en que."
             - q: "Esto no ___ en el presupuesto."
-              a: "estaba | aparecía | figuraba | venía | entraba"
+              a: "estaba | está | aparecía | aparece | figuraba | figura | venía | viene | entraba | entra"
               explain: "No estaba en el presupuesto."
       - build:
           title: "Ordena la frase"
@@ -3248,6 +3253,7 @@ lessons:
       - tiene
       - al
       - comer
+      - como
       - estar
       - "está"
       - estaba
@@ -3291,6 +3297,7 @@ lessons:
       - dormido
       - roto
       - una
+      - "sofá"
       - igual
       - se
       - me
@@ -3308,16 +3315,15 @@ lessons:
       - oferta
       - cartero
       - trabajado
+      - "cajón"
       - id
       - lleva
       - va
       - reforma
       - encendida
-      - telas
       - "detrás"
       - tarta
       - daryna
-      - restaurando
       - todo
       - sido
       - sujeta
@@ -3380,7 +3386,7 @@ lessons:
           rule: none
           format: "una palabra"
           items:
-            - q: "Has trabajado catorce horas y no puedes ni hablar: estás hecho ___."
+            - q: "Has trabajado catorce horas y estás hecho ___, como el que hay debajo del sofá."
               a: polvo
               explain: "Estar hecho polvo."
             - q: "Se ha roto el coche, llueve y, para ___, es lunes."
@@ -3412,7 +3418,7 @@ lessons:
                     re: "\\b(enhorabuena|felicidades|felicit\\w+|me alegr\\w+|por fin)\\b"
                 sample: "Su título ha sido reconocido. ¡Enhorabuena, Daryna!"
                 sample_ru: "Ваш диплом признан. Поздравляю, Дарина!"
-            - say: "Veintidós años restaurando telas. Desde hoy, según los papeles, sé coser un botón. | Двадцать два года реставрирую ткани. С сегодняшнего дня, судя по бумагам, я умею пришить пуговицу."
+            - say: "Dieciocho años en un museo. Cuatro, en un cajón de Madrid. Desde hoy, según los papeles, sé coser un botón. | Восемнадцать лет в музее. Четыре — в мадридском ящике. С сегодняшнего дня, судя по бумагам, я умею пришить пуговицу."
               task: "Recuérdale que la oferta del museo sigue en pie y pregúntale qué va a hacer."
               compose:
                 format: ""
@@ -3674,7 +3680,7 @@ lessons:
                 sample_ru: "По смете было 2400. Откуда взялись ещё четыреста?"
             - say: "Trescientos, por mover la nevera. Y cien, por consejos. | Триста — за перенос холодильника. И сто — за советы."
               task: "La nevera la movió tu cuñado. Dilo como en un informe: «La nevera…»."
-              write: "La nevera fue movida por mi cuñado."
+              write: "La nevera fue movida por mi cuñado. | La nevera ha sido movida por mi cuñado."
               format: "La nevera + fue + participio + por"
               mistakes:
                 estaba: "Это действие, и известно, кто его выполнил: **fue** movida **por**."
