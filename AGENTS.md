@@ -1,6 +1,6 @@
 # Español cada día — инструкции для агентов
 
-Telegram-курс испанского с нуля до A2: канал **@espanol_cada_dia**, бот **@Eduardo_maestro_bot**, сайт
+Telegram-курс испанского с нуля до B1: канал **@espanol_cada_dia**, бот **@Eduardo_maestro_bot**, сайт
 espanolcadadia.pages.dev. Устройство проекта и команды — в `README.md`. Общаемся с автором по-русски.
 
 Это общий файл для всех агентов: Claude Code читает его через `CLAUDE.md`, Gemini — через `GEMINI.md`.
