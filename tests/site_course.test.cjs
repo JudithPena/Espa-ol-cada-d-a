@@ -316,6 +316,26 @@ test('Запись прогресса, схема 3: весь курс и вся
   if (process.env.PROGRESS_SIZE) console.log('запись прогресса, байт:', size, 'без сжатия:', Buffer.byteLength(JSON.stringify(full)));
 });
 
+test('Запись прогресса: хеши заданий у навыков — одной строкой, прежние записи и записи прежней вкладки читаются', () => {
+  const run = context(site);
+  const seen = ['1z141z3', 'v6s8j9', '1', 'zz', '1kdj3b7', 'abc12'], tag = Object.keys(site.skills)[0];
+  const skill = {s: 3, due: 20800, ok: 12, err: 3, n: 6, last: '2026-11-02', seen};
+  const packed = J(run, `pack(Object.assign(fresh(), {skills: {${tag}: ${JSON.stringify(skill)}}}))`);
+  const row = packed.skills[tag];
+  assert.equal(row.length, 7);
+  assert.equal(row[6].length, 36);
+  const read = list => J(run, `unpack(${JSON.stringify({...packed, skills: {[tag]: [...row.slice(0, 6), ...list]}})})`).skills[tag].seen;
+  assert.deepEqual(read([row[6]]), seen);
+  assert.deepEqual(read(seen), seen, 'прежний формат — хеши по одному');
+  assert.deepEqual(read(['1kdj3b8', row[6]]), ['1kdj3b8', ...seen], 'прежняя вкладка дописала свой хеш перед строкой');
+  for (const list of [[], ['v6s8j9'], ['a#1.1', 'b#2.2'], ['v6s8j9', 'saludos/vocab1#1.1'], ['0', 'zzzzzzz']]) {
+    const one = J(run, `unpack(pack(Object.assign(fresh(), {skills: {${tag}: ${JSON.stringify({...skill, seen: list})}}})))`).skills[tag].seen;
+    assert.deepEqual(one, list);
+  }
+  // Настоящие хеши движка: у ключей заданий курса они обратимы.
+  assert.ok(run(`LESSONS.slice(0, 400).every(L => { const h = [1, 2].map(n => keyHash(L.id + "#1." + n)); return unpackSeen(packSeen(h)).join() === h.join(); })`));
+});
+
 test('Запись прогресса, схема 3: чужие ключи, странные значения и открытая вкладка прежней версии ничего не теряют', () => {
   const run = context(site);
   const id = run('LESSONS[0].id'), es = run('LESSONS.find(L => L.words.length).words[0].es');
