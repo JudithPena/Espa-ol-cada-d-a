@@ -11,8 +11,8 @@
 
 ## Сейчас
 
-- Готово тем: **6 из 30**. Уроков B2: **129**, новых слов и выражений: **231**.
-- В работе: тема 74 — Si tuviéramos dinero.
+- Готово тем: **7 из 30**. Уроков B2: **152**, новых слов и выражений: **281**.
+- В работе: тема 75 — Color hueso.
 
 ## Темы
 
@@ -24,8 +24,8 @@
 | 71 | El retrato del comedor | imperfecto de subjuntivo: формы на `-ra` | 22 | 42 | ✅ готово |
 | 72 | Alguien que supiera de todo | `me gustaría que`; формы на `-se`; `sería mejor que` | 22 | 42 | ✅ готово |
 | 73 | Con tal de que firmen | `con tal de que`, `a menos que`, `siempre que`; `horas extra` | 22 | 35 | ✅ готово |
-| 74 | Si tuviéramos dinero | условие II типа; futuro perfecto для срока | — | — | ⏭ следующая |
-| 75 | Color hueso | место прилагательного; `hora punta`, `comida basura`, `anti-` | — | — | ⬜ не начата |
+| 74 | Si tuviéramos dinero | условие II типа; futuro perfecto для срока | 23 | 50 | ✅ готово |
+| 75 | Color hueso | место прилагательного; `hora punta`, `comida basura`, `anti-` | — | — | ⏭ следующая |
 | 76 | Como si fuera nuevo | `como si` + imperfecto de subjuntivo | — | — | ⬜ не начата |
 | 77 | Nada más amanecer | `nada más`, `de tanto`, `puestos a` + инфинитив | — | — | ⬜ не начата |
 | 78 | Fue Pilar quien contestó | выделение `fue… quien / donde / cuando` | — | — | ⬜ не начата |
@@ -82,3 +82,4 @@
 | 23.12.2026 | Тема 71 «El retrato del comedor»: 22 урока, 42 слова; проход в браузере 66/66 в трёх режимах. |
 | 23.12.2026 | Тема 72 «Alguien que supiera de todo»: 22 урока, 42 слова; проход в браузере 66/66 в трёх режимах. |
 | 23.12.2026 | Тема 73 «Con tal de que firmen» и контрольная точка 1: 22 урока, 35 слов; проход в браузере 66/66 в трёх режимах. |
+| 23.12.2026 | Тема 74 «Si tuviéramos dinero»: 23 урока, 50 слов; условие II типа, разговорное me lo compraba, futuro perfecto для срока |

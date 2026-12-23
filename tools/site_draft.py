@@ -819,7 +819,7 @@ def _se_twins() -> dict[str, str]:
 
 def with_se(question: str, answer: str) -> str:
     """Рядом с ответом на -ra принимается тот же ответ на -se: «vinieras | vinieses» — обе формы верны.
-    Только после que («Quisiera hablar» форму на -se не допускает) и не там, где просят именно -ra."""
+    Только после que и si («Quisiera hablar» форму на -se не допускает) и не там, где просят именно -ra."""
     if "-ra" in question or not answer:
         return answer
     alts, pairs = split(answer, "|"), dict(_se_twins())
@@ -829,7 +829,7 @@ def with_se(question: str, answer: str) -> str:
         whole = question.split("→")[-1].replace("___", a) if "___" in question else a
         for w in re.findall(r"\w+", a):
             twin = pairs.get(w)
-            if twin and re.search(rf"\bque\b[^.?!]*\b{w}\b", whole):
+            if twin and re.search(rf"\b(?:que|si)\b[^.?!]*\b{w}\b", whole, re.I):
                 extra = re.sub(rf"\b{w}\b", twin, a)
                 if extra not in alts:
                     alts.append(extra)
