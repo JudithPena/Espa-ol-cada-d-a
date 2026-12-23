@@ -1475,17 +1475,24 @@ html[data-theme=dark] :is([data-lesson-view],.result) { --stage:#13294f; }
 [data-lesson-view] .pbody { min-height:0; }
 [data-lesson-view] .pbody:focus-visible { outline-offset:-3px; }
 
-[data-lesson-view] .ptop .wrap { max-width:1180px; gap:8px; padding:8px 12px; }
-[data-lesson-view] .x { flex:none; width:44px; height:44px; margin:0; border-radius:50%; color:inherit; }
-[data-lesson-view] .ptop .bar { height:10px; margin-inline:4px; border-radius:9px; overflow:hidden; background:var(--sunken); }
-[data-lesson-view] .ptop .bar i { display:block; height:100%; border-radius:9px; background:var(--accent); }
-[data-lesson-view] .pcount { flex:none; display:inline-flex; align-items:center; gap:7px; min-height:44px; padding:0 6px; border:0; border-radius:12px; background:none; color:inherit; font:750 15px var(--body); font-variant-numeric:tabular-nums; white-space:nowrap; }
-[data-lesson-view] .pcount::after { content:""; width:7px; height:7px; margin-top:-4px; border:solid; border-width:0 2px 2px 0; transform:rotate(45deg); }
-[data-lesson-view] .ctx-open .pcount::after { margin-top:4px; transform:rotate(225deg); }
-[data-lesson-view] .ptop .pctx { display:none; padding-block:0 10px; font-size:15px; font-weight:700; line-height:1.4; }
+/* шапка: кнопки, название урока, счётчик; под ними цель и полоса прохождения */
+[data-lesson-view] .ptop .wrap { max-width:1128px; padding:12px 24px; }
+[data-lesson-view] .phead { gap:10px; }
+[data-lesson-view] .x { flex:none; width:44px; height:44px; margin:0; border-radius:50%; background:var(--l-key,var(--sunken)); color:inherit; }
+[data-lesson-view] .ptitle { flex:1; min-width:0; display:grid; grid-template-columns:minmax(0,auto) auto; justify-content:start; align-items:center; column-gap:10px; min-height:44px; padding:0 6px; border:0; border-radius:12px; background:none; color:inherit; text-align:left; font-family:var(--body); }
+[data-lesson-view] .ptitle small { grid-column:1 / -1; font-size:13px; font-weight:650; line-height:1.35; color:var(--l-soft,var(--muted)); font-variant-numeric:tabular-nums; }
+[data-lesson-view] .ptitle b { overflow:hidden; font-size:17px; font-weight:800; line-height:1.3; text-overflow:ellipsis; white-space:nowrap; }
+[data-lesson-view] .ctx-open .ptitle b { white-space:normal; }
+[data-lesson-view] button.ptitle::after { content:""; width:7px; height:7px; margin:-4px 4px 0; border:solid; border-width:0 2px 2px 0; transform:rotate(45deg); opacity:.7; }
+[data-lesson-view] .ctx-open button.ptitle::after { margin-top:4px; transform:rotate(225deg); }
+[data-lesson-view] .pcount { flex:none; padding:6px 13px; border-radius:99px; background:var(--l-key,var(--sunken)); color:var(--l-soft,var(--muted)); font:650 15px/1.4 var(--body); font-variant-numeric:tabular-nums; white-space:nowrap; }
+[data-lesson-view] .pcount b { color:var(--ink); font-weight:800; }
+[data-lesson-view] .ptop .pctx { display:none; padding-block:0 14px; font-size:15px; font-weight:500; line-height:1.45; }
 [data-lesson-view] .ctx-open .pctx { display:block; }
-[data-lesson-view] .pgoal { display:block; font-weight:500; }
+[data-lesson-view] .pctx b { color:var(--accent); font-weight:750; }
 [data-lesson-view] .ptop .presume { flex-wrap:wrap; gap:0 8px; padding-block:0 8px; font-size:15px; }
+[data-lesson-view] .ptop .bar { flex:none; height:6px; border-radius:0; overflow:hidden; background:var(--sunken); }
+[data-lesson-view] .ptop .bar i { display:block; min-width:14px; height:100%; border-radius:0 9px 9px 0; background:var(--accent); }
 
 [data-lesson-view] .kicker { display:block; font-size:15px; font-weight:750; line-height:1.4; letter-spacing:0; text-transform:none; color:var(--accent); }
 [data-lesson-view] .pbody h2 { font-size:clamp(22px,2.6vw,28px); line-height:1.25; text-wrap:balance; }
@@ -1677,14 +1684,19 @@ html[data-theme=dark] :is([data-lesson-view],.result) { --stage:#13294f; }
 @media (max-width:999px) {
   /* Синий фон самого плеера закрывает и вырез экрана, и оттягивание прокрутки сверху. */
   .player[data-lesson-view] { background:linear-gradient(var(--stage),var(--stage)) top/100% 45% no-repeat,var(--bg); }
-  [data-lesson-view] .ptop { background:var(--stage); color:#fff; }
-  [data-lesson-view] .ptop .bar { background:#ffffff33; }
-  [data-lesson-view] .ptop .bar i { background:var(--stage-key); }
+  [data-lesson-view] .ptop { --ink:#fff; --accent:var(--stage-key); --l-key:#ffffff1f; --l-soft:#c8d4ee; background:var(--stage); color:#fff; }
+  /* счётчик стоит в конце полосы: вся первая строка — для названия */
+  [data-lesson-view] .ptop { position:relative; padding-bottom:10px; }
+  [data-lesson-view] .ptop .phead { gap:6px; max-width:none; padding:8px 14px 6px; }
+  [data-lesson-view] .pcount { position:absolute; right:20px; bottom:3px; min-width:62px; padding:0; background:none; font-size:14px; text-align:right; }
+  [data-lesson-view] .ptop .pctx { padding-bottom:10px; }
+  [data-lesson-view] .ptop .bar { margin-inline:20px 92px; border-radius:9px; background:#ffffff2e; }
+  [data-lesson-view] .ptop .bar i { border-radius:9px; }
   [data-lesson-view] .ptop :focus-visible, [data-lesson-view] .prompt :focus-visible { outline-color:var(--stage-key); }
   [data-lesson-view] .ptop .linkbtn { color:var(--stage-key); }
   [data-lesson-view] .pbody { background:var(--bg); }
   [data-lesson-view] .pbody .wrap { display:flex; flex-direction:column; gap:0; max-width:none; min-height:100%; padding:0; }
-  [data-lesson-view] :is(.prompt,.answers), [data-lesson-view] .pfoot .wrap, [data-lesson-view] .ptop :is(.pctx,.presume), .result :is(.rtop,.rbody) { max-width:none; padding-inline:max(20px,calc(50% - 320px)); }
+  [data-lesson-view] :is(.prompt,.answers), [data-lesson-view] .pfoot .wrap, [data-lesson-view] .ptop .presume, [data-lesson-view] .ptop .pctx, .result :is(.rtop,.rbody) { max-width:none; padding-inline:max(20px,calc(50% - 320px)); }
   [data-lesson-view] .prompt, .result .rtop {
     --ink:#fff; --muted:#c8d4ee; --accent:var(--stage-key); --on-accent:#112c59; --accent-soft:#ffffff24; --line:#ffffff4d; --surface:#ffffff1c; --sunken:#ffffff1c;
     background:var(--stage); color:#fff; border-radius:0 0 32px 32px;
@@ -1742,6 +1754,11 @@ html[data-theme=dark] :is([data-lesson-view],.result) { --stage:#13294f; }
   [data-lesson-view] .btn { min-height:48px; }
 }
 
+@media (min-width:600px) and (max-width:999px) {   /* планшет: цель — ровно под названием */
+  [data-lesson-view] .ptop :is(.pctx,.presume) { padding-left:70px; }
+  [data-lesson-view] .ptop:has(.prev) :is(.pctx,.presume) { padding-left:120px; }
+}
+
 /* ---------- «Карточка»: компьютер */
 @media (min-width:1000px) {
   /* Карточка и подвал стоят вместе в середине окна. Под ними — запас на разбор ответа (::after), чтобы карточка
@@ -1749,9 +1766,13 @@ html[data-theme=dark] :is([data-lesson-view],.result) { --stage:#13294f; }
   .player[data-lesson-view] { display:flex; flex-direction:column; }
   [data-lesson-view] :is(.ptop,.pfoot) { flex:none; }
   [data-lesson-view] .pbody { flex:0 1 auto; margin-top:auto; padding:6px 24px; scrollbar-width:thin; scrollbar-gutter:stable both-edges; }
-  .player[data-lesson-view]::after { content:""; flex:0 9999 150px; min-height:0; margin-bottom:auto; }
+  .player[data-lesson-view]::after { content:""; flex:0 9999 220px; min-height:0; margin-bottom:auto; }
   .player[data-lesson-view]:has(> .pfoot)::after { flex-basis:64px; }
   .player[data-lesson-view]:is(:has(.pfoot .fb),[data-lesson-view=word],[data-lesson-view=theory],[data-lesson-view=intro],[data-lesson-view=chatlog])::after { flex-basis:12px; }
+  [data-lesson-view] .ptop { background:var(--l-surface); }
+  [data-lesson-view] .ptop :is(.pctx,.presume) { padding-left:84px; }
+  [data-lesson-view] .ptop:has(.prev) :is(.pctx,.presume) { padding-left:138px; }
+  [data-lesson-view] .ptitle b { font-size:19px; }
   [data-lesson-view] .ptop .bar { background:color-mix(in srgb,var(--line) 70%,var(--sunken)); }
   [data-lesson-view] .pbody .wrap {
     width:100%; max-width:760px; gap:26px; padding:36px 40px; border-radius:28px; background:var(--l-surface); box-shadow:0 10px 34px rgb(24 32 61 / .08);
@@ -7334,16 +7355,21 @@ function playerView() {
     if (st.srcOpen) S.state.srcOpen = true;   // повтор вопроса к источнику — с открытым источником
   }
   const L = S.kind === "lesson" ? LESSONS[S.li] : null;
-  // Шапка вместо титульного слайда: уровень, тема, номер и название урока, цель — одной-двумя строками.
-  // На первом шаге она раскрыта, дальше открывается нажатием на счётчик шагов.
-  const ctx = L ? `${esc(levelOf(S.li) || "")} · Тема ${topicNumber(L.unit)} · Урок ${lessonNumber(L)} · ${esc(L.title)}${L.goal ? `<span class="pgoal">🎯 ${esc(L.goal)}</span>` : ""}` : S.kind === "placement" ? `Тест · ${S.scope.level} · Тема ${topicNumber(LESSONS[st.li].unit)} · порог ${PASS * 100} %` : "Повторение";
+  // Шапка вместо титульного слайда: уровень, тема и номер, название урока, счётчик шагов и полоса прохождения.
+  // Цель раскрыта на первом шаге, дальше открывается нажатием на название. Списки испанских слов в скобках
+  // («Уборка (limpieza, planchar)») здесь не показываем: шапка видна во время заданий.
+  const brief = s => esc(s.replace(/\s*\([^()]*[a-záéíóúüñ][^()]*\)$/i, ""));
+  const [over, title] = L ? [`${esc(levelOf(S.li) || "")} · Тема ${topicNumber(L.unit)} · Урок ${lessonNumber(L)}`, brief(L.title)]
+    : S.kind === "placement" ? [`${S.scope.level} · Тема ${topicNumber(LESSONS[st.li].unit)} · порог ${PASS * 100} %`, "Проверка знаний"] : ["", "Повторение"];
   const total = S.steps.length, pct = Math.round(S.at / total * 100);
   const pilot = courseFolio();
   const resumeBar = S.resumed ? `<div class="wrap presume" role="status">Продолжаем с шага ${S.at + 1} из ${total}. <button class="linkbtn" data-restart-lesson>Начать сначала</button></div>` : "";
-  const open = S.at === 0;
+  const open = S.at === 0, heading = `${over ? `<small>${over}</small>` : ""}<b>${title}</b>`;
   return `<div class="player${pilot ? " course-folio" : ""}" data-lesson-view="${st.type}">
-    <div class="ptop${open ? " ctx-open" : ""}"><div class="wrap"><button class="x" data-quit aria-label="Выйти из урока">×</button>${prevIndex() >= 0 ? '<button class="x prev" data-prev aria-label="Назад">←</button>' : ""}<div class="bar"><i style="width:${pct}%"></i></div><button class="pcount" data-ctx aria-expanded="${open}" aria-controls="pctx" aria-label="Шаг ${S.at + 1} из ${total}. Тема и цель урока">${S.at + 1} из ${total}</button></div>
-      <div class="wrap pctx" id="pctx">${ctx}</div>${resumeBar}</div>
+    <div class="ptop${open ? " ctx-open" : ""}"><div class="wrap phead"><button class="x" data-quit aria-label="Выйти из урока">×</button>${prevIndex() >= 0 ? '<button class="x prev" data-prev aria-label="Назад">←</button>' : ""}
+        ${L?.goal ? `<button class="ptitle" data-ctx aria-expanded="${open}" aria-controls="pctx">${heading}</button>` : `<div class="ptitle">${heading}</div>`}
+        <span class="pcount" aria-label="Шаг ${S.at + 1} из ${total}"><b>${S.at + 1}</b> из ${total}</span></div>
+      ${L?.goal ? `<div class="wrap pctx" id="pctx"><b>Цель:</b> ${brief(L.goal)}</div>` : ""}${resumeBar}<div class="bar" aria-hidden="true"><i style="width:${pct}%"></i></div></div>
     <div class="pbody"${pilot ? ' tabindex="0" role="region" aria-label="Материал урока"' : ""}><div class="wrap">${stepBody(st)}</div></div>
     ${stepFoot(st)}${pilot ? `\n    <dialog class="folio-art-dialog" aria-label="Иллюстрация"><button type="button" class="btn ghost" data-folio-art-close autofocus>Закрыть</button><img alt="Иллюстрация"></dialog>` : ""}
   </div>`;
