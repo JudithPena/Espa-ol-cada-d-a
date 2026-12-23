@@ -11,8 +11,8 @@
 
 ## Сейчас
 
-- Готово тем: **19 из 30**. Уроков B2: **409**, новых слов и выражений: **815**.
-- В работе: тема 87 — Cuanto más subimos.
+- Готово тем: **20 из 30**. Уроков B2: **432**, новых слов и выражений: **871**.
+- В работе: тема 88 — Flechazo.
 
 ## Темы
 
@@ -37,8 +37,8 @@
 | 84 | Es un listo | `es listo — es un listo`; устойчивые сравнения | 21 | 40 | ✅ готово |
 | 85 | Por no haber avisado | сложный инфинитив: `por haber…`, `sin haber…` | 21 | 38 | ✅ готово |
 | 86 | Estamos quemados | `llega agotada`; `tengo ahorrados mil euros` | 21 | 35 | ✅ готово |
-| 87 | Cuanto más subimos | `cuanto más… más`, `a medida que`; `mientras` + subjuntivo | — | — | ⏭ следующая |
-| 88 | Flechazo | сильные сочетания и отрицания: `soltero empedernido`, `en absoluto` | — | — | ⬜ не начата |
+| 87 | Cuanto más subimos | `cuanto más… más`, `a medida que`; `mientras` + subjuntivo | 23 | 56 | ✅ готово |
+| 88 | Flechazo | сильные сочетания и отрицания: `soltero empedernido`, `en absoluto` | — | — | ⏭ следующая |
 | 89 | Si la carta hubiera llegado | условие III типа; `de haberlo sabido` | — | — | ⬜ не начата |
 | 90 | Apenas hubo amanecido | настоящее историческое; pretérito anterior (узнавание); `el frente — la frente` | — | — | ⬜ не начата |
 | 91 | Números rojos | десять значений `por`; артикль с числами и предлогами | — | — | ⬜ не начата |
@@ -95,3 +95,4 @@
 | 23.12.2026 | Тема 84 «Es un listo»: 21 урок, 40 слов; характер и прозвища, un listo / listo, un frío que…, сравнения, уличная речь для узнавания |
 | 23.12.2026 | Тема 85 «Por no haber avisado»: 21 урок, 38 слов; por haber…, siento haber / que hayas, упрёк ¡Haber avisado!, вызов скорой и рассказ врачу (код юнита desmayo: salud занят темой 20) |
 | 23.12.2026 | Тема 86 «Estamos quemados»: 21 урок, 35 слов; прилагательное при глаголе, tener / llevar / dejar + причастие, письмо тому, кто на пределе. |
+| 23.12.2026 | Тема 87 «Cuanto más subimos»: 23 урока, 56 слов; cuanto más… más, a medida que, mientras + subjuntivo, описание маршрута и подсказки по телефону. |
