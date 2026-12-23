@@ -137,7 +137,7 @@
 | 4 | C: выбор | Es el último día del mes: no me queda ni un ___. → duro | — |
 | 5 | C: выбор | ¿Quién ha metido el móvil en la sopa? —Ni ___. → idea | — |
 | 6 | C: выбор | Habla tan rápido que no entiendo ni ___. → jota | — |
-| 7 | I: ввод | En la playa no había ni un ___: solo una gaviota. (nadie) → alma | — |
+| 7 | I: ввод | En la playa no había ni un ___: solo una gaviota. (empieza … → alma | — |
 | 8 | I: ввод | ___ se oía ni una mosca. Hasta que habló mi tía. → No | — |
 | 9 | I: ввод | No me ha dicho ___ una palabra desde que gané al parchís. → ni | — |
 | 10 | I: ввод | Trabajó dos horas sin parar ni un ___. → minuto | — |
@@ -606,7 +606,7 @@
 | 4 | C: выбор | Salí de casa a las seis y no había ni ___. → un alma | — |
 | 5 | I: ввод | Me lo explicó tres veces en alemán y no entendí ni ___. → jota | — |
 | 6 | I: ввод | No nos importó lo ___ mínimo que se fuera la luz: teníamos … → más | — |
-| 7 | I: ввод | Se jubiló sin ___ un duro y con cuatro barcos. → ni | — |
+| 7 | I: ввод | Tiene cuatro barcos y dice que no le queda ___ un duro. → ni | — |
 | 8 | I: ввод | Se vieron, se cayeron las bolsas y se casaron: fue un ___. → flechazo | — |
 | 9 | I: ввод | (Pasar) ___ lo que pase, tú tienes llaves de mi casa. → Pase | — |
 | 10 | B: сборка | La cena de solteros fue un fracaso estrepitoso. | — |
@@ -679,8 +679,8 @@
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
 | 1 | T: text + cando + reading | Ocho temas, un verano, dieciséis tareas. El resultado dice adónde conviene volver. | — |
-| 2 | C: выбор | ¿Cómo ha sido el verano de Nuria? → Con mucho trabajo y poco sueño. | `mama_88` |
-| 3 | C: выбор | ¿Quiere vender el hotel? → Cada vez tiene menos prisa. | `mama_88` |
+| 2 | C: выбор | ¿Por qué dice Nuria que un huésped «era un listo»? → Buscaba la manera de no pagar. | `mama_88` |
+| 3 | C: выбор | ¿Qué sabe Nuria de la luz del segundo? → Nada: no sabe quién la enciende. | `mama_88` |
 | 4 | I~: диктант | на слух «Me alegró que vinieras sin avisar.» → Me alegró que vinieras sin avisar | — |
 | 5 | C~: выбор на слух | на слух «¡Lo bien que cocina y lo poco que frieg…» → Как же хорошо он готовит и как мало мое… | — |
 | 6 | C~: выбор на слух | на слух «Debe de ser rico: nunca paga él.» → Наверное, он богат: никогда не платит с… | — |

@@ -233,17 +233,17 @@ lessons:
           cards:
             - head: "casi todos"
               say: false
-              label: "detrás"
+              label: "detrás; delante, más fuerte"
               tone: blue
-              ex: ["un fracaso **estrepitoso** — оглушительный провал", "una lectora **empedernida** — заядлая читательница"]
+              ex: ["un fracaso **estrepitoso** — оглушительный провал", "un **estrepitoso** fracaso — то же самое, но эмоциональнее"]
             - head: "solo «craso»"
               say: false
-              label: delante
+              label: "siempre delante"
               tone: sun
               ex: ["un **craso** error — грубая ошибка", "Fue un **craso** error. — Это была грубая ошибка."]
       - more:
           title: "По-русски"
-          text: "Почти все стоят после существительного и согласуются с ним: _una lectora empedernida, dos éxitos rotundos_. Только _craso_ — всегда впереди: _craso error_."
+          text: "Обычно они стоят после существительного и согласуются с ним: _una lectora empedernida, dos éxitos rotundos_. Впереди звучат эмоциональнее: _un rotundo éxito, una flagrante injusticia_. А _craso_ бывает только впереди: _craso error_."
       - choose:
           title: "¿Con quién está casada?"
           skill: fuerte_b2
@@ -295,6 +295,7 @@ lessons:
               extra: [crasa]
             - es: "Mi abuelo es un bailarín empedernido."
               ru: "Мой дед — заядлый танцор."
+              alt: ["Mi abuelo es un empedernido bailarín."]
               extra: [empedernida]
       - choose:
           title: "Escucha y elige la traducción"
@@ -629,8 +630,8 @@ lessons:
           rule: ni_formas
           format: "una palabra"
           items:
-            - q: "En la playa no había ni un ___: solo una gaviota. (nadie)"
-              a: "alma | turista | bañista | perro"
+            - q: "En la playa no había ni un ___: solo una gaviota. (empieza por «a»)"
+              a: alma
               explain: "Sin gente → ni un alma."
             - q: "___ se oía ni una mosca. Hasta que habló mi tía."
               a: "No"
@@ -2961,7 +2962,7 @@ lessons:
                   - label: "una pregunta"
                     re: "\\b(que (quieres|te gustaria|es lo que|piensas|vas a|sientes)|como estas|quieres que|quieres (hablar|un consejo))\\b"
                   - label: "no decides por él"
-                    re: "^(?!.*\\b(tienes que|debes|deberias|dejal[oa]|dile ya|olvidal[oa]|llamal[oa]|yo que tu|ni se te ocurra)\\b)"
+                    re: "^(?!.*((^|\\b(?!no )\\w+ )tienes que\\b|\\b(debes(?! de\\b)|deberias|dejal[oa]|dile ya|olvidal[oa]|llamal[oa]|yo que tu|ni se te ocurra)\\b))"
                 sample: "Un poco, sí. Entiendo que estés nervioso. ¿Qué te gustaría que pasara mañana?"
                 sample_ru: "Немножко, да. Понимаю, что ты нервничаешь. Чего бы тебе хотелось от завтрашнего дня?"
             - say: "Que se riera. Pero no de mí. Bueno, un poco de mí. ¿Voy o no voy? | Чтобы она засмеялась. Но не надо мной. Ну, немножко надо мной. Идти или нет?"
@@ -2975,7 +2976,7 @@ lessons:
                   - label: "la decisión es suya"
                     re: "\\b(lo decides tu|tu decides|decidas lo que decidas|es cosa tuya|es tu (vida|decision)|tu sabras|como tu quieras)\\b"
                   - label: "no mandas"
-                    re: "^(?!.*\\b(tienes que|debes|deberias|dejal[oa]|dile ya|olvidal[oa]|llamal[oa]|yo que tu|ni se te ocurra)\\b)"
+                    re: "^(?!.*((^|\\b(?!no )\\w+ )tienes que\\b|\\b(debes(?! de\\b)|deberias|dejal[oa]|dile ya|olvidal[oa]|llamal[oa]|yo que tu|ni se te ocurra)\\b))"
                 sample: "Yo creo que ella también ha leído la hoja. Pero lo decides tú. Vayas o no, a las nueve te ayudo con las patatas."
                 sample_ru: "Я думаю, она тоже читала листок. Но решать тебе. Пойдёшь или нет, в девять я помогу тебе с картошкой."
             - say: "¿Y si le parece ridículo mi acento? | А если ей покажется смешным мой акцент?"
@@ -3225,7 +3226,7 @@ lessons:
                 - label: "la decisión es suya"
                   re: "\\b(decida lo que decida|lo decide usted|haga lo que haga|la decision es suya|usted decide|es su vida|solo lo sabe usted)\\b"
                 - label: "sin mandar"
-                  re: "^(?!.*\\b(tiene que|debe (casarse|dejar\\w*|esperar)|dejelo|casese|no se case)\\b)"
+                  re: "^(?!.*((^|\\b(?!no )\\w+ )tiene que\\b|\\b(debe (casarse|dejar\\w*|esperar)|dejelo|casese|no se case)\\b))"
               sample: |
                 Querida Elisa:
                 Me cuenta usted que lleva once días con Marcos y que a los dos les gusta el queso. Es una buena noticia: he visto matrimonios de cuarenta años que no tenían ni eso.
@@ -3459,7 +3460,6 @@ lessons:
       - significa
       - tijeras
       - mandar
-      - "jubiló"
       - para
       - entero
       - costumbre
@@ -3547,9 +3547,9 @@ lessons:
             - q: "No nos importó lo ___ mínimo que se fuera la luz: teníamos velas y queso."
               a: "más"
               explain: "Lo más mínimo."
-            - q: "Se jubiló sin ___ un duro y con cuatro barcos."
+            - q: "Tiene cuatro barcos y dice que no le queda ___ un duro."
               a: ni
-              explain: "Sin ni un duro."
+              explain: "No… ni un duro."
       - write:
           title: "Con amor y sin mandar"
           skill: [amor_b2, apoyar_b2]
@@ -3569,7 +3569,10 @@ lessons:
           items:
             - es: "La cena de solteros fue un fracaso estrepitoso."
               ru: "Ужин холостяков был оглушительным провалом."
-              alt: ["Fue un fracaso estrepitoso la cena de solteros."]
+              alt:
+                - "Fue un fracaso estrepitoso la cena de solteros."
+                - "La cena de solteros fue un estrepitoso fracaso."
+                - "Fue un estrepitoso fracaso la cena de solteros."
               extra: [estrepitosa]
             - es: "No queda ni un alma en el pueblo los lunes."
               ru: "По понедельникам в деревне не остаётся ни души."
@@ -3623,7 +3626,7 @@ lessons:
                   - label: "que lo decida él"
                     re: "\\b(que (lo decida|elija|hable|busque|decida) el|lo decid\\w+ el|es (cosa|asunto) suy[oa]|es su vida|diecisiete|preguntale|preguntarle|pregunta\\w*)\\b"
                   - label: "sin mandar"
-                    re: "^(?!.*\\b(ni se te ocurra|callate|dejalo ya|tienes que)\\b)"
+                    re: "^(?!.*((^|\\b(?!no )\\w+ )tienes que\\b|\\b(ni se te ocurra|callate|dejalo ya)\\b))"
                 sample: "¿Y si le preguntas antes a él? Tiene diecisiete años y otra cosa en la cabeza. Es su vida."
                 sample_ru: "А может, сначала спросишь его? Ему семнадцать, и в голове у него другое. Это его жизнь."
             - say: "¿Qué otra cosa? | Что другое?"
@@ -3822,7 +3825,7 @@ lessons:
                   - label: "una pregunta"
                     re: "\\b(que (quieres|te gustaria|pasaria|pasa si|crees|sabes|dira|cara|sentir\\w+)|como (crees|se sentir\\w+)|has (pensado|hablado)|y si|a ella)\\b"
                   - label: "sin decidir"
-                    re: "^(?!.*(\\b(tienes que|debes|deberias|dejal[oa]|dile ya|olvidal[oa]|llamal[oa]|yo que tu|ni se te ocurra)\\b|\\blocura\\b|\\bloco\\b))"
+                    re: "^(?!.*(((^|\\b(?!no )\\w+ )tienes que\\b|\\b(debes(?! de\\b)|deberias|dejal[oa]|dile ya|olvidal[oa]|llamal[oa]|yo que tu|ni se te ocurra)\\b)|\\blocura\\b|\\bloco\\b(?! por\\b)))"
                 sample: "Se nota que te importa mucho. ¿Cómo crees que se sentirá ella delante de cuarenta personas?"
                 sample_ru: "Видно, что тебе это очень важно. Как думаешь, каково ей будет перед сорока людьми?"
             - say: "Vaya. No lo había pensado. ¿Y tú qué harías? | Надо же. Об этом я не подумал. А ты бы что сделал?"
@@ -3896,8 +3899,8 @@ lessons:
                   re: "\\b(pase lo que pase|diga lo que diga|hagas lo que hagas|decidas lo que decidas|salga como salga|estoy aqui|aqui estoy|te espero)\\b"
                 - label: "sin contar lo de Laura"
                   re: "^(?!.*\\b(laura|ella (me|te|quiere|va)|te va a invitar)\\b)"
-              sample: "Raúl: Es normal que te tiemblen las piernas: a mí me tiemblan las tuyas. ¿Te acuerdas de la cápsula de café? Podías haberte callado y dijiste la verdad delante de todos. Eso no lo hace un cobarde. No sé cómo saldrá esto. No tengo ni idea, de verdad. Pero, pase lo que pase, a las dos hay lentejas y las pago yo. Respira. Y quítate el casco de la bici."
-              sample_ru: "Рауль! Это нормально, что у тебя дрожат ноги: у меня дрожат за тебя. Помнишь ту капсулу кофе? Ты мог промолчать, а сказал правду при всех. Трусы так не делают. Я не знаю, как всё обернётся. Правда, понятия не имею. Но что бы ни случилось, в два часа чечевица, и плачу я. Дыши. И сними велосипедный шлем."
+              sample: "Raúl: Es normal que te tiemblen las piernas: a mí me tiemblan las tuyas. ¿Te acuerdas de la cápsula de café? Podías haberte callado y dijiste la verdad. Eso no lo hace un cobarde. No sé cómo saldrá esto. No tengo ni idea, de verdad. Pero, pase lo que pase, a las dos hay lentejas y las pago yo. Respira. Y quítate el casco de la bici."
+              sample_ru: "Рауль! Это нормально, что у тебя дрожат ноги: у меня дрожат за тебя. Помнишь ту капсулу кофе? Ты мог промолчать, а сказал правду. Трусы так не делают. Я не знаю, как всё обернётся. Правда, понятия не имею. Но что бы ни случилось, в два часа чечевица, и плачу я. Дыши. И сними велосипедный шлем."
               simple: "Raúl: Entiendo que estés nervioso. Es normal. Yo también estaba así en mi primera cita. Tú eres una persona muy buena y muy divertida. El día del bosque ayudaste a todos y no te enfadaste. Eso es importante. No pienses demasiado y habla despacio. Pase lo que pase, yo estoy aquí. A las dos comemos juntos en el bar de abajo. ¡Mucha suerte, amigo!"
               simple_ru: "Рауль! Понимаю, что ты нервничаешь. Это нормально. Я на своём первом свидании был таким же. Ты очень хороший и очень весёлый человек. В тот день в лесу ты всем помогал и не злился. Это важно. Не думай слишком много и говори медленно. Что бы ни случилось, я рядом. В два обедаем вместе в баре внизу. Удачи, друг!"
       - recap:
@@ -4070,7 +4073,10 @@ lessons:
           items:
             - es: "Fue una injusticia flagrante quitarme el postre."
               ru: "Отобрать у меня десерт было вопиющей несправедливостью."
-              alt: ["Quitarme el postre fue una injusticia flagrante."]
+              alt:
+                - "Quitarme el postre fue una injusticia flagrante."
+                - "Fue una flagrante injusticia quitarme el postre."
+                - "Quitarme el postre fue una flagrante injusticia."
               extra: [flagrantes]
               skill: fuerte_b2
             - es: "No tiene ni idea de quién soy."
@@ -4129,16 +4135,17 @@ lessons:
       - dejado
       - tengo
       - tenido
-      - tiene
+      - sabe
       - saber
       - como
       - cuenta
-      - "sueño"
       - resultado
       - estaba
       - estaban
       - prisa
+      - tardado
       - que
+      - llamaba
       - completa
       - lo
       - plazo
@@ -4149,6 +4156,7 @@ lessons:
       - ser
       - haya
       - aparece
+      - era
       - luz
       - levantado
       - quedar
@@ -4158,10 +4166,10 @@ lessons:
       - significa
       - listo
       - rico
-      - vez
+      - desastre
       - inteligente
-      - aburrido
       - para
+      - entero
       - "traducción"
       - cocina
       - igual
@@ -4170,7 +4178,6 @@ lessons:
       - bien
       - hubieras
       - ascensor
-      - tranquilo
       - elige
       - ordena
       - frase
@@ -4178,8 +4185,8 @@ lessons:
       - "quedé"
       - quede
       - sin
+      - "huésped"
       - bondad
-      - trabajo
       - id
       - lleva
       - deber
@@ -4189,7 +4196,7 @@ lessons:
       - tarta
       - todo
       - siga
-      - sido
+      - "comía"
       - reclamar
       - elogio
       - hechas
@@ -4200,8 +4207,8 @@ lessons:
       - cuanta
       - "no"
       - volver
+      - "sabía"
       - siento
-      - corto
       - monte
     blocks:
       - "Ocho temas, un verano, dieciséis tareas. El resultado dice adónde conviene volver."
@@ -4209,6 +4216,8 @@ lessons:
           - "сказать о чувствах по поводу настоящего и прошлого: _me alegra que vengas, me alegró que vinieras_"
           - "восклицать и удивляться: _¡Lo bien que canta!, ¿Cómo es que…?_"
           - "строить догадки и вежливо жаловаться: _debe de ser, ¿tendría la bondad de…?_"
+          - "описать человека с иронией: _es un listo_"
+          - "пожалеть и упрекнуть: _siento haber tardado, ¡haber avisado!_"
           - "рассказать, в каком состоянии и что готово: _llega agotada, tengo hechas las camas_"
           - "связать одно с другим: _cuanto más…, más…; mientras haya luz_"
           - "усилить и отрицать: _craso error, ni idea, en absoluto_"
@@ -4216,23 +4225,25 @@ lessons:
           id: mama_88
           title: "Mamá, ya es septiembre"
           text: |
-            Mamá: ya es septiembre. Siento no haber escrito antes. ¡Qué de gente hemos tenido! Todo el verano he llegado a la cama vestida y me he levantado igual. Me alegró que llamaras el domingo, aunque me quedé dormida mientras hablabas.
+            Mamá: ya es septiembre. Siento no haber escrito antes. ¡Qué de gente hemos tenido! Todo el verano he llegado a la cama vestida y me he levantado igual. Un huésped era un listo: se comía el desayuno entero y luego lo llamaba «desastre» para no pagarlo. Me alegró que llamaras el domingo, aunque me quedé dormida mientras hablabas.
 
-            Tenemos reservadas doce habitaciones para octubre. Una guía vieja, una pared y cuatro ventanas nos bajaron a once personas del monte. Y en la cocina, por fin, ya no se quema nada. Me preguntas si voy a vender. Cuanto más lo pienso, menos prisa tengo. Mientras siga encendiéndose esa luz del segundo, no puedo irme sin saber quién la enciende.
+            Tenemos reservadas doce habitaciones para octubre. Una guía vieja, una pared y cuatro ventanas nos bajaron a once personas del monte. Y en la cocina, por fin, ya no se quema nada. Me preguntas si voy a vender. Cuanto más lo pienso, menos prisa tengo. Y no tengo ni idea de quién enciende esa luz del segundo. Mientras siga encendiéndose, no puedo irme.
           translation: |
-            Мама, уже сентябрь. Прости, что не писала раньше. Сколько же у нас было народу! Всё лето я падала в кровать одетой и вставала такой же. Я обрадовалась, что ты позвонила в воскресенье, хоть и уснула, пока ты говорила.
+            Мама, уже сентябрь. Прости, что не писала раньше. Сколько же у нас было народу! Всё лето я падала в кровать одетой и вставала такой же. Один гость был тот ещё умник: съедал весь завтрак, а потом называл его «кошмаром», чтобы не платить. Я обрадовалась, что ты позвонила в воскресенье, хоть и уснула, пока ты говорила.
 
-            На октябрь у нас забронировано двенадцать номеров. Старый путеводитель, одна стена и четыре окна спустили с горы одиннадцать человек. А на кухне наконец-то больше ничего не подгорает. Ты спрашиваешь, буду ли я продавать. Чем больше об этом думаю, тем меньше спешу. Пока на третьем этаже зажигается тот свет, я не могу уехать, не узнав, кто его зажигает.
+            На октябрь у нас забронировано двенадцать номеров. Старый путеводитель, одна стена и четыре окна спустили с горы одиннадцать человек. А на кухне наконец-то больше ничего не подгорает. Ты спрашиваешь, буду ли я продавать. Чем больше об этом думаю, тем меньше спешу. И я понятия не имею, кто зажигает тот свет на третьем этаже. Пока он зажигается, я не могу уехать.
       - choose:
           title: "¿Qué cuenta Nuria?"
           source: mama_88
           items:
-            - q: "¿Cómo ha sido el verano de Nuria?"
-              options: "Con mucho trabajo y poco sueño. | Tranquilo, aburrido y casi sin gente. | Corto."
-              explain: "Se acostaba vestida."
-            - q: "¿Quiere vender el hotel?"
-              options: "Cada vez tiene menos prisa. | Sí, en octubre. | Ya lo ha vendido."
-              explain: "«Cuanto más lo pienso, menos prisa tengo»."
+            - q: "¿Por qué dice Nuria que un huésped «era un listo»?"
+              options: "Buscaba la manera de no pagar. | Sabía muchos idiomas. | Era el más inteligente del hotel."
+              explain: "Es listo: inteligente. Es un listo: se aprovecha."
+              skill: es_un_b2
+            - q: "¿Qué sabe Nuria de la luz del segundo?"
+              options: "Nada: no sabe quién la enciende. | Que la enciende un huésped por la noche. | Que ya no se enciende."
+              explain: "«No tengo ni idea de quién…»."
+              skill: ni_idea_b2
       - write:
           title: "Escucha y escribe"
           free: true
