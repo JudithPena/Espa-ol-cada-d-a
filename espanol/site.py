@@ -63,7 +63,7 @@ ACADEMY_ART = (
     "mucho_gusto divertido hasta_manana llave salon lampara enfermo lejos cocinero nevera nervioso camarero "
     "responde cerca armario ingeniero libro verde azul movil pelo puerta escuchar novio profesor "
     # B2, темы 68–97: обложку добавляем вместе с темой
-    "piso dormitorio blanco senora trabajador escribe ocupado amarillo"
+    "piso dormitorio blanco senora trabajador escribe ocupado amarillo marido"
 ).split()
 ART_SLUGS = {
     "la casa": "casa", "el café": "cafe", "el taxi": "taxi", "el hotel": "hotel", "la música": "musica",

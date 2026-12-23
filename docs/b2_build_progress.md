@@ -11,8 +11,8 @@
 
 ## Сейчас
 
-- Готово тем: **8 из 30**. Уроков B2: **173**, новых слов и выражений: **329**.
-- В работе: тема 76 — Como si fuera nuevo.
+- Готово тем: **9 из 30**. Уроков B2: **196**, новых слов и выражений: **383**.
+- В работе: тема 77 — Nada más amanecer.
 
 ## Темы
 
@@ -26,8 +26,8 @@
 | 73 | Con tal de que firmen | `con tal de que`, `a menos que`, `siempre que`; `horas extra` | 22 | 35 | ✅ готово |
 | 74 | Si tuviéramos dinero | условие II типа; futuro perfecto для срока | 23 | 50 | ✅ готово |
 | 75 | Color hueso | место прилагательного; `hora punta`, `comida basura`, `anti-` | 21 | 48 | ✅ готово |
-| 76 | Como si fuera nuevo | `como si` + imperfecto de subjuntivo | — | — | ⏭ следующая |
-| 77 | Nada más amanecer | `nada más`, `de tanto`, `puestos a` + инфинитив | — | — | ⬜ не начата |
+| 76 | Como si fuera nuevo | `como si` + imperfecto de subjuntivo | 23 | 54 | ✅ готово |
+| 77 | Nada más amanecer | `nada más`, `de tanto`, `puestos a` + инфинитив | — | — | ⏭ следующая |
 | 78 | Fue Pilar quien contestó | выделение `fue… quien / donde / cuando` | — | — | ⬜ не начата |
 | 79 | Llevaba cuatro años esperando | `llevaba… esperando`, `hacía… que`; запятые в `que`-придаточных | — | — | ⬜ не начата |
 | 80 | Ha sido restaurado | пассив с `ser` во всех временах; `uno / una` | — | — | ⬜ не начата |
@@ -84,3 +84,4 @@
 | 23.12.2026 | Тема 73 «Con tal de que firmen» и контрольная точка 1: 22 урока, 35 слов; проход в браузере 66/66 в трёх режимах. |
 | 23.12.2026 | Тема 74 «Si tuviéramos dinero»: 23 урока, 50 слов; условие II типа, разговорное me lo compraba, futuro perfecto для срока |
 | 23.12.2026 | Тема 75 «Color hueso»: 21 урок, 48 слов (8 — только узнавать); место прилагательного, слова-пары и anti-, оттенки |
+| 23.12.2026 | Тема 76 «Como si fuera nuevo»: 23 урока, 54 слова (3 — только узнавать); como si + -ra, como un / como, ткани, одежда по мерке |
