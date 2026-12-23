@@ -11,8 +11,8 @@
 
 ## Сейчас
 
-- Готово тем: **10 из 30**. Уроков B2: **219**, новых слов и выражений: **440**.
-- В работе: тема 78 — Fue Pilar quien contestó.
+- Готово тем: **11 из 30**. Уроков B2: **240**, новых слов и выражений: **483**.
+- В работе: тема 79 — Llevaba cuatro años esperando.
 
 ## Темы
 
@@ -28,8 +28,8 @@
 | 75 | Color hueso | место прилагательного; `hora punta`, `comida basura`, `anti-` | 21 | 48 | ✅ готово |
 | 76 | Como si fuera nuevo | `como si` + imperfecto de subjuntivo | 23 | 54 | ✅ готово |
 | 77 | Nada más amanecer | `nada más`, `de tanto`, `puestos a` + инфинитив | 23 | 57 | ✅ готово |
-| 78 | Fue Pilar quien contestó | выделение `fue… quien / donde / cuando` | — | — | ⏭ следующая |
-| 79 | Llevaba cuatro años esperando | `llevaba… esperando`, `hacía… que`; запятые в `que`-придаточных | — | — | ⬜ не начата |
+| 78 | Fue Pilar quien contestó | выделение `fue… quien / donde / cuando` | 21 | 43 | ✅ готово |
+| 79 | Llevaba cuatro años esperando | `llevaba… esperando`, `hacía… que`; запятые в `que`-придаточных | — | — | ⏭ следующая |
 | 80 | Ha sido restaurado | пассив с `ser` во всех временах; `uno / una` | — | — | ⬜ не начата |
 | 81 | Que empiece la fiesta | согласование subjuntivo с прошедшим | — | — | ⬜ не начата |
 | 82 | ¡Qué de gente! | `¡Qué de gente!`, `¿Cómo es que…?`; `mogollón de`, `de miedo` | — | — | ⬜ не начата |
@@ -86,3 +86,4 @@
 | 23.12.2026 | Тема 75 «Color hueso»: 21 урок, 48 слов (8 — только узнавать); место прилагательного, слова-пары и anti-, оттенки |
 | 23.12.2026 | Тема 76 «Como si fuera nuevo»: 23 урока, 54 слова (3 — только узнавать); como si + -ra, como un / como, ткани, одежда по мерке |
 | 23.12.2026 | Тема 77 «Nada más amanecer»: 23 урока, 57 слов (2 — только узнавать); nada más / de tanto / puestos a / de + инфинитив, огород, рынок, кухня |
+| 23.12.2026 | Тема 78 «Fue Pilar quien contestó»: 21 урок, 43 слова (8 — только узнавать); fue… quien / donde / cuando, повтор для усиления, почта и телефон |
