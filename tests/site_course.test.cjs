@@ -62,6 +62,7 @@ test('home card offers the same lesson as the course page and lists every open l
   const html = run('homeView()');
   assert.match(html, /data-lesson="3">Продолжить</);
   assert.match(run('courseView()'), /data-lesson="3">Продолжить</);
+  assert.ok(html.indexOf('home-levels') < html.indexOf('home-resume'), 'уровни стоят выше текущего урока');
   assert.deepEqual(Array.from(html.matchAll(/data-level="([^"]+)"/g), m => m[1]), JSON.parse(run('JSON.stringify(LEVELS.filter(l => levelStats(l).n && !levelStats(l).closed))')));
   for (const tab of ['grammar', 'books']) assert.ok(html.includes(`data-tab="${tab}"`));
 });

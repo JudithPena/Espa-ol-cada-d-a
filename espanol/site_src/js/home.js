@@ -45,7 +45,7 @@ function stepTitle(L) { return `${L.emoji} ${L.kindLabel}${L.words.length ? " ·
 const rowNote = L => L.goal ? esc(L.goal) : stepTitle(L);
 
 const LEVELS = ["A0", "A1", "A2", "B1", "B2", "C1"];   // C2 в курсе не будет (решение автора 13.11.2026)
-const LEVEL_NAMES = {A0: "Первые шаги", A1: "Повседневная жизнь", A2: "Свободнее по-испански", B1: "Уверенный разговор"};
+const LEVEL_NAMES = {A0: "Первые шаги", A1: "Повседневная жизнь", A2: "Свободнее по‑испански", B1: "Уверенный разговор"};
 const levelOf = i => COURSE.units.find(u => u.number === LESSONS[i].unit)?.level;
 function levelStats(lv) {
   const idx = LESSONS.map((L, i) => levelOf(i) === lv ? i : -1).filter(i => i >= 0);
@@ -66,28 +66,26 @@ function hereLesson() {
 const homePhoto = hour => `home-${hour < 5 || hour >= 22 ? "night" : hour < 11 ? "morning" : hour < 17 ? "day" : "evening"}`;
 /* Картина раздела с заголовком на карточке, как на главной. */
 const sectionCover = (art, card) => `<div class="scover"><img src="academy/${art}.webp" alt="" fetchpriority="high"><div class="scover-card">${card}</div></div>`;
-function homeHero() {
+/* Продолжение урока — одна строка под уровнями: сами уровни на главной важнее. */
+function homeResume() {
   const i = hereLesson(), L = LESSONS[i];
   if (!L) return "";
   const lv = levelOf(i), topics = COURSE.units.filter(u => u.level === lv && LESSONS.some(l => l.unit === u.number));
-  const ids = LESSONS.flatMap((l, k) => l.unit === L.unit ? [k] : []), stats = levelStats(lv);
-  const action = isOpen(i) ? `<button class="btn" data-lesson="${i}">${isDone(i) ? "Повторить" : stats.done ? "Продолжить" : "Начать урок"}</button>` : '<button class="btn" data-tab="course">Открыть курс</button>';
-  const done = ids.filter(isDone).length;
-  return `<img class="home-photo" src="academy/${homePhoto(new Date().getHours())}.webp" alt="" fetchpriority="high">
-    <section class="home-lesson" aria-label="Текущий урок"><p class="home-kicker">Курс ${lv}, тема ${topics.findIndex(u => u.number === L.unit) + 1} из ${topics.length}</p>
-      <h1>${esc(briefTitle(L))}</h1><p class="home-goal">${esc(L.goal || L.title)}</p>
-      <div class="home-progress"><progress max="${ids.length}" value="${done}" aria-label="Пройдено уроков темы"></progress><span>${done} из ${ids.length}</span></div>${action}</section>`;
+  const ids = LESSONS.flatMap((l, k) => l.unit === L.unit ? [k] : []);
+  const action = isOpen(i) ? `<button class="btn" data-lesson="${i}">${isDone(i) ? "Повторить" : levelStats(lv).done ? "Продолжить" : "Начать урок"}</button>` : '<button class="btn" data-tab="course">Открыть курс</button>';
+  return `<section class="home-resume" aria-label="Текущий урок"><p><small>${lv}, тема ${topics.findIndex(u => u.number === L.unit) + 1} · ${ids.filter(isDone).length} из ${ids.length}</small><b>${esc(briefTitle(L))}</b></p>${action}</section>`;
 }
-/* «Открытка»: картина времени суток во всю ширину, на ней карточка урока, ниже уровни и остальные разделы. */
+/* «Открытка»: картина времени суток во всю ширину, на ней уровни курса, ниже текущий урок и остальные разделы. */
 function homeView() {
   const stats = LEVELS.map(lv => ({lv, ...levelStats(lv)})), ready = stats.filter(s => s.n && !s.closed), soon = stats.filter(s => !ready.includes(s));
   const level = ({lv, n, done}) => `<li><button data-level="${lv}"><img src="academy/${LEVEL_NAMES[lv] ? lv : "A2"}-card.webp" alt="" data-pic="${lv}"><span class="home-level"><b>${lv}</b><strong>${LEVEL_NAMES[lv] || ""}</strong>
     <small>${done} из ${n}<span class="gsr"> ${plural(n, "урока", "уроков", "уроков")}</span></small><progress max="${n}" value="${done}" aria-hidden="true"></progress></span></button></li>`;
   const door = (tab, title, text, art) => `<li><button class="home-door" data-tab="${tab}"><span><b>${title}</b><small>${text}</small></span>${art}</button></li>`;
   const grammar = COURSE.grammar || [], videos = COURSE.videos;
-  return `<div class="home">${homeHero()}
-    <section><h2>Курс по уровням</h2><ul class="home-levels">${ready.map(level).join("")}</ul>${soon.length ? `<p class="home-soon">Скоро: ${soon.map(s => s.lv).join(", ")}</p>` : ""}</section>
-    <section><h2>Ещё в школе</h2><ul class="home-doors">
+  return `<div class="home"><img class="home-photo" src="academy/${homePhoto(new Date().getHours())}.webp" alt="" fetchpriority="high">
+    <section class="home-course"><div class="home-head"><h1>Курс по уровням</h1>${soon.length ? `<p class="home-soon">Скоро: ${soon.map(s => s.lv).join(", ")}</p>` : ""}</div><ul class="home-levels">${ready.map(level).join("")}</ul></section>
+    ${homeResume()}
+    <section><h2>Больше испанского</h2><ul class="home-doors">
       ${door("grammar", "Грамматика", `${grammar.filter(gUnitComplete).length} из ${grammar.length} ${plural(grammar.length, "урока", "уроков", "уроков")}`, '<span class="home-tiles" aria-hidden="true"></span>')}
       ${door("books", "Разбор книг", "С переводом и объяснениями", '<img class="home-covers" src="academy/books.webp" alt="">')}
       ${videos.length ? door("videos", "Разбор видео", videos.some(v => v.interactive) ? "С живыми субтитрами" : `${videos.length} ${plural(videos.length, "разбор", "разбора", "разборов")} с переводом`, `<span class="home-round" aria-hidden="true">${uiIcon("video")}</span>`) : ""}
