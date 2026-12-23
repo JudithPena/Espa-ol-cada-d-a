@@ -11,8 +11,8 @@
 
 ## Сейчас
 
-- Готово тем: **24 из 30**. Уроков B2: **519**, новых слов и выражений: **1037**.
-- В работе: тема 92 — El pueblo se vacía.
+- Готово тем: **25 из 30**. Уроков B2: **539**, новых слов и выражений: **1068**.
+- В работе: тема 93 — El valle opina.
 
 ## Темы
 
@@ -42,8 +42,8 @@
 | 89 | Si la carta hubiera llegado | условие III типа; `de haberlo sabido` | 21 | 39 | ✅ готово |
 | 90 | Apenas hubo amanecido | настоящее историческое; pretérito anterior (узнавание); `el frente — la frente` | 23 | 60 | ✅ готово |
 | 91 | Números rojos | десять значений `por`; артикль с числами и предлогами | 20 | 31 | ✅ готово |
-| 92 | El pueblo se vacía | тенденции: `viene creciendo`; `el hecho de que`, `no porque…` | — | — | ⏭ следующая |
-| 93 | El valle opina | связки спора; `de` + инфинитив как условие; `-dad`, `-izar` | — | — | ⬜ не начата |
+| 92 | El pueblo se vacía | тенденции: `viene creciendo`; `el hecho de que`, `no porque…` | 20 | 31 | ✅ готово |
+| 93 | El valle opina | связки спора; `de` + инфинитив как условие; `-dad`, `-izar` | — | — | ⏭ следующая |
 | 94 | Si hubiera estudiado antes | смешанное условие; обзор трёх типов | — | — | ⬜ не начата |
 | 95 | Hacerse viral | полное согласование времён; пассив новостей; артикль в заголовках | — | — | ⬜ не начата |
 | 96 | Como si nada hubiera pasado | `como si` + pluscuamperfecto; повтор всего уровня | — | — | ⬜ не начата |
@@ -100,3 +100,4 @@
 | 23.12.2026 | Тема 89 «Si la carta hubiera llegado»: 21 урок, 39 слов; письма Аделы, признание Пилар, условие III типа, ojalá + hubiera, de haberlo sabido |
 | 23.12.2026 | Тема 90 «Apenas hubo amanecido»: 23 урока, 60 слов; историческое настоящее, книжное apenas hubo и haber de, пары el orden — la orden, расспросить свидетеля |
 | 23.12.2026 | Тема 91 «Números rojos»: 20 уроков, 31 слово; десять значений por, артикль с числами и датами, слова о деньгах и банке; письмо-отчёт и сделка в банке |
+| 23.12.2026 | Тема 92 «El pueblo se vacía»: 20 уроков, 31 слово; va llegando / viene creciendo / sigue siendo, el hecho de que + subjuntivo, no porque… sino porque; три версии одного лета, текст о месте с цифрами |
