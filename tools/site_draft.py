@@ -523,7 +523,7 @@ class Draft:
         elif word == "text":
             L.blocks.append({"text": {"id": get(0), **({"slide": "new"} if get(1) == "new" else {}), "text": " ".join(body)}})
         elif word in ("note", "tip", "rule"):
-            d = {"id": get(0), **({"slide": "new"} if get(1) == "new" else {}), "text": "\n".join(body)}
+            d = {"id": get(0), **({"slide": "new"} if get(1) == "new" else {}), "text": re.sub(r"\s*¶\s*", "\n", "\n".join(body))}
             L.blocks.append({word: d})
         elif word == "list":
             L.blocks.append({"list": list(body)})
