@@ -1,0 +1,3809 @@
+id: numeros_rojos
+number: 91
+level: B2
+title: "Números rojos"
+goals:
+  - "говорить о деньгах точно: _los gastos se han duplicado_, _tres mil y pico_"
+  - "выбрать нужное _por_: _por miedo, por noche, por Navidades, luchar por_"
+  - "договориться о деньгах и не отдать главного"
+
+# План B2, тема 91: десять значений por (B2-20), артикль с числами, датами и предлогами (B2-17), el capital — la capital (B2-28). 13–22 октября: отель был полон, и именно поэтому денег нет. Бесплатный завтрак, банк, поручительство. Слова: счета, цены, банк, разговорное о деньгах.
+# Карта экранов: docs/site_slide_maps/91_numeros_rojos.md
+lessons:
+  - id: lleno
+    kind: dialogue
+    title: "Tres meses sin una cama libre"
+    goal: "понять, почему полный отель остался без денег"
+    version: 2
+    allow: [la, temporada, temporadas, brindar, el, "huésped", "huéspedes", estado, estamos, estar, estoy, "está", dar, doy]
+    vocab:
+      - "🟥 estar en números rojos [эста́р эн ну́мэрос ро́хос] — быть в минусе, в долгах {forms: [en números rojos, números rojos, estaba, estabais, estaban, estabas, estado, estamos, estando, estaría, estaríais, estaríamos, estarían, estarías, estoy, estuve, estuvieron, estuvimos, estuviste, estuvisteis, estuvo, está, estábamos, estáis, están, estás]} :: La empresa está en números rojos. — Компания в минусе."
+      - "🎈 y pico [и пи́ко] — с лишним, с хвостиком {forms: [pico]} :: Llegó a las diez y pico. — Он пришёл в одиннадцатом часу."
+      - "🪙 estar sin blanca [эста́р син бла́нка] — сидеть без гроша {forms: [sin blanca, blanca, estaba, estabais, estaban, estabas, estado, estamos, estando, estaría, estaríais, estaríamos, estarían, estarías, estoy, estuve, estuvieron, estuvimos, estuviste, estuvisteis, estuvo, está, estábamos, estáis, están, estás], reg: разговорное} :: Estoy sin blanca. — Я без гроша."
+      - "🎯 no dar una [но дар у́на] — всё мимо, сплошные промахи {forms: [no doy una, no da una, no daba una, no dio una], reg: разговорное} :: Hoy no doy una. — Сегодня у меня всё мимо."
+    blocks:
+      - "Martes, 13 de octubre. Ayer se fue el último autobús del verano. Valeria sube de la bodega con tres copas. Nuria no levanta la vista de los papeles."
+      - table:
+          title: "Antes de escuchar"
+          rows:
+            - ["la temporada", "сезон"]
+            - [brindar, "чокаться, поднимать тост"]
+            - ["el huésped", "гость, постоялец"]
+      - dialogue:
+          id: lleno_91
+          hidden: true
+          lines:
+            - "Valeria: Cuarenta habitaciones, tres meses y ni una cama libre. ¡Hay que brindar! | Сорок номеров, три месяца и ни одной свободной кровати. За это надо выпить!"
+            - "Nuria: Estamos en números rojos. | Мы в минусе."
+            - "Valeria: ¿Cómo? Pero si hemos llenado. | Как? Мы же всё заполнили."
+            - "Nuria: Por eso. | Поэтому и в минусе."
+            - "Valeria: No te sigo. | Не понимаю."
+            - "Nuria: Cada huésped nos ha costado cuatro euros. | Каждый гость обошёлся нам в четыре евро."
+            - "Valeria: ¿Y cuántos han venido? | А сколько их было?"
+            - "Nuria: Tres mil y pico. | Три тысячи с хвостиком."
+            - "Pilar: Pues menos mal que no vinieron más. | Хорошо ещё, что больше не приехало."
+      - choose:
+          title: "¿Qué has entendido?"
+          source: lleno_91
+          items:
+            - q: "¿Por qué quiere brindar Valeria?"
+              options: "El hotel ha estado lleno. | Es el cumpleaños de Pilar. | Por fin se ha ido el autobús."
+              explain: "«Ni una cama libre»."
+            - q: "¿Qué ha descubierto Nuria?"
+              options: "Han perdido dinero con cada huésped. | Los huéspedes se han ido sin pagar. | El autobús costó cuatro euros."
+              explain: "«Cada huésped nos ha costado cuatro euros»."
+            - q: "¿Qué quiere decir Pilar?"
+              options: "Con más huéspedes habrían perdido más. | Con más huéspedes habrían ganado mucho. | Los huéspedes no le caen bien."
+              explain: "Cada uno costaba cuatro euros."
+      - learn: ["estar en números rojos", "y pico", "estar sin blanca", "no dar una"]
+      - match:
+          title: "Relaciona las parejas"
+          free: true
+          rule: none
+          pairs:
+            - "estar en números rojos — быть в минусе, в долгах"
+            - "y pico — с лишним, с хвостиком"
+            - "estar sin blanca — сидеть без гроша"
+            - "no dar una — всё мимо, сплошные промахи"
+      - write:
+          title: "Escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - q: "Мой счёт в минусе с тех пор, как дочь открыла для себя лошадей. Mi cuenta está en ___ desde que mi hija descubrió los caballos."
+              a: "números rojos"
+              format: "2 palabras"
+              explain: "Mi cuenta está en números rojos desde que mi hija descubrió los caballos. — Мой счёт в минусе с тех пор, как дочь открыла для себя лошадей."
+            - q: "Ей уже двенадцать лет исполняется сорок с хвостиком. Cumple cuarenta ___ desde hace doce años."
+              a: "y pico"
+              format: "2 palabras"
+              explain: "Cumple cuarenta y pico desde hace doce años. — Ей уже двенадцать лет исполняется сорок с хвостиком."
+            - q: "В конце месяца я без гроша, зато сплю отлично: грабить меня некому. A fin de mes estoy ___, pero duermo muy bien: nadie quiere robarme."
+              a: "sin blanca"
+              format: "2 palabras"
+              explain: "A fin de mes estoy sin blanca, pero duermo muy bien: nadie quiere robarme. — В конце месяца я без гроша, зато сплю отлично: грабить меня некому."
+      - build:
+          title: "Ordena la frase"
+          free: true
+          skill: dinero_b2
+          rule: none
+          items:
+            - es: "La empresa está en números rojos este año."
+              ru: "Компания в этом году в минусе."
+              alt: ["Este año la empresa está en números rojos.", "La empresa este año está en números rojos."]
+              extra: [rojo]
+            - es: "Hoy no doy una y además llueve."
+              ru: "Сегодня у меня всё мимо, да ещё и дождь."
+              alt: ["Hoy no doy una y llueve además."]
+              extra: [ninguna]
+      - choose:
+          title: "Escucha y elige"
+          free: true
+          rule: none
+          items:
+            - say: "Cumple cuarenta y pico desde hace doce años."
+              options: "Ей уже двенадцать лет исполняется сорок с хвостиком. | Двенадцать лет назад ей исполнилось сорок. | Она празднует день рождения двенадцать раз в год."
+              explain: "Cumple cuarenta y pico desde hace doce años. — Ей уже двенадцать лет исполняется сорок с хвостиком."
+              noaudio:
+                q: "¿Qué significa «Cumple cuarenta y pico desde hace doce años»?"
+                options: "Ей уже двенадцать лет исполняется сорок с хвостиком. | Двенадцать лет назад ей исполнилось сорок. | Она празднует день рождения двенадцать раз в год."
+            - say: "A fin de mes estoy sin blanca, pero duermo muy bien: nadie quiere robarme."
+              options: "В конце месяца я без гроша, зато сплю отлично: грабить меня некому. | Меня ограбили, и теперь я без гроша. | Я плохо сплю, потому что боюсь грабителей."
+              explain: "A fin de mes estoy sin blanca, pero duermo muy bien: nadie quiere robarme. — В конце месяца я без гроша, зато сплю отлично: грабить меня некому."
+              noaudio:
+                q: "¿Qué significa «A fin de mes estoy sin blanca, pero duermo muy bien: nadie quiere robarme»?"
+                options: "В конце месяца я без гроша, зато сплю отлично: грабить меня некому. | Меня ограбили, и теперь я без гроша. | Я плохо сплю, потому что боюсь грабителей."
+      - recap:
+          phrase: "Menos mal que no vinieron más."
+
+  - id: por_uno
+    kind: grammar
+    title: "Por miedo, por noche, por Lavapiés"
+    goal: "выбрать «por» для причины, цены, замены, места и времени"
+    version: 2
+    allow: ["Lavapiés", "Navidades", croquetas, "lavapiés", la, "vergüenza", "vergüenzas", caja, cajas, paella, paellas, el, gorro, gorros, bingo, bingos, encima, daba, dieron, dio]
+    blocks:
+      - "Miércoles, 14 de octubre. En el cuaderno de Nuria la palabra «por» sale en cada línea, y nunca hace el mismo trabajo."
+      - table:
+          title: "Palabras de la lección"
+          rows:
+            - ["Lavapiés", "район Мадрида"]
+            - ["la vergüenza", "стыд"]
+            - ["la caja", "касса"]
+            - ["la paella", "паэлья"]
+            - ["el gorro", "шапка"]
+            - ["el bingo", "лото"]
+            - [encima, "вдобавок"]
+      - table:
+          id: por_causa
+          slide: new
+          title: "¿Por qué? ¿Por quién?"
+          rows:
+            - ["la razón", "No subió **por miedo**."]
+            - ["la persona que importa", "Lo hago **por ti**."]
+            - ["en lugar de otro", "Firma tú **por mí**."]
+      - more:
+          title: "По-русски"
+          text: "Причина без глагола: _por miedo_ — «из страха». Ради кого: _por ti_ — «ради тебя». Вместо кого: _por mí_ — «за меня»."
+      - table:
+          id: por_cantidad
+          slide: new
+          title: "¿Cuánto? ¿Dónde? ¿Cuándo?"
+          rows:
+            - ["el precio", "Lo vendió **por 200 €**."]
+            - ["el reparto", "30 € **por noche**, dos **por persona**."]
+            - ["el lugar, más o menos", "Vive **por Lavapiés**."]
+            - ["el tiempo, más o menos", "Viene **por Navidades**."]
+      - more:
+          title: "По-русски"
+          text: "Цена обмена: _por 200 €_. Распределение: _30 € por noche_ — «за ночь», _dos por persona_ — «по два на человека». Место и время приблизительно: _por Lavapiés_ — «где-то в Лавапьесе», _por Navidades_ — «под Рождество»."
+      - choose:
+          title: "¿Qué significa «por»?"
+          skill: por_valores_b2
+          rule: por_causa
+          items:
+            - q: "«El sábado trabajo yo por Mateo»."
+              options: "Yo, en su lugar. | Yo, cerca de él. | Yo, por miedo a él."
+              explain: "En lugar de otro."
+            - q: "«Aparcó por la estación»."
+              options: "Más o menos allí. | Exactamente en la puerta. | A causa de la estación."
+              explain: "El lugar, más o menos."
+            - q: "«Lo cambió por una bici»."
+              options: "Dio una cosa y recibió otra. | La bici tuvo la culpa. | Lo cambió encima de la bici."
+              explain: "Una cosa a cambio de otra."
+            - q: "«No preguntó por vergüenza»."
+              options: "Le daba vergüenza. | Quería saber qué es la vergüenza. | Preguntó en lugar de otra persona."
+              explain: "La razón."
+      - write:
+          title: "Completa con una frase de «por»"
+          skill: por_valores_b2
+          rule: por_causa
+          format: "dos palabras, con «por»"
+          items:
+            - q: "La habitación cuesta 50 € cada noche. → Cuesta 50 € ___."
+              a: "por noche"
+              explain: "El reparto → por noche."
+            - q: "No quiso subir porque tenía miedo. → No quiso subir ___."
+              a: "por miedo"
+              explain: "La razón → por miedo."
+            - q: "Yo no puedo firmar. ¿Firmas tú en mi lugar? → ¿Firmas tú ___?"
+              a: "por mí"
+              explain: "En lugar de mí → por mí."
+            - q: "Hay tres croquetas para cada persona. → Hay tres croquetas ___."
+              a: "por persona | por cabeza"
+              explain: "El reparto → por persona."
+            - q: "Se casan más o menos en Navidades. → Se casan ___."
+              a: "por Navidades"
+              explain: "El tiempo, más o menos → por Navidades."
+      - build:
+          title: "Ordena la frase"
+          skill: por_valores_b2
+          rule: por_causa
+          items:
+            - es: "Vendió el piano por el precio de un gorro."
+              ru: "Он продал пианино по цене шапки."
+              alt: ["Por el precio de un gorro vendió el piano."]
+              extra: [para]
+            - es: "Lo hago por ti y no por el dinero."
+              ru: "Я делаю это ради тебя, а не ради денег."
+              alt: ["Por ti lo hago y no por el dinero."]
+              extra: [para]
+      - choose:
+          title: "Escucha y elige la traducción"
+          skill: por_valores_b2
+          rule: por_causa
+          items:
+            - say: "Mi primo se ofreció a correr por mí, y encima me dieron la medalla."
+              options: "Двоюродный брат вызвался пробежать за меня, а медаль ещё и дали мне. | Двоюродный брат бежал рядом со мной и получил медаль. | Я побежал вместо брата, но медали мне не дали."
+              explain: "Mi primo se ofreció a correr por mí, y encima me dieron la medalla. — Двоюродный брат вызвался пробежать за меня, а медаль ещё и дали мне."
+              noaudio:
+                q: "¿Qué significa «Mi primo se ofreció a correr por mí, y encima me dieron la medalla»?"
+                options: "Двоюродный брат вызвался пробежать за меня, а медаль ещё и дали мне. | Двоюродный брат бежал рядом со мной и получил медаль. | Я побежал вместо брата, но медали мне не дали."
+            - say: "Cambiamos la tele por una paella, y nadie se ha arrepentido."
+              options: "Мы обменяли телевизор на паэлью, и никто не пожалел. | Мы смотрели телевизор и готовили паэлью. | Все пожалели, что отдали телевизор."
+              explain: "Cambiamos la tele por una paella, y nadie se ha arrepentido. — Мы обменяли телевизор на паэлью, и никто не пожалел."
+              noaudio:
+                q: "¿Qué significa «Cambiamos la tele por una paella, y nadie se ha arrepentido»?"
+                options: "Мы обменяли телевизор на паэлью, и никто не пожалел. | Мы смотрели телевизор и готовили паэлью. | Все пожалели, что отдали телевизор."
+      - compose:
+          title: "Cosas que hago por alguien"
+          skill: por_valores_b2
+          rule: none
+          items:
+            - q: "Escribe sobre una persona: qué haces por ella, qué no harías ni por mil euros y por dónde vive."
+              format: "20–60 palabras"
+              words: [13, 90]
+              sentences: 3
+              checks:
+                - label: "lo que haces por ella"
+                  re: "\\bpor (el|ella|ellos|ellas|ti|usted|mi \\w+)\\b"
+                - label: "ni por mil euros"
+                  re: "\\b(por (nada|mil|un millon|cien|todo el|dinero|ningun)|ni por)\\b"
+                - label: "por dónde vive"
+                  re: "\\bvive[ns]?( \\w+)? por\\b|\\bpor (el|la|los|las) (centro|barrio|estacion|mercado|playa|puerto|parque|norte|sur|afueras)\\b"
+              sample: "Por mi abuela aprendí a jugar al bingo. Los domingos canto por ella los números, porque ya no los ve. No cambiaría esas tardes ni por mil euros. Vive por el mercado y siempre gana ella."
+              sample_ru: "Ради бабушки я научился играть в лото. По воскресеньям я объявляю числа за неё, потому что она их уже не видит. Эти вечера я не променяю и на тысячу евро. Живёт она где-то у рынка, и выигрывает всегда она."
+      - recap:
+          phrase: "Lo hago por ti."
+
+  - id: vocab_numeros
+    kind: vocab
+    title: "La línea que duerme"
+    goal: "рассказать, что выросло, что упало и что стоит на месте"
+    version: 2
+    allow:
+      - solos
+      - adelante
+      - el
+      - "gráfico"
+      - "gráficos"
+      - los
+      - ingresos
+      - la
+      - pizarra
+      - pizarras
+      - conejo
+      - conejos
+      - huerto
+      - huertos
+      - disgusto
+      - disgustos
+      - "jardinería"
+      - "jardinerías"
+      - dentista
+      - dentistas
+      - "plástico"
+      - "plásticos"
+      - aumentar
+      - cifra
+      - cifras
+      - contabilidad
+      - contabilidades
+      - "lotería"
+      - "loterías"
+      - temporada
+      - "está"
+      - di
+      - aumentado
+    vocab:
+      - "📈 incrementarse [инкрэмэнта́рсэ] — увеличиваться, расти {forms: [se incrementa, se incrementó, se incrementaron, se han incrementado, incrementan]} :: Los precios se han incrementado. — Цены выросли."
+      - "🛗 elevarse [элеба́рсэ] — подниматься; составлять (о сумме) {forms: [se eleva, se elevan, se elevó, se elevaron]} :: La factura se eleva a mil euros. — Счёт составляет тысячу евро."
+      - "🐇 duplicarse [дуплика́рсэ] — удваиваться {forms: [se duplica, se duplicó, se duplican, se han duplicado, se duplicaron]} :: Las ventas se duplicaron. — Продажи удвоились."
+      - "🐌 estancarse [эстанка́рсэ] — застопориться {forms: [se estanca, se estancó, se ha estancado, estancado, estancada]} :: La obra se estancó en mayo. — Стройка застопорилась в мае."
+      - "🍕 redondear [рэдондэа́р] — округлять {forms: [redondea, redondeó, redondeamos, redondeando, redondean]} :: Vamos a redondear la cifra. — Давайте округлим цифру."
+      - "🌍 la magnitud [магниту́д] — масштаб, величина {forms: [magnitudes]} :: No vio la magnitud del problema. — Он не увидел масштаба проблемы."
+      - "💹 la rentabilidad [рэнтабилида́д] — рентабельность, доходность {forms: [rentabilidades]} :: Buscan más rentabilidad. — Они ищут большей доходности."
+    blocks:
+      - "Miércoles por la tarde. Mateo ha dibujado la temporada en la pizarra del comedor. Hay tres líneas y una mancha de tomate, que no significa nada."
+      - table:
+          title: "Antes de escuchar"
+          rows:
+            - ["el gráfico", "график"]
+            - ["los ingresos", "доходы"]
+            - ["la pizarra", "доска"]
+            - ["el conejo", "кролик"]
+            - ["el huerto", "огород"]
+            - ["el disgusto", "огорчение"]
+            - ["la jardinería", "садоводство"]
+            - ["el dentista", "стоматолог"]
+            - ["el plástico", "пластмасса"]
+            - [aumentar, "увеличиваться"]
+            - ["la cifra", "цифра"]
+            - ["la contabilidad", "бухгалтерия"]
+            - ["la lotería", "лотерея"]
+      - dialogue:
+          id: linea_91
+          lines:
+            - "Mateo: La azul son los ingresos. En agosto se duplican. | Синяя — это доходы. В августе они удваиваются."
+            - "Nuria: ¿Y la roja? | А красная?"
+            - "Mateo: Los gastos. También. | Расходы. Тоже."
+            - "Nuria: ¿Y esta, que ni sube ni baja? | А эта, которая ни вверх, ни вниз?"
+            - "Mateo: Lo que nos queda. Está estancada. | То, что нам остаётся. Она стоит на месте."
+            - "Ignacio: A mí me parece muerta. | По-моему, она умерла."
+            - "Mateo: Duerme. | Спит."
+            - "Nuria: ¿Y cuánto falta para que despierte? | И сколько ждать, пока проснётся?"
+            - "Mateo: Doce mil cuatrocientos euros. Redondeando, doce mil. | Двенадцать тысяч четыреста евро. Если округлить — двенадцать."
+            - "Nuria: En contabilidad no se redondea hacia lo que a uno le gusta. | В бухгалтерии не округляют в приятную сторону."
+      - choose:
+          title: "¿Qué has entendido?"
+          source: linea_91
+          items:
+            - q: "¿Qué pasó en agosto?"
+              options: "Entró el doble y se gastó el doble. | Entró el doble y no se gastó nada más. | No entró dinero y se gastó el doble."
+              explain: "Las dos líneas se duplicaron."
+            - q: "¿Por qué no le gusta a Nuria «doce mil»?"
+              options: "Faltan cuatrocientos euros. | Sobran cuatrocientos euros. | El número está mal escrito."
+              explain: "12 400 no son 12 000."
+      - learn: [incrementarse, elevarse, duplicarse, estancarse]
+      - match:
+          title: "Relaciona las parejas"
+          free: true
+          rule: none
+          pairs:
+            - "incrementarse — увеличиваться, расти"
+            - "elevarse — подниматься; составлять (о сумме)"
+            - "duplicarse — удваиваться"
+            - "estancarse — застопориться"
+      - write:
+          title: "Escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - q: "С возрастом моего терпения не прибавляется: я трачу его всё ещё до обеда. Mi paciencia no ___ con la edad: la gasto toda antes de comer."
+              a: "se incrementa"
+              format: "2 palabras"
+              explain: "Mi paciencia no se incrementa con la edad: la gasto toda antes de comer. — С возрастом моего терпения не прибавляется: я трачу его всё ещё до обеда."
+            - q: "Число двоюродных братьев выросло до тридцати, когда дядя выиграл в лотерею. El número de primos ___ a treinta cuando mi tío ganó la lotería."
+              a: "se elevó"
+              format: "2 palabras"
+              explain: "El número de primos se elevó a treinta cuando mi tío ganó la lotería. — Число двоюродных братьев выросло до тридцати, когда дядя выиграл в лотерею."
+            - q: "Я оставил двух кроликов одних на месяц, и они удвоились трижды. Dejé dos conejos solos un mes y ___ tres veces."
+              a: "se duplicaron"
+              format: "2 palabras"
+              explain: "Dejé dos conejos solos un mes y se duplicaron tres veces. — Я оставил двух кроликов одних на месяц, и они удвоились трижды."
+            - q: "Мой английский застрял на четвёртом уроке: «Где мой зонтик?» Mi inglés ___ en la lección cuatro: «¿Dónde está mi paraguas?»."
+              a: "se estancó"
+              format: "2 palabras"
+              explain: "Mi inglés se estancó en la lección cuatro: «¿Dónde está mi paraguas?». — Мой английский застрял на четвёртом уроке: «Где мой зонтик?»"
+      - learn: [redondear, "la magnitud", "la rentabilidad"]
+      - match:
+          title: "Relaciona las parejas"
+          free: true
+          rule: none
+          pairs: ["redondear — округлять", "la magnitud — масштаб, величина", "la rentabilidad — рентабельность, доходность"]
+      - write:
+          title: "Escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - q: "Официант округлил счёт — как всегда, в свою пользу. El camarero ___ la cuenta, siempre hacia su casa."
+              a: "redondeó"
+              format: "una palabra"
+              explain: "El camarero redondeó la cuenta, siempre hacia su casa. — Официант округлил счёт — как всегда, в свою пользу."
+            - q: "Я понял масштаб вечеринки, когда увидел на кухне лошадь. Entendí la ___ de la fiesta al ver un caballo en la cocina."
+              a: magnitud
+              format: "una palabra"
+              explain: "Entendí la magnitud de la fiesta al ver un caballo en la cocina. — Я понял масштаб вечеринки, когда увидел на кухне лошадь."
+            - q: "Рентабельность моего огорода: один помидор, и обошёлся он мне в тридцать евро. La ___ de mi huerto: un tomate, y me ha costado treinta euros."
+              a: rentabilidad
+              format: "una palabra"
+              explain: "La rentabilidad de mi huerto: un tomate, y me ha costado treinta euros. — Рентабельность моего огорода: один помидор, и обошёлся он мне в тридцать евро."
+      - choose:
+          title: "¿Qué ha pasado?"
+          free: true
+          skill: cuentas_b2
+          rule: none
+          items:
+            - q: "En enero éramos cinco en la clase de baile. En junio, diez."
+              options: "El grupo se ha duplicado. | El grupo se ha estancado. | El grupo se ha redondeado."
+              explain: "De cinco a diez: el doble."
+            - q: "Llevamos seis meses en la página doce del proyecto."
+              options: "El proyecto se ha estancado. | El proyecto se ha incrementado. | El proyecto se ha duplicado."
+              explain: "No va ni adelante ni atrás."
+            - q: "Son 19,80 €. «Déjelo en veinte»."
+              options: "Ha redondeado. | Ha duplicado la cuenta. | Ha bajado el precio."
+              explain: "De 19,80 a 20."
+      - write:
+          title: "La palabra exacta"
+          free: true
+          skill: cuentas_b2
+          rule: none
+          format: "dos palabras, con «se»"
+          items:
+            - q: "En agosto los gastos (duplicarse, pasado) ___: del comedor salían mil platos al día."
+              a: "se duplicaron"
+              explain: "Los gastos, en agosto → se duplicaron."
+            - q: "El precio total (elevarse, hoy) ___ a cien euros, sin contar el disgusto."
+              a: "se eleva"
+              explain: "El precio, hoy → se eleva."
+            - q: "Desde que hay ascensor, el número de visitas (incrementarse, hoy) ___ cada semana."
+              a: "se incrementa"
+              explain: "El número, cada semana → se incrementa."
+      - write:
+          title: "Escucha y escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - say: "Mi inglés se estancó en la lección cuatro: «¿Dónde está mi paraguas?»."
+              q: "Mi inglés ___ en la lección cuatro: «¿Dónde está mi paraguas?»."
+              a: "se estancó"
+              format: "2 palabras"
+              noaudio:
+                q: "Мой английский застрял на четвёртом уроке: «Где мой зонтик?» Mi inglés ___ en la lección cuatro: «¿Dónde está mi paraguas?»."
+                a: "se estancó"
+                format: "2 palabras"
+              explain: "Mi inglés se estancó en la lección cuatro: «¿Dónde está mi paraguas?». — Мой английский застрял на четвёртом уроке: «Где мой зонтик?»"
+            - say: "Entendí la magnitud de la fiesta al ver un caballo en la cocina."
+              q: "Entendí la ___ de la fiesta al ver un caballo en la cocina."
+              a: magnitud
+              format: "una palabra"
+              noaudio:
+                q: "Я понял масштаб вечеринки, когда увидел на кухне лошадь. Entendí la ___ de la fiesta al ver un caballo en la cocina."
+                a: magnitud
+                format: "una palabra"
+              explain: "Entendí la magnitud de la fiesta al ver un caballo en la cocina. — Я понял масштаб вечеринки, когда увидел на кухне лошадь."
+      - build:
+          title: "Ordena la frase"
+          free: true
+          rule: none
+          items:
+            - es: "La factura se eleva a mil euros."
+              ru: "Счёт составляет тысячу евро."
+            - es: "Las ventas se duplicaron."
+              ru: "Продажи удвоились."
+      - choose:
+          title: "Escucha y elige"
+          free: true
+          rule: none
+          items:
+            - say: "Mi inglés se estancó en la lección cuatro: «¿Dónde está mi paraguas?»."
+              options: "Мой английский застрял на четвёртом уроке: «Где мой зонтик?» | Я потерял зонтик на четвёртом уроке английского. | Мой английский стал лучше после четвёртого урока."
+              explain: "Mi inglés se estancó en la lección cuatro: «¿Dónde está mi paraguas?». — Мой английский застрял на четвёртом уроке: «Где мой зонтик?»"
+              noaudio:
+                q: "¿Qué significa «Mi inglés se estancó en la lección cuatro: «¿Dónde está mi paraguas?»»?"
+                options: "Мой английский застрял на четвёртом уроке: «Где мой зонтик?» | Я потерял зонтик на четвёртом уроке английского. | Мой английский стал лучше после четвёртого урока."
+            - say: "La rentabilidad de mi huerto: un tomate, y me ha costado treinta euros."
+              options: "Рентабельность моего огорода: один помидор, и обошёлся он мне в тридцать евро. | Мой огород приносит тридцать помидоров в год. | Помидоры с огорода я продаю по тридцать евро."
+              explain: "La rentabilidad de mi huerto: un tomate, y me ha costado treinta euros. — Рентабельность моего огорода: один помидор, и обошёлся он мне в тридцать евро."
+              noaudio:
+                q: "¿Qué significa «La rentabilidad de mi huerto: un tomate, y me ha costado treinta euros»?"
+                options: "Рентабельность моего огорода: один помидор, и обошёлся он мне в тридцать евро. | Мой огород приносит тридцать помидоров в год. | Помидоры с огорода я продаю по тридцать евро."
+      - compose:
+          title: "Tu gráfico"
+          free: true
+          skill: cuentas_b2
+          rule: none
+          items:
+            - q: "Dibuja con palabras algo de tu vida en los últimos cinco años: las visitas al dentista, los libros, las plantas vivas. Di qué ha subido, qué ha bajado y qué se ha estancado."
+              format: "25–70 palabras"
+              words: [16, 100]
+              sentences: 3
+              checks:
+                - label: "qué ha subido"
+                  re: "\\b(se (ha|han) (incrementado|duplicado|elevado)|se (incremento|duplico|elevo|incrementaron|duplicaron|elevaron)|ha subido|han subido|subio|subieron|ha crecido|han crecido|crecio|aument\\w+|ha aumentado)\\b"
+                - label: "qué ha bajado o se ha estancado"
+                  re: "\\b(estanc\\w+|ha bajado|han bajado|bajo|bajaron|disminu\\w+|se (ha|han) reducido|cayo|ha caido)\\b"
+                - label: "una cifra"
+                  re: "\\b(\\d+|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|doce|quince|veinte|cien|mil|ninguna|cero|doble|mitad)\\b"
+              sample: "En cinco años el número de plantas de mi balcón ha bajado de doce a una. Es de plástico. Las visitas de mi madre se han duplicado, porque quiere verla. Mi interés por la jardinería se ha estancado en «algún día»."
+              sample_ru: "За пять лет число растений у меня на балконе упало с двенадцати до одного. Оно пластмассовое. Мамины визиты участились вдвое: она хочет на него посмотреть. Мой интерес к садоводству застрял на «когда-нибудь»."
+      - recap:
+          phrase: "Duerme."
+
+  - id: informe
+    kind: reading
+    title: "Lleno y a oscuras"
+    goal: "прочитать отчёт и найти, где потерялись деньги"
+    version: 2
+    allow:
+      - modo
+      - cifras
+      - el
+      - informe
+      - informes
+      - los
+      - ingresos
+      - la
+      - "conclusión"
+      - conclusiones
+      - caldera
+      - calderas
+      - "crédito"
+      - "créditos"
+      - diferencia
+      - diferencias
+      - noche
+      - de
+      - hotel
+      - collar
+      - collares
+      - misterio
+      - misterios
+      - contable
+      - contables
+      - tabla
+      - tablas
+      - margen
+      - margenes
+      - "conversación"
+      - conversaciones
+      - cifra
+      - temporada
+      - "huésped"
+      - "huéspedes"
+      - dentista
+      - estuvieron
+    blocks:
+      - "Jueves, 15 de octubre. Nuria escribe el informe para el banco. Es contable: cuando algo le duele, lo pone en una tabla."
+      - table:
+          title: "Palabras del texto"
+          rows:
+            - ["el informe", "отчёт"]
+            - ["los ingresos", "доходы"]
+            - ["la conclusión", "вывод"]
+            - ["la caldera", "котёл"]
+            - ["el crédito", "кредит"]
+            - ["la diferencia", "разница"]
+            - ["la noche de hotel", "ночёвка"]
+            - ["el collar", "ошейник"]
+            - ["el misterio", "загадка"]
+            - ["el contable", "бухгалтер"]
+            - ["la tabla", "таблица"]
+            - ["el margen", "поле страницы"]
+            - ["la conversación", "беседа"]
+            - ["la cifra", "цифра"]
+      - reading:
+          id: informe_91
+          title: "Hotel Universo. Informe de la temporada"
+          text: |
+            **1. Los huéspedes.** Entre el 23 de junio y el 12 de octubre han dormido en el hotel 3 100 personas. En agosto estuvieron ocupadas las cuarenta habitaciones, por primera vez desde 1974. En septiembre las reservas bajaron un poco y luego se estancaron.
+
+            **2. Los ingresos.** Se elevan a 214 000 €: 168 000 por las habitaciones, 37 000 por el restaurante y 9 000 por el bar de la bodega. El precio medio ha sido de 50 € por noche.
+
+            **3. Los gastos.** Se elevan a 226 400 €. Los sueldos son el gasto mayor: 98 000. La comida ha costado 61 000, casi la mitad por los desayunos, que no se cobran. La luz y la caldera, 31 400. El crédito, 18 000. Los arreglos, otros 18 000: la caldera se paró cuatro veces, y el ascensor, siete.
+
+            **4. La diferencia.** Faltan 12 400 €. Dicho de otro modo: cada huésped nos ha costado cuatro euros. Cuantos más vinieron, más perdimos.
+
+            **5. Conclusión.** El hotel gusta. El hotel no gana. Para pasar el invierno hacen falta 40 000 €. No recomiendo cerrar. Recomiendo mirar los desayunos.
+
+            _En el margen, con otra letra:_ «Los desayunos no se tocan. P.»
+          translation: |
+            **1. Гости.** С 23 июня по 12 октября в отеле ночевали 3 100 человек. В августе были заняты все сорок номеров — впервые с 1974 года. В сентябре бронирований стало чуть меньше, а потом они замерли на одном уровне.
+
+            **2. Доходы.** Составляют 214 000 €: 168 000 за номера, 37 000 за ресторан и 9 000 за бар в погребе. Средняя цена — 50 € за ночь.
+
+            **3. Расходы.** Составляют 226 400 €. Самая большая статья — зарплаты: 98 000. Продукты обошлись в 61 000, почти половина ушла на завтраки, за которые денег не берут. Свет и котёл — 31 400. Кредит — 18 000. Ремонт — ещё 18 000: котёл останавливался четыре раза, а лифт — семь.
+
+            **4. Разница.** Не хватает 12 400 €. Иными словами, каждый гость обошёлся нам в четыре евро. Чем больше их приезжало, тем больше мы теряли.
+
+            **5. Вывод.** Отель нравится. Отель не зарабатывает. Чтобы пережить зиму, нужно 40 000 €. Закрываться не советую. Советую присмотреться к завтракам.
+
+            _На полях, другим почерком:_ «Завтраки не трогать. П.»
+      - choose:
+          title: "¿Qué has entendido?"
+          source: informe_91
+          items:
+            - q: "¿Qué pasó en agosto?"
+              options: "No quedó ni una habitación libre. | Se estancaron las reservas del mes. | El bar ganó más que el restaurante."
+              explain: "«Ocupadas las cuarenta habitaciones»."
+            - q: "¿Cuál es el gasto más grande?"
+              options: "El dinero de los empleados. | La comida del restaurante. | La luz y la caldera juntas."
+              explain: "«Los sueldos son el gasto mayor: 98 000»."
+            - q: "¿Por qué perdieron más con más gente?"
+              options: "Cada huésped gastaba más de lo que pagaba. | Los huéspedes de agosto no querían pagar. | En agosto las habitaciones eran más baratas."
+              explain: "Cuatro euros por huésped."
+            - q: "¿Quién ha escrito en el margen?"
+              options: "Pilar. | El banco. | Nuria."
+              explain: "Firma con una «P.» y manda."
+      - write:
+          title: "Con el informe"
+          free: true
+          skill: [cuentas_b2, por_valores_b2]
+          rule: none
+          format: "una palabra"
+          items:
+            - q: "Los ingresos se elevan ___ 214 000 €."
+              a: a
+              explain: "Elevarse a una cantidad."
+            - q: "La habitación ha costado 50 € ___ noche."
+              a: por
+              explain: "El reparto → por noche."
+      - build:
+          title: "Ordena la frase"
+          free: true
+          skill: cuentas_b2
+          rule: none
+          items:
+            - es: "Los gastos se elevan a doscientos mil euros."
+              ru: "Расходы составляют двести тысяч евро."
+              alt: ["Se elevan los gastos a doscientos mil euros."]
+              extra: [por]
+      - choose:
+          title: "Escucha y elige la traducción"
+          free: true
+          skill: [cuentas_b2, por_valores_b2]
+          rule: none
+          items:
+            - say: "Cobramos poco por la cama y nada por la conversación."
+              options: "За кровать мы берём мало, а за беседу — ничего. | За беседу мы берём больше, чем за кровать. | Мы ничего не берём за кровать, если гость молчит."
+              explain: "Cobramos poco por la cama y nada por la conversación. — За кровать мы берём мало, а за беседу — ничего."
+              noaudio:
+                q: "¿Qué significa «Cobramos poco por la cama y nada por la conversación»?"
+                options: "За кровать мы берём мало, а за беседу — ничего. | За беседу мы берём больше, чем за кровать. | Мы ничего не берём за кровать, если гость молчит."
+            - say: "La caldera se para cuatro veces por temporada, siempre en domingo."
+              options: "Котёл останавливается четыре раза за сезон, и всегда в воскресенье. | Котёл работает только по воскресеньям. | Котёл чинили четыре воскресенья подряд."
+              explain: "La caldera se para cuatro veces por temporada, siempre en domingo. — Котёл останавливается четыре раза за сезон, и всегда в воскресенье."
+              noaudio:
+                q: "¿Qué significa «La caldera se para cuatro veces por temporada, siempre en domingo»?"
+                options: "Котёл останавливается четыре раза за сезон, и всегда в воскресенье. | Котёл работает только по воскресеньям. | Котёл чинили четыре воскресенья подряд."
+      - compose:
+          title: "Una línea del informe"
+          free: true
+          skill: [cuentas_b2, por_valores_b2]
+          rule: none
+          items:
+            - q: "Escribe el punto 3 de tu propio informe: en qué se te fue el dinero el mes pasado. Con cifras y con una sorpresa."
+              format: "25–70 palabras"
+              words: [16, 100]
+              sentences: 3
+              checks:
+                - label: cifras
+                  re: "\\b(\\d[\\d .,]*|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|ciento|\\w*cientos|mil|millon|mitad|doble)\\b.*\\b(\\d[\\d .,]*|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|ciento|\\w*cientos|mil|millon|mitad|doble)\\b"
+                - label: "por, en o de"
+                  re: "\\b(por|en|se me (fue|fueron|han ido)|gast\\w+|cost\\w+|pagu\\w+)\\b"
+                - label: "se eleva a, el gasto mayor, faltan"
+                  re: "\\b(se eleva\\w*|se elevo|el gasto mayor|el mayor gasto|en total|faltan?|sobran?|casi la mitad|la mitad|me quedan?)\\b"
+              sample: "Mis gastos de septiembre se elevan a 940 €: 600 por el piso, 210 por la comida y 90 por el dentista. Los otros 40 son un misterio. He mirado los bolsillos, el banco y al perro. El perro lleva un collar nuevo."
+              sample_ru: "Мои расходы за сентябрь составили 940 €: 600 за квартиру, 210 за еду и 90 за стоматолога. Ещё 40 — загадка. Я проверил карманы, банк и пса. На псе новый ошейник."
+      - recap:
+          phrase: "Los desayunos no se tocan."
+
+  - id: repaso_uno
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · режим · в огне"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow:
+      - la
+      - el
+      - los
+      - a
+      - en
+      - con
+      - "así"
+      - suegra
+      - un
+      - daba
+      - al
+      - tomar
+      - solo
+      - "está"
+      - "tardó"
+      - su
+      - que
+      - naranja
+      - llamas
+      - aquel
+      - lo
+      - es
+      - media
+      - fue
+      - era
+      - por
+      - significa
+      - palabras
+      - costumbre
+      - "traducción"
+      - una
+      - "fútbol"
+      - elige
+      - ordena
+      - frase
+      - "qué"
+      - le
+      - lado
+      - "duró"
+      - cuarenta
+      - "no"
+      - "mínimo"
+      - corte
+      - del
+      - ramas
+    blocks:
+      - choose:
+          title: "Escucha y elige la traducción"
+          rule: none
+          items:
+            - say: "Nadie quería tomar el mando."
+              options: "Никто не хотел принимать командование. | Дверь замаскировали ветками. | Тот режим продержался почти сорок лет."
+              explain: "Nadie quería tomar el mando. — Никто не хотел принимать командование."
+              noaudio:
+                q: "¿Qué significa «Nadie quería tomar el mando»?"
+                options: "Никто не хотел принимать командование. | Дверь замаскировали ветками. | Тот режим продержался почти сорок лет."
+            - say: "No soporto la crueldad."
+              options: "Не выношу жестокости. | Допрос длился час. | Они жили рядом с казармой."
+              explain: "No soporto la crueldad. — Не выношу жестокости."
+              noaudio:
+                q: "¿Qué significa «No soporto la crueldad»?"
+                options: "Не выношу жестокости. | Допрос длился час. | Они жили рядом с казармой."
+      - write:
+          title: "Recuerda la palabra"
+          rule: none
+          items:
+            - q: "Машина в огне. El coche está ___."
+              a: "en llamas"
+              format: "2 palabras, empieza por «e…»"
+              explain: "El coche está en llamas. — Машина в огне."
+            - q: "Объединение заняло годы. La ___ tardó años."
+              a: "unificación"
+              format: "una palabra, empieza por «u…»"
+              explain: "La unificación tardó años. — Объединение заняло годы."
+            - q: "Футбол его нисколько не интересовал; по воскресеньям он плакал просто по привычке. No le interesaba lo más ___ el fútbol; solo lloraba los domingos por costumbre."
+              a: "mínimo"
+              format: "una palabra, empieza por «m…»"
+              explain: "No le interesaba lo más mínimo el fútbol; solo lloraba los domingos por costumbre. — Футбол его нисколько не интересовал; по воскресеньям он плакал просто по привычке."
+      - build:
+          title: "Ordena la frase"
+          rule: none
+          items:
+            - es: "Aquel régimen duró casi cuarenta años."
+              ru: "Тот режим продержался почти сорок лет."
+      - write:
+          title: "Recuerda la palabra"
+          rule: none
+          items:
+            - q: "Они жили рядом с казармой. Vivían al lado del ___."
+              a: cuartel
+              format: "una palabra, empieza por «c…»"
+              explain: "Vivían al lado del cuartel. — Они жили рядом с казармой."
+            - q: "Это был теракт. Fue un ___."
+              a: atentado
+              format: "una palabra, empieza por «a…»"
+              explain: "Fue un atentado. — Это был теракт."
+            - q: "Дверь замаскировали ветками. ___ la puerta con ramas."
+              a: "Camuflaron"
+              format: "una palabra, empieza por «c…»"
+              explain: "Camuflaron la puerta con ramas. — Дверь замаскировали ветками."
+            - q: "Она нашла свою вторую половинку и обнаружила, что это лимон. Encontró a su ___ y descubrió que era un limón."
+              a: "media naranja"
+              format: "2 palabras, empieza por «m…»"
+              explain: "Encontró a su media naranja y descubrió que era un limón. — Она нашла свою вторую половинку и обнаружила, что это лимон."
+            - q: "Допрос длился час. El ___ duró una hora."
+              a: interrogatorio
+              format: "una palabra, empieza por «i…»"
+              explain: "El interrogatorio duró una hora. — Допрос длился час."
+            - q: "Ему было неловко танцевать одному, и он пригласил тёщу. Le ___ bailar solo, así que sacó a la suegra."
+              a: "daba corte"
+              format: "2 palabras, empieza por «d…»"
+              explain: "Le daba corte bailar solo, así que sacó a la suegra. — Ему было неловко танцевать одному, и он пригласил тёщу."
+
+  - id: vocab_dinero
+    kind: vocab
+    title: "Doscientos kilos de coliflor"
+    goal: "сказать «безумно дорого», «даром» и «пришло три калеки»"
+    version: 2
+    allow:
+      - ello
+      - la
+      - trufa
+      - trufas
+      - el
+      - burro
+      - burros
+      - coliflor
+      - coliflores
+      - furgoneta
+      - furgonetas
+      - "puré"
+      - "purés"
+      - "ladrón"
+      - ladrones
+      - "arañazo"
+      - "arañazos"
+      - "auténtico"
+      - "huéspedes"
+      - los
+      - disgusto
+      - de
+      - estaba
+      - estar
+      - estoy
+      - "está"
+      - "están"
+      - costar
+      - costaron
+      - "costó"
+      - cuesta
+      - ganan
+      - ganar
+      - gano
+    vocab:
+      - "👁️ costar un ojo de la cara [коста́р ун о́хо дэ ла ка́ра] — стоить бешеных денег {forms: [cuesta un ojo de la cara, cuestan un ojo de la cara, costó un ojo de la cara, un ojo de la cara, costaba, costabais, costaban, costabas, costado, costamos, costando, costaron, costaría, costaríais, costaríamos, costarían, costarías, costaste, costasteis, costábamos, costáis, costé, costó, cuesta, cuestan, cuestas, cuesto], reg: разговорное} :: El piso cuesta un ojo de la cara. — Квартира стоит бешеных денег."
+      - "☁️ estar por las nubes [эста́р пор лас ну́бэс] — быть заоблачным (о ценах) {forms: [por las nubes, nubes, estaba, estabais, estaban, estabas, estado, estamos, estando, estaría, estaríais, estaríamos, estarían, estarías, estoy, estuve, estuvieron, estuvimos, estuviste, estuvisteis, estuvo, está, estábamos, estáis, están, estás], reg: разговорное} :: Los alquileres están por las nubes. — Аренда заоблачная."
+      - "🛍️ la ganga [га́нга] — удачная покупка, почти даром {forms: [gangas]} :: ¡Esto es una ganga! — Да это почти даром!"
+      - "🎺 a todo trapo [а то́до тра́по] — с размахом, на полную катушку {forms: [trapo, a todo trapo], reg: разговорное} :: Viven a todo trapo. — Они живут на широкую ногу."
+      - "🐈 cuatro gatos [куа́тро га́тос] — раз-два и обчёлся {forms: [gatos], reg: разговорное} :: Vinieron cuatro gatos. — Пришло полтора человека."
+      - "😱 no ganar para sustos [но гана́р па́ра су́стос] — одна напасть за другой {forms: [no gano para sustos, no ganamos para sustos, no gana para sustos, no ganan para sustos, sustos], reg: разговорное} :: Con este coche no gano para sustos. — С этой машиной одна напасть за другой."
+    blocks:
+      - "Viernes, 16 de octubre. Martín ha ido al mercado de Huesca a ahorrar. Vuelve con la furgoneta tan cargada que Ignacio, por una vez, no tiene que empujarla: baja sola."
+      - table:
+          title: "Antes de escuchar"
+          rows:
+            - ["la trufa", "трюфель"]
+            - ["el burro", "осёл"]
+            - ["la coliflor", "цветная капуста"]
+            - ["la furgoneta", "фургон"]
+            - ["el puré", "пюре"]
+            - ["el ladrón", "вор"]
+            - ["el arañazo", "царапина"]
+            - ["auténtico", "настоящий"]
+      - dialogue:
+          id: coliflor_91
+          lines:
+            - "Martín: El aceite está por las nubes. Y por una trufa piden lo que cuesta un burro. | Цены на масло заоблачные. А за трюфель просят столько, сколько стоит осёл."
+            - "Daryna: ¿Y la has comprado? | И ты его купил?"
+            - "Martín: La trufa, no. He encontrado una ganga. | Трюфель — нет. Я нашёл кое-что почти даром."
+            - "Daryna: ¿Qué? | Что?"
+            - "Martín: Doscientos kilos de coliflor por veinte euros. | Двести кило цветной капусты за двадцать евро."
+            - "Daryna: Martín, en octubre somos cuatro gatos. | Мартин, в октябре нас раз-два и обчёлся."
+            - "Martín: Haré crema, puré, arroz, tortilla… | Сделаю крем-суп, пюре, рис, тортилью…"
+            - "Daryna: ¿Y de postre? | А на десерт?"
+            - "Martín: Estoy en ello. | Работаю над этим."
+      - choose:
+          title: "¿Qué has entendido?"
+          source: coliflor_91
+          items:
+            - q: "¿Por qué ha comprado Martín tanta coliflor?"
+              options: "Estaba baratísima. | Se la pidieron los huéspedes. | La trufa se había acabado."
+              explain: "«Doscientos kilos por veinte euros»."
+            - q: "¿Qué problema ve Daryna?"
+              options: "En octubre hay muy poca gente. | La coliflor no cabe en la furgoneta. | A los gatos no les gusta la coliflor."
+              explain: "«Somos cuatro gatos»."
+      - learn: ["costar un ojo de la cara", "estar por las nubes", "la ganga"]
+      - match:
+          title: "Relaciona las parejas"
+          free: true
+          rule: none
+          pairs:
+            - "costar un ojo de la cara — стоить бешеных денег"
+            - "estar por las nubes — быть заоблачным (о ценах)"
+            - "la ganga — удачная покупка, почти даром"
+      - write:
+          title: "Escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - q: "Очки обошлись мне в целый глаз, так что теперь мне хватит половины. Las gafas me ___ ojo de la cara, y ahora solo necesito media."
+              a: "costaron un"
+              format: "2 palabras"
+              explain: "Las gafas me costaron un ojo de la cara, y ahora solo necesito media. — Очки обошлись мне в целый глаз, так что теперь мне хватит половины."
+            - q: "Помидоры в цене до небес, а те, кто ими торгует, спокойно стоят на земле. Los tomates están por ___, y los que venden caros están muy tranquilos en la tierra."
+              a: "las nubes"
+              format: "2 palabras"
+              explain: "Los tomates están por las nubes, y los que venden caros están muy tranquilos en la tierra. — Помидоры в цене до небес, а те, кто ими торгует, спокойно стоят на земле."
+            - q: "Велосипед достался почти даром. Вор был очень любезен. La bici era una ___. El ladrón fue muy amable."
+              a: ganga
+              format: "una palabra"
+              explain: "La bici era una ganga. El ladrón fue muy amable. — Велосипед достался почти даром. Вор был очень любезен."
+      - learn: ["a todo trapo", "cuatro gatos", "no ganar para sustos"]
+      - match:
+          title: "Relaciona las parejas"
+          free: true
+          rule: none
+          pairs: ["a todo trapo — с размахом, на полную катушку", "cuatro gatos — раз-два и обчёлся", "no ganar para sustos — одна напасть за другой"]
+      - write:
+          title: "Escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - q: "Они сыграли свадьбу с размахом и вернулись с неё на автобусе. Se casaron a ___ y volvieron de la boda en autobús."
+              a: "todo trapo"
+              format: "2 palabras"
+              explain: "Se casaron a todo trapo y volvieron de la boda en autobús. — Они сыграли свадьбу с размахом и вернулись с неё на автобусе."
+            - q: "На его концерт пришли раз-два и обчёлся, и двое из нас — его родители. A su concierto fuimos ___, y dos éramos sus padres."
+              a: "cuatro gatos"
+              format: "2 palabras"
+              explain: "A su concierto fuimos cuatro gatos, y dos éramos sus padres. — На его концерт пришли раз-два и обчёлся, и двое из нас — его родители."
+            - q: "У них трое сыновей и мотоцикл: что ни день, то напасть. Tienen tres hijos y una moto: no ___ sustos."
+              a: "ganan para"
+              format: "2 palabras"
+              explain: "Tienen tres hijos y una moto: no ganan para sustos. — У них трое сыновей и мотоцикл: что ни день, то напасть."
+      - choose:
+          title: "¿Qué dirías?"
+          free: true
+          skill: coste_b2
+          rule: none
+          items:
+            - q: "Un café, nueve euros."
+              options: "Los precios están por las nubes. | Este café es una auténtica ganga. | Hemos venido cuatro gatos hoy."
+              explain: "Nueve euros es carísimo."
+            - q: "Una mesa antigua por cinco euros, y sin arañazos."
+              options: "Es una ganga. | Me costó un ojo de la cara. | No gano para sustos."
+              explain: "Muy barata."
+            - q: "La sala tiene mil sillas y han venido siete personas."
+              options: "Han venido cuatro gatos. | Han venido a todo trapo. | Han venido por las nubes."
+              explain: "Muy poca gente."
+            - q: "El lunes, el techo; el martes, el coche; hoy, mi suegra."
+              options: "No gano para sustos. | Vivo a todo trapo. | Todo es una ganga."
+              explain: "Un disgusto detrás de otro."
+      - write:
+          title: "La palabra que falta"
+          free: true
+          skill: coste_b2
+          rule: none
+          format: "una palabra"
+          items:
+            - q: "El vestido me costó un ___ de la cara y me lo puse una tarde."
+              a: ojo
+              explain: "Costar un ojo de la cara."
+            - q: "Viven a todo ___ y luego piden sal a los vecinos."
+              a: "trapo | tren | lujo"
+              explain: "A todo trapo."
+      - write:
+          title: "Escucha y escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - say: "La bici era una ganga. El ladrón fue muy amable."
+              q: "La bici era una ___. El ladrón fue muy amable."
+              a: ganga
+              format: "una palabra"
+              noaudio:
+                q: "Велосипед достался почти даром. Вор был очень любезен. La bici era una ___. El ladrón fue muy amable."
+                a: ganga
+                format: "una palabra"
+              explain: "La bici era una ganga. El ladrón fue muy amable. — Велосипед достался почти даром. Вор был очень любезен."
+            - say: "A su concierto fuimos cuatro gatos, y dos éramos sus padres."
+              q: "A su concierto fuimos ___, y dos éramos sus padres."
+              a: "cuatro gatos"
+              format: "2 palabras"
+              noaudio:
+                q: "На его концерт пришли раз-два и обчёлся, и двое из нас — его родители. A su concierto fuimos ___, y dos éramos sus padres."
+                a: "cuatro gatos"
+                format: "2 palabras"
+              explain: "A su concierto fuimos cuatro gatos, y dos éramos sus padres. — На его концерт пришли раз-два и обчёлся, и двое из нас — его родители."
+      - build:
+          title: "Ordena la frase"
+          free: true
+          rule: none
+          items:
+            - es: "Los alquileres están por las nubes."
+              ru: "Аренда заоблачная."
+            - es: "Viven a todo trapo."
+              ru: "Они живут на широкую ногу."
+      - choose:
+          title: "Escucha y elige"
+          free: true
+          rule: none
+          items:
+            - say: "Las gafas me costaron un ojo de la cara, y ahora solo necesito media."
+              options: "Очки обошлись мне в целый глаз, так что теперь мне хватит половины. | Я потерял половину очков, а стоили они дорого. | Очки были дешёвые, поэтому я купил только половину."
+              explain: "Las gafas me costaron un ojo de la cara, y ahora solo necesito media. — Очки обошлись мне в целый глаз, так что теперь мне хватит половины."
+              noaudio:
+                q: "¿Qué significa «Las gafas me costaron un ojo de la cara, y ahora solo necesito media»?"
+                options: "Очки обошлись мне в целый глаз, так что теперь мне хватит половины. | Я потерял половину очков, а стоили они дорого. | Очки были дешёвые, поэтому я купил только половину."
+            - say: "Se casaron a todo trapo y volvieron de la boda en autobús."
+              options: "Они сыграли свадьбу с размахом и вернулись с неё на автобусе. | На свадьбу они приехали на автобусе с размахом. | Свадьба была скромной, зато автобус — роскошный."
+              explain: "Se casaron a todo trapo y volvieron de la boda en autobús. — Они сыграли свадьбу с размахом и вернулись с неё на автобусе."
+              noaudio:
+                q: "¿Qué significa «Se casaron a todo trapo y volvieron de la boda en autobús»?"
+                options: "Они сыграли свадьбу с размахом и вернулись с неё на автобусе. | На свадьбу они приехали на автобусе с размахом. | Свадьба была скромной, зато автобус — роскошный."
+      - recap:
+          phrase: "Estoy en ello."
+
+  - id: por_dos
+    kind: grammar
+    title: "¿Qué entendemos por lujo?"
+    goal: "понять глаголы с «por» и собрать речь на por suerte и por lo menos"
+    version: 2
+    allow:
+      - cualquiera
+      - el
+      - lujo
+      - lujos
+      - la
+      - meta
+      - metas
+      - toalla
+      - toallas
+      - disfraz
+      - disfraces
+      - mago
+      - magos
+      - persiana
+      - persianas
+      - llevar
+      - contraria
+      - curiosidad
+      - curiosidades
+      - "jarrón"
+      - jarrones
+      - cifra
+      - cifras
+      - encima
+      - informe
+      - noche
+      - de
+      - hotel
+      - "está"
+      - dar
+      - di
+      - llevado
+      - llevan
+    blocks:
+      - "Viernes por la noche. En el informe, el banco ha escrito una pregunta: «¿Qué entienden ustedes por “hotel de lujo”?». Contestan todos a la vez."
+      - table:
+          title: "Palabras de la lección"
+          rows:
+            - ["el lujo", "роскошь"]
+            - ["la meta", "цель"]
+            - ["la toalla", "полотенце"]
+            - ["el disfraz", "костюм (карнавальный)"]
+            - ["el mago", "фокусник"]
+            - ["la persiana", "штора-жалюзи"]
+            - ["llevar la contraria", "перечить"]
+            - ["la curiosidad", "любопытство"]
+            - ["el jarrón", "ваза"]
+            - ["la cifra", "цифра"]
+      - table:
+          id: verbos_por
+          slide: new
+          title: "Verbos que piden «por»"
+          rows:
+            - ["la meta", "**Luchamos por** la escuela."]
+            - ["la opinión", "**¿Qué entiendes por** «lujo»?"]
+            - ["la confusión", "Me **tomó por** el camarero."]
+            - ["la curiosidad", "**Preguntó por** ti. Se **interesó por** el precio."]
+            - ["aunque quiera", "**Por mucho que** ahorre, no me llega."]
+      - more:
+          title: "По-русски"
+          text: "_Luchar por_ — бороться за; _entender por_ — понимать под; _tomar por_ — принять за; _preguntar por, interesarse por_ — спрашивать о ком-то, интересоваться; _por mucho que_ + subjuntivo вы знаете с темы 70."
+      - table:
+          id: frases_por
+          slide: new
+          title: "Frases hechas"
+          rows:
+            - ["¡qué bien!", "**Por suerte**, no llovió."]
+            - ["¡qué pena!", "**Por desgracia**, llovió."]
+            - ["como mínimo", "Había **por lo menos** cien personas."]
+            - ["no lo sé seguro", "**Por lo visto**, se casan."]
+            - ["otra idea", "Es caro. **Por otra parte**, dura toda la vida."]
+            - ["una cifra cualquiera", "Dame, **por decir algo**, mil euros."]
+      - more:
+          title: "По-русски"
+          text: "_Por suerte_ — к счастью; _por desgracia_ — к сожалению; _por lo menos_ — как минимум; _por lo visto_ — судя по всему; _por otra parte_ — с другой стороны; _por decir algo_ — ну, скажем."
+      - choose:
+          title: "Elige la frase"
+          skill: por_frases_b2
+          rule: frases_por
+          items:
+            - q: "No sé cuántas ovejas hay. Pon… ___, cuatrocientas."
+              options: "por decir algo | por desgracia | por otra parte"
+              explain: "Una cifra cualquiera."
+            - q: "___, el jarrón cayó encima del sofá y no se rompió."
+              options: "Por suerte | Por desgracia | Por decir algo"
+              explain: "¡Qué bien!"
+            - q: "El piso es pequeño. ___, está al lado del mar."
+              options: "Por otra parte | Por desgracia | Por lo menos que"
+              explain: "Otra idea, a favor."
+            - q: "Han apagado la luz y han cerrado con llave. ___, no nos esperaban."
+              options: "Por lo visto | Por suerte | Por decir algo"
+              explain: "Lo deduzco de lo que veo."
+      - write:
+          title: "Completa"
+          skill: por_frases_b2
+          rule: verbos_por
+          format: "una palabra"
+          items:
+            - q: "Con ese sombrero me tomaron ___ un mago, y tuve que sacar algo del bolsillo."
+              a: por
+              explain: "Tomar por → confusión."
+            - q: "¿Qué entiendes ___ «llegar pronto»? Son las once."
+              a: por
+              explain: "Entender por."
+            - q: "Llevan cuarenta años luchando ___ tener una farmacia en el pueblo."
+              a: "por | para"
+              explain: "Luchar por."
+            - q: "Por mucho que (gritar, yo) ___, el gato sigue en la nevera."
+              a: grite
+              explain: "Por mucho que + subjuntivo → grite."
+      - build:
+          title: "Ordena la frase"
+          skill: por_frases_b2
+          rule: verbos_por
+          items:
+            - es: "Nadie preguntó por mí en toda la fiesta."
+              ru: "За весь праздник обо мне никто не спросил."
+              alt: ["En toda la fiesta nadie preguntó por mí.", "Nadie en toda la fiesta preguntó por mí."]
+              extra: [para]
+            - es: "Me tomaron por el novio y tuve que cantar."
+              ru: "Меня приняли за жениха, и мне пришлось петь."
+              extra: [para]
+      - choose:
+          title: "Escucha y elige la traducción"
+          skill: por_frases_b2
+          rule: frases_por
+          items:
+            - say: "Por lo visto, mi abuela tiene novio: hoy ha comprado dos helados."
+              options: "Судя по всему, у бабушки появился жених: сегодня она купила два мороженых. | К счастью, бабушка купила мороженое и мне. | У бабушки был жених, который продавал мороженое."
+              explain: "Por lo visto, mi abuela tiene novio: hoy ha comprado dos helados. — Судя по всему, у бабушки появился жених: сегодня она купила два мороженых."
+              noaudio:
+                q: "¿Qué significa «Por lo visto, mi abuela tiene novio: hoy ha comprado dos helados»?"
+                options: "Судя по всему, у бабушки появился жених: сегодня она купила два мороженых. | К счастью, бабушка купила мороженое и мне. | У бабушки был жених, который продавал мороженое."
+            - say: "Yo entiendo por vacaciones no saber qué día es."
+              options: "Для меня отпуск — это не знать, какой сегодня день. | В отпуске я всегда знаю, какой сегодня день. | Я не понимаю, зачем люди берут отпуск."
+              explain: "Yo entiendo por vacaciones no saber qué día es. — Для меня отпуск — это не знать, какой сегодня день."
+              noaudio:
+                q: "¿Qué significa «Yo entiendo por vacaciones no saber qué día es»?"
+                options: "Для меня отпуск — это не знать, какой сегодня день. | В отпуске я всегда знаю, какой сегодня день. | Я не понимаю, зачем люди берут отпуск."
+      - compose:
+          title: "¿Qué entiendes por lujo?"
+          skill: por_frases_b2
+          rule: none
+          items:
+            - q: "Contesta al banco. Di qué entiendes tú por lujo, por qué cosa lucharías y añade una frase con «por lo menos», «por suerte» o «por otra parte»."
+              format: "25–70 palabras"
+              words: [16, 100]
+              sentences: 3
+              checks:
+                - label: "qué entiendes"
+                  re: "\\b(entiendo por|entendemos por|por lujo entiendo|para mi)\\b"
+                - label: "por qué lucharías"
+                  re: "\\b(luch\\w+ por|pel\\w+ por|dar\\w* algo por|preocup\\w+ por)\\b"
+                - label: "una frase con por"
+                  re: "\\bpor (lo menos|suerte|otra parte|desgracia|lo visto|decir algo)\\b"
+              sample: "Yo entiendo por lujo una toalla caliente y nadie llamando a la puerta. Lucharía por una siesta de dos horas, de las de persiana bajada. Por suerte, mi sofá piensa igual que yo. Por lo menos, nunca me ha llevado la contraria."
+              sample_ru: "Под роскошью я понимаю тёплое полотенце и чтобы никто не стучал в дверь. Я бы боролся за двухчасовую сиесту с опущенными шторами. К счастью, мой диван со мной согласен. По крайней мере, он мне ни разу не возразил."
+      - recap:
+          phrase: "Por lo menos, duerme."
+
+  - id: escucha_uno
+    kind: practice
+    supplemental: true
+    title: "На слух · Красная линия"
+    goal: "узнать на слух цифры, цены и промахи"
+    version: 2
+    allow:
+      - la
+      - el
+      - solos
+      - los
+      - conejos
+      - "lotería"
+      - de
+      - "ladrón"
+      - hacia
+      - a
+      - en
+      - con
+      - treinta
+      - "oído"
+      - bici
+      - paciencia
+      - las
+      - un
+      - "número"
+      - cuando
+      - comer
+      - "inglés"
+      - tierra
+      - cuenta
+      - estoy
+      - "está"
+      - "están"
+      - tomates
+      - su
+      - que
+      - falta
+      - nubes
+      - es
+      - caballos
+      - fue
+      - era
+      - fuimos
+      - edad
+      - amable
+      - "dejé"
+      - por
+      - concierto
+      - significa
+      - paraguas
+      - palabras
+      - "traducción"
+      - una
+      - "éramos"
+      - se
+      - bien
+      - elige
+      - frase
+      - "qué"
+      - sin
+      - camarero
+      - trapo
+      - veces
+      - todo
+      - hija
+      - "no"
+      - "ganó"
+    blocks:
+      - choose:
+          title: "Escucha y elige la traducción"
+          rule: none
+          items:
+            - say: "Mi paciencia no se incrementa con la edad: la gasto toda antes de comer."
+              options: "С возрастом моего терпения не прибавляется: я трачу его всё ещё до обеда. | Число двоюродных братьев выросло до тридцати, когда дядя выиграл в лотерею. | На его концерт пришли раз-два и обчёлся, и двое из нас — его родители."
+              explain: "Mi paciencia no se incrementa con la edad: la gasto toda antes de comer. — С возрастом моего терпения не прибавляется: я трачу его всё ещё до обеда."
+              noaudio:
+                q: "¿Qué significa «Mi paciencia no se incrementa con la edad: la gasto toda antes de comer»?"
+                options: "С возрастом моего терпения не прибавляется: я трачу его всё ещё до обеда. | Число двоюродных братьев выросло до тридцати, когда дядя выиграл в лотерею. | На его концерт пришли раз-два и обчёлся, и двое из нас — его родители."
+            - say: "Mi inglés se estancó en la lección cuatro: «¿Dónde está mi paraguas?»."
+              options: "Мой английский застрял на четвёртом уроке: «Где мой зонтик?» | Они сыграли свадьбу с размахом и вернулись с неё на автобусе. | У них трое сыновей и мотоцикл: что ни день, то напасть."
+              explain: "Mi inglés se estancó en la lección cuatro: «¿Dónde está mi paraguas?». — Мой английский застрял на четвёртом уроке: «Где мой зонтик?»"
+              noaudio:
+                q: "¿Qué significa «Mi inglés se estancó en la lección cuatro: «¿Dónde está mi paraguas?»»?"
+                options: "Мой английский застрял на четвёртом уроке: «Где мой зонтик?» | Они сыграли свадьбу с размахом и вернулись с неё на автобусе. | У них трое сыновей и мотоцикл: что ни день, то напасть."
+      - write:
+          title: "Escucha y escribe la palabra que falta"
+          rule: none
+          items:
+            - say: "A fin de mes estoy sin blanca, pero duermo muy bien: nadie quiere robarme."
+              q: "A fin de mes estoy ___, pero duermo muy bien: nadie quiere robarme."
+              a: "sin blanca"
+              format: "2 palabras"
+              noaudio:
+                q: "В конце месяца я без гроша, зато сплю отлично: грабить меня некому. A fin de mes estoy ___, pero duermo muy bien: nadie quiere robarme."
+                a: "sin blanca"
+                format: "2 palabras"
+              explain: "A fin de mes estoy sin blanca, pero duermo muy bien: nadie quiere robarme. — В конце месяца я без гроша, зато сплю отлично: грабить меня некому."
+            - say: "Los tomates están por las nubes, y los que venden caros están muy tranquilos en la tierra."
+              q: "Los tomates están por ___, y los que venden caros están muy tranquilos en la tierra."
+              a: "las nubes"
+              format: "2 palabras"
+              noaudio:
+                q: "Помидоры в цене до небес, а те, кто ими торгует, спокойно стоят на земле. Los tomates están por ___, y los que venden caros están muy tranquilos en la tierra."
+                a: "las nubes"
+                format: "2 palabras"
+              explain: "Los tomates están por las nubes, y los que venden caros están muy tranquilos en la tierra. — Помидоры в цене до небес, а те, кто ими торгует, спокойно стоят на земле."
+      - choose:
+          title: "Escucha y elige la palabra"
+          rule: none
+          items:
+            - say: "La bici era una ganga. El ladrón fue muy amable."
+              q: "¿Qué palabra has oído?"
+              options: "ganga | se elevó | redondeó"
+              noaudio:
+                q: "Велосипед достался почти даром. Вор был очень любезен. La bici era una ___. El ladrón fue muy amable."
+                options: "ganga | se elevó | redondeó"
+              explain: "La bici era una ganga. El ladrón fue muy amable. — Велосипед достался почти даром. Вор был очень любезен."
+            - say: "A su concierto fuimos cuatro gatos, y dos éramos sus padres."
+              q: "¿Qué palabra has oído?"
+              options: "cuatro gatos | todo trapo | se incrementa"
+              noaudio:
+                q: "На его концерт пришли раз-два и обчёлся, и двое из нас — его родители. A su concierto fuimos ___, y dos éramos sus padres."
+                options: "cuatro gatos | todo trapo | se incrementa"
+              explain: "A su concierto fuimos cuatro gatos, y dos éramos sus padres. — На его концерт пришли раз-два и обчёлся, и двое из нас — его родители."
+      - choose:
+          title: "Escucha y elige la traducción"
+          rule: none
+          items:
+            - say: "Dejé dos conejos solos un mes y se duplicaron tres veces."
+              options: "Я оставил двух кроликов одних на месяц, и они удвоились трижды. | Мой английский застрял на четвёртом уроке: «Где мой зонтик?» | Мой счёт в минусе с тех пор, как дочь открыла для себя лошадей."
+              explain: "Dejé dos conejos solos un mes y se duplicaron tres veces. — Я оставил двух кроликов одних на месяц, и они удвоились трижды."
+              noaudio:
+                q: "¿Qué significa «Dejé dos conejos solos un mes y se duplicaron tres veces»?"
+                options: "Я оставил двух кроликов одних на месяц, и они удвоились трижды. | Мой английский застрял на четвёртом уроке: «Где мой зонтик?» | Мой счёт в минусе с тех пор, как дочь открыла для себя лошадей."
+            - say: "El camarero redondeó la cuenta, siempre hacia su casa."
+              options: "Официант округлил счёт — как всегда, в свою пользу. | Велосипед достался почти даром. Вор был очень любезен. | Они сыграли свадьбу с размахом и вернулись с неё на автобусе."
+              explain: "El camarero redondeó la cuenta, siempre hacia su casa. — Официант округлил счёт — как всегда, в свою пользу."
+              noaudio:
+                q: "¿Qué significa «El camarero redondeó la cuenta, siempre hacia su casa»?"
+                options: "Официант округлил счёт — как всегда, в свою пользу. | Велосипед достался почти даром. Вор был очень любезен. | Они сыграли свадьбу с размахом и вернулись с неё на автобусе."
+      - write:
+          title: "Escucha y escribe la palabra que falta"
+          rule: none
+          items:
+            - say: "El número de primos se elevó a treinta cuando mi tío ganó la lotería."
+              q: "El número de primos ___ a treinta cuando mi tío ganó la lotería."
+              a: "se elevó"
+              format: "2 palabras"
+              noaudio:
+                q: "Число двоюродных братьев выросло до тридцати, когда дядя выиграл в лотерею. El número de primos ___ a treinta cuando mi tío ganó la lotería."
+                a: "se elevó"
+                format: "2 palabras"
+              explain: "El número de primos se elevó a treinta cuando mi tío ganó la lotería. — Число двоюродных братьев выросло до тридцати, когда дядя выиграл в лотерею."
+            - say: "Mi cuenta está en números rojos desde que mi hija descubrió los caballos."
+              q: "Mi cuenta está en ___ desde que mi hija descubrió los caballos."
+              a: "números rojos"
+              format: "2 palabras"
+              noaudio:
+                q: "Мой счёт в минусе с тех пор, как дочь открыла для себя лошадей. Mi cuenta está en ___ desde que mi hija descubrió los caballos."
+                a: "números rojos"
+                format: "2 palabras"
+              explain: "Mi cuenta está en números rojos desde que mi hija descubrió los caballos. — Мой счёт в минусе с тех пор, как дочь открыла для себя лошадей."
+      - write:
+          title: "Escucha y escribe"
+          rule: none
+          format: "una frase en español"
+          items:
+            - say: "¡Esto es una ganga!"
+              a: "¡Esto es una ganga!"
+              explain: "¡Esto es una ganga! — Да это почти даром!"
+              noaudio:
+                q: "Escribe en español: «Да это почти даром!»."
+                a: "¡Esto es una ganga!"
+            - say: "Viven a todo trapo."
+              a: "Viven a todo trapo"
+              explain: "Viven a todo trapo. — Они живут на широкую ногу."
+              noaudio:
+                q: "Escribe en español: «Они живут на широкую ногу»."
+                a: "Viven a todo trapo"
+
+  - id: desayuno
+    kind: reading
+    title: "Cuánto cuesta un desayuno gratis"
+    goal: "прочитать, что случилось, когда завтрак стал платным"
+    version: 2
+    allow:
+      - blog
+      - gatito
+      - el
+      - cartel
+      - carteles
+      - la
+      - moneda
+      - monedas
+      - silencio
+      - silencios
+      - mantequilla
+      - mantequillas
+      - publicidad
+      - publicidades
+      - aparcar
+      - mermelada
+      - mermeladas
+      - columna
+      - columnas
+      - "gráfico"
+      - "gráficos"
+      - multa
+      - multas
+      - tecla
+      - teclas
+      - veterinario
+      - veterinarios
+      - sano
+      - azucarero
+      - azucareros
+      - punta
+      - puntas
+      - frenar
+      - contable
+      - contables
+      - tabla
+      - tablas
+      - razonable
+      - mantel
+      - manteles
+      - "huéspedes"
+      - encima
+      - los
+      - de
+      - hotel
+      - estaba
+      - estar
+      - "estaría"
+      - "está"
+      - dado
+      - dieron
+      - costado
+      - "costó"
+      - cuesta
+      - frena
+    vocab:
+      - "🐴 A caballo regalado no le mires el diente [а каба́йо рэгала́до но ле ми́рэс эль дье́нтэ] — дарёному коню в зубы не смотрят {forms: [caballo regalado, a caballo regalado, regalado, diente], note: \"Часто говорят только начало: _A caballo regalado…_\"} :: A caballo regalado no le mires el diente. — Дарёному коню в зубы не смотрят."
+      - "🗑️ desechar [дэсэча́р] — отбросить, отвергнуть {forms: [desecha, desechó, desecharon, desechado, desechamos]} :: Desecharon la idea. — Идею отбросили."
+      - "🧩 descartar [дэскарта́р] — исключить (вариант) {forms: [descarta, descartó, descartaron, descartado, descartamos]} :: Descartaron ese hotel. — Этот отель исключили."
+    blocks:
+      - "Domingo, 18 de octubre. Mateo le ha pedido a Nuria un texto para el blog del hotel. Ella ha escrito tres páginas. En ninguna hay una tabla."
+      - table:
+          title: "Palabras del texto"
+          rows:
+            - ["el cartel", "табличка"]
+            - ["la moneda", "монета"]
+            - ["el silencio", "тишина"]
+            - ["la mantequilla", "масло"]
+            - ["la publicidad", "реклама"]
+            - [aparcar, "парковаться"]
+            - ["la mermelada", "варенье"]
+            - ["la columna", "столбец"]
+            - ["el gráfico", "график"]
+            - ["la multa", "штраф"]
+            - ["la tecla", "клавиша"]
+            - ["el veterinario", "ветеринар"]
+            - [sano, "здоровый"]
+            - ["el azucarero", "сахарница"]
+            - ["la punta", "кончик"]
+            - [frenar, "тормозить"]
+            - ["el contable", "бухгалтер"]
+            - ["la tabla", "таблица"]
+            - [razonable, "разумный"]
+            - ["el mantel", "скатерть"]
+      - reading:
+          id: desayuno_91
+          title: "Cuánto cuesta un desayuno gratis"
+          text: |
+            Soy contable. Este verano hemos servido 6 200 desayunos y no hemos cobrado ninguno. A cuatro euros y medio, son 27 900 €. Con ese dinero el hotel no estaría en números rojos. Se lo expliqué a mi tía con un gráfico. Ella miró el gráfico, me miró a mí y me preguntó si había desayunado.
+
+            El sábado hice una prueba. A las siete puse un cartel en la puerta del comedor: «Desayuno: 4,50 €». Teníamos veintidós huéspedes, y a mí me parecía un precio muy razonable.
+
+            A las ocho llegó un señor, leyó el cartel, contó unas monedas y pidió un café solo. Detrás entró una pareja con un niño. El niño quería mermelada. Los padres se miraron. «¿Está incluida?», preguntaron. Estaba incluida, pero ya no era lo mismo: el niño se la comió como se come una multa.
+
+            Lo raro fue el silencio. En agosto, en ese comedor, la gente se pasaba el pan de una mesa a otra. Un médico de Burgos le arregló las gafas a una niña con la punta de un cuchillo. El sábado cada uno pagó lo suyo y miró su plato. Nadie pidió la mantequilla a nadie. Quien paga, come solo.
+
+            Mi tía no dijo nada. Se sentó en la mesa de siempre, dejó cuatro euros y medio encima del mantel y pidió pan. Yo no sabía dónde mirar.
+
+            Ganamos 81 euros. A las once, dos habitaciones dijeron que se iban un día antes: por el tiempo. Hacía sol y no se movía ni una hoja.
+
+            Hoy he quitado el cartel. A las nueve, una mujer le estaba enseñando a mi tía a aparcar con dos tazas y un azucarero. Mi tía no conduce, pero el comedor entero opinaba.
+
+            Después he hecho lo que tenía que haber hecho al principio: he leído el libro de reservas. De los 3 100 huéspedes, 1 240 ya han pedido habitación para el año que viene. Es decir, cuatro de cada diez. Hay una pregunta que dice «¿Por qué vuelve?». Nadie habla de las vistas. Escriben: «Por el desayuno». Uno ha escrito: «Por el ruido del desayuno».
+
+            A caballo regalado no le mires el diente, dicen. Yo se lo he mirado durante una semana, que es mi trabajo. El caballo está sano. He sacado los 27 900 € de la columna «Comida» y los he puesto en la columna «Publicidad». Siguen siendo 27 900 €. Seguimos en números rojos. Pero ahora sé por qué.
+          translation: |
+            Я бухгалтер. За это лето мы подали 6 200 завтраков и ни за один не взяли денег. По четыре с половиной евро выходит 27 900 €. С этими деньгами отель не был бы в минусе. Я объяснила это тёте с помощью графика. Она посмотрела на график, посмотрела на меня и спросила, завтракала ли я.
+
+            В субботу я провела опыт. В семь утра повесила на дверь столовой табличку: «Завтрак — 4,50 €». У нас было двадцать два постояльца, и цена казалась мне очень разумной.
+
+            В восемь пришёл сеньор, прочитал табличку, отсчитал монеты и попросил чёрный кофе. За ним вошла пара с ребёнком. Ребёнок хотел варенья. Родители переглянулись. «Это входит в цену?» — спросили они. Входило, но было уже не то: ребёнок съел его так, как едят штраф.
+
+            Странной была тишина. В августе в этой столовой люди передавали хлеб с одного стола на другой. Врач из Бургоса починил девочке очки кончиком ножа. В субботу каждый заплатил за своё и смотрел в свою тарелку. Никто ни у кого не попросил масла. Кто платит, ест один.
+
+            Тётя ничего не сказала. Села за свой обычный стол, положила на скатерть четыре с половиной евро и попросила хлеба. Я не знала, куда смотреть.
+
+            Мы заработали 81 евро. В одиннадцать два номера сообщили, что уезжают на день раньше: из-за погоды. Светило солнце, и ни один лист не шевелился.
+
+            Сегодня я сняла табличку. В девять часов какая-то женщина учила мою тётю парковаться на примере двух чашек и сахарницы. Тётя не водит, но советы давала вся столовая.
+
+            Потом я сделала то, что должна была сделать с самого начала: прочитала книгу бронирований. Из 3 100 гостей 1 240 уже попросили номер на будущий год. То есть четверо из каждых десяти. Там есть вопрос: «Почему вы возвращаетесь?» О видах не пишет никто. Пишут: «Из-за завтрака». Один написал: «Из-за шума за завтраком».
+
+            Дарёному коню, говорят, в зубы не смотрят. Я смотрела ему в зубы целую неделю: это моя работа. Конь здоров. Я вынула 27 900 € из столбца «Продукты» и поставила в столбец «Реклама». Это всё те же 27 900 €. Мы всё ещё в минусе. Но теперь я знаю почему.
+      - choose:
+          title: "¿Qué has entendido?"
+          source: desayuno_91
+          items:
+            - q: "¿Qué cambió con el cartel?"
+              options: "La gente dejó de hablar. | La gente comió mucho más. | La gente empezó a quejarse del precio."
+              explain: "«Quien paga, come solo»."
+            - q: "¿Por qué se fueron antes dos habitaciones?"
+              options: "Por el cartel, aunque dijeron otra cosa. | Por el mal tiempo que hacía ese día. | Por una multa que les había puesto la policía."
+              explain: "«Por el tiempo. Hacía sol»."
+            - q: "¿Qué ha encontrado Nuria en el libro?"
+              options: "Mucha gente vuelve por el desayuno. | Casi todos vuelven por las vistas. | Mil personas quieren que baje el precio."
+              explain: "Cuatro de cada diez, y «por el ruido del desayuno»."
+            - q: "¿Qué ha hecho con los 27 900 €?"
+              options: "Los ha cambiado de columna. | Se los ha cobrado a los huéspedes. | Los ha quitado de las cuentas."
+              explain: "De «Comida» a «Publicidad»."
+      - learn: ["A caballo regalado no le mires el diente", desechar, descartar]
+      - match:
+          title: "Relaciona las parejas"
+          free: true
+          rule: none
+          pairs:
+            - "A caballo regalado no le mires el diente — дарёному коню в зубы не смотрят"
+            - "desechar — отбросить, отвергнуть"
+            - "descartar — исключить (вариант)"
+      - write:
+          title: "Escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - q: "Она отвергла двадцать платьев и вышла замуж в домашних тапочках. ___ veinte vestidos y se casó con las zapatillas de estar en casa."
+              a: "Desechó"
+              format: "una palabra"
+              explain: "Desechó veinte vestidos y se casó con las zapatillas de estar en casa. — Она отвергла двадцать платьев и вышла замуж в домашних тапочках."
+            - q: "Врачи исключили всё, кроме чоризо. Los médicos ___ todo menos el chorizo."
+              a: descartaron
+              format: "una palabra"
+              explain: "Los médicos descartaron todo menos el chorizo. — Врачи исключили всё, кроме чоризо."
+      - write:
+          title: "La palabra que falta"
+          free: true
+          skill: coste_b2
+          rule: none
+          format: "una palabra"
+          items:
+            - q: "A caballo ___ no le mires el diente: el coche no frena, pero es gratis."
+              a: regalado
+              explain: "El caballo que te han dado → regalado."
+      - build:
+          title: "Ordena la frase"
+          free: true
+          rule: none
+          items:
+            - es: "Desecharon la idea."
+              ru: "Идею отбросили."
+            - es: "Descartaron ese hotel."
+              ru: "Этот отель исключили."
+      - choose:
+          title: "Escucha y elige"
+          free: true
+          rule: none
+          items:
+            - say: "Desechó veinte vestidos y se casó con las zapatillas de estar en casa."
+              options: "Она отвергла двадцать платьев и вышла замуж в домашних тапочках. | Она выбрала двадцатое платье и новые туфли. | Она отменила свадьбу из-за двадцати платьев."
+              explain: "Desechó veinte vestidos y se casó con las zapatillas de estar en casa. — Она отвергла двадцать платьев и вышла замуж в домашних тапочках."
+              noaudio:
+                q: "¿Qué significa «Desechó veinte vestidos y se casó con las zapatillas de estar en casa»?"
+                options: "Она отвергла двадцать платьев и вышла замуж в домашних тапочках. | Она выбрала двадцатое платье и новые туфли. | Она отменила свадьбу из-за двадцати платьев."
+            - say: "Los médicos descartaron todo menos el chorizo."
+              options: "Врачи исключили всё, кроме чоризо. | Врачи нашли причину: слишком много чоризо и вина. | Врачи запретили ему есть всё, кроме чоризо."
+              explain: "Los médicos descartaron todo menos el chorizo. — Врачи исключили всё, кроме чоризо."
+              noaudio:
+                q: "¿Qué significa «Los médicos descartaron todo menos el chorizo»?"
+                options: "Врачи исключили всё, кроме чоризо. | Врачи нашли причину: слишком много чоризо и вина. | Врачи запретили ему есть всё, кроме чоризо."
+      - compose:
+          title: "Algo gratis que sale caro"
+          free: true
+          skill: [coste_b2, por_valores_b2]
+          rule: none
+          items:
+            - q: "Cuenta algo que te dieron gratis: cuánto te costó al final y si repetirías."
+              format: "25–70 palabras"
+              words: [16, 100]
+              sentences: 3
+              checks:
+                - label: gratis
+                  re: "\\b(gratis|regal\\w+|sin pagar|no me cobr\\w+|me (lo|la|los|las) dieron)\\b"
+                - label: "cuánto te costó"
+                  re: "\\b(cost\\w+|pagu\\w+|gast\\w+|euros?|por \\w+ euros|sal\\w+ (caro|cara|por)|un ojo)\\b"
+                - label: "si repetirías"
+                  re: "\\b(repet\\w+|volveria|otra vez|nunca mas|no lo haria|lo haria|la proxima|a caballo regalado|diria que)\\b"
+              sample: "Una vecina me regaló un gatito. Era gratis. En un año me ha costado un sofá, dos cortinas, cuatro noches de hotel cuando nos fuimos a la boda y un veterinario que ya nos invita a su cumpleaños. A caballo regalado… Repetiría mañana."
+              sample_ru: "Соседка подарила мне котёнка. Бесплатно. За год он обошёлся мне в диван, две шторы, четыре ночи кошачьей гостиницы, когда мы ездили на свадьбу, и ветеринара, который уже зовёт нас на свой день рождения. Дарёному коню… Повторил бы хоть завтра."
+      - recap:
+          phrase: "Quien paga, come solo."
+
+  - id: articulo
+    kind: grammar
+    title: "En el 97 y en 1997"
+    goal: "поставить артикль там, где число уже известно"
+    version: 2
+    allow:
+      - "Madrid"
+      - cualquiera
+      - tortita
+      - porcentajes
+      - la
+      - capital
+      - capitales
+      - el
+      - en
+      - ayunas
+      - lavadora
+      - lavadoras
+      - "tintorería"
+      - "tintorerías"
+      - pastilla
+      - pastillas
+      - gemelo
+      - gemelos
+      - bombero
+      - bomberos
+      - infancia
+      - infancias
+      - porcentaje
+      - sexto
+      - "huéspedes"
+      - los
+      - informe
+      - de
+      - hotel
+      - silencio
+      - mantequilla
+      - "está"
+      - llevan
+    blocks:
+      - "Lunes, 19 de octubre, seis de la mañana. Nuria se va al banco. En la puerta, Pilar le corrige el informe con un lápiz: faltan siete artículos."
+      - table:
+          title: "Palabras de la lección"
+          rows:
+            - ["la capital", "столица"]
+            - ["el capital", "капитал"]
+            - ["en ayunas", "натощак"]
+            - ["la lavadora", "стиральная машина"]
+            - ["la tintorería", "химчистка"]
+            - ["la pastilla", "таблетка"]
+            - ["el gemelo", "близнец"]
+            - ["el bombero", "пожарный"]
+            - ["la infancia", "детство"]
+            - ["el porcentaje", "процент"]
+            - [sexto, "шестой"]
+      - table:
+          id: numeros_articulo
+          slide: new
+          title: "Con artículo o sin él"
+          rows:
+            - ["**las veinticuatro horas**: el día entero", "**veinticuatro horas**: esa cantidad"]
+            - ["**en el 97**", "**en 1997**"]
+            - ["**los dos, entre los dos**: ya sabemos quiénes", "**dos, entre dos**: cualquiera"]
+            - ["**el 40 %** de los huéspedes", "**cuatro de cada diez**"]
+            - ["**los de segundo**: la gente", "**está en segundo**: el curso"]
+      - more:
+          title: "По-русски"
+          text: "С артиклем — всё целиком или уже известные: _abierto las veinticuatro horas, entre los dos_. Год целиком — без артикля, сокращённый — с артиклем: _en 1997, en el 97_. Проценты почти всегда с артиклем. Класс — без артикля, ученики — с артиклем."
+      - table:
+          id: del_de
+          slide: new
+          title: "«Del» o «de»"
+          rows:
+            - ["este, el que conocemos: las cuentas **del hotel**", "de qué tipo: una habitación **de hotel**"]
+            - ["el director **del banco**", "un director **de banco**"]
+            - ["**el capital**: el dinero", "**la capital**: la ciudad"]
+      - more:
+          title: "По-русски"
+          text: "_Del hotel_ — именно этого отеля; _de hotel_ — «гостиничный», какой именно — неважно. _El capital_ — капитал, _la capital_ — столица."
+      - choose:
+          title: "Elige lo que falta"
+          skill: articulo_num_b2
+          rule: numeros_articulo
+          items:
+            - q: "La farmacia abre ___: se puede ir en pijama."
+              options: "las veinticuatro horas | veinticuatro hora | los veinticuatro horas"
+              explain: "El día entero → las."
+            - q: "Mis padres levantaron la casa ___ y todavía discuten por la puerta."
+              options: "entre los dos | entre dos | entre las dos"
+              explain: "Ya sabemos quiénes: mis padres."
+            - q: "Nací ___, el mismo día que nuestra lavadora."
+              options: "en el 97 | en 97 | en el 1997"
+              explain: "Año corto → en el 97."
+            - q: "La pastilla se toma en ayunas y otra vez ___ después."
+              options: "veinticuatro horas | las veinticuatro horas | la veinticuatro horas"
+              explain: "Una cantidad de tiempo, sin artículo."
+      - choose:
+          title: "¿«Del» o «de»?"
+          skill: articulo_num_b2
+          rule: del_de
+          items:
+            - q: "Las sábanas ___ huelen a verano: las lava Daryna."
+              options: "del hotel | de hoteles | de la hotel"
+              explain: "Este hotel, el que conocemos."
+            - q: "Me gusta la comida ___: la tortita y la mantequilla con papel."
+              options: "de hotel | del hotel | de la hotel"
+              explain: "De qué tipo, cualquiera."
+            - q: "Le falta ___ para abrir la panadería."
+              options: "capital | la capital | una capital"
+              explain: "Dinero, sin contar cuánto."
+      - write:
+          title: "El artículo que falta"
+          skill: articulo_num_b2
+          rule: numeros_articulo
+          format: "una palabra"
+          items:
+            - q: "En ___ 97 mi padre compró un ordenador y lo tapó con una manta."
+              a: el
+              explain: "Año corto → el 97."
+            - q: "___ 90 % de mis problemas empieza con «no pasa nada»."
+              a: "El | Un"
+              explain: "Los porcentajes llevan artículo."
+            - q: "Los tres hermanos pesan cien kilos entre ___ tres."
+              a: los
+              explain: "Ya sabemos quiénes → los tres."
+            - q: "Con ___ capital de su abuelo abrió una tienda de paraguas en el desierto."
+              a: el
+              explain: "El dinero → el capital."
+      - build:
+          title: "Ordena la frase"
+          skill: articulo_num_b2
+          rule: numeros_articulo
+          items:
+            - es: "El bar de la capital abre las veinticuatro horas."
+              ru: "Бар в столице открыт круглые сутки."
+              alt: ["Las veinticuatro horas abre el bar de la capital."]
+              extra: [los]
+            - es: "En el 85 compramos la casa entre los dos."
+              ru: "В 85-м мы купили дом вдвоём."
+              alt: ["Compramos la casa entre los dos en el 85.", "En el 85 entre los dos compramos la casa.", "Entre los dos compramos la casa en el 85."]
+              extra: [de]
+      - choose:
+          title: "Escucha y elige la traducción"
+          skill: articulo_num_b2
+          rule: del_de
+          items:
+            - say: "Los de segundo pidieron silencio a los de sexto: querían dormir en clase."
+              options: "Второклассники попросили шестиклассников не шуметь: они хотели поспать на уроке. | Шестиклассники уснули на уроке, и второклассники их разбудили. | Учитель попросил тишины у второго и шестого класса."
+              explain: "Los de segundo pidieron silencio a los de sexto: querían dormir en clase. — Второклассники попросили шестиклассников не шуметь: они хотели поспать на уроке."
+              noaudio:
+                q: "¿Qué significa «Los de segundo pidieron silencio a los de sexto: querían dormir en clase»?"
+                options: "Второклассники попросили шестиклассников не шуметь: они хотели поспать на уроке. | Шестиклассники уснули на уроке, и второклассники их разбудили. | Учитель попросил тишины у второго и шестого класса."
+            - say: "El 80 % de mi capital está en el bolsillo de la chaqueta, y la chaqueta, en la tintorería."
+              options: "Восемьдесят процентов моего капитала лежит в кармане пиджака, а пиджак — в химчистке. | Я потратил восемьдесят процентов денег на пиджак. | В столице восемьдесят процентов пиджаков сдают в химчистку."
+              explain: "El 80 % de mi capital está en el bolsillo de la chaqueta, y la chaqueta, en la tintorería. — Восемьдесят процентов моего капитала лежит в кармане пиджака, а пиджак — в химчистке."
+              noaudio:
+                q: "¿Qué significa «El 80 % de mi capital está en el bolsillo de la chaqueta, y la chaqueta, en la tintorería»?"
+                options: "Восемьдесят процентов моего капитала лежит в кармане пиджака, а пиджак — в химчистке. | Я потратил восемьдесят процентов денег на пиджак. | В столице восемьдесят процентов пиджаков сдают в химчистку."
+      - compose:
+          title: "Mi vida en números"
+          skill: articulo_num_b2
+          rule: none
+          items:
+            - q: "Cuenta tu vida en cuatro números: un año corto (_en el 97_), un porcentaje, algo que hicisteis entre dos o entre tres y algo que dura las veinticuatro horas."
+              format: "25–75 palabras"
+              words: [16, 105]
+              sentences: 4
+              checks:
+                - label: "el año corto"
+                  re: "\\ben el \\d\\d\\b|\\ben el (noventa|ochenta|setenta)\\b"
+                - label: "un porcentaje"
+                  re: "\\b(el|un) (\\w+ )?\\w+ por ciento\\b|\\b(el|un) \\d+\\b(?! de (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre))"
+                - label: "entre los dos, entre los tres"
+                  re: "\\bentre (los|las) (dos|tres|cuatro|cinco|seis)\\b"
+                - label: "las veinticuatro horas"
+                  re: "\\blas (veinticuatro|24) horas\\b"
+              sample: "Nací en el 90 con cuatro kilos y mucha prisa. El 60 % de mi infancia la pasé debajo de una mesa. En el 98 mi hermana y yo cocinamos una tarta entre las dos; los bomberos fueron muy amables. Ahora tengo gemelos, así que trabajo las veinticuatro horas."
+              sample_ru: "Я родилась в 90-м, с весом четыре кило и в большой спешке. Шестьдесят процентов детства провела под столом. В 98-м мы с сестрой вдвоём испекли торт; пожарные были очень любезны. Теперь у меня близнецы, так что я работаю круглые сутки."
+      - recap:
+          phrase: "Faltan siete artículos."
+
+  - id: repaso_dos
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · выгонять · мятежник"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow:
+      - la
+      - el
+      - de
+      - en
+      - a
+      - estado
+      - golpe
+      - dura
+      - un
+      - al
+      - "jamón"
+      - "opinión"
+      - vegetariano
+      - "está"
+      - puso
+      - su
+      - que
+      - lo
+      - importante
+      - es
+      - fue
+      - era
+      - por
+      - significa
+      - colegio
+      - novela
+      - expulsaron
+      - hubo
+      - para
+      - palabras
+      - "traducción"
+      - una
+      - se
+      - tortilla
+      - elige
+      - ordena
+      - frase
+      - "qué"
+      - "abrió"
+      - expediente
+      - rosa
+      - sepas
+      - del
+      - "sometió"
+    blocks:
+      - choose:
+          title: "Escucha y elige la traducción"
+          rule: none
+          items:
+            - say: "Hubo un golpe de Estado."
+              options: "Произошёл государственный переворот. | Он всегда навязывает своё мнение. | Ирина открыла личное дело."
+              explain: "Hubo un golpe de Estado. — Произошёл государственный переворот."
+              noaudio:
+                q: "¿Qué significa «Hubo un golpe de Estado»?"
+                options: "Произошёл государственный переворот. | Он всегда навязывает своё мнение. | Ирина открыла личное дело."
+            - say: "Sometió al novio a tres pruebas: la tortilla, el gato y la abuela."
+              options: "Она подвергла жениха трём испытаниям: тортильей, котом и бабушкой. | В любовном романе никто не моет посуду: посмотрят друг на друга, и готово. | Произошёл государственный переворот."
+              explain: "Sometió al novio a tres pruebas: la tortilla, el gato y la abuela. — Она подвергла жениха трём испытаниям: тортильей, котом и бабушкой."
+              noaudio:
+                q: "¿Qué significa «Sometió al novio a tres pruebas: la tortilla, el gato y la abuela»?"
+                options: "Она подвергла жениха трём испытаниям: тортильей, котом и бабушкой. | В любовном романе никто не моет посуду: посмотрят друг на друга, и готово. | Произошёл государственный переворот."
+      - write:
+          title: "Recuerda la palabra"
+          rule: none
+          items:
+            - q: "Он увидел мой окорок и позеленел от зависти, а ведь он вегетарианец. Vio mi jamón y se puso ___ de envidia, y es vegetariano."
+              a: verde
+              format: "una palabra, empieza por «v…»"
+              explain: "Vio mi jamón y se puso verde de envidia, y es vegetariano. — Он увидел мой окорок и позеленел от зависти, а ведь он вегетарианец."
+            - q: "В любовном романе никто не моет посуду: посмотрят друг на друга, и готово. En la ___ nadie friega: se miran y ya está."
+              a: "novela rosa"
+              format: "2 palabras, empieza por «n…»"
+              explain: "En la novela rosa nadie friega: se miran y ya está. — В любовном романе никто не моет посуду: посмотрят друг на друга, и готово."
+            - q: "Его дедушка был республиканцем. Su abuelo era ___."
+              a: republicano
+              format: "una palabra, empieza por «r…»"
+              explain: "Su abuelo era republicano. — Его дедушка был республиканцем."
+      - build:
+          title: "Ordena la frase"
+          rule: none
+          items:
+            - es: "Mi hijo es un rebelde."
+              ru: "Мой сын — бунтарь."
+      - write:
+          title: "Recuerda la palabra"
+          rule: none
+          items:
+            - q: "Его исключили из школы. Lo ___ del colegio."
+              a: expulsaron
+              format: "una palabra, empieza por «e…»"
+              explain: "Lo expulsaron del colegio. — Его исключили из школы."
+            - q: "Ирина открыла личное дело. Irina abrió el ___."
+              a: expediente
+              format: "una palabra, empieza por «e…»"
+              explain: "Irina abrió el expediente. — Ирина открыла личное дело."
+            - q: "К твоему сведению, твой кот завтракает у меня. И ужинает. Para que lo ___, tu gato desayuna en mi casa. Y cena."
+              a: sepas
+              format: "una palabra, empieza por «s…»"
+              explain: "Para que lo sepas, tu gato desayuna en mi casa. Y cena. — К твоему сведению, твой кот завтракает у меня. И ужинает."
+            - q: "Репрессии были жестокими. La ___ fue dura."
+              a: "represión"
+              format: "una palabra, empieza por «r…»"
+              explain: "La represión fue dura. — Репрессии были жестокими."
+            - q: "Он всегда навязывает своё мнение. Siempre ___ su opinión."
+              a: impone
+              format: "una palabra, empieza por «i…»"
+              explain: "Siempre impone su opinión. — Он всегда навязывает своё мнение."
+            - q: "Её свидетельство важно. Su ___ es importante."
+              a: testimonio
+              format: "una palabra, empieza por «t…»"
+              explain: "Su testimonio es importante. — Её свидетельство важно."
+
+  - id: vocab_banco
+    kind: vocab
+    title: "Fermina tiene un queso"
+    goal: "понять, что просит банк, когда у тебя просят поручителя"
+    version: 2
+    allow:
+      - la
+      - "garantía"
+      - "garantías"
+      - el
+      - "crédito"
+      - "créditos"
+      - "inversión"
+      - inversiones
+      - codo
+      - codos
+      - forma
+      - formas
+      - "generación"
+      - generaciones
+      - "carnicería"
+      - "carnicerías"
+      - margen
+      - margenes
+      - agujero
+      - agujeros
+      - los
+      - informe
+      - de
+      - hotel
+      - en
+      - "está"
+      - da
+      - dio
+      - lleva
+      - paga
+      - pagar
+      - pago
+      - "pagué"
+    vocab:
+      - "🤝 el aval [аба́ль] — поручительство, гарантия {forms: [avales]} :: El banco pide un aval. — Банк требует поручителя."
+      - "🔐 la fianza [фья́нθа] — залог (при аренде жилья) {forms: [fianzas], note: \"Судебный залог — тоже _fianza_.\"} :: Pagué dos meses de fianza. — Я внёс залог за два месяца."
+      - "🧾 pagar la comunidad [пага́р ла комунида́д] — платить взносы за содержание дома {forms: [pago la comunidad, paga la comunidad, comunidad, paga, pagaba, pagabais, pagaban, pagabas, pagado, pagamos, pagan, pagando, pagaron, pagaría, pagaríais, pagaríamos, pagarían, pagarías, pagas, pagaste, pagasteis, pago, pagué, pagábamos, pagáis, pagó], note: \"То же, что _los gastos de comunidad_: лестница, лифт, крыша. Свет и вода в квартире сюда не входят.\"} :: Hay que pagar la comunidad. — Надо платить за содержание дома."
+      - "🎽 el patrocinio [патроθи́ньо] — спонсорство {forms: [patrocinios]} :: Buscamos patrocinio para el equipo. — Мы ищем спонсора для команды."
+      - "🌱 a largo plazo [а ла́рго пла́θо] — в долгосрочной перспективе {forms: [largo plazo, plazo]} :: Es una inversión a largo plazo. — Это долгосрочное вложение."
+    blocks:
+      - "Lunes, 19 de octubre, diez de la mañana. Huesca. La directora del banco es la misma que en marzo dijo que sí. Ha leído el informe entero, hasta el margen."
+      - table:
+          title: "Antes de escuchar"
+          rows:
+            - ["la garantía", "гарантия"]
+            - ["el crédito", "кредит"]
+            - ["la inversión", "вложение"]
+            - ["el codo", "локоть"]
+            - ["la forma", "форма"]
+            - ["la generación", "поколение"]
+            - ["la carnicería", "мясная лавка"]
+            - ["el margen", "поле страницы"]
+            - ["el agujero", "дыра"]
+      - dialogue:
+          id: aval_91
+          lines:
+            - "Directora: Cuarenta mil euros para pasar el invierno. ¿Y si no los devuelve? | Сорок тысяч евро, чтобы пережить зиму. А если вы их не вернёте?"
+            - "Nuria: Los devolveré. | Верну."
+            - "Directora: La creo. El banco, no. Necesito un aval. | Я вам верю. Банк — нет. Мне нужно поручительство."
+            - "Nuria: Tengo un hotel. | У меня есть отель."
+            - "Directora: Ese ya nos lo dio en marzo. Alguien tiene que firmar con usted. | Его вы нам отдали ещё в марте. Кто-то должен подписать вместе с вами."
+            - "Nuria: En el pueblo somos doscientos doce. | Нас в деревне двести двенадцать."
+            - "Directora: ¿Alguno tiene dinero? | У кого-нибудь есть деньги?"
+            - "Nuria: Fermina tiene un queso. | У Фермины есть сыр."
+            - "Directora: … ¿De qué tamaño? | … Большой?"
+      - choose:
+          title: "¿Qué has entendido?"
+          source: aval_91
+          items:
+            - q: "¿Qué le pide el banco a Nuria?"
+              options: "Una persona que responda con ella. | Una habitación gratis cada invierno. | Un informe nuevo sin nada en el margen."
+              explain: "«Alguien tiene que firmar con usted»."
+            - q: "¿Por qué no sirve el hotel?"
+              options: "Ya responde por el primer crédito. | Está demasiado lejos de Huesca. | Es de Pilar y no de Nuria."
+              explain: "«Ese ya nos lo dio en marzo»."
+      - learn: ["el aval", "la fianza", "pagar la comunidad"]
+      - match:
+          title: "Relaciona las parejas"
+          free: true
+          rule: none
+          pairs: ["el aval — поручительство, гарантия", "la fianza — залог (при аренде жилья)", "pagar la comunidad — платить взносы за содержание дома"]
+      - write:
+          title: "Escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - q: "Тёща подписала поручительство и теперь каждый день с нами ужинает. Mi suegra firmó el ___ y ahora cena con nosotros todos los días."
+              a: aval
+              format: "una palabra"
+              explain: "Mi suegra firmó el aval y ahora cena con nosotros todos los días. — Тёща подписала поручительство и теперь каждый день с нами ужинает."
+            - q: "Я лишился залога из-за кота, которого по договору не существовало. Perdí la ___ por culpa de un gato que, según el contrato, no existía."
+              a: fianza
+              format: "una palabra"
+              explain: "Perdí la fianza por culpa de un gato que, según el contrato, no existía. — Я лишился залога из-за кота, которого по договору не существовало."
+            - q: "Я плачу взносы за дом с 2009 года, а соседей до сих пор не знаю. Pago ___ desde 2009 y todavía no conozco a ningún vecino."
+              a: "la comunidad"
+              format: "2 palabras"
+              explain: "Pago la comunidad desde 2009 y todavía no conozco a ningún vecino. — Я плачу взносы за дом с 2009 года, а соседей до сих пор не знаю."
+      - learn: ["el patrocinio", "a largo plazo"]
+      - match:
+          title: "Relaciona las parejas"
+          free: true
+          rule: none
+          pairs: ["el patrocinio — спонсорство", "a largo plazo — в долгосрочной перспективе"]
+      - write:
+          title: "Escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - q: "Благодаря спонсорству мясной лавки у команды на спине чоризо. Gracias al ___ de la carnicería, el equipo lleva un chorizo en la espalda."
+              a: patrocinio
+              format: "una palabra"
+              explain: "Gracias al patrocinio de la carnicería, el equipo lleva un chorizo en la espalda. — Благодаря спонсорству мясной лавки у команды на спине чоризо."
+            - q: "В долгосрочной перспективе все свитера достаются псу. A ___, todos los jerséis acaban en el perro."
+              a: "largo plazo"
+              format: "2 palabras"
+              explain: "A largo plazo, todos los jerséis acaban en el perro. — В долгосрочной перспективе все свитера достаются псу."
+      - choose:
+          title: "¿De qué habla?"
+          free: true
+          skill: banco_b2
+          rule: none
+          items:
+            - q: "«Se lo devuelvo cuando deje el piso, si no ha roto nada»."
+              options: "De la fianza. | Del patrocinio. | De pagar la comunidad."
+              explain: "El dinero que se da al entrar a vivir."
+            - q: "«Si él no paga, pago yo»."
+              options: "De un aval. | De una fianza de dos meses. | De una inversión a largo plazo."
+              explain: "Firma y responde por otro."
+            - q: "«Este mes es por la escalera y el ascensor»."
+              options: "De pagar la comunidad. | De la factura de la luz del salón. | Del patrocinio de un equipo."
+              explain: "Lo que es de todos los vecinos."
+      - write:
+          title: "La palabra que falta"
+          free: true
+          skill: banco_b2
+          rule: none
+          format: "una palabra"
+          items:
+            - q: "Nadie quiso firmar el ___, así que el banco dijo que no."
+              a: aval
+              explain: "Alguien responde por ti → el aval."
+            - q: "A corto plazo es un árbol muy feo; a ___ plazo, da sombra a tres generaciones."
+              a: largo
+              explain: "Dentro de muchos años → a largo plazo."
+            - q: "El dueño se quedó con la ___ por un agujero en la pared con forma de codo."
+              a: fianza
+              explain: "El dinero de la entrada → la fianza."
+      - write:
+          title: "Escucha y escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - say: "Perdí la fianza por culpa de un gato que, según el contrato, no existía."
+              q: "Perdí la ___ por culpa de un gato que, según el contrato, no existía."
+              a: fianza
+              format: "una palabra"
+              noaudio:
+                q: "Я лишился залога из-за кота, которого по договору не существовало. Perdí la ___ por culpa de un gato que, según el contrato, no existía."
+                a: fianza
+                format: "una palabra"
+              explain: "Perdí la fianza por culpa de un gato que, según el contrato, no existía. — Я лишился залога из-за кота, которого по договору не существовало."
+            - say: "Gracias al patrocinio de la carnicería, el equipo lleva un chorizo en la espalda."
+              q: "Gracias al ___ de la carnicería, el equipo lleva un chorizo en la espalda."
+              a: patrocinio
+              format: "una palabra"
+              noaudio:
+                q: "Благодаря спонсорству мясной лавки у команды на спине чоризо. Gracias al ___ de la carnicería, el equipo lleva un chorizo en la espalda."
+                a: patrocinio
+                format: "una palabra"
+              explain: "Gracias al patrocinio de la carnicería, el equipo lleva un chorizo en la espalda. — Благодаря спонсорству мясной лавки у команды на спине чоризо."
+      - build:
+          title: "Ordena la frase"
+          free: true
+          rule: none
+          items:
+            - es: "El banco pide un aval."
+              ru: "Банк требует поручителя."
+            - es: "Pagué dos meses de fianza."
+              ru: "Я внёс залог за два месяца."
+      - choose:
+          title: "Escucha y elige"
+          free: true
+          rule: none
+          items:
+            - say: "Perdí la fianza por culpa de un gato que, según el contrato, no existía."
+              options: "Я лишился залога из-за кота, которого по договору не существовало. | В договоре было написано, что кот оплатит залог. | Залог вернули, потому что кот ничего не испортил."
+              explain: "Perdí la fianza por culpa de un gato que, según el contrato, no existía. — Я лишился залога из-за кота, которого по договору не существовало."
+              noaudio:
+                q: "¿Qué significa «Perdí la fianza por culpa de un gato que, según el contrato, no existía»?"
+                options: "Я лишился залога из-за кота, которого по договору не существовало. | В договоре было написано, что кот оплатит залог. | Залог вернули, потому что кот ничего не испортил."
+            - say: "A largo plazo, todos los jerséis acaban en el perro."
+              options: "В долгосрочной перспективе все свитера достаются псу. | Пёс надолго спрятал все свитера. | Свитер для пса — выгодное вложение."
+              explain: "A largo plazo, todos los jerséis acaban en el perro. — В долгосрочной перспективе все свитера достаются псу."
+              noaudio:
+                q: "¿Qué significa «A largo plazo, todos los jerséis acaban en el perro»?"
+                options: "В долгосрочной перспективе все свитера достаются псу. | Пёс надолго спрятал все свитера. | Свитер для пса — выгодное вложение."
+      - recap:
+          phrase: "¿De qué tamaño?"
+
+  - id: trato
+    kind: practice
+    title: "A ese caballo, mírale el diente"
+    goal: "отказать щедрому человеку и предложить своё"
+    version: 2
+    allow:
+      - "Ferrer"
+      - by
+      - la
+      - fachada
+      - fachadas
+      - placa
+      - placas
+      - negociable
+      - el
+      - trato
+      - tratos
+      - "condición"
+      - condiciones
+      - de
+      - hotel
+      - coliflor
+      - en
+      - a
+      - cambio
+      - con
+      - claro
+      - hasta
+      - entonces
+      - "oído"
+      - dar
+      - hace
+      - "dé"
+      - da
+      - diente
+      - "bolígrafo"
+      - dile
+      - deja
+      - firmar
+      - dan
+      - tengo
+      - un
+      - delante
+      - como
+      - negocio
+      - metros
+      - "está"
+      - depende
+      - poner
+      - barco
+      - que
+      - seguir
+      - completa
+      - lo
+      - ofrecer
+      - ofrecemos
+      - banco
+      - piano
+      - falta
+      - vende
+      - es
+      - ser
+      - consejos
+      - firma
+      - gratis
+      - campo
+      - amable
+      - sentado
+      - chat
+      - por
+      - significa
+      - parece
+      - imposible
+      - seria
+      - palabras
+      - "traducción"
+      - "razón"
+      - vivo
+      - una
+      - se
+      - me
+      - letras
+      - dicho
+      - elige
+      - ordena
+      - frase
+      - "qué"
+      - queda
+      - le
+      - sin
+      - oferta
+      - id
+      - va
+      - vaya
+      - pones
+      - "límite"
+      - negociar
+      - pueblo
+      - cosa
+      - siga
+      - quieres
+      - universo
+      - toca
+      - extra
+      - "día"
+      - "no"
+      - vuelva
+      - corto
+      - huesca
+      - del
+      - aparcado
+    blocks:
+      - "Martes, 20 de octubre. Ferrer ha aparcado delante del hotel. Ha oído en Huesca que hace falta un aval. «Lo firmo yo», dice. «Gratis». Pilar deja la cuchara: «A ese caballo, mírale el diente»."
+      - table:
+          title: "Palabras de la lección"
+          rows:
+            - ["la fachada", "фасад"]
+            - ["la placa", "табличка"]
+            - [negociable, "обсуждаемый"]
+            - ["el trato", "сделка"]
+            - ["la condición", "условие"]
+      - table:
+          id: trato_91
+          slide: new
+          title: "Decir que no y seguir hablando"
+          rows:
+            - [agradecer, "**Le agradezco la oferta, pero…**"]
+            - ["buscar el diente", "**¿Y qué pide usted a cambio?**"]
+            - ["poner el límite", "**El nombre no es negociable.**"]
+            - ["ofrecer otra cosa", "**Lo que sí puedo ofrecerle es…**"]
+            - ["no contestar hoy", "**Déjeme pensarlo hasta el jueves.**"]
+      - more:
+          title: "По-русски"
+          text: "Поблагодарить, спросить о цене подарка, назвать одно «нет» и сразу предложить своё. Одно твёрдое «нет» слышно лучше, чем пять мягких."
+      - choose:
+          title: "Elige la frase"
+          skill: negociar_b2
+          rule: trato_91
+          items:
+            - q: "Te ofrecen algo gratis y no entiendes por qué."
+              options: "¿Y qué pide usted a cambio? | ¡Qué amable! ¿Dónde hay que firmar? | No, gracias, y no vuelva por aquí."
+              explain: "Buscas el diente sin ofender."
+            - q: "Hay una sola cosa que no vas a dar nunca."
+              options: "Eso no es negociable. | Eso ya lo veremos otro día. | Eso depende de lo que me dé usted."
+              explain: "El límite, corto y claro."
+            - q: "Has dicho que no y quieres que siga sentado."
+              options: "Lo que sí puedo ofrecerle es una cena. | Pues entonces no hay nada más que hablar. | Le agradezco mucho que se vaya ya."
+              explain: "Un «no» y una puerta abierta."
+      - write:
+          title: "Completa"
+          skill: negociar_b2
+          rule: trato_91
+          format: "una palabra"
+          items:
+            - q: "Le (agradecer, yo) ___ la oferta, pero ya tengo tres abuelas que me dan consejos."
+              a: agradezco
+              explain: "Agradecer, yo → agradezco."
+            - q: "Déjeme (pensar + lo) ___ hasta el jueves."
+              a: pensarlo
+              explain: "Déjeme + infinitivo + lo → pensarlo."
+            - q: "¿Qué pide usted a ___ de la firma?"
+              a: cambio
+              explain: "A cambio de…"
+      - build:
+          title: "Ordena la frase"
+          skill: negociar_b2
+          rule: trato_91
+          items:
+            - es: "Lo que sí puedo ofrecerle es una mesa."
+              ru: "Что я точно могу вам предложить, так это столик."
+              alt: ["Una mesa es lo que sí puedo ofrecerle."]
+              extra: [ofrecer]
+            - es: "El nombre del hotel no es negociable."
+              ru: "Название отеля не обсуждается."
+              alt: ["No es negociable el nombre del hotel."]
+              extra: [negocio]
+      - choose:
+          title: "Escucha y elige la traducción"
+          skill: negociar_b2
+          rule: trato_91
+          items:
+            - say: "Le agradezco el piano, pero vivo en un barco."
+              options: "Спасибо вам за пианино, но я живу на корабле. | Спасибо, что поиграли мне на корабле. | Я обменял пианино на корабль."
+              explain: "Le agradezco el piano, pero vivo en un barco. — Спасибо вам за пианино, но я живу на корабле."
+              noaudio:
+                q: "¿Qué significa «Le agradezco el piano, pero vivo en un barco»?"
+                options: "Спасибо вам за пианино, но я живу на корабле. | Спасибо, что поиграли мне на корабле. | Я обменял пианино на корабль."
+            - say: "Podemos bajar el precio, pero el perro va incluido."
+              options: "Мы можем снизить цену, но пёс входит в комплект. | Если возьмёте пса, цена будет выше. | Пёс не продаётся ни за какую цену."
+              explain: "Podemos bajar el precio, pero el perro va incluido. — Мы можем снизить цену, но пёс входит в комплект."
+              noaudio:
+                q: "¿Qué significa «Podemos bajar el precio, pero el perro va incluido»?"
+                options: "Мы можем снизить цену, но пёс входит в комплект. | Если возьмёте пса, цена будет выше. | Пёс не продаётся ни за какую цену."
+      - chat:
+          id: ferrer_91
+          title: "Ferrer, con un bolígrafo muy caro"
+          with: "Ferrer"
+          skill: [negociar_b2, banco_b2]
+          turns:
+            - say: "Yo firmo el aval y ustedes pasan el invierno. No pido nada. Bueno, casi nada. | Я подписываю поручительство, а вы переживаете зиму. Я ничего не прошу. Ну, почти ничего."
+              task: "Agradéceselo y pregúntale qué pide a cambio. De usted."
+              compose:
+                format: ""
+                words: [6, 40]
+                checks:
+                  - label: agradeces
+                    re: "\\b(gracias|agradezco|agradecemos|amable|generos\\w+)\\b"
+                  - label: "a cambio"
+                    re: "\\b(a cambio|que pide|que quiere|casi nada|que (es|seria) (ese|lo)|condicion\\w*)\\b"
+                sample: "Le agradezco la oferta. ¿Y qué es ese «casi nada» que pide a cambio?"
+                sample_ru: "Спасибо за предложение. А что это за «почти ничего», которое вы просите взамен?"
+            - say: "Un pequeño patrocinio. En la fachada, en letras de dos metros: «Hotel Universo, by Ferrer». | Небольшое спонсорство. На фасаде, буквами по два метра: «Hotel Universo, by Ferrer»."
+              task: "Dile que el nombre no se toca y ofrécele otra cosa."
+              compose:
+                format: ""
+                words: [8, 50]
+                checks:
+                  - label: "pones el límite"
+                    re: "\\b(no es negociable|no se (toca|vende|cambia)|no puede ser|ni hablar|imposible|el nombre no|la fachada no|eso no)\\b"
+                  - label: "ofreces otra cosa"
+                    re: "\\b(puedo ofrecerle|podemos ofrecerle|le ofrezco|le ofrecemos|podriamos|podria|que le parece|en cambio|lo que si|a cambio|una (placa|mesa|cena|habitacion))\\b"
+                sample: "El nombre no es negociable. Lo que sí puedo ofrecerle es una placa pequeña en la mesa cuatro."
+                sample_ru: "Название не обсуждается. А вот что я могу вам предложить, так это маленькую табличку на столике номер четыре."
+            - say: "¿En una mesa? Mi nombre está en tres hoteles y en un campo de golf. Fírmeme hoy y no discutimos. | На столике? Моё имя — на трёх отелях и одном поле для гольфа. Подпишите сегодня, и спорить не о чем."
+              task: "No firmes hoy. Pide tiempo y da una razón."
+              compose:
+                format: ""
+                words: [6, 45]
+                checks:
+                  - label: "pides tiempo"
+                    re: "\\b(dejeme|pensar\\w*|hasta (el|manana|la)|hoy no|no firmo|otro dia|manana|unos dias|tiempo|jueves)\\b"
+                  - label: "una razón"
+                    re: "\\b(porque|por|como|es que|ya que|tengo que|quiero|antes|primero)\\b"
+                sample: "Hoy no firmo nada. Déjeme pensarlo hasta el jueves, porque antes quiero hablar con el pueblo."
+                sample_ru: "Сегодня я ничего не подпишу. Дайте подумать до четверга: сначала я хочу поговорить с деревней."
+            - say: "El pueblo. Cuatro gatos. En fin, el jueves. ¿Queda coliflor? | Деревня. Полторы калеки. Ладно, до четверга. Цветная капуста ещё есть?"
+      - recap:
+          phrase: "Queda coliflor."
+
+  - id: vocab_animo
+    kind: vocab
+    title: "Un rebaño entero"
+    goal: "сказать, кто всё видит в розовом свете, а кто — в чёрном"
+    version: 2
+    allow:
+      - el
+      - "rebaño"
+      - "rebaños"
+      - la
+      - "garantía"
+      - "garantías"
+      - oveja
+      - ovejas
+      - puente
+      - puentes
+      - arrancar
+      - "mecánico"
+      - "mecánicos"
+      - criar
+      - los
+      - macarrones
+      - pesimista
+      - textura
+      - texturas
+      - curva
+      - curvas
+      - negocio
+      - negocios
+      - "máquina"
+      - "máquinas"
+      - optimista
+      - adelante
+      - de
+      - hotel
+      - furgoneta
+      - en
+      - estar
+      - "estará"
+      - estoy
+      - "está"
+      - costar
+      - costara
+      - cuestan
+      - cueste
+      - ganar
+      - lleva
+      - arranca
+      - crio
+      - saldremos
+      - sale
+      - salieron
+      - salir
+      - tener
+      - tiene
+    vocab:
+      - "🌸 verlo todo de color de rosa [бэ́рло то́до дэ коло́р дэ ро́са] — видеть всё в розовом свете {forms: [de color de rosa, lo ve todo de color de rosa, lo veo todo de color de rosa], reg: разговорное} :: Lo ves todo de color de rosa. — Ты видишь всё в розовом свете."
+      - "🌑 verlo muy negro [бэ́рло муй нэ́гро] — видеть всё в чёрном свете {forms: [lo veo muy negro, lo ve muy negro, lo ven muy negro, lo vio muy negro], reg: разговорное} :: Lo veo muy negro. — Мне это кажется безнадёжным."
+      - "🛶 salir adelante [сали́р адэла́нтэ] — выкарабкаться, справиться {forms: [sale adelante, saldremos adelante, salieron adelante, salió adelante, salimos adelante, saldrán adelante, saldría, saldríais, saldríamos, saldrían, saldrías, sale, salen, sales, salgo, salido, saliendo, salieron, salimos, saliste, salisteis, salió, salí, salía, salíais, salíamos, salían, salías, salís]} :: Saldremos adelante. — Мы выкарабкаемся."
+      - "🏁 a toda costa [а то́да ко́ста] — любой ценой {forms: [toda costa, costa]} :: Quiere ganar a toda costa. — Он хочет победить любой ценой."
+      - "🐥 estar pelado [эста́р пэла́до] — сидеть без гроша {forms: [pelada, pelados, peladas, estaba, estabais, estaban, estabas, estado, estamos, estando, estaría, estaríais, estaríamos, estarían, estarías, estoy, estuve, estuvieron, estuvimos, estuviste, estuvisteis, estuvo, está, estábamos, estáis, están, estás], reg: сленг, note: \"Узнавайте; сами говорите _no tengo un euro_.\"} :: Este mes estoy pelado. — В этом месяце я на мели."
+      - "🍝 tener pasta [тэнэ́р па́ста] — быть при деньгах {forms: [tiene pasta, tienen pasta, tengo pasta, tendría, tendríais, tendríamos, tendrían, tendrías, tenemos, tengo, tenido, teniendo, tenéis, tenía, teníais, teníamos, tenían, tenías, tiene, tienen, tienes, tuve, tuvieron, tuvimos, tuviste, tuvisteis, tuvo], reg: сленг, note: \"Узнавайте: _pasta_ в разговоре — деньги.\"} :: Su tío tiene pasta. — У её дяди водятся деньги."
+    blocks:
+      - "Jueves, 22 de octubre. A las nueve, delante del banco de Huesca hay una furgoneta con siete vecinos dentro. Ignacio ha tardado hora y media. «Lo veo muy negro», decía en cada curva."
+      - table:
+          title: "Antes de escuchar"
+          rows:
+            - ["el rebaño", "стадо"]
+            - ["la garantía", "гарантия"]
+            - ["la oveja", "овца"]
+            - ["el puente", "мост"]
+            - [arrancar, "заводиться"]
+            - ["el mecánico", "механик"]
+            - [criar, "растить"]
+            - ["los macarrones", "макароны"]
+            - [pesimista, "пессимист"]
+            - ["la textura", "текстура"]
+            - ["la curva", "поворот"]
+            - ["el negocio", "дело, бизнес"]
+            - ["la máquina", "машина"]
+            - [optimista, "оптимист"]
+      - dialogue:
+          id: rebano_91
+          lines:
+            - "Directora: ¿Cuántos son? | Сколько вас?"
+            - "Nuria: Cuatro gatos. Siete, si contamos al que conduce. | Раз-два и обчёлся. Семеро, если считать водителя."
+            - "Directora: ¿Y qué ponen de aval? | И что вы даёте в залог?"
+            - "Emilio: Cuatrocientas ovejas. | Четыреста овец."
+            - "Directora: Un rebaño no lo ha aceptado nunca este banco. | Стадо этот банк не принимал ещё никогда."
+            - "Emilio: En primavera se duplica. Dígame qué cuenta suya hace eso. | Весной оно удваивается. Назовите мне хоть один ваш счёт, который так умеет."
+            - "Directora: … | …"
+            - "Nuria: Y la peluquería de Reme, y el piano de don Vicente. | И парикмахерская Реме, и пианино дона Висенте."
+            - "Directora: Necesito un bolígrafo. Y sentarme. | Мне нужна ручка. И стул."
+      - choose:
+          title: "¿Qué has entendido?"
+          source: rebano_91
+          items:
+            - q: "¿Con qué responde Emilio por el hotel?"
+              options: "Con sus animales. | Con la furgoneta de Ignacio. | Con una cuenta en otro banco."
+              explain: "«Cuatrocientas ovejas»."
+            - q: "¿Por qué dice Emilio que es buen negocio?"
+              options: "El rebaño crece cada primavera. | Las ovejas no cuestan nada. | Ha vendido la mitad del rebaño."
+              explain: "«En primavera se duplica»."
+      - learn: ["verlo todo de color de rosa", "verlo muy negro", "salir adelante"]
+      - match:
+          title: "Relaciona las parejas"
+          free: true
+          rule: none
+          pairs:
+            - "verlo todo de color de rosa — видеть всё в розовом свете"
+            - "verlo muy negro — видеть всё в чёрном свете"
+            - "salir adelante — выкарабкаться, справиться"
+      - write:
+          title: "Escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - q: "Она видит всё в розовом свете: вчера у неё сгорел ужин, а она рассуждала о «текстурах». Lo ve todo de color ___: ayer se le quemó la cena y habló de «texturas»."
+              a: "de rosa"
+              format: "2 palabras"
+              explain: "Lo ve todo de color de rosa: ayer se le quemó la cena y habló de «texturas». — Она видит всё в розовом свете: вчера у неё сгорел ужин, а она рассуждала о «текстурах»."
+            - q: "Он видит всё в чёрном свете — впрочем, он и дома ходит в тёмных очках. Lo ve ___, y eso que lleva las gafas de sol puestas en casa."
+              a: "muy negro"
+              format: "2 palabras"
+              explain: "Lo ve muy negro, y eso que lleva las gafas de sol puestas en casa. — Он видит всё в чёрном свете — впрочем, он и дома ходит в тёмных очках."
+            - q: "Она подняла пятерых детей с одной швейной машинкой, и все вышли в люди, причём хорошо одетыми. Crio a cinco hijos con una máquina de coser, y todos ___, y bien vestidos."
+              a: "salieron adelante"
+              format: "2 palabras"
+              explain: "Crio a cinco hijos con una máquina de coser, y todos salieron adelante, y bien vestidos. — Она подняла пятерых детей с одной швейной машинкой, и все вышли в люди, причём хорошо одетыми."
+      - learn: ["a toda costa", "estar pelado", "tener pasta"]
+      - match:
+          title: "Relaciona las parejas"
+          free: true
+          rule: none
+          pairs: ["a toda costa — любой ценой", "estar pelado — сидеть без гроша", "tener pasta — быть при деньгах"]
+      - write:
+          title: "Escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - q: "Он хотел приехать любой ценой и приехал — на чужую свадьбу. Quería llegar a ___, y llegó: a la boda de otros."
+              a: "toda costa"
+              format: "2 palabras"
+              explain: "Quería llegar a toda costa, y llegó: a la boda de otros. — Он хотел приехать любой ценой и приехал — на чужую свадьбу."
+      - choose:
+          title: "¿Qué palabra falta?"
+          free: true
+          rule: none
+          items:
+            - q: "No voy a la playa: estoy ___, y además me quemo. — На пляж не поеду: я на мели и к тому же обгораю."
+              options: "pelado | muy negro | de rosa"
+              explain: "estar pelado — сидеть без гроша."
+            - q: "Dice que ___, y es verdad: tres kilos de macarrones. — Он говорит, что у него есть «pasta», и это правда: три кило макарон."
+              options: "tiene pasta | toda costa | muy negro"
+              explain: "tener pasta — быть при деньгах."
+      - choose:
+          title: "¿Quién habla?"
+          free: true
+          skill: coste_b2
+          rule: none
+          items:
+            - q: "«Se ha caído el puente, pero así pasearemos más»."
+              options: "Alguien que lo ve todo de color de rosa. | Alguien que lo ve muy negro. | Alguien que está pelado."
+              explain: "Encuentra algo bueno en todo."
+            - q: "«No va a funcionar, y si funciona, se romperá»."
+              options: "Alguien que lo ve muy negro. | Alguien que tiene pasta. | Alguien que sale adelante."
+              explain: "No espera nada bueno."
+            - q: "«Venderé la moto, dormiré menos, pero la tienda no se cierra»."
+              options: "Quiere salvar la tienda a toda costa. | Lo ve todo de color de rosa. | Tiene pasta y no sabe qué hacer."
+              explain: "Cueste lo que cueste."
+      - write:
+          title: "La palabra que falta"
+          free: true
+          skill: coste_b2
+          rule: none
+          format: "una palabra"
+          items:
+            - q: "Saldremos ___, aunque sea empujando."
+              a: adelante
+              explain: "Salir adelante."
+            - q: "Lo ve todo de color de ___: dice que el lunes es un sábado tímido."
+              a: rosa
+              explain: "De color de rosa."
+      - write:
+          title: "Escucha y escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - say: "Lo ve muy negro, y eso que lleva las gafas de sol puestas en casa."
+              q: "Lo ve ___, y eso que lleva las gafas de sol puestas en casa."
+              a: "muy negro"
+              format: "2 palabras"
+              noaudio:
+                q: "Он видит всё в чёрном свете — впрочем, он и дома ходит в тёмных очках. Lo ve ___, y eso que lleva las gafas de sol puestas en casa."
+                a: "muy negro"
+                format: "2 palabras"
+              explain: "Lo ve muy negro, y eso que lleva las gafas de sol puestas en casa. — Он видит всё в чёрном свете — впрочем, он и дома ходит в тёмных очках."
+            - say: "Crio a cinco hijos con una máquina de coser, y todos salieron adelante, y bien vestidos."
+              q: "Crio a cinco hijos con una máquina de coser, y todos ___, y bien vestidos."
+              a: "salieron adelante"
+              format: "2 palabras"
+              noaudio:
+                q: "Она подняла пятерых детей с одной швейной машинкой, и все вышли в люди, причём хорошо одетыми. Crio a cinco hijos con una máquina de coser, y todos ___, y bien vestidos."
+                a: "salieron adelante"
+                format: "2 palabras"
+              explain: "Crio a cinco hijos con una máquina de coser, y todos salieron adelante, y bien vestidos. — Она подняла пятерых детей с одной швейной машинкой, и все вышли в люди, причём хорошо одетыми."
+      - build:
+          title: "Ordena la frase"
+          free: true
+          rule: none
+          items:
+            - es: "Saldremos adelante."
+              ru: "Мы выкарабкаемся."
+            - es: "Quiere ganar a toda costa."
+              ru: "Он хочет победить любой ценой."
+      - choose:
+          title: "Escucha y elige"
+          free: true
+          rule: none
+          items:
+            - say: "Lo ve muy negro, y eso que lleva las gafas de sol puestas en casa."
+              options: "Он видит всё в чёрном свете — впрочем, он и дома ходит в тёмных очках. | Дома темно, потому что он не снимает очков. | Он купил тёмные очки, чтобы не видеть дом."
+              explain: "Lo ve muy negro, y eso que lleva las gafas de sol puestas en casa. — Он видит всё в чёрном свете — впрочем, он и дома ходит в тёмных очках."
+              noaudio:
+                q: "¿Qué significa «Lo ve muy negro, y eso que lleva las gafas de sol puestas en casa»?"
+                options: "Он видит всё в чёрном свете — впрочем, он и дома ходит в тёмных очках. | Дома темно, потому что он не снимает очков. | Он купил тёмные очки, чтобы не видеть дом."
+            - say: "Quería llegar a toda costa, y llegó: a la boda de otros."
+              options: "Он хотел приехать любой ценой и приехал — на чужую свадьбу. | Он опоздал на свадьбу и заплатил за чужую. | Он приехал на свою свадьбу любой ценой."
+              explain: "Quería llegar a toda costa, y llegó: a la boda de otros. — Он хотел приехать любой ценой и приехал — на чужую свадьбу."
+              noaudio:
+                q: "¿Qué significa «Quería llegar a toda costa, y llegó: a la boda de otros»?"
+                options: "Он хотел приехать любой ценой и приехал — на чужую свадьбу. | Он опоздал на свадьбу и заплатил за чужую. | Он приехал на свою свадьбу любой ценой."
+      - compose:
+          title: "Dos amigos en un taller"
+          free: true
+          skill: coste_b2
+          rule: none
+          items:
+            - q: "El coche no arranca. Uno lo ve todo de color de rosa y el otro lo ve muy negro. Escribe lo que dice cada uno y cómo acaba."
+              format: "25–70 palabras"
+              words: [16, 105]
+              sentences: 3
+              checks:
+                - label: "el optimista"
+                  re: "\\b(color de rosa|saldremos adelante|ganga|seguro que|asi (pasearemos|andamos|vamos|podemos|hacemos)|menos mal|por suerte|no pasa nada|que bien|tranquil\\w+|genial|perfecto)\\b"
+                - label: "el pesimista"
+                  re: "\\b(muy negro|ojo de la cara|no gan\\w+ para sustos|nunca|jamas|se acabo|por desgracia|va a costar|costara|no tiene arreglo|ya te lo dije|por las nubes|muerto|imposible|peor)\\b"
+                - label: "el final"
+                  re: "\\b(al final|entonces|gasolina|resulta que|arranc\\w+|mecanic\\w+|llave|a pie|andando|autobus|empuj\\w+)\\b"
+              sample: "—Lo veo muy negro. El arreglo nos va a costar un ojo de la cara. —¡Qué va! Así vamos andando y vemos el río. —Está lloviendo. —Pues el río estará precioso. Al final vino el mecánico, miró y dijo: «Le falta gasolina». Los dos dijeron a la vez: «Ya te lo decía yo»."
+              sample_ru: "— Дело дрянь. Ремонт обойдётся нам в бешеные деньги. — Да ладно! Зато пойдём пешком и посмотрим на реку. — Идёт дождь. — Значит, река будет прекрасна. В конце концов пришёл механик, посмотрел и сказал: «Бензина нет». Оба одновременно сказали: «Я же говорил»."
+      - recap:
+          phrase: "En primavera se duplica."
+
+  - id: escucha_dos
+    kind: practice
+    supplemental: true
+    title: "На слух · Банк и стадо"
+    goal: "узнать на слух слова банка, завтрака и надежды"
+    version: 2
+    allow:
+      - la
+      - el
+      - adelante
+      - los
+      - de
+      - teclas
+      - en
+      - "carnicería"
+      - macarrones
+      - a
+      - con
+      - "oído"
+      - las
+      - suegra
+      - un
+      - tiene
+      - chorizo
+      - al
+      - pago
+      - estoy
+      - costa
+      - "jerséis"
+      - que
+      - "ningún"
+      - equipo
+      - lo
+      - plazo
+      - gafas
+      - piano
+      - falta
+      - es
+      - significa
+      - comunidad
+      - palabras
+      - "traducción"
+      - una
+      - me
+      - elige
+      - frase
+      - "qué"
+      - sin
+      - lleva
+      - ve
+      - todo
+      - salieron
+      - playa
+      - "no"
+      - saldremos
+    blocks:
+      - choose:
+          title: "Escucha y elige la traducción"
+          rule: none
+          items:
+            - say: "No voy a la playa: estoy pelado, y además me quemo."
+              options: "На пляж не поеду: я на мели и к тому же обгораю. | Благодаря спонсорству мясной лавки у команды на спине чоризо. | Он хотел приехать любой ценой и приехал — на чужую свадьбу."
+              explain: "No voy a la playa: estoy pelado, y además me quemo. — На пляж не поеду: я на мели и к тому же обгораю."
+              noaudio:
+                q: "¿Qué significa «No voy a la playa: estoy pelado, y además me quemo»?"
+                options: "На пляж не поеду: я на мели и к тому же обгораю. | Благодаря спонсорству мясной лавки у команды на спине чоризо. | Он хотел приехать любой ценой и приехал — на чужую свадьбу."
+            - say: "Dice que tiene pasta, y es verdad: tres kilos de macarrones."
+              options: "Он говорит, что у него есть «pasta», и это правда: три кило макарон. | Тёща подписала поручительство и теперь каждый день с нами ужинает. | Он видит всё в чёрном свете — впрочем, он и дома ходит в тёмных очках."
+              explain: "Dice que tiene pasta, y es verdad: tres kilos de macarrones. — Он говорит, что у него есть «pasta», и это правда: три кило макарон."
+              noaudio:
+                q: "¿Qué significa «Dice que tiene pasta, y es verdad: tres kilos de macarrones»?"
+                options: "Он говорит, что у него есть «pasta», и это правда: три кило макарон. | Тёща подписала поручительство и теперь каждый день с нами ужинает. | Он видит всё в чёрном свете — впрочем, он и дома ходит в тёмных очках."
+      - write:
+          title: "Escucha y escribe la palabra que falta"
+          rule: none
+          items:
+            - say: "Los médicos descartaron todo menos el chorizo."
+              q: "Los médicos ___ todo menos el chorizo."
+              a: descartaron
+              format: "una palabra"
+              noaudio:
+                q: "Врачи исключили всё, кроме чоризо. Los médicos ___ todo menos el chorizo."
+                a: descartaron
+                format: "una palabra"
+              explain: "Los médicos descartaron todo menos el chorizo. — Врачи исключили всё, кроме чоризо."
+            - say: "Mi suegra firmó el aval y ahora cena con nosotros todos los días."
+              q: "Mi suegra firmó el ___ y ahora cena con nosotros todos los días."
+              a: aval
+              format: "una palabra"
+              noaudio:
+                q: "Тёща подписала поручительство и теперь каждый день с нами ужинает. Mi suegra firmó el ___ y ahora cena con nosotros todos los días."
+                a: aval
+                format: "una palabra"
+              explain: "Mi suegra firmó el aval y ahora cena con nosotros todos los días. — Тёща подписала поручительство и теперь каждый день с нами ужинает."
+      - choose:
+          title: "Escucha y elige la palabra"
+          rule: none
+          items:
+            - say: "Pago la comunidad desde 2009 y todavía no conozco a ningún vecino."
+              q: "¿Qué palabra has oído?"
+              options: "la comunidad | muy negro | salieron adelante"
+              noaudio:
+                q: "Я плачу взносы за дом с 2009 года, а соседей до сих пор не знаю. Pago ___ desde 2009 y todavía no conozco a ningún vecino."
+                options: "la comunidad | muy negro | salieron adelante"
+              explain: "Pago la comunidad desde 2009 y todavía no conozco a ningún vecino. — Я плачу взносы за дом с 2009 года, а соседей до сих пор не знаю."
+            - say: "Lo ve muy negro, y eso que lleva las gafas de sol puestas en casa."
+              q: "¿Qué palabra has oído?"
+              options: "muy negro | salieron adelante | largo plazo"
+              noaudio:
+                q: "Он видит всё в чёрном свете — впрочем, он и дома ходит в тёмных очках. Lo ve ___, y eso que lleva las gafas de sol puestas en casa."
+                options: "muy negro | salieron adelante | largo plazo"
+              explain: "Lo ve muy negro, y eso que lleva las gafas de sol puestas en casa. — Он видит всё в чёрном свете — впрочем, он и дома ходит в тёмных очках."
+      - choose:
+          title: "Escucha y elige la traducción"
+          rule: none
+          items:
+            - say: "Me regalaron un piano sin teclas negras. A caballo regalado…"
+              options: "Мне подарили пианино без чёрных клавиш. Дарёному коню… | В долгосрочной перспективе все свитера достаются псу. | На пляж не поеду: я на мели и к тому же обгораю."
+              explain: "Me regalaron un piano sin teclas negras. A caballo regalado… — Мне подарили пианино без чёрных клавиш. Дарёному коню…"
+              noaudio:
+                q: "¿Qué significa «Me regalaron un piano sin teclas negras. A caballo regalado…»?"
+                options: "Мне подарили пианино без чёрных клавиш. Дарёному коню… | В долгосрочной перспективе все свитера достаются псу. | На пляж не поеду: я на мели и к тому же обгораю."
+            - say: "A largo plazo, todos los jerséis acaban en el perro."
+              options: "В долгосрочной перспективе все свитера достаются псу. | Благодаря спонсорству мясной лавки у команды на спине чоризо. | Он хотел приехать любой ценой и приехал — на чужую свадьбу."
+              explain: "A largo plazo, todos los jerséis acaban en el perro. — В долгосрочной перспективе все свитера достаются псу."
+              noaudio:
+                q: "¿Qué significa «A largo plazo, todos los jerséis acaban en el perro»?"
+                options: "В долгосрочной перспективе все свитера достаются псу. | Благодаря спонсорству мясной лавки у команды на спине чоризо. | Он хотел приехать любой ценой и приехал — на чужую свадьбу."
+      - write:
+          title: "Escucha y escribe la palabra que falta"
+          rule: none
+          items:
+            - say: "Quería llegar a toda costa, y llegó: a la boda de otros."
+              q: "Quería llegar a ___, y llegó: a la boda de otros."
+              a: "toda costa"
+              format: "2 palabras"
+              noaudio:
+                q: "Он хотел приехать любой ценой и приехал — на чужую свадьбу. Quería llegar a ___, y llegó: a la boda de otros."
+                a: "toda costa"
+                format: "2 palabras"
+              explain: "Quería llegar a toda costa, y llegó: a la boda de otros. — Он хотел приехать любой ценой и приехал — на чужую свадьбу."
+            - say: "Gracias al patrocinio de la carnicería, el equipo lleva un chorizo en la espalda."
+              q: "Gracias al ___ de la carnicería, el equipo lleva un chorizo en la espalda."
+              a: patrocinio
+              format: "una palabra"
+              noaudio:
+                q: "Благодаря спонсорству мясной лавки у команды на спине чоризо. Gracias al ___ de la carnicería, el equipo lleva un chorizo en la espalda."
+                a: patrocinio
+                format: "una palabra"
+              explain: "Gracias al patrocinio de la carnicería, el equipo lleva un chorizo en la espalda. — Благодаря спонсорству мясной лавки у команды на спине чоризо."
+      - write:
+          title: "Escucha y escribe"
+          rule: none
+          format: "una frase en español"
+          items:
+            - say: "Lo veo muy negro."
+              a: "Lo veo muy negro"
+              explain: "Lo veo muy negro. — Мне это кажется безнадёжным."
+              noaudio:
+                q: "Escribe en español: «Мне это кажется безнадёжным»."
+                a: "Lo veo muy negro"
+            - say: "Saldremos adelante."
+              a: "Saldremos adelante"
+              explain: "Saldremos adelante. — Мы выкарабкаемся."
+              noaudio:
+                q: "Escribe en español: «Мы выкарабкаемся»."
+                a: "Saldremos adelante"
+
+  - id: practica
+    kind: practice
+    title: "Las cuentas claras"
+    goal: "собрать всё: por, артикль, цифры и разговорные обороты"
+    version: 2
+    allow:
+      - "Navidades"
+      - "Ferrer"
+      - "Lavapiés"
+      - "Compáralas"
+      - la
+      - rodilla
+      - rodillas
+      - planta
+      - plantas
+      - el
+      - turismo
+      - turismos
+      - calculadora
+      - calculadoras
+      - manchar
+      - error
+      - errores
+      - curar
+      - ahorro
+      - ahorros
+      - "lavapiés"
+      - solos
+      - los
+      - ingresos
+      - informe
+      - noche
+      - de
+      - hotel
+      - furgoneta
+      - en
+      - a
+      - cambio
+      - con
+      - claras
+      - nota
+      - da
+      - vale
+      - entera
+      - ojo
+      - las
+      - deja
+      - sobre
+      - quito
+      - un
+      - cuando
+      - tiene
+      - tienes
+      - atreve
+      - pelo
+      - al
+      - tomar
+      - "estación"
+      - cuenta
+      - solo
+      - "está"
+      - puso
+      - tarde
+      - junto
+      - "costó"
+      - cuesta
+      - que
+      - seguir
+      - cara
+      - completa
+      - lo
+      - banco
+      - "estás"
+      - verbo
+      - verbos
+      - falta
+      - nubes
+      - es
+      - era
+      - suerte
+      - gratis
+      - don
+      - incendio
+      - reparto
+      - aceite
+      - chat
+      - por
+      - significa
+      - razones
+      - seguro
+      - para
+      - palabras
+      - "traducción"
+      - "razón"
+      - una
+      - "sofá"
+      - se
+      - me
+      - bien
+      - cuarta
+      - elige
+      - ordena
+      - frase
+      - "qué"
+      - somos
+      - le
+      - sin
+      - culpa
+      - patas
+      - valores
+      - id
+      - llevaba
+      - va
+      - andando
+      - cincuenta
+      - cosa
+      - trapo
+      - reservas
+      - curado
+      - miedo
+      - tarta
+      - entender
+      - entiendo
+      - todo
+      - parte
+      - cuarenta
+      - piso
+      - rosa
+      - "pasó"
+      - frases
+      - extra
+      - "no"
+      - vuelve
+      - "sentó"
+      - sienta
+      - corto
+      - salga
+      - persona
+      - del
+    blocks:
+      - "Jueves por la tarde. La furgoneta vuelve cantando. Nuria corrige el último informe en las rodillas."
+      - table:
+          title: "Palabras de la lección"
+          rows:
+            - ["la rodilla", "колено"]
+            - ["la planta", "этаж"]
+            - ["el turismo", "туризм"]
+            - ["la calculadora", "калькулятор"]
+            - [manchar, "пачкать"]
+            - ["el error", "ошибка"]
+            - [curar, "лечить"]
+            - ["el ahorro", "экономия"]
+      - table:
+          id: resumen_91
+          title: "Todo junto"
+          rows:
+            - ["por qué", "**por miedo**, **por ti**, **por suerte**"]
+            - ["cuánto", "**por 200 €**, 30 € **por noche**"]
+            - ["más o menos", "**por Navidades**, **por Lavapiés**"]
+            - ["con verbos", "**luchar por**, **entender por**, **tomar por**"]
+            - ["con artículo", "**las veinticuatro horas**, **en el 97**, **el 40 %**"]
+            - ["sin artículo", "**en 1997**, habitación **de hotel**"]
+      - more:
+          title: "По-русски"
+          text: "_Por_ называет причину, цену, замену, приблизительное место и время. Артикль говорит: это известное, целое, наше."
+      - choose:
+          title: "Elige lo que falta"
+          skill: [por_valores_b2, articulo_num_b2]
+          rule: resumen_91
+          items:
+            - q: "Lo llamaron «don» ___: llevaba zapatos nuevos."
+              options: "por error | para error | en el error"
+              explain: "La razón → por error."
+            - q: "En la foto ___, mi tío tiene pelo."
+              options: "del 82 | de 82 | en 1982"
+              explain: "Año corto → el 82."
+            - q: "Hay un baño ___ y somos cuarenta y uno."
+              options: "por planta | para planta | de la planta"
+              explain: "El reparto → por planta."
+            - q: "Este mes no llego: el aceite está ___."
+              options: "por las nubes | de color de rosa | a todo trapo"
+              explain: "Un precio altísimo."
+      - write:
+          title: "Una palabra"
+          skill: [por_frases_b2, articulo_num_b2]
+          rule: resumen_91
+          format: "una palabra"
+          items:
+            - q: "Me tomaron ___ médico y ya he curado a dos."
+              a: por
+              explain: "Tomar por → confusión."
+            - q: "Hemos pintado la casa entre ___ cinco, y se nota: tiene cinco colores."
+              a: "los | nosotros"
+              explain: "Ya sabemos quiénes → los cinco."
+            - q: "___ lo visto, el perro también tiene cuenta en el banco."
+              a: "Por"
+              explain: "Por lo visto."
+      - write:
+          title: "Dilo con una sola palabra"
+          skill: [cuentas_b2, banco_b2]
+          rule: resumen_91
+          format: "una palabra"
+          items:
+            - q: "De 19,90 a 20: eso es ___ el precio."
+              a: redondear
+              explain: "19,90 → 20."
+            - q: "El dinero que se deja al alquilar un piso es la ___."
+              a: fianza
+              explain: "Se devuelve si todo está bien."
+      - build:
+          title: "Ordena la frase"
+          skill: [por_valores_b2, cuentas_b2]
+          rule: resumen_91
+          items:
+            - es: "Los precios se han duplicado por culpa del turismo."
+              ru: "Цены удвоились из-за туризма."
+              alt: ["Por culpa del turismo se han duplicado los precios.", "Por culpa del turismo los precios se han duplicado."]
+              extra: [para]
+            - es: "Cobran seis euros por persona y por hora."
+              ru: "Берут шесть евро с человека в час."
+              alt: ["Cobran por persona y por hora seis euros.", "Cobran seis euros por hora y por persona."]
+              extra: [para]
+      - choose:
+          title: "Escucha y elige la traducción"
+          skill: [por_frases_b2, coste_b2]
+          rule: resumen_91
+          items:
+            - say: "Por suerte, cuando estás sin blanca, los amigos caros se van solos."
+              options: "К счастью, когда сидишь без гроша, дорогие друзья уходят сами. | Когда у друзей нет денег, они остаются одни. | К сожалению, дорогие подарки дарят только друзьям."
+              explain: "Por suerte, cuando estás sin blanca, los amigos caros se van solos. — К счастью, когда сидишь без гроша, дорогие друзья уходят сами."
+              noaudio:
+                q: "¿Qué significa «Por suerte, cuando estás sin blanca, los amigos caros se van solos»?"
+                options: "К счастью, когда сидишь без гроша, дорогие друзья уходят сами. | Когда у друзей нет денег, они остаются одни. | К сожалению, дорогие подарки дарят только друзьям."
+            - say: "Entiendo por ahorro mirar una tarta durante diez minutos y seguir andando."
+              options: "Экономия для меня — это десять минут смотреть на торт и пойти дальше. | Чтобы сэкономить, я иду десять минут до магазина с тортами. | Я съедаю торт за десять минут и иду дальше."
+              explain: "Entiendo por ahorro mirar una tarta durante diez minutos y seguir andando. — Экономия для меня — это десять минут смотреть на торт и пойти дальше."
+              noaudio:
+                q: "¿Qué significa «Entiendo por ahorro mirar una tarta durante diez minutos y seguir andando»?"
+                options: "Экономия для меня — это десять минут смотреть на торт и пойти дальше. | Чтобы сэкономить, я иду десять минут до магазина с тортами. | Я съедаю торт за десять минут и иду дальше."
+      - chat:
+          id: mateo_91
+          title: "Mateo, con una calculadora"
+          with: "Mateo"
+          skill: [por_valores_b2, cuentas_b2]
+          turns:
+            - say: "El profesor quiere tres frases sobre el hotel. Empieza tú: ¿cuánto cuesta dormir aquí? | Учитель просит три фразы про отель. Начинай: сколько стоит у нас переночевать?"
+              task: "Completa: «La habitación cuesta cincuenta euros ___». Escribe la frase entera."
+              write: "La habitación cuesta cincuenta euros por noche. | La habitación cuesta 50 euros por noche. | La habitación cuesta 50 € por noche."
+              format: "La habitación cuesta…"
+              mistakes:
+                "para noche": "Распределение — **por noche**, «за ночь»."
+                "en noche": "За ночь — **por noche**."
+              explain: "La habitación cuesta cincuenta euros por noche."
+            - say: "Bien. Ahora, los gastos. ¿Qué pasó en agosto? | Хорошо. Теперь расходы. Что было в августе?"
+              task: "Cuéntalo con un verbo de esta semana: duplicarse, elevarse, incrementarse, estancarse."
+              compose:
+                format: ""
+                words: [4, 35]
+                checks:
+                  - label: "el verbo"
+                    re: "\\bse (han? )?(duplic\\w+|elev\\w+|increment\\w+|estanc\\w+)\\b"
+                  - label: "de qué hablas"
+                    re: "\\b(gastos?|ingresos|reservas|precios?|dinero|huespedes|desayunos|todo)\\b"
+                sample: "En agosto los ingresos se duplicaron, y los gastos también."
+                sample_ru: "В августе доходы удвоились, и расходы тоже."
+            - say: "¿Y por qué no cerráis? Eso me lo va a preguntar seguro. | А почему вы не закрываетесь? Он точно спросит."
+              task: "Da dos razones, una con «por»."
+              compose:
+                format: ""
+                words: [6, 45]
+                checks:
+                  - label: "una razón con por"
+                    re: "\\bpor (?!que\\b)\\w+"
+                  - label: "dos ideas"
+                    re: "\\b(y|ademas|tambien|porque|por otra parte)\\b"
+                sample: "Por la gente que vuelve y por Pilar, porque nadie se atreve a decírselo."
+                sample_ru: "Из-за людей, которые возвращаются, и из-за Пилар: никто не решается ей это сказать."
+            - say: "Eso último lo quito. Lo lee ella. | Последнее я уберу. Она это прочтёт."
+      - compose:
+          title: "Dime cuánto vale"
+          skill: [coste_b2, por_valores_b2]
+          rule: none
+          items:
+            - q: "Algo de tu casa no tiene precio, y otra cosa costó demasiado. Compáralas: cuánto costó cada una, por qué la tienes y cuál salvarías primero."
+              format: "35–80 palabras"
+              words: [23, 115]
+              sentences: 4
+              checks:
+                - label: "cuánto costó"
+                  re: "\\b(cost\\w+|pagu\\w+|por \\w+ euros|euros|un ojo de la cara|ganga|gratis|regal\\w+|por las nubes)\\b"
+                - label: "por qué la tienes"
+                  re: "\\b(por|porque)\\b"
+                - label: "la que no tiene precio"
+                  re: "\\b(no tiene precio|no (la|lo) (venderia|cambiaria|cambio)|ni por|vale mas|recuerd\\w+|era de mi|abuel\\w+|madre|padre)\\b"
+                - label: "cuál salvarías"
+                  re: "\\b(salv\\w+|primero|me llevaria|cogeria|sacaria)\\b"
+              sample: "El sofá me costó un ojo de la cara, y nadie se sienta en él por miedo a mancharlo. La silla de mi abuelo no costó nada: la encontró por la estación, con tres patas. Le puso la cuarta y se sentó cuarenta años. Si hay un incendio, salvo primero la silla. El sofá, que salga solo."
+              sample_ru: "Диван обошёлся мне в бешеные деньги, и никто на него не садится: боятся испачкать. Дедушкин стул не стоил ничего: дедушка нашёл его где-то у вокзала, на трёх ножках. Приделал четвёртую и просидел на нём сорок лет. Если будет пожар, первым спасу стул. А диван пусть выходит сам."
+      - recap:
+          phrase: "Las cuentas claras."
+
+  - id: repaso_tres
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · грех · значок"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow:
+      - la
+      - el
+      - noche
+      - de
+      - en
+      - a
+      - con
+      - sorpresa
+      - ojo
+      - bosque
+      - "llevó"
+      - un
+      - mentira
+      - al
+      - "está"
+      - "riquísimo"
+      - "ningún"
+      - lo
+      - chaqueta
+      - "acabó"
+      - es
+      - era
+      - antigua
+      - por
+      - "allá"
+      - aquella
+      - significa
+      - palabras
+      - "traducción"
+      - siete
+      - cocina
+      - una
+      - se
+      - planchar
+      - elige
+      - ordena
+      - frase
+      - "qué"
+      - le
+      - lleva
+      - camarero
+      - veces
+      - "echó"
+      - pan
+      - quieres
+      - civil
+      - "no"
+      - tonteaba
+      - del
+    blocks:
+      - choose:
+          title: "Escucha y elige la traducción"
+          rule: none
+          items:
+            - say: "Es un hombre muy diplomático."
+              options: "Он очень дипломатичный человек. | В ту ночь никто не стрелял. | Он родился в послевоенные годы."
+              explain: "Es un hombre muy diplomático. — Он очень дипломатичный человек."
+              noaudio:
+                q: "¿Qué significa «Es un hombre muy diplomático»?"
+                options: "Он очень дипломатичный человек. | В ту ночь никто не стрелял. | Он родился в послевоенные годы."
+            - say: "Lleva una insignia en la chaqueta."
+              options: "У него на пиджаке значок. | Они расписались в загсе. | В ту ночь никто не стрелял."
+              explain: "Lleva una insignia en la chaqueta. — У него на пиджаке значок."
+              noaudio:
+                q: "¿Qué significa «Lleva una insignia en la chaqueta»?"
+                options: "У него на пиджаке значок. | Они расписались в загсе. | В ту ночь никто не стрелял."
+      - write:
+          title: "Recuerda la palabra"
+          rule: none
+          items:
+            - q: "«Очень вкусно» — самая древняя ложь во спасение на кухне. «Está riquísimo» es la ___ más antigua de la cocina."
+              a: "mentira blanca"
+              format: "2 palabras, empieza por «m…»"
+              explain: "«Está riquísimo» es la mentira blanca más antigua de la cocina. — «Очень вкусно» — самая древняя ложь во спасение на кухне."
+            - q: "Они расписались в загсе. Se casaron por lo ___."
+              a: civil
+              format: "una palabra, empieza por «c…»"
+              explain: "Se casaron por lo civil. — Они расписались в загсе."
+            - q: "Он флиртовал с девушкой из булочной и завтракал три раза. ___ la chica del pan y desayunaba tres veces."
+              a: "Tonteaba con"
+              format: "2 palabras, empieza por «t…»"
+              explain: "Tonteaba con la chica del pan y desayunaba tres veces. — Он флиртовал с девушкой из булочной и завтракал три раза."
+      - build:
+          title: "Ordena la frase"
+          rule: none
+          items:
+            - es: "Si quieres planchar la lechuga, allá tú."
+              ru: "Хочешь гладить салат — дело твоё."
+      - write:
+          title: "Recuerda la palabra"
+          rule: none
+          items:
+            - q: "Это вовсе не грех. Eso no es ningún ___."
+              a: pecado
+              format: "una palabra, empieza por «p…»"
+              explain: "Eso no es ningún pecado. — Это вовсе не грех."
+            - q: "Он родился в послевоенные годы. Nació en la ___."
+              a: posguerra
+              format: "una palabra, empieza por «p…»"
+              explain: "Nació en la posguerra. — Он родился в послевоенные годы."
+            - q: "Его ждало разочарование: «ужин-сюрприз» оказался салатом. Se llevó ___: la «cena sorpresa» era una ensalada."
+              a: "un chasco"
+              format: "2 palabras, empieza por «u…»"
+              explain: "Se llevó un chasco: la «cena sorpresa» era una ensalada. — Его ждало разочарование: «ужин-сюрприз» оказался салатом."
+            - q: "Лес подожгли. ___ el bosque."
+              a: "Incendiaron"
+              format: "una palabra, empieza por «i…»"
+              explain: "Incendiaron el bosque. — Лес подожгли."
+            - q: "Она положила глаз на официанта и в итоге заказала семь кофе. Le echó ___ al camarero y acabó pidiendo siete cafés."
+              a: "el ojo"
+              format: "2 palabras, empieza por «e…»"
+              explain: "Le echó el ojo al camarero y acabó pidiendo siete cafés. — Она положила глаз на официанта и в итоге заказала семь кофе."
+            - q: "В ту ночь никто не стрелял. Nadie ___ aquella noche."
+              a: "disparó"
+              format: "una palabra, empieza por «d…»"
+              explain: "Nadie disparó aquella noche. — В ту ночь никто не стрелял."
+
+  - id: escribe
+    kind: practice
+    title: "Un informe que se deja leer"
+    goal: "написать отчёт с цифрами, выводом и одной живой фразой"
+    version: 2
+    allow:
+      - cifras
+      - compararla
+      - porcentajes
+      - el
+      - informe
+      - informes
+      - la
+      - "conclusión"
+      - conclusiones
+      - recomendar
+      - los
+      - ingresos
+      - pistacho
+      - pistachos
+      - "céntimo"
+      - "céntimos"
+      - "cámara"
+      - "cámaras"
+      - clima
+      - climas
+      - cubo
+      - cubos
+      - rezar
+      - una
+      - barbaridad
+      - cifra
+      - porcentaje
+      - negocio
+      - negocios
+      - temporada
+      - huerto
+      - noche
+      - de
+      - furgoneta
+      - "ladrón"
+      - columna
+      - en
+      - error
+      - da
+      - costado
+      - cuesta
+      - salido
+      - teniendo
+      - recomendamos
+      - recomiendas
+      - recomiendo
+    blocks:
+      - "Jueves por la noche. La directora ha firmado y ha escrito al lado: «He leído trescientos informes este año. Este lo he leído dos veces». Nuria no se lo ha contado a nadie. Lo ha pegado en la nevera."
+      - table:
+          title: "Palabras de la lección"
+          rows:
+            - ["el informe", "отчёт"]
+            - ["la conclusión", "вывод"]
+            - [recomendar, "советовать"]
+            - ["los ingresos", "доходы"]
+            - ["el pistacho", "фисташка"]
+            - ["el céntimo", "цент"]
+            - ["la cámara", "камера"]
+            - ["el clima", "климат"]
+            - ["el cubo", "ведро"]
+            - [rezar, "молиться"]
+            - ["una barbaridad", "ужас как много"]
+            - ["la cifra", "цифра"]
+            - ["el porcentaje", "процент"]
+            - ["el negocio", "дело, бизнес"]
+      - note:
+          id: plan_informe_91
+          text: "**1.** Qué miramos y cuándo: _entre mayo y septiembre_. **2.** Las cifras: tres, y siempre con «de qué». **3.** Qué ha cambiado: _se ha duplicado, se ha estancado_. **4.** Por qué: _por el calor, porque…_ **5.** Conclusión: qué recomiendas. Una sola cosa."
+      - more:
+          title: "По-русски"
+          text: "Цифра без «из чего» ничего не говорит: «двенадцать» — это много или мало? Вывод — один совет, а не пять."
+      - choose:
+          title: "¿Qué frase es mejor en un informe?"
+          skill: cuentas_b2
+          rule: none
+          items:
+            - q: "Hablas de los clientes de una tienda de bicis."
+              options: "En mayo vinieron 80 clientes, el doble que en abril. | Últimamente viene muchísima gente, una barbaridad. | Los clientes de la tienda son todos muy majos."
+              explain: "Una cifra y con qué compararla."
+            - q: "Escribes la conclusión."
+              options: "Recomiendo abrir también los domingos. | Se podrían hacer muchas cosas, ya veremos. | Recomiendo abrir más, cerrar antes, pintar y rezar."
+              explain: "Un consejo, y se entiende."
+      - write:
+          title: "Prepara el informe"
+          skill: [cuentas_b2, por_valores_b2]
+          rule: none
+          format: "una palabra"
+          items:
+            - q: "Las ventas bajaron en julio ___ culpa del calor: nadie quería probarse abrigos."
+              a: por
+              explain: "La razón → por culpa de…"
+            - q: "Los gastos se ___ a 3 200 €. (elevarse)"
+              a: "elevan | elevaron | elevaban"
+              explain: "Los gastos → se elevan a…"
+            - q: "De cada diez clientes, siete vuelven: es ___ 70 %."
+              a: "el | un"
+              explain: "Los porcentajes, con artículo."
+      - compose:
+          title: "El informe"
+          skill: [cuentas_b2, por_valores_b2, articulo_num_b2]
+          rule: none
+          items:
+            - q: "Escribe un informe (150–210 palabras) sobre algo pequeño que funcione o que no: la cafetería de tu trabajo, el huerto del barrio, el coche familiar. Con cifras, causas y una recomendación."
+              format: "Informe sobre…"
+              words: [100, 290]
+              sentences: 9
+              checks:
+                - label: "el tema y las fechas"
+                  re: "\\b(entre|desde|en|durante|de) (\\w+ )?(\\w+ )?(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|verano|invierno|temporada|\\d{4}|ano|meses|semanas?)\\b"
+                - label: "por lo menos cuatro cifras"
+                  re: "\\b(\\d[\\d .,]*|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|ciento|\\w*cientos|mil|millon|mitad|doble)\\b.*\\b(\\d[\\d .,]*|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|ciento|\\w*cientos|mil|millon|mitad|doble)\\b.*\\b(\\d[\\d .,]*|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|ciento|\\w*cientos|mil|millon|mitad|doble)\\b.*\\b(\\d[\\d .,]*|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|ciento|\\w*cientos|mil|millon|mitad|doble)\\b"
+                - label: "qué ha cambiado"
+                  re: "\\b(se (ha|han)? ?(duplic\\w+|increment\\w+|elev\\w+|estanc\\w+)|ha subido|han subido|subio|subieron|ha bajado|han bajado|bajo|bajaron|aument\\w+|disminu\\w+)\\b"
+                - label: "por qué"
+                  re: "\\bpor (el|la|los|las|culpa|falta|miedo|error|eso|suerte|desgracia)\\b"
+                - label: dinero
+                  re: "\\b(euros?|gast\\w+|cost\\w+|ingresos|precio\\w*|gratis|cobr\\w+)\\b"
+                - label: "conclusión"
+                  re: "\\b(recomiendo|recomendamos|conclusion|propongo|proponemos|por lo tanto|por tanto|en resumen|conviene)\\b"
+              sample: |
+                **Informe sobre la furgoneta de helados de mi primo.**
+                Entre mayo y septiembre la furgoneta ha trabajado 96 días. Los ingresos se elevan a 11 500 € y los gastos, a 9 800. Quedan 1 700 €, es decir, unos dieciocho euros por día.
+                En julio las ventas se duplicaron por el calor. En agosto se estancaron por culpa del chocolate: se acababa a las cinco, y nadie quiere un helado de pistacho a las seis. El 60 % de los clientes pide chocolate. El 5 % pide pistacho, y son siempre los mismos cuatro señores.
+                El gasto mayor ha sido la gasolina: 3 100 €. Mi primo conduce mucho, porque le da pena pasar por un colegio y no parar. Por lo menos doscientos helados han salido gratis. Él los apunta en una columna que se llama «Clima».
+                **Conclusión.** El negocio funciona. Recomiendo una sola cosa: comprar el doble de chocolate y seguir teniendo un cubo de pistacho, porque esos cuatro señores traen a sus nietos.
+              sample_ru: |
+                **Отчёт о фургоне с мороженым моего двоюродного брата.**
+                С мая по сентябрь фургон отработал 96 дней. Доходы составили 11 500 €, расходы — 9 800. Остаётся 1 700 €, то есть примерно восемнадцать евро в день.
+                В июле продажи удвоились из-за жары. В августе они замерли по вине шоколада: он заканчивался в пять, а фисташковое мороженое в шесть вечера никому не нужно. Шестьдесят процентов покупателей просят шоколадное. Пять процентов — фисташковое, и это всегда одни и те же четыре сеньора.
+                Самым большим расходом стал бензин: 3 100 €. Брат много ездит, потому что ему жалко проехать мимо школы и не остановиться. Не меньше двухсот порций ушло бесплатно. Он записывает их в столбец «Климат».
+                **Вывод.** Дело работает. Рекомендую одно: покупать вдвое больше шоколада и держать ведёрко фисташкового, потому что эти четыре сеньора приводят внуков.
+              simple: |
+                **Informe sobre la cafetera de la oficina.**
+                Desde enero hasta junio hemos hecho 2 400 cafés. Somos doce personas, así que cada uno toma casi dos cafés al día. El café nos ha costado 480 €, es decir, veinte céntimos por taza. En el bar cuesta 1,50 €.
+                En marzo el número de cafés se duplicó por culpa de un proyecto muy largo. En abril bajó, porque la cafetera se rompió tres días. En esos tres días nadie habló con nadie.
+                El problema es la leche. El 30 % de la leche desaparece por la noche. No sabemos por qué.
+                **Conclusión.** La cafetera es barata y la necesitamos. Recomiendo comprar otra igual y poner una cámara en la nevera. Si el ladrón es el jefe, recomiendo no decir nada.
+              simple_ru: |
+                **Отчёт об офисной кофеварке.**
+                С января по июнь мы сварили 2 400 чашек кофе. Нас двенадцать, так что каждый выпивает почти две чашки в день. Кофе обошёлся нам в 480 €, то есть в двадцать центов за чашку. В баре он стоит 1,50 €.
+                В марте количество чашек удвоилось из-за очень длинного проекта. В апреле снизилось, потому что кофеварка три дня не работала. Все эти три дня никто ни с кем не разговаривал.
+                Проблема в молоке. Тридцать процентов молока исчезает ночью. Мы не знаем почему.
+                **Вывод.** Кофеварка дешёвая и нужная. Рекомендую купить вторую такую же и поставить камеру в холодильник. Если вор — начальник, рекомендую промолчать.
+      - recap:
+          phrase: "Una sola cosa."
+
+  - id: mision
+    kind: practice
+    title: "La Miga"
+    goal: "договориться с банком о чужой пекарне и не обещать лишнего"
+    version: 2
+    allow:
+      - "Laura"
+      - "Miga"
+      - prometas
+      - "Anímala"
+      - el
+      - horno
+      - hornos
+      - la
+      - "garantía"
+      - "garantías"
+      - mudo
+      - miga
+      - migas
+      - prudente
+      - harina
+      - harinas
+      - mordisco
+      - mordiscos
+      - barra
+      - barras
+      - marearse
+      - milagro
+      - milagros
+      - encima
+      - adelante
+      - los
+      - cifra
+      - cifras
+      - de
+      - furgoneta
+      - en
+      - negociable
+      - rodillas
+      - ahorros
+      - una
+      - a
+      - cambio
+      - con
+      - huele
+      - propio
+      - treinta
+      - cuarto
+      - estado
+      - duro
+      - exactamente
+      - "oído"
+      - "oídos"
+      - mitad
+      - dar
+      - hace
+      - querida
+      - da
+      - entera
+      - dentro
+      - doble
+      - las
+      - dile
+      - dan
+      - doy
+      - dado
+      - tengo
+      - un
+      - cuando
+      - tiene
+      - tienes
+      - al
+      - como
+      - "está"
+      - poner
+      - puesto
+      - pone
+      - su
+      - traje
+      - bolsa
+      - que
+      - completa
+      - cliente
+      - lo
+      - ofrecer
+      - plazo
+      - banco
+      - principio
+      - final
+      - abrazo
+      - vende
+      - nubes
+      - es
+      - ser
+      - "será"
+      - suya
+      - propongo
+      - noticia
+      - amable
+      - chat
+      - por
+      - mensaje
+      - "dejó"
+      - ochenta
+      - parece
+      - seguro
+      - "cariño"
+      - para
+      - siete
+      - cocina
+      - se
+      - me
+      - bien
+      - favor
+      - dicho
+      - "quizá"
+      - frase
+      - "qué"
+      - queda
+      - le
+      - sin
+      - di
+      - medio
+      - tenemos
+      - id
+      - vamos
+      - va
+      - ve
+      - negociar
+      - haremos
+      - acuerdo
+      - once
+      - cincuenta
+      - pedido
+      - cosa
+      - abrir
+      - pan
+      - todo
+      - "serán"
+      - cuarenta
+      - piso
+      - rosa
+      - ganamos
+      - tocar
+      - toca
+      - frases
+      - viernes
+      - "día"
+      - laura
+      - "no"
+      - volver
+      - sale
+      - persona
+      - del
+      - costara
+      - paga
+      - pagamos
+      - pagaremos
+      - marear
+    blocks:
+      - mission:
+          id: miga_91
+          title: "La Miga"
+          text: "Viernes, nueve y cuarto. Laura quiere abrir una panadería: «La Miga». Hace el mejor pan del barrio y, cuando ve un traje, se queda muda. Por eso has venido tú. Necesita 20 000 € para el horno. La directora pide un aval. Laura tiene 6 000 €, una tía con un piso y una bolsa de pan caliente encima de las rodillas. Tú tienes que conseguir el dinero sin poner el piso de la tía."
+      - table:
+          title: "Antes de hablar"
+          rows:
+            - ["el horno", "печь"]
+            - ["la garantía", "гарантия"]
+            - [mudo, "немой"]
+            - ["la miga", "мякиш"]
+            - [prudente, "осторожный"]
+            - ["la harina", "мука"]
+            - ["el mordisco", "укус"]
+            - ["la barra", "батон"]
+            - [marearse, "почувствовать дурноту"]
+            - ["el milagro", "чудо"]
+      - chat:
+          id: directora_91
+          title: "La directora, con diez minutos"
+          with: "Directora"
+          skill: [negociar_b2, banco_b2]
+          turns:
+            - say: "Veinte mil euros. ¿Para qué, exactamente? Tengo diez minutos y un café. | Двадцать тысяч евро. На что именно? У меня десять минут и один кофе."
+              task: "Explica para qué es el dinero y cuánto pone Laura."
+              compose:
+                format: ""
+                words: [8, 50]
+                checks:
+                  - label: "para qué"
+                    re: "\\b(horno|panaderia|pan|abrir|comprar)\\b"
+                  - label: "cuánto pone Laura"
+                    re: "\\b(6 ?000|seis mil|6000|laura (pone|tiene)|ella (pone|tiene)|ahorr\\w+)\\b"
+                sample: "Para el horno de una panadería. Laura pone seis mil euros de sus ahorros."
+                sample_ru: "На печь для пекарни. Лаура вкладывает шесть тысяч из своих сбережений."
+            - say: "¿Y la rentabilidad? El pan está a un euro y las harinas, por las nubes. | А рентабельность? Хлеб стоит евро, а цены на муку заоблачные."
+              task: "Contesta con cifras prudentes: panes por día, precio o clientes. No prometas milagros."
+              compose:
+                format: ""
+                words: [8, 50]
+                checks:
+                  - label: "una cifra"
+                    re: "\\b(\\d[\\d .,]*|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|ciento|\\w*cientos|mil|millon|mitad|doble)\\b"
+                  - label: "por día, por persona, por pan"
+                    re: "\\bpor (dia|pan|persona|semana|mes|barra|hora|cliente|manana)\\b|\\b(al|cada) (dia|mes|ano|manana|semana)\\b"
+                  - label: "sin milagros"
+                    re: "^(?!.*\\b(millon\\w*|seguro que ganamos|nos haremos ricos|sin riesgo|el doble cada)\\b)"
+                sample: "Hoy vende cien panes por día en el mercado. Con el horno serán doscientos, y a largo plazo, quizá algo más."
+                sample_ru: "Сейчас она продаёт сто буханок в день на рынке. С печью будет двести, а со временем, может быть, чуть больше."
+            - say: "Me gusta que no lo vea todo de color de rosa. Pero necesito un aval. ¿El piso de la tía? | Мне нравится, что вы не видите всё в розовом свете. Но мне нужно поручительство. Квартира тёти?"
+              task: "Di que el piso no y propón otra garantía."
+              compose:
+                format: ""
+                words: [8, 55]
+                checks:
+                  - label: "el piso, no"
+                    re: "\\b(el piso no|no es negociable|no (podemos|puede|queremos|vamos a) (poner|usar|ofrecer|tocar)|preferimos no|ni hablar|la tia no|descart\\w+|el piso de la tia no|no se toca)\\b"
+                  - label: "propones otra cosa"
+                    re: "\\b(horno|menos dinero|quince mil|15 ?000|ahorros|furgoneta|clientes|podemos ofrecerle|puedo ofrecerle|lo que si|en cambio|le propongo|proponemos|que le parece|y si|contratos?)\\b"
+                sample: "El piso de la tía no es negociable. Lo que sí podemos ofrecerle es el propio horno: si no pagamos, es suyo."
+                sample_ru: "Квартира тёти не обсуждается. А вот что мы можем предложить, так это саму печь: не заплатим — она ваша."
+            - say: "¿El horno? ¿Y qué hace un banco con un horno? … Huele muy bien esa bolsa. Escríbame la cifra final. | Печь? И что банку делать с печью?.. Как вкусно пахнет этот пакет. Напишите мне итоговую сумму."
+              task: "Completa y escribe la frase entera: «Pagaremos cuatrocientos euros ___ mes durante cuatro años y medio»."
+              write: "Pagaremos cuatrocientos euros por mes durante cuatro años y medio. | Pagaremos cuatrocientos euros al mes durante cuatro años y medio. | Pagaremos 400 euros al mes durante cuatro años y medio. | Pagaremos 400 euros por mes durante cuatro años y medio."
+              format: "Pagaremos…"
+              mistakes:
+                "para mes": "Распределение — **por mes** или **al mes**."
+                "en mes": "«В месяц» — **al mes** или **por mes**."
+              explain: "Pagaremos cuatrocientos euros al mes durante cuatro años y medio."
+            - say: "De acuerdo. Y dejen la bolsa, por favor. Como garantía. | Договорились. И оставьте, пожалуйста, пакет. В качестве гарантии."
+      - chat:
+          id: laura_91
+          title: "Laura, en la calle, sin la bolsa"
+          with: "Laura"
+          skill: [coste_b2, por_frases_b2]
+          turns:
+            - say: "¿Qué ha dicho? No he oído nada. Me sonaban los oídos. | Что она сказала? Я ничего не слышала. У меня в ушах звенело."
+              task: "Dale la noticia y dile qué no ha habido que dar."
+              compose:
+                format: ""
+                words: [6, 45]
+                checks:
+                  - label: "la noticia"
+                    re: "\\b(ha dicho que si|nos (dan|da|ha dado|han dado)|tenemos (el dinero|horno)|lo tenemos|si|conseguido|firm\\w+)\\b"
+                  - label: "lo que habéis salvado"
+                    re: "\\b(piso|tia|sin aval|no hemos (dado|puesto|tocado)|a salvo)\\b"
+                sample: "Ha dicho que sí. Tenemos el dinero, y el piso de tu tía no se toca."
+                sample_ru: "Она сказала «да». Деньги у нас, а квартиру твоей тёти никто не тронет."
+            - say: "Me voy a marear. Cuatro años y medio. ¿Y si no doy una? ¿Y si vienen cuatro gatos? | Мне сейчас станет плохо. Четыре с половиной года. А если всё пойдёт мимо? А если придут полтора человека?"
+              task: "Anímala sin mentirle: di qué va a ser difícil y por qué crees en ella."
+              compose:
+                format: ""
+                words: [10, 60]
+                checks:
+                  - label: "sin mentirle"
+                    re: "\\b(dificil|dur[oa]|al principio|habra (dias|meses|semanas)|no va a ser facil|no sera facil|puede que|quiza\\w*|cuatro gatos|costara|poc[ao]s)\\b"
+                  - label: "por qué crees en ella"
+                    re: "\\b(porque|por|pan|saldr\\w+ adelante|vuelven?|volver\\w+|el mejor|confi\\w+|creo en ti)\\b"
+                sample: "Al principio vendrán cuatro gatos y será duro. Pero esos cuatro volverán, porque nadie hace el pan como tú."
+                sample_ru: "Сначала придут полтора человека, и будет тяжело. Но эти полтора вернутся, потому что такой хлеб, как у тебя, не печёт никто."
+            - say: "Le ha dado un mordisco dentro del banco. Lo he visto. | Она откусила прямо в банке. Я видела."
+      - compose:
+          title: "El mensaje a la tía"
+          free: true
+          skill: [negociar_b2, banco_b2]
+          rule: none
+          items:
+            - q: "Escribe a la tía de Laura: qué ha pedido el banco, qué habéis conseguido y por qué puede dormir tranquila."
+              format: "Querida tía:"
+              words: [42, 150]
+              sentences: 5
+              checks:
+                - label: "qué ha pedido el banco"
+                  re: "\\b(aval|garantia|pedia|pidio|ha pedido|quer\\w+)\\b"
+                - label: "el piso está a salvo"
+                  re: "\\b(piso|casa)\\b"
+                - label: "cuánto y cuándo se paga"
+                  re: "\\b(400|cuatrocientos|20 ?000|veinte mil|al mes|por mes|anos)\\b"
+                - label: "por qué puede dormir"
+                  re: "\\b(tranquil\\w+|dorm\\w+|no se preocupe|no te preocupes|a salvo)\\b"
+                - label: "un final amable"
+                  re: "\\b(besos?|abrazos?|pan|panaderia|gracias|domingo|venga|ven|esper\\w+)\\b"
+              sample: "Querida tía: Hemos estado en el banco. La directora pedía un aval y miró su piso con mucho cariño. Le dijimos que no. Pagaremos cuatrocientos euros al mes durante cuatro años y medio, y si algo sale mal, se queda con el horno, no con su cocina. Puede dormir tranquila. Laura no habló, pero dejó una bolsa de pan encima de la mesa, y yo creo que firmó el pan. Venga el domingo: la primera barra es suya. Un abrazo."
+              sample_ru: "Дорогая тётя! Мы были в банке. Директор просила поручительство и с большой нежностью смотрела на вашу квартиру. Мы сказали «нет». Будем платить четыреста евро в месяц четыре с половиной года, а если что-то пойдёт не так, она заберёт печь, а не вашу кухню. Можете спать спокойно. Лаура молчала, но оставила на столе пакет с хлебом, и, по-моему, договор подписал хлеб. Приходите в воскресенье: первый батон — ваш. Обнимаю."
+      - recap:
+          phrase: "Firmó el pan."
+
+  - id: quiz
+    kind: quiz
+    title: "Тест: Números rojos"
+    goal: "проверить цели темы: por, артикль с числами и слова о деньгах"
+    version: 2
+    check: soft
+    allow:
+      - "Lavapiés"
+      - "Navidades"
+      - el
+      - hielo
+      - hielos
+      - congelador
+      - congeladores
+      - pastel
+      - pasteles
+      - la
+      - los
+      - noche
+      - de
+      - capital
+      - capitales
+      - en
+      - una
+      - a
+      - cambio
+      - con
+      - "dueño"
+      - dura
+      - diente
+      - exactas
+      - ojo
+      - tareas
+      - "bolígrafo"
+      - las
+      - deja
+      - firmar
+      - suegra
+      - llevo
+      - un
+      - "número"
+      - cuando
+      - al
+      - como
+      - solo
+      - caben
+      - "está"
+      - "están"
+      - costar
+      - "costó"
+      - cuesta
+      - que
+      - cara
+      - completa
+      - ventas
+      - lo
+      - "millón"
+      - banco
+      - europa
+      - vender
+      - nubes
+      - es
+      - firma
+      - suerte
+      - calor
+      - gratis
+      - reparto
+      - "dejé"
+      - por
+      - significa
+      - acepta
+      - para
+      - palabras
+      - "traducción"
+      - roto
+      - se
+      - me
+      - favor
+      - tortillas
+      - elige
+      - ordena
+      - frase
+      - "qué"
+      - le
+      - valores
+      - trabaja
+      - pico
+      - negociar
+      - fantasma
+      - once
+      - abre
+      - entender
+      - todo
+      - parte
+      - piso
+      - frases
+      - extra
+      - "no"
+      - corto
+    blocks:
+      - "Dieciséis tareas. El desayuno, como siempre, es gratis."
+      - table:
+          title: "Palabras de la lección"
+          rows:
+            - ["el hielo", "лёд"]
+            - ["el congelador", "морозилка"]
+            - ["el pastel", "торт"]
+      - cando:
+          - "говорить о деньгах точно: _se elevan a, se han duplicado, y pico_"
+          - "выбрать _por_ для причины, цены, замены, места и времени"
+          - "собрать речь на _por suerte, por lo menos, por otra parte_"
+          - "поставить артикль: _las veinticuatro horas, en el 97_"
+          - "договориться с банком и не отдать главного"
+      - write:
+          title: "Escucha y escribe"
+          skill: por_valores_b2
+          rule: none
+          format: "una frase en español"
+          items:
+            - say: "Me costó un ojo de la cara y lo vendí por diez euros."
+              a: "Me costó un ojo de la cara y lo vendí por diez euros"
+              explain: "Costar un ojo de la cara; vender por."
+              noaudio:
+                q: "Escribe en español: «Это обошлось мне в бешеные деньги, а продал я это за десять евро»."
+                a: "Me costó un ojo de la cara y lo vendí por diez euros"
+      - choose:
+          title: "Escucha y elige la traducción"
+          rule: none
+          items:
+            - say: "Mi hermano trabaja los sábados por mí, y yo descanso por él."
+              options: "Мой брат работает по субботам вместо меня, а я отдыхаю вместо него. | Мы с братом вместе работаем и отдыхаем по субботам. | Брат работает рядом со мной, пока я отдыхаю."
+              explain: "Mi hermano trabaja los sábados por mí, y yo descanso por él. — Мой брат работает по субботам вместо меня, а я отдыхаю вместо него."
+              noaudio:
+                q: "¿Qué significa «Mi hermano trabaja los sábados por mí, y yo descanso por él»?"
+                options: "Мой брат работает по субботам вместо меня, а я отдыхаю вместо него. | Мы с братом вместе работаем и отдыхаем по субботам. | Брат работает рядом со мной, пока я отдыхаю."
+              skill: por_valores_b2
+            - say: "El número de gatos se ha estancado en once: ya no caben más."
+              options: "Число котов замерло на одиннадцати: больше не помещается. | У нас раз-два и обчёлся, всего одиннадцать человек. | Число котов удвоилось, и теперь их одиннадцать."
+              explain: "El número de gatos se ha estancado en once: ya no caben más. — Число котов замерло на одиннадцати: больше не помещается."
+              noaudio:
+                q: "¿Qué significa «El número de gatos se ha estancado en once: ya no caben más»?"
+                options: "Число котов замерло на одиннадцати: больше не помещается. | У нас раз-два и обчёлся, всего одиннадцать человек. | Число котов удвоилось, и теперь их одиннадцать."
+              skill: cuentas_b2
+            - say: "Por lo visto, el banco no acepta tortillas como aval."
+              options: "Судя по всему, банк не принимает тортильи в залог. | Банк попросил на завтрак тортилью. | К счастью, банк согласился на тортилью."
+              explain: "Por lo visto, el banco no acepta tortillas como aval. — Судя по всему, банк не принимает тортильи в залог."
+              noaudio:
+                q: "¿Qué significa «Por lo visto, el banco no acepta tortillas como aval»?"
+                options: "Судя по всему, банк не принимает тортильи в залог. | Банк попросил на завтрак тортилью. | К счастью, банк согласился на тортилью."
+              skill: banco_b2
+      - write:
+          title: "Completa la frase"
+          rule: none
+          format: "una palabra"
+          items:
+            - q: "La habitación cuesta 40 € ___ noche, fantasma incluido."
+              a: "por | cada | la"
+              explain: "El reparto → por noche."
+              skill: por_valores_b2
+            - q: "Nos casamos en ___ 97, y el pastel todavía está en el congelador."
+              a: el
+              explain: "Año corto → el 97."
+              skill: articulo_num_b2
+            - q: "¿Qué entiendes ___ «ahora mismo»? Llevo aquí desde el martes."
+              a: por
+              explain: "Entender por."
+              skill: por_frases_b2
+            - q: "Con el calor, las ventas de hielo se han (duplicar) ___."
+              a: duplicado
+              explain: "Se han duplicado."
+              skill: cuentas_b2
+            - q: "En agosto los hoteles están por las ___, y nosotros, en casa de mi suegra."
+              a: nubes
+              explain: "Precios altísimos → por las nubes."
+              skill: coste_b2
+            - q: "El dueño me devolvió la ___ cuando dejé el piso: no había roto nada."
+              a: fianza
+              explain: "Se deja al alquilar."
+              skill: banco_b2
+      - build:
+          title: "Ordena la frase"
+          rule: none
+          items:
+            - es: "No vendería esta casa ni por un millón."
+              ru: "Я не продал бы этот дом и за миллион."
+              alt: ["No vendería ni por un millón esta casa."]
+              extra: [para]
+              skill: por_valores_b2
+            - es: "La panadería abre las veinticuatro horas."
+              ru: "Пекарня открыта круглые сутки."
+              alt: ["Las veinticuatro horas abre la panadería."]
+              extra: [los]
+              skill: articulo_num_b2
+      - recap:
+          phrase: "Seguimos abiertos."
+    quiz:
+      - q: "¿Cuál es el dinero?"
+        options: "El capital. | La capital. | Los capitales de Europa."
+        explain: "La capital es una ciudad."
+        skill: articulo_num_b2
+      - q: "«Han venido cuatro gatos». ¿Cuánta gente había?"
+        options: "Muy poca. | Cuatro personas exactas y ni una más. | Nadie, solo animales."
+        explain: "Una manera de decir «casi nadie»."
+        skill: coste_b2
+      - q: "Ferrer lo firma todo «gratis». ¿Qué le preguntas?"
+        options: "¿Qué pide usted a cambio? | ¿Dónde hay que firmar? | ¿Me presta el bolígrafo?"
+        explain: "A ese caballo, mírale el diente."
+        skill: negociar_b2
+      - q: "«Es caro. ___, dura toda la vida»."
+        options: "Por otra parte | Por desgracia | Por decir algo"
+        explain: "Otra idea, a favor."
+        skill: por_frases_b2
