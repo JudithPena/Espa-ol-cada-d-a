@@ -5011,7 +5011,7 @@ function homeView() {
   return `<div class="home"><img class="home-photo" src="academy/${homePhoto(new Date().getHours())}.webp" alt="" fetchpriority="high">
     <section class="home-course"><div class="home-head"><h1>Курс по уровням</h1>${soon.length ? `<p class="home-soon">Скоро: ${soon.map(s => s.lv).join(", ")}</p>` : ""}</div><ul class="home-levels">${ready.map(level).join("")}</ul></section>
     ${homeResume()}
-    <section><h2>Ещё в школе</h2><ul class="home-doors">
+    <section><h2>Больше испанского</h2><ul class="home-doors">
       ${door("grammar", "Грамматика", `${grammar.filter(gUnitComplete).length} из ${grammar.length} ${plural(grammar.length, "урока", "уроков", "уроков")}`, '<span class="home-tiles" aria-hidden="true"></span>')}
       ${door("books", "Разбор книг", "С переводом и объяснениями", '<img class="home-covers" src="academy/books.webp" alt="">')}
       ${videos.length ? door("videos", "Разбор видео", videos.some(v => v.interactive) ? "С живыми субтитрами" : `${videos.length} ${plural(videos.length, "разбор", "разбора", "разборов")} с переводом`, `<span class="home-round" aria-hidden="true">${uiIcon("video")}</span>`) : ""}
