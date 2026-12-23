@@ -11,8 +11,8 @@
 
 ## Сейчас
 
-- Готово тем: **16 из 30**. Уроков B2: **346**, новых слов и выражений: **702**.
-- В работе: тема 84 — Es un listo.
+- Готово тем: **17 из 30**. Уроков B2: **367**, новых слов и выражений: **742**.
+- В работе: тема 85 — Por no haber avisado.
 
 ## Темы
 
@@ -34,8 +34,8 @@
 | 81 | Que empiece la fiesta | согласование subjuntivo с прошедшим | 22 | 54 | ✅ готово |
 | 82 | ¡Qué de gente! | `¡Qué de gente!`, `¿Cómo es que…?`; `mogollón de`, `de miedo` | 20 | 34 | ✅ готово |
 | 83 | Han de saber ustedes | `haber de`, `deber de`; вежливая и официальная просьба | 22 | 57 | ✅ готово |
-| 84 | Es un listo | `es listo — es un listo`; устойчивые сравнения | — | — | ⏭ следующая |
-| 85 | Por no haber avisado | сложный инфинитив: `por haber…`, `sin haber…` | — | — | ⬜ не начата |
+| 84 | Es un listo | `es listo — es un listo`; устойчивые сравнения | 21 | 40 | ✅ готово |
+| 85 | Por no haber avisado | сложный инфинитив: `por haber…`, `sin haber…` | — | — | ⏭ следующая |
 | 86 | Estamos quemados | `llega agotada`; `tengo ahorrados mil euros` | — | — | ⬜ не начата |
 | 87 | Cuanto más subimos | `cuanto más… más`, `a medida que`; `mientras` + subjuntivo | — | — | ⬜ не начата |
 | 88 | Flechazo | сильные сочетания и отрицания: `soltero empedernido`, `en absoluto` | — | — | ⬜ не начата |
@@ -92,3 +92,4 @@
 | 23.12.2026 | Тема 81 «Que empiece la fiesta»: 22 урока, 54 слова; согласование времён с subjuntivo (me alegró que vinieras), ¡que + subjuntivo!, речь на одну минуту |
 | 23.12.2026 | Тема 82 «¡Qué de gente!»: 20 уроков, 34 слова (9 — только узнавать); восклицания qué de / lo… que / la de… que, ¿cómo es que…?, con lo que…, усилители, сленг и его нейтральная замена, одна ночь другу и начальнику |
 | 23.12.2026 | Тема 83 «Han de saber ustedes»: 22 урока, 57 слов (1 — только узнавать); haber de, deber и deber de, вежливая жалоба (tendría la bondad de, le ruego que), отзыв об отеле и ответ на жалобу, спорт и парикмахерская |
+| 23.12.2026 | Тема 84 «Es un listo»: 21 урок, 40 слов; характер и прозвища, un listo / listo, un frío que…, сравнения, уличная речь для узнавания |
