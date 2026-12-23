@@ -314,10 +314,10 @@ lessons:
       - "🌄 la finca [фи́нка] — имение, загородный участок с домом :: La finca está al lado del río. — Имение стоит у реки."
       - "🏘️ inmobiliario/a [инмобилья́рьо, инмобилья́рья] — относящийся к недвижимости :: Trabaja en una agencia inmobiliaria. — Он работает в агентстве недвижимости."
     blocks:
-      - "Don Anselmo escribió once páginas a mano. Nueve son para los vecinos."
+      - "Don Anselmo escribió once páginas a mano. En las diez primeras da consejos."
       - reading:
           id: testamento_68
-          title: "De la página diez"
+          title: "De la última página"
           text: |
             Dejo la finca del río a Pilar, que sabe guardar un secreto.
 
@@ -669,11 +669,11 @@ lessons:
           slide: new
           title: "Palabras que ayudan"
           rows:
-            - [venga, "hoy, mañana, el lunes que viene, siempre"]
-            - ["haya venido", "ya, todavía no, esta mañana, esta semana, nunca"]
+            - [venga, "ahora, mañana, el lunes que viene"]
+            - ["haya venido", "ya, todavía no, antes, hace un rato"]
       - more:
           title: "По-русски"
-          text: "Слова-подсказки. Завтра, в понедельник, всегда — **venga**. Уже, ещё не, сегодня утром, на этой неделе, никогда — **haya venido**."
+          text: "Слова-подсказки. Сейчас, завтра, в следующий понедельник — **venga**. Уже, ещё не, раньше, недавно — **haya venido**."
       - choose:
           title: "¿Venga o haya venido?"
           skill: venga_haya
@@ -685,15 +685,15 @@ lessons:
             - q: "Me alegro de que ___ ya la carta."
               options: "hayas leído | leas | has leído"
               explain: "Ya → hayas leído."
-            - q: "Es una pena que ___ esta mañana sin decir nada."
+            - q: "Pilar ya no está. Es una pena que ___ sin decir nada."
               options: "se haya ido | se vaya | se ha ido"
-              explain: "Esta mañana: ya ha pasado → se haya ido."
+              explain: "Ya no está: ya ha pasado → se haya ido."
             - q: "Es posible que el lunes que viene ___."
               options: "llueva | haya llovido | llueve"
               explain: "El lunes que viene → llueva."
-            - q: "No creo que ___ nunca un hotel. (ella)"
+            - q: "No creo que ___ un hotel antes. (ella)"
               options: "haya tenido | tenga | ha tenido"
-              explain: "Nunca, en toda su vida → haya tenido."
+              explain: "Antes: ya ha pasado → haya tenido."
       - choose:
           title: "Escucha y elige la traducción"
           skill: venga_haya
@@ -723,11 +723,11 @@ lessons:
           rule: pistas
           format: "una o dos palabras"
           items:
-            - q: "Siento que esta mañana no (poder, tú) ___ venir."
+            - q: "Te hemos esperado dos horas. Siento que no (poder, tú) ___ venir."
               a: "hayas podido"
-              explain: "Esta mañana → hayas podido."
+              explain: "Ya ha pasado → hayas podido."
               mistakes:
-                puedas: "_Esta mañana_: ya ha pasado → **hayas podido**."
+                puedas: "Ya ha pasado: **hayas podido**."
                 pudieras: "También se dice. Aquí practicamos **hayas podido**."
             - q: "Es normal que mañana (estar, ellos) ___ cansados."
               a: "estén"
@@ -766,7 +766,7 @@ lessons:
               sentences: 3
               checks:
                 - label: "algo que ya ha pasado: haya + participio"
-                  re: "\\b(haya|hayas|hayan)\\b (\\w+ ){0,2}?\\w+(ado|ido|to|cho|sto)\\b"
+                  re: "\\bhay(a|as|amos|ais|an)\\b (\\w+ ){0,2}?\\w*(ado|ido|to|cho|sto)\\b"
                 - label: "un sentimiento o una duda"
                   re: "\\b(me (extrana|alegro|alegra|sorprende|da)|siento|lamento|es (una pena|una suerte|normal|posible|raro|increible)|puede|no creo|dudo|espero|ojala)\\b"
                 - label: "mañana"
@@ -2062,7 +2062,7 @@ lessons:
                 - label: "tu opinión"
                   re: "\\b(me parece|no me parece|creo|no creo|pienso|opino|para mi|en mi opinion|es justo|justo|injusto)\\b"
                 - label: "haya + participio"
-                  re: "\\b(haya|hayas|hayan)\\b (\\w+ ){0,2}?\\w+(ado|ido|to|cho|sto)\\b"
+                  re: "\\bhay(a|as|amos|ais|an)\\b (\\w+ ){0,2}?\\w*(ado|ido|to|cho|sto)\\b"
                 - label: "un «porque» o un «pero»"
                   re: "\\b(porque|visto que|ya que|pero|no obstante|sin embargo)\\b"
               sample: "Me parece justo, pero un poco cruel. Es normal que la familia haya pedido ayuda alguna vez. No obstante, me extraña que nadie le haya preguntado a don Anselmo qué necesitaba él."
@@ -2290,12 +2290,13 @@ lessons:
       - por
       - para
       - palabras
+      - cocina
       - educado
       - una
       - se
       - bien
     blocks:
-      - "Vuelve a enero. Nuria acaba de leer la carta y contesta en el tren. Su borrador está bien para una amiga, pero no para una notaria."
+      - "Vuelve a enero. Nuria acaba de leer la carta y contesta en la mesa de la cocina. Su borrador está bien para una amiga, pero no para una notaria."
       - table:
           title: "Palabras de la lección"
           rows:
@@ -2373,7 +2374,7 @@ lessons:
                 - label: motivo
                   re: "\\b(le escribo|me dirijo|en respuesta|he recibido|he leido|su carta)\\b"
                 - label: "haya + participio"
-                  re: "\\b(haya|hayan)\\b (\\w+ ){0,2}?\\w+(ado|ido|to|cho|sto)\\b"
+                  re: "\\bhay(a|as|amos|ais|an)\\b (\\w+ ){0,2}?\\w*(ado|ido|to|cho|sto)\\b"
                 - label: "pregunta educada"
                   re: "\\b(le ruego|podria|me gustaria|quisiera|le agradeceria)\\b"
               sample: |
@@ -2444,9 +2445,9 @@ lessons:
           skill: [carta_formal_b2, haya_b2, tramites_b2]
           rule: none
           items:
-            - q: "Escribe la respuesta a Teresa Olmos: 100–150 palabras, cada parte en un párrafo."
+            - q: "Escribe la respuesta a Teresa Olmos: unas 120 palabras, cada parte en un párrafo."
               format: "Estimada señora Olmos: …"
-              words: [80, 200]
+              words: [90, 170]
               sentences: 7
               checks:
                 - label: saludo
@@ -2454,7 +2455,7 @@ lessons:
                 - label: motivo
                   re: "\\b(le escribo|me dirijo|en respuesta|he recibido|he leido|contesto a)\\b"
                 - label: "haya + participio"
-                  re: "\\b(haya|hayan)\\b (\\w+ ){0,2}?\\w+(ado|ido|to|cho|sto)\\b"
+                  re: "\\bhay(a|as|amos|ais|an)\\b (\\w+ ){0,2}?\\w*(ado|ido|to|cho|sto)\\b"
                 - label: "decisión con una condición"
                   re: "\\b(acept\\w+|condicion|inventario)\\b"
                 - label: "una pregunta sobre la deuda o el hotel"
@@ -2827,7 +2828,7 @@ lessons:
                 words: [6, 45]
                 checks:
                   - label: "algo que te extraña: haya + participio"
-                    re: "\\b(haya|hayan)\\b (\\w+ ){0,2}?\\w+(ado|ido|to|cho|sto)\\b"
+                    re: "\\bhay(a|as|amos|ais|an)\\b (\\w+ ){0,2}?\\w*(ado|ido|to|cho|sto)\\b"
                 sample: "Sí, la he leído dos veces. Me extraña que nadie haya querido el hotel."
                 sample_ru: "Да, два раза. Мне странно, что никто не захотел отель."
             - say: "Lo querían todos. Por eso está usted aquí. ¿Qué quiere saber primero? | Хотели-то все. Потому вы и здесь. Что вы хотите узнать в первую очередь?"
@@ -2916,7 +2917,7 @@ lessons:
                 - label: "la condición o los papeles"
                   re: "\\b(firm\\w+|condicion|inventario|deuda|papeles|notari\\w+|tramites?)\\b"
                 - label: "haya + participio"
-                  re: "\\b(haya|hayas|hayan)\\b (\\w+ ){0,2}?\\w+(ado|ido|to|cho|sto)\\b"
+                  re: "\\bhay(a|as|amos|ais|an)\\b (\\w+ ){0,2}?\\w*(ado|ido|to|cho|sto)\\b"
                 - label: "pides una cosa"
                   re: "\\b(puedes|podrias|ven|llamame|dejame|ayudame|traeme|trae|necesito|me gustaria|quieres|por favor|dime|no se lo digas|no le digas|mandame)\\b"
               sample: "Marta, ¿estás sentada? He heredado un hotel de cuarenta habitaciones. También una deuda, pero he firmado con una condición: primero el inventario. Me extraña que en siete años nadie haya subido al tejado. Y es posible que alguien haya encendido una luz donde no hay electricidad. ¿Puedes dejarme tus botas? Y no le digas nada a mi madre todavía."
@@ -2967,9 +2968,11 @@ lessons:
       - tardar
       - su
       - pon
+      - lo
       - verbo
       - es
       - haya
+      - fue
       - don
       - posible
       - "dejó"
@@ -3029,15 +3032,18 @@ lessons:
           rule: none
           format: "una o dos palabras"
           items:
-            - q: "Es una pena que esta mañana (perder, ellos) ___ el tren."
+            - q: "El tren ya ha salido. Es una pena que lo (perder, ellos) ___."
               a: "hayan perdido"
-              explain: "Esta mañana → hayan perdido."
+              explain: "Ya ha salido → lo hayan perdido."
             - q: "Dudo que mañana (firmar, ella) ___ el contrato."
               a: firme
               explain: "Mañana → firme."
-            - q: "Creo que Pilar ya (irse) ___ a casa."
-              a: "se ha ido"
+            - q: "Creo que Pilar ya se (ir) ___ a casa."
+              a: "ha ido"
               explain: "Creo que: un hecho → se ha ido."
+              mistakes:
+                "haya ido": "Después de _creo que_ no hay duda: **ha ido**."
+                fue: "También se dice. Aquí practicamos **ha ido**."
       - write:
           title: "Escribe la palabra"
           rule: none

@@ -80,7 +80,7 @@
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | T: text + reading | Don Anselmo escribió once páginas a mano. Nueve son para los vecinos. | — |
+| 1 | T: text + reading | Don Anselmo escribió once páginas a mano. En las diez primeras da consejos. | — |
 | 2 | C: выбор | ¿Qué recibe Pilar? → Una casa de campo con tierra. | `testamento_68` |
 | 3 | C: выбор | ¿Qué problema hay en el ayuntamiento? → Nadie llega puntual. | `testamento_68` |
 | 4 | C: выбор | ¿Cuánto dinero hay en el banco? → Casi seguro que nada. | `testamento_68` |
@@ -154,13 +154,13 @@
 | 2 | T: table + more | Palabras que ayudan | — |
 | 3 | C: выбор | Dudo que ___ mañana: hay mucha nieve. → vengan | — |
 | 4 | C: выбор | Me alegro de que ___ ya la carta. → hayas leído | — |
-| 5 | C: выбор | Es una pena que ___ esta mañana sin decir nada. → se haya ido | — |
+| 5 | C: выбор | Pilar ya no está. Es una pena que ___ sin decir nada. → se haya ido | — |
 | 6 | C: выбор | Es posible que el lunes que viene ___. → llueva | — |
-| 7 | C: выбор | No creo que ___ nunca un hotel. (ella) → haya tenido | — |
+| 7 | C: выбор | No creo que ___ un hotel antes. (ella) → haya tenido | — |
 | 8 | C~: выбор на слух | на слух «Me extraña que no llame.» → Странно, что она не звонит. | — |
 | 9 | C~: выбор на слух | на слух «Me extraña que no haya llamado.» → Странно, что она не позвонила. | — |
 | 10 | C~: выбор на слух | на слух «Puede que hayan cambiado la hora.» → Может быть, время поменяли. | — |
-| 11 | I: ввод | Siento que esta mañana no (poder, tú) ___ venir. → hayas podido | — |
+| 11 | I: ввод | Te hemos esperado dos horas. Siento que no (poder, tú) ___ … → hayas podido | — |
 | 12 | I: ввод | Es normal que mañana (estar, ellos) ___ cansados. → estén | — |
 | 13 | I: ввод | No creo que ya (terminar, ellos) ___ el tejado. → hayan terminado | — |
 | 14 | I: ввод | Es una suerte que nadie (ver) ___ todavía la cocina. → haya visto | — |
@@ -466,7 +466,7 @@
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | T: text + table + table + more | Vuelve a enero. Nuria acaba de leer la carta y contesta en el tren. Su borrador está bien… | — |
+| 1 | T: text + table + table + more | Vuelve a enero. Nuria acaba de leer la carta y contesta en la mesa de la cocina. Su borra… | — |
 | 2 | M: пары | ¿Qué parte es?: 5 пар (Estimado señor Ferrer: — saludo…) | — |
 | 3 | C: выбор | Quieres una copia. → Le ruego que me envíe una copia. | — |
 | 4 | C: выбор | No sabes nada de la deuda. → Visto que no conozco la deuda, prefiero… | — |
@@ -491,7 +491,7 @@
 | 1 | T: text + list | Teresa ya ha hablado con Nuria por teléfono. No obstante, el archivo quiere papel. Escrib… | — |
 | 2 | I: ввод | Teresa ha escrito doce veces. Dile que lo sientes. Lamento … → haya escrito | — |
 | 3 | I: ввод | Tu tío ha pensado en ti. Te extraña. Me extraña que mi tío … → haya pensado | — |
-| 4 | O: письмо по признакам | Escribe la respuesta a Teresa Olmos: 100–150 palabras, cada…; образец: Estimada señora Olmos: Me dirijo a uste… | — |
+| 4 | O: письмо по признакам | Escribe la respuesta a Teresa Olmos: unas 120 palabras, cad…; образец: Estimada señora Olmos: Me dirijo a uste… | — |
 | 5 | F: мастер фраз | Las botas ya las tengo. | — |
 
 Сигнатура: `T(text+list) I×2 O F`
@@ -584,9 +584,9 @@
 | 3 | C~: выбор на слух | на слух «Es posible que haya venido alguien.» → Возможно, кто-то приходил. | — |
 | 4 | C~: выбор на слух | на слух «Yo me hago cargo de las llaves.» → За ключи отвечаю я. | — |
 | 5 | C~: выбор на слух | на слух «Le ruego que venga el lunes, a más tard…» → Прошу вас прийти не позднее понедельник… | — |
-| 6 | I: ввод | Es una pena que esta mañana (perder, ellos) ___ el tren. → hayan perdido | — |
+| 6 | I: ввод | El tren ya ha salido. Es una pena que lo (perder, ellos) __… → hayan perdido | — |
 | 7 | I: ввод | Dudo que mañana (firmar, ella) ___ el contrato. → firme | — |
-| 8 | I: ввод | Creo que Pilar ya (irse) ___ a casa. → se ha ido | — |
+| 8 | I: ввод | Creo que Pilar ya se (ir) ___ a casa. → ha ido | — |
 | 9 | I: ввод | En su ___ don Anselmo dejó el hotel a Nuria. → testamento | — |
 | 10 | I: ввод | Reservó la mesa de ___, un mes antes. → antemano | — |
 | 11 | B: сборка | No obstante, nadie ha pagado la deuda todavía. | — |
