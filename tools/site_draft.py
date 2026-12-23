@@ -670,6 +670,8 @@ class Draft:
             for b in body:
                 f = split(b)
                 L.quiz.append({"q": f[0], "options": f[1], "explain": f[2], **({"skill": f[3]} if len(f) > 3 and f[3] else {})})
+        elif word == "header":
+            L.blocks.append({"header": {**({"slide": "new"} if get(1) == "new" else {}), "text": get(0)}})
         elif word == "recap":
             L.blocks.append({"recap": {**({"phrase": body[0]} if body else {})}})
         else:
