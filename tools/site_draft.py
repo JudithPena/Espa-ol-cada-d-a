@@ -178,15 +178,17 @@ class Card:
             else:
                 self.note = extra
         first = _ART.sub("", self.es).split()[0].strip("¿?¡!").lower()
-        self.auto = []
+        self.verb, self.auto = first, []
         if len(self.es.split()) > 1 and " / " not in self.es and morph.is_verb(first) and not _ART.match(self.es) and first != "ir":
             info = morph.verb_info(first)
             self.auto = sorted({*morph.present(first, info), *morph.preterite(first, info), *morph.imperfect(first), *morph.conditional(first),
                                 *morph.imperative(first, info), morph.gerund(first, info), morph.participle(first, info)})
 
-    def yaml(self) -> str:
+    def yaml(self, known_verbs: frozenset[str] = frozenset()) -> str:
         opts = ""
-        forms = self.forms + self.auto
+        # «trabaje» у «trabajar en equipo» — форма глагола из A1: объявить её словом этой темы значит ошибиться уроком.
+        old = set(morph.imperative(self.verb, morph.verb_info(self.verb))) - set(morph.present(self.verb)) if self.auto and self.verb in known_verbs else set()
+        forms = self.forms + [f for f in self.auto if f not in old]
         if self.note or forms or self.reg:
             d = ([f"forms: [{', '.join(forms)}]"] if forms else []) + ([f"reg: {self.reg}"] if self.reg else []) + ([f"note: {json.dumps(self.note, ensure_ascii=False)}"] if self.note else [])
             opts = " {" + ", ".join(d) + "}"
@@ -464,14 +466,14 @@ class Draft:
         elif word == "hear":
             items = []
             for b in body:
-                ref, wrong = split(b)
+                ref, wrong, *own = split(b)      # третья часть — навык одного задания (контрольная)
                 m = re.match(r"^(\d+)('?)$", ref)
                 if m:
                     c = L.cards[int(m.group(1)) - 1]
                     es, ru = (_plain(c.e2), c.r2) if m.group(2) else (_plain(c.e1), c.r1)
                 else:
                     es, ru = split(ref, " / ")
-                items.append(say_choose(es, [ru] + split(wrong, " | ")))
+                items.append(say_choose(es, [ru] + split(wrong, " | ")) | ({"skill": own[0]} if own else {}))
             self.graded(L, "choose", get(0, TEXTS["hear"]), items, skill=get(1), rule=get(2))
         elif word == "text":
             L.blocks.append({"text": {"id": get(0), **({"slide": "new"} if get(1) == "new" else {}), "text": " ".join(body)}})
@@ -807,6 +809,15 @@ def _allowed_before(number: int) -> list[str]:
     return [w for w in out if w]
 
 
+def _verbs_before(number: int) -> frozenset[str]:
+    """Глаголы, у которых была своя карточка в прошлых темах."""
+    out: set[str] = set()
+    for p in sorted((ROOT / "content/site/units").glob("[0-9][0-9]_*.yaml")):
+        if int(p.name[:2]) < number:
+            out.update(re.findall(r'^ +- "\S+ ([a-záéíóúüñ]+) \[', p.read_text(encoding="utf-8"), re.M))
+    return frozenset(w for w in out if morph.is_verb(w))
+
+
 def _yaml_lists(text: str, key: str) -> list[list[str]]:
     """Списки key уроков темы: и «allow: [a, b]», и длинный — по слову в строке. Весь YAML разбирать для этого долго."""
     out = []
@@ -818,6 +829,7 @@ def _yaml_lists(text: str, key: str) -> list[list[str]]:
 
 def compile_draft(d: Draft, drafts: dict[int, Draft]) -> str:
     u = d.unit
+    known_verbs = _verbs_before(int(u["number"]))
     recalls = [L for L in d.lessons if L.kind == "recall"]
     pool = recall_pool(u["number"], drafts, d.recall)
     # Обычно по 10 слов на урок; до 12, если иначе последние слова не попали бы ни в один урок.
@@ -873,7 +885,7 @@ def compile_draft(d: Draft, drafts: dict[int, Draft]) -> str:
             if k in ("forms", "allow", "unlocks"):
                 head[k] = list(dict.fromkeys(v))
         if L.cards:
-            head["vocab"] = [c.yaml() for c in L.cards]
+            head["vocab"] = [c.yaml(known_verbs) for c in L.cards]
         head["blocks"] = L.blocks
         if L.quiz:
             head["quiz"] = L.quiz
@@ -893,6 +905,7 @@ def write_skills(d: Draft):
     text = path.read_text(encoding="utf-8")
     mark = f"# Тема {d.unit['number']} — "
     text = re.sub(rf"\n{re.escape(mark)}[^\n]*\n(?:[^\n#][^\n]*\n)*", "\n", text).rstrip() + "\n"
+    text = re.sub(r"\n{3,}", "\n\n", text)      # пустые строки, оставшиеся от вынутого блока
     taken = set(re.findall(r"^(\w+):", text, re.M))
     if clash := [t for t, *_ in d.skills if t in taken]:
         raise SystemExit(f"навыки уже есть в skills.yaml у другой темы: {', '.join(clash)} — выберите другие имена")

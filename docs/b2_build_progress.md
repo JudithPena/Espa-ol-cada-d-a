@@ -11,8 +11,8 @@
 
 ## Сейчас
 
-- Готово тем: **5 из 30**. Уроков B2: **107**, новых слов и выражений: **196**.
-- В работе: тема 73 — Con tal de que firmen.
+- Готово тем: **6 из 30**. Уроков B2: **129**, новых слов и выражений: **231**.
+- В работе: тема 74 — Si tuviéramos dinero.
 
 ## Темы
 
@@ -23,8 +23,8 @@
 | 70 | Por mucho que nieve | `aunque`, `por mucho que`, `por muy… que` | 22 | 41 | ✅ готово |
 | 71 | El retrato del comedor | imperfecto de subjuntivo: формы на `-ra` | 22 | 42 | ✅ готово |
 | 72 | Alguien que supiera de todo | `me gustaría que`; формы на `-se`; `sería mejor que` | 22 | 42 | ✅ готово |
-| 73 | Con tal de que firmen | `con tal de que`, `a menos que`, `siempre que`; `horas extra` | — | — | ⏭ следующая |
-| 74 | Si tuviéramos dinero | условие II типа; futuro perfecto для срока | — | — | ⬜ не начата |
+| 73 | Con tal de que firmen | `con tal de que`, `a menos que`, `siempre que`; `horas extra` | 22 | 35 | ✅ готово |
+| 74 | Si tuviéramos dinero | условие II типа; futuro perfecto для срока | — | — | ⏭ следующая |
 | 75 | Color hueso | место прилагательного; `hora punta`, `comida basura`, `anti-` | — | — | ⬜ не начата |
 | 76 | Como si fuera nuevo | `como si` + imperfecto de subjuntivo | — | — | ⬜ не начата |
 | 77 | Nada más amanecer | `nada más`, `de tanto`, `puestos a` + инфинитив | — | — | ⬜ не начата |
@@ -81,3 +81,4 @@
 | 23.12.2026 | Тема 70 «Por mucho que nieve»: 22 урока, 41 слово; проход в браузере 66/66 в трёх режимах. |
 | 23.12.2026 | Тема 71 «El retrato del comedor»: 22 урока, 42 слова; проход в браузере 66/66 в трёх режимах. |
 | 23.12.2026 | Тема 72 «Alguien que supiera de todo»: 22 урока, 42 слова; проход в браузере 66/66 в трёх режимах. |
+| 23.12.2026 | Тема 73 «Con tal de que firmen» и контрольная точка 1: 22 урока, 35 слов; проход в браузере 66/66 в трёх режимах. |

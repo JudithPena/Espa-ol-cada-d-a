@@ -31,9 +31,9 @@
 | 15 | C: выбор | «Por mucho que nieve, vamos a cenar». ¿Qué significa? → La cena no depende de la nieve. | — |
 | 16 | C: выбор |  → quedarse incomunicado/a | — |
 | 17 | C: выбор | Después del anuncio llegó una ___ de cartas. — После объявл… → avalancha | — |
-| 18 | C: выбор | Con tanta nieve hay peligro de ___. — Столько снега, что ес… → alud | — |
+| 18 | C: выбор | Cada invierno baja un ___ por el otro lado de la montaña. —… → alud | — |
 | 19 | I: ввод | После объявления пришла лавина писем. Después del anuncio l… → avalancha | — |
-| 20 | I: ввод | Столько снега, что есть опасность схода лавины. Con tanta n… → alud | — |
+| 20 | I: ввод | Каждую зиму с той стороны горы сходит лавина. Cada invierno… → alud | — |
 | 21 | B: сборка | Por mucho que nieve, no me voy sin mis sardinas. | — |
 | 22 | C~: выбор на слух | на слух «Nos quedamos incomunicados tres días.» → Мы три дня были отрезаны от мира. | — |
 | 23 | C~: выбор на слух | на слух «Ponte el gorro, que hace un frío que pe…» → Надень шапку, холод собачий. | — |
@@ -134,7 +134,7 @@
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | C~: выбор на слух | на слух «Con tanta nieve hay peligro de alud.» → Столько снега, что есть опасность схода… | — |
+| 1 | C~: выбор на слух | на слух «Cada invierno baja un alud por el otro …» → Каждую зиму с той стороны горы сходит л… | — |
 | 2 | C~: выбор на слух | на слух «Nos quedamos incomunicados tres días.» → Мы три дня были отрезаны от мира. | — |
 | 3 | I~: диктант | на слух «La helada mató todas las flores.» → helada | — |
 | 4 | I~: диктант | на слух «Su repentina simpatía me preocupa.» → repentina | — |
