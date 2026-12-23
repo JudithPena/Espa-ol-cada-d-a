@@ -821,7 +821,8 @@ def compile_draft(d: Draft, drafts: dict[int, Draft]) -> str:
     recalls = [L for L in d.lessons if L.kind == "recall"]
     pool = recall_pool(u["number"], drafts, d.recall)
     Draft.rnd(u["id"]).shuffle(pool)
-    size = 10
+    # Обычно по 10 слов на урок; до 12, если иначе последние слова не попали бы ни в один урок.
+    size = min(12, max(10, -(-len(pool) // max(1, len(recalls)))))
     for k, L in enumerate(recalls):
         words = pool[k * size:(k + 1) * size]
         if len(words) < 5:

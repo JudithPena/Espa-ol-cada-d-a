@@ -11,16 +11,16 @@
 
 ## Сейчас
 
-- Готово тем: **1 из 30**. Уроков B2: **20**, новых слов и выражений: **32**.
-- В работе: тема 69 — Algo se ha caído arriba.
+- Готово тем: **2 из 30**. Уроков B2: **41**, новых слов и выражений: **71**.
+- В работе: тема 70 — Por mucho que nieve.
 
 ## Темы
 
 | № | Тема | Что в ней | Уроков | Слов | Статус |
 |---|---|---|---|---|---|
 | 68 | La herencia | `haya` + причастие: оценка и сомнение; `-avo` | 20 | 32 | ✅ готово |
-| 69 | Algo se ha caído arriba | `se me cayó`, `se le olvidó`; `por poco` | — | — | ⏭ следующая |
-| 70 | Por mucho que nieve | `aunque`, `por mucho que`, `por muy… que` | — | — | ⬜ не начата |
+| 69 | Algo se ha caído arriba | `se me cayó`, `se le olvidó`; `por poco` | 21 | 39 | ✅ готово |
+| 70 | Por mucho que nieve | `aunque`, `por mucho que`, `por muy… que` | — | — | ⏭ следующая |
 | 71 | El retrato del comedor | imperfecto de subjuntivo: формы на `-ra` | — | — | ⬜ не начата |
 | 72 | Alguien que supiera de todo | `me gustaría que`; формы на `-se`; `sería mejor que` | — | — | ⬜ не начата |
 | 73 | Con tal de que firmen | `con tal de que`, `a menos que`, `siempre que`; `horas extra` | — | — | ⬜ не начата |
@@ -77,3 +77,4 @@
 |---|---|
 | 22.12.2026 | Движок и инструменты под B2: закрыты темы с 68-й, список записей живых голосов убран из страницы в файлы тем, формы на `-se`, тексты до 500 слов, пометка регистра, второй образец письма, испанские формулировки в сборщике, имя уровня, тест B2. |
 | 23.12.2026 | Тема 68 «La herencia»: 20 уроков, 32 слова, haya + причастие и доли на -avo. Слово Д6 заменено на «el inventario» («a nombre de» уже есть в теме 28). Автоматические задания B2 — на испанском, образцы писем показываются абзацами. Ждём отзыва автора перед темой 69. |
+| 23.12.2026 | Тема 69 «Algo se ha caído arriba»: 21 урок, 39 слов, se me cayó, por poco и oí caer. Проход в браузере 63/63 в трёх режимах. |
