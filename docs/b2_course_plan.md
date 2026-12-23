@@ -528,7 +528,7 @@
 |---:|---|---|---|---|
 | 1 | `llamada` | Диалог: звонок от нотариуса | el notario / la notaria, el trámite, quedarse con la boca abierta, hay que ver | понять, почему выбрали Нурию |
 | 2 | `que_haya` | `Haya` + причастие: все лица | — | ввод: `Me extraña que no hayan llamado` |
-| 3 | `vocab_herencia` | Кому что досталось (1) | la herencia, heredar, el heredero / la heredera, el testamento, poseer, la finca, inmobiliario, a nombre de | разделить наследство по завещанию; своя фраза |
+| 3 | `vocab_herencia` | Кому что досталось (1) | la herencia, heredar, el heredero / la heredera, el testamento, poseer, la finca, inmobiliario | разделить наследство по завещанию; своя фраза |
 | 4 | `escucha_herencia` | На слух | — | тренировка |
 | 5 | `venga_haya_venido` | Ещё будет или уже было (1) | — | выбор и своё письмо на 3–4 фразы |
 | 6 | `vocab_tio` | Каким он был (1) | el tío abuelo, el tatarabuelo, el bautizo, la vejez, enterrar, ser de buen genio, noble, vamos tirando | восстановить биографию; своя фраза |
@@ -537,7 +537,7 @@
 | 9 | `vocab_papeles` | Кто за что отвечает (1) | la burocracia, el lío, entrar en vigor, declarar, establecer, de antemano, un sinfín de, hacerse cargo de | объяснить порядок действий; своя фраза |
 | 10 | `un_doceavo` | Доли: `un doceavo`, `un cuarentavo` | el absurdo | поделить сорок номеров на двенадцать и на сорок наследников |
 | 11 | `repaso_dos` | Вспоминаем | — | ввод |
-| 12 | `despacho` | Диалог 2: продать или оставить (4) | — | найти доводы, затем самому ответить на возражения |
+| 12 | `despacho` | Диалог 2: продать или оставить (4) | el inventario | найти доводы, затем самому ответить на возражения |
 | 13 | `siete_anos` | Текст 2: «Семь лет бумаг», 450 слов (1) | — | вывод и отношение автора; личный ответ |
 | 14 | `escucha_despacho` | На слух: две версии | — | тренировка |
 | 15 | `plan` | План делового письма (1) | — | переписать слабый абзац |

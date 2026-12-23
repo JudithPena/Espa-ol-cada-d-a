@@ -1,0 +1,3020 @@
+id: herencia
+number: 68
+level: B2
+title: "La herencia"
+goals:
+  - "оценить то, что уже случилось: me extraña que no hayan llamado"
+  - "разобраться в официальном письме и ответить на него"
+  - "принять решение и отстоять его: продать или оставить"
+
+# План B2, тема 68: haya + причастие (B2-5), доли на -avo (B1-18). Двенадцатое письмо нотариуса, 42 кандидата, 212 000 евро долга.
+# Карта экранов: docs/site_slide_maps/68_herencia.md
+lessons:
+  - id: llamada
+    kind: dialogue
+    title: "Doce cartas"
+    goal: "понять, почему отель достался именно ей"
+    version: 2
+    forms: [relaciona, parejas, ordena, elige, significa, completa]
+    allow: [herencia, "extraña", relaciona, las, parejas, elige, la, "traducción", ordena, frase, "qué", significa, completa, quedado, quedarse, "quedé", "quedó"]
+    vocab:
+      - "⚖️ el notario / la notaria [нота́рьо, нота́рья] — нотариус :: La notaria la llamó desde Huesca. — Нотариус позвонила ей из Уэски."
+      - "🗂️ el trámite [тра́митэ] — формальность, оформление бумаг :: Es un trámite de cinco minutos. — Это формальность на пять минут."
+      - "😲 quedarse con la boca abierta [кэда́рсэ кон ла бо́ка абье́рта] — остолбенеть, открыть рот от удивления {forms: [queda, quedaba, quedabais, quedaban, quedabas, quedad, quedado, quedamos, quedan, quedando, quedaron, quedaría, quedaríais, quedaríamos, quedarían, quedarías, quedas, quedaste, quedasteis, quede, queden, quedo, quedábamos, quedáis, quedé, quedó]} :: Me quedé con la boca abierta. — У меня просто не было слов."
+      - "🤷 hay que ver [ай кэ бэр] — надо же, подумать только {forms: [hay que ver], reg: разговорное} :: Hay que ver, doce cartas y ni una respuesta. — Надо же, двенадцать писем и ни одного ответа."
+    blocks:
+      - "Nivel B2. A partir de ahora, las tareas están en español."
+      - table:
+          title: "Así son las tareas"
+          rows:
+            - ["Relaciona las parejas", "Соедините пары"]
+            - ["Elige la traducción", "Выберите перевод"]
+            - ["Ordena la frase", "Соберите фразу"]
+            - ["¿Qué significa?", "Что значит?"]
+            - ["Completa la frase", "Дополните фразу"]
+      - text:
+          id: zaragoza_68
+          slide: new
+          text: "Zaragoza, enero. Nuria Valdés trabaja con números. A las nueve suena el teléfono."
+      - dialogue:
+          id: llamada_68
+          hidden: true
+          lines:
+            - "Teresa: ¿Nuria Valdés? Soy Teresa Olmos, notaria. La llamo desde Huesca. | Нурия Вальдес? Я Тереса Ольмос, нотариус. Звоню вам из Уэски."
+            - "Nuria: Si quiere venderme algo, no me interesa. | Если вы хотите мне что-то продать, мне неинтересно."
+            - "Teresa: Al contrario: tengo que darle algo. ¿Ha leído mis cartas? | Наоборот: я должна вам кое-что отдать. Вы читали мои письма?"
+            - "Nuria: ¿Unos sobres grises? Creía que eran publicidad. Tengo once en un cajón. | Такие серые конверты? Я думала, это реклама. У меня их одиннадцать в ящике."
+            - "Teresa: Doce. La última le llegó ayer. | Двенадцать. Последнее пришло вам вчера."
+            - "Nuria: Es verdad. Está debajo del café. | И правда. Оно под чашкой кофе."
+            - "Teresa: Hay que ver. Doce cartas y ni una respuesta. | Ну надо же. Двенадцать писем и ни одного ответа."
+            - "Nuria: Lo siento. ¿De qué se trata? | Простите. А в чём дело?"
+            - "Teresa: De don Anselmo Valdés, el hermano de su abuelo. Le ha dejado un hotel. | В доне Ансельмо Вальдесе, брате вашего деда. Он оставил вам отель."
+            - "Nuria: ¿A mí? ¡Si casi no lo conocía! | Мне? Да я его почти не знала!"
+            - "Teresa: Por eso. Es para «la única persona de la familia que nunca me haya pedido nada». | Именно поэтому. Он для «единственного человека в семье, который никогда ничего у меня не просил»."
+            - "Nuria: ¿Y los demás? | А остальные?"
+            - "Teresa: Los demás pidieron: dinero, trabajo, una habitación con vistas. Usted ni contestó. | Остальные просили: денег, работу, номер с видом. Вы даже не ответили."
+            - "Nuria: Me he quedado con la boca abierta. | У меня просто нет слов."
+            - "Teresa: Es normal. Hay algunos trámites, pero no muerden. | Это нормально. Есть кое-какие формальности, но они не кусаются."
+            - "Nuria: ¿Y el hotel está bien? | А отель в порядке?"
+            - "Teresa: Me alegro de que haya hecho esa pregunta. Abra la carta. | Я рада, что вы задали этот вопрос. Откройте письмо."
+      - choose:
+          title: "¿Qué ha pasado?"
+          source: llamada_68
+          items:
+            - q: "¿Por qué no contestó Nuria a las cartas?"
+              options: "Creía que eran publicidad. | Estaba enfadada con su familia. | No le llegaron."
+              explain: "«¿Unos sobres grises? Creía que eran publicidad»."
+            - q: "¿Por qué le han dejado el hotel a ella?"
+              options: "Porque nunca pidió nada. | Porque era la favorita de don Anselmo. | Porque contestó la primera."
+              explain: "«La única persona de la familia que nunca me haya pedido nada»."
+            - q: "¿Qué sabemos del estado del hotel?"
+              options: "Nada: Teresa no lo ha dicho. | Que está perfecto. | Que lo están arreglando."
+              explain: "Nuria pregunta, y Teresa contesta: «Abra la carta»."
+      - learn: ["el notario / la notaria", "el trámite", "quedarse con la boca abierta", "hay que ver"]
+      - match:
+          title: "Relaciona las parejas"
+          free: true
+          rule: none
+          pairs:
+            - "el notario / la notaria — нотариус"
+            - "el trámite — формальность, оформление бумаг"
+            - "quedarse con la boca abierta — остолбенеть, открыть рот от удивления"
+            - "hay que ver — надо же, подумать только"
+      - note:
+          id: hecho_ya
+          slide: new
+          text: "Teresa dice: _Me alegro de que **haya hecho** esa pregunta_. La pregunta ya está hecha. Por eso no dice _haga_, sino **haya hecho**."
+      - more:
+          title: "По-русски"
+          text: "Вопрос уже задан, поэтому Тереса говорит не _haga_, а **haya hecho**: «рада, что вы его задали»."
+      - choose:
+          title: "¿Qué ha pasado ya?"
+          free: true
+          rule: hecho_ya
+          items:
+            - q: "«Me alegro de que hayas venido». ¿Dónde está la otra persona?"
+              options: "Ya está aquí. | Todavía está en casa. | No va a venir."
+              explain: "Hayas venido: ya ha pasado."
+      - choose:
+          title: "¿Qué palabra falta?"
+          free: true
+          rule: none
+          items:
+            - q: "Para abrir un bar hacen falta muchos ___. — Чтобы открыть бар, нужно пройти много формальностей."
+              options: "trámites | notario | Hay que ver"
+              explain: "el trámite — формальность, оформление бумаг."
+            - q: "¡___ cuánto ha crecido este niño! — Подумать только, как вырос этот ребёнок!"
+              options: "Hay que ver | se quedó con la boca abierta | trámites"
+              explain: "hay que ver — надо же, подумать только."
+      - write:
+          title: "Escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - q: "Они подписали договор при нотариусе. Firmaron el contrato delante del ___."
+              a: notario
+              format: "una palabra"
+              explain: "Firmaron el contrato delante del notario. — Они подписали договор при нотариусе."
+      - write:
+          title: "Escribe con tus palabras nuevas"
+          free: true
+          rule: none
+          format: "dos o más palabras"
+          items:
+            - q: "No supe qué decir: me quedé con la ___."
+              a: "boca abierta"
+              explain: "Quedarse con la boca abierta."
+      - build:
+          title: "Ordena la frase"
+          free: true
+          rule: none
+          items:
+            - es: "Hay que ver, doce cartas y ni una respuesta."
+              ru: "Надо же, двенадцать писем и ни одного ответа."
+      - choose:
+          title: "Escucha y elige"
+          free: true
+          rule: none
+          items:
+            - say: "¡Hay que ver cuánto ha crecido este niño!"
+              options: "Подумать только, как вырос этот ребёнок! | Подумать только, сколько детей! | Надо пойти посмотреть на ребёнка."
+              explain: "¡Hay que ver cuánto ha crecido este niño! — Подумать только, как вырос этот ребёнок!"
+              noaudio:
+                q: "¿Qué significa «¡Hay que ver cuánto ha crecido este niño!»?"
+                options: "Подумать только, как вырос этот ребёнок! | Подумать только, сколько детей! | Надо пойти посмотреть на ребёнка."
+            - say: "Para abrir un bar hacen falta muchos trámites."
+              options: "Чтобы открыть бар, нужно пройти много формальностей. | Чтобы открыть бар, нужно много денег. | Чтобы закрыть бар, нужна одна подпись."
+              explain: "Para abrir un bar hacen falta muchos trámites. — Чтобы открыть бар, нужно пройти много формальностей."
+              noaudio:
+                q: "¿Qué significa «Para abrir un bar hacen falta muchos trámites»?"
+                options: "Чтобы открыть бар, нужно пройти много формальностей. | Чтобы открыть бар, нужно много денег. | Чтобы закрыть бар, нужна одна подпись."
+      - recap:
+          phrase: "¡Me he quedado con la boca abierta!"
+
+  - id: que_haya
+    kind: grammar
+    title: "Me extraña que no hayan llamado"
+    goal: "сказать, что вы чувствуете и думаете о том, что уже произошло"
+    version: 2
+    forms: [participio, participios, indicativo, sujeto, "extraña", "extrañar", "extrañaba", "extrañó", lamento, lamenta, lamentar, lamentamos]
+    allow: [me, "extraña", que, lamento, el, participio, participios, indicativo, indicativos, las, elige, la, "traducción", ordena, frase, "qué", significa, completa, quedado]
+    blocks:
+      - "Teresa ha escrito doce cartas y nadie ha contestado. Tiene mucho que decir."
+      - table:
+          title: "Palabras de la lección"
+          rows:
+            - ["me extraña que", "мне странно, что"]
+            - ["lamento que", "сожалею, что (вежливо)"]
+            - ["el participio", "причастие (hecho, dicho)"]
+            - ["el indicativo", "обычная форма глагола, не subjuntivo"]
+      - compare:
+          id: hecho_opinion
+          title: "¿Un hecho o una opinión?"
+          slide: new
+          cards:
+            - head: "un hecho"
+              say: false
+              label: indicativo
+              tone: blue
+              ex: ["Nadie **ha contestado**. — Никто не ответил.", "Creo que **han vendido** la casa. — Думаю, дом продали."]
+            - head: "sentimiento o duda"
+              say: false
+              label: subjuntivo
+              tone: sun
+              ex:
+                - "Me extraña que nadie **haya contestado**. — Странно, что никто не ответил."
+                - "No creo que **hayan vendido** la casa. — Не думаю, что дом продали."
+      - more:
+          title: "По-русски"
+          text: "Голый факт и уверенность — обычная форма. Чувство, оценка или сомнение о том, что уже произошло, — **haya** и причастие."
+      - table:
+          id: haya_formas
+          slide: new
+          title: "haya + participio"
+          rows:
+            - [yo, "que **haya** venido"]
+            - ["tú", "que **hayas** venido"]
+            - ["él, ella, usted", "que **haya** venido"]
+            - [nosotros, "que **hayamos** venido"]
+            - [vosotros, "que **hayáis** venido"]
+            - ["ellos, ustedes", "que **hayan** venido"]
+      - more:
+          title: "По-русски"
+          text: "Меняется только **haber**. Причастие всегда одно и то же: _hayan venido_, _hayan escrito_, _hayan dicho_."
+      - table:
+          id: antes_de_haya
+          slide: new
+          title: "¿Después de qué palabras?"
+          rows:
+            - [sentimiento, "me extraña que, me alegro de que, siento que, lamento que"]
+            - ["opinión", "es normal que, es una pena que, es una suerte que"]
+            - [duda, "no creo que, dudo que, es posible que, puede que"]
+      - more:
+          title: "По-русски"
+          text: "Чувство: странно, рад, жаль. Оценка: нормально, обидно, повезло. Сомнение: не думаю, сомневаюсь, возможно. После всех этих слов — **haya** + причастие, если всё уже произошло."
+      - choose:
+          title: "Elige la forma"
+          skill: haya_b2
+          rule: hecho_opinion
+          items:
+            - q: "Me extraña que no ___. (ellos)"
+              options: "hayan llamado | han llamado | haya llamado"
+              explain: "Me extraña que → hayan llamado."
+            - q: "Creo que Teresa ___ doce cartas."
+              options: "ha escrito | haya escrito | hayan escrito"
+              explain: "Creo que: es un hecho → ha escrito."
+            - q: "No creo que Nuria las ___."
+              options: "haya leído | ha leído | hayan leído"
+              explain: "No creo que → haya leído."
+            - q: "Es una pena que no ___ antes. (nosotros)"
+              options: "hayamos venido | hemos venido | hayáis venido"
+              explain: "Es una pena que → hayamos venido."
+      - write:
+          title: "Completa la frase"
+          skill: haya_b2
+          rule: haya_formas
+          format: "dos palabras"
+          items:
+            - q: "Nadie ha contestado. → Me extraña que nadie ___."
+              a: "haya contestado"
+              explain: "Ha contestado → haya contestado."
+              mistakes:
+                "ha contestado": "Después de _me extraña que_: **haya contestado**."
+            - q: "Has abierto la carta. → Me alegro de que ___ la carta."
+              a: "hayas abierto"
+              explain: "Has abierto → hayas abierto."
+              mistakes:
+                "has abierto": "Después de _me alegro de que_: **hayas abierto**."
+            - q: "Han dicho la verdad. → Dudo que ___ la verdad."
+              a: "hayan dicho"
+              explain: "Han dicho → hayan dicho."
+              mistakes:
+                "han dicho": "Después de _dudo que_: **hayan dicho**."
+            - q: "Hemos llegado a tiempo. → Es una suerte que ___ a tiempo."
+              a: "hayamos llegado"
+              explain: "Hemos llegado → hayamos llegado."
+            - q: "Os habéis quedado sin luz. → Siento que os ___ sin luz."
+              a: "hayáis quedado"
+              explain: "Os habéis quedado → os hayáis quedado."
+      - choose:
+          title: "Escucha y elige la traducción"
+          skill: haya_b2
+          rule: hecho_opinion
+          items:
+            - say: "Me extraña que no hayan dicho nada."
+              options: "Странно, что они ничего не сказали. | Странно, что они ничего не говорят. | Я знаю, что они ничего не сказали."
+              explain: "Me extraña que no hayan dicho nada. — Странно, что они ничего не сказали."
+              noaudio:
+                q: "¿Qué significa «Me extraña que no hayan dicho nada»?"
+                options: "Странно, что они ничего не сказали. | Странно, что они ничего не говорят. | Я знаю, что они ничего не сказали."
+            - say: "Es posible que hayan vendido la casa."
+              options: "Возможно, дом уже продали. | Дом уже точно продали. | Возможно, дом скоро продадут."
+              explain: "Es posible que hayan vendido la casa. — Возможно, дом уже продали."
+              noaudio:
+                q: "¿Qué significa «Es posible que hayan vendido la casa»?"
+                options: "Возможно, дом уже продали. | Дом уже точно продали. | Возможно, дом скоро продадут."
+      - build:
+          title: "Ordena la frase"
+          skill: haya_b2
+          rule: haya_formas
+          items:
+            - es: "Lamento que no haya recibido mis cartas."
+              ru: "Сожалею, что вы не получили моих писем."
+              extra: [ha]
+            - es: "Puede que se hayan equivocado de puerta."
+              ru: "Может быть, они ошиблись дверью."
+              extra: [han]
+      - write:
+          title: "Contesta con una duda"
+          skill: haya_b2
+          rule: antes_de_haya
+          format: "dos palabras"
+          items:
+            - q: "—¿Ha llovido esta noche? —No creo que ___: la calle está seca."
+              a: "haya llovido"
+              explain: "No creo que → haya llovido."
+            - q: "—¿Se han ido ya? —Puede que se ___: no hay luz."
+              a: "hayan ido"
+              explain: "Puede que → se hayan ido."
+      - recap:
+          phrase: "Me extraña que no hayan llamado."
+
+  - id: vocab_herencia
+    kind: vocab
+    title: "El testamento de don Anselmo"
+    goal: "рассказать, кому что досталось"
+    version: 2
+    allow: [herencia, relaciona, las, parejas, la, ordena, frase, "qué", me, que, el, quedaba]
+    vocab:
+      - "🏺 la herencia [эрэ́нθья] — наследство :: Se enfadaron por la herencia. — Они поссорились из-за наследства."
+      - "👃 heredar [эрэда́р] — получить в наследство, унаследовать :: Nuria ha heredado un hotel. — Нурия получила в наследство отель."
+      - "👩‍💼 el heredero / la heredera [эрэдэ́ро, эрэдэ́ра] — наследник, наследница :: La heredera no sabía nada. — Наследница ничего не знала."
+      - "📜 el testamento [тэстамэ́нто] — завещание :: Escribió su testamento a mano. — Он написал завещание от руки."
+      - "🏰 poseer [посээ́р] — владеть, обладать {reg: книжное, note: \"В разговоре скажут _tener_.\"} :: La familia poseía un hotel. — Семья владела отелем."
+      - "🌄 la finca [фи́нка] — имение, загородный участок с домом :: La finca está al lado del río. — Имение стоит у реки."
+      - "🏘️ inmobiliario/a [инмобилья́рьо, инмобилья́рья] — относящийся к недвижимости :: Trabaja en una agencia inmobiliaria. — Он работает в агентстве недвижимости."
+    blocks:
+      - "Don Anselmo escribió once páginas a mano. Nueve son para los vecinos."
+      - reading:
+          id: testamento_68
+          title: "De la página diez"
+          text: |
+            Dejo la finca del río a Pilar, que sabe guardar un secreto.
+
+            Dejo mi abrigo a mi primo Julián, que lleva treinta años diciendo que tiene frío.
+
+            Dejo mis trece relojes al ayuntamiento, para que las reuniones empiecen a su hora alguna vez.
+
+            Dejo el dinero del banco a quien lo encuentre. Yo no he podido.
+
+            El hotel, el piano y la deuda no se separan. Son para la única persona de la familia que nunca me haya pedido nada.
+          translation: |
+            Имение у реки оставляю Пилар: она умеет хранить секреты.
+
+            Моё пальто оставляю двоюродному брату Хулиану: он тридцать лет твердит, что ему холодно.
+
+            Мои тринадцать часов оставляю мэрии: пусть собрания хоть раз начнутся вовремя.
+
+            Деньги в банке оставляю тому, кто их найдёт. Мне не удалось.
+
+            Отель, рояль и долг не разделяются. Они для единственного человека в семье, который никогда ничего у меня не просил.
+      - choose:
+          title: "¿Quién recibe qué?"
+          source: testamento_68
+          items:
+            - q: "¿Qué recibe Pilar?"
+              options: "Una casa de campo con tierra. | Un secreto. | Trece relojes."
+              explain: "Está al lado del río."
+            - q: "¿Qué problema hay en el ayuntamiento?"
+              options: "Nadie llega puntual. | No hay relojes. | Hace frío."
+              explain: "Don Anselmo quiere que las reuniones «empiecen a su hora alguna vez»."
+            - q: "¿Cuánto dinero hay en el banco?"
+              options: "Casi seguro que nada. | Bastante para el hotel. | Lo sabe solo Pilar."
+              explain: "«A quien lo encuentre. Yo no he podido»."
+            - q: "¿Se puede aceptar solo el piano?"
+              options: "No: va con la deuda. | Sí, si lo pide la familia. | Sí, pero hay que pagarlo."
+              explain: "«El hotel, el piano y la deuda no se separan»."
+      - learn: ["la herencia", heredar, "el heredero / la heredera", "el testamento"]
+      - match:
+          title: "Relaciona las parejas"
+          free: true
+          rule: none
+          pairs:
+            - "la herencia — наследство"
+            - "heredar — получить в наследство, унаследовать"
+            - "el heredero / la heredera — наследник, наследница"
+            - "el testamento — завещание"
+      - write:
+          title: "Escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - q: "От наследства остался только рояль. De la ___ solo quedaba un piano."
+              a: herencia
+              format: "una palabra"
+              explain: "De la herencia solo quedaba un piano. — От наследства остался только рояль."
+            - q: "Наследника искали семь лет. Buscaron al ___ durante siete años."
+              a: heredero
+              format: "una palabra"
+              explain: "Buscaron al heredero durante siete años. — Наследника искали семь лет."
+      - choose:
+          title: "¿Qué palabra falta?"
+          free: true
+          rule: none
+          items:
+            - q: "___ la nariz de mi abuelo. — Нос мне достался от дедушки."
+              options: "Heredé | heredero | herencia"
+              explain: "heredar — получить в наследство, унаследовать."
+            - q: "El ___ tenía once páginas. — В завещании было одиннадцать страниц."
+              options: "testamento | heredero | herencia"
+              explain: "el testamento — завещание."
+      - learn: [poseer, "la finca", "inmobiliario/a"]
+      - match:
+          title: "Relaciona las parejas"
+          free: true
+          rule: none
+          pairs: ["poseer — владеть, обладать", "la finca — имение, загородный участок с домом", "inmobiliario/a — относящийся к недвижимости"]
+      - choose:
+          title: "¿Qué palabra falta?"
+          free: true
+          rule: none
+          items:
+            - q: "___ dos casas y ningún paraguas. — У него два дома и ни одного зонта."
+              options: "Posee | Heredé | herencia"
+              explain: "poseer — владеть, обладать."
+            - q: "Los precios ___ han vuelto a subir. — Цены на недвижимость снова выросли."
+              options: "inmobiliarios | Posee | herencia"
+              explain: "inmobiliario/a — относящийся к недвижимости."
+      - write:
+          title: "¿Cómo se dice mejor?"
+          free: true
+          skill: herencia_b2
+          rule: none
+          format: "una palabra"
+          items:
+            - q: "Tiene tres hoteles y un barco. En un contrato: ___ tres hoteles y un barco."
+              a: "posee | Posee"
+              explain: "Tener → poseer, sobre todo por escrito."
+            - q: "Es una casa de campo con tierra y árboles. Es una ___."
+              a: finca
+              explain: "Casa con tierra: finca."
+            - q: "Vende y alquila pisos. Trabaja en el mundo ___."
+              a: inmobiliario
+              explain: "Casas y pisos: inmobiliario."
+            - q: "¿De quién es el coche? En los papeles está a ___ de mi hermana."
+              a: nombre
+              explain: "A nombre de."
+      - write:
+          title: "Escucha y escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - say: "Buscaron al heredero durante siete años."
+              q: "Buscaron al ___ durante siete años."
+              a: heredero
+              format: "una palabra"
+              noaudio:
+                q: "Наследника искали семь лет. Buscaron al ___ durante siete años."
+                a: heredero
+                format: "una palabra"
+              explain: "Buscaron al heredero durante siete años. — Наследника искали семь лет."
+            - say: "Pasamos el verano en la finca de mis tíos."
+              q: "Pasamos el verano en la ___ de mis tíos."
+              a: finca
+              format: "una palabra"
+              noaudio:
+                q: "Мы провели лето в загородном доме моих дяди и тёти. Pasamos el verano en la ___ de mis tíos."
+                a: finca
+                format: "una palabra"
+              explain: "Pasamos el verano en la finca de mis tíos. — Мы провели лето в загородном доме моих дяди и тёти."
+      - build:
+          title: "Ordena la frase"
+          free: true
+          rule: none
+          items:
+            - es: "Se enfadaron por la herencia."
+              ru: "Они поссорились из-за наследства."
+            - es: "Pasamos el verano en la finca de mis tíos."
+              ru: "Мы провели лето в загородном доме моих дяди и тёти."
+      - compose:
+          title: "¿Y tú?"
+          free: true
+          skill: herencia_b2
+          rule: none
+          items:
+            - q: "¿Qué has heredado de tu familia? Puede ser un reloj, una receta o la nariz. Escribe dos o tres frases y di de quién es."
+              format: "15–40 palabras"
+              words: [10, 60]
+              sentences: 2
+              checks:
+                - label: "heredar o herencia"
+                  re: "\\b(hered\\w+|herencia)\\b"
+                - label: "de quién"
+                  re: "\\b(abuel\\w+|padre|padres|madre|mama|papa|ti[oa]s?|hermano|hermana|familia|bisabuel\\w+|prim[oa]s?|suegr[oa])\\b"
+                - label: "algo más: cómo es o para qué sirve"
+                  re: "\\b(es|era|son|tiene|sirve|funciona|sale|uso|guardo|gusta|porque|pero)\\b"
+              sample: "He heredado de mi abuela una receta de sopa y la costumbre de guardar todas las bolsas. La sopa me sale peor que a ella, pero bolsas tengo más."
+              sample_ru: "От бабушки мне достались рецепт супа и привычка хранить все пакеты. Суп у меня получается хуже, чем у неё, зато пакетов у меня больше."
+      - recap:
+          phrase: "El piano y la deuda no se separan."
+
+  - id: escucha_herencia
+    kind: practice
+    supplemental: true
+    title: "На слух · Нотариус звонит"
+    goal: "узнать на слух слова о наследстве"
+    version: 2
+    allow:
+      - herencia
+      - elige
+      - la
+      - "traducción"
+      - frase
+      - "qué"
+      - significa
+      - que
+      - el
+      - a
+      - de
+      - en
+      - con
+      - los
+      - nariz
+      - "oído"
+      - hacen
+      - "tenía"
+      - un
+      - cuando
+      - al
+      - delante
+      - solo
+      - "ningún"
+      - "páginas"
+      - piano
+      - falta
+      - por
+      - boca
+      - quedaba
+      - paraguas
+      - para
+      - palabras
+      - siete
+      - una
+      - se
+      - "quedó"
+    blocks:
+      - choose:
+          title: "Escucha y elige la traducción"
+          rule: none
+          items:
+            - say: "Firmaron el contrato delante del notario."
+              options: "Они подписали договор при нотариусе. | Цены на недвижимость снова выросли. | В завещании было одиннадцать страниц."
+              explain: "Firmaron el contrato delante del notario. — Они подписали договор при нотариусе."
+              noaudio:
+                q: "¿Qué significa «Firmaron el contrato delante del notario»?"
+                options: "Они подписали договор при нотариусе. | Цены на недвижимость снова выросли. | В завещании было одиннадцать страниц."
+            - say: "Heredé la nariz de mi abuelo."
+              options: "Нос мне достался от дедушки. | Увидев цену, он остолбенел. | Наследника искали семь лет."
+              explain: "Heredé la nariz de mi abuelo. — Нос мне достался от дедушки."
+              noaudio:
+                q: "¿Qué significa «Heredé la nariz de mi abuelo»?"
+                options: "Нос мне достался от дедушки. | Увидев цену, он остолбенел. | Наследника искали семь лет."
+      - write:
+          title: "Escucha y escribe la palabra que falta"
+          rule: none
+          items:
+            - say: "Cuando vio el precio, se quedó con la boca abierta."
+              q: "Cuando vio el precio, ___."
+              a: "se quedó con la boca abierta"
+              format: "6 palabras"
+              noaudio:
+                q: "Увидев цену, он остолбенел. Cuando vio el precio, ___."
+                a: "se quedó con la boca abierta"
+                format: "6 palabras"
+              explain: "Cuando vio el precio, se quedó con la boca abierta. — Увидев цену, он остолбенел."
+            - say: "El testamento tenía once páginas."
+              q: "El ___ tenía once páginas."
+              a: testamento
+              format: "una palabra"
+              noaudio:
+                q: "В завещании было одиннадцать страниц. El ___ tenía once páginas."
+                a: testamento
+                format: "una palabra"
+              explain: "El testamento tenía once páginas. — В завещании было одиннадцать страниц."
+      - choose:
+          title: "Escucha y elige la palabra"
+          rule: none
+          items:
+            - say: "De la herencia solo quedaba un piano."
+              q: "¿Qué palabra has oído?"
+              options: "herencia | Hay que ver | trámites"
+              noaudio:
+                q: "От наследства остался только рояль. De la ___ solo quedaba un piano."
+                options: "herencia | Hay que ver | trámites"
+              explain: "De la herencia solo quedaba un piano. — От наследства остался только рояль."
+            - say: "Buscaron al heredero durante siete años."
+              q: "¿Qué palabra has oído?"
+              options: "heredero | notario | se quedó con la boca abierta"
+              noaudio:
+                q: "Наследника искали семь лет. Buscaron al ___ durante siete años."
+                options: "heredero | notario | se quedó con la boca abierta"
+              explain: "Buscaron al heredero durante siete años. — Наследника искали семь лет."
+      - choose:
+          title: "Escucha y elige la traducción"
+          rule: none
+          items:
+            - say: "Para abrir un bar hacen falta muchos trámites."
+              options: "Чтобы открыть бар, нужно пройти много формальностей. | Они подписали договор при нотариусе. | В завещании было одиннадцать страниц."
+              explain: "Para abrir un bar hacen falta muchos trámites. — Чтобы открыть бар, нужно пройти много формальностей."
+              noaudio:
+                q: "¿Qué significa «Para abrir un bar hacen falta muchos trámites»?"
+                options: "Чтобы открыть бар, нужно пройти много формальностей. | Они подписали договор при нотариусе. | В завещании было одиннадцать страниц."
+            - say: "Los precios inmobiliarios han vuelto a subir."
+              options: "Цены на недвижимость снова выросли. | У него два дома и ни одного зонта. | От наследства остался только рояль."
+              explain: "Los precios inmobiliarios han vuelto a subir. — Цены на недвижимость снова выросли."
+              noaudio:
+                q: "¿Qué significa «Los precios inmobiliarios han vuelto a subir»?"
+                options: "Цены на недвижимость снова выросли. | У него два дома и ни одного зонта. | От наследства остался только рояль."
+      - write:
+          title: "Escucha y escribe la palabra que falta"
+          rule: none
+          items:
+            - say: "Pasamos el verano en la finca de mis tíos."
+              q: "Pasamos el verano en la ___ de mis tíos."
+              a: finca
+              format: "una palabra"
+              noaudio:
+                q: "Мы провели лето в загородном доме моих дяди и тёти. Pasamos el verano en la ___ de mis tíos."
+                a: finca
+                format: "una palabra"
+              explain: "Pasamos el verano en la finca de mis tíos. — Мы провели лето в загородном доме моих дяди и тёти."
+            - say: "Posee dos casas y ningún paraguas."
+              q: "___ dos casas y ningún paraguas."
+              a: "Posee"
+              format: "una palabra"
+              noaudio:
+                q: "У него два дома и ни одного зонта. ___ dos casas y ningún paraguas."
+                a: "Posee"
+                format: "una palabra"
+              explain: "Posee dos casas y ningún paraguas. — У него два дома и ни одного зонта."
+      - write:
+          title: "Escucha y escribe"
+          rule: none
+          format: "una frase en español"
+          items:
+            - say: "La heredera no sabía nada."
+              a: "La heredera no sabía nada"
+              explain: "La heredera no sabía nada. — Наследница ничего не знала."
+              noaudio:
+                q: "Escribe en español: «Наследница ничего не знала»."
+                a: "La heredera no sabía nada"
+            - say: "Se enfadaron por la herencia."
+              a: "Se enfadaron por la herencia"
+              explain: "Se enfadaron por la herencia. — Они поссорились из-за наследства."
+              noaudio:
+                q: "Escribe en español: «Они поссорились из-за наследства»."
+                a: "Se enfadaron por la herencia"
+
+  - id: venga_haya_venido
+    kind: grammar
+    title: "¿Que venga o que haya venido?"
+    goal: "различить: ещё будет или уже было"
+    version: 2
+    allow: ["extraña", las, elige, la, "traducción", ordena, frase, "qué", significa, me, que, lamento, el, participio]
+    blocks:
+      - "Teresa espera a la heredera. A las diez dice: «No creo que venga». A las doce: «No creo que haya venido». Entre las dos frases pasa toda la mañana."
+      - compare:
+          id: venga_haya
+          title: "¿Todavía no o ya?"
+          cards:
+            - head: "todavía no ha pasado"
+              say: false
+              label: venga
+              tone: blue
+              ex:
+                - "No creo que **venga** mañana. — Не думаю, что она приедет завтра."
+                - "Me alegro de que **vengas** a verme. — Рад, что ты ко мне приедешь."
+            - head: "ya ha pasado"
+              say: false
+              label: "haya venido"
+              tone: sun
+              ex:
+                - "No creo que **haya venido** ya. — Не думаю, что она уже приехала."
+                - "Me alegro de que **hayas venido**. — Рад, что ты приехал."
+      - more:
+          title: "По-русски"
+          text: "Речь о том, что происходит сейчас или ещё впереди, — **venga**. О том, что уже случилось или так и не случилось, — **haya venido**."
+      - table:
+          id: pistas
+          slide: new
+          title: "Palabras que ayudan"
+          rows:
+            - [venga, "hoy, mañana, el lunes que viene, siempre"]
+            - ["haya venido", "ya, todavía no, esta mañana, ayer, nunca"]
+      - more:
+          title: "По-русски"
+          text: "Слова-подсказки. Завтра, в понедельник, всегда — **venga**. Уже, ещё не, сегодня утром, вчера, никогда — **haya venido**."
+      - choose:
+          title: "¿Venga o haya venido?"
+          skill: venga_haya
+          rule: venga_haya
+          items:
+            - q: "Dudo que ___ mañana: hay mucha nieve."
+              options: "vengan | hayan venido | vienen"
+              explain: "Mañana: todavía no → vengan."
+            - q: "Me alegro de que ___ ya la carta."
+              options: "hayas leído | leas | has leído"
+              explain: "Ya → hayas leído."
+            - q: "Es una pena que ___ ayer sin decir nada."
+              options: "se haya ido | se vaya | se ha ido"
+              explain: "Ayer: ya ha pasado → se haya ido."
+            - q: "Es posible que el lunes que viene ___."
+              options: "llueva | haya llovido | llueve"
+              explain: "El lunes que viene → llueva."
+            - q: "No creo que ___ nunca un hotel. (ella)"
+              options: "haya tenido | tenga | ha tenido"
+              explain: "Nunca, en toda su vida → haya tenido."
+      - choose:
+          title: "Escucha y elige la traducción"
+          skill: venga_haya
+          rule: venga_haya
+          items:
+            - say: "Me extraña que no llame."
+              options: "Странно, что она не звонит. | Странно, что она не позвонила. | Хорошо, что она не звонит."
+              explain: "Me extraña que no llame. — Странно, что она не звонит."
+              noaudio:
+                q: "¿Qué significa «Me extraña que no llame»?"
+                options: "Странно, что она не звонит. | Странно, что она не позвонила. | Хорошо, что она не звонит."
+            - say: "Me extraña que no haya llamado."
+              options: "Странно, что она не позвонила. | Странно, что она не звонит. | Она никогда не звонила."
+              explain: "Me extraña que no haya llamado. — Странно, что она не позвонила."
+              noaudio:
+                q: "¿Qué significa «Me extraña que no haya llamado»?"
+                options: "Странно, что она не позвонила. | Странно, что она не звонит. | Она никогда не звонила."
+            - say: "Puede que hayan cambiado la hora."
+              options: "Может быть, время поменяли. | Может быть, время поменяют. | Время нужно поменять."
+              explain: "Puede que hayan cambiado la hora. — Может быть, время поменяли."
+              noaudio:
+                q: "¿Qué significa «Puede que hayan cambiado la hora»?"
+                options: "Может быть, время поменяли. | Может быть, время поменяют. | Время нужно поменять."
+      - write:
+          title: "Pon el verbo en la forma correcta"
+          skill: venga_haya
+          rule: pistas
+          format: "una o dos palabras"
+          items:
+            - q: "Siento que ayer no (poder, tú) ___ venir."
+              a: "hayas podido"
+              explain: "Ayer → hayas podido."
+              mistakes:
+                puedas: "_Ayer_: ya ha pasado → **hayas podido**."
+                pudieras: "También se dice. Aquí practicamos **hayas podido**."
+            - q: "Es normal que mañana (estar, ellos) ___ cansados."
+              a: "estén"
+              explain: "Mañana → estén."
+              mistakes:
+                "hayan estado": "_Mañana_: todavía no → **estén**."
+            - q: "No creo que ya (terminar, ellos) ___ el tejado."
+              a: "hayan terminado"
+              explain: "Ya → hayan terminado."
+              mistakes:
+                terminen: "_Ya_ → **hayan terminado**."
+            - q: "Es una suerte que nadie (ver) ___ todavía la cocina."
+              a: "haya visto"
+              explain: "Todavía no: nadie ha visto → haya visto."
+      - build:
+          title: "Ordena la frase"
+          skill: venga_haya
+          rule: venga_haya
+          items:
+            - es: "No creo que nadie lo haya leído todavía."
+              ru: "Не думаю, что это уже кто-то прочитал."
+              extra: [lea]
+      - compose:
+          title: "Contesta a Nuria"
+          skill: [venga_haya, haya_b2]
+          rule: none
+          items:
+            - q: "Nuria te escribe: «He heredado un hotel que casi no he visto. Mañana voy a hablar con la notaria. No sé si alegrarme». Contéstale en 3–4 frases: di algo sobre lo que ya ha pasado (haya…) y algo sobre mañana."
+              format: "25–60 palabras"
+              words: [18, 90]
+              sentences: 3
+              checks:
+                - label: "algo que ya ha pasado: haya + participio"
+                  re: "\\b(haya|hayas|hayan)\\b (\\w+ ){0,2}?\\w+(ado|ido|to|cho|sto)\\b"
+                - label: "un sentimiento o una duda"
+                  re: "\\b(me (extrana|alegro|alegra|sorprende|da)|siento|lamento|es (una pena|una suerte|normal|posible|raro|increible)|puede|no creo|dudo|espero|ojala)\\b"
+                - label: "mañana"
+                  re: "\\b(manana|notaria|hotel|firmes|firmar|preguntes|pregunta|preguntale|vayas|leas|lee)\\b"
+              sample: "¡Me alegro de que hayas heredado algo más que una nariz! Me extraña que tu tío nunca te haya hablado del hotel. Mañana pregunta por el tejado antes de firmar. Y espero que tengas suerte."
+              sample_ru: "Рад, что тебе досталось в наследство что-то кроме носа! Странно, что дядя никогда не говорил тебе об отеле. Завтра спроси про крышу, прежде чем подписывать. И надеюсь, тебе повезёт."
+      - recap:
+          phrase: "No creo que haya venido nadie."
+
+  - id: vocab_tio
+    kind: vocab
+    title: "El hombre de la cuchara"
+    goal: "рассказать о человеке, которого почти никто не знал"
+    version: 2
+    allow:
+      - construir
+      - la
+      - plata
+      - platas
+      - herencia
+      - relaciona
+      - las
+      - parejas
+      - elige
+      - ordena
+      - frase
+      - "qué"
+      - significa
+      - que
+      - el
+      - queda
+      - "construyó"
+      - era
+      - eran
+      - es
+      - fue
+      - fueron
+      - fuimos
+      - sea
+      - ser
+      - somos
+    vocab:
+      - "👴 el tío abuelo [ти́о абуэ́ло] — двоюродный дед :: Mi tío abuelo tenía un hotel. — У моего двоюродного деда был отель."
+      - "🕰️ el tatarabuelo [татарабуэ́ло] — прапрадед :: El hotel lo construyó su tatarabuelo. — Отель построил её прапрадед."
+      - "👶 el bautizo [баути́θо] — крестины :: Nos vimos en el bautizo de Nuria. — Мы виделись на крестинах Нурии."
+      - "🧓 la vejez [бэхэ́θ] — старость :: Pasó la vejez en el pueblo. — Старость он провёл в деревне."
+      - "😌 ser de buen genio [сэр дэ буэн хэ́ньо] — быть добродушным, иметь лёгкий характер {forms: [buen genio, mal genio, era, erais, eran, eras, eres, es, fue, fueron, fui, fuimos, fuiste, fuisteis, sea, sean, sed, sería, seríais, seríamos, serían, serías, sido, siendo, sois, somos, son, soy, sé, éramos], note: \"Наоборот — _de mal genio_.\"} :: Mi abuelo era de buen genio. — У дедушки был лёгкий характер."
+      - "🎩 noble [но́бле] — благородный; знатный :: Fue un gesto muy noble. — Это был очень благородный поступок."
+      - "🌧️ enterrar [энтэрра́р] — хоронить; закапывать :: Lo enterraron un martes. — Его похоронили во вторник."
+      - "🙂 vamos tirando [ба́мос тира́ндо] — потихоньку, живём помаленьку {forms: [vamos tirando], reg: разговорное} :: ¿Qué tal? — Vamos tirando. — Как дела? — Потихоньку."
+    blocks:
+      - "Nuria no recuerda a don Anselmo. Llama a su madre, que lo recuerda todo."
+      - table:
+          title: "Antes de escuchar"
+          rows:
+            - [construir, "строить"]
+            - ["la plata", "серебро"]
+      - dialogue:
+          id: madre_68
+          lines:
+            - "Nuria: Mamá, ¿cómo era el tío abuelo Anselmo? | Мама, каким он был, двоюродный дед Ансельмо?"
+            - "Madre: Un hombre de buen genio. Hablaba poco y no se enfadaba nunca. | Человек с лёгким характером. Говорил мало и никогда не сердился."
+            - "Nuria: ¿Yo lo vi alguna vez? | А я его когда-нибудь видела?"
+            - "Madre: En tu bautizo. Trajo una cuchara de plata y se fue antes del postre. | На твоих крестинах. Привёз серебряную ложку и уехал до десерта."
+            - "Nuria: ¿Y el hotel? | А отель?"
+            - "Madre: Lo construyó su abuelo, o sea, tu tatarabuelo. Se creía noble y hacía pan. | Его построил его дед, то есть твой прапрадед. Считал себя знатным, а сам пёк хлеб."
+            - "Nuria: ¿Y por qué nadie habla de Anselmo? | А почему об Ансельмо никто не говорит?"
+            - "Madre: Pasó la vejez solo, allí arriba. Lo enterraron un martes, con lluvia. Fuimos cuatro. | Старость он прожил один, там, наверху. Хоронили его во вторник, в дождь. Нас было четверо."
+            - "Nuria: ¿Cuatro? ¡Pero si había cuarenta y dos herederos! | Четверо? Но ведь наследников было сорок два!"
+            - "Madre: Eso fue después. | Это было потом."
+            - "Nuria: Hay que ver. ¿Y tú qué tal estás? | Надо же. А ты как?"
+            - "Madre: Vamos tirando, hija. | Потихоньку, дочка."
+      - choose:
+          title: "¿Qué sabemos de don Anselmo?"
+          source: madre_68
+          items:
+            - q: "¿Cuándo vio Nuria a su tío abuelo?"
+              options: "Cuando era muy pequeña. | El año pasado. | Nunca."
+              explain: "Fue una fiesta para ella, pero no puede recordarla."
+            - q: "¿Quién construyó el hotel?"
+              options: "El abuelo de Anselmo. | El padre de Nuria. | Anselmo y su hermano."
+              explain: "«Lo construyó su abuelo»."
+            - q: "La madre dice: «Eso fue después». ¿Qué piensa de los herederos?"
+              options: "Que solo les interesaba el dinero. | Que llegaron tarde por la lluvia. | Que eran muchos amigos."
+              explain: "Fueron cuatro a despedirlo. Los cuarenta y dos llegaron con el testamento."
+      - learn: ["el tío abuelo", "el tatarabuelo", "el bautizo", "la vejez"]
+      - match:
+          title: "Relaciona las parejas"
+          free: true
+          rule: none
+          pairs: ["el tío abuelo — двоюродный дед", "el tatarabuelo — прапрадед", "el bautizo — крестины", "la vejez — старость"]
+      - write:
+          title: "Escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - q: "От моего прапрадеда осталась только фотография. De mi ___ solo queda una foto."
+              a: tatarabuelo
+              format: "una palabra"
+              explain: "De mi tatarabuelo solo queda una foto. — От моего прапрадеда осталась только фотография."
+            - q: "На крестинах отец плакал больше, чем девочка. En el ___ lloró más el padre que la niña."
+              a: bautizo
+              format: "una palabra"
+              explain: "En el bautizo lloró más el padre que la niña. — На крестинах отец плакал больше, чем девочка."
+      - choose:
+          title: "¿Qué palabra falta?"
+          free: true
+          rule: none
+          items:
+            - q: "Pasé el verano en casa de mi ___. — Я провёл лето у двоюродного деда."
+              options: "tío abuelo | vejez | tatarabuelo"
+              explain: "el tío abuelo — двоюродный дед."
+            - q: "Dice que la ___ empieza mañana. — Он говорит, что старость начинается завтра."
+              options: "vejez | tatarabuelo | bautizo"
+              explain: "la vejez — старость."
+      - learn: ["ser de buen genio", noble, enterrar, "vamos tirando"]
+      - match:
+          title: "Relaciona las parejas"
+          free: true
+          rule: none
+          pairs:
+            - "ser de buen genio — быть добродушным, иметь лёгкий характер"
+            - "noble — благородный; знатный"
+            - "enterrar — хоронить; закапывать"
+            - "vamos tirando — потихоньку, живём помаленьку"
+      - choose:
+          title: "¿Qué palabra falta?"
+          free: true
+          rule: none
+          items:
+            - q: "Perdonar una deuda es ___ y caro. — Простить долг — благородно и дорого."
+              options: "noble | vejez | es de buen genio"
+              explain: "noble — благородный; знатный."
+            - q: "Ricos no somos, pero ___. — Богатыми нас не назовёшь, но живём помаленьку."
+              options: "vamos tirando | es de buen genio | vejez"
+              explain: "vamos tirando — потихоньку, живём помаленьку."
+      - write:
+          title: "La vida de don Anselmo"
+          free: true
+          skill: herencia_b2
+          rule: none
+          format: "una palabra"
+          items:
+            - q: "En 1992 fue al ___ de Nuria con una cuchara de plata."
+              a: bautizo
+              explain: "La fiesta de un niño muy pequeño: el bautizo."
+            - q: "Nunca se enfadaba: era de buen ___."
+              a: genio
+              explain: "Ser de buen genio."
+            - q: "Vivió noventa y ocho años y pasó la ___ solo."
+              a: vejez
+              explain: "Los últimos años de la vida: la vejez."
+            - q: "Lo ___ un martes, y solo fueron cuatro personas. (ellos)"
+              a: enterraron
+              explain: "Enterrar → enterraron."
+      - choose:
+          title: "Escucha y elige"
+          free: true
+          rule: none
+          items:
+            - say: "El perro ha enterrado mis llaves en el jardín."
+              options: "Собака закопала мои ключи в саду. | Собака нашла мои ключи в саду. | Собака боится выходить в сад."
+              explain: "El perro ha enterrado mis llaves en el jardín. — Собака закопала мои ключи в саду."
+              noaudio:
+                q: "¿Qué significa «El perro ha enterrado mis llaves en el jardín»?"
+                options: "Собака закопала мои ключи в саду. | Собака нашла мои ключи в саду. | Собака боится выходить в сад."
+            - say: "Ricos no somos, pero vamos tirando."
+              options: "Богатыми нас не назовёшь, но живём помаленьку. | Мы не богаты и скоро уезжаем. | Мы стали богатыми и живём спокойно."
+              explain: "Ricos no somos, pero vamos tirando. — Богатыми нас не назовёшь, но живём помаленьку."
+              noaudio:
+                q: "¿Qué significa «Ricos no somos, pero vamos tirando»?"
+                options: "Богатыми нас не назовёшь, но живём помаленьку. | Мы не богаты и скоро уезжаем. | Мы стали богатыми и живём спокойно."
+      - write:
+          title: "Escucha y escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - say: "Pasé el verano en casa de mi tío abuelo."
+              q: "Pasé el verano en casa de mi ___."
+              a: "tío abuelo"
+              format: "2 palabras"
+              noaudio:
+                q: "Я провёл лето у двоюродного деда. Pasé el verano en casa de mi ___."
+                a: "tío abuelo"
+                format: "2 palabras"
+              explain: "Pasé el verano en casa de mi tío abuelo. — Я провёл лето у двоюродного деда."
+            - say: "Dice que la vejez empieza mañana."
+              q: "Dice que la ___ empieza mañana."
+              a: vejez
+              format: "una palabra"
+              noaudio:
+                q: "Он говорит, что старость начинается завтра. Dice que la ___ empieza mañana."
+                a: vejez
+                format: "una palabra"
+              explain: "Dice que la vejez empieza mañana. — Он говорит, что старость начинается завтра."
+      - build:
+          title: "Ordena la frase"
+          free: true
+          rule: none
+          items:
+            - es: "El hotel lo construyó su tatarabuelo."
+              ru: "Отель построил её прапрадед."
+            - es: "Perdonar una deuda es noble y caro."
+              ru: "Простить долг — благородно и дорого."
+      - compose:
+          title: "Una persona de tu familia"
+          free: true
+          skill: herencia_b2
+          rule: none
+          items:
+            - q: "Cuenta en dos o tres frases cómo es o cómo era alguien de tu familia: quién, qué carácter y una cosa que hizo."
+              format: "15–45 palabras"
+              words: [12, 70]
+              sentences: 2
+              checks:
+                - label: "quién"
+                  re: "\\b(abuel\\w+|bisabuel\\w+|tatarabuel\\w+|ti[oa]s?|prim[oa]s?|padre|madre|herman[oa]s?|suegr[oa]|hij[oa]s?|sobrin[oa]s?)\\b"
+                - label: "el carácter"
+                  re: "\\b(es|era|tiene|tenia|parece|parecia|fue)\\b"
+                - label: "una cosa que hizo"
+                  re: "\\b\\w+(o|io|aba|ia|aron|ieron|ado|ido)\\b"
+              sample: "Mi tía abuela Carmen era de buen genio, menos los lunes. Con setenta años aprendió a nadar, porque el médico le había dicho que no."
+              sample_ru: "Моя двоюродная бабушка Кармен была добродушной — кроме понедельников. В семьдесят лет она научилась плавать, потому что врач ей запретил."
+      - recap:
+          phrase: "¿Qué tal? — Vamos tirando."
+
+  - id: repaso_uno
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · хор · сцена"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [elige, la, "traducción", ordena, frase, "qué", significa, a, en, paso, un, tiene, al, lo, es, era, "mágica", por, tragedia, pura, "ficción", griega, una, se]
+    blocks:
+      - choose:
+          title: "Escucha y elige la traducción"
+          rule: none
+          items:
+            - say: "Lo aprendí paso a paso."
+              options: "Я выучил это шаг за шагом. | Изображение плохое. | Это греческая трагедия."
+              explain: "Lo aprendí paso a paso. — Я выучил это шаг за шагом."
+              noaudio:
+                q: "¿Qué significa «Lo aprendí paso a paso»?"
+                options: "Я выучил это шаг за шагом. | Изображение плохое. | Это греческая трагедия."
+            - say: "Un poeta sin dinero."
+              options: "Поэт без денег. | Я пою в хоре. | У ведьмы есть кот."
+              explain: "Un poeta sin dinero. — Поэт без денег."
+              noaudio:
+                q: "¿Qué significa «Un poeta sin dinero»?"
+                options: "Поэт без денег. | Я пою в хоре. | У ведьмы есть кот."
+      - write:
+          title: "Recuerda la palabra"
+          rule: none
+          items:
+            - q: "Это греческая трагедия. Es una ___ griega."
+              a: tragedia
+              format: "una palabra, empieza por «t…»"
+              explain: "Es una tragedia griega. — Это греческая трагедия."
+            - q: "У ведьмы есть кот. La ___ tiene un gato."
+              a: bruja
+              format: "una palabra, empieza por «b…»"
+              explain: "La bruja tiene un gato. — У ведьмы есть кот."
+            - q: "Он вышел на сцену. Subió al ___."
+              a: escenario
+              format: "una palabra, empieza por «e…»"
+              explain: "Subió al escenario. — Он вышел на сцену."
+      - build:
+          title: "Ordena la frase"
+          rule: none
+          items:
+            - es: "Era un gran amante del cine."
+              ru: "Он был большим любителем кино."
+      - write:
+          title: "Recuerda la palabra"
+          rule: none
+          items:
+            - q: "Изображение плохое. La ___ se ve mal."
+              a: imagen
+              format: "una palabra, empieza por «i…»"
+              explain: "La imagen se ve mal. — Изображение плохое."
+            - q: "Это чистый вымысел. Es pura ___."
+              a: "ficción"
+              format: "una palabra, empieza por «f…»"
+              explain: "Es pura ficción. — Это чистый вымысел."
+            - q: "Волшебное слово. Una palabra ___."
+              a: "mágica"
+              format: "una palabra, empieza por «m…»"
+              explain: "Una palabra mágica. — Волшебное слово."
+            - q: "Я пою в хоре. Canto en un ___."
+              a: coro
+              format: "una palabra, empieza por «c…»"
+              explain: "Canto en un coro. — Я пою в хоре."
+
+  - id: carta
+    kind: reading
+    title: "La carta número doce"
+    goal: "понять официальное письмо и заметить, о чём оно молчит"
+    version: 2
+    allow:
+      - estimada
+      - "señora"
+      - el
+      - candidato
+      - candidatos
+      - me
+      - consta
+      - que
+      - comprobar
+      - alcalde
+      - alcaldes
+      - le
+      - ruego
+      - la
+      - identidad
+      - identidades
+      - cordial
+      - herencia
+      - relaciona
+      - las
+      - parejas
+      - elige
+      - ordena
+      - frase
+      - "qué"
+      - significa
+      - lamento
+      - era
+      - es
+      - ser
+      - "será"
+      - "sería"
+      - comprobado
+    vocab:
+      - "🧭 no obstante [но обста́нтэ] — однако, тем не менее {reg: официальное, note: \"Подруге скажите просто _pero_.\"} :: Nieva. No obstante, el cartero llega. — Идёт снег. Тем не менее почтальон приходит."
+      - "⚖️ visto que [би́сто кэ] — ввиду того что, раз уж {forms: [visto que], reg: книжное} :: Visto que no viene nadie, cerramos. — Раз уж никто не идёт, мы закрываемся."
+      - "⏳ a más tardar [а мас тарда́р] — самое позднее, не позднее {forms: [a más tardar]} :: Venga el lunes a más tardar. — Приходите не позднее понедельника."
+    blocks:
+      - "Nuria quita el café, abre el sobre gris y lee de pie. Después se sienta."
+      - table:
+          title: "Palabras de la carta"
+          rows:
+            - ["estimada señora", "уважаемая госпожа"]
+            - ["el candidato", "кандидат"]
+            - ["me consta que", "мне достоверно известно, что"]
+            - [comprobar, "проверить"]
+            - ["el alcalde", "мэр"]
+            - ["le ruego que", "прошу вас"]
+            - ["la identidad", "личность"]
+            - [cordial, "сердечный"]
+      - reading:
+          id: carta_68
+          title: "Estimada señora Valdés"
+          text: |
+            Huesca, 8 de enero de 2026
+
+            Estimada señora Valdés:
+
+            Me dirijo a usted como notaria de su familia. Lamento que no haya contestado a mis cartas anteriores: le he enviado once. Es posible que las haya tomado por publicidad. No sería la primera.
+
+            Su tío abuelo, don Anselmo Valdés, murió en 2019, a los noventa y ocho años. Dejó un testamento de once páginas, escrito a mano y sin una sola falta. En la última página dice que el hotel Universo, en Valdeniebla, tiene que ser para «la única persona de la familia que nunca me haya pedido nada».
+
+            Al principio había cuarenta y dos candidatos. No obstante, todos habían pedido algo: dinero, trabajo, una habitación con vistas. Uno pidió el piano el mismo día que enterramos a don Anselmo. Visto que usted es la única que no ha escrito nunca, creemos que es la heredera.
+
+            Le explico qué va a recibir. El hotel tiene cuarenta habitaciones, un comedor para cien personas, un piano y una deuda. Está cerrado desde 1979. Es posible que también tenga tejado: no me consta que nadie lo haya comprobado este invierno.
+
+            Usted puede aceptar la herencia, aceptarla con condiciones o decir que no. En todo caso, hace falta su firma. Le ruego que venga a mi despacho, a más tardar, el 15 de febrero. Si no viene nadie, el hotel será del ayuntamiento, y el alcalde ya ha preguntado dos veces por las llaves.
+
+            Traiga un documento de identidad, esta carta y unas botas. Lo de las botas no es una broma: la carretera termina antes que el camino.
+
+            Me alegraría conocerla. Don Anselmo solo la vio una vez, el día de su bautizo. Decía que usted lloró toda la tarde, pero no pidió nada.
+
+            Reciba un cordial saludo,
+
+            Teresa Olmos, notaria
+
+            P. D.: Los vecinos dicen que han visto luz en el segundo piso. El hotel no tiene electricidad desde 1979.
+          translation: |
+            Уэска, 8 января 2026 года
+
+            Уважаемая госпожа Вальдес!
+
+            Обращаюсь к вам как нотариус вашей семьи. Жаль, что вы не ответили на мои предыдущие письма: я отправила их одиннадцать. Возможно, вы приняли их за рекламу. Вы были бы не первая.
+
+            Ваш двоюродный дед, дон Ансельмо Вальдес, умер в 2019 году, в девяносто восемь лет. Он оставил завещание на одиннадцати страницах, написанное от руки и без единой ошибки. На последней странице сказано, что отель «Универсо» в Вальденьебле должен достаться «единственному человеку в семье, который никогда ничего у меня не просил».
+
+            Поначалу кандидатов было сорок два. Однако все они о чём-нибудь просили: о деньгах, о работе, о номере с видом. Один попросил рояль в тот самый день, когда мы хоронили дона Ансельмо. Ввиду того что вы единственная, кто ни разу не написал, мы считаем, что наследница — вы.
+
+            Объясню, что вы получите. В отеле сорок номеров, столовая на сто человек, рояль и долг. Он закрыт с 1979 года. Возможно, у него есть и крыша: мне неизвестно, чтобы этой зимой кто-нибудь это проверял.
+
+            Вы можете принять наследство, принять его с условиями или отказаться. В любом случае нужна ваша подпись. Прошу вас приехать ко мне в контору не позднее 15 февраля. Если никто не приедет, отель отойдёт мэрии, а мэр уже дважды спрашивал про ключи.
+
+            Возьмите с собой удостоверение личности, это письмо и сапоги. Насчёт сапог я не шучу: дорога кончается раньше, чем путь.
+
+            Буду рада с вами познакомиться. Дон Ансельмо видел вас всего один раз, в день ваших крестин. Он говорил, что вы проплакали весь вечер, но ни о чём не попросили.
+
+            С сердечным приветом,
+
+            Тереса Ольмос, нотариус
+
+            P. S. Соседи говорят, что видели свет на третьем этаже. Электричества в отеле нет с 1979 года.
+      - choose:
+          title: "¿Qué dice la carta y qué no dice?"
+          source: carta_68
+          items:
+            - q: "¿Por qué creen que el hotel es para Nuria?"
+              options: "Es la única que no ha pedido nada. | Es la más joven de la familia. | Era la favorita de su tío."
+              explain: "Los demás habían pedido dinero, trabajo o vistas."
+            - q: "La carta no dice una cosa importante. ¿Cuál?"
+              options: "Cuánto dinero debe el hotel. | Cuántas habitaciones tiene. | Cuándo murió don Anselmo."
+              explain: "Dice «una deuda», pero no dice de cuánto."
+            - q: "¿Qué pasa si Nuria no va antes del 15 de febrero?"
+              options: "Pierde el hotel. | Pierde solo el piano. | Teresa le escribe otra vez."
+              explain: "«Si no viene nadie, el hotel será del ayuntamiento»."
+            - q: "¿Qué sabe Teresa del tejado?"
+              options: "Que nadie ha subido a mirar. | Que lo arreglaron en invierno. | Que cayó en 1979."
+              explain: "«No me consta que nadie lo haya comprobado»."
+            - q: "¿Qué hay de raro al final?"
+              options: "Hay luz, pero no hay electricidad. | Los vecinos tienen las llaves. | El hotel tiene dos pisos."
+              explain: "Teresa lo cuenta después de la firma, y no explica nada."
+      - learn: ["no obstante", "visto que", "a más tardar"]
+      - match:
+          title: "Relaciona las parejas"
+          free: true
+          rule: none
+          pairs: ["no obstante — однако, тем не менее", "visto que — ввиду того что, раз уж", "a más tardar — самое позднее, не позднее"]
+      - table:
+          id: registro_carta
+          slide: new
+          title: "A una notaria y a una amiga"
+          rows:
+            - ["no obstante", pero]
+            - ["visto que", "como, ya que"]
+            - ["a más tardar", "como muy tarde"]
+            - ["lamento que…", "siento que…"]
+            - ["le ruego que venga", "ven, por favor"]
+      - more:
+          title: "По-русски"
+          text: "Слева — как пишут нотариусу, справа — то же самое подруге. Смысл один, отличается тон."
+      - write:
+          title: "Escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - q: "Ввиду того что света нет, ужинаем в пять. ___ no hay luz, cenamos a las cinco."
+              a: "Visto que"
+              format: "2 palabras"
+              explain: "Visto que no hay luz, cenamos a las cinco. — Ввиду того что света нет, ужинаем в пять."
+      - choose:
+          title: "¿Qué palabra falta?"
+          free: true
+          rule: none
+          items:
+            - q: "La obra termina, ___, en junio. — Ремонт закончится самое позднее в июне."
+              options: "a más tardar | Visto que | No obstante"
+              explain: "a más tardar — самое позднее, не позднее."
+      - write:
+          title: "Díselo a la notaria"
+          free: true
+          skill: carta_formal_b2
+          rule: registro_carta
+          format: "dos palabras"
+          items:
+            - q: "Quiero ir, pero no tengo botas. → Quiero ir. ___, no tengo botas."
+              a: "No obstante"
+              explain: "Pero → no obstante."
+              mistakes:
+                "Sin embargo": "También es correcto. Aquí practicamos **no obstante**."
+            - q: "Como no conozco la deuda, prefiero esperar. → ___ no conozco la deuda, prefiero esperar."
+              a: "Visto que"
+              explain: "Como → visto que."
+              mistakes:
+                "Ya que": "También es correcto. Aquí practicamos **visto que**."
+      - choose:
+          title: "¿A quién le escribes así?"
+          free: true
+          skill: carta_formal_b2
+          rule: registro_carta
+          items:
+            - q: "«Le ruego que me envíe una copia»."
+              options: "A una notaria. | A una amiga. | A mi hermano pequeño."
+              explain: "Le ruego que: muy educado y serio."
+            - q: "«Siento que no puedas venir»."
+              options: "A una amiga. | A una notaria. | A un ministro."
+              explain: "Puedas: es de tú."
+      - choose:
+          title: "Escucha y elige"
+          free: true
+          rule: none
+          items:
+            - say: "Visto que no hay luz, cenamos a las cinco."
+              options: "Ввиду того что света нет, ужинаем в пять. | Мы ужинаем в пять, чтобы включить свет. | Света нет, поэтому сегодня не ужинаем."
+              explain: "Visto que no hay luz, cenamos a las cinco. — Ввиду того что света нет, ужинаем в пять."
+              noaudio:
+                q: "¿Qué significa «Visto que no hay luz, cenamos a las cinco»?"
+                options: "Ввиду того что света нет, ужинаем в пять. | Мы ужинаем в пять, чтобы включить свет. | Света нет, поэтому сегодня не ужинаем."
+      - build:
+          title: "Ordena la frase"
+          free: true
+          rule: none
+          items:
+            - es: "Nieva. No obstante, el cartero llega."
+              ru: "Идёт снег. Тем не менее почтальон приходит."
+            - es: "La obra termina, a más tardar, en junio."
+              ru: "Ремонт закончится самое позднее в июне."
+      - compose:
+          title: "¿Qué preguntas tú?"
+          free: true
+          skill: [carta_formal_b2, haya_b2]
+          rule: none
+          items:
+            - q: "La carta no lo explica todo. Escribe a Teresa dos o tres preguntas o dudas."
+              format: "15–45 palabras"
+              words: [12, 70]
+              sentences: 2
+              checks:
+                - label: "una pregunta o una duda"
+                  re: "\\b(cuanto|cuanta|cuantos|quien|quienes|por que|como|donde|cuando|que|es posible que|puede que|no creo que|me extrana que)\\b"
+                - label: "sobre el hotel"
+                  any: [deuda, tejado, luz, piso, llaves, piano, testamento, vecinos, alcalde, hotel, habitaciones, carta, cartas, electricidad]
+                - label: "de usted"
+                  re: "\\b(usted|le|su|sus|podria|puede|sabe|tiene|ha|digame|expliqueme|ruego)\\b"
+              sample: "¿A cuánto sube la deuda y quién la paga ahora? ¿Es posible que alguien haya entrado en el segundo piso? ¿Sabe usted por qué cerró el hotel en 1979?"
+              sample_ru: "Насколько велик долг и кто его сейчас платит? Возможно ли, что кто-то пробрался на третий этаж? Вы знаете, почему отель закрылся в 1979 году?"
+      - recap:
+          phrase: "Venga, a más tardar, el 15 de febrero."
+
+  - id: vocab_papeles
+    kind: vocab
+    title: "El color de los papeles"
+    goal: "разобраться, кто за что отвечает и что делать сначала"
+    version: 2
+    allow: [herencia, relaciona, las, parejas, elige, la, ordena, frase, "qué", significa, me, que, el, alcalde, es, entra, entrar, "entró", hace, hacer, hacerse, hago, hizo]
+    vocab:
+      - "🗄️ la burocracia [бурокра́θья] — бюрократия :: La burocracia no tiene prisa. — Бюрократия не торопится."
+      - "🧶 el lío [ли́о] — путаница; неприятности {reg: разговорное} :: ¡Qué lío de papeles! — Ну и путаница в бумагах!"
+      - "📅 entrar en vigor [энтра́р эн биго́р] — вступать в силу {forms: [entra, entraba, entrabais, entraban, entrabas, entrad, entrado, entramos, entran, entrando, entraron, entraría, entraríais, entraríamos, entrarían, entrarías, entras, entraste, entrasteis, entre, entren, entro, entrábamos, entráis, entré, entró]} :: La ley entra en vigor en marzo. — Закон вступает в силу в марте."
+      - "🌌 un sinfín de [ун синфи́н дэ] — бесконечное множество {forms: [sinfín]} :: Hay un sinfín de papeles. — Бумаг бесконечное множество."
+      - "🗣️ declarar [дэклара́р] — заявлять; декларировать :: Hay que declarar la herencia. — Наследство нужно задекларировать."
+      - "📐 establecer [эстаблеθэ́р] — устанавливать :: El testamento establece una fecha. — Завещание устанавливает срок."
+      - "⏩ de antemano [дэ антэма́но] — заранее {forms: [de antemano]} :: Gracias de antemano. — Заранее спасибо."
+      - "🫱 hacerse cargo de [аθэ́рсэ ка́рго дэ] — брать на себя, отвечать за {forms: [hace, haced, hacemos, hacen, haces, haciendo, hacéis, hacía, hacíais, hacíamos, hacían, hacías, haga, hagan, hago, haría, haríais, haríamos, harían, harías, haz, hecho, hice, hicieron, hicimos, hiciste, hicisteis, hizo]} :: Yo me hago cargo de la cena. — Ужин я беру на себя."
+    blocks:
+      - "Nuria ha leído la carta tres veces. Llama a Teresa con una lista de preguntas."
+      - dialogue:
+          id: papeles_68
+          lines:
+            - "Nuria: ¿Cuántos papeles hay que firmar? | Сколько бумаг нужно подписать?"
+            - "Teresa: Un sinfín. Se lo digo de antemano, para que no se asuste. | Бесконечное множество. Говорю вам заранее, чтобы вы не пугались."
+            - "Nuria: ¿Y por dónde empiezo? | И с чего мне начать?"
+            - "Teresa: Primero firma aquí. Después hay que declarar la herencia y pagar el impuesto. | Сначала подпишете здесь. Потом нужно задекларировать наследство и заплатить налог."
+            - "Nuria: ¿Y quién se hace cargo de la deuda? | А кто берёт на себя долг?"
+            - "Teresa: Lo establece el testamento: quien acepta el hotel, acepta la deuda. | Это устанавливает завещание: кто принимает отель, принимает и долг."
+            - "Nuria: ¡Qué lío! | Ну и путаница!"
+            - "Teresa: Todavía no. El lío empieza en marzo, cuando entra en vigor la ley nueva. | Ещё нет. Путаница начнётся в марте, когда вступит в силу новый закон."
+            - "Nuria: ¿Y qué cambia? | И что изменится?"
+            - "Teresa: El color de los papeles. | Цвет бумаг."
+            - "Nuria: La burocracia… | Бюрократия…"
+            - "Teresa: No lo diga así. Me da de comer. | Не говорите так. Она меня кормит."
+      - choose:
+          title: "¿Lo has entendido todo?"
+          source: papeles_68
+          items:
+            - q: "¿Qué hay que hacer después de firmar?"
+              options: "Pagar el impuesto. | Esperar a marzo. | Vender el piano."
+              explain: "Primero la firma, después el impuesto."
+            - q: "¿Quién tiene que pagar la deuda?"
+              options: "La persona que recibe el hotel. | El ayuntamiento. | Los vecinos."
+              explain: "El hotel y la deuda van juntos."
+            - q: "¿Qué piensa Teresa de la ley nueva?"
+              options: "Que no cambia nada importante. | Que es muy necesaria. | Que hay que leerla despacio."
+              explain: "Solo cambia el color de los papeles."
+      - learn: ["la burocracia", "el lío", "entrar en vigor", "un sinfín de"]
+      - match:
+          title: "Relaciona las parejas"
+          free: true
+          rule: none
+          pairs: ["la burocracia — бюрократия", "el lío — путаница; неприятности", "entrar en vigor — вступать в силу", "un sinfín de — бесконечное множество"]
+      - write:
+          title: "Escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - q: "Из-за бюрократии ремонт начался только осенью. Con tanta ___, la obra empezó en otoño."
+              a: burocracia
+              format: "una palabra"
+              explain: "Con tanta burocracia, la obra empezó en otoño. — Из-за бюрократии ремонт начался только осенью."
+            - q: "Он влип в неприятности, потому что не прочитал письмо. Se metió en un ___ por no leer la carta."
+              a: "lío"
+              format: "una palabra"
+              explain: "Se metió en un lío por no leer la carta. — Он влип в неприятности, потому что не прочитал письмо."
+      - choose:
+          title: "¿Qué palabra falta?"
+          free: true
+          rule: none
+          items:
+            - q: "El contrato ___ ayer. — Договор вступил в силу вчера."
+              options: "entró en vigor | lío | burocracia"
+              explain: "entrar en vigor — вступать в силу."
+            - q: "Me hizo ___ preguntas. — Она задала мне бесчисленное множество вопросов."
+              options: "un sinfín de | lío | burocracia"
+              explain: "un sinfín de — бесконечное множество."
+      - learn: [declarar, establecer, "de antemano", "hacerse cargo de"]
+      - match:
+          title: "Relaciona las parejas"
+          free: true
+          rule: none
+          pairs: ["declarar — заявлять; декларировать", "establecer — устанавливать", "de antemano — заранее", "hacerse cargo de — брать на себя, отвечать за"]
+      - choose:
+          title: "¿Qué palabra falta?"
+          free: true
+          rule: none
+          items:
+            - q: "El alcalde ___ que no sabía nada. — Мэр заявил, что ничего не знал."
+              options: "declaró | establecer | un sinfín de"
+              explain: "declarar — заявлять; декларировать."
+            - q: "Vamos a ___ un horario. — Давайте установим расписание."
+              options: "establecer | declaró | de antemano"
+              explain: "establecer — устанавливать."
+      - write:
+          title: "¿Quién se encarga?"
+          free: true
+          skill: tramites_b2
+          rule: none
+          format: "una o dos palabras"
+          items:
+            - q: "Los niños tienen hambre. —Tranquilo, yo me hago ___ de la comida."
+              a: cargo
+              explain: "Hacerse cargo de."
+            - q: "Gracias de ___ por su respuesta."
+              a: antemano
+              explain: "De antemano: antes de recibirla."
+            - q: "La ley nueva entra en ___ el uno de marzo."
+              a: vigor
+              explain: "Entrar en vigor: la ley empieza."
+            - q: "Hay un ___ de cosas que firmar."
+              a: "sinfín"
+              explain: "Un sinfín de: muchísimos."
+      - choose:
+          title: "Escucha y elige"
+          free: true
+          rule: none
+          items:
+            - say: "Se metió en un lío por no leer la carta."
+              options: "Он влип в неприятности, потому что не прочитал письмо. | Он прочитал письмо и сразу всё понял. | Он запутал письма и ничего не нашёл."
+              explain: "Se metió en un lío por no leer la carta. — Он влип в неприятности, потому что не прочитал письмо."
+              noaudio:
+                q: "¿Qué significa «Se metió en un lío por no leer la carta»?"
+                options: "Он влип в неприятности, потому что не прочитал письмо. | Он прочитал письмо и сразу всё понял. | Он запутал письма и ничего не нашёл."
+            - say: "¿Quién se hace cargo de la deuda?"
+              options: "Кто берёт на себя долг? | Кто забыл про долг? | Кому мы вернули долг?"
+              explain: "¿Quién se hace cargo de la deuda? — Кто берёт на себя долг?"
+              noaudio:
+                q: "¿Qué significa «¿Quién se hace cargo de la deuda?»?"
+                options: "Кто берёт на себя долг? | Кто забыл про долг? | Кому мы вернули долг?"
+      - write:
+          title: "Escucha y escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - say: "Con tanta burocracia, la obra empezó en otoño."
+              q: "Con tanta ___, la obra empezó en otoño."
+              a: burocracia
+              format: "una palabra"
+              noaudio:
+                q: "Из-за бюрократии ремонт начался только осенью. Con tanta ___, la obra empezó en otoño."
+                a: burocracia
+                format: "una palabra"
+              explain: "Con tanta burocracia, la obra empezó en otoño. — Из-за бюрократии ремонт начался только осенью."
+            - say: "El alcalde declaró que no sabía nada."
+              q: "El alcalde ___ que no sabía nada."
+              a: "declaró"
+              format: "una palabra"
+              noaudio:
+                q: "Мэр заявил, что ничего не знал. El alcalde ___ que no sabía nada."
+                a: "declaró"
+                format: "una palabra"
+              explain: "El alcalde declaró que no sabía nada. — Мэр заявил, что ничего не знал."
+      - build:
+          title: "Ordena la frase"
+          free: true
+          rule: none
+          items:
+            - es: "La ley entra en vigor en marzo."
+              ru: "Закон вступает в силу в марте."
+            - es: "Yo me hago cargo de la cena."
+              ru: "Ужин я беру на себя."
+      - compose:
+          title: "Primero, después…"
+          free: true
+          skill: tramites_b2
+          rule: none
+          items:
+            - q: "Un amigo se muda a tu ciudad. Explícale en tres frases qué trámites tiene que hacer y en qué orden."
+              format: "20–50 palabras"
+              words: [15, 75]
+              sentences: 3
+              checks:
+                - label: "el orden"
+                  re: "\\b(primero|antes|lo primero)\\b"
+                - label: "qué hacer después"
+                  re: "\\b(despues|luego|al final|por ultimo)\\b"
+                - label: "una palabra nueva"
+                  re: "\\b(tramites?|burocracia|lio|sinfin|antemano|cargo|declarar|declara|vigor|establec\\w+)\\b"
+              sample: "Primero pide cita en el ayuntamiento y lleva un sinfín de copias. Después abre una cuenta en el banco. Te lo digo de antemano: trae un libro largo."
+              sample_ru: "Сначала запишись на приём в мэрию и возьми бесконечное множество копий. Потом открой счёт в банке. Говорю заранее: захвати длинную книгу."
+      - recap:
+          phrase: "Se lo digo de antemano, para que no se asuste."
+
+  - id: un_doceavo
+    kind: grammar
+    title: "Un cuarentavo de piano"
+    goal: "назвать долю: одна двенадцатая, три сороковых"
+    version: 2
+    allow: [quinto, quintos, avo, cuartos, elige, la, "traducción", ordena, frase, "qué", significa, me, que, el, le, es, somos, hace]
+    forms:
+      - tercio
+      - tercios
+      - "décimo"
+      - "décimos"
+      - onceavo
+      - onceavos
+      - doceavo
+      - doceavos
+      - doceava
+      - doceavas
+      - quinceavo
+      - quinceavos
+      - veinteavo
+      - veinteavos
+      - treintavo
+      - treintavos
+      - cuarentavo
+      - cuarentavos
+      - cuarentava
+      - cuarentavas
+    vocab:
+      - "🎩 el absurdo [абсу́рдо] — абсурд, нелепость :: Repartir un piano es un absurdo. — Делить рояль — это абсурд."
+    blocks:
+      - "El primo Julián llama a Nuria: «Si no quieres el hotel, lo repartimos. Somos doce primos». Nuria trabaja con números. Los hace."
+      - table:
+          id: fracciones
+          title: "Hasta diez"
+          rows:
+            - ["1/2", "un medio (la mitad)"]
+            - ["1/3", "un tercio"]
+            - ["1/4", "un cuarto"]
+            - ["1/5", "un quinto"]
+            - ["1/10", "un décimo"]
+            - ["2/3", "dos tercios"]
+      - more:
+          title: "По-русски"
+          text: "До десяти — почти те же слова, что «четвёртый», «пятый», «десятый». Особые только **medio** и **tercio**."
+      - table:
+          id: fracciones_avo
+          slide: new
+          title: "Desde once: número + avo"
+          rows:
+            - ["1/11", "un once**avo**"]
+            - ["1/12", "un doce**avo**"]
+            - ["1/20", "un veinte**avo**"]
+            - ["1/40", "un cuarent**avo**"]
+            - ["3/40", "tres cuarent**avos**"]
+      - more:
+          title: "По-русски"
+          text: "С одиннадцати — число и **-avo**: _doce → doceavo_, _veinte → veinteavo_. Если конец числа _-a_, она сливается: _cuarenta → cuarentavo_."
+      - note:
+          id: con_parte
+          slide: new
+          text: "Con **parte**, la palabra es femenina: _la tercer**a** parte_, _la doceav**a** parte_. Es lo mismo que _un tercio_ y _un doceavo_."
+      - more:
+          title: "По-русски"
+          text: "Со словом **parte** доля женского рода: _la doceava parte_ — «двенадцатая часть». Смысл тот же, что у _un doceavo_."
+      - choose:
+          title: "¿Cómo se lee?"
+          skill: doceavo_b2
+          rule: fracciones_avo
+          items:
+            - q: "1/12"
+              options: "un doceavo | una docena | el doce"
+              explain: "Doce → doceavo."
+            - q: "1/40"
+              options: "un cuarentavo | un cuarto | cuarenta"
+              explain: "Cuarenta → cuarentavo."
+            - q: "3/4"
+              options: "tres cuartos | tres cuatros | cuatro tercios"
+              explain: "Uno: un cuarto. Tres: tres cuartos."
+      - write:
+          title: "Escribe con palabras"
+          skill: doceavo_b2
+          rule: fracciones_avo
+          format: "dos palabras"
+          items:
+            - q: "1/20"
+              a: "un veinteavo"
+              explain: "Veinte → veinteavo."
+            - q: "2/3"
+              a: "dos tercios"
+              explain: "Un tercio, dos tercios."
+            - q: "3/40"
+              a: "tres cuarentavos"
+              explain: "Cuarenta → cuarentavos."
+            - q: "1/15"
+              a: "un quinceavo"
+              explain: "Quince → quinceavo."
+      - write:
+          title: "Los números de Nuria"
+          skill: doceavo_b2
+          rule: fracciones_avo
+          format: "una palabra"
+          items:
+            - q: "Un hotel y doce primos. A cada uno le toca un ___ del hotel."
+              a: doceavo
+              explain: "1/12: un doceavo."
+            - q: "Cuarenta habitaciones para doce: tres habitaciones y un ___ de otra."
+              a: tercio
+              explain: "40 : 12"
+              mistakes:
+                "3 y 1/3.": ""
+            - q: "Diez habitaciones de cuarenta tienen vistas al río. Es un ___ del hotel."
+              a: cuarto
+              explain: "10/40"
+              mistakes:
+                "1/4.": ""
+            - q: "Un piano para cuarenta personas. A cada una le toca un ___ del piano."
+              a: cuarentavo
+              explain: "1/40: un cuarentavo."
+      - learn: ["el absurdo"]
+      - write:
+          title: "Escribe la palabra que falta"
+          rule: none
+          items:
+            - q: "Иметь тринадцать часов и опаздывать — это абсурд. Tener trece relojes y llegar tarde es un ___."
+              a: absurdo
+              format: "una palabra"
+              explain: "Tener trece relojes y llegar tarde es un absurdo. — Иметь тринадцать часов и опаздывать — это абсурд."
+      - choose:
+          title: "Escucha y elige la traducción"
+          skill: doceavo_b2
+          rule: con_parte
+          items:
+            - say: "A cada uno le toca un doceavo del hotel."
+              options: "Каждому достаётся одна двенадцатая отеля. | Каждому достаётся двенадцать номеров. | Отель достаётся двенадцатому."
+              explain: "A cada uno le toca un doceavo del hotel. — Каждому достаётся одна двенадцатая отеля."
+              noaudio:
+                q: "¿Qué significa «A cada uno le toca un doceavo del hotel»?"
+                options: "Каждому достаётся одна двенадцатая отеля. | Каждому достаётся двенадцать номеров. | Отель достаётся двенадцатому."
+            - say: "La cuarentava parte de un piano no suena."
+              options: "Сороковая часть рояля не звучит. | Сорок роялей не звучат. | Четверть рояля не звучит."
+              explain: "La cuarentava parte de un piano no suena. — Сороковая часть рояля не звучит."
+              noaudio:
+                q: "¿Qué significa «La cuarentava parte de un piano no suena»?"
+                options: "Сороковая часть рояля не звучит. | Сорок роялей не звучат. | Четверть рояля не звучит."
+      - build:
+          title: "Ordena la frase"
+          skill: doceavo_b2
+          rule: con_parte
+          items:
+            - es: "Me toca la doceava parte del tejado."
+              ru: "Мне достаётся двенадцатая часть крыши."
+              extra: [doceavo]
+      - recap:
+          phrase: "Repartir un piano es un absurdo."
+
+  - id: repaso_dos
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · слава · стиль"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow:
+      - elige
+      - la
+      - "traducción"
+      - ordena
+      - frase
+      - "qué"
+      - significa
+      - me
+      - el
+      - a
+      - de
+      - en
+      - realidad
+      - un
+      - tiene
+      - lento
+      - solo
+      - "capítulo"
+      - lo
+      - es
+      - fue
+      - por
+      - fama
+      - palabras
+      - vi
+      - cocina
+      - "ficción"
+      - compuso
+      - una
+      - se
+    blocks:
+      - choose:
+          title: "Escucha y elige la traducción"
+          rule: none
+          items:
+            - say: "La fama no me interesa."
+              options: "Слава меня не интересует. | Она издаёт кулинарные книги. | Начало было медленным."
+              explain: "La fama no me interesa. — Слава меня не интересует."
+              noaudio:
+                q: "¿Qué significa «La fama no me interesa»?"
+                options: "Слава меня не интересует. | Она издаёт кулинарные книги. | Начало было медленным."
+            - say: "Es una persona muy creativa."
+              options: "Она очень творческий человек. | Реальность превосходит вымысел. | Она издаёт кулинарные книги."
+              explain: "Es una persona muy creativa. — Она очень творческий человек."
+              noaudio:
+                q: "¿Qué significa «Es una persona muy creativa»?"
+                options: "Она очень творческий человек. | Реальность превосходит вымысел. | Она издаёт кулинарные книги."
+      - write:
+          title: "Recuerda la palabra"
+          rule: none
+          items:
+            - q: "У неё есть стиль. Tiene mucho ___."
+              a: estilo
+              format: "una palabra, empieza por «e…»"
+              explain: "Tiene mucho estilo. — У неё есть стиль."
+            - q: "Я видел это в прямом эфире. Lo vi ___."
+              a: "en directo"
+              format: "2 palabras, empieza por «e…»"
+              explain: "Lo vi en directo. — Я видел это в прямом эфире."
+            - q: "Ещё только одна глава. Solo un ___ más."
+              a: "capítulo"
+              format: "una palabra, empieza por «c…»"
+              explain: "Solo un capítulo más. — Ещё только одна глава."
+      - build:
+          title: "Ordena la frase"
+          rule: none
+          items:
+            - es: "La realidad supera a la ficción."
+              ru: "Реальность превосходит вымысел."
+      - write:
+          title: "Recuerda la palabra"
+          rule: none
+          items:
+            - q: "Он сочинил песню. ___ una canción."
+              a: "Compuso"
+              format: "una palabra, empieza por «c…»"
+              explain: "Compuso una canción. — Он сочинил песню."
+            - q: "Она издаёт кулинарные книги. ___ libros de cocina."
+              a: "Edita"
+              format: "una palabra, empieza por «e…»"
+              explain: "Edita libros de cocina. — Она издаёт кулинарные книги."
+            - q: "Начало было медленным. El ___ fue lento."
+              a: comienzo
+              format: "una palabra, empieza por «c…»"
+              explain: "El comienzo fue lento. — Начало было медленным."
+            - q: "Запись плохо слышно. La ___ se oye mal."
+              a: "grabación"
+              format: "una palabra, empieza por «g…»"
+              explain: "La grabación se oye mal. — Запись плохо слышно."
+
+  - id: despacho
+    kind: dialogue
+    title: "¿Vender o quedarse?"
+    goal: "выслушать обе стороны и ответить на возражения"
+    version: 2
+    allow:
+      - a
+      - beneficio
+      - de
+      - inventario
+      - el
+      - tejado
+      - roto
+      - "extraña"
+      - las
+      - elige
+      - la
+      - "qué"
+      - significa
+      - me
+      - que
+      - participio
+      - "señora"
+      - le
+      - quedarse
+      - es
+      - ser
+      - somos
+      - "sé"
+      - hace
+      - hacer
+      - "haría"
+      - "harías"
+      - hecho
+      - hicimos
+    vocab:
+      - "📋 el inventario [имбэнта́рьо] — опись имущества :: Hicimos el inventario en dos días. — Мы сделали опись за два дня."
+    blocks:
+      - "Huesca, 10 de febrero. Nuria llega pronto y con botas nuevas. En el despacho espera una señora de setenta y nueve años con un bolso que pesa."
+      - table:
+          title: "Antes de escuchar"
+          rows:
+            - ["a beneficio de inventario", "долг платят только из того, что есть в наследстве"]
+            - ["el tejado roto", "дырявая крыша"]
+      - text:
+          id: sillas_68
+          slide: new
+          text: "Hay tres sillas, tres personas y dos opiniones."
+      - dialogue:
+          id: despacho_68
+          hidden: true
+          lines:
+            - "Teresa: Le presento a Pilar. Trabajó en el hotel catorce años. | Знакомьтесь, это Пилар. Она проработала в отеле четырнадцать лет."
+            - "Pilar: Catorce y medio. Traigo las llaves. | Четырнадцать с половиной. Я принесла ключи."
+            - "Nuria: Encantada. Voy a ser sincera: quiero vender. | Очень приятно. Скажу честно: я хочу продать."
+            - "Pilar: ¿Antes de verlo? | Не посмотрев?"
+            - "Nuria: He visto los números. Un tejado roto y doscientos doce mil euros de deuda. | Я посмотрела цифры. Дырявая крыша и двести двенадцать тысяч евро долга."
+            - "Pilar: Somos doscientos doce vecinos. A mil euros cada uno. | Нас двести двенадцать жителей. По тысяче евро на каждого."
+            - "Teresa: Hay una oferta. El señor Ferrer lo compra todo y paga la deuda. | Есть предложение. Сеньор Феррер покупает всё и платит долг."
+            - "Nuria: ¿Y qué hace con el edificio? | А что он сделает со зданием?"
+            - "Teresa: Lo tira. Quiere hacer pistas de esquí. | Снесёт. Он хочет сделать лыжные трассы."
+            - "Pilar: Antes trabajábamos allí treinta personas. Hoy en el pueblo no hay ni panadería. | Раньше нас там работало тридцать человек. Сейчас в деревне нет даже булочной."
+            - "Nuria: Lo siento, pero yo tengo mi vida en Zaragoza. | Мне жаль, но у меня вся жизнь в Сарагосе."
+            - "Pilar: Don Anselmo no vendió ni cuando no tenía para comer. | Дон Ансельмо не продал его, даже когда ему было не на что есть."
+            - "Nuria: ¿Por qué? | Почему?"
+            - "Pilar: Eso no me toca contarlo a mí. | Об этом рассказывать не мне."
+            - "Teresa: Puede aceptar a beneficio de inventario. Primero contamos lo que hay. Sus ahorros no se tocan. | Вы можете принять наследство с условием описи. Сначала сосчитаем всё, что есть. Ваши сбережения никто не тронет."
+            - "Nuria: ¿Y mientras tanto? | А тем временем?"
+            - "Teresa: Mientras tanto, alguien se hace cargo de las llaves. | А тем временем кто-то отвечает за ключи."
+            - "Pilar: Tome. Pesan más de lo que parece. | Держите. Они тяжелее, чем кажется."
+      - choose:
+          title: "¿Qué quiere cada uno?"
+          source: despacho_68
+          items:
+            - q: "¿Por qué quiere vender Nuria?"
+              options: "Por la deuda y porque vive lejos. | Porque Pilar se lo pide. | Porque no le gusta la nieve."
+              explain: "Ha visto los números y tiene su vida en Zaragoza."
+            - q: "¿Qué tiene de malo la oferta de Ferrer?"
+              options: "El hotel desaparece. | No paga la deuda. | Solo quiere el piano."
+              explain: "Teresa lo dice en dos palabras: «Lo tira»."
+            - q: "¿Qué ventaja tiene la idea de Teresa?"
+              options: "Nuria no paga con su dinero. | Los vecinos pagan la mitad. | No hay que firmar nada."
+              explain: "«Sus ahorros no se tocan»."
+            - q: "¿Qué nos esconde Pilar?"
+              options: "Sabe por qué Anselmo no vendió. | Quiere comprar el hotel. | Ha perdido una llave."
+              explain: "«Eso no me toca contarlo a mí»: lo sabe, pero no lo cuenta."
+      - learn: ["el inventario"]
+      - write:
+          title: "Escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - q: "В описи не хватало рояля. En el ___ faltaba un piano."
+              a: inventario
+              format: "una palabra"
+              explain: "En el inventario faltaba un piano. — В описи не хватало рояля."
+      - choose:
+          title: "Escucha y elige"
+          free: true
+          rule: none
+          items:
+            - say: "Hicimos el inventario en dos días."
+              options: "Мы сделали опись за два дня. | Мы искали опись два дня. | Через два дня мы продали дом."
+              explain: "Hicimos el inventario en dos días. — Мы сделали опись за два дня."
+              noaudio:
+                q: "¿Qué significa «Hicimos el inventario en dos días»?"
+                options: "Мы сделали опись за два дня. | Мы искали опись два дня. | Через два дня мы продали дом."
+            - say: "Alguien se hace cargo de las llaves."
+              options: "Кто-то отвечает за ключи. | Кто-то потерял ключи. | Кто-то просит ключи."
+              explain: "Alguien se hace cargo de las llaves. — Кто-то отвечает за ключи."
+              noaudio:
+                q: "¿Qué significa «Alguien se hace cargo de las llaves»?"
+                options: "Кто-то отвечает за ключи. | Кто-то потерял ключи. | Кто-то просит ключи."
+      - sort:
+          title: "¿A favor de qué?"
+          free: true
+          skill: tramites_b2
+          rule: none
+          groups:
+            vender: ["Hay una deuda enorme.", "El tejado está roto.", "Mi trabajo está en otra ciudad."]
+            quedarse: ["Antes daba trabajo a treinta personas.", "Anselmo nunca quiso venderlo.", "Se puede hacer primero un inventario."]
+      - table:
+          id: razones
+          slide: new
+          title: "Para contestar con educación"
+          rows:
+            - ["aceptar una razón", "Es verdad que…, Tiene razón en que…"]
+            - ["decir lo contrario", "Pero…, No obstante…, Por otro lado…"]
+            - ["decir por qué", "porque…, visto que…, ya que…"]
+      - more:
+          title: "По-русски"
+          text: "Чтобы возразить и не поссориться: сначала признайте чужой довод, потом назовите свой и объясните причину."
+      - chat:
+          id: pilar_68
+          title: "Pilar en la escalera"
+          with: "Pilar"
+          skill: carta_formal_b2
+          turns:
+            - say: "Usted también ha leído la carta. ¿Qué haría con el hotel? | Вы ведь тоже читали письмо. Что бы вы сделали с отелем?"
+              task: "Di qué harías tú y por qué."
+              compose:
+                format: ""
+                words: [6, 45]
+                checks:
+                  - label: "qué harías"
+                    re: "\\b(vend\\w+|qued\\w+|abr\\w+|acept\\w+|guard\\w+|arregl\\w+|repart\\w+|compr\\w+)\\b"
+                  - label: "por qué"
+                    re: "\\b(porque|visto que|ya que|como|por)\\b"
+                sample: "Yo no lo vendería todavía, porque nadie ha hecho el inventario."
+                sample_ru: "Я бы пока не спешил с продажей: никто ещё не сделал опись."
+            - say: "Muy bonito. ¿Y quién paga la deuda? | Очень красиво. А кто заплатит долг?"
+              task: "Contesta: quién se hace cargo de la deuda o cómo se puede pagar."
+              compose:
+                format: ""
+                words: [5, 45]
+                checks:
+                  - label: "quién o cómo"
+                    re: "\\b(cargo|pag\\w+|vend\\w+|banco|dinero|ahorros|ferrer|vecinos|inventario|habitaciones)\\b"
+                sample: "De la deuda se hace cargo Nuria, pero solo con lo que haya en el hotel."
+                sample_ru: "Долг берёт на себя Нурия, но только из того, что найдётся в отеле."
+            - say: "A mí no me ha preguntado nadie. | Меня вот никто не спросил."
+              task: "Dile que te extraña: «Me extraña que nadie…» (preguntar, a usted)"
+              write: "Me extraña que nadie le haya preguntado | Me extraña que nadie le haya preguntado a usted | Me extraña que nadie le haya preguntado nada | Me extraña que a usted nadie le haya preguntado | Me extraña que nadie le haya preguntado nada a usted"
+              format: "haya + participio"
+              mistakes:
+                pregunte: "Ya ha pasado: **haya preguntado**."
+              explain: "Me extraña que nadie le haya preguntado."
+            - say: "Ferrer dice que habrá trabajo para todos. Algo de razón tiene, ¿no? | Феррер говорит, что работа будет у всех. В чём-то он прав, разве нет?"
+              task: "Acepta una razón de Ferrer y después di lo contrario."
+              compose:
+                format: ""
+                words: [7, 50]
+                checks:
+                  - label: "aceptas una razón"
+                    re: "\\b(es verdad|es cierto|tiene razon|tiene algo de razon|entiendo|si)\\b"
+                  - label: "dices lo contrario"
+                    re: "\\b(pero|no obstante|sin embargo|por otro lado)\\b"
+                sample: "Es verdad que el pueblo necesita trabajo. No obstante, un hotel también da trabajo, y no hay que tirarlo."
+                sample_ru: "Это правда, деревне нужна работа. Однако отель тоже даёт работу, и сносить его не нужно."
+            - say: "Habla usted como don Anselmo. No sé si es bueno. | Вы говорите, как дон Ансельмо. Не знаю, хорошо ли это."
+      - recap:
+          phrase: "Las llaves pesan más de lo que parece."
+
+  - id: siete_anos
+    kind: reading
+    title: "Siete años de papeles"
+    goal: "понять, что на самом деле думает автор"
+    version: 2
+    allow:
+      - demostrar
+      - el
+      - registro
+      - registros
+      - la
+      - "excepción"
+      - excepciones
+      - "séptima"
+      - carta
+      - demostrarlo
+      - "extraña"
+      - las
+      - ordena
+      - frase
+      - "qué"
+      - completa
+      - me
+      - que
+      - participio
+      - "señora"
+      - le
+      - a
+      - de
+      - quedaba
+      - quedaron
+      - quedarse
+      - quede
+      - era
+      - eran
+      - es
+      - fue
+      - ser
+      - entrar
+      - "entró"
+      - hace
+      - hacemos
+      - hecho
+      - "demostré"
+    blocks:
+      - "Teresa Olmos escribe un cuaderno que no enseña a nadie. Hoy hacemos una excepción."
+      - table:
+          title: "Palabras del texto"
+          rows:
+            - [demostrar, "доказать"]
+            - ["el registro", "реестр"]
+            - ["la excepción", "исключение"]
+            - ["la séptima carta", "седьмое письмо"]
+      - reading:
+          id: siete_68
+          title: "Siete años de papeles"
+          text: |
+            Don Anselmo murió un martes de 2019. El viernes abrí su testamento y pensé que era un trámite de dos semanas. Han pasado siete años.
+
+            El problema cabía en una línea. El hotel tenía que ser para «la única persona de la familia que nunca me haya pedido nada». Don Anselmo no escribió ningún nombre. Cuando leí la frase en voz alta, un sobrino dijo que era un absurdo. Los demás se quedaron con la boca abierta. Fue el único minuto de silencio de aquella tarde.
+
+            Don Anselmo guardaba todas las cartas que recibía. Eran un sinfín: ocho cajas. Las leí una por una, y en todas alguien pedía algo. Una habitación para agosto. Dinero para una moto. Una prima pedía incluso un tatarabuelo noble, porque quería poner su foto en el salón. Con cada carta había un heredero menos. Visto que todos querían leer las cartas de los demás, tuve que esconder las cajas en mi cocina.
+
+            Luego llegó la burocracia. El registro no encontraba la finca, porque en 1931 alguien la había puesto a nombre de un caballo. Un lío. «No es tan raro», me dijo un empleado del ayuntamiento. No obstante, tardé catorce meses en demostrar que el caballo no tenía herederos. Cuando por fin lo demostré, entró en vigor una ley nueva y empezamos otra vez.
+
+            En 2023 ya solo quedaba un nombre: Nuria Valdés, de Zaragoza. Le escribí y no contestó. Le escribí otra vez. Con la cuarta carta me preocupé. Con la séptima me alegré: una persona que no contesta tampoco pide. Con la número once ya le tenía cariño.
+
+            En el pueblo dicen que busco herederos por dinero. Es posible que lo haya dicho yo misma alguna vez: así hay menos preguntas. La verdad es más corta. Conocí a don Anselmo cuando ya era viejo. Era de buen genio, poseía cuarenta habitaciones y dormía en la más pequeña. Un día le pregunté por qué no vendía. «Estoy esperando una carta», me dijo. Pensé que era una broma y me reí. Él no se rio.
+
+            Hoy ha venido la señora Valdés. Lo ha leído todo dos veces, ha hecho las preguntas que nadie hace y se ha llevado las llaves. Dice que quiere vender. Lo entiendo: una deuda así no la quiere nadie. No creo que se quede. Me gustaría equivocarme, pero eso no se lo voy a decir. Una notaria no tiene opiniones. Tiene sellos.
+          translation: |
+            Дон Ансельмо умер во вторник, в 2019 году. В пятницу я открыла его завещание и подумала, что это формальность на две недели. Прошло семь лет.
+
+            Проблема умещалась в одну строчку. Отель должен был достаться «единственному человеку в семье, который никогда ничего у меня не просил». Имени дон Ансельмо не написал. Когда я прочла эту фразу вслух, один из племянников сказал, что это абсурд. Остальные остолбенели. Это была единственная минута тишины за весь тот вечер.
+
+            Дон Ансельмо хранил все письма, которые получал. Их было бесконечное множество: восемь коробок. Я прочла их одно за другим, и в каждом кто-то о чём-то просил. Комнату на август. Денег на мотоцикл. Одна двоюродная сестра просила даже знатного прапрадеда: ей хотелось поставить его фотографию в гостиной. С каждым письмом наследников становилось на одного меньше. Поскольку все хотели прочитать чужие письма, мне пришлось спрятать коробки у себя на кухне.
+
+            Потом пришла бюрократия. Реестр не находил имение, потому что в 1931 году кто-то записал его на имя коня. Путаница страшная. «Не так уж это и странно», — сказал мне служащий мэрии. Тем не менее мне понадобилось четырнадцать месяцев, чтобы доказать, что наследников у коня нет. Когда я наконец это доказала, вступил в силу новый закон, и мы начали сначала.
+
+            В 2023 году оставалось уже только одно имя: Нурия Вальдес из Сарагосы. Я написала ей, она не ответила. Я написала ещё раз. На четвёртом письме я забеспокоилась. На седьмом обрадовалась: человек, который не отвечает, ни о чём и не просит. К одиннадцатому я уже к ней привязалась.
+
+            В деревне говорят, что я ищу наследников ради денег. Возможно, я и сама это когда-нибудь говорила: так меньше вопросов. Правда короче. Я познакомилась с доном Ансельмо, когда он был уже стар. У него был лёгкий характер, он владел сорока комнатами, а спал в самой маленькой. Однажды я спросила, почему он не продаёт отель. «Жду одного письма», — ответил он. Я решила, что это шутка, и засмеялась. А он — нет.
+
+            Сегодня приезжала сеньора Вальдес. Она прочла всё дважды, задала вопросы, которых никто не задаёт, и забрала ключи. Говорит, что хочет продать. Я её понимаю: такой долг никому не нужен. Не думаю, что она останется. Мне хотелось бы ошибиться, но этого я ей не скажу. У нотариуса нет мнений. У него есть печати.
+      - choose:
+          title: "¿Qué piensa Teresa?"
+          source: siete_68
+          items:
+            - q: "¿Por qué se alegró Teresa con la séptima carta?"
+              options: "El silencio era una buena señal. | Nuria contestó por fin. | Ya no tenía que escribir más."
+              explain: "Una persona que no contesta tampoco pide nada."
+            - q: "¿Por qué tardó tanto con el registro?"
+              options: "La finca estaba a nombre de un animal. | Un sobrino escondió las cajas. | El empleado quería dinero."
+              explain: "El caballo no tenía herederos, pero había que demostrarlo."
+            - q: "¿Es verdad que Teresa hace esto por dinero?"
+              options: "No, pero prefiere que lo crean. | Sí, y lo dice ella misma. | No lo sabemos."
+              explain: "«Así hay menos preguntas»."
+            - q: "¿Qué quiere Teresa en secreto?"
+              options: "Que Nuria se quede. | Que Nuria venda pronto. | Que vuelva el sobrino."
+              explain: "«Me gustaría equivocarme»."
+            - q: "¿Cómo escribe Teresa sobre su trabajo?"
+              options: "Con humor y con cariño. | Con mucho enfado. | Como un documento frío."
+              explain: "El caballo, las cajas en la cocina, los sellos: se ríe, pero le importa."
+      - write:
+          title: "Completa la historia"
+          free: true
+          skill: tramites_b2
+          rule: none
+          format: "una o dos palabras"
+          items:
+            - q: "Teresa pensó que era un ___ de dos semanas."
+              a: "trámite"
+              explain: "Un trámite: papeles y firmas."
+            - q: "Los herederos se quedaron con la boca ___."
+              a: abierta
+              explain: "Quedarse con la boca abierta."
+            - q: "La ley nueva entró en ___ y empezaron otra vez."
+              a: vigor
+              explain: "Entrar en vigor."
+      - write:
+          title: "¿Qué piensas de Teresa?"
+          free: true
+          skill: haya_b2
+          rule: none
+          format: "dos palabras"
+          items:
+            - q: "Teresa ha escondido las cajas. → Me extraña que ___ las cajas."
+              a: "haya escondido"
+              explain: "Ha escondido → haya escondido."
+      - build:
+          title: "Ordena la frase"
+          free: true
+          skill: haya_b2
+          rule: none
+          items:
+            - es: "Es posible que lo haya dicho yo misma."
+              ru: "Возможно, я и сама это говорила."
+              extra: [ha]
+      - compose:
+          title: "¿Es justo?"
+          free: true
+          skill: haya_b2
+          rule: none
+          items:
+            - q: "¿Te parece justo el testamento de don Anselmo? Da tu opinión en tres o cuatro frases. Usa «haya» por lo menos una vez."
+              format: "25–60 palabras"
+              words: [18, 90]
+              sentences: 3
+              checks:
+                - label: "tu opinión"
+                  re: "\\b(me parece|no me parece|creo|no creo|pienso|opino|para mi|en mi opinion|es justo|justo|injusto)\\b"
+                - label: "haya + participio"
+                  re: "\\b(haya|hayas|hayan)\\b (\\w+ ){0,2}?\\w+(ado|ido|to|cho|sto)\\b"
+                - label: "un «porque» o un «pero»"
+                  re: "\\b(porque|visto que|ya que|pero|no obstante|sin embargo)\\b"
+              sample: "Me parece justo, pero un poco cruel. Es normal que la familia haya pedido ayuda alguna vez. No obstante, me extraña que nadie le haya preguntado a don Anselmo qué necesitaba él."
+              sample_ru: "По-моему, это справедливо, но немного жестоко. Нормально, что родные когда-нибудь просили о помощи. Однако мне странно, что никто не спросил дона Ансельмо, что нужно ему самому."
+      - recap:
+          phrase: "Una notaria no tiene opiniones. Tiene sellos."
+
+  - id: escucha_despacho
+    kind: practice
+    supplemental: true
+    title: "На слух · Бумаги и сроки"
+    goal: "узнать на слух слова о бумагах"
+    version: 2
+    allow:
+      - las
+      - elige
+      - la
+      - "traducción"
+      - frase
+      - "qué"
+      - significa
+      - me
+      - que
+      - el
+      - alcalde
+      - a
+      - de
+      - inventario
+      - carta
+      - en
+      - con
+      - "oído"
+      - hace
+      - hizo
+      - tener
+      - un
+      - cargo
+      - tarde
+      - lo
+      - horario
+      - piano
+      - falta
+      - es
+      - luz
+      - por
+      - palabras
+      - una
+      - se
+    blocks:
+      - choose:
+          title: "Escucha y elige la traducción"
+          rule: none
+          items:
+            - say: "Con tanta burocracia, la obra empezó en otoño."
+              options: "Из-за бюрократии ремонт начался только осенью. | Ремонт закончится самое позднее в июне. | Она задала мне бесчисленное множество вопросов."
+              explain: "Con tanta burocracia, la obra empezó en otoño. — Из-за бюрократии ремонт начался только осенью."
+              noaudio:
+                q: "¿Qué significa «Con tanta burocracia, la obra empezó en otoño»?"
+                options: "Из-за бюрократии ремонт начался только осенью. | Ремонт закончится самое позднее в июне. | Она задала мне бесчисленное множество вопросов."
+            - say: "El alcalde declaró que no sabía nada."
+              options: "Мэр заявил, что ничего не знал. | Давайте установим расписание. | Это дорого. Однако я его беру."
+              explain: "El alcalde declaró que no sabía nada. — Мэр заявил, что ничего не знал."
+              noaudio:
+                q: "¿Qué significa «El alcalde declaró que no sabía nada»?"
+                options: "Мэр заявил, что ничего не знал. | Давайте установим расписание. | Это дорого. Однако я его беру."
+      - write:
+          title: "Escucha y escribe la palabra que falta"
+          rule: none
+          items:
+            - say: "Visto que no hay luz, cenamos a las cinco."
+              q: "___ no hay luz, cenamos a las cinco."
+              a: "Visto que"
+              format: "2 palabras"
+              noaudio:
+                q: "Ввиду того что света нет, ужинаем в пять. ___ no hay luz, cenamos a las cinco."
+                a: "Visto que"
+                format: "2 palabras"
+              explain: "Visto que no hay luz, cenamos a las cinco. — Ввиду того что света нет, ужинаем в пять."
+            - say: "Me hizo un sinfín de preguntas."
+              q: "Me hizo ___ preguntas."
+              a: "un sinfín de"
+              format: "3 palabras"
+              noaudio:
+                q: "Она задала мне бесчисленное множество вопросов. Me hizo ___ preguntas."
+                a: "un sinfín de"
+                format: "3 palabras"
+              explain: "Me hizo un sinfín de preguntas. — Она задала мне бесчисленное множество вопросов."
+      - choose:
+          title: "Escucha y elige la palabra"
+          rule: none
+          items:
+            - say: "Se metió en un lío por no leer la carta."
+              q: "¿Qué palabra has oído?"
+              options: "lío | declaró | Visto que"
+              noaudio:
+                q: "Он влип в неприятности, потому что не прочитал письмо. Se metió en un ___ por no leer la carta."
+                options: "lío | declaró | Visto que"
+              explain: "Se metió en un lío por no leer la carta. — Он влип в неприятности, потому что не прочитал письмо."
+            - say: "Yo lo sabía de antemano."
+              q: "¿Qué palabra has oído?"
+              options: "de antemano | No obstante | establecer"
+              noaudio:
+                q: "Я знал это заранее. Yo lo sabía ___."
+                options: "de antemano | No obstante | establecer"
+              explain: "Yo lo sabía de antemano. — Я знал это заранее."
+      - choose:
+          title: "Escucha y elige la traducción"
+          rule: none
+          items:
+            - say: "Vamos a establecer un horario."
+              options: "Давайте установим расписание. | Мэр заявил, что ничего не знал. | Кто берёт на себя долг?"
+              explain: "Vamos a establecer un horario. — Давайте установим расписание."
+              noaudio:
+                q: "¿Qué significa «Vamos a establecer un horario»?"
+                options: "Давайте установим расписание. | Мэр заявил, что ничего не знал. | Кто берёт на себя долг?"
+            - say: "En el inventario faltaba un piano."
+              options: "В описи не хватало рояля. | Это дорого. Однако я его беру. | Мэр заявил, что ничего не знал."
+              explain: "En el inventario faltaba un piano. — В описи не хватало рояля."
+              noaudio:
+                q: "¿Qué significa «En el inventario faltaba un piano»?"
+                options: "В описи не хватало рояля. | Это дорого. Однако я его беру. | Мэр заявил, что ничего не знал."
+      - write:
+          title: "Escucha y escribe la palabra que falta"
+          rule: none
+          items:
+            - say: "¿Quién se hace cargo de la deuda?"
+              q: "¿Quién ___ la deuda?"
+              a: "se hace cargo de"
+              format: "4 palabras"
+              noaudio:
+                q: "Кто берёт на себя долг? ¿Quién ___ la deuda?"
+                a: "se hace cargo de"
+                format: "4 palabras"
+              explain: "¿Quién se hace cargo de la deuda? — Кто берёт на себя долг?"
+            - say: "Tener trece relojes y llegar tarde es un absurdo."
+              q: "Tener trece relojes y llegar tarde es un ___."
+              a: absurdo
+              format: "una palabra"
+              noaudio:
+                q: "Иметь тринадцать часов и опаздывать — это абсурд. Tener trece relojes y llegar tarde es un ___."
+                a: absurdo
+                format: "una palabra"
+              explain: "Tener trece relojes y llegar tarde es un absurdo. — Иметь тринадцать часов и опаздывать — это абсурд."
+      - write:
+          title: "Escucha y escribe"
+          rule: none
+          format: "una frase en español"
+          items:
+            - say: "¡Qué lío de papeles!"
+              a: "¡Qué lío de papeles!"
+              explain: "¡Qué lío de papeles! — Ну и путаница в бумагах!"
+              noaudio:
+                q: "Escribe en español: «Ну и путаница в бумагах!»."
+                a: "¡Qué lío de papeles!"
+            - say: "Gracias de antemano."
+              a: "Gracias de antemano"
+              explain: "Gracias de antemano. — Заранее спасибо."
+              noaudio:
+                q: "Escribe en español: «Заранее спасибо»."
+                a: "Gracias de antemano"
+
+  - id: plan
+    kind: practice
+    title: "Del borrador a la carta"
+    goal: "составить план делового письма и исправить слабый абзац"
+    version: 2
+    allow:
+      - el
+      - borrador
+      - borradores
+      - "párrafo"
+      - "párrafos"
+      - formal
+      - motivo
+      - motivos
+      - herencia
+      - "extraña"
+      - las
+      - la
+      - frase
+      - "qué"
+      - me
+      - que
+      - lamento
+      - participio
+      - estimada
+      - "señora"
+      - le
+      - ruego
+      - cordial
+      - a
+      - de
+      - carta
+      - en
+      - con
+      - claro
+      - hasta
+      - "así"
+      - hace
+      - da
+      - educada
+      - saludo
+      - tengo
+      - un
+      - como
+      - cargo
+      - "está"
+      - "decisión"
+      - prisa
+      - tardar
+      - su
+      - tarde
+      - acepto
+      - diga
+      - lo
+      - estimado
+      - atentamente
+      - quisiera
+      - vender
+      - es
+      - haya
+      - pronto
+      - enero
+      - causa
+      - por
+      - para
+      - palabras
+      - educado
+      - una
+      - se
+      - bien
+    blocks:
+      - "Vuelve a enero. Nuria acaba de leer la carta y contesta en el tren. Su borrador está bien para una amiga, pero no para una notaria."
+      - table:
+          title: "Palabras de la lección"
+          rows:
+            - ["el borrador", "черновик"]
+            - ["el párrafo", "абзац"]
+            - [formal, "официальный"]
+            - ["el motivo", "причина, повод"]
+      - table:
+          id: partes_carta
+          title: "Las cinco partes"
+          rows:
+            - [saludo, "Estimada señora Olmos:"]
+            - [motivo, "Le escribo en respuesta a su carta del 8 de enero."]
+            - ["decisión", "Acepto la herencia con una condición."]
+            - [preguntas, "Le ruego que me diga a cuánto sube la deuda."]
+            - [despedida, "Reciba un cordial saludo."]
+      - more:
+          title: "По-русски"
+          text: "Пять частей: обращение, повод, решение, вопросы, прощание. Каждая — с новой строки. После обращения в испанском письме — двоеточие."
+      - match:
+          title: "¿Qué parte es?"
+          skill: carta_formal_b2
+          rule: partes_carta
+          pairs:
+            - "Estimado señor Ferrer: — saludo"
+            - "Me dirijo a usted por su oferta. — motivo"
+            - "He decidido no vender. — decisión"
+            - "¿Podría enviarme una copia? — pregunta"
+            - "Atentamente, — despedida"
+      - choose:
+          title: "¿Qué frase le escribes a la notaria?"
+          skill: carta_formal_b2
+          rule: partes_carta
+          items:
+            - q: "Quieres una copia."
+              options: "Le ruego que me envíe una copia. | Mándame una copia, anda. | Quiero la copia ya."
+              explain: "Le ruego que: educado y claro."
+            - q: "No sabes nada de la deuda."
+              options: "Visto que no conozco la deuda, prefiero esperar. | Es que la deuda me da miedo. | ¿Y la deuda qué?"
+              explain: "Visto que + una causa."
+            - q: "Has terminado la carta."
+              options: "Reciba un cordial saludo. | ¡Un beso! | Hasta luego, Teresa."
+              explain: "Así termina también la carta de Teresa."
+      - write:
+          title: "Hazlo más formal"
+          skill: carta_formal_b2
+          rule: none
+          format: "una, dos o tres palabras"
+          items:
+            - q: "Llego el lunes, como muy tarde. → Llego el lunes, ___."
+              a: "a más tardar"
+              explain: "Como muy tarde → a más tardar."
+            - q: "Dígame cuándo puedo ir. → Le ruego que me ___ cuándo puedo ir."
+              a: diga
+              explain: "Le ruego que + diga."
+            - q: "Siento que ha esperado tanto. → Lamento que ___ tanto."
+              a: "haya esperado"
+              explain: "Lamento que → haya esperado."
+      - text:
+          id: borrador_68
+          slide: new
+          text: "El borrador de Nuria: _Hola. He visto lo del hotel. Nadie me dijo nada de la deuda, qué raro. ¿Cuánto es? Dígamelo pronto, que tengo prisa._"
+      - compose:
+          title: "Arregla el borrador"
+          skill: carta_formal_b2
+          rule: none
+          items:
+            - q: "Escribe el mismo párrafo para una notaria, en 3–5 frases: saludo, motivo, una duda con «haya» y una pregunta educada."
+              format: "30–70 palabras"
+              words: [22, 100]
+              sentences: 3
+              checks:
+                - label: "saludo formal"
+                  re: "\\bestimad[oa]s?\\b"
+                - label: motivo
+                  re: "\\b(le escribo|me dirijo|en respuesta|he recibido|he leido|su carta)\\b"
+                - label: "haya + participio"
+                  re: "\\b(haya|hayan)\\b (\\w+ ){0,2}?\\w+(ado|ido|to|cho|sto)\\b"
+                - label: "pregunta educada"
+                  re: "\\b(le ruego|podria|me gustaria|quisiera|le agradeceria)\\b"
+              sample: "Estimada señora Olmos: He recibido su carta del 8 de enero. Me extraña que nadie me haya hablado de la deuda. Le ruego que me diga a cuánto sube y quién se hace cargo de ella. Gracias de antemano por su respuesta."
+              sample_ru: "Уважаемая сеньора Ольмос! Я получила ваше письмо от 8 января. Мне странно, что никто не сказал мне о долге. Прошу вас сообщить, насколько он велик и кто за него отвечает. Заранее благодарю за ответ."
+      - recap:
+          phrase: "Gracias de antemano por su respuesta."
+
+  - id: escribe
+    kind: practice
+    title: "Una respuesta para el archivo"
+    goal: "написать официальный ответ нотариусу"
+    version: 2
+    allow: [herencia, "extraña", las, la, frase, "qué", me, que, lamento, el, participio, estimada, "señora", le, cordial, a, de, inventario, tejado, carta, formal, motivo, es, hace, hacemos]
+    blocks:
+      - "Teresa ya ha hablado con Nuria por teléfono. No obstante, el archivo quiere papel. Escribe tú por Nuria."
+      - list:
+          - "**Saludo**: Estimada señora Olmos:"
+          - "**Motivo**: a qué carta contestas."
+          - "**Sentimiento o duda** con _haya_: lamento que…, me extraña que…"
+          - "**Decisión**: aceptas, pero con una condición."
+          - "**Dos preguntas** sobre lo que la carta no dice."
+          - "**Fecha**: cuándo puedes ir, a más tardar."
+          - "**Despedida**: Reciba un cordial saludo."
+      - write:
+          title: "Antes de empezar"
+          skill: haya_b2
+          rule: none
+          format: "dos palabras"
+          items:
+            - q: "Teresa ha escrito doce veces. Dile que lo sientes. Lamento que ___ tantas veces."
+              a: "haya escrito"
+              explain: "Lamento que → haya escrito."
+            - q: "Tu tío ha pensado en ti. Te extraña. Me extraña que mi tío ___ en mí."
+              a: "haya pensado"
+              explain: "Me extraña que → haya pensado."
+      - compose:
+          title: "Carta a la notaria"
+          skill: [carta_formal_b2, haya_b2, tramites_b2]
+          rule: none
+          items:
+            - q: "Escribe la respuesta a Teresa Olmos: 120–150 palabras."
+              format: "Estimada señora Olmos: …"
+              words: [90, 210]
+              sentences: 7
+              checks:
+                - label: saludo
+                  re: "\\bestimad[oa]\\b"
+                - label: motivo
+                  re: "\\b(le escribo|me dirijo|en respuesta|he recibido|he leido|contesto a)\\b"
+                - label: "haya + participio"
+                  re: "\\b(haya|hayan)\\b (\\w+ ){0,2}?\\w+(ado|ido|to|cho|sto)\\b"
+                - label: "decisión con una condición"
+                  re: "\\b(acept\\w+|condicion|inventario)\\b"
+                - label: "una pregunta sobre la deuda o el hotel"
+                  re: "\\b(cuanto|quien|por que|como|cuando|donde|es posible que|a cuanto)\\b"
+                - label: "no obstante, visto que u otra palabra formal"
+                  re: "\\b(no obstante|visto que|de antemano|por otro lado|por lo tanto|ya que)\\b"
+                - label: "la fecha"
+                  re: "\\b(a mas tardar|de febrero|de enero|antes del)\\b"
+                - label: despedida
+                  re: "\\b(cordial saludo|atentamente|un saludo)\\b"
+              sample: "Estimada señora Olmos: Me dirijo a usted en respuesta a su carta del 8 de enero, y también a las once anteriores, que guardaba en un cajón con la publicidad. Lamento que haya tenido que escribirme tanto. Me extraña que mi tío abuelo se haya acordado de mí: solo nos vimos en mi bautizo, y no creo que yo haya dicho nada interesante. Visto que nadie conoce el estado del hotel, acepto la herencia con una condición: primero hacemos el inventario y después hablamos de la deuda. No obstante, me gustaría saber de antemano a cuánto sube y quién se hace cargo de ella ahora. ¿Es posible que alguien haya encendido la luz del segundo piso? Puedo estar en su despacho el 10 de febrero o, a más tardar, el 13. Las botas ya las tengo. Reciba un cordial saludo, Nuria Valdés"
+              sample_ru: "Уважаемая сеньора Ольмос! Обращаюсь к вам в ответ на ваше письмо от 8 января, а также на одиннадцать предыдущих, которые лежали у меня в ящике с рекламой. Жаль, что вам пришлось столько мне писать. Мне странно, что двоюродный дед обо мне вспомнил: мы виделись только на моих крестинах, и не думаю, что я сказала там что-то интересное. Ввиду того что состояния отеля никто не знает, я принимаю наследство с одним условием: сначала делаем опись, а потом говорим о долге. Однако мне хотелось бы знать заранее, насколько он велик и кто сейчас за него отвечает. Возможно ли, что кто-то зажёг свет на третьем этаже? Могу быть в вашей конторе 10 февраля или, самое позднее, 13-го. Сапоги у меня уже есть. С сердечным приветом, Нурия Вальдес"
+              simple: "Estimada señora Olmos: Le escribo en respuesta a su carta del 8 de enero. Lamento que haya esperado tanto tiempo. Me extraña que mi tío abuelo me haya dejado el hotel, porque solo lo vi una vez. Acepto la herencia, pero con una condición: antes quiero conocer la deuda. Tengo dos preguntas. ¿A cuánto sube la deuda? ¿Quién ha subido al tejado este invierno? También me gustaría leer el testamento, ya que solo conozco una frase. Puedo ir a su despacho el 10 de febrero o, a más tardar, el 13. Llevaré el documento, la carta y las botas. Muchas gracias por su ayuda. Reciba un cordial saludo, Nuria Valdés"
+              simple_ru: "Уважаемая сеньора Ольмос! Пишу вам в ответ на ваше письмо от 8 января. Жаль, что вам пришлось так долго ждать. Мне странно, что двоюродный дед оставил отель мне: я видела его всего один раз. Я принимаю наследство, но с одним условием: сначала я хочу узнать о долге. У меня два вопроса. Насколько велик долг? Кто поднимался этой зимой на крышу? Ещё мне хотелось бы прочитать завещание: я знаю из него только одну фразу. Могу приехать к вам в контору 10 февраля или, самое позднее, 13-го. Возьму документ, письмо и сапоги. Большое спасибо за помощь. С сердечным приветом, Нурия Вальдес"
+      - recap:
+          phrase: "Las botas ya las tengo."
+
+  - id: repaso_tres
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · эссе · ужас"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [elige, la, "traducción", ordena, frase, "qué", significa, me, el, le, a, de, sobre, un, tienes, "está", ensayo, rota, es, por, pobre, lorca, una, bien]
+    blocks:
+      - choose:
+          title: "Escucha y elige la traducción"
+          rule: none
+          items:
+            - say: "La butaca doce está rota."
+              options: "Двенадцатое кресло сломано. | У тебя богатое воображение. | Продолжительность — два часа."
+              explain: "La butaca doce está rota. — Двенадцатое кресло сломано."
+              noaudio:
+                q: "¿Qué significa «La butaca doce está rota»?"
+                options: "Двенадцатое кресло сломано. | У тебя богатое воображение. | Продолжительность — два часа."
+            - say: "Tienes mucha imaginación."
+              options: "У тебя богатое воображение. | Двенадцатое кресло сломано. | Продолжительность — два часа."
+              explain: "Tienes mucha imaginación. — У тебя богатое воображение."
+              noaudio:
+                q: "¿Qué significa «Tienes mucha imaginación»?"
+                options: "У тебя богатое воображение. | Двенадцатое кресло сломано. | Продолжительность — два часа."
+      - write:
+          title: "Recuerda la palabra"
+          rule: none
+          items:
+            - q: "Ты читаешь мои мысли. Me lees el ___."
+              a: pensamiento
+              format: "una palabra, empieza por «p…»"
+              explain: "Me lees el pensamiento. — Ты читаешь мои мысли."
+            - q: "Бедолага (букв. «бедный чёрт»). Un pobre ___."
+              a: diablo
+              format: "una palabra, empieza por «d…»"
+              explain: "Un pobre diablo. — Бедолага (букв. «бедный чёрт»)."
+            - q: "Это пьеса Лорки. Es una ___ de Lorca."
+              a: obra
+              format: "una palabra, empieza por «o…»"
+              explain: "Es una obra de Lorca. — Это пьеса Лорки."
+      - build:
+          title: "Ordena la frase"
+          rule: none
+          items:
+            - es: "La duración es de dos horas."
+              ru: "Продолжительность — два часа."
+      - write:
+          title: "Recuerda la palabra"
+          rule: none
+          items:
+            - q: "Эссе о времени. Un ___ sobre el tiempo."
+              a: ensayo
+              format: "una palabra, empieza por «e…»"
+              explain: "Un ensayo sobre el tiempo. — Эссе о времени."
+            - q: "Он посвятил ей песню. Le ___ la canción."
+              a: "dedicó"
+              format: "una palabra, empieza por «d…»"
+              explain: "Le dedicó la canción. — Он посвятил ей песню."
+            - q: "Она прекрасно играет. ___ muy bien."
+              a: "Actúa"
+              format: "una palabra, empieza por «a…»"
+              explain: "Actúa muy bien. — Она прекрасно играет."
+            - q: "Я не смотрю фильмы ужасов. No veo películas de ___."
+              a: terror
+              format: "una palabra, empieza por «t…»"
+              explain: "No veo películas de terror. — Я не смотрю фильмы ужасов."
+
+  - id: drill
+    kind: practice
+    title: "Haya, venga y un tercio"
+    goal: "собрать всю грамматику темы вместе"
+    version: 2
+    allow:
+      - "extraña"
+      - las
+      - elige
+      - la
+      - "traducción"
+      - ordena
+      - frase
+      - "qué"
+      - significa
+      - completa
+      - me
+      - que
+      - el
+      - a
+      - de
+      - carta
+      - en
+      - con
+      - digas
+      - "oído"
+      - vengan
+      - hacer
+      - hecho
+      - haga
+      - "sé"
+      - tercio
+      - "hayáis"
+      - un
+      - su
+      - pon
+      - junto
+      - lo
+      - verbo
+      - escrito
+      - es
+      - son
+      - haya
+      - suerte
+      - pena
+      - forma
+      - palabras
+      - una
+      - se
+      - dicho
+      - correcta
+    blocks:
+      - "Nuria vuelve a casa en tren, con las llaves en la maleta. Repasa todo lo que ha oído hoy."
+      - table:
+          id: resumen_haya
+          title: "Todo junto"
+          rows:
+            - ["es un hecho", "Creo que **ha venido**."]
+            - ["sentimiento o duda + ya ha pasado", "No creo que **haya venido**."]
+            - ["sentimiento o duda + ahora o mañana", "No creo que **venga**."]
+      - more:
+          title: "По-русски"
+          text: "Факт — обычная форма. Чувство или сомнение: уже произошло — **haya venido**, сейчас или потом — **venga**."
+      - choose:
+          title: "Elige la forma"
+          skill: haya_b2
+          rule: resumen_haya
+          items:
+            - q: "Creo que Ferrer ya ___ su oferta."
+              options: "ha enviado | haya enviado | envíe"
+              explain: "Creo que: es un hecho → ha enviado."
+            - q: "No creo que Ferrer ___ todavía su oferta."
+              options: "haya enviado | ha enviado | envió"
+              explain: "No creo que → haya enviado."
+            - q: "Sé que tú no ___ nada."
+              options: "has dicho | hayas dicho | digas"
+              explain: "Sé que: es un hecho → has dicho."
+            - q: "Siento que tú no ___ nada antes."
+              options: "hayas dicho | has dicho | dices"
+              explain: "Siento que → hayas dicho."
+      - write:
+          title: "Pon el verbo en la forma correcta"
+          skill: venga_haya
+          rule: resumen_haya
+          format: "una o dos palabras"
+          items:
+            - q: "Me alegro de que ayer (venir, vosotros) ___ a verme."
+              a: "hayáis venido"
+              explain: "Ayer → hayáis venido."
+            - q: "Espero que mañana (hacer) ___ buen tiempo."
+              a: haga
+              explain: "Mañana → haga."
+            - q: "Es una pena que todavía no (abrir, ellos) ___ el hotel."
+              a: "hayan abierto"
+              explain: "Todavía no: no han abierto → hayan abierto."
+            - q: "Quiero que (leer, tú) ___ esta carta ahora."
+              a: leas
+              explain: "Ahora → leas."
+            - q: "Puede que ya se lo (contar, ella) ___ a Mateo."
+              a: "haya contado"
+              explain: "Ya → haya contado."
+      - write:
+          title: "Une las dos frases"
+          skill: haya_b2
+          rule: resumen_haya
+          format: "la frase completa"
+          items:
+            - q: "Han perdido la llave. Es una pena. → Es una pena que…"
+              a: "Es una pena que hayan perdido la llave | Es una pena que ellos hayan perdido la llave"
+              explain: "Han perdido → hayan perdido."
+            - q: "No ha escrito nadie. Me extraña. → Me extraña que…"
+              a: "Me extraña que no haya escrito nadie | Me extraña que nadie haya escrito"
+              explain: "Ha escrito → haya escrito."
+      - choose:
+          title: "Escucha y elige la traducción"
+          skill: venga_haya
+          rule: resumen_haya
+          items:
+            - say: "No creo que vengan."
+              options: "Не думаю, что они придут. | Не думаю, что они пришли. | Думаю, что они не пришли."
+              explain: "No creo que vengan. — Не думаю, что они придут."
+              noaudio:
+                q: "¿Qué significa «No creo que vengan»?"
+                options: "Не думаю, что они придут. | Не думаю, что они пришли. | Думаю, что они не пришли."
+            - say: "No creo que hayan venido."
+              options: "Не думаю, что они приехали. | Не думаю, что они приедут. | Я рад, что они приехали."
+              explain: "No creo que hayan venido. — Не думаю, что они приехали."
+              noaudio:
+                q: "¿Qué significa «No creo que hayan venido»?"
+                options: "Не думаю, что они приехали. | Не думаю, что они приедут. | Я рад, что они приехали."
+      - write:
+          title: "¿Qué parte?"
+          skill: doceavo_b2
+          rule: none
+          format: "una palabra"
+          items:
+            - q: "Veinte minutos son un ___ de hora."
+              a: tercio
+              explain: "20/60"
+              mistakes:
+                "1/3.": ""
+            - q: "Un mes es la ___ parte del año."
+              a: doceava
+              explain: "1/12: la doceava parte."
+            - q: "Doce horas son ___ día."
+              a: medio
+              explain: "12/24"
+              mistakes:
+                "1/2: medio día.": ""
+      - build:
+          title: "Ordena la frase"
+          skill: haya_b2
+          rule: none
+          items:
+            - es: "Es una suerte que nadie haya comprado el hotel."
+              ru: "Повезло, что никто не купил отель."
+              extra: [ha]
+            - es: "No me extraña que se haya ido sin postre."
+              ru: "Меня не удивляет, что он ушёл без десерта."
+              extra: [ha]
+      - recap:
+          phrase: "Es una suerte que nadie lo haya comprado."
+
+  - id: mision
+    kind: practice
+    title: "Firme aquí, por favor"
+    goal: "принять наследство, не приняв долг вслепую"
+    version: 2
+    allow:
+      - herencia
+      - "extraña"
+      - las
+      - la
+      - "qué"
+      - me
+      - que
+      - el
+      - participio
+      - le
+      - ruego
+      - a
+      - de
+      - inventario
+      - tejado
+      - carta
+      - en
+      - con
+      - segundo
+      - digas
+      - los
+      - donde
+      - hace
+      - querido
+      - usa
+      - subido
+      - firmar
+      - hago
+      - dejado
+      - un
+      - cuando
+      - tiene
+      - saber
+      - al
+      - como
+      - cargo
+      - solo
+      - quien
+      - "está"
+      - tardar
+      - acepto
+      - lo
+      - "estás"
+      - final
+      - piano
+      - quisiera
+      - cual
+      - es
+      - son
+      - haya
+      - firma
+      - luz
+      - enero
+      - fecha
+      - posible
+      - chat
+      - documentos
+      - por
+      - mensaje
+      - sentada
+      - acepta
+      - para
+      - palabras
+      - siete
+      - "razón"
+      - una
+      - se
+      - bien
+      - favor
+      - marzo
+      - comprobado
+      - hacemos
+      - hacerse
+    blocks:
+      - mission:
+          id: firma_68
+          title: "Un hotel, un piano y una deuda"
+          text: "Ahora la carta es para ti. Una persona de tu familia te ha dejado un hotel. Estás en el despacho de Teresa Olmos. Acepta la herencia, pero no firmes nada con los ojos cerrados. Después, cuéntaselo a una amiga."
+      - chat:
+          id: teresa_68
+          title: "En el despacho"
+          with: "Teresa"
+          skill: [haya_b2, tramites_b2]
+          turns:
+            - say: "Siéntese, por favor. ¿Ha leído mi carta? | Садитесь, пожалуйста. Вы прочли моё письмо?"
+              task: "Di que sí. Di también qué te extraña."
+              compose:
+                format: ""
+                words: [6, 45]
+                checks:
+                  - label: "algo que te extraña: haya + participio"
+                    re: "\\b(haya|hayan)\\b (\\w+ ){0,2}?\\w+(ado|ido|to|cho|sto)\\b"
+                sample: "Sí, la he leído dos veces. Me extraña que nadie haya querido el hotel."
+                sample_ru: "Да, два раза. Мне странно, что никто не захотел отель."
+            - say: "Lo querían todos. Por eso está usted aquí. ¿Qué quiere saber primero? | Хотели-то все. Потому вы и здесь. Что вы хотите узнать в первую очередь?"
+              task: "Pregunta por la deuda."
+              compose:
+                format: ""
+                words: [3, 35]
+                checks:
+                  - label: "la deuda"
+                    re: "\\b(deuda|debe|dinero|pagar|paga)\\b"
+                  - label: "una pregunta"
+                    re: "\\b(cuanto|quien|a cuanto|cuando|cual|por que|como|puede|podria|me gustaria|quiero|quisiera)\\b"
+                sample: "¿A cuánto sube la deuda y quién se hace cargo de ella?"
+                sample_ru: "Насколько велик долг и кто за него отвечает?"
+            - say: "Doscientos doce mil euros. ¿Acepta la herencia? | Двести двенадцать тысяч евро. Вы принимаете наследство?"
+              task: "Todavía no. Pide con educación ver antes los papeles."
+              compose:
+                format: ""
+                words: [5, 45]
+                checks:
+                  - label: "pides algo con educación"
+                    re: "\\b(podria|puede|me gustaria|quisiera|le ruego|necesito|prefiero|quiero)\\b"
+                  - label: "qué quieres ver"
+                    re: "\\b(papeles|testamento|documentos?|numeros|hotel|copia|inventario|cuentas|contrato|todo)\\b"
+                sample: "Antes de contestar, me gustaría ver todos los papeles."
+                sample_ru: "Прежде чем отвечать, мне хотелось бы посмотреть все бумаги."
+            - say: "Aquí los tiene. El tejado, dicen, está bien. | Вот они. Крыша, говорят, в порядке."
+              build: "No creo que nadie lo haya comprobado."
+              ru: "Не думаю, что это кто-нибудь проверил."
+              extra: [ha]
+            - say: "Tiene razón: no ha subido nadie. ¿Qué propone usted? | Вы правы: никто не поднимался. Что вы предлагаете?"
+              task: "Acepta, pero con una condición: primero, el inventario."
+              compose:
+                format: ""
+                words: [6, 50]
+                checks:
+                  - label: aceptas
+                    re: "\\bacept\\w+\\b"
+                  - label: "la condición"
+                    re: "\\b(inventario|condicion|primero|antes|solo|si)\\b"
+                sample: "Acepto la herencia, pero con una condición: primero hacemos el inventario."
+                sample_ru: "Принимаю наследство, но с одним условием: сначала делаем опись."
+            - say: "Muy bien. Lo escribo. ¿Cuándo puede firmar? | Очень хорошо. Записываю. Когда вы можете подписать?"
+              task: "Di un día y una fecha final. Usa «a más tardar»."
+              compose:
+                format: ""
+                words: [4, 35]
+                checks:
+                  - label: "a más tardar"
+                    re: "\\ba mas tardar\\b"
+                  - label: "el día"
+                    re: "\\b(lunes|martes|miercoles|jueves|viernes|sabado|domingo|manana|hoy|enero|febrero|marzo|semana|dia|\\d+|quince|diez|doce)\\b"
+                sample: "Puedo firmar el lunes o, a más tardar, el quince de febrero."
+                sample_ru: "Могу подписать в понедельник или, самое позднее, пятнадцатого февраля."
+            - say: "¿Y las llaves? Alguien tiene que guardarlas. | А ключи? Кто-то должен их хранить."
+              task: "Di que las llaves son cosa tuya: «Yo me hago…»"
+              write: "Yo me hago cargo de las llaves | Yo me hago cargo de ellas | Yo me hago cargo | Me hago cargo yo de las llaves | Me hago cargo de las llaves | Me hago cargo yo | Me hago cargo | Me hago cargo de ellas | De las llaves me hago cargo yo"
+              format: "hacerse cargo de"
+              explain: "Hacerse cargo de."
+            - say: "Pesan mucho. ¿Tiene alguna duda más? | Они тяжёлые. Есть ещё сомнения?"
+              task: "Pregunta por la luz del segundo piso. Usa «es posible que» o «puede que»."
+              compose:
+                format: ""
+                words: [5, 45]
+                checks:
+                  - label: "es posible que o puede que"
+                    re: "\\b(es posible que|puede que|no creo que|me extrana que)\\b"
+                  - label: "la luz"
+                    re: "\\b(luz|segundo|piso|electricidad|encendid\\w+|ventana)\\b"
+                sample: "Una. ¿Es posible que alguien haya encendido la luz del segundo piso?"
+                sample_ru: "Одно. Возможно ли, что кто-то зажёг свет на третьем этаже?"
+            - say: "Eso mismo me pregunto yo. Póngase las botas. | Вот и я задаю себе тот же вопрос. Надевайте сапоги."
+      - compose:
+          title: "Un mensaje para una amiga"
+          free: true
+          skill: [haya_b2, herencia_b2]
+          rule: none
+          items:
+            - q: "Escribe a tu amiga Marta, 50–80 palabras. Cuéntale qué has heredado · qué has firmado y con qué condición · qué te extraña o te preocupa (haya…) · pídele una cosa."
+              format: "Marta, ¿estás sentada? …"
+              words: [40, 120]
+              sentences: 4
+              checks:
+                - label: "qué has heredado"
+                  re: "\\b(hered\\w+|herencia|hotel)\\b"
+                - label: "la condición o los papeles"
+                  re: "\\b(firm\\w+|condicion|inventario|deuda|papeles|notari\\w+|tramites?)\\b"
+                - label: "haya + participio"
+                  re: "\\b(haya|hayas|hayan)\\b (\\w+ ){0,2}?\\w+(ado|ido|to|cho|sto)\\b"
+                - label: "pides una cosa"
+                  re: "\\b(puedes|podrias|ven|llamame|dejame|ayudame|traeme|trae|necesito|me gustaria|quieres|por favor|dime|no se lo digas|no le digas|mandame)\\b"
+              sample: "Marta, ¿estás sentada? He heredado un hotel de cuarenta habitaciones. También una deuda, pero he firmado con una condición: primero el inventario. Me extraña que en siete años nadie haya subido al tejado. Y es posible que alguien haya encendido una luz donde no hay electricidad. ¿Puedes dejarme tus botas? Y no le digas nada a mi madre todavía."
+              sample_ru: "Марта, ты сидишь? Мне достался в наследство отель на сорок номеров. И долг тоже, но бумаги подписаны с одним условием: сначала опись. Странно, что за семь лет никто не поднялся на крышу. И возможно, кто-то зажёг свет там, где нет электричества. Одолжишь мне сапоги? И пока ничего не говори моей маме."
+      - recap:
+          phrase: "Póngase las botas."
+
+  - id: quiz
+    kind: quiz
+    title: "Тест: La herencia"
+    goal: "проверить цели темы: haya, наследство, деловое письмо"
+    version: 2
+    check: soft
+    allow:
+      - herencia
+      - "extraña"
+      - las
+      - elige
+      - la
+      - "traducción"
+      - ordena
+      - frase
+      - "qué"
+      - significa
+      - me
+      - que
+      - el
+      - estimada
+      - "señora"
+      - le
+      - ruego
+      - a
+      - de
+      - carta
+      - formal
+      - en
+      - hace
+      - hecho
+      - querida
+      - asustes
+      - tareas
+      - firmar
+      - sobre
+      - hago
+      - un
+      - quedamos
+      - ley
+      - cargo
+      - tardar
+      - su
+      - pon
+      - lo
+      - verbo
+      - es
+      - haya
+      - don
+      - posible
+      - "dejó"
+      - pena
+      - forma
+      - para
+      - palabras
+      - una
+      - se
+      - marzo
+      - correcta
+      - entra
+      - entrar
+    blocks:
+      - "Quince tareas sobre el tema «La herencia». Después, la primera noche en el hotel."
+      - cando:
+          - "сказать, что вы думаете о случившемся: _me extraña que no hayan llamado_"
+          - "различить _que venga_ и _que haya venido_"
+          - "понять официальное письмо и ответить на него"
+          - "назвать долю: _un doceavo, la doceava parte_"
+      - write:
+          title: "Escucha y escribe"
+          skill: haya_b2
+          rule: none
+          format: "una frase en español"
+          items:
+            - say: "Me extraña que no hayan llamado."
+              a: "Me extraña que no hayan llamado"
+              explain: "Me extraña que → hayan llamado."
+              noaudio:
+                q: "Escribe en español: «Мне странно, что они не позвонили»."
+                a: "Me extraña que no hayan llamado"
+      - choose:
+          title: "Escucha y elige la traducción"
+          rule: none
+          items:
+            - say: "Es posible que haya venido alguien."
+              options: "Возможно, кто-то приходил. | Возможно, кто-то придёт. | Точно кто-то приходил."
+              explain: "Es posible que haya venido alguien. — Возможно, кто-то приходил."
+              noaudio:
+                q: "¿Qué significa «Es posible que haya venido alguien»?"
+                options: "Возможно, кто-то приходил. | Возможно, кто-то придёт. | Точно кто-то приходил."
+            - say: "Yo me hago cargo de las llaves."
+              options: "За ключи отвечаю я. | Я потерял ключи. | Я куплю новые ключи."
+              explain: "Yo me hago cargo de las llaves. — За ключи отвечаю я."
+              noaudio:
+                q: "¿Qué significa «Yo me hago cargo de las llaves»?"
+                options: "За ключи отвечаю я. | Я потерял ключи. | Я куплю новые ключи."
+            - say: "Le ruego que venga el lunes, a más tardar."
+              options: "Прошу вас прийти не позднее понедельника. | Прошу вас прийти после понедельника. | Прошу вас прийти в понедельник попозже."
+              explain: "Le ruego que venga el lunes, a más tardar. — Прошу вас прийти не позднее понедельника."
+              noaudio:
+                q: "¿Qué significa «Le ruego que venga el lunes, a más tardar»?"
+                options: "Прошу вас прийти не позднее понедельника. | Прошу вас прийти после понедельника. | Прошу вас прийти в понедельник попозже."
+      - write:
+          title: "Pon el verbo en la forma correcta"
+          skill: venga_haya
+          rule: none
+          format: "una o dos palabras"
+          items:
+            - q: "Es una pena que ayer (perder, ellos) ___ el tren."
+              a: "hayan perdido"
+              explain: "Ayer → hayan perdido."
+            - q: "Dudo que mañana (firmar, ella) ___ el contrato."
+              a: firme
+              explain: "Mañana → firme."
+            - q: "Creo que Pilar ya (irse) ___ a casa."
+              a: "se ha ido"
+              explain: "Creo que: un hecho → se ha ido."
+      - write:
+          title: "Escribe la palabra"
+          rule: none
+          format: "una palabra"
+          items:
+            - q: "En su ___ don Anselmo dejó el hotel a Nuria."
+              a: testamento
+              explain: "El testamento."
+              skill: herencia_b2
+            - q: "Te lo digo de ___, para que no te asustes."
+              a: antemano
+              explain: "De antemano."
+              skill: tramites_b2
+      - build:
+          title: "Ordena la frase"
+          rule: none
+          items:
+            - es: "No obstante, nadie ha pagado la deuda todavía."
+              ru: "Однако долг до сих пор никто не заплатил."
+              skill: carta_formal_b2
+            - es: "Visto que nieva, nos quedamos en casa."
+              ru: "Ввиду того что идёт снег, мы остаёмся дома."
+              skill: carta_formal_b2
+    quiz:
+      - q: "Doce primos se reparten el hotel. A cada uno le toca ___."
+        options: "un doceavo | una docena | un doce"
+        explain: "1/12: un doceavo."
+        skill: doceavo_b2
+      - q: "El hermano de mi abuelo es mi ___."
+        options: "tío abuelo | tatarabuelo | heredero"
+        explain: "Tío abuelo."
+        skill: herencia_b2
+      - q: "La ley nueva ___ en marzo."
+        options: "entra en vigor | se hace cargo | vamos tirando"
+        explain: "Entrar en vigor."
+        skill: tramites_b2
+      - q: "¿Cómo empieza una carta a una notaria?"
+        options: "Estimada señora: | ¡Hola, Teresa! | Querida amiga:"
+        explain: "Es una carta formal."
+        skill: carta_formal_b2

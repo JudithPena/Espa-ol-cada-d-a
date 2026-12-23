@@ -82,7 +82,7 @@
 | Д3 | el heredero / la heredera | наследник, наследница |
 | Д4 | el testamento | завещание |
 | Д5 | el notario / la notaria | нотариус |
-| Д6 | a nombre de | на имя (кого-либо) |
+| Д6 | el inventario | опись имущества |
 | Д7 | hacerse cargo de | взять на себя, взяться отвечать за |
 
 ## 69 · Algo se ha caído arriba — первая ночь в отеле

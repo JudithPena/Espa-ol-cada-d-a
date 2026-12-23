@@ -469,12 +469,19 @@ function newSession(props) {
 // Урок со сценарием открывается сразу полезным шагом: без титульного слайда и без случайных «Вспомним».
 // Уровень, тема, название и цель — в шапке плеера. Повторение прошлого — только блоком review, где его поставил автор.
 // Мини-циклы привязаны к карточкам. Номера уроков и ссылки на авторские блоки не меняются.
+// С B2 задания по-испански (решение автора), перевод слова остаётся.
+const PRACTICE_RU = {pairs:"Найдите пары по памяти", gap:"Вставьте выражение из карточки", build:"Соберите выражение", hear:"Запишите на слух",
+  recall:"Напишите по памяти", ask:"Вспомните по карточке: {}", article:" (с артиклем)", format:"По-испански"};
+const PRACTICE_ES = {pairs:"Relaciona de memoria", gap:"Completa con la palabra de la tarjeta", build:"Ordena la expresión", hear:"Escucha y escribe",
+  recall:"Escribe de memoria", ask:"¿Cómo se dice «{}»?", article:" (con el o la)", format:"en español"};
+const practiceTexts = li => ["B2","C1"].includes(levelOf(li)) ? PRACTICE_ES : PRACTICE_RU;
 function practicePrompt(w, variant, li) {
+  const T = practiceTexts(li);
   const example = w.ex?.[0], simple = /^[¡¿a-záéíóúüñ ,.?!…]+$/iu.test(w.es) && !/[.…]/.test(w.es);
   const info = {li, targets:[w.es], practice:true, key:"palabra|" + w.es, free:true, rule:[]};
   const explain = esc(w.es) + " — " + esc(w.ru) + (example ? "<br>" + esc(example[0]) + " — " + esc(example[1]) : "");
   const input = (q, a, title, more={}) => ({...info, type:"write", q, a:[a], show:a, title, chars:true,
-    format:"По-испански", explain, mistakes:{}, ...more});
+    format:T.format, explain, mistakes:{}, ...more});
   // Реальный пример карточки. Не подставляем сюда изменённую словоформу.
   if (simple && example && variant % 3 !== 1) {
     const text = example[0], at = text.toLowerCase().indexOf(w.es.toLowerCase());
@@ -482,16 +489,16 @@ function practicePrompt(w, variant, li) {
     if (at >= 0 && !/\p{L}/u.test(text[at-1] || "") && !/\p{L}/u.test(text[end] || "") && text.length > w.es.length+3) {
       const gap = text.slice(0,at) + "___" + text.slice(end);
       return input(esc(gap) + "<br><small>" + esc(example[1]) + "</small>", w.es,
-        "Вставьте выражение из карточки · " + esc(w.ru));
+        T.gap + " · " + esc(w.ru));
     }
   }
   if (simple && w.es.split(" ").length >= 3 && variant % 2)
-    return {...info,type:"build",title:"Соберите выражение",es:w.es,ru:w.ru,extra:[],alt:[]};
+    return {...info,type:"build",title:T.build,es:w.es,ru:w.ru,extra:[],alt:[]};
   if (simple) {
-    const prompt = "Вспомните по карточке: " + esc(w.ru) + (/^(el|la|los|las) /i.test(w.es) ? " (с артиклем)" : "");
+    const prompt = T.ask.replace("{}", () => esc(w.ru)) + (/^(el|la|los|las) /i.test(w.es) ? T.article : "");
     if (variant%3===1 && w.say && wNorm(w.say)===wNorm(w.es))
-      return input("",w.es,"Запишите на слух",{say:w.say,noaudio:{q:prompt,a:[w.es],show:w.es}});
-    return input(prompt,w.es,"Напишите по памяти");
+      return input("",w.es,T.hear,{say:w.say,noaudio:{q:prompt,a:[w.es],show:w.es}});
+    return input(prompt,w.es,T.recall);
   }
   // У пар форм и оборотов с многоточием не требуем печатать служебную запись.
   const pool = knownPool(li).filter(x=>x.li<li || x.es===w.es);
@@ -522,7 +529,7 @@ function smallPortions(steps, i) {
         if(old.type==="word"&&!trio.some(w=>w.ru===old.word.ru||w.es===old.word.es))trio.push(old.word);
       }
       if(n>1 && new Set(trio.map(w=>w.ru)).size===trio.length) {
-        out.push({type:"match",li:i,practice:true,targets,title:"Найдите пары по памяти",free:true,rule:[],
+        out.push({type:"match",li:i,practice:true,targets,title:practiceTexts(i).pairs,free:true,rule:[],
           pairs:trio.map(w=>[w.es,w.ru,w.say,""])});
       } else {
         pack.forEach((w,j)=>out.push(practicePrompt(w,group+j,i)));
