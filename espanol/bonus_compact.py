@@ -1,10 +1,11 @@
-"""Уроки канала после финала A1: дополнение A0–A1 (151–181) и уровень A2 (182–400).
+"""Уроки канала после финала A1: дополнение A0–A1 (151–181), уровни A2 (182–400) и B1 (с 401).
 
-Содержание — в bonus_compact.json и bonus_a2.json рядом с этим файлом. Уроки выходят в канал по общему
+Содержание — в bonus_compact.json, bonus_a2.json и bonus_b1.json рядом с этим файлом (посты B1 удобно
+писать и проверять через tools/channel_draft.py). Уроки выходят в канал по общему
 расписанию сразу после последнего урока из content/units (см. publisher.py) и не участвуют в курсе:
 словарь, интервальные повторения, колоды бота и сайт о них не знают. Номера идут подряд за курсом канала.
 
-id урока («mas/b01_01», «a2/01_01») хранится в state/state.json: после публикации его не меняем.
+id урока («mas/b01_01», «a2/01_01», «b1/01_01») хранится в state/state.json: после публикации его не меняем.
 """
 
 from __future__ import annotations
@@ -29,10 +30,12 @@ class Series:
     lesson: int   # номер последнего урока перед серией
     unit: int     # номер последней темы перед серией
     pending: str = ""  # урок, чьи новые слова не идут в очередь повторения
+    carry: bool = False  # первые уроки повторяют слова прошлой серии
 
 
 SERIES = (Series("mas", "bonus_compact.json", 150, 23, "Б11.03"),
-          Series("a2", "bonus_a2.json", 181, 34))
+          Series("a2", "bonus_a2.json", 181, 34),
+          Series("b1", "bonus_b1.json", 400, 53, carry=True))
 
 
 def load(series: Series) -> list[dict]:
@@ -54,9 +57,10 @@ class _Labels:
         return LABELS[key][int(lesson.level != "A0")].replace("🇷🇺", "🌐")
 
 
-def _render_series(series: Series, course: Course) -> list[tuple[Lesson, RichMessage]]:
+def _render_series(series: Series, course: Course, pending: list, old: list) -> list[tuple[Lesson, RichMessage]]:
+    """Статьи серии. pending — слова, которые ещё не повторяли, old — все пройденные: оба списка пополняются."""
     rich = RichRenderer(_Labels(course), images=True)
-    out, pending, old, number = [], [], [], series.lesson
+    out, number = [], series.lesson
     for module in load(series):
         unit = Unit(f"{series.key}{module['n']}", series.unit + module["n"], module["level"],
                     module["name"], [module["goal"]])
@@ -130,7 +134,11 @@ class ExtraLessons:
     """Готовые статьи всех уроков после курса — по порядку выхода."""
 
     def __init__(self, course: Course):
-        self.items = [pair for series in SERIES for pair in _render_series(series, course)]
+        self.items, pending, old = [], [], []
+        for series in SERIES:
+            if not series.carry:
+                pending, old = [], []
+            self.items += _render_series(series, course, pending, old)
         self.lessons = [lesson for lesson, _ in self.items]
         self._by_ref = {}
         for lesson, message in self.items:

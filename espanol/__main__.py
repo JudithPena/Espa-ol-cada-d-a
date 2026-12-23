@@ -140,7 +140,7 @@ def cmd_validate(args, settings) -> int:
             problems += [str(issue) for issue in channel_issues(course)]
             extra = ExtraLessons(course)
             problems += extra_problems(extra, course)
-            print(f"Уроков после курса (дополнение A0–A1 и A2): {len(extra.lessons)}")
+            print(f"Уроков после курса (дополнение A0–A1, A2 и B1): {len(extra.lessons)}")
 
     if run_site:
         from .site_template import TEMPLATE_PATH, assemble_site_template, ensure_site_template
