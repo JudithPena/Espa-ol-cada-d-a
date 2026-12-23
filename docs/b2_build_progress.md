@@ -3,7 +3,8 @@
 Живой журнал работы над уровнем B2. С него начинается продолжение в новой сессии. Задача автора (22 декабря 2026): разработать темы 68–97 по
 [плану](b2_course_plan.md); план утверждён целиком.
 
-- **Ветка:** `claude/magical-wozniak-g5cyjn`. Предпросмотр (все уроки открыты): <https://claude-magical-wozniak-g5cyjn.espanolcadadia.pages.dev>
+- **Ветка:** `claude/magical-wozniak-g5cyjn`. Предпросмотр (все уроки открыты): <https://claude-magical-wozniak-g5cyj.espanolcadadia.pages.dev>
+  (Cloudflare обрезает имя ветки до 28 знаков; вход — через Cloudflare Access)
 - **На основном сайте** B2 закрыт: в `site_open_units` (`content/site/course.yaml`) стоят темы 0–67. Откроет автор.
 - **Слова:** [карта](b2_vocab_map.md) — какая запись справочника в какой теме; `b2_vocab_coverage.json` — в каком уроке она введена на деле.
 - **Герои:** [site_characters.md](site_characters.md), раздел «Герои B2».
