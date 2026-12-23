@@ -525,6 +525,8 @@ class Draft:
             ru = [b[2:].strip() for b in body if b.startswith("R ")]
             if len(es) != len(ru):
                 sys.exit(f"{L.id}: абзацев текста {len(es)}, перевода {len(ru)}")
+            if m := re.search(r"(?<!\*)\*[^*\n]+\*(?!\*)", " ¶ ".join(es + ru)):
+                sys.exit(f"{L.id}: курсив в тексте пишется _так_, а звёздочки ученик увидит как есть: {m.group(0)[:60]}")
             L.blocks.append({"reading": {"id": get(0), "title": get(1), "text": "\n\n".join(es), "translation": "\n\n".join(ru)}})
             L.sources += 1; L.source = get(0)
         elif word == "mission":
