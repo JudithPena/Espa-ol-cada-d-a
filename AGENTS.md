@@ -1,6 +1,6 @@
 # Español cada día — инструкции для агентов
 
-Telegram-курс испанского с нуля до A2: канал **@espanol_cada_dia**, бот **@Eduardo_maestro_bot**, сайт
+Telegram-курс испанского с нуля до B1: канал **@espanol_cada_dia**, бот **@Eduardo_maestro_bot**, сайт
 espanolcadadia.pages.dev. Устройство проекта и команды — в `README.md`. Общаемся с автором по-русски.
 
 Это общий файл для всех агентов: Claude Code читает его через `CLAUDE.md`, Gemini — через `GEMINI.md`.
@@ -58,4 +58,4 @@ espanolcadadia.pages.dev. Устройство проекта и команды 
 | Разборы видео (`content/videos/**`) | `python -m espanol validate --videos` |
 | Уроки канала (`content/units/**`) | `python -m espanol validate --channel` |
 | Общие модули сайта или загрузчики (`espanol/site.py`, `espanol/site_src/js/core.js`, `espanol/site_src/js/app.js`, `espanol/course.py`) | `python -m espanol validate --site` + `python -m pytest -q tests/test_site.py` + `node --test tests/site_course.test.cjs` |
-| Публикация и уроки после курса (`espanol/publisher.py`, `espanol/rich.py`, `espanol/bonus_*`) | `python -m espanol validate --channel` + `python -m pytest -q tests/test_publisher.py tests/test_extra_lessons.py` |
+| Публикация и уроки после курса (`espanol/publisher.py`, `espanol/rich.py`, `espanol/bonus_*`) | `python -m espanol validate --channel` + `python -m pytest -q tests/test_publisher.py tests/test_extra_lessons.py` (для постов B1 также `python tools/channel_draft.py check`) |
