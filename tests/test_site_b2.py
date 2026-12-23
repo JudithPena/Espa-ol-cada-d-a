@@ -91,6 +91,21 @@ def test_every_topic_ends_with_a_test_and_has_a_long_text(b2):
         assert any(len(re.findall(r"\w+", t)) >= 400 for t in readings), f"{unit.id}: нет текста от 400 слов"
 
 
+def test_final_exam_is_a_control_of_the_whole_level(b2):
+    """Экзамен B2: 30 заданий, порог 80 % (check: control), не меньше половины — ввод и сборка, по два текста на слух и на чтение."""
+    exams = [lesson for unit in b2 for lesson in unit.lessons if lesson.kind == "final"]
+    assert len(exams) == 1, "экзамен уровня — один, в последней теме"
+    exam = exams[0]
+    assert exam.check == "control"
+    items = [(b.type, it) for b in exam.blocks if b.type in ("choose", "write", "build") for it in b.data["items"]]
+    assert len(items) == 30
+    assert all(it["meta"].get("skill") for _, it in items)
+    assert sum(kind != "choose" for kind, _ in items) * 2 >= len(items)
+    assert len({tag for _, it in items for tag in it["meta"]["skill"]}) >= 25
+    kinds = [b.type for b in exam.blocks]
+    assert kinds.count("dialogue") >= 2 and kinds.count("reading") >= 2
+
+
 def test_spanish_rules_have_a_translation_on_tap(b2):
     """Правило — по-испански, перевод — в свёрнутом «По-русски» сразу под ним."""
     for unit in b2:
