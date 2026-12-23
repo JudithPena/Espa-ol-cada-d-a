@@ -155,6 +155,16 @@ def entry(n: str) -> int | str:
     return n if n.startswith("Д") else int(n)
 
 
+RECOGNISE_FROM = 81     # с темы 81 слова «только узнавать» (сленг, грубое, устаревшее) в тренировках не вписывают
+
+
+@functools.lru_cache(maxsize=1)
+def recognise_only() -> frozenset[int]:
+    """Номера записей с пометкой «узнавать» в карте слов B2."""
+    text = (ROOT / "docs" / "b2_vocab_map.md").read_text(encoding="utf-8")
+    return frozenset(int(n) for n in re.findall(r"^\| *(\d+) \|[^\n]*\| узнавать \|", text, re.M))
+
+
 def order(n: int | str) -> tuple[bool, int]:
     return isinstance(n, str), int(str(n).lstrip("Д"))
 
@@ -342,6 +352,35 @@ def dictation(es: str, ru: str, explain: str = "") -> dict:
             "noaudio": {"q": TEXTS["write"].format(ru.rstrip(".")), "a": " | ".join(alts)}}
 
 
+# Готовые куски проверок для compose и chat: в черновике пишем {RA}, {SUBJ}, {FUT}; свои — строкой «@re ИМЯ = выражение».
+# {3:ИМЯ} — три разных места текста подряд (три слова урока). Имена — только большие буквы, поэтому \\w{2,4} не задевают.
+_INDICATIVE = ("come|comes|comen|hace|haces|hacen|dice|dices|dicen|tiene|tienes|tienen|viene|vienes|vienen|quiere|quieres|quieren|puede|puedes|pueden|"
+               "sabe|sabes|saben|vive|vives|viven|gusta|gustan|habla|hablan|trabaja|trabajan|cocina|cocinan|llega|llegas|llegan|canta|cantan|baila|bailan|"
+               "pasa|pasan|falta|faltan|era|eran|ama|aman|esta|estas|estan|van|sale|salen|mucha|la|las|una|casa|mesa|hora|buena|mala|toda|cena|comida|cama|"
+               "vida|para|cara|parece|duerme|duermen|siempre|entre|donde|este|ese|nadie")
+CHECKS = {
+    "RA": r"que( \w+){0,5} \w+(ra|ras|ramos|ran|rais|se|ses|semos|sen|seis)\b",
+    "SUBJ": r"\bque (no |nunca |siempre |nos |os |te |se |le |les |l[oa]s? )*(?!(?:" + _INDICATIVE + r")\b)\w+(e|a|es|as|en|an|emos|amos|eis|ais)\b",
+    "FUT": r"\b((?!(?:para|cara|clara|rara|compara|prepara|separa|repara|dispara|mascara|camara|era|eran|primera|tercera|entera|madera|manera|escalera|"
+           r"cartera|nevera|cafetera|pulsera|acera|bandera|carretera|frontera|fuera|cualquiera|quisiera|pudiera|tuviera|hubiera|soltera|verdadera|espera|"
+           r"esperan|mira|miran|tira|tiran|gira|giran|mentira|respira|retira|piedra)\b)\w+(ara|era|ira|aran|eran|iran|dra|dran)|habra|habran|va a|van a)\b",
+}
+
+
+def expand_checks(text: str) -> str:
+    """Подставляет готовые куски проверок вместо {ИМЯ} и {3:ИМЯ}."""
+    known = dict(CHECKS)
+    for name, value in re.findall(r"^@re ([A-Z]+) = (.+)$", text, re.M):
+        known[name] = value.strip()
+    text = re.sub(r"^@re .*\n", "", text, flags=re.M)
+
+    def put(m: re.Match) -> str:
+        if m[2] not in known:
+            sys.exit(f"в черновике нет проверки {{{m[2]}}}")
+        return ".*".join([known[m[2]]] * int(m[1] or 1))
+    return re.sub(r"\{(?:(\d):)?([A-Z]+)\}", put, text)
+
+
 class Draft:
     def __init__(self, path: Path):
         self.unit: dict = {}
@@ -351,7 +390,7 @@ class Draft:
         self.rules: list[tuple[int | str, str]] = []
         self.note = ""
         self.recall: list[tuple[int, int]] = []      # @recall 41:0 40:1 — из каких тем и какие (чётные или нечётные) слова вернуть
-        self.parse(path.read_text(encoding="utf-8").split("\n"))
+        self.parse(expand_checks(path.read_text(encoding="utf-8")).split("\n"))
 
     # ---- строки
     def parse(self, lines):
@@ -705,11 +744,18 @@ class Draft:
                 "noaudio": {"q": f"{end_dot(r)} {gap}", "a": " | ".join(alts), "format": fmt_words(alts[0])},
                 "explain": f"{_plain(s)} — {r}"}
 
+    def passive(self, card) -> bool:
+        """Слово темы, которое ученик только узнаёт: его слышат и выбирают, но не вписывают."""
+        return int(self.unit["number"]) >= RECOGNISE_FROM and bool(card.nums) and set(card.nums) <= recognise_only()
+
     def train_listen(self, L: Lesson):
         cards = [c for lid in split(L.args, ",") for x in self.lessons if x.id == lid for c in x.cards]
         r = self.rnd(L.id)
         used2 = L.extra.pop("used", [])
         r.shuffle(cards)
+        if known := [c for c in cards if self.passive(c)]:      # сначала перевод на слух, ввод — только активные слова
+            active = [c for c in cards if c not in known]
+            cards = (known + active[8:])[:4] + active[:8] if len(known) < 4 else known[:4] + active
         cards = cards[:12]
         tr = cards[:4]
         items = []
@@ -777,7 +823,8 @@ def recall_pool(number: int, drafts: dict[int, "Draft"], plan: list[tuple[int, i
     course = None
     for n, parity in plan or ((number - 1, 0), (number - 3, 1)):
         if n in drafts:
-            cards = [c for L in drafts[n].lessons for c in L.cards]
+            cards = [c for L in drafts[n].lessons for c in L.cards
+                     if number < RECOGNISE_FROM or not c.nums or not set(c.nums) <= recognise_only()]
             for c in cards[parity::2]:
                 s, r = (c.e1, c.r1) if n == number - 1 else (c.e2, c.r2)
                 if not find_target(c.es, s, c.forms + c.auto):

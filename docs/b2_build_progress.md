@@ -11,8 +11,8 @@
 
 ## Сейчас
 
-- Готово тем: **13 из 30**. Уроков B2: **282**, новых слов и выражений: **557**.
-- В работе: тема 81 — Que empiece la fiesta.
+- Готово тем: **14 из 30**. Уроков B2: **304**, новых слов и выражений: **611**.
+- В работе: тема 82 — ¡Qué de gente!
 
 ## Темы
 
@@ -31,8 +31,8 @@
 | 78 | Fue Pilar quien contestó | выделение `fue… quien / donde / cuando` | 21 | 43 | ✅ готово |
 | 79 | Llevaba cuatro años esperando | `llevaba… esperando`, `hacía… que`; запятые в `que`-придаточных | 20 | 32 | ✅ готово |
 | 80 | Ha sido restaurado | пассив с `ser` во всех временах; `uno / una` | 22 | 42 | ✅ готово |
-| 81 | Que empiece la fiesta | согласование subjuntivo с прошедшим | — | — | ⏭ следующая |
-| 82 | ¡Qué de gente! | `¡Qué de gente!`, `¿Cómo es que…?`; `mogollón de`, `de miedo` | — | — | ⬜ не начата |
+| 81 | Que empiece la fiesta | согласование subjuntivo с прошедшим | 22 | 54 | ✅ готово |
+| 82 | ¡Qué de gente! | `¡Qué de gente!`, `¿Cómo es que…?`; `mogollón de`, `de miedo` | — | — | ⏭ следующая |
 | 83 | Han de saber ustedes | `haber de`, `deber de`; вежливая и официальная просьба | — | — | ⬜ не начата |
 | 84 | Es un listo | `es listo — es un listo`; устойчивые сравнения | — | — | ⬜ не начата |
 | 85 | Por no haber avisado | сложный инфинитив: `por haber…`, `sin haber…` | — | — | ⬜ не начата |
@@ -89,3 +89,4 @@
 | 23.12.2026 | Тема 78 «Fue Pilar quien contestó»: 21 урок, 43 слова (8 — только узнавать); fue… quien / donde / cuando, повтор для усиления, почта и телефон |
 | 23.12.2026 | Тема 79 «Llevaba cuatro años esperando»: 20 уроков, 32 слова; llevaba + герундий, hacía… que, запятые в придаточных с que, обращение в ведомство |
 | 23.12.2026 | Тема 80 «Ha sido restaurado»: 21 урок и контрольная точка 2, 42 слова; ser + причастие и его отличие от estar и se, uno / una, заметка в газету, приёмка работы |
+| 23.12.2026 | Тема 81 «Que empiece la fiesta»: 22 урока, 54 слова; согласование времён с subjuntivo (me alegró que vinieras), ¡que + subjuntivo!, речь на одну минуту |
