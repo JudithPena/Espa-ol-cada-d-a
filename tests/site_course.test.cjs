@@ -60,6 +60,7 @@ test('home card offers the same lesson as the course page and lists every open l
     ["night", "night", "morning", "morning", "day", "day", "evening", "evening", "night", "night"]);
   run('for (let i = 0; i < 3; i++) P.done[LESSONS[i].id] = {stars: 3, acc: 95};');
   const html = run('homeView()');
+  assert.match(html, /Озвучка: <a href="https:\/\/elevenlabs\.io"/);     // условие бесплатного тарифа: подпись у записей
   assert.match(html, /data-lesson="3">Продолжить</);
   assert.match(run('courseView()'), /data-lesson="3">Продолжить</);
   assert.ok(html.indexOf('home-levels') < html.indexOf('home-resume'), 'уровни стоят выше текущего урока');

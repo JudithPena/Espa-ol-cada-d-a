@@ -89,7 +89,8 @@ function homeView() {
       ${door("grammar", "Грамматика", `${grammar.filter(gUnitComplete).length} из ${grammar.length} ${plural(grammar.length, "урока", "уроков", "уроков")}`, '<span class="home-tiles" aria-hidden="true"></span>')}
       ${door("books", "Разбор книг", "С переводом и объяснениями", '<img class="home-covers" src="academy/books.webp" alt="">')}
       ${videos.length ? door("videos", "Разбор видео", videos.some(v => v.interactive) ? "С живыми субтитрами" : `${videos.length} ${plural(videos.length, "разбор", "разбора", "разборов")} с переводом`, `<span class="home-round" aria-hidden="true">${uiIcon("video")}</span>`) : ""}
-    </ul></section></div>`;
+    </ul></section>
+    <p class="home-credit">Озвучка: <a href="https://elevenlabs.io" target="_blank" rel="noopener">elevenlabs.io</a></p></div>`;
 }
 
 function lessonRow(i, free = false) {

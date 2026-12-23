@@ -864,6 +864,8 @@ main > .wrap:has(> .home) { max-width: 1192px; }
 .home-covers { flex: none; width: 114px; height: 78px; }
 @media (max-width: 359px) { .home .home-door { gap: 10px; padding-inline: 16px; } .home-tiles, .home-round { width: 64px; height: 64px; } .home-covers { width: 82px; height: 56px; } }
 .home-soon { margin: 0; color: var(--muted); font-size: 14px; }
+.home-credit { margin: 0; color: var(--muted); font-size: 14px; }
+.home-credit a { display: inline-block; padding: 12px 4px; margin: -12px -4px; color: inherit; }
 @media (min-width: 600px) {
   .home { --photo: 340px; gap: 20px; padding-top: 132px; }
   .home-photo { object-position: 60% 40%; }
@@ -5015,7 +5017,8 @@ function homeView() {
       ${door("grammar", "Грамматика", `${grammar.filter(gUnitComplete).length} из ${grammar.length} ${plural(grammar.length, "урока", "уроков", "уроков")}`, '<span class="home-tiles" aria-hidden="true"></span>')}
       ${door("books", "Разбор книг", "С переводом и объяснениями", '<img class="home-covers" src="academy/books.webp" alt="">')}
       ${videos.length ? door("videos", "Разбор видео", videos.some(v => v.interactive) ? "С живыми субтитрами" : `${videos.length} ${plural(videos.length, "разбор", "разбора", "разборов")} с переводом`, `<span class="home-round" aria-hidden="true">${uiIcon("video")}</span>`) : ""}
-    </ul></section></div>`;
+    </ul></section>
+    <p class="home-credit">Озвучка: <a href="https://elevenlabs.io" target="_blank" rel="noopener">elevenlabs.io</a></p></div>`;
 }
 
 function lessonRow(i, free = false) {
