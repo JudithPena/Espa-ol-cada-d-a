@@ -853,7 +853,7 @@ export async function progressReport(env, now = new Date()) {
     const own = book.own(env);
     const words = await book.words(env);
     const deck = await book.load(env, id);
-    const today = dayNumber(now, own.TIMEZONE);
+    const today = dayNumber(now, env.TIMEZONE); // тот же пояс, по которому занятие записало свой день (startStudy)
     const p = deckProgress(deck, words, today, book.intervals);
     const next = words.find((w) => !deck.cards[w.id]);
     const taken = deck.day === today ? deck.fresh : 0;

@@ -46,8 +46,8 @@
 ## Урок `noche_de_bar/que_de_gente` — «¡Lo mal que canta!»
 
 - **Цель:** воскликнуть так, чтобы стало видно и толпу, и холод, и певца.
-- **Длина:** 22 шага, около 9 минут. **Новая лексика:** нет.
-- **Интерактив:** выбор 8, ввод 7, сборка 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
+- **Длина:** 25 шагов, около 10 минут. **Новая лексика:** нет.
+- **Интерактив:** выбор 11, ввод 7, сборка 2, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -60,21 +60,24 @@
 | 7 | C: выбор | ¡___ mal que aparca! Ha dejado el coche en la terraza de un… → Lo | — |
 | 8 | C: выбор | ¡___ vueltas que da este hombre para pedir un café! → Las | — |
 | 9 | C: выбор | ¡___ amables que son los del banco cuando el dinero es tuyo! → Lo | — |
-| 10 | I: ввод | Hacía mucho frío. → ¡___ frío que hacía! → El | — |
-| 11 | I: ввод | Canta muy bien. → ¡___ bien que canta! → Lo | — |
-| 12 | I: ввод | Tienen mucha suerte. → ¡___ suerte que tienen! → La | — |
-| 13 | I: ввод | Dice muchas tonterías. → ¡___ tonterías que dice! → Las | — |
-| 14 | I: ввод | Son muy pesados. → ¡___ pesados que son! → Lo | — |
-| 15 | I: ввод | ¡(cuánto) ___ llaves para una sola puerta! → Cuántas | — |
-| 16 | I: ввод | ¡(cuánto) ___ ruido hace un solo niño con una olla! → Cuánto | — |
-| 17 | B: сборка | ¡Lo tranquilo que estaba yo sin teléfono! | — |
-| 18 | B: сборка | ¡La de vueltas que da una maleta perdida! | — |
-| 19 | C~: выбор на слух | на слух «¡Vaya vecinos nos han tocado!» → Ну и соседи нам достались! | — |
-| 20 | C~: выбор на слух | на слух «¡El hambre que tenía aquel perro!» → До чего же голодный был тот пёс! | — |
-| 21 | O: письмо по признакам | Acabas de entrar en una fiesta, en un mercado o en casa de …; образец: ¡Qué de zapatos! ¡Cuánta gente para un … | — |
-| 22 | F: мастер фраз | ¡Qué de gente, madre! | — |
+| 10 | C: выбор | ¡___ nos lleva este taxista! Eso ya no es una carretera, es… → Por dónde | — |
+| 11 | C: выбор | ¡___ gente te juntas! Uno canta, otro llora y el tercero es… → Con qué | — |
+| 12 | I: ввод | Hacía mucho frío. → ¡___ frío que hacía! → El | — |
+| 13 | I: ввод | Canta muy bien. → ¡___ bien que canta! → Lo | — |
+| 14 | I: ввод | Tienen mucha suerte. → ¡___ suerte que tienen! → La | — |
+| 15 | I: ввод | Dice muchas tonterías. → ¡___ tonterías que dice! → Las | — |
+| 16 | I: ввод | Son muy pesados. → ¡___ pesados que son! → Lo | — |
+| 17 | I: ввод | ¡(cuánto) ___ llaves para una sola puerta! → Cuántas | — |
+| 18 | I: ввод | ¡(cuánto) ___ ruido hace un solo niño con una olla! → Cuánto | — |
+| 19 | B: сборка | ¡Lo tranquilo que estaba yo sin teléfono! | — |
+| 20 | B: сборка | ¡La de vueltas que da una maleta perdida! | — |
+| 21 | C~: выбор на слух | на слух «¡Vaya vecinos nos han tocado!» → Ну и соседи нам достались! | — |
+| 22 | C~: выбор на слух | на слух «¡El hambre que tenía aquel perro!» → До чего же голодный был тот пёс! | — |
+| 23 | C~: выбор на слух | на слух «¡Por dónde nos llevan!» → Ну и дорогой же нас ведут! | — |
+| 24 | O: письмо по признакам | Acabas de entrar en una fiesta, en un mercado o en casa de …; образец: ¡Qué de zapatos! ¡Cuánta gente para un … | — |
+| 25 | F: мастер фраз | ¡Qué de gente, madre! | — |
 
-Сигнатура: `T(text+table) T(table+more)×2 C×6 I×7 B×2 C~×2 O F`
+Сигнатура: `T(text+table) T(table+more)×2 C×8 I×7 B×2 C~×3 O F`
 
 ## Урок `noche_de_bar/vocab_picar` — «Eran cuarenta»
 
@@ -561,8 +564,8 @@
 ## Урок `noche_de_bar/drill` — «La lista del lunes»
 
 - **Цель:** собрать всю тему: восклицания, вопросы, усилители и замены.
-- **Длина:** 20 шагов, около 9 минут. **Новая лексика:** нет.
-- **Интерактив:** выбор 6, ввод 6, сборка 2, письмо 3; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Длина:** 21 шаг, около 10 минут. **Новая лексика:** нет.
+- **Интерактив:** выбор 6, ввод 7, сборка 2, письмо 3; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 12 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -573,21 +576,22 @@
 | 5 | C: выбор | ¡___ paraguas en este armario, y todos rotos! → Cuánto | — |
 | 6 | I: ввод | ¡___ de abrigos en la cama! Debajo hay alguien durmiendo. → Qué | — |
 | 7 | I: ввод | ¡___ sed que tenía! Se bebió el agua de las flores. → La | — |
-| 8 | I: ввод | La cola era (largo, con -ísimo) ___: el último era yo, y ta… → larguísima | — |
-| 9 | I: ввод | — ¿Quién se ha comido el queso? — ¿Quién va ___ ser? El que… → a | — |
-| 10 | I: ввод | Es un local de primera. → Es un local ___. (con e) → excelente | — |
-| 11 | I: ввод | Hubo un pelín de ruido. → Hubo un ___ de ruido. → poco | — |
-| 12 | H: ход разговора (письмо) | Cliente: Vengo a preguntar por el próximo viernes. ¿Canté … → ответить от себя; образец: ¡Lo contento que estaba usted! Se le oí… | — |
-| 13 | H: ход разговора (письмо) | Cliente: Gracias. Una señora me ha mandado su admiración p… → ответить от себя; образец: Verá, es que la señora duerme justo enc… | — |
-| 14 | H: ход разговора (письмо) | Cliente: ¿Cómo es que nadie me lo dijo? ¡Con lo que ensayo! → ответить от себя; образец: ¿Y si canta tres canciones a las diez, … | — |
-| 15 | HL: лента разговора | весь разговор «El señor del bigote»; Cliente: ¿Tres? Me ponéis a las diez. Y a la señora, en pr… | — |
-| 16 | B: сборка | ¡La de cosas que se oyen desde aquí arriba! | — |
-| 17 | B: сборка | ¿Cómo es que el cartel tiene otro cartel debajo? | — |
-| 18 | C~: выбор на слух | на слух «Fue una noche de miedo, y el bar era de…» → Ночь была потрясающая, а бар — первокла… | — |
-| 19 | C~: выбор на слух | на слух «¡Con lo barato que era esto antes!» → А ведь как тут раньше было дёшево! | — |
-| 20 | F: мастер фраз | De esta semana. | — |
+| 8 | I: ввод | ¡___ quién se lo cuentas! Yo tengo tres hermanos y un solo … → A | — |
+| 9 | I: ввод | La cola era (largo, con -ísimo) ___: el último era yo, y ta… → larguísima | — |
+| 10 | I: ввод | — ¿Quién se ha comido el queso? — ¿Quién va ___ ser? El que… → a | — |
+| 11 | I: ввод | Es un local de primera. → Es un local ___. (con e) → excelente | — |
+| 12 | I: ввод | Hubo un pelín de ruido. → Hubo un ___ de ruido. → poco | — |
+| 13 | H: ход разговора (письмо) | Cliente: Vengo a preguntar por el próximo viernes. ¿Canté … → ответить от себя; образец: ¡Lo contento que estaba usted! Se le oí… | — |
+| 14 | H: ход разговора (письмо) | Cliente: Gracias. Una señora me ha mandado su admiración p… → ответить от себя; образец: Verá, es que la señora duerme justo enc… | — |
+| 15 | H: ход разговора (письмо) | Cliente: ¿Cómo es que nadie me lo dijo? ¡Con lo que ensayo! → ответить от себя; образец: ¿Y si canta tres canciones a las diez, … | — |
+| 16 | HL: лента разговора | весь разговор «El señor del bigote»; Cliente: ¿Tres? Me ponéis a las diez. Y a la señora, en pr… | — |
+| 17 | B: сборка | ¡La de cosas que se oyen desde aquí arriba! | — |
+| 18 | B: сборка | ¿Cómo es que el cartel tiene otro cartel debajo? | — |
+| 19 | C~: выбор на слух | на слух «Fue una noche de miedo, y el bar era de…» → Ночь была потрясающая, а бар — первокла… | — |
+| 20 | C~: выбор на слух | на слух «¡Con lo barato que era esto antes!» → А ведь как тут раньше было дёшево! | — |
+| 21 | F: мастер фраз | De esta semana. | — |
 
-Сигнатура: `T(text+table+table+more) C×4 I×6 HO×3 HL B×2 C~×2 F`
+Сигнатура: `T(text+table+table+more) C×4 I×7 HO×3 HL B×2 C~×2 F`
 
 ## Урок `noche_de_bar/mision` — «Sábado por la noche»
 

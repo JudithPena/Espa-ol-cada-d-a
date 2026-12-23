@@ -267,7 +267,7 @@
 | 12 | M: пары | Relaciona las parejas: 4 пар (el remitente — отправитель…) | — |
 | 13 | C: выбор | El ___ era su propio marido, desde el salón. — Отправителем… → remitente | — |
 | 14 | C: выбор | El ___ se había mudado; la carta, también, detrás de él. — … → destinatario | — |
-| 15 | C: выбор | En el ___ ponía «ya sabes quién». Y no lo sabía. — В графе … → remite | — |
+| 15 | C: выбор | En el ___ ponía «ya sabes quién». Y no lo sabía. — Вместо о… → remite | — |
 | 16 | I: ввод | Любовное письмо он отправил заказным, чтобы никто не говори… → Certificó | — |
 | 17 | W | новое слово: la carta certificada — заказное письмо | — |
 | 18 | W | новое слово: el giro postal — почтовый перевод | — |

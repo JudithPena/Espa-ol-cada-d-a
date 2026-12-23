@@ -458,6 +458,28 @@ test("/progreso: сводка по трём колодам только авто
   }
 });
 
+test("/progreso: слова за сегодня видны и в час, когда в Киеве уже новый день, а в Испании ещё нет", async () => {
+  const now = new Date("2026-12-23T22:30:00Z"); // 00:30 в Киеве, 23:30 в Мадриде
+  const kyivDay = Math.floor(Date.UTC(2026, 11, 24) / 86400000); // день занятия бот пишет по Киеву
+  const saved = PAPA.splice(0);
+  PAPA.push(...["a", "b", "c"].map((x) => sample(x)));
+  env.PAPA_CHAT_ID = "7";
+  try {
+    kv.set("deck:7", JSON.stringify({
+      chain: 9, cards: { a: [1, kyivDay + 1], b: [1, kyivDay + 1] }, session: null, day: kyivDay,
+      fresh: 2, reviewed: 0, goal: 10, todayIds: ["a", "b"], lastAt: now.getTime() - 60000,
+    }));
+    const report = await progressReport(env, now);
+    assert.match(report, /Папа[\s\S]*последнее занятие: сегодня в 00:29/);
+    assert.match(report, /Папа[\s\S]*сегодня взято новых: 2 из 10 \(сложный\)/);
+    assert.match(report, /Папа[\s\S]*слова сегодня:.*palabra a.*palabra b/);
+  } finally {
+    delete env.PAPA_CHAT_ID;
+    PAPA.length = 0;
+    PAPA.push(...saved);
+  }
+});
+
 test("/progreso: время последнего занятия (сегодня, вчера, дни назад, старые записи без lastAt и повторение)", async () => {
   const now = new Date("2026-11-24T12:00:00Z"); // 14:00 по Киеву (зима, UTC+2)
   assert.equal(formatLastStudy({ cards: {} }, now, "Europe/Kyiv"), "ещё не было");

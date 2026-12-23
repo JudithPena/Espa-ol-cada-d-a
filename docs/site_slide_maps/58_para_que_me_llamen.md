@@ -264,7 +264,7 @@
 | 16 | C: выбор | ¿Qué hay que mandar? → Una carta con una historia. | `anuncio_clip` |
 | 17 | C: выбор | ¿Qué puede ser un problema para Tom? → El animal que lleva en el traje. | `anuncio_clip` |
 | 18 | I: ввод | Он работает в страховой компании. Trabaja en una ___ de seg… → compañía | — |
-| 19 | I: ввод | Мой отдел на третьем этаже. Mi ___ está en la tercera plant… → departamento | — |
+| 19 | I: ввод | Мой отдел на четвёртом этаже. Mi ___ está en la tercera pla… → departamento | — |
 | 20 | I: ввод | Завтра нерабочий день. Mañana no es ___. → laborable | — |
 | 21 | B: сборка | Venden artículos de oficina. | — |
 | 22 | B: сборка | Colabora con una revista. | — |
@@ -639,7 +639,7 @@
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | I: ввод | Tengo un coche que (gastar) ___ poco. → gasta | — |
+| 1 | I: ввод | Tengo un amigo que (vivir) ___ en Lisboa. → vive | — |
 | 2 | I: ввод | Aquí no hay nada que me (interesar) ___. → interese | — |
 | 3 | C: выбор | ¿Cuándo ___ a Madrid? (ты) → llegarás | — |
 | 4 | C: выбор | Ahorro para ___ una casa. → comprar | — |

@@ -172,9 +172,10 @@ lessons:
             - ["lo + adjetivo o «bien, mal, tarde…» + que", "**¡Lo** mal **que** canta! **¡Lo** altos **que** son!"]
             - ["cómo + verbo", "**¡Cómo** llueve!"]
             - ["vaya + sustantivo", "**¡Vaya** noche!"]
+            - ["preposición + quién, qué, dónde…", "**¡Por dónde** nos llevan!"]
       - more:
           title: "По-русски"
-          text: "Главного глагола нет: _¡El frío que hacía!_ — «Какой же был холод!». Перед прилагательным и наречием всегда _lo_, даже во множественном: _lo altos que son_. _¡Vaya casa!_ — и восторг, и ужас: решает интонация."
+          text: "Главного глагола нет: _¡El frío que hacía!_ — «Какой же был холод!». Перед прилагательным и наречием всегда _lo_, даже во множественном: _lo altos que son_. _¡Vaya casa!_ — и восторг, и ужас: решает интонация. Предлог всегда стоит первым: _¡Por dónde nos llevan!_ — «Ну и дорогой же нас ведут!»."
       - choose:
           title: "Elige lo que falta"
           skill: exclamar_b2
@@ -203,6 +204,12 @@ lessons:
             - q: "¡___ amables que son los del banco cuando el dinero es tuyo!"
               options: "Lo | Los | Las"
               explain: "Lo no cambia: lo amables que son."
+            - q: "¡___ nos lleva este taxista! Eso ya no es una carretera, es un huerto."
+              options: "Por dónde | Dónde por | El dónde"
+              explain: "Primero la preposición: por dónde."
+            - q: "¡___ gente te juntas! Uno canta, otro llora y el tercero es tu primo."
+              options: "Con qué | Qué con | La con"
+              explain: "Juntarse con → ¡con qué gente!"
       - write:
           title: "De la frase a la exclamación"
           skill: exclamar_b2
@@ -265,6 +272,12 @@ lessons:
               noaudio:
                 q: "¿Qué significa «¡El hambre que tenía aquel perro!»?"
                 options: "До чего же голодный был тот пёс! | Пёс не был голоден. | Тот пёс съел мой ужин."
+            - say: "¡Por dónde nos llevan!"
+              options: "Ну и дорогой же нас ведут! | Нас привезли домой. | Нас никуда не ведут."
+              explain: "¡Por dónde nos llevan! — Ну и дорогой же нас ведут!"
+              noaudio:
+                q: "¿Qué significa «¡Por dónde nos llevan!»?"
+                options: "Ну и дорогой же нас ведут! | Нас привезли домой. | Нас никуда не ведут."
       - compose:
           title: "Acabas de entrar"
           skill: exclamar_b2
@@ -2153,7 +2166,7 @@ lessons:
                 - label: gracias
                   re: "\\bgracias\\b"
               sample: "Estimado vecino: Entiendo que tiene un concierto en agosto y reconozco que mejora cada día. Pero trabajo de noche y a las siete acabo de acostarme. ¿Podría ensayar a partir de las doce? Mi cama está justo al otro lado de la pared, y ya nos sabemos el programa los dos. Muchas gracias. La del tercero."
-              sample_ru: "Уважаемый сосед! Понимаю, что у вас в августе концерт, и признаю, что с каждым днём вы играете лучше. Но я работаю по ночам и в семь только ложусь. Не могли бы вы репетировать после двенадцати? Моя кровать стоит прямо за стеной, и мы обе уже знаем программу наизусть. Большое спасибо. Соседка с третьего."
+              sample_ru: "Уважаемый сосед! Понимаю, что у вас в августе концерт, и признаю, что с каждым днём вы играете лучше. Но я работаю по ночам и в семь только ложусь. Не могли бы вы репетировать после двенадцати? Моя кровать стоит прямо за стеной, и мы обе уже знаем программу наизусть. Большое спасибо. Соседка с четвёртого."
       - recap:
           phrase: "La que le haya dado más miedo."
 
@@ -2941,11 +2954,13 @@ lessons:
       - usa
       - las
       - "hacía"
+      - tengo
       - "tenía"
       - un
       - tiene
       - como
       - justo
+      - solo
       - estaba
       - "solución"
       - puesto
@@ -2998,6 +3013,7 @@ lessons:
       - fila
       - id
       - va
+      - hermanos
       - once
       - clases
       - cosa
@@ -3026,7 +3042,7 @@ lessons:
           title: "Todo junto"
           rows:
             - ["cuánto", "¡**Qué de** gente! ¡**La de** vasos **que** hay!"]
-            - ["cómo", "¡**Lo** mal **que** canta! ¡**El** frío **que** hacía!"]
+            - ["cómo", "¡**Lo** mal **que** canta! ¡**El** frío **que** hacía! ¡**Por dónde** nos llevan!"]
             - ["sorpresa y pena", "¿**Cómo es que** no bajas? ¡**Con lo que** te gusta!"]
             - ["es evidente", "¿Quién **va a ser**?"]
             - ["más fuerte", "**mogollón de** gente, **super**caro, canta **de miedo**"]
@@ -3063,6 +3079,9 @@ lessons:
             - q: "¡___ sed que tenía! Se bebió el agua de las flores."
               a: "La | Qué"
               explain: "La sed → la."
+            - q: "¡___ quién se lo cuentas! Yo tengo tres hermanos y un solo baño."
+              a: "A"
+              explain: "Contar algo a alguien → ¡a quién se lo cuentas! Lo sé muy bien."
             - q: "La cola era (largo, con -ísimo) ___: el último era yo, y también el primero de mañana."
               a: "larguísima"
               explain: "Larga → larguísima."
@@ -3411,9 +3430,9 @@ lessons:
                 - label: "sin jerga"
                   re: "^(?!.*\\b(mogollon|peña|flip\\w+|chorrada\\w*|birra\\w*|bocata\\w*|tio|tia|de miedo|de muerte)\\b)"
               sample: "Queridos vecinos: El sábado celebramos una fiesta en el cuarto y la música duró demasiado. Les pedimos perdón, sobre todo a doña Nerea, que se levanta a las seis. A partir de ahora, después de las once hablaremos en voz baja y bailaremos sin zapatos. El domingo por la tarde hacemos un bizcocho enorme. Están todos invitados, y traigan sus canciones."
-              sample_ru: "Дорогие соседи! В субботу мы устроили праздник на четвёртом этаже, и музыка играла слишком долго. Просим прощения, особенно у доньи Нереи, которая встаёт в шесть. С этого дня после одиннадцати говорим вполголоса и танцуем без обуви. В воскресенье днём печём огромный пирог. Приглашаем всех, приносите свои песни."
+              sample_ru: "Дорогие соседи! В субботу мы устроили праздник на пятом этаже, и музыка играла слишком долго. Просим прощения, особенно у доньи Нереи, которая встаёт в шесть. С этого дня после одиннадцати говорим вполголоса и танцуем без обуви. В воскресенье днём печём огромный пирог. Приглашаем всех, приносите свои песни."
               simple: "Queridos vecinos: El sábado por la noche hicimos una fiesta y hubo mucho ruido. Lo siento mucho. Era mi primera noche en la casa. No volverá a pasar: después de las once no pondremos música. Si oyen ruido, llamen a mi puerta. El domingo hay café para todos en el cuarto. Gracias y un saludo."
-              simple_ru: "Дорогие соседи! В субботу вечером мы устроили праздник, и было очень шумно. Мне очень жаль. Это была моя первая ночь в доме. Больше такого не будет: после одиннадцати музыку включать не станем. Если услышите шум, стучите ко мне. В воскресенье на четвёртом этаже кофе для всех. Спасибо, всего доброго."
+              simple_ru: "Дорогие соседи! В субботу вечером мы устроили праздник, и было очень шумно. Мне очень жаль. Это была моя первая ночь в доме. Больше такого не будет: после одиннадцати музыку включать не станем. Если услышите шум, стучите ко мне. В воскресенье на пятом этаже кофе для всех. Спасибо, всего доброго."
       - recap:
           phrase: "¿Cómo se llama esa canción?"
 
