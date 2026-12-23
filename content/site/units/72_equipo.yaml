@@ -280,7 +280,7 @@ lessons:
               sentences: 3
               checks:
                 - label: "me gustaría que / preferiría que + -ra"
-                  re: "\\b(gustaria|encantaria|preferiria|querria|agradeceria)( \\w+){0,2} que( \\w+){1,4}?(ra|ras|ramos|ran|rais)\\b"
+                  re: "\\b(gustaria|encantaria|preferiria|querria|agradeceria)( \\w+){0,2} que( \\w+){1,4}?(ra|ras|ramos|ran|rais|se|ses|semos|sen|seis)\\b"
                 - label: "dos o tres personas"
                   re: "\\b(vecin[oa]s?|jef[ea]|madre|padre|herman[oa]|hij[oa]s?|marido|mujer|abuel[oa]|suegr[oa]|tio|tia|prim[oa]|novi[oa]|compañer[oa])\\b.*\\b(vecin[oa]s?|jef[ea]|madre|padre|herman[oa]|hij[oa]s?|marido|mujer|abuel[oa]|suegr[oa]|tio|tia|prim[oa]|novi[oa]|compañer[oa])\\b"
                 - label: "un detalle"
@@ -797,7 +797,7 @@ lessons:
               sentences: 3
               checks:
                 - label: "sería mejor que / convendría que + -ra"
-                  re: "\\b(seria|estaria|convendria)( \\w+){0,2} que( \\w+){1,4}?(ra|ras|ramos|ran|rais)\\b"
+                  re: "\\b(seria|estaria|convendria)( \\w+){0,2} que( \\w+){1,4}?(ra|ras|ramos|ran|rais|se|ses|semos|sen|seis)\\b"
                 - label: "dos cosas de la entrevista"
                   re: "\\b(entrevist\\w+|pregunt\\w+|zapatos|camisa|corbata|puntual|llegar|llegaras|tarde|temprano|curriculum|sonri\\w+|telefono|movil|jef[ea]|sueldo|vacaciones|agua|cafe)\\b.*\\b(entrevist\\w+|pregunt\\w+|zapatos|camisa|corbata|puntual|llegar|llegaras|tarde|temprano|curriculum|sonri\\w+|telefono|movil|jef[ea]|sueldo|vacaciones|agua|cafe)\\b"
                 - label: "una frase contra los nervios"
@@ -1274,7 +1274,7 @@ lessons:
                 - label: "qué no sabes hacer"
                   re: "\\bno (se|puedo|entiendo|soy)\\b|\\btampoco\\b"
                 - label: "me gustaría que + -ra"
-                  re: "\\b(gustaria|encantaria|preferiria|querria)( \\w+){0,2} que( \\w+){1,4}?(ra|ras|ramos|ran|rais)\\b"
+                  re: "\\b(gustaria|encantaria|preferiria|querria)( \\w+){0,2} que( \\w+){1,4}?(ra|ras|ramos|ran|rais|se|ses|semos|sen|seis)\\b"
               sample: "Sé escuchar, conducir de noche y hacer café. No sé decir que no: por eso tengo tres gatos y dos trabajos. Me gustaría que alguien me enseñara. Si es posible, antes del cuarto gato."
               sample_ru: "Умею слушать, водить машину ночью и варить кофе. Не умею говорить «нет»: поэтому у меня три кота и две работы. Хотелось бы, чтобы меня кто-нибудь научил. По возможности до четвёртого кота."
       - recap:
@@ -2196,16 +2196,16 @@ lessons:
               a: bajar
               explain: "¿Te importaría + infinitivo → bajar."
             - q: "Espere fuera. → Le agradecería que ___ fuera."
-              a: esperara
+              a: "esperara | esperase"
               explain: "Agradecería que → esperara."
             - q: "Venid antes. → Nos gustaría que ___ antes."
-              a: vinierais
+              a: "vinierais | vinieseis"
               explain: "Vosotros → vinierais."
             - q: "Dígame su nombre. → ¿Le importaría ___ su nombre?"
               a: decirme
               explain: "¿Le importaría + infinitivo → decirme."
             - q: "No me llames a estas horas. → Preferiría que no me ___ a estas horas."
-              a: llamaras
+              a: "llamaras | llamases"
               explain: "Preferiría que → llamaras."
       - sort:
           title: "¿Amable o enfadado?"
@@ -2257,7 +2257,7 @@ lessons:
                 - label: "el problema"
                   re: "\\b(obras?|domingos?|ruido|dormir|paredes|martillo|musica|pared|descansar)\\b"
                 - label: "-ra después de «que»"
-                  re: "\\b(gustaria|encantaria|preferiria|agradeceria|mejor)( \\w+){0,2} que( \\w+){1,5}?(ra|ras|ramos|ran|rais)\\b"
+                  re: "\\b(gustaria|encantaria|preferiria|agradeceria|mejor)( \\w+){0,2} que( \\w+){1,5}?(ra|ras|ramos|ran|rais|se|ses|semos|sen|seis)\\b"
               sample: "Primera: «Hola, vecino. ¿Le importaría no hacer obras los domingos? Tenemos un bebé. Gracias». Segunda: «Estimado señor: le agradecería que descansara los domingos. El bebé ya sabe decir dos palabras: mamá y martillo»."
               sample_ru: "Первая: «Здравствуйте, сосед. Не могли бы вы не делать ремонт по воскресеньям? У нас малыш. Спасибо». Вторая: «Уважаемый сеньор! Буду признателен, если по воскресеньям вы будете отдыхать. Малыш уже умеет говорить два слова: „мама“ и „молоток“»."
       - recap:
@@ -2410,10 +2410,10 @@ lessons:
           format: "una palabra"
           items:
             - q: "El candidato no quería que lo (contratar, ellos) ___ por pena."
-              a: contrataran
+              a: "contrataran | contratasen"
               explain: "No quería que → contrataran."
             - q: "A la autora le gustaría que alguien le (presentar) ___ a esa persona perfecta."
-              a: presentara
+              a: "presentara | presentase"
               explain: "Le gustaría que → presentara."
       - write:
           title: "¿Qué palabra del texto falta?"
@@ -2776,13 +2776,13 @@ lessons:
           format: "una palabra"
           items:
             - q: "Me gustaría que me (dar, ustedes) ___ una oportunidad."
-              a: dieran
+              a: "dieran | diesen"
               explain: "Me gustaría que → dieran."
             - q: "Le agradecería que me (contestar) ___ antes del lunes."
-              a: contestara
+              a: "contestara | contestase"
               explain: "Agradecería que → contestara."
             - q: "Sería mejor que nos (conocer, nosotros) ___ en persona."
-              a: "conociéramos"
+              a: "conociéramos | conociésemos"
               explain: "Sería mejor que → conociéramos."
       - text:
           id: borrador_72
@@ -2859,10 +2859,10 @@ lessons:
           format: "una palabra"
           items:
             - q: "Me encantaría que mi carta no (acabar) ___ en un cajón."
-              a: acabara
+              a: "acabara | acabase"
               explain: "Me encantaría que → acabara."
             - q: "Sería mejor que me (llamar, ustedes) ___ por la tarde."
-              a: llamaran
+              a: "llamaran | llamasen"
               explain: "Sería mejor que → llamaran."
       - compose:
           title: "Solicitud de trabajo"
@@ -2885,7 +2885,7 @@ lessons:
                 - label: "lo que no sabes"
                   re: "\\b(no se|no hablo|no tengo|nunca he|me cuesta|todavia no|no he)\\b"
                 - label: "me gustaría que / agradecería que + -ra"
-                  re: "\\b(gustaria|encantaria|preferiria|agradeceria|querria|mejor|convendria)( \\w+){0,2} que( \\w+){1,4}?(ra|ras|ramos|ran|rais)\\b"
+                  re: "\\b(gustaria|encantaria|preferiria|agradeceria|querria|mejor|convendria)( \\w+){0,2} que( \\w+){1,4}?(ra|ras|ramos|ran|rais|se|ses|semos|sen|seis)\\b"
                 - label: disponibilidad
                   re: "\\b(disponib\\w+|empezar|a partir de|lunes|mañanas|tardes|fines de semana|cuando quieran?|desde)\\b"
                 - label: despedida
@@ -3135,13 +3135,13 @@ lessons:
           format: "una palabra"
           items:
             - q: "Preferiría que no (abrir, ustedes) ___ mis cartas. (Valeria)"
-              a: abrieran
+              a: "abrieran | abriesen"
               explain: "Preferiría que → abrieran."
             - q: "Sería mejor que el teléfono lo (coger) ___ yo. (Pilar)"
-              a: cogiera
+              a: "cogiera | cogiese"
               explain: "Sería mejor que → cogiera."
             - q: "Nos gustaría que (haber) ___ calefacción. (Todos)"
-              a: hubiera
+              a: "hubiera | hubiese"
               explain: "Nos gustaría que → hubiera."
             - q: "Me gustaría (dormir, yo) ___ una noche entera. (Nuria)"
               a: dormir
@@ -3150,10 +3150,10 @@ lessons:
           title: "De directo a suave"
           skill: suavizar_b2
           rule: resumen_72
-          format: "dos palabras"
+          format: "tres palabras"
           items:
             - q: "Quiero que te quedes. → Me encantaría ___."
-              a: "que te quedaras > dos"
+              a: "que te quedaras | que te quedases"
               explain: "Me encantaría que → quedaras."
       - choose:
           title: "Escucha y elige la traducción"
@@ -3369,7 +3369,7 @@ lessons:
                 sample_ru: "Для этой работы нужно немного владеть компьютером. Хорошо бы вам пройти курсы. Первую неделю я бы вам помогла."
             - say: "No tengo inconveniente. ¿Me permite decirle algo? | Не возражаю. Можно я вам кое-что скажу?"
               task: "Dile que sí, con mucha educación: «Me gustaría que me lo…» (decir)"
-              write: "Me gustaría que me lo dijera"
+              write: "Me gustaría que me lo dijera | Me gustaría que me lo dijese"
               format: "me gustaría que + decir (usted)"
               mistakes:
                 diga: "Después de _me gustaría que_: **dijera**."
@@ -3405,7 +3405,7 @@ lessons:
                 - label: "qué hizo"
                   re: "\\b(contesto|ha contestado|telefono|llamadas?|reservas?|sono)\\b"
                 - label: "sería mejor que / me gustaría que + -ra"
-                  re: "\\b(seria|estaria|convendria|gustaria|preferiria|encantaria)( \\w+){0,3} que( \\w+){1,4}?(ra|ras|ramos|ran)\\b"
+                  re: "\\b(seria|estaria|convendria|gustaria|preferiria|encantaria)( \\w+){0,3} que( \\w+){1,4}?(ra|ras|ramos|ran|se|ses|semos|sen|seis)\\b"
               sample: "Sofía: el candidato se llama Rubén, ha sido taxista y no sabe nada de ordenadores. No tiene ninguna experiencia en hoteles. Pero mientras esperaba, contestó al teléfono y te consiguió dos reservas para el sábado. Le he dado el puesto. Sería mejor que te curaras antes del viernes: él ya ha empezado y pregunta dónde están las toallas."
               sample_ru: "София, кандидата зовут Рубен, он был таксистом и ничего не смыслит в компьютерах. Опыта работы в отелях никакого. Зато, пока ждал, он отвечал на звонки и добыл тебе две брони на субботу. Я отдала ему место. Лучше бы тебе поправиться до пятницы: он уже приступил и спрашивает, где полотенца."
       - recap:
@@ -3479,6 +3479,7 @@ lessons:
       - ir
       - vamos
       - estuvieras
+      - estuvieses
       - tuviesen
     blocks:
       - "Dieciséis tareas. No hace falta que sepa de todo: en la línea «no sé» también se puede escribir la verdad."
@@ -3527,11 +3528,11 @@ lessons:
           format: "una palabra"
           items:
             - q: "Me encantaría que (estar, tú) ___ aquí."
-              a: estuvieras
+              a: "estuvieras | estuvieses"
               explain: "Me encantaría que → estuvieras."
               skill: gustaria_que_b2
             - q: "Convendría que alguien (hablar) ___ con él."
-              a: hablara
+              a: "hablara | hablase"
               explain: "Convendría que → hablara."
               skill: seria_mejor_b2
             - q: "Con -ra: «que ellos tuviesen» → «que ellos ___»."
@@ -3539,7 +3540,7 @@ lessons:
               explain: "Tuviesen → tuvieran."
               skill: formas_se_b2
             - q: "Le agradecería que me (devolver) ___ la llave. (usted)"
-              a: devolviera
+              a: "devolviera | devolviese"
               explain: "Agradecería que → devolviera."
               skill: suavizar_b2
       - write:

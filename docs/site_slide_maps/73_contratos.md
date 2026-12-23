@@ -352,7 +352,7 @@
 | 8 | C: выбор | En caso de que ___ el ascensor, suba andando. → se pare | — |
 | 9 | C: выбор | En caso de ___, no use el ascensor. → fuego | — |
 | 10 | C: выбор | Siempre que ___ a verte, me pones sopa. (cada domingo) → voy | — |
-| 11 | C: выбор | Voy a verte siempre que no me ___ sopa. → pongas | — |
+| 11 | C: выбор | Voy a verte siempre que no me ___ sopa. (condición) → pongas | — |
 | 12 | I: ввод | En caso de que (perder, usted) ___ la llave, avise en recep… → pierda | — |
 | 13 | I: ввод | En el caso de que no (haber) ___ pan, comemos sardinas. → haya | — |
 | 14 | I: ввод | Siempre que (sonar) ___ el teléfono, Pilar se pone de pie. … → suena | — |
@@ -448,7 +448,7 @@
 |---|---|---|---|
 | 1 | T: text + table | Teresa corrige con lápiz rojo: Daryna ha escrito «contratos basuras» y Mateo, «los sofá c… | — |
 | 2 | T: table + more | Solo cambia la primera | — |
-| 3 | T: note + more | También verás horas extras, palabras claves, fechas límites: las dos formas son correctas… | — |
+| 3 | T: note + more | Con extra hay dos formas: horas extra y horas extras. Las dos son correctas; la Academia … | — |
 | 4 | M: пары | Une las dos partes: 4 пар (una paga — extra (en Navidad)…) | — |
 | 5 | C: выбор | Este mes he hecho diez ___. → horas extra | — |
 | 6 | C: выбор | En el texto hay cinco ___. → palabras clave | — |
@@ -485,8 +485,8 @@
 | 7 | I: ввод | Sara trabajó gratis, por ___ al arte. → amor | — |
 | 8 | I: ввод | Rocío no tenía contrato: le pagaban en ___. → negro | — |
 | 9 | I: ввод | El primer día de lluvia volvió a casa sin cobrar un ___. → duro | — |
-| 10 | I: ввод | La madre de Emilio le dio la moneda con tal de que no la (g… → gastara | — |
-| 11 | I: ввод | Andrés no hablaba con nadie, a menos que lo (abrazar, ellos… → abrazaran | — |
+| 10 | I: ввод | Rocío vendía helados todos los días, salvo que (llover) ___. → lloviera | — |
+| 11 | I: ввод | Andrés repartía publicidad en agosto, a menos que se (desma… → desmayara | — |
 | 12 | B: сборка | Trabajaría de pollo con tal de que me pagaran. | — |
 | 13 | O: письмо по признакам | Escribe tu respuesta: tu primer trabajo (o el de alguien de…; образец: Cuidaba el gato de una vecina, con doce… | — |
 | 14 | F: мастер фраз | Los pollos no hablan. | — |
@@ -644,7 +644,7 @@
 | 3 | C~: выбор на слух | на слух «No salgo a menos que deje de llover.» → Я не выйду, если только не кончится дож… | — |
 | 4 | C~: выбор на слух | на слух «En caso de que llame Teresa, estoy en l…» → Если позвонит Тереса, я на кухне. | — |
 | 5 | C~: выбор на слух | на слух «Le deben tres pagas extra.» → Ему должны три дополнительные зарплаты. | — |
-| 6 | I: ввод | Acepto siempre que el contrato (ser) ___ fijo. → sea | — |
+| 6 | I: ввод | Acepto siempre que el contrato (ser) ___ fijo. (condición) → sea | — |
 | 7 | I: ввод | Llegaremos a las diez, salvo que (nevar) ___. → nieve | — |
 | 8 | I: ввод | En caso de que (querer, usted) ___ cambiarlo, avise. → quiera | — |
 | 9 | I: ввод | Siempre que (venir, él) ___ a casa, trae flores. (cada vez) → viene | — |
@@ -674,7 +674,7 @@
 | 5 | C~: выбор на слух | на слух «Me alegro de que hayas venido.» → Я рад, что ты пришёл. | — |
 | 6 | C~: выбор на слух | на слух «Se nos olvidó cerrar la puerta.» → Мы забыли закрыть дверь. | — |
 | 7 | C~: выбор на слух | на слух «Buscaba a alguien que hablara ruso.» → Я искал кого-нибудь, кто говорит по-рус… | — |
-| 8 | I: ввод | dos palabras: Es una pena que ayer no (venir, tú) ___. → hayas venido | — |
+| 8 | I: ввод | dos palabras: Es una pena que todavía no (llegar, ellos) __… → hayan llegado | — |
 | 9 | I: ввод | una palabra: Por mucho que (insistir, tú) ___ mañana, no vo… → insistas | — |
 | 10 | I: ввод | una palabra: Mi abuelo quería que yo (ser) ___ médico. → fuera | — |
 | 11 | I: ввод | una palabra: Me gustaría que me (escuchar, tú) ___. → escucharas | — |

@@ -772,7 +772,7 @@ lessons:
               sentences: 3
               checks:
                 - label: "quería que / esperaba que + -ra"
-                  re: "\\b(queria|querian|esperaba|esperaban|pedia|pedian|pidio|pidieron|soñaba|soñaban|decia|decian)( \\w+){0,2} que( \\w+){1,3}? ?\\w*(ra|ras|ramos|ran|rais)\\b"
+                  re: "\\b(queria|querian|esperaba|esperaban|pedia|pedian|pidio|pidieron|soñaba|soñaban|decia|decian)( \\w+){0,2} que( \\w+){0,3}? ?\\w+(ra|ras|ramos|ran|rais|se|ses|semos|sen|seis)\\b"
                 - label: "quién"
                   re: "\\b(madre|padre|padres|maestr[oa]s?|profesor\\w*|jef[ea]|abuel[oa]s?|tia|tio|herman[oa]s?|familia)\\b"
                 - label: "qué pasó"
@@ -1545,7 +1545,7 @@ lessons:
               sentences: 3
               checks:
                 - label: "buscaba / quería … que + -ra"
-                  re: "\\b(buscaba|buscabamos|queria|queriamos|necesitaba|necesitabamos|soñaba)\\b.{1,40}\\b(que|donde)\\b( \\w+){0,3} \\w+(ra|ramos|ran)\\b"
+                  re: "\\b(buscaba|buscabamos|queria|queriamos|necesitaba|necesitabamos|soñaba)\\b.{1,40}\\b(que|donde)\\b( \\w+){0,3} \\w+(ra|ramos|ran|se|ses|semos|sen|seis)\\b"
                 - label: "qué encontraste"
                   re: "\\b(encontr\\w+|al final|ahora|pero|vivo|compr\\w+|alquil\\w+)\\b"
                 - label: "cómo es lo que encontraste"
@@ -2698,7 +2698,7 @@ lessons:
                 - label: "una costumbre"
                   re: "\\b(siempre|nunca|cada|todos los|todas las|los (lunes|martes|miercoles|jueves|viernes|sabados|domingos)|por la (mañana|noche|tarde))\\b"
                 - label: "algo que quería, con -ra"
-                  re: "\\b(queria|pedia|pidio|decia|dijo|esperaba|no dejaba|preferia)( \\w+){0,2} que( \\w+){1,4}?(ra|ras|ramos|ran)\\b"
+                  re: "\\b(queria|pedia|pidio|decia|dijo|esperaba|no dejaba|preferia)( \\w+){0,2} que( \\w+){1,4}?(ra|ras|ramos|ran|se|ses|semos|sen|seis)\\b"
                 - label: "al menos una escena con verbo"
                   re: "\\b\\w+(aba|ia|aban|ian|o|a)\\b"
               sample: "Mi abuela tiene el pelo blanco y las manos siempre calientes. Contesta al teléfono de pie, como en la oficina. Todas las noches pone un plato de más, por si viene alguien. Cuando yo era pequeño, no quería que le dijera «gracias». Decía que las gracias no se comen."
@@ -2755,7 +2755,7 @@ lessons:
                 - label: "una costumbre"
                   re: "\\b(siempre|nunca|cada|todos los|todas las|los (lunes|martes|miercoles|jueves|viernes|sabados|domingos)|solia)\\b"
                 - label: "quería que / no quería que + -ra"
-                  re: "\\b(queria|pedia|pidio|decia|dijo|esperaba|dejaba|preferia|creia)( \\w+){0,3} que( \\w+){1,4}?(ra|ras|ramos|ran)\\b"
+                  re: "\\b(queria|pedia|pidio|decia|dijo|esperaba|dejaba|preferia|creia)( \\w+){0,3} que( \\w+){1,4}?(ra|ras|ramos|ran|se|ses|semos|sen|seis)\\b"
                 - label: "dos versiones"
                   re: "\\b(segun|dicen|dice que|cuentan|en cambio|pero mi|otros|unos)\\b"
                 - label: "lo que crees tú"
@@ -3272,7 +3272,7 @@ lessons:
               sentences: 4
               checks:
                 - label: "a quién buscabas, con -ra"
-                  re: "\\b(buscaba|esperaba|queria|creia)\\b.{1,45}(ra|ran)\\b"
+                  re: "\\b(buscaba|esperaba|queria|creia)\\b.{1,45}\\w(ra|ran|se|ses|semos|sen|seis)\\b"
                 - label: "qué pasó"
                   re: "\\b(dos|gemelas|hermanas|confund\\w+|equivoqu\\w+|equivocado|perdon)\\b"
                 - label: "en qué se distinguen"

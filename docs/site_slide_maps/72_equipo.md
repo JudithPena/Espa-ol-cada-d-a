@@ -642,7 +642,7 @@
 | 7 | I: ввод | Sería mejor que el teléfono lo (coger) ___ yo. (Pilar) → cogiera | — |
 | 8 | I: ввод | Nos gustaría que (haber) ___ calefacción. (Todos) → hubiera | — |
 | 9 | I: ввод | Me gustaría (dormir, yo) ___ una noche entera. (Nuria) → dormir | — |
-| 10 | I: ввод | Quiero que te quedes. → Me encantaría ___. → que te quedaras > dos | — |
+| 10 | I: ввод | Quiero que te quedes. → Me encantaría ___. → que te quedaras | — |
 | 11 | C~: выбор на слух | на слух «Me gustaría que no lo supiera nadie.» → Мне бы хотелось, чтобы об этом никто не… | — |
 | 12 | C~: выбор на слух | на слух «Sería mejor que fuéramos los dos.» → Лучше бы нам пойти вдвоём. | — |
 | 13 | B: сборка | Sería una pena que nadie bailara en ese pasillo. | — |

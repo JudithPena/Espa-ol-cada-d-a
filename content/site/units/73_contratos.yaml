@@ -212,7 +212,7 @@ lessons:
               a: tengan
               explain: "A condición de que → tengan."
             - q: "Firmó con tal de que no (tocar, ellos) ___ su horno."
-              a: tocaran
+              a: "tocaran | tocasen"
               explain: "En pasado → tocaran."
               mistakes:
                 toquen: "«Firmó» es pasado: **tocaran**."
@@ -839,7 +839,7 @@ lessons:
       - dialogue:
           id: valeria_73
           lines:
-            - "Nuria: Período de prueba: dos meses. | Испытательный срок — два месяца."
+            - "Nuria: Período de prueba: un mes. | Испытательный срок — месяц."
             - "Valeria: ¿Quién prueba a quién? | Кто кого испытывает?"
             - "Nuria: Los dos a los dos. | Оба обоих."
             - "Valeria: ¿Horario flexible? | График гибкий?"
@@ -859,7 +859,7 @@ lessons:
           items:
             - q: "¿Qué quiere decir Nuria con «los dos a los dos»?"
               options: "La empresa y la trabajadora se prueban. | Hay dos jefes. | Hay que hacer dos pruebas."
-              explain: "En dos meses decide Nuria, pero también Valeria."
+              explain: "En un mes decide Nuria, pero también Valeria."
             - q: "¿Por qué no hay trabajo desde casa?"
               options: "Una recepción no se puede llevar a casa. | Valeria no tiene internet. | A Teresa no le gusta."
               explain: "«El hotel no cabe en su casa»."
@@ -1601,7 +1601,7 @@ lessons:
             - q: "Siempre que ___ a verte, me pones sopa. (cada domingo)"
               options: "voy | vaya | fuera"
               explain: "Cada vez → voy."
-            - q: "Voy a verte siempre que no me ___ sopa."
+            - q: "Voy a verte siempre que no me ___ sopa. (condición)"
               options: "pongas | pones | pondrás"
               explain: "Condición → pongas."
       - write:
@@ -1981,14 +1981,14 @@ lessons:
             - ["un sofá cama", "dos sof**ás** cama"]
       - more:
           title: "По-русски"
-          text: "Второе слово работает как прилагательное, но не меняется ни по роду, ни по числу: _las horas extra, los contratos basura_."
+          text: "Второе слово поясняет первое, поэтому во множественном числе меняется только первое: _los sofás cama, los contratos basura_."
       - note:
           id: extras_solo
           slide: new
-          text: "También verás _horas **extras**, palabras **claves**, fechas **límites**_: las dos formas son correctas, y la Academia prefiere _horas extras_. Pero en _sofás cama_ y _contratos basura_ cambia solo la primera."
+          text: "Con **extra** hay dos formas: _horas **extra**_ y _horas **extras**_. Las dos son correctas; la Academia prefiere la segunda, y en este curso verás la corta. Pero en _sofás cama_ y _contratos basura_ cambia solo la primera."
       - more:
           title: "По-русски"
-          text: "Встретятся и _horas extras, palabras claves, fechas límites_: правильны оба варианта, а Академия даже предпочитает _horas extras_. Но в _sofás cama_ и _contratos basura_ меняется только первое слово."
+          text: "У слова _extra_ две формы: _horas extra_ и _horas extras_. Верны обе; Академия предпочитает вторую, а в курсе вам встретится короткая. Но в _sofás cama_ и _contratos basura_ меняется только первое слово."
       - match:
           title: "Une las dos partes"
           skill: horas_extra_b2
@@ -2016,16 +2016,16 @@ lessons:
           items:
             - q: "una paga extra → dos ___"
               a: "pagas extra | pagas extras"
-              explain: "Pagas cambia; extra puede no cambiar."
+              explain: "Cambia la primera: pagas."
             - q: "una fecha límite → dos ___"
               a: "fechas límite | fechas límites"
-              explain: "Fechas cambia; límite puede no cambiar."
+              explain: "Cambia la primera: fechas."
             - q: "un sofá cama → dos ___"
               a: "sofás cama"
               explain: "Sofás cambia; cama, no."
             - q: "una palabra clave → dos ___"
               a: "palabras clave | palabras claves"
-              explain: "Palabras cambia; clave puede no cambiar."
+              explain: "Cambia la primera: palabras."
       - write:
           title: "Completa el contrato"
           skill: horas_extra_b2
@@ -2130,7 +2130,9 @@ lessons:
       - "está"
       - "repartía"
       - derretido
+      - desmayar
       - desmayara
+      - desmayase
     blocks:
       - "Mateo ha preguntado en un foro: «Empiezo a trabajar el sábado. ¿Cuál fue vuestro primer trabajo?». Le han contestado cuatro personas."
       - table:
@@ -2205,18 +2207,18 @@ lessons:
               a: duro
               explain: "Sin cobrar un duro."
       - write:
-          title: "¿Qué condición?"
+          title: "¿Salvo cuándo?"
           free: true
-          skill: [con_tal_b2, a_menos_b2]
+          skill: a_menos_b2
           rule: none
           format: "una palabra"
           items:
-            - q: "La madre de Emilio le dio la moneda con tal de que no la (gastar, él) ___ en tonterías."
-              a: gastara
-              explain: "En pasado → gastara."
-            - q: "Andrés no hablaba con nadie, a menos que lo (abrazar, ellos) ___."
-              a: abrazaran
-              explain: "En pasado → abrazaran."
+            - q: "Rocío vendía helados todos los días, salvo que (llover) ___."
+              a: "lloviera | lloviese"
+              explain: "En pasado → lloviera."
+            - q: "Andrés repartía publicidad en agosto, a menos que se (desmayar, él) ___."
+              a: "desmayara | desmayase"
+              explain: "En pasado → desmayara."
       - build:
           title: "Ordena la frase"
           free: true
@@ -3320,7 +3322,7 @@ lessons:
           rule: none
           format: "una palabra"
           items:
-            - q: "Acepto siempre que el contrato (ser) ___ fijo."
+            - q: "Acepto siempre que el contrato (ser) ___ fijo. (condición)"
               a: sea
               explain: "Siempre que → sea."
               skill: con_tal_b2
@@ -3343,7 +3345,7 @@ lessons:
           items:
             - q: "dos palabras: una hora extra → muchas ___"
               a: "horas extra | horas extras"
-              explain: "Horas cambia; extra puede no cambiar."
+              explain: "Cambia la primera: horas."
               skill: horas_extra_b2
             - q: "una palabra: el sueldo antes de los impuestos es el sueldo ___"
               a: bruto
@@ -3393,6 +3395,7 @@ lessons:
       - a
       - de
       - con
+      - hasta
       - barato
       - los
       - sorpresa
@@ -3439,6 +3442,7 @@ lessons:
       - "traducción"
       - siete
       - una
+      - fuese
       - fuera
       - sea
       - "sería"
@@ -3531,20 +3535,20 @@ lessons:
           rule: none
           format: "una frase en español"
           items:
-            - q: "dos palabras: Es una pena que ayer no (venir, tú) ___."
-              a: "hayas venido"
-              explain: "Ya ha pasado → hayas venido."
+            - q: "dos palabras: Es una pena que todavía no (llegar, ellos) ___."
+              a: "hayan llegado"
+              explain: "Hasta ahora, no → hayan llegado."
               skill: haya_b2
             - q: "una palabra: Por mucho que (insistir, tú) ___ mañana, no voy a firmar."
               a: insistas
               explain: "Mañana, no lo sabemos → insistas."
               skill: por_mucho_b2
             - q: "una palabra: Mi abuelo quería que yo (ser) ___ médico."
-              a: fuera
+              a: "fuera | fuese"
               explain: "Quería que → fuera."
               skill: queria_que_b2
             - q: "una palabra: Me gustaría que me (escuchar, tú) ___."
-              a: escucharas
+              a: "escucharas | escuchases"
               explain: "Me gustaría que → escucharas."
               skill: gustaria_que_b2
             - q: "una palabra: Iré siempre que me (invitar, ellos) ___."

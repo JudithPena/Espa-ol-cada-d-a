@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import hashlib
+import functools
 import json
 import random
 import re
@@ -434,6 +435,11 @@ class Draft:
         d["pairs" if kind == "match" else "groups" if kind == "sort" else "items"] = items
         L.blocks.append({kind: d})
 
+    def se_known(self, L) -> bool:
+        """Ученик уже встретил формы на -se: до их урока слово в ключе было бы незнакомым, а в самом уроке из -se делают -ra."""
+        n = int(self.unit["number"])
+        return n > SE_FORMS_FROM or n == SE_FORMS_FROM and any(x.id == "formas_se" for x in self.lessons if x is not L)
+
     def block(self, L: Lesson, head: str, body: list[str]):
         word, _, rest = head.partition(" ")
         p = split(rest, " | ") if rest else []
@@ -543,7 +549,9 @@ class Draft:
                         it["noaudio"]["a"] += f" | {f[4]}"
                     items.append(it)
                     continue
-                it = {"q": f[0], "a": f[1]}
+                if ">" in f[1]:
+                    sys.exit(f"{L.id}: в ответе знак «>»: {b}")
+                it = {"q": f[0], "a": with_se(f[0], f[1]) if self.se_known(L) else f[1]}
                 if len(f) > 2 and f[2]:
                     it["explain"] = f[2]
                 if len(f) > 3 and f[3]:
@@ -594,7 +602,7 @@ class Draft:
                         if len(f) > 2 and f[2]:
                             t["extra"] = split(f[2], ",")
                     elif k == "w":
-                        t["task"] = first; t["write"] = f[1]; t["format"] = f[2] if len(f) > 2 and f[2] else TEXTS["reply"]
+                        t["task"] = first; t["write"] = with_se(first, f[1]) if self.se_known(L) else f[1]; t["format"] = f[2] if len(f) > 2 and f[2] else TEXTS["reply"]
                         if len(f) > 3 and f[3]:
                             t["mistakes"] = mistakes(f[3])
                         if len(f) > 4 and f[4]:
@@ -797,6 +805,35 @@ def _verb_forms(es: str, number: int) -> list[str]:
     known = {f for f in FEATURES if number >= later.get(f, 0)}
     item = parse_vocab(f"{word} — глагол", "глоссарий")
     return sorted(generated_forms(item, known) | {word, morph.split_verb(word)[0]})
+
+
+@functools.lru_cache(maxsize=1)
+def _se_twins() -> dict[str, str]:
+    """hubiera → hubiese: пары форм всех глаголов курса."""
+    verbs = _verbs_before(1000) | {"dormir", "ser", "ir", "haber"}
+    out: dict[str, str] = {}
+    for v in verbs:
+        out.update(zip(morph.imperfect_subjunctive(v), morph.imperfect_subjunctive_se(v)))
+    return out
+
+
+def with_se(question: str, answer: str) -> str:
+    """Рядом с ответом на -ra принимается тот же ответ на -se: «vinieras | vinieses» — обе формы верны.
+    Только после que («Quisiera hablar» форму на -se не допускает) и не там, где просят именно -ra."""
+    if "-ra" in question or not answer:
+        return answer
+    alts, pairs = split(answer, "|"), dict(_se_twins())
+    for v in filter(morph.is_verb, re.findall(r"\((\w+)", question)):      # глагол из скобок может быть и не из карточек
+        pairs.update(zip(morph.imperfect_subjunctive(v), morph.imperfect_subjunctive_se(v)))
+    for a in list(alts):
+        whole = question.split("→")[-1].replace("___", a) if "___" in question else a
+        for w in re.findall(r"\w+", a):
+            twin = pairs.get(w)
+            if twin and re.search(rf"\bque\b[^.?!]*\b{w}\b", whole):
+                extra = re.sub(rf"\b{w}\b", twin, a)
+                if extra not in alts:
+                    alts.append(extra)
+    return " | ".join(alts)
 
 
 def _allowed_before(number: int) -> list[str]:
