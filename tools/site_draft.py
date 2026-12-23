@@ -820,9 +820,11 @@ def compile_draft(d: Draft, drafts: dict[int, Draft]) -> str:
     u = d.unit
     recalls = [L for L in d.lessons if L.kind == "recall"]
     pool = recall_pool(u["number"], drafts, d.recall)
-    Draft.rnd(u["id"]).shuffle(pool)
     # Обычно по 10 слов на урок; до 12, если иначе последние слова не попали бы ни в один урок.
     size = min(12, max(10, -(-len(pool) // max(1, len(recalls)))))
+    left = len(pool) - size * len(recalls)
+    pool = pool[:size * len(recalls)]      # не поместились — уступают слова последнего источника из @recall
+    Draft.rnd(u["id"]).shuffle(pool)
     for k, L in enumerate(recalls):
         words = pool[k * size:(k + 1) * size]
         if len(words) < 5:
@@ -832,8 +834,8 @@ def compile_draft(d: Draft, drafts: dict[int, Draft]) -> str:
         short = sorted(short, key=len)[:2]
         L.title = L.title or f"Вспоминаем · {short[0]} · {short[1]}"
         L.goal = L.goal or "вспомнить слова прошлых тем и вписать их без подсказки"
-    if len(pool) > size * len(recalls):
-        print(f"  слов прошлых тем вне «Вспоминаем»: {len(pool) - size * len(recalls)} из {len(pool)} — нужно уроков: {-(-len(pool) // size)}")
+    if left > 0:
+        print(f"  слов прошлых тем вне «Вспоминаем»: {left} из {left + len(pool)} — нужно уроков: {-(-(left + len(pool)) // size)}")
     for L in d.lessons:
         if L.kind == "listen":
             d.train_listen(L)

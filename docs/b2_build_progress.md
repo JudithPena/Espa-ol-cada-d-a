@@ -11,8 +11,8 @@
 
 ## Сейчас
 
-- Готово тем: **2 из 30**. Уроков B2: **41**, новых слов и выражений: **71**.
-- В работе: тема 70 — Por mucho que nieve.
+- Готово тем: **4 из 30**. Уроков B2: **85**, новых слов и выражений: **154**.
+- В работе: тема 72 — Alguien que supiera de todo.
 
 ## Темы
 
@@ -20,9 +20,9 @@
 |---|---|---|---|---|---|
 | 68 | La herencia | `haya` + причастие: оценка и сомнение; `-avo` | 20 | 32 | ✅ готово |
 | 69 | Algo se ha caído arriba | `se me cayó`, `se le olvidó`; `por poco` | 21 | 39 | ✅ готово |
-| 70 | Por mucho que nieve | `aunque`, `por mucho que`, `por muy… que` | — | — | ⏭ следующая |
-| 71 | El retrato del comedor | imperfecto de subjuntivo: формы на `-ra` | — | — | ⬜ не начата |
-| 72 | Alguien que supiera de todo | `me gustaría que`; формы на `-se`; `sería mejor que` | — | — | ⬜ не начата |
+| 70 | Por mucho que nieve | `aunque`, `por mucho que`, `por muy… que` | 22 | 41 | ✅ готово |
+| 71 | El retrato del comedor | imperfecto de subjuntivo: формы на `-ra` | 22 | 42 | ✅ готово |
+| 72 | Alguien que supiera de todo | `me gustaría que`; формы на `-se`; `sería mejor que` | — | — | ⏭ следующая |
 | 73 | Con tal de que firmen | `con tal de que`, `a menos que`, `siempre que`; `horas extra` | — | — | ⬜ не начата |
 | 74 | Si tuviéramos dinero | условие II типа; futuro perfecto для срока | — | — | ⬜ не начата |
 | 75 | Color hueso | место прилагательного; `hora punta`, `comida basura`, `anti-` | — | — | ⬜ не начата |
@@ -78,3 +78,5 @@
 | 22.12.2026 | Движок и инструменты под B2: закрыты темы с 68-й, список записей живых голосов убран из страницы в файлы тем, формы на `-se`, тексты до 500 слов, пометка регистра, второй образец письма, испанские формулировки в сборщике, имя уровня, тест B2. |
 | 23.12.2026 | Тема 68 «La herencia»: 20 уроков, 32 слова, haya + причастие и доли на -avo. Слово Д6 заменено на «el inventario» («a nombre de» уже есть в теме 28). Автоматические задания B2 — на испанском, образцы писем показываются абзацами. Ждём отзыва автора перед темой 69. |
 | 23.12.2026 | Тема 69 «Algo se ha caído arriba»: 21 урок, 39 слов, se me cayó, por poco и oí caer. Проход в браузере 63/63 в трёх режимах. |
+| 23.12.2026 | Тема 70 «Por mucho que nieve»: 22 урока, 41 слово; проход в браузере 66/66 в трёх режимах. |
+| 23.12.2026 | Тема 71 «El retrato del comedor»: 22 урока, 42 слова; проход в браузере 66/66 в трёх режимах. |
