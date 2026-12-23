@@ -275,12 +275,13 @@ function composeGive() {
   s.fb = wNorm(s.value) ? composeChecks(st, s.value) : null; s.passed = false;
   answer(false, st, { revealed: true, requeue: false });
 }
-const sampleHTML = (label, es, ru, note = "") => `<div class="cosample"><span class="lbl">${label}</span><div class="row2"><span class="es">${esc(es)}</span>${canSay(es) ? playBtn(es) : ""}</div>${ru ? `<span class="tr">${ru}</span>` : ""}${note}</div>`;
+// Абзацы письма — переносы строк; запись образца ищем по тексту без них.
+const sampleHTML = (label, es, ru, note = "") => { const said = es.replace(/\s+/g, " "); return `<div class="cosample"><span class="lbl">${label}</span><div class="row2"><span class="es">${esc(es)}</span>${canSay(said) ? playBtn(said) : ""}</div>${ru ? `<span class="tr">${ru}</span>` : ""}${note}</div>`; };
 function composeHTML(st) {
   const s = S.state, done = !!s.result, chars = ["á", "é", "í", "ó", "ú", "ü", "ñ", "¿", "¡"];
   const list = s.fb ? `<ul class="cocheck" role="status">${s.fb.map(c => `<li class="${c.ok ? "ok" : "no"}">${c.ok ? "✓" : "○"} ${c.label}</li>`).join("")}</ul>` : "";
   const unk = done && wNorm(s.value) ? composeUnknown(s.value) : [];
-  return `<div class="wbox"><small class="muted">Сначала скажите ответ вслух. Проверка учитывает отдельные признаки текста, а не всю грамматику.</small><textarea class="field cofield ${done ? (s.passed ? "right" : "") : s.flash ? "almost" : ""}" id="coans" rows="4" ${done ? "disabled" : ""}
+  return `<div class="wbox"><small class="muted">Сначала скажите ответ вслух. Проверка учитывает отдельные признаки текста, а не всю грамматику.</small><textarea class="field cofield ${done ? (s.passed ? "right" : "") : s.flash ? "almost" : ""}" id="coans" rows="${st.words?.[0] >= 60 ? 10 : 4}" ${done ? "disabled" : ""}
       autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" lang="es" placeholder="${esc(st.format || "Напишите по-испански")}" aria-label="${esc(st.format || "Ваш текст")}">${esc(s.value || "")}</textarea>
     ${done ? "" : `<div class="chars" role="group" aria-label="Испанские буквы и знаки">${chars.map(c => `<button type="button" data-wchar="${c}" aria-label="Вставить ${c}">${c}</button>`).join("")}</div>`}
     ${s.fb && !done ? `<div class="wwhy" role="status">Почти готово. Дополните текст: не хватает отмеченного ○.</div>` : ""}${list}

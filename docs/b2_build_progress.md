@@ -10,12 +10,43 @@
 
 ## Сейчас
 
-- Готово тем: 0.
+- Готово тем: **1 из 30**. Уроков B2: **20**, новых слов и выражений: **32**.
+- В работе: тема 69 — Algo se ha caído arriba.
 
 ## Темы
 
 | № | Тема | Что в ней | Уроков | Слов | Статус |
 |---|---|---|---|---|---|
+| 68 | La herencia | `haya` + причастие: оценка и сомнение; `-avo` | 20 | 32 | ✅ готово |
+| 69 | Algo se ha caído arriba | `se me cayó`, `se le olvidó`; `por poco` | — | — | ⏭ следующая |
+| 70 | Por mucho que nieve | `aunque`, `por mucho que`, `por muy… que` | — | — | ⬜ не начата |
+| 71 | El retrato del comedor | imperfecto de subjuntivo: формы на `-ra` | — | — | ⬜ не начата |
+| 72 | Alguien que supiera de todo | `me gustaría que`; формы на `-se`; `sería mejor que` | — | — | ⬜ не начата |
+| 73 | Con tal de que firmen | `con tal de que`, `a menos que`, `siempre que`; `horas extra` | — | — | ⬜ не начата |
+| 74 | Si tuviéramos dinero | условие II типа; futuro perfecto для срока | — | — | ⬜ не начата |
+| 75 | Color hueso | место прилагательного; `hora punta`, `comida basura`, `anti-` | — | — | ⬜ не начата |
+| 76 | Como si fuera nuevo | `como si` + imperfecto de subjuntivo | — | — | ⬜ не начата |
+| 77 | Nada más amanecer | `nada más`, `de tanto`, `puestos a` + инфинитив | — | — | ⬜ не начата |
+| 78 | Fue Pilar quien contestó | выделение `fue… quien / donde / cuando` | — | — | ⬜ не начата |
+| 79 | Llevaba cuatro años esperando | `llevaba… esperando`, `hacía… que`; запятые в `que`-придаточных | — | — | ⬜ не начата |
+| 80 | Ha sido restaurado | пассив с `ser` во всех временах; `uno / una` | — | — | ⬜ не начата |
+| 81 | Que empiece la fiesta | согласование subjuntivo с прошедшим | — | — | ⬜ не начата |
+| 82 | ¡Qué de gente! | `¡Qué de gente!`, `¿Cómo es que…?`; `mogollón de`, `de miedo` | — | — | ⬜ не начата |
+| 83 | Han de saber ustedes | `haber de`, `deber de`; вежливая и официальная просьба | — | — | ⬜ не начата |
+| 84 | Es un listo | `es listo — es un listo`; устойчивые сравнения | — | — | ⬜ не начата |
+| 85 | Por no haber avisado | сложный инфинитив: `por haber…`, `sin haber…` | — | — | ⬜ не начата |
+| 86 | Estamos quemados | `llega agotada`; `tengo ahorrados mil euros` | — | — | ⬜ не начата |
+| 87 | Cuanto más subimos | `cuanto más… más`, `a medida que`; `mientras` + subjuntivo | — | — | ⬜ не начата |
+| 88 | Flechazo | сильные сочетания и отрицания: `soltero empedernido`, `en absoluto` | — | — | ⬜ не начата |
+| 89 | Si la carta hubiera llegado | условие III типа; `de haberlo sabido` | — | — | ⬜ не начата |
+| 90 | Apenas hubo amanecido | настоящее историческое; pretérito anterior (узнавание); `el frente — la frente` | — | — | ⬜ не начата |
+| 91 | Números rojos | десять значений `por`; артикль с числами и предлогами | — | — | ⬜ не начата |
+| 92 | El pueblo se vacía | тенденции: `viene creciendo`; `el hecho de que`, `no porque…` | — | — | ⬜ не начата |
+| 93 | El valle opina | связки спора; `de` + инфинитив как условие; `-dad`, `-izar` | — | — | ⬜ не начата |
+| 94 | Si hubiera estudiado antes | смешанное условие; обзор трёх типов | — | — | ⬜ не начата |
+| 95 | Hacerse viral | полное согласование времён; пассив новостей; артикль в заголовках | — | — | ⬜ не начата |
+| 96 | Como si nada hubiera pasado | `como si` + pluscuamperfecto; повтор всего уровня | — | — | ⬜ не начата |
+| 97 | Итог B2 | повторение, проект, экзамен | — | — | ⬜ не начата |
 
 ## Порядок работы над темой
 
@@ -32,7 +63,7 @@
 - **Слова из формулировок** (`relaciona`, `significa`) и термины (`verbo`, `duda`) вводит словарик в первых уроках темы 68: строка `: forms …`.
   В `meta_words` их не добавляем: это ослабило бы проверку A0–B1.
 - **Регистр:** в карточке поле ` = r:разговорное` (ещё `сленг`, `грубое`, `книжное`, `официальное`) — пометка под словом.
-- **Письмо:** два образца. В `[compose]` после образца и перевода можно добавить ещё два поля — образец попроще и его перевод.
+- **Письмо:** два образца. В `[compose]` после образца и перевода можно добавить ещё два поля — образец попроще и его перевод. Знак `¶` в образце — новый абзац.
 - **Номера добавки** (`Д1`) в карточке пишутся так же, как номера справочника: `+Д1 🏠 …`.
 - **Формы на `-se`** (`hubiese`) известны с темы 72: `unlocks: [imperfect_subjunctive_se]`.
 - **Обложка темы** — слово из `content/art` в `ACADEMY_ART` (`espanol/site.py`), добавляется вместе с темой.
@@ -44,3 +75,4 @@
 | Дата | Что сделано |
 |---|---|
 | 22.12.2026 | Движок и инструменты под B2: закрыты темы с 68-й, список записей живых голосов убран из страницы в файлы тем, формы на `-se`, тексты до 500 слов, пометка регистра, второй образец письма, испанские формулировки в сборщике, имя уровня, тест B2. |
+| 23.12.2026 | Тема 68 «La herencia»: 20 уроков, 32 слова, haya + причастие и доли на -avo. Слово Д6 заменено на «el inventario» («a nombre de» уже есть в теме 28). Автоматические задания B2 — на испанском, образцы писем показываются абзацами. Ждём отзыва автора перед темой 69. |

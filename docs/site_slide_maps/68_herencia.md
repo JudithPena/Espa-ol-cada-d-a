@@ -154,13 +154,13 @@
 | 2 | T: table + more | Palabras que ayudan | — |
 | 3 | C: выбор | Dudo que ___ mañana: hay mucha nieve. → vengan | — |
 | 4 | C: выбор | Me alegro de que ___ ya la carta. → hayas leído | — |
-| 5 | C: выбор | Es una pena que ___ ayer sin decir nada. → se haya ido | — |
+| 5 | C: выбор | Es una pena que ___ esta mañana sin decir nada. → se haya ido | — |
 | 6 | C: выбор | Es posible que el lunes que viene ___. → llueva | — |
 | 7 | C: выбор | No creo que ___ nunca un hotel. (ella) → haya tenido | — |
 | 8 | C~: выбор на слух | на слух «Me extraña que no llame.» → Странно, что она не звонит. | — |
 | 9 | C~: выбор на слух | на слух «Me extraña que no haya llamado.» → Странно, что она не позвонила. | — |
 | 10 | C~: выбор на слух | на слух «Puede que hayan cambiado la hora.» → Может быть, время поменяли. | — |
-| 11 | I: ввод | Siento que ayer no (poder, tú) ___ venir. → hayas podido | — |
+| 11 | I: ввод | Siento que esta mañana no (poder, tú) ___ venir. → hayas podido | — |
 | 12 | I: ввод | Es normal que mañana (estar, ellos) ___ cansados. → estén | — |
 | 13 | I: ввод | No creo que ya (terminar, ellos) ___ el tejado. → hayan terminado | — |
 | 14 | I: ввод | Es una suerte que nadie (ver) ___ todavía la cocina. → haya visto | — |
@@ -271,7 +271,7 @@
 | 19 | C: выбор | «Siento que no puedas venir». → A una amiga. | — |
 | 20 | C~: выбор на слух | на слух «Visto que no hay luz, cenamos a las cin…» → Ввиду того что света нет, ужинаем в пят… | — |
 | 21 | B: сборка | Nieva. No obstante, el cartero llega. | — |
-| 22 | B: сборка | La obra termina, a más tardar, en junio. | — |
+| 22 | B: сборка | Visto que no viene nadie, cerramos. | — |
 | 23 | O: письмо по признакам | La carta no lo explica todo. Escribe a Teresa dos o tres pr…; образец: ¿A cuánto sube la deuda y quién la paga… | — |
 | 24 | F: мастер фраз | Venga, a más tardar, el 15 de febrero. | — |
 
@@ -314,7 +314,7 @@
 | 27 | C: выбор | Vamos a ___ un horario. — Давайте установим расписание. → establecer | — |
 | 28 | B: сборка | hacerse cargo de | — |
 | 29 | I: ввод | Los niños tienen hambre. —Tranquilo, yo me hago ___ de la c… → cargo | — |
-| 30 | I: ввод | Gracias de ___ por su respuesta. → antemano | — |
+| 30 | I: ввод | No ha contestado todavía, pero le escribo: «Gracias de ___ … → antemano | — |
 | 31 | I: ввод | La ley nueva entra en ___ el uno de marzo. → vigor | — |
 | 32 | I: ввод | Hay un ___ de cosas que firmar. → sinfín | — |
 | 33 | C~: выбор на слух | на слух «Se metió en un lío por no leer la carta.» → Он влип в неприятности, потому что не п… | — |
@@ -491,7 +491,7 @@
 | 1 | T: text + list | Teresa ya ha hablado con Nuria por teléfono. No obstante, el archivo quiere papel. Escrib… | — |
 | 2 | I: ввод | Teresa ha escrito doce veces. Dile que lo sientes. Lamento … → haya escrito | — |
 | 3 | I: ввод | Tu tío ha pensado en ti. Te extraña. Me extraña que mi tío … → haya pensado | — |
-| 4 | O: письмо по признакам | Escribe la respuesta a Teresa Olmos: 120–150 palabras.; образец: Estimada señora Olmos: Me dirijo a uste… | — |
+| 4 | O: письмо по признакам | Escribe la respuesta a Teresa Olmos: 100–150 palabras, cada…; образец: Estimada señora Olmos: Me dirijo a uste… | — |
 | 5 | F: мастер фраз | Las botas ya las tengo. | — |
 
 Сигнатура: `T(text+list) I×2 O F`
@@ -530,7 +530,7 @@
 | 3 | C: выбор | No creo que Ferrer ___ todavía su oferta. → haya enviado | — |
 | 4 | C: выбор | Sé que tú no ___ nada. → has dicho | — |
 | 5 | C: выбор | Siento que tú no ___ nada antes. → hayas dicho | — |
-| 6 | I: ввод | Me alegro de que ayer (venir, vosotros) ___ a verme. → hayáis venido | — |
+| 6 | I: ввод | Me alegro de que esta semana (venir, vosotros) ___ ya dos v… → hayáis venido | — |
 | 7 | I: ввод | Espero que mañana (hacer) ___ buen tiempo. → haga | — |
 | 8 | I: ввод | Es una pena que todavía no (abrir, ellos) ___ el hotel. → hayan abierto | — |
 | 9 | I: ввод | Quiero que (leer, tú) ___ esta carta ahora. → leas | — |
@@ -584,11 +584,11 @@
 | 3 | C~: выбор на слух | на слух «Es posible que haya venido alguien.» → Возможно, кто-то приходил. | — |
 | 4 | C~: выбор на слух | на слух «Yo me hago cargo de las llaves.» → За ключи отвечаю я. | — |
 | 5 | C~: выбор на слух | на слух «Le ruego que venga el lunes, a más tard…» → Прошу вас прийти не позднее понедельник… | — |
-| 6 | I: ввод | Es una pena que ayer (perder, ellos) ___ el tren. → hayan perdido | — |
+| 6 | I: ввод | Es una pena que esta mañana (perder, ellos) ___ el tren. → hayan perdido | — |
 | 7 | I: ввод | Dudo que mañana (firmar, ella) ___ el contrato. → firme | — |
 | 8 | I: ввод | Creo que Pilar ya (irse) ___ a casa. → se ha ido | — |
 | 9 | I: ввод | En su ___ don Anselmo dejó el hotel a Nuria. → testamento | — |
-| 10 | I: ввод | Te lo digo de ___, para que no te asustes. → antemano | — |
+| 10 | I: ввод | Reservó la mesa de ___, un mes antes. → antemano | — |
 | 11 | B: сборка | No obstante, nadie ha pagado la deuda todavía. | — |
 | 12 | B: сборка | Visto que nieva, nos quedamos en casa. | — |
 | 13 | Q: тест | Doce primos se reparten el hotel. A cada uno le toca ___. → un doceavo | — |

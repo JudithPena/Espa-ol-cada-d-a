@@ -655,6 +655,7 @@ class Draft:
                 d[k.strip()] = v.strip() if k.strip() == "re" else [x.strip() for x in v.split(",")]
             checks.append(d)
         it["checks"] = checks
+        f = [*f[:4], *(re.sub(r"\s*¶\s*", "\n", x) for x in f[4:])]      # ¶ в образце — новый абзац
         it["sample"], it["sample_ru"] = f[4], f[5]
         if len(f) > 7:      # длинное письмо: ещё один образец, попроще
             it["simple"], it["simple_ru"] = f[6], f[7]

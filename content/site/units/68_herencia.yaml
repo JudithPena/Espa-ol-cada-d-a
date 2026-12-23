@@ -321,7 +321,7 @@ lessons:
           text: |
             Dejo la finca del río a Pilar, que sabe guardar un secreto.
 
-            Dejo mi abrigo a mi primo Julián, que lleva treinta años diciendo que tiene frío.
+            Dejo mi abrigo a mi sobrino Julián, que lleva treinta años diciendo que tiene frío.
 
             Dejo mis trece relojes al ayuntamiento, para que las reuniones empiecen a su hora alguna vez.
 
@@ -331,7 +331,7 @@ lessons:
           translation: |
             Имение у реки оставляю Пилар: она умеет хранить секреты.
 
-            Моё пальто оставляю двоюродному брату Хулиану: он тридцать лет твердит, что ему холодно.
+            Моё пальто оставляю племяннику Хулиану: он тридцать лет твердит, что ему холодно.
 
             Мои тринадцать часов оставляю мэрии: пусть собрания хоть раз начнутся вовремя.
 
@@ -670,10 +670,10 @@ lessons:
           title: "Palabras que ayudan"
           rows:
             - [venga, "hoy, mañana, el lunes que viene, siempre"]
-            - ["haya venido", "ya, todavía no, esta mañana, ayer, nunca"]
+            - ["haya venido", "ya, todavía no, esta mañana, esta semana, nunca"]
       - more:
           title: "По-русски"
-          text: "Слова-подсказки. Завтра, в понедельник, всегда — **venga**. Уже, ещё не, сегодня утром, вчера, никогда — **haya venido**."
+          text: "Слова-подсказки. Завтра, в понедельник, всегда — **venga**. Уже, ещё не, сегодня утром, на этой неделе, никогда — **haya venido**."
       - choose:
           title: "¿Venga o haya venido?"
           skill: venga_haya
@@ -685,9 +685,9 @@ lessons:
             - q: "Me alegro de que ___ ya la carta."
               options: "hayas leído | leas | has leído"
               explain: "Ya → hayas leído."
-            - q: "Es una pena que ___ ayer sin decir nada."
+            - q: "Es una pena que ___ esta mañana sin decir nada."
               options: "se haya ido | se vaya | se ha ido"
-              explain: "Ayer: ya ha pasado → se haya ido."
+              explain: "Esta mañana: ya ha pasado → se haya ido."
             - q: "Es posible que el lunes que viene ___."
               options: "llueva | haya llovido | llueve"
               explain: "El lunes que viene → llueva."
@@ -723,11 +723,11 @@ lessons:
           rule: pistas
           format: "una o dos palabras"
           items:
-            - q: "Siento que ayer no (poder, tú) ___ venir."
+            - q: "Siento que esta mañana no (poder, tú) ___ venir."
               a: "hayas podido"
-              explain: "Ayer → hayas podido."
+              explain: "Esta mañana → hayas podido."
               mistakes:
-                puedas: "_Ayer_: ya ha pasado → **hayas podido**."
+                puedas: "_Esta mañana_: ya ha pasado → **hayas podido**."
                 pudieras: "También se dice. Aquí practicamos **hayas podido**."
             - q: "Es normal que mañana (estar, ellos) ___ cansados."
               a: "estén"
@@ -749,6 +749,11 @@ lessons:
           items:
             - es: "No creo que nadie lo haya leído todavía."
               ru: "Не думаю, что это уже кто-то прочитал."
+              alt:
+                - "No creo que lo haya leído nadie todavía."
+                - "No creo que todavía lo haya leído nadie."
+                - "No creo que nadie todavía lo haya leído."
+                - "No creo que todavía nadie lo haya leído."
               extra: [lea]
       - compose:
           title: "Contesta a Nuria"
@@ -1264,8 +1269,8 @@ lessons:
           items:
             - es: "Nieva. No obstante, el cartero llega."
               ru: "Идёт снег. Тем не менее почтальон приходит."
-            - es: "La obra termina, a más tardar, en junio."
-              ru: "Ремонт закончится самое позднее в июне."
+            - es: "Visto que no viene nadie, cerramos."
+              ru: "Раз уж никто не идёт, мы закрываемся."
       - compose:
           title: "¿Qué preguntas tú?"
           free: true
@@ -1293,7 +1298,7 @@ lessons:
     title: "El color de los papeles"
     goal: "разобраться, кто за что отвечает и что делать сначала"
     version: 2
-    allow: [herencia, relaciona, las, parejas, elige, la, ordena, frase, "qué", significa, me, que, el, alcalde, es, entra, entrar, "entró", hace, hacer, hacerse, hago, hizo]
+    allow: [herencia, relaciona, las, parejas, elige, la, ordena, frase, "qué", significa, me, que, el, alcalde, le, es, entra, entrar, "entró", hace, hacer, hacerse, hago, hizo]
     vocab:
       - "🗄️ la burocracia [бурокра́θья] — бюрократия :: La burocracia no tiene prisa. — Бюрократия не торопится."
       - "🧶 el lío [ли́о] — путаница; неприятности {reg: разговорное} :: ¡Qué lío de papeles! — Ну и путаница в бумагах!"
@@ -1390,7 +1395,7 @@ lessons:
             - q: "Los niños tienen hambre. —Tranquilo, yo me hago ___ de la comida."
               a: cargo
               explain: "Hacerse cargo de."
-            - q: "Gracias de ___ por su respuesta."
+            - q: "No ha contestado todavía, pero le escribo: «Gracias de ___ por su respuesta»."
               a: antemano
               explain: "De antemano: antes de recibirla."
             - q: "La ley nueva entra en ___ el uno de marzo."
@@ -1500,7 +1505,7 @@ lessons:
     vocab:
       - "🎩 el absurdo [абсу́рдо] — абсурд, нелепость :: Repartir un piano es un absurdo. — Делить рояль — это абсурд."
     blocks:
-      - "El primo Julián llama a Nuria: «Si no quieres el hotel, lo repartimos. Somos doce primos». Nuria trabaja con números. Los hace."
+      - "El primo Julián llama a Nuria: «Si no quieres el hotel, lo repartimos. Somos doce primos». Nuria trabaja con números, así que los hace."
       - table:
           id: fracciones
           title: "Hasta diez"
@@ -1530,7 +1535,7 @@ lessons:
       - note:
           id: con_parte
           slide: new
-          text: "Con **parte**, la palabra es femenina: _la tercer**a** parte_, _la doceav**a** parte_. Es lo mismo que _un tercio_ y _un doceavo_."
+          text: "Con **parte**, la palabra es femenina: _la **tercera** parte_, _la **doceava** parte_. Es lo mismo que _un tercio_ y _un doceavo_."
       - more:
           title: "По-русски"
           text: "Со словом **parte** доля женского рода: _la doceava parte_ — «двенадцатая часть». Смысл тот же, что у _un doceavo_."
@@ -1962,7 +1967,7 @@ lessons:
           id: siete_68
           title: "Siete años de papeles"
           text: |
-            Don Anselmo murió un martes de 2019. El viernes abrí su testamento y pensé que era un trámite de dos semanas. Han pasado siete años.
+            Don Anselmo murió un domingo de 2019. El viernes abrí su testamento y pensé que era un trámite de dos semanas. Han pasado siete años.
 
             El problema cabía en una línea. El hotel tenía que ser para «la única persona de la familia que nunca me haya pedido nada». Don Anselmo no escribió ningún nombre. Cuando leí la frase en voz alta, un sobrino dijo que era un absurdo. Los demás se quedaron con la boca abierta. Fue el único minuto de silencio de aquella tarde.
 
@@ -1976,7 +1981,7 @@ lessons:
 
             Hoy ha venido la señora Valdés. Lo ha leído todo dos veces, ha hecho las preguntas que nadie hace y se ha llevado las llaves. Dice que quiere vender. Lo entiendo: una deuda así no la quiere nadie. No creo que se quede. Me gustaría equivocarme, pero eso no se lo voy a decir. Una notaria no tiene opiniones. Tiene sellos.
           translation: |
-            Дон Ансельмо умер во вторник, в 2019 году. В пятницу я открыла его завещание и подумала, что это формальность на две недели. Прошло семь лет.
+            Дон Ансельмо умер в воскресенье, в 2019 году. В пятницу я открыла его завещание и подумала, что это формальность на две недели. Прошло семь лет.
 
             Проблема умещалась в одну строчку. Отель должен был достаться «единственному человеку в семье, который никогда ничего у меня не просил». Имени дон Ансельмо не написал. Когда я прочла эту фразу вслух, один из племянников сказал, что это абсурд. Остальные остолбенели. Это была единственная минута тишины за весь тот вечер.
 
@@ -2371,8 +2376,12 @@ lessons:
                   re: "\\b(haya|hayan)\\b (\\w+ ){0,2}?\\w+(ado|ido|to|cho|sto)\\b"
                 - label: "pregunta educada"
                   re: "\\b(le ruego|podria|me gustaria|quisiera|le agradeceria)\\b"
-              sample: "Estimada señora Olmos: He recibido su carta del 8 de enero. Me extraña que nadie me haya hablado de la deuda. Le ruego que me diga a cuánto sube y quién se hace cargo de ella. Gracias de antemano por su respuesta."
-              sample_ru: "Уважаемая сеньора Ольмос! Я получила ваше письмо от 8 января. Мне странно, что никто не сказал мне о долге. Прошу вас сообщить, насколько он велик и кто за него отвечает. Заранее благодарю за ответ."
+              sample: |
+                Estimada señora Olmos:
+                He recibido su carta del 8 de enero. Me extraña que nadie me haya hablado de la deuda. Le ruego que me diga a cuánto sube y quién se hace cargo de ella. Gracias de antemano por su respuesta.
+              sample_ru: |
+                Уважаемая сеньора Ольмос!
+                Я получила ваше письмо от 8 января. Мне странно, что никто не сказал мне о долге. Прошу вас сообщить, насколько он велик и кто за него отвечает. Заранее благодарю за ответ.
       - recap:
           phrase: "Gracias de antemano por su respuesta."
 
@@ -2381,7 +2390,33 @@ lessons:
     title: "Una respuesta para el archivo"
     goal: "написать официальный ответ нотариусу"
     version: 2
-    allow: [herencia, "extraña", las, la, frase, "qué", me, que, lamento, el, participio, estimada, "señora", le, cordial, a, de, inventario, tejado, carta, formal, motivo, es, hace, hacemos]
+    allow:
+      - herencia
+      - "extraña"
+      - las
+      - la
+      - frase
+      - "qué"
+      - me
+      - que
+      - lamento
+      - el
+      - participio
+      - estimada
+      - "señora"
+      - le
+      - cordial
+      - a
+      - de
+      - inventario
+      - tejado
+      - carta
+      - "párrafo"
+      - formal
+      - motivo
+      - es
+      - hace
+      - hacemos
     blocks:
       - "Teresa ya ha hablado con Nuria por teléfono. No obstante, el archivo quiere papel. Escribe tú por Nuria."
       - list:
@@ -2409,9 +2444,9 @@ lessons:
           skill: [carta_formal_b2, haya_b2, tramites_b2]
           rule: none
           items:
-            - q: "Escribe la respuesta a Teresa Olmos: 120–150 palabras."
+            - q: "Escribe la respuesta a Teresa Olmos: 100–150 palabras, cada parte en un párrafo."
               format: "Estimada señora Olmos: …"
-              words: [90, 210]
+              words: [80, 200]
               sentences: 7
               checks:
                 - label: saludo
@@ -2430,10 +2465,38 @@ lessons:
                   re: "\\b(a mas tardar|de febrero|de enero|antes del)\\b"
                 - label: despedida
                   re: "\\b(cordial saludo|atentamente|un saludo)\\b"
-              sample: "Estimada señora Olmos: Me dirijo a usted en respuesta a su carta del 8 de enero, y también a las once anteriores, que guardaba en un cajón con la publicidad. Lamento que haya tenido que escribirme tanto. Me extraña que mi tío abuelo se haya acordado de mí: solo nos vimos en mi bautizo, y no creo que yo haya dicho nada interesante. Visto que nadie conoce el estado del hotel, acepto la herencia con una condición: primero hacemos el inventario y después hablamos de la deuda. No obstante, me gustaría saber de antemano a cuánto sube y quién se hace cargo de ella ahora. ¿Es posible que alguien haya encendido la luz del segundo piso? Puedo estar en su despacho el 10 de febrero o, a más tardar, el 13. Las botas ya las tengo. Reciba un cordial saludo, Nuria Valdés"
-              sample_ru: "Уважаемая сеньора Ольмос! Обращаюсь к вам в ответ на ваше письмо от 8 января, а также на одиннадцать предыдущих, которые лежали у меня в ящике с рекламой. Жаль, что вам пришлось столько мне писать. Мне странно, что двоюродный дед обо мне вспомнил: мы виделись только на моих крестинах, и не думаю, что я сказала там что-то интересное. Ввиду того что состояния отеля никто не знает, я принимаю наследство с одним условием: сначала делаем опись, а потом говорим о долге. Однако мне хотелось бы знать заранее, насколько он велик и кто сейчас за него отвечает. Возможно ли, что кто-то зажёг свет на третьем этаже? Могу быть в вашей конторе 10 февраля или, самое позднее, 13-го. Сапоги у меня уже есть. С сердечным приветом, Нурия Вальдес"
-              simple: "Estimada señora Olmos: Le escribo en respuesta a su carta del 8 de enero. Lamento que haya esperado tanto tiempo. Me extraña que mi tío abuelo me haya dejado el hotel, porque solo lo vi una vez. Acepto la herencia, pero con una condición: antes quiero conocer la deuda. Tengo dos preguntas. ¿A cuánto sube la deuda? ¿Quién ha subido al tejado este invierno? También me gustaría leer el testamento, ya que solo conozco una frase. Puedo ir a su despacho el 10 de febrero o, a más tardar, el 13. Llevaré el documento, la carta y las botas. Muchas gracias por su ayuda. Reciba un cordial saludo, Nuria Valdés"
-              simple_ru: "Уважаемая сеньора Ольмос! Пишу вам в ответ на ваше письмо от 8 января. Жаль, что вам пришлось так долго ждать. Мне странно, что двоюродный дед оставил отель мне: я видела его всего один раз. Я принимаю наследство, но с одним условием: сначала я хочу узнать о долге. У меня два вопроса. Насколько велик долг? Кто поднимался этой зимой на крышу? Ещё мне хотелось бы прочитать завещание: я знаю из него только одну фразу. Могу приехать к вам в контору 10 февраля или, самое позднее, 13-го. Возьму документ, письмо и сапоги. Большое спасибо за помощь. С сердечным приветом, Нурия Вальдес"
+              sample: |
+                Estimada señora Olmos:
+                Me dirijo a usted en respuesta a su carta del 8 de enero, y también a las once anteriores, que guardaba en un cajón con la publicidad. Lamento que haya tenido que escribirme tanto. Me extraña que mi tío abuelo se haya acordado de mí: solo nos vimos en mi bautizo, y no creo que yo haya dicho nada interesante.
+                Visto que nadie conoce el estado del hotel, acepto la herencia con una condición: primero hacemos el inventario y después hablamos de la deuda.
+                No obstante, me gustaría saber de antemano a cuánto sube y quién se hace cargo de ella ahora. ¿Es posible que alguien haya encendido la luz del segundo piso?
+                Puedo estar en su despacho el 10 de febrero o, a más tardar, el 13. Las botas ya las tengo.
+                Reciba un cordial saludo,
+                Nuria Valdés
+              sample_ru: |
+                Уважаемая сеньора Ольмос!
+                Обращаюсь к вам в ответ на ваше письмо от 8 января, а также на одиннадцать предыдущих, которые лежали у меня в ящике с рекламой. Жаль, что вам пришлось столько мне писать. Мне странно, что двоюродный дед обо мне вспомнил: мы виделись только на моих крестинах, и не думаю, что я сказала там что-то интересное.
+                Ввиду того что состояния отеля никто не знает, я принимаю наследство с одним условием: сначала делаем опись, а потом говорим о долге.
+                Однако мне хотелось бы знать заранее, насколько он велик и кто сейчас за него отвечает. Возможно ли, что кто-то зажёг свет на третьем этаже?
+                Могу быть в вашей конторе 10 февраля или, самое позднее, 13-го. Сапоги у меня уже есть.
+                С сердечным приветом,
+                Нурия Вальдес
+              simple: |
+                Estimada señora Olmos:
+                Le escribo en respuesta a su carta del 8 de enero. Lamento que haya esperado tanto tiempo. Me extraña que mi tío abuelo me haya dejado el hotel, porque solo lo vi una vez.
+                Acepto la herencia, pero con una condición: antes quiero conocer la deuda.
+                Tengo dos preguntas. ¿A cuánto sube la deuda? ¿Quién ha subido al tejado este invierno? También me gustaría leer el testamento, ya que solo conozco una frase.
+                Puedo ir a su despacho el 10 de febrero o, a más tardar, el 13. Llevaré el documento, la carta y las botas. Muchas gracias por su ayuda.
+                Reciba un cordial saludo,
+                Nuria Valdés
+              simple_ru: |
+                Уважаемая сеньора Ольмос!
+                Пишу вам в ответ на ваше письмо от 8 января. Жаль, что вам пришлось так долго ждать. Мне странно, что двоюродный дед оставил отель мне: я видела его всего один раз.
+                Я принимаю наследство, но с одним условием: сначала я хочу узнать о долге.
+                У меня два вопроса. Насколько велик долг? Кто поднимался этой зимой на крышу? Ещё мне хотелось бы прочитать завещание: я знаю из него только одну фразу.
+                Могу приехать к вам в контору 10 февраля или, самое позднее, 13-го. Возьму документ, письмо и сапоги. Большое спасибо за помощь.
+                С сердечным приветом,
+                Нурия Вальдес
       - recap:
           phrase: "Las botas ya las tengo."
 
@@ -2590,9 +2653,9 @@ lessons:
           rule: resumen_haya
           format: "una o dos palabras"
           items:
-            - q: "Me alegro de que ayer (venir, vosotros) ___ a verme."
+            - q: "Me alegro de que esta semana (venir, vosotros) ___ ya dos veces."
               a: "hayáis venido"
-              explain: "Ayer → hayáis venido."
+              explain: "Ya → hayáis venido."
             - q: "Espero que mañana (hacer) ___ buen tiempo."
               a: haga
               explain: "Mañana → haga."
@@ -2893,7 +2956,6 @@ lessons:
       - hace
       - hecho
       - querida
-      - asustes
       - tareas
       - firmar
       - sobre
@@ -2905,7 +2967,6 @@ lessons:
       - tardar
       - su
       - pon
-      - lo
       - verbo
       - es
       - haya
@@ -2914,7 +2975,6 @@ lessons:
       - "dejó"
       - pena
       - forma
-      - para
       - palabras
       - una
       - se
@@ -2969,9 +3029,9 @@ lessons:
           rule: none
           format: "una o dos palabras"
           items:
-            - q: "Es una pena que ayer (perder, ellos) ___ el tren."
+            - q: "Es una pena que esta mañana (perder, ellos) ___ el tren."
               a: "hayan perdido"
-              explain: "Ayer → hayan perdido."
+              explain: "Esta mañana → hayan perdido."
             - q: "Dudo que mañana (firmar, ella) ___ el contrato."
               a: firme
               explain: "Mañana → firme."
@@ -2987,7 +3047,7 @@ lessons:
               a: testamento
               explain: "El testamento."
               skill: herencia_b2
-            - q: "Te lo digo de ___, para que no te asustes."
+            - q: "Reservó la mesa de ___, un mes antes."
               a: antemano
               explain: "De antemano."
               skill: tramites_b2
@@ -2997,6 +3057,7 @@ lessons:
           items:
             - es: "No obstante, nadie ha pagado la deuda todavía."
               ru: "Однако долг до сих пор никто не заплатил."
+              alt: ["No obstante, todavía nadie ha pagado la deuda.", "No obstante, nadie ha pagado todavía la deuda."]
               skill: carta_formal_b2
             - es: "Visto que nieva, nos quedamos en casa."
               ru: "Ввиду того что идёт снег, мы остаёмся дома."
