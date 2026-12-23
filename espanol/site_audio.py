@@ -16,6 +16,7 @@ import asyncio
 import hashlib
 import json
 import logging
+import os
 import shutil
 from pathlib import Path
 
@@ -338,6 +339,16 @@ def pending_elevenlabs(cache_dir: str | Path) -> list[dict]:
     return out
 
 
+def _from_storage(missing: dict, cache: Path) -> dict:
+    """Кэша нет или он неполный — берём готовые записи из R2. Хранилище недоступно — запишем заново, как раньше."""
+    try:
+        from tools.site_audio_r2 import fetch
+        print(f"Озвучка сайта: взял из R2 {fetch(sorted(missing), cache)} из {len(missing)} недостающих.", flush=True)
+    except Exception as err:
+        print(f"::warning::Озвучка сайта: R2 недоступен ({type(err).__name__}), записываю заново.", flush=True)
+    return {i: tv for i, tv in missing.items() if not (cache / f"{i}.mp3").exists()}
+
+
 def record(data: dict, out_dir: str | Path, cache_dir: str | Path, concurrency: int = 8) -> dict[str, str]:
     """Записывает недостающее в cache_dir, копирует нужное в out_dir/a и возвращает карту ключ → id файла."""
     from .tts import available
@@ -350,6 +361,8 @@ def record(data: dict, out_dir: str | Path, cache_dir: str | Path, concurrency: 
     manifest_dirty = False
     jobs = {file_id(t, v): (t, v) for t, v in texts.values()}
     missing = {i: tv for i, tv in jobs.items() if not (cache / f"{i}.mp3").exists()}
+    if missing and os.environ.get("SITE_AUDIO_R2"):
+        missing = _from_storage(missing, cache)
     if missing and available():
         print(f"Озвучка сайта: записываю {len(missing)} из {len(jobs)}…", flush=True)
         from .tts import _trust_extra_ca
