@@ -11,8 +11,8 @@
 
 ## Сейчас
 
-- Готово тем: **21 из 30**. Уроков B2: **455**, новых слов и выражений: **907**.
-- В работе: тема 89 — Si la carta hubiera llegado.
+- Готово тем: **22 из 30**. Уроков B2: **476**, новых слов и выражений: **946**.
+- В работе: тема 90 — Apenas hubo amanecido.
 
 ## Темы
 
@@ -39,8 +39,8 @@
 | 86 | Estamos quemados | `llega agotada`; `tengo ahorrados mil euros` | 21 | 35 | ✅ готово |
 | 87 | Cuanto más subimos | `cuanto más… más`, `a medida que`; `mientras` + subjuntivo | 23 | 56 | ✅ готово |
 | 88 | Flechazo | сильные сочетания и отрицания: `soltero empedernido`, `en absoluto` | 23 | 36 | ✅ готово |
-| 89 | Si la carta hubiera llegado | условие III типа; `de haberlo sabido` | — | — | ⏭ следующая |
-| 90 | Apenas hubo amanecido | настоящее историческое; pretérito anterior (узнавание); `el frente — la frente` | — | — | ⬜ не начата |
+| 89 | Si la carta hubiera llegado | условие III типа; `de haberlo sabido` | 21 | 39 | ✅ готово |
+| 90 | Apenas hubo amanecido | настоящее историческое; pretérito anterior (узнавание); `el frente — la frente` | — | — | ⏭ следующая |
 | 91 | Números rojos | десять значений `por`; артикль с числами и предлогами | — | — | ⬜ не начата |
 | 92 | El pueblo se vacía | тенденции: `viene creciendo`; `el hecho de que`, `no porque…` | — | — | ⬜ не начата |
 | 93 | El valle opina | связки спора; `de` + инфинитив как условие; `-dad`, `-izar` | — | — | ⬜ не начата |
@@ -97,3 +97,4 @@
 | 23.12.2026 | Тема 86 «Estamos quemados»: 21 урок, 35 слов; прилагательное при глаголе, tener / llevar / dejar + причастие, письмо тому, кто на пределе. |
 | 23.12.2026 | Тема 87 «Cuanto más subimos»: 23 урока, 56 слов; cuanto más… más, a medida que, mientras + subjuntivo, описание маршрута и подсказки по телефону. |
 | 23.12.2026 | Тема 88 «Flechazo»: 21 урок, тест и контрольная точка 3, 36 слов; soltero empedernido и другие сильные пары, ni idea / en absoluto / lo más mínimo, рубрика советов, поддержка друга. |
+| 23.12.2026 | Тема 89 «Si la carta hubiera llegado»: 21 урок, 39 слов; письма Аделы, признание Пилар, условие III типа, ojalá + hubiera, de haberlo sabido |

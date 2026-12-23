@@ -110,6 +110,7 @@ CAST: dict[str, tuple[str, str, str]] = {
     "Rubén": ("m", M + "@+4Hz", "ruben"),
     "Berta": ("f", F2 + "@-15Hz", "berta"),
     "Noa": ("f", F2 + "@+13Hz", "noa"),
+    "Rocío": ("f", F1 + "@+7Hz", "rocio"),
     "Adela": ("f", F1 + "@-3Hz", "adela"),
     "Mateo": ("m", M + "@+11Hz", "mateo"),
     "Martín": ("m", M + "@+9Hz", "martin"),
