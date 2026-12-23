@@ -3,6 +3,7 @@
 check — только читает: включён ли R2 и хватает ли прав ключу. Ничего не создаёт и не меняет.
 sync  — кладёт записи из _site/a в хранилище, сверяет каждую и лишь потом убирает их из выкладки сайта.
         Из хранилища ничего не удаляет. Если R2 не готов, записи остаются в сайте, и он выкладывается по-старому.
+fetch — для сборки (espanol/site_audio.py): берёт из хранилища записи, которых нет в кэше GitHub, чтобы не озвучивать их заново.
 """
 from __future__ import annotations
 
@@ -83,6 +84,24 @@ def storage():
 def listing(s3) -> dict[str, str]:
     pages = s3.get_paginator("list_objects_v2").paginate(Bucket=BUCKET, Prefix="a/")
     return {o["Key"]: o["ETag"].strip('"') for page in pages for o in page.get("Contents", [])}
+
+
+def fetch(ids: list[str], cache: Path) -> int:
+    """Скачивает готовые записи в кэш и возвращает их число. Имя записи — хеш текста и голоса, поэтому она всегда та же самая."""
+    s3 = storage()
+    stored = listing(s3)
+
+    def load(i: str) -> bool:
+        body = s3.get_object(Bucket=BUCKET, Key=f"a/{i}.mp3")["Body"].read()
+        if hashlib.md5(body).hexdigest() != stored[f"a/{i}.mp3"]:
+            return False
+        part = cache / f"{i}.r2"
+        part.write_bytes(body)
+        part.replace(cache / f"{i}.mp3")
+        return True
+
+    with ThreadPoolExecutor(32) as pool:
+        return sum(pool.map(load, [i for i in ids if f"a/{i}.mp3" in stored]))
 
 
 def bind(project: str, environment: str) -> None:

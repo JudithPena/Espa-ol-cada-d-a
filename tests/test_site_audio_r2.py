@@ -55,3 +55,50 @@ def test_site_keeps_its_audio_while_r2_is_not_ready(site, monkeypatch):
     monkeypatch.setattr(r2, "check", lambda: ("disabled", []))
     assert not r2.sync(site, "p", "preview", False)
     assert len(list(site.rglob("*.mp3"))) == 2
+
+
+class Shelf:
+    def __init__(self, objects):
+        self.objects = objects
+
+    def get_object(self, Bucket, Key):
+        import io
+        return {"Body": io.BytesIO(self.objects[Key])}
+
+
+def test_build_takes_stored_recordings_instead_of_voicing_them_again(tmp_path, monkeypatch):
+    import hashlib
+
+    from espanol import site_audio, tts
+    texts = {"hola": ("hola", "v"), "adiós": ("adiós", "v"), "sí": ("sí", "v")}
+    ids = {k: site_audio.file_id(*v) for k, v in texts.items()}
+    shelf = Shelf({f"a/{ids['hola']}.mp3": b"hola", f"a/{ids['adiós']}.mp3": b"cut", "a/other.mp3": b"-"})
+    sums = {k: hashlib.md5(v).hexdigest() for k, v in shelf.objects.items()}
+    sums[f"a/{ids['adiós']}.mp3"] = "другая сумма"          # запись дошла не целиком
+    voiced = []
+
+    async def synth(text, voice, path, sem):
+        voiced.append(text)
+        path.write_bytes(b"new")
+
+    monkeypatch.setenv("SITE_AUDIO_R2", "1")
+    monkeypatch.setattr(r2, "storage", lambda: shelf)
+    monkeypatch.setattr(r2, "listing", lambda s3: sums)
+    monkeypatch.setattr(tts, "available", lambda: True)
+    monkeypatch.setattr(site_audio, "audio_texts", lambda data: texts)
+    monkeypatch.setattr(site_audio, "_synth", synth)
+    assert site_audio.record({}, tmp_path / "site", tmp_path / "cache") == ids
+    assert sorted(voiced) == ["adiós", "sí"]
+    assert (tmp_path / "cache" / f"{ids['hola']}.mp3").read_bytes() == b"hola"
+    assert not (tmp_path / "cache" / "other.mp3").exists()
+
+
+def test_build_voices_everything_when_storage_is_unavailable(tmp_path, monkeypatch):
+    from espanol import site_audio
+
+    def broken():
+        raise RuntimeError("нет доступа")
+
+    monkeypatch.setattr(r2, "storage", broken)
+    missing = {"1": ("hola", "v")}
+    assert site_audio._from_storage(missing, tmp_path) == missing
