@@ -129,7 +129,7 @@ lessons:
     title: "Me pidió que fuera"
     goal: "пересказать просьбу из прошлого"
     version: 2
-    allow: [piano, paciencia, fuese, tener, tuviera, tuvieron]
+    allow: [piano, paciencia, fuese, tener, tuviera, tuvieron, hiciese, vinieses, dijese, tuviese, viniese]
     vocab:
       - "🎪 entretener [энтрэтэнэ́р] — развлекать; задерживать {note: \"Как tener: entretengo.\"} :: Entretiene a los niños. — Он развлекает детей."
       - "🏃 alcanzar [альканθа́р] — догонять, достигать; дотягиваться :: No lo alcancé. — Я его не догнал."
@@ -185,16 +185,16 @@ lessons:
           format: "одно слово"
           items:
             - q: "ellos hicieron → que yo ___"
-              a: hiciera
+              a: "hiciera | hiciese"
               explain: "Hicieron → hiciera."
             - q: "ellos vinieron → que tú ___"
-              a: vinieras
+              a: "vinieras | vinieses"
               explain: "Vinieron → vinieras."
             - q: "ellos dijeron → que ella ___"
-              a: dijera
+              a: "dijera | dijese"
               explain: "Dijeron → dijera."
             - q: "Me pidió que (tener) ___ paciencia. (yo)"
-              a: tuviera
+              a: "tuviera | tuviese"
               explain: "Tuvieron → tuviera."
       - learn: [entretener, alcanzar]
       - match:
@@ -245,10 +245,10 @@ lessons:
           format: "фраза по-испански"
           items:
             - q: "Он попросил меня прийти."
-              a: "Me pidió que fuera | Me pidió que viniera | Me ha pedido que vaya | Me pidió que fuese"
+              a: "Me pidió que fuera | Me pidió que viniera | Me ha pedido que vaya | Me pidió que fuese | Me pidió que viniese"
               explain: "Pidió → que fuera / viniera."
             - q: "Она хотела, чтобы я позвонил."
-              a: "Quería que llamara | Quería que yo llamara | Ella quería que llamara | Quería que la llamara | Quería que lo llamara | Quería que le llamara"
+              a: "Quería que llamara | Quería que yo llamara | Ella quería que llamara | Quería que la llamara | Quería que lo llamara | Quería que le llamara | Quería que llamase | Quería que yo llamase | Ella quería que llamase | Quería que la llamase | Quería que lo llamase | Quería que le llamase"
               explain: "Quería → que llamara."
       - compose:
           title: "Что от вас хотели"
@@ -818,7 +818,7 @@ lessons:
     title: "Ojalá pudiera"
     goal: "сказать «вот бы» — с надеждой и без"
     version: 2
-    allow: ["fácil", feliz, contigo, igual, tenga, tengo, tuviera, era, es, fuera, sea, "será", "sería"]
+    allow: ["fácil", feliz, contigo, igual, tenga, tengo, tuviera, era, es, fuera, sea, "será", "sería", pudiese, estuviese, supiese, fuese]
     vocab:
       - "🤷 da lo mismo [да ло ми́смо] — всё равно, без разницы {forms: [da lo mismo, me da lo mismo, daba lo mismo], note: \"Ещё: me da igual.\"} :: Me da lo mismo. — Мне всё равно."
       - "😎 guay [гуай] — классный, здорово {note: \"Разговорное, только в Испании.\"} :: ¡Qué guay! — Как здорово!"
@@ -880,13 +880,13 @@ lessons:
           format: "одно слово"
           items:
             - q: "Ojalá (poder) ___ ir contigo, pero trabajo. (yo)"
-              a: pudiera
+              a: "pudiera | pudiese"
               explain: "Pudieron → pudiera."
             - q: "Ojalá (estar) ___ aquí mi abuela."
-              a: estuviera
+              a: "estuviera | estuviese"
               explain: "Estuvieron → estuviera."
             - q: "Ojalá (saber) ___ cantar. (yo)"
-              a: supiera
+              a: "supiera | supiese"
               explain: "Supieron → supiera."
       - learn: ["da lo mismo", guay]
       - match:
@@ -937,10 +937,10 @@ lessons:
           format: "фраза по-испански"
           items:
             - q: "Вот бы сегодня была пятница!"
-              a: "¡Ojalá fuera viernes! | ¡Ojalá hoy fuera viernes! | ¡Ojalá fuera viernes hoy! | ¡Ojalá que fuera viernes!"
+              a: "¡Ojalá fuera viernes! | ¡Ojalá hoy fuera viernes! | ¡Ojalá fuera viernes hoy! | ¡Ojalá que fuera viernes! | ¡Ojalá fuese viernes! | ¡Ojalá hoy fuese viernes! | ¡Ojalá fuese viernes hoy! | ¡Ojalá que fuese viernes!"
               explain: "Ojalá fuera."
             - q: "Рад бы, да не могу."
-              a: "Ojalá pudiera | Ojalá pudiera, pero no puedo | Ojalá yo pudiera"
+              a: "Ojalá pudiera | Ojalá pudiera, pero no puedo | Ojalá yo pudiera | Ojalá pudiese | Ojalá pudiese, pero no puedo | Ojalá yo pudiese"
               explain: "Ojalá pudiera."
       - compose:
           title: "Вот бы"
@@ -953,7 +953,7 @@ lessons:
               sentences: 3
               checks:
                 - label: "несбыточное"
-                  re: "\\bojala (\\w+ ){0,3}\\w{2,}(ara|era)(s|n|mos)?\\b"
+                  re: "\\bojala (\\w+ ){0,3}\\w{2,}(ara|era|ase|ese)(s|n|mos)?\\b"
                 - label: "три раза ojalá"
                   re: "\\bojala\\b(.|\\n)*\\bojala\\b(.|\\n)*\\bojala\\b"
               sample: "Ojalá los gatos pudieran hablar. Ojalá el mío no pudiera, porque sabe demasiado. Y ojalá mañana haga sol."
@@ -1258,10 +1258,10 @@ lessons:
           format: "одно слово"
           items:
             - q: "«Busca un equipo». → La jefa me pidió que ___ un equipo."
-              a: buscara
+              a: "buscara | buscase"
               explain: "Pidió → buscara."
             - q: "«Mira los trenes». → Marina le pidió que ___ los trenes."
-              a: mirara
+              a: "mirara | mirase"
               explain: "Pidió → mirara."
       - choose:
           title: "Послушайте"
@@ -1526,10 +1526,10 @@ lessons:
           format: "одно слово"
           items:
             - q: "Me gustaría que (venir) ___ a la fiesta. (tú)"
-              a: vinieras
+              a: "vinieras | vinieses"
               explain: "Vinieron → vinieras."
             - q: "Nos gustaría que usted (cantar) ___ algo."
-              a: cantara
+              a: "cantara | cantase"
               explain: "Cantaron → cantara."
       - learn: ["a mi gusto"]
       - write:
@@ -1581,7 +1581,7 @@ lessons:
               a: "Quisiera hablar con usted | Querría hablar con usted | Me gustaría hablar con usted"
               explain: "Quisiera + инфинитив."
             - q: "Мне бы хотелось, чтобы ты пришёл."
-              a: "Me gustaría que vinieras | Me gustaría que vinieses | Quisiera que vinieras"
+              a: "Me gustaría que vinieras | Me gustaría que vinieses | Quisiera que vinieras | Quisiera que vinieses"
               explain: "Me gustaría que vinieras."
       - compose:
           title: "Очень вежливая записка"
@@ -1596,7 +1596,7 @@ lessons:
                 - label: "quisiera или me gustaría"
                   re: "\\b(quisiera|quisieramos|me gustaria|nos gustaria)\\b"
                 - label: "que + форма на -ra"
-                  re: "\\bque (\\w+ ){0,4}\\w{2,}(ara|era)(s|n|mos|is)?\\b"
+                  re: "\\bque (\\w+ ){0,4}\\w{2,}(ara|era|ase|ese)(s|n|mos|is)?\\b"
               sample: "Queridos vecinos: Tocan ustedes la trompeta muy bien. Quisiera pedirles un pequeño favor. Me gustaría que tocaran por la tarde, cuando yo toco el tambor."
               sample_ru: "Дорогие соседи! Вы прекрасно играете на трубе. Я хотел бы попросить о маленьком одолжении. Мне бы хотелось, чтобы вы играли днём, когда я играю на барабане."
 
@@ -1909,6 +1909,8 @@ lessons:
     goal: "прочитать, как прошёл последний вечер года"
     version: 2
     allow:
+      - esperasen
+      - "mirásemos"
       - el
       - "pingüino"
       - "pingüinos"
@@ -2062,10 +2064,10 @@ lessons:
           format: "одно слово"
           items:
             - q: "«Esperad». → Les pidió que ___."
-              a: esperaran
+              a: "esperaran | esperasen"
               explain: "Esperaron → esperaran."
             - q: "«No me miréis». → Nos pidió que no lo ___."
-              a: "miráramos"
+              a: "miráramos | mirásemos"
               explain: "Miraron → miráramos."
       - choose:
           title: "Послушайте"
@@ -2155,7 +2157,7 @@ lessons:
                 - label: "отказ"
                   re: "\\b(ojala pudiera|me encantaria|me gustaria ir|no puedo|no podre|compromiso)\\b"
                 - label: "форма на -ra"
-                  re: "\\b(ojala|que|si) (\\w+ ){0,3}\\w{2,}(ara|era)(s|n|mos)?\\b|\\bquisiera\\b"
+                  re: "\\b(ojala|que|si) (\\w+ ){0,3}\\w{2,}(ara|era|ase|ese)(s|n|mos)?\\b|\\bquisiera\\b"
                 - label: "другое предложение"
                   re: "\\b(otro dia|y si|la semana que viene|la proxima vez|el mes que viene|quedamos|podemos|podriamos)\\b"
               sample: "¡Hola! El sábado se celebra en mi casa el concurso mundial de tortillas. Empieza a las ocho, al aire libre si no llueve. Trae huevos y una máscara: el jurado no puede saber quién cocina. Me gustaría que vinieras, porque el año pasado fui solo y quedé segundo. — Querida Carmen: Gracias por invitarme a tu fiesta de disfraces. ¡Qué guay! Ojalá pudiera ir, pero ese día tengo un compromiso con el dentista. No es broma, ojalá lo fuera. ¿Y si quedamos la semana que viene? Llevaré tortilla. Tengo mucha."
@@ -2166,7 +2168,7 @@ lessons:
     title: "Fuera, pudiera, quisiera"
     goal: "закрепить форму на -ra"
     version: 2
-    allow: [tarjeta, la, se, me, a, de, con, tengo, saber, solo, lejos, tarde, que, es, ser, parece, fuera, fueron]
+    allow: [tarjeta, la, se, me, a, de, con, tengo, saber, solo, lejos, tarde, que, es, ser, parece, fuera, fueron, viniese, dijésemos, fuese, quedases]
     blocks:
       - review:
           title: "Вспомним"
@@ -2190,10 +2192,10 @@ lessons:
           format: "одно слово"
           items:
             - q: "Me pidió que (venir) ___ solo. (yo)"
-              a: viniera
+              a: "viniera | viniese"
               explain: "Vinieron → viniera."
             - q: "Quería que le (decir) ___ la verdad. (nosotros)"
-              a: "dijéramos"
+              a: "dijéramos | dijésemos"
               explain: "Dijeron → dijéramos."
       - choose:
           title: "С надеждой или без?"
@@ -2210,7 +2212,7 @@ lessons:
           format: "одно слово"
           items:
             - q: "Ojalá (ser) ___ verano. Tengo frío."
-              a: fuera
+              a: "fuera | fuese"
               explain: "Fueron → fuera."
       - choose:
           title: "Послушайте"
@@ -2230,7 +2232,7 @@ lessons:
           format: "фраза по-испански"
           items:
             - q: "Мне бы хотелось, чтобы ты остался."
-              a: "Me gustaría que te quedaras | Quisiera que te quedaras"
+              a: "Me gustaría que te quedaras | Quisiera que te quedaras | Me gustaría que te quedases | Quisiera que te quedases"
               explain: "Me gustaría que te quedaras."
       - build:
           title: "Соберите фразу"
@@ -2426,13 +2428,13 @@ lessons:
               sentences: 5
               checks:
                 - label: "просьба дяди"
-                  re: "\\b(pediste|pedias|querias|dijiste) que (\\w+ ){0,3}\\w{2,}(ara|era)(s|n|mos)?\\b"
+                  re: "\\b(pediste|pedias|querias|dijiste) que (\\w+ ){0,3}\\w{2,}(ara|era|ase|ese)(s|n|mos)?\\b"
                 - label: "мягкий отказ"
-                  re: "\\b(ojala pudiera|me encantaria|no puedo|no podre|lo siento)\\b"
+                  re: "\\b(ojala (pudiera|pudiese)|me encantaria|no puedo|no podre|lo siento)\\b"
                 - label: "причина"
                   any: [compromiso, porque, trabajo, fiesta, "frío", invitado, invitados, invitada, "prometí"]
                 - label: "пожелание"
-                  re: "\\b(ojala|que) (\\w+ ){0,3}(pesques|tengas|pases|sea|vaya|haga|encuentres|te lo pases|te diviertas|cojas|disfrutes|estuviera|estuvieras|fuera|pudiera)\\b"
+                  re: "\\b(ojala|que) (\\w+ ){0,3}(pesques|tengas|pases|sea|vaya|haga|encuentres|te lo pases|te diviertas|cojas|disfrutes|estuviera|estuvieras|fuera|pudiera|estuviese|estuvieses|fuese|pudiese)\\b"
                 - label: "другой день"
                   re: "\\b(otro dia|y si|en enero|en verano|en primavera|la semana que viene|el mes que viene|la proxima vez|quedamos|podemos|podriamos)\\b"
               sample: "Querido tío Manuel: Gracias por pensar en mí. Me pediste que fuera contigo de pesca esta noche y que llevara la sopa. Ojalá pudiera, pero tengo un compromiso: he invitado a doce personas y a un piano. Además, a seis grados bajo cero los peces también se quedan en casa. Que tengas mucha suerte y que no se te congele el bigote. ¿Y si quedamos en verano? Llevaré la sopa. Y una silla para la tía."
@@ -2444,7 +2446,7 @@ lessons:
     goal: "проверить цели темы: просьбы, желания, праздник"
     version: 2
     check: soft
-    allow: [luces, igual, patio, deporte, el, la, me, da, lo, a, en, con, mundial, concurso, tener, tengo, un, "está", que, es, soy, marcar, "jardín", tuviera, fuera, probar]
+    allow: [luces, igual, patio, deporte, el, la, me, da, lo, a, en, con, mundial, concurso, tener, tengo, un, "está", que, es, soy, marcar, "jardín", tuviera, fuera, probar, tuviese, estuvieses]
     blocks:
       - "Это тест по теме «¡Ojalá!»: пятнадцать заданий. Дальше — финишная прямая."
       - cando:
@@ -2463,7 +2465,7 @@ lessons:
               explain: "Me pidió que lo ayudara. — Он попросил меня помочь ему."
               noaudio:
                 q: "Напишите по-испански: «Он попросил меня помочь ему»."
-                a: "Me pidió que lo ayudara"
+                a: "Me pidió que lo ayudara | Me pidió que lo ayudase"
       - choose:
           title: "Послушайте"
           rule: none
@@ -2495,7 +2497,7 @@ lessons:
           format: "одно слово"
           items:
             - q: "Mi padre quería que yo (estudiar) ___ más."
-              a: estudiara
+              a: "estudiara | estudiase"
               explain: "Quería → estudiara."
               skill: pidio_que
             - q: "Me pide que (ir) ___ con él. (yo)"
@@ -2503,7 +2505,7 @@ lessons:
               explain: "Pide — сейчас → vaya."
               skill: pidio_que
             - q: "Ojalá (tener) ___ un jardín. No tengo. (yo)"
-              a: tuviera
+              a: "tuviera | tuviese"
               explain: "Не так, как есть → tuviera."
               skill: ojala_pudiera
       - write:
@@ -2516,7 +2518,7 @@ lessons:
               explain: "Da lo mismo."
               skill: fiesta_b1
             - q: "Вот бы ты был здесь!"
-              a: "¡Ojalá estuvieras aquí! | ¡Ojalá tú estuvieras aquí!"
+              a: "¡Ojalá estuvieras aquí! | ¡Ojalá tú estuvieras aquí! | ¡Ojalá estuvieses aquí! | ¡Ojalá tú estuvieses aquí!"
               explain: "Ojalá estuvieras."
               skill: ojala_pudiera
       - build:
