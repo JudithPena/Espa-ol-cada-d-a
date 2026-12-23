@@ -1,8 +1,15 @@
 name: Проверка курса
 
+# Задание plan решает, что запускать (tools/ci_plan.py):
+# - проверки грамматики в браузере идут, только если менялась грамматика, и раз в сутки по расписанию;
+# - коммит, который уже прошёл проверку на рабочей ветке, на основной не проверяется второй раз.
+# При сомнении запускается всё. Сайт эту проверку не ждёт: его выкладывает site.yml.
+
 on:
   push:
   pull_request:
+  schedule:
+    - cron: "23 4 * * *"
   workflow_dispatch:
     inputs:
       archive_diagnostics:
@@ -11,7 +18,30 @@ on:
         default: false
 
 jobs:
-  test:
+  plan:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      skip: ${{ steps.plan.outputs.skip }}
+      grammar: ${{ steps.plan.outputs.grammar }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: tools
+      - name: Что проверять
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+        run: python3 tools/ci_plan.py
+
+  pytest:
+    needs: plan
+    if: ${{ !cancelled() && needs.plan.outputs.skip != 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -19,7 +49,21 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -r requirements.txt pytest
+      - run: pip install -r requirements.txt pytest pytest-xdist
+      - name: Тесты
+        run: python -m pytest -q -n 4 --dist loadfile
+
+  test:
+    needs: plan
+    if: ${{ !cancelled() && needs.plan.outputs.skip != 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
       - name: Схема данных и методический линтер грамматики
         run: |
           python tools/grammar_schema_docs.py --check
@@ -52,25 +96,13 @@ jobs:
         run: python -m espanol validate
       - name: Локальная сборка грамматического сайта без публикации
         run: python -m espanol site
-      - name: Тесты
-        run: python -m pytest -q
       - uses: actions/setup-node@v5
         with:
           node-version: "22"
-      - name: Новые проверки политики трёх жизней
-        run: node --test tests/site_grammar_policy.test.cjs
-      - name: Плеер грамматики и распределение вариантов ответа
-        run: node --test tests/site_grammar.test.cjs
-      - name: Справочник грамматики (формы, поиск и карты)
-        run: node --test tests/site_grammar_reference.test.cjs
-      - name: Этап 3 — контекстные ударения и альтернативные ответы
-        run: node --test tests/grammar_stage3.test.cjs
-      - name: Статические данные, кеш, ошибки сети и сохранность прогресса
+      - name: Сайт — курс, грамматика, справочник, данные (файлы идут параллельно)
         run: |
           python -m espanol.site_budget site
-          node --test tests/site_static_data.test.cjs
-      - name: Уроки основного курса на сайте (сценарии, проверка ответов)
-        run: node --test tests/site_course.test.cjs
+          node --test tests/site_grammar_policy.test.cjs tests/site_grammar.test.cjs tests/site_grammar_reference.test.cjs tests/grammar_stage3.test.cjs tests/site_static_data.test.cjs tests/site_course.test.cjs
       - name: Тесты бота на Cloudflare
         run: |
           python -m espanol bot-data --no-audio
@@ -141,7 +173,9 @@ jobs:
           if-no-files-found: warn
 
   static-data-browser:
-    runs-on: ubuntu-latest
+    needs: plan
+    if: ${{ !cancelled() && needs.plan.outputs.skip != 'true' }}
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
         with:
@@ -153,7 +187,7 @@ jobs:
       - name: Install Chromium test dependencies
         run: |
           pip install -r requirements.txt playwright
-          python -m playwright install --with-deps chromium
+          python -m playwright install chromium
       - name: Build without publication and test actual JSON loading
         run: |
           python -m espanol site
@@ -161,6 +195,9 @@ jobs:
           git worktree add --detach /tmp/ecd-site-baseline HEAD^
           (cd /tmp/ecd-site-baseline && python -m espanol site -o /tmp/ecd-site-before/index.html)
           python tests/site_static_browser.py --site site --baseline /tmp/ecd-site-before --report /tmp/site-static-browser.json
+      - name: Упражнения грамматики 56–59 в браузере
+        if: ${{ needs.plan.outputs.grammar != 'false' }}
+        run: |
           python tests/grammar_unit56_browser.py --site site --report /tmp/grammar-unit56-browser.json
           python tests/grammar_unit57_browser.py --site site --report /tmp/grammar-unit57-browser.json
           python tests/grammar_unit58_browser.py --site site --report /tmp/grammar-unit58-browser.json
@@ -186,6 +223,8 @@ jobs:
             /tmp/grammar56-screenshots/*.png
 
   owner-access-regression:
+    needs: plan
+    if: ${{ !cancelled() && needs.plan.outputs.skip != 'true' }}
     # Independent from the content linter, so authentication and lock tests run even when unrelated grammar checks fail.
     runs-on: ubuntu-latest
     steps:
@@ -205,7 +244,9 @@ jobs:
           (cd bot && npm ci --no-audit --no-fund && node --test test/site.test.js)
 
   grammar48-comic-checks:
-    runs-on: ubuntu-latest
+    needs: plan
+    if: ${{ !cancelled() && needs.plan.outputs.skip != 'true' && needs.plan.outputs.grammar != 'false' }}
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -216,7 +257,7 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: "22"
-      - run: python -m playwright install --with-deps chromium
+      - run: python -m playwright install chromium
       - name: Unit 48 schema, content and six illustrated scenes
         run: |
           python tools/grammar_schema_docs.py --check
@@ -242,7 +283,9 @@ jobs:
           if-no-files-found: warn
 
   grammar-summary-responsive:
-    runs-on: ubuntu-latest
+    needs: plan
+    if: ${{ !cancelled() && needs.plan.outputs.skip != 'true' && needs.plan.outputs.grammar != 'false' }}
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
@@ -253,7 +296,7 @@ jobs:
       - name: Install real Chromium test dependencies
         run: |
           pip install -r requirements.txt playwright
-          python -m playwright install --with-deps chromium
+          python -m playwright install chromium
       - name: Build local site (no deployment)
         run: python -m espanol site --preview
       - name: All grammar summaries at 14 widths, both themes and all selector variants
