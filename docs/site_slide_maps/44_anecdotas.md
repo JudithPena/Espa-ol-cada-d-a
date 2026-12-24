@@ -119,7 +119,7 @@
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
 | 1 | C~: выбор на слух | на слух «Canté en la fiesta e hice el ridículo.» → Я спел на празднике и опозорился. | — |
-| 2 | C~: выбор на слух | на слух «¿Vives en el tercero? ¡No me digas!» → Ты живёшь на третьем? Да ты что! | — |
+| 2 | C~: выбор на слух | на слух «¿Vives en el tercero? ¡No me digas!» → Ты живёшь на четвёртом? Да ты что! | — |
 | 3 | I~: диктант | на слух «Mi primo solo dice tonterías.» → tonterías | — |
 | 4 | I~: диктант | на слух «¿Ya no haces locuras?» → haces locuras | — |
 | 5 | C~: выбор на слух | на слух «Te voy a contar una anécdota de mi viaj…» → anécdota | — |
@@ -450,8 +450,8 @@
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | I: ввод | No fui a la fiesta porque ya (quedar, yo) ___ con mis suegr… → había quedado | — |
-| 2 | C: выбор | Ayer ___ estudiando hasta las once. → estuve | — |
+| 1 | C: выбор | ¿Tú ya ___ esta película? → habías visto | — |
+| 2 | I: ввод | «Поезд только что ушёл» (salir). → El tren acaba de salir | — |
 | 3 | C: выбор | Vi a mi ex en la calle y ___ de esconderme. → estuve a punto | — |
 | 4 | C: выбор | Se perdieron en el bosque y ___ durmiendo en el coche. → acabaron | — |
 | 5 | C: выбор | Cuando ___ a llover, estábamos en la playa. → se puso | — |

@@ -83,6 +83,8 @@ def generated_forms(item: VocabItem, features: frozenset[str] | set[str]) -> set
                 out.update(morph.subjunctive(inf, info))
             if "imperfect_subjunctive" in features:
                 out.update(morph.imperfect_subjunctive(inf, info))
+            if "imperfect_subjunctive_se" in features:
+                out.update(morph.imperfect_subjunctive_se(inf, info))
     return {f.lower() for f in out}
 
 
@@ -185,7 +187,7 @@ def _write_texts(d) -> list[str]:
 
 
 def _compose_item_texts(it) -> list[str]:
-    out = [it["q"], it["format"], it["sample"], it["sample_ru"], it["explain"]]
+    out = [it["q"], it["format"], it["sample"], it["sample_ru"], it["simple"], it["simple_ru"], it["explain"]]
     for c in it["checks"]:
         out += [c["label"], *c["any"], *c["all"], *c["starts"], *c["if"]]
     return out

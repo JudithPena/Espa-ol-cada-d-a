@@ -535,6 +535,13 @@ def imperfect_subjunctive(infinitive: str, info: dict | None = None) -> list[str
     return [third + "ra", third + "ras", third + "ra", accented + "ramos", third + "rais", third + "ran"]
 
 
+def imperfect_subjunctive_se(infinitive: str, info: dict | None = None) -> list[str]:
+    """То же время с окончанием -se: hablase, pudieses, fuese, viésemos."""
+    return [form[::-1].replace(end[::-1], new[::-1], 1)[::-1]
+            for form, end, new in zip(imperfect_subjunctive(infinitive, info), ("ra", "ras", "ra", "ramos", "rais", "ran"),
+                                      ("se", "ses", "se", "semos", "seis", "sen"))]
+
+
 def split_clitics(word: str) -> list[str]:
     """Глагол без слитых местоимений и без знаков ударения: contarte → contar, dímelo → di, diciéndole → diciendo.
 

@@ -97,6 +97,33 @@ CAST: dict[str, tuple[str, str, str]] = {
     "Mecánico": ("m", M + "@-20Hz", "mecanico"),
     "Joaquín": ("m", M + "@-21Hz", "joaquin"),
     "Farmacéutica": ("f", F1 + "@+5Hz", "farmaceutica"),
+    # B2 (темы 68–97), отель «Универсо»: временные голоса edge-tts, портретов пока нет
+    "Nuria": ("f", F1 + "@+1Hz", "nuria"),
+    "Teresa": ("f", F2 + "@-11Hz", "teresa"),
+    "Pilar": ("f", F1 + "@-16Hz", "pilar"),
+    "Daryna": ("f", F2 + "@+2Hz", "daryna"),
+    "Valeria": ("f", F2 + "@+7Hz", "valeria"),
+    "Amparo": ("f", F2 + "@-13Hz", "amparo"),
+    "Don Vicente": ("m", M + "@-22Hz", "don_vicente"),
+    "Reme": ("f", F1 + "@-13Hz", "reme"),
+    "Don Antonio": ("m", M + "@-12Hz", "don_antonio"),
+    "Operadora": ("f", F1 + "@-5Hz", "operadora"),
+    "Nico": ("m", M + "@+8Hz", "nico"),
+    "Alba": ("f", F2 + "@+5Hz", "alba"),
+    "Rubén": ("m", M + "@+4Hz", "ruben"),
+    "Berta": ("f", F2 + "@-15Hz", "berta"),
+    "Noa": ("f", F2 + "@+13Hz", "noa"),
+    "Rocío": ("f", F1 + "@+7Hz", "rocio"),
+    "Emilio": ("m", M + "@-25Hz", "emilio"),
+    "Doña Luz": ("f", F1 + "@-17Hz", "dona_luz"),
+    "Inés": ("f", F1 + "@+3Hz", "ines"),
+    "Óscar": ("m", M + "@-9Hz", "oscar"),
+    "Adela": ("f", F1 + "@-3Hz", "adela"),
+    "Mateo": ("m", M + "@+11Hz", "mateo"),
+    "Martín": ("m", M + "@+9Hz", "martin"),
+    "Ignacio": ("m", M + "@-22Hz", "ignacio"),
+    "Ferrer": ("m", M + "@-23Hz", "ferrer"),
+    "Anselmo": ("m", M + "@-24Hz", "anselmo"),
 }
 _SPARE = {"f": [F1, F2, F1 + "@-8Hz", F2 + "@+6Hz", F1 + "@+6Hz", F2 + "@-8Hz"],
           "m": [M, M + "@-14Hz", M + "@+8Hz", M + "@-6Hz", M + "@+14Hz"]}
@@ -231,6 +258,7 @@ def audio_texts(data: dict) -> dict[str, tuple[str, str]]:
             elif t == "compose":
                 for it in b["items"]:
                     add(it.get("sample"))
+                    add(it.get("simple"))
             elif t == "chat":   # реплики собеседника — его голосом; ответы ученика звучат после проверки
                 voice = b["cast"][b["who"]]["v"]
                 for line in [it["line"] for it in b["items"]] + b["end"]:

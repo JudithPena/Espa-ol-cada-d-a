@@ -184,7 +184,7 @@ function blockSteps(b, li) {
 // они не идут (skillPool берёт только blockSteps): ответ свой у каждого ученика, а разговор без своих ходов не понять.
 function composeStep(b, it, li) {
   return { type: "compose", title: b.title, q: it.q, format: it.format, words: it.words, sentences: it.sentences, checks: it.checks || [],
-           sample: it.sample, sampleRu: it.sampleRu, explain: it.explain, key: `${LESSONS[li]?.id}|co|${norm(String(it.q).replace(/<[^>]*>/g, " "))}`, ...refsOf(it, li, b) };
+           sample: it.sample, sampleRu: it.sampleRu, simple: it.simple, simpleRu: it.simpleRu, explain: it.explain, key: `${LESSONS[li]?.id}|co|${norm(String(it.q).replace(/<[^>]*>/g, " "))}`, ...refsOf(it, li, b) };
 }
 function openSteps(b, li, k) {
   if (b.t === "compose") return b.items.map(it => composeStep(b, it, li));
@@ -275,17 +275,20 @@ function composeGive() {
   s.fb = wNorm(s.value) ? composeChecks(st, s.value) : null; s.passed = false;
   answer(false, st, { revealed: true, requeue: false });
 }
+// Абзацы письма — переносы строк; запись образца ищем по тексту без них.
+const sampleHTML = (label, es, ru, note = "") => { const said = es.replace(/\s+/g, " "); return `<div class="cosample"><span class="lbl">${label}</span><div class="row2"><span class="es">${esc(es)}</span>${canSay(said) ? playBtn(said) : ""}</div>${ru ? `<span class="tr">${ru}</span>` : ""}${note}</div>`; };
 function composeHTML(st) {
   const s = S.state, done = !!s.result, chars = ["á", "é", "í", "ó", "ú", "ü", "ñ", "¿", "¡"];
   const list = s.fb ? `<ul class="cocheck" role="status">${s.fb.map(c => `<li class="${c.ok ? "ok" : "no"}">${c.ok ? "✓" : "○"} ${c.label}</li>`).join("")}</ul>` : "";
   const unk = done && wNorm(s.value) ? composeUnknown(s.value) : [];
-  return `<div class="wbox"><small class="muted">Сначала скажите ответ вслух. Проверка учитывает отдельные признаки текста, а не всю грамматику.</small><textarea class="field cofield ${done ? (s.passed ? "right" : "") : s.flash ? "almost" : ""}" id="coans" rows="4" ${done ? "disabled" : ""}
+  return `<div class="wbox"><small class="muted">Сначала скажите ответ вслух. Проверка учитывает отдельные признаки текста, а не всю грамматику.</small><textarea class="field cofield ${done ? (s.passed ? "right" : "") : s.flash ? "almost" : ""}" id="coans" rows="${st.words?.[0] >= 60 ? 10 : 4}" ${done ? "disabled" : ""}
       autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" lang="es" placeholder="${esc(st.format || "Напишите по-испански")}" aria-label="${esc(st.format || "Ваш текст")}">${esc(s.value || "")}</textarea>
     ${done ? "" : `<div class="chars" role="group" aria-label="Испанские буквы и знаки">${chars.map(c => `<button type="button" data-wchar="${c}" aria-label="Вставить ${c}">${c}</button>`).join("")}</div>`}
     ${s.fb && !done ? `<div class="wwhy" role="status">Почти готово. Дополните текст: не хватает отмеченного ○.</div>` : ""}${list}
     ${unk.length ? `<p class="counk">Этих слов нет в курсе — проверьте, что они написаны верно: <b>${unk.map(esc).join(", ")}</b></p>` : ""}
-    ${done ? `<div class="cosample"><span class="lbl">Образец</span><div class="row2"><span class="es">${esc(st.sample)}</span>${canSay(st.sample) ? playBtn(st.sample) : ""}</div>${st.sampleRu ? `<span class="tr">${st.sampleRu}</span>` : ""}
-      <span class="muted">Ваш вариант может быть другим: сравните, какие слова и конструкции совпали.</span></div>` : ""}</div>`;
+    ${done && st.simple ? sampleHTML("Образец попроще", st.simple, st.simpleRu) : ""}
+    ${done ? sampleHTML(st.simple ? "Образец посильнее" : "Образец", st.sample, st.sampleRu,
+      '<span class="muted">Ваш вариант может быть другим: сравните, какие слова и конструкции совпали.</span>') : ""}</div>`;
 }
 // Задание к источнику (диалогу, тексту, миссии своего урока): без него не ответить, поэтому оно не уходит
 // ни в конец урока, ни в повторение. У ещё не перестроенных уроков — прежняя метка ctx.
@@ -467,12 +470,19 @@ function newSession(props) {
 // Урок со сценарием открывается сразу полезным шагом: без титульного слайда и без случайных «Вспомним».
 // Уровень, тема, название и цель — в шапке плеера. Повторение прошлого — только блоком review, где его поставил автор.
 // Мини-циклы привязаны к карточкам. Номера уроков и ссылки на авторские блоки не меняются.
+// С B2 задания по-испански (решение автора), перевод слова остаётся.
+const PRACTICE_RU = {pairs:"Найдите пары по памяти", gap:"Вставьте выражение из карточки", build:"Соберите выражение", hear:"Запишите на слух",
+  recall:"Напишите по памяти", ask:"Вспомните по карточке: {}", article:" (с артиклем)", format:"По-испански"};
+const PRACTICE_ES = {pairs:"Relaciona de memoria", gap:"Completa con la palabra de la tarjeta", build:"Ordena la expresión", hear:"Escucha y escribe",
+  recall:"Escribe de memoria", ask:"¿Cómo se dice «{}»?", article:" (con el o la)", format:"en español"};
+const practiceTexts = li => ["B2","C1"].includes(levelOf(li)) ? PRACTICE_ES : PRACTICE_RU;
 function practicePrompt(w, variant, li) {
+  const T = practiceTexts(li);
   const example = w.ex?.[0], simple = /^[¡¿a-záéíóúüñ ,.?!…]+$/iu.test(w.es) && !/[.…]/.test(w.es);
   const info = {li, targets:[w.es], practice:true, key:"palabra|" + w.es, free:true, rule:[]};
   const explain = esc(w.es) + " — " + esc(w.ru) + (example ? "<br>" + esc(example[0]) + " — " + esc(example[1]) : "");
   const input = (q, a, title, more={}) => ({...info, type:"write", q, a:[a], show:a, title, chars:true,
-    format:"По-испански", explain, mistakes:{}, ...more});
+    format:T.format, explain, mistakes:{}, ...more});
   // Реальный пример карточки. Не подставляем сюда изменённую словоформу.
   if (simple && example && variant % 3 !== 1) {
     const text = example[0], at = text.toLowerCase().indexOf(w.es.toLowerCase());
@@ -480,16 +490,16 @@ function practicePrompt(w, variant, li) {
     if (at >= 0 && !/\p{L}/u.test(text[at-1] || "") && !/\p{L}/u.test(text[end] || "") && text.length > w.es.length+3) {
       const gap = text.slice(0,at) + "___" + text.slice(end);
       return input(esc(gap) + "<br><small>" + esc(example[1]) + "</small>", w.es,
-        "Вставьте выражение из карточки · " + esc(w.ru));
+        T.gap + " · " + esc(w.ru));
     }
   }
   if (simple && w.es.split(" ").length >= 3 && variant % 2)
-    return {...info,type:"build",title:"Соберите выражение",es:w.es,ru:w.ru,extra:[],alt:[]};
+    return {...info,type:"build",title:T.build,es:w.es,ru:w.ru,extra:[],alt:[]};
   if (simple) {
-    const prompt = "Вспомните по карточке: " + esc(w.ru) + (/^(el|la|los|las) /i.test(w.es) ? " (с артиклем)" : "");
+    const prompt = T.ask.replace("{}", () => esc(w.ru)) + (/^(el|la|los|las) /i.test(w.es) ? T.article : "");
     if (variant%3===1 && w.say && wNorm(w.say)===wNorm(w.es))
-      return input("",w.es,"Запишите на слух",{say:w.say,noaudio:{q:prompt,a:[w.es],show:w.es}});
-    return input(prompt,w.es,"Напишите по памяти");
+      return input("",w.es,T.hear,{say:w.say,noaudio:{q:prompt,a:[w.es],show:w.es}});
+    return input(prompt,w.es,T.recall);
   }
   // У пар форм и оборотов с многоточием не требуем печатать служебную запись.
   const pool = knownPool(li).filter(x=>x.li<li || x.es===w.es);
@@ -520,7 +530,7 @@ function smallPortions(steps, i) {
         if(old.type==="word"&&!trio.some(w=>w.ru===old.word.ru||w.es===old.word.es))trio.push(old.word);
       }
       if(n>1 && new Set(trio.map(w=>w.ru)).size===trio.length) {
-        out.push({type:"match",li:i,practice:true,targets,title:"Найдите пары по памяти",free:true,rule:[],
+        out.push({type:"match",li:i,practice:true,targets,title:practiceTexts(i).pairs,free:true,rule:[],
           pairs:trio.map(w=>[w.es,w.ru,w.say,""])});
       } else {
         pack.forEach((w,j)=>out.push(practicePrompt(w,group+j,i)));

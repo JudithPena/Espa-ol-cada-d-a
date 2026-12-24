@@ -17,7 +17,7 @@
 | 1 | T: text | Вы на финишной прямой! Новых слов нет: всё, что нужно, вы уже знаете. Проведите неделю в … | — |
 | 2 | T: mission | Гостиница | — |
 | 3 | C: выбор | Вас зовут Марта Лопес. → Me llamo Marta López. | `hotel` |
-| 4 | C: выбор | Какая у вас комната? → № 12 на втором этаже | `hotel` |
+| 4 | C: выбор | Какая у вас комната? → № 12 на третьем этаже | `hotel` |
 | 5 | C: выбор | ¿Qué tal el viaje? → Bien, pero estoy muy cansada. | `hotel` |
 | 6 | T: mission | В номере | — |
 | 7 | I: ввод | Recepcionista: ¿Todo bien en la habitación? — Скажите: «В н… → En la habitación no hay tele | `habitacion` |

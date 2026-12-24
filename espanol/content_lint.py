@@ -231,7 +231,10 @@ def warnings(course: Course, lexicon: Lexicon | None = None) -> list[tuple[str, 
         # TST-02: фраза из 3+ слов с единственным допустимым ответом
         for b, it in writes:
             first, q = (it["answers"][0] if it["answers"] else ""), plain(it["q"])
-            quote = re.match(r"Как .*сказано", q) or not re.search(r"[А-Яа-яЁё]", q)   # цитата из текста, исправление ошибки
+            # Цитата из текста, исправление ошибки. С B2 задания по-испански: вопрос без русских букв там ни о чём не говорит,
+            # «цитата» — только пропуск внутри фразы.
+            spanish = not re.search(r"[А-Яа-яЁё]", q)
+            quote = re.match(r"Как .*сказано", q) or spanish and (lesson.unit.level in ("A0", "A1", "A2", "B1") or "___" in q)
             # Подлежащее названо существительным или именем (Mi padre es serio, Carlos es camarero): другого
             # естественного порядка у такой фразы нет — один ответ здесь не упущение.
             words = spanish_words(first)

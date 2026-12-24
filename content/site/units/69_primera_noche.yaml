@@ -1,0 +1,3210 @@
+id: primera_noche
+number: 69
+level: B2
+title: "Algo se ha caído arriba"
+goals:
+  - "рассказать о том, что случилось нечаянно: se me cayó, se le olvidó"
+  - "сказать, что чуть не случилось: por poco me caigo"
+  - "рассказать страшную историю и успокоить того, кто боится"
+
+# План B2, тема 69: se + me/te/le (B2-2), por poco, sentí llegar a alguien (B1-4). Первые две ночи в отеле, 11–13 февраля. Наверху тайком занимается Матео, внук Пилар; факультет он скрывает до темы 94.
+# Карта экранов: docs/site_slide_maps/69_primera_noche.md
+lessons:
+  - id: llegada
+    kind: dialogue
+    title: "El viento ha dicho «perdón»"
+    goal: "понять, что не так с отелем и с ветром"
+    version: 2
+    vocab:
+      - "🔦 la linterna [линтэ́рна] — фонарик :: La linterna ya no funciona. — Фонарик больше не работает."
+      - "🪰 por si las moscas [пор си лас мо́скас] — на всякий случай {forms: [por si las moscas], reg: разговорное} :: Llevo dos velas, por si las moscas. — Беру две свечи, на всякий случай."
+      - "🌃 en plena noche [эн пле́на но́чэ] — посреди ночи {forms: [en plena noche]} :: Me llamó en plena noche. — Он позвонил мне посреди ночи."
+      - "😤 maldito/a [мальди́то, мальди́та] — проклятый {reg: разговорное} :: ¡Maldito viento! — Проклятый ветер!"
+    blocks:
+      - "Valdeniebla, 11 de febrero. Son las seis de la tarde y ya es de noche. Nuria y Pilar llegan al hotel a pie."
+      - dialogue:
+          id: llegada_69
+          hidden: true
+          lines:
+            - "Pilar: Ya hemos llegado. El hotel Universo. | Вот мы и пришли. Отель «Универсо»."
+            - "Nuria: Es más grande que en la foto. | Он больше, чем на фотографии."
+            - "Pilar: La foto es de 1958. Entonces tenía todas las ventanas. | Фотография 1958 года. Тогда у него были все окна."
+            - "Nuria: ¿Dónde se enciende la luz? | А где тут включается свет?"
+            - "Pilar: En ningún sitio. La cortaron en 1979. | Нигде. Его отключили в 1979 году."
+            - "Nuria: ¿Y don Anselmo vivió aquí cuarenta años sin luz? | И дон Ансельмо прожил здесь сорок лет без света?"
+            - "Pilar: Con velas. Decía que así las facturas se leen peor. | При свечах. Говорил, что так счета хуже читаются."
+            - "Nuria: Yo he traído una linterna. ¡Vaya! Se me ha caído. | А я привезла фонарик. Ой! Он у меня упал."
+            - "Pilar: Tome la mía. Y dos velas más, por si las moscas. | Возьмите мой. И ещё две свечи, на всякий случай."
+            - "Nuria: ¿Hay moscas en febrero? | В феврале есть мухи?"
+            - "Pilar: No, mujer. Es una manera de hablar. | Да нет. Это просто так говорят."
+            - "Nuria: ¿Usted no se queda? | А вы не останетесь?"
+            - "Pilar: ¿Aquí, en plena noche? Ni loca. | Здесь, посреди ночи? Ни за что."
+            - "Nuria: ¿Qué ha sido eso? | Что это было?"
+            - "Pilar: El viento. Siempre tira cosas. | Ветер. Он вечно что-нибудь роняет."
+            - "Nuria: El viento ha dicho «perdón». | Ветер сказал «извините»."
+            - "Pilar: ¡Maldito viento! Por lo menos es educado. | Проклятый ветер! Зато воспитанный."
+      - choose:
+          title: "¿Qué has entendido?"
+          source: llegada_69
+          items:
+            - q: "¿Por qué no hay luz en el hotel?"
+              options: "La cortaron hace muchos años. | Se ha ido por la nieve. | Pilar no sabe dónde se enciende."
+              explain: "«En ningún sitio. La cortaron en 1979»."
+            - q: "¿Para qué le da Pilar dos velas más?"
+              options: "Por si hay algún problema. | Porque hay muchos insectos. | Para leer las facturas."
+              explain: "«Por si las moscas» no habla de insectos."
+            - q: "¿Qué tiene de raro el viento?"
+              options: "Pide perdón. | No hace ruido. | Viene de abajo."
+              explain: "Algo se ha caído arriba, y alguien se ha disculpado."
+      - learn: ["la linterna", "por si las moscas", "en plena noche", "maldito/a"]
+      - match:
+          title: "Relaciona las parejas"
+          free: true
+          rule: none
+          pairs: ["la linterna — фонарик", "por si las moscas — на всякий случай", "en plena noche — посреди ночи", "maldito/a — проклятый"]
+      - note:
+          id: se_ha_caido
+          slide: new
+          text: "Nuria no quería tirar la linterna. Por eso no dice «he tirado la linterna», sino _**se me ha caído** la linterna_."
+      - more:
+          title: "По-русски"
+          text: "Нурия не хотела ронять фонарик. Поэтому она говорит не «я уронила», а **se me ha caído**: «он у меня упал», само вышло."
+      - choose:
+          title: "¿Fue sin querer?"
+          free: true
+          rule: se_ha_caido
+          items:
+            - q: "«Se me ha caído el vaso». ¿Lo has hecho a propósito?"
+              options: "No, ha sido sin querer. | Sí, estaba enfadado. | Sí, porque estaba roto."
+              explain: "Se me ha caído: ha pasado sin querer."
+      - choose:
+          title: "¿Qué palabra falta?"
+          free: true
+          rule: none
+          items:
+            - q: "Hace sol, pero lleva el paraguas, ___. — Светит солнце, но зонт возьми, на всякий случай."
+              options: "por si las moscas | en plena noche | linterna"
+              explain: "por si las moscas — на всякий случай."
+            - q: "Se despertó ___ y no pudo volver a dormirse. — Она проснулась посреди ночи и больше не смогла уснуть."
+              options: "en plena noche | por si las moscas | linterna"
+              explain: "en plena noche — посреди ночи."
+      - write:
+          title: "Escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - q: "Включи фонарик, а то я ничего не вижу. Enciende la ___, que no veo nada."
+              a: linterna
+              format: "una palabra"
+              explain: "Enciende la linterna, que no veo nada. — Включи фонарик, а то я ничего не вижу."
+            - q: "Эта проклятая дверь не открывается. Esta ___ puerta no se abre."
+              a: maldita
+              format: "una palabra"
+              explain: "Esta maldita puerta no se abre. — Эта проклятая дверь не открывается."
+      - build:
+          title: "Ordena la frase"
+          free: true
+          rule: none
+          items:
+            - es: "Se me ha caído la linterna en plena noche."
+              ru: "Посреди ночи у меня упал фонарик."
+              extra: [he]
+      - choose:
+          title: "Escucha y elige"
+          free: true
+          rule: none
+          items:
+            - say: "Hace sol, pero lleva el paraguas, por si las moscas."
+              options: "Светит солнце, но зонт возьми, на всякий случай. | Идёт дождь, поэтому возьми зонт. | Солнце светит, зонт можно не брать."
+              explain: "Hace sol, pero lleva el paraguas, por si las moscas. — Светит солнце, но зонт возьми, на всякий случай."
+              noaudio:
+                q: "¿Qué significa «Hace sol, pero lleva el paraguas, por si las moscas»?"
+                options: "Светит солнце, но зонт возьми, на всякий случай. | Идёт дождь, поэтому возьми зонт. | Солнце светит, зонт можно не брать."
+            - say: "¡Maldito viento!"
+              options: "Проклятый ветер! | Какой приятный ветер! | Ветра совсем нет."
+              explain: "¡Maldito viento! — Проклятый ветер!"
+              noaudio:
+                q: "¿Qué significa «¡Maldito viento!»?"
+                options: "Проклятый ветер! | Какой приятный ветер! | Ветра совсем нет."
+      - recap:
+          phrase: "Por lo menos es educado."
+
+  - id: se_me_cayo
+    kind: grammar
+    title: "Se me cayó, se le olvidó"
+    goal: "сказать, что всё вышло само, без вашей вины"
+    version: 2
+    allow: [sin, querer, a, "propósito", la, culpa, culpas]
+    blocks:
+      - "A Nuria se le ha caído la linterna. A Pilar se le han olvidado las gafas. Nadie tiene la culpa."
+      - table:
+          title: "Palabras de la lección"
+          rows:
+            - ["sin querer", "нечаянно"]
+            - ["a propósito", "нарочно"]
+            - ["la culpa", "вина"]
+      - compare:
+          id: culpa_suerte
+          title: "¿Lo hice yo o pasó solo?"
+          slide: new
+          cards:
+            - head: "lo hago yo"
+              say: false
+              label: "he roto"
+              tone: blue
+              ex: ["**He roto** la carta. — Я порвал письмо (так решил).", "**Tiré** las llaves al río. — Я выбросила ключи в реку."]
+            - head: "pasa sin querer"
+              say: false
+              label: "se me ha roto"
+              tone: sun
+              ex:
+                - "**Se me ha roto** el vaso. — У меня разбился стакан."
+                - "**Se me cayeron** las llaves al río. — У меня упали в реку ключи."
+      - more:
+          title: "По-русски"
+          text: "Слева — действие: я так решил. Справа — случай: вещь упала, разбилась, потерялась сама, а я просто оказался рядом. По-русски похоже: «у меня упало»."
+      - table:
+          id: a_quien
+          slide: new
+          title: "¿A quién le pasa?"
+          rows:
+            - ["a mí", "se **me** cayó la linterna"]
+            - ["a ti", "se **te** cayó la linterna"]
+            - ["a él, a ella, a usted", "se **le** cayó la linterna"]
+            - ["a nosotros", "se **nos** cayó la linterna"]
+            - ["a vosotros", "se **os** cayó la linterna"]
+            - ["a ellos, a ustedes", "se **les** cayó la linterna"]
+      - more:
+          title: "По-русски"
+          text: "**Se** стоит всегда. За ним — тот, с кем это случилось: _me, te, le, nos, os, les_."
+      - note:
+          id: uno_o_varios
+          slide: new
+          text: "El verbo mira la cosa, no la persona: _se me **cayó** la llave_, pero _se me **cayeron** las llaves_."
+      - more:
+          title: "По-русски"
+          text: "Глагол согласуется с вещью, а не с человеком: упал **один** ключ — _cayó_, упали **ключи** — _cayeron_."
+      - table:
+          id: verbos_se
+          title: "Lo que nos pasa sin querer"
+          rows:
+            - [caerse, "Se me ha caído el móvil."]
+            - [olvidarse, "Se le olvidó la cita."]
+            - [perderse, "Se nos han perdido las maletas."]
+            - [romperse, "Se te han roto los pantalones."]
+            - [acabarse, "Se les acabó el pan."]
+            - [apagarse, "Se me ha apagado la vela."]
+      - more:
+          title: "По-русски"
+          text: "Упал, забылся, потерялся, сломался, закончился, погас — шесть глаголов, с которыми это слышно каждый день."
+      - choose:
+          title: "Elige la forma"
+          skill: se_me_b2
+          rule: a_quien
+          items:
+            - q: "A Pilar ___ las gafas."
+              options: "se le olvidaron | se le olvidó | se me olvidaron"
+              explain: "Las gafas: varias. A Pilar: le → se le olvidaron."
+            - q: "(A mí) ___ el vaso."
+              options: "Se me ha roto | Se le ha roto | Se me han roto"
+              explain: "A mí: me. El vaso: uno → se me ha roto."
+            - q: "A los vecinos ___ el dinero."
+              options: "se les acabó | se le acabó | se les acabaron"
+              explain: "A los vecinos: les. El dinero → se les acabó."
+            - q: "¿(A ti) ___ las llaves otra vez?"
+              options: "Se te han perdido | Se te ha perdido | Te han perdido"
+              explain: "Se + te. Las llaves → se te han perdido."
+      - write:
+          title: "Ha sido sin querer"
+          skill: se_me_b2
+          rule: a_quien
+          format: "cuatro palabras"
+          items:
+            - q: "He olvidado la cita. → ___ la cita."
+              a: "Se me ha olvidado"
+              explain: "A mí → se me ha olvidado."
+              mistakes:
+                "Se me han olvidado": "La cita es una: **se me ha olvidado**."
+      - write:
+          title: "Completa la frase"
+          skill: se_me_b2
+          rule: uno_o_varios
+          format: "dos palabras"
+          items:
+            - q: "A Nuria se ___ la vela. (apagarse, ayer)"
+              a: "le apagó"
+              explain: "A Nuria: le. La vela → se le apagó."
+              mistakes:
+                "le apagaron": "La vela es una: **se le apagó**."
+            - q: "A mí se ___ los platos. (caerse, ayer)"
+              a: "me cayeron"
+              explain: "Los platos → se me cayeron."
+              mistakes:
+                "me cayó": "Los platos son varios: **se me cayeron**."
+            - q: "A nosotros se ___ el tiempo. (acabarse, ayer)"
+              a: "nos acabó"
+              explain: "A nosotros: nos → se nos acabó."
+            - q: "¿A usted se ___ las entradas? (perderse, ayer)"
+              a: "le perdieron"
+              explain: "A usted: le. Las entradas → se le perdieron."
+      - build:
+          title: "Ordena la frase"
+          skill: se_me_b2
+          rule: uno_o_varios
+          items:
+            - es: "Se me olvidó cerrar la ventana."
+              ru: "Я забыла закрыть окно."
+              extra: ["olvidé"]
+            - es: "A Mateo se le cayeron los libros."
+              ru: "У Матео упали книги."
+              extra: ["cayó"]
+      - choose:
+          title: "Escucha y elige la traducción"
+          skill: se_me_b2
+          rule: culpa_suerte
+          items:
+            - say: "Se nos ha roto la mesa."
+              options: "У нас сломался стол. | Мы сломали их стол. | Наш стол починили."
+              explain: "Se nos ha roto la mesa. — У нас сломался стол."
+              noaudio:
+                q: "¿Qué significa «Se nos ha roto la mesa»?"
+                options: "У нас сломался стол. | Мы сломали их стол. | Наш стол починили."
+            - say: "Se te ha caído algo."
+              options: "У тебя что-то упало. | Ты что-то уронил нарочно. | Ты чуть не упал."
+              explain: "Se te ha caído algo. — У тебя что-то упало."
+              noaudio:
+                q: "¿Qué significa «Se te ha caído algo»?"
+                options: "У тебя что-то упало. | Ты что-то уронил нарочно. | Ты чуть не упал."
+      - write:
+          title: "Contesta sin culpa"
+          skill: se_me_b2
+          rule: verbos_se
+          format: "tres palabras"
+          items:
+            - q: "—¿Y el pan? —Lo siento, se ___. (olvidarse, a mí, hoy)"
+              a: "me ha olvidado"
+              explain: "El pan: uno → se me ha olvidado."
+            - q: "—¿Por qué no llamasteis? —Porque se ___ la batería. (acabarse, a nosotros, hoy)"
+              a: "nos ha acabado | nos había acabado"
+              explain: "La batería → se nos ha acabado."
+      - recap:
+          phrase: "Se me ha apagado la vela."
+
+  - id: vocab_muebles
+    kind: vocab
+    title: "Un diván con historia"
+    goal: "описать старую мебель и выбрать, на чём спать"
+    version: 2
+    allow: ["bufé", la, pata, patas, el, "huésped", "huéspedes", muelle, muelles, sin, a]
+    vocab:
+      - "🛋️ el diván [диба́н] — диван, кушетка {note: \"В квартире чаще говорят _el sofá_; _el diván_ — без спинки или старинный.\"} :: El gato duerme en el diván. — Кот спит на диване."
+      - "🪑 la mecedora [мэθэдо́ра] — кресло-качалка :: La abuela lee en la mecedora. — Бабушка читает в кресле-качалке."
+      - "🍺 el taburete [табурэ́тэ] — табурет :: En la barra hay seis taburetes. — У стойки шесть табуретов."
+      - "🍽️ el aparador [апарадо́р] — буфет (мебель) :: Los platos están en el aparador. — Тарелки в буфете."
+      - "🏚️ el mobiliario [мобилья́рьо] — мебель, обстановка :: Todo el mobiliario es de madera. — Вся мебель деревянная."
+      - "⛺ plegable [плега́бле] — складной :: Tengo una bicicleta plegable. — У меня складной велосипед."
+      - "🥚 oval [оба́ль] — овальный :: La mesa es oval. — Стол овальный."
+      - "⚖️ el bufete [буфэ́тэ] — адвокатская контора; (редко) буфет {note: \"Буфет с посудой в Испании — _el aparador_, шведский стол — _el bufé_.\"} :: Trabaja en un bufete de abogados. — Он работает в адвокатской конторе."
+    blocks:
+      - "Nuria busca un sitio para dormir. Pilar conoce cada silla."
+      - table:
+          title: "Antes de escuchar"
+          rows:
+            - ["la pata", "ножка (стола, стула)"]
+            - ["el huésped", "постоялец, гость отеля"]
+            - ["el muelle", "пружина"]
+      - dialogue:
+          id: muebles_69
+          lines:
+            - "Nuria: ¿Y si duermo en este diván? | А если я посплю на этом диване?"
+            - "Pilar: En ese diván durmió un ministro. Se levantó con dolor de espalda y dejó la política. | На этом диване спал один министр. Встал с больной спиной и ушёл из политики."
+            - "Nuria: ¿Y la mecedora? | А кресло-качалка?"
+            - "Pilar: Es cómoda, pero se mueve sola. | Удобная, но качается сама."
+            - "Nuria: ¿Sola? | Сама?"
+            - "Pilar: Por el aire, mujer. Cierre la ventana. | От сквозняка. Закройте окно."
+            - "Nuria: ¿Qué hay en el aparador? | А что в буфете?"
+            - "Pilar: Platos para cien personas. Y una mesa plegable, por si vienen ciento cuatro. | Тарелки на сто человек. И складной стол — вдруг придут сто четыре."
+            - "Nuria: ¿Cuánto vale todo este mobiliario? | И сколько стоит вся эта мебель?"
+            - "Pilar: La mesa oval, mucho. Los taburetes, según las patas que les queden. | Овальный стол — много. Табуреты — смотря сколько ножек у них осталось."
+            - "Nuria: Creo que voy a dormir en el suelo. | Пожалуй, я лягу на полу."
+            - "Pilar: El suelo es del siglo diecinueve. Es lo mejor de la casa. | Пол девятнадцатого века. Это лучшее, что есть в доме."
+      - choose:
+          title: "¿Qué has entendido?"
+          source: muebles_69
+          items:
+            - q: "¿Por qué no es buena idea dormir donde durmió el ministro?"
+              options: "Es incómodo. | Es de un ministro. | Está ocupado."
+              explain: "El ministro «se levantó con dolor de espalda»."
+            - q: "Una de las sillas se mueve sola. ¿Por qué?"
+              options: "Entra aire por la ventana. | Hay alguien sentado. | Tiene un motor."
+              explain: "«Por el aire. Cierre la ventana»."
+            - q: "¿Por qué algunos muebles no valen casi nada?"
+              options: "Les faltan patas. | Son demasiado nuevos. | Son de otro hotel."
+              explain: "«Según las patas que les queden»."
+      - learn: ["el diván", "la mecedora", "el taburete", "el aparador"]
+      - match:
+          title: "Relaciona las parejas"
+          free: true
+          rule: none
+          pairs: ["el diván — диван, кушетка", "la mecedora — кресло-качалка", "el taburete — табурет", "el aparador — буфет (мебель)"]
+      - write:
+          title: "Escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - q: "Он лёг на кушетку и заговорил о своей матери. Se tumbó en el ___ y empezó a hablar de su madre."
+              a: "diván"
+              format: "una palabra"
+              explain: "Se tumbó en el diván y empezó a hablar de su madre. — Он лёг на кушетку и заговорил о своей матери."
+            - q: "Встань на табурет и достань верхнюю книгу. Súbete al ___ y coge el libro de arriba."
+              a: taburete
+              format: "una palabra"
+              explain: "Súbete al taburete y coge el libro de arriba. — Встань на табурет и достань верхнюю книгу."
+      - choose:
+          title: "¿Qué palabra falta?"
+          free: true
+          rule: none
+          items:
+            - q: "Se durmió en la ___ con el libro abierto. — Он уснул в кресле-качалке с открытой книгой."
+              options: "mecedora | diván | taburete"
+              explain: "la mecedora — кресло-качалка."
+            - q: "Abrió el ___ y sacó las copas buenas. — Она открыла буфет и достала парадные бокалы."
+              options: "aparador | diván | mecedora"
+              explain: "el aparador — буфет (мебель)."
+      - learn: ["el mobiliario", plegable, oval, "el bufete"]
+      - match:
+          title: "Relaciona las parejas"
+          free: true
+          rule: none
+          pairs: ["el mobiliario — мебель, обстановка", "plegable — складной", "oval — овальный", "el bufete — адвокатская контора; (редко) буфет"]
+      - choose:
+          title: "¿Qué palabra falta?"
+          free: true
+          rule: none
+          items:
+            - q: "El ___ de la oficina es de 1970. — Обстановка в офисе — 1970 года."
+              options: "mobiliario | aparador | bufete"
+              explain: "el mobiliario — мебель, обстановка."
+            - q: "Trae la silla ___, que no hay sitio. — Принеси складной стул, а то нет места."
+              options: "plegable | oval | mecedora"
+              explain: "plegable — складной."
+      - write:
+          title: "¿Qué mueble es?"
+          free: true
+          skill: casa_vieja_b2
+          rule: none
+          format: "una palabra"
+          items:
+            - q: "Se mueve un poco cuando te sientas, y mi abuela siempre se duerme en ella: la ___."
+              a: mecedora
+              explain: "Se mueve y da sueño: la mecedora."
+            - q: "Es una silla sin brazos y sin sitio para apoyar la espalda. En la barra de los bares hay muchos: el ___."
+              a: taburete
+              explain: "En la barra de un bar: el taburete."
+            - q: "Ahí se guardan los platos y las copas: el ___."
+              a: aparador
+              explain: "Para los platos: el aparador."
+            - q: "La abres para comer y la cierras para guardarla: una mesa ___."
+              a: plegable
+              explain: "Se abre y se cierra: plegable."
+      - choose:
+          title: "Escucha y elige"
+          free: true
+          rule: none
+          items:
+            - say: "Trae la silla plegable, que no hay sitio."
+              options: "Принеси складной стул, а то нет места. | Складной стул сломался. | Принеси стул, но не складной."
+              explain: "Trae la silla plegable, que no hay sitio. — Принеси складной стул, а то нет места."
+              noaudio:
+                q: "¿Qué significa «Trae la silla plegable, que no hay sitio»?"
+                options: "Принеси складной стул, а то нет места. | Складной стул сломался. | Принеси стул, но не складной."
+            - say: "En la barra hay seis taburetes."
+              options: "У стойки шесть табуретов. | В баре шесть посетителей. | Все табуреты заняты."
+              explain: "En la barra hay seis taburetes. — У стойки шесть табуретов."
+              noaudio:
+                q: "¿Qué significa «En la barra hay seis taburetes»?"
+                options: "У стойки шесть табуретов. | В баре шесть посетителей. | Все табуреты заняты."
+      - write:
+          title: "Escucha y escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - say: "El mobiliario de la oficina es de 1970."
+              q: "El ___ de la oficina es de 1970."
+              a: mobiliario
+              format: "una palabra"
+              noaudio:
+                q: "Обстановка в офисе — 1970 года. El ___ de la oficina es de 1970."
+                a: mobiliario
+                format: "una palabra"
+              explain: "El mobiliario de la oficina es de 1970. — Обстановка в офисе — 1970 года."
+            - say: "Tiene la cara oval y los ojos verdes."
+              q: "Tiene la cara ___ y los ojos verdes."
+              a: oval
+              format: "una palabra"
+              noaudio:
+                q: "У неё овальное лицо и зелёные глаза. Tiene la cara ___ y los ojos verdes."
+                a: oval
+                format: "una palabra"
+              explain: "Tiene la cara oval y los ojos verdes. — У неё овальное лицо и зелёные глаза."
+      - build:
+          title: "Ordena la frase"
+          free: true
+          rule: none
+          items:
+            - es: "El gato duerme en el diván."
+              ru: "Кот спит на диване."
+            - es: "Se durmió en la mecedora con el libro abierto."
+              ru: "Он уснул в кресле-качалке с открытой книгой."
+      - compose:
+          title: "Un mueble con historia"
+          free: true
+          skill: casa_vieja_b2
+          rule: none
+          items:
+            - q: "Describe en dos o tres frases un mueble de tu casa: qué es, cómo es y qué historia tiene."
+              format: "15–45 palabras"
+              words: [12, 70]
+              sentences: 2
+              checks:
+                - label: "el mueble"
+                  re: "\\b(divan|sofa|mecedora|taburete|aparador|mesa|silla|sillon|cama|armario|estanteria|escritorio|lampara|espejo|mueble)\\b"
+                - label: "cómo es"
+                  re: "\\b(plegable|oval|viej[oa]|antigu[oa]|nuev[oa]|grande|pequeñ[oa]|comod[oa]|incomod[oa]|de madera|roj[oa]|verde|azul|blanc[oa]|negr[oa]|marron|rot[oa]|fe[oa]|bonit[oa])\\b"
+                - label: "su historia"
+                  re: "\\b(era|fue|compr\\w+|encontr\\w+|hered\\w+|regal\\w+|trajo|traje|lleva|tiene|tenia|desde)\\b"
+              sample: "En mi cocina hay un taburete rojo de tres patas. Lo encontré en la calle el día que me mudé. Mis amigos se caen, pero yo ya sé cómo sentarme."
+              sample_ru: "У меня на кухне стоит красный табурет на трёх ножках. Я нашёл его на улице в день переезда. Друзья с него падают, а я уже знаю, как на нём сидеть."
+      - recap:
+          phrase: "El suelo es lo mejor de la casa."
+
+  - id: escucha_muebles
+    kind: practice
+    supplemental: true
+    title: "На слух · Свечи и табуреты"
+    goal: "узнать на слух слова о старом доме"
+    version: 2
+    allow: [a, la, el, de, en, con, los, "oído", sitio, hace, las, tiene, al, "está", su, que, cara, falta, es, por, significa, paraguas, palabras, "traducción", una, se, me, elige, frase, "qué"]
+    blocks:
+      - choose:
+          title: "Escucha y elige la traducción"
+          rule: none
+          items:
+            - say: "Se tumbó en el diván y empezó a hablar de su madre."
+              options: "Он лёг на кушетку и заговорил о своей матери. | Встань на табурет и достань верхнюю книгу. | Она открыла буфет и достала парадные бокалы."
+              explain: "Se tumbó en el diván y empezó a hablar de su madre. — Он лёг на кушетку и заговорил о своей матери."
+              noaudio:
+                q: "¿Qué significa «Se tumbó en el diván y empezó a hablar de su madre»?"
+                options: "Он лёг на кушетку и заговорил о своей матери. | Встань на табурет и достань верхнюю книгу. | Она открыла буфет и достала парадные бокалы."
+            - say: "Esta maldita puerta no se abre."
+              options: "Эта проклятая дверь не открывается. | Принеси складной стул, а то нет места. | Адвокатская контора — на улице Майор."
+              explain: "Esta maldita puerta no se abre. — Эта проклятая дверь не открывается."
+              noaudio:
+                q: "¿Qué significa «Esta maldita puerta no se abre»?"
+                options: "Эта проклятая дверь не открывается. | Принеси складной стул, а то нет места. | Адвокатская контора — на улице Майор."
+      - write:
+          title: "Escucha y escribe la palabra que falta"
+          rule: none
+          items:
+            - say: "Trae la silla plegable, que no hay sitio."
+              q: "Trae la silla ___, que no hay sitio."
+              a: plegable
+              format: "una palabra"
+              noaudio:
+                q: "Принеси складной стул, а то нет места. Trae la silla ___, que no hay sitio."
+                a: plegable
+                format: "una palabra"
+              explain: "Trae la silla plegable, que no hay sitio. — Принеси складной стул, а то нет места."
+            - say: "Abrió el aparador y sacó las copas buenas."
+              q: "Abrió el ___ y sacó las copas buenas."
+              a: aparador
+              format: "una palabra"
+              noaudio:
+                q: "Она открыла буфет и достала парадные бокалы. Abrió el ___ y sacó las copas buenas."
+                a: aparador
+                format: "una palabra"
+              explain: "Abrió el aparador y sacó las copas buenas. — Она открыла буфет и достала парадные бокалы."
+      - choose:
+          title: "Escucha y elige la palabra"
+          rule: none
+          items:
+            - say: "El bufete está en la calle Mayor."
+              q: "¿Qué palabra has oído?"
+              options: "bufete | maldita | diván"
+              noaudio:
+                q: "Адвокатская контора — на улице Майор. El ___ está en la calle Mayor."
+                options: "bufete | maldita | diván"
+              explain: "El bufete está en la calle Mayor. — Адвокатская контора — на улице Майор."
+            - say: "Tiene la cara oval y los ojos verdes."
+              q: "¿Qué palabra has oído?"
+              options: "oval | diván | plegable"
+              noaudio:
+                q: "У неё овальное лицо и зелёные глаза. Tiene la cara ___ y los ojos verdes."
+                options: "oval | diván | plegable"
+              explain: "Tiene la cara oval y los ojos verdes. — У неё овальное лицо и зелёные глаза."
+      - choose:
+          title: "Escucha y elige la traducción"
+          rule: none
+          items:
+            - say: "El mobiliario de la oficina es de 1970."
+              options: "Обстановка в офисе — 1970 года. | У неё овальное лицо и зелёные глаза. | Эта проклятая дверь не открывается."
+              explain: "El mobiliario de la oficina es de 1970. — Обстановка в офисе — 1970 года."
+              noaudio:
+                q: "¿Qué significa «El mobiliario de la oficina es de 1970»?"
+                options: "Обстановка в офисе — 1970 года. | У неё овальное лицо и зелёные глаза. | Эта проклятая дверь не открывается."
+            - say: "Súbete al taburete y coge el libro de arriba."
+              options: "Встань на табурет и достань верхнюю книгу. | Принеси складной стул, а то нет места. | Он лёг на кушетку и заговорил о своей матери."
+              explain: "Súbete al taburete y coge el libro de arriba. — Встань на табурет и достань верхнюю книгу."
+              noaudio:
+                q: "¿Qué significa «Súbete al taburete y coge el libro de arriba»?"
+                options: "Встань на табурет и достань верхнюю книгу. | Принеси складной стул, а то нет места. | Он лёг на кушетку и заговорил о своей матери."
+      - write:
+          title: "Escucha y escribe la palabra que falta"
+          rule: none
+          items:
+            - say: "Se durmió en la mecedora con el libro abierto."
+              q: "Se durmió en la ___ con el libro abierto."
+              a: mecedora
+              format: "una palabra"
+              noaudio:
+                q: "Он уснул в кресле-качалке с открытой книгой. Se durmió en la ___ con el libro abierto."
+                a: mecedora
+                format: "una palabra"
+              explain: "Se durmió en la mecedora con el libro abierto. — Он уснул в кресле-качалке с открытой книгой."
+            - say: "Hace sol, pero lleva el paraguas, por si las moscas."
+              q: "Hace sol, pero lleva el paraguas, ___."
+              a: "por si las moscas"
+              format: "4 palabras"
+              noaudio:
+                q: "Светит солнце, но зонт возьми, на всякий случай. Hace sol, pero lleva el paraguas, ___."
+                a: "por si las moscas"
+                format: "4 palabras"
+              explain: "Hace sol, pero lleva el paraguas, por si las moscas. — Светит солнце, но зонт возьми, на всякий случай."
+      - write:
+          title: "Escucha y escribe"
+          rule: none
+          format: "una frase en español"
+          items:
+            - say: "La mesa es oval."
+              a: "La mesa es oval"
+              explain: "La mesa es oval. — Стол овальный."
+              noaudio:
+                q: "Escribe en español: «Стол овальный»."
+                a: "La mesa es oval"
+            - say: "Me llamó en plena noche."
+              a: "Me llamó en plena noche"
+              explain: "Me llamó en plena noche. — Он позвонил мне посреди ночи."
+              noaudio:
+                q: "Escribe en español: «Он позвонил мне посреди ночи»."
+                a: "Me llamó en plena noche"
+
+  - id: por_poco
+    kind: grammar
+    title: "Por poco me caigo"
+    goal: "сказать, что чуть не случилось, но обошлось"
+    version: 2
+    allow: [el, "escalón", escalones, a, oscuras, cuidado, la]
+    blocks:
+      - "Nuria baja la escalera a oscuras. Falta un escalón. Lo sabe ahora."
+      - table:
+          title: "Palabras de la lección"
+          rows:
+            - ["el escalón", "ступенька"]
+            - ["a oscuras", "в темноте"]
+            - ["¡cuidado!", "осторожно!"]
+      - compare:
+          id: por_poco_o_no
+          title: "¿Pasó o no pasó?"
+          slide: new
+          cards:
+            - head: "pasó"
+              say: false
+              label: "me caí"
+              tone: blue
+              ex: ["**Me caí** por la escalera. — Я упал с лестницы.", "**Perdí** el tren. — Я опоздал на поезд."]
+            - head: "no pasó, pero casi"
+              say: false
+              label: "por poco me caigo"
+              tone: sun
+              ex:
+                - "**Por poco me caigo** por la escalera. — Я чуть не упал с лестницы."
+                - "**Por poco pierdo** el tren. — Я чуть не опоздал на поезд."
+      - more:
+          title: "По-русски"
+          text: "**Por poco** — «чуть не», «едва не»: этого не случилось. История в прошлом, а глагол стоит в настоящем: _por poco me **caigo**_."
+      - note:
+          id: por_poco_presente
+          slide: new
+          text: "**Por poco + presente**: hablamos de ayer, pero el verbo va en presente. _Ayer por poco **me caigo**_."
+      - more:
+          title: "По-русски"
+          text: "Речь о вчерашнем дне, но после _por poco_ — настоящее время. По-русски здесь прошедшее: «вчера чуть не упал»."
+      - note:
+          id: por_poco_no
+          slide: new
+          text: "¡Cuidado con el **no**! _Por poco **no** llego_ = he llegado, pero muy justo."
+      - more:
+          title: "По-русски"
+          text: "Осторожно с **no**: _por poco no llego_ — «едва успел». То есть успел, хоть и в последнюю минуту."
+      - choose:
+          title: "¿Qué pasó de verdad?"
+          skill: por_poco_b2
+          rule: por_poco_o_no
+          items:
+            - q: "«Por poco me caigo del taburete»."
+              options: "No me caí. | Me caí. | Me subí otra vez."
+              explain: "Por poco: casi, pero no."
+            - q: "«Por poco no llegamos al concierto»."
+              options: "Llegamos, pero muy justos. | No llegamos. | Llegamos muy pronto."
+              explain: "Por poco no → sí que llegamos."
+            - q: "«Se me cayó la tarta»."
+              options: "La tarta acabó en el suelo. | La tarta está en la mesa. | Casi se cae."
+              explain: "Aquí no hay «por poco»: se cayó."
+            - q: "«Por poco se me cae la tarta»."
+              options: "La tarta está bien. | La tarta está en el suelo. | No había tarta."
+              explain: "Por poco: no se cayó."
+      - write:
+          title: "Casi, pero no"
+          skill: por_poco_b2
+          rule: por_poco_presente
+          format: "una o dos palabras"
+          items:
+            - q: "Ayer por poco (romper, yo) ___ la lámpara."
+              a: rompo
+              explain: "Por poco + presente → rompo."
+              mistakes:
+                rompí: "Después de _por poco_, presente: **rompo**."
+            - q: "Anoche por poco (morirse, yo) ___ de miedo."
+              a: "me muero"
+              explain: "Por poco + presente → me muero."
+              mistakes:
+                "me morí": "Después de _por poco_, presente: **me muero**."
+            - q: "El sábado por poco (chocar, nosotros) ___ con un árbol."
+              a: chocamos
+              explain: "Nosotros → chocamos."
+            - q: "La semana pasada Pilar por poco (perder) ___ el autobús."
+              a: pierde
+              explain: "Pilar → pierde."
+              mistakes:
+                perdió: "Después de _por poco_, presente: **pierde**."
+      - write:
+          title: "Una frase, no dos"
+          skill: por_poco_b2
+          rule: por_poco_o_no
+          format: "dos palabras"
+          items:
+            - q: "Casi grité, pero no. → Por ___."
+              a: "poco grito"
+              explain: "Por poco grito."
+            - q: "Llegué al tren, pero muy justo. → Por poco no ___ al tren."
+              a: llego
+              explain: "Por poco no llego: sí que llegué."
+      - build:
+          title: "Ordena la frase"
+          skill: por_poco_b2
+          rule: por_poco_presente
+          items:
+            - es: "Por poco me quedo dormida en la mecedora."
+              ru: "Я чуть не уснула в кресле-качалке."
+              extra: ["quedé"]
+            - es: "Por poco se nos olvida la llave."
+              ru: "Мы чуть не забыли ключ."
+              extra: ["olvidó"]
+      - choose:
+          title: "Escucha y elige la traducción"
+          skill: por_poco_b2
+          rule: por_poco_no
+          items:
+            - say: "Por poco no nos vemos."
+              options: "Мы едва не разминулись. | Мы давно не виделись. | Мы так и не увиделись."
+              explain: "Por poco no nos vemos. — Мы едва не разминулись."
+              noaudio:
+                q: "¿Qué significa «Por poco no nos vemos»?"
+                options: "Мы едва не разминулись. | Мы давно не виделись. | Мы так и не увиделись."
+            - say: "Por poco se me cae el móvil."
+              options: "У меня чуть не упал телефон. | У меня упал телефон. | У меня украли телефон."
+              explain: "Por poco se me cae el móvil. — У меня чуть не упал телефон."
+              noaudio:
+                q: "¿Qué significa «Por poco se me cae el móvil»?"
+                options: "У меня чуть не упал телефон. | У меня упал телефон. | У меня украли телефон."
+      - compose:
+          title: "Un día con mala suerte"
+          skill: [por_poco_b2, se_me_b2]
+          rule: none
+          items:
+            - q: "Cuenta en 3–4 frases un día en que todo salió mal, o casi. Usa «se me…» y «por poco»."
+              format: "25–60 palabras"
+              words: [18, 90]
+              sentences: 3
+              checks:
+                - label: "se me / se nos…"
+                  re: "\\bse (me|te|le|nos|os|les) \\w+"
+                - label: "por poco"
+                  re: "\\bpor poco\\b"
+                - label: "cuándo o dónde"
+                  re: "\\b(ayer|anoche|hoy|un dia|una vez|el \\w+|esta mañana|en (la|el|mi|casa)|por la)\\b"
+              sample: "Ayer se me olvidó el paraguas y, claro, llovió. En el metro se me rompió la bolsa y las naranjas salieron corriendo. Por poco pierdo una reunión importante. Llegué justo, con dos naranjas en la mano."
+              sample_ru: "Вчера у меня забылся зонт, и, конечно, пошёл дождь. В метро порвался пакет, и апельсины разбежались. Чуть не пропала важная встреча. Но всё обошлось: в последнюю минуту и с двумя апельсинами в руке."
+      - recap:
+          phrase: "Falta un escalón. Lo sabe ahora."
+
+  - id: vocab_ruidos
+    kind: vocab
+    title: "Cobertura en el tercer escalón"
+    goal: "описать, что слышно и видно ночью"
+    version: 2
+    allow:
+      - la
+      - cobertura
+      - coberturas
+      - el
+      - "escalón"
+      - escalones
+      - estornudar
+      - valle
+      - valles
+      - a
+      - estornudado
+      - asomado
+      - asomar
+      - asomarse
+      - asomes
+      - "asomó"
+      - descorrer
+      - descorrido
+      - "descorrió"
+    vocab:
+      - "🪵 crujir [крухи́р] — скрипеть :: El suelo cruje por la noche. — Ночью пол скрипит."
+      - "👣 rondar [ронда́р] — бродить, ходить вокруг :: Un gato ronda por el jardín. — По саду бродит кот."
+      - "🐭 asomar [асома́р] — показаться, высунуть :: El gato asoma la cabeza. — Кот высовывает голову."
+      - "🪟 asomarse a [асома́рсэ а] — выглядывать, высовываться {forms: [asoma, asomaba, asomabais, asomaban, asomabas, asomad, asomado, asomamos, asoman, asomando, asomaron, asomaría, asomaríais, asomaríamos, asomarían, asomarías, asomas, asomaste, asomasteis, asome, asomen, asomo, asomábamos, asomáis, asomé, asomó]} :: Se asomó a la ventana. — Он выглянул в окно."
+      - "💥 de golpe [дэ го́льпэ] — вдруг, резко {forms: [de golpe]} :: La puerta se cerró de golpe. — Дверь резко захлопнулась."
+      - "🌅 descorrer las cortinas [дэскоррэ́р лас корти́нас] — раздвигать занавески (задёргивать — correr) {forms: [descorre, descorrió, descorrido, descorrí, descorra, descorran, descorre, descorred, descorremos, descorren, descorrería, descorreríais, descorreríamos, descorrerían, descorrerías, descorres, descorrido, descorriendo, descorrieron, descorrimos, descorriste, descorristeis, descorrió, descorro, descorréis, descorrí, descorría, descorríais, descorríamos, descorrían, descorrías], note: \"Наоборот: _correr las cortinas_ — «задёрнуть занавески».\"} :: Descorrió las cortinas y vio el valle. — Она раздвинула занавески и увидела долину."
+      - "🪞 el reflejo [рэфле́хо] — отражение, отблеск :: Vio su reflejo en el espejo. — Он увидел своё отражение в зеркале."
+      - "⚡ en esto [эн э́сто] — и тут, в этот момент {forms: [en esto], note: \"Говорят и _en eso_.\"} :: Estaba leyendo y, en esto, se fue la luz. — Я читал, и тут погас свет."
+    blocks:
+      - "Son las once y media de la noche. En el hotel solo hay cobertura en el tercer escalón. Nuria llama a Teresa."
+      - table:
+          title: "Antes de escuchar"
+          rows:
+            - ["la cobertura", "сигнал сети"]
+            - ["el escalón", "ступенька"]
+            - [estornudar, "чихнуть"]
+            - ["el valle", "долина"]
+      - dialogue:
+          id: ruidos_69
+          lines:
+            - "Nuria: Teresa, perdone la hora. Alguien ronda por el segundo piso. | Тереса, простите, что так поздно. Кто-то бродит по третьему этажу."
+            - "Teresa: ¿Cómo lo sabe? | Откуда вы знаете?"
+            - "Nuria: El suelo cruje. Cruje, se para y vuelve a crujir. | Пол скрипит. Скрипит, замолкает и опять скрипит."
+            - "Teresa: La madera hace eso con el frío. | Дерево так ведёт себя на морозе."
+            - "Nuria: Y hace un rato, de golpe, se cerró una puerta. | А недавно вдруг резко захлопнулась дверь."
+            - "Teresa: ¿Se ha asomado usted a la ventana? | Вы выглядывали в окно?"
+            - "Nuria: Sí. He descorrido las cortinas y he visto una luz en la nieve. | Да. Я раздвинула занавески и увидела на снегу свет."
+            - "Teresa: Sería el reflejo de la luna. | Наверное, это отражение луны."
+            - "Nuria: La luna no se apaga cuando la miras. | Луна не гаснет, когда на неё смотришь."
+            - "Teresa: ¿Y ahora qué oye? | А сейчас что вы слышите?"
+            - "Nuria: Nada. Estaba todo en silencio y, en esto, alguien ha estornudado. | Ничего. Было совсем тихо, и тут кто-то чихнул."
+            - "Teresa: Entonces está vivo. Apúntelo en el inventario y vuelva a la cama. | Значит, живой. Запишите в опись и ложитесь спать."
+      - choose:
+          title: "¿Qué has entendido?"
+          source: ruidos_69
+          items:
+            - q: "¿Por qué llama Nuria desde la escalera?"
+              options: "Es el único sitio con cobertura. | Tiene miedo de su habitación. | Allí hay más luz."
+              explain: "Solo hay cobertura en el tercer escalón."
+            - q: "¿Por qué no cree Nuria que sea la luna?"
+              options: "La luz se apagó cuando ella miró. | Esa noche no había luna. | La luz era de color rojo."
+              explain: "«La luna no se apaga cuando la miras»."
+            - q: "¿Qué piensa Teresa del ruido?"
+              options: "Que es de una persona viva. | Que es un sueño de Nuria. | Que hay que llamar a la policía."
+              explain: "Alguien ha estornudado: «Entonces está vivo»."
+      - learn: [crujir, rondar, asomar, "asomarse a"]
+      - match:
+          title: "Relaciona las parejas"
+          free: true
+          rule: none
+          pairs: ["crujir — скрипеть", "rondar — бродить, ходить вокруг", "asomar — показаться, высунуть", "asomarse a — выглядывать, высовываться"]
+      - write:
+          title: "Escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - q: "Снег скрипит под сапогами. La nieve ___ bajo las botas."
+              a: cruje
+              format: "una palabra"
+              explain: "La nieve cruje bajo las botas. — Снег скрипит под сапогами."
+            - q: "Кто тут бродит в такой час? ¿Quién ___ por aquí a estas horas?"
+              a: ronda
+              format: "una palabra"
+              explain: "¿Quién ronda por aquí a estas horas? — Кто тут бродит в такой час?"
+      - choose:
+          title: "¿Qué palabra falta?"
+          free: true
+          rule: none
+          items:
+            - q: "Por la puerta ___ una nariz roja. — Из-за двери показался красный нос."
+              options: "asomó | ronda | cruje"
+              explain: "asomar — показаться, высунуть."
+            - q: "No ___ al balcón, que está roto. — Не высовывайся с балкона, он сломан."
+              options: "te asomes | ronda | cruje"
+              explain: "asomarse a — выглядывать, высовываться."
+      - learn: ["de golpe", "descorrer las cortinas", "el reflejo", "en esto"]
+      - match:
+          title: "Relaciona las parejas"
+          free: true
+          rule: none
+          pairs:
+            - "de golpe — вдруг, резко"
+            - "descorrer las cortinas — раздвигать занавески (задёргивать — correr)"
+            - "el reflejo — отражение, отблеск"
+            - "en esto — и тут, в этот момент"
+      - choose:
+          title: "¿Qué palabra falta?"
+          free: true
+          rule: none
+          items:
+            - q: "El coche frenó ___. — Машина резко затормозила."
+              options: "de golpe | en esto | te asomes"
+              explain: "de golpe — вдруг, резко."
+            - q: "Íbamos a cenar y, ___, llamaron a la puerta. — Мы собирались ужинать, и тут в дверь позвонили."
+              options: "en esto | te asomes | de golpe"
+              explain: "en esto — и тут, в этот момент."
+      - write:
+          title: "¿Qué pasa en la casa?"
+          free: true
+          skill: miedo_b2
+          rule: none
+          format: "una palabra"
+          items:
+            - q: "Alguien anda despacio y el suelo hace ruido: el suelo ___."
+              a: cruje
+              explain: "Crujir → cruje."
+            - q: "Quiero más luz. Voy a ___ las cortinas."
+              a: "descorrer | abrir"
+              explain: "Para tener luz: descorrer las cortinas."
+              mistakes:
+                correr: "Correr las cortinas es cerrarlas. Para abrirlas: **descorrer**."
+            - q: "No era un fantasma: era mi ___ en el espejo."
+              a: reflejo
+              explain: "En el espejo: el reflejo."
+            - q: "Estaba todo tranquilo y, en ___, sonó el teléfono."
+              a: "esto | eso"
+              explain: "En esto: en ese momento."
+      - choose:
+          title: "Escucha y elige"
+          free: true
+          rule: none
+          items:
+            - say: "No te asomes al balcón, que está roto."
+              options: "Не высовывайся с балкона, он сломан. | Выйди на балкон, там красиво. | На балконе сейчас никого нет."
+              explain: "No te asomes al balcón, que está roto. — Не высовывайся с балкона, он сломан."
+              noaudio:
+                q: "¿Qué significa «No te asomes al balcón, que está roto»?"
+                options: "Не высовывайся с балкона, он сломан. | Выйди на балкон, там красиво. | На балконе сейчас никого нет."
+            - say: "Por la puerta asomó una nariz roja."
+              options: "Из-за двери показался красный нос. | В дверь постучали. | За дверью никого не оказалось."
+              explain: "Por la puerta asomó una nariz roja. — Из-за двери показался красный нос."
+              noaudio:
+                q: "¿Qué significa «Por la puerta asomó una nariz roja»?"
+                options: "Из-за двери показался красный нос. | В дверь постучали. | За дверью никого не оказалось."
+      - write:
+          title: "Escucha y escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - say: "El coche frenó de golpe."
+              q: "El coche frenó ___."
+              a: "de golpe"
+              format: "2 palabras"
+              noaudio:
+                q: "Машина резко затормозила. El coche frenó ___."
+                a: "de golpe"
+                format: "2 palabras"
+              explain: "El coche frenó de golpe. — Машина резко затормозила."
+            - say: "En el lago se ve el reflejo de la montaña."
+              q: "En el lago se ve el ___ de la montaña."
+              a: reflejo
+              format: "una palabra"
+              noaudio:
+                q: "В озере видно отражение горы. En el lago se ve el ___ de la montaña."
+                a: reflejo
+                format: "una palabra"
+              explain: "En el lago se ve el reflejo de la montaña. — В озере видно отражение горы."
+      - build:
+          title: "Ordena la frase"
+          free: true
+          rule: none
+          items:
+            - es: "La nieve cruje bajo las botas."
+              ru: "Снег скрипит под сапогами."
+            - es: "Descorrió las cortinas y vio el valle."
+              ru: "Она раздвинула занавески и увидела долину."
+      - compose:
+          title: "¿Qué se oye de noche?"
+          free: true
+          skill: miedo_b2
+          rule: none
+          items:
+            - q: "Cuenta en dos o tres frases qué ruidos se oyen en tu casa por la noche y quién los hace."
+              format: "15–45 palabras"
+              words: [12, 70]
+              sentences: 2
+              checks:
+                - label: "un ruido"
+                  re: "\\b(cruj\\w+|ruidos?|oig\\w+|oye|oyen|suena\\w*|ronda\\w*|golpe|puerta|musica|pasos|ladr\\w+|nevera|lluvia|viento|roncar?|ronca)\\b"
+                - label: "cuándo o dónde"
+                  re: "\\b(noche|noches|madrugada|a las|arriba|abajo|cocina|pasillo|escalera|habitacion|calle|casa|piso)\\b"
+                - label: "quién lo hace"
+                  re: "\\b(vecin\\w+|gat\\w+|perr\\w+|nadie|alguien|marido|mujer|hij\\w+|herman\\w+|yo|nevera|ascensor|viento|abuel\\w+|coches?)\\b"
+              sample: "Mi nevera habla sola a las tres de la mañana. Arriba, el vecino ronda por el pasillo y el suelo cruje. Yo doy un golpe en el techo y, en esto, contesta la nevera."
+              sample_ru: "Мой холодильник разговаривает сам с собой в три часа ночи. Наверху сосед бродит по коридору, и пол скрипит. Я стучу в потолок, и тут отвечает холодильник."
+      - recap:
+          phrase: "La luna no se apaga cuando la miras."
+
+  - id: repaso_uno
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · интерес · сборная"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [a, la, el, de, en, con, las, hago, un, cuando, minuto, que, lo, es, gol, por, boca, significa, palabras, "traducción", santo, una, "marcó", se, herencia, elige, ordena, frase, "qué", "quedó", "entró"]
+    blocks:
+      - choose:
+          title: "Escucha y elige la traducción"
+          rule: none
+          items:
+            - say: "Cuando vio el precio, se quedó con la boca abierta."
+              options: "Увидев цену, он остолбенел. | Я прохожу курс дайвинга. | Договор вступил в силу вчера."
+              explain: "Cuando vio el precio, se quedó con la boca abierta. — Увидев цену, он остолбенел."
+              noaudio:
+                q: "¿Qué significa «Cuando vio el precio, se quedó con la boca abierta»?"
+                options: "Увидев цену, он остолбенел. | Я прохожу курс дайвинга. | Договор вступил в силу вчера."
+            - say: "Marcó un gol en el último minuto."
+              options: "Он забил гол на последней минуте. | Они поссорились из-за наследства. | Я прочитал это с большим интересом."
+              explain: "Marcó un gol en el último minuto. — Он забил гол на последней минуте."
+              noaudio:
+                q: "¿Qué significa «Marcó un gol en el último minuto»?"
+                options: "Он забил гол на последней минуте. | Они поссорились из-за наследства. | Я прочитал это с большим интересом."
+      - write:
+          title: "Recuerda la palabra"
+          rule: none
+          items:
+            - q: "Наследство нужно задекларировать. Hay que ___ la herencia."
+              a: declarar
+              format: "una palabra, empieza por «d…»"
+              explain: "Hay que declarar la herencia. — Наследство нужно задекларировать."
+            - q: "Как дела? — Потихоньку. ¿Qué tal? — ___."
+              a: "Vamos tirando"
+              format: "2 palabras, empieza por «v…»"
+              explain: "¿Qué tal? — Vamos tirando. — Как дела? — Потихоньку."
+            - q: "Я прохожу курс дайвинга. Hago un curso de ___."
+              a: buceo
+              format: "una palabra, empieza por «b…»"
+              explain: "Hago un curso de buceo. — Я прохожу курс дайвинга."
+      - build:
+          title: "Ordena la frase"
+          rule: none
+          items:
+            - es: "El contrato entró en vigor ayer."
+              ru: "Договор вступил в силу вчера."
+      - write:
+          title: "Recuerda la palabra"
+          rule: none
+          items:
+            - q: "Наряженная ёлка. Un árbol ___."
+              a: adornado
+              format: "una palabra, empieza por «a…»"
+              explain: "Un árbol adornado. — Наряженная ёлка."
+            - q: "Сегодня мои именины. Hoy es mi ___."
+              a: santo
+              format: "una palabra, empieza por «s…»"
+              explain: "Hoy es mi santo. — Сегодня мои именины."
+            - q: "Они поссорились из-за наследства. Se enfadaron por la ___."
+              a: herencia
+              format: "una palabra, empieza por «h…»"
+              explain: "Se enfadaron por la herencia. — Они поссорились из-за наследства."
+            - q: "Я прочитал это с большим интересом. Lo leí con mucho ___."
+              a: "interés"
+              format: "una palabra, empieza por «i…»"
+              explain: "Lo leí con mucho interés. — Я прочитал это с большим интересом."
+            - q: "Соревнование начинается в пять. La ___ empieza a las cinco."
+              a: "competición"
+              format: "una palabra, empieza por «c…»"
+              explain: "La competición empieza a las cinco. — Соревнование начинается в пять."
+            - q: "Он играет в сборной. Juega en la ___."
+              a: "selección"
+              format: "una palabra, empieza por «s…»"
+              explain: "Juega en la selección. — Он играет в сборной."
+
+  - id: inventario
+    kind: reading
+    title: "Inventario a la luz de una vela"
+    goal: "найти в сухой описи то, чего автор боится"
+    version: 2
+    allow: [la, contable, contables, el, gancho, ganchos, tecla, teclas, pata, patas, valor, valores, incalculable, columna, columnas, a]
+    blocks:
+      - "Nuria es contable. Cuando tiene miedo, hace listas."
+      - table:
+          title: "Palabras del texto"
+          rows:
+            - ["la contable", "бухгалтер"]
+            - ["el gancho", "крючок"]
+            - ["la tecla", "клавиша"]
+            - ["la pata", "ножка"]
+            - ["el valor", "стоимость, ценность"]
+            - [incalculable, "неоценимый"]
+            - ["la columna", "столбец"]
+      - reading:
+          id: inventario_69
+          title: "Inventario del hotel Universo"
+          text: |
+            Valdeniebla, 11 de febrero. Escrito por Nuria Valdés, contable, a la luz de una vela.
+
+            Recepción. Un mostrador, cuarenta ganchos y treinta y nueve llaves. Falta la de la habitación 13. Pilar dice que ya aparecerá. Un teléfono muy antiguo que no da señal.
+
+            Comedor. Un aparador con platos para cien personas y cucharas para noventa y seis. Una mesa oval para los dueños y veinticinco mesas cuadradas para los demás. Un piano: toqué una tecla y sonó otra. En la pared, el retrato de una mujer. Le pregunté a Pilar quién era y se le olvidó contestar.
+
+            Salón. Un diván verde, una mesa plegable que ya no se cierra y siete taburetes. Seis tienen tres patas y uno, cuatro. Por poco me caigo del bueno. También hay una mecedora. Se mueve sola. He cerrado la ventana y ahora se mueve menos. He borrado la palabra «sola».
+
+            Primer piso. Doce habitaciones con doce camas, doce armarios y un solo zapato. He mirado en todas partes: el otro no está.
+
+            Segundo piso. Catorce habitaciones, de la 13 a la 26. No he subido. No es miedo: es que se me ha acabado la vela.
+
+            Nota. A las once y diez oí un ruido arriba. Algo pesado se cayó de golpe. Después, el suelo crujió y una voz dijo «perdón». He leído las instrucciones de Teresa: las personas no se ponen en el inventario. No sé en qué columna escribirlo.
+
+            Valor del mobiliario: todavía no lo sé. Valor de mi puerta, que se cierra con llave: incalculable.
+          translation: |
+            Вальденьебла, 11 февраля. Составила Нурия Вальдес, бухгалтер, при свете свечи.
+
+            Стойка регистрации. Сама стойка, сорок крючков и тридцать девять ключей. Нет ключа от комнаты 13. Пилар говорит, что найдётся. Очень старый телефон, гудка нет.
+
+            Столовая. Буфет с тарелками на сто человек и ложками на девяносто шесть. Овальный стол для хозяев и двадцать пять квадратных для остальных. Рояль: я нажала одну клавишу, а прозвучала другая. На стене портрет женщины. Я спросила у Пилар, кто это, и она забыла ответить.
+
+            Гостиная. Зелёный диван, складной стол, который уже не складывается, и семь табуретов. У шести по три ножки, у одного — четыре. С того, который целый, я чуть не упала. Есть и кресло-качалка. Она качается сама. Я закрыла окно, теперь она качается меньше. Слово «сама» я вычеркнула.
+
+            Второй этаж. Двенадцать комнат, в них двенадцать кроватей, двенадцать шкафов и один ботинок. Я искала везде: второго нет.
+
+            Третий этаж. Четырнадцать комнат, с 13-й по 26-ю. Я туда не поднималась. Это не страх: просто у меня закончилась свеча.
+
+            Примечание. В одиннадцать десять наверху раздался шум. Что-то тяжёлое с размаху упало. Потом скрипнул пол, и чей-то голос сказал: «Извините». Я перечитала указания Тересы: людей в опись не вносят. Не знаю, в какой столбец это записать.
+
+            Стоимость мебели: пока не знаю. Стоимость моей двери, которая запирается на ключ: неоценима.
+      - choose:
+          title: "¿Qué dice y qué no dice la lista?"
+          source: inventario_69
+          items:
+            - q: "¿Qué le pasa al piano?"
+              options: "No suena como debe. | No tiene teclas. | Alguien lo toca de noche."
+              explain: "«Toqué una tecla y sonó otra»."
+            - q: "¿Por qué no contestó Pilar a la pregunta sobre el retrato?"
+              options: "No quiso hablar de eso. | No oye bien. | No conoce el comedor."
+              explain: "«Se le olvidó contestar» es una manera amable de decirlo."
+            - q: "¿Por qué no subió Nuria al segundo piso?"
+              options: "Tenía miedo, pero no lo dice. | No encontró la escalera. | Pilar se lo prohibió."
+              explain: "Dice «no es miedo», y al final lo mejor de la casa es una puerta con llave."
+            - q: "¿Qué falta en la recepción?"
+              options: "La llave de la habitación 13. | El teléfono. | El mostrador."
+              explain: "Cuarenta ganchos y treinta y nueve llaves."
+            - q: "¿Por qué borró la palabra «sola»?"
+              options: "Porque da miedo leerla. | Porque estaba mal escrita. | Porque la mecedora ya no se mueve."
+              explain: "Una lista tranquila no puede decir eso."
+      - write:
+          title: "Completa el inventario"
+          free: true
+          skill: casa_vieja_b2
+          rule: none
+          format: "una palabra"
+          items:
+            - q: "Los platos están dentro del ___."
+              a: aparador
+              explain: "Un aparador con platos para cien personas."
+            - q: "El verde es para dormir la siesta: es el ___."
+              a: "diván"
+              explain: "Un diván verde."
+            - q: "Hay seis ___ con tres patas."
+              a: taburetes
+              explain: "Siete taburetes: seis tienen tres patas."
+      - write:
+          title: "¿Qué le pasó a Nuria?"
+          free: true
+          skill: se_me_b2
+          rule: none
+          format: "tres palabras"
+          items:
+            - q: "La vela de Nuria duró poco: se ___. (acabarse, ayer)"
+              a: "le acabó"
+              explain: "A Nuria → se le acabó."
+              mistakes:
+                "le ha acabado": "Ayer → **se le acabó**."
+      - choose:
+          title: "¿Es un hecho o es humor?"
+          free: true
+          skill: relato_b2
+          rule: none
+          items:
+            - q: "«Seis tienen tres patas y uno, cuatro. Por poco me caigo del bueno». ¿Qué tiene de gracioso?"
+              options: "Casi se cae del único que está entero. | Todos los taburetes están rotos. | Se sentó en el suelo."
+              explain: "El bueno es el de cuatro patas."
+      - compose:
+          title: "Haz tu propio inventario"
+          free: true
+          skill: casa_vieja_b2
+          rule: none
+          items:
+            - q: "Mira la habitación donde estás ahora. Escribe un inventario de tres o cuatro frases, serio, pero con una cosa rara."
+              format: "20–50 palabras"
+              words: [15, 75]
+              sentences: 3
+              checks:
+                - label: "cosas y números"
+                  re: "\\b(un|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|doce|muchos|muchas|varios|varias|\\d+)\\b"
+                - label: muebles
+                  re: "\\b(mesa|silla|sillas|cama|armario|estanteria|lampara|sofa|divan|aparador|taburetes?|mecedora|escritorio|espejo|cortinas|ventana|puerta|sillon)\\b"
+                - label: "una cosa rara: algo falta, sobra o no funciona"
+                  re: "\\b(falta\\w*|sobra\\w*|no (funciona|esta|hay|tiene|se)|sol[oa]|rot[oa]|rar[oa]|nadie|se (me|le) \\w+|cruje|perdi\\w+)\\b"
+              sample: "Una mesa con tres libros y seis tazas. Una silla que cruje cuando nadie la toca. Dos ventanas y una sola cortina: la otra se me cayó en mayo. Falta el gato."
+              sample_ru: "Стол, на нём три книги и шесть чашек. Стул, который скрипит, когда его никто не трогает. Два окна и всего одна занавеска: вторая упала у меня в мае. Кота на месте нет."
+      - recap:
+          phrase: "No es miedo: es que se me ha acabado la vela."
+
+  - id: vocab_trastero
+    kind: vocab
+    title: "Hay de todo menos sitio"
+    goal: "разобрать кладовку и решить, что выбросить"
+    version: 2
+    allow: [respirar, el, "ratón", ratones, sin, a, la, respire]
+    vocab:
+      - "📦 el trastero [трастэ́ро] — кладовка, чулан :: La bici está en el trastero. — Велосипед в кладовке."
+      - "🪣 el trasto [тра́сто] — старая ненужная вещь, хлам {reg: разговорное} :: Tira esos trastos. — Выброси этот хлам."
+      - "🗝️ el ama de llaves [а́ма дэ йа́бэс] — экономка {forms: [ama de llaves], note: \"Женский род, но _el ama_ — как _el agua_.\"} :: El ama de llaves tenía las cuarenta llaves. — У экономки были все сорок ключей."
+      - "🏡 habitar [абита́р] — обитать, жить (где-либо) {reg: книжное, note: \"В разговоре — _vivir_.\"} :: Nadie habita la isla. — На острове никто не живёт."
+      - "🈳 desocupado/a [дэсокупа́до, дэсокупа́да] — свободный, незанятый :: La mesa del fondo está desocupada. — Столик в глубине свободен."
+      - "🕳️ el hueco [уэ́ко] — дыра, пустое место, просвет :: Hay un hueco en la pared. — В стене дыра."
+      - "🌪️ desarreglar [дэсаррэгла́р] — устраивать беспорядок :: No desarregles la habitación. — Не устраивай в комнате беспорядок."
+    blocks:
+      - "Es la mañana del día 12. Pilar abre una puerta pequeña. Detrás hay cien años de cosas."
+      - table:
+          title: "Antes de escuchar"
+          rows:
+            - [respirar, "дышать"]
+            - ["el ratón", "мышь"]
+      - dialogue:
+          id: trastero_69
+          lines:
+            - "Pilar: Este es el trastero. No respire muy fuerte. | Это кладовка. Дышите поосторожнее."
+            - "Nuria: ¡Cuántos trastos! ¿Quién vivía aquí? | Сколько хлама! А кто здесь жил?"
+            - "Pilar: Aquí, nadie. Al lado vivía el ama de llaves, doña Rosario. | Здесь — никто. Рядом жила экономка, донья Росарио."
+            - "Nuria: ¿Y después? | А потом?"
+            - "Pilar: Después no lo habitó nadie. El cuarto está desocupado desde 1961. | Потом там никто не жил. Комната пустует с 1961 года."
+            - "Nuria: ¿Y este hueco en la pared? | А эта дыра в стене?"
+            - "Pilar: Doña Rosario guardaba ahí el chocolate. Y las cartas de su novio. | Донья Росарио прятала там шоколад. И письма от жениха."
+            - "Nuria: ¿Qué hay ahora? | А что там сейчас?"
+            - "Pilar: Meta la mano. | Суньте руку."
+            - "Nuria: Un papel de chocolate. ¡Es de este año! | Обёртка от шоколада. И она этого года!"
+            - "Pilar: Los ratones tienen muy buen gusto. No desarregle nada, por favor. | У мышей прекрасный вкус. Прошу вас, не устраивайте беспорядок."
+            - "Nuria: ¿Desarreglar esto? No sabría cómo. | Устроить беспорядок здесь? Я бы не сумела."
+      - choose:
+          title: "¿Qué has entendido?"
+          source: trastero_69
+          items:
+            - q: "¿Quién era doña Rosario?"
+              options: "La mujer que organizaba el trabajo de la casa. | La dueña del hotel. | La novia de don Anselmo."
+              explain: "El ama de llaves dirige a las personas que limpian y ordenan."
+            - q: "¿Qué encuentra Nuria en la pared?"
+              options: "Una prueba de que alguien ha estado allí hace poco. | Las cartas de amor. | Un ratón."
+              explain: "El papel de chocolate «es de este año»."
+            - q: "Nuria dice: «No sabría cómo». ¿Por qué?"
+              options: "Ya no hay nada en su sitio. | No conoce la casa. | No le gusta limpiar."
+              explain: "Es imposible ponerlo peor."
+      - learn: ["el trastero", "el trasto", "el ama de llaves", habitar]
+      - match:
+          title: "Relaciona las parejas"
+          free: true
+          rule: none
+          pairs: ["el trastero — кладовка, чулан", "el trasto — старая ненужная вещь, хлам", "el ama de llaves — экономка", "habitar — обитать, жить (где-либо)"]
+      - write:
+          title: "Escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - q: "Отнеси эти коробки в кладовку, тут они не помещаются. Baja estas cajas al ___, que aquí no caben."
+              a: trastero
+              format: "una palabra"
+              explain: "Baja estas cajas al trastero, que aquí no caben. — Отнеси эти коробки в кладовку, тут они не помещаются."
+            - q: "Этот компьютер — рухлядь: включается десять минут. Este ordenador es un ___: tarda diez minutos en encenderse."
+              a: trasto
+              format: "una palabra"
+              explain: "Este ordenador es un trasto: tarda diez minutos en encenderse. — Этот компьютер — рухлядь: включается десять минут."
+      - choose:
+          title: "¿Qué palabra falta?"
+          free: true
+          rule: none
+          items:
+            - q: "La vieja ___ conocía todos los secretos. — Старая экономка знала все тайны."
+              options: "ama de llaves | trasto | trastero"
+              explain: "el ama de llaves — экономка."
+            - q: "En esta casa ___ tres familias. — В этом доме жили три семьи."
+              options: "habitaron | trasto | trastero"
+              explain: "habitar — обитать, жить (где-либо)."
+      - learn: ["desocupado/a", "el hueco", desarreglar]
+      - match:
+          title: "Relaciona las parejas"
+          free: true
+          rule: none
+          pairs: ["desocupado/a — свободный, незанятый", "el hueco — дыра, пустое место, просвет", "desarreglar — устраивать беспорядок"]
+      - choose:
+          title: "¿Qué palabra falta?"
+          free: true
+          rule: none
+          items:
+            - q: "El piso lleva dos años ___. — Квартира пустует два года."
+              options: "desocupado | habitaron | trastero"
+              explain: "desocupado/a — свободный, незанятый."
+            - q: "El viento me ___ el pelo. — Ветер растрепал мне волосы."
+              options: "ha desarreglado | habitaron | desocupado"
+              explain: "desarreglar — устраивать беспорядок."
+      - write:
+          title: "¿Qué falta?"
+          free: true
+          skill: casa_vieja_b2
+          rule: none
+          format: "una palabra"
+          items:
+            - q: "No tiramos nada: lo guardamos todo en el ___."
+              a: trastero
+              explain: "El cuarto de las cosas viejas: el trastero."
+            - q: "Perdone, ¿esta silla está ocupada o ___?"
+              a: desocupada
+              explain: "Libre: desocupada."
+            - q: "Se cayó el espejo y en la pared quedó un ___."
+              a: hueco
+              explain: "Un sitio vacío: un hueco."
+            - q: "Acabo de ordenar el salón. ¡No lo ___, niños!"
+              a: "desarregléis"
+              explain: "Vosotros + no → no lo desarregléis."
+      - choose:
+          title: "Escucha y elige"
+          free: true
+          rule: none
+          items:
+            - say: "Tengo un hueco a las cinco: ¿nos vemos?"
+              options: "У меня есть окошко в пять: увидимся? | В пять у меня встреча. | В пять в стене была дыра."
+              explain: "Tengo un hueco a las cinco: ¿nos vemos? — У меня есть окошко в пять: увидимся?"
+              noaudio:
+                q: "¿Qué significa «Tengo un hueco a las cinco: ¿nos vemos?»?"
+                options: "У меня есть окошко в пять: увидимся? | В пять у меня встреча. | В пять в стене была дыра."
+            - say: "Este ordenador es un trasto: tarda diez minutos en encenderse."
+              options: "Этот компьютер — рухлядь: включается десять минут. | Этот компьютер совсем новый. | Я включил компьютер десять минут назад."
+              explain: "Este ordenador es un trasto: tarda diez minutos en encenderse. — Этот компьютер — рухлядь: включается десять минут."
+              noaudio:
+                q: "¿Qué significa «Este ordenador es un trasto: tarda diez minutos en encenderse»?"
+                options: "Этот компьютер — рухлядь: включается десять минут. | Этот компьютер совсем новый. | Я включил компьютер десять минут назад."
+      - write:
+          title: "Escucha y escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - say: "En esta casa habitaron tres familias."
+              q: "En esta casa ___ tres familias."
+              a: habitaron
+              format: "una palabra"
+              noaudio:
+                q: "В этом доме жили три семьи. En esta casa ___ tres familias."
+                a: habitaron
+                format: "una palabra"
+              explain: "En esta casa habitaron tres familias. — В этом доме жили три семьи."
+            - say: "El piso lleva dos años desocupado."
+              q: "El piso lleva dos años ___."
+              a: desocupado
+              format: "una palabra"
+              noaudio:
+                q: "Квартира пустует два года. El piso lleva dos años ___."
+                a: desocupado
+                format: "una palabra"
+              explain: "El piso lleva dos años desocupado. — Квартира пустует два года."
+      - build:
+          title: "Ordena la frase"
+          free: true
+          rule: none
+          items:
+            - es: "La vieja ama de llaves conocía todos los secretos."
+              ru: "Старая экономка знала все тайны."
+            - es: "La bici está en el trastero."
+              ru: "Велосипед в кладовке."
+      - compose:
+          title: "¿Lo tiramos o no?"
+          free: true
+          skill: casa_vieja_b2
+          rule: none
+          items:
+            - q: "Tienes que tirar una cosa vieja, pero no puedes. Escribe dos o tres frases: qué es, dónde está y por qué no la tiras."
+              format: "15–45 palabras"
+              words: [12, 70]
+              sentences: 2
+              checks:
+                - label: "dónde está"
+                  re: "\\b(trastero|armario|cocina|casa|debajo|encima|caja|garaje|pared|balcon|cuarto|habitacion|salon|estanteria|hueco)\\b"
+                - label: "por qué no la tiras"
+                  re: "\\b(porque|por si|es que|por eso|ya que|visto que)\\b"
+                - label: "cómo está"
+                  re: "\\b(viej[oa]|rot[oa]|trastos?|no funciona|antigu[oa]|sin|nuev[oa]|falta\\w*|inutil|fe[oa])\\b"
+              sample: "En el trastero guardo una radio vieja que no funciona. Es un trasto, pero era de mi abuelo. No la tiro, por si las moscas: a lo mejor un día empieza a hablar."
+              sample_ru: "В кладовке у меня лежит старое радио, которое не работает. Это рухлядь, но оно дедушкино. Я его не выбрасываю, на всякий случай: вдруг однажды заговорит."
+      - recap:
+          phrase: "Los ratones tienen muy buen gusto."
+
+  - id: senti_llegar
+    kind: grammar
+    title: "Sentí llegar a alguien"
+    goal: "сказать, что вы слышали, видели и почувствовали"
+    version: 2
+    allow: [toser, sin, querer, a, la, el, oscuras]
+    blocks:
+      - "Nuria no ha visto a nadie. Pero ha oído muchas cosas."
+      - table:
+          title: "Palabras de la lección"
+          rows:
+            - [toser, "кашлять"]
+      - compare:
+          id: oir_infinitivo
+          title: "Dos maneras de contarlo"
+          slide: new
+          cards:
+            - head: "el ruido y ya está"
+              say: false
+              label: "oí un ruido"
+              tone: blue
+              ex:
+                - "**Oí un ruido** arriba. — Я услышала наверху шум."
+                - "**Vi a un chico** en la escalera. — Я увидела на лестнице парня."
+            - head: "qué pasó"
+              say: false
+              label: "oí caer algo"
+              tone: sun
+              ex: ["**Oí caer** algo. — Я услышала, как что-то упало.", "**Vi salir** a un chico. — Я увидела, как вышел парень."]
+      - more:
+          title: "По-русски"
+          text: "_Ver, oír, sentir_ + инфинитив = «видеть, слышать, чувствовать, **как** что-то происходит». Слово «как» по-испански не нужно."
+      - table:
+          id: oir_quien
+          slide: new
+          title: "¿Quién lo hace?"
+          rows:
+            - ["una cosa", "Oí **caer** un libro."]
+            - ["una persona", "Sentí **llegar a** alguien."]
+            - ["con pronombre", "**La** vi entrar. **Lo** oí toser."]
+      - more:
+          title: "По-русски"
+          text: "С человеком нужен предлог **a**: _sentí llegar **a** alguien_. С местоимением — оно стоит впереди: _**la** vi entrar_, «я видел, как она вошла»."
+      - note:
+          id: sentir_oir
+          slide: new
+          text: "En una casa a oscuras, **sentir** es notar algo con el oído o con la piel: _sentí llegar a alguien_."
+      - more:
+          title: "По-русски"
+          text: "**Sentir** — не только «чувствовать», но и «уловить»: на слух, кожей. _Sentí llegar a alguien_ — «я почувствовал, что кто-то пришёл»."
+      - choose:
+          title: "Elige la forma"
+          skill: senti_llegar_b2
+          rule: oir_quien
+          items:
+            - q: "Oí ___ una puerta."
+              options: "cerrarse | cerrarse a | cerrada"
+              explain: "Oír + infinitivo. Una puerta es una cosa: sin «a»."
+            - q: "Sentí llegar ___."
+              options: "a mi hermano | mi hermano | de mi hermano"
+              explain: "Una persona: con «a»."
+            - q: "¿Lucía? ___ salir hace un rato."
+              options: "La vi | Vi | Le vio"
+              explain: "A Lucía → la vi salir."
+            - q: "Nunca he visto ___ a Teresa."
+              options: "reír | reído | ríe"
+              explain: "Ver + infinitivo → reír."
+      - write:
+          title: "Une las dos frases"
+          skill: senti_llegar_b2
+          rule: oir_infinitivo
+          format: "una palabra"
+          items:
+            - q: "Alguien subía. Lo oí. → Oí ___ a alguien."
+              a: subir
+              explain: "Oír + infinitivo → subir."
+              mistakes:
+                subía: "Después de _oír_ va el infinitivo: **subir**."
+            - q: "Un plato se cayó. Lo oímos. → Oímos ___ un plato."
+              a: "caer | caerse"
+              explain: "Oír + infinitivo → caer."
+            - q: "Pilar salió. La vi. → Vi ___ a Pilar."
+              a: salir
+              explain: "Ver + infinitivo → salir."
+              mistakes:
+                salió: "Después de _ver_ va el infinitivo: **salir**."
+      - write:
+          title: "Con pronombre"
+          skill: senti_llegar_b2
+          rule: oir_quien
+          format: "dos palabras"
+          items:
+            - q: "Vi entrar a Nuria. → ___ entrar."
+              a: "La vi"
+              explain: "A Nuria → la vi entrar."
+            - q: "Oímos cantar a Martín. → ___ cantar."
+              a: "Lo oímos | Le oímos"
+              explain: "A Martín → lo oímos cantar."
+      - build:
+          title: "Ordena la frase"
+          skill: senti_llegar_b2
+          rule: oir_quien
+          items:
+            - es: "Sentí llegar a alguien en plena noche."
+              ru: "Посреди ночи я услышала, как кто-то пришёл."
+              extra: [que]
+            - es: "Nunca la he visto llorar."
+              ru: "Я никогда не видел, чтобы она плакала."
+              extra: [le]
+      - choose:
+          title: "Escucha y elige la traducción"
+          skill: senti_llegar_b2
+          rule: oir_infinitivo
+          items:
+            - say: "Lo oí toser detrás de la puerta."
+              options: "Я слышал, как он кашлял за дверью. | Он услышал мой кашель за дверью. | Он закрыл дверь и закашлял."
+              explain: "Lo oí toser detrás de la puerta. — Я слышал, как он кашлял за дверью."
+              noaudio:
+                q: "¿Qué significa «Lo oí toser detrás de la puerta»?"
+                options: "Я слышал, как он кашлял за дверью. | Он услышал мой кашель за дверью. | Он закрыл дверь и закашлял."
+            - say: "Vimos bajar a dos hombres."
+              options: "Мы видели, как спустились двое мужчин. | Мы спустились и увидели двух мужчин. | Двое мужчин видели, как мы спустились."
+              explain: "Vimos bajar a dos hombres. — Мы видели, как спустились двое мужчин."
+              noaudio:
+                q: "¿Qué significa «Vimos bajar a dos hombres»?"
+                options: "Мы видели, как спустились двое мужчин. | Мы спустились и увидели двух мужчин. | Двое мужчин видели, как мы спустились."
+      - choose:
+          title: "¿Se me, por poco o vi?"
+          skill: [senti_llegar_b2, se_me_b2, por_poco_b2]
+          rule: none
+          items:
+            - q: "¡Qué susto! ___ choco con una moto."
+              options: "Por poco | Se me | Vi"
+              explain: "No pasó, pero casi → por poco."
+            - q: "¿Y la foto? ___ ha borrado."
+              options: "Se me | Me | Lo"
+              explain: "Sin querer → se me ha borrado."
+            - q: "Anoche ___ entrar al vecino por la ventana."
+              options: "vi | por poco | se me"
+              explain: "Ver + infinitivo → vi entrar."
+      - recap:
+          phrase: "La vi entrar. No la oí salir."
+
+  - id: vocab_miedo
+    kind: vocab
+    title: "Mensajes sin enviar"
+    goal: "рассказать, что вы чувствуете, когда страшно"
+    version: 2
+    allow: [a, la, el, "escalón", cobertura, "tropecé", tropezado, tropezar]
+    vocab:
+      - "🥶 el escalofrío [эскалофри́о] — дрожь, мурашки :: Sentí un escalofrío. — По спине пробежала дрожь."
+      - "🙀 ponérsele a uno los pelos de punta [понэ́рсэле а у́но лос пэ́лос дэ пу́нта] — волосы встают дыбом {forms: [pelos de punta, se le ponen, se me ponen, se me pusieron, se me han puesto, se le pusieron, se le han puesto]} :: Se me pusieron los pelos de punta. — У меня волосы встали дыбом."
+      - "😟 la inquietud [инкьету́д] — беспокойство, тревога :: Lo dijo con inquietud. — Он сказал это с тревогой."
+      - "🦶 tropezar con [тропэθа́р кон] — споткнуться о; наткнуться на {forms: [tropecé, tropezaba, tropezabais, tropezaban, tropezabas, tropezad, tropezado, tropezamos, tropezando, tropezaron, tropezaría, tropezaríais, tropezaríamos, tropezarían, tropezarías, tropezaste, tropezasteis, tropezábamos, tropezáis, tropezó, tropiece, tropiecen, tropieza, tropiezan, tropiezas, tropiezo]} :: Tropecé con una silla. — Я споткнулся о стул."
+      - "❓ inexplicable [инэксплика́бле] — необъяснимый :: Es un ruido inexplicable. — Это необъяснимый шум."
+      - "🔍 el indicio [инди́θьо] — признак, улика :: No hay indicios de robo. — Признаков кражи нет."
+      - "🌑 sombrío/a [сомбри́о, сомбри́а] — мрачный, тёмный :: Es un pasillo largo y sombrío. — Это длинный мрачный коридор."
+    blocks:
+      - "Segunda noche. Son casi las tres, nieva mucho y no hay cobertura ni en el tercer escalón. Nuria le escribe a su madre igual."
+      - reading:
+          id: mensajes_69
+          title: "Mamá, ¿estás despierta?"
+          text: |
+            2:40. Mamá, no te asustes, pero hay alguien arriba. Lo oigo rondar.
+
+            2:44. No es miedo. Es una pequeña inquietud. He tropezado con un taburete y se me han puesto los pelos de punta.
+
+            2:51. Hay indicios: una llave que falta, un papel de chocolate y una puerta que se cierra sola. Todo es inexplicable. O sea, todavía no lo he explicado.
+
+            2:58. El pasillo es muy sombrío. He sentido un escalofrío. Será el frío.
+
+            3:02. Voy a subir. Si no te escribo mañana, el gato es para ti.
+
+            3:03. No tengo gato. Ya ves cómo estoy.
+          translation: |
+            2:40. Мама, не пугайся, но наверху кто-то есть. Я слышу, как он бродит.
+
+            2:44. Это не страх. Это лёгкое беспокойство. Я наткнулась на табурет, и у меня волосы встали дыбом.
+
+            2:51. Есть улики: пропавший ключ, обёртка от шоколада и дверь, которая закрывается сама. Всё это необъяснимо. То есть пока не объяснено мной.
+
+            2:58. Коридор очень мрачный. У меня пробежала дрожь. Наверное, от холода.
+
+            3:02. Я поднимаюсь. Если завтра не напишу, кот — тебе.
+
+            3:03. У меня нет кота. Видишь, в каком я состоянии.
+      - choose:
+          title: "¿Cómo está Nuria?"
+          source: mensajes_69
+          items:
+            - q: "Nuria escribe: «No es miedo». ¿Es verdad?"
+              options: "No: tiene mucho miedo. | Sí: solo tiene frío. | Sí: está enfadada."
+              explain: "Oye ruidos, no puede dormir y habla de un gato que no existe."
+            - q: "¿Con qué se ha dado un golpe?"
+              options: "Con un mueble. | Con una puerta. | Con el gato."
+              explain: "Con un taburete: es un mueble."
+            - q: "¿Por qué habla de un gato?"
+              options: "Está tan nerviosa que se equivoca. | Quiere uno. | El gato hace los ruidos."
+              explain: "«No tengo gato. Ya ves cómo estoy»."
+      - learn: ["el escalofrío", "ponérsele a uno los pelos de punta", "la inquietud", "tropezar con"]
+      - match:
+          title: "Relaciona las parejas"
+          free: true
+          rule: none
+          pairs:
+            - "el escalofrío — дрожь, мурашки"
+            - "ponérsele a uno los pelos de punta — волосы встают дыбом"
+            - "la inquietud — беспокойство, тревога"
+            - "tropezar con — споткнуться о; наткнуться на"
+      - write:
+          title: "Escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - q: "От фильма у меня мурашки побежали. La película me dio ___."
+              a: "escalofríos"
+              format: "una palabra"
+              explain: "La película me dio escalofríos. — От фильма у меня мурашки побежали."
+            - q: "В деревне большое беспокойство: никто не знает, чей это свет. Hay mucha ___ en el pueblo: nadie sabe de quién es la luz."
+              a: inquietud
+              format: "una palabra"
+              explain: "Hay mucha inquietud en el pueblo: nadie sabe de quién es la luz. — В деревне большое беспокойство: никто не знает, чей это свет."
+      - choose:
+          title: "¿Qué palabra falta?"
+          free: true
+          rule: none
+          items:
+            - q: "Cuando oye esa canción, ___. — Когда он слышит эту песню, у него мурашки по коже."
+              options: "se le ponen los pelos de punta | tropecé con | inquietud"
+              explain: "ponérsele a uno los pelos de punta — волосы встают дыбом."
+            - q: "Ayer ___ un viejo amigo en el mercado. — Вчера на рынке я столкнулся со старым другом."
+              options: "tropecé con | se le ponen los pelos de punta | escalofríos"
+              explain: "tropezar con — споткнуться о; наткнуться на."
+      - learn: [inexplicable, "el indicio", "sombrío/a"]
+      - match:
+          title: "Relaciona las parejas"
+          free: true
+          rule: none
+          pairs: ["inexplicable — необъяснимый", "el indicio — признак, улика", "sombrío/a — мрачный, тёмный"]
+      - choose:
+          title: "¿Qué palabra falta?"
+          free: true
+          rule: none
+          items:
+            - q: "Es ___: la llave ha vuelto sola. — Необъяснимо: ключ вернулся сам."
+              options: "inexplicable | escalofríos | sombría"
+              explain: "inexplicable — необъяснимый."
+            - q: "Hoy tienes una cara muy ___. — У тебя сегодня очень мрачное лицо."
+              options: "sombría | inexplicable | inquietud"
+              explain: "sombrío/a — мрачный, тёмный."
+      - write:
+          title: "¿Qué siente?"
+          free: true
+          skill: miedo_b2
+          rule: none
+          format: "una palabra"
+          items:
+            - q: "Alguien me tocó la espalda y me dio un ___."
+              a: "escalofrío"
+              explain: "Frío y miedo a la vez: un escalofrío."
+            - q: "No había luz y ___ con la mesa. (yo, ayer)"
+              a: "tropecé | me tropecé"
+              explain: "Tropezar con → tropecé."
+            - q: "La policía buscó, pero no encontró ningún ___."
+              a: indicio
+              explain: "Una pista: un indicio."
+            - q: "Se me pusieron los pelos de ___."
+              a: punta
+              explain: "Los pelos de punta."
+      - choose:
+          title: "Escucha y elige"
+          free: true
+          rule: none
+          items:
+            - say: "Hay mucha inquietud en el pueblo: nadie sabe de quién es la luz."
+              options: "В деревне большое беспокойство: никто не знает, чей это свет. | В деревне все знают, чей это свет. | В деревне никто не видел света."
+              explain: "Hay mucha inquietud en el pueblo: nadie sabe de quién es la luz. — В деревне большое беспокойство: никто не знает, чей это свет."
+              noaudio:
+                q: "¿Qué significa «Hay mucha inquietud en el pueblo: nadie sabe de quién es la luz»?"
+                options: "В деревне большое беспокойство: никто не знает, чей это свет. | В деревне все знают, чей это свет. | В деревне никто не видел света."
+            - say: "Ayer tropecé con un viejo amigo en el mercado."
+              options: "Вчера на рынке я столкнулся со старым другом. | Вчера на рынке я потерял старого друга. | Вчера мой друг споткнулся на рынке."
+              explain: "Ayer tropecé con un viejo amigo en el mercado. — Вчера на рынке я столкнулся со старым другом."
+              noaudio:
+                q: "¿Qué significa «Ayer tropecé con un viejo amigo en el mercado»?"
+                options: "Вчера на рынке я столкнулся со старым другом. | Вчера на рынке я потерял старого друга. | Вчера мой друг споткнулся на рынке."
+      - write:
+          title: "Escucha y escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - say: "Un papel de chocolate es un buen indicio."
+              q: "Un papel de chocolate es un buen ___."
+              a: indicio
+              format: "una palabra"
+              noaudio:
+                q: "Обёртка от шоколада — хорошая улика. Un papel de chocolate es un buen ___."
+                a: indicio
+                format: "una palabra"
+              explain: "Un papel de chocolate es un buen indicio. — Обёртка от шоколада — хорошая улика."
+            - say: "Hoy tienes una cara muy sombría."
+              q: "Hoy tienes una cara muy ___."
+              a: "sombría"
+              format: "una palabra"
+              noaudio:
+                q: "У тебя сегодня очень мрачное лицо. Hoy tienes una cara muy ___."
+                a: "sombría"
+                format: "una palabra"
+              explain: "Hoy tienes una cara muy sombría. — У тебя сегодня очень мрачное лицо."
+      - build:
+          title: "Ordena la frase"
+          free: true
+          rule: none
+          items:
+            - es: "Se me pusieron los pelos de punta."
+              ru: "У меня волосы встали дыбом."
+            - es: "Es inexplicable: la llave ha vuelto sola."
+              ru: "Необъяснимо: ключ вернулся сам."
+      - compose:
+          title: "Cuando era pequeño…"
+          free: true
+          skill: miedo_b2
+          rule: none
+          items:
+            - q: "Cuenta en dos o tres frases qué te daba miedo cuando eras pequeño y qué sentías."
+              format: "15–45 palabras"
+              words: [12, 70]
+              sentences: 2
+              checks:
+                - label: "qué te daba miedo"
+                  re: "\\b(miedo|asustaba|horror|terror|panico)\\b"
+                - label: "qué sentías"
+                  re: "\\b(escalofrios?|pelos de punta|inquietud|temblaba|gritaba|lloraba|corria|sentia|escondia|frio|sombri[oa])\\b"
+                - label: "cuándo"
+                  re: "\\b(cuando|de pequeñ[oa]|de niñ[oa]|noche|noches|siempre|cada)\\b"
+              sample: "De pequeña me daba miedo el armario de mi abuela, porque crujía solo. Se me ponían los pelos de punta. Ahora lo tengo yo, y sigue crujiendo, pero ya nos conocemos."
+              sample_ru: "В детстве я боялась бабушкиного шкафа, потому что он сам скрипел. Волосы вставали дыбом. Теперь он стоит у меня и по-прежнему скрипит, но мы уже знакомы."
+      - recap:
+          phrase: "Será el frío."
+
+  - id: repaso_dos
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · маска · абсурд"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow: [a, la, el, de, en, "construyó", un, su, que, lo, piano, es, fue, suerte, silencio, por, significa, palabras, "traducción", una, "máscara", exige, probar, se, elige, ordena, frase, "qué"]
+    blocks:
+      - choose:
+          title: "Escucha y elige la traducción"
+          rule: none
+          items:
+            - say: "Repartir un piano es un absurdo."
+              options: "Делить рояль — это абсурд. | Наследница ничего не знала. | Рыбалка требует тишины."
+              explain: "Repartir un piano es un absurdo. — Делить рояль — это абсурд."
+              noaudio:
+                q: "¿Qué significa «Repartir un piano es un absurdo»?"
+                options: "Делить рояль — это абсурд. | Наследница ничего не знала. | Рыбалка требует тишины."
+            - say: "Se quitó la máscara."
+              options: "Он снял маску. | Заранее спасибо. | Рыбалка требует тишины."
+              explain: "Se quitó la máscara. — Он снял маску."
+              noaudio:
+                q: "¿Qué significa «Se quitó la máscara»?"
+                options: "Он снял маску. | Заранее спасибо. | Рыбалка требует тишины."
+      - write:
+          title: "Recuerda la palabra"
+          rule: none
+          items:
+            - q: "Это был очень благородный поступок. Fue un gesto muy ___."
+              a: noble
+              format: "una palabra, empieza por «n…»"
+              explain: "Fue un gesto muy noble. — Это был очень благородный поступок."
+            - q: "Рыбалка требует тишины. La ___ exige silencio."
+              a: pesca
+              format: "una palabra, empieza por «p…»"
+              explain: "La pesca exige silencio. — Рыбалка требует тишины."
+            - q: "Наследница ничего не знала. La ___ no sabía nada."
+              a: heredera
+              format: "una palabra, empieza por «h…»"
+              explain: "La heredera no sabía nada. — Наследница ничего не знала."
+      - build:
+          title: "Ordena la frase"
+          rule: none
+          items:
+            - es: "El hotel lo construyó su tatarabuelo."
+              ru: "Отель построил её прапрадед."
+      - write:
+          title: "Recuerda la palabra"
+          rule: none
+          items:
+            - q: "Попытаю счастья. Voy a ___."
+              a: "probar suerte"
+              format: "2 palabras, empieza por «p…»"
+              explain: "Voy a probar suerte. — Попытаю счастья."
+            - q: "Раз уж никто не идёт, мы закрываемся. ___ no viene nadie, cerramos."
+              a: "Visto que"
+              format: "2 palabras, empieza por «v…»"
+              explain: "Visto que no viene nadie, cerramos. — Раз уж никто не идёт, мы закрываемся."
+            - q: "Заранее спасибо. Gracias ___."
+              a: "de antemano"
+              format: "2 palabras, empieza por «d…»"
+              explain: "Gracias de antemano. — Заранее спасибо."
+            - q: "Нотариус позвонила ей из Уэски. La ___ la llamó desde Huesca."
+              a: notaria
+              format: "una palabra, empieza por «n…»"
+              explain: "La notaria la llamó desde Huesca. — Нотариус позвонила ей из Уэски."
+            - q: "Старость он провёл в деревне. Pasó la ___ en el pueblo."
+              a: vejez
+              format: "una palabra, empieza por «v…»"
+              explain: "Pasó la vejez en el pueblo. — Старость он провёл в деревне."
+            - q: "Семья владела отелем. La familia ___ un hotel."
+              a: "poseía"
+              format: "una palabra, empieza por «p…»"
+              explain: "La familia poseía un hotel. — Семья владела отелем."
+
+  - id: subir_o_no
+    kind: dialogue
+    title: "¿Subimos o esperamos?"
+    goal: "выслушать обе стороны и убедить осторожного"
+    version: 2
+    allow: [la, escoba, escobas, barrer, el, "huésped", "huéspedes", prometer, sin, a, toser, tosido, promete, prometes, prometo, hace, hacerse, haces, "hacía"]
+    vocab:
+      - "👗 el camisón [камисо́н] — ночная рубашка :: Pilar bajó en camisón. — Пилар спустилась в ночной рубашке."
+      - "🤏 pellizcar [пэйиθка́р] — щипать :: No me pellizques. — Не щипай меня."
+      - "🧟 hacerse el muerto / la muerta [аθэ́рсэ эль муэ́рто, муэ́рта] — притворяться мёртвым {forms: [se hace el muerto, se hizo el muerto, se hacía el muerto, hacerte el muerto, hacerse el muerto, me hice el muerto]} :: El gato se hizo el muerto. — Кот притворился мёртвым."
+      - "☠️ el cadáver [када́бэр] — труп, тело :: Encontraron un cadáver en el lago. — В озере нашли труп."
+      - "🏺 la momia [мо́мья] — мумия :: En el museo hay una momia. — В музее есть мумия."
+    blocks:
+      - "Esa noche Pilar tampoco ha podido volver a casa: nieva demasiado. A las tres, las dos se encuentran en la escalera."
+      - table:
+          title: "Antes de escuchar"
+          rows:
+            - ["la escoba", "метла, веник"]
+            - [barrer, "подметать"]
+            - ["el huésped", "постоялец"]
+            - [prometer, "обещать"]
+      - dialogue:
+          id: subir_69
+          hidden: true
+          lines:
+            - "Nuria: ¿Lo ha oído? Hay alguien arriba. | Вы слышали? Наверху кто-то есть."
+            - "Pilar: Yo no oigo nada. Soy mayor. | Я ничего не слышу. Я старая."
+            - "Nuria: ¿Y qué hace en la escalera, en camisón y con una escoba? | А что вы делаете на лестнице в ночной рубашке и с метлой?"
+            - "Pilar: Barrer. | Подметаю."
+            - "Nuria: ¿A las tres de la mañana? Vamos a subir las dos. | В три часа ночи? Давайте поднимемся вдвоём."
+            - "Pilar: Mejor esperamos. De día los ruidos son más pequeños. | Лучше подождём. Днём шумы меньше."
+            - "Nuria: De día no hay ruidos. Ese es el problema. | Днём шумов нет. В этом и проблема."
+            - "Pilar: Puede ser el viento, un gato, una puerta… | Это может быть ветер, кошка, дверь…"
+            - "Nuria: Un gato no pide perdón. | Кошка не извиняется."
+            - "Pilar: En la trece hubo una vez una momia. | В тринадцатой однажды была мумия."
+            - "Nuria: ¿Una momia? | Мумия?"
+            - "Pilar: Un huésped muy delgado. Se hacía el muerto para no pagar. | Один очень худой постоялец. Притворялся мёртвым, чтобы не платить."
+            - "Nuria: Pellízqueme, por favor. Necesito saber si estoy durmiendo. | Ущипните меня, пожалуйста. Мне нужно знать, не сплю ли я."
+            - "Pilar: Ya está. ¿Le ha dolido? | Готово. Больно?"
+            - "Nuria: Mucho. Voy a subir. | Очень. Я поднимаюсь."
+            - "Pilar: Si encuentra un cadáver, no toque nada. Si está vivo, dígale que hay sopa. | Если найдёте труп, ничего не трогайте. Если живой — скажите, что есть суп."
+      - choose:
+          title: "¿Qué quiere cada una?"
+          source: subir_69
+          items:
+            - q: "¿Por qué quiere subir Nuria ahora?"
+              options: "De día no se oye nada. | Pilar se lo pide. | Quiere dormir en la trece."
+              explain: "«De día no hay ruidos. Ese es el problema»."
+            - q: "¿Qué prefiere Pilar?"
+              options: "Esperar a la mañana. | Llamar a la policía. | Subir ella sola."
+              explain: "«Mejor esperamos»."
+            - q: "¿Quién durmió una vez en la habitación trece?"
+              options: "Un cliente que no quería pagar. | Un actor famoso. | El antiguo dueño."
+              explain: "Era muy delgado y no se movía «para no pagar»."
+            - q: "¿Por qué parece que Pilar sabe algo?"
+              options: "Tiene sopa para la persona de arriba. | Tiene la llave en la mano. | Ha visto a la persona de día."
+              explain: "«Si está vivo, dígale que hay sopa»: quizás sabe quién es."
+      - learn: ["el camisón", pellizcar, "hacerse el muerto / la muerta", "el cadáver", "la momia"]
+      - match:
+          title: "Relaciona las parejas"
+          free: true
+          rule: none
+          pairs:
+            - "el camisón — ночная рубашка"
+            - "pellizcar — щипать"
+            - "hacerse el muerto / la muerta — притворяться мёртвым"
+            - "el cadáver — труп, тело"
+            - "la momia — мумия"
+      - write:
+          title: "Escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - q: "Она открыла дверь в ночной рубашке и накинутом пальто. Abrió la puerta en ___ y con un abrigo encima."
+              a: "camisón"
+              format: "una palabra"
+              explain: "Abrió la puerta en camisón y con un abrigo encima. — Она открыла дверь в ночной рубашке и накинутом пальто."
+            - q: "В стольких одеялах ты похож на мумию. Con tantas mantas pareces una ___."
+              a: momia
+              format: "una palabra"
+              explain: "Con tantas mantas pareces una momia. — В стольких одеялах ты похож на мумию."
+      - choose:
+          title: "¿Qué palabra falta?"
+          free: true
+          rule: none
+          items:
+            - q: "Cuando le toca fregar, ___. — Когда его очередь мыть посуду, он притворяется мёртвым."
+              options: "se hace el muerto | Pellízcame | camisón"
+              explain: "hacerse el muerto / la muerta — притворяться мёртвым."
+            - q: "En la primera página de la novela ya hay un ___. — На первой же странице романа уже есть труп."
+              options: "cadáver | momia | camisón"
+              explain: "el cadáver — труп, тело."
+      - choose:
+          title: "Escucha y elige"
+          free: true
+          rule: none
+          items:
+            - say: "Abrió la puerta en camisón y con un abrigo encima."
+              options: "Она открыла дверь в ночной рубашке и накинутом пальто. | Она закрыла дверь и надела пальто. | Она открыла дверь, на ней было красивое платье."
+              explain: "Abrió la puerta en camisón y con un abrigo encima. — Она открыла дверь в ночной рубашке и накинутом пальто."
+              noaudio:
+                q: "¿Qué significa «Abrió la puerta en camisón y con un abrigo encima»?"
+                options: "Она открыла дверь в ночной рубашке и накинутом пальто. | Она закрыла дверь и надела пальто. | Она открыла дверь, на ней было красивое платье."
+            - say: "Pellízcame, que no me lo creo."
+              options: "Ущипни меня, я не верю своим глазам. | Не щипай меня, я не сплю. | Ущипни его, он опять уснул."
+              explain: "Pellízcame, que no me lo creo. — Ущипни меня, я не верю своим глазам."
+              noaudio:
+                q: "¿Qué significa «Pellízcame, que no me lo creo»?"
+                options: "Ущипни меня, я не верю своим глазам. | Не щипай меня, я не сплю. | Ущипни его, он опять уснул."
+      - sort:
+          title: "¿A favor de qué?"
+          free: true
+          skill: miedo_b2
+          rule: none
+          groups:
+            "subir ahora": ["De día no se oye nada.", "Los gatos no piden perdón.", "Si es una persona, necesita ayuda."]
+            esperar: ["No hay luz en la escalera.", "Puede ser el viento.", "A las tres de la mañana nadie piensa bien."]
+      - table:
+          id: calmar
+          slide: new
+          title: "Para convencer a alguien con miedo"
+          rows:
+            - [entender, "Entiendo que tengas miedo."]
+            - [explicar, "Seguro que es…, Será…"]
+            - [proponer, "¿Y si…?, Vamos juntos."]
+            - [prometer, "Si pasa algo, bajamos."]
+      - more:
+          title: "По-русски"
+          text: "Чтобы убедить того, кто боится, не спорьте со страхом: признайте его, предложите простое объяснение, позовите вместе и пообещайте отступить."
+      - chat:
+          id: pilar_69
+          title: "Pilar en la escalera"
+          with: "Pilar"
+          skill: miedo_b2
+          turns:
+            - say: "Yo de aquí no me muevo. ¿Y si es un ladrón? | Я отсюда ни шагу. А вдруг это вор?"
+              task: "Contesta que entiendes su miedo y explica por qué no es un ladrón."
+              compose:
+                format: ""
+                words: [6, 45]
+                checks:
+                  - label: "entiendes su miedo"
+                    re: "\\b(entiendo|comprendo|es normal|tranquil\\w+|no se preocupe|no tenga miedo)\\b"
+                  - label: "por qué no es un ladrón"
+                    re: "\\b(ladron\\w*|robar|robado|perdon|porque|educad\\w+|dinero|falta\\w*|nadie|nada)\\b"
+                sample: "Entiendo que tenga miedo, pero un ladrón no pide perdón. Además, aquí no hay nada que robar."
+                sample_ru: "Понимаю, что вам страшно, но вор не извиняется. К тому же красть здесь нечего."
+            - say: "A mí se me han caído las gafas. Sin gafas no subo. | У меня упали очки. Без очков не поднимусь."
+              task: "Ofrece una solución: qué haces tú y qué hace ella."
+              compose:
+                format: ""
+                words: [5, 40]
+                checks:
+                  - label: "tú haces algo"
+                    re: "\\b(yo|voy|busco|llevo|subo|puedo|le (doy|dejo|ayudo)|vamos|miro)\\b"
+                  - label: "la solución"
+                    re: "\\b(gafas|linterna|mano|brazo|detras|delante|escoba|junt[oa]s|luz|vela)\\b"
+                sample: "No se preocupe: yo busco sus gafas y voy delante con la linterna. Usted me da la mano."
+                sample_ru: "Не волнуйтесь: я поищу ваши очки и пойду впереди с фонариком. А вы держите меня за руку."
+            - say: "¿Ha oído eso? ¡Ha tosido! | Слышали? Кашлянул!"
+              build: "Lo he oído toser detrás de la puerta."
+              ru: "Я слышала, как он кашлял за дверью."
+              extra: [tosido]
+            - say: "Bueno. Subo, pero solo si usted me promete una cosa. | Ладно. Поднимусь, но только если вы мне кое-что пообещаете."
+              task: "Pregunta qué cosa y promete bajar si pasa algo."
+              compose:
+                format: ""
+                words: [5, 45]
+                checks:
+                  - label: preguntas
+                    re: "\\b(que|cual|dig\\w+)\\b"
+                  - label: prometes
+                    re: "\\b(prometo|promet\\w+|bajamos|bajo|si pasa|si hay|claro|vale|de acuerdo)\\b"
+                sample: "Dígame qué quiere. Le prometo que, si pasa algo raro, bajamos enseguida."
+                sample_ru: "Скажите, чего вы хотите. Обещаю: если случится что-то странное, мы сразу спустимся."
+            - say: "Que no se enfade usted con él. Con el gato, quiero decir. | Чтобы вы на него не сердились. На кота, я имею в виду."
+      - recap:
+          phrase: "Un gato no pide perdón."
+
+  - id: habitacion_13
+    kind: reading
+    title: "La habitación 13"
+    goal: "понять, кто прятался наверху и кто об этом знал"
+    version: 2
+    allow:
+      - el
+      - "escalón"
+      - escalones
+      - rodar
+      - la
+      - cerilla
+      - cerillas
+      - suave
+      - tapar
+      - escoba
+      - escobas
+      - eternidad
+      - eternidades
+      - sin
+      - a
+      - oscuras
+      - valle
+      - "descorrí"
+      - "tropecé"
+      - tropezar
+      - "tropezó"
+      - haces
+      - "hacía"
+      - hizo
+      - tapa
+      - "tapó"
+    blocks:
+      - "A las tres y diez, Nuria sube. Pilar «prefiere vigilar la sopa»."
+      - table:
+          title: "Palabras del texto"
+          rows:
+            - ["el escalón", "ступенька"]
+            - [rodar, "катиться"]
+            - ["la cerilla", "спичка"]
+            - [suave, "мягкий"]
+            - [tapar, "закрывать, прикрывать"]
+            - ["la escoba", "метла"]
+            - ["la eternidad", "вечность"]
+      - reading:
+          id: trece_69
+          title: "La habitación 13"
+          text: |
+            Subí con la linterna y con la escoba de Pilar. Cada escalón crujía de una manera distinta, así que el de arriba sabía muy bien cuántos me faltaban.
+
+            En el segundo piso hacía más frío. Iluminé el pasillo, largo y sombrío: catorce puertas, un espejo y, al fondo, una mujer pálida con una escoba. Por poco grito. Era mi reflejo.
+
+            Me quedé quieta y escuché. Primero, nada. Luego, detrás de la puerta trece, oí pasar una página. Después oí caer un lápiz y lo oí rodar por el suelo. Y una voz muy baja dijo: «Maldito lápiz».
+
+            Los fantasmas no dicen esas cosas. Además, un fantasma no necesita lápiz: tiene toda la eternidad para acordarse. Se me pasó el miedo de golpe, dejé la escoba en el suelo, me arreglé el pelo y llamé tres veces.
+
+            —¿Quién es? —pregunté.
+
+            —Nadie —contestó la habitación.
+
+            En esto se me apagó la linterna. Entré a oscuras, tropecé con un taburete y sentí un escalofrío: algo suave me tocó la cara. Era una cortina. Le pedí perdón.
+
+            Encendí una cerilla. En el diván había un cuerpo. No se movía. Tenía los ojos cerrados y los brazos cruzados, igual que una momia de museo. Pero las momias no llevan zapatillas rojas ni huelen a chocolate.
+
+            —Haces muy mal el muerto —le dije.
+
+            El cadáver abrió un ojo.
+
+            —¿Se lo va a contar a mi abuela?
+
+            Se llamaba Mateo, tenía diecisiete años y la llave que faltaba. Venía tres noches por semana desde octubre, con una linterna, seis libros y una bolsa de galletas. En su casa, me explicó, las paredes son tan finas que su abuela oye hasta lo que estudia. Le pregunté si no tenía miedo él solo en plena noche. Me dijo que solo una vez: la noche anterior, cuando oyó a una mujer hablar en la escalera de fantasmas y de inventarios. Quise ver los libros. Los tapó con los dos brazos.
+
+            —Eso es secreto.
+
+            —¿Más secreto que esconderse en una habitación cerrada?
+
+            —Mucho más.
+
+            Bajamos juntos. A él se le cayó la bolsa, y a mí, la escoba. En el comedor nos esperaba Pilar, todavía en camisón. En la mesa oval había tres platos de sopa. Tres. Yo no le había dicho que éramos tres.
+
+            —Se te va a enfriar —le dijo a Mateo, sin mirarlo.
+
+            Por la mañana corregí el inventario. Habitación 13: un diván, una mesa plegable, un estudiante. Luego descorrí las cortinas para ver el valle. No había valle. Todo era blanco.
+          translation: |
+            Я поднялась с фонариком и метлой Пилар. Каждая ступенька скрипела по-своему, так что тот, наверху, прекрасно знал, сколько мне осталось.
+
+            На третьем этаже было холоднее. Я осветила коридор, длинный и мрачный: четырнадцать дверей, зеркало и в глубине — бледная женщина с метлой. Я чуть не закричала. Это было моё отражение.
+
+            Я замерла и прислушалась. Сначала — ничего. Потом за дверью тринадцатой комнаты кто-то перевернул страницу. Затем упал и покатился по полу карандаш. И очень тихий голос сказал: «Проклятый карандаш».
+
+            Призраки так не говорят. Да и карандаш призраку не нужен: чтобы вспомнить, у него есть целая вечность. Страх у меня разом прошёл, я положила метлу на пол, поправила волосы и трижды постучала.
+
+            — Кто там? — спросила я.
+
+            — Никто, — ответила комната.
+
+            И тут у меня погас фонарик. Я вошла в темноте, споткнулась о табурет и похолодела: что-то мягкое коснулось моего лица. Это была занавеска. Я перед ней извинилась.
+
+            Я зажгла спичку. На диване лежало тело. Оно не двигалось. Глаза закрыты, руки скрещены, ни дать ни взять музейная мумия. Но мумии не носят красных кроссовок и не пахнут шоколадом.
+
+            — Мёртвый из тебя никудышный, — сказала я.
+
+            Труп открыл один глаз.
+
+            — Вы расскажете моей бабушке?
+
+            Его звали Матео, ему было семнадцать лет, и недостающий ключ был у него. Он приходил по три ночи в неделю с октября, с фонариком, шестью книгами и пакетом печенья. Дома, объяснил он, стены такие тонкие, что бабушка слышит даже то, что он учит. Я спросила, не страшно ли ему одному посреди ночи. Он ответил, что страшно было всего раз: прошлой ночью, когда какая-то женщина на лестнице говорила о привидениях и описях. Я захотела посмотреть книги. Он закрыл их обеими руками.
+
+            — Это секрет.
+
+            — Больший, чем прятаться в запертой комнате?
+
+            — Гораздо больший.
+
+            Мы спустились вместе. У него упал пакет, у меня — метла. В столовой нас ждала Пилар, всё ещё в ночной рубашке. На овальном столе стояли три тарелки супа. Три. Я ей не говорила, что нас трое.
+
+            — Остынет, — сказала она Матео, не глядя на него.
+
+            Утром я исправила опись. Комната 13: диван, складной стол, студент. Потом раздвинула занавески, чтобы посмотреть на долину. Долины не было. Всё было белым.
+      - choose:
+          title: "¿Qué se oye y qué se ve?"
+          source: trece_69
+          items:
+            - q: "¿Cuándo dejó Nuria de tener miedo?"
+              options: "Cuando oyó hablar a la persona de la habitación. | Cuando vio su reflejo. | Cuando se apagó la linterna."
+              explain: "«Los fantasmas no dicen esas cosas»."
+            - q: "¿Qué hizo Mateo cuando entró Nuria?"
+              options: "Se hizo el muerto. | Salió corriendo. | Le pidió ayuda."
+              explain: "Tenía los ojos cerrados y los brazos cruzados."
+            - q: "¿Para qué iba Mateo al hotel?"
+              options: "Para estudiar en paz. | Para robar muebles. | Para asustar a los vecinos."
+              explain: "Libros, linterna y galletas; en su casa se oye todo."
+            - q: "¿Cuál es el secreto más grande de Mateo?"
+              options: "Lo que estudia. | Dónde está la llave. | Que come chocolate."
+              explain: "Tapa los libros con los dos brazos."
+            - q: "¿Qué sabía Pilar?"
+              options: "Que era su nieto. | Que era un ladrón. | Nada: se sorprendió mucho."
+              explain: "Tres platos de sopa, y nadie le había dicho nada."
+      - write:
+          title: "Completa la historia"
+          free: true
+          skill: miedo_b2
+          rule: none
+          format: "una o dos palabras"
+          items:
+            - q: "En el pasillo Nuria vio una mujer pálida: era su ___."
+              a: reflejo
+              explain: "Un espejo al fondo del pasillo."
+            - q: "Entró sin luz y ___ un taburete."
+              a: "tropezó con | se tropezó con"
+              explain: "Tropezar con."
+            - q: "Las paredes de la casa de Mateo son ___."
+              a: "finas | muy finas"
+              explain: "«Las paredes son tan finas que su abuela oye hasta lo que estudia»."
+      - write:
+          title: "Se le, se les…"
+          free: true
+          skill: se_me_b2
+          rule: none
+          format: "dos palabras"
+          items:
+            - q: "En la escalera, a Mateo se ___ la bolsa. (caerse)"
+              a: "le cayó"
+              explain: "A Mateo → se le cayó."
+              mistakes:
+                "le ha caído": "La historia va en pasado: **se le cayó**."
+      - build:
+          title: "Ordena la frase"
+          free: true
+          skill: senti_llegar_b2
+          rule: none
+          items:
+            - es: "Oí caer un lápiz detrás de la puerta."
+              ru: "Я услышала, как за дверью упал карандаш."
+              extra: [que]
+      - compose:
+          title: "¿Se lo dirías?"
+          free: true
+          skill: relato_b2
+          rule: none
+          items:
+            - q: "Mateo te pide que no digas nada. ¿Se lo contarías a su abuela? Contesta en tres o cuatro frases y explica por qué."
+              format: "25–60 palabras"
+              words: [18, 90]
+              sentences: 3
+              checks:
+                - label: "tu decisión"
+                  re: "\\b(contaria|diria|se lo (cuento|digo|contare|dire)|no (contaria|diria)|guardaria|guardo|hablaria|callaria|me callo)\\b"
+                - label: "por qué"
+                  re: "\\b(porque|ya que|visto que|es que|por eso|como)\\b"
+                - label: "un «pero» o una condición"
+                  re: "\\b(pero|no obstante|sin embargo|si|aunque|con una condicion|antes|primero)\\b"
+              sample: "No se lo contaría, porque Pilar ya lo sabe todo: hay tres platos en la mesa. Pero hablaría con Mateo. Estudiar de noche y con linterna es malo para los ojos. Primero, que coma la sopa."
+              sample_ru: "Я бы не рассказывал: Пилар и так всё знает, на столе ведь три тарелки. Но с Матео я бы поговорил. Заниматься ночью с фонариком вредно для глаз. А сначала пусть съест суп."
+      - recap:
+          phrase: "Los fantasmas no dicen «maldito lápiz»."
+
+  - id: escucha_miedo
+    kind: practice
+    supplemental: true
+    title: "На слух · Скрипы и тени"
+    goal: "узнать на слух слова ночного дома"
+    version: 2
+    allow:
+      - a
+      - la
+      - el
+      - de
+      - en
+      - cortinas
+      - los
+      - "oído"
+      - hace
+      - bici
+      - dio
+      - hizo
+      - las
+      - un
+      - cuando
+      - tienes
+      - "está"
+      - ponen
+      - que
+      - cara
+      - lo
+      - "página"
+      - falta
+      - es
+      - significa
+      - novela
+      - palabras
+      - "traducción"
+      - muerto
+      - una
+      - se
+      - me
+      - elige
+      - frase
+      - "qué"
+      - le
+      - descorre
+    blocks:
+      - choose:
+          title: "Escucha y elige la traducción"
+          rule: none
+          items:
+            - say: "La película me dio escalofríos."
+              options: "От фильма у меня мурашки побежали. | Ущипни меня, я не верю своим глазам. | У тебя сегодня очень мрачное лицо."
+              explain: "La película me dio escalofríos. — От фильма у меня мурашки побежали."
+              noaudio:
+                q: "¿Qué significa «La película me dio escalofríos»?"
+                options: "От фильма у меня мурашки побежали. | Ущипни меня, я не верю своим глазам. | У тебя сегодня очень мрачное лицо."
+            - say: "Hoy tienes una cara muy sombría."
+              options: "У тебя сегодня очень мрачное лицо. | От фильма у меня мурашки побежали. | Раздвинь занавески, уже день."
+              explain: "Hoy tienes una cara muy sombría. — У тебя сегодня очень мрачное лицо."
+              noaudio:
+                q: "¿Qué significa «Hoy tienes una cara muy sombría»?"
+                options: "У тебя сегодня очень мрачное лицо. | От фильма у меня мурашки побежали. | Раздвинь занавески, уже день."
+      - write:
+          title: "Escucha y escribe la palabra que falta"
+          rule: none
+          items:
+            - say: "En la primera página de la novela ya hay un cadáver."
+              q: "En la primera página de la novela ya hay un ___."
+              a: "cadáver"
+              format: "una palabra"
+              noaudio:
+                q: "На первой же странице романа уже есть труп. En la primera página de la novela ya hay un ___."
+                a: "cadáver"
+                format: "una palabra"
+              explain: "En la primera página de la novela ya hay un cadáver. — На первой же странице романа уже есть труп."
+            - say: "Es inexplicable: la llave ha vuelto sola."
+              q: "Es ___: la llave ha vuelto sola."
+              a: inexplicable
+              format: "una palabra"
+              noaudio:
+                q: "Необъяснимо: ключ вернулся сам. Es ___: la llave ha vuelto sola."
+                a: inexplicable
+                format: "una palabra"
+              explain: "Es inexplicable: la llave ha vuelto sola. — Необъяснимо: ключ вернулся сам."
+      - choose:
+          title: "Escucha y elige la palabra"
+          rule: none
+          items:
+            - say: "Cuando le toca fregar, se hace el muerto."
+              q: "¿Qué palabra has oído?"
+              options: "se hace el muerto | se le ponen los pelos de punta | Descorre las cortinas"
+              noaudio:
+                q: "Когда его очередь мыть посуду, он притворяется мёртвым. Cuando le toca fregar, ___."
+                options: "se hace el muerto | se le ponen los pelos de punta | Descorre las cortinas"
+              explain: "Cuando le toca fregar, se hace el muerto. — Когда его очередь мыть посуду, он притворяется мёртвым."
+            - say: "Íbamos a cenar y, en esto, llamaron a la puerta."
+              q: "¿Qué palabra has oído?"
+              options: "en esto | habitaron | sombría"
+              noaudio:
+                q: "Мы собирались ужинать, и тут в дверь позвонили. Íbamos a cenar y, ___, llamaron a la puerta."
+                options: "en esto | habitaron | sombría"
+              explain: "Íbamos a cenar y, en esto, llamaron a la puerta. — Мы собирались ужинать, и тут в дверь позвонили."
+      - choose:
+          title: "Escucha y elige la traducción"
+          rule: none
+          items:
+            - say: "En esta casa habitaron tres familias."
+              options: "В этом доме жили три семьи. | От фильма у меня мурашки побежали. | Квартира пустует два года."
+              explain: "En esta casa habitaron tres familias. — В этом доме жили три семьи."
+              noaudio:
+                q: "¿Qué significa «En esta casa habitaron tres familias»?"
+                options: "В этом доме жили три семьи. | От фильма у меня мурашки побежали. | Квартира пустует два года."
+            - say: "El piso lleva dos años desocupado."
+              options: "Квартира пустует два года. | В этом доме жили три семьи. | Необъяснимо: ключ вернулся сам."
+              explain: "El piso lleva dos años desocupado. — Квартира пустует два года."
+              noaudio:
+                q: "¿Qué significa «El piso lleva dos años desocupado»?"
+                options: "Квартира пустует два года. | В этом доме жили три семьи. | Необъяснимо: ключ вернулся сам."
+      - write:
+          title: "Escucha y escribe la palabra que falta"
+          rule: none
+          items:
+            - say: "Descorre las cortinas, que ya es de día."
+              q: "___, que ya es de día."
+              a: "Descorre las cortinas"
+              format: "3 palabras"
+              noaudio:
+                q: "Раздвинь занавески, уже день. ___, que ya es de día."
+                a: "Descorre las cortinas"
+                format: "3 palabras"
+              explain: "Descorre las cortinas, que ya es de día. — Раздвинь занавески, уже день."
+            - say: "Pellízcame, que no me lo creo."
+              q: "___, que no me lo creo."
+              a: "Pellízcame"
+              format: "una palabra"
+              noaudio:
+                q: "Ущипни меня, я не верю своим глазам. ___, que no me lo creo."
+                a: "Pellízcame"
+                format: "una palabra"
+              explain: "Pellízcame, que no me lo creo. — Ущипни меня, я не верю своим глазам."
+      - write:
+          title: "Escucha y escribe"
+          rule: none
+          format: "una frase en español"
+          items:
+            - say: "El gato se hizo el muerto."
+              a: "El gato se hizo el muerto"
+              explain: "El gato se hizo el muerto. — Кот притворился мёртвым."
+              noaudio:
+                q: "Escribe en español: «Кот притворился мёртвым»."
+                a: "El gato se hizo el muerto"
+            - say: "La bici está en el trastero."
+              a: "La bici está en el trastero"
+              explain: "La bici está en el trastero. — Велосипед в кладовке."
+              noaudio:
+                q: "Escribe en español: «Велосипед в кладовке»."
+                a: "La bici está en el trastero"
+
+  - id: plan
+    kind: practice
+    title: "Cómo se cuenta el miedo"
+    goal: "составить план страшной истории и оживить скучный абзац"
+    version: 2
+    allow:
+      - el
+      - lector
+      - lectores
+      - borrador
+      - borradores
+      - detalle
+      - detalles
+      - sin
+      - querer
+      - a
+      - la
+      - oscuras
+      - escoba
+      - hacia
+      - de
+      - en
+      - con
+      - los
+      - madera
+      - entonces
+      - sorpresa
+      - golpe
+      - da
+      - "sé"
+      - las
+      - "hacía"
+      - escalera
+      - tengo
+      - llevo
+      - un
+      - cuando
+      - al
+      - cuenta
+      - "está"
+      - estaba
+      - "costó"
+      - que
+      - "ladrón"
+      - seguir
+      - lo
+      - final
+      - taza
+      - viento
+      - es
+      - mueven
+      - soy
+      - era
+      - linterna
+      - luz
+      - enero
+      - por
+      - aquella
+      - misma
+      - palabras
+      - cocina
+      - una
+      - se
+      - me
+      - fui
+      - pasos
+      - frase
+      - "qué"
+      - eran
+    blocks:
+      - "Una historia de miedo no necesita un fantasma. Necesita un orden."
+      - table:
+          title: "Palabras de la lección"
+          rows:
+            - ["el lector", "читатель"]
+            - ["el borrador", "черновик"]
+            - ["el detalle", "деталь"]
+      - table:
+          id: partes_relato
+          title: "Las cinco partes"
+          rows:
+            - ["lugar y hora", "Era una casa vieja. Eran las dos de la mañana."]
+            - ["primer ruido", "En esto oí crujir el suelo."]
+            - [miedo, "Se me pusieron los pelos de punta."]
+            - [sorpresa, "Era el gato del vecino."]
+            - [final, "Desde entonces duermo con la luz encendida."]
+      - more:
+          title: "По-русски"
+          text: "Пять частей: место и время, первый звук, страх, разгадка, концовка. Место и время — в _imperfecto_ (_era, eran, hacía_), события — в _indefinido_ (_oí, subí_)."
+      - match:
+          title: "¿Qué parte es?"
+          skill: relato_b2
+          rule: partes_relato
+          pairs:
+            - "Era enero y nevaba. — lugar y hora"
+            - "De golpe se cerró una puerta. — primer ruido"
+            - "Sentí un escalofrío. — miedo"
+            - "No era un ladrón: era mi hermano. — sorpresa"
+            - "Nunca he vuelto a esa casa. — final"
+      - table:
+          id: orden_relato
+          slide: new
+          title: "Palabras que mueven la historia"
+          rows:
+            - [empezar, "Aquella noche…, Todo empezó cuando…"]
+            - [sorprender, "de golpe, en esto, de repente"]
+            - [seguir, "primero, luego, un rato después"]
+            - [terminar, "al final, por fin, desde entonces"]
+      - more:
+          title: "По-русски"
+          text: "Эти слова ведут читателя: начало, неожиданность, продолжение, конец. Хватит трёх-четырёх на рассказ."
+      - choose:
+          title: "¿Qué frase da más miedo?"
+          skill: relato_b2
+          rule: orden_relato
+          items:
+            - q: "Quieres empezar."
+              options: "Aquella noche no había luna y el suelo crujía. | Voy a contar una historia. | Hola, soy Marta y tengo una casa."
+              explain: "Un lugar, una hora y un ruido."
+            - q: "Algo cambia."
+              options: "En esto, la puerta se cerró de golpe. | La puerta también era de madera. | La puerta costó cien euros."
+              explain: "En esto + de golpe: una sorpresa."
+            - q: "Quieres terminar."
+              options: "Desde entonces, siempre llevo una linterna. | Y ya está, no sé más. | Fin de la historia de mi casa."
+              explain: "Un final que se recuerda."
+      - write:
+          title: "Mejora la frase"
+          skill: relato_b2
+          rule: none
+          format: "una, dos o tres palabras"
+          items:
+            - q: "Tuve mucho miedo. → Se me pusieron los ___."
+              a: "pelos de punta"
+              explain: "Los pelos de punta: se ve el miedo."
+            - q: "Perdí la linterna sin querer. → Se me ___ la linterna."
+              a: "perdió"
+              explain: "Se me perdió: sin querer."
+            - q: "Alguien subió la escalera y lo oí. → Oí ___ a alguien."
+              a: subir
+              explain: "Oír + infinitivo."
+      - text:
+          id: borrador_69
+          slide: new
+          text: "El borrador de Mateo: _Un día estaba en una casa. Había un ruido. Tuve miedo. Fui a mirar. Era un gato. Me fui._"
+      - compose:
+          title: "Arregla el borrador"
+          skill: relato_b2
+          rule: none
+          items:
+            - q: "Escribe la misma historia en 4–6 frases: con hora y lugar, un ruido, el miedo y la sorpresa."
+              format: "35–80 palabras"
+              words: [25, 110]
+              sentences: 4
+              checks:
+                - label: "la hora o el tiempo"
+                  re: "\\b(eran? las?|a las|noche|madrugada|invierno|enero|febrero|nevaba|llovia|hacia (frio|viento)|oscuras|luna)\\b"
+                - label: "un ruido"
+                  re: "\\b(cruj\\w+|ruido|golpe|oi|ruidos|sono|pasos|puerta)\\b"
+                - label: "el miedo"
+                  re: "\\b(miedo|escalofrio|pelos de punta|por poco|corazon|temblaba|grite|inquietud)\\b"
+                - label: "en esto, de golpe, de repente…"
+                  re: "\\b(en esto|en eso|de golpe|de repente|al final|por fin|luego|primero|desde entonces)\\b"
+              sample: "Era una noche de invierno y la casa estaba a oscuras. Yo leía en la cocina. En esto oí crujir la escalera. Se me pusieron los pelos de punta y por poco se me cae la taza. Subí con una escoba. Arriba, en mi cama, dormía el gato del vecino."
+              sample_ru: "Была зимняя ночь, в доме было темно. Я читал на кухне. И тут скрипнула лестница. У меня волосы встали дыбом, и чашка чуть не выпала из рук. Я поднялся с метлой. Наверху, на моей кровати, спал соседский кот."
+      - recap:
+          phrase: "El miedo se cuenta con detalles."
+
+  - id: escribe
+    kind: practice
+    title: "Una noche de miedo"
+    goal: "написать рассказ о страшной ночи"
+    version: 2
+    allow: [sin, querer, a, la, el, oscuras, cerilla, detalles, "tropecé"]
+    blocks:
+      - "Mateo tiene que entregar un cuento en el instituto. Te pide ayuda: «Usted ha vivido más noches que yo»."
+      - list:
+          - "**Lugar y hora**: dónde estabas y qué se veía."
+          - "**El primer ruido**: _oí caer…, sentí llegar a…_"
+          - "**El miedo** con detalles: _se me pusieron los pelos de punta_."
+          - "**Algo sin querer**: _se me cayó, se me apagó_."
+          - "**Casi, pero no**: _por poco_ + presente."
+          - "**La sorpresa**: qué o quién era."
+          - "**Una frase final** que se recuerda."
+      - write:
+          title: "Antes de empezar"
+          skill: [se_me_b2, por_poco_b2]
+          rule: none
+          format: "una, dos o tres palabras"
+          items:
+            - q: "La linterna dejó de funcionar. → Se me ___ la linterna. (apagarse, ayer)"
+              a: "apagó"
+              explain: "Se me apagó la linterna."
+            - q: "Casi grité, pero no. → ___ grito."
+              a: "Por poco"
+              explain: "Por poco + presente."
+      - compose:
+          title: "Cuento de miedo"
+          skill: [relato_b2, se_me_b2, por_poco_b2]
+          rule: none
+          items:
+            - q: "Escribe un cuento de miedo: unas 130 palabras. Puede ser verdad o no."
+              format: "Aquella noche…"
+              words: [90, 180]
+              sentences: 8
+              checks:
+                - label: "lugar y hora"
+                  re: "\\b(eran? las?|a las|noche|madrugada|invierno|verano|casa|hotel|bosque|pueblo)\\b"
+                - label: "un ruido: oí o sentí + infinitivo"
+                  re: "\\b(oi|oimos|senti|sentimos|vi|vimos)\\b (\\w+ ){0,1}?\\w+(ar|er|ir|irse|arse|erse)\\b"
+                - label: "se me…: sin querer"
+                  re: "\\bse (me|le|nos|les) (ha |han |habia |habian )?\\w+"
+                - label: "por poco"
+                  re: "\\bpor poco\\b"
+                - label: "el miedo"
+                  re: "\\b(miedo|escalofrios?|pelos de punta|inquietud|sombri[oa]|temblaba\\w*|corazon|susto)\\b"
+                - label: "en esto, de golpe, de repente…"
+                  re: "\\b(en esto|en eso|de golpe|de repente)\\b"
+                - label: "la sorpresa o el final"
+                  re: "\\b(era|eran|al final|por fin|desde entonces|resulto)\\b"
+              sample: |
+                Aquella noche dormía sola en la casa de mi tía, en un pueblo donde solo viven ocho personas y un caballo.
+                A las dos me desperté. En la cocina, alguien rondaba. Oí caer un plato y, después, oí mover una silla. Se me pusieron los pelos de punta. Cogí la linterna, pero se me cayó y se apagó de golpe.
+                Bajé a oscuras. En esto tropecé con algo grande y caliente. Por poco grito. Algo me sopló en la cara.
+                Encendí una cerilla. Era el caballo. Alguien se había dejado la puerta abierta y él había entrado a cenar. Se había comido el pan, las flores y media cortina.
+                Desde entonces cierro siempre la puerta con llave. Él llama antes de entrar.
+              sample_ru: |
+                В ту ночь я спала одна в доме своей тёти, в деревне, где живут всего восемь человек и конь.
+                В два часа я проснулась. По кухне кто-то бродил. Упала тарелка, потом кто-то двинул стул. Волосы у меня встали дыбом. Я схватила фонарик, но он выпал и разом погас.
+                Я спустилась в темноте. И тут наткнулась на что-то большое и тёплое. Я чуть не закричала. Что-то подуло мне в лицо.
+                Я зажгла спичку. Это был конь. Кто-то оставил дверь открытой, и он зашёл поужинать. Съел хлеб, цветы и половину занавески.
+                С тех пор я всегда запираю дверь на ключ. А он стучит, прежде чем войти.
+              simple: |
+                Era una noche de invierno. Yo estaba solo en casa. Eran las dos de la mañana y no había luz.
+                Primero oí crujir el suelo. Luego oí subir a alguien por la escalera. Se me pusieron los pelos de punta. Quise encender la linterna, pero se me cayó al suelo.
+                De golpe se abrió la puerta de mi habitación. Por poco grito. Vi entrar a un hombre alto con una bolsa. Sentí un escalofrío.
+                —¿Estás despierto? —me preguntó.
+                Era mi hermano. Volvía de una fiesta y se le había olvidado la llave de su casa. En la bolsa llevaba churros.
+                Al final cenamos juntos a las tres de la mañana. No fue una noche de miedo, pero los churros estaban muy buenos.
+              simple_ru: |
+                Была зимняя ночь. Я был дома один. Было два часа ночи, свет не горел.
+                Сначала скрипнул пол. Потом кто-то стал подниматься по лестнице. У меня волосы встали дыбом. Я хотел включить фонарик, но он упал на пол.
+                Вдруг дверь моей комнаты распахнулась. Я чуть не закричал. Вошёл высокий мужчина с пакетом. Меня пробрала дрожь.
+                — Не спишь? — спросил он.
+                Это был мой брат. Он возвращался с вечеринки и забыл ключ от своего дома. В пакете у него были чуррос.
+                В итоге мы вместе поужинали в три часа ночи. Страшной ночи не вышло, но чуррос были очень вкусные.
+      - recap:
+          phrase: "Él llama antes de entrar."
+
+  - id: repaso_tres
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · доска · случай"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow:
+      - a
+      - la
+      - el
+      - de
+      - en
+      - mundial
+      - hago
+      - un
+      - tiene
+      - "está"
+      - prisa
+      - pista
+      - "ocasión"
+      - lo
+      - es
+      - por
+      - significa
+      - para
+      - palabras
+      - ajedrez
+      - "traducción"
+      - una
+      - madrugar
+      - "récord"
+      - mojada
+      - dulces
+      - elige
+      - ordena
+      - frase
+      - "qué"
+    blocks:
+      - choose:
+          title: "Escucha y elige la traducción"
+          rule: none
+          items:
+            - say: "Había toda clase de dulces."
+              options: "Там были всевозможные сладости. | Я никогда не видел корриду. | Я решаю воскресный кроссворд."
+              explain: "Había toda clase de dulces. — Там были всевозможные сладости."
+              noaudio:
+                q: "¿Qué significa «Había toda clase de dulces»?"
+                options: "Там были всевозможные сладости. | Я никогда не видел корриду. | Я решаю воскресный кроссворд."
+            - say: "Nunca he visto una corrida de toros."
+              options: "Я никогда не видел корриду. | Рано вставать? Ни за что! | Я решаю воскресный кроссворд."
+              explain: "Nunca he visto una corrida de toros. — Я никогда не видел корриду."
+              noaudio:
+                q: "¿Qué significa «Nunca he visto una corrida de toros»?"
+                options: "Я никогда не видел корриду. | Рано вставать? Ни за что! | Я решаю воскресный кроссворд."
+      - write:
+          title: "Recuerda la palabra"
+          rule: none
+          items:
+            - q: "Я его не догнал. No lo ___."
+              a: "alcancé"
+              format: "una palabra, empieza por «a…»"
+              explain: "No lo alcancé. — Я его не догнал."
+            - q: "Бюрократия не торопится. La ___ no tiene prisa."
+              a: burocracia
+              format: "una palabra, empieza por «b…»"
+              explain: "La burocracia no tiene prisa. — Бюрократия не торопится."
+            - q: "Дорожка мокрая. La ___ está mojada."
+              a: pista
+              format: "una palabra, empieza por «p…»"
+              explain: "La pista está mojada. — Дорожка мокрая."
+      - build:
+          title: "Ordena la frase"
+          rule: none
+          items:
+            - es: "Es una buena ocasión para hablar."
+              ru: "Это хороший повод поговорить."
+      - write:
+          title: "Recuerda la palabra"
+          rule: none
+          items:
+            - q: "Шахматная доска. El ___ de ajedrez."
+              a: tablero
+              format: "una palabra, empieza por «t…»"
+              explain: "El tablero de ajedrez. — Шахматная доска."
+            - q: "Это мировой рекорд. Es un récord ___."
+              a: mundial
+              format: "una palabra, empieza por «m…»"
+              explain: "Es un récord mundial. — Это мировой рекорд."
+            - q: "Он работает в агентстве недвижимости. Trabaja en una agencia ___."
+              a: inmobiliaria
+              format: "una palabra, empieza por «i…»"
+              explain: "Trabaja en una agencia inmobiliaria. — Он работает в агентстве недвижимости."
+            - q: "Рано вставать? Ни за что! ¿Madrugar? ¡___!"
+              a: "Ni hablar"
+              format: "2 palabras, empieza por «n…»"
+              explain: "¿Madrugar? ¡Ni hablar! — Рано вставать? Ни за что!"
+            - q: "Я решаю воскресный кроссворд. Hago el ___ del domingo."
+              a: crucigrama
+              format: "una palabra, empieza por «c…»"
+              explain: "Hago el crucigrama del domingo. — Я решаю воскресный кроссворд."
+
+  - id: drill
+    kind: practice
+    title: "Sin querer, por poco, a oscuras"
+    goal: "собрать всю грамматику темы вместе"
+    version: 2
+    allow:
+      - sin
+      - querer
+      - a
+      - la
+      - el
+      - velas
+      - de
+      - en
+      - nota
+      - los
+      - hace
+      - oscuro
+      - las
+      - escalera
+      - un
+      - cuenta
+      - "está"
+      - pon
+      - junto
+      - salen
+      - salir
+      - que
+      - lo
+      - gafas
+      - verbo
+      - piano
+      - falta
+      - es
+      - haya
+      - mueve
+      - fue
+      - linterna
+      - luz
+      - fecha
+      - anoche
+      - por
+      - significa
+      - pena
+      - forma
+      - parece
+      - palabras
+      - "traducción"
+      - vi
+      - muerto
+      - asusta
+      - una
+      - se
+      - me
+      - metro
+      - correcta
+      - "extraña"
+      - elige
+      - ordena
+      - frase
+      - "qué"
+      - le
+      - entrar
+      - hacerse
+    blocks:
+      - "Pilar cuenta cómo fue la noche. Mateo la corrige. Nuria toma nota."
+      - table:
+          id: resumen_noche
+          title: "Todo junto"
+          rows:
+            - ["pasó sin querer", "**Se me cayó** la linterna."]
+            - ["casi pasó", "**Por poco me caigo**."]
+            - ["lo oí, lo vi", "**Oí caer** algo. **La vi** entrar."]
+            - ["me parece raro", "Me extraña que **se haya caído**."]
+      - more:
+          title: "По-русски"
+          text: "Случилось само — **se me cayó**. Чуть не случилось — **por poco** и настоящее время. Слышал, видел — **oí caer**. Чувство о случившемся — **haya** и причастие."
+      - choose:
+          title: "Elige la forma"
+          skill: [se_me_b2, por_poco_b2, senti_llegar_b2]
+          rule: resumen_noche
+          items:
+            - q: "A mis padres ___ las llaves del coche."
+              options: "se les perdieron | se les perdió | se le perdieron"
+              explain: "A mis padres: les. Las llaves → perdieron."
+            - q: "Anoche por poco ___ el último metro. (yo)"
+              options: "pierdo | perdí | perdía"
+              explain: "Por poco + presente → pierdo."
+            - q: "¿Has visto ___ a los niños?"
+              options: "salir | salido | que salen"
+              explain: "Ver + infinitivo → salir."
+            - q: "Me extraña que se te ___ la fecha."
+              options: "haya olvidado | ha olvidado | olvidó"
+              explain: "Me extraña que → haya olvidado."
+      - write:
+          title: "Pon el verbo en la forma correcta"
+          skill: se_me_b2
+          rule: resumen_noche
+          format: "dos o tres palabras"
+          items:
+            - q: "Ayer a Martín se (romper) ___ las gafas."
+              a: "le rompieron"
+              explain: "A Martín: le. Las gafas → rompieron."
+            - q: "Perdona, hoy se (olvidar, a mí) ___ tu cumpleaños."
+              a: "me ha olvidado"
+              explain: "Hoy → se me ha olvidado."
+            - q: "Anoche se (apagar, a nosotros) ___ la estufa."
+              a: "nos apagó"
+              explain: "Anoche → se nos apagó."
+      - write:
+          title: "Une las dos frases"
+          skill: senti_llegar_b2
+          rule: resumen_noche
+          format: "una, dos o tres palabras"
+          items:
+            - q: "Mateo bajó la escalera. Lo oí. → Oí ___ a Mateo."
+              a: "bajar | bajar la escalera"
+              explain: "Oír + infinitivo."
+              mistakes:
+                bajó: "Después de _oír_ va el infinitivo: **bajar**."
+            - q: "Casi me caí del diván. → Por poco ___ del diván."
+              a: "me caigo"
+              explain: "Por poco + presente."
+              mistakes:
+                "me caí": "Después de _por poco_, presente: **me caigo**."
+            - q: "Se le ha caído el piano. ¡Qué pena! → Es una pena que se le ___ el piano."
+              a: "haya caído"
+              explain: "Es una pena que → haya caído."
+              mistakes:
+                "ha caído": "Un sentimiento: **haya caído**."
+      - choose:
+          title: "Escucha y elige la traducción"
+          skill: por_poco_b2
+          rule: resumen_noche
+          items:
+            - say: "Por poco se le cae el piano."
+              options: "Он чуть не уронил рояль. | Он уронил рояль. | Рояль почти не звучит."
+              explain: "Por poco se le cae el piano. — Он чуть не уронил рояль."
+              noaudio:
+                q: "¿Qué significa «Por poco se le cae el piano»?"
+                options: "Он чуть не уронил рояль. | Он уронил рояль. | Рояль почти не звучит."
+            - say: "Se nos acabaron las velas en plena noche."
+              options: "Посреди ночи у нас кончились свечи. | Мы купили свечи посреди ночи. | Мы чуть не зажгли все свечи."
+              explain: "Se nos acabaron las velas en plena noche. — Посреди ночи у нас кончились свечи."
+              noaudio:
+                q: "¿Qué significa «Se nos acabaron las velas en plena noche»?"
+                options: "Посреди ночи у нас кончились свечи. | Мы купили свечи посреди ночи. | Мы чуть не зажгли все свечи."
+      - build:
+          title: "Ordena la frase"
+          skill: se_me_b2
+          rule: none
+          items:
+            - es: "A Pilar se le olvidó decirnos la verdad."
+              ru: "Пилар забыла сказать нам правду."
+              extra: [olvidaron]
+            - es: "No creo que se le haya perdido la llave."
+              ru: "Не думаю, что он потерял ключ."
+              extra: [ha]
+      - write:
+          title: "¿Cuál falta?"
+          skill: miedo_b2
+          rule: none
+          format: "una palabra"
+          items:
+            - q: "Está oscuro y es triste: es un lugar ___."
+              a: "sombrío"
+              explain: "Sin luz y triste: sombrío."
+            - q: "Se asusta, se tumba y no se mueve: se hace el ___."
+              a: muerto
+              explain: "Hacerse el muerto."
+      - recap:
+          phrase: "Se nos acabaron las velas."
+
+  - id: mision
+    kind: practice
+    title: "Una linterna para dos"
+    goal: "успокоить друга и осмотреть дом вдвоём"
+    version: 2
+    allow:
+      - sin
+      - querer
+      - a
+      - la
+      - el
+      - "escalón"
+      - cuidado
+      - escoba
+      - vela
+      - velas
+      - de
+      - en
+      - con
+      - "dueña"
+      - los
+      - exactamente
+      - madera
+      - despierta
+      - "oído"
+      - golpe
+      - donde
+      - asustes
+      - paso
+      - vale
+      - usa
+      - las
+      - dile
+      - "explicación"
+      - escalera
+      - saludo
+      - susto
+      - quedo
+      - tengo
+      - llevo
+      - "tenía"
+      - un
+      - cuando
+      - galletas
+      - comemos
+      - comida
+      - como
+      - humor
+      - puesto
+      - que
+      - "ladrón"
+      - lo
+      - juntos
+      - conmigo
+      - falta
+      - viento
+      - es
+      - fue
+      - sopa
+      - "será"
+      - era
+      - linterna
+      - luz
+      - suerte
+      - silencio
+      - fantasmas
+      - posible
+      - chat
+      - anoche
+      - voz
+      - por
+      - mensaje
+      - saluda
+      - buenos
+      - sonaba
+      - seguro
+      - "tenías"
+      - paraguas
+      - para
+      - palabras
+      - vi
+      - cocina
+      - asustado
+      - una
+      - chocolate
+      - contigo
+      - manta
+      - se
+      - me
+      - pasos
+      - "qué"
+      - "señora"
+      - le
+      - tose
+    blocks:
+      - mission:
+          id: casa_69
+          title: "La casa de la tía Rosa"
+          text: "Tu amiga Marta y tú pasáis la noche en una casa vieja en la montaña. No hay luz. A las dos de la mañana, Marta te despierta. Tranquilízala, id a mirar juntos y descubrid qué pasa. Por la mañana, escribe a la dueña."
+      - chat:
+          id: marta_69
+          title: "A las dos de la mañana"
+          with: "Marta"
+          skill: [miedo_b2, se_me_b2]
+          turns:
+            - say: "¡Despierta! He oído algo abajo. | Проснись! Я что-то слышала внизу."
+              task: "Pregunta qué ha oído exactamente y a qué hora o dónde."
+              compose:
+                format: ""
+                words: [4, 30]
+                checks:
+                  - label: "una pregunta"
+                    re: "\\b(que|como|donde|cuando|a que hora|estas segura|segura)\\b"
+                  - label: "lo que ha oído"
+                    re: "\\b(oido|oiste|ruido|era|fue|sonaba|pasado|paso|voz|pasos)\\b"
+                sample: "¿Qué has oído exactamente? ¿Ha sido en la cocina o en la escalera?"
+                sample_ru: "Что именно ты слышала? Это было на кухне или на лестнице?"
+            - say: "Un golpe. Y luego, unos pasos. ¡Se me han puesto los pelos de punta! | Удар. А потом шаги. У меня волосы дыбом встали!"
+              task: "Tranquilízala: di que la entiendes y busca una explicación sencilla."
+              compose:
+                format: ""
+                words: [6, 45]
+                checks:
+                  - label: "la entiendes"
+                    re: "\\b(entiendo|normal|tranquil\\w+|no te preocupes|no pasa nada|no te asustes|calma)\\b"
+                  - label: "una explicación"
+                    re: "\\b(sera|seran|puede que|quiza|quizas|a lo mejor|seguro que|es posible|viento|gato|madera|puerta|raton|habra)\\b"
+                sample: "Tranquila, es normal que te asustes. Será el viento, o la madera, que cruje con el frío."
+                sample_ru: "Спокойно, испугаться — это нормально. Наверное, это ветер или дерево: оно скрипит на морозе."
+            - say: "¡El viento no tose! Yo no me quedo aquí sola. | Ветер не кашляет! Одна я тут не останусь."
+              task: "Propón ir a mirar juntos y di qué lleváis, por si las moscas."
+              compose:
+                format: ""
+                words: [5, 45]
+                checks:
+                  - label: juntos
+                    re: "\\b(vamos|junt[oa]s|los dos|las dos|conmigo|contigo|bajamos|ven)\\b"
+                  - label: "qué lleváis"
+                    re: "\\b(linterna|vela|velas|escoba|movil|telefono|zapato|paraguas|manta|botas|llaves?|por si)\\b"
+                sample: "Pues vamos juntos. Yo llevo la linterna, y tú, la escoba, por si las moscas."
+                sample_ru: "Тогда идём вместе. Я возьму фонарик, а ты — метлу, на всякий случай."
+            - say: "¿Y la linterna? ¿No la tenías tú? | А фонарик? Он разве не у тебя был?"
+              task: "Dile que se te ha caído debajo de la cama: «Se me…»"
+              write: "Se me ha caído debajo de la cama | Se me cayó debajo de la cama | Se me ha caído la linterna debajo de la cama | Se me cayó la linterna debajo de la cama"
+              format: "se me…"
+              mistakes:
+                "he caído": "La linterna cae sin querer: **se me ha caído**."
+              explain: "Se me ha caído debajo de la cama."
+            - say: "Vale, ya la tengo. ¡Cuidado con el escalón! | Ладно, нашла. Осторожно, ступенька!"
+              build: "Por poco me caigo por la escalera."
+              ru: "Я чуть не упал с лестницы."
+              extra: ["caí"]
+            - say: "¡Silencio! ¿Has visto eso? En la cocina hay luz. | Тс-с! Видел? На кухне свет."
+              task: "Di qué ves u oyes en la cocina: usa «oigo» o «veo» + infinitivo."
+              compose:
+                format: ""
+                words: [4, 35]
+                checks:
+                  - label: "oigo o veo + infinitivo"
+                    re: "\\b(oigo|veo|he oido|he visto|oi|vi|oimos|vemos)\\b (\\w+ ){0,2}?\\w+(ar|er|ir|arse|erse|irse)\\b"
+                  - label: "dónde o quién"
+                    re: "\\b(cocina|puerta|alguien|algo|hombre|mujer|gato|ventana|mesa|nevera|luz|persona|señora?)\\b"
+                sample: "Oigo abrir la nevera. Y veo moverse a alguien detrás de la puerta."
+                sample_ru: "Я слышу, как открывают холодильник. И вижу, как кто-то движется за дверью."
+            - say: "¡Es la tía Rosa! ¡En camisón! | Это тётя Роса! В ночной рубашке!"
+              task: "Saluda a la tía Rosa y explícale por qué estáis allí con una escoba."
+              compose:
+                format: ""
+                words: [6, 45]
+                checks:
+                  - label: "saludas o te disculpas"
+                    re: "\\b(buenas noches|hola|perdon\\w*|lo sentimos|lo siento|disculp\\w+|buenas)\\b"
+                  - label: "por qué"
+                    re: "\\b(porque|es que|oimos|hemos oido|ruidos?|creiamos|pensabamos|miedo|asustado|asustada|ladron)\\b"
+                sample: "Buenas noches, perdone. Es que hemos oído un golpe y creíamos que era un ladrón."
+                sample_ru: "Добрый вечер, извините. Просто мы услышали удар и подумали, что это вор."
+            - say: "Dice que tenía hambre y que se le olvidó avisarnos de que venía. | Она говорит, что проголодалась и забыла предупредить нас, что приедет."
+              task: "Contesta con humor y propón algo para terminar la noche."
+              compose:
+                format: ""
+                words: [4, 40]
+                checks:
+                  - label: "una propuesta"
+                    re: "\\b(vamos a|podemos|por que no|y si|cenamos|comemos|desayunamos|tomamos|sentemonos|dormir|hay|quieres?|quiere)\\b"
+                  - label: "comida, cama o calma"
+                    re: "\\b(cen\\w+|com\\w+|desayun\\w+|chocolate|te|cafe|sopa|pan|cama|dormir|hambre|tarta|leche|galletas)\\b"
+                sample: "Bueno, los fantasmas también cenan. ¿Y si tomamos los tres un chocolate caliente?"
+                sample_ru: "Ну что ж, призраки тоже ужинают. А не выпить ли нам втроём горячего шоколада?"
+            - say: "Buena idea. Pero la escoba no la suelto. | Отличная идея. Но метлу я не выпущу."
+      - compose:
+          title: "Un mensaje para la dueña"
+          free: true
+          skill: [se_me_b2, relato_b2]
+          rule: none
+          items:
+            - q: "Por la mañana escribes a la dueña de la casa, la señora López, 50–80 palabras. Cuéntale qué oísteis · quién era · una cosa que se rompió o se cayó sin querer · qué hay que arreglar."
+              format: "Buenos días, señora López: …"
+              words: [40, 120]
+              sentences: 4
+              checks:
+                - label: "qué oísteis"
+                  re: "\\b(oimos|oi|hemos oido|ruidos?|golpe|pasos|cruj\\w+)\\b"
+                - label: "quién era"
+                  re: "\\b(era|tia|rosa|resulto)\\b"
+                - label: "sin querer: se nos, se me, se le…"
+                  re: "\\bse (me|nos|le|les) (ha |han |habia )?\\w+"
+                - label: "qué hay que arreglar"
+                  re: "\\b(hay que|arreglar|cambiar|comprar|falta\\w*|luz|escalon|necesita\\w*|pagar|pagamos)\\b"
+              sample: "Buenos días, señora López: anoche oímos un golpe en la cocina y bajamos con una escoba. Por suerte, era la tía Rosa, que tenía hambre. Con el susto se nos cayeron dos platos y, por poco, la tía. Los platos los pagamos nosotros. También hay que arreglar un escalón: falta. Un saludo."
+              sample_ru: "Доброе утро, сеньора Лопес! Вчера ночью мы услышали на кухне удар и спустились с метлой. К счастью, это была проголодавшаяся тётя Роса. От испуга у нас упали две тарелки и чуть не упала тётя. За тарелки мы заплатим. Ещё нужно починить ступеньку: её нет. Всего доброго!"
+      - recap:
+          phrase: "Los fantasmas también cenan."
+
+  - id: quiz
+    kind: quiz
+    title: "Тест: Algo se ha caído arriba"
+    goal: "проверить цели темы: se me cayó, por poco, рассказ о ночи"
+    version: 2
+    check: soft
+    allow:
+      - sin
+      - querer
+      - a
+      - la
+      - el
+      - vela
+      - de
+      - en
+      - cortinas
+      - los
+      - entonces
+      - caerse
+      - golpe
+      - garaje
+      - hace
+      - tareas
+      - las
+      - escalera
+      - sobre
+      - quedo
+      - llevo
+      - un
+      - al
+      - comer
+      - justo
+      - estaba
+      - "están"
+      - pon
+      - salir
+      - "salió"
+      - que
+      - gafas
+      - final
+      - verbo
+      - "acabó"
+      - nieve
+      - es
+      - momento
+      - pronto
+      - linterna
+      - luz
+      - campo
+      - anoche
+      - por
+      - significa
+      - forma
+      - para
+      - palabras
+      - "traducción"
+      - vi
+      - una
+      - se
+      - me
+      - correcta
+      - elige
+      - ordena
+      - frase
+      - "qué"
+      - le
+      - "asomó"
+    blocks:
+      - "Dieciséis tareas sobre la primera noche en el hotel. Después, la nieve."
+      - cando:
+          - "сказать, что всё вышло нечаянно: _se me cayó, se le olvidó_"
+          - "сказать, что чуть не случилось: _por poco me caigo_"
+          - "описать, что вы слышали и видели: _oí caer algo_"
+          - "рассказать страшную историю и успокоить того, кто боится"
+      - write:
+          title: "Escucha y escribe"
+          skill: se_me_b2
+          rule: none
+          format: "una frase en español"
+          items:
+            - say: "Se me ha caído la linterna."
+              a: "Se me ha caído la linterna"
+              explain: "Sin querer → se me ha caído."
+              noaudio:
+                q: "Escribe en español: «У меня упал фонарик»."
+                a: "Se me ha caído la linterna"
+      - choose:
+          title: "Escucha y elige la traducción"
+          rule: none
+          items:
+            - say: "Por poco me quedo sin cena."
+              options: "Я чуть не остался без ужина. | Я остался без ужина. | Ужина мало."
+              explain: "Por poco me quedo sin cena. — Я чуть не остался без ужина."
+              noaudio:
+                q: "¿Qué significa «Por poco me quedo sin cena»?"
+                options: "Я чуть не остался без ужина. | Я остался без ужина. | Ужина мало."
+            - say: "Oí cerrarse la puerta de golpe."
+              options: "Я услышал, как захлопнулась дверь. | Я резко закрыл дверь. | Дверь не закрывалась."
+              explain: "Oí cerrarse la puerta de golpe. — Я услышал, как захлопнулась дверь."
+              noaudio:
+                q: "¿Qué significa «Oí cerrarse la puerta de golpe»?"
+                options: "Я услышал, как захлопнулась дверь. | Я резко закрыл дверь. | Дверь не закрывалась."
+            - say: "Se le pusieron los pelos de punta."
+              options: "У него волосы встали дыбом. | Он сделал новую причёску. | Он покрасил волосы."
+              explain: "Se le pusieron los pelos de punta. — У него волосы встали дыбом."
+              noaudio:
+                q: "¿Qué significa «Se le pusieron los pelos de punta»?"
+                options: "У него волосы встали дыбом. | Он сделал новую причёску. | Он покрасил волосы."
+      - write:
+          title: "Pon el verbo en la forma correcta"
+          rule: none
+          format: "dos palabras"
+          items:
+            - q: "Ayer a Teresa se (olvidar) ___ los papeles."
+              a: "le olvidaron"
+              explain: "A Teresa: le. Los papeles → olvidaron."
+              skill: se_me_b2
+            - q: "Anoche por poco (caerse, yo) ___ por la escalera."
+              a: "me caigo"
+              explain: "Por poco + presente."
+              skill: por_poco_b2
+      - write:
+          title: "Escribe la palabra"
+          rule: none
+          format: "una palabra"
+          items:
+            - q: "Las cosas viejas están en el ___, al lado del garaje."
+              a: trastero
+              explain: "El trastero."
+              skill: casa_vieja_b2
+            - q: "Se asomó a la ventana y corrió las ___."
+              a: cortinas
+              explain: "Correr las cortinas."
+              skill: miedo_b2
+      - build:
+          title: "Ordena la frase"
+          rule: none
+          items:
+            - es: "Vi salir a Mateo por la ventana."
+              ru: "Я видела, как Матео вылез в окно."
+              extra: [que]
+              skill: senti_llegar_b2
+            - es: "Llevo una vela, por si las moscas."
+              ru: "Беру свечу, на всякий случай."
+              alt: ["Por si las moscas, llevo una vela."]
+              skill: miedo_b2
+            - es: "A Nuria se le acabó la vela."
+              ru: "У Нурии закончилась свеча."
+              extra: [acabaron]
+              skill: se_me_b2
+    quiz:
+      - q: "¿Dónde están mis gafas? ¡Vaya, ___ han caído!"
+        options: "se me | me | se te"
+        explain: "Se me han caído."
+        skill: se_me_b2
+      - q: "Llevamos una mesa ___ para comer en el campo."
+        options: "plegable | sombría | desocupada"
+        explain: "Se abre y se cierra."
+        skill: casa_vieja_b2
+      - q: "Estaba leyendo en la cama y, ___, se apagó la luz."
+        options: "en esto | desde entonces | al final"
+        explain: "En esto: en ese momento."
+        skill: relato_b2
+      - q: "«Por poco no llego». ¿Qué pasó?"
+        options: "Llegué, pero muy justo. | No llegué. | Llegué muy pronto."
+        explain: "Por poco no llego: he llegado."
+        skill: por_poco_b2
+      - q: "¿Lucía? La oí ___ hace un rato."
+        options: "salir | salió | saliendo a"
+        explain: "Oír + infinitivo."
+        skill: senti_llegar_b2

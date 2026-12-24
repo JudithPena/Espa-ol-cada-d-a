@@ -842,14 +842,18 @@ main > .wrap:has(> .home) { max-width: 1192px; }
 .home h2 { margin-bottom: 14px; font-size: 22px; }
 .home ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 0; padding: 0; list-style: none; }
 .home ul button { width: 100%; height: 100%; border: 0; border-radius: 20px; overflow: hidden; color: var(--ink); text-align: left; }
-.home .home-levels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.home-levels button { display: flex; flex-direction: column; padding: 0; background: var(--bg); }
+.home .home-levels { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.home-levels :is(button, .home-next) { display: flex; flex-direction: column; padding: 0; background: var(--bg); }
 .home-levels img { display: block; width: 100%; height: 84px; object-fit: cover; object-position: 50% 60%; }
 .home-levels [data-pic="A1"] { object-position: 82% 50%; }
 .home-levels [data-pic="A2"] { object-position: 36% 60%; }
-.home-level { display: flex; flex: 1; flex-direction: column; width: 100%; padding: 10px 12px 14px; }
+.home-next { height: 100%; border-radius: 20px; overflow: hidden; }   /* заглушка уровня, который ещё не готов */
+.home-next-art { display: grid; place-items: center; height: 84px; background: var(--sunken); color: var(--muted); }
+.home-next-art .gi { width: 26px; height: 26px; }
+.home-level { display: flex; flex: 1; flex-direction: column; width: 100%; padding: 10px 9px 14px; }
 .home-level b { display: block; color: var(--accent); font-family: var(--display); font-size: 24px; line-height: 1.2; }
 .home-level strong { display: none; margin-top: 4px; font-size: 17px; line-height: 1.3; }
+.home .home-next b { color: var(--muted); }
 .home-level small { display: block; margin: 2px 0 10px; color: var(--muted); font-size: 13px; }
 .home ul button:is(:hover, :focus-visible) :is(.home-level strong, .home-level b, b) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .home .home-door { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 112px; padding: 16px 20px; background: var(--accent-soft); }
@@ -862,8 +866,7 @@ main > .wrap:has(> .home) { max-width: 1192px; }
 .home-round { display: grid; place-items: center; border-radius: 50%; background: var(--good); color: var(--on-accent); }
 .home-round .gi { width: 36px; height: 36px; }
 .home-covers { flex: none; width: 114px; height: 78px; }
-@media (max-width: 359px) { .home .home-door { gap: 10px; padding-inline: 16px; } .home-tiles, .home-round { width: 64px; height: 64px; } .home-covers { width: 82px; height: 56px; } }
-.home-soon { margin: 0; color: var(--muted); font-size: 14px; }
+@media (max-width: 359px) { .home-level { padding-inline: 7px; } .home-level small { font-size: 12px; } .home .home-door { gap: 10px; padding-inline: 16px; } .home-tiles, .home-round { width: 64px; height: 64px; } .home-covers { width: 82px; height: 56px; } }
 .home-credit { margin: 0; color: var(--muted); font-size: 14px; }
 .home-credit a { display: inline-block; padding: 12px 4px; margin: -12px -4px; color: inherit; }
 @media (min-width: 600px) {
@@ -877,18 +880,17 @@ main > .wrap:has(> .home) { max-width: 1192px; }
   .home-resume b { font-size: 18px; }
   .home-resume .btn { padding-inline: 26px; font-size: 17px; }
   .home ul { gap: 20px; }
-  .home-levels img { height: 150px; }
-  .home-level { padding: 16px 20px 20px; }
+  .home-levels :is(img, .home-next-art) { height: 110px; }
+  .home-level { display: grid; grid-template: auto 1fr auto / 1fr auto; align-items: baseline; column-gap: 8px; padding: 12px 18px 18px; }
   .home-level b { font-size: 30px; }
-  .home-level strong { display: block; }
-  .home-level small { font-size: 15px; }
+  .home-level strong { display: block; grid-area: 2 / 1 / auto / -1; margin: 2px 0 12px; }
+  .home-level small { grid-area: 1 / 2; margin: 0; font-size: 15px; }
+  .home-level progress { grid-column: 1 / -1; align-self: end; }
   .home .home-doors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .home-doors li:nth-child(3) { grid-column: 1 / -1; }
 }
 @media (min-width: 1000px) {
   .home { --photo: 400px; padding-top: 170px; }
-  .home .home-levels { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .home-levels img { height: 150px; }
   .home .home-doors { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .home-doors li:nth-child(3) { grid-column: auto; }
 }
@@ -1156,6 +1158,7 @@ button.st-tile:hover b { text-decoration: underline; text-decoration-thickness: 
 .sheet .pic { max-width: 150px; }
 .wcard .word { font-family: var(--display); font-size: 26px; font-weight: 600; line-height: 1.15; overflow-wrap: break-word; text-wrap: balance; }
 .wcard .pron { color: var(--muted); font-size: 15px; font-weight: 600; }
+.wcard .reg { justify-self: start; margin-top: 6px; padding: 3px 10px; border-radius: 999px; background: var(--sun-soft); font-size: 14px; font-weight: 700; }
 .wcard .tr { font-size: 19px; font-weight: 700; padding-top: 12px; border-top: 1px dashed var(--line); }
 .wcard .sec { font-size: 15px; display: grid; gap: 4px; }
 .wcard .sec > b { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
@@ -1423,7 +1426,7 @@ button.st-tile:hover b { text-decoration: underline; text-decoration-thickness: 
 .counk { margin: 0; font-size: 14px; color: var(--muted); }
 .cosample { display: grid; gap: 6px; background: var(--accent-soft); border-radius: 14px; padding: 12px 14px; }
 .cosample .lbl { font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
-.cosample .es { font-size: 17px; font-weight: 700; }
+.cosample .es { font-size: 17px; font-weight: 700; white-space: pre-line; }
 .cosample .tr { font-size: 14px; color: var(--muted); }
 .cosample .row2 { display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; }
 .conv { margin: 4px 0 10px; }
@@ -3075,14 +3078,21 @@ const fresh = () => ({ schema: 3, resetAt: 0, done: {}, ver: {}, skills: {}, ctl
 // Запись без schema — прежний формат (объекты), читается как есть. Поле, которого нет в массиве, хранится объектом.
 const dn = s => s ? dayNum(s) : 0, nd = n => n ? numDay(n) : "";
 const fits = (o, keys) => o && typeof o === "object" && !Array.isArray(o) && Object.keys(o).every(k => keys.includes(k));
+// Хеши последних заданий навыка (seen: число до 2^32 в base36) — одной строкой, по 6 знаков Z64 на хеш: навыков сотни,
+// и кавычки с запятыми занимали треть. Прежняя страница видит такую строку одним незнакомым хешем и возвращает её как есть,
+// поэтому рядом со строкой могут стоять отдельные хеши. Что на хеш не похоже (старые ключи заданий), не склеивается.
+const packSeen = list => list.length > 1 && list.every(h => /^[1-9a-z][0-9a-z]{0,6}$/.test(h) && parseInt(h, 36) < 2 ** 32)
+  ? [list.map(h => { let n = parseInt(h, 36), out = ""; for (let i = 0; i < 6; i++) { out += Z64[n % 64]; n = Math.floor(n / 64); } return out; }).join("")] : list;
+const unpackSeen = list => list.flatMap(h => typeof h === "string" && /^([\w-]{6}){2,}$/.test(h)
+  ? h.match(/.{6}/g).map(x => [...x].reduceRight((n, c) => n * 64 + Z64.indexOf(c), 0).toString(36)) : [h]);
 const packs = {
   done: [["stars", "acc", "at", "joined", "placement"], o => [o.stars || 0, o.acc || 0, dn(o.at), ...(o.placement ? [2] : o.joined ? [1] : [])],
          a => ({ stars: a[0], acc: a[1], at: nd(a[2]), ...(a[3] === 2 ? { placement: true } : a[3] ? { joined: true } : {}) })],
   ver: [["v", "stars", "acc", "at", "noaudio"], o => [o.v || 0, o.stars || 0, o.acc || 0, dn(o.at), ...(o.noaudio ? [o.noaudio] : [])],
         a => ({ v: a[0], stars: a[1], acc: a[2], at: nd(a[3]), ...(a[4] ? { noaudio: a[4] } : {}) })],
   words: [["s", "due", "t"], o => [o.s || 0, o.due || 0, ...(o.t ? [o.t] : [])], a => ({ s: a[0], due: a[1], ...(a[2] ? { t: a[2] } : {}) })],
-  skills: [["s", "due", "ok", "err", "n", "last", "seen"], o => [o.s || 0, o.due || 0, o.ok || 0, o.err || 0, o.n || 0, dn(o.last), ...(o.seen || [])],
-           a => ({ s: a[0], due: a[1], ok: a[2], err: a[3], n: a[4], ...(a[5] ? { last: nd(a[5]) } : {}), seen: a.slice(6) })],
+  skills: [["s", "due", "ok", "err", "n", "last", "seen"], o => [o.s || 0, o.due || 0, o.ok || 0, o.err || 0, o.n || 0, dn(o.last), ...packSeen(o.seen || [])],
+           a => ({ s: a[0], due: a[1], ok: a[2], err: a[3], n: a[4], ...(a[5] ? { last: nd(a[5]) } : {}), seen: unpackSeen(a.slice(6)) })],
 };
 // Версия урока, у которой звёзды, точность и дата те же, что у прохождения (обычный случай), — одним числом v.
 const sameRun = (o, d) => d && fits(o, ["v", "stars", "acc", "at"]) && o.stars === d.stars && o.acc === d.acc && o.at === d.at && Number.isInteger(o.v);
@@ -3411,7 +3421,7 @@ const nowMin = () => Math.floor(Date.now() / 6e4);
 // Голос телефона — только запасной и только если в телефоне есть испанский голос: иначе он читает
 // испанский русским голосом, и лучше промолчать.
 const AUDIO = COURSE.audio || {};
-const HAS_AUDIO = Object.keys(AUDIO).length > 0 || LESSONS.some(lesson => lesson.recordedAudio);
+const HAS_AUDIO = Object.keys(AUDIO).length > 0 || !!COURSE.resources?.recorded || LESSONS.some(lesson => lesson.recordedAudio);
 const SPEECH = "speechSynthesis" in window;
 const TTS = { ok: HAS_AUDIO || SPEECH, voice: null };
 const clean = t => String(t ?? "").replace(/\s+/g, " ").trim();
@@ -3899,7 +3909,7 @@ function blockSteps(b, li) {
 // они не идут (skillPool берёт только blockSteps): ответ свой у каждого ученика, а разговор без своих ходов не понять.
 function composeStep(b, it, li) {
   return { type: "compose", title: b.title, q: it.q, format: it.format, words: it.words, sentences: it.sentences, checks: it.checks || [],
-           sample: it.sample, sampleRu: it.sampleRu, explain: it.explain, key: `${LESSONS[li]?.id}|co|${norm(String(it.q).replace(/<[^>]*>/g, " "))}`, ...refsOf(it, li, b) };
+           sample: it.sample, sampleRu: it.sampleRu, simple: it.simple, simpleRu: it.simpleRu, explain: it.explain, key: `${LESSONS[li]?.id}|co|${norm(String(it.q).replace(/<[^>]*>/g, " "))}`, ...refsOf(it, li, b) };
 }
 function openSteps(b, li, k) {
   if (b.t === "compose") return b.items.map(it => composeStep(b, it, li));
@@ -3990,17 +4000,20 @@ function composeGive() {
   s.fb = wNorm(s.value) ? composeChecks(st, s.value) : null; s.passed = false;
   answer(false, st, { revealed: true, requeue: false });
 }
+// Абзацы письма — переносы строк; запись образца ищем по тексту без них.
+const sampleHTML = (label, es, ru, note = "") => { const said = es.replace(/\s+/g, " "); return `<div class="cosample"><span class="lbl">${label}</span><div class="row2"><span class="es">${esc(es)}</span>${canSay(said) ? playBtn(said) : ""}</div>${ru ? `<span class="tr">${ru}</span>` : ""}${note}</div>`; };
 function composeHTML(st) {
   const s = S.state, done = !!s.result, chars = ["á", "é", "í", "ó", "ú", "ü", "ñ", "¿", "¡"];
   const list = s.fb ? `<ul class="cocheck" role="status">${s.fb.map(c => `<li class="${c.ok ? "ok" : "no"}">${c.ok ? "✓" : "○"} ${c.label}</li>`).join("")}</ul>` : "";
   const unk = done && wNorm(s.value) ? composeUnknown(s.value) : [];
-  return `<div class="wbox"><small class="muted">Сначала скажите ответ вслух. Проверка учитывает отдельные признаки текста, а не всю грамматику.</small><textarea class="field cofield ${done ? (s.passed ? "right" : "") : s.flash ? "almost" : ""}" id="coans" rows="4" ${done ? "disabled" : ""}
+  return `<div class="wbox"><small class="muted">Сначала скажите ответ вслух. Проверка учитывает отдельные признаки текста, а не всю грамматику.</small><textarea class="field cofield ${done ? (s.passed ? "right" : "") : s.flash ? "almost" : ""}" id="coans" rows="${st.words?.[0] >= 60 ? 10 : 4}" ${done ? "disabled" : ""}
       autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" lang="es" placeholder="${esc(st.format || "Напишите по-испански")}" aria-label="${esc(st.format || "Ваш текст")}">${esc(s.value || "")}</textarea>
     ${done ? "" : `<div class="chars" role="group" aria-label="Испанские буквы и знаки">${chars.map(c => `<button type="button" data-wchar="${c}" aria-label="Вставить ${c}">${c}</button>`).join("")}</div>`}
     ${s.fb && !done ? `<div class="wwhy" role="status">Почти готово. Дополните текст: не хватает отмеченного ○.</div>` : ""}${list}
     ${unk.length ? `<p class="counk">Этих слов нет в курсе — проверьте, что они написаны верно: <b>${unk.map(esc).join(", ")}</b></p>` : ""}
-    ${done ? `<div class="cosample"><span class="lbl">Образец</span><div class="row2"><span class="es">${esc(st.sample)}</span>${canSay(st.sample) ? playBtn(st.sample) : ""}</div>${st.sampleRu ? `<span class="tr">${st.sampleRu}</span>` : ""}
-      <span class="muted">Ваш вариант может быть другим: сравните, какие слова и конструкции совпали.</span></div>` : ""}</div>`;
+    ${done && st.simple ? sampleHTML("Образец попроще", st.simple, st.simpleRu) : ""}
+    ${done ? sampleHTML(st.simple ? "Образец посильнее" : "Образец", st.sample, st.sampleRu,
+      '<span class="muted">Ваш вариант может быть другим: сравните, какие слова и конструкции совпали.</span>') : ""}</div>`;
 }
 // Задание к источнику (диалогу, тексту, миссии своего урока): без него не ответить, поэтому оно не уходит
 // ни в конец урока, ни в повторение. У ещё не перестроенных уроков — прежняя метка ctx.
@@ -4182,12 +4195,19 @@ function newSession(props) {
 // Урок со сценарием открывается сразу полезным шагом: без титульного слайда и без случайных «Вспомним».
 // Уровень, тема, название и цель — в шапке плеера. Повторение прошлого — только блоком review, где его поставил автор.
 // Мини-циклы привязаны к карточкам. Номера уроков и ссылки на авторские блоки не меняются.
+// С B2 задания по-испански (решение автора), перевод слова остаётся.
+const PRACTICE_RU = {pairs:"Найдите пары по памяти", gap:"Вставьте выражение из карточки", build:"Соберите выражение", hear:"Запишите на слух",
+  recall:"Напишите по памяти", ask:"Вспомните по карточке: {}", article:" (с артиклем)", format:"По-испански"};
+const PRACTICE_ES = {pairs:"Relaciona de memoria", gap:"Completa con la palabra de la tarjeta", build:"Ordena la expresión", hear:"Escucha y escribe",
+  recall:"Escribe de memoria", ask:"¿Cómo se dice «{}»?", article:" (con el o la)", format:"en español"};
+const practiceTexts = li => ["B2","C1"].includes(levelOf(li)) ? PRACTICE_ES : PRACTICE_RU;
 function practicePrompt(w, variant, li) {
+  const T = practiceTexts(li);
   const example = w.ex?.[0], simple = /^[¡¿a-záéíóúüñ ,.?!…]+$/iu.test(w.es) && !/[.…]/.test(w.es);
   const info = {li, targets:[w.es], practice:true, key:"palabra|" + w.es, free:true, rule:[]};
   const explain = esc(w.es) + " — " + esc(w.ru) + (example ? "<br>" + esc(example[0]) + " — " + esc(example[1]) : "");
   const input = (q, a, title, more={}) => ({...info, type:"write", q, a:[a], show:a, title, chars:true,
-    format:"По-испански", explain, mistakes:{}, ...more});
+    format:T.format, explain, mistakes:{}, ...more});
   // Реальный пример карточки. Не подставляем сюда изменённую словоформу.
   if (simple && example && variant % 3 !== 1) {
     const text = example[0], at = text.toLowerCase().indexOf(w.es.toLowerCase());
@@ -4195,16 +4215,16 @@ function practicePrompt(w, variant, li) {
     if (at >= 0 && !/\p{L}/u.test(text[at-1] || "") && !/\p{L}/u.test(text[end] || "") && text.length > w.es.length+3) {
       const gap = text.slice(0,at) + "___" + text.slice(end);
       return input(esc(gap) + "<br><small>" + esc(example[1]) + "</small>", w.es,
-        "Вставьте выражение из карточки · " + esc(w.ru));
+        T.gap + " · " + esc(w.ru));
     }
   }
   if (simple && w.es.split(" ").length >= 3 && variant % 2)
-    return {...info,type:"build",title:"Соберите выражение",es:w.es,ru:w.ru,extra:[],alt:[]};
+    return {...info,type:"build",title:T.build,es:w.es,ru:w.ru,extra:[],alt:[]};
   if (simple) {
-    const prompt = "Вспомните по карточке: " + esc(w.ru) + (/^(el|la|los|las) /i.test(w.es) ? " (с артиклем)" : "");
+    const prompt = T.ask.replace("{}", () => esc(w.ru)) + (/^(el|la|los|las) /i.test(w.es) ? T.article : "");
     if (variant%3===1 && w.say && wNorm(w.say)===wNorm(w.es))
-      return input("",w.es,"Запишите на слух",{say:w.say,noaudio:{q:prompt,a:[w.es],show:w.es}});
-    return input(prompt,w.es,"Напишите по памяти");
+      return input("",w.es,T.hear,{say:w.say,noaudio:{q:prompt,a:[w.es],show:w.es}});
+    return input(prompt,w.es,T.recall);
   }
   // У пар форм и оборотов с многоточием не требуем печатать служебную запись.
   const pool = knownPool(li).filter(x=>x.li<li || x.es===w.es);
@@ -4235,7 +4255,7 @@ function smallPortions(steps, i) {
         if(old.type==="word"&&!trio.some(w=>w.ru===old.word.ru||w.es===old.word.es))trio.push(old.word);
       }
       if(n>1 && new Set(trio.map(w=>w.ru)).size===trio.length) {
-        out.push({type:"match",li:i,practice:true,targets,title:"Найдите пары по памяти",free:true,rule:[],
+        out.push({type:"match",li:i,practice:true,targets,title:practiceTexts(i).pairs,free:true,rule:[],
           pairs:trio.map(w=>[w.es,w.ru,w.say,""])});
       } else {
         pack.forEach((w,j)=>out.push(practicePrompt(w,group+j,i)));
@@ -4973,7 +4993,7 @@ function stepTitle(L) { return `${L.emoji} ${L.kindLabel}${L.words.length ? " ·
 const rowNote = L => L.goal ? esc(L.goal) : stepTitle(L);
 
 const LEVELS = ["A0", "A1", "A2", "B1", "B2", "C1"];   // C2 в курсе не будет (решение автора 13.11.2026)
-const LEVEL_NAMES = {A0: "Первые шаги", A1: "Повседневная жизнь", A2: "Свободнее по‑испански", B1: "Уверенный разговор"};
+const LEVEL_NAMES = {A0: "Первые шаги", A1: "Повседневная жизнь", A2: "Свободнее по‑испански", B1: "Уверенный разговор", B2: "Говорить обо всём"};
 const levelOf = i => COURSE.units.find(u => u.number === LESSONS[i].unit)?.level;
 function levelStats(lv) {
   const idx = LESSONS.map((L, i) => levelOf(i) === lv ? i : -1).filter(i => i >= 0);
@@ -5008,10 +5028,11 @@ function homeView() {
   const stats = LEVELS.map(lv => ({lv, ...levelStats(lv)})), ready = stats.filter(s => s.n && !s.closed), soon = stats.filter(s => !ready.includes(s));
   const level = ({lv, n, done}) => `<li><button data-level="${lv}"><img src="academy/${LEVEL_NAMES[lv] ? lv : "A2"}-card.webp" alt="" data-pic="${lv}"><span class="home-level"><b>${lv}</b><strong>${LEVEL_NAMES[lv] || ""}</strong>
     <small>${done} из ${n}<span class="gsr"> ${plural(n, "урока", "уроков", "уроков")}</span></small><progress max="${n}" value="${done}" aria-hidden="true"></progress></span></button></li>`;
+  const soonLevel = ({lv}) => `<li><div class="home-next"><span class="home-next-art" aria-hidden="true">${uiIcon("lock")}</span><span class="home-level"><b>${lv}</b><small>Скоро</small></span></div></li>`;
   const door = (tab, title, text, art) => `<li><button class="home-door" data-tab="${tab}"><span><b>${title}</b><small>${text}</small></span>${art}</button></li>`;
   const grammar = COURSE.grammar || [], videos = COURSE.videos;
   return `<div class="home"><img class="home-photo" src="academy/${homePhoto(new Date().getHours())}.webp" alt="" fetchpriority="high">
-    <section class="home-course"><div class="home-head"><h1>Курс по уровням</h1>${soon.length ? `<p class="home-soon">Скоро: ${soon.map(s => s.lv).join(", ")}</p>` : ""}</div><ul class="home-levels">${ready.map(level).join("")}</ul></section>
+    <section class="home-course"><div class="home-head"><h1>Курс по уровням</h1></div><ul class="home-levels">${ready.map(level).join("")}${soon.map(soonLevel).join("")}</ul></section>
     ${homeResume()}
     <section><h2>Больше испанского</h2><ul class="home-doors">
       ${door("grammar", "Грамматика", `${grammar.filter(gUnitComplete).length} из ${grammar.length} ${plural(grammar.length, "урока", "уроков", "уроков")}`, '<span class="home-tiles" aria-hidden="true"></span>')}
@@ -7100,7 +7121,7 @@ function wordCard(w) {
   const more = w.noteMore || [];
   const pilot = courseFolio();
   return `<div class="wcard">
-    <div class="wbody"><span class="word${w.es.length > 18 ? " long" : ""}">${esc(w.es).replace(/\//g, "/<wbr>")}</span>${w.pron ? `<span class="pron">[${esc(w.pron)}]</span>` : ""}</div>
+    <div class="wbody"><span class="word${w.es.length > 18 ? " long" : ""}">${esc(w.es).replace(/\//g, "/<wbr>")}</span>${w.pron ? `<span class="pron">[${esc(w.pron)}]</span>` : ""}${w.reg ? `<span class="reg">${esc(w.reg)}</span>` : ""}</div>
     ${canSay(w.say) ? `<div class="aud"><button data-say="${esc(w.say)}" aria-label="${pilot ? "Слушать — послушать" : "Послушать"}">▶ Слушать</button><button data-slow data-say="${esc(w.say)}" aria-label="${pilot ? "Медленно — послушать медленно" : "Послушать медленно"}">Медленно</button></div>` : ""}
     ${S?.kind === "lesson" ? `<details class="ac-translation" open><summary>Перевод</summary><div class="tr">${esc(w.ru)}</div></details>` : `<div class="tr">${esc(w.ru)}</div>`}
     ${w.ex?.length ? `<div class="sec"><b>Пример</b><div lang="es">${esc(w.ex[0][0])}</div><div>${esc(w.ex[0][1])}</div></div>` : ""}

@@ -45,7 +45,7 @@ function stepTitle(L) { return `${L.emoji} ${L.kindLabel}${L.words.length ? " ·
 const rowNote = L => L.goal ? esc(L.goal) : stepTitle(L);
 
 const LEVELS = ["A0", "A1", "A2", "B1", "B2", "C1"];   // C2 в курсе не будет (решение автора 13.11.2026)
-const LEVEL_NAMES = {A0: "Первые шаги", A1: "Повседневная жизнь", A2: "Свободнее по‑испански", B1: "Уверенный разговор"};
+const LEVEL_NAMES = {A0: "Первые шаги", A1: "Повседневная жизнь", A2: "Свободнее по‑испански", B1: "Уверенный разговор", B2: "Говорить обо всём"};
 const levelOf = i => COURSE.units.find(u => u.number === LESSONS[i].unit)?.level;
 function levelStats(lv) {
   const idx = LESSONS.map((L, i) => levelOf(i) === lv ? i : -1).filter(i => i >= 0);
@@ -80,10 +80,11 @@ function homeView() {
   const stats = LEVELS.map(lv => ({lv, ...levelStats(lv)})), ready = stats.filter(s => s.n && !s.closed), soon = stats.filter(s => !ready.includes(s));
   const level = ({lv, n, done}) => `<li><button data-level="${lv}"><img src="academy/${LEVEL_NAMES[lv] ? lv : "A2"}-card.webp" alt="" data-pic="${lv}"><span class="home-level"><b>${lv}</b><strong>${LEVEL_NAMES[lv] || ""}</strong>
     <small>${done} из ${n}<span class="gsr"> ${plural(n, "урока", "уроков", "уроков")}</span></small><progress max="${n}" value="${done}" aria-hidden="true"></progress></span></button></li>`;
+  const soonLevel = ({lv}) => `<li><div class="home-next"><span class="home-next-art" aria-hidden="true">${uiIcon("lock")}</span><span class="home-level"><b>${lv}</b><small>Скоро</small></span></div></li>`;
   const door = (tab, title, text, art) => `<li><button class="home-door" data-tab="${tab}"><span><b>${title}</b><small>${text}</small></span>${art}</button></li>`;
   const grammar = COURSE.grammar || [], videos = COURSE.videos;
   return `<div class="home"><img class="home-photo" src="academy/${homePhoto(new Date().getHours())}.webp" alt="" fetchpriority="high">
-    <section class="home-course"><div class="home-head"><h1>Курс по уровням</h1>${soon.length ? `<p class="home-soon">Скоро: ${soon.map(s => s.lv).join(", ")}</p>` : ""}</div><ul class="home-levels">${ready.map(level).join("")}</ul></section>
+    <section class="home-course"><div class="home-head"><h1>Курс по уровням</h1></div><ul class="home-levels">${ready.map(level).join("")}${soon.map(soonLevel).join("")}</ul></section>
     ${homeResume()}
     <section><h2>Больше испанского</h2><ul class="home-doors">
       ${door("grammar", "Грамматика", `${grammar.filter(gUnitComplete).length} из ${grammar.length} ${plural(grammar.length, "урока", "уроков", "уроков")}`, '<span class="home-tiles" aria-hidden="true"></span>')}

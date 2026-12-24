@@ -51,7 +51,7 @@ def test_deployment_budgets_and_lazy_catalogs(deployed):
     }
     report = check_budget(out)
     assert report['html_bytes'] <= report['limits']['html_bytes']
-    assert set(shell['resources']['levels']) == {'A0', 'A1', 'A2', 'B1'}   # B1 — с 22 декабря 2026
+    assert set(shell['resources']['levels']) == {u['level'] for u in full['units']}
     assert all('blocks' not in L and 'quiz' not in L for L in shell['lessons'])
     assert all('questions' not in g for u in shell['grammar'] for g in u['exercises'])
     assert shell['books'] == []
@@ -247,6 +247,16 @@ def test_recorded_audio_map_stays_in_common_data(deployed, tmp_path):
     shell = split_site(sample, tmp_path)
     assert shell['audio'] == {}
     assert read(tmp_path, shell['resources']['common'])['audio'] == sample['audio']
+
+
+def test_lesson_recordings_stay_out_of_the_page(deployed, tmp_path):
+    sample = copy.deepcopy(deployed[2])
+    sample['lessons'][0]['recordedAudio'] = {'¡Hola!': 'clip'}
+    shell = split_site(sample, tmp_path)
+    assert shell['resources']['recorded'] is True
+    assert not any('recordedAudio' in lesson for lesson in shell['lessons'])
+    first = shell['lessons'][0]
+    assert read(tmp_path, first['_data'])['lessons'][0]['recordedAudio'] == {'¡Hola!': 'clip'}
 
 def test_unit63_recorded_audio_covers_theory_and_checked_questions(deployed):
     out, shell, _ = deployed

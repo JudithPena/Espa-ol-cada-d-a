@@ -1,0 +1,3590 @@
+id: equipo
+number: 72
+level: B2
+title: "Alguien que supiera de todo"
+goals:
+  - "мягко сказать, чего вы хотите от другого: me gustaría que vinieras"
+  - "посоветовать без нажима: sería mejor que llamaras"
+  - "написать заявку на работу и провести собеседование"
+
+# План B2, тема 72: me gustaría que, preferiría que (B2-6, часть 2), sería mejor que (B2-14), формы на -se для узнавания. 2–6 марта: объявление в газете, собеседования, в команду приходят Дарина и Валерия. Бровь и часы Валерии — намёк на тему 78, вслух их никто не объясняет.
+# Карта экранов: docs/site_slide_maps/72_equipo.md
+lessons:
+  - id: anuncio
+    kind: dialogue
+    title: "A dos euros la palabra"
+    goal: "понять, почему объявление получилось таким коротким"
+    version: 2
+    allow: [cualificado, el, candidato, la, candidata, acortar, presencia, presencias, costurera, costureras, acortaras]
+    vocab:
+      - "🎓 calificado/a [калифика́до, калифика́да] — квалифицированный {note: \"В Испании чаще говорят _cualificado_.\"} :: Es un médico muy calificado. — Это очень квалифицированный врач."
+      - "🪑 vacante [бака́нтэ] — вакантный, свободный {note: \"_La vacante_ — вакансия.\"} :: Hay un puesto vacante. — Есть свободное место."
+      - "📋 requerir [рэкэри́р] — требовать, нуждаться в {forms: [requiere, requieren, requería]} :: Este trabajo requiere paciencia. — Эта работа требует терпения."
+      - "🛎️ el botones [бото́нэс] — посыльный (в отеле) {note: \"Форма одна: _el botones, los botones_.\"} :: El botones sube las maletas. — Посыльный поднимает чемоданы."
+    blocks:
+      - "Lunes, 2 de marzo. Teresa lo ha dicho claro: un hotel cerrado se vende barato; uno abierto, no. Hay que abrir. Pero no hay gente."
+      - table:
+          title: "Antes de escuchar"
+          rows:
+            - ["el candidato, la candidata", "кандидат"]
+            - [acortar, "сокращать"]
+            - ["la presencia", "внешний вид"]
+            - ["la costurera", "швея"]
+      - dialogue:
+          id: anuncio_72
+          hidden: true
+          lines:
+            - "Nuria: «El Hotel Universo requiere personal calificado, con experiencia y buena presencia». | «Отелю „Универсо“ требуется квалифицированный персонал с опытом и приятной внешностью»."
+            - "Teresa: ¿Cuánto cobra el periódico? | Сколько берёт газета?"
+            - "Nuria: Dos euros la palabra. | Два евро за слово."
+            - "Teresa: Pues la presencia nos da igual. | Тогда внешность нам не важна."
+            - "Nuria: «Puestos vacantes: recepcionista, cocinero, botones, costurera, albañil…». | «Свободные места: администратор, повар, посыльный, швея, каменщик…»"
+            - "Teresa: Doce euros. Me gustaría que lo acortaras. | Двенадцать евро. Мне бы хотелось, чтобы ты сократила."
+            - "Nuria: ¿Más? | Ещё?"
+            - "Teresa: Di qué necesitas, en una frase. | Скажи одной фразой, что тебе нужно."
+            - "Nuria: Gente que sepa de todo. | Люди, которые умеют всё."
+            - "Teresa: Diez euros. Perfecto. | Десять евро. Отлично."
+            - "Nuria: ¿Y si vienen los que no saben nada? | А если придут те, кто не умеет ничего?"
+            - "Teresa: Esos no contestan a un anuncio así. | Такие на подобное объявление не откликаются."
+            - "Martín: Yo sí. | Я откликнусь."
+      - choose:
+          title: "¿Qué has entendido?"
+          source: anuncio_72
+          items:
+            - q: "¿Por qué es tan corto el anuncio?"
+              options: "Cada palabra cuesta dinero. | No hay más sitio en la página. | Nuria no sabe escribir."
+              explain: "«Dos euros la palabra»."
+            - q: "¿Para qué quieren abrir el hotel?"
+              options: "Abierto se vende más caro. | A Nuria le encantan los hoteles. | Lo ha pedido Ferrer."
+              explain: "«Un hotel cerrado se vende barato; uno abierto, no»."
+            - q: "¿Qué quiere decir Martín con «Yo sí»?"
+              options: "Que él no sabe nada y contestaría. | Que él lo sabe todo. | Que ha pagado el anuncio."
+              explain: "Teresa habla de los que no saben nada."
+      - learn: ["calificado/a", vacante, requerir, "el botones"]
+      - match:
+          title: "Relaciona las parejas"
+          free: true
+          rule: none
+          pairs: ["calificado/a — квалифицированный", "vacante — вакантный, свободный", "requerir — требовать, нуждаться в", "el botones — посыльный (в отеле)"]
+      - note:
+          id: me_gustaria_que
+          slide: new
+          text: "Teresa no manda: «Me **gustaría que** lo **acortaras**». Habla de hoy, pero usa la forma en **-ra**. Así suena más suave."
+      - more:
+          title: "По-русски"
+          text: "Тереса не приказывает: «Мне бы **хотелось, чтобы** ты это **сократила**». Речь о сегодняшнем дне, но форма — на **-ra**. Так звучит мягче."
+      - choose:
+          title: "¿Qué pide Teresa?"
+          free: true
+          rule: me_gustaria_que
+          items:
+            - q: "«Me gustaría que lo acortaras». ¿Qué quiere Teresa?"
+              options: "Que Nuria use menos palabras. | Usar ella menos palabras. | Que Nuria hable menos."
+              explain: "Lo tiene que hacer Nuria."
+      - choose:
+          title: "¿Qué palabra falta?"
+          free: true
+          rule: none
+          items:
+            - q: "Dice que es un trabajador ___, pero no sabe para qué. — Он говорит, что он квалифицированный работник, только не знает, в чём."
+              options: "calificado | requiere | botones"
+              explain: "calificado/a — квалифицированный."
+            - q: "La silla del director está ___ desde enero. — Кресло директора пустует с января."
+              options: "vacante | botones | requiere"
+              explain: "vacante — вакантный, свободный."
+      - write:
+          title: "Escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - q: "Для рецепта нужны шесть яиц и сосед, у которого они есть. La receta ___ seis huevos y un vecino que los tenga."
+              a: requiere
+              format: "una palabra"
+              explain: "La receta requiere seis huevos y un vecino que los tenga. — Для рецепта нужны шесть яиц и сосед, у которого они есть."
+            - q: "Посыльный весил меньше чемодана. El ___ pesaba menos que la maleta."
+              a: botones
+              format: "una palabra"
+              explain: "El botones pesaba menos que la maleta. — Посыльный весил меньше чемодана."
+      - build:
+          title: "Ordena la frase"
+          free: true
+          rule: none
+          items:
+            - es: "Me gustaría que me ayudaras."
+              ru: "Мне бы хотелось, чтобы ты мне помог."
+              extra: [ayudas]
+      - choose:
+          title: "Escucha y elige"
+          free: true
+          rule: none
+          items:
+            - say: "La silla del director está vacante desde enero."
+              options: "Кресло директора пустует с января. | Директор сел в кресло в январе. | С января директор работает стоя."
+              explain: "La silla del director está vacante desde enero. — Кресло директора пустует с января."
+              noaudio:
+                q: "¿Qué significa «La silla del director está vacante desde enero»?"
+                options: "Кресло директора пустует с января. | Директор сел в кресло в январе. | С января директор работает стоя."
+            - say: "El botones pesaba menos que la maleta."
+              options: "Посыльный весил меньше чемодана. | Посыльный не смог поднять чемодан. | Чемодан был совсем лёгкий."
+              explain: "El botones pesaba menos que la maleta. — Посыльный весил меньше чемодана."
+              noaudio:
+                q: "¿Qué significa «El botones pesaba menos que la maleta»?"
+                options: "Посыльный весил меньше чемодана. | Посыльный не смог поднять чемодан. | Чемодан был совсем лёгкий."
+      - recap:
+          phrase: "Yo sí."
+
+  - id: gustaria_que
+    kind: grammar
+    title: "Me gustaría que vinieras"
+    goal: "мягко попросить другого человека"
+    version: 2
+    allow: [suaves, doctor, trompeta, suave, el, detalle, detalles, la]
+    blocks:
+      - "El anuncio sale el martes. Nuria escribe en su cuaderno: «Me gustaría que viniera alguien. Preferiría que supiera leer»."
+      - table:
+          title: "Palabras de la lección"
+          rows:
+            - [suave, "мягкий"]
+            - ["el detalle", "деталь"]
+      - compare:
+          id: yo_otro
+          title: "¿Quién lo hace?"
+          slide: new
+          cards:
+            - head: "lo hago yo"
+              say: false
+              label: "me gustaría + infinitivo"
+              tone: blue
+              ex:
+                - "Me gustaría **trabajar** aquí. — Я хотел бы здесь работать."
+                - "Preferiría **esperar** fuera. — Я бы лучше подождал снаружи."
+            - head: "lo hace otro"
+              say: false
+              label: "me gustaría que + -ra"
+              tone: sun
+              ex:
+                - "Me gustaría que **trabajaras** aquí. — Я хотел бы, чтобы ты здесь работал."
+                - "Preferiría que **esperara** fuera. — Я бы предпочёл, чтобы вы подождали снаружи."
+      - more:
+          title: "По-русски"
+          text: "Делаю сам — инфинитив. Делает другой — _que_ и форма на _-ra_. По-русски то же: «хотел бы работать» и «хотел бы, чтобы ты работал»."
+      - table:
+          id: deseos_suaves
+          slide: new
+          title: "Cinco deseos suaves"
+          rows:
+            - ["me gustaría que", "Me gustaría que **vinieras**."]
+            - ["me encantaría que", "Me encantaría que te **quedaras**."]
+            - ["preferiría que", "Preferiría que no **fumara**."]
+            - ["querría que", "Querría que me **escucharas**."]
+            - ["te agradecería que", "Te agradecería que me **ayudaras**."]
+      - more:
+          title: "По-русски"
+          text: "После «хотелось бы», «предпочёл бы», «был бы благодарен» — форма на _-ra_. Время при этом любое: _me gustaría que vinieras mañana_."
+      - note:
+          id: quiero_gustaria
+          slide: new
+          text: "_**Quiero** que **vengas**_: directo. _Me **gustaría** que **vinieras**_: suave. Mira las parejas: quiero – vengas, gustaría – vinieras."
+      - more:
+          title: "По-русски"
+          text: "_Quiero_ — и _vengas_ в настоящем. _Me gustaría_ — и _vinieras_ на _-ra_. Мягкое начало тянет за собой форму на _-ra_."
+      - choose:
+          title: "Elige la forma"
+          skill: gustaria_que_b2
+          rule: yo_otro
+          items:
+            - q: "Me gustaría ___ español todos los días. (yo)"
+              options: "practicar | que practicara | practicara"
+              explain: "Lo hago yo → practicar."
+            - q: "Me gustaría que mi hermano ___ español."
+              options: "practicara | practique | practicar"
+              explain: "Lo hace él → que practicara."
+            - q: "Preferiría que no le ___ nada a Pilar. (tú)"
+              options: "dijeras | digas | decir"
+              explain: "Preferiría que → dijeras."
+            - q: "Quiero que me ___ la verdad. (tú)"
+              options: "digas | dijeras | dices"
+              explain: "Quiero que → digas."
+      - write:
+          title: "Más suave, por favor"
+          skill: gustaria_que_b2
+          rule: quiero_gustaria
+          format: "una palabra"
+          items:
+            - q: "Quiero que vengas a la boda. → Me encantaría que ___ a la boda."
+              a: vinieras
+              explain: "Me encantaría que → vinieras."
+            - q: "Prefiero que lo hagas tú. → Preferiría que lo ___ tú."
+              a: hicieras
+              explain: "Preferiría que → hicieras."
+            - q: "Quiero que seáis puntuales. → Me gustaría que ___ puntuales."
+              a: fuerais
+              explain: "Vosotros → fuerais."
+            - q: "Necesito que me escuche, doctor. → Querría que me ___, doctor."
+              a: escuchara
+              explain: "Usted → escuchara."
+      - write:
+          title: "Pon el verbo"
+          skill: gustaria_que_b2
+          rule: deseos_suaves
+          format: "una palabra"
+          items:
+            - q: "Te agradecería que (bajar) ___ la música."
+              a: bajaras
+              explain: "Tú → bajaras."
+            - q: "Nos gustaría que el hotel (abrir) ___ en mayo."
+              a: abriera
+              explain: "Nos gustaría que → abriera."
+            - q: "Preferiría que me (pagar, ustedes) ___ hoy."
+              a: pagaran
+              explain: "Ustedes → pagaran."
+            - q: "Me encantaría que mi abuela (poder) ___ verlo."
+              a: pudiera
+              explain: "Pudieron → pudiera."
+      - build:
+          title: "Ordena la frase"
+          skill: gustaria_que_b2
+          rule: deseos_suaves
+          items:
+            - es: "Preferiría que no me llamaran tan temprano."
+              ru: "Я бы предпочёл, чтобы мне не звонили так рано."
+              extra: [llaman]
+            - es: "Me gustaría que alguien me explicara la nieve."
+              ru: "Хотелось бы, чтобы кто-нибудь объяснил мне снег."
+              extra: [explica]
+      - choose:
+          title: "Escucha y elige la traducción"
+          skill: gustaria_que_b2
+          rule: yo_otro
+          items:
+            - say: "Me gustaría que cocinaras tú."
+              options: "Мне бы хотелось, чтобы готовил ты. | Мне нравится, как ты готовишь. | Я бы хотел научиться готовить."
+              explain: "Me gustaría que cocinaras tú. — Мне бы хотелось, чтобы готовил ты."
+              noaudio:
+                q: "¿Qué significa «Me gustaría que cocinaras tú»?"
+                options: "Мне бы хотелось, чтобы готовил ты. | Мне нравится, как ты готовишь. | Я бы хотел научиться готовить."
+            - say: "Preferiría no contestar."
+              options: "Я бы предпочёл не отвечать. | Я бы предпочёл, чтобы вы не отвечали. | Лучше ответьте сразу."
+              explain: "Preferiría no contestar. — Я бы предпочёл не отвечать."
+              noaudio:
+                q: "¿Qué significa «Preferiría no contestar»?"
+                options: "Я бы предпочёл не отвечать. | Я бы предпочёл, чтобы вы не отвечали. | Лучше ответьте сразу."
+      - compose:
+          title: "Tres deseos"
+          skill: gustaria_que_b2
+          rule: none
+          items:
+            - q: "Piensa en tres personas: un vecino, un jefe, alguien de tu familia. ¿Qué te gustaría que hicieran?"
+              format: "25–60 palabras"
+              words: [16, 90]
+              sentences: 3
+              checks:
+                - label: "me gustaría que / preferiría que + -ra"
+                  re: "\\b(gustaria|encantaria|preferiria|querria|agradeceria)( \\w+){0,2} que( \\w+){1,4}?(ra|ras|ramos|ran|rais|se|ses|semos|sen|seis)\\b"
+                - label: "dos o tres personas"
+                  re: "\\b(vecin[oa]s?|jef[ea]|madre|padre|herman[oa]|hij[oa]s?|marido|mujer|abuel[oa]|suegr[oa]|tio|tia|prim[oa]|novi[oa]|compañer[oa])\\b.*\\b(vecin[oa]s?|jef[ea]|madre|padre|herman[oa]|hij[oa]s?|marido|mujer|abuel[oa]|suegr[oa]|tio|tia|prim[oa]|novi[oa]|compañer[oa])\\b"
+                - label: "un detalle"
+                  re: "\\b(porque|cuando|todos los|todas las|siempre|nunca|por la (noche|mañana)|a las|los (lunes|domingos|sabados)|sin|al menos)\\b"
+              sample: "Me gustaría que mi vecino tocara la trompeta en otro planeta. Preferiría que mi jefe no me escribiera los domingos, porque los domingos no sé leer. Y me encantaría que mi hermana me llamara sin pedirme nada. Por ejemplo, el coche."
+              sample_ru: "Мне бы хотелось, чтобы сосед играл на трубе на другой планете. Я бы предпочёл, чтобы начальник не писал мне по воскресеньям, потому что по воскресеньям я не умею читать. И я был бы счастлив, если бы сестра позвонила и ничего не попросила. Например, машину."
+      - recap:
+          phrase: "Preferiría que supiera leer."
+
+  - id: vocab_anuncio
+    kind: vocab
+    title: "¿Es indispensable?"
+    goal: "понять требования объявления и ответить на них"
+    version: 2
+    allow: [demostrarlo, la, "natación", nataciones, demostrar, media, jornada, el, demuestras, trabaja, trabajar, trabaje, trabajo]
+    vocab:
+      - "🔑 indispensable [индиспэнса́бле] — необходимый, обязательный :: El inglés es indispensable. — Английский обязателен."
+      - "✨ deseable [дэсэа́бле] — желательный :: Es deseable tener coche. — Желательно иметь машину."
+      - "🗓️ la disponibilidad [диспонибилида́д] — доступность, готовность работать :: Tengo disponibilidad los fines de semana. — Я свободен по выходным."
+      - "💬 fluido/a [флуи́до, флуи́да] — свободный, беглый (о языке) :: Habla un español fluido. — Он бегло говорит по-испански."
+      - "📄 acreditar [акрэдита́р] — подтверждать (документом) {forms: [acredita, acreditan]} :: Hay que acreditar el título. — Диплом надо подтвердить."
+      - "🏫 el cursillo [курси́йо] — краткосрочные курсы :: Hice un cursillo de cocina. — Я прошёл кулинарные курсы."
+      - "💪 capacitado/a [капаθита́до, капаθита́да] — способный, подготовленный :: Está capacitada para dirigir un hotel. — Она способна управлять отелем."
+      - "🤝 trabajar en equipo [трабаха́р эн эки́по] — работать в команде {forms: [trabajar en equipo, trabaja, trabajaba, trabajabais, trabajaban, trabajabas, trabajado, trabajamos, trabajan, trabajando, trabajaron, trabajaría, trabajaríais, trabajaríamos, trabajarían, trabajarías, trabajas, trabajaste, trabajasteis, trabajo, trabajábamos, trabajáis, trabajé, trabajó]} :: Me gusta trabajar en equipo. — Мне нравится работать в команде."
+    blocks:
+      - "Miércoles. El teléfono suena por primera vez en cuarenta y siete años. Pilar se pone de pie y contesta."
+      - table:
+          title: "Antes de escuchar"
+          rows:
+            - ["la natación", "плавание"]
+            - [demostrar, "доказывать"]
+            - ["media jornada", "полставки"]
+      - dialogue:
+          id: telefono_72
+          lines:
+            - "Pilar: Hotel Universo, dígame. | Отель «Универсо», слушаю вас."
+            - "Cliente: Llamo por el anuncio. ¿La experiencia es indispensable? | Я по объявлению. Опыт обязателен?"
+            - "Pilar: Es deseable. | Желателен."
+            - "Cliente: ¿Y los idiomas? | А языки?"
+            - "Pilar: ¿Cuáles habla usted? | Какими вы владеете?"
+            - "Cliente: El mío. Fluido. | Своим. Свободно."
+            - "Pilar: ¿Tiene disponibilidad? | Вы свободны?"
+            - "Cliente: Total. Menos los lunes, los fines de semana y cuando hay fútbol. | Полностью. Кроме понедельников, выходных и когда футбол."
+            - "Pilar: ¿Se siente capacitado para trabajar en equipo? | Вы чувствуете себя способным работать в команде?"
+            - "Cliente: Mejor que el equipo trabaje y yo miro. | Лучше пусть команда работает, а я посмотрю."
+            - "Pilar: ¿Puede acreditar algo, al menos? | Вы можете хоть что-нибудь подтвердить документом?"
+            - "Cliente: Un cursillo de natación. | Курсы плавания."
+            - "Pilar: El mar está a doscientos kilómetros. | До моря двести километров."
+            - "Cliente: Por eso lo dejé. | Поэтому я и бросил."
+      - choose:
+          title: "¿Qué has entendido?"
+          source: telefono_72
+          items:
+            - q: "¿Qué busca el hombre que llama?"
+              options: "Un trabajo sin trabajar. | Un hotel con piscina. | Una clase de natación."
+              explain: "«El equipo trabaja y yo miro»."
+            - q: "¿Cuándo puede trabajar?"
+              options: "Casi nunca. | Todos los días. | Solo los lunes."
+              explain: "Dice «total», pero luego quita casi toda la semana."
+            - q: "¿Qué idiomas habla?"
+              options: "Solo el suyo. | Tres. | Inglés y francés."
+              explain: "«El mío»."
+      - learn: [indispensable, deseable, "la disponibilidad", "fluido/a"]
+      - match:
+          title: "Relaciona las parejas"
+          free: true
+          rule: none
+          pairs:
+            - "indispensable — необходимый, обязательный"
+            - "deseable — желательный"
+            - "la disponibilidad — доступность, готовность работать"
+            - "fluido/a — свободный, беглый (о языке)"
+      - write:
+          title: "Escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - q: "Незаменимых нет, но повариха — почти. Nadie es ___, pero la cocinera casi."
+              a: indispensable
+              format: "una palabra"
+              explain: "Nadie es indispensable, pero la cocinera casi. — Незаменимых нет, но повариха — почти."
+            - q: "Хотят полной занятости, а платят за полставки. Piden ___ total y pagan media jornada."
+              a: disponibilidad
+              format: "una palabra"
+              explain: "Piden disponibilidad total y pagan media jornada. — Хотят полной занятости, а платят за полставки."
+      - choose:
+          title: "¿Qué palabra falta?"
+          free: true
+          rule: none
+          items:
+            - q: "Experiencia ___, paciencia obligatoria. — Опыт желателен, терпение обязательно."
+              options: "deseable | indispensable | fluido"
+              explain: "deseable — желательный."
+            - q: "Su francés es ___ hasta que habla con un francés. — Его французский безупречен, пока он не заговорит с французом."
+              options: "fluido | deseable | indispensable"
+              explain: "fluido/a — свободный, беглый (о языке)."
+      - learn: [acreditar, "el cursillo", "capacitado/a", "trabajar en equipo"]
+      - match:
+          title: "Relaciona las parejas"
+          free: true
+          rule: none
+          pairs:
+            - "acreditar — подтверждать (документом)"
+            - "el cursillo — краткосрочные курсы"
+            - "capacitado/a — способный, подготовленный"
+            - "trabajar en equipo — работать в команде"
+      - write:
+          title: "Escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - q: "У меня есть бумага, что я умею плавать. Tengo un papel que ___ que sé nadar."
+              a: acredita
+              format: "una palabra"
+              explain: "Tengo un papel que acredita que sé nadar. — У меня есть бумага, что я умею плавать."
+      - choose:
+          title: "¿Qué palabra falta?"
+          free: true
+          rule: none
+          items:
+            - q: "No me siento ___ para opinar antes del café. — До кофе я не в состоянии иметь мнение."
+              options: "capacitado | fluido | acredita"
+              explain: "capacitado/a — способный, подготовленный."
+            - q: "Sabe ___, si el equipo le hace caso. — Он умеет работать в команде, если команда его слушается."
+              options: "trabajar en equipo | cursillo | acredita"
+              explain: "trabajar en equipo — работать в команде."
+      - write:
+          title: "¿Cómo se dice?"
+          free: true
+          skill: trabajo_b2
+          rule: none
+          format: "una palabra"
+          items:
+            - q: "Sin esto no te dan el puesto: es ___."
+              a: "indispensable | necesario"
+              explain: "Más fuerte que «necesario»: indispensable."
+            - q: "Sería bueno tenerlo, pero no hace falta: es ___."
+              a: deseable
+              explain: "Bueno, pero no obligatorio: deseable."
+            - q: "Habla inglés sin pensar y sin parar: tiene un inglés ___."
+              a: fluido
+              explain: "Habla sin parar: fluido."
+            - q: "Fui dos semanas a clase para aprender a cocinar: hice un ___ de cocina."
+              a: cursillo
+              explain: "Un curso corto: un cursillo."
+      - choose:
+          title: "Escucha y elige"
+          free: true
+          rule: none
+          items:
+            - say: "Su francés es fluido hasta que habla con un francés."
+              options: "Его французский безупречен, пока он не заговорит с французом. | Он говорит по-французски лучше французов. | Он выучил французский у одного француза."
+              explain: "Su francés es fluido hasta que habla con un francés. — Его французский безупречен, пока он не заговорит с французом."
+              noaudio:
+                q: "¿Qué significa «Su francés es fluido hasta que habla con un francés»?"
+                options: "Его французский безупречен, пока он не заговорит с французом. | Он говорит по-французски лучше французов. | Он выучил французский у одного француза."
+            - say: "No me siento capacitado para opinar antes del café."
+              options: "До кофе я не в состоянии иметь мнение. | Я не готов готовить кофе. | Мне не нравится этот кофе."
+              explain: "No me siento capacitado para opinar antes del café. — До кофе я не в состоянии иметь мнение."
+              noaudio:
+                q: "¿Qué significa «No me siento capacitado para opinar antes del café»?"
+                options: "До кофе я не в состоянии иметь мнение. | Я не готов готовить кофе. | Мне не нравится этот кофе."
+      - write:
+          title: "Escucha y escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - say: "Piden disponibilidad total y pagan media jornada."
+              q: "Piden ___ total y pagan media jornada."
+              a: disponibilidad
+              format: "una palabra"
+              noaudio:
+                q: "Хотят полной занятости, а платят за полставки. Piden ___ total y pagan media jornada."
+                a: disponibilidad
+                format: "una palabra"
+              explain: "Piden disponibilidad total y pagan media jornada. — Хотят полной занятости, а платят за полставки."
+            - say: "En el cursillo aprendí a hacer un huevo, y solo uno."
+              q: "En el ___ aprendí a hacer un huevo, y solo uno."
+              a: cursillo
+              format: "una palabra"
+              noaudio:
+                q: "На курсах я научился готовить яйцо, причём только одно. En el ___ aprendí a hacer un huevo, y solo uno."
+                a: cursillo
+                format: "una palabra"
+              explain: "En el cursillo aprendí a hacer un huevo, y solo uno. — На курсах я научился готовить яйцо, причём только одно."
+      - build:
+          title: "Ordena la frase"
+          free: true
+          rule: none
+          items:
+            - es: "Hay que acreditar el título."
+              ru: "Диплом надо подтвердить."
+            - es: "Experiencia deseable, paciencia obligatoria."
+              ru: "Опыт желателен, терпение обязательно."
+      - compose:
+          title: "Mi disponibilidad"
+          free: true
+          skill: trabajo_b2
+          rule: none
+          items:
+            - q: "Escribe dos o tres frases: qué sabes hacer, cómo puedes demostrarlo y cuándo puedes trabajar. La verdad, con humor."
+              format: "15–45 palabras"
+              words: [12, 70]
+              sentences: 2
+              checks:
+                - label: "qué sabes"
+                  re: "\\b(se|hablo|puedo|se me da|capacitad[oa]|cocino|conduzco|escribo|arreglo)\\b"
+                - label: "cómo lo demuestras"
+                  re: "\\b(acredit\\w+|papel|titulo|diploma|cursillo|curso|experiencia|testigos?|fotos?|años|preguntad?|carne)\\b"
+                - label: "cuándo"
+                  re: "\\b(disponibilidad|disponible|lunes|martes|miercoles|jueves|viernes|sabados?|domingos?|mañanas?|tardes?|noches?|siempre|dias|semana|hoy)\\b"
+              sample: "Sé cocinar para diez personas, y mis vecinos pueden acreditarlo: huelen la cena todas las noches. Hice un cursillo de vinos y lo repetí tres veces. Tengo disponibilidad por las tardes, menos los viernes: los viernes ceno."
+              sample_ru: "Я умею готовить на десятерых, и соседи могут это подтвердить: они каждый вечер чувствуют запах ужина. Я прошёл курсы по винам, причём трижды. Свободен во второй половине дня, кроме пятниц: по пятницам я ужинаю."
+      - recap:
+          phrase: "El mío. Fluido."
+
+  - id: escucha_anuncio
+    kind: practice
+    supplemental: true
+    title: "На слух · Требования"
+    goal: "узнать на слух слова объявления"
+    version: 2
+    allow:
+      - el
+      - la
+      - media
+      - jornada
+      - a
+      - en
+      - botones
+      - los
+      - "oído"
+      - tenga
+      - hacer
+      - caso
+      - hace
+      - paciencia
+      - las
+      - un
+      - sabe
+      - solo
+      - "está"
+      - que
+      - experiencia
+      - equipo
+      - total
+      - obligatoria
+      - falta
+      - es
+      - huevo
+      - enero
+      - significa
+      - habla
+      - trabajador
+      - para
+      - "traducción"
+      - una
+      - me
+      - huevos
+      - elige
+      - frase
+      - "qué"
+      - le
+      - trabajar
+    blocks:
+      - choose:
+          title: "Escucha y elige la traducción"
+          rule: none
+          items:
+            - say: "Sabe trabajar en equipo, si el equipo le hace caso."
+              options: "Он умеет работать в команде, если команда его слушается. | Хотят полной занятости, а платят за полставки. | Для рецепта нужны шесть яиц и сосед, у которого они есть."
+              explain: "Sabe trabajar en equipo, si el equipo le hace caso. — Он умеет работать в команде, если команда его слушается."
+              noaudio:
+                q: "¿Qué significa «Sabe trabajar en equipo, si el equipo le hace caso»?"
+                options: "Он умеет работать в команде, если команда его слушается. | Хотят полной занятости, а платят за полставки. | Для рецепта нужны шесть яиц и сосед, у которого они есть."
+            - say: "Experiencia deseable, paciencia obligatoria."
+              options: "Опыт желателен, терпение обязательно. | У меня есть бумага, что я умею плавать. | Незаменимых нет, но повариха — почти."
+              explain: "Experiencia deseable, paciencia obligatoria. — Опыт желателен, терпение обязательно."
+              noaudio:
+                q: "¿Qué significa «Experiencia deseable, paciencia obligatoria»?"
+                options: "Опыт желателен, терпение обязательно. | У меня есть бумага, что я умею плавать. | Незаменимых нет, но повариха — почти."
+      - write:
+          title: "Escucha y escribe la palabra que falta"
+          rule: none
+          items:
+            - say: "Piden disponibilidad total y pagan media jornada."
+              q: "Piden ___ total y pagan media jornada."
+              a: disponibilidad
+              format: "una palabra"
+              noaudio:
+                q: "Хотят полной занятости, а платят за полставки. Piden ___ total y pagan media jornada."
+                a: disponibilidad
+                format: "una palabra"
+              explain: "Piden disponibilidad total y pagan media jornada. — Хотят полной занятости, а платят за полставки."
+            - say: "Nadie es indispensable, pero la cocinera casi."
+              q: "Nadie es ___, pero la cocinera casi."
+              a: indispensable
+              format: "una palabra"
+              noaudio:
+                q: "Незаменимых нет, но повариха — почти. Nadie es ___, pero la cocinera casi."
+                a: indispensable
+                format: "una palabra"
+              explain: "Nadie es indispensable, pero la cocinera casi. — Незаменимых нет, но повариха — почти."
+      - choose:
+          title: "Escucha y elige la palabra"
+          rule: none
+          items:
+            - say: "El botones pesaba menos que la maleta."
+              q: "¿Qué palabra has oído?"
+              options: "botones | cursillo | acredita"
+              noaudio:
+                q: "Посыльный весил меньше чемодана. El ___ pesaba menos que la maleta."
+                options: "botones | cursillo | acredita"
+              explain: "El botones pesaba menos que la maleta. — Посыльный весил меньше чемодана."
+            - say: "Dice que es un trabajador calificado, pero no sabe para qué."
+              q: "¿Qué palabra has oído?"
+              options: "calificado | capacitado | indispensable"
+              noaudio:
+                q: "Он говорит, что он квалифицированный работник, только не знает, в чём. Dice que es un trabajador ___, pero no sabe para qué."
+                options: "calificado | capacitado | indispensable"
+              explain: "Dice que es un trabajador calificado, pero no sabe para qué. — Он говорит, что он квалифицированный работник, только не знает, в чём."
+      - choose:
+          title: "Escucha y elige la traducción"
+          rule: none
+          items:
+            - say: "No me siento capacitado para opinar antes del café."
+              options: "До кофе я не в состоянии иметь мнение. | Незаменимых нет, но повариха — почти. | Опыт желателен, терпение обязательно."
+              explain: "No me siento capacitado para opinar antes del café. — До кофе я не в состоянии иметь мнение."
+              noaudio:
+                q: "¿Qué significa «No me siento capacitado para opinar antes del café»?"
+                options: "До кофе я не в состоянии иметь мнение. | Незаменимых нет, но повариха — почти. | Опыт желателен, терпение обязательно."
+            - say: "La silla del director está vacante desde enero."
+              options: "Кресло директора пустует с января. | Посыльный весил меньше чемодана. | Опыт желателен, терпение обязательно."
+              explain: "La silla del director está vacante desde enero. — Кресло директора пустует с января."
+              noaudio:
+                q: "¿Qué significa «La silla del director está vacante desde enero»?"
+                options: "Кресло директора пустует с января. | Посыльный весил меньше чемодана. | Опыт желателен, терпение обязательно."
+      - write:
+          title: "Escucha y escribe la palabra que falta"
+          rule: none
+          items:
+            - say: "En el cursillo aprendí a hacer un huevo, y solo uno."
+              q: "En el ___ aprendí a hacer un huevo, y solo uno."
+              a: cursillo
+              format: "una palabra"
+              noaudio:
+                q: "На курсах я научился готовить яйцо, причём только одно. En el ___ aprendí a hacer un huevo, y solo uno."
+                a: cursillo
+                format: "una palabra"
+              explain: "En el cursillo aprendí a hacer un huevo, y solo uno. — На курсах я научился готовить яйцо, причём только одно."
+            - say: "La receta requiere seis huevos y un vecino que los tenga."
+              q: "La receta ___ seis huevos y un vecino que los tenga."
+              a: requiere
+              format: "una palabra"
+              noaudio:
+                q: "Для рецепта нужны шесть яиц и сосед, у которого они есть. La receta ___ seis huevos y un vecino que los tenga."
+                a: requiere
+                format: "una palabra"
+              explain: "La receta requiere seis huevos y un vecino que los tenga. — Для рецепта нужны шесть яиц и сосед, у которого они есть."
+      - write:
+          title: "Escucha y escribe"
+          rule: none
+          format: "una frase en español"
+          items:
+            - say: "Habla un español fluido."
+              a: "Habla un español fluido"
+              explain: "Habla un español fluido. — Он бегло говорит по-испански."
+              noaudio:
+                q: "Escribe en español: «Он бегло говорит по-испански»."
+                a: "Habla un español fluido"
+            - say: "El botones sube las maletas."
+              a: "El botones sube las maletas"
+              explain: "El botones sube las maletas. — Посыльный поднимает чемоданы."
+              noaudio:
+                q: "Escribe en español: «Посыльный поднимает чемоданы»."
+                a: "El botones sube las maletas"
+
+  - id: seria_mejor
+    kind: grammar
+    title: "Sería mejor que llamaras"
+    goal: "посоветовать и не обидеть"
+    version: 2
+    allow: [suaves, el, la, suave, trabajo]
+    blocks:
+      - "Mateo ha puesto un cartel en la carretera: «Entrevistas. Es mejor que traigan botas». Pilar lo ha corregido: «Sería mejor que trajeran botas»."
+      - compare:
+          id: es_seria
+          title: "Dos consejos"
+          slide: new
+          cards:
+            - head: directo
+              say: false
+              label: "es mejor que + presente"
+              tone: blue
+              ex:
+                - "**Es mejor que llames** hoy. — Лучше позвони сегодня."
+                - "**Es normal que esté** nervioso. — Нормально, что он нервничает."
+            - head: suave
+              say: false
+              label: "sería mejor que + -ra"
+              tone: sun
+              ex:
+                - "**Sería mejor que llamaras** hoy. — Лучше бы ты позвонил сегодня."
+                - "**Sería raro que estuviera** tranquilo. — Было бы странно, будь он спокоен."
+      - more:
+          title: "По-русски"
+          text: "_Es mejor que llames_ — прямой совет. _Sería mejor que llamaras_ — мягкий: «лучше бы тебе позвонить». _Sería_ требует формы на _-ra_."
+      - table:
+          id: seria_que
+          slide: new
+          title: "Con «sería»"
+          rows:
+            - ["sería mejor que", "Sería mejor que **vinieras** solo."]
+            - ["sería una pena que", "Sería una pena que se **perdiera**."]
+            - ["sería raro que", "Sería raro que no **contestara**."]
+            - ["estaría bien que", "Estaría bien que **avisaras**."]
+            - ["convendría que", "Convendría que lo **leyera** antes."]
+      - more:
+          title: "По-русски"
+          text: "_Una pena_ — «жаль», _convendría_ — «стоило бы», «следовало бы» (вежливо и официально). Всюду вторая форма — на _-ra_."
+      - note:
+          id: seria_infinitivo
+          slide: new
+          text: "Para todos, sin decir quién: **Sería mejor esperar**. Para una persona: **Sería mejor que esperaras**."
+      - more:
+          title: "По-русски"
+          text: "Без указания лица — инфинитив: «лучше подождать». Кому-то конкретно — _que_ и _-ra_: «лучше бы тебе подождать»."
+      - choose:
+          title: "Elige la forma"
+          skill: seria_mejor_b2
+          rule: es_seria
+          items:
+            - q: "Es mejor que ___ un abrigo. (tú)"
+              options: "traigas | trajeras | traes"
+              explain: "Es mejor que → traigas."
+            - q: "Sería mejor que ___ un abrigo. (tú)"
+              options: "trajeras | traigas | traer"
+              explain: "Sería mejor que → trajeras."
+            - q: "Sería mejor ___ con calma. (todos)"
+              options: "hablar | que hablar | hablaran"
+              explain: "Sin persona → hablar."
+            - q: "Sería una pena que nadie ___ al anuncio."
+              options: "contestara | conteste | contestar"
+              explain: "Sería una pena que → contestara."
+      - write:
+          title: "Un consejo más suave"
+          skill: seria_mejor_b2
+          rule: seria_que
+          format: "una palabra"
+          items:
+            - q: "Es mejor que me llames por la tarde. → Sería mejor que me ___ por la tarde."
+              a: llamaras
+              explain: "Sería mejor que → llamaras."
+            - q: "Conviene que lo sepa el director. → Convendría que lo ___ el director."
+              a: supiera
+              explain: "Convendría que → supiera."
+            - q: "Es raro que no haya nadie. → Sería raro que no ___ nadie."
+              a: hubiera
+              explain: "Sería raro que → hubiera."
+            - q: "Está bien que os conozcáis. → Estaría bien que os ___."
+              a: conocierais
+              explain: "Vosotros → conocierais."
+      - write:
+          title: "¿Qué le dirías?"
+          skill: seria_mejor_b2
+          rule: seria_que
+          format: "una palabra"
+          items:
+            - q: "Va a la entrevista con botas de fútbol. «Sería mejor que te (poner) ___ unos zapatos»."
+              a: pusieras
+              explain: "Pusieron → pusieras."
+            - q: "Quiere preguntar primero por las vacaciones. «Sería mejor que (esperar) ___ un poco». (tú)"
+              a: esperaras
+              explain: "Tú → esperaras."
+            - q: "Ha escrito un currículum de nueve páginas. «Convendría que (ser) ___ más corto»."
+              a: fuera
+              explain: "Convendría que → fuera."
+      - build:
+          title: "Ordena la frase"
+          skill: seria_mejor_b2
+          rule: seria_que
+          items:
+            - es: "Sería mejor que no mencionaras el fútbol."
+              ru: "Лучше бы тебе не упоминать футбол."
+              extra: [mencionas]
+            - es: "Sería una pena que se fueran tan pronto."
+              ru: "Было бы жаль, если бы они ушли так рано."
+              extra: [van]
+      - choose:
+          title: "Escucha y elige la traducción"
+          skill: seria_mejor_b2
+          rule: es_seria
+          items:
+            - say: "Sería mejor que se sentara, señor."
+              options: "Лучше бы вам сесть, сеньор. | Садитесь сюда, здесь лучше. | Лучше сидеть, чем стоять."
+              explain: "Sería mejor que se sentara, señor. — Лучше бы вам сесть, сеньор."
+              noaudio:
+                q: "¿Qué significa «Sería mejor que se sentara, señor»?"
+                options: "Лучше бы вам сесть, сеньор. | Садитесь сюда, здесь лучше. | Лучше сидеть, чем стоять."
+            - say: "Sería raro que lloviera hoy."
+              options: "Было бы странно, если бы сегодня пошёл дождь. | Странно, что сегодня идёт дождь. | Сегодня редкий дождь."
+              explain: "Sería raro que lloviera hoy. — Было бы странно, если бы сегодня пошёл дождь."
+              noaudio:
+                q: "¿Qué significa «Sería raro que lloviera hoy»?"
+                options: "Было бы странно, если бы сегодня пошёл дождь. | Странно, что сегодня идёт дождь. | Сегодня редкий дождь."
+      - compose:
+          title: "Un consejo para un amigo"
+          skill: seria_mejor_b2
+          rule: none
+          items:
+            - q: "Un amigo tiene mañana su primera entrevista de trabajo y está muy nervioso. Dale tres consejos suaves."
+              format: "25–60 palabras"
+              words: [16, 90]
+              sentences: 3
+              checks:
+                - label: "sería mejor que / convendría que + -ra"
+                  re: "\\b(seria|estaria|convendria)( \\w+){0,2} que( \\w+){1,4}?(ra|ras|ramos|ran|rais|se|ses|semos|sen|seis)\\b"
+                - label: "dos cosas de la entrevista"
+                  re: "\\b(entrevist\\w+|pregunt\\w+|zapatos|camisa|corbata|puntual|llegar|llegaras|tarde|temprano|curriculum|sonri\\w+|telefono|movil|jef[ea]|sueldo|vacaciones|agua|cafe)\\b.*\\b(entrevist\\w+|pregunt\\w+|zapatos|camisa|corbata|puntual|llegar|llegaras|tarde|temprano|curriculum|sonri\\w+|telefono|movil|jef[ea]|sueldo|vacaciones|agua|cafe)\\b"
+                - label: "una frase contra los nervios"
+                  re: "\\b(tranquil[oa]|suerte|animo|seguro que|va a salir|saldra|no pasa nada|puedes|nervios[oa]?|bien)\\b"
+              sample: "Sería mejor que durmieras esta noche, y no en la entrevista. Convendría que llegaras diez minutos antes, pero no dos horas. Y estaría bien que apagaras el móvil: tu madre te va a llamar. Tranquilo, seguro que te sale bien."
+              sample_ru: "Лучше бы тебе поспать этой ночью, а не на собеседовании. Стоило бы прийти на десять минут раньше, но не на два часа. И хорошо бы выключить телефон: тебе позвонит мама. Спокойно, наверняка всё получится."
+      - recap:
+          phrase: "Sería mejor que trajeran botas."
+
+  - id: vocab_candidato
+    kind: vocab
+    title: "Los que esperan"
+    goal: "описать кандидата: сильные стороны и опыт"
+    version: 2
+    allow: ["Candidatos", llano, "ojalá", el, candidato, la, media, trabajaba, trabajado, trabajo]
+    vocab:
+      - "⚡ enérgico/a [энэ́рхико, энэ́рхика] — энергичный :: Es una mujer muy enérgica. — Это очень энергичная женщина."
+      - "🦁 atrevido/a [атрэби́до, атрэби́да] — смелый, дерзкий :: Es una pregunta atrevida. — Это смелый вопрос."
+      - "⏳ ansioso/a [ансьо́со, ансьо́са] — нетерпеливый, тревожный {note: \"_Ansioso por_ + инфинитив — «не терпится сделать»; без _por_ — «встревоженный».\"} :: Está ansioso por empezar. — Ему не терпится начать."
+      - "🎯 la determinación [дэтэрминаθьо́н] — решимость :: Habló con mucha determinación. — Она говорила очень решительно."
+      - "🛤️ la trayectoria [трайекто́рья] — (профессиональный) путь, послужной список :: Tiene una larga trayectoria en hoteles. — У неё долгий опыт работы в отелях."
+      - "🧩 aportar [апорта́р] — вносить (вклад), привносить {forms: [aporta, aportan]} :: Cada uno aporta algo. — Каждый вносит что-то своё."
+      - "📈 sobresalir [собрэсали́р] — выделяться {forms: [sobresale, sobresalía, sobresalen, sobresalga]} :: Sobresale entre sus compañeros. — Он выделяется среди коллег."
+      - "🏔️ andino/a [анди́но, анди́на] — андский :: Es una ciudad andina. — Это город в Андах."
+    blocks:
+      - "Jueves, 5 de marzo. En el comedor hay once personas. Nuria mira por la puerta. Mateo hace de botones y de periodista."
+      - table:
+          title: "Antes de escuchar"
+          rows:
+            - [llano, "ровная местность, равнина"]
+            - ["ojalá", "хоть бы"]
+      - dialogue:
+          id: espera_72
+          lines:
+            - "Nuria: ¿Quiénes son todos esos? | Кто все эти люди?"
+            - "Mateo: Candidatos. El del sombrero es muy enérgico: ya ha probado todas las sillas. | Кандидаты. Тот, в шляпе, очень энергичный: уже перепробовал все стулья."
+            - "Nuria: ¿Y la señora de las gafas? | А дама в очках?"
+            - "Mateo: Está ansiosa. Ha preguntado tres veces si es su turno. Y es la primera. | Ей не терпится. Трижды спросила, не её ли очередь. А она первая."
+            - "Nuria: ¿Alguien que sobresalga? | Кто-нибудь выделяется?"
+            - "Mateo: Un señor con una trayectoria de cuarenta empresas. | Один господин с послужным списком в сорок фирм."
+            - "Nuria: ¿Cuántos años tiene? | Сколько ему лет?"
+            - "Mateo: Cuarenta y uno. | Сорок один."
+            - "Nuria: ¿Y la chica del retrato? | А девушка у портрета?"
+            - "Mateo: Es andina. Dice que esto, para ella, es llano. | Она с Анд. Говорит, для неё тут равнина."
+            - "Nuria: Atrevida. | Смелая."
+            - "Mateo: Lleva media hora mirando el cuadro. Con mucha determinación. | Уже полчаса смотрит на картину. Очень решительно."
+            - "Nuria: ¿Y Pilar? | А Пилар?"
+            - "Mateo: Lleva media hora mirando a la chica. Se le ha caído el café. | Уже полчаса смотрит на девушку. Уронила кофе."
+      - choose:
+          title: "¿Qué has entendido?"
+          source: espera_72
+          items:
+            - q: "¿Qué tiene de raro el señor de las cuarenta empresas?"
+              options: "No se queda en ningún sitio. | Es demasiado joven. | No habla español."
+              explain: "Tiene cuarenta y un años: una empresa por año, casi desde niño."
+            - q: "¿Por qué dice la chica que esto es llano?"
+              options: "Viene de una ciudad de montaña. | No ha visto las montañas. | Le da miedo la altura."
+              explain: "Medellín está en los Andes, a mil quinientos metros."
+            - q: "¿Qué le pasa a Pilar?"
+              options: "Ve algo que los demás no ven. | Tiene sueño. | No le gusta la gente."
+              explain: "Mira a la chica, no el cuadro, y se le cae el café."
+      - learn: ["enérgico/a", "atrevido/a", "ansioso/a", "la determinación"]
+      - match:
+          title: "Relaciona las parejas"
+          free: true
+          rule: none
+          pairs: ["enérgico/a — энергичный", "atrevido/a — смелый, дерзкий", "ansioso/a — нетерпеливый, тревожный", "la determinación — решимость"]
+      - write:
+          title: "Escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - q: "Он такой энергичный, что смотреть утомительно. Es tan ___ que cansa mirarlo."
+              a: "enérgico"
+              format: "una palabra"
+              explain: "Es tan enérgico que cansa mirarlo. — Он такой энергичный, что смотреть утомительно."
+            - q: "Она так ждала письма, что вскрыла соседское. Esperaba la carta tan ___ que abrió la del vecino."
+              a: ansiosa
+              format: "una palabra"
+              explain: "Esperaba la carta tan ansiosa que abrió la del vecino. — Она так ждала письма, что вскрыла соседское."
+      - choose:
+          title: "¿Qué palabra falta?"
+          free: true
+          rule: none
+          items:
+            - q: "Un gato ___ se sentó en la silla del jefe. — Отважный кот сел в кресло начальника."
+              options: "atrevido | enérgico | ansiosa"
+              explain: "atrevido/a — смелый, дерзкий."
+            - q: "Con ___ y sin mapa, llegó a otro pueblo. — Решительно и без карты он пришёл в другую деревню."
+              options: "determinación | ansiosa | enérgico"
+              explain: "la determinación — решимость."
+      - learn: ["la trayectoria", aportar, sobresalir, "andino/a"]
+      - match:
+          title: "Relaciona las parejas"
+          free: true
+          rule: none
+          pairs:
+            - "la trayectoria — (профессиональный) путь, послужной список"
+            - "aportar — вносить (вклад), привносить"
+            - "sobresalir — выделяться"
+            - "andino/a — андский"
+      - write:
+          title: "Escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - q: "Что вы можете привнести? — Стул. ¿Qué puede ___ usted? —Una silla."
+              a: aportar
+              format: "una palabra"
+              explain: "¿Qué puede aportar usted? —Una silla. — Что вы можете привнести? — Стул."
+      - choose:
+          title: "¿Qué palabra falta?"
+          free: true
+          rule: none
+          items:
+            - q: "En su ___ hay doce empresas y ninguna fiesta de despedida. — В его послужном списке двенадцать фирм и ни одних проводов."
+              options: "trayectoria | determinación | atrevido"
+              explain: "la trayectoria — (профессиональный) путь, послужной список."
+            - q: "Siempre ___ en clase: medía dos metros. — В классе он всегда выделялся: рост два метра."
+              options: "sobresalía | aportar | andina"
+              explain: "sobresalir — выделяться."
+      - write:
+          title: "¿Qué falta?"
+          free: true
+          skill: trabajo_b2
+          rule: none
+          format: "una palabra"
+          items:
+            - q: "Hace mil cosas a la vez y nunca se sienta: es una mujer muy ___."
+              a: "enérgica"
+              explain: "Con mucha energía: enérgica."
+            - q: "Ha trabajado treinta años en los mejores hoteles: tiene una gran ___."
+              a: "trayectoria | experiencia"
+              explain: "El camino profesional: la trayectoria."
+            - q: "No dudó ni un segundo, sabía lo que quería: habló con ___."
+              a: "determinación | decisión"
+              explain: "No dudar: determinación."
+            - q: "Quito, La Paz y Medellín son ciudades ___."
+              a: andinas
+              explain: "De los Andes: andinas."
+      - choose:
+          title: "Escucha y elige"
+          free: true
+          rule: none
+          items:
+            - say: "Esperaba la carta tan ansiosa que abrió la del vecino."
+              options: "Она так ждала письма, что вскрыла соседское. | Письмо пришло соседу по ошибке. | Она ждала письма, но оно не пришло."
+              explain: "Esperaba la carta tan ansiosa que abrió la del vecino. — Она так ждала письма, что вскрыла соседское."
+              noaudio:
+                q: "¿Qué significa «Esperaba la carta tan ansiosa que abrió la del vecino»?"
+                options: "Она так ждала письма, что вскрыла соседское. | Письмо пришло соседу по ошибке. | Она ждала письма, но оно не пришло."
+            - say: "Siempre sobresalía en clase: medía dos metros."
+              options: "В классе он всегда выделялся: рост два метра. | В классе было два выхода. | Он был самым умным в классе."
+              explain: "Siempre sobresalía en clase: medía dos metros. — В классе он всегда выделялся: рост два метра."
+              noaudio:
+                q: "¿Qué significa «Siempre sobresalía en clase: medía dos metros»?"
+                options: "В классе он всегда выделялся: рост два метра. | В классе было два выхода. | Он был самым умным в классе."
+      - write:
+          title: "Escucha y escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - say: "Es tan enérgico que cansa mirarlo."
+              q: "Es tan ___ que cansa mirarlo."
+              a: "enérgico"
+              format: "una palabra"
+              noaudio:
+                q: "Он такой энергичный, что смотреть утомительно. Es tan ___ que cansa mirarlo."
+                a: "enérgico"
+                format: "una palabra"
+              explain: "Es tan enérgico que cansa mirarlo. — Он такой энергичный, что смотреть утомительно."
+            - say: "Echa de menos la música andina y el café de verdad."
+              q: "Echa de menos la música ___ y el café de verdad."
+              a: andina
+              format: "una palabra"
+              noaudio:
+                q: "Она скучает по андской музыке и настоящему кофе. Echa de menos la música ___ y el café de verdad."
+                a: andina
+                format: "una palabra"
+              explain: "Echa de menos la música andina y el café de verdad. — Она скучает по андской музыке и настоящему кофе."
+      - build:
+          title: "Ordena la frase"
+          free: true
+          rule: none
+          items:
+            - es: "Cada uno aporta algo."
+              ru: "Каждый вносит что-то своё."
+            - es: "Con determinación y sin mapa, llegó a otro pueblo."
+              ru: "Решительно и без карты он пришёл в другую деревню."
+      - compose:
+          title: "El candidato perfecto"
+          free: true
+          skill: trabajo_b2
+          rule: none
+          items:
+            - q: "Presenta en dos o tres frases a un candidato raro: cómo es, qué trayectoria tiene y qué puede aportar."
+              format: "15–45 palabras"
+              words: [12, 70]
+              sentences: 2
+              checks:
+                - label: "cómo es"
+                  re: "\\b(energic[oa]|atrevid[oa]|ansios[oa]|capacitad[oa]|calificad[oa]|serio|seria|timid[oa]|tranquil[oa]|determinacion|sobresale|puntual|simpatic[oa])\\b"
+                - label: "su trayectoria"
+                  re: "\\b(trayectoria|experiencia|años|empresas?|ha trabajado|trabajo en|trabajaba|cursillo|fue|era)\\b"
+                - label: "qué aporta"
+                  re: "\\b(aport\\w+|sabe|puede|trae|ofrece|ayuda\\w*)\\b"
+              sample: "Es muy tranquilo: se durmió en la sala de espera y no molestó a nadie. Tiene una larga trayectoria en sofás. Puede aportar silencio, que en este hotel hace falta."
+              sample_ru: "Он очень спокойный: заснул в приёмной и никому не помешал. За плечами у него долгий опыт работы на диванах. Он может принести тишину, а её в этом отеле не хватает."
+      - recap:
+          phrase: "Para ella, es llano."
+
+  - id: repaso_uno
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · вид · пучок"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow:
+      - el
+      - la
+      - a
+      - de
+      - en
+      - con
+      - cortinas
+      - los
+      - las
+      - un
+      - tiene
+      - al
+      - "está"
+      - que
+      - pinta
+      - es
+      - ronda
+      - edad
+      - por
+      - significa
+      - labios
+      - palabras
+      - "traducción"
+      - roto
+      - una
+      - se
+      - "balcón"
+      - elige
+      - ordena
+      - frase
+      - "qué"
+      - "señora"
+      - asomes
+      - descorre
+    blocks:
+      - choose:
+          title: "Escucha y elige la traducción"
+          rule: none
+          items:
+            - say: "Descorre las cortinas, que ya es de día."
+              options: "Раздвинь занавески, уже день. | Я не обратил внимания на время. | Как аппетитно выглядит торт!"
+              explain: "Descorre las cortinas, que ya es de día. — Раздвинь занавески, уже день."
+              noaudio:
+                q: "¿Qué significa «Descorre las cortinas, que ya es de día»?"
+                options: "Раздвинь занавески, уже день. | Я не обратил внимания на время. | Как аппетитно выглядит торт!"
+            - say: "Es una señora de cierta edad."
+              options: "Это дама в возрасте. | У него полные губы. | Кто тут бродит в такой час?"
+              explain: "Es una señora de cierta edad. — Это дама в возрасте."
+              noaudio:
+                q: "¿Qué significa «Es una señora de cierta edad»?"
+                options: "Это дама в возрасте. | У него полные губы. | Кто тут бродит в такой час?"
+      - write:
+          title: "Recuerda la palabra"
+          rule: none
+          items:
+            - q: "Как аппетитно выглядит торт! ¡Qué buena ___ tiene la tarta!"
+              a: pinta
+              format: "una palabra, empieza por «p…»"
+              explain: "¡Qué buena pinta tiene la tarta! — Как аппетитно выглядит торт!"
+            - q: "Эта проклятая дверь не открывается. Esta ___ puerta no se abre."
+              a: maldita
+              format: "una palabra, empieza por «m…»"
+              explain: "Esta maldita puerta no se abre. — Эта проклятая дверь не открывается."
+            - q: "У неё высокий пучок. Lleva un ___ muy alto."
+              a: "moño"
+              format: "una palabra, empieza por «m…»"
+              explain: "Lleva un moño muy alto. — У неё высокий пучок."
+      - build:
+          title: "Ordena la frase"
+          rule: none
+          items:
+            - es: "El bufete está en la calle Mayor."
+              ru: "Адвокатская контора — на улице Майор."
+      - write:
+          title: "Recuerda la palabra"
+          rule: none
+          items:
+            - q: "Не высовывайся с балкона, он сломан. No ___ al balcón, que está roto."
+              a: "te asomes"
+              format: "2 palabras, empieza por «t…»"
+              explain: "No te asomes al balcón, que está roto. — Не высовывайся с балкона, он сломан."
+            - q: "Мы собирались ужинать, и тут в дверь позвонили. Íbamos a cenar y, ___, llamaron a la puerta."
+              a: "en esto"
+              format: "2 palabras, empieza por «e…»"
+              explain: "Íbamos a cenar y, en esto, llamaron a la puerta. — Мы собирались ужинать, и тут в дверь позвонили."
+            - q: "Он уснул в кресле-качалке с открытой книгой. Se durmió en la ___ con el libro abierto."
+              a: mecedora
+              format: "una palabra, empieza por «m…»"
+              explain: "Se durmió en la mecedora con el libro abierto. — Он уснул в кресле-качалке с открытой книгой."
+            - q: "Я не обратил внимания на время. No ___ la hora."
+              a: "reparé en"
+              format: "2 palabras, empieza por «r…»"
+              explain: "No reparé en la hora. — Я не обратил внимания на время."
+            - q: "Кто тут бродит в такой час? ¿Quién ___ por aquí a estas horas?"
+              a: ronda
+              format: "una palabra, empieza por «r…»"
+              explain: "¿Quién ronda por aquí a estas horas? — Кто тут бродит в такой час?"
+            - q: "У него полные губы. Tiene los ___."
+              a: "labios gruesos"
+              format: "2 palabras, empieza por «l…»"
+              explain: "Tiene los labios gruesos. — У него полные губы."
+
+  - id: cinco_fichas
+    kind: reading
+    title: "Cinco fichas"
+    goal: "понять человека по четырём строчкам анкеты"
+    version: 2
+    allow:
+      - preguntaran
+      - perfectas
+      - la
+      - ficha
+      - fichas
+      - "ración"
+      - raciones
+      - restauradora
+      - restauradoras
+      - ceja
+      - cejas
+      - el
+      - contable
+      - fila
+      - filas
+      - descoser
+      - "cajón"
+      - cajones
+      - notarse
+      - en
+      - blanco
+      - hueco
+      - huecos
+      - trabajado
+      - trabajo
+      - nota
+    blocks:
+      - "En la ficha de Nuria no se pregunta la edad ni los estudios. Solo hay cuatro líneas: nombre, qué sé hacer, qué no sé hacer y por qué aquí."
+      - table:
+          title: "Palabras del texto"
+          rows:
+            - ["la ficha", "анкета"]
+            - ["la ración", "порция"]
+            - ["la restauradora", "реставратор"]
+            - ["la ceja", "бровь"]
+            - ["el contable, la contable", "бухгалтер"]
+            - ["la fila", "ряд"]
+            - [descoser, "распарывать"]
+            - ["el cajón", "ящик"]
+            - [notarse, "быть заметным"]
+            - ["en blanco", "незаполненный"]
+            - ["el hueco", "пробел, пустое место"]
+      - reading:
+          id: fichas_72
+          title: "Cuatro líneas"
+          text: |
+            **Nombre: Martín.** Sé cocinar para doscientas personas. No sé cocinar para dos: me sobran ciento noventa y ocho raciones. ¿Por qué aquí? Porque ya estoy dentro. Y porque me gustaría que alguien me explicara la nieve antes de que se acabe.
+
+            **Nombre: Daryna.** Sé coser, descoser y esperar. Lo tercero lo practico desde hace cuatro años: soy restauradora de telas, y mi diploma vive en un cajón de Madrid. No sé hablar bien de mí en español. En ucraniano, tampoco. ¿Por qué aquí? Por las cortinas. Las vi desde el autobús. Sería mejor que no las tocara nadie hasta que yo llegue.
+
+            **Nombre: Ignacio.** Sé: paredes. No sé: fichas. Por qué: mañana se lo digo.
+
+            **Nombre: Valeria.** Cinco años en la recepción de un hotel de Medellín. Sé escuchar una queja hasta el final, y sé que casi nunca se trata de las toallas. No sé esquiar. Tampoco sé mentir: se me nota en una ceja. ¿Por qué aquí? Me hablaron de este hotel cuando era niña. Preferiría que no me preguntaran quién.
+
+            **Nombre: Víctor.** Sé de todo. No sé: (en blanco). ¿Por qué aquí? Porque me necesitan.
+
+            Leí las fichas dos veces. El anuncio pedía gente que supiera de todo, y solo una persona decía ser así. Las otras cuatro habían escrito, sin vergüenza, lo que no sabían. Una contable no se fía de las cuentas perfectas: donde no falta nada, falta algo. Dejé a Víctor para el final y puse a los otros cuatro en la primera fila. Teresa miró por encima de mi hombro.
+
+            —¿No querías a alguien que supiera de todo?
+
+            —Entre los cuatro, casi —dije.
+          translation: |
+            **Имя: Мартин.** Умею готовить на двести человек. Не умею готовить на двоих: остаётся сто девяносто восемь порций. Почему здесь? Потому что я уже внутри. И потому что хотелось бы, чтобы кто-нибудь объяснил мне снег, пока он не кончился.
+
+            **Имя: Дарина.** Умею шить, распарывать и ждать. Третье практикую уже четыре года: я реставратор тканей, а мой диплом живёт в ящике стола в Мадриде. Не умею хорошо говорить о себе по-испански. По-украински тоже. Почему здесь? Из-за штор. Я увидела их из автобуса. Лучше бы никто их не трогал, пока я не приду.
+
+            **Имя: Игнасио.** Умею: стены. Не умею: анкеты. Почему: завтра скажу.
+
+            **Имя: Валерия.** Пять лет администратором в отеле в Медельине. Умею дослушать жалобу до конца и знаю, что дело почти никогда не в полотенцах. Не умею кататься на лыжах. Врать тоже: выдаёт бровь. Почему здесь? Об этом отеле мне рассказывали в детстве. Я бы предпочла, чтобы меня не спрашивали кто.
+
+            **Имя: Виктор.** Умею всё. Не умею: (не заполнено). Почему здесь? Потому что я вам нужен.
+
+            Я прочитала анкеты дважды. В объявлении требовались люди, которые умеют всё, и таким назвал себя только один человек. Остальные четверо, не стыдясь, написали, чего они не умеют. Бухгалтер не доверяет безупречным счетам: где всё сходится, там чего-то не хватает. Виктора я оставила напоследок, а остальных четверых посадила в первый ряд. Тереса заглянула мне через плечо.
+
+            — Ты же хотела кого-то, кто умеет всё?
+
+            — Вчетвером они почти такие, — сказала я.
+      - choose:
+          title: "¿Qué dicen las fichas?"
+          source: fichas_72
+          items:
+            - q: "¿Qué problema tiene Martín con las cantidades?"
+              options: "Solo sabe hacer mucha comida. | Cocina muy poco. | No le gusta cocinar."
+              explain: "«Me sobran ciento noventa y ocho raciones»."
+            - q: "¿Qué espera Daryna desde hace cuatro años?"
+              options: "Que reconozcan su diploma. | Que arreglen las cortinas. | Que llegue el autobús."
+              explain: "«Mi diploma vive en un cajón de Madrid»."
+            - q: "¿Qué ha aprendido Valeria de las quejas?"
+              options: "Que la gente casi siempre se queja de otra cosa. | Que las toallas son malas. | Que hay que contestar rápido."
+              explain: "«Casi nunca se trata de las toallas»."
+            - q: "¿Por qué no se fía Nuria de Víctor?"
+              options: "Dejó en blanco lo que no sabe. | Escribe con faltas. | Pide mucho dinero."
+              explain: "«Donde no falta nada, falta algo»."
+            - q: "¿Qué quiere decir «Entre los cuatro, casi»?"
+              options: "Juntos saben casi de todo. | Faltan cuatro personas. | Los cuatro son casi iguales."
+              explain: "Lo que no sabe uno lo sabe otro."
+      - write:
+          title: "Completa la ficha"
+          free: true
+          skill: [gustaria_que_b2, seria_mejor_b2]
+          rule: none
+          format: "una palabra"
+          items:
+            - q: "A Martín le gustaría que alguien le (explicar) ___ la nieve."
+              a: explicara
+              explain: "Le gustaría que → explicara."
+            - q: "Daryna escribe que sería mejor que nadie (tocar) ___ las cortinas."
+              a: tocara
+              explain: "Sería mejor que → tocara."
+            - q: "Valeria preferiría que no le (preguntar, ellos) ___ por esa persona."
+              a: preguntaran
+              explain: "Preferiría que → preguntaran."
+      - write:
+          title: "¿Quién es?"
+          free: true
+          skill: trabajo_b2
+          rule: none
+          format: "una palabra"
+          items:
+            - q: "La única que ha trabajado en un hotel es ___."
+              a: "Valeria"
+              explain: "Cinco años en la recepción."
+            - q: "El que contesta con una sola palabra es ___."
+              a: "Ignacio"
+              explain: "«Sé: paredes. No sé: fichas»."
+      - build:
+          title: "Ordena la frase"
+          free: true
+          skill: gustaria_que_b2
+          rule: none
+          items:
+            - es: "Me gustaría que alguien arreglara estas cortinas."
+              ru: "Мне бы хотелось, чтобы кто-нибудь починил эти шторы."
+              extra: [arregla]
+      - compose:
+          title: "Tu ficha"
+          free: true
+          skill: [trabajo_b2, gustaria_que_b2]
+          rule: none
+          items:
+            - q: "Rellena tu ficha: qué sabes hacer, qué no sabes hacer (sin vergüenza) y qué te gustaría que pasara."
+              format: "25–60 palabras"
+              words: [18, 90]
+              sentences: 3
+              checks:
+                - label: "qué sabes hacer"
+                  re: "\\b(puedo|hablo|soy|se me da)\\b|\\bse (hacer|cocinar|escuchar|escribir|contar|arreglar|conducir|leer|cantar|esperar|cuidar)\\b"
+                - label: "qué no sabes hacer"
+                  re: "\\bno (se|puedo|entiendo|soy)\\b|\\btampoco\\b"
+                - label: "me gustaría que + -ra"
+                  re: "\\b(gustaria|encantaria|preferiria|querria)( \\w+){0,2} que( \\w+){1,4}?(ra|ras|ramos|ran|rais|se|ses|semos|sen|seis)\\b"
+              sample: "Sé escuchar, conducir de noche y hacer café. No sé decir que no: por eso tengo tres gatos y dos trabajos. Me gustaría que alguien me enseñara. Si es posible, antes del cuarto gato."
+              sample_ru: "Умею слушать, водить машину ночью и варить кофе. Не умею говорить «нет»: поэтому у меня три кота и две работы. Хотелось бы, чтобы меня кто-нибудь научил. По возможности до четвёртого кота."
+      - recap:
+          phrase: "Donde no falta nada, falta algo."
+
+  - id: vocab_entrevista
+    kind: vocab
+    title: "El sistema Bermúdez"
+    goal: "вести собеседование и видеть, когда вам говорят неправду"
+    version: 2
+    allow: ["versión", el, truco, trucos, panadero, panaderos, la, pata, patas, candidato, media, en, trabajando, trabajo, "trabajó", fue, id, ir, vamos, causar, "causó", lleva, llevaba, llevar]
+    vocab:
+      - "🎙️ el entrevistador, la entrevistadora [энтрэбистадо́р ла энтрэбистадо́ра] — проводящий собеседование, интервьюер :: El entrevistador hace las preguntas. — Вопросы задаёт интервьюер."
+      - "🪑 el entrevistado, la entrevistada [энтрэбиста́до ла энтрэбиста́да] — собеседуемый, интервьюируемый :: La entrevistada contestó a todo. — Кандидатка ответила на все вопросы."
+      - "🔭 la expectativa [экспэктати́ба] — ожидание (чего-либо) :: El curso no cumplió mis expectativas. — Курс не оправдал моих ожиданий."
+      - "🌾 ir al grano [ир аль гра́но] — переходить к делу {forms: [vamos al grano, voy al grano, ir al grano, vaya al grano], note: \"_El grano_ — зерно.\"} :: Vamos al grano: ¿cuánto cuesta? — К делу: сколько стоит?"
+      - "✨ causar impresión [кауса́р импрэсьо́н] — произвести впечатление {forms: [causar buena impresión, causó buena impresión, causa, causaba, causabais, causaban, causabas, causad, causado, causamos, causan, causando, causaron, causaría, causaríais, causaríamos, causarían, causarías, causas, causaste, causasteis, cause, causen, causo, causábamos, causáis, causé, causó]} :: Quería causar buena impresión. — Он хотел произвести хорошее впечатление."
+      - "💼 el portafolios [портафо́льос] — папка для документов, портфолио :: Lleva un portafolios negro. — У него чёрная папка."
+      - "🧔 llevar una barba de dos días [йеба́р у́на ба́рба дэ дос ди́ас] — ходить с двухдневной щетиной {forms: [lleva una barba de dos días, llevaba una barba de dos días, lleva, llevaba, llevabais, llevaban, llevabas, llevado, llevamos, llevan, llevando, llevaron, llevaría, llevaríais, llevaríamos, llevarían, llevarías, llevas, llevaste, llevasteis, llevo, llevábamos, lleváis, llevé, llevó]} :: Lleva una barba de dos días. — У него двухдневная щетина."
+      - "🎒 consigo [конси́го] — с собой, с самим собой {note: \"_Conmigo, contigo, consigo_: только о том, кто действует.\"} :: Lleva siempre un libro consigo. — Он всегда носит с собой книгу."
+    blocks:
+      - "Víctor entra el último. Teresa le ha enseñado a Nuria un truco."
+      - table:
+          title: "Antes de escuchar"
+          rows:
+            - ["el truco", "уловка"]
+            - ["el panadero", "булочник"]
+            - ["la pata", "лапа"]
+      - dialogue:
+          id: victor_72
+          lines:
+            - "Víctor: Buenos días. Traigo conmigo treinta años de experiencia. | Добрый день. Я принёс с собой тридцать лет опыта."
+            - "Nuria: Y un portafolios. | И папку."
+            - "Víctor: Para causar buena impresión. La barba de dos días también. | Чтобы произвести хорошее впечатление. Двухдневная щетина — тоже для этого."
+            - "Teresa: Vamos al grano. ¿Conoce el sistema Bermúdez? | К делу. Вы знакомы с системой Бермудес?"
+            - "Víctor: Doce años trabajando con él. | Двенадцать лет с ней работаю."
+            - "Teresa: ¿Y qué tal? | Ну и как?"
+            - "Víctor: Al principio es difícil. Luego te obedece. | Сначала трудно. Потом она тебя слушается."
+            - "Teresa: A mí no me ha obedecido nunca. | Меня он не слушался никогда."
+            - "Víctor: ¿Qué versión tiene? | А у вас какая версия?"
+            - "Teresa: Gris, con las patas blancas. Bermúdez es mi gato. | Серая, с белыми лапами. Бермудес — это мой кот."
+            - "Víctor: … | …"
+            - "Nuria: ¿Y cuáles son sus expectativas? | А каковы ваши ожидания?"
+            - "Víctor: Ahora mismo, llegar a la puerta. | В данный момент — дойти до двери."
+      - choose:
+          title: "¿Qué has entendido?"
+          source: victor_72
+          items:
+            - q: "¿Qué es Bermúdez?"
+              options: "Un gato. | Un programa de ordenador. | Un hotel."
+              explain: "«Gris, con las patas blancas»."
+            - q: "¿Para qué sirve el truco de Teresa?"
+              options: "Para ver si el candidato miente. | Para reírse de los clientes. | Para hablar de animales."
+              explain: "Víctor «trabajó doce años» con un gato."
+            - q: "¿Cómo termina la entrevista?"
+              options: "Víctor quiere irse. | Víctor consigue el puesto. | Víctor se enfada con Nuria."
+              explain: "«Llegar a la puerta»."
+      - learn: ["el entrevistador, la entrevistadora", "el entrevistado, la entrevistada", "la expectativa", "ir al grano"]
+      - match:
+          title: "Relaciona las parejas"
+          free: true
+          rule: none
+          pairs:
+            - "el entrevistador, la entrevistadora — проводящий собеседование, интервьюер"
+            - "el entrevistado, la entrevistada — собеседуемый, интервьюируемый"
+            - "la expectativa — ожидание (чего-либо)"
+            - "ir al grano — переходить к делу"
+      - write:
+          title: "Escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - q: "Интервьюер нервничал сильнее, чем я. El ___ estaba más nervioso que yo."
+              a: entrevistador
+              format: "una palabra"
+              explain: "El entrevistador estaba más nervioso que yo. — Интервьюер нервничал сильнее, чем я."
+            - q: "Он приехал без всяких ожиданий, а уехал в восторге. Vino sin ___ y se fue encantado."
+              a: expectativas
+              format: "una palabra"
+              explain: "Vino sin expectativas y se fue encantado. — Он приехал без всяких ожиданий, а уехал в восторге."
+      - choose:
+          title: "¿Qué palabra falta?"
+          free: true
+          rule: none
+          items:
+            - q: "El ___ preguntó por las vacaciones antes de sentarse. — Кандидат спросил об отпуске, ещё не успев сесть."
+              options: "entrevistado | expectativas | entrevistador"
+              explain: "el entrevistado, la entrevistada — собеседуемый, интервьюируемый."
+            - q: "Tardó media hora en ___. — Ему понадобилось полчаса, чтобы перейти к делу."
+              options: "ir al grano | expectativas | entrevistador"
+              explain: "ir al grano — переходить к делу."
+      - learn: ["causar impresión", "el portafolios", "llevar una barba de dos días", consigo]
+      - match:
+          title: "Relaciona las parejas"
+          free: true
+          rule: none
+          pairs:
+            - "causar impresión — произвести впечатление"
+            - "el portafolios — папка для документов, портфолио"
+            - "llevar una barba de dos días — ходить с двухдневной щетиной"
+            - "consigo — с собой, с самим собой"
+      - write:
+          title: "Escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - q: "В папке был только бутерброд. En el ___ solo había un bocadillo."
+              a: portafolios
+              format: "una palabra"
+              explain: "En el portafolios solo había un bocadillo. — В папке был только бутерброд."
+            - q: "Он разговаривает сам с собой и сам с собой соглашается. Habla ___ mismo y se da la razón."
+              a: consigo
+              format: "una palabra"
+              explain: "Habla consigo mismo y se da la razón. — Он разговаривает сам с собой и сам с собой соглашается."
+      - choose:
+          title: "¿Qué palabra falta?"
+          free: true
+          rule: none
+          items:
+            - q: "Se cayó al entrar y, aun así, ___. — Он упал на пороге и всё равно произвёл хорошее впечатление."
+              options: "causó buena impresión | llevaba una barba de dos días | ir al grano"
+              explain: "causar impresión — произвести впечатление."
+            - q: "Se presentó en la boda y ___. — Он явился на свадьбу с двухдневной щетиной."
+              options: "llevaba una barba de dos días | causó buena impresión | ir al grano"
+              explain: "llevar una barba de dos días — ходить с двухдневной щетиной."
+      - write:
+          title: "¿Cómo se dice?"
+          free: true
+          skill: trabajo_b2
+          rule: none
+          format: "una palabra"
+          items:
+            - q: "Hace las preguntas y mira el reloj: es la ___."
+              a: entrevistadora
+              explain: "La mujer que pregunta: la entrevistadora."
+            - q: "Lleva dentro los papeles y, a veces, un bocadillo: es el ___."
+              a: portafolios
+              explain: "Para los papeles: el portafolios."
+            - q: "Mi abuelo nunca sale sin sus fotos: las lleva siempre ___."
+              a: consigo
+              explain: "Con él mismo: consigo."
+            - q: "Esperaba mucho de la película, y no cumplió mis ___."
+              a: expectativas
+              explain: "Lo que uno espera: las expectativas."
+      - choose:
+          title: "Escucha y elige"
+          free: true
+          rule: none
+          items:
+            - say: "Vino sin expectativas y se fue encantado."
+              options: "Он приехал без всяких ожиданий, а уехал в восторге. | Он ожидал большего и уехал расстроенным. | Его никто не ждал, но он приехал."
+              explain: "Vino sin expectativas y se fue encantado. — Он приехал без всяких ожиданий, а уехал в восторге."
+              noaudio:
+                q: "¿Qué significa «Vino sin expectativas y se fue encantado»?"
+                options: "Он приехал без всяких ожиданий, а уехал в восторге. | Он ожидал большего и уехал расстроенным. | Его никто не ждал, но он приехал."
+            - say: "Habla consigo mismo y se da la razón."
+              options: "Он разговаривает сам с собой и сам с собой соглашается. | Он разговаривает со мной и всегда прав. | Он ни с кем не согласен."
+              explain: "Habla consigo mismo y se da la razón. — Он разговаривает сам с собой и сам с собой соглашается."
+              noaudio:
+                q: "¿Qué significa «Habla consigo mismo y se da la razón»?"
+                options: "Он разговаривает сам с собой и сам с собой соглашается. | Он разговаривает со мной и всегда прав. | Он ни с кем не согласен."
+      - write:
+          title: "Escucha y escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - say: "Tardó media hora en ir al grano."
+              q: "Tardó media hora en ___."
+              a: "ir al grano"
+              format: "3 palabras"
+              noaudio:
+                q: "Ему понадобилось полчаса, чтобы перейти к делу. Tardó media hora en ___."
+                a: "ir al grano"
+                format: "3 palabras"
+              explain: "Tardó media hora en ir al grano. — Ему понадобилось полчаса, чтобы перейти к делу."
+            - say: "En el portafolios solo había un bocadillo."
+              q: "En el ___ solo había un bocadillo."
+              a: portafolios
+              format: "una palabra"
+              noaudio:
+                q: "В папке был только бутерброд. En el ___ solo había un bocadillo."
+                a: portafolios
+                format: "una palabra"
+              explain: "En el portafolios solo había un bocadillo. — В папке был только бутерброд."
+      - build:
+          title: "Ordena la frase"
+          free: true
+          rule: none
+          items:
+            - es: "El entrevistador estaba más nervioso que yo."
+              ru: "Интервьюер нервничал сильнее, чем я."
+            - es: "Quería causar buena impresión."
+              ru: "Он хотел произвести хорошее впечатление."
+      - compose:
+          title: "Una pregunta con truco"
+          free: true
+          skill: trabajo_b2
+          rule: none
+          items:
+            - q: "Inventa una pregunta como la de Teresa para descubrir a alguien que miente. Escribe la pregunta, su respuesta y la verdad."
+              format: "15–45 palabras"
+              words: [12, 70]
+              sentences: 2
+              checks:
+                - label: "la pregunta"
+                  re: "\\b(conoce|conoces|ha|has|sabe|sabes|que|cuantos|donde|cuando|cual)\\b"
+                - label: "su respuesta"
+                  re: "\\b(si|claro|años|por supuesto|veces|perfectamente|dice|dijo|contesta|contesto|conozco|muy bien)\\b"
+                - label: "la verdad"
+                  re: "\\b(pero|es mi|es un|es una|no existe|en realidad|la verdad|gato|perro|abuel[oa]|inventad[oa])\\b"
+              sample: "—¿Ha leído usted la última novela de Emilio Torres? —Dos veces. La segunda me gustó más. En realidad, Emilio Torres es mi panadero, y solo escribe los precios."
+              sample_ru: "— Вы читали последний роман Эмилио Торреса? — Дважды. Во второй раз понравилось больше. На самом деле Эмилио Торрес — мой булочник, и пишет он только ценники."
+      - recap:
+          phrase: "Luego te obedece."
+
+  - id: formas_se
+    kind: grammar
+    title: "Hablase, tuviese, fuese"
+    goal: "узнавать вторую форму в книгах и старых бумагах"
+    version: 2
+    unlocks: [imperfect_subjunctive_se]
+    allow: [oficiales, suaves, el, reglamento, reglamentos, rogar, "huésped", "huéspedes", la, norma, normas, en, note, fue, fuera, fuese, id, va, "rogó"]
+    blocks:
+      - "Mateo ha encontrado en la recepción un papel amarillo: el reglamento del hotel, de 1948. Lo lee en voz alta y se para en cada línea."
+      - table:
+          title: "Palabras de la lección"
+          rows:
+            - ["el reglamento", "правила распорядка"]
+            - [rogar, "просить (официально)"]
+            - ["el huésped", "постоялец"]
+            - ["la norma", "правило"]
+      - text:
+          id: reglamento_72
+          slide: new
+          text: "**Reglamento, 1948.** _El director rogó a los huéspedes que no **bailasen** en el pasillo, que no **tuviesen** gallinas en la habitación y que **pagasen** antes de irse. Nadie sabe por qué fue necesario que lo **escribiese**._"
+      - more:
+          title: "По-русски"
+          text: "**Правила, 1948 год.** _Директор попросил постояльцев не танцевать в коридоре, не держать в номере кур и платить перед отъездом. Никто не знает, почему это пришлось записывать._"
+      - table:
+          id: ra_se
+          slide: new
+          title: "Dos formas, un significado"
+          rows:
+            - ["habla**ra**", "habla**se**"]
+            - ["tuvie**ras**", "tuvie**ses**"]
+            - ["fué**ramos**", "fué**semos**"]
+            - ["dije**ran**", "dije**sen**"]
+      - more:
+          title: "По-русски"
+          text: "У формы на _-ra_ есть двойник на _-se_. Рецепт тот же: _hablaron → hablase_. Смысл одинаковый: _quería que viniera = quería que viniese_."
+      - note:
+          id: donde_se
+          slide: new
+          text: "La forma en **-se** vive en libros, cartas antiguas y papeles oficiales. Al hablar, casi todos dicen **-ra**. Tú también: di **-ra** y entiende **-se**."
+      - more:
+          title: "По-русски"
+          text: "_-se_ встречается в книгах, старых письмах и официальных бумагах, у некоторых — и в речи. Вам достаточно говорить на _-ra_ и узнавать _-se_. В вежливом _quisiera un café_ бывает только _-ra_."
+      - match:
+          title: "Encuentra la pareja"
+          skill: formas_se_b2
+          rule: ra_se
+          pairs: ["pudiese — pudiera", "supiesen — supieran", "hiciésemos — hiciéramos", "vinieses — vinieras"]
+      - choose:
+          title: "¿Qué significa?"
+          skill: formas_se_b2
+          rule: ra_se
+          items:
+            - q: "«No creía que fuese ella»."
+              options: "No creía que fuera ella. | No creía que se fue ella. | No creo que sea ella."
+              explain: "Fuese → fuera."
+            - q: "«Me pidió que me sentase»."
+              options: "Me pidió que me sentara. | Me pidió que se sentara. | Me pide que me siente."
+              explain: "Sentase → sentara."
+            - q: "«Buscaban a alguien que supiese leer»."
+              options: "Buscaban a alguien que supiera leer. | Encontraron a alguien que sabía leer. | Buscan a alguien que sepa leer."
+              explain: "Supiese → supiera."
+      - choose:
+          title: "¿Verbo con «se» o forma en -se?"
+          skill: formas_se_b2
+          rule: ra_se
+          items:
+            - q: "Quería que cantase mi hermana."
+              options: "forma en -se (cantara) | verbo con «se» | presente"
+              explain: "Quería que cantase → que cantara."
+            - q: "La ventana se cierra sola."
+              options: "verbo con «se» | forma en -se | forma en -ra"
+              explain: "«Se» va aparte, delante del verbo."
+            - q: "Era mejor que no hablasen."
+              options: "forma en -se (hablaran) | verbo con «se» | futuro"
+              explain: "Hablasen → hablaran."
+      - write:
+          title: "Dilo como hoy, con -ra"
+          skill: formas_se_b2
+          rule: ra_se
+          format: "una palabra"
+          items:
+            - q: "Les rogó que no bailasen. → Les pidió que no ___."
+              a: bailaran
+              explain: "Bailasen → bailaran."
+            - q: "No quería que tuviésemos frío. → No quería que ___ frío."
+              a: "tuviéramos"
+              explain: "Tuviésemos → tuviéramos."
+            - q: "Buscaba a alguien que quisiese ayudar. → Buscaba a alguien que ___ ayudar."
+              a: quisiera
+              explain: "Quisiese → quisiera."
+            - q: "Me gustaría que lo leyeses. → Me gustaría que lo ___."
+              a: leyeras
+              explain: "Leyeses → leyeras."
+      - choose:
+          title: "Escucha y elige la traducción"
+          skill: formas_se_b2
+          rule: ra_se
+          items:
+            - say: "El director quería que pagasen antes."
+              options: "Директор хотел, чтобы платили заранее. | Директор заплатил заранее. | Директору заплатили раньше других."
+              explain: "El director quería que pagasen antes. — Директор хотел, чтобы платили заранее."
+              noaudio:
+                q: "¿Qué significa «El director quería que pagasen antes»?"
+                options: "Директор хотел, чтобы платили заранее. | Директор заплатил заранее. | Директору заплатили раньше других."
+            - say: "No había nadie que lo supiese."
+              options: "Не было никого, кто бы это знал. | Об этом знали все. | Никто не хотел этого знать."
+              explain: "No había nadie que lo supiese. — Не было никого, кто бы это знал."
+              noaudio:
+                q: "¿Qué significa «No había nadie que lo supiese»?"
+                options: "Не было никого, кто бы это знал. | Об этом знали все. | Никто не хотел этого знать."
+      - build:
+          title: "Ordena la frase"
+          skill: formas_se_b2
+          rule: donde_se
+          items:
+            - es: "Me pidieron que no dijese nada."
+              ru: "Меня просили ничего не говорить."
+              extra: [digo]
+            - es: "Nadie esperaba que volviese tan pronto."
+              ru: "Никто не ждал, что он вернётся так скоро."
+              extra: [vuelve]
+      - compose:
+          title: "Reglamento de mi casa"
+          skill: gustaria_que_b2
+          rule: none
+          items:
+            - q: "Escribe tres normas para tus invitados, pero suaves: me gustaría que…, preferiría que…, te agradecería que…"
+              format: "25–60 palabras"
+              words: [16, 90]
+              sentences: 3
+              checks:
+                - label: "dos frases suaves con -ra o -se"
+                  re: "\\b(gustaria|encantaria|preferiria|querria|agradeceria|agradeceriamos|gustarian)( \\w+){0,2} que( \\w+){1,4}?(ra|ras|ramos|ran|rais|se|ses|semos|sen|seis)\\b.*\\b(gustaria|encantaria|preferiria|querria|agradeceria|agradeceriamos)( \\w+){0,2} que\\b"
+                - label: "cosas de casa"
+                  re: "\\b(zapatos|cocina|baño|sofa|puerta|gato|perro|nevera|musica|platos|cama|ventana|toallas?|luz|tele|llaves|vasos?|mesa|casa)\\b"
+                - label: "una razón o una excepción"
+                  re: "\\b(porque|menos|excepto|solo|si|por|para|ya que|aunque)\\b"
+              sample: "Me gustaría que dejaran los zapatos en la puerta y las prisas también. Preferiría que no le dieran comida al gato: él dice que no ha cenado, pero miente. Les agradecería que volvieran, aunque no fregaran los platos."
+              sample_ru: "Мне бы хотелось, чтобы вы оставляли у двери обувь, а заодно и спешку. Я бы предпочёл, чтобы кота не кормили: он говорит, что не ужинал, но он врёт. Буду благодарен, если вы придёте ещё, даже если не помоете посуду."
+      - recap:
+          phrase: "Que no tuviesen gallinas."
+
+  - id: vocab_puesto
+    kind: vocab
+    title: "Coser, descoser y esperar"
+    goal: "обсудить обязанности на новом месте"
+    version: 2
+    allow: [descoser, la, "función", funciones, envejecer, "máquina", "máquinas", el, en, trabajar, trabajo, id, envejece, sustituir, sustituye, sustituyo, "sustituyó"]
+    vocab:
+      - "🧑‍💼 desempeñar [дэсэмпэнья́р] — исполнять (обязанности), занимать (должность) {forms: [desempeñó, desempeñaba, desempeña]} :: Desempeñó el cargo de directora. — Она занимала должность директора."
+      - "📌 asignar [асигна́р] — назначать, распределять {forms: [asignaron, asigna, asignó]} :: Me asignaron una mesa al lado del baño. — Мне выделили стол рядом с туалетом."
+      - "🔁 sustituir (a) [суституи́р а] — замещать, заменять {forms: [sustituye, sustituyó, sustituid, sustituido, sustituimos, sustituiría, sustituiríais, sustituiríamos, sustituirían, sustituirías, sustituiste, sustituisteis, sustituya, sustituyan, sustituye, sustituyen, sustituyendo, sustituyeron, sustituyes, sustituyo, sustituyó, sustituí, sustituía, sustituíais, sustituíamos, sustituían, sustituías, sustituís]} :: ¿Quién sustituye a Pilar? — Кто замещает Пилар?"
+      - "🤲 facilitar [фаθилита́р] — предоставить; облегчить {forms: [facilita, facilitó]} :: ¿Me puede facilitar su teléfono? — Можете дать мне ваш телефон?"
+      - "📝 enumerar [энумэра́р] — перечислять {forms: [enumere, enumeró]} :: Enumere tres ventajas. — Назовите три преимущества."
+      - "💎 esencial [эсэнθья́ль] — главный, основной :: Lo esencial es dormir bien. — Главное — хорошо спать."
+      - "➕ complementario/a [комплемэнта́рьо, комплемэнта́рья] — дополнительный, взаимодополняющий :: Hice un curso complementario. — Я прошёл дополнительный курс."
+      - "🏠 la convivencia [комбибэ́нθья] — совместная жизнь :: La convivencia no es fácil. — Жить вместе непросто."
+    blocks:
+      - "Daryna se sienta, mira a Nuria y después, las cortinas. Sobre todo, las cortinas."
+      - table:
+          title: "Antes de escuchar"
+          rows:
+            - [descoser, "распарывать"]
+            - ["la función", "обязанность"]
+            - [envejecer, "стареть"]
+            - ["la máquina", "машина, аппарат"]
+      - dialogue:
+          id: daryna_72
+          lines:
+            - "Nuria: ¿Qué puesto desempeñaba usted en Poltava? | Какую должность вы занимали в Полтаве?"
+            - "Daryna: Arreglaba telas antiguas en un museo. | Приводила в порядок старинные ткани в музее."
+            - "Nuria: ¿Puede enumerar sus funciones? | Можете перечислить ваши обязанности?"
+            - "Daryna: Coser. | Шить."
+            - "Nuria: ¿Y las complementarias? | А дополнительные?"
+            - "Daryna: Descoser. | Распарывать."
+            - "Nuria: ¿Qué necesita para trabajar? | Что вам нужно для работы?"
+            - "Daryna: Lo esencial: luz, silencio y que nadie me ayude. | Главное: свет, тишина и чтобы никто не помогал."
+            - "Nuria: Le puedo facilitar la luz. | Могу обеспечить вам свет."
+            - "Daryna: Esas cortinas, ¿quién las ha lavado? | А эти шторы кто стирал?"
+            - "Nuria: Nadie. Desde 1979. | Никто. С 1979 года."
+            - "Daryna: Menos mal. ¿Me las asigna a mí? | Слава богу. Поручите их мне?"
+            - "Nuria: Podemos sustituirlas por otras nuevas. | Мы можем заменить их новыми."
+            - "Daryna: ¿Usted sustituye a la gente cuando envejece? | Вы заменяете людей, когда они стареют?"
+            - "Nuria: … Empieza el lunes. | … Приступаете в понедельник."
+            - "Daryna: Ya he empezado. | Я уже приступила."
+      - choose:
+          title: "¿Qué has entendido?"
+          source: daryna_72
+          items:
+            - q: "¿Por qué dice Daryna «Menos mal»?"
+              options: "Lavarlas mal era peor que no lavarlas. | No le gusta lavar. | Las cortinas son nuevas."
+              explain: "Prefiere una cortina sucia a una mal lavada."
+            - q: "¿Qué convence a Nuria?"
+              options: "Daryna defiende las cosas viejas como a personas. | Daryna cobra poco. | Daryna lo sabe todo."
+              explain: "Para ella, las cosas viejas tienen vida."
+            - q: "¿Cuándo empieza a trabajar?"
+              options: "En ese mismo momento. | El lunes. | En abril."
+              explain: "«Ya he empezado»."
+      - learn: ["desempeñar", asignar, "sustituir (a)", facilitar]
+      - match:
+          title: "Relaciona las parejas"
+          free: true
+          rule: none
+          pairs:
+            - "desempeñar — исполнять (обязанности), занимать (должность)"
+            - "asignar — назначать, распределять"
+            - "sustituir (a) — замещать, заменять"
+            - "facilitar — предоставить; облегчить"
+      - write:
+          title: "Escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - q: "Какую должность вы занимали в отеле? ¿Qué puesto ___ usted en el hotel?"
+              a: "desempeñaba"
+              format: "una palabra"
+              explain: "¿Qué puesto desempeñaba usted en el hotel? — Какую должность вы занимали в отеле?"
+            - q: "Нам досталась самая холодная комната. Nos ___ la habitación más fría."
+              a: asignaron
+              format: "una palabra"
+              explain: "Nos asignaron la habitación más fría. — Нам досталась самая холодная комната."
+      - choose:
+          title: "¿Qué palabra falta?"
+          free: true
+          rule: none
+          items:
+            - q: "Una máquina ___ al camarero, y nadie le dejó propina. — Официанта заменила машина, и никто не оставил ей чаевых."
+              options: "sustituyó | desempeñaba | asignaron"
+              explain: "sustituir (a) — замещать, заменять."
+            - q: "Este mapa no ___ las cosas: es de otra ciudad. — Эта карта дела не облегчает: она от другого города."
+              options: "facilita | desempeñaba | asignaron"
+              explain: "facilitar — предоставить; облегчить."
+      - learn: [enumerar, esencial, "complementario/a", "la convivencia"]
+      - match:
+          title: "Relaciona las parejas"
+          free: true
+          rule: none
+          pairs:
+            - "enumerar — перечислять"
+            - "esencial — главный, основной"
+            - "complementario/a — дополнительный, взаимодополняющий"
+            - "la convivencia — совместная жизнь"
+      - write:
+          title: "Escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - q: "Она говорит, он слушает: они дополняют друг друга. Ella habla y él escucha: son ___."
+              a: complementarios
+              format: "una palabra"
+              explain: "Ella habla y él escucha: son complementarios. — Она говорит, он слушает: они дополняют друг друга."
+            - q: "Прожив вместе месяц, они не делятся даже солью. Después de un mes de ___, ya no comparten ni la sal."
+              a: convivencia
+              format: "una palabra"
+              explain: "Después de un mes de convivencia, ya no comparten ni la sal. — Прожив вместе месяц, они не делятся даже солью."
+      - choose:
+          title: "¿Qué palabra falta?"
+          free: true
+          rule: none
+          items:
+            - q: "Mi madre ___ todos mis errores y pidió el postre. — Мама перечислила все мои ошибки и заказала десерт."
+              options: "enumeró | asignaron | facilita"
+              explain: "enumerar — перечислять."
+            - q: "En la maleta solo metió lo ___: seis pares de zapatos. — В чемодан она положила только самое необходимое: шесть пар обуви."
+              options: "esencial | sustituyó | convivencia"
+              explain: "esencial — главный, основной."
+      - write:
+          title: "¿Qué falta?"
+          free: true
+          skill: trabajo_b2
+          rule: none
+          format: "una palabra"
+          items:
+            - q: "Mi compañera está enferma, y yo la (presente) ___ esta semana."
+              a: sustituyo
+              explain: "Trabajar en su lugar: sustituyo."
+            - q: "Vivimos cuatro en un piso pequeño, y la ___ es difícil."
+              a: convivencia
+              explain: "Vivir juntos: la convivencia."
+            - q: "Diga uno por uno los países que conoce: ¿puede ___ los?"
+              a: "enumerar | nombrar"
+              explain: "Decir uno por uno: enumerar."
+            - q: "Lo más importante, sin lo que nada funciona, es lo ___."
+              a: "esencial | principal"
+              explain: "Lo más importante: lo esencial."
+      - choose:
+          title: "Escucha y elige"
+          free: true
+          rule: none
+          items:
+            - say: "Nos asignaron la habitación más fría."
+              options: "Нам досталась самая холодная комната. | Мы сами выбрали холодную комнату. | В комнате было холодно, и мы ушли."
+              explain: "Nos asignaron la habitación más fría. — Нам досталась самая холодная комната."
+              noaudio:
+                q: "¿Qué significa «Nos asignaron la habitación más fría»?"
+                options: "Нам досталась самая холодная комната. | Мы сами выбрали холодную комнату. | В комнате было холодно, и мы ушли."
+            - say: "Mi madre enumeró todos mis errores y pidió el postre."
+              options: "Мама перечислила все мои ошибки и заказала десерт. | Мама простила мне все ошибки. | Мама забыла заказать десерт."
+              explain: "Mi madre enumeró todos mis errores y pidió el postre. — Мама перечислила все мои ошибки и заказала десерт."
+              noaudio:
+                q: "¿Qué significa «Mi madre enumeró todos mis errores y pidió el postre»?"
+                options: "Мама перечислила все мои ошибки и заказала десерт. | Мама простила мне все ошибки. | Мама забыла заказать десерт."
+      - write:
+          title: "Escucha y escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - say: "Una máquina sustituyó al camarero, y nadie le dejó propina."
+              q: "Una máquina ___ al camarero, y nadie le dejó propina."
+              a: "sustituyó"
+              format: "una palabra"
+              noaudio:
+                q: "Официанта заменила машина, и никто не оставил ей чаевых. Una máquina ___ al camarero, y nadie le dejó propina."
+                a: "sustituyó"
+                format: "una palabra"
+              explain: "Una máquina sustituyó al camarero, y nadie le dejó propina. — Официанта заменила машина, и никто не оставил ей чаевых."
+            - say: "En la maleta solo metió lo esencial: seis pares de zapatos."
+              q: "En la maleta solo metió lo ___: seis pares de zapatos."
+              a: esencial
+              format: "una palabra"
+              noaudio:
+                q: "В чемодан она положила только самое необходимое: шесть пар обуви. En la maleta solo metió lo ___: seis pares de zapatos."
+                a: esencial
+                format: "una palabra"
+              explain: "En la maleta solo metió lo esencial: seis pares de zapatos. — В чемодан она положила только самое необходимое: шесть пар обуви."
+      - build:
+          title: "Ordena la frase"
+          free: true
+          rule: none
+          items:
+            - es: "¿Me puede facilitar su teléfono?"
+              ru: "Можете дать мне ваш телефон?"
+            - es: "Ella habla y él escucha: son complementarios."
+              ru: "Она говорит, он слушает: они дополняют друг друга."
+      - compose:
+          title: "Lo esencial"
+          free: true
+          skill: trabajo_b2
+          rule: none
+          items:
+            - q: "¿Qué puesto desempeñas o te gustaría desempeñar? Enumera lo esencial que necesitas para trabajar bien."
+              format: "15–45 palabras"
+              words: [12, 70]
+              sentences: 2
+              checks:
+                - label: "el puesto"
+                  re: "\\b(desempeñ\\w+|trabajo|puesto|soy|cargo|me gustaria)\\b"
+                - label: "lo que necesitas"
+                  re: "\\b(esencial|necesito|hace falta|indispensable|me hace\\w*)\\b"
+                - label: "al menos dos cosas"
+                  re: "\\b(luz|silencio|cafe|tiempo|mesa|ventana|musica|equipo|ordenador|gente|paciencia|horario|dinero|telefono|pausa|respeto|sueldo|calor|libros|humor)\\b.*\\b(luz|silencio|cafe|tiempo|mesa|ventana|musica|equipo|ordenador|gente|paciencia|horario|dinero|telefono|pausa|respeto|sueldo|calor|libros|humor)\\b"
+              sample: "Desempeño el puesto de traductora en mi cocina. Lo esencial es café, silencio y que mi hijo esté en el colegio. Lo complementario, un sueldo."
+              sample_ru: "Я исполняю обязанности переводчицы у себя на кухне. Главное — кофе, тишина и чтобы сын был в школе. Дополнительно — зарплата."
+      - recap:
+          phrase: "Ya he empezado."
+
+  - id: repaso_dos
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · дыра · буфет"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow:
+      - el
+      - la
+      - hueco
+      - a
+      - con
+      - hasta
+      - los
+      - sitio
+      - hace
+      - dio
+      - las
+      - tengo
+      - un
+      - tiene
+      - su
+      - que
+      - es
+      - era
+      - piel
+      - por
+      - significa
+      - rubio
+      - ceniza
+      - paraguas
+      - palabras
+      - "traducción"
+      - una
+      - se
+      - me
+      - elige
+      - ordena
+      - frase
+      - "qué"
+      - moscas
+      - distingue
+      - lleva
+    blocks:
+      - choose:
+          title: "Escucha y elige la traducción"
+          rule: none
+          items:
+            - say: "Tiene los rasgos muy marcados."
+              options: "У неё очень резкие черты лица. | Это пепельно-русая девушка. | От фильма у меня мурашки побежали."
+              explain: "Tiene los rasgos muy marcados. — У неё очень резкие черты лица."
+              noaudio:
+                q: "¿Qué significa «Tiene los rasgos muy marcados»?"
+                options: "У неё очень резкие черты лица. | Это пепельно-русая девушка. | От фильма у меня мурашки побежали."
+            - say: "Se distingue por su modestia."
+              options: "Он отличается скромностью. | Он был добрым человеком. | У неё очень резкие черты лица."
+              explain: "Se distingue por su modestia. — Он отличается скромностью."
+              noaudio:
+                q: "¿Qué significa «Se distingue por su modestia»?"
+                options: "Он отличается скромностью. | Он был добрым человеком. | У неё очень резкие черты лица."
+      - write:
+          title: "Recuerda la palabra"
+          rule: none
+          items:
+            - q: "У меня есть окошко в пять: увидимся? Tengo un ___ a las cinco: ¿nos vemos?"
+              a: hueco
+              format: "una palabra, empieza por «h…»"
+              explain: "Tengo un hueco a las cinco: ¿nos vemos? — У меня есть окошко в пять: увидимся?"
+            - q: "Она открыла буфет и достала парадные бокалы. Abrió el ___ y sacó las copas buenas."
+              a: aparador
+              format: "una palabra, empieza por «a…»"
+              explain: "Abrió el aparador y sacó las copas buenas. — Она открыла буфет и достала парадные бокалы."
+            - q: "От фильма у меня мурашки побежали. La película me dio ___."
+              a: "escalofríos"
+              format: "una palabra, empieza por «e…»"
+              explain: "La película me dio escalofríos. — От фильма у меня мурашки побежали."
+      - build:
+          title: "Ordena la frase"
+          rule: none
+          items:
+            - es: "Hace sol, pero lleva el paraguas, por si las moscas."
+              ru: "Светит солнце, но зонт возьми, на всякий случай."
+      - write:
+          title: "Recuerda la palabra"
+          rule: none
+          items:
+            - q: "У неё оливковая кожа. Tiene la piel ___."
+              a: aceitunada
+              format: "una palabra, empieza por «a…»"
+              explain: "Tiene la piel aceitunada. — У неё оливковая кожа."
+            - q: "Это пепельно-русая девушка. Es una chica ___."
+              a: "rubio ceniza"
+              format: "2 palabras, empieza por «r…»"
+              explain: "Es una chica rubio ceniza. — Это пепельно-русая девушка."
+            - q: "Он был добрым человеком. Era un hombre ___."
+              a: bondadoso
+              format: "una palabra, empieza por «b…»"
+              explain: "Era un hombre bondadoso. — Он был добрым человеком."
+            - q: "Между ними нет родства. No hay ___ entre ellos."
+              a: parentesco
+              format: "una palabra, empieza por «p…»"
+              explain: "No hay parentesco entre ellos. — Между ними нет родства."
+            - q: "Принеси складной стул, а то нет места. Trae la silla ___, que no hay sitio."
+              a: plegable
+              format: "una palabra, empieza por «p…»"
+              explain: "Trae la silla plegable, que no hay sitio. — Принеси складной стул, а то нет места."
+            - q: "Он скуп даже на слова. Es ___ hasta con las palabras."
+              a: avaro
+              format: "una palabra, empieza por «a…»"
+              explain: "Es avaro hasta con las palabras. — Он скуп даже на слова."
+
+  - id: de_pasada
+    kind: dialogue
+    title: "La carretera termina aquí"
+    goal: "заметить, что ответ звучит странно, и спросить ещё раз"
+    version: 2
+    allow: [estar, de, paso, atrasado, el, la, detalle, en, trabaja, trabajar, trabajo, notado, id, ir, va, vaya, lleva, llevar, estaba, "está", tener, tengo, "tenía", tiene]
+    vocab:
+      - "😮 nada menos que [на́да мэ́нос кэ] — ни много ни мало, целых {forms: [nada menos que]} :: Costó nada menos que mil euros. — Это стоило ни много ни мало тысячу евро."
+      - "✂️ sin más [син мас] — просто так, без лишних слов :: Se fue sin más. — Он просто взял и ушёл."
+      - "🚶 de pasada [дэ паса́да] — мимоходом, вскользь :: Lo dijo de pasada. — Он сказал это вскользь."
+      - "👌 no tener inconveniente [но тэнэ́р инкомбэнье́нтэ] — не иметь ничего против {forms: [no tengo inconveniente, no tiene inconveniente, no tener inconveniente]} :: No tengo inconveniente en esperar. — Я не против подождать."
+      - "🎯 procurar [прокура́р] — стараться, стремиться {forms: [procura, procuré, procuro]} :: Procura no llegar tarde. — Постарайся не опоздать."
+      - "🤝 de la mano de [дэ ла ма́но дэ] — с помощью, под руководством {forms: [de la mano de]} :: Aprendió a cocinar de la mano de su abuela. — Он научился готовить у бабушки."
+    blocks:
+      - "La chica del retrato se llama Valeria. Se ha sentado justo debajo del cuadro. Nadie repara en ese detalle, menos Pilar, que ha venido a limpiar una mesa limpia."
+      - table:
+          title: "Antes de escuchar"
+          rows:
+            - ["estar de paso", "быть проездом"]
+            - [atrasado, "отстающий (о часах)"]
+      - dialogue:
+          id: valeria_72
+          hidden: true
+          lines:
+            - "Nuria: Medellín, cinco años de recepción, tres idiomas. ¿Y viene a Valdeniebla? | Медельин, пять лет администратором, три языка. И вы едете в Вальденьеблу?"
+            - "Valeria: Estaba aquí de pasada y vi el anuncio. | Я была тут проездом и увидела объявление."
+            - "Nuria: ¿De pasada? La carretera termina aquí. | Проездом? Дорога здесь кончается."
+            - "Valeria: Entonces he llegado. | Значит, я приехала."
+            - "Nuria: El sueldo es pequeño. | Зарплата маленькая."
+            - "Valeria: No tengo inconveniente. | Не возражаю."
+            - "Nuria: La calefacción, también. | Отопление тоже."
+            - "Valeria: Procuro llevar siempre dos jerséis. | Я стараюсь всегда надевать два свитера."
+            - "Nuria: ¿Su reloj va bien? Marca las cuatro de la mañana. | У вас часы идут верно? На них четыре утра."
+            - "Valeria: Va con la hora de mi casa. | Они идут по времени моего дома."
+            - "Nuria: ¿Y no le molesta? | И вам не мешает?"
+            - "Valeria: Me gusta saber si allí duermen. | Мне нравится знать, спят ли там."
+            - "Nuria: ¿Dónde aprendió el oficio? | Где вы научились этому делу?"
+            - "Valeria: De la mano de mi abuela. No era recepcionista. Pero sabía recibir a la gente. | У бабушки. Она не была администратором. Но людей встречать умела."
+            - "Pilar: ¡Nada menos que tres idiomas! Contrátala, Nuria. | Целых три языка! Бери её, Нурия."
+            - "Nuria: ¿Así, sin más? | Вот так, сразу?"
+            - "Pilar: Así, sin más. | Вот так, сразу."
+      - choose:
+          title: "¿Qué has notado?"
+          source: valeria_72
+          items:
+            - q: "¿Qué es raro en la respuesta de Valeria?"
+              options: "Nadie pasa por Valdeniebla para ir a otro sitio. | No sabe dónde está. | Vive en el pueblo."
+              explain: "«La carretera termina aquí»."
+            - q: "¿Por qué marca su reloj las cuatro de la mañana?"
+              options: "Lleva la hora de Colombia. | Está roto. | Se ha parado por el frío."
+              explain: "«Va con la hora de mi casa»."
+            - q: "¿Qué hace Pilar?"
+              options: "La recomienda sin explicar por qué. | Quiere que se vaya. | Le pregunta por el retrato."
+              explain: "«Contrátala. Así, sin más»."
+            - q: "¿Qué sabemos de la abuela de Valeria?"
+              options: "Trataba bien a la gente. | Tenía un hotel. | Era recepcionista."
+              explain: "«Sabía recibir a la gente»."
+      - learn: ["nada menos que", "sin más", "de pasada", "no tener inconveniente", procurar, "de la mano de"]
+      - match:
+          title: "Relaciona las parejas"
+          free: true
+          rule: none
+          pairs:
+            - "nada menos que — ни много ни мало, целых"
+            - "sin más — просто так, без лишних слов"
+            - "de pasada — мимоходом, вскользь"
+            - "no tener inconveniente — не иметь ничего против"
+            - "procurar — стараться, стремиться"
+            - "de la mano de — с помощью, под руководством"
+      - write:
+          title: "Escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - q: "Он молча закрыл дверь, и на этом собрание закончилось. Cerró la puerta ___, y así terminó la reunión."
+              a: "sin más"
+              format: "2 palabras"
+              explain: "Cerró la puerta sin más, y así terminó la reunión. — Он молча закрыл дверь, и на этом собрание закончилось."
+            - q: "Она мимоходом сообщила мне, что вышла замуж. Me contó ___ que se había casado."
+              a: "de pasada"
+              format: "2 palabras"
+              explain: "Me contó de pasada que se había casado. — Она мимоходом сообщила мне, что вышла замуж."
+            - q: "Я старался не смеяться, но это было невозможно. ___ no reírme, pero era imposible."
+              a: "Procuré"
+              format: "una palabra"
+              explain: "Procuré no reírme, pero era imposible. — Я старался не смеяться, но это было невозможно."
+      - choose:
+          title: "¿Qué palabra falta?"
+          free: true
+          rule: none
+          items:
+            - q: "Llegó ___ a las cinco de la mañana. — Он пришёл аж в пять утра."
+              options: "nada menos que | sin más | no tiene inconveniente"
+              explain: "nada menos que — ни много ни мало, целых."
+            - q: "Si usted ___, abro la ventana. — Если вы не против, я открою окно."
+              options: "no tiene inconveniente | nada menos que | de la mano de"
+              explain: "no tener inconveniente — не иметь ничего против."
+      - choose:
+          title: "Escucha y elige"
+          free: true
+          rule: none
+          items:
+            - say: "Me contó de pasada que se había casado."
+              options: "Она мимоходом сообщила мне, что вышла замуж. | Она пригласила меня на свою свадьбу. | Проходя мимо, я увидел её свадьбу."
+              explain: "Me contó de pasada que se había casado. — Она мимоходом сообщила мне, что вышла замуж."
+              noaudio:
+                q: "¿Qué significa «Me contó de pasada que se había casado»?"
+                options: "Она мимоходом сообщила мне, что вышла замуж. | Она пригласила меня на свою свадьбу. | Проходя мимо, я увидел её свадьбу."
+            - say: "Entró en la empresa de la mano de un amigo."
+              options: "Он попал в фирму с помощью друга. | Он взял друга за руку и ушёл из фирмы. | Друг взял его на работу и сразу уволил."
+              explain: "Entró en la empresa de la mano de un amigo. — Он попал в фирму с помощью друга."
+              noaudio:
+                q: "¿Qué significa «Entró en la empresa de la mano de un amigo»?"
+                options: "Он попал в фирму с помощью друга. | Он взял друга за руку и ушёл из фирмы. | Друг взял его на работу и сразу уволил."
+      - table:
+          id: contestar_dificil
+          slide: new
+          title: "Contestar a una pregunta difícil"
+          rows:
+            - ["ganar tiempo", "Buena pregunta. Déjeme pensar."]
+            - ["decir la verdad", "No lo he hecho nunca, pero aprendo rápido."]
+            - ["poner un ejemplo", "Una vez, en mi trabajo anterior…"]
+            - ["decir que no, bien", "Preferiría que habláramos de otra cosa."]
+      - more:
+          title: "По-русски"
+          text: "На трудный вопрос не обязательно врать. Выиграйте время, признайтесь честно, приведите пример — или вежливо смените тему."
+      - chat:
+          id: entrevista_72
+          title: "Ahora te toca a ti"
+          with: "Nuria"
+          skill: [gustaria_que_b2, trabajo_b2]
+          turns:
+            - say: "Siéntese, por favor. ¿Por qué le gustaría trabajar en este hotel? | Садитесь, пожалуйста. Почему вы хотели бы работать в этом отеле?"
+              task: "Di por qué: la montaña, la gente, un cambio…"
+              compose:
+                format: ""
+                words: [5, 40]
+                checks:
+                  - label: "una razón"
+                    re: "\\b(porque|por|me gusta\\w*|me encanta\\w*|quiero|busco|necesito|me atrae)\\b"
+                  - label: "algo del hotel o del lugar"
+                    re: "\\b(hotel|montañas?|nieve|gente|personas|tranquil\\w+|silencio|pueblo|equipo|aire|cambio|historia|ciudad|clientes)\\b"
+                sample: "Porque necesito un cambio. En la ciudad nadie saluda, y aquí me han saludado dos personas y un perro."
+                sample_ru: "Потому что мне нужны перемены. В городе никто не здоровается, а здесь со мной поздоровались два человека и собака."
+            - say: "¿Y qué no sabe hacer? Me interesa más. | А чего вы не умеете? Это мне интереснее."
+              task: "Di la verdad y añade algo bueno."
+              compose:
+                format: ""
+                words: [5, 40]
+                checks:
+                  - label: "lo que no sabes"
+                    re: "\\b(no se|no puedo|nunca he|me cuesta|no hablo|no soy|tampoco)\\b"
+                  - label: "algo bueno"
+                    re: "\\b(pero|aunque|en cambio|aprendo|puedo aprender|a cambio|sin embargo)\\b"
+                sample: "No sé esquiar y me cuesta madrugar. Pero aprendo rápido, y de noche no tengo sueño."
+                sample_ru: "Не умею кататься на лыжах, и мне трудно рано вставать. Зато я быстро учусь, а ночью мне не хочется спать."
+            - say: "El sueldo no es alto. ¿Es un problema? | Зарплата невысокая. Это проблема?"
+              build: "No, pero me gustaría que lo habláramos en verano."
+              ru: "Нет, но мне бы хотелось, чтобы мы поговорили об этом летом."
+              extra: [hablamos]
+            - say: "Me parece justo. ¿Tiene usted alguna pregunta? | По-моему, справедливо. У вас есть вопросы?"
+              task: "Haz dos preguntas: el horario, el equipo, la habitación…"
+              compose:
+                format: ""
+                words: [5, 40]
+                checks:
+                  - label: "dos preguntas"
+                    re: "\\b(que|cuanto|cuantos|cuantas|cuando|donde|como|cual|hay|puedo|tengo|se puede)\\b.*\\b(que|cuanto|cuantos|cuantas|cuando|donde|como|cual|hay|puedo|tengo|se puede)\\b"
+                  - label: "sobre el trabajo"
+                    re: "\\b(horario|horas|turnos?|equipo|compañeros|habitacion|empiez[oa]|cuando|vacaciones|dia libre|dias libres|comida|uniforme|calefaccion|clientes|contrato)\\b"
+                sample: "¿Cuántas horas se trabaja al día? ¿Y dónde duerme el equipo?"
+                sample_ru: "Сколько часов в день здесь работают? И где спит персонал?"
+            - say: "Buenas preguntas. La segunda no me la había hecho nadie. Ni yo. | Хорошие вопросы. Второй мне никто не задавал. Даже я сама."
+      - recap:
+          phrase: "Entonces he llegado."
+
+  - id: suave
+    kind: grammar
+    title: "La escalera de la cortesía"
+    goal: "выбрать силу просьбы: от приказа до письма"
+    version: 2
+    allow: ["bebé", la, "cortesía", "cortesías", el, "escalón", escalones, estimado, estimada, martillo, martillos, porfa, suave, en, de, trabajo, nota, notas, note, fuera, id, tenemos]
+    blocks:
+      - "Primer día de trabajo. En la cocina, Martín grita: «¡La puerta!». En la recepción, Valeria dice lo mismo en doce palabras."
+      - table:
+          title: "Palabras de la lección"
+          rows:
+            - ["la cortesía", "вежливость"]
+            - ["el escalón", "ступень"]
+            - ["estimado, estimada", "уважаемый, уважаемая"]
+            - ["el martillo", "молоток"]
+            - [porfa, "пожалуйста (разг.)"]
+      - table:
+          id: escalera
+          slide: new
+          title: "La escalera de la cortesía"
+          rows:
+            - ["1. orden", "¡Cierra la puerta!"]
+            - ["2. pregunta", "¿Puedes cerrar la puerta?"]
+            - ["3. pregunta suave", "¿Te importaría cerrar la puerta?"]
+            - ["4. deseo", "Me gustaría que cerraras la puerta."]
+            - ["5. carta", "Le agradecería que cerrara la puerta."]
+      - more:
+          title: "По-русски"
+          text: "Чем выше ступень, тем вежливее — и тем больше дистанция. Приказ хорош при пожаре, пятая ступень — в письме."
+      - note:
+          id: demasiado_suave
+          slide: new
+          text: "¡Atención! Entre amigos, demasiada cortesía suena a enfado: «Te **agradecería** que **fregaras** tu taza» no es un «gracias»."
+      - more:
+          title: "По-русски"
+          text: "Осторожно: между друзьями чрезмерная вежливость звучит как обида. «Буду **благодарна**, если ты **помоешь** свою чашку» — это вовсе не «спасибо»."
+      - choose:
+          title: "¿Qué dirías?"
+          skill: suavizar_b2
+          rule: escalera
+          items:
+            - q: "En la cocina hay fuego."
+              options: "¡Sal de ahí! | Me gustaría que salieras. | Le agradecería que saliera."
+              explain: "Con fuego, la orden."
+            - q: "Escribes a un hotel que no conoces."
+              options: "Les agradecería que me contestaran pronto. | ¡Contestadme ya! | ¿Me contestas?"
+              explain: "En una carta: agradecería que + -ra."
+            - q: "Le pides la sal a tu hermano."
+              options: "¿Me pasas la sal? | Te agradecería que me pasaras la sal. | Convendría que me pasaras la sal."
+              explain: "Entre hermanos, corto y fácil."
+            - q: "Tu jefe habla muy alto por teléfono."
+              options: "¿Le importaría hablar un poco más bajo? | ¡Cállese! | Hable bajo."
+              explain: "Con el jefe: ¿le importaría…?"
+      - write:
+          title: "Sube un escalón"
+          skill: suavizar_b2
+          rule: escalera
+          format: "una palabra"
+          items:
+            - q: "Baja la voz. → ¿Te importaría ___ la voz?"
+              a: bajar
+              explain: "¿Te importaría + infinitivo → bajar."
+            - q: "Espere fuera. → Le agradecería que ___ fuera."
+              a: "esperara | esperase"
+              explain: "Agradecería que → esperara."
+            - q: "Venid antes. → Nos gustaría que ___ antes."
+              a: "vinierais | vinieseis"
+              explain: "Vosotros → vinierais."
+            - q: "Dígame su nombre. → ¿Le importaría ___ su nombre?"
+              a: decirme
+              explain: "¿Le importaría + infinitivo → decirme."
+            - q: "No me llames a estas horas. → Preferiría que no me ___ a estas horas."
+              a: "llamaras | llamases"
+              explain: "Preferiría que → llamaras."
+      - sort:
+          title: "¿Amable o enfadado?"
+          skill: suavizar_b2
+          rule: none
+          groups:
+            amable: ["¿Te importaría ayudarme?", "Me encantaría que vinieras.", "¿Me pasas el pan, porfa?"]
+            enfadado: ["Te agradecería que contestaras alguna vez.", "Me gustaría que, por una vez, me escucharas.", "Sería mejor que no dijeras nada más."]
+      - build:
+          title: "Ordena la frase"
+          skill: suavizar_b2
+          rule: escalera
+          items:
+            - es: "Le agradecería que me enviara la respuesta por escrito."
+              ru: "Буду благодарен, если вы пришлёте ответ в письменном виде."
+              extra: ["envía"]
+            - es: "¿Le importaría sentarse en otra mesa?"
+              ru: "Вы не могли бы сесть за другой стол?"
+              extra: [sentara]
+      - choose:
+          title: "Escucha y elige la traducción"
+          skill: suavizar_b2
+          rule: escalera
+          items:
+            - say: "¿Le importaría apagar el teléfono?"
+              options: "Вы не могли бы выключить телефон? | Вам важно, чтобы телефон работал? | У вас выключен телефон?"
+              explain: "¿Le importaría apagar el teléfono? — Вы не могли бы выключить телефон?"
+              noaudio:
+                q: "¿Qué significa «¿Le importaría apagar el teléfono?»?"
+                options: "Вы не могли бы выключить телефон? | Вам важно, чтобы телефон работал? | У вас выключен телефон?"
+            - say: "Te agradecería que me devolvieras el libro."
+              options: "Буду благодарна, если ты вернёшь мне книгу. | Спасибо, что вернул мне книгу. | Я верну тебе книгу, спасибо."
+              explain: "Te agradecería que me devolvieras el libro. — Буду благодарна, если ты вернёшь мне книгу."
+              noaudio:
+                q: "¿Qué significa «Te agradecería que me devolvieras el libro»?"
+                options: "Буду благодарна, если ты вернёшь мне книгу. | Спасибо, что вернул мне книгу. | Я верну тебе книгу, спасибо."
+      - compose:
+          title: "Dos notas para el mismo vecino"
+          skill: [suavizar_b2, gustaria_que_b2]
+          rule: none
+          items:
+            - q: "Tu vecino hace obras los domingos. Escríbele una nota amable. Después, la segunda nota, un mes más tarde."
+              format: "25–60 palabras"
+              words: [18, 90]
+              sentences: 3
+              checks:
+                - label: "primera nota, suave"
+                  re: "\\b(importaria|gustaria|agradeceria|por favor|si no es molestia|podria)\\b"
+                - label: "el problema"
+                  re: "\\b(obras?|domingos?|ruido|dormir|paredes|martillo|musica|pared|descansar)\\b"
+                - label: "-ra después de «que»"
+                  re: "\\b(gustaria|encantaria|preferiria|agradeceria|mejor)( \\w+){0,2} que( \\w+){1,5}?(ra|ras|ramos|ran|rais|se|ses|semos|sen|seis)\\b"
+              sample: "Primera: «Hola, vecino. ¿Le importaría no hacer obras los domingos? Tenemos un bebé. Gracias». Segunda: «Estimado señor: le agradecería que descansara los domingos. El bebé ya sabe decir dos palabras: mamá y martillo»."
+              sample_ru: "Первая: «Здравствуйте, сосед. Не могли бы вы не делать ремонт по воскресеньям? У нас малыш. Спасибо». Вторая: «Уважаемый сеньор! Буду признателен, если по воскресеньям вы будете отдыхать. Малыш уже умеет говорить два слова: „мама“ и „молоток“»."
+      - recap:
+          phrase: "No es un «gracias»."
+
+  - id: no_curriculum
+    kind: reading
+    title: "Lo que no cabe en un currículum"
+    goal: "понять статью и найти в ней главную мысль"
+    version: 2
+    allow:
+      - calculado
+      - claras
+      - curiosa
+      - autora
+      - perfecta
+      - cuidado
+      - "dinámico"
+      - "dinámica"
+      - levantar
+      - el
+      - "análisis"
+      - la
+      - fecha
+      - fechas
+      - hueco
+      - huecos
+      - despedir
+      - doblar
+      - aguantar
+      - cualquiera
+      - carpeta
+      - carpetas
+      - candidato
+      - presencia
+      - contable
+      - en
+      - de
+      - trabaja
+      - trabajo
+      - fuera
+      - id
+      - va
+      - ve
+      - llevo
+      - estaba
+      - estuve
+      - "tenía"
+      - despedido
+      - "doblé"
+      - aguantado
+    blocks:
+      - "Nuria ha encontrado este artículo en el periódico, justo al lado de su anuncio. El artículo no ha pagado por palabra."
+      - table:
+          title: "Palabras del texto"
+          rows:
+            - ["dinámico, dinámica", "динамичный, динамичная"]
+            - [levantar, "поднимать"]
+            - ["el análisis", "анализ (медицинский)"]
+            - ["la fecha", "дата"]
+            - ["el hueco", "пробел"]
+            - [despedir, "увольнять"]
+            - [doblar, "складывать"]
+            - [aguantar, "терпеть, выдерживать"]
+            - [cualquiera, "любой"]
+            - ["la carpeta", "папка"]
+      - reading:
+          id: curriculum_72
+          title: "Lo que no cabe en un currículum"
+          text: |
+            Llevo diecinueve años leyendo currículums. He calculado que son unos doce mil, y en todos vive la misma persona: es dinámica, trabaja en equipo, habla un inglés fluido y le gusta viajar. La he buscado mucho. Me gustaría que alguien me la presentara.
+
+            Un día llegó el papel de un hombre de cincuenta y dos años. Contable de una fábrica de galletas, buena trayectoria, fechas claras. Pero entre 2014 y 2017 no había nada. Un entrevistador ve un hueco así y ya no ve otra cosa.
+
+            —¿Qué hizo usted en esos tres años? —le pregunté.
+
+            —Nada. Estuve en casa.
+
+            Lo dijo de pasada, mirando la mesa. Yo ya tenía el bolígrafo en la mano. Por suerte, soy curiosa y mal educada.
+
+            —¿Y qué se hace en casa tres años?
+
+            Resultó que en casa estaba su madre. Había aprendido a levantar a una persona sin hacerle daño, a leer unos análisis mejor que algunos médicos y a contar la misma historia cada tarde con ganas, porque para ella era la primera vez. Había aprendido a dormir con un oído abierto. Y a reírse, me dijo, los martes, que era cuando venía la enfermera del pelo rojo.
+
+            —¿Y por qué no lo ha escrito?
+
+            —No sabía en qué línea ponerlo.
+
+            Lo contratamos. No quería que lo hiciéramos por pena, y se lo dije claro: era por la línea vacía. Nadie en la empresa ha vuelto a perder la paciencia con un cliente en su presencia. Da vergüenza.
+
+            Aquella noche volví a mirar los papeles de la semana. Nueve personas, ochenta y una líneas, y ninguna decía: «He aguantado», «He perdido», «He cuidado». Cualquiera pensaría que la gente solo trabaja, estudia y aprende inglés. Me pregunté cuántas veces había cerrado yo una carpeta por un hueco de tres años sin hacer la pregunta.
+
+            Desde aquel día hago la misma pregunta a todos: «¿Qué ha dejado fuera?». Una chica me contestó que sabía perder, porque había jugado siete años en el peor equipo de su ciudad. Otro, que lo habían despedido por dormirse, y que desde entonces apaga la calefacción. A los dos los llamé al día siguiente.
+
+            El mes pasado, en casa de mis padres, encontré mi primer currículum. Tenía veintitrés años y una foto horrible. Lo abrí con miedo. La primera palabra era «dinámica».
+
+            Lo doblé, lo guardé y me senté un rato a escuchar a mi madre. Me contó una historia. Ya me la sabía.
+          translation: |
+            Я читаю резюме девятнадцать лет. По моим подсчётам, их было около двенадцати тысяч, и во всех живёт один и тот же человек: он динамичен, работает в команде, бегло говорит по-английски и любит путешествовать. Я долго его искала. Хотелось бы, чтобы меня с ним познакомили.
+
+            Однажды пришло резюме мужчины пятидесяти двух лет. Бухгалтер на фабрике печенья, хороший послужной список, ясные даты. Но между 2014 и 2017 годом не было ничего. Интервьюер видит такой пробел и больше не видит ничего.
+
+            — Чем вы занимались эти три года? — спросила я.
+
+            — Ничем. Сидел дома.
+
+            Он сказал это мимоходом, глядя в стол. Ручка была уже у меня в руке. К счастью, я любопытна и плохо воспитана.
+
+            — И что же делают дома три года?
+
+            Оказалось, что дома была его мать. Он научился поднимать человека, не причиняя боли, читать анализы лучше некоторых врачей и каждый вечер с удовольствием рассказывать одну и ту же историю, потому что для неё это всегда было впервые. Научился спать, прислушиваясь одним ухом. И смеяться, сказал он, по вторникам, когда приходила рыжая медсестра.
+
+            — А почему вы этого не написали?
+
+            — Не знал, в какую строку вписать.
+
+            Мы взяли его. Он не хотел, чтобы это было из жалости, и я сказала ему прямо: это из-за пустой строки. С тех пор никто в фирме не выходил из себя при нём, разговаривая с клиентом. Стыдно.
+
+            В тот вечер я снова просмотрела бумаги за неделю. Девять человек, восемьдесят одна строка, и ни в одной не было: «Я терпел», «Я проигрывал», «Я ухаживал». Можно подумать, что люди только работают, учатся и осваивают английский. Я спросила себя, сколько раз закрывала папку из-за пробела в три года, так и не задав вопроса.
+
+            С того дня я всем задаю один вопрос: «Что вы не написали?» Одна девушка ответила, что умеет проигрывать, потому что семь лет играла в худшей команде города. Другой — что его уволили за то, что он заснул, и с тех пор он выключает отопление. Обоим я позвонила на следующий день.
+
+            В прошлом месяце я нашла у родителей своё первое резюме. Мне двадцать три года, фотография ужасная. Я открыла его со страхом. Первым словом было «динамичная».
+
+            Я сложила его, убрала и посидела немного, слушая маму. Она рассказала мне историю. Я её уже знала.
+      - choose:
+          title: "¿Qué has entendido?"
+          source: curriculum_72
+          items:
+            - q: "¿Qué le pasa a la autora con los currículums?"
+              options: "Todos dicen lo mismo. | Son demasiado cortos. | Nadie los firma."
+              explain: "«En todos vive la misma persona»."
+            - q: "¿Qué había en el hueco de tres años?"
+              options: "Una madre enferma. | Un viaje. | Una enfermedad suya."
+              explain: "«En casa estaba su madre»."
+            - q: "¿Por qué no lo escribió el candidato?"
+              options: "Pensaba que eso no contaba como trabajo. | Se le olvidó. | Quería mentir."
+              explain: "«No sabía en qué línea ponerlo»."
+            - q: "¿Qué quiere saber la autora con su pregunta?"
+              options: "Lo que la gente aprende fuera del trabajo. | Los errores de los demás. | El sueldo anterior."
+              explain: "«¿Qué ha dejado fuera?»."
+            - q: "¿Qué nos dice el final?"
+              options: "Ella también escribía frases vacías, y ahora escucha. | Su madre necesita un trabajo. | Va a cambiar de empresa."
+              explain: "La primera palabra era «dinámica». Y escucha una historia que ya se sabe."
+      - write:
+          title: "Completa las ideas"
+          free: true
+          skill: gustaria_que_b2
+          rule: none
+          format: "una palabra"
+          items:
+            - q: "El candidato no quería que lo (contratar, ellos) ___ por pena."
+              a: "contrataran | contratasen"
+              explain: "No quería que → contrataran."
+            - q: "A la autora le gustaría que alguien le (presentar) ___ a esa persona perfecta."
+              a: "presentara | presentase"
+              explain: "Le gustaría que → presentara."
+      - write:
+          title: "¿Qué palabra del texto falta?"
+          free: true
+          skill: trabajo_b2
+          rule: none
+          format: "una palabra"
+          items:
+            - q: "Entre 2014 y 2017 había un ___."
+              a: hueco
+              explain: "«Un entrevistador ve un hueco así…»."
+            - q: "Tenía una buena ___: treinta años de contable."
+              a: "trayectoria | experiencia"
+              explain: "«Contable, buena trayectoria»."
+      - build:
+          title: "Ordena la frase"
+          free: true
+          skill: seria_mejor_b2
+          rule: none
+          items:
+            - es: "Sería mejor que escribiéramos la verdad."
+              ru: "Лучше бы нам писать правду."
+              extra: [escribimos]
+      - compose:
+          title: "¿Qué has dejado fuera?"
+          free: true
+          skill: [solicitud_b2, trabajo_b2]
+          rule: none
+          items:
+            - q: "Contesta a la pregunta de la autora: ¿qué sabes hacer que nunca has escrito en un currículum? ¿Dónde lo aprendiste? ¿Para qué trabajo sirve?"
+              format: "30–70 palabras"
+              words: [20, 100]
+              sentences: 3
+              checks:
+                - label: "qué sabes"
+                  re: "\\b(se|aprendi|puedo|soy capaz|he aprendido)\\b"
+                - label: "dónde o cómo lo aprendiste"
+                  re: "\\b(en casa|cuando|de niñ[oa]|con mi|mi (madre|padre|abuel[oa]|hij[oa]|herman[oa]|vecin[oa])|años|en (el|la|un|una) \\w+|viaj\\w+)\\b"
+                - label: "para qué sirve"
+                  re: "\\b(sirve|serviria|util|trabajo|clientes|jef[ea]|empresa|oficina|equipo|reuniones|reunion|hotel|colegio)\\b"
+              sample: "Sé esperar sin enfadarme. Lo aprendí en casa: éramos seis hermanos y había un solo baño. También sé quién miente cuando dice «ya salgo». Sirve para cualquier oficina, sobre todo para las reuniones de los lunes."
+              sample_ru: "Я умею ждать и не злиться. Научился дома: нас было шестеро братьев и сестёр, а ванная одна. Ещё я знаю, кто врёт, когда говорит «уже выхожу». Пригодится в любом офисе, особенно на совещаниях по понедельникам."
+      - recap:
+          phrase: "No sabía en qué línea ponerlo."
+
+  - id: escucha_equipo
+    kind: practice
+    supplemental: true
+    title: "На слух · Работа и люди"
+    goal: "узнать на слух слова о кандидатах и обязанностях"
+    version: 2
+    allow:
+      - el
+      - la
+      - en
+      - de
+      - atrevido
+      - a
+      - "oído"
+      - da
+      - las
+      - un
+      - tiene
+      - "está"
+      - puesto
+      - tarde
+      - que
+      - falta
+      - mapa
+      - es
+      - barba
+      - por
+      - significa
+      - habla
+      - palabras
+      - "traducción"
+      - "razón"
+      - una
+      - se
+      - sal
+      - elige
+      - frase
+      - "qué"
+      - carta
+      - llevaba
+    blocks:
+      - choose:
+          title: "Escucha y elige la traducción"
+          rule: none
+          items:
+            - say: "Después de un mes de convivencia, ya no comparten ni la sal."
+              options: "Прожив вместе месяц, они не делятся даже солью. | Она так ждала письма, что вскрыла соседское. | Эта карта дела не облегчает: она от другого города."
+              explain: "Después de un mes de convivencia, ya no comparten ni la sal. — Прожив вместе месяц, они не делятся даже солью."
+              noaudio:
+                q: "¿Qué significa «Después de un mes de convivencia, ya no comparten ni la sal»?"
+                options: "Прожив вместе месяц, они не делятся даже солью. | Она так ждала письма, что вскрыла соседское. | Эта карта дела не облегчает: она от другого города."
+            - say: "Habla consigo mismo y se da la razón."
+              options: "Он разговаривает сам с собой и сам с собой соглашается. | Я старался не смеяться, но это было невозможно. | Эта карта дела не облегчает: она от другого города."
+              explain: "Habla consigo mismo y se da la razón. — Он разговаривает сам с собой и сам с собой соглашается."
+              noaudio:
+                q: "¿Qué significa «Habla consigo mismo y se da la razón»?"
+                options: "Он разговаривает сам с собой и сам с собой соглашается. | Я старался не смеяться, но это было невозможно. | Эта карта дела не облегчает: она от другого города."
+      - write:
+          title: "Escucha y escribe la palabra que falta"
+          rule: none
+          items:
+            - say: "Un gato atrevido se sentó en la silla del jefe."
+              q: "Un gato ___ se sentó en la silla del jefe."
+              a: atrevido
+              format: "una palabra"
+              noaudio:
+                q: "Отважный кот сел в кресло начальника. Un gato ___ se sentó en la silla del jefe."
+                a: atrevido
+                format: "una palabra"
+              explain: "Un gato atrevido se sentó en la silla del jefe. — Отважный кот сел в кресло начальника."
+            - say: "¿Qué puesto desempeñaba usted en el hotel?"
+              q: "¿Qué puesto ___ usted en el hotel?"
+              a: "desempeñaba"
+              format: "una palabra"
+              noaudio:
+                q: "Какую должность вы занимали в отеле? ¿Qué puesto ___ usted en el hotel?"
+                a: "desempeñaba"
+                format: "una palabra"
+              explain: "¿Qué puesto desempeñaba usted en el hotel? — Какую должность вы занимали в отеле?"
+      - choose:
+          title: "Escucha y elige la palabra"
+          rule: none
+          items:
+            - say: "Nos asignaron la habitación más fría."
+              q: "¿Qué palabra has oído?"
+              options: "asignaron | consigo | Procuré"
+              noaudio:
+                q: "Нам досталась самая холодная комната. Nos ___ la habitación más fría."
+                options: "asignaron | consigo | Procuré"
+              explain: "Nos asignaron la habitación más fría. — Нам досталась самая холодная комната."
+            - say: "Esperaba la carta tan ansiosa que abrió la del vecino."
+              q: "¿Qué palabra has oído?"
+              options: "ansiosa | facilita | atrevido"
+              noaudio:
+                q: "Она так ждала письма, что вскрыла соседское. Esperaba la carta tan ___ que abrió la del vecino."
+                options: "ansiosa | facilita | atrevido"
+              explain: "Esperaba la carta tan ansiosa que abrió la del vecino. — Она так ждала письма, что вскрыла соседское."
+      - choose:
+          title: "Escucha y elige la traducción"
+          rule: none
+          items:
+            - say: "Este mapa no facilita las cosas: es de otra ciudad."
+              options: "Эта карта дела не облегчает: она от другого города. | Я старался не смеяться, но это было невозможно. | Он разговаривает сам с собой и сам с собой соглашается."
+              explain: "Este mapa no facilita las cosas: es de otra ciudad. — Эта карта дела не облегчает: она от другого города."
+              noaudio:
+                q: "¿Qué significa «Este mapa no facilita las cosas: es de otra ciudad»?"
+                options: "Эта карта дела не облегчает: она от другого города. | Я старался не смеяться, но это было невозможно. | Он разговаривает сам с собой и сам с собой соглашается."
+            - say: "Se presentó en la boda y llevaba una barba de dos días."
+              options: "Он явился на свадьбу с двухдневной щетиной. | Кандидат спросил об отпуске, ещё не успев сесть. | Я старался не смеяться, но это было невозможно."
+              explain: "Se presentó en la boda y llevaba una barba de dos días. — Он явился на свадьбу с двухдневной щетиной."
+              noaudio:
+                q: "¿Qué significa «Se presentó en la boda y llevaba una barba de dos días»?"
+                options: "Он явился на свадьбу с двухдневной щетиной. | Кандидат спросил об отпуске, ещё не успев сесть. | Я старался не смеяться, но это было невозможно."
+      - write:
+          title: "Escucha y escribe la palabra que falta"
+          rule: none
+          items:
+            - say: "Si usted no tiene inconveniente, abro la ventana."
+              q: "Si usted ___, abro la ventana."
+              a: "no tiene inconveniente"
+              format: "3 palabras"
+              noaudio:
+                q: "Если вы не против, я открою окно. Si usted ___, abro la ventana."
+                a: "no tiene inconveniente"
+                format: "3 palabras"
+              explain: "Si usted no tiene inconveniente, abro la ventana. — Если вы не против, я открою окно."
+            - say: "Llegó nada menos que a las cinco de la mañana."
+              q: "Llegó ___ a las cinco de la mañana."
+              a: "nada menos que"
+              format: "3 palabras"
+              noaudio:
+                q: "Он пришёл аж в пять утра. Llegó ___ a las cinco de la mañana."
+                a: "nada menos que"
+                format: "3 palabras"
+              explain: "Llegó nada menos que a las cinco de la mañana. — Он пришёл аж в пять утра."
+      - write:
+          title: "Escucha y escribe"
+          rule: none
+          format: "una frase en español"
+          items:
+            - say: "Procura no llegar tarde."
+              a: "Procura no llegar tarde"
+              explain: "Procura no llegar tarde. — Постарайся не опоздать."
+              noaudio:
+                q: "Escribe en español: «Постарайся не опоздать»."
+                a: "Procura no llegar tarde"
+            - say: "Está ansioso por empezar."
+              a: "Está ansioso por empezar"
+              explain: "Está ansioso por empezar. — Ему не терпится начать."
+              noaudio:
+                q: "Escribe en español: «Ему не терпится начать»."
+                a: "Está ansioso por empezar"
+
+  - id: plan
+    kind: practice
+    title: "La línea vacía"
+    goal: "собрать заявку, которую дочитают до конца"
+    version: 2
+    allow:
+      - cuidando
+      - "curé"
+      - la
+      - solicitud
+      - solicitudes
+      - "petición"
+      - peticiones
+      - atentamente
+      - adjuntar
+      - el
+      - suave
+      - ceja
+      - en
+      - de
+      - estimada
+      - "dinámico"
+      - a
+      - con
+      - claro
+      - ayuda
+      - plantas
+      - botones
+      - dar
+      - hecho
+      - paciencia
+      - "sé"
+      - subido
+      - las
+      - escalera
+      - saludos
+      - saludo
+      - quedo
+      - tengo
+      - llevo
+      - un
+      - mentira
+      - tienes
+      - sabe
+      - al
+      - "inglés"
+      - metros
+      - puesto
+      - su
+      - "disposición"
+      - tardes
+      - entrevista
+      - ajenos
+      - que
+      - experiencia
+      - equipo
+      - cliente
+      - lo
+      - oportunidad
+      - puntual
+      - cordial
+      - escrito
+      - nieve
+      - es
+      - soy
+      - era
+      - "francés"
+      - lleno
+      - luz
+      - "vacías"
+      - por
+      - buenos
+      - listo
+      - "simpático"
+      - vez
+      - "rápido"
+      - seria
+      - para
+      - palabras
+      - jardines
+      - cocina
+      - una
+      - "éramos"
+      - sea
+      - "sería"
+      - me
+      - frase
+      - "qué"
+      - "señora"
+      - le
+      - borrador
+      - sin
+      - curar
+      - adjetivo
+      - trabajado
+      - trabajar
+      - trabajo
+      - id
+      - levanta
+      - despedida
+    blocks:
+      - "Valeria ayuda a Mateo con su primera solicitud de trabajo. Él ha escrito: «Soy dinámico». Ella levanta una ceja."
+      - table:
+          title: "Palabras nuevas"
+          rows:
+            - ["la solicitud", "заявка"]
+            - ["la petición", "просьба"]
+            - [atentamente, "с уважением"]
+            - [adjuntar, "прилагать"]
+      - table:
+          id: partes_solicitud
+          slide: new
+          title: "Las partes de una solicitud"
+          rows:
+            - [saludo, "Estimada señora Valdés:"]
+            - ["para qué", "Me dirijo a usted por el anuncio de…"]
+            - ["quién soy", "Durante cinco años he trabajado de…"]
+            - ["un ejemplo", "Una noche, un cliente…"]
+            - ["qué ofrezco", "Puedo aportar… Tengo disponibilidad…"]
+            - [despedida, "Me gustaría que habláramos en persona. Atentamente,"]
+      - more:
+          title: "По-русски"
+          text: "Заявка короче, чем кажется: обращение, повод, кто вы, один пример, что предлагаете, прощание. Главное — пример: его запомнят."
+      - match:
+          title: "¿Qué parte es?"
+          skill: solicitud_b2
+          rule: partes_solicitud
+          pairs:
+            - "Le escribo por el puesto de recepcionista. — para qué"
+            - "Llevo diez años cuidando jardines ajenos. — quién soy"
+            - "Una vez salvé una boda con dos plantas. — un ejemplo"
+            - "Quedo a su disposición. Un saludo cordial, — despedida"
+      - table:
+          id: vacio_lleno
+          title: "Frases vacías y frases llenas"
+          rows:
+            - ["Soy puntual.", "En seis años no he perdido un tren."]
+            - ["Trabajo en equipo.", "Éramos cuatro en una cocina de dos metros."]
+            - ["Tengo paciencia.", "He enseñado a conducir a mi padre."]
+            - ["Hablo idiomas.", "Discuto en francés y pido perdón en inglés."]
+      - more:
+          title: "По-русски"
+          text: "Слева — слова, которые пишут все. Справа — то же самое, но так, что хочется позвать на собеседование."
+      - choose:
+          title: "¿Qué frase es mejor?"
+          skill: solicitud_b2
+          rule: vacio_lleno
+          items:
+            - q: "Quieres mostrar que aprendes rápido."
+              options: "En dos meses pasé de fregar platos a cocinar. | Aprendo muy, muy rápido. | Todos dicen que soy listo."
+              explain: "Un hecho, no un adjetivo."
+            - q: "Quieres pedir una entrevista."
+              options: "Me gustaría que habláramos en persona. | Quiero que me llame ya. | Llámeme, sería mejor para usted."
+              explain: "Suave y claro."
+            - q: "No tienes experiencia."
+              options: "No he trabajado en un hotel, pero sé recibir a la gente. | Tengo mucha experiencia. (mentira) | Lo siento, no tengo nada."
+              explain: "La verdad y algo bueno."
+      - write:
+          title: "Cartas al hotel"
+          skill: [solicitud_b2, gustaria_que_b2]
+          rule: partes_solicitud
+          format: "una palabra"
+          items:
+            - q: "Me gustaría que me (dar, ustedes) ___ una oportunidad."
+              a: "dieran | diesen"
+              explain: "Me gustaría que → dieran."
+            - q: "Le agradecería que me (contestar) ___ antes del lunes."
+              a: "contestara | contestase"
+              explain: "Agradecería que → contestara."
+            - q: "Sería mejor que nos (conocer, nosotros) ___ en persona."
+              a: "conociéramos | conociésemos"
+              explain: "Sería mejor que → conociéramos."
+      - text:
+          id: borrador_72
+          slide: new
+          text: "El borrador de Mateo: _Hola. Busco trabajo. Soy dinámico y trabajo en equipo. Aprendo rápido. No tengo experiencia. Espero su llamada. Mateo._"
+      - compose:
+          title: "Arregla la solicitud"
+          skill: solicitud_b2
+          rule: none
+          items:
+            - q: "Escribe la solicitud de Mateo en 5–7 frases. Lo conoces: sube maletas pesadas, cuida a su abuela y sabe curar un pie."
+              format: "40–90 palabras"
+              words: [30, 120]
+              sentences: 5
+              checks:
+                - label: saludo
+                  re: "\\b(estimad[oa]s?|buenos dias|señor|señora|hola)\\b"
+                - label: "para qué escribe"
+                  re: "\\b(anuncio|puesto|solicitud|trabajar|trabajo|botones|vacante)\\b"
+                - label: "un hecho, no un adjetivo"
+                  re: "\\b(maletas?|abuela|pie|nieve|escalera|cure|curo|subo|he subido|ayude|cuido)\\b"
+                - label: "una petición suave"
+                  re: "\\b(me gustaria|agradeceria|preferiria|seria)\\b"
+                - label: despedida
+                  re: "\\b(atentamente|un saludo|saludos|cordial\\w*|gracias)\\b"
+              sample: "Estimada señora Valdés: Le escribo por el puesto de botones. Tengo diecisiete años y poca experiencia, pero he subido cuarenta y dos veces la maleta de una notaria por una escalera sin luz. Durante la nevada curé el pie de un señor que no era simpático. Tengo disponibilidad por las tardes. Me gustaría que me hiciera un contrato: mi abuela no cree que esto sea un trabajo. Atentamente, Mateo."
+              sample_ru: "Уважаемая сеньора Вальдес! Пишу вам по поводу места посыльного. Мне семнадцать, опыта мало, но я сорок два раза поднял чемодан нотариуса по лестнице без света. Во время снегопада я вылечил ногу одному сеньору, который не был приятным человеком. Я свободен во второй половине дня. Мне бы хотелось, чтобы вы заключили со мной договор: моя бабушка не верит, что это работа. С уважением, Матео."
+      - recap:
+          phrase: "Una boda con dos plantas."
+
+  - id: escribe
+    kind: practice
+    title: "Me dirijo a usted"
+    goal: "написать заявку на работу мечты — или просто на хорошую"
+    version: 2
+    allow:
+      - cuidador
+      - viajeros
+      - "mañanas"
+      - formal
+      - el
+      - la
+      - suave
+      - "cajón"
+      - en
+      - de
+      - estimado
+      - estimada
+      - "dinámico"
+      - doblar
+      - solicitud
+      - "petición"
+      - atentamente
+      - trabajado
+      - trabaje
+      - trabajo
+      - fue
+      - llevo
+      - tengo
+      - despedida
+    blocks:
+      - "El puesto lo eliges tú: recepcionista en un hotel perdido, cuidador de gatos, guía en tu propio barrio."
+      - list:
+          - "**Saludo** y puesto: _Me dirijo a usted por…_"
+          - "**Quién eres**: dos frases, sin «dinámico»."
+          - "**Un ejemplo**: algo que pasó de verdad, con lugar y resultado."
+          - "**Lo que no sabes** y qué harás para aprenderlo."
+          - "**Una petición suave**: _me gustaría que…, le agradecería que…_"
+          - "**Disponibilidad** y despedida."
+      - write:
+          title: "Antes de empezar"
+          skill: [gustaria_que_b2, seria_mejor_b2]
+          rule: none
+          format: "una palabra"
+          items:
+            - q: "Me encantaría que mi carta no (acabar) ___ en un cajón."
+              a: "acabara | acabase"
+              explain: "Me encantaría que → acabara."
+            - q: "Sería mejor que me (llamar, ustedes) ___ por la tarde."
+              a: "llamaran | llamasen"
+              explain: "Sería mejor que → llamaran."
+      - compose:
+          title: "Solicitud de trabajo"
+          skill: [solicitud_b2, gustaria_que_b2]
+          rule: none
+          items:
+            - q: "Escribe tu solicitud: unas 130 palabras."
+              format: "Estimado/a…:"
+              words: [90, 180]
+              sentences: 7
+              checks:
+                - label: "saludo formal"
+                  re: "\\b(estimad[oa]s?|señor|señora|señores|muy señor)\\b"
+                - label: "el puesto"
+                  re: "\\b(puesto|anuncio|vacante|plaza|me dirijo|le escribo|les escribo)\\b"
+                - label: "tu experiencia"
+                  re: "\\b(he trabajado|trabaje|trabajo|llevo|durante|experiencia|años|trayectoria)\\b"
+                - label: "un ejemplo que pasó"
+                  re: "\\b(una (vez|noche|mañana|tarde)|un dia|el (año|verano|mes) pasado|cuando|hace)\\b"
+                - label: "lo que no sabes"
+                  re: "\\b(no se|no hablo|no tengo|nunca he|me cuesta|todavia no|no he)\\b"
+                - label: "me gustaría que / agradecería que + -ra"
+                  re: "\\b(gustaria|encantaria|preferiria|agradeceria|querria|mejor|convendria)( \\w+){0,2} que( \\w+){1,4}?(ra|ras|ramos|ran|rais|se|ses|semos|sen|seis)\\b"
+                - label: disponibilidad
+                  re: "\\b(disponib\\w+|empezar|a partir de|lunes|mañanas|tardes|fines de semana|cuando quieran?|desde)\\b"
+                - label: despedida
+                  re: "\\b(atentamente|un saludo|saludos|cordial\\w*)\\b"
+              sample: |
+                Estimada señora Valdés:
+                Me dirijo a usted por el anuncio del periódico. No sé de todo, y eso ya nos ahorra tiempo a los dos.
+                Durante nueve años he trabajado de camarera en un bar de estación. He aprendido a servir café a personas que lloran, que corren o que hacen las dos cosas. Una noche se quedaron catorce viajeros sin tren; hicimos sopa, y todavía me escriben por Navidad.
+                No hablo inglés, pero lo entiendo cuando se enfadan. No sé hacer camas de hotel; me gustaría que alguien me enseñara a doblar las esquinas.
+                Tengo disponibilidad a partir del lunes. Le agradecería que me contestara aunque la respuesta sea no. En la estación aprendí que lo peor es esperar sin saber.
+                Atentamente,
+                Carmen Ruiz
+              sample_ru: |
+                Уважаемая сеньора Вальдес!
+                Пишу вам по объявлению в газете. Я умею не всё, и это уже экономит время нам обеим.
+                Девять лет я проработала официанткой в баре на вокзале. Научилась подавать кофе тем, кто плачет, кто бежит и кто делает и то и другое. Однажды ночью четырнадцать пассажиров остались без поезда; мы сварили суп, и они до сих пор пишут мне на Рождество.
+                Я не говорю по-английски, но понимаю его, когда злятся. Не умею заправлять кровати по-гостиничному; хотелось бы, чтобы меня научили подгибать углы.
+                Могу приступить с понедельника. Буду благодарна за ответ, даже если это «нет». На вокзале я поняла, что хуже всего ждать и не знать.
+                С уважением,
+                Кармен Руис
+              simple: |
+                Estimado señor Torres:
+                Le escribo por el puesto de vendedor en su librería. Vi el anuncio en la puerta.
+                He trabajado dos años en una tienda de zapatos. Soy tranquilo y me gusta hablar con la gente. Una vez, una señora entró para comprar unas botas y se fue con un libro mío. Me lo devolvió la semana siguiente, y ahora somos amigos.
+                No tengo experiencia con libros, pero leo mucho. Tampoco sé usar su ordenador. Me gustaría que me enseñara: aprendo rápido.
+                Puedo empezar el lunes. Tengo disponibilidad por las mañanas y los sábados.
+                Me gustaría que habláramos en persona.
+                Muchas gracias y un saludo,
+                Pablo Gómez
+              simple_ru: |
+                Уважаемый сеньор Торрес!
+                Пишу вам по поводу места продавца в вашем книжном магазине. Я увидел объявление на двери.
+                Два года я работал в обувном магазине. Я спокойный, люблю говорить с людьми. Однажды одна дама зашла купить сапоги, а ушла с моей книгой. Через неделю она её вернула, и теперь мы друзья.
+                Опыта с книгами у меня нет, но я много читаю. Вашим компьютером я тоже пользоваться не умею. Хотелось бы, чтобы вы меня научили: я быстро учусь.
+                Могу начать в понедельник. Свободен по утрам и по субботам.
+                Хотелось бы поговорить лично.
+                Большое спасибо, с уважением,
+                Пабло Гомес
+      - recap:
+          phrase: "Lo peor es esperar sin saber."
+
+  - id: repaso_tres
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем ·  · наряд"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow:
+      - el
+      - la
+      - detalle
+      - cejas
+      - en
+      - de
+      - a
+      - derecho
+      - hecho
+      - las
+      - un
+      - tiene
+      - pelo
+      - sabe
+      - tarda
+      - es
+      - luz
+      - por
+      - significa
+      - palabras
+      - "traducción"
+      - una
+      - "extraño"
+      - elige
+      - ordena
+      - frase
+      - "qué"
+      - lleva
+      - llevaba
+    blocks:
+      - choose:
+          title: "Escucha y elige la traducción"
+          rule: none
+          items:
+            - say: "Ya es un hombre hecho y derecho."
+              options: "Он уже взрослый мужчина. | Это ресторан с претензиями. | У неё грустный взгляд."
+              explain: "Ya es un hombre hecho y derecho. — Он уже взрослый мужчина."
+              noaudio:
+                q: "¿Qué significa «Ya es un hombre hecho y derecho»?"
+                options: "Он уже взрослый мужчина. | Это ресторан с претензиями. | У неё грустный взгляд."
+            - say: "Este ordenador es un trasto: tarda diez minutos en encenderse."
+              options: "Этот компьютер — рухлядь: включается десять минут. | В деревне большое беспокойство: никто не знает, чей это свет. | У неё волосы цвета красного дерева."
+              explain: "Este ordenador es un trasto: tarda diez minutos en encenderse. — Этот компьютер — рухлядь: включается десять минут."
+              noaudio:
+                q: "¿Qué significa «Este ordenador es un trasto: tarda diez minutos en encenderse»?"
+                options: "Этот компьютер — рухлядь: включается десять минут. | В деревне большое беспокойство: никто не знает, чей это свет. | У неё волосы цвета красного дерева."
+      - write:
+          title: "Recuerda la palabra"
+          rule: none
+          items:
+            - q: "На нём был очень странный наряд. Llevaba un ___ muy extraño."
+              a: atuendo
+              format: "una palabra, empieza por «a…»"
+              explain: "Llevaba un atuendo muy extraño. — На нём был очень странный наряд."
+            - q: "У неё грустный взгляд. Tiene una ___ triste."
+              a: mirada
+              format: "una palabra, empieza por «m…»"
+              explain: "Tiene una mirada triste. — У неё грустный взгляд."
+            - q: "Это ресторан с претензиями. Es un restaurante ___."
+              a: pretencioso
+              format: "una palabra, empieza por «p…»"
+              explain: "Es un restaurante pretencioso. — Это ресторан с претензиями."
+      - build:
+          title: "Ordena la frase"
+          rule: none
+          items:
+            - es: "En la foto hay un rostro pecoso."
+              ru: "На фотографии веснушчатое лицо."
+      - write:
+          title: "Recuerda la palabra"
+          rule: none
+          items:
+            - q: "У неё густые брови. Tiene las ___."
+              a: "cejas espesas"
+              format: "2 palabras, empieza por «c…»"
+              explain: "Tiene las cejas espesas. — У неё густые брови."
+            - q: "Это незначительная деталь. Es un detalle ___."
+              a: insignificante
+              format: "una palabra, empieza por «i…»"
+              explain: "Es un detalle insignificante. — Это незначительная деталь."
+            - q: "В этом доме жили три семьи. En esta casa ___ tres familias."
+              a: habitaron
+              format: "una palabra, empieza por «h…»"
+              explain: "En esta casa habitaron tres familias. — В этом доме жили три семьи."
+            - q: "В деревне большое беспокойство: никто не знает, чей это свет. Hay mucha ___ en el pueblo: nadie sabe de quién es la luz."
+              a: inquietud
+              format: "una palabra, empieza por «i…»"
+              explain: "Hay mucha inquietud en el pueblo: nadie sabe de quién es la luz. — В деревне большое беспокойство: никто не знает, чей это свет."
+            - q: "Это остроумная идея. Es una idea ___."
+              a: ingeniosa
+              format: "una palabra, empieza por «i…»"
+              explain: "Es una idea ingeniosa. — Это остроумная идея."
+            - q: "У неё волосы цвета красного дерева. Lleva el pelo ___."
+              a: caoba
+              format: "una palabra, empieza por «c…»"
+              explain: "Lleva el pelo caoba. — У неё волосы цвета красного дерева."
+
+  - id: drill
+    kind: practice
+    title: "Me gustaría, sería mejor, preferiría"
+    goal: "собрать всю грамматику темы вместе"
+    version: 2
+    allow:
+      - el
+      - la
+      - suave
+      - demostrar
+      - en
+      - de
+      - libre
+      - a
+      - con
+      - nota
+      - digas
+      - cortinas
+      - los
+      - dar
+      - entera
+      - las
+      - hago
+      - dejado
+      - un
+      - tiene
+      - saber
+      - al
+      - notas
+      - solo
+      - puesto
+      - su
+      - tarde
+      - "calefacción"
+      - junto
+      - que
+      - experiencia
+      - equipo
+      - lo
+      - papel
+      - falta
+      - es
+      - ser
+      - significa
+      - pena
+      - forma
+      - seria
+      - palabras
+      - "traducción"
+      - cocina
+      - una
+      - vinieses
+      - fuera
+      - sea
+      - "sería"
+      - me
+      - quedases
+      - marzo
+      - elige
+      - ordena
+      - frase
+      - "qué"
+      - le
+      - sin
+      - ra
+      - trabajo
+      - "fuéramos"
+      - id
+    blocks:
+      - "Viernes, 6 de marzo. Nuria tiene un equipo. Todos le han dejado una nota en la recepción, y cada nota pide algo."
+      - table:
+          id: resumen_72
+          title: "Todo junto"
+          rows:
+            - ["quiero que, es mejor que", "**vengas**"]
+            - ["me gustaría que, sería mejor que", "**vinieras** (= vinieses)"]
+            - ["me gustaría (yo mismo)", "**venir**"]
+            - ["¿te importaría…?", "**venir**"]
+      - more:
+          title: "По-русски"
+          text: "Прямо — настоящее, мягко — форма на _-ra_, о себе — инфинитив. _Vinieses_ узнаём, говорим _vinieras_."
+      - choose:
+          title: "Elige la forma"
+          skill: [gustaria_que_b2, seria_mejor_b2]
+          rule: resumen_72
+          items:
+            - q: "Me gustaría que la cocina ___ mía. Solo mía. (Martín)"
+              options: "fuera | sea | ser"
+              explain: "Me gustaría que → fuera."
+            - q: "Quiero que nadie ___ las cortinas. (Daryna)"
+              options: "lave | lavara | lavar"
+              explain: "Quiero que → lave."
+            - q: "¿Le importaría ___ más tarde? (Ignacio)"
+              options: "venir | que venga | viniera"
+              explain: "¿Le importaría + infinitivo → venir."
+            - q: "Es mejor que la abuela no ___ nada de la universidad. (Mateo)"
+              options: "sepa | supiera | saber"
+              explain: "Es mejor que → sepa."
+      - write:
+          title: "Las notas del equipo"
+          skill: [gustaria_que_b2, seria_mejor_b2]
+          rule: resumen_72
+          format: "una palabra"
+          items:
+            - q: "Preferiría que no (abrir, ustedes) ___ mis cartas. (Valeria)"
+              a: "abrieran | abriesen"
+              explain: "Preferiría que → abrieran."
+            - q: "Sería mejor que el teléfono lo (coger) ___ yo. (Pilar)"
+              a: "cogiera | cogiese"
+              explain: "Sería mejor que → cogiera."
+            - q: "Nos gustaría que (haber) ___ calefacción. (Todos)"
+              a: "hubiera | hubiese"
+              explain: "Nos gustaría que → hubiera."
+            - q: "Me gustaría (dormir, yo) ___ una noche entera. (Nuria)"
+              a: dormir
+              explain: "Lo hago yo → dormir."
+      - write:
+          title: "De directo a suave"
+          skill: suavizar_b2
+          rule: resumen_72
+          format: "tres palabras"
+          items:
+            - q: "Quiero que te quedes. → Me encantaría ___."
+              a: "que te quedaras | que te quedases"
+              explain: "Me encantaría que → quedaras."
+      - choose:
+          title: "Escucha y elige la traducción"
+          skill: gustaria_que_b2
+          rule: resumen_72
+          items:
+            - say: "Me gustaría que no lo supiera nadie."
+              options: "Мне бы хотелось, чтобы об этом никто не знал. | Я бы хотел знать, кто это сделал. | Об этом, к сожалению, знают все."
+              explain: "Me gustaría que no lo supiera nadie. — Мне бы хотелось, чтобы об этом никто не знал."
+              noaudio:
+                q: "¿Qué significa «Me gustaría que no lo supiera nadie»?"
+                options: "Мне бы хотелось, чтобы об этом никто не знал. | Я бы хотел знать, кто это сделал. | Об этом, к сожалению, знают все."
+            - say: "Sería mejor que fuéramos los dos."
+              options: "Лучше бы нам пойти вдвоём. | Лучше бы пошёл кто-то один. | Нам обоим стало лучше."
+              explain: "Sería mejor que fuéramos los dos. — Лучше бы нам пойти вдвоём."
+              noaudio:
+                q: "¿Qué significa «Sería mejor que fuéramos los dos»?"
+                options: "Лучше бы нам пойти вдвоём. | Лучше бы пошёл кто-то один. | Нам обоим стало лучше."
+      - build:
+          title: "Ordena la frase"
+          skill: seria_mejor_b2
+          rule: resumen_72
+          items:
+            - es: "Sería una pena que nadie bailara en ese pasillo."
+              ru: "Было бы жаль, если бы в этом коридоре никто не танцевал."
+              extra: [baila]
+            - es: "Preferiría que me dijeras la verdad sin más."
+              ru: "Я бы предпочла, чтобы ты просто сказал мне правду."
+              extra: [digas]
+      - write:
+          title: "¿Cuál falta?"
+          skill: trabajo_b2
+          rule: none
+          format: "una palabra"
+          items:
+            - q: "Hay un puesto ___ en la recepción: nadie lo ocupa."
+              a: "vacante | libre"
+              explain: "Nadie lo ocupa: vacante."
+            - q: "¿Puede usted ___ su experiencia con algún papel?"
+              a: "acreditar | demostrar"
+              explain: "Con un papel: acreditar."
+            - q: "Cada uno puede ___ algo al equipo: Martín, sardinas."
+              a: "aportar | dar"
+              explain: "Dar algo al grupo: aportar."
+      - recap:
+          phrase: "Todos piden algo."
+
+  - id: mision
+    kind: practice
+    title: "Al otro lado de la mesa"
+    goal: "провести собеседование и решить, брать ли человека"
+    version: 2
+    allow:
+      - entrevistar
+      - curaras
+      - el
+      - candidato
+      - la
+      - suave
+      - en
+      - de
+      - a
+      - con
+      - claro
+      - los
+      - entonces
+      - informe
+      - sorpresa
+      - hacer
+      - mar
+      - hace
+      - hecho
+      - da
+      - hizo
+      - las
+      - dile
+      - deja
+      - "llevé"
+      - taxista
+      - dado
+      - tengo
+      - llevo
+      - un
+      - programa
+      - cuando
+      - tiene
+      - sabe
+      - al
+      - "está"
+      - "decisión"
+      - "están"
+      - turnos
+      - puesto
+      - pone
+      - su
+      - iglesia
+      - junto
+      - entrevista
+      - cuesta
+      - que
+      - llama
+      - llamar
+      - perfecto
+      - experiencia
+      - equipo
+      - "consiguió"
+      - diga
+      - lo
+      - horario
+      - falta
+      - es
+      - soy
+      - era
+      - ninguna
+      - "estaría"
+      - chat
+      - por
+      - saluda
+      - buenos
+      - enferma
+      - parece
+      - vez
+      - defecto
+      - eres
+      - aburrido
+      - seria
+      - para
+      - palabras
+      - una
+      - recomendar
+      - tercera
+      - dijese
+      - equivocada
+      - fuera
+      - "sería"
+      - se
+      - me
+      - bien
+      - favor
+      - enhorabuena
+      - "qué"
+      - le
+      - sin
+      - ra
+      - trabajaba
+      - trabajado
+      - trabajo
+      - id
+      - vamos
+      - vaya
+      - ve
+    blocks:
+      - mission:
+          id: hostal_72
+          title: "Al otro lado de la mesa"
+          text: "Tu amiga Sofía abre un hostal junto al mar y hoy está enferma. Te pide un favor: entrevistar al candidato para la recepción. Se llama Rubén y ha llegado antes de la hora. Tú decides. Después, escríbele a Sofía."
+      - chat:
+          id: ruben_72
+          title: "El candidato de las once"
+          with: "Rubén"
+          skill: [trabajo_b2, suavizar_b2]
+          turns:
+            - say: "Buenos días. ¿Es aquí la entrevista? | Добрый день. Собеседование здесь?"
+              task: "Saluda, preséntate y explica por qué no está Sofía."
+              compose:
+                format: ""
+                words: [6, 45]
+                checks:
+                  - label: saludas
+                    re: "\\b(buenos dias|hola|encantad[oa]|bienvenid[oa]|pase|sientese|sientate)\\b"
+                  - label: "quién eres"
+                    re: "\\b(soy|me llamo|amig[oa])\\b"
+                  - label: "Sofía no está"
+                    re: "\\b(sofia|enferm[oa]|no (ha podido|puede|esta)|hoy)\\b"
+                sample: "Buenos días, pase y siéntese. Soy una amiga de Sofía. Hoy está enferma y me ha pedido que hable con usted."
+                sample_ru: "Добрый день, проходите, садитесь. Я подруга Софии. Она сегодня болеет и попросила меня поговорить с вами."
+            - say: "Mucho gusto. Llevo una hora aquí, pero no me he aburrido. | Очень приятно. Я здесь уже час, но не скучал."
+              task: "Ve al grano: pregunta por su experiencia y su disponibilidad."
+              compose:
+                format: ""
+                words: [5, 40]
+                checks:
+                  - label: experiencia
+                    re: "\\b(experiencia|ha trabajado|trabajaba|trayectoria|ha hecho|trabajo antes)\\b"
+                  - label: disponibilidad
+                    re: "\\b(disponib\\w+|cuando puede|empezar|fines de semana|horario|noches|turnos?|dias)\\b"
+                sample: "Vamos al grano. ¿Qué experiencia tiene en hoteles? ¿Y qué disponibilidad?"
+                sample_ru: "Перейдём к делу. Какой у вас опыт работы в отелях? И когда вы свободны?"
+            - say: "En hoteles, ninguna. He sido taxista. Disponibilidad, toda: de noche no duermo. | В отелях никакого. Я был таксистом. Свободен всегда: ночью я не сплю."
+              build: "Me gustaría que me pusiera un ejemplo."
+              ru: "Мне бы хотелось, чтобы вы привели пример."
+              extra: [pone]
+            - say: "Una vez llevé a una novia a la iglesia equivocada. Llegamos a la buena a tiempo, y riéndonos. | Однажды я привёз невесту не в ту церковь. В нужную мы успели, и ещё смеялись."
+              task: "Hazle la pregunta difícil: ¿qué no sabe hacer?"
+              compose:
+                format: ""
+                words: [4, 35]
+                checks:
+                  - label: "qué no sabe"
+                    re: "\\b(no sabe|no se le da|le cuesta|peor|no ha hecho|dificil|defecto|deja\\w* fuera)\\b"
+                sample: "Buena historia. Y dígame, ¿qué no sabe hacer usted?"
+                sample_ru: "Хорошая история. А скажите, чего вы не умеете?"
+            - say: "Los ordenadores. Me miran mal. Y yo a ellos. | Компьютеры. Они на меня косо смотрят. И я на них."
+              task: "El trabajo requiere un ordenador. Díselo de manera suave y propón algo."
+              compose:
+                format: ""
+                words: [6, 45]
+                checks:
+                  - label: "el trabajo lo requiere"
+                    re: "\\b(ordenador\\w*|programa|requiere|necesari[oa]|indispensable|reservas?|hace falta)\\b"
+                  - label: "una propuesta suave"
+                    re: "\\b(cursillo|curso|seria mejor|convendria|podria|me gustaria|estaria bien|le enseñ\\w+|aprender|aprendiera)\\b"
+                sample: "El trabajo requiere un poco de ordenador. Estaría bien que hiciera un cursillo. Yo le ayudaría la primera semana."
+                sample_ru: "Для этой работы нужно немного владеть компьютером. Хорошо бы вам пройти курсы. Первую неделю я бы вам помогла."
+            - say: "No tengo inconveniente. ¿Me permite decirle algo? | Не возражаю. Можно я вам кое-что скажу?"
+              task: "Dile que sí, con mucha educación: «Me gustaría que me lo…» (decir)"
+              write: "Me gustaría que me lo dijera | Me gustaría que me lo dijese"
+              format: "me gustaría que + decir (usted)"
+              mistakes:
+                diga: "Después de _me gustaría que_: **dijera**."
+              explain: "Me gustaría que me lo dijera."
+            - say: "Mientras esperaba, el teléfono ha sonado tres veces. He contestado. Tiene dos reservas para el sábado. | Пока я ждал, телефон звонил трижды. Я ответил. У вас две брони на субботу."
+              task: "Contéstale: qué te parece y qué has decidido."
+              compose:
+                format: ""
+                words: [5, 45]
+                checks:
+                  - label: "qué te parece"
+                    re: "\\b(vaya|que|gracias|increible|muy bien|estupendo|menuda|no me lo puedo creer|perfecto|sorpresa|enhorabuena)\\b"
+                  - label: "tu decisión"
+                    re: "\\b(contratad[oa]|puesto|empieza|empezar|bienvenido|es suyo|se lo dire|hablare|llamar\\w*|recomendar\\w*|lunes|sabado|equipo)\\b"
+                sample: "¡Vaya! Entonces ya ha empezado. El puesto es suyo. ¿Puede venir el sábado?"
+                sample_ru: "Ничего себе! Значит, вы уже приступили. Место ваше. Сможете прийти в субботу?"
+            - say: "Claro. La tercera llamada era de Sofía. Pregunta qué tal el candidato. | Конечно. Третий звонок был от Софии. Спрашивает, как кандидат."
+      - compose:
+          title: "Un informe para Sofía"
+          free: true
+          skill: [trabajo_b2, seria_mejor_b2]
+          rule: none
+          items:
+            - q: "Escribe a Sofía, 50–80 palabras: quién es Rubén · qué no sabe · qué hizo mientras esperaba · qué sería mejor que hiciera ella."
+              format: "Sofía: …"
+              words: [40, 120]
+              sentences: 4
+              checks:
+                - label: "quién es"
+                  re: "\\b(ruben|candidato|taxista|señor|hombre)\\b"
+                - label: "qué no sabe"
+                  re: "\\b(no sabe|no tiene|ordenador\\w*|sin experiencia|ninguna experiencia|nunca ha)\\b"
+                - label: "qué hizo"
+                  re: "\\b(contesto|ha contestado|telefono|llamadas?|reservas?|sono)\\b"
+                - label: "sería mejor que / me gustaría que + -ra"
+                  re: "\\b(seria|estaria|convendria|gustaria|preferiria|encantaria)( \\w+){0,3} que( \\w+){1,4}?(ra|ras|ramos|ran|se|ses|semos|sen|seis)\\b"
+              sample: "Sofía: el candidato se llama Rubén, ha sido taxista y no sabe nada de ordenadores. No tiene ninguna experiencia en hoteles. Pero mientras esperaba, contestó al teléfono y te consiguió dos reservas para el sábado. Le he dado el puesto. Sería mejor que te curaras antes del viernes: él ya ha empezado y pregunta dónde están las toallas."
+              sample_ru: "София, кандидата зовут Рубен, он был таксистом и ничего не смыслит в компьютерах. Опыта работы в отелях никакого. Зато, пока ждал, он отвечал на звонки и добыл тебе две брони на субботу. Я отдала ему место. Лучше бы тебе поправиться до пятницы: он уже приступил и спрашивает, где полотенца."
+      - recap:
+          phrase: "Me miran mal. Y yo a ellos."
+
+  - id: quiz
+    kind: quiz
+    title: "Тест: Alguien que supiera de todo"
+    goal: "проверить цели темы: мягкие просьбы, советы и работа"
+    version: 2
+    check: soft
+    allow:
+      - el
+      - la
+      - en
+      - estar
+      - de
+      - "dinámico"
+      - solicitud
+      - libre
+      - a
+      - con
+      - los
+      - hace
+      - hecho
+      - "sé"
+      - hagas
+      - tareas
+      - haces
+      - hago
+      - tener
+      - tengo
+      - un
+      - hablara
+      - al
+      - puesto
+      - pon
+      - que
+      - lo
+      - oportunidad
+      - importante
+      - verbo
+      - falta
+      - "línea"
+      - es
+      - soy
+      - campo
+      - significa
+      - pena
+      - forma
+      - vez
+      - seria
+      - "traducción"
+      - una
+      - tuviera
+      - viniese
+      - fuera
+      - "sería"
+      - se
+      - me
+      - estuvieses
+      - correcta
+      - elige
+      - ordena
+      - frase
+      - "qué"
+      - le
+      - ra
+      - tuvieran
+      - adjetivo
+      - trabajar
+      - trabajo
+      - ir
+      - vamos
+      - estuvieras
+      - tuviesen
+    blocks:
+      - "Dieciséis tareas. No hace falta que sepa de todo: en la línea «no sé» también se puede escribir la verdad."
+      - cando:
+          - "мягко сказать, чего вы хотите от другого: _me gustaría que vinieras_"
+          - "посоветовать без нажима: _sería mejor que llamaras_"
+          - "узнать в тексте форму на _-se_: _que viniese_"
+          - "рассказать о себе в заявке и на собеседовании"
+      - write:
+          title: "Escucha y escribe"
+          skill: gustaria_que_b2
+          rule: none
+          format: "una frase en español"
+          items:
+            - say: "Me gustaría que vinieras mañana."
+              a: "Me gustaría que vinieras mañana"
+              explain: "Me gustaría que → vinieras."
+              noaudio:
+                q: "Escribe en español: «Мне бы хотелось, чтобы ты пришёл завтра»."
+                a: "Me gustaría que vinieras mañana"
+      - choose:
+          title: "Escucha y elige la traducción"
+          rule: none
+          items:
+            - say: "Sería mejor que no lo tocaras."
+              options: "Лучше бы тебе это не трогать. | Лучше потрогай сам. | Ты уже это трогал?"
+              explain: "Sería mejor que no lo tocaras. — Лучше бы тебе это не трогать."
+              noaudio:
+                q: "¿Qué significa «Sería mejor que no lo tocaras»?"
+                options: "Лучше бы тебе это не трогать. | Лучше потрогай сам. | Ты уже это трогал?"
+            - say: "Preferiría que habláramos en persona."
+              options: "Я бы предпочёл поговорить лично. | Я предпочитаю говорить по телефону. | Мы уже говорили лично."
+              explain: "Preferiría que habláramos en persona. — Я бы предпочёл поговорить лично."
+              noaudio:
+                q: "¿Qué significa «Preferiría que habláramos en persona»?"
+                options: "Я бы предпочёл поговорить лично. | Я предпочитаю говорить по телефону. | Мы уже говорили лично."
+            - say: "¿Le importaría esperar fuera?"
+              options: "Вы не могли бы подождать снаружи? | Вас ждут снаружи. | Вам важно, кто ждёт снаружи?"
+              explain: "¿Le importaría esperar fuera? — Вы не могли бы подождать снаружи?"
+              noaudio:
+                q: "¿Qué significa «¿Le importaría esperar fuera?»?"
+                options: "Вы не могли бы подождать снаружи? | Вас ждут снаружи. | Вам важно, кто ждёт снаружи?"
+      - write:
+          title: "Pon el verbo en la forma correcta"
+          rule: none
+          format: "una palabra"
+          items:
+            - q: "Me encantaría que (estar, tú) ___ aquí."
+              a: "estuvieras | estuvieses"
+              explain: "Me encantaría que → estuvieras."
+              skill: gustaria_que_b2
+            - q: "Convendría que alguien (hablar) ___ con él."
+              a: "hablara | hablase"
+              explain: "Convendría que → hablara."
+              skill: seria_mejor_b2
+            - q: "Con -ra: «que ellos tuviesen» → «que ellos ___»."
+              a: tuvieran
+              explain: "Tuviesen → tuvieran."
+              skill: formas_se_b2
+            - q: "Le agradecería que me (devolver) ___ la llave. (usted)"
+              a: "devolviera | devolviese"
+              explain: "Agradecería que → devolviera."
+              skill: suavizar_b2
+      - write:
+          title: "Escribe la palabra"
+          rule: none
+          format: "una palabra"
+          items:
+            - q: "En la recepción falta gente: hay un puesto ___."
+              a: "vacante | libre"
+              explain: "Nadie lo ocupa: vacante."
+              skill: trabajo_b2
+            - q: "Lo más importante de todo es lo ___."
+              a: "esencial | principal"
+              explain: "Lo esencial."
+              skill: trabajo_b2
+      - build:
+          title: "Ordena la frase"
+          rule: none
+          items:
+            - es: "Sería una pena que perdiéramos esta oportunidad."
+              ru: "Было бы жаль упустить эту возможность."
+              extra: [perdemos]
+              skill: seria_mejor_b2
+            - es: "No tengo inconveniente en trabajar los sábados."
+              ru: "Я не против работать по субботам."
+              extra: [que]
+              skill: trabajo_b2
+    quiz:
+      - q: "Me gustaría ___ más tiempo libre. (yo)"
+        options: "tener | que tuviera | tuviera"
+        explain: "Lo hago yo → infinitivo."
+        skill: gustaria_que_b2
+      - q: "Es mejor que lo ___ hoy. (tú)"
+        options: "hagas | hicieras | haces"
+        explain: "Es mejor que → hagas."
+        skill: seria_mejor_b2
+      - q: "¿Qué frase funciona mejor en una solicitud?"
+        options: "En seis años no he perdido un tren. | Soy dinámico. | Necesito dinero ya."
+        explain: "Un hecho, no un adjetivo."
+        skill: solicitud_b2
+      - q: "«Vamos al grano» significa…"
+        options: "hablemos de lo importante. | vamos al campo. | empecemos otra vez."
+        explain: "Ir al grano: hablar de lo principal."
+        skill: trabajo_b2

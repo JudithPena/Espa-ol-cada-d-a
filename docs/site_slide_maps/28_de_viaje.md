@@ -199,7 +199,7 @@
 | 12 | C: выбор | ¿Qué le piden a Irina? → El pasaporte. | `recepcion` |
 | 13 | T: note | Этажи считают порядковыми словами: la primera planta, la segunda, la tercera, la cuarta, … | — |
 | 14 | C: выбор | У вас бронь на имя Олега Коваля. → Sí, a nombre de Oleg Koval. | — |
-| 15 | C~: выбор на слух | на слух «Su habitación está en la segunda planta.» → Ваш номер на втором этаже. | — |
+| 15 | C~: выбор на слух | на слух «Su habitación está en la segunda planta.» → Ваш номер на третьем этаже. | — |
 | 16 | C: выбор | Вас двое. Какой номер вы попросите? → Una habitación doble. | — |
 | 17 | T: text | Через час Ирина снова у стойки. | — |
 | 18 | T: dialogue | Проблема | — |

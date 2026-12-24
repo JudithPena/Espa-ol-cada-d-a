@@ -178,6 +178,7 @@ test('late audio metadata enables recorded voices even without browser speech sy
   // both audio sources in this fixture; never remove recordings from the site.
   const silent=structuredClone(shell);silent.audio={};
   for(const lesson of silent.lessons)delete lesson.recordedAudio;
+  delete silent.resources.recorded;
   const fetchAudio=async url=>{
     const value=JSON.parse(fs.readFileSync(path.join(out,url),'utf8'));
     if(url===shell.resources.common.url) value.audio={hola:'word-clip','@speaker|hola':'dialogue-clip'};
@@ -201,6 +202,19 @@ test('late audio metadata enables recorded voices even without browser speech sy
   assert.equal(existing('LESSONS[0].recordedAudio["fixture phrase"]'),'lesson-clip');
   assert.equal(existing('audioId("hola","speaker")'),'dialogue-clip');
   existing('say("hola")');assert.equal(existing('player.src'),'a/word-clip.mp3');
+});
+
+test('recordings of a lesson live in its data file, the page keeps only the flag',async()=>{
+  assert.equal(shell.resources.recorded,true);
+  assert.ok(shell.lessons.every(L=>!('recordedAudio' in L)),'the clip list must not grow the page');
+  const silent=structuredClone(shell);silent.audio={};
+  const {run}=harness(new Map(),{},silent);
+  assert.equal(run('HAS_AUDIO'),true);assert.equal(run('TTS.ok'),true);
+  const unit=Object.values(shell.resources.units).find(ref=>json(ref).lessons.some(L=>L.recordedAudio));
+  const lesson=json(unit).lessons.find(L=>L.recordedAudio),[key,clip]=Object.entries(lesson.recordedAudio)[0];
+  await run('dataLoad('+JSON.stringify(unit)+')');
+  const i=shell.lessons.findIndex(L=>L.id===lesson.id);
+  assert.equal(run(`LESSONS[${i}].recordedAudio[${JSON.stringify(key)}]`),clip);
 });
 
 process.on('exit',()=>fs.rmSync(out,{recursive:true,force:true}));

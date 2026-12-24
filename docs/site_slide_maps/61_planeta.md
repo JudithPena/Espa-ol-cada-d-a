@@ -208,7 +208,7 @@
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | T: text | Собрание дома: на крышу хотят поставить солнечные панели. Сеньор с третьего этажа против … | — |
+| 1 | T: text | Собрание дома: на крышу хотят поставить солнечные панели. Сеньор с четвёртого этажа проти… | — |
 | 2 | W | новое слово: la energía — энергия | — |
 | 3 | W | новое слово: el petróleo — нефть | — |
 | 4 | M: пары | Найдите пары по памяти: 2 пар (la energía — энергия…) | — |
@@ -255,7 +255,7 @@
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | T: text | Дети с первого этажа ставят опыт на Дне соседей: помидор с музыкой и помидор без музыки. | — |
+| 1 | T: text | Дети со второго этажа ставят опыт на Дне соседей: помидор с музыкой и помидор без музыки. | — |
 | 2 | W | новое слово: el experimento — эксперимент, опыт | — |
 | 3 | W | новое слово: el laboratorio — лаборатория | — |
 | 4 | M: пары | Найдите пары по памяти: 2 пар (el experimento — эксперимент, опыт…) | — |
@@ -406,7 +406,7 @@
 | 20 | C: выбор | ___ la fecha. — Изменили дату. → Modificaron | — |
 | 21 | I: ввод | Вспомните по карточке: процесс (с артиклем) → el proceso | — |
 | 22 | C: выбор | El ___ dura meses. — Процесс длится месяцами. → proceso | — |
-| 23 | T: dialogue | Биолог и первый этаж | — |
+| 23 | T: dialogue | Биолог и второй этаж | — |
 | 24 | C: выбор | ¿Qué cambia por dos grados más? → Muchas cosas. | `biologa` |
 | 25 | C: выбор | ¿Qué le preocupa al niño? → La música de su hermana. | `biologa` |
 | 26 | C: выбор | ¿Qué le aconseja la doctora? → Cambiar el instrumento. | `biologa` |
@@ -639,14 +639,14 @@
 ## Урок `planeta/drill` — «Va, sigue, anda, lleva»
 
 - **Цель:** выбрать глагол перед герундием.
-- **Длина:** 13 шагов, около 6 минут. **Новая лексика:** нет.
-- **Интерактив:** выбор 4, ввод 8, сборка 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
+- **Длина:** 13 шагов, около 5 минут. **Новая лексика:** нет.
+- **Интерактив:** выбор 5, ввод 5, сборка 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | I: ввод | Es la silla en ___ se sienta mi abuelo. → la que | — |
-| 2 | I: ввод | Это друг, с которым я живу. → Es el amigo con el que vivo | — |
-| 3 | I: ввод | Es un río ___ agua está siempre fría. → cuya | — |
+| 1 | C~: выбор на слух | на слух «El que no trabaja no come.» → Кто не работает, тот не ест. | — |
+| 2 | B: сборка | No tengo a nadie con quien hablar. | — |
+| 3 | B: сборка | Vimos a un pastor cuyo perro dormía. | — |
 | 4 | C: выбор | Poco a poco la gente ___ llegando. → va | — |
 | 5 | C: выбор | ¿Todavía ___ buscando piso? → sigues | — |
 | 6 | C: выбор | La lavadora sigue sin ___. → funcionar | — |
@@ -695,7 +695,7 @@
 | 4 | H: ход разговора (выбор) | Vecino: Eso es verdad. El mío lleva un año sin moverse. → выбрать: Podemos reutilizarlo: dentro crecen flo… | — |
 | 5 | H: ход разговора (сборка) | Vecino: ¿Flores en mi coche? … ¿De qué color? → собрать: Iremos plantando las que usted quiera. | — |
 | 6 | H: ход разговора (письмо) | Vecino: Rojas. Como el coche. ¿Y si nadie las riega? → ответить от себя; образец: Yo las riego los lunes y la señora Paqu… | — |
-| 7 | HL: лента разговора | весь разговор «Дон Антонио, третий этаж»; Vecino: De acuerdo. Pero el volante no me lo toquen. | — |
+| 7 | HL: лента разговора | весь разговор «Дон Антонио, четвёртый этаж»; Vecino: De acuerdo. Pero el volante no me lo toquen. | — |
 | 8 | O: письмо по признакам | Напишите объявление для всех жильцов, 60–90 слов: что решил…; образец: Vecinos: Hemos decidido hacer un huerto… | — |
 
 Сигнатура: `T(mission) HO HI HC HB HO HL O`

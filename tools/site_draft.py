@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import hashlib
+import functools
 import json
 import random
 import re
@@ -26,6 +27,25 @@ from espanol.tokens import spanish_words  # noqa: E402
 
 SITE = ROOT / "content" / "site"
 ACUTE = "\u0301"
+
+# Готовые формулировки заданий. С B2 задания и вопросы — по-испански (решение автора 22.12.2026), перевод остаётся опорой.
+RU_TEXTS = {
+    "pairs": "Соедините пары", "which": "Какое слово подходит?", "gap": "Впишите слово", "part": "Впишите слово из записи", "hear": "Послушайте",
+    "build": "Соберите фразу", "gloss": "Слова к тексту", "ask": "Что вы поняли?", "phrase": "фраза по-испански", "reply": "ответ", "review": "Вспомним",
+    "translate": "Послушайте и выберите перевод", "spot": "Узнайте слово на слух", "heard": "Какое слово прозвучало?", "dictation": "Диктант",
+    "line": "Поймите реплику", "recall": "Вспомните слово", "means": "Что значит «{}»?", "read": "Прочитайте: «{}» {}", "write": "Напишите по-испански: «{}».",
+    "one": "одно слово", "many": "выражение: {} {}", "starts": ", начинается на «{}…»",
+}
+ES_TEXTS = {
+    "pairs": "Relaciona las parejas", "which": "¿Qué palabra falta?", "gap": "Escribe la palabra que falta", "part": "Escucha y escribe la palabra que falta",
+    "hear": "Escucha y elige", "build": "Ordena la frase", "gloss": "Palabras del texto", "ask": "¿Qué has entendido?", "phrase": "una frase en español",
+    "reply": "tu respuesta", "review": "Repasamos", "translate": "Escucha y elige la traducción", "spot": "Escucha y elige la palabra",
+    "heard": "¿Qué palabra has oído?", "dictation": "Escucha y escribe", "line": "Escucha y elige la traducción", "recall": "Recuerda la palabra",
+    "means": "¿Qué significa «{}»?", "read": "Lee: «{}» {}", "write": "Escribe en español: «{}».",
+    "one": "una palabra", "many": "{} {}", "starts": ", empieza por «{}…»",
+}
+TEXTS = dict(RU_TEXTS)
+SE_FORMS_FROM = 72      # формы на -se (fuese, hubiese) вводит тема 72
 
 
 # ---------------------------------------------------------------- транскрипция
@@ -130,35 +150,58 @@ def pron(es: str) -> str:
 
 # ---------------------------------------------------------------- карточки
 
+def entry(n: str) -> int | str:
+    """Номер записи карты слов: 249 — из справочника, Д1 — из добавки автора."""
+    return n if n.startswith("Д") else int(n)
+
+
+RECOGNISE_FROM = 81     # с темы 81 слова «только узнавать» (сленг, грубое, устаревшее) в тренировках не вписывают
+
+
+@functools.lru_cache(maxsize=1)
+def recognise_only() -> frozenset[int]:
+    """Номера записей с пометкой «узнавать» в карте слов B2."""
+    text = (ROOT / "docs" / "b2_vocab_map.md").read_text(encoding="utf-8")
+    return frozenset(int(n) for n in re.findall(r"^\| *(\d+) \|[^\n]*\| узнавать \|", text, re.M))
+
+
+def order(n: int | str) -> tuple[bool, int]:
+    return isinstance(n, str), int(str(n).lstrip("Д"))
+
+
 class Card:
     def __init__(self, line: str, lesson: str):
-        m = re.match(r"\+([\d,]*) (\S+) (.+)$", line)
+        m = re.match(r"\+([Д\d,]*) (\S+) (.+)$", line)
         if not m:
             sys.exit(f"не карточка: {line}")
-        self.nums = [int(n) for n in m.group(1).split(",") if n and n != "0"]
+        self.nums = [entry(n) for n in m.group(1).split(",") if n and n != "0"]
         self.emoji, self.lesson = m.group(2), lesson
         f = [x.strip() for x in m.group(3).split(" = ")]
         if len(f) < 6:
             sys.exit(f"у карточки меньше шести полей: {line}")
         self.es, self.ru, self.e1, self.r1, self.e2, self.r2 = f[:6]
-        self.note, self.forms = "", []
+        self.note, self.forms, self.reg = "", [], ""
         for extra in f[6:]:
             if extra.startswith("f:"):
                 self.forms = [x.strip() for x in extra[2:].split(",")]
+            elif extra.startswith("r:"):
+                self.reg = extra[2:].strip()
             else:
                 self.note = extra
         first = _ART.sub("", self.es).split()[0].strip("¿?¡!").lower()
-        self.auto = []
+        self.verb, self.auto = first, []
         if len(self.es.split()) > 1 and " / " not in self.es and morph.is_verb(first) and not _ART.match(self.es) and first != "ir":
             info = morph.verb_info(first)
             self.auto = sorted({*morph.present(first, info), *morph.preterite(first, info), *morph.imperfect(first), *morph.conditional(first),
                                 *morph.imperative(first, info), morph.gerund(first, info), morph.participle(first, info)})
 
-    def yaml(self) -> str:
+    def yaml(self, known_verbs: frozenset[str] = frozenset()) -> str:
         opts = ""
-        forms = self.forms + self.auto
-        if self.note or forms:
-            d = ([f"forms: [{', '.join(forms)}]"] if forms else []) + ([f"note: {json.dumps(self.note, ensure_ascii=False)}"] if self.note else [])
+        # «trabaje» у «trabajar en equipo» — форма глагола из A1: объявить её словом этой темы значит ошибиться уроком.
+        old = set(morph.imperative(self.verb, morph.verb_info(self.verb))) - set(morph.present(self.verb)) if self.auto and self.verb in known_verbs else set()
+        forms = self.forms + [f for f in self.auto if f not in old]
+        if self.note or forms or self.reg:
+            d = ([f"forms: [{', '.join(forms)}]"] if forms else []) + ([f"reg: {self.reg}"] if self.reg else []) + ([f"note: {json.dumps(self.note, ensure_ascii=False)}"] if self.note else [])
             opts = " {" + ", ".join(d) + "}"
         return f"{self.emoji} {self.es} [{pron(self.es)}] — {self.ru}{opts} :: {_plain(self.e1)} — {self.r1}"
 
@@ -283,8 +326,9 @@ def mistakes(s: str) -> dict:
 
 def fmt_words(answer: str, letter: bool = False) -> str:
     n = len(answer.split())
-    head = "одно слово" if n == 1 else f"выражение: {n} {'слова' if n < 5 else 'слов'}"
-    return head + (f", начинается на «{answer.strip('¿¡')[0].lower()}…»" if letter else "")
+    unit = "palabras" if TEXTS["one"] == ES_TEXTS["one"] else "слова" if n < 5 else "слов"
+    head = TEXTS["one"] if n == 1 else TEXTS["many"].format(n, unit)
+    return head + (TEXTS["starts"].format(answer.strip("¿¡")[0].lower()) if letter else "")
 
 
 def end_dot(s: str) -> str:
@@ -297,7 +341,7 @@ def say_choose(es: str, options: list[str], explain: str = "", ask: str = "") ->
         it["q"] = ask
     it["options"] = " | ".join(options)
     it["explain"] = explain or f"{es} — {options[0]}"
-    it["noaudio"] = {"q": f"Что значит «{es.rstrip('.')}»?" if not ask else f"Прочитайте: «{es}» {ask}", "options": " | ".join(options)}
+    it["noaudio"] = {"q": TEXTS["means"].format(es.rstrip(".")) if not ask else TEXTS["read"].format(es, ask), "options": " | ".join(options)}
     return it
 
 
@@ -305,7 +349,36 @@ def dictation(es: str, ru: str, explain: str = "") -> dict:
     a = es.rstrip(".")
     alts = [a] + ([a.replace(",", "")] if "," in a and False else [])
     return {"say": es, "a": " | ".join(alts), "explain": explain or f"{es} — {ru}",
-            "noaudio": {"q": f"Напишите по-испански: «{ru.rstrip('.')}».", "a": " | ".join(alts)}}
+            "noaudio": {"q": TEXTS["write"].format(ru.rstrip(".")), "a": " | ".join(alts)}}
+
+
+# Готовые куски проверок для compose и chat: в черновике пишем {RA}, {SUBJ}, {FUT}; свои — строкой «@re ИМЯ = выражение».
+# {3:ИМЯ} — три разных места текста подряд (три слова урока). Имена — только большие буквы, поэтому \\w{2,4} не задевают.
+_INDICATIVE = ("come|comes|comen|hace|haces|hacen|dice|dices|dicen|tiene|tienes|tienen|viene|vienes|vienen|quiere|quieres|quieren|puede|puedes|pueden|"
+               "sabe|sabes|saben|vive|vives|viven|gusta|gustan|habla|hablan|trabaja|trabajan|cocina|cocinan|llega|llegas|llegan|canta|cantan|baila|bailan|"
+               "pasa|pasan|falta|faltan|era|eran|ama|aman|esta|estas|estan|van|sale|salen|mucha|la|las|una|casa|mesa|hora|buena|mala|toda|cena|comida|cama|"
+               "vida|para|cara|parece|duerme|duermen|siempre|entre|donde|este|ese|nadie")
+CHECKS = {
+    "RA": r"que( \w+){0,5} \w+(ra|ras|ramos|ran|rais|se|ses|semos|sen|seis)\b",
+    "SUBJ": r"\bque (no |nunca |siempre |nos |os |te |se |le |les |l[oa]s? )*(?!(?:" + _INDICATIVE + r")\b)\w+(e|a|es|as|en|an|emos|amos|eis|ais)\b",
+    "FUT": r"\b((?!(?:para|cara|clara|rara|compara|prepara|separa|repara|dispara|mascara|camara|era|eran|primera|tercera|entera|madera|manera|escalera|"
+           r"cartera|nevera|cafetera|pulsera|acera|bandera|carretera|frontera|fuera|cualquiera|quisiera|pudiera|tuviera|hubiera|soltera|verdadera|espera|"
+           r"esperan|mira|miran|tira|tiran|gira|giran|mentira|respira|retira|piedra)\b)\w+(ara|era|ira|aran|eran|iran|dra|dran)|habra|habran|va a|van a)\b",
+}
+
+
+def expand_checks(text: str) -> str:
+    """Подставляет готовые куски проверок вместо {ИМЯ} и {3:ИМЯ}."""
+    known = dict(CHECKS)
+    for name, value in re.findall(r"^@re ([A-Z]+) = (.+)$", text, re.M):
+        known[name] = value.strip()
+    text = re.sub(r"^@re .*\n", "", text, flags=re.M)
+
+    def put(m: re.Match) -> str:
+        if m[2] not in known:
+            sys.exit(f"в черновике нет проверки {{{m[2]}}}")
+        return ".*".join([known[m[2]]] * int(m[1] or 1))
+    return re.sub(r"\{(?:(\d):)?([A-Z]+)\}", put, text)
 
 
 class Draft:
@@ -314,10 +387,10 @@ class Draft:
         self.goals: list[str] = []
         self.skills: list[tuple[str, str, str]] = []
         self.lessons: list[Lesson] = []
-        self.rules: list[tuple[int, str]] = []
+        self.rules: list[tuple[int | str, str]] = []
         self.note = ""
         self.recall: list[tuple[int, int]] = []      # @recall 41:0 40:1 — из каких тем и какие (чётные или нечётные) слова вернуть
-        self.parse(path.read_text(encoding="utf-8").split("\n"))
+        self.parse(expand_checks(path.read_text(encoding="utf-8")).split("\n"))
 
     # ---- строки
     def parse(self, lines):
@@ -338,6 +411,7 @@ class Draft:
                 if key == "unit":
                     uid, num, level, title = split(rest, " | ")
                     self.unit = {"id": uid, "number": int(num), "level": level, "title": title}
+                    TEXTS.update(RU_TEXTS if level in ("A0", "A1", "A2", "B1") else ES_TEXTS)
                     continue
                 if key == "goal":
                     self.goals.append(rest); continue
@@ -349,7 +423,7 @@ class Draft:
                     self.recall = [tuple(int(x) for x in part.split(":")) for part in rest.split()]; continue
                 if key == "rule":
                     lesson, nums = split(rest)
-                    self.rules += [(int(n), lesson) for n in nums.split(",")]; continue
+                    self.rules += [(entry(n.strip()), lesson) for n in nums.split(",")]; continue
             if line.startswith("=== "):
                 flush()
                 parts = split(line[4:], " | ")
@@ -400,6 +474,11 @@ class Draft:
         d["pairs" if kind == "match" else "groups" if kind == "sort" else "items"] = items
         L.blocks.append({kind: d})
 
+    def se_known(self, L) -> bool:
+        """Ученик уже встретил формы на -se: до их урока слово в ключе было бы незнакомым, а в самом уроке из -se делают -ra."""
+        n = int(self.unit["number"])
+        return n > SE_FORMS_FROM or n == SE_FORMS_FROM and any(x.id == "formas_se" for x in self.lessons if x is not L)
+
     def block(self, L: Lesson, head: str, body: list[str]):
         word, _, rest = head.partition(" ")
         p = split(rest, " | ") if rest else []
@@ -410,46 +489,48 @@ class Draft:
             L.blocks.append({"learn": [c.es for c in nums(get(0))]})
             L.learned += nums(get(0))
         elif word == "match" and re.match(r"^[\d,-]+$", get(0, "x")):
-            self.graded(L, "match", get(1, "Соедините пары"), [f"{c.short()} — {c.ru}" for c in nums(get(0))])
+            self.graded(L, "match", get(1, TEXTS["pairs"]), [f"{c.short()} — {c.ru}" for c in nums(get(0))])
         elif word == "match":
-            self.graded(L, "match", get(0, "Соедините пары"), [" — ".join(split(b)) for b in body], rule=get(1), skill=get(2))
+            self.graded(L, "match", get(0, TEXTS["pairs"]), [" — ".join(split(b)) for b in body], rule=get(1), skill=get(2))
         elif word == "pick":
             cards = nums(get(0))
             items = []
             for c in cards:
                 gap, alts = find_target(c.es, c.e2, c.forms + c.auto) or sys.exit(f"{L.id}: нет слова «{c.es}» в «{c.e2}»")
                 items.append({"q": f"{gap} — {c.r2}", "options": " | ".join([alts[0]] + self.near(L, c, alts, 2)), "explain": f"{c.es} — {c.ru}."})
-            self.graded(L, "choose", get(1, "Какое слово подходит?"), items)
+            self.graded(L, "choose", get(1, TEXTS["which"]), items)
         elif word == "gaps":
             items = []
             for c in nums(get(0)):
                 gap, alts = find_target(c.es, c.e2, c.forms + c.auto) or sys.exit(f"{L.id}: нет слова «{c.es}» в «{c.e2}»")
                 items.append({"q": f"{end_dot(c.r2)} {gap}", "a": " | ".join(alts), "format": fmt_words(alts[0]), "explain": f"{_plain(c.e2)} — {c.r2}"})
-            self.graded(L, "write", get(1, "Впишите слово"), items)
+            self.graded(L, "write", get(1, TEXTS["gap"]), items)
         elif word == "part":
             items = [self.partial(c, 2) for c in nums(get(0))]
-            self.graded(L, "write", get(1, "Впишите слово из записи"), items)
+            self.graded(L, "write", get(1, TEXTS["part"]), items)
         elif word == "hear":
             items = []
             for b in body:
-                ref, wrong = split(b)
+                ref, wrong, *own = split(b)      # третья часть — навык одного задания (контрольная)
                 m = re.match(r"^(\d+)('?)$", ref)
                 if m:
                     c = L.cards[int(m.group(1)) - 1]
                     es, ru = (_plain(c.e2), c.r2) if m.group(2) else (_plain(c.e1), c.r1)
                 else:
                     es, ru = split(ref, " / ")
-                items.append(say_choose(es, [ru] + split(wrong, " | ")))
-            self.graded(L, "choose", get(0, "Послушайте"), items, skill=get(1), rule=get(2))
+                items.append(say_choose(es, [ru] + split(wrong, " | ")) | ({"skill": own[0]} if own else {}))
+            self.graded(L, "choose", get(0, TEXTS["hear"]), items, skill=get(1), rule=get(2))
         elif word == "text":
             L.blocks.append({"text": {"id": get(0), **({"slide": "new"} if get(1) == "new" else {}), "text": " ".join(body)}})
         elif word in ("note", "tip", "rule"):
-            d = {"id": get(0), **({"slide": "new"} if get(1) == "new" else {}), "text": "\n".join(body)}
+            d = {"id": get(0), **({"slide": "new"} if get(1) == "new" else {}), "text": re.sub(r"\s*¶\s*", "\n", "\n".join(body))}
             L.blocks.append({word: d})
         elif word == "list":
             L.blocks.append({"list": list(body)})
         elif word == "more":
             L.blocks.append({"more": {"title": get(0), "text": " ".join(body)}})
+        elif word == "ru":      # перевод правила: открывается по нажатию под испанским объяснением и вместе с ним после ошибки
+            L.blocks.append({"more": {"title": get(0, "По-русски"), "text": "\n".join(body)}})
         elif word == "table":
             d = {"id": get(0), **({"slide": "new"} if get(2) == "new" else {}), "title": get(1), "rows": [split(b) for b in body]}
             L.blocks.append({"table": d})
@@ -474,7 +555,7 @@ class Draft:
                     L.extra["allow"].append(morph.plural(m.group(1)).lower())
                 L.verbs.append(es)
                 L.extra["allow"] += [f for w in re.findall(r"[^\W\d_]+/a\b", es) for g in morph.adjective_forms(w) for f in (g, morph.plural(g))]
-            L.blocks.append({"table": {"title": get(0, "Слова к тексту"), "rows": [split(x, " — ") for x in pairs]}})
+            L.blocks.append({"table": {"title": get(0, TEXTS["gloss"]), "rows": [split(x, " — ") for x in pairs]}})
         elif word == "dialogue":
             d = {"id": get(0), **({"title": get(1)} if get(1) else {}), **({"hidden": True} if get(2) == "hidden" else {}), "lines": body}
             L.blocks.append({"dialogue": d}); L.sources += 1; L.source = get(0)
@@ -483,6 +564,8 @@ class Draft:
             ru = [b[2:].strip() for b in body if b.startswith("R ")]
             if len(es) != len(ru):
                 sys.exit(f"{L.id}: абзацев текста {len(es)}, перевода {len(ru)}")
+            if m := re.search(r"(?<!\*)\*[^*\n]+\*(?!\*)", " ¶ ".join(es + ru)):
+                sys.exit(f"{L.id}: курсив в тексте пишется _так_, а звёздочки ученик увидит как есть: {m.group(0)[:60]}")
             L.blocks.append({"reading": {"id": get(0), "title": get(1), "text": "\n\n".join(es), "translation": "\n\n".join(ru)}})
             L.sources += 1; L.source = get(0)
         elif word == "mission":
@@ -492,7 +575,7 @@ class Draft:
             if word == "ask":
                 if get(2):
                     L.source = get(2)
-                self.graded(L, "choose", get(0, "Что вы поняли?"), items, skill=get(1), source=True)
+                self.graded(L, "choose", get(0, TEXTS["ask"]), items, skill=get(1), source=True)
             else:
                 self.graded(L, "choose", get(0), items, skill=get(1), rule=get(2))
         elif word == "write":
@@ -507,7 +590,9 @@ class Draft:
                         it["noaudio"]["a"] += f" | {f[4]}"
                     items.append(it)
                     continue
-                it = {"q": f[0], "a": f[1]}
+                if ">" in f[1]:
+                    sys.exit(f"{L.id}: в ответе знак «>»: {b}")
+                it = {"q": f[0], "a": with_se(f[0], f[1]) if self.se_known(L) else f[1]}
                 if len(f) > 2 and f[2]:
                     it["explain"] = f[2]
                 if len(f) > 3 and f[3]:
@@ -515,7 +600,7 @@ class Draft:
                 if len(f) > 4 and f[4]:
                     it["skill"] = f[4]
                 items.append(it)
-            self.graded(L, "write", get(0), items, skill=get(2), rule=get(3), format=get(1, "фраза по-испански"))
+            self.graded(L, "write", get(0), items, skill=get(2), rule=get(3), format=get(1, TEXTS["phrase"]))
         elif word == "build":
             if re.match(r"^[\d,' ]+$", get(0, "x")):
                 items = []
@@ -523,7 +608,7 @@ class Draft:
                     c = L.cards[int(ref.strip().rstrip("'")) - 1]
                     es, ru = (_plain(c.e2), c.r2) if "'" in ref else (_plain(c.e1), c.r1)
                     items.append({"es": es, "ru": ru, **({"extra": [get(1)]} if get(1) else {})})
-                self.graded(L, "build", "Соберите фразу", items)
+                self.graded(L, "build", TEXTS["build"], items)
             else:
                 items = []
                 for b in body:
@@ -536,7 +621,7 @@ class Draft:
                     if len(f) > 4 and f[4]:
                         it["skill"] = f[4]
                     items.append(it)
-                self.graded(L, "build", get(0, "Соберите фразу"), items, skill=get(1), rule=get(2))
+                self.graded(L, "build", get(0, TEXTS["build"]), items, skill=get(1), rule=get(2))
         elif word == "sort":
             groups = {}
             for b in body:
@@ -558,7 +643,7 @@ class Draft:
                         if len(f) > 2 and f[2]:
                             t["extra"] = split(f[2], ",")
                     elif k == "w":
-                        t["task"] = first; t["write"] = f[1]; t["format"] = f[2] if len(f) > 2 and f[2] else "ответ"
+                        t["task"] = first; t["write"] = with_se(first, f[1]) if self.se_known(L) else f[1]; t["format"] = f[2] if len(f) > 2 and f[2] else TEXTS["reply"]
                         if len(f) > 3 and f[3]:
                             t["mistakes"] = mistakes(f[3])
                         if len(f) > 4 and f[4]:
@@ -578,13 +663,15 @@ class Draft:
             d = {"id": get(0), "title": get(1), "with": get(2), **({"skill": get(3) if "," not in get(3) else split(get(3), ",")} if get(3) else {}), "turns": turns}
             L.blocks.append({"chat": d})
         elif word == "review":
-            L.blocks.append({"review": {"title": "Вспомним", "skills": split(get(0), ","), "n": int(get(1, "2"))}})
+            L.blocks.append({"review": {"title": TEXTS["review"], "skills": split(get(0), ","), "n": int(get(1, "2"))}})
         elif word == "cando":
             L.blocks.append({"cando": body})
         elif word == "quiz":
             for b in body:
                 f = split(b)
                 L.quiz.append({"q": f[0], "options": f[1], "explain": f[2], **({"skill": f[3]} if len(f) > 3 and f[3] else {})})
+        elif word == "header":
+            L.blocks.append({"header": {**({"slide": "new"} if get(1) == "new" else {}), "text": get(0)}})
         elif word == "recap":
             L.blocks.append({"recap": {**({"phrase": body[0]} if body else {})}})
         else:
@@ -621,7 +708,10 @@ class Draft:
                 d[k.strip()] = v.strip() if k.strip() == "re" else [x.strip() for x in v.split(",")]
             checks.append(d)
         it["checks"] = checks
+        f = [*f[:4], *(re.sub(r"\s*¶\s*", "\n", x) for x in f[4:])]      # ¶ в образце — новый абзац
         it["sample"], it["sample_ru"] = f[4], f[5]
+        if len(f) > 7:      # длинное письмо: ещё один образец, попроще
+            it["simple"], it["simple_ru"] = f[6], f[7]
         return it
 
     # ---- тренировки по карточкам
@@ -656,11 +746,18 @@ class Draft:
                 "noaudio": {"q": f"{end_dot(r)} {gap}", "a": " | ".join(alts), "format": fmt_words(alts[0])},
                 "explain": f"{_plain(s)} — {r}"}
 
+    def passive(self, card) -> bool:
+        """Слово темы, которое ученик только узнаёт: его слышат и выбирают, но не вписывают."""
+        return int(self.unit["number"]) >= RECOGNISE_FROM and bool(card.nums) and set(card.nums) <= recognise_only()
+
     def train_listen(self, L: Lesson):
         cards = [c for lid in split(L.args, ",") for x in self.lessons if x.id == lid for c in x.cards]
         r = self.rnd(L.id)
         used2 = L.extra.pop("used", [])
         r.shuffle(cards)
+        if known := [c for c in cards if self.passive(c)]:      # сначала перевод на слух, ввод — только активные слова
+            active = [c for c in cards if c not in known]
+            cards = (known + active[8:])[:4] + active[:8] if len(known) < 4 else known[:4] + active
         cards = cards[:12]
         tr = cards[:4]
         items = []
@@ -680,17 +777,17 @@ class Draft:
                     opts.append(t[1][0])
                 if len(opts) == 3:
                     break
-            words.append({"say": _plain(s), "q": "Какое слово прозвучало?", "options": " | ".join(opts),
+            words.append({"say": _plain(s), "q": TEXTS["heard"], "options": " | ".join(opts),
                           "noaudio": {"q": f"{end_dot(c.r2)} {gap}", "options": " | ".join(opts)}, "explain": f"{_plain(s)} — {c.r2}"})
         dict_ = sorted(cards[8:], key=lambda c: len(c.e1))[:2]
-        self.graded(L, "choose", "Послушайте и выберите перевод", items[:2])
-        self.graded(L, "write", "Впишите слово из записи", part[:2])
+        self.graded(L, "choose", TEXTS["translate"], items[:2])
+        self.graded(L, "write", TEXTS["part"], part[:2])
         if words:
-            self.graded(L, "choose", "Узнайте слово на слух", words)
-        self.graded(L, "choose", "Послушайте и выберите перевод", items[2:])
-        self.graded(L, "write", "Впишите слово из записи", part[2:])
+            self.graded(L, "choose", TEXTS["spot"], words)
+        self.graded(L, "choose", TEXTS["translate"], items[2:])
+        self.graded(L, "write", TEXTS["part"], part[2:])
         if dict_:
-            self.graded(L, "write", "Диктант", [dictation(_plain(c.e1), c.r1) for c in dict_], format="фраза по-испански")
+            self.graded(L, "write", TEXTS["dictation"], [dictation(_plain(c.e1), c.r1) for c in dict_], format=TEXTS["phrase"])
 
     def train_recall(self, L: Lesson, words: list[dict]):
         """words: {es, forms, s, r} — слова прошлых тем: два на слух, шесть вводом, одна сборка."""
@@ -710,16 +807,16 @@ class Draft:
             others = sorted((x for x in words if x is not w), key=lambda x: abs(len(x["r"]) - len(w["r"])))[:4]
             r.shuffle(others)
             items.append(say_choose(_plain(w["s"]), [w["r"]] + [o["r"] for o in others[:2]]))
-        self.graded(L, "choose", "Поймите реплику", items)
+        self.graded(L, "choose", TEXTS["line"], items)
 
         def gap(w):
             g, alts = find_target(w["es"], w["s"], w["forms"])
             return {"q": f"{end_dot(w['r'])} {g}", "a": " | ".join(alts), "format": fmt_words(alts[0], True), "explain": f"{_plain(w['s'])} — {w['r']}"}
-        self.graded(L, "write", "Вспомните слово", [gap(w) for w in gaps[:3]])
+        self.graded(L, "write", TEXTS["recall"], [gap(w) for w in gaps[:3]])
         if builds:
-            self.graded(L, "build", "Соберите фразу", [{"es": _plain(w["s"]), "ru": w["r"]} for w in builds])
+            self.graded(L, "build", TEXTS["build"], [{"es": _plain(w["s"]), "ru": w["r"]} for w in builds])
         if gaps[3:]:
-            self.graded(L, "write", "Вспомните слово", [gap(w) for w in gaps[3:]])
+            self.graded(L, "write", TEXTS["recall"], [gap(w) for w in gaps[3:]])
 
 
 def recall_pool(number: int, drafts: dict[int, "Draft"], plan: list[tuple[int, int]]) -> list[dict]:
@@ -728,7 +825,8 @@ def recall_pool(number: int, drafts: dict[int, "Draft"], plan: list[tuple[int, i
     course = None
     for n, parity in plan or ((number - 1, 0), (number - 3, 1)):
         if n in drafts:
-            cards = [c for L in drafts[n].lessons for c in L.cards]
+            cards = [c for L in drafts[n].lessons for c in L.cards
+                     if number < RECOGNISE_FROM or not c.nums or not set(c.nums) <= recognise_only()]
             for c in cards[parity::2]:
                 s, r = (c.e1, c.r1) if n == number - 1 else (c.e2, c.r2)
                 if not find_target(c.es, s, c.forms + c.auto):
@@ -754,27 +852,79 @@ def _verb_forms(es: str, number: int) -> list[str]:
     word = re.sub(r"^(?:no |me |te |se |le )+", "", es.strip().lower()).split(" ")[0]
     if not morph.is_verb(word):
         return []
-    known = set(FEATURES) - ({"imperfect_subjunctive"} if number < 66 else set()) - ({"subjunctive"} if number < 49 else set())
+    later = {"imperfect_subjunctive": 66, "subjunctive": 49, "imperfect_subjunctive_se": SE_FORMS_FROM}
+    known = {f for f in FEATURES if number >= later.get(f, 0)}
     item = parse_vocab(f"{word} — глагол", "глоссарий")
     return sorted(generated_forms(item, known) | {word, morph.split_verb(word)[0]})
 
 
+@functools.lru_cache(maxsize=1)
+def _se_twins() -> dict[str, str]:
+    """hubiera → hubiese: пары форм всех глаголов курса."""
+    verbs = _verbs_before(1000) | {"dormir", "ser", "ir", "haber"}
+    out: dict[str, str] = {}
+    for v in verbs:
+        out.update(zip(morph.imperfect_subjunctive(v), morph.imperfect_subjunctive_se(v)))
+    return out
+
+
+def with_se(question: str, answer: str) -> str:
+    """Рядом с ответом на -ra принимается тот же ответ на -se: «vinieras | vinieses» — обе формы верны.
+    Только после que и si («Quisiera hablar» форму на -se не допускает) и не там, где просят именно -ra."""
+    if "-ra" in question or not answer:
+        return answer
+    alts, pairs = split(answer, "|"), dict(_se_twins())
+    for v in filter(morph.is_verb, re.findall(r"\((\w+)", question)):      # глагол из скобок может быть и не из карточек
+        pairs.update(zip(morph.imperfect_subjunctive(v), morph.imperfect_subjunctive_se(v)))
+    for a in list(alts):
+        whole = question.split("→")[-1].replace("___", a) if "___" in question else a
+        for w in re.findall(r"\w+", a):
+            twin = pairs.get(w)
+            if twin and re.search(rf"\b(?:que|si)\b[^.?!]*\b{w}\b", whole, re.I):
+                extra = re.sub(rf"\b{w}\b", twin, a)
+                if extra not in alts:
+                    alts.append(extra)
+    return " | ".join(alts)
+
+
 def _allowed_before(number: int) -> list[str]:
-    """Слова из allow прошлых тем B1: их ученик уже видел с переводом."""
+    """Слова из allow прошлых тем с B1: их ученик уже видел с переводом."""
     out: dict[str, None] = {}
     for p in sorted((ROOT / "content/site/units").glob("[0-9][0-9]_*.yaml")):
         if 43 <= int(p.name[:2]) < number:
-            for m in re.finditer(r"^    allow: \[(.*)\]$", p.read_text(encoding="utf-8"), re.M):
-                out.update(dict.fromkeys(w.strip(" \"'").lower() for w in m.group(1).split(",")))
+            for allow in _yaml_lists(p.read_text(encoding="utf-8"), "allow"):
+                out.update(dict.fromkeys(w.lower() for w in allow))
     return [w for w in out if w]
+
+
+def _verbs_before(number: int) -> frozenset[str]:
+    """Глаголы, у которых была своя карточка в прошлых темах."""
+    out: set[str] = set()
+    for p in sorted((ROOT / "content/site/units").glob("[0-9][0-9]_*.yaml")):
+        if int(p.name[:2]) < number:
+            out.update(re.findall(r'^ +- "\S+ ([a-záéíóúüñ]+) \[', p.read_text(encoding="utf-8"), re.M))
+    return frozenset(w for w in out if morph.is_verb(w))
+
+
+def _yaml_lists(text: str, key: str) -> list[list[str]]:
+    """Списки key уроков темы: и «allow: [a, b]», и длинный — по слову в строке. Весь YAML разбирать для этого долго."""
+    out = []
+    for m in re.finditer(rf"^    {key}:(?: \[(.*)\]|((?:\n      - .*)+))$", text, re.M):
+        raw = m.group(1).split(",") if m.group(1) is not None else re.findall(r"^      - (.*)$", m.group(2), re.M)
+        out.append([w.strip(" \"'") for w in raw])
+    return out
 
 
 def compile_draft(d: Draft, drafts: dict[int, Draft]) -> str:
     u = d.unit
+    known_verbs = _verbs_before(int(u["number"]))
     recalls = [L for L in d.lessons if L.kind == "recall"]
     pool = recall_pool(u["number"], drafts, d.recall)
+    # Обычно по 10 слов на урок; до 12, если иначе последние слова не попали бы ни в один урок.
+    size = min(12, max(10, -(-len(pool) // max(1, len(recalls)))))
+    left = len(pool) - size * len(recalls)
+    pool = pool[:size * len(recalls)]      # не поместились — уступают слова последнего источника из @recall
     Draft.rnd(u["id"]).shuffle(pool)
-    size = 10
     for k, L in enumerate(recalls):
         words = pool[k * size:(k + 1) * size]
         if len(words) < 5:
@@ -784,14 +934,15 @@ def compile_draft(d: Draft, drafts: dict[int, Draft]) -> str:
         short = sorted(short, key=len)[:2]
         L.title = L.title or f"Вспоминаем · {short[0]} · {short[1]}"
         L.goal = L.goal or "вспомнить слова прошлых тем и вписать их без подсказки"
-    if len(pool) > size * len(recalls):
-        print(f"  слов прошлых тем вне «Вспоминаем»: {len(pool) - size * len(recalls)} из {len(pool)} — нужно уроков: {-(-len(pool) // size)}")
+    if left > 0:
+        print(f"  слов прошлых тем вне «Вспоминаем»: {left} из {left + len(pool)} — нужно уроков: {-(-(left + len(pool)) // size)}")
     for L in d.lessons:
         if L.kind == "listen":
             d.train_listen(L)
+    least = 180 if u["level"] == "B1" else 400
     longest = max((len(re.findall(r"\w+", b["reading"]["text"])) for L in d.lessons for b in L.blocks if isinstance(b, dict) and "reading" in b), default=0)
-    if longest < 180:
-        print(f"  в теме нет текста от 180 слов: самый длинный — {longest}")
+    if longest < least:
+        print(f"  в теме нет текста от {least} слов: самый длинный — {longest}")
     out = [f"id: {u['id']}", f"number: {u['number']}", f"level: {u['level']}", f"title: {q(u['title'])}", "goals:"]
     out += [f"  - {q(g)}" for g in d.goals]
     out += ["", *(f"# {ln}" for ln in d.note.strip().split("\n") if ln), f"# Карта экранов: docs/site_slide_maps/{u['number']}_{u['id']}.md", "lessons:"]
@@ -822,7 +973,7 @@ def compile_draft(d: Draft, drafts: dict[int, Draft]) -> str:
             if k in ("forms", "allow", "unlocks"):
                 head[k] = list(dict.fromkeys(v))
         if L.cards:
-            head["vocab"] = [c.yaml() for c in L.cards]
+            head["vocab"] = [c.yaml(known_verbs) for c in L.cards]
         head["blocks"] = L.blocks
         if L.quiz:
             head["quiz"] = L.quiz
@@ -842,6 +993,7 @@ def write_skills(d: Draft):
     text = path.read_text(encoding="utf-8")
     mark = f"# Тема {d.unit['number']} — "
     text = re.sub(rf"\n{re.escape(mark)}[^\n]*\n(?:[^\n#][^\n]*\n)*", "\n", text).rstrip() + "\n"
+    text = re.sub(r"\n{3,}", "\n\n", text)      # пустые строки, оставшиеся от вынутого блока
     taken = set(re.findall(r"^(\w+):", text, re.M))
     if clash := [t for t, *_ in d.skills if t in taken]:
         raise SystemExit(f"навыки уже есть в skills.yaml у другой темы: {', '.join(clash)} — выберите другие имена")
@@ -856,23 +1008,23 @@ def write_skills(d: Draft):
 
 
 def write_coverage(d: Draft):
-    """Какая запись справочника B1 в каком уроке. План — таблица темы в docs/b1_vocab_map.md; расхождение печатаем."""
-    n = d.unit["number"]
-    section = re.search(rf"^## {n} .*?(?=^## |\Z)", (ROOT / "docs" / "b1_vocab_map.md").read_text(encoding="utf-8"), re.S | re.M)
-    plan = {int(x) for x in re.findall(r"^\| (\d+) \|", section.group(0), re.M)} if section else set()
+    """Какая запись справочника в каком уроке. План — таблица темы в docs/b1_vocab_map.md (b2_…); расхождение печатаем."""
+    n, level = d.unit["number"], d.unit["level"].lower()
+    section = re.search(rf"^## {n} .*?(?=^## |\Z)", (ROOT / "docs" / f"{level}_vocab_map.md").read_text(encoding="utf-8"), re.S | re.M)
+    plan = {entry(x) for x in re.findall(r"^\| (Д?\d+) \|", section.group(0), re.M)} if section else set()
     got = {num: L.id for L in d.lessons for c in L.cards for num in c.nums} | dict(d.rules)
     ids = {L.id for L in d.lessons}
     for num, lesson in d.rules:
         if lesson not in ids:
             sys.exit(f"@rule: нет урока {lesson}")
     if plan - set(got):
-        print("  НЕ ВВЕДЕНЫ записи справочника:", sorted(plan - set(got)))
+        print("  НЕ ВВЕДЕНЫ записи справочника:", sorted(plan - set(got), key=order))
     if set(got) - plan:
-        print("  записи не из плана темы:", sorted(set(got) - plan))
-    path = ROOT / "docs" / "b1_vocab_coverage.json"
+        print("  записи не из плана темы:", sorted(set(got) - plan, key=order))
+    path = ROOT / "docs" / f"{level}_vocab_coverage.json"
     data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-    data[d.unit["id"]] = {str(k): got[k] for k in sorted(got)}
-    path.write_text("{\n" + ",\n".join(f"  {q(k)}: {json.dumps(v)}" for k, v in data.items()) + "\n}\n", encoding="utf-8")
+    data[d.unit["id"]] = {str(k): got[k] for k in sorted(got, key=order)}
+    path.write_text("{\n" + ",\n".join(f"  {q(k)}: {json.dumps(v, ensure_ascii=False)}" for k, v in data.items()) + "\n}\n", encoding="utf-8")
 
 
 def main():
@@ -890,7 +1042,7 @@ def main():
     target = SITE / "units" / f"{d.unit['number']}_{d.unit['id']}.yaml"
     target.write_text(text, encoding="utf-8")
     write_skills(d)
-    if d.unit["level"] == "B1":
+    if d.unit["level"] in ("B1", "B2"):
         write_coverage(d)
     print(f"{target.relative_to(ROOT)}: уроков {len(d.lessons)}, слов {sum(len(L.cards) for L in d.lessons)}")
 

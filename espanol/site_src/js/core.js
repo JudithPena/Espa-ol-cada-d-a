@@ -26,14 +26,21 @@ const fresh = () => ({ schema: 3, resetAt: 0, done: {}, ver: {}, skills: {}, ctl
 // Запись без schema — прежний формат (объекты), читается как есть. Поле, которого нет в массиве, хранится объектом.
 const dn = s => s ? dayNum(s) : 0, nd = n => n ? numDay(n) : "";
 const fits = (o, keys) => o && typeof o === "object" && !Array.isArray(o) && Object.keys(o).every(k => keys.includes(k));
+// Хеши последних заданий навыка (seen: число до 2^32 в base36) — одной строкой, по 6 знаков Z64 на хеш: навыков сотни,
+// и кавычки с запятыми занимали треть. Прежняя страница видит такую строку одним незнакомым хешем и возвращает её как есть,
+// поэтому рядом со строкой могут стоять отдельные хеши. Что на хеш не похоже (старые ключи заданий), не склеивается.
+const packSeen = list => list.length > 1 && list.every(h => /^[1-9a-z][0-9a-z]{0,6}$/.test(h) && parseInt(h, 36) < 2 ** 32)
+  ? [list.map(h => { let n = parseInt(h, 36), out = ""; for (let i = 0; i < 6; i++) { out += Z64[n % 64]; n = Math.floor(n / 64); } return out; }).join("")] : list;
+const unpackSeen = list => list.flatMap(h => typeof h === "string" && /^([\w-]{6}){2,}$/.test(h)
+  ? h.match(/.{6}/g).map(x => [...x].reduceRight((n, c) => n * 64 + Z64.indexOf(c), 0).toString(36)) : [h]);
 const packs = {
   done: [["stars", "acc", "at", "joined", "placement"], o => [o.stars || 0, o.acc || 0, dn(o.at), ...(o.placement ? [2] : o.joined ? [1] : [])],
          a => ({ stars: a[0], acc: a[1], at: nd(a[2]), ...(a[3] === 2 ? { placement: true } : a[3] ? { joined: true } : {}) })],
   ver: [["v", "stars", "acc", "at", "noaudio"], o => [o.v || 0, o.stars || 0, o.acc || 0, dn(o.at), ...(o.noaudio ? [o.noaudio] : [])],
         a => ({ v: a[0], stars: a[1], acc: a[2], at: nd(a[3]), ...(a[4] ? { noaudio: a[4] } : {}) })],
   words: [["s", "due", "t"], o => [o.s || 0, o.due || 0, ...(o.t ? [o.t] : [])], a => ({ s: a[0], due: a[1], ...(a[2] ? { t: a[2] } : {}) })],
-  skills: [["s", "due", "ok", "err", "n", "last", "seen"], o => [o.s || 0, o.due || 0, o.ok || 0, o.err || 0, o.n || 0, dn(o.last), ...(o.seen || [])],
-           a => ({ s: a[0], due: a[1], ok: a[2], err: a[3], n: a[4], ...(a[5] ? { last: nd(a[5]) } : {}), seen: a.slice(6) })],
+  skills: [["s", "due", "ok", "err", "n", "last", "seen"], o => [o.s || 0, o.due || 0, o.ok || 0, o.err || 0, o.n || 0, dn(o.last), ...packSeen(o.seen || [])],
+           a => ({ s: a[0], due: a[1], ok: a[2], err: a[3], n: a[4], ...(a[5] ? { last: nd(a[5]) } : {}), seen: unpackSeen(a.slice(6)) })],
 };
 // Версия урока, у которой звёзды, точность и дата те же, что у прохождения (обычный случай), — одним числом v.
 const sameRun = (o, d) => d && fits(o, ["v", "stars", "acc", "at"]) && o.stars === d.stars && o.acc === d.acc && o.at === d.at && Number.isInteger(o.v);
@@ -362,7 +369,7 @@ const nowMin = () => Math.floor(Date.now() / 6e4);
 // Голос телефона — только запасной и только если в телефоне есть испанский голос: иначе он читает
 // испанский русским голосом, и лучше промолчать.
 const AUDIO = COURSE.audio || {};
-const HAS_AUDIO = Object.keys(AUDIO).length > 0 || LESSONS.some(lesson => lesson.recordedAudio);
+const HAS_AUDIO = Object.keys(AUDIO).length > 0 || !!COURSE.resources?.recorded || LESSONS.some(lesson => lesson.recordedAudio);
 const SPEECH = "speechSynthesis" in window;
 const TTS = { ok: HAS_AUDIO || SPEECH, voice: null };
 const clean = t => String(t ?? "").replace(/\s+/g, " ").trim();

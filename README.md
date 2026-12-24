@@ -210,4 +210,5 @@ state/state.json    прогресс публикации
 tests/              тесты: pytest (бот на Cloudflare — node --test bot/test/*.test.js)
 ```
 
-Тесты: `pip install pytest && pytest -q`. Проверка курса и тесты запускаются в GitHub Actions при каждом пуше.
+Тесты: `pip install pytest && pytest -q`. Проверка курса и тесты запускаются в GitHub Actions при каждом пуше
+(проверки грамматики в браузере — только при её изменениях и раз в сутки, см. `tools/ci_plan.py`).

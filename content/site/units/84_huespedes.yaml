@@ -1,0 +1,3724 @@
+id: huespedes
+number: 84
+level: B2
+title: "Es un listo"
+goals:
+  - "описать характер человека точно и с юмором"
+  - "различать _es listo_ и _es un listo_, _hace frío_ и _hace un frío…_"
+  - "помирить двух людей, которые не выносят друг друга"
+
+# План B2, тема 84: прилагательное и существительное с артиклем (B2-18), сравнения (B2-26). 31 июля — 2 августа: тетрадь Пилар с прозвищами гостей забыли на видном месте. Грубые слова — только узнавать, рядом нейтральная замена.
+# Карта экранов: docs/site_slide_maps/84_huespedes.md
+lessons:
+  - id: cuaderno
+    kind: dialogue
+    title: "Huéspedes. No tocar"
+    goal: "понять, куда пропала зелёная тетрадь и кто её читает вслух"
+    version: 2
+    allow: ["huésped", "huéspedes", gracia, terapia, datos, amor, tesoro, la, "bañera", "bañeras", en, voz, alta, era, es, fuera, ser, entrometas, entrometerse, "entrometió", hace, hacerse, hizo]
+    vocab:
+      - "🌵 arisco [ари́ско] — колючий, нелюдимый {forms: [arisca, ariscos, ariscas]} :: Es un hombre arisco. — Он человек колючий."
+      - "🤝 ser buena gente [сэр буэ́на хэ́нтэ] — быть хорошим человеком {forms: [es buena gente, son buena gente, era buena gente, era, erais, eran, eras, eres, es, fue, fueron, fui, fuimos, fuiste, fuisteis, sería, seríais, seríamos, serían, serías, sido, siendo, sois, somos, son, soy, éramos], reg: разговорное, note: \"_Gente_ не меняется: _sois buena gente_.\"} :: Tu primo es buena gente. — Твой двоюродный брат — хороший человек."
+      - "☀️ ser un sol [сэр ун соль] — быть золотым человеком {forms: [es un sol, eres un sol, son un sol, sois un sol, era, erais, eran, eras, eres, es, fue, fueron, fui, fuimos, fuiste, fuisteis, sería, seríais, seríamos, serían, serías, sido, siendo, sois, somos, son, soy, éramos], reg: разговорное} :: Gracias, eres un sol. — Спасибо, ты золото."
+      - "👃 entrometerse en [энтромэтэ́рсэ эн] — вмешиваться, совать нос {forms: [entrometas, entrometió en, entromete, entrometido, entrometerme, entrometa, entrometan, entromete, entrometed, entrometemos, entrometen, entrometería, entrometeríais, entrometeríamos, entrometerían, entrometerías, entrometes, entrometido, entrometiendo, entrometieron, entrometimos, entrometiste, entrometisteis, entrometió, entrometo, entrometéis, entrometí, entrometía, entrometíais, entrometíamos, entrometían, entrometías]} :: No te entrometas en mi vida. — Не вмешивайся в мою жизнь."
+      - "🤡 hacerse el gracioso [аθэ́рсэ эль граθьо́со] — строить из себя остряка {forms: [hizo el gracioso, hagas el gracioso, hace el gracioso, hacerse la graciosa, haciéndose el gracioso, hace, haced, hacemos, hacen, haces, haciendo, hacéis, hacía, hacíais, hacíamos, hacían, hacías, haga, hagan, hago, haría, haríais, haríamos, harían, harías, haz, hecho, hice, hicieron, hicimos, hiciste, hicisteis, hizo]} :: No te hagas el gracioso. — Не строй из себя остряка."
+    blocks:
+      - "Viernes, 31 de julio, las ocho y cinco. Pilar mira debajo del teléfono, detrás del teléfono y, por primera vez en su vida, dentro del teléfono."
+      - table:
+          title: "Antes de escuchar"
+          rows:
+            - ["la bañera", "ванна"]
+            - ["en voz alta", "вслух"]
+      - dialogue:
+          id: cuaderno_84
+          hidden: true
+          lines:
+            - "Pilar: ¿Ha visto usted un cuaderno verde? | Вы не видели зелёную тетрадь?"
+            - "Ignacio: ¿El de los huéspedes? | Ту, что про постояльцев?"
+            - "Pilar: ¿Y cómo sabe usted de qué es? | А откуда вы знаете, про что она?"
+            - "Ignacio: Lo pone fuera. «Huéspedes. No tocar». | На обложке написано. «Постояльцы. Не трогать»."
+            - "Pilar: ¿Dónde está? | Где она?"
+            - "Ignacio: En el comedor. La de la 17 lo está leyendo en voz alta. | В столовой. Дама из семнадцатого читает её вслух."
+            - "Pilar: Esa es buena gente. ¿Qué página? | Она хороший человек. Какая страница?"
+            - "Ignacio: «El de la 11, más arisco que un gato en la bañera». | «Который из одиннадцатого — нелюдимый, как кот в ванне»."
+            - "Pilar: ¿Y el de la 11 qué hace? | А он что?"
+            - "Ignacio: Reírse. Es la primera vez. | Смеётся. Впервые."
+            - "Pilar: ¿Y usted, por qué no está arriba? | А вы почему не наверху?"
+            - "Ignacio: Busco mi página. | Ищу свою страницу."
+            - "Pilar: Usted no es huésped. | Вы не постоялец."
+            - "Ignacio: ¿Pero tengo? | Но она есть?"
+            - "Pilar: La primera. | Первая."
+      - choose:
+          title: "¿Qué has entendido?"
+          source: cuaderno_84
+          items:
+            - q: "¿Qué ha perdido Pilar?"
+              options: "Un cuaderno donde describe a los huéspedes. | La llave de la 17. | El teléfono."
+              explain: "«Huéspedes. No tocar»."
+            - q: "¿Se enfada el de la 11?"
+              options: "No: le hace gracia. | Sí: grita. | No se entera."
+              explain: "Se ríe por primera vez."
+            - q: "¿Qué le interesa de verdad a Ignacio?"
+              options: "Saber si Pilar ha escrito sobre él. | Desayunar. | Devolver el cuaderno."
+              explain: "«Busco mi página»."
+      - learn: [arisco, "ser buena gente", "ser un sol", "entrometerse en", "hacerse el gracioso"]
+      - match:
+          title: "Relaciona las parejas"
+          free: true
+          rule: none
+          pairs:
+            - "arisco — колючий, нелюдимый"
+            - "ser buena gente — быть хорошим человеком"
+            - "ser un sol — быть золотым человеком"
+            - "entrometerse en — вмешиваться, совать нос"
+            - "hacerse el gracioso — строить из себя остряка"
+      - write:
+          title: "Escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - q: "Он был такой нелюдимый, что здоровался точкой. Era tan ___ que saludaba con un punto final."
+              a: arisco
+              format: "una palabra"
+              explain: "Era tan arisco que saludaba con un punto final. — Он был такой нелюдимый, что здоровался точкой."
+            - q: "Он влез в ссору супругов, и теперь к психологу они ходят втроём. Se ___ una discusión de pareja y ahora los tres van a terapia."
+              a: "entrometió en"
+              format: "2 palabras"
+              explain: "Se entrometió en una discusión de pareja y ahora los tres van a terapia. — Он влез в ссору супругов, и теперь к психологу они ходят втроём."
+      - choose:
+          title: "¿Qué palabra falta?"
+          free: true
+          rule: none
+          items:
+            - q: "El perro ___; del dueño no tengo datos. — Пёс — душевный человек, о хозяине сведений не имею."
+              options: "es buena gente | entrometió en | es un sol"
+              explain: "ser buena gente — быть хорошим человеком."
+            - q: "Mi vecina ___: sale tarde y se pone roja. — Моя соседка — солнышко: встаёт поздно и краснеет."
+              options: "es un sol | hizo el gracioso | es buena gente"
+              explain: "ser un sol — быть золотым человеком."
+            - q: "Se ___ en la aduana y conoció bien la aduana. — На таможне он решил поострить — и хорошо изучил таможню."
+              options: "hizo el gracioso | es un sol | entrometió en"
+              explain: "hacerse el gracioso — строить из себя остряка."
+      - build:
+          title: "Ordena la frase"
+          free: true
+          rule: none
+          items:
+            - es: "Tu primo es buena gente."
+              ru: "Твой двоюродный брат — хороший человек."
+            - es: "No te entrometas en mi vida."
+              ru: "Не вмешивайся в мою жизнь."
+      - choose:
+          title: "Escucha y elige"
+          free: true
+          rule: none
+          items:
+            - say: "Era tan arisco que saludaba con un punto final."
+              options: "Он был такой нелюдимый, что здоровался точкой. | Он здоровался, но никто не отвечал. | Он ставил точку и уходил не прощаясь."
+              explain: "Era tan arisco que saludaba con un punto final. — Он был такой нелюдимый, что здоровался точкой."
+              noaudio:
+                q: "¿Qué significa «Era tan arisco que saludaba con un punto final»?"
+                options: "Он был такой нелюдимый, что здоровался точкой. | Он здоровался, но никто не отвечал. | Он ставил точку и уходил не прощаясь."
+            - say: "Se entrometió en una discusión de pareja y ahora los tres van a terapia."
+              options: "Он влез в ссору супругов, и теперь к психологу они ходят втроём. | Супруги помирились и ушли без него. | Они втроём обсуждали отпуск."
+              explain: "Se entrometió en una discusión de pareja y ahora los tres van a terapia. — Он влез в ссору супругов, и теперь к психологу они ходят втроём."
+              noaudio:
+                q: "¿Qué significa «Se entrometió en una discusión de pareja y ahora los tres van a terapia»?"
+                options: "Он влез в ссору супругов, и теперь к психологу они ходят втроём. | Супруги помирились и ушли без него. | Они втроём обсуждали отпуск."
+      - write:
+          title: "Con lo que sabes"
+          free: true
+          skill: genio_b2
+          rule: none
+          format: "una palabra"
+          items:
+            - q: "Me ha traído sopa y no ha preguntado nada. Es un ___."
+              a: "sol | ángel | cielo | encanto | amor | tesoro"
+              explain: "Ser un sol: ser muy buena persona."
+            - q: "Es muy buena ___: te deja el coche y encima con gasolina."
+              a: "gente | persona | amiga"
+              explain: "Ser buena gente."
+      - recap:
+          phrase: "¿Pero tengo?"
+
+  - id: es_un_listo
+    kind: grammar
+    title: "Con «un» o sin «un»"
+    goal: "услышать, где хвалят, а где ворчат"
+    version: 2
+    allow:
+      - "huésped"
+      - "huéspedes"
+      - terca
+      - gracia
+      - la
+      - "crítica"
+      - "críticas"
+      - el
+      - elogio
+      - elogios
+      - mantequilla
+      - mantequillas
+      - terco
+      - aguantar
+      - "cuñado"
+      - "cuñados"
+      - en
+      - era
+      - es
+      - sea
+      - ser
+      - son
+      - hace
+      - aguanta
+    blocks:
+      - "El señor de la 16 desayuna dos veces, con dos camisas distintas. Pilar escribió: «Es listo». Lo pensó mejor y añadió una palabra de dos letras."
+      - table:
+          title: "Palabras de la lección"
+          rows:
+            - ["la crítica", "упрёк, критика"]
+            - ["el elogio", "похвала"]
+            - ["la mantequilla", "сливочное масло"]
+            - [terco, "упрямый"]
+            - [aguantar, "терпеть"]
+            - ["el cuñado", "шурин, зять, деверь"]
+      - compare:
+          id: listo_un_listo
+          title: "Una palabra de dos letras"
+          slide: new
+          cards:
+            - head: "sin «un»"
+              say: false
+              label: "¿cómo es?"
+              tone: blue
+              ex: ["Marta **es lista**. — Марта умная.", "El pan **es fresco**. — Хлеб свежий.", "El chiste **es gracioso**. — Шутка смешная."]
+            - head: "con «un»"
+              say: false
+              label: "¿qué clase de persona es?"
+              tone: sun
+              ex:
+                - "Ese **es un listo**. — Этот тот ещё хитрец."
+                - "Tu primo **es un fresco**. — Твой кузен — нахал."
+                - "Vaya, **es un gracioso**. — Ишь, остряк нашёлся."
+      - more:
+          title: "По-русски"
+          text: "Без артикля — признак. С артиклем прилагательное становится «ярлыком»: _es un…_ — кто он такой. Обычно это упрёк: _un listo_ — кто пользуется другими, _un fresco_ — нахал."
+      - table:
+          id: estar_ser_un
+          slide: new
+          title: "Tres maneras de estar loco"
+          rows:
+            - ["hoy, ahora", "**Está loca**: ha pintado al perro."]
+            - ["siempre, en serio", "**Está loca** de verdad. (médico)"]
+            - ["es así, me gusta o no", "**Es una loca** de los gatos."]
+            - ["de elogio", "**Es una santa**. **Es un artista**."]
+            - ["de crítica", "**Es un pesado**. **Es una terca**. **Es un desastre**."]
+      - more:
+          title: "По-русски"
+          text: "_Está loca_ — «с ума сошла» (сегодня или по-настоящему болеет), _es una loca de…_ — «помешана на…». Похвала тоже бывает с _un_: _es una santa, es un artista_. _Es un desastre_ — «ходячая катастрофа»."
+      - choose:
+          title: "Elige lo que falta"
+          skill: es_un_b2
+          rule: listo_un_listo
+          items:
+            - q: "Saca un billete de quinientos para no pagar nunca. Es ___ que vive de sus amigos."
+              options: "un listo | listo | muy listo"
+              explain: "Se aprovecha de los demás: un listo."
+            - q: "Mi hija ___: con cuatro años lee los contratos."
+              options: "es lista | es una lista | está lista"
+              explain: "Elogio sin «un»: es lista."
+            - q: "Este pescado ___: todavía está sorprendido."
+              options: "es fresco | es un fresco | está un fresco"
+              explain: "Un pescado no tiene cara dura: es fresco."
+            - q: "Me pidió la bici y me cobró la vuelta. Es ___ que no conoce la vergüenza."
+              options: "un fresco | fresco | muy fresco"
+              explain: "Una persona con mucha cara: un fresco."
+      - choose:
+          title: "¿Elogio o crítica?"
+          skill: es_un_b2
+          rule: estar_ser_un
+          items:
+            - q: "«Tu abuela es una santa»."
+              options: "Elogio | Crítica | Un dato de la iglesia"
+              explain: "Es buenísima y tiene paciencia."
+            - q: "«Ya llegó el gracioso»."
+              options: "Crítica | Elogio | Una invitación"
+              explain: "No hace gracia a nadie."
+            - q: "«Con la plancha es un artista»."
+              options: "Elogio | Crítica | Un trabajo en el teatro"
+              explain: "Lo hace muy bien."
+      - write:
+          title: "¿Lleva «un» o «una»?"
+          skill: es_un_b2
+          rule: listo_un_listo
+          format: "escribe un, una o nada"
+          items:
+            - q: "No le prestes nada: es ___ fresco y nunca devuelve los libros."
+              a: un
+              explain: "Una persona con cara: un fresco."
+            - q: "Me encanta tu tía. Es ___ santa: aguanta a mi tío."
+              a: una
+              explain: "Elogio con artículo: una santa."
+            - q: "Se ha dejado el horno encendido y las llaves dentro del horno. Es ___ desastre."
+              a: un
+              explain: "Un desastre, también para ella."
+            - q: "Es ___ muy listo, pero no lo sabe nadie: ni él."
+              a: nada
+              explain: "Con «muy», sin artículo: es muy listo."
+      - write:
+          title: "Termina la frase"
+          skill: es_un_b2
+          rule: estar_ser_un
+          format: "una palabra"
+          items:
+            - q: "Llama ocho veces al día para preguntar si molesta. Es un ___. (pesar)"
+              a: pesado
+              explain: "Es un pesado."
+            - q: "Hoy mi jefa ___ loca: ha regalado vacaciones. (ser o estar)"
+              a: "está"
+              explain: "Hoy, ahora: está loca."
+      - build:
+          title: "Ordena la frase"
+          skill: es_un_b2
+          rule: listo_un_listo
+          items:
+            - es: "No es que sea listo, es que es un listo."
+              ru: "Он не то чтобы умный — он хитрый."
+              extra: [una]
+            - es: "Mi vecino es un pesado, pero cocina de maravilla."
+              ru: "Мой сосед — зануда, но готовит чудесно."
+              alt: ["Mi vecino cocina de maravilla, pero es un pesado."]
+              extra: ["está"]
+      - choose:
+          title: "Escucha y elige la traducción"
+          skill: es_un_b2
+          rule: estar_ser_un
+          items:
+            - say: "Es una loca de los trenes, no de la velocidad."
+              options: "Она помешана на поездах, а не на скорости. | Она сошла с ума в поезде. | Она боится скорых поездов."
+              explain: "Es una loca de los trenes, no de la velocidad. — Она помешана на поездах, а не на скорости."
+              noaudio:
+                q: "¿Qué significa «Es una loca de los trenes, no de la velocidad»?"
+                options: "Она помешана на поездах, а не на скорости. | Она сошла с ума в поезде. | Она боится скорых поездов."
+            - say: "¡Qué fresco es tu hermano, se ha comido mi postre!"
+              options: "Ну и нахал твой брат, съел мой десерт! | Твой брат принёс свежий десерт. | Твоему брату холодно от десерта."
+              explain: "¡Qué fresco es tu hermano, se ha comido mi postre! — Ну и нахал твой брат, съел мой десерт!"
+              noaudio:
+                q: "¿Qué significa «¡Qué fresco es tu hermano, se ha comido mi postre!»?"
+                options: "Ну и нахал твой брат, съел мой десерт! | Твой брат принёс свежий десерт. | Твоему брату холодно от десерта."
+      - compose:
+          title: "Tres personas que conoces"
+          skill: es_un_b2
+          rule: none
+          items:
+            - q: "Escribe de tres personas (reales o inventadas): una es lista, otra es «un listo» y la tercera es una santa. ¿Por qué?"
+              format: "30–70 palabras"
+              words: [20, 105]
+              sentences: 3
+              checks:
+                - label: "lista, sin «un»"
+                  re: "\\b(es|son|era) (muy )?list[oa]\\b"
+                - label: "un listo, con «un»"
+                  re: "\\b(un|una) list[oa]\\b"
+                - label: "una santa o un santo"
+                  re: "\\b(un|una) sant[oa]\\b"
+                - label: "por qué"
+                  re: "\\b(porque|siempre|nunca|cuando|como|si|cada|por eso|ayer|un dia)\\b"
+              sample: "Mi sobrina es lista: aprendió a leer con el menú de un restaurante. Mi cuñado es un listo, porque siempre va al baño cuando llega la cuenta. Y mi hermana es una santa: se casó con él y todavía le guarda el postre."
+              sample_ru: "Моя племянница умная: читать она научилась по ресторанному меню. Мой зять — хитрец: всегда уходит в туалет, когда приносят счёт. А моя сестра — святая: она за него вышла и до сих пор оставляет ему десерт."
+      - recap:
+          phrase: "Una palabra de dos letras."
+
+  - id: vocab_dificil
+    kind: vocab
+    title: "Aquí silba el viento"
+    goal: "описать трудного человека, не повышая голоса"
+    version: 2
+    allow: [comentario, "conversación", puntos, "Teruel", "Messi", silbar, el, hueso, huesos, la, bandeja, bandejas, en, era, eres, es, fue, son, hecho, silba, silbado]
+    vocab:
+      - "👑 la prepotencia [прэпотэ́нθья] — высокомерие, надменность {forms: [prepotente, prepotentes], note: \"Прилагательное — _prepotente_.\"} :: No soporto su prepotencia. — Не выношу его высокомерия."
+      - "🧱 borde [бо́рдэ] — грубый, резкий {forms: [bordes], reg: разговорное, note: \"Нейтрально — _antipático, desagradable_.\"} :: No seas borde. — Не груби."
+      - "🔪 cortante [корта́нтэ] — резкий, отрывистый (о тоне) {forms: [cortantes]} :: Me contestó en un tono cortante. — Он ответил мне резким тоном."
+      - "🌋 irritable [иррита́бле] — раздражительный {forms: [irritables]} :: Está muy irritable. — Он очень раздражительный."
+      - "😏 cínico [θи́нико] — циничный; циник {forms: [cínica, cínicos, cínicas]} :: Es un comentario cínico. — Это циничное замечание."
+      - "🫅 dominante [домина́нтэ] — властный {forms: [dominantes]} :: Su madre es muy dominante. — Его мать очень властная."
+      - "🦚 fanfarrón [фанфарро́н] — хвастун, хвастливый {forms: [fanfarrona, fanfarrones]} :: No le hagas caso, es un fanfarrón. — Не слушай его, он хвастун."
+      - "🙅 impresentable [импрэсэнта́бле] — недостойный; человек, с которым стыдно показаться {forms: [impresentables], note: \"Сильное слово: в лицо так говорят только в ссоре.\"} :: Es un impresentable. — Он ведёт себя недостойно."
+    blocks:
+      - "Viernes, la una. Valeria entra en la cocina, deja la bandeja y cierra la puerta con mucho cuidado. Es mala señal."
+      - table:
+          title: "Antes de escuchar"
+          rows:
+            - [silbar, "свистеть"]
+            - ["el hueso", "кость"]
+            - ["la bandeja", "поднос"]
+      - dialogue:
+          id: dificil_84
+          lines:
+            - "Valeria: El de la 21 es un impresentable. | Который из двадцать первого — просто хам."
+            - "Martín: ¿Qué ha hecho? | Что он сделал?"
+            - "Valeria: Me ha silbado. Como a un perro. | Свистнул мне. Как собаке."
+            - "Martín: ¿Y tú? | А ты?"
+            - "Valeria: Cortante: «Aquí silba el viento. Las personas llaman». | Отрезала: «Здесь свистит ветер. А люди зовут»."
+            - "Martín: ¡Qué borde! | Резко ты!"
+            - "Valeria: Un pelín. ¿Y sabes qué ha hecho Pilar? | Чуточку. А знаешь, что сделала Пилар?"
+            - "Martín: ¿Hablar con él? | Поговорила с ним?"
+            - "Valeria: Ponerle un hueso. En un plato, con servilleta. | Подала ему кость. На тарелке, с салфеткой."
+            - "Martín: ¿Y él? | А он?"
+            - "Valeria: Ha pedido perdón. Y pan. | Извинился. И попросил хлеба."
+      - choose:
+          title: "¿Qué has entendido?"
+          source: dificil_84
+          items:
+            - q: "¿Qué ha hecho el de la 21?"
+              options: "Ha llamado a Valeria como a un animal. | Se ha llevado una bandeja. | Ha roto un plato."
+              explain: "«Me ha silbado»."
+            - q: "¿Cómo contesta Pilar?"
+              options: "Con un plato y sin palabras. | Con un grito. | Con una carta."
+              explain: "Un hueso, con servilleta."
+      - learn: ["la prepotencia", borde, cortante, irritable]
+      - match:
+          title: "Relaciona las parejas"
+          free: true
+          rule: none
+          pairs: ["la prepotencia — высокомерие, надменность", "borde — грубый, резкий", "cortante — резкий, отрывистый (о тоне)", "irritable — раздражительный"]
+      - choose:
+          title: "¿Qué palabra falta?"
+          free: true
+          rule: none
+          items:
+            - q: "La camarera era ___ con todos menos con el café. — Официантка грубила всем, кроме кофе."
+              options: "borde | cortante | irritable"
+              explain: "borde — грубый, резкий."
+      - write:
+          title: "Escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - q: "Его высокомерие входило в лифт, и больше никто не помещался. Su ___ entraba en el ascensor y ya no cabía nadie."
+              a: prepotencia
+              format: "una palabra"
+              explain: "Su prepotencia entraba en el ascensor y ya no cabía nadie. — Его высокомерие входило в лифт, и больше никто не помещался."
+            - q: "Она ответила так резко, что разговор пришлось зашивать. Fue tan ___ que la conversación necesitó puntos."
+              a: cortante
+              format: "una palabra"
+              explain: "Fue tan cortante que la conversación necesitó puntos. — Она ответила так резко, что разговор пришлось зашивать."
+            - q: "Без кофе он раздражительный, с кофе — раздражительный и быстрый. Sin café es ___; con café es irritable y rápido."
+              a: irritable
+              format: "una palabra"
+              explain: "Sin café es irritable; con café es irritable y rápido. — Без кофе он раздражительный, с кофе — раздражительный и быстрый."
+      - learn: ["cínico", dominante, "fanfarrón", impresentable]
+      - match:
+          title: "Relaciona las parejas"
+          free: true
+          rule: none
+          pairs:
+            - "cínico — циничный; циник"
+            - "dominante — властный"
+            - "fanfarrón — хвастун, хвастливый"
+            - "impresentable — недостойный; человек, с которым стыдно показаться"
+      - write:
+          title: "Escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - q: "Циник прислал цветы на собственные проводы. El ___ mandó flores a su propia despedida."
+              a: "cínico"
+              format: "una palabra"
+              explain: "El cínico mandó flores a su propia despedida. — Циник прислал цветы на собственные проводы."
+            - q: "Кот властного нрава уступал нам диван по воскресеньям. El gato, de carácter ___, nos dejó el sofá los domingos."
+              a: dominante
+              format: "una palabra"
+              explain: "El gato, de carácter dominante, nos dejó el sofá los domingos. — Кот властного нрава уступал нам диван по воскресеньям."
+            - q: "Хвастун рассказал, что плавал с акулами, а в Теруэле моря нет. El ___ contó que había nadado con tiburones, y en Teruel no hay mar."
+              a: "fanfarrón"
+              format: "una palabra"
+              explain: "El fanfarrón contó que había nadado con tiburones, y en Teruel no hay mar. — Хвастун рассказал, что плавал с акулами, а в Теруэле моря нет."
+      - choose:
+          title: "¿Qué palabra falta?"
+          free: true
+          rule: none
+          items:
+            - q: "Llegó tarde, borracho y con nuestra tarta empezada: un ___. — Он пришёл поздно, пьяный и с нашим начатым тортом: стыд и срам."
+              options: "impresentable | cínico | irritable"
+              explain: "impresentable — недостойный; человек, с которым стыдно показаться."
+      - choose:
+          title: "¿Cómo es?"
+          free: true
+          skill: genio_b2
+          rule: none
+          items:
+            - q: "Cuenta que le enseñó a jugar a Messi."
+              options: "Es un fanfarrón. | Es irritable. | Es cortante."
+              explain: "Cuenta cosas que no son verdad."
+            - q: "Decide qué cenamos, a qué hora y qué opinamos."
+              options: "Es dominante. | Es arisco. | Es cínico."
+              explain: "Manda siempre."
+            - q: "Le preguntas la hora y te dice: «Compra un reloj»."
+              options: "Es un borde. | Es un sol. | Es dominante."
+              explain: "Contesta mal sin motivo."
+      - write:
+          title: "Dilo mejor delante de un cliente"
+          free: true
+          skill: genio_b2
+          rule: none
+          format: "una palabra"
+          items:
+            - q: "«¡Qué borde eres!» → «Me ha parecido usted un poco ___». (el tono corta)"
+              a: cortante
+              explain: "Más suave y más elegante."
+            - q: "Hoy salta por todo. Está muy ___. (salta por nada)"
+              a: "irritable | nervioso | nerviosa | sensible"
+              explain: "Una persona irritable salta por nada."
+      - write:
+          title: "Escucha y escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - say: "Su prepotencia entraba en el ascensor y ya no cabía nadie."
+              q: "Su ___ entraba en el ascensor y ya no cabía nadie."
+              a: prepotencia
+              format: "una palabra"
+              noaudio:
+                q: "Его высокомерие входило в лифт, и больше никто не помещался. Su ___ entraba en el ascensor y ya no cabía nadie."
+                a: prepotencia
+                format: "una palabra"
+              explain: "Su prepotencia entraba en el ascensor y ya no cabía nadie. — Его высокомерие входило в лифт, и больше никто не помещался."
+            - say: "Sin café es irritable; con café es irritable y rápido."
+              q: "Sin café es ___; con café es irritable y rápido."
+              a: irritable
+              format: "una palabra"
+              noaudio:
+                q: "Без кофе он раздражительный, с кофе — раздражительный и быстрый. Sin café es ___; con café es irritable y rápido."
+                a: irritable
+                format: "una palabra"
+              explain: "Sin café es irritable; con café es irritable y rápido. — Без кофе он раздражительный, с кофе — раздражительный и быстрый."
+      - build:
+          title: "Ordena la frase"
+          free: true
+          rule: none
+          items:
+            - es: "Me contestó en un tono cortante."
+              ru: "Он ответил мне резким тоном."
+            - es: "Su madre es muy dominante."
+              ru: "Его мать очень властная."
+      - choose:
+          title: "Escucha y elige"
+          free: true
+          rule: none
+          items:
+            - say: "La camarera era borde con todos menos con el café."
+              options: "Официантка грубила всем, кроме кофе. | Официантка была любезна со всеми, кроме одного гостя. | Официантка пролила на всех кофе."
+              explain: "La camarera era borde con todos menos con el café. — Официантка грубила всем, кроме кофе."
+              noaudio:
+                q: "¿Qué significa «La camarera era borde con todos menos con el café»?"
+                options: "Официантка грубила всем, кроме кофе. | Официантка была любезна со всеми, кроме одного гостя. | Официантка пролила на всех кофе."
+            - say: "El fanfarrón contó que había nadado con tiburones, y en Teruel no hay mar."
+              options: "Хвастун рассказал, что плавал с акулами, а в Теруэле моря нет. | Хвастун боится акул и не ездит на море. | В Теруэле он видел акулу."
+              explain: "El fanfarrón contó que había nadado con tiburones, y en Teruel no hay mar. — Хвастун рассказал, что плавал с акулами, а в Теруэле моря нет."
+              noaudio:
+                q: "¿Qué significa «El fanfarrón contó que había nadado con tiburones, y en Teruel no hay mar»?"
+                options: "Хвастун рассказал, что плавал с акулами, а в Теруэле моря нет. | Хвастун боится акул и не ездит на море. | В Теруэле он видел акулу."
+      - recap:
+          phrase: "Y pan."
+
+  - id: vocab_bueno
+    kind: vocab
+    title: "La gorra de la 16"
+    goal: "похвалить человека точнее, чем словом «bueno»"
+    version: 2
+    allow:
+      - "huésped"
+      - "huéspedes"
+      - "confía"
+      - curado
+      - curar
+      - cables
+      - tambor
+      - motores
+      - "príncipe"
+      - el
+      - gallo
+      - gallos
+      - la
+      - "garantía"
+      - "garantías"
+      - gorra
+      - gorras
+      - mantequilla
+      - mantequillas
+      - veterinario
+      - veterinarios
+      - defecto
+      - defectos
+      - en
+      - era
+      - es
+      - fui
+      - ser
+      - son
+      - soy
+      - hace
+      - tener
+      - "tenía"
+      - tiene
+    vocab:
+      - "🫶 altruista [альтруи́ста] — альтруист, бескорыстный {forms: [altruistas], note: \"Форма одна: _un hombre altruista, una mujer altruista_.\"} :: Es una persona altruista. — Она альтруист."
+      - "🎁 desinteresado [дэсинтэрэса́до] — бескорыстный {forms: [desinteresada, desinteresados, desinteresadas]} :: Fue una ayuda desinteresada. — Это была бескорыстная помощь."
+      - "🐣 ingenuo [инхэ́нуо] — наивный {forms: [ingenua, ingenuos, ingenuas]} :: No seas ingenuo. — Не будь наивным."
+      - "🫣 miedoso [мьедо́со] — трусливый, пугливый {forms: [miedosa, miedosos, miedosas]} :: Mi perro es muy miedoso. — Моя собака очень пугливая."
+      - "🤞 ser legal [сэр лега́ль] — быть порядочным, надёжным {forms: [es legal, son legales, era legal, era, erais, eran, eras, eres, es, fue, fueron, fui, fuimos, fuiste, fuisteis, sería, seríais, seríamos, serían, serías, sido, siendo, sois, somos, son, soy, éramos], reg: разговорное, note: \"О документе и законе — «законный».\"} :: Confía en ella, es legal. — Доверься ей, она надёжная."
+      - "💡 tener muchas luces [тэнэ́р му́час лу́θэс] — хорошо соображать {forms: [tiene muchas luces, tenía muchas luces, tener pocas luces, tiene pocas luces, tendría, tendríais, tendríamos, tendrían, tendrías, tenemos, tengo, tenido, teniendo, tenéis, tenía, teníais, teníamos, tenían, tenías, tiene, tienen, tienes, tuve, tuvieron, tuvimos, tuviste, tuvisteis, tuvo], note: \"Чаще с _no_ или _pocas_: _tiene pocas luces_ — туговат.\"} :: No tiene muchas luces. — Он не слишком сообразителен."
+      - "🌱 tener buena mano con [тэнэ́р буэ́на ма́но кон] — уметь обращаться с {forms: [tiene buena mano con, tenía buena mano con, tienes buena mano con, tendría, tendríais, tendríamos, tendrían, tendrías, tenemos, tengo, tenido, teniendo, tenéis, tenía, teníais, teníamos, tenían, tenías, tiene, tienen, tienes, tuve, tuvieron, tuvimos, tuviste, tuvisteis, tuvo]} :: Tiene buena mano con los niños. — Он умеет ладить с детьми."
+      - "🐑 la oveja negra [обэ́ха нэ́гра] — паршивая овца, белая ворона {forms: [ovejas negras]} :: Soy la oveja negra de la familia. — Я в семье белая ворона."
+    blocks:
+      - "Viernes por la tarde. La señora de la 17 es enfermera jubilada. Vino a descansar. Nadie se lo permite, y ella tampoco."
+      - table:
+          title: "Antes de escuchar"
+          rows:
+            - ["el gallo", "петух"]
+            - ["la garantía", "залог"]
+            - ["la gorra", "кепка"]
+            - ["la mantequilla", "сливочное масло"]
+            - ["el veterinario", "ветеринар"]
+            - ["el defecto", "недостаток"]
+      - dialogue:
+          id: bueno_84
+          lines:
+            - "Daryna: ¿Sabe quién ha curado al gallo? | Знаете, кто вылечил петуха?"
+            - "Nuria: ¿El veterinario? | Ветеринар?"
+            - "Daryna: La de la 17. Y no ha querido cobrar nada. | Дама из семнадцатого. И денег не взяла."
+            - "Nuria: ¡Qué desinteresada! | Какая бескорыстная!"
+            - "Daryna: Tiene buena mano con los animales. Y con los niños: ha dormido a tres. | Она умеет обращаться с животными. И с детьми: троих уложила спать."
+            - "Nuria: ¿Y qué hace ahora? | А сейчас что делает?"
+            - "Daryna: Le ha prestado dinero al de la 16. | Одолжила денег тому, что из шестнадцатого."
+            - "Nuria: ¿A ese? ¡Pero qué ingenua! | Этому? До чего же наивная!"
+            - "Daryna: No tanto. Le ha pedido la gorra de garantía. | Не такая уж. Взяла в залог его кепку."
+            - "Nuria: ¿Y eso? | А зачем?"
+            - "Daryna: Dentro estaba nuestra mantequilla. | Внутри было наше масло."
+      - choose:
+          title: "¿Qué has entendido?"
+          source: bueno_84
+          items:
+            - q: "¿Cuánto ha cobrado la de la 17 por curar al gallo?"
+              options: "Nada. | Tres euros. | Una gorra."
+              explain: "«No ha querido cobrar nada»."
+            - q: "¿Es tonta la de la 17?"
+              options: "No: pidió algo a cambio del dinero. | Sí, mucho. | No se sabe."
+              explain: "Se quedó con la gorra, y con lo que había dentro."
+      - learn: [altruista, desinteresado, ingenuo, miedoso]
+      - match:
+          title: "Relaciona las parejas"
+          free: true
+          rule: none
+          pairs: ["altruista — альтруист, бескорыстный", "desinteresado — бескорыстный", "ingenuo — наивный", "miedoso — трусливый, пугливый"]
+      - write:
+          title: "Escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - q: "Он был таким альтруистом, что раздаривал даже свои недостатки. Era tan ___ que regalaba hasta sus defectos."
+              a: altruista
+              format: "una palabra"
+              explain: "Era tan altruista que regalaba hasta sus defectos. — Он был таким альтруистом, что раздаривал даже свои недостатки."
+            - q: "Он дал мне бескорыстный совет, а потом счёт. Me dio un consejo ___ y, luego, la factura."
+              a: desinteresado
+              format: "una palabra"
+              explain: "Me dio un consejo desinteresado y, luego, la factura. — Он дал мне бескорыстный совет, а потом счёт."
+            - q: "Я был так наивен, что дочитал условия до конца. Fui tan ___ que leí las condiciones hasta el final."
+              a: ingenuo
+              format: "una palabra"
+              explain: "Fui tan ingenuo que leí las condiciones hasta el final. — Я был так наивен, что дочитал условия до конца."
+            - q: "Привидение было трусливое: спало со светом. El fantasma era ___: dormía con la luz encendida."
+              a: miedoso
+              format: "una palabra"
+              explain: "El fantasma era miedoso: dormía con la luz encendida. — Привидение было трусливое: спало со светом."
+      - learn: ["ser legal", "tener muchas luces", "tener buena mano con", "la oveja negra"]
+      - match:
+          title: "Relaciona las parejas"
+          free: true
+          rule: none
+          pairs:
+            - "ser legal — быть порядочным, надёжным"
+            - "tener muchas luces — хорошо соображать"
+            - "tener buena mano con — уметь обращаться с"
+            - "la oveja negra — паршивая овца, белая ворона"
+      - write:
+          title: "Escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - q: "В семье адвокатов он был паршивой овцой: говорил правду. Era la ___ de una familia de abogados: decía la verdad."
+              a: "oveja negra"
+              format: "2 palabras"
+              explain: "Era la oveja negra de una familia de abogados: decía la verdad. — В семье адвокатов он был паршивой овцой: говорил правду."
+      - choose:
+          title: "¿Qué palabra falta?"
+          free: true
+          rule: none
+          items:
+            - q: "Tu primo ___: me devolvió el dinero y el paraguas de otro. — Твой кузен — порядочный: вернул мне деньги и чужой зонт."
+              options: "es legal | Tenía buena mano con | tenía muchas luces"
+              explain: "ser legal — быть порядочным, надёжным."
+            - q: "No ___, pero sabía cuál de los cables no tocar. — Соображал он не очень, но знал, какой провод не трогать."
+              options: "tenía muchas luces | Tenía buena mano con | es legal"
+              explain: "tener muchas luces — хорошо соображать."
+            - q: "___ las plantas y mala con los nombres: a todas las llamaba Carmen. — С цветами она ладила, а с именами нет: всех звала Кармен."
+              options: "Tenía buena mano con | tenía muchas luces | es legal"
+              explain: "tener buena mano con — уметь обращаться с."
+      - choose:
+          title: "¿Cómo es?"
+          free: true
+          skill: genio_b2
+          rule: none
+          items:
+            - q: "Todos en su casa son médicos. Él toca el tambor."
+              options: "Es la oveja negra. | Es miedoso. | Es dominante."
+              explain: "El distinto de la familia."
+            - q: "Encontró una cartera con mil euros y llamó al dueño."
+              options: "Es legal. | Es un listo. | Es irritable."
+              explain: "Es de confianza."
+            - q: "Se cree que el príncipe de internet le va a mandar un millón."
+              options: "Es ingenuo. | Es altruista. | Es cínico."
+              explain: "Se lo cree todo."
+      - write:
+          title: "La palabra exacta"
+          free: true
+          skill: genio_b2
+          rule: none
+          format: "una palabra"
+          items:
+            - q: "Tiene buena ___ con los motores: los mira y arrancan."
+              a: mano
+              explain: "Tener buena mano con…"
+            - q: "No tiene muchas ___, pero sí muchas ganas."
+              a: luces
+              explain: "Tener pocas luces."
+      - write:
+          title: "Escucha y escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - say: "Me dio un consejo desinteresado y, luego, la factura."
+              q: "Me dio un consejo ___ y, luego, la factura."
+              a: desinteresado
+              format: "una palabra"
+              noaudio:
+                q: "Он дал мне бескорыстный совет, а потом счёт. Me dio un consejo ___ y, luego, la factura."
+                a: desinteresado
+                format: "una palabra"
+              explain: "Me dio un consejo desinteresado y, luego, la factura. — Он дал мне бескорыстный совет, а потом счёт."
+            - say: "El fantasma era miedoso: dormía con la luz encendida."
+              q: "El fantasma era ___: dormía con la luz encendida."
+              a: miedoso
+              format: "una palabra"
+              noaudio:
+                q: "Привидение было трусливое: спало со светом. El fantasma era ___: dormía con la luz encendida."
+                a: miedoso
+                format: "una palabra"
+              explain: "El fantasma era miedoso: dormía con la luz encendida. — Привидение было трусливое: спало со светом."
+      - build:
+          title: "Ordena la frase"
+          free: true
+          rule: none
+          items:
+            - es: "Tiene buena mano con los niños."
+              ru: "Он умеет ладить с детьми."
+            - es: "Soy la oveja negra de la familia."
+              ru: "Я в семье белая ворона."
+      - choose:
+          title: "Escucha y elige"
+          free: true
+          rule: none
+          items:
+            - say: "Fui tan ingenuo que leí las condiciones hasta el final."
+              options: "Я был так наивен, что дочитал условия до конца. | Он не стал читать условия и подписал. | Условия были наивными, и он их исправил."
+              explain: "Fui tan ingenuo que leí las condiciones hasta el final. — Я был так наивен, что дочитал условия до конца."
+              noaudio:
+                q: "¿Qué significa «Fui tan ingenuo que leí las condiciones hasta el final»?"
+                options: "Я был так наивен, что дочитал условия до конца. | Он не стал читать условия и подписал. | Условия были наивными, и он их исправил."
+            - say: "Era la oveja negra de una familia de abogados: decía la verdad."
+              options: "В семье адвокатов он был паршивой овцой: говорил правду. | Все адвокаты в семье говорили правду. | Он пришёл к адвокату с чёрной овцой."
+              explain: "Era la oveja negra de una familia de abogados: decía la verdad. — В семье адвокатов он был паршивой овцой: говорил правду."
+              noaudio:
+                q: "¿Qué significa «Era la oveja negra de una familia de abogados: decía la verdad»?"
+                options: "В семье адвокатов он был паршивой овцой: говорил правду. | Все адвокаты в семье говорили правду. | Он пришёл к адвокату с чёрной овцой."
+      - recap:
+          phrase: "Dentro estaba nuestra mantequilla."
+
+  - id: escucha_uno
+    kind: practice
+    supplemental: true
+    title: "На слух · Характеры"
+    goal: "узнать на слух слова о характере, хорошем и трудном"
+    version: 2
+    allow:
+      - la
+      - en
+      - el
+      - cables
+      - defectos
+      - a
+      - de
+      - con
+      - hasta
+      - luces
+      - los
+      - factura
+      - "oído"
+      - dio
+      - hizo
+      - las
+      - "tenía"
+      - un
+      - su
+      - tarde
+      - oveja
+      - que
+      - gracioso
+      - final
+      - falta
+      - es
+      - era
+      - luz
+      - significa
+      - "dejó"
+      - seas
+      - "rápido"
+      - palabras
+      - "traducción"
+      - una
+      - consejo
+      - "sofá"
+      - se
+      - me
+      - bien
+      - fui
+      - elige
+      - frase
+      - "qué"
+      - sin
+      - fantasma
+      - encendida
+      - familia
+      - tarta
+    blocks:
+      - choose:
+          title: "Escucha y elige la traducción"
+          rule: none
+          items:
+            - say: "Se hizo el gracioso en la aduana y conoció bien la aduana."
+              options: "На таможне он решил поострить — и хорошо изучил таможню. | Кот властного нрава уступал нам диван по воскресеньям. | Соображал он не очень, но знал, какой провод не трогать."
+              explain: "Se hizo el gracioso en la aduana y conoció bien la aduana. — На таможне он решил поострить — и хорошо изучил таможню."
+              noaudio:
+                q: "¿Qué significa «Se hizo el gracioso en la aduana y conoció bien la aduana»?"
+                options: "На таможне он решил поострить — и хорошо изучил таможню. | Кот властного нрава уступал нам диван по воскресеньям. | Соображал он не очень, но знал, какой провод не трогать."
+            - say: "Llegó tarde, borracho y con nuestra tarta empezada: un impresentable."
+              options: "Он пришёл поздно, пьяный и с нашим начатым тортом: стыд и срам. | Без кофе он раздражительный, с кофе — раздражительный и быстрый. | Его высокомерие входило в лифт, и больше никто не помещался."
+              explain: "Llegó tarde, borracho y con nuestra tarta empezada: un impresentable. — Он пришёл поздно, пьяный и с нашим начатым тортом: стыд и срам."
+              noaudio:
+                q: "¿Qué significa «Llegó tarde, borracho y con nuestra tarta empezada: un impresentable»?"
+                options: "Он пришёл поздно, пьяный и с нашим начатым тортом: стыд и срам. | Без кофе он раздражительный, с кофе — раздражительный и быстрый. | Его высокомерие входило в лифт, и больше никто не помещался."
+      - write:
+          title: "Escucha y escribe la palabra que falta"
+          rule: none
+          items:
+            - say: "No tenía muchas luces, pero sabía cuál de los cables no tocar."
+              q: "No ___, pero sabía cuál de los cables no tocar."
+              a: "tenía muchas luces"
+              format: "3 palabras"
+              noaudio:
+                q: "Соображал он не очень, но знал, какой провод не трогать. No ___, pero sabía cuál de los cables no tocar."
+                a: "tenía muchas luces"
+                format: "3 palabras"
+              explain: "No tenía muchas luces, pero sabía cuál de los cables no tocar. — Соображал он не очень, но знал, какой провод не трогать."
+            - say: "Era la oveja negra de una familia de abogados: decía la verdad."
+              q: "Era la ___ de una familia de abogados: decía la verdad."
+              a: "oveja negra"
+              format: "2 palabras"
+              noaudio:
+                q: "В семье адвокатов он был паршивой овцой: говорил правду. Era la ___ de una familia de abogados: decía la verdad."
+                a: "oveja negra"
+                format: "2 palabras"
+              explain: "Era la oveja negra de una familia de abogados: decía la verdad. — В семье адвокатов он был паршивой овцой: говорил правду."
+      - choose:
+          title: "Escucha y elige la palabra"
+          rule: none
+          items:
+            - say: "Me dio un consejo desinteresado y, luego, la factura."
+              q: "¿Qué palabra has oído?"
+              options: "desinteresado | impresentable | oveja negra"
+              noaudio:
+                q: "Он дал мне бескорыстный совет, а потом счёт. Me dio un consejo ___ y, luego, la factura."
+                options: "desinteresado | impresentable | oveja negra"
+              explain: "Me dio un consejo desinteresado y, luego, la factura. — Он дал мне бескорыстный совет, а потом счёт."
+            - say: "Fui tan ingenuo que leí las condiciones hasta el final."
+              q: "¿Qué palabra has oído?"
+              options: "ingenuo | miedoso | dominante"
+              noaudio:
+                q: "Я был так наивен, что дочитал условия до конца. Fui tan ___ que leí las condiciones hasta el final."
+                options: "ingenuo | miedoso | dominante"
+              explain: "Fui tan ingenuo que leí las condiciones hasta el final. — Я был так наивен, что дочитал условия до конца."
+      - choose:
+          title: "Escucha y elige la traducción"
+          rule: none
+          items:
+            - say: "El fantasma era miedoso: dormía con la luz encendida."
+              options: "Привидение было трусливое: спало со светом. | Он дал мне бескорыстный совет, а потом счёт. | Кот властного нрава уступал нам диван по воскресеньям."
+              explain: "El fantasma era miedoso: dormía con la luz encendida. — Привидение было трусливое: спало со светом."
+              noaudio:
+                q: "¿Qué significa «El fantasma era miedoso: dormía con la luz encendida»?"
+                options: "Привидение было трусливое: спало со светом. | Он дал мне бескорыстный совет, а потом счёт. | Кот властного нрава уступал нам диван по воскресеньям."
+            - say: "El gato, de carácter dominante, nos dejó el sofá los domingos."
+              options: "Кот властного нрава уступал нам диван по воскресеньям. | На таможне он решил поострить — и хорошо изучил таможню. | Его высокомерие входило в лифт, и больше никто не помещался."
+              explain: "El gato, de carácter dominante, nos dejó el sofá los domingos. — Кот властного нрава уступал нам диван по воскресеньям."
+              noaudio:
+                q: "¿Qué significa «El gato, de carácter dominante, nos dejó el sofá los domingos»?"
+                options: "Кот властного нрава уступал нам диван по воскресеньям. | На таможне он решил поострить — и хорошо изучил таможню. | Его высокомерие входило в лифт, и больше никто не помещался."
+      - write:
+          title: "Escucha y escribe la palabra que falta"
+          rule: none
+          items:
+            - say: "Sin café es irritable; con café es irritable y rápido."
+              q: "Sin café es ___; con café es irritable y rápido."
+              a: irritable
+              format: "una palabra"
+              noaudio:
+                q: "Без кофе он раздражительный, с кофе — раздражительный и быстрый. Sin café es ___; con café es irritable y rápido."
+                a: irritable
+                format: "una palabra"
+              explain: "Sin café es irritable; con café es irritable y rápido. — Без кофе он раздражительный, с кофе — раздражительный и быстрый."
+            - say: "Era tan altruista que regalaba hasta sus defectos."
+              q: "Era tan ___ que regalaba hasta sus defectos."
+              a: altruista
+              format: "una palabra"
+              noaudio:
+                q: "Он был таким альтруистом, что раздаривал даже свои недостатки. Era tan ___ que regalaba hasta sus defectos."
+                a: altruista
+                format: "una palabra"
+              explain: "Era tan altruista que regalaba hasta sus defectos. — Он был таким альтруистом, что раздаривал даже свои недостатки."
+      - write:
+          title: "Escucha y escribe"
+          rule: none
+          format: "una frase en español"
+          items:
+            - say: "No seas ingenuo."
+              a: "No seas ingenuo"
+              explain: "No seas ingenuo. — Не будь наивным."
+              noaudio:
+                q: "Escribe en español: «Не будь наивным»."
+                a: "No seas ingenuo"
+            - say: "No soporto su prepotencia."
+              a: "No soporto su prepotencia"
+              explain: "No soporto su prepotencia. — Не выношу его высокомерия."
+              noaudio:
+                q: "Escribe en español: «Не выношу его высокомерия»."
+                a: "No soporto su prepotencia"
+
+  - id: hace_un_frio
+    kind: grammar
+    title: "Hace un frío…"
+    goal: "сказать «такой холод!» одним артиклем и поворчать на соседа"
+    version: 2
+    allow: [aprovechar, pelar, el, pijama, pijamas, la, intensidad, intensidades, en, voz, elogio, es, fue, sed, sido, hace, "hacía", hecho, tengo, "tenía", tienes, pela]
+    blocks:
+      - "En la montaña, en julio, de día hace calor y de noche hace un frío… Aquí Pilar no termina la frase. No hace falta."
+      - table:
+          title: "Palabras de la lección"
+          rows:
+            - [aprovechar, "воспользоваться"]
+            - [pelar, "чистить, снимать кожуру"]
+            - ["el pijama", "пижама"]
+            - ["la intensidad", "сила, степень"]
+      - table:
+          id: con_un
+          slide: new
+          title: "Una palabra que lo hace más fuerte"
+          rows:
+            - [normal, "Hace **frío**. Tengo **sueño**."]
+            - ["la voz se queda arriba", "¡Hace **un frío**…! ¡Tengo **un sueño**…!"]
+            - ["con adjetivo", "Hace **un frío horrible**."]
+            - ["con «que»", "Hace **un frío que pela**. Tengo **un sueño que me caigo**."]
+      - more:
+          title: "По-русски"
+          text: "_Hace frío_ — просто холодно, без артикля. Как только говорим, какой именно холод, нужен _un_: _un frío horrible, un frío que pela_. Можно и не договаривать: _¡hace un frío…!_ — «такой холод!»."
+      - table:
+          id: genero_un
+          slide: new
+          title: "¿Un o una?"
+          rows:
+            - [masculino, "un frío, un calor, un sueño, un miedo"]
+            - [femenino, "una sed, una prisa, una vergüenza"]
+            - ["femenino, pero con «un»", "**un** hambre tremend**a**"]
+      - more:
+          title: "По-русски"
+          text: "_Hambre_ женского рода, но из-за ударного _a_ берёт _un_: _un hambre tremenda_, как _el agua fría_."
+      - table:
+          id: el_pesado_de
+          slide: new
+          title: "El pesado del vecino"
+          rows:
+            - ["el, la + adjetivo + de + persona", "**el pesado del** vecino, **la loca de** mi tía"]
+            - ["el, la + muy + adjetivo", "**El muy listo** se fue sin pagar."]
+      - more:
+          title: "По-русски"
+          text: "«Этот зануда сосед», «моя сумасшедшая тётя» — так ворчат или любя, или всерьёз. _El muy listo_ — «этот умник»."
+      - choose:
+          title: "Elige lo que falta"
+          skill: un_frio_b2
+          rule: con_un
+          items:
+            - q: "Hoy no hace ___: deja el abrigo en casa."
+              options: "frío | un frío | el frío"
+              explain: "Solo el hecho, y con «no»: sin artículo."
+            - q: "Hace ___ horrible: el helado ya es sopa."
+              options: "un calor | calor | el calor"
+              explain: "Con adjetivo → un calor horrible."
+            - q: "Tengo ___ que me comería el menú."
+              options: "un hambre | hambre | la hambre"
+              explain: "Con «que» → un hambre que…"
+            - q: "¡Qué suerte tienes, nunca tienes ___!"
+              options: "miedo | un miedo | el miedo"
+              explain: "Sin adjetivo → miedo."
+      - write:
+          title: "¿Un, una o nada?"
+          skill: un_frio_b2
+          rule: genero_un
+          format: "escribe un, una o nada"
+          items:
+            - q: "Me bebí el agua de las flores: tenía ___ sed horrible."
+              a: una
+              explain: "La sed → una sed horrible."
+            - q: "Me dio ___ vergüenza que todavía me dura."
+              a: una
+              explain: "La vergüenza → una vergüenza que…"
+            - q: "No, gracias, no tengo ___ hambre: vengo de casa de mi madre."
+              a: nada
+              explain: "Sin adjetivo, sin «que»: no tengo hambre."
+            - q: "Llegó con ___ hambre tremenda y se fue con el mantel."
+              a: un
+              explain: "Lo normal es «un hambre», como «el agua»."
+      - choose:
+          title: "¿Quién se queja y de quién?"
+          skill: un_frio_b2
+          rule: el_pesado_de
+          items:
+            - q: "«El pesado de mi jefe me ha escrito a las once de la noche»."
+              options: "Me quejo de mi jefe. | Mi jefe se queja de mí. | Mi jefe pesa mucho."
+              explain: "El pesado de + persona."
+            - q: "«Le presté el coche, y el muy fresco me lo devolvió sin gasolina»."
+              options: "Me quejo del que se llevó el coche. | Hablo del aire del coche. | Lo elogio."
+              explain: "El muy + adjetivo."
+      - write:
+          title: "Quéjate un poco"
+          skill: un_frio_b2
+          rule: el_pesado_de
+          format: "una palabra"
+          items:
+            - q: "El vecino es un pesado y ha vuelto a cantar. → El pesado ___ vecino ha vuelto a cantar."
+              a: del
+              explain: "De + el → del."
+            - q: "Mi tía es una loca y se ha ido a Japón en bici. → La loca ___ mi tía se ha ido a Japón en bici."
+              a: de
+              explain: "La loca de mi tía."
+            - q: "Se comió la última galleta y dijo que había sido el gato. ¡El ___ listo!"
+              a: muy
+              explain: "El muy listo."
+      - build:
+          title: "Ordena la frase"
+          skill: un_frio_b2
+          rule: con_un
+          items:
+            - es: "Tengo un sueño que me duermo de pie."
+              ru: "Так хочу спать, что засыпаю стоя."
+              extra: [una]
+            - es: "El pesado del vecino toca la guitarra de madrugada."
+              ru: "Этот зануда сосед на рассвете играет на гитаре."
+              alt: ["El pesado del vecino de madrugada toca la guitarra.", "De madrugada el pesado del vecino toca la guitarra."]
+              extra: [un]
+      - choose:
+          title: "Escucha y elige la traducción"
+          skill: un_frio_b2
+          rule: con_un
+          items:
+            - say: "Hacía un viento que se llevó hasta el cartel de «Cuidado con el viento»."
+              options: "Был такой ветер, что унёс даже табличку «Осторожно, ветер». | Ветра не было, но табличку всё равно сняли. | Осторожно с табличкой, её может унести."
+              explain: "Hacía un viento que se llevó hasta el cartel de «Cuidado con el viento». — Был такой ветер, что унёс даже табличку «Осторожно, ветер»."
+              noaudio:
+                q: "¿Qué significa «Hacía un viento que se llevó hasta el cartel de «Cuidado con el viento»»?"
+                options: "Был такой ветер, что унёс даже табличку «Осторожно, ветер». | Ветра не было, но табличку всё равно сняли. | Осторожно с табличкой, её может унести."
+            - say: "La muy lista ha puesto su nombre en mi yogur."
+              options: "Эта умница написала своё имя на моём йогурте. | Она очень умная и подписывает свои йогурты. | Я подписал йогурт её именем."
+              explain: "La muy lista ha puesto su nombre en mi yogur. — Эта умница написала своё имя на моём йогурте."
+              noaudio:
+                q: "¿Qué significa «La muy lista ha puesto su nombre en mi yogur»?"
+                options: "Эта умница написала своё имя на моём йогурте. | Она очень умная и подписывает свои йогурты. | Я подписал йогурт её именем."
+      - recap:
+          phrase: "Aquí no se termina la frase."
+
+  - id: repaso_uno
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · отзыв · пудра"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow:
+      - la
+      - en
+      - el
+      - a
+      - de
+      - con
+      - los
+      - "reseña"
+      - nariz
+      - harto
+      - "llevó"
+      - llevo
+      - al
+      - comida
+      - estoy
+      - puso
+      - lo
+      - recuerdo
+      - es
+      - botella
+      - barba
+      - por
+      - significa
+      - "dejó"
+      - raya
+      - palabras
+      - "traducción"
+      - una
+      - se
+      - me
+      - marido
+      - elige
+      - ordena
+      - frase
+      - "qué"
+      - lado
+      - "antelación"
+      - ganaron
+      - reclamaciones
+    blocks:
+      - choose:
+          title: "Escucha y elige la traducción"
+          rule: none
+          items:
+            - say: "Ganaron por cuatro a dos y lo celebraron por seis."
+              options: "Они выиграли 4:2, а праздновали на все шесть. | Она прихватила солонку на память, а мужа оставила за столом. | Я потребовал вернуть деньги за билет."
+              explain: "Ganaron por cuatro a dos y lo celebraron por seis. — Они выиграли 4:2, а праздновали на все шесть."
+              noaudio:
+                q: "¿Qué significa «Ganaron por cuatro a dos y lo celebraron por seis»?"
+                options: "Они выиграли 4:2, а праздновали на все шесть. | Она прихватила солонку на память, а мужа оставила за столом. | Я потребовал вернуть деньги за билет."
+            - say: "Quiero el libro de reclamaciones."
+              options: "Дайте жалобную книгу. | Я не люблю жирную еду. | Она припудрила нос."
+              explain: "Quiero el libro de reclamaciones. — Дайте жалобную книгу."
+              noaudio:
+                q: "¿Qué significa «Quiero el libro de reclamaciones»?"
+                options: "Дайте жалобную книгу. | Я не люблю жирную еду. | Она припудрила нос."
+      - write:
+          title: "Recuerda la palabra"
+          rule: none
+          items:
+            - q: "Я прочитал рецензию на книгу. Leí una ___ del libro."
+              a: "reseña"
+              format: "una palabra, empieza por «r…»"
+              explain: "Leí una reseña del libro. — Я прочитал рецензию на книгу."
+            - q: "Она припудрила нос. Se puso ___ en la nariz."
+              a: polvos
+              format: "una palabra, empieza por «p…»"
+              explain: "Se puso polvos en la nariz. — Она припудрила нос."
+            - q: "Я потребовал вернуть деньги за билет. Pedí el ___ del billete."
+              a: reembolso
+              format: "una palabra, empieza por «r…»"
+              explain: "Pedí el reembolso del billete. — Я потребовал вернуть деньги за билет."
+      - build:
+          title: "Ordena la frase"
+          rule: none
+          items:
+            - es: "Llevo la raya al lado."
+              ru: "Я ношу пробор сбоку."
+      - write:
+          title: "Recuerda la palabra"
+          rule: none
+          items:
+            - q: "Она прихватила солонку на память, а мужа оставила за столом. Se llevó el ___ de recuerdo y dejó el marido en la mesa."
+              a: salero
+              format: "una palabra, empieza por «s…»"
+              explain: "Se llevó el salero de recuerdo y dejó el marido en la mesa. — Она прихватила солонку на память, а мужа оставила за столом."
+            - q: "Бронируйте заранее. Reserve ___."
+              a: "con antelación"
+              format: "2 palabras, empieza por «c…»"
+              explain: "Reserve con antelación. — Бронируйте заранее."
+            - q: "Я не люблю жирную еду. No me gusta la comida ___."
+              a: grasienta
+              format: "una palabra, empieza por «g…»"
+              explain: "No me gusta la comida grasienta. — Я не люблю жирную еду."
+            - q: "Я сыт по горло ожиданием. Estoy ___ esperar."
+              a: "harto de"
+              format: "2 palabras, empieza por «h…»"
+              explain: "Estoy harto de esperar. — Я сыт по горло ожиданием."
+            - q: "Он спустился в погреб за бутылкой и поднялся через два дня, очень довольный. Bajó a la ___ a por una botella y subió a los dos días, muy contento."
+              a: bodega
+              format: "una palabra, empieza por «b…»"
+              explain: "Bajó a la bodega a por una botella y subió a los dos días, muy contento. — Он спустился в погреб за бутылкой и поднялся через два дня, очень довольный."
+            - q: "Я подровнял бороду. Me ___ la barba."
+              a: "recorté"
+              format: "una palabra, empieza por «r…»"
+              explain: "Me recorté la barba. — Я подровнял бороду."
+
+  - id: vocab_estilo
+    kind: vocab
+    title: "Jersey en julio"
+    goal: "описать стиль и манеры — с иронией, но без злобы"
+    version: 2
+    allow: ["conversación", bailarina, "máquina", los, hombros, la, temporada, temporadas, "sangría", "sangrías", el, entierro, entierros, en, era, es, sea, siendo, son, "hacía", "tendrá", tiene]
+    vocab:
+      - "🧦 el guiri [ги́ри] — иностранец, турист {forms: [guiris], reg: разговорное, note: \"Слегка пренебрежительно, может обидеть. Нейтрально — _el extranjero, el turista_.\"} :: Es un bar de guiris. — Это бар для туристов."
+      - "👛 pijo [пи́хо] — мажор, сноб {forms: [pija, pijos, pijas], reg: разговорное} :: Es un barrio muy pijo. — Это очень мажорный район."
+      - "🎀 cursi [ку́рси] — слащавый, манерный, безвкусный {forms: [cursis]} :: Es una canción un poco cursi. — Песня немного слащавая."
+      - "🦋 frívolo [фри́боло] — легкомысленный {forms: [frívola, frívolos, frívolas]} :: Es una conversación frívola. — Это легкомысленный разговор."
+      - "😎 chulo [чу́ло] — классный (о вещи); наглый (о человеке) {forms: [chula, chulos, chulas], reg: разговорное, note: \"О вещи — похвала, о человеке — упрёк: _ponerse chulo_.\"} :: ¡Qué camiseta tan chula! — Какая классная футболка!"
+      - "🧸 inmaduro [инмаду́ро] — незрелый {forms: [inmadura, inmaduros, inmaduras]} :: Es un hombre muy inmaduro. — Он очень незрелый человек."
+      - "📉 el fracasado [фракаса́до] — неудачник {forms: [fracasada, fracasados]} :: Se sentía un fracasado. — Он чувствовал себя неудачником."
+      - "🏌️ el niño bien [ни́ньо бьен] — золотая молодёжь, мажор {forms: [niños bien, niña bien], reg: разговорное, note: \"Нейтрально — _de familia rica_.\"} :: Es un niño bien. — Он из золотой молодёжи."
+    blocks:
+      - "Sábado, 1 de agosto. Mateo y Valeria miran desde la terraza cómo llegan los coches. Es mejor que la tele, y sin anuncios."
+      - table:
+          title: "Antes de escuchar"
+          rows:
+            - ["los hombros", "плечи"]
+            - ["la temporada", "сезон"]
+            - ["la sangría", "сангрия"]
+            - ["el entierro", "похороны"]
+      - dialogue:
+          id: estilo_84
+          lines:
+            - "Mateo: Mira, guiris. | Смотри, иностранцы."
+            - "Valeria: ¿Cómo lo sabes? | Откуда ты знаешь?"
+            - "Mateo: Sandalias con calcetines. | Сандалии с носками."
+            - "Valeria: Así va Ignacio. | Так ходит Игнасио."
+            - "Mateo: Ya. ¿Y esos dos? Pijos. Él lleva el jersey en los hombros. | Ну да. А вон те двое? Мажоры. У него свитер на плечах."
+            - "Valeria: Tendrá frío en los hombros. | Наверное, у него плечи мёрзнут."
+            - "Mateo: ¿Y el perro? También lleva jersey. | А пёс? Он тоже в свитере."
+            - "Valeria: ¡Qué cursi! | Какая безвкусица!"
+            - "Mateo: Seguro que cuesta más que mi bici. | Наверняка стоит дороже моего велосипеда."
+            - "Valeria: Pues el perro te está mirando las zapatillas. | А пёс-то смотрит на твои кроссовки."
+            - "Mateo: ¿Y qué dice? | И что говорит?"
+            - "Valeria: Que son de la temporada pasada. | Что они из прошлой коллекции."
+      - choose:
+          title: "¿Qué has entendido?"
+          source: estilo_84
+          items:
+            - q: "¿Por qué cree Mateo que son extranjeros?"
+              options: "Por lo que llevan en los pies. | Por la matrícula. | Por el acento."
+              explain: "Sandalias con calcetines."
+            - q: "¿Quién gana en esta historia de moda?"
+              options: "El perro. | Mateo. | Ignacio."
+              explain: "Las zapatillas son «de la temporada pasada»."
+      - learn: ["el guiri", pijo, cursi, "frívolo"]
+      - match:
+          title: "Relaciona las parejas"
+          free: true
+          rule: none
+          pairs: ["el guiri — иностранец, турист", "pijo — мажор, сноб", "cursi — слащавый, манерный, безвкусный", "frívolo — легкомысленный"]
+      - choose:
+          title: "¿Qué palabra falta?"
+          free: true
+          rule: none
+          items:
+            - q: "El ___ pidió sangría en enero, y el camarero se la puso con guantes. — Турист попросил сангрию в январе, и бармен подал её в перчатках."
+              options: "guiri | cursi | pija"
+              explain: "el guiri — иностранец, турист."
+            - q: "Era tan ___ que hasta la lluvia la pedía de marca. — Она была такой снобкой, что даже дождь требовала фирменный."
+              options: "pija | cursi | frívolo"
+              explain: "pijo — мажор, сноб."
+      - write:
+          title: "Escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - q: "Он написал ей такое слащавое письмо, что оно липло к пальцам. Le escribió una carta tan ___ que se pegaba a los dedos."
+              a: cursi
+              format: "una palabra"
+              explain: "Le escribió una carta tan cursi que se pegaba a los dedos. — Он написал ей такое слащавое письмо, что оно липло к пальцам."
+            - q: "Он казался легкомысленным: приходил на похороны с балериной, а это была его жена. Parecía ___: venía a los entierros con bailarina, y era su mujer."
+              a: "frívolo"
+              format: "una palabra"
+              explain: "Parecía frívolo: venía a los entierros con bailarina, y era su mujer. — Он казался легкомысленным: приходил на похороны с балериной, а это была его жена."
+      - learn: [chulo, inmaduro, "el fracasado", "el niño bien"]
+      - match:
+          title: "Relaciona las parejas"
+          free: true
+          rule: none
+          pairs: ["chulo — классный (о вещи); наглый (о человеке)", "inmaduro — незрелый", "el fracasado — неудачник", "el niño bien — золотая молодёжь, мажор"]
+      - write:
+          title: "Escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - q: "В пятьдесят он был всё ещё незрел, и мать с гордостью собирала ему рюкзак. A los cincuenta seguía siendo ___, y su madre, orgullosa, le hacía la mochila."
+              a: inmaduro
+              format: "una palabra"
+              explain: "A los cincuenta seguía siendo inmaduro, y su madre, orgullosa, le hacía la mochila. — В пятьдесят он был всё ещё незрел, и мать с гордостью собирала ему рюкзак."
+            - q: "«Неудачник» класса купил школу и закрыл её по понедельникам. El «___» de la clase compró el colegio y lo cerró los lunes."
+              a: fracasado
+              format: "una palabra"
+              explain: "El «fracasado» de la clase compró el colegio y lo cerró los lunes. — «Неудачник» класса купил школу и закрыл её по понедельникам."
+      - choose:
+          title: "¿Qué palabra falta?"
+          free: true
+          rule: none
+          items:
+            - q: "Se puso ___ con la máquina de café, y la máquina se quedó con la moneda. — Он стал хамить кофейному автомату, и автомат оставил монету себе."
+              options: "chulo | pija | inmaduro"
+              explain: "chulo — классный (о вещи); наглый (о человеке)."
+            - q: "El ___ quiso trabajar un día, y su padre le compró uno. — Мажор захотел один день поработать, и отец купил ему такой день."
+              options: "niño bien | guiri | fracasado"
+              explain: "el niño bien — золотая молодёжь, мажор."
+      - choose:
+          title: "¿Qué quiere decir?"
+          free: true
+          skill: genio_b2
+          rule: none
+          items:
+            - q: "«¡Qué bici más chula!»"
+              options: "Le gusta la bici. | La bici es cara. | La bici es de un chulo."
+              explain: "Una cosa chula es bonita."
+            - q: "«No te pongas chulo conmigo»."
+              options: "Le pide que no sea maleducado. | Le pide que no se vista así. | Le dice que está guapo."
+              explain: "Una persona chula es maleducada."
+            - q: "«Esa carta es un poco cursi»."
+              options: "Tiene demasiado azúcar. | Tiene faltas. | Es corta."
+              explain: "Cursi: demasiado dulce, sin gusto."
+      - write:
+          title: "Una palabra más normal"
+          free: true
+          skill: genio_b2
+          rule: none
+          format: "una palabra"
+          items:
+            - q: "Es un bar de guiris. → Es un bar de ___."
+              a: "turistas | extranjeros"
+              explain: "Así no molesta a nadie."
+            - q: "Tiene cuarenta años y le esconde las llaves a su novia para reírse. Es un ___. (no ha madurado)"
+              a: inmaduro
+              explain: "Madurar → inmaduro."
+      - write:
+          title: "Escucha y escribe la palabra que falta"
+          free: true
+          rule: none
+          items:
+            - say: "Le escribió una carta tan cursi que se pegaba a los dedos."
+              q: "Le escribió una carta tan ___ que se pegaba a los dedos."
+              a: cursi
+              format: "una palabra"
+              noaudio:
+                q: "Он написал ей такое слащавое письмо, что оно липло к пальцам. Le escribió una carta tan ___ que se pegaba a los dedos."
+                a: cursi
+                format: "una palabra"
+              explain: "Le escribió una carta tan cursi que se pegaba a los dedos. — Он написал ей такое слащавое письмо, что оно липло к пальцам."
+            - say: "A los cincuenta seguía siendo inmaduro, y su madre, orgullosa, le hacía la mochila."
+              q: "A los cincuenta seguía siendo ___, y su madre, orgullosa, le hacía la mochila."
+              a: inmaduro
+              format: "una palabra"
+              noaudio:
+                q: "В пятьдесят он был всё ещё незрел, и мать с гордостью собирала ему рюкзак. A los cincuenta seguía siendo ___, y su madre, orgullosa, le hacía la mochila."
+                a: inmaduro
+                format: "una palabra"
+              explain: "A los cincuenta seguía siendo inmaduro, y su madre, orgullosa, le hacía la mochila. — В пятьдесят он был всё ещё незрел, и мать с гордостью собирала ему рюкзак."
+      - build:
+          title: "Ordena la frase"
+          free: true
+          rule: none
+          items:
+            - es: "Es una conversación frívola."
+              ru: "Это легкомысленный разговор."
+            - es: "Es un hombre muy inmaduro."
+              ru: "Он очень незрелый человек."
+      - choose:
+          title: "Escucha y elige"
+          free: true
+          rule: none
+          items:
+            - say: "Era tan pija que hasta la lluvia la pedía de marca."
+              options: "Она была такой снобкой, что даже дождь требовала фирменный. | Она любила гулять под дождём в фирменной одежде. | Дождь испортил её дорогое пальто."
+              explain: "Era tan pija que hasta la lluvia la pedía de marca. — Она была такой снобкой, что даже дождь требовала фирменный."
+              noaudio:
+                q: "¿Qué significa «Era tan pija que hasta la lluvia la pedía de marca»?"
+                options: "Она была такой снобкой, что даже дождь требовала фирменный. | Она любила гулять под дождём в фирменной одежде. | Дождь испортил её дорогое пальто."
+            - say: "Se puso chulo con la máquina de café, y la máquina se quedó con la moneda."
+              options: "Он стал хамить кофейному автомату, и автомат оставил монету себе. | Он заплатил автомату дважды, и кофе был холодный. | Автомат вернул монету и извинился."
+              explain: "Se puso chulo con la máquina de café, y la máquina se quedó con la moneda. — Он стал хамить кофейному автомату, и автомат оставил монету себе."
+              noaudio:
+                q: "¿Qué significa «Se puso chulo con la máquina de café, y la máquina se quedó con la moneda»?"
+                options: "Он стал хамить кофейному автомату, и автомат оставил монету себе. | Он заплатил автомату дважды, и кофе был холодный. | Автомат вернул монету и извинился."
+      - recap:
+          phrase: "De la temporada pasada."
+
+  - id: paginas
+    kind: reading
+    title: "El cuaderno verde"
+    goal: "прочитать портреты гостей и найти в каждом то, что Пилар на самом деле думает"
+    version: 2
+    allow:
+      - "huésped"
+      - "huéspedes"
+      - "Teruel"
+      - "Embajador"
+      - "Duquesa"
+      - inquietar
+      - curado
+      - palomas
+      - pesetas
+      - defecto
+      - el
+      - embajador
+      - embajadores
+      - erizo
+      - erizos
+      - la
+      - duquesa
+      - duquesas
+      - "néctar"
+      - "néctares"
+      - de
+      - rodillas
+      - matrimonio
+      - matrimonios
+      - telefonista
+      - telefonistas
+      - arrancar
+      - tachar
+      - "bañera"
+      - en
+      - mantequilla
+      - gallo
+      - gorra
+      - los
+      - era
+      - es
+      - fue
+      - ser
+      - "sé"
+      - "hacía"
+      - hecha
+      - tiene
+      - arrancado
+      - "tachó"
+      - da
+      - dan
+      - dar
+      - quedaba
+      - quedarse
+    vocab:
+      - "👀 ser el blanco de todas las miradas [сэр эль бла́нко дэ то́дас лас мира́дас] — быть в центре всеобщего внимания {forms: [fue el blanco de todas las miradas, era el blanco de todas las miradas, ser el blanco de las miradas, era, erais, eran, eras, eres, es, fue, fueron, fui, fuimos, fuiste, fuisteis, sería, seríais, seríamos, serían, serías, sido, siendo, sois, somos, son, soy, éramos], note: \"_El blanco_ здесь — «мишень».\"} :: Fue el blanco de todas las miradas. — Он был в центре внимания."
+      - "😖 dar mal rollo [дар маль ро́йо] — вызывать неприятное чувство {forms: [da mal rollo, dan mal rollo, dio mal rollo, da, daba, dabais, daban, dabas, dado, dais, damos, dan, dando, daría, daríais, daríamos, darían, darías, das, di, dieron, dimos, dio, diste, disteis, doy, dábamos], reg: разговорное, note: \"Нейтрально — _dar mala impresión, inquietar_.\"} :: Ese pasillo me da mal rollo. — От этого коридора мне не по себе."
+      - "🎭 quedarse con alguien [кэда́рсэ кон а́льгьен] — разыгрывать, морочить голову {forms: [quedando conmigo, se quedaba conmigo, quedarse con, se queda contigo, queda, quedaba, quedabais, quedaban, quedabas, quedado, quedamos, quedan, quedando, quedaron, quedaría, quedaríais, quedaríamos, quedarían, quedarías, quedas, quedaste, quedasteis, quedo, quedábamos, quedáis, quedé, quedó], reg: разговорное, note: \"_Quedarse con algo_ — «оставить себе».\"} :: ¿Te estás quedando conmigo? — Ты меня разыгрываешь?"
+    blocks:
+      - "Esto es lo que leyeron en el desayuno. Falta la primera página: Ignacio la ha arrancado y no se la enseña a nadie."
+      - table:
+          title: "Palabras del texto"
+          rows:
+            - ["el embajador", "посол"]
+            - ["el erizo", "ёж"]
+            - ["la duquesa", "герцогиня"]
+            - ["el néctar", "нектар"]
+            - ["de rodillas", "на коленях"]
+            - ["el matrimonio", "супруги"]
+            - ["la telefonista", "телефонистка"]
+            - [arrancar, "вырвать"]
+            - [tachar, "зачеркнуть"]
+      - reading:
+          id: paginas_84
+          title: "Huéspedes. No tocar"
+          text: |
+            **Habitación 5. «El Embajador».** Un fanfarrón de los de antes. Dice que ha cenado con tres reyes. El martes le pregunté con cuáles y contestó: «Con los normales». Según él, lo echan de menos en medio mundo. En nueve días no lo ha llamado nadie. Lo sé porque el teléfono lo cojo yo. A veces pregunta, como si no le interesara, si hay algún mensaje. Mañana lo llamaré desde la cocina.
+
+            **Habitación 9. «La Duquesa».** Cursi hasta para pedir la sal. Al agua del grifo la llama «néctar». Viaja con once maletas: en diez lleva sombreros y en la otra, un despertador, «por si el gallo se pone enfermo». El gallo se puso enfermo.
+
+            **Habitación 11. «El Erizo».** Más arisco que un gato en la bañera. Contesta que no antes de oír la pregunta. El jueves, a las seis de la mañana, estaba en el jardín, de rodillas, hablando con un erizo de verdad. Se entendían muy bien. Le llevé un café y, por primera vez, no dijo que no. Tachar «arisco». Poner «tímido».
+
+            **Habitación 16. «Don Gratis».** No es listo: es un listo. Desayuna dos veces, con dos camisas distintas. Se lleva la mantequilla debajo de la gorra. El miércoles hacía un calor horrible. No digo más.
+
+            **Habitación 17. «La Santa».** Buena gente, más buena que el pan. Ha curado al gallo, a Ignacio y otra vez al gallo. No sabe decir que no, y todos lo saben. Desde ayer digo que no yo por ella. Esta mañana la he dejado durmiendo hasta las once. Se ha enfadado. Se le pasará.
+
+            **Habitación 30. «Los Invisibles».** Un matrimonio de Teruel. Llevan aquí seis días y nadie los ha visto. Dejan la cama hecha, los vasos limpios y una nota: «Perdón por las molestias». Dan mal rollo. Y ganas de abrazarlos.
+
+            En la última página hay otra letra. Bueno, hay seis. La escribieron entre todos, antes de devolver el cuaderno:
+
+            **Habitación 1. «La Telefonista».** Borde. Irritable. Más lista que las pesetas. Lo ve todo, lo oye todo y lo apunta todo. El primer día da miedo. El segundo, también. El tercero ya no quieres irte. Un sol, pero de los de agosto. _Firmado: la 5, la 9, la 11, la 16, la 17 y la 30._
+
+            Pilar leyó la página de pie, sin gafas, que es como lee cuando no quiere que se note. Luego sacó el lápiz y cambió una sola palabra. Donde ponía «da miedo», ahora pone «da respeto».
+          translation: |
+            **Номер 5. «Посол».** Хвастун старой школы. Говорит, что ужинал с тремя королями. Во вторник я спросила, с какими, а он: «С обычными». По его словам, полмира по нему скучает. За девять дней ему никто не позвонил. Я знаю, трубку беру я. Иногда он спрашивает, будто между прочим, нет ли для него сообщений. Завтра позвоню ему из кухни.
+
+            **Номер 9. «Герцогиня».** Жеманится, даже когда просит соль. Воду из-под крана называет «нектаром». Путешествует с одиннадцатью чемоданами: в десяти шляпы, в одиннадцатом — будильник, «на случай, если петух заболеет». Петух заболел.
+
+            **Номер 11. «Ёж».** Нелюдимый, как кот в ванне. Отвечает «нет», не дослушав вопрос. В четверг в шесть утра он стоял в саду на коленях и разговаривал с настоящим ежом. Они прекрасно понимали друг друга. Я принесла ему кофе, и он впервые не сказал «нет». Зачеркнуть «нелюдимый». Написать «застенчивый».
+
+            **Номер 16. «Дон Даром».** Не умный, а хитрый. Завтракает дважды, в двух разных рубашках. Масло уносит под кепкой. В среду стояла ужасная жара. Больше ничего не скажу.
+
+            **Номер 17. «Святая».** Хороший человек, добрейшая душа. Вылечила петуха, Игнасио и опять петуха. Не умеет говорить «нет», и все это знают. Со вчерашнего дня «нет» за неё говорю я. Сегодня я дала ей поспать до одиннадцати. Рассердилась. Пройдёт.
+
+            **Номер 30. «Невидимки».** Супруги из Теруэля. Живут здесь шесть дней, и никто их не видел. Оставляют заправленную постель, чистые стаканы и записку: «Извините за беспокойство». От них как-то не по себе. И хочется их обнять.
+
+            На последней странице другой почерк. Точнее, шесть почерков. Её написали сообща, прежде чем вернуть тетрадь:
+
+            **Номер 1. «Телефонистка».** Резкая. Раздражительная. Умнее всех на свете. Всё видит, всё слышит и всё записывает. В первый день страшно. Во второй тоже. На третий уже не хочется уезжать. Солнце, но августовское. _Подписи: 5-й, 9-й, 11-й, 16-й, 17-й и 30-й._
+
+            Пилар прочитала страницу стоя, без очков — так она читает, когда не хочет, чтобы было заметно. Потом достала карандаш и исправила одно слово. Где было «страшно», теперь стоит «внушает уважение».
+      - choose:
+          title: "¿Qué has entendido?"
+          source: paginas_84
+          items:
+            - q: "¿Por qué va a llamar Pilar al Embajador?"
+              options: "Para que reciba una llamada. | Para echarlo. | Para preguntarle por los reyes."
+              explain: "«En nueve días no lo ha llamado nadie»."
+            - q: "¿Qué descubrió sobre el de la 11?"
+              options: "Que no es antipático, sino tímido. | Que odia a los animales. | Que tiene un gato."
+              explain: "Tachó una palabra y puso otra."
+            - q: "¿Qué pasó con la mantequilla el miércoles?"
+              options: "Con el calor, se derritió en su cabeza. | Se acabó. | La devolvió."
+              explain: "«Hacía un calor horrible. No digo más»."
+            - q: "¿Por qué le puso Pilar un «no» en la boca a la de la 17?"
+              options: "Para que descanse. | Para castigarla. | Porque no la entiende."
+              explain: "«La he dejado durmiendo hasta las once»."
+            - q: "¿Quién escribió la última página?"
+              options: "Seis habitaciones. | Pilar. | Ignacio."
+              explain: "Hay seis letras distintas."
+      - learn: ["ser el blanco de todas las miradas", "dar mal rollo", "quedarse con alguien"]
+      - match:
+          title: "Relaciona las parejas"
+          free: true
+          rule: none
+          pairs:
+            - "ser el blanco de todas las miradas — быть в центре всеобщего внимания"
+            - "dar mal rollo — вызывать неприятное чувство"
+            - "quedarse con alguien — разыгрывать, морочить голову"
+      - choose:
+          title: "¿Qué palabra falta?"
+          free: true
+          rule: none
+          items:
+            - q: "Con aquel sombrero ___ y de dos palomas. — В этой шляпе она притягивала все взгляды и двух голубей."
+              options: "era el blanco de todas las miradas | dan mal rollo | se quedaba conmigo"
+              explain: "ser el blanco de todas las miradas — быть в центре всеобщего внимания."
+            - q: "Las muñecas antiguas ___, sobre todo si saludan. — От старинных кукол не по себе, особенно если они здороваются."
+              options: "dan mal rollo | era el blanco de todas las miradas | se quedaba conmigo"
+              explain: "dar mal rollo — вызывать неприятное чувство."
+            - q: "Pensé que ___, pero el caballo sí sabía abrir la puerta. — Я думал, он меня разыгрывает, но конь действительно умел открывать дверь."
+              options: "se quedaba conmigo | dan mal rollo | era el blanco de todas las miradas"
+              explain: "quedarse con alguien — разыгрывать, морочить голову."
+      - build:
+          title: "Ordena la frase"
+          free: true
+          rule: none
+          items:
+            - es: "Fue el blanco de todas las miradas."
+              ru: "Он был в центре внимания."
+      - choose:
+          title: "Escucha y elige"
+          free: true
+          rule: none
+          items:
+            - say: "Las muñecas antiguas dan mal rollo, sobre todo si saludan."
+              options: "От старинных кукол не по себе, особенно если они здороваются. | Старинные куклы очень вежливые и дорогие. | Куклы пугаются, когда с ними здороваются."
+              explain: "Las muñecas antiguas dan mal rollo, sobre todo si saludan. — От старинных кукол не по себе, особенно если они здороваются."
+              noaudio:
+                q: "¿Qué significa «Las muñecas antiguas dan mal rollo, sobre todo si saludan»?"
+                options: "От старинных кукол не по себе, особенно если они здороваются. | Старинные куклы очень вежливые и дорогие. | Куклы пугаются, когда с ними здороваются."
+            - say: "Pensé que se quedaba conmigo, pero el caballo sí sabía abrir la puerta."
+              options: "Я думал, он меня разыгрывает, но конь действительно умел открывать дверь. | Конь остался у меня, потому что дверь не закрывалась. | Он разыграл меня: коня не было."
+              explain: "Pensé que se quedaba conmigo, pero el caballo sí sabía abrir la puerta. — Я думал, он меня разыгрывает, но конь действительно умел открывать дверь."
+              noaudio:
+                q: "¿Qué significa «Pensé que se quedaba conmigo, pero el caballo sí sabía abrir la puerta»?"
+                options: "Я думал, он меня разыгрывает, но конь действительно умел открывать дверь. | Конь остался у меня, потому что дверь не закрывалась. | Он разыграл меня: коня не было."
+      - recap:
+          phrase: "Donde ponía «miedo»."
+
+  - id: mas_raro
+    kind: grammar
+    title: "Más raro que un perro verde"
+    goal: "сравнить так, чтобы человека увидели"
+    version: 2
+    allow:
+      - terca
+      - pulpo
+      - la
+      - peseta
+      - pesetas
+      - mula
+      - mulas
+      - terco
+      - tumba
+      - tumbas
+      - el
+      - "lirón"
+      - lirones
+      - caracol
+      - caracoles
+      - cabra
+      - cabras
+      - "comparación"
+      - comparaciones
+      - escena
+      - escenas
+      - "bañera"
+      - en
+      - los
+      - de
+      - era
+      - es
+      - fue
+      - hechas
+      - tiene
+    blocks:
+      - "Pilar tiene cien comparaciones. Las de siempre las sabe todo el mundo. Las otras las inventa por la noche, cuando no llama nadie."
+      - table:
+          title: "Palabras de la lección"
+          rows:
+            - ["la peseta", "песета (монета до евро)"]
+            - ["la mula", "мул"]
+            - [terco, "упрямый"]
+            - ["la tumba", "могила"]
+            - ["el lirón", "соня (зверёк)"]
+            - ["el caracol", "улитка"]
+            - ["la cabra", "коза"]
+            - ["la comparación", "сравнение"]
+            - ["la escena", "сценка"]
+      - table:
+          id: hechas
+          slide: new
+          title: "Las de siempre"
+          rows:
+            - [raro, "más raro que **un perro verde**"]
+            - [listo, "más listo que **las pesetas**, más listo que **el hambre**"]
+            - [terco, "más terco que **una mula**"]
+            - [bueno, "más bueno que **el pan**"]
+            - [largo, "más largo que **un día sin pan**"]
+            - [callado, "más callado que **una tumba**"]
+      - more:
+          title: "По-русски"
+          text: "Готовые сравнения: «странный, как зелёная собака», «хитёр, как песеты», «упрям, как мул», «добр, как хлеб». Меняется только прилагательное: _más terca que una mula_."
+      - table:
+          id: como_un
+          slide: new
+          title: "Con «como»"
+          rows:
+            - [dormir, "Duerme **como un lirón**."]
+            - ["estar loco", "Está **como una cabra**."]
+            - ["llevarse mal", "Se llevan **como el perro y el gato**."]
+            - ["ir lento", "Va **como un caracol**."]
+      - more:
+          title: "По-русски"
+          text: "С глаголом — _como_: «спит как сурок», «чокнутый» (как коза), «живут как кошка с собакой», «ползёт как улитка»."
+      - table:
+          id: nuevas
+          slide: new
+          title: "Las tuyas"
+          rows:
+            - ["más + adjetivo + que + una escena pequeña", "más arisco **que un gato en la bañera**"]
+            - ["", "más perdido **que un pulpo en un garaje**"]
+      - more:
+          title: "По-русски"
+          text: "Своё сравнение — это маленькая сцена: не просто кот, а кот в ванне. _Más perdido que un pulpo en un garaje_ — «растерян, как осьминог в гараже», это уже почти классика."
+      - match:
+          title: "¿Cómo sigue?"
+          skill: comparar_b2
+          rule: hechas
+          pairs:
+            - "Es más terca — que una mula."
+            - "Es más raro — que un perro verde."
+            - "La reunión fue más larga — que un día sin pan."
+            - "Tu abuelo es más bueno — que el pan."
+      - choose:
+          title: "Elige el final"
+          skill: comparar_b2
+          rule: como_un
+          items:
+            - q: "No oyó ni la tormenta ni a los bomberos. Duerme como ___."
+              options: "un lirón | una cabra | un caracol"
+              explain: "El lirón duerme todo el invierno."
+            - q: "Ha metido el despertador en la nevera «para parar el tiempo». Está como ___."
+              options: "una cabra | un lirón | una tumba"
+              explain: "Estar como una cabra: estar un poco loco."
+            - q: "No le vas a sacar el secreto. Es más callado que ___."
+              options: "una tumba | un día sin pan | una mula"
+              explain: "Las tumbas no hablan."
+      - write:
+          title: "Una palabra"
+          skill: comparar_b2
+          rule: hechas
+          format: "una palabra"
+          items:
+            - q: "Vendió la misma bici tres veces, y las tres al mismo señor. Es más listo que las ___."
+              a: pesetas
+              explain: "Más listo que las pesetas."
+            - q: "Mi hermano y el suyo se llevan como el perro y el ___."
+              a: gato
+              explain: "Como el perro y el gato."
+            - q: "Le dije que por ahí no, y por ahí fue. Es más terco que una ___."
+              a: mula
+              explain: "Más terco que una mula."
+      - write:
+          title: "Una palabra pequeña"
+          skill: comparar_b2
+          rule: nuevas
+          format: "una palabra"
+          items:
+            - q: "Está más perdido ___ un pulpo en un garaje."
+              a: que
+              explain: "Más… que."
+            - q: "Entró en la reunión ___ un elefante en una tienda de vasos."
+              a: como
+              explain: "Con verbo → como."
+      - build:
+          title: "Ordena la frase"
+          skill: comparar_b2
+          rule: nuevas
+          items:
+            - es: "Estaba más nervioso que un pavo en Navidad."
+              ru: "Он нервничал, как индюк перед Рождеством."
+              extra: [como]
+            - es: "Corre como si le debiera dinero a todo el pueblo."
+              ru: "Он бежит так, будто должен денег всей деревне."
+              alt: ["Corre como si a todo el pueblo le debiera dinero.", "Corre como si le debiera a todo el pueblo dinero."]
+              extra: [que]
+      - choose:
+          title: "Escucha y elige la traducción"
+          skill: comparar_b2
+          rule: hechas
+          items:
+            - say: "La cola era más larga que un día sin pan."
+              options: "Очередь была бесконечная. | В очереди весь день не давали хлеба. | За хлебом стояла короткая очередь."
+              explain: "La cola era más larga que un día sin pan. — Очередь была бесконечная."
+              noaudio:
+                q: "¿Qué significa «La cola era más larga que un día sin pan»?"
+                options: "Очередь была бесконечная. | В очереди весь день не давали хлеба. | За хлебом стояла короткая очередь."
+            - say: "Parece un ángel, pero es más listo que el hambre."
+              options: "Выглядит ангелом, но хитёр невероятно. | Он голоден, хотя и ангел. | Он ангел и ест мало."
+              explain: "Parece un ángel, pero es más listo que el hambre. — Выглядит ангелом, но хитёр невероятно."
+              noaudio:
+                q: "¿Qué significa «Parece un ángel, pero es más listo que el hambre»?"
+                options: "Выглядит ангелом, но хитёр невероятно. | Он голоден, хотя и ангел. | Он ангел и ест мало."
+      - compose:
+          title: "Cuatro comparaciones"
+          skill: comparar_b2
+          rule: none
+          items:
+            - q: "Describe a cuatro miembros de tu familia, o a cuatro vecinos, con una comparación cada uno. Dos conocidas y dos inventadas."
+              format: "25–65 palabras"
+              words: [18, 95]
+              sentences: 4
+              checks:
+                - label: "tres comparaciones"
+                  re: "(\\b(mas|menos) \\w+ que (un|una|unos|unas|el|la|los|las|mi|tu|su)\\b|\\bcomo (un|una|el|la|si)\\b|\\btan \\w+ como\\b).*(\\b(mas|menos) \\w+ que (un|una|unos|unas|el|la|los|las|mi|tu|su)\\b|\\bcomo (un|una|el|la|si)\\b|\\btan \\w+ como\\b).*(\\b(mas|menos) \\w+ que (un|una|unos|unas|el|la|los|las|mi|tu|su)\\b|\\bcomo (un|una|el|la|si)\\b|\\btan \\w+ como\\b)"
+                - label: "hablas de personas"
+                  re: "\\b(mi|mis|el|la) (padre|madre|abuel[oa]|herman[oa]|ti[oa]|prim[oa]|cuñad[oa]|suegr[oa]|vecin[oa]|hij[oa]|marido|mujer|novi[oa]|sobrin[oa]|del|de)\\b"
+              sample: "Mi abuelo es más terco que una mula y conduce como un caracol. Mi hermana duerme como un lirón. Mi suegro es más silencioso que una nevera desenchufada. Y mi tía está más contenta que un perro en una carnicería: se casa por cuarta vez."
+              sample_ru: "Мой дедушка упрям, как мул, и ездит, как улитка. Сестра спит как сурок. Тесть тише холодильника, который выключили из розетки. А тётя счастливее пса в мясной лавке: выходит замуж в четвёртый раз."
+      - recap:
+          phrase: "Un gato en la bañera."
+
+  - id: vocab_calle
+    kind: vocab
+    title: "Depende del pan"
+    goal: "понять уличное слово, не повторять его и найти приличное"
+    version: 2
+    allow:
+      - musculoso
+      - interior
+      - alcalde
+      - burro
+      - conductor
+      - chiflado
+      - la
+      - palabrota
+      - palabrotas
+      - los
+      - "músculos"
+      - el
+      - panadero
+      - panaderos
+      - en
+      - de
+      - es
+      - ser
+      - hacer
+      - tener
+      - tiene
+      - estaba
+      - estar
+      - "está"
+      - tocar
+      - "tocó"
+      - toque
+      - toques
+    vocab:
+      - "💪 cachas [ка́час] — накачанный, мускулистый {reg: разговорное, note: \"Форма одна: _un chico cachas, una chica cachas_. Нейтрально — _fuerte, musculoso_.\"} :: Está muy cachas. — Он очень накачанный."
+      - "👶 el niñato [нинья́то] — сопляк, наглый юнец {forms: [niñata, niñatos], reg: разговорное, note: \"Пренебрежительно. Нейтрально — _un joven maleducado_.\"} :: Es un niñato maleducado. — Это невоспитанный сопляк."
+      - "🌀 pirado [пира́до] — чокнутый, свихнувшийся {forms: [pirada, pirados], reg: сленг, note: \"Нейтрально — _loco, muy raro_.\"} :: Mi vecino está pirado. — Мой сосед чокнутый."
+      - "🌷 el capullo [капу́йо] — придурок; бутон {forms: [capullos], reg: грубое, note: \"Как оскорбление не повторяйте. Нейтрально — _una mala persona_.\"} :: ¡Vaya capullo! — Вот придурок!"
+      - "🖐️ manosear [маносэа́р] — лапать, хватать руками; затаскать {forms: [manosees, manoseado, manosea, manosean], reg: разговорное, note: \"О человеке — грубо и серьёзно: «лапать». Нейтрально — _tocar_.\"} :: No manosees la fruta. — Не хватай фрукты руками."
+      - "🍇 estar en la parra [эста́р эн ла па́рра] — витать в облаках {forms: [estás en la parra, está en la parra, estaba en la parra, estaba, estabais, estaban, estabas, estado, estamos, estando, estaría, estaríais, estaríamos, estarían, estarías, estoy, estuve, estuvieron, estuvimos, estuviste, estuvisteis, estuvo, está, estábamos, estáis, están, estás], reg: разговорное, note: \"Буквально «сидеть на виноградной лозе». Нейтрально — _estar distraído_.\"} :: Perdona, estaba en la parra. — Прости, я витал в облаках."
+      - "😤 el morro [мо́рро] — наглость {reg: сленг, note: \"_Tener morro, echarle morro_. Прямо — «морда» животного. Мягче — _tener mucha cara_.\"} :: ¡Qué morro tienes! — Ну ты и наглец!"
+      - "👃 tocar las narices [тока́р лас нари́θэс] — доставать, действовать на нервы {forms: [tocarme las narices, toca las narices, tocando las narices, toca, tocaba, tocabais, tocaban, tocabas, tocado, tocamos, tocan, tocando, tocaron, tocaría, tocaríais, tocaríamos, tocarían, tocarías, tocas, tocaste, tocasteis, toco, tocábamos, tocáis, tocó, toqué], reg: грубое, note: \"Нейтрально — _molestar_.\"} :: Deja de tocarme las narices. — Хватит меня доставать."
+    blocks:
+      - "Sábado por la noche. Pilar ha oído seis palabras nuevas por el teléfono interior. Las trae apuntadas, y por orden."
+      - table:
+          title: "Antes de escuchar"
+          rows:
+            - ["la palabrota", "ругательство"]
+            - ["los músculos", "мускулы"]
+            - ["el panadero", "пекарь"]
+      - dialogue:
+          id: calle_84
+          lines:
+            - "Pilar: Mateo, ¿qué es «cachas»? | Матео, что такое «cachas»?"
+            - "Mateo: Que tiene muchos músculos. ¿Quién? | Мускулистый. Кто это?"
+            - "Pilar: El panadero. ¿Y «pirado»? | Пекарь. А «pirado»?"
+            - "Mateo: Loco. ¿Quién? | Чокнутый. Кто?"
+            - "Pilar: También el panadero. ¿Y «capullo»? | Тоже пекарь. А «capullo»?"
+            - "Mateo: ¡Abuela! Eso es una palabrota. | Бабушка! Это ругательство."
+            - "Pilar: Y también es una flor que no se ha abierto. | А ещё это нераспустившийся цветок."
+            - "Mateo: ¿Y el panadero cuál de las dos es? | И что из двух — пекарь?"
+            - "Pilar: Depende del pan. | Смотря какой хлеб."
+      - choose:
+          title: "¿Qué has entendido?"
+          source: calle_84
+          items:
+            - q: "¿Qué dos cosas puede ser la tercera palabra?"
+              options: "Una flor cerrada y un insulto. | Un pan y un músculo. | Un loco y un santo."
+              explain: "En el jardín, uno; en el bar, otro."
+            - q: "¿Qué opina Pilar del panadero?"
+              options: "Que unos días sí y otros no. | Que es un santo. | Que no sabe hacer pan."
+              explain: "«Depende del pan»."
+      - learn: [cachas, "el niñato", pirado, "el capullo"]
+      - match:
+          title: "Relaciona las parejas"
+          free: true
+          rule: none
+          pairs: ["cachas — накачанный, мускулистый", "el niñato — сопляк, наглый юнец", "pirado — чокнутый, свихнувшийся", "el capullo — придурок; бутон"]
+      - choose:
+          title: "¿Qué palabra falta?"
+          free: true
+          rule: none
+          items:
+            - q: "Está tan ___ que abre las puertas de «Tirar» empujando. — Он такой накачанный, что двери с надписью «На себя» открывает от себя."
+              options: "cachas | pirado | capullo"
+              explain: "cachas — накачанный, мускулистый."
+            - q: "El ___ aparcó en la plaza del alcalde y volvió a casa en burro. — Наглый юнец припарковался на месте мэра и домой вернулся на осле."
+              options: "niñato | capullo | cachas"
+              explain: "el niñato — сопляк, наглый юнец."
+            - q: "Un científico ___ le enseñó a su loro a mentir. — Чокнутый учёный научил своего попугая врать."
+              options: "pirado | cachas | capullo"
+              explain: "pirado — чокнутый, свихнувшийся."
+            - q: "En el jardín, un ___ es una promesa; en la carretera, un conductor. — В саду «capullo» — это обещание, а на дороге — водитель."
+              options: "capullo | niñato | pirado"
+              explain: "el capullo — придурок; бутон."
+      - learn: [manosear, "estar en la parra", "el morro", "tocar las narices"]
+      - match:
+          title: "Relaciona las parejas"
+          free: true
+          rule: none
+          pairs:
+            - "manosear — лапать, хватать руками; затаскать"
+            - "estar en la parra — витать в облаках"
+            - "el morro — наглость"
+            - "tocar las narices — доставать, действовать на нервы"
+      - choose:
+          title: "¿Qué palabra falta?"
+          free: true
+          rule: none
+          items:
+            - q: "El chiste estaba tan ___ que se reía antes el público. — Шутка была такая затасканная, что публика смеялась заранее."
+              options: "manoseado | Estaba en la parra | pirado"
+              explain: "manosear — лапать, хватать руками; затаскать."
+            - q: "___ el día que repartieron los paraguas. — Когда раздавали зонты, он витал в облаках."
+              options: "Estaba en la parra | tocar las narices | manoseado"
+              explain: "estar en la parra — витать в облаках."
+            - q: "Con un ___ increíble, pidió la receta y luego el horno. — С невероятной наглостью он попросил рецепт, а потом и духовку."
+              options: "morro | niñato | capullo"
+              explain: "el morro — наглость."
+            - q: "Se dedicaba a ___ a los vecinos, y un día le tocó uno con gripe. — Он только и делал, что доставал соседей, и однажды ему попался сосед с гриппом."
+              options: "tocar las narices | Estaba en la parra | pirado"
+              explain: "tocar las narices — доставать, действовать на нервы."
+      - choose:
+          title: "¿Cómo lo dices en el trabajo?"
+          free: true
+          skill: calle_b2
+          rule: none
+          items:
+            - q: "«Está en la parra»."
+              options: "Está distraído. | Está en el jardín. | Está enfadado."
+              explain: "Estar en la parra → estar distraído."
+            - q: "«¡Qué morro tiene!»"
+              options: "Tiene mucha cara. | Tiene la cara bonita. | Está de mal humor."
+              explain: "Tener morro → tener mucha cara."
+            - q: "«Deja de tocarme las narices»."
+              options: "No me moleste, por favor. | No me toque la cara. | Suénese la nariz."
+              explain: "Tocar las narices → molestar."
+            - q: "«Es un niñato»."
+              options: "Es un joven maleducado. | Es un niño pequeño. | Es un buen chico."
+              explain: "Niñato: joven y maleducado."
+      - write:
+          title: "Dilo para todos los públicos"
+          free: true
+          skill: calle_b2
+          rule: none
+          format: "una palabra, sin jerga"
+          items:
+            - q: "El profesor está pirado. → El profesor está ___."
+              a: "loco | chiflado"
+              explain: "Pirado → loco."
+            - q: "No manosees los tomates. → No ___ los tomates."
+              a: toques
+              explain: "Manosear → tocar."
+            - q: "Ese chico está cachas. → Ese chico está ___."
+              a: "fuerte | musculoso"
+              explain: "Cachas → fuerte."
+      - choose:
+          title: "Escucha y elige"
+          free: true
+          rule: none
+          items:
+            - say: "Está tan cachas que abre las puertas de «Tirar» empujando."
+              options: "Он такой накачанный, что двери с надписью «На себя» открывает от себя. | Он толкает двери, потому что читать не умеет. | Он такой слабый, что двери ему открывают."
+              explain: "Está tan cachas que abre las puertas de «Tirar» empujando. — Он такой накачанный, что двери с надписью «На себя» открывает от себя."
+              noaudio:
+                q: "¿Qué significa «Está tan cachas que abre las puertas de «Tirar» empujando»?"
+                options: "Он такой накачанный, что двери с надписью «На себя» открывает от себя. | Он толкает двери, потому что читать не умеет. | Он такой слабый, что двери ему открывают."
+            - say: "Estaba en la parra el día que repartieron los paraguas."
+              options: "Когда раздавали зонты, он витал в облаках. | В тот день он собирал виноград и промок. | Он раздал всем зонты и остался без своего."
+              explain: "Estaba en la parra el día que repartieron los paraguas. — Когда раздавали зонты, он витал в облаках."
+              noaudio:
+                q: "¿Qué significa «Estaba en la parra el día que repartieron los paraguas»?"
+                options: "Когда раздавали зонты, он витал в облаках. | В тот день он собирал виноград и промок. | Он раздал всем зонты и остался без своего."
+      - build:
+          title: "Ordena la frase"
+          free: true
+          rule: none
+          items:
+            - es: "No manosees la fruta."
+              ru: "Не хватай фрукты руками."
+            - es: "Perdona, estaba en la parra."
+              ru: "Прости, я витал в облаках."
+      - recap:
+          phrase: "Depende del pan."
+
+  - id: repaso_dos
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · таро · ворота"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow:
+      - la
+      - en
+      - el
+      - comentario
+      - los
+      - de
+      - a
+      - con
+      - "así"
+      - un
+      - tomar
+      - solo
+      - ponerse
+      - que
+      - "ocasión"
+      - es
+      - fue
+      - ninguna
+      - por
+      - significa
+      - "murió"
+      - para
+      - palabras
+      - "traducción"
+      - una
+      - "portería"
+      - se
+      - elige
+      - ordena
+      - frase
+      - "qué"
+      - le
+      - "entró"
+      - sin
+      - salimos
+    blocks:
+      - choose:
+          title: "Escucha y elige la traducción"
+          rule: none
+          items:
+            - say: "¿Diez euros por un café? ¡Esto es un atraco!"
+              options: "Десять евро за кофе? Это грабёж! | Это было неудачное замечание. | Я купил шлёпанцы для пляжа."
+              explain: "¿Diez euros por un café? ¡Esto es un atraco! — Десять евро за кофе? Это грабёж!"
+              noaudio:
+                q: "¿Qué significa «¿Diez euros por un café? ¡Esto es un atraco!»?"
+                options: "Десять евро за кофе? Это грабёж! | Это было неудачное замечание. | Я купил шлёпанцы для пляжа."
+            - say: "Salimos a tomar el fresco."
+              options: "Мы вышли подышать воздухом. | Это было неудачное замечание. | Это была детская шалость."
+              explain: "Salimos a tomar el fresco. — Мы вышли подышать воздухом."
+              noaudio:
+                q: "¿Qué significa «Salimos a tomar el fresco»?"
+                options: "Мы вышли подышать воздухом. | Это было неудачное замечание. | Это была детская шалость."
+      - write:
+          title: "Recuerda la palabra"
+          rule: none
+          items:
+            - q: "Он хранил марочное вино для особого случая; так и умер, не дождавшись. Guardaba un ___ para una ocasión especial; murió sin encontrar ninguna."
+              a: "vino añejo"
+              format: "2 palabras, empieza por «v…»"
+              explain: "Guardaba un vino añejo para una ocasión especial; murió sin encontrar ninguna. — Он хранил марочное вино для особого случая; так и умер, не дождавшись."
+            - q: "Это было неудачное замечание. Fue un comentario ___."
+              a: desafortunado
+              format: "una palabra, empieza por «d…»"
+              explain: "Fue un comentario desafortunado. — Это было неудачное замечание."
+            - q: "Бабушка нас очень балует. La abuela nos ___ mucho."
+              a: mima
+              format: "una palabra, empieza por «m…»"
+              explain: "La abuela nos mima mucho. — Бабушка нас очень балует."
+      - build:
+          title: "Ordena la frase"
+          rule: none
+          items:
+            - es: "El balón entró en la portería."
+              ru: "Мяч влетел в ворота."
+      - write:
+          title: "Recuerda la palabra"
+          rule: none
+          items:
+            - q: "Я купил шлёпанцы для пляжа. Compré unas ___ para la playa."
+              a: chancletas
+              format: "una palabra, empieza por «c…»"
+              explain: "Compré unas chancletas para la playa. — Я купил шлёпанцы для пляжа."
+            - q: "Это была детская шалость. Fue una ___ de niños."
+              a: travesura
+              format: "una palabra, empieza por «t…»"
+              explain: "Fue una travesura de niños. — Это была детская шалость."
+            - q: "Врач запретил ему кофе, поэтому коньяк он выпил без кофе. El médico le prohibió el café, así que se bebió el ___ solo."
+              a: "coñac"
+              format: "una palabra, empieza por «c…»"
+              explain: "El médico le prohibió el café, así que se bebió el coñac solo. — Врач запретил ему кофе, поэтому коньяк он выпил без кофе."
+            - q: "Я не верю в таро. No creo en el ___."
+              a: tarot
+              format: "una palabra, empieza por «t…»"
+              explain: "No creo en el tarot. — Я не верю в таро."
+            - q: "Она вернулась с битком набитым чемоданом, а надеть было нечего. Volvió con la maleta ___ y sin nada que ponerse."
+              a: repleta
+              format: "una palabra, empieza por «r…»"
+              explain: "Volvió con la maleta repleta y sin nada que ponerse. — Она вернулась с битком набитым чемоданом, а надеть было нечего."
+            - q: "Мы хотим, чтобы клиенты были довольны. Queremos ___ a los clientes."
+              a: satisfacer
+              format: "una palabra, empieza por «s…»"
+              explain: "Queremos satisfacer a los clientes. — Мы хотим, чтобы клиенты были довольны."
+
+  - id: test_huesped
+    kind: reading
+    title: "¿Qué huésped es usted?"
+    goal: "пройти шуточный тест и понять, к какой странице вы относитесь"
+    version: 2
+    allow:
+      - "huésped"
+      - "huéspedes"
+      - "Santo"
+      - "Duque"
+      - test
+      - paisaje
+      - pregunte
+      - respire
+      - asiento
+      - ronca
+      - ronque
+      - el
+      - resultado
+      - resultados
+      - la
+      - "mayoría"
+      - "mayorías"
+      - secador
+      - secadores
+      - etiqueta
+      - etiquetas
+      - "champú"
+      - "champús"
+      - barrer
+      - aprovecharse
+      - "cruasán"
+      - cruasanes
+      - inteligencia
+      - inteligencias
+      - roncar
+      - novedad
+      - novedades
+      - en
+      - los
+      - de
+      - es
+      - hace
+      - hagan
+      - hecha
+      - hecho
+      - "teníamos"
+      - tiene
+      - aprovecha
+      - aprovechan
+      - dar
+      - "dé"
+      - queda
+      - estaba
+      - "está"
+      - barre
+    blocks:
+      - "Domingo, 2 de agosto. Mateo ha hecho un test y lo ha pegado en el ascensor. Desde entonces, la gente sube y baja dos veces para terminarlo."
+      - table:
+          title: "Palabras del texto"
+          rows:
+            - ["el resultado", "результат"]
+            - ["la mayoría", "большинство"]
+            - ["el secador", "фен"]
+            - ["la etiqueta", "этикетка"]
+            - ["el champú", "шампунь"]
+            - [barrer, "подметать"]
+            - [aprovecharse, "пользоваться (чужим)"]
+            - ["el cruasán", "круассан"]
+            - ["la inteligencia", "ум"]
+            - [roncar, "храпеть"]
+            - ["la novedad", "новинка"]
+      - reading:
+          id: test_84
+          title: "Test: ¿qué huésped es usted?"
+          text: |
+            **1. Llega a la habitación. ¿Qué hace primero?** A) Mira si el champú se puede llevar. B) Hace la cama, que ya estaba hecha. C) Pregunta por qué el paisaje no está más cerca.
+
+            **2. En el desayuno queda un solo cruasán.** A) Lo coge y dice que es para un niño. No viaja con niños. B) Lo deja, lo mira y se va triste. C) Pide que hagan otro, más reciente.
+
+            **3. El vecino de habitación ronca.** A) Lo graba y lo vende como música de tormenta. B) Le deja una manta en la puerta, por si tiene frío. C) Exige que ronque en otro idioma.
+
+            **4. Llueve toda la semana.** A) Pide un descuento por el sol que no ha usado. B) Barre el agua de la entrada. C) Llama al responsable del tiempo.
+
+            **5. Se marcha. ¿Qué deja?** A) La percha que no cabía. B) Dinero, una carta y la ducha limpia. C) Una opinión.
+
+            **Mayoría de A: es usted un listo.** No le falta inteligencia, le sobra maleta. Consejo: la próxima vez, pregunte antes. Aquí se regalan muchas cosas… menos el secador.
+
+            **Mayoría de B: es usted un santo.** Todos quieren viajar con usted, y algunos se aprovechan. Consejo: cómase el cruasán. Es una orden.
+
+            **Mayoría de C: es usted un duque.** El mundo no está a su altura, y el mundo lo sabe. Consejo: pruebe a dar las gracias. Las dos primeras veces cuesta; luego sale solo.
+
+            **¿Una de cada?** Es usted normal. Enhorabuena: en este hotel no teníamos ninguno.
+          translation: |
+            **1. Вы вошли в номер. Что делаете сначала?** А) Смотрю, можно ли унести шампунь. Б) Заправляю постель, которая уже заправлена. В) Спрашиваю, почему пейзаж не поближе.
+
+            **2. На завтраке остался один круассан.** А) Беру и говорю, что это ребёнку. Детей со мной нет. Б) Оставляю, смотрю на него и ухожу в печали. В) Прошу испечь новый, посвежее.
+
+            **3. Сосед по этажу храпит.** А) Записываю и продаю как музыку грозы. Б) Оставляю у его двери плед: вдруг он мёрзнет. В) Требую, чтобы он храпел на другом языке.
+
+            **4. Всю неделю дождь.** А) Прошу скидку за неиспользованное солнце. Б) Сметаю воду у входа. В) Звоню тому, кто отвечает за погоду.
+
+            **5. Вы уезжаете. Что оставляете?** А) Вешалку, которая не влезла. Б) Деньги, письмо и чистый душ. В) Мнение.
+
+            **Больше А: вы тот ещё хитрец.** Ума у вас хватает, а чемодан лишний. Совет: в следующий раз сначала спросите. Здесь многое дарят просто так… кроме фена.
+
+            **Больше Б: вы святой.** С вами все хотят путешествовать, а некоторые этим пользуются. Совет: съешьте круассан. Это приказ.
+
+            **Больше В: вы герцог.** Мир не на вашем уровне, и мир это знает. Совет: попробуйте говорить спасибо. Первые два раза трудно, потом само пойдёт.
+
+            **Всего поровну?** Вы нормальный. Поздравляем: в этом отеле таких ещё не было.
+      - choose:
+          title: "¿Qué has entendido?"
+          source: test_84
+          items:
+            - q: "¿Qué hace un «listo» con el cruasán?"
+              options: "Miente para quedárselo. | Lo comparte. | Lo devuelve."
+              explain: "Dice que es para un niño que no existe."
+            - q: "¿Qué problema tiene un «santo»?"
+              options: "Otros se aprovechan de él. | Nadie quiere viajar con él. | Se lleva las perchas."
+              explain: "«Algunos se aprovechan»."
+            - q: "¿Qué le aconsejan al «duque»?"
+              options: "Que dé las gracias. | Que cambie de hotel. | Que ronque menos."
+              explain: "«Las dos primeras veces cuesta»."
+            - q: "¿Qué dice el test de la gente normal?"
+              options: "Que en ese hotel es una novedad. | Que hay demasiada. | Que no viaja."
+              explain: "«No teníamos ninguno»."
+      - choose:
+          title: "¿A, B o C?"
+          free: true
+          skill: es_un_b2
+          rule: none
+          items:
+            - q: "«Me llevo el jabón, pero solo los cuatro abiertos»."
+              options: "Un listo | Un santo | Un duque"
+              explain: "Se aprovecha un poco."
+            - q: "«¿Me podrían bajar un poco el sol?»"
+              options: "Un duque | Un santo | Un listo"
+              explain: "El mundo no está a su altura."
+            - q: "«Perdone, ¿le molesta que respire?»"
+              options: "Un santo | Un duque | Un listo"
+              explain: "Pide perdón por todo."
+      - compose:
+          title: "La pregunta seis"
+          free: true
+          skill: [es_un_b2, genio_b2]
+          rule: none
+          items:
+            - q: "Escribe la pregunta 6 del test, con las respuestas A (un listo), B (un santo) y C (un duque)."
+              format: "25–65 palabras"
+              words: [16, 95]
+              sentences: 3
+              checks:
+                - label: "una situación"
+                  re: "\\b(llega|queda|hay|vecino|piscina|ascensor|cena|desayuno|toalla\\w*|ruido|noche|luz|recepcion|huesped|huespedes|wifi|agua|playa|restaurante|cuando|si)\\b"
+                - label: "las tres respuestas"
+                  re: "\\ba\\b.*\\bb\\b.*\\bc\\b"
+                - label: "acciones en presente"
+                  re: "\\b(se|lo|la|le|les|los|las)? ?(pide|exige|lleva|deja|coge|dice|pregunta|llama|espera|ayuda|regala|paga|vende|sube|baja|invita|presta|busca|hace|mete|guarda|devuelve|limpia|abre|cierra|quiere)\\b"
+              sample: "6. Se queda parado el ascensor, con cuatro personas dentro. A) Vende el único asiento, que es su maleta. B) Pide perdón al ascensor. C) Exige que lo suban a él primero, solo."
+              sample_ru: "6. Застрял лифт, внутри четыре человека. А) Продаёт единственное сидячее место — свой чемодан. Б) Извиняется перед лифтом. В) Требует, чтобы сначала подняли его, одного."
+      - recap:
+          phrase: "Cómase el cruasán."
+
+  - id: desayuno
+    kind: dialogue
+    title: "Con «un»"
+    goal: "понять, на что обиделась Герцогиня и почему передумала"
+    version: 2
+    allow:
+      - "Duquesa"
+      - "huésped"
+      - "huéspedes"
+      - ah
+      - retirar
+      - el
+      - "cariño"
+      - "cariños"
+      - apodo
+      - apodos
+      - la
+      - en
+      - voz
+      - elogio
+      - los
+      - embajador
+      - de
+      - telefonista
+      - era
+      - es
+      - ser
+      - "será"
+      - soy
+      - entrometas
+      - hace
+      - hacerse
+      - "tenía"
+      - tiene
+      - dan
+      - di
+      - retira
+      - retiro
+    blocks:
+      - "El mismo domingo, en el desayuno. El cuaderno ha vuelto a su sitio, pero las palabras siguen por ahí, de mesa en mesa."
+      - table:
+          title: "Antes de escuchar"
+          rows:
+            - [retirar, "забрать назад"]
+            - ["el cariño", "нежность, любовь"]
+            - ["el apodo", "прозвище"]
+      - dialogue:
+          id: desayuno_84
+          hidden: true
+          lines:
+            - "Señora: ¿Cursi? ¿Cursi yo? | Жеманная? Это я жеманная?"
+            - "Valeria: Señora, lo escribió con cariño. | Сеньора, она написала это с любовью."
+            - "Señora: Si no me molesta. Es que a la de la 17 la llama «santa». Y a mí no. | Да меня это не задевает. Просто даму из семнадцатого она зовёт «святой». А меня нет."
+            - "Cliente: Pues a mí me llama «fanfarrón». Lo mismo me dijo un rey. | А меня «хвастуном». То же самое мне сказал один король."
+            - "Valeria: ¿Qué rey? | Какой король?"
+            - "Cliente: Uno normal. | Обычный."
+            - "Señora: ¿Y al de la 16 cómo lo llama? | А того, из шестнадцатого, как она называет?"
+            - "Valeria: «Un listo». | «Хитрец»."
+            - "Señora: ¿Lo ve? ¡A él, listo! | Вот видите? Его — умным!"
+            - "Valeria: «Un» listo, señora. Con «un». | «Un» listo, сеньора. С «un»."
+            - "Señora: Ah. Con «un». Retiro la queja. | А-а. С «un». Забираю жалобу."
+            - "Cliente: ¿Y no habrá una página dos sobre mí? | А второй страницы про меня нет?"
+      - choose:
+          title: "¿Qué has entendido?"
+          source: desayuno_84
+          items:
+            - q: "¿Qué le molesta de verdad a la señora?"
+              options: "Que a otra la llame «santa». | Que la llame «cursi». | El desayuno."
+              explain: "«Y a mí no»."
+            - q: "¿Por qué retira la queja?"
+              options: "Entiende que «un listo» no es un elogio. | Le dan otro apodo. | Tiene prisa."
+              explain: "«Con “un”»."
+            - q: "¿Qué quiere el Embajador?"
+              options: "Que escriban más de él. | Que borren su página. | Otro café."
+              explain: "«¿Y no habrá una página dos…?»."
+      - write:
+          title: "Con lo que sabes"
+          free: true
+          skill: [es_un_b2, un_frio_b2]
+          rule: none
+          format: "una palabra"
+          items:
+            - q: "La señora no es tonta, pero a veces se hace ___ tonta."
+              a: la
+              explain: "Hacerse la tonta, hacerse el gracioso."
+            - q: "El fanfarrón ___ la 5 ha pedido otra página."
+              a: de
+              explain: "El fanfarrón de la 5."
+      - chat:
+          id: embajador_84
+          title: "El Embajador, solo en su mesa"
+          with: "Cliente"
+          skill: [genio_b2, comparar_b2]
+          turns:
+            - say: "Joven, ¿usted cree que soy un fanfarrón? Dígame la verdad. | Молодой человек, вы считаете, что я хвастун? Скажите правду."
+              task: "Di la verdad con cariño: reconoce algo y di algo bueno de él."
+              compose:
+                format: ""
+                words: [6, 50]
+                checks:
+                  - label: "reconoces algo"
+                    re: "\\b(un poco|un pelin|a veces|quiza\\w*|la verdad|puede que|exager\\w+|fanfarron|si)\\b"
+                  - label: "algo bueno"
+                    re: "\\b(pero|simpatic\\w+|divertid\\w+|buena gente|bien|gust\\w+|encant\\w+|gracios\\w+|historias?|un sol|alegr\\w+|interesante\\w*)\\b"
+                sample: "Un pelín, sí. Pero cuenta las historias tan bien que nadie quiere que se acaben."
+                sample_ru: "Чуточку да. Но вы так здорово рассказываете, что никто не хочет, чтобы истории кончались."
+            - say: "¿Y los de la mesa seis? ¿Qué dicen de mí? | А те, за шестым столом? Что они обо мне говорят?"
+              task: "No te entrometas demasiado: cambia de tema o invítalo a sentarse con ellos."
+              compose:
+                format: ""
+                words: [5, 40]
+                checks:
+                  - label: "la salida"
+                    re: "\\b(pregunt\\w+|sient\\w+|sent\\w+|mesa|acompañ\\w+|ven\\w*|cuent\\w+|hable\\w*|no se|mejor|por que no|presente\\w*|invit\\w+)\\b"
+                sample: "¿Por qué no se lo pregunta usted? Siéntese con ellos: les falta alguien que hable."
+                sample_ru: "А почему бы вам самим не спросить? Садитесь к ним: им как раз не хватает рассказчика."
+            - say: "Hoy me ha llamado alguien desde la cocina. Dijo que era un embajador. De verdad. | Сегодня мне кто-то позвонил из кухни. Представился послом. Настоящим."
+              task: "No descubras a Pilar. Contesta: «Pues (deber de) ___ de ser alguien que lo (echar) ___ de menos». Escribe la frase entera."
+              write: "Pues debe de ser alguien que lo echa de menos."
+              format: "Pues debe de…"
+              mistakes:
+                será: "Можно и так, но в задании — догадка с **deber de**."
+                eche: "Мы говорим о том, кто уже позвонил: **echa de menos**."
+              explain: "Pues debe de ser alguien que lo echa de menos."
+            - say: "Eso he pensado yo. Tenía la voz muy seria. Como de telefonista. | Я тоже так подумал. Голос был очень серьёзный. Прямо телефонистка."
+      - recap:
+          phrase: "Con «un»."
+
+  - id: escucha_dos
+    kind: practice
+    supplemental: true
+    title: "На слух · Терраса и пекарь"
+    goal: "узнать на слух слова о манерах и уличные словечки"
+    version: 2
+    allow:
+      - entierros
+      - bailarina
+      - "sangría"
+      - la
+      - en
+      - el
+      - "máquina"
+      - los
+      - de
+      - a
+      - con
+      - "oído"
+      - horno
+      - tirar
+      - las
+      - sobre
+      - dan
+      - un
+      - "está"
+      - guantes
+      - puso
+      - su
+      - que
+      - loro
+      - conmigo
+      - falta
+      - es
+      - era
+      - enero
+      - moneda
+      - significa
+      - quedaba
+      - "parecía"
+      - palabras
+      - "científico"
+      - "traducción"
+      - una
+      - se
+      - bien
+      - elige
+      - frase
+      - "qué"
+      - "quedó"
+      - le
+      - carta
+      - trabajar
+      - camarero
+      - dedos
+      - abrir
+      - abre
+      - todo
+    blocks:
+      - choose:
+          title: "Escucha y elige la traducción"
+          rule: none
+          items:
+            - say: "Está tan cachas que abre las puertas de «Tirar» empujando."
+              options: "Он такой накачанный, что двери с надписью «На себя» открывает от себя. | Я думал, он меня разыгрывает, но конь действительно умел открывать дверь. | Он стал хамить кофейному автомату, и автомат оставил монету себе."
+              explain: "Está tan cachas que abre las puertas de «Tirar» empujando. — Он такой накачанный, что двери с надписью «На себя» открывает от себя."
+              noaudio:
+                q: "¿Qué significa «Está tan cachas que abre las puertas de «Tirar» empujando»?"
+                options: "Он такой накачанный, что двери с надписью «На себя» открывает от себя. | Я думал, он меня разыгрывает, но конь действительно умел открывать дверь. | Он стал хамить кофейному автомату, и автомат оставил монету себе."
+            - say: "Un científico pirado le enseñó a su loro a mentir."
+              options: "Чокнутый учёный научил своего попугая врать. | Она была такой снобкой, что даже дождь требовала фирменный. | Он написал ей такое слащавое письмо, что оно липло к пальцам."
+              explain: "Un científico pirado le enseñó a su loro a mentir. — Чокнутый учёный научил своего попугая врать."
+              noaudio:
+                q: "¿Qué significa «Un científico pirado le enseñó a su loro a mentir»?"
+                options: "Чокнутый учёный научил своего попугая врать. | Она была такой снобкой, что даже дождь требовала фирменный. | Он написал ей такое слащавое письмо, что оно липло к пальцам."
+      - write:
+          title: "Escucha y escribe la palabra que falta"
+          rule: none
+          items:
+            - say: "Parecía frívolo: venía a los entierros con bailarina, y era su mujer."
+              q: "Parecía ___: venía a los entierros con bailarina, y era su mujer."
+              a: "frívolo"
+              format: "una palabra"
+              noaudio:
+                q: "Он казался легкомысленным: приходил на похороны с балериной, а это была его жена. Parecía ___: venía a los entierros con bailarina, y era su mujer."
+                a: "frívolo"
+                format: "una palabra"
+              explain: "Parecía frívolo: venía a los entierros con bailarina, y era su mujer. — Он казался легкомысленным: приходил на похороны с балериной, а это была его жена."
+            - say: "Le escribió una carta tan cursi que se pegaba a los dedos."
+              q: "Le escribió una carta tan ___ que se pegaba a los dedos."
+              a: cursi
+              format: "una palabra"
+              noaudio:
+                q: "Он написал ей такое слащавое письмо, что оно липло к пальцам. Le escribió una carta tan ___ que se pegaba a los dedos."
+                a: cursi
+                format: "una palabra"
+              explain: "Le escribió una carta tan cursi que se pegaba a los dedos. — Он написал ей такое слащавое письмо, что оно липло к пальцам."
+      - choose:
+          title: "Escucha y elige la palabra"
+          rule: none
+          items:
+            - say: "Se puso chulo con la máquina de café, y la máquina se quedó con la moneda."
+              q: "¿Qué palabra has oído?"
+              options: "chulo | cursi | cachas"
+              noaudio:
+                q: "Он стал хамить кофейному автомату, и автомат оставил монету себе. Se puso ___ con la máquina de café, y la máquina se quedó con la moneda."
+                options: "chulo | cursi | cachas"
+              explain: "Se puso chulo con la máquina de café, y la máquina se quedó con la moneda. — Он стал хамить кофейному автомату, и автомат оставил монету себе."
+            - say: "Pensé que se quedaba conmigo, pero el caballo sí sabía abrir la puerta."
+              q: "¿Qué palabra has oído?"
+              options: "se quedaba conmigo | dan mal rollo | niño bien"
+              noaudio:
+                q: "Я думал, он меня разыгрывает, но конь действительно умел открывать дверь. Pensé que ___, pero el caballo sí sabía abrir la puerta."
+                options: "se quedaba conmigo | dan mal rollo | niño bien"
+              explain: "Pensé que se quedaba conmigo, pero el caballo sí sabía abrir la puerta. — Я думал, он меня разыгрывает, но конь действительно умел открывать дверь."
+      - choose:
+          title: "Escucha y elige la traducción"
+          rule: none
+          items:
+            - say: "El niño bien quiso trabajar un día, y su padre le compró uno."
+              options: "Мажор захотел один день поработать, и отец купил ему такой день. | Он написал ей такое слащавое письмо, что оно липло к пальцам. | С невероятной наглостью он попросил рецепт, а потом и духовку."
+              explain: "El niño bien quiso trabajar un día, y su padre le compró uno. — Мажор захотел один день поработать, и отец купил ему такой день."
+              noaudio:
+                q: "¿Qué significa «El niño bien quiso trabajar un día, y su padre le compró uno»?"
+                options: "Мажор захотел один день поработать, и отец купил ему такой день. | Он написал ей такое слащавое письмо, что оно липло к пальцам. | С невероятной наглостью он попросил рецепт, а потом и духовку."
+            - say: "Con un morro increíble, pidió la receta y luego el horno."
+              options: "С невероятной наглостью он попросил рецепт, а потом и духовку. | Мажор захотел один день поработать, и отец купил ему такой день. | Он написал ей такое слащавое письмо, что оно липло к пальцам."
+              explain: "Con un morro increíble, pidió la receta y luego el horno. — С невероятной наглостью он попросил рецепт, а потом и духовку."
+              noaudio:
+                q: "¿Qué significa «Con un morro increíble, pidió la receta y luego el horno»?"
+                options: "С невероятной наглостью он попросил рецепт, а потом и духовку. | Мажор захотел один день поработать, и отец купил ему такой день. | Он написал ей такое слащавое письмо, что оно липло к пальцам."
+      - write:
+          title: "Escucha y escribe la palabra que falta"
+          rule: none
+          items:
+            - say: "El guiri pidió sangría en enero, y el camarero se la puso con guantes."
+              q: "El ___ pidió sangría en enero, y el camarero se la puso con guantes."
+              a: guiri
+              format: "una palabra"
+              noaudio:
+                q: "Турист попросил сангрию в январе, и бармен подал её в перчатках. El ___ pidió sangría en enero, y el camarero se la puso con guantes."
+                a: guiri
+                format: "una palabra"
+              explain: "El guiri pidió sangría en enero, y el camarero se la puso con guantes. — Турист попросил сангрию в январе, и бармен подал её в перчатках."
+            - say: "Las muñecas antiguas dan mal rollo, sobre todo si saludan."
+              q: "Las muñecas antiguas ___, sobre todo si saludan."
+              a: "dan mal rollo"
+              format: "3 palabras"
+              noaudio:
+                q: "От старинных кукол не по себе, особенно если они здороваются. Las muñecas antiguas ___, sobre todo si saludan."
+                a: "dan mal rollo"
+                format: "3 palabras"
+              explain: "Las muñecas antiguas dan mal rollo, sobre todo si saludan. — От старинных кукол не по себе, особенно если они здороваются."
+      - write:
+          title: "Escucha y escribe"
+          rule: none
+          format: "una frase en español"
+          items:
+            - say: "Es un barrio muy pijo."
+              a: "Es un barrio muy pijo"
+              explain: "Es un barrio muy pijo. — Это очень мажорный район."
+              noaudio:
+                q: "Escribe en español: «Это очень мажорный район»."
+                a: "Es un barrio muy pijo"
+            - say: "Se sentía un fracasado."
+              a: "Se sentía un fracasado"
+              explain: "Se sentía un fracasado. — Он чувствовал себя неудачником."
+              noaudio:
+                q: "Escribe en español: «Он чувствовал себя неудачником»."
+                a: "Se sentía un fracasado"
+
+  - id: amigo_jefe
+    kind: practice
+    title: "El de la 21, en dos versiones"
+    goal: "рассказать об одном госте подруге и начальнице"
+    version: 2
+    allow:
+      - "huésped"
+      - "huéspedes"
+      - juro
+      - versiones
+      - el
+      - personal
+      - personales
+      - comportamiento
+      - comportamientos
+      - adjetivo
+      - adjetivos
+      - silbar
+      - hecho
+      - hechos
+      - insistente
+      - la
+      - en
+      - voz
+      - mantequilla
+      - hueso
+      - los
+      - "néctar"
+      - de
+      - "comparación"
+      - etiqueta
+      - a
+      - con
+      - elegante
+      - haga
+      - timbre
+      - paciencia
+      - servilleta
+      - hizo
+      - entera
+      - las
+      - dile
+      - trata
+      - saludo
+      - quedo
+      - "llevó"
+      - un
+      - cuando
+      - tiene
+      - sabe
+      - al
+      - comida
+      - como
+      - camarera
+      - cuenta
+      - solo
+      - terraza
+      - "está"
+      - medida
+      - poner
+      - puso
+      - su
+      - suave
+      - que
+      - llama
+      - cara
+      - rio
+      - gracioso
+      - cliente
+      - loro
+      - lo
+      - banco
+      - escrito
+      - viento
+      - es
+      - fue
+      - luz
+      - suena
+      - propongo
+      - amable
+      - chat
+      - por
+      - significa
+      - saluda
+      - parece
+      - listo
+      - "simpático"
+      - "antipático"
+      - serio
+      - desastre
+      - eres
+      - insoportable
+      - para
+      - palabras
+      - "traducción"
+      - educado
+      - una
+      - cartel
+      - se
+      - me
+      - bien
+      - favor
+      - elige
+      - ordena
+      - frase
+      - "qué"
+      - "quedó"
+      - le
+      - sin
+      - di
+      - fuertes
+      - id
+      - llevaba
+      - llevar
+      - cincuenta
+      - encendida
+      - camarero
+      - grifo
+      - pasado
+      - pedido
+      - silbido
+      - veces
+      - pan
+      - silba
+      - silbado
+      - silbando
+    blocks:
+      - "Valeria tiene que contar dos veces la historia del silbido. A Sara, por teléfono. A Nuria, por escrito, porque Nuria se lo ha pedido «sin adjetivos»."
+      - table:
+          title: "Palabras de la lección"
+          rows:
+            - ["el personal", "персонал"]
+            - ["el comportamiento", "поведение"]
+            - ["el adjetivo", "прилагательное"]
+            - [silbar, "свистеть"]
+            - ["el hecho", "факт"]
+            - [insistente, "настойчивый"]
+      - table:
+          id: etiqueta_hecho
+          slide: new
+          title: "De la etiqueta al hecho"
+          rows:
+            - ["Es un impresentable.", "**Llamó** a una camarera **silbando**."]
+            - ["Es un borde.", "**No contesta** cuando se le saluda."]
+            - ["¡Qué morro!", "**Se llevó** la mantequilla **sin pedirla**."]
+            - ["Está pirado.", "**Se bañó** en la fuente **a las tres**."]
+            - ["La Santa es un sol.", "La clienta de la 17 **ayudó** a tres familias."]
+      - more:
+          title: "По-русски"
+          text: "Подруге — ярлык: коротко и с чувством. Начальнице — факт: кто, что сделал и когда. С ярлыком можно спорить, с фактом — нет."
+      - table:
+          id: suavizar_84
+          slide: new
+          title: "Para suavizar un adjetivo"
+          rows:
+            - ["es antipático", "**no es** muy **simpático**"]
+            - ["es irritable", "**a veces** pierde la paciencia"]
+            - ["es prepotente", "tiene **un carácter fuerte**"]
+            - ["es un pesado", "es **muy insistente**"]
+      - more:
+          title: "По-русски"
+          text: "Смягчить можно через отрицание хорошего («не слишком приветлив»), через _a veces_ или через более спокойное слово: _insistente_ — «настойчивый»."
+      - choose:
+          title: "¿Para Sara o para Nuria?"
+          skill: calle_b2
+          rule: etiqueta_hecho
+          items:
+            - q: "«El cliente de la 21 no trata al personal con respeto»."
+              options: "Para Nuria. | Para Sara. | Para el perro."
+              explain: "Un hecho, sin etiqueta."
+            - q: "«Es un niñato de cincuenta años, te lo juro»."
+              options: "Para Sara. | Para Nuria. | Para el cliente."
+              explain: "Entre amigas, y en voz baja."
+            - q: "«Propongo atenderlo entre dos»."
+              options: "Para Nuria. | Para Sara. | Para nadie."
+              explain: "Una medida, para la jefa."
+      - match:
+          title: "De la etiqueta al hecho"
+          skill: calle_b2
+          rule: etiqueta_hecho
+          pairs:
+            - "Es un listo. — Desayunó dos veces y pagó una."
+            - "Está en la parra. — Se le olvidó la maleta en el tren."
+            - "Es una cursi. — Llama «néctar» al agua del grifo."
+            - "Es un miedoso. — Durmió con la luz encendida."
+      - write:
+          title: "Quita la etiqueta"
+          skill: [genio_b2, calle_b2]
+          rule: suavizar_84
+          format: "una palabra"
+          items:
+            - q: "Es un pesado. → Es muy ___. (insiste mucho)"
+              a: insistente
+              explain: "Más elegante que pesado."
+            - q: "Es antipático. → No es muy ___."
+              a: "simpático | amable | agradable"
+              explain: "No es muy + algo bueno: suena más suave."
+            - q: "Se puso chulo con el camarero. → No fue muy ___ con el camarero. (educación)"
+              a: educado
+              explain: "No fue muy educado."
+      - build:
+          title: "Ordena la frase"
+          skill: genio_b2
+          rule: suavizar_84
+          items:
+            - es: "A veces pierde la paciencia con los que preguntan."
+              ru: "Иногда он теряет терпение с теми, кто задаёт вопросы."
+              alt: ["Pierde a veces la paciencia con los que preguntan.", "Pierde la paciencia a veces con los que preguntan."]
+              extra: [pirado]
+            - es: "No es muy hablador, pero escucha muy bien."
+              ru: "Он не слишком разговорчив, но слушает прекрасно."
+              alt: ["Escucha muy bien, pero no es muy hablador."]
+              extra: [morro]
+      - choose:
+          title: "Escucha y elige la traducción"
+          skill: calle_b2
+          rule: etiqueta_hecho
+          items:
+            - say: "No contestó a mi saludo ni al del loro."
+              options: "Он не ответил ни на моё приветствие, ни на приветствие попугая. | Попугай не поздоровался ни с кем. | Он поздоровался только с попугаем."
+              explain: "No contestó a mi saludo ni al del loro. — Он не ответил ни на моё приветствие, ни на приветствие попугая."
+              noaudio:
+                q: "¿Qué significa «No contestó a mi saludo ni al del loro»?"
+                options: "Он не ответил ни на моё приветствие, ни на приветствие попугая. | Попугай не поздоровался ни с кем. | Он поздоровался только с попугаем."
+            - say: "Tiene un carácter fuerte y la voz también."
+              options: "У него сильный характер, и голос тоже. | Характер у него слабый, зато голос громкий. | Он говорит тихо, но твёрдо."
+              explain: "Tiene un carácter fuerte y la voz también. — У него сильный характер, и голос тоже."
+              noaudio:
+                q: "¿Qué significa «Tiene un carácter fuerte y la voz también»?"
+                options: "У него сильный характер, и голос тоже. | Характер у него слабый, зато голос громкий. | Он говорит тихо, но твёрдо."
+      - chat:
+          id: sara_84
+          title: "Sara, por teléfono"
+          with: "Sara"
+          skill: [calle_b2, comparar_b2]
+          turns:
+            - say: "¿Qué es eso de que te han silbado? ¿Quién? | Что это за история со свистом? Кто?"
+              task: "Eres Valeria. Descríbeselo a tu amiga con una etiqueta y una comparación. Sin insultos fuertes."
+              compose:
+                format: ""
+                words: [6, 45]
+                checks:
+                  - label: "la etiqueta"
+                    re: "\\b(un|una) (borde|impresentable|chulo|pijo|listo|fresco|fanfarron|pesado|desastre|maleducado|prepotente|gracioso|arisco)\\b|\\b(borde|chulo|prepotente|maleducado|arisco|insoportable|pijo)\\b"
+                  - label: "la comparación"
+                    re: "(\\b(mas|menos) \\w+ que (un|una|unos|unas|el|la|los|las|mi|tu|su)\\b|\\bcomo (un|una|el|la|si)\\b|\\btan \\w+ como\\b)"
+                sample: "El de la 21, un pijo prepotente. ¡Es más borde que una puerta cerrada!"
+                sample_ru: "Который из двадцать первого, высокомерный мажор. Он приветлив, как закрытая дверь!"
+            - say: "¡Qué morro! ¿Y qué le dijiste? | Вот наглец! И что ты ему сказала?"
+              task: "Cuenta tu respuesta con otras palabras y di cómo se quedó él."
+              compose:
+                format: ""
+                words: [5, 45]
+                checks:
+                  - label: "tu respuesta"
+                    re: "\\b(dije|conteste|le dije que|viento|person\\w+|llam\\w+|perro|silb\\w+)\\b"
+                  - label: "cómo se quedó"
+                    re: "\\b(se quedo|roj[oa]|callad[oa]|sin (palabras|voz)|perdon|cara|pidio|pan|nada|rio|serio)\\b"
+                sample: "Le dije que aquí solo silba el viento. Se quedó rojo y luego pidió perdón. Y pan."
+                sample_ru: "Я сказала, что здесь свистит только ветер. Он покраснел, а потом извинился. И попросил хлеба."
+            - say: "¡Me encanta! ¿Y tu jefa lo sabe? | Обожаю! А начальница знает?"
+      - chat:
+          id: nuria_84
+          title: "Nuria, por escrito"
+          with: "Nuria"
+          skill: calle_b2
+          turns:
+            - say: "Valeria, cuéntame lo del señor de la 21. Hechos, por favor, no adjetivos. | Валерия, расскажите про господина из двадцать первого. Факты, пожалуйста, без прилагательных."
+              task: "Eres Valeria. Un hecho: quién, qué hizo y cuándo. Ni una etiqueta."
+              compose:
+                format: ""
+                words: [8, 50]
+                checks:
+                  - label: "el hecho"
+                    re: "\\b(silb\\w+|llamo|llamarme)\\b"
+                  - label: "cuándo o dónde"
+                    re: "\\b(ayer|viernes|comida|comedor|mediodia|una|dos|desayuno|terraza|almuerzo|hoy|mesa|esta mañana)\\b"
+                  - label: "ni una etiqueta"
+                    re: "^(?!.*\\b(borde|impresentable|pij[oa]|chul[oa]|morro|prepotente|imbecil|idiota|niñato|capullo|pirado|maleducado|fresco)\\b)"
+                sample: "El viernes, a la hora de la comida, el cliente de la 21 me llamó silbando desde su mesa."
+                sample_ru: "В пятницу во время обеда гость из двадцать первого подозвал меня свистом из-за стола."
+            - say: "¿Y qué propones? | И что ты предлагаешь?"
+              task: "Propón una medida tranquila."
+              compose:
+                format: ""
+                words: [5, 40]
+                checks:
+                  - label: "la medida"
+                    re: "\\b(propongo|podriamos|podemos|si le parece|me gustaria|prefiero|prefiriria|preferiria|hablar|hable|atender\\w*|atienda|explic\\w+|cartel|timbre|campanilla|mesa)\\b"
+                sample: "Podríamos poner un timbre en cada mesa y hablar con él sin enfadarnos."
+                sample_ru: "Мы могли бы поставить на каждый стол звонок и спокойно с ним поговорить."
+            - say: "¿Es verdad lo del hueso? | А про кость — правда?"
+              task: "Contesta con hechos: «Sí, pero (llevar) ___ servilleta, y el cliente (pedir, pasado) ___ perdón». Escribe la frase entera."
+              write: "Sí, pero llevaba servilleta, y el cliente pidió perdón. | Sí, pero llevaba servilleta y el cliente pidió perdón."
+              format: "Sí, pero llevaba… y el cliente…"
+              mistakes:
+                llevó: "Описание, как это выглядело: **llevaba**."
+                pedía: "Одно законченное действие: **pidió**."
+              explain: "Sí, pero llevaba servilleta, y el cliente pidió perdón."
+            - say: "Dile a Pilar que no lo haga más. Y que me guarde uno para el banco. | Скажи Пилар, чтобы больше так не делала. И пусть одну оставит мне для банка."
+      - recap:
+          phrase: "Hechos, no adjetivos."
+
+  - id: escribe
+    kind: practice
+    title: "Retrato de una persona difícil"
+    goal: "написать ироничный портрет, который не стыдно показать самому герою"
+    version: 2
+    allow:
+      - "Elvira"
+      - "Rosendo"
+      - pulpo
+      - el
+      - retrato
+      - retratos
+      - defecto
+      - defectos
+      - la
+      - virtud
+      - virtudes
+      - exagerar
+      - escena
+      - escenas
+      - detalle
+      - detalles
+      - en
+      - voz
+      - alta
+      - terco
+      - pelar
+      - los
+      - de
+      - mula
+      - caracol
+      - "comparación"
+      - palabrotas
+      - etiqueta
+      - apodo
+      - era
+      - eres
+      - es
+      - fue
+      - fuera
+      - son
+      - soy
+      - "sé"
+      - hace
+      - hacer
+      - hizo
+      - tenemos
+      - tiene
+      - estuve
+      - barre
+    blocks:
+      - "La regla de Pilar: «Escribe como si lo fuera a leer en el desayuno». Porque lo va a leer."
+      - table:
+          title: "Palabras de la lección"
+          rows:
+            - ["el retrato", "портрет"]
+            - ["el defecto", "недостаток"]
+            - ["la virtud", "достоинство"]
+            - [exagerar, "преувеличивать"]
+            - ["la escena", "сценка"]
+            - ["el detalle", "деталь"]
+      - list:
+          - "**Una etiqueta con «un»**: _es un desastre, es una loca de las plantas._"
+          - "**Una comparación**: conocida o tuya."
+          - "**Una escena**: qué hizo un día, con un detalle."
+          - "**Una luz al final**: por qué, a pesar de todo, lo echarías de menos."
+          - "**Fuera**: el cuerpo, la edad, el origen y las palabrotas."
+      - choose:
+          title: "¿Broma o insulto?"
+          skill: retrato_b2
+          rule: none
+          items:
+            - q: "¿Qué frase puede leer en voz alta la propia persona?"
+              options: "Llega siempre tarde, pero con historias nuevas. | Es un fracasado. | Es fea y no lo sabe."
+              explain: "Un defecto pequeño y una luz."
+            - q: "¿Qué detalle hace reír sin hacer daño?"
+              options: "Riega las plantas de plástico «por si acaso». | Tiene las orejas grandes. | Su marido se fue."
+              explain: "Lo que hace, no cómo es su cuerpo."
+      - write:
+          title: "Antes de empezar"
+          skill: [retrato_b2, comparar_b2]
+          rule: none
+          format: "una palabra"
+          items:
+            - q: "Es más terco ___ una mula, pero tiene razón los jueves."
+              a: que
+              explain: "Más… que."
+            - q: "A pesar ___ todo, lo echaría de menos."
+              a: de
+              explain: "A pesar de todo."
+      - compose:
+          title: "Tu retrato"
+          skill: [retrato_b2, es_un_b2, comparar_b2]
+          rule: none
+          items:
+            - q: "Escribe el retrato de una persona difícil a la que, en el fondo, quieres un poco. Con humor y sin ofender."
+              format: "90–140 palabras"
+              words: [60, 190]
+              sentences: 6
+              checks:
+                - label: "una etiqueta con «un» o «una»"
+                  re: "\\b(es|era|eres|soy|son|fue|parece) (toda |todo )?(un|una|unos|unas) \\w+"
+                - label: "una comparación"
+                  re: "(\\b(mas|menos) \\w+ que (un|una|unos|unas|el|la|los|las|mi|tu|su)\\b|\\bcomo (un|una|el|la|si)\\b|\\btan \\w+ como\\b)"
+                - label: "una escena"
+                  re: "\\b(un dia|una vez|ayer|el (lunes|martes|miercoles|jueves|viernes|sabado|domingo)|el año pasado|la semana pasada|en navidad|cuando|el otro dia|anoche)\\b"
+                - label: "lo que hace siempre"
+                  re: "\\b(siempre|nunca|cada|todos los|todas las|suele|a veces|los (lunes|martes|miercoles|jueves|viernes|sabados|domingos))\\b"
+                - label: "una luz al final"
+                  re: "\\b(pero|aunque|sin embargo|en el fondo|eso si|a pesar de|menos mal|buena gente|buen corazon|un sol|legal|generos[oa]|ayud\\w+|quier\\w+|echo de menos|echaria de menos)\\b"
+                - label: "sin ofender"
+                  re: "^(?!.*(\\b(capull\\w+|niñat\\w+|pirad[oa]s?|idiota\\w*|imbecil\\w*|gilipoll\\w+|mierda|cabron\\w*|impresentable\\w*|estupid[oa]s?|asqueros[oa]s?)\\b|\\b(gord[oa]s?|fe[oa]s?|fracasad[oa]s?)\\b))"
+              sample: |
+                Mi vecina doña Elvira es una loca de la limpieza. Barre la escalera a las siete, y si no hay polvo, sospecha. Es más estricta que un semáforo: los lunes no se puede reír en el patio, porque tiende las sábanas y «se arrugan».
+                Una vez se me cayó una planta por la ventana. Subió antes que el ruido. No me riñó: miró la planta, me miró a mí y dijo: «Pobrecita». Todavía no sé a cuál de las dos.
+                Nunca saluda primero. Eso sí, cuando estuve con fiebre, cada mañana encontraba en la puerta un caldo y una nota: «Devuelva el plato limpio».
+                Se lo devolví limpio. Lo volvió a fregar. Si un día se muda, no sabré qué hora es.
+              sample_ru: |
+                Моя соседка донья Эльвира помешана на чистоте. Лестницу она метёт в семь, а если пыли нет, подозревает неладное. Она строже светофора: по понедельникам во дворе нельзя смеяться — там сушатся простыни, и «они мнутся».
+                Однажды у меня упал цветочный горшок. Она поднялась раньше, чем звук. Ругать не стала: посмотрела на цветок, посмотрела на меня и сказала: «Бедняжка». До сих пор не знаю, о ком из нас двоих.
+                Первой она никогда не здоровается. Зато когда я лежала с температурой, каждое утро находила у двери бульон и записку: «Тарелку вернуть чистой».
+                Я вернула чистой. Она перемыла. Если она когда-нибудь переедет, я не буду знать, который час.
+              simple: |
+                Mi jefe, Rosendo, es un desastre con las cosas y un artista con las personas.
+                Siempre pierde las gafas. Un día las buscamos una hora, y las llevaba puestas. Es más lento que un caracol: escribe un correo de tres líneas en una tarde. Cada lunes trae un plan nuevo y cada martes lo olvida. A veces me pone nervioso.
+                Pero nunca grita. Cuando estuve enferma, me llamó todos los días y no habló de trabajo. También recuerda el nombre de mis hijos y del perro.
+                Si cambia de empresa, lo echaré de menos. Y sus gafas también.
+              simple_ru: |
+                Мой начальник Росендо — катастрофа с вещами и артист с людьми.
+                Он вечно теряет очки. Однажды мы час их искали, а они были на нём. Он медленнее улитки: письмо в три строчки пишет полдня. Каждый понедельник приносит новый план, каждый вторник о нём забывает. Иногда он меня раздражает.
+                Но он никогда не кричит. Когда я болела, он звонил каждый день и ни слова о работе. И помнит, как зовут моих детей и собаку.
+                Если он сменит работу, мне будет его не хватать. И его очков тоже.
+      - compose:
+          title: "Tu propia página"
+          skill: [retrato_b2, genio_b2]
+          rule: none
+          items:
+            - q: "Ahora, tu página en el cuaderno verde: cómo te vería Pilar después de tres días. Pon un apodo y firma."
+              format: "30–70 palabras"
+              words: [20, 105]
+              sentences: 4
+              checks:
+                - label: "el apodo"
+                  re: "\\b(habitacion|apodo|el (señor|don|rey)|la (señora|reina)|don|doña|el|la|los)\\b"
+                - label: "un defecto"
+                  re: "\\b(un poco|demasiad[oa]|siempre|nunca|miedos[oa]|irritable|cursi|arisc[oa]|pesad[oa]|terc[oa]|desastre|fanfarr\\w+|inmadur[oa]|ingenu[oa]|desordenad[oa]|tarde|no sabe|pierde|olvida)\\b"
+                - label: "una comparación"
+                  re: "(\\b(mas|menos) \\w+ que (un|una|unos|unas|el|la|los|las|mi|tu|su)\\b|\\bcomo (un|una|el|la|si)\\b|\\btan \\w+ como\\b)"
+                - label: "una luz"
+                  re: "(\\b(pero|aunque|sin embargo|en el fondo|eso si|a pesar de|menos mal|buena gente|buen corazon|un sol|legal|generos[oa]|ayud\\w+|quier\\w+|echo de menos|echaria de menos)\\b|\\b(volvera|vuelva|que vuelva|simpatic[oa]|gust\\w+|bien)\\b)"
+              sample: "Habitación 12. «El Mapas». Es un desastre con las direcciones: tres días buscando la piscina. No tenemos piscina. Más perdido que un pulpo en un garaje, y tan contento. Pide perdón a las puertas. Pero ayudó a Martín a pelar cien patatas sin preguntar por qué. Que vuelva, si encuentra el camino."
+              sample_ru: "Номер 12. «Картограф». С дорогой беда: три дня искал бассейн. Бассейна у нас нет. Растерян, как осьминог в гараже, и при этом доволен. Извиняется перед дверями. Зато помог Мартину почистить сто картофелин и не спросил зачем. Пусть приезжает ещё, если найдёт дорогу."
+      - recap:
+          phrase: "Como si lo fuera a leer en el desayuno."
+
+  - id: repaso_tres
+    kind: practice
+    supplemental: true
+    title: "Вспоминаем · лить · оценка"
+    goal: "вспомнить слова прошлых тем и вписать их без подсказки"
+    version: 2
+    allow:
+      - la
+      - en
+      - el
+      - de
+      - a
+      - planta
+      - aplaudieron
+      - hizo
+      - hice
+      - "llevé"
+      - tuvo
+      - "tenía"
+      - un
+      - tiene
+      - al
+      - traje
+      - lo
+      - es
+      - fue
+      - era
+      - por
+      - significa
+      - eres
+      - para
+      - "traducción"
+      - una
+      - "saludó"
+      - se
+      - me
+      - elige
+      - ordena
+      - frase
+      - "qué"
+      - le
+      - "tropezó"
+      - bondad
+      - acero
+      - "tendría"
+    blocks:
+      - choose:
+          title: "Escucha y elige la traducción"
+          rule: none
+          items:
+            - say: "¡Eres el colmo!"
+              options: "Ты просто невыносим! | У отеля хорошие оценки. | Я сделала педикюр."
+              explain: "¡Eres el colmo! — Ты просто невыносим!"
+              noaudio:
+                q: "¿Qué significa «¡Eres el colmo!»?"
+                options: "Ты просто невыносим! | У отеля хорошие оценки. | Я сделала педикюр."
+            - say: "¿Tendría la bondad de esperar?"
+              options: "Не будете ли вы добры подождать? | Я отнесла костюм в химчистку. | Это было очень приятное пребывание."
+              explain: "¿Tendría la bondad de esperar? — Не будете ли вы добры подождать?"
+              noaudio:
+                q: "¿Qué significa «¿Tendría la bondad de esperar?»?"
+                options: "Не будете ли вы добры подождать? | Я отнесла костюм в химчистку. | Это было очень приятное пребывание."
+      - write:
+          title: "Recuerda la palabra"
+          rule: none
+          items:
+            - q: "У отеля хорошие оценки. El hotel tiene buenas ___."
+              a: valoraciones
+              format: "una palabra, empieza por «v…»"
+              explain: "El hotel tiene buenas valoraciones. — У отеля хорошие оценки."
+            - q: "Вышел он триумфально: споткнулся, помахал рукой и сорвал аплодисменты. Tuvo una entrada ___: tropezó, saludó y le aplaudieron."
+              a: triunfal
+              format: "una palabra, empieza por «t…»"
+              explain: "Tuvo una entrada triunfal: tropezó, saludó y le aplaudieron. — Вышел он триумфально: споткнулся, помахал рукой и сорвал аплодисменты."
+            - q: "Я отнесла костюм в химчистку. Llevé el traje al ___."
+              a: tinte
+              format: "una palabra, empieza por «t…»"
+              explain: "Llevé el traje al tinte. — Я отнесла костюм в химчистку."
+      - build:
+          title: "Ordena la frase"
+          rule: none
+          items:
+            - es: "Mi abuela se hizo la permanente."
+              ru: "Моя бабушка сделала химическую завивку."
+      - write:
+          title: "Recuerda la palabra"
+          rule: none
+          items:
+            - q: "Он выпил это одним глотком, а потом спросил, что это было. Se lo bebió de un ___ y luego preguntó qué era."
+              a: trago
+              format: "una palabra, empieza por «t…»"
+              explain: "Se lo bebió de un trago y luego preguntó qué era. — Он выпил это одним глотком, а потом спросил, что это было."
+            - q: "Он вылил кофе в цветок, чтобы никого не обидеть, и цветок не спал. ___ el café en la planta para no ofender a nadie, y la planta no durmió."
+              a: "Vertió"
+              format: "una palabra, empieza por «v…»"
+              explain: "Vertió el café en la planta para no ofender a nadie, y la planta no durmió. — Он вылил кофе в цветок, чтобы никого не обидеть, и цветок не спал."
+            - q: "Это было очень приятное пребывание. Fue una ___ muy agradable."
+              a: estancia
+              format: "una palabra, empieza por «e…»"
+              explain: "Fue una estancia muy agradable. — Это было очень приятное пребывание."
+            - q: "Я сделала педикюр. Me hice la ___."
+              a: pedicura
+              format: "una palabra, empieza por «p…»"
+              explain: "Me hice la pedicura. — Я сделала педикюр."
+            - q: "У него были стальные нервы и кот в фарфоровой лавке. Tenía nervios de acero y un gato en la tienda de ___."
+              a: porcelana
+              format: "una palabra, empieza por «p…»"
+              explain: "Tenía nervios de acero y un gato en la tienda de porcelana. — У него были стальные нервы и кот в фарфоровой лавке."
+            - q: "Я этого не допущу. No lo ___."
+              a: consiento
+              format: "una palabra, empieza por «c…»"
+              explain: "No lo consiento. — Я этого не допущу."
+
+  - id: drill
+    kind: practice
+    title: "La página uno"
+    goal: "собрать всю тему: ярлыки, усиления и сравнения"
+    version: 2
+    allow:
+      - "huésped"
+      - "huéspedes"
+      - la
+      - en
+      - el
+      - elogio
+      - terco
+      - defecto
+      - los
+      - de
+      - mula
+      - tumba
+      - "lirón"
+      - "comparación"
+      - ronca
+      - adjetivo
+      - virtud
+      - libre
+      - a
+      - partir
+      - con
+      - cuidado
+      - hasta
+      - luces
+      - horno
+      - quejarse
+      - hace
+      - cascos
+      - vale
+      - usa
+      - despertador
+      - las
+      - zapatillas
+      - "hacía"
+      - tener
+      - tengo
+      - "tenía"
+      - un
+      - cuando
+      - tiene
+      - lento
+      - como
+      - solo
+      - "sueño"
+      - "está"
+      - legal
+      - prisa
+      - su
+      - tarde
+      - junto
+      - "pájaro"
+      - que
+      - espejo
+      - lo
+      - puntual
+      - "estás"
+      - "página"
+      - verbo
+      - falta
+      - nieve
+      - es
+      - callado
+      - invitado
+      - desordenado
+      - calor
+      - chat
+      - anoche
+      - por
+      - significa
+      - "batería"
+      - listo
+      - loco
+      - desastre
+      - vez
+      - lista
+      - insoportable
+      - para
+      - palabras
+      - "traducción"
+      - santo
+      - siete
+      - cocina
+      - "razón"
+      - una
+      - se
+      - me
+      - bien
+      - mano
+      - elige
+      - ordena
+      - frase
+      - "qué"
+      - queda
+      - le
+      - sin
+      - di
+      - puestos
+      - suaves
+      - trabaja
+      - id
+      - llevaba
+      - "mañanas"
+      - criado
+      - bajito
+      - veces
+      - pan
+      - miedo
+      - miedos
+      - "detrás"
+      - todo
+      - farolas
+      - piso
+      - "raúl"
+      - aprovecha
+      - arrancada
+      - toca
+      - tocaba
+    blocks:
+      - "Domingo por la noche. Ignacio, por fin, le enseña a Mateo la página arrancada. Dice: «Ignacio. Más lento que un día sin pan. No falta nunca»."
+      - table:
+          id: resumen_84
+          title: "Todo junto"
+          rows:
+            - ["cómo es", "**Es listo**. Es muy listo."]
+            - ["qué clase de persona es", "**Es un listo**. Es una santa. Es un desastre."]
+            - [hoy, "**Está loco**. Está insoportable."]
+            - ["más fuerte", "Hace **un frío**… Tengo **un sueño que** me caigo."]
+            - ["para quejarse", "**el pesado del** vecino, **el muy listo**"]
+            - ["para que se vea", "más terco **que** una mula, duerme **como** un lirón"]
+      - more:
+          title: "По-русски"
+          text: "Вся тема в шести строках: признак, ярлык, «сегодня», усиление артиклем, ворчание и сравнение."
+      - choose:
+          title: "Elige lo que falta"
+          skill: [es_un_b2, un_frio_b2]
+          rule: resumen_84
+          items:
+            - q: "Mi abuela ___: ha criado a siete hijos y a un político."
+              options: "es una santa | está una santa | es santo"
+              explain: "Elogio con «una»."
+            - q: "Anoche hacía ___ que hasta la nieve llevaba gorro."
+              options: "un frío | frío | el frío"
+              explain: "Con «que» → un frío que…"
+            - q: "No le compres nada a ese vendedor: es ___ de mucho cuidado."
+              options: "un listo | listo | muy listo"
+              explain: "Se aprovecha: un listo."
+      - write:
+          title: "La palabra que falta"
+          skill: [un_frio_b2, comparar_b2]
+          rule: resumen_84
+          format: "una palabra"
+          items:
+            - q: "___ pesado del despertador ha vuelto a tener razón."
+              a: "El"
+              explain: "El pesado del…"
+            - q: "Trabaja ___ una mula y cobra como un pájaro."
+              a: como
+              explain: "Con verbo → como."
+            - q: "Le presté cien euros, y la ___ fresca me ha invitado a un café con ellos."
+              a: muy
+              explain: "La muy fresca."
+      - write:
+          title: "¿Más fuerte o normal?"
+          skill: un_frio_b2
+          rule: resumen_84
+          format: "escribe un, una o nada"
+          items:
+            - q: "Tengo ___ prisa que voy en zapatillas."
+              a: una
+              explain: "La prisa → una prisa que…"
+            - q: "Aquí no hace ___ calor, lo que pasa es que estás encima del horno."
+              a: nada
+              explain: "Sin adjetivo: no hace calor."
+      - chat:
+          id: piso_84
+          title: "Un compañero de piso nuevo"
+          with: "Raúl"
+          skill: [genio_b2, comparar_b2]
+          turns:
+            - say: "Oye, se queda una habitación libre. ¿Cómo es tu primo? ¿Se puede vivir con él? | Слушай, освобождается комната. Какой он, твой кузен? С ним можно жить?"
+              task: "Di la verdad: algo malo, con palabras suaves, y algo bueno."
+              compose:
+                format: ""
+                words: [6, 50]
+                checks:
+                  - label: "el defecto"
+                    re: "\\b(un poco|un pelin|a veces|no es muy|no tiene muchas luces|desastre|desordenad[oa]|pesad[oa]|terc[oa]|irritable|arisc[oa]|callad[oa]|miedos[oa]|en la parra|tarde|ronca)\\b"
+                  - label: "la virtud"
+                    re: "\\b(pero|legal|buena gente|un sol|buena mano|cocina|limpi[oa]|pag[ao]|generos[oa]|simpatic[oa]|educad[oa]|puntual)\\b"
+                sample: "Es un pelín desordenado, pero es legal: paga siempre y tiene buena mano con la cocina."
+                sample_ru: "Он чуточку неряшливый, но надёжный: всегда платит и умеет готовить."
+            - say: "¿Y por las mañanas? | А по утрам?"
+              task: "Usa una comparación."
+              compose:
+                format: ""
+                words: [3, 35]
+                checks:
+                  - label: "la comparación"
+                    re: "(\\b(mas|menos) \\w+ que (un|una|unos|unas|el|la|los|las|mi|tu|su)\\b|\\bcomo (un|una|el|la|si)\\b|\\btan \\w+ como\\b)"
+                sample: "Por las mañanas es más callado que una tumba. A partir del café, persona."
+                sample_ru: "По утрам он молчит как могила. После кофе — человек."
+            - say: "¿Y es verdad que toca la batería? | А правда, что он играет на барабанах?"
+              task: "Contesta sin mentir, pero suavízalo."
+              compose:
+                format: ""
+                words: [5, 40]
+                checks:
+                  - label: "la verdad"
+                    re: "\\b(si|bueno|toca|tocaba|bateria|es verdad|la verdad)\\b"
+                  - label: "lo suavizas"
+                    re: "\\b(solo|un poco|un pelin|a veces|pero|casi|bien|de vez en cuando|los (lunes|martes|miercoles|jueves|viernes|sabados|domingos)|bajito|cascos|poco)\\b"
+                sample: "Sí, pero solo los sábados y con cascos. Y toca de miedo."
+                sample_ru: "Да, но только по субботам и в наушниках. И играет потрясающе."
+            - say: "Vale. Que venga el domingo. Con los cascos puestos. | Ладно. Пусть приходит в воскресенье. В наушниках."
+      - build:
+          title: "Ordena la frase"
+          skill: [es_un_b2, comparar_b2]
+          rule: resumen_84
+          items:
+            - es: "Es un desastre, pero un desastre muy puntual."
+              ru: "Он ходячая катастрофа, но очень пунктуальная."
+              alt: ["Es un desastre muy puntual, pero un desastre."]
+              extra: [una]
+            - es: "El muy listo se escondió detrás del espejo."
+              ru: "Этот умник спрятался за зеркалом."
+              extra: [un]
+      - choose:
+          title: "Escucha y elige la traducción"
+          skill: [un_frio_b2, es_un_b2]
+          rule: resumen_84
+          items:
+            - say: "No está sorda, es una lista."
+              options: "Она не глухая, она хитрая. | Она умная, но плохо слышит. | Она не слышала, что её хвалят."
+              explain: "No está sorda, es una lista. — Она не глухая, она хитрая."
+              noaudio:
+                q: "¿Qué significa «No está sorda, es una lista»?"
+                options: "Она не глухая, она хитрая. | Она умная, но плохо слышит. | Она не слышала, что её хвалят."
+            - say: "Tenía un miedo que hablaba con las farolas."
+              options: "Ему было так страшно, что он разговаривал с фонарями. | Он боялся только темноты. | Он боялся говорить у фонаря."
+              explain: "Tenía un miedo que hablaba con las farolas. — Ему было так страшно, что он разговаривал с фонарями."
+              noaudio:
+                q: "¿Qué significa «Tenía un miedo que hablaba con las farolas»?"
+                options: "Ему было так страшно, что он разговаривал с фонарями. | Он боялся только темноты. | Он боялся говорить у фонаря."
+      - recap:
+          phrase: "No falta nunca."
+
+  - id: mision
+    kind: practice
+    title: "Mesa para dos"
+    goal: "усадить за один стол двух людей, которые не выносят друг друга, и дождаться десерта"
+    version: 2
+    allow:
+      - "Rodrigo"
+      - "Emma"
+      - "Salas"
+      - el
+      - silencio
+      - silencios
+      - editor
+      - editores
+      - aburrirse
+      - la
+      - en
+      - defecto
+      - los
+      - de
+      - etiquetas
+      - hechos
+      - retrato
+      - a
+      - con
+      - hasta
+      - hacer
+      - paciencia
+      - autor
+      - entera
+      - las
+      - deje
+      - hice
+      - saludo
+      - un
+      - tiene
+      - tienes
+      - al
+      - comida
+      - cuenta
+      - solo
+      - humor
+      - "está"
+      - legal
+      - estaba
+      - fondo
+      - tarda
+      - tardar
+      - "tardará"
+      - artista
+      - vaca
+      - salir
+      - ninguno
+      - que
+      - cliente
+      - lo
+      - juntos
+      - principio
+      - final
+      - mundo
+      - "ofrecí"
+      - "acabó"
+      - es
+      - ser
+      - son
+      - callado
+      - media
+      - lleno
+      - reyes
+      - gratis
+      - don
+      - amable
+      - chat
+      - por
+      - mensaje
+      - habla
+      - quedaba
+      - loco
+      - cocinero
+      - "pregúntele"
+      - vez
+      - fueron
+      - "rápido"
+      - inteligente
+      - novela
+      - defiende
+      - para
+      - palabras
+      - entero
+      - segunda
+      - una
+      - consejo
+      - sea
+      - se
+      - me
+      - favor
+      - broma
+      - frase
+      - "qué"
+      - queda
+      - "señora"
+      - le
+      - quedaron
+      - quede
+      - sin
+      - di
+      - id
+      - "petición"
+      - deber
+      - debe
+      - "suposición"
+      - puse
+      - haz
+      - separado
+      - vera
+      - entiendo
+      - todo
+      - sido
+      - reconoce
+      - reconoces
+      - hiciste
+    blocks:
+      - mission:
+          id: mesa_84
+          title: "Mesa para dos"
+          text: "Trabajas en un restaurante. Está todo lleno y queda una mesa con dos sillas. Llegan a la vez don Rodrigo Salas, que no calla y ha conocido a todo el mundo, y Emma, que quiere cenar en silencio con un libro. Se conocen. No se soportan. Tienes que sentarlos juntos, y que ninguno se levante antes del postre."
+      - table:
+          title: "Antes de hablar"
+          rows:
+            - ["el silencio", "тишина"]
+            - ["el editor", "издатель"]
+            - [aburrirse, "скучать"]
+      - chat:
+          id: rodrigo_84
+          title: "Don Rodrigo, en la puerta"
+          with: "Cliente"
+          skill: [genio_b2, es_un_b2]
+          turns:
+            - say: "¿Con esa? ¡Ni loco! La última vez leyó un libro entero mientras yo hablaba. | С этой? Да ни за что! В прошлый раз она прочла целую книгу, пока я говорил."
+              task: "Defiende a Emma sin ofender a don Rodrigo: di cómo es ella de verdad."
+              compose:
+                format: ""
+                words: [6, 50]
+                checks:
+                  - label: "cómo es ella"
+                    re: "\\b(timid[oa]|callad[oa]|buena gente|escuch\\w+|no es (antipatic[oa]|arisc[oa]|borde)|cansad[oa]|legal|tranquil[oa]|un sol|inteligente|list[oa]|reservad[oa]|amable|lee|leer|le gusta)\\b"
+                  - label: "con calma"
+                    re: "\\b(creo que|en el fondo|quiza\\w*|la verdad|debe de|solo|pero|entiendo|le aseguro|ya vera|a lo mejor|no es)\\b"
+                sample: "Le entiendo, pero no es antipática, es tímida. Y en el fondo escucha mejor que nadie."
+                sample_ru: "Я вас понимаю, но она не вредная, она застенчивая. И на самом деле слушает лучше всех."
+            - say: "Tímida… A mí me pareció más fría que el mármol. ¿Y de qué hablo yo con ella? | Застенчивая… По-моему, холоднее мрамора. И о чём мне с ней говорить?"
+              task: "Dale un consejo: una pregunta que le puede hacer."
+              compose:
+                format: ""
+                words: [5, 40]
+                checks:
+                  - label: "el consejo"
+                    re: "\\b(pregunt\\w+|puede|podria|hable\\w*|hablele|cuente\\w*|escuch\\w+|deje\\w*|por que no|y si|pruebe)\\b"
+                  - label: "el tema"
+                    re: "\\b(libro\\w*|lee|leyendo|viaj\\w+|trabaj\\w+|musica|perr\\w+|gat\\w+|comida|cena|autor\\w*|novela\\w*|escrib\\w+|final)\\b"
+                sample: "Pregúntele qué está leyendo, y luego déjela contestar. Dos minutos."
+                sample_ru: "Спросите, что она читает, а потом дайте ей ответить. Две минуты."
+            - say: "¿Dos minutos callado? Eso no lo hice ni con el rey. | Две минуты молчать? Я и при короле столько не молчал."
+      - chat:
+          id: emma_84
+          title: "Emma, en la mesa"
+          with: "Clienta"
+          skill: [genio_b2, comparar_b2, un_frio_b2]
+          turns:
+            - say: "Me voy. Ese señor es más pesado que una vaca en brazos. | Я ухожу. Этот господин тяжелее коровы на руках."
+              task: "Reconoce el defecto y di algo bueno de él."
+              compose:
+                format: ""
+                words: [6, 45]
+                checks:
+                  - label: "reconoces el defecto"
+                    re: "\\b(habla\\w*|un poco|un pelin|es verdad|tiene razon|la entiendo|le entiendo|fanfarron|pesado|si|entiendo)\\b"
+                  - label: "lo bueno"
+                    re: "\\b(pero|en el fondo|buena gente|divertid\\w+|gracios\\w+|sol[oa]|historias?|generos\\w+|amable|legal|corazon|un sol)\\b"
+                sample: "La entiendo: habla mucho. Pero es buena gente, y creo que está muy solo."
+                sample_ru: "Понимаю вас: говорит он много. Но он хороший человек и, мне кажется, очень одинок."
+            - say: "¿Solo? Pero si conoce a tres reyes… | Одинок? Да он же знаком с тремя королями…"
+              task: "Haz una suposición con «deber de» y pídele que se quede, aunque sea hasta el postre."
+              compose:
+                format: ""
+                words: [6, 45]
+                checks:
+                  - label: "la suposición"
+                    re: "\\bdeb(e|en|ia|ian) de\\b"
+                  - label: "la petición"
+                    re: "\\b(qued\\w+|postre|espere|por favor|un rato|media hora|deme|dele|prueb\\w+|pruebe|quince minutos)\\b"
+                sample: "Debe de inventárselos porque cena solo. Quédese hasta el postre, por favor: invita la casa."
+                sample_ru: "Он, наверное, выдумывает их, потому что ужинает один. Останьтесь до десерта, пожалуйста: за счёт заведения."
+            - say: "Bueno. Hasta el postre. ¿Cuál es el más rápido? | Ладно. До десерта. Какой у вас самый быстрый?"
+              task: "Contesta en broma: «El flan. Pero (tardar) ___ una hora, porque el cocinero (ser) ___ un artista». Escribe la segunda frase entera."
+              write: "Pero tarda una hora, porque el cocinero es un artista. | Pero tarda una hora porque el cocinero es un artista."
+              format: "Pero tarda… porque el cocinero…"
+              mistakes:
+                está: "Ярлык «какой он человек» — с _ser_: **es un artista**."
+                tardará: "Можно, но в задании — обычное дело, настоящее: **tarda**."
+              explain: "Pero tarda una hora, porque el cocinero es un artista."
+            - say: "¿Una hora? Don Rodrigo, ¿usted ha leído este? | Час? Дон Родриго, а вы это читали?"
+      - compose:
+          title: "Mensaje al jefe"
+          free: true
+          skill: [calle_b2, retrato_b2]
+          rule: none
+          items:
+            - q: "Son las doce. Escribe a tu jefe (50–80 palabras): qué pasó con los dos clientes, cómo lo resolviste y cómo acabó. Con hechos, con un poco de humor y sin etiquetas feas."
+              format: "Buenas noches: …"
+              words: [40, 120]
+              sentences: 4
+              checks:
+                - label: "los dos clientes"
+                  re: "\\b(clientes?|don rodrigo|emma|señora?|los dos)\\b"
+                - label: "lo que hiciste"
+                  re: "\\b(les? (dije|pedi|ofreci|propuse|sente)|los sente|hable|explique|convenci|puse|les conte)\\b"
+                - label: "cómo acabó"
+                  re: "\\b(al final|se quedaron|postre|se fueron|acab\\w+|termin\\w+|cerr\\w+|juntos|ultimos)\\b"
+                - label: "sin etiquetas feas"
+                  re: "^(?!.*(\\b(capull\\w+|niñat\\w+|pirad[oa]s?|idiota\\w*|imbecil\\w*|gilipoll\\w+|mierda|cabron\\w*|impresentable\\w*|estupid[oa]s?|asqueros[oa]s?)\\b|\\b(borde|pesad[oa]|fanfarron|loc[oa])\\b))"
+              sample: "Buenas noches: Solo quedaba una mesa y la compartieron dos clientes que no querían verse. Hablé con cada uno por separado: a él le pedí dos minutos de silencio y a ella, media hora de paciencia. Se quedaron hasta el postre. Después pidieron otro, y luego la cuenta, a medias. Han sido los últimos en salir. Ella se ha llevado una historia y él, un libro. Hasta mañana."
+              sample_ru: "Добрый вечер! Оставался один столик, и его разделили два гостя, которые не хотели друг друга видеть. Я поговорила с каждым отдельно: его попросила о двух минутах тишины, её — о получасе терпения. Они остались до десерта. Потом заказали ещё один, а потом счёт — пополам. Ушли последними. Она унесла историю, а он — книгу. До завтра."
+              simple: "Buenas noches: Hoy el restaurante estaba lleno. Llegaron dos clientes, don Rodrigo y Emma, y solo había una mesa. Al principio no querían sentarse juntos. Les pedí un poco de paciencia y les ofrecí el postre gratis. Hablaron de libros. Al final se quedaron tres horas y se fueron muy contentos. Han reservado otra mesa para el jueves. Un saludo."
+              simple_ru: "Добрый вечер! Сегодня ресторан был полон. Пришли два гостя, дон Родриго и Эмма, а столик был один. Сначала они не хотели садиться вместе. Я попросил их немного потерпеть и предложил бесплатный десерт. Они говорили о книгах. В итоге просидели три часа и ушли очень довольные. Заказали столик на четверг. С уважением."
+      - recap:
+          phrase: "¿Usted ha leído este?"
+
+  - id: quiz
+    kind: quiz
+    title: "Тест: Es un listo"
+    goal: "проверить цели темы: ярлыки, усиления, сравнения, характеры"
+    version: 2
+    check: soft
+    allow:
+      - la
+      - en
+      - "crítica"
+      - el
+      - elogio
+      - "cuñado"
+      - defecto
+      - los
+      - de
+      - "lirón"
+      - cabra
+      - ronca
+      - etiqueta
+      - "cariño"
+      - apodo
+      - hecho
+      - retrato
+      - a
+      - con
+      - propia
+      - hace
+      - "camión"
+      - tareas
+      - las
+      - "llevó"
+      - tengo
+      - un
+      - tiene
+      - como
+      - "está"
+      - pone
+      - su
+      - oveja
+      - que
+      - cara
+      - completa
+      - lo
+      - verbo
+      - es
+      - ser
+      - luz
+      - calor
+      - gratis
+      - guitarra
+      - significa
+      - "dejó"
+      - listo
+      - loco
+      - desastre
+      - lista
+      - "traducción"
+      - cocina
+      - una
+      - palomitas
+      - se
+      - me
+      - bien
+      - mano
+      - elige
+      - ordena
+      - frase
+      - "qué"
+      - le
+      - "entró"
+      - carta
+      - sin
+      - trabajo
+      - estatuas
+      - familia
+      - cartera
+      - pan
+      - "comería"
+      - todo
+      - multa
+      - jerga
+      - pela
+      - tocar
+      - toques
+    blocks:
+      - "Dieciséis tareas. Aquí no se pone apodo a nadie."
+      - cando:
+          - "различить _es listo_ и _es un listo_"
+          - "усилить: _hace un frío que pela, el pesado del vecino_"
+          - "сравнить: _más raro que un perro verde_"
+          - "описать характер и найти приличное слово вместо уличного"
+      - write:
+          title: "Escucha y escribe"
+          skill: es_un_b2
+          rule: none
+          format: "una frase en español"
+          items:
+            - say: "Tu abuela es una santa."
+              a: "Tu abuela es una santa"
+              explain: "Elogio con «una»."
+              noaudio:
+                q: "Escribe en español: «Твоя бабушка — святая»."
+                a: "Tu abuela es una santa"
+      - choose:
+          title: "Escucha y elige la traducción"
+          rule: none
+          items:
+            - say: "Hace un calor que se derriten las estatuas."
+              options: "Такая жара, что тают статуи. | Жарко стало только статуям. | Статуи спрятались от жары."
+              explain: "Hace un calor que se derriten las estatuas. — Такая жара, что тают статуи."
+              noaudio:
+                q: "¿Qué significa «Hace un calor que se derriten las estatuas»?"
+                options: "Такая жара, что тают статуи. | Жарко стало только статуям. | Статуи спрятались от жары."
+              skill: un_frio_b2
+            - say: "Es más raro que un perro verde, pero cocina bien."
+              options: "Он очень странный, но готовит хорошо. | Его зелёная собака хорошо ест. | Он редко готовит, зато хорошо."
+              explain: "Es más raro que un perro verde, pero cocina bien. — Он очень странный, но готовит хорошо."
+              noaudio:
+                q: "¿Qué significa «Es más raro que un perro verde, pero cocina bien»?"
+                options: "Он очень странный, но готовит хорошо. | Его зелёная собака хорошо ест. | Он редко готовит, зато хорошо."
+              skill: comparar_b2
+            - say: "La oveja negra de la familia llegó con flores blancas."
+              options: "Белая ворона семьи пришла с белыми цветами. | Чёрная овца съела белые цветы. | Семья подарила овце цветы."
+              explain: "La oveja negra de la familia llegó con flores blancas. — Белая ворона семьи пришла с белыми цветами."
+              noaudio:
+                q: "¿Qué significa «La oveja negra de la familia llegó con flores blancas»?"
+                options: "Белая ворона семьи пришла с белыми цветами. | Чёрная овца съела белые цветы. | Семья подарила овце цветы."
+              skill: genio_b2
+      - write:
+          title: "Completa la frase"
+          rule: none
+          format: "una palabra"
+          items:
+            - q: "Entró en el cine sin pagar, y el muy ___ pidió palomitas gratis. (listo o lista, él)"
+              a: listo
+              explain: "El muy listo."
+              skill: un_frio_b2
+            - q: "Mi cuñado es ___ fresco que se llevó mi coche y me dejó su multa."
+              a: un
+              explain: "Una persona con cara: un fresco."
+              skill: es_un_b2
+            - q: "El pesado ___ vecino ha comprado otra guitarra."
+              a: del
+              explain: "El pesado del vecino."
+              skill: un_frio_b2
+            - q: "Duerme ___ un lirón y ronca como un camión."
+              a: como
+              explain: "Con verbo → como."
+              skill: comparar_b2
+            - q: "Le devolvió la cartera con todo el dinero. Es muy buena ___."
+              a: "gente | persona"
+              explain: "Ser buena gente."
+              skill: genio_b2
+            - q: "No manosees el pan. → No ___ el pan. (sin jerga)"
+              a: toques
+              explain: "Manosear → tocar."
+              skill: calle_b2
+      - build:
+          title: "Ordena la frase"
+          rule: none
+          items:
+            - es: "Tengo un hambre que me comería la carta."
+              ru: "Я так голоден, что съел бы меню."
+              extra: [una]
+              skill: un_frio_b2
+            - es: "Tiene buena mano con los perros y con los jefes."
+              ru: "Она умеет ладить с собаками и с начальниками."
+              alt: ["Tiene buena mano con los jefes y con los perros."]
+              extra: [las]
+              skill: genio_b2
+    quiz:
+      - q: "¿Qué frase es una crítica?"
+        options: "Es un listo. | Es listo. | Es muy listo."
+        explain: "Con «un», crítica."
+        skill: es_un_b2
+      - q: "«Es un pijo». ¿Cómo lo dices en el trabajo?"
+        options: "Le gustan mucho las marcas. | Es un niñato. | ¡Qué morro!"
+        explain: "Un hecho, sin etiqueta."
+        skill: calle_b2
+      - q: "«Está como una cabra»."
+        options: "Está un poco loco. | Vive en la montaña. | Tiene hambre."
+        explain: "Con cariño, casi siempre."
+        skill: comparar_b2
+      - q: "¿Qué frase puede leer la propia persona?"
+        options: "Es un desastre, pero lo echaría de menos. | Es un impresentable. | Es un fracasado."
+        explain: "Un defecto y una luz."
+        skill: retrato_b2
