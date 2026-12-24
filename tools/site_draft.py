@@ -219,6 +219,10 @@ def find_target(card_es: str, sentence: str, forms: list[str] = ()) -> tuple[str
     m = re.search(r"\*([^*]*)\*", sentence)
     if m:
         alts = m.group(1).split("/")
+        # Артикль остаётся в фразе, в пропуск пишем только слово.
+        article = re.match(r"(?:el|la|los|las|un|una|unos|unas) (?=\S)", alts[0], re.I)
+        if article and all(a.lower().startswith(article[0].lower()) for a in alts):
+            return sentence.replace(m.group(0), article[0] + "___"), [a[article.end():] for a in alts]
         return sentence.replace(m.group(0), "___"), alts
     item = parse_vocab({"es": card_es, "ru": "x", "forms": list(forms)}, card_es)
     cand = set()

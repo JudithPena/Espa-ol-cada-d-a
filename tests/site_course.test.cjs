@@ -1735,3 +1735,26 @@ test("Русская «с» вместо латинской «c» и невид�
   assert.equal(res(["¿Cómo estás?"], "\u0441ómo está").ok, false);
   assert.equal(res(["сок"], "сок").ok, true, "русский ответ сравнивается как раньше");
 });
+
+test("Артикль виден в фразе, а не спрятан в пропуске", () => {
+  const generic = /^(Восстановите слово|Впишите пропуск|Впишите слово|Вспомните слово|Escribe la palabra|Escucha y escribe|Recuerda la palabra)/;
+  const article = /^(el|la|los|las|un|una|unos|unas) \S/i, bad = [];
+  for (const L of site.lessons) for (const b of L.blocks || []) {
+    if (b.t !== "write" || !generic.test(b.title)) continue;
+    for (const it of b.items) for (const x of [it, it.noaudio]) {
+      if (x && /_{2,}/.test(x.q || "") && x.a.every(a => article.test(a))) bad.push(`${L.id}: ${x.q} => ${x.a[0]}`);
+    }
+  }
+  assert.deepEqual(bad, []);
+
+  const c = context(site);
+  const res = (q, a, typed) => J(c, `writeResult({ type: "write", q: ${JSON.stringify(q)}, a: [${JSON.stringify(a)}], mistakes: {} }, ${JSON.stringify(typed)})`);
+  assert.equal(res("¿La ___? ¡Sí!", "guitarra", "guitarra").ok, true);
+  const twice = res("¿La ___? ¡Sí!", "guitarra", "la guitarra");
+  assert.deepEqual([twice.ok, twice.twice], [true, "la"], "повторил видимый артикль — верно, с пояснением");
+  assert.equal(res("¿La ___? ¡Sí!", "guitarra", "el guitarra").ok, false);
+  assert.equal(res("Mi abuelo tenía ___.", "barba", "la barba").ok, false, "артикля в фразе нет и он не нужен");
+  const gap = J(c, `practicePrompt({es: "la costa", ru: "побережье", say: "la costa", ex: [["Valencia está en la costa.", "Валенсия на побережье."]]}, 0, 1)`);
+  assert.match(gap.q, /^Valencia está en la ___\./);
+  assert.deepEqual(gap.a, ["costa"]);
+});

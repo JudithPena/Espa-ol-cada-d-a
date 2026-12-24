@@ -318,7 +318,7 @@
 | 2 | C~: выбор на слух | на слух «Esta camisa me queda bien.» → Эта рубашка мне хорошо сидит. | — |
 | 3 | I: ввод | Это дешёвая футболка. Es una camiseta ___. → barata | — |
 | 4 | I: ввод | Стоит два евро пятьдесят центов. Cuesta dos euros y cincuen… → céntimos | — |
-| 5 | I: ввод | Где примерочная? ¿Dónde está ___? → el probador | — |
+| 5 | I: ввод | Где примерочная? ¿Dónde está el ___? → probador | — |
 | 6 | I: ввод | Эта рубашка мне хорошо сидит. Esta camisa ___. → me queda bien | — |
 | 7 | I: ввод | Беру её (футболку). ___. → Me la llevo | — |
 

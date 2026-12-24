@@ -489,6 +489,7 @@ function stepFoot(st) {
     if (st.type === "write" && !solved && !s.gave && wNorm(s.value || ""))
       right += s.reported ? `<span class="ex">✓ Ответ сохранён в «Спорных ответах»: если он верный, его добавят в принятые.</span>`
         : `<button class="btn ghost report" data-report>Мой ответ тоже верный?</button>`;
+    if (s.twice) right += `<span class="ex">Артикль «${esc(s.twice)}» уже стоит в фразе, в пропуск пишем только слово.</span>`;
     const ex = st.explain ? `<span class="ex">${st.explain}</span>` : "";
     const praise = ["Отлично!", "Верно!", "¡Muy bien!", "¡Perfecto!"][Math.floor(Math.random() * 4)];
     const co = st.type === "compose";

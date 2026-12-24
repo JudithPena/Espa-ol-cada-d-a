@@ -4263,6 +4263,8 @@ const PRACTICE_RU = {pairs:"Найдите пары по памяти", gap:"В�
 const PRACTICE_ES = {pairs:"Relaciona de memoria", gap:"Completa con la palabra de la tarjeta", build:"Ordena la expresión", hear:"Escucha y escribe",
   recall:"Escribe de memoria", recallArticle:"Escribe de memoria", ask:"¿Cómo se dice «{}»?", article:" (con el o la)", format:"en español"};
 const practiceTexts = li => ["B2","C1"].includes(levelOf(li)) ? PRACTICE_ES : PRACTICE_RU;
+// Артикль в пропуск не пишем: он стоит в фразе (решение автора), «La ___ es grande», а не «___ es grande».
+const GAP_ARTICLE = /^(?:el|la|los|las|un|una|unos|unas) (?=\S)/i;
 function practicePrompt(w, variant, li, recall = false) {   // recall — только «Напишите по-испански»
   const T = practiceTexts(li);
   const example = w.ex?.[0], simple = /^[¡¿a-záéíóúüñ ,.?!…]+$/iu.test(w.es) && !/[.…]/.test(w.es);
@@ -4273,10 +4275,10 @@ function practicePrompt(w, variant, li, recall = false) {   // recall — тол
   // Реальный пример карточки. Не подставляем сюда изменённую словоформу.
   if (simple && example && variant % 3 !== 1 && !recall) {
     const text = example[0], at = text.toLowerCase().indexOf(w.es.toLowerCase());
-    const end = at + w.es.length;
+    const end = at + w.es.length, lead = w.es.match(GAP_ARTICLE)?.[0].length || 0;   // артикль остаётся в фразе
     if (at >= 0 && !/\p{L}/u.test(text[at-1] || "") && !/\p{L}/u.test(text[end] || "") && text.length > w.es.length+3) {
-      const gap = text.slice(0,at) + "___" + text.slice(end);
-      return input(esc(gap) + "<br><small>" + esc(example[1]) + "</small>", w.es,
+      const gap = text.slice(0,at+lead) + "___" + text.slice(end);
+      return input(esc(gap) + "<br><small>" + esc(example[1]) + "</small>", w.es.slice(lead),
         T.gap + " · " + esc(w.ru), {bare:true});   // bare — без заголовка: перевод фразы уже в условии (решение автора)
     }
   }
@@ -4493,7 +4495,7 @@ function writeWhy(st, typed) {
     if (gw.length < Math.min(...lens)) return "Не хватает слов. Проверьте, все ли части ответа на месте.";
     if (gw.length > Math.max(...lens)) return "В ответе лишние слова. Проверьте, какие можно убрать.";
   }
-  if (st.format === "только пропущенное слово или выражение") {
+  if (/^(только пропущенное слово или выражение|(слово|выражение) без артикля)$/.test(st.format)) {
     const initial = aw[0].match(/[a-záéíóúüñ]/i)?.[0];
     if (initial) return `Для этого пропуска подойдёт ответ на «${initial}». Перечитайте реплику с русской подсказкой.`;
   }
@@ -4508,6 +4510,8 @@ const AS_NORM = {
                return h === undefined || +m > 59 ? "" : `${+h % 12}:${+m}`; },
   date: t => { const d = t.match(/\d+/g) || []; return d.length >= 2 ? `${+d[0]}.${+d[1]}` : ""; },
 };
+// Артикль, который стоит в фразе прямо перед пропуском: «¿La ___?» → «la».
+const shownArticle = q => String(q || "").replace(/<[^>]*>/g, " ").match(/(?:^|[^\p{L}])(el|la|los|las|un|una|unos|unas)\s+_{2,}/iu)?.[1].toLowerCase() || "";
 function writeResult(st, typed) {
   const got = wNorm(typed);
   const exact = st.a.find(x => wNorm(x) === got);
@@ -4520,6 +4524,12 @@ function writeResult(st, typed) {
   if (st.accents !== "strict") {
     const near = st.a.find(x => wFlat(wNorm(x)) === wFlat(got) && !accentChangesMeaning(x, typed));
     if (near) return { ok: true, almost: true, match: near };
+  }
+  // Артикль уже стоит в фразе перед пропуском («¿La ___?»), а ученик написал его ещё раз: ответ верный.
+  const shown = shownArticle(st.q);
+  if (shown && got.startsWith(shown + " ")) {
+    const r = writeResult({ ...st, q: "" }, got.slice(shown.length + 1));
+    if (r.ok) return { ...r, twice: shown };
   }
   return { ok: false, why: writeWhy(st, typed) };
 }
@@ -4544,7 +4554,7 @@ function writeCheck() {
   if (s.result || !wNorm(s.value)) return;
   const r = writeResult(st, s.value);
   s.tries = (s.tries || 0) + 1;
-  if (r.ok) { s.almost = !!r.almost; s.match = r.match; return answer(s.tries === 1, st, { solved: true, requeue: false }); }
+  if (r.ok) { s.almost = !!r.almost; s.match = r.match; s.twice = r.twice || ""; return answer(s.tries === 1, st, { solved: true, requeue: false }); }
   if (S.kind === "placement") {
     const omission = missingArticle(st, s.value);
     if (omission) {
@@ -7448,6 +7458,7 @@ function stepFoot(st) {
     if (st.type === "write" && !solved && !s.gave && wNorm(s.value || ""))
       right += s.reported ? `<span class="ex">✓ Ответ сохранён в «Спорных ответах»: если он верный, его добавят в принятые.</span>`
         : `<button class="btn ghost report" data-report>Мой ответ тоже верный?</button>`;
+    if (s.twice) right += `<span class="ex">Артикль «${esc(s.twice)}» уже стоит в фразе, в пропуск пишем только слово.</span>`;
     const ex = st.explain ? `<span class="ex">${st.explain}</span>` : "";
     const praise = ["Отлично!", "Верно!", "¡Muy bien!", "¡Perfecto!"][Math.floor(Math.random() * 4)];
     const co = st.type === "compose";

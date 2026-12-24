@@ -121,7 +121,7 @@
 |---|---|---|---|
 | 1 | I: ввод | Сегодня утром я поздно позавтракал. ___ he desayunado tarde. → Esta mañana | — |
 | 2 | I: ввод | На этой неделе я много работал. ___ he trabajado mucho. → Esta semana | — |
-| 3 | I: ввод | Я был в Мадриде один раз. He estado en Madrid ___. → una vez | — |
+| 3 | I: ввод | Я был в Мадриде один раз. He estado en Madrid una ___. → vez | — |
 | 4 | I: ввод | Хочу попробовать этот суп. Quiero ___ esta sopa. → probar | — |
 | 5 | I: ввод | мой первый год mi ___ año → primer | — |
 

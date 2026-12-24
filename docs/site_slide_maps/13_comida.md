@@ -386,9 +386,9 @@
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
 | 1 | I: ввод | Куда ты идёшь? В парк. ¿___? Voy al parque. → Adónde vas | — |
-| 2 | I: ввод | Аэропорт далеко от города. ___ está lejos de la ciudad. → El aeropuerto | — |
+| 2 | I: ввод | Аэропорт далеко от города. El ___ está lejos de la ciudad. → aeropuerto | — |
 | 3 | I: ввод | Я еду на велосипеде. Voy en ___. → bici | — |
-| 4 | I: ввод | Бар на площади. ___ está en la plaza. → El bar | — |
+| 4 | I: ввод | Бар на площади. El ___ está en la plaza. → bar | — |
 | 5 | I: ввод | В центре много людей. En el centro hay mucha ___. → gente | — |
 
 Сигнатура: `I×5`

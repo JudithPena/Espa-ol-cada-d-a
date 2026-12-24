@@ -239,6 +239,8 @@ def warnings(course: Course, lexicon: Lexicon | None = None) -> list[tuple[str, 
             # естественного порядка у такой фразы нет — один ответ здесь не упущение.
             words = spanish_words(first)
             named = bool(words) and (words[0].lower() in _SUBJECT_START or (words[0][:1].isupper() and words[0] in course.names))
+            # Артикль стоит в фразе перед пропуском («La ___ está en la plaza»): в пропуске название, а не целая фраза.
+            named = named or bool(re.search(r"\b(?:el|la|los|las|un|una|unos|unas)\s+_{2,}", q, re.I))
             if len(words) >= 3 and len(it["answers"]) == 1 and not it.get("say") and not it.get("answer") and not quote and not named:
                 add(f"single|{plain(it['q'])[:40]}", f"ввод «{plain(it['q'])[:40]}»: у фразы один допустимый ответ — "
                                                      "проверьте местоимение, порядок слов, краткий ответ (шаблон ответа)")
