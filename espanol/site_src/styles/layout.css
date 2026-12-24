@@ -297,9 +297,9 @@ main > .wrap:has(> .home) { max-width: 1192px; }
 .home { --photo: 300px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 120px; }
 .home-photo {
   position: absolute; inset: 0 0 auto; width: 100%; height: var(--photo);
-  object-fit: cover; object-position: 56% 46%; pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 58%, rgb(0 0 0 / .72) 76%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 58%, rgb(0 0 0 / .72) 76%, transparent 100%);
+  object-fit: cover; object-position: 50% 45%; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 64%, rgb(0 0 0 / .72) 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 64%, rgb(0 0 0 / .72) 82%, transparent 100%);
 }
 .home-course, .home-resume { position: relative; border-radius: 26px; background: var(--surface); border: 1px solid color-mix(in srgb, var(--line) 55%, transparent); box-shadow: 0 14px 36px rgb(24 32 61 / .13), 0 2px 8px rgb(24 32 61 / .06); }
 .home-course { padding: 18px 16px 16px; }
@@ -364,7 +364,7 @@ main > .wrap:has(> .home) { max-width: 1192px; }
   .home-doors li:nth-child(3) { grid-column: 1 / -1; }
 }
 @media (min-width: 1000px) {
-  .home { --photo: 520px; padding-top: 224px; }
+  .home { --photo: clamp(560px, 50vw, 860px); padding-top: 224px; }
   .home .home-doors { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .home-doors li:nth-child(3) { grid-column: auto; }
 }
